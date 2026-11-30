@@ -76,19 +76,19 @@ tar -xf /tmp/arena-browser/al2023.tar -C /tmp/arena-browser/libs
 Launch with the additional library path while preserving any existing value:
 
 ```bash
+# Use the exact directory created by extraction; example:
 LD_LIBRARY_PATH="/tmp/arena-browser/libs/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" node /tmp/arena-browser/smoke.mjs
-# If the extracted libraries are in /tmp/al2023libs/lib, use that exact path instead:
-LD_LIBRARY_PATH="/tmp/al2023libs/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" node /tmp/arena-browser/smoke.mjs
+# If your extraction directory is /tmp/al2023libs, substitute /tmp/al2023libs/lib above.
 ```
 
 Use the directory actually created by the extraction; `/tmp/arena-browser/libs/lib` and `/tmp/al2023libs/lib` are two observed layouts, not interchangeable assumptions. Preserve the existing `LD_LIBRARY_PATH` as shown. Do not apply the Debian-specific archive step indiscriminately to other distributions or architectures. First inspect `/etc/os-release` and `uname -m`. If the archive layout differs, inspect it rather than guessing paths.
 
 ### Minimal Playwright smoke test
 
-The example below uses `playwright-core`, which does not download a browser and therefore pairs cleanly with the executable supplied by `@sparticuz/chromium`. For the pinned fallback installed above, either install `playwright-core` at a verified compatible version or change the import to `playwright`; do not mix package names without checking which one is installed. Create `/tmp/arena-browser/smoke.mjs` (outside the repository):
+The example below uses `playwright` to match the pinned fallback command above. If the sandbox already has `playwright-core` instead, change only the import to `from "playwright-core"`; both packages use the same Playwright API, and `playwright-core` does not download a browser. Do not mix package names without checking which one is actually installed. Create `/tmp/arena-browser/smoke.mjs` (outside the repository):
 
 ```js
-import { chromium as playwright } from "playwright-core";
+import { chromium as playwright } from "playwright";
 import Chromium from "@sparticuz/chromium";
 
 const executablePath = await Chromium.executablePath();
