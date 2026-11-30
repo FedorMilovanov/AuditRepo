@@ -156,7 +156,35 @@ Keep temporary setup outside the product repository. Record concise reproducibil
 
 If the setup is expensive and repeatedly useful, propose a documented reusable bootstrap or approved image/cache improvement rather than silently modifying the project or assuming persistence.
 
-## 9. Evidence and claim discipline
+## 9. Environment readiness receipt
+
+For a substantial task, include a compact capability receipt in the handoff. Do not dump a full machine inventory; include only tools and resources that affect the assigned work.
+
+```text
+ENVIRONMENT_SESSION:
+OS / VERSION / ARCH:
+RUNTIME VERSIONS:
+REPOSITORY / BRANCH / BASE SHA:
+RELEVANT CAPABILITIES:
+  - capability:
+    state: READY_VERIFIED | INSTALLED_SMOKE_TEST_PASS | AVAILABLE_NOT_TESTED | BLOCKED_WITH_EVIDENCE | NOT_REQUIRED | UNKNOWN
+    tool + version:
+    smoke test / evidence:
+INSTALLS MADE:
+  - package + exact version:
+    isolated path:
+    reason:
+    verification:
+RESOURCE LIMITS RELEVANT TO TASK:
+NETWORK / EGRESS LIMITS:
+PERSISTENCE ASSUMPTIONS:
+EXECUTION SURFACE SELECTED + REASON:
+UNVERIFIED CLAIMS / COVERAGE GAPS:
+```
+
+The receipt is not a request to inventory every possible tool. Omit irrelevant fields rather than filling them with guesses. For a small task, a one-line statement is sufficient.
+
+## 10. Evidence and claim discipline
 
 For each capability used, provide evidence proportional to the claim:
 
@@ -178,7 +206,7 @@ Use explicit states:
 
 Do not collapse these into a generic "environment ready". A successful install is not a successful runtime test. A successful local test is not CI, production, cross-browser or real-provider evidence.
 
-## 10. What to do when a capability is unavailable
+## 11. What to do when a capability is unavailable
 
 Do not stop the entire mission because one optional capability is blocked.
 
@@ -190,7 +218,7 @@ Do not stop the entire mission because one optional capability is blocked.
 
 Do not invent an alternative, fabricate a test result or repeatedly ask the owner to perform work the agent can safely do itself.
 
-## 11. Prompt-authoring rule for MAX / coordinators
+## 12. Prompt-authoring rule for MAX / coordinators
 
 Every substantial agent prompt must include a short task-specific environment clause. It must not blindly paste every installation instruction into every mission.
 
@@ -209,7 +237,7 @@ The coordinator must tell the agent to:
 
 > **ARENA ENVIRONMENT — DISCOVER AND USE THE AVAILABLE CAPABILITIES.** Read AuditRepo `references/ARENA_MAX_ENVIRONMENT_PROMPT.md` before substantial environment-dependent work. Do not assume tools are unavailable because they are not preinstalled. Inspect the current sandbox and exposed tools, identify useful existing capabilities, and determine which missing tools can legitimately be installed or configured. Install only what materially advances this task; prefer existing tools and isolated temporary prefixes outside the project. Verify each newly enabled tool with a real task-relevant smoke test before relying on it. Select the execution surface that gives the strongest evidence at reasonable resource cost. Respect egress, permissions, quotas, repository authority and owner workstation isolation. Never expose credentials, bypass controls, weaken TLS/security or claim untested capabilities. Use the browser module when browser evidence is required. Record versions, smoke-test results, exact blockers, substitutions and claim limits. Continue independent work when one capability is blocked. Do not spend time on irrelevant installations or produce an inventory that does not help the assigned task.
 
-## 12. Scope and maintenance
+## 13. Scope and maintenance
 
 This is the Arena environment master instruction. It does not replace project `AGENTS.md`, product/research authority, rights rules, branch protections, test gates or the ACD coordination model.
 
