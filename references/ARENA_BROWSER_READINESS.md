@@ -37,16 +37,19 @@ npm --version
 command -v chromium || command -v chromium-browser || command -v google-chrome || true
 command -v playwright || true
 test -d /tmp/arena-browser/node_modules/playwright && echo "PLAYWRIGHT_PRESENT" || true
+test -d /tmp/arena-browser/node_modules/playwright-core && echo "PLAYWRIGHT_CORE_PRESENT" || true
 test -d /tmp/arena-browser/node_modules/@sparticuz/chromium && echo "SPARTICUZ_CHROMIUM_PRESENT" || true
 ```
 
-Reuse an already working browser and Playwright installation if versions and a smoke test confirm they work. Do not reinstall blindly. If a browser exists but cannot launch, capture the exact launch error before choosing a repair.
+Reuse an already working browser and Playwright installation if versions and a smoke test confirm they work. Both `playwright` and `playwright-core` can provide the Playwright API; `playwright-core` is appropriate when the browser executable is supplied explicitly (as with `@sparticuz/chromium`). Inspect the actual installed package and version rather than assuming which package is present. Do not reinstall blindly. If a browser exists but cannot launch, capture the exact launch error before choosing a repair.
 
 ## 3. Supported Arena Chromium bootstrap
 
-The following setup has been verified for **Chromium 153.0.8010.0** using `@sparticuz/chromium@153.0.0` and `playwright@1.64.1` in the Arena sandbox.
+The reproducible pinned fallback below was verified for **Chromium 153.0.8010.0** using `@sparticuz/chromium@153.0.0` and `playwright@1.64.1` in the Arena sandbox. It is a known-good fallback, not a requirement to downgrade a newer working installation.
 
-Install separately from the project:
+A later Arena session has also reported a successful smoke test with **Chromium 158.0.8127.0 + `@sparticuz/chromium` + `playwright-core`**, using `LD_LIBRARY_PATH=/tmp/al2023libs/lib` and the same two launch flags. The exact npm package versions and full smoke-test artifact were not included in that report, so treat this as a successful session observation, not yet as a fully reproducible pinned baseline. If this newer stack is already present and passes the smoke test, reuse it; do not reinstall or downgrade it.
+
+Install the pinned fallback separately from the project only when no working compatible stack is already present:
 
 ```bash
 npm install --prefix /tmp/arena-browser --no-audit --no-fund @sparticuz/chromium@153.0.0 playwright@1.64.1
@@ -74,16 +77,18 @@ Launch with the additional library path while preserving any existing value:
 
 ```bash
 LD_LIBRARY_PATH="/tmp/arena-browser/libs/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" node /tmp/arena-browser/smoke.mjs
+# If the extracted libraries are in /tmp/al2023libs/lib, use that exact path instead:
+LD_LIBRARY_PATH="/tmp/al2023libs/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" node /tmp/arena-browser/smoke.mjs
 ```
 
-Do not apply the Debian-specific archive step indiscriminately to other distributions or architectures. First inspect `/etc/os-release` and `uname -m`. If the archive layout differs, inspect it rather than guessing paths.
+Use the directory actually created by the extraction; `/tmp/arena-browser/libs/lib` and `/tmp/al2023libs/lib` are two observed layouts, not interchangeable assumptions. Preserve the existing `LD_LIBRARY_PATH` as shown. Do not apply the Debian-specific archive step indiscriminately to other distributions or architectures. First inspect `/etc/os-release` and `uname -m`. If the archive layout differs, inspect it rather than guessing paths.
 
 ### Minimal Playwright smoke test
 
-Create `/tmp/arena-browser/smoke.mjs` (outside the repository):
+The example below uses `playwright-core`, which does not download a browser and therefore pairs cleanly with the executable supplied by `@sparticuz/chromium`. For the pinned fallback installed above, either install `playwright-core` at a verified compatible version or change the import to `playwright`; do not mix package names without checking which one is installed. Create `/tmp/arena-browser/smoke.mjs` (outside the repository):
 
 ```js
-import { chromium as playwright } from "playwright";
+import { chromium as playwright } from "playwright-core";
 import Chromium from "@sparticuz/chromium";
 
 const executablePath = await Chromium.executablePath();
@@ -172,8 +177,11 @@ When browser verification was required, report:
 BROWSER_REQUIRED: YES | NO
 BROWSER_SETUP: REUSED | INSTALLED | BLOCKED | NOT_REQUIRED
 OS / ARCH:
+PLAYWRIGHT_PACKAGE: playwright | playwright-core
 PLAYWRIGHT_VERSION:
+SPARTICUZ_CHROMIUM_PACKAGE_VERSION:
 CHROMIUM_VERSION:
+LD_LIBRARY_PATH_USED:
 EXECUTABLE_RESOLVED: YES | NO
 SMOKE_TEST: PASS | FAIL
 TARGET_ROUTES / STATES:
@@ -202,7 +210,7 @@ When drafting an agent prompt, the coordinator must:
 
 Suggested prompt block:
 
-> **ARENA BROWSER — REQUIRED WHEN THIS TASK NEEDS RENDERED/INTERACTIVE EVIDENCE.** Read AuditRepo `references/ARENA_BROWSER_READINESS.md`. First inspect the current OS, architecture, Node/npm, existing Playwright and browser. Reuse a working installation; otherwise install the supported isolated Arena stack under `/tmp/arena-browser` using the documented Chromium 153 / Playwright 1.64.1 bootstrap and the Debian 12 x86_64 library step only when applicable. Resolve the executable through `Chromium.executablePath()`. Run and pass the documented real smoke test before browser-dependent work. Do not modify project dependencies, do not retry the blocked Playwright CDN, do not copy `Chromium.args` wholesale or enable `--disable-web-security`. Then verify the assigned real routes/states and provide screenshots, console/network findings, versions and exact coverage limits. Chromium does not count as Firefox, WebKit or physical-device testing. If bootstrap is blocked, report the exact failure and continue only with work that does not falsely depend on browser evidence.
+> **ARENA BROWSER — REQUIRED WHEN THIS TASK NEEDS RENDERED/INTERACTIVE EVIDENCE.** Read AuditRepo `references/ARENA_BROWSER_READINESS.md`. First inspect the current OS, architecture, Node/npm, existing Playwright and browser. Reuse a working installation; otherwise install the supported isolated Arena stack under `/tmp/arena-browser` using the documented known-good Chromium 153 / Playwright 1.64.1 fallback only when no newer working stack is present; reuse a smoke-tested Chromium 158 + playwright-core setup when already available. Apply the Debian 12 x86_64 library step only when applicable. Resolve the executable through `Chromium.executablePath()`. Run and pass the documented real smoke test before browser-dependent work. Do not modify project dependencies, do not retry the blocked Playwright CDN, do not copy `Chromium.args` wholesale or enable `--disable-web-security`. Then verify the assigned real routes/states and provide screenshots, console/network findings, versions and exact coverage limits. Chromium does not count as Firefox, WebKit or physical-device testing. If bootstrap is blocked, report the exact failure and continue only with work that does not falsely depend on browser evidence.
 
 ## 10. Scope boundary
 
