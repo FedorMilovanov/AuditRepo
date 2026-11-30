@@ -94,6 +94,16 @@ AuditRepo also should not create a control-plane transaction larger than the pro
 
 See [`PROJECT_REGISTRY.md`](PROJECT_REGISTRY.md). For `gb-is-my-strength`, start at [`projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md`](projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md) and [`projects/gb-is-my-strength/DOC_MAP.md`](projects/gb-is-my-strength/DOC_MAP.md).
 
+## Arena MAX / environment readiness
+
+Reusable instructions for Arena-based multi-agent work and sandbox capability setup live in `references/`:
+
+- [Arena Collaborative Workflow (ACD)](references/ARENA_COLLABORATIVE_WORKFLOW.md) — MAX coordination, roles, bounded missions, review, freeze and integration.
+- [Arena MAX Environment Prompt](references/ARENA_MAX_ENVIRONMENT_PROMPT.md) — capability discovery, safe installation, resource-aware execution, persistence and evidence.
+- [Arena Browser Readiness](references/ARENA_BROWSER_READINESS.md) — browser-specific setup, smoke tests, egress limits and coverage claims.
+
+**Source of truth:** keep reusable Arena procedures here. Project repositories should link to the relevant instructions and add only project-specific constraints; do not copy divergent full versions into every repository.
+
 ## Prototype Lab
 
 Для сохраняемых экспериментальных макетов, сравнений Arena, независимых UI-эталонов и передачи проверенных решений в Product существует [Prototype Lab](references/PROTOTYPE_LAB.md). Прототипы не заменяют Product source/CI/deploy и не ведут вторую активную матрицу.
