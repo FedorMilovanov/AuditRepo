@@ -57,4 +57,5 @@ print(f"A (h1 + clarifying tail): {len(cat['A'])}")
 print(f"B (different statement):  {len(cat['B'])}")
 for r in cat['B']:
     print('   B:', r)
-json.dump(cat, open('g3_08_headline_h1.json', 'w'), ensure_ascii=False, indent=1)
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'g3_08_headline_h1.json')
+json.dump(cat, open(OUT, 'w'), ensure_ascii=False, indent=1)

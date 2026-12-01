@@ -518,7 +518,7 @@ aria-labelledby="summary-title-auto">`, а селектор `[data-speakable]` �
 | Файл | Содержимое |
 |---|---|
 | `evidence/sp7.py` / `evidence/sp7.json` | G3-01: скан 114 страниц, JSON-парсинг обеих форм схемы, по маршрутам `selectors` + `unmatched` |
-| `evidence/g3_08_headline_h1.py` / `.json` | G3-08: `headline` vs `<h1>` по 114 страницам, сорт A (19) и сорт B (7) |
+| `evidence/g3_08_headline_h1.py` / `evidence/g3_08_headline_h1.json` | G3-08: `headline` vs `<h1>` по 114 страницам, сорт A (19) и сорт B (7) |
 | `evidence/conv2.py` | §3.1: корректная TZ-сходимость approved-записей, 78/78 |
 | `evidence/edmeta.py` | реестр vs dist по форматам дат |
 | `evidence/pf3.py` / `evidence/pf3.json` | §2: покрытие `data-pagefind-body` с пропуском hidden/aria-hidden |
@@ -526,4 +526,4 @@ aria-labelledby="summary-title-auto">`, а селектор `[data-speakable]` �
 | `evidence/card.py` / `evidence/cardinality.json` | §2: кардинальность, все ложные |
 | `evidence/wpm.json` / `evidence/slot3.json` | §3.5: wpm слота 3 |
 | `evidence/social_meta.py` / `evidence/social_meta.json` | §2a (W65-01…03): разбор `<meta>` без зависимости от порядка атрибутов, 114 маршрутов |
-| `evidence/count_assertions.py` / `.json` | волна 65: заголовок обещает N пунктов ↔ реально отрисовано |
+| `evidence/count_assertions.py` / `evidence/count_assertions.json` | волна 65: заголовок обещает N пунктов ↔ реально отрисовано |
