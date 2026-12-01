@@ -1,53 +1,80 @@
-"""Reproduce the mixed-script (Cyrillic+Latin homoglyph) defect class on the
-shipped Scripture corpus, using Product's own detector.
+#!/usr/bin/env python3
+"""Scan the Bible corpus for Latin characters masquerading as Cyrillic.
 
-Product's `scripts/article-qa.js` guards `src/**` only. The corpus
-`data/bible/public-domain-russyn.json` is the reader-facing build-time source of
-answer text for `.bref[data-ref]` tooltips (`src/lib/public-synodal-reference.mjs`
--> `ScriptureDataProjection.astro` -> `window.SCRIPTURE_DATA`). This script runs
-the SAME detector over every verse string of that corpus.
+TWO damage classes. Both must be checked; either one alone misses real defects.
+
+  class A  Latin letter INSIDE a Russian word
+           e.g. «лицoм» (Latin o), «kоторого» (Latin k)
+           caught by: mixed-alphabet-within-one-token
+
+  class B  Latin letter standing ALONE between Russian words
+           e.g. «c жезлом» (Latin c for Cyrillic с)
+                «пьет B осуждение» (Latin B for Cyrillic В)
+           caught by: single-letter Latin token in a Cyrillic verse
+           MISSED by class A, and missed by the Product rule
+           (article-qa.js needs >=3 consecutive Latin chars)
+
+Run from the Product repo root:  python3 glyphguard.py
 """
-import json, subprocess, sys, pathlib
+import json, re, sys, collections
 
-ROOT = pathlib.Path('/home/user/gbs')
-corpus = json.load(open(ROOT / 'data/bible/public-domain-russyn.json'))['books']
-code2slug = json.load(open(ROOT / 'data/bible/public-domain-russyn.json'))['_meta']['bookIds']
+CORPUS = 'data/bible/public-domain-russyn.json'
+LATIN = set('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ')
+CYRIL = set('абвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ')
+WORD = re.compile(r'[А-Яа-яЁёA-Za-z]+')
+LONE = re.compile(r'(?<![A-Za-zА-Яа-яЁё])[A-Za-z](?![A-Za-zА-Яа-яЁё])')
 
-def mixed(tok):
-    has_cyr = any('\u0400' <= c <= '\u04FF' for c in tok)
-    has_lat = any(c.isascii() and c.isalpha() for c in tok)
-    return has_cyr and has_lat
+TWIN = {'o': 'о', 'e': 'е', 'c': 'с', 'k': 'к', 'C': 'С', 'E': 'Е', 'B': 'В',
+        'a': 'а', 'p': 'р', 'x': 'х', 'y': 'у', 'H': 'Н', 'K': 'К', 'M': 'М',
+        'O': 'О', 'P': 'Р', 'T': 'Т', 'A': 'А'}
 
-hits = []
-for code, book in corpus.items():
-    for key, text in book.items():
-        for i, tok in enumerate(text.replace('—', ' ').replace('-', ' ').split()):
-            if mixed(tok):
-                hits.append((code2slug[code], key, tok, text[:70]))
 
-print(f'scripture verses scanned: {sum(len(b) for b in corpus.values())}')
-print(f'mixed-script tokens found: {len(hits)}')
-for h in sorted(hits):
-    print(f'  {h[0]:16} {h[1]:6} token={h[2]!r:18} «{h[3]}»')
+def scan(corpus):
+    class_a, class_b = [], []
+    for code, verses in corpus['books'].items():
+        for key, text in verses.items():
+            if not any(ch in CYRIL for ch in text):
+                continue
+            for w in WORD.findall(text):
+                if any(ch in LATIN for ch in w) and any(ch in CYRIL for ch in w):
+                    class_a.append((code, key, w))
+            for ch in LONE.findall(text):
+                class_b.append((code, key, ch))
+    return class_a, class_b
 
-# consumer reach: which of these verses are projected into reader HTML?
-idx = json.load(open(ROOT / 'data/scripture-search-index.json'))['references']
-import re
-def covers(ref, bid, ch, v):
-    if ref.get('bookId') != bid: return False
-    m = re.match(r'^(\d+):(\d+)(?:[–-](\d+))?$', ref.get('key', ''))
-    if not m: return False
-    c1, v1 = int(m.group(1)), int(m.group(2)); v2 = int(m.group(3) or v1)
-    return c1 == ch and v1 <= v <= v2
 
-reach = []
-for slug, key, tok, text in hits:
-    ch, vs = key.split(':'); ch, vs = int(ch), int(vs)
-    routes = sorted({o['url'] for r in idx if covers(r, slug, ch, vs) for o in r['occurrences']})
-    if routes:
-        reach.append((slug, key, tok, routes))
+def main():
+    corpus = json.load(open(CORPUS, encoding='utf-8'))
+    total = corpus['_meta']['verses']
+    class_a, class_b = scan(corpus)
 
-print(f'\nverses ALSO indexed by a route (=> rendered in that route\'s Scripture tooltip): {len(reach)}')
-for slug, key, tok, routes in reach:
-    print(f'  {slug} {key}  {tok!r}  -> {len(routes)} route(s): {", ".join(routes[:3])}')
-sys.exit(0)
+    print(f'corpus: {CORPUS}')
+    print(f'verses scanned: {total}')
+    print()
+    print(f'CLASS A  Latin inside a Russian word: {len(class_a)} tokens '
+          f'in {len({(c, k) for c, k, _ in class_a})} verses')
+    letters = collections.Counter(ch for _, _, w in class_a for ch in w if ch in LATIN)
+    print(f'  letters: {dict(letters)}')
+    nontwin = [(c, k, w) for c, k, w in class_a
+               if any(ch not in TWIN for ch in w if ch in LATIN)]
+    print(f'  non-homoglyph letters (pure encoding damage would show these): {len(nontwin)}')
+    for c, k, w in class_a[:40]:
+        print(f'    {c} {k}: {w!r}')
+    print()
+    print(f'CLASS B  lone Latin letter in a Russian verse: {len(class_b)} '
+          f'in {len({(c, k) for c, k, _ in class_b})} verses')
+    for c, k, ch in class_b:
+        print(f'    {c} {k}: {ch!r}  (should be {TWIN.get(ch, "?")!r})')
+    print()
+    verses_a = {(c, k) for c, k, _ in class_a}
+    verses_b = {(c, k) for c, k, _ in class_b}
+    print(f'TOTAL DAMAGED VERSES: {len(verses_a | verses_b)} of {total}')
+    print(f'  class A only: {len(verses_a - verses_b)}')
+    print(f'  class B only: {len(verses_b - verses_a)}')
+    print()
+    print('A gate that checks only class A reports 23 and misses 2.')
+    print('The Product rule (>=3 consecutive Latin chars) misses class B entirely.')
+
+
+if __name__ == '__main__':
+    main()

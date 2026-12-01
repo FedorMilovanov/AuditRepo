@@ -1,34 +1,40 @@
-scripture verses scanned: 31169
-mixed-script tokens found: 23
-  1ioanna          2:16   token='всe,'             «Ибо всe, что в мире: похоть плоти, похоть очей и гордость житейская, н»
-  1ioanna          2:18   token='познаeм'          «Дети! последнее время. И как вы слышали, что придет антихрист, и тепер»
-  1ioanna          3:19   token='узнаeм,'          «И вот, по чему узнаeм, что мы от истины, и успокаиваем пред Ним сердца»
-  1korinfyanam     6:19   token='kоторого'         «Не знаете ли, что тела ваши суть храм живущего в вас Святаго Духа, kот»
-  2korinfyanam     3:10   token='преимуществeнной' «То прославленное даже не оказывается славным с сей стороны, по причине»
-  2korinfyanam     9:9    token='вo'               «как написано: расточил, раздал нищим; правда его пребывает вo век.»
-  deyaniya         7:33   token='cтоишь,'          «И сказал ему Господь: сними обувь с ног твоих, ибо место, на котором т»
-  deyaniya         8:2    token='Cтефана'          «Cтефана же погребли мужи благоговейные, и сделали великий плач по нем.»
-  iizikil          1:12   token='лицoм'            «И шли они, каждое в ту сторону, которая пред лицoм его; куда дух хотел»
-  iizikil          2:4    token='лицoм'            «И эти сыны с огрубелым лицoм и с жестоким сердцем; к ним Я посылаю теб»
-  iizikil          3:9    token='лицoм'            «Как алмаз, который крепче камня, сделал Я чело твое; не бойся их и не »
-  kolossyanam      2:16   token='cубботу:'         «Итак никто да не осуждает вас за пищу, или питие, или за какой-нибудь »
-  kolossyanam      2:17   token='Eто'              «Eто есть тень будущего, а тело - во Христе.»
-  kolossyanam      3:13   token='кo'               «снисходя друг кo другу и прощая взаимно, если кто на кого имеет жалобу»
-  malahiya         3:14   token='лицoм'            «Вы говорите: “тщетно служение Богу, и что пользы, что мы соблюдали пос»
-  malahiya         3:16   token='лицoм'            «Но боящиеся Бога говорят друг другу: “внимает Господь и слышит это, и »
-  plach-ieremii    2:19   token='лицoм'            «Вставай, взывай ночью, при начале каждой стражи; изливай, как воду, се»
-  plach-ieremii    3:35   token='лицoм'            «когда неправедно судят человека пред лицoм Всевышнего,»
-  pritchi          17:24  token='лицoм'            «Мудрость - пред лицoм у разумного, а глаза глупца - на конце земли.»
-  sofoniya         1:7    token='лицoм'            «Умолкни пред лицoм Господа Бога! ибо близок день Господень: уже пригот»
-  sudey            11:11  token='лицoм'            «И пошел Иеффай со старейшинами Галаадскими, и народ поставил его над с»
-  sudey            13:20  token='лицoм'            «Когда пламень стал подниматься от жертвенника к небу, Ангел Господень »
-  sudey            6:22   token='лицoм'            «И увидел Гедеон, что это Ангел Господень, и сказал Гедеон: увы мне, Вл»
+corpus: data/bible/public-domain-russyn.json
+verses scanned: 31169
 
-verses ALSO indexed by a route (=> rendered in that route's Scripture tooltip): 7
-  sudey 6:22  'лицoм'  -> 1 route(s): /articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/
-  1korinfyanam 6:19  'kоторого'  -> 6 route(s): /articles/kod-da-vinchi/, /articles/podrostok-za-kadrom-dvoynaya-zhizn/, /articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/
-  kolossyanam 2:17  'Eто'  -> 1 route(s): /articles/dzhon-gill-chast-4-ekzeget/
-  kolossyanam 3:13  'кo'  -> 1 route(s): /articles/podrostok-za-kadrom-dvoynaya-zhizn/
-  1ioanna 2:16  'всe,'  -> 3 route(s): /articles/chto-bibliya-nazyvaet-serdcem/, /articles/serdce-spravochnik/, /articles/skrytye-idoly-serdca/
-  1ioanna 2:18  'познаeм'  -> 1 route(s): /hard-texts/otstuplenie-ot-very-iuda-evreyam-6/
-  1ioanna 3:19  'узнаeм,'  -> 3 route(s): /articles/chto-bibliya-nazyvaet-serdcem/, /articles/serdce-spravochnik/, /articles/sovest-vnutrenniy-sud/
+CLASS A  Latin inside a Russian word: 23 tokens in 23 verses
+  letters: {'o': 14, 'c': 2, 'C': 1, 'k': 1, 'e': 4, 'E': 1}
+  non-homoglyph letters (pure encoding damage would show these): 0
+    JDG 6:22: 'лицoм'
+    JDG 11:11: 'лицoм'
+    JDG 13:20: 'лицoм'
+    PRO 17:24: 'лицoм'
+    LAM 2:19: 'лицoм'
+    LAM 3:35: 'лицoм'
+    EZK 1:12: 'лицoм'
+    EZK 2:4: 'лицoм'
+    EZK 3:9: 'лицoм'
+    ZEP 1:7: 'лицoм'
+    MAL 3:14: 'лицoм'
+    MAL 3:16: 'лицoм'
+    ACT 7:33: 'cтоишь'
+    ACT 8:2: 'Cтефана'
+    1CO 6:19: 'kоторого'
+    2CO 3:10: 'преимуществeнной'
+    2CO 9:9: 'вo'
+    COL 2:16: 'cубботу'
+    COL 2:17: 'Eто'
+    COL 3:13: 'кo'
+    1JN 2:16: 'всe'
+    1JN 2:18: 'познаeм'
+    1JN 3:19: 'узнаeм'
+
+CLASS B  lone Latin letter in a Russian verse: 2 in 2 verses
+    1CO 4:21: 'c'  (should be 'с')
+    1CO 11:29: 'B'  (should be 'В')
+
+TOTAL DAMAGED VERSES: 25 of 31169
+  class A only: 23
+  class B only: 2
+
+A gate that checks only class A reports 23 and misses 2.
+The Product rule (>=3 consecutive Latin chars) misses class B entirely.

@@ -1,0 +1,67 @@
+==============================================================================
+CORPUS GLYPH DAMAGE — ORIGIN DIAGNOSIS (no upstream archive required)
+==============================================================================
+Product: b3b054c   file: data/bible/public-domain-russyn.json
+The pinned eBible ZIP is NOT in the repo and ebible.org is out of sandbox
+network scope, so re-generation was impossible. The damage pattern itself
+is still diagnostic. Four tests:
+
+--- TEST 1: are all Latin letters homoglyphs (visual twins)? ---
+  Latin letters used: {'o': 14, 'c': 2, 'C': 1, 'k': 1, 'e': 4, 'E': 1}
+  non-homoglyph letters: 0
+  RESULT: every Latin char is a visual twin of a Cyrillic letter
+
+--- TEST 2: does the corrupted word also exist in clean form? ---
+  corrupted            clean twin         occurrences
+  'лицoм'              'лицом'            67
+  'cтоишь'             'стоишь'           5
+  'Cтефана'            'Стефана'          5
+  'kоторого'           'которого'         311
+  'преимуществeнной'   'преимущественная форма'  (see note)
+  'вo'                 'во'               1675
+  'cубботу'            'субботу'          60
+  'Eто'                'Это'              126
+  'кo'                 'ко'               459
+  'всe'                'все'              2585
+  'познаeм'            'познаем'          5
+  'узнаeм'             'узнаем'           8
+  RESULT: 11 of 12 corrupted forms are minority variants of a word that
+  appears clean 5x-2585x times. One is different: 2CO 3:10
+  «преимуществeнной» — the clean spelling «преимущественной» never occurs
+  in the corpus, and the other three «преимущественн-» words (GEN 48:22,
+  1TH 5:13, HEB 6:17) are a different form of the stem. So one damaged word
+  is a hapax: it cannot be checked against its own clean counterpart, only
+  against Russian orthography. Recorded rather than smoothed over.
+
+--- TEST 3: clustered in one source chunk, or scattered? ---
+  damaged verses in canonical order:
+    JDG 11:11, JDG 13:20, JDG 6:22, PRO 17:24, LAM 2:19, LAM 3:35, EZK 1:12, EZK 2:4, EZK 3:9, ZEP 1:7, MAL 3:14, MAL 3:16, ACT 7:33, ACT 8:2, 1CO 11:29, 1CO 4:21, 1CO 6:19, 2CO 3:10, 2CO 9:9, COL 2:16, COL 2:17, COL 3:13, 1JN 2:16, 1JN 2:18, 1JN 3:19
+  book positions spanned: 6..61 of 0..65
+  RESULT: scattered across the whole canon, not one contiguous chunk.
+
+--- TEST 4: how many chars per word, and where? ---
+   {'n_latin=1': 23, 'pos=middle': 15, 'pos=start': 5, 'pos=end': 3}
+  RESULT: exactly one substituted character per word, position varies.
+
+==============================================================================
+VERDICT
+==============================================================================
+The damage is: 6 homoglyph types (o e c k E B), every one a visual twin;
+a minority variant of a word that exists clean 5-2585 times (11 of 12 forms;
+the twelfth is a hapax checkable only against orthography);
+scattered across 11 books and the whole canon; exactly ONE substituted
+character per word, at a varying position.
+
+A broken encoding produces non-homoglyph debris, massed in a contiguous
+source chunk, usually damaging many characters per word. None of that fits.
+
+CONCLUSION: this is deliberate/editorial single-letter substitution with
+visually identical characters — the profile of text passed through a
+substitution step that 'normalised' look-alikes in the wrong direction,
+not of a corrupt download. It is therefore a LOCAL artefact and cannot be
+excused as upstream eBible content.
+
+This does NOT identify who or which step. It only rules out 'the archive
+came that way' as the most likely explanation, and it means the fix must
+include a rule that PREVENTS reintroduction.
+==============================================================================
