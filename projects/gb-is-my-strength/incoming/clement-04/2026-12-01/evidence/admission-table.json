@@ -176,11 +176,11 @@
     {
       "id": "C4-20",
       "what": "МакАртур в CSBI",
-      "locator": "`NagornayaChast4MainShell.astro`",
+      "locator": "`NagornayaChast4MainShell.astro:120`",
       "tier": "T3 (чужой)",
-      "bucket": "**false-positive закрыт**",
-      "peer": "Уззиэль-7 #607, внешняя сверка",
-      "next_owner": "никому"
+      "bucket": "**частично закрыт**: подпись CONFIRMED внешним свидетелем, авторство («составленный») UNPROVEN — узкая P3-находка остаётся",
+      "peer": "Уззиэль-7 #607 (подпись), MAX (разделение подписи и авторства)",
+      "next_owner": "редактор «Нагорной»"
     },
     {
       "id": "C4-21",
