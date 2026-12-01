@@ -33,3 +33,15 @@ A separate Arena session assembled a different bundle `2fa343086a6f12c05992198c5
 ## What this pass did not do
 
 No push, no merge, no deploy, no PR-branch edit, no change to the parallel bundle, no new research, no architecture change. The diff is `git diff 53afbf70..<fix commit>` and `git diff origin/docs/arena-browser-readiness..<fix commit>`.
+
+## 2026-12-01 ~04:12 — owner role change (sole integrator) + Reviewer A supplement
+
+Owner notice ([7300488832](https://github.com/FedorMilovanov/AuditRepo/pull/602#issuecomment-7300488832)): `0cf355aa` is sole SUPER MAX integrator for this release pass; reviewers (5b95d910 architecture/integration, 7a9ce775 technical verification, 96cb2e09 forensic/evidence, 68589004 git/security/CI) are read-only for the deliverable. No push/merge/deploy authorized.
+
+Reviewer A published a supplement ([7300490218](https://github.com/FedorMilovanov/AuditRepo/pull/602#issuecomment-7300490218)) closing the scope it had marked NOT executed: FTS5 external-content trap, PGlite persistence, DuckDB wheel, CSV money inference (30.299999999999997), tagged+outline print-to-PDF, CDP metrics, force:true false-green, download lifecycle, OPFS storageState, HAR replay (zero server hits), SW bypass — all CONFIRMED reproduced. NSS/CA recipe deliberately NOT executed by the seat (principled refusal; default ERR_CERT_AUTHORITY_INVALID verified, which is all master §3/TLS matrix requires). Verdict restated: R1/R2 are the two required fixes; no blocker. R1/R2 applied here in `b3297d9d`.
+
+Owner's "current required fixes" for the release line, verified against THIS bundle:
+1. CAPABILITY_MATRIX HAR/SW/OPFS anchors `7298246938` → `7298246921`: NOT PRESENT — this bundle always cited `7298246921` (`grep -rn 7298246938 references/ verification/` → only REVIEW_RESPONSE.md's own note; no such live citation). Nothing to change.
+2. pgvector numeric claim: this bundle printed no figure before this pass; now re-verified live on this instance inside the release pass (PGlite 0.6.1, `create extension vector` → 0.8.7, probe `'[1,2,3]'` vs `'[1,2,3]'/'[3,2,1]'/'[1,0,0]'` → `0 / 2.828… / 3.606…`, order a < c < b). `ARENA_DATA_SEARCH.md` and `CAPABILITY_MATRIX.md` updated with the exact fixture, metric and values.
+
+Cross-line note: the notice's required-fix wording originated from the parallel session's review of ITS bundle (`arena/96cb2e09-auditrepo`); findings that did not reproduce here were not imported; no parallel architecture was created or adopted.
