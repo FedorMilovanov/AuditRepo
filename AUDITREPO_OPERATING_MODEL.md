@@ -1,6 +1,6 @@
 # AuditRepo Operating Model
 
-**Shared workstation execution:** [LOCAL_EXECUTION_RESOURCE_PROTOCOL.md](LOCAL_EXECUTION_RESOURCE_PROTOCOL.md) is mandatory for local/remote execution and complements this evidence model; it does not supersede Product or research authority.
+**Shared execution and tool selection:** [LOCAL_EXECUTION_RESOURCE_PROTOCOL.md](LOCAL_EXECUTION_RESOURCE_PROTOCOL.md) is mandatory for all agents and repositories. It defines resource discipline and the API-first / justified-browser rule (UI when the UI is the evidence); it complements this evidence model and does not supersede Product or research authority.
 
 ## ENGINEERING FIRST — общий принцип работы
 
