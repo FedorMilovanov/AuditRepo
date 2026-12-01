@@ -43,6 +43,22 @@ test -d /tmp/arena-browser/node_modules/@sparticuz/chromium && echo "SPARTICUZ_C
 
 Reuse an already working browser and Playwright installation if versions and a smoke test confirm they work. Both `playwright` and `playwright-core` can provide the Playwright API; `playwright-core` is appropriate when the browser executable is supplied explicitly (as with `@sparticuz/chromium`). Inspect the actual installed package and version rather than assuming which package is present. Do not reinstall blindly. If a browser exists but cannot launch, capture the exact launch error before choosing a repair.
 
+### 2.1 Find an existing browser stack that is not on PATH
+
+A missing `chromium` shell command does not prove that no browser is available. The browser may be supplied by an npm package and launched only through its resolved executable path.
+
+Check the known isolated prefix and package resolution before installing:
+
+```bash
+npm ls --prefix /tmp/arena-browser --depth=0 2>/dev/null || true
+node -e 'for (const p of ["playwright","playwright-core","@sparticuz/chromium"]) { try { console.log(p, require.resolve(p, { paths: ["/tmp/arena-browser"] })) } catch {} }'
+for d in /tmp/arena-browser /tmp/al2023libs /ms-playwright /root/.cache/ms-playwright /home/oai/share; do
+  [ -e "$d" ] && ls -ld "$d"
+done
+```
+
+Only inspect these bounded locations; do not recursively scan the entire filesystem. If the package resolves, inspect its exact installed version and run the smoke test. Do not infer the browser version from the package version.
+
 ## 3. Supported Arena Chromium bootstrap
 
 The reproducible pinned fallback below was verified for **Chromium 153.0.8010.0** using `@sparticuz/chromium@153.0.0` and `playwright@1.64.1` in the Arena sandbox. It is a known-good fallback, not a requirement to downgrade a newer working installation.
@@ -107,7 +123,7 @@ try {
   if (title !== "Arena smoke" || text !== "Arena browser ready") {
     throw new Error("Browser smoke assertion failed");
   }
-  console.log(JSON.stringify({ ok: true, title, text, screenshot: "/tmp/arena-browser/smoke.png" }));
+  console.log(JSON.stringify({ ok: true, browserVersion: browser.version(), title, text, screenshot: "/tmp/arena-browser/smoke.png" }));
 } finally {
   await browser.close();
 }
