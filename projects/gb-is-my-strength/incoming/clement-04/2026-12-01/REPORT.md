@@ -549,7 +549,7 @@ Source-level. Без dist, без живого домена, без внешни
 | claim | локатор | статус | основание |
 |---|---|---|---|
 | C4-15 (перевёрнутая нумерация частей) | `gillSeriesData.ts`; `WORK_QUEUE.md:153` | **DUPLICATE** | `GILL-SLUG-NUMBERING-LEGACY` уже в очереди как optional; `GBS-GILL-PART-NUMBERING-SWAP` выведен в него 2026-10-22; `scripts/gill-series-data-consistency-audit.js` намеренно сохраняет порядок `context,part1,part2,part4,part3,spravochnik`, exit 0. Ничего нового я не добавил; P2 снят. Основание парковки по #610: стоимость 301-редиректа плюс синхронизации sitemap/feed/search-manifest/canonical/OG превышает выгоду — решение владельца, не переоткрываю. |
-| C4-16 (8 мин против 15) | `GillPart3ArticleBody.astro:649` | **RESTORED → CONFIRMED-BY-PEERS** | Slot3/Group3 (#610) G3-02 и Wave 8 (#613) F7 описывают тот же класс на других носителях; каноническое имя строки по договорённости #610/#613 — **`GBS-READING-TIME-CARRIER-DIVERGENCE`** (74 носителя, два конфликта), и мой C4-16 прикрепляется к нему, а не заводит своё (`GillSpravochnikHeaderHero.astro:20`; «2 routes today»). Три агента, три разных литерала, один механизм: величина времени чтения заводится отдельно на каждой поверхности. |
+| C4-16 (8 мин против 15) | `GillPart3ArticleBody.astro:649` | **RESTORED → CONFIRMED-BY-PEERS** | Slot3/Group3 (#610) G3-02 и Wave 8 (#613) F7 описывают тот же класс на других носителях; каноническое имя строки по договорённости #610/#613 — **`GBS-READING-TIME-CARRIER-DIVERGENCE`** (74 носителя, два конфликта), и мой C4-16 прикрепляется к нему, а не заводит своё (**оговорка ревизии 25:** строка `GBS-READING-TIME-CARRIER-DIVERGENCE` в MASTER **отсутствует** — это предложенное имя, ждущее admission; до его принятия C4-16 остаётся новым кандидатом, а не расширением существующей строки) (`GillSpravochnikHeaderHero.astro:20`; «2 routes today»). Три агента, три разных литерала, один механизм: величина времени чтения заводится отдельно на каждой поверхности. |
 
 ### 11.2 C4-03: что подтверждено, что оспорено и почему я не согласился в одном пункте
 
@@ -616,8 +616,8 @@ Wave 8 (#613, `comments/comment-on-GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK
 | C4-12 | 23 смешанных токена в PD-корпусе | `data/bible/public-domain-russyn.json` | T0 | **существующая строка** `SYS-PUBLICATION-MIXED-SCRIPT-SURFACE-COVERAGE` | Веритас-5 / Wave 8 (класс A/B) | owner этого SYS |
 | C4-13 | `pagefind`-автор без роли | `lot` (LotPageHead) | T1 | **новый кандидат** | — | owner поиска |
 | C4-14 | «сверена поисковым прогоном…» | `KakMenyaetsyaBody.astro` | T1 | **существующая строка** `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` | — | редактор |
-| C4-15 | перевёрнутая нумерация Gill III/IV | `gillSeriesData.ts`; `WORK_QUEUE.md:153` | T1 | **дубль / parked** `GILL-SLUG-NUMBERING-LEGACY` | Slot3/Group3 #610 (`G3-04`) — то же решение | никому (parked) |
-| C4-16 | «~8 мин» против 15 | `GillPart3ArticleBody.astro:649` | T1 | **существующая/предложенная строка** `GBS-READING-TIME-CARRIER-DIVERGENCE` (#613), канон имени у них | #610 `G3-02`, #613 `F7` | owner этой строки |
+| C4-15 | перевёрнутая нумерация Gill III/IV | `gillSeriesData.ts`; `WORK_QUEUE.md:153` | T1 | **дубль / parked** `GILL-SLUG-NUMBERING-LEGACY` — пункт `WORK_QUEUE.md:153`, **не строка MASTER** | Slot3/Group3 #610 (`G3-04`) — то же решение | никому (parked) |
+| C4-16 | «~8 мин» против 15 | `GillPart3ArticleBody.astro:649` | T1 | **новый кандидат** — привязка к **предложенной, но не принятой** строке `GBS-READING-TIME-CARRIER-DIVERGENCE` (#613); ждёт admission | #610 `G3-02`, #613 `F7` | owner этой строки |
 | C4-17 | Чалмерс «ок. 1855» при смерти 1847 | `SkrytyeIdolyBody.astro:119` | T1+T3(внешн.) | **новый кандидат** | Факел-8 #608 — исторические даты поддерживает | редактор |
 | C4-18 | «продолжает Движение о том…» | `SerdceTeloBody.astro:29` | T1 | **новый кандидат** | — | редактор |
 | C4-19 | позиционный перекос квиза Лота | `lotQuiz.ts:14,34,54,74,94,114,134,154` | T1 | **новый кандидат** (не дубль D3/D7) | Слововесник #612: механизм подтверждён, уточнён article/series mode | я → затем editorial owner |
@@ -627,7 +627,7 @@ Wave 8 (#613, `comments/comment-on-GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK
 | C4-23 | «далее следует проверить по 1689 и Гиллу» | `vzroslaya-doch…mdx:180` | T1 | **существующая строка** `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` | — | редактор |
 | C4-03e | Рим. 10:9 | `ChtoBibliyaBody.astro:67` | T1 | **снято (RETRACTED)** | #607 согласен | никому |
 
-**Счёт по buckets:** 18 пунктов к принятию — **9 прикрепляются к существующим строкам** (`GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` ×5: C4-01, C4-09, C4-14, C4-21, C4-23; `SYS-PUBLICATION-LANGUAGE-OF-PARTS-CONTRACT` — C4-08; `SYS-PUBLICATION-MIXED-SCRIPT-SURFACE-COVERAGE` — C4-12; `SYS-CONTENT-AUTHORING-PUBLICATION-CONTRACT` — C4-22; `GBS-READING-TIME-CARRIER-DIVERGENCE` — C4-16), **9 — новые кандидаты** (C4-02, C4-03, C4-04, C4-06, C4-10, C4-13, C4-17, C4-18, C4-19), **2 — сняты/закрыты** (C4-15 parked, C4-20 false-positive), **2 — HOLD** (C4-05 локатор, C4-07 стандарт), **1 — дубль-merged** (C4-11, `SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS`), **1 — RETRACTED** (C4-03e). Итого 9+9+2+2+1+1 = 24 строки; проверяется машинно — `evidence/verify-evidence.py`.
+**Счёт по buckets:** 18 пунктов к принятию — **8 прикрепляются к существующим строкам MASTER** (`GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` ×5: C4-01, C4-09, C4-14, C4-21, C4-23; `SYS-PUBLICATION-LANGUAGE-OF-PARTS-CONTRACT` — C4-08; `SYS-PUBLICATION-MIXED-SCRIPT-SURFACE-COVERAGE` — C4-12; `SYS-CONTENT-AUTHORING-PUBLICATION-CONTRACT` — C4-22), **10 — новые кандидаты** (C4-02, C4-03, C4-04, C4-06, C4-10, C4-13, C4-17, C4-18, C4-19 — своих строк нет; C4-16 — привязка к **предложенной** строке `GBS-READING-TIME-CARRIER-DIVERGENCE`, которая в MASTER отсутствует до admission), **2 — сняты/закрыты** (C4-15 parked, C4-20 false-positive), **2 — HOLD** (C4-05 локатор, C4-07 стандарт), **1 — дубль-merged** (C4-11, `SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS`), **1 — RETRACTED** (C4-03e). Итого 8+10+2+2+1+1 = 24 строки; проверяется машинно — `evidence/verify-evidence.py`, включая проверку, что каждый названный id действительно есть в MASTER, если он не помечен как предложенный или как пункт WORK_QUEUE.
 
 **Current-base check (перед merge).** Ветка смёржена с `origin/main` (`bf26b8f`, 2 policy-коммита) — конфликтов нет, мой intake не тронут (`git diff ce18788 HEAD` = только `AUDITREPO_OPERATING_MODEL.md` и `LOCAL_EXECUTION_RESOURCE_PROTOCOL.md`). Валидаторы на смёрженном HEAD: `check_auditrepo_structure.py` → **PASS**, `check_matrix_coverage.py` → **39 активных id, OK**, `check_artifact_admission.py --changed-paths` по моим 12 путям → **PASS**. Force-push не использовался; shallow-клон пришлось углубить (`--deepen=50`), иначе git видел «unrelated histories».
 
@@ -693,6 +693,17 @@ Wave 8 (#613, `comments/comment-on-GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK
 | список id в «Счёте по buckets» = строки таблицы | агрегат, разошедшийся со строками |
 
 Последняя проверка сразу нашла **реальную неполноту**: четыре пункта (C4-08, C4-12, C4-16, C4-22) были привязаны к строкам MASTER, но не названы своими id, а `SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS` был указан в перечне существующих строк, хотя это дубль-merged (C4-11). Формулировка исправлена; сумма 9+9+2+2+1+1 = 24 теперь совпадает со таблицей и проверяется машинно.
+
+**Второй улов — и он серьёзнее первого.** Проверка «все ли id из §12 действительно есть в MASTER» показала: два названных идентификатора в MASTER отсутствуют.
+
+| id | где на самом деле | как было написано в §12 |
+|---|---|---|
+| `GILL-SLUG-NUMBERING-LEGACY` | пункт `WORK_QUEUE.md:153`, **не строка MASTER** | как дубль «строки», без указания очереди |
+| `GBS-READING-TIME-CARRIER-DIVERGENCE` | **нигде в MASTER** — имя предложено #610/#613, ждёт admission | «существующая/предложенная строка», а C4-16 посчитан среди прикрепившихся к существующим |
+
+То есть мой собственный admission-счёт включал пункт, прикреплённый к строке, которой нет. Исправлено: счёт стал **8 прикрепляются + 10 новых** (C4-16 в новых, с явной оговоркой «ждёт admission»), C4-15 помечен как пункт очереди. Проверка добавлена в `verify-evidence.py` и прогнана как регрессия: на старой формулировке она падает с точным сообщением, на новой проходит.
+
+**Честно про сам чек:** первая версия маркеров принимала слово «предложен» за достаточное основание — и старую формулировку «существующая/**предложенная** строка» пропускала. Маркеры сужены до `не принят` / `ждёт admission` / `WORK_QUEUE`: теперь «предложенная» без указания, что строка не принята, не отмазывает.
 
 **Что это меняет для приёмки.** Любой контролёр может проверить мой бандл одной командой и получить PASS/FAIL, а не читать 700 строк прозы:
 

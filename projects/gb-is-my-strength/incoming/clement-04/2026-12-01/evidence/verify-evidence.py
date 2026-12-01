@@ -43,6 +43,39 @@ def fail(msg: str, errors: list) -> None:
     errors.append(msg)
 
 
+MASTER = INTAKE.parents[2] / 'verified' / 'MASTER_BUG_MATRIX.md'
+MATRIX_ID = re.compile(r'\b(?:GBS|SYS|GILL)-[A-Z0-9-]{6,}\b')
+DECLARED_NOT_IN_MASTER = ('не принят', 'ждёт admission', 'WORK_QUEUE', 'not admitted')
+
+
+def check_matrix_citations(table_rows, errors):
+    """Every MASTER id named in a row must exist in MASTER unless the row says why not.
+
+    C4-16 originally attached itself to `GBS-READING-TIME-CARRIER-DIVERGENCE`, an id
+    proposed by a peer package and absent from MASTER; C4-15 duplicates a WORK_QUEUE
+    item, not a matrix row. Both were phrased as if the row existed. This check makes
+    that class visible instead of relying on a careful reader.
+    """
+    if not MASTER.is_file():
+        fail('MASTER_BUG_MATRIX.md not found; cannot verify citations', errors)
+        return
+    master = MASTER.read_text(encoding='utf-8')
+    for row in table_rows:
+        bucket = row.get('bucket', '')
+        locator = row.get('locator', '')
+        for ident in set(MATRIX_ID.findall(bucket)) | set(MATRIX_ID.findall(locator)):
+            if ident in master:
+                continue
+            declared = any(marker in bucket for marker in DECLARED_NOT_IN_MASTER) or \
+                any(marker in locator for marker in ('WORK_QUEUE.md',))
+            if not declared:
+                fail(
+                    f'{row["id"]}: cites {ident}, which is not in MASTER and is not '
+                    'declared as proposed or as a WORK_QUEUE item',
+                    errors,
+                )
+
+
 def main() -> int:
     errors = []
 
@@ -90,6 +123,8 @@ def main() -> int:
             errors,
         )
 
+    check_matrix_citations(table_rows, errors)
+
     counts_match = re.search(r'\*\*Счёт по buckets:\*\*(.+?)(?:\n\n|\Z)', section, re.S)
     if counts_match and table_ids:
         named = set(ID_IN_COUNTS.findall(counts_match.group(1)))
@@ -105,6 +140,7 @@ def main() -> int:
     print(f'jsonl records            : {len(records)} (unique ids '
           f'{len({r.get("id") for r in records})})')
     print(f'admission rows           : {len(table_rows)}')
+    print(f'MASTER citations checked : {MASTER.name if MASTER.is_file() else "MISSING"}')
     print(f'§12 ids                  : {len(report_ids)}')
 
     if errors:
