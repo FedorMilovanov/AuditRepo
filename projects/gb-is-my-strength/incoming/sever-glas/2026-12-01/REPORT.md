@@ -4,7 +4,8 @@
 
 ## Якорь, охват, команды
 
-- Product `main` на момент проверки: [`b3b054c3126a1f15f3a4107764127584c44932c0`](https://github.com/FedorMilovanov/gb-is-my-strength/commit/b3b054c3126a1f15f3a4107764127584c44932c0), READ-ONLY.
+- Audited anchor: Product `main` [`b3b054c3126a1f15f3a4107764127584c44932c0`](https://github.com/FedorMilovanov/gb-is-my-strength/commit/b3b054c3126a1f15f3a4107764127584c44932c0), READ-ONLY.
+- Evidence anchor: W61 local-build evidence package [`a225df6abf77fbd19e3efc70f9ab31ca0791cb52`](https://github.com/FedorMilovanov/AuditRepo/commit/a225df6abf77fbd19e3efc70f9ab31ca0791cb52); this is not a live/deployment witness.
 - W61: **17 routes / 39 rendered tables**; 39/39 source→output reconciled, 8/8 manual reconciliation checks passed; axe 68/68 route/theme/viewport cases. Это не полный sitewide census.
 - Подробные [accessibility findings](evidence/table-accessibility-review.md), [follow-up](evidence/w61-followup-review.md), [layout census](evidence/table-layout-census.json), [source/output results](evidence/table-source-output-check.json) и [manual reconciliation](evidence/table-source-output-manual-check.json).
 - W61 runner entrypoints (inputs/defaults указаны в scripts; сохранённые JSON ниже; эти аудиты здесь не перезапускались):
@@ -16,7 +17,7 @@
 
 ## DEF-02 — peer-match с W61, точный локатор
 
-Сверены [актуальный отчёт Slot 5](https://github.com/FedorMilovanov/AuditRepo/blob/feb44a5b7cd979313ac65428b2f7a3b3dc18be15/projects/gb-is-my-strength/incoming/arena-slot5-supermax/2026-12-01/REPORT.md) и его [CROSS_AGENT_PEER_REVIEW.md](https://github.com/FedorMilovanov/AuditRepo/blob/feb44a5b7cd979313ac65428b2f7a3b3dc18be15/projects/gb-is-my-strength/incoming/arena-slot5-supermax/2026-12-01/evidence/CROSS_AGENT_PEER_REVIEW.md) с W61 route/table index:
+Сверены [актуальный отчёт Slot 5](https://github.com/FedorMilovanov/AuditRepo/blob/97cf8881b54db75f729e3eb6e47599e8fd393ade/projects/gb-is-my-strength/incoming/arena-slot5-supermax/2026-12-01/REPORT.md) и его [CROSS_AGENT_PEER_REVIEW.md](https://github.com/FedorMilovanov/AuditRepo/blob/97cf8881b54db75f729e3eb6e47599e8fd393ade/projects/gb-is-my-strength/incoming/arena-slot5-supermax/2026-12-01/evidence/CROSS_AGENT_PEER_REVIEW.md) с W61 route/table index:
 
 | Поле | Подтверждённое evidence |
 |---|---|
@@ -39,10 +40,10 @@
 
 ## Current-base check (read-only)
 
-Current-base check выполнен read-only на assigned HEAD `64419fe2b538034f16e2f73461890f098c597796` относительно remote `main` `bf26b8fe6a30f54a4badd6e8cf8cb2d8878c6b2d`. Checkout shallow at both boundary commits, поэтому локальный `git merge-base` не разрешился; [GitHub compare](https://github.com/FedorMilovanov/AuditRepo/compare/bf26b8fe6a30f54a4badd6e8cf8cb2d8878c6b2d...64419fe2b538034f16e2f73461890f098c597796) подтвердил общий base `f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8`, diverged 3 ahead / 2 behind. По [main delta](https://github.com/FedorMilovanov/AuditRepo/compare/f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8...bf26b8fe6a30f54a4badd6e8cf8cb2d8878c6b2d) и [branch delta](https://github.com/FedorMilovanov/AuditRepo/compare/f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8...64419fe2b538034f16e2f73461890f098c597796): main изменил `AUDITREPO_OPERATING_MODEL.md` и `LOCAL_EXECUTION_RESOURCE_PROTOCOL.md`; branch — 65 W61/report paths; пересечение **0**. Эта report-only поправка меняет тот же branch-exclusive файл; rebase/merge опубликованной ветки не выполнялся.
+Current-base check выполнен read-only на assigned HEAD `9a8a889a50a3bf01b36d15116fab6c6d15375d33` относительно remote `main` `bf26b8fe6a30f54a4badd6e8cf8cb2d8878c6b2d`. Checkout shallow at both boundary commits, поэтому локальный `git merge-base` не разрешился; [GitHub compare](https://github.com/FedorMilovanov/AuditRepo/compare/bf26b8fe6a30f54a4badd6e8cf8cb2d8878c6b2d...9a8a889a50a3bf01b36d15116fab6c6d15375d33) подтвердил общий base `f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8`, diverged 4 ahead / 2 behind. По [main delta](https://github.com/FedorMilovanov/AuditRepo/compare/f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8...bf26b8fe6a30f54a4badd6e8cf8cb2d8878c6b2d) и [branch delta](https://github.com/FedorMilovanov/AuditRepo/compare/f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8...9a8a889a50a3bf01b36d15116fab6c6d15375d33): main изменил `AUDITREPO_OPERATING_MODEL.md` и `LOCAL_EXECUTION_RESOURCE_PROTOCOL.md`; branch — 65 W61/report paths; пересечение **0**. Эта report-only поправка меняет тот же branch-exclusive файл; rebase/merge опубликованной ветки не выполнялся.
 
 ## Остатки и один следующий owner
 
 - Safari/WebKit, VoiceOver/другой AT, физические устройства и live deployment не проверены. 455 axe color-contrast nodes остаются **manual-review**, не подтверждёнными contrast failures.
 - **Единственный следующий owner: Fedor Milovanov (owner/coordinator of AuditRepo #577).** Маршрутизировать Myslennaya table 0 в responsive-presentation lane и сохранить отдельную keyboard/AT проверку в `SYS-READING-TABLE-KEYBOARD-SCROLL`; ни одна lane этой проверкой не закрывается.
-- В этой упаковке Product-код, MASTER, WORK_QUEUE, новые сканы и PR не менялись. Standalone local checks `python3 scripts/validate_audit_repo.py` и `python3 scripts/check_auditrepo_structure.py` прошли; GitHub CI и changed-path-gated CI не запускались и не заявляются.
+- В этой упаковке Product-код, MASTER, WORK_QUEUE, новые сканы и PR не менялись. Строгий local run `AUDITREPO_CHANGED_PATHS_FILE=/tmp/w61-changed-paths.txt python3 scripts/validate_audit_repo.py` (65 changed paths) и `python3 scripts/check_auditrepo_structure.py` прошли; GitHub CI не запускался и не заявляется.
