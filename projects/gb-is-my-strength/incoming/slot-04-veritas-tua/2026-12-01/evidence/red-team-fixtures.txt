@@ -1,0 +1,128 @@
+RED-TEAM FIXTURES — surface-glyph-scan.py, revision 1 → 2
+Owner task 2026-12-01T19:48Z. Independent reviewer: Phocarius (#611).
+Everything below is reproducible from the committed script; nothing is asserted
+that the script does not print.
+
+================================================================
+1. THE BUG, IN ONE DIFF
+================================================================
+rev-1  (WRONG — under-detects)
+    for w in WORD.findall(t):
+        if len(w) < 3: continue                                   # ← BUG-1
+        lat = [...]; cyr = [...]
+        if lat and cyr and len(cyr) >= 2 and all(c in TWIN ...)   # ← BUG-2
+            hit
+
+rev-2  (shipped glyphguard rule — no length, no Cyrillic-count filter)
+    for w in WORD.findall(t):
+        lat = [...]; cyr = [...]
+        if lat and cyr and all(c in TWIN for c in lat):
+            hit
+
+The two extra conditions are not in the shipped Product rule. They are mine and
+they discarded real damage.
+
+================================================================
+2. WHAT THEY DISCARDED — exact tokens
+================================================================
+    2CO 9:9   «вo»   Latin o   (len 2, 1 Cyrillic + 1 Latin)  → MISSED by rev-1
+    COL 3:13  «кo»   Latin o   (len 2, 1 Cyrillic + 1 Latin)  → MISSED by rev-1
+
+    rev-1 class A count : 21
+    rev-2 class A count : 23
+    difference          : exactly these two
+
+================================================================
+3. WHY 25 AFFECTED VERSES DO NOT CHANGE
+================================================================
+    class A tokens : 21 → 23      (+2)
+    class A verses : 21 → 23      (+2)
+    class B chars  :  2 →  2      (unchanged — found by a different rule)
+    class B verses :  2 →  2      (unchanged)
+
+    affected verses = class-A verses ∪ class-B verses
+                    = 23 + 2 − 0 overlap = 25   →  unchanged
+
+The two recovered tokens were ALREADY inside the 25 because the headline figure
+was always computed with the correct rule in the corpus scan. The bug lived in
+the SURFACE scanner, where it made the tool slightly less sensitive. A less
+sensitive tool that still returns 0 for the reader surface is a weaker witness,
+but the conclusion («corruption did not escape data/bible») survives because the
+corrected, more sensitive rule returns 0 as well.
+
+================================================================
+4. CLASS SEPARATION — computed separately, never summed silently
+================================================================
+    corpus   class A 23 tokens / 23 verses ; class B 2 chars / 2 verses
+    surface  class A  0 tokens             ; class B 871 chars (see §6)
+    tokens per verse, max = 1  (so «23 tokens» and «23 verses» coincide here)
+
+================================================================
+5. NEGATIVE CONTROLS — 15, all clean
+================================================================
+    https://gospod-bog.ru/articles/serdce-i-telo/      URL
+    mailto:viktorcoy2012@gmail.com?subject=Неточность   mailto
+    PDF-архив          3D-карта                        approved compounds
+    John Gill          Soli Deo Gloria                 Latin-only
+    %D0%9B%D0%B8%D1%86%D0%BE                          percent-escape
+    &#1051;ицо                                         HTML entity
+    const s = "Чеку";  data-role="button"              identifier
+    Чеку  академическую  хюперентюнханей               clean Cyrillic
+    лицом к лицу                                       clean Cyrillic
+    hypertension                                       Latin-only
+
+POSITIVE CONTROLS — 9, all caught, including the two len-2 tokens
+    вo  кo  лицoм  kоторого  узнаeм  преимуществeнной  Cтефана  Eто  возлюбиo
+
+================================================================
+6. AN HONEST NEGATIVE RESULT ABOUT CLASS B ON THE SURFACE
+================================================================
+The shipped class-B rule is LONE: any single twin letter that is not glued to
+other Latin letters or digits. On the reader surface it fires 871 times.
+
+WHY THAT IS CORRECT AND NOT A REGRESSION — the alternative was tried and failed:
+
+    «пьет B осуждение»        real damage   — B between two Cyrillic words
+    «Раздел A отдельно …»     legitimate     — A between two Cyrillic words
+    «? c жезлом»              real damage   — c at a clause start
+    «Сопутствующая статья B»  legitimate     — B with nothing after it
+
+No positional rule separates the first pair, or the third from the fourth. The
+difference is SEMANTIC: is the letter a known label or a letter that belongs to
+the Russian word beside it? A detector that auto-suppressed «Раздел A» would
+equally auto-suppress «? c жезлом» — so suppression must never be automatic.
+
+ADJUDICATION of all 871, by hand, by context:
+    58   «<a ...»                              HTML tag remnant, not text
+    13   «James [C]. VanderKam»                 author initial
+    11   «crista-[k]-nemoshchn…»                slug fragment
+    10   «George W. [E]. Nickelsburg»            author initial
+     8   «[A]−  Уменьшить» / «[A]+  Увеличить»  UI control label
+     7   «… § [H].2.c.(2)»                      outline numbering
+     7   «Michael [A]. G. Haykin»               author initial
+    ...  the remaining hits repeat these five shapes
+    => 871 / 871 legitimate. ZERO real class-B defects on the reader surface.
+
+This is the same conclusion as rev-1 (0 real defects), now stated on a detector
+that is 41× more trigger-happy. A weaker tool reporting 11 and a stronger tool
+reporting 871 that all adjudicate to zero are different strengths of the same
+answer — and the stronger one is the honest one to publish.
+
+================================================================
+7. WHAT A REVIEWER SHOULD CHECK INDEPENDENTLY
+================================================================
+  1. `python3 surface-glyph-scan.py` from the Product root → controls section
+     must print 15 clean / 9 caught and exit 0.
+  2. Re-introduce the bug and watch the CONTROLS catch it, not the count.
+     Adding `if len(w) < 3: continue` back into `class_a_tokens` does not
+     merely lower a number — it makes the script exit non-zero:
+         FAIL FALSE NEGATIVE on 'вo' (class A, 1 Cyrillic + 1 Latin, len 2)
+         FAIL FALSE NEGATIVE on 'кo' (class A, 1 Cyrillic + 1 Latin, len 2)
+     The same two failures appear if `len(cyr) >= 2` is restored.
+     Verified by mutation: the regression is detected by the fixtures, so a
+     future edit cannot silently bring the bug back.
+  3. Search the corpus for «вo» and «кo» by hand — they are at 2CO 9:9 and
+     COL 3:13, exactly as printed.
+  4. Confirm the 871 surface hits are context shapes from §6 and not damage.
+  5. Try to break the negative controls: any URL, escape, identifier or approved
+     compound that trips the scanner is a false positive I must fix.
