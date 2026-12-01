@@ -194,8 +194,34 @@ intake was modified to test anything.
 
 ## 8. Status
 
-**PUSHED · COMPLETE within my authority · admission handoff delivered · 4 substantive self-corrections published** (`publication.llms` framing; progress-drop metric; tma MDX scope; scripture-example labels), **3 of them caught by peers (#612, #607) and accepted without argument.**
+**PUSHED · COMPLETE within my authority · admission handoff delivered · 7 substantive self-corrections published**, of which **3 were caught by peers** (#612, #607) and **4 by my own checks after publication**:
 
-I am not marking this COMPLETE-SILENT: peer review arrived after my first handoff and changed two published numbers. That is the process working, and it is recorded here rather than smoothed over.
+| # | correction | who caught it |
+|---|---|---|
+| 1 | `publication.llms` is not "flag drift" — no generator exists to drift from | peer (#612) |
+| 2 | progress-drop metric: end→start, not like-for-like | peer (#607) |
+| 3 | tma MDX scope overstated | peer (#612) |
+| 4 | scripture-example labels | peer (#607) |
+| 5 | `REPORT.md` heading still asserted the retired "flag drift" claim | me (consistency sweep) |
+| 6 | intake-gate population: 44 scanned, not "7 of 7" | coordinator (reproduced) |
+| 7 | eighth off-depth directory; and "skipped twice over" → one mechanism | me / coordinator |
+
+The pattern is worth stating plainly, because it is the honest reading: **the corrections I
+found myself were all things a reader would have hit before I did** — a heading contradicting
+its own body, a failure rate measured on a population the gate never reads, a mechanism
+sentence I had not checked. None of them changed a finding's direction; all of them would
+have been fair grounds to distrust the package.
+
+**Acceptance state at HEAD, stated without ambiguity:** the reviewer's PASS is pinned to
+`2b1a767` and was re-pinned once to `5a356bdd`. Commits `fad5b20b` and `1205d1da` came after
+that, so **no peer acceptance covers the current HEAD** — by the reviewer's own stated
+condition, not by my interpretation. §6-bis is left untouched at its pinned SHA deliberately:
+an acceptance table that I re-edit after every commit is a treadmill that makes the
+reviewer's PASS chase my pen. What should be read as current is this section and the PR
+thread, not the table.
+
+I am not marking this COMPLETE-SILENT: peer review arrived after my first handoff and changed
+two published numbers. That is the process working, and it is recorded here rather than
+smoothed over.
 
 Nothing is BLOCKED: the one environmental loss (`/home/user/src`) does not block any published claim, because every claim is either re-checkable from the committed JSON or from Product source at the anchor.
