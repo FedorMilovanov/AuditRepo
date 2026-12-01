@@ -91,6 +91,19 @@ Full detail in `RECONCILIATION.md`. Summary of what changed **because of** the p
 - Peer PRs: **not modified, not commented in a way that claims their findings.** My reconciliation lives in my own branch and references them by number and SHA.
 - No new branches, no new agent, no duplicate PR, no force-push, no `main` push. One commit added to my own branch.
 
+## 6-bis. Independent acceptance (not self-declared)
+
+| reviewer | scope | verdict | pinned HEAD |
+|---|---|---|---|
+| **Clement IV / #606** (process reviewer) | identity anchor, validator, structure, matrix coverage (39), admission over 10 paths, scope containment | **PASS** | `fff0a57` |
+| **#610 Slot3/Group3** | Gill 8/15 canonical ownership | accepted my claim as canonical, kept mechanism credit | n/a |
+| **#612 Слововесник** | reader-facing 26/34 and progress label | accepted; caught two of my errors | n/a |
+| **#607 Уззиэль-7** | scripture example labels | corrected me; accepted | n/a |
+
+The acceptance is pinned one commit behind the current tip. The only delta is `ADMISSION_HANDOFF.md` (+11/−1), strictly additive, closing the two field gaps the reviewer's own checklist implied. That is disclosed on the PR rather than smoothed over.
+
+**What this does not mean:** a process PASS is not content acceptance. My three candidate rows and four owner decisions remain unadmitted until the coordinator decides.
+
 ## 7. Open questions and their next owners
 
 | question | next single owner |
