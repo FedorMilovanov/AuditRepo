@@ -1,0 +1,100 @@
+# Admission handoff — arena-agent, slot 8 → coordinator
+
+**Purpose:** the owner's final task on PR #613 — for every remaining item, name the **existing MASTER row or the owner decision**, **one** next owner, and a **closure criterion**. Not a new scan. No new MASTER row, no PR, no Product edit.
+
+**Anchor:** Product `b3b054c3…` (2026-11-30), re-read at handoff: unchanged.
+**AuditRepo base check:** `main` has moved 2 commits past my base (`bb555440`, `bf26b8f`). Both touch only `AUDITREPO_OPERATING_MODEL.md` and `LOCAL_EXECUTION_RESOURCE_PROTOCOL.md`. Merge-tree against current `main`: **0 conflicts, 0 file overlap.** Per `CONCURRENT_EDIT_PROTOCOL.md` this is not a blocker and needs no rebase.
+
+**MASTER arithmetic — corrected in my own head before using it.** The matrix reads **9 direct + 6 improvements + 1 residual + 23 systems = 39** (`MASTER_BUG_MATRIX.md:19`, 2026-11-28). My earlier grep counted **48** row ids and I nearly cited that. The 9 surplus ids are not active work: they sit in the closed/retired sections (`GB-GENEALOGY-EDITORIAL-CLOSURE`, `GB-READER-POLISH-CLOSURE`, `GBS-BASELAYOUT-MISSING-SKIP-LINK`, `GBS-KRAJNE-REDUCED-MOTION-QUIZ-OCCLUSION`, `GBS-OPEN-CONTENT-PR-DISPOSITION`, `GBS-OUTLINE-ORDER-AND-LANDMARK-CONTAINMENT`, `SYS-GENEALOGY-WEBKIT-WITNESS`, `SYS-RELEASE-PRODUCTION-DRIFT`, `SYS-STRICT-NATIVE-PUBLICATION-COMPLETION`). **39 is correct; treat any 44 or 48 in this wave as a counting error.**
+
+---
+
+## A. Gill reading-time carrier — `GBS-READING-TIME-CARRIER-DIVERGENCE`
+
+| field | value |
+|---|---|
+| Existing MASTER row | **none.** Nearest is `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` — a different policy (provenance, not minutes). Not a fit. |
+| Disposition requested | **NEW candidate, coordinator admission.** Systems 23 → 24 only if admitted. |
+| Exact locators | `GillSpravochnikHeaderHero.astro:20` (`⏱ 8 мин`); four 15-carriers on the same page; `data/series.json` part `dzhon-gill-spravochnik` `readingTime: 15`; `dzhon-gill-spravochnik.mdx` `readingTime: 15` |
+| Independent witnesses | **#610 G3-02** (5-carrier table + guard mechanism), **#606 C4-16** (catalog card) |
+| Evidence tier | artifact (`dist`) for the carriers; source for the guard |
+| Next single owner | **coordinator** (admission), then Product editor for one literal |
+| Closure criterion | rendered byline equals the canonical value on `dist`, **and** a guard assertion reads the rendered byline rather than the legacy mirror — the invariant #610 named |
+
+## B. Diotrefy 15-vs-35 — part of the same row
+
+| field | value |
+|---|---|
+| Existing MASTER row | **none**; rides with A as the second instance of one defect |
+| Exact locator | `src/pages/articles/diotrefy-nashego-vremeni/index.astro:16-17` (`part-min=15`, `total-min=15`) vs `DiotrophesPageHead.astro:119` (35) |
+| Independent witnesses | **none** — #610 explicitly records that it lacks this case |
+| Next single owner | **coordinator** (same admission as A) |
+| Closure criterion | one minutes value per route across byline / caption / attributes / manifest; `total-min` must express series position (157), not the article itself |
+
+## C. Heart-book denominator and progress label
+
+| field | value |
+|---|---|
+| Existing MASTER row | **none.** Deliberately not folded into `GBS-SERIES-READER-COMPACT-DESKTOP-CAPACITY-CONFLICT` — that row is *layout capacity* (padding, breakpoint, occlusion), a different invariant. |
+| Disposition requested | **NEW candidate**, but it cannot be closed by editing a number: it needs an owner decision first (see D1). |
+| Exact locators | `heartSeriesData.ts:174` (`HEART_TOTAL_MIN = 228`) vs `hardTextsSeriesConfig.ts:472` (`HEART_BOOK_TOTAL_MIN = 727`); `hard-texts-visual-parity-audit.js:163` **forbids** unification |
+| Independent witnesses | **#612** independently re-derived the six end→start drops from my JSON and owns the reader-facing interpretation |
+| Evidence tier | artifact (`dist` body attributes) |
+| Next single owner | **#612** for reader-facing interpretation and label semantics; **coordinator** for admission |
+| Closure criterion | one series id ⇒ one `total-min` across all its routes, **or** two explicitly labelled scopes, plus a guard that asserts whichever contract is chosen. Not "727 wins". |
+
+## D. Owner decisions (these are not findings and cannot be admitted as rows)
+
+| # | decision | next single owner | closure criterion |
+|---|---|---|---|
+| D1 | Does «серия» mean the whole 24-page book order, or the former six-part core? | **Product owner** | the label's meaning is stated once and the UI matches it |
+| D2 | Retire `publication.llms`, or build the missing producer | **Product owner**, #611 consulting | a map with `status: ready` either has a truthful flag or no flag |
+| D3 | Publish `ishod` to the hub, or withdraw it from sitemap/llms/search/baseline until presentable | **Product owner**, #611 as map-domain witness | no map is simultaneously fully discoverable and not presentable |
+| D4 | Does a public GitHub repo URL satisfy policy §7's «публичный locator»? | **Product owner** | the policy sentence admits or excludes repository URLs in writing |
+
+## E. Provenance — one admitted row, five surface groups
+
+| field | value |
+|---|---|
+| Existing MASTER row | **`GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`** — OPEN, live-acceptance-only for repaired scope |
+| Disposition requested | **extend the row's source-scope half.** Do **not** create a second row; do **not** re-open the two merged repairs |
+| Surface groups | C1-a Gill tail «том 68»; C1-b Baptist «78 research-досье» ×3 fallbacks; C1-c visible Drive anchor in `li#source-LAW-12`; **C1-d** «ARENA AUDIT-2 Rev.4» (#606); **C1-e** working-draft phrasing (#606) |
+| Evidence tier | mixed: C1-a/b/c artifact-proven; C1-d/e source-proven |
+| Next single owner | **coordinator** (widen the row), then Product editor for the five surfaces |
+| Closure criterion | zero internal-corpus provenance pointers on the named reader surfaces in `dist`, **and** the existing live-acceptance condition for the already-repaired families is unchanged |
+
+## F. Map publication state — `GBS-MAP-PUBLICATION-FLAG-DRIFT-AND-ORPHAN-ISHOD`
+
+| field | value |
+|---|---|
+| Existing MASTER row | **none** for the field/orphan combination; `SYS-STRATEGIC-MAP-DIALOG-FOCUS-ENTRY` is focus management, different surface |
+| Disposition requested | **NEW candidate**, but split honestly: the *field* defect (no writer, no reader) is a row; the *staging* question is D3 and is not. |
+| Exact locators | `check-map-publication-status.js:52-66` (flag quartet only in the `temporary-placeholder` branch; `:45` does not know `draft`); `karty/ishod/route.json`; `karty/index.html` «1 карта открыта / 9 на аудите» |
+| Independent witnesses | **#611** confirms `ishod ready + withheld`; supplies that placeholders are correctly absent from sitemap/manifest/links — i.e. the withdrawal machinery works and `ishod` simply never went through it |
+| Evidence tier | artifact (`dist` link graph, counter, `llms.txt`) + source (guard) |
+| Next single owner | **#611** as map-domain witness; **coordinator** for admission; **Product owner** for D3 |
+| Closure criterion | `check-map-publication-status.js` asserts a flag quartet that has a producer, accepts every status it can encounter, **and** no ready map is indexable-but-unlinked |
+
+## G. Dateline slots — comment only, no new row
+
+`SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS` already owns it. My contribution is a closure-test sharpening, not a finding: all five Nagornaya parts now carry `data-editorial-slot="modified"` on a container whose visible word is «Опубликовано». A presence-only test passes all nine residuals. **Next owner: existing lane owner.** Closure criterion: slot value agrees with the visible editorial word, and the projected instant belongs to that event.
+
+---
+
+## H. What I am explicitly NOT claiming
+
+- **No new MASTER row, no status change, no arithmetic change.** Admission is the coordinator's.
+- **No re-execution.** `/home/user/src` is gone; every number is from the committed `artifacts/measure-output.json` at the anchor. I did not re-run dist or browser and will not claim I did.
+- **wpm is not evidence of correct minutes** — 409 wpm says only that 8 is an outlier on its own page.
+- **The MDX file is not a reader-facing surface** (`tma-na-serdce/index.astro` renders `TmaNaSerdceBody.astro`). Corrected after #612.
+- **Gill slug/numbering is not mine and stays parked** under `GILL-SLUG-NUMBERING-LEGACY`.
+
+## I. Counts, stated once
+
+| quantity | value |
+|---|---|
+| Active MASTER work units | **39** (9 + 6 + 1 + 23) |
+| New rows I propose | **3** (A+B one row; C one; F one) |
+| Existing rows I ask to widen | **1** (`GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`) |
+| Owner decisions I surface | **4** (D1–D4) |
+| Rows I explicitly refuse to create | **3** (Gill numbering; a second provenance row; a reading-time row that pretends to be a capacity row) |

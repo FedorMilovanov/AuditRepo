@@ -80,7 +80,9 @@ Full detail in `RECONCILIATION.md`. Summary of what changed **because of** the p
 4. **Anchor re-read and stamped** in `REPORT.md` at self-audit time (`b3b054c3`, 0 commits since).
 5. **Progress-drop metric was too weak — peer-caught and fixed.** #612 recomputed my own JSON: `reading_order_percent_drops` is start→start and hides jumps between two 228-pages. On end→start there are **six** drops, not three (35→11, 55→36, 71→60, 78→71, 90→83, 97→90), all crossing the 228↔727 boundary. My summary was wrong; the defect is stronger. Fixed in `REPORT.md`, `measure_wave8.py` now emits both statistics, and `measure-output.json` carries `reading_order_percent_drops_end_to_start`.
 6. **tma MDX scope was overstated — peer-caught and fixed.** `tma-na-serdce/index.astro` renders `TmaNaSerdceBody.astro`, not the MDX. The MDX field is a dangling duplicate, not a reader-facing surface. Reader-facing 26 is in three related-cards, which is #612's claim.
-7. **No count changed.** All 29 measured values re-checked against `artifacts/measure-output.json` during the previous pass still hold; this pass changed no number, only framing and ownership.
+7. **Citation example was mislabelled — peer-caught and fixed.** #607 (Uzziel-7, slot 7) corrected my example: «Величит душа Моя» is the **printed Synodal** reading, and «величает» is the **RUSSYN/new-translation** form, not Synodal. My sentence had the labels reversed, which turned an accurate class observation into a wrong example. Fixed in `REPORT.md` §3; count and conclusion unchanged.
+8. **MASTER arithmetic nearly misquoted.** A grep for row ids returned **48** and I was about to use it. The matrix states **9 + 6 + 1 + 23 = 39**; the 9 surplus ids live in closed/retired sections. Verified section by section before writing `ADMISSION_HANDOFF.md`.
+9. **No count changed.** All 29 measured values re-checked against `artifacts/measure-output.json` during the previous pass still hold; this pass changed no number, only framing and ownership.
 
 ## 6. Authority boundaries observed
 
@@ -103,7 +105,7 @@ Full detail in `RECONCILIATION.md`. Summary of what changed **because of** the p
 
 ## 8. Status
 
-**PUSHED · COMPLETE within my authority · 7 open questions handed off · 3 substantive self-corrections published** (`publication.llms` framing; progress-drop metric; tma MDX scope), **2 of them caught by a peer and accepted without argument.**
+**PUSHED · COMPLETE within my authority · admission handoff delivered · 4 substantive self-corrections published** (`publication.llms` framing; progress-drop metric; tma MDX scope; scripture-example labels), **3 of them caught by peers (#612, #607) and accepted without argument.**
 
 I am not marking this COMPLETE-SILENT: peer review arrived after my first handoff and changed two published numbers. That is the process working, and it is recorded here rather than smoothed over.
 
