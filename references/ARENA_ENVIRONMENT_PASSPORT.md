@@ -1,0 +1,36 @@
+# Arena Environment Passport — dated, session-specific machine records
+
+**Status:** append-only log of *one measured environment at a time*, module of the Arena environment set (see [ARENA_AGENT_MASTER_PROMPT.md](ARENA_AGENT_MASTER_PROMPT.md)).
+**Rule:** every entry below was observed on a specific date on a specific instance. **Never quote these rows as "the" environment.** Re-verify in your own session (see `ARENA_AGENT_MASTER_PROMPT.md` and `ARENA_TOOLING_PROFILING.md`). If your instance disagrees, your instance is the fact; append a new dated section rather than editing history.
+
+## 2026-12-01 — two consecutive Arena/E2B instances in one research thread
+
+Context: capability research for PR #602 (browser bootstrap, TLS/CA, offline package reuse, persistence). Two **different** instance IDs/templates were observed within ~4 hours of the same conversation; the sandbox was recreated between turns. This documents what happened on **those** instances — it does not prove every session recreates or that reset behavior is uniform; recheck persistence claims each session.
+
+| Fact | Observed |
+|---|---|
+| Platform | Debian 12 bookworm, x86_64, kernel `6.1.158+`, VM (KVM), 2 vCPU Xeon @ 2.6 GHz |
+| Memory | ~3.8 GiB RAM (sibling ~3.9), 0 swap; ~21 GB disk |
+| Limits | `ulimit -Sn` = 1024, hard = 524288; locales C, C.utf8, POSIX; `/sbin` NOT on PATH (real `ldconfig` path) |
+| Runtimes | node v22.22.3 · npm 10.9.8 · yarn 1.22.22 (no pnpm/bun/deno/uv) · python 3.11.2 · git 2.39.5 · gh 2.23.0 |
+| Preinstalled | ImageMagick 6.9.11-60 (PDF blocked by policy) · jq · curl · wget · `/sbin/ldconfig` · passwordless sudo (but apt repos all unreachable) |
+| Absent | `ffmpeg` · `tesseract` · `chromium` · `pdftotext/pdfinfo/gs` · `sqlite3` CLI (Python module OK) · `fc-list` · `strace` · `perf` · `bpftrace` · `py-spy` · `Xvfb`/`Xorg` · `/sbin` on PATH |
+| apt usable | **No** — present with passwordless sudo, but every configured repo fails (fast failures, instant HTTP 000); Node cannot re-fetch from nodejs.org; Playwright CDN blocked |
+| Egress whitelist | `registry.npmjs.org` · `pypi.org` · `files.pythonhosted.org` · `github.com` · `api.github.com` · `codeload.github.com` · `raw.githubusercontent.com` **blocked** |
+| TLS | fresh proxy CA provisioned per instance (E2B Proxy CA); the issuer/fingerprint **rotates with the instance** — any fingerprint or notBefore/notAfter dated from another instance is stale by definition |
+| Persistence across turns/instances | **instance recreation observed mid-thread** on the tested instances: `/tmp` fully wiped; `~/.cache`, `~/.npm`, `~/.local` wiped; repository **workspace persisted including untracked files**; `.git` config/remotes intact. **These observations describe those instances only — they do not prove every recreation wipes the same paths or rotates the same state.** Workspace snapshot is the only persistence boundary you can plan on; treat caches and CA identity as changeable and recheck. |
+| Package caches | npm offline cache reuse works for warmed packages (fast `ENOTCACHED` otherwise); pip cache is not a wheelhouse; both lost on recreation → re-warm every session |
+| Browser | Chromium 153.0.8010.0 + playwright 1.64.1 (pinned fallback, `/tmp/arena-browser`); a Chromium 158.0.8127.0 + playwright-core stack was also observed working in a sibling session — both require fresh bootstrap after recreation |
+| GPU | none usable: device-enumeration surfaces (`/sys/bus/pci`, `/sys/bus/usb`, `/sys/class/drm`) were **absent (not empty)** on the tested instances — supports, but does not physically prove, absence of an accelerator; `/sys/bus/platform/devices` existed with entries; no devices/tools/`nvidia-smi`; WebGPU API present on secure origins, default `requestAdapter()` → `null`; software SwiftShader diagnostic only under unsafe flags; headless-only |
+| Audio/mic | synthetic audio works headless (OfflineAudioContext / MediaRecorder→opus); **no microphone device was found in the tested configuration**; API availability on secure contexts is not device capture |
+| SQLite | Python module 3.40.1 with FTS5; WAL backup via `Connection.backup` (see tooling module) |
+
+### Recreation checklist (do this at the start of every session)
+
+1. `uname -a; cat /etc/os-release | head -3; nproc; free -m | head -2` — confirm identity and resources.
+2. Re-warm only what the task needs: `npm install`/`pip` into isolated prefixes (project tree untouched).
+3. If browser is required, follow `ARENA_BROWSER_READINESS.md` from scratch; do not trust a previous `/tmp/arena-browser`.
+4. Never quote CA fingerprints, instance IDs or cache states from this file or its predecessors as current.
+5. If the workspace is missing expected untracked files, say so explicitly — the sandbox may have been recreated.
+
+*Append new dated sections below this line. Do not edit or delete prior entries; they are the audit trail.*

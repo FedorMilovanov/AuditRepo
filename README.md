@@ -94,6 +94,24 @@ AuditRepo also should not create a control-plane transaction larger than the pro
 
 See [`PROJECT_REGISTRY.md`](PROJECT_REGISTRY.md). For `gb-is-my-strength`, start at [`projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md`](projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md) and [`projects/gb-is-my-strength/DOC_MAP.md`](projects/gb-is-my-strength/DOC_MAP.md).
 
+## Arena environment readiness
+
+Reusable instructions for Arena-based multi-agent work and sandbox capability setup live in `references/`:
+
+- [Arena Collaborative Workflow (ACD)](references/ARENA_COLLABORATIVE_WORKFLOW.md) — MAX coordination, roles, bounded missions, review, freeze and integration.
+- [Arena Agent Master Prompt](references/ARENA_AGENT_MASTER_PROMPT.md) — capability discovery, safe installation, resource-aware execution, persistence and evidence; the single primary instruction.
+- [Arena Capability Matrix](references/CAPABILITY_MATRIX.md) — capability × status × detection × verified use × limits × evidence × recheck, with dated session-specific standing caveats.
+- [Arena Host Tools, Network & TLS](references/ARENA_HOST_TOOLS_NETWORK.md) — host read surface vs sandbox egress, per-client TLS through the proxy, connector authorization pattern, background processes, persistence boundary.
+- [Arena Documents, PDF & OCR](references/ARENA_DOCUMENTS_PDF_OCR.md) — text-layer limits, local-`langPath` OCR pipeline, tagged PDF checks, overlay-is-not-redaction, pandoc-wasm DOCX.
+- [Arena Media, AV & Image](references/ARENA_MEDIA_AV.md) — working ffmpeg paths (wheel/npm), Playwright video, speech synthesis vs recognition, emoji/pixelmatch findings.
+- [Arena Data & Search](references/ARENA_DATA_SEARCH.md) — SQLite traps (WAL backup, read-only, FK, FTS5), PGlite/pgvector, DuckDB, numpy/pandas.
+- [Arena Browser Readiness](references/ARENA_BROWSER_READINESS.md) — browser-specific setup, smoke tests, egress limits and coverage claims.
+- [Arena Tooling & Profiling](references/ARENA_TOOLING_PROFILING.md) — zero-install process/memory/performance diagnosis (cProfile, tracemalloc, `node --cpu-prof`), SQLite/WAL access and safe archive handling.
+- [Arena Git Workflow](references/ARENA_GIT_WORKFLOW.md) — blobless clones, sparse checkout, worktrees and read-only PR inspection without checkout.
+- [Arena Environment Passport](references/ARENA_ENVIRONMENT_PASSPORT.md) — dated, session-specific machine records (re-verify; never quote as current).
+
+**Source of truth:** keep reusable Arena procedures here. Project repositories should link to the relevant instructions and add only project-specific constraints; do not copy divergent full versions into every repository.
+
 ## Prototype Lab
 
 Для сохраняемых экспериментальных макетов, сравнений Arena, независимых UI-эталонов и передачи проверенных решений в Product существует [Prototype Lab](references/PROTOTYPE_LAB.md). Прототипы не заменяют Product source/CI/deploy и не ведут вторую активную матрицу.

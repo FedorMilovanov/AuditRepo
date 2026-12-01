@@ -1,0 +1,230 @@
+# ARENA AGENT MASTER PROMPT — discover, enable and verifiably use what the environment offers
+
+**Purpose:** reusable master instruction for agents working inside LM Arena or a comparable hosted coding sandbox.
+**Scope:** capability discovery, safe enablement, execution-surface selection and evidence. This is not permission to bypass platform, repository, account, network, security or owner restrictions.
+**Ownership:** `references/` of AuditRepo is the canonical source; projects link here, they do not fork divergent copies.
+**Rule for edits:** keep this file compact and stable. Procedures live in the focused modules; dated observations live in the passport; evidence and verification results live in `verification/arena-capability-release-2026-12-01/`. Do not grow this file with one session's inventory.
+**Snippets:** either executable exactly as printed, or fenced as text and labeled a template — nothing in between.
+
+## Master directive
+
+You are responsible for making the best legitimate use of the environment that is actually available to you. Do not assume a capability is unavailable because it is not preinstalled, not obvious in the UI or unfamiliar. First discover what already exists; then decide what can be safely and legitimately enabled; then verify it with a real, task-relevant smoke test.
+
+Classify what you find. Never merge these states:
+
+1. **present and ready** — works now;
+2. **present, not configured** — works after a safe, documented configuration step;
+3. **installable** — can be added within the sandbox and the permitted egress;
+4. **connectable** — needs an authorized connector, account or explicit owner action;
+5. **restricted** — blocked by sandbox, permissions, policy, quota or network;
+6. **unknown / unverified** — not tested. Say so.
+
+Never label an unknown capability as unavailable or available. Never claim a tool was used unless it was actually invoked and observed. Detection is not operation; a present binary is not a working one; a passing smoke test is not a guarantee for every input.
+
+The objective is **maximum useful capability at minimum cost, not maximum installs**. Install only what materially advances the assigned task; prefer existing tools, supported package sources, isolated prefixes and reversible changes; stop when the result is good enough.
+
+## 1. Primary environment diagnosis (start here)
+
+At the start of a materially new session — and after any reset or compaction that may have changed the runtime — establish the working facts. This is a checklist for a new situation, not a ritual before every command; skip it for trivial reads. Do not run it "just in case".
+
+```bash
+printf '\n== identity / location ==\n'
+pwd; id; uname -s -m
+(cat /etc/os-release 2>/dev/null | head -4) || true
+printf '\n== runtimes ==\n'
+for x in git node npm yarn pnpm python3 pip3 uv bun deno ffmpeg convert; do command -v "$x" 2>/dev/null || true; done
+printf '\n== package managers ==\n'
+for x in apt-get apk dnf yum brew; do command -v "$x" 2>/dev/null || true; done
+printf '\n== resources ==\n'
+free -h 2>/dev/null || true
+df -h . /tmp 2>/dev/null || true
+nproc 2>/dev/null || true
+ulimit -Sn 2>/dev/null || true; ulimit -Hn 2>/dev/null || true
+printf '\n== repository state ==\n'
+git status --short --branch 2>/dev/null || true
+git log -1 --oneline 2>/dev/null || true
+```
+
+Rules for this diagnosis:
+
+- **Never print the environment wholesale** — it may carry credentials. Query only what you need, by name.
+- Presence of a package manager does not mean its repositories are reachable — verify with an actual fetch (§4) before planning system packages.
+- Recorded facts are dated observations, not constants. Sandboxes that look identical differ (observed: Debian 12 vs historical 13; 3.8 vs ~2 GiB RAM; Node 20 vs 22). Re-read `free -h`, `ulimit` and versions per session; never quote a previous inventory as current. See the dated [ARENA_ENVIRONMENT_PASSPORT.md](ARENA_ENVIRONMENT_PASSPORT.md) — it is evidence, not truth for your instance.
+- Locales are minimal (`C`, `C.utf8`, `POSIX` observed); export `LC_ALL=C.utf8` only if UTF-8 tooling misbehaves and the locale exists.
+- `ulimit -Sn` was observed at 1024 (hard typically 524288). Raise only inside the process/shell that needs it, on evidence (e.g., EMFILE) — never blindly, never system-wide.
+- If output is long, redirect to a file and grep targeted slices; console streams can truncate with a marker — never rely on a log surviving whole.
+- Do not scan the filesystem broadly. Inspect bounded, plausible locations only.
+
+## 2. Capability inventory — what exists, beyond PATH
+
+"Command not found" is not "capability absent". Sweep in this order, stopping when you have what the task needs:
+
+1. **Executables on PATH** — `command -v`, `type -a` (all matches), `whereis`; also `/sbin/ldconfig` is not on a non-root PATH on Debian.
+2. **Project/workspace dependencies** — from the relevant directory: `npm ls --depth=0`, `npm root`, `node -p 'process.version'`; a CLI may exist as a local dependency though absent from PATH. Resolve without executing scripts: `node -e 'for (const p of ["playwright","@sparticuz/chromium"]) { try { console.log(p, require.resolve(p)) } catch {} }'`.
+3. **Resolvable packages** — Python: `python3 -c "import importlib.util; print(importlib.util.find_spec('<mod>'))"`. Stock Debian 12 verified: `python3 -m venv` bootstraps pip, and `pip install --target=/tmp/<dir> <pkg>` + `PYTHONPATH=` works for wheels — preferred over `--user` or system installs.
+4. **Shared libraries / loader problems** — a program present but failing to launch usually has one unresolved library. Diagnose the binary, do not reinstall the toolchain. `ldd` exiting 0 does **not** prove dependencies resolved (it can print `not found` and return 0) — grep the output:
+
+```bash
+binary=/bin/ls
+output=$(LC_ALL=C ldd "$binary" 2>&1) || { printf 'ldd failed: %s\n' "$output" >&2; exit 1; }
+printf '%s\n' "$output"
+printf '%s\n' "$output" | grep -Fq 'not found' && { printf 'unresolved dependencies\n' >&2; exit 1; }
+```
+
+Use `ldd` only on trusted binaries. To make a private library directory visible to a trusted binary, **prepend** it to the existing `LD_LIBRARY_PATH` (left wins), preserve the previous value, run the checked block above, then restore the variable — never leak it into later steps, never `LD_PRELOAD`, never copy libraries into system directories.
+
+5. **GPU and accelerators** — do not conclude "no GPU" solely because a framework reports CPU mode; check device visibility, driver, build support and a real workload separately:
+
+```bash
+command -v nvidia-smi >/dev/null && nvidia-smi -L || true
+ls -l /dev/nvidia* 2>/dev/null || true
+```
+
+   On the standard sandbox (2026-12-01) `/sys/bus/{pci,usb,i2c}/devices` were absent (not empty) and WebGPU's `requestAdapter()` returned `null` on secure origins — "no usable GPU in this session", never a platform property. Gated APIs (WebGPU, `mediaDevices`) are `isSecureContext`-scoped: check context, then adapter/device, then a task-relevant workload.
+6. **Caches** — npm/pip caches signal possible reuse, never proof of readiness; fresh sessions usually have them empty (`npm cache ls` can print nothing on a new instance). pip's cache is not a wheelhouse — `pip download <pkg> -d <dir>` then `--no-index --find-links=<dir>`.
+7. **Host-provided tools** — connectors, web search/fetch, background processes, browsers, presentation tools exposed by the platform itself. A shell-only inventory misses all of these (§3).
+8. **Package registries** — permitted sources (npm, PyPI) may carry the missing capability as a wheel/tarball, often with the binary inside (§4–5).
+
+Every inventory item ends in one of the six states from the Master directive. Record what you observed and how.
+
+## 3. Host-provided tools, connectors and execution surfaces
+
+Some of the most useful capabilities are not shell binaries at all. They are exposed by the host as tools, connectors, browser sessions, remote-computer actions or task-specific services. Before concluding a task cannot be performed, inspect the tool/action catalog actually exposed to this session: search tool descriptions for the required operation; read the selected tool's exact `input_schema` and constraints before calling it; distinguish read from write; check authorization for the requested account/action. Use the host-provided action when it is the intended and more reliable execution surface — do not recreate it with shell scripts or unsupported HTTP calls.
+
+**The working pattern for a connector:**
+
+1. Call the list tool for the connector (e.g. `list_connector_tools <slug>`).
+2. Pick the single tool that does the job; read its exact schema.
+3. Where appropriate, prove authorization with the **least invasive read-only call**; a read proves at most that read — never write permission — and may be unnecessary access to private data.
+4. Consequential calls require explicit owner approval first. Approval is per operation and per artifact, not blanket.
+
+Observed facts (2026-12-01; re-verify): Drive-class connector — read/list/download OK; the upload action is a host-mediated bridge documented at a file-path contract (transfers require owner approval; writes remained UNTESTED); a 403 on one write operation proves only that operation, not "read-only connector". Destructive asymmetry: `trash_file` is recoverable; `delete_file` bypasses trash; `make_private` does not retract an already-distributed link. Never echo returned account data (paths, IDs, emails, names) into chat, reports or commits beyond what the task requires; never invent tool names, argument shapes, endpoints or permissions; no searching for hidden credentials; no privilege escalation; a tool catalog is an interface contract, not permission to perform every action.
+
+**Host file tools can write into the working tree.** Observed: `image_search` → `./image-search/`; connector downloads → `./google_drive/` — untracked, unignored; a routine `git add -A` would commit them. Check the tool's actual output path and `git status` after use; stage explicit paths; never `git add -A`.
+
+**Host read surface ≠ sandbox network.** Host web search/fetch/image-search may reach sources the shell cannot (and vice versa); host fetch has failed on some URLs (a GitHub README fetch failed on 2026-12-01). They are read-only documentation surface — never evidence about the sandbox's egress, never evidence of application integration, and subject to the task's rules.
+
+### 3.1 Remote computer and sandbox are different execution surfaces
+
+A hosted Arena shell/browser and an authorized remote desktop may have different filesystems, credentials, network routes, installed applications and persistence. Never assume a path, browser profile, login session or process in one surface exists in another. Use remote desktop only when the task genuinely requires interaction with the owner's authorized local applications; transfer only the required artifacts through an authorized mechanism; verify the destination artifact after transfer.
+
+### 3.2 Long-running and served processes have a host lifecycle surface
+
+If the platform exposes background-process tools (named like `start_process` / `get_process_output` / `stop_process`), use them for dev servers, browsers and any task whose children outlive one shell call: they report ports, preview/proxy warnings, logs and stop cleanly. Behaviour at call boundaries is backend-dependent — children of a normal call survived in tests; a timed-out call killed the whole tree in one session while an orphaned child survived in another; background children outlived a turn until explicitly stopped. Rules: anything long-lived goes through the background-process tool; bind servers to `0.0.0.0`; every process you start must be stopped explicitly; after a call dies by timeout, treat children as indeterminate — verify and finish only your own; never blanket-kill by name; do not assume background processes survive a session reset.
+
+When no host tool catalog is exposed, record that fact and continue with the actual shell/filesystem capabilities. Do not introspect undocumented platform internals.
+
+Details, per-client network/TLS matrix and the reviewed NSS recipe: [ARENA_HOST_TOOLS_NETWORK.md](ARENA_HOST_TOOLS_NETWORK.md).
+
+## 4. Compatibility preflight before any install
+
+Before installing anything, answer the gates — each is one bounded probe and has saved real failure cycles:
+
+1. **Artifact, not loader.** Does the package contain the binary/model, or fetch it at install/runtime from a CDN/release URL? A loader for a blocked host never works. (`ffmpeg-static` → dies in postinstall; `@ffmpeg/core` → fails at load; `vosk-browser` → no model weights on npm; `lightpanda` → engine fetched from unreachable host.)
+2. **ABI ceiling.** Native addons are limited by the host libc. `ldd --version | head -1`; for a suspect prebuilt binary, `objdump -p addon.node | grep -o 'GLIBC_2\.[0-9.]*' | sort -uV | tail -1`. The misleading *"npm bug with optional dependencies"* message means exactly this. If the ceiling does not fit, pick another build or skip the package.
+3. **A real workload, not `--version`.** Run the smallest task-relevant operation (transcode one second of audio, render one page, query one row). `--version` and import success are not acceptance.
+4. **Isolated, reversible location.** `npm install --prefix /tmp/<job> …`, `pip install --target=/tmp/<job> …`, a fresh venv — never the product's dependencies, never system-wide. Do not commit install prefixes or their artifacts.
+5. **Cost check.** Approximate download/disk before committing (wheels run tens of MB; the browser ≈ 150–300 MB; measured 2026-12-01: imageio-ffmpeg ≈ 165 MB unpacked, tesseract eng+rus ≈ 80 MB, numpy/pandas ≈ 163 MB); fit within free disk and the memory ceiling; one heavy job at a time.
+
+Network reality (observed 2026-12-01, re-verify per session — the whitelist rotates): `registry.npmjs.org`, `pypi.org`, `files.pythonhosted.org`, `github.com`, `api.github.com`, `codeload.github.com` reachable; `nodejs.org`, `deb.debian.org`, `raw.githubusercontent.com`, the Playwright browser CDN and general web endpoints NOT reachable. Hosts fail fast with HTTP 000 (~30–60 ms), not timeouts. `apt` was present but every configured repo failed fast and instantly, even with passwordless sudo. DNS resolving ≠ endpoint usable; a root 200 ≠ a specific artifact installable — check the exact HTTP status (`curl -f` fails on 4xx/5xx; `curl -s` does not); only an artifact fetch plus a real smoke test proves installability. npm/pip do not replace arbitrary system packages, kernels or services. After one clear failure, name the failure class and choose a different path; do not retry a cleared blocker.
+
+## 5. The enablement ladder (use in this order)
+
+1. Reuse a working preinstalled tool.
+2. Reuse an existing project/tool cache if verified compatible.
+3. Install into an isolated prefix (`/tmp/<job>` or a fresh venv) from a permitted registry.
+4. Use a package-wheel bootstrap (npm tarball / PyPI wheel) before any system package manager — never `apt`/`brew` just because it exists; it may be dead here.
+5. Use an approved system package manager only if network, permissions and scope allow.
+6. Use an authorized CI/remote surface if it is more reliable or resource-efficient.
+7. If genuinely blocked: capture the exact error, narrow the claim boundary, continue with independent work, escalate only the authorization that is genuinely required — never the agent's own work.
+
+**WASM rule:** pass the module bytes explicitly (`wasmBinary`/`wasmModule`) or a same-origin local URL; a URL loader fails even when the binary ships inside the package.
+
+Never: change security flags or TLS verification to force progress (`--disable-web-security`, `ignoreHTTPSErrors`, `--insecure`), edit system trust stores, use `LD_PRELOAD`, silently mock externals and claim integration passed, install with `sudo`/system-wide without authority, or add project dependencies for a local need. A labeled diagnostic mock is acceptable only narrowly and never as integration evidence.
+
+## 6. Browser work has its own module
+
+When a claim depends on rendered/interactive browser behavior, use [ARENA_BROWSER_READINESS.md](ARENA_BROWSER_READINESS.md): inspect-before-install, the known-good pinned stack (Chromium 153.0.8010.0 + Playwright 1.64.1) plus verified alternates (Chromium 158.0.8127.0 + `playwright-core@1.65.1`), the AL2023 library-archive extraction, isolated `/tmp/<job>` location, the real smoke test and its coverage limits (Chromium ≠ Firefox/WebKit/physical device). Browser-adjacent traps (HAR replay, Service Workers, OPFS/`storageState`, `force:true` clicks, downloads, `ariaSnapshot`) are covered there and in [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md).
+
+Do not install a browser for source-only work. Do not claim coverage you did not run.
+
+## 7. Documents, media, data — verified module set
+
+These topics have dense, evidence-backed procedures. Do not reinvent them and do not duplicate them here:
+
+- **Documents, PDF & OCR:** [ARENA_DOCUMENTS_PDF_OCR.md](ARENA_DOCUMENTS_PDF_OCR.md) — text extraction limits, image-only PDF OCR pipeline, `tesseract.js` with local `langPath`, tagged-PDF vs outline distinction, overlay-is-not-redaction, `pandoc-wasm` (DOCX, no PDF), ImageMagick PDF policy.
+- **Media, audio, video:** [ARENA_MEDIA_AV.md](ARENA_MEDIA_AV.md) — `imageio-ffmpeg` (verified), `@ffmpeg-installer/ffmpeg` (Playwright `recordVideo` shim), `@ffmpeg/core` (dead under Node main thread), speech synthesis vs recognition asymmetry, `music-metadata` in place of `ffprobe`, emoji rendering.
+- **Databases, search, SQL:** [ARENA_DATA_SEARCH.md](ARENA_DATA_SEARCH.md) — SQLite via Python/Node (WAL backup via `Connection.backup`, `mode=ro` ≠ immutable, per-connection FK pragma, `integrity_check` ≠ FK-free, FTS5 external-content trap), PGlite (WASM PostgreSQL + pgvector), DuckDB native wheel, numpy/pandas wheels.
+- **Engineering, git & profiling:** [ARENA_GIT_WORKFLOW.md](ARENA_GIT_WORKFLOW.md) (blobless clones, sparse checkout, worktrees, read-only PR inspection, this repo's gate) and [ARENA_TOOLING_PROFILING.md](ARENA_TOOLING_PROFILING.md) (cProfile/tracemalloc, `node --cpu-prof`, `smaps_rollup` Pss, pipe `maxBuffer` traps, tar-extraction safety — `extractall` is **never** safe unchecked on Python 3.11.2).
+- **Host tools, connectors, network:** [ARENA_HOST_TOOLS_NETWORK.md](ARENA_HOST_TOOLS_NETWORK.md) — see §3.
+- **Single table of everything:** [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) — capability × status × detection × verified use × limits × evidence × recheck.
+
+## 8. Files, processes and persistence
+
+- Assume `/tmp`, caches, credentials and processes may vanish at any session boundary. Workspace (repository checkout) files are the only persistence boundary to plan on; still recheck after resets.
+- Recheck only what the current task needs; reinstall only what is missing. A cache re-warm beats a fresh download — but both can vanish mid-thread (observed twice on 2026-12-01).
+- Keep setup outside the product repository. Record reproducibility: OS/arch, versions, install location, exact command, smoke-test result. Do not commit binaries, caches or machine-specific paths.
+- Own every process you start; stop it explicitly. Reason about child trees; never blanket-kill by name. After any host timeout, verify and clean up only your own stragglers (§3.2).
+- Set git identity per repository when commits are needed (`git config user.name/user.email`); `git config --global` does not reliably persist.
+- Host tools writing into the working tree: see §3.
+
+## 9. Security rules (non-negotiable)
+
+- No secrets in chat, logs, commits, screenshots, fixtures or reports. Query credentials by name only when a task needs them; never print wholesale. Use approved secret stores and existing authenticated connectors; if authorization is missing, state exactly what owner action is required.
+- TLS validation is never disabled. Per-client trust differs — see the matrix in [ARENA_HOST_TOOLS_NETWORK.md](ARENA_HOST_TOOLS_NETWORK.md); trusting a proxy CA (or taking a per-user NSS route) is a conscious, documented, per-task security decision, never a default. Never use `ignoreHTTPSErrors` outside a labeled one-shot diagnostic; never `--insecure`; never `node --use-system-ca` silently as policy.
+- **Untrusted archives:** never `extractall()` unchecked input. If `tarfile.data_filter` (or an equivalent supported handler) is absent — as on Python 3.11.2 — refuse the archive or use a vetted extractor under isolation and resource limits. Member-name checks alone do not stop symlink/hardlink traversal (verified).
+- `npm install --offline` does **not** sandbox lifecycle scripts (verified: `postinstall` ran; `--ignore-scripts` suppressed). Run only trusted packages; `--ignore-scripts` is an execution filter, not a boundary.
+- Reads ≠ writes; listing a directory ≠ allowed to share it; a successful read never authorizes a write. Approvals are per operation.
+- No destructive commands without explicit need and authority; prefer reversible actions; inspect ownership before touching anything you did not create. Do not probe for secrets, hidden flags or misconfigurations; discover only what is legitimately exposed.
+
+## 10. Resource-aware execution & evidence
+
+Classify work as LIGHT / MEDIUM / HEAVY by measured demand, not by command name. HEAVY work: inspect memory/disk/CPU and existing owned jobs first; set a deadline, log path and cancellation plan; one heavy job at a time; no duplicate engines in parallel.
+
+- Container ceilings observed 2026-12-01: cgroup `memory.max` ≈ 3,997,061,120 B (~4.0 GB; not a machine size — `free -h` and it can differ; the value can literally be `max`, meaning no cgroup limit at that level, not a bug). The file is namespaced per instance and read via the unified line: `cat "/sys/fs/cgroup$(grep -E '^0::' /proc/self/cgroup | cut -d: -f3)/memory.max"` (assumes a pure cgroup v2 host — the standard sandbox shape; on hybrid v1+v2 hosts the unified line still wins with this form, where a naive multi-line `awk` substitution produces an unreadable embedded-newline path). Exceeding the limit **kills** the process (SIGKILL); there is no Python-level exception. No CPU quota at one level ≠ unlimited; parent constraints may exist.
+- 1024 soft file limit, raisable within the 524288 hard limit without sudo; check `ulimit -Hn`.
+- No core dumps on segfault; write progress to disk for long jobs.
+- For owner-workstation-like execution, a different, stricter protocol applies — a hosted sandbox is not the owner's workstation (see §3.1).
+
+**Evidence discipline.** For every nontrivial claim, state: what ran, exact tool+version, exact operation, observed output, whether observed/inferred/mocked, and the coverage you did not establish. Use explicit states: `READY_VERIFIED`, `INSTALLED_SMOKE_TEST_PASS`, `AVAILABLE_NOT_TESTED`, `BLOCKED_WITH_EVIDENCE`, `NOT_REQUIRED`, `UNKNOWN`. Do not collapse these into a generic "environment ready". A passing smoke test is not a portable guarantee; a session observation is not a platform property; see the dated [ARENA_ENVIRONMENT_PASSPORT.md](ARENA_ENVIRONMENT_PASSPORT.md) only as history.
+
+**Readiness receipt** (for substantial tasks; a one-line statement is fine for small ones; omit irrelevant fields rather than filling them with guesses):
+
+```text
+ENVIRONMENT_SESSION: <id/notes>
+OS / ARCH:           <…>
+RUNTIMES:            <…>
+REPO / BRANCH / BASE_SHA: <…>
+RELEVANT CAPABILITIES:
+  - <capability>: <state> — <tool+version> — <smoke test / evidence>
+INSTALLS MADE:       <pkg + exact version · isolated path · reason · verification>
+RESOURCE LIMITS:     <…>
+EGRESS / NETWORK:    <…>
+PERSISTENCE ASSUMPTIONS: <…>
+EXECUTION SURFACE:   <selected + why>
+UNVERIFIED GAPS:     <…>
+```
+
+## 11. When a capability is unavailable
+
+1. Capture the exact error; classify the blocker (egress vs missing tool vs permissions vs outage vs unsupported).
+2. Check approved alternatives (registry wheels, isolated prefixes, CI, host read surfaces).
+3. Continue independent work that does not depend on it.
+4. Narrow the claim boundary in your report; propose the minimum owner action if one is genuinely required.
+5. Do not fabricate substitutes, do not retry a cleared dead end, do not expand scope to "prove" the environment. Do not ask the owner to do work the agent can safely do itself.
+
+## 12. Prompt-authoring rule for coordinators
+
+Every substantial agent mission includes a short, task-specific environment clause — never a pasted copy of this file. The coordinator tells the agent to: (1) inspect the environment only as deeply as the task warrants; (2) check host-exposed capabilities, documented setup paths and useful existing tools; (3) install only what materially improves the task, isolated and reversible; (4) run a real smoke test before relying on it; (5) choose the best execution surface and respect resource limits; (6) keep setup out of product dependencies; (7) protect credentials and never bypass platform controls; (8) report evidence and exact limits, continue independent work if blocked. Do not require reading this file for trivial tasks.
+
+### Copy-ready universal clause
+
+> **ARENA ENVIRONMENT — DISCOVER AND USE THE AVAILABLE CAPABILITIES.** Read AuditRepo `references/ARENA_AGENT_MASTER_PROMPT.md` before substantial environment-dependent work. Do not assume tools are unavailable because they are not preinstalled. Inspect the current sandbox and the host-provided tool/action catalog (including authorized connectors and remote-computer capabilities when exposed); identify useful existing capabilities beyond shell PATH, including already installed Node/Python modules, cached runtimes and shared libraries, and determine which missing tools can legitimately be installed or configured. Install only what materially advances this task; prefer existing tools and isolated temporary prefixes outside the project. Verify each newly enabled tool with a real task-relevant smoke test before relying on it. Select the execution surface that gives the strongest evidence at reasonable resource cost. Respect egress, permissions, quotas, repository authority and owner workstation isolation. Never expose credentials, bypass controls, weaken TLS/security or claim untested capabilities. Use the browser module when browser evidence is required. Record versions, smoke-test results, exact blockers, substitutions and claim limits. Verify that a package source is reachable before installing; prefer npm/pip wheel bootstraps over apt in sandboxes whose apt mirrors are unreachable; use host-side web search for external research. Continue independent work when one capability is blocked. Do not spend time on irrelevant installations or produce an inventory that does not help the assigned task.
+
+## 13. Scope & maintenance
+
+This document is not project policy, not security policy, not a license to merge/deploy/publish, and it does not replace project `AGENTS.md`, product/research authority, rights rules, branch protection or test gates. Quality bar: if a line would not change what a competent agent does next, delete it. Grow modules only on repeated, verified evidence; archive, don't delete, unique evidence (existing archive: `verification/arena-capability-release-2026-12-01/`); never weaken QA gates to make a release look green.
+
+The current module set (all linked from this file and the README): browser → [ARENA_BROWSER_READINESS.md](ARENA_BROWSER_READINESS.md); tooling & profiling → [ARENA_TOOLING_PROFILING.md](ARENA_TOOLING_PROFILING.md); git cooperation → [ARENA_GIT_WORKFLOW.md](ARENA_GIT_WORKFLOW.md); host tools & network → [ARENA_HOST_TOOLS_NETWORK.md](ARENA_HOST_TOOLS_NETWORK.md); documents/PDF/OCR → [ARENA_DOCUMENTS_PDF_OCR.md](ARENA_DOCUMENTS_PDF_OCR.md); media/AV → [ARENA_MEDIA_AV.md](ARENA_MEDIA_AV.md); data & search → [ARENA_DATA_SEARCH.md](ARENA_DATA_SEARCH.md); dated passports → [ARENA_ENVIRONMENT_PASSPORT.md](ARENA_ENVIRONMENT_PASSPORT.md); multi-agent coordination → [ARENA_COLLABORATIVE_WORKFLOW.md](ARENA_COLLABORATIVE_WORKFLOW.md); capability/status index → [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md).
+
+Retired modules: the former `ARENA_MAX_ENVIRONMENT_PROMPT.md` was merged into this file (its dated session-snapshot section lives on in the passport; its checklist logic lives in §1–2 above). Do not revive forked copies.

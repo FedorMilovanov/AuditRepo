@@ -1,0 +1,262 @@
+# Arena Browser Readiness — bootstrap, smoke test and evidence contract
+
+**Status:** reusable operational instruction  
+**Scope:** browser setup and browser-based verification in LM Arena sandboxes only. This document does not define the rest of the Arena environment/toolchain.
+
+## Purpose
+
+An agent must not assume that browser tooling is unavailable merely because Playwright, Chromium, Firefox or WebKit is not preinstalled. When the task requires browser evidence, the agent must inspect the current sandbox, bootstrap the supported browser stack when feasible, run a real smoke test, and then use it for the assigned work.
+
+Do not install browser tooling for tasks that do not need it. Do not modify the target repository's `package.json`, lockfiles, dependencies or CI merely to obtain a local Arena browser. Keep the bootstrap isolated under `/tmp/arena-browser`.
+
+## 1. Decide whether a browser is required
+
+A browser is required when the requested claim depends on rendered or interactive browser behavior, including:
+
+- layout, responsive behavior, typography, visual hierarchy or screenshots;
+- navigation, routing, forms, dialogs, menus, overlays or client-side state;
+- keyboard operation, focus order, accessibility tree or screen-reader-relevant semantics;
+- browser console errors, runtime exceptions, network requests or loading behavior;
+- print rendering, PDF generation, no-JavaScript behavior or hydration;
+- end-to-end user journeys or reproduction of a browser-only defect.
+
+A browser is normally unnecessary for isolated backend logic, source-only review, data transformations or static content checks unless the task's acceptance criteria explicitly require rendered evidence.
+
+If browser work is necessary, include a browser-readiness step in the agent prompt itself. Do not assume another agent or the owner will install it.
+
+## 2. Inspect before installing
+
+Start with a short capability check:
+
+```bash
+uname -a
+uname -m
+cat /etc/os-release 2>/dev/null | head -12 || true
+node --version
+npm --version
+command -v chromium || command -v chromium-browser || command -v google-chrome || true
+command -v playwright || true
+test -d /tmp/arena-browser/node_modules/playwright && echo "PLAYWRIGHT_PRESENT" || true
+test -d /tmp/arena-browser/node_modules/playwright-core && echo "PLAYWRIGHT_CORE_PRESENT" || true
+test -d /tmp/arena-browser/node_modules/@sparticuz/chromium && echo "SPARTICUZ_CHROMIUM_PRESENT" || true
+```
+
+Reuse an already working browser and Playwright installation if versions and a smoke test confirm they work. Both `playwright` and `playwright-core` can provide the Playwright API; `playwright-core` is appropriate when the browser executable is supplied explicitly (as with `@sparticuz/chromium`). Inspect the actual installed package and version rather than assuming which package is present. Do not reinstall blindly. If a browser exists but cannot launch, capture the exact launch error before choosing a repair.
+
+### 2.1 Find an existing browser stack that is not on PATH
+
+A missing `chromium` shell command does not prove that no browser is available. The browser may be supplied by an npm package and launched only through its resolved executable path.
+
+Check the known isolated prefix and package resolution before installing:
+
+```bash
+npm ls --prefix /tmp/arena-browser --depth=0 2>/dev/null || true
+node -e 'for (const p of ["playwright","playwright-core","@sparticuz/chromium"]) { try { console.log(p, require.resolve(p, { paths: ["/tmp/arena-browser"] })) } catch {} }'
+for d in /tmp/arena-browser /tmp/al2023libs /ms-playwright /root/.cache/ms-playwright /home/oai/share; do
+  [ -e "$d" ] && ls -ld "$d"
+done
+```
+
+Only inspect these bounded locations; do not recursively scan the entire filesystem. If the package resolves, inspect its exact installed version and run the smoke test. Do not infer the browser version from the package version.
+
+## 3. Supported Arena Chromium bootstrap
+
+The reproducible pinned fallback below was verified for **Chromium 153.0.8010.0** using `@sparticuz/chromium@153.0.0` and `playwright@1.64.1` in the Arena sandbox. It is a known-good fallback, not a requirement to downgrade a newer working installation.
+
+A later Arena session has also reported a successful smoke test with **Chromium 158.0.8127.0 + `@sparticuz/chromium` + `playwright-core`**, using `LD_LIBRARY_PATH=/tmp/al2023libs/lib` and the same two launch flags. The exact npm package versions and full smoke-test artifact were not included in that report, so treat this as a successful session observation, not yet as a fully reproducible pinned baseline. If this newer stack is already present and passes the smoke test, reuse it; do not reinstall or downgrade it.
+
+Install the pinned fallback separately from the project only when no working compatible stack is already present:
+
+```bash
+# A fresh per-job temp directory owned by this job. Export TMPDIR before any
+# Node process calls Chromium.executablePath(); setting it later is too late.
+JOB_TMPDIR="$(mktemp -d /tmp/arena-browser-job.XXXXXX)"
+export TMPDIR="$JOB_TMPDIR"
+npm install --prefix /tmp/arena-browser --no-audit --no-fund @sparticuz/chromium@153.0.0 playwright@1.64.1
+```
+
+Use `Chromium.executablePath()` to extract/resolve the executable. Do not hardcode a guessed Chromium binary path. `@sparticuz/chromium` resolves `os.tmpdir()/chromium`; use the fresh owned `TMPDIR` above so a stale shared or foreign `chromium` entry cannot be accepted silently. Do not delete, overwrite or quarantine shared `/tmp/chromium`; remove only `$JOB_TMPDIR` after the browser and its child processes have exited.
+
+### Debian 12 / x86_64 runtime libraries
+
+For Debian 12 on x86_64, also unpack the library archive shipped in the installed package:
+
+```bash
+mkdir -p /tmp/arena-browser/libs
+node --input-type=module -e '
+import fs from "node:fs";
+import zlib from "node:zlib";
+const src = "/tmp/arena-browser/node_modules/@sparticuz/chromium/bin/al2023.tar.br";
+const dst = "/tmp/arena-browser/al2023.tar";
+fs.writeFileSync(dst, zlib.brotliDecompressSync(fs.readFileSync(src)));
+'
+tar -xf /tmp/arena-browser/al2023.tar -C /tmp/arena-browser/libs
+```
+
+Launch with the additional library path while preserving any existing value:
+
+```bash
+# Reuse the same owned JOB_TMPDIR for the Node/browser child processes:
+LD_LIBRARY_PATH="/tmp/arena-browser/libs/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" node /tmp/arena-browser/smoke.mjs
+# If your extraction directory is /tmp/al2023libs, substitute /tmp/al2023libs/lib above.
+```
+
+Use the directory actually created by the extraction; `/tmp/arena-browser/libs/lib` and `/tmp/al2023libs/lib` are two observed layouts, not interchangeable assumptions. Preserve the existing `LD_LIBRARY_PATH` as shown. Do not apply the Debian-specific archive step indiscriminately to other distributions or architectures. First inspect `/etc/os-release` and `uname -m`. If the archive layout differs, inspect it rather than guessing paths.
+
+### Minimal Playwright smoke test
+
+The example below uses `playwright` to match the pinned fallback command above. If the sandbox already has `playwright-core` instead, change only the import to `from "playwright-core"`; both packages use the same Playwright API, and `playwright-core` does not download a browser. Do not mix package names without checking which one is actually installed. Create `/tmp/arena-browser/smoke.mjs` (outside the repository):
+
+```js
+import { chromium as playwright } from "playwright";
+import Chromium from "@sparticuz/chromium";
+
+// For a deliberately reused newer stack, replace this with that exact
+// explicitly selected expected version; never compare against a guessed value.
+const expectedVersion = "153.0.8010.0";
+
+const executablePath = await Chromium.executablePath();
+const browser = await playwright.launch({
+  executablePath,
+  headless: true,
+  args: ["--no-sandbox", "--disable-dev-shm-usage"],
+});
+
+try {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  await page.setContent("<!doctype html><title>Arena smoke</title><main id='ok'>Arena browser ready</main>");
+  const title = await page.title();
+  const text = await page.locator("#ok").textContent();
+  await page.screenshot({ path: "/tmp/arena-browser/smoke.png" });
+  const browserVersion = browser.version();
+  if (browserVersion !== expectedVersion) {
+    throw new Error("Unexpected browser version: expected " + expectedVersion + ", got " + browserVersion);
+  }
+  if (title !== "Arena smoke" || text !== "Arena browser ready") {
+    throw new Error("Browser smoke assertion failed");
+  }
+  console.log(JSON.stringify({ ok: true, browserVersion, expectedVersion, title, text, screenshot: "/tmp/arena-browser/smoke.png" }));
+} finally {
+  await browser.close();
+}
+```
+
+Run it with the same owned `TMPDIR` and `LD_LIBRARY_PATH` prefix shown above. A successful package installation alone is **not** a successful browser setup: the executable must launch, the page must render, the version assertion and the page/screenshot assertions must pass, and the browser must close cleanly. After the browser and its children have exited, remove only the owned `$JOB_TMPDIR`; do not delete shared `/tmp/chromium`.
+
+The supported launch configuration is intentionally narrow:
+
+- use the resolved `executablePath`;
+- `headless: true`;
+- args exactly `["--no-sandbox", "--disable-dev-shm-usage"]` unless a separately evidenced requirement justifies a narrowly scoped addition;
+- do **not** copy all of `Chromium.args`: that set includes `--disable-web-security`, which must not be enabled as a convenience;
+- NSS patches and `LD_PRELOAD` were not required in the verified setup; do not add them speculatively.
+
+## 4. Use the browser for the actual task
+
+After smoke-test success, navigate to the actual local or authorized target. Do not stop at the smoke page and report browser verification as complete.
+
+Use task-relevant viewports and states. For UI work, typical checks include:
+
+- desktop and mobile widths that exercise actual breakpoints, including widths immediately around a breakpoint when relevant;
+- direct navigation and reload of target routes;
+- actual interaction paths, not only DOM presence;
+- keyboard-only navigation, focus visibility and Escape/Tab behavior when relevant;
+- console errors, failed requests and runtime exceptions;
+- screenshots at equivalent viewport, route, state and scroll position for visual comparisons;
+- print/no-JS/slow-network cases only when required by the task.
+
+Save screenshots and concise machine-readable evidence under a task-specific temporary or designated evidence directory. Keep large generated artifacts out of the product repository unless the task explicitly requires committed evidence.
+
+## 5. Network and external-resource failures
+
+The Playwright browser CDN is outside the permitted egress in the verified Arena environment. If the supported package bootstrap above fails because of that network restriction, do not repeat `playwright install` or retry the same blocked CDN path.
+
+External resources may also be unavailable from the sandbox. Distinguish:
+- application defect;
+- browser/tooling failure;
+- sandbox egress restriction;
+- third-party service outage;
+- intentionally blocked resource.
+
+Use narrowly scoped substitutions only when needed to test an application behavior independently of the unavailable dependency. Record the exact URL/pattern intercepted, the substitute response, and which claim the test can and cannot establish. Never silently stub all network traffic, authentication, APIs or application behavior. A stubbed test is not evidence that the real external integration works.
+
+Do not weaken browser security flags, disable TLS/security checks, bypass authentication, or invent successful external responses to make a test green.
+
+## 6. Persistence and cleanup
+
+`/tmp` may be cleared between Arena sessions. At the start of each new session, check whether the executable, packages and libraries still exist and rerun the smoke test. Reinstall only when missing or unusable.
+
+Keep bootstrap artifacts outside the repository. Do not add a dependency, lockfile change, workflow, cache mechanism or reusable project script for this local-only setup unless the project owner separately requests a product-level change.
+
+Evidence note — 2026-12-01: the pinned fallback was re-run from a clean owned prefix with a fresh owned `TMPDIR`; the smoke test asserted `browser.version() === "153.0.8010.0"` together with the page/screenshot assertions rather than merely printing the version. Do not reuse any shared `/tmp/chromium` left by another job.
+
+## 7. Browser coverage limits
+
+The verified setup provides Chromium only.
+
+- Chromium evidence does not establish Firefox or WebKit compatibility.
+- Headless desktop Chromium does not establish physical-device behavior, touch behavior, mobile Safari behavior or real GPU rendering.
+- Do not claim cross-browser or physical-device PASS unless those engines/devices were actually tested.
+- Mark unavailable coverage explicitly as `NOT_TESTED` or `ENVIRONMENT_LIMITATION`, with the attempted method and exact failure.
+
+### 7.1 Headless capability limits (observed 2026-12-01, session-specific)
+
+- **WebGPU:** the API is present on secure origins, but the default `requestAdapter()` returns `null`. A software SwiftShader fallback was obtained only under unsafe flags and used only as a quarantined diagnostic — it is not a GPU and not a workaround to copy into configs. No hardware workload has been demonstrated in this environment.
+- **Display server not established:** in the tested session `DISPLAY`/`WAYLAND_DISPLAY` were unset and `Xvfb`/`Xorg`/`weston` were not on PATH. Headful launches are unverified, not impossible; headless is the verified path — report headful attempts as `NOT_TESTED`/unverified instead of claiming either outcome.
+- **Audio:** synthetic audio works (OfflineAudioContext, MediaRecorder→opus). No microphone device was found in the tested configuration; API availability on secure contexts is not device capture and this is not proof that no audio-input surface exists on every host/configuration.
+- **Playwright 1.64 accessibility:** `page.accessibility` is gone — use `ariaSnapshot()` instead (both `page.ariaSnapshot()` and `locator.ariaSnapshot()` verified working on playwright 1.64.1 + Chromium 153.0.8010.0, 2026-12-01, independently executed; an old script calling `page.accessibility` will throw). Not a screen-reader audit; `page.getByRef(...)` from 1.64 resolves against the latest frame snapshot — regenerate refs after DOM changes.
+
+### 7.2 Deterministic fixtures and storage boundaries (Chromium 153.0.8010.0 / playwright 1.64.1)
+
+Verified by two independent executions (2026-12-01, synthetic localhost fixtures). Session-specific reproductions, not a cross-browser or production claim:
+
+- **HAR replay with misses rejected:** record `POST /api` with `recordHar:{path,mode:'minimal'}`, then replay in a fresh context with `routeFromHAR(...,{notFound:'abort'})` — the same POST replays, a changed body is rejected, and **zero requests reached the real server**. Deterministic regression fixtures when no backend exists; a mock, not real integration. HAR/traces may contain cookies, headers and private payloads — synthetic data only; protect and never commit authentic artifacts.
+- **Service Workers bypass `page.route`:** a controlled page-route mock got 0 hits on an SW-controlled `/sw-api`. Use `serviceWorkers:'block'` when route coverage is the claim, or test both paths explicitly — blocking changes application behavior and cannot stand in for testing the app's real caching/offline logic.
+- **OPFS storage snapshots:** `context.storageState({opfs:true})` round-trips OPFS files on a secure origin. Default `storageState()` excludes OPFS (restore yields `NotFoundError`) and excludes credentials; `{opfs:true,credentials:true}` may include a virtual-passkey `privateKey` field. Plaintext search of the serialized state proves nothing (content may be encoded). Never share or commit authentic storage state; treat any captured state as sensitive by default.
+
+## 8. Required evidence in the agent handoff
+
+When browser verification was required, report:
+
+```text
+BROWSER_REQUIRED: YES | NO
+BROWSER_SETUP: REUSED | INSTALLED | BLOCKED | NOT_REQUIRED
+OS / ARCH:
+PLAYWRIGHT_PACKAGE: playwright | playwright-core
+PLAYWRIGHT_VERSION:
+SPARTICUZ_CHROMIUM_PACKAGE_VERSION:
+CHROMIUM_VERSION:
+LD_LIBRARY_PATH_USED:
+EXECUTABLE_RESOLVED: YES | NO
+SMOKE_TEST: PASS | FAIL
+TARGET_ROUTES / STATES:
+VIEWPORTS:
+INTERACTIONS:
+CONSOLE / NETWORK:
+SCREENSHOTS / EVIDENCE:
+STUBS OR SUBSTITUTIONS:
+NOT_TESTED / ENVIRONMENT_LIMITATIONS:
+CLAIM BOUNDARY:
+```
+
+Do not write `BROWSER_SETUP: PASS` based only on package installation. Do not report browser-based visual or interaction acceptance when the browser smoke test failed.
+
+## 9. Prompt-authoring requirement for MAX and other coordinators
+
+When drafting an agent prompt, the coordinator must:
+
+1. decide from the acceptance criteria whether a browser is required;
+2. if required, paste or reference this browser-readiness protocol and explicitly instruct the agent to execute it before browser-dependent investigation;
+3. tell the agent to inspect/reuse existing tools before installing;
+4. state that installation belongs under `/tmp/arena-browser`, outside the project;
+5. require the real smoke test and task-specific browser evidence;
+6. state which engines/devices are actually required and prohibit claiming unavailable coverage;
+7. require exact environment limitations and network substitutions in the handoff.
+
+Suggested prompt block:
+
+> **ARENA BROWSER — REQUIRED WHEN THIS TASK NEEDS RENDERED/INTERACTIVE EVIDENCE.** Read AuditRepo `references/ARENA_BROWSER_READINESS.md`. First inspect the current OS, architecture, Node/npm, existing Playwright and browser. Reuse a working installation; otherwise install the supported isolated Arena stack under `/tmp/arena-browser` using the documented known-good Chromium 153 / Playwright 1.64.1 fallback only when no newer working stack is present; reuse a smoke-tested Chromium 158 + playwright-core setup when already available. Apply the Debian 12 x86_64 library step only when applicable. Resolve the executable through `Chromium.executablePath()`. Run and pass the documented real smoke test before browser-dependent work. Do not modify project dependencies, do not retry the blocked Playwright CDN, do not copy `Chromium.args` wholesale or enable `--disable-web-security`. Then verify the assigned real routes/states and provide screenshots, console/network findings, versions and exact coverage limits. Chromium does not count as Firefox, WebKit or physical-device testing. If bootstrap is blocked, report the exact failure and continue only with work that does not falsely depend on browser evidence.
+
+## 10. Scope boundary
+
+This document covers browser readiness only. Do not expand it into a general Arena environment bootstrap, system-package installer, GPU setup, font setup, database/service provisioning or network proxy framework. Those topics require separate evidence and a separate owner decision.
