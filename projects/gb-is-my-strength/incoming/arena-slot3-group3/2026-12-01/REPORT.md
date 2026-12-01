@@ -4,7 +4,7 @@
 
 - Agent: arena-slot3-group3 (agent name assigned for this pass: `arena-slot3-group3`)
 - Date: 2026-12-01
-- Evidence anchor: Product main SHA `b3b054c3126a1f15f3a4107764127584c44932c0` (`Merge pull request #2407`); AuditRepo report HEAD SHA `6570bb69424aeb06c32207dfd42e04d42ea65d1b`; evidence bundle `projects/gb-is-my-strength/incoming/arena-slot3-group3/2026-12-01/evidence/`
+- Evidence anchor: Product main SHA `b3b054c3126a1f15f3a4107764127584c44932c0` (`Merge pull request #2407`); evidence bundle `projects/gb-is-my-strength/incoming/arena-slot3-group3/2026-12-01/evidence/`. Stable milestones, not a tip: intake `da31488`, corrections `ca59301`→`c01cab0`, waves 63–65 `c6170b3`→`3fe852f`, self-check `09423e1`→`6570bb6`. The report tip SHA is deliberately not written here — it would go stale on the next commit
 - Audited product anchor: `b3b054c` (`Merge pull request #2407 …`, Product `main`)
 - AuditRepo base anchor: `f7d8b98` (branch point of `arena/89ae9b06-auditrepo`; report HEAD is the SHA above)
 - Mode: static source + built-`dist` reading; no Product mutation, no push to Product
