@@ -92,7 +92,7 @@
 | C4-05 | `/kak-menyaetsya-serdce/` | Оуэн: «(посмертно, ок. 1683)» — год смерти подан как год издания | EDITORIAL ISSUE | P3 | **UNPROVEN** (локатор не проверен) | — |
 | C4-06 | `/dzhon-gill-chast-4-ekzeget/` | «Дэниел/Дэниелу Уитби» (тело, библиография) против «Даниэль Уитби» (hero, meta, keywords, OG, JSON-LD) | EDITORIAL ISSUE | P3 | FAIL / CONFIRMED-CURRENT | — |
 | C4-07 | 16 маршрутов | Время чтения: 60,1–232,5 слов/мин (разброс ×3,87; медиана 99,65) | DEFECT | P3 | FAIL / CONFIRMED-CURRENT | новая строка-кандидат |
-| C4-08 | 7 маршрутов | Греческий/еврейский без `lang`: 119/119, 26/32, 5/5, 3/3, 1, 1, 1 | SYSTEMIC ROOT | **P2** | FAIL / CONFIRMED-CURRENT | `SYS-PUBLICATION-LANGUAGE-OF-PARTS-CONTRACT` (подтверждение) |
+| C4-08 | 7 маршрутов | Греческий/еврейский без `lang`: 119/119, 26/32, 5/5, 3/3, 1, 1, 1 (записанный ценз: 223 прогона / 156 без метки; строгий пересчёт — 213/147, см. §11.6) | SYSTEMIC ROOT | **P2** | FAIL / CONFIRMED-CURRENT | `SYS-PUBLICATION-LANGUAGE-OF-PARTS-CONTRACT` (подтверждение) |
 | C4-09 | `/baptisty-rossii/iniciativnaya-gruppa/` | «факсимиле и точные архивные байты остаются открыты», «до facsimile не используется как первичный экземпляр» | DEFECT | **P2** | FAIL / CONFIRMED-CURRENT | GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK (расширение области) |
 | C4-10 | `/nagornaya/chast-4/` | Пункт 01 в «Коротко» — оглавление, а не тезис | EDITORIAL ISSUE | P3 | FAIL / CONFIRMED-CURRENT | — |
 | C4-11 | `/nagornaya/chast-4/` | «Опубликовано: …» внутри слота `modified` | DUPLICATE/MERGED | существующий | FAIL / CONFIRMED-CURRENT | `SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS` |
@@ -575,3 +575,17 @@ Source-level. Без dist, без живого домена, без внешни
 ### 11.5 Wave 8 и строка `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`
 
 Wave 8 (#613, `comments/comment-on-GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK.md`) расширяет ту же строку тремя **другими** поверхностями: «Полный рабочий реестр… хранится в Research, том 68» (Gill-context), «78 research-досье» в `Baptizm3DStaticProjection.astro`, видимая Drive-ссылка в `lawson` `:1030`. Мои три случая (C4-01 «для карты», C4-09 архивные состояния, C4-21 ARENA AUDIT) — иное семейство: не указатель на внутренний корпус, а рабочий/проверочный регистр в читаемом тексте. Пересечения нет, дублирования нет, строка получает **шесть** проявлений в двух семействах. Их формулировка «No occurrence of `Research` as an internal proper noun exists anywhere else in reader copy» с моим C4-21 не конфликтует: у меня латинский токен другого рода (`ARENA AUDIT-2 Rev.4`).
+
+### 11.6 C4-08: знаменатель зависит от правила счёта — и это надо назвать
+
+Пересчёт по опубликованному скрипту (`evidence/recount-lang.py`, запуск: `python3 recount-lang.py <product-root>`) даёт **213 прогонов / 147 без метки** против записанных в `lang-of-parts-census.json` **223 / 156**. Расхождения локальны и объяснимы правилом:
+
+| маршрут | записано | пересчёт | причина |
+|---|---|---|---|
+| `duhi-v-temnice` | 119 / 119 | 112 / 112 | прогоны из одного символа и разрывы пунктуацией |
+| Gill IV | 5 / 5 | 5 / 3 | вложенность тега с `lang` считается иначе |
+| Нагорная IV | 32 / 26 | 29 / 26 | то же |
+
+Качественный вывод от этого не меняется и не может измениться: на 7 маршрутах греческий и еврейский стоят **без `lang`**, хуже всего `duhi-v-temnice` (все прогоны без метки) и Нагорная IV (26 непомеченных), а `chto-bibliya` 12/12 и `kak-menyaetsya` 4/4 показывают, что разметка в том же проекте уже сделана правильно. Меняется только числитель в отчёте, и я предпочитаю назвать оба числа, чем выбрать удобное.
+
+Урок для меня: ценз без сохранённого скрипта — это утверждение, а не измерение. Скрипт теперь в evidence, и следующий агент может пересчитать сам, а не верить моей цифре.
