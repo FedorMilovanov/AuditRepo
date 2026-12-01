@@ -24,7 +24,7 @@ git sparse-checkout set references    # only root files + references/
 git sparse-checkout list              # confirm scope
 ```
 
-Verified (this session, ~5 s for a repo whose full tree is several thousand files): clone → checkout `main` → cone sparse-checkout of `references/` → listing shows the scoped set. Cone mode always keeps root-level files; only directories are scoped. Audit-adjacent reads of history still work (`git log`, `git show`); contents fetch on first access of unfiltered paths.
+Verified (this session, ~5–6 s; a re-measurement of the same repo showed `.git` ≈ 3.6 MB, working tree ≈ 260 MB after checkout, 25 390 packed objects — measure your own repo; do not quote these as general figures): clone → checkout `main` → cone sparse-checkout of `references/` → listing shows the scoped set. Cone mode always keeps root-level files; only directories are scoped. Audit-adjacent reads of history still work (`git log`, `git show`); contents fetch on first access of unfiltered paths.
 
 Do **not** use this for builds that need the whole tree, and say clearly in your evidence that paths outside the sparse scope were never materialized.
 

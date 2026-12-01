@@ -179,12 +179,24 @@ Use the module's actual documented entry point (for example, `python -m package_
 
 ### 4.4 Shared libraries and browser/runtime dependencies
 
-A program may be installed but fail to launch because the dynamic loader cannot find a shared library. Diagnose the exact binary rather than reinstalling the whole toolchain (this block runs as printed; substitute any trusted local binary):
+A program may be installed but fail to launch because the dynamic loader cannot find a shared library. Diagnose the exact binary rather than reinstalling the whole toolchain. This block runs as printed against `/bin/ls` (substitute any trusted binary deliberately):
 
 ```bash
-ldd /usr/bin/python3 2>/dev/null | grep -E 'not found|=>' || true
-/sbin/ldconfig -p 2>/dev/null | head -80 || true
+binary=/bin/ls
+if [ ! -f "$binary" ]; then
+  printf 'missing binary: %s\n' "$binary" >&2; exit 1
+fi
+if output=$(LC_ALL=C ldd "$binary" 2>&1); then
+  printf '%s\n' "$output"
+else
+  printf 'ldd failed for %s:\n%s\n' "$binary" "$output" >&2; exit 1
+fi
+if printf '%s\n' "$output" | grep -Fq 'not found'; then
+  printf 'one or more dependencies are unresolved\n' >&2; exit 1
+fi
 ```
+
+`ldd` exiting 0 does not prove dependencies resolved — it can print `not found` and return 0 (observed on Debian 12 with a synthetic unavailable library). Grep the output, as above; `/sbin/ldconfig -p` lists the cache but is not a resolution verdict. Preserve any task-specific `LD_LIBRARY_PATH` rather than overwriting it; use `ldd` only on trusted binaries.
 
 To make a private library directory visible to a trusted binary (append, never replace the existing value), use the task-supplied paths as a template — this is not executable as printed:
 

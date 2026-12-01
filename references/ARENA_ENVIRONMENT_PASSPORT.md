@@ -21,7 +21,7 @@ Context: capability research for PR #602 (browser bootstrap, TLS/CA, offline pac
 | Persistence across turns/instances | **instance recreation observed mid-thread**: `/tmp` fully wiped; `~/.cache`, `~/.npm`, `~/.local` wiped; repository **workspace persisted including untracked files**; `.git` config/remotes intact. First and second observations consistent. **Workspace snapshot is the only reliable persistence boundary; caches are per-VM-lifetime.** |
 | Package caches | npm offline cache reuse works for warmed packages (fast `ENOTCACHED` otherwise); pip cache is not a wheelhouse; both lost on recreation → re-warm every session |
 | Browser | Chromium 153.0.8010.0 + playwright 1.64.1 (pinned fallback, `/tmp/arena-browser`); a Chromium 158.0.8127.0 + playwright-core stack was also observed working in a sibling session — both require fresh bootstrap after recreation |
-| GPU | none accessible: no devices visible, no tools; WebGPU API present on secure origins, default `requestAdapter()` → `null`; software SwiftShader diagnostic only under unsafe flags; headless-only |
+| GPU | none usable: device-enumeration surfaces (`/sys/bus/pci`, `/sys/bus/usb`, `/sys/class/drm`) were **absent (not empty)** on the tested instances — supports, but does not physically prove, absence of an accelerator; `/sys/bus/platform/devices` existed with entries; no devices/tools/`nvidia-smi`; WebGPU API present on secure origins, default `requestAdapter()` → `null`; software SwiftShader diagnostic only under unsafe flags; headless-only |
 | Audio/mic | synthetic audio works headless (OfflineAudioContext / MediaRecorder→opus); **no microphone / `getUserMedia` device** |
 | SQLite | Python module 3.40.1 with FTS5; WAL backup via `Connection.backup` (see tooling module) |
 
