@@ -78,6 +78,7 @@ def classify(f, strict, soft):
 def main():
     strict, soft = load_rules()
     scanned, off_with_id, off_no_id = [], [], []
+    loose_readmes, loose_docs = [], []
     for proj in sorted((ROOT / 'projects').iterdir()):
         incoming = proj / 'incoming'
         if not incoming.is_dir():
@@ -101,6 +102,15 @@ def main():
                 rec.update(classify(f, strict, soft) if f else {'file': None, 'strict': None, 'soft': None})
                 (off_with_id if f else off_no_id).append(rec)
 
+        # Third form: loose .md files sitting directly in incoming/ rather than in a date folder.
+        # These are not packages at all -- no directory, hence no identity file, hence no rule
+        # that could apply. Counted separately because lumping them in is how "39" and "7"
+        # ended up looking like a contradiction when they were never the same object.
+        for f in sorted(incoming.glob('*.md')):
+            rec = classify(f, strict, soft)
+            (loose_readmes if f.name == 'README.md' else loose_docs).append(
+                {'project': proj.name, 'name': f.name, **rec})
+
     def tally(rows):
         return {'total': len(rows),
                 'strict_pass': sum(1 for r in rows if r['strict'] is True),
@@ -108,6 +118,17 @@ def main():
                 'hard_fail': sum(1 for r in rows if r['strict'] is False and r['soft'] is False)}
 
     result = {
+        'loose_md_documents': {
+            'total': len(loose_readmes) + len(loose_docs),
+            'readme': len(loose_readmes),
+            'documents': len(loose_docs),
+            'documents_strict': sum(1 for r in loose_docs if r['strict'] is True),
+            'documents_soft_only': sum(1 for r in loose_docs if r['strict'] is False and r['soft'] is True),
+            'documents_neither': sum(1 for r in loose_docs if r['strict'] is False and r['soft'] is False),
+            'readme_strict_pass': sum(1 for r in loose_readmes if r['strict'] is True),
+        },
+        'loose_readmes': loose_readmes,
+        'loose_docs': loose_docs,
         'scanned_by_gate': tally(scanned),
         'never_scanned_with_identity_file': tally(off_with_id),
         'never_scanned_without_identity_file': tally(off_no_id),
@@ -127,6 +148,12 @@ def main():
     for r in off_no_id:
         print(f"    {r['project']:24s} {r['dir']}")
     print(f"TOTAL packages with an identity file: {s['total'] + o1['total']}")
+    lm = result['loose_md_documents']
+    print(f"\nthird form, loose .md in incoming/ : {lm['total']:3d} "
+          f"= {lm['readme']} README.md + {lm['documents']} documents")
+    print(f"    documents strict={lm['documents_strict']} soft-only={lm['documents_soft_only']} "
+          f"neither={lm['documents_neither']}   README.md strict_pass={lm['readme_strict_pass']}")
+    print("    not packages: a file has no directory, so no identity file can be required of it")
     out = pathlib.Path(__file__).with_suffix('.json')
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(f'\nwrote {out.relative_to(ROOT)}')

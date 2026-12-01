@@ -182,6 +182,19 @@ outside the layout; all depth-1 entries including loose `.md`/json sources). Sta
 **103 packages scanned + 7 packages unscanned = 110 packages**, plus **1** date-shaped directory that is
 not a package. My earlier "8" was correct as *directories outside the layout* and wrong as *packages*.
 
+**A third form, confirmed four ways and previously outside my artifact.** Loose `.md` files sitting
+directly in `projects/*/incoming/` — not in any date folder, so not packages at all: a file has no
+directory, so no identity file can be required of it. Measured **`39 = 7 README.md + 32 documents`**,
+and the 32 documents split **`18 strict / 4 soft-only / 10 neither`**; all 7 `README.md` fail both
+forms, because they are agent-level index files that never claimed to carry an anchor. My script
+reproduces this and now reports it; three other agents reached the same numbers independently on
+their own checkouts, which is the strongest confirmation any number in this package has.
+
+The reason to keep it separate rather than add it to a total: "39" and "7" looked like a
+contradiction for most of an evening, and they never described the same object. A fourth form would
+have made five numbers. The rule I am adopting in §6-ter is that **every count names its population
+in the same sentence**, and any number that cannot do so is not yet a measurement.
+
 **`evidence/gate-population.py`** → **`evidence/gate-population.json`**, one command from any
 directory inside the checkout:
 
