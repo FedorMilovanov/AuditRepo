@@ -1,0 +1,803 @@
+{
+  "scanned_by_gate": {
+    "total": 103,
+    "strict_pass": 59,
+    "soft_only": 44,
+    "hard_fail": 0
+  },
+  "never_scanned_with_identity_file": {
+    "total": 7,
+    "strict_pass": 0,
+    "soft_only": 6,
+    "hard_fail": 1
+  },
+  "never_scanned_without_identity_file": {
+    "total": 1,
+    "strict_pass": 0,
+    "soft_only": 0,
+    "hard_fail": 0
+  },
+  "scanned": [
+    {
+      "project": "bible-bot",
+      "dir": "2026-09-30",
+      "file": "projects/bible-bot/incoming/arena-incompleteness-auditor/2026-09-30/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-17",
+      "file": "projects/gb-is-my-strength/incoming/arena/2026-07-17/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-17",
+      "file": "projects/gb-is-my-strength/incoming/arena-agent/2026-07-17/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-08-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-agent/2026-08-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-09",
+      "file": "projects/gb-is-my-strength/incoming/arena-agent/2026-11-09/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-12-01",
+      "file": "projects/gb-is-my-strength/incoming/arena-agent/2026-12-01/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-09",
+      "file": "projects/gb-is-my-strength/incoming/arena-agent-article-quality/2026-11-09/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-07",
+      "file": "projects/gb-is-my-strength/incoming/arena-agent-karty-audit/2026-07-07/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-07",
+      "file": "projects/gb-is-my-strength/incoming/arena-agent-karty-playwright/2026-07-07/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-07",
+      "file": "projects/gb-is-my-strength/incoming/arena-agent-karty-recheck/2026-07-07/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-07",
+      "file": "projects/gb-is-my-strength/incoming/arena-agent-karty-strategy/2026-07-07/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-07",
+      "file": "projects/gb-is-my-strength/incoming/arena-agent-karty-v3-deep-audit/2026-07-07/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-07",
+      "file": "projects/gb-is-my-strength/incoming/arena-agent-karty-visual-baseline/2026-07-07/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-17",
+      "file": "projects/gb-is-my-strength/incoming/arena-agent-surface-pass-2/2026-07-17/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-17",
+      "file": "projects/gb-is-my-strength/incoming/arena-agent-surface-pass-3/2026-07-17/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-17",
+      "file": "projects/gb-is-my-strength/incoming/arena-agent-surface-pass-4/2026-07-17/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-09-23",
+      "file": "projects/gb-is-my-strength/incoming/arena-agent-visual-playwright/2026-09-23/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-09",
+      "file": "projects/gb-is-my-strength/incoming/arena-all-articles-audit/2026-11-09/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-06",
+      "file": "projects/gb-is-my-strength/incoming/arena-auditor/2026-07-06/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-14",
+      "file": "projects/gb-is-my-strength/incoming/arena-auditor/2026-07-14/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-16",
+      "file": "projects/gb-is-my-strength/incoming/arena-auditor/2026-07-16/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-14",
+      "file": "projects/gb-is-my-strength/incoming/arena-auditor-2026-07-14/2026-07-14/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-14",
+      "file": "projects/gb-is-my-strength/incoming/arena-auditor-head-reverify/2026-07-14/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-14",
+      "file": "projects/gb-is-my-strength/incoming/arena-auditor-index/2026-07-14/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-19",
+      "file": "projects/gb-is-my-strength/incoming/arena-auditor-karty-verification/2026-07-19/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-20",
+      "file": "projects/gb-is-my-strength/incoming/arena-auditor-karty-verification/2026-07-20/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-14",
+      "file": "projects/gb-is-my-strength/incoming/arena-auditor-meta-governance/2026-07-14/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-baptisty-1971-witnesses/2026-11-18/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-baptisty-editorial/2026-11-18/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-baptisty-editorial-r2/2026-11-18/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-17",
+      "file": "projects/gb-is-my-strength/incoming/arena-bugverifier/2026-07-17/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-08-19",
+      "file": "projects/gb-is-my-strength/incoming/arena-bugverifikator/2026-08-19/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-10-14",
+      "file": "projects/gb-is-my-strength/incoming/arena-full-spectrum-audit/2026-10-14/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-09-29",
+      "file": "projects/gb-is-my-strength/incoming/arena-incompleteness-auditor/2026-09-29/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-09-30",
+      "file": "projects/gb-is-my-strength/incoming/arena-incompleteness-auditor/2026-09-30/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-10-01",
+      "file": "projects/gb-is-my-strength/incoming/arena-incompleteness-auditor/2026-10-01/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-17",
+      "file": "projects/gb-is-my-strength/incoming/arena-lot-main-id-verifier/2026-07-17/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-accessibility/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-active-playback/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-editorial/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-home-search-focus/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-learning/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-library-search-navigation/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-library-search-stack/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-native-print/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-note-lifecycle/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-notes-handoff/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-offline/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-print-readiness/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-projection/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-reader-adaptation/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-resume-after-fragment/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-resume-focus/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-resume-label/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-review-loop/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-search-handoff/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-search-recent-return/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-search-resume-route/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-source-follow/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-source-history/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-source-readerstate/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-source-resume/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-source-search/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-quiz-source-tabs/2026-11-18/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-17",
+      "file": "projects/gb-is-my-strength/incoming/arena-source-auditor/2026-07-17/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-09-29",
+      "file": "projects/gb-is-my-strength/incoming/arena-source-auditor/2026-09-29/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-11-18",
+      "file": "projects/gb-is-my-strength/incoming/arena-source-auditor/2026-11-18/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-08-01",
+      "file": "projects/gb-is-my-strength/incoming/arena-sync-assessment/2026-08-01/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-25-r2",
+      "file": "projects/gb-is-my-strength/incoming/auditor-brain/2026-07-25-r2/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-25-r3",
+      "file": "projects/gb-is-my-strength/incoming/auditor-brain/2026-07-25-r3/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-25-r5",
+      "file": "projects/gb-is-my-strength/incoming/auditor-brain/2026-07-25-r5/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-10-27",
+      "file": "projects/gb-is-my-strength/incoming/branch-hygiene-agent/2026-10-27/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-17",
+      "file": "projects/gb-is-my-strength/incoming/bugverifikator/2026-07-17/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-08-19",
+      "file": "projects/gb-is-my-strength/incoming/bugverifikator/2026-08-19/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-08-10",
+      "file": "projects/gb-is-my-strength/incoming/chatgpt/2026-08-10/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-08-19",
+      "file": "projects/gb-is-my-strength/incoming/chatgpt/2026-08-19/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-10",
+      "file": "projects/gb-is-my-strength/incoming/claude-atlas-deep-audit/2026-07-10/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-09",
+      "file": "projects/gb-is-my-strength/incoming/claude-auditor/2026-07-09/REPORT.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-11",
+      "file": "projects/gb-is-my-strength/incoming/claude-genealogy-atlas-strategy/2026-07-11/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-14",
+      "file": "projects/gb-is-my-strength/incoming/claude-genealogy-atlas-strategy/2026-07-14/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-14-r1",
+      "file": "projects/gb-is-my-strength/incoming/claude-genealogy-atlas-strategy/2026-07-14-r1/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-17-r1",
+      "file": "projects/gb-is-my-strength/incoming/claude-genealogy-atlas-strategy/2026-07-17-r1/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-14",
+      "file": "projects/gb-is-my-strength/incoming/deep-auditor-20260714/2026-07-14/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-15",
+      "file": "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/REPORT.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-09",
+      "file": "projects/gb-is-my-strength/incoming/gpt-5-5-gill-content-research-audit/2026-07-09/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-09",
+      "file": "projects/gb-is-my-strength/incoming/gpt-5-5-gill-series-master-audit/2026-07-09/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-09",
+      "file": "projects/gb-is-my-strength/incoming/gpt-5-5-hermenevtika-ui-audit/2026-07-09/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-09",
+      "file": "projects/gb-is-my-strength/incoming/gpt-5-5-thinking/2026-07-09/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-08-01",
+      "file": "projects/gb-is-my-strength/incoming/gpt-5-6-current-head-bug-reverify/2026-08-01/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-08-01",
+      "file": "projects/gb-is-my-strength/incoming/gpt-5-6-home-nagornaya-reverify/2026-08-01/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-29",
+      "file": "projects/gb-is-my-strength/incoming/gpt-5-6-jay-adams-heart-research/2026-07-29/REPORT.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-30",
+      "file": "projects/gb-is-my-strength/incoming/gpt-5-6-jay-adams-heart-research/2026-07-30/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-08-01",
+      "file": "projects/gb-is-my-strength/incoming/gpt-5-6-karty-current-head-reverify/2026-08-01/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-22",
+      "file": "projects/gb-is-my-strength/incoming/gpt-5-6-nagornaya-deep-audit/2026-07-22/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-30",
+      "file": "projects/gb-is-my-strength/incoming/gpt-5-6-source-library/2026-07-30/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-14",
+      "file": "projects/gb-is-my-strength/incoming/gpt-css-important-audit/2026-07-14/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "2026-07-19",
+      "file": "projects/gb-is-my-strength/incoming/karty-deep-audit-2026-07-19/2026-07-19/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "the-legendary-poet",
+      "dir": "2026-08-19",
+      "file": "projects/the-legendary-poet/incoming/arena-bugverifikator/2026-08-19/README.md",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "project": "the-legendary-poet",
+      "dir": "2026-08-05",
+      "file": "projects/the-legendary-poet/incoming/gpt-5-6-marathon-audit/2026-08-05/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "the-legendary-poet",
+      "dir": "2026-08-05",
+      "file": "projects/the-legendary-poet/incoming/gpt-5-6-playwright-runtime/2026-08-05/REPORT.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "the-legendary-poet",
+      "dir": "2026-07-30",
+      "file": "projects/the-legendary-poet/incoming/gpt-5-6-source-library/2026-07-30/README.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "the-legendary-poet",
+      "dir": "2026-08-05",
+      "file": "projects/the-legendary-poet/incoming/gpt-5-6-total-system-audit/2026-08-05/README.md",
+      "strict": false,
+      "soft": true
+    }
+  ],
+  "off_depth_with_identity": [
+    {
+      "project": "gb-is-my-strength",
+      "dir": "reader-controls-current-head-audit-2026-08-05",
+      "file": "projects/gb-is-my-strength/incoming/reader-controls-current-head-audit-2026-08-05/REPORT.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "search-deep-audit-2026-08-04",
+      "file": "projects/gb-is-my-strength/incoming/search-deep-audit-2026-08-04/REPORT.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "tts-deep-current-head-audit-2026-08-04",
+      "file": "projects/gb-is-my-strength/incoming/tts-deep-current-head-audit-2026-08-04/REPORT.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "tts-delivery-architecture-verification-2026-07-08",
+      "file": "projects/gb-is-my-strength/incoming/tts-delivery-architecture-verification-2026-07-08/REPORT.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "tts-quality-audit-2026-07-07",
+      "file": "projects/gb-is-my-strength/incoming/tts-quality-audit-2026-07-07/REPORT.md",
+      "strict": false,
+      "soft": false
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "tts-quality-audit-2026-07-08-arena-agent-cleanup",
+      "file": "projects/gb-is-my-strength/incoming/tts-quality-audit-2026-07-08-arena-agent-cleanup/REPORT.md",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "project": "gb-is-my-strength",
+      "dir": "vosk-tts-integration-2026-07-06",
+      "file": "projects/gb-is-my-strength/incoming/vosk-tts-integration-2026-07-06/REPORT.md",
+      "strict": false,
+      "soft": true
+    }
+  ],
+  "off_depth_without_identity": [
+    {
+      "project": "the-legendary-poet",
+      "dir": "2026-11-26",
+      "file": null,
+      "strict": null,
+      "soft": null
+    }
+  ]
+}

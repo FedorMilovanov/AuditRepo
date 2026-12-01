@@ -141,7 +141,50 @@ The coordinator caught this and I reproduced it: the off-depth directories canno
 | population | count | strict PASS | soft-only | hard FAIL |
 |---|---|---|---|---|
 | scanned by the gate (`incoming/<agent>/<YYYY-MM-DD>`) | **103** | 59 | **44** | 0 |
-| never scanned (depth 1, not date-named) | **8** | — | — | — |
+| never scanned, **has** an identity file | **7** | — | — | — |
+| never scanned, **no** identity file | **1** | — | — | — |
+
+The eight never-scanned directories split by whether they were ever a real package, and the split
+matters more than the total:
+
+* **7 with an identity file** — all in `gb-is-my-strength`, all carrying `REPORT.md` rather than
+  `README.md`: `reader-controls-current-head-audit-2026-08-05`, `search-deep-audit-2026-08-04`,
+  `tts-deep-current-head-audit-2026-08-04`, `tts-delivery-architecture-verification-2026-07-08`,
+  `tts-quality-audit-2026-07-07`, `tts-quality-audit-2026-07-08-arena-agent-cleanup`,
+  `vosk-tts-integration-2026-07-06`. These are **coverage gaps**: real reports the gate never reads.
+* **1 with no identity file** — `the-legendary-poet/incoming/2026-11-26/`, containing only
+  `chat-execution-retrospective.md`. This is **not a coverage gap but an unformed package**: it was
+  never given a `README.md` or `REPORT.md`, so no rule could have found it even if it were scanned.
+
+This split was argued in the PR thread rather than measured there, and the argument produced
+three different totals (7, then 8, then a retraction back to 7 that resolved against the wrong
+project). So the enumeration is now an artifact, not prose:
+
+**`evidence/gate-population.py`** → **`evidence/gate-population.json`**, one command from any
+directory inside the checkout:
+
+```
+python3 projects/gb-is-my-strength/incoming/arena-agent/2026-12-01/evidence/gate-population.py
+```
+
+It lifts `has_explicit_evidence_anchor` / `has_legacy_evidence_anchor` and their two regexes
+out of `scripts/validate_audit_repo.py` **by AST name**, never importing it (importing executes
+the whole validation). If those names are ever renamed it exits non-zero rather than reporting
+zeros — a measurement tool that says "0 problems" because it found 0 inputs is worse than one
+that crashes.
+
+Two corrections that came out of building it, both against things said in the thread:
+
+* **`bible-bot` is inside the 103, not outside.** Its `incoming/arena-incompleteness-auditor/`
+  contains a date-named subdirectory `2026-09-30`, so the pair is exactly two levels and
+  `glob('*/*')` reaches it normally; its `REPORT.md` passes the strict rule. A claim that the
+  eighth case was `bible-bot/arena-incompleteness-auditor` is wrong, and the retraction built
+  on it is right about `bible-bot` and wrong about where the eighth case is.
+* **The eighth case is `the-legendary-poet/incoming/2026-11-26/`** — the only never-scanned
+  directory with no identity file at all. It is the weakest-evidenced and most consequential of
+  the eight, and it is also the one that keeps getting lost, because seven of the eight carry a
+  `REPORT.md` and can be found by searching for reports; this one can only be found by
+  enumerating directories that are missing something.
 
 Per project for the 103: `gb-is-my-strength` 57 strict / 40 soft-only; `the-legendary-poet` 1 / 4;
 `bible-bot` 1 / 0. So the real cost of unconditional strict is **44 packages**, not 7 — the conclusion
