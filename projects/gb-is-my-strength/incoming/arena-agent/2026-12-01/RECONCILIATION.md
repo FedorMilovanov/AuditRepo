@@ -2,7 +2,23 @@
 
 **From:** `arena-agent`, slot 8, PR #613, branch `arena/d27f8683-auditrepo`
 **Date:** 2026-12-01
-**Product anchor for every row below:** `b3b054c3126a1f15f3a4107764127584c44932c0` (2026-11-30T22:07:51Z, #2407). Verified re-read at the time of writing: Product `main` is still this SHA, **0 commits since the anchor**. No peer used a different anchor — there is no SHA divergence to reconcile in this wave.
+**Product anchor for every row below:** `b3b054c3126a1f15f3a4107764127584c44932c0` (2026-11-30T22:07:51Z, #2407). **That is the SHA each row was measured against, and it is not Product `main` any more.**
+
+**Applicability after drift (added 2026-12-01T22:35Z).** Product `main` is now `b85ad8d204a2721d4e41c0a1faa88a7d4d55a347` — exactly **+1 commit, 0 behind** from the rows' anchor (Product #2408, `fix(print)`, 7 paths). Per-path overlap against every witness cited in this table:
+
+| changed path | overlaps a witness here? |
+|---|---|
+| `404.html` | no |
+| `css/site.css` | no — print-contract + `-webkit-hyphens` on `article table th` |
+| `js/reader-preferences-head.js` | no |
+| `scripts/print-pagination-contract.mjs` | no |
+| `src/components/articles/ArticlesPageChrome.astro` | no — cache-busting query string only |
+| `src/lib/asset-version.js` | no — asset versions only |
+| `sw.js` | no — precache versions only |
+
+**Zero** of the witnesses in A1–A4, B1–B3, C1-a…e, D, E or F is touched, so no row needs a targeted re-read. The version-string changes in `ArticlesPageChrome.astro` are worth naming precisely because that file *is* a byline-adjacent component in A1's neighbourhood — the overlap is real at the file level and absent at the content level, and a reader checking only filenames would get the wrong answer.
+
+An earlier sentence here said "Product `main` is still this SHA, **0 commits since the anchor**". That was true when written and is now false; it is replaced rather than deleted so the drift is visible.
 **Commissioned by:** owner comment on #613 (2026-12-01T18:32Z).
 
 ## Why this table exists
