@@ -1,0 +1,48 @@
+================================================================================
+PRODUCT DRIFT — main b3b054c3 -> b85ad8d2, RE-EXECUTED, NOT RE-READ
+================================================================================
+
+WHY RE-EXECUTE. Every slot's anchor points at b3b054c3. Product main moved.
+Reading a compare API tells you which FILES changed; it does not tell you
+whether YOUR result survives. So the question was answered by running the thing
+that produced the result, on the new tree.
+
+DELTA
+    b3b054c3126a1f15f3a4107764127584c44932c0 .. b85ad8d204a2721d4e41c0a1faa88a7d4d55a347
+    exactly +1 commit, #2408 «fix(print): D9 — закрывающая надпись печаталась перед
+    содержимым; D6 закрыт как не дефект»
+    files: 404.html, css/site.css, js/reader-preferences-head.js,
+           scripts/print-pagination-contract.mjs,
+           src/components/articles/ArticlesPageChrome.astro,
+           src/lib/asset-version.js, sw.js
+
+INTERSECTION WITH MY EVIDENCE: EMPTY BY CONSTRUCTION, SO IT WAS CHECKED BY RUNNING.
+    data/bible/ ...................... unchanged
+    src/content/ ..................... unchanged (every slot-4 article intact)
+    src/components/articles/ ......... ONE file changed (ArticlesPageChrome.astro)
+                                       — a page chrome component, NOT article body
+                                       and NOT used by any citation I adjudicated.
+
+THE CORPUS IS BYTE-IDENTICAL, MEASURED
+    sha256(data/bible/public-domain-russyn.json)
+        at b3b054c3 ... 759c5380ced6c54c
+        at b85ad8d2 ... 759c5380ced6c54c
+
+THE RESULT SURVIVES, MEASURED ON THE NEW TREE
+    surface-glyph-scan.py run against a checkout of b85ad8d2:
+        class A tokens 23 / distinct 12 / verses 23
+        class B chars 2 / distinct 2 / verses 2
+        affected verses (A u B) 25, overlap A n B = 0
+        surface class B 869, controls 15 negative clean
+    Identical to the b3b054c3 numbers. No re-anchoring of the finding is
+    needed: the finding is the same phenomenon measured on a tree that moved
+    only in files that do not carry it.
+
+WHAT THIS DOES *NOT* SAY. It does not say b85ad8d2 was audited. My audit
+remains an audit OF b3b054c3. The claim is narrower and exactly checkable:
+the specific evidence I published is unaffected by the delta, and the two
+sentences differ only by a byte-identical file and seven files that touch
+print CSS, page chrome, asset versioning and the service worker.
+
+COST OF THE CHECK: about four minutes. Cheaper than any argument about
+whether a one-commit drift matters.
