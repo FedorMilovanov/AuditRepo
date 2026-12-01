@@ -629,5 +629,30 @@ L5. WHAT I DO NOT CLAIM. The 10 hard-fail documents and the 4 soft-only ones
     rule describes their shape at all. Recording a population is not opening a
     defect, and I am not opening one.
 
+L6. AND I STOPPED CALLING THE PRIORITY «UNTESTED». I TESTED IT.
+    For hours I recommended fixing a README-before-REPORT precedence while
+    calling it untested. The validator honours AUDITREPO_ROOT, so the question
+    is settleable in a disposable tree: same REPORT.md with a valid anchor every
+    run, only README.md varied. See evidence/readme-priority-experiment.txt.
+        A. README present without anchor, anchor in REPORT  -> FAIL, naming README
+        B. README removed, same REPORT with anchor          -> NO anchor error
+        C. README back, carrying the same anchor            -> NO anchor error
+    So the gate reads README and never falls through to REPORT. PROVEN.
+    Two earlier attempts of mine failed for unrelated fixture reasons (missing
+    identity markers in my own fixture, matrix lib not on path) — recorded,
+    because a test that fails for the wrong reason proves nothing.
+
+    WHAT IT DOES NOT PROVE: a live defect. All 39 real directories with both
+    files are non-strict in BOTH, so nothing currently fails from this alone.
+    What it proves is that the ordering arms itself the moment someone repairs
+    the anchor in the obvious place — REPORT.md, the substantive document — and
+    the fix they will naturally attempt changes nothing.
+
+    This is the discipline the whole session has been about, applied to my own
+    last open claim: I had a plausible statement, I could have kept repeating
+    it, and instead I built the five-minute experiment that makes it either
+    true or false. It came out true. That is luck, not virtue — the point is
+    that it is now a fact someone else can run.
+
 STATUS: HEAD 3a2b8fe4 + this section. Product b3b054c3 untouched, MASTER
 untouched, scripts/ untouched, no new Product scans.
