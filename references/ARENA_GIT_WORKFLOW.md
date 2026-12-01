@@ -1,6 +1,6 @@
 # Arena git cooperation — blobless clones, sparse checkout, worktrees, review without checkout
 
-**Status:** reusable operational instruction, module of the Arena environment set (see [ARENA_MAX_ENVIRONMENT_PROMPT.md](ARENA_MAX_ENVIRONMENT_PROMPT.md))
+**Status:** reusable operational instruction, module of the Arena environment set (see [ARENA_AGENT_MASTER_PROMPT.md](ARENA_AGENT_MASTER_PROMPT.md))
 **Verified on:** 2026-12-01, Git 2.39.5, `github.com` reachable (whitelisted), Debian 12. `SESSION-SPECIFIC`; re-verify per instance.
 
 ## 1. Why this exists

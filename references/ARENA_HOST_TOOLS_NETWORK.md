@@ -1,0 +1,57 @@
+# Arena host tools, connectors, network & TLS — what the platform exposes beyond the shell
+
+**Status:** module of the Arena environment set (see [ARENA_AGENT_MASTER_PROMPT.md](ARENA_AGENT_MASTER_PROMPT.md)).
+**Verified on:** Debian 12 x86_64, 2026-12-01 (same-day sessions, cross-checked; some rows independently replayed). `SESSION-SPECIFIC` unless marked otherwise — re-verify in your own instance.
+**Claim boundary:** host-side surfaces and sandbox shell are different execution surfaces. Neither proves the other. Everything here is an observed interface, not a contract of the platform.
+
+## 1. Three network realities (keep them separate)
+
+1. **Sandbox shell egress** — whitelisted: `registry.npmjs.org`, `pypi.org`, `files.pythonhosted.org`, `github.com`, `api.github.com`, `codeload.github.com` (all 200/301 re-verified 2026-12-01). `nodejs.org`, `deb.debian.org`, `raw.githubusercontent.com`, Playwright browser CDN: fail fast with HTTP 000 (30–60 ms), DNS may still resolve. **Blocked hosts fail fast, not by timeout.** Record the exact curl error (`rc=35` vs timeout) when classifying.
+2. **Host read surface** (`web_search` / `fetch_page` / `image_search`) — may reach hosts the sandbox cannot (github.com raw README, MDN, official docs). Read-only documentation use; never evidence of sandbox reachability or application integration; per the task's rules of use.
+3. **Browser (Chromium inside sandbox)** — reachable origins depend on the same egress whitelist; `github.com` HTTPS through the proxy fails certificate verification by default (see TLS matrix below).
+
+`apt` present but unusable: every configured repo fails fast; passwordless sudo does not change that. Node/Python package bootstraps (npm/PyPI wheels) are the supported OS-level dependency path in this image (master §4–5).
+
+## 2. Per-client TLS through the proxy (observed 2026-12-01)
+
+The proxy intercepts `*.github.com` (issued by `E2B Proxy CA`, provisioned per instance at `/usr/local/share/ca-certificates/e2b-ca.crt` and inside `/etc/ssl/certs/ca-certificates.crt`; leaves rotate ~48 h, the CA is ~1 yr). Package registries verified normally (Google Trust / GlobalSign).
+
+| Client | Default behavior against intercepted host | Fix / status |
+|---|---|---|
+| system CA clients (curl, git, gh, python ssl, pip) | trusts the proxy CA → GitHub 200 | works today; treat the proxy CA as a real trust decision |
+| Node 22 | `UNABLE_TO_VERIFY_LEAF_SIGNATURE` | `NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt` (env at process start) or `node --use-system-ca` → 200. Verified. [#692095](https://github.com/FedorMilovanov/AuditRepo/pull/602#issuecomment-7296692095), [#9411967](https://github.com/FedorMilovanov/AuditRepo/pull/602#issuecomment-7299411967) |
+| Chromium (fresh per-user NSS DB) | `ERR_CERT_AUTHORITY_INVALID` | NSS recipe below — **explicit security decision, never default** |
+| npm / pip (registries not intercepted) | normal validation | fine |
+
+Rules: never copy/pin proxy CA material into images or repos; no `--insecure`, no `ignoreHTTPSErrors` outside a labeled 1-shot diagnostic; the CA system bundle is not yours to modify. If you depend on an intercepted host from Node code, choose consciously between process-start `NODE_EXTRA_CA_CERTS` and the ctypes/NSS route, and document the choice.
+
+### Chromium through the proxy — the only CA-trust pattern (reviewed, not default)
+
+Isolated disposable NSS DB + the proxy CA, then GitHub 200 while an unrelated self-signed cert is still rejected. Reproduced in two independent sessions ([#6634145](https://github.com/FedorMilovanov/AuditRepo/pull/602#issuecomment-7296634145), [#6738598](https://github.com/FedorMilovanov/AuditRepo/pull/602#issuecomment-7296738598)). Use only when the task explicitly requires Chromium to reach an intercepted host, and only after confirming the CA's provenance and that the trust is acceptable for the data involved (trusting the proxy = trusting an intercepting middlebox for the hosts it signs — end-to-end encryption is broken by definition). The full ctypes recipe lives in those comments; do not paste it into default setups. Prefer re-creating the disposable DB per run from the currently provisioned CA over pinning anything.
+
+## 3. Connectors: list → schema → read probe → owner approval
+
+A connector being listed ≠ authorized for your operation. Rights are granted per operation.
+
+1. Call the connector's **list** tool; read the `input_schema` of the single tool you need (e.g. `list_connector_tools google_drive`).
+2. Probe authorization with the **least invasive read-only** call. A read proves only that read.
+3. Observed 2026-12-01: Drive-class connector — `list_files`/`download_file` OK; `upload_file` denied with `403 Client Error: Forbidden` on the upload URL. One denial proves neither "connector is read-only" nor "all writes fail" — record the exact refusal, do not retry creatively, do not switch accounts.
+4. Writes/deletes/shares/public links: explicit owner approval per operation, then confirm afterwards. `trash_file` is recoverable; `delete_file` bypasses trash; `make_private` does not retract a distributed link. Public exposure is never implied by "finish the task".
+5. Host file tools materialize in the working tree (`./image-search/`, `./google_drive/…`), untracked — after any such call, `git status` and stage explicit paths; never `git add -A`.
+6. Do not echo account data (names, IDs, paths, emails) into chat/report beyond task need.
+7. If no host catalog is exposed, say so and continue with shell capabilities.
+
+## 4. Background/long-lived processes and preview
+
+- Use the platform's background-process tools (`start_process`/`get_process_output`/`stop_process`) for dev servers and anything long-lived; run servers on `0.0.0.0` for preview; watch the reported port; the browser-facing code must use relative URLs proxied by the dev server (never `localhost` cross-surface).
+- Stop every process you start; after a timeout, treat children as indeterminate — verify, and finish only your own; never blanket-kill by name.
+- Host timeout behavior is backend-dependent (observed both tree-kill and orphaned children) — plan around it, don't assume it.
+- Do not rely on background processes or `/tmp` surviving a session reset; recheck after any recreation/compaction.
+
+## 5. Persistence boundary (observed, not a law)
+
+Two same-day recreated instances (2026-12-01): `/tmp` wiped, `~/.npm`, `~/.cache`, `~/.local` wiped, proxy CA rotated (new fingerprint per instance); the **repository workspace persisted including untracked files**; repo git config/remotes intact. June 2026 "scratch survives" reports could not be re-tested. Plan only on the workspace boundary; recheck everything else after every boundary crossing.
+
+## 6. Claim boundary
+
+All rows above are `SESSION-SPECIFIC` observations unless tagged `release-audit` (re-verified 2026-12-01 in the release pass) or marked VERIFIED with an independent replay. Absent a fresh check, treat reachability, CA identity and cache contents as changeable. Never convert one session's reachability into a project's integration claim; never claim provider support you did not execute.

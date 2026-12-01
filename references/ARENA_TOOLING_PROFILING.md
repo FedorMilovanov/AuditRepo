@@ -1,6 +1,6 @@
 # Arena tooling & profiling — zero/low-install diagnosis of processes, memory and performance
 
-**Status:** reusable operational instruction, module of the Arena environment set (see [ARENA_MAX_ENVIRONMENT_PROMPT.md](ARENA_MAX_ENVIRONMENT_PROMPT.md))
+**Status:** reusable operational instruction, module of the Arena environment set (see [ARENA_AGENT_MASTER_PROMPT.md](ARENA_AGENT_MASTER_PROMPT.md))
 **Verified on:** Debian 12 (x86_64), Python 3.11.2, SQLite 3.40.1, Node v22.22.3, npm 10.9.8 (2026-12-01). All results are `SESSION-SPECIFIC` to this image unless noted; re-verify per instance (see [ARENA_ENVIRONMENT_PASSPORT.md](ARENA_ENVIRONMENT_PASSPORT.md)). Synthetic fixtures only — no claim about production workloads, arbitrary data or attachment to foreign processes.
 
 ## 1. What does not exist here (do not plan around it)

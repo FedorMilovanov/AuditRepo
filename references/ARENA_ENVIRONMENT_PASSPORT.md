@@ -1,7 +1,7 @@
 # Arena Environment Passport — dated, session-specific machine records
 
-**Status:** append-only log of *one measured environment at a time*, module of the Arena environment set (see [ARENA_MAX_ENVIRONMENT_PROMPT.md](ARENA_MAX_ENVIRONMENT_PROMPT.md)).
-**Rule:** every entry below was observed on a specific date on a specific instance. **Never quote these rows as "the" environment.** Re-verify in your own session (see §16 of the master prompt and `ARENA_TOOLING_PROFILING.md`). If your instance disagrees, your instance is the fact; append a new dated section rather than editing history.
+**Status:** append-only log of *one measured environment at a time*, module of the Arena environment set (see [ARENA_AGENT_MASTER_PROMPT.md](ARENA_AGENT_MASTER_PROMPT.md)).
+**Rule:** every entry below was observed on a specific date on a specific instance. **Never quote these rows as "the" environment.** Re-verify in your own session (see `ARENA_AGENT_MASTER_PROMPT.md` and `ARENA_TOOLING_PROFILING.md`). If your instance disagrees, your instance is the fact; append a new dated section rather than editing history.
 
 ## 2026-12-01 — two consecutive Arena/E2B instances in one research thread
 
