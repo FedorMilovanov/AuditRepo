@@ -153,6 +153,15 @@ matters more than the total:
   `tts-deep-current-head-audit-2026-08-04`, `tts-delivery-architecture-verification-2026-07-08`,
   `tts-quality-audit-2026-07-07`, `tts-quality-audit-2026-07-08-arena-agent-cleanup`,
   `vosk-tts-integration-2026-07-06`. These are **coverage gaps**: real reports the gate never reads.
+**A fact about the 7 that changes the cost estimate.** The only directory in the whole tree that
+fails **both** the strict and the soft rule is `tts-quality-audit-2026-07-07` — and it is one of these
+seven, **outside** the traversal. Within the 103 the gate actually reads there are **zero** hard
+failures. So the soft fallback is not sparing "a few awkward historical packages"; it is sparing
+**all** of them, because none of the visible ones would fail even the strict rule. This also means the
+two proposed changes are not independent in the direction that matters: widening the traversal
+*without* changing the rule would hard-fail `tts-quality-audit-2026-07-07` immediately, since no
+fallback covers it. Widening and strict-by-default are coupled, not parallel.
+
 * **1 with no identity file, and therefore not a package** — `the-legendary-poet/incoming/2026-11-26/`,
   containing only `chat-execution-retrospective.md`. Under a stricter reading than mine, contributed
   independently, this is **not a broken package but an object in the wrong shape**: it was never given a
