@@ -64,13 +64,13 @@ These are the canonical read-only ways into a PR under review; they require no c
 
 ### This repository's own gate (AuditRepo-specific, observed 2026-12-01)
 
-After any batch of changes in this repository, run the project gate **unpiped** and check the real exit code:
+After any batch of changes in this repository, run the project gate **unpiped** and read the tool's own exit code:
 
 ```bash
-python3 scripts/validate_audit_repo.py; echo "exit=$?"
+python3 scripts/validate_audit_repo.py
 ```
 
-On the tree carrying this candidate it prints `AUDITREPO VALIDATION: PASS` / exit 0, and the 7 standalone suites `scripts/*_regression_test.py` each exit 0 (all executed 2026-12-01, unpiped). Two traps, both observed: piping the validator into `tail` can mask a real FAIL with exit 0 — never judge it through a pipe; and host-tool output directories at the repo root (e.g. `google_drive/`, `image-search/`) make the gate FAIL by design (root allowlist) — install or clone scratch work under `verification/<proj>/` or `projects/<proj>/`, never the root, and don't delete or move someone else's files to force a green gate. Whether the allowlist should grow to cover host-tool dirs is the owner's decision, not an agent default.
+If a later command is needed, carry the saved status explicitly (`rc=$?; echo "exit=$rc"; exit "$rc"`) — an unconditional `echo` at the end always exits 0 and can report green to CI/tools that read the command's overall result instead of parsing the printed text. On the tree carrying this candidate it prints `AUDITREPO VALIDATION: PASS` / exit 0, and the 7 standalone suites `scripts/*_regression_test.py` each exit 0 (all executed 2026-12-01, unpiped). Two traps, both observed: piping the validator into `tail` can mask a real FAIL with exit 0 — never judge it through a pipe; and host-tool output directories at the repo root (e.g. `google_drive/`, `image-search/`) make the gate FAIL by design (root allowlist) — install or clone scratch work under `verification/<proj>/` or `projects/<proj>/`, never the root, and don't delete or move someone else's files to force a green gate. Whether the allowlist should grow to cover host-tool dirs is the owner's decision, not an agent default.
 
 ## 6. Claim boundary
 

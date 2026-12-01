@@ -48,7 +48,7 @@ This is a discovery checklist, not a mandatory ritual before every command. For 
 
 Sandboxes that look identical can differ (observed: Debian 12 vs historical 13; 3.8 vs ~2 GiB RAM; Node 22 vs 20). Record facts; never quote a previous inventory as current. Locales are minimal (`C`, `C.utf8`, `POSIX` observed — `export LC_ALL=C.utf8` only if UTF-8 tooling misbehaves and the locale exists). `ulimit -Sn` was observed at 1024; check `ulimit -Hn` and raise only in the shell/process that needs it, on evidence (e.g., EMFILE) — never blindly.
 
-If an install may be needed, additionally confirm that a package source is reachable before attempting the install (two requests are enough):
+If an install may be needed, optionally confirm coarse reachability of the task-relevant sources before attempting it — but inspect the HTTP status explicitly (`curl -s` does not fail on 4xx/5xx; `curl -f` does, exit 22). A root 200 says nothing about a specific package/version, its tarball/wheel host, or its postinstall scripts, and is neither necessary nor sufficient; only an artifact fetch plus a real smoke test proves installability:
 
 ```bash
 curl -s -m 6 -o /dev/null -w 'npm registry: HTTP %{http_code}\n' https://registry.npmjs.org/
@@ -285,7 +285,7 @@ Do not use a more powerful surface merely because it exists. Do not use a weaker
 
 Classify work by actual resource demand, not by the command's name.
 
-Observed baseline (2026-12-01, re-check per session; a sibling same-day session recorded ~3.9 GiB): 2 vCPU Xeon @2.6 GHz, ~3.8 GiB RAM, 0 swap, ~21 GB disk, `ulimit -Sn` = 1024, single git worktree. Do not assume any fixed RAM floor — read `free -h` every session; raise `ulimit -n` before dev servers or watchers.
+Observed baseline (2026-12-01, re-check per session; a sibling same-day session recorded ~3.9 GiB): 2 vCPU Xeon @2.6 GHz, ~3.8 GiB RAM, 0 swap, ~21 GB disk, `ulimit -Sn` = 1024, single git worktree. Do not assume any fixed RAM floor — read `free -h` every session; raise `ulimit -n` only on evidence (e.g., EMFILE), inside the shell/process that needs it and within task policy — never as a default before dev servers or watchers.
 
 - **LIGHT:** targeted reads, metadata, short shell commands, small edits and quick checks.
 - **MEDIUM:** bounded local builds, short browser probes, moderate transformations.
