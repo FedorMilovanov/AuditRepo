@@ -197,6 +197,43 @@ def off_depth(root: pathlib.Path) -> dict:
     }
 
 
+def file_based(root: pathlib.Path, ns: dict) -> dict:
+    """Third shape: markdown documents sitting directly inside `incoming/`.
+
+    `incoming.glob('*/*')` reaches date directories only. A document placed at
+    `incoming/<name>.md` is never read by any anchor rule, so it is neither part
+    of the scanned population nor of the off-layout directory population.
+    """
+    files = sorted(p for p in (root / 'projects').glob('*/incoming/*.md') if p.is_file())
+    rows = []
+    for f in files:
+        text = f.read_text(encoding='utf-8', errors='ignore')
+        strict = ns['has_explicit_evidence_anchor'](text)
+        soft = ns['has_legacy_evidence_anchor'](text)
+        rows.append({
+            'path': f.relative_to(root).as_posix(),
+            'is_readme': f.name == 'README.md',
+            'class': 'strict' if strict else ('soft-only' if soft else 'neither'),
+        })
+    readmes = [r for r in rows if r['is_readme']]
+    docs = [r for r in rows if not r['is_readme']]
+
+    def tally(rs):
+        out = {'strict': 0, 'soft-only': 0, 'neither': 0}
+        for r in rs:
+            out[r['class']] += 1
+        return out
+
+    return {
+        'files_total': len(rows),
+        'readme_count': len(readmes),
+        'document_count': len(docs),
+        'readme_classes': tally(readmes),
+        'document_classes': tally(docs),
+        'neither_documents': [r['path'] for r in docs if r['class'] == 'neither'],
+    }
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--json', dest='json_out')
@@ -214,11 +251,16 @@ def main(argv=None) -> int:
         'workflows': workflow_facts(root),
         'population': measure(root, ns),
         'off_depth': off_depth(root),
+        'file_based': file_based(root, ns),
         'reading': {
             'mechanism_confirmed': 'soft fallback accepts any 7-40 char hex string or any URL',
             'scheduled_job_is_soft':
                 'auditrepo-deep-audit.yml runs validate_audit_repo.py without '
                 'AUDITREPO_CHANGED_PATHS_FILE, so the weekly scan uses the soft rule',
+            'third_shape':
+                'markdown placed directly in incoming/ is never read by any anchor '
+                'rule: neither the 103 scanned date dirs nor the 8 off-layout dirs '
+                'cover it',
             'corrected_figure':
                 'the peer "7 of 7 historical intake dirs fail strict" is measured on '
                 'single-level legacy directories the validator never scans; among the '
@@ -241,6 +283,10 @@ def main(argv=None) -> int:
           f" off-layout (no date subdir, never traversed): {off['off_layout_total']}")
     for r in off['date_named_without_identity']:
         print(f"  DATE-NAMED WITHOUT IDENTITY: {r['path']}  files={r['files']}")
+    fb = data['file_based']
+    print(f"markdown directly in incoming/ (never read): {fb['files_total']}"
+          f"  = {fb['readme_count']} README + {fb['document_count']} documents")
+    print(f"  document classes: {fb['document_classes']}")
     print(f"workflows setting AUDITREPO_CHANGED_PATHS_FILE      : {data['workflows']['sets_changed_paths']}")
     print(f"workflows setting AUDITREPO_STRICT_REPORT_CONTENT   : {data['workflows']['sets_strict_report_content']}")
 

@@ -210,9 +210,37 @@
       }
     ]
   },
+  "file_based": {
+    "files_total": 39,
+    "readme_count": 7,
+    "document_count": 32,
+    "readme_classes": {
+      "strict": 0,
+      "soft-only": 0,
+      "neither": 7
+    },
+    "document_classes": {
+      "strict": 18,
+      "soft-only": 4,
+      "neither": 10
+    },
+    "neither_documents": [
+      "projects/gb-is-my-strength/incoming/2026-07-17-ar-idx-js-02-theme-multiwriter.md",
+      "projects/gb-is-my-strength/incoming/2026-07-17-atlas-noscript-aria.md",
+      "projects/gb-is-my-strength/incoming/2026-07-17-d19-antisovetov-title.md",
+      "projects/gb-is-my-strength/incoming/2026-07-17-d19-arena-verification.md",
+      "projects/gb-is-my-strength/incoming/2026-07-17-d2-css-layer-breadth-residual.md",
+      "projects/gb-is-my-strength/incoming/2026-07-17-deep-p1-gbs2-audit.md",
+      "projects/gb-is-my-strength/incoming/2026-07-17-full-arena-audit.md",
+      "projects/gb-is-my-strength/incoming/2026-07-17-gbs2-wiring.md",
+      "projects/gb-is-my-strength/incoming/2026-07-17-missing-button-type.md",
+      "projects/gb-is-my-strength/incoming/2026-07-17-search-lazy-drift.md"
+    ]
+  },
   "reading": {
     "mechanism_confirmed": "soft fallback accepts any 7-40 char hex string or any URL",
     "scheduled_job_is_soft": "auditrepo-deep-audit.yml runs validate_audit_repo.py without AUDITREPO_CHANGED_PATHS_FILE, so the weekly scan uses the soft rule",
+    "third_shape": "markdown placed directly in incoming/ is never read by any anchor rule: neither the 103 scanned date dirs nor the 8 off-layout dirs cover it",
     "corrected_figure": "the peer \"7 of 7 historical intake dirs fail strict\" is measured on single-level legacy directories the validator never scans; among the scanned population the strict failure count is the one below"
   }
 }
