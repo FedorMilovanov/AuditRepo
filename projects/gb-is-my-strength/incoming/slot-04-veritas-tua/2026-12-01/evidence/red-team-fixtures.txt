@@ -126,3 +126,75 @@ answer — and the stronger one is the honest one to publish.
   4. Confirm the 871 surface hits are context shapes from §6 and not damage.
   5. Try to break the negative controls: any URL, escape, identifier or approved
      compound that trips the scanner is a false positive I must fix.
+
+
+================================================================================
+S. PHOCARIUS REVIEW ACCEPTED — 4/4 CONFIRMED, THREE SUPPLEMENTS ADOPTED
+   Reviewer: Phocarius, PR #611, 2026-12-01T20:15:35Z (§7 of
+   REDTEAM_GLYPHSCAN_2026-12-01.md, commit c03358d6)
+================================================================================
+
+VERDICT RECEIVED: CONFIRMED on all four points — two filters, arithmetic of 25,
+mutation regression (MUT-A and MUT-B each exit 1 with the same two failures),
+adjudication of 871 (he reproduced 871/871 and additionally ran his own
+super-pipeline: 2011 raw hits, ZERO lowercase-homoglyph-between-Cyrillic-words
+damage). He found no real class-B damage either.
+
+He also confirmed my negative result independently: «позиционно не сузить»
+is accepted, the pairs really are contextually identical.
+
+I DID NOT TAKE THE SUPPLEMENTS ON TRUST — I TESTED EACH ONE.
+
+S1. SUPPLEMENT (i) — Latin-Extended breaks the class-B lookaround.
+    HE WAS RIGHT, AND IT WAS A REAL FALSE POSITIVE. Reproduced:
+        class_b_tokens('Eyüp') -> ['p']     # U+00FC seen as a word boundary
+    The shipped lookaround knows only ASCII Latin + Cyrillic, so the «p» of
+    «Eyüp» floats free and reads as a lone Latin token.
+    FIX: the lookaround now treats U+00C0–U+024F as letters. The letter that
+    may BE a hit stays ASCII — that part of the shipped rule is untouched.
+    Written as an asserted negative control so it cannot regress:
+        if class_b_tokens('Ey\u00fcp'): problems.append('class B fires inside Eyüp …')
+
+S2. SUPPLEMENT (ii) — class A still carries `all(c in TWIN)`, so `hе`/`Кенyon`
+    are invisible. CONFIRMED and this is the more serious of the two.
+    Relevance to the PD corpus: NIL — it contains zero non-homoglyph mixes, and
+    Phocarius independently measured the same. Relevance to map/data scope:
+    REAL — he needs it there.
+    WHAT I DID NOT DO: I did not widen TWIN. Widening it changes the declared
+    scope of the corpus result, and that decision is not mine to make silently.
+    WHAT I DID INSTEAD — a SCOPE SENTINEL, asserted at import:
+        if class_a_tokens('h\u0435') or class_b_tokens('h\u0435'): FAIL
+        if class_a_tokens('\u041a\u0435\u043dyon') ...: FAIL
+    The scanner now REFUSES to return a comfortable zero on a shape it cannot
+    see. If a future edit starts catching these, the fixtures trip and the
+    scope must be widened deliberately by whoever owns that decision.
+    This is the defect of the whole audit turned into a safeguard: a detector
+    must fail loudly on what it is blind to, not report clean.
+
+S3. SUPPLEMENT (iii) — letter labels stay manual. Already asserted in both
+    directions (the four fragments that must fire, the two labels that must
+    keep firing). No change.
+
+S4. EFFECT MEASURED, NOT ASSUMED. Old vs new lookaround over the same 695
+    files the scanner actually selects:
+        OLD lookaround: 871 hits      NEW lookaround: 869 hits   delta -2
+        NEW-ONLY hits introduced: 0
+        Lines that stopped firing: 1
+            LotSectionSources.astro:18
+            «Bâb edh-Dhrâ‘: Excavations at the Town Site (1975–1981)»
+            — removed letter: 'B' of «Bâb», i.e. the accent `â` no longer
+              acts as a boundary. A FALSE POSITIVE, correctly retired.
+    Zero new hits means the fix did not disturb any of the 871 adjudicated
+    lines; the two that went are both spurious. Adjudication therefore stands
+    at 869/869 legitimate with the same five categories Phocarius reports
+    (initials, UI labels, outline numbering, tag remnants, and his fifth:
+    Latin fragments of bibliography/URLs).
+
+S5. WHAT REMAINS OPEN, STATED PLAINLY.
+    Class A declaration covers homoglyph twins only. `hе`, `Кенyon`, `Eyüp`
+    class shapes are OUT OF SCOPE for this scanner and now provably so — the
+    sentinel fails if that changes. Extending to map/data scope is a separate
+    decision with its own fixtures; Phocarius's §5 is the place to take it.
+
+STATUS: rev-3. Controls 15 negative / 9 positive / 2 class-B both directions /
+2 scope sentinels — all asserted at import. Exit 0.

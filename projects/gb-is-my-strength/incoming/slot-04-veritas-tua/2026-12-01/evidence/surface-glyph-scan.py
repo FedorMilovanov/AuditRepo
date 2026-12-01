@@ -39,7 +39,18 @@ TWIN = {'o': 'о', 'e': 'е', 'c': 'с', 'k': 'к', 'C': 'С', 'E': 'Е', 'B': '
         'O': 'О', 'P': 'Р', 'T': 'Т', 'A': 'А'}
 
 WORD = re.compile(r'[А-Яа-яЁёA-Za-z]+')
-LONE = re.compile(r'(?<![A-Za-zА-Яа-яЁё0-9])([A-Za-z])(?![A-Za-zА-Яа-яЁё0-9])')
+# Reader surface carries bibliography names (Eyüp, Müller, Śrī) and accented
+# transliterations. The shipped rule's lookaround knows only ASCII Latin +
+# Cyrillic, so U+00FC ��ere counts as a WORD BOUNDARY and «Eyüp» yields a
+# class-B hit on the «p». Phocarius flagged this in #611 §7. The letter that
+# may BE a hit stays ASCII (that is the shipped rule); what changes is the
+# definition of a word boundary — Latin-1 Supplement + Latin Extended-A count
+# as letters, so they can no longer flank a lone-Latin detection.
+LATIN_EXT = '\u00c0-\u024f'
+LONE = re.compile(
+    r'(?<![A-Za-z' + LATIN_EXT + r'А-Яа-яЁё0-9])'
+    r'([A-Za-z])'
+    r'(?![A-Za-z' + LATIN_EXT + r'А-Яа-яЁё0-9])')
 
 
 # ─────────────────────────── classification ───────────────────────────
@@ -131,6 +142,29 @@ def assert_controls():
         if got != want:
             problems.append(f'class B must remain over-broad on {frag!r}: '
                             f'{got} != {want} (adjudication is manual)')
+    # ── SCOPE SENTINEL (Phocarius, #611 §7, 2026-12-01T20:15Z) ──
+    # The inverse direction: this scanner MUST fail on tokens outside its
+    # declared TWIN alphabet rather than return a comfortable zero.
+    #
+    # `hе` and `Кенyon` are real mixed-script shapes that rev-2 does NOT catch,
+    # because `h` and `y` are not homoglyphs of any Cyrillic letter. For the
+    # PD corpus that is harmless (it contains zero non-homoglyph mixes), but a
+    # scanner that silently returns 0 on a shape it cannot see is the exact
+    # defect this whole exercise is about. So assert the blindness explicitly:
+    # if a future edit starts catching these, this assertion trips and the
+    # declared scope must be widened on purpose, not by accident.
+    for blind, what in (('h\u0435', 'Cyrillic h + Latin e'),
+                        ('\u041a\u0435\u043dyon', 'Latin y in Cyrillic word')):
+        if class_a_tokens(blind) or class_b_tokens(blind):
+            problems.append(
+                f'SCOPE WIDENED unexpectedly on {blind!r} ({what}): this '
+                f'scanner now sees beyond TWIN — update the declared scope '
+                f'and the map/data fixtures before accepting the change')
+    # And the inverse of supplement (i): a Latin-1 accented letter must not
+    # become a class-B hit, or bibliography names generate false positives.
+    if class_b_tokens('Ey\u00fcp'):
+        problems.append('class B fires inside Ey\u00fcp (accented Latin) — '
+                        'lookaround does not cover Latin-Extended')
     return problems
 
 

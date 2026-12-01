@@ -28,7 +28,7 @@ BIBLE CORPUS — data/bible/public-domain-russyn.json
 READER SURFACE — 695 files (70 MDX + 625 .astro)
 ======================================================================
   class A tokens: 0
-  class B chars : 871   (over-broad by design — adjudicate each)
+  class B chars : 869   (over-broad by design — adjudicate each)
       src/content/articles/anatomiya-padeniya-pyat-stadiy.mdx:229  «A»
       src/content/articles/angely-pod-mrakom-iuda-6-7-2-petra-2.mdx:350  «T»
       src/content/articles/angely-pod-mrakom-iuda-6-7-2-petra-2.mdx:354  «H»
@@ -253,7 +253,6 @@ READER SURFACE — 695 files (70 MDX + 625 .astro)
       src/content/articles/podrostok-za-kadrom-dvoynaya-zhizn.mdx:266  «x»
       src/content/articles/podrostok-za-kadrom-dvoynaya-zhizn.mdx:268  «A»
       src/content/articles/podrostok-za-kadrom-dvoynaya-zhizn.mdx:268  «a»
-      src/content/articles/podrostok-za-kadrom-dvoynaya-zhizn.mdx:276  «p»
       src/content/articles/podrostok-za-kadrom-dvoynaya-zhizn.mdx:276  «A»
       src/content/articles/podrostok-za-kadrom-dvoynaya-zhizn.mdx:281  «a»
       src/content/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya.mdx:4  «a»
@@ -647,7 +646,6 @@ READER SURFACE — 695 files (70 MDX + 625 .astro)
       src/components/article-pilots/krajne/KrajneBody.astro:432  «a»
       src/components/article-pilots/krajne/KrajneBody.astro:445  «a»
       src/components/article-pilots/lot/LotSectionSources.astro:17  «E»
-      src/components/article-pilots/lot/LotSectionSources.astro:18  «B»
       src/components/article-pilots/lot/LotSectionSources.astro:36  «a»
       src/components/article-pilots/lot/LotSectionSources.astro:57  «P»
       src/components/article-pilots/lot/LotSectionSources.astro:61  «A»
