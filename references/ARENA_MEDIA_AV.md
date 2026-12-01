@@ -34,7 +34,7 @@
 
 ## 5. FFmpeg + Chromium arbitrage checklist
 
-Before committing to any media path: (1) `npm view <pkg>` / `pip index` reachable; (2) artifact-in-tarball? (postinstall/fetcher → dead); (3) ABI ceiling vs `ldd --version` (GLIBC_2.33); (4) real workload, not `--version`; (5) disk cost (imageio ≈ 165 MiB, tesseract eng+rus ≈ 80 MB, numpy/pandas ≈ 163 MiB) — in a ≈4 GB cgroup, size matters; (6) output independent verification (decode the file, probe the metadata — never trust the encoder's exit code alone).
+Before committing to any media path: (1) `npm view <pkg>` / `pip index` reachable; (2) artifact-in-tarball? (postinstall/fetcher → dead); (3) ABI ceiling vs `ldd --version` (GLIBC_2.36 on the Debian 12 fixture); (4) real workload, not `--version`; (5) disk cost (imageio ≈ 165 MiB, tesseract eng+rus ≈ 80 MB, numpy/pandas ≈ 163 MiB) — in a ≈4 GB cgroup, size matters; (6) output independent verification (decode the file, probe the metadata — never trust the encoder's exit code alone).
 
 ## Claim boundary
 

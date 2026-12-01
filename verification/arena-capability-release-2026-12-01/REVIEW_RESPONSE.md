@@ -1,0 +1,35 @@
+# Review pass log — 2026-12-01 (release candidate `e63d9c54` → `e63d9c54`+1)
+
+## Reviewer A — independent seat 5b95d910 ([comment 7300421248](https://github.com/FedorMilovanov/AuditRepo/pull/602#issuecomment-7300421248))
+
+Scope (as stated by the seat): the inline critical set published in this thread — master §3–6, `ARENA_HOST_TOOLS_NETWORK.md`, `CAPABILITY_MATRIX.md` §1–3 (its own wording; it also approved master §8/§9/§10 text where embedded). **No blocker. Two required fixes, four optional clarifications.** All required fixes were independently reproduced by the seat on a fresh instance AND re-checked here before applying (glibc pipeline → `GLIBC_2.36`; namespaced cgroup path → `3997061120`).
+
+Required fixes applied (commit following this log):
+- **R1** — ABI-ceiling pipeline was `objdump -T … GLIBC_2\.[0-9]*`, truncating patch levels and silently wrong-direction on a breaking ceiling. Replaced with `objdump -p … GLIBC_2\.[0-9.]*` in `references/ARENA_AGENT_MASTER_PROMPT.md` (§4 gate 2) and `references/CAPABILITY_MATRIX.md` (§7).
+- **R2** — `/sys/fs/cgroup/memory.max` does not exist on namespaced instances (`/proc/self/cgroup` → `0::/user`). Master §10 now gives the portable form and keeps the observed value; it also notes that the value `"max"` is a legal no-limit literal.
+
+Optional clarifications applied:
+- matrix §1 Chromium-153 Detect cell — was an instance-local `node -p require(…)` path that fails to throw on absent installs and contradicts the row's own Re-verify column; now consistent (`documented smoke test; browser.version() …`).
+- matrix §2 OCR row — names `pypdfium2` as an isolated PyPI install required by the pipeline (not preinstalled).
+- matrix §1 Chromium-158 row — limits now record same-probe facts: WebGL present, `navigator.gpu` false (WebCodecs stays `undefined`).
+- master §10 bullet + matrix ABI row note — `max` ceiling literal documented (alongside R2).
+
+Accepted without change (author verified, not blindly trusted): R1/R2 editors' claim "the document-conversion sections already use the correct form" — true here by grep; the two defects the seat did NOT flag were fixed nowhere else.
+
+Discrepancy recorded, not actioned: the seat cites request comments "7299854930 / 7299855044", which do not exist (404 via the API). The described scope matches exactly this bundle's critical set (master §3–6 + §8–10, HOST_TOOLS_NETWORK, matrix §1–3) and the seat names candidate `e63d9c54` explicitly; all nine "REJECTED" items it re-executed were checkable and inline text it quotes matches this bundle verbatim in the areas checked. Treat the citation IDs as a reporting slip, not as evidence of a different object. Do not treat this note as approving the discrepancy away — it is here so the next reader classifies the seat's claim correctly.
+
+## Reviewer B — no independent response received for this bundle
+
+Two review requests were published on PR #602 at 2026-12-01T03:49Z asking specifically for **Security / Runtime / Persistence / Media** review ([comment 7300094545](https://github.com/FedorMilovanov/AuditRepo/pull/602#issuecomment-7300094545)) with inline, byte-faithful text (master §8–10, `ARENA_MEDIA_AV.md`, `ARENA_DATA_SEARCH.md`, `INDEPENDENT_VERIFICATION.md`), explicit instruction not to build/implement, and `APPROVED:`-or-findings-only answer format. **Silence was recorded, not counted as approval.** No comment from any seat addressed that scope for this bundle.
+
+## Cross-bundle note (other session, not this integrator's work)
+
+A separate Arena session assembled a different bundle `2fa343086a6f12c05992198c5902a1be047b9b87` (branch `arena/96cb2e09-auditrepo`) and published a review of it at 2026-12-01T04:08Z ([comment 7300422275](https://github.com/FedorMilovanov/AuditRepo/pull/602#issuecomment-7300422275) → issuecomment-7300422275). That review is explicitly **not independent** (same session that built the bundle) and reviews a different file set (`ARENA_SEARCH_DATABASE.md`, `ARENA_HOST_TOOLS.md`, `arena-research-archive/EVIDENCE_SUMMARY.md`). Its findings were cross-checked against this bundle for co-linear defects only:
+- **RF-1** (evidence-anchor `7298246938` miscited for HAR/SW/OPFS): NOT PRESENT here — this bundle cites `7298246921` for those rows everywhere (grep-verified).
+- **RF-2** (pgvector L2 digits): NOT PRESENT — this bundle prints no such numeric fixture example; `ARENA_DATA_SEARCH.md` states L2 ordering without invented figures.
+- **O-1/O-2** (tar-extraction precondition; `immutable=1` after `wal_checkpoint(TRUNCATE)`): capture accuracy; this bundle's wording ("stale/empty data", member-name checks insufficient) is not contradicted; the checkpoint precondition is a useful refinement tracked as optional in the final report, not applied in this fix pass (it belongs to the same one-iteration rule but would enlarge the reviewed text).
+- **O-3** (permalink count 99 vs 98): NOT PRESENT — no count claim appears in this bundle's live docs (this bundle uses 90 anchors, all verified against the dump at assembly time).
+
+## What this pass did not do
+
+No push, no merge, no deploy, no PR-branch edit, no change to the parallel bundle, no new research, no architecture change. The diff is `git diff 53afbf70..<fix commit>` and `git diff origin/docs/arena-browser-readiness..<fix commit>`.

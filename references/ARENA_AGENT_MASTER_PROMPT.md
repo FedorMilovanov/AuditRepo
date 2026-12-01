@@ -121,7 +121,7 @@ Details, per-client network/TLS matrix and the reviewed NSS recipe: [ARENA_HOST_
 Before installing anything, answer the gates — each is one bounded probe and has saved real failure cycles:
 
 1. **Artifact, not loader.** Does the package contain the binary/model, or fetch it at install/runtime from a CDN/release URL? A loader for a blocked host never works. (`ffmpeg-static` → dies in postinstall; `@ffmpeg/core` → fails at load; `vosk-browser` → no model weights on npm; `lightpanda` → engine fetched from unreachable host.)
-2. **ABI ceiling.** Native addons are limited by the host libc. `ldd --version | head -1`; for a suspect prebuilt binary, `objdump -T addon.node | grep -o 'GLIBC_2\.[0-9]*' | sort -uV | tail -1`. The misleading *"npm bug with optional dependencies"* message means exactly this. If the ceiling does not fit, pick another build or skip the package.
+2. **ABI ceiling.** Native addons are limited by the host libc. `ldd --version | head -1`; for a suspect prebuilt binary, `objdump -p addon.node | grep -o 'GLIBC_2\.[0-9.]*' | sort -uV | tail -1`. The misleading *"npm bug with optional dependencies"* message means exactly this. If the ceiling does not fit, pick another build or skip the package.
 3. **A real workload, not `--version`.** Run the smallest task-relevant operation (transcode one second of audio, render one page, query one row). `--version` and import success are not acceptance.
 4. **Isolated, reversible location.** `npm install --prefix /tmp/<job> …`, `pip install --target=/tmp/<job> …`, a fresh venv — never the product's dependencies, never system-wide. Do not commit install prefixes or their artifacts.
 5. **Cost check.** Approximate download/disk before committing (wheels run tens of MB; the browser ≈ 150–300 MB; measured 2026-12-01: imageio-ffmpeg ≈ 165 MB unpacked, tesseract eng+rus ≈ 80 MB, numpy/pandas ≈ 163 MB); fit within free disk and the memory ceiling; one heavy job at a time.
@@ -181,7 +181,7 @@ These topics have dense, evidence-backed procedures. Do not reinvent them and do
 
 Classify work as LIGHT / MEDIUM / HEAVY by measured demand, not by command name. HEAVY work: inspect memory/disk/CPU and existing owned jobs first; set a deadline, log path and cancellation plan; one heavy job at a time; no duplicate engines in parallel.
 
-- Container ceilings observed 2026-12-01: cgroup `memory.max` ≈ 4.00 GB (not a machine size — `free -h` and it can differ); exceeding it **kills** the process (SIGKILL), there is no Python-level exception. No CPU quota at one level ≠ unlimited; parent constraints may exist.
+- Container ceilings observed 2026-12-01: cgroup `memory.max` ≈ 3,997,061,120 B (~4.0 GB; not a machine size — `free -h` and it can differ; the value can literally be `max`, meaning no cgroup limit at that level, not a bug). The file is namespaced per instance: `cat "/sys/fs/cgroup$(awk -F: '{print $3}' /proc/self/cgroup)/memory.max"`. Exceeding the limit **kills** the process (SIGKILL); there is no Python-level exception. No CPU quota at one level ≠ unlimited; parent constraints may exist.
 - 1024 soft file limit, raisable within the 524288 hard limit without sudo; check `ulimit -Hn`.
 - No core dumps on segfault; write progress to disk for long jobs.
 - For owner-workstation-like execution, a different, stricter protocol applies — a hosted sandbox is not the owner's workstation (see §3.1).
