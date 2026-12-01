@@ -7,18 +7,27 @@
 
 ## МЕТАДАННЫЕ ОТЧЁТА (INTAKE SPECIFICATION)
 
-- **project:** `gb-is-my-strength`
-- **source_repo:** `FedorMilovanov/gb-is-my-strength`
-- **audited_anchor:** `b3b054c3126a1f15f3a4107764127584c44932c0` (Product `main`, 2026-12-01)
-- **audit_repo_anchor:** `f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8` (AuditRepo `main`, 2026-12-01)
-- **branch_or_event_context:** `arena/d9fe9784-auditrepo` (Slot 5: `0xd9fe9784 % 10 + 1 = 5`)
-- **agent:** `arena-slot5-supermax` (ARENA-SUPER-MAX-EXPERT-SLOT5 / «Веритас-5»)
-- **date:** `2026-12-01`
-- **environment:** `Arena Agent Mode Sandbox (Linux x86_64, Node v22.22.3, Python 3.11, Read-Only Product Checkout @ b3b054c)`
-- **report_type:** `source-audit + built-DOM-audit + reverify + verifier-synthesis`
-- **production_url:** `https://gospod-bog.ru/`
-- **witness_model:** W1 (пользовательская поверхность), W2 (исходный код и владелец), W3 (артефакт сборки), W4 (браузер/runtime), W5 (жизненный цикл и root cause), W6 (история и сверка)
-- **proof_state:** `CONFIRMED-CURRENT` для подтверждённых дефектов и улучшений; `PASS` для проверенных инвариантов веры и истории; `N/A` для внешних платформ
+| Поле / Field | Значение / Value |
+|---|---|
+| project | gb-is-my-strength |
+| source_repo | FedorMilovanov/gb-is-my-strength |
+| agent | arena-slot5-supermax |
+| date | 2026-12-01 |
+| audited_anchor | b3b054c3126a1f15f3a4107764127584c44932c0 |
+
+- **Project:** `gb-is-my-strength`
+- **Source repo:** `FedorMilovanov/gb-is-my-strength`
+- **Audited anchor:** `b3b054c3126a1f15f3a4107764127584c44932c0` (Product `main`, 2026-12-01)
+- **Evidence anchor:** `b3b054c3126a1f15f3a4107764127584c44932c0` (Product checkout @ b3b054c)
+- **Audit repo anchor:** `bf26b8fe92dbf0685956cb8fa2b4122d2ee57161` (AuditRepo `main`, 2026-12-01)
+- **Branch or event context:** `arena/d9fe9784-auditrepo` (Slot 5: `0xd9fe9784 % 10 + 1 = 5`)
+- **Agent:** `arena-slot5-supermax` (ARENA-SUPER-MAX-EXPERT-SLOT5 / «Веритас-5»)
+- **Date:** `2026-12-01`
+- **Environment:** `Arena Agent Mode Sandbox (Linux x86_64, Node v22.22.3, Python 3.11, Read-Only Product Checkout @ b3b054c)`
+- **Report type:** `source-audit + built-DOM-audit + reverify + verifier-synthesis`
+- **Production url:** `https://gospod-bog.ru/`
+- **Witness model:** W1 (пользовательская поверхность), W2 (исходный код и владелец), W3 (артефакт сборки), W4 (браузер/runtime), W5 (жизненный цикл и root cause), W6 (история и сверка)
+- **Proof state:** `CONFIRMED-CURRENT` для подтверждённых дефектов и улучшений; `PASS` для проверенных инвариантов веры и истории; `N/A` для внешних платформ
 
 ---
 
