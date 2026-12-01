@@ -141,8 +141,9 @@ The coordinator caught this and I reproduced it: the off-depth directories canno
 | population | count | strict PASS | soft-only | hard FAIL |
 |---|---|---|---|---|
 | scanned by the gate (`incoming/<agent>/<YYYY-MM-DD>`) | **103** | 59 | **44** | 0 |
-| never scanned, **has** an identity file | **7** | — | — | — |
-| never scanned, **no** identity file | **1** | — | — | — |
+| never scanned, **has** an identity file → a package | **7** | — | — | — |
+| never scanned, **no** identity file → not a package | **1** | — | — | — |
+| **total packages the gate reads or could read** | **110** | | | |
 
 The eight never-scanned directories split by whether they were ever a real package, and the split
 matters more than the total:
@@ -152,13 +153,25 @@ matters more than the total:
   `tts-deep-current-head-audit-2026-08-04`, `tts-delivery-architecture-verification-2026-07-08`,
   `tts-quality-audit-2026-07-07`, `tts-quality-audit-2026-07-08-arena-agent-cleanup`,
   `vosk-tts-integration-2026-07-06`. These are **coverage gaps**: real reports the gate never reads.
-* **1 with no identity file** — `the-legendary-poet/incoming/2026-11-26/`, containing only
-  `chat-execution-retrospective.md`. This is **not a coverage gap but an unformed package**: it was
-  never given a `README.md` or `REPORT.md`, so no rule could have found it even if it were scanned.
+* **1 with no identity file, and therefore not a package** — `the-legendary-poet/incoming/2026-11-26/`,
+  containing only `chat-execution-retrospective.md`. Under a stricter reading than mine, contributed
+  independently, this is **not a broken package but an object in the wrong shape**: it was never given a
+  `README.md` or `REPORT.md`, so there is nothing for an anchor requirement to attach to. That reading is
+  better than mine and I adopt it — "unformed package" implies something that failed to form, while this
+  is a date-shaped directory that never claimed to be an intake slot. The remedy is correspondingly
+  different: rename it into a real slot, or record it as an archive note. Either way it should not be
+  left as a directory that looks like a date slot but is not, which is the same defect class as a gate
+  that looks like a gate but is not.
 
 This split was argued in the PR thread rather than measured there, and the argument produced
 three different totals (7, then 8, then a retraction back to 7 that resolved against the wrong
 project). So the enumeration is now an artifact, not prose:
+
+Three independently derived counts were circulating under one word — 7, 8 and 93 — and none was
+arithmetically wrong; they counted different objects (packages outside the traversal; all directories
+outside the layout; all depth-1 entries including loose `.md`/json sources). Stated as one reconciled set:
+**103 packages scanned + 7 packages unscanned = 110 packages**, plus **1** date-shaped directory that is
+not a package. My earlier "8" was correct as *directories outside the layout* and wrong as *packages*.
 
 **`evidence/gate-population.py`** → **`evidence/gate-population.json`**, one command from any
 directory inside the checkout:
