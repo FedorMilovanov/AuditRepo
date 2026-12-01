@@ -379,6 +379,10 @@ aria-labelledby="summary-title-auto">`, а селектор `[data-speakable]` �
 | Canonical | 114 | 113 корректных; без canonical только `_app` |
 | Byline-инвариант | 56 `/articles/*` | 56/56 |
 | Печатная политика | 73/114 с `data-print-policy` | согласно политике |
+| `mainEntityOfPage` vs canonical | 114 страниц | **0 расхождений**. (Первый прогон дал 1125 — ложный: сравнивал `@id` узлов Organization/WebSite с canonical страницы) |
+| schema `image`/`logo` → файл в `dist` | 171 URL | **0 битых** |
+| `datePublished`/`dateModified`: порядок и будущее | все страницы со схемой | **0** `modified < published`, **0** дат в будущем |
+| `<loc>`/`<link>` в 4 XML (feed ×2, sitemap ×2) → страница в `dist` | 194 записи | **0 битых** |
 
 ## 3. Что проверено и **опровергнуто** (сохранено, чтобы не переоткрывать)
 
