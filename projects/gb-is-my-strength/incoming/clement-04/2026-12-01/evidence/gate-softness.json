@@ -1,0 +1,118 @@
+{
+  "measured_by": "clement-04, evidence/evidence/gate-softness.py",
+  "repo_root": "/home/user/AuditRepo",
+  "anchor_behaviour": [
+    {
+      "input": "ERROR deadbeef in output, nothing else",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "input": "a bare URL",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "input": "- Якорь (Product): b3b054c3",
+      "strict": false,
+      "soft": true
+    },
+    {
+      "input": "- Evidence anchor: b3b054c3",
+      "strict": true,
+      "soft": true
+    },
+    {
+      "input": "- Evidence anchor: TBD",
+      "strict": false,
+      "soft": false
+    },
+    {
+      "input": "prose, no hex and no URL",
+      "strict": false,
+      "soft": false
+    }
+  ],
+  "rule_selector": {
+    "strict_used_when_changed_intake": true,
+    "changed_paths_env": true,
+    "strict_report_content_also_forces_strict": true,
+    "soft_fallback_accepts_any_hex": true,
+    "soft_fallback_accepts_any_url": true
+  },
+  "workflows": {
+    "sets_changed_paths": [
+      "auditrepo-validate.yml"
+    ],
+    "sets_strict_report_content": [],
+    "runs_validator": [
+      "auditrepo-deep-audit.yml",
+      "auditrepo-ref-retirement.yml",
+      "auditrepo-validate.yml"
+    ]
+  },
+  "population": {
+    "scan_scope": "projects/*/incoming/<agent>/<YYYY-MM-DD> (validator rule)",
+    "scanned_intake_date_dirs": 103,
+    "strict_anchor_ok": 59,
+    "strict_anchor_fail": 44,
+    "soft_anchor_ok": 103,
+    "soft_anchor_fail": 0,
+    "strict_fail_by_project": {
+      "gb-is-my-strength": 40,
+      "the-legendary-poet": 4
+    },
+    "strict_fail_dirs": [
+      "projects/gb-is-my-strength/incoming/arena-agent-karty-audit/2026-07-07",
+      "projects/gb-is-my-strength/incoming/arena-agent-karty-playwright/2026-07-07",
+      "projects/gb-is-my-strength/incoming/arena-agent-karty-recheck/2026-07-07",
+      "projects/gb-is-my-strength/incoming/arena-agent-karty-strategy/2026-07-07",
+      "projects/gb-is-my-strength/incoming/arena-agent-karty-v3-deep-audit/2026-07-07",
+      "projects/gb-is-my-strength/incoming/arena-agent-karty-visual-baseline/2026-07-07",
+      "projects/gb-is-my-strength/incoming/arena-agent-surface-pass-2/2026-07-17",
+      "projects/gb-is-my-strength/incoming/arena-agent-surface-pass-3/2026-07-17",
+      "projects/gb-is-my-strength/incoming/arena-auditor/2026-07-06",
+      "projects/gb-is-my-strength/incoming/arena-auditor/2026-07-14",
+      "projects/gb-is-my-strength/incoming/arena-auditor/2026-07-16",
+      "projects/gb-is-my-strength/incoming/arena-auditor-2026-07-14/2026-07-14",
+      "projects/gb-is-my-strength/incoming/arena-auditor-head-reverify/2026-07-14",
+      "projects/gb-is-my-strength/incoming/arena-auditor-index/2026-07-14",
+      "projects/gb-is-my-strength/incoming/arena-auditor-karty-verification/2026-07-19",
+      "projects/gb-is-my-strength/incoming/arena-auditor-meta-governance/2026-07-14",
+      "projects/gb-is-my-strength/incoming/arena-sync-assessment/2026-08-01",
+      "projects/gb-is-my-strength/incoming/auditor-brain/2026-07-25-r2",
+      "projects/gb-is-my-strength/incoming/auditor-brain/2026-07-25-r3",
+      "projects/gb-is-my-strength/incoming/auditor-brain/2026-07-25-r5",
+      "projects/gb-is-my-strength/incoming/claude-atlas-deep-audit/2026-07-10",
+      "projects/gb-is-my-strength/incoming/claude-auditor/2026-07-09",
+      "projects/gb-is-my-strength/incoming/claude-genealogy-atlas-strategy/2026-07-11",
+      "projects/gb-is-my-strength/incoming/claude-genealogy-atlas-strategy/2026-07-14",
+      "projects/gb-is-my-strength/incoming/claude-genealogy-atlas-strategy/2026-07-14-r1",
+      "projects/gb-is-my-strength/incoming/claude-genealogy-atlas-strategy/2026-07-17-r1",
+      "projects/gb-is-my-strength/incoming/deep-auditor-20260714/2026-07-14",
+      "projects/gb-is-my-strength/incoming/gpt-5-5-gill-content-research-audit/2026-07-09",
+      "projects/gb-is-my-strength/incoming/gpt-5-5-gill-series-master-audit/2026-07-09",
+      "projects/gb-is-my-strength/incoming/gpt-5-5-hermenevtika-ui-audit/2026-07-09",
+      "projects/gb-is-my-strength/incoming/gpt-5-5-thinking/2026-07-09",
+      "projects/gb-is-my-strength/incoming/gpt-5-6-current-head-bug-reverify/2026-08-01",
+      "projects/gb-is-my-strength/incoming/gpt-5-6-home-nagornaya-reverify/2026-08-01",
+      "projects/gb-is-my-strength/incoming/gpt-5-6-jay-adams-heart-research/2026-07-29",
+      "projects/gb-is-my-strength/incoming/gpt-5-6-jay-adams-heart-research/2026-07-30",
+      "projects/gb-is-my-strength/incoming/gpt-5-6-karty-current-head-reverify/2026-08-01",
+      "projects/gb-is-my-strength/incoming/gpt-5-6-nagornaya-deep-audit/2026-07-22",
+      "projects/gb-is-my-strength/incoming/gpt-5-6-source-library/2026-07-30",
+      "projects/gb-is-my-strength/incoming/gpt-css-important-audit/2026-07-14",
+      "projects/gb-is-my-strength/incoming/karty-deep-audit-2026-07-19/2026-07-19",
+      "projects/the-legendary-poet/incoming/gpt-5-6-marathon-audit/2026-08-05",
+      "projects/the-legendary-poet/incoming/gpt-5-6-playwright-runtime/2026-08-05",
+      "projects/the-legendary-poet/incoming/gpt-5-6-source-library/2026-07-30",
+      "projects/the-legendary-poet/incoming/gpt-5-6-total-system-audit/2026-08-05"
+    ],
+    "soft_fail_dirs": []
+  },
+  "reading": {
+    "mechanism_confirmed": "soft fallback accepts any 7-40 char hex string or any URL",
+    "scheduled_job_is_soft": "auditrepo-deep-audit.yml runs validate_audit_repo.py without AUDITREPO_CHANGED_PATHS_FILE, so the weekly scan uses the soft rule",
+    "corrected_figure": "the peer \"7 of 7 historical intake dirs fail strict\" is measured on single-level legacy directories the validator never scans; among the scanned population the strict failure count is the one below"
+  }
+}

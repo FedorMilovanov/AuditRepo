@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Measure the intake-anchor gate of scripts/validate_audit_repo.py.
+
+Why this exists
+---------------
+Wave 8 (#613) reported that the scheduled deep-audit job can never fail on a weak
+intake anchor, because the validator picks its anchor rule at runtime and the
+scheduled job does not set AUDITREPO_CHANGED_PATHS_FILE. Independent review of
+that claim (Clement IV, #613, 2026-12-01) confirmed the mechanism but found the
+supporting figure measured on the wrong population: the validator only walks
+`incoming/<agent>/<YYYY-MM-DD>`, so single-level legacy intake directories are
+never scanned at all.
+
+This script measures the population the gate actually sees. It does not change
+anything, does not import the validator as a module (whose top-level body runs a
+full validation), and needs nothing outside the standard library.
+
+Usage
+-----
+    python3 evidence/gate-softness.py            # measure, print summary
+    python3 evidence/gate-softness.py --json F   # also write JSON to F
+
+Exit code is 0 when the measurement completes, regardless of the numbers: this
+is evidence, not a gate.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import re
+import sys
+
+DATE_DIR_RE = re.compile(r'^\d{4}-\d{2}-\d{2}(?:-r\d+)?$')
+
+
+def repo_root() -> pathlib.Path:
+    here = pathlib.Path(__file__).resolve()
+    for parent in here.parents:
+        if (parent / 'scripts' / 'validate_audit_repo.py').is_file():
+            return parent
+    raise SystemExit('cannot locate repository root (scripts/validate_audit_repo.py)')
+
+
+def load_anchor_functions(source: str) -> dict:
+    """Lift the anchor helpers out of the validator without executing its body."""
+    ns = {'re': re}
+    start = source.index('ANCHOR_LABEL_RE = re.compile(')
+    end = source.index('FINDING_ID_BODY')
+    exec(source[start:end], ns)  # noqa: S102 - deliberate, bounded to regex defs
+    for name in ('concrete_value', 'has_explicit_evidence_anchor', 'has_legacy_evidence_anchor'):
+        i = source.index('def ' + name)
+        j = source.index('\ndef ', i + 1)
+        exec(source[i:j], ns)  # noqa: S102
+    return ns
+
+
+def rule_selector_facts(source: str) -> dict:
+    """Extract the two documented ways of entering the strict rule."""
+    return {
+        'strict_used_when_changed_intake': 'has_explicit_evidence_anchor(txt)' in source
+        and 'if changed_intake' in source,
+        'changed_paths_env': 'AUDITREPO_CHANGED_PATHS_FILE' in source,
+        'strict_report_content_also_forces_strict':
+            'if STRICT_REPORT_CONTENT:' in source and 'return True' in source,
+        'soft_fallback_accepts_any_hex': r'\b[0-9a-f]{7,40}\b' in source,
+        'soft_fallback_accepts_any_url': r'https?://\S+' in source,
+    }
+
+
+def workflow_facts(root: pathlib.Path) -> dict:
+    wf = root / '.github' / 'workflows'
+    out = {'sets_changed_paths': [], 'sets_strict_report_content': [],
+           'runs_validator': []}
+    if not wf.is_dir():
+        return out
+    for f in sorted(wf.glob('*.yml')):
+        text = f.read_text(encoding='utf-8', errors='ignore')
+        name = f.name
+        if 'AUDITREPO_CHANGED_PATHS_FILE' in text:
+            out['sets_changed_paths'].append(name)
+        if 'AUDITREPO_STRICT_REPORT_CONTENT' in text:
+            out['sets_strict_report_content'].append(name)
+        if 'validate_audit_repo.py' in text:
+            out['runs_validator'].append(name)
+    return out
+
+
+def behaviour_table(ns: dict) -> list:
+    """The six-row table from the peer report, re-measured through the real code."""
+    cases = [
+        ('ERROR deadbeef in output, nothing else', 'ERROR deadbeef in output, nothing else'),
+        ('a bare URL', 'see https://example.com/x for details'),
+        ('- Якорь (Product): b3b054c3', ' - Якорь (Product): b3b054c3'),
+        ('- Evidence anchor: b3b054c3', ' - Evidence anchor: b3b054c3'),
+        ('- Evidence anchor: TBD', ' - Evidence anchor: TBD'),
+        ('prose, no hex and no URL', 'Отчёт без якоря и без ссылок вообще'),
+    ]
+    rows = []
+    for label, text in cases:
+        rows.append({
+            'input': label,
+            'strict': ns['has_explicit_evidence_anchor'](text),
+            'soft': ns['has_legacy_evidence_anchor'](text),
+        })
+    return rows
+
+
+def measure(root: pathlib.Path, ns: dict) -> dict:
+    scanned, strict_ok, soft_ok = [], 0, 0
+    fails, soft_fails = [], []
+    for proj in sorted((root / 'projects').iterdir()):
+        inc = proj / 'incoming'
+        if not inc.is_dir():
+            continue
+        for dd in sorted(inc.glob('*/*')):
+            if not dd.is_dir() or not DATE_DIR_RE.match(dd.name):
+                continue
+            readme, report = dd / 'README.md', dd / 'REPORT.md'
+            ident = readme if readme.exists() else report
+            if not ident.exists():
+                continue
+            text = ident.read_text(encoding='utf-8', errors='ignore')
+            rel = dd.relative_to(root).as_posix()
+            scanned.append(rel)
+            if ns['has_explicit_evidence_anchor'](text):
+                strict_ok += 1
+            else:
+                fails.append(rel)
+            if ns['has_legacy_evidence_anchor'](text):
+                soft_ok += 1
+            else:
+                soft_fails.append(rel)
+    per_project = {}
+    for rel in fails:
+        proj = rel.split('/')[1]
+        per_project[proj] = per_project.get(proj, 0) + 1
+    return {
+        'scan_scope': 'projects/*/incoming/<agent>/<YYYY-MM-DD> (validator rule)',
+        'scanned_intake_date_dirs': len(scanned),
+        'strict_anchor_ok': strict_ok,
+        'strict_anchor_fail': len(fails),
+        'soft_anchor_ok': soft_ok,
+        'soft_anchor_fail': len(soft_fails),
+        'strict_fail_by_project': dict(sorted(per_project.items())),
+        'strict_fail_dirs': fails,
+        'soft_fail_dirs': soft_fails,
+    }
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--json', dest='json_out')
+    args = ap.parse_args(argv)
+
+    root = repo_root()
+    source = (root / 'scripts' / 'validate_audit_repo.py').read_text(encoding='utf-8')
+    ns = load_anchor_functions(source)
+
+    data = {
+        'measured_by': 'clement-04, evidence/evidence/gate-softness.py',
+        'repo_root': str(root),
+        'anchor_behaviour': behaviour_table(ns),
+        'rule_selector': rule_selector_facts(source),
+        'workflows': workflow_facts(root),
+        'population': measure(root, ns),
+        'reading': {
+            'mechanism_confirmed': 'soft fallback accepts any 7-40 char hex string or any URL',
+            'scheduled_job_is_soft':
+                'auditrepo-deep-audit.yml runs validate_audit_repo.py without '
+                'AUDITREPO_CHANGED_PATHS_FILE, so the weekly scan uses the soft rule',
+            'corrected_figure':
+                'the peer "7 of 7 historical intake dirs fail strict" is measured on '
+                'single-level legacy directories the validator never scans; among the '
+                'scanned population the strict failure count is the one below',
+        },
+    }
+
+    pop = data['population']
+    print('anchor rule behaviour (measured through the validator functions):')
+    print(f"  {'input':34} strict  soft")
+    for row in data['anchor_behaviour']:
+        print(f"  {row['input']:34} {str(row['strict']):6} {str(row['soft'])}")
+    print()
+    print(f"scanned intake date dirs : {pop['scanned_intake_date_dirs']}")
+    print(f"  strict anchor OK       : {pop['strict_anchor_ok']}")
+    print(f"  strict anchor FAIL     : {pop['strict_anchor_fail']}  {pop['strict_fail_by_project']}")
+    print(f"  soft anchor FAIL       : {pop['soft_anchor_fail']}")
+    print(f"workflows setting AUDITREPO_CHANGED_PATHS_FILE      : {data['workflows']['sets_changed_paths']}")
+    print(f"workflows setting AUDITREPO_STRICT_REPORT_CONTENT   : {data['workflows']['sets_strict_report_content']}")
+
+    if args.json_out:
+        out = pathlib.Path(args.json_out)
+        out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        print(f'\nwrote {out}')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
