@@ -4,7 +4,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".series-overview"
+   ".series-overview",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -15,7 +16,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -35,7 +37,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead",
@@ -47,7 +50,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead",
@@ -59,11 +63,13 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ]
  },
  {
@@ -71,11 +77,13 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ]
  },
  {
@@ -83,7 +91,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -94,7 +103,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -105,7 +115,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -116,7 +127,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -127,7 +139,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -138,7 +151,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -149,7 +163,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -160,7 +175,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": []
  },
@@ -169,7 +185,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -180,7 +197,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -191,7 +209,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -202,7 +221,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -213,7 +233,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -224,7 +245,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -235,7 +257,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -246,7 +269,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -257,7 +281,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -268,7 +293,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -279,7 +305,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -290,7 +317,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -301,7 +329,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -312,7 +341,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -323,7 +353,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -334,7 +365,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -345,7 +377,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -356,7 +389,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -367,7 +401,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -378,7 +413,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -388,7 +424,8 @@
   "route": "/baptisty-rossii/dva-sezda-1884/",
   "selectors": [
    "h1",
-   ".article-desc"
+   ".article-desc",
+   "[data-speakable]"
   ],
   "unmatched": []
  },
@@ -396,7 +433,8 @@
   "route": "/baptisty-rossii/goneniya-i-sovest/",
   "selectors": [
    "h1",
-   ".article-desc"
+   ".article-desc",
+   "[data-speakable]"
   ],
   "unmatched": []
  },
@@ -404,7 +442,8 @@
   "route": "/baptisty-rossii/",
   "selectors": [
    "h1",
-   ".article-desc"
+   ".article-desc",
+   "[data-speakable]"
   ],
   "unmatched": []
  },
@@ -412,7 +451,8 @@
   "route": "/baptisty-rossii/iniciativnaya-gruppa/",
   "selectors": [
    "h1",
-   ".article-desc"
+   ".article-desc",
+   "[data-speakable]"
   ],
   "unmatched": []
  },
@@ -420,7 +460,8 @@
   "route": "/baptisty-rossii/noch-na-kure/",
   "selectors": [
    "h1",
-   ".article-desc"
+   ".article-desc",
+   "[data-speakable]"
   ],
   "unmatched": []
  },
@@ -428,7 +469,8 @@
   "route": "/baptisty-rossii/peterburgskaya-liniya/",
   "selectors": [
    "h1",
-   ".article-desc"
+   ".article-desc",
+   "[data-speakable]"
   ],
   "unmatched": []
  },
@@ -436,7 +478,8 @@
   "route": "/baptisty-rossii/podpolnaya-pechat/",
   "selectors": [
    "h1",
-   ".article-desc"
+   ".article-desc",
+   "[data-speakable]"
   ],
   "unmatched": []
  },
@@ -444,7 +487,8 @@
   "route": "/baptisty-rossii/sovetskaya-noch/",
   "selectors": [
    "h1",
-   ".article-desc"
+   ".article-desc",
+   "[data-speakable]"
   ],
   "unmatched": []
  },
@@ -452,7 +496,8 @@
   "route": "/baptisty-rossii/spravochnik/",
   "selectors": [
    "h1",
-   ".article-desc"
+   ".article-desc",
+   "[data-speakable]"
   ],
   "unmatched": []
  },
@@ -460,7 +505,8 @@
   "route": "/baptisty-rossii/vsehib-1944/",
   "selectors": [
    "h1",
-   ".article-desc"
+   ".article-desc",
+   "[data-speakable]"
   ],
   "unmatched": []
  },
@@ -468,7 +514,8 @@
   "route": "/baptisty-rossii/yuzhnaya-shtunda/",
   "selectors": [
    "h1",
-   ".article-desc"
+   ".article-desc",
+   "[data-speakable]"
   ],
   "unmatched": []
  },
@@ -477,7 +524,8 @@
   "selectors": [
    "h1",
    ".h-hero-desc",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": []
  },
@@ -486,7 +534,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -497,7 +546,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -508,7 +558,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -519,7 +570,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
@@ -530,7 +582,8 @@
   "selectors": [
    "h1",
    ".article-lead",
-   ".summary-card"
+   ".summary-card",
+   "[data-speakable]"
   ],
   "unmatched": [
    ".article-lead"
