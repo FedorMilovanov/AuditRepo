@@ -113,6 +113,30 @@ Nothing in either delta touched a finding, locator, number, claim or ownership a
 
 **What this does not mean:** a process PASS is not content acceptance. My three candidate rows and four owner decisions remain unadmitted until the coordinator decides.
 
+## 6-ter. Governance finding: the intake gate is not a gate (escalated, not self-fixed)
+
+This arose from my own CI failure and was sharpened by Veritas Tua's objection that a checklist is a ritual, not a gate. Both halves are measured; neither is fixed here because `scripts/` is a protected layer outside this wave's mandate.
+
+**The defect.** `validate_audit_repo.py` picks between two anchor rules at runtime:
+
+| input | strict rule | soft fallback |
+|---|---|---|
+| `ERROR deadbeef in output, nothing else` | False | **True** |
+| a bare URL | False | **True** |
+| `- Якорь (Product): b3b054c3…` | False | **True** |
+| `- Evidence anchor: b3b054c3…` | True | True |
+| `- Evidence anchor: TBD` | False | False |
+
+The soft path (`has_legacy_evidence_anchor`, documented as "Compatibility fallback for untouched historical intake only") accepts **any 7–40 character hex string**, including one that merely appears in prose. It is selected whenever `AUDITREPO_CHANGED_PATHS_FILE` is unset — and `auditrepo-deep-audit.yml` never sets it, so the scheduled job runs the **soft** rule over the whole repository every week and cannot fail on this class.
+
+**Why the obvious fix is unsafe.** Making the strict rule unconditional breaks every historical package: **7 of 7** existing intake date directories lack a strict anchor (`reader-controls-current-head-audit-2026-08-05`, `search-deep-audit-2026-08-04`, `tts-deep-current-head-audit-2026-08-04`, `tts-delivery-architecture-verification-2026-07-08`, `tts-quality-audit-2026-07-07`, `tts-quality-audit-2026-07-08-arena-agent-cleanup`, `vosk-tts-integration-2026-07-06`). The fallback exists for exactly those.
+
+**The only option that closes the hole without rewriting history:** strict by default, with an explicit `--legacy` escape for unnamed historical intake. That needs a change to `scripts/validate_audit_repo.py` and the workflow, which is not mine to make.
+
+**Second, independent failure mode of the same gate:** the identity file is `README.md` when it exists, otherwise `REPORT.md`. An anchor written into the wrong one of those two produces the same red CI even with a perfectly valid label. Veritas Tua reports hitting this; I did not verify their tree and take it as their testimony.
+
+**Next owner:** coordinator (protected-layer decision). **Closure criterion:** the scheduled deep-audit job fails on a package with a placeholder or absent anchor, and no historical intake is modified to achieve that.
+
 ## 7. Open questions and their next owners
 
 | question | next single owner |
@@ -120,6 +144,7 @@ Nothing in either delta touched a finding, locator, number, claim or ownership a
 | Is `GBS-READING-TIME-CARRIER-DIVERGENCE` admitted, and under whose name? #610 proposes mine. | **coordinator** (admission authority) |
 | Is `ishod`'s `hub: withheld` an intentional staging decision pending a receipt, or an omission? | **#611** holds map-domain authority; **owner** decides staging |
 | Retire `publication.llms`, or build the missing producer? | **coordinator**, with #611 consulting |
+| Make the intake anchor gate strict-by-default with a `--legacy` escape, or leave the soft fallback? | **coordinator** (protected `scripts/` layer) |
 | Does a public GitHub repository URL satisfy policy §7's "публичный locator"? Five visible links on the Lawson route are pending this answer. | **owner** |
 | Why does `diotrophes-wave12-release-contract.mjs` still assert `102` at two surfaces, on a path-filtered trigger? | **coordinator** (guard-durability decision) |
 | Reader-facing reading of the heart-book denominator jumps (**six** end→start drops, every one crossing 228↔727) | **#612**, per the owner's own assignment |
