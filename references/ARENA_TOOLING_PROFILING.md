@@ -8,7 +8,7 @@
 | Capability | Status | Note |
 |---|---|---|
 | `strace`, `perf`, `bpftrace`, `py-spy` binaries | ABSENT (2026-12-01) | `command -v` empty; ptrace-class attach is policy-sensitive anyway. Do not try to bypass. Profiling own processes only. |
-| X server / `Xvfb` / `Xorg` | ABSENT | headful launches impossible; browser is headless-only. |
+| Display server / `Xvfb` / `Xorg` | NOT ESTABLISHED — checked `DISPLAY` and `WAYLAND_DISPLAY` unset, `Xvfb`/`Xorg` not on PATH | headful launches unverified, not disproven; headless is the verified path. Do not claim headful works or is impossible — say it was not established. |
 | `ffmpeg`, `sqlite3` CLI, `pdftotext`, `tesseract`, `convert` present | mixed | `convert` (ImageMagick 6.9) present but policy-blocks PDF; `sqlite3` CLI absent — use Python's module or Node's built-in. |
 | `sudo` | passwordless, but **apt is unusable** | every configured apt repo fails; dependency bootstrap goes through npm/PyPI or isolated prefixes. |
 
@@ -71,17 +71,49 @@ JS
 
 `python3 -c "import sqlite3"` works; FTS5 is available (`CREATE VIRTUAL TABLE x USING fts5(body)`; `WHERE x MATCH '…'`). VERIFIED_SESSION_SPECIFIC, independently re-executed.
 
-For a **live** WAL database, never copy only the `.db` file — uncommitted-looking data may live in `live.db-wal`. Use the backup API and verify the restore:
+For a **live** WAL database, never copy only the `.db` file — already-committed data may live in `live.db-wal`. Note what this means for the API: `sqlite3.connect()` can create a missing file, a read-write connection is inappropriate for an unauthorized source, writing `backup.db` **overwrites** an existing destination, and a WAL-aware backup can still return a snapshot missing uncommitted rows you expect. `integrity_check` verifies internal consistency, not that business data survived — verify expected tables/rows after restore.
+
+Safe, as-printed synthetic demonstration (own fresh TemporaryDirectory; touches no user files):
 
 ```python
-import sqlite3
-src = sqlite3.connect('live.db')
-dst = sqlite3.connect('backup.db')
-src.backup(dst)                       # consistent snapshot incl. WAL content
-assert dst.execute('pragma integrity_check').fetchone() == ('ok',)
+import shutil, sqlite3
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory(prefix='arena-wal-demo-') as t:
+    p = Path(t)
+    src = sqlite3.connect(p / 'live.db')          # creates OUR fixture, not user data
+    assert src.execute('pragma journal_mode=wal').fetchone()[0] == 'wal'
+    src.execute('pragma wal_autocheckpoint=0')
+    src.execute('create table records(val text)')
+    src.execute('insert into records values (?)', ('COMMITTED synthetic 2026',))
+    src.commit()
+    assert (p / 'live.db-wal').exists()
+    shutil.copyfile(p / 'live.db', p / 'unsafe-main-only.db')
+    bad = sqlite3.connect(p / 'unsafe-main-only.db')
+    try:
+        print('main-only result:', bad.execute('select val from records').fetchall())
+    except sqlite3.OperationalError as e:
+        print('main-only query failed:', e)       # observed: 'no such table: records'
+    good = sqlite3.connect(p / 'backup.db')
+    src.backup(good)                               # consistent snapshot incl. WAL content
+    print('backup row:', good.execute('select val from records').fetchall())
+    print('integrity_check:', good.execute('pragma integrity_check').fetchone())
+    src.close(); bad.close(); good.close()
 ```
 
-Negative control (VERIFIED_SESSION_SPECIFIC, independently replayed): a main-file-only copy of an open WAL database opened but returned `no such table: records`; the backup API copy returned the row with `integrity_check: ok`. Note `PRAGMA journal_mode=WAL` on `:memory:` databases returns `memory` (expected — in-memory cannot WAL); test WAL on a file database. Do not delete live `-wal`/`-shm` files; do not assume file-by-file copies are a consistent live snapshot. Never open user databases "for a smoke test" — run fixtures in a TemporaryDirectory.
+Negative control (VERIFIED_SESSION_SPECIFIC, independently replayed): the main-file-only copy opened but returned `no such table: records`; the backup API copy returned the row with `integrity_check: ok`. Note `PRAGMA journal_mode=WAL` on `:memory:` databases returns `memory` (expected — in-memory cannot WAL); test WAL on a file database. Do not delete live `-wal`/`-shm` files; never open user databases "for a smoke test".
+
+For a **real** database this procedure is task-specific and is a template, not a paste-ready block — authorization, read-only source and a non-overwriting destination are your responsibility:
+
+```text
+Requirements before running: source access authorized; source opened read-only; destination path is owned by you and either does not exist or overwriting it is explicitly approved; you verify expected business data (tables/rows) after restore, not only integrity_check.
+src = sqlite3.connect('file:live.db?mode=ro', uri=True)   # read-only source
+dst = sqlite3.connect('backup.db')                        # refuses to clobber if you choose mode=rwc-less flow; verify path first
+src.backup(dst)
+assert dst.execute('pragma integrity_check').fetchone() == ('ok',)
+# then verify expected tables/row counts/sample rows against the source
+```
 
 ## 4. npm / pip offline and lifecycle scripts
 
@@ -91,10 +123,12 @@ Negative control (VERIFIED_SESSION_SPECIFIC, independently replayed): a main-fil
 
 ## 5. Python 3.11.2 tar extraction is unsafe with untrusted archives
 
-`tarfile.data_filter` does **not exist** on this interpreter (docs describe the 3.11.4 API; feature-check with `python3 -c "import tarfile; print(hasattr(tarfile,'data_filter'))"`). A controlled `extractall()` on a member with `../` **escaped the target directory** on 3.11.2 (VERIFIED_SESSION_SPECIFIC, independently re-executed). Rules: never `extractall()` untrusted archives here; if unavoidable, sanitize members manually (reject absolute paths and `..` components), extract inside a fresh TemporaryDirectory, and apply resource limits — or refuse and report. This class of defect is not fixed by `filter='data'` alone (archive-bomb/TOCTOU remain).
+`tarfile.data_filter` does **not exist** on this interpreter (docs describe the 3.11.4 API; feature-check: `python3 -c "import tarfile; print(hasattr(tarfile,'data_filter'))"` → `False`). Two distinct controlled results on 3.11.2 (VERIFIED_SESSION_SPECIFIC, independently re-executed): (a) a member with `../` escaped the extraction root under `extractall()`; (b) a member named `inside-link` of type symlink with `linkname='../outside'`, followed by member `inside-link/marker` — every member *name* passes absolute-path and `..` checks, yet extraction wrote the marker **outside** the target directory. Member-name filtering alone does not stop symlink/hardlink traversal.
+
+Rules: never call `extractall()` on untrusted input unchecked. Check for `tarfile.data_filter` or another supported safe handler first; if none is available, refuse the archive, or use a vetted external extractor with an explicitly reviewed, documented extraction policy. When extraction is authorized, isolate it in a fresh owned TemporaryDirectory, apply size/resource limits and sandbox isolation. Even `filter='data'` is not a complete defense (archive-bomb/TOCTOU). There is deliberately **no** ad-hoc "manual sanitize" fallback in this guidance.
 
 ## 6. Claim boundary
 
-Every "VERIFIED" above is against this dated session and its installed versions. A recreated instance has an empty `/tmp` and a rotated proxy CA; binaries disappear, caches are per-VM-lifetime. Re-verify the specific recipe before relying on it. Synthetic fixtures prove the mechanism, not fitness for arbitrary user data, scale, concurrency or cross-version behavior. Where an agent cannot verify, it must say so — see the evidence states in the master prompt.
+Every "VERIFIED" above is against this dated session and its installed versions. When instances recreate, `/tmp` and caches have been wiped and the proxy CA rotated in observed cases — **this may not hold for every recreation**; treat file availability, caches and certificate identity as changeable and re-check them. Re-verify the specific recipe before relying on it. Synthetic fixtures prove the mechanism, not fitness for arbitrary user data, scale, concurrency or cross-version behavior. Where an agent cannot verify, it must say so — see the evidence states in the master prompt.
 
 *Keep this module session-accurate: append dated observations; do not overwrite earlier ones.*

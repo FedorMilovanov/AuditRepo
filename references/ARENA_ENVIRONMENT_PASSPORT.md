@@ -5,7 +5,7 @@
 
 ## 2026-12-01 — two consecutive Arena/E2B instances in one research thread
 
-Context: capability research for PR #602 (browser bootstrap, TLS/CA, offline package reuse, persistence). Two **different** instance IDs/templates were observed within ~4 hours of the same conversation; the sandbox was recreated between turns.
+Context: capability research for PR #602 (browser bootstrap, TLS/CA, offline package reuse, persistence). Two **different** instance IDs/templates were observed within ~4 hours of the same conversation; the sandbox was recreated between turns. This documents what happened on **those** instances — it does not prove every session recreates or that reset behavior is uniform; recheck persistence claims each session.
 
 | Fact | Observed |
 |---|---|
@@ -18,11 +18,11 @@ Context: capability research for PR #602 (browser bootstrap, TLS/CA, offline pac
 | apt usable | **No** — present with passwordless sudo, but every configured repo fails (fast failures, instant HTTP 000); Node cannot re-fetch from nodejs.org; Playwright CDN blocked |
 | Egress whitelist | `registry.npmjs.org` · `pypi.org` · `files.pythonhosted.org` · `github.com` · `api.github.com` · `codeload.github.com` · `raw.githubusercontent.com` **blocked** |
 | TLS | fresh proxy CA provisioned per instance (E2B Proxy CA); the issuer/fingerprint **rotates with the instance** — any fingerprint or notBefore/notAfter dated from another instance is stale by definition |
-| Persistence across turns/instances | **instance recreation observed mid-thread**: `/tmp` fully wiped; `~/.cache`, `~/.npm`, `~/.local` wiped; repository **workspace persisted including untracked files**; `.git` config/remotes intact. First and second observations consistent. **Workspace snapshot is the only reliable persistence boundary; caches are per-VM-lifetime.** |
+| Persistence across turns/instances | **instance recreation observed mid-thread** on the tested instances: `/tmp` fully wiped; `~/.cache`, `~/.npm`, `~/.local` wiped; repository **workspace persisted including untracked files**; `.git` config/remotes intact. **These observations describe those instances only — they do not prove every recreation wipes the same paths or rotates the same state.** Workspace snapshot is the only persistence boundary you can plan on; treat caches and CA identity as changeable and recheck. |
 | Package caches | npm offline cache reuse works for warmed packages (fast `ENOTCACHED` otherwise); pip cache is not a wheelhouse; both lost on recreation → re-warm every session |
 | Browser | Chromium 153.0.8010.0 + playwright 1.64.1 (pinned fallback, `/tmp/arena-browser`); a Chromium 158.0.8127.0 + playwright-core stack was also observed working in a sibling session — both require fresh bootstrap after recreation |
 | GPU | none usable: device-enumeration surfaces (`/sys/bus/pci`, `/sys/bus/usb`, `/sys/class/drm`) were **absent (not empty)** on the tested instances — supports, but does not physically prove, absence of an accelerator; `/sys/bus/platform/devices` existed with entries; no devices/tools/`nvidia-smi`; WebGPU API present on secure origins, default `requestAdapter()` → `null`; software SwiftShader diagnostic only under unsafe flags; headless-only |
-| Audio/mic | synthetic audio works headless (OfflineAudioContext / MediaRecorder→opus); **no microphone / `getUserMedia` device** |
+| Audio/mic | synthetic audio works headless (OfflineAudioContext / MediaRecorder→opus); **no microphone device was found in the tested configuration**; API availability on secure contexts is not device capture |
 | SQLite | Python module 3.40.1 with FTS5; WAL backup via `Connection.backup` (see tooling module) |
 
 ### Recreation checklist (do this at the start of every session)

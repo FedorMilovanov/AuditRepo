@@ -198,13 +198,15 @@ fi
 
 `ldd` exiting 0 does not prove dependencies resolved — it can print `not found` and return 0 (observed on Debian 12 with a synthetic unavailable library). Grep the output, as above; `/sbin/ldconfig -p` lists the cache but is not a resolution verdict. Preserve any task-specific `LD_LIBRARY_PATH` rather than overwriting it; use `ldd` only on trusted binaries.
 
-To make a private library directory visible to a trusted binary (append, never replace the existing value), use the task-supplied paths as a template — this is not executable as printed:
+To make a private library directory visible to a trusted binary, **prepend** it to the existing `LD_LIBRARY_PATH` (the value to the left wins), preserving the previous value rather than replacing it. Then run the same checked algorithm as above (existence check → `LC_ALL=C ldd` → grep `not found`) against that binary. This is a task-specific procedure, not a paste-ready line — substitute your own directory and trusted binary:
 
 ```text
-LD_LIBRARY_PATH="<private-lib-dir>${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" ldd <path-to-trusted-binary> 2>/dev/null | grep -E 'not found|=>' || true
+# task-specific; paths are yours. Never add a bare pipeline with suppressions —
+# quiet output or zero status is not a dependency verdict (see the checked block above).
+export LD_LIBRARY_PATH="<private-lib-dir>${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+# then run the checked ldd block from above against your trusted binary.
+# restore the variable to its previous value afterwards — do not leak it into later steps.
 ```
-
-If the chosen binary path does not exist, `ldd` fails explicitly — quiet output or a zero exit status is never proof that dependencies resolved. Check the selected path exists first (`test -x <binary>`) when the outcome matters.
 
 Use `ldd` only on trusted local executables. If a library is missing, identify its package/source and whether the sandbox permits a local, isolated runtime-library path. Preserve existing `LD_LIBRARY_PATH`; never replace it blindly. Do not use `LD_PRELOAD`, copy random libraries into system directories, or disable security checks as speculative fixes.
 
@@ -225,7 +227,7 @@ command -v sycl-ls >/dev/null && sycl-ls 2>/dev/null | head -50 || true
 
 Only if the task already uses a framework, inspect its existing runtime (for example, PyTorch CUDA availability) without installing a large framework merely to probe. A visible device is not proof that the framework can use it; a framework reporting CUDA support is not proof that a useful GPU is allocated. Record device, driver/runtime, framework and a small real workload result separately.
 
-Observed in the standard 2-vCPU sandbox (2026-12-01): no accessible NVIDIA/KFD/AMD devices, no `nvidia-smi`; WebGPU API exists on secure origins but the default `requestAdapter()` returns `null` — a software SwiftShader fallback adapter was obtained only under unsafe flags (quarantined diagnostic, not a GPU). Headless-only (no X server). Treat this as “no usable GPU in this session”, never as a platform property; keep the full probe before declaring CPU-only. Gated browser APIs (WebGPU, mediaDevices/getUserMedia) are `isSecureContext`-scoped — check that first, then adapter/device, then a task-relevant workload.
+Observed in the standard 2-vCPU sandbox (2026-12-01): no accessible NVIDIA/KFD/AMD devices, no `nvidia-smi`; WebGPU API exists on secure origins but the default `requestAdapter()` returns `null` — a software SwiftShader fallback adapter was obtained only under unsafe flags (quarantined diagnostic, not a GPU). No display server on PATH and `DISPLAY` unset (checked — headful unverified, not disproven). Treat this as “no usable GPU in this session”, never as a platform property; keep the full probe before declaring CPU-only. Gated browser APIs (WebGPU, mediaDevices/getUserMedia) are `isSecureContext`-scoped — check that first, then adapter/device, then a task-relevant workload.
 
 ### 4.6 Caches are evidence of possible reuse, not proof of readiness
 

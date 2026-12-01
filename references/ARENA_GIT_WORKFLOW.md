@@ -15,16 +15,18 @@ They compose. All three were executed and verified in this session (including cl
 
 ## 2. Blobless clone + sparse checkout
 
-```bash
-git clone --filter=blob:none --no-checkout <url> repo
+The following is a **template** — substitute your actual repository URL and the branch you were assigned (or use read-only API access instead of a checkout); angle brackets are not valid shell arguments, and in a real working directory `git clone ... <url> repo` parses `<url>` as a redirection. Not executable as printed:
+
+```text
+git clone --filter=blob:none --no-checkout <repo-url> repo
 cd repo
-git checkout main                     # or the branch you were told to use
+git checkout <assigned-branch>
 git sparse-checkout init --cone
-git sparse-checkout set references    # only root files + references/
-git sparse-checkout list              # confirm scope
+git sparse-checkout set references
+git sparse-checkout list
 ```
 
-Verified (this session, ~5–6 s; a re-measurement of the same repo showed `.git` ≈ 3.6 MB, working tree ≈ 260 MB after checkout, 25 390 packed objects — measure your own repo; do not quote these as general figures): clone → checkout `main` → cone sparse-checkout of `references/` → listing shows the scoped set. Cone mode always keeps root-level files; only directories are scoped. Audit-adjacent reads of history still work (`git log`, `git show`); contents fetch on first access of unfiltered paths.
+Do **not** instruct agents to `git checkout main` as a default — a session pinned to another branch must stay on it. Prefer the assigned branch; when no checkout is needed, read the files through the read-only API (§4). Verified (this session, ~5–6 s; a re-measurement of the same repo showed `.git` ≈ 3.6 MB, working tree ≈ 260 MB after checkout, 25 390 packed objects — measure your own repo; do not quote these as general figures): clone → checkout `main` → cone sparse-checkout of `references/` → listing shows the scoped set. Cone mode always keeps root-level files; only directories are scoped. Audit-adjacent reads of history still work (`git log`, `git show`); contents fetch on first access of unfiltered paths.
 
 Do **not** use this for builds that need the whole tree, and say clearly in your evidence that paths outside the sparse scope were never materialized.
 
