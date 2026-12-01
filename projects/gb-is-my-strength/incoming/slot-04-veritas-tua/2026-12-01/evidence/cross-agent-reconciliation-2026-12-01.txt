@@ -200,8 +200,16 @@ F2. BEFORE-MERGE CHECKLIST (CONCURRENT_EDIT_PROTOCOL §8), item by item.
   - Product HEAD/deploy facts not copied ........... PASS (anchor cited, not vendored)
   - raw evidence not rewritten ..................... PASS — see F3, with one
                                                      honest note
-  - validators ..................................... N/A: AuditRepo has no
-                                                     validator for incoming/<agent>
+  - validators ..................................... RUN: scripts/validate_audit_repo.py
+                                                     CAVEAT — the plain run is NOT the
+                                                     CI gate. Without
+                                                     AUDITREPO_CHANGED_PATHS_FILE the
+                                                     validator falls back to
+                                                     has_legacy_evidence_anchor(), which
+                                                     accepts ANY 7-40 char hex string, so
+                                                     a self-referential or malformed
+                                                     anchor passes locally and fails in CI.
+                                                     I ran the strict form; see §G.
                                                      markdown; none is claimed
 
 F3. RAW EVIDENCE — I REWROTE ONE GENERATED FILE, AND THAT IS CORRECT.
@@ -231,3 +239,57 @@ F4. A REAL LIMIT OF MY OWN SURFACE SCANNER (found during this check).
       holds under the stricter-to-detect rule as well.
   Still recorded because a reader reproducing my numbers with the shipped rule
   would get 23, not 21, for class A — and that discrepancy is mine, not theirs.
+
+================================================================================
+G. VALIDATOR GATE — MY OWN FALSE PASS, FOUND AND FIXED
+================================================================================
+
+G1. TRIGGER: arena-agent's note in #609 (19:57Z) that the plain
+    `python3 scripts/validate_audit_repo.py` is NOT the gate that blocks PRs.
+    Without AUDITREPO_CHANGED_PATHS_FILE the validator falls back to
+    has_legacy_evidence_anchor(), which accepts ANY 7-40 char hex string,
+    so a malformed anchor passes locally and fails in CI.
+
+G2. I CHECKED MYSELF. I had never claimed validator PASS in my package — but
+    section E of this very file stated "N/A: AuditRepo has no validator for
+    incoming/<agent>". That claim was WRONG, and it was wrong in the exact
+    direction that hides a defect. Corrected in place above.
+
+G3. THE DEFECT WAS REAL AND MINE. Strict run reproduced against my own HEAD:
+        $ git diff --name-only origin/main...HEAD > /tmp/changed.txt
+        $ AUDITREPO_CHANGED_PATHS_FILE=/tmp/changed.txt \
+              python3 scripts/validate_audit_repo.py
+        AUDITREPO VALIDATION: FAIL
+        - gb-is-my-strength: intake identity file has no explicit labelled
+          evidence anchor (SHA, artifact identity or live snapshot required):
+          .../2026-12-01/REPORT.md
+
+    ROOT CAUSE: my anchors were labelled in RUSSIAN — «Якорь (Product):»,
+    «Якорь (AuditRepo):». ANCHOR_LABEL_RE accepts only
+    Audited anchor | Evidence anchor | Observed on anchor | Source commit(s) |
+    Artifact (identity) | Live snapshot. A Russian label does not match, so no
+    anchor was seen at all. The SHA was correct the whole time; the LABEL was
+    not machine-readable. This is precisely the class of failure the soft
+    fallback exists to hide: the soft rule saw `b3b054c...` and passed.
+
+    This is the same shape as the corpus defect I audited (§D-1): correct
+    content, no gate at the point where it must be checked.
+
+G4. FIX (content preserved, not replaced). Added English labelled lines ahead
+    of the Russian ones; both anchors remain visible to a human reader:
+        **Evidence anchor:** `b3b054c3126a1f15f3a4107764127584c44932c0` — Product main
+        **Audited anchor (AuditRepo):** `f7d8b98...` — branch arena/8494d681-auditrepo
+
+G5. FULL GATE SET, STRICT FORM, POST-FIX — ALL PASS:
+        validate_audit_repo.py (with CHANGED_PATHS_FILE) ..... PASS
+        check_auditrepo_structure.py ......................... PASS
+        check_artifact_admission.py --changed-paths .......... PASS
+        check_matrix_coverage.py ............................. PASS
+                                                              (39 active ids —
+                                                              matches owner's
+                                                              arithmetic)
+
+G6. WHAT I DO NOT CLAIM. A local PASS is not CI acceptance. These four gates
+    are what CI runs over a PR; there is no PR for this branch and the owner
+    has said none should be opened for appearance. The result is therefore
+    "would pass the four gates as they exist at main bf26b8f", not "accepted".
