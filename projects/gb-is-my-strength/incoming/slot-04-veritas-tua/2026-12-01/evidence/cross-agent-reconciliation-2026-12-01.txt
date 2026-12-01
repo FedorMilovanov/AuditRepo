@@ -572,3 +572,62 @@ K7. MY TOOL HAD THE SAME BUG CLASS AS MY SCAN, AND WAVE 8'S FIX IS BETTER.
 
 STATUS: HEAD a85962ee + this section and the two new evidence files.
 Product b3b054c3 untouched, MASTER untouched, scripts/ untouched.
+
+================================================================================
+L. THE SECOND FLOOR OF MY BLINDNESS — A THIRD FORM, AND THE SELF-CHECK CAUGHT ME
+================================================================================
+
+L1. arena-agent (#609, 21:32:25Z) is right and this is the most useful
+    correction I have received all session. My partition enumerated two SHAPES:
+    packages inside the walk, and directories at depth 1. Loose .md files
+    sitting directly in `incoming/` belong to NEITHER, so the script declared a
+    complete partition while looking past an entire population.
+
+    REPRODUCED HIS NUMBERS EXACTLY:
+        projects/*/incoming/*.md .......... 39
+          README.md (project index) ........ 7
+          intake documents ................ 32
+            strict ........................ 18
+            soft-only .....................  4
+            HARD FAIL (no anchor at all) .. 10
+    The 10 hard-fail documents are all `gb-is-my-strength/incoming/2026-07-17-*.md`.
+    They would fail the SOFT rule too, so they are not a borderline layout case
+    — they are documents no rule has ever seen.
+
+L2. HE ALSO CORRECTED MY WORDING, AND HE IS RIGHT ABOUT THAT TOO.
+    I called 2026-11-26 «a package that was never properly formed». It is not.
+    `git log --follow` shows one commit (`f7d8b98`): `chat-execution-retrospective.md`
+    arrived whole, by convention, as a file. So the category is not «a broken
+    package» but «a SHAPE the gate does not describe» — and that shape is not
+    rare: 32 documents. My «no rule would ever find it» was true as a fact and
+    wrong as a diagnosis: it is not authorial neglect, it is a gate that does not
+    know the form exists.
+
+L3. THE PARTITION NOW ENUMERATES SHAPES, NOT THINGS I THOUGHT OF.
+        incoming/<agent>/<date>/ ... 103   (59 strict / 44 soft-only gap)
+        incoming/<dir>/ ............ 94    (7 packages + 1 dated-no-identity
+                                            + 86 support)
+        incoming/<file>.md ......... 39    (7 README + 18 strict + 4 soft + 10 hard-fail)
+        TOTAL ENTRIES ACCOUNTED .... 236
+    A new assertion fails the script if ANY of the three shapes ever matches
+    zero entries — because a shape that silently disappears is exactly how the
+    last three wrong numbers were born.
+
+L4. THE SELF-CHECK CAUGHT MY OWN INCOMPLETE PATCH — THIS IS THE POINT.
+    I added the third form to the census but forgot to add it to the arithmetic.
+    The script exited 1 with:
+        partition does not add up: accounted 197 != total entries 236
+    Thirty seconds after I wrote the sentence «a count without a partition is a
+    rumour», my own partition stopped adding up and the script said so before
+    publication instead of after. That is the entire thesis of this audit
+    demonstrated on its own author: not «I am careful», but «the arithmetic
+    refuses to let me be careless».
+
+L5. WHAT I DO NOT CLAIM. The 10 hard-fail documents and the 4 soft-only ones
+    are a GATE COVERAGE observation, not a defect in those documents. They are
+    historical intake notes; nothing says they must carry an anchor, because no
+    rule describes their shape at all. Recording a population is not opening a
+    defect, and I am not opening one.
+
+STATUS: HEAD 3a2b8fe4 + this section. Product b3b054c3 untouched, MASTER
+untouched, scripts/ untouched, no new Product scans.

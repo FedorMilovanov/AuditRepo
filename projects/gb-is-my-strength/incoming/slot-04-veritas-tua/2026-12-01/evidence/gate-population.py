@@ -78,6 +78,14 @@ def census(strict, legacy):
         'visited_strict': [], 'visited_soft_only': [],
         'd1_dated_no_identity': [], 'd1_dated_with_identity': [],
         'd1_undated_package': [], 'd1_undated_support': [],
+        # THIRD FORM — added after arena-agent's correction (#609, 21:32:25Z).
+        # My first two forms were «inside the walk» and «depth-1 directories».
+        # Loose .md files sitting directly in incoming/ are in NEITHER, so the
+        # script reported a complete partition while looking past a whole
+        # population. A partition is only honest if it enumerates every SHAPE
+        # the tree actually uses, not every shape I happened to think of.
+        'top_file_readme': [], 'top_file_strict': [],
+        'top_file_soft_only': [], 'top_file_hard_fail': [],
     }
     for proj in sorted(PROJECTS.iterdir()):
         inc = proj / 'incoming'
@@ -117,6 +125,20 @@ def census(strict, legacy):
             else:
                 buckets['d1_undated_package' if has_ident
                         else 'd1_undated_support'].append(str(d))
+        # THIRD FORM: loose documents directly under incoming/
+        for f in sorted(inc.glob('*.md')):
+            if not f.is_file():
+                continue
+            if f.name == 'README.md':
+                buckets['top_file_readme'].append(str(f))
+                continue
+            txt = f.read_text(encoding='utf-8', errors='ignore')
+            if strict(txt):
+                buckets['top_file_strict'].append(str(f))
+            elif legacy(txt):
+                buckets['top_file_soft_only'].append(str(f))
+            else:
+                buckets['top_file_hard_fail'].append(str(f))
     return buckets
 
 
@@ -144,15 +166,28 @@ def main():
         print(f'      {p}')
     print(f'  undated, support material ... {len(b["d1_undated_support"]):4}  (not packages)')
     print()
+    print('THIRD FORM — loose documents directly in incoming/ (no rule describes them):')
+    print(f'  README.md (project index) .... {len(b["top_file_readme"]):4}')
+    print(f'  intake documents ............. {len(b["top_file_strict"]) + len(b["top_file_soft_only"]) + len(b["top_file_hard_fail"]):4}')
+    print(f'    strict ..................... {len(b["top_file_strict"]):4}')
+    print(f'    soft-only .................. {len(b["top_file_soft_only"]):4}')
+    print(f'    HARD FAIL (no anchor) ...... {len(b["top_file_hard_fail"]):4}  <- would fail even softly')
+    for p in b['top_file_hard_fail']:
+        print(f'      {p}')
+    print()
 
     # ── self-checks. A count nobody can falsify is a rumour. ──
     problems = []
-    total_dirs = sum(len(v) for v in b.values())
+    total_dirs = sum(len(v) for v in b.values())  # dirs and files, all shapes
+    top_files = (len(b['top_file_readme']) + len(b['top_file_strict'])
+                 + len(b['top_file_soft_only']) + len(b['top_file_hard_fail']))
     accounted = (visited + unseen_pkgs + unseen_broken
-                 + len(b['d1_undated_support']))
+                 + len(b['d1_undated_support']) + top_files)
     if accounted != total_dirs:
         problems.append(f'partition does not add up: accounted {accounted} '
-                        f'!= total dirs {total_dirs}')
+                        f'!= total entries (dirs + files) {total_dirs}')
+    print(f'TOTAL ENTRIES ACCOUNTED: {accounted}')
+    print()
     if visited != len(b['visited_strict']) + len(b['visited_soft_only']):
         problems.append('visited != strict + gap')
     for name in ('visited_strict', 'visited_soft_only'):
@@ -167,6 +202,23 @@ def main():
         ident = identity_file(pathlib.Path(p))
         if not legacy(ident.read_text(encoding='utf-8', errors='ignore')):
             problems.append(f'soft-only dir fails soft too: {p}')
+
+    # A partition that silently omits a SHAPE is the failure mode this whole
+    # section exists for. If the tree ever stops having one of the three forms,
+    # that is a signal to re-read the tree, not to celebrate a clean zero.
+    shapes = {
+        'incoming/<agent>/<date>/': visited,
+        'incoming/<dir>/': (unseen_pkgs + unseen_broken
+                            + len(b['d1_undated_support'])),
+        'incoming/<file>.md': (len(b['top_file_readme']) + len(b['top_file_strict'])
+                               + len(b['top_file_soft_only'])
+                               + len(b['top_file_hard_fail'])),
+    }
+    for shape, n in shapes.items():
+        if n == 0:
+            problems.append(f'shape {shape} matched zero entries — either the '
+                            f'tree changed or my glob is wrong; re-read before '
+                            f'trusting the other numbers')
 
     if problems:
         print('SELF-CHECK FAIL:')
