@@ -656,3 +656,59 @@ L6. AND I STOPPED CALLING THE PRIORITY «UNTESTED». I TESTED IT.
 
 STATUS: HEAD 3a2b8fe4 + this section. Product b3b054c3 untouched, MASTER
 untouched, scripts/ untouched, no new Product scans.
+
+================================================================================
+M. ENVIRONMENT RECREATED — AND EVERY PUBLISHED NUMBER REPRODUCED FROM SCRATCH
+================================================================================
+
+M1. WHAT I FOUND ON RETURNING.
+    The workspace came back at `f7d8b98` — the branch point, not my HEAD — with
+    the entire package present but UNTRACKED, and Product gone from disk.
+    Verified state instead of assuming it:
+        local HEAD ....... f7d8b98 (branch base)
+        origin branch .... eb2ff2cca4312ddb7f5b0d18864d962ae4dc9515
+        eb2ff2cc present in .git objects ... NO
+        package files in worktree ........... 31, all untracked
+
+    I did NOT run reset --hard, clean, or force-push. Sequence used:
+        1. tar the untracked package to /tmp (proof against my own mistake)
+        2. git fetch origin <branch>
+        3. git reset --soft origin/<branch>   — moves the ref, touches no file
+        4. git restore --source=HEAD --worktree <package>
+        5. git reset -- <path>                — re-align the index
+        6. diff -r against the tarball        — IDENTICAL
+    Result: local == remote == eb2ff2cc, worktree clean, 31 files.
+
+    A note worth keeping: after step 3 the INDEX reported 31 files as deleted
+    while the worktree held them. `git status` therefore looked alarming and was
+    misleading in the opposite direction from the usual case. Checking
+    `git ls-tree -r HEAD` (31 entries) before acting was what separated "my work
+    is gone" from "my work is fine".
+
+M2. PRODUCT RESTORED, AND THE CORPUS IS THE SAME BYTE SEQUENCE.
+    /home/user/gbs was absent. Re-cloned (blobless, no checkout) and checked out
+    b3b054c31 — the audited anchor, not current main.
+        sha256(data/bible/public-domain-russyn.json) ... 759c5380ced6c54c
+    Same digest as before the recreation and as at b85ad8d2. The corpus defect I
+    reported is a property of the data, not of a working copy.
+
+M3. EVERY NUMBER RE-DERIVED FROM A COLD START, NOT COPIED FROM MY OWN FILE.
+    Ran the artefacts against the freshly restored Product:
+        surface-glyph-scan.py  -> class A 23 / 12 distinct / 23 verses
+                                  class B 2 / 2, union 25, overlap 0, EXIT 0
+        gate-population.py     -> partition sums to all entries, OK
+        validate (strict)      -> PASS
+        structure / matrix / admission -> PASS / PASS (39 active) / PASS
+    A recreation is the cheapest possible falsification test of reproducibility,
+    and it is stronger than my own re-run earlier today: this time nothing was
+    cached, no intermediate state survived, and the Product tree did not exist.
+    The numbers came back the same.
+
+M4. WHAT I DO NOT CLAIM. That this proves the artefacts are correct. It proves
+    they are REPRODUCIBLE from a cold environment against a read-only clone —
+    which is the only property a reviewer can independently check. Correctness
+    was argued separately, point by point, and Phocarius reproduced it.
+
+STATUS: HEAD eb2ff2cc, local == remote, worktree clean, 31 files.
+Product restored read-only at b3b054c31, 0 modifications. MASTER untouched,
+scripts/ untouched.
