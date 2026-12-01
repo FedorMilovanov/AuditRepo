@@ -57,3 +57,23 @@
 2. Treatment of `google_drive/` and `reports/` (allowlist vs remove; validator currently FAILs by design).
 3. Commit vs thread-only status for the registry-adjacent docs that live only in comments.
 4. Whether to merge PR #602 to `main` (needs explicit approval + two critical-part reviews).
+
+## Pre-existing research artifacts — explicit disposition (forensic review RF-F1, 2026-12-01)
+
+Handoff instruction (PR #602 comment [7299855021](https://github.com/FedorMilovanov/AuditRepo/pull/602#issuecomment-7299855021), §"Сохранить четыре исходных изменения"): preserve four pre-existing research outputs from the session-26289036 workspace. Their disposition in THIS release line is stated item-by-item; nothing was silently absorbed, renamed or dropped:
+
+1. `M SANDBOX-ENV-2026-06-21.md` — pre-existing tracked repo file (root; last commit `ddf48828` on `main`), carrying an uncommitted **local modification** in session 26289036's workspace. **Not present in this workspace as modified** (this tree holds the pristine `ddf48828` version); not part of the Arena readiness scope; not included in the release. The modified version exists (if anywhere) only in session 26289036's local checkout — `arena/26289036-auditrepo` is **absent on origin** (verified `git ls-remote` 2026-12-01). Recovery requires the original session workspace or an owner-supplied copy.
+2. `?? references/ARENA_SANDBOX_FIELD_NOTES_2026-11.md` — untracked in session 26289036's workspace only. **Absent in this workspace; absent in the PR head and `main` (verified via `git ls-tree`).** Only evidence of its existence is the handoff line above; no branch or remote I can read carries it. Disposition: NOT preserved in this release; if owner judges it release-relevant, an explicit instruction is required (it was explicitly marked "ничего не включать в итог автоматически без ревью и решения владельца" even in handoff).
+3. `?? scripts/arena_chromium_frame_recorder.mjs` — same status as (2): absent everywhere except the handoff line. Disposition: NOT preserved; owner decision required; not recreated (no fabrication).
+4. `?? scripts/arena_chromium_temp_trust.py` — same status as (2). Disposition: NOT preserved; owner decision required; not recreated.
+
+**Material risk recorded:** these four exist (if at all) on a single local checkout whose branch was never published. If that checkout is gone, the artifacts are lost with no recovery path from this repository. This is the largest open risk of proceeding with closure without owner action. Owner options: (a) keep them out of scope formally (release will note the loss/waiver verbatim), (b) supply the files, (c) restore the 26289036 workspace and let the integrator disposition them in a separate, explicitly authorized pass. **Not done unilaterally.**
+
+### Provenance / delivery route (O-F4)
+
+The candidate revision exists **only** in the integrator workspace (local branch `arena/0cf355aa-auditrepo`); SHA identity cannot be verified externally while unpublished. Authorized export routes, in preference order: owner fast-forward push of `arena/0cf355aa-auditrepo` (or of the final SHA to `docs/arena-browser-readiness`); or a signed bundle/patch supplied to the owner out-of-band. Neither is authorized by any reviewer; push remains blocked pending explicit owner decision after acceptance criteria are met.
+
+## Count wording corrections (O-F1 / O-F2)
+
+- Where any earlier text in this archive said "90 anchors verified": the live-thread measurement (seat 96cb2e09, 2026-12-01T04:2xZ) is **93 unique `issuecomment-*` ids cited thread-wide, all resolving**; inside the 172-comment snapshot — 87; the remaining 6 are post-snapshot posts, all verified to exist. Nothing here claims a byte-count for the thread; archival snapshot references are dated "as of 2026-12-01T04:20Z" wherever they appear in this archive.
+- Counts are dated observations, not invariants.
