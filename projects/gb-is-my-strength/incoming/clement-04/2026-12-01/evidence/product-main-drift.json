@@ -1,0 +1,38 @@
+{
+  "recorded_by": "clement-04",
+  "recorded_at": "2026-12-01",
+  "why": "Product main moved after this audit was anchored. The audit anchor names what was measured and does not move; the drift is recorded separately so a reader arriving later sees both the measured state and the current one.",
+  "source_repo": "FedorMilovanov/gb-is-my-strength",
+  "compare": {
+    "method": "GET /repos/FedorMilovanov/gb-is-my-strength/compare/{anchor}...main",
+    "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+    "current_main": "b85ad8d204a2721d4e41c0a1faa88a7d4d55a347",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "changed_files": [
+      "404.html",
+      "css/site.css",
+      "js/reader-preferences-head.js",
+      "scripts/print-pagination-contract.mjs",
+      "src/components/articles/ArticlesPageChrome.astro",
+      "src/lib/asset-version.js",
+      "sw.js"
+    ]
+  },
+  "witness_intersection": {
+    "method": "every file path cited in REPORT.md and in evidence/scripture-and-copy-findings.jsonl, matched against the changed files by full path and by basename",
+    "cited_paths": 84,
+    "overlapping_files": [],
+    "overlap_count": 0,
+    "notes": [
+      "ArticlesPageChrome.astro is cited in the repo only through cache-busting asset-version wiring; the commit touches exactly that wiring, not the article chrome semantics this audit reads.",
+      "No finding in this package reads css/site.css, sw.js, 404.html, js/reader-preferences-head.js or scripts/print-pagination-contract.mjs."
+    ]
+  },
+  "consequence": {
+    "findings_affected": 0,
+    "anchor_moved": false,
+    "reverification_rule": "If product main moves again, repeat the compare and the intersection check; a non-empty intersection requires re-anchoring the affected findings only, not a new full scan."
+  }
+}

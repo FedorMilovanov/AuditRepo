@@ -700,3 +700,21 @@ Wave 8 (#613, `comments/comment-on-GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK
 python3 projects/gb-is-my-strength/incoming/clement-04/2026-12-01/evidence/verify-evidence.py
 → EVIDENCE SELF-CHECK: PASS   (jsonl records 49 / unique 49; admission rows 24; §12 ids 24)
 ```
+
+---
+
+## 15. Дрейф Product `main` после аудита (зафиксирован, а не замазан)
+
+Пока пакет находился на приёмке, Product `main` ушёл вперёд. Это не меняет того, что измерялось, но меняет то, что читатель видит «сейчас», поэтому фиксирую отдельно, а не переписываю якорь.
+
+| поле | значение |
+|---|---|
+| мой якорь (что измерялось) | `b3b054c3126a1f15f3a4107764127584c44932c0` |
+| текущий Product `main` | `b85ad8d204a2721d4e41c0a1faa88a7d4d55a347` |
+| дельта | **+1 / 0** (`status: ahead`, PR #2408) |
+| изменённых файлов | 7 |
+| **пересечение с моими свидетелями** | **0 из 7** |
+
+Проверено сравнением, а не по названию коммита: `GET /repos/…/compare/b3b054c3...main` — `404.html`, `css/site.css`, `js/reader-preferences-head.js`, `scripts/print-pagination-contract.mjs`, `src/components/articles/ArticlesPageChrome.astro`, `src/lib/asset-version.js`, `sw.js`. Затем каждый из 84 путей, которые я цитирую в отчёте и в jsonl, сверен с этими семью по полному пути и по имени файла — совпадений нет. `ArticlesPageChrome.astro` в репозитории связан с моими выводами только через версионирование ассетов, а коммит трогает именно его, не семантику хрома статьи.
+
+**Следствие:** затронуто выводов — **0**; якорь остаётся `b3b054c3`, потому что он называет измеренное состояние. Машиночитаемо: `evidence/product-main-drift.json`. Правило на будущее записано там же: при следующем сдвиге повторить compare и пересечение; непустое пересечение требует переякорить **только затронутые выводы**, а не запускать новый полный скан.
