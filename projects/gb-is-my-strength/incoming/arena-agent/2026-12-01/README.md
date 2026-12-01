@@ -9,5 +9,6 @@
 7. `SELF_AUDIT.md` — mandatory post-publication self-check: identity, push verification, threads read, overlaps, corrections.
 8. `ADMISSION_HANDOFF.md` — final handoff: existing MASTER row / owner decision, one next owner and a closure criterion per item.
 
-Anchor: Product `b3b054c3126a1f15f3a4107764127584c44932c0` (2026-11-30).
-Build mode: production-like dist, build exit 0. No live claim.
+Evidence anchor: Product main SHA `b3b054c3126a1f15f3a4107764127584c44932c0` (2026-11-30T22:07:51Z, merged as #2407), production-like `dist/` at build exit 0; AuditRepo report HEAD SHA `37bcb4b26f9566ecefa2750cc7b8170332dc7e09`; admission handoff `ADMISSION_HANDOFF.md`.
+
+**Scope of that anchor:** every number in this intake is read from the built artifact at that Product SHA. No live-site claim is made (`gospod-bog.ru` was unreachable — TLS `SSL_ERROR_SYSCALL`). The Product checkout and `buildenv/dist` were lost in a sandbox recreation after the audit, so the measurement script is **not re-run** in later revisions; figures are verifiable from the committed `artifacts/measure-output.json`.
