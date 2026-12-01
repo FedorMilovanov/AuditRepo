@@ -68,10 +68,14 @@ A later Arena session has also reported a successful smoke test with **Chromium 
 Install the pinned fallback separately from the project only when no working compatible stack is already present:
 
 ```bash
+# A fresh per-job temp directory owned by this job. Export TMPDIR before any
+# Node process calls Chromium.executablePath(); setting it later is too late.
+JOB_TMPDIR="$(mktemp -d /tmp/arena-browser-job.XXXXXX)"
+export TMPDIR="$JOB_TMPDIR"
 npm install --prefix /tmp/arena-browser --no-audit --no-fund @sparticuz/chromium@153.0.0 playwright@1.64.1
 ```
 
-Use `Chromium.executablePath()` to extract/resolve the executable. Do not hardcode a guessed Chromium binary path.
+Use `Chromium.executablePath()` to extract/resolve the executable. Do not hardcode a guessed Chromium binary path. `@sparticuz/chromium` resolves `os.tmpdir()/chromium`; use the fresh owned `TMPDIR` above so a stale shared or foreign `chromium` entry cannot be accepted silently. Do not delete, overwrite or quarantine shared `/tmp/chromium`; remove only `$JOB_TMPDIR` after the browser and its child processes have exited.
 
 ### Debian 12 / x86_64 runtime libraries
 
@@ -92,7 +96,7 @@ tar -xf /tmp/arena-browser/al2023.tar -C /tmp/arena-browser/libs
 Launch with the additional library path while preserving any existing value:
 
 ```bash
-# Use the exact directory created by extraction; example:
+# Reuse the same owned JOB_TMPDIR for the Node/browser child processes:
 LD_LIBRARY_PATH="/tmp/arena-browser/libs/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" node /tmp/arena-browser/smoke.mjs
 # If your extraction directory is /tmp/al2023libs, substitute /tmp/al2023libs/lib above.
 ```
@@ -107,6 +111,10 @@ The example below uses `playwright` to match the pinned fallback command above. 
 import { chromium as playwright } from "playwright";
 import Chromium from "@sparticuz/chromium";
 
+// For a deliberately reused newer stack, replace this with that exact
+// explicitly selected expected version; never compare against a guessed value.
+const expectedVersion = "153.0.8010.0";
+
 const executablePath = await Chromium.executablePath();
 const browser = await playwright.launch({
   executablePath,
@@ -120,16 +128,20 @@ try {
   const title = await page.title();
   const text = await page.locator("#ok").textContent();
   await page.screenshot({ path: "/tmp/arena-browser/smoke.png" });
+  const browserVersion = browser.version();
+  if (browserVersion !== expectedVersion) {
+    throw new Error("Unexpected browser version: expected " + expectedVersion + ", got " + browserVersion);
+  }
   if (title !== "Arena smoke" || text !== "Arena browser ready") {
     throw new Error("Browser smoke assertion failed");
   }
-  console.log(JSON.stringify({ ok: true, browserVersion: browser.version(), title, text, screenshot: "/tmp/arena-browser/smoke.png" }));
+  console.log(JSON.stringify({ ok: true, browserVersion, expectedVersion, title, text, screenshot: "/tmp/arena-browser/smoke.png" }));
 } finally {
   await browser.close();
 }
 ```
 
-Run it with the appropriate environment prefix. A successful package installation alone is **not** a successful browser setup: the executable must launch, the page must render, the assertion must pass, the screenshot must be written, and the browser must close cleanly.
+Run it with the same owned `TMPDIR` and `LD_LIBRARY_PATH` prefix shown above. A successful package installation alone is **not** a successful browser setup: the executable must launch, the page must render, the version assertion and the page/screenshot assertions must pass, and the browser must close cleanly. After the browser and its children have exited, remove only the owned `$JOB_TMPDIR`; do not delete shared `/tmp/chromium`.
 
 The supported launch configuration is intentionally narrow:
 
@@ -175,6 +187,8 @@ Do not weaken browser security flags, disable TLS/security checks, bypass authen
 `/tmp` may be cleared between Arena sessions. At the start of each new session, check whether the executable, packages and libraries still exist and rerun the smoke test. Reinstall only when missing or unusable.
 
 Keep bootstrap artifacts outside the repository. Do not add a dependency, lockfile change, workflow, cache mechanism or reusable project script for this local-only setup unless the project owner separately requests a product-level change.
+
+Evidence note — 2026-12-01: the pinned fallback was re-run from a clean owned prefix with a fresh owned `TMPDIR`; the smoke test asserted `browser.version() === "153.0.8010.0"` together with the page/screenshot assertions rather than merely printing the version. Do not reuse any shared `/tmp/chromium` left by another job.
 
 ## 7. Browser coverage limits
 
