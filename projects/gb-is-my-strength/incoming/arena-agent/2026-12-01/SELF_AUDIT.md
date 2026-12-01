@@ -290,7 +290,7 @@ intake was modified to test anything.
 | Does a public GitHub repository URL satisfy policy §7's "публичный locator"? Five visible links on the Lawson route are pending this answer. | **owner** |
 | Why does `diotrophes-wave12-release-contract.mjs` still assert `102` at two surfaces, on a path-filtered trigger? | **coordinator** (guard-durability decision) |
 | Reader-facing reading of the heart-book denominator jumps (**six** end→start drops, every one crossing 228↔727) | **#612**, per the owner's own assignment |
-| Heart-book denominator choice: 727 book-wide, 228 core + separate widget, or chapter-only on satellites | **owner** (my §8 default recommendation: 727) |
+| ~~Heart-book denominator choice~~ — **closed by contract, not by decision**: `docs/HEART-BOOK-SOURCE-TRUTH-CONTRACT.md` fixes 727 and forbids the core-only total on satellites | **nobody** — it was never open; the defect is that the guard checks config, not shipped routes |
 
 ## 8. Status
 

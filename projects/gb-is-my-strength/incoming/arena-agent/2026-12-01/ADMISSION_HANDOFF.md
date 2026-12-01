@@ -43,6 +43,22 @@
 | Evidence tier | artifact (`dist` body attributes) |
 | Next single owner | **#612** for reader-facing interpretation and label semantics; **coordinator** for admission |
 | Closure criterion | one series id ⇒ one `total-min` across all its routes, **or** two explicitly labelled scopes, plus a guard that asserts whichever contract is chosen. Not "727 wins". |
+| **Reclassified 2026-12-01T23:15Z — the owner decision is not open** | `docs/HEART-BOOK-SOURCE-TRUTH-CONTRACT.md` (blob `799b4d86…`, unchanged `b3b054c3` → current `c2170148`, both commits owner-authored) already settles it: *"the derived total is **727 minutes**"*, `tma-na-serdce` fixed at 34, and **"using the old core-only total for satellite pages" is a listed forbidden pattern**. So this is no longer an owner decision — it is a **contract violation**, D-status **refused** and downgraded to a defect. I filed it as an open question because I found the code before I found the document. |
+
+**What the contract changes, and what it sharpens.** If 727 is already contract, the interesting
+question is no longer "which number wins" but "why does the enforced guard not catch the six pages?"
+Answer, measured: `scripts/hard-texts-visual-parity-audit.js` computes `doneMin` by summing
+`bookSequence[].minutes` **from the config** (`:190-201`) and asserts `doneMin === 727`. It reads 12
+named source files (`:31-44`) and **never reads the 24 article routes** — `0` occurrences of
+`data-gbs2-total-min` or any route enumeration. So the guard asserts the contract against the input
+data and never against the shipped output. The six 228 pages pass a fail-closed check that describes
+their pattern as forbidden, because it is not looking at them.
+
+That makes this the third instance of one pattern this wave — **a guard that validates the intent,
+not the artifact** (Product guard here, AuditRepo anchor gate and structure gate in §6-ter). The
+repair is correspondingly cheaper than a policy decision: extend the existing audit to read the 24
+routes' `total-min` and compare it to `HARD_TEXTS_SERIES` — no new document, no owner arbitration,
+because the contract it would enforce already exists.
 
 ## D. Owner decisions (these are not findings and cannot be admitted as rows)
 
