@@ -1,172 +1,184 @@
-
- {'mismatch': 1, 'ok-structured': 11, 'ok-prose-only': 2}
-[
- {
-  "route": "/articles/anatomiya-padeniya-pyat-stadiy/",
-  "heading": "Три оси, без которых пяти стадий недостаточно",
-  "claim": 3,
-  "counts": {
-   "li": null,
-   "h3num": null,
-   "tablerow": null,
-   "p": 4
-  },
-  "verdict": "mismatch"
+{
+ "_provenance": {
+  "status": "STALE-BUT-VALID",
+  "reason": "This dump predates the `ordinal` counter added to count_assertions.py. Under the older counter set it yields 11 ok-structured + 1 mismatch; the script as committed now also counts explicit ordinals (Ось 1..3) and yields 12 + 0. Cannot be regenerated in this session: the Product checkout is absent.",
+  "script": "count_assertions.py (current HEAD version, includes 'ordinal')",
+  "regenerate": "cd /home/user/product && python3 <this dir>/count_assertions.py",
+  "report_note": "REPORT.md wave-65 section states 12 structured / 2 prose-only / 0 mismatch based on re-running the fixed script; that re-run output is not committed."
  },
- {
-  "route": "/articles/cerkovnaya-disciplina-vlast-granicy-zashchita/",
-  "heading": "Шесть уровней пастырского требования",
-  "claim": 6,
-  "counts": {
-   "li": null,
-   "h3num": null,
-   "tablerow": 6,
-   "p": 2
-  },
-  "verdict": "ok-structured"
+ "old_counter_verdicts": {
+  "mismatch": 1,
+  "ok-structured": 11,
+  "ok-prose-only": 2
  },
- {
-  "route": "/articles/cerkovnaya-disciplina-vlast-granicy-zashchita/",
-  "heading": "Восемь признаков законной церковной дисциплины",
-  "claim": 8,
-  "counts": {
-   "li": 8,
-   "h3num": null,
-   "tablerow": null,
-   "p": 1
+ "rows": [
+  {
+   "route": "/articles/anatomiya-padeniya-pyat-stadiy/",
+   "heading": "Три оси, без которых пяти стадий недостаточно",
+   "claim": 3,
+   "counts": {
+    "li": null,
+    "h3num": null,
+    "tablerow": null,
+    "p": 4
+   },
+   "verdict": "mismatch"
   },
-  "verdict": "ok-structured"
- },
- {
-  "route": "/articles/cerkovnaya-disciplina-vlast-granicy-zashchita/",
-  "heading": "Десять признаков дисциплины, превращённой в оружие",
-  "claim": 10,
-  "counts": {
-   "li": 10,
-   "h3num": null,
-   "tablerow": null,
-   "p": 1
+  {
+   "route": "/articles/cerkovnaya-disciplina-vlast-granicy-zashchita/",
+   "heading": "Шесть уровней пастырского требования",
+   "claim": 6,
+   "counts": {
+    "li": null,
+    "h3num": null,
+    "tablerow": 6,
+    "p": 2
+   },
+   "verdict": "ok-structured"
   },
-  "verdict": "ok-structured"
- },
- {
-  "route": "/articles/kogda-uhodit-kogda-ostavatsya/",
-  "heading": "Двенадцать вопросов перед решением",
-  "claim": 12,
-  "counts": {
-   "li": 12,
-   "h3num": null,
-   "tablerow": null,
-   "p": 1
+  {
+   "route": "/articles/cerkovnaya-disciplina-vlast-granicy-zashchita/",
+   "heading": "Восемь признаков законной церковной дисциплины",
+   "claim": 8,
+   "counts": {
+    "li": 8,
+    "h3num": null,
+    "tablerow": null,
+    "p": 1
+   },
+   "verdict": "ok-structured"
   },
-  "verdict": "ok-structured"
- },
- {
-  "route": "/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/",
-  "heading": "Пять ситуаций, в которых домашние правила становятся реальной защитой",
-  "claim": 5,
-  "counts": {
-   "li": null,
-   "h3num": null,
-   "tablerow": null,
-   "p": 5
+  {
+   "route": "/articles/cerkovnaya-disciplina-vlast-granicy-zashchita/",
+   "heading": "Десять признаков дисциплины, превращённой в оружие",
+   "claim": 10,
+   "counts": {
+    "li": 10,
+    "h3num": null,
+    "tablerow": null,
+    "p": 1
+   },
+   "verdict": "ok-structured"
   },
-  "verdict": "ok-prose-only"
- },
- {
-  "route": "/articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya/",
-  "heading": "Семь вопросов родителям взрослого ребёнка",
-  "claim": 7,
-  "counts": {
-   "li": 7,
-   "h3num": null,
-   "tablerow": null,
-   "p": 1
+  {
+   "route": "/articles/kogda-uhodit-kogda-ostavatsya/",
+   "heading": "Двенадцать вопросов перед решением",
+   "claim": 12,
+   "counts": {
+    "li": 12,
+    "h3num": null,
+    "tablerow": null,
+    "p": 1
+   },
+   "verdict": "ok-structured"
   },
-  "verdict": "ok-structured"
- },
- {
-  "route": "/articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya/",
-  "heading": "Семь вопросов взрослому сыну или дочери",
-  "claim": 7,
-  "counts": {
-   "li": 7,
-   "h3num": null,
-   "tablerow": null,
-   "p": 1
+  {
+   "route": "/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/",
+   "heading": "Пять ситуаций, в которых домашние правила становятся реальной защитой",
+   "claim": 5,
+   "counts": {
+    "li": null,
+    "h3num": null,
+    "tablerow": null,
+    "p": 5
+   },
+   "verdict": "ok-prose-only"
   },
-  "verdict": "ok-structured"
- },
- {
-  "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
-  "heading": "Шесть причин книги и прежний язык Лоусона",
-  "claim": 6,
-  "counts": {
-   "li": null,
-   "h3num": 6,
-   "tablerow": null,
-   "p": 21
+  {
+   "route": "/articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya/",
+   "heading": "Семь вопросов родителям взрослого ребёнка",
+   "claim": 7,
+   "counts": {
+    "li": 7,
+    "h3num": null,
+    "tablerow": null,
+    "p": 1
+   },
+   "verdict": "ok-structured"
   },
-  "verdict": "ok-structured"
- },
- {
-  "route": "/articles/vernye-i-neizvestnye-zdorovoe-pastyrstvo/",
-  "heading": "Шесть сфер: когда повелевать, когда убеждать, когда советовать",
-  "claim": 6,
-  "counts": {
-   "li": null,
-   "h3num": 6,
-   "tablerow": null,
-   "p": 7
+  {
+   "route": "/articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya/",
+   "heading": "Семь вопросов взрослому сыну или дочери",
+   "claim": 7,
+   "counts": {
+    "li": 7,
+    "h3num": null,
+    "tablerow": null,
+    "p": 1
+   },
+   "verdict": "ok-structured"
   },
-  "verdict": "ok-structured"
- },
- {
-  "route": "/articles/vernye-i-neizvestnye-zdorovoe-pastyrstvo/",
-  "heading": "Двенадцать вопросов к здоровью пастырского служения",
-  "claim": 12,
-  "counts": {
-   "li": 12,
-   "h3num": null,
-   "tablerow": null,
-   "p": 1
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "heading": "Шесть причин книги и прежний язык Лоусона",
+   "claim": 6,
+   "counts": {
+    "li": null,
+    "h3num": 6,
+    "tablerow": null,
+    "p": 21
+   },
+   "verdict": "ok-structured"
   },
-  "verdict": "ok-structured"
- },
- {
-  "route": "/baptisty-rossii/sovetskaya-noch/",
-  "heading": "Четыре шага — один сужающийся коридор",
-  "claim": 4,
-  "counts": {
-   "li": null,
-   "h3num": null,
-   "tablerow": null,
-   "p": 4
+  {
+   "route": "/articles/vernye-i-neizvestnye-zdorovoe-pastyrstvo/",
+   "heading": "Шесть сфер: когда повелевать, когда убеждать, когда советовать",
+   "claim": 6,
+   "counts": {
+    "li": null,
+    "h3num": 6,
+    "tablerow": null,
+    "p": 7
+   },
+   "verdict": "ok-structured"
   },
-  "verdict": "ok-prose-only"
- },
- {
-  "route": "/hard-texts/genesis-6/",
-  "heading": "Четыре уровня не смешиваются",
-  "claim": 4,
-  "counts": {
-   "li": 4,
-   "h3num": null,
-   "tablerow": null,
-   "p": 5
+  {
+   "route": "/articles/vernye-i-neizvestnye-zdorovoe-pastyrstvo/",
+   "heading": "Двенадцать вопросов к здоровью пастырского служения",
+   "claim": 12,
+   "counts": {
+    "li": 12,
+    "h3num": null,
+    "tablerow": null,
+    "p": 1
+   },
+   "verdict": "ok-structured"
   },
-  "verdict": "ok-structured"
- },
- {
-  "route": "/hard-texts/kniga-enoha-kotoroy-ne-bylo-kak-raznye-proizvedeniya-stali-korpusom/",
-  "heading": "Три уровня календарного утверждения",
-  "claim": 3,
-  "counts": {
-   "li": 3,
-   "h3num": null,
-   "tablerow": null,
-   "p": 2
+  {
+   "route": "/baptisty-rossii/sovetskaya-noch/",
+   "heading": "Четыре шага — один сужающийся коридор",
+   "claim": 4,
+   "counts": {
+    "li": null,
+    "h3num": null,
+    "tablerow": null,
+    "p": 4
+   },
+   "verdict": "ok-prose-only"
   },
-  "verdict": "ok-structured"
- }
-]
+  {
+   "route": "/hard-texts/genesis-6/",
+   "heading": "Четыре уровня не смешиваются",
+   "claim": 4,
+   "counts": {
+    "li": 4,
+    "h3num": null,
+    "tablerow": null,
+    "p": 5
+   },
+   "verdict": "ok-structured"
+  },
+  {
+   "route": "/hard-texts/kniga-enoha-kotoroy-ne-bylo-kak-raznye-proizvedeniya-stali-korpusom/",
+   "heading": "Три уровня календарного утверждения",
+   "claim": 3,
+   "counts": {
+    "li": 3,
+    "h3num": null,
+    "tablerow": null,
+    "p": 2
+   },
+   "verdict": "ok-structured"
+  }
+ ]
+}

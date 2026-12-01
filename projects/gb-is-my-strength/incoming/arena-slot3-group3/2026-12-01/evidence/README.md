@@ -11,7 +11,7 @@ Product anchor: `b3b054c`. Every script runs from the Product repo root
 | `pf3.py` → `pf3.json` | **§2.** `data-pagefind-body` word coverage over the 104 indexed routes, skipping `hidden`/`aria-hidden`/`sr-only`/`script`/`style`. Median 0.933; low outliers are intentional catalog stubs. |
 | `check.py`, `check2.py`, `full.py`, `scripture-pass2-summary.json` | **§2.** Three independent scripture passes against `data/bible/public-domain-russyn.json`. 0 misquotes. |
 | `card.py` → `cardinality.json` | **§2/§3.** Ordinal-cardinality heuristic: 50 claims, 18 checkable, 7 flags, all false positives. |
-| `wpm.json`, `slot3.json` | **§3.5.** Visible-word reading speed for slot 3 — spread 69.9–287.4 wpm, not filable without a documented standard. |
+| `wpm.json`, `slot3.json` | **§3.5.** Visible-word reading speed for slot 3 — spread **69.9–287.4 wpm (×4.11)** over the 10 group routes that carry both a word count and minutes, not filable without a documented standard. **Known trap in this file:** `wpm.json` also stores `dzhon-gill-spravochnik` as `3178 words / 8 min = 397.2 wpm`, because it divides by the **disputed byline value**. Using the canonical 15 minutes it is 211.9 wpm. That route is G3-02 itself, so its stored rate is an artifact of the defect, not evidence about pacing, and it is deliberately excluded from the 69.9–287.4 range. Anyone filtering `wpm.json` by slug rather than by population will pick it up and get a 397.2 maximum. |
 
 ## Superseded scanners (deleted, kept here as a warning)
 
