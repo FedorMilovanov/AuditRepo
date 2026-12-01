@@ -1,0 +1,65 @@
+# Arena git cooperation — blobless clones, sparse checkout, worktrees, review without checkout
+
+**Status:** reusable operational instruction, module of the Arena environment set (see [ARENA_MAX_ENVIRONMENT_PROMPT.md](ARENA_MAX_ENVIRONMENT_PROMPT.md))
+**Verified on:** 2026-12-01, Git 2.39.5, `github.com` reachable (whitelisted), Debian 12. `SESSION-SPECIFIC`; re-verify per instance.
+
+## 1. Why this exists
+
+Large repositories are routine here (this one alone carries thousands of tracked files). Full clones cost time, disk and tokens. Three git features reduce the cost by an order of magnitude, all native — no new dependencies:
+
+1. **Blobless clone** — objects fetch on demand; first contact is fast and small.
+2. **Sparse checkout (cone mode)** — materialize only the directories you need.
+3. **Worktrees** — parallel, isolated working copies sharing one object store; the main checkout stays untouched.
+
+They compose. All three were executed and verified in this session (including clean removal and status checks).
+
+## 2. Blobless clone + sparse checkout
+
+```bash
+git clone --filter=blob:none --no-checkout <url> repo
+cd repo
+git checkout main                     # or the branch you were told to use
+git sparse-checkout init --cone
+git sparse-checkout set references    # only root files + references/
+git sparse-checkout list              # confirm scope
+```
+
+Verified (this session, ~5 s for a repo whose full tree is several thousand files): clone → checkout `main` → cone sparse-checkout of `references/` → listing shows the scoped set. Cone mode always keeps root-level files; only directories are scoped. Audit-adjacent reads of history still work (`git log`, `git show`); contents fetch on first access of unfiltered paths.
+
+Do **not** use this for builds that need the whole tree, and say clearly in your evidence that paths outside the sparse scope were never materialized.
+
+## 3. Isolated parallel work with worktrees
+
+The following is a **template** — replace `<sha>` with a real commit hash; not executable as printed:
+
+```text
+git worktree add --detach ../wt-review <sha>   # fresh, detached working copy
+# …inspect/test…
+git worktree remove ../wt-review               # clean disposal
+```
+
+Verified (this session): `git worktree add --detach` at the base SHA produced a working copy at the exact commit; `git worktree remove` cleaned up; `git status` clean afterwards. Detached HEAD avoids creating branches for one-off review. Use it for read-only review or to build/test an unfamiliar revision **without** touching the pinned working tree. Never remove or move another session's worktree directory; never use `--force` on paths you do not own; clean up only your own.
+
+## 4. Inspecting PRs and remote files without checkout
+
+The following is a **template** — substitute real PR numbers, owner/repo/path/branch; not executable as printed:
+
+```text
+gh pr view <n> --json state,mergedAt,files,comments   # metadata, read-only
+gh pr diff <n>                                        # full diff, read-only
+gh api "repos/<owner>/<repo>/contents/<path>?ref=<branch>" -H 'Accept: application/vnd.github.raw'   # file at ref
+```
+
+These are the canonical read-only ways into a PR under review; they require no checkout, no branch switching and leave no state behind (used throughout the #602 review rounds). `git show FETCH_HEAD:<path>` works only while `FETCH_HEAD` is fresh — a stale `FETCH_HEAD` can silently point at an old fetch; prefer re-fetching or the contents API, and never trust `FETCH_HEAD` blindly.
+
+## 5. Hygiene rules that Arena sandboxes make mandatory
+
+- Host-side tools write into the current working directory (`image_search` → `./image-search/`, connector downloads → `./google_drive/…`). Run `git status` after any host-tool use; never `git add -A`; never commit another task's or the host's artifacts.
+- `/tmp` is not guaranteed to survive between turns; workspace (repository) files are. Keep deliverables in the repository/PR, scratch in `/tmp`, and state what was lost/rebuilt.
+- Push only to the branch you were assigned; publishing or merging a PR is never implied by local work. Changes to shared branches go through the agreed PR review.
+- `gh` output is authoritative for refs, comments and CI; re-read rather than quote from memory. Full logs go to files; console output may be truncated with flags/markers — cite file paths, not pasted walls.
+- If the target remote is unreachable, say so with the exact error; do not improvise mirrors or proxies.
+
+## 6. Claim boundary
+
+All timings/behaviors are from one session (Git 2.39.5 against `github.com`, whitelisted egress). If `github.com` is blocked for your task's remote, blobless clone/fetch are equally blocked — use only what is reachable, and report the blocker precisely. Merged results from these techniques are ordinary git semantics; nothing here replaces review of the actual diff.

@@ -185,6 +185,21 @@ The verified setup provides Chromium only.
 - Do not claim cross-browser or physical-device PASS unless those engines/devices were actually tested.
 - Mark unavailable coverage explicitly as `NOT_TESTED` or `ENVIRONMENT_LIMITATION`, with the attempted method and exact failure.
 
+### 7.1 Headless capability limits (observed 2026-12-01, session-specific)
+
+- **WebGPU:** the API is present on secure origins, but the default `requestAdapter()` returns `null`. A software SwiftShader fallback was obtained only under unsafe flags and used only as a quarantined diagnostic — it is not a GPU and not a workaround to copy into configs. No hardware workload has been demonstrated in this environment.
+- **No display server:** `Xvfb`/`Xorg` are absent — headless is structural; `headless: false` will not work. Do not attempt headful or headed debugging.
+- **Audio:** synthetic audio works (OfflineAudioContext, MediaRecorder→opus). There is **no microphone/getUserMedia device**; API availability on secure contexts is not device capture.
+- **Playwright 1.64 accessibility:** `page.accessibility` is gone — use `locator.ariaSnapshot()`; if an old script calls `page.accessibility`, it will throw (reported; verify against your installed Playwright version).
+
+### 7.2 Deterministic fixtures and storage boundaries (Chromium 153.0.8010.0 / playwright 1.64.1)
+
+Verified by two independent executions (2026-12-01, synthetic localhost fixtures). Session-specific reproductions, not a cross-browser or production claim:
+
+- **HAR replay with misses rejected:** record `POST /api` with `recordHar:{path,mode:'minimal'}`, then replay in a fresh context with `routeFromHAR(...,{notFound:'abort'})` — the same POST replays, a changed body is rejected, and **zero requests reached the real server**. Deterministic regression fixtures when no backend exists; a mock, not real integration. HAR/traces may contain cookies, headers and private payloads — synthetic data only; protect and never commit authentic artifacts.
+- **Service Workers bypass `page.route`:** a controlled page-route mock got 0 hits on an SW-controlled `/sw-api`. Use `serviceWorkers:'block'` when route coverage is the claim, or test both paths explicitly — blocking changes application behavior and cannot stand in for testing the app's real caching/offline logic.
+- **OPFS storage snapshots:** `context.storageState({opfs:true})` round-trips OPFS files on a secure origin. Default `storageState()` excludes OPFS (restore yields `NotFoundError`) and excludes credentials; `{opfs:true,credentials:true}` may include a virtual-passkey `privateKey` field. Plaintext search of the serialized state proves nothing (content may be encoded). Never share or commit authentic storage state; treat any captured state as sensitive by default.
+
 ## 8. Required evidence in the agent handoff
 
 When browser verification was required, report:

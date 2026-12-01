@@ -101,6 +101,9 @@ Reusable instructions for Arena-based multi-agent work and sandbox capability se
 - [Arena Collaborative Workflow (ACD)](references/ARENA_COLLABORATIVE_WORKFLOW.md) — MAX coordination, roles, bounded missions, review, freeze and integration.
 - [Arena MAX Environment Prompt](references/ARENA_MAX_ENVIRONMENT_PROMPT.md) — capability discovery, safe installation, resource-aware execution, persistence and evidence.
 - [Arena Browser Readiness](references/ARENA_BROWSER_READINESS.md) — browser-specific setup, smoke tests, egress limits and coverage claims.
+- [Arena Tooling & Profiling](references/ARENA_TOOLING_PROFILING.md) — zero-install process/memory/performance diagnosis (cProfile, tracemalloc, `node --cpu-prof`), SQLite/WAL access and safe archive handling.
+- [Arena Git Workflow](references/ARENA_GIT_WORKFLOW.md) — blobless clones, sparse checkout, worktrees and read-only PR inspection without checkout.
+- [Arena Environment Passport](references/ARENA_ENVIRONMENT_PASSPORT.md) — dated, session-specific machine records (re-verify; never quote as current).
 
 **Source of truth:** keep reusable Arena procedures here. Project repositories should link to the relevant instructions and add only project-specific constraints; do not copy divergent full versions into every repository.
 
