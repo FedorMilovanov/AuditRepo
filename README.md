@@ -97,3 +97,7 @@ See [`PROJECT_REGISTRY.md`](PROJECT_REGISTRY.md). For `gb-is-my-strength`, start
 ## Prototype Lab
 
 Для сохраняемых экспериментальных макетов, сравнений Arena, независимых UI-эталонов и передачи проверенных решений в Product существует [Prototype Lab](references/PROTOTYPE_LAB.md). Прототипы не заменяют Product source/CI/deploy и не ведут вторую активную матрицу.
+
+## Arena environment
+
+Повторяемый запуск агента внутри Arena Sandbox (доступность инструментов, браузер, сеть, лимиты памяти): базовый документ — [`ARENA_MAX_ENVIRONMENT_PROMPT.md`](https://github.com/FedorMilovanov/AuditRepo/pull/602) (PR #602, авторитетная версия). На этой ветке добавлен проверенный аддендум: [Capability Matrix](references/CAPABILITY_MATRIX.md) и глубокие рецепты [`references/arena-runtime/`](references/arena-runtime/README.md); исторические доказательства (PR #602) — в [`verification/2026-12-01-arena-environment-final-release/`](verification/2026-12-01-arena-environment-final-release/README.md).

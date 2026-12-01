@@ -20,6 +20,8 @@
 
 Этот файл — не новая authority для Product/Research и не замена инструкциям репозитория. В проекте первичны его AGENTS.md, действующие authority/evidence/rights rules и актуальные PR/CI. В AuditRepo действуют [AUDITREPO_OPERATING_MODEL.md](../AUDITREPO_OPERATING_MODEL.md) и [CONCURRENT_EDIT_PROTOCOL.md](../CONCURRENT_EDIT_PROTOCOL.md). Не размножать документ по проектам, не создавать ради него отдельную матрицу, workflow или control plane.
 
+Проверенные справочные материалы по запуску агента внутри Arena Sandbox (инструменты, браузер, сеть, лимиты памяти) — аддендум [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) и рецепты [`arena-runtime/`](arena-runtime/README.md); авторитетный базовый документ по политике — `ARENA_MAX_ENVIRONMENT_PROMPT.md` (ветка интеграции PR #602). Этот файл их не переопределяет.
+
 ### Профили задач — без нового глобального набора режимов
 
 `ONE_SHARED_GOAL` и `INDEPENDENT_FINISH` определяют **связность работы**, а не техническую сложность или число исполнителей. Для конкретного проекта его `FAST / LANE / SYSTEM` (или собственные режимы риска) выбираются **отдельно**; этот файл их не переопределяет. Внутри одного из двух режимов выбери подходящий рабочий профиль:

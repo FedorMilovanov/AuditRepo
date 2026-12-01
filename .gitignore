@@ -7,3 +7,7 @@ __pycache__/
 *.py[cod]
 node_modules/
 .venv/
+# Derived diagnostic output only. Retrieved source material (e.g. google_drive/) is
+# evidence and must NOT be ignored — see references/CAPABILITY_MATRIX.md / K11 in
+# verification/2026-12-01-arena-environment-final-release/FOUR_RESEARCHERS_TECHNICAL_AUDIT.md
+/reports/
