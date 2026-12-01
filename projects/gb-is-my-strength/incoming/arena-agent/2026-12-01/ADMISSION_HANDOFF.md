@@ -28,6 +28,7 @@
 | Existing MASTER row | **none**; rides with A as the second instance of one defect |
 | Exact locator | `src/pages/articles/diotrefy-nashego-vremeni/index.astro:16-17` (`part-min=15`, `total-min=15`) vs `DiotrophesPageHead.astro:119` (35) |
 | Independent witnesses | **none** — #610 explicitly records that it lacks this case |
+| Evidence tier | artifact (`dist` body attributes) + source (`index.astro:16-17`, `DiotrophesPageHead.astro:119`); carried by the same build as A |
 | Next single owner | **coordinator** (same admission as A) |
 | Closure criterion | one minutes value per route across byline / caption / attributes / manifest; `total-min` must express series position (157), not the article itself |
 
@@ -44,6 +45,8 @@
 | Closure criterion | one series id ⇒ one `total-min` across all its routes, **or** two explicitly labelled scopes, plus a guard that asserts whichever contract is chosen. Not "727 wins". |
 
 ## D. Owner decisions (these are not findings and cannot be admitted as rows)
+
+*Field note: §A, §B, §C, §E, §F and §G each carry the four required fields — existing row or `NO EXISTING OWNER`, one next owner, closure criterion, evidence tier. §D is a different object (a decision, not a finding), so it carries decision / owner / closure instead; §H is a non-claim list and §I is a count summary, and neither can own work.*
 
 | # | decision | next single owner | closure criterion |
 |---|---|---|---|
@@ -77,7 +80,14 @@
 
 ## G. Dateline slots — comment only, no new row
 
-`SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS` already owns it. My contribution is a closure-test sharpening, not a finding: all five Nagornaya parts now carry `data-editorial-slot="modified"` on a container whose visible word is «Опубликовано». A presence-only test passes all nine residuals. **Next owner: existing lane owner.** Closure criterion: slot value agrees with the visible editorial word, and the projected instant belongs to that event.
+| field | value |
+|---|---|
+| Existing MASTER row | **`SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS`** (systems, active) |
+| Disposition requested | **none — no status change, no new row.** My package contains a *comment* on this row (`comments/comment-on-SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS.md`), not a finding. |
+| Exact locators | 10 source files (`NagornayaChast{1..5}{MainShell,SectionSummary}.astro`); 4 Baptist residuals (`iniciativnaya-gruppa`, `podpolnaya-pechat`, `sovetskaya-noch`, `vsehib-1944`) |
+| Evidence tier | artifact (`dist` visible labels + `data-editorial-slot` + `<time datetime>`) |
+| Next single owner | **existing lane owner** (Product editor/owner). Not me, and not the coordinator — the row already exists and is open. |
+| Closure criterion | slot value agrees with the visible editorial word **and** the projected instant belongs to that event. A presence-only test passes all nine residuals today, which is why the criterion has to be pairwise. |
 
 ---
 
