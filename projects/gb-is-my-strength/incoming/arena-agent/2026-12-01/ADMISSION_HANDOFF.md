@@ -89,6 +89,26 @@
 - **The MDX file is not a reader-facing surface** (`tma-na-serdce/index.astro` renders `TmaNaSerdceBody.astro`). Corrected after #612.
 - **Gill slug/numbering is not mine and stays parked** under `GILL-SLUG-NUMBERING-LEGACY`.
 
+## H-bis. Machine verification of the no-duplicate claim
+
+I did not only read the matrix; I ran AuditRepo's own coverage checker on this branch:
+
+```
+python3 scripts/check_matrix_coverage.py
+matrix: 39 active ids, 0 closed rows, 39 open rows; evidence files: 1041; ...
+OK: compact active matrix coverage checks passed
+```
+
+Then I probed the 39 active ids for keyword overlap with my three candidates:
+
+| candidate | active ids matching the topic | verdict |
+|---|---|---|
+| A/B reading-time carriers | only `SYS-READING-TABLE-KEYBOARD-SCROLL` — and that is *table keyboard operability*, a different surface with a different invariant | **no owner exists** |
+| C heart-book denominator | none of the 39 contains `READ`/`SERIES`/`PROGRESS` in a minutes sense; the nearest, `GBS-SERIES-READER-COMPACT-DESKTOP-CAPACITY-CONFLICT`, is padding/breakpoint/occlusion | **no owner exists** |
+| F map publication state | `SYS-STRATEGIC-MAP-DIALOG-FOCUS-ENTRY` (focus management) and `SYS-PUBLICATION-LANGUAGE-OF-PARTS-CONTRACT` (Greek/Hebrew `lang`) — neither is publication state | **no owner exists** |
+
+Keyword proximity is not ownership. That is the whole point of the three refusals in §H: I am claiming no owner only where I checked, not where the words look similar.
+
 ## I. Counts, stated once
 
 | quantity | value |

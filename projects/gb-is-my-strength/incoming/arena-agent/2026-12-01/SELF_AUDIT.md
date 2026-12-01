@@ -100,7 +100,7 @@ Full detail in `RECONCILIATION.md`. Summary of what changed **because of** the p
 | Retire `publication.llms`, or build the missing producer? | **coordinator**, with #611 consulting |
 | Does a public GitHub repository URL satisfy policy §7's "публичный locator"? Five visible links on the Lawson route are pending this answer. | **owner** |
 | Why does `diotrophes-wave12-release-contract.mjs` still assert `102` at two surfaces, on a path-filtered trigger? | **coordinator** (guard-durability decision) |
-| Reader-facing reading of the heart-book denominator jumps (`35→11`, `74→71`, `93→90`) | **#612**, per the owner's own assignment |
+| Reader-facing reading of the heart-book denominator jumps (**six** end→start drops, every one crossing 228↔727) | **#612**, per the owner's own assignment |
 | Heart-book denominator choice: 727 book-wide, 228 core + separate widget, or chapter-only on satellites | **owner** (my §8 default recommendation: 727) |
 
 ## 8. Status
