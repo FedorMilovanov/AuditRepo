@@ -1,6 +1,6 @@
 # AuditRepo Operating Model
 
-**Shared execution and tool selection:** [LOCAL_EXECUTION_RESOURCE_PROTOCOL.md](LOCAL_EXECUTION_RESOURCE_PROTOCOL.md) is mandatory for all agents and repositories. It defines resource discipline and the API-first / justified-browser rule (UI when the UI is the evidence); it complements this evidence model and does not supersede Product or research authority.
+**Shared execution and tool selection:** [LOCAL_EXECUTION_RESOURCE_PROTOCOL.md](LOCAL_EXECUTION_RESOURCE_PROTOCOL.md) is mandatory for all agents and repositories. It defines resource discipline and the API-first / justified-browser rule, explicitly including the official YouTube Data API as the preferred path for supported YouTube data operations; TinyFish/Fish and other browser automation remain available for genuine UI-only evidence, not as a default data-access path. It complements this evidence model and does not supersede Product or research authority.
 
 ## ENGINEERING FIRST — общий принцип работы
 
