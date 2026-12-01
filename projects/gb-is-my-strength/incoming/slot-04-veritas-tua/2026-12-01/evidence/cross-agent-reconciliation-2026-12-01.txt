@@ -534,5 +534,41 @@ K5. UNCHANGED CLAIM ABOUT scripts/. Recommendations go to the coordinator:
     explicit legacy list; and check the identity file that actually carries the
     anchor when both README.md and REPORT.md exist. I do not edit scripts/.
 
+K6. THREE INDEPENDENT CENSUSES NOW AGREE, INCLUDING A DISTINCTION I HAD FLATTENED.
+    Wave 8 (4102fca4, 21:23:06Z) built his own `evidence/gate-population.py`,
+    from a different author, different code, same target, and landed on:
+        bypassed by glob('*/*') ....... 103   strict 59  soft-only 44  hard-fail 0
+        outside the walk, WITH identity    7
+        outside the walk, NO identity      1
+        total packages with identity      110
+    My script, re-run for the check: 7 / 1 / 110 / 103. Identical, bucket by
+    bucket, including the one my earlier prose had merged.
+
+    HIS OBJECTION IS CORRECT AND WORTH KEEPING. When the «eighth case» was
+    retracted, the retraction read as if the case were closed. It was not: it
+    removes a WRONG CANDIDATE (bible-bot/arena-incompleteness-auditor, which is
+    inside the 103 and passes strict — I reproduced that too) while leaving the
+    real one: the-legendary-poet/incoming/2026-11-26, which has no identity file
+    at all. The two categories fail differently and must never be summed:
+        7 with identity   -> a coverage gap: real reports the gate never reads
+        1 without identity-> a package that was never formed; no rule would
+                             find it, only enumeration of what is MISSING
+    Seven of eight are found by searching for reports. The eighth is found only
+    by listing directories that lack something. That is exactly what gets lost
+    when a thread closes a question with a number — including when I did it.
+
+K7. MY TOOL HAD THE SAME BUG CLASS AS MY SCAN, AND WAVE 8'S FIX IS BETTER.
+    My script hardcoded `pathlib.Path('scripts/validate_audit_repo.py')`, so it
+    worked from the repository root and died anywhere else. That is the same
+    mistake as assuming a fixed intake depth: assume a location, then be
+    silently wrong where the assumption fails. Adopted his approach — walk UP
+    to the file that must exist, never count levels:
+        FileNotFoundError: refusing to report zeros from the wrong directory
+    Also adopted his hardening: if the validator ever stops defining the
+    functions I extract by name, the script now RAISES instead of printing
+    zeros. A tool that says «0 problems, 0 inputs found» is more dangerous than
+    one that falls over. Verified from /tmp, from the repository root, and from
+    a nested directory — all three PASS.
+
 STATUS: HEAD a85962ee + this section and the two new evidence files.
 Product b3b054c3 untouched, MASTER untouched, scripts/ untouched.

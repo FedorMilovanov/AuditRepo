@@ -21,7 +21,26 @@ import pathlib
 import re
 import sys
 
-VALIDATOR = pathlib.Path('scripts/validate_audit_repo.py')
+def find_root(start=None):
+    """Walk UP to the repository root, do not count levels.
+
+    Wave 8 (#609, 21:23:06Z) reports his first version died on
+    `projects/scripts/` because it computed the root by level-counting. Same
+    class of bug my own scan had: assume a fixed depth, then be silently wrong
+    where the assumption breaks. Anchor on the file that must exist instead.
+    """
+    here = (start or pathlib.Path(__file__)).resolve().parent
+    for candidate in [here, *here.parents]:
+        if (candidate / 'scripts' / 'validate_audit_repo.py').is_file():
+            return candidate
+    raise FileNotFoundError(
+        'scripts/validate_audit_repo.py not found in any parent of '
+        f'{here} — refusing to report zeros from the wrong directory')
+
+
+ROOT = find_root()
+VALIDATOR = ROOT / 'scripts' / 'validate_audit_repo.py'
+PROJECTS = ROOT / 'projects'
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}(?:-r\d+)?$')
 FUNCS = {'has_explicit_evidence_anchor', 'has_legacy_evidence_anchor',
          'concrete_value'}
@@ -39,6 +58,12 @@ def load_rules():
                           for t in n.targets))]
     ns = {'re': re}
     exec('\n\n'.join(chunks), ns)
+    missing = [n for n in FUNCS | CONSTS if n not in ns]
+    if missing:
+        raise SystemExit(
+            'validator no longer defines ' + ', '.join(sorted(missing)) +
+            ' — refusing to print zeros from rules I could not load. '
+            'Fix the extraction, do not silence it.')
     return ns
 
 
@@ -54,7 +79,7 @@ def census(strict, legacy):
         'd1_dated_no_identity': [], 'd1_dated_with_identity': [],
         'd1_undated_package': [], 'd1_undated_support': [],
     }
-    for proj in sorted(pathlib.Path('projects').iterdir()):
+    for proj in sorted(PROJECTS.iterdir()):
         inc = proj / 'incoming'
         if not inc.is_dir():
             continue
