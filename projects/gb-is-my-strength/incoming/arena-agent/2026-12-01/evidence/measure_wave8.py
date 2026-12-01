@@ -146,15 +146,27 @@ for n, slug in enumerate(order, 1):
         'dual_progress_present': 'gbs2DualProgress' in s,
         'mobile_pct_node': 'gbs2MobPct' in s,
     })
-drops = [(a['pos'], b['pos'], a['series_pct_start'], b['series_pct_start'])
-         for a, b in zip(book, book[1:]) if b['series_pct_start'] < a['series_pct_start']]
+# Two distinct statistics. They are NOT interchangeable (2026-12-01, raised by peer #612).
+# start->start compares one field across two pages and hides jumps that fall between two
+# core pages. end->start is the metric the reader actually experiences, because the widget
+# is re-rendered on navigation: you finish page N at pct_end and arrive at N+1 at pct_start.
+drops_start_to_start = [(a['pos'], b['pos'], a['series_pct_start'], b['series_pct_start'])
+                        for a, b in zip(book, book[1:])
+                        if b['series_pct_start'] < a['series_pct_start']]
+drops_end_to_start = [(a['pos'], b['pos'], a['series_pct_end'], b['series_pct_start'],
+                       a['total_min'], b['total_min'])
+                      for a, b in zip(book, book[1:])
+                      if b['series_pct_start'] < a['series_pct_end']]
 OUT['hard_texts_progress'] = {
     'pages': len(book),
     'sum_part_min': sum(b['part_min'] for b in book),
     'denominators_in_use': sorted({b['total_min'] for b in book}),
     'pages_on_core_denominator_228': sum(1 for b in book if b['total_min'] == 228),
     'pages_on_book_denominator_727': sum(1 for b in book if b['total_min'] == 727),
-    'reading_order_percent_drops': drops,
+    # kept for continuity with the first published revision; weaker than the metric below
+    'reading_order_percent_drops': drops_start_to_start,
+    # the reader-visible metric: finish N, open N+1, see the series ring go backwards
+    'reading_order_percent_drops_end_to_start': drops_end_to_start,
     'rows': book,
 }
 

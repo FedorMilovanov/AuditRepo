@@ -86,7 +86,18 @@ Reading-order percentage (from the page attributes, `progress = done/total`):
 | 23 | `osvobozhdennoe-serdce` | 727 | 93 | **97** |
 | 24 | `serdce-spravochnik` (Справ.) | 228 | **90** | 100 |
 
-Three backward jumps: `35 → 11`, `74 → 71`, `93 → 90`. The last page never reaches the 727 denominator's end, and the six core pages each repeat the same 228-based trajectory segment.
+**Metric correction (2026-12-01, raised by #612 and confirmed by me against my own published JSON).** The three pairs `[2,3]`, `[19,20]`, `[23,24]` in `reading_order_percent_drops` are **start→start** comparisons. On the metric the *reader actually experiences* — end of page N → start of page N+1, because the widget is re-rendered on navigation — there are **six** drops, not three, and every one of them crosses the 228↔727 boundary:
+
+| transition | page N ends at | page N+1 starts at | boundary |
+|---|---|---|---|
+| 2 → 3 | 35 % | 11 % | 228 → 727 |
+| 8 → 9 | 55 % | 36 % | 228 → 727 |
+| 14 → 15 | 71 % | 60 % | 228 → 727 |
+| 19 → 20 | 78 % | 71 % | 727 → 228 |
+| 20 → 21 | 90 % | 83 % | 228 → 727 |
+| 23 → 24 | 97 % | 90 % | 727 → 228 |
+
+My original three pairs were a *defensible but weaker* statistic: they compare like with like on a single field and hide the three jumps that fall between two 228-pages. The end→start reading is the honest one, and it makes the defect **stronger**, not weaker. All six transitions are computed from `artifacts/measure-output.json → hard_texts_progress.rows`, which was correct; only my summary sentence was wrong. The last page never reaches the 727 denominator's end, and the six core pages each repeat the same 228-based trajectory segment.
 
 - **Reproduction or inspection steps:** `evidence/measure_wave8.py` recomputes the table from `data-gbs2-{done,part,total}-min` on the 24 built pages and prints `hard_texts_progress.reading_order_percent_drops = [[2,3,17,11],[19,20,74,71],[23,24,93,90]]`. Runtime consumer verified: `js/floating-cluster-controller.js:2841-2853` computes `seriesPc` from those three body attributes and writes it to `#gbs2Pct`, `#gbs2Ring`, `#gbs2MobSeriesRing`, and the `aria-label` of `#gbs2DualProgress` (`«Статья N%, серия M%»`). All 24 pages ship that node.
 - **Evidence type:** verified-build + verified-source (both authority files).
@@ -98,7 +109,7 @@ Three backward jumps: `35 → 11`, `74 → 71`, `93 → 90`. The last page never
 - **Applicability:** the artifact carries both values on the same page family under the same series id; the reader sees one widget.
 - **What this evidence does not prove:** it does not prove a specific reader was confused; it does not establish which denominator the owner wants (see §8).
 
-**Supporting source-level drift (not a separate row):** `src/content/articles/tma-na-serdce.mdx` declares `readingTime: 26` while the config, the byline, the `data-gbs2-part-min` attribute and the search manifest all say **34**. The 24 MDX `readingTime` fields sum to **719**, the config to **727**; the 8-minute delta is exactly this one field. No guard compares hard-texts MDX minutes to the config (the equivalent check exists only for the pastor series), so both numbers can persist.
+**Supporting source-level drift (not a separate row):** `src/content/articles/tma-na-serdce.mdx` declares `readingTime: 26` while the config, the byline, the `data-gbs2-part-min` attribute and the search manifest all say **34**. The 24 MDX `readingTime` fields sum to **719**, the config to **727**; the 8-minute delta is exactly this one field. No guard compares hard-texts MDX minutes to the config (the equivalent check exists only for the pastor series), so both numbers can persist. **Scope correction (2026-12-01, per #612):** `src/pages/articles/tma-na-serdce/index.astro` imports `TmaNaSerdceBody.astro` and `HARD_TEXTS_SERIES` — **it does not render the MDX**. So this MDX field is not itself a reader-facing surface; it is a dangling duplicate that no route consumes. The reader-facing 26 appears elsewhere: `SerdceIskushenieBody.astro:140`, `SerdceSkorbBody.astro:111` and (newly reported by #612) `StrahBozhijBody.astro:110` render related-cards «Тьма на сердце · 26 мин». That surface is **#612's claim**; mine is the arithmetic (719 vs 727) and the missing guard invariant, and I explicitly do **not** claim the MDX file is read by a reader.
 
 ---
 
@@ -274,7 +285,7 @@ Aggregate: no layout, no runtime, no performance change. Every repair is a text/
 
 ## 9. Summary for verifier
 
-- **Strongest new evidence:** the 24-page progress table (`35 → 11`, `74 → 71`, `93 → 90`) — one series id, two denominators, three backward jumps, all recomputable from three body attributes per page. It is arithmetic, not interpretation.
+- **Strongest new evidence:** the 24-page progress table — one series id, two denominators, and **six** backward jumps on the end→start (reader-visible) metric: 35→11, 55→36, 71→60, 78→71, 90→83, 97→90, every one crossing the 228↔727 boundary. All recomputable from three body attributes per page. It is arithmetic, not interpretation. *(Corrected from a three-jump start→start summary after #612's review; the underlying JSON was always correct.)*
 - **Findings likely current when selected:** all four. Each is derived from the named artifact; none depends on live serving.
 - **Systemic clusters:** carrier divergence (metadata) and publication-state-vs-discovery (state model).
 - **Likely stale/invalid items:** the `diotrophes-wave12-release-contract.mjs` literals (`102`); `scripts/gill-reading-time-canonical-audit.js`'s stale-literal denylist entry `'Экзегеза и Троица · 8 мин'` (no longer the live form); `check-map-publication-status.js`'s two-value status vocabulary.

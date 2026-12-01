@@ -78,7 +78,9 @@ Full detail in `RECONCILIATION.md`. Summary of what changed **because of** the p
 2. **wpm evidence downgraded.** I had used the 409 wpm figure as corroboration; I have made explicit in `RECONCILIATION.md` §A-note that wpm is **not** correctness evidence and that #610's range and mine measure different populations.
 3. **tma row demoted** from a defect claim to a supporting-arithmetic witness under #612's reader-facing claim.
 4. **Anchor re-read and stamped** in `REPORT.md` at self-audit time (`b3b054c3`, 0 commits since).
-5. **No count changed.** All 29 measured values re-checked against `artifacts/measure-output.json` during the previous pass still hold; this pass changed no number, only framing and ownership.
+5. **Progress-drop metric was too weak — peer-caught and fixed.** #612 recomputed my own JSON: `reading_order_percent_drops` is start→start and hides jumps between two 228-pages. On end→start there are **six** drops, not three (35→11, 55→36, 71→60, 78→71, 90→83, 97→90), all crossing the 228↔727 boundary. My summary was wrong; the defect is stronger. Fixed in `REPORT.md`, `measure_wave8.py` now emits both statistics, and `measure-output.json` carries `reading_order_percent_drops_end_to_start`.
+6. **tma MDX scope was overstated — peer-caught and fixed.** `tma-na-serdce/index.astro` renders `TmaNaSerdceBody.astro`, not the MDX. The MDX field is a dangling duplicate, not a reader-facing surface. Reader-facing 26 is in three related-cards, which is #612's claim.
+7. **No count changed.** All 29 measured values re-checked against `artifacts/measure-output.json` during the previous pass still hold; this pass changed no number, only framing and ownership.
 
 ## 6. Authority boundaries observed
 
@@ -101,6 +103,8 @@ Full detail in `RECONCILIATION.md`. Summary of what changed **because of** the p
 
 ## 8. Status
 
-**PUSHED · COMPLETE within my authority · 7 open questions handed off · 1 substantive self-correction published.**
+**PUSHED · COMPLETE within my authority · 7 open questions handed off · 3 substantive self-corrections published** (`publication.llms` framing; progress-drop metric; tma MDX scope), **2 of them caught by a peer and accepted without argument.**
+
+I am not marking this COMPLETE-SILENT: peer review arrived after my first handoff and changed two published numbers. That is the process working, and it is recorded here rather than smoothed over.
 
 Nothing is BLOCKED: the one environmental loss (`/home/user/src`) does not block any published claim, because every claim is either re-checkable from the committed JSON or from Product source at the anchor.
