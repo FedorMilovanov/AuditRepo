@@ -4,6 +4,8 @@
 
 ## A. Идентификация и якорь
 
+Evidence anchor: Product main SHA `b3b054c3126a1f15f3a4107764127584c44932c0`; предыдущий опубликованный AuditRepo report HEAD `5aed6d2cdf2b0fad4bc1610366d80c359aba88a3`; локальное runtime evidence [runtime-full-success.json](evidence/runtime-full-success.json).
+
 - Product `FedorMilovanov/gb-is-my-strength`, локальный источник на **`b3b054c3126a1f15f3a4107764127584c44932c0`**; main через API вновь совпал с якорем 2026-12-01 около 17:36 UTC; локальный Product worktree чист. Считать актуальность подтверждённой только на момент этой проверки; перед последующей Product-работой проверить снова.
 - AuditRepo base **`f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8`**; ветка `arena/04cd44ef-auditrepo`, личный путь `incoming/slot-2-slovovesnik/2026-12-01/`.
 - 0x04cd44ef mod 10 + 1 = 2. Product — только чтение; коммитов, Product-правок и деплоя не выполнялось.
