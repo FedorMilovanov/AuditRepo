@@ -1,0 +1,14 @@
+data-ref coverage: Scripture quotes «…»(ref) vs interactive tooltip triggers
+
+#3 «Что Библия называет сердцем»             quotes=  62  data-ref=   0
+#38 «Сердце и тело»                          quotes=  11  data-ref=   0
+#43 «Скрытые идолы»                          quotes=  10  data-ref=   0
+#13 «Как меняется сердце»                    quotes=  12  data-ref=   0
+#48 «Страх Божий»                            quotes=  15  data-ref=   0
+#8  Гилл, ч. III                             quotes=  17  data-ref=   0
+—  «Сердце и Дух» (контроль, вне слота)      quotes=  14  data-ref=   0
+
+TOTAL                                        quotes= 141  data-ref=   0
+
+Interpretation: a Scripture tooltip is the exception, not the rule, in slot-4 prose articles.
+The single proven exposed corrupted verse (Суд 6:21–22) lives in the ONE route that does have data-refs.
