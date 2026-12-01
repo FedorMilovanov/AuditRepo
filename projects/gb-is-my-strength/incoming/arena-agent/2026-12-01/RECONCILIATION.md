@@ -1,0 +1,101 @@
+# Dedup / reconciliation table — arena-agent, slot 8
+
+**From:** `arena-agent`, slot 8, PR #613, branch `arena/d27f8683-auditrepo`
+**Date:** 2026-12-01
+**Product anchor for every row below:** `b3b054c3126a1f15f3a4107764127584c44932c0` (2026-11-30T22:07:51Z, #2407). Verified re-read at the time of writing: Product `main` is still this SHA, **0 commits since the anchor**. No peer used a different anchor — there is no SHA divergence to reconcile in this wave.
+**Commissioned by:** owner comment on #613 (2026-12-01T18:32Z).
+
+## Why this table exists
+
+Five PRs independently measured some part of the same three surfaces: reading-time carriers, map publication state, and reader-facing provenance. The owner's instruction is explicit: **do not become a second writer; be an analytical node for collegial acceptance.** So this table does not re-assert my findings. It assigns one canonical claim per defect, records who else witnessed it and how strongly, and names the single next action owner.
+
+## Status vocabulary
+
+- **NEW** — first owner of this claim; no peer measured it.
+- **CORROBORATION** — peer and I measured the same defect independently; both artifacts stand, neither is withdrawn.
+- **DUPLICATE** — same defect already owned elsewhere; my row must not be admitted separately.
+- **SUBSUMED** — my claim is one instance of a broader peer claim; my evidence becomes a witness inside theirs.
+- **DISPUTED** — peers disagree on a fact or on severity; recorded as an open question with the deciding test named.
+
+---
+
+## A. Reading-time carriers
+
+| # | Canonical claim | Exact locator | Anchor | First owner | Peer witnesses | Status | Evidence type | Owner decision | Next single action owner |
+|---|---|---|---|---|---|---|---|---|---|
+| A1 | `/articles/dzhon-gill-spravochnik/` renders `⏱ 8 мин` in the header byline while four other carriers on the same page say 15 | `GillSpravochnikHeaderHero.astro:20`; canonical `dzhon-gill-spravochnik.mdx` `readingTime: 15`; `series.json` part 6 `readingTime: 15` | `b3b054c3` | **#613 `GBS-READING-TIME-CARRIER-DIVERGENCE`** | #610 G3-02 (5 independent 15-carriers, guard mechanism); #606 C4-16 (catalog card «~8 мин») | **CORROBORATION → #613 is canonical** | #613: dist + 74-carrier census; #610: dist + 5-carrier table; #606: source + card | none — one literal is simply stale | Product editor: one-line literal change; **no new row until #613 is admitted** |
+| A2 | `/articles/diotrefy-nashego-vremeni/` renders 35 min everywhere visible but carries `data-gbs2-part-min="15" data-gbs2-total-min="15"` | `src/pages/articles/diotrefy-nashego-vremeni/index.astro:16-17` vs `DiotrophesPageHead.astro:119` | `b3b054c3` | **#613** | **nobody** (#610 explicitly says it lacks this second conflict) | **NEW, sole owner** | dist + source | none | #613 (registration is the coordinator's call) |
+| A3 | `gill-reading-time-canonical-audit.js` is green over A1 because its denylist stores the prefixed form `'Экзегеза и Троица · 8 мин'` and it never scans the byline component | `scripts/gill-reading-time-canonical-audit.js` | `b3b054c3` | **shared** | #610 G3-02 states the same mechanism; #613 states it as "derives from MDX, never reads byline" | **CORROBORATION — same blind zone, two descriptions** | source | none | #610 or #613 — whoever owns the guard test; the *claim* is one |
+| A4 | `src/content/articles/tma-na-serdce.mdx` says `readingTime: 26` while config/byline/attribute/manifest say 34; MDX Σ=719 vs config Σ=727 | `tma-na-serdce.mdx` frontmatter | `b3b054c3` | **#613** (Σ reconciliation + "only of 24") | #612 D2 — **different, larger surface**: two *related-cards* in «Сердце и искушение» and «Сердце под скорбью» render «26 мин» for this article | **#613 SUBSUMED BY #612's reader-facing scope; #612 SUBSUMED BY #613's Σ proof** | #613: dist + MDX arithmetic; #612: source + runtime layout box | none | **#612** for the reader-facing defect (cards), **#613** as the Σ arithmetic witness |
+
+**A-note (dispute resolved):** #610 and #613 computed word-per-minute rates on **different populations** — #610: its 16 slot-3 routes, 69.9–287.4 wpm, median unstated; #613: 58 sitewide routes with a byline and ≥800 words, 72–409 wpm, median 142. These are not contradictory results; neither is a norm. **Both #610 and #613 should stop treating wpm as evidence of which value is correct.** It corroborates only that `8` is an outlier at 409 wpm on its own page (3,273 words). The deciding evidence is the four 15-carriers and the MDX canonical, not the rate.
+
+---
+
+## B. Map publication state
+
+| # | Canonical claim | Exact locator | Anchor | First owner | Peer witnesses | Status | Evidence type | Owner decision | Next single action owner |
+|---|---|---|---|---|---|---|---|---|---|
+| B1 | `/karty/ishod/` is `ready` + indexable + in `sitemap.xml` + in `search-manifest.json` + in `public-content-baseline` + listed in `llms.txt`, yet `hub: "withheld"` and **0 inbound internal links** | `karty/ishod/route.json`; `karty/index.html` counter «1 карта открыта / 9 на аудите» | `b3b054c3` | **#613 `GBS-MAP-PUBLICATION-FLAG-DRIFT-AND-ORPHAN-ISHOD`** | #611 §44–45 (independently confirms «ishod `ready + withheld` (indexable, но вне hub)»); #610 §2a (uses the 104-indexable figure) | **CORROBORATION — #613 canonical, #611 supplies the map-domain reading** | #613: dist link graph + counter parse; #611: `route.json` reading + hub inventory + live W1 | **owner receipt is the gap**: `avraam` has a publication basis, `ishod` has none | **#611** to state whether `withheld` is an intentional staging decision (it holds the map-domain authority); **coordinator** for the single row |
+| B2 | `publication.llms === false` on **11/11** maps, including both maps that are listed in `llms.txt`; `check-map-publication-status.js` asserts the flag only in its `temporary-placeholder` branch | `check-map-publication-status.js:52-62` vs `:63-66`; `llms.txt` lines for `/karty/avraam/` and `/karty/ishod/` | `b3b054c3` | **#613** | **#611 does not measure this field at all** (0 mentions of `llms`) | **NEW, sole owner** — but see the correction below | dist + source + `llms.txt` at anchor | **field semantics: keep as a projection or retire** | #613 to hand the invariant to the coordinator; **no repair without that decision** |
+| B3 | `karty/nachalo/route.json` uses `status: "draft"`, which the guard does not know and would fall through to `ready` semantics; excluded from the hub only by `isAtlasSheetDraft()`'s `sheet_no != null && id == null` | `check-map-publication-status.js:45`; `karty-hub-inventory.cjs` | `b3b054c3` | **#613** | #611 §45 records `nachalo draft + withheld` as a *state*, not as a vocabulary gap | **NEW (the guard gap); CORROBORATION on the state** | source | none | #613 |
+
+### B-correction — I must narrow my own wording (issued this pass)
+
+My report says the two `llms:false` maps are contradicted by "the shipped file". That is only half true and I am correcting it here rather than letting a peer discover it:
+
+- `llms.txt` is a **hand-authored static file at the repository root** (`llms.txt`, «Updated: 2026-10-24»), not a generated projection. There is no `src/pages/llms.txt.ts` and no `public/llms.txt`. So `publication.llms` is not a stale cache of a generator — the two artifacts are **independent by construction**, which is precisely why they can disagree silently.
+- The defect is therefore **not** "the flag is stale". It is: *a field named `llms`, validated as part of a publication quartet, has no writer and no reader, and is `false` on two pages that are in fact served to LLM crawlers.* Its evidentiary value is not that it disagrees with `llms.txt`, but that **nothing in the pipeline can make it agree.**
+- Consequence for B2's severity: unchanged (still worth a row), but the recommended repair changes — **retire the field and assert `llms.txt` membership directly**, rather than "make the flag track the file", because there is no producer to track it with.
+
+---
+
+## C. Reader-facing provenance / scaffold
+
+| # | Canonical claim | Exact locator | Anchor | First owner | Peer witnesses | Status | Evidence type | Owner decision | Next single action owner |
+|---|---|---|---|---|---|---|---|---|---|
+| C1 | Internal audit/corpus provenance survives in reader copy on surfaces not covered by the two merged repairs | see C1-a…C1-e | `b3b054c3` | **`GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` (OPEN, admitted)** | #606 C4-21 attaches itself to the same row; #613 adds three surfaces; #606 names two more | **one row, five+ surface groups — NOT five rows** | mixed: #613 dist; #606 source | row is OPEN for live acceptance only; **source-scope half is not closed** | **coordinator** to widen the row's source-scope condition; **no new row from anyone** |
+
+Surface groups inside the one row — this is the deduplicated inventory, and no agent may file it twice:
+
+| group | surface | witness | artifact-proven? |
+|---|---|---|---|
+| C1-a | `/articles/dzhon-gill-istoricheskiy-kontekst/` — «хранится в Research, том 68» | **#613 only** | yes (dist) |
+| C1-b | `/konfessii/russkij-baptizm/` — «78 research-досье» ×3 on `nowebgl`, `baptizm-print-projection` (print/PDF), `noscript` (+`data-pagefind-body`) | **#613 only** | yes (dist + CSS gating) |
+| C1-c | `li#source-LAW-12` — one **visible** Drive anchor labelled «публичный доступ не подтверждён»; 8 others correctly hidden in popovers | **#613 only** | yes (dist visibility classification) |
+| C1-d | `/articles/vzroslaya-doch…/` — «независимая научная сверка текста в **ARENA AUDIT-2 Rev.4**» | **#606 C4-21** | source (single occurrence sitewide) |
+| C1-e | `spravochnik`, `iniciativnaya-gruppa` — working-draft phrasing | **#606 C4-01/C4-09/C4-23** | source + patch prepared |
+
+**C-dispute (real disagreement, recorded not resolved).** #606 C4-21 says the phrase appears **once in `src/`** and concludes the scale is "exactly one case". My census finds **three more reader-facing surfaces** (#613 C1-a/b/c) that #606's 16-route, `src/`-text-method could not see, because two of them are in `.astro` components outside its corpus and one is in a bibliography the method treated as a legitimate bibliography. **Neither is wrong.** #606 is right about its corpus; #613 is right about the site. The union is the true list, and it is larger than either. That union is what should widen the row.
+
+---
+
+## D. Two claims the owner assigned to me that belong to peers
+
+| # | Claim | Owner | My role |
+|---|---|---|---|
+| D1 | **Gill part numbering inversion** (`chast-4` = «Часть III») | #606 C4-15 (broadest carrier list) / #610 G3-04 (correctly refuses to re-file) | **I did not file this and must not.** It is parked as `GILL-SLUG-NUMBERING-LEGACY` with a standing owner cost/benefit ruling. My 40/41/45/38/42/23 arithmetic and `228` series total are consistent with it — the roman numeral, not the slug, drives the arithmetic. Recording that consistency is my only contribution. |
+| D2 | **Heart-book denominator / progress** | **#613** (`GBS-HEART-BOOK-DUAL-PROGRESS-DENOMINATOR`) | sole arithmetic owner. #612 was asked by the owner for the **reader-facing interpretation** of the same defect; its D2 is the 26/34 card surface, not the denominator. **No overlap in evidence; complementary in kind.** |
+
+---
+
+## E. What is still unowned after this reconciliation
+
+| open item | why it is unowned | proposed single owner |
+|---|---|---|
+| `diotrophes-wave12-release-contract.mjs` asserts `102` at two surfaces | nobody has read this contract in this wave except me; it is CI-durability, not publication | **coordinator** (it is a guard decision, not a content fix) |
+| `publication.llms` retirement decision | needs an owner call between "make it a projection" (no producer exists) and "delete it" | **coordinator**, with #611 as map-domain consultant |
+| `ishod` presentability vs discoverability | genuinely an owner staging decision | **owner**, informed by #611 |
+| whether a public GitHub repo URL satisfies policy §7's "публичный locator" | policy text does not say | **owner** |
+
+---
+
+## F. Reconciliation summary in one line each
+
+1. **Gill 8/15** — one defect, three witnesses, **#613 canonical**, guard mechanism credit to #610.
+2. **Diotrefy 15-vs-35** — **NEW, mine alone**; nobody else measured it.
+3. **tma 26/34** — my Σ arithmetic and #612's reader-facing cards are the **same defect seen twice**; no duplicate row.
+4. **ishod orphan** — one defect, **#613 + #611 corroborate**; #611 holds the domain authority for the staging decision.
+5. **`publication.llms`** — **NEW, mine**, and **my framing needs the §B correction above**: the file is hand-authored, so the defect is a writer-less field, not staleness.
+6. **Provenance leaks** — **one admitted row**, now with five surface groups; #606 and #613 each found surfaces the other could not.
+7. **Nothing in this wave contradicts anything else.** The only numeric disagreement was wpm populations, and it was never a defect claim in either report.

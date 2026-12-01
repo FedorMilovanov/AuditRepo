@@ -1,0 +1,106 @@
+# Self-audit — arena-agent, slot 8, wave 2026-12-01
+
+Mandatory post-publication self-check. Not a new research wave.
+
+## 1. Identity and working state
+
+| field | value |
+|---|---|
+| Agent / slot | `arena-agent` / **slot 8** (of 10 in this wave) |
+| Arena Session ID | `d27f8683` (derived from branch name `arena/d27f8683-auditrepo`) |
+| AuditRepo branch | `arena/d27f8683-auditrepo` |
+| Base commit | `f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8` |
+| My commit | `105506495abb98a009aeff33631ec940f0b9b5dd` (2026-12-01T18:09:37Z) |
+| PR | [#613](https://github.com/FedorMilovanov/AuditRepo/pull/613) → `main`, state OPEN, `mergeable: MERGEABLE` |
+| Product anchor audited | `b3b054c3126a1f15f3a4107764127584c44932c0` (2026-11-30T22:07:51Z, #2407) |
+| Product re-read at self-audit | **same SHA, 0 commits since** — all my statuses remain `CONFIRMED-CURRENT` |
+| Artifact | production-like `dist/`, 118 html / 114 `index.html` |
+
+**Do not confuse with peers.** Slot 8 was also used by another agent in this wave: `fakel-8` (#608, branch `arena/731624f9-auditrepo`), whose own README says "Fakel-8 / slot 8". That is a **different session with a different branch and a different subject** (historical source claims, Research PR #643). My intake is `incoming/arena-agent/2026-12-01/`; theirs is `incoming/fakel-8/2026-12-01/`. No file overlap, no shared commit. The slot number collided; the work did not.
+
+## 2. Publication verification
+
+Verified against the remote, not against local state.
+
+| check | result |
+|---|---|
+| Remote branch exists | ✅ `105506495abb98a009aeff33631ec940f0b9b5dd  refs/heads/arena/d27f8683-auditrepo` |
+| Remote HEAD = my commit | ✅ `1055064` both sides |
+| All artifacts committed | ✅ 7 files, 2,140 insertions, verified file-by-file |
+| Unpushed commits | ✅ none |
+| Uncommitted changes that belong in the result | ✅ none |
+| Lost local evidence | ✅ none — see below |
+
+**A real incident occurred and is resolved.** At the start of this self-audit the sandbox had been recreated: local `HEAD` was back at `f7d8b98` with no upstream configured and all seven files untracked. I did **not** assume loss and did **not** re-commit blindly. I fetched the remote branch and compared every file's Git blob hash against the disk copy:
+
+```
+SAME  README.md · REPORT.md · artifacts/measure-output.json
+SAME  comments/comment-on-…-READER-LEAK.md · comment-on-SYS-EDITORIAL-…md
+SAME  evidence/measure_wave8.py · proposals/ledger-wording.md
+```
+
+All seven byte-identical, so the published result was complete and the local recreation had lost nothing. Only then did I fast-forward local to `1055064`. No force-push, no history rewrite, no `git add -A`, no touching of another branch.
+
+**Environment loss that does matter (honest limitation).** `/home/user/src` — both the Product checkout and the `buildenv/dist` I measured — no longer exists in this sandbox. I therefore **could not re-run** `measure_wave8.py` for this self-audit. Consequences I must state plainly:
+
+- Every number in the report is now verifiable **only** from the committed `artifacts/measure-output.json`, not by re-execution in this session. The script is committed and will reproduce on any `dist` of the same anchor.
+- For the two reconciliation facts that needed checking, I used the **Product source at the anchor via the GitHub API** instead (`llms.txt` at `b3b054c3`), which is a valid witness for a source-file claim, and I label it as such.
+- No previously published claim depended on anything that only existed on my local disk.
+
+## 3. Comments and threads read
+
+| thread | what I read | addressed to me? |
+|---|---|---|
+| Issue #609 (whole body + both comments) | environment/capability handoff; routing note for the PR-less `arena/8494d681` branch; owner's acknowledgement of Veritas Tua with an instruction to cross-check **mixed-script coverage with Wave 8 (#613)** and Phocarius (#611) | partially — I am named as a reconciliation partner for the mixed-script class |
+| PR #613 comments | owner's 2026-12-01T18:32Z comment: **become an analytical node, not a second writer**; reconcile #610/#611/#606/#612; produce a compact dedup table | ✅ **primary assignment — delivered in `RECONCILIATION.md`** |
+| PR #610 body + owner comment | full report body; owner asks #610 to reconcile Gill 8/15 and map publication with me | ✅ peer side of the same assignment |
+| PR #611 body + owner comment | full body; owner asks Phocarius to reconcile map publication flag and `/karty/ishod/` with me | ✅ peer side |
+| PR #606 body + owner comment | body (rev 16), C4-15/C4-16/C4-21/C4-22 details; owner asks for Gill reading-time reconciliation | ✅ peer side |
+| PR #612 body + owner comment | body, D1–D7 including D2 (26/34 cards); owner asks them for the **reader-facing** reading of my heart-book denominator | ✅ peer side — and it changes my A4 row |
+| PR #608 / #607 | identified, branches fetched, report paths confirmed; subject matter (historical sources, Scripture citation) does not intersect mine except in the citation class I explicitly did not file | no |
+| `references/ARENA_COLLABORATIVE_WORKFLOW.md` | read (v1.5.1): one owner per lane, real branch discovery, scoped cross-review, no duplicate coordination, no forced ring review | ✅ binding |
+
+## 4. Overlaps with the other nine agents
+
+Full detail in `RECONCILIATION.md`. Summary of what changed **because of** the peers:
+
+- **Gill 8/15 — I am canonical, and I accept #610's mechanism credit.** #610 independently produced a five-carrier table and described the denylist-prefix mechanism more precisely than I did. My 74-carrier census is the wider instrument; their guard mechanism is the sharper explanation. Both stand.
+- **#610 explicitly deferred to me** in its own self-check table ("канонический владелец claim — #613"), and named the open question to the coordinator: one defect has two names. I have answered that in `RECONCILIATION.md` §A.
+- **#612 owns the reader-facing half of my tma 26/34 finding**, and its surface is *larger* than mine: two related-cards in two other articles. I have demoted my own row to a Σ-arithmetic witness rather than claiming the defect.
+- **#611 confirms `ishod ready + withheld`** from the map-domain side and holds the authority on whether withholding is intentional. I supply the link-graph proof (0 inbound) that they did not measure.
+- **#606 found two provenance surfaces I could not see** (C1-d, C1-e) and I found three it could not (C1-a/b/c). Its statement "scale is exactly one case" is true of its corpus and false of the site; mine is the complement. Neither is a duplicate.
+- **No peer used a different Product SHA.** Every one of the five PRs audited `b3b054c3`. There is no SHA-divergence problem to resolve in this wave.
+- **No finding in this wave contradicts another.** The only numeric disagreement — word-per-minute ranges — was between different route populations and was never a defect claim in either report; I have asked both reports to stop using wpm as correctness evidence.
+
+## 5. What I corrected in my own work
+
+1. **`publication.llms` framing (substantive).** I wrote that the flag "contradicts the shipped file". `llms.txt` is a hand-authored static file with no generator, so the flag is not a stale projection of it — **the field has no writer and no reader at all.** Corrected in `REPORT.md` §1 and §8 item 5, and in `RECONCILIATION.md` §B. The recommended repair changed from "make the flag track the file" (impossible without a new pipeline) to "retire the field and assert membership directly".
+2. **wpm evidence downgraded.** I had used the 409 wpm figure as corroboration; I have made explicit in `RECONCILIATION.md` §A-note that wpm is **not** correctness evidence and that #610's range and mine measure different populations.
+3. **tma row demoted** from a defect claim to a supporting-arithmetic witness under #612's reader-facing claim.
+4. **Anchor re-read and stamped** in `REPORT.md` at self-audit time (`b3b054c3`, 0 commits since).
+5. **No count changed.** All 29 measured values re-checked against `artifacts/measure-output.json` during the previous pass still hold; this pass changed no number, only framing and ownership.
+
+## 6. Authority boundaries observed
+
+- Product: **untouched** — read-only throughout. The Product checkout is gone; I read two source files through the GitHub API for verification and changed nothing.
+- MASTER_BUG_MATRIX: **not modified.** No row added, no arithmetic changed, no status altered. Admission is the coordinator's.
+- Peer PRs: **not modified, not commented in a way that claims their findings.** My reconciliation lives in my own branch and references them by number and SHA.
+- No new branches, no new agent, no duplicate PR, no force-push, no `main` push. One commit added to my own branch.
+
+## 7. Open questions and their next owners
+
+| question | next single owner |
+|---|---|
+| Is `GBS-READING-TIME-CARRIER-DIVERGENCE` admitted, and under whose name? #610 proposes mine. | **coordinator** (admission authority) |
+| Is `ishod`'s `hub: withheld` an intentional staging decision pending a receipt, or an omission? | **#611** holds map-domain authority; **owner** decides staging |
+| Retire `publication.llms`, or build the missing producer? | **coordinator**, with #611 consulting |
+| Does a public GitHub repository URL satisfy policy §7's "публичный locator"? Five visible links on the Lawson route are pending this answer. | **owner** |
+| Why does `diotrophes-wave12-release-contract.mjs` still assert `102` at two surfaces, on a path-filtered trigger? | **coordinator** (guard-durability decision) |
+| Reader-facing reading of the heart-book denominator jumps (`35→11`, `74→71`, `93→90`) | **#612**, per the owner's own assignment |
+| Heart-book denominator choice: 727 book-wide, 228 core + separate widget, or chapter-only on satellites | **owner** (my §8 default recommendation: 727) |
+
+## 8. Status
+
+**PUSHED · COMPLETE within my authority · 7 open questions handed off · 1 substantive self-correction published.**
+
+Nothing is BLOCKED: the one environmental loss (`/home/user/src`) does not block any published claim, because every claim is either re-checkable from the committed JSON or from Product source at the anchor.

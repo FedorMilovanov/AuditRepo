@@ -5,6 +5,8 @@
 3. `proposals/ledger-wording.md` — proposed ledger text for four new observations + one extension.
 4. `evidence/measure_wave8.py` — single reproduction script (stdlib only).
 5. `artifacts/measure-output.json` — the dump every figure in the report is read from.
+6. `RECONCILIATION.md` — dedup/reconciliation with the four overlapping peer PRs (owner commission in #613).
+7. `SELF_AUDIT.md` — mandatory post-publication self-check: identity, push verification, threads read, overlaps, corrections.
 
 Anchor: Product `b3b054c3126a1f15f3a4107764127584c44932c0` (2026-11-30).
 Build mode: production-like dist, build exit 0. No live claim.
