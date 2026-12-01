@@ -1,0 +1,174 @@
+CROSS-AGENT RECONCILIATION — Veritas Tua (slot 04) vs the other nine
+Product anchor for ALL checks below: b3b054c3126a1f15f3a4107764127584c44932c0
+(original clone lost to environment recreation and re-cloned at that exact SHA;
+every claim here re-read on the restored tree, nothing carried over from memory)
+date: 2026-12-01
+
+================================================================
+A. vs CLEMENT IV (PR #606) — same slot 4, same anchor, 16/16 routes
+================================================================
+
+A1. GILL SLUG SWAP — PARTIAL CROSSING, NOT A DUPLICATE
+  my D-9  == his C4-15. Same defect, found independently, same anchor.
+  THIS IS A CONFIRMATION, and his wording is stronger than mine on scope:
+  he lists H1, title, meta, OG, JSON-LD, manifest, rails, prev/next, progress.
+
+  BUT OUR REMEDY DIFFERS, AND MINE WAS WRONG IN DIRECTION.
+
+  I wrote in D-9 «series.json: порядок массива тоже нарушен».
+  CHECKED on the restored tree — that is FALSE. The array order is CORRECT:
+
+      pos.1 istoricheskiy-kontekst   label —
+      pos.2 chast-1-chelovek         label I
+      pos.3 chast-2-uchenyi          label II
+      pos.4 chast-4-ekzeget          label III     <- label is right here
+      pos.5 chast-3-nasledie         label IV      <- label is right here
+      pos.6 spravochnik              label —
+
+  Reading order gives I, II, III, IV in sequence. The labels are correct.
+  What is wrong is the ADDRESS carried by positions 4 and 5.
+
+  Progress arithmetic confirms the same conclusion independently:
+      context 28 -> I done=28 -> II done=60 -> III(Экзегет) done=99 -> IV(Наследие) done=170 -> спр. done=224, total 239
+      28+32+39 = 99 and 99+71 = 170  => the numbers follow the ARRAY ORDER and
+      the ROMAN NUMERALS, which are both right.
+
+  So «the reading order is broken» is refuted; «the slugs are swapped» holds.
+  Consequence for the fix: the data (id/mark/order) needs NO change at all —
+  only the two ADDRESSES do, and that is a redirect decision for the owner.
+  My earlier «fix id/mark/order without redirects» overstated the cheap part.
+
+  VERDICT: CONFIRMED-BY-TWO / my sub-claim «order broken» = FALSE, retracted.
+  SINGLE NEXT OWNER: owner (slug + redirect decision). Nothing for agents.
+
+A2. HIS C4-21 «ARENA AUDIT-2 Rev.4» — INDEPENDENT CONFIRMATION, AND IT IS LIVE
+  He calls it «единственное вхождение в src/». Verified: 1 occurrence,
+  src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx:1201.
+  I did not have this finding; it does not overlap my D-5.
+
+  I can add ONE thing he could not: that MDX is NOT a duplicate — it is the
+  rendered source. src/pages/articles/vzroslaya-doch-.../index.astro imports it
+  and passes it as <Content />. So C4-21 is reader-visible, not inert.
+  His C4-22 «неиспользуемый дубль» is correct about spravochnik.mdx but must
+  not be generalised to this file.
+
+  VERDICT: CONFIRMED (his) + my witness on reachability.
+  SINGLE NEXT OWNER: owner (edit + deploy), patch already exists in his PR.
+
+A3. «ВО ЗАКОНЕ» (his P3) — CONFIRMED, and the same Owen quote is my §D-5 territory
+  src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro:55 AND
+  src/content/articles/kak-menyaetsya-serdce.mdx:61 both carry «поскольку во
+  законе нет Христа». Two layers, one defect — consistent with my RC-4
+  («исправления доходят до одного слоя»).
+  VERDICT: CONFIRMED. Owner: WORK_QUEUE editorial pass.
+
+A4. «ДЭНИЕЛ / ДАНИЭЛЬ УИТБИ» (his C4-06) — CONFIRMED, not a typo
+  GillPart4ArticleBody.astro:56 «Дэниелу Уитби»
+  GillPart4HeaderHero.astro:16 «Даниэля Уитби»
+  GillPart4PageHead.astro:38 and :108 «Даниэля Уитби»
+  Same route, two spellings of a historical person. CONFIRMED.
+
+A5. WHERE WE GENUINELY OVERLAP ON CITATIONS (his C4-03 vs my §E)
+  He lists exactly the three I kept and one I retracted:
+    Пс. 94:8 as Евр. 3:12–13 ........ both of us: DEFECT
+    Втор. 6:5 harmonised ............ both of us: DEFECT
+    1 Кор 6:19–20 truncated ......... both of us: DEFECT
+    Кол. 3:2 order .................. his DEFECT / I did not adjudicate it
+    Ин. 14:26 compression ........... his DEFECT / I did not adjudicate it
+  Two independent readings converged on the same three after manual review of
+  the same 25 automated FAILs. That is meaningful corroboration, not a duplicate
+  row — but the two he adds must NOT be merged into mine without their own
+  per-character check.
+  VERDICT: CORROBORATION on 3; his 2 are his to defend. No duplicate entry.
+
+================================================================
+B. vs UZZIEL-7 (PR #607) — slot 7, theology/exegesis/Scripture
+================================================================
+
+B1. QUOTE FINDINGS — NO OVERLAP WITH MY §E. Different routes entirely.
+  His F1 kod-da-vinchi.mdx:257 (Иуд. 3 «подвизайтесь»/«подвизаться»)
+  His F2 NagornayaChast5:159, F3 NagornayaChast4 CSBI Art. XVIII
+  My three are 1 Кор 6:19–20 / Втор 6:5 / Евр 3:12–13.
+  Only kod-da-vinchi is inside my 16-route slot, and I did not adjudicate
+  that verse. => independent, complementary, NOT a duplicate.
+
+B2. HIS F3 IS ON A ROUTE INSIDE MY SLOT AND I MISSED IT
+  Nagornaya chast-4 is route 78 of my 16. He found the CSBI Art. XVIII
+  quotation truncated without ellipsis. In my §F-6 I explicitly listed CSBI
+  as NOT verified, so this is not a contradiction — it is a gap he filled.
+  => I should NOT claim §F covers Nagornaya's citations. It does not.
+
+B3. F4 «data/bible/books.json — 18 записей на отсутствующие файлы» — ADJACENT, NOT SAME
+  Mine (§D-1) is the TEXT of public-domain-russyn.json carrying homoglyphs.
+  His is the REGISTRY pointing at missing verified files. Different file,
+  different failure mode. Both feed the same reader surface, so they belong in
+  one owner handoff, but they are not one defect and must not share a row.
+  => Two findings, one owner (corpus/registry), separate entries.
+
+================================================================
+C. vs PHOCARIUS (PR #611) and WAVE 8 (PR #613) — mixed-script, as owner asked
+================================================================
+
+THE OWNER'S QUESTION: are these three witnesses of one systemic cause, and
+which class (A = Latin inside a Cyrillic word, B = lone Latin between words)
+does each check actually cover?
+
+C1. WHAT EACH ONE ACTUALLY SHOWS
+  ME (slot 04):  corpus data/bible/public-domain-russyn.json — class A 23 verses,
+                 class B 2 verses. Gate EXECUTION: the gates stay green both
+                 after repair and after I inject new damage (Inc 3:16).
+  PHOCARIUS:     data in karty/**/route.json — «Кенyon», «叙述у», «прокляl
+                 rebuilding», «Газa», «Элияhу», plus Chinese ideographs and an
+                 English word. That is class A and WORSE — not homoglyph-only.
+  WAVE 8:        reading-time carriers, map publication flags, scaffold
+                 provenance. NO mixed-script claim at all.
+                 => WAVE 8 does NOT corroborate my mixed-script line. It
+                    corroborates the SCAFFOLD row (my §D-5/§C-6 territory)
+                    from a different surface. Do not cite it as witness A/B.
+
+C2. ARE THEY ONE CAUSE? — YES, WITH A PRECISE MECHANISM, AND I CAN NOW NAME IT
+  Three different files (not one), one systemic cause, and I verified the
+  mechanism by execution:
+      scripts/lib/mixed-script-tokens.js is CORRECT and would catch class A.
+      It is applied to RENDERED HTML only (mixedScriptHtml in article-qa.js).
+      The corpus and the map route.json are SOURCES, never scanned.
+  Fed the real damaged strings the rule CAUGHT all of them:
+      «лицoм» CAUGHT  «kоторого» CAUGHT  «узнаeм» CAUGHT  «Eто» CAUGHT
+      «c жезлом» MISSED  <- class B
+  So: Phocarius's tokens would ALSO be caught by the same rule, for the same
+  reason — they live in a source file outside the scan set. One cause, three
+  surfaces, three independent witnesses. Not duplicates: different files,
+  different owners of repair, same root.
+
+  CLASS COVERAGE — the answer the owner asked for:
+      class A : rule exists, works, corpus/maps NOT in scan set
+      class B : rule does NOT cover it even if wired (needs two scripts in ONE
+                token; a lone letter is a separate token)
+  My two class-B verses are therefore covered by NO existing rule, which is
+  exactly what MASTER row 206 already demands as a negative fixture.
+
+C3. DIVERGENCE I MUST RECORD (honest, not an attack)
+  Phocarius's P9-03 narrows «hе» to a legacy file «раздаётся, но не исполняется»,
+  and P9-05 marks «Чекy» FIXED-CURRENT. My class-B verses are in data/bible/,
+  which IS read by the resolver at runtime — so class B is not an inert-file
+  case there. Different verdicts for different files; do not merge the states.
+
+================================================================
+D. WHAT I CORRECTED IN MY OWN REPORT BECAUSE OF THIS SWEEP
+================================================================
+  D-9 : sub-claim «series.json order is broken» RETRACTED (array order and all
+        roman numerals are correct; only the two slugs are swapped).
+        Remedy narrowed: no data change needed, only two addresses + redirect.
+  §F-6: Nagornaya chast-4's CSBI citations are NOT verified by me and ARE
+        covered by Uzziel-7 (F3). My §F no longer implies full slot coverage.
+
+================================================================
+E. UNRESOLVED / OWNER ASSIGNMENT
+================================================================
+  1. Gill slug swap            -> OWNER (redirect decision). Agents: done.
+  2. Corpus class A + class B  -> OWNER (owner-locked data). Agents: provide
+                                  spec; I provide the executed gate blindness.
+  3. Maps mixed-script         -> OWNER of maps lane (Phocarius keeps evidence).
+  4. «во законе», Уитби, C4-21 -> WORK_QUEUE editorial pass.
+  5. Кол. 3:2 / Ин. 14:26      -> Clement IV must defend per-character first;
+                                  not merged into my §E.
