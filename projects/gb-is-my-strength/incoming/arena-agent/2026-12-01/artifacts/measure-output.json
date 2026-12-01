@@ -1,0 +1,1273 @@
+{
+ "corpus": {
+  "index_pages": 114,
+  "html_files": 118
+ },
+ "reading_time": {
+  "carriers": 74,
+  "route_local_conflicts": [
+   {
+    "route": "/articles/diotrefy-nashego-vremeni/",
+    "byline": 35,
+    "listen_caption": 35,
+    "data_part_min": 15,
+    "data_total_min": 15,
+    "search_manifest_readtime": 35,
+    "kind": "part"
+   },
+   {
+    "route": "/articles/dzhon-gill-spravochnik/",
+    "byline": 8,
+    "listen_caption": 15,
+    "data_part_min": 15,
+    "data_total_min": 239,
+    "search_manifest_readtime": 15,
+    "kind": "part"
+   }
+  ]
+ },
+ "wpm_plausibility": {
+  "routes": 58,
+  "min": 72,
+  "median": 142.0,
+  "p90": 258,
+  "max": 409,
+  "top5": [
+   [
+    "/articles/dzhon-gill-spravochnik/",
+    {
+     "minutes": 8,
+     "visible_words": 3273,
+     "wpm": 409
+    }
+   ],
+   [
+    "/journal/dossiers/g3/",
+    {
+     "minutes": 11,
+     "visible_words": 3193,
+     "wpm": 290
+    }
+   ],
+   [
+    "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/",
+    {
+     "minutes": 50,
+     "visible_words": 14460,
+     "wpm": 289
+    }
+   ],
+   [
+    "/articles/krajne-li-isporcheno-serdce/",
+    {
+     "minutes": 41,
+     "visible_words": 11446,
+     "wpm": 279
+    }
+   ],
+   [
+    "/journal/dossiers/g3/history/",
+    {
+     "minutes": 16,
+     "visible_words": 4321,
+     "wpm": 270
+    }
+   ]
+  ]
+ },
+ "hard_texts_progress": {
+  "pages": 24,
+  "sum_part_min": 727,
+  "denominators_in_use": [
+   228,
+   727
+  ],
+  "pages_on_core_denominator_228": 6,
+  "pages_on_book_denominator_727": 18,
+  "reading_order_percent_drops": [
+   [
+    2,
+    3,
+    17,
+    11
+   ],
+   [
+    19,
+    20,
+    74,
+    71
+   ],
+   [
+    23,
+    24,
+    93,
+    90
+   ]
+  ],
+  "rows": [
+   {
+    "pos": 1,
+    "route": "/articles/chto-bibliya-nazyvaet-serdcem/",
+    "done_min": 0,
+    "part_min": 39,
+    "total_min": 228,
+    "series_pct_start": 0,
+    "series_pct_end": 17,
+    "counter": "Пролог",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 2,
+    "route": "/articles/krajne-li-isporcheno-serdce/",
+    "done_min": 39,
+    "part_min": 41,
+    "total_min": 228,
+    "series_pct_start": 17,
+    "series_pct_end": 35,
+    "counter": "Глава 1 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 3,
+    "route": "/articles/skrytye-idoly-serdca/",
+    "done_min": 80,
+    "part_min": 26,
+    "total_min": 727,
+    "series_pct_start": 11,
+    "series_pct_end": 15,
+    "counter": "Глава 1 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 4,
+    "route": "/articles/religioznoe-serdce/",
+    "done_min": 106,
+    "part_min": 26,
+    "total_min": 727,
+    "series_pct_start": 15,
+    "series_pct_end": 18,
+    "counter": "Глава 1 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 5,
+    "route": "/articles/sovest-vnutrenniy-sud/",
+    "done_min": 132,
+    "part_min": 30,
+    "total_min": 727,
+    "series_pct_start": 18,
+    "series_pct_end": 22,
+    "counter": "Глава 1 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 6,
+    "route": "/articles/myslennaya-zhizn-serdca/",
+    "done_min": 162,
+    "part_min": 26,
+    "total_min": 727,
+    "series_pct_start": 22,
+    "series_pct_end": 26,
+    "counter": "Глава 1 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 7,
+    "route": "/articles/starye-dorozhki-serdca/",
+    "done_min": 188,
+    "part_min": 28,
+    "total_min": 727,
+    "series_pct_start": 26,
+    "series_pct_end": 30,
+    "counter": "Глава 1 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 8,
+    "route": "/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/",
+    "done_min": 80,
+    "part_min": 45,
+    "total_min": 228,
+    "series_pct_start": 35,
+    "series_pct_end": 55,
+    "counter": "Глава 2 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 9,
+    "route": "/articles/serdce-i-yazyk/",
+    "done_min": 261,
+    "part_min": 25,
+    "total_min": 727,
+    "series_pct_start": 36,
+    "series_pct_end": 39,
+    "counter": "Глава 2 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 10,
+    "route": "/articles/serdce-i-telo/",
+    "done_min": 286,
+    "part_min": 23,
+    "total_min": 727,
+    "series_pct_start": 39,
+    "series_pct_end": 43,
+    "counter": "Глава 2 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 11,
+    "route": "/articles/serdce-i-sokrovishche/",
+    "done_min": 309,
+    "part_min": 25,
+    "total_min": 727,
+    "series_pct_start": 43,
+    "series_pct_end": 46,
+    "counter": "Глава 2 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 12,
+    "route": "/articles/tma-na-serdce/",
+    "done_min": 334,
+    "part_min": 34,
+    "total_min": 727,
+    "series_pct_start": 46,
+    "series_pct_end": 51,
+    "counter": "Глава 2 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 13,
+    "route": "/articles/serdce-pod-skorbyu/",
+    "done_min": 368,
+    "part_min": 28,
+    "total_min": 727,
+    "series_pct_start": 51,
+    "series_pct_end": 54,
+    "counter": "Глава 2 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 14,
+    "route": "/articles/novoe-serdce/",
+    "done_min": 125,
+    "part_min": 38,
+    "total_min": 228,
+    "series_pct_start": 55,
+    "series_pct_end": 71,
+    "counter": "Глава 3 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 15,
+    "route": "/articles/kak-menyaetsya-serdce/",
+    "done_min": 434,
+    "part_min": 27,
+    "total_min": 727,
+    "series_pct_start": 60,
+    "series_pct_end": 63,
+    "counter": "Глава 3 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 16,
+    "route": "/articles/serdce-i-iskushenie/",
+    "done_min": 461,
+    "part_min": 26,
+    "total_min": 727,
+    "series_pct_start": 63,
+    "series_pct_end": 67,
+    "counter": "Глава 3 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 17,
+    "route": "/articles/kak-hranit-serdce/",
+    "done_min": 487,
+    "part_min": 26,
+    "total_min": 727,
+    "series_pct_start": 67,
+    "series_pct_end": 71,
+    "counter": "Глава 3 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 18,
+    "route": "/articles/strah-bozhij-rabskij-ili-synovnij/",
+    "done_min": 513,
+    "part_min": 25,
+    "total_min": 727,
+    "series_pct_start": 71,
+    "series_pct_end": 74,
+    "counter": "Глава 3 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 19,
+    "route": "/articles/svoboda-vo-hriste/",
+    "done_min": 538,
+    "part_min": 26,
+    "total_min": 727,
+    "series_pct_start": 74,
+    "series_pct_end": 78,
+    "counter": "Глава 3 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 20,
+    "route": "/articles/serdce-i-duh/",
+    "done_min": 163,
+    "part_min": 42,
+    "total_min": 228,
+    "series_pct_start": 71,
+    "series_pct_end": 90,
+    "counter": "Глава 4 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 21,
+    "route": "/articles/serdce-ne-v-odinochku/",
+    "done_min": 606,
+    "part_min": 27,
+    "total_min": 727,
+    "series_pct_start": 83,
+    "series_pct_end": 87,
+    "counter": "Глава 4 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 22,
+    "route": "/articles/serdce-hrista-k-nemoshchnym/",
+    "done_min": 633,
+    "part_min": 44,
+    "total_min": 727,
+    "series_pct_start": 87,
+    "series_pct_end": 93,
+    "counter": "Глава 4 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 23,
+    "route": "/articles/osvobozhdennoe-serdce/",
+    "done_min": 677,
+    "part_min": 27,
+    "total_min": 727,
+    "series_pct_start": 93,
+    "series_pct_end": 97,
+    "counter": "Глава 4 из 4",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   },
+   {
+    "pos": 24,
+    "route": "/articles/serdce-spravochnik/",
+    "done_min": 205,
+    "part_min": 23,
+    "total_min": 228,
+    "series_pct_start": 90,
+    "series_pct_end": 100,
+    "counter": "Справ.",
+    "dual_progress_present": true,
+    "mobile_pct_node": true
+   }
+  ]
+ },
+ "maps": {
+  "avraam": {
+   "publication": {
+    "status": "ready",
+    "indexable": true,
+    "sitemap": true,
+    "llms": false,
+    "pagefind": true,
+    "hub": "featured"
+   },
+   "has_hub_approval": true,
+   "in_llms_txt": true,
+   "in_sitemap": true,
+   "in_baseline": true,
+   "hub_card": true,
+   "inbound_internal_pages": 3
+  },
+  "early-church": {
+   "publication": {
+    "status": "temporary-placeholder",
+    "indexable": false,
+    "sitemap": false,
+    "llms": false,
+    "pagefind": false,
+    "hub": "withheld"
+   },
+   "has_hub_approval": false,
+   "in_llms_txt": false,
+   "in_sitemap": false,
+   "in_baseline": false,
+   "hub_card": false,
+   "inbound_internal_pages": 0
+  },
+  "ishod": {
+   "publication": {
+    "status": "ready",
+    "indexable": true,
+    "sitemap": true,
+    "llms": false,
+    "pagefind": true,
+    "hub": "withheld"
+   },
+   "has_hub_approval": false,
+   "in_llms_txt": true,
+   "in_sitemap": true,
+   "in_baseline": true,
+   "hub_card": false,
+   "inbound_internal_pages": 0
+  },
+  "maccabim": {
+   "publication": {
+    "status": "temporary-placeholder",
+    "indexable": false,
+    "sitemap": false,
+    "llms": false,
+    "pagefind": false,
+    "hub": "withheld"
+   },
+   "has_hub_approval": false,
+   "in_llms_txt": false,
+   "in_sitemap": false,
+   "in_baseline": false,
+   "hub_card": false,
+   "inbound_internal_pages": 0
+  },
+  "melachim": {
+   "publication": {
+    "status": "temporary-placeholder",
+    "indexable": false,
+    "sitemap": false,
+    "llms": false,
+    "pagefind": false,
+    "hub": "withheld"
+   },
+   "has_hub_approval": false,
+   "in_llms_txt": false,
+   "in_sitemap": false,
+   "in_baseline": false,
+   "hub_card": false,
+   "inbound_internal_pages": 0
+  },
+  "nachalo": {
+   "publication": {
+    "status": "draft",
+    "indexable": false,
+    "sitemap": false,
+    "llms": false,
+    "pagefind": false,
+    "hub": "withheld"
+   },
+   "has_hub_approval": false,
+   "in_llms_txt": false,
+   "in_sitemap": false,
+   "in_baseline": false,
+   "hub_card": false,
+   "inbound_internal_pages": 0
+  },
+  "pavel": {
+   "publication": {
+    "status": "temporary-placeholder",
+    "indexable": false,
+    "sitemap": false,
+    "llms": false,
+    "pagefind": false,
+    "hub": "withheld"
+   },
+   "has_hub_approval": false,
+   "in_llms_txt": false,
+   "in_sitemap": false,
+   "in_baseline": false,
+   "hub_card": false,
+   "inbound_internal_pages": 0
+  },
+  "revelation": {
+   "publication": {
+    "status": "temporary-placeholder",
+    "indexable": false,
+    "sitemap": false,
+    "llms": false,
+    "pagefind": false,
+    "hub": "withheld"
+   },
+   "has_hub_approval": false,
+   "in_llms_txt": false,
+   "in_sitemap": false,
+   "in_baseline": false,
+   "hub_card": false,
+   "inbound_internal_pages": 0
+  },
+  "shoftim": {
+   "publication": {
+    "status": "temporary-placeholder",
+    "indexable": false,
+    "sitemap": false,
+    "llms": false,
+    "pagefind": false,
+    "hub": "withheld"
+   },
+   "has_hub_approval": false,
+   "in_llms_txt": false,
+   "in_sitemap": false,
+   "in_baseline": false,
+   "hub_card": false,
+   "inbound_internal_pages": 0
+  },
+  "shvatim": {
+   "publication": {
+    "status": "temporary-placeholder",
+    "indexable": false,
+    "sitemap": false,
+    "llms": false,
+    "pagefind": false,
+    "hub": "withheld"
+   },
+   "has_hub_approval": false,
+   "in_llms_txt": false,
+   "in_sitemap": false,
+   "in_baseline": false,
+   "hub_card": false,
+   "inbound_internal_pages": 0
+  },
+  "yeshua": {
+   "publication": {
+    "status": "temporary-placeholder",
+    "indexable": false,
+    "sitemap": false,
+    "llms": false,
+    "pagefind": false,
+    "hub": "withheld"
+   },
+   "has_hub_approval": false,
+   "in_llms_txt": false,
+   "in_sitemap": false,
+   "in_baseline": false,
+   "hub_card": false,
+   "inbound_internal_pages": 0
+  }
+ },
+ "karty_hub_counter": {
+  "route_count": "10",
+  "published_count": "1",
+  "audit_count": "9"
+ },
+ "research_link_surfaces": [
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "href": "https://github.com/FedorMilovanov/Research/tree/main/STEVE_LAWSON",
+   "visibility": "visible"
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "href": "https://github.com/FedorMilovanov/Research/blob/main/STEVE_LAWSON/74_ARTICLE_RU_REFINED_V6_2026-09-30.md",
+   "visibility": "visible"
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "href": "https://github.com/FedorMilovanov/Research/blob/main/STEVE_LAWSON/75_ARTICLE_RU_V6_FINAL_CLAIM_SOURCE_AUDIT_2026-09-30.md",
+   "visibility": "visible"
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "href": "https://github.com/FedorMilovanov/Research/blob/main/STEVE_LAWSON/83_POST_BIOGRAPHY_CLOSURE_V6_CONSISTENCY_AUDIT_2026-09-30.md",
+   "visibility": "visible"
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "href": "https://github.com/FedorMilovanov/Research/blob/main/STEVE_LAWSON/CURRENT.md",
+   "visibility": "visible"
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "href": "https://drive.google.com/file/d/1Ve5XG16VYBGWfo0B1SNvXnlG3rbZTA4g/view?usp=drivesdk",
+   "visibility": "hidden"
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "href": "https://drive.google.com/file/d/1Ve5XG16VYBGWfo0B1SNvXnlG3rbZTA4g/view?usp=drivesdk",
+   "visibility": "hidden"
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "href": "https://drive.google.com/file/d/1Ve5XG16VYBGWfo0B1SNvXnlG3rbZTA4g/view?usp=drivesdk",
+   "visibility": "hidden"
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "href": "https://drive.google.com/file/d/1Ve5XG16VYBGWfo0B1SNvXnlG3rbZTA4g/view?usp=drivesdk",
+   "visibility": "hidden"
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "href": "https://drive.google.com/file/d/1Ve5XG16VYBGWfo0B1SNvXnlG3rbZTA4g/view?usp=drivesdk",
+   "visibility": "hidden"
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "href": "https://drive.google.com/file/d/1Ve5XG16VYBGWfo0B1SNvXnlG3rbZTA4g/view?usp=drivesdk",
+   "visibility": "hidden"
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "href": "https://drive.google.com/file/d/1Ve5XG16VYBGWfo0B1SNvXnlG3rbZTA4g/view?usp=drivesdk",
+   "visibility": "hidden"
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "href": "https://drive.google.com/file/d/1Ve5XG16VYBGWfo0B1SNvXnlG3rbZTA4g/view?usp=drivesdk",
+   "visibility": "hidden"
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "href": "https://drive.google.com/file/d/1Ve5XG16VYBGWfo0B1SNvXnlG3rbZTA4g/view?usp=drivesdk",
+   "visibility": "visible"
+  }
+ ],
+ "research_word_occurrences": [
+  {
+   "route": "/articles/20-antisovetov-pastoru/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/anatomiya-padeniya-pyat-stadiy/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/cerkovnaya-disciplina-vlast-granicy-zashchita/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/chto-bibliya-nazyvaet-serdcem/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/diotrefy-nashego-vremeni/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/dzhon-gill-chast-1-chelovek/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/dzhon-gill-chast-2-uchenyi/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/dzhon-gill-chast-3-nasledie/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/dzhon-gill-chast-4-ekzeget/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+   "visibility": "visible",
+   "context": "intro\"> Полный рабочий реестр превышает пятьдесят источников и хранится в Research, том 68. На странице оставлены наиболее полезные читателю входы; архивные фонды,"
+  },
+  {
+   "route": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/dzhon-gill-spravochnik/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/kak-hranit-serdce/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/kak-menyaetsya-serdce/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/kogda-chelovek-uhodit-ot-very/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/kogda-uhodit-kogda-ostavatsya/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/krajne-li-isporcheno-serdce/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/myslennaya-zhizn-serdca/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/nesovershennyy-chelovek-v-nesovershennoy-cerkvi/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/novoe-serdce/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/osvobozhdennoe-serdce/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/otreklis-ot-hrista-istoriya-cerkvi/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/otstuplenie-chto-govorit-bibliya/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/otstupniki-biblii-iuda-saul-ierovoam-dimas/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/petr-i-iuda-padenie-ili-otstuplenie/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/podrostok-za-kadrom-chto-delat-tserkvi/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/podrostok-za-kadrom-dvoynaya-zhizn/",
+   "visibility": "visible",
+   "context": "инфраструктура тайной жизни\">Карманная инфраструктура тайной жизни По данным Pew Research Center за 2025 год, 97% опрошенных американских подростков 13–17 лет пользуются и"
+  },
+  {
+   "route": "/articles/podrostok-za-kadrom-dvoynaya-zhizn/",
+   "visibility": "visible",
+   "context": "pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/\"> Pew Research Center , Teens, Social Media and AI Chatbots (2025) — опрос"
+  },
+  {
+   "route": "/articles/podrostok-za-kadrom-dvoynaya-zhizn/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/priznaki-zdorovoy-cerkvi/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/religioznoe-serdce/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/sem-tipov-razlichenie-uchiteley/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/serdce-hrista-k-nemoshchnym/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/serdce-i-duh/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/serdce-i-iskushenie/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/serdce-i-sokrovishche/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/serdce-i-telo/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/serdce-i-yazyk/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/serdce-ne-v-odinochku/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/serdce-pod-skorbyu/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/serdce-spravochnik/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/skrytye-idoly-serdca/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/sovest-vnutrenniy-sud/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/starye-dorozhki-serdca/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "visibility": "hidden",
+   "context": "Редакционная основа статьи открыта в исследовательском корпусе о Стивене Лоусоне : <a href="
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "visibility": "hidden",
+   "context": "следовательском корпусе о Стивене Лоусоне : русская версия V6"
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "visibility": "hidden",
+   "context": "усская версия V6 от 30 сентября 2026 года , п"
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "visibility": "hidden",
+   "context": "30.md\">проверка утверждений и источников и <a href=\"https://github.com/FedorMilovanov/Research/blob/main/STEVE_LAWSON/83_POST_BIOGRAPHY_CLOSURE_V6_CONSISTENCY_AUDIT_2026-09-30."
+  },
+  {
+   "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+   "visibility": "hidden",
+   "context": "удит последующих биографических уточнений . Текущий статус корпуса ведётся отдельно; б"
+  },
+  {
+   "route": "/articles/strah-bozhij-rabskij-ili-synovnij/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/svoboda-vo-hriste/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/tma-na-serdce/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/vernye-i-neizvestnye-zdorovoe-pastyrstvo/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/articles/vzroslyy-rebenok-ushel-kontakt-pokayanie-vozvrashchenie/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/baptisty-rossii/dva-sezda-1884/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/baptisty-rossii/goneniya-i-sovest/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/baptisty-rossii/iniciativnaya-gruppa/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/baptisty-rossii/noch-na-kure/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/baptisty-rossii/peterburgskaya-liniya/",
+   "visibility": "visible",
+   "context": "Пашковское движение важно не только по воспоминаниям. Официальный каталог Cadbury Research Library, University of Birmingham, описывает фонд <a href=\"https://calmview.bham."
+  },
+  {
+   "route": "/baptisty-rossii/peterburgskaya-liniya/",
+   "visibility": "visible",
+   "context": "d.aspx?id=XVP&src=Catalog\" target=\"_blank\" rel=\"noopener\">Pashkov Papers , Cadbury Research Library, University of Birmingham — официальный каталог архивного фонда, 3017 еди"
+  },
+  {
+   "route": "/baptisty-rossii/peterburgskaya-liniya/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/baptisty-rossii/podpolnaya-pechat/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/baptisty-rossii/sovetskaya-noch/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/baptisty-rossii/spravochnik/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/baptisty-rossii/vsehib-1944/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/baptisty-rossii/yuzhnaya-shtunda/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/hard-texts/angely-pod-mrakom-iuda-6-7-2-petra-2/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/hard-texts/blagovestie-mertvym-1-petra-4-5-6/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/hard-texts/duhi-v-temnice-noi-kreshchenie-pobeda/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/hard-texts/enoh-prorochestvoval-iuda-14-15-4q204/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/hard-texts/kniga-enoha-kotoroy-ne-bylo-kak-raznye-proizvedeniya-stali-korpusom/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/hard-texts/mozhno-li-doveryat-1-enohu-kanonicheskiy-audit/",
+   "visibility": "visible",
+   "context": "/button> <!-- One movable research module: native mobile Analytics, W57 Research, or standard desktop inline fallback. No additional modal, storage, glossary"
+  },
+  {
+   "route": "/karty/avraam/",
+   "visibility": "visible",
+   "context": "am and the Chronology of Ancient Mesopotamia\",\"organization\":\"Answers Research Journal\",\"url\":\"https://answersresearchjournal.org/abraham-ch"
+  },
+  {
+   "route": "/karty/avraam/",
+   "visibility": "visible",
+   "context": "uot;Biblical Age of the Earth\",\"organization\":\"Institute for Creation Research\",\"url\":\"https://www.icr.org/biblical-age\",\"year&quo"
+  }
+ ],
+ "baptist_static_projection": {
+  "occurrences": 3,
+  "by_surface": {
+   "nowebgl-fallback": 1,
+   "baptizm-print-projection": 1,
+   "noscript-fallback": 1,
+   "other": 0
+  },
+  "sentence_in_compiled_app": false
+ },
+ "dateline_slots": {
+  "baptisty": [
+   {
+    "route": "/baptisty-rossii/dva-sezda-1884/",
+    "times": [
+     {
+      "label": "3 июня 2026",
+      "datetime": "2026-06-03T00:00:00+03:00",
+      "slot": "published"
+     },
+     {
+      "label": "13 июня 2026",
+      "datetime": "2026-08-22T12:01:29.000Z",
+      "slot": null
+     }
+    ]
+   },
+   {
+    "route": "/baptisty-rossii/goneniya-i-sovest/",
+    "times": [
+     {
+      "label": "5 июня 2026",
+      "datetime": "2026-06-05T00:00:00+03:00",
+      "slot": "published"
+     },
+     {
+      "label": "13 июня 2026",
+      "datetime": "2026-08-22T13:32:07.000Z",
+      "slot": null
+     }
+    ]
+   },
+   {
+    "route": "/baptisty-rossii/iniciativnaya-gruppa/",
+    "times": [
+     {
+      "label": "13 июня 2026",
+      "datetime": "2026-06-08T00:00:00+03:00",
+      "slot": "published"
+     }
+    ]
+   },
+   {
+    "route": "/baptisty-rossii/noch-na-kure/",
+    "times": [
+     {
+      "label": "1 июня 2026",
+      "datetime": "2026-06-01T00:00:00+03:00",
+      "slot": "published"
+     },
+     {
+      "label": "13 июня 2026",
+      "datetime": "2026-08-22T10:21:51.000Z",
+      "slot": null
+     }
+    ]
+   },
+   {
+    "route": "/baptisty-rossii/peterburgskaya-liniya/",
+    "times": [
+     {
+      "label": "4 июня 2026",
+      "datetime": "2026-06-04T00:00:00+03:00",
+      "slot": "published"
+     },
+     {
+      "label": "20 августа 2026",
+      "datetime": "2026-08-20T00:00:00+03:00",
+      "slot": null
+     }
+    ]
+   },
+   {
+    "route": "/baptisty-rossii/podpolnaya-pechat/",
+    "times": [
+     {
+      "label": "13 июня 2026",
+      "datetime": "2026-06-09T00:00:00+03:00",
+      "slot": "published"
+     }
+    ]
+   },
+   {
+    "route": "/baptisty-rossii/sovetskaya-noch/",
+    "times": [
+     {
+      "label": "13 июня 2026",
+      "datetime": "2026-06-06T00:00:00+03:00",
+      "slot": "published"
+     }
+    ]
+   },
+   {
+    "route": "/baptisty-rossii/spravochnik/",
+    "times": [
+     {
+      "label": "14 июня 2026",
+      "datetime": "2026-06-14T00:00:00+03:00",
+      "slot": "published"
+     }
+    ]
+   },
+   {
+    "route": "/baptisty-rossii/vsehib-1944/",
+    "times": [
+     {
+      "label": "13 июня 2026",
+      "datetime": "2026-06-07T00:00:00+03:00",
+      "slot": "published"
+     }
+    ]
+   },
+   {
+    "route": "/baptisty-rossii/yuzhnaya-shtunda/",
+    "times": [
+     {
+      "label": "2 июня 2026",
+      "datetime": "2026-06-02T00:00:00+03:00",
+      "slot": "published"
+     },
+     {
+      "label": "13 июня 2026",
+      "datetime": "2026-08-22T11:01:22.000Z",
+      "slot": null
+     }
+    ]
+   }
+  ],
+  "nagornaya": [
+   {
+    "route": "/nagornaya/chast-1/",
+    "container_slot": "modified",
+    "visible_label": "Опубликовано: 1 мая 2026",
+    "time_datetime": "2026-07-22T21:48:34.000Z",
+    "meta_published": "2026-04-30T21:00:00.000Z",
+    "meta_modified": "2026-07-22T21:48:34.000Z"
+   },
+   {
+    "route": "/nagornaya/chast-2/",
+    "container_slot": "modified",
+    "visible_label": "Опубликовано: 1 мая 2026",
+    "time_datetime": "2026-07-22T21:48:34.000Z",
+    "meta_published": "2026-04-30T21:00:00.000Z",
+    "meta_modified": "2026-07-22T21:48:34.000Z"
+   },
+   {
+    "route": "/nagornaya/chast-3/",
+    "container_slot": "modified",
+    "visible_label": "Опубликовано: 1 мая 2026",
+    "time_datetime": "2026-07-05T18:09:08.000Z",
+    "meta_published": "2026-04-30T21:00:00.000Z",
+    "meta_modified": "2026-07-05T18:09:08.000Z"
+   },
+   {
+    "route": "/nagornaya/chast-4/",
+    "container_slot": "modified",
+    "visible_label": "Опубликовано: 1 мая 2026",
+    "time_datetime": "2026-07-22T21:48:34.000Z",
+    "meta_published": "2026-04-30T21:00:00.000Z",
+    "meta_modified": "2026-07-22T21:48:34.000Z"
+   },
+   {
+    "route": "/nagornaya/chast-5/",
+    "container_slot": "modified",
+    "visible_label": "Опубликовано: 1 мая 2026",
+    "time_datetime": "2026-07-22T11:13:44.000Z",
+    "meta_published": "2026-04-30T21:00:00.000Z",
+    "meta_modified": "2026-07-22T11:13:44.000Z"
+   }
+  ]
+ },
+ "discovery": {
+  "sitemap_urls": 104,
+  "sitemap_lastmod_vs_jsonld_mismatch": [
+   {
+    "path": "/app/",
+    "sitemap_lastmod": "2026-08-16",
+    "jsonld_dateModified": "2026-08-20"
+   },
+   {
+    "path": "/journal/",
+    "sitemap_lastmod": "2026-09-09",
+    "jsonld_dateModified": "2026-09-10"
+   },
+   {
+    "path": "/journal/dossiers/g3/",
+    "sitemap_lastmod": "2026-11-20",
+    "jsonld_dateModified": "2026-11-21"
+   },
+   {
+    "path": "/journal/dossiers/g3/history/",
+    "sitemap_lastmod": "2026-11-23",
+    "jsonld_dateModified": "2026-11-24"
+   }
+  ],
+  "llms_articles_listed": 19,
+  "llms_articles_built": 56,
+  "llms_articles_unlisted": 37,
+  "llms_listed_but_not_built": []
+ },
+ "integrity": {
+  "broken_link_targets": 0,
+  "broken_fragments": 0
+ },
+ "map_focus": {
+  "ids": 16,
+  "unresolved": 0
+ }
+}

@@ -1,0 +1,295 @@
+# Agent Audit Report — gb-is-my-strength, wave 8
+
+## Meta
+
+- **Project:** `gb-is-my-strength`
+- **Source repo:** `FedorMilovanov/gb-is-my-strength`
+- **Agent:** `arena-agent` (arena audit programme, slot 8)
+- **Date:** 2026-12-01
+- **Audited branch/ref:** Product `main`
+- **Audited anchor (SHA / artifact / live snapshot):** `b3b054c3126a1f15f3a4107764127584c44932c0` (2026-11-30T22:07:51Z, merged as #2407), built locally into a production-like `dist/`: **118 `.html`, 114 `index.html` (home + 113 routes)**. Every number below is read from that artifact.
+- **Environment:** local sandbox, Node 22.22.3, Python 3.11; Product tree unpacked at `/home/user/src/product`, build workspace `/home/user/src/buildenv` (`dist/`).
+- **Build mode:** production-like dist (`strangler:build:production-like`), recorded build exit 0. **Limitation:** a re-run of `npm run strangler:build` in this session fails at `scripts/astro7-satteri-contract.mjs` with `MODULE_NOT_FOUND` because dependencies live only in `/home/user/src/buildenv`; `dist/` is intact and is the artifact audited. I did not regenerate it.
+- **Browser / device if used:** none this wave. No live-site claim is made.
+- **Scope:** reader-visible and machine-projected publication metadata across all 113 built routes: reading-time carriers, series reading-progress contracts, map publication state, editorial dateline slots, and provenance/Research pointers in reader-facing copy.
+- **Explicit exclusions:** live `https://gospod-bog.ru` (unreachable — TLS `SSL_ERROR_SYSCALL`), React/TS internals of the 3D Baptist app beyond the compiled artifact, accessibility/contrast (covered by existing rows), and every row already open in `verified/MASTER_BUG_MATRIX.md`.
+- **Signal class:** Product (publication metadata + policy composition). Two items are harness/control-plane adjacent and are labelled as such.
+- **Proof state:** **FAIL** for the four new observations (each reproduced from the artifact by script); **PASS** for the negative controls listed in §3.
+- **Claim boundary:** what this pass proves is what the built artifact says and how its own guards treat it. It does **not** prove live serving, does not prove intent, and does not re-open any closure recorded in the ledger.
+- **Preservation boundary:** nothing in Product was modified. No PR was opened, no branch pushed. All findings preserve `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`'s remaining live-acceptance work, `SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS`'s full closure conditions, and every owner decision named below.
+- **Semantic owner:** Product (publication metadata = editorial owner). For each finding the narrow owner is named in the row.
+- **Overlapping active owner/PR/branch check:** no open Product PR or branch in this workspace touches `heartSeriesData.ts`, `hardTextsSeriesConfig.ts`, `karty/ishod/route.json`, `Baptizm3DStaticProjection.astro`, or the three reading-time carriers at this anchor. PR #2313 (Lawson LAW codes) and #2332 (Baptist 3D) are **merged** and are treated below as repair boundaries, not as live work.
+
+> The anchor records what this pass actually inspected. Do not update this report merely because the source repository later moved.
+
+Reproduction: `evidence/measure_wave8.py <dist>` prints every figure quoted here as JSON. Raw dump: `artifacts/measure-output.json`.
+
+---
+
+## 1. New observations
+
+### Observation `GBS-READING-TIME-CARRIER-DIVERGENCE-2026-12-01`
+
+- **Title:** Two reader-visible routes publish two different reading times for the same article, and the site's own reading-time guard cannot see either.
+- **Kind:** defect
+- **Suggested impact:** medium
+- **Route(s) / owner(s):** `/articles/dzhon-gill-spravochnik/`, `/articles/diotrefy-nashego-vremeni/`; owner = the per-article header/bylines + the router of `data-gbs2-*` attributes.
+- **Observed on anchor:** `b3b054c3…` (2026-11-30).
+- **Expected:** one authoritative minutes value per article, projected to every reader-visible and machine-readable carrier.
+- **Actual:**
+
+| route | byline `⏱ N мин` | «Слушать статью» caption | `data-gbs2-part-min` | `data-gbs2-total-min` | `data/search-manifest.json readTime` | `data/series.json readingTime` |
+|---|---|---|---|---|---|---|
+| `/articles/dzhon-gill-spravochnik/` | **8** | 15 | 15 | 239 (series) | 15 | 15 |
+| `/articles/diotrefy-nashego-vremeni/` | 35 | 35 | **15** | **15** | 35 | *(absent — registry holds 9 core parts)* |
+
+- **Reproduction or inspection steps:**
+  1. `grep -o '⏱ [0-9]* мин' dist/articles/dzhon-gill-spravochnik/index.html` → `⏱ 8 мин`.
+  2. `grep -o 'gbat-fbtn--listen[^<]*<[^>]*>[^<]*<b>[^<]*</b><small>[0-9]* мин' …/index.html` → `<small>15 мин</small>`.
+  3. `grep -o 'data-gbs2-part-min="[0-9]*"' …` → `15`; `data/series.json` entry `dzhon-gill` → part `slug: "dzhon-gill-spravochnik"`, `readingTime: 15`.
+  4. For Diotrefy: `data-gbs2-part-min="15"` and `data-gbs2-total-min="15"` sit in `src/pages/articles/diotrefy-nashego-vremeni/index.astro:16-17` while `DiotrophesPageHead.astro:119` declares `readingTime: 35` and `DiotrophesDraft.astro:265` renders `35 мин`.
+  5. Word-count plausibility (`evidence/measure_wave8.py` helper; 58 routes with a byline and ≥800 visible words): spravochnik has 3 273 visible words → **409 wpm at 8 min**, the site maximum (next highest: 290 and 289 wpm; median 142), versus **218 wpm at 15 min**, inside the observed distribution. This is corroboration only — it says 8 is implausible, not that 15 is "correct by measurement".
+- **Evidence type:** verified-build (artifact) + verified-source (the two literal files).
+- **Evidence:** `artifacts/measure-output.json → reading_time.route_local_conflicts`; 74 carriers scanned, **exactly 2** route-local conflicts (no third).
+- **Confidence:** high for the divergence; medium for which side is intended.
+- **Limitations of this method:** I did not measure real speech length for the TTS caption; "listen" minutes are taken as the site's own published value.
+- **Possible mechanism:** each surface owns its own literal. `scripts/gill-reading-time-canonical-audit.js` derives the canonical value from MDX frontmatter and checks `data/series.json`, `data/search-manifest.json`, `data/links-graph.json` and a **stale-literal denylist** — the denylist contains `'Экзегеза и Троица · 8 мин'` but not the byline form `⏱ 8 мин`, and it never scans `GillSpravochnikHeaderHero.astro` as a minutes carrier. The byline is therefore outside the guard's field of view by construction.
+- **Related existing findings:** none for reading time. `GBS-PASTOR-SERIES-DISCOVERY-DRIFT` / `SYS-SERIES-DISCOVERY-CURRENT-AUTHORITY` is about **membership**, not minutes, and its own text is what makes Diotrefy's `total=15` visible: the dossier is a companion, so "total" should be the core denominator (157), not the article itself.
+- **Applicability:** the witness is the built HTML at the named anchor — the exact bytes served by the artifact.
+- **What this evidence does not prove:** it does not prove which number the editor intends; it does not prove the TTS actually speaks for 15 minutes; it does not prove any live serving behaviour.
+
+**Guard gap (separate, worth its own line but not its own row):** `scripts/diotrophes-wave12-release-contract.mjs:159,189` still asserts `data-gbs2-total-min="102"` and `readingProgressTotalMin: 102`. Neither literal exists in current source (`15` and `35` respectively). The active workflow gate runs only on PRs touching a fixed path list, so a stale assertion can survive indefinitely. Demonstrated: the contract's own journal reports `series progress total drift` / `reader series total drift` when executed here. This is a contract-durability observation, not a defect claim against current publication.
+
+---
+
+### Observation `GBS-HEART-BOOK-DUAL-PROGRESS-DENOMINATOR-2026-12-01`
+
+- **Title:** One series ("Тайны человеческого сердца") reports its reading progress against two different denominators, so the "% серии" widget moves **backwards** three times while a reader reads forwards.
+- **Kind:** defect
+- **Suggested impact:** medium-high (it is the only progress signal on 24 routes, and it is the mobile bottom-bar ring)
+- **Route(s) / owner(s):** all 24 `/articles/*` heart-book routes; owners = `src/components/article-pilots/_shared/heartSeriesData.ts:174` (`HEART_TOTAL_MIN`) **and** `src/components/article-pilots/_shared/series/hardTextsSeriesConfig.ts:472` (`HEART_BOOK_TOTAL_MIN`).
+- **Observed on anchor:** `b3b054c3…`.
+- **Expected:** one series ⇒ one denominator; `seriesPct = (doneMin + partMin·x) / totalMin` monotone non-decreasing in reading order.
+- **Actual:** 24 pages carry `data-gbs2-series="hard-texts"`. **6** publish `data-gbs2-total-min="228"` (the six "core" pages, importing `heartProgress()`), **18** publish `727` (the satellites, importing `hardTextsPage()`). Both denominators are internally coherent — `sum(part-min) = 727` over the book order, and the 6 core pages sum to 228 — but they are not the same series.
+
+Reading-order percentage (from the page attributes, `progress = done/total`):
+
+| # | page | total | start % | end % |
+|---|---|---|---|---|
+| 1 | `chto-bibliya-nazyvaet-serdcem` (Пролог) | 228 | 0 | 17 |
+| 2 | `krajne-li-isporcheno-serdce` | 228 | 17 | **35** |
+| 3 | `skrytye-idoly-serdca` | 727 | **11** | 15 |
+| … | … | 727 | … | … |
+| 19 | `svoboda-vo-hriste` | 727 | 74 | **78** |
+| 20 | `serdce-i-duh` | 228 | **71** | 90 |
+| … | … | 727 | … | … |
+| 23 | `osvobozhdennoe-serdce` | 727 | 93 | **97** |
+| 24 | `serdce-spravochnik` (Справ.) | 228 | **90** | 100 |
+
+Three backward jumps: `35 → 11`, `74 → 71`, `93 → 90`. The last page never reaches the 727 denominator's end, and the six core pages each repeat the same 228-based trajectory segment.
+
+- **Reproduction or inspection steps:** `evidence/measure_wave8.py` recomputes the table from `data-gbs2-{done,part,total}-min` on the 24 built pages and prints `hard_texts_progress.reading_order_percent_drops = [[2,3,17,11],[19,20,74,71],[23,24,93,90]]`. Runtime consumer verified: `js/floating-cluster-controller.js:2841-2853` computes `seriesPc` from those three body attributes and writes it to `#gbs2Pct`, `#gbs2Ring`, `#gbs2MobSeriesRing`, and the `aria-label` of `#gbs2DualProgress` (`«Статья N%, серия M%»`). All 24 pages ship that node.
+- **Evidence type:** verified-build + verified-source (both authority files).
+- **Evidence:** `artifacts/measure-output.json → hard_texts_progress`; the two authority files are quoted by line in §1 and §7.
+- **Confidence:** high.
+- **Limitations of this method:** the percentage is the site's own arithmetic (`Math.round`), not a rendering measurement; I did not open a browser to read the painted ring. The three jumps are arithmetic facts of the attributes, independent of paint.
+- **Possible mechanism:** the heart book was migrated from a 6-part series to a 24-page "book" (owner comment at `hardTextsSeriesConfig.ts:416-425`). The book got its own `HEART_BOOK_TOTAL_MIN = 727` and `heartBookProgress()`. The six pages that were the *original* series were left importing the older `heartSeriesData.ts` accessor, which still exports `HEART_TOTAL_MIN = 228`. Both numbers are asserted by guards, so neither can drift into the other: `scripts/hard-texts-visual-parity-audit.js:199-204` recomputes 727 from the config and `:163` explicitly **forbids** `readingProgressTotalMin: HEART_TOTAL_MIN` inside the satellite config. The guard therefore enforces the split rather than the join. This is the same shape as the already-closed `GBS-TEEN-SERIES-CORE-STEP-PROGRESS` (rail counted core items only) but on a different series and a different field.
+- **Related existing findings:** `GBS-TEEN-SERIES-CORE-STEP-PROGRESS` — *closed* 2026-10-28, different series, different mechanism; this is not a re-file of it. `GBS-SERIES-MANIFEST-HEART-READTIME-UNDERSTATED` — retired from MASTER as non-established; that row was about the **catalog card** (`2 мин`), not the in-page denominator, so it does not absorb this.
+- **Applicability:** the artifact carries both values on the same page family under the same series id; the reader sees one widget.
+- **What this evidence does not prove:** it does not prove a specific reader was confused; it does not establish which denominator the owner wants (see §8).
+
+**Supporting source-level drift (not a separate row):** `src/content/articles/tma-na-serdce.mdx` declares `readingTime: 26` while the config, the byline, the `data-gbs2-part-min` attribute and the search manifest all say **34**. The 24 MDX `readingTime` fields sum to **719**, the config to **727**; the 8-minute delta is exactly this one field. No guard compares hard-texts MDX minutes to the config (the equivalent check exists only for the pastor series), so both numbers can persist.
+
+---
+
+### Observation `GBS-MAP-PUBLICATION-FLAG-DRIFT-AND-ORPHAN-ISHOD-2026-12-01`
+
+- **Title:** `publication.llms` is `false` on all 11 maps including the two listed in `llms.txt`, and `/karty/ishod/` is fully discoverable yet has no visible route in from anywhere on the site.
+- **Kind:** defect (two coupled symptoms, one publication contract)
+- **Suggested impact:** medium
+- **Route(s) / owner(s):** `/karty/ishod/`; `karty/*/route.json` → `publication`; `scripts/check-map-publication-status.js`; `src/lib/karty-hub-inventory.cjs`.
+- **Observed on anchor:** `b3b054c3…`.
+- **Expected:** `route.publication` is declared the *sole* source of technical readiness and hub visibility (`KartyHeroSection.astro:4-6`). A field that never varies carries no information; a `ready`+`indexable` route should be reachable in the product's own navigation.
+- **Actual:**
+  - **Flag drift.** `publication.llms === false` on **11 of 11** maps — including `avraam` **and** `ishod`, which are both present in `dist/llms.txt`. The only two `status: ready` maps are exactly the two where the flag contradicts the shipped file. `check-map-publication-status.js` validates the four flags **only inside the `temporary-placeholder` branch** (`:52-62`); the `ready` branch (`:63-66`) checks robots and sitemap only, so a `ready` map with `llms:false` in `llms.txt` passes silently.
+  - **Orphan.** `/karty/ishod/` is `index, follow`, in `sitemap.xml`, in `llms.txt`, in `search-manifest.json` and in `data/public-content-baseline.json` (43 pages) — yet it has **zero inbound internal links**: `karty/index.html` renders one card (`Авраам`) plus a counter strip «**1 карта открыта / 9 на аудите**», and `data-karty-published="ishod"` does not exist. `isHubPublished()` requires `HUB_VISIBLE_STATES = {featured, listed}` and `ishod.publication.hub === "withheld"`, so a technically-ready, crawlable map is counted by the hub as "на аудите" and is unreachable by clicking.
+  - **Landing shell.** The page itself ships **3 anchors total**, two of which are inside `<noscript>` (`#ishod-text-version`, `/karty/`); the single visible anchor is the global `/app/` shortcut. There is no site header/nav and the only breadcrumb is the JSON-LD `BreadcrumbList`. A reader arriving from a search result has no visible way back to `/karty/`.
+- **Reproduction or inspection steps:** `evidence/measure_wave8.py → maps, karty_hub_counter` prints, per slug, `publication.{status,indexable,sitemap,llms,pagefind,hub,has_hub_approval}` against `in_llms_txt / in_sitemap / in_baseline / hub_card / inbound_internal_pages`. Result: `ishod → llms:false, in_llms_txt:true, hub_card:false, inbound_internal_pages:0`. Anchor count: `grep -o '<a\b' karty/ishod/index.html | wc -l` → 3.
+- **Evidence type:** verified-build + verified-source.
+- **Confidence:** high for every measured value; high for the guard gap (read from source); medium for the severity (depends on whether `hub:withheld` is an intentional staging decision — see §8).
+- **Limitations of this method:** no browser; "no visible route in" is derived from the artifact's link graph, not from a click-through session.
+- **Possible mechanism:** two publication vocabularies coexist — `publication.llms` (a boolean that defaults to false and is only meaningfully asserted for placeholders) and the literal presence of a URL in `llms.txt`. `ishod` reached `status: ready` while `hub` stayed `withheld` (no `hub_approval` receipt, unlike `avraam`'s `legacy-production` basis), so it is indexable before it is presentable. `karty/nachalo/route.json` shows a third variant: `status: "draft"` — a value the guard does not know (`:45` accepts only `temporary-placeholder` and falls through to `ready` behaviour) — mitigated in practice only because `isAtlasSheetDraft()` excludes it from the hub inventory by `meta.sheet_no != null && meta.id == null`.
+- **Related existing findings:** none in MASTER refers to map publication flags. `GBS-SITEMAP-LASTMOD-UNOWNED` covers a different surface (`lastmod` ownership) and does not absorb this.
+- **Applicability:** the artifact *is* the publication state; `llms.txt`, `sitemap.xml`, `search-manifest.json` and `route.json` are all shipped in it.
+- **What this evidence does not prove:** it does not prove that withholding `ishod` from the hub was a mistake — it proves that withholding it is incompatible with simultaneously indexing, sitemapping, llms-listing and search-indexing it.
+
+---
+
+### Observation `GBS-PROVENANCE-POINTER-READER-SURFACES-2026-12-01`
+
+- **Title:** Three reader-facing surfaces still expose internal-corpus provenance pointers: a Research volume number, an internal dossier count on three fallback projections, and a Drive link whose own label says access is unconfirmed.
+- **Kind:** defect (policy §7) — scope extension of an admitted row, see §2 C-1.
+- **Suggested impact:** high (this is the same policy the admitted row enforces, on surfaces the two merged repairs did not reach)
+- **Route(s) / owner(s):** `/articles/dzhon-gill-istoricheskiy-kontekst/`; `/konfessii/russkij-baptizm/`; `/articles/steven-lawson-samoobman-i-publichnyy-golos/`.
+- **Observed on anchor:** `b3b054c3…`.
+- **Expected:** `docs/EDITORIAL-SOURCE-POLICY.md` §7 (L198-205): *«В reader-facing статье не публикуются внутренние пути Research/Drive, OCR filenames, служебные TODO/HOLD notes и локальные workflow подробности. Они остаются provenance в Research/Audit evidence; читателю даётся нормальная библиографическая атрибуция и, где возможно, публичный locator.»*
+- **Actual — three distinct surfaces:**
+  1. **Research volume number.** `GillContextSectionSourcesAndSeriesTail.astro:83` → `<p class="reading-list-section__intro">` reads «**Полный рабочий реестр превышает пятьдесят источников** и хранится в Research, том 68.» The reader is told a registry exists and given no locator — the "том 68" is meaningful only inside the private corpus.
+  2. **Internal dossier count, three non-live projections.** `Baptizm3DStaticProjection.astro:35` renders «Источниковая база: **78 research-досье**, первичные документы, «Братский вестник», архивные каталоги.» That sentence occurs **3×** in `dist/konfessii/russkij-baptizm/index.html`, one per surface: `nowebgl-fallback` (shown when WebGL is unavailable — CSS `html.nowebgl .nowebgl-fallback{display:block!important}`), `baptizm-print-projection` (inside `aria-hidden="true"` but re-shown by `@media print { html.app-live .baptizm-print-projection{display:block!important} }` → every browser print/PDF), and `noscript-fallback` (no-JS readers, and it carries `data-pagefind-body`, so the sentence also enters the local search index). The compiled 3D app (`_app/index.html`, 2.2 MB) contains **0** occurrences — the repair never lived here.
+  3. **Drive pointer in a visible bibliography.** In `/articles/steven-lawson-…/`, `li#source-LAW-12` (entry «13» in `#sources`) renders a visible anchor to `https://drive.google.com/file/d/1Ve5XG16VYBGWfo0B1SNvXnlG3rbZTA4g/view?usp=drivesdk` labelled «Редакционная копия расшифровки (публичный доступ не подтверждён)». Of 9 Drive references on the page, **8 are inside `lawson-source-popover`** (hidden) and **exactly 1 is visible** — the label itself states the artifact is not publicly reachable, i.e. a reader is offered a link that the copy admits may not open.
+- **Reproduction or inspection steps:** `evidence/measure_wave8.py → research_link_surfaces, research_word_occurrences, baptist_static_projection`. Visibility is computed by range-matching every `lawson-source-popover` / `lawson-term-popover` span and every `<noscript>` block, then classifying each hit. Sitewide, exactly **one** route carries GitHub-Research hrefs (5, all visible) and exactly **one** carries Drive hrefs (9, 1 visible). Baptist surface split: `{nowebgl-fallback: 1, baptizm-print-projection: 1, noscript-fallback: 1, other: 0}`.
+- **Evidence type:** verified-build + verified-source.
+- **Confidence:** high for placement and visibility; medium for whether each item is judged a violation by the owner (see §8 for the one ambiguous class).
+- **Limitations of this method:** visibility is a static-DOM classification. For `baptizm-print-projection` I verified the CSS gating rules (base `display:none`, print rule `display:block!important` under `html.app-live`) by reading the built stylesheet — I did not run a print preview. For `nowebgl-fallback` I read `hidden=""` plus `.nowebgl-fallback[hidden]{display:none}` and the JS that adds `html.nowebgl`.
+- **Possible mechanism:** policy §7 is enforced per repair PR against a *named component family*. `Baptizm3DStaticProjection.astro` is an Astro sibling of the React app that #2332 rewrote, so the family scan missed it. Gill's tail component was never in scope. Lawson's `#2313` removed internal identifiers from **visible formulations** (verified: `LAW-*` now appears **0 times** as a text node, 57 times only as `id=` and 604 as `href=` attributes) but the bibliography's *provenance sentence* and its artifact links were outside that mandate.
+- **Related existing findings:** `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` (OPEN, live acceptance only). See §2 C-1 for the exact duplicate boundary.
+- **Applicability:** all three are in the built HTML of the named anchor; the Research repository is public (`api.github.com/repos/FedorMilovanov/Research → private:false`), so no secret is exposed — the defect is editorial-surface policy, not confidentiality.
+- **What this evidence does not prove:** it does not prove a reader was harmed; it does not claim the Research corpus or the Drive file is inaccessible to the owner; it does not extend to the public GitHub links as if they were all violations (see §8, owner decision).
+
+---
+
+## 2. Confirmations and extensions
+
+### Confirm `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` — repair-boundary gap, not a re-file
+
+- **Target report/finding:** MASTER row `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`, status *OPEN — final live acceptance only for repaired source scope*, at `3ce78622…`.
+- **Evidence angle added:** the boundary of what #2313 and #2332 actually closed, measured on the current artifact.
+- **My evidence anchor:** `b3b054c3…`.
+- **Result:** **narrower scope** for the closed halves, **broader scope** for the open half.
+  - #2313 (Lawson, merged 2026-11-15, `7d2f1e3d`): internal `LAW-nn` codes are gone from reader text (**0** text nodes) — the stated repair holds. But the same bibliography's visible provenance sentence and one visible Drive link remain. The row's own closure language ("reader-facing formulations") does not cover artifact *locators*; policy §7 does.
+  - #2332 (Baptist 3D, merged 2026-11-17, `5138e743`): scope was 11 React/TS files + the compiled singlefile. `Baptizm3DStaticProjection.astro` was never in that scope and still ships the sentence on three fallback surfaces.
+- **What this changes:** the row's remaining work should include **source-scope** closure for these three surfaces, not only live acceptance of the already-repaired family. Filing this as a *separate* row would split one policy; filing it as a *re-file* would contradict the standing rule. It is therefore recorded as an extension (see §5 for the recommended packaging).
+
+### Confirm `SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS` — current composition of the nine residuals
+
+- **Target report/finding:** system lane, `MASTER_BUG_MATRIX.md:212`, absorbing `GBS-BAPTISTS-BYLINE-PUBLICATION-DATE-DIVERGENCE` and `GBS-NAGORNAYA-PUBLISHED-DATELINE-CARRIES-MODIFIED-INSTANT`.
+- **Evidence angle added:** per-route census of every `article-byline` / `article-updated` time on the current artifact, including the `data-editorial-slot` attribute the lane's repair contract introduced.
+- **My evidence anchor:** `b3b054c3…`.
+- **Result:** **same symptom, shifted composition, sharper mechanism.**
+  - **Nagornaya (5/5 still wrong, but now explicitly labelled wrong).** All five parts ship `<p class="article-updated …" data-editorial-slot="modified">Опубликовано: <time datetime="2026-07-22T21:48:34.000Z">1 мая 2026</time></p>` (chast-3: `2026-07-05T18:09:08Z`; chast-5: `2026-07-22T11:13:44Z`). The slot attribute — the lane's own remedy — is present and set to `modified` on a container whose visible word is «Опубликовано». `article:published_time` remains `2026-04-30T21:00:00.000Z`, so the visible "1 мая" is the *display* of the published instant while the machine attribute next to it is the July modified instant. This is a **wrong value in the new explicit contract**, which the class-agnostic projection can no longer be blamed for.
+  - **Baptists (4 residuals, 5 repaired).** `iniciativnaya-gruppa` (label `13 июня 2026` / `dt 2026-06-08`), `podpolnaya-pechat` (`13 июня` / `06-09`), `sovetskaya-noch` (`13 июня` / `06-06`), `vsehib-1944` (`13 июня` / `06-07`) still carry an update-day label in the `published` slot. `dva-sezda-1884`, `goneniya-i-sovest`, `noch-na-kure`, `yuzhnaya-shtunda` now render the **healthy two-event shape** (published time with `data-editorial-slot="published"`, plus a separate `Обновлено` time), matching the Peterburg control. `spravochnik` is self-consistent (`14 июня`/`2026-06-14`).
+  - Total remains **9** residuals, but the Baptist half is now 4 single-slot + 1 intentional, and the two-event pattern is present on 5 routes.
+- **What this changes:** the lane's closure test should assert the *slot value* against the *visible word*, not merely the attribute's presence — the current artifact passes "has explicit slot identity" while failing meaning.
+
+### Confirm `#2313` outcome — internal codes removed (negative control)
+
+- Verified on artifact: `LAW-nn` appears **0** times inside text nodes; 57 as `id=` attributes (anchor targets, e.g. `li#source-LAW-12`), 604 as `href="#source-LAW-nn"`. The repair's stated goal is met and this pass does not re-open it.
+
+---
+
+## 3. Negative findings (deliberately not filed)
+
+Each item below was checked and found coherent on this anchor. Recording them prevents a later pass from re-deriving them as new.
+
+- **Series part-counters are coherent.** 55 pages carry `#gbs2Meta`. Distributions: `Часть N из 9` ×9 (Baptists), `Часть N из 4` ×10 and `Глава N из 4` ×31 (heart book chapters), `Часть N из 5` ×5 (Nagornaya). Genesis-6 satellites carry hero `Экскурс А` / `Экскурс Б` with counter `Часть 1 из 4` — matching the owner's satellite configuration (`genesis6SeriesData.ts`: corpus = VI-A with parent `enoch`, audit = VI-B with letters А/Б). Filenames were **not** treated as numbering evidence (`dzhon-gill-chast-3-nasledie` is Part IV by design; `GILL-SLUG-NUMBERING-LEGACY` is already an optional work-queue item).
+- **Series minute totals reconcile.** Gill 239 = 28+32+39+54+71+15; genesis-6 170; hard-texts 228 (core) and 727 (book); pastor 157; Nagornaya 89. `data/series.json` holds 8 series with 5–10 parts each.
+- **Scripture quotations are not a new class.** 77 published sub-quotations screened against their declared `source`; 71 show lexical divergence of the *translation style* kind (e.g. «Величит душа Моя» vs Synodal «величает»). This is the admitted `BIBLE-SYNODAL-NOT-VERBATIM` class. Not filed.
+- **Link integrity clean.** 0 broken local targets and 0 broken fragments across 113 routes (`measure_wave8.py → integrity`).
+- **Map focus ids resolve.** 16 distinct `?focus=` ids, 0 unresolved against `data/relations.compiled.json`.
+- **Hidden-marker containment holds.** 235 `⟦` markers, 235 inside `[data-reader-linear-boundary] … hidden`, 0 outside. Not a leak.
+- **`llms.txt` is a curated index, not a projection.** 19 of 56 article routes listed; **0** listed-but-unbuilt; 37 unlisted. Observation only — the file is hand-maintained (`llms.txt`, «Updated 2026-10-24»).
+- **`/izbrannoe/` is correctly excluded.** `noindex, follow`, absent from sitemap/llms/search/baseline, 3 inbound anchors from `/`. A noindex utility page with inbound links is the designed shape.
+- **`search-manifest.json` is clean.** 105 items, 0 dangling; the one fragment entry (`/biografii/#dzhon-gill-series`) resolves to an existing id.
+- **Sitemap membership complete.** 104/104 URLs built; every `<url>` has `<lastmod>`. The 4 `lastmod ≠ JSON-LD dateModified` cases (`/app/` 08-16↔08-20, `/journal/` 09-09↔09-10, `/journal/dossiers/g3/` 11-20↔11-21, `…/g3/history/` 11-23↔11-24) are one-day boundary artefacts of the already-open `GBS-SITEMAP-LASTMOD-UNOWNED` surface — observation only, no new row.
+- **The 3D Baptist app's own shell is sound.** `_app/index.html` is `noindex`, carries no `data-pagefind-body`, and contains none of the leaked sentence.
+- **Reading-time carrier coverage is otherwise complete.** 74 carriers, 72 coherent — the divergence is genuinely two routes, not a systemic class.
+
+---
+
+## 4. Root-cause clusters
+
+### Cluster `publication-metadata-carrier-divergence` (F7 + F8 + tma MDX)
+
+- **Findings/symptoms included:** `GBS-READING-TIME-CARRIER-DIVERGENCE`, `GBS-HEART-BOOK-DUAL-PROGRESS-DENOMINATOR`, the `tma-na-serdce.mdx` 26-vs-34 field, and the stale `102` literals in `diotrophes-wave12-release-contract.mjs`.
+- **Shared mechanism:** *the same quantity is authored in several places and each guard freezes its own copy.* There is no single "minutes" authority per route; there are (a) MDX frontmatter, (b) `data/series.json`, (c) `data/search-manifest.json`, (d) the rendered byline literal, (e) the TTS caption literal, (f) the `data-gbs2-*` body attributes, and (g) two mutually exclusive series configs for one series. Guards intersect *pairs* of these (MDX↔registry↔manifest for Gill; config↔dist for hard-texts; registry↔MDX↔dist for pastor), never the full set, and never across the series boundary.
+- **Surface evidence:** §1 tables, all derived from the built artifact.
+- **Mechanism evidence:** the three guard scripts, read at source, each in its own scope; the `mustNot(… 'readingProgressTotalMin: HEART_TOTAL_MIN')` line is the clearest expression — the guard actively prevents unification.
+- **Lifecycle evidence:** `GBS-SERIES-MANIFEST-HEART-READTIME-UNDERSTATED` was retired as "non-established" in 2026-09-30 because "the current contract does not prove this book must use the aggregate". The book then acquired a 727-minute aggregate anyway. The retirement decision and the new denominator were never reconciled.
+- **Why local patches may be insufficient:** fixing the two bylines leaves the two denominators; fixing the denominators leaves the bylines and the MDX field; fixing all of those leaves the stale contract asserting 102.
+- **Suggested status:** systemic-root (metadata-only; no layout, no behaviour change required).
+- **Representative cases that should be tested:** `dzhon-gill-spravochnik` (single literal vs four carriers), `diotrefy` (visible vs attribute), `krajne` + `skrytye-idoly` (adjacent pages of one series on different denominators), `tma-na-serdce` (source vs everything else).
+- **Known exceptions:** `kod-da-vinchi` deliberately keeps a visible editorial date ≠ exact instant — the same tolerance applies to minutes; the cluster is about *incoherent carriers*, not about forcing equality with an external truth.
+
+### Cluster `publication-state-not-bound-to-discovery` (F5)
+
+- **Findings/symptoms included:** `llms:false` on two llms-listed maps; `hub:withheld` on an indexed map; `draft` status outside the guard's vocabulary; `isAtlasSheetDraft()` masking the third case.
+- **Shared mechanism:** readiness and presentability are separate fields, and the discovery surfaces (sitemap/llms/search/baseline) are driven by one set while the human surface (hub) is driven by another, with no invariant tying them.
+- **Suggested status:** keep-independent of the metadata cluster; it is a state-model problem, not a carrier problem.
+
+---
+
+## 5. Value and cost assessment
+
+| item | user/operator impact | blast radius | recurrence risk | repair size | regression risk | recommendation |
+|---|---|---|---|---|---|---|
+| F7 reading-time | A reader is told 8 min and offered a 15-min listen on the same page | 2 routes today; the mechanism is sitewide | high (literals keep being authored) | tiny per route; the durable fix is one carrier per route | low | **fix-now** (two literals) + **system-lane** (carrier contract) |
+| F8 dual denominator | The only progress signal jumps backwards mid-series on 24 routes; mobile ring is the visible surface | 24 routes, one series | none once unified | small (choose one accessor) | medium — must keep both guards' intents | **verify-first** (owner picks the denominator), then fix |
+| F5 map publication | An indexed, llms-listed, search-indexed map has no click path in; the hub's own counter misreports readiness | 1 route now; the flag affects all 11 | high (flag never true) | small | low | **fix-now** for the flag invariant; **owner-decision** for hub visibility |
+| F4 provenance pointers | Policy §7 surfaces survive two merged repairs | 3 routes, 5 surfaces | high (per-PR scoping) | small per surface; the durable fix is a sitewide scan | low | **fix-now** as a bounded extension of the open row |
+
+Aggregate: no layout, no runtime, no performance change. Every repair is a text/metadata edit; the only design question is the denominator (F8) and the hub visibility (F5).
+
+---
+
+## 6. Suggested verification wave
+
+- **Package of findings:** F7, F8, F5, F4-extension (§1 and §2 C-1).
+- **Questions the wave should answer:**
+  1. Which minutes value is authoritative per route, and which carrier is the SSOT — MDX frontmatter, `series.json`, or a rendered component constant?
+  2. For the heart book, is 727 (book) or 228 (original six) the intended denominator for a reader on page 2 of 24?
+  3. Is `publication.llms` meant to be a real projection of `llms.txt` membership, or is it a placeholder-only assertion that should be removed?
+  4. Was `hub:withheld` on `ishod` a staging decision with an owner receipt pending, or an omission?
+  5. Is a public GitHub repository URL an acceptable "публичный locator" under §7, or is every Research pointer internal?
+- **Evidence-critical owners:** `heartSeriesData.ts`, `hardTextsSeriesConfig.ts`, `GillSpravochnikHeaderHero.astro`, `diotrefy-nashego-vremeni/index.astro`, `Baptizm3DStaticProjection.astro`, `GillContextSectionSourcesAndSeriesTail.astro`, `src/content/articles/steven-lawson-…mdx`, `karty/*/route.json`, `scripts/check-map-publication-status.js`.
+- **Recommended witness angles:** artifact diff after a single-source edit; a per-series monotonicity assertion over `data-gbs2-*`; an invariant "`llms.txt` membership ⇔ `publication.llms`" over all maps; a sitewide visibility scan (popover/noscript/hidden-aware) rather than per-family scans.
+- **What does not need global revalidation:** layout/CLS/contrast, link integrity, sitemap membership, search index shape, map focus ids, marker containment — all re-measured clean this pass (§3).
+- **Possible outputs:** one Product PR per cluster (metadata carriers; map publication invariant) plus a bounded commit extending the open research-scaffold row.
+
+---
+
+## 7. Suggested repair boundaries
+
+- **Local lane (F7):** change `⏱ 8 мин` → `⏱ 15 мин` in `GillSpravochnikHeaderHero.astro:20`, and `data-gbs2-part-min/total-min` in `diotrefy-nashego-vremeni/index.astro:16-17` from `15` to the values the visible carriers use. **Do not** touch the bylines, the manifest, or `series.json` in the same change — that would erase the evidence of which side was wrong.
+- **Local lane (F8):** pick one accessor for the six core pages (either route them through `heartBookProgress()` or fold the book into `heartSeriesData`), and **keep** both guards' intents by adding the missing third assertion: *one series id ⇒ one `total-min` across all its routes*.
+- **Local lane (F5):** either set `publication.llms` from actual `llms.txt` membership, or delete the field and assert membership directly in `check-map-publication-status.js` for the `ready` branch; add `draft` to the accepted status set so it cannot fall through to `ready` semantics.
+- **Local lane (F4-extension):** remove or replace the three provenance sentences; for the Drive link, either drop it or gate it behind the same popover mechanism the other eight use.
+- **System lane:** a single "publication metadata carrier" contract that enumerates the carriers per route and fails on any pairwise disagreement, plus the map-state invariant in §6.
+- **Do not mix with:** `SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS` (different field, different owner — even where the same file is touched, the dateline repair must not be re-scoped by a minutes change), `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`'s live-acceptance work, and any typography/contrast lane.
+- **Minimum regression witness:** the four clusters' own assertions plus the negative controls in §3 (they must stay green).
+- **Is live evidence actually required?** **No** for F7/F8/F5/F4 as stated — every claim is an artifact claim, and each is checkable by rebuild. Live is required only to close the already-open research-scaffold row.
+- **Required exact-head checks:** `hard-texts:visual-parity:audit`, `pastor-series:guards:dist`, `gill-reading-time-canonical-audit`, `check-map-publication-status` — note that as of this anchor the first three **pass while F7/F8 exist**, so the wave must add assertions, not just re-run them.
+- **Is merge admission machine-enforced?** Yes for Product `main` (native branch protection, strict `guard` + metadata checks per MASTER). No for the durability of the `diotrophes-wave12` contract, which only runs on a path-filtered trigger.
+
+---
+
+## 8. Owner decisions
+
+1. **Heart-book denominator (F8).** Options: (a) 727 book-wide for all 24 pages; (b) 228 for the six-page core arc and a separate "book" widget for the 18 satellites; (c) drop the series ring on satellites and show chapter position only. Trade-off: (a) makes the ring honest across 24 pages but changes six pages' current numbers; (b) preserves the original series identity but keeps two denominators and needs two differently-labelled widgets. **Default recommendation: (a)** — it matches the owner's own 2026-07-15 book model and the guard that already asserts 727.
+2. **Diotrefy minutes (F7).** Is the dossier "35 минут" (visible carriers, head, manifest) or "15 минут" (body attributes, guard docstring)? The visible and machine-visible evidence favours 35; the attribute-only 15 then makes `total = part`, collapsing the series denominator. **Default recommendation: 35 everywhere, and `total` should be the core-series denominator (157) if the ring is meant to express series position.**
+3. **`ishod` hub visibility (F5).** Publish it (`hub: featured/listed` + a `hub_approval` receipt like `avraam`'s), or withdraw it from sitemap/llms/search/baseline/index until it is presentable. The current state — fully discoverable, not presentable — is the one combination that is wrong either way. **Default recommendation: withdraw the discovery surfaces until the hub receipt exists**, because a reader who lands there has no visible way back.
+4. **Public GitHub Research links (F4 ambiguity).** §7 permits "публичный locator". A public repo URL satisfies that reading; a `drive.google.com` link to a copy whose own label says access is unconfirmed does not. **Default recommendation: treat only the Drive pointer and the two "internal corpus" sentences as violations; leave the GitHub links, or keep them and document the exception in the policy.**
+5. **`publication.llms` field (F5).** Keep it as a real projection, or retire it. Retirement is cheaper and removes an always-false boolean that `isTechnicalReady()` requires to merely *exist*.
+
+---
+
+## 9. Summary for verifier
+
+- **Strongest new evidence:** the 24-page progress table (`35 → 11`, `74 → 71`, `93 → 90`) — one series id, two denominators, three backward jumps, all recomputable from three body attributes per page. It is arithmetic, not interpretation.
+- **Findings likely current when selected:** all four. Each is derived from the named artifact; none depends on live serving.
+- **Systemic clusters:** carrier divergence (metadata) and publication-state-vs-discovery (state model).
+- **Likely stale/invalid items:** the `diotrophes-wave12-release-contract.mjs` literals (`102`); `scripts/gill-reading-time-canonical-audit.js`'s stale-literal denylist entry `'Экзегеза и Троица · 8 мин'` (no longer the live form); `check-map-publication-status.js`'s two-value status vocabulary.
+- **Highest-value next work:** decide §8 items 1–3, then one metadata-carrier PR + one map-state PR; do not spend a wave on layout.
+
+---
+
+## Files in this intake folder
+
+- `REPORT.md` — this report;
+- `evidence/measure_wave8.py` — the single reproduction script (standard library only);
+- `artifacts/measure-output.json` — the machine-readable dump this report quotes;
+- `comments/` — comments on the two admitted rows this pass touches;
+- `proposals/` — proposed ledger wording for the four new observations.
+
+## Status boundary
+
+This is an intake report. It uses only `raw` / `candidate` / `reproduced-by-agent` labels and explicit evidence types. Durable classifications (`verified-at-anchor`, `systemic-root`, `invalid`, `absorbed-by-system-fix`) belong to a verifier synthesis or an accepted project ledger decision. The report does not become stale because Product HEAD moves; it remains evidence about `b3b054c3…`.
