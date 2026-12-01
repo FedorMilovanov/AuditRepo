@@ -69,8 +69,29 @@ Use `command -v`, version commands, narrow `--help`/documentation queries, packa
 
 A command being present does not prove it works. A connector being listed does not prove it is authorized for the requested account/action. Verify the relevant operation without exposing secrets or performing an unrequested write.
 
-## 3. Look beyond PATH: non-obvious reuse before installation
+## 3. Check host-provided tools and connected execution surfaces
 
+Some of the most useful capabilities are not shell binaries at all. They are exposed by the Arena/ChatGPT host as tools, connectors, browser sessions, remote-computer actions or task-specific services. A shell-only inventory will miss them.
+
+Before concluding that a task cannot be performed, inspect the tool/action catalog actually exposed to this agent session:
+
+- search tool descriptions for the required operation (repository read/write, browser navigation, remote desktop, file access, image/media processing, data connectors, deployment, etc.);
+- read the selected tool's exact schema and constraints before calling it;
+- distinguish a read action from a write/action that changes external state;
+- check whether the required connector/account is already authorized;
+- use the host-provided action when it is the intended and more reliable execution surface, instead of trying to recreate it with shell scripts or unsupported HTTP calls.
+
+Do not assume that a connector mentioned in documentation is enabled in the current session. Do not invent tool names, argument shapes, endpoints or permissions. Do not search for or extract hidden credentials. A tool catalog is an interface contract, not permission to perform every possible action: obtain explicit owner approval for consequential writes, publication, deletion, purchases, account changes or other externally visible operations.
+
+When no host tool catalog is exposed, record that fact and continue with the actual available shell/filesystem/API capabilities. Do not waste time trying to introspect undocumented platform internals.
+
+### 3.1 Remote computer and sandbox are different execution surfaces
+
+A hosted Arena shell/browser and an authorized remote desktop may have different filesystems, credentials, network routes, installed applications and persistence. Never assume that a path, browser profile, login session or process in one surface exists in another.
+
+Use remote desktop only when the task genuinely requires interaction with the owner's authorized local applications or desktop. Use the Arena sandbox for isolated reproducible work. Transfer only the required artifacts through an authorized mechanism; do not assume shared /tmp, home directory, cookies, browser profiles or mounts. Verify the destination artifact after transfer.
+
+## 4. Look beyond PATH: non-obvious reuse before installation
 A frequent false blocker is "command not found" being treated as "capability absent". A tool can exist as a package dependency, a Python module, a cached browser binary, a shared library, or an executable outside the active PATH. Use bounded, task-specific discovery before installing anything.
 
 ### 3.1 Executables and alternate locations
@@ -155,7 +176,7 @@ Only if the task already uses a framework, inspect its existing runtime (for exa
 
 Inspect relevant caches only when they can materially avoid a blocked download or repeated setup: npm, pip, package-manager caches, browser caches and project build caches. Check exact package/version, integrity, architecture and runtime compatibility. Never treat a cache listing as an installed dependency, never copy an opaque cache blob into the product, and never delete shared caches to "clean up" without ownership and impact checks.
 
-## 4. Capability decision and installation policy
+## 5. Capability decision and installation policy
 For every missing capability that materially affects the task, decide:
 
 - Is there already a working equivalent?
@@ -180,7 +201,7 @@ Do not use `sudo`, alter system-wide packages, change security settings, install
 
 Do not install an entire toolchain "just in case". Do not repeatedly retry a known blocked CDN, registry or endpoint. After one clear failure, identify the failure class and choose a different legitimate path.
 
-## 5. Browser is a capability module, not the whole environment
+## 6. Browser is a capability module, not the whole environment
 
 When rendered/interactive browser evidence is required, follow [ARENA_BROWSER_READINESS.md](ARENA_BROWSER_READINESS.md). It contains the verified Chromium 153 / Playwright 1.64.1 isolated bootstrap, Debian 12 x86_64 library handling, smoke test, network restrictions and evidence contract.
 
@@ -188,7 +209,7 @@ Do not install a browser for source-only work that does not need it. Do not clai
 
 Other capability-specific setup should be documented in separate focused modules and linked here; do not turn this master prompt into a giant unmaintainable command dump.
 
-## 6. Use the best execution surface
+## 7. Use the best execution surface
 
 Choose the execution surface that provides the best combination of correctness, evidence fidelity, reliability, time and resource cost:
 
@@ -201,7 +222,7 @@ Choose the execution surface that provides the best combination of correctness, 
 
 Do not use a more powerful surface merely because it exists. Do not use a weaker surface when it cannot establish the required claim. Respect the project's authority, branch ownership, publication permissions and API-only constraints.
 
-## 7. Resource-aware execution
+## 8. Resource-aware execution
 
 Classify work by actual resource demand, not by the command's name.
 
@@ -217,7 +238,7 @@ Reuse caches and dependencies when valid. Do not rebuild after every tiny edit. 
 
 For owner workstation execution, follow [LOCAL_EXECUTION_RESOURCE_PROTOCOL.md](../LOCAL_EXECUTION_RESOURCE_PROTOCOL.md) and any stricter repository-specific rules. A hosted Arena sandbox is not the owner's workstation; do not assume the same resources, mounts, permissions or persistence.
 
-## 8. Network and credential hygiene
+## 9. Network and credential hygiene
 
 Probe only the endpoints needed for the task. Distinguish DNS failure, TLS failure, proxy/egress denial, authentication failure, rate limiting, remote outage and application defect.
 
@@ -231,7 +252,7 @@ Never:
 
 Use approved secret stores and existing authenticated connectors. If authorization is missing, state exactly what owner action or permission is required. A mock/stub may isolate a local behavior only when clearly labeled, narrowly scoped and excluded from claims about the real external service.
 
-## 9. Persistence, reset and reproducibility
+## 10. Persistence, reset and reproducibility
 
 Assume temporary storage, processes, credentials and installed packages may disappear at session boundaries unless verified otherwise.
 
@@ -241,7 +262,7 @@ Keep temporary setup outside the product repository. Record concise reproducibil
 
 If the setup is expensive and repeatedly useful, propose a documented reusable bootstrap or approved image/cache improvement rather than silently modifying the project or assuming persistence.
 
-## 10. Environment readiness receipt
+## 11. Environment readiness receipt
 
 For a substantial task, include a compact capability receipt in the handoff. Do not dump a full machine inventory; include only tools and resources that affect the assigned work.
 
@@ -269,7 +290,7 @@ UNVERIFIED CLAIMS / COVERAGE GAPS:
 
 The receipt is not a request to inventory every possible tool. Omit irrelevant fields rather than filling them with guesses. For a small task, a one-line statement is sufficient.
 
-## 11. Evidence and claim discipline
+## 12. Evidence and claim discipline
 
 For each capability used, provide evidence proportional to the claim:
 
@@ -291,7 +312,7 @@ Use explicit states:
 
 Do not collapse these into a generic "environment ready". A successful install is not a successful runtime test. A successful local test is not CI, production, cross-browser or real-provider evidence.
 
-## 12. What to do when a capability is unavailable
+## 13. What to do when a capability is unavailable
 
 Do not stop the entire mission because one optional capability is blocked.
 
@@ -303,7 +324,7 @@ Do not stop the entire mission because one optional capability is blocked.
 
 Do not invent an alternative, fabricate a test result or repeatedly ask the owner to perform work the agent can safely do itself.
 
-## 13. Prompt-authoring rule for MAX / coordinators
+## 14. Prompt-authoring rule for MAX / coordinators
 
 Every substantial agent prompt must include a short task-specific environment clause. It must not blindly paste every installation instruction into every mission.
 
@@ -322,7 +343,7 @@ The coordinator must tell the agent to:
 
 > **ARENA ENVIRONMENT — DISCOVER AND USE THE AVAILABLE CAPABILITIES.** Read AuditRepo `references/ARENA_MAX_ENVIRONMENT_PROMPT.md` before substantial environment-dependent work. Do not assume tools are unavailable because they are not preinstalled. Inspect the current sandbox and exposed tools, identify useful existing capabilities, and determine which missing tools can legitimately be installed or configured. Install only what materially advances this task; prefer existing tools and isolated temporary prefixes outside the project. Verify each newly enabled tool with a real task-relevant smoke test before relying on it. Select the execution surface that gives the strongest evidence at reasonable resource cost. Respect egress, permissions, quotas, repository authority and owner workstation isolation. Never expose credentials, bypass controls, weaken TLS/security or claim untested capabilities. Use the browser module when browser evidence is required. Record versions, smoke-test results, exact blockers, substitutions and claim limits. Continue independent work when one capability is blocked. Do not spend time on irrelevant installations or produce an inventory that does not help the assigned task.
 
-## 14. Scope and maintenance
+## 15. Scope and maintenance
 
 This is the Arena environment master instruction. It does not replace project `AGENTS.md`, product/research authority, rights rules, branch protections, test gates or the ACD coordination model.
 
