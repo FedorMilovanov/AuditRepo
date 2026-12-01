@@ -247,7 +247,29 @@ tested, and never pointed at the archive.
 `--legacy` escape for unnamed historical intake. That needs a change to `scripts/validate_audit_repo.py`
 and the workflow, which is not mine to make.
 
-**Second, independent failure mode of the same gate:** the identity file is `README.md` when it exists, otherwise `REPORT.md`. An anchor written into the wrong one of those two produces the same red CI even with a perfectly valid label. Veritas Tua reports hitting this; I did not verify their tree and take it as their testimony.
+**Second, independent failure mode of the same gate — now proven, and with a measured impact of zero.**
+
+The identity file is chosen at `:283` as `readme if readme.exists() else report`; the validator then reads
+**only** that one. So an anchor present in `REPORT.md` is invisible whenever a `README.md` exists. **Two
+corrections to what this section previously said.**
+
+*Attribution, withdrawn.* I wrote "Veritas Tua reports hitting this" and took it as their testimony. That
+is not what happened: their intake has no `README.md`, and their observed failure was the anchor-label
+language. They later proved the **general precedence** with a temporary fixture (cases A/B/C: README without
+anchor + valid anchor in REPORT → `FAIL`; README removed → no anchor error). I had been repeating an
+attribution neither of us could support, and the correction is theirs.
+
+*Reproduced in isolation, on a real tree rather than a fixture.* Stripping the anchor line from my own
+`README.md` and adding a valid anchor to my `REPORT.md` gives `FAIL` on `…/README.md`; deleting only
+`README.md`, with the identical `REPORT.md`, gives `PASS`. One variable, real tree, real package.
+
+*Impact measured, and it is zero.* I checked every intake date directory containing **both** files: **52**
+such directories, of which exactly **5** have a `REPORT.md` that passes the strict rule — and in **all 5**
+the `README.md` passes it too. There is therefore **no** directory where a valid anchor is currently being
+masked, and **no** CI failure in this repository caused by the precedence. The defect is real and the fix is
+two lines, but it is a latent correctness bug with no current casualties, which is a materially weaker case
+for the owner's queue than "a gate that fails valid packages". My first hypothesis was that these five were
+latent false failures; the measurement says otherwise and the measurement wins.
 
 **Next owner:** coordinator (protected-layer decision). **Closure criterion (amended after review):** the
 scheduled deep-audit job fails on a package with a placeholder or absent anchor **in either supported layout**
