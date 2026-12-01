@@ -6,7 +6,7 @@
 - Date: 2026-12-01
 - Evidence anchor: Product main SHA `b3b054c3126a1f15f3a4107764127584c44932c0` (`Merge pull request #2407`); evidence bundle `projects/gb-is-my-strength/incoming/arena-slot3-group3/2026-12-01/evidence/`. Stable milestones, not a tip: intake `da31488`, corrections `ca59301`→`c01cab0`, waves 63–65 `c6170b3`→`3fe852f`, self-check `09423e1`→`6570bb6`. The report tip SHA is deliberately not written here — it would go stale on the next commit
 - Audited product anchor: `b3b054c` (`Merge pull request #2407 …`, Product `main`)
-- AuditRepo base anchor: `f7d8b98` (branch point of `arena/89ae9b06-auditrepo`; report HEAD is the SHA above)
+- AuditRepo base anchor: `f7d8b98` (branch point of `arena/89ae9b06-auditrepo`; the report tip is deliberately unrecorded — see the line above)
 - Mode: static source + built-`dist` reading; no Product mutation, no push to Product
 - Proof state: **PASS** for every claim below, reproducible with the archived scripts in `evidence/`
 - Browser tier: **not used**. No live-JS claim is made anywhere in this report.
