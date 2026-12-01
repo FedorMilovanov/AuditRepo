@@ -12,6 +12,32 @@ Optimize total cost to obtain a correct, complete result: quality and safety are
 - Preserve owner privacy, isolation and desktop noninterference. Fresh scoped consent for foreground UI remains mandatory; never export private local files merely to save calls.
 - For a requested delivery to the owner's device, check that the available transport supports the actual file format and destination before promising delivery. Verify the original file identity and requested destination after transfer; an accessible archive elsewhere is partial completion, not delivery. Respect explicit API-only/no-paid-intermediary requirements and never reroute a safety denial.
 
+### 1.1 API-first, UI when the UI is the evidence
+
+Use **API-first, not API-only**. Choose the smallest authorized surface that can produce evidence strong enough for the actual question. This is a decision rule, not a mandatory tool sequence: do not spend time testing every possible alternative, and do not avoid a browser when the user-visible interface is itself what must be inspected or operated.
+
+**Prefer a supported API, connector, CLI or SDK for structured state and ordinary operations** when it exposes the needed information or action with adequate authority and fidelity. Typical examples include repository files and diffs, branches and commits, issues and PRs, CI/check-run state, workflow jobs and logs, artifact metadata, provider records, and supported writes. For these tasks, do not open a browser merely because it is available, familiar, or convenient. If one authoritative API response answers the question, a second browser pass that only repeats the same fact adds cost, not confidence.
+
+**Explicit YouTube Data API rule:** For structured YouTube work, prefer the official YouTube Data API through the canonical `video-channel-manager` client and its guarded CLI whenever the required endpoint is supported and the correct OAuth grant, account/channel identity, and quota are available. This includes supported channel/video/playlist inventory and exact-ID readback, video and playlist metadata, playlist membership, comments, and other exposed Data API operations. Use the official YouTube Analytics API for supported channel-performance reports when that is the relevant data source. Do not spend TinyFish/Fish, remote-browser, or YouTube Studio calls to perform those same structured reads or writes when the official API already supplies the needed state or action. For writes, preserve the repository's existing owner authorization, exact-target, OAuth-scope, quota, lock, and before/after verification gates; choosing the API never grants write authority. Never switch accounts/projects or use a browser to evade API quotas, scopes, rate limits, or provider policy.
+
+**Browser automation is appropriate when it supplies evidence that the API cannot supply adequately**, including:
+- The task is explicitly about the real UI: visual appearance, responsive layout, accessibility as experienced in a browser, focus/scroll behavior, animation, interaction timing, or a complete user journey.
+- The relevant state or action exists only in a browser session, client-side JavaScript, an authenticated UI, or a provider workflow for which no supported API/connector is available.
+- A real end-to-end UI witness is a required acceptance gate. API checks may establish the underlying record or deployment state, but they do not replace the browser witness for rendered behavior.
+- An API result is materially ambiguous, stale, incomplete, or conflicts with a concrete user-visible observation, and a narrow UI check can resolve that uncertainty.
+- The user specifically requests browser-based operation or asks what a person would actually see/do in the interface.
+- For YouTube specifically, use a browser/Studio when the task requires a Studio-only control or a genuine UI witness (for example, rendered appearance, playback, visual presentation, or a real user journey), or when a specific API evidence gap remains. API metadata does not prove audiovisual quality or rendered UI behavior.
+
+**Use API and browser as complementary witnesses when their evidence answers different questions.** An API can establish canonical backend/source state; a browser can establish what a real user sees and how the interface behaves. Neither should be presented as proving the other's domain. For a material production or release claim, use both only when both dimensions matter—not as a ritual duplicate check.
+
+**Before opening a browser, identify the evidence gap in one sentence:** what must be seen or done in the UI that the available API/connector cannot establish. This is an internal decision aid, not a per-call approval or reporting ceremony. If no concrete gap can be named, stay with the API/connector/CLI path.
+
+**Keep justified UI work narrow and proportionate:** use the relevant site and smallest useful path; reuse an authorized session where safe; avoid broad exploratory browsing, duplicate screenshots, repeated logins, and rapid polling; stop when the required witness is obtained. Reopen or retry only for new evidence, a changed state, or a diagnosed failure. Do not incur browser/agent credits to fetch data already available through an API.
+
+For writes, prefer the supported authorized API when it is reliable; use the UI when it is the only supported route or the requested action itself is UI-specific. Verify a material write through the authoritative source where available. Never use browser automation to bypass authentication, consent, CAPTCHA, rate limits, human approval, provider policy, or repository protections.
+
+This policy does **not** prohibit TinyFish/Fish, remote browsers, Computer Use, or manual browser inspection. It prevents their casual use when a cheaper authoritative surface already answers the question. It also does not authorize replacing required browser, visual, physical-device, or accessibility acceptance with API-only checks. Quality, security, rights, privacy, and release gates take precedence over tool cost.
+
 ## 2. Proportionate execution and useful calls
 
 Classify the actual workload, not the executable name. Examples are illustrative, not hard quotas.
