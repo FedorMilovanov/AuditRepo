@@ -69,8 +69,93 @@ Use `command -v`, version commands, narrow `--help`/documentation queries, packa
 
 A command being present does not prove it works. A connector being listed does not prove it is authorized for the requested account/action. Verify the relevant operation without exposing secrets or performing an unrequested write.
 
-## 3. Capability decision and installation policy
+## 3. Look beyond PATH: non-obvious reuse before installation
 
+A frequent false blocker is "command not found" being treated as "capability absent". A tool can exist as a package dependency, a Python module, a cached browser binary, a shared library, or an executable outside the active PATH. Use bounded, task-specific discovery before installing anything.
+
+### 3.1 Executables and alternate locations
+
+```bash
+# Show all matches, not only the first PATH result
+type -a node python3 ffmpeg chromium 2>/dev/null || true
+whereis node python3 ffmpeg chromium 2>/dev/null || true
+
+# Inspect common tool locations without scanning the entire filesystem
+for d in /usr/local/bin /usr/bin /bin /opt /app /workspace /root/.cache /home/oai/share; do
+  [ -d "$d" ] && printf '%s\\n' "$d"
+done
+```
+
+If a task depends on a specific executable, inspect only plausible directories and package metadata. Do not run an unbounded `find /` or dump directory trees. A binary outside PATH may be invoked by its explicit path after checking its version and provenance; do not modify global PATH permanently just to run one tool.
+
+### 3.2 Node packages and npm cache
+
+A CLI may be available through a local dependency even when its shell command is absent. From the project directory (or the relevant package root), check:
+
+```bash
+node -p 'process.version'
+npm root
+npm root -g
+npm ls --depth=0 2>/dev/null || true
+npm cache ls 2>/dev/null | head -80
+```
+
+Resolve a package without executing arbitrary package scripts:
+
+```bash
+node -e 'for (const p of ["playwright","playwright-core","puppeteer","puppeteer-core","@sparticuz/chromium"]) { try { console.log(p, require.resolve(p)) } catch {} }'
+```
+
+If a package resolves from the project or a parent workspace, inspect its exact version and package metadata before using it. A package in npm's cache is **not automatically installed or runnable**; use it only through a supported, integrity-checked package-manager operation. Do not use `npx` in a way that silently downloads an unpinned package.
+
+### 3.3 Python modules and pip cache
+
+A Python command-line tool may be absent while its importable module is already installed:
+
+```bash
+python3 - <<'PY'
+import importlib.util
+for name in ("playwright", "PIL", "fitz", "pypdf", "cv2", "torch", "transformers", "numpy"):
+    spec = importlib.util.find_spec(name)
+    print(f"{name}: {spec.origin if spec else 'not importable'}")
+PY
+python3 -m pip --version 2>/dev/null || true
+python3 -m pip cache list 2>/dev/null | head -80 || true
+```
+
+Use the module's actual documented entry point (for example, `python -m package_name`) when available. Do not infer that a package is usable just because a similarly named executable exists. A pip cache listing does not prove a compatible wheel is available or installed.
+
+### 3.4 Shared libraries and browser/runtime dependencies
+
+A program may be installed but fail to launch because the dynamic loader cannot find a shared library. Diagnose the exact binary rather than reinstalling the whole toolchain:
+
+```bash
+ldd /path/to/actual/binary 2>/dev/null | grep -E 'not found|=>' || true
+ldconfig -p 2>/dev/null | head -80 || true
+```
+
+Use `ldd` only on trusted local executables. If a library is missing, identify its package/source and whether the sandbox permits a local, isolated runtime-library path. Preserve existing `LD_LIBRARY_PATH`; never replace it blindly. Do not use `LD_PRELOAD`, copy random libraries into system directories, or disable security checks as speculative fixes.
+
+For the known Arena Chromium case, use the browser-specific procedure in [ARENA_BROWSER_READINESS.md](ARENA_BROWSER_READINESS.md), including the packaged AL2023 library archive where the documented OS/architecture applies.
+
+### 3.5 GPU and accelerator visibility
+
+Do not conclude "no GPU" solely because a framework reports CPU mode. First distinguish device visibility, driver availability, framework build support and actual workload compatibility:
+
+```bash
+command -v nvidia-smi >/dev/null && nvidia-smi -L || true
+ls -l /dev/nvidia* 2>/dev/null || true
+command -v rocminfo >/dev/null && rocminfo 2>/dev/null | head -50 || true
+command -v sycl-ls >/dev/null && sycl-ls 2>/dev/null | head -50 || true
+```
+
+Only if the task already uses a framework, inspect its existing runtime (for example, PyTorch CUDA availability) without installing a large framework merely to probe. A visible device is not proof that the framework can use it; a framework reporting CUDA support is not proof that a useful GPU is allocated. Record device, driver/runtime, framework and a small real workload result separately.
+
+### 3.6 Caches are evidence of possible reuse, not proof of readiness
+
+Inspect relevant caches only when they can materially avoid a blocked download or repeated setup: npm, pip, package-manager caches, browser caches and project build caches. Check exact package/version, integrity, architecture and runtime compatibility. Never treat a cache listing as an installed dependency, never copy an opaque cache blob into the product, and never delete shared caches to "clean up" without ownership and impact checks.
+
+## 4. Capability decision and installation policy
 For every missing capability that materially affects the task, decide:
 
 - Is there already a working equivalent?
@@ -95,7 +180,7 @@ Do not use `sudo`, alter system-wide packages, change security settings, install
 
 Do not install an entire toolchain "just in case". Do not repeatedly retry a known blocked CDN, registry or endpoint. After one clear failure, identify the failure class and choose a different legitimate path.
 
-## 4. Browser is a capability module, not the whole environment
+## 5. Browser is a capability module, not the whole environment
 
 When rendered/interactive browser evidence is required, follow [ARENA_BROWSER_READINESS.md](ARENA_BROWSER_READINESS.md). It contains the verified Chromium 153 / Playwright 1.64.1 isolated bootstrap, Debian 12 x86_64 library handling, smoke test, network restrictions and evidence contract.
 
@@ -103,7 +188,7 @@ Do not install a browser for source-only work that does not need it. Do not clai
 
 Other capability-specific setup should be documented in separate focused modules and linked here; do not turn this master prompt into a giant unmaintainable command dump.
 
-## 5. Use the best execution surface
+## 6. Use the best execution surface
 
 Choose the execution surface that provides the best combination of correctness, evidence fidelity, reliability, time and resource cost:
 
@@ -116,7 +201,7 @@ Choose the execution surface that provides the best combination of correctness, 
 
 Do not use a more powerful surface merely because it exists. Do not use a weaker surface when it cannot establish the required claim. Respect the project's authority, branch ownership, publication permissions and API-only constraints.
 
-## 6. Resource-aware execution
+## 7. Resource-aware execution
 
 Classify work by actual resource demand, not by the command's name.
 
@@ -132,7 +217,7 @@ Reuse caches and dependencies when valid. Do not rebuild after every tiny edit. 
 
 For owner workstation execution, follow [LOCAL_EXECUTION_RESOURCE_PROTOCOL.md](../LOCAL_EXECUTION_RESOURCE_PROTOCOL.md) and any stricter repository-specific rules. A hosted Arena sandbox is not the owner's workstation; do not assume the same resources, mounts, permissions or persistence.
 
-## 7. Network and credential hygiene
+## 8. Network and credential hygiene
 
 Probe only the endpoints needed for the task. Distinguish DNS failure, TLS failure, proxy/egress denial, authentication failure, rate limiting, remote outage and application defect.
 
@@ -146,7 +231,7 @@ Never:
 
 Use approved secret stores and existing authenticated connectors. If authorization is missing, state exactly what owner action or permission is required. A mock/stub may isolate a local behavior only when clearly labeled, narrowly scoped and excluded from claims about the real external service.
 
-## 8. Persistence, reset and reproducibility
+## 9. Persistence, reset and reproducibility
 
 Assume temporary storage, processes, credentials and installed packages may disappear at session boundaries unless verified otherwise.
 
@@ -156,7 +241,7 @@ Keep temporary setup outside the product repository. Record concise reproducibil
 
 If the setup is expensive and repeatedly useful, propose a documented reusable bootstrap or approved image/cache improvement rather than silently modifying the project or assuming persistence.
 
-## 9. Environment readiness receipt
+## 10. Environment readiness receipt
 
 For a substantial task, include a compact capability receipt in the handoff. Do not dump a full machine inventory; include only tools and resources that affect the assigned work.
 
@@ -184,7 +269,7 @@ UNVERIFIED CLAIMS / COVERAGE GAPS:
 
 The receipt is not a request to inventory every possible tool. Omit irrelevant fields rather than filling them with guesses. For a small task, a one-line statement is sufficient.
 
-## 10. Evidence and claim discipline
+## 11. Evidence and claim discipline
 
 For each capability used, provide evidence proportional to the claim:
 
@@ -206,7 +291,7 @@ Use explicit states:
 
 Do not collapse these into a generic "environment ready". A successful install is not a successful runtime test. A successful local test is not CI, production, cross-browser or real-provider evidence.
 
-## 11. What to do when a capability is unavailable
+## 12. What to do when a capability is unavailable
 
 Do not stop the entire mission because one optional capability is blocked.
 
@@ -218,7 +303,7 @@ Do not stop the entire mission because one optional capability is blocked.
 
 Do not invent an alternative, fabricate a test result or repeatedly ask the owner to perform work the agent can safely do itself.
 
-## 12. Prompt-authoring rule for MAX / coordinators
+## 13. Prompt-authoring rule for MAX / coordinators
 
 Every substantial agent prompt must include a short task-specific environment clause. It must not blindly paste every installation instruction into every mission.
 
@@ -237,7 +322,7 @@ The coordinator must tell the agent to:
 
 > **ARENA ENVIRONMENT — DISCOVER AND USE THE AVAILABLE CAPABILITIES.** Read AuditRepo `references/ARENA_MAX_ENVIRONMENT_PROMPT.md` before substantial environment-dependent work. Do not assume tools are unavailable because they are not preinstalled. Inspect the current sandbox and exposed tools, identify useful existing capabilities, and determine which missing tools can legitimately be installed or configured. Install only what materially advances this task; prefer existing tools and isolated temporary prefixes outside the project. Verify each newly enabled tool with a real task-relevant smoke test before relying on it. Select the execution surface that gives the strongest evidence at reasonable resource cost. Respect egress, permissions, quotas, repository authority and owner workstation isolation. Never expose credentials, bypass controls, weaken TLS/security or claim untested capabilities. Use the browser module when browser evidence is required. Record versions, smoke-test results, exact blockers, substitutions and claim limits. Continue independent work when one capability is blocked. Do not spend time on irrelevant installations or produce an inventory that does not help the assigned task.
 
-## 13. Scope and maintenance
+## 14. Scope and maintenance
 
 This is the Arena environment master instruction. It does not replace project `AGENTS.md`, product/research authority, rights rules, branch protections, test gates or the ACD coordination model.
 
