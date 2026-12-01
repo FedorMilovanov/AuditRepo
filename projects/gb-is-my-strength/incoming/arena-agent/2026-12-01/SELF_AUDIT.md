@@ -149,12 +149,13 @@ survives and gets *stronger*, but the number I published was wrong and is withdr
 
 **An eighth case neither of us had.** The off-depth set is 8, not 7. The extra one is
 `the-legendary-poet/incoming/2026-11-26/` — and it is **date-named**, which makes it a different failure
-from the other seven: it looks like a valid intake date directory, sits one level too high, contains only
-`chat-execution-retrospective.md` (no `README.md`, no `REPORT.md`), and is silently skipped twice over —
-once because `glob('*/*')` returns the *file* inside it (not a directory, so `continue`), and once because
-the "invalid intake date folder" guard only ever inspects matched directories. A directory that is shaped
-like an intake, dated like an intake, and missing an identity file produces **no output at all**. There are
-therefore two independent blind spots, not one: the glob depth, and the date-name test at depth 1.
+from the other seven: it looks like a valid intake date directory, sits one level too high, and contains only
+`chat-execution-retrospective.md` — no `README.md`, no `REPORT.md`. The skip mechanism, stated exactly:
+`glob('*/*')` yields the **file inside** that directory, `date_dir.is_dir()` is false, and the loop
+`continue`s. It is one mechanism, not two — and I checked that the `invalid intake date folder` guard does
+not fire either, because no depth-2 match anywhere in the tree is a non-date-named *directory* (I verified
+this: the guard has no input). So a directory shaped like an intake, dated like an intake, and missing an
+identity file produces **no output at all**, and nothing in the repository would notice it.
 
 **Narrowing one of my own claims.** I wrote that the weekly job "cannot fail on this class". That is too
 strong, and the coordinator is right to narrow it: `auditrepo-deep-audit.yml:24-26` also runs
