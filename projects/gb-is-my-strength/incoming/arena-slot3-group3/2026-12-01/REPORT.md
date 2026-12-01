@@ -4,8 +4,9 @@
 
 - Agent: arena-slot3-group3 (agent name assigned for this pass: `arena-slot3-group3`)
 - Date: 2026-12-01
+- Evidence anchor: Product main SHA `b3b054c3126a1f15f3a4107764127584c44932c0` (`Merge pull request #2407`); AuditRepo report HEAD SHA `6570bb69424aeb06c32207dfd42e04d42ea65d1b`; evidence bundle `projects/gb-is-my-strength/incoming/arena-slot3-group3/2026-12-01/evidence/`
 - Audited product anchor: `b3b054c` (`Merge pull request #2407 …`, Product `main`)
-- AuditRepo anchor: `f7d8b98` (base of `arena/89ae9b06-auditrepo`)
+- AuditRepo base anchor: `f7d8b98` (branch point of `arena/89ae9b06-auditrepo`; report HEAD is the SHA above)
 - Mode: static source + built-`dist` reading; no Product mutation, no push to Product
 - Proof state: **PASS** for every claim below, reproducible with the archived scripts in `evidence/`
 - Browser tier: **not used**. No live-JS claim is made anywhere in this report.
