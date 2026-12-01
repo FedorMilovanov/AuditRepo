@@ -8,7 +8,7 @@
 
 | Path | What you get | Limit |
 |---|---|---|
-| `imageio-ffmpeg` (PyPI wheel) | ffmpeg **n9.0.2-42-ga91cdbc63c** at `site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-vX.Y.Z`; verified: sine WAV → mp4/ogg/gif, probed durations (0.40 s each fixture) | ~68 MB download / ~165 MB unpacked into target; `/tmp` not guaranteed to persist; the binary inside a wheel is **not** signed by you |
+| `imageio-ffmpeg` (PyPI wheel) | ffmpeg **n9.0.2 build** (hash `ga91cdbc63c` as installed 2026-12-01; it is pinned per package release and differs across releases — treat the string as dated, not as an ffmpeg property) at `site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-vX.Y.Z`; verified: sine WAV → mp4/ogg/gif, probed durations (0.40 s each fixture) | ~68 MB download / ~165 MB unpacked into target; `/tmp` not guaranteed to persist; the binary inside a wheel is **not** signed by you |
 | `@ffmpeg-installer/ffmpeg` (npm, static N-47683, 2018) | WAV→FLAC; **Playwright `recordVideo` shim** (place at `$PLAYWRIGHT_BROWSERS_PATH/ffmpeg-1013/ffmpeg-linux`, chmod +x) — `.webm` VP9 320×180 1.24 s decoded | **Not for RGBA/alpha pipes** — `record stop` dies `Broken pipe` though `agent-browser doctor` passes; use imageio's 9.0.2 there |
 | `@ffmpeg/core` WASM under Node | **not usable** (`ENVIRONMENT_IS_WORKER` hard-set; wrapper loader uses fetch) | needs a browser worker host; not "Windows-only mystery", it is an environment mismatch |
 | `ffmpeg.wasm` **inside Chromium** (assets from the npm tarball, served locally) | 16×16 H.264 synthesized, decoded, MP4→GIF verified | `logs` may end with `Aborted()` even on success — trust **exit codes + independent decode**, not the log tail |
