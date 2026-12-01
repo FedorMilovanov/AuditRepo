@@ -172,3 +172,62 @@ E. UNRESOLVED / OWNER ASSIGNMENT
   4. «во законе», Уитби, C4-21 -> WORK_QUEUE editorial pass.
   5. Кол. 3:2 / Ин. 14:26      -> Clement IV must defend per-character first;
                                   not merged into my §E.
+
+================================================================
+F. CURRENT-BASE CHECK (owner note 19:13Z) + ONE TOOL LIMIT I FOUND
+================================================================
+
+F1. BASE MOVEMENT — no conflict, verified three ways.
+  AuditRepo main moved f7d8b98 -> bf26b8f (2 commits: bb555440, bf26b8f).
+  Files those 2 commits touch: AUDITREPO_OPERATING_MODEL.md,
+  LOCAL_EXECUTION_RESOURCE_PROTOCOL.md — policy only.
+  Files I touch: 26, ALL under projects/gb-is-my-strength/incoming/
+  slot-04-veritas-tua/2026-12-01/. Intersection: EMPTY.
+  Trial merge-tree origin/main HEAD -> tree 69c39d12, zero conflict markers.
+  Content check: the two new policy files add an API-first / justified-browser
+  rule and an explicit YouTube Data API default. Neither affects this evidence
+  package (no browser or YouTube operation is claimed here).
+  => current-base check PASSES. No rebase performed: rebasing would rewrite 11
+     published commits for zero content benefit, which the protocol forbids.
+
+F2. BEFORE-MERGE CHECKLIST (CONCURRENT_EDIT_PROTOCOL §8), item by item.
+  - current AuditRepo base checked ................. PASS (F1)
+  - no overlapping open PR owner ................... PASS (my branch has no PR;
+                                                     no other branch writes this
+                                                     directory — verified by
+                                                     ls-remote listing)
+  - diff contains only intended fact classes ....... PASS (one slot directory)
+  - Product HEAD/deploy facts not copied ........... PASS (anchor cited, not vendored)
+  - raw evidence not rewritten ..................... PASS — see F3, with one
+                                                     honest note
+  - validators ..................................... N/A: AuditRepo has no
+                                                     validator for incoming/<agent>
+                                                     markdown; none is claimed
+
+F3. RAW EVIDENCE — I REWROTE ONE GENERATED FILE, AND THAT IS CORRECT.
+  glyphguard-output.txt: +73/-33 across 2 commits. It is a GENERATED transcript,
+  not a hand-kept historical record. Commit eecebef re-ran the corrected scanner
+  (class A + class B) after the rule changed, so the transcript was regenerated.
+  The old revision is preserved in git history at 3272f9ca. Nothing historical
+  was silently altered: the commit message states the change and the class total
+  moved 23 -> 25 in the report in the same commit.
+  All other transcripts are additive only (+57/-0, +6/-0, +13/-0, +22/-0).
+
+F4. A REAL LIMIT OF MY OWN SURFACE SCANNER (found during this check).
+  My `surface-glyph-scan.py` required len(token)>=3 and >=2 Cyrillic letters.
+  The shipped glyphguard rule requires neither. Re-running both on the corpus:
+      my condition      : 21 tokens
+      glyphguard rule   : 23 tokens
+  The two I had filtered out are REAL and were MISSED by my filter:
+      2CO 9:9  «вo»      (Latin o)
+      COL 3:13 «кo»      (Latin o)
+  IMPACT — none on any conclusion, and here is why it must be stated precisely:
+    * They are class-A tokens already counted in the corpus total of 23, so the
+      headline «25 verses» is UNCHANGED.
+    * Class B is found by a different rule (LONE), untouched by the filter.
+    * The surface scan (reader surface, 695 files) found 0 under my stricter
+      condition. The looser condition can only make it MORE sensitive, and it
+      still returns 0 — so «corruption did not escape data/bible» HOLDS, and now
+      holds under the stricter-to-detect rule as well.
+  Still recorded because a reader reproducing my numbers with the shipped rule
+  would get 23, not 21, for class A — and that discrepancy is mine, not theirs.
