@@ -1,6 +1,6 @@
 # Historical Gitleaks finding disposition — 2026-12-01
 
-Source: scheduled AuditRepo Workflow Preflight run `46449392224` on `main` (`ddf48828015661414fd1c2a1c44776ca3fe5823f`), Gitleaks `8.24.3`. The scan examined 3,265 commits and approximately 55.22 MB, reporting 40 findings. Each finding was reviewed by exact fingerprint, source line, field semantics and value shape. Secret values are intentionally not reproduced here.
+Source: scheduled AuditRepo Workflow Preflight run `46449392224` on `main`, Gitleaks `8.24.3`. The scan examined 3,265 commits and approximately 55.22 MB, reporting 40 findings. Each finding was reviewed by exact fingerprint, source line, field semantics and value shape. Secret values are intentionally not reproduced here.
 
 ## Disposition
 
