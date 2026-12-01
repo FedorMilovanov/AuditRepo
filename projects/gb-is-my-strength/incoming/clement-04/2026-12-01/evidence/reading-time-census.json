@@ -1,0 +1,105 @@
+{
+ "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+ "method": "whitespace word count of extracted rendered-body source (includes series chrome, summary, quiz, sources); claimed minutes read from route/series config or visible byline",
+ "min_wpm": 60.1,
+ "max_wpm": 232.5,
+ "spread": 3.87,
+ "rows": [
+  {
+   "url": "/articles/chto-bibliya-nazyvaet-serdcem/",
+   "body_words_incl_chrome_and_sources": 3858,
+   "claimed_minutes": 39,
+   "words_per_minute": 98.9
+  },
+  {
+   "url": "/articles/dzhon-gill-chast-4-ekzeget/",
+   "body_words_incl_chrome_and_sources": 4269,
+   "claimed_minutes": 71,
+   "words_per_minute": 60.1
+  },
+  {
+   "url": "/articles/kak-menyaetsya-serdce/",
+   "body_words_incl_chrome_and_sources": 2375,
+   "claimed_minutes": 27,
+   "words_per_minute": 88.0
+  },
+  {
+   "url": "/articles/lot-i-sodom/",
+   "body_words_incl_chrome_and_sources": 4912,
+   "claimed_minutes": 28,
+   "words_per_minute": 175.4
+  },
+  {
+   "url": "/articles/otreklis-ot-hrista-istoriya-cerkvi/",
+   "body_words_incl_chrome_and_sources": 2380,
+   "claimed_minutes": 13,
+   "words_per_minute": 183.1
+  },
+  {
+   "url": "/articles/podrostok-za-kadrom-dvoynaya-zhizn/",
+   "body_words_incl_chrome_and_sources": 6909,
+   "claimed_minutes": 32,
+   "words_per_minute": 215.9
+  },
+  {
+   "url": "/articles/sem-tipov-razlichenie-uchiteley/",
+   "body_words_incl_chrome_and_sources": 1902,
+   "claimed_minutes": 9,
+   "words_per_minute": 211.3
+  },
+  {
+   "url": "/articles/serdce-i-telo/",
+   "body_words_incl_chrome_and_sources": 2133,
+   "claimed_minutes": 23,
+   "words_per_minute": 92.7
+  },
+  {
+   "url": "/articles/skrytye-idoly-serdca/",
+   "body_words_incl_chrome_and_sources": 2448,
+   "claimed_minutes": 26,
+   "words_per_minute": 94.2
+  },
+  {
+   "url": "/articles/strah-bozhij-rabskij-ili-synovnij/",
+   "body_words_incl_chrome_and_sources": 1844,
+   "claimed_minutes": 25,
+   "words_per_minute": 73.8
+  },
+  {
+   "url": "/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti/",
+   "body_words_incl_chrome_and_sources": 7020,
+   "claimed_minutes": 42,
+   "words_per_minute": 167.1
+  },
+  {
+   "url": "/baptisty-rossii/iniciativnaya-gruppa/",
+   "body_words_incl_chrome_and_sources": 2484,
+   "claimed_minutes": 25,
+   "words_per_minute": 99.4
+  },
+  {
+   "url": "/baptisty-rossii/spravochnik/",
+   "body_words_incl_chrome_and_sources": 2528,
+   "claimed_minutes": 27,
+   "words_per_minute": 93.6
+  },
+  {
+   "url": "/hard-texts/duhi-v-temnice-noi-kreshchenie-pobeda/",
+   "body_words_incl_chrome_and_sources": 2798,
+   "claimed_minutes": 28,
+   "words_per_minute": 99.9
+  },
+  {
+   "url": "/journal/dossiers/g3/",
+   "body_words_incl_chrome_and_sources": 2558,
+   "claimed_minutes": 11,
+   "words_per_minute": 232.5
+  },
+  {
+   "url": "/nagornaya/chast-4/",
+   "body_words_incl_chrome_and_sources": 5475,
+   "claimed_minutes": 25,
+   "words_per_minute": 219.0
+  }
+ ]
+}
