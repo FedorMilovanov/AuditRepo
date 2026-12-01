@@ -1,16 +1,20 @@
-# ПАКЕТ ИНЖЕНЕРНЫХ ПРЕДЛОЖЕНИЙ ПО УСТРАНЕНИЮ ДЕФЕКТОВ (СЛОТ 5)
+# ПАКЕТ ИНЖЕНЕРНЫХ ПРЕДЛОЖЕНИЙ ПО ЛОКАЛЬНЫМ НАХОДКАМ (СЛОТ 5)
 
 **Автор:** `ARENA-SUPER-MAX-EXPERT-SLOT5` (Агент «Веритас-5»)  
 **Дата:** 2026-12-01  
 **Целевой коммит Продукта:** `b3b054c3126a1f15f3a4107764127584c44932c0`  
-**Статус:** Готовые к применению инженерные патчи и спецификации для Product PR
+**Статус:** Готовые патчи и спецификации для передачи профильным владельцам
+
+> **ВАЖНО:** Данные идентификаторы являются **локальными номерами находок (intake IDs)** Слота 5 и не образуют альтернативной матрицы дефектов.
 
 ---
 
 ## 1. DEF-02: Адаптивная обёртка таблицы в «Мысленной жизни сердца»
 * **Файл:** `src/components/article-pilots/myslennaya/MyslennayaBody.astro`
-* **Контекст проблемы:** Таблица различия здоровой медитации и болезненного самокопания выведена тегом `<table class="manuscript-table">` на строке 71 без адаптивного контейнера `.table-scroll`. На экранах шириной 320–390px верстка выбивается за границу экрана.
-* **Каноническая матрица:** Закрывает локальный дефект по активной системной строке `SYS-STRUCTURED-CONTENT-RESPONSIVE-PRESENTATION`.
+* **Каноническая матрица:** Проявление активной строки `SYS-STRUCTURED-CONTENT-RESPONSIVE-PRESENTATION` (Issue #577).
+* **Контекст проблемы:** Таблица различия здоровой медитации и болезненного самокопания (4 строки, 3 колонки) выведена тегом `<table class="manuscript-table">` на строке 71 без адаптивного контейнера `.table-scroll`.
+* **Разграничение с `SYS-READING-TABLE-KEYBOARD-SCROLL`:** Таблица не является широким числовым набором данных; она требует адаптивного стекового представления на мобильных экранах (320–390px).
+* **Единственный следующий владелец:** Владелец строки `SYS-STRUCTURED-CONTENT-RESPONSIVE-PRESENTATION`.
 * **Готовый патч:**
 
 ```diff
@@ -41,11 +45,9 @@
   - `src/content/articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya.mdx`
   - `src/content/articles/vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya.mdx`
   - `src/content/articles/enoh-prorochestvoval-iuda-14-15-4q204.mdx`
-* **Контекст проблемы:** В frontmatter MDX поле `title` содержит суффикс ` | Господь Бог — Сила Моя`. Это значение передаётся в `ArticleLayout.astro`, где загрязняет:
-  1. Метаданные Schema.org Article (`headline: data.title`);
-  2. Элемент хлебных крошек `BreadcrumbList` (`ListItem.name`);
-  3. Тег `og:title` OpenGraph;
-  4. Навигационные ссылки серийных статей (`seriesPrev.data.title`).
+* **Каноническая матрица:** Local intake issue (гигиена метаданных / кандидат в тему `ST-EDITORIAL`).
+* **Контекст проблемы:** Поле `title` содержит суффикс ` | Господь Бог — Сила Моя`, загрязняющий Schema.org `Article.headline`, `BreadcrumbList`, OpenGraph `og:title` и `seriesPrev.data.title`.
+* **Единственный следующий владелец:** `WORK_QUEUE / Product PR`.
 * **Готовый патч:**
 
 ```diff
@@ -71,9 +73,11 @@
 
 ---
 
-## 3. DEF-01: Унификация вывода ссылок на источники карточек доказательств
+## 3. DEF-01: Унификация вывода ссылок на источники карточек в «Диотрефах»
 * **Файл:** `src/components/article-pilots/diotrophes/DiotrophesDraft.astro`
-* **Контекст проблемы:** В блоке `authority-capture` (строки 319–326) ссылки на источники были захардкожены с условием `card.id === 'darrin-patrick'`, из-за чего для остальных карточек (`mark-driscoll`, `bill-gothard`) не вызывался хелпер `readerLinksForCard(card)` и выводилась только заглушка `#sources`.
+* **Каноническая матрица:** Local intake issue (редакционная доработка разметки карточек; не путать со строкой утечки каталога `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`).
+* **Контекст проблемы:** В блоке `authority-capture` условие `card.id === 'darrin-patrick'` блокировало вызов `readerLinksForCard(card)` для карточек Дрисколла и Готарда.
+* **Единственный следующий владелец:** `WORK_QUEUE editorial pass`.
 * **Готовый патч:**
 
 ```diff
@@ -95,14 +99,16 @@
 
 ---
 
-## 4. DEF-04: Документирование и стабилизация Chromium PDF Print для `FaithfulWitnessSupplement`
+## 4. DEF-04: Статус размещения FaithfulWitnessSupplement вне `<main>`
 * **Файл:** `src/components/article-pilots/diotrophes/DiotrophesWave11Draft.astro`
-* **Анализ:** Код намеренно держит `<FaithfulWitnessSupplement />` снаружи `<main>`, чтобы избежать дефекта Chromium PDF Print (где разрыв страницы внутри `<main>` приводил к потере 24 из 44 страниц при печати, проверено в `scripts/diotrophes-wave12-browser-contract.mjs`). Доступность для скринридеров обеспечивается атрибутом `aria-labelledby` на теге `<section>`.
-* **Рекомендация:** Сохранить текущее решение как осознанный архитектурный компромисс до обновления движка Chromium в Puppeteer/CI, добавив явный тест в `tests/print-pagination.spec.ts`.
+* **Канонический статус:** `ACCEPTED ARCHITECTURAL COMPROMISE` (не дефект кода).
+* **Анализ:** Код намеренно держит `<FaithfulWitnessSupplement />` снаружи `<main>`, чтобы избежать дефекта Chromium PDF Print (потеря 24 страниц при печати, проверено в `scripts/diotrophes-wave12-browser-contract.mjs`). Доступность соблюдена через `aria-labelledby`.
+* **Единственный следующий владелец:** Владелец тестового сюита печати (мутация не требуется).
 
 ---
 
-## 5. DEF-05: Кэширование изображений для оффлайн-режима PWA
+## 5. DEF-05: Ссылки на медиафайлы Wikimedia Commons в «Коде да Винчи»
 * **Файл:** `src/components/article-pilots/kod-da-vinchi/EvidenceSection.astro`
-* **Контекст проблемы:** Прямое использование внешних изображений с `upload.wikimedia.org` (Папирус Бодмера, фрагмент Наг-Хаммади) нарушает работу Service Worker в оффлайн-режиме PWA.
-* **Решение:** Скачать ассеты в `public/images/articles/kod-da-vinchi/` и переключить пути в компоненте.
+* **Канонический статус:** `OPTIONAL ENHANCEMENT / HOLD` (не является блокером публикации или текущим дефектом).
+* **Анализ:** Изображения отображаются корректно; требование 100% автономного кэша для всех исторических иллюстраций не является обязательным критерием текущего релиза.
+* **Единственный следующий владелец:** `WORK_QUEUE optional / HOLD`.

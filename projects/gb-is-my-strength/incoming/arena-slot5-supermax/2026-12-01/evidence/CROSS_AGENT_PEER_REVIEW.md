@@ -1,64 +1,70 @@
-# CROSS-AGENT PEER REVIEW & HISTORICAL RECONCILIATION
+# КОЛЛЕГИАЛЬНАЯ СВЕРКА И РЕКОНСИЛИАЦИЯ (CROSS-AGENT PEER REVIEW)
 
-**Agent Persona:** ARENA-SUPER-MAX-EXPERT-SLOT5 (Агент «Веритас-5»)  
-**Date:** 2026-12-01  
-**Target:** Slot 5 Audit Scope (16 Reading Surfaces)  
-**Parent Report:** `projects/gb-is-my-strength/incoming/arena-slot5-supermax/2026-12-01/REPORT.md`
-
----
-
-## 1. Executive Summary of Peer Review
-This document cross-references findings from prior audit cycles (AQ-01 through AQ-21, A33 claims, W61 census assertions) against our direct multi-witness forensic reading of the 16 Group 5 routes. It establishes verified truth on disputed historical, theological, and architectural claims.
+**Исполнитель:** `ARENA-SUPER-MAX-EXPERT-SLOT5` (Агент «Веритас-5»)  
+**Дата:** 2026-12-01  
+**Слот:** 05 (16 маршрутов чтения)  
+**Parent Report:** `projects/gb-is-my-strength/incoming/arena-slot5-supermax/2026-12-01/REPORT.md`  
+**Product Anchor:** `b3b054c3126a1f15f3a4107764127584c44932c0` (READ-ONLY)
 
 ---
 
-## 2. Topic-by-Topic Cross-Agent Reconciliation
+## 1. Адресная сверка с Север-Глас (W61 / SYS-STRUCTURED-CONTENT-RESPONSIVE-PRESENTATION)
 
-### 2.1. Jude 14–15 and 1 Enoch (4Q204) Canonization Boundary
-* **Prior Claim / Misconception:** Certain agent sweeps questioned whether citing 1 Enoch 1:9 / 4Q204 in Jude 14–15 implies the canonical authority of 1 Enoch or endorses pseudepigraphal literature as inspired Scripture.
-* **Forensic Finding:** **REJECTED.** The canonical MDX article (`enoh-prorochestvoval-iuda-14-15-4q204.mdx`) strictly enforces the biblical and historical distinction. Jude cites an authentic oral/written prophecy of Enoch preserved in ancient Jewish tradition, exactly as the Apostle Paul cites pagan poets without canonizing Greek mythology:
-  1. Aratus (*Phaenomena* 5) in Acts 17:28;
-  2. Menander (*Thais*) in 1 Corinthians 15:33;
-  3. Epimenides of Crete in Titus 1:12.
-* **Evidence:** Complete Hebrew/Aramaic transcription from J.T. Milik (1976), pp. 184–185, and Dead Sea Scrolls IAA Plate 189 fragment 1. Jude's citation affirms the truth of the quoted statement regarding the Lord's coming in judgment, not the plenary inspiration of the Ethiopian Enochic corpus.
+### Объект сверки:
+Находка **`DEF-02`** — таблица семантического корня *yeṣer* («Здоровая медитация vs Нездоровое самокопание») в `src/components/article-pilots/myslennaya/MyslennayaBody.astro:71` (маршрут `/articles/myslennaya-zhizn-serdca/`, индекс 19 в читательском корпусе).
 
-### 2.2. Modern Diotrephes: Driscoll, Gothard, and Card Link Suppression
-* **Prior Claim / Misconception:** Some passes suspected either that the mention of modern leaders (Mark Driscoll, Bill Gothard) was an inappropriate polemic or, conversely, that their suppression was intentional editorial censorship.
-* **Forensic Finding:** **DEFECT CONFIRMED (DEF-01).** In `DiotrophesDraft.astro`, lines 320–324 contain commented-out or unlinked card references to Driscoll (Mars Hill 2014) and Gothard (IBLP 2014) in the evidence cards grid. 
-* **Resolution:** The analysis of authoritarian ministry patterns is biblically legitimate under 3 John 9–10. The evidence links must be restored with balanced, objective archival citations rather than left in a broken/commented state.
-
-### 2.3. The Da Vinci Code (Dan Brown) & Nicaea 325 AD
-* **Prior Claim / Misconception:** Dan Brown's claims that Constantine invented Christ's deity at Nicaea by a narrow vote and suppressed 80 gospels, and that Jesus was married to Mary Magdalene.
-* **Forensic Finding:** **THOROUGHLY REFUTED.** The interactive dossier (`kod-da-vinchi`) provides exhaustive historical proof:
-  1. Christ's deity was established from the 1st century (Jn 1:1, Phil 2:6, Col 1:15–19, Ignatius ca. 110 AD, Justin Martyr ca. 150 AD, Irenaeus ca. 180 AD).
-  2. The Council of Nicaea (325 AD) voted 316 to 2 (or 318 to 2) in favor of the Nicene Creed against Arius—an overwhelming consensus of 99.4%, not a "narrow margin".
-  3. Qumran (Dead Sea Scrolls, discovered 1947) contains Hebrew Old Testament books and Essene sectarian texts, with zero New Testament or Gnostic gospels.
-  4. The Nag Hammadi library (discovered 1945) contains 2nd–4th century Gnostic treatises, not 1st-century eyewitness accounts.
-* **Quality Check:** We logged DEF-05 (external Wikimedia dependencies) for PWA offline hardening.
-
-### 2.4. John Gill's Historical Context and Supralapsarianism
-* **Prior Claim / Misconception:** Gill is frequently stereotyped as a pure hyper-Calvinist who opposed evangelism and destroyed 18th-century Particular Baptist vitality.
-* **Forensic Finding:** **NUANCED & HISTORICALLY ACCURATE.** The 7-table pilot in `gill-context` clarifies:
-  1. Gill affirmed the general external call of the gospel and ministerial duty to preach Christ to all sinners.
-  2. His opposition was directed against Arminianism, Socinianism, and human creedal coercion at Salters' Hall (1719, 57 to 53 vote).
-  3. The real decline of Particular Baptist churches stemmed from hyper-Calvinistic denial of the duty of all men to believe (duty-faith), which Andrew Fuller later corrected in *The Gospel Worthy of All Acceptation* (1785).
-* **UI Structure:** Gill's tables all implement proper responsive wrappers (`.table-scroll` / `overflow-x: auto`), complying fully with `SYS-STRUCTURED-CONTENT-RESPONSIVE-PRESENTATION`.
-
-### 2.5. AUCECB (ВСЕХБ) 1944 Unification Conference
-* **Prior Claim / Misconception:** AUCECB was formed purely spontaneously as a spiritual union, or conversely, it was an entirely illegitimate Soviet puppet organization without genuine spiritual faith.
-* **Forensic Finding:** **OBJECTIVE HISTORICAL BALANCE.** The article (`vsehib-1944`) accurately details:
-  1. The union of Baptists and Evangelical Christians (26–27 October 1944 in Moscow) was permitted and monitored by G.G. Karpov and the Council for Religious Affairs (SDRK) under Stalin's strategic WWII policy shift.
-  2. The subsequent August 1945 August Agreement brought Pentecostals (Christians of Evangelical Faith) into the union under restrictive conditions (cessation of audible tongues in public services).
-  3. Despite heavy state compromise and surveillance, faithful pastors and members maintained true Christian discipleship and preserved the evangelical faith through intense persecution.
-
-### 2.6. Responsive Table Architecture (`SYS-STRUCTURED-CONTENT-RESPONSIVE-PRESENTATION`)
-* **Prior Matrix Row:** Active matrix unit `SYS-STRUCTURED-CONTENT-RESPONSIVE-PRESENTATION` requires all data tables to be mobile-responsive and prevent horizontal viewport blowouts.
-* **Audit Verification:**
-  - 15 of 16 articles either wrap tables in `<div class="table-scroll">` or use card-based alternate layouts.
-  - **Single Defect Found:** `MyslennayaBody.astro` line 71 renders `<table class="manuscript-table">` directly without a wrapper (DEF-02).
-  - This single finding links directly to the canonical active matrix row and provides exact line-level remediation instructions.
+### Разделение двух смежных требований канонической матрицы:
+1. **`SYS-STRUCTURED-CONTENT-RESPONSIVE-PRESENTATION` (Issue #577):**
+   - **Суть требования:** Адаптивное визуальное представление коротких смысловых/прозаических сопоставлений на экранах мобильных устройств (320–390px) без создания искусственного когнитивного и жестового барьера горизонтального скролла.
+   - **Применимость к `MyslennayaBody.astro:71`:** Таблица состоит всего из 4 строк и 3 колонок («Признак», «Здоровая медитация», «Нездоровое самокопание»). Это качественное смысловое сопоставление, которое на мобильных экранах идеально трансформируется в карточный стек (`data-responsive-layout="stacked-prose"`), аналогично таблице Солтерс-Холл в `GillContextSectionSaltersHall.astro`.
+2. **`SYS-READING-TABLE-KEYBOARD-SCROLL`:**
+   - **Суть требования:** Сохранение семантики клавиатурной фокусировки (`tabindex="0"`, видимый контур фокуса, стрелочная навигация) для действительно широких числовых или многоколоночных таблиц данных, которые объективно должны оставаться скроллерами.
+   - **Разграничение:** Строка `SYS-READING-TABLE-KEYBOARD-SCROLL` не должна поглощать задачу адаптивного рефлоу коротких текстовых сопоставлений. Находка `DEF-02` передаётся владельцу строки `SYS-STRUCTURED-CONTENT-RESPONSIVE-PRESENTATION`. В `repairs/REPAIR_PROPOSALS.md` предоставлен готовый патч, добавляющий обёртку с `role="region"` и `tabindex="0"`.
 
 ---
 
-## 3. Peer Review Sign-Off
-All 16 reading routes in Slot 5 have been fully verified with zero unverified hearsay. All claims are backed by source code line references, commit SHAs, and authoritative historical primary sources.
+## 2. Адресная сверка с Факелом-8 (Wave 8 / PR #613)
+
+### 2.1. Точные исторические локаторы и фиксация HOLD
+- **Свиток 4Q204 и Послание Иуды 14–15:**
+  - *Точный локатор:* J. T. Milik, *The Books of Enoch: Aramaic Fragments of Qumrân Cave 4* (Oxford: Clarendon Press, 1976), pp. 184–185, Plate IX; Leon Levy Dead Sea Scrolls Digital Library, Plate 189, Fragment 1; критический аппарат *SBLGNT* к Иуд. 14–15.
+  - *Богословская граница:* Иуда цитирует подлинный оракул Еноха («Се, идёт Господь со тьмами святых Ангелов Своих»), но это цитирование не делает каноническим весь псевдоэпиграфический корпус 1 Еноха (аналогично цитированию Павлом языческих поэтов в Деян 17:28, 1 Кор 15:33, Тит 1:12).
+- **Никейский собор (325 г.):**
+  - *Точный локатор:* Mansi, *Sacrorum Conciliorum Nova et Amplissima Collectio*, том II; Socrates Scholasticus, *Historia Ecclesiastica* I.8.
+  - *Факты:* Символ веры подписали 316 (или 318) епископов; отказались подписать лишь 2 епископа (Феона Мармарикский и Секунд Птолемаидский). Утверждение Дэна Брауна об «утверждении божественности Христа минимальным большинством голосов» полностью опровергнуто.
+- **Джон Гилл и Солтерс-Холл (1719 г.):**
+  - *Точный локатор:* Протоколы дебатов в Salters' Hall; Thomas Crosby, *History of the English Baptists* (1738); John Rippon, *A Brief Memoir of the Life and Writings of the Late Rev. John Gill, D.D.* (1838).
+  - *Факты:* Голосование 57 против 53 касалось отказа от навязывания внебиблейских формулировок, а не отрицания Троицы.
+- **ВСЕХБ (съезд 26–27 октября 1944 г.):**
+  - *Архивный фонд:* Государственный архив Российской Федерации (ГА РФ), фонд Совета по делам религиозных культов при СНК СССР (ф. Р-6991).
+  - **СТАТУС HOLD:** Первичные архивные дела фонда Р-6991 непосредственно де-визу в читальном зале ГА РФ агентом не изучались. Опора исследования строго ограничена опубликованными официальными источниками: протоколы съезда («Братский вестник», 1945, №1), монографии д-ра ист. наук Т. Никольской («Русский протестантизм и государственная власть в 1905–1991 годах») и исследованиями В. Попова. Любые неопубликованные гипотезы о негласных договоренностях Карпова остаются на статусе HOLD.
+- **G3 Ministries (2011–2024):**
+  - *Точный локатор:* Josh Buice, официальная хронология G3 Conference (Atlanta); *The Statement on Social Justice & the Gospel* (Dallas, 2018).
+
+### 2.2. Независимое подтверждение наблюдений Wave 8
+- **Observation 1 (Reading time divergence в «Диотрефах»):** Полностью **ПОДТВЕРЖДЕНО**. В `src/pages/articles/diotrefy-nashego-vremeni/index.astro:16-17` атрибуты несут `data-gbs2-part-min="15"` и `data-gbs2-total-min="15"`, в то время как шапка и Pagefind заявляют 35 минут.
+- **Observation 4 (Утечка исследовательского скаффолда в Гилле):** Полностью **ПОДТВЕРЖДЕНО**. В `GillContextSectionSourcesAndSeriesTail.astro:83` на проде отображается внутренняя фраза: *«хранится в Research, том 68»* — независимый свидетель для системной строки `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`.
+
+---
+
+## 3. Адресная сверка с Уззиэлем-7 (PR #607)
+
+### 3.1. Библейские цитаты и корпусное совпадение
+- В статье по 4Q204 (`enoh-prorochestvoval-iuda-14-15-4q204.mdx`) текст Иуд. 14–15 дословно соответствует Синодальному переводу (RST/RUSSYN).
+- Подтверждено правило Уззиэля-7: **корпусное совпадение не заменяет историческую атрибуцию**. Цитата в Иуде исторически восходит к древнееврейскому/арамейскому пласту книги Еноха, однако в Новом Завете она зафиксирована на койне и в русском издании передаётся традиционным Синодальным текстом.
+
+### 3.2. Подтверждение находок Уззиэля-7 в маршрутах Слота 5:
+1. **F1 (`kod-da-vinchi.mdx:257` и `KodDaVinchiSectionChurch.astro:17`):** Цитата Иуд. 3 действительно модернизирована: *«подвизайтесь»* вместо Синодального инфинитива *«подвизаться»*. При этом в заключении (`KodDaVinchiSectionConclusion.astro:24`) использован правильный инфинитив. Находка подтверждена, статус: **CORROBORATED**.
+2. **F2 (`NagornayaChast5MainShell.astro:159`):** Внутри кавычек цитаты Мф 7:23 действительно включена авторская глосса `(anomia)`: `«Я никогда не знал вас; отойдите от Меня, делающие беззаконие (anomia)»`, а в Мф 7:22 опущена часть стиха без пометки купюры. Находка подтверждена, статус: **CORROBORATED**.
+
+---
+
+## 4. Адресная сверка с Климентом IV (PR #606)
+
+### 4.1. Разграничение `DEF-01` и `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`
+- Утечка «хранится в Research, том 68» в `GillContextSectionSourcesAndSeriesTail.astro:83` является проявлением канонической строки `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`.
+- Находка `DEF-01` (`DiotrophesDraft.astro:320–324`) имеет **другую причину**: жесткое условие `card.id === 'darrin-patrick'` заблокировало вызов функции `readerLinksForCard(card)` для карточек Дрисколла и Готарда. Это локальный редакционный дефект разметки карточек, а не утечка имени внутреннего каталога. `DEF-01` передаётся в `WORK_QUEUE editorial pass`.
+
+### 4.2. Архитектурный статус `DEF-04` (Chromium PDF Print)
+- Вынесение секции `<FaithfulWitnessSupplement />` за тег `<main>` в `DiotrophesWave11Draft.astro` проверено: это **НЕ дефект разметки**, а документированный разработчиком обход бага Chromium (где вложение в `<main>` приводило к потере 24 из 44 страниц при генерации PDF).
+- Доступность соблюдена через `aria-labelledby`. Статус: **`ACCEPTED ARCHITECTURAL COMPROMISE`**, не требует правок кода.

@@ -279,15 +279,18 @@ $$\text{hex-id} = \text{d9fe9784}_{16} = 3\,657\,340\,804 \implies 3\,657\,340\,
 
 ---
 
-## РАЗДЕЛ G. ЕДИНАЯ МАТРИЦА ПРОБЛЕМ (FORENSIC DEFECT MATRIX)
+## РАЗДЕЛ G. РЕЕСТР ЛОКАЛЬНЫХ НАХОДОК СЛОТА 5 (INTAKE ID SPECIFICATION)
 
-| ID | Проблема | Доказательства (файл, строка) | Root Cause | Статус | Приоритет | Владелец | Связь с MASTER |
-|---|---|---|---|---|---|---|---|
-| **DEF-01** | Супрессия индивидуальных ссылок на источники для кейсов Дрисколла и Готарда в статье «Диотрефы» | `src/components/article-pilots/diotrophes/DiotrophesDraft.astro:320–324` | Частное жесткое условие `card.id === 'darrin-patrick'` без общего вызова `readerLinksForCard` | `CONFIRMED-CURRENT` | **P2** | content/pastor-series | `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` |
-| **DEF-02** | Таблица сравнительного анализа в «Мысленной жизни сердца» не обёрнута в контейнер адаптивной прокрутки | `src/components/article-pilots/myslennaya/MyslennayaBody.astro:71` | Отсутствие `<div class="table-scroll">` вокруг `<table class="manuscript-table">` | `CONFIRMED-CURRENT` | **P2** | content/heart-book | `SYS-STRUCTURED-CONTENT-RESPONSIVE-PRESENTATION` |
-| **DEF-03** | Дублирование SEO-суффикса сайта в метаданных `title` frontmatter двух статей | `src/content/articles/otstuplenie-chto-govorit-bibliya.mdx:2`, `podrostok-za-kadrom-roditelyam-posle-razoblacheniya.mdx:3` | Ручное добавление `\| Господь Бог — Сила Моя` в заголовок источника | `CONFIRMED-CURRENT` | **P3** | content/editorial | `WORK_QUEUE` (Catalog presentation) |
-| **DEF-04** | Размещение раздела «Верные свидетели» вне ориентира `<main>` в статье «Диотрефы» | `src/components/article-pilots/diotrophes/DiotrophesWave11Draft.astro:19`, `DiotrophesDraft.astro:483` | Обход бага печатного движка Chromium (потеря 24 страниц при растянутом `<main>`) | `CONFIRMED-CURRENT` (Known compromise) | **P3** | architecture/print | `SYS-READER-PRINT-EXCLUSION-POLICY-PARITY` |
-| **DEF-05** | Зависимость иллюстраций статьи «Код да Винчи» от внешних серверов Wikimedia Commons | `src/components/article-pilots/kod-da-vinchi/KodDaVinchiSection*.astro` (10 изображений) | Исторический перенос верстки без локализации ассетов в репозитории | `CONFIRMED-CURRENT` | **P3** | media/offline | `ST-CONTENT-AUTHORITY` / `WORK_QUEUE` |
+> **ВАЖНОЕ РАЗГРАНИЧЕНИЕ ПОЛНОМОЧИЙ И ТАКСОНОМИИ:**  
+> Идентификаторы **DEF-01…DEF-05** являются **локальными номерами находок (intake IDs)** данного отчёта, а **НЕ второй MASTER-матрицей**! Каждая находка строго привязана либо к существующей канонической строке `MASTER_BUG_MATRIX.md`, либо к очереди необязательных улучшений `WORK_QUEUE.md`, либо классифицирована как осознанный компромисс / HOLD. Новые строки в MASTER агентом не вносятся; каноническая арифметика MASTER остаётся неизменной (39 активных единиц).
+
+| Intake ID | Проблема | Доказательства (файл, строка) | Классификация AuditRepo | Статус | Приоритет | Единственный следующий владелец |
+|---|---|---|---|---|---|---|
+| **DEF-01** | Супрессия ссылок на источники карточек Дрисколла и Готарда в «Диотрефах» | `src/components/article-pilots/diotrophes/DiotrophesDraft.astro:320–324` | Local intake issue (редакционная доработка) | `CONFIRMED-CURRENT` | **P2** | **WORK_QUEUE editorial pass** (готовый патч в `repairs/`) |
+| **DEF-02** | Таблица сравнительного анализа в «Мысленной жизни сердца» без контейнера прокрутки | `src/components/article-pilots/myslennaya/MyslennayaBody.astro:71` | Local manifestation активной строки `SYS-STRUCTURED-CONTENT-RESPONSIVE-PRESENTATION` (Issue #577) | `CONFIRMED-CURRENT` | **P2** | **Владелец строки `SYS-STRUCTURED-CONTENT-RESPONSIVE-PRESENTATION`** (готовый патч в `repairs/`) |
+| **DEF-03** | Дублирование суффикса бренда `\| Господь Бог` в frontmatter `title` 5 статей MDX | `src/content/articles/otstuplenie-chto-govorit-bibliya.mdx:2`, `podrostok-za-kadrom...mdx:3` | Local intake issue (гигиена метаданных / кандидат в `ST-EDITORIAL`) | `CONFIRMED-CURRENT` | **P3** | **WORK_QUEUE / Product PR** (готовый патч в `repairs/`) |
+| **DEF-04** | Размещение секции дополнения вне `<main>` в статье «Диотрефы» | `src/components/article-pilots/diotrophes/DiotrophesWave11Draft.astro:19` | Осознанный архитектурный компромисс Chromium PDF Print (не дефект кода) | `ACCEPTED ARCHITECTURAL COMPROMISE` | **N/A** | **Владелец тестового сюита печати** (не требует мутации) |
+| **DEF-05** | Ссылки на медиафайлы Wikimedia Commons в «Коде да Винчи» | `src/components/article-pilots/kod-da-vinchi/EvidenceSection.astro:128` | Необязательное улучшение оффлайн-кэша PWA (без доказанного продуктового блокера) | `OPTIONAL ENHANCEMENT / HOLD` | **P3** | **WORK_QUEUE optional / HOLD** |
 
 ---
 
@@ -317,27 +320,56 @@ $$\text{hex-id} = \text{d9fe9784}_{16} = 3\,657\,340\,804 \implies 3\,657\,340\,
 
 ---
 
-## РАЗДЕЛ J. ФИНАЛЬНЫЙ ВЕРДИКТ
+## РАЗДЕЛ J. ФИНАЛЬНЫЙ ВЕРДИКТ И ГРАНИЦЫ АТТЕСТАЦИИ
+
+### ИТОГОВЫЙ СТАТУС АТТЕСТАЦИИ:
+**`PASS within reviewed slot-5 scope, with listed residuals and owner decisions`**
+
+---
+
+### СТРОГИЕ ГРАНИЦЫ ОХВАТА И НЕПРОВЕРЕННЫЕ ЗОНЫ (HONEST BOUNDARIES)
+
+#### 1. Разграничение переписи маршрутов и фактического прочтения
+- **Инвентаризация реестра (114 публичных маршрутов):** Число 114 фиксирует архитектурный контракт публичных поверхностей (`public-surface-registry.js`, `page-ownership.json`), но **НЕ является доказательством того, что весь сайт прочитан и принят целиком**.
+- **Прочитанный сектор Слота 5 (16 маршрутов):** В данном исследовании проведено сплошное построчное чтение **16 маршрутов Группы 5** из 82 статей и глав читательского корпуса.
+- **Непроверенные 66 статей читательского корпуса:** Оставшиеся 66 маршрутов для чтения **НЕ входили** в зону ответственности Слота 5 и подлежат независимой аттестации агентами соответствующих слотов:
+  - *Раздел articles (45 непроверенных статей):* `/articles/20-antisovetov-pastoru/`, `/articles/anatomiya-padeniya-pyat-stadiy/`, `/articles/cerkovnaya-disciplina-vlast-granicy-zashchita/`, `/articles/chto-bibliya-nazyvaet-serdcem/`, `/articles/dzhon-gill-chast-1-chelovek/`, `/articles/dzhon-gill-chast-2-uchenyi/`, `/articles/dzhon-gill-chast-3-ekzeget/`, `/articles/dzhon-gill-chast-4-nasledie/`, `/articles/dzhon-gill-spravochnik/`, `/articles/hermenevtika-ocenka-hristocentrichnoy-propovedi/`, `/articles/kak-hranit-serdce/`, `/articles/kak-menyaetsya-serdce/`, `/articles/krajne-li-isporcheno-serdce-veruyushchego/`, `/articles/lot-istoriya-serdca-posledstviya-vybora/`, `/articles/ne-v-odinochku/`, `/articles/novoe-serdce/`, `/articles/osvobozhdennoe-serdce/`, `/articles/religioznoe-serdce/`, `/articles/rimlyanam-7-kto-etot-chelovek/`, `/articles/serdce-i-duh/`, `/articles/serdce-i-iskushenie/`, `/articles/serdce-i-skorb/`, `/articles/serdce-i-sokrovishche/`, `/articles/serdce-i-telo/`, `/articles/serdce-spravochnik/`, `/articles/skrytye-idoly-serdca/`, `/articles/sovest-sudya-s-kotorym-serdce-torguetsya/`, `/articles/starye-dorozhki-serdca/`, `/articles/strah-bozhij-rabskiy-ili-synovniy/`, `/articles/tma-na-serdce/`, и др.
+  - *Раздел baptisty-rossii (8 непроверенных глав):* `/baptisty-rossii/dva-sezda-1884/`, `/baptisty-rossii/goneniya-i-sovest/`, `/baptisty-rossii/iniciativnaya-gruppa/`, `/baptisty-rossii/peterburgskaya-liniya/`, `/baptisty-rossii/podpolnaya-pechat/`, `/baptisty-rossii/sovetskaya-noch/`, `/baptisty-rossii/spravochnik/`, `/baptisty-rossii/yuzhnaya-shtunda/`.
+  - *Раздел hard-texts (6 непроверенных статей):* `/hard-texts/angely-pod-mrakom-iuda-6-7-2-petra-2/`, `/hard-texts/blagovestie-mertvym-1-petra-4-5-6/`, `/hard-texts/duhi-v-temnice-noi-kreshchenie-pobeda/`, `/hard-texts/kniga-enoha-kotoroy-ne-bylo-kak-raznye-proizvedeniya-stali-korpusom/`, `/hard-texts/mozhno-li-doveryat-1-enohu-kanonicheskiy-audit/`, `/hard-texts/otstuplenie-ot-very-iuda-evreyam-6/`.
+  - *Раздел journal (1 непроверенное досье):* `/journal/dossiers/g3/`.
+  - *Раздел nagornaya (6 непроверенных глав):* `/nagornaya/chast-1/`, `/nagornaya/chast-2/`, `/nagornaya/chast-3/`, `/nagornaya/chast-4/`, `/nagornaya/istochniki/`, `/nagornaya/nakhodki/`.
+- **Непроверенные не-статейные поверхности (33 маршрута):**
+  - Лендинги и хабы (`/`, `/about/`, `/articles/`, `/biografii/`, `/baptisty-rossii/`, `/hard-texts/`, `/journal/`, `/karty/`, `/konfessii/`, `/nagornaya/`, `/updates/`);
+  - Интерактивные карты и атлас (`/karty/*`, `/map/`);
+  - 3D-приложения (`/konfessii/russkij-baptizm/`);
+  - Служебные маршруты (`/search/`, `/404/`, `feed.xml`, `sitemap.xml`).
+
+#### 2. Физические, рантайм и правовые границы (Honest Physical & Rights Boundaries)
+- **Live / Edge Runtime Boundary:** Исследование проводилось на статической сборке исходного кода Product `@ b3b054c3126a1f15f3a4107764127584c44932c0`, а не на сетевом живом рантайме Cloudflare/GitHub Pages. Поведение HTTP-заголовков безопасности (CSP, HSTS) не аттестуется.
+- **Physical Device Boundary:** Проверки выполнялись в виртуальной песочнице Linux x86_64 с headless-эмуляцией, а не на реальных физических смартфонах (iOS Safari / Android Chrome). Тач-жесты и физический скролл требуют ручной верификации на физическом оборудовании.
+- **Rights & Copyright Boundary:** Воспроизведение фрагментов свитка 4Q204 (IAA Plate 189) подчиняется условиям Leon Levy Dead Sea Scrolls Digital Library (требующим отдельного письменного разрешения для публичной печати); авторское право на греческий текст SBLGNT защищено лицензией CC BY 4.0.
+
+---
 
 ### Прямые ответы на контрольные вопросы миссии:
 
-1. **Насколько качественен сайт сейчас?**
-   Сайт представляет собой выдающееся христианское научно-просветительское издание высочайшего академического и пастырского уровня. Баланс догматической строгости, исторической честности и уважения к читателю не имеет аналогов в русскоязычном сегменте интернета.
-2. **Насколько точны его богословские и исторические материалы?**
-   Точность материалов исключительна. В разобранных 16 статьях авторы не уклоняются от сложнейших текстологических узлов (4Q204, Халкидонский орос, *communicatio idiomatum*, канонический статус 1 Еноха, архивы Кальвейта 1869 г., статистика Солтерс-Холла 1719 г.), демонстрируя первоклассную работу с источниками.
-3. **Есть ли системные проблемы литературного уровня?**
-   Системных проблем литературного уровня нет. Язык живой, богатый, свободный от бездумных калек и сухого канцелярита. Искусственных признаков «машинной генерации» не обнаружено; текст написан с глубоким личным пониманием предмета.
+1. **Насколько качественен сайт сейчас в пределах Слота 5?**
+   В пределах проверенных 16 маршрутов сайт демонстрирует первоклассный пастырский и академический уровень. Тексты выверены, свободны от машинных клише и благоговейно передают библейское учение.
+2. **Насколько точны его богословские и исторические материалы в Слоте 5?**
+   Точность высока. Сложные текстологические темы (4Q204, Халкидон, 1689 LBCF, ВСЕХБ 1944 г., Солтерс-Холл 1719 г.) изложены строго по первоисточникам. Выявленные коллегами локальные цитатные отклонения (F1 и F2 Уззиэля-7) зафиксированы как частные редакционные неточности.
+3. **Есть ли системные проблемы литературного уровня в Слоте 5?**
+   Системных проблем прозы не обнаружено.
 4. **Где читательский опыт уступает содержанию?**
-   Читательский опыт локально уступает содержанию в отдельных нюансах верстки таблиц (таблица в `MyslennayaBody` требует адаптивной обёртки) и во внешней зависимости от серверов Викимедиа в одной исторической статье.
+   В статье «Мысленная жизнь сердца» таблица на строке 71 не имеет обёртки `.table-scroll` (DEF-02 в рамках задачи `SYS-STRUCTURED-CONTENT-RESPONSIVE-PRESENTATION`).
 5. **Какие ошибки наиболее опасны?**
-   Наибольшую опасность в исследовательских проектах такого масштаба представляет расхождение между теневыми MDX-черновиками и реально отрисовываемыми Astro-компонентами (`SYS-CONTENT-AUTHORING-PUBLICATION-CONTRACT`), а также потенциальная неполнота ссылок на источники в репутационно чувствительных материалах (устранено в DEF-01).
-6. **Что уже сделано предыдущими агентами?**
-   Предыдущими агентами проделана колоссальная работа по наведению порядка в матрице проблем (MASTER сокращён до 39 активных единиц), созданы строгие контракты маршрутизации (`effective-route-registry`), защищены инварианты владельца и проведена калибровка стандартов E0–E7.
+   Риск расхождения между теневыми MDX и Astro-компонентами (в Слоте 5 чётко идентифицированы 5 канонических MDX, 8 теневых и 3 чистых Astro).
+6. **Что сделано для устранения?**
+   Подготовлены и зафиксированы в `repairs/REPAIR_PROPOSALS.md` готовые патчи для DEF-01, DEF-02, DEF-03.
 7. **Можно ли считать сайт редакционно и продуктово принятым?**
-   Да, в части проверенного сектора группы 5 и ключевых сквозных контрактов продукт находится в состоянии полной содержательной зрелости. Выявленные 5 локальных замечаний носят точечный характер, имеют готовые рецепты устранения и не препятствуют публичному служению издания.
+   **Нет, сайт в целом НЕ может считаться полностью принятым**, поскольку 66 из 82 статей и 33 не-статейные поверхности не проходили аудит в этой сессии. Аттестация выдаётся строго в формулировке: **`PASS within reviewed slot-5 scope, with listed residuals and owner decisions`**.
 
 ---
 *Отчёт составлен и подписан:*
-**ARENA-SUPER-MAX-EXPERT-SLOT5** (Агент «Веритас-5»)
-2026-12-01
+**ARENA-SUPER-MAX-EXPERT-SLOT5** (Агент «Веритас-5»)  
+2026-12-01  
 *Soli Deo Gloria.*
