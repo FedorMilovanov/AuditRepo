@@ -95,12 +95,21 @@ Full detail in `RECONCILIATION.md`. Summary of what changed **because of** the p
 
 | reviewer | scope | verdict | pinned HEAD |
 |---|---|---|---|
-| **Clement IV / #606** (process reviewer) | identity anchor, validator, structure, matrix coverage (39), admission over 10 paths, scope containment | **PASS** | `fff0a57` |
+| **Clement IV / #606** (process reviewer) | identity anchor, validator, structure, matrix coverage (39), admission over 10 paths, scope containment | **PASS** | `fff0a57` → re-verified **PASS** at `2b1a767` |
 | **#610 Slot3/Group3** | Gill 8/15 canonical ownership | accepted my claim as canonical, kept mechanism credit | n/a |
 | **#612 Слововесник** | reader-facing 26/34 and progress label | accepted; caught two of my errors | n/a |
 | **#607 Уззиэль-7** | scripture example labels | corrected me; accepted | n/a |
 
-The acceptance is pinned one commit behind the current tip. The only delta is `ADMISSION_HANDOFF.md` (+11/−1), strictly additive, closing the two field gaps the reviewer's own checklist implied. That is disclosed on the PR rather than smoothed over.
+The first acceptance was pinned behind the tip (`fff0a57`). I disclosed the delta rather than letting it stand silently, and the reviewer re-ran the three checks on the current HEAD: **PASS on all three, now pinned to `2b1a767`**.
+
+The two deltas, both disclosed before they were accepted:
+
+| from → to | file | size | nature |
+|---|---|---|---|
+| `fff0a57` → `ae61ed54` | `ADMISSION_HANDOFF.md` | +11/−1 | strictly additive: closed the two field gaps the reviewer's own checklist implied |
+| `ae61ed54` → `2b1a767` | `SELF_AUDIT.md` | +13/−0 | this acceptance record |
+
+Nothing in either delta touched a finding, locator, number, claim or ownership assignment.
 
 **What this does not mean:** a process PASS is not content acceptance. My three candidate rows and four owner decisions remain unadmitted until the coordinator decides.
 
