@@ -8,6 +8,7 @@
 **date:** 2026-12-01
 **environment:** Linux sandbox, git clone Product в read-only режиме, node/python3 для read-only диагностик; браузерные/production-live пробы НЕ выполнялись
 **report_type:** source-audit
+Evidence anchor: Product main SHA b3b054c3126a1f15f3a4107764127584c44932c0; AuditRepo report HEAD SHA 2247029d3f2313a4b184db9263fc32dd2849e300; corpus evidence quote-audit-results.json
 
 > Граница режима: Product-репозиторий не изменялся (0 коммитов, 0 файлов). Все артефакты — только в AuditRepo.
 > Proof states: PASS / FAIL / UNPROVEN / N/A; текущая применимость — CONFIRMED-CURRENT / FIXED-CURRENT / STALE-ON-CURRENT-HEAD / PARTIAL/NARROWED.
