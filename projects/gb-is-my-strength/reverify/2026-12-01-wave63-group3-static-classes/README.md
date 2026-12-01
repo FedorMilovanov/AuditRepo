@@ -38,3 +38,47 @@ series rails). Not a sitewide pattern.
 Repair direction: render a `<span>`/`<div>` with `aria-current="true"`, or keep
 the `<a>` and give it a real self-href. The rail already knows the slug, so
 neither is expensive — but the choice belongs to the rail owner.
+
+
+# Wave 64 — citation integrity (same report)
+
+Extends the same pass to the source/citation layer across all 114 routes.
+
+## Measured clean
+
+| class | extent | result |
+|---|---|---|
+| `/articles/*` with zero external citations | 56 | 0 |
+| external URLs sitewide | 1 485 across 264 hosts | — |
+| `href="#source-…"` anchors resolving to a real `<li id>` | 606 | 0 broken |
+| one route citing the same work under `www.` **and** bare host | 114 | 0 |
+| `/articles/steven-lawson-…/` bibliography | 57 entries | IDs are stable identities, display numbers `n` are 1…57 monotonic with no gaps or duplicates; **51 of 57 id numbers differ from the display number by design** (`LAW-26` is display #4) |
+
+The last row is worth stating explicitly because it looks like a defect and is
+not: `sourceRegistry.ts` carries `id` (stable, never renumbered) and `n`
+(display order). Any future audit that compares `LAW-nn` to the rendered number
+will produce 51 false positives.
+
+## Finding: cross-route host-spelling drift (P3, editorial)
+
+Seven routes cite the same host under two spellings, and one work is reachable
+under both:
+
+| route | hosts |
+|---|---|
+| `/articles/krajne-li-isporcheno-serdce/` | `ccel.org` + `www.ccel.org` |
+| `/articles/podrostok-za-kadrom-chto-delat-tserkvi/` | idem |
+| `/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/` | idem |
+| `/articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya/` | idem |
+| `/articles/vzroslyy-rebenok-ushel-kontakt-pokayanie-vozvrashchenie/` | idem |
+| `/baptisty-rossii/vsehib-1944/` | `mbchurch.ru` + `www.mbchurch.ru` |
+| `/hard-texts/otstuplenie-ot-very-iuda-evreyam-6/` | `biblehub.com` + `www.biblehub.com`, `ccel.org` + `www.ccel.org` |
+
+Across the whole corpus this is 4 hosts (`ccel.org`, `biblehub.com`,
+`kregel.com`, `mbchurch.ru`). It is not a broken link — both spellings serve —
+but it defeats URL-level deduplication, so the same Owen chapter can enter an
+exports/analytics inventory twice. `/articles/podrostok-za-kadrom-dvoynaya-zhizn/`
+and `/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/` cite the
+same Owen page under different spellings in two sibling articles.
+
+No ownership found in `verified/` or `WORK_QUEUE.md`.
