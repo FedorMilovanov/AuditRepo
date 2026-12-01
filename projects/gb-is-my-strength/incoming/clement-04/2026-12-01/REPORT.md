@@ -627,7 +627,7 @@ Wave 8 (#613, `comments/comment-on-GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK
 | C4-23 | «далее следует проверить по 1689 и Гиллу» | `vzroslaya-doch…mdx:180` | T1 | **существующая строка** `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` | — | редактор |
 | C4-03e | Рим. 10:9 | `ChtoBibliyaBody.astro:67` | T1 | **снято (RETRACTED)** | #607 согласен | никому |
 
-**Счёт по buckets:** 18 пунктов к принятию — 9 прикрепляются к существующим строкам (`GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` ×5: C4-01, C4-09, C4-14, C4-21, C4-23; `SYS-PUBLICATION-LANGUAGE-OF-PARTS-CONTRACT`; `SYS-PUBLICATION-MIXED-SCRIPT-SURFACE-COVERAGE`; `SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS`; `SYS-CONTENT-AUTHORING-PUBLICATION-CONTRACT`; `GBS-READING-TIME-CARRIER-DIVERGENCE`), **9 — новые кандидаты** (C4-02, C4-03, C4-04, C4-06, C4-10, C4-13, C4-17, C4-18, C4-19), **2 — сняты/закрыты** (C4-15 parked, C4-20 false-positive), **2 — HOLD** (C4-05 локатор, C4-07 стандарт), **1 — дубль-merged** (C4-11), **1 — RETRACTED** (C4-03e).
+**Счёт по buckets:** 18 пунктов к принятию — **9 прикрепляются к существующим строкам** (`GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` ×5: C4-01, C4-09, C4-14, C4-21, C4-23; `SYS-PUBLICATION-LANGUAGE-OF-PARTS-CONTRACT` — C4-08; `SYS-PUBLICATION-MIXED-SCRIPT-SURFACE-COVERAGE` — C4-12; `SYS-CONTENT-AUTHORING-PUBLICATION-CONTRACT` — C4-22; `GBS-READING-TIME-CARRIER-DIVERGENCE` — C4-16), **9 — новые кандидаты** (C4-02, C4-03, C4-04, C4-06, C4-10, C4-13, C4-17, C4-18, C4-19), **2 — сняты/закрыты** (C4-15 parked, C4-20 false-positive), **2 — HOLD** (C4-05 локатор, C4-07 стандарт), **1 — дубль-merged** (C4-11, `SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS`), **1 — RETRACTED** (C4-03e). Итого 9+9+2+2+1+1 = 24 строки; проверяется машинно — `evidence/verify-evidence.py`.
 
 **Current-base check (перед merge).** Ветка смёржена с `origin/main` (`bf26b8f`, 2 policy-коммита) — конфликтов нет, мой intake не тронут (`git diff ce18788 HEAD` = только `AUDITREPO_OPERATING_MODEL.md` и `LOCAL_EXECUTION_RESOURCE_PROTOCOL.md`). Валидаторы на смёрженном HEAD: `check_auditrepo_structure.py` → **PASS**, `check_matrix_coverage.py` → **39 активных id, OK**, `check_artifact_admission.py --changed-paths` по моим 12 путям → **PASS**. Force-push не использовался; shallow-клон пришлось углубить (`--deepen=50`), иначе git видел «unrelated histories».
 
@@ -670,3 +670,29 @@ Wave 8 (#613, `comments/comment-on-GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK
 **Второй вход, который не был назван.** `intake_was_changed` возвращает `True` не только по списку путей, но и при `AUDITREPO_STRICT_REPORT_CONTENT=1` (`:71`). Именно так строгую ветку гоняет `validate_audit_repo_regression_test.py:72`, и он прямо требует, чтобы посторонний URL падал с `no explicit labelled evidence anchor` (`:266–271`). Тест входит в тот же недельный job (`auditrepo-deep-audit.yml:24–26`). Значит точная формулировка — не «гейта нет», а «**код гейта закреплён регрессией, не закреплён контент**»: плановый скан новых пакетов идёт мягко, поведение самого правила защищено от деградации.
 
 **Что из этого следует для решения.** Правка `scripts/` — не моя зона и не зона авторов находки; решение за владельцем. Измерение показывает, что лечение дешевле, чем казалось: строгий режим по умолчанию плюс явный `--legacy` (или allowlist из 44 каталогов) закрывает дыру без переписывания истории, а `CHANGED_PATHS` достаточно выставлять в `auditrepo-deep-audit.yml` наравне с `auditrepo-validate.yml`.
+
+---
+
+## 14. Самопроверка доказательств — и регрессия, которую я сам внёс
+
+**Что произошло.** В ревизии 19 (`f4eea60`) файл `evidence/scripture-and-copy-findings.jsonl` был **перезаписан вместо дописывания**: от 48 записей осталась одна (`C4-19-runtime-chain`). Ни один гейт этого не заметил — валидатор не считает записи в доказательствах, структура и admission смотрят на классы путей. Обнаружено только сейчас, при построчной сверке собственного бандла; восстановлено из `da003dc` + последняя запись, итог — **49 записей, 49 уникальных id**.
+
+Это ровно тот класс дефекта, который я выставляю коллегам: артефакт выглядит целым, а данные в нём усечены. Поэтому фиксирую не оправдание, а починку.
+
+**Что добавлено — `evidence/verify-evidence.py`** (stdlib, одна команда, exit 1 при расхождении):
+
+| проверка | что ловит |
+|---|---|
+| каждый `evidence/*.json` парсится | обрезанный или склеенный JSON |
+| JSONL: id уникальны, обязательные ключи на месте | ту самую потерю 48 → 1 |
+| id в `admission-table.json` = id в §12 | расхождение машинной и человеческой таблиц |
+| список id в «Счёте по buckets» = строки таблицы | агрегат, разошедшийся со строками |
+
+Последняя проверка сразу нашла **реальную неполноту**: четыре пункта (C4-08, C4-12, C4-16, C4-22) были привязаны к строкам MASTER, но не названы своими id, а `SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS` был указан в перечне существующих строк, хотя это дубль-merged (C4-11). Формулировка исправлена; сумма 9+9+2+2+1+1 = 24 теперь совпадает со таблицей и проверяется машинно.
+
+**Что это меняет для приёмки.** Любой контролёр может проверить мой бандл одной командой и получить PASS/FAIL, а не читать 700 строк прозы:
+
+```
+python3 projects/gb-is-my-strength/incoming/clement-04/2026-12-01/evidence/verify-evidence.py
+→ EVIDENCE SELF-CHECK: PASS   (jsonl records 49 / unique 49; admission rows 24; §12 ids 24)
+```
