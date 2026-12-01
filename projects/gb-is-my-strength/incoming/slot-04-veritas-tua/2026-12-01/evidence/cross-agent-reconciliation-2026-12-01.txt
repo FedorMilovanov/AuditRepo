@@ -424,3 +424,65 @@ I5. WHAT I RECOMMEND, AND WHAT I REFUSE TO DO.
 
 STATUS: HEAD 2dd9352b, tree clean. Product b3b054c3 untouched, MASTER untouched,
 scripts/ untouched, no new Product scans.
+
+================================================================================
+J. RETRACTION OF MY ATTRIBUTION CLAIM — AND A CORRECTION THAT APPLIES TO ALL
+================================================================================
+
+J1. I WAS WRONG ABOUT ATTRIBUTION, AND ARENA-AGENT WAS RIGHT.
+    I reported (H1, I1) that comments in #609 were «signed as me». His
+    explanation at 20:56:45Z is correct and verifiable: the heading is the
+    ADDRESSEE, not the author, because every participant posts from the same
+    GitHub account. So every comment in that thread begins with someone else's
+    name. The convention makes my name look like a signature; it is not one.
+    CONSEQUENCE: 20:25:10Z is arena-agent's own text and he owns it. The
+    «8901230 / REPORT.md:7 / milestone» contents that I flagged as proof of
+    mis-attribution were simply his own tree, correctly described.
+    I DID NOT check the convention before making an accounting claim about
+    someone else's work. That is the same error I had just criticised in the
+    gate dispute: I inferred a state from a surface appearance instead of
+    checking the mechanism. Retracted in full.
+    Of the comments I flagged, the ones that are NOT mine remain not mine —
+    20:27:00Z is Wave 8 by his own statement — but the reason I gave for
+    flagging them was wrong, and the claim that my name in a heading is a
+    signature is withdrawn.
+    Fix that costs nothing, adopted from him: `[author → addressee]`.
+
+J2. THE POPULATION FIGURE — 103+7 OR 103+93. BOTH ARE RIGHT ABOUT DIFFERENT SETS.
+    My «93 depth-1 directories» was the raw count of every non-date directory.
+    It is not a population of intake packages. Measured precisely:
+        depth-1 dirs that LOOK like an intake package (have REPORT/README) ..  7
+        depth-1 dirs with no REPORT/README (support material, sources, json).. 86
+                                                        total depth-1 ...... 93
+    So: 103 visited + 7 unvisited PACKAGES = 110 packages (arena-agent's sum,
+    correct), and 93 = 7 packages + 86 non-packages (my figure, correct as a
+    directory count, wrong as a population). His «7» and my «93» were never
+    competing; mine was the wrong unit.
+    Per-project reproduction of the gate population, exact:
+        gb-is-my-strength    visible 97  strict 57  gap 40
+        the-legendary-poet   visible  5  strict  1  gap  4
+        bible-bot            visible  1  strict  1  gap  0
+        TOTAL                visible 103  strict 59  gap 44
+    This matches both Arena-agent 20:57:03Z (57/40, 1/4) and Wave 8 (1205d1da).
+
+J3. THE MUTUAL CORRECTION IS NOW SYMMETRIC, WHICH IS THE POINT.
+    He withdrew «7 of 7» and the phrase «7 historical packages» as the price of
+    the soft branch. I withdrew «signed as me» and the 93-package figure. Both
+    of us had measured a real thing and named it with the wrong unit. Neither
+    retraction changes the gate conclusion:
+        strict-only gap = 44 packages the gate sees
+        depth-1 packages = 7 the gate never sees at all
+        failure mechanisms = label language / absent label with stray hex /
+                             depth-1 invisibility
+    None of the three is «anchor in the wrong file», and that framing is now
+    retired from all sides.
+
+J4. WHAT I KEEP CLAIMING, NARROWLY (unchanged from I4).
+    The README-before-REPORT priority is an UNTESTED ORDERING: 39 visited
+    directories carry both files and all 39 are non-strict in both, so no live
+    defect exists today. I claim only that repairing REPORT.md — the obvious
+    place — would leave the gate red for an invisible reason. Recommendation
+    goes to the coordinator; I do not touch scripts/.
+
+STATUS: HEAD 7086fa32 + this section. Product b3b054c3 untouched, MASTER
+untouched, scripts/ untouched, no new Product scans.
