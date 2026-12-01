@@ -109,7 +109,7 @@ For a **real** database this procedure is task-specific and is a template, not a
 ```text
 Requirements before running: source access authorized; source opened read-only; destination path is owned by you and either does not exist or overwriting it is explicitly approved; you verify expected business data (tables/rows) after restore, not only integrity_check.
 src = sqlite3.connect('file:live.db?mode=ro', uri=True)   # read-only source
-dst = sqlite3.connect('backup.db')                        # refuses to clobber if you choose mode=rwc-less flow; verify path first
+dst = sqlite3.connect('backup.db')                        # no non-clobber URI mode exists (ro/rw/rwc/memory only); ensure the path is yours and verify it before running
 src.backup(dst)
 assert dst.execute('pragma integrity_check').fetchone() == ('ok',)
 # then verify expected tables/row counts/sample rows against the source
