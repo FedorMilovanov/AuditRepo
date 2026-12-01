@@ -149,6 +149,54 @@ def measure(root: pathlib.Path, ns: dict) -> dict:
     }
 
 
+def off_depth(root: pathlib.Path) -> dict:
+    """Directories the traversal cannot see, split by what they look like.
+
+    `incoming.glob('*/*')` only reaches depth 2. Anything sitting directly in
+    `incoming/` is invisible to the anchor rule. Two different severities live
+    there: archived report folders (a coverage gap, no identity file expected)
+    and date-named folders that look like a live intake but carry no
+    README/REPORT at all (a package that was never properly created).
+    """
+    rows = []
+    for proj in sorted((root / 'projects').iterdir()):
+        inc = proj / 'incoming'
+        if not inc.is_dir():
+            continue
+        for d in sorted(inc.iterdir()):
+            if not d.is_dir():
+                continue
+            has_readme = (d / 'README.md').is_file()
+            has_report = (d / 'REPORT.md').is_file()
+            has_date_subdir = any(
+                child.is_dir() and DATE_DIR_RE.match(child.name)
+                for child in d.iterdir()
+            )
+            record = {
+                'path': d.relative_to(root).as_posix(),
+                'date_named': bool(DATE_DIR_RE.match(d.name)),
+                'has_date_subdir': has_date_subdir,
+                'has_identity_file': has_readme or has_report,
+                'files': sorted(
+                    p.name for p in d.iterdir() if p.is_file()
+                )[:5],
+            }
+            rows.append(record)
+    date_named = [r for r in rows if r['date_named']]
+    # Normal layout is incoming/<agent>/<date>; a depth-1 directory with no
+    # date subdirectory is off-layout and therefore never traversed.
+    off_layout = [r for r in rows if not r['has_date_subdir']]
+    return {
+        'depth1_dirs_total': len(rows),
+        'date_named_total': len(date_named),
+        'date_named_without_identity': [
+            r for r in date_named if not r['has_identity_file']
+        ],
+        'off_layout_total': len(off_layout),
+        'off_layout': off_layout,
+    }
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--json', dest='json_out')
@@ -165,6 +213,7 @@ def main(argv=None) -> int:
         'rule_selector': rule_selector_facts(source),
         'workflows': workflow_facts(root),
         'population': measure(root, ns),
+        'off_depth': off_depth(root),
         'reading': {
             'mechanism_confirmed': 'soft fallback accepts any 7-40 char hex string or any URL',
             'scheduled_job_is_soft':
@@ -187,6 +236,11 @@ def main(argv=None) -> int:
     print(f"  strict anchor OK       : {pop['strict_anchor_ok']}")
     print(f"  strict anchor FAIL     : {pop['strict_anchor_fail']}  {pop['strict_fail_by_project']}")
     print(f"  soft anchor FAIL       : {pop['soft_anchor_fail']}")
+    off = data['off_depth']
+    print(f"depth-1 dirs total: {off['depth1_dirs_total']};"
+          f" off-layout (no date subdir, never traversed): {off['off_layout_total']}")
+    for r in off['date_named_without_identity']:
+        print(f"  DATE-NAMED WITHOUT IDENTITY: {r['path']}  files={r['files']}")
     print(f"workflows setting AUDITREPO_CHANGED_PATHS_FILE      : {data['workflows']['sets_changed_paths']}")
     print(f"workflows setting AUDITREPO_STRICT_REPORT_CONTENT   : {data['workflows']['sets_strict_report_content']}")
 

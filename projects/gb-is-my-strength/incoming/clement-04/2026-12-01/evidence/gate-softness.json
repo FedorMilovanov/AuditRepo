@@ -110,6 +110,106 @@
     ],
     "soft_fail_dirs": []
   },
+  "off_depth": {
+    "depth1_dirs_total": 94,
+    "date_named_total": 1,
+    "date_named_without_identity": [
+      {
+        "path": "projects/the-legendary-poet/incoming/2026-11-26",
+        "date_named": true,
+        "has_date_subdir": false,
+        "has_identity_file": false,
+        "files": [
+          "chat-execution-retrospective.md"
+        ]
+      }
+    ],
+    "off_layout_total": 8,
+    "off_layout": [
+      {
+        "path": "projects/gb-is-my-strength/incoming/reader-controls-current-head-audit-2026-08-05",
+        "date_named": false,
+        "has_date_subdir": false,
+        "has_identity_file": true,
+        "files": [
+          "CHECK_LEDGER.md",
+          "CLASSIFICATION.md",
+          "REPORT.md"
+        ]
+      },
+      {
+        "path": "projects/gb-is-my-strength/incoming/search-deep-audit-2026-08-04",
+        "date_named": false,
+        "has_date_subdir": false,
+        "has_identity_file": true,
+        "files": [
+          "PASS2_DEEPENING.md",
+          "PASS2_PROBE.json",
+          "PASS3_SCRIPTURE_SEARCH.md",
+          "PASS4_CONTRACT_PROBE.json",
+          "PASS4_SEARCH_CONTRACT_A11Y.md"
+        ]
+      },
+      {
+        "path": "projects/gb-is-my-strength/incoming/tts-deep-current-head-audit-2026-08-04",
+        "date_named": false,
+        "has_date_subdir": false,
+        "has_identity_file": true,
+        "files": [
+          "CLOSURE.md",
+          "FINAL-VALIDATION.md",
+          "REPORT.md"
+        ]
+      },
+      {
+        "path": "projects/gb-is-my-strength/incoming/tts-delivery-architecture-verification-2026-07-08",
+        "date_named": false,
+        "has_date_subdir": false,
+        "has_identity_file": true,
+        "files": [
+          "REPORT.md",
+          "SOURCE_V10_GPT55.md",
+          "SOURCE_V12_GPT55.md"
+        ]
+      },
+      {
+        "path": "projects/gb-is-my-strength/incoming/tts-quality-audit-2026-07-07",
+        "date_named": false,
+        "has_date_subdir": false,
+        "has_identity_file": true,
+        "files": [
+          "REPORT.md"
+        ]
+      },
+      {
+        "path": "projects/gb-is-my-strength/incoming/tts-quality-audit-2026-07-08-arena-agent-cleanup",
+        "date_named": false,
+        "has_date_subdir": false,
+        "has_identity_file": true,
+        "files": [
+          "REPORT.md"
+        ]
+      },
+      {
+        "path": "projects/gb-is-my-strength/incoming/vosk-tts-integration-2026-07-06",
+        "date_named": false,
+        "has_date_subdir": false,
+        "has_identity_file": true,
+        "files": [
+          "REPORT.md"
+        ]
+      },
+      {
+        "path": "projects/the-legendary-poet/incoming/2026-11-26",
+        "date_named": true,
+        "has_date_subdir": false,
+        "has_identity_file": false,
+        "files": [
+          "chat-execution-retrospective.md"
+        ]
+      }
+    ]
+  },
   "reading": {
     "mechanism_confirmed": "soft fallback accepts any 7-40 char hex string or any URL",
     "scheduled_job_is_soft": "auditrepo-deep-audit.yml runs validate_audit_repo.py without AUDITREPO_CHANGED_PATHS_FILE, so the weekly scan uses the soft rule",
