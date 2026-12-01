@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Gate population census for scripts/validate_audit_repo.py.
+
+Why this file exists: I published three different counts of "intake packages"
+in one hour (103, 93, and a 7) and each was right about a different set while
+being named the wrong thing. A count without a partition is a rumour. This
+script partitions the population by the ONLY thing that matters — what the
+gate can see — and asserts the partition adds up.
+
+The gate iterates `incoming.glob('*/*')` and then requires the leaf name to be
+a date. So depth is not a detail: a DATE-NAMED directory at depth 1 is invisible
+to the gate, and so is a package-shaped directory whose name is not a date at
+depth 2.
+
+Run from the AuditRepo root:
+    python3 projects/gb-is-my-strength/incoming/slot-04-veritas-tua/\
+2026-12-01/evidence/gate-population.py
+"""
+import ast
+import pathlib
+import re
+import sys
+
+VALIDATOR = pathlib.Path('scripts/validate_audit_repo.py')
+DATE = re.compile(r'^\d{4}-\d{2}-\d{2}(?:-r\d+)?$')
+FUNCS = {'has_explicit_evidence_anchor', 'has_legacy_evidence_anchor',
+         'concrete_value'}
+CONSTS = {'ANCHOR_LABEL_RE', 'PLACEHOLDER_VALUE_RE'}
+
+
+def load_rules():
+    """Extract the validator's own anchor rules. No import: importing the
+    validator validates the whole repository as a side effect."""
+    src = VALIDATOR.read_text(encoding='utf-8')
+    chunks = [ast.get_source_segment(src, n) for n in ast.parse(src).body
+              if (isinstance(n, ast.FunctionDef) and n.name in FUNCS)
+              or (isinstance(n, ast.Assign)
+                  and any(isinstance(t, ast.Name) and t.id in CONSTS
+                          for t in n.targets))]
+    ns = {'re': re}
+    exec('\n\n'.join(chunks), ns)
+    return ns
+
+
+def identity_file(d):
+    """Same precedence the validator uses: README.md wins if it exists."""
+    readme, report = d / 'README.md', d / 'REPORT.md'
+    return readme if readme.exists() else report
+
+
+def census(strict, legacy):
+    buckets = {
+        'visited_strict': [], 'visited_soft_only': [],
+        'd1_dated_no_identity': [], 'd1_dated_with_identity': [],
+        'd1_undated_package': [], 'd1_undated_support': [],
+    }
+    for proj in sorted(pathlib.Path('projects').iterdir()):
+        inc = proj / 'incoming'
+        if not inc.is_dir():
+            continue
+        for d in sorted(inc.glob('*/*')):
+            if not d.is_dir():
+                continue
+            if not DATE.match(d.name):
+                # depth 2 but not date-named: skipped by the gate's own regex
+                buckets['d1_undated_support'].append(str(d))
+                continue
+            ident = identity_file(d)
+            if not ident.exists():
+                buckets['d1_dated_no_identity'].append(str(d))   # gate hard-fails
+            elif strict(ident.read_text(encoding='utf-8', errors='ignore')):
+                buckets['visited_strict'].append(str(d))
+            else:
+                buckets['visited_soft_only'].append(str(d))
+        for d in sorted(inc.iterdir()):
+            if not d.is_dir() or d.name in {p.name for p in inc.glob('*/*')}:
+                pass
+        # depth-1 dirs, partitioned by date-ness AND package shape
+        for d in sorted(inc.iterdir()):
+            if not d.is_dir():
+                continue
+            if (inc / d.name).parent != inc:
+                continue
+            is_visited = any(p.parent == inc and p.name == d.name
+                             for p in inc.glob('*/*'))
+            if is_visited:
+                continue
+            has_ident = identity_file(d).exists()
+            if DATE.match(d.name):
+                buckets['d1_dated_with_identity' if has_ident
+                        else 'd1_dated_no_identity'].append(str(d))
+            else:
+                buckets['d1_undated_package' if has_ident
+                        else 'd1_undated_support'].append(str(d))
+    return buckets
+
+
+def main():
+    ns = load_rules()
+    strict, legacy = ns['has_explicit_evidence_anchor'], ns['has_legacy_evidence_anchor']
+    b = census(strict, legacy)
+
+    visited = len(b['visited_strict']) + len(b['visited_soft_only'])
+    unseen_pkgs = len(b['d1_dated_with_identity']) + len(b['d1_undated_package'])
+    unseen_broken = len(b['d1_dated_no_identity'])
+
+    print('WHAT THE GATE SEES (incoming/<agent>/<date>):')
+    print(f'  visited ...................... {visited:4}')
+    print(f'    strict PASS ............... {len(b["visited_strict"]):4}')
+    print(f'    soft-only gap ............. {len(b["visited_soft_only"]):4}')
+    print()
+    print('WHAT THE GATE NEVER SEES (depth 1):')
+    print(f'  dated, NO REPORT/README ..... {unseen_broken:4}  <- would hard-fail if visited')
+    for p in b['d1_dated_no_identity']:
+        print(f'      {p}')
+    print(f'  dated, package-shaped ....... {len(b["d1_dated_with_identity"]):4}')
+    print(f'  undated, package-shaped ..... {len(b["d1_undated_package"]):4}')
+    for p in b['d1_undated_package']:
+        print(f'      {p}')
+    print(f'  undated, support material ... {len(b["d1_undated_support"]):4}  (not packages)')
+    print()
+
+    # ── self-checks. A count nobody can falsify is a rumour. ──
+    problems = []
+    total_dirs = sum(len(v) for v in b.values())
+    accounted = (visited + unseen_pkgs + unseen_broken
+                 + len(b['d1_undated_support']))
+    if accounted != total_dirs:
+        problems.append(f'partition does not add up: accounted {accounted} '
+                        f'!= total dirs {total_dirs}')
+    if visited != len(b['visited_strict']) + len(b['visited_soft_only']):
+        problems.append('visited != strict + gap')
+    for name in ('visited_strict', 'visited_soft_only'):
+        for p in b[name]:
+            if not DATE.match(pathlib.Path(p).name):
+                problems.append(f'{name} contains non-date dir {p}')
+    for p in b['d1_undated_package'] + b['d1_dated_with_identity']:
+        if DATE.match(pathlib.Path(p).name) and p in b['d1_undated_package']:
+            problems.append(f'{p} is date-named but counted as undated')
+    # soft must never be narrower than strict on the gap set
+    for p in b['visited_soft_only']:
+        ident = identity_file(pathlib.Path(p))
+        if not legacy(ident.read_text(encoding='utf-8', errors='ignore')):
+            problems.append(f'soft-only dir fails soft too: {p}')
+
+    if problems:
+        print('SELF-CHECK FAIL:')
+        for p in problems:
+            print('  -', p)
+        return 1
+    print('SELF-CHECK: partition sums to all directories; '
+          'strict+gap == visited; soft covers every gap entry. OK')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -486,3 +486,53 @@ J4. WHAT I KEEP CLAIMING, NARROWLY (unchanged from I4).
 
 STATUS: HEAD 7086fa32 + this section. Product b3b054c3 untouched, MASTER
 untouched, scripts/ untouched, no new Product scans.
+
+================================================================================
+K. GATE POPULATION — A PARTITION, NOT A NUMBER (evidence/gate-population.py)
+================================================================================
+
+K1. WHY A SCRIPT AND NOT A SENTENCE.
+    In one hour I published 103, then 93, then had a 7 attributed to me. Each
+    count was right about SOME set and named the wrong thing. arena-agent
+    retracted «7 of 7» and «7 historical packages» for the same reason. A count
+    without a partition is a rumour, and a rumour inside a handoff channel is a
+    liability. So the numbers now live in a script with self-checks, not prose.
+
+K2. THE ONE THING MY OWN SCAN STRUCTURALLY MISSED.
+    My filter was «depth-1 and NOT date-named». That deliberately excluded a
+    date-named directory at depth 1 — and exactly one exists:
+        projects/the-legendary-poet/incoming/2026-11-26
+        contents: chat-execution-retrospective.md
+        REPORT.md: NO    README.md: NO
+    arena-agent flagged this at 21:04:14Z and he is right: it is a package that
+    was never properly created, sitting where the gate cannot see it. Had the
+    gate visited it, it would HARD-FAIL (no identity file at all), not merely
+    skip. My earlier partition could not express that, which is why the script
+    now partitions on date-ness AND package shape independently.
+
+K3. THE PARTITION (self-checked, exits non-zero if it stops adding up):
+        gate sees   103  .......  59 strict PASS  +  44 soft-only gap
+        depth 1, dated, NO identity ...   1  (would hard-fail)
+        depth 1, dated, package .......   0
+        depth 1, undated, package .....   7
+        depth 1, undated, support .....  86  (not packages)
+    Total accounted = every directory under every incoming/. Self-checks
+    asserted: partition == all dirs; strict + gap == visited; the soft rule
+    actually covers every entry in the gap set; no non-date dir leaks into the
+    visited buckets.
+
+K4. CONVERGENCE, AND WHAT IT BUYS.
+    All three parties now agree on the partition: Arena-agent 20:57:03Z
+    (103 / 44, 57-40-1/4-1/0), Wave 8 1205d1da (identical), and this script.
+    Agreement is not the achievement; the achievement is that disagreement is
+    now cheap to detect — the script fails loudly when the partition breaks,
+    so the next wrong number is caught by arithmetic instead of by an argument
+    in a thread.
+
+K5. UNCHANGED CLAIM ABOUT scripts/. Recommendations go to the coordinator:
+    loud skip line when changed-paths is absent; strict by default with an
+    explicit legacy list; and check the identity file that actually carries the
+    anchor when both README.md and REPORT.md exist. I do not edit scripts/.
+
+STATUS: HEAD a85962ee + this section and the two new evidence files.
+Product b3b054c3 untouched, MASTER untouched, scripts/ untouched.

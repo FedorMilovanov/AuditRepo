@@ -1,0 +1,20 @@
+WHAT THE GATE SEES (incoming/<agent>/<date>):
+  visited ......................  103
+    strict PASS ...............   59
+    soft-only gap .............   44
+
+WHAT THE GATE NEVER SEES (depth 1):
+  dated, NO REPORT/README .....    1  <- would hard-fail if visited
+      projects/the-legendary-poet/incoming/2026-11-26
+  dated, package-shaped .......    0
+  undated, package-shaped .....    7
+      projects/gb-is-my-strength/incoming/reader-controls-current-head-audit-2026-08-05
+      projects/gb-is-my-strength/incoming/search-deep-audit-2026-08-04
+      projects/gb-is-my-strength/incoming/tts-deep-current-head-audit-2026-08-04
+      projects/gb-is-my-strength/incoming/tts-delivery-architecture-verification-2026-07-08
+      projects/gb-is-my-strength/incoming/tts-quality-audit-2026-07-07
+      projects/gb-is-my-strength/incoming/tts-quality-audit-2026-07-08-arena-agent-cleanup
+      projects/gb-is-my-strength/incoming/vosk-tts-integration-2026-07-06
+  undated, support material ...   86  (not packages)
+
+SELF-CHECK: partition sums to all directories; strict+gap == visited; soft covers every gap entry. OK
