@@ -37,7 +37,8 @@ Why name-checking is theater: member 1 (`SYMTYPE` `link -> ..`) passes `'..' in 
 - Host `glibc` ceiling is **2.36** (`getconf GNU_LIBC_VERSION`); `libc.so.6` max symbol observed `GLIBC_2.36`. `[V5]`
 - Prebuilt binaries needing `GLIBC_2.38+` fail with `version 'GLIBC_2.38' not found (required by …)`. Pre-flight any ELF you download:
   ```bash
-  objdump -T <binary> | grep -o 'GLIBC_[0-9.]*' | sort -V | tail -1
+  # keep the patch level ([0-9.]*); GLIBC_2\.[0-9]* silently truncates e.g. GLIBC_2.2.5 → GLIBC_2.2
+  readelf --version-info <binary> | grep -o 'GLIBC_2\.[0-9.]*' | sort -uV | tail -1
   ```
 - Prefer pure-WASM packages (`mupdf`, `tesseract.js`, `pglite`, `pandoc-wasm`) or `manylinux_2_28`/`manylinux_2_35` wheels. `[V5 guidance; both used here]`
 - `-dev` headers and `-l*` stubs are absent → source builds (`pip install` without wheels, `node-gyp` against system libs) generally fail; default to `--only-binary=:all:` and `--ignore-scripts`. `[V5 policy]`
@@ -58,7 +59,7 @@ npm install --ignore-scripts ./pkg.tgz → 0 hits
 
 ## 5. Process limits, backpressure & memory accounting
 
-- **cgroup v2 is the real ceiling**: `memory.max` = `3,997,061,120` B (≈3.72 GiB), `SwapTotal=0`; `free -m`/`MemTotal` (≈3.85 GiB) is the VM, not your allowance. Crossing `memory.max` → immediate `SIGKILL` (exit 137), no swap cushion. A large allocation may alternatively fail with `ENOMEM` *without* the OOM killer — a killed process is not automatically OOM (`memory.events` is hierarchical and won't attribute the kill). `[V5 + PEER narrowing]`
+- **cgroup v2 is the real ceiling**: `memory.max` = `3,997,061,120` B (≈3.72 GiB), `SwapTotal=0`; read it via the namespaced path (`CG=$(grep -E '^0::' /proc/self/cgroup | cut -d: -f3); cat "/sys/fs/cgroup${CG}/memory.max"` — the naive `/sys/fs/cgroup/memory.max` does not exist in this image). `free -m`/`MemTotal` (≈3.85 GiB) is the VM, not your allowance. Crossing `memory.max` → immediate `SIGKILL` (exit 137), no swap cushion. A large allocation may alternatively fail with `ENOMEM` *without* the OOM killer — a killed process is not automatically OOM (`memory.events` is hierarchical and won't attribute the kill). `[V5 + PEER narrowing]`
 - `pids.max` and `cpu.max` show `max`, but that bounds nothing about ancestor quotas — treat them as informational, not as guarantees. `[PEER]`
 - **`RLIMIT_AS`** (address space) applies to native allocations: a child with `RLIMIT_AS=64 MiB` requesting 128 MiB gets a catchable `MemoryError`. `[V5]` It does **not** stop V8/WASM from *reserving* multi-GB virtual cages — use cgroup RSS/PSS for JS/Chromium workloads instead. `[EXP]`
 - **`RLIMIT_NOFILE`**: soft limit **1024**, hard **524288**; `setrlimit(NOFILE, 4096)` succeeds **without sudo** (verified by raising and opening 3000+ fds). Heavy parallel browser runs should raise the soft limit per-child. `[V5 + PEER]`

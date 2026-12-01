@@ -11,7 +11,7 @@
 | OS/kernel | `uname -srm` | `Linux 6.1.158+ x86_64` |
 | glibc | `getconf GNU_LIBC_VERSION`; `libc.so.6` symbol scan | `glibc 2.36`; no `GLIBC_2.38` symbols anywhere |
 | Node/npm | `node -v && npm -v` | `v22.22.3` / `10.9.8` |
-| Memory ceiling | `cat /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.current`; `free -b`; `grep SwapTotal /proc/meminfo` | `3,997,061,120` / `4,131,278,848` / `SwapTotal: 0` |
+| Memory ceiling | `CG=$(grep -E '^0::' /proc/self/cgroup \| cut -d: -f3); cat "/sys/fs/cgroup${CG}/memory.max" "/sys/fs/cgroup${CG}/memory.current"; free -b; grep SwapTotal /proc/meminfo` (naive `/sys/fs/cgroup/memory.max` → `No such file or directory` here; the cgroup is namespaced under `/user`) | `3,997,061,120` / `4,131,278,848` / `SwapTotal: 0` |
 | FD limits | `ulimit -Sn; ulimit -Hn`; child `resource.setrlimit(RLIMIT_NOFILE, 4096)` | `1024` / `524288`; raise allowed, 3000+ fds open |
 | Shallow clone | `git rev-parse --is-shallow-repository` | `true` |
 | Fonts | `find /usr/share/fonts -name '*.ttf' -o -name '*.otf'` | 6 DejaVu `.ttf` (Latin/Cyrillic only) |

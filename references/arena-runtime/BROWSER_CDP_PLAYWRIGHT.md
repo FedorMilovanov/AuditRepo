@@ -192,4 +192,4 @@ Node equivalent alternative: `NODE_EXTRA_CA_CERTS` works for Node HTTPS but has 
 
 ## 6. Memory accounting for multi-process browsers
 
-`RLIMIT_AS` does **not** bound V8/Chromium — the JS heap and WASM reservations are multi-GB *virtual* cages. Bound children with `RLIMIT_NOFILE`/timeouts, monitor real usage via `/sys/fs/cgroup/memory.current` for the sandbox and `cat /proc/<pid>/smaps_rollup` → `Pss:` per browser process; summing `VmRSS` double-counts pages shared across renderer/GPU processes. `[V5 for PSS files present; methodology peer-verified]`
+`RLIMIT_AS` does **not** bound V8/Chromium — the JS heap and WASM reservations are multi-GB *virtual* cages. Bound children with `RLIMIT_NOFILE`/timeouts, monitor real usage via `/sys/fs/cgroup$(grep -E '^0::' /proc/self/cgroup | cut -d: -f3)/memory.current` (namespaced form; the naive `/sys/fs/cgroup/memory.current` does not exist on this image) for the sandbox and `cat /proc/<pid>/smaps_rollup` → `Pss:` per browser process; summing `VmRSS` double-counts pages shared across renderer/GPU processes. `[V5 for PSS files present; methodology peer-verified]`
