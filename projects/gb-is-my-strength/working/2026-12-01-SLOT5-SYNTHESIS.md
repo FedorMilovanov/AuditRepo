@@ -19,8 +19,8 @@ This working document establishes the root-cause clustering and system themes al
 * **Mapped System Theme:** `SYS-STRUCTURED-CONTENT-RESPONSIVE-PRESENTATION` (Issue #577).
 * **Observed Failure:** In `MyslennayaBody.astro:71`, a 4-row comparison table between healthy biblical meditation and morbid introspection (`<table class="manuscript-table">`) is rendered directly as a block child of the article body without any scrolling container or card transformation.
 * **Root Cause:** Incomplete sitewide implementation of responsive table patterns. While the pilot in `gill-context` (7 tables) implements `.table-scroll`, standalone article components migrated from earlier HTML prototypes frequently omit the wrapper.
-* **Impact:** Viewport overflow on devices with screen widths ≤ 390px.
-* **Resolution Path:** Apply patch from `repairs/REPAIR_PROPOSALS.md` adding `<div class="table-scroll" tabindex="0" role="region">`.
+* **DOM Behavior (calibrated with W61 / Sever-Glas):** On 390px viewport, `article rect = table rect = 310.8px` (and 246.4px on 320px). `scrollWidth = 339px` causes an internal horizontal scroll delta of ~30px (and ~95px on 320px) inside the table's `overflow-x: auto`. Root viewport horizontal blowout is prevented by global `html, body { overflow-x: clip }`.
+* **Resolution Path:** Apply patch from `repairs/REPAIR_PROPOSALS.md` adding `<div class="table-scroll" tabindex="0" role="region">` and consider stacked reflow under #577.
 
 ### Cohort B: Metadata SSOT & Frontmatter Suffix Contamination (DEF-03)
 * **Mapped System Theme:** `ST-EDITORIAL` (`SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS` / metadata projection).
