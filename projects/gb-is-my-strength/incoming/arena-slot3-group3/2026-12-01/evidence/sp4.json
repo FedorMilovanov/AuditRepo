@@ -1,0 +1,548 @@
+[
+ {
+  "route": "/articles/20-antisovetov-pastoru/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".series-overview"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/chto-bibliya-nazyvaet-serdcem/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/diotrefy-nashego-vremeni/",
+  "selectors": [
+   "h1",
+   ".summary-card",
+   "#pastoral-conclusion"
+  ],
+  "unmatched": []
+ },
+ {
+  "route": "/articles/dzhon-gill-chast-1-chelovek/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead",
+   ".summary-card"
+  ]
+ },
+ {
+  "route": "/articles/dzhon-gill-chast-2-uchenyi/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead",
+   ".summary-card"
+  ]
+ },
+ {
+  "route": "/articles/dzhon-gill-chast-3-nasledie/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead",
+   ".summary-card"
+  ]
+ },
+ {
+  "route": "/articles/dzhon-gill-chast-4-ekzeget/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead",
+   ".summary-card"
+  ]
+ },
+ {
+  "route": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/dzhon-gill-spravochnik/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/kak-hranit-serdce/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/kak-menyaetsya-serdce/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/kod-da-vinchi/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/krajne-li-isporcheno-serdce/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/lot-i-sodom/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": []
+ },
+ {
+  "route": "/articles/myslennaya-zhizn-serdca/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/novoe-serdce/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/osvobozhdennoe-serdce/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/religioznoe-serdce/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/serdce-hrista-k-nemoshchnym/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/serdce-i-duh/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/serdce-i-iskushenie/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/serdce-i-sokrovishche/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/serdce-i-telo/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/serdce-i-yazyk/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/serdce-ne-v-odinochku/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/serdce-pod-skorbyu/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/serdce-spravochnik/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/skrytye-idoly-serdca/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/sovest-vnutrenniy-sud/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/starye-dorozhki-serdca/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/strah-bozhij-rabskij-ili-synovnij/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/svoboda-vo-hriste/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/articles/tma-na-serdce/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/baptisty-rossii/dva-sezda-1884/",
+  "selectors": [
+   "h1",
+   ".article-desc"
+  ],
+  "unmatched": []
+ },
+ {
+  "route": "/baptisty-rossii/goneniya-i-sovest/",
+  "selectors": [
+   "h1",
+   ".article-desc"
+  ],
+  "unmatched": []
+ },
+ {
+  "route": "/baptisty-rossii/",
+  "selectors": [
+   "h1",
+   ".article-desc"
+  ],
+  "unmatched": []
+ },
+ {
+  "route": "/baptisty-rossii/iniciativnaya-gruppa/",
+  "selectors": [
+   "h1",
+   ".article-desc"
+  ],
+  "unmatched": []
+ },
+ {
+  "route": "/baptisty-rossii/noch-na-kure/",
+  "selectors": [
+   "h1",
+   ".article-desc"
+  ],
+  "unmatched": []
+ },
+ {
+  "route": "/baptisty-rossii/peterburgskaya-liniya/",
+  "selectors": [
+   "h1",
+   ".article-desc"
+  ],
+  "unmatched": []
+ },
+ {
+  "route": "/baptisty-rossii/podpolnaya-pechat/",
+  "selectors": [
+   "h1",
+   ".article-desc"
+  ],
+  "unmatched": []
+ },
+ {
+  "route": "/baptisty-rossii/sovetskaya-noch/",
+  "selectors": [
+   "h1",
+   ".article-desc"
+  ],
+  "unmatched": []
+ },
+ {
+  "route": "/baptisty-rossii/spravochnik/",
+  "selectors": [
+   "h1",
+   ".article-desc"
+  ],
+  "unmatched": []
+ },
+ {
+  "route": "/baptisty-rossii/vsehib-1944/",
+  "selectors": [
+   "h1",
+   ".article-desc"
+  ],
+  "unmatched": []
+ },
+ {
+  "route": "/baptisty-rossii/yuzhnaya-shtunda/",
+  "selectors": [
+   "h1",
+   ".article-desc"
+  ],
+  "unmatched": []
+ },
+ {
+  "route": "/hard-texts/",
+  "selectors": [
+   "h1",
+   ".h-hero-desc",
+   ".summary-card"
+  ],
+  "unmatched": []
+ },
+ {
+  "route": "/nagornaya/chast-1/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/nagornaya/chast-2/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/nagornaya/chast-3/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/nagornaya/chast-4/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/nagornaya/chast-5/",
+  "selectors": [
+   "h1",
+   ".article-lead",
+   ".summary-card"
+  ],
+  "unmatched": [
+   ".article-lead"
+  ]
+ },
+ {
+  "route": "/pastor-series/",
+  "selectors": [
+   "h1",
+   ".h-hero-desc",
+   "#seriesLabel"
+  ],
+  "unmatched": []
+ }
+]

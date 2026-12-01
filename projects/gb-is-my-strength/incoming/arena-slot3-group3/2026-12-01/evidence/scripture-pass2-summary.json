@@ -1,0 +1,474 @@
+{
+ "checker": "check2.py (RUSSYN public-domain corpus)",
+ "pairs": 78,
+ "rows": [
+  {
+   "file": "articles__kak-hranit-serdce.txt",
+   "ref": "Прит. 4:23",
+   "coverage": 1.0,
+   "words_matched": 12
+  },
+  {
+   "file": "articles__kak-hranit-serdce.txt",
+   "ref": "Прит. 4:23",
+   "coverage": 1.0,
+   "words_matched": 12
+  },
+  {
+   "file": "articles__kak-hranit-serdce.txt",
+   "ref": "Пс. 118:9",
+   "coverage": 1.0,
+   "words_matched": 5
+  },
+  {
+   "file": "articles__kak-hranit-serdce.txt",
+   "ref": "Втор. 4:9",
+   "coverage": 1.0,
+   "words_matched": 28
+  },
+  {
+   "file": "articles__kak-hranit-serdce.txt",
+   "ref": "Мф. 26:41",
+   "coverage": 1.0,
+   "words_matched": 11
+  },
+  {
+   "file": "articles__kak-hranit-serdce.txt",
+   "ref": "Пс. 120:4",
+   "coverage": 1.0,
+   "words_matched": 4
+  },
+  {
+   "file": "articles__kak-hranit-serdce.txt",
+   "ref": "Иез. 36:26",
+   "coverage": 1.0,
+   "words_matched": 4
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Еф. 5:5",
+   "coverage": 0.0,
+   "words_matched": 7
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Иер. 17:5-7",
+   "coverage": 0.75,
+   "words_matched": 8
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Иер. 17:9",
+   "coverage": 1.0,
+   "words_matched": 3
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Иер. 15:18",
+   "coverage": 0.67,
+   "words_matched": 3
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Пс. 138:23-24",
+   "coverage": 1.0,
+   "words_matched": 11
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Иер. 31:33",
+   "coverage": 1.0,
+   "words_matched": 11
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Евр. 8:10",
+   "coverage": 0.45,
+   "words_matched": 11
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Иер. 32:39",
+   "coverage": 1.0,
+   "words_matched": 6
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Иез. 36:26",
+   "coverage": 1.0,
+   "words_matched": 18
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Иез. 36:26",
+   "coverage": 1.0,
+   "words_matched": 4
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Втор. 30:6",
+   "coverage": 1.0,
+   "words_matched": 12
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Иер. 24:7",
+   "coverage": 1.0,
+   "words_matched": 6
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Рим. 7:15",
+   "coverage": 1.0,
+   "words_matched": 9
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Рим. 8:1",
+   "coverage": 1.0,
+   "words_matched": 9
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Иез. 36:26",
+   "coverage": 1.0,
+   "words_matched": 10
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Рим. 8:33-34",
+   "coverage": 0.88,
+   "words_matched": 8
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Иез. 36:26",
+   "coverage": 1.0,
+   "words_matched": 6
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Гал. 5:17",
+   "coverage": 0.6,
+   "words_matched": 5
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Еккл. 7:29",
+   "coverage": 1.0,
+   "words_matched": 9
+  },
+  {
+   "file": "articles__krajne-li-isporcheno-serdce.txt",
+   "ref": "Ис. 42:3",
+   "coverage": 1.0,
+   "words_matched": 8
+  },
+  {
+   "file": "articles__osvobozhdennoe-serdce.txt",
+   "ref": "1 Ин. 3:3",
+   "coverage": 1.0,
+   "words_matched": 6
+  },
+  {
+   "file": "articles__osvobozhdennoe-serdce.txt",
+   "ref": "Рим. 7:24",
+   "coverage": 1.0,
+   "words_matched": 9
+  },
+  {
+   "file": "articles__osvobozhdennoe-serdce.txt",
+   "ref": "Рим. 7:25",
+   "coverage": 1.0,
+   "words_matched": 5
+  },
+  {
+   "file": "articles__osvobozhdennoe-serdce.txt",
+   "ref": "Флп. 1:6",
+   "coverage": 1.0,
+   "words_matched": 5
+  },
+  {
+   "file": "articles__osvobozhdennoe-serdce.txt",
+   "ref": "Флп. 3:21",
+   "coverage": 1.0,
+   "words_matched": 12
+  },
+  {
+   "file": "articles__osvobozhdennoe-serdce.txt",
+   "ref": "1 Ин. 3:2",
+   "coverage": 1.0,
+   "words_matched": 10
+  },
+  {
+   "file": "articles__osvobozhdennoe-serdce.txt",
+   "ref": "Мф. 5:8",
+   "coverage": 1.0,
+   "words_matched": 7
+  },
+  {
+   "file": "articles__osvobozhdennoe-serdce.txt",
+   "ref": "Евр. 12:23",
+   "coverage": 0.75,
+   "words_matched": 4
+  },
+  {
+   "file": "articles__osvobozhdennoe-serdce.txt",
+   "ref": "Отк. 21:4",
+   "coverage": 1.0,
+   "words_matched": 19
+  },
+  {
+   "file": "articles__osvobozhdennoe-serdce.txt",
+   "ref": "Отк. 22:3",
+   "coverage": 1.0,
+   "words_matched": 5
+  },
+  {
+   "file": "articles__osvobozhdennoe-serdce.txt",
+   "ref": "1 Ин. 3:3",
+   "coverage": 1.0,
+   "words_matched": 12
+  },
+  {
+   "file": "articles__osvobozhdennoe-serdce.txt",
+   "ref": "Рим. 8:18",
+   "coverage": 0.83,
+   "words_matched": 12
+  },
+  {
+   "file": "articles__osvobozhdennoe-serdce.txt",
+   "ref": "Пс. 16:15",
+   "coverage": 1.0,
+   "words_matched": 11
+  },
+  {
+   "file": "articles__rimlyanam-7-veruyushchiy-ili-neveruyushchiy.txt",
+   "ref": "Рим. 7:15",
+   "coverage": 1.0,
+   "words_matched": 9
+  },
+  {
+   "file": "articles__rimlyanam-7-veruyushchiy-ili-neveruyushchiy.txt",
+   "ref": "Рим. 7:25",
+   "coverage": 1.0,
+   "words_matched": 7
+  },
+  {
+   "file": "articles__rimlyanam-7-veruyushchiy-ili-neveruyushchiy.txt",
+   "ref": "Рим. 8:1",
+   "coverage": 1.0,
+   "words_matched": 10
+  },
+  {
+   "file": "articles__rimlyanam-7-veruyushchiy-ili-neveruyushchiy.txt",
+   "ref": "Иез. 36:26",
+   "coverage": 1.0,
+   "words_matched": 4
+  },
+  {
+   "file": "articles__serdce-i-sokrovishche.txt",
+   "ref": "Лк. 12:21",
+   "coverage": 0.67,
+   "words_matched": 3
+  },
+  {
+   "file": "articles__serdce-i-sokrovishche.txt",
+   "ref": "Евр. 13:5",
+   "coverage": 1.0,
+   "words_matched": 3
+  },
+  {
+   "file": "articles__serdce-i-sokrovishche.txt",
+   "ref": "Лк. 12:20",
+   "coverage": 1.0,
+   "words_matched": 18
+  },
+  {
+   "file": "articles__serdce-i-sokrovishche.txt",
+   "ref": "Лк. 12:21",
+   "coverage": 0.67,
+   "words_matched": 3
+  },
+  {
+   "file": "articles__serdce-i-sokrovishche.txt",
+   "ref": "1 Тим. 6:6",
+   "coverage": 0.45,
+   "words_matched": 11
+  },
+  {
+   "file": "articles__serdce-i-sokrovishche.txt",
+   "ref": "Флп. 4:11-12",
+   "coverage": 1.0,
+   "words_matched": 15
+  },
+  {
+   "file": "articles__serdce-i-sokrovishche.txt",
+   "ref": "Флп. 4:13",
+   "coverage": 1.0,
+   "words_matched": 6
+  },
+  {
+   "file": "articles__serdce-i-sokrovishche.txt",
+   "ref": "Евр. 13:5-6",
+   "coverage": 1.0,
+   "words_matched": 24
+  },
+  {
+   "file": "articles__serdce-i-sokrovishche.txt",
+   "ref": "2 Кор. 8:9",
+   "coverage": 1.0,
+   "words_matched": 20
+  },
+  {
+   "file": "articles__serdce-i-sokrovishche.txt",
+   "ref": "Притч. 30:8",
+   "coverage": 1.0,
+   "words_matched": 5
+  },
+  {
+   "file": "articles__serdce-i-sokrovishche.txt",
+   "ref": "1 Тим. 6:17",
+   "coverage": 0.75,
+   "words_matched": 4
+  },
+  {
+   "file": "articles__serdce-i-sokrovishche.txt",
+   "ref": "Мф. 6:20",
+   "coverage": 1.0,
+   "words_matched": 7
+  },
+  {
+   "file": "articles__serdce-i-sokrovishche.txt",
+   "ref": "Мф. 6:21",
+   "coverage": 1.0,
+   "words_matched": 3
+  },
+  {
+   "file": "articles__serdce-spravochnik.txt",
+   "ref": "Прит. 4:23",
+   "coverage": 1.0,
+   "words_matched": 4
+  },
+  {
+   "file": "articles__serdce-spravochnik.txt",
+   "ref": "Деян. 1:24",
+   "coverage": 1.0,
+   "words_matched": 1
+  },
+  {
+   "file": "articles__serdce-spravochnik.txt",
+   "ref": "Иер. 17:9",
+   "coverage": 1.0,
+   "words_matched": 2
+  },
+  {
+   "file": "articles__serdce-spravochnik.txt",
+   "ref": "Иер. 17:9",
+   "coverage": 1.0,
+   "words_matched": 10
+  },
+  {
+   "file": "articles__serdce-spravochnik.txt",
+   "ref": "Прит. 4:23",
+   "coverage": 1.0,
+   "words_matched": 12
+  },
+  {
+   "file": "articles__serdce-spravochnik.txt",
+   "ref": "Пс. 50:12",
+   "coverage": 1.0,
+   "words_matched": 11
+  },
+  {
+   "file": "articles__serdce-spravochnik.txt",
+   "ref": "Иез. 36:26",
+   "coverage": 1.0,
+   "words_matched": 18
+  },
+  {
+   "file": "articles__serdce-spravochnik.txt",
+   "ref": "Мф. 6:21",
+   "coverage": 1.0,
+   "words_matched": 7
+  },
+  {
+   "file": "articles__serdce-spravochnik.txt",
+   "ref": "Мф. 11:29",
+   "coverage": 1.0,
+   "words_matched": 7
+  },
+  {
+   "file": "articles__serdce-spravochnik.txt",
+   "ref": "1 Ин. 3:20",
+   "coverage": 1.0,
+   "words_matched": 15
+  },
+  {
+   "file": "hard-texts__otstuplenie-ot-very-iuda-evreyam-6.txt",
+   "ref": "Мф. 13:30",
+   "coverage": 1.0,
+   "words_matched": 7
+  },
+  {
+   "file": "hard-texts__otstuplenie-ot-very-iuda-evreyam-6.txt",
+   "ref": "Лк. 8:15",
+   "coverage": 1.0,
+   "words_matched": 1
+  },
+  {
+   "file": "hard-texts__otstuplenie-ot-very-iuda-evreyam-6.txt",
+   "ref": "Лк. 22:32",
+   "coverage": 1.0,
+   "words_matched": 13
+  },
+  {
+   "file": "hard-texts__otstuplenie-ot-very-iuda-evreyam-6.txt",
+   "ref": "1 Ин. 2:19",
+   "coverage": 1.0,
+   "words_matched": 18
+  },
+  {
+   "file": "hard-texts__otstuplenie-ot-very-iuda-evreyam-6.txt",
+   "ref": "Ин. 15:2",
+   "coverage": 1.0,
+   "words_matched": 8
+  },
+  {
+   "file": "hard-texts__otstuplenie-ot-very-iuda-evreyam-6.txt",
+   "ref": "Ин. 10:28",
+   "coverage": 1.0,
+   "words_matched": 14
+  },
+  {
+   "file": "hard-texts__otstuplenie-ot-very-iuda-evreyam-6.txt",
+   "ref": "Ин. 6:37",
+   "coverage": 1.0,
+   "words_matched": 6
+  },
+  {
+   "file": "nagornaya__chast-5.txt",
+   "ref": "Мф 5:7",
+   "coverage": 0.0,
+   "words_matched": 1
+  },
+  {
+   "file": "nagornaya__chast-5.txt",
+   "ref": "Исх 20:2",
+   "coverage": 1.0,
+   "words_matched": 9
+  },
+  {
+   "file": "nagornaya__chast-5.txt",
+   "ref": "Мф 7:13-14",
+   "coverage": 1.0,
+   "words_matched": 25
+  },
+  {
+   "file": "nagornaya__chast-5.txt",
+   "ref": "Иак 2:26",
+   "coverage": 1.0,
+   "words_matched": 4
+  }
+ ]
+}
