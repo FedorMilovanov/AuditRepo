@@ -190,7 +190,7 @@ The verified setup provides Chromium only.
 - **WebGPU:** the API is present on secure origins, but the default `requestAdapter()` returns `null`. A software SwiftShader fallback was obtained only under unsafe flags and used only as a quarantined diagnostic — it is not a GPU and not a workaround to copy into configs. No hardware workload has been demonstrated in this environment.
 - **Display server not established:** in the tested session `DISPLAY`/`WAYLAND_DISPLAY` were unset and `Xvfb`/`Xorg`/`weston` were not on PATH. Headful launches are unverified, not impossible; headless is the verified path — report headful attempts as `NOT_TESTED`/unverified instead of claiming either outcome.
 - **Audio:** synthetic audio works (OfflineAudioContext, MediaRecorder→opus). No microphone device was found in the tested configuration; API availability on secure contexts is not device capture and this is not proof that no audio-input surface exists on every host/configuration.
-- **Playwright 1.64 accessibility:** `page.accessibility` is gone — use `locator.ariaSnapshot()`; if an old script calls `page.accessibility`, it will throw (reported; verify against your installed Playwright version).
+- **Playwright 1.64 accessibility:** `page.accessibility` is gone — use `ariaSnapshot()` instead (both `page.ariaSnapshot()` and `locator.ariaSnapshot()` verified working on playwright 1.64.1 + Chromium 153.0.8010.0, 2026-12-01, independently executed; an old script calling `page.accessibility` will throw). Not a screen-reader audit; `page.getByRef(...)` from 1.64 resolves against the latest frame snapshot — regenerate refs after DOM changes.
 
 ### 7.2 Deterministic fixtures and storage boundaries (Chromium 153.0.8010.0 / playwright 1.64.1)
 

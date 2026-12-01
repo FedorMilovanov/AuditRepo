@@ -62,6 +62,16 @@ These are the canonical read-only ways into a PR under review; they require no c
 - `gh` output is authoritative for refs, comments and CI; re-read rather than quote from memory. Full logs go to files; console output may be truncated with flags/markers — cite file paths, not pasted walls.
 - If the target remote is unreachable, say so with the exact error; do not improvise mirrors or proxies.
 
+### This repository's own gate (AuditRepo-specific, observed 2026-12-01)
+
+After any batch of changes in this repository, run the project gate **unpiped** and check the real exit code:
+
+```bash
+python3 scripts/validate_audit_repo.py; echo "exit=$?"
+```
+
+On the tree carrying this candidate it prints `AUDITREPO VALIDATION: PASS` / exit 0, and the 7 standalone suites `scripts/*_regression_test.py` each exit 0 (all executed 2026-12-01, unpiped). Two traps, both observed: piping the validator into `tail` can mask a real FAIL with exit 0 — never judge it through a pipe; and host-tool output directories at the repo root (e.g. `google_drive/`, `image-search/`) make the gate FAIL by design (root allowlist) — install or clone scratch work under `verification/<proj>/` or `projects/<proj>/`, never the root, and don't delete or move someone else's files to force a green gate. Whether the allowlist should grow to cover host-tool dirs is the owner's decision, not an agent default.
+
 ## 6. Claim boundary
 
 All timings/behaviors are from one session (Git 2.39.5 against `github.com`, whitelisted egress). If `github.com` is blocked for your task's remote, blobless clone/fetch are equally blocked — use only what is reachable, and report the blocker precisely. Merged results from these techniques are ordinary git semantics; nothing here replaces review of the actual diff.
