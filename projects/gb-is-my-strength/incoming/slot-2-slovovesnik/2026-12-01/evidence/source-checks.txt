@@ -1,0 +1,104 @@
+UTC: 2026-12-01T16:07:30Z
+Product HEAD: b3b054c3126a1f15f3a4107764127584c44932c0
+Node: v22.22.3
+
+=== node scripts/check-route-profiles.js ===
+ℹ️ route:profiles:check uses the effective registry-driven route profile contract.
+Legacy authority shape contract: 12/12 mutation cases passed
+=== Route Profile Contract Audit ===
+Mode: WARN
+Policy: every owned route is validated from registry data; route names never create exemptions.
+
+Routes checked: 113
+Production Astro routes: 113
+Explicit semantic edit protections: 56
+
+✅ Route profiles agree with ownership, matrix, explicit legacy authority and actual source contracts
+
+exit=0
+
+=== node scripts/check-route-migration-matrix.js ===
+ℹ️ migration:matrix:check uses the effective registry-driven runtime matrix contract.
+=== Route Migration Matrix Contract Audit ===
+Mode: WARN
+Policy: semantic edit protection never exempts a production route from runtime registration.
+
+=== Route Migration Matrix Contract ===
+Mode: CHECK EFFECTIVE
+Production Astro routes: 113
+Explicit raw overrides: 54
+Effective runtime contracts: 113
+Contracts derived in memory: 59
+Additional owned overrides: 0
+Source-only markers normalized in memory: 0
+ℹ️ Raw matrix intentionally stores overrides; missing production contracts are derived from ownership + profiles.
+  + /updates/
+  + /articles/anatomiya-padeniya-pyat-stadiy/
+  + /articles/cerkovnaya-disciplina-vlast-granicy-zashchita/
+  + /articles/kogda-uhodit-kogda-ostavatsya/
+  + /articles/nesovershennyy-chelovek-v-nesovershennoy-cerkvi/
+  + /articles/priznaki-zdorovoy-cerkvi/
+  + /articles/sem-tipov-razlichenie-uchiteley/
+  + /articles/teksty-pisaniya-kotorymi-manipuliruyut/
+  + /articles/vernye-i-neizvestnye-zdorovoe-pastyrstvo/
+  + /articles/chto-bibliya-nazyvaet-serdcem/
+  + /articles/dzhon-gill-chast-4-ekzeget/
+  + /articles/kak-hranit-serdce/
+  + /articles/kak-menyaetsya-serdce/
+  + /articles/lot-i-sodom/
+  + /articles/myslennaya-zhizn-serdca/
+  + /articles/novoe-serdce/
+  + /articles/osvobozhdennoe-serdce/
+  + /articles/podrostok-za-kadrom-dvoynaya-zhizn/
+  + /articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/
+  + /articles/podrostok-za-kadrom-chto-delat-tserkvi/
+  + /articles/religioznoe-serdce/
+  + /articles/serdce-hrista-k-nemoshchnym/
+  + /articles/serdce-i-duh/
+  + /articles/serdce-i-iskushenie/
+  + /articles/serdce-i-sokrovishche/
+  + /articles/serdce-i-telo/
+  + /articles/serdce-i-yazyk/
+  + /articles/serdce-ne-v-odinochku/
+  + /articles/serdce-pod-skorbyu/
+  + /articles/serdce-spravochnik/
+  …and 29 more
+✅ Effective route migration registry covers every production Astro route
+Production Astro routes: 113
+Matrix route contracts: 113
+Explicit semantic edit protections: 56
+
+✅ Migration matrix covers every production Astro route without name-based exemptions
+
+exit=0
+
+=== node scripts/check-content-source-coverage.js ===
+ℹ️ content:sources:check uses effective source provenance; search policy is separate.
+=== Content Source Provenance Audit ===
+Mode: WARN
+Policy: this audit proves ownership and provenance only; search/index membership is a separate contract.
+
+Published series parts: 54
+Route profiles: 114
+MDX files: 70
+Canonical MDX declarations: 28
+Reference-only MDX declarations: 42
+Explicit draft MDX files: 0
+Legacy reference/runtime paths: 53
+
+✅ Every published part and source representation has explicit provenance
+
+exit=0
+
+=== node scripts/check-page-ownership.js ===
+PAGE OWNERSHIP CHECK (manifest only, build-only routes allowed)
+✅ Astro src/pages ownership declared (113 route file(s))
+✅ ownership manifest parsed (114 explicit route(s))
+
+✅ page ownership check passed
+
+exit=0
+
+=== node scripts/article-quiz-native-parity-test.mjs ===
+✅ native article quiz score/explanation parity contract passed
+exit=0
