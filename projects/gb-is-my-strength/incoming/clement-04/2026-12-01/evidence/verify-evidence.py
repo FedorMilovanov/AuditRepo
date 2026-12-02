@@ -399,6 +399,35 @@ def check_row_locators_resolvable(table_rows, errors):
                      f'opened is a line number nobody checked', errors)
 
 
+def check_corrections_log(report_text, errors):
+    """The self-correction log must exist and stay behind the current revision.
+
+    Proved: twenty corrections accumulated inside the report and the revision
+    history, where a reviewer had to assemble them by hand. A log that can name
+    a revision the report has not reached is a log nobody re-read.
+    """
+    path = INTAKE / 'CORRECTIONS.md'
+    if not path.is_file():
+        fail('CORRECTIONS.md: missing (the package claims corrections but '
+             'does not list them)', errors)
+        return
+    text = path.read_text(encoding='utf-8')
+    rows = [ln for ln in text.splitlines()
+            if ln.startswith('| ') and ln.count('|') >= 6 and not ln.startswith('| №')]
+    if len(rows) < 15:
+        fail(f'CORRECTIONS.md: only {len(rows)} entries — the log shrank', errors)
+    current = re.search(r'\| ревизия \| \*\*(\d+)\*\*', report_text)
+    if current:
+        limit = int(current.group(1))
+        for row in rows:
+            cells = [c.strip() for c in row.strip('|').split('|')]
+            if len(cells) < 3 or not cells[2].isdigit():
+                continue
+            if int(cells[2]) > limit:
+                fail(f'CORRECTIONS.md: entry claims revision {cells[2]}, '
+                     f'report is at {limit}', errors)
+
+
 def check_report_section_order(report_text, errors):
     """Top-level sections must read in numeric order.
 
@@ -535,6 +564,7 @@ def main() -> int:
     check_article_like_split(report_text, errors)
     check_no_orphan_files(errors)
     check_report_section_order(report_text, errors)
+    check_corrections_log(report_text, errors)
     check_report_121_matches_table(report_text, table_rows, errors)
     check_proposal_coverage(table_rows, errors)
     check_report_locators_match_table(report_text, table_rows, errors)

@@ -170,6 +170,15 @@ def mut_lang_row_pair(dest):
     edit(dest / 'REPORT.md', '112/112, 26/29', '112/112, 26/32')
 
 
+
+def mut_corrections_missing(dest):
+    (dest / 'CORRECTIONS.md').unlink()
+
+
+def mut_corrections_future_revision(dest):
+    edit(dest / 'CORRECTIONS.md', '| 72 | `recount-lang.py`', '| 99 | `recount-lang.py`')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -187,6 +196,8 @@ CASES = [
     ('перелокализация сообщает о провале', mut_locator_failure, 'unresolved witness'),
     ('разбивка §1 расходится с цензом', mut_article_like_split, 'split'),
     ('строка C4-08 не цитирует ценз построчно', mut_lang_row_pair, 'census pair'),
+    ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),
+    ('журнал исправлений ссылается на будущую ревизию', mut_corrections_future_revision, 'entry claims revision'),
 ]
 
 
