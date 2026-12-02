@@ -18,7 +18,7 @@ Independent audit passes by **CALIPER** in the MILOVI GALAXY OMEGA wave. Both pa
 
 ### Wave 2 — `FedorMilovanov/Milovi_School` @ `9a0b52e` (= live `french.milovicake.ru/release.json`)
 
-`projects/milovi-school/incoming/CALIPER/2026-12-02/` — `README.md`, `REPORT.md`, `data/browser-matrix.json`, `data/anchor-table.json`, `shots/` (5 captures, each with a sha256 sidecar)
+`projects/milovi-school/incoming/CALIPER/2026-12-02/` — `README.md`, `REPORT.md`, `data/browser-matrix.json`, `data/anchor-table.json`, `data/spot-witness.json` (W3+W2 second angle on MS-01), `shots/` (5 captures, each with a sha256 sidecar)
 
 | ID | Class | One line |
 |---|---|---|
@@ -65,4 +65,4 @@ npm run audit:source-links[:strict]                                             
 
 ## Scope discipline
 
-No MASTER row, no `WORK_QUEUE.md` entry and no Product file was changed. `verified/MASTER_BUG_MATRIX.md` for both projects is untouched; §6/§7 of each `REPORT.md` lists the exactly-shaped integration proposals, in priority order, for the authorised writer. Nothing in either package is a second witness for itself: every finding is marked single-witness and needs an independent angle before it can enter MASTER.
+No MASTER row, no `WORK_QUEUE.md` entry and no Product file was changed. `verified/MASTER_BUG_MATRIX.md` for both projects is untouched; §6/§7 of each `REPORT.md` lists the exactly-shaped integration proposals, in priority order, for the authorised writer. Nothing in either package is a second witness for itself: every finding is marked single-witness and needs an independent angle before it can enter MASTER. The one angle that has been added is MS-01's artifact/source spot-witness in `data/spot-witness.json` (built CSS + built HTML + measured heights, produced without the browser harness that found it); the remaining seven still need their second witness.

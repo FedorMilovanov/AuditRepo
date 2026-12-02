@@ -81,8 +81,9 @@ Nothing below displaces that closure. The findings are new **current** defects a
 
   Witness: `shots/cards_final_390.jpg` — the top of "Шефы & Мастера" is cut by the card edge and the category eyebrow badge is entirely absent on every card. The badges are the only place on the page where "Биографии · Школы", "Nouveau", "Аналитика · Рейтинги · Статистика" are stated.
 - **Why it is not a taste call:** a clipped accessible name (`Нouveau` badge, card eyebrow) and an anchor that lands 200 px past its target are both correctness failures, and the root is one declaration, not the visual design.
+- **Second witness (W3 artifact + W2 source), independent of the browser harness:** `data/spot-witness.json` — the shipped bundle `dist/_astro/BaseLayout.D27Jf6bU.css` really contains `content-visibility:auto;contain-intrinsic-size:1px 340px`, `dist/index.html` really nests the only in-flow child as `div.cat-card-img-wrap-lux` (`aspect-[16/10]`) with the text in `div.cat-card-body-lux absolute inset-x-0 bottom-0` under a `button` that has `overflow-hidden`, and the measured card heights at 320–768 px (170/195/204/213/228/238/225) never equal the declared 340 px. Source chain: `global.css:773-775` ← `MainCategories.tsx:122,130,137,164`.
 - **Fix direction:** `contain-intrinsic-size: auto 213px` (or drop the declaration for this class and keep it for the leaf-only gallery cards) so the placeholder matches the real box, and let the media box grow with the text — e.g. give `.cat-card-img-wrap-lux` a `min-height` derived from the text block, or move the overlay text back into flow at `<sm`. Re-run `audit:visual_site` and the anchor probe as acceptance.
-- **Independent verification:** none yet.
+- **Independent verification:** W3+W2 spot-witness recorded above; still needs a second *runtime* angle (a different engine or a different harness) before MASTER admission.
 
 ### CALIPER-MS-02 — On every phone narrower than 430 px the single primary call to action is covered by the fixed bottom dock
 

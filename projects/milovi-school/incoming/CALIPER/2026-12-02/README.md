@@ -22,6 +22,7 @@
 | `REPORT.md` | verified state, new findings, classifications, withdrawals, integration proposals, gaps |
 | `data/browser-matrix.json` | raw measurements for every finding (viewport, rects, percentages, focus state) |
 | `data/anchor-table.json` | the in-page anchor landing table across 7 phone viewports |
+| `data/spot-witness.json` | W3 artifact + W2 source spot-witness for MS-01 (built CSS/HTML vs. source, independent of the browser harness) |
 | `shots/*.jpg` + `*.artifact.json` | five witness captures, each with a sha256 sidecar |
 
 ## Reproduction
