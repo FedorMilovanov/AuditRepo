@@ -58,9 +58,9 @@ Results:
 
 - At 280, 295, 302, 303, 400, 401, 405, 410, 411, 500, 501, 520, 544 and 545px, the rAF trace showed the filter row and grid already at their final geometry; the direct layout-shift observer recorded 0. See `mismatch-v2.log`. The direct observer is supporting mechanism evidence only, not an independent field-CLS witness.
 - The full 280–900px sweep found no width where v2's reserve differed from the actual filter height. See `width-sweep-v2.json`.
-- Cold-delayed fonts (1.4s route delay, then continue) at 280, 320, 340, 360, 375, 390, 400, 401, 412, 430, 480, 500, 501, 600, 767, 768, 1024 and 1440px: CLS 0 and final heights matching the reserve. See `font-v2-cold.json` and `font-cold.json`.
+- Cold-delayed fonts (1.4s route delay, then continue) at 280, 320, 340, 360, 375, 390, 400, 401, 412, 430, 480, 500, 501, 600, 767, 768, 1024 and 1440px: final heights matched the reserve and the direct layout-shift observer sum was 0 (mechanism evidence, not an independent field-CLS witness). See `corrected-v2-font-cold.json` (v2), `rejected-v1-font-cold.json` (v1), `baseline-font-warm.json` (baseline) and `ssr-font-cold.json` (SSR).
 - Product CI-profile runs at 412×915 DPR1.75: CLS **0 in 3/3**, LCP 1505–1506ms. See `ci-profile-lhr-run{1,2,3}.json` and summaries. Baseline on the same harness was CLS 0.0688179135 in 3/3.
-- Font-size override at 390px (standard 16/20/24/32px): filter height stayed 160px and CLS 0. This is a limited robustness probe, not proof for every accessibility setting.
+- Font-size override at 390px (standard 16/20/24/32px): filter height stayed 160px and the direct layout-shift observer sum was 0. This is a limited robustness probe, not proof for every accessibility setting.
 
 ### SSR arm — viable geometry, rejected in this form
 
@@ -81,9 +81,9 @@ Removing the existing `100svh` hydration reserve produced CLS **0.5110159193** i
 
 | Arm | Normal JS | JS disabled | `main.js` blocked | Fonts blocked |
 |---|---|---|---|---|
-| Product baseline | 9 filters, 160px, 44 cards | 0 filters, 0px; static LCP card remains | 0 filters, 0px; static LCP card remains | Normal 9-filter geometry |
-| Reserve v2 | 9 filters, 160px, 44 cards | **Blank 160px reserved band**; static LCP card remains | **Blank 160px reserved band**; static LCP card remains | Normal 9-filter geometry |
-| SSR filters | 9 filters, 160px, 44 cards | **Nine visible but inert controls** | **Nine visible but inert controls** | Normal 9-filter geometry |
+| Product baseline | 9 filters, 160px, 44 cards | 0 filters, 0px; static LCP card remains | 0 filters, 0px; static LCP card remains | 9 filters, 160px, 44 cards |
+| Reserve v2 | 9 filters, 160px, 44 cards | **Blank 160px reserved band**; static LCP card remains | **Blank 160px reserved band**; static LCP card remains | 9 filters, 160px, 44 cards |
+| SSR filters | 9 filters, 160px, 44 cards | **Nine visible but inert controls** | **Nine visible but inert controls** | 9 filters, 160px, 44 cards |
 
 This is why the addendum does not declare v2 production-ready. A robust Product patch should avoid an empty reserved band on JS failure and should not present inert controls. Static markup needs real progressive enhancement or a shared generated source plus a fallback decision.
 
@@ -93,7 +93,7 @@ At Product's 412×915 DPR1.75 CI profile:
 
 | Arm | CLS | LCP | FCP | Speed Index | TBT | Performance score |
 |---|---:|---:|---:|---:|---:|---:|
-| Baseline run 1/2/3 | 0.068818 each | 1642 / 1502 / 1580ms | 1171 / 1052 / 1193ms | 1308 / 1052 / 1193ms | 157 / 9 / 118ms | 0.97 / 0.99 / 0.98 |
+| Same-harness baseline run 1/2/3 | 0.068818 each | 1642 / 1502 / 1580ms | 1171 / 1052 / 1193ms | 1308 / 1052 / 1193ms | 157 / 9 / 118ms | 0.97 / 0.99 / 0.98 |
 | Reserve v2 run 1/2/3 | 0 each | 1506 / 1506 / 1505ms | 1209 / 1262 / 1187ms | 1489 / 1408 / 1228ms | 474 / 136 / 240ms | 0.88 / 0.99 / 0.95 |
 
 Only the CLS/geometry conclusion is stable across these runs. TBT, Speed Index and performance score vary enough that this package does **not** claim a net performance improvement, and does not replace Product #100 or any Product CI verdict. The baseline's original 0.0688 CLS remains below Product's hard 0.1 gate.

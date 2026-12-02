@@ -82,38 +82,43 @@
     ],
     "v2_runs": [
       {
-        "file": "run1.summary.json",
+        "file": "ci-profile-run1.summary.json",
+        "lhr_file": "ci-profile-lhr-run1.json",
         "cls": 0,
         "lcp_ms": 1506.286,
         "fcp_ms": 1208.92875,
         "si_ms": 1488.8789715000007,
         "tbt_ms": 474.5,
-        "performance": 0.88,
-        "lhr_file": "ci-profile-lhr-run1.json"
+        "performance": 0.88
       },
       {
-        "file": "run2.summary.json",
+        "file": "ci-profile-run2.summary.json",
+        "lhr_file": "ci-profile-lhr-run2.json",
         "cls": 0,
         "lcp_ms": 1506.3059999999998,
         "fcp_ms": 1261.9412499999999,
         "si_ms": 1408.2510095101543,
         "tbt_ms": 135.5,
-        "performance": 0.99,
-        "lhr_file": "ci-profile-lhr-run2.json"
+        "performance": 0.99
       },
       {
-        "file": "run3.summary.json",
+        "file": "ci-profile-run3.summary.json",
+        "lhr_file": "ci-profile-lhr-run3.json",
         "cls": 0,
         "lcp_ms": 1505.188,
         "fcp_ms": 1187.2425,
         "si_ms": 1227.8800596307822,
         "tbt_ms": 240.3515,
-        "performance": 0.95,
-        "lhr_file": "ci-profile-lhr-run3.json"
+        "performance": 0.95
       }
     ]
   },
   "font_and_browser_boundaries": {
+    "baseline_font_warm_file": "baseline-font-warm.json",
+    "rejected_v1_font_cold_file": "rejected-v1-font-cold.json",
+    "rejected_v1_font_warm_file": "rejected-v1-font-warm.json",
+    "ssr_font_cold_file": "ssr-font-cold.json",
+    "corrected_v2_font_cold_file": "corrected-v2-font-cold.json",
     "v2_cold_delayed_fonts_widths": [
       280,
       320,
@@ -134,7 +139,7 @@
       1024,
       1440
     ],
-    "v2_cold_delayed_fonts_cls": 0,
+    "v2_cold_delayed_fonts_direct_layout_shift_sum": 0,
     "v2_font_size_override_390px": {
       "standard_px": [
         16,
@@ -162,6 +167,10 @@
     }
   },
   "evidence_files": {
+    "baseline-font-warm.json": {
+      "sha256": "d0ca9d81869c32091605077fecf88bffe4b4b5e2d7e5ac85a9ee0841851ed8f3",
+      "bytes": 4840
+    },
     "ci-profile-lhr-run1.json": {
       "sha256": "a6bf57dcb65fbdecf8df42e22785e41fa2cf68a93f058d2ccaa40c91e57b5eaa",
       "bytes": 626747
@@ -186,33 +195,25 @@
       "sha256": "61b15d491b6e7cc0861c45c9e6ccb42daf7185d86fb651e377d7a9581b590719",
       "bytes": 351
     },
+    "corrected-v2-font-cold.json": {
+      "sha256": "3cbef80a41a8e47635cb45b7ce32100f473538a09efd862afed90f08f28df00f",
+      "bytes": 4531
+    },
     "failure-matrix.json": {
       "sha256": "6334d0f26a7c1e2ccf504d674da7749faf2595e471289a39e4c2763e625e62cd",
       "bytes": 6274
     },
-    "font-baseline-warm.json": {
-      "sha256": "d0ca9d81869c32091605077fecf88bffe4b4b5e2d7e5ac85a9ee0841851ed8f3",
-      "bytes": 4840
-    },
-    "font-cold.json": {
-      "sha256": "ad04a72d81f7729f9b79bc52cf817f8286e006b32a2cfdae3b35056a5ec956a4",
-      "bytes": 4530
-    },
-    "font-ssr-cold.json": {
-      "sha256": "7bb2868881b96af73906cbba7804381d2cab466a2452a30d5252a69e908b4af4",
-      "bytes": 4500
-    },
-    "font-v2-cold.json": {
-      "sha256": "3cbef80a41a8e47635cb45b7ce32100f473538a09efd862afed90f08f28df00f",
-      "bytes": 4531
-    },
-    "font-warm.json": {
-      "sha256": "17d79f8044d00dbcadf5c334380c6abcf0f0e2cf09a124f2ba3a55f77c12c370",
-      "bytes": 4530
-    },
     "mismatch-v2.log": {
       "sha256": "06afc44b64b9332f1d3ff5cab33c617e76cc85bc48fff38cafb77f96aef0737f",
       "bytes": 1272
+    },
+    "rejected-v1-font-cold.json": {
+      "sha256": "ad04a72d81f7729f9b79bc52cf817f8286e006b32a2cfdae3b35056a5ec956a4",
+      "bytes": 4530
+    },
+    "rejected-v1-font-warm.json": {
+      "sha256": "17d79f8044d00dbcadf5c334380c6abcf0f0e2cf09a124f2ba3a55f77c12c370",
+      "bytes": 4530
     },
     "rejected-v1-transitions.log": {
       "sha256": "f0ce6573c1c9a66bf447ed92ebb968f9d4c523552afc9e64daa8091504c9164d",
@@ -221,6 +222,10 @@
     "rejected-v1-width-sweep.json": {
       "sha256": "595351ca001b782bfd08a054a1f3934499d0c61efeeceb585a98975cf930a6e5",
       "bytes": 70926
+    },
+    "ssr-font-cold.json": {
+      "sha256": "7bb2868881b96af73906cbba7804381d2cab466a2452a30d5252a69e908b4af4",
+      "bytes": 4500
     },
     "text-scale-v2-only.json": {
       "sha256": "d5090f03706efee78237b9fdf7d27e7b24614c6617aa5afd074e1b34e67669c9",
