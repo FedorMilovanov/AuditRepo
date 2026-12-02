@@ -33,23 +33,26 @@ import tempfile
 
 SCRIPT = 'scripts/check-public-content-baseline.js'
 BASELINE = 'data/public-content-baseline.json'
-# Only what the script walks. Copying all of Product would be slow and pointless.
-NEEDED = ('scripts', 'data', 'public', 'css', 'src')
+# The walker recurses from the repository root and skips a fixed set of
+# directories. A partial copy CHANGES THE ANSWER: the first version of this
+# script copied only src/data/scripts/public/css, and the gate then reported 43
+# «missing URL» — every baseline page, because their legacy .html files were not
+# in the copy. That produced a headline («the gate is inverted») which was an
+# artefact of the harness, not a property of the gate. The copy is now the whole
+# tree; nothing is filtered, so the walker sees exactly what it sees in Product.
+NEEDED = None  # None = faithful full copy
 
 
 def setup(product, scratch):
-    for part in NEEDED:
-        src = os.path.join(product, part)
-        if os.path.isdir(src):
-            shutil.copytree(src, os.path.join(scratch, part))
-    for top in ('index.html',):
-        src = os.path.join(product, top)
-        if os.path.exists(src):
-            shutil.copy2(src, os.path.join(scratch, top))
-    # Any stray html at the repository root that the walker would pick up.
     for name in sorted(os.listdir(product)):
-        if name.endswith('.html'):
-            shutil.copy2(os.path.join(product, name), os.path.join(scratch, name))
+        if name in ('.git', 'node_modules'):
+            continue
+        src = os.path.join(product, name)
+        dst = os.path.join(scratch, name)
+        if os.path.isdir(src):
+            shutil.copytree(src, dst, symlinks=True, ignore=shutil.ignore_patterns('.git'))
+        else:
+            shutil.copy2(src, dst)
 
 
 def run(scratch):
@@ -108,20 +111,26 @@ def main(argv):
 
     passed_when_empty = (results[1][1] == 0)
     rewrote = 'rewrote baseline=True' in results[1][2]
+    # Two separate questions, and only one of them is a defect:
+    #   (1) does the PRESENT arm work?  If it fails, a gate everyone depends on
+    #       is red, and that is the bigger finding.
+    #   (2) does the ABSENT arm pass by manufacturing a baseline?  That is a real
+    #       §AD violation — absence produces a tick — but it is the WEAKER claim,
+    #       because a CI checkout always carries the tracked baseline.
+    present_ok = (results[0][1] == 0)
+    print('present arm works (gate is genuinely green): %s' % ('YES' if present_ok else 'NO — it is RED'))
+    print()
+    if not present_ok:
+        print('VERDICT: FAIL — the gate is red on a faithful copy of Product. That is')
+        print('  the headline, and it is not about absence at all.')
+        return 1
     if passed_when_empty and rewrote:
-        print('VERDICT: FAIL — the gate passes when its baseline is missing, by')
-        print('  writing a new baseline from whatever it found and then comparing')
-        print('  the tree against that. The absence of the reference point is the')
-        print('  condition under which it succeeds.')
-        # Which way the inversion cuts is the sharpest part: losing data helps.
-        if results[0][1] != 0:
-            print('  Inverted: WITH the real baseline it exits %d; WITHOUT it, %d.'
-                  % (results[0][1], results[1][1]))
+        print('VERDICT: §AD — the gate exits 0 with NO baseline, by writing one from')
+        print('  the tree and comparing the tree against it. Not an inversion: with')
+        print('  the baseline present it passes legitimately. But «no reference')
+        print('  point» is the one condition under which it cannot fail.')
         return 1
-    if passed_when_empty:
-        print('VERDICT: FAIL — the gate exits 0 with no baseline file at all.')
-        return 1
-    print('VERDICT: PASS — absence is refused or fails; the baseline is load-bearing.')
+    print('VERDICT: PASS — present arm green, absent arm refuses or fails.')
     return 0
 
 

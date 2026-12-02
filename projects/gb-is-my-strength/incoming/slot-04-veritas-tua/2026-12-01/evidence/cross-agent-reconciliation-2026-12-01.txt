@@ -2229,77 +2229,61 @@ AJ6. THE RULE, TWELFTH FORM. §Y comparison · §Z call form · §AA independent
     check — it is a comment with an exit code. Being able to fail is necessary
     and not sufficient; the failure has to reach something that reads it.
 
-AK0. WHERE THIS CAME FROM. §AJ: 64 of 473 checks are invoked by nothing. The
-    mirror question is which of the 409 INVOKED ones can fail. The entry point a
-    maintainer runs is npm run ci:check — 102 npm scripts transitively, 52
-    distinct files. In that chain: content:guard = check-public-content-baseline.js.
+AK0. WHAT I CLAIMED FIRST, AND WHY IT WAS WRONG. Version 1 of §AK said the gate
+    was INVERTED: failing with the real baseline, passing without it. That was an
+    artefact of my own harness. The scratch copy held only src/ data/ scripts/
+    public/ css/, and the script walks the repository ROOT for .html — so all 43
+    baseline pages looked «missing» because their legacy HTML was not in the copy.
+    On a faithful copy the gate is GREEN with the baseline present. The wrong
+    version is recorded, not replaced, because the corrected claim is much weaker
+    and the difference is the point of the whole package.
 
-AK1. READING IT WAS ENOUGH TO SUSPECT; RUNNING IT DECIDED.
-        if (WRITE || !fs.existsSync(BASELINE)) {
-          fs.writeFileSync(BASELINE, …pages: current);
-          console.log(`✅ Wrote …: ${current.length} public pages`);
-          return;                      // returns SUCCESS
-        }
-    --write is the documented regenerate path (npm run content:baseline). But the
-    condition is WRITE || !exists, so a PLAIN CHECK with no baseline takes the
-    write branch, prints a tick, and returns 0 — having compared the tree against
-    a baseline it made one moment earlier from that same tree.
-
-AK2. MEASURED, BOTH ARMS, IN A SCRATCH COPY (Product never written):
+AK1. WHAT IS TRUE, ON A FULL COPY:
         ARM                RESULT
-        baseline present   exit=1, 30 problem lines
-        baseline ABSENT    exit=0, rewrote baseline=True (3 pages, real one has 43)
-        absent-arm output: ✅ Wrote data/public-content-baseline.json: 3 public pages
-    THE GATE IS INVERTED. With the real 43-page baseline it fails; delete the
-    baseline and it passes, by writing a 3-page baseline from whatever the tree
-    held and declaring agreement with it. Removing the reference point turns a
-    failure into a success.
+        baseline present   exit=0, 3 problem lines      <- the gate works
+        baseline ABSENT    exit=0, rewrote baseline=True (46 pages, real one 43)
+        absent-arm output: ✅ Wrote data/public-content-baseline.json: 46 public pages
+    In Product itself: «✅ Public content baseline OK: 43 baseline pages, +3
+    current delta», exit 0. Not red, not inverted, not useless. What it does:
+        if (WRITE || !fs.existsSync(BASELINE)) { write it from collect(); return; }
+    --write is the documented regenerate path. The extra || !exists means a PLAIN
+    CHECK (content:guard, part of ci:check) succeeds by CREATING the baseline from
+    the tree it is about to check and returning 0. No comparison happens in that arm.
 
-AK3. WHICH ARM IS RIGHT IS A SEPARATE QUESTION, AND THE ANSWER IS NOT FLATTERING.
-    A source checkout has 85 .html files; the real baseline records 43 canonical
-    public pages including routes that only exist in a built dist/ (/karty/ishod/,
-    /konfessii/, …). So «present -> exit 1» may be a source-vs-dist artefact, not
-    30 regressions. I am NOT claiming 30 defects. The claim is narrower and does
-    not depend on which arm reflects reality: a gate that answers «missing
-    baseline» with «create it from the tree, then agree with the tree» cannot
-    report a regression in the file that defines the regression. The branch that
-    should be the strictest (§AD) is the only one guaranteed to succeed — not an
-    empty input but an empty REFERENCE, which is worse, because an empty input
-    at least leaves the gate silent while this one prints a tick.
+AK2. THE CLAIM, NO STRONGER THAN THE EVIDENCE. With the baseline present the gate
+    is a real gate. Without it, absence produces a tick — a §AD violation in its
+    exact form: the one input whose absence should be the strictest case is the one
+    that cannot fail. NOT a claim that regressions are passing today, and NOT the
+    inversion I first published. Severity is genuinely limited: the baseline is
+    tracked, so CI always has it. The mode needs the file deleted or never present
+    (sparse checkout, git clean -xdf, scaffolded copy). There the gate reports
+    success and leaves a fabricated 46-page baseline behind — worse than silence,
+    because the NEXT run compares against it.
 
-AK4. IT EXPLAINS A SENTENCE I COULD NOT ACCOUNT FOR. dist-dry-run.yml runs
-    ci:check then `git diff --exit-code` under «Prove validation is
-    source-read-only». It is not: scripts/audit-pro.js (also in the chain) does
-    mkdirSync(audit) and writes audit/audit-pro-<stamp>.md every run. That path
-    is gitignored (.gitignore:19), so git diff stays quiet and the assertion
-    passes. The workflow proves «no TRACKED file changed», which is not what its
-    name says. Both writes are invisible to the workflow meant to notice them.
+AK3. WHAT SURVIVES UNAMBIGUOUSLY — A WORKFLOW ASSERTING THE WRONG THING.
+    dist-dry-run.yml runs ci:check then `git diff --exit-code` under «Prove
+    validation is source-read-only». It is not: scripts/audit-pro.js is in that
+    chain and writes a real report every run —
+        $ node scripts/audit-pro.js
+        Report saved: audit/audit-pro-2026-12-02T18-45-13-630Z.md
+        $ git check-ignore -v audit/audit-pro-…md
+        .gitignore:19:audit/audit-pro-*.md
+        $ git status --porcelain | wc -l
+        0
+    The file exists, is gitignored, and git diff stays silent. The step proves «no
+    TRACKED file changed», not «source-read-only». §AE at process level: the measure
+    is «tracked files», the name is «source-read-only», and the gap is a file.
 
-AK5. SCOPE — ONE DEFECT, NOT A FAMILY, AND I CHECKED BEFORE SAYING SO. A sweep
-    for the same shape (write guarded by a negated existsSync) over all 502
-    scripts gave 7 candidates; reading each, the other six write into temporary
-    fixture dirs they also delete — correct behaviour for a test. So: a single
-    defect in a single gate, 1 of the 52 files in the ci:check chain.
+AK4. SCOPE. One gate, one workflow step. A sweep for the self-healing shape (write
+    guarded by negated existsSync) over all 502 scripts gave 7 candidates; the other
+    six write into temp fixture dirs they delete. 1 of 52 files in the ci:check chain.
 
-AK6. WHAT I DID TO PRODUCT WHILE MEASURING. Two rounds of my own runs created
-    IGNORED artefacts inside Product (reports/public-synodal/coverage.json, three
-    reports/atlas-*.md). Tracked status was never dirty — everything landed in
-    reports/ and audit/, both gitignored — but «0 dirty» is not «unchanged», and
-    the §AJ correction was exactly this mistake. Every untracked artefact my runs
-    created was removed; audit/ was verified to contain only its 175 pre-existing
-    tracked files. Product back to b3b054c31 / corpus 759c5380ced6c54c / 0 tracked
-    changes / 0 untracked residue.
-
-AK7. THE RULE, THIRTEENTH FORM. §Y comparison · §Z call form · §AA independent
-    denominator · §AB status reaches the reader · §AC generated statements ·
-    §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code,
-    no check · §AG numbers nobody can re-run are quotations · §AH an
-    instruction that cannot be followed is not documentation · §AI a gate that
-    checks one edge certifies half · §AJ a check nothing invokes is a comment
-    with an exit code. §AK: a gate must not manufacture its own reference point.
-    If the baseline may be created from the thing being checked, the check is a
-    tautology that prints a tick — and its absence branch is not the strictest
-    case, it is the only case guaranteed to pass.
+AK5. THE RULE, THIRTEENTH FORM, CORRECTED. … §AK: a gate must not manufacture its
+    own reference point — when the baseline can be created from the thing being
+    checked, the check is a tautology that prints a tick. AND this section is the
+    second half of the same rule: my first headline came from an incomplete copy of
+    the input — the §Z error applied to a harness. A measurement is only as good as
+    the fidelity of the tree it runs on.
 
 STATUS: Product read-only at b3b054c31 (corpus 759c5380ced6c54c). verify-all.sh
 12/12 PASS, 0 skipped. MASTER and scripts/ untouched. Nothing tracked in

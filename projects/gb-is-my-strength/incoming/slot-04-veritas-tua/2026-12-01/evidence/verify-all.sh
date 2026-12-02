@@ -150,18 +150,22 @@ else
         fi
     fi
 
-    # 11. §AK: the content-baseline gate must not manufacture its own reference
-    #     point. The exit code is the finding, so the assertion is on the SHAPE:
-    #     present -> fails, absent -> passes by rewriting. Any other shape means
-    #     the gate changed, and the report's §AK must be re-read.
+    # 11. §AK: with the baseline PRESENT the gate must be genuinely green; with
+    #     it ABSENT it must not manufacture one and declare success. The first
+    #     published version of this check asserted an «inversion» that turned out
+    #     to be an artefact of an incomplete scratch copy — so the assertion now
+    #     names both arms, and a red PRESENT arm is the louder finding.
     if python3 "$HERE/content-baseline-absence.py" --product "$PROD" >"$OUT" 2>&1; then
-        pass "content-baseline-absence (absence is refused or fails — §AK no longer reproduces)"
+        pass "content-baseline-absence (present arm green, absence refused — §AK no longer reproduces)"
     else
-        if grep -q "Inverted: WITH the real baseline it exits" "$OUT"; then
-            inv=$(sed -n 's/^  Inverted: WITH the real baseline it exits \([0-9]*\); WITHOUT it, \([0-9]*\)\.$/\1->\2/p' "$OUT" | head -1)
-            pass "content-baseline-absence (inverted ${inv:-?}: passes only when the baseline is missing, §AK)"
+        if grep -q "^VERDICT: FAIL — the gate is red on a faithful copy" "$OUT"; then
+            fail "content-baseline-absence: the gate is RED with its own baseline present"
+            tail -6 "$OUT" | sed 's/^/        /'
+        elif grep -q "^VERDICT: §AD" "$OUT"; then
+            pres=$(sed -n 's/^present arm works (gate is genuinely green): \(.*\)$/\1/p' "$OUT" | head -1)
+            pass "content-baseline-absence (present arm works; absence manufactures a baseline, §AD/§AK)"
         else
-            fail "content-baseline-absence: neither refused nor inverted — re-read §AK"
+            fail "content-baseline-absence: unexpected verdict — re-read §AK"
             tail -8 "$OUT" | sed 's/^/        /'
         fi
     fi

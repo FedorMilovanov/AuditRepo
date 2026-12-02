@@ -1433,50 +1433,50 @@ What I am **not** claiming:
 
 ---
 
-## §AK — The content baseline gate passes when the baseline is missing, and fails when it is present
+## §AK — The content baseline gate manufactures its own reference point (and a correction to my own first reading)
 
-**§AK0. Where this came from.** §AJ found that 64 of 473 checks are invoked by nothing. The natural next question is the opposite one: of the 409 that *are* invoked, which of them can actually fail? The entry point a maintainer would run is `npm run ci:check` — 102 npm scripts transitively, 52 distinct script files. Among them is `content:guard` = `node scripts/check-public-content-baseline.js`, part of the chain that `dist-dry-run.yml` runs and then asserts is *«source-read-only»* with `git diff --exit-code`.
+**§AK0. What I claimed first, and why it was wrong.** The first version of this section said the gate was **inverted**: failing with the real baseline, passing without it. That was an artefact of my own harness. My scratch copy contained only `src/ data/ scripts/ public/ css/`, and the script walks the repository root for `.html` — so every baseline page looked «missing» (43 of 43) because its legacy HTML was not in the copy. On a faithful copy the gate is **green with the baseline present**. I am recording the wrong version rather than only the right one, because the corrected claim is much weaker and the difference is the whole point of this package.
 
-**§AK1. Reading it was enough to suspect; running it decided.** In `scripts/check-public-content-baseline.js`:
+**§AK1. What is actually true, measured on a full copy.**
+
+```
+ARM                RESULT
+baseline present   exit=0, 3 problem lines      <- the gate works
+baseline ABSENT    exit=0, rewrote baseline=True (46 pages, real baseline has 43)
+absent-arm output: ✅ Wrote data/public-content-baseline.json: 46 public pages
+```
+
+In Product itself: `✅ Public content baseline OK: 43 baseline pages, +3 current delta`, exit 0. So the gate is not red, not inverted, and not useless. What it does do is this, in `scripts/check-public-content-baseline.js`:
 
 ```js
-function main() {
-  const current = collect();
-  if (WRITE || !fs.existsSync(BASELINE)) {      // <-- absence enters HERE
-    const payload = { version: 1, updated: new Date().toISOString(), … pages: current };
-    fs.writeFileSync(BASELINE, JSON.stringify(payload, null, 2) + '\n');
-    console.log(`✅ Wrote ${BASELINE_REL}: ${current.length} public pages`);
-    return;                                      // <-- and returns 0
-  }
-  const baseline = JSON.parse(fs.readFileSync(BASELINE, 'utf8'));
-  …
-  const problems = [];
+if (WRITE || !fs.existsSync(BASELINE)) {
+  fs.writeFileSync(BASELINE, …pages: collect());
+  console.log(`✅ Wrote ${BASELINE_REL}: ${pages}`);
+  return;                       // success
+}
 ```
 
-`--write` is the documented way to *regenerate* the baseline (`npm run content:baseline`). But the condition is `WRITE || !exists`, so a **plain check run** with no baseline takes the write path, prints `✅`, and returns success — having compared the tree against a baseline it made one moment earlier from the tree. That comparison cannot fail.
+`--write` is the documented regenerate path (`npm run content:baseline`). The extra `|| !fs.existsSync(BASELINE)` means a **plain check** — `npm run content:guard`, part of `ci:check` — succeeds by **creating the baseline from the tree it is about to check** and returning 0. There is no comparison in that arm at all.
 
-**§AK2. Measured, both arms, in a scratch copy (Product is never written).**
+**§AK2. The claim, stated no more strongly than the evidence.** With the baseline present the gate is a real gate. Without it, absence produces a tick. That is a §AD violation — *emptiness must fail* — in its exact textual form: the one input whose absence should be the strictest case is the one that cannot fail. It is **not** a claim that the gate is currently letting regressions through, and it is **not** the inversion I first published.
+
+The practical severity is genuinely limited, and I will not inflate it: the baseline is tracked in git, so a CI checkout always has it. The failure mode needs the file to be deleted or never present — a fresh clone with a sparse checkout, a `git clean -xdf`, a scaffolded copy. In those states the gate reports success and leaves a fabricated 46-page baseline behind, which is worse than silence because the next run compares against it.
+
+**§AK3. The part that survives unambiguously — a workflow asserting the wrong thing.** `dist-dry-run.yml` runs `npm run ci:check` and then `git diff --exit-code` under the heading **«Prove validation is source-read-only»**. It is not read-only. `scripts/audit-pro.js` is in that same chain and writes a real report on every run:
 
 ```
-evidence/content-baseline-absence.py
-  ARM                RESULT
-  baseline present   exit=1, 30 problem lines
-  baseline ABSENT    exit=0, rewrote baseline=True (3 pages, real baseline has 43)
-  absent-arm output: ✅ Wrote data/public-content-baseline.json: 3 public pages
+$ node scripts/audit-pro.js
+Report saved: audit/audit-pro-2026-12-02T18-45-13-630Z.md
+
+$ git check-ignore -v audit/audit-pro-2026-12-02T18-45-13-630Z.md
+.gitignore:19:audit/audit-pro-*.md	audit/audit-pro-…md
+
+$ git status --porcelain | wc -l
+0
 ```
 
-**The gate is inverted.** With the real 43-page baseline it fails. Delete the baseline and it passes — by writing a 3-page baseline from whatever the tree happened to contain in that checkout and declaring agreement with it. Removing the reference point converts a failure into a success.
+The file exists, it is gitignored, and `git diff --exit-code` therefore stays silent. The step proves **«no tracked file changed»**, which is not what its name says — a validation pass that writes into the repository and then declares the repository read-only. This is §AE (a PASS must name its measure) at the process level: the measure is «tracked files», the name is «source-read-only», and the gap between them is a file.
 
-**§AK3. Which arm is right is a separate question, and the answer is not flattering.** In a source checkout this script walks 85 `.html` files; the real baseline records 43 canonical public pages, which includes routes that only exist in a built `dist/` (`/karty/ishod/`, `/konfessii/`, …). So the `baseline present → exit 1` arm may be a source-vs-dist artefact rather than 30 content regressions. I am **not** claiming 30 defects. The claim is narrower and does not depend on which arm reflects reality:
+**§AK4. Scope.** One gate, one workflow step. A sweep for the same self-healing shape (a write guarded by a negated `existsSync`) across all 502 scripts gave 7 candidates; reading each, the other six write into temporary fixture directories they delete. So: **1 of 52** files in the `ci:check` chain.
 
-> Whatever the correct arm is, a gate that answers «missing baseline» with «create it from the current tree, then agree with it» cannot report a regression in the very file that defines the regression. The branch that should be the strictest (§AD: emptiness must fail) is the one that is guaranteed to succeed.
-
-That is the same family as §AD and §AH, one layer down: not an empty *input*, but an empty *reference*. And it is worse than an empty input, because an empty input at least leaves the gate silent; this one prints `✅`.
-
-**§AK4. It also explains a sentence I could not previously account for.** `ci:check` is presented as the repository's umbrella gate, and `dist-dry-run.yml` runs it followed by `git diff --exit-code` under the heading *«Prove validation is source-read-only»*. It is not read-only: `scripts/audit-pro.js` (also in the chain) does `mkdirSync(audit)` and writes `audit/audit-pro-<stamp>.md` on every run. That write is gitignored (`.gitignore:19`), so `git diff --exit-code` stays quiet and the assertion passes — the workflow proves «no *tracked* file changed», which is not what its name says. Both writes are invisible to the workflow that is supposed to notice them.
-
-**§AK5. Scope — one defect, not a family, and I checked before saying so.** A regex sweep for the same shape (a write guarded by a negated `existsSync`) across all 502 scripts returned 7 candidates; reading each, the other six write into temporary fixture directories they also delete, which is correct behaviour for a test. So this is **a single defect in a single gate**, not a pattern — and the honest denominator is 1 of 52 files in the `ci:check` chain, not «many».
-
-**§AK6. What I did to Product while measuring.** Two rounds of my own runs created ignored artefacts inside Product (`reports/public-synodal/coverage.json`, three `reports/atlas-*.md`, and an empty `audit/audit-pro-*.md` path attempt). Tracked status was never dirty — all of it lands in `reports/` and `audit/`, both gitignored — but «0 dirty» is not the same as «unchanged», and the earlier §AJ correction was exactly this mistake. I removed every untracked artefact my runs created and verified the remaining `audit/` contents are the 175 pre-existing tracked files. Product is back to `b3b054c31`, corpus `759c5380ced6c54c`, 0 tracked changes, 0 untracked residue.
-
-**§AK7. The rule, thirteenth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation · §AI a gate that checks one edge certifies half · §AJ a check nothing invokes is a comment with an exit code. **§AK: a gate must not manufacture its own reference point. If the baseline may be created from the thing being checked, the check is a tautology that prints a tick — and its absence branch is not the strictest case, it is the only case guaranteed to pass.**
+**§AK5. The rule, thirteenth form, corrected.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation · §AI a gate that checks one edge certifies half · §AJ a check nothing invokes is a comment with an exit code. **§AK: a gate must not manufacture its own reference point — when the baseline can be created from the thing being checked, the check is a tautology that prints a tick. And this section is itself the second half of the rule: my first headline came from an incomplete copy of the input, which is the §Z error applied to a harness. A measurement is only as good as the fidelity of the tree it runs on.**
