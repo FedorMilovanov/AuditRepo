@@ -43,6 +43,25 @@ BASELINE = 'data/public-content-baseline.json'
 NEEDED = None  # None = faithful full copy
 
 
+def assert_faithful(product, scratch):
+    """§AL: the copy must be PROVEN, not assumed.
+
+    The wrong headline in §AK came from an unverified copy. This call is the
+    answer to that: the scratch tree is compared against the source tree's own
+    inventory, and a mismatch refuses the experiment instead of producing a
+    number from it.
+    """
+    import subprocess as _sp
+    here = os.path.dirname(os.path.abspath(__file__))
+    fidelity = os.path.join(here, 'copy-fidelity.py')
+    man = os.path.join(scratch, '.fidelity.json')
+    with open(man, 'w', encoding='utf-8') as fh:
+        _sp.run([sys.executable, fidelity, '--manifest', product], stdout=fh, check=True)
+    proc = _sp.run([sys.executable, fidelity, '--check', scratch, '--against', man],
+                   capture_output=True, text=True)
+    return proc.returncode, (proc.stdout + proc.stderr).strip()
+
+
 def setup(product, scratch):
     for name in sorted(os.listdir(product)):
         if name in ('.git', 'node_modules'):
@@ -77,6 +96,13 @@ def main(argv):
     scratch = tempfile.mkdtemp(prefix='cb-absence-')
     try:
         setup(product, scratch)
+        rc_fid, out_fid = assert_faithful(product, scratch)
+        if rc_fid != 0:
+            print('REFUSED: the scratch copy is not faithful to Product.')
+            print(out_fid)
+            print('  Nothing was measured. §AL: an experiment on an unfaithful copy')
+            print('  measures the copy, not the tree.')
+            return 2
         real = json.load(open(os.path.join(scratch, BASELINE), encoding='utf-8'))
         real_pages = len(real.get('pages', []))
 

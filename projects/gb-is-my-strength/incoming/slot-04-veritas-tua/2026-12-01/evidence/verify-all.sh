@@ -183,6 +183,40 @@ else
     fi
 fi
 
+# 13. §AL: the fidelity guard itself must work in all three directions, and it
+#     needs no Product to do so. A guard that certifies a partial copy is the
+#     §AK mistake with extra ceremony, so this check builds a tiny tree and
+#     proves: faithful -> 0, one file removed -> 1, partial -> REFUSED 2.
+FID=$(mktemp -d)
+mkdir -p "$FID/src/sub" "$FID/data"
+printf 'a\n' > "$FID/src/one.txt"; printf 'b\n' > "$FID/src/sub/two.txt"; printf 'c\n' > "$FID/data/three.json"
+if python3 "$HERE/copy-fidelity.py" --manifest "$FID" >"$FID.man" 2>&1 \
+   && python3 "$HERE/copy-fidelity.py" --check "$FID" --against "$FID.man" >"$OUT" 2>&1; then
+    ok_faithful=1
+else
+    ok_faithful=0
+fi
+rm -f "$FID/src/sub/two.txt"
+if python3 "$HERE/copy-fidelity.py" --check "$FID" --against "$FID.man" >"$OUT" 2>&1; then
+    ok_diff=0
+else
+    ok_diff=1   # expected: a missing file must be detected
+fi
+printf 'a\n' > "$FID/src/sub/two.txt"
+# partial extract must leave a marker, and a partial manifest must be refused
+PARD=$(mktemp -d)
+python3 "$HERE/copy-fidelity.py" --extract "$FID" "$PARD" --only=src >/dev/null 2>&1
+python3 "$HERE/copy-fidelity.py" --manifest "$PARD" >"$PARD.man" 2>&1
+python3 "$HERE/copy-fidelity.py" --check "$PARD" --against "$PARD.man" >"$OUT" 2>&1
+rc_partial=$?
+rm -rf "$FID" "$FID.man" "$PARD" "$PARD.man"
+if [ "$ok_faithful" = "1" ] && [ "$ok_diff" = "1" ] && [ "$rc_partial" = "2" ]; then
+    pass "copy-fidelity (faithful->0, missing file->1, partial copy->REFUSED 2)"
+else
+    fail "copy-fidelity: faithful=$ok_faithful diff=$ok_diff partial_rc=$rc_partial (want 1/1/2)"
+    tail -6 "$OUT" | sed 's/^/        /'
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

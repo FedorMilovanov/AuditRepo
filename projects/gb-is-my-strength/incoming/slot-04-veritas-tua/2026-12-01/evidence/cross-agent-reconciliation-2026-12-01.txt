@@ -2285,8 +2285,63 @@ AK5. THE RULE, THIRTEENTH FORM, CORRECTED. … §AK: a gate must not manufacture
     the input — the §Z error applied to a harness. A measurement is only as good as
     the fidelity of the tree it runs on.
 
+AL0. THE SHAPE OF THE LAST THREE WAVES. §AI, §AK and this one all copy Product
+    to a scratch dir, mutate it, and watch a gate. §AK's headline was destroyed
+    by exactly that: the copy omitted the legacy .html roots, the gate walked the
+    root, 43 pages looked missing, and the instrument reported a property of the
+    COPY as a property of the gate. §AK wrote the lesson down as a sentence. A
+    sentence is not a control.
+
+AL1. I AUDITED MY OWN INSTRUMENT BEFORE TRUSTING IT. §AI's mutation harness copies
+    only src/ scripts/ css/. That happens to suffice — the shipped atomic gate
+    walks only src/ and dist/ — and I re-ran the experiment on a FULL copy to
+    confirm: left edge CAUGHT, right edge MISSED, control stable. But «sufficient
+    last time» is not a guarantee. If the walk widens, the harness silently
+    measures its own copy.
+
+AL2. THE GUARD, THREE STATES — evidence/copy-fidelity.py:
+        faithful          -> FAITHFUL, exit 0
+        one file removed  -> DIFFERS,  exit 1, «the copy is SMALLER: 1 files missing»
+        partial copy      -> REFUSED,  exit 2
+
+AL3. MY FIRST VERSION OF THE GUARD HAD THE §AK HOLE IN IT. --extract --only=…
+    followed by --manifest produced {"partial": false, "omitted": null} and the
+    checker said FAITHFUL — a partial copy certifying itself as complete, because
+    partial-ness was a PARAMETER OF THE COMMAND rather than A PROPERTY OF THE
+    COPY. Same error as §AK, new place: the thing measured described itself.
+    Fixed with a .copy-fidelity-partial marker written INTO the partial tree;
+    --manifest reads it, records partial: true, and --check refuses (exit 2).
+
+AL4. BOTH HARNESSES NOW PROVE THEIR COPY BEFORE MEASURING. atomic-citation-
+    mutation.py and content-baseline-absence.py each manifest Product, manifest
+    their scratch tree, compare, and REFUSE (exit 2) on any difference. Both were
+    switched to full copies and both still reproduce:
+        atomic-citation-mutation  LEFT caught · RIGHT missed · control stable
+        content-baseline-absence  present exit 0 · absent exit 0 + rewrote baseline
+    The second is the corrected §AK, re-proven on a copy now VERIFIED to be the tree.
+
+AL5. ONE MORE FALSE PASS, FOUND THE SAME WAY. The guarded harnesses first refused
+    with «3930 vs 3929 files». The extra file was the harness's OWN artefact:
+    .fidelity.json inside the scratch, and gate.cjs in the atomic case. The guard
+    was right and the harness was dirty. Fix: keep artefacts out of the certified
+    tree — the control file excluded by name, the mutated gate written to a
+    separate temp dir. A guard that produces false positives gets switched off,
+    and then it protects nothing.
+
+AL6. WHAT THIS DOES NOT DO. It does not prove contents match byte-for-byte: the
+    manifest digests relative PATHS and SIZES, not contents, because hashing 3 929
+    files would make the check itself the expensive thing. It detects the failure
+    that actually occurred (roots missing, files absent, wrong tree shape) and
+    does not claim to detect silent in-place edits. A content digest is the
+    obvious next increment; not built.
+
+AL7. THE RULE, FOURTEENTH FORM. … §AL: an experiment must prove the tree it runs
+    on. A copy that describes itself as complete is the same defect as a baseline
+    that creates itself — and the check that catches it has to exclude its own
+    artefacts, or it will be switched off by the first false positive.
+
 STATUS: Product read-only at b3b054c31 (corpus 759c5380ced6c54c). verify-all.sh
-12/12 PASS, 0 skipped. MASTER and scripts/ untouched. Nothing tracked in
+15/15 PASS, 0 skipped. MASTER and scripts/ untouched. Nothing tracked in
 Product was modified and no untracked artefact from this session remains.
-The 64 orphans and the inverted baseline gate are reported, not fixed —
-both repairs are Product changes.
+The 64 orphans and the self-manufacturing baseline gate are reported, not
+fixed — both repairs are Product changes.

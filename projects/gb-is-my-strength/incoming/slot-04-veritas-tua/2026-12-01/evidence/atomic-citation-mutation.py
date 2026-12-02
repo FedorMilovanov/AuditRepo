@@ -37,10 +37,43 @@ ANCHOR_LEFT_BROKEN = '(<button class="bref" data-ref="Исход 20:12"'
 ANCHOR_RIGHT = '</span>; Втор. 5:16)'
 
 
+def assert_faithful(product, scratch):
+    """§AL: prove the scratch copy is the tree, before mutating it.
+
+    The gate only walks src/ and dist/, so copying src/scripts/css was
+    SUFFICIENT here — I re-ran this experiment on a full copy and it reproduced
+    (left edge CAUGHT, right edge MISSED). But «sufficient last time» is not a
+    guarantee: the gate's walk could change, and then this harness would quietly
+    measure its own copy. The fidelity check makes that impossible rather than
+    unlikely.
+    """
+    here = os.path.dirname(os.path.abspath(__file__))
+    fidelity = os.path.join(here, 'copy-fidelity.py')
+    man = os.path.join(scratch, '.fidelity.json')
+    with open(man, 'w', encoding='utf-8') as fh:
+        subprocess.run([sys.executable, fidelity, '--manifest', product],
+                       stdout=fh, check=True)
+    proc = subprocess.run([sys.executable, fidelity, '--check', scratch, '--against', man],
+                          capture_output=True, text=True)
+    return proc.returncode, (proc.stdout + proc.stderr).strip()
+
+
 def prepare(product, scratch):
-    for part in ('src', 'scripts', 'css'):
-        shutil.copytree(os.path.join(product, part), os.path.join(scratch, part))
-    gate_path = os.path.join(scratch, 'gate.cjs')
+    # FULL copy, not the three roots this gate happens to read today.
+    for name in sorted(os.listdir(product)):
+        if name in ('.git', 'node_modules'):
+            continue
+        src = os.path.join(product, name)
+        dst = os.path.join(scratch, name)
+        if os.path.isdir(src):
+            shutil.copytree(src, dst, symlinks=True)
+        else:
+            shutil.copy2(src, dst)
+    # OUTSIDE the scratch tree: the harness's own artefacts must not appear in
+    # the copy it is certifying as faithful. (They did, and the fidelity gate
+    # correctly refused the experiment — a false positive that would have masked
+    # a true one.)
+    gate_path = os.path.join(tempfile.mkdtemp(prefix='atomic-gate-'), 'gate.cjs')
     text = open(os.path.join(product, GATE), encoding='utf-8').read()
     # Two assertions need a built dist/ that is not in the audited anchor. Drop
     # them so the SOURCE assertion can be measured alone; the CSS read is
@@ -82,6 +115,11 @@ def main(argv):
     scratch = tempfile.mkdtemp(prefix='atomic-mut-')
     try:
         gate = prepare(product, scratch)
+        rc_fid, out_fid = assert_faithful(product, scratch)
+        if rc_fid != 0:
+            print('REFUSED: the scratch copy is not faithful to Product.')
+            print(out_fid)
+            return 2
         anchor = os.path.join(scratch, ANCHOR_FILE)
         original = open(anchor, encoding='utf-8').read()
 

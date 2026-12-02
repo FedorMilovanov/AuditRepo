@@ -1480,3 +1480,45 @@ The file exists, it is gitignored, and `git diff --exit-code` therefore stays si
 **§AK4. Scope.** One gate, one workflow step. A sweep for the same self-healing shape (a write guarded by a negated `existsSync`) across all 502 scripts gave 7 candidates; reading each, the other six write into temporary fixture directories they delete. So: **1 of 52** files in the `ci:check` chain.
 
 **§AK5. The rule, thirteenth form, corrected.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation · §AI a gate that checks one edge certifies half · §AJ a check nothing invokes is a comment with an exit code. **§AK: a gate must not manufacture its own reference point — when the baseline can be created from the thing being checked, the check is a tautology that prints a tick. And this section is itself the second half of the rule: my first headline came from an incomplete copy of the input, which is the §Z error applied to a harness. A measurement is only as good as the fidelity of the tree it runs on.**
+
+---
+
+## §AL — The experiment never checked the tree it ran on, and neither did I
+
+**§AL0. The shape of the last three waves.** §AI, §AK and this one all use the same technique: **copy Product to a scratch directory, mutate it, observe a gate.** §AK's headline was destroyed by exactly that technique — the copy omitted the legacy `.html` roots, the gate walked the root, and 43 pages looked missing. The instrument reported a property of the copy as a property of the gate.
+
+The lesson §AK wrote down («a measurement is only as good as the fidelity of the tree it runs on») is a sentence, not a control. Nothing enforced it. So:
+
+**§AL1. I audited my own instrument before trusting its output.** §AI's mutation harness copies only `src/ scripts/ css/`. That happens to be sufficient — the shipped atomic gate walks only `src/` and `dist/` — and I re-ran the experiment on a **full** copy to confirm it reproduces (left edge CAUGHT, right edge MISSED, control stable). But «sufficient last time» is not a guarantee. If the gate's walk ever widens, that harness silently measures its own copy and reports the result as a property of Product.
+
+**§AL2. So the fidelity check is now a thing, and it has three states.** `evidence/copy-fidelity.py` records a manifest of a tree (relative path + size for every file, digested) and checks a tree against it:
+
+```
+faithful          -> VERDICT: FAITHFUL, exit 0
+one file removed  -> VERDICT: DIFFERS,  exit 1, "the copy is SMALLER: 1 files missing"
+partial copy      -> REFUSED,          exit 2
+```
+
+**§AL3. My first version of the guard had the §AK hole in it.** I built `--extract --only=src,data,scripts,public,css`, took a manifest of the result, and the checker said:
+
+```
+{"root": "/tmp/pcopy2", "partial": false, "omitted": null, "files": 2175, …}
+VERDICT: FAITHFUL — same inventory as the recorded tree
+```
+
+A partial copy certified itself as complete, with `partial: false`, because partial-ness was a **parameter of the command** rather than a **property of the copy**. That is the same error as §AK in a new place: the thing being measured was allowed to describe itself. Fixed by writing a `.copy-fidelity-partial` marker **into** the partial tree; `--manifest` now reads it, records `partial: true`, and `--check` refuses (exit 2) rather than certify. The refusal message names the cause: *«A partial copy cannot license a claim about the whole tree — that is exactly how §AK reported an inverted gate.»*
+
+**§AL4. Both experiment harnesses now prove their copy before they measure anything.** `atomic-citation-mutation.py` and `content-baseline-absence.py` each take a manifest of Product, take a manifest of their scratch tree, compare, and **refuse (exit 2) on any difference**. Both were switched to full copies. Both still reproduce their findings:
+
+```
+atomic-citation-mutation   left edge CAUGHT · right edge MISSED · control stable
+content-baseline-absence   present arm exit 0 · absent arm exit 0 + rewrote baseline
+```
+
+The second of those is the corrected §AK: the gate works when it has its baseline and manufactures one when it does not. Re-proven on a copy that is now *verified* to be the tree.
+
+**§AL5. One more false pass, found the same way.** The first run of the guarded harnesses refused with `DIFFERS — 3930 vs 3929 files`. The extra file was the harness's **own artefact**: `.fidelity.json` written inside the scratch tree, and in the atomic case `gate.cjs`. The guard was right and my harness was dirty. The fix is not to loosen the check but to keep harness artefacts out of the certified tree — the control file is excluded by name, and the mutated gate is written to a separate temporary directory. A guard that produces false positives gets switched off, and then it protects nothing.
+
+**§AL6. What this does not do.** It does not prove the copy's *contents* match byte-for-byte — the manifest digests relative paths and sizes, not file contents, because hashing 3 929 files would make the check itself the expensive thing. It detects the failure mode that actually occurred (roots missing, files absent, trees of the wrong shape) and does not claim to detect silent in-place edits. A content digest is the obvious next increment and I have not built it.
+
+**§AL7. The rule, fourteenth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation · §AI a gate that checks one edge certifies half · §AJ a check nothing invokes is a comment with an exit code · §AK a gate must not manufacture its own reference point. **§AL: an experiment must prove the tree it runs on. A copy that describes itself as complete is the same defect as a baseline that creates itself — and the check that catches it has to exclude its own artefacts, or it will be switched off by the first false positive it produces.**
