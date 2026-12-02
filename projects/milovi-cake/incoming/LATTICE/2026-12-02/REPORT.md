@@ -139,3 +139,9 @@ Strongest new local evidence: SABLE reproduction (4 routes, exact counts), PROBI
 ## Status boundary
 
 Intake only. No MASTER row added; no peer PR merged or modified; no Product or provider mutation.
+
+---
+
+## 10. Follow-up (post-merge of PR #632): one readable live LHR
+
+The earlier "no LHR read" boundary is partially closed for the live homepage only. The public-storage report from live run `46946665083` was read (`evidence/lhr-live-home.txt`): Performance 94 / A11y 100 / BP 100 / SEO 100; FCP 1528 ms, **LCP 2509 ms**, TBT 170 ms, CLS 0. LCP element is the `.hero-art` `hero-poster-cake.webp` image with phases TTFB 780 / load 820 / render-delay 710 ms — corroborating CALIPER's mechanism note that the preloaded `head_desktop` picture is not the mobile LCP element. This is one simulated live run: it does not close `MC-MOBILE-PERF-BUDGET-001`, is not CrUX p75, and the artifact LHRs remain unread (blob `EOF`).
