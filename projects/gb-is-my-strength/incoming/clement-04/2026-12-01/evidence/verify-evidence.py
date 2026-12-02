@@ -109,6 +109,29 @@ def check_jsonl_against_table(table_rows, records, errors):
             fail(f'jsonl {rid}: admission says RETRACTED, record does not', errors)
 
 
+def check_article_like_split(report_text, errors):
+    """The §1 breakdown must match the stored kind counts.
+
+    The total (82) was right while the split was wrong for an unknown number of
+    revisions — a sum can be checked and still hide a broken decomposition.
+    """
+    path = INTAKE / 'evidence' / 'article-like-census-and-groups.json'
+    if not path.is_file():
+        fail('evidence/article-like-census-and-groups.json: missing', errors)
+        return
+    data = json.loads(path.read_text(encoding='utf-8'))
+    kinds = data.get('content_kind_counts') or {}
+    m = re.search(r'`article` \*\*(\d+)\*\* \+ `series-article` \*\*(\d+)\*\* \+ `translation` \*\*(\d+)\*\*', report_text)
+    if not m:
+        fail('REPORT.md §1: article-like split not stated in the checked form', errors)
+        return
+    got = {'article': int(m.group(1)), 'series-article': int(m.group(2)), 'translation': int(m.group(3))}
+    if got != kinds:
+        fail(f'§1 split {got} disagrees with the census {kinds}', errors)
+    if sum(got.values()) != data['total_article_like']:
+        fail('§1 split does not add up to the article-like total', errors)
+
+
 def check_census_numbers(report_text, errors):
     """The C4-08 row and the census JSON must state the same totals.
 
@@ -282,6 +305,7 @@ def main() -> int:
     check_handoff_exists(errors)
     check_locator_recheck(records, errors)
     check_census_numbers(report_text, errors)
+    check_article_like_split(report_text, errors)
     check_report_section_order(report_text, errors)
     check_report_121_matches_table(report_text, table_rows, errors)
     check_proposal_coverage(table_rows, errors)
