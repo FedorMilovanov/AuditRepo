@@ -1,10 +1,16 @@
 # MAX Multiagent Orchestrator Handoff — The Legendary Poet
 
-Date: 2026-12-02 (W133 current override; historical body originally dated 2026-08-12)
+Date: 2026-12-02 (W137 controlling override; historical body originally dated 2026-08-12)
 
-## CURRENT HANDOFF OVERRIDE — W133 / MAX SOLO
+## CURRENT HANDOFF OVERRIDE — W137 / MAX SOLO
 
 This section supersedes the historical source SHA, active-row counts, and worker-pool instructions below for the current assignment. The user explicitly appointed one **MAX SOLO**. Do not start parallel MAX instances, worker agents, duplicate implementations or speculative branches. Existing GitHub Actions are automated verification jobs, not editing agents. MAX is the sole coordinator and AuditRepo control-plane writer.
+
+### W137 — controlling correction to the W132/W133 snapshots
+
+- **Visual #657 remains HOLD.** Exact-head `a9ecb207` fails the new cold/reload paint gate (job [143676822440](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/46940364128/job/143676822440)). The [raw artifact 15642480759](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/46940364128/artifacts/15642480759) shows the transparent top-left 180×180 CSS-pixel square on all eight music captures, including the no-grain candidate; zero matching prefix glyph pixels and 646 suffix pixels. This **disproves the earlier definitive no-layer repair claim**, including that wording in the historical W132/W133 report. Neither raster nor removal alone is certified. Preserve the existing strict paint gate and add pre-first-paint isolated compositor diagnostics; do not infer a physical iPhone failure solely from hosted WebKit PNG alpha. [Detailed evidence and next experiment](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/657#issuecomment-7355849230).
+- **Reader #659 remains the single current MASTER P2.** Its desktop-WebKit failure is a false-negative geometry assertion for narrower horizontally disjoint event prose; a wide lead must still prove actual two-axis overlap. The independent early index-capture failure in the core browser job must also be diagnosed, not waived. [Exact evidence and prepared repair](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/659#issuecomment-7355371644). Reconcile both failures once the existing run terminates; preserve all meaningful acceptance checks.
+- Product #663 has since merged at `da81baee0493354315215307231d4407ed9558d0` (seven Suno Markdown files only). The W132 Museum witness remains tied to `cbcedf33`; no new live source identity is claimed. All Product candidates must be rechecked against current main immediately before promotion. Preserve the existing shared-path integration order, including a genuinely clean combined #653/#657 candidate, and do not treat any stale SHA or a cancelled AuditRepo Preflight as certified.
 
 ### SUPER MAX SOLO — subsequent acceptance (2026-12-02, after W133)
 
