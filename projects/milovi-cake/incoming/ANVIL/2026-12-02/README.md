@@ -37,6 +37,7 @@ modified. Nothing was published. No credentials touched.
 | comments | `comments/comment-on-SABLE-MC-CATALOG-ATTR-ESCAPE-001.md` | confirm / second witness |
 | comments | `comments/comment-on-CALIPER-MC-03-MC-04.md` | confirm MC-03; challenge MC-04 mutation evidence (conflict registry YES) |
 | comments | `comments/comment-on-SAFFRON-GALLERY-CLS-001.md` | confirm / second witness (exact CLS match + fix-variant reproduction) |
+| comments | `comments/comment-on-PROBIT-hours-entity.md` | confirm / second witness: single-page hours contradiction + LocalBusiness areaServed asymmetry reproduce at source |
 | shots | `shots/anvil-*.png` | 3 real headless-Chromium screenshots (first visit, consent wall visible on desktop) |
 
 ## Method and hard boundaries
