@@ -1,0 +1,119 @@
+{
+  "base": "http://127.0.0.1:8898",
+  "generatedAt": "2026-12-02T21:01:53.253Z",
+  "cases": [
+    {
+      "mode": "mobile-touch-390",
+      "dom": {
+        "present": true,
+        "href": "/gallery/",
+        "ariaLabel": "Открыть галерею работ",
+        "visibleText": "Вся галерея",
+        "hasAriaHiddenChild": true,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "w": 134,
+          "h": 37
+        },
+        "pointerEvents": "auto",
+        "tabIndex": 0,
+        "matchesHoverNone": true,
+        "matchesPointerCoarse": true,
+        "visibleTextInAccessibleName": false
+      },
+      "axName": {
+        "role": "link",
+        "name": "Открыть галерею работ",
+        "nameSource": [
+          "relatedElement",
+          "attribute",
+          "contents",
+          "attribute"
+        ]
+      }
+    },
+    {
+      "mode": "desktop-no-touch-1440",
+      "dom": {
+        "present": true,
+        "href": "/gallery/",
+        "ariaLabel": "Открыть галерею работ",
+        "visibleText": "Вся галерея",
+        "hasAriaHiddenChild": true,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "0",
+        "rect": {
+          "w": 135,
+          "h": 36
+        },
+        "pointerEvents": "auto",
+        "tabIndex": 0,
+        "matchesHoverNone": false,
+        "matchesPointerCoarse": false,
+        "visibleTextInAccessibleName": false
+      },
+      "axName": {
+        "role": "link",
+        "name": "Открыть галерею работ",
+        "nameSource": [
+          "relatedElement",
+          "attribute",
+          "contents",
+          "attribute"
+        ]
+      }
+    },
+    {
+      "mode": "desktop-touch-1440",
+      "dom": {
+        "present": true,
+        "href": "/gallery/",
+        "ariaLabel": "Открыть галерею работ",
+        "visibleText": "Вся галерея",
+        "hasAriaHiddenChild": true,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "w": 135,
+          "h": 36
+        },
+        "pointerEvents": "auto",
+        "tabIndex": 0,
+        "matchesHoverNone": true,
+        "matchesPointerCoarse": true,
+        "visibleTextInAccessibleName": false
+      },
+      "axName": {
+        "role": "link",
+        "name": "Открыть галерею работ",
+        "nameSource": [
+          "relatedElement",
+          "attribute",
+          "contents",
+          "attribute"
+        ]
+      }
+    }
+  ],
+  "finding": "a.vstrip-galchip is created by js/mc-2026.js:1102-1109 with visible text \"Вся галерея\" but aria-label \"Открыть галерею работ\"; the visible label is not part of the accessible name (WCAG 2.1 SC 2.5.3 Label in Name, Level A). It is only injected for touch/coarse pointers, which is why a desktop-hover audit matrix does not see it.",
+  "keyboardRevealControl": {
+    "done": true,
+    "at": "desktop 1440, fine pointer (chip is opacity 0 at rest)",
+    "before_focus": {
+      "opacity": "0",
+      "visibility": "visible",
+      "outline": "none"
+    },
+    "after_focus": {
+      "opacity": "0.999258",
+      "visibility": "visible",
+      "focused": true,
+      "outline": "solid"
+    },
+    "conclusion": "The chip is revealed by keyboard focus and is reachable; it is not an invisible-focusable defect. The only verified issue is the visible-label / accessible-name mismatch."
+  }
+}
