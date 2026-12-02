@@ -8,7 +8,7 @@
 - Current-head recheck: `025b9b241c0d51156157f54f7f65320918dc7179`
 - School anchor: `FedorMilovanov/Milovi_School@9a0b52e6bcfda5635694b83cf2ec88150b7901e6`
 - Signal class: Product; control-plane only in the peer/moving-state sections
-- Proof state: `FAIL` for the five Cake candidates below; School `PASS`; production browser/CrUX `UNPROVEN`
+- Proof state: `FAIL` for the six Cake candidates below; School `PASS`; production browser/CrUX `UNPROVEN`
 - Claim boundary: exact source, local source/build trees and Chromium runtime only. A later `main` is never silently substituted for the original anchor.
 - Preservation boundary: Product repositories remain read-only; no provider writes, real orders, real customer messages, credentials, analytics admin, CrUX or Search Console.
 - Semantic owners: Product owns repairs; AuditRepo verifier/synthesis owns durable matrix admission. This intake does not modify MASTER.
@@ -27,10 +27,10 @@
 
 ## Notes for verifier
 
-- Five **candidate** Cake findings: dark suburb story contrast; missing structural landmarks on four routes plus nested wedding aside; no-JS certificate invisibility; no-JS gallery inventory/counters; long-order WhatsApp URL-budget recovery semantics.
+- Six **candidate** Cake findings: dark suburb story contrast; missing structural landmarks on four routes plus nested wedding aside; no-JS certificate invisibility; no-JS gallery inventory/counters; long-order WhatsApp URL-budget recovery semantics; bounded light-theme contrast on meringue/call/404 (home observations explicitly not admitted).
 - CALIPER MC-01/02 mechanism is independently corroborated, but privacy wording and CRO effect remain owner/measurement decisions.
 - CALIPER MC-03 is corroborated with a **narrower count**: 56 product-form chips (four per suburb), not 68. Correct headings/satellite `Торты …` chips are outside the claim.
 - CALIPER MC-04 is rejected as a current defect: the published mutation is a no-op on versionless Gatchina source, the Pages build rewrites asset identities, and a real explicit-version mutation is caught by both gates (ANVIL independent counter-mutation).
 - Product PR `#200` is now merged as `025b9b24` (merge commit recorded by GitHub); it changed scroll/dock/asset revisions, not the CINNABAR candidate source blocks. SABLE `MC-CATALOG-ATTR-ESCAPE-001`, SAFFRON gallery CLS and ANVIL performance evidence are adjacent, not duplicates. No row ownership is claimed.
 - No real order/message was sent. Handoff tests intercepted `window.open`/URL targets; visible-button E2E remains bounded by the hidden submit target interception documented in the report.
-- Negative findings are intentional: transient reveal states, lazy `data-src` images, carousel descendants, live negative counters, generic sub-44 px targets, and the long-order full-text recovery are not defects on the collected evidence.
+- Negative findings are intentional: transient reveal states, lazy `data-src` images, carousel descendants, live negative counters, generic sub-44 px targets, the long-order full-text recovery, and the earlier home-page light-contrast observations are not defects on the collected evidence.

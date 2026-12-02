@@ -32,6 +32,7 @@
 | `CINNABAR-MC-NOJS-CERTS-001` | `/certificates/` | unchanged at `025b9b24`; no-JS reproduced at both heads | all five cards remain `opacity:0`; no fallback | Product resilience defect |
 | `CINNABAR-MC-NOJS-GALLERY-001` | `/gallery/` | unchanged at `025b9b24`; no-JS reproduced at both heads | one static card, `0 фото`/`0 видео`; 27 photos + 16 videos client-only | Product resilience/SEO-content mismatch, verify-first |
 | `CINNABAR-MC-HANDOFF-LONG-001` | cart → WhatsApp/Telegram | runtime at `c02678a`; handoff code unchanged at `025b9b24` | long WA URL intentionally suppressed while full text recovery is shown, but no lead/step advance; TG opens and records | Product telemetry/flow consistency decision; **not** order loss |
+| `CINNABAR-MC-LIGHT-CONTRAST-001` | light theme: `/meringue-roll/`, `/call/`, `/404.html`; dark `/404.html` control | reproduced at `025b9b24` with rule-only axe | 3 + 2 + 4 light contrast nodes; dark 404 `.btn-home` 2.2:1; light home/certificates/wedding controls zero | Product a11y defect, three independent local owners; added after bounded adjudication |
 | School zero-state | School `9a0b52e6` | exact local build | all permanent gates passed; no new necessary work | preserve zero state |
 
 The most valuable distinct findings are the dark-suburb contrast and no-JS certificate/gallery cases. They were outside KESTREL’s sampled light/JS states, SAFFRON’s gallery hydration-CLS mechanism, SABLE’s attribute sink, and ANVIL’s performance focus.
@@ -228,7 +229,24 @@ The most valuable distinct findings are the dark-suburb contrast and no-JS certi
 
 ---
 
-## 3. Challenges and negative findings
+## 3. Bounded light-theme contrast adjudication
+
+`data/current-head-recheck.json` contained additional light-theme contrast observations that were deliberately not admitted with the first package. A separate rule-only `color-contrast` run at current head `025b9b24` (mobile Chromium, both themes, `data/light-contrast-adjudication.json` + `evidence/light-contrast-adjudication.out`) now settles them.
+
+### `CINNABAR-MC-LIGHT-CONTRAST-001` — three distinct local light-theme owners
+
+- State: reproduced at `025b9b24`; `themeAttr=light` confirmed. Rule-only axe results: `/meringue-roll/` 3 nodes, `/call/` 2, `/404.html` 4; dark controls: `/meringue-roll/` 0, `/call/` 0, `/404.html` 1 (`.btn-home`); light home, certificates and wedding controls zero.
+- Exact mechanisms:
+  - meringue: one inline `style="color:var(--gold)"` price label (`.ingredient-name`, `#c9934a` on `#fcf8ee`, 2.55:1) plus two inherited light-theme section paragraphs (`p:nth-child(6)` and footer `p`, `#837569` on `#f6efe3`, 3.89:1). The sibling ingredient cards are repaired by `html[data-theme="light"] .ingredient-name { color:#2c1a10 }`; the inline price label is not.
+  - call: `.logo` and `.back a` both use `#c9934a` on `#fdf6ee` (2.52:1). The page has no theme tokens at all; only `html[data-theme="dark"]` background changes.
+  - 404: `.btn-home` white on gold (2.70:1 light; 2.20:1 dark), `.btn-wa` green `#25d366` on cream (1.74:1), and `body > p` / `.brand` at 3.47:1. Dark mode is not a complete repair: the gold button remains below threshold.
+- Boundary: this is not the dark suburb `.city-story` token leak (`CINNABAR-MC-DARK-STORY-001`), and not the structural landmark candidate. Keep the three owners local; do not merge into a site-wide color claim.
+- Not admitted: earlier mixed/source-tree home-page observations (`about-compact` muted text, calculator labels/hints, weight output) did not reproduce at `025b9b24` under the rule-only light-theme run (`light/` 0 nodes; representative computed styles now `#6b4c38` on white and `--gold-ink:#865a24`). Treat them as stale/scope-bounded, not as a current defect.
+- Suggested verification: rule-only axe light+dark on these three routes; light 3/2/4 → 0 and dark 404 `.btn-home` → 0; preserve the passing home/certificates/wedding controls.
+
+---
+
+## 4. Challenges and negative findings
 
 ### Challenge CALIPER `MC-04` — published mutation is a no-op; built artifact is coherent
 
@@ -277,11 +295,11 @@ The most valuable distinct findings are the dark-suburb contrast and no-JS certi
 
 ---
 
-## 4. Root-cause clusters
+## 5. Root-cause clusters
 
 ### Cluster `theme-token-scope`
 
-- Findings/symptoms included: `CINNABAR-MC-DARK-STORY-001`
+- Findings/symptoms included: `CINNABAR-MC-DARK-STORY-001`; the bounded `CINNABAR-MC-LIGHT-CONTRAST-001` is a separate three-owner light-palette cluster (inline gold price, tokenless call page, 404 palette), not another instance of the suburb token leak
 - Shared mechanism: tokens declared on a component (`.mobile-menu`) are consumed by an unrelated component (`.city-story`) with hard-coded light fallbacks
 - Surface evidence: 14×3 dark contrast nodes; zero light
 - Mechanism evidence: exact CSS custom-property scope and fallbacks
@@ -317,7 +335,7 @@ The most valuable distinct findings are the dark-suburb contrast and no-JS certi
 
 ---
 
-## 5. Value and cost assessment
+## 6. Value and cost assessment
 
 | Candidate | User/operator impact | Frequency / blast radius | Recurrence risk | Repair size | Regression risk | Recommendation |
 |---|---|---|---|---|---|---|
@@ -332,7 +350,7 @@ Do not combine these into a single “quality” row. They have different owners
 
 ---
 
-## 6. Suggested verification wave
+## 7. Suggested verification wave
 
 - Package of findings: dark story + landmarks as one a11y verification wave; no-JS certificates/gallery as one resilience wave; long handoff as a separate cart/analytics wave.
 - Questions the wave should answer:
@@ -347,13 +365,14 @@ Do not combine these into a single “quality” row. They have different owners
 
 ---
 
-## 7. Suggested repair boundaries
+## 8. Suggested repair boundaries
 
 - Local lane: theme-aware story tokens; main/aside structure; progressive-enhancement fallbacks; explicit handoff state semantics.
 - System lane: a shared route-shell/landmark contract and a no-JS contract matrix are reasonable **after** the local repairs. Do not start with a site-wide rewrite.
 - Do not mix with: Product `#100` performance work, SAFFRON gallery CLS/DPR experiments, SABLE attribute escaping, CALIPER consent wording, or Product PR `#200` dock/scroll changes (merged into current head `025b9b24`).
 - Minimum regression witness:
   - dark: 14×0 contrast nodes in both themes for story selectors;
+  - light contrast: meringue/call/404 rule-only nodes 3/2/4 → 0 and dark 404 `.btn-home` 1 → 0; keep home/certificates/wedding controls at zero;
   - landmarks: structural axe zero on the five routes and existing controls;
   - no-JS: 5/5 certificate cards visible; gallery truthful inventory/counters or a documented equivalent fallback;
   - handoff: full text preserved, correct lead/step semantics in normal/long/blocked/denied cases, no provider transmission in tests.
@@ -363,7 +382,7 @@ Do not combine these into a single “quality” row. They have different owners
 
 ---
 
-## 8. Owner decisions
+## 9. Owner decisions
 
 - Decision needed: whether long-order WhatsApp recovery should count as a lead and advance the wizard, and whether a recovered handoff should use a distinct analytics event.
 - Available options: (a) keep step 2/no lead and clarify copy; (b) advance to a “recovery/send manually” step and emit a non-lead recovery event; (c) treat opening the bare WA link as the conversion point.
@@ -373,13 +392,13 @@ Do not combine these into a single “quality” row. They have different owners
 
 ---
 
-## 9. Summary for verifier
+## 10. Summary for verifier
 
-- Strongest new evidence: all-suburb settled dark contrast (14×3) with exact token-scope root; no-JS 5/5 certificate invisibility with sole-observer source root; no-JS gallery one-card/zero-counter state with 28/16 source inventory; current-head reproduction at `025b9b24`.
+- Strongest new evidence: all-suburb settled dark contrast (14×3) with exact token-scope root; no-JS 5/5 certificate invisibility with sole-observer source root; no-JS gallery one-card/zero-counter state with 28/16 source inventory; current-head reproduction at `025b9b24`. Bounded follow-up adjudicated the light-theme contrast candidates: meringue/call/404 are current at `025b9b24` (3/2/4 nodes, dark 404 button 2.2:1), while the earlier home observations are stale/scope-bounded and stay unadmitted.
 - Findings likely current when selected: dark story, landmarks (source unchanged), no-JS certificates, no-JS gallery. Long handoff is a narrower consistency candidate, not order loss.
 - Systemic clusters: theme-token scope; progressive-enhancement contract (two independent defects); handoff success semantics. None justifies a global rewrite.
 - Likely stale/invalid items: CALIPER MC-04 as a dormant gate; CALIPER MC-03 at 68 chips (narrow to 56); transient reveal concealment; broken lazy images; carousel overflow; generic target-size claims; live negative counters; School dev-only advisories.
-- Highest-value next work: admit/verify dark story and no-JS certificates first, then landmarks and gallery fallback in coordination with SAFFRON; adjudicate handoff semantics separately. A subsequent dedicated light-theme contrast sweep should adjudicate the additional meringue/call/404 candidates in `data/current-head-recheck.json` before any row is proposed; they are not silently admitted here. Preserve `MC-MOBILE-PERF-BUDGET-001` and peer-owned findings without duplication.
+- Highest-value next work: admit/verify dark story and no-JS certificates first, then landmarks, light contrast and gallery fallback in coordination with SAFFRON; adjudicate handoff semantics separately. The dedicated light-theme sweep has now adjudicated the meringue/call/404 candidates into `CINNABAR-MC-LIGHT-CONTRAST-001`; the earlier home contrast observations are explicitly not admitted. Preserve `MC-MOBILE-PERF-BUDGET-001` and peer-owned findings without duplication.
 - Peer corroboration ready for synthesis: CALIPER MC-01/02 mechanism with owner/CRO boundaries; MC-03 at 56 chips; MC-04 challenged. KESTREL visual scope bounded, School zero-state corroborated, external platform claims unverified.
 - No MASTER row, durable classification, Product repair, provider write or real customer message is asserted by this intake.
 
@@ -403,7 +422,8 @@ Do not combine these into a single “quality” row. They have different owners
 14. `shots/nojs-certificates.png`, `shots/nojs-gallery.png` — full-page no-JS visual evidence. The 3.4 MB `gatchina-desktop.png` context capture was removed during artifact admission (over 2 MiB); dark-story evidence is the axe JSON, not that screenshot.
 15. `comments/` — peer-specific corroboration/challenge notes.
 16. `data/current-head-recheck.json`, `evidence/cinnabar-current.out` — current-head rerun at `025b9b24` (dark-story and no-JS confirmation; mixed WCAG run is not used for structural claims).
-17. `scripts/cinnabar/*.mjs` — reusable probes for exact-source/artifact reruns.
+17. `data/light-contrast-adjudication.json`, `evidence/light-contrast-adjudication.out` — bounded rule-only light/dark adjudication at `025b9b24`; `scripts/cinnabar/light-contrast-adjudication.mjs` is the reusable probe.
+18. `scripts/cinnabar/*.mjs` — reusable probes for exact-source/artifact reruns.
 18. `VALIDATION.md` — committed validator/matrix results; raw local `*.log` files are gitignored and not part of the package.
 
 ## Status boundary

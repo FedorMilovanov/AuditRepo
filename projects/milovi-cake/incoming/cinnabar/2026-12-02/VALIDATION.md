@@ -29,6 +29,7 @@
 - Landmark structural-only matrix: certificates 5, meringue 46, call 4, 404 5, wedding 1; eight controls zero in both themes.
 - Geo census: 14 suburbs, 125 total chips, 56 product-form accusative chips (4 per page), 27 pages carrying meta keywords.
 - Handoff source/build parity: normal WA URL length 1,917 with one lead; long 1,928-char order has no WA URL, full recovery, no WA lead, while TG opens with one lead.
+- Bounded light-contrast follow-up at `025b9b24`: rule-only axe light nodes meringue 3 / call 2 / 404 4 / home 0 / certificates 0 / wedding 0; dark nodes only 404 `.btn-home` 1; home mixed/source-tree observations explicitly not admitted.
 - No real order/message/provider write was performed.
 
 ## Claim boundary

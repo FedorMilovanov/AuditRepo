@@ -1,0 +1,877 @@
+{
+  "anchor": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "when": "2026-12-02T18:55:07.753Z",
+  "scope": "targeted light-theme contrast adjudication only; not a full-route certification",
+  "routes": {
+    "light/meringue-roll/": {
+      "themeAttr": "light",
+      "contrastNodes": [
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(1) > .ingredient-name"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.55 (foreground color: #c9934a, background color: #fcf8ee, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": [
+            {
+              "fgColor": "#c9934a",
+              "bgColor": "#fcf8ee",
+              "contrastRatio": 2.55,
+              "fontSize": "13.5pt (18px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            }
+          ]
+        },
+        {
+          "rule": "color-contrast",
+          "target": [
+            "p:nth-child(6)"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #837569, background color: #f6efe3, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": [
+            {
+              "fgColor": "#837569",
+              "bgColor": "#f6efe3",
+              "contrastRatio": 3.89,
+              "fontSize": "9.8pt (13px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            }
+          ]
+        },
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".footer-col:nth-child(4) > p:nth-child(7)"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #837569, background color: #f6efe3, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": [
+            {
+              "fgColor": "#837569",
+              "bgColor": "#f6efe3",
+              "contrastRatio": 3.89,
+              "fontSize": "9.8pt (13px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            }
+          ]
+        }
+      ],
+      "representatives": {
+        ".split-text--light > .ingredients .ingredient-name": {
+          "exists": true,
+          "text": "2 500 ₽ — один рулет",
+          "fontSize": "18px",
+          "fontWeight": "400",
+          "color": "rgb(201, 147, 74)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(252, 248, 238)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#2c1a10",
+            "--text-muted": "",
+            "--cream": "#f5ede0",
+            "--gold": "#c9934a",
+            "--gold-ink": "",
+            "--card-bg": ""
+          }
+        },
+        ".split-text--light": {
+          "exists": true,
+          "text": "ДЕТАЛИ ЗАКАЗА\nВес и цена\nмеренгового рулета\n\nОдин рулет весит 1 100 г — этого хватит на 6–",
+          "fontSize": "16px",
+          "fontWeight": "300",
+          "color": "rgb(44, 26, 16)",
+          "background": "rgb(252, 248, 238)",
+          "effectiveBg": "rgb(252, 248, 238)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#2c1a10",
+            "--text-muted": "",
+            "--cream": "#f5ede0",
+            "--gold": "#c9934a",
+            "--gold-ink": "",
+            "--card-bg": ""
+          }
+        },
+        ".split-text--light > .sec-title": {
+          "exists": true,
+          "text": "Вес и цена\nмеренгового рулета",
+          "fontSize": "30px",
+          "fontWeight": "300",
+          "color": "rgb(44, 26, 16)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(252, 248, 238)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#2c1a10",
+            "--text-muted": "",
+            "--cream": "#f5ede0",
+            "--gold": "#c9934a",
+            "--gold-ink": "",
+            "--card-bg": ""
+          }
+        }
+      }
+    },
+    "light/call/": {
+      "themeAttr": "light",
+      "contrastNodes": [
+        {
+          "rule": "color-contrast",
+          "target": [
+            "h1"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.52 (foreground color: #c9934a, background color: #fdf6ee, font size: 16.5pt (22px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": [
+            {
+              "fgColor": "#c9934a",
+              "bgColor": "#fdf6ee",
+              "contrastRatio": 2.52,
+              "fontSize": "16.5pt (22px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            }
+          ]
+        },
+        {
+          "rule": "color-contrast",
+          "target": [
+            "a[href=\"/\"]"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.52 (foreground color: #c9934a, background color: #fdf6ee, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": [
+            {
+              "fgColor": "#c9934a",
+              "bgColor": "#fdf6ee",
+              "contrastRatio": 2.52,
+              "fontSize": "10.5pt (14px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            }
+          ]
+        }
+      ],
+      "representatives": {
+        "h1": {
+          "exists": true,
+          "text": "Milovi Cake",
+          "fontSize": "22px",
+          "fontWeight": "600",
+          "color": "rgb(201, 147, 74)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(253, 246, 238)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "",
+            "--text-muted": "",
+            "--cream": "",
+            "--gold": "",
+            "--gold-ink": "",
+            "--card-bg": ""
+          }
+        },
+        "main a[href=\"/\"], .container a[href=\"/\"]": {
+          "exists": false
+        },
+        "body": {
+          "exists": true,
+          "text": "Milovi Cake\n  \n  +7 911 903‑88‑86  \n\n← На главную",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "color": "rgb(61, 43, 31)",
+          "background": "rgb(253, 246, 238)",
+          "effectiveBg": "rgb(253, 246, 238)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "",
+            "--text-muted": "",
+            "--cream": "",
+            "--gold": "",
+            "--gold-ink": "",
+            "--card-bg": ""
+          }
+        }
+      }
+    },
+    "light/404.html": {
+      "themeAttr": "light",
+      "contrastNodes": [
+        {
+          "rule": "color-contrast",
+          "target": [
+            "body > p"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.47 (foreground color: #9a7a62, background color: #f5f0e8, font size: 12.8pt (17px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": [
+            {
+              "fgColor": "#9a7a62",
+              "bgColor": "#f5f0e8",
+              "contrastRatio": 3.47,
+              "fontSize": "12.8pt (17px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            }
+          ]
+        },
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".btn-home"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.7 (foreground color: #ffffff, background color: #c9934a, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": [
+            {
+              "fgColor": "#ffffff",
+              "bgColor": "#c9934a",
+              "contrastRatio": 2.7,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            }
+          ]
+        },
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".btn-wa"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.74 (foreground color: #25d366, background color: #f5f0e8, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": [
+            {
+              "fgColor": "#25d366",
+              "bgColor": "#f5f0e8",
+              "contrastRatio": 1.74,
+              "fontSize": "11.3pt (15px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            }
+          ]
+        },
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".brand"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.47 (foreground color: #9a7a62, background color: #f5f0e8, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": [
+            {
+              "fgColor": "#9a7a62",
+              "bgColor": "#f5f0e8",
+              "contrastRatio": 3.47,
+              "fontSize": "10.5pt (14px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            }
+          ]
+        }
+      ],
+      "representatives": {
+        "body > p": {
+          "exists": true,
+          "text": "Кажется, этот торт уже съели.\nНо у нас есть ещё много вкусного на главной.",
+          "fontSize": "17px",
+          "fontWeight": "300",
+          "color": "rgb(154, 122, 98)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(245, 240, 232)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "",
+            "--text-muted": "#9a7a62",
+            "--cream": "#f5f0e8",
+            "--gold": "#c9934a",
+            "--gold-ink": "",
+            "--card-bg": ""
+          }
+        },
+        ".btn-home": {
+          "exists": true,
+          "text": "← На главную",
+          "fontSize": "16px",
+          "fontWeight": "500",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(201, 147, 74)",
+          "effectiveBg": "rgb(201, 147, 74)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "",
+            "--text-muted": "#9a7a62",
+            "--cream": "#f5f0e8",
+            "--gold": "#c9934a",
+            "--gold-ink": "",
+            "--card-bg": ""
+          }
+        },
+        ".btn-wa": {
+          "exists": true,
+          "text": "Написать в WhatsApp",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(37, 211, 102)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(245, 240, 232)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "",
+            "--text-muted": "#9a7a62",
+            "--cream": "#f5f0e8",
+            "--gold": "#c9934a",
+            "--gold-ink": "",
+            "--card-bg": ""
+          }
+        },
+        ".brand": {
+          "exists": true,
+          "text": "MILOVI CAKE · САНКТ-ПЕТЕРБУРГ",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "color": "rgb(154, 122, 98)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(245, 240, 232)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "",
+            "--text-muted": "#9a7a62",
+            "--cream": "#f5f0e8",
+            "--gold": "#c9934a",
+            "--gold-ink": "",
+            "--card-bg": ""
+          }
+        }
+      }
+    },
+    "light/": {
+      "themeAttr": "light",
+      "contrastNodes": [],
+      "representatives": {
+        ".about-compact-block:nth-child(1) > p": {
+          "exists": true,
+          "text": "Частный кондитер с 5-летним опытом. Семейное производство — каждый торт создаётся вручную.",
+          "fontSize": "14px",
+          "fontWeight": "300",
+          "color": "rgb(107, 76, 56)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(255, 255, 255)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#2c1a10",
+            "--text-muted": "#765941",
+            "--cream": "#f5f0e8",
+            "--gold": "#c9934a",
+            "--gold-ink": "#865a24",
+            "--card-bg": "#faf7f2"
+          }
+        },
+        ".about-compact-block:nth-child(1) > h3": {
+          "exists": true,
+          "text": "Виктория Милованова",
+          "fontSize": "20px",
+          "fontWeight": "500",
+          "color": "rgb(61, 43, 31)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(255, 255, 255)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#2c1a10",
+            "--text-muted": "#765941",
+            "--cream": "#f5f0e8",
+            "--gold": "#c9934a",
+            "--gold-ink": "#865a24",
+            "--card-bg": "#faf7f2"
+          }
+        },
+        "body": {
+          "exists": true,
+          "text": "Перейти к содержимому\nMILOVI CAKE\nЧАСТНЫЙ КОНДИТЕР · СПБ\nMilovi Cake\n— ЧАСТНЫЙ КОНДИТЕР В ",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "color": "rgb(44, 26, 16)",
+          "background": "rgb(245, 240, 232)",
+          "effectiveBg": "rgb(245, 240, 232)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#2c1a10",
+            "--text-muted": "#765941",
+            "--cream": "#f5f0e8",
+            "--gold": "#c9934a",
+            "--gold-ink": "#865a24",
+            "--card-bg": "#faf7f2"
+          }
+        }
+      }
+    },
+    "light/certificates/": {
+      "themeAttr": "light",
+      "contrastNodes": [],
+      "representatives": {
+        "body": {
+          "exists": true,
+          "text": "Milovi Cake\nЧАСТНЫЙ КОНДИТЕР · СПБ\nНА ГЛАВНУЮ\nMilovi Cake\n›\nСертификаты\nПОДТВЕРЖДЁННОЕ ОБУ",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "color": "rgb(44, 26, 16)",
+          "background": "rgb(245, 240, 232)",
+          "effectiveBg": "rgb(245, 240, 232)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#2c1a10",
+            "--text-muted": "#7d634f",
+            "--cream": "#f5f0e8",
+            "--gold": "#896029",
+            "--gold-ink": "",
+            "--card-bg": ""
+          }
+        },
+        "h1": {
+          "exists": true,
+          "text": "Пройденные мной школы обучения",
+          "fontSize": "38px",
+          "fontWeight": "300",
+          "color": "rgb(61, 43, 31)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(245, 240, 232)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#2c1a10",
+            "--text-muted": "#7d634f",
+            "--cream": "#f5f0e8",
+            "--gold": "#896029",
+            "--gold-ink": "",
+            "--card-bg": ""
+          }
+        }
+      }
+    },
+    "light/svadebnye-torty/": {
+      "themeAttr": "light",
+      "contrastNodes": [],
+      "representatives": {
+        "body": {
+          "exists": true,
+          "text": "MILOVI CAKE\nВИЗУАЛИЗАЦИЯ СТИЛЯ\nСВАДЕБНЫЕ ТОРТЫ · САНКТ-ПЕТЕРБУРГ\nСвадебные торты, которые ",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "color": "rgb(44, 26, 16)",
+          "background": "rgb(245, 240, 232)",
+          "effectiveBg": "rgb(245, 240, 232)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#2c1a10",
+            "--text-muted": "#765941",
+            "--cream": "#f5f0e8",
+            "--gold": "#c9934a",
+            "--gold-ink": "#865a24",
+            "--card-bg": "#faf7f2"
+          }
+        },
+        "h1": {
+          "exists": true,
+          "text": "Свадебные торты, которые станут частью вашей истории",
+          "fontSize": "40px",
+          "fontWeight": "500",
+          "color": "rgb(51, 36, 26)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(239, 231, 218)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#2c1a10",
+            "--text-muted": "#765941",
+            "--cream": "#f5f0e8",
+            "--gold": "#c9934a",
+            "--gold-ink": "#865a24",
+            "--card-bg": "#faf7f2"
+          }
+        }
+      }
+    },
+    "dark/meringue-roll/": {
+      "themeAttr": "dark",
+      "contrastNodes": [],
+      "representatives": {
+        ".split-text--light > .ingredients .ingredient-name": {
+          "exists": true,
+          "text": "2 500 ₽ — один рулет",
+          "fontSize": "18px",
+          "fontWeight": "400",
+          "color": "rgb(212, 167, 106)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(28, 17, 8)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#f0e4d0",
+            "--text-muted": "#c8a880",
+            "--cream": "#0e0905",
+            "--gold": "#d4a76a",
+            "--gold-ink": "",
+            "--card-bg": "#1c1309"
+          }
+        },
+        ".split-text--light": {
+          "exists": true,
+          "text": "ДЕТАЛИ ЗАКАЗА\nВес и цена\nмеренгового рулета\n\nОдин рулет весит 1 100 г — этого хватит на 6–",
+          "fontSize": "16px",
+          "fontWeight": "300",
+          "color": "rgb(240, 228, 208)",
+          "background": "rgb(28, 17, 8)",
+          "effectiveBg": "rgb(28, 17, 8)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#f0e4d0",
+            "--text-muted": "#c8a880",
+            "--cream": "#0e0905",
+            "--gold": "#d4a76a",
+            "--gold-ink": "",
+            "--card-bg": "#1c1309"
+          }
+        },
+        ".split-text--light > .sec-title": {
+          "exists": true,
+          "text": "Вес и цена\nмеренгового рулета",
+          "fontSize": "30px",
+          "fontWeight": "300",
+          "color": "rgb(240, 228, 208)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(28, 17, 8)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#f0e4d0",
+            "--text-muted": "#c8a880",
+            "--cream": "#0e0905",
+            "--gold": "#d4a76a",
+            "--gold-ink": "",
+            "--card-bg": "#1c1309"
+          }
+        }
+      }
+    },
+    "dark/call/": {
+      "themeAttr": "dark",
+      "contrastNodes": [],
+      "representatives": {
+        "h1": {
+          "exists": true,
+          "text": "Milovi Cake",
+          "fontSize": "22px",
+          "fontWeight": "600",
+          "color": "rgb(201, 147, 74)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(14, 9, 5)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#f0e4d0",
+            "--text-muted": "#c8a880",
+            "--cream": "#0e0905",
+            "--gold": "#d4a76a",
+            "--gold-ink": "",
+            "--card-bg": "#1c1309"
+          }
+        },
+        "main a[href=\"/\"], .container a[href=\"/\"]": {
+          "exists": false
+        },
+        "body": {
+          "exists": true,
+          "text": "Milovi Cake\n  \n  +7 911 903‑88‑86  \n\n← На главную",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "color": "rgb(240, 228, 208)",
+          "background": "rgb(14, 9, 5)",
+          "effectiveBg": "rgb(14, 9, 5)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#f0e4d0",
+            "--text-muted": "#c8a880",
+            "--cream": "#0e0905",
+            "--gold": "#d4a76a",
+            "--gold-ink": "",
+            "--card-bg": "#1c1309"
+          }
+        }
+      }
+    },
+    "dark/404.html": {
+      "themeAttr": "dark",
+      "contrastNodes": [
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".btn-home"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.2 (foreground color: #ffffff, background color: #d4a76a, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "data": [
+            {
+              "fgColor": "#ffffff",
+              "bgColor": "#d4a76a",
+              "contrastRatio": 2.2,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            }
+          ]
+        }
+      ],
+      "representatives": {
+        "body > p": {
+          "exists": true,
+          "text": "Кажется, этот торт уже съели.\nНо у нас есть ещё много вкусного на главной.",
+          "fontSize": "17px",
+          "fontWeight": "300",
+          "color": "rgb(200, 168, 128)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(26, 17, 8)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#f0e4d0",
+            "--text-muted": "#c8a880",
+            "--cream": "#1a1108",
+            "--gold": "#d4a76a",
+            "--gold-ink": "",
+            "--card-bg": "#1c1309"
+          }
+        },
+        ".btn-home": {
+          "exists": true,
+          "text": "← На главную",
+          "fontSize": "16px",
+          "fontWeight": "500",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(212, 167, 106)",
+          "effectiveBg": "rgb(212, 167, 106)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#f0e4d0",
+            "--text-muted": "#c8a880",
+            "--cream": "#1a1108",
+            "--gold": "#d4a76a",
+            "--gold-ink": "",
+            "--card-bg": "#1c1309"
+          }
+        },
+        ".btn-wa": {
+          "exists": true,
+          "text": "Написать в WhatsApp",
+          "fontSize": "15px",
+          "fontWeight": "400",
+          "color": "rgb(37, 211, 102)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(26, 17, 8)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#f0e4d0",
+            "--text-muted": "#c8a880",
+            "--cream": "#1a1108",
+            "--gold": "#d4a76a",
+            "--gold-ink": "",
+            "--card-bg": "#1c1309"
+          }
+        },
+        ".brand": {
+          "exists": true,
+          "text": "MILOVI CAKE · САНКТ-ПЕТЕРБУРГ",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "color": "rgb(200, 168, 128)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(26, 17, 8)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#f0e4d0",
+            "--text-muted": "#c8a880",
+            "--cream": "#1a1108",
+            "--gold": "#d4a76a",
+            "--gold-ink": "",
+            "--card-bg": "#1c1309"
+          }
+        }
+      }
+    },
+    "dark/": {
+      "themeAttr": "dark",
+      "contrastNodes": [],
+      "representatives": {
+        ".about-compact-block:nth-child(1) > p": {
+          "exists": true,
+          "text": "Частный кондитер с 5-летним опытом. Семейное производство — каждый торт создаётся вручную.",
+          "fontSize": "14px",
+          "fontWeight": "300",
+          "color": "rgb(200, 168, 128)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(31, 21, 9)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#f0e4d0",
+            "--text-muted": "#c8a880",
+            "--cream": "#0e0905",
+            "--gold": "#d4a76a",
+            "--gold-ink": "#e8b87a",
+            "--card-bg": "#1c1309"
+          }
+        },
+        ".about-compact-block:nth-child(1) > h3": {
+          "exists": true,
+          "text": "Виктория Милованова",
+          "fontSize": "20px",
+          "fontWeight": "500",
+          "color": "rgb(240, 228, 208)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(31, 21, 9)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#f0e4d0",
+            "--text-muted": "#c8a880",
+            "--cream": "#0e0905",
+            "--gold": "#d4a76a",
+            "--gold-ink": "#e8b87a",
+            "--card-bg": "#1c1309"
+          }
+        },
+        "body": {
+          "exists": true,
+          "text": "Перейти к содержимому\nMILOVI CAKE\nЧАСТНЫЙ КОНДИТЕР · СПБ\nMilovi Cake\n— ЧАСТНЫЙ КОНДИТЕР В ",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "color": "rgb(240, 228, 208)",
+          "background": "rgb(14, 9, 5)",
+          "effectiveBg": "rgb(14, 9, 5)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#f0e4d0",
+            "--text-muted": "#c8a880",
+            "--cream": "#0e0905",
+            "--gold": "#d4a76a",
+            "--gold-ink": "#e8b87a",
+            "--card-bg": "#1c1309"
+          }
+        }
+      }
+    },
+    "dark/certificates/": {
+      "themeAttr": "dark",
+      "contrastNodes": [],
+      "representatives": {
+        "body": {
+          "exists": true,
+          "text": "Milovi Cake\nЧАСТНЫЙ КОНДИТЕР · СПБ\nНА ГЛАВНУЮ\nMilovi Cake\n›\nСертификаты\nПОДТВЕРЖДЁННОЕ ОБУ",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "color": "rgb(240, 228, 208)",
+          "background": "rgb(14, 9, 5)",
+          "effectiveBg": "rgb(14, 9, 5)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#f0e4d0",
+            "--text-muted": "#c8a880",
+            "--cream": "#0e0905",
+            "--gold": "#d4a76a",
+            "--gold-ink": "",
+            "--card-bg": "#1c1309"
+          }
+        },
+        "h1": {
+          "exists": true,
+          "text": "Пройденные мной школы обучения",
+          "fontSize": "38px",
+          "fontWeight": "300",
+          "color": "rgb(240, 228, 208)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(8, 5, 3)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#f0e4d0",
+            "--text-muted": "#c8a880",
+            "--cream": "#0e0905",
+            "--gold": "#d4a76a",
+            "--gold-ink": "",
+            "--card-bg": "#1c1309"
+          }
+        }
+      }
+    },
+    "dark/svadebnye-torty/": {
+      "themeAttr": "dark",
+      "contrastNodes": [],
+      "representatives": {
+        "body": {
+          "exists": true,
+          "text": "MILOVI CAKE\nВИЗУАЛИЗАЦИЯ СТИЛЯ\nСВАДЕБНЫЕ ТОРТЫ · САНКТ-ПЕТЕРБУРГ\nСвадебные торты, которые ",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "color": "rgb(240, 228, 208)",
+          "background": "rgb(26, 17, 8)",
+          "effectiveBg": "rgb(26, 17, 8)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#f0e4d0",
+            "--text-muted": "#c8a880",
+            "--cream": "#1a1108",
+            "--gold": "#d4a76a",
+            "--gold-ink": "#e8b87a",
+            "--card-bg": "#1c1309"
+          }
+        },
+        "h1": {
+          "exists": true,
+          "text": "Свадебные торты, которые станут частью вашей истории",
+          "fontSize": "40px",
+          "fontWeight": "500",
+          "color": "rgb(240, 228, 208)",
+          "background": "rgba(0, 0, 0, 0)",
+          "effectiveBg": "rgb(26, 17, 8)",
+          "vars": {
+            "--mm-ink": "",
+            "--mm-ink-soft": "",
+            "--text": "#f0e4d0",
+            "--text-muted": "#c8a880",
+            "--cream": "#1a1108",
+            "--gold": "#d4a76a",
+            "--gold-ink": "#e8b87a",
+            "--card-bg": "#1c1309"
+          }
+        }
+      }
+    }
+  }
+}
