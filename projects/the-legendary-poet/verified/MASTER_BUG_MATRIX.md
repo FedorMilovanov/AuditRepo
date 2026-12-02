@@ -4,7 +4,7 @@
 **Owner of current source truth:** `FedorMilovanov/TheLegendaryPoet`.  
 **Historical matrix:** `../archive/superseded/MASTER_BUG_MATRIX_2026-08-05.md`.  
 **Consolidation evidence:** `../verification/2026-08-07-matrix-consolidation/REPORT.md`.  
-**Latest current verification:** [2026-11-05 authentic production community adversarial PASS](../reverify/REVERIFY_39227d2_2026-11-05_community-live-human-proof-closure.md) — two distinct human-backed signed actor sessions, exact-row D1 cleanup and terminal P1 retirement; historical pre-proof currency is retained at `../reverify/REVERIFY_1a9f1b3_2026-10-29_comm-owner-currency.md`.
+**Latest targeted reverify:** [2026-12-02 dialog lifetime/focus reopen](../reverify/REVERIFY_b40561f_2026-12-02_dialog-lifetime-reopen.md) — Product [issue #343](https://github.com/FedorMilovanov/TheLegendaryPoet/issues/343) reopened after contrary Safari evidence; the later #653 candidate head passed, while current-main verification remains in progress. Latest external community production witness remains [2026-11-05 authentic production community adversarial PASS](../reverify/REVERIFY_39227d2_2026-11-05_community-live-human-proof-closure.md).
 **Closure history:** `CLOSURE_LEDGER.md`.  
 **Latest integrity audit:** `../verification/2026-09-06-ssot-matrix-integrity-audit/REPORT.md`.
 **Latest targeted offline disposition:** `../reverify/REVERIFY_010d23f_2026-11-03_offline-navigation-cold-warm.md` — cache-availability controlled Chromium/Android/iPhone Safari proofs; invalid old P2 ErrorBoundary-reset diagnosis; no Product mutation.
@@ -32,10 +32,11 @@ Most recently retired from here: `TLP-COMMAND-COMBOBOX-SEMANTICS` and `TLP-MOBIL
 | ID | Status | Current evidence | Required terminal outcome |
 |---|---|---|---|
 
-## 🟡 P2 — ОТКРЫТО (0)
+## 🟡 P2 — ОТКРЫТО (1)
 
 | ID | Status | Current evidence | Required terminal outcome |
 |---|---|---|---|
+| SYS-TLP-DIALOG-LIFETIME-AND-FOCUS | current-local | Product #343 reopened 2026-12-01 on earlier #653 heads: run 46682713588 exceeded the unchanged 5s Escape/unmount gate; run 46709666872 recorded one flaky lost-native-completion attempt. Later exact #653 head `6a00281a` passed 22/22 fresh iPhone Safari reader-journeys cases, all 29 isolated Safari contours, 655 Chromium/Android cases and the final 2 text-spacing cases (run 46883420087); no flaky in that current log. #653 remains pre-#661 Draft. Current-main #654 head `2af2a8a0` includes #661; its fresh-process iPhone Safari stage is still running. [Reverify](../reverify/REVERIFY_b40561f_2026-12-02_dialog-lifetime-reopen.md). | Preserve the 5s close gate and overlay/focus/lease assertions; restore #653's unsupported 15s entrance-readiness precondition to the measured 5s during post-#654 reconciliation; then certify on resulting main and integrated #653 with zero flakes. Identify and repair the actual shared owner only if the failure reproduces; no parallel implementation. |
 
 ## 🟢 P3 — ОТКРЫТО (0)
 
@@ -46,7 +47,7 @@ Most recently retired from here: `TLP-COMMAND-COMBOBOX-SEMANTICS` and `TLP-MOBIL
 
 **2026-11-26 — optional poet module containment:** Product #638 has exact-head and resulting-main release proof; only `SYS-TLP-OPTIONAL-POET-MODULE-CONTAINMENT` is retired. See [closure ledger](CLOSURE_LEDGER.md#2026-11-26--optional-poet-module-containment-certified-and-retired). The independent dialog root remains open.
 
-**2026-11-28 W34 — dialog lifetime/focus release-certified closure:** Product #627, tested and resulting-main tree `a8ab6449eb5ebf0508df4283054685cd5d6dfe15`, resulting main `d1952d56`. All nine resulting-main workflows succeeded, including all five Browser QA jobs and Pages. Later main `056daf7e` changes only twelve documentation paths. The last active P2 is retired; see [closure ledger](CLOSURE_LEDGER.md#2026-11-28--dialog-lifetime-and-focus-release-certified). Zero current registered engineering rows is not a claim of whole-project completion, physical iPhone certification or future absence of regressions.
+**2026-11-28 W34 — historical dialog lifetime/focus closure:** Product #627, tested and resulting-main tree `a8ab6449eb5ebf0508df4283054685cd5d6dfe15`, resulting main `d1952d56`. All nine resulting-main workflows succeeded, including all five Browser QA jobs and Pages. The closure remains valid for that tested anchor; see [closure ledger](CLOSURE_LEDGER.md#2026-11-28--dialog-lifetime-and-focus-release-certified). It was reopened on 2026-12-01 after fresh exact-head iPhone Safari contrary evidence; the active root is restored below. **2026-12-02 targeted reopen:** see [current reverify](../reverify/REVERIFY_b40561f_2026-12-02_dialog-lifetime-reopen.md). The prior zero-row attestation is stale pending current-main and integrated-branch verification.
 
 ## Summary
 
@@ -55,11 +56,11 @@ Most recently retired from here: `TLP-COMMAND-COMBOBOX-SEMANTICS` and `TLP-MOBIL
 | Закрыто (fixed) | 0 |
 | **P0 открыто** | **0** |
 | P1 открыто | 0 |
-| P2 открыто | 0 |
+| P2 открыто | 1 |
 | P3 открыто | 0 |
 | Рефакторинг | 0 |
 | AuditRepo | 0 |
-| **Всего открыто (матрица)** | **0** |
+| **Всего открыто (матрица)** | **1** |
 
 Current architecture selection: **none**. Historical Hall #369 remains terminally closed. Product #465/#466 is now a separately completed bounded production-web transaction; documentary rights, human offline approval and full-museum scale-out remain outside the active engineering matrix unless a new verified software root is established.
 
