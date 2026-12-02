@@ -26,6 +26,7 @@
   PASS  source-text-contract-blindspots (3 bypasses pass; outright deletion exits 1)
   PASS  baseline-corpus-blindspot (gate corpus 46; 60/104 sitemap URLs Astro-only and unreachable)
   PASS  gill-slug-numeral-divergence (chast-4 = «Часть III», chast-3 = «Часть IV»; gate encodes and passes)
+  PASS  abandoned-reading-time-fix (part III 71 min vs 4186 words; gate exit 0; fix 20f1d8b73 unmerged)
 == Checks that need Product on disk ==
   PASS  surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
   PASS  glyphguard.py (shipped rule reproduces 23/2/25 — exit code, not a print)

@@ -2846,3 +2846,39 @@ AT5. TWENTY-SECOND FORM. A gate that is corrected by editing its expectation is 
 
 STATUS: verify-all.sh 28/28 PASS, 0 skipped — checks 25–26 are §AT.
 Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.
+
+────────────────────────────────────────────────────────────────────────────
+§AU — A WRONG NUMBER, A GATE THAT CERTIFIES IT, AND AN UNMERGED FIX
+
+AU1. THE NUMBER. articles/dzhon-gill-chast-4-ekzeget/ declares 71 minutes;
+     the page it serves has 4186 words ≈ 23 minutes at 180 wpm. Five of six
+     Gill parts sit within 0.94–1.39x; this one is 3.05x. The page shows «71 мин»
+     twice — own series card and the progress line.
+
+AU2. THE GATE. gill-reading-time-canonical-audit.js takes the canonical from MDX
+     frontmatter and cross-checks series.json, links-graph, search-manifest and
+     all six legacy pages. It never counts a word:
+         Does the audit count words: False
+         Verdict with 71 on a 23-minute page: exit 0 «✅ … passed»
+     It proves propagation, not truth. Same shape as §AT's expectedOrder.
+
+AU3. THE FIX EXISTS AND IS UNMERGED.
+         20f1d8b73  2026-11-13  fix(reading-time): align the Gill series with the
+                                 body actually on the page
+         71 -> 23 · ancestor of HEAD: False
+         lives on remotes/origin/arena/4786e4e2-gb-is-my-strength (still on origin)
+         merge-base 9618e82 (2026-11-11) · main moved 105 commits 11–16 Nov
+     It also repairs the audit's own stale expectation, with a comment proving the
+     author had already diagnosed the class.
+
+AU4. NOT CLAIMED: why the branch was not merged; whether it applies cleanly now.
+     Both need write access to Product, which this audit does not take. Also not a
+     structured-data defect: the JSON-LD carries no timeRequired.
+
+AU5. TWENTY-THIRD FORM. A gate that verifies agreement among copies of a number
+     has verified nothing about the number — and the repository's own history
+     contains a commit whose subject is «align with the body actually on the page»,
+     which is the admission that nobody had.
+
+STATUS: verify-all.sh 29/29 PASS, 0 skipped — check 27 is §AU.
+Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.

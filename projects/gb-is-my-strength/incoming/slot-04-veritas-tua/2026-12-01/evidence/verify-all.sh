@@ -430,6 +430,21 @@ if have_product; then
     fi
 fi
 
+# 27. §AU: the Gill reading-time audit checks propagation, never truth. Part III
+#     declares 71 minutes for 4 186 words (~23 at 180 wpm) while the other five
+#     parts sit within 0.94–1.39x. The gate passes: frontmatter, series.json,
+#     links-graph, search-manifest and all six pages agree with each other.
+#     The correct fix already exists — 20f1d8b73 (2026-11-13, 71 -> 23) — on
+#     remotes/origin/arena/4786e4e2-gb-is-my-strength, not an ancestor of main.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/abandoned-reading-time-fix.py") >"$OUT" 2>&1; then
+        pass "abandoned-reading-time-fix (part III 71 min vs 4186 words; gate exit 0; fix 20f1d8b73 unmerged)"
+    else
+        fail "abandoned-reading-time-fix (the numbers or the git history moved — re-read before publishing)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

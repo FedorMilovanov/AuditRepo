@@ -2030,3 +2030,54 @@ It prints `✅ ALL CHECKS PASSED — Gill canonical data and public projections 
 **§AT7. Twenty-second form.** §AP rules that cannot fail · §AQ a mode nobody requests · §AR a check that skips its subject · §AS a check that reads text instead of code. **§AT: a gate that is corrected by editing its expectation is a gate that has been turned into a witness statement.** The 2026-07-09 reorder was a real editorial decision; recording it in the audit's `expectedOrder` is what makes the audit unable to ever report it again.
 
 **§AT8. Reproduce.** `evidence/baseline-and-series-verdicts.txt`. Gates 25–26 of `evidence/verify-all.sh` (`baseline-corpus-blindspot.py`, `gill-slug-numeral-divergence.py`), both with controls. `verify-all.sh` **28/28 PASS, 0 skipped**; Product `b3b054c31`, corpus `759c5380ced6c54c`, 0 tracked changes.
+
+## §AU — A wrong number on a live page, a gate that certifies it, and the fix sitting one branch away
+
+**§AU1. The number.** The Gill series declares reading times in MDX frontmatter, and `articles/dzhon-gill-chast-4-ekzeget/` carries **71 minutes**. The page the reader is served contains 4 186 words:
+
+```
+part                              declared   words   ≈min   ratio
+dzhon-gill-istoricheskiy-kontekst      28     4001     22    1.26
+dzhon-gill-chast-1-chelovek            32     5798     32    0.99
+dzhon-gill-chast-2-uchenyi             39     7412     41    0.95
+dzhon-gill-chast-4-ekzeget             71     4186     23    3.05  <-- off by >2x
+dzhon-gill-chast-3-nasledie            54    10313     57    0.94
+dzhon-gill-spravochnik                 15     1944     11    1.39
+```
+
+Five of six parts sit within 0.94–1.39× of 180 words per minute. The sixth is **three times too long**, and it shows that figure to the reader twice — on its own card in the series rail («71 мин») and in the reading-progress line.
+
+**§AU2. The gate.** `gill-reading-time-canonical-audit.js` is in the chain. Its header says «Canonical source: `src/content/articles/dzhon-gill-*.mdx` frontmatter» — and it does exactly that: takes the frontmatter value, then verifies `data/series.json`, `data/links-graph.json`, `data/search-manifest.json` and all six legacy pages reproduce it.
+
+```
+Does the audit count words : False
+Verdict on a tree where a 23-minute page declares 71 : exit 0
+  ✅ Gill reading-time canonical audit passed
+```
+
+It proves the number is **propagated**, and it is: five sources carry 71 in perfect agreement. Consistency of a false number is still a false number. §AT found the same shape in `expectedOrder`; this is the same shape applied to arithmetic.
+
+**§AU3. The fix is not a hypothesis.** Commit `20f1d8b73`, 2026-11-13, `fix(reading-time): align the Gill series with the body actually on the page`:
+
+```
+changes part III                : 71 -> 23
+ancestor of HEAD (this Product) : False
+lives on                        : remotes/origin/arena/4786e4e2-gb-is-my-strength
+branch still present on origin  : True
+merge-base with this Product    : 9618e82  2026-11-11
+main commits 11–16 Nov 2026     : 105
+```
+
+So: a correct, authored, still-existing fix, four weeks old, **never merged** — while `main` moved 105 commits in the five days around it. The same commit also repairs the audit's own expectation list, with a comment that shows the author had already diagnosed the class of defect:
+
+```diff
+-  '~28 мин',
++  // '~28 мин' снят 13.11.2026: после приведения частей к политике 180 слов/мин
++  // часть I действительно читается 28 минут, и литерал перестал быть устаревшим.
+```
+
+**§AU4. What this is not.** Not a wrong article: the text of part III is fine, and the 71 does not reach structured data — the page's JSON-LD carries no `timeRequired`, so search engines are told nothing false. The visible cost is a reader deciding whether to start a 71-minute article that takes 23. And what this audit **did not** check: why the branch was not merged, and whether it still applies cleanly — both need write access to Product, which this audit does not take.
+
+**§AU5. Twenty-third form.** §AP a rule that cannot fail · §AQ a mode nobody requests · §AR a check that skips its subject · §AS a check that reads text instead of code · §AT an expectation edited to match the defect. **§AU: a gate that verifies agreement among copies of a number has verified nothing about the number — and the repository's own history contains a commit whose subject is «align with the body actually on the page», which is the admission that nobody had.**
+
+**§AU6. Reproduce.** `evidence/reading-time-abandoned.txt`. Gate 27 of `evidence/verify-all.sh` (`abandoned-reading-time-fix.py`) recomputes the word counts, confirms the gate's exit 0, and queries git for the branch state. `verify-all.sh` **29/29 PASS, 0 skipped**; Product `b3b054c31`, corpus `759c5380ced6c54c`, 0 tracked changes.
