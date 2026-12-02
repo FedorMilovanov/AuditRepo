@@ -133,9 +133,9 @@
 - Confidence: high for repository contracts; no claim about live provider state.
 - Limitations of this method: no provider credentials used, no live public reads, no state-branch checkout of `state/milovi-cake-telegram`.
 - Possible mechanism: deliberate fail-closed gates and historical quarantines.
-- Related existing findings: none in Milovi Cake/School MASTER; provider state belongs to VCM issues, not AuditRepo defects.
-- Applicability: current VCM main.
-- What this evidence does **not** prove: that Telegram/VK/Instagram queues are empty or full, that any post is live/deleted, or that a VK token is valid.
+- Related existing findings: none in Milovi Cake/School MASTER; provider state belongs to VCM issues, not AuditRepo defects. KESTREL PR #622 contains distinct ecosystem observations; see `PEER_OVERLAP.md`. Its VK #563 "publication record discrepancy" is stale: later VCM history says the release moved to 7 Nov and was published/verified as VK #563, while the cited JSON is the pre-migration plan. Its "no VCM Milovi VK lane at all" wording is overbroad: current main has no Milovi VK workflow or Milovi VK provider invocation, but VCM contains 24 Milovi VK source modules, `milovi-school-postponed-canary` / `milovi-323-*` CLI code, and two registered Milovi VK mutation boundaries.
+- Applicability: current VCM main; SAFFRON's provider-free contract and bundle boundary only.
+- What this evidence does **not** prove: that Telegram/VK/Instagram queues are empty or full, that any post is live/deleted, that a VK token is valid, or that VCM has no structural/automation gap. The original broad phrase "supports no AuditRepo defect" is narrowed to the contracts/bundles actually tested; it must not be used to dismiss KESTREL's distinct ecosystem findings.
 
 ---
 
@@ -267,7 +267,7 @@ For School and VCM: no active work; preserve zero-state / provider HOLD.
 - Findings likely current when selected: one Product gallery CLS defect (real but sub-threshold at CI profile); one optional image-delivery improvement; existing #100 residual remains.
 - Systemic clusters: none admitted; gallery runtime geometry is a local lane.
 - Likely stale/invalid items: mobile cart inaccessibility, 100svh root-cause hypothesis, gallery best-practices defect, suburb meta mismatch, and any claim that this candidate currently breaks Product's CLS gate.
-- Highest-value next work: verifier review of the gallery CLS candidate, then a bounded Product repair with responsive geometry contract. School zero and VCM HOLD are confirmed by independent build/tests.
+- Highest-value next work: verifier review of the gallery CLS candidate, then a bounded Product repair with responsive geometry contract. School zero and VCM HOLD are confirmed by independent build/tests. KESTREL #622 overlap is recorded in `PEER_OVERLAP.md`; do not duplicate its Telegram/VK/price/legacy findings or repeat its stale VK #563 / no-VK-lane overstatements.
 
 ---
 
@@ -275,7 +275,8 @@ For School and VCM: no active work; preserve zero-state / provider HOLD.
 
 - `REPORT.md` — this report;
 - `EVIDENCE_INDEX.md` — file-by-file evidence map and command outcomes;
-- `evidence/` — browser, Lighthouse, A/B, School and VCM outputs;
+- `PEER_OVERLAP.md` — post-hoc KESTREL #622 / ARGENT #621 collision and claim-boundary calibration;
+- `evidence/` — browser, Lighthouse, A/B, School, VCM and peer-overlap outputs;
 - `artifacts/` — `gallery-cls-ab-summary.json` (machine-readable A/B matrix).
 
 ## Status boundary

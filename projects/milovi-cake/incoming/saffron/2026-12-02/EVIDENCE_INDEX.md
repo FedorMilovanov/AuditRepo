@@ -67,6 +67,12 @@ Accessibility/SEO 1.0 throughout; best-practices 1.0 except gallery 0.96 (sandbo
 - `evidence/vcm/vcm-milovi-tests.log`: 79 focused tests passed (list in REPORT §1 F-05).
 - `evidence/vcm/vcm-feed-validation.log`: 27 exact feed bundles validated provider-free. Retired bundle `milovi-feed-20261107-001` = `retired_proven_never_send`; 15+ video bundles blocked by rights/duplicate gates; released candidates remain `provider_mutation_allowed=false`.
 - Issue checkpoints read: #809 index blob `92418dd2` 23 entries / 3 verified / 20 pending or impossible; #792 VK `68859909` and School educational boundary; #790 Meta assigned-account gap; #662 VK code-9 quarantine; #323 historical 12/12 clips not a fresh inventory.
+- `evidence/vcm/vk-lane-source-boundary.log`: current main has no Milovi VK provider invocation in workflows; the only Milovi VK import under workflows is a Pillow perceptual-hash test. VCM nevertheless contains 24 Milovi VK source modules, three Milovi VK CLI commands and two P0 Milovi VK mutation-boundary entries. `provider_write_workflows` includes Milovi Telegram only. KESTREL's unqualified "no Milovi VK lane" wording must be narrowed.
+- `evidence/peer/kestrel-622-telegram-price-source.log`: Product `025b9b24` contains 73 personal `t.me/milovi_cake` and 61 channel `t.me/MiloviCake` HTML references; home hero/messenger/cart use the personal handle while JSON-LD `sameAs` lists the channel. Source-side price lines are captured for peer comparison; live VK prices remain unverified by SAFFRON.
+
+## Peer overlap
+
+`PEER_OVERLAP.md` records the post-hoc collision check against KESTREL PR #622 and ARGENT PR #621. KESTREL's Telegram duality is confirmed at source level; its VK #563 discrepancy is rejected as stale against later VCM terminal publication history; its no-VK-lane wording is narrowed; live VK/Telegram/YouTube/Dzen/legacy-domain claims remain peer-reported and unverified by SAFFRON. KESTREL did not render/measure `/gallery/` in its browser route set (its gallery reference is the video sitemap), so its "no new product defect" result does not overlap the SAFFRON gallery runtime candidate. ARGENT #621 had an empty changed-files list at the check and is not re-accepted.
 
 ## Unusable/blocked checks (do not interpret as defects)
 

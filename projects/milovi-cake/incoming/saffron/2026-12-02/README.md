@@ -7,7 +7,7 @@
 - Branch: `arena/67ae56a0-auditrepo` (Arena-assigned; one cumulative PR)
 - Base AuditRepo: `5b59db0ab394023df09425eadcf8f491a62a9cb0`
 - Prior checkpoint: `1cc5a9b`
-- Report: `REPORT.md`
+- Report: `REPORT.md`; peer calibration: `PEER_OVERLAP.md`
 
 ## Source commits
 
@@ -50,7 +50,10 @@ AuditRepo intake only. Product, School and VCM source trees were not committed t
 
 ## Overlapping active owner/PR/branch check
 
-No open Milovi Cake / School / VK-specific AuditRepo PR at start (`gh pr list`, 200+ PRs). Product has no open PRs; issue #100 remains the performance owner. Historical merged Product PRs #137 (gallery batching) and #144 (CLS reporting) are context, not open owners of the currently measured filter-row shift.
+At wave start, no open Milovi Cake / School / VK-specific AuditRepo PR was found (`gh pr list`, 200+ PRs). Product had no open PRs; issue #100 remains the performance owner. Historical merged Product PRs #137 (gallery batching) and #144 (CLS reporting) are context, not open owners of the currently measured filter-row shift.
+
+Post-hoc peer collision check: KESTREL PR #622 (`acbfb294`, 17:39 UTC) and ARGENT PR #621 (`75639026`, 17:26 UTC) were already open while SAFFRON's wave was in progress; the wave-start collision check missed them, and SAFFRON PR #626 was created later at 18:03 UTC. They do not duplicate SAFFRON's gallery candidate because their Product browser route coverage did not render `/gallery/`; KESTREL's gallery reference is a video-sitemap comparison, not a browser CLS measurement. KESTREL's Telegram split is source-confirmed, its live VK/social claims remain unverified by SAFFRON, its VK #563 discrepancy is stale, and its "no VCM Milovi VK lane at all" wording is overbroad. Full dispositions: `PEER_OVERLAP.md`; evidence: `evidence/peer/`, `evidence/vcm/vk-lane-source-boundary.log`.
+
 ## Final wave-2 checkpoint
 
 - Final audited anchors: Product `c02678ae` plus current-head recheck `025b9b24`; School `9a0b52e6`; VCM `8b6f94b1`.
@@ -58,7 +61,7 @@ No open Milovi Cake / School / VK-specific AuditRepo PR at start (`gh pr list`, 
 - New candidate: Product `/gallery/` filter-row CLS at exact `025b9b24`: 0.094129 at SAFFRON 390x844 DPR2 and 0.068818 at Product's 412x915 DPR1.75 CI profile. Mechanism A/B tested (filter-row reserve → CLS 0/3 runs at 390; naive 100svh removal → 0.511016, rejected). The CI-profile value is below Product's hard 0.1 gate, so the candidate is a real sub-threshold defect, not a currently failing gate.
 - Existing Product #100 residual remains unmodified and unclosed; no CrUX/live claim.
 - School exact-current build/audit/browser: PASS; no new work.
-- VCM 79 focused tests + 27 bundle validations: provider boundary HOLD; no provider mutation.
+- VCM 79 focused tests + 27 bundle validations: provider boundary HOLD; no provider mutation. Post-hoc KESTREL #622 overlap check: no duplicate gallery owner; KESTREL's distinct ecosystem findings preserved; VK #563 discrepancy rejected as stale and VCM VK lane wording narrowed to no workflow-level provider path.
 - One cumulative branch/PR only; no repeated setup, build, audit, push or PR work.
 - Remaining hard blockers for broader closure: direct production/social egress, live CrUX and provider state; screenshots not pixel-reviewed.
 - No prior accepted findings in this wave; the invalid mobile-cart, 100svh-root-cause, CDN-error and suburb-meta hypotheses must not be rediscovered.
