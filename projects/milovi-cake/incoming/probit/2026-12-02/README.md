@@ -80,6 +80,6 @@ merged 2026-12-02T17:52:20Z, `fix(perf): eliminate redundant scroll and dock lay
 | `tests/cart-accessibility.spec.js` | 1 new test (dock ResizeObserver); the 390 px `#cartBtn` path is untouched: now line 1280 still runs *after* `setViewportSize(1440)` and still follows `revealMobileAppBar()`, which scrolls to `max(520, 0.8·innerHeight)` |
 | `sw.js` | only `CACHE_NAME` r192→r195 and the `main.js?v=` precache key |
 
-Note for the pull request: `main` moved to `025b9b2` after this branch was cut from AuditRepo
-`main@5b59db0`, so GitHub shows a textual conflict and the merge commit is refused. The
-branch is built to be rebased onto current `main` (intake-only adds; no shared file is touched).
+Pull request #631 is open against AuditRepo `main@5b59db0` (the same base this branch was
+cut from), reports `MERGEABLE`, and is intake-only: no shared file, no `verified/MASTER_BUG_MATRIX.md`
+row, no `WORK_QUEUE.md` entry and no Product change is touched.
