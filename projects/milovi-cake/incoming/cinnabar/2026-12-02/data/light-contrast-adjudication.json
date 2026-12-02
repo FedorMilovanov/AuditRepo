@@ -873,5 +873,14 @@
         }
       }
     }
+  },
+  "meringueNodeIdentity": {
+    "source": "meringue-roll/index.html:2114 inline style color:var(--gold) on .ingredient-name",
+    "footerNodes": {
+      "p:nth-child(6)": "Пн–Сб, 10:00–21:00",
+      ".footer-col:nth-child(4) > p:nth-child(7)": "Пулковская ул., 19, СПб"
+    },
+    "lightSiblingRule": "html[data-theme=\"light\"] .ingredient-name { color:#2c1a10 } repairs sibling cards; inline style wins for price label",
+    "homeEarlierObservations": "mixed/source-tree axe-all light-home nodes (about-compact/calculator) did not reproduce at 025b9b24 rule-only; not admitted"
   }
 }

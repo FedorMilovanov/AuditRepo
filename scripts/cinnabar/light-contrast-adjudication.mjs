@@ -38,5 +38,5 @@ try {
     await ctx.close();
   }
 } finally { await browser.close(); }
-fs.writeFileSync('/tmp/arena-browser/light-contrast-adjudication.json',JSON.stringify(out,null,2));
+fs.writeFileSync(process.env.CINNABAR_LIGHT_OUT || '/tmp/arena-browser/light-contrast-adjudication.json',JSON.stringify(out,null,2));
 console.log('WROTE /tmp/arena-browser/light-contrast-adjudication.json');
