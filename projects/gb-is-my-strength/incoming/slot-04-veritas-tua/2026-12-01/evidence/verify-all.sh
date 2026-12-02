@@ -134,11 +134,19 @@ else
         pass "gate-census --run (no orphan is red on content — §AJ says there should be one)"
     else
         nred=$(sed -n 's/^  RED on content *: *\([0-9]*\)$/\1/p' "$OUT" | head -1)
+        nwri=$(sed -n 's/^  NOT RUN — would write into Product *: *\([0-9]*\)$/\1/p' "$OUT" | head -1)
         if [ "${nred:-}" = "1" ]; then
-            pass "gate-census --run (${nred} orphan red on content: teen-series ratchet, §AJ)"
+            # The writer count is asserted too, because the run that produced the
+            # FIRST version of this section executed 35 writers against Product
+            # and mutated three data files. A census that can write is not a
+            # census; the count is the regression guard for that.
+            pass "gate-census --run (${nred} orphan red on content: teen-series ratchet; ${nwri:-?} writers not executed)"
         else
             fail "gate-census --run: expected 1 orphan red on content, got ${nred:-?}"
             tail -8 "$OUT" | sed 's/^/        /'
+        fi
+        if [ "${nwri:-0}" = "0" ]; then
+            fail "gate-census --run: 0 writers classified — the read-only guard is gone"
         fi
     fi
 fi

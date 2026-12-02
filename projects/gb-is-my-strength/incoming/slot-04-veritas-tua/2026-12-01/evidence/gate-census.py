@@ -115,9 +115,35 @@ def classify(orphans):
     return dist, pure
 
 
+WRITE_RE = re.compile(r"writeFileSync|fs\.write|appendFileSync|mkdirSync|"
+                      r"createWriteStream|writeFile\(")
+
+
+def is_writer(text):
+    """Can this script modify the tree it is run in?
+
+    This matters more than it sounds. The first version of this script executed
+    all 52 dist-free orphans in Product directly. THREE of them are atlas
+    writers, and they rewrote data/atlas-inventory-baseline.json,
+    data/atlas/generated/labels-levant.json and data/atlas/places-draft.json —
+    4 762 deleted lines. Product is read-only for this audit (§K). The damage
+    was reverted with `git checkout --` and the tree verified clean at
+    b3b054c31, but the instrument was wrong and the finding is: 35 of the 52
+    dist-free orphans CAN write, and a census that runs them is a mutation, not
+    an observation.
+    """
+    return bool(WRITE_RE.search(text))
+
+
 def runnable(pure):
     ok, env, red, timeout, usage = [], [], [], [], []
-    for base, path, _ in pure:
+    writer = []
+    for base, path, text in pure:
+        if is_writer(text):
+            # NEVER executed against Product: a check that writes is not a
+            # check under a read-only protocol.
+            writer.append(base)
+            continue
         try:
             proc = subprocess.run(['node', path], capture_output=True, text=True, timeout=60)
         except subprocess.TimeoutExpired:
@@ -147,7 +173,7 @@ def runnable(pure):
             env.append(base)
         else:
             red.append((base, out.strip().split('\n')[0][:120]))
-    return ok, env, red, timeout, usage
+    return ok, env, red, timeout, usage, writer
 
 
 def main(argv):
@@ -168,12 +194,13 @@ def main(argv):
     print()
 
     if '--run' in argv:
-        ok, env, red, timeout, usage = runnable(pure)
+        ok, env, red, timeout, usage, writer = runnable(pure)
         print('the %d dist-independent orphans, executed:' % len(pure))
         print('  GREEN today                              : %d' % len(ok))
         print('  cannot run here (module/browser/cache/net): %d' % len(env))
         print('  needs required arguments                  : %d' % len(usage))
         print('  RED on content                            : %d' % len(red))
+        print('  NOT RUN — would write into Product        : %d' % len(writer))
         if timeout:
             print('  timed out                                : %d  %s' % (len(timeout), timeout))
         print()

@@ -1376,7 +1376,9 @@ Reachability is computed **transitively**, and that mattered: a flat substring t
 
 `dist/` is gitignored (`.gitignore:28`, 0 tracked files) and only one workflow of 86 ever builds it (`konfessii-3d-repro.yml`) — which runs none of these. So 12 checks are structurally unable to pass in any clean checkout. That is the mechanical reason a whole family was never wired: **you cannot add `npm run check` for a gate that needs an artifact no checkout has.**
 
-Executing the 52 dist-free orphans, my first classifier called **6** of them «RED on content». Five were not:
+**I then executed them, and that was a mistake of a specific kind.** 35 of the 52 dist-free orphans contain `writeFileSync`/`mkdirSync` — they are **writers**, not checkers. Running them against Product is not observation, it is mutation. Three atlas writers did exactly that: they rewrote `data/atlas-inventory-baseline.json`, `data/atlas/generated/labels-levant.json` and `data/atlas/places-draft.json` — 4 762 deleted lines. I caught it on the post-push `git status`, reverted with `git checkout --`, and verified Product back to `b3b054c31`, corpus `759c5380ced6c54c`, 0 dirty files. The instrument now classifies writers and **never executes them**; the numbers below are from after that fix.
+
+Executing the remaining 17, my first classifier called **6** of them «RED on content». Five were not:
 
 ```
 journal-editorial-transfer.mjs   -> asked for arguments it was not given
@@ -1389,11 +1391,12 @@ atlas-promote-places.js          -> ENOENT
 A non-zero exit is not a verdict about the repository. Every one of those is the tool asking for something it did not get. After naming the buckets by cause (`usage` / `env` / `content`), the honest census is:
 
 ```
-  52 dist-independent orphans executed
-    GREEN today                             : 11
-    cannot run here (module/browser/cache/net): 38
-    needs required arguments                  :  2
-    RED on content                            :  1
+  52 dist-independent orphans, classified
+    GREEN today                              :  5
+    cannot run here (module/browser/cache/net): 10
+    needs required arguments                 :  1
+    RED on content                           :  1
+    NOT RUN — would write into Product       : 35
 ```
 
 **§AJ3. The one.** `scripts/teen-series-foundation-contract.mjs`, exit 1, 22 failures, 7 slugs — the entire teen/adult-child series:
@@ -1420,7 +1423,8 @@ The gate encodes a **phase that ended twelve hours after it was written**, and i
 
 What I am **not** claiming:
 - I did not wire anything. Adding `npm run` entries and editing `package.json`/workflows is a Product change, and Product is read-only for this audit (§K). The finding, the census and the reproduction are delivered; the wiring decision is the owner's.
-- The 38 unrunnable and 2 arg-needing orphans are **not** counted as defects. They are unmeasured, and unmeasured is not the same as clean — which is why they are printed as their own bucket instead of being folded into a pass.
+- The 10 unrunnable and 1 arg-needing orphans are **not** counted as defects. They are unmeasured, and unmeasured is not the same as clean — which is why they are printed as their own bucket instead of being folded into a pass.
+- The 35 writer-orphans are **not** counted either. They are unmeasured for a reason that is itself a finding: a check that writes can only be run against a throwaway copy, and nothing in the repository provides one.
 - The 12 dist-dependent orphans are **not** counted as defects either. They are structurally unable to run in CI, which is an architectural observation, not a verdict about their content.
 
 **§AJ5. The instrument asserts.** `gate-census.py` refuses outside Product (exit 2, verified), records its figures in a generated `gate-census.txt`, and `--check` fails in both directions — a corrupted baseline (`orphan 64 → 65`) produced `VERDICT: FAIL — was 65, now 64`, exit 1, restored afterwards. It is wired into `verify-all.sh` as checks 9 and 10 — the run is now 12/12 PASS — so the census itself is a gate rather than another orphan.

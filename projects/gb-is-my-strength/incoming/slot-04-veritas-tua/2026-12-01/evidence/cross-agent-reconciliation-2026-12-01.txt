@@ -2155,8 +2155,18 @@ AJ2. MY OWN NUMBERS MOVED TWICE — both times because I asked a coarser questio
     the mechanical reason a family was never wired: you cannot add `npm run
     check` for a gate that needs an artifact no checkout has.
 
-    Executing the 52, my first classifier called SIX «RED on content». Five
-    were not:
+    I THEN EXECUTED THEM, AND THAT WAS A MISTAKE OF A SPECIFIC KIND. 35 of the
+    52 dist-free orphans contain writeFileSync/mkdirSync — they are WRITERS, not
+    checkers. Running them against Product is not observation, it is mutation.
+    Three atlas writers did it: they rewrote data/atlas-inventory-baseline.json,
+    data/atlas/generated/labels-levant.json and data/atlas/places-draft.json —
+    4 762 deleted lines. Caught on the post-push git status, reverted with
+    `git checkout --`, Product verified back at b3b054c31 / corpus
+    759c5380ced6c54c / 0 dirty files. The instrument now classifies writers and
+    NEVER executes them; the numbers below are post-fix.
+
+    Executing the remaining 17, my first classifier called SIX «RED on content».
+    Five were not:
         journal-editorial-transfer.mjs  -> asked for arguments
         reader-floating-runtime-dist…   -> «Missing production-like dist»
         reader-platform-single-owner…   -> ENOENT
@@ -2164,11 +2174,12 @@ AJ2. MY OWN NUMBERS MOVED TWICE — both times because I asked a coarser questio
         atlas-promote-places.js         -> ENOENT
     A non-zero exit is not a verdict about the repository. After naming buckets
     by cause:
-        52 dist-independent orphans executed
-          GREEN today                              : 11
-          cannot run here (module/browser/cache/net): 38
-          needs required arguments                 :  2
+        52 dist-independent orphans, classified
+          GREEN today                              :  5
+          cannot run here (module/browser/cache/net): 10
+          needs required arguments                 :  1
           RED on content                           :  1
+          NOT RUN — would write into Product       : 35
 
 AJ3. THE ONE. scripts/teen-series-foundation-contract.mjs — exit 1, 22
     failures, 7 slugs, the entire teen/adult-child series:
@@ -2194,11 +2205,13 @@ AJ4. WHY IT IS §AI ONE LEVEL OUT. §AI: a gate checking one edge of a two-edged
 
     NOT CLAIMED: (a) nothing was wired — editing package.json/workflows is a
     Product change and Product is read-only (§K); the finding and the
-    reproduction are delivered, the wiring decision is the owner's. (b) the 38
-    unrunnable and 2 arg-needing orphans are not defects: unmeasured is not
+    reproduction are delivered, the wiring decision is the owner's. (b) the 10
+    unrunnable and 1 arg-needing orphans are not defects: unmeasured is not
     clean, which is why they are their own bucket. (c) the 12 dist-dependent
     orphans are not defects: unable to run in CI is an architectural fact, not
-    a verdict about content.
+    a verdict about content. (d) the 35 writer-orphans are not defects either:
+    a check that writes can only run against a throwaway copy, and nothing in
+    the repository provides one — which is itself part of the finding.
 
 AJ5. THE INSTRUMENT ASSERTS. gate-census.py refuses outside Product (exit 2,
     verified), records figures in generated gate-census.txt, and --check fails
