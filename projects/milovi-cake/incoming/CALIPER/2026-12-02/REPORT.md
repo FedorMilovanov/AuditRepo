@@ -35,7 +35,7 @@ Method summary (detail per finding): full 30-route static census, generator/data
 
 - **Category:** BUG (privacy statement / consent semantics). Confidence: high on mechanism, medium on legal weight → owner decision needed for the wording.
 - **Component:** `js/consent-analytics.js` `init()` — `if (!state) { saveChoice('denied'); openDialog(true); }`; `syncDialog()` renders `Аналитика отключена` for `denied`; the × close and the backdrop click call `closeDialog()` without changing state.
-- **Affected routes:** all 30 (single shared loader).
+- **Affected routes:** all 32 pages that load the shared loader (see the page-census note in MC-02).
 - **Observation (rendered):** first visit → bottom sheet at 390 px / centred card at 1440 px titled «Настройки аналитики», status line «Текущее состояние — **Аналитика отключена**» before any interaction.
 - **Why it is a defect:** a non-choice is persisted as the visitor's refusal. `/privacy/` says «Необязательная аналитика не загружается до вашего явного согласия» and «Отказ не ограничивает каталог…», and the dialog says GA/YM «подключаются только после разрешения» — that part is true. What is misstated is the *state*: the visitor never opted out, yet the stored record says they did, and the UI tells them so. Practical consequences: (a) no way to distinguish "chose to refuse" from "never chose" in later re-consent logic or in any disclosure; (b) the site asserts a user decision it never received.
 - **Reproduction:** fresh profile → open `/` → before touching anything read the status row (`Аналитика отключена`); check `localStorage.milovi_analytics_consent_v1` → `"denied"`; press `Esc`/× → value stays `"denied"`.
@@ -47,7 +47,7 @@ Method summary (detail per finding): full 30-route static census, generator/data
 
 - **Category:** NECESSARY IMPROVEMENT (CRO/UX hypothesis with a measured mechanism, not a stat claim). Confidence: medium-high on the mechanism, unproven on the conversion delta.
 - **Component:** same loader; mobile bottom sheet at ≤640 px covers the lower viewport and `body.mc-consent-open{overflow:hidden}` locks scrolling until dismissed.
-- **Affected routes:** all 30, most consequential on `/svadebnye-torty/` and `/gallery/`.
+- **Affected routes:** every page that loads the loader — **31 unversioned + 1 versioned = 32 script-bearing pages**. (Earlier rows in this report say "all 30"; the page census is 34 `.html` files = 32 script-bearing + 2 search-engine verification stubs, and `sitemap.xml` lists 29 URLs. "30" was never one of the measured numbers and is replaced throughout by "32"; the two non-sitemap script pages are `404.html` and `prigorody/_template.html`.) Most consequential on `/svadebnye-torty/` and `/gallery/`.
 - **Observation:** on `/svadebnye-torty/` the first mobile screen is the wedding hero; the sheet is raised on top of it before the visitor can scroll to the style collection or the portfolio. On desktop the card is centred over the hero photograph.
 - **Why it is not a pure opinion:** the sheet is warranted by *nothing the site does before a choice* (no analytics, no cookies are set) and it delays the one thing premium cake buyers need — looking at cakes. The dialog remains reachable through the existing triggers (footer «Настройки конфиденциальности» on desktop, `#mcPrivacyRow` in `#mcSheet` on mobile), which the loader already renders.
 - **Suggested direction:** keep the dialog and the denied-by-default data path; stop auto-opening it on first visit. If the owner wants an explicit ask, a non-blocking inline strip with the same two actions preserves the ask without a scroll lock.
@@ -68,7 +68,7 @@ Method summary (detail per finding): full 30-route static census, generator/data
 ### CALIPER-MC-04 — Every live page loads the consent/analytics loader *without* its revision, so the asset→revision invariant and its gate are vacuous for that file
 
 - **Category:** SYSTEM ROOT (verification gap in a declared Product invariant). Not currently a user-visible defect.
-- **Affected:** `js/consent-analytics.js`; `sw.js` PRECACHE entry `'/js/consent-analytics.js?v=20261128r01'`; all 30 pages.
+- **Affected:** `js/consent-analytics.js`; `sw.js` PRECACHE entry `'/js/consent-analytics.js?v=20261128r01'`; 31 unversioned pages of the 32 that load it.
 - **Evidence (re-enumerated in this pass; `data/consent-reference-witness.json`):**
   - **31 of the 32 script-bearing pages** carry `<script defer src="/js/consent-analytics.js"></script>` (unversioned). Exactly **one** page carries the versioned form: `/` → `?v=20261128r01`. The other two of the 34 `.html` files are search-engine verification stubs with no scripts.
   - **Corrected from the first draft:** it said "30/30 pages, and the home page references the same file twice with two URLs". Both details were wrong. `index.html` contains **one** consent reference (`grep -c 'src="/js/consent-analytics.js"' index.html` → `0`; the only `src` is the versioned one). The real shape is cleaner and worse: **one page migrated, 31 not** — including `404.html`, which is what a visitor sees when they hit a dead URL.
