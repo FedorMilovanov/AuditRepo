@@ -18,7 +18,7 @@
 
 ## Evidence anchor
 
-`observed on Product main@025b9b241c0d51156157f54f7f65320918dc7179 (built Pages artifact), School main@9a0b52e6 (local astro build), VCM main@8b6f94b1 (source tests).`
+- Evidence anchor: Product `main@025b9b241c0d51156157f54f7f65320918dc7179` (built Pages artifact), School `main@9a0b52e6bcfda5635694b83cf2ec88150b7901e6` (local astro build), VCM `main@8b6f94b1` (source tests).
 
 ## Environment / build modes
 
