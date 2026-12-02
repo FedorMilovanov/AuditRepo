@@ -151,3 +151,8 @@ Current changed-path API readback after the new #659 desktop-WebKit commit shows
 | #653 ↔ #633 | `index.html`, `package.json`, `public/discovery-manifest.json`, `public/sitemap.xml`, `scripts/validate-library.ts`, `src/pages/PoetDetailPage.tsx` | Keep #633 downstream of the combined #653/#657 release and regenerate discovery outputs from canonical generators. |
 
 This supersedes the earlier W132 statement that #659 had no changed-path overlap with #653: the new desktop-WebKit workflow step creates a real shared workflow-file seam. The safe order remains #659 first, then one combined #653/#657 no-layer candidate, then #633.
+
+
+### #657 old-head WebKit runner failure is now directly confirmed
+
+The old exact-head [Manual Browser QA run 46918114478](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/46918114478), job `143591695949`, on `7ae99ae6` completed the first 13/15 isolated WebKit contours successfully, then failed at `music-cold-no-grain` with literal `Error: No tests found`; the process log records `FAIL 14/15`. This was the stale grep selection failure, not a pixel-threshold failure. Artifact: [15632484943](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/46918114478/artifacts/15632484943). The newer #657 head `a6592b93` corrects the grep and zero-layer singleton contract, but has no fresh checks yet. Its screenshot test still needs native `.hero-cover.decode()` before both captures.
