@@ -2980,7 +2980,54 @@ AW7. NOT CLAIMED: that the Astro page and the tracked file differ beyond prose
 AW8. TWENTY-FIFTH FORM. A check that compares a thing to a copy of itself will
      never look at the second number in the room.
 
-STATUS: verify-all.sh 31/31 PASS, 0 skipped — check 27 §AU, 28 §AV, 29 §AW.
+────────────────────────────────────────────────────────────────────────────
+§AX — EVIDENCE TRANSCRIPT  (a published word count nothing checks)
+
+AX1. FIVE PAGES PUBLISH wordCount INSIDE JSON-LD (the surface a machine reads):
+         nagornaya chast-1 3177 · chast-2 2114 · chast-3 2413
+         chast-4 8094 · chast-5 5052
+
+AX2. MEASURED AGAINST THEIR OWN PROSE:
+         chast-4  8094 / 5223 = 1.55x   <-- the only wrong one
+         chast-2  2114 / 2094 = 1.01
+         chast-1  3177 / 3220 = 0.99
+         chast-3  2413 / 2462 = 0.98
+         chast-5  5052 / 5224 = 0.97
+     Four within 3%, one 55% high — the criterion measures, it does not assert.
+
+AX3. NOT REACHABLE FROM THE PAGE. body 5223 · MainShell 5275 · sum 10498.
+     8094 is none of them. Whatever it counts, it does not count this page.
+
+AX4. PROVENANCE. git log -S '"wordCount": 8094' -> one commit, 975e6be43
+     (2026-06-23, «100% native — all 9 routes visual diff 0.000%»). Pure
+     addition in the diff; the legacy document carried the same value. Carried
+     across, compared to nothing. A migration certified by pixel parity
+     verified no arithmetic.
+
+AX5. THE VISIBLE NUMBER IS RIGHT: readingTime 25 vs 5223/180 = 30 мин (0.83x,
+     low not high). Exactly one of the two published numbers is wrong — which
+     is why looking at the page could never find it.
+
+AX6. NOTHING COMPARES THEM. dist-jsonld-audit.js and
+     schema-rich-results-audit.js do not mention wordCount (grep: 0, 0).
+
+AX7. ON THE WAY: every Nagornaya part orphans EXACTLY SEVEN section
+     components — 35 files the build never reads — while its MainShell inlines
+     the prose. My first claim, «the same seven in all five», was refuted by my
+     own control: chast-4 differs by one name (SectionXIII vs SectionX),
+     because parts have different section counts. Six of seven names are common
+     to all five. Corrected, not published as first stated.
+
+AX8. NOT CLAIMED: that sections are missing (5223 delivered words were
+     compared to what is assembled, not to an ideal); what wordCount is FOR —
+     only that this one is wrong; and no retraction of §AW.
+
+AX9. TWENTY-SIXTH FORM. The process that moved the invisible number was
+     certified by a screenshot. Pixel parity measures what can be seen; it
+     cannot see the thing published precisely so machines will read it.
+
+STATUS: verify-all.sh 32/32 PASS, 0 skipped — check 27 §AU, 28 §AV, 29 §AW, 30 §AX.
+Product b3b054c31 (recloned read-only this wave), 0 tracked changes.
 Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.
 Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.
 Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.

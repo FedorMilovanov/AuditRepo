@@ -2238,3 +2238,63 @@ krajne-li-isporcheno-serdce                    41       8162      53   0.77
 **§AW8. Twenty-fifth form.** §AP a rule that cannot fail · §AQ a mode nobody requests · §AR a check that skips its subject · §AS a check that reads text instead of code · §AT an expectation edited to match the defect · §AU a gate that verifies agreement among copies of a number · §AV a repair that exists where main cannot see it · **§AW: the auditor measured a file that is never delivered, and the two numbers that would have caught the error sat ten lines apart in the same object literal — because a check that compares a thing to a *copy* of itself will never look at the *second* number in the room.**
 
 **§AW9. Reproduce.** `evidence/delivered-page-truth.txt`. Gate **29** of `evidence/verify-all.sh` (`delivered-page-truth.py`) reads the ownership map, asserts that the measured pages are *not* delivered, measures the component prose of eight pages, runs the self-check across all nine page heads that declare both numbers, and refuses in three proven ways: removing the ekzeget page → `REFUSED: … the arm cannot speak about the finding it exists for`; forcing every page into contradiction → `control E … BROKEN (9 of 9)`; and the tree-wide self-check must find strictly between zero and all. Gate 28 now prints its own scope, because a table without its scope is how this happened. `verify-all.sh` **31/31 PASS, 0 skipped**.
+
+## §AX — The site publishes a word count nothing checks, and one page's is 55 % too high
+
+**§AX1. Where a wrong number is machine-read.** §AW found the self-check that should exist (`wordCount / 180` against `readingTime`) and ran it across the article pilots. This wave runs the same **class** of check across the whole tree — and finds a second site of the same defect, in the one place where being wrong is not merely cosmetic: **structured data**.
+
+Five Nagornaya page heads emit `"wordCount"` inside their JSON-LD article object:
+
+```
+NagornayaChast1PageHead.astro        3177
+NagornayaChast2PageHead.astro        2114
+NagornayaChast3PageHead.astro        2413
+NagornayaChast4PageHead.astro        8094
+NagornayaChast5PageHead.astro        5052
+```
+
+**§AX2. Four of five are honest, and that is what makes the fifth a defect.** Measured against the prose the page actually assembles:
+
+```
+page                        jsonld  delivered  ratio
+chast-4                       8094       5223   1.55  <--
+chast-2                       2114       2094   1.01
+chast-1                       3177       3220   0.99
+chast-3                       2413       2462   0.98
+chast-5                       5052       5224   0.97
+```
+
+Four parts agree within 3 %. The fifth claims **55 % more text than the page contains**. A criterion that fires on one of five and stays quiet on four is measuring, not asserting.
+
+**§AX3. The number is not reachable from any part of the page.** This is the part that rules out an innocent explanation:
+
+```
+JSON-LD wordCount           : 8094
+section components (body)   : 5223
+MainShell (chrome + intro)  : 5275
+sum of all components       : 10498
+```
+
+8094 is neither the body, nor the body plus the shell, nor the shell alone. Whatever it counts, it does not count this page.
+
+**§AX4. Where it came from.** `git log -S '"wordCount": 8094'` returns one commit — `975e6be43`, 2026-06-23, «refactor(nagornaya): 100% native — all 9 routes visual diff 0.000%». In that diff the line is a pure addition, and the legacy document it replaced carried **the same number**. It was carried across during the native migration and compared to nothing: **a migration that verified pixel parity verified no arithmetic.** This is §AU's shape a second time — a value copied by a process whose success criterion could not see it.
+
+**§AX5. The page's declared reading time is fine, in the opposite direction.** `readingTime: 25` against 5223 words ≈ 30 minutes at 180 wpm — 0.83×, inside any reasonable tolerance, and *low* rather than high. So the page is not uniformly miscalibrated; exactly one of its two published numbers is wrong. That is why no eyeball check caught it: the visible number is right, and the invisible one is wrong.
+
+**§AX6. Nothing compares the two.** No gate reads `wordCount` from JSON-LD against prose. `dist-jsonld-audit.js` and `schema-rich-results-audit.js` do not mention the field at all (`grep` → 0 in both). So the one number on the page a search engine reads as a fact is the only number on the page with no witness.
+
+**§AX7. A second finding, found on the way.** The Nagornaya native routes ship a `MainShell` that **inlines the prose**, while per-section components sit unused beside it. Every one of the five parts orphans **exactly seven** section components — 35 files the build never reads:
+
+```
+chast-1..5: 12–15 section files each, 7 imported by nothing
+names common to all five parts: 6 of 7
+chast-4 unique to it: SectionXIII   (the others orphan SectionX)
+```
+
+I claimed «the same seven everywhere» first; my own control refuted it — chast-4 differs by one name, because the parts have different numbers of sections. The corrected and narrower claim is the one above. These are not dead code in the harmless sense: `SectionIII`–`SectionX` are names a maintainer would edit believing they are the page.
+
+**§AX8. What this is not.** Not a claim that the page is missing sections — 5223 words of prose are delivered, and the comparison is against what is assembled, not against an ideal. Not a claim about what `wordCount` is *for*; the honest statement is that whatever it is for, this one is wrong. And not a retraction of §AW: the `readingTime` split there stands.
+
+**§AX9. Twenty-sixth form.** §AP a rule that cannot fail · §AQ a mode nobody requests · §AR a check that skips its subject · §AS a check that reads text instead of code · §AT an expectation edited to match the defect · §AU a gate that verifies agreement among copies of a number · §AV a repair where main cannot see it · §AW a measurement of a file that is never delivered · **§AX: the page's visible number is right and its invisible number is wrong, and the process that moved the invisible one was certified by a screenshot.** Pixel parity measures what can be seen; it cannot see the thing that is published precisely so machines will read it.
+
+**§AX10. Reproduce.** `evidence/published-wordcount-truth.txt`. Gate **30** of `evidence/verify-all.sh` (`published-wordcount-truth.py`) enumerates every page head publishing a JSON-LD `wordCount`, measures the section prose each assembles, runs four controls, and was proven to refuse in two mutations: an impossible threshold → `control C … BROKEN` exit 1; measuring the whole directory including chrome → `control A … BROKEN (0 agree, 5 disagree)` exit 1. `verify-all.sh` **32/32 PASS, 0 skipped**. Product `b3b054c31` (recloned read-only this wave), 0 tracked changes.

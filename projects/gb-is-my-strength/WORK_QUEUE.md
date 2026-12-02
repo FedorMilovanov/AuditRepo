@@ -216,3 +216,14 @@ Evidence for every line below: `incoming/slot-04-veritas-tua/2026-12-01/` (REPOR
 - **`article-native-contract-audit.js` counts words, is not in `package.json` or `deploy.yml`, and is not arithmetical** — it compares to an immutable baseline floor, which is propagation again.
 - Fix, if the owner wants one: one line comparing `page.readingTime` to `Math.ceil(page.wordCount / 180)` in the page-head contract, and a decision on which file is canonical for these routes.
 
+### G. A published word count that nothing checks (§AX)
+
+- **Five Nagornaya pages publish `"wordCount"` inside their JSON-LD article object; one is 55 % too high.** `NagornayaChast4PageHead.astro` claims **8094** words against **5223** actually assembled (1.55×). The other four land at 0.97–1.01, so the criterion is discriminating, not noisy. This is the surface a search engine reads as fact.
+- **The number is not reachable from any part of the page.** Body 5223, `MainShell` 5275, sum 10498 — 8094 is none of these.
+- **Provenance:** carried verbatim out of the legacy document by `975e6be43` (2026-06-23, «100% native — all 9 routes visual diff 0.000%»). A migration certified by pixel parity verified no arithmetic.
+- **The visible number on the same page is right:** `readingTime: 25` against 5223/180 ≈ 30 min (0.83×, low not high). One of the two published numbers is wrong, and it is the invisible one — which is why nobody looking at the page would find it.
+- **No gate reads JSON-LD `wordCount`:** `dist-jsonld-audit.js` and `schema-rich-results-audit.js` do not mention the field. It is the only number on the page with no witness.
+- **Second finding, same wave:** every Nagornaya part orphans **exactly seven** section components (35 files total) while its `MainShell` inlines the prose. Six of the seven names are the same across parts; `chast-4` differs by one (`SectionXIII` vs `SectionX`). Names like `SectionIII`–`SectionX` are exactly the files a maintainer would edit believing they are the page.
+- **Correction inside the wave:** my first formulation was «the same seven in all five parts». My own control refuted it; the claim above is the corrected one.
+- Fix: compare the JSON-LD `wordCount` to the assembled prose in `dist-jsonld-audit.js`, and delete or wire the 35 orphaned section components.
+

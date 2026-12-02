@@ -474,6 +474,20 @@ if have_product; then
     fi
 fi
 
+# 30. §AX: five Nagornaya page heads publish "wordCount" inside their JSON-LD —
+#     the one place a wrong number is machine-read rather than skimmed. Four
+#     match their own prose (0.97–1.01); chast-4 claims 8094 against 5223 words
+#     actually delivered (1.55x), and the number is not reachable from any part
+#     of the page. Carried verbatim out of the legacy document in 975e6be43.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/published-wordcount-truth.py") >"$OUT" 2>&1; then
+        pass "published-wordcount-truth (4 of 5 JSON-LD word counts honest; chast-4 1.55x; 35 orphan sections)"
+    else
+        fail "published-wordcount-truth (page heads or ownership changed — re-read)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then
