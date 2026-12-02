@@ -37,6 +37,23 @@
 > No artifact-tier number may be published again without naming the exact tree it was read from, and stating whether that tree was built by me at a pinned SHA. `measure_wave8.py` already takes a `dist` path and prints the anchor — it should **fail** when the anchor it prints is not the SHA it measured, rather than trusting the comment at the top of the file.
 
 
+> ### Post-retraction audit: which surviving findings depend on the same mistake?
+>
+> After withdrawing F8 I re-checked every remaining item for the **same** flaw — reading a tree that is not the build under audit. The discriminator I applied: *does the built page read this value from source at build time, or does it only exist in a legacy file?*
+>
+> | finding | ties to a tree? | verdict |
+> |---|---|---|
+> | **P-1 Gill `⏱ 8 мин`** | byline is a **hardcoded literal** in `GillSpravochnikHeaderHero.astro:20`, and `GillSpravochnikMainShell.astro:12` renders that component inside `src/pages/articles/dzhon-gill-spravochnik/index.astro`. `GillSpravochnikPageHead.astro:98` `readingTime: 8` likewise ships in the built page. | **holds** — source-tier, verified at current head |
+> | **P-1 Diotrefy negative control** | `DiotrophesPageHead.astro:119` says `readingTime: 35`; the page's `data-gbs2-part-min="15"` is in `src/pages/articles/diotrefy-nashego-vremeni/index.astro:16-17` | **holds** |
+> | **P-3(a) dead `llms` field** | **11 of 11** committed `karty/*/route.json` carry `llms === false`; the only reader is `src/lib/karty-hub-inventory.cjs:35`, a type assertion — no producer, no projection. Data files, not a build output. | **holds** |
+> | **P-3(b) `--dist` wrong tree** | `check-map-publication-status.js:14` computes and only prints `CHECK_ROOT`; `:20` fixes `ROOT` to the script's parent. Script source; independently executed by MAX. | **holds** |
+> | **P-4 provenance pointers** | read from source files and `dist`-independent content | **holds** (source tier) |
+> | **P-5 dateline closure test** | read from `data-editorial-slot` attributes in source components | **holds** (source tier) |
+>
+> **The discriminator matters for a reason worth stating.** P-1 survives *not* because I was careful but because its carrier happens to be a literal I read from a component file — the same class of evidence that saved the `157` and the guard findings. Everything that failed (F8, coverage, sitemap, hub counter, `ishod` graph) came from reading the **built** tree, which is exactly the tier I had no provenance for.
+>
+> That is now a reliable rule rather than an observation: in this repository, **source-tier evidence is reproducible by anyone with the commit; artifact-tier evidence requires a build I have not demonstrated I can reproduce.** I will state which tier every future number belongs to, and I will not present artifact-tier numbers at all until a build at a pinned SHA reproduces them.
+
 ## Meta
 
 - **Project:** `gb-is-my-strength`
