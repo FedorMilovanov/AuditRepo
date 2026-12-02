@@ -1,0 +1,130 @@
+# Agent Audit Report — ANVIL / Milovi Cake (end-of-wave, 2026-12-02)
+
+## Meta
+
+- Project: `milovi-cake` (primary); Milovi School / VCM — boundary only (see §D)
+- Source repo: `FedorMilovanov/Milovi_Cake`
+- Agent: ANVIL (independent senior auditor, wave of 2026-12-02; codename checked unique against agents/PRs/branches/workspaces)
+- Date: 2026-12-02
+- Audited branch/ref: Product `main`
+- Audited anchor (SHA / artifact / live snapshot): Product `main@c02678ae8229ccae88116e71231e2d97c0748b7b`; live `https://milovicake.ru/release.json` returned the same SHA on 2026-12-02 (platform fetch); ANVIL-built Pages artifact from the same SHA used for Lighthouse/CLS runs
+- Source commits: Product `c02678ae…`; AuditRepo base `5b59db0ab394023df09425eadcf8f491a62a9cb0`, branch `arena/4c4b5806-auditrepo`, PR `#627`
+- Artifact identity: raw JSON/logs/probe scripts under `raw/` (29 files); screenshots `shots/anvil-*.png`
+- Environment: isolated sandbox; headless Chromium 153.0.8010.0 (playwright 1.64.1 + @sparticuz/chromium), Lighthouse 12.8.2, local static + Product `serve_pages_artifact_h2.mjs` HTTP/2 fixture; venv pytest for contract execution
+- Build mode: source / local production-like static / built Pages artifact / counterfactual copies in /tmp (never in Product)
+- Scope: browser runtime & LCP/CLS/perf payload research; independent cross-verification of peer findings; repo hygiene; peer-loop closures
+- Explicit exclusions: Product edits, publications, provider writes, credentials, MASTER/matrix edits, social/VK/Telegram live state, GSC/GA/CrUX
+- Signal class: Product (primary); harness/measurement where labelled; control-plane only as read evidence
+- Proof states: per finding below (PASS/FAIL/UNPROVEN/N/A)
+- Claim boundary: all absolute ms/CLS numbers are local-harness (labelled per file); element identities, request sets, DOM/attribute states, gate exit codes and source facts are harness-independent
+- Preservation boundary: strong existing design/contracts preserved; no threshold/validator weakening; no new CSS/JS files proposed
+- Semantic owner: Product owner lanes (`#100`, schema/editorial decisions); AuditRepo synthesis writer for MASTER; ANVIL = evidence + witnesses only
+- Overlapping active owner/PR/branch check: KESTREL #622, CALIPER #623, SABLE #624, SAFFRON #626, CINNABAR #629, PROBIT #631 — all read; overlaps adjudicated in §C; no duplicate ANVIL rows/matrices anywhere
+
+## A. Verified results (ANVIL-owned evidence)
+
+1. **Anchor tie** — live `release.json` == `main@c02678ae` (PASS, platform fetch 2026-12-02).
+2. **Mobile LCP element identities** (`01`, W4): `/` mobile = eager `img/hero-poster-cake.webp`
+   (fetchpriority high, 58.9 KB gzip, dimensions declared); desktop hero variant provably
+   **unloaded** on mobile (`complete:false, naturalWidth:0`) → zero wasted mobile bytes;
+   `/meringue-roll/` mobile = preloaded `meringue_roll-hero-m2x.avif`. 0 console errors /
+   0 failed requests on all runs. PASS.
+3. **Critical-path payload** (`02`, W2): 7 render-blocking stylesheets on `/` = 536.8 KB raw /
+   **116.6 KB gzip**, head 25.0 KB, no external scripts in head; mobile critical path ≈240 KB
+   before LCP pixel (estimate, labelled). One shared head contract across the route family.
+4. **Lighthouse calibration + falsified repair direction** (`08`, W3/W4): ANVIL LH 12.8.2 on the
+   exact artifact: `/` LCP **2333 ms** ≈ CI artifact median 2327 ms (independent toolchain
+   calibration of `MC-MOBILE-PERF-BUDGET-001`); counterfactual "defer the CSS chain"
+   (`media=print onload`) **regresses** LCP to 3157 ms, TBT 524 ms, bytes over the product CI cap
+   → direction FALSIFIED; blocking CSS defines the mobile LCP element geometry.
+5. **Gallery CLS second witness** (`09`): SAFFRON F-01 reproduced to 10 digits
+   (CLS 0.09412901661503445 @390×844@2); rAF geometry `#gxFilters` 0→160 px, grid y 407→567,
+   single jump t=146 ms; fix variant (`min-height:160px`) CLS 0 / score 1.0; 412-profile 0.0697
+   matches SAFFRON width matrix. FAIL (defect) confirmed with two witnesses.
+6. **Pavlova attribute escape second witness** (`05`): SABLE `MC-CATALOG-ATTR-ESCAPE-001`
+   reproduced on 3 routes (3 truncated `alt`, 2 truncated `aria-label`, 5 stray `Павлова""`
+   attrs per route; visible `h3` control correct); source sinks read at `js/main.js:255,285-290,480`.
+7. **CALIPER cross-verification** (`06`): MC-03 geo-chip grammar CONFIRMED (buyer-visible
+   accusative chips + same strings in `meta keywords`; one CSV field, two sinks, 14 URLs);
+   MC-04 mutation proof **INVALIDATED** (their sed literal absent from the named file = no-op);
+   ANVIL counter-mutation (versionless→wrong rev) fails **both** gates (`audit.py` CHECK 3,
+   `release_contract.py`), logs in raw; surviving narrower truth = intentional versionless
+   exemption + dead sw.js PRECACHE entry → verification-design owner decision. Conflict registry YES.
+8. **Peer-loop closures** (`07`): `tests/test_messenger_contract.py` executed by ANVIL
+   (5 passed / 46 subtests) → KESTREL Telegram duality is intentional, regression-guarded design
+   (docs observation only); site-side price baseline anchored (2 800 ₽/кг, бенто от 1 600, 3D от 5 000,
+   рулет 2 500, Павлова от 350); ARGENT #621 withdrawal confirmed.
+9. **PROBIT second witness** (comment): single-page hours contradiction
+   (`dostavka-i-oplata` L198 «до 20:00» vs L91/211/231 «10:00–21:00») and LocalBusiness
+   `areaServed` three-shape asymmetry (home/o-konditere/meringue-roll = 0; suburb/bento = 1)
+   reproduce at source. Owner-decision candidates.
+10. **CSS prune-lever estimate** (`10`, directional): CDP coverage union over 5 mobile routes —
+    305.4 KB raw of 512.4 KB never matched (style.css 116.5, final-fixes 54.8, premium 41.9,
+    v20-dark 39.6, mc-2026 33.6); unobserved ≠ unused (dark/desktop/hover/25 routes outside union);
+    prune-at-source is the remaining structural lever for `#100` after item 4.
+11. **Repo hygiene** (`04`): 24 root `sheet-*.png` (18.7 MB) tracked, excluded from Pages payload by
+    `build_pages_artifact.py` → no production impact; cross-referenced with PROBIT §1.5
+    (12 unreferenced `img/` files, 962 KB) as one owner housekeeping theme.
+12. **Desktop-LCP phenomenon** (`03`): verified and reproducible (hero `<img>` painted but never an
+    LCP candidate in Chromium 153, both consent states); wave-4 batteries (6 transplants,
+    14 overrides, 7-property wrap matrix, 4 context removals, 5 combos, CDP matched-styles) show
+    suppression is positional in the hero-subtree cascade and lifts under no audit-level intervention;
+    wave-3 sheet matrix self-corrected as confounded. Root cause OPEN → upstream Blink paint-timing
+    lane. Impact: measurement/telemetry only.
+
+## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
+
+- `03` desktop-LCP attribution → WORK_QUEUE research item with bisection recipe + upstream trace hint.
+- `10` CSS prune lever → owner-lane input for `#100` (one coordinated head-contract PR if pursued).
+- Owner housekeeping theme: unreferenced source/deploy assets (`sheet-*.png` + `img/` family).
+- Owner decisions carried from peers (ANVIL concurs where witnessed): CALIPER MC-01 consent
+  wording (three-state model), CALIPER MC-02 first-visit modal CRO (measure before claiming),
+  PROBIT hours sentence + entity shapes, KESTREL VK price/assortment reconciliation and legacy
+  domain disposition, SAFFRON gallery responsive reserve patch shape.
+- Second-witness statuses filed: SABLE Pavlova (supported), SAFFRON gallery CLS (supported),
+  PROBIT hours/entity (supported), CALIPER MC-03 (supported), CALIPER MC-04 (conflicted, narrowed).
+
+## C. Peer adjudication table (ANVIL stance)
+
+| peer claim | ANVIL stance | basis |
+|---|---|---|
+| SABLE `MC-CATALOG-ATTR-ESCAPE-001` | confirm (2nd witness) | `05` + comment |
+| SAFFRON F-01 gallery CLS | confirm (2nd witness, exact value) | `09` + comment |
+| CALIPER MC-03 geo grammar | confirm (2nd witness) | `06` + comment |
+| CALIPER MC-04 dormant gate | challenge: mutation no-op; narrower design gap survives | `06` + comment, conflict YES |
+| KESTREL Telegram duality = defect | disproved as defect (guarded design); docs note survives | `07` (contract executed) |
+| KESTREL VK price contradiction | site half anchored; VK half single-source (access-limited) | `07` |
+| KESTREL VCM "no VK lane at all" | narrowed by SABLE (modules/runbooks exist; recurring scheduler unproven) | read-only, no ANVIL claim |
+| PROBIT hours/entity | confirm (2nd witness) | comment |
+| PROBIT gallery refutations | consistent with SAFFRON (different axis); no conflict | read-only |
+| CINNABAR on ANVIL | keep-independent + confirm of MC-04 counter-mutation | no action needed |
+| ARGENT #621 as peer verification | stale (withdrawn); historical only | `07` |
+
+## D. Access limitations
+
+- `vk.com`, Telegram, Instagram, YouTube live state: unreachable from sandbox network → KESTREL's
+  VK-side numbers remain single-source; ANVIL made no social claims.
+- GSC/GA/CrUX: no access → no traffic/ranking/field-CLS claims by ANVIL; `#100` field p75 stays UNPROVEN.
+- CI run logs & `lighthouse-results` artifacts (runs 46921102355/46907731052/46932555667): blob
+  storage returns EOF from sandbox → CI numbers quoted only from MASTER/peer records; ANVIL's own
+  LH runs are independent local calibration.
+- Production rendered DOM not browsed from sandbox (only `release.json`/`robots.txt` via platform
+  fetch); production association for DOM findings rests on deployment + served-source identity chains.
+- Milovi School / VCM: not executed by ANVIL this wave (SAFFRON/CINNABAR/SABLE cover); ANVIL's
+  school/VCM statements are read-only cross-checks, explicitly labelled.
+
+## E. Intentions (next wave, if continued)
+
+1. Release-grade CSS coverage matrix (all 30 routes × dark/desktop/cart-open states) to convert `10`
+   from directional to owner-actionable.
+2. Upstream-style paint-timing trace recipe execution for `03` (if tooling permitted) or handoff note.
+3. VK-side price re-read the moment provider access exists (owner-granted path only).
+4. Monitor PR #627 comments and new peer waves; file witnesses/challenges only where material.
+5. Never edit MASTER/WORK_QUEUE directly; synthesis stays with the authorised writer.
+
+## F. Boundaries honoured
+
+Product repos read-only; no publications/deletions/provider writes; no credentials or secrets in
+AuditRepo; counterfactuals lived in /tmp copies; retention respected (no full LHRs committed,
+summaries only); one cumulative PR (#627); validator `scripts/validate_audit_repo.py` PASS
+(exit 0) at every commit.
