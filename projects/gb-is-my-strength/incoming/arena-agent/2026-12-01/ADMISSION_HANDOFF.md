@@ -38,7 +38,7 @@
 | field | value |
 |---|---|
 | Existing row or `NO EXISTING OWNER` | **NO EXISTING OWNER** for the vacuous-success behaviour. Nearest is `GBS-MAP-PUBLICATION-FIELD-DEAD-AND-GUARD-BYPASSED-2026-12-01` (my own candidate, also unregistered) — this is a **separate mechanism in the same script**, so I propose it as an addition to that candidate rather than a new id. |
-| Exact locator | `scripts/check-map-publication-status.js:48` — `if (!exists(routeRel) \|\| !exists(htmlRel)) continue;` |
+| Exact locator | `scripts/check-map-publication-status.js:41` — `if (!exists(routeRel) \|\| !exists(htmlRel)) continue;` |
 | One next owner | coordinator for registration; then whoever owns `scripts/` |
 | Closure criterion | the guard **fails closed** when the selected root holds map directories but zero built pages, and asserts a minimum number of examined routes — so `✅` cannot be printed for an empty set |
 | Evidence tier | **source + executed** (control in `proposals/ledger-wording.md` P-3b: three trees, three outputs, exit codes 0/1/0) |

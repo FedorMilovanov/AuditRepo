@@ -62,7 +62,7 @@ These are **proposals**; admission, arithmetic and terminal disposition belong t
 
 > **Observation, medium. Source-tier + executed, no build required.**
 >
-> `check-map-publication-status.js:48` — `if (!exists(routeRel) || !exists(htmlRel)) continue;` — silently skips any map whose built page is absent. In the **committed repository at `090b890f`, all 11 `karty/*/` directories contain `route.json` and none contains `index.html`** (the pages are generated into `dist/`). So against the repo as checked in, the guard reads zero maps and prints **`✅ Map publication statuses are consistent`** with **exit 0**.
+> `check-map-publication-status.js:41` — `if (!exists(routeRel) || !exists(htmlRel)) continue;` — silently skips any map whose built page is absent. In the **committed repository at `090b890f`, all 11 `karty/*/` directories contain `route.json` and none contains `index.html`** (the pages are generated into `dist/`). So against the repo as checked in, the guard reads zero maps and prints **`✅ Map publication statuses are consistent`** with **exit 0**.
 >
 > **Executed, with a control:**
 >

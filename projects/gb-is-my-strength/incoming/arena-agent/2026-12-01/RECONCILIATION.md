@@ -133,6 +133,28 @@ The intake is anchored at `b3b054c3` by design; Product main is now `2dfd8019`, 
 
 ---
 
+## E-quinquies. Anchor delta `090b890f` → `e52ae5a4`, and the locator it moved (2026-12-03)
+
+Product main advanced two commits while this package was in review: `e1c9b4ef` (home mobile back-to-top occlusion) and `e52ae5a4` (CI tee propagation). Six files changed: three `.github/workflows/*`, three `scripts/*` and `src/components/home/HomePageChrome.astro`.
+
+**No admissible carrier is in the delta** — checked file by file, then re-read the values anyway rather than inferring them from the file list:
+
+| finding | carrier | in delta? | value at `e52ae5a4` |
+|---|---|---|---|
+| P-1 byline | `GillSpravochnikHeaderHero.astro` | no | `⏱ 8 мин` |
+| P-1 JSON-LD | `GillSpravochnikPageHead.astro` | no | `readingTime: 8` |
+| P-1 inbound card | `GillPart3ArticleBody.astro` | no | `~8 мин` |
+| P-1 canonical | `dzhon-gill-spravochnik.mdx` | no | `readingTime: 15` |
+| P-3(a) | `karty/*/route.json` | no | **11 of 11** `llms === false` |
+| P-3(b) | `check-map-publication-status.js:14,20` | no | unchanged |
+| P-3b | `check-map-publication-status.js` skip | no | skip present, **0** `karty/*/index.html` |
+
+All four admissible findings stand unchanged at the current head.
+
+**One locator correction, and it is the useful part.** The vacuous-skip line I published as `:48` is **`:41`** at `e52ae5a4`. The file is unchanged between the two commits, so the line number differs between my *anchor* and my *cited head* — because I first read it at `385a826a`, where the file was longer. A line number is only meaningful **paired with a commit**; mine was carried forward across three SHAs and silently became wrong. Corrected in all three documents that carried it.
+
+This is the same class as the path-prefix bug fixed at `4b260d4`, one level down: a locator that is nearly right is worse than an obviously wrong one, because it survives casual checking.
+
 ## E-quater. Third-party gate census — reconciled, and the discrepancy was a tree difference (2026-12-03)
 
 Standing obligation: reconcile the census numbers quoted by other slots against my own witness.

@@ -86,7 +86,7 @@ Full detail in `RECONCILIATION.md`. Summary of what changed **because of** the p
 
 ## 6-quater. I fixed the vacuous-success defect in my own script first
 
-I spent most of this session documenting a specific failure shape in Product's gates: **a check that reports success while examining the wrong or empty set.** P-3b is the sharpest instance — `check-map-publication-status.js:48` skips every map whose built page is absent, so against the committed repo it examines **zero** maps and prints `✅ consistent`, exit 0.
+I spent most of this session documenting a specific failure shape in Product's gates: **a check that reports success while examining the wrong or empty set.** P-3b is the sharpest instance — `check-map-publication-status.js:41` skips every map whose built page is absent, so against the committed repo it examines **zero** maps and prints `✅ consistent`, exit 0.
 
 Then I looked at `measure_wave8.py`, the script that produced the table whose retraction dominates this report. It had **zero** provenance assertions. Its anchor — `b3b054c3` — lived in a docstring comment, and nothing verified that the directory it measured had anything to do with that commit.
 
