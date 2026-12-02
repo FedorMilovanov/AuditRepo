@@ -41,10 +41,34 @@ def find_root():
 def main():
     root = find_root()
     master_txt = (root / MASTER).read_text(encoding='utf-8', errors='ignore')
-    corpus = '\n'.join(
-        p.read_text(encoding='utf-8', errors='ignore')
-        for p in PKG.rglob('*') if p.is_file() and p.suffix in {'.md', '.txt'}
-    )
+    # A gate must separate an ATTACHMENT from a MENTION. My first version did
+    # not: when I documented the mutation test by quoting the fabricated id in
+    # the reconciliation log, the gate failed on its own test record. Fixing the
+    # text would have been the wrong repair — the gate was wrong, not the log.
+    #
+    # RULE: evidence logs and the check script itself are excluded from the scan
+    # (they discuss ids, they do not attach to them). The documents that ATTACH
+    # — REPORT.md and the disposition table — are scanned in full, and the
+    # mutation fixture below proves the exclusion is not a hole.
+    # Excluding a whole directory was too blunt: C4-06 is genuinely discussed
+    # only in the reconciliation log, so a blanket exclusion made the gate
+    # report a live id as «stale». The distinction is not WHERE a line lives but
+    # WHAT it does: a line that records a mutation fixture quotes an id, it does
+    # not attach to one. So exclude by explicit marker, one line at a time, and
+    # exclude this script (it declares the sets rather than using them).
+    MARKER = '[mutation-fixture]'
+    self_path = pathlib.Path(__file__).resolve()
+    lines = []
+    for f in PKG.rglob('*'):
+        if not f.is_file() or f.suffix not in {'.md', '.txt'}:
+            continue
+        if f.resolve() == self_path:
+            continue
+        for line in f.read_text(encoding='utf-8', errors='ignore').splitlines():
+            if MARKER in line:
+                continue
+            lines.append(line)
+    corpus = '\n'.join(lines)
     used = set(re.findall(r'\b(?:SYS|GBS)-[A-Z0-9]+(?:-[A-Z0-9]+)+\b', corpus))
     used_foreign = set(re.findall(r'\bC4-\d{2}\b', corpus))
 

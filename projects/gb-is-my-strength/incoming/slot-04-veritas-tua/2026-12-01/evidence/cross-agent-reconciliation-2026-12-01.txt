@@ -755,8 +755,8 @@ N4. NOW A GATE WITH A REGRESSION, NOT A SENTENCE.
       - refuses to print OK if MASTER cannot be located (no zeros from the
         wrong directory)
     REGRESSION VERIFIED BY MUTATION: injecting a fabricated id into REPORT.md
-      -> «SYS-FABRICATED-ROW-THAT-DOES-NOT-EXIST: used in the package but NOT a
-         MASTER row», exit 1.
+      -> [mutation-fixture] «SYS-FABRICATED-ROW-THAT-DOES-NOT-EXIST: used in
+         the package but NOT a MASTER row», exit 1 — quoted, not attached.
     A check that has never failed is indistinguishable from a check that cannot
     fail. This one has been made to fail on purpose.
 
@@ -768,3 +768,52 @@ N5. WHAT I DO NOT CLAIM. That my ids are the RIGHT ids — only that each one
 
 STATUS: HEAD 10b53c9f + this section and the two new evidence files.
 Product 0 modifications, MASTER untouched (read-only), scripts/ untouched.
+
+================================================================================
+O. MY OWN GATE FAILED ON MY OWN TEST RECORD — THREE WRONG REPAIRS BEFORE THE RIGHT ONE
+================================================================================
+
+O1. THE FAILURE. After the environment was recreated, id-attachment-check.py
+    exited 1 with:
+        «SYS-FABRICATED-ROW-THAT-DOES-NOT-EXIST: used in the package but NOT a
+         MASTER row»
+    The id is the mutant I invented to prove the gate can fail. It had been
+    written into section N4 as documentation of the regression test — so the
+    gate flagged its own test record.
+
+O2. THREE REPAIRS I TRIED, IN ORDER, AND WHY THE FIRST TWO WERE WRONG.
+    (a) Exclude the whole `evidence/` directory.
+        WRONG, and it silently broke a live check: C4-06 is discussed ONLY in
+        the reconciliation log, so a blanket exclusion made the gate report a
+        genuinely used id as a «stale list». I would have shipped a gate that
+        was blind to an entire directory and called it a fix.
+    (b) Add an inline marker to the offending line.
+        RIGHT IDEA, WRONG PLACEMENT: the marker went at the end of the second
+        wrapped line while the id sat in the first, so the line was still
+        scanned. Caught only because I re-ran instead of assuming success.
+    (c) Marker at the START of the line carrying the id, plus the gate skipping
+        its own file. Both green, and the regression still fires.
+
+    The lesson is not «be careful». It is that a gate is code, and code gets
+    repaired the same dishonest way documents do — by making the failure go
+    away rather than making the rule right. Repair (a) would have passed every
+    test I had and quietly deleted a real check.
+
+O3. I ALSO FIXED A MUTATION TEST THAT POLLUTED ITS OWN SUBJECT.
+    My regression had been run by appending a fabricated id to the real
+    REPORT.md and restoring it afterwards. On the first attempt the restore
+    left it behind, and the fixture then contaminated the package it was
+    supposed to protect. Now isolated:
+        evidence/id-attachment-regression.sh
+    builds a throwaway copy outside the tree, injects the mutant there,
+    asserts a non-zero exit AND that the failure names the mutant (a gate that
+    fails for the wrong reason proves nothing — the same rule as the
+    README-priority experiment), then removes the copy via trap.
+
+O4. STATE. Gate: OK on the real package. Regression: OK, mutant rejected with
+    exit 1. The reconciliation log carries one line with an explicit
+    [mutation-fixture] marker — the only id in this package that is quoted
+    rather than attached, and now provably so.
+
+STATUS: HEAD b726db61 + this section. Product 0 modifications, MASTER
+read-only untouched, scripts/ untouched, 0 behind main.
