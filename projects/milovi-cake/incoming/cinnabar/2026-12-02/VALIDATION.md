@@ -18,7 +18,7 @@
 
 - First CI run failed only because the 3.4 MB context screenshot `shots/gatchina-desktop.png` exceeded the 2 MiB sidecar threshold.
 - It was not load-bearing evidence (dark-story proof is `data/settled-axe-suburbs.json` and `data/current-head-recheck.json`), so it was removed rather than adding binary metadata. The two no-JS PNGs are below 2 MiB and remain.
-- Local `scripts/check_artifact_admission.py --changed-paths` must pass on the final diff.
+- Local `scripts/check_artifact_admission.py --changed-paths` passes on the final diff; the admission regression, structure, workflow preflight, validator, and matrix coverage gates also pass locally.
 
 ## Additional consistency checks
 
