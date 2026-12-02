@@ -1,0 +1,40 @@
+{
+ "schemaVersion": 1,
+ "purpose": "Anchor-movement check. Both packages were measured at specific SHAs; this records whether those anchors still hold, what moved, and what a reader must do to re-validate.",
+ "checked_at": "2026-12-02",
+ "projects": {
+  "milovi-school": {
+   "audited_anchor": "9a0b52e6bcfda5635694b83cf2ec88150b7901e6",
+   "live_main_head_at_check": "9a0b52e6bcfd",
+   "commits_since_anchor": 0,
+   "status": "STILL CURRENT — the anchor is main HEAD. All 8 School findings remain anchored to live code and need no re-validation on this axis.",
+   "note": "The live release.json reported the same SHA when the pass started, and main has not moved since."
+  },
+  "milovi-cake": {
+   "audited_anchor": "c02678a",
+   "live_main_head_at_check": "025b9b241c0d (2026-12-02, today)",
+   "commits_since_anchor": 1,
+   "status": "STALE BY ONE COMMIT — re-checked, no finding changed.",
+   "the_commit": {
+    "sha": "025b9b241c0d",
+    "title": "fix(perf): eliminate redundant scroll and dock layout work",
+    "files": 20,
+    "what_it_did": "Rewrote the ResizeObserver path that measures the mobile dock: syncDockHeight() now takes a measured border-box height, and the write is coalesced into a single requestAnimationFrame. Plus the asset revision bump main.js v20261128r02 -> v20261202r03 across index.html and all 14 prigorody pages, and the matching sw.js PRECACHE/CACHE_NAME entry (r192 -> r195). Also +124/-12 tests/back-to-top.spec.js and +81 tests/cart-accessibility.spec.js.",
+    "relevance": "It is literally dock layout work, i.e. the one Cake subsystem the pass touched via MC-02."
+   }
+  }
+ },
+ "effect_on_each_cake_finding": {
+  "MC-01": "unaffected — consent is denied by default and nothing in the commit changes readChoice() or the deny-by-default path. The 0 pre-consent analytics requests claim needs no re-run for this commit, though a full re-run is still owed on any future consent change.",
+  "MC-02": "mechanism unaffected, RUNTIME WORTH RE-MEASURING. The commit rewrote dock height measurement, so the pixel geometry of the raised sheet over the hero should be re-measured at the new anchor even though the auto-open behaviour and body.mc-consent-open{overflow:hidden} lock are unchanged.",
+  "MC-03": "unaffected — verified at HEAD: gallery/index.html still carries the unversioned loader, prigorody pages changed only their main.js revision line, and _cities.csv was not touched. The 68-of-125 count is CSV-derived and the CSV is unchanged.",
+  "MC-04": "unaffected and CONFIRMED at HEAD — checked directly: index.html still has ?v=20261128r01, gallery/index.html still has no version, and sw.js:29 still precaches the versioned URL while :80 still matches on pathname. The three-way conflict is intact at 025b9b2.",
+  "MC-05": "unaffected — the commit touches no CSS or meringue-roll markup."
+ },
+ "what_this_means_for_the_package": {
+  "cake": "The findings stand at c02678a AND remain accurate at 025b9b2, checked rather than assumed. But the anchor line in the Cake README and REPORT must be read as 'measured at c02678a; still accurate at 025b9b2', not 'current HEAD'. MC-02's px geometry is the one thing a reviewer should re-run.",
+  "school": "No staleness at all.",
+  "honest_limit": "I verified the Cake findings' *source-level* survival at HEAD (the strings and CSV that drive them). I did not rebuild and re-run the browser probes at 025b9b2, so MC-02's re-measured dock geometry is outstanding — and since the commit is specifically about dock layout, that is the one item I would not sign off without a fresh run."
+ },
+ "recommended_action": "Before MASTER admission: re-run the MC-02 browser probe at 025b9b2. Everything else in both packages can be carried forward at the stated anchors with the caveat recorded here."
+}

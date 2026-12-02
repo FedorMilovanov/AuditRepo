@@ -61,6 +61,15 @@ On that same `dist`, at 375×667 and 390×844: the dock is **100 % covered**, a 
 
 Both gates are green for sound reasons — one never loads `/`, the other never sets a phone viewport. MS-03 and MS-01 live in the intersection neither covers, which is MS-07's claim demonstrated rather than argued. It still does not substitute for a second reader: I wrote the probe and the report. It does remove the "the gate would have caught it" objection.
 
+### Anchor drift (checked at the end of the pass)
+
+Both packages name a SHA; both were re-checked against live `main` before closing.
+
+- **Milovi_School — current.** `main` is still `9a0b52e6bcfd`, **0 commits** since the audited anchor. No School finding has drifted.
+- **Milovi_Cake — stale by one commit, re-checked.** `main` moved to `025b9b241c0d` (today) with *«fix(perf): eliminate redundant scroll and dock layout work»*. Inspected file by file: it touches `js/main.js` (ResizeObserver path for the mobile dock), bumps `main.js` to `?v=20261202r03` across 16 pages, and bumps `sw.js` to r195 — 20 files, no CSS, no `_cities.csv`, no `js/consent-analytics.js`.
+  - **MC-01, MC-03, MC-04, MC-05 survive unchanged**, and MC-04's three-way conflict was **re-confirmed at HEAD**: `index.html` still `?v=20261128r01`, `gallery/index.html` still unversioned, `sw.js:29` still precaches the versioned URL.
+  - **MC-02 is the exception.** The commit rewrites exactly the dock-height measurement MC-02 depends on. Its pixel geometry should be re-measured at `025b9b2` before admission. That is the one item I would not sign off on my own evidence, and I did not rebuild at the new SHA — so it stays open rather than being quietly carried forward.
+
 ## What was confirmed healthy (do not "fix")
 
 **Cake:** canonicals/OG/titles/descriptions/sitemap/robots, JSON-LD honesty (no invented ratings, offers or availability), address-phone-price consistency across 27 pages, all 14 suburb prices vs `_cities.csv`, cache-bust for every versioned asset, link depth, the zero-third-party surface except SRI-pinned Swiper on `/gallery/`, the consent gate itself (0 GA/YM requests before `granted`), horizontal layout at 390/1440 on 18 routes, WCAG 2.5.8 spacing (0 violations over 8 routes), `/svadebnye-torty/` AI-visualisation labelling.

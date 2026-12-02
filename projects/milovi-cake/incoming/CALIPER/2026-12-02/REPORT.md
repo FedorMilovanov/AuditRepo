@@ -1,6 +1,8 @@
 # CALIPER — Milovi Cake, wave 1 report (2026-12-02)
 
 Anchor: `FedorMilovanov/Milovi_Cake` @ `c02678ae8229ccae88116e71231e2d97c0748b7b` (`main`), which is also the SHA the live `release.json` returned on the same day.
+
+> **Anchor drift, checked 2026-12-02 (`data/anchor-drift-witness.json`).** These findings were measured at `c02678a`. Live `main` has since moved one commit: `025b9b241c0d`, *«fix(perf): eliminate redundant scroll and dock layout work»*. That commit was inspected file by file. It does not touch `js/consent-analytics.js`, `_cities.csv`, or any consent reference, so **MC-01, MC-03, MC-04 and MC-05 survive unchanged and MC-04's three-way version conflict was re-confirmed at HEAD** (`index.html` still `?v=20261128r01`, `gallery/` still unversioned, `sw.js:29` still precaches the versioned URL). **MC-02 is the exception**: the commit rewrites exactly the dock height measurement it depends on, so its pixel geometry should be re-measured at `025b9b2` before MASTER admission. Read every figure below as "measured at `c02678a`", not as "current HEAD".
 Agent: CALIPER. Independent pass — no other agent's Milovi evidence existed in AuditRepo when this pass started (`projects/milovi-{cake,school}/incoming/` contained only `README.md`).
 
 Method summary (detail per finding): full 30-route static census, generator/data cross-check of the 14 suburb pages, link graph over the checkout, contract-level reading of `js/consent-analytics.js`, `sw.js`, `scripts/audit.py`, `scripts/release_contract.py`, `scripts/a11y_static.py` and `npm run qa`, plus rendered Chromium `153.0.8010.0` at 390×844@2x and 1440×900 (18 routes for overflow, 8 routes for target sizing, 6 runs of a throttled LCP probe).

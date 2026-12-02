@@ -1,6 +1,8 @@
 # CALIPER — Milovi School, wave 2 report (2026-12-02)
 
 Anchor: `FedorMilovanov/Milovi_School` @ `9a0b52e6bcfda5635694b83cf2ec88150b7901e6` (`main`, 2026-11-28), which is also the SHA the live `https://french.milovicake.ru/release.json` returned on 2026-12-02.
+
+> **Anchor still current, checked 2026-12-02.** Live `main` for `Milovi_School` is still `9a0b52e6bcfd` — zero commits since the audited anchor — so none of the eight findings below has drifted. See `../../../milovi-cake/incoming/CALIPER/2026-12-02/data/anchor-drift-witness.json` for the paired check (the Cake anchor did move, by one commit).
 Agent: CALIPER. Independent pass — `projects/milovi-school/incoming/` contained only `README.md` when this pass started, and `verified/MASTER_BUG_MATRIX.md` was at 0 rows.
 
 Method: full build at the anchor (`npm ci`, `npm run build`), the complete gate surface, a static sweep of all 172 HTML files, and rendered Chromium measurement at 320/360/375/390/414/430/640/768/1024/1440/1680 px on both long (844–1024) and short (568–740) viewports, with Google Fonts substituted by local `@fontsource` Cormorant Garamond subsets so type metrics are the real ones. Raw numbers: `data/browser-matrix.json`, `data/anchor-table.json`.
