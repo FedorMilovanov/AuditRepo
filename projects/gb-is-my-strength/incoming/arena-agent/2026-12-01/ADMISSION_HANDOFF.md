@@ -42,7 +42,7 @@
 |---|---|
 | Existing MASTER row | **none.** Deliberately not folded into `GBS-SERIES-READER-COMPACT-DESKTOP-CAPACITY-CONFLICT` — that row is *layout capacity* (padding, breakpoint, occlusion), a different invariant. |
 | Disposition requested | **NEW candidate / CONFIRMED-CURRENT contract violation.** `727` is normative (`docs/HEART-BOOK-SOURCE-TRUTH-CONTRACT.md`, blob `799b4d86…`). There is **no owner decision open** — see the reclassification row below. |
-| Exact locators | `heartSeriesData.ts:174` (`HEART_TOTAL_MIN = 228`) vs `hardTextsSeriesConfig.ts:472` (`HEART_BOOK_TOTAL_MIN = 727`); `hard-texts-visual-parity-audit.js:163` **forbids** unification |
+| Exact locators | `src/components/article-pilots/_shared/heartSeriesData.ts:174` (`HEART_TOTAL_MIN = 228`) vs `src/components/article-pilots/_shared/series/hardTextsSeriesConfig.ts:472` (`HEART_BOOK_TOTAL_MIN = 727`); `hard-texts-visual-parity-audit.js:163` **forbids** unification |
 | Independent witnesses | **#612** independently re-derived the six end→start drops from my JSON and owns the reader-facing interpretation |
 | Evidence tier | artifact (`dist` body attributes) |
 | Next single owner | **#612** for reader-facing interpretation and label semantics; **coordinator** for admission |
