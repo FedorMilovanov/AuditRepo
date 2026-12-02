@@ -2608,3 +2608,56 @@ AP7. THE SANDBOX WAS RESET BETWEEN WAVES. /home/user/gbs disappeared, the local
 STATUS: Product read-only at /tmp/gbs, b3b054c31, corpus 759c5380ced6c54c, 0
 tracked changes, 0 residue. verify-all.sh 19/19 PASS, 0 skipped — check 17 is
 §AP (routing arithmetic, the strict gap, and each rule against its own example).
+
+AQ0. §AP FOUND ONE; THIS WAVE COUNTED THEM. How many strict flags exist in the
+    ci:check chain, and is any of them covering damage that already happened?
+
+AQ1. FIVE OF SIX. Of 52 leaf commands, six scripts implement a stricter mode;
+    exactly ONE is invoked with a strict flag (validate.js --strict). Called
+    plain: article-qa.js, check-mdx-html-parity.js, compare-url-contract.js,
+    gill-claim-surface-audit.js, mdx-structure-audit.js.
+
+AQ2. FOUR CHANGE NOTHING TODAY — which is why nobody looked. Tree has zero
+    warnings; --strict on article-qa and mdx-structure-audit still exits 0. An
+    inert flag is indistinguishable from a working one until the warning appears,
+    and by then nobody is watching the flag.
+
+AQ3. THE FIFTH IS NOT THEORETICAL. compare-url-contract.js compares the audited
+    baseline (43 pages) against the current tree (44) and routes a changed <title>
+    with `strictTitle ? errors.push(msg) : warnings.push(msg)`. «--strict-title»
+    appears in ZERO invocations across package.json and all 86 workflows.
+        without the flag   exit 0  «✅ URL contract compare OK …» ℹ️ Warnings (3)
+        with --strict-title exit 1  «❌ failed (2 error(s))»
+    The two changed titles are real: the suffix «| Господь Бог» replaced
+    «| Господь Бог — Сила Моя», and one article gained a subtitle. Real editorial
+    changes, made at some point in this repository, reported by NO gate as failure.
+    The baseline exists to notice them; the flag that makes the comparison
+    meaningful is written, documented in the tool's own usage, and passed by nothing.
+
+AQ4. WHAT THIS IS NOT. Not «the titles are wrong» — both look deliberate, arguably
+    improvements. The claim is mechanical: a preservation baseline whose only
+    enforcement of `title` is a mode nobody enables preserves the field in storage
+    and not in behaviour. Repair is one word in package.json, or a written policy
+    decision that titles may change without review.
+
+AQ5. AN ADMISSION ABOUT THIS WAVE'S INSTRUMENT. Building arm C I ran
+    `npm run contract:extract` inside Product and then cleaned with
+    `rm -rf reports/`. reports/ holds BOTH gitignored extracts AND eight TRACKED
+    historical files — they were deleted. `git status` caught it, `git checkout --
+    reports/` restored all eight, Product verified back at 0 changes before any
+    further measurement. The arm now runs in a git-archive copy with asserted
+    fidelity and never writes to Product. §AL for the third time in this audit: the
+    thing that measures must not be able to alter the thing it measures — and I
+    noticed only because a git status run for another reason was in the same
+    command.
+
+AQ6. THE RULE, NINETEENTH FORM. … §AP a rule that cannot change an exit code is a
+    sentence in a log. §AQ: a mode that exists but is never requested is a policy
+    nobody has decided — and it is worse than no mode at all, because the baseline
+    records the field it no longer protects. Five flags; one is asked for; and the
+    one that is missing has two real titles behind it.
+
+STATUS: Product read-only at /tmp/gbs, b3b054c31, corpus 759c5380ced6c54c, 0
+tracked changes, 0 residue (verified again after the reports/ incident).
+verify-all.sh 20/20 PASS, 0 skipped — check 18 is §AQ (flag census, the two
+changed titles, plain-vs-strict exit codes), run in a verified copy.

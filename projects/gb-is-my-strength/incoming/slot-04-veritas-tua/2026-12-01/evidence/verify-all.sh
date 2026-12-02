@@ -326,6 +326,20 @@ if have_product; then
     fi
 fi
 
+# 18. §AQ: a strict flag that would catch a real defect, implemented and never
+#     passed. compare-url-contract.js routes a changed <title> to warnings unless
+#     --strict-title is given, and that flag appears in ZERO invocations across
+#     package.json and all 86 workflows. Two article titles have already changed;
+#     without the flag they are ℹ️ warnings under a ✅ line and the chain exits 0.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/unrequested-strict-flags.py") >"$OUT" 2>&1; then
+        pass "unrequested-strict-flags (--strict-title: 0 invocations; 2 titles changed; plain exit 0, strict exit 1)"
+    else
+        fail "unrequested-strict-flags (a flag was passed, or the titles changed again)"
+        tail -10 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

@@ -1753,3 +1753,47 @@ All three are Product changes; Product is read-only for this audit (§K).
 
 **§AP7. And a note about this wave's harness.** The sandbox was reset between waves: `/home/user/gbs` disappeared, the local branch ref fell back to the base commit, and Product had to be re-provisioned. The package was intact and already pushed (`410687f`). Product was re-cloned read-only and re-verified at `b3b054c31` / corpus `759c5380ced6c54c` before any number above was taken, and `verify-all.sh` was run with `PRODUCT_ROOT` pointed at the restored tree. One of my own instruments also lied to me this wave: the routing parser counted `kind === 'footnote-source-glue'` from an unrelated `BAD_PATTERNS.find(...)` lookup 25 lines above the push branch, and reported **3** ERROR rules where there are **2**. The arm failed on my own miscount, which is how it was caught.
 
+
+## §AQ — A flag that would have caught a defect that has already happened
+
+**§AQ0. §AP found one. This wave counted them.** §AP proved `--strict` exists in `mdx-structure-audit.js` and is never passed. The mechanical question is how many such flags the chain carries, and whether any of them is covering damage that already occurred.
+
+**§AQ1. Five of six.** Across the 52 leaf commands of `ci:check`, six scripts implement a stricter mode; **exactly one** is invoked with a strict flag (`validate.js --strict`). The other five are called plain:
+
+```
+article-qa.js · check-mdx-html-parity.js · compare-url-contract.js
+gill-claim-surface-audit.js · mdx-structure-audit.js
+```
+
+**§AQ2. Four of the five change nothing today, which is exactly why nobody looked.** The tree has zero warnings, and `--strict` on `article-qa` and `mdx-structure-audit` still exits 0. An inert flag is indistinguishable from a working one — until the day the warning appears, and by then nobody is watching the flag.
+
+**§AQ3. The fifth is not theoretical.** `compare-url-contract.js` compares the audited baseline (`data/public-content-baseline.json`, 43 pages) against the current tree (44 pages). A changed `<title>` is routed by
+
+```js
+strictTitle ? errors.push(msg) : warnings.push(msg);
+```
+
+`--strict-title` appears in **zero** invocations across `package.json` and all 86 workflow files. So the rule has never been asked to run, and the tree already fails it:
+
+```
+without the flag     exit 0
+  ✅ URL contract compare OK: 43 baseline pages, 44 current public pages, 1 new URL(s)
+  ℹ️ Warnings (3)
+      - title changed: …/articles/20-antisovetov-pastoru/ — "20 антисоветов, как пастору
+        разрушить своё служение | Господь Бог — Сила Моя" → "20 антисоветов пастору:
+        как разрушить служение | Господь Бог"
+      - title changed: …/articles/kod-da-vinchi/ — "«Код да Винчи»: мифы о Марии
+        Магдалине и Никее | Господь Бог — Сила Моя" → "… | Господь Бог"
+
+with --strict-title  exit 1
+  ❌ URL contract compare failed (2 error(s))
+```
+
+Two article titles changed — the site suffix «| Господь Бог» replaced «, … | Господь Бог — Сила Моя», and one article gained a subtitle. These are **real editorial changes**, they were made at some point in this repository's history, and **no gate in the chain reports them as a failure**. The baseline exists precisely to notice them; the flag that would make the comparison meaningful is written, documented in the tool's own usage text, and passed by nothing.
+
+**§AQ4. What this is not.** Not «the titles are wrong». Both changes look deliberate and are arguably improvements. The claim is about the mechanism: a preservation baseline whose only enforcement of the `title` field is a mode nobody enables is a baseline that preserves the field in storage and not in behaviour. The repair is one word in `package.json` (`contract:compare` → `… --strict-title`), or a decision that titles are allowed to change without review — which is a policy answer, and should be written down as one. Product is read-only for this audit (§K).
+
+**§AQ5. And an admission about this wave's own instrument.** Building arm C, I ran `npm run contract:extract` inside Product, then cleaned up with `rm -rf reports/`. `reports/` contains **both** gitignored extracts **and eight tracked historical files** — and they were deleted. `git status` caught it immediately, `git checkout -- reports/` restored every one of them, and Product was verified back at 0 changes before anything else was measured. The arm now runs in a `git archive` copy whose fidelity is asserted, and never writes to Product. This is §AL for the third time in this audit: the thing that does the measuring must not be able to alter the thing it measures — and I only noticed because a `git status` I ran for a different reason happened to be in the same command.
+
+**§AQ6. Nineteenth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation · §AI a gate that checks one edge certifies half · §AJ a check nothing invokes is a comment with an exit code · §AK a gate must not manufacture its own reference point · §AL an experiment must prove the tree it runs on · §AM a verdict the shell discards is not a verdict · §AN a green light wired to nothing · §AO a gate with nothing to examine must fail · §AP a rule that cannot change an exit code is a sentence in a log. **§AQ: a mode that exists but is never requested is a policy nobody has decided — and it is worse than no mode at all, because the baseline records the field it no longer protects. Five flags; one is asked for; and the one that is missing has two real titles behind it.**
+
