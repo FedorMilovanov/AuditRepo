@@ -1,0 +1,172 @@
+{
+  "generatedAt": "2026-12-02T20:10:49.726Z",
+  "route": "/",
+  "viewport": "1440x900",
+  "reducedMotion": "reduce",
+  "waitMs": 3000,
+  "purpose": "Separates a genuine colour-contrast defect from a measurement taken during the reveal animation. Reduced motion + full scroll pass + 3 s settle before axe.",
+  "runsWithViolations": 0,
+  "total": 8,
+  "runs": [
+    {
+      "i": 0,
+      "theme": "light",
+      "pre": {
+        "kicker": {
+          "color": "rgb(107, 76, 6)",
+          "opacity": "1",
+          "fontSize": "9px",
+          "reducedChain": []
+        },
+        "para": {
+          "color": "rgba(21, 19, 17, 0.68)",
+          "opacity": "1",
+          "fontSize": "16px",
+          "reducedChain": []
+        },
+        "prefersReducedMotion": true
+      },
+      "violations": []
+    },
+    {
+      "i": 0,
+      "theme": "dark",
+      "pre": {
+        "kicker": {
+          "color": "rgb(232, 198, 112)",
+          "opacity": "1",
+          "fontSize": "9px",
+          "reducedChain": []
+        },
+        "para": {
+          "color": "rgba(234, 228, 217, 0.68)",
+          "opacity": "1",
+          "fontSize": "16px",
+          "reducedChain": []
+        },
+        "prefersReducedMotion": true
+      },
+      "violations": []
+    },
+    {
+      "i": 1,
+      "theme": "light",
+      "pre": {
+        "kicker": {
+          "color": "rgb(107, 76, 6)",
+          "opacity": "1",
+          "fontSize": "9px",
+          "reducedChain": []
+        },
+        "para": {
+          "color": "rgba(21, 19, 17, 0.68)",
+          "opacity": "1",
+          "fontSize": "16px",
+          "reducedChain": []
+        },
+        "prefersReducedMotion": true
+      },
+      "violations": []
+    },
+    {
+      "i": 1,
+      "theme": "dark",
+      "pre": {
+        "kicker": {
+          "color": "rgb(232, 198, 112)",
+          "opacity": "1",
+          "fontSize": "9px",
+          "reducedChain": []
+        },
+        "para": {
+          "color": "rgba(234, 228, 217, 0.68)",
+          "opacity": "1",
+          "fontSize": "16px",
+          "reducedChain": []
+        },
+        "prefersReducedMotion": true
+      },
+      "violations": []
+    },
+    {
+      "i": 2,
+      "theme": "light",
+      "pre": {
+        "kicker": {
+          "color": "rgb(107, 76, 6)",
+          "opacity": "1",
+          "fontSize": "9px",
+          "reducedChain": []
+        },
+        "para": {
+          "color": "rgba(21, 19, 17, 0.68)",
+          "opacity": "1",
+          "fontSize": "16px",
+          "reducedChain": []
+        },
+        "prefersReducedMotion": true
+      },
+      "violations": []
+    },
+    {
+      "i": 2,
+      "theme": "dark",
+      "pre": {
+        "kicker": {
+          "color": "rgb(232, 198, 112)",
+          "opacity": "1",
+          "fontSize": "9px",
+          "reducedChain": []
+        },
+        "para": {
+          "color": "rgba(234, 228, 217, 0.68)",
+          "opacity": "1",
+          "fontSize": "16px",
+          "reducedChain": []
+        },
+        "prefersReducedMotion": true
+      },
+      "violations": []
+    },
+    {
+      "i": 3,
+      "theme": "light",
+      "pre": {
+        "kicker": {
+          "color": "rgb(107, 76, 6)",
+          "opacity": "1",
+          "fontSize": "9px",
+          "reducedChain": []
+        },
+        "para": {
+          "color": "rgba(21, 19, 17, 0.68)",
+          "opacity": "1",
+          "fontSize": "16px",
+          "reducedChain": []
+        },
+        "prefersReducedMotion": true
+      },
+      "violations": []
+    },
+    {
+      "i": 3,
+      "theme": "dark",
+      "pre": {
+        "kicker": {
+          "color": "rgb(232, 198, 112)",
+          "opacity": "1",
+          "fontSize": "9px",
+          "reducedChain": []
+        },
+        "para": {
+          "color": "rgba(234, 228, 217, 0.68)",
+          "opacity": "1",
+          "fontSize": "16px",
+          "reducedChain": []
+        },
+        "prefersReducedMotion": true
+      },
+      "violations": []
+    }
+  ]
+}

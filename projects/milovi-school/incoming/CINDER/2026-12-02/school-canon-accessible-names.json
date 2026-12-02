@@ -1,0 +1,296 @@
+{
+  "generatedAt": "2026-12-02T20:08:37.406Z",
+  "route": "/canon/",
+  "wcag": "2.5.3 Label in Name (A): accessible name must contain the visible text label",
+  "note": "Independent confirmation of the axe rule Lighthouse reports on the Canon exhibition. Source: src/components/CanonExperience.tsx:167 sets aria-label=\"{linkLabel}: {work.name}\" on the whole card link.",
+  "count": 15,
+  "failing": [],
+  "labelPrefixMismatch": [],
+  "rows": [
+    {
+      "href": "/articles/recipe-saint-honore/",
+      "ariaLabel": "Открыть разбор: Saint-Honoré",
+      "visibleText": "01 Saint-Honoré Архитектура pâte à choux, карамели и крема — один из самых узнаваемых конс",
+      "visibleLeafTexts": [
+        "01",
+        "Saint-Honoré",
+        "Архитектура pâte à choux, карамели и крема — один из самых узнаваемых конструктивных языков французской pâtisserie.",
+        "DOSSIER",
+        "8 MIN",
+        "Гато Сент-Оноре: подробный рецепт с кремом шибуст, историей кондитера Шибуста с улицы Сент-Оноре, техникой карамели и разбором ошибок пошагово.",
+        "PÂTE À CHOUX",
+        "CARAMEL"
+      ],
+      "accessibleNameContainsVisibleText": true,
+      "labelPrefixMatch": true,
+      "firstThreeVisibleWords": "01 saint-honoré архитектура",
+      "firstThreeVisibleWordsInAccessibleName": false
+    },
+    {
+      "href": "/articles/recipe-paris-brest-classique/",
+      "ariaLabel": "Открыть историю: Paris-Brest",
+      "visibleText": "02 Paris-Brest Кольцевая pâte à choux и пралине превратили форму в мгновенно узнаваемый зн",
+      "visibleLeafTexts": [
+        "02",
+        "Paris-Brest",
+        "Кольцевая pâte à choux и пралине превратили форму в мгновенно узнаваемый знак.",
+        "DOSSIER",
+        "6 MIN",
+        "Рецепт по Chef Simon и Meilleur du Chef: pâte à choux на молоке и воде, crème mousseline с пралине из фундука, карамелизованные миндальные лепестки. С вариантом Контисини — прячем пралине внутрь.",
+        "PÂTE À CHOUX",
+        "PRALINÉ"
+      ],
+      "accessibleNameContainsVisibleText": true,
+      "labelPrefixMatch": true,
+      "firstThreeVisibleWords": "02 paris-brest кольцевая",
+      "firstThreeVisibleWordsInAccessibleName": false
+    },
+    {
+      "href": "/articles/michalak-religieuse/",
+      "ariaLabel": "Изучить интерпретацию: Religieuse",
+      "visibleText": "03 Religieuse Два choux, глазурь и вертикальная сборка делают силуэт частью рецепта. DOSSI",
+      "visibleLeafTexts": [
+        "03",
+        "Religieuse",
+        "Два choux, глазурь и вертикальная сборка делают силуэт частью рецепта.",
+        "DOSSIER",
+        "7 MIN",
+        "Детальная инструкция по созданию классического французского десерта от чемпиона мира.",
+        "PÂTE À CHOUX",
+        "CRÈME"
+      ],
+      "accessibleNameContainsVisibleText": true,
+      "labelPrefixMatch": true,
+      "firstThreeVisibleWords": "03 religieuse два",
+      "firstThreeVisibleWordsInAccessibleName": false
+    },
+    {
+      "href": "/articles/recipe-eclairs-adam/",
+      "ariaLabel": "Открыть историю: Éclair",
+      "visibleText": "04 Éclair Продольная форма choux стала самостоятельным носителем крема, глазури и современ",
+      "visibleLeafTexts": [
+        "04",
+        "Éclair",
+        "Продольная форма choux стала самостоятельным носителем крема, глазури и современного авторского языка.",
+        "DOSSIER",
+        "8 MIN",
+        "Технология Кристофа Адама: физика заварного теста (pâte à choux), зачем нужен кракелин и полный траблшутинг — почему эклеры опадают или рвутся в духовке.",
+        "PÂTE À CHOUX",
+        "CRÈME"
+      ],
+      "accessibleNameContainsVisibleText": true,
+      "labelPrefixMatch": true,
+      "firstThreeVisibleWords": "04 éclair продольная",
+      "firstThreeVisibleWordsInAccessibleName": false
+    },
+    {
+      "href": "/articles/recipe-opera-dalloyau/",
+      "ariaLabel": "Открыть историческое досье: Opéra",
+      "visibleText": "05 Opéra Прямоугольник, тонкие слои и строгая высота: вкус организован как графическая кон",
+      "visibleLeafTexts": [
+        "05",
+        "Opéra",
+        "Прямоугольник, тонкие слои и строгая высота: вкус организован как графическая конструкция.",
+        "DOSSIER",
+        "7 MIN",
+        "Пошаговая сборка главного парижского торта: миндальный бисквит Джоконда, масляный крем на pâte à bombe и правило \"идеальных 3 сантиметров\".",
+        "BISCUIT JOCONDE",
+        "CAFÉ"
+      ],
+      "accessibleNameContainsVisibleText": true,
+      "labelPrefixMatch": true,
+      "firstThreeVisibleWords": "05 opéra прямоугольник,",
+      "firstThreeVisibleWordsInAccessibleName": false
+    },
+    {
+      "href": "/articles/recipe-baba-rhum-alain-ducasse/",
+      "ariaLabel": "Открыть разбор: Baba au Rhum",
+      "visibleText": "06 Baba au Rhum Сироп, ферментированное тесто и подача делают пропитку не дополнением, а г",
+      "visibleLeafTexts": [
+        "06",
+        "Baba au Rhum",
+        "Сироп, ферментированное тесто и подача делают пропитку не дополнением, а главным конструктивным жестом.",
+        "DOSSIER",
+        "7 MIN",
+        "Один из самых известных десертов в трехзвездочных ресторанах Дюкасса. Техника замеса теста саварен, идеальная температура сиропа и правильная подача с шантильи.",
+        "PÂTE LEVÉE",
+        "SIROP"
+      ],
+      "accessibleNameContainsVisibleText": true,
+      "labelPrefixMatch": true,
+      "firstThreeVisibleWords": "06 baba au",
+      "firstThreeVisibleWordsInAccessibleName": false
+    },
+    {
+      "href": "/articles/genin-tarte-au-citron-canon/",
+      "ariaLabel": "Открыть материал: Tarte au Citron",
+      "visibleText": "07 Tarte au Citron Кислота, pâte sucrée и эмульсия требуют точности, которую невозможно сп",
+      "visibleLeafTexts": [
+        "07",
+        "Tarte au Citron",
+        "Кислота, pâte sucrée и эмульсия требуют точности, которую невозможно спрятать декором.",
+        "DOSSIER",
+        "8 MIN",
+        "Документированная история без мифа об изобретателе: ранняя транснациональная архитектура, французские свидетельства XIX века и авторизованная техника Jacques Genin к 2010 году.",
+        "PÂTE SUCRÉE",
+        "CITRON"
+      ],
+      "accessibleNameContainsVisibleText": true,
+      "labelPrefixMatch": true,
+      "firstThreeVisibleWords": "07 tarte au",
+      "firstThreeVisibleWordsInAccessibleName": false
+    },
+    {
+      "href": "/articles/herme-ispahan-deep/",
+      "ariaLabel": "Открыть досье: Ispahan",
+      "visibleText": "08 Ispahan Роза, личи и малина работают как единый узнаваемый вкусовой аккорд. DOSSIER · 7",
+      "visibleLeafTexts": [
+        "08",
+        "Ispahan",
+        "Роза, личи и малина работают как единый узнаваемый вкусовой аккорд.",
+        "DOSSIER",
+        "7 MIN",
+        "Полный учебный разбор культового десерта: кислота малины, цветочный верх розы, сочная середина личи.",
+        "MACARON",
+        "ROSE"
+      ],
+      "accessibleNameContainsVisibleText": true,
+      "labelPrefixMatch": true,
+      "firstThreeVisibleWords": "08 ispahan роза,",
+      "firstThreeVisibleWordsInAccessibleName": false
+    },
+    {
+      "href": "/articles/herme-2000-feuilles-canon/",
+      "ariaLabel": "Открыть материал: 2000 Feuilles",
+      "visibleText": "09 2000 Feuilles Ламинация и пралине становятся исследованием хруста, слоёв и контраста те",
+      "visibleLeafTexts": [
+        "09",
+        "2000 Feuilles",
+        "Ламинация и пралине становятся исследованием хруста, слоёв и контраста текстур.",
+        "DOSSIER",
+        "8 MIN",
+        "Официальная композиция Pierre Hermé, millennium-контекст названия, двойной хруст и граница доказанного вокруг Ladurée-предшественника.",
+        "FEUILLETAGE",
+        "PRALINÉ"
+      ],
+      "accessibleNameContainsVisibleText": true,
+      "labelPrefixMatch": true,
+      "firstThreeVisibleWords": "09 2000 feuilles",
+      "firstThreeVisibleWordsInAccessibleName": false
+    },
+    {
+      "href": "/articles/recipe-mont-blanc/",
+      "ariaLabel": "Открыть разбор: Mont-Blanc",
+      "visibleText": "10 Mont-Blanc Меренга, шантийи и каштан собираются в силуэт, который узнаётся ещё до перво",
+      "visibleLeafTexts": [
+        "10",
+        "Mont-Blanc",
+        "Меренга, шантийи и каштан собираются в силуэт, который узнаётся ещё до первого укуса.",
+        "DOSSIER",
+        "7 MIN",
+        "Мон-Блан (Mont-Blanc marron): рецепт десерта Angelina из меренги, крема шантийи и вермишели crème de marrons. История, техника и частые ошибки.",
+        "MERINGUE",
+        "CHANTILLY"
+      ],
+      "accessibleNameContainsVisibleText": true,
+      "labelPrefixMatch": true,
+      "firstThreeVisibleWords": "10 mont-blanc меренга,",
+      "firstThreeVisibleWordsInAccessibleName": false
+    },
+    {
+      "href": "/articles/lignac-kouign-amann/",
+      "ariaLabel": "Изучить технику: Kouign-Amann",
+      "visibleText": "11 Kouign-Amann Слоёное дрожжевое тесто, масло и сахар превращают карамелизацию в саму стр",
+      "visibleLeafTexts": [
+        "11",
+        "Kouign-Amann",
+        "Слоёное дрожжевое тесто, масло и сахар превращают карамелизацию в саму структуру изделия.",
+        "DOSSIER",
+        "7 MIN",
+        "Полный технологический разбор бретонской классики: дрожжевое тесто, масло, сахар, туры и финальная карамелизация в форме.",
+        "LAMINATION",
+        "BEURRE"
+      ],
+      "accessibleNameContainsVisibleText": true,
+      "labelPrefixMatch": true,
+      "firstThreeVisibleWords": "11 kouign-amann слоёное",
+      "firstThreeVisibleWordsInAccessibleName": false
+    },
+    {
+      "href": "/articles/recipe-tarte-tatin/",
+      "ariaLabel": "Открыть разбор: Tarte Tatin",
+      "visibleText": "12 Tarte Tatin Фрукт, карамель и перевёрнутая сборка делают технику важнее декоративной по",
+      "visibleLeafTexts": [
+        "12",
+        "Tarte Tatin",
+        "Фрукт, карамель и перевёрнутая сборка делают технику важнее декоративной поверхности.",
+        "DOSSIER",
+        "7 MIN",
+        "Полная технологическая карта классической тарт Татен: сухой карамель, двухэтапная выпечка, демуляж без потерь. История из Ламотт-Бёврон, которая стала символом французского десерта.",
+        "POMME",
+        "CARAMEL"
+      ],
+      "accessibleNameContainsVisibleText": true,
+      "labelPrefixMatch": true,
+      "firstThreeVisibleWords": "12 tarte tatin",
+      "firstThreeVisibleWordsInAccessibleName": false
+    },
+    {
+      "href": "/articles/recipe-tarte-tropezienne/",
+      "ariaLabel": "Открыть разбор: Tarte Tropézienne",
+      "visibleText": "13 Tarte Tropézienne Бриошь и крем создают десерт, чья мягкость столь же важна, как узнава",
+      "visibleLeafTexts": [
+        "13",
+        "Tarte Tropézienne",
+        "Бриошь и крем создают десерт, чья мягкость столь же важна, как узнаваемая форма.",
+        "DOSSIER",
+        "8 MIN",
+        "Тарт тропезьен: история от Александра Мика и Брижит Бардо, рецепт мягкой бриоши с сахаром в зёрнах, крем мусселин, сборка и разбор частых ошибок.",
+        "BRIOCHE",
+        "CRÈME"
+      ],
+      "accessibleNameContainsVisibleText": true,
+      "labelPrefixMatch": true,
+      "firstThreeVisibleWords": "13 tarte tropézienne",
+      "firstThreeVisibleWordsInAccessibleName": false
+    },
+    {
+      "href": "/articles/recipe-canele/",
+      "ariaLabel": "Открыть технику: Canelé de Bordeaux",
+      "visibleText": "14 Canelé de Bordeaux Контраст почти чёрной карамельной оболочки и влажной сердцевины рожд",
+      "visibleLeafTexts": [
+        "14",
+        "Canelé de Bordeaux",
+        "Контраст почти чёрной карамельной оболочки и влажной сердцевины рождается прежде всего в форме и режиме выпечки.",
+        "DOSSIER",
+        "8 MIN",
+        "Полная технологическая карта бордоского канеле: выдержка теста 48 часов, температурный шок, почти горелая корочка и заварная середина.",
+        "MOULE",
+        "CARAMÉLISATION"
+      ],
+      "accessibleNameContainsVisibleText": true,
+      "labelPrefixMatch": true,
+      "firstThreeVisibleWords": "14 canelé de",
+      "firstThreeVisibleWordsInAccessibleName": false
+    },
+    {
+      "href": "/articles/cuisine-galette/",
+      "ariaLabel": "Открыть материал: Galette des Rois",
+      "visibleText": "15 Galette des Rois Feuilletage, миндальная начинка и сезонный ритуал соединяют ремесло с ",
+      "visibleLeafTexts": [
+        "15",
+        "Galette des Rois",
+        "Feuilletage, миндальная начинка и сезонный ритуал соединяют ремесло с повторяющейся культурной практикой.",
+        "DOSSIER",
+        "7 MIN",
+        "Традиционный французский пирог Трёх королей с миндальным кремом и слоёным тестом.",
+        "FEUILLETAGE",
+        "AMANDE"
+      ],
+      "accessibleNameContainsVisibleText": true,
+      "labelPrefixMatch": true,
+      "firstThreeVisibleWords": "15 galette des",
+      "firstThreeVisibleWordsInAccessibleName": false
+    }
+  ]
+}
