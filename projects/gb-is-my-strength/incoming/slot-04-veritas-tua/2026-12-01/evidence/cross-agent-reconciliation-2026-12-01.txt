@@ -2880,5 +2880,57 @@ AU5. TWENTY-THIRD FORM. A gate that verifies agreement among copies of a number
      contains a commit whose subject is «align with the body actually on the page»,
      which is the admission that nobody had.
 
-STATUS: verify-all.sh 29/29 PASS, 0 skipped — check 27 is §AU.
+────────────────────────────────────────────────────────────────────────────
+§AV — EVIDENCE TRANSCRIPT  (unmerged reading-time policy)
+
+AV1. HOW MUCH CODE IS STRANDED. 72 remote branches; 69 not merged into
+     origin/main; 48 of those touch src/ scripts/ data/ js/ css/. Top by
+     product files: 4786e4e2 201/97, 1d569906 227/39, 7b785a3b 100/27,
+     a5fb5b75 82/29, 653ec58b 78/19, 49cd0103 72/21, a9995426 67/49.
+
+AV2. ONE OF THEM IS A POLICY. Five files in origin/arena/4786e4e2, none in main
+     (git cat-file -e, all five «no»):
+        scripts/lib/reading-time-policy.js
+        scripts/native-route-reading-time.js
+        scripts/reading-time-audit.js
+        scripts/reading-time-dist-crosscheck.js
+        scripts/lib/reader-main-words.cjs
+     Check 28 ASSERTS this rather than printing it: absent-from-main must be
+     exactly 5 of 5, and every one must exist in the branch, or the arm exits 1.
+     Header: «Единая политика времени чтения (решение владельца, ноябрь 2026).
+     ОРИГИН: 180 слов/мин. ОКРУГЛЕНИЕ: вверх. МИНИМУМ: 1 минута.» plus a written
+     definition of reader text and, in native-route-reading-time.js, the reason
+     sources are the wrong thing to count (imports vs built page: «2–4 минуты»).
+     The branch measures dist.
+
+AV3. THE POLICY APPLIED TO MAIN. Its own readerWordCount()/minutesForWords(),
+     loaded from the branch tree, over nine series parts main serves:
+        5 of 9 outside 20% · control (both kinds present): OK
+        ekzeget 71/26 (173%) · rimlyanam 45/18 (150%) · krajne 41/56 (27%)
+        spravochnik 15/12 (25%) · 20-antisovetov 67/84 (20%)
+     §AU reported ONE part because it used a naive whole-document count. The
+     stricter documented policy finds FIVE, across three series, including a
+     second 2.5x case §AU did not surface. §AU's finding was a floor.
+
+AV4. ALL THREE GATES GREEN on the same tree: gill:reading-time:audit ✅ (it
+     asserts propagation), readable-audit ✅, article:qa 0 errors. The check that
+     would notice arithmetic is the unmerged one.
+
+AV4b. CONTROLS, AND BOTH MUTATION ARMS REJECT.
+     A — the 20% criterion must find both kinds (finds 4 in, 5 out): OK.
+     B — at least two parts must be off by >2x (finds 2: ekzeget, rimlyanam): OK.
+     BRANCH := origin/main  -> «REFUSED: ... is not in origin/main», exit 1
+     control B threshold 5x -> «control B ... BROKEN (0: [])»,       exit 1
+
+AV5. NOT CLAIMED: why branches were left unmerged; whether 4786e4e2 applies
+     cleanly now; whether 180 wpm is still the owner's policy. Decisions and
+     merge trials — write access, which this audit does not take.
+
+AV6. TWENTY-FOURTH FORM. §AU and §AV are one object seen twice: the fix was one
+     branch away, and so was the instrument that finds that class of defect. The
+     defect is not that nobody wrote the check — it is that the check, the policy
+     and the decision behind it are committed where main cannot see them.
+
+STATUS: verify-all.sh 30/30 PASS, 0 skipped — check 27 is §AU, check 28 is §AV.
+Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.
 Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.

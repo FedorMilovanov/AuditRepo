@@ -445,6 +445,20 @@ if have_product; then
     fi
 fi
 
+# 28. §AV: 69 of 72 remote branches are not merged into main, 48 of them touch
+#     product code. One — arena/4786e4e2 — carries a documented owner policy
+#     (180 wpm, round up, reader-visible text only) in five scripts that exist
+#     nowhere in main. Applying that policy's own functions to the pages main
+#     serves finds five series parts off by more than 20%, one by 173%.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/unmerged-reading-time-policy.py") >"$OUT" 2>&1; then
+        pass "unmerged-reading-time-policy (5 of 9 parts off >20%; policy scripts absent from main)"
+    else
+        fail "unmerged-reading-time-policy (branch refs changed or policy unreadable — re-read)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

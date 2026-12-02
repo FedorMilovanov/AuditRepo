@@ -2080,4 +2080,79 @@ So: a correct, authored, still-existing fix, four weeks old, **never merged** �
 
 **§AU5. Twenty-third form.** §AP a rule that cannot fail · §AQ a mode nobody requests · §AR a check that skips its subject · §AS a check that reads text instead of code · §AT an expectation edited to match the defect. **§AU: a gate that verifies agreement among copies of a number has verified nothing about the number — and the repository's own history contains a commit whose subject is «align with the body actually on the page», which is the admission that nobody had.**
 
-**§AU6. Reproduce.** `evidence/reading-time-abandoned.txt`. Gate 27 of `evidence/verify-all.sh` (`abandoned-reading-time-fix.py`) recomputes the word counts, confirms the gate's exit 0, and queries git for the branch state. `verify-all.sh` **29/29 PASS, 0 skipped**; Product `b3b054c31`, corpus `759c5380ced6c54c`, 0 tracked changes.
+**§AU6. Reproduce.** `evidence/reading-time-abandoned.txt`. Gate 27 of `evidence/verify-all.sh` (`abandoned-reading-time-fix.py`) recomputes the word counts, confirms the gate's exit 0, and queries git for the branch state. `verify-all.sh` **29/29 PASS, 0 skipped** (30/30 after §AV added check 28); Product `b3b054c31`, corpus `759c5380ced6c54c`, 0 tracked changes.
+
+## §AV — Seventy-two branches hold sixty-nine unmerged, and one of them is the reading-time policy the reader is owed
+
+**§AV1. The stranded code.** The Product has **72 remote branches**. Against `origin/main` at `b3b054c3`:
+
+```
+remote branches                                  72
+not merged into origin/main                      69
+  of those, touching src/ scripts/ data/ js/ css/  48
+```
+
+Forty-eight branches carry product code that no reader can reach. Ranked by files changed, the top is not a scratched experiment:
+
+```
+201 files / 97 commits ahead   origin/arena/4786e4e2-gb-is-my-strength
+227 files / 39 commits ahead   origin/arena/1d569906-gb-is-my-strength
+100 files / 27 commits ahead   origin/arena/7b785a3b-gb-is-my-strength
+ 82 files / 29 commits ahead   origin/arena/a5fb5b75-gb-is-my-strength
+ 78 files / 19 commits ahead   origin/arena/653ec58b-gb-is-my-strength
+ 72 files / 21 commits ahead   origin/arena/49cd0103-gb-is-my-strength
+ 67 files / 49 commits ahead   origin/arena/a9995426-gb-is-my-strength
+```
+
+A count of unmerged branches is not a finding — every repository has them. What makes this one is §AV2.
+
+**§AV2. One of them is a policy.** `4786e4e2` contains a finished, documented reading-time policy in five files, and **main contains none of them**:
+
+| file in the branch | in main | in branch |
+|---|---|---|
+| `scripts/lib/reading-time-policy.js` | no | **yes** |
+| `scripts/native-route-reading-time.js` | no | **yes** |
+| `scripts/reading-time-audit.js` | no | **yes** |
+| `scripts/reading-time-dist-crosscheck.js` | no | **yes** |
+| `scripts/lib/reader-main-words.cjs` | no | **yes** |
+
+Its own header is unambiguous about authority and method:
+
+> «Единая политика времени чтения (решение владельца, ноябрь 2026). ОРИЕНТИР: 180 русских слов в минуту. ОКРУГЛЕНИЕ: вверх. МИНИМУМ: 1 минута.»
+
+It goes further than a constant: it defines what counts as reader text (excluding frontmatter, MDX/HTML comments, tags and attributes, `script`/`style`/`template`, hidden elements, closed `<details>`, fenced code), and `native-route-reading-time.js` states the reason the source-counting approach is wrong — native-route text is spread across components, and counting imports differs from the built page by «2–4 минуты». The policy therefore measures `dist`.
+
+**§AV3. What that policy says about the pages main serves.** Loading the branch's own `readerWordCount()` and `minutesForWords()` from the branch tree and running them over nine series parts on main's pages:
+
+```
+series         part                                       decl  policy  words   dev
+dzhon-gill     dzhon-gill-chast-4-ekzeget                   71      26   4667   173%
+hard-texts     rimlyanam-7-veruyushchiy-ili-neveruyushchiy  45      18   3224   150%
+hard-texts     krajne-li-isporcheno-serdce                  41      56   9946    27%
+dzhon-gill     dzhon-gill-spravochnik                       15      12   2128    25%
+pastor-series  20-antisovetov-pastoru                       67      84  15034    20%
+dzhon-gill     dzhon-gill-chast-2-uchenyi                   39      47   8311    17%
+dzhon-gill     dzhon-gill-chast-3-nasledie                  54      64  11446    16%
+dzhon-gill     dzhon-gill-istoricheskiy-kontekst            28      25   4419    12%
+dzhon-gill     dzhon-gill-chast-1-chelovek                  32      36   6411    11%
+```
+
+**Five of nine are off by more than 20%, across three series.** Two are off by more than 2.5×. The control holds: the list contains both kinds, four inside and five outside, so the criterion discriminates rather than firing everywhere.
+
+**§AV4. §AU under-reported, and why.** §AU reported **one** wrong part. It compared declarations against a naive 180-wpm count of the whole document. The branch's policy is stricter — it strips navigation, hidden and collapsed text, and counts only the reader's `<main>` — and under that definition a **second** 2.5× case appears (`rimlyanam`: 45 declared, 18 by policy), together with three moderate ones. The measurement I reported last wave was the coarse one; the more careful instrument is the one that is unmerged. The correction belongs here rather than in a silent edit: **§AU's single finding was a floor, not a total.**
+
+**§AV5. All three gates are green on this tree.**
+
+```
+npm run gill:reading-time:audit → ✅
+npm run readable-audit          → ✅ Readable/publication layer passed
+npm run article:qa              → 0 error(s), 0 warning(s)
+```
+
+`gill:reading-time:audit` asserts propagation (§AU2) and is indifferent to arithmetic. `readable-audit` and `article:qa` do not measure reading time at all. So the tree that serves a page declaring 71 minutes for 26 minutes of text, and another declaring 45 for 18, passes every check the repository runs — because the check that would notice is sitting on a branch.
+
+**§AV6. What this is not.** Not «the project has branches» — that is normal. Not an assertion about *why* anything was left unmerged, whether `4786e4e2` still applies cleanly, or whether its 180-wpm policy is the policy the owner wants today. Those are decisions and merge trials, not measurements; all three need write access to the Product, which this audit does not take. What is measured is narrower and sufficient: **a documented owner policy with five scripts exists on one branch, exists nowhere in main, and the numbers it governs are wrong on main by up to 173% while every gate passes.**
+
+**§AV7. Twenty-fourth form.** §AP a rule that cannot fail · §AQ a mode nobody requests · §AR a check that skips its subject · §AS a check that reads text instead of code · §AT an expectation edited to match the defect · §AU a gate that verifies agreement among copies of a number · **§AV: the repair already exists and is unreachable — the defect is not that nobody wrote the check, but that the check, the policy, and the decision behind it are all committed to a branch that main cannot see.** §AU and §AV are one object seen twice: the fix was one branch away *and so was the instrument that finds the class of defect it belongs to*.
+
+**§AV8. Reproduce.** `evidence/unmerged-branches.txt` (blocks A–D and «WHAT THIS IS»). Gate **28** of `evidence/verify-all.sh` (`unmerged-reading-time-policy.py`) re-fetches the branch refs, re-checks the five files' presence in main and in the branch with `git cat-file -e`, recomputes the nine-part table, and refuses (exit 1) if the premise moves. It refuses in three ways, each tested: if any of the five files is **absent from the branch** (the premise moved); if any of them is **already in `origin/main`** (then the finding is closed on main and the arm no longer holds); and if either control fails — A, that the 20% criterion finds both kinds and is therefore measuring agreement rather than asserting disagreement, and B, that at least **two** parts are off by more than 2×, so the finding cannot silently shrink to one page's typo. Both mutation arms were run: setting `BRANCH = origin/main` gives `REFUSED: … is not in origin/main`, exit 1; raising control B's threshold to 5× gives `control B … BROKEN (0: [])`, exit 1. **A gate that only prints a table has checked nothing** — that was §AV's own criticism of `gill-reading-time-canonical-audit.js`, so the arm asserts its premise instead of narrating it. `verify-all.sh` **30/30 PASS, 0 skipped**. Product `b3b054c31`, corpus `759c5380ced6c54c`, 0 tracked changes; refs were fetched into `/tmp/gbs`, the working tree was not touched.
