@@ -5,7 +5,7 @@
   {
    "id": "C4-01",
    "what": "рабочий список редакции в тексте",
-   "locator": "`BaptistyRossiiSpravochnikBody.astro:8,48,49`",
+   "locator": "`BaptistyRossiiSpravochnikBody.astro:47,48,49`",
    "tier": "T1",
    "bucket": "**существующая строка** `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` (расширение)",
    "peer": "Wave 8 #613 — иные поверхности той же строки",

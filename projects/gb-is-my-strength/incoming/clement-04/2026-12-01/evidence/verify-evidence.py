@@ -288,6 +288,11 @@ def check_row_locators_resolvable(table_rows, errors):
         for row in json.loads(vr.read_text(encoding='utf-8')).get('rows', []):
             verified[row.get('file', '')] = row
             verified[pathlib.Path(row.get('file', '')).name] = row
+    line_checked = set()
+    lv = HERE / 'row-line-verification.json'
+    if lv.is_file():
+        for row in json.loads(lv.read_text(encoding='utf-8')).get('rows', []):
+            line_checked.add((row.get('id'), pathlib.Path(row.get('file', '')).name))
     repo_root = INTAKE.parents[4] if len(INTAKE.parents) > 4 else None
     pat = _re.compile(r'[\w./-]+\.(?:astro|mdx|tsx|ts|mjs|json|js|md)(?![\w])')
     for row in table_rows:
@@ -300,6 +305,12 @@ def check_row_locators_resolvable(table_rows, errors):
             fail(f'{row["id"]}: locator cites {cited}, which is neither a re-located '
                  f'witness, nor a file of this repo, nor recorded in '
                  f'row-locator-verification.json', errors)
+        for m in _re.finditer(r'([\w.-]+\.(?:astro|ts|mdx)):((?:\d+,?)+)', row.get('locator', '')):
+            name = pathlib.Path(m.group(1)).name
+            if (row['id'], name) not in line_checked:
+                fail(f'{row["id"]}: numerical locator {name}:{m.group(2)} is not '
+                     f're-read in row-line-verification.json — a line number nobody '
+                     f'opened is a line number nobody checked', errors)
 
 
 def check_report_section_order(report_text, errors):
