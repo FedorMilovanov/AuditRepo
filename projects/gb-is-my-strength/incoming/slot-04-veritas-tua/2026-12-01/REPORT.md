@@ -1911,3 +1911,51 @@ This audit's rule is that a number in the report must be re-runnable from the ev
 It is withheld because the counterfactual is unmeasured. All 42 pages have a tracked `src/pages/…/index.astro`, so editing the source starts the gate; and `deploy.yml` runs the same chain on `push: main` with `paths: '**'`, so a defect that escapes review is still caught after merge. Whether the filter is a hole or a deliberate «gate the sources, not the render» is a decision this audit can describe but cannot test. What *is* re-runnable: 216 of 1 148 non-merge commits touching an ungated page touched no gated path in the same commit (`legacy-page-commits-ungated.py`) — so the situation is not hypothetical, and the verdict it deserves depends on a policy question, not on more measurement.
 
 **§AR-F2. The `?v=` degradation on copies that never ship.** §AR-A…D measured 51 of 52 reference-only copies carrying stale revisions (613/640 by content hash; 684/720 against `asset-version.js`). Those counts are exact and gated. What is **not** claimed is any user-visible consequence: Astro renders `dist`, and `astro-cache-bust-postbuild.js` rewrites `?v=` across every dist HTML, so the stale copies are never served. The finding stands as «a check that cannot fail», and any stronger reading — «the site serves stale assets» — would be false. Recording the boundary here so a later reader does not inflate it.
+
+## §AS — Two of the chain's forty-eight scripts check the spelling of code, not the code
+
+§AR-E found that the global action-pin contract and the browser/print stability contract never run automatically. This wave asked what they would catch if they did — and the answer turned out to be the sharper finding.
+
+**§AS1. The census.** Every one of the 51 leaf commands of `validate:static-publication` and `workflows:check` was resolved to the script file it runs (48 distinct files), then classified: does it read a file and assert a regular expression against its contents, or does it test behaviour/data?
+
+```
+chain leaf commands                    : 51
+  distinct script files                : 48
+  source-text contracts (read+match)   : 2  ['ci-browser-print-stability-contract-test.mjs',
+                                             'node-toolchain-pin-contract-test.mjs']
+  runtime/browser tests                : 3
+  everything else (exit-code logic)    : 43
+```
+
+Forty-six of forty-eight assert on behaviour or on data. Two assert on **the text of source files** — and they are exactly the two §AR-E found unreachable from any automatic trigger. The findings are adjacent but not the same: §AR-E is «nobody runs it», §AS is «what it checks is a spelling».
+
+**§AS2. Three ways to keep it green with the behaviour gone.** All measured in a throwaway `git archive` copy, with a control:
+
+```
+clean tree                              : contract exit 0
+reload anchor: code removed, kept in //  : contract exit 0  <-- PASSES WITH BEHAVIOUR GONE
+.mso-backdrop: selector removed, in //   : contract exit 0  <-- PASSES WITH SELECTOR GONE
+force-click via a variable               : contract exit 0  <-- PASSES, the doesNotMatch literal never appears
+CONTROL — anchor deleted outright        : contract exit 1  (fails on real removal: harness works)
+```
+
+Each bypass is what a careful edit looks like in practice. You replace `waitUntil: 'domcontentloaded'` with something else and leave `// OLD: …` above it — the contract still matches the comment. You drop `.mso-backdrop` from a selector and note why — the string survives in the note. You need a forced click and express it as `{ force: FORCED }` — `assert.doesNotMatch(/force:\s*true/)` was never looking for a variable.
+
+**§AS3. The subjects move; the guards do not.**
+
+```
+scripts/print-pagination-contract.mjs            31 commits · 1 also touched the contract
+scripts/public-surface-cross-browser-matrix.mjs   5 commits · 1 also touched the contract
+```
+
+Thirty-one commits edited the print-pagination subject; one also edited the assertions that describe it. Verified separately (§AS4): every anchor both contracts assert **is** present in the current tree, so the guards have not yet drifted. The finding is not «stale»; it is «unable to notice».
+
+**§AS4. What this is not.** Neither contract is wrong today; both are green and their anchors exist. Nor is the pattern widespread: 46 of 48 chain scripts are unaffected, so this is a narrow defect, not an architectural one. What it costs is the meaning of the green: `CI BROWSER/PRINT STABILITY CONTRACT: PASS` currently means «these eight substrings occur somewhere in these two files», and the file where a substring may hide includes its comments. The repair is local and there are three honest options — strip comments before matching, assert against a parsed AST, or run the thing — and choosing among them is an owner's decision, not something to patch silently.
+
+**§AS5. Measured and not characterised.** The same contract class appears inside `node-toolchain-pin-contract-test.mjs`, whose anti-spawn rule (`directNpmSpawn`, `npmCmdLiteral`) is a regex over source text. I attempted to show it bypassed by a variable and **could not get a stable reading**: four layers of quoting (Python heredoc → JS template → doubly-escaped regex) produced results that disagreed across runs, and the one extraction that ran reported a hit on the contract file itself rather than on the probe. That is recorded as **not characterised**, not as a verdict — a number I cannot re-run does not go in the report (§AG). What is established is that the file belongs to the census's source-text pair.
+
+Separately measured and **not counted**: that contract exits 1 on this machine for an unrelated reason — local npm `10.9.8` against the pinned `10.9.9` («npm helper must execute the pinned npm version»). That is a property of my sandbox, not of the repository; it is green wherever the pinned toolchain exists, which is CI and any prepared host.
+
+**§AS6. Twenty-first form.** §AP counted rules that cannot fail · §AQ found a mode nobody requests · §AR found a check that skips the files it governs. **§AS: a check that reads source text as text certifies an intention, not an implementation — and comments are where intentions go to stay green.** The three bypasses above share a shape: the thing that changed and the thing that was asserted lived in different domains — code versus characters — and only one of them moved.
+
+**§AS7. Reproduce.** `evidence/source-text-contract-blindspots.txt`. Gates 23–24 of `evidence/verify-all.sh` (`source-text-contract-census.py`, `source-text-contract-blindspots.py`), each with controls, each in a throwaway copy. `verify-all.sh` **26/26 PASS, 0 skipped**; Product `b3b054c31`, corpus `759c5380ced6c54c`, 0 tracked changes.

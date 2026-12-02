@@ -381,6 +381,28 @@ if have_product; then
     fi
 fi
 
+# 23. §AS: two of the chain's 48 scripts assert on source TEXT, and text is not
+#     behaviour. ci-browser-print-stability-contract-test.mjs reads its subject
+#     with readFileSync and matches regular expressions against it: removing the
+#     reload anchor from the code and leaving it in a // comment keeps it green,
+#     as does removing the .mso-backdrop selector, as does expressing a forbidden
+#     `force: true` through a variable. Removal of the text entirely does fail it
+#     — so it detects deletion, not substitution.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/source-text-contract-census.py") >"$OUT" 2>&1; then
+        pass "source-text-contract-census (2 of 48 chain scripts assert on source text; both controls hold)"
+    else
+        fail "source-text-contract-census (classifier disagrees with its own controls)"
+        tail -10 "$OUT" | sed 's/^/        /'
+    fi
+    if (cd "$PROD" && python3 "$HERE/source-text-contract-blindspots.py") >"$OUT" 2>&1; then
+        pass "source-text-contract-blindspots (3 bypasses pass; outright deletion exits 1)"
+    else
+        fail "source-text-contract-blindspots (a bypass stopped working, or the control broke)"
+        tail -10 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

@@ -22,6 +22,8 @@
   PASS  cache-bust-blind-page (stale ?v= in 404.html -> exit 1; on baselined pages -> exit 0)
   PASS  legacy-shadow-divergence (684/720 refs disagree with canonical; 51/52 pages; control agrees)
   PASS  ci-check-not-in-ci (2 of 4 workflows:check scripts never run automatically; both proven able to fail)
+  PASS  source-text-contract-census (2 of 48 chain scripts assert on source text; both controls hold)
+  PASS  source-text-contract-blindspots (3 bypasses pass; outright deletion exits 1)
 == Checks that need Product on disk ==
   PASS  surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
   PASS  glyphguard.py (shipped rule reproduces 23/2/25 — exit code, not a print)
