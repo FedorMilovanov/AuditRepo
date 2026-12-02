@@ -152,6 +152,7 @@
 | KESTREL Telegram duality = defect | disproved as defect (guarded design); docs note survives | `07` (contract executed); KESTREL retired by owner decision (#622, 2026-12-02 19:17) — rows historical |
 | KESTREL VK price contradiction | site half anchored; VK half single-source (access-limited) | `07` |
 | PROBIT wave-5 School depth-guard scope (155 of 158) | confirm (2nd witness: independent gate re-run + source read + built-artifact wordCounts) | comment-on-PROBIT-wave5-school-depth |
+| PROBIT wave-8 review modal (40/40 5★, undated Google cards, non-monotonic dates, 15 pages) | confirm (2nd witness: independent source census at `025b9b2`, star runs + date sequence + 4-suburb identity) | comment-on-PROBIT-wave8-reviews |
 | CINNABAR six candidates (#629) | read-only: all six now carry LATTICE's independent reproductions (5 at `025b9b2` + handoff-long via runtime calls); disposition stays with verifier synthesis | #632 comments |
 | KESTREL VCM "no VK lane at all" | narrowed by SABLE (modules/runbooks exist; recurring scheduler unproven) | read-only, no ANVIL claim |
 | PROBIT hours/entity | confirm (2nd witness) | comment |

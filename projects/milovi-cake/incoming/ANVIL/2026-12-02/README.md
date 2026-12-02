@@ -50,6 +50,7 @@ modified. Nothing was published. No credentials touched.
 | comments | `comments/comment-on-PROBIT-hours-entity.md` | confirm / second witness: single-page hours contradiction + LocalBusiness areaServed asymmetry reproduce at source |
 | comments | `comments/comment-on-LATTICE-632.md` | align: ANVIL §A4 is the defer/non-blocking-CSS falsification itself (no conflict); cross-inform: wave-7 School results |
 | comments | `comments/comment-on-PROBIT-wave5-school-depth.md` | confirm / second witness: School depth-guard measures 155 of 158 (independent re-run + source + built-artifact wordCounts 1172/1084/1862) |
+| comments | `comments/comment-on-PROBIT-wave8-reviews.md` | confirm / second witness: review modal census at `025b9b2` — 8 cards, star runs all-5, undated Google set, non-monotonic dates, 4-suburb identity |
 | shots | `shots/anvil-*.png` | 3 real headless-Chromium screenshots (first visit, consent wall visible on desktop) |
 
 ## Method and hard boundaries
