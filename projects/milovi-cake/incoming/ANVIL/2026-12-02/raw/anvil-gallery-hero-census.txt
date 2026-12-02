@@ -78,3 +78,68 @@ A template srcset fix for the gallery phone variants must not fold gallery-27-ca
 - PROBIT's medians (LCP 1056 ms, 798 KB, image 706 KB = 88% on /gallery/) were NOT re-derived.
 - Nothing executed from the product repo; census scripts live in /tmp only.
 - This file supports comments/comment-on-PROBIT-wave9-gallery-hero.md (challenge+confirm).
+
+=== 6. ARTIFACT-LEVEL READ OF PROBIT'S WAVE-9 FILES (branch arena/a5f1de8b-auditrepo @ a835fa4) ===
+Files read via `git show FETCH_HEAD:...` (ANVIL did not check out the branch):
+  projects/milovi-cake/incoming/probit/2026-12-02/WAVE6-gallery-responsive.md
+  projects/milovi-cake/incoming/probit/2026-12-02/gallery-responsive-census.json
+
+6a. WAVE6 §2 mechanism sentence (verbatim):
+    "Both are `high` priority and both are needed to satisfy the browser: the preload fetches the AVIF,
+     then the `<img>` (which has no `<picture>` parent in the static document) fetches the WebP."
+    The parenthetical is FALSE at the cited anchor 025b9b2. Verbatim gallery/index.html:266-272:
+      :266  <div class="gallery-grid" id="galleryGrid" data-hydrating="true" data-static-lcp-root="true">
+      :267    <button type="button" class="card col-span-2 row-span-2 is-loaded" data-id="p01" data-static-lcp="p01" ... style="animation:none">
+      :268      <picture>
+      :269        <source type="image/avif" srcset="/img/gallery/gallery-01.avif">
+      :270        <img class="card-media" alt="" width="667" height="1000" loading="eager" decoding="async" fetchpriority="high" src="/img/gallery/gallery-01.webp">
+      :271      </picture>
+    Element identity is unambiguous: grep -n 'class="card-media"' -> single hit :270;
+    grep -n 'width="667"' -> same single hit. WAVE6 §2 quotes this exact <img> string.
+    => the derived consequence ("both are downloaded and one is discarded") is what the runtime
+       census in section 2 disproved: only gallery-01.avif fetched; gallery-01.webp never requested.
+
+6b. gallery-responsive-census.json fields showing the omission:
+      staticMarkup.imgTagsInHtml = 1
+      staticMarkup.img      = "<img class=\"card-media\" ... src=\"/img/gallery/gallery-01.webp\">"   (bare, wrapper lines not captured)
+      staticMarkup.preloadImage = "<link rel=\"preload\" ... gallery-01.avif\" fetchpriority=\"high\">"
+      staticMarkup.note     = "Two distinct files are fetched at high priority for the same visual position: webp 32 KB and avif 21 KB."
+      gap                   = "There is no srcset/sizes on the static hero and no preload for the HD variant anywhere in the HTML; ..."
+    There is NO staticMarkup.picture / staticMarkup.source field at all, so the census never recorded
+    the <picture>/<source> that sit immediately around the captured <img>. ANVIL template census:
+    srcset count = 1, sizes count = 0 (section 1). "no srcset ... on the static hero" is inaccurate;
+    "no sizes" is correct.
+
+6c. WAVE6 §4 remedy 1 offers: "either drop the AVIF preload ... or convert the static hero to
+    <picture> with <source type=\"image/avif\">". The second branch is already implemented at
+    :268-271 of the anchor the same file cites. Only the first branch (drop one high-priority path)
+    remains a real action, and after it the preload alone would satisfy the hero.
+
+6d. Internal wording contradiction inside PROBIT's own wave-9 artifacts:
+      WAVE6 "Actual:" bullet  -> "the runtime wrapInPictureWithAvif() ... it too never sets srcset"
+      WAVE6 §2 code quote     -> source.srcset = avifSrc;            // main.js:57
+      census runtimeLayer     -> "wraps WebP cards in <picture> with an AVIF <source> (lines 52-76),
+                                  so the runtime path serves ONE format per browser via content negotiation"
+    The defensible claim is WAVE6 §2's own: a SINGLE-candidate srcset with no sizes is format
+    negotiation, not responsive selection. ANVIL confirms that narrower reading.
+
+6e. Line-number compatibility (recorded so it is not booked as a discrepancy):
+      PROBIT main.js:52-76 = body span (:57 `source.srcset = avifSrc`; :76 is inside swapAvifSourceFor)
+      ANVIL   main.js:41   = `function wrapInPictureWithAvif(img) {` declaration
+      ANVIL   main.js:28-31 = phoneCardAvifFor(); :12 PHONE_CARD_IDS; :11 PHONE_CARD_MEDIA =
+                              '(max-width: 430px) and (max-resolution: 1.75dppx)'
+    All exact against 025b9b2; both citation styles are correct.
+
+6f. Media-conditional selection DOES exist, but only in JS (this is the surviving core):
+      main.js:47-53  const phoneAvifSrc = img.dataset.phoneAvifSrc || '';
+                     if (phoneAvifSrc) { <source type=image/avif media=PHONE_CARD_MEDIA srcset=phoneAvifSrc> }
+      main.js:227-228 const phoneAvifSrc = phoneCardAvifFor(item); if(phoneAvifSrc) img.dataset.phoneAvifSrc=...
+      main.js:232    card.appendChild(wrapInPictureWithAvif(img));     (grid)
+      main.js:419    wrap.appendChild(wrapInPictureWithAvif(img));     (lightbox)
+    So the 5 phone cards receive a real `media` query source at runtime; the static document carries
+    no media-conditional source and no `sizes` anywhere.
+
+6g. Net verdict on the wave-9 finding as titled ("the gallery's responsive layer exists everywhere
+    except in the HTML"): SURVIVES for the 44 JS-rendered cards and for sizes/multi-candidate
+    selection; DOES NOT SURVIVE for the static hero, where the HTML already carries
+    <picture> + AVIF srcset and, at runtime, exactly one file is fetched.
