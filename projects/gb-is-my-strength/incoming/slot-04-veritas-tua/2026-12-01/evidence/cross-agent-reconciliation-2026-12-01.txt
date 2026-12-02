@@ -1113,3 +1113,46 @@ U4. WHY THIS MATTERS MORE THAN THE NUMBER. All evening my strongest criticism of
 
 STATUS: HEAD f33caef + this section. Product 0 modifications, MASTER read-only
 untouched, scripts/ untouched, 0 behind main.
+
+================================================================================
+V. FIRST COMPLETE RUN — 5/5, ZERO SKIPS, AND THE RECOVERY SCRIPT EARNED ITSELF
+================================================================================
+
+V1. FOURTH RECREATION, FIRST ONE HANDLED ENTIRELY BY THE SCRIPT.
+    Workspace came back at the branch base again. Instead of retyping six steps
+    I ran evidence/recover.sh. It walked the safe path, verified HEAD == remote
+    and worktree clean, ran the four gates, and printed RECOVERED. No manual
+    step, no decision made under pressure, no opportunity to reach for
+    reset --hard. That is exactly what the script was written for two hours ago,
+    and this is the first recreation where it was available.
+
+V2. PRODUCT RESTORED READ-ONLY AT THE AUDITED ANCHOR, NOT AT MAIN.
+        git clone --filter=blob:none ... && git checkout b3b054c31
+        sha256(data/bible/public-domain-russyn.json) = 759c5380ced6c54c
+    Same digest as at every previous point in the day. The corpus defect is a
+    property of the data, not of a checkout.
+
+V3. THE WHOLE PACKAGE, ONE COMMAND, NOTHING SKIPPED:
+        PASS  id-attachment-check (13 attachments resolve)
+        PASS  id-attachment-regression (mutant rejected)
+        PASS  gate-population (partition sums, 4 shapes non-empty)
+        PASS  surface-glyph-scan (23 tokens, 25 verses, controls clean)
+        PASS  glyphguard.py (shipped rule runs)
+        RESULT: all runnable checks passed, 0 skipped
+    Until now every run had two SKIPs because Product was absent in the recreated
+    environment. A SKIP is honest but it is not evidence — the 23/2/25 numbers
+    had been asserted from earlier runs rather than re-derived on this tree. The
+    scanner check is now a COMPARISON against the published numbers (23 tokens,
+    25 verses), not merely «ran without crashing», so a silent drift in the
+    corpus would fail the run rather than pass quietly.
+
+V4. WHAT THIS DOES AND DOES NOT SETTLE.
+    Does: every claim in this package that a script can check is now checked, on
+    a freshly restored Product checkout, one command, from a cold start.
+    Does not: make any of it accepted. No PR, no coordinator decision, MASTER
+    untouched, and the disposition table still records «new MASTER rows: 0».
+    A green package is a package that is ready to be argued with — not one that
+    has been agreed with.
+
+STATUS: HEAD 24750d49, local == remote, 0 behind main, worktree clean.
+Product read-only at b3b054c31, 0 modifications. MASTER untouched. scripts/ untouched.

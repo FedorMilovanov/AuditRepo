@@ -3,9 +3,7 @@
   PASS  id-attachment-regression (mutant rejected)
   PASS  gate-population (partition sums, 4 shapes non-empty)
 == Checks that need Product on disk ==
-  SKIP  surface-glyph-scan (23 tokens / 2 chars / 25 verses)
-        -> PRODUCT_ROOT=/home/user/gbs python3 /home/user/AuditRepo/projects/gb-is-my-strength/incoming/slot-04-veritas-tua/2026-12-01/evidence/surface-glyph-scan.py
-  SKIP  glyphguard.py (shipped rule, 23 tokens)
-        -> run from Product root; see evidence/glyphguard-output.txt
+  PASS  surface-glyph-scan (23 tokens, 25 verses, controls clean)
+  PASS  glyphguard.py (shipped rule runs)
 
-RESULT: all runnable checks passed, 2 skipped (see above for why)
+RESULT: all runnable checks passed, 0 skipped (see above for why)
