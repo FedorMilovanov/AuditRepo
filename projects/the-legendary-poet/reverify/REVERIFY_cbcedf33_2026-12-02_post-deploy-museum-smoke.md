@@ -112,3 +112,28 @@ Product `main` remains `cbcedf33d47ba16d87514a704aff48c2fdc61b66`. No Product PR
 - #650 remains a separate Draft share-selection lane; #651 remains a one-file Pages artifact action update with required checks pending.
 
 These are bounded Product release gates, not new MASTER bug rows. Preserve the single active Reader P2 and the MAX SOLO single-writer rule.
+
+
+## W133.1 — subsequent source-head movement (2026-12-02 17:02 UTC)
+
+The Product branches advanced again after the 16:58 checkpoint. Current `main` remains `cbcedf33d47ba16d87514a704aff48c2fdc61b66`; no PR has merged or deployed in this interval.
+
+| PR | Current exact HEAD | Compare against current main | Exact-head checks |
+|---|---|---:|---:|
+| #659 Reader | `69b3eb65f4bfe4c8049592f767d4d175b2366d04` | 28 ahead / 0 behind | 0 |
+| #653 Fet | `9ec4ec932b21d1482e624b711833c03f43bd0218` | 72 ahead / 2 behind | 0 |
+| #657 Visual | `a6592b93c6a1c92c710175e34acce485261cf63d` | 15 ahead / 3 behind | 0 |
+
+### #653 update
+
+The new #653 commits restore the natural-entry readiness deadline to the measured **5,000 ms** (separate Escape-unmount gate remains 5,000 ms) and change the Fet audio response observer to wait for an exact-path GET with status 200/206 before checking MIME, exact `currentSrc`, duration and native playback advancement. This is a plausible correction for a cancelled status-0 metadata request, but the prior iPhone Safari failure on `de8e7c31` is historical only; `9ec4ec93` has no check runs yet. The MP3 remains unchanged and source-validated. The branch still contains the raster `.noise-bg` layer and is not the final release candidate; the no-layer #657 change must be integrated before the first Pages deployment.
+
+### #657 update
+
+The new #657 commits now correct the two previously identified test-contract defects: the singleton spec asserts zero noise owners through document boot/hydration/SPA navigation, and the isolated WebKit runner uses the actual imported cold-no-grain title (the wrapper entrypoint is valid). One pixel-capture precondition remains: the cold-load and after-scroll/reload captures wait for `complete && naturalWidth > 0` but do not await native `HTMLImageElement.decode()` for `.hero-cover` before either screenshot. Add the decode wait without changing the historical crop or `grayStd < 10` threshold. No exact-head checks yet.
+
+### Integration constraint
+
+#659 remains the only independently based candidate on current main and must be certified first. #653 and #657 are now diverged from current main by two and three commits respectively; do not merge their stale-base heads. After #659 is accepted, reconcile both against the resulting main and produce **one combined no-layer release candidate**: remove `.noise-bg` from HTML/CSS and the #653-only `public/shell-grain.png`; preserve #653's approved Fet release/home work and #657's Safari pixel regression plus zero-layer singleton contract. Run the full exact-head matrix on that combined tree and deploy it once. #633 remains downstream because of six shared paths with #653 and the 174-byte CSS overage.
+
+No P2 closure, no merge, no Pages deployment and no check waiver is claimed by this checkpoint.
