@@ -1881,3 +1881,69 @@ AF5. THE RULE, EIGHTH FORM. §Y comparison · §Z call form · §AA independent
 STATUS: Product read-only at b3b054c31 (corpus 759c5380ced6c54c). verify-all.sh
 8/8 PASS, 0 skipped, and now 6 FAILED when the corpus disagrees. MASTER and
 scripts/ untouched.
+
+══════════════════════════════════════════════════════════════════════════════
+§AG  «0 BROKEN LINKS» WAS NEVER A MEASUREMENT — AND THE SCRIPT SAYS 371
+
+AG0. A SENTENCE NOBODY COULD HAVE RUN. REPORT.md line 826 summarised sweep.py as
+        «проверка внутренних ссылок (0 битых)»
+    Three defects in one row, found by applying §AF's question («can this
+    executable say no?») to every script in the package:
+        - sweep.py had no exit code at all;
+        - it takes no arguments and reads the Product from a hardcoded relative
+          path, so a reviewer cannot re-run the claim without guessing;
+        - and the number itself does not survive being run.
+
+AG1. RUN ON THE AUDITED ANCHOR, THE SCRIPT REPORTS 371 PROBLEMS.
+        problem classes: Counter({'LINK-TARGET-UNKNOWN': 371})
+        /favicon.ico ×19, /apple-touch-icon.png ×18, /favicon-48.png ×9, …
+    and exits 0. So «0» and «371» are the same program on the same anchor
+    disagreeing with itself — which means the number was never a property of the
+    site, only of which strings someone happened to read off it.
+
+AG2. WHY THE 371 ARE NOT BROKEN LINKS, VERIFIED NOT ASSUMED.
+    sweep.py resolves an internal href against the ROUTE set from
+    migration/page-ownership.json. A static FILE is therefore «broken» unless it
+    also happens to be a route. The files it names are copied to the deploy root
+    by scripts/copy-legacy-to-dist.js, whose PUBLIC_ROOT_FILES list contains
+    `favicon.ico`, `favicon-48.png`, `favicon-120.png`, `apple-touch-icon.png`,
+    `manifest.json` and the search-engine verification pages. Their sources are
+    at the REPOSITORY ROOT, not under public/ — checked:
+        $ ls -la favicon.ico apple-touch-icon.png
+        -rw-r--r-- 1091 favicon.ico
+        -rw-r--r--  859 apple-touch-icon.png
+        $ ls public/
+        images  legal
+    So the resolver is not a link checker; it is a route checker that reports
+    static assets as unknown targets. Neither number was a link audit.
+
+AG3. WHAT WAS DONE.
+    (a) The REPORT row is WITHDRAWN in place, with the reason and the 371.
+    (b) sweep.py now prints a verdict scoped to what it can actually decide:
+            VERDICT: SOURCE-MISSING 0 · IMG-NO-ALT 0 · LINK-TARGET-UNKNOWN 371
+                     (NOT decided here: static files and routes are not
+                      distinguished by this resolver)
+        It FAILS on SOURCE-MISSING (a route whose source file is gone — real,
+        and fatal to this script's own premise); it reports IMG-NO-ALT as a
+        count (real, but a different defect class); it does NOT fail on
+        LINK-TARGET-UNKNOWN, and says in the same line why.
+    (c) Any future summary of this script must carry its scope. «0 broken links»
+        may not appear again without the sentence that says what the resolver
+        cannot see.
+
+AG4. THE SCOPE OF THIS WITHDRAWAL. Nothing in the package's main finding used
+    sweep.py: the 25 verses come from surface-glyph-scan and the shipping rule,
+    the population from gate-population, the ids from the id gate. This row was
+    a supporting inventory line — which is exactly the kind of line that is
+    written once, believed forever, and never run again.
+
+AG5. THE RULE, NINTH FORM. §Y comparison · §Z call form · §AA independent
+    denominator · §AB status reaches the reader · §AC generated statements ·
+    §AD emptiness must fail · §AE a PASS names its measure · §AF an executable
+    that cannot return non-zero is not a check. §AG: a printed number that no one
+    can re-run is a quotation, not a result — and a summary sentence must inherit
+    the SCOPE of the instrument it summarises, not only its digits.
+
+STATUS: Product read-only at b3b054c31 (corpus 759c5380ced6c54c). verify-all.sh
+8/8 PASS, 0 skipped. MASTER and scripts/ untouched. The withdrawn claim never
+supported a published finding.

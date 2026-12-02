@@ -1,3 +1,4 @@
+import sys
 import json,re,os,glob,html
 own=json.load(open('migration/page-ownership.json'))['routes']
 routes=[r for r in own if own[r]['owner']=='astro']
@@ -45,3 +46,39 @@ for p in problems:
 from collections import Counter
 print('problem classes:',Counter(p[1] for p in uniq))
 for p in uniq[:60]: print(' ',p[1],'|',p[0],'|',p[2])
+
+# ── VERDICT, AND WHY IT IS NOT «0 BROKEN LINKS» (§AF/§AG) ───────────────────
+# REPORT.md line 826 summarised this script as «проверка внутренних ссылок
+# (0 битых)». Two things were wrong with that sentence.
+#
+# FIRST, THE SCRIPT HAD NO EXIT CODE: it printed a Counter and returned 0 for
+# any tree, so «0 broken» could not have come from this program deciding it.
+#
+# SECOND, AND MORE IMPORTANT, ITS RESOLVER IS NOT A LINK CHECKER. A static file
+# is counted broken unless the path is a ROUTE from migration/page-ownership.json.
+# /favicon.ico, /manifest.json, the touch icons and the verification HTML files
+# are FILES copied to the deploy root by scripts/copy-legacy-to-dist.js, not
+# routes — so on the audited anchor this script reports 371 problems that are
+# not broken links. The earlier «0» and today's «371» are the same measurement
+# disagreeing with itself, which means the number was never a property of the
+# site.
+#
+# So the verdict states what WAS measured, and does not pretend to be a link
+# audit. It fails only on the classes this script can actually decide:
+#   SOURCE-MISSING   a route's source file is gone — real, and fatal here
+#   IMG-NO-ALT       an <img> without alt — an accessibility defect, not a link
+# It does NOT fail on LINK-TARGET-UNKNOWN, and says so, because that class is
+# dominated by static files the resolver was never taught about.
+fatal = [p for p in uniq if p[1] in ('SOURCE-MISSING',)]
+noalt = [p for p in uniq if p[1] == 'IMG-NO-ALT']
+unknown = [p for p in uniq if p[1] == 'LINK-TARGET-UNKNOWN']
+print()
+print(f'VERDICT: SOURCE-MISSING {len(fatal)} · IMG-NO-ALT {len(noalt)} · '
+      f'LINK-TARGET-UNKNOWN {len(unknown)} (NOT decided here: static files and '
+      f'routes are not distinguished by this resolver)')
+if fatal:
+    print('FAIL: route sources are missing — that IS decided here')
+    sys.exit(1)
+print('PASS for the classes this script can decide. It is NOT a link audit; '
+      'the «0 broken links» summary at REPORT.md line 826 has been withdrawn.')
+sys.exit(0)

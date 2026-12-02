@@ -823,7 +823,7 @@
 | `dataref-coverage.txt` | 15 файлов слота: 127 цитат / 0 `data-ref` в шести статьях, 19 триггеров в семи других, 154 в «Герменевтике» — три состояния | — |
 | `quote-adjudication.md` | посимвольная сверка 25 «FAIL» вручную: полный текст цитаты против полного текста стиха, 3 дефекта + 1 снятый | — |
 | `index-context-counts.txt` | четыре определения каркасной фразы в `context` индекса: 30/8 (дефект), 36/10 (все упоминания, вкл. законное «(тезис)») | — |
-| `sweep.py` | проверка внутренних ссылок (0 битых) | — |
+| `sweep.py` | **ОТОЗВАНО (§AG):** «0 битых» неверно. Скрипт не различает маршруты и статические файлы, поэтому `/favicon.ico`, `/manifest.json` и иконки (копируемые `copy-legacy-to-dist.js`, а не маршруты) он считает битыми ссылками — на аудируемом якоре **371** таких. Число не было свойством сайта. Теперь скрипт печатает вердикт по классам, которые **может** решить: SOURCE-MISSING 0 / IMG-NO-ALT 0, и прямо говорит, что аудитом ссылок не является | `cd <Product> && python3 evidence/sweep.py` |
 
 ---
 
@@ -1170,3 +1170,43 @@ glyphguard.py   (shipped rule reproduces 23/2/25 — exit code, not a print)
 The first is §AA's number, not §AA's removed tautology.
 
 **§AF5. The rule, eighth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure. **§AF: an executable that cannot return non-zero is not a check, whatever it prints. Reading its output proves nothing about whether anyone ever compares it.**
+
+---
+
+## §AG — «0 broken links» was never a measurement, and the script says 371
+
+**§AG0. A sentence nobody could have run.** `REPORT.md` line 826 summarised `sweep.py` as «проверка внутренних ссылок (0 битых)». Three defects in one row, found by applying §AF's question — *can this executable say no?* — to every script in the package: it had **no exit code**; it takes **no arguments** and reads the Product from a hardcoded relative path, so a reviewer cannot re-run the claim without guessing; and **the number does not survive being run**.
+
+**§AG1. Run on the audited anchor, the script reports 371 problems.**
+
+```
+problem classes: Counter({'LINK-TARGET-UNKNOWN': 371})
+/favicon.ico ×19, /apple-touch-icon.png ×18, /favicon-48.png ×9, …
+```
+
+and exits 0. So «0» and «371» are the same program on the same anchor disagreeing with itself — the number was never a property of the site, only of which strings someone happened to read off it.
+
+**§AG2. Why the 371 are not broken links — verified, not assumed.** `sweep.py` resolves an internal href against the **route** set from `migration/page-ownership.json`. A static **file** is therefore «broken» unless it also happens to be a route. The files it names are copied to the deploy root by `scripts/copy-legacy-to-dist.js`, whose `PUBLIC_ROOT_FILES` list contains `favicon.ico`, `favicon-48.png`, `favicon-120.png`, `apple-touch-icon.png`, `manifest.json` and the search-engine verification pages. Their sources sit at the **repository root**, not under `public/`:
+
+```
+$ ls -la favicon.ico apple-touch-icon.png
+-rw-r--r-- 1091 favicon.ico
+-rw-r--r--  859 apple-touch-icon.png
+$ ls public/
+images  legal
+```
+
+So the resolver is not a link checker; it is a **route** checker that reports static assets as unknown targets. Neither number was a link audit.
+
+**§AG3. What was done.** (a) The REPORT row is **withdrawn in place**, with the reason and the 371. (b) `sweep.py` now prints a verdict scoped to what it can decide:
+
+```
+VERDICT: SOURCE-MISSING 0 · IMG-NO-ALT 0 · LINK-TARGET-UNKNOWN 371
+         (NOT decided here: static files and routes are not distinguished)
+```
+
+It **fails** on `SOURCE-MISSING` (a route whose source is gone — real, and fatal to this script's own premise); reports `IMG-NO-ALT` as a count (real, but a different defect class); and does **not** fail on `LINK-TARGET-UNKNOWN`, saying in the same line why. (c) Any future summary must carry the script's **scope**.
+
+**§AG4. The scope of this withdrawal.** Nothing in the package's main finding used `sweep.py`: the 25 verses come from `surface-glyph-scan` and the shipping rule, the population from `gate-population`, the ids from the id gate. This row was a supporting inventory line — exactly the kind that is written once, believed forever, and never run again.
+
+**§AG5. The rule, ninth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF an executable that cannot return non-zero is not a check. **§AG: a printed number that no one can re-run is a quotation, not a result — and a summary sentence must inherit the SCOPE of the instrument it summarises, not only its digits.**
