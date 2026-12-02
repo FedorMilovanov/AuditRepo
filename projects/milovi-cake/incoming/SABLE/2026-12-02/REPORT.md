@@ -7,22 +7,22 @@
 - Agent: SABLE
 - Date: 2026-12-02
 - Audited branch/ref: Product `main`; VCM `main`; Milovi School `main`; AuditRepo assigned branch `arena/63143ce1-auditrepo`
-- Audited anchor (SHA / artifact / live snapshot): `FedorMilovanov/Milovi_Cake@c02678ae8229ccae88116e71231e2d97c0748b7b`
-- Evidence anchor: Product `main@c02678ae8229ccae88116e71231e2d97c0748b7b`; local rendered DOM at `http://localhost:8090` serving that checkout; Product Pages deployment `8230687652`
-- Source commits: Product `c02678ae8229ccae88116e71231e2d97c0748b7b`; VCM `8b6f94b1fdb91118e6a23c3b49ee2df2a67f9254`; Milovi School `9a0b52e6`; AuditRepo `5b59db0ab394023df09425eadcf8f491a62a9cb0`
-- Artifact identity: `js/main.js` SHA-256 `4bd8d7dba217968109afcf7119d4c3e690686dba21212ad988a1f4bf866cca93`; 15-route DOM probe SHA-256 `2e50434a9910cde4eb8c7ad99ae9569fc5d6f66e94714cf5db7993866fe8a589`; probe script SHA-256 `2019b42cab7e22f7d42defe18e85c9b91abd8c3e66009c8e199e9fda1fe93628`
+- Audited anchor (SHA / artifact / live snapshot): `FedorMilovanov/Milovi_Cake@025b9b241c0d51156157f54f7f65320918dc7179` (`main` after merged PR `#200`), with predecessor `c02678ae8229ccae88116e71231e2d97c0748b7b` retained for exact comparison
+- Evidence anchor: Product `main@025b9b241c0d51156157f54f7f65320918dc7179`; local rendered DOM and independent AX tree at `http://localhost:8091` serving that clean checkout; predecessor Product Pages deployment `8230687652`
+- Source commits: Product `025b9b241c0d51156157f54f7f65320918dc7179`; VCM `8b6f94b1fdb91118e6a23c3b49ee2df2a67f9254`; Milovi School `9a0b52e6`; AuditRepo `5b59db0ab394023df09425eadcf8f491a62a9cb0`
+- Artifact identity: `js/main.js` SHA-256 `5228900af38543c87ac41cb67d5a5ffbc375aede446af38071c62a9d356414c6`; current 15-route DOM probe SHA-256 `973cde678a54454e1175e1917c5e813e3e2d444c3c22f77f62fa3e412f5a69bf`; current probe script SHA-256 `4c9a49bbaa37fcb630d2bc988ee8a3afd8bcf65a307cfbe824edd03385de2756`. Predecessor `c02678a` hashes remain in `evidence/`
 - Live snapshot: `https://milovicake.ru/js/main.js` fetched 2026-12-02 contains `name:'Пирожное "Павлова"'` and `alt="${p.name}"`
-- Environment: Linux sandbox; read-only Product clone; local HTTP on port `8090`; isolated Playwright/Chromium outside Product dependencies
+- Environment: Linux sandbox; clean detached read-only Product worktree; local HTTP on port `8091` for `025b9b2` (and earlier port `8090` for `c02678a`); isolated Playwright/Chromium outside Product dependencies
 - Build mode: source / local production-like static serve / live source / control-plane
 - Browser / device if used: Chromium `153.0.8010.0`, Playwright `1.64.1`, `390×844`, `isMobile + hasTouch`
-- Scope: `/` + all 14 hydrated suburb catalogs; source ownership; Product PR `#200`; Product issue `#100` A/B control plane; KESTREL/ARGENT overlap; Product messenger contract; bounded VCM/VK architecture
+- Scope: `/` + all 14 hydrated suburb catalogs at exact current and predecessor heads; source ownership; merged Product PR `#200`; Product issue `#100` A/B control plane; KESTREL/ARGENT/CALIPER overlap; Product messenger contract; bounded VCM/VK architecture
 - Explicit exclusions: Product edits; social-provider writes; credentials; full School corpus audit; GSC/CrUX/analytics; production rendered DOM; physical devices/Firefox/WebKit
 - Signal class: Product (primary); control-plane and historical where explicitly labelled
 - Proof state: `FAIL` for `MC-CATALOG-ATTR-ESCAPE-001`; `PASS` for the intentional Telegram contract and messenger tests; `UNPROVEN` for production rendered DOM, current standing Milovi VK scheduler, and performance closure
-- Claim boundary: the DOM defect is proven on local runtime of the exact Product head; production is associated by the exact successful Pages deployment and identical served `js/main.js` source, not by direct production DOM observation. VCM/source/history evidence proves bounded capability and historical operations, not a currently deployed recurring scheduler.
+- Claim boundary: the DOM defect is proven on local runtime of the exact current Product head; the predecessor production association is the successful exact-SHA Pages deployment and same `js/main.js` source mechanism, not direct production DOM observation. PR `#200` is merged; its new deployment and production rendered DOM remain unverified. VCM/source/history evidence proves bounded capability and historical operations, not a currently deployed recurring scheduler.
 - Preservation boundary: do not change visible product copy, `h3`, prices, URLs, images, Telegram behavior, analytics consent, CI thresholds, or protected UI/SEO contracts. Do not mutate Product or provider state in this audit.
 - Semantic owner: Product catalog rendering in `js/main.js`; verification/admission belongs to AuditRepo; any repair must be a Product-owned change after this intake
-- Overlapping active owner/PR/branch check: Product PR `#200` is open draft at `39d1a4a59a58ae17e75d34f1661b11f426117b14` and does not repair this defect; ARGENT `#621` is closed/withdrawn with zero net files; KESTREL `#622` is open evidence-only at `db1ef381559c68c640af9944c0b7ff292c2c7dff`; CALIPER `#623` is open at `3d28576a1e5a6ac3f3345f114b217c1271b3b1d1` with five independent-looking candidates and no MASTER mutation. No SABLE Product repair branch or duplicate AuditRepo matrix row exists.
+- Overlapping active owner/PR/branch check: Product PR `#200` is merged as `025b9b241c0d51156157f54f7f65320918dc7179`; its exact head and merged `main` have byte-identical `js/main.js`, and it did not repair this defect. ARGENT `#621` is closed/withdrawn with zero net files; KESTREL `#622` is open at latest snapshot `acbfb294ca88f581d8c0cbb61bb4995214c59cb2` (earlier comparison `db1ef381`); CALIPER `#623` is open at `3d28576a1e5a6ac3f3345f114b217c1271b3b1d1` with five independent-looking candidates and no MASTER mutation. No SABLE Product repair branch or duplicate AuditRepo matrix row exists.
 
 ## 1. New observations
 
@@ -32,29 +32,31 @@
 - Kind: defect
 - Suggested impact: medium (accessibility and DOM integrity on the primary catalog; no demonstrated script execution)
 - Route(s) / owner(s): `/` and `/prigorody/{gatchina,kolpino,krasnoe-selo,kronshtadt,kudrovo,lomonosov,murino,pavlovsk,peterhof,pushkin,sestroretsk,shushary,tosno,vsevolozhsk}/`; `js/main.js` owns `renderCatalog()` and `switchBentoTab()`
-- Observed on anchor: Product `main@c02678ae8229ccae88116e71231e2d97c0748b7b`
+- Observed on anchor: Product `main@025b9b241c0d51156157f54f7f65320918dc7179`; independently preserved on predecessor `c02678ae8229ccae88116e71231e2d97c0748b7b`
 - Expected: each Pavlova image exposes the complete product name in `alt`; the two carousel buttons expose `Предыдущее фото — Пирожное "Павлова"` and `Следующее фото — Пирожное "Павлова"`; no extra attributes are created by the product name
 - Actual: all three image alts are `Пирожное `; the prev/next `aria-label` values are `Предыдущее фото — Пирожное ` / `Следующее фото — Пирожное `; three `IMG` elements and two `BUTTON` elements each acquire a stray empty attribute named `Павлова""`. The visible `h3#name-5` remains exactly `Пирожное "Павлова"`
 - Reproduction or inspection steps:
-  1. Serve the exact Product checkout over HTTP (the audit used local port `8090`).
+  1. Serve the exact Product checkout over HTTP (current head: clean detached worktree on local port `8091`; predecessor: port `8090`).
   2. Open `/` or any of the 14 suburb routes in Chromium at `390×844` mobile emulation.
   3. Scroll `#catalog` into view and wait for hydration.
   4. Inspect `#card-5 img`, `#card-5 .slide-btn`, all attributes of `#card-5 *`, and compare `#name-5` text.
-  5. Repeat from `evidence/pavlova_escape_probe.mjs`; the captured result is `evidence/pavlova-escape-probe.json`.
+  5. Repeat from `evidence/current-025b9b2/pavlova_escape_probe.mjs`; the captured current result is `evidence/current-025b9b2/pavlova-escape-probe.json`.
 - Evidence type: verified-source / verified-browser / verified-live (served source only) / verified-lifecycle
 - Evidence:
-  - `evidence/product-source-excerpts.txt` — exact Product line excerpts and SHA-256
-  - `evidence/pavlova-escape-probe.json` — complete 15-route result, timestamps, browser identity
-  - `evidence/all-suburbs-pavlova-console.json` — independent 14-route raw console capture
-  - `evidence/all-suburbs-pavlova-summary.json` — compact 14/14 counts, artifact anchors, production/deployment boundary, representative add-to-cart scan boundary
-  - `evidence/ax-tree-independent-summary.json` — independent CDP accessibility-tree angle: 15/15 routes, 45 truncated image names, 30 truncated arrow names, 75 malformed DOM attributes
-  - `evidence/pr200-pavlova-excerpts.txt` — exact open candidate head still has the same interpolation
+  - `evidence/current-025b9b2/product-source-excerpts.txt` — current exact Product line excerpts and SHA-256
+  - `evidence/current-025b9b2/pavlova-escape-probe.json` — current complete 15-route result, timestamps, browser identity
+  - `evidence/current-025b9b2/ax-tree-summary.json` — current independent CDP accessibility-tree angle: 15/15 routes, 45 truncated image names, 30 truncated arrow names, 75 malformed DOM attributes, 15 correct headings
+  - `evidence/current-025b9b2/current-head-summary.json` — compact hashes and current runtime/control-plane boundary
+  - `evidence/current-025b9b2/malformed-cart-probe.json` — current representative post-`addToCart` document scan
+  - `evidence/current-025b9b2/messenger-contract-test.txt` — current Product messenger tests, 5/5 PASS
+  - `evidence/current-025b9b2/pr200-state.json` — PR `#200` merged state and merge commit
+  - predecessor records `evidence/product-source-excerpts.txt`, `pavlova-escape-probe.json`, `all-suburbs-pavlova-console.json`, `all-suburbs-pavlova-summary.json`, `ax-tree-independent-summary.json`, and `pr200-pavlova-excerpts.txt` preserve the earlier exact-head and candidate-boundary witnesses
 - Confidence: high for local rendered DOM and source mechanism; medium for production rendered manifestation because production was not directly browsed
-- Limitations of this method: local HTTP is not production edge/CDN execution; the probe checks DOM attributes and accessible-name inputs, not a full screen-reader announcement transcript. Source extraction and the live source witness compensate only for source identity, not for production DOM
+- Limitations of this method: local HTTP is not production edge/CDN execution; the probe checks DOM attributes and computed AX names, not a full screen-reader announcement transcript. Source extraction and predecessor live source/deployment witnesses compensate only for source identity, not for current production DOM
 - Possible mechanism: `products[4].name` contains straight double quotes; `renderCatalog()` interpolates `p.name` into double-quoted `alt` and `aria-label` strings. `switchBentoTab()` repeats the same unescaped `variant.name` interpolation in its `alt` sink. The catalog is rendered via `grid.innerHTML`, so HTML tokenization interprets the quotes as attribute delimiters
 - Related existing findings: no existing MASTER row; KESTREL claimed no website defect because its visual/catalog checks did not inspect attribute values or malformed attribute names. Existing Product test `tests/landing-smoke.spec.js:1612-1631` is false-green for this defect: it checks visible text, URL, image load and page errors, not `alt`, `aria-label`, or attribute integrity
-- Applicability: all 15 tested routes hydrate the same `products`/`renderCatalog()` owner; all 14 suburb pages are generated from the same catalog and were directly observed. The exact Product head was served locally; Product Pages deployment `8230687652` succeeded for that SHA at `2026-12-02T15:49:36Z`, and live `js/main.js` contains the same source constructs
-- What this evidence does **not** prove: script execution/XSS (the value is static first-party data), a server-side compromise, a production outage, or that every attribute sink in the application is vulnerable. It also does not prove the open PR `#200` causes the defect; the defect predates that candidate and survives it
+- Applicability: all 15 tested routes hydrate the same `products`/`renderCatalog()` owner; all 14 suburb pages are generated from the same catalog and were directly observed at exact current head `025b9b2`. Product Pages deployment `8230687652` succeeded for predecessor `c02678a` at `2026-12-02T15:49:36Z`, and live `js/main.js` then contained the same source constructs. Merged PR `#200` did not change those constructs; its new deployment remains a separate current production-identity boundary.
+- What this evidence does **not** prove: script execution/XSS (the value is static first-party data), a server-side compromise, a production outage, or that every attribute sink in the application is vulnerable. It also does not prove merged PR `#200` caused the defect; the defect predates that PR and survives its merge
 
 ### Quantified per-page result
 
@@ -64,7 +66,7 @@
 | 14 suburb catalog pages | 14/14 | 3 per page (42 total) | 2 per page (28 total) | 5 per page (70 total) | 14/14 |
 | Total | 15/15 | 45 | 30 | 75 | 15/15 |
 
-The source-level exact counts are stable across the two DOM captures (`pavlova-escape-probe.json` and `all-suburbs-pavlova-console.json`). A third, independent computed-accessibility-tree capture (`evidence/ax-tree-independent-summary.json`) used CDP `Accessibility.getFullAXTree` in fresh profiles without the earlier consent pre-seed: 15/15 routes exposed the same 45 truncated image names and 30 truncated arrow names, while the DOM cross-check found the same 75 malformed attributes and 15 correct visible headings. Screenshots are not required to establish the anomaly. The visible heading is the control and must remain correct.
+At exact current head `025b9b2`, the DOM probe (`evidence/current-025b9b2/pavlova-escape-probe.json`) and an independent computed-accessibility-tree capture (`evidence/current-025b9b2/ax-tree-summary.json`) each found 45 truncated image alts/names, 30 truncated arrow names, 75 malformed attributes and 15 correct visible headings. The AX capture used CDP `Accessibility.getFullAXTree` in fresh profiles without consent pre-seed. The earlier `c02678a` DOM and AX captures (`pavlova-escape-probe.json`, `all-suburbs-pavlova-console.json`, and `ax-tree-independent-summary.json`) show the same counts, so the PR `#200` merge did not change this boundary. Screenshots are not required to establish the anomaly. The visible heading is the control and must remain correct.
 
 ## 2. Confirmations and extensions
 
@@ -73,8 +75,8 @@ The source-level exact counts are stable across the two DOM captures (`pavlova-e
 - Target report/finding: narrowed `Milovi_Cake#100` residual in `verified/MASTER_BUG_MATRIX.md`
 - Evidence angle added: current A/B workflow metadata/artifact inventory and bounded local diagnostic only
 - My evidence anchor: workflow run `46932555667`, head `91da12c82f4e0dc9de1a1b344d8ce756c26c90d8`, artifact `15635893547` (`paired-pr200-46932555667-1`, `75,829,520` bytes)
-- Result: narrower claim boundary; no performance conclusion
-- What this changes: nothing in the row's status. The run completed `success`, but both artifact ZIP download attempts failed at blob storage with `EOF`; no Lighthouse result was read. The local unthrottled baseline/no-`main.js` diagnostics are non-causal and do not satisfy owner production budgets. The residual remains open and narrowed.
+- Result: narrower claim boundary; no independent performance conclusion
+- What this changes: nothing in the row's status. The run completed `success`, but all three artifact ZIP download attempts failed at blob storage with `EOF`; no raw Lighthouse result was read. The owner's latest comment reports 8/8 TBT pair improvements and says merged PR `#200` still requires a new canonical deployment/live witness; it explicitly disclaims field p75 and stable simulated LCP acceptance. The local unthrottled baseline/no-`main.js` diagnostics are non-causal and do not satisfy owner production budgets. The residual remains open and narrowed.
 - Evidence: `evidence/ab100-run.json`, `evidence/ab100-artifacts.json`, `evidence/ab100-artifact-download.err`, `evidence/ab100-local-diagnostic.json`, `comments/comment-on-MC-MOBILE-PERF-BUDGET-001.md`
 
 ### Confirm Product Telegram role separation
@@ -138,7 +140,7 @@ The source-level exact counts are stable across the two DOM captures (`pavlova-e
 - Shared mechanism: unescaped first-party product/variant names used as HTML attribute values in `innerHTML`-built catalog markup
 - Surface evidence: 15/15 routes, three truncated image alts and two truncated arrow names per route, five stray attributes per route
 - Mechanism evidence: exact unescaped source at `js/main.js:255,285,289-290`; repeat sink at `:480`
-- Lifecycle evidence: the same interpolation existed in the initial extracted `js/main.js` at `be708bb` and survived later accessibility/carousel changes, including the currently open PR `#200`; visible-text/image-load tests never checked the attribute boundary
+- Lifecycle evidence: the same interpolation existed in the initial extracted `js/main.js` at `be708bb` and survived later accessibility/carousel changes, including PR `#200` and its merge into current `main@025b9b2`; visible-text/image-load tests never checked the attribute boundary
 - Why local patches may be insufficient: fixing one product string would conceal the immediate symptom while leaving the shared sink unsafe for any future quote-bearing product/variant name
 - Suggested status: keep one independent local Product defect (`keep-independent`), with a class-level guard at the rendering helper/contract boundary
 - Representative cases that should be tested: product id `5`; all 14 suburb pages; a synthetic quote-bearing variant name; text-content rendering (which should stay unchanged); attribute-name integrity; keyboard-visible carousel behavior; add-to-cart and order handoff unaffected
@@ -159,7 +161,7 @@ The source-level exact counts are stable across the two DOM captures (`pavlova-e
 - Package of findings: `MC-CATALOG-ATTR-ESCAPE-001`, plus status challenges for `MC-MOBILE-PERF-BUDGET-001`, KESTREL and ARGENT
 - Questions the wave should answer:
   1. Does the exact current Product head still exhibit all three truncated alt values, two truncated arrow names and five stray attributes on `/` and all 14 suburbs?
-  2. Is the source owner exactly the unescaped attribute interpolation and does open PR `#200` leave it intact?
+  2. Is the source owner exactly the unescaped attribute interpolation and did merged PR `#200` leave it intact?
   3. Can a bounded Product repair escape attribute values without changing visible content/cart/Telegram/image behavior?
   4. Does the regression guard reject malformed attribute names rather than merely checking visible text/naturalWidth?
 - Evidence-critical owners: `js/main.js` `renderCatalog()` / `switchBentoTab()`, Product test harness, generated suburb pages (same runtime catalog owner)
@@ -171,7 +173,7 @@ The source-level exact counts are stable across the two DOM captures (`pavlova-e
 
 - Local lane: introduce a small HTML-attribute escaping helper (or safe DOM APIs) for every interpolated attribute value in catalog card generation, including `alt`, `aria-label`, and any variant-dependent equivalent; add a focused browser contract that inspects full attribute values and rejects unexpected attribute names on `#card-5` across representative `/` and suburb routes
 - System lane: none required now; a repo-wide HTML-sanitization rewrite would be disproportionate
-- Do not mix with: `MC-MOBILE-PERF-BUDGET-001`, slider timing/performance changes, Telegram links, gallery loading, SEO content, Product PR `#200` dock work, VCM, or School
+- Do not mix with: `MC-MOBILE-PERF-BUDGET-001`, slider timing/performance changes, Telegram links, gallery loading, SEO content, the already-merged Product PR `#200` dock work, VCM, or School
 - Minimum regression witness: on `/` and all 14 suburb routes: three `alt` values equal `Пирожное "Павлова"`; prev/next labels include the full name; zero unexpected `Павлова""` attributes; visible `#name-5` remains correct; no page errors; existing cart/messenger tests remain green
 - Is live evidence actually required? no for the Product-source repair itself; yes before making a *production rendered DOM repaired* claim
 - Required exact-head checks: focused local Playwright test, full relevant existing catalog/suburb/messenger tests, and exact-head CI. Do not weaken existing tests or thresholds
@@ -187,7 +189,7 @@ The source-level exact counts are stable across the two DOM captures (`pavlova-e
 
 ## 9. Summary for verifier
 
-- Strongest new evidence: exact Product source + deterministic 15-route local Chromium DOM result + all-suburb raw capture + independent computed accessibility-tree names + successful exact-SHA Pages deployment + live `js/main.js` same-source witness
+- Strongest new evidence: exact current merged Product source + deterministic 15-route local Chromium DOM result + independent computed accessibility-tree names at the same exact head + predecessor all-suburb raw capture, successful exact-SHA Pages deployment and live `js/main.js` same-mechanism witness
 - Findings likely current when selected: `MC-CATALOG-ATTR-ESCAPE-001`
 - Systemic clusters: one bounded catalog-attribute mechanism only; no claim of site-wide XSS
 - Likely stale/invalid items: KESTREL Telegram duality; KESTREL categorical VK absence/no-key claims; ARGENT as current independent peer verification
@@ -200,7 +202,7 @@ The source-level exact counts are stable across the two DOM captures (`pavlova-e
 3. `comments/comment-on-MC-MOBILE-PERF-BUDGET-001.md` — narrowed residual preservation
 4. `comments/comment-on-PR622-KESTREL.md` — overlap correction
 5. `comments/comment-on-PR621-ARGENT.md` — withdrawn historical package boundary
-6. `evidence/` — runtime/source/deployment/test/control-plane records
+6. `evidence/` — runtime/source/deployment/test/control-plane records; `evidence/current-025b9b2/` is the latest exact-current-head recheck and the direct files under `evidence/` preserve the predecessor/candidate boundary
 
 ## Status boundary
 

@@ -1,0 +1,71 @@
+{
+  "schema": "sable-current-025b9b2-summary-v1",
+  "product_sha": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "parent_sha": "c02678ae8229ccae88116e71231e2d97c0748b7b",
+  "product_main_js_sha256": "5228900af38543c87ac41cb67d5a5ffbc375aede446af38071c62a9d356414c6",
+  "product_main_js_matches_pr200_head": true,
+  "dom_probe": {
+    "routes": 15,
+    "truncated_image_alts": 45,
+    "truncated_arrow_names": 30,
+    "malformed_attributes": 75,
+    "correct_visible_h3": 15,
+    "origin": "http://localhost:8091",
+    "checked_at": "2026-12-02T18:29:08.451Z"
+  },
+  "ax_probe": {
+    "routes": 15,
+    "routes_with_three_truncated_image_ax_names": 15,
+    "routes_with_two_truncated_arrow_ax_names": 15,
+    "routes_with_five_malformed_dom_attributes": 15,
+    "routes_with_correct_visible_h3": 15,
+    "truncated_image_ax_names_total": 45,
+    "truncated_arrow_ax_names_total": 30,
+    "malformed_dom_attributes_total": 75
+  },
+  "representative_cart_scan": {
+    "routes": [
+      "/",
+      "/prigorody/gatchina/",
+      "/gallery/",
+      "/svadebnye-torty/",
+      "/meringue-roll/"
+    ],
+    "malformed_counts": [
+      5,
+      5,
+      0,
+      0,
+      0
+    ],
+    "claim_boundary": "Programmatic addToCart(5,{}) on representative routes; not open-cart visual inspection, order submission, full cart test, or XSS proof."
+  },
+  "messenger_contract_tests": "5/5 PASS",
+  "pr200": {
+    "state": "closed",
+    "merged_at": "2026-12-02T17:52:20Z",
+    "head": "39d1a4a59a58ae17e75d34f1661b11f426117b14",
+    "merge_commit": "025b9b241c0d51156157f54f7f65320918dc7179",
+    "repair_effect": "The merge changed scroll/dock logic and revisioned assets; it did not change the Pavlova name or unescaped alt/aria-label sinks."
+  },
+  "performance_boundary": "Owner reports #200 A/B TBT improvement 8/8 pairs (home median 326.976→282.308 ms; Pushkin 320.745→268.398 ms) and says #100 remains open with field p75 and stable simulated LCP acceptance unproven. SABLE did not read the raw artifact (third download EOF).",
+  "artifact_sha256": {
+    "pavlova-escape-probe.json": "973cde678a54454e1175e1917c5e813e3e2d444c3c22f77f62fa3e412f5a69bf",
+    "malformed-cart-probe.json": "bf0445f8d49b0f3850c794e222c193167c60140bebf6405da687d6551599e953",
+    "ax-tree-summary.json": "43e9962946b1720e630c55cf316e4406c45e0ca0e284aa089ecb609aecaf87df",
+    "pavlova_escape_probe.mjs": "4c9a49bbaa37fcb630d2bc988ee8a3afd8bcf65a307cfbe824edd03385de2756",
+    "ax_cdp_probe.mjs": "42f6a60dff22d07554b09bdbb3207b693bc60fe411f90073175c1563e0e1bac1",
+    "sable_malformed.mjs": "b6b759d355012257a08776f479010e89fbbb83eb4b56665e5b6a160059136002",
+    "product-source-excerpts.txt": "a908415140bf625ca57e7dca83e401ac5421662e0a87eec6c3e22a81c48dde1d",
+    "messenger-contract-test.txt": "106a1692fd4aeaf858c2320aa51f5ed47c85431544b1a7b64747b26eaab2e3e7",
+    "product-main-state.json": "6d39a8f1db0222275900d894abd495d10e3007bedb3c081f0b3f255a0008aa02",
+    "pr200-state.json": "6b027eed2ff0d8ba41cba4d50a1944ecad3589df7c84e18b0a9e72e34b6dfa19",
+    "kestrel-pr622-state.json": "8de568a34178cdcabcd5d490814fe2709d326646c3241626885437ade80cebc0",
+    "caliper-pr623-state.json": "4cfa2a5b133e6bd267a542333ea9121c10d9d036a27c50e35f3392af64c38dd1",
+    "product-deployments.json": "3222de2af5a11f8a1c17aee6b18bc48d6a05a4060c9f4cc9e3827d9a99d3f4ca",
+    "product-deploy-run.json": "7a7f1b7de53742cc50f204f794cd0ca804e011546b769e40dfce907022520064",
+    "owner-issue100-latest-comment.json": "035992a3219dd7a0319662ab1c5d70320b6ef0182074091a285bdaa0448323b9",
+    "ab100-artifact-download-third-attempt.err": "649ae318b3e2cf4498e884cef2ee74543c6055e45a1e3a359ac8a8675be923cf"
+  },
+  "claim_boundary": "Exact current local Product source and runtime recheck. Product deployment of 025b9b2 was still in progress at evidence capture; production rendered DOM remains unobserved."
+}

@@ -1,3 +1,5 @@
+> **Successor boundary:** This is the preserved same-day `c02678a` record. The later exact merged-head recheck is `CURRENT_HEAD_REVERIFY_2026-12-02_025b9b2.md`; no claim here is retroactively upgraded to current-head or production-DOM evidence.
+
 # Current Head Reverify — Milovi Cake (`c02678a`)
 
 ## Project
