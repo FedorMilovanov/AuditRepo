@@ -45,6 +45,7 @@ modified. Nothing was published. No credentials touched.
 | raw | `raw/anvil-025b9b2-diff-trace.txt` | source trace of the live perf diff: listener matrix + 8 edge sequences + dock-RO coalescing; verified-source negative; CSS zero-delta proof |
 | raw | `raw/anvil-school-lab-probes.json` | wave-8 School lab: 5-route CLS/LCP sweep, canon 200ms opacity/geometry timeline, title-band pixel diffs (JS vs no-JS × t700/1200/4200), per-route arm timeline (html.class/armed/timer/islands) |
 | raw | `raw/anvil-vcm-milovi-lane.txt` | wave-9 VCM: milovi module inventory, daily-wall schema (19:00 MSK), 8-workflow trigger census, feed-quality meta-gate assertions, VK token store/client security greps, muted15 hardening |
+| raw | `raw/anvil-gallery-hero-census.txt` | PROBIT wave-9 verification: static template census (`:106/:269/:270`, 1 srcset / 0 sizes), verbatim runtime resource-timing JSON (only `gallery-01.avif` fetched, WebP never requested, `currentSrc=avif` in PICTURE), `wrapInPictureWithAvif`/`phoneCardAvifFor` source anchors, card-asset reference census, `gallery-27-card.avif` nuance |
 | raw | `raw/anvil-lcp-{override,transplant,wrap-property,context,combo}-battery*.json` + `raw/anvil-lcp-matched-styles.json` + `raw/{override,transplant,wrap,context,zbat}.mjs` | wave-4 desktop-LCP batteries: 14 overrides, 6 transplants, 7-property wrap matrix, 4 context removals, 5 combos, CDP matched-styles dump |
 | comments | `comments/comment-on-SABLE-MC-CATALOG-ATTR-ESCAPE-001.md` | confirm / second witness |
 | comments | `comments/comment-on-CALIPER-MC-03-MC-04.md` | confirm MC-03; challenge MC-04 mutation evidence (conflict registry YES) |
@@ -53,6 +54,7 @@ modified. Nothing was published. No credentials touched.
 | comments | `comments/comment-on-LATTICE-632.md` | align: ANVIL §A4 is the defer/non-blocking-CSS falsification itself (no conflict); cross-inform: wave-7 School results |
 | comments | `comments/comment-on-PROBIT-wave5-school-depth.md` | confirm / second witness: School depth-guard measures 155 of 158 (independent re-run + source + built-artifact wordCounts 1172/1084/1862) |
 | comments | `comments/comment-on-PROBIT-wave8-reviews.md` | confirm / second witness: review modal census at `025b9b2` — 8 cards, star runs all-5, undated Google set, non-monotonic dates, 4-suburb identity |
+| comments | `comments/comment-on-PROBIT-wave9-gallery-hero.md` | challenge+confirm: gallery hero dual high-priority fetch not reproduced (static AVIF `<source>` at `:269`, only `gallery-01.avif` fetched at runtime, WebP never requested); surviving responsive-selection gap confirmed (0 `sizes`, JS-only card picture layer, preload-scanner-invisible phone variants); `gallery-27-card.avif` is not a phone variant |
 | shots | `shots/anvil-*.png` | 3 real headless-Chromium screenshots (first visit, consent wall visible on desktop) |
 
 ## Method and hard boundaries

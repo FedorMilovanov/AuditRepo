@@ -1,0 +1,80 @@
+ANVIL — PROBIT wave-9 gallery responsive verification: static + runtime census
+Repo: /tmp/mc (Milovi_Cake), detached at 025b9b2 (live release.json sha 025b9b241c0d51156157f54f7f65320918dc7179)
+Artifact: fresh _site built locally; served via python3 -m http.server 8080 (bind 0.0.0.0)
+Probe: /tmp/arena-browser/galreq.mjs — Chromium 153 headless shell (playwright + @sparticuz/chromium),
+viewport 390x844, deviceScaleFactor 2, isMobile+touch, Android moto-g-power UA, CDP CPU throttling x4,
+no network throttling, 4 s settle after load. ONE environment; not PROBIT's Slow-4G methodology.
+
+=== 1. STATIC TEMPLATE CENSUS (gallery/index.html at 025b9b2) ===
+:106  <link rel="preload" as="image" type="image/avif" href="/img/gallery/gallery-01.avif" fetchpriority="high">
+:269  <source type="image/avif" srcset="/img/gallery/gallery-01.avif">
+:270  <img class="card-media" ... fetchpriority="high" src="/img/gallery/gallery-01.webp">
+
+grep -c "srcset" gallery/index.html   -> 1     (the hero <source> above)
+grep -n "sizes=" gallery/index.html | wc -l -> 0
+
+git show c02678ae:gallery/index.html | sed -n '269p'
+-> identical line: <source type="image/avif" srcset="/img/gallery/gallery-01.avif">
+(so the static AVIF source predates 025b9b2; the wave-9 quote "0 srcset" for the static hero does not match the file)
+
+=== 2. RUNTIME CENSUS OUTPUT (verbatim probe JSON) ===
+{
+ "heroRequests": [
+  {
+   "url": "gallery-01.avif",
+   "transfer": 22638,
+   "encoded": 22338,
+   "init": "link"
+  },
+  {
+   "url": "gallery-05.avif",
+   "transfer": 0,
+   "encoded": 64880,
+   "init": "img"
+  }
+ ],
+ "totalKB": 217,
+ "imageKB": 22,
+ "heroImg": {
+  "currentSrc": "gallery-01.avif",
+  "parent": "PICTURE"
+ }
+}
+
+Reading: filter matched gallery-01|gallery-05|card.avif. The hero AVIF was fetched once
+(22,638 B transferred, initiator "link" = the preload); gallery-01.webp NEVER appears in
+resource timing; painted hero img.currentSrc is the AVIF and its parent is PICTURE.
+gallery-05.avif entry: transfer 0 / encoded 64880 (memory-cache or deduped hit, initiator img).
+totalKB/imageKB are whole-page resource-timing sums in THIS build+environment and are NOT
+comparable to PROBIT's 798 KB / 706 KB figures (different throttling, different server,
+different asset state); recorded only to show they were captured, not as a counter-census.
+
+=> PROBIT headline "AVIF 21 KB preload + WebP 32 KB img, both fetchpriority=high, for one slot"
+did not reproduce: preload and picture source resolve to the SAME file; the WebP <img src> acts
+as an unsupported-format fallback that Chromium 153 does not fetch.
+
+=== 3. RESPONSIVE-SELECTION GAP (confirmed at source) ===
+js/gallery/main.js:
+  :12  PHONE_CARD_IDS = { p05, p06, p09, p12, p18 }
+  :28-31 phoneCardAvifFor(): src.replace(/\.webp$/, "-card.avif") — runtime string derivation
+  :41  wrapInPictureWithAvif(): builds <picture> + single-candidate AVIF <source> after JS
+       (applied to grid cards and lightbox)
+Consequences verified by grep over built HTML/JS:
+  - 6 assets img/gallery/*-card.avif exist on disk
+  - 5 of 6 have ZERO static filename references in HTML/JS (reachable only via the derivation
+    above) -> invisible to the preload scanner by construction, exactly as PROBIT argues
+  - no `sizes` attribute anywhere in gallery/index.html
+  - card <source> carries a single candidate: format negotiation, not responsive selection
+
+=== 4. ASSET-SET NUANCE (matters for the template-level fix) ===
+gallery-27-card.avif is NOT part of the phone-card family:
+  - static consumer: bento-torty/index.html:385 <picture> (plus docs/LHR JSON references)
+  - p27 was deliberately de-duplicated from p12 (data.js:56 comment) while remaining in gallery JSON-LD
+  - p27 is absent from PHONE_CARD_IDS
+A template srcset fix for the gallery phone variants must not fold gallery-27-card.avif into that family.
+
+=== 5. BOUNDARIES ===
+- One lab environment; no network throttling; desktop not probed for this pass.
+- PROBIT's medians (LCP 1056 ms, 798 KB, image 706 KB = 88% on /gallery/) were NOT re-derived.
+- Nothing executed from the product repo; census scripts live in /tmp only.
+- This file supports comments/comment-on-PROBIT-wave9-gallery-hero.md (challenge+confirm).
