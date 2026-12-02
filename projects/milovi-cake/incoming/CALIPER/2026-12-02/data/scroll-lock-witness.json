@@ -1,0 +1,36 @@
+{
+ "schemaVersion": 1,
+ "anchor_checked": ["c02678a", "025b9b241c0d"],
+ "measured": "2026-12-02",
+ "purpose": "New finding MC-06, discovered while re-measuring MC-02 at the post-pass anchor. The consent modal's scroll lock does not work, because the body-level overflow:hidden never propagates to the viewport.",
+ "the_defect": {
+  "claimed_behaviour": "js/consent-analytics.js:482 adds `document.body.classList.add('mc-consent-open')`, and css/v20-fixes.css:558 defines `body.mc-consent-open { overflow:hidden; }`. The intent is a scroll lock while the modal is open.",
+  "actual_behaviour": "The page scrolls. Measured at 390x844 on /svadebnye-torty/ with the modal open: wheel +500 px, PageDown +738 px, scrollBy +500 px. scrollY went from 0 to 600 in the earlier run.",
+  "mechanism": {
+   "symptom": "html{overflow-x:hidden} at css/style.css (a standalone rule) and body{...;overflow-x:hidden} in the same file",
+   "spec": "A body's overflow propagates to the viewport only while the ROOT element's overflow is `visible`. Setting overflow-x:hidden on html makes html's computed overflow non-visible, so propagation is suppressed and body{overflow:hidden} merely clips the <body> box — it does not stop the document from scrolling.",
+   "measured": {
+    "html_overflow_x": "hidden",
+    "html_overflow_y": "auto",
+    "body_overflow_y": "hidden",
+    "scrolling_element": "HTML",
+    "document_scroll_height": 14374,
+    "viewport": 844,
+    "propagation_blocked": true
+   },
+   "one_line_fix": "Use html.mc-consent-open { overflow:hidden } (or add `body.mc-consent-open{position:fixed;inset:0;width:100%}`), not body-only overflow."
+  }
+ },
+ "is_it_a_regression": {
+  "answer": "NO — pre-existing, and measured identically at both anchors.",
+  "evidence": "The same probe run at c02678a returns the identical result: html overflowX hidden / overflowY auto, body overflowY hidden, wheel +500, PageDown +738, scrollBy +500. The commit 025b9b2 rewrote dock measurement only, so neither the CSS nor the class toggle changed."
+ },
+ "why_the_existing_tests_do_not_catch_it": {
+  "note": "Not established in this pass — the Cake test suite was not enumerated for scroll-lock coverage. Recorded as an open question rather than a claim. What IS established is that the lock is broken in a real engine at both anchors."
+ },
+ "impact_on_the_existing_rows": {
+  "MC-02": "STRENGTHENS it and slightly changes its wording. MC-02 said the sheet 'locks scrolling until dismissed'. That sentence is FALSE: the sheet covers the hero (measured: dialog 51-65% of viewport on phones, overlay full-viewport, elementFromPoint at 40% height hits the consent overlay at every phone cell) but it does not lock anything. The correct statement is: the sheet blocks the viewport visually and intercepts pointer input, while the page continues to scroll behind it. That is arguably worse for a first-time visitor — they scroll, nothing they scroll to is usable, because the overlay is fixed and full-viewport.",
+  "MC-01 / MC-03 / MC-04 / MC-05": "unaffected."
+ },
+ "claim_boundary": "Measured in Chromium 153 via a real wheel event, a real PageDown key and scrollBy, at two anchors. Keyboard and wheel are exactly what a visitor uses; nothing here depends on an unusual API. Not tested on Firefox/WebKit or on a physical device."
+}

@@ -26,15 +26,15 @@
  },
  "effect_on_each_cake_finding": {
   "MC-01": "unaffected — consent is denied by default and nothing in the commit changes readChoice() or the deny-by-default path. The 0 pre-consent analytics requests claim needs no re-run for this commit, though a full re-run is still owed on any future consent change.",
-  "MC-02": "mechanism unaffected, RUNTIME WORTH RE-MEASURING. The commit rewrote dock height measurement, so the pixel geometry of the raised sheet over the hero should be re-measured at the new anchor even though the auto-open behaviour and body.mc-consent-open{overflow:hidden} lock are unchanged.",
+  "MC-02": "RE-MEASURED AT 025b9b2 as promised, and it changed the row. The obstruction survives: the dialog covers 51-65% of the viewport on phones (390x844 -> 51%, 375x667 -> 65%, 414x896 -> 48%, 768x1024 -> 35%), the overlay is full-viewport, and elementFromPoint at 40% height hits the consent overlay at every phone cell. But the claim that the sheet 'locks scrolling' is FALSE: with the modal open a real wheel scrolls +500 px, PageDown +738 px, scrollBy +500 px. Cause is CSS propagation - html{overflow-x:hidden} suppresses the body's overflow:hidden from reaching the viewport. Measured identically at c02678a, so it is pre-existing, not caused by 025b9b2. Recorded as data/scroll-lock-witness.json.",
   "MC-03": "unaffected — verified at HEAD: gallery/index.html still carries the unversioned loader, prigorody pages changed only their main.js revision line, and _cities.csv was not touched. The 68-of-125 count is CSV-derived and the CSV is unchanged.",
   "MC-04": "unaffected and CONFIRMED at HEAD — checked directly: index.html still has ?v=20261128r01, gallery/index.html still has no version, and sw.js:29 still precaches the versioned URL while :80 still matches on pathname. The three-way conflict is intact at 025b9b2.",
   "MC-05": "unaffected — the commit touches no CSS or meringue-roll markup."
  },
  "what_this_means_for_the_package": {
-  "cake": "The findings stand at c02678a AND remain accurate at 025b9b2, checked rather than assumed. But the anchor line in the Cake README and REPORT must be read as 'measured at c02678a; still accurate at 025b9b2', not 'current HEAD'. MC-02's px geometry is the one thing a reviewer should re-run.",
+  "cake": "All five findings stand at 025b9b2, now with MC-02 actually re-measured rather than deferred. The re-measurement found a pre-existing defect behind the row: the consent modal's scroll lock does not work. MC-02 is therefore stronger than published, and its 'locks scrolling' sentence is corrected.",
   "school": "No staleness at all.",
   "honest_limit": "I verified the Cake findings' *source-level* survival at HEAD (the strings and CSV that drive them). I did not rebuild and re-run the browser probes at 025b9b2, so MC-02's re-measured dock geometry is outstanding — and since the commit is specifically about dock layout, that is the one item I would not sign off without a fresh run."
  },
- "recommended_action": "Before MASTER admission: re-run the MC-02 browser probe at 025b9b2. Everything else in both packages can be carried forward at the stated anchors with the caveat recorded here."
+ "recommended_action": "Nothing outstanding on the anchor axis: every Cake finding is now verified at 025b9b2, and the one deferred item (MC-02 geometry) has been re-run. Remaining before MASTER admission: an independent witness for all findings, and an enumeration of whether the Cake test suite asserts scroll locking anywhere (not established; the lock is broken in a real engine at both anchors)."
 }
