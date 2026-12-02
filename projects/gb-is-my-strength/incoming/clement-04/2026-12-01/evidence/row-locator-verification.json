@@ -1,0 +1,32 @@
+{
+ "recorded_at": "2026-12-02",
+ "source_repo": "FedorMilovanov/gb-is-my-strength",
+ "product_ref": "090b890f59",
+ "why": "Две строки допуска ссылаются на файлы, которых нет среди 31 дословного свидетеля: одна — на файл продукта вне корпуса перелокализации, другая — на файл AuditRepo. Проверены отдельно, чтобы locator не оставался непроверенным.",
+ "rows": [
+  {
+   "id": "C4-06",
+   "file": "src/components/article-pilots/gill-part4/GillPart4HeaderHero.astro",
+   "checked_against": "product main 090b890f",
+   "observed": "«Даниэля Уитби» — 1 вхождение (строка 16)",
+   "counterpart": {
+    "file": "src/components/article-pilots/gill-part4/GillPart4ArticleBody.astro",
+    "observed": "«Дэниелу/Дэниелом» — 3 вхождения"
+   },
+   "also": {
+    "file": "src/components/article-pilots/gill-part4/GillPart4PageHead.astro",
+    "observed": "«Даниэль/Даниэля» — 3 вхождения (meta, OG, JSON-LD)"
+   },
+   "verdict": "подтверждено; фамилия «Уитби» в обоих файлах пишется одинаково, расходится имя"
+  },
+  {
+   "id": "C4-15",
+   "file": "projects/gb-is-my-strength/WORK_QUEUE.md",
+   "line": 153,
+   "checked_against": "AuditRepo main",
+   "observed": "строка 153 — запись GILL-SLUG-NUMBERING-LEGACY об инверсии номеров частей в URL",
+   "verdict": "подтверждено; в продукте файла WORK_QUEUE.md нет, поэтому строка помечена как источник AuditRepo"
+  }
+ ],
+ "gate": "verify-evidence.py проверяет, что каждый файл из locator строки допуска либо среди перелокализованных свидетелей, либо существует в этом репозитории, либо записан здесь с результатом проверки"
+}

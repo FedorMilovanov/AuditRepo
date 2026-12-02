@@ -258,6 +258,50 @@ def check_handoff_matches_evidence(errors):
                  f'{len(scripts)} recount scripts exist', errors)
 
 
+def check_row_locators_resolvable(table_rows, errors):
+    """Every file named by an admission row must resolve somewhere checkable.
+
+    Proved: two rows pointed at files no gate had ever looked at —
+    GillPart4HeaderHero.astro (a product file outside the 31 re-located
+    witnesses) and WORK_QUEUE.md (a file of this repository, cited as if it
+    lived in the product). A locator nobody can resolve is a locator nobody
+    has checked.
+    """
+    import re as _re
+    names = set()
+    for path in (HERE / 'locator-recheck.json',):
+        if path.is_file():
+            for rec in json.loads(path.read_text(encoding='utf-8')).get('records', []):
+                f = rec.get('file') or ''
+                if f and f != 'n/a':
+                    names.add(f)
+    jsonl = HERE / 'scripture-and-copy-findings.jsonl'
+    if jsonl.is_file():
+        for line in jsonl.read_text(encoding='utf-8').splitlines():
+            if line.strip():
+                f = json.loads(line).get('file') or ''
+                if f and f != 'n/a':
+                    names.add(f)
+    verified = {}
+    vr = HERE / 'row-locator-verification.json'
+    if vr.is_file():
+        for row in json.loads(vr.read_text(encoding='utf-8')).get('rows', []):
+            verified[row.get('file', '')] = row
+            verified[pathlib.Path(row.get('file', '')).name] = row
+    repo_root = INTAKE.parents[4] if len(INTAKE.parents) > 4 else None
+    pat = _re.compile(r'[\w./-]+\.(?:astro|mdx|tsx|ts|mjs|json|js|md)(?![\w])')
+    for row in table_rows:
+        for cited in pat.findall(row.get('locator', '')):
+            base = pathlib.Path(cited).name
+            if base in {pathlib.Path(n).name for n in names} or cited in verified or base in verified:
+                continue
+            if repo_root and (repo_root / cited).is_file():
+                continue
+            fail(f'{row["id"]}: locator cites {cited}, which is neither a re-located '
+                 f'witness, nor a file of this repo, nor recorded in '
+                 f'row-locator-verification.json', errors)
+
+
 def check_report_section_order(report_text, errors):
     """Top-level sections must read in numeric order.
 
@@ -370,6 +414,7 @@ def main() -> int:
     check_jsonl_against_table(table_rows, records, errors)
     check_handoff_exists(errors)
     check_handoff_matches_evidence(errors)
+    check_row_locators_resolvable(table_rows, errors)
     check_locator_recheck(records, errors)
     check_census_numbers(report_text, errors)
     check_article_like_split(report_text, errors)
