@@ -37,7 +37,7 @@ Most recently retired from here: `TLP-COMMAND-COMBOBOX-SEMANTICS` and `TLP-MOBIL
 
 | ID | Status | Current evidence | Required terminal outcome |
 |---|---|---|---|
-| `TLP-POEM-PICKER-OVERLAP-001` | ACTIVE · Product #659 | Production screenshots from #654 live diagnostic, both Lermontov and Yesenin at 1280×720; fixed closed picker covers Memory Places prose. Current candidate `94cd066b` adds independent overlapping-rect assertions and an open-menu witness; exact-head certification pending, not deployed. [W121/W126 evidence](../reverify/REVERIFY_c097f62_2026-12-02_memory-places-picker-overlap.md). | Exact-head Chromium/Android/iPhone Browser QA + Brand/route/verify/contracts/merge certification; resulting-main Pages; fresh production screenshots on both routes prove no overlap and return in biography. |
+| `TLP-POEM-PICKER-OVERLAP-001` | ACTIVE · Product #659 | Post-#654 production smoke at `main@cbcedf33` confirms 16/16 Museum authors and 30/30 images healthy; live 1280×720 Lermontov/Yesenin screenshots still show the closed picker on Memory Places, with Lermontov prose visibly obscured. Current candidate `613fa92a` is based on `cbcedf33` (23 ahead/0 behind), Draft; fresh exact-head certification not yet recorded. [W132 production evidence](../reverify/REVERIFY_cbcedf33_2026-12-02_post-deploy-museum-smoke.md). | Exact-head Chromium/Android/iPhone Browser QA + Brand/route/verify/contracts/merge certification; resulting-main Pages; fresh production screenshots on both routes prove no overlap and return in biography, with open/focused menu still operable. |
 
 ## 🟢 P3 — ОТКРЫТО (0)
 
