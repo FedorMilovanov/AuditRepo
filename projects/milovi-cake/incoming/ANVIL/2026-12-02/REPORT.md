@@ -201,6 +201,31 @@
     `deepContents.ts:3511`, single occurrence file-wide, inside `tech-choux`. Live-page halves of
     PROBIT's School claims remain single-source (host unreachable from sandbox).
 
+20. **PROBIT wave-11 phone validation: confirmed at source + runtime, one sub-claim corrected, fix
+    migration cost measured** (wave 12, anchor `025b9b2`): the rule is exactly
+    `phone.replace(/\D/g,'').length < 11` at `js/main.js:1145-1146` (homepage `sendFormWA`, declared
+    `:1138`, exported `:3369`, triggered by `index.html:1241` `novalidate` form) and `:838-839`
+    (cart `buildMessage`), both raising «Введите корректный номер телефона» and both composing
+    `https://wa.me/79119038886?text=…`. Markup confirms nothing reveals the rule: `#fphone`
+    (`index.html:1243`) and `#cphone` (`:1531`) carry `required`/`autocomplete`/`inputmode` but **no
+    `pattern`/`maxlength`/`minlength`**, and the form is `novalidate`. Runtime probe (390×844,
+    consent dismissed, `window.open` stubbed, wa.me/analytics aborted) reproduces PROBIT's table row
+    for row: `8911903888` and `9119038886` (10 digits) **REJECTED**; `00000000000`, `11111111111`,
+    `12345678901` (11), `891190388861` (12) and `+1 415 555 0100` (11) **ACCEPTED and FORWARDED**
+    with the digits in the message; controls `+7 911 555 44 33` and `8 (911) 903-88-86` accepted.
+    **Correction:** «two identical copies with no test» is inaccurate — four test sites exercise the
+    rule on both call sites (`cart-accessibility.spec.js:1356-1370` asserts the exact toast for
+    `'123'`, `:1329-1354` the positive control, `lead-handoff.spec.js:51-70` the homepage path on
+    `/` and `/prigorody/pushkin/`, `landing-smoke.spec.js:2653-2670` + `cart-pricing.spec.js:369`
+    using `'+7 000 000 00 00'`); what is untested is the **10-digit boundary**, impossible-number
+    acceptance as a problem, and non-Russian codes. **Addition:** applying PROBIT's proposed
+    normalisation to all 16 fill sites in `tests/` (4 distinct inputs) changes behaviour for exactly
+    one input — `'+7 000 000 00 00'` → reject(same-digit) at `cart-pricing.spec.js:369` and
+    `landing-smoke.spec.js:2656`, the latter being the recovery-panel assertion set — so the fix must
+    re-point those two sites or lose that coverage. Evidence:
+    `raw/anvil-phone-validation-crosscheck.txt`, `raw/anvil-phone-validation-probe.json`,
+    `raw/phoneprobe.mjs`; comment `comments/comment-on-PROBIT-wave11-phone-validation.md`.
+
 ## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
 
 - `03` desktop-LCP attribution → WORK_QUEUE research item with bisection recipe + upstream trace hint.
@@ -238,6 +263,7 @@
 | CINNABAR six candidates (#629) | read-only: all six now carry LATTICE's independent reproductions (5 at `025b9b2` + handoff-long via runtime calls); disposition stays with verifier synthesis | #632 comments |
 | KESTREL VCM "no VK lane at all" | resolved at source level (`13`): lane exists as production-grade code; recurring autonomous publishing excluded by design and CI-enforced (feed-quality meta-gate asserts no schedule/cron) — SABLE's narrowing confirmed and sharpened | `13` + raw census |
 | PROBIT Cake «41 % dead CSS» (`NOTES-WAVE2`) vs ANVIL A10 «53 %» | no conflict — three populations: PROBIT = single route `/`, **gzip**, matcher counting `:hover`/`:focus`/JS-toggled as live (their own «floors» caveat); A10 = 5-route union, raw bytes, interactions exercised; ANVIL cold coverage `/` = 62.5 % raw / 66.4 % gzip-proxy. State-union experiment (4 cold states) moves `/` 62.5 % → **62.2 %**, so theme/viewport is not the driver — the criterion is. Denominators corroborate the built artifact (`/` and gatchina 80.8 KiB gz −9 vs PROBIT 80.7/80.4; 9 stylesheet links / 8 unique). One basis mismatch isolated: `/dostavka-i-oplata/` 40.4 KB is **source**-based (`style.css` 212 386 B → 39.8 KiB) while the built/served file is 198 671 B → 36.3 KiB; on built bytes their own numerator gives 90.6 %, worse than stated. Prune input stays A10 | `15` + `raw/anvil-css-population-reconciliation.txt`, `raw/anvil-css-coverage-home-4state.json`, `raw/csscov-state.mjs` |
+| PROBIT wave-11 phone validation (`main.js:1146`/`:839`, «rejects the right number, accepts the impossible one», «two identical copies with no test») | confirm (2nd witness at source + runtime + markup: exact lines, exact toast, 10-digit `8911903888`/`9119038886` rejected while `00000000000`/`11111111111`/`12345678901`/12-digit/`+1 415 555 0100` accepted and forwarded; no `pattern`/`maxlength`, form `novalidate`) + challenge of one sub-claim (four test sites exercise the rule on both call sites; only the 10-digit boundary and impossible-number acceptance are untested) + addition (proposed normalisation flips exactly one existing test input, `'+7 000 000 00 00'`, at `cart-pricing.spec.js:369` and `landing-smoke.spec.js:2656` — the recovery-panel assertion set) | comment-on-PROBIT-wave11-phone-validation + `raw/anvil-phone-validation-crosscheck.txt` |
 | PROBIT Milovi School claims (`entityGraph.ts:92` hardcoded 158, `StatsBar.tsx:171` `target={100}`, two orthographies in one article, 155+2+1 = 158) | confirm (2nd witness, all exact at `9a0b52e`) + additions: drift mechanism (visible counter computed at `HomeApp.tsx:53 articles.length`, schema literal), `tech-choux` entry boundaries `deepContents.ts:3507–3639` with `panade` :3540 / `panande` :3546, the other four `panande` hits attributed (**:3419/:3480 are inside `tech-glossary-cap` — the glossary entry for the term itself**), `plunger pâte` = :3511 single occurrence; **line-number correction**: tooltip anchors are `ArticleView.tsx:67`/`:74`, not `:66/71`. PROBIT's live-page halves stay single-source (host unreachable) | `15` + `raw/anvil-school-probit-claims.txt` |
 | PROBIT hours/entity | confirm (2nd witness) | comment |
 | PROBIT gallery refutations | consistent with SAFFRON (different axis); no conflict | read-only |
