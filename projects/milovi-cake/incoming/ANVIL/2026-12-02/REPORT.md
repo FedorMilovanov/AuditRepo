@@ -74,7 +74,13 @@
     14 overrides, 7-property wrap matrix, 4 context removals, 5 combos, CDP matched-styles) show
     suppression is positional in the hero-subtree cascade and lifts under no audit-level intervention;
     wave-3 sheet matrix self-corrected as confounded. Root cause OPEN → upstream Blink paint-timing
-    lane. Impact: measurement/telemetry only.
+    lane. Impact: measurement/telemetry only. **Re-pinned at the new live head `025b9b2`**
+    (release.json moved mid-session; perf commit reworking scroll/dock JS): 3-case probe re-run on
+    a fresh `build_pages_artifact.py` artifact — desktop-1440 candidates again HEADER (168 ms) +
+    consent P (428 ms) with the hero `head_desktop.avif` complete/painted (naturalWidth 1440),
+    mobile-412 + meringue controls keep their IMG identities, 0 console errors
+    (`raw/anvil-lcp-repin-025b9b2.json`). CSS hashes unchanged at `025b9b2` → the A10 coverage
+    matrix also stands without re-run.
 13. **Milovi School corpus-in-bundle: May defect, fix verified at current head** (`12`): the May
     Drive snapshot's `dist` shipped the whole article corpus (1,284,015 B raw / 360,608 B gz chunk,
     18/20 sampled deepContents phrases verbatim) as a static import of both entry chunks — every

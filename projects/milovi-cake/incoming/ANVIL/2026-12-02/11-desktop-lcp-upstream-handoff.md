@@ -1,7 +1,11 @@
 # 11 — Handoff note: Chromium paint-timing investigation recipe for the desktop-LCP phenomenon (`03`)
 
 Class: **handoff / research recipe** (no new evidence; consolidates `03` batteries for an
-upstream-or-owner lane). Anchor: Product `main@c02678ae…`, Chromium 153.0.8010.0.
+upstream-or-owner lane). Anchor: Product `main@c02678ae…`, Chromium 153.0.8010.0. Re-pinned at the
+new live head `025b9b2` (perf commit reworking scroll/dock JS; release.json moved 2026-12-02
+evening): the phenomenon reproduces unchanged — desktop hero IMG painted but never an LCP
+candidate (`raw/anvil-lcp-repin-025b9b2.json`), so the handoff below targets the current
+production head as well.
 
 ## Phenomenon in one paragraph
 
