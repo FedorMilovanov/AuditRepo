@@ -310,6 +310,22 @@ if have_product; then
     fi
 fi
 
+# 17. §AP: of nine rules, how many can fail the build?
+#     mdx-structure-audit routes only two kinds to `errors`; the chain invokes it
+#     WITHOUT --strict, so the other seven can only write a line into a log. One
+#     of the two that can fail is the /\bмін\b/ rule §AO proved cannot match.
+#     Also checks each rule against the example printed in its own description:
+#     mixed-word-glue does not match «труженикаnister», the example its own desc
+#     gives, because the rule demands an UPPERCASE Latin letter after Cyrillic.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/mdx-audit-strict-gap.py") >"$OUT" 2>&1; then
+        pass "mdx-audit-strict-gap (7 of 9 rules warning-only without --strict; 2 error rules, 1 dead; 1 rule misses its own example)"
+    else
+        fail "mdx-audit-strict-gap (routing or example mismatch changed)"
+        tail -10 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

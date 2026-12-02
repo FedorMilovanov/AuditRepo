@@ -1701,3 +1701,55 @@ Four rules, four gates, all in the `ci:check` chain, all written to catch a spec
 
 **§AO6. Seventeenth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation · §AI a gate that checks one edge certifies half · §AJ a check nothing invokes is a comment with an exit code · §AK a gate must not manufacture its own reference point · §AL an experiment must prove the tree it runs on · §AM a verdict the shell discards is not a verdict · §AN a green light wired to nothing. **§AO: a gate with nothing to examine must fail — and a rule that cannot match its own subject is indistinguishable from a rule that finds nothing. Both are read as «clean», and both are the same sentence: the gate is reporting on a world where its subject does not exist.**
 
+
+## §AP — Nine rules, two of which can stop a release, and one of those is blind
+
+**§AP0. The question §AO did not ask.** §AO showed that `mdx-structure-audit.js` passes on an empty corpus and that one of its rules cannot match Cyrillic. Both are about *whether* a rule fires. This wave asks the arithmetic question: **of the rules that do fire, how many can change anything?**
+
+**§AP1. The routing.** The file declares **nine** `BAD_PATTERNS` and pushes every hit through one branch:
+
+```js
+if (kind === 'ukrainian-minute' || kind === 'spurgeon-typo') {
+  errors.push(msg);
+} else {
+  warnings.push(msg);
+}
+```
+
+The exit logic is `if (strict && (errors.length || warnings.length)) exit 1; if (errors.length) exit 1;` — and the chain invokes it as `node scripts/mdx-structure-audit.js`, **without `--strict`**.
+
+So: **seven of nine rules can only write a line into a log.** They cannot change the exit code, cannot fail `ci:check`, cannot stop a release. And of the two that can, one is `/\bмін\b/` — the rule §AO proved cannot match. **Eight of nine rules cannot stop a release, and one of those eight cannot even see its subject.**
+
+**§AP2. Measured, not argued.** A WARNING-class defect (`footnote-source-glue`) inserted into a complete `git archive` copy of the audited tree:
+
+```
+plain invocation    exit 0 | 71 files, 0 errors, 1 warnings    <- the finding is PRINTED
+with --strict       exit 1
+```
+
+The gate found it, printed it in full, and let the build pass. The script already implements the flag that would stop it. Nothing in `package.json` or any workflow asks for it.
+
+**§AP3. A third defect, in the same nine lines: a rule that does not match its own example.** Each rule carries its documentation in the source, including an example. Testing each rule against the example its own `desc` prints:
+
+```
+year-glue        «2016Франциск»    -> matches
+double-label     «Gillism Gillism» -> matches
+mixed-word-glue  «труженикаnister» -> DOES NOT MATCH
+```
+
+The rule is `/[а-яё][A-Z][a-z]/` — Cyrillic, then an **uppercase** Latin letter, then a lowercase one. The example is `труженикаnister`: Cyrillic «а», then lowercase «n». The rule catches `мирHello` and misses `труженикаnister`, which is precisely the shape its own description says it exists to find. The corruption this rule is named after does not produce capital letters — a splice happens mid-word.
+
+**§AP4. Scope, before it can be misread.** The corpus contains **zero** Cyrillic–Latin splices today: across 70 MDX files and 1.8 M characters there are **0** occurrences of a Cyrillic letter immediately followed by any Latin letter. So `mixed-word-glue` is not hiding damage now. Its defect is prospective: **when the corruption finally happens, the rule will not fire** — it will miss the lowercase form, which is the only form the description gives.
+
+**§AP5. What this is not, and what one line would do.** Not «the content is broken». The claim is about coverage arithmetic and about one wrong character class:
+
+- `--strict` is already implemented and would move all seven warning-class rules into the exit code. That is a one-word change in `package.json`.
+- `/[а-яё][A-Z][a-z]/` wants to be `/[а-яё][A-Za-z]{2,}/` (or its Unicode-boundary equivalent) to match the shapes it names.
+- `/\bмін\b/` wants a boundary that works for Cyrillic (§AO).
+
+All three are Product changes; Product is read-only for this audit (§K).
+
+**§AP6. Eighteenth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation · §AI a gate that checks one edge certifies half · §AJ a check nothing invokes is a comment with an exit code · §AK a gate must not manufacture its own reference point · §AL an experiment must prove the tree it runs on · §AM a verdict the shell discards is not a verdict · §AN a green light wired to nothing · §AO a gate with nothing to examine must fail. **§AP: a rule that cannot change an exit code is a sentence in a log — and a rule that does not match the example in its own description is a rule whose author never ran it against that example. Nine rules; two can stop a release; one of those two cannot see.**
+
+**§AP7. And a note about this wave's harness.** The sandbox was reset between waves: `/home/user/gbs` disappeared, the local branch ref fell back to the base commit, and Product had to be re-provisioned. The package was intact and already pushed (`410687f`). Product was re-cloned read-only and re-verified at `b3b054c31` / corpus `759c5380ced6c54c` before any number above was taken, and `verify-all.sh` was run with `PRODUCT_ROOT` pointed at the restored tree. One of my own instruments also lied to me this wave: the routing parser counted `kind === 'footnote-source-glue'` from an unrelated `BAD_PATTERNS.find(...)` lookup 25 lines above the push branch, and reported **3** ERROR rules where there are **2**. The arm failed on my own miscount, which is how it was caught.
+

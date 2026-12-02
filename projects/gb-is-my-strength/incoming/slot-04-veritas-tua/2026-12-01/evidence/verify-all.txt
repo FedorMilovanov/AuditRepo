@@ -16,6 +16,7 @@
   PASS  workflow-pipefail-swallow census (94 piped run-blocks, 1 without pipefail; reproduction: workflow-pipefail-swallow.txt)
   PASS  workflow-dead-command-swallow (2 steps green over a command that always exits 2; replacement verified absent)
   PASS  mdx-audit-empty-corpus (0 files -> «passed»/exit 0; /\bмін\b/ rule dead, literal rule alive and exit 1)
+  PASS  mdx-audit-strict-gap (7 of 9 rules warning-only without --strict; 2 error rules, 1 dead; 1 rule misses its own example)
 == Checks that need Product on disk ==
   PASS  surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
   PASS  glyphguard.py (shipped rule reproduces 23/2/25 — exit code, not a print)

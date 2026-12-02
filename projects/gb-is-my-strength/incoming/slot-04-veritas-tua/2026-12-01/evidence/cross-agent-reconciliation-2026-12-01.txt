@@ -2549,3 +2549,62 @@ ALSO THIS WAVE, AND IT WAS MY OWN ERROR TWICE:
 STATUS: Product read-only at b3b054c31 (corpus 759c5380ced6c54c), 0 tracked
 changes, 0 untracked residue. verify-all.sh 18/18 PASS, 0 skipped — check 16 is
 the §AO stand (empty corpus -> «passed»; dead rule vs live rule).
+
+AP0. THE QUESTION §AO DID NOT ASK. §AO showed a gate passing on an empty corpus
+    and a rule that cannot match. This wave asks the arithmetic: of the rules that
+    DO fire, how many can change anything?
+
+AP1. THE ROUTING. Nine BAD_PATTERNS, one push branch:
+        if (kind === 'ukrainian-minute' || kind === 'spurgeon-typo') errors.push(...)
+        else warnings.push(...)
+    Exit logic needs `strict` for warnings; the chain runs WITHOUT --strict
+    («node scripts/mdx-structure-audit.js» in package.json). So SEVEN of nine
+    rules can only write a line into a log. Of the two that can fail, one is
+    /\bмін\b/ — the rule §AO proved cannot match. EIGHT of nine cannot stop a
+    release, and one of those eight cannot see its subject.
+
+AP2. MEASURED. A WARNING-class defect (footnote-source-glue) in a full git
+    archive copy:
+        plain        exit 0 | 71 files, 0 errors, 1 warnings   <- finding PRINTED
+        --strict     exit 1
+    The gate found it, printed it, and let the build pass. The flag that would
+    stop it is already implemented and nothing asks for it.
+
+AP3. A THIRD DEFECT IN THE SAME NINE LINES. Each rule documents itself with an
+    example; testing each rule against its own example:
+        year-glue       «2016Франциск»    matches
+        double-label    «Gillism Gillism» matches
+        mixed-word-glue «труженикаnister» DOES NOT MATCH
+    /[а-яё][A-Z][a-z]/ demands an UPPERCASE Latin letter after Cyrillic; the
+    example has lowercase «n». The rule catches «мирHello» and misses the shape
+    its own description is about — a splice happens mid-word and produces
+    lowercase.
+
+AP4. SCOPE. The corpus has ZERO Cyrillic–Latin splices today: 0 occurrences of a
+    Cyrillic letter immediately followed by any Latin letter across 70 MDX files
+    and 1.8M characters. So the rule hides nothing now; the defect is prospective
+    — it will not fire when the corruption finally happens.
+
+AP5. THREE ONE-LINE PRODUCT CHANGES (none made, §K): --strict in package.json;
+    /[а-яё][A-Za-z]{2,}/ instead of /[а-яё][A-Z][a-z]/; a Cyrillic-safe boundary
+    instead of /\bмін\b/.
+
+AP6. THE RULE, EIGHTEENTH FORM. … §AO a gate with nothing to examine must fail.
+    §AP: a rule that cannot change an exit code is a sentence in a log — and a
+    rule that does not match the example in its own description is a rule whose
+    author never ran it against that example. Nine rules; two can stop a release;
+    one of those two cannot see.
+
+AP7. THE SANDBOX WAS RESET BETWEEN WAVES. /home/user/gbs disappeared, the local
+    branch ref fell back to the base commit, and Product had to be re-provisioned.
+    The package was intact and already pushed (410687f). Product was re-cloned
+    read-only and re-verified at b3b054c31 / corpus 759c5380ced6c54c BEFORE any
+    number above was taken; verify-all.sh was run with PRODUCT_ROOT pointing at
+    the restored tree. My own routing parser also lied: it counted
+    `kind === 'footnote-source-glue'` from an unrelated BAD_PATTERNS.find() lookup
+    25 lines above the push branch and reported 3 ERROR rules where there are 2.
+    The arm failed on my own miscount, which is how it was caught.
+
+STATUS: Product read-only at /tmp/gbs, b3b054c31, corpus 759c5380ced6c54c, 0
+tracked changes, 0 residue. verify-all.sh 19/19 PASS, 0 skipped — check 17 is
+§AP (routing arithmetic, the strict gap, and each rule against its own example).
