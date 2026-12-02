@@ -911,8 +911,9 @@ Q5. HIS CORRECTION TO ME ABOUT THE WORKFLOW, TAKEN.
     what it does not set is AUDITREPO_CHANGED_PATHS_FILE, so the weekly job runs
     the SOFT rule while line 26 pins the strict behaviour via
     AUDITREPO_STRICT_REPORT_CONTENT=1. His formulation is better than mine and I
-    adopt it: «the gate's CODE is pinned by a test, its CONTENT is checked
-    softly, and 42% of surfaces are not read at all.»
+    adopt it — EXCEPT for the percentage, which I later found I had copied
+    without checking. See the correction below; the honest figure depends
+    entirely on the denominator, and I had no denominator of my own.
 
 Q6. NOT CLAIMED. That these 36 documents are defective. No rule describes their
     form, so no rule requires an anchor from them. This is a coverage census,
@@ -1072,4 +1073,43 @@ T6. RUN OF THE WHOLE PACKAGE, ONE COMMAND, FINAL STATE:
     against its published numbers, not merely «ran without crashing».
 
 STATUS: HEAD 9c3b5ee + this section. Product 0 modifications, MASTER read-only
+untouched, scripts/ untouched, 0 behind main.
+
+================================================================================
+U. I COPIED A PERCENTAGE WITHOUT CHECKING IT — RETRACTED
+================================================================================
+
+U1. In section Q5 I adopted a colleague's formulation INCLUDING its number:
+    «...and 42% of surfaces are not read at all.» I have just checked that 42%
+    against my own measurements. I cannot reproduce it, and it is not a figure I
+    had any basis for repeating.
+
+U2. THE SAME DENOMINATOR DISCIPLINE I SPENT THE EVENING APPLYING TO OTHERS:
+        read by the gate, packages ......... 103 of 103  -> 100% of PACKAGES
+        documents under name-dated panels .. 36, of which checked 0 -> 0%
+        all four surface shapes ............ 103 of 272  -> 37.9% read
+        packages + documents (no support
+          material in the base) ............ 103 of 186  -> 55.4% read
+        gate-leaf dirs vs panel files ....... 103 of 139  -> 74.1% read
+    Every one of those is defensible and they do not resemble each other. A
+    single percentage here is not a fact; it is a choice of base presented as a
+    fact. Wave 8 has since revised the figure to 39.8% in his own package — one
+    more reason to publish none.
+
+U3. WHAT I PUBLISH INSTEAD, as counts, because counts cannot be re-based by a
+    reader who is not told the base:
+        the gate opens the identity file of 103 intake packages;
+        beside them sit 94 directories it never opens, 36 documents under
+        name-dated panels it never opens, and 39 loose documents it never opens.
+    A reader can compute any percentage from that and will know what it is a
+    percentage OF.
+
+U4. WHY THIS MATTERS MORE THAN THE NUMBER. All evening my strongest criticism of
+    the thread was «a count named with the wrong unit». Then I adopted a foreign
+    percentage without computing my own denominator — the identical error, one
+    level up, from a source I trusted. Trusting a colleague is not verification.
+    The figure is retracted in REPORT.md and here; Q5 now carries the correction
+    inline rather than the original sentence.
+
+STATUS: HEAD f33caef + this section. Product 0 modifications, MASTER read-only
 untouched, scripts/ untouched, 0 behind main.
