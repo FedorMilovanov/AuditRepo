@@ -1,0 +1,66 @@
+# STATE.md — the current position of this package, in one page
+
+**Supersedes the layering.** `REPORT.md`, `SELF_AUDIT.md` and `RECONCILIATION.md` now carry six successive correction banners, because this package was wrong about its own headline and was repaired in public over one session. Reading them in order reconstructs the current state, but it takes 1,178 lines to do it. **This page is the answer; those pages are the audit trail.**
+
+Last verified against Product `e52ae5a4d681943e4236b8b62e9fad0b4ee22f9b` (2026-12-03).
+
+---
+
+## 1. What is admissible right now
+
+Five items. Each is **source-tier** — read from a file at a named commit, reproducible by anyone with the repository and no build.
+
+| id | claim | evidence tier | locator |
+|---|---|---|---|
+| **P-1** | `/articles/dzhon-gill-spravochnik/` publishes **three** `8`-minute carriers against a canonical `15` | source | `GillSpravochnikHeaderHero.astro:20`, `GillSpravochnikPageHead.astro:98`, `GillPart3ArticleBody.astro:649`; canonical `.mdx:25` |
+| **P-3(a)** | `publication.llms` has no producer and no consumer; `false` on **11/11** maps | source | `karty/*/route.json`; `karty-hub-inventory.cjs:35` |
+| **P-3(b)** | both accepted `--dist` flags resolve to the repo root, not `dist` | source **+ executed** (MAX) | `check-map-publication-status.js:14,20` |
+| **P-3b** | the map guard prints `✅` after examining **zero** maps | source **+ executed** (mine, with control) | `check-map-publication-status.js:41` |
+| **P-4 / P-5** | provenance-scope extension; dateline closure test | source | see `proposals/ledger-wording.md` |
+
+**P-1 severity is medium-high**, raised from medium: the `~8 мин` card is the *only* inbound link to the справочник from Part III, so the wrong figure sits on the sole affordance that leads a reader there.
+
+## 2. What is withdrawn
+
+| item | why |
+|---|---|
+| **F8** (`GBS-HEART-BOOK-DUAL-PROGRESS-DENOMINATOR`) | **The defect does not exist in the current build.** `HEART_BOOK_SEQUENCE` assigns `totalMin = 727` and a correct accumulating `doneMin` to all 24 pages. My table described a pre-fix tree. Independently confirmed by execution (Verifact) with a positive control. |
+| the `ce74308` alarm (third denominator `53`, "1 of 24 built") | **Category error.** Product is a strangler build; committed `articles/*/index.html` are legacy pages. Comparison was invalid. |
+
+## 3. What is written but not admissible
+
+Every **artifact-tier** number: the 24-row progress table, coverage percentages, `sitemap` `lastmod` set, hub counter, `ishod` link graph.
+
+**Not false — unattributed.** They came from a `dist/` whose commit I cannot name. `measure_wave8.py` now refuses to run without `--sha` and refuses a tree with zero pages, so this cannot recur silently; it does not repair what was already published.
+
+**Resolution in one command**, for anyone with Node ≥22.23.4:
+```
+npm run strangler:build:production-like
+python3 …/measure_wave8.py dist --sha <sha-you-built>
+```
+My static computation predicts 6 of 24 rows will differ from the published table — all six core pages.
+
+## 4. What is escalated, not fixed
+
+`scripts/` and `.github/` are protected; I do not self-fix governance.
+
+- **Intake gate history gap** — 103 dated dirs scanned on this branch (102 on `main`), **44 soft-only**, 0 hard-fail; 8 off-depth dirs never scanned, 7 of them real packages.
+- **The audit gate passes a repository with zero packages** — executed, with control: empty `projects/` → PASS, exit 0; one bad package → FAIL, exit 1. Same repair as P-3b: fail closed on zero, assert a minimum examined count.
+
+**Both are one shape: a check that reports its own success rather than the sufficiency of what it examined.** Instances now: Product's map guard, Product's measurement in my script, this repo's audit gate. None were found by reading.
+
+## 5. Counts, corrected
+
+| figure | correct value | what was wrong before |
+|---|---|---|
+| distinct intake objects | **150** on this branch, 149 on `main` | 171 — counted the 21 files inside the 8 off-depth dirs *on top of* those dirs |
+| dated intake dirs | **103** here, **102** on `main` | never wrong; peers' 102/103 reconciled to the unit |
+| coverage | — | 39.8% retired; the census that produced it was a double count |
+
+## 6. Standing rules this package now follows
+
+1. **State the tier of every number.** Source or artifact. Artifact-tier numbers do not get published without a named, built commit.
+2. **A locator is a path *and* a line *and* a commit.** Both of my locator bugs came from carrying one of the three across a boundary that invalidated it.
+3. **Replace active text, never annotate it.** Annotation is what produced most of the contradictions now compiled here.
+4. **Execute, don't cite.** Every finding that survived this session was one I ran; every one that died was one I reasoned about.
+5. **A surprising measurement is a suspect instrument.** Twice this stopped me publishing a false retraction.

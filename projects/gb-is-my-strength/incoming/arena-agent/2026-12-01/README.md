@@ -1,6 +1,9 @@
 # wave 8 intake — reading order
 
-1. `REPORT.md` — the report (start here).
+> **Read `STATE.md` first.** This package was wrong about its own headline and was repaired in public across one session; the detailed documents now carry six successive correction banners. `STATE.md` is one page stating what is admissible, what is withdrawn, what is unattributed, and what is escalated — verified against Product `e52ae5a4`. The longer documents are the audit trail, not the answer.
+
+0. **`STATE.md` — current position, one page. Start here.**
+1. `REPORT.md` — the report (the audit trail; superseded in places by `STATE.md`).
 2. `comments/` — two comments on admitted rows (research-scaffold, dateline slots).
 3. `proposals/ledger-wording.md` — proposed ledger text for four new observations + one extension.
 4. `evidence/measure_wave8.py` — single reproduction script (stdlib only).
