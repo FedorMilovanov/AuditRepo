@@ -11,6 +11,18 @@ These are **proposals**; admission, arithmetic and terminal disposition belong t
 >
 > The guard walks `gill-spravochnik/**` (`filesUnder`, `:41-53`) but its denylist stores the **prefixed** literal `'Экзегеза и Троица · 8 мин'`, so the bare `⏱ 8 мин` byline is not covered; `SITE_CONFIG.page.readingTime` is never asserted; `gill-part3/` is outside the scan; and there is no rendered-DOM assertion. Coverage gap, not blindness.
 >
+> **Sharpened 2026-12-02T18:10Z — the `~8 мин` card is the only way in.** At Product `090b890f`, every inbound link to `/articles/dzhon-gill-spravochnik/` from the Part III page goes through a single `gbs2-next-card` in `GillPart3ArticleBody.astro:649`, whose eyebrow reads *«Дальше по серии · 6 из 6 · ~8 мин»*. There is no other reference to the справочник anywhere in `gill-part3/`. So the wrong figure sits on the **only affordance** that takes a reader to the page — it is not a second-order inconsistency in a footer, it is the link text that decides whether the page gets opened. That raises severity from *medium* to **medium-high** and gives the repair an obvious target.
+>
+> **Carriers re-verified by direct read at `090b890f`** (my earlier count was three; the full set on the справочник itself is four, plus this inbound card):
+>
+> | carrier | value | file |
+> |---|---|---|
+> | byline `⏱` | **8** | `gill-spravochnik/GillSpravochnikHeaderHero.astro:20` |
+> | JSON-LD `readingTime` | **8** | `gill-spravochnik/GillSpravochnikPageHead.astro:98` |
+> | incoming card eyebrow | **8** | `gill-part3/GillPart3ArticleBody.astro:649` |
+> | inbound card on the Part III page `~71` / outbound `~8` | — | same line; the `~71` is Part III's own, correct |
+> | canonical | **15** | `src/content/articles/dzhon-gill-spravochnik.mdx:25` |
+>
 > `/articles/diotrefy-nashego-vremeni/` is **NOT** part of this row: its legacy `15/15` and canonical `35/35` both derive 100%, so it carries no reader-visible effect. It serves as a negative control.
 >
 > Evidence: `incoming/arena-agent/2026-12-01/REPORT.md` §1, `artifacts/evidence.json → reading_time`.

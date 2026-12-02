@@ -27,11 +27,11 @@
 |---|---|
 | Existing MASTER row | **none.** Nearest is `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` — a different policy (provenance, not minutes). Not a fit. |
 | Disposition requested | **NEW candidate, coordinator admission.** Systems 23 → 24 only if admitted. |
-| Exact locators | `GillSpravochnikHeaderHero.astro:20` (`⏱ 8 мин`); four 15-carriers on the same page; `data/series.json` part `dzhon-gill-spravochnik` `readingTime: 15`; `dzhon-gill-spravochnik.mdx` `readingTime: 15` |
+| Exact locators | **Three 8-carriers, not one (re-verified by direct read at `090b890f`):** `gill-spravochnik/GillSpravochnikHeaderHero.astro:20` (`⏱ 8 мин` byline); `gill-spravochnik/GillSpravochnikPageHead.astro:98` (`readingTime: 8` in JSON-LD); `gill-part3/GillPart3ArticleBody.astro:649` (`~8 мин` on the **inbound card**). The inbound card is the *only* link to the справочник from the Part III page and reads «Дальше по серии · 6 из 6 · ~8 мин». Canonical `15` at `src/content/articles/dzhon-gill-spravochnik.mdx:25`. Previously:  `GillSpravochnikHeaderHero.astro:20` (`⏱ 8 мин`); four 15-carriers on the same page; `data/series.json` part `dzhon-gill-spravochnik` `readingTime: 15`; `dzhon-gill-spravochnik.mdx` `readingTime: 15` |
 | Independent witnesses | **#610 G3-02** (5-carrier table + guard mechanism), **#606 C4-16** (catalog card) |
 | Evidence tier | artifact (`dist`) for the carriers; source for the guard |
 | Next single owner | **coordinator** (admission), then Product editor for one literal |
-| Closure criterion | rendered byline equals the canonical value on `dist`, **and** a guard assertion reads the rendered byline rather than the legacy mirror — the invariant #610 named |
+| Closure criterion | **Sharpened 2026-12-02T18:10Z — three assertions, because there are three carriers.** (i) rendered byline equals canonical `15`; (ii) JSON-LD `readingTime` equals `15`; (iii) **every inbound card's minutes text equals the target page's canonical value** — this is the one a byline-only repair would miss entirely, and it is the only affordance that leads a reader to the page. Plus the guard must read the **rendered** page, not the legacy mirror, and `gill-part3/` must be inside its scan (it currently is not) — the invariant #610 named. |
 
 ## B. Diotrefy 15-vs-35 — **NON-DEFECT, stale legacy carrier** (reclassified 2026-12-02T00:20Z)
 
