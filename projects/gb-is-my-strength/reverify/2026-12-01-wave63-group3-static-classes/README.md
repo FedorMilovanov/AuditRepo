@@ -85,21 +85,58 @@ No ownership found in `verified/` or `WORK_QUEUE.md`.
 
 ---
 
-## Correction: the class counts in this file were never consistent
+## Correction: the class counts in this file
 
-The prose above originally read **"nine static classes ... Six measured clean"**. Neither number is
-supported by anything in this directory, and both contradict the table, which has **ten** rows and
-marks **all ten** as clean. The same commit that created this file (`c6170b3`) enumerates ten clean
-items in its message body — the same ten as the table.
+The prose above originally read **"nine static classes ... Six measured clean"**. My first correction
+of this section called both numbers unsupported. **That was wrong, and this replaces it.**
 
-Where the six could have come from: exactly **six** rows have the extent `114 pages` (heading skips,
-duplicate `id`, `og:url`/`twitter:url`, `<html lang>`, accessible name, duplicate `<title>`). So
-"six" plausibly counted the 114-page-scoped classes, not the clean ones. That reading is a
-correspondence in the data, not a recovered intent — I did not verify which sense was meant.
+### "Nine" is correct and recoverable
 
-"Nine" has no counterpart I can find: ten rows, ten items in the commit body, nine appears nowhere
-else in the repository. It is unexplained, and I have left the arithmetic alone rather than
-reverse-engineer a partition to make it fit.
+The prose is internally consistent. It says six clean, then names three findings
+(`articleSection`/G3-09, schema `headline` vs `<h1>`/G3-08, and the anchor-without-href pattern):
+
+```
+6 clean + 3 findings = 9  = "nine static classes"
+```
+
+So nine was never an error. What is wrong is the **commit subject** of `c6170b3`:
+`"6 clean, 3 findings, 1 wave-level"` adds the wave-level finding as a fourth item, but that
+wave-level finding *is* the anchor-without-href already listed as finding #3. The subject
+double-counts it: 6+3+1 = 10 against a true 6+3 = 9.
+
+### The real discrepancy is in the table, not the prose
+
+The table has **ten** rows and marks **all ten** as clean (`0`, `0 broken`, `0 missing alt`). The
+prose claims **six** clean. Under either reading of which six were meant — the six rows whose extent
+is `114 pages`, or simply the first six rows — the table marks **four rows clean that the prose does
+not count**.
+
+Four rows in that table have extents other than `114 pages`: in-page `href="#id"` (3 456 anchors),
+`<img>` alt coverage, relative `<img src>` (324 of 390), and `datePublished`/`dateModified`
+ordering. That is exactly the size of the discrepancy, but I have not established that these four are
+the uncounted ones — see the next point, which argues one of them belongs to a different measurement.
+
+### One row is provably from a different set
+
+`datePublished`/`dateModified` ordering was measured in commit `c3e449c`, **"four more classes
+measured clean"**, which landed *before* `c6170b3`. Those four went into `REPORT.md` §2, and three
+of them are **not** in this table at all:
+
+- `mainEntityOfPage` vs canonical (0 of 114 disagree; first pass reported 1125 by comparing
+  Organization/WebSite `@id` against page canonicals)
+- schema `image`/`logo` — 171 URLs, all resolving to a file in `dist`
+- `<loc>`/`<link>` across both feeds and both sitemaps — 194 entries, all resolving
+
+So this table borrows one class from a four-class set and leaves its three siblings in `REPORT.md`.
+That is the verifiable defect: the table is not a record of one wave's six clean classes, it is an
+amalgam, and it does not say so.
+
+### What I am not claiming
+
+I am not claiming the underlying measurements were wrong — I cannot re-run them without Product.
+I am claiming the **accounting** does not add up: six claimed, ten marked, and one row imported
+from a neighbouring set without attribution. This is the same class of defect as everything else in
+this wave, applied to my own summary.
 
 ## Reproducibility of the numbers above
 
