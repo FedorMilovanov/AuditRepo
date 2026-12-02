@@ -18,7 +18,7 @@ This section supersedes the historical source SHA, active-row counts, and worker
 
 - `TLP-POEM-PICKER-OVERLAP-001`, owner Product #659, remains **OPEN P2**.
 - Fresh production screenshots prove the closed floating picker still paints over Memory Places prose on Lermontov and remains visible on Yesenin. The Lermontov crop visibly shows prose continuing behind the button.
-- Current #659 candidate at last readback: `613fa92ae115fba970cb8ad9ee9386c8fe89f0c2`, base `cbcedf33`, 23 commits ahead / 0 behind, Draft. It awaits fresh exact-head checks. The new alpha test waits for native image decode; geometric overlap and open-menu assertions remain.
+- Current #659 candidate at latest readback: `cb29e7bf5b04e7e5b2f8b4a54e228b514e12f72b`, base `cbcedf33`, 24 commits ahead / 0 behind, Draft. The CSS adds a short close transition and disables it under `prefers-reduced-motion`; the native image decode wait and geometric overlap/open-menu assertions remain. This exact head has zero check runs/suites/Actions runs at the latest readback; no prior SHA certifies it.
 - Do not close this P2 on Museum smoke alone. Require exact-head Chromium/Android/iPhone Browser QA, route, Brand, verify, contracts, Gitleaks and merge certification; then resulting-main Pages and fresh Lermontov/Yesenin production screenshots proving no overlap, picker return in biography, and operability of an already-open/focused menu.
 
 ### Current Product PR order and conflicts
