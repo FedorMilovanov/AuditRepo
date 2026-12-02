@@ -21,7 +21,7 @@ AGENT N - VISUAL VERIFICATION
 
 - **MISSION FUNCTION:** REVIEWER или EXECUTOR — по фактической задаче.
 - **MISSION / OUTCOME:** проверить указанный пользовательский путь и связанные UI-состояния на реальном rendered interface; выявить визуальные, геометрические, структурные и интерактивные дефекты, затем выдать точные findings и при разрешении исправить подтверждённые причины.
-- **METHOD / QUALITY REFERENCE:** FedorMilovanov/gb-is-my-strength/docs/ATLAS-VISUAL-QA-MARATHON-PROTOCOL-2026-08-02.md. Перенести применимые четыре evidence-класса (structural, geometry, visual, interaction), macro/micro viewport coverage, edge sweep, inventory-based click/keyboard/touch и exact-head final gate. Не переносить map-specific географию, маршруты и гидрографию на другой продукт.
+- **METHOD / QUALITY REFERENCE:** [ATLAS Visual QA Marathon Protocol](https://github.com/FedorMilovanov/gb-is-my-strength/blob/main/docs/ATLAS-VISUAL-QA-MARATHON-PROTOCOL-2026-08-02.md). Перенести применимые четыре evidence-класса (structural, geometry, visual, interaction), macro/micro viewport coverage, edge sweep, inventory-based click/keyboard/touch и exact-head final gate. Не переносить map-specific географию, маршруты и гидрографию на другой продукт.
 - **SCOPE:** указать конкретные страницы/компоненты/flows, viewport/theme/state и точный baseline.
 - **DELIVERABLE / ACCEPTANCE:** отдельно TECHNICAL PASS и VISUAL/ART PASS; реальные просмотренные screenshots, geometry/interaction evidence, findings с reproduction и точный tested SHA. Не выдавать один desktop screenshot или зелёный CI за полную визуальную приёмку.
 
