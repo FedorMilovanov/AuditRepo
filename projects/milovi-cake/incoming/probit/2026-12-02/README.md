@@ -63,6 +63,10 @@ below infers commercial results.
 | `05-meringue-roll-hero-390.png` | hero served `meringue_roll-hero-m.avif` vs `width=960 height=1080` hints |
 | `06-gatchina-390.png` | suburb landing at 390 (payload uniqueness spot-check) |
 | `07-wedding-1440.png` | `/svadebnye-torty/` at 1440 |
+| `08-mobile-cart-badge-on-veiled-dock-390.png` | wave 2: saved basket `1`, dock veiled at `y=864`, `scrollY=0` |
+| `09-mobile-dock-revealed-390.png` | wave 2: same session at 700 px, dock visible with badge `1` |
+| `10-meringue-roll-first-viewport-cta-390.png` | wave 2: the only above-the-fold CTA on `/meringue-roll/` |
+| `NOTES-WAVE2.md` | raw wave-2 measurements, harness flags, and the do-not-reuse list |
 
 ## Post-anchor recheck — Product moved once while this wave was written
 
@@ -83,3 +87,74 @@ merged 2026-12-02T17:52:20Z, `fix(perf): eliminate redundant scroll and dock lay
 Pull request #631 is open against AuditRepo `main@5b59db0` (the same base this branch was
 cut from), reports `MERGEABLE`, and is intake-only: no shared file, no `verified/MASTER_BUG_MATRIX.md`
 row, no `WORK_QUEUE.md` entry and no Product change is touched.
+
+## Wave 2 addendum (same intake folder) — payload & navigation, measured on a gzip mirror
+
+Wave 1 measured the *uncompressed* static clone (`python -m http.server`), which is a wire
+upper bound, not page weight. For wave 2 I ran a second mirror on `:8081` that gzips text
+types at level 9 and leaves media identity — the GitHub-Pages policy — and repeated the
+cold-cache runs. Corrected numbers, each a median of 3 runs at 390×844 DPR2, Slow-4G
+(1.6/0.75 Mbps, 150 ms RTT), CPU ×4, `Network.setCacheDisabled`:
+
+| Route | LCP (gzip mirror) | wire | same route, uncompressed clone |
+|---|---:|---:|---:|
+| `/` | **1700 ms** | 472 KB | 4188 ms / 1376 KB |
+| `/meringue-roll/` | **1376 ms** | 358 KB | 3172 ms |
+| `/prigorody/gatchina/` | **1428 ms** | 600 KB | 3868 ms |
+
+On this profile the owner's current headline budgets are met with margin: `LCP ≤ 2500 ms`
+on both routes that `MC-MOBILE-PERF-BUDGET-001` names, `TBT`-proxy long-task total
+0.9–1.2 s on `/` and 0.2–0.5 s on `/meringue-roll/`. This is **lab, warm edge, no CDN
+difference** — it does not close the CrUX half of that residual, but it does mean the
+"LCP 4.3 s" figure from the raw clone must not be quoted as production.
+
+### 1.6 CSS the page cannot use (new)
+- `/` transfers **80.7 KB gzip** of CSS across **9** `<link rel=stylesheet>`; **1478 rules
+  never match** → 33.2 KB gzip (≈41 %) describe selectors absent from this route.
+- `/dostavka-i-oplata/` is the extreme: it loads `style.css` (39.8 KB gz) for a page whose
+  entire live rule set compresses to **5.8 KB** — 1650 of 1823 rules never match (≈86 % of
+  its CSS bytes).
+- `/prigorody/gatchina/` 1701 never-matching rules → 37.7 KB of 80.4 KB (≈47 %).
+- Method caveat: `:hover`/`:focus`/JS-toggled states count as live, so these are **floors**.
+  Both wave-1 "dead rule" observations (`.header-cart-btn` 44×44, `.bottom-nav`) are
+  instances of the same structural fact: seven override stylesheets, 3443 rules, 2882 unique
+  selectors, 369 selectors declared in ≥2 files, 83 in ≥3, 571 `!important` in
+  `premium-overrides.css` alone.
+
+### 1.7 A performance lead that did not survive scrutiny (recorded so nobody re-chases it)
+The homepage ships a `<picture>` under a `.hero-art` wrapper whose single `<source>` has no
+`media`, which looks like a mobile rule being shadowed. It is not: `.hero-art{display:none}`
+outside `@media (max-width:768px)`, so on a phone the wrapper is shown and the source is the
+**only** candidate. Measured: exactly one hero image request on `/` at 390
+(`hero-poster-cake.webp`, start 217 ms, end 1553 ms), no `head_desktop.avif` at phone
+widths (its preload is correctly `media="(min-width:769px)"`). No finding.
+
+### 1.8 LCP element and CLS on `/` (new precision)
+LCP element is `img` — `img/hero-poster-cake.webp`, 790×1087 intrinsic, box 390×537 at
+`y=0`, `fetchpriority=high`, explicit `width`/`height`. FCP ≈ LCP (1400 vs 1700 ms median),
+i.e. the only remaining gap is the hero image itself. CLS 0.0099 from **2** shifts, the
+second at 2489 ms moving `.hero-actions`, `.hero-features`, `.hero-sub-4`, `.hero-trust`
+up 25 px together — one bounding box, not scattered CLS. `meringue-roll` CLS 0.
+
+### 1.9 Cart reachability, re-counted from the DOM (tightens §1.1)
+| Route | `#cartDrawer` | elements calling `openCart()` | reachable at scrollY 0 |
+|---|---|---|---|
+| `/` | yes | **2** (`#cartBtn` 0×0, `#calcOpenCartBtn` hidden 52×52) | **0** |
+| `/prigorody/gatchina/` | yes | **3** (+ legacy `.bottom-nav-item--order`, 0×0) | **0** |
+| the other 13 drawer pages | yes | same shape as `/` | 0 |
+
+Reproduced with a **real** saved basket (`{'1:regular::':{qty:2}}` in `localStorage`,
+`cartItemCount()===1`): dock button `aria-label="Корзина"` carries badge `1`,
+`y=864`, `opacity:0`, `pointer-events:none`, `inert`, `body.mc-nav-veiled`; unchanged at
+300 px; visible at `y=776` from ~480 px of scroll. Burger menu 20 items, **0** cart entries.
+Scope is exact now: the **15** pages that have `#cartDrawer` (`/` + 14 suburbs). The other
+15 pages have no cart at all and their order path is WhatsApp — they must not be counted.
+Screenshots `08-mobile-cart-badge-on-veiled-dock-390.png` (top) and
+`09-mobile-dock-revealed-390.png` (700 px) were added.
+
+### 1.10 Nine of the ten selling pages do have a first-viewport CTA
+`/meringue-roll/` shows `ЗАКАЗАТЬ → #order` (87×44) in the sticky header; the six lean
+landings show `lp-btn lp-btn-primary — «НАПИСАТЬ В WHATSAPP»`; `/svadebnye-torty/` shows
+`«УТОЧНИТЬ ДАТУ СВАДЬБЫ ↗» → #wedDateForm`. Only `/` and the suburb pages rely on the dock.
+The cart finding is therefore about *returning buyers on 15 pages*, not about "no ordering
+path on the site".
