@@ -4,8 +4,8 @@ Product anchor `b3b054c`. Companion to `incoming/arena-slot3-group3/2026-12-01/`
 This directory holds only the wave-level summary and its negative controls;
 the per-class evidence lives in the incoming report's `evidence/`.
 
-Wave 63 covers nine static classes over all 114 owned routes. Six measured clean
-and are recorded here so they are not re-derived:
+Wave 63 covers static classes over all 114 owned routes. **All ten rows in the table
+below are recorded as clean** and are kept here so they are not re-derived:
 
 | class | extent | result |
 |---|---|---|
@@ -82,3 +82,47 @@ and `/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/` cite the
 same Owen page under different spellings in two sibling articles.
 
 No ownership found in `verified/` or `WORK_QUEUE.md`.
+
+---
+
+## Correction: the class counts in this file were never consistent
+
+The prose above originally read **"nine static classes ... Six measured clean"**. Neither number is
+supported by anything in this directory, and both contradict the table, which has **ten** rows and
+marks **all ten** as clean. The same commit that created this file (`c6170b3`) enumerates ten clean
+items in its message body — the same ten as the table.
+
+Where the six could have come from: exactly **six** rows have the extent `114 pages` (heading skips,
+duplicate `id`, `og:url`/`twitter:url`, `<html lang>`, accessible name, duplicate `<title>`). So
+"six" plausibly counted the 114-page-scoped classes, not the clean ones. That reading is a
+correspondence in the data, not a recovered intent — I did not verify which sense was meant.
+
+"Nine" has no counterpart I can find: ten rows, ten items in the commit body, nine appears nowhere
+else in the repository. It is unexplained, and I have left the arithmetic alone rather than
+reverse-engineer a partition to make it fit.
+
+## Reproducibility of the numbers above
+
+**15 of these 16 numeric claims cannot be re-derived from any committed artifact.** The sentence at
+the top of this file — "the per-class evidence lives in the incoming report's `evidence/`" — is
+false for wave 63 and wave 64. It holds only for the nine G3 findings.
+
+Denominator 16 = 10 rows (wave 63) + 5 rows (wave 64) + the wave-level `33 <a>` finding.
+
+| verdict | count | detail |
+|---|---:|---|
+| re-derivable from committed JSON | **1** | duplicate `<title>` — `social_meta.json` carries `title` for all 114 routes: 114 distinct values, 0 duplicates |
+| no artifact at all | **15** | every other row |
+
+Two traps found while establishing this, each of which produced a false positive first:
+
+- **Substring match is not claim match.** `grep 'heading'` hit `count_assertions.json`, whose
+  `heading` field is an article headline, not a heading-level check. Likewise `sp7.json`'s
+  `unmatched` is about `SpeakableSpecification` selectors, not anchors.
+- **All four scripts enumerate `dist/**/index.html`**, so they walk the same route set.
+  `social_meta.json` (114), `pf3.json` (104) and `sp7.json` (53) differ in which routes they kept,
+  not in the corpus.
+
+There are no reproduction commands in this directory (`grep -icE "python3|node |grep -|command|script"`
+= 0). Re-running the evidence scripts from here is unsafe: three of eleven write their output into
+the evidence directory and overwrite it with zeros when input is empty.
