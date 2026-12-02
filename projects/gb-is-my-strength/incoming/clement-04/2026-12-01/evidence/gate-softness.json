@@ -1,263 +1,286 @@
 {
-  "measured_by": "clement-04, evidence/evidence/gate-softness.py",
-  "repo_root": "/home/user/AuditRepo",
-  "anchor_behaviour": [
-    {
-      "input": "ERROR deadbeef in output, nothing else",
-      "strict": false,
-      "soft": true
-    },
-    {
-      "input": "a bare URL",
-      "strict": false,
-      "soft": true
-    },
-    {
-      "input": "- Якорь (Product): b3b054c3",
-      "strict": false,
-      "soft": true
-    },
-    {
-      "input": "- Evidence anchor: b3b054c3",
-      "strict": true,
-      "soft": true
-    },
-    {
-      "input": "- Evidence anchor: TBD",
-      "strict": false,
-      "soft": false
-    },
-    {
-      "input": "prose, no hex and no URL",
-      "strict": false,
-      "soft": false
-    }
-  ],
-  "rule_selector": {
-    "strict_used_when_changed_intake": true,
-    "changed_paths_env": true,
-    "strict_report_content_also_forces_strict": true,
-    "soft_fallback_accepts_any_hex": true,
-    "soft_fallback_accepts_any_url": true
+ "measured_by": "clement-04, evidence/evidence/gate-softness.py",
+ "repo_root": "/home/user/AuditRepo",
+ "anchor_behaviour": [
+  {
+   "input": "ERROR deadbeef in output, nothing else",
+   "strict": false,
+   "soft": true
   },
-  "workflows": {
-    "sets_changed_paths": [
-      "auditrepo-validate.yml"
-    ],
-    "sets_strict_report_content": [],
-    "runs_validator": [
-      "auditrepo-deep-audit.yml",
-      "auditrepo-ref-retirement.yml",
-      "auditrepo-validate.yml"
-    ]
+  {
+   "input": "a bare URL",
+   "strict": false,
+   "soft": true
   },
-  "population": {
-    "scan_scope": "projects/*/incoming/<agent>/<YYYY-MM-DD> (validator rule)",
-    "scanned_intake_date_dirs": 103,
-    "strict_anchor_ok": 59,
-    "strict_anchor_fail": 44,
-    "soft_anchor_ok": 103,
-    "soft_anchor_fail": 0,
-    "strict_fail_by_project": {
-      "gb-is-my-strength": 40,
-      "the-legendary-poet": 4
-    },
-    "strict_fail_dirs": [
-      "projects/gb-is-my-strength/incoming/arena-agent-karty-audit/2026-07-07",
-      "projects/gb-is-my-strength/incoming/arena-agent-karty-playwright/2026-07-07",
-      "projects/gb-is-my-strength/incoming/arena-agent-karty-recheck/2026-07-07",
-      "projects/gb-is-my-strength/incoming/arena-agent-karty-strategy/2026-07-07",
-      "projects/gb-is-my-strength/incoming/arena-agent-karty-v3-deep-audit/2026-07-07",
-      "projects/gb-is-my-strength/incoming/arena-agent-karty-visual-baseline/2026-07-07",
-      "projects/gb-is-my-strength/incoming/arena-agent-surface-pass-2/2026-07-17",
-      "projects/gb-is-my-strength/incoming/arena-agent-surface-pass-3/2026-07-17",
-      "projects/gb-is-my-strength/incoming/arena-auditor/2026-07-06",
-      "projects/gb-is-my-strength/incoming/arena-auditor/2026-07-14",
-      "projects/gb-is-my-strength/incoming/arena-auditor/2026-07-16",
-      "projects/gb-is-my-strength/incoming/arena-auditor-2026-07-14/2026-07-14",
-      "projects/gb-is-my-strength/incoming/arena-auditor-head-reverify/2026-07-14",
-      "projects/gb-is-my-strength/incoming/arena-auditor-index/2026-07-14",
-      "projects/gb-is-my-strength/incoming/arena-auditor-karty-verification/2026-07-19",
-      "projects/gb-is-my-strength/incoming/arena-auditor-meta-governance/2026-07-14",
-      "projects/gb-is-my-strength/incoming/arena-sync-assessment/2026-08-01",
-      "projects/gb-is-my-strength/incoming/auditor-brain/2026-07-25-r2",
-      "projects/gb-is-my-strength/incoming/auditor-brain/2026-07-25-r3",
-      "projects/gb-is-my-strength/incoming/auditor-brain/2026-07-25-r5",
-      "projects/gb-is-my-strength/incoming/claude-atlas-deep-audit/2026-07-10",
-      "projects/gb-is-my-strength/incoming/claude-auditor/2026-07-09",
-      "projects/gb-is-my-strength/incoming/claude-genealogy-atlas-strategy/2026-07-11",
-      "projects/gb-is-my-strength/incoming/claude-genealogy-atlas-strategy/2026-07-14",
-      "projects/gb-is-my-strength/incoming/claude-genealogy-atlas-strategy/2026-07-14-r1",
-      "projects/gb-is-my-strength/incoming/claude-genealogy-atlas-strategy/2026-07-17-r1",
-      "projects/gb-is-my-strength/incoming/deep-auditor-20260714/2026-07-14",
-      "projects/gb-is-my-strength/incoming/gpt-5-5-gill-content-research-audit/2026-07-09",
-      "projects/gb-is-my-strength/incoming/gpt-5-5-gill-series-master-audit/2026-07-09",
-      "projects/gb-is-my-strength/incoming/gpt-5-5-hermenevtika-ui-audit/2026-07-09",
-      "projects/gb-is-my-strength/incoming/gpt-5-5-thinking/2026-07-09",
-      "projects/gb-is-my-strength/incoming/gpt-5-6-current-head-bug-reverify/2026-08-01",
-      "projects/gb-is-my-strength/incoming/gpt-5-6-home-nagornaya-reverify/2026-08-01",
-      "projects/gb-is-my-strength/incoming/gpt-5-6-jay-adams-heart-research/2026-07-29",
-      "projects/gb-is-my-strength/incoming/gpt-5-6-jay-adams-heart-research/2026-07-30",
-      "projects/gb-is-my-strength/incoming/gpt-5-6-karty-current-head-reverify/2026-08-01",
-      "projects/gb-is-my-strength/incoming/gpt-5-6-nagornaya-deep-audit/2026-07-22",
-      "projects/gb-is-my-strength/incoming/gpt-5-6-source-library/2026-07-30",
-      "projects/gb-is-my-strength/incoming/gpt-css-important-audit/2026-07-14",
-      "projects/gb-is-my-strength/incoming/karty-deep-audit-2026-07-19/2026-07-19",
-      "projects/the-legendary-poet/incoming/gpt-5-6-marathon-audit/2026-08-05",
-      "projects/the-legendary-poet/incoming/gpt-5-6-playwright-runtime/2026-08-05",
-      "projects/the-legendary-poet/incoming/gpt-5-6-source-library/2026-07-30",
-      "projects/the-legendary-poet/incoming/gpt-5-6-total-system-audit/2026-08-05"
-    ],
-    "soft_fail_dirs": []
+  {
+   "input": "- Якорь (Product): b3b054c3",
+   "strict": false,
+   "soft": true
   },
-  "off_depth": {
-    "depth1_dirs_total": 94,
-    "date_named_total": 1,
-    "date_named_without_identity": [
-      {
-        "path": "projects/the-legendary-poet/incoming/2026-11-26",
-        "date_named": true,
-        "has_date_subdir": false,
-        "has_identity_file": false,
-        "files": [
-          "chat-execution-retrospective.md"
-        ]
-      }
-    ],
-    "off_layout_total": 8,
-    "off_layout": [
-      {
-        "path": "projects/gb-is-my-strength/incoming/reader-controls-current-head-audit-2026-08-05",
-        "date_named": false,
-        "has_date_subdir": false,
-        "has_identity_file": true,
-        "files": [
-          "CHECK_LEDGER.md",
-          "CLASSIFICATION.md",
-          "REPORT.md"
-        ]
-      },
-      {
-        "path": "projects/gb-is-my-strength/incoming/search-deep-audit-2026-08-04",
-        "date_named": false,
-        "has_date_subdir": false,
-        "has_identity_file": true,
-        "files": [
-          "PASS2_DEEPENING.md",
-          "PASS2_PROBE.json",
-          "PASS3_SCRIPTURE_SEARCH.md",
-          "PASS4_CONTRACT_PROBE.json",
-          "PASS4_SEARCH_CONTRACT_A11Y.md"
-        ]
-      },
-      {
-        "path": "projects/gb-is-my-strength/incoming/tts-deep-current-head-audit-2026-08-04",
-        "date_named": false,
-        "has_date_subdir": false,
-        "has_identity_file": true,
-        "files": [
-          "CLOSURE.md",
-          "FINAL-VALIDATION.md",
-          "REPORT.md"
-        ]
-      },
-      {
-        "path": "projects/gb-is-my-strength/incoming/tts-delivery-architecture-verification-2026-07-08",
-        "date_named": false,
-        "has_date_subdir": false,
-        "has_identity_file": true,
-        "files": [
-          "REPORT.md",
-          "SOURCE_V10_GPT55.md",
-          "SOURCE_V12_GPT55.md"
-        ]
-      },
-      {
-        "path": "projects/gb-is-my-strength/incoming/tts-quality-audit-2026-07-07",
-        "date_named": false,
-        "has_date_subdir": false,
-        "has_identity_file": true,
-        "files": [
-          "REPORT.md"
-        ]
-      },
-      {
-        "path": "projects/gb-is-my-strength/incoming/tts-quality-audit-2026-07-08-arena-agent-cleanup",
-        "date_named": false,
-        "has_date_subdir": false,
-        "has_identity_file": true,
-        "files": [
-          "REPORT.md"
-        ]
-      },
-      {
-        "path": "projects/gb-is-my-strength/incoming/vosk-tts-integration-2026-07-06",
-        "date_named": false,
-        "has_date_subdir": false,
-        "has_identity_file": true,
-        "files": [
-          "REPORT.md"
-        ]
-      },
-      {
-        "path": "projects/the-legendary-poet/incoming/2026-11-26",
-        "date_named": true,
-        "has_date_subdir": false,
-        "has_identity_file": false,
-        "files": [
-          "chat-execution-retrospective.md"
-        ]
-      }
-    ]
+  {
+   "input": "- Evidence anchor: b3b054c3",
+   "strict": true,
+   "soft": true
   },
-  "file_based": {
-    "files_total": 39,
-    "readme_count": 7,
-    "document_count": 32,
-    "readme_classes": {
-      "strict": 0,
-      "soft-only": 0,
-      "neither": 7
-    },
-    "document_classes": {
-      "strict": 18,
-      "soft-only": 4,
-      "neither": 10
-    },
-    "neither_documents": [
-      "projects/gb-is-my-strength/incoming/2026-07-17-ar-idx-js-02-theme-multiwriter.md",
-      "projects/gb-is-my-strength/incoming/2026-07-17-atlas-noscript-aria.md",
-      "projects/gb-is-my-strength/incoming/2026-07-17-d19-antisovetov-title.md",
-      "projects/gb-is-my-strength/incoming/2026-07-17-d19-arena-verification.md",
-      "projects/gb-is-my-strength/incoming/2026-07-17-d2-css-layer-breadth-residual.md",
-      "projects/gb-is-my-strength/incoming/2026-07-17-deep-p1-gbs2-audit.md",
-      "projects/gb-is-my-strength/incoming/2026-07-17-full-arena-audit.md",
-      "projects/gb-is-my-strength/incoming/2026-07-17-gbs2-wiring.md",
-      "projects/gb-is-my-strength/incoming/2026-07-17-missing-button-type.md",
-      "projects/gb-is-my-strength/incoming/2026-07-17-search-lazy-drift.md"
-    ]
+  {
+   "input": "- Evidence anchor: TBD",
+   "strict": false,
+   "soft": false
   },
-  "depth_two_files": {
-    "files_total": 28,
-    "blind_spot_files": 27,
-    "inside_date_dir_files": 1,
-    "blind_spot_classes": {
-      "strict": 1,
-      "soft-only": 22,
-      "neither": 4
-    },
-    "blind_spot_neither": [
-      "projects/gb-is-my-strength/incoming/reader-controls-current-head-audit-2026-08-05/CLASSIFICATION.md",
-      "projects/gb-is-my-strength/incoming/search-deep-audit-2026-08-04/PASS7_SELF_REVIEW_PROBE.json",
-      "projects/gb-is-my-strength/incoming/search-deep-audit-2026-08-04/SCRIPTURE_SEARCH_PROBE.json",
-      "projects/gb-is-my-strength/incoming/tts-quality-audit-2026-07-07/REPORT.md"
-    ]
-  },
-  "reading": {
-    "mechanism_confirmed": "soft fallback accepts any 7-40 char hex string or any URL",
-    "scheduled_job_is_soft": "auditrepo-deep-audit.yml runs validate_audit_repo.py without AUDITREPO_CHANGED_PATHS_FILE, so the weekly scan uses the soft rule",
-    "counting_rule": "a date-named off-layout directory and the single markdown inside it are the same surface, not two: count the container or count the file, never both. With the container counted the branch total is 177 surfaces for 103 scanned; on origin/main it is 176 for 102 (41.5% unread on the branch, 42.0% on main by the same rule)",
-    "third_shape": "markdown placed directly in incoming/ is never read by any anchor rule: neither the 103 scanned date dirs nor the 8 off-layout dirs cover it",
-    "corrected_figure": "the peer \"7 of 7 historical intake dirs fail strict\" is measured on single-level legacy directories the validator never scans; among the scanned population the strict failure count is the one below"
+  {
+   "input": "prose, no hex and no URL",
+   "strict": false,
+   "soft": false
   }
+ ],
+ "rule_selector": {
+  "strict_used_when_changed_intake": true,
+  "changed_paths_env": true,
+  "strict_report_content_also_forces_strict": true,
+  "soft_fallback_accepts_any_hex": true,
+  "soft_fallback_accepts_any_url": true
+ },
+ "workflows": {
+  "sets_changed_paths": [
+   "auditrepo-validate.yml"
+  ],
+  "sets_strict_report_content": [],
+  "runs_validator": [
+   "auditrepo-deep-audit.yml",
+   "auditrepo-ref-retirement.yml",
+   "auditrepo-validate.yml"
+  ]
+ },
+ "population": {
+  "scan_scope": "projects/*/incoming/<agent>/<YYYY-MM-DD> (validator rule)",
+  "scanned_intake_date_dirs": 103,
+  "strict_anchor_ok": 59,
+  "strict_anchor_fail": 44,
+  "soft_anchor_ok": 103,
+  "soft_anchor_fail": 0,
+  "strict_fail_by_project": {
+   "gb-is-my-strength": 40,
+   "the-legendary-poet": 4
+  },
+  "strict_fail_dirs": [
+   "projects/gb-is-my-strength/incoming/arena-agent-karty-audit/2026-07-07",
+   "projects/gb-is-my-strength/incoming/arena-agent-karty-playwright/2026-07-07",
+   "projects/gb-is-my-strength/incoming/arena-agent-karty-recheck/2026-07-07",
+   "projects/gb-is-my-strength/incoming/arena-agent-karty-strategy/2026-07-07",
+   "projects/gb-is-my-strength/incoming/arena-agent-karty-v3-deep-audit/2026-07-07",
+   "projects/gb-is-my-strength/incoming/arena-agent-karty-visual-baseline/2026-07-07",
+   "projects/gb-is-my-strength/incoming/arena-agent-surface-pass-2/2026-07-17",
+   "projects/gb-is-my-strength/incoming/arena-agent-surface-pass-3/2026-07-17",
+   "projects/gb-is-my-strength/incoming/arena-auditor/2026-07-06",
+   "projects/gb-is-my-strength/incoming/arena-auditor/2026-07-14",
+   "projects/gb-is-my-strength/incoming/arena-auditor/2026-07-16",
+   "projects/gb-is-my-strength/incoming/arena-auditor-2026-07-14/2026-07-14",
+   "projects/gb-is-my-strength/incoming/arena-auditor-head-reverify/2026-07-14",
+   "projects/gb-is-my-strength/incoming/arena-auditor-index/2026-07-14",
+   "projects/gb-is-my-strength/incoming/arena-auditor-karty-verification/2026-07-19",
+   "projects/gb-is-my-strength/incoming/arena-auditor-meta-governance/2026-07-14",
+   "projects/gb-is-my-strength/incoming/arena-sync-assessment/2026-08-01",
+   "projects/gb-is-my-strength/incoming/auditor-brain/2026-07-25-r2",
+   "projects/gb-is-my-strength/incoming/auditor-brain/2026-07-25-r3",
+   "projects/gb-is-my-strength/incoming/auditor-brain/2026-07-25-r5",
+   "projects/gb-is-my-strength/incoming/claude-atlas-deep-audit/2026-07-10",
+   "projects/gb-is-my-strength/incoming/claude-auditor/2026-07-09",
+   "projects/gb-is-my-strength/incoming/claude-genealogy-atlas-strategy/2026-07-11",
+   "projects/gb-is-my-strength/incoming/claude-genealogy-atlas-strategy/2026-07-14",
+   "projects/gb-is-my-strength/incoming/claude-genealogy-atlas-strategy/2026-07-14-r1",
+   "projects/gb-is-my-strength/incoming/claude-genealogy-atlas-strategy/2026-07-17-r1",
+   "projects/gb-is-my-strength/incoming/deep-auditor-20260714/2026-07-14",
+   "projects/gb-is-my-strength/incoming/gpt-5-5-gill-content-research-audit/2026-07-09",
+   "projects/gb-is-my-strength/incoming/gpt-5-5-gill-series-master-audit/2026-07-09",
+   "projects/gb-is-my-strength/incoming/gpt-5-5-hermenevtika-ui-audit/2026-07-09",
+   "projects/gb-is-my-strength/incoming/gpt-5-5-thinking/2026-07-09",
+   "projects/gb-is-my-strength/incoming/gpt-5-6-current-head-bug-reverify/2026-08-01",
+   "projects/gb-is-my-strength/incoming/gpt-5-6-home-nagornaya-reverify/2026-08-01",
+   "projects/gb-is-my-strength/incoming/gpt-5-6-jay-adams-heart-research/2026-07-29",
+   "projects/gb-is-my-strength/incoming/gpt-5-6-jay-adams-heart-research/2026-07-30",
+   "projects/gb-is-my-strength/incoming/gpt-5-6-karty-current-head-reverify/2026-08-01",
+   "projects/gb-is-my-strength/incoming/gpt-5-6-nagornaya-deep-audit/2026-07-22",
+   "projects/gb-is-my-strength/incoming/gpt-5-6-source-library/2026-07-30",
+   "projects/gb-is-my-strength/incoming/gpt-css-important-audit/2026-07-14",
+   "projects/gb-is-my-strength/incoming/karty-deep-audit-2026-07-19/2026-07-19",
+   "projects/the-legendary-poet/incoming/gpt-5-6-marathon-audit/2026-08-05",
+   "projects/the-legendary-poet/incoming/gpt-5-6-playwright-runtime/2026-08-05",
+   "projects/the-legendary-poet/incoming/gpt-5-6-source-library/2026-07-30",
+   "projects/the-legendary-poet/incoming/gpt-5-6-total-system-audit/2026-08-05"
+  ],
+  "soft_fail_dirs": []
+ },
+ "off_depth": {
+  "depth1_dirs_total": 94,
+  "date_named_total": 1,
+  "date_named_without_identity": [
+   {
+    "path": "projects/the-legendary-poet/incoming/2026-11-26",
+    "date_named": true,
+    "has_date_subdir": false,
+    "has_identity_file": false,
+    "files": [
+     "chat-execution-retrospective.md"
+    ]
+   }
+  ],
+  "off_layout_total": 8,
+  "off_layout": [
+   {
+    "path": "projects/gb-is-my-strength/incoming/reader-controls-current-head-audit-2026-08-05",
+    "date_named": false,
+    "has_date_subdir": false,
+    "has_identity_file": true,
+    "files": [
+     "CHECK_LEDGER.md",
+     "CLASSIFICATION.md",
+     "REPORT.md"
+    ]
+   },
+   {
+    "path": "projects/gb-is-my-strength/incoming/search-deep-audit-2026-08-04",
+    "date_named": false,
+    "has_date_subdir": false,
+    "has_identity_file": true,
+    "files": [
+     "PASS2_DEEPENING.md",
+     "PASS2_PROBE.json",
+     "PASS3_SCRIPTURE_SEARCH.md",
+     "PASS4_CONTRACT_PROBE.json",
+     "PASS4_SEARCH_CONTRACT_A11Y.md"
+    ]
+   },
+   {
+    "path": "projects/gb-is-my-strength/incoming/tts-deep-current-head-audit-2026-08-04",
+    "date_named": false,
+    "has_date_subdir": false,
+    "has_identity_file": true,
+    "files": [
+     "CLOSURE.md",
+     "FINAL-VALIDATION.md",
+     "REPORT.md"
+    ]
+   },
+   {
+    "path": "projects/gb-is-my-strength/incoming/tts-delivery-architecture-verification-2026-07-08",
+    "date_named": false,
+    "has_date_subdir": false,
+    "has_identity_file": true,
+    "files": [
+     "REPORT.md",
+     "SOURCE_V10_GPT55.md",
+     "SOURCE_V12_GPT55.md"
+    ]
+   },
+   {
+    "path": "projects/gb-is-my-strength/incoming/tts-quality-audit-2026-07-07",
+    "date_named": false,
+    "has_date_subdir": false,
+    "has_identity_file": true,
+    "files": [
+     "REPORT.md"
+    ]
+   },
+   {
+    "path": "projects/gb-is-my-strength/incoming/tts-quality-audit-2026-07-08-arena-agent-cleanup",
+    "date_named": false,
+    "has_date_subdir": false,
+    "has_identity_file": true,
+    "files": [
+     "REPORT.md"
+    ]
+   },
+   {
+    "path": "projects/gb-is-my-strength/incoming/vosk-tts-integration-2026-07-06",
+    "date_named": false,
+    "has_date_subdir": false,
+    "has_identity_file": true,
+    "files": [
+     "REPORT.md"
+    ]
+   },
+   {
+    "path": "projects/the-legendary-poet/incoming/2026-11-26",
+    "date_named": true,
+    "has_date_subdir": false,
+    "has_identity_file": false,
+    "files": [
+     "chat-execution-retrospective.md"
+    ]
+   }
+  ]
+ },
+ "file_based": {
+  "files_total": 39,
+  "readme_count": 7,
+  "document_count": 32,
+  "readme_classes": {
+   "strict": 0,
+   "soft-only": 0,
+   "neither": 7
+  },
+  "document_classes": {
+   "strict": 18,
+   "soft-only": 4,
+   "neither": 10
+  },
+  "neither_documents": [
+   "projects/gb-is-my-strength/incoming/2026-07-17-ar-idx-js-02-theme-multiwriter.md",
+   "projects/gb-is-my-strength/incoming/2026-07-17-atlas-noscript-aria.md",
+   "projects/gb-is-my-strength/incoming/2026-07-17-d19-antisovetov-title.md",
+   "projects/gb-is-my-strength/incoming/2026-07-17-d19-arena-verification.md",
+   "projects/gb-is-my-strength/incoming/2026-07-17-d2-css-layer-breadth-residual.md",
+   "projects/gb-is-my-strength/incoming/2026-07-17-deep-p1-gbs2-audit.md",
+   "projects/gb-is-my-strength/incoming/2026-07-17-full-arena-audit.md",
+   "projects/gb-is-my-strength/incoming/2026-07-17-gbs2-wiring.md",
+   "projects/gb-is-my-strength/incoming/2026-07-17-missing-button-type.md",
+   "projects/gb-is-my-strength/incoming/2026-07-17-search-lazy-drift.md"
+  ]
+ },
+ "depth_two_files": {
+  "files_total": 28,
+  "blind_spot_files": 27,
+  "inside_date_dir_files": 1,
+  "blind_spot_classes": {
+   "strict": 1,
+   "soft-only": 22,
+   "neither": 4
+  },
+  "blind_spot_neither": [
+   "projects/gb-is-my-strength/incoming/reader-controls-current-head-audit-2026-08-05/CLASSIFICATION.md",
+   "projects/gb-is-my-strength/incoming/search-deep-audit-2026-08-04/PASS7_SELF_REVIEW_PROBE.json",
+   "projects/gb-is-my-strength/incoming/search-deep-audit-2026-08-04/SCRIPTURE_SEARCH_PROBE.json",
+   "projects/gb-is-my-strength/incoming/tts-quality-audit-2026-07-07/REPORT.md"
+  ]
+ },
+ "reading": {
+  "mechanism_confirmed": "soft fallback accepts any 7-40 char hex string or any URL",
+  "scheduled_job_is_soft": "auditrepo-deep-audit.yml runs validate_audit_repo.py without AUDITREPO_CHANGED_PATHS_FILE, so the weekly scan uses the soft rule",
+  "counting_rule": "a date-named off-layout directory and the single markdown inside it are the same surface, not two: count the container or count the file, never both. With the container counted the branch total is 177 surfaces for 103 scanned; on origin/main it is 176 for 102 (41.5% unread on the branch, 42.0% on main by the same rule)",
+  "third_shape": "markdown placed directly in incoming/ is never read by any anchor rule: neither the 103 scanned date dirs nor the 8 off-layout dirs cover it",
+  "corrected_figure": "the peer \"7 of 7 historical intake dirs fail strict\" is measured on single-level legacy directories the validator never scans; among the scanned population the strict failure count is the one below"
+ },
+ "reverified_2026_12_02": {
+  "why": "Числа §13 перемерены на текущем состоянии репозитория, а не взяты из прежней записи.",
+  "main": {
+   "ref": "origin/main",
+   "intake_date_dirs": 102,
+   "strict_ok": 58,
+   "strict_fail": 44,
+   "soft_fail": 0,
+   "anchor_surfaces": 176,
+   "read_by_gate": 102
+  },
+  "branch": {
+   "ref": "arena/042524a1-auditrepo",
+   "intake_date_dirs": 103,
+   "strict_ok": 59,
+   "strict_fail": 44,
+   "soft_fail": 0,
+   "anchor_surfaces": 177,
+   "read_by_gate": 103
+  },
+  "note": "скрипт определяет корень репозитория от собственного расположения, поэтому для замера на main он запускался копией в рабочем дереве origin/main; иначе он всегда измеряет ветку",
+  "different_rule_warning": "наивный подсчёт «каталог вида projects/*/incoming/*/<дата>» даёт 97, а не 102: правило скрипта допускает суффикс -rN и учитывает однократные каталоги иначе. Число имеет смысл только вместе с правилом — поэтому определением считается скрипт, а не мой пересказ"
+ }
 }

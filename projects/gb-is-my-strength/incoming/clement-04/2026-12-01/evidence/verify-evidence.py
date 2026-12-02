@@ -169,6 +169,26 @@ def check_census_numbers(report_text, errors):
         fail(f'REPORT.md §12 C4-08 row does not state {data["total_untagged"]} untagged', errors)
 
 
+def check_gate_softness_reverified(report_text, errors):
+    """§13 numbers must be the re-measured ones, not an older memory of them.
+
+    Proved: a naive recount of the same population gives 97 where the script
+    gives 102, so the figure only means something together with the rule that
+    produced it. The report therefore has to quote the numbers the script
+    actually printed on `main`.
+    """
+    path = HERE / 'gate-softness.json'
+    if not path.is_file():
+        return
+    main = (json.loads(path.read_text(encoding='utf-8'))
+            .get('reverified_2026_12_02') or {}).get('main') or {}
+    for key in ('intake_date_dirs', 'strict_ok', 'anchor_surfaces'):
+        val = main.get(key)
+        if val is not None and str(val) not in report_text:
+            fail(f'REPORT.md: §13 does not carry the re-measured {key}={val} '
+                 f'from gate-softness.json', errors)
+
+
 def check_locator_recheck(records, errors):
     """Every verbatim product witness must have been re-located, not just written down."""
     path = INTAKE / 'evidence' / 'locator-recheck.json'
@@ -425,6 +445,7 @@ def main() -> int:
     check_jsonl_against_table(table_rows, records, errors)
     check_handoff_exists(errors)
     check_handoff_matches_evidence(errors)
+    check_gate_softness_reverified(report_text, errors)
     check_row_locators_resolvable(table_rows, errors)
     check_locator_recheck(records, errors)
     check_census_numbers(report_text, errors)
