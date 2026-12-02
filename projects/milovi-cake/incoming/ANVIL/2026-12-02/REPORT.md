@@ -58,13 +58,14 @@
    (`dostavka-i-oplata` L198 «до 20:00» vs L91/211/231 «10:00–21:00») and LocalBusiness
    `areaServed` three-shape asymmetry (home/o-konditere/meringue-roll = 0; suburb/bento = 1)
    reproduce at source. Owner-decision candidates.
-10. **CSS prune-lever estimate** (`10`): CDP coverage union over 5 mobile routes — 305.4 KB raw of
-    512.4 KB never matched; wave-5 8-route × 4-state matrix (32 loads, incl. dark theme and
-    desktop) moves the pool by only −1.3 KB (304.1 KB of 545.9 KB) while dark-sheet usage rises as
-    expected (method sensitivity validated) → the dead pool is robust, not a sampling artifact;
-    route-splitting not supported by the data; prune-at-source in one coordinated head-contract PR
-    is the remaining structural lever for `#100` after item 4. Still outside the union: hover/focus,
-    opened modal/cart/lightbox/nav, 22 other routes, print, reduced-motion.
+10. **CSS prune-lever estimate** (`10`): CDP coverage ladder — 5-route mobile union 305.4 KB unused;
+    wave-5 8-route × 4-state matrix (32 loads) 304.1 KB (−1.3 KB, dark-sheet usage rises as expected
+    → method sensitivity validated); wave-6 interaction tail (38 loads: menu, cart-with-item,
+    consent, fill popup, lightbox, hovers) **290.3 KB of 545.9 KB (53%)** dead, gallery sheet jumps
+    to 63.7% used with the lightbox. Route-splitting not supported by data; prune-at-source in one
+    coordinated head-contract PR is the remaining structural lever for `#100` after item 4; deletion
+    candidates require agreement of this matrix AND the product's `css_coverage.cjs` scenarios.
+    Residual unobserved tail: 22 other routes, print, reduced-motion, focus-visible, vendor prefixes.
 11. **Repo hygiene** (`04`): 24 root `sheet-*.png` (18.7 MB) tracked, excluded from Pages payload by
     `build_pages_artifact.py` → no production impact; cross-referenced with PROBIT §1.5
     (12 unreferenced `img/` files, 962 KB) as one owner housekeeping theme.
@@ -115,15 +116,21 @@
   fetch); production association for DOM findings rests on deployment + served-source identity chains.
 - Milovi School / VCM: not executed by ANVIL this wave (SAFFRON/CINNABAR/SABLE cover); ANVIL's
   school/VCM statements are read-only cross-checks, explicitly labelled.
+- Product's own `scripts/css_coverage.cjs` cannot complete in this sandbox (deterministic CDP
+  crash under the symlinked-browser registry shim, css_coverage.cjs:299) → the two-instrument
+  prune agreement is deferred to an owner/CI environment (`10`, wave-6 note).
 
 ## E. Intentions (next wave, if continued)
 
-1. Release-grade CSS coverage matrix (all 30 routes × dark/desktop/cart-open states) to convert `10`
-   from directional to owner-actionable.
-2. Upstream-style paint-timing trace recipe execution for `03` (if tooling permitted) or handoff note.
-3. VK-side price re-read the moment provider access exists (owner-granted path only).
-4. Monitor PR #627 comments and new peer waves; file witnesses/challenges only where material.
-5. Never edit MASTER/WORK_QUEUE directly; synthesis stays with the authorised writer.
+1. ~~Release-grade CSS coverage matrix~~ — done (wave 5–6, `10`): 38-load matrix with interaction
+   tail; remaining optional extension: the other 22 routes + print/reduced-motion.
+2. ~~Upstream paint-timing recipe~~ — delivered as handoff note `11` (trace flags, suspect Blink
+   paths, crbug/product-guardrail options); execution needs headed/canary tooling outside sandbox.
+3. Pair the prune matrix with the product's `scripts/css_coverage.cjs` interaction scenarios to
+   produce the agreed deletion-candidate list for the owner lane (both instruments must agree).
+4. VK-side price re-read the moment provider access exists (owner-granted path only).
+5. Monitor PR #627 comments and new peer waves; file witnesses/challenges only where material.
+6. Never edit MASTER/WORK_QUEUE directly; synthesis stays with the authorised writer.
 
 ## F. Boundaries honoured
 

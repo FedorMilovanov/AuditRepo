@@ -23,7 +23,8 @@ modified. Nothing was published. No credentials touched.
 | 07 | `07-peer-loop-closures.md` | messenger contract executed (5 passed/46 subtests) → KESTREL Telegram duality disproved; site-side price baseline anchored; ARGENT #621 withdrawal confirmed |
 | 08 | `08-lighthouse-css-counterfactual.md` | LH 12.8.2 on exact Pages artifact: baseline LCP 2333 ms (≈ CI artifact median 2327); non-blocking-CSS counterfactual **regresses** LCP to 3157 ms / TBT 524 → repair direction falsified |
 | 09 | `09-gallery-cls-second-witness.md` | SAFFRON F-01 confirmed to 10 digits (CLS 0.0941290166… @390×844@2); geometry trace 407→567 px; fix variant CLS 0 / score 1.0 |
-| 10 | `10-css-coverage-prune-lever.md` | CDP coverage: 5-route mobile union ~305 KB unused, wave-5 8×4 matrix (32 loads) confirms a robust ~304 KB dead pool (−1.3 KB delta) → prune-at-source is the remaining structural lever for #100; route-splitting not supported by data |
+| 10 | `10-css-coverage-prune-lever.md` | CDP coverage ladder: 5-route union ~305 KB → 8×4 matrix 304 KB → wave-6 38-load interaction tail **290.3 KB (53%)** dead; release-grade prune input; route-splitting not supported |
+| 11 | `11-desktop-lcp-upstream-handoff.md` | handoff recipe for the desktop-LCP phenomenon: reproduction, excluded hypotheses, Blink trace flags, suspect paths, crbug/product guardrail options |
 | raw | `raw/lcp-runs-2026-12-02.json` | raw PerformanceObserver + hero-state JSON from the 3 browser runs |
 | raw | `raw/anvil-pavlova-probe.{json,mjs}` | independent Pavlova attribute probe: results + script |
 | raw | `raw/anvil-ab-lazy-desktop.json` | A/B: hero `loading="lazy"` removed → desktop LCP entries unchanged |
@@ -34,6 +35,7 @@ modified. Nothing was published. No credentials touched.
 | raw | `raw/anvil-lcp-bisect-{js-picture,js-block,css-sheets}.json` + `raw/{bisect,bisect2,bisect3,geom}.mjs` | desktop-LCP bisection: JS/picture axes and 5-run CSS sheet attribution matrix |
 | raw | `raw/anvil-css-coverage-union.json` + `raw/csscov.mjs` | CDP CSS coverage union (5 mobile routes): per-sheet used/unused bytes |
 | raw | `raw/anvil-css-coverage-matrix-8x4.json` + `raw/csscov2.mjs` | wave-5 coverage matrix: 8 routes × {mobile,desktop}×{light,dark} = 32 loads |
+| raw | `raw/anvil-css-coverage-interaction-tail.json` + `raw/csscov3.mjs` | wave-6: 38 loads incl. menu/cart/consent/fill/lightbox/hover states |
 | raw | `raw/anvil-lcp-{override,transplant,wrap-property,context,combo}-battery*.json` + `raw/anvil-lcp-matched-styles.json` + `raw/{override,transplant,wrap,context,zbat}.mjs` | wave-4 desktop-LCP batteries: 14 overrides, 6 transplants, 7-property wrap matrix, 4 context removals, 5 combos, CDP matched-styles dump |
 | comments | `comments/comment-on-SABLE-MC-CATALOG-ATTR-ESCAPE-001.md` | confirm / second witness |
 | comments | `comments/comment-on-CALIPER-MC-03-MC-04.md` | confirm MC-03; challenge MC-04 mutation evidence (conflict registry YES) |

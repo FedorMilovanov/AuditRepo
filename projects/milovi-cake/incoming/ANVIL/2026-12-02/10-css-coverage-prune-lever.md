@@ -77,6 +77,43 @@ lever (every core sheet stays ~40–52% used on every route family; the only rou
 gallery's 33.5 KB, is already isolated and small). The lever is dead-rule pruning inside the six
 core sheets, in one coordinated head-contract PR.
 
+## Wave-6 upgrade: interaction tail (38 loads, 0 errors)
+
+Added six interaction states on top of the 8×4 matrix: mobile menu open (`#burgerBtn`),
+cart drawer with a real added item (`.calc-add-btn` → `#cartBtn`), fresh-profile consent dialog,
+fill popup (`#fillSheetHandle`), gallery lightbox (`#galleryGrid button.card`), and a hover set
+(header logo, product card, primary button, footer link). Raw:
+`raw/anvil-css-coverage-interaction-tail.json`.
+
+| sheet | unused KB (8×4) | unused KB (+interactions) | used % final |
+|---|---:|---:|---:|
+| `/css/style.css` | 114.9 | 114.2 | 44.7 |
+| `/css/final-fixes.css` | 52.0 | 52.0 | 40.2 |
+| `/css/premium-overrides.css` | 34.9 | 34.9 | 51.4 |
+| `/css/mc-2026.css` | 34.2 | 33.1 | 43.2 |
+| `/css/v20-dark-and-fixes.css` | 25.0 | 25.0 | 50.1 |
+| `/css/gallery/gallery-2026.css` | 21.3 | 12.1 | 63.7 |
+| `/css/v20-fixes.css` | 15.8 | 13.0 | 60.2 |
+| **Σ** | **304.1** | **290.3** | **46.9** |
+
+**Reading:** overlays/drawers/lightbox/hover consume only ~14 KB more; the gallery sheet jumps to
+63.7% used once the lightbox runs (validating sensitivity again). The residual **≈290 KB raw
+(53%)** is dead across 38 loads × states × interactions. Remaining unobserved tail: the other 22
+routes, print, reduced-motion, focus-visible rings, WebKit/Firefox-only prefixes — expected to be
+small and prefix-heavy. For an owner-lane prune sprint this matrix is release-grade input: delete
+candidates = rules unobserved in `raw/anvil-css-coverage-interaction-tail.json` **and** unobserved
+in the product's own `scripts/css_coverage.cjs` interaction scenarios (both instruments must agree
+before deletion; keep every rule touched by protected contracts: poster geometry, consent, a11y,
+SEO, `lighthouse_regressions.py`).
+
+**Environment limitation (wave 6):** the product's own instrument could not be completed in the
+ANVIL sandbox: `scripts/css_coverage.cjs` (playwright `@playwright/test`, no executablePath hook)
+was run against a faked browser registry (symlinked Chromium 153 headless shell) and dies
+deterministically inside `collectFor` (`cdpSession.send: Target page, context or browser has been
+closed`, css_coverage.cjs:299) within the first scenarios. Therefore the two-instrument agreement
+must be executed in an owner/CI environment with real playwright browsers; ANVIL's matrix stands
+alone as the independent input until then.
+
 ## Disposition
 
 WORK_QUEUE research/owner-lane input. No MASTER row, no product change by ANVIL.
