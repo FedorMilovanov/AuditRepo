@@ -234,6 +234,41 @@ def file_based(root: pathlib.Path, ns: dict) -> dict:
     }
 
 
+def depth_two_files(root: pathlib.Path, ns: dict) -> dict:
+    """Fourth shape: files at `incoming/<agent>/<file>` instead of a date directory.
+
+    `incoming.glob('*/*')` yields these, then `is_dir()` is false and the loop
+    continues. Files whose parent *is* a date directory are ordinary members of a
+    scanned intake and are listed separately so the two are not conflated.
+    """
+    blind, inside = [], []
+    for f in sorted((root / 'projects').glob('*/incoming/*/*')):
+        if not f.is_file():
+            continue
+        text = f.read_text(encoding='utf-8', errors='ignore')
+        strict = ns['has_explicit_evidence_anchor'](text)
+        soft = ns['has_legacy_evidence_anchor'](text)
+        record = {
+            'path': f.relative_to(root).as_posix(),
+            'class': 'strict' if strict else ('soft-only' if soft else 'neither'),
+        }
+        (inside if DATE_DIR_RE.match(f.parent.name) else blind).append(record)
+
+    def tally(rs):
+        out = {'strict': 0, 'soft-only': 0, 'neither': 0}
+        for r in rs:
+            out[r['class']] += 1
+        return out
+
+    return {
+        'files_total': len(blind) + len(inside),
+        'blind_spot_files': len(blind),
+        'inside_date_dir_files': len(inside),
+        'blind_spot_classes': tally(blind),
+        'blind_spot_neither': [r['path'] for r in blind if r['class'] == 'neither'],
+    }
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--json', dest='json_out')
@@ -252,6 +287,7 @@ def main(argv=None) -> int:
         'population': measure(root, ns),
         'off_depth': off_depth(root),
         'file_based': file_based(root, ns),
+        'depth_two_files': depth_two_files(root, ns),
         'reading': {
             'mechanism_confirmed': 'soft fallback accepts any 7-40 char hex string or any URL',
             'scheduled_job_is_soft':
@@ -287,6 +323,13 @@ def main(argv=None) -> int:
     print(f"markdown directly in incoming/ (never read): {fb['files_total']}"
           f"  = {fb['readme_count']} README + {fb['document_count']} documents")
     print(f"  document classes: {fb['document_classes']}")
+    d2 = data['depth_two_files']
+    print(f"files at incoming/<agent>/<file> (is_dir() skips them): {d2['blind_spot_files']}"
+          f"  of {d2['files_total']} total at that depth; classes {d2['blind_spot_classes']}")
+    surfaces = (pop['scanned_intake_date_dirs'] + off['off_layout_total']
+                + fb['files_total'] + d2['blind_spot_files'])
+    print(f"anchor surfaces: {surfaces}; read by the gate: {pop['scanned_intake_date_dirs']}"
+          f" ({round(100*pop['scanned_intake_date_dirs']/surfaces)}%)")
     print(f"workflows setting AUDITREPO_CHANGED_PATHS_FILE      : {data['workflows']['sets_changed_paths']}")
     print(f"workflows setting AUDITREPO_STRICT_REPORT_CONTENT   : {data['workflows']['sets_strict_report_content']}")
 
