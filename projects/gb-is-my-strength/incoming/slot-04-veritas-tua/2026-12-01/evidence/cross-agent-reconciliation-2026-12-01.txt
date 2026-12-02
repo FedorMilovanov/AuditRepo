@@ -1455,3 +1455,99 @@ Z7. BOTH RULES, NOW WITH ENGINES. §Y: a PASS is honest only if produced by a
 
 STATUS: Product read-only at b3b054c31 (0 modifications). MASTER untouched,
 scripts/ untouched. verify-all.sh 6/6 PASS, 0 skipped.
+
+══════════════════════════════════════════════════════════════════════════════
+§AA  THE PARTITION SELF-CHECK WAS A TAUTOLOGY, AND ONE BUCKET MEANT TWO THINGS
+
+AA0. FOUR CLAIMS I MADE THIS WAVE AND HAD TO WITHDRAW, IN ORDER.
+    I went looking for the §Y/§Z defect inside `gate-population.py` — «is this
+    check a comparison, or a string that happens to be present?» — and the
+    first four things I concluded were wrong. Recording them because the
+    sequence is the finding.
+
+    WITHDRAWN 1: «TOTAL 272 vs 1678 entries on disk — the gate covers a sixth
+    of the tree.» Wrong unit. os.walk counts every file at every depth; the
+    census counts directories at the shapes it walks plus documents at two
+    others. 272 was never a claim about all files.
+
+    WITHDRAWN 2: «the gate visits 103 date-named dirs but only 98 exist, so
+    five are not date-named.» Wrong regex assumption. `DATE` is deliberately
+    `^\d{4}-\d{2}-\d{2}(?:-r\d+)?$`, so `2026-07-25-r2` IS a date-named
+    directory. 103 vs 98 was my own narrower regex against the gate's.
+
+    WITHDRAWN 3: «272 directories, but only 197 exi— ». Wrong again: 272 is
+    197 directories AND 75 files, summed. The line did not say so, which is a
+    real defect of REPORTING, not of arithmetic.
+
+    WITHDRAWN 4: «92 directories are in no bucket, so the partition loses 92.»
+    The sentence «partition sums to all directories» is false — but the 92 are
+    at depth 3–6, INSIDE packages, and were never in scope. Depth ≤ 2 is.
+    Measured: 197 directories at the walked shapes, 197 in the buckets.
+
+AA1. WHAT WAS ACTUALLY TAUTOLOGICAL, AND IS NOW NOT.
+    The old check:
+        total_dirs = sum(len(v) for v in b.values())
+        accounted  = visited + unseen_pkgs + unseen_broken + top_files + panel_n
+    Both sides name the SAME THIRTEEN BUCKETS, one by summing the dict and one
+    by listing the keys. Equal for every possible tree. It could never fire,
+    and the line it printed — «partition sums to all directories» — was a claim
+    no run had ever tested. This one survives all four withdrawals above: it is
+    arithmetic identity, not a measurement question.
+
+    Replaced with an INDEPENDENT DENOMINATOR: a second walk that counts
+    directories on disk at the walked shapes without consulting any bucket.
+        INDEPENDENT WALK: 94 depth-1 dirs + 103 date-named + 0 undated
+                          depth-2 = 197
+        census says it holds 197 such entries
+    Proved able to fail: on a fixture where the census forgets the depth-1
+    undated shape, the run prints
+        independent walk found 3 directories at the walked shapes, but the
+        buckets hold 2 — a shape the census does not visit, or one it visits twice
+    and exits 1.
+
+AA2. UNITS, NOW STATED. 272 was printed as one number over entries of two
+    kinds. It now reads:
+        TOTAL ENTRIES ACCOUNTED: 272  (197 directories + 75 files, different units)
+    «272» was never wrong; reporting it under one label was.
+
+AA3. THE BUCKET THAT MEANT TWO THINGS — THE REAL DEFECT OF THIS WAVE.
+    In the depth-2 loop:
+        for d in sorted(inc.glob('*/*')):
+            if not DATE.match(d.name):          # d is the DEPTH-2 directory
+                buckets['d1_undated_support'].append(str(d))
+    `d` here IS the depth-2 directory, so `d.name` is the leaf's own name. But
+    «not a date» is true of every non-dated leaf, so EVERY non-dated depth-2
+    directory was filed in a bucket whose name says DEPTH 1 and whose total is
+    printed as «undated, support material».
+
+    On the real tree this is invisible: no non-dated depth-2 directory exists
+    there, so all 86 members really are depth-1. That is precisely why it
+    survived — the number stayed right while the sentence over it was wrong.
+
+    Isolated on a fixture instead of argued:
+        FIXED  (DATE.match(d.name))        d1_undated_support: 5, nonleaf: 1
+        DEFECT (DATE.match(d.parent.name)) d1_undated_support: 5, nonleaf: 3
+    Under the old logic the three DATE-NAMED packages (agent-a/2026-01-01,
+    agent-b/2026-01-02) and stray/sub all landed in the non-date bucket, and
+    the depth-1 count still printed 5 — for the wrong members.
+
+    Fixed: the non-date depth-2 entry goes to its own bucket
+    `d1_nonleaf_undated`, printed on its own line, with a depth assertion that
+    fails if a `d1_*` bucket ever holds a non-depth-1 path again.
+
+AA4. WHAT I ASSERTED BEFORE MEASURING, TWICE IN THIS SECTION.
+    I wrote «two depth-1 undated dirs» over a tree that had three, then built a
+    mutation on top of that miscount and reported it as a passing check. The
+    check had not run; my denominator was wrong. The mutation only became
+    usable when I stopped recomputing the expectation by hand and started
+    reading both bucket contents side by side under one script.
+
+AA5. THE RULE, THIRD FORM. §Y: a PASS is honest only from a comparison shown
+    to fail. §Z: and only if it fails the same way for every call form. §AA: a
+    check whose two sides are computed from the same source is not a
+    comparison at all — it is a restatement. A self-check must read the world,
+    not the bookkeeping about the world.
+
+STATUS: Product read-only at b3b054c31 (0 modifications). MASTER untouched,
+scripts/ untouched. Numbers unchanged: 272 = 197 dirs + 75 files; visited 103
+(59 strict / 44 gap).

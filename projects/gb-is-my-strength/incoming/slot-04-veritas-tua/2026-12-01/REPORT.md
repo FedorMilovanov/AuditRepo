@@ -944,3 +944,42 @@ The first is why a separate class-B check was needed at all; the second **narrow
 **§Z8. My own §Z text poisoned the gate — and the marker could not fix it.** Writing §Z into `REPORT.md` made the gate fail on the section that documents the gate: it quotes the fabricated fixture name and, in §Z1, the real row id. Two repairs were available and I took the wrong one first:
 - **Wrong:** add `[mutation-fixture]`. That marker exempts a **whole line** — and the line doing the explaining is exactly the line that also carries a **real** row id which must keep being checked. I had already recorded this trap in §R («the marker silences the LINE, not the name») and walked back into it.
 - **Right:** a **convention**. An id followed by `&#8288;(quoted by name)` is being *named*, not attached. `strip_quoted()` removes only those, on **every** line; the marker now blanks a line entirely and is reserved for fixture lines. The distinction between the two mechanisms is the point: *the marker answers «is this a fixture», the convention answers «is this name being named»*. Conflating them made one paragraph fail while others passed for the wrong reason.
+
+---
+
+## §AA — The partition self-check was a tautology; one bucket meant two things
+
+**§AA0. Four claims I made this wave and had to withdraw, in order.** I went looking for the §Y/§Z defect inside `gate-population.py` and my first four conclusions were wrong. The sequence is the finding.
+
+1. **«TOTAL 272 vs 1678 entries on disk»** — wrong unit. `os.walk` counts every file at every depth; the census counts directories at the shapes it walks plus documents at two others.
+2. **«103 date-named dirs visited but only 98 exist»** — wrong regex assumption. `DATE` is deliberately `^\d{4}-\d{2}-\d{2}(?:-r\d+)?$`, so `2026-07-25-r2` **is** date-named. 103 vs 98 was my narrower regex against the gate's.
+3. **«272 directories but only 197 exist»** — 272 is **197 directories + 75 files**. The line did not say so: a defect of reporting, not of arithmetic.
+4. **«92 directories in no bucket»** — those sit at depth 3–6 **inside** packages and were never in scope. Depth ≤ 2 is. Measured: 197 at the walked shapes, 197 in the buckets.
+
+**§AA1. What was actually tautological, and is now not.** The old check read `total_dirs = sum(len(v) for v in b.values())` against `accounted`, which names **the same thirteen buckets**. Equal for every possible tree. It could never fire, and the line it printed — «partition sums to all directories» — was a claim no run had ever tested. This survives all four withdrawals: it is arithmetic identity, not a measurement question.
+
+Replaced with an **independent denominator** — a second walk that counts directories on disk without consulting any bucket:
+
+```
+INDEPENDENT WALK: 94 depth-1 dirs + 103 date-named + 0 undated depth-2 = 197
+  census says it holds 197 such entries
+```
+
+Proved able to fail: on a fixture where the census forgets the depth-1 undated shape it prints «independent walk found 3 directories at the walked shapes, but the buckets hold 2» and exits 1.
+
+**§AA2. Units, now stated.** `TOTAL ENTRIES ACCOUNTED: 272  (197 directories + 75 files, different units)`. «272» was never wrong; reporting it under one label was.
+
+**§AA3. The bucket that meant two things — the real defect of this wave.** In the depth-2 loop, `d` **is** the depth-2 directory, so `DATE.match(d.name)` tested the leaf's own name. «Not a date» is true of every non-dated leaf, so **every non-dated depth-2 directory** was filed in a bucket whose name says **depth 1** and whose total prints as «undated, support material».
+
+On the real tree this is invisible — no non-dated depth-2 directory exists there, so all 86 members really are depth-1. That is exactly why it survived: **the number stayed right while the sentence over it was wrong.** Isolated on a fixture:
+
+```
+FIXED  (DATE.match(d.name))         d1_undated_support: 5,  nonleaf: 1
+DEFECT (DATE.match(d.parent.name))  d1_undated_support: 5,  nonleaf: 3
+```
+
+Under the old logic the three date-named packages and `stray/sub` all landed in the non-date bucket, and the depth-1 count still printed 5 — for the wrong members. Fixed: the non-date depth-2 entry has its own bucket, printed on its own line, with a depth assertion that fails if a `d1_*` bucket ever holds a non-depth-1 path.
+
+**§AA4. What I asserted before measuring, twice.** I wrote «two depth-1 undated dirs» over a tree that had **three**, then built a mutation on top of that miscount and reported it as passing. The check had not run; my denominator was wrong. The mutation only became usable when I stopped recomputing the expectation by hand and read both bucket contents side by side under one script.
+
+**§AA5. The rule, third form.** §Y: a PASS is honest only from a comparison shown to fail. §Z: and only if it fails the same way for every call form. **§AA: a check whose two sides come from the same source is not a comparison at all — it is a restatement. A self-check must read the world, not the bookkeeping about the world.**
