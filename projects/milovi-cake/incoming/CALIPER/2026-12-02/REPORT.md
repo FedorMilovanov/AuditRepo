@@ -53,6 +53,7 @@ Method summary (detail per finding): full 30-route static census, generator/data
 - **Observation:** on `/svadebnye-torty/` the first mobile screen is the wedding hero; the sheet is raised on top of it before the visitor can scroll to the style collection or the portfolio. On desktop the card is centred over the hero photograph.
 - **Correction to this row's own wording, found while re-measuring at `025b9b2` (`data/scroll-lock-witness.json`):** the sheet does **not** lock scrolling. With the modal open at 390×844 on `/svadebnye-torty/`, a real wheel scrolls **+500 px**, `PageDown` **+738 px**, `scrollBy` **+500 px**. The cause is a CSS propagation rule, not a script bug: `css/style.css` sets `html{overflow-x:hidden}`, and a body's `overflow` propagates to the viewport **only while the root element's overflow is `visible`**. With `html` non-visible, `body.mc-consent-open{overflow:hidden}` (css/v20-fixes.css:558) clips the body box and leaves the document scrollable. Measured state: `html` → overflowX `hidden` / overflowY `auto`, `body` → overflowY `hidden`, scrolling element `HTML`, document height 14374 px. One-line fix: `html.mc-consent-open{overflow:hidden}` (or `position:fixed;inset:0` on body).
   **This makes MC-02 worse, not better:** the modal covers 51–65 % of the viewport on phones and the full-viewport overlay intercepts `elementFromPoint` at 40 % height at every phone cell — while the page keeps scrolling behind it. A first-time visitor can scroll and reach nothing, because everything they scroll to is underneath a fixed overlay. **Not a regression:** the identical probe at `c02678a` returns identical numbers, so this predates the post-pass commit.
+  **This half is now its own row — `CALIPER-MC-06`** — because a non-functional lock is a bug, not a CRO hypothesis, and burying it inside one under-classifies it. MC-02 keeps only the product question (should the modal auto-open at all); the mechanism defect moved out.
   **And no test would have caught it** (all 24 spec files enumerated at `025b9b2`): the consent tests assert the *class* (`toHaveClass(/is-open/)`), the *visibility* (`#mc-consent-dialog` visible), Escape dismissal and focus containment — never that `window.scrollY` stays put. `document.body.classList.add('mc-consent-open')` is treated as the lock, and the class is indeed present, so the suite is green while the behaviour is absent. Same pattern as MC-04: the assertion stops one step short of the property it exists to protect — there, "some version exists" instead of "this asset's version"; here, "the lock class is applied" instead of "the page does not scroll".
 - **Why it is not a pure opinion:** the sheet is warranted by *nothing the site does before a choice* (no analytics, no cookies are set) and it delays the one thing premium cake buyers need — looking at cakes. The dialog remains reachable through the existing triggers (footer «Настройки конфиденциальности» on desktop, `#mcPrivacyRow` in `#mcSheet` on mobile), which the loader already renders.
 - **Suggested direction:** keep the dialog and the denied-by-default data path; stop auto-opening it on first visit. If the owner wants an explicit ask, a non-blocking inline strip with the same two actions preserves the ask without a scroll lock.
@@ -97,6 +98,29 @@ Method summary (detail per finding): full 30-route static census, generator/data
 - **Direction:** raise the FAQ row's minimum height to 24 px (or 44 px for parity with `--tap-min`) inside the existing `mc-2026.css` tap-target block — no new CSS file (AGENTS.md §2 forbids it).
 - **Independent verification:** none yet.
 
+### CALIPER-MC-06 — The consent modal's scroll lock does not work: `html{overflow-x:hidden}` suppresses the body's `overflow:hidden`, so the page scrolls behind a full-viewport overlay
+
+- **Category:** BUG (a stated interaction contract that silently does not happen) + SYSTEM ROOT (the test asserts the class, not the behaviour). This was discovered inside MC-02 and is **promoted to its own row** because MC-02 is filed as a NECESSARY IMPROVEMENT / CRO hypothesis, and a scroll lock that does not lock is not a hypothesis — it is a defect with a one-line fix.
+- **Confidence:** high — measured with a real wheel event, a real `PageDown` and `scrollBy`, at two anchors, in Chromium 153.
+- **Component:** `js/consent-analytics.js:482` adds `document.body.classList.add('mc-consent-open')`; `css/v20-fixes.css:558` defines `body.mc-consent-open{overflow:hidden}`. The intent is a scroll lock.
+- **Measured at 390×844 on `/svadebnye-torty/` with the modal open:**
+
+  | input | scroll produced |
+  |---|---|
+  | real `wheel` (deltaY 600) | **+500 px** |
+  | `PageDown` | **+738 px** |
+  | `window.scrollBy(0,500)` | **+500 px** |
+
+  State at the same moment: `html` → `overflow-x: hidden`, `overflow-y: auto`; `body` → `overflow-y: hidden`; `document.scrollingElement` → `HTML`; document height 14 374 px; viewport 844 px.
+- **Root cause — a CSS propagation rule, not a script bug.** A body's `overflow` propagates to the viewport **only while the root element's overflow is `visible`**. `css/style.css` sets `html{overflow-x:hidden}`, so the root is not `visible`, propagation is suppressed, and `body{overflow:hidden}` merely clips the body box while the document keeps scrolling.
+- **Fix direction:** `html.mc-consent-open{overflow:hidden}` (or `body.mc-consent-open{position:fixed;inset:0;width:100%}` with a scroll-position restore). One line either way. Do **not** remove `html{overflow-x:hidden}` — it is doing real work against horizontal overflow elsewhere.
+- **Why it matters more than the class suggests:** combined with the full-viewport overlay (measured: `elementFromPoint` at 40 % of viewport height hits the consent overlay at every phone cell), the visitor can scroll and reach **nothing usable** — everything they scroll toward sits underneath a fixed overlay. The lock is the one thing that makes a blocking modal coherent.
+- **Not a regression:** the identical probe at `c02678a` returns identical numbers. Pre-existing. The post-pass commit `025b9b2` rewrote dock measurement only and changed neither the CSS nor the class toggle.
+- **No test asserts it** (all 24 spec files enumerated at `025b9b2`): the consent tests check `toHaveClass(/is-open/)`, dialog visibility, Escape dismissal and focus containment — never that `window.scrollY` stays put. The class is the proxy and the class is present, so the suite is green while the behaviour is absent.
+- **The shared root, stated once:** this and MC-04 are the same failure of assertion design. MC-04's gate asserts *"some version exists"* instead of *"this asset's version"*; this one's test asserts *"the lock class is applied"* instead of *"the page does not scroll"*. Both stop one step short of the property they exist to protect, and both are therefore green while the property is missing.
+- **Witness:** `data/scroll-lock-witness.json` (measurements, the propagation mechanism, the 24-file test enumeration).
+- **Independent verification:** none yet.
+
 ## 4. Reviewed and *not* raised (to keep the matrix clean)
 
 - **Touch targets generally.** 188 targets on `/`, 15 below 24×24 (footer/nav link rows at 350×20, hero rating badges at 84–98×19), 21 on `/prigorody/gatchina/`; all pass the WCAG 2.5.8 spacing exception; the mobile docking nav, messenger rings, calculator options, theme toggle, cart and back-to-top all meet 44 px. The 44 px product target remains a guideline, not a conformance failure — **no row**.
@@ -131,6 +155,7 @@ Method summary (detail per finding): full 30-route static census, generator/data
   3. `MC-ASSET-REVISION-CONSENT-GAP-001` (CALIPER-MC-04) — SYSTEM ROOT on the verification layer.
   4. `MC-CONSENT-MODAL-BLOCKING-001` (CALIPER-MC-02) — NECESSARY IMPROVEMENT / CRO hypothesis.
   5. `MC-MERINGUE-FAQ-TARGET-001` (CALIPER-MC-05) — NECESSARY IMPROVEMENT, low.
+  6. `MC-CONSENT-SCROLL-LOCK-001` (CALIPER-MC-06) — **BUG**, one-line CSS fix, no owner decision needed. Promoted out of MC-02 in this pass; it was under-classified there because MC-02 is a CRO hypothesis and this is not.
 - Nothing in this package should be merged into MASTER on my single witness.
 
 ## 8. What remains unverified (honest gaps)
