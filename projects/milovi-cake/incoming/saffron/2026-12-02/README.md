@@ -57,8 +57,9 @@ Post-hoc peer collision check: KESTREL PR #622 (`acbfb294`, 17:39 UTC) and ARGEN
 ## Final wave-2 checkpoint
 
 - Final audited anchors: Product `c02678ae` plus current-head recheck `025b9b24`; School `9a0b52e6`; VCM `8b6f94b1`.
-- Final evidence: `REPORT.md`, `EVIDENCE_INDEX.md`, `evidence/`, `artifacts/gallery-cls-ab-summary.json`.
+- Final evidence: `REPORT.md`, `EVIDENCE_INDEX.md`, `GALLERY_REPAIR_BOUNDARY.md`, `evidence/`, `artifacts/gallery-cls-ab-summary.json`, `artifacts/gallery-responsive-reserve-v2-summary.json`.
 - New candidate: Product `/gallery/` filter-row CLS at exact `025b9b24`: 0.094129 at SAFFRON 390x844 DPR2 and 0.068818 at Product's 412x915 DPR1.75 CI profile. Mechanism A/B tested (filter-row reserve → CLS 0/3 runs at 390; naive 100svh removal → 0.511016, rejected). The CI-profile value is below Product's hard 0.1 gate, so the candidate is a real sub-threshold defect, not a currently failing gate.
+- Repair-boundary addendum: exact 280–900px transition sweep (plus 1024/1440px spot checks) proved the original 160px-only reserve incomplete at 280–302, 401–410 and 501–544px. Corrected experimental v2 (202/160/118/76px at exact 303/411/545px transitions) matched final geometry at every integer width in the full 280–900px sweep, with CLS 0 in the transition probes, cold-delayed-font/resize checks and 3/3 Product CI-profile runs. It remains experimental: JS/module failure leaves a blank band; SSR leaves inert controls without JS and showed worse local Speed Index/TBT. See `GALLERY_REPAIR_BOUNDARY.md`; do not apply v1 as a hotfix.
 - Existing Product #100 residual remains unmodified and unclosed; no CrUX/live claim.
 - School exact-current build/audit/browser: PASS; no new work.
 - VCM 79 focused tests + 27 bundle validations: provider boundary HOLD; no provider mutation. Post-hoc KESTREL #622 overlap check: no duplicate gallery owner; KESTREL's distinct ecosystem findings preserved; VK #563 discrepancy rejected as stale and VCM VK lane wording narrowed to no workflow-level provider path.

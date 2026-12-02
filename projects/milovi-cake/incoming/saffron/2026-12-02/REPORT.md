@@ -44,11 +44,12 @@
   - `evidence/gallery-cls-ab/geom-trace.log` on `c02678ae` artifact: same geometry.
   - `evidence/perf/filters-run{1,2,3}.summary.json`: controlled A/B variant that only reserves `#gxFilters { min-height: 160px }` at 390x844 → CLS **0.0 in 3/3 runs**, LCP 1503–1648 ms, performance 0.96–1.0.
   - `evidence/perf/gallery-ab-minheight0-variant-run1.summary.json`: naive removal of the `100svh` hydration reserve **worsens** CLS to 0.511016 in 3/3 runs; do not use that patch.
+  - `GALLERY_REPAIR_BOUNDARY.md` + `evidence/gallery-cls-ab/responsive-reserve-v2/`: exact 280–900px transition sweep and corrected experimental v2 reserve. The original 160px/401px/501px rule is **not** release-ready. V2 matches final geometry at every integer width in the full 280–900px sweep and reaches CLS 0 at the transition widths, in cold-delayed-font/resize checks and in 3/3 Product CI-profile runs. JS/module failure leaves a blank band; SSR leaves inert controls without JS and does not establish a net performance win.
 - Confidence: high for the mechanism and local lab reproduction at two profiles; medium for real-user field impact until CrUX/live evidence is available.
-- Limitations of this method: local HTTP artifact, headless Chromium, Lighthouse simulated mobile; Product CI uses HTTPS/HTTP2. Direct JS probes marked the shift `hadRecentInput=true`, so they are not an independent field-CLS witness. CrUX p75 is unknown. Product's CI gate uses the 412x915 DPR1.75 profile with hard CLS max 0.1; the local 390x844 DPR2 profile is more conservative and is not Product's gate profile. The tested `#gxFilters {min-height:160px}` is a proof of mechanism, not a release-ready responsive patch (fixed 160 px only matches the 320–390 px row count; the CI profile needs 118 px).
+- Limitations of this method: local HTTP artifact, headless Chromium, Lighthouse simulated mobile; Product CI uses HTTPS/HTTP2. Direct JS probes marked the shift `hadRecentInput=true`, so they are not an independent field-CLS witness. CrUX p75 is unknown. Product's CI gate uses the 412x915 DPR1.75 profile with hard CLS max 0.1; the local 390x844 DPR2 profile is more conservative and is not Product's gate profile. The initially tested `#gxFilters {min-height:160px}` is a proof of mechanism, not a release-ready responsive patch; the later exact sweep found transitions at 303/411/545px and a 202px row below 303px. Corrected v2 addresses those sampled widths but still fails gracefully to a blank reserved band when JS/module loading fails, so Product repair design remains open. See `GALLERY_REPAIR_BOUNDARY.md`.
 - Possible mechanism: `renderFilters()` runs synchronously in `boot()` and replaces an empty flex container with wrapped chip buttons; no geometry is reserved server-side. `#galleryGrid[data-hydrating] {min-height:100svh}` reserves grid space, not header/filter space. The `gx-header` margin and grid placement make the entire main region move.
 - Related existing findings: Product `docs/TBT_VERDICT_2026-10-28.md` records historical gallery CLS 0.29; Product PRs #137/#144 addressed batching and CLS reporting, not this filter insertion. Existing MASTER residual is LCP/TBT only; no current CLS row.
-- Applicability: applies at all measured widths 320–1440 px where the filter row is non-empty after hydration (160 px at 320–390, 118 px at 412/430, 76 px at 768–1440) and to both fresh-consent and persisted-consent states. Lighthouse CLS was measured only at 390 DPR2 and Product's 412 DPR1.75 CI profile; other widths currently have geometry evidence only.
+- Applicability: applies at all measured widths 280–1440 px where the filter row is non-empty after hydration (202 px at 280–302, 160 px at 303–410, 118 px at 411–544, 76 px at 545–1440) and to both fresh-consent and persisted-consent states. Lighthouse CLS was measured only at 390 DPR2 and Product's 412 DPR1.75 CI profile; other widths have geometry/CLS-observer evidence only. Exact transitions were measured in Chromium at DPR2, not in WebKit/Firefox.
 - What this evidence does **not** prove: production CrUX CLS, real-user frequency, Safari/Firefox behavior, that the local shift currently breaks Product's CI threshold, or that a fixed `min-height` is the correct final fix.
 
 ### Observation `SAFFRON-MC-GALLERY-PHONE-SRC-002`
@@ -204,19 +205,19 @@
 - Surface evidence: 0.094 CLS at 390x844 DPR2 and 0.0688 at Product's 412x915 DPR1.75 CI profile; full-size phone image requests at DPR2.
 - Mechanism evidence: `renderFilters()` inserts wrapped chips into an empty flex container; `PHONE_CARD_MEDIA` caps resolution at 1.75dppx.
 - Lifecycle evidence: Product has repeatedly patched gallery performance/CLS (PRs #137, #144, #57, #68), indicating a need for a geometry/media contract rather than another isolated tweak.
-- Why local patches may be insufficient: a fixed 160 px reserve is width-dependent; a width-only media query needs visual quality review.
+- Why local patches may be insufficient: a fixed 160 px reserve is width-dependent and leaves a blank band on JS failure; the complete sampled 280–900px sweep has 202/160/118/76px bands at 303/411/545px transitions; a width-only media query needs visual quality review.
 - Suggested status: keep independent, verify-first; do not inflate into a system root without ≥3 current manifestations.
-- Representative cases that should be tested: 320/360/390/412/768/1024 widths; DPR1.75/2/3; fresh/denied/granted consent; filters clicked before/after hydration. Geometry at 320–1440 is already recorded in `evidence/gallery-cls-ab/geometry-widths-320-1440.log`; the remaining matrix is for the repair witness.
-- Known exceptions: desktop ≥1024 has a two-row 76 px filter area; the tested 160 px reserve is not universal.
+- Representative cases that should be tested: 280/302/303/390/410/411/412/544/545/768/1024/1440 widths; DPR1.75/2/3; fresh/denied/granted consent; filters clicked before/after hydration; JS/module failure; WebKit/Firefox. The exact 280–900px geometry sweep and selected transition/font/CI checks are recorded in `GALLERY_REPAIR_BOUNDARY.md`; the remaining matrix is for the repair witness.
+- Known exceptions: below 303px the row is 202px; 545px and wider have a three-row 76px filter area. The tested 160px reserve is not universal, and the initial 401px/501px breakpoints were wrong.
 
 ---
 
 ## 5. Value and cost assessment
 
-- User/operator impact: a first gallery visit can move the visible photo grid and SEO content by 76–160 px after first paint depending on viewport; at Product's CI profile the measured movement is 118 px with CLS 0.0688 (below the hard 0.1 gate but still visible), and at 390 DPR2 it is 160 px with CLS 0.0941.
-- Frequency or blast radius: `/gallery/` only; all measured widths 320–1440 with wrapped filters; 3/3 local Lighthouse runs at each of two profiles on current head, plus the `c02678ae` baseline.
+- User/operator impact: a first gallery visit can move the visible photo grid and SEO content by 76–202 px after first paint depending on viewport; at Product's CI profile the measured movement is 118 px with CLS 0.0688 (below the hard 0.1 gate but still visible), and at 390 DPR2 it is 160 px with CLS 0.0941.
+- Frequency or blast radius: `/gallery/` only; filter geometry was measured across 280–900px and at 1024/1440px; Lighthouse CLS was measured at 390 DPR2 and Product's 412 DPR1.75 CI profile on current head, plus the `c02678ae` baseline.
 - Recurrence risk: medium; the static HTML and JS renderer can drift independently.
-- Estimated repair size: small (reserve responsive filter geometry or render static filter markup server-side); verification cost is the larger part.
+- Estimated repair size: small to medium. Reserving exact geometry or rendering static filters can remove the local shift, but both need an explicit JS/module-failure design, a single source of truth for filter definitions, and cross-browser verification.
 - Regression risk: medium if a fixed height is used across breakpoints or if the `100svh` reserve is removed (measured worse).
 - How many other findings this could absorb: one.
 - Recommendation: verify-first / fix in Product with a responsive contract and exact-head Lighthouse + geometry witness; not an AuditRepo MASTER admission by itself until the verifier accepts it. Do not label it a currently failing CI gate: the CI-profile value is below 0.1.
@@ -232,7 +233,7 @@ For School and VCM: no active work; preserve zero-state / provider HOLD.
 ## 6. Suggested verification wave
 
 - Package of findings: `SAFFRON-MC-GALLERY-FILTER-CLS-001` only.
-- Questions the wave should answer: exact filter-row heights across the supported matrix; whether static filter markup or responsive reserved geometry is the better owner; whether production/CrUX confirms the local shift; whether a class-level contract can cover future JS-owned insertions.
+- Questions the wave should answer: exact filter-row heights are now mapped 280–900px plus 1024/1440px; the remaining owner decision is whether to derive responsive reserves or share/generate static filter definitions with an explicit failure mode. Production/CrUX confirmation, WebKit/Firefox behavior, and a class-level contract for future JS-owned insertions remain open.
 - Evidence-critical owners: Product gallery runtime and Lighthouse CI owner.
 - Recommended witness angles: W1 surface (filmstrip/trace), W2 source (renderFilters/empty container), W3 artifact (exact Pages build), W4 browser (Lighthouse CLS + geometry), W6 history (prior gallery CLS repairs).
 - What does **not** need global revalidation: home/cart/inquiry/consent behavior; School; VCM contracts.
@@ -255,15 +256,15 @@ For School and VCM: no active work; preserve zero-state / provider HOLD.
 ## 8. Owner decisions
 
 - Decision needed: whether Product wants to repair a real sub-threshold CLS now (0.0688 at the CI profile, 0.0941 at 390 DPR2) despite unknown CrUX, and which reserve strategy to use.
-- Available options: (a) static filter markup in HTML; (b) responsive reserved `min-height` per breakpoint; (c) CSS `contain`/fixed row layout with font-independent metrics; (d) accept and wait for field data.
-- Trade-offs: static markup duplicates filter definitions in HTML/JS; hard-coded reserves risk drift and wrong heights; waiting preserves a measurable stability defect but does not currently breach the hard 0.1 gate.
+- Available options: (a) shared/generated static filter markup with a deliberate no-JS/module-failure state; (b) responsive reserved `min-height` derived from actual row geometry; (c) CSS `contain`/fixed row layout with font-independent metrics; (d) accept and wait for field data. The initial hard-coded breakpoint patch is not among the viable shortcuts.
+- Trade-offs: static markup can leave inert controls without JS and duplicates definitions unless shared/generated; hard-coded reserves risk drift and leave a blank band on JS failure; waiting preserves a measurable stability defect but does not currently breach the hard 0.1 gate.
 - Default recommendation: (a) or a shared source-generated filter list with responsive reserve; verify exact geometry before merge.
 
 ---
 
 ## 9. Summary for verifier
 
-- Strongest new evidence: controlled A/B isolates `/gallery/` CLS to JS filter-row insertion, while removing the `100svh` reserve makes it worse (0.511). The fix concept (reserve filter space) yields CLS 0 in 3/3 local runs. Current-head CLS is 0.094129 at 390 DPR2 and 0.068818 at Product's CI profile; the latter is below the hard 0.1 gate.
+- Strongest new evidence: controlled A/B isolates `/gallery/` CLS to JS filter-row insertion, while removing the `100svh` reserve makes it worse (0.511). The initial 160px reserve reached CLS 0 but was proved incomplete at exact 303/411/545px transitions and below 303px. Corrected v2 matched geometry at every integer width 280–900px and reached CLS 0 in transition, font and CI-profile probes; JS/module failure and TBT variability keep it experimental. Current-head CLS is 0.094129 at 390 DPR2 and 0.068818 at Product's CI profile; the latter is below the hard 0.1 gate.
 - Findings likely current when selected: one Product gallery CLS defect (real but sub-threshold at CI profile); one optional image-delivery improvement; existing #100 residual remains.
 - Systemic clusters: none admitted; gallery runtime geometry is a local lane.
 - Likely stale/invalid items: mobile cart inaccessibility, 100svh root-cause hypothesis, gallery best-practices defect, suburb meta mismatch, and any claim that this candidate currently breaks Product's CLS gate.
@@ -277,7 +278,8 @@ For School and VCM: no active work; preserve zero-state / provider HOLD.
 - `EVIDENCE_INDEX.md` — file-by-file evidence map and command outcomes;
 - `PEER_OVERLAP.md` — post-hoc KESTREL #622 / ARGENT #621 collision and claim-boundary calibration;
 - `evidence/` — browser, Lighthouse, A/B, School, VCM and peer-overlap outputs;
-- `artifacts/` — `gallery-cls-ab-summary.json` (machine-readable A/B matrix).
+- `GALLERY_REPAIR_BOUNDARY.md` — exact responsive repair-mechanism sweep, corrected v2 A/B, SSR alternative and failure-mode calibration;
+- `artifacts/` — `gallery-cls-ab-summary.json` and `gallery-responsive-reserve-v2-summary.json` (machine-readable A/B matrices).
 
 ## Status boundary
 

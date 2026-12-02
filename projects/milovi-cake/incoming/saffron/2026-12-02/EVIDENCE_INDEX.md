@@ -39,6 +39,15 @@
 - `evidence/gallery-cls-ab/results.json`: no-Swiper fallback matrix on four interception modes: 44 cards, next/prev/Escape/focus restoration passed without page errors.
 - `evidence/perf/product-025b9b24-gallery-lhr-run1.json`: `errors-in-console` is only `https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css` `ERR_CONNECTION_CLOSED` (sandbox egress); `uses-responsive-images` 21 items / ~838 KiB estimated savings at DPR2.
 
+## Product gallery repair-boundary evidence (exact `025b9b24` artifact)
+
+- `GALLERY_REPAIR_BOUNDARY.md` is the calibrated repair addendum; `artifacts/gallery-responsive-reserve-v2-summary.json` is its machine-readable summary with exact variant hashes, CI-profile metrics, geometry bands and limitations.
+- `evidence/gallery-cls-ab/responsive-reserve-v2/rejected-v1-width-sweep.json` sweeps 280–900px and proves the original 160px/401px/501px reserve changes at the wrong widths. Real filter heights are 202px at 280–302, 160px at 303–410, 118px at 411–544 and 76px at 545–900. `rejected-v1-transitions.log` records the resulting secondary movements at 280–302, 401–410 and 501–544.
+- `width-sweep-v2.json` shows corrected experimental reserve v2 matching the actual height at every integer width 280–900px. `mismatch-v2.log` records final geometry from the first frame at 14 transition/boundary widths with 0 from the direct layout-shift observer (mechanism evidence, not field CLS). `font-v2-cold.json` and `font-cold.json` cover 18 widths through 1440px with cold-delayed fonts and CLS 0.
+- `ci-profile-lhr-run{1,2,3}.json` and summaries at Product's 412×915 DPR1.75 profile: v2 CLS 0 in 3/3, LCP 1505–1506ms. Baseline local comparison on the same harness was CLS 0.0688179135 in 3/3. TBT varied 136–474ms in v2, so there is no net performance-improvement claim.
+- `failure-matrix.json`: reserve v2 leaves a blank 160px band at 390px when JS is disabled or `main.js` is blocked; SSR leaves nine visible but inert controls. Static LCP content remains in both cases. `text-scale-v2-only.json` covers 16/20/24/32px standard font sizes and records stable filter geometry with 0 from the direct layout-shift observer; it does not cover every accessibility setting or replace Lighthouse.
+- Conclusion: corrected v2 validates the mechanism but is not a shipped repair. Original v1 must not be applied as a hotfix; reserve v2 has JS-failure and maintenance costs, and SSR has inert-control and local Speed Index/TBT costs. Product source remains untouched.
+
 ## Product Lighthouse matrix (earlier `c02678ae` artifact, gzip)
 
 15/15 runs completed with the Product artifact server; summaries in `/tmp/perf/results-gzip/`. Median/range:
