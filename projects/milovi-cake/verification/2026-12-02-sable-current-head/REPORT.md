@@ -34,7 +34,7 @@ On `/` and all 14 suburb catalog pages, product id `5` renders:
 - one empty stray attribute named `Павлова""` on each of those three images and two buttons — five per route, 75 total;
 - correct visible `h3#name-5` text `Пирожное "Павлова"` as the control.
 
-Raw runtime records: `../incoming/SABLE/2026-12-02/evidence/pavlova-escape-probe.json` and `all-suburbs-pavlova-console.json`.
+Raw runtime records: `../incoming/SABLE/2026-12-02/evidence/pavlova-escape-probe.json` and `all-suburbs-pavlova-console.json`. The independent computed-accessibility-tree summary (`../incoming/SABLE/2026-12-02/evidence/ax-tree-independent-summary.json`) confirms the accessible-name impact directly: 45 truncated image names and 30 truncated arrow names across the same 15 routes, with 75 malformed DOM attributes and 15 correct visible headings.
 
 ## W2 — Source witness
 
@@ -60,7 +60,8 @@ This supports source-level production association. It does not satisfy a product
 - Origin: `http://localhost:8090`, read-only Product clone at the exact head
 - Routes: `/` and all 14 suburb pages; two independent captures, 15/15 and 14/14 suburb coverage
 - Probe: `../incoming/SABLE/2026-12-02/evidence/pavlova_escape_probe.mjs`
-- Result: deterministic counts in both captures; no dependence on third-party galleries, analytics, or production network
+- Independent angle: `../incoming/SABLE/2026-12-02/evidence/ax_cdp_probe.mjs` used CDP `Accessibility.getFullAXTree` plus a DOM cross-check in fresh browser profiles with no consent pre-seed. The full relevant-name summary is committed; the 204,808-byte raw full-tree capture stayed outside the compact packet. Computed AX names confirmed the same 45 truncated image names, 30 truncated arrow names, 75 malformed DOM attributes, and 15 correct visible headings.
+- Result: deterministic counts in the DOM captures and the independent AX-tree capture; no dependence on third-party galleries, analytics, or production network
 
 A separate representative malformed-attribute scan called `addToCart(5,{})` and checked the whole document: the same five malformed attributes persisted on `/` and `/prigorody/gatchina/`, while `/gallery/`, `/svadebnye-torty/` and `/meringue-roll/` had no hydrated `#card-5` and no malformed attribute names. This was not an open-cart visual inspection, order submission, or full cart test; it did not demonstrate script execution. Static first-party data and the observed token boundaries support accessibility/DOM-integrity classification, not a security-XSS classification.
 
@@ -92,4 +93,4 @@ Expected resulting MASTER counters: `2` active work units = `1` direct current d
 
 ## Independent verification still required
 
-This package has multiple independent *evidence angles*, not a second agent's acceptance. It does not claim that KESTREL or ARGENT reviewed SABLE. A later independent verifier should reproduce the attribute census on the current head and inspect the Product repair when one exists; high-risk security/rights/performance claims are deliberately not made, so a broad multi-agent wave is not required for this bounded local defect.
+This package has multiple independent *evidence angles*, including DOM, source, deployment, and a computed accessibility tree, not a second agent's acceptance. It does not claim that KESTREL or ARGENT reviewed SABLE. A later independent verifier should reproduce the attribute census on the current head and inspect the Product repair when one exists; high-risk security/rights/performance claims are deliberately not made, so a broad multi-agent wave is not required for this bounded local defect.

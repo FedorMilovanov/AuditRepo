@@ -34,11 +34,11 @@ No performance closure, production-DOM claim, Telegram defect, VK publication au
 - `comments/comment-on-MC-MOBILE-PERF-BUDGET-001.md` — narrowed residual status; no closure claim.
 - `comments/comment-on-PR622-KESTREL.md` — which KESTREL claims survive and which are false positives or overbroad.
 - `comments/comment-on-PR621-ARGENT.md` — historical waves and withdrawal status; not peer verification.
-- `evidence/` — compact raw/runtime/source/control-plane witnesses and reproduction script.
+- `evidence/` — compact raw/runtime/source/control-plane witnesses and reproduction scripts, including the independent computed-accessibility-tree capture.
 
 ## Reproduction
 
-The probe is `evidence/pavlova_escape_probe.mjs` (SHA-256 `2019b42cab7e22f7d42defe18e85c9b91abd8c3e66009c8e199e9fda1fe93628`). It was run from an environment with Playwright `1.64.1` and Chromium `153.0.8010.0`, against an HTTP serve of the exact Product head at `http://localhost:8090`, mobile viewport `390×844`, `isMobile + hasTouch`. It visits 15 routes, records `img` alts, carousel-button accessible-name attributes and malformed attributes, and checks the visible heading as a control.
+The probe is `evidence/pavlova_escape_probe.mjs` (SHA-256 `2019b42cab7e22f7d42defe18e85c9b91abd8c3e66009c8e199e9fda1fe93628`). It was run from an environment with Playwright `1.64.1` and Chromium `153.0.8010.0`, against an HTTP serve of the exact Product head at `http://localhost:8090`, mobile viewport `390×844`, `isMobile + hasTouch`. It visits 15 routes, records `img` alts, carousel-button accessible-name attributes and malformed attributes, and checks the visible heading as a control. A second, fresh-profile capture (`evidence/ax_cdp_probe.mjs`) used CDP `Accessibility.getFullAXTree` without pre-seeding consent state: 15/15 routes exposed 45 truncated image names and 30 truncated arrow names; DOM cross-check again found 75 malformed attributes and 15 correct visible headings. See `evidence/ax-tree-independent-summary.json`. This is a distinct computed-accessibility-tree angle, not a screen-reader transcript or another agent’s peer review.
 
 ## Explicit exclusions
 

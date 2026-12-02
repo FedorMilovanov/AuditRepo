@@ -25,7 +25,7 @@
 
 | Work ID | Previous status | Proof state | Current status | W1–W6 evidence used | Claim boundary |
 |---|---|---|---|---|---|
-| `MC-CATALOG-ATTR-ESCAPE-001` | absent | `FAIL` | `current-confirmed-for-work` | W1 + W2 + W3 + W4 + W6: exact quoted product name and unescaped `alt`/`aria-label` interpolation; 15/15 routes have 3 truncated alts + 2 truncated arrow names + 5 stray attributes; exact-SHA Pages deployment success and same live JS source | Local rendered DOM of the exact Product head; production source association only; not XSS, not direct production DOM |
+| `MC-CATALOG-ATTR-ESCAPE-001` | absent | `FAIL` | `current-confirmed-for-work` | W1 + W2 + W3 + W4 + W6: exact quoted product name and unescaped `alt`/`aria-label` interpolation; 15/15 routes have 3 truncated alts + 2 truncated arrow names + 5 stray attributes; independent CDP accessibility tree confirms 45 truncated image names + 30 truncated arrow names; exact-SHA Pages deployment success and same live JS source | Local rendered DOM of the exact Product head; production source association only; not XSS, not direct production DOM |
 | `MC-MOBILE-PERF-BUDGET-001` | narrowed residual | `UNPROVEN` for closure; `PASS` for retaining the residual | `still-confirmed` | W3 + W6: A/B `46932555667` completed `success`, artifact `15635893547` exists, but both ZIP downloads failed with `EOF`; local unthrottled diagnostics are non-causal | No performance closure/regression/CrUX/production field claim; owner acceptance boundary unchanged |
 
 ## Current disposition
@@ -37,5 +37,6 @@
 - KESTREL Telegram duality is intentional Product contract behavior; categorical VK absence claims are narrowed by current VCM CLI/modules/runbooks and historical accepted writes; no current standing Milovi VK scheduler or new provider write authority is claimed;
 - ARGENT `#621` is closed/withdrawn and is not current peer verification.
 - CALIPER `#623` is open at `3d28576a`; SABLE corroborates its pre-choice consent-state mechanism only, does not admit its privacy/CRO/grammar/revision-gate/polish candidates, and does not count it as SABLE peer verification.
+- A fresh-profile CDP accessibility-tree capture independently confirms the truncated accessible names on all 15 routes; this is another evidence angle, not another agent’s peer acceptance, a screen-reader transcript, or production rendered DOM.
 
 Detailed evidence, limitations, reproduction and repair boundaries: `../verification/2026-12-02-sable-current-head/REPORT.md`.

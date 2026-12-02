@@ -47,6 +47,7 @@
   - `evidence/pavlova-escape-probe.json` — complete 15-route result, timestamps, browser identity
   - `evidence/all-suburbs-pavlova-console.json` — independent 14-route raw console capture
   - `evidence/all-suburbs-pavlova-summary.json` — compact 14/14 counts, artifact anchors, production/deployment boundary, representative add-to-cart scan boundary
+  - `evidence/ax-tree-independent-summary.json` — independent CDP accessibility-tree angle: 15/15 routes, 45 truncated image names, 30 truncated arrow names, 75 malformed DOM attributes
   - `evidence/pr200-pavlova-excerpts.txt` — exact open candidate head still has the same interpolation
 - Confidence: high for local rendered DOM and source mechanism; medium for production rendered manifestation because production was not directly browsed
 - Limitations of this method: local HTTP is not production edge/CDN execution; the probe checks DOM attributes and accessible-name inputs, not a full screen-reader announcement transcript. Source extraction and the live source witness compensate only for source identity, not for production DOM
@@ -63,7 +64,7 @@
 | 14 suburb catalog pages | 14/14 | 3 per page (42 total) | 2 per page (28 total) | 5 per page (70 total) | 14/14 |
 | Total | 15/15 | 45 | 30 | 75 | 15/15 |
 
-The source-level exact counts are stable across the two captures (`pavlova-escape-probe.json` and `all-suburbs-pavlova-console.json`); screenshots are not required to establish the anomaly. The visible heading is the control and must remain correct.
+The source-level exact counts are stable across the two DOM captures (`pavlova-escape-probe.json` and `all-suburbs-pavlova-console.json`). A third, independent computed-accessibility-tree capture (`evidence/ax-tree-independent-summary.json`) used CDP `Accessibility.getFullAXTree` in fresh profiles without the earlier consent pre-seed: 15/15 routes exposed the same 45 truncated image names and 30 truncated arrow names, while the DOM cross-check found the same 75 malformed attributes and 15 correct visible headings. Screenshots are not required to establish the anomaly. The visible heading is the control and must remain correct.
 
 ## 2. Confirmations and extensions
 
@@ -186,7 +187,7 @@ The source-level exact counts are stable across the two captures (`pavlova-escap
 
 ## 9. Summary for verifier
 
-- Strongest new evidence: exact Product source + deterministic 15-route local Chromium DOM result + all-suburb raw capture + successful exact-SHA Pages deployment + live `js/main.js` same-source witness
+- Strongest new evidence: exact Product source + deterministic 15-route local Chromium DOM result + all-suburb raw capture + independent computed accessibility-tree names + successful exact-SHA Pages deployment + live `js/main.js` same-source witness
 - Findings likely current when selected: `MC-CATALOG-ATTR-ESCAPE-001`
 - Systemic clusters: one bounded catalog-attribute mechanism only; no claim of site-wide XSS
 - Likely stale/invalid items: KESTREL Telegram duality; KESTREL categorical VK absence/no-key claims; ARGENT as current independent peer verification

@@ -257,7 +257,9 @@
     "pavlova-escape-probe.json": "2e50434a9910cde4eb8c7ad99ae9569fc5d6f66e94714cf5db7993866fe8a589",
     "all-suburbs-pavlova-console.json": "b29e591798b8b776f3d99525fa081c093f8f5de5c034bd95583a2dc51cfec9f6",
     "sable_malformed.mjs": "2d311b930b59a0340fbb219e446a8c5bc9bd067a7659d073d0df3dad60f4ed00",
-    "malformed-cart-probe.json": "bf0445f8d49b0f3850c794e222c193167c60140bebf6405da687d6551599e953"
+    "malformed-cart-probe.json": "bf0445f8d49b0f3850c794e222c193167c60140bebf6405da687d6551599e953",
+    "ax_cdp_probe.mjs": "9fddf2c39c1fd561a8c5d67ea140259b89e730c7cc4bef93448a2afcecbeb166",
+    "ax-tree-independent-summary.json": "e1b3096aa9e87687acfac557e3329d97153c6b6bb41b7ec322b31afb2ab8f97e"
   },
   "production_source_witness": {
     "deployment_id": 8230687652,
@@ -290,5 +292,16 @@
     "result": "After programmatic addToCart(5,{}), the same five malformed attributes persist on the hydrated Pavlova card in / and /prigorody/gatchina/. /gallery/, /svadebnye-torty/ and /meringue-roll/ have no hydrated #card-5 and no malformed attribute names in this scan.",
     "claim_boundary": "Representative state check only; not an open-cart visual inspection, order submission, full cart test, or XSS proof. No test order/message was sent."
   },
-  "artifact_paths_note": "Keys are relative to this evidence directory; values are SHA-256 of the committed bytes."
+  "artifact_paths_note": "Keys are relative to this evidence directory; values are SHA-256 of the committed bytes.",
+  "independent_ax_tree_capture": {
+    "artifact": "evidence/ax-tree-independent-summary.json",
+    "probe": "evidence/ax_cdp_probe.mjs",
+    "method": "CDP Accessibility.getFullAXTree plus fresh-profile DOM cross-check; no consent pre-seed",
+    "routes": 15,
+    "truncated_image_ax_names": 45,
+    "truncated_arrow_ax_names": 30,
+    "malformed_dom_attributes": 75,
+    "correct_visible_h3": 15,
+    "claim_boundary": "Computed accessibility-tree names, not a screen-reader transcript, not cross-engine/production DOM, and not another agent’s peer review."
+  }
 }
