@@ -26,6 +26,7 @@
 | `data/dock-clearance-witness.json` | W2 source witness for MS-02/MS-03/MS-05 — the dock lift `ScrollToTop`/`Toast` already apply, and the consent panel's own viewport-anchored CSS |
 | `data/editorial-boundary-witness.json` | W2/W3 witness for MS-08 — corpus enumeration, on-page contradiction order, and the Telegraph provenance of the transplanted CTA |
 | `data/collapse-witness.json` | Second-method re-measurement of MS-01/MS-02 (fresh context per viewport, per-card heights), the executed results of all three MS-07 assertions, and two corrections to this package's own published figures |
+| `data/gate-differential-witness.json` | The repository's own required CI gates run on the same build (38/38 and "passed") beside this package's failing probe — the gate-blindness claim as a measurement, not an inference |
 | `data/lifecycle-witness.json` | W6 history / W5 lifecycle witness — introduction commit for MS-01/02/03/08, the never-re-measured 340 px, and the `f540e8d` half-migration that set the shape of the MS-03/MS-05 fix |
 | `shots/*.jpg` + `*.artifact.json` | five witness captures, each with a sha256 sidecar |
 

@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "anchor": "9a0b52e6bcfda5635694b83cf2ec88150b7901e6",
+ "measured": "2026-12-02",
+ "purpose": "The strongest evidence available without a second human: the repository's own REQUIRED CI gates were executed on the same build, and they pass, while this package's assertions fail on that same build. This converts 'the gate is blind' from an inference about source into a measured fact about behaviour.",
+ "method": {
+  "build": "rm -rf dist && PUBLIC_GA_ID=G-CONSENTTEST PUBLIC_YANDEX_METRIKA_ID=12345678 npm run build -> 169 pages in 4.01 s (169, not 172: the configured build drops the 3 pages that only exist in the unconfigured variant — recorded, not investigated)",
+  "server": "python http.server on 127.0.0.1:8090 serving the configured dist",
+  "chromium": "same sparticuz 153.0.8010.0 binary and same Playwright 1.64.1 the product pins, via CHROMIUM_EXECUTABLE_PATH (the hook the script itself provides at audit_ui_interactions.mjs:13)",
+  "log_fidelity": "The CI step runs `node scripts/audit_ui_interactions.mjs` with BASE_URL=http://127.0.0.1:4174, UI_AUDIT_FULL=0, CHROMIUM_EXECUTABLE_PATH set and serviceWorkers blocked. Reproduced with those exact flags, plus UI_AUDIT_OFFLINE=1 so the sandbox needs no Google Fonts egress."
+ },
+
+ "gate_1_ui_interactions": {
+  "script": "scripts/audit_ui_interactions.mjs",
+  "ci": ".github/workflows/deep-polish-audit.yml:167 — 'Run required UI interaction browser audit'",
+  "exit_code": 0,
+  "result": "UI browser audit: 38/38 passed. External fonts stubbed explicitly.",
+  "notable_passes": [
+   "✓ article corpus: no horizontal page overflow or JS crashes at 320/360 CSS px",
+   "✓ trust-page titles reflow at narrow widths, JS=false",
+   "✓ trust-page titles reflow at narrow widths, JS=true",
+   "✓ header wordmark never paints into controls — light / dark / no-js, across 320..1280"
+  ],
+  "what_it_measured": "That 320 and 360 are tested for overflow — on ARTICLE and POLICY routes, not on `/`. The home page is loaded zero times by this script. So a green run here and a −690 px collapse on `/` at 320×568 are both true, and there is no contradiction."
+ },
+
+ "gate_2_consent": {
+  "script": "scripts/audit_consent_browser.mjs",
+  "ci": ".github/workflows/deep-polish-audit.yml:296 — 'Exercise configured consent in Chromium'",
+  "exit_code": 0,
+  "result": "Consent lifecycle audit passed: pre-consent block, persisted denial, same-document re-grant, revocation, and focus restoration.",
+  "viewports": "no viewport passed at :44 and :110 -> Playwright default 1280x720"
+ },
+
+ "my_probe_on_the_same_build": {
+  "script": "/tmp/consent_diff.mjs — phone viewports the gate never uses, same dist",
+  "cells": {
+   "375x667": {
+    "panel": [14, 343, 347, 306],
+    "dock": [16, 584, 343, 64],
+    "dock_covered_pct": 100,
+    "tap_at_dock_centre_hits": "DIV 'Без аналитикиРазрешить' — a consent button, isConsentButton=true",
+    "escape_closes": false,
+    "close_control_present": false,
+    "controls_in_panel": ["политике конфиденциальности", "Без аналитики", "Разрешить"],
+    "focus_starts_inside": true,
+    "tab_walk": [
+     "1. inside=true  'Разрешить'",
+     "2. inside=FALSE 'Перейти к содержимомуastro-island,'",
+     "3. inside=FALSE 'Перейти к содержимому'",
+     "4. inside=FALSE 'Pâtisserie RusseFrench Pastry Arch'",
+     "5. inside=FALSE 'Открыть поиск'"
+    ]
+   },
+   "390x844": {
+    "panel": [14, 526, 362, 300],
+    "dock": [16, 761, 358, 64],
+    "dock_covered_pct": 100,
+    "tap_at_dock_centre_hits": "DIV 'Без аналитикиРазрешить' — isConsentButton=true",
+    "escape_closes": false,
+    "close_control_present": false,
+    "focus_starts_inside": true,
+    "tab_walk": [
+     "1. inside=true  'Разрешить'",
+     "2. inside=FALSE 'Перейти к содержимомуastro-island,'",
+     "3. inside=FALSE 'Перейти к содержимому'",
+     "4. inside=FALSE 'Pâtisserie RusseFrench Pastry Arch'",
+     "5. inside=FALSE 'Открыть поиск'"
+    ]
+   }
+  },
+  "reproduced_exactly": {
+   "panel_390x844": "[14,526,362,300] — identical to the originally published F6 rect",
+   "dock_390x844": "[16,761,358,64] — identical",
+   "coverage": "100 % at both cells"
+  },
+  "note_on_fonts": "This probe aborts fonts.googleapis.com rather than substituting them, so the geometry is fallback-metric. That is legitimate here because the consent panel's height is driven by its own copy, not by the display face — and the rects reproduce the webfont run exactly, which is the check that this is true rather than assumed."
+ },
+
+ "the_differential": {
+  "statement": "On one commit and one build: the repository's required UI gate reports 38/38 and the required consent gate reports 'passed', while four independently specified accessibility/obstruction assertions fail at both phone cells.",
+  "why_it_is_not_a_contradiction": "The two gates measure different things in different places. `audit_ui_interactions` never loads `/`; `audit_consent_browser` never sets a phone viewport. Both are green for sound reasons. The defect lives in the intersection that neither covers — which is precisely the claim of MS-07, now demonstrated rather than argued.",
+  "value_for_a_reverifier": "A reviewer who trusts the gates will read this package's MS-03 as implausible. This file is the answer: here is the gate output, here is the build, here is the probe, same artefact, five minutes apart.",
+  "honest_limit": "It is still one agent running both. It removes the 'the gate would have caught it' objection; it does not remove the 'you wrote both the probe and the report' objection. Only a second person does that."
+ }
+}

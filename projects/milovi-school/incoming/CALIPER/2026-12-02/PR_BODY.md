@@ -18,7 +18,7 @@ Independent audit passes by **CALIPER** in the MILOVI GALAXY OMEGA wave. Both pa
 
 ### Wave 2 — `FedorMilovanov/Milovi_School` @ `9a0b52e` (= live `french.milovicake.ru/release.json`)
 
-`projects/milovi-school/incoming/CALIPER/2026-12-02/` — `README.md`, `REPORT.md`, `data/browser-matrix.json`, `data/anchor-table.json`, `data/spot-witness.json` (W3+W2 second angle on MS-01), `data/dock-clearance-witness.json` (W2 on MS-02/03/05), `data/editorial-boundary-witness.json` (W2/W3 on MS-08), `data/lifecycle-witness.json` (W6 history for MS-01/02/03/08), `data/collapse-witness.json` (second-method re-measurement + executed lane assertions), `MS-07_viewport_lane_proposal.md` (proposal only), `shots/` (5 captures, each with a sha256 sidecar)
+`projects/milovi-school/incoming/CALIPER/2026-12-02/` — `README.md`, `REPORT.md`, `data/browser-matrix.json`, `data/anchor-table.json`, `data/spot-witness.json` (W3+W2 second angle on MS-01), `data/dock-clearance-witness.json` (W2 on MS-02/03/05), `data/editorial-boundary-witness.json` (W2/W3 on MS-08), `data/lifecycle-witness.json` (W6 history for MS-01/02/03/08), `data/collapse-witness.json` (second-method re-measurement + executed lane assertions), `data/gate-differential-witness.json` (the CI gates run green on the same build), `MS-07_viewport_lane_proposal.md` (proposal only), `shots/` (5 captures, each with a sha256 sidecar)
 
 | ID | Class | One line |
 |---|---|---|
@@ -49,6 +49,17 @@ The three MS-07 assertions were implemented and run against the live build in si
 - **Assertion C** (anchor landing) **passes at every cell** (target lands 1 px above the header bottom). That is a finding about this report, not the lane: on a *cold* `/#archive` load the archive is below the fold, `#categories` is still a placeholder, navigation measures the short layout, and the section then shrinks and pulls the target **up**. MS-01's Consequence A was measuring the scrolled-then-jumped case. **The cold-load anchor claim is withdrawn.**
 
 **Two of this package's own published numbers were also wrong** and are corrected: the `#categories` collapse at 320×568 is **−690 px**, not −345, and at 360×640 it is **−443 px**, not −295 (a harness that resized one page rather than using a fresh context under-counted how many cards were still placeholders). The mechanism is now stated as a formula — `n × (342 − realCardHeight)`, where `n` comes from viewport height and the card height from viewport width, which is precisely why the defect needs a two-axis matrix.
+
+### The gates were run, and they are green
+
+The strongest check available without a second person: the repository's own **required** CI gates were executed on the same configured build, with the workflow's exact flags.
+
+- `audit_ui_interactions.mjs` (CI `deep-polish-audit.yml:167`) → **38/38 passed**, exit 0.
+- `audit_consent_browser.mjs` (CI `:296`) → **"Consent lifecycle audit passed"**, exit 0.
+
+On that same `dist`, at 375×667 and 390×844: the dock is **100 % covered**, a tap at its centre hits a **consent button**, **Escape does not close** the panel, there is **no close control**, and **Tab leaves the panel on the second press** (`Разрешить` → `Перейти к содержимому` → logo → search). The panel rect `[14,526,362,300]` and dock rect `[16,761,358,64]` reproduce the original measurement exactly.
+
+Both gates are green for sound reasons — one never loads `/`, the other never sets a phone viewport. MS-03 and MS-01 live in the intersection neither covers, which is MS-07's claim demonstrated rather than argued. It still does not substitute for a second reader: I wrote the probe and the report. It does remove the "the gate would have caught it" objection.
 
 ## What was confirmed healthy (do not "fix")
 
