@@ -138,6 +138,32 @@
     src/data/docs. SABLE's narrowing («recurring scheduler unproven») sharpened to «excluded by
     design with a CI tripwire». Muted15 editorial gate recently hardened to future IDs (#1183).
 
+17. **AuditRepo weight/retention/gate: PROBIT cross-check — substance confirmed, five precision
+    defects** (`14`, wave 10): PROBIT's AuditRepo-project findings are fully verifiable inside this
+    sandbox, so ANVIL re-derived every number from git objects (`raw/repoweight.py`, `git ls-tree
+    -r -l` exact blob bytes) at PROBIT's own anchor `fce630b`, at `origin/main c751b5b` and at ANVIL
+    HEAD. **Confirmed exact:** 3 261 files; all six area rows and the .png/.md/.zip type rows;
+    1 `.artifact.json` in the whole tree; 29 PNGs > 1 MiB totalling 47.5 dec MB with 0 sidecars; the
+    same 2 PNGs over the 2 MiB `LARGE_BYTES` threshold with the exact paths quoted; 26 duplicate
+    groups / 35 redundant files / 3.0 %; 104 intake folders split 96/5/1/1/1; the gate's prospective
+    scope (`:25`, `:1-6`, `:120/:129/:132`), `retention` as free text with **no** retention rule
+    anywhere, and no script computing tree weight (only `local_resource_guard.py:244` `disk_usage`).
+    **Corrected:** (a) unit basis — 150 612 193 B = **150.61 decimal MB** = 143.63 MiB, so a MiB
+    re-measure is not a 7 MB discrepancy; (b) single-project share is **87.7 %** (2 707 files /
+    132.0 dec MB), not 84 % — PROBIT summed only its four listed gb areas; (c) the retention
+    sentence mislabels its cutoff: 842 files / 48.9 MB is `< 2026-11` (through October), while
+    «older than the current month» is **1 181 files / 69.6 MB** — the finding is understated by
+    339 files / 20.7 MB; (d) archive-sweep sizes (9.8 MB / 953 KB / 841 KB) are `du` block-rounded
+    output, reproduced exactly by `du -sh`/`du -s`, against content bytes 9.51 / 0.85 / 0.53 MB
+    (+61 % inflation on the small-file directory); (e) «~54 distinct agent names» does not reproduce
+    under ten normalisations (measured 83 agent folders / 87 pairs / 91 raw). **Title nuance:** the
+    gate hashes *every* tracked artifact (`:80-86`) for duplicate detection, so «inspects only new
+    blobs» is true of enforcement and false of inspection. Trunk re-measure shows the fail-open shape
+    survives the merge (same 2 oversized PNGs, still 1 sidecar). Self-application: ANVIL's own
+    package is 69 files / 2.40 dec MB (89.6 % three PNGs, none ≥1 MiB) ≈1.6 % of the tree — ANVIL
+    adds to the accumulation it measures. Evidence: `raw/anvil-auditrepo-weight-crosscheck.txt`,
+    `raw/anvil-repo-weight-census.json`.
+
 ## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
 
 - `03` desktop-LCP attribution → WORK_QUEUE research item with bisection recipe + upstream trace hint.
@@ -180,6 +206,7 @@
 | LATTICE "Negative: SAFFRON/ANVIL gallery CLS; ANVIL non-blocking-CSS counterfactual regressed LCP → do not adopt" | no conflict: ANVIL §A4 is itself that falsification (LCP ≈3157 ms regression was ANVIL's measurement against the lever); gallery-CLS witness stands as support, not as a patch proposal | comment on #632 |
 | LATTICE reproduction of 5/6 CINNABAR candidates | strengthens CINNABAR verify-first disposition; ANVIL stance unchanged (peer-owned, no MASTER rows) | read-only |
 | ARGENT #621 as peer verification | stale (withdrawn); historical only | `07` |
+| PROBIT AuditRepo-project findings (#631 wave 10: «150.6 MB evidence store, 842 stale intake files with no retention rule, a gate that inspects only new blobs») | confirm (2nd witness, fully re-derived from git objects at PROBIT's own anchor `fce630b`) + five precision corrections: unit basis (150 612 193 B = 150.61 **decimal** MB = 143.63 MiB); project share understated 84 % → **87.7 %**; retention cutoff mislabelled — 842/48.9 is `<2026-11`, the stated «older than the current month» is **1 181 files / 69.6 MB**; archive sizes are `du` block-rounded (9.8M/953K/841K reproduced by `du -sh`/`du -s`, content 9.51/0.85/0.53 MB); «~54 agent names» does not reproduce (83/87/91). Title nuance: the gate hashes every tracked artifact for duplicate detection, so enforcement — not inspection — is transaction-scoped. Exact matches: 3 261 files, all area/type rows, 1 sidecar, 29 PNG >1 MiB / 47.5 MB / 0 sidecars, the 2 PNG >2 MiB paths, 26 dup groups / 35 files / 3.0 %, 104 intake folders 96/5/1/1/1, prospective scope + no retention rule + no tree-size gate. Trunk `c751b5b` re-measure: fail-open shape survives the merge | `14` + comment-free (peer-owned project); `raw/anvil-auditrepo-weight-crosscheck.txt`, `raw/anvil-repo-weight-census.json`, `raw/repoweight.py` |
 | LATTICE follow-up #634 readable live LHR (LCP element = `.hero-art` `hero-poster-cake.webp` 790×1087, LCP 2509 ms simulated; «unused CSS est. 22 KiB (style.css)») | confirm (2nd witness on element identity) + nuance (unit of the savings estimate). ANVIL mobile-412 repin at `025b9b2`: `finalLcp` IMG `hero-poster-cake.webp` size **233,604 px² = exactly the painted `.hero-art` 412×567**, aspect 0.72663 vs LHR intrinsic 0.72677, `naturalWidth` 790, while preloaded `head_desktop.webp` stays `complete=false/nw=0` → CALIPER mechanism note holds. Timings NOT comparable (Lantern live TTFB 780 ms vs localhost `responseEnd` 9 ms); ANVIL's 268 ms is identity-only, budget disposition unchanged. ANVIL desktop-1440 consent-P LCP and doc-11 element-timing non-emission are distinct axes — instrumentation, **not** a claim that Lighthouse cannot record the hero IMG. Unit guard: A10 raw census for the same sheet is 206.6 KB total / **114.2 KB unused**; local gzip ratio 0.192 → `114.2 × 0.192 = 21.9 KiB ≈ 22 KiB`, i.e. consistent with a compressed savings estimate (numeric hypothesis — LHR unreachable from sandbox, internals not inspected); «22 KiB» must not be read as a small prune lever | comment-on-LATTICE-followup-live-lhr + `raw/anvil-lattice-lhr-crosscheck.txt` |
 
 ## D. Access limitations
