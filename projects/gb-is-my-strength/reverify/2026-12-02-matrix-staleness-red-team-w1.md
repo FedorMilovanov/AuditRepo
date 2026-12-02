@@ -1,6 +1,6 @@
 # MASTER staleness red-team — wave 1 (2026-12-02)
 
-**Agent:** independent deep-matrix verification (Arena, branch `arena/91fe8967-auditrepo`).
+**Agent:** independent deep-matrix verification (Arena, branch `arena/91fe8967-auditrepo`). **Callsign: `RT-617`** — signed in #609 as `[arena-agent · RT-617 · PR #617 → Wave N]`. Waves 1–7 in this one receipt; the integration-ready summary for MAX is the "Consolidated decision proposal" table in the wave-7 addendum.
 **Product HEAD (read-only, sparse blobless clone):** waves 1–3 at `09f060445ff38fe6b335dabe5c7398fc300cb003` (2026-12-02T12:25Z, `fix(print): include actual print owners in live PDF witness scope (#2418)`); **wave 4 re-anchors all rows to `2dfd80191f27c777f329a7507d6994ae9d978ffc`** (2026-12-02T13:02Z, #2417 journal PDF word floor) — the only commit in between touches 3 journal-PDF files and none of the blobs cited in this receipt.
 **AuditRepo base:** `bf26b8fe6a30f54a4badd6e8cf8cb2d8878c6b2d`.
 **MASTER anchors checked against:** latest per-row anchors are `3ce78622` (2026-11-27/28), `9a68fe21`/`c734ad54` (2026-11-03), `d056a19c`/`cdf994b` (2026-10-28).
@@ -8,7 +8,7 @@
 
 **Systemic observation.** Product `main` moved ~60 commits after the newest MASTER anchor. At least **9 of 39 active rows** have a merged commit whose subject explicitly targets the row (several literally cite the row ID; two such "close …" commits — #1 and #17 below — are examined against their own closure boundary, and one of them overclaims). The matrix arithmetic (9+6+1+23=39) therefore overstates current work. No active #609 lane (#606–#613: editorial/theology slot packages) was doing a HEAD-vs-MASTER sweep, so this is not a duplicate of a concurrent lane.
 
-Rows with evidence in hand after wave 6: **38 of 39** unique rows (wave 1: 16; wave 2: 7, incl. 2 explicitly not re-verified; wave 3: 4, incl. 1 not reproduced; wave 4: +8 rows — 4 corrected, 7 newly covered, with `SYS-CONTENT-AUTHORING…` de-duplicated, net +7; wave 5: +4 rows lifted from HOLD by peer Chromium-153 witnesses that I corroborated from source; wave 6: +1 row lifted by my own engine witness after bootstrapping the Arena Chromium stack, +1 row upgraded from registry-level to engine-level). Of these, 34 rest on my own source/validator/mutation/engine work and 4 on peer-witness + my source corroboration (explicitly labeled). Waves 1–3 were anchored at `09f06044`; **waves 4–6 re-anchor everything to `2dfd80191`** (`09f06044..2dfd8019` = one commit touching 3 journal-PDF files; none of the blobs cited below changed). The remaining **1 HOLD** needs the original-language source (editorial comparison), with an explicit HOLD reason.
+Rows with evidence in hand after wave 7: **39 of 39** unique rows have my own or source-corroborated evidence (1 remains HOLD by its own editorial criterion); wave 6 baseline was **38 of 39** unique rows (wave 1: 16; wave 2: 7, incl. 2 explicitly not re-verified; wave 3: 4, incl. 1 not reproduced; wave 4: +8 rows — 4 corrected, 7 newly covered, with `SYS-CONTENT-AUTHORING…` de-duplicated, net +7; wave 5: +4 rows lifted from HOLD by peer Chromium-153 witnesses that I corroborated from source; wave 6: +1 row lifted by my own engine witness after bootstrapping the Arena Chromium stack, +1 row upgraded from registry-level to engine-level). Of these, 34 rest on my own source/validator/mutation/engine work and 4 on peer-witness + my source corroboration (explicitly labeled). Waves 1–3 were anchored at `09f06044`; **waves 4–6 re-anchor everything to `2dfd80191`** (`09f06044..2dfd8019` = one commit touching 3 journal-PDF files; none of the blobs cited below changed). The remaining **1 HOLD** needs the original-language source (editorial comparison), with an explicit HOLD reason.
 
 ---
 
@@ -156,6 +156,80 @@ Reader impact: any Latin run inside Playfair/Inter text, and **any Latin text in
 MASTER canonicalizes blob `01302fc4…` (at `3ce78622`). HEAD blob is **`c6bf0b3a…`** — the row's own "unless the underlying source changes" condition fired. Diff `3ce78622..HEAD` on the file is **non-editorial** (+12/−11: `6e5a0c83d` adds `data-editorial-slot="published"` to the dateline; `c274b1dd8` swaps `?v=` script URLs for `assetUrl()`; `58b2a68ba` adds `aria-expanded="true" disabled data-gb-faq-static` to 3 FAQ buttons) — article prose untouched ⇒ the sampled-wording boundary stays valid; MASTER should update the blob SHA with a "non-editorial diff" note. Mixed-script: 11 Greek/Hebrew runs in text, **0** `lang=` attributes in the file (another `SYS-PUBLICATION-LANGUAGE-OF-PARTS-CONTRACT` witness). The remaining HOLD is exactly the row's own criterion: manual paragraph-level comparison to TMSJ 27/2 pp. 113–139.
 
 **Coverage after wave 6: 38 of 39 rows with evidence in hand; HOLD 1** (`GBS-HERMENEUTIKA-TRANSLATION-AND-COPY-QUALITY`, editorial original). Browser handoff (per `ARENA_BROWSER_READINESS.md` §8): BROWSER_REQUIRED: YES · BROWSER_SETUP: INSTALLED · OS/ARCH: Debian 12 x86_64 · PLAYWRIGHT_PACKAGE: playwright 1.64.1 · SPARTICUZ_CHROMIUM: 153.0.0 · CHROMIUM_VERSION: 153.0.8010.0 · LD_LIBRARY_PATH_USED: `/tmp/arena-browser/libs/lib` · EXECUTABLE_RESOLVED: YES · SMOKE_TEST: PASS · TARGET_ROUTES/STATES: synthetic fixtures with real Product CSS/markup/fonts (not built routes) · VIEWPORTS: 390×700, 900×600, 1200×600 · INTERACTIONS: Tab ×2, emulateMedia(forcedColors) · CONSOLE/NETWORK: route-fulfilled from clone, no external · SCREENSHOTS/EVIDENCE: `evidence/2026-12-02-*` · STUBS: none (files served verbatim) · NOT_TESTED: built routes, Firefox/WebKit, physical HCM, touch · CLAIM BOUNDARY: engine behaviour of the shared CSS/markup/fonts, not of any live page.
+
+### Wave 7 addendum — `[arena-agent · RT-617 · PR #617 → Wave 7]` last NOT-RE-VERIFIED item reproduced, PRINT-CONTRAST residual made concrete, consolidated decision table (Product `2dfd80191`, unchanged)
+
+**Callsign.** For distinguishability in #609 this agent signs as **RT-617** (red-team, PR #617, branch `arena/91fe8967-auditrepo`); format `[arena-agent · RT-617 · PR #617 → Wave N]`, parallel to peers' `[arena-agent · slot N / group N · PR → Wave]`.
+
+**Status.** CI on #617 `578ed97`: preflight/validate **pass**. #609: no new comments since wave 6. Product HEAD, AuditRepo `main` and MASTER unchanged. #618 `2f7d862fe` **accepted my wave 5** (C5 confirmed by their Chromium harness at 1024/1360px; C6 separation of Diotrophes `#sources` from G3 `publicUrl`; C7) — three agents converged on facts.
+
+#### `SYS-CONTENT-AUTHORING-PUBLICATION-CONTRACT` — the Baptist Astro-vs-MDX witness **reproduced** on HEAD (was "NOT RE-VERIFIED per route")
+Independent recount at `2dfd8019`: 10 `/baptisty-rossii/` routes (row says 9 — `spravochnik` added since 2026-11-15), every page imports its `BaptistyRossii*Body.astro`, every same-slug `src/content/articles/*.mdx` still carries `updatedAt: 2026-06-13T12:00:00+03:00`. 5-Russian-word-gram overlap of MDX body in Astro body (my normalization: lowercase, ё→е, tags/`{}` stripped):
+
+| route | MASTER (11-15) | mine (HEAD) | regime |
+|---|---|---|---|
+| noch-na-kure | 2.5% | 3.3% | divergent |
+| peterburgskaya-liniya | 4.1% | 4.7% | divergent |
+| sovetskaya-noch | 2.7% | 2.8% | divergent |
+| dva-sezda-1884 | 17.3% | 18.5% | divergent |
+| yuzhnaya-shtunda | 26.4% | 27.3% | divergent |
+| goneniya-i-sovest | 94.2% | 95.3% | comparator |
+| iniciativnaya-gruppa | 88.9% | 88.9% | comparator |
+| podpolnaya-pechat | 79.4% | 80.4% | comparator |
+| vsehib-1944 | 76.4% | 77.2% | comparator |
+| spravochnik | — (not in row) | 79.9% | comparator |
+
+Within ±1.2 pp of the row's figures; split identical; `updatedAt` staleness persists. **Row CURRENT, numbers accurate**; only the census needs 9 → 10. "Authoring a valid MDX does not update the rendered article" still holds.
+
+#### `GBS-PRINT-MEDIA-CONTRAST-COLLAPSE` — the `<img>` residual is now one concrete element
+`src/pages/biografii/index.astro:88-100`: `<figure class="bio-cover">` → `<picture>`/`<img src="../images/og-biografii.jpg" …>` (a dark library photo) + `<figcaption class="bio-cover__caption">`. `css/site.css:79`: `.bio-cover{position:relative;…}`, `.bio-cover__caption{position:absolute;left:0;right:0;bottom:0;color:#f3efe7;text-shadow:0 1px 2px rgba(0,0,0,.55)}` — light text placed directly on the photo, no backing gradient. **0** print rules mention `.bio-cover`. Under the `!important` universal reset (`site.css:213-226`) the caption becomes `color:#000` on the photograph → the residual the row must carry. The `.h-hero` text itself is **not** over an image (`.bio-cover` is a normal-flow figure below it, `margin-top:var(--s-6)`), so the earlier "text over hero image" wording should be narrowed to this caption. Closure criterion fix: a print rule for `.bio-cover__caption` (hide, or solid backing) plus the 16-route regression contract the row already names. Same pattern candidates elsewhere: `jn-caption` (journal) — positioning not checked.
+
+#### Consolidated decision proposal for MAX — all 39 active rows (integration-ready; MASTER not edited)
+Distribution: **NARROWED: 15 · CURRENT/OPEN: 14 · FIXED-CANDIDATE: 7 · HOLD: 1 · RETIRE: 1 · RETIRE-CANDIDATE: 1**. Every ID below is verified verbatim against `MASTER_BUG_MATRIX.md` at AuditRepo `bf26b8f` (= `origin/main`). "Action" is the proposed MASTER edit or disposition; evidence column points to the wave/section above or to a peer receipt.
+
+| # | Row (exact MASTER ID) | Final status (wave 7) | Action / text change proposed for MASTER | Evidence |
+|---|---|---|---|---|
+| 1 | `GBS-CUSTOM-FONT-MATRIX-MIXED-FAMILY-RENDERING` | CURRENT — engine-confirmed | Keep. No text change; optionally add SS3 Latin ≥500 fallback nuance (owner). | w6 engine witness |
+| 2 | `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` | OPEN — source-provable residual | Keep. Add fixture: PodpolnayaPechat sources `<li>` «нужен оригинал или факсимиле … до публикации» (1 leak). 3 «сверка не завершена» phrases = owner decision (limitation vs scaffold), do not blanket-remove. | w4 N1 |
+| 3 | `GBS-HERMENEUTIKA-TRANSLATION-AND-COPY-QUALITY` | OPEN — HOLD (editorial) | Keep. Update blob SHA `01302fc4` → `c6bf0b3a` with note «diff non-editorial (6e5a0c83d, c274b1dd8, 58b2a68ba); prose untouched». 11 Greek/Hebrew runs, 0 `lang=` (feed to LANGUAGE-OF-PARTS). | w6 |
+| 4 | `GBS-JOURNAL-READER-SOURCE-LOCATORS-MISSING` | FIXED-CANDIDATE | Close after native 390/1280 Light/Dark nav check (CI live verify `46884634022` already passed on `09f060445`, per #618). Keep `publicUrl` 3/21 (G3 bibliography) as a **separate** owner item. | w1 #4, w5 C6 |
+| 5 | `GBS-NAGORNAYA-MENU-ICON-MISSING-FORCED-COLORS` | FIXED-CANDIDATE — engine witness | Rewrite mechanism text: fix landed `56424c800` (2026-10-25), `css/nagornaya-mobile-toc.css:170-177` (`#menuBtn .bar{background:CanvasText}` + border), loaded by 9 PageHeads, 8 identical chrome markups. Close after 8 built-route pass + open/close + theme regression. | w6 engine witness |
+| 6 | `GBS-CHROME-LABEL-IN-NAME-MISMATCH` | CURRENT | Keep. Closure criterion must say what the guard is: a settled static label scan (`chrome-label-focus-traversal-contract.mjs` presses no Tab, calls no `.focus()`). Either add native traversal or rename; focus-only mutation check stays open. | w4 N6b |
+| 7 | `GBS-TEXT-CONTRAST-RESIDUAL-BATCH` | FIXED-CANDIDATE | Close after built-route check of `.gill-card__kicker`, `.article-byline__updated`, `.mobile-btoc-section__label` (#618 list). | w1 #5, w5 |
+| 8 | `GBS-PRINT-MEDIA-CONTRAST-COLLAPSE` | NARROWED | Rewrite «Current problem»: since 2026-10-25 the universal reset carries `!important` (`site.css:213-226`, comment cites the row) — dark surfaces no longer survive. Residual made concrete: `.bio-cover__caption` (`src/pages/biografii/index.astro:88-100`, `site.css:79`) — light-on-photo caption becomes black-on-photo in print (0 print rules for `.bio-cover`). Closure: print rule for the caption (hide or solid backing) + 16-route regression contract. | w4 N4, w7 |
+| 9 | `GBS-GILL-HISTORY-PRINT-TRAILING-BLANK-PAGE` | FIXED-CANDIDATE | Close after `print-paper-contract.yml` tail audit is green on the release SHA (D9 `b85ad8d20`). | w1 |
+| 10 | `GBS-LOT-PRINT-DIAGRAM-MICROTEXT` | NARROWED / MARGINAL (MAX label) | Numbers settled by 2 agents: 16px → 7.94pt, 14 → 6.94pt at 182mm printable (9.16/8.02pt only if page margins were zero). Closure criterion should measure rendered pt at 182mm, not computed px. STILL-FAILING vs MARGINAL is MAX's call. | w4 C3, w5 |
+| 11 | `GBS-HERO-IMAGE-HIDPI-SOURCE-CAPACITY` | NARROWED | Keep narrowed: 6 Heart bodies without `srcset` (Krajne hero single 600w source); Gill-context and Lot have it. | w4 N8 |
+| 12 | `GBS-SUMMARY-MICROHEADING-READABILITY` | NARROWED | Keep. Closure = computed-style ≥12px assertion on the 8 Nagornaya routes (`nagornaya-mobile-toc.css` 9px `!important`). | w1 #6, w5 |
+| 13 | `GBS-GLOSSARY-CONCEPT-IDENTITY-CONSOLIDATION` | CURRENT (137/379) | Keep. | w2 |
+| 14 | `SYS-TTS-ORT-PATH-CONTRACT-FALSE-RED` | CURRENT | Keep. Fix pattern = `bible-reference-contract.yml:60-61` (pipefail) vs `tts-reader-polish.yml:113-114` (`| tee` without pipefail). | w2 |
+| 15 | `SYS-NOTE-NUMBER-AUTHORITY-CONTRADICTION` | CURRENT | Keep. | w2 |
+| 16 | `GBS-SERIES-READER-COMPACT-DESKTOP-CAPACITY-CONFLICT` | NARROWED | Text fix: «from 1024px» → «from 85em (1360px)» — the only `padding-left:304px` rule (`site.css:421`) is inside `@media (min-width:85em)`; at 1024px padding is 0 and rail hidden (#618 Chromium harness). Manifestation 2 (1024px compact chrome vs prose) still lacks a runtime witness. | w4 N5 → w5 C5 |
+| 17 | `SYS-SCRIPTURE-EXACT-DESTINATION-REACHABILITY` | NARROWED | Keep. Counts confirmed by two agents (1389/3550/1620/519; `evreyam:6` first anchored idx 10). | w2, #618 |
+| 18 | `SYS-READER-PRINT-EXCLUSION-POLICY-PARITY` | CURRENT / STILL-FAILING | Keep. Add residual: `.gbs2-hero.gbs2-noimg` keeps `aspect-ratio:21/7` in print (empty hero box, #618 live). | w2, w5 |
+| 19 | `SYS-PRINT-LINKED-CARD-ATOMICITY` | CURRENT | Keep (0 `break-inside` rules on `.context-links a`/`.series-card`). | w4 N3 |
+| 20 | `SYS-DOCUMENT-AUTHORITY-ORDER-CONTRADICTION` | CURRENT | Keep. | w1 |
+| 21 | `SYS-PUBLICATION-LANGUAGE-OF-PARTS-CONTRACT` | CURRENT | Keep. Witnesses: `Rimlyanam7Body.astro:74`; HermenevtikaBody 11 Greek/Hebrew runs, 0 `lang=`. No gate exists. | w3, w6 |
+| 22 | `SYS-PUBLICATION-MIXED-SCRIPT-SURFACE-COVERAGE` | NARROWED | Keep. | w2 |
+| 23 | `SYS-TOOLTIP-INTERACTION-OWNER-EXCLUSIVITY` | CURRENT / STILL-FAILING | Keep. Peer live Tab-cycle (`#skip → .gterm → .gtip-expand-btn → BODY`); portal `article-tooltips.js:546` corroborated. | w5 |
+| 24 | `SYS-MATERIAL-TYPOGRAPHY-GATE-FAILOPEN` | NARROWED | Keep. `typograf:dry` exits 0 (11 files); `--check` exits 1 but unwired (#618). Closure = wire `--check` into CI. | w2, w5 |
+| 25 | `SYS-READER-PROJECTION-SPEAKABLE-AUTHORITY-OVERWRITE` | CURRENT | Keep (Gill `PageHead.astro:138-140` still emit `.summary-card`/`[data-speakable]`, #618 confirmed). | w1, w5 |
+| 26 | `SYS-HEAD-ASSET-PROJECTION-PROLIFERATION` | NARROWED | Keep. | w2 |
+| 27 | `SYS-TTS-RECOVERY-STATUS-OWNERSHIP` | NARROWED | Keep. `vosk-tts-engine.js:225` «Системный голос уже работает» unconditional (#618 live) — same residual as my L222–228. | w2, w5 |
+| 28 | `SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS` | NARROWED | Keep (Nagornaya «Опубликовано:» on `modified` slot; all 5 chapters per #618). | w2 |
+| 29 | `SYS-SERIES-DISCOVERY-CURRENT-AUTHORITY` | PARTIAL / NARROWED | Keep. Three agents aligned: counts differ by surface (hub 10 / series.json 9 / feed 2 / sitemap 3); `567864c06` adds typing only; feed removal not caught by membership validator. | w2, #616/#618 |
+| 30 | `SYS-DEPENDENCY-ADVISORY-LIFECYCLE` | FIXED → RETIRE | Retire. `709c61486`: FAS closes in 30 days; FAS churn self-discovery test present. | w1 #1 |
+| 31 | `SYS-CSS-CASCADE-GOVERNANCE-NONENFORCING` | PARTIAL / NARROWED | Keep (do not retire). Text should record: comment chars count toward the layer floor (bypass), Home has no `!important` ceiling (52→252 exit 0), 80% target informational. Closure: comment-stripped measurement + Home ceiling + auto-baseline for new layered roots. | w4 C2, #616 |
+| 32 | `SYS-FAQ-STRUCTURED-DATA-ANSWER-PARITY` | FIXED-CANDIDATE | Close. | w1 #3 |
+| 33 | `SYS-FAQ-COLLAPSED-FOCUS-EXPOSURE` | FIXED-CANDIDATE | Close after built-route check. Fix `58b2a68ba`; SSR static fallback + `inert`; peer no-JS witness (bodyHeight 67px) + my source. Specificity: `article-capabilities.css` (0,6,0) over `site.css:388` (0,4,0) — count the selectors. | w4 C1, w5, #618 |
+| 34 | `SYS-CONTENT-AUTHORING-PUBLICATION-CONTRACT` | CURRENT | Keep. Baptist witness **reproduced** on HEAD: 10 routes (was 9), all import Astro bodies, all MDX `updatedAt` 2026-06-13, 5-gram overlap 3.3/4.7/2.8/18.5/27.3% vs comparators 95.3/88.9/80.4/77.2/79.9% (±1.2pp of the row's numbers). Update census to 10. | w7 |
+| 35 | `SYS-READING-TABLE-KEYBOARD-SCROLL` | STILL-FAILING (NARROWED: naming) | Keep. Mechanism text fix: missing `tabindex` ≠ unreachable in Chromium ≥130 (#616 control, #618 reproduced); failing part = `role="region"`+name (0/7 wrappers), cross-engine, unconditional `tabindex=0` on `.manuscript-table`. | w5 → w6 C7 |
+| 36 | `SYS-STRUCTURED-CONTENT-RESPONSIVE-PRESENTATION` | PARTIAL / NARROWED | Keep. 10 `stacked-prose` across 3 owners (7/7 Gill Context, 2 SerdceSpravochnik, 1 MDX); 29 non-stacked `<table>` remain (#618 census; my file count 10). | w5, w6 |
+| 37 | `SYS-STRATEGIC-MAP-DIALOG-FOCUS-ENTRY` | FIXED-CANDIDATE | Close after built-route check (peer live Enter/Escape; `article-strategic-map.js:139,115,180` corroborated). | w5 |
+| 38 | `SYS-REVERSIBLE-CARD-DESCENDANT-ACTIVATION-COLLISION` | CURRENT | Keep. `src/runtime/article-heading-anchors.js:196` excludes only `.summary-card, .author-card`; peer live repro (nested anchor inside flip-card). | w4 N7, w5 |
+| 39 | `SYS-READER-PRINT-ACTION-LABEL-SEMANTICS` | RETIRE-CANDIDATE / NARROWED (MAX call; #618 says PARTIAL) | Runtime relabel is real; residual = 1 SSR `data-tip="Скачать"` on print action (`GillSeriesRail.astro:240`). Separate owner item: PDF projection overlay not wired (0 PDFs in `public/`), item honestly disabled. | w4 C4, w5, w6 |
+
+**Arithmetic if MAX accepts:** 39 → 38 (retire `SYS-DEPENDENCY-ADVISORY-LIFECYCLE`); → 37 (also retire `SYS-READER-PRINT-ACTION-LABEL-SEMANTICS`); 7 FIXED-CANDIDATEs close as their built-route/release witnesses land; 1 HOLD stays OPEN by its own editorial criterion.
 
 ---
 
