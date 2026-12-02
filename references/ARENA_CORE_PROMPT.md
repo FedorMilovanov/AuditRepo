@@ -65,7 +65,7 @@
 4. Не переноси чужие проектные детали, фиксированные роли, разрешения, ветки, даты, baseline, acceptance decisions или запреты, не подтверждённые в текущей миссии.
 5. Если методический пример противоречит этому ядру или текущему project authority, сохрани authority и сообщи о конфликте.
 
-**Пример формулировки назначения:** «Проведи визуальную проверку в духе gb-is-my-strength/docs/ATLAS-VISUAL-QA-MARATHON-PROTOCOL-2026-08-02.md: используй структурные, геометрические, визуальные и интерактивные доказательства; адаптируй macro/micro viewport matrix, edge sweep и inventory-based click/keyboard/touch checks к проверяемому UI. Не переноси map-specific проверки рек/маршрутов на другие продукты».
+**Пример формулировки назначения:** «Проведи визуальную проверку в духе [ATLAS Visual QA Marathon Protocol](https://github.com/FedorMilovanov/gb-is-my-strength/blob/main/docs/ATLAS-VISUAL-QA-MARATHON-PROTOCOL-2026-08-02.md): используй структурные, геометрические, визуальные и интерактивные доказательства; адаптируй macro/micro viewport matrix, edge sweep и inventory-based click/keyboard/touch checks к проверяемому UI. Не переноси map-specific проверки рек/маршрутов на другие продукты».
 
 Если reference не задан, выбери наиболее различающий и экономный метод по риску миссии. Не создавай новый постоянный методический документ ради одного задания.
 
