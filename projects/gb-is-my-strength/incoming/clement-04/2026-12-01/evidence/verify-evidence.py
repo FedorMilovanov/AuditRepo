@@ -297,7 +297,11 @@ def check_handoff_matches_evidence(errors):
         checkpoints = {k: v for k, v in drift.items()
                        if k.startswith('checkpoint') and isinstance(v, dict)}
         if checkpoints:
-            latest = max(checkpoints.values(), key=lambda c: c.get('product_main', ''))
+            # Order by an explicit sequence, not by the hex ref: "e52ae5a4" sorts
+            # above "a82a656a" as a string, so a lexical max picked a checkpoint
+            # that was two commits old and the gate compared against it.
+            latest = max(checkpoints.values(),
+                         key=lambda c: (c.get('sequence', 0), c.get('product_main', '')))
             tree = latest.get('tree') or {}
             blobs = tree.get('current_blobs')
             changed = tree.get('changed')

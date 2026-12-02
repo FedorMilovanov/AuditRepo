@@ -102,7 +102,8 @@
    "scripts/lib/journal-print-pdf-test.py",
    "scripts/live-mobile-print-pdf-scope.sh"
   ],
-  "conclusion": "every witness file is byte-identical at the audit anchor and at current product main; locators and line numbers stay valid without re-anchoring, and re-anchoring is a bookkeeping statement, not a re-measurement"
+  "conclusion": "every witness file is byte-identical at the audit anchor and at current product main; locators and line numbers stay valid without re-anchoring, and re-anchoring is a bookkeeping statement, not a re-measurement",
+  "sequence": 1
  },
  "checkpoint_2026_12_02_b": {
   "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
@@ -152,7 +153,8 @@
    "removed": 0
   },
   "witness_files": 26,
-  "witness_files_changed": 0
+  "witness_files_changed": 0,
+  "sequence": 2
  },
  "checkpoint_2026_12_02_c": {
   "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
@@ -200,6 +202,59 @@
    "relocated": "31/31",
    "failures": 0
   },
-  "conclusion": "main продвинулся ещё на один коммит (workflow tts-reader-polish); ни один свидетель не изменился, перелокализация 31/31 на новом коммите"
+  "conclusion": "main продвинулся ещё на один коммит (workflow tts-reader-polish); ни один свидетель не изменился, перелокализация 31/31 на новом коммите",
+  "sequence": 3
+ },
+ "checkpoint_2026_12_02_d": {
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "product_main": "a82a656a",
+  "method": "GitHub compare API b3b054c3...a82a656a: 10 коммитов, 26 файлов (24 изменённых, 2 добавленных); пересечение с 26 файлами-свидетелями пусто",
+  "commits": 10,
+  "tree": {
+   "anchor_blobs": 3930,
+   "current_blobs": 3932,
+   "changed": 26,
+   "added": 2,
+   "removed": 0
+  },
+  "witness_files": 26,
+  "witness_files_changed": 0,
+  "changed_paths": [
+   ".github/workflows/deploy-candidate-contract.yml",
+   ".github/workflows/deploy.yml",
+   ".github/workflows/interactive-audit.yml",
+   ".github/workflows/journal-g3-history-publication-qa.yml",
+   ".github/workflows/live-mobile-print-pdf-witness.yml",
+   ".github/workflows/search-cold-bootstrap.yml",
+   ".github/workflows/tts-reader-polish.yml",
+   "404.html",
+   "AUDIT_HISTORY.md",
+   "css/site.css",
+   "js/reader-preferences-head.js",
+   "scripts/home-design-audit-pro.mjs",
+   "scripts/home-progressive-enhancement-browser-test.js",
+   "scripts/interactive-audit-runner.js",
+   "scripts/journal-editorial-browser.mjs",
+   "scripts/lib/journal-print-pdf-test.py",
+   "scripts/lib/journal-print-pdf.py",
+   "scripts/live-mobile-print-pdf-scope.sh",
+   "scripts/print-pagination-contract.mjs",
+   "scripts/visual-parity-home-refutations-box-model-browser-test.js",
+   "src/components/articles/ArticlesPageChrome.astro",
+   "src/components/home/HomePageChrome.astro",
+   "src/components/journal/journalEditorial.css",
+   "src/components/journal/newsLanding.css",
+   "src/lib/asset-version.js",
+   "sw.js"
+  ],
+  "locator_recheck": {
+   "ref": "a82a656a",
+   "relocated": "31/31",
+   "failures": 0,
+   "same_file_line_set": true
+  },
+  "newest_change": "src/components/journal/journalEditorial.css",
+  "conclusion": "десятый коммит снова вне моих свидетелей; перелокализация на новом коммите даёт тот же набор файл:строка",
+  "sequence": 4
  }
 }
