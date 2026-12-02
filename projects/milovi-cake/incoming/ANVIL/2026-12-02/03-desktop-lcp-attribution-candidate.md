@@ -45,38 +45,41 @@ and the JS-added `.hero--visible` / `.hero--motion-ready` class timing (class-mu
 captured empty after init, i.e. the classes land before or without observable mutation — needs
 a parse-time observer).
 
-## Resolution status
+## Resolution status (wave 4 update — sheet matrix corrected, batteries complete)
 
-Phenomenon: **verified** (both consent states, reproducible across harnesses). Root cause:
-**open at rule level, closed at sheet level** — the suppression lives in a cross-sheet CSS
-cascade, not in JS, markup or any single property:
+**Correction of the wave-3 sheet matrix:** those runs recorded only tag+size; the "restored"
+IMG candidates in the sheet-removal runs can be *different* images (e.g. removing
+`final-fixes.css` un-hides the desktop `.hero-art` poster, which then becomes an ordinary
+candidate). The sheet matrix therefore does **not** prove three independent suppressor
+contributions and is demoted to confounded evidence (raw kept for transparency).
 
-| bisect run (JS site scripts blocked, 1440×900, denied preset) | IMG LCP candidate? |
+**Clean batteries (wave 4, all on the real page, denied preset, 1440×900, candidate URL recorded):**
+
+| battery | result |
 |---|---|
-| control (all 7 sheets) | **no** (HEADER → H1) |
-| − `css/style.css` | **yes** (IMG 1 189 440 px²) |
-| − `css/final-fixes.css` | **yes** (IMG 632 000 px²) |
-| − mc-2026 + premium-overrides | **yes** (IMG 963 360 px²) |
-| − all four "fix layers" | **yes** (IMG 726 493 px²) |
-| − v20-dark-and-fixes + v20-fixes | **no** (still suppressed) |
+| transplant: plain/clone/original img at top of `body` (T1/T4/T5) | **candidate YES** — file and element are healthy |
+| transplant: clean img inside real `.hero-photo-bg` (T2) or real `.hero` (T3) | **suppressed** — suppression is positional, lives in the hero subtree cascade |
+| original img moved out (T5) vs left in place with container styles stripped inline (T6) | out: YES / in-place: suppressed |
+| 9 single-property `!important` overrides (contain, will-change/animation, hero transition/opacity, img opacity/transition, `::after`, photo-bg z/position, hero overflow, img position) | all **suppressed** |
+| 5 combo overrides (z-index auto ×2, both overflow visible, z+overflow+contain, isolation/transform resets) | all **suppressed** |
+| minimal-repo property matrix on a `.hero` analogue (overflow/flex/transition/padding/min-height, 7 variants) | **never suppresses** — the real cascade is more than the sum of these properties |
+| context removal (everything after `.hero`; `.hero-content`; orbs; header/dock/progress) | all **suppressed** |
+| CDP `CSS.getMatchedStylesForNode` on `.hero`, `.hero-photo-bg`, `picture`, `img` | no exotic author declarations beyond the known set (flex/relative/overflow-hidden/transition-opacity/z1; absolute/z0/overflow-hidden/contain-layout-style; object-position/display) |
 
-Plus earlier exclusions: `loading="lazy"` (A/B), `<picture>`/`<source>` chain (plain-img copy),
-site JS (route-blocked runs), `contain` values (minimal matrix), consent overlay, opacity/
-transform/animation computed states. Minimal pages carrying the same geometry, overlay, Ken
-Burns and `contain` **do** report the IMG → the trigger is a combination of rules spread over
-`style.css` + `final-fixes.css` + (`mc-2026.css` | `premium-overrides.css`), i.e. removing **any
-one** of three contributions breaks the suppression. Candidate rule families noted for the next
-witness: `.hero{transition:opacity .25s}` (style.css) with class-driven hero states
-(`hero--visible` via IntersectionObserver, `js/main.js:1431/2062`), `.hero-photo-bg{contain:layout
-style}` (style.css), hero pseudo-element/gradient layers (final-fixes). Exact single rule
-identification requires CDP matched-style diffing or Chromium-side paint-timing debugging —
-flagged as upstream/owner-lane work, not an audit blocker.
+**Conclusion:** the desktop hero `<img>` is painted yet never becomes an LCP candidate in
+Chromium 153.0.8010.0; the trigger is the *complete* authored cascade of the hero subtree —
+no single property, sheet, element attribute, page-context factor or minimal property
+combination reproduces or lifts it. This pattern (painted image invisible to paint-timing
+LCP inside this specific clipped/contained/stacked configuration) needs upstream Blink
+paint-timing debugging (trace with `disabled-by-default-blink.debug.paint`), which is outside
+audit-lane tools. Phenomenon remains **verified and reproducible**; root cause **open by
+exhaustion of audit-level bisection**, not by lack of attempts.
 
 Impact boundary unchanged: measurement/telemetry only (desktop LCP blind to the hero photo);
-mobile budget lane unaffected (mobile LCP = eager poster, `01` R1; gallery CLS lane = `09`).
-Disposition: WORK_QUEUE research item with the bisect recipe and attribution table above;
-**not** a MASTER row; no product change proposed by ANVIL.
-Raw: `raw/anvil-lcp-bisect-{js-picture,js-block,css-sheets}.json` + probe scripts in `raw/`.
+mobile budget lane unaffected (mobile LCP = eager poster, `01` R1); gallery CLS lane = `09`.
+Disposition: WORK_QUEUE research item; **not** a MASTER row; no product change proposed.
+Raw: `raw/anvil-lcp-{override,transplant,wrap-property,context,combo}-battery*.json`,
+`raw/anvil-lcp-matched-styles.json`, `raw/anvil-lcp-bisect-*.json` + probe scripts in `raw/`.
 
 ## Exact reproduction (isolated)
 

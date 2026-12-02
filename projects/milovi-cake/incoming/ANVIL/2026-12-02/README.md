@@ -16,7 +16,7 @@ modified. Nothing was published. No credentials touched.
 |---|---|---|
 | 01 | `01-browser-runtime-lcp.md` | verified local runtime evidence (W4-browser-runtime), incl. LCP element identity per viewport |
 | 02 | `02-critical-path-payload.md` | verified source payload inventory (W2-source) for the render-blocking chain |
-| 03 | `03-desktop-lcp-attribution-candidate.md` | research candidate, wave-2 update: 4 hypotheses falsified by controlled A/B + minimal-repro matrix; root cause narrowed, impact measurement-only |
+| 03 | `03-desktop-lcp-attribution-candidate.md` | research candidate; wave-4: sheet matrix corrected (confounded), 5 clean batteries + CDP matched-styles → suppression = full hero-subtree cascade, root cause open by exhaustion of audit-level bisection, impact measurement-only |
 | 04 | `04-repo-hygiene-sheet-assets.md` | research candidate, repository hygiene only (not production) |
 | 05 | `05-pavlova-attr-escape-independent-witness.md` | second witness CONFIRM of SABLE `MC-CATALOG-ATTR-ESCAPE-001` (3 routes re-probed, counts match) |
 | 06 | `06-caliper-cross-verification.md` | CONFIRM CALIPER-MC-03 (visible geo-chip grammar); CHALLENGE CALIPER-MC-04 (their mutation was a no-op; ANVIL counter-mutation fails both gates) |
@@ -33,6 +33,7 @@ modified. Nothing was published. No credentials touched.
 | raw | `raw/anvil-gallery-cls-witness.json` | gallery CLS witness: 3 LH runs (412/390/gfix) + rAF geometry trace |
 | raw | `raw/anvil-lcp-bisect-{js-picture,js-block,css-sheets}.json` + `raw/{bisect,bisect2,bisect3,geom}.mjs` | desktop-LCP bisection: JS/picture axes and 5-run CSS sheet attribution matrix |
 | raw | `raw/anvil-css-coverage-union.json` + `raw/csscov.mjs` | CDP CSS coverage union (5 mobile routes): per-sheet used/unused bytes |
+| raw | `raw/anvil-lcp-{override,transplant,wrap-property,context,combo}-battery*.json` + `raw/anvil-lcp-matched-styles.json` + `raw/{override,transplant,wrap,context,zbat}.mjs` | wave-4 desktop-LCP batteries: 14 overrides, 6 transplants, 7-property wrap matrix, 4 context removals, 5 combos, CDP matched-styles dump |
 | comments | `comments/comment-on-SABLE-MC-CATALOG-ATTR-ESCAPE-001.md` | confirm / second witness |
 | comments | `comments/comment-on-CALIPER-MC-03-MC-04.md` | confirm MC-03; challenge MC-04 mutation evidence (conflict registry YES) |
 | comments | `comments/comment-on-SAFFRON-GALLERY-CLS-001.md` | confirm / second witness (exact CLS match + fix-variant reproduction) |

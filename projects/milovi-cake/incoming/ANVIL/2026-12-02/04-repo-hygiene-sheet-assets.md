@@ -25,6 +25,12 @@ Class: **research candidate**, repository hygiene only. **No production impact.*
   must not touch the product repo. Not a defect, not user-visible; proposed disposition:
   mention in the end-of-wave report as an optional owner housekeeping item, **no MASTER row**,
   **no intake duplication** of anything already tracked elsewhere.
+- Cross-reference (wave 4): PROBIT #631 §1.5 independently catalogs a second unreferenced-asset
+  family — 12 files / 962 KB under `img/` (mostly `meringue_roll*.avif` variants whose `<picture>`
+  chains reference different webp fallbacks, plus `hero.jpg`, `bento_1-mobile.avif`) — and notes
+  `scripts/audit.py` only prints a top-10 warn. Together with the `sheet-*.png` family this forms
+  one owner housekeeping theme ("unreferenced shipped/source assets"), still **not** a defect row;
+  ANVIL does not duplicate PROBIT's scan, only links the theme.
 
 ## Verification performed
 
