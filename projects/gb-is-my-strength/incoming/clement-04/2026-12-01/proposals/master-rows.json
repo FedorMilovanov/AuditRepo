@@ -1,0 +1,191 @@
+{
+  "status": "proposal, not admission: nothing here is admitted or canonically named",
+  "source": "proposals/master-row-text.md",
+  "generated_by": "evidence/build-master-proposals.py",
+  "counts": {
+    "extend": 8,
+    "new": 11,
+    "no_row": 5
+  },
+  "rows": [
+    {
+      "id": "C4-01",
+      "action": "extend",
+      "target_row": "GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK",
+      "text": "Рабочий список редакции виден в читаемом тексте справочника (маркеры редакционного регистра)",
+      "locator": "`BaptistyRossiiSpravochnikBody.astro:8,48,49`",
+      "closure": "маркеров нет в рендере"
+    },
+    {
+      "id": "C4-09",
+      "action": "extend",
+      "target_row": "та же строка",
+      "text": "Архивные состояния редакции («черновик», «на проверке») в читаемом тексте",
+      "locator": "`BaptistyRossiiIniciativnayaGruppaBody.astro:7,41,58`",
+      "closure": "архивных состояний нет"
+    },
+    {
+      "id": "C4-14",
+      "action": "extend",
+      "target_row": "та же строка",
+      "text": "Фраза о происхождении текста обещает проверку, которая не прогонялась",
+      "locator": "`KakMenyaetsyaBody.astro`",
+      "closure": "фраза совпадает с фактически выполненным"
+    },
+    {
+      "id": "C4-21",
+      "action": "extend",
+      "target_row": "та же строка",
+      "text": "Внутренний аудиторский регистр («ARENA AUDIT-2 Rev.4») в читаемом тексте",
+      "locator": "`vzroslaya-doch…mdx:1201`",
+      "closure": "регистра нет в рендере"
+    },
+    {
+      "id": "C4-23",
+      "action": "extend",
+      "target_row": "та же строка",
+      "text": "Редакторская помета «далее следует проверить…» в публикации",
+      "locator": "`vzroslaya-doch…mdx:180`",
+      "closure": "пометы нет"
+    },
+    {
+      "id": "C4-08",
+      "action": "extend",
+      "target_row": "SYS-PUBLICATION-LANGUAGE-OF-PARTS-CONTRACT",
+      "text": "Греческие фрагменты без `lang` — новый носитель той же строки (9 файлов, 7 маршрутов)",
+      "locator": "`ChtoBibliyaBody.astro` и др.",
+      "closure": "каждый греческий фрагмент несёт `lang=\"grc\"`"
+    },
+    {
+      "id": "C4-12",
+      "action": "extend",
+      "target_row": "SYS-PUBLICATION-MIXED-SCRIPT-SURFACE-COVERAGE",
+      "text": "Разрешённый корпус как носитель: 23 смешанных токена (точный дубль-свидетель Veritas Tua, 23/23)",
+      "locator": "`data/bible/public-domain-russyn.json`",
+      "closure": "один скрипт на токен в рендере"
+    },
+    {
+      "id": "C4-22",
+      "action": "extend",
+      "target_row": "SYS-CONTENT-AUTHORING-PUBLICATION-CONTRACT",
+      "text": "Неиспользуемые дубли исходников рядом с живыми",
+      "locator": "`src/content/articles/{spravochnik,iniciativnaya-gruppa}.mdx`",
+      "closure": "дубли удалены либо объявлены единственным источником"
+    },
+    {
+      "id": "C4-02",
+      "action": "new",
+      "proposed_id": "GBS-EVIDENCE-SCALE-UNDEFINED-IN-COPY",
+      "text": "Шкала «Level A» предъявлена читателю без определения и без ссылки на методологию",
+      "locator": "`KakMenyaetsyaBody.astro:122`, `StrahBozhijBody.astro:97`",
+      "closure": "шкала определена один раз, статья ссылается"
+    },
+    {
+      "id": "C4-03",
+      "action": "new",
+      "proposed_id": "GBS-CITATION-CORPUS-DIVERGENCE",
+      "text": "Пять цитат расходятся с корпусом: адрес (Пс. 94:8 под Евр. 3:12–13), гармонизация Втор. 6:5, «во законе», и др.",
+      "locator": "`ChtoBibliyaBody.astro:63,69`; `SkrytyeIdolyBody.astro:33`; `SerdceTeloBody.astro:45`; `NagornayaChast4*`",
+      "closure": "каждая цитата совпадает посимвольно (скрипт)"
+    },
+    {
+      "id": "C4-04",
+      "action": "new",
+      "proposed_id": "GBS-QUOTE-IN-LAW-GRAMMAR",
+      "text": "«и поскольку во законе нет Христа» — невалидная конструкция, искажающая цитату",
+      "locator": "`KakMenyaetsyaBody.astro:55`",
+      "closure": "совпадение с корпусом либо сноска"
+    },
+    {
+      "id": "C4-06",
+      "action": "new",
+      "proposed_id": "GBS-WHITBY-NAME-TWO-SPELLINGS",
+      "text": "Два написания имени Уитби в двух файлах одного маршрута",
+      "locator": "`GillPart4ArticleBody.astro` / `GillPart4HeaderHero.astro`",
+      "closure": "одно написание либо алиас"
+    },
+    {
+      "id": "C4-10",
+      "action": "new",
+      "proposed_id": "GBS-TOC-ITEMS-NOT-SECTIONS",
+      "text": "Пункты оглавления не соответствуют разделам («Коротко», пункт 01)",
+      "locator": "`NagornayaChast4*`",
+      "closure": "соответствие пунктов разделам"
+    },
+    {
+      "id": "C4-13",
+      "action": "new",
+      "proposed_id": "GBS-PAGEFIND-AUTHOR-WITHOUT-ROLE",
+      "text": "Автор в поисковой карточке без роли/контекста",
+      "locator": "`LotPageHead.astro`",
+      "closure": "роль есть либо поле удалено"
+    },
+    {
+      "id": "C4-16",
+      "action": "new",
+      "proposed_id": "GBS-READING-TIME-CARRIER-DIVERGENCE` (имя предложено #610/#613, в MASTER отсутствует)",
+      "text": "«~8 мин» в карточке против 15 мин в серийных данных и в арифметике прогресса",
+      "locator": "`GillPart3ArticleBody.astro:649`",
+      "closure": "одно каноническое значение на маршрут"
+    },
+    {
+      "id": "C4-17",
+      "action": "new",
+      "proposed_id": "GBS-CHALMERS-DATE-CONFLICT",
+      "text": "«ок. 1855» при дате смерти 1847",
+      "locator": "`SkrytyeIdolyBody.astro:119`",
+      "closure": "дата по внешнему локатору либо помета снята"
+    },
+    {
+      "id": "C4-18",
+      "action": "new",
+      "proposed_id": "GBS-SENTENCE-TRUNCATED-OTO",
+      "text": "Предложение обрывается на «продолжает Движение о том…»",
+      "locator": "`SerdceTeloBody.astro:29`",
+      "closure": "предложение завершено"
+    },
+    {
+      "id": "C4-19",
+      "action": "new",
+      "proposed_id": "GBS-QUIZ-POSITIONAL-SKEW",
+      "text": "Установленный квиз Лота сопоставляет вопрос и ответ по позиции; вставка/сдвиг ломает соответствие",
+      "locator": "`lotQuiz.ts:14,34,54,74,94,114,134,154`",
+      "closure": "тест утверждает сохранение соответствия"
+    },
+    {
+      "id": "C4-20",
+      "action": "new",
+      "proposed_id": "GBS-CSBI-SIGNATURE-VS-DRAFTING",
+      "text": "«составленный и подписанный … (Дж. МакАртур …)»: подпись подтверждена, участие в составлении — нет",
+      "locator": "`NagornayaChast4MainShell.astro:120`",
+      "closure": "глаголы разделены"
+    }
+  ],
+  "no_row": [
+    {
+      "id": "C4-05",
+      "status": "HOLD",
+      "reason": "нет внешнего локатора тома для «Оуэн, ок. 1683»; без него помета снимается"
+    },
+    {
+      "id": "C4-07",
+      "status": "HOLD",
+      "reason": "нет документированного стандарта wpm; разброс ×3,87 без нормы не дефект"
+    },
+    {
+      "id": "C4-11",
+      "status": "дубль-merged",
+      "reason": "`SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS` уже существует; моя запись — её подтверждение"
+    },
+    {
+      "id": "C4-15",
+      "status": "parked",
+      "reason": "`GILL-SLUG-NUMBERING-LEGACY` — пункт `WORK_QUEUE.md:153`, не строка MASTER"
+    },
+    {
+      "id": "C4-03e",
+      "status": "RETRACTED",
+      "reason": "Рим. 10:9 снят по стандарту владельца; правка не вносится"
+    }
+  ]
+}

@@ -27,6 +27,7 @@ from __future__ import annotations
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -122,6 +123,18 @@ def check_proposal_coverage(table_rows, errors):
     missing = [row['id'] for row in table_rows if row['id'] not in text]
     if missing:
         fail(f'proposal does not cover {missing}', errors)
+    built = INTAKE / 'proposals' / 'master-rows.json'
+    if not built.is_file():
+        fail('proposals/master-rows.json: missing (run build-master-proposals.py)', errors)
+        return
+    check = subprocess.run([sys.executable, str(INTAKE / 'evidence' / 'build-master-proposals.py'), '--check'],
+                           capture_output=True, text=True)
+    if check.returncode != 0:
+        fail('proposals/master-rows.json is stale against master-row-text.md', errors)
+    payload = json.loads(built.read_text(encoding='utf-8'))
+    covered = {r['id'] for r in payload['rows']} | {r['id'] for r in payload['no_row']}
+    if covered != {row['id'] for row in table_rows}:
+        fail(f'proposal JSON covers {sorted(covered)} not the admission rows', errors)
 
 
 def main() -> int:
