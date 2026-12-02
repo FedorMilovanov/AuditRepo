@@ -9,6 +9,18 @@
 
 ---
 
+> ### ⚠ WITHDRAWN BEFORE ADMISSION — read this first (2026-12-02T15:20Z)
+>
+> **`GBS-HEART-BOOK-DUAL-PROGRESS-DENOMINATOR` must not be registered.** I computed `HEART_BOOK_SEQUENCE` and `HEART_SERIES_ITEMS` directly from committed source: the book sequence assigns `totalMin = 727` and a correct accumulating `doneMin` to **all 24** pages, core six included. The current build already satisfies the closure criterion I proposed.
+>
+> My 24-row table (six core pages at `228`) came from a `dist/` that is not the current build — 6 of 24 rows differ and all six are exactly the core pages, i.e. a coherent **pre-fix** snapshot. The reader-facing defect does not exist now.
+>
+> **Still admissible from this package:** the Gill reading-time carrier divergence (P-1, with the Diotrefy negative control), the map publication field/guard findings (P-3, now including MAX's executed `--dist` witness), the provenance-pointer scope extension (P-4), and the editorial-dateline closure test (P-5). **All four are source-tier and unaffected.**
+>
+> **Unattributed and therefore not admissible:** every artifact-tier number in `REPORT.md` measured from the built tree — the 24-row progress table, coverage percentages, sitemap `lastmod` set, hub counter, `ishod` link graph. Not false; unattributed. Re-derive from a build at a pinned SHA before relying on any of them.
+>
+> See `REPORT.md` header and `proposals/ledger-wording.md` P-2 for the full reasoning.
+
 ## A. Gill reading-time carrier — `GBS-READING-TIME-CARRIER-DIVERGENCE`
 
 | field | value |
@@ -135,7 +147,7 @@ Then I probed the 39 active ids for keyword overlap with my three candidates:
 | candidate | active ids matching the topic | verdict |
 |---|---|---|
 | A/B reading-time carriers | only `SYS-READING-TABLE-KEYBOARD-SCROLL` — and that is *table keyboard operability*, a different surface with a different invariant | **no owner exists** |
-| C heart-book denominator | none of the 39 contains `READ`/`SERIES`/`PROGRESS` in a minutes sense; the nearest, `GBS-SERIES-READER-COMPACT-DESKTOP-CAPACITY-CONFLICT`, is padding/breakpoint/occlusion | **no owner exists** — verified again 2026-12-02T04:50Z against all 39 active units. Not to be confused with the *crosswalk* need: an unowned defect still requires a registering owner, which is a coordinator act, not a MASTER row that already exists. |
+| C heart-book denominator | **WITHDRAWN 2026-12-02T15:20Z — no row needed; the current build already publishes 727 on all 24 pages.** Retained only as a latent-risk note (the 228 accessor still exists). | none of the 39 contains `READ`/`SERIES`/`PROGRESS` in a minutes sense; the nearest, `GBS-SERIES-READER-COMPACT-DESKTOP-CAPACITY-CONFLICT`, is padding/breakpoint/occlusion | **no owner exists** — verified again 2026-12-02T04:50Z against all 39 active units. Not to be confused with the *crosswalk* need: an unowned defect still requires a registering owner, which is a coordinator act, not a MASTER row that already exists. |
 | F map publication state | `SYS-STRATEGIC-MAP-DIALOG-FOCUS-ENTRY` (focus management) and `SYS-PUBLICATION-LANGUAGE-OF-PARTS-CONTRACT` (Greek/Hebrew `lang`) — neither is publication state | **no owner exists** |
 
 Keyword proximity is not ownership. That is the whole point of the three refusals in §H: I am claiming no owner only where I checked, not where the words look similar.

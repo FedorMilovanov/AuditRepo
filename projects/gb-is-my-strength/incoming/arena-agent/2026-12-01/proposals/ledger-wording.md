@@ -15,20 +15,17 @@ These are **proposals**; admission, arithmetic and terminal disposition belong t
 >
 > Evidence: `incoming/arena-agent/2026-12-01/REPORT.md` §1, `artifacts/evidence.json → reading_time`.
 
-## P-2 — new direct row (suggested id `GBS-HEART-BOOK-DUAL-PROGRESS-DENOMINATOR`)
+## P-2 — ~~new direct row~~ **WITHDRAWN 2026-12-02T15:20Z — describes a build that is not current**
 
-> **Defect (medium-high).** One series id, **two complete progress models**, and the ring changes model mid-series. All 24 `/articles/*` heart-book routes carry `data-gbs2-series="hard-texts"`. **6** publish `total-min=228` (`src/components/article-pilots/_shared/heartSeriesData.ts:174 HEART_TOTAL_MIN`) and their `doneMin` sits on a **core-only** cumulative — those six pages' parts alone (39+41+45+38+42+23 = **228**), advancing 0 → 39 → 80 → 125 → 163 → 205 → 228. **18** publish `total-min=727` (`src/components/article-pilots/_shared/series/hardTextsSeriesConfig.ts:472 HEART_BOOK_TOTAL_MIN`) and their `doneMin` sits on the **full 24-page** cumulative, all 18 exact, ending at 727.
+> **Do not register `GBS-HEART-BOOK-DUAL-PROGRESS-DENOMINATOR`.** The defect I described is not present in the current Product build.
 >
-> Neither model contains an arithmetic error. That is what makes this a real defect rather than six wrong numbers: **the same page is legitimately placed 216 minutes into the book and 80 minutes into the core arc, because it belongs to both.** A reader moving between them sees the ring jump from the finished page's `end%` to the next page's `start%` — 35→11, 55→36, 71→60, 90→83, 97→90, and 78→71 crossing the other way. Five jumps backwards out of six.
+> `HEART_BOOK_SEQUENCE` in `hardTextsSeriesConfig.ts` assigns `totalMin = 727` **and** an accumulating `doneMin` to **all 24** heart-book pages, including the six core ones whose `heartProgress()` would otherwise publish `228`. Computed over both arrays: `done` = 0, 39, 80, 106, 132, 162, 188, 216, 261, 286, 309, 334, 368, 396, 434, 461, 487, 513, 538, 564, 606, 633, 677, 704, `total = 727` on every page — the exact end state my own closure criterion specified.
 >
-> `727` is normative by owner contract (`docs/HEART-BOOK-SOURCE-TRUTH-CONTRACT.md`, blob `799b4d86…`), so the resolution is not an owner choice. And 228 is **provably impossible** as the unified denominator: a core-only total cannot express a book-wide position, so the later pages would land at 94.7%, 173.7%, 247.4% and 308.8% of 228.
+> My 24-row table (six core pages at `total=228`) came from a `dist/` that is **not** the current build. Row-by-row, 6 of 24 rows differ and all six are the core pages: it is a coherent picture of a **pre-fix** tree.
 >
-> **Closure test — both halves, because either alone is satisfiable without fixing anything a reader sees:** (i) `totalMin = 727` on all 24 routes, **and** (ii) every `doneMin` equal to the full 24-page cumulative in reading order. A denominator swap alone leaves six pages whose `doneMin` measures a different thing; a numerator rewrite alone leaves two totals live.
+> What remains worth an owner's attention is much smaller and is a *guard* observation, not a reader-facing defect: `heartProgress()` and `HEART_TOTAL_MIN` still exist and still compute 228, so any future page that imports the core accessor instead of the book accessor reintroduces the split instantly, and `hard-texts-visual-parity-audit.js` reads config rather than the shipped 24 routes so it would not catch it. That is a latent-risk note, **not** a defect in the current artifact, and it does not warrant a MASTER row on the evidence I have.
 >
-> **The guard does not catch this.** `hard-texts-visual-parity-audit.js` recomputes 727 from **config** (`:190-201`) and forbids the core-only total *inside the satellite config* (`:163`), but it reads 12 named source files and never the 24 shipped routes' `data-gbs2-total-min`/`doneMin`. Config split enforced; shipped split not.
->
-> Evidence: `incoming/arena-agent/2026-12-01/REPORT.md` §1 table; `artifacts/evidence.json → hard_texts_progress`.
->
+> *(Original text retained in Git history; the substance is withdrawn, not merely annotated.)*
 
 ## P-3 — new direct row (suggested id `GBS-MAP-PUBLICATION-FIELD-DEAD-AND-GUARD-BYPASSED-2026-12-01`)
 

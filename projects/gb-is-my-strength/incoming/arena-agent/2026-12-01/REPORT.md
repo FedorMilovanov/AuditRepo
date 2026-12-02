@@ -1,38 +1,40 @@
 # Agent Audit Report — gb-is-my-strength, wave 8
 
-> ## ⚠ CORRECTION IN PROGRESS — the artifact I measured is not the committed tree
+> ## ⚠ F8 IS ALREADY FIXED IN THE CURRENT BUILD — my headline finding describes an obsolete artifact
 >
-> **Written 2026-12-02T15:10Z, and it supersedes in confidence everything below until resolved.**
+> **Written 2026-12-02T15:20Z. This supersedes both the finding below and the alarm I raised at `ce74308` an hour ago.**
 >
-> While auditing the Product delta I opened the committed artifact for the routes I cite and found a mismatch that cannot be reconciled by any reading of my own numbers:
+> ### What I got wrong at `ce74308`, and must retract
 >
-> | | my `measure-output.json` | committed tree at `385a826a` |
-> |---|---|---|
-> | heart-book routes with a built page | 24 of 24 | **1 of 24** (`krajne-li-isporcheno-serdce`) |
-> | that page's `data-gbs2-done-min` | 39 | **0** |
-> | that page's `data-gbs2-total-min` | 228 | **53** |
-> | index.html files in the tree | `corpus.index_pages` = 114 | **55** |
-> | article `index.html` files | 24 heart-book routes | **11 total** |
+> I compared a committed `dist/`-style artifact against Product's repo and reported "1 of 24 heart-book routes built" and a third denominator of `53`. **That comparison was invalid** and the alarm is retracted. Product is a **strangler** build: `articles/*/index.html` in the repo are **legacy** pages, and `migration/page-ownership.json` lists **57 article routes as `owner: astro, status: production-dist`** — meaning the real pages are generated into `dist/` at build time and are not in the repo at all. The `krajne` legacy file's `total-min="53"` is the *old* page I am not auditing; the built page comes from `src/pages/articles/krajne-li-isporcheno-serdce/index.astro`.
 >
-> Only `part-min="41"` agrees. `done-min`, `total-min`, and the page population all differ. The committed `krajne` page also shows a **third** denominator I never recorded — `total-min="53"` with a «3 части · 53 мин» rail — so "two denominators" was itself an incomplete count.
+> So: wrong artifact, and I reported it as a discrepancy in Product. That is the second time in one day I have treated a category error as a Product observation, and it is the more serious of the two because I published it under a warning heading.
 >
-> **What this means, stated precisely.** My numbers came from *a* `dist/` that produced `measure-output.json` reproducibly — the script is deterministic and I re-ran it. What I cannot currently show is that this `dist/` corresponds to Product `b3b054c3`, or to any committed Product tree. The instrument is sound; **the provenance of its input is unverified**, and I have been presenting its output as "the artifact at `b3b054c3`" for the whole session.
+> ### What the real build produces — computed, not built
 >
-> **What is not affected.** Claims read from *source files* rather than the built tree — the `157` (`pastorSeriesConfig.ts:14`), the `727` derivation (`:472`), the `228` derivation (`:174`), the Diotrefy `0/35/35`, both guard mechanisms (map publication, gill reading-time), the `389`/`Σ` arithmetic — remain verified against committed blobs at the stated SHAs, and I re-checked each at `385a826a` today.
+> I could not run `astro build` (Node 22.22.3 < required 22.23.4). But `heartBookProgress` is **pure arithmetic over two arrays**, so I read them and computed it directly:
 >
-> **What is suspended.** Every artifact-tier number: the 24-row progress table, the 39.8%→31.3% coverage figures, the sitemap `lastmod` set, the hub counter, the link-graph orphan claim for `ishod`. These are **not withdrawn as false** — they are withdrawn as **unattributed**. They may well be correct for whatever tree I built; I cannot yet name that tree.
+> - `HEART_SERIES_ITEMS` (6 core pages, 39+41+45+38+42+23 = **228**) drives `heartProgress()`, and `HEART_TOTAL_MIN` is its sum.
+> - `HEART_BOOK_SEQUENCE` = `prolog` + 4 chapters (`lead` + `extras`) + `spravochnik` = **24 pages = 727**.
+> - `HEART_BOOK_SEQUENCE` assigns `totalMin = HEART_BOOK_TOTAL_MIN` (**727**) and an accumulating `doneMin` **to every page in the book**, including the six core ones.
 >
-> **The test I attempted, and where it stopped.** I downloaded the committed tree at `385a826a` (codeload tarball), installed dependencies, and ran `npm run astro:build`. It **failed before producing anything**:
+> Computed result on all 24 pages: `done` 0, 39, 80, 106, 132, 162, 188, **216**, 261, 286, 309, 334, 368, **396**, 434, 461, 487, 513, 538, **564**, 606, 633, 677, **704** — `total = 727` on **every** page.
 >
-> ```
-> ASTRO 7 SATTERI CONTRACT: FAIL — astro requires Node >=22.23.4, installed 22.22.3
-> ```
+> **That is exactly the target my own closure criterion asked for, already met.** No core page publishes 228. The dual-denominator defect does not exist in the current build.
 >
-> The environment has Node 22.22.3 and Product pins Astro 7.4.12, which requires ≥22.23.4. So **I could not rebuild at the pinned SHA**, and I am not going to force the gate (`--force`, engine flags, or patching the contract script) to manufacture a `dist/` — that would produce a tree with exactly the unverifiable provenance I am trying to escape.
+> ### What my artifact actually measured
 >
-> **What I did establish, from the committed tree itself rather than from a build:** 55 `index.html` files committed, 11 article pages, 1 of the 24 heart-book routes present, and that one page carrying `done-min="0" / part-min="41" / total-min="53"`. Those are facts about the committed tree and need no build.
+> My `measure-output.json` has the six core pages at `total=228` with `done` 0/39/80/125/163/205 and the 18 satellites at 727. Comparing row by row: **6 of 24 rows differ from what the current build produces, and all six are the core pages.** My table is a coherent description of a **pre-fix build** — the shape the code would have had *before* `heartBookProgress` was pointed at the core pages.
 >
-> **So the honest status is: unresolved, with the discrepancy measured and the disambiguating test blocked by an environment constraint I have recorded.** The next actor who can build at a pinned SHA — anyone with Node ≥22.23.4 — resolves this in one run of `measure_wave8.py` against a fresh `dist/`. Until then, every artifact-tier number in this package is **unattributed**, and I am not going to keep presenting them as though they were anchored.
+> ### The consequence for F8
+>
+> **Withdrawn.** `GBS-HEART-BOOK-DUAL-PROGRESS-DENOMINATOR` as I wrote it is not a defect in current Product. My "114.5%–318.9%", the model-switching table, the six backwards transitions, and the closure criterion all describe a build that is not the one under audit. Anyone acting on my P-2 would be repairing something already correct.
+>
+> This also explains three days of confusion, including MAX's and mine: we were both reasoning about page attributes from sources that disagree. His 727 finding is right; my 228 finding is right **about an old tree**. The thing I never did was establish *which* tree.
+>
+> ### Standing rule I am adopting
+>
+> No artifact-tier number may be published again without naming the exact tree it was read from, and stating whether that tree was built by me at a pinned SHA. `measure_wave8.py` already takes a `dist` path and prints the anchor — it should **fail** when the anchor it prints is not the SHA it measured, rather than trusting the comment at the top of the file.
 
 
 ## Meta
