@@ -21,7 +21,9 @@ Copy the script, registry, all registered documents and the operational entrypoi
 | Adversarial precedence | in **copied** `AGENTS.md`, exchange the first and sixth list contents so historical/provenance is first and direct current owner instruction sixth | exit 0, same PASS |
 | Negative control | retain the adversarial list, and change registered `AGENTS.md` from `current` to `historical` while leaving it normative and required | exit 1, four lifecycle/operational-root violations |
 
-The permutation is an intentionally unacceptable test fixture, not a recommendation to lower owner instructions. It proves **this document-authority validator alone** cannot detect that semantic precedence inversion, while its lifecycle checks do detect the control mutation. `.github/workflows/document-authority.yml` is configured to run this validator and the distinct repository-control-plane audit on `AGENTS.md` and docs changes. The latter was run only on the **unmodified Product checkout**, not on the adversarial copy, so this evidence does **not** assert that the full workflow or every other check passes the mutant. Do not present the synthetic mutation as a current actual owner decision.
+The permutation is an intentionally unacceptable test fixture, not a recommendation to lower owner instructions. The first experiment proves **this document-authority validator alone** cannot detect that semantic precedence inversion, while its lifecycle checks detect the control mutation. `.github/workflows/document-authority.yml` is configured to run this validator and the distinct repository-control-plane audit on `AGENTS.md` and docs changes.
+
+**Follow-up composite check:** copied the entire Product working tree (excluding `.git`) to another owned scratch directory, made the same first/sixth permutation in its `AGENTS.md` only, and ran both workflow validation commands sequentially. `node scripts/document-authority-audit.mjs` exit 0, followed by `node scripts/repository-control-plane-audit.mjs --no-report` exit 0, both reporting PASS. This is local execution of the two workflow validator commands on a synthetic copy, not a GitHub Actions run. The workflow's separate `git diff --exit-code` step and any other CI checks were not executed on the mutant; the scratch copy has no `.git`. Do not present the synthetic mutation as a current actual owner decision.
 
 ### Reproduce
 
@@ -55,5 +57,7 @@ open(p,'w').write(json.dumps(d,ensure_ascii=False,indent=2))
 PY
 node scripts/document-authority-audit.mjs # expect 1 from registry control
 ```
+
+For the follow-up, copy the pinned Product checkout into a separate fresh owned scratch tree without `.git` (e.g. `tar -C "$PRODUCT" --exclude='./.git' -cf - . | tar -C "$SCRATCH" -xf -`, with `set -o pipefail`), apply the same two-line AGENTS mutation shown above, then run both `node scripts/document-authority-audit.mjs` and `node scripts/repository-control-plane-audit.mjs --no-report` in that tree. Each produced exit 0.
 
 Environment: Linux x86_64, Node 22.22.3, Python 3.11.2; all observations local. `git status --short` of Product was clean. Minimal closure remains owner-approved normative precedence (including fact/intent distinction), one current authority and a test that rejects a deliberately inverted precedence, without imposing a parallel governance stack. MAX owns integration.
