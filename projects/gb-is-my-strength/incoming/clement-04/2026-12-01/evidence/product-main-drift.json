@@ -65,5 +65,43 @@
     "witness_scope_files_identical": 384,
     "witness_overlap": 0,
     "method": "recursive tree API, blob sha compared path by path; witness scope = article-pilots, nagornaya, src/data, russyn corpus, lotQuiz, gillSeriesData"
+  },
+  "checkpoint_2026_12_02": {
+    "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+    "product_main": "090b890f59",
+    "method": "recursive tree API, blob sha compared path by path against the audit anchor",
+    "tree": {
+      "anchor_blobs": 3930,
+      "current_blobs": 3932,
+      "changed": 17,
+      "added": 2,
+      "removed": 0
+    },
+    "witness_files": 23,
+    "witness_files_changed": 0,
+    "changed_paths": [
+      ".github/workflows/deploy-candidate-contract.yml",
+      ".github/workflows/deploy.yml",
+      ".github/workflows/journal-g3-history-publication-qa.yml",
+      ".github/workflows/live-mobile-print-pdf-witness.yml",
+      ".github/workflows/search-cold-bootstrap.yml",
+      "404.html",
+      "AUDIT_HISTORY.md",
+      "css/site.css",
+      "js/reader-preferences-head.js",
+      "scripts/journal-editorial-browser.mjs",
+      "scripts/lib/journal-print-pdf.py",
+      "scripts/print-pagination-contract.mjs",
+      "scripts/visual-parity-home-refutations-box-model-browser-test.js",
+      "src/components/articles/ArticlesPageChrome.astro",
+      "src/components/journal/newsLanding.css",
+      "src/lib/asset-version.js",
+      "sw.js"
+    ],
+    "added_paths": [
+      "scripts/lib/journal-print-pdf-test.py",
+      "scripts/live-mobile-print-pdf-scope.sh"
+    ],
+    "conclusion": "every witness file is byte-identical at the audit anchor and at current product main; locators and line numbers stay valid without re-anchoring, and re-anchoring is a bookkeeping statement, not a re-measurement"
   }
 }

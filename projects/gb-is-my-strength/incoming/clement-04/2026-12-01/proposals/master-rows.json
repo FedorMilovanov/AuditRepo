@@ -83,7 +83,7 @@
     {
       "id": "C4-03",
       "action": "new",
-      "proposed_id": "GBS-CITATION-CORPUS-DIVERGENCE",
+      "proposed_id": "GBS-CITATION-CORPUS-DIVERGENCE` — **в одну строку с #607**: владелец quote-fidelity принимает пять случаев как дополнительные свидетели, отдельной строки не заводить",
       "text": "Пять цитат расходятся с корпусом: адрес (Пс. 94:8 под Евр. 3:12–13), гармонизация Втор. 6:5, «во законе», и др.",
       "locator": "`ChtoBibliyaBody.astro:63,69`; `SkrytyeIdolyBody.astro:33`; `SerdceTeloBody.astro:45`; `NagornayaChast4*`",
       "closure": "каждая цитата совпадает посимвольно (скрипт)"

@@ -26,7 +26,7 @@
 | # | предлагаемое имя | инвариант одной фразой | локатор | критерий |
 |---|---|---|---|---|
 | C4-02 | `GBS-EVIDENCE-SCALE-UNDEFINED-IN-COPY` | Шкала «Level A» предъявлена читателю без определения и без ссылки на методологию | `KakMenyaetsyaBody.astro:122`, `StrahBozhijBody.astro:97` | шкала определена один раз, статья ссылается |
-| C4-03 | `GBS-CITATION-CORPUS-DIVERGENCE` | Пять цитат расходятся с корпусом: адрес (Пс. 94:8 под Евр. 3:12–13), гармонизация Втор. 6:5, «во законе», и др. | `ChtoBibliyaBody.astro:63,69`; `SkrytyeIdolyBody.astro:33`; `SerdceTeloBody.astro:45`; `NagornayaChast4*` | каждая цитата совпадает посимвольно (скрипт) |
+| C4-03 | `GBS-CITATION-CORPUS-DIVERGENCE` — **в одну строку с #607**: владелец quote-fidelity принимает пять случаев как дополнительные свидетели, отдельной строки не заводить | Пять цитат расходятся с корпусом: адрес (Пс. 94:8 под Евр. 3:12–13), гармонизация Втор. 6:5, «во законе», и др. | `ChtoBibliyaBody.astro:63,69`; `SkrytyeIdolyBody.astro:33`; `SerdceTeloBody.astro:45`; `NagornayaChast4*` | каждая цитата совпадает посимвольно (скрипт) |
 | C4-04 | `GBS-QUOTE-IN-LAW-GRAMMAR` | «и поскольку во законе нет Христа» — невалидная конструкция, искажающая цитату | `KakMenyaetsyaBody.astro:55` | совпадение с корпусом либо сноска |
 | C4-06 | `GBS-WHITBY-NAME-TWO-SPELLINGS` | Два написания имени Уитби в двух файлах одного маршрута | `GillPart4ArticleBody.astro` / `GillPart4HeaderHero.astro` | одно написание либо алиас |
 | C4-10 | `GBS-TOC-ITEMS-NOT-SECTIONS` | Пункты оглавления не соответствуют разделам («Коротко», пункт 01) | `NagornayaChast4*` | соответствие пунктов разделам |
