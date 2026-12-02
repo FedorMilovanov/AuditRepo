@@ -1,6 +1,46 @@
 # MAX Multiagent Orchestrator Handoff — The Legendary Poet
 
-Date: 2026-08-12
+Date: 2026-12-02 (W132 current override; historical body originally dated 2026-08-12)
+
+## CURRENT HANDOFF OVERRIDE — W132 / MAX SOLO
+
+This section supersedes the historical source SHA, active-row counts, and worker-pool instructions below for the current assignment. The user explicitly appointed one **MAX SOLO**. Do not start parallel MAX instances, worker agents, duplicate implementations or speculative branches. Existing GitHub Actions are automated verification jobs, not editing agents. MAX is the sole coordinator and AuditRepo control-plane writer.
+
+### Authoritative source and current production proof
+
+- Product: [FedorMilovanov/TheLegendaryPoet](https://github.com/FedorMilovanov/TheLegendaryPoet)
+- Product `main`: `cbcedf33d47ba16d87514a704aff48c2fdc61b66`.
+- AuditRepo `main` at W132 start: `5b59db0ab394023df09425eadcf8f491a62a9cb0`.
+- Product #654 merged by `FedorMilovanov` at 2026-12-02T15:15:03Z. Pages build/deploy PASS. Post-deploy live smoke [46919437764](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/46919437764) PASS; `site-source.txt` matched `cbcedf33` before and after. 16/16 Memory Places author routes, JSON parity and gallery interactions; 30/30 images decoded; zero runtime/network/asset errors.
+- Full W132 production evidence: [reverify report](../reverify/REVERIFY_cbcedf33_2026-12-02_post-deploy-museum-smoke.md), [artifact 15628668541](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/46919437764/artifacts/15628668541).
+
+### Only active MASTER root
+
+- `TLP-POEM-PICKER-OVERLAP-001`, owner Product #659, remains **OPEN P2**.
+- Fresh production screenshots prove the closed floating picker still paints over Memory Places prose on Lermontov and remains visible on Yesenin. The Lermontov crop visibly shows prose continuing behind the button.
+- Current #659 candidate at last readback: `613fa92ae115fba970cb8ad9ee9386c8fe89f0c2`, base `cbcedf33`, 23 commits ahead / 0 behind, Draft. It awaits fresh exact-head checks. The new alpha test waits for native image decode; geometric overlap and open-menu assertions remain.
+- Do not close this P2 on Museum smoke alone. Require exact-head Chromium/Android/iPhone Browser QA, route, Brand, verify, contracts, Gitleaks and merge certification; then resulting-main Pages and fresh Lermontov/Yesenin production screenshots proving no overlap, picker return in biography, and operability of an already-open/focused menu.
+
+### Current Product PR order and conflicts
+
+- #653 Fet: HEAD `de8e7c31`, base `e37ebfed`; active browser/brand certification. Real MP3 test now clicks Play, observes actual audio response/currentSrc/native playback/currentTime; manifest duration is 197.64s. `qa/reader-journeys.spec.mjs` still has a 15,000ms natural-entry readiness deadline: restore 5,000ms after active runs finish, leaving the independent 5,000ms Escape-unmount bound intact. V01 shell-grain raster is not yet proven against Safari's RGB tile.
+- #657 Visual: HEAD `7ae99ae6`, Draft. Removes the full-screen `.noise-bg` layer after exact Safari evidence; its current branch and #653's raster `shell-grain.png` alternative conflict. Do not merge either stale implementation. Reconcile one deliberate final state and rerun the same cold-load/settled/reload Safari pixel gate.
+- #633 SEO: HEAD `92b23a3e`, Draft. Discovery manifest/sitemap/feed validation now passes; remaining red Verify/Analytics Route share one root: CSS 300174/300000 bytes. The PR adds about 0.67 kB to the main CSS relative to current main. It shares six changed paths with #653 and must integrate after #653; refresh its IndexNow seed only after a successful post-merge Pages/IndexNow run.
+- #650 share-selection: HEAD `93fe854d`, Draft; exact-head Browser QA/merge-certification failures remain. Keep separate from #659's poem picker.
+- #651 Pages artifact action bump: HEAD `bce13720`, one-file `upload-pages-artifact@5.0.0` change, current base `cbcedf33`; required checks pending. Independent but not urgent.
+
+### Continuation rules
+
+1. Re-read current Product main, each PR head/base, exact check runs and deployment source before any edit or merge. This document is a handoff, not a live API.
+2. Preserve active expensive browser/brand jobs; do not update a branch while its exact-head jobs are running.
+3. No green result transfers across a commit change or merge. Verify the exact candidate and resulting main separately.
+4. Keep #653 before #633 because of shared SEO files; coordinate #653/#657 noise-layer choice; preserve #657/#659 shared `qa/poets-status.spec.mjs` tests.
+5. Keep #659 as the sole owner of the existing P2. No new Product branch or duplicate implementation.
+6. After each substantive wave, update the existing Product PR handoff comments and the single AuditRepo MASTER/verification record. Do not repeat broad audits without a changed surface or new contradictory witness.
+
+The original sections below remain historical operating principles; where they prescribe a multiagent pool or contain old source/count snapshots, this W132 MAX SOLO override takes precedence.
+
+
 
 This document is a **brain/orchestrator handoff**, not a second bug matrix. The only active root authority remains `verified/MASTER_BUG_MATRIX.md` on current AuditRepo `main`.
 
