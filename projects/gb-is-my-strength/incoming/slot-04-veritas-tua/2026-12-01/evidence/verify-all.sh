@@ -275,6 +275,24 @@ if have_product; then
     fi
 fi
 
+# 15. §AN: a step that cannot fail because its command always fails.
+#     `scripts/download-fonts.js` prints a retirement notice and exits 2 for
+#     every invocation. Two workflows run it as
+#         node scripts/download-fonts.js || echo "Fonts download skipped"
+#     so the step is green on every run and reports «skipped» over a command
+#     that was removed. The notice it suppresses names the script CI must run
+#     (`verify-font-assets.mjs`), and neither of these two workflows runs it.
+#     Needs Product; about five seconds (it runs the real step in a temp tree).
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/workflow-dead-command-swallow.py") >"$OUT" 2>&1; then
+        nsteps=$(grep -c "^      node scripts/" "$OUT" | head -1)
+        pass "workflow-dead-command-swallow ($nsteps steps green over a command that always exits 2; replacement verified absent)"
+    else
+        fail "workflow-dead-command-swallow (the dead step changed, or a workflow now runs the replacement)"
+        tail -10 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

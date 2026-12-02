@@ -1594,3 +1594,55 @@ partial extract          -> REFUSED    exit 2
 
 **§AM8. The fifteenth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation · §AI a gate that checks one edge certifies half · §AJ a check nothing invokes is a comment with an exit code · §AK a gate must not manufacture its own reference point · §AL an experiment must prove the tree it runs on. **§AM: a verdict that the shell discards is not a verdict — the contract may be right, may run, may fail, and the build still goes green, because the status that reaches the reader belongs to `tee`. And when three of my own tools disagreed about what a file *is*, the two that agreed with each other were the two that were wrong.**
 
+
+## §AN — A step that cannot fail, because the command it runs always fails
+
+**§AN0. The sibling of §AM.** §AM found a verdict the **shell** discards: `contract | tee log` returns tee's status, so a red contract yields a green step. This wave found the verdict the **author** discards — `command || echo "skipped"` — placed in front of a command that is **guaranteed to fail**. The swallow is not defensive. It is the entire behaviour.
+
+**§AN1. The dead line.** `scripts/download-fonts.js` is not a downloader. It prints four lines and exits 2, for every invocation, unconditionally:
+
+```
+$ node scripts/download-fonts.js
+Legacy opportunistic font downloader is disabled.
+Production and CI must run: node scripts/verify-font-assets.mjs
+Maintainers may regenerate the complete staged set with:
+  node scripts/generate-font-assets.mjs --write
+Upstream byte changes require explicit review and --accept-upstream.
+$ echo $?
+2
+```
+
+Two workflows still run it, both written as if it might succeed:
+
+```
+.github/workflows/dist-dry-run.yml:32    node scripts/download-fonts.js || echo "Fonts download skipped"
+.github/workflows/visual-parity.yml:102  node scripts/download-fonts.js || echo "Fonts download skipped"
+```
+
+Every run, both steps are **green**, and both print «Fonts download skipped» over a command that was retired. A reader of the log learns that fonts were skipped — which is true, and is the whole problem: the log says the same thing whether the tree has its fonts or not.
+
+**§AN2. Why the `||` is not the villain.** `|| true` appears **9** times across the workflows, almost entirely on teardown — `kill "$(cat /tmp/pid)" 2>/dev/null || true`, `git worktree remove --force … || true`. That is correct shell practice: a cleanup command is allowed to fail. The distinguishing mark is not the operator. It is the **target**: a cleanup *may* fail; a retired command *always* fails, so silencing it does not guard an edge case, it removes the only signal the step had.
+
+**§AN3. What the suppression hides.** The notice the `|| echo` throws away is itself the instruction — «Production and CI must run: `node scripts/verify-font-assets.mjs`». Measured across all 86 workflow files:
+
+```
+workflows that run scripts/verify-font-assets.mjs:
+   deploy.yml, deploy-candidate-contract.yml, shared-files-guard.yml
+workflows that instead run the retired downloader:
+   dist-dry-run.yml, visual-parity.yml
+```
+
+`deploy.yml` verifies the fonts and then verifies them in the candidate. The two workflows that swallow the dead command run **no font check at all** — and one of them is `visual-parity.yml`, which renders the site against fonts for pixel comparison, and the other is `dist-dry-run.yml`, whose reason to exist is proving that the source tree can produce a dist.
+
+**§AN4. Three arms, and a parser bug that its own control could not catch.** The harness `evidence/workflow-dead-command-swallow.py`:
+
+- **A — census.** A command is classified as «unconditionally failing» only if it fails **bare**, fails **with `--help`**, and its own output says *disabled / deprecated / retired / no longer*. That definition excludes the legitimate `kill … || true` sites (which are likewise counted, 9 of them, and reported separately with the reason they are not this defect).
+- **B — execute.** The exact `run:` string is executed in a full `git archive HEAD` copy: step as written → **exit 0**, «skipped» printed; the bare command → **exit 2**, and its notice names the replacement. Both workflows.
+- **C — the notice against the tree.** The claim «CI must run verify-font-assets» is checked against which workflows actually do.
+
+**My first version of arm A reported «none» — on a file that has the defect on line 32.** The parser matched only `run: |` blocks and skipped inline `run:` lines, so it saw 3 of the 8 run steps in `dist-dry-run.yml`. The synthetic control I wrote to validate the parser used a **block** form, so the control passed while the real file was invisible. The control had the same blind spot as the parser, which is why it certified it. Fixed: inline runs are yielded too, and the control now covers both forms.
+
+**§AN5. What this is not.** Not a claim that the site ships without fonts: fonts are **57 tracked files, 1.5 MB** in `fonts/`, and `deploy.yml` verifies them before the build, so the release is covered. The finding is narrower and entirely about honesty of the record: two named steps report success on every run and their success carries no information. A step whose only possible outcome is «skipped» should say so in its name, or not exist. The repair is a Product change — delete the line, or replace it with the `verify-font-assets` call the dead command itself asks for — and Product is read-only for this audit (§K).
+
+**§AN6. Sixteenth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation · §AI a gate that checks one edge certifies half · §AJ a check nothing invokes is a comment with an exit code · §AK a gate must not manufacture its own reference point · §AL an experiment must prove the tree it runs on · §AM a verdict the shell discards is not a verdict. **§AN: a step that runs a command which cannot succeed, and reports success, is not a passing check — it is a green light wired to nothing. And a control written by the same hand as the parser inherits the parser's blind spot: my control used the block form my parser could read, so it certified a parser that could not read the file it was pointed at.**
+

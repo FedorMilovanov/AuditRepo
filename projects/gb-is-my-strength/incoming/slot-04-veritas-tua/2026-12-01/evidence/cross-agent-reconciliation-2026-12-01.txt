@@ -2435,3 +2435,60 @@ separate 57-second artefact, workflow-pipefail-swallow.txt, and check 14 names
 that command rather than claiming the cheap version covers it).
 The unsafe block, the 64 orphans and the self-manufacturing baseline gate are all
 reported, not fixed — every one of those repairs is a Product change.
+
+AN0. THE SIBLING OF §AM. §AM found the verdict the SHELL discards (a pipe takes
+    tee's status). This wave found the verdict the AUTHOR discards: `|| echo
+    "skipped"` in front of a command that ALWAYS fails. Not defence — the whole
+    behaviour of the step.
+
+AN1. THE DEAD LINE. scripts/download-fonts.js is not a downloader. It prints four
+    lines of retirement notice and exits 2, unconditionally, for every input.
+    Two workflows still run it as if it might succeed:
+        dist-dry-run.yml:32     node scripts/download-fonts.js || echo "Fonts download skipped"
+        visual-parity.yml:102   node scripts/download-fonts.js || echo "Fonts download skipped"
+    Both steps are green on every run and both print «Fonts download skipped» over
+    a command that was removed. The log reads identically whether the fonts are
+    present or not.
+
+AN2. THE OPERATOR IS NOT THE VILLAIN. `|| true` occurs 9 times, almost all on
+    teardown (kill, worktree remove). That is correct practice — cleanup MAY
+    fail. The distinguishing mark is the TARGET: a retired command ALWAYS fails,
+    so silencing it removes the only signal the step had.
+
+AN3. WHAT THE SUPPRESSION HIDES — the notice it throws away IS the instruction
+    («Production and CI must run: node scripts/verify-font-assets.mjs»). Measured:
+        runs verify-font-assets:  deploy.yml, deploy-candidate-contract.yml,
+                                  shared-files-guard.yml
+        runs the retired script:  dist-dry-run.yml, visual-parity.yml
+    The two that swallow the dead command run NO font check — and one of them is
+    visual-parity.yml, which renders the site against fonts for pixel comparison.
+
+AN4. THREE ARMS, AND A PARSER BUG ITS OWN CONTROL COULD NOT CATCH.
+    A  census: a command is «unconditionally failing» only if it fails bare, fails
+       with --help, and its output says disabled/retired. 9 legitimate || true
+       sites counted separately and named as NOT this defect.
+    B  execute: the exact run: string in a full git archive copy — step exit 0
+       with «skipped» printed; bare command exit 2 naming the replacement.
+    C  the notice against the tree: which workflows actually run the replacement.
+    MY FIRST ARM A SAID «NONE» ON A FILE WITH THE DEFECT ON LINE 32: the parser
+    matched only `run: |` blocks, saw 3 of 8 run steps, and my synthetic control
+    used the BLOCK form — so the control inherited the parser's blind spot and
+    certified it. Fixed; the control now covers inline and block forms both.
+
+AN5. WHAT THIS IS NOT. Not «the site ships without fonts»: fonts are 57 tracked
+    files / 1.5 MB and deploy.yml verifies them before the build, so the release
+    is covered. The finding is about the honesty of the record: two named steps
+    report success on every run and that success carries no information. Repair
+    is a Product change (delete the line, or call verify-font-assets as the dead
+    command itself asks) and Product is read-only (§K).
+
+AN6. THE RULE, SIXTEENTH FORM. … §AM a verdict the shell discards is not a
+    verdict. §AN: a step that runs a command which cannot succeed, and reports
+    success, is not a passing check — it is a green light wired to nothing. And a
+    control written by the same hand as the parser inherits the parser's blind
+    spot: mine used the block form my parser could read, so it certified a parser
+    that could not read the file it was pointed at.
+
+STATUS: Product read-only at b3b054c31 (corpus 759c5380ced6c54c), 0 tracked
+changes, 0 untracked residue. verify-all.sh 17/17 PASS, 0 skipped — check 15 is
+the §AN census plus the real step executed in a temp tree, about five seconds.
