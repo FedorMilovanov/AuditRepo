@@ -125,6 +125,12 @@ def main() -> int:
 
     check_matrix_citations(table_rows, errors)
 
+    for row in table_rows:
+        if not str(row.get('closure', '')).strip():
+            fail(f'{row["id"]}: no closure criterion', errors)
+        if not str(row.get('next_owner', '')).strip():
+            fail(f'{row["id"]}: no next owner', errors)
+
     counts_match = re.search(r'\*\*Счёт по buckets:\*\*(.+?)(?:\n\n|\Z)', section, re.S)
     if counts_match and table_ids:
         named = set(ID_IN_COUNTS.findall(counts_match.group(1)))
@@ -141,6 +147,7 @@ def main() -> int:
           f'{len({r.get("id") for r in records})})')
     print(f'admission rows           : {len(table_rows)}')
     print(f'MASTER citations checked : {MASTER.name if MASTER.is_file() else "MISSING"}')
+    print(f'rows with owner+closure  : {sum(1 for r in table_rows if r.get("next_owner") and r.get("closure"))}/{len(table_rows)}')
     print(f'§12 ids                  : {len(report_ids)}')
 
     if errors:
