@@ -51,7 +51,7 @@
   - *Точный локатор:* Josh Buice, официальная хронология G3 Conference (Atlanta); *The Statement on Social Justice & the Gospel* (Dallas, 2018).
 
 ### 2.2. Независимое подтверждение наблюдений Wave 8
-- **Observation 1 (Reading time divergence в «Диотрефах»):** Полностью **ПОДТВЕРЖДЕНО**. В `src/pages/articles/diotrefy-nashego-vremeni/index.astro:16-17` атрибуты несут `data-gbs2-part-min="15"` и `data-gbs2-total-min="15"`, в то время как шапка и Pagefind заявляют 35 минут.
+- **Observation 1 (Атрибуты времени чтения в «Диотрефах»):** В `src/pages/articles/diotrefy-nashego-vremeni/index.astro:16-17` внутренние атрибуты несут `data-gbs2-part-min="15"` и `data-gbs2-total-min="15"`, в то время как видимая шапка и Pagefind заявляют 35 минут. Согласно уточнению MAX (#7330019417), читатель видит согласованные 35 минут (расхождение не является reader-visible дефектом, legacy 15/15 attrs сохраняют пропорцию для Dossier A).
 - **Observation 4 (Утечка исследовательского скаффолда в Гилле):** Полностью **ПОДТВЕРЖДЕНО**. В `GillContextSectionSourcesAndSeriesTail.astro:83` на проде отображается внутренняя фраза: *«хранится в Research, том 68»* — независимый свидетель для системной строки `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`.
 
 ---
