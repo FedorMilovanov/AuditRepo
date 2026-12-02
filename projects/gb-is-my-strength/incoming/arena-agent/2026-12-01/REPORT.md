@@ -1,5 +1,40 @@
 # Agent Audit Report — gb-is-my-strength, wave 8
 
+> ## ⚠ CORRECTION IN PROGRESS — the artifact I measured is not the committed tree
+>
+> **Written 2026-12-02T15:10Z, and it supersedes in confidence everything below until resolved.**
+>
+> While auditing the Product delta I opened the committed artifact for the routes I cite and found a mismatch that cannot be reconciled by any reading of my own numbers:
+>
+> | | my `measure-output.json` | committed tree at `385a826a` |
+> |---|---|---|
+> | heart-book routes with a built page | 24 of 24 | **1 of 24** (`krajne-li-isporcheno-serdce`) |
+> | that page's `data-gbs2-done-min` | 39 | **0** |
+> | that page's `data-gbs2-total-min` | 228 | **53** |
+> | index.html files in the tree | `corpus.index_pages` = 114 | **55** |
+> | article `index.html` files | 24 heart-book routes | **11 total** |
+>
+> Only `part-min="41"` agrees. `done-min`, `total-min`, and the page population all differ. The committed `krajne` page also shows a **third** denominator I never recorded — `total-min="53"` with a «3 части · 53 мин» rail — so "two denominators" was itself an incomplete count.
+>
+> **What this means, stated precisely.** My numbers came from *a* `dist/` that produced `measure-output.json` reproducibly — the script is deterministic and I re-ran it. What I cannot currently show is that this `dist/` corresponds to Product `b3b054c3`, or to any committed Product tree. The instrument is sound; **the provenance of its input is unverified**, and I have been presenting its output as "the artifact at `b3b054c3`" for the whole session.
+>
+> **What is not affected.** Claims read from *source files* rather than the built tree — the `157` (`pastorSeriesConfig.ts:14`), the `727` derivation (`:472`), the `228` derivation (`:174`), the Diotrefy `0/35/35`, both guard mechanisms (map publication, gill reading-time), the `389`/`Σ` arithmetic — remain verified against committed blobs at the stated SHAs, and I re-checked each at `385a826a` today.
+>
+> **What is suspended.** Every artifact-tier number: the 24-row progress table, the 39.8%→31.3% coverage figures, the sitemap `lastmod` set, the hub counter, the link-graph orphan claim for `ishod`. These are **not withdrawn as false** — they are withdrawn as **unattributed**. They may well be correct for whatever tree I built; I cannot yet name that tree.
+>
+> **The test I attempted, and where it stopped.** I downloaded the committed tree at `385a826a` (codeload tarball), installed dependencies, and ran `npm run astro:build`. It **failed before producing anything**:
+>
+> ```
+> ASTRO 7 SATTERI CONTRACT: FAIL — astro requires Node >=22.23.4, installed 22.22.3
+> ```
+>
+> The environment has Node 22.22.3 and Product pins Astro 7.4.12, which requires ≥22.23.4. So **I could not rebuild at the pinned SHA**, and I am not going to force the gate (`--force`, engine flags, or patching the contract script) to manufacture a `dist/` — that would produce a tree with exactly the unverifiable provenance I am trying to escape.
+>
+> **What I did establish, from the committed tree itself rather than from a build:** 55 `index.html` files committed, 11 article pages, 1 of the 24 heart-book routes present, and that one page carrying `done-min="0" / part-min="41" / total-min="53"`. Those are facts about the committed tree and need no build.
+>
+> **So the honest status is: unresolved, with the discrepancy measured and the disambiguating test blocked by an environment constraint I have recorded.** The next actor who can build at a pinned SHA — anyone with Node ≥22.23.4 — resolves this in one run of `measure_wave8.py` against a fresh `dist/`. Until then, every artifact-tier number in this package is **unattributed**, and I am not going to keep presenting them as though they were anchored.
+
+
 ## Meta
 
 - **Project:** `gb-is-my-strength`
