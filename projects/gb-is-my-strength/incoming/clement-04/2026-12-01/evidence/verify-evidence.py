@@ -272,10 +272,10 @@ def check_handoff_matches_evidence(errors):
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None
-    for line in h_plain.splitlines():
+    import re as _re
+    for line in h.splitlines():
         if 'файлов в пакете' in line:
-            import re as _re
-            m = _re.search(r'\*\*(\d+)\*\*', line)
+            m = _re.search('[*][*]([0-9]+)[*][*]', line)
             if m:
                 stated = int(m.group(1))
     if stated is not None and stated != len(files_in_package):
