@@ -84,6 +84,61 @@ server-rendered (the README's Yandex-SPA concern is resolved), carry an editoria
 «Паспорт исторической достоверности», honest AI-illustration disclosure (IPTC
 `trainedAlgorithmicMedia` is a gated invariant in `audit_seo.py`), and consent-gated analytics.
 
+## S5 — Lab browser pass (wave 8): School is CLS-clean; canon-mobile lab LCP ≈3.05 s is a failsafe artifact exposing a real wiring gap
+
+Five-route sweep on the local gzip mirror of the `9a0b52e` build (390×844 DPR2 CPU×4 mobile,
+1440×900 desktop, Chromium 153 headless shell, fonts mocked — sandbox cannot reach
+fonts.googleapis.com; mock proven immaterial below):
+
+| route | LCP element | LCP | CLS |
+|---|---|---:|---:|
+| `/` mobile | hero IMG (variant `-960.webp`) | 396 ms | 0 |
+| `/` desktop | hero IMG | 208 ms | 0.00055 (single `DIV#cursorAim` shift) |
+| `/articles/confectionery-profession-history/` mobile | H1 text | 244 ms | 0 |
+| `/materials/` mobile | card IMG | 388 ms | 0 |
+| `/canon/` mobile | `SPAN.luxury-color-text` ("LE CANON", 45,892 px²) | **3048–3132 ms** | 0 |
+
+**Canon anatomy (all controls in `raw/anvil-school-lab-probes.json`):**
+- Not fonts: identical ~3.11 s with googleapis fulfilled instantly/empty.
+- Not CPU: 3048 ms unthrottled (CPU×1) vs 3076–3132 ms at CPU×4 — constant ≈3.05 s, timer-driven.
+- Not slow paint: pixel-diff of the title band proves the hero title is visibly painted by
+  700–1200 ms (enter-up animation mid-flight at 700 ms — 6,512 px difference vs no-JS render;
+  **pixel-identical to the no-JS render at 1200 ms**, stable through 4200 ms).
+- The LCP entry coincides exactly with the **3000 ms reveal failsafe** in `BaseLayout.astro:197`
+  (`setTimeout(... if (!__miloviRevealArmed) root.classList.remove('js'), 3000)`): dropping
+  `html.js` removes the enter-up animation styling → first main-thread repaint of the
+  (composited, animated) title → Chromium finally emits its LCP candidate.
+
+**The wiring gap (defect candidate, source-proven + browser-confirmed):** `markRevealReady()`
+(`src/utils/revealReady.ts` — the documented disarmer: "the first component that actually sets up
+a reveal observer calls this") is imported by **exactly one component: `MainCategories.tsx`,
+rendered only on the homepage**. Timeline probe per route (t≈500/2500/3700 ms, zero page errors):
+`/` arms by 500 ms and keeps `js` (mechanism works as designed); `/canon/` and
+`/articles/recipe-tarte-tatin/` never arm and lose `html.js` at ~3.7 s despite healthy islands
+(`CanonExperience.tsx` sets up three IntersectionObservers at :193/:213/:228 without ever
+calling `markRevealReady()`); `/materials/` has **zero** astro-islands (static route — nothing
+could ever arm there).
+
+**Consequences in production (inferred from lab + source; live browser check unavailable):**
+1. On **168 of 169 routes** the failsafe misfires at load+3 s and strips `html.js`, silently
+   disabling the CSS-gated enter/reveal choreography for the rest of the session (fail-open by
+   design — content is never hidden — but the designed motion system is dead outside the homepage,
+   plus one wasted global style recalc at 3 s per page load).
+2. Any Lighthouse/CI run against `/canon/` mobile will report **LCP ≈3.0–3.1 s** (a constant
+   artifact of the failsafe repaint, not of content delivery — users see the title ≈1.9 s earlier),
+   misattributing blame to fonts/hero delivery.
+3. Honest caveat: fixing the wiring removes the 3 s artifact, but the deeper Chromium behaviour
+   (animated/composited text emitting its LCP candidate late or never — the doc `03`/`11` family;
+   note the desktop canon hero SECTION *image* paint registered fine at 344 ms, and the
+   non-animated article H1 at 244 ms) may leave the animated title's entry at animation end (~1 s)
+   or with the early smaller candidate. Either way ≪2.5 s; the upstream question stays with `11`.
+
+**Candidate fix (owner lane, School Product):** call `markRevealReady()` in the mount effect of
+each island owning observers (`CanonPageShell`/`CanonExperience`, `ArticlePageShell`,
+`StaticPageShell`, and any future shell) — one line each; or disarm at first island hydration
+centrally. For `/materials/` (0 islands) either keep the failsafe (harmless) or drop the
+`html.js`-gated styling from static routes.
+
 ## Boundaries and environment disclosures
 
 - Local build ran on Node v22.22.3 with astro's engines floor (`>=22.23.4`) relaxed **in
@@ -94,4 +149,6 @@ server-rendered (the README's Yandex-SPA concern is resolved), carry an editoria
 - No field/CrUX claims for School; no School browser matrix (visual/a11y/CLS) this wave;
   no VK access gained (Drive search found no VK exports).
 - Evidence files: `raw/anvil-school-may-snapshot-corpus-leak.txt`,
-  `raw/anvil-school-current-head-build-gates.txt`, `raw/anvil-drive-artifact-inventory.txt`.
+  `raw/anvil-school-current-head-build-gates.txt`, `raw/anvil-drive-artifact-inventory.txt`,
+  `raw/anvil-school-lab-probes.json` (wave-8 lab pass: five-route sweep, canon timeline,
+  pixel diffs, arm-timeline per route).

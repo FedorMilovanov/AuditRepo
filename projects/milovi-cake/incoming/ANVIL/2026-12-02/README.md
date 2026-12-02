@@ -25,7 +25,7 @@ modified. Nothing was published. No credentials touched.
 | 09 | `09-gallery-cls-second-witness.md` | SAFFRON F-01 confirmed to 10 digits (CLS 0.0941290166… @390×844@2); geometry trace 407→567 px; fix variant CLS 0 / score 1.0 |
 | 10 | `10-css-coverage-prune-lever.md` | CDP coverage ladder: 5-route union ~305 KB → 8×4 matrix 304 KB → wave-6 38-load interaction tail **290.3 KB (53%)** dead; release-grade prune input; route-splitting not supported |
 | 11 | `11-desktop-lcp-upstream-handoff.md` | handoff recipe for the desktop-LCP phenomenon: reproduction, excluded hypotheses, Blink trace flags, suspect paths, crbug/product guardrail options |
-| 12 | `12-school-and-drive-artifacts.md` | wave 7: Milovi School first direct-evidence pass (May Drive snapshot corpus-in-bundle defect → fix verified at `Milovi_School@9a0b52e` via build + 2 product gates + phrase test), gallery r26 → #147 IP-removal second witness, School process evolution, MC↔School SEO loop closed |
+| 12 | `12-school-and-drive-artifacts.md` | wave 7–8: Milovi School first direct-evidence pass (May Drive snapshot corpus-in-bundle defect → fix verified at `Milovi_School@9a0b52e` via build + 2 product gates + phrase test), gallery r26 → #147 IP-removal second witness, School process evolution, MC↔School SEO loop closed; S5: lab browser pass — CLS-clean site, reveal-failsafe wiring gap (markRevealReady homepage-only) misfires at +3 s on 168/169 routes and fabricates canon-mobile lab LCP ≈3.05 s |
 | raw | `raw/lcp-runs-2026-12-02.json` | raw PerformanceObserver + hero-state JSON from the 3 browser runs |
 | raw | `raw/anvil-pavlova-probe.{json,mjs}` | independent Pavlova attribute probe: results + script |
 | raw | `raw/anvil-ab-lazy-desktop.json` | A/B: hero `loading="lazy"` removed → desktop LCP entries unchanged |
@@ -42,6 +42,7 @@ modified. Nothing was published. No credentials touched.
 | raw | `raw/anvil-drive-artifact-inventory.txt` | 3 Drive artifacts (ids/md5/dates), gallery r26 p20/p21 → #147 mapping, MC↔School backlink census |
 | raw | `raw/anvil-lcp-repin-025b9b2.json` | desktop-LCP phenomenon re-pinned at new live head `025b9b2` (fresh Pages artifact; desktop candidates HEADER+consent-P, mobile controls intact, 0 errors) |
 | raw | `raw/anvil-025b9b2-diff-trace.txt` | source trace of the live perf diff: listener matrix + 8 edge sequences + dock-RO coalescing; verified-source negative; CSS zero-delta proof |
+| raw | `raw/anvil-school-lab-probes.json` | wave-8 School lab: 5-route CLS/LCP sweep, canon 200ms opacity/geometry timeline, title-band pixel diffs (JS vs no-JS × t700/1200/4200), per-route arm timeline (html.class/armed/timer/islands) |
 | raw | `raw/anvil-lcp-{override,transplant,wrap-property,context,combo}-battery*.json` + `raw/anvil-lcp-matched-styles.json` + `raw/{override,transplant,wrap,context,zbat}.mjs` | wave-4 desktop-LCP batteries: 14 overrides, 6 transplants, 7-property wrap matrix, 4 context removals, 5 combos, CDP matched-styles dump |
 | comments | `comments/comment-on-SABLE-MC-CATALOG-ATTR-ESCAPE-001.md` | confirm / second witness |
 | comments | `comments/comment-on-CALIPER-MC-03-MC-04.md` | confirm MC-03; challenge MC-04 mutation evidence (conflict registry YES) |

@@ -1,0 +1,823 @@
+{
+ "probe": "ANVIL wave-8 School lab pass — local gzip mirror of Milovi_School@9a0b52e dist, Chromium 153.0.8010.0 headless shell (sparticuz), 390x844 DPR2 CPUx4 mobile / 1440x900 desktop; fonts mocked (sandbox cannot reach fonts.googleapis.com: css2 fulfilled empty, gstatic aborted) — font-mock proven immaterial to the canon finding",
+ "five_route_sweep": [
+  {
+   "id": "home-mobile",
+   "url": "http://localhost:8090/",
+   "cpu": 4,
+   "lcpCandidates": [
+    {
+     "startTime": 188,
+     "size": 2982,
+     "url": null,
+     "tag": "SPAN",
+     "id": null,
+     "cls": "block truncate font-serif text-[1.1rem] font-semibold tracki"
+    },
+    {
+     "startTime": 396,
+     "size": 105456,
+     "url": "http://localhost:8090/images/variants/hero-chef-960.webp",
+     "tag": "IMG",
+     "id": null,
+     "cls": "h-full w-full object-cover"
+    }
+   ],
+   "finalLcp": {
+    "startTime": 396,
+    "size": 105456,
+    "url": "http://localhost:8090/images/variants/hero-chef-960.webp",
+    "tag": "IMG",
+    "id": null,
+    "cls": "h-full w-full object-cover"
+   },
+   "clsTotal": 0,
+   "clsEntries": [],
+   "resourceCount": 25,
+   "consoleErrors": [
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "failedRequests": [
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Jet :: net::ERR_CONNECTION_CLOSED"
+   ]
+  },
+  {
+   "id": "home-desktop",
+   "url": "http://localhost:8090/",
+   "cpu": 1,
+   "lcpCandidates": [
+    {
+     "startTime": 208,
+     "size": 950616,
+     "url": "http://localhost:8090/images/hero-chef.webp",
+     "tag": "IMG",
+     "id": null,
+     "cls": "h-full w-full object-cover"
+    }
+   ],
+   "finalLcp": {
+    "startTime": 208,
+    "size": 950616,
+    "url": "http://localhost:8090/images/hero-chef.webp",
+    "tag": "IMG",
+    "id": null,
+    "cls": "h-full w-full object-cover"
+   },
+   "clsTotal": 0.00055,
+   "clsEntries": [
+    {
+     "value": 0.00055,
+     "startTime": 327,
+     "sources": [
+      {
+       "node": "DIV#cursorAim",
+       "prev": [
+        32,
+        32
+       ],
+       "cur": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "resourceCount": 29,
+   "consoleErrors": [
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "failedRequests": [
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Jet :: net::ERR_CONNECTION_CLOSED"
+   ]
+  },
+  {
+   "id": "article-mobile",
+   "url": "http://localhost:8090/articles/confectionery-profession-history/",
+   "cpu": 4,
+   "lcpCandidates": [
+    {
+     "startTime": 244,
+     "size": 88377,
+     "url": null,
+     "tag": "H1",
+     "id": null,
+     "cls": "font-serif text-4xl font-semibold leading-tight tracking-[-0"
+    }
+   ],
+   "finalLcp": {
+    "startTime": 244,
+    "size": 88377,
+    "url": null,
+    "tag": "H1",
+    "id": null,
+    "cls": "font-serif text-4xl font-semibold leading-tight tracking-[-0"
+   },
+   "clsTotal": 0,
+   "clsEntries": [],
+   "resourceCount": 17,
+   "consoleErrors": [
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "failedRequests": [
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Jet :: net::ERR_CONNECTION_CLOSED"
+   ]
+  },
+  {
+   "id": "canon-mobile",
+   "url": "http://localhost:8090/canon/",
+   "cpu": 4,
+   "lcpCandidates": [
+    {
+     "startTime": 268,
+     "size": 2982,
+     "url": null,
+     "tag": "SPAN",
+     "id": null,
+     "cls": "block truncate font-serif text-[1.1rem] font-semibold tracki"
+    },
+    {
+     "startTime": 3132,
+     "size": 45892,
+     "url": null,
+     "tag": "SPAN",
+     "id": null,
+     "cls": "luxury-color-text"
+    }
+   ],
+   "finalLcp": {
+    "startTime": 3132,
+    "size": 45892,
+    "url": null,
+    "tag": "SPAN",
+    "id": null,
+    "cls": "luxury-color-text"
+   },
+   "clsTotal": 0,
+   "clsEntries": [],
+   "resourceCount": 17,
+   "consoleErrors": [
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "failedRequests": [
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Jet :: net::ERR_CONNECTION_CLOSED"
+   ]
+  },
+  {
+   "id": "materials-mobile",
+   "url": "http://localhost:8090/materials/",
+   "cpu": 4,
+   "lcpCandidates": [
+    {
+     "startTime": 316,
+     "size": 40080,
+     "url": null,
+     "tag": "P",
+     "id": null,
+     "cls": "max-w-xl font-serif text-lg italic leading-[1.82] text-[var("
+    },
+    {
+     "startTime": 388,
+     "size": 105118,
+     "url": "http://localhost:8090/images/variants/history-confectionery-profession-cover-960.webp",
+     "tag": "IMG",
+     "id": null,
+     "cls": "cat-img cat-card-img-lux h-full w-full object-cover"
+    }
+   ],
+   "finalLcp": {
+    "startTime": 388,
+    "size": 105118,
+    "url": "http://localhost:8090/images/variants/history-confectionery-profession-cover-960.webp",
+    "tag": "IMG",
+    "id": null,
+    "cls": "cat-img cat-card-img-lux h-full w-full object-cover"
+   },
+   "clsTotal": 0,
+   "clsEntries": [],
+   "resourceCount": 21,
+   "consoleErrors": [
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "failedRequests": [
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Jet :: net::ERR_CONNECTION_CLOSED"
+   ]
+  }
+ ],
+ "canon_timeline_probe5": {
+  "note": "200ms samples of .luxury-color-text spans (computed opacity/geometry) + LCP entries with element text/rect, canon-mobile CPUx4",
+  "data": {
+   "lcp": [
+    {
+     "t": 268,
+     "size": 2982,
+     "tag": "SPAN",
+     "text": "Pâtisserie Russe",
+     "rect": [
+      72,
+      29,
+      141,
+      26
+     ],
+     "op": "1"
+    },
+    {
+     "t": 3124,
+     "size": 45892,
+     "tag": "SPAN",
+     "text": "LE CANON",
+     "rect": [
+      10,
+      301,
+      304,
+      150
+     ],
+     "op": "1"
+    }
+   ],
+   "tl": [
+    {
+     "t": 297,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 319,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 436,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 430,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 310,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 427,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 600,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 303,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 420,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 800,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 1000,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 1201,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 1401,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 1601,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 1801,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 2001,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 2201,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 2401,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 2600,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 2801,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 3001,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 3201,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 3401,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 3600,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 3800,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 4001,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 4201,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    },
+    {
+     "t": 4401,
+     "spans": [
+      {
+       "txt": "LE CANON",
+       "op": "1",
+       "y": 301,
+       "w": 304,
+       "h": 150
+      },
+      {
+       "txt": "SUCRÉ",
+       "op": "1",
+       "y": 418,
+       "w": 281,
+       "h": 91
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pixel_evidence": {
+  "title_band_device_px": [
+   20,
+   602,
+   620,
+   902
+  ],
+  "t700_JS_bright_px": 49182,
+  "t700_noJS_bright_px": 49953,
+  "t700_JS_vs_noJS_diff_px": 6512,
+  "t1200_JS_vs_noJS_diff_px": 0,
+  "t1200_vs_t4200_JS_diff_px": 0,
+  "t1200_bright_px_all_variants": 49953,
+  "conclusion": "hero title 'LE CANON SUCRE' visibly painted (enter-up mid-flight at 700ms, final pixels by 1200ms, identical to no-JS render) ~1.9s before its LCP entry at ~3.1s"
+ },
+ "lcp_stability": {
+  "canon_mobile_LE_CANON_entry_ms_all_runs": [
+   3132,
+   3112,
+   3108,
+   3104,
+   3076,
+   3124
+  ],
+  "cpu1_unthrottled_ms": 3048,
+  "font_mock_effect": "none",
+  "conclusion": "constant ~3.05s, timer-driven not load-driven"
+ },
+ "arm_timeline_probe7": {
+  "note": "html.className / __miloviRevealArmed / timer presence at ~500/2500/3700ms per route + non-network page errors",
+  "data": [
+   {
+    "route": "/canon/",
+    "snaps": [
+     {
+      "label": "t~500",
+      "htmlClass": "js",
+      "armed": false,
+      "timerSet": true,
+      "islands": 1,
+      "islandHydrated": false
+     },
+     {
+      "label": "t~2500",
+      "htmlClass": "js",
+      "armed": false,
+      "timerSet": true,
+      "islands": 1,
+      "islandHydrated": false
+     },
+     {
+      "label": "t~3700",
+      "htmlClass": "",
+      "armed": false,
+      "timerSet": true,
+      "islands": 1,
+      "islandHydrated": false
+     }
+    ],
+    "errors": []
+   },
+   {
+    "route": "/articles/recipe-tarte-tatin/",
+    "snaps": [
+     {
+      "label": "t~500",
+      "htmlClass": "js",
+      "armed": false,
+      "timerSet": true,
+      "islands": 1,
+      "islandHydrated": false
+     },
+     {
+      "label": "t~2500",
+      "htmlClass": "js",
+      "armed": false,
+      "timerSet": true,
+      "islands": 1,
+      "islandHydrated": false
+     },
+     {
+      "label": "t~3700",
+      "htmlClass": "",
+      "armed": false,
+      "timerSet": true,
+      "islands": 1,
+      "islandHydrated": false
+     }
+    ],
+    "errors": []
+   },
+   {
+    "route": "/",
+    "snaps": [
+     {
+      "label": "t~500",
+      "htmlClass": "js",
+      "armed": true,
+      "timerSet": false,
+      "islands": 1,
+      "islandHydrated": false
+     },
+     {
+      "label": "t~2500",
+      "htmlClass": "js",
+      "armed": true,
+      "timerSet": false,
+      "islands": 1,
+      "islandHydrated": false
+     },
+     {
+      "label": "t~3700",
+      "htmlClass": "js",
+      "armed": true,
+      "timerSet": false,
+      "islands": 1,
+      "islandHydrated": false
+     }
+    ],
+    "errors": []
+   },
+   {
+    "route": "/materials/",
+    "snaps": [
+     {
+      "label": "t~500",
+      "htmlClass": "js",
+      "armed": false,
+      "timerSet": true,
+      "islands": 0,
+      "islandHydrated": true
+     },
+     {
+      "label": "t~2500",
+      "htmlClass": "js",
+      "armed": false,
+      "timerSet": true,
+      "islands": 0,
+      "islandHydrated": true
+     },
+     {
+      "label": "t~3700",
+      "htmlClass": "",
+      "armed": false,
+      "timerSet": true,
+      "islands": 0,
+      "islandHydrated": true
+     }
+    ],
+    "errors": []
+   }
+  ]
+ },
+ "source_findings": {
+  "markRevealReady_importers": [
+   "src/components/MainCategories.tsx"
+  ],
+  "MainCategories_rendered_by": "HomeApp (homepage) only",
+  "CanonExperience_sets_up": "3 IntersectionObservers (CanonExperience.tsx:193,213,225/228) but never calls markRevealReady()",
+  "failsafe": "BaseLayout.astro:197-199 setTimeout 3000ms removes html.js when !__miloviRevealArmed",
+  "materials_route": "astro-island count 0 (static page — failsafe fires by design there)",
+  "grep_command": "grep -rln revealReady src/ -> src/utils/revealReady.ts + src/components/MainCategories.tsx only"
+ }
+}

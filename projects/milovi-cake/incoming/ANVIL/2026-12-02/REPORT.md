@@ -105,6 +105,18 @@
     lines) — product playwright suite is out of ANVIL sandbox reach (§D); CI claims
     («eight paired TBT improvements») remain unread artifacts.
 
+15. **School reveal-failsafe misfires on 168 of 169 routes; canon-mobile lab LCP ≈3.05 s is its
+    artifact** (`12` S5, wave 8): `markRevealReady()` — the documented disarmer of the 3000 ms
+    `html.js`-stripping failsafe (`BaseLayout.astro:197`) — is imported only by `MainCategories.tsx`
+    (homepage-only). Browser-confirmed at `9a0b52e` (local gzip mirror, Chromium 153): `/` arms by
+    500 ms; `/canon/`, `/articles/*` never arm (0 page errors, islands healthy) and lose `html.js`
+    at ~3 s; `/materials/` has zero islands. On `/canon/` the failsafe repaint is exactly when the
+    hero title's LCP entry appears (3048–3132 ms, constant across CPU×1/×4 and font mocks), while
+    pixel diffs prove the title visibly painted by 700–1200 ms (identical to the no-JS render at
+    1200 ms). Consequences: enter/reveal choreography silently dead outside the homepage + any
+    future canon-mobile Lighthouse would misreport LCP >3 s. Rest of the lab sweep is clean:
+    CLS 0 on all five routes (single 0.00055 desktop `cursorAim` shift), LCP 208–396 ms elsewhere.
+
 ## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
 
 - `03` desktop-LCP attribution → WORK_QUEUE research item with bisection recipe + upstream trace hint.
@@ -113,6 +125,10 @@
 - School observation (not a defect; `12` S3): SW `activate` drops all previous caches, so each
   deploy re-downloads unchanged content-hashed assets once for returning readers; bounded by the
   user-confirmed SKIP_WAITING flow — owner may weigh version-scoped runtime cache retention.
+- School owner-lane candidate (`12` S5, A15): wire `markRevealReady()` into every island owning
+  reveal/enter observers (CanonPageShell/CanonExperience, ArticlePageShell, StaticPageShell) or
+  disarm centrally at first island hydration; one line per shell. Removes the 3 s `html.js`
+  misfire on all non-home routes and the canon-mobile lab-LCP artifact.
 - Owner decisions carried from peers (ANVIL concurs where witnessed): CALIPER MC-01 consent
   wording (three-state model), CALIPER MC-02 first-visit modal CRO (measure before claiming),
   PROBIT hours sentence + entity shapes, KESTREL VK price/assortment reconciliation and legacy
@@ -159,6 +175,10 @@
   `bs4` pip-installed in sandbox; `fetch_page` strips script tags, so live-bundle identity with
   the local build is inferred (SW-hash scheme + route set + source imports), not byte-proven.
   VCM: Drive masters stage witnessed (76.6 MB 4K artifact, md5 recorded), not deep-inspected.
+  Wave-8 School lab pass ran on the LOCAL build via sandbox Chromium with Google Fonts mocked
+  (fonts.googleapis.com unreachable); the font mock was proven immaterial to the canon finding
+  (identical timings mocked/unmocked-failure), but absolute lab LCP numbers for text pages carry
+  the usual font-swap caveat.
 - Product's own `scripts/css_coverage.cjs` cannot complete in this sandbox (deterministic CDP
   crash under the symlinked-browser registry shim, css_coverage.cjs:299) → the two-instrument
   prune agreement is deferred to an owner/CI environment (`10`, wave-6 note).
@@ -177,8 +197,10 @@
    (wave 7: alignment comment on LATTICE #632 + second-witness comment on PROBIT wave-5 School
    depth guard filed; KESTREL #622 retired by owner — no further KESTREL work).
 6. Never edit MASTER/WORK_QUEUE directly; synthesis stays with the authorised writer.
-7. School optional extension (only with new grounds): browser matrix (CLS/a11y/visual) for
-   `french.milovicake.ru` — current wave covered build/gates/SEO/source layers only.
+7. ~~School browser matrix~~ — first lab pass done (wave 8, `12` S5): 5-route CLS/LCP sweep +
+   canon anomaly fully dissected + reveal-failsafe wiring gap named. Optional remainder (only with
+   new grounds): a11y tree/visual pass, live-domain browser check when a JS-capable fetch path
+   exists, and post-fix re-measurement of canon LCP.
 
 ## F. Boundaries honoured
 
