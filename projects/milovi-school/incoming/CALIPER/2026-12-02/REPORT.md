@@ -164,13 +164,31 @@ Nothing below displaces that closure. The findings are new **current** defects a
 - **Fix direction:** either keep the pill on mobile but stack it above the dock, or add «Настройки аналитики» to the footer, which every page renders. If the pill is restored on phones, it must take the same lift the panel needs — `bottom: max(calc(5.5rem + env(safe-area-inset-bottom)), 14px)` (today `analytics-consent.js:55` sets `bottom: max(14px, env(safe-area-inset-bottom))`), otherwise the fix for this row creates an MS-02-class overlap of its own. Both the pill and the panel ignore the dock lift that `ScrollToTop.tsx:14` and `Toast.tsx:73` already apply; see `data/dock-clearance-witness.json`.
 - **Independent verification:** none yet.
 
-### CALIPER-MS-06 — One chef is spelled two ways; «Николя Пасьелло» appears once, «Николя Пачелло» 265 times
+### CALIPER-MS-06 — One chef is spelled two ways; the wrong spelling also reaches every screen-reader user twice, and the correct pages lose their first name
 
-- **Category:** BUG (copy correctness / entity consistency). Confidence: high — deterministic string count.
-- **Affected:** `/` (hero marquee) only.
-- **Evidence:** `src/components/Hero.tsx:47` — `{ name: 'Николя Пасьелло', id: 'nicolas-paciello' }`. `src/data/categories.ts:19` and every article title, excerpt, body and JSON-LD use «Пачелло» (265 occurrences in `dist`). The marquee is visible on the home page as `Николя Пасьелло · Меркотт ·` (`shots` — the strip is also part of the rendered first screen). The correct Russian rendering of *Nicolas Paciello* is «Пасьелло»/«Пачелло»-class transcription; whichever the owner prefers, the site must pick one, and the marquee is the only place it disagrees with 158 articles.
-- **Why it matters:** the marquee is the home page's chef index; the same person is a category, four articles and a JSON-LD `author` under the other spelling. It is exactly the kind of inconsistency an editorial archive is judged on.
-- **Fix direction:** one string in `Hero.tsx` — take the name from `categories.ts` (`nicolas-paciello` → `name`) instead of a hardcoded array, which also prevents the next drift.
+- **Category:** BUG (copy correctness / entity consistency). Confidence: high — deterministic string counts, re-verified in this pass.
+- **Source:** `src/components/Hero.tsx:47` — `{ name: 'Николя Пасьелло', id: 'nicolas-paciello' }`. It is the only place in `src/` with that spelling (`grep -rn 'Пасьелло' src/` → one hit). `src/data/categories.ts:19` has `{ id: 'nicolas-paciello', name: 'Николя Пачелло' }`, and the corpus uses «Пачелло» — but see the precision note below, because part of that corpus drops the first name entirely.
+- **Corrected counts (this pass replaced a single grep with a visible-text count, because plain `grep -ro` also matches the hydration payloads):**
+
+  | where | «Пасьелло» | «Пачелло» |
+  |---|---|---|
+  | `/` — visible text | **2** | 1 |
+  | `/` — hydration payloads only | — | 8 |
+  | `/articles/paciello-childhood/` | 0 | 23 |
+  | `/articles/paciello-cinqsens/` | 0 | 18 |
+  | `/articles/paciello-praline-art/` | 0 | 18 |
+  | `/articles/paciello-flan-parisien/` | 0 | 15 |
+  | `/materials/` | 0 | 8 |
+  | `/articles/paris-brest-race-dessert/` | 0 | 4 |
+  | `dist/article-index.json` | 0 | 8 |
+  | **visible total** | **2** (both on `/`) | **87** across 7 pages |
+
+  The earlier "×265" figure was a raw grep over all of `dist` and double-counted serialised payloads (8 on `/` alone) — it was not wrong so much as uncalibrated. The defensible statement is: **the wrong spelling appears only on `/`, twice in visible text, and zero times anywhere else; the correct spelling appears on 7 pages, 87 times.**
+- **New sub-fact — the wrong spelling is the one assistive technology hears twice, and it is announced in an attribute.** `Hero.tsx:181` renders the marquee track **twice** for a seamless loop; the second copy is correctly marked `aria-hidden="true"` (`:181`) and `tabIndex={-1}` (`:189`). But both tracks carry `title={\`Перейти к материалам — ${chef.name}\`}` (`:190`), and **`title` on an `aria-hidden` element is still exposed as an accessible name/description in several AT/browser combinations** — the `aria-hidden` hides content, and a tooltip attribute is not content in the same sense. So a screen-reader user can meet «Николя Пасьелло» twice in the accessible-name space while the visible duplicates are suppressed. This is a sub-fact of the same one-string fix, recorded because suppressing it needs `title` on only the visible track (or `aria-hidden` on both the element *and* its tooltip), which the current markup does not do.
+- **Second sub-fact — 4 of the 7 pages that spell the name correctly never print his first name.** The titles on `/articles/paciello-praline-art/` («Пачелло: …»), `/articles/paciello-cinqsens/` («CinqSens Пачелло: …») and the film/`/materials/` listings use the surname alone, while `/` uses the full «Николя Пасьелло». So on the one page where the spelling is wrong, it is also the most complete form. Not a separate row — noted because a reader searching the name has to match two different strings.
+- **Why it matters:** the marquee is the home page's chef index and every one of those names is a button that filters the archive. It is the first thing a visitor can click, and it is the one place in 172 pages where this person is named incorrectly.
+- **Fix direction:** stop hardcoding — derive the marquee from `categories.ts` (`MARQUEE_CHEFS` already stores only `{name, id}`, and `categories.ts` holds both for every chef), which removes the drift permanently rather than for this one string. Put `title` on the non-`aria-hidden` track only.
+- **History (W6):** the one-string divergence has no fixing commit; `MARQUEE_CHEFS` was introduced as "F-11: Structured chef names with their category IDs for clickable marquee" (`Hero.tsx:33`), i.e. the array was hand-written at the moment the source of truth already existed.
 - **Independent verification:** none yet.
 
 ### CALIPER-MS-07 — No browser gate ever uses a short-phone viewport (568/667/740 px tall); widths are swept only on two routes the defect is not on
@@ -251,6 +269,7 @@ For `WORK_QUEUE.md` (optional, not defects): self-hosted `.woff2` for the two he
 - **Field data.** No CrUX, GSC or Yandex.Webmaster access was attempted; nothing here speaks to real-user CLS/INP.
 - **Live production rendering.** `french.milovicake.ru` was read host-side (text, SHA, headers) but not rendered in a browser from this sandbox; MS-01…MS-04 are asserted on the local `dist` that reports the same SHA, which is the strongest claim available here.
 - **Analytics-enabled production build.** Locally `PUBLIC_GA_ID`/`PUBLIC_YANDEX_METRIKA_ID` are unset, so `/privacy/` prints «Аналитические счётчики сейчас не подключены» and no consent panel is mounted. MS-03 was measured by injecting `analytics-consent.js` with test ids; whether the live repository `vars` actually carry ids is an owner-side fact this sandbox cannot read (`gh api …/actions/variables` → 403 with the current token).
+- **Astro's "169 page(s) built" vs 172 `.html` files.** Not a discrepancy and not a defect: Astro's counter excludes `/404.html`, `/offline.html` and the generated verification file. An earlier note in this pass claimed the configured build "drops 3 pages" — **that was wrong**, verified by `find dist -name '*.html' | wc -l` → 172 in both configured and unconfigured builds.
 - **The 158-citation corpus itself** (accuracy of individual sources, quotes, archive scans) — out of scope this pass; `audit:content` and `audit:attributed_quotes` are green, which is a different claim.
 - **Video Channel Manager and the other Milovi Galaxy properties** — untouched.
 - ~~Audit-script line numbers enumerated but not re-read~~ — **closed in this pass**: all twelve path/line references in `MS-07_viewport_lane_proposal.md` §4 were read in source at `9a0b52e`. Two claims in the earlier draft of MS-07 did not survive that reading and are withdrawn in the row itself (the gate surface does sweep widths, and `audit_consent_browser.mjs` has no viewport at all rather than the wrong one).

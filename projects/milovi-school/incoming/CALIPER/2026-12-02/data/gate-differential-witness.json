@@ -4,7 +4,7 @@
  "measured": "2026-12-02",
  "purpose": "The strongest evidence available without a second human: the repository's own REQUIRED CI gates were executed on the same build, and they pass, while this package's assertions fail on that same build. This converts 'the gate is blind' from an inference about source into a measured fact about behaviour.",
  "method": {
-  "build": "rm -rf dist && PUBLIC_GA_ID=G-CONSENTTEST PUBLIC_YANDEX_METRIKA_ID=12345678 npm run build -> 169 pages in 4.01 s (169, not 172: the configured build drops the 3 pages that only exist in the unconfigured variant — recorded, not investigated)",
+  "build": "rm -rf dist && PUBLIC_GA_ID=G-CONSENTTEST PUBLIC_YANDEX_METRIKA_ID=12345678 npm run build -> Astro reports '169 page(s) built'. The configured build still emits **172** .html files: Astro's counter excludes 3 files it does not treat as pages — /404.html, /offline.html and the generated verification file. An earlier note in this package said the configured build 'drops 3 pages'; that was WRONG and is corrected here. Verified: find dist -name '*.html' | wc -l -> 172, identical to the unconfigured build.",
   "server": "python http.server on 127.0.0.1:8090 serving the configured dist",
   "chromium": "same sparticuz 153.0.8010.0 binary and same Playwright 1.64.1 the product pins, via CHROMIUM_EXECUTABLE_PATH (the hook the script itself provides at audit_ui_interactions.mjs:13)",
   "log_fidelity": "The CI step runs `node scripts/audit_ui_interactions.mjs` with BASE_URL=http://127.0.0.1:4174, UI_AUDIT_FULL=0, CHROMIUM_EXECUTABLE_PATH set and serviceWorkers blocked. Reproduced with those exact flags, plus UI_AUDIT_OFFLINE=1 so the sandbox needs no Google Fonts egress."
