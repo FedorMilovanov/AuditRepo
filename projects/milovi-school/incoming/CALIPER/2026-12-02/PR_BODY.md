@@ -18,7 +18,7 @@ Independent audit passes by **CALIPER** in the MILOVI GALAXY OMEGA wave. Both pa
 
 ### Wave 2 — `FedorMilovanov/Milovi_School` @ `9a0b52e` (= live `french.milovicake.ru/release.json`)
 
-`projects/milovi-school/incoming/CALIPER/2026-12-02/` — `README.md`, `REPORT.md`, `data/browser-matrix.json`, `data/anchor-table.json`, `data/spot-witness.json` (W3+W2 second angle on MS-01), `shots/` (5 captures, each with a sha256 sidecar)
+`projects/milovi-school/incoming/CALIPER/2026-12-02/` — `README.md`, `REPORT.md`, `data/browser-matrix.json`, `data/anchor-table.json`, `data/spot-witness.json` (W3+W2 second angle on MS-01), `data/dock-clearance-witness.json` (W2 on MS-02/03/05), `data/editorial-boundary-witness.json` (W2/W3 on MS-08), `MS-07_viewport_lane_proposal.md` (proposal only), `shots/` (5 captures, each with a sha256 sidecar)
 
 | ID | Class | One line |
 |---|---|---|
@@ -29,6 +29,7 @@ Independent audit passes by **CALIPER** in the MILOVI GALAXY OMEGA wave. Both pa
 | CALIPER-MS-05 | NECESSARY IMPROVEMENT | Consent settings pill is hidden below 1024 px, so withdrawing consent on a phone is a three-tap Menu → Privacy detour. |
 | CALIPER-MS-06 | BUG (copy) | The home marquee spells one chef «Николя Пасьелло»; `categories.ts`, 4 articles and every JSON-LD say «Николя Пачелло» (265 occurrences). |
 | CALIPER-MS-07 | SYSTEM VERIFICATION LANE | Every browser gate samples 390×844 (plus desktop). That is why MS-01…MS-04 shipped green — all four live at 320–375 px wide or 568–740 px tall. |
+| CALIPER-MS-08 | SYSTEM ROOT (editorial boundary) | One of 158 article bodies ends with «🎂 Нужен торт… заказать подходящий вариант» — a transactional order CTA. 67 KB further down, the same page says the material is «а не коммерческое меню», and its JSON-LD ships the same disclaimer. The paragraph is verbatim from the article's own cited Telegraph original, where the link direction was correct; the paragraph above it also links the library to itself. |
 
 ## What was confirmed healthy (do not "fix")
 
@@ -65,4 +66,4 @@ npm run audit:source-links[:strict]                                             
 
 ## Scope discipline
 
-No MASTER row, no `WORK_QUEUE.md` entry and no Product file was changed. `verified/MASTER_BUG_MATRIX.md` for both projects is untouched; §6/§7 of each `REPORT.md` lists the exactly-shaped integration proposals, in priority order, for the authorised writer. Nothing in either package is a second witness for itself: every finding is marked single-witness and needs an independent angle before it can enter MASTER. The one angle that has been added is MS-01's artifact/source spot-witness in `data/spot-witness.json` (built CSS + built HTML + measured heights, produced without the browser harness that found it); the remaining seven still need their second witness.
+No MASTER row, no `WORK_QUEUE.md` entry and no Product file was changed. `verified/MASTER_BUG_MATRIX.md` for both projects is untouched; §6/§7 of each `REPORT.md` lists the exactly-shaped integration proposals, in priority order, for the authorised writer. Nothing in either package is a second witness for itself: every finding is marked single-witness and needs an independent angle before it can enter MASTER. Two source-level angles have been added — MS-01's artifact/source spot-witness in `data/spot-witness.json` (built CSS + built HTML + measured heights, produced without the browser harness that found it), and the dock-lift + editorial-boundary source walks (`data/dock-clearance-witness.json`, `data/editorial-boundary-witness.json`). **None of these is a second independent witness**: they are W2/W3 reads by the same agent, and every one of the eight findings still needs a witness who has not read this report before it can enter MASTER.

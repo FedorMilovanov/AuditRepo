@@ -23,6 +23,8 @@
 | `data/browser-matrix.json` | raw measurements for every finding (viewport, rects, percentages, focus state) |
 | `data/anchor-table.json` | the in-page anchor landing table across 7 phone viewports |
 | `data/spot-witness.json` | W3 artifact + W2 source spot-witness for MS-01 (built CSS/HTML vs. source, independent of the browser harness) |
+| `data/dock-clearance-witness.json` | W2 source witness for MS-02/MS-03/MS-05 — the dock lift `ScrollToTop`/`Toast` already apply, and the consent panel's own viewport-anchored CSS |
+| `data/editorial-boundary-witness.json` | W2/W3 witness for MS-08 — corpus enumeration, on-page contradiction order, and the Telegraph provenance of the transplanted CTA |
 | `shots/*.jpg` + `*.artifact.json` | five witness captures, each with a sha256 sidecar |
 
 ## Reproduction
