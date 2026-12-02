@@ -63,3 +63,23 @@ below infers commercial results.
 | `05-meringue-roll-hero-390.png` | hero served `meringue_roll-hero-m.avif` vs `width=960 height=1080` hints |
 | `06-gatchina-390.png` | suburb landing at 390 (payload uniqueness spot-check) |
 | `07-wedding-1440.png` | `/svadebnye-torty/` at 1440 |
+
+## Post-anchor recheck — Product moved once while this wave was written
+
+The audited anchor `c02678a` stayed the *content* anchor; discovery is `c02678a…025b9b2`.
+Independent recheck at the new Product head (`main@025b9b241c0d51156157f54f7f65320918dc7179`,
+merged 2026-12-02T17:52:20Z, `fix(perf): eliminate redundant scroll and dock layout work`,
+20 files, +279/−46, single parent `c02678a`) — **every wave-1 finding is unchanged there**:
+
+| Probe at `025b9b2` | Result |
+|---|---|
+| `scripts/audit.py` | byte-identical to `c02678a` → hours gate blind spot (§1.3) and unreferenced-media cap (§1.5) stand |
+| `css/style.css`, `css/mc-2026.css`, `js/nav.js` | byte-identical → `.header-nav{display:none}` at `max-width:768px`, dead 44×44 `.header-cart-btn` rule, `setVeiled` threshold all stand |
+| `prigorody/gatchina/index.html` | only the `main.js?v=` cache key changed → `areaServed` still absent where it was absent |
+| `index.html`, `js/main.js` | 2 changed lines (cache key + back-to-top scroll bookkeeping) |
+| `tests/cart-accessibility.spec.js` | 1 new test (dock ResizeObserver); the 390 px `#cartBtn` path is untouched: now line 1280 still runs *after* `setViewportSize(1440)` and still follows `revealMobileAppBar()`, which scrolls to `max(520, 0.8·innerHeight)` |
+| `sw.js` | only `CACHE_NAME` r192→r195 and the `main.js?v=` precache key |
+
+Note for the pull request: `main` moved to `025b9b2` after this branch was cut from AuditRepo
+`main@5b59db0`, so GitHub shows a textual conflict and the merge commit is refused. The
+branch is built to be rebased onto current `main` (intake-only adds; no shared file is touched).
