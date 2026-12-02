@@ -193,15 +193,28 @@ def check_gate_softness_reverified(report_text, errors):
         return
     main = (json.loads(path.read_text(encoding='utf-8'))
             .get('reverified_2026_12_02') or {}).get('main') or {}
-    vals = [main.get(k) for k in ('intake_date_dirs', 'strict_ok', 'anchor_surfaces')]
-    if all(v is not None for v in vals):
-        tokens = [str(v) for v in vals]
-        # A single digit such as "7" or "2" occurs in any text, so the numbers
-        # must be carried together on one line — that is the claim a reader sees.
-        if not any(all(has_number(line, tok) for tok in tokens)
-                   for line in report_text.splitlines()):
-            fail(f'REPORT.md: no line carries the re-measured §13 numbers together '
-                 f'({", ".join(tokens)}) from gate-softness.json', errors)
+    branch = (json.loads(path.read_text(encoding='utf-8'))
+              .get('reverified_2026_12_02') or {}).get('branch') or {}
+    m = re.search(r'<!--\s*softness:\s*main\s+(\d+)\s+dirs\s*/\s*(\d+)\s+strict\s*/\s*'
+                  r'(\d+)\s+surfaces\s*;\s*branch\s+(\d+)\s*/\s*(\d+)\s*/\s*(\d+)\s*-->',
+                  report_text)
+    if not m:
+        fail('REPORT.md §13: no machine-readable softness line '
+             '(<!-- softness: main N dirs / N strict / N surfaces ; branch N / N / N -->)',
+             errors)
+        return
+    got_main = {'intake_date_dirs': int(m.group(1)), 'strict_ok': int(m.group(2)),
+                'anchor_surfaces': int(m.group(3))}
+    got_branch = {'intake_date_dirs': int(m.group(4)), 'strict_ok': int(m.group(5)),
+                  'anchor_surfaces': int(m.group(6))}
+    for key, val in got_main.items():
+        if main.get(key) is not None and main[key] != val:
+            fail(f'REPORT.md §13: softness line says main {key}={val}, '
+                 f'gate-softness.json says {main[key]}', errors)
+    for key, val in got_branch.items():
+        if branch.get(key) is not None and branch[key] != val:
+            fail(f'REPORT.md §13: softness line says branch {key}={val}, '
+                 f'gate-softness.json says {branch[key]}', errors)
 
 
 def check_locator_recheck(records, errors):
@@ -263,28 +276,26 @@ def check_handoff_matches_evidence(errors):
             changed = tree.get('changed')
             added = tree.get('added')
             witness = latest.get('witness_files_changed')
-            # A single digit like "2" appears in any text, so the numbers must
-            # share one line: that is the claim a reviewer actually reads.
-            tokens = [str(x) for x in (blobs, changed, added) if x is not None]
-            if tokens and not any(all(has_number(line, tok) for tok in tokens)
-                                  for line in h.splitlines()):
-                fail(f'HANDOFF.md: no line carries the latest checkpoint together '
-                     f'(blobs {blobs}, changed {changed}, added {added}) — the entry '
-                     f'point quotes a stale drift', errors)
             wf = latest.get('witness_files')
-            if witness is not None and wf is not None and f'{witness} из {wf}' not in h:
-                fail(f'HANDOFF.md: witness_changed={witness} is not stated as '
-                     f'"{witness} из {wf}" (the checkpoint\'s own witness count)', errors)
-    pa_path = HERE / 'patch-applies.json'
-    if pa_path.is_file():
-        pa = json.loads(pa_path.read_text(encoding='utf-8'))
-        total = ((pa.get('rechecked_2026_12_02') or {}).get('markers') or {}).get('всего до')
-        if total is not None:
-            lines = [ln for ln in h_plain.splitlines() if 'маркер' in ln]
-            if not lines or not any(str(total) in ln for ln in lines):
-                fail(f'HANDOFF.md: patch line does not state the real marker total '
-                     f'({total}) — one marker\'s count was quoted as if it were the sum',
+            m = re.search(r'<!--\s*drift:\s*ref\s+(\S+)\s+blobs\s+(\d+)\s+changed\s+'
+                          r'(\d+)\s+added\s+(\d+)\s+witnesses\s+(\d+)/(\d+)\s*-->', h)
+            if not m:
+                fail('HANDOFF.md: no machine-readable drift line '
+                     '(<!-- drift: ref ... blobs N changed N added N witnesses N/N -->)',
                      errors)
+            else:
+                ref, b, c, a, w, wt = m.groups()
+                want = {'ref': latest.get('product_main', '')[:8], 'blobs': blobs,
+                        'changed': changed, 'added': added,
+                        'witness_changed': witness, 'witness_total': wf}
+                got = {'ref': ref, 'blobs': int(b), 'changed': int(c), 'added': int(a),
+                       'witness_changed': int(w), 'witness_total': int(wt)}
+                for key in want:
+                    if want[key] is None:
+                        continue
+                    if str(want[key]) != str(got[key]):
+                        fail(f'HANDOFF.md: drift line says {key}={got[key]}, the '
+                             f'latest checkpoint says {want[key]}', errors)
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None

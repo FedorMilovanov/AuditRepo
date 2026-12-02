@@ -61,8 +61,9 @@ def edit(path: pathlib.Path, old: str, new: str) -> None:
 def mut_handoff_drift(dest):
     path = dest / 'HANDOFF.md'
     text = path.read_text(encoding='utf-8')
-    assert '3932' in text, 'drift number not found in HANDOFF'
-    path.write_text(text.replace('3932', '3900').replace(' 24 ', ' 71 '), encoding='utf-8')
+    assert 'drift: ref' in text, 'drift line not found in HANDOFF'
+    path.write_text(text.replace('blobs 3932 changed 24', 'blobs 3900 changed 71'),
+                    encoding='utf-8')
 
 
 def mut_handoff_package_size(dest):
@@ -127,6 +128,41 @@ def mut_census(dest):
     edit(dest / 'evidence' / 'lang-of-parts-census.json', '"total_runs": 213', '"total_runs": 212')
 
 
+
+def mut_handoff_missing(dest):
+    (dest / 'HANDOFF.md').rename(dest / 'HANDOFF.md.bak')
+
+
+def mut_matrix_citation(dest):
+    path = dest / 'evidence' / 'admission-table.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    for row in data['rows']:
+        if row['id'] == 'C4-01':
+            row['bucket'] = '**существующая строка** `GBS-NO-SUCH-ROW-9999` (расширение)'
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+def mut_jsonl_orphan_record(dest):
+    path = dest / 'evidence' / 'scripture-and-copy-findings.jsonl'
+    lines = path.read_text(encoding='utf-8').splitlines()
+    rec = json.loads(lines[0])
+    rec['id'] = 'C4-99z'
+    lines.append(json.dumps(rec, ensure_ascii=False))
+    path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
+def mut_locator_failure(dest):
+    path = dest / 'evidence' / 'locator-recheck.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['failures'] = [{'id': 'C4-03a', 'why': 'probe'}]
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+def mut_article_like_split(dest):
+    edit(dest / 'REPORT.md', '`article` **6** + `series-article` **75**',
+         '`article` **6** + `series-article` **76**')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -138,6 +174,11 @@ CASES = [
     ('closure в §12.1 разошёлся с json', mut_closure, '§12.1'),
     ('разделы отчёта переставлены', mut_section_order, 'order'),
     ('ценз языка в отчёте не совпадает с json', mut_census, 'census'),
+    ('вход в пакет отсутствует', mut_handoff_missing, 'HANDOFF.md'),
+    ('строка называет несуществующий id MASTER', mut_matrix_citation, 'MASTER'),
+    ('запись jsonl не имеет строки допуска', mut_jsonl_orphan_record, 'no matching admission row'),
+    ('перелокализация сообщает о провале', mut_locator_failure, 'unresolved witness'),
+    ('разбивка §1 расходится с цензом', mut_article_like_split, 'split'),
 ]
 
 
