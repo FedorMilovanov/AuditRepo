@@ -49,14 +49,14 @@ This is a live production witness for the existing matrix root `TLP-POEM-PICKER-
 
 ## Current owner and next acceptance
 
-Product [PR #659](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/659) remains the sole owner of the P2. At the latest readback its candidate was:
+Product [PR #659](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/659) remains the sole owner of the P2. At the initial W132 report readback its candidate was:
 
 - HEAD: `613fa92ae115fba970cb8ad9ee9386c8fe89f0c2`
 - base: `cbcedf33d47ba16d87514a704aff48c2fdc61b66`
 - compare: 23 commits ahead, 0 behind
 - Draft; four changed files.
 
-The candidate now waits for native `HTMLImageElement.decode()` before alpha-plane sampling in the Museum regression and retains the independent rectangle-intersection/open-menu tests. At the last readback, its new HEAD had no check suites yet; do not treat it as certified. The preceding `94cd066b` run failed in an unchanged baseline Museum alpha sample and also had a 3-second Git comparison timeout; those historical results are not evidence for the current HEAD.
+That candidate waited for native `HTMLImageElement.decode()` before alpha-plane sampling in the Museum regression and retained the independent rectangle-intersection/open-menu tests. At that initial readback it had no check suites yet. A subsequent W132 control-plane update advanced the current candidate to `cb29e7bf5b04e7e5b2f8b4a54e228b514e12f72b` (24 ahead/0 behind); see the current MASTER row and MAX SOLO handoff for its latest check state. The preceding `94cd066b` run failed in an unchanged baseline Museum alpha sample and also had a 3-second Git comparison timeout; those historical results are not evidence for the current HEAD.
 
 Terminal P2 acceptance still requires fresh exact-head Chromium/Android/iPhone browser, route, brand, verify, contracts, Gitleaks and merge certification; then a resulting-main Pages deployment and fresh Lermontov/Yesenin production screenshots proving:
 1. the closed picker does not cover Memory Places prose;
