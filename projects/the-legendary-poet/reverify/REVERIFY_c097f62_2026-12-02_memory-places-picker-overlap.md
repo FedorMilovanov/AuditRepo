@@ -17,11 +17,11 @@ This is a user-visible reading obstruction, not a cosmetic-only difference. It i
 - Product [#659](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/659), W119 records the two production screenshots and exact overlap. The original picker observer tracked only the .poet-lyric-heading reading area; it did not include Memory Places.
 - Source inspection confirms Memory Places is lazy-loaded below a Suspense boundary. A one-shot query during the picker's mount effect can miss the section before its chunk resolves.
 
-## Boun​​ded remediation
+## Bounded remediation
 
 The existing Product #659 branch was extended; no second Product branch was created and the shared PoetDetailPage.tsx file was not touched.
 
-Current candidate head: c097f62d08161cf11de340d8e4bf2b36f3c4d818.
+Current candidate head: c097f62d08161cf11de340d8e4bf2b36c5c4d818.
 
 - One IntersectionObserver tracks both the poem-reading surface and Memory Places.
 - A Set retains all currently intersecting surfaces so one target leaving cannot incorrectly reveal the control while the other remains visible.
@@ -31,7 +31,7 @@ Current candidate head: c097f62d08161cf11de340d8e4bf2b36f3c4d818.
 
 ## Verification status
 
-The new exact-head workflow set was started for c097f62d08161cf11de340d8e4bf2b36f3c4d818. At the initial readback, Browser QA, route audit, verify, contracts, secret scan and merge certification were queued; Brand Deep Audit was in progress. This is **not** a PASS and the old 6032b924 results do not certify the new code.
+The new exact-head workflow set was started for c097f62d08161cf11de340d8e4bf2b36c5c4d818. At the initial readback, Browser QA, route audit, verify, contracts, secret scan and merge certification were queued; Brand Deep Audit was in progress. This is **not** a PASS and the old 6032b924 results do not certify the new code.
 
 The repair is not merged or deployed. Product main remains b40561f9. Do not close this row until:
 
