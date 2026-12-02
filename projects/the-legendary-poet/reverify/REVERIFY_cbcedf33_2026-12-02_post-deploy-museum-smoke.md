@@ -68,7 +68,7 @@ No P2 closure, no Product #659 merge and no new Product branch are authorized by
 ## Related release queue (status at this W132 snapshot)
 
 - [#653 Fet release](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/653): exact head `de8e7c31`; active browser/brand certification; natural-entry timeout still 15 seconds (restore 5 seconds after active runs); V01 shell-grain alternative still needs exact Safari pixel proof.
-- [#657 Visual QA](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/657): Draft; removes the full-screen `.noise-bg` layer after Safari RGB-tile evidence. Its final implementation must be reconciled with #653's unverified raster `shell-grain.png` variant.
+- [#657 Visual QA](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/657): Draft; removes the full-screen `.noise-bg` layer after Safari RGB-tile evidence, but required Browser QA still runs `qa/shell-noise-singleton.spec.mjs`, which asserts exactly one persistent noise layer. If the final design removes noise, update that invariant; if #653's raster `shell-grain.png` is retained, certify it with the exact Safari RGB-tile pixel gate. The final implementation, test contract and visual evidence must agree.
 - [#633 SEO](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/633): Draft; discovery artifacts now validate, but CSS remains 300174/300000 bytes. It shares six changed paths with #653 and must integrate after it.
 - [#650 share-selection UX](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/650): Draft; independent, exact-head failures remain.
 - [#651 Pages artifact action update](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/651): one-file dependency update; required checks pending.
