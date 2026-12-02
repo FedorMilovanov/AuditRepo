@@ -109,6 +109,20 @@ def check_jsonl_against_table(table_rows, records, errors):
             fail(f'jsonl {rid}: admission says RETRACTED, record does not', errors)
 
 
+def check_no_orphan_files(errors):
+    """Every file in the package must be reachable from the report or the handoff."""
+    texts = []
+    for name in ('REPORT.md', 'HANDOFF.md'):
+        f = INTAKE / name
+        texts.append(f.read_text(encoding='utf-8') if f.is_file() else '')
+    blob = '\n'.join(texts)
+    orphans = [str(p.relative_to(INTAKE)) for p in INTAKE.rglob('*')
+               if p.is_file() and p.name not in ('REPORT.md', 'HANDOFF.md')
+               and str(p.relative_to(INTAKE)) not in blob]
+    if orphans:
+        fail(f'files not referenced by REPORT.md or HANDOFF.md: {sorted(orphans)}', errors)
+
+
 def check_article_like_split(report_text, errors):
     """The §1 breakdown must match the stored kind counts.
 
@@ -306,6 +320,7 @@ def main() -> int:
     check_locator_recheck(records, errors)
     check_census_numbers(report_text, errors)
     check_article_like_split(report_text, errors)
+    check_no_orphan_files(errors)
     check_report_section_order(report_text, errors)
     check_report_121_matches_table(report_text, table_rows, errors)
     check_proposal_coverage(table_rows, errors)
