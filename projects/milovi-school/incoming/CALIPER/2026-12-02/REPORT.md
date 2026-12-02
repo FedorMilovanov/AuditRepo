@@ -53,7 +53,7 @@ Nothing below displaces that closure. The findings are new **current** defects a
 
   The card is `width: 100%` of a `grid-cols-1` cell; the replacement height `340px` is only correct at 1024 px and wider. At 320 px the real card is **170 px**, so every not-yet-rendered card reserves double its height.
 - **Affected routes:** `/` (the only page that renders `MainCategories`), which is also the landing target of every `/#categories` and `/#archive` link site-wide (header, mobile dock, footer, 165 pages of navigation).
-- **Measured, 390×844, `data/browser-calipers.json → F2`:**
+- **Measured, 390×844, `data/browser-matrix.json → F2`:**
   - before any card is rendered: `#categories` = **1475 px**, fourth card = **342 px**, `#archive` sits at document offset **3419**
   - after the cards enter the viewport once: `#categories` = **1346 px**, fourth card = **213 px**, `#archive` at **3290**
   - with `content-visibility` disabled: `#categories` = **1346 px** from first paint and never moves
@@ -125,7 +125,7 @@ Nothing below displaces that closure. The findings are new **current** defects a
 
 - **Category:** NECESSARY IMPROVEMENT (robustness) — not a privacy contradiction (see §4). Confidence: high on measurement, medium on the real-world frequency of the failure.
 - **Component:** `src/layouts/BaseLayout.astro:150-161` (preconnect + `preload as=style` + `stylesheet` for 3 families), `src/styles/global.css:6-7`. **0** `.woff2` files in `dist`; 169/172 pages depend on the external stylesheet.
-- **Measured, `data/browser-calipers.json → F5`** (hero line 1 `Французская`, real face vs. blocked stylesheet):
+- **Measured, `data/browser-matrix.json → F5`** (hero line 1 `Французская`, real face vs. blocked stylesheet):
 
   | viewport | webfont | fonts blocked | clipped |
   |---|---|---|---|
@@ -178,7 +178,7 @@ Nothing below displaces that closure. The findings are new **current** defects a
 - **Sitemap `lastmod` absence on the 10 static pages.** Deliberate (`astro.config.mjs:62` — "static pages are not given synthetic timestamps"). Correct per Google's guidance.
 - **WCAG 2.5.8.** Two runs disagreed at 390 px (0 vs. 1 flag on `/history/`); the flagged element is the breadcrumb link above the header logo, wrapped by a 197×44 `haptic-btn`, and the 24 px circle test passes. Recorded in §1 as 0 violations; my earlier probe that reported "1" is superseded by the spacing-exception run.
 - **The obscured-sub-control scare.** An early probe reported «В закладки / Ссылка / Поделиться» as 100 % covered by the article's fixed reading bar at 390×844. **Withdrawn:** a real Tab press scrolls the target into view above the bar (measured: focus → `scrollY` 344, control 100 % visible above `barTop`). What survives is narrower and is folded into MS-07 as a coverage gap, not a defect.
-- **The 375 px "100 % hidden" reading in `data/browser-calipers.json → F4`.** That harness focused the buttons programmatically *before* the browser could scroll; at 375×667 the row genuinely sits below the fold on first paint, but keyboard and assistive navigation scroll it into view correctly. **Withdrawn as a defect** — kept in the data file only as the trigger that produced MS-07.
+- **The 375 px "100 % hidden" reading in `data/browser-matrix.json → F4`.** That harness focused the buttons programmatically *before* the browser could scroll; at 375×667 the row genuinely sits below the fold on first paint, but keyboard and assistive navigation scroll it into view correctly. **Withdrawn as a defect** — kept in the data file only as the trigger that produced MS-07.
 - **`canon-research-timeline` label alignment.** The earlier suspicion that a period prints the *next* work's name is **not** a data bug: `src/data/canon-research.ts` pairs each `date` with its own `workIds`, and the rendered rows measure date-box top 150 / title top 236 (mobile) and 222 / 264 (desktop) — each date belongs to its own card. **Withdrawn.**
 - **Horizontal overflow at 360 px on `/canon/`.** The 12 "overflowing" nodes are the horizontal `canon-technique-scroll` strip, which is a legitimate scroll container. **Not a defect.**
 - **Asset weight.** `dist/images` is 53 MB and the hero source is 1296×864; all of it is `srcset`-served with correct `sizes` and 0 broken derivatives. No row.

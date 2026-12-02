@@ -756,13 +756,13 @@
    "role": "dialog",
    "ariaModal": "false",
    "hasEscapeHandler": false,
-   "hasCloseButton": true,
    "bottomNavOverlap": {
     "w": 358,
     "h": 64
    },
    "storedChoiceAfterOpen": null,
-   "documentScrollLocked": false
+   "documentScrollLocked": false,
+   "closeButtonPresent": false
   },
   "390x844 afterChoice": {
    "settingsRect": [
@@ -798,13 +798,13 @@
    "role": "dialog",
    "ariaModal": "false",
    "hasEscapeHandler": false,
-   "hasCloseButton": true,
    "bottomNavOverlap": {
     "w": 343,
     "h": 64
    },
    "storedChoiceAfterOpen": null,
-   "documentScrollLocked": false
+   "documentScrollLocked": false,
+   "closeButtonPresent": false
   },
   "375x667 afterChoice": {
    "settingsRect": [
@@ -840,13 +840,13 @@
    "role": "dialog",
    "ariaModal": "false",
    "hasEscapeHandler": false,
-   "hasCloseButton": true,
    "bottomNavOverlap": {
     "w": 0,
     "h": 0
    },
    "storedChoiceAfterOpen": null,
-   "documentScrollLocked": false
+   "documentScrollLocked": false,
+   "closeButtonPresent": false
   },
   "1440x900 afterChoice": {
    "settingsRect": [
