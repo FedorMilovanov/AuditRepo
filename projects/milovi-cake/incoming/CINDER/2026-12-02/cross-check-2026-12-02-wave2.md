@@ -82,7 +82,7 @@ To make the false-green claim precise I ran the entire chain at `025b9b24` in a 
 - `npm ci` → 29 packages, exit 0; 54 packages installed; **no eslint/typescript-eslint tree**.
 - `npm audit --audit-level=high` → **exit 0, 0 vulnerabilities** (all severities 0). The 2026-12-01 advisories that turn School's gate red never reach Cake.
 - All 17 static/audit stages **PASSED**, including `audit:a11y` (34 documents), `audit:html` (34 documents), `audit:release`, prigorody idempotence and uniqueness, sitemap lastmod, and `scripts/audit.py` → *AUDIT PASSED — site ready for deploy*.
-- `npx playwright test --project=chromium-desktop` → **389 passed, 43 skipped, 0 failed**.
+- Full Playwright suite, all three projects: **desktop 389 passed**, **mobile 412 passed**, **layout-matrix 80 passed** — 881 green executions, **0 failed**, 1 flaky that does not reproduce (see below).
 
 And yet the three SC 2.5.3 instances are live on that same tree.
 
@@ -97,6 +97,8 @@ Mechanism summary across the ecosystem — the same class of defect survives bot
 | browser suite | product has no axe execution at all | 389 green tests, including one for the offending link, none asserting name-vs-visible-text |
 | dependency gate | red (advisory timing) | green (no eslint tree) |
 
-Environment honesty: the first full-chain attempt reported 907 failed / 4 passed purely because Playwright's Chromium v1255 could not be downloaded (same blocked-egress class as the earlier Firefox failure) and because `ffmpeg-linux` was missing for `retain-on-failure` video. A local Chromium 153.0.8010.0 was symlinked into the expected path and an ffmpeg stub created; only then did the desktop suite run to 389/389. `chromium-mobile` and `layout-matrix` were not run to completion this wave — that is a gap, stated as one.
+One flaky, disclosed rather than smoothed: on the first mobile pass, `tests/protected-interactions.spec.js:417` ("768px light: cart, lightbox and reviews hide the bar") failed once with `review lightbox: Tab #1 stays inside the overlay (focused A)` and passed on retry. Eight consecutive isolated runs with `--retries=0` were **8/8 green**, so there is no product witness for a focus leak — only a single non-reproducible assertion failure. Recorded as a test-side timing flake; not promoted to a finding.
+
+Environment honesty: the first full-chain attempt reported 907 failed / 4 passed purely because Playwright's Chromium v1255 could not be downloaded (same blocked-egress class as the earlier Firefox failure) and because `ffmpeg-linux` is required by `video: 'retain-on-failure'`. A local Chromium 153.0.8010.0 was symlinked into the expected path and an ffmpeg stub created; the stub is never invoked by passing tests. Both are sandbox workarounds, not product properties.
 
 Evidence: `cake-qa-full-chain.json`.
