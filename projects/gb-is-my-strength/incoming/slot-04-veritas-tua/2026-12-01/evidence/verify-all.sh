@@ -117,6 +117,30 @@ else
             tail -8 "$OUT" | sed 's/^/        /'
         fi
     fi
+
+    # 9. §AJ: the census of who RUNS the checks must still hold. A gate nothing
+    #    invokes cannot report anything, so the population is itself a claim.
+    if (cd "$PROD" && python3 "$HERE/gate-census.py" --check >"$OUT" 2>&1); then
+        n=$(sed -n 's/^  INVOKED BY NOTHING                 : \([0-9]*\)$/\1/p' "$OUT" | head -1)
+        pass "gate-census (64 of 473 checks invoked by nothing: ${n:-?} still unreachable)"
+    else
+        fail "gate-census: the census moved without the document"; tail -8 "$OUT" | sed 's/^/        /'
+    fi
+
+    # 10. …and exactly ONE of the reachable-by-nothing checks is red on content.
+    #    The exit code is the finding (§AJ), so the assertion is on the COUNT,
+    #    not on the run being green. Anything else red is a change in the tree.
+    if (cd "$PROD" && python3 "$HERE/gate-census.py" --run >"$OUT" 2>&1); then
+        pass "gate-census --run (no orphan is red on content — §AJ says there should be one)"
+    else
+        nred=$(sed -n 's/^  RED on content *: *\([0-9]*\)$/\1/p' "$OUT" | head -1)
+        if [ "${nred:-}" = "1" ]; then
+            pass "gate-census --run (${nred} orphan red on content: teen-series ratchet, §AJ)"
+        else
+            fail "gate-census --run: expected 1 orphan red on content, got ${nred:-?}"
+            tail -8 "$OUT" | sed 's/^/        /'
+        fi
+    fi
 fi
 
 echo "== Checks that need Product on disk =="

@@ -1347,3 +1347,82 @@ Note also what the shipped gate reports when it is allowed to run its source hal
 **§AI6. What this wave does *not* claim.** It does not re-adjudicate the 85 FAILs of §AH, the 25 of §E, or any of the main findings — the 23 tokens, the 25 verses, the 103/94/36/32/39 population, the panel split. Those come from instruments this wave did not touch, and where it did touch a number attached to them (`dataref`, `atomic-citation`) it corrected the **supporting** figure, not the finding. The glyph corpus defect, the index asymmetry and the orphan conjunctions all survive their re-measurement unchanged.
 
 **§AI7. The rule, eleventh form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation. **§AI: a measurement and a quotation are indistinguishable in print, so every supporting row must be re-run by something that can return non-zero — and a gate that checks one edge of a two-edged contract certifies only that half.** 29 rows re-run: 21 held, 8 did not. Of the 8, two were my own broken tests, caught by reading my own output; the other six were not errors of arithmetic but of *what was counted* — the same defect as §Z, one layer down, in the evidence.
+
+---
+
+## §AJ — 409 checks are wired, 64 are wired to nothing, and one of them has been red since the day after it was written
+
+**§AJ0. First, the state of the workspace — stated because it changed under me.** This session resumed on a tree whose local branch ref was still at the base commit `f7d8b98` while `origin/arena/8494d681-auditrepo` carried `1e231dc`. All 46 files of this package were byte-identical to the pushed blob (`diff` over `git ls-tree`, 0 differ), so nothing was lost — but the tree also carried two modified root files (`AUDITREPO_OPERATING_MODEL.md`, `LOCAL_EXECUTION_RESOURCE_PROTOCOL.md`) that **this audit did not author and does not touch**. They were preserved to `/tmp` before `git reset --hard origin/arena/8494d681-auditrepo`. Product was absent and had to be re-provisioned; it is now `b3b054c3126a1f15f3a4107764127584c44932c0`, corpus `759c5380ced6c54c` — the exact audited anchor, verified by hash, and `verify-all.sh` reproduces 10/10 PASS on it. The wave below is measured on that tree.
+
+**§AJ1. The question.** §AI found `reader-citation-atomic-source-contract.cjs` red on this anchor. Then a worse thought: **who runs it?** Nothing. Not a `package.json` script, not a workflow, not another script — the only file in the repository that names it is itself. A check that nothing invokes cannot report anything, however loudly it fails.
+
+So the question generalises, and `evidence/gate-census.py` answers it over the whole `scripts/` population — discovered by walking the directory, not from a list I typed (§AA):
+
+```
+scripts/ files                       : 502
+  are checks (can fail)              : 473
+  invoked by npm or a workflow       : 409
+  INVOKED BY NOTHING                 : 64
+```
+
+Reachability is computed **transitively**, and that mattered: a flat substring test called 94 checks orphans; following references through launchers (`interactive-audit-runner.js` spawns 16 named guards) reduces it to 64. My first number was wrong in the direction that flatters the finding, so it is recorded here rather than quietly replaced.
+
+**§AJ2. My own numbers moved twice, both times because I asked a coarser question than the one I meant.** The 64 orphans split by *why*:
+
+```
+  assert on a dist/ tree  : 12
+  never touch dist/       : 52
+```
+
+`dist/` is gitignored (`.gitignore:28`, 0 tracked files) and only one workflow of 86 ever builds it (`konfessii-3d-repro.yml`) — which runs none of these. So 12 checks are structurally unable to pass in any clean checkout. That is the mechanical reason a whole family was never wired: **you cannot add `npm run check` for a gate that needs an artifact no checkout has.**
+
+Executing the 52 dist-free orphans, my first classifier called **6** of them «RED on content». Five were not:
+
+```
+journal-editorial-transfer.mjs   -> asked for arguments it was not given
+reader-floating-runtime-dist…    -> «Missing production-like dist»
+reader-platform-single-owner…    -> ENOENT
+atlas-localize-photos.js         -> TLS: «socket disconnected before secure connection»
+atlas-promote-places.js          -> ENOENT
+```
+
+A non-zero exit is not a verdict about the repository. Every one of those is the tool asking for something it did not get. After naming the buckets by cause (`usage` / `env` / `content`), the honest census is:
+
+```
+  52 dist-independent orphans executed
+    GREEN today                             : 11
+    cannot run here (module/browser/cache/net): 38
+    needs required arguments                  :  2
+    RED on content                            :  1
+```
+
+**§AJ3. The one.** `scripts/teen-series-foundation-contract.mjs`, exit 1, 22 failures, 7 slugs — the entire teen/adult-child series:
+
+```
+[teen-series-foundation] FAIL: podrostok-za-kadrom-dvoynaya-zhizn: draft must remain true
+                               before the atomic publication transaction
+[teen-series-foundation] FAIL: … noindex must remain true …
+[teen-series-foundation] FAIL: … production route exists during foundation phase
+```
+
+The articles are `contentStatus: "published"`, `draft: false`, `noindex: false`, with production routes — i.e. fully published. The gate asserts they must **not** be. Both cannot be true, and the gate is the one that is wrong. The chronology is exact and bears it out:
+
+```
+gate added    0fa85b807  2026-09-09 21:50:55Z   «ratchet foundation order»
+draft flipped b32bf9c0c  2026-09-10 09:59:14Z   «promote canonical publication source»
+gap: 12h 08m 19s
+gate file never touched again: 0 commits since
+```
+
+The gate encodes a **phase that ended twelve hours after it was written**, and its own repository documents the transition: `docs/TEEN-SERIES-PUBLICATION-CONTRACT.md` line 3 reads **«Status: PUBLISHED / POST-RELEASE CONTRACT … The routes, discovery entries, media and indexability are already published.»** So this is not a live defect in the site; it is a **ratchet that was never released** — a correct assertion about a moment, still firing 82 days later, into a log nobody reads. It is the strongest possible illustration of the wave's point: the gate is *right* about its phase, *loud* (exit 1), and *inert*.
+
+**§AJ4. Why this is the same defect as §AI, one level out.** §AI found a gate that checked one edge of a two-edged contract. §AJ finds gates that check everything and are connected to nothing. The shape is shared: **a verdict that cannot reach a reader.** §AB was about a status swallowed inside a script; §AJ is that failure moved to the wiring. The repair in both cases is the same and it is not «fix the gate» — it is «make the failure reach someone».
+
+What I am **not** claiming:
+- I did not wire anything. Adding `npm run` entries and editing `package.json`/workflows is a Product change, and Product is read-only for this audit (§K). The finding, the census and the reproduction are delivered; the wiring decision is the owner's.
+- The 38 unrunnable and 2 arg-needing orphans are **not** counted as defects. They are unmeasured, and unmeasured is not the same as clean — which is why they are printed as their own bucket instead of being folded into a pass.
+- The 12 dist-dependent orphans are **not** counted as defects either. They are structurally unable to run in CI, which is an architectural observation, not a verdict about their content.
+
+**§AJ5. The instrument asserts.** `gate-census.py` refuses outside Product (exit 2, verified), records its figures in a generated `gate-census.txt`, and `--check` fails in both directions — a corrupted baseline (`orphan 64 → 65`) produced `VERDICT: FAIL — was 65, now 64`, exit 1, restored afterwards. It is wired into `verify-all.sh` as checks 9 and 10 — the run is now 12/12 PASS — so the census itself is a gate rather than another orphan.
+
+**§AJ6. The rule, twelfth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation · §AI a gate that checks one edge certifies half. **§AJ: a check that nothing invokes is not a check — it is a comment with an exit code. Being able to fail is necessary and not sufficient; the failure has to reach something that reads it.** 64 of 473 checks are wired to nothing; 1 of those 64 has been failing for 82 days on a phase its own repository declared over.

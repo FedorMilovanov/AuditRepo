@@ -2118,5 +2118,104 @@ AI7. THE RULE, ELEVENTH FORM. §Y comparison · §Z call form · §AA independen
     supporting row must be re-run by something that can return non-zero — and a
     gate that checks one edge of a two-edged contract certifies only that half.
 
+AJ0. WORKSPACE STATE FIRST. This session resumed on a tree whose local ref was
+    still at f7d8b98 while origin carried 1e231dc. All 46 package files were
+    byte-identical to the pushed blob (diff over git ls-tree: 0 differ), so
+    nothing was lost. Two modified root files (AUDITREPO_OPERATING_MODEL.md,
+    LOCAL_EXECUTION_RESOURCE_PROTOCOL.md) were NOT authored by this audit; they
+    were preserved to /tmp and left alone. Product was absent and is now
+    re-provisioned at b3b054c3126a1f15f3a4107764127584c44932c0, corpus
+    759c5380ced6c54c — verified by hash; verify-all.sh reproduces 10/10 PASS.
+
+AJ1. THE QUESTION. §AI found reader-citation-atomic-source-contract.cjs red on
+    this anchor. Then a worse thought: who RUNS it? Nothing. Not a package.json
+    script, not a workflow, not another script — the only file that names it is
+    itself. A check nothing invokes cannot report anything, however loudly it
+    fails. evidence/gate-census.py answers it over the whole population,
+    discovered by walking scripts/ (§AA):
+
+        scripts/ files                       : 502
+          are checks (can fail)              : 473
+          invoked by npm or a workflow       : 409
+          INVOKED BY NOTHING                 :  64
+
+    Reachability is TRANSITIVE, and that mattered: a flat substring test called
+    94 checks orphans; following references through launchers (interactive-
+    audit-runner.js spawns 16 named guards) gives 64. My first number was wrong
+    in the direction that flatters the finding, so it is recorded, not quietly
+    replaced.
+
+AJ2. MY OWN NUMBERS MOVED TWICE — both times because I asked a coarser question
+    than the one I meant. The 64 split by cause:
+        assert on a dist/ tree : 12
+        never touch dist/      : 52
+    dist/ is gitignored (.gitignore:28, 0 tracked files) and only 1 of 86
+    workflows ever builds it (konfessii-3d-repro.yml), and it runs none of
+    these. So 12 checks are structurally unable to pass in a clean checkout —
+    the mechanical reason a family was never wired: you cannot add `npm run
+    check` for a gate that needs an artifact no checkout has.
+
+    Executing the 52, my first classifier called SIX «RED on content». Five
+    were not:
+        journal-editorial-transfer.mjs  -> asked for arguments
+        reader-floating-runtime-dist…   -> «Missing production-like dist»
+        reader-platform-single-owner…   -> ENOENT
+        atlas-localize-photos.js        -> TLS socket disconnected
+        atlas-promote-places.js         -> ENOENT
+    A non-zero exit is not a verdict about the repository. After naming buckets
+    by cause:
+        52 dist-independent orphans executed
+          GREEN today                              : 11
+          cannot run here (module/browser/cache/net): 38
+          needs required arguments                 :  2
+          RED on content                           :  1
+
+AJ3. THE ONE. scripts/teen-series-foundation-contract.mjs — exit 1, 22
+    failures, 7 slugs, the entire teen/adult-child series:
+        FAIL: …draft must remain true before the atomic publication transaction
+        FAIL: …noindex must remain true …
+        FAIL: …production route exists during foundation phase
+    The articles are contentStatus «published», draft false, noindex false, with
+    production routes. The gate asserts they must NOT be. Chronology:
+        gate added     0fa85b807  2026-09-09 21:50:55Z  «ratchet foundation order»
+        draft flipped  b32bf9c0c  2026-09-10 09:59:14Z  «promote canonical publication»
+        gap 12h08m19s; the gate file has 0 commits since.
+    The gate encodes a phase that ended twelve hours after it was written, and
+    the repository says so itself: docs/TEEN-SERIES-PUBLICATION-CONTRACT.md:3
+    «Status: PUBLISHED / POST-RELEASE CONTRACT … The routes, discovery entries,
+    media and indexability are already published.» Not a live site defect — a
+    RATCHET THAT WAS NEVER RELEASED: correct about a moment, still firing 82
+    days later, into a log nobody reads. Right, loud (exit 1), and inert.
+
+AJ4. WHY IT IS §AI ONE LEVEL OUT. §AI: a gate checking one edge of a two-edged
+    contract. §AJ: gates checking everything and connected to nothing. Shared
+    shape — a verdict that cannot reach a reader. §AB was the status swallowed
+    inside a script; §AJ is that failure moved to the wiring.
+
+    NOT CLAIMED: (a) nothing was wired — editing package.json/workflows is a
+    Product change and Product is read-only (§K); the finding and the
+    reproduction are delivered, the wiring decision is the owner's. (b) the 38
+    unrunnable and 2 arg-needing orphans are not defects: unmeasured is not
+    clean, which is why they are their own bucket. (c) the 12 dist-dependent
+    orphans are not defects: unable to run in CI is an architectural fact, not
+    a verdict about content.
+
+AJ5. THE INSTRUMENT ASSERTS. gate-census.py refuses outside Product (exit 2,
+    verified), records figures in generated gate-census.txt, and --check fails
+    in both directions — a corrupted baseline (orphan 64->65) produced
+    «VERDICT: FAIL — was 65, now 64», exit 1, restored after. Wired into
+    verify-all.sh as checks 9 and 10, so the census is a gate, not another
+    orphan.
+
+AJ6. THE RULE, TWELFTH FORM. §Y comparison · §Z call form · §AA independent
+    denominator · §AB status reaches the reader · §AC generated statements ·
+    §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code,
+    no check · §AG numbers nobody can re-run are quotations · §AH an
+    instruction that cannot be followed is not documentation · §AI a gate that
+    checks one edge certifies half. §AJ: a check that nothing invokes is not a
+    check — it is a comment with an exit code. Being able to fail is necessary
+    and not sufficient; the failure has to reach something that reads it.
+
 STATUS: Product read-only at b3b054c31 (corpus 759c5380ced6c54c). verify-all.sh
-8/8 PASS. MASTER and scripts/ untouched.
+10/10 PASS. MASTER and scripts/ untouched. Nothing in Product was modified;
+the 64 orphans are reported, not wired — wiring is a Product change.
