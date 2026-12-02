@@ -1,0 +1,15 @@
+import { chromium as playwright } from "playwright"; import Chromium from "@sparticuz/chromium"; import fs from "node:fs"; import path from "node:path";
+const G="/tmp/gbs"; const browser=await playwright.launch({executablePath:await Chromium.executablePath(),headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
+try{ const page=await browser.newPage({viewport:{width:1200,height:600}});
+  await page.route("https://gbs-fixture.test/**",async(route)=>{const u=new URL(route.request().url());let p=decodeURIComponent(u.pathname);
+    if(p==="/"){const cases=[["Playfair Display","400","Latin"],["Playfair Display","400","Кириллица"],["Inter","700","Latin"],["Inter","400","Latin"],["Inter","700","Кириллица"],["Source Sans 3","600","Latin"],["Source Sans 3","400","Latin"],["Source Sans 3","600","Кириллица"],["Lora","700","Latin"],["Lora","700","Кириллица"]];
+      const rows=cases.map(([f,w,t],i)=>`<div style="font-size:40px;line-height:1.3"><span id="a${i}" style="font-family:'${f}';font-weight:${w}">${t}</span> <span id="b${i}" style="font-family:'ZzNoSuchFamilyZz';font-weight:${w}">${t}</span> <span id="c${i}" style="font-family:'${f}';font-weight:400">${t}</span></div>`).join("");
+      return route.fulfill({contentType:"text/html",body:`<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/fonts/fonts.css"></head><body style="margin:10px">${rows}</body></html>`});}
+    const f=path.join(G,p); if(fs.existsSync(f)&&fs.statSync(f).isFile()){return route.fulfill({path:f,contentType:{".css":"text/css",".woff2":"font/woff2",".woff":"font/woff"}[path.extname(f)]||"application/octet-stream"});} return route.fulfill({status:404,body:""});});
+  await page.goto("https://gbs-fixture.test/",{waitUntil:"load"}); await page.evaluate(()=>document.fonts.ready); await page.waitForTimeout(800);
+  const r=await page.evaluate(()=>{const cases=[["Playfair Display","400","Latin"],["Playfair Display","400","Кириллица"],["Inter","700","Latin"],["Inter","400","Latin"],["Inter","700","Кириллица"],["Source Sans 3","600","Latin"],["Source Sans 3","400","Latin"],["Source Sans 3","600","Кириллица"],["Lora","700","Latin"],["Lora","700","Кириллица"]];
+    return cases.map(([f,w,t],i)=>{const A=document.getElementById("a"+i).getBoundingClientRect().width,B=document.getElementById("b"+i).getBoundingClientRect().width,C=document.getElementById("c"+i).getBoundingClientRect().width;
+      const loaded=[...document.fonts].filter(x=>x.family.replace(/["']/g,"")===f&&x.status==="loaded").map(x=>x.weight+"/"+(x.unicodeRange? " ranged":" all")).join(",");
+      return {family:f,weight:w,text:t,widthFamily:+A.toFixed(2),widthFallbackOnly:+B.toFixed(2),widthFamilyAt400:+C.toFixed(2),familyApplies:Math.abs(A-B)>0.5,verdict:Math.abs(A-B)>0.5?(Math.abs(A-C)>0.5?"APPLIES (own weight face)":"APPLIES (nearest/synthesized weight)"):("FALLBACK (no face for these glyphs)")};});});
+  console.log(JSON.stringify(r,null,1)); fs.writeFileSync("/tmp/arena-browser/evidence/font-matrix-engine2.json",JSON.stringify(r,null,2));
+} finally{await browser.close();}
