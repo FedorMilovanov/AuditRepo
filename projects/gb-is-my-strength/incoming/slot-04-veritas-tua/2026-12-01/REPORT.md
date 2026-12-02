@@ -892,3 +892,55 @@ PASS glyphguard.py (shipped rule runs)
 **§Y6. What did not change: the numbers.** 23 / 2 / 25 / 0 overlap / 31169, surface 0. Re-run against the same anchor `b3b054c31` (corpus sha256 `759c5380ced6c54c`) and diffed against the previous transcript — exactly one added line (§Y5a) and zero changed numbers. **The defect was in the gate, not in the finding.**
 
 **§Y7. The rule this adds.** §V said a SKIP is honest but not proof. This is its sibling: **a PASS is honest only if it was produced by a comparison that has been shown to fail.** All four Product-independent checks in this package now carry a live mutation of themselves.
+
+---
+
+## §Z — The id gate resolved a prefix to «OK», and its walk-up loop could spin forever
+
+**§Z0. I carried §Y's question one level down.** §Y's question: is this check a comparison, or a string that happens to be present? The id gate asked `if ident not in master_txt` — a **substring test on the whole matrix file**. So a name that is a **prefix** of a real row resolves to `OK`. MASTER has `SYS-PUBLICATION-MIXED-SCRIPT-SURFACE-COVERAGE` and has no `SYS-PUBLICATION-MIXED-SCRIPT`&#8288;(quoted by name) — but the stem was printed `OK` — and «OK <id>» in a gate transcript is exactly what an id looks like later, when someone cites it as its own evidence. Same defect as §Y, one level lower, in a gate I wrote.
+
+**§Z1. There were two errors, in opposite directions.** `evidence/master-row-citations.txt:10` carries `SYS-PUBLICATION-MIXED-SCRIPT-*` — a deliberate **wildcard** naming a family; the regex stops before the `*` and returns the stem. So the gate reported a family as an attachment (false failure, and the tempting repair is to write out one arbitrary member — inventing a citation to silence a checker). And my **first** repair dropped every wildcard stem from the attaching set **globally**, which silenced the stem everywhere: a bare `SYS-PUBLICATION-MIXED-SCRIPT`&#8288;(quoted by name) written anywhere in the package became invisible — the exact smuggling the comment promised to prevent. Its own regression caught that second one (the fixture appending the bare prefix was **accepted**). The distinction is per-occurrence, not per-name: mask the wildcard on the line where it is written as a wildcard; scan every line that remains.
+
+**§Z2. The regression could never have caught the real defect.** It appended `SYS-FABRICATED-ROW-THAT-DOES-NOT-EXIST`&#8288;(quoted by name) — a name **absent** from the matrix, which a substring test rejects for free. The defect needs a name **present inside** the matrix but not a row of it. One fixture, correct as far as it went, blind to the only failure mode that mattered. Second fixture added: a real row truncated by one segment.
+
+**§Z3. The loop that never ended — and the measured scope of that claim.** The regression's walk-up used `REPO=$(dirname "$0")` in a loop whose only exit was `"$REPO" = "/"`. `dirname` is an **external command** and `dirname .` is `.`, so a slashless `$0` spins forever.
+
+I first wrote that `verify-all.sh` had been hanging. **That was wrong, and I checked instead of shipping it.** verify-all.sh passes `"$HERE/id-attachment-regression.sh"` with `HERE` made absolute by `cd … && pwd`, so the walk-up always started absolute. Replayed the `f33caef` tree: **rc=0, four PASS, 2.7 s**. The measured statement is narrower and more useful:
+
+```
+scope: LATENT in verify-all.sh;  LIVE on a bare invocation
+sh id-attachment-regression.sh  ->  rc=124, spun until killed
+```
+
+«Latent» is still a defect: it is the difference between a check and a check that works only when called the way its author happened to call it. Fixed with parameter expansion (no external command) plus a guard that **refuses** a slashless `$0` rather than spinning on it — a refusal a reader can see, not a hang a reader waits out. `recover.sh` was examined for the same shape and is **safe**: it does `cd "$(dirname "$0")"` first, so its root is absolute by construction.
+
+**§Z4. The fixture contaminated its own second case.** Case 2 restored `REPORT.md` from a backup taken **after** case 1 had doctored it, so it ran with both fixtures and failed for the wrong reason. Now restored from the package. A regression that passes for the wrong reason is the same object as a gate that passes for the wrong reason.
+
+**§Z5. And a correction to my own count.** Before: «7 MASTER ids used». After: **six rows + one wildcard family** — `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`, `SYS-PRINT-LINKED-CARD-ATOMICITY`, `SYS-PUBLICATION-MIXED-SCRIPT-SURFACE-COVERAGE`, `SYS-RELEASE-PRODUCTION-DRIFT`, `SYS-SCRIPTURE-EXACT-DESTINATION-REACHABILITY`, `SYS-TOOLTIP-INTERACTION-OWNER-EXCLUSIVITY`, and `~ SYS-PUBLICATION-MIXED-SCRIPT-*` (family, not a row). «7» was never a wrong count of attachments; it was a wrong count of **rows**, because the seventh was a stem. The distinction is now printed.
+
+**§Z6. Executed, not read: the shipped tokenizer does catch all 23.** §D-1c asserted from source that `mixed-script-tokens.js` would have caught every damaged verse. I ran the product's own module against the audited corpus:
+
+```
+verses holding a mixed Cyrillic+Latin word ... 23
+caught by the shipped tokenizer ............... 23
+missed ........................................ 0
+```
+
+So the gap is **exactly** the domain of application — the module is correct and is never pointed at `data/bible/` — not the detector's sensitivity. The same run corrects a stronger claim I made by reading:
+
+```
+«пьет B осуждение»    -> []   class B is invisible to the tokenizer
+«μετασχηματίζονται»   -> []   Latin+GREEK only; MASTER's mixed-script mechanism
+                              is Cyrillic+Latin, so D-7 is a separate rule,
+                              not an extension of that one
+```
+
+The first is why a separate class-B check was needed at all; the second **narrows D-7**.
+
+**§Z7. §Z adds to §Y.** §Y: a PASS is honest only if produced by a comparison shown to fail. §Z: a check is also only honest if it fails the same way for **every call form a reviewer will use** — bare or absolute, with or without Product. All five Product-independent checks now carry a live mutation.
+
+**§Z5b. The PASS label «13 attachments resolve» was itself a hardcoded number.** The gate prints its own counts and they changed — 7 ids, then 6 rows + 1 family — while the label kept saying **13**, a figure the gate has never produced. It is the §Y defect in its smallest possible form: a published number that nothing compares to anything. The label now reads its counts out of the gate's output: `PASS id-attachment-check (6 MASTER rows, 1 wildcard family, 6 foreign, all resolve)`.
+
+**§Z8. My own §Z text poisoned the gate — and the marker could not fix it.** Writing §Z into `REPORT.md` made the gate fail on the section that documents the gate: it quotes the fabricated fixture name and, in §Z1, the real row id. Two repairs were available and I took the wrong one first:
+- **Wrong:** add `[mutation-fixture]`. That marker exempts a **whole line** — and the line doing the explaining is exactly the line that also carries a **real** row id which must keep being checked. I had already recorded this trap in §R («the marker silences the LINE, not the name») and walked back into it.
+- **Right:** a **convention**. An id followed by `&#8288;(quoted by name)` is being *named*, not attached. `strip_quoted()` removes only those, on **every** line; the marker now blanks a line entirely and is reserved for fixture lines. The distinction between the two mechanisms is the point: *the marker answers «is this a fixture», the convention answers «is this name being named»*. Conflating them made one paragraph fail while others passed for the wrong reason.

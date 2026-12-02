@@ -1,5 +1,5 @@
 == Product-independent checks ==
-  PASS  id-attachment-check (13 attachments resolve)
+  PASS  id-attachment-check (6 MASTER rows, 1 wildcard family, 6 foreign, all resolve)
   PASS  id-attachment-regression (mutant rejected)
   PASS  gate-population (partition sums, 4 shapes non-empty)
   PASS  surface-claims-regression (healthy transcript accepted, 7 rejected)

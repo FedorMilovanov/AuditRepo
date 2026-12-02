@@ -28,12 +28,24 @@ echo "== Product-independent checks =="
 
 # 1. id attachment: every id resolves to a MASTER row or is labelled foreign.
 if python3 "$HERE/id-attachment-check.py" >"$OUT" 2>&1; then
-    pass "id-attachment-check (13 attachments resolve)"
+    # The count in this label is READ FROM THE GATE'S OUTPUT, not restated.
+    # «13» sat here for many waves and was never a number the gate produced —
+    # the gate prints its own counts and they changed (7 ids, then 6 rows + 1
+    # family) while the PASS label kept saying 13. A hardcoded count in a
+    # label is the §Y defect in its smallest form: a published number nobody
+    # compares to anything. `grep … || echo '?'` keeps a parse failure visible
+    # as '?' instead of silently printing an empty count.
+    nrows=$(sed -n 's/^MASTER ids used \.* \([0-9][0-9]*\)$/\1/p' "$OUT" | head -1)
+    nfam=$(sed -n 's/^WILDCARD family forms \([0-9][0-9]*\).*/\1/p' "$OUT" | head -1)
+    nfor=$(sed -n 's/^FOREIGN ids used \.* \([0-9][0-9]*\).*/\1/p' "$OUT" | head -1)
+    pass "id-attachment-check (${nrows:-?} MASTER rows, ${nfam:-0} wildcard family, ${nfor:-?} foreign, all resolve)"
 else
     fail "id-attachment-check"; sed 's/^/        /' "$OUT"
 fi
 
 # 2. id attachment regression: the gate must still be able to fail.
+# invoked with its ABSOLUTE path: the regression's walk-up guard refuses a
+# bare filename, and that refusal is the fix for a loop that spun silently.
 if sh "$HERE/id-attachment-regression.sh" >"$OUT" 2>&1; then
     pass "id-attachment-regression (mutant rejected)"
 else

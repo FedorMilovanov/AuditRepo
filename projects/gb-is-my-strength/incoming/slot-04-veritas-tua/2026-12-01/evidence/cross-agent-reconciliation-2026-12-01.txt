@@ -1346,3 +1346,112 @@ Y7. THE RULE THIS ADDS. §V said a SKIP is honest but not proof. This is the
 
 STATUS: HEAD 4c221b1 + this section. Product read-only at b3b054c31 (0
 modifications). MASTER untouched, scripts/ untouched, 0 behind main.
+
+══════════════════════════════════════════════════════════════════════════════
+§Z  THE ID GATE AND THE ENGINE, FOUND BY CARRYING §Y ONE LEVEL DOWN
+
+Z0. I APPLIED §Y'S QUESTION TO THE ID GATE. §Y's question was: is this check a
+    comparison, or a string that happens to be present? The id gate asked
+        if ident not in master_txt
+    A SUBSTRING TEST ON THE WHOLE MATRIX FILE. So a name that is a PREFIX of a
+    real row resolves to «OK». MASTER contains
+        SYS-PUBLICATION-MIXED-SCRIPT-SURFACE-COVERAGE
+    and not the stem `SYS-PUBLICATION-MIXED-SCRIPT`, but the stem was printed
+    «OK» — and «OK <id>» in a gate transcript is precisely what an id looks
+    like later when someone cites it as its own evidence. Same defect as §Y,
+    one level lower, and I wrote this gate myself.
+
+Z1. WHY THE STEM WAS THERE AT ALL — AND WHY TREATING IT AS A FAILURE WAS ALSO WRONG.
+    `evidence/master-row-citations.txt:10` reads
+        --- verbatim claims the report makes about SYS-PUBLICATION-MIXED-SCRIPT-* ---
+    a deliberate WILDCARD naming a family of rows. The full-id regex stops
+    before the `*` and hands back the stem. So there were two errors, in
+    opposite directions, and only one of them was the obvious one:
+      - the gate reported the wildcard stem as if it were an attachment
+        (false failure, and the tempting repair is to write out one arbitrary
+        member of the family — inventing a citation to silence a checker);
+      - and my first repair DROPPED every wildcard stem from the attaching set
+        GLOBALLY, which silenced the stem everywhere, so a bare
+        `SYS-PUBLICATION-MIXED-SCRIPT` written anywhere in the package became
+        invisible. The smuggling the code comment promised to prevent.
+    Its own regression caught the second one: the fixture that appends the bare
+    prefix to REPORT.md was ACCEPTED. The distinction is per-OCCURRENCE, not
+    per-name: mask the wildcard on the line where it is written as a wildcard;
+    scan every line that remains.
+
+Z2. THE REGRESSION COULD NEVER HAVE CAUGHT THE REAL DEFECT. It appended
+    `SYS-FABRICATED-ROW-THAT-DOES-NOT-EXIST` — a name absent from the matrix.
+    A substring test catches an absent name for free. The defect needs a name
+    PRESENT inside the matrix but not a row of it. One fixture, correct as far
+    as it went, and blind to the only failure mode that mattered. Second
+    fixture added: a real row truncated by one segment.
+
+Z3. THE LOOP THAT NEVER ENDED — AND THE SCOPE OF THAT CLAIM, MEASURED NOT ASSUMED.
+    The regression located the repository with
+        REPO=$(dirname "$0")
+        while [ ! -f "$REPO/scripts/validate_audit_repo.py" ] && [ "$REPO" != "/" ]; do
+            REPO=$(dirname "$REPO")
+        done
+    `dirname` is an EXTERNAL command and `dirname .` is `.`. When $0 contains no
+    slash, REPO stays «.» forever and the exit condition never fires.
+
+    I first wrote that verify-all.sh had been hanging. That was WRONG, and I
+    checked it instead of shipping it: verify-all.sh passes
+    `"$HERE/id-attachment-regression.sh"` with HERE made absolute by `cd … && pwd`,
+    so the walk-up always started absolute and always terminated. Replayed the
+    f33caef tree: rc=0, four PASS, 2.7s. The measured statement is narrower and
+    more useful:
+        scope: LATENT in verify-all.sh; LIVE on a bare invocation.
+        `sh id-attachment-regression.sh` -> rc=124, spun until killed.
+    Latent is still a defect: it is the difference between a check and a check
+    that works only when called the way its author happened to call it. Fixed
+    with shell parameter expansion (no external command) plus a guard that
+    REFUSES a slashless $0 instead of spinning on it — a refusal a reader can
+    see, not a hang a reader waits out.
+    recover.sh was examined for the same shape and is SAFE: it does
+    `cd "$(dirname "$0")"` first, so its REPO is absolute by construction.
+
+Z4. THE FIXTURE CONTAMINATED ITS OWN SECOND CASE. Case 2 restored REPORT.md from
+    a backup taken AFTER case 1 had doctored it, so case 2 ran with both
+    fixtures and failed for the wrong reason. Restored from the package instead.
+    A regression that passes for the wrong reason is the same object as a gate
+    that passes for the wrong reason.
+
+Z5. WHAT THE ID NUMBERS NOW SAY, AND ONE CORRECTION TO MY OWN EARLIER COUNT.
+    Before: «7 MASTER ids used». After: SIX rows + ONE wildcard family.
+        OK  GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK
+        OK  SYS-PRINT-LINKED-CARD-ATOMICITY
+        OK  SYS-PUBLICATION-MIXED-SCRIPT-SURFACE-COVERAGE
+        OK  SYS-RELEASE-PRODUCTION-DRIFT
+        OK  SYS-SCRIPTURE-EXACT-DESTINATION-REACHABILITY
+        OK  SYS-TOOLTIP-INTERACTION-OWNER-EXCLUSIVITY
+        ~   SYS-PUBLICATION-MIXED-SCRIPT-*        (family, not a row)
+    «7» was never a wrong count of attachments; it was a wrong count of ROWS,
+    because the seventh was a stem. The distinction is now printed.
+
+Z6. EXECUTED, NOT READ: THE SHIPPED TOKENIZER DOES CATCH ALL 23.
+    §D-1c asserted from source that `mixed-script-tokens.js` would have caught
+    all 23 verses. I ran the product's own module against the audited corpus:
+        verses holding a mixed Cyrillic+Latin word ... 23
+        caught by the shipped tokenizer ............... 23
+        missed ........................................ 0
+    So the gap is EXACTLY the domain of application — the module is correct and
+    is never pointed at `data/bible/` — and not the detector's sensitivity.
+    Two things the same run showed are NOT caught, which corrects a stronger
+    claim I made by reading:
+        «пьет B осуждение»       -> []   class B is invisible to the tokenizer
+        «μετασχηματίζονται»      -> []   Latin+GREEK only; MASTER's mixed-script
+                                         mechanism is Cyrillic+Latin, so the
+                                         Greek case (D-7) is a separate rule,
+                                         not an extension of this one
+    The first is why the shipped rule needed a separate class-B check at all;
+    the second narrows D-7. Both stated as measured.
+
+Z7. BOTH RULES, NOW WITH ENGINES. §Y: a PASS is honest only if produced by a
+    comparison shown to fail. §Z adds: a check is also only honest if it fails
+    the same way for every call form a reviewer will use — bare or absolute,
+    with or without Product. All five Product-independent checks now carry a
+    live mutation.
+
+STATUS: Product read-only at b3b054c31 (0 modifications). MASTER untouched,
+scripts/ untouched. verify-all.sh 6/6 PASS, 0 skipped.

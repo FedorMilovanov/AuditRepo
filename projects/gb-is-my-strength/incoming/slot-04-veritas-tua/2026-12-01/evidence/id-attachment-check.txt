@@ -1,11 +1,12 @@
-MASTER ids used ...... 7
+MASTER ids used ...... 6
    OK  GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK
    OK  SYS-PRINT-LINKED-CARD-ATOMICITY
-   OK  SYS-PUBLICATION-MIXED-SCRIPT
    OK  SYS-PUBLICATION-MIXED-SCRIPT-SURFACE-COVERAGE
    OK  SYS-RELEASE-PRODUCTION-DRIFT
    OK  SYS-SCRIPTURE-EXACT-DESTINATION-REACHABILITY
    OK  SYS-TOOLTIP-INTERACTION-OWNER-EXCLUSIVITY
+WILDCARD family forms 1 (a family, not a row; the stem is not counted as an attachment)
+   ~   SYS-PUBLICATION-MIXED-SCRIPT-*
 FOREIGN ids used ..... 6 (attributed to Clement IV)
    OK  C4-03  [not a MASTER row, and the package says so]
    OK  C4-06  [not a MASTER row, and the package says so]
