@@ -153,5 +153,53 @@
   },
   "witness_files": 26,
   "witness_files_changed": 0
+ },
+ "checkpoint_2026_12_02_c": {
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "product_main": "e52ae5a4",
+  "method": "GitHub compare API b3b054c3...e52ae5a4: 9 коммитов, 25 файлов (23 изменённых, 2 добавленных); пересечение с 26 файлами-свидетелями пусто",
+  "commits": 9,
+  "tree": {
+   "anchor_blobs": 3930,
+   "current_blobs": 3932,
+   "changed": 25,
+   "added": 2,
+   "removed": 0
+  },
+  "witness_files": 26,
+  "witness_files_changed": 0,
+  "changed_paths": [
+   ".github/workflows/deploy-candidate-contract.yml",
+   ".github/workflows/deploy.yml",
+   ".github/workflows/interactive-audit.yml",
+   ".github/workflows/journal-g3-history-publication-qa.yml",
+   ".github/workflows/live-mobile-print-pdf-witness.yml",
+   ".github/workflows/search-cold-bootstrap.yml",
+   ".github/workflows/tts-reader-polish.yml",
+   "404.html",
+   "AUDIT_HISTORY.md",
+   "css/site.css",
+   "js/reader-preferences-head.js",
+   "scripts/home-design-audit-pro.mjs",
+   "scripts/home-progressive-enhancement-browser-test.js",
+   "scripts/interactive-audit-runner.js",
+   "scripts/journal-editorial-browser.mjs",
+   "scripts/lib/journal-print-pdf-test.py",
+   "scripts/lib/journal-print-pdf.py",
+   "scripts/live-mobile-print-pdf-scope.sh",
+   "scripts/print-pagination-contract.mjs",
+   "scripts/visual-parity-home-refutations-box-model-browser-test.js",
+   "src/components/articles/ArticlesPageChrome.astro",
+   "src/components/home/HomePageChrome.astro",
+   "src/components/journal/newsLanding.css",
+   "src/lib/asset-version.js",
+   "sw.js"
+  ],
+  "locator_recheck": {
+   "ref": "e52ae5a4",
+   "relocated": "31/31",
+   "failures": 0
+  },
+  "conclusion": "main продвинулся ещё на один коммит (workflow tts-reader-polish); ни один свидетель не изменился, перелокализация 31/31 на новом коммите"
  }
 }

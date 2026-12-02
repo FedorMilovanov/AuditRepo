@@ -59,11 +59,13 @@ def edit(path: pathlib.Path, old: str, new: str) -> None:
 
 # Each case: name -> (mutate(dest), expected substring in the failure output)
 def mut_handoff_drift(dest):
+    import re
     path = dest / 'HANDOFF.md'
     text = path.read_text(encoding='utf-8')
-    assert 'drift: ref' in text, 'drift line not found in HANDOFF'
-    path.write_text(text.replace('blobs 3932 changed 24', 'blobs 3900 changed 71'),
-                    encoding='utf-8')
+    m = re.search(r'blobs (\d+) changed (\d+)', text)
+    assert m, 'drift line not found in HANDOFF'
+    broken = f'blobs {int(m.group(1)) - 32} changed {int(m.group(2)) + 47}'
+    path.write_text(text[:m.start()] + broken + text[m.end():], encoding='utf-8')
 
 
 def mut_handoff_package_size(dest):
