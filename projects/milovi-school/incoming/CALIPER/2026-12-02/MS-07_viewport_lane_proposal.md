@@ -9,16 +9,21 @@
 
 ## 1. The gap, restated as a number
 
-The three defects the current lane missed are all *not visible* at the sampled geometry:
+Two corrections to the framing this proposal started with, both established by reading the audit scripts at `9a0b52e` rather than inferring from the gate list:
 
-| Defect | At 390×844 (the sampled phone) | At the geometry that shows it |
-|---|---|---|
-| MS-01 card intrinsic size | section shrinks **−129 px** | **−414 px** at 375, **−345 px** at 320 |
-| MS-02 dock vs. hero CTA | CTA **22 %** covered, centre tap reaches the CTA | **79 %** covered at 375×667; the tap goes to the dock |
-| MS-04 hero clipping | **0 px** clipped | **54 px** at 320, **14 px** at 360 |
-| MS-03 panel vs. dock | 100 % covered — *but nothing asserts this* | 100 % at 375×667 too |
+- **Width is already swept.** `audit_ui_interactions.mjs:52` loops `[320, 360, 390, 420, 768, 1024, 1280]`, and `:470` loops `[320, 360, 390]` over four trust pages. A naive "add widths" proposal would duplicate existing coverage.
+- **Those sweeps never touch `/`.** They run on `/articles/recipe-kouglof/`, `/articles/recipe-macarons-herme/` and the policy pages. `audit_visual_site.mjs:295` is the only audit that loads `/` on a phone, and it does so once, at `390×844`.
 
-Two of the four are invisible at 390 for a *width* reason (MS-01, MS-04) and one for a *height* reason (MS-02). That is the case for two axes rather than a longer one-axis list.
+So the real gap is a **cross product that does not exist**: the home page × more than one geometry × the height axis. Every browser-audit viewport height in the repo is one of `{400, 800, 844, 860, 900, 1000, 1024}`; none is 568, 640, 667 or 740.
+
+The three defects the current lane missed, against the geometry it actually samples:
+
+| Defect | At 390×844 (the only phone sample on `/`) | At the geometry that shows it | Which gap |
+|---|---|---|---|
+| MS-01 card intrinsic size | section shrinks **−129 px** | **−414 px** at 375, **−345 px** at 320 | B (route) |
+| MS-02 dock vs. hero CTA | CTA **22 %** covered, centre tap reaches the CTA | **79 %** covered at 375×667; the tap goes to the dock | A (height) |
+| MS-04 hero clipping | **0 px** clipped | **54 px** at 320, **14 px** at 360 | B (route) |
+| MS-03 panel vs. dock | 100 % covered — *but nothing asserts this* | 100 % at 375×667 too | neither — behaviour, see §5 |
 
 ## 2. The matrix
 
@@ -117,15 +122,41 @@ assert(r.top >= r.headerBottom - 1 && r.top <= r.headerBottom + 120, ...);
 
 Use **120 px** as the ceiling because the site's `scroll-padding-top` is `var(--header-height)` = 85 px (`global.css:144`), so a correct landing sits 0–85 px below the header; 120 px leaves headroom for a sticky sub-bar without allowing a 200–400 px miss. Note that the *existing* constant −84 px offset seen in this pass is this scroll-padding working as intended — the assertion must not treat it as a defect.
 
-## 4. Where this belongs, and the one thing I could not establish
+## 4. Where this belongs (paths and lines verified at `9a0b52e`)
 
-The proposal targets the browser-audit lane that produced the 390×844 samples: `audit_visual_site.mjs:295`, `audit_history_browser.mjs:14-16`, `audit_canon_visual.mjs:261`, `audit_canon_research_visual.mjs:141`, `audit_gallery_preview.mjs:456,541`, `audit_canon_gateway_browser.mjs:103`.
+Unlike the first draft of this proposal, the following were read in source, not inferred from the gate list:
 
-⚠️ **Honest gap:** those file paths and line numbers come from the `npm run audit:visual_site` script graph referenced in the product's `package.json`, and this pass did not open each file to re-confirm the line — the audit scripts were enumerated through the gate list in `REPORT.md` §1, not by reading all six sources. Before implementation, confirm the current path/line for each. If the lane is centralised (a shared `VIEWPORTS` constant), the whole proposal collapses into one edit at that constant plus the three assertions in one place.
+| File | Line | What it pins |
+|---|---|---|
+| `scripts/audit_visual_site.mjs` | `295` | `390×844`, `isMobile`, `hasTouch` — the only `/` phone load |
+| `scripts/audit_visual_site.mjs` | `404` | `768×1024` (tablet) |
+| `scripts/audit_visual_site.mjs` | `90` | `1440×1000` (desktop) |
+| `scripts/audit_ui_interactions.mjs` | `52` | the existing width sweep `[320,360,390,420,768,1024,1280]` |
+| `scripts/audit_ui_interactions.mjs` | `64` | **an existing `elementFromPoint`-at-centre assertion** — the exact technique assertion B needs |
+| `scripts/audit_ui_interactions.mjs` | `121` | `320×400`, the repo's shortest viewport (empty-state dialog only) |
+| `scripts/audit_ui_interactions.mjs` | `21` | default `390×844` for every other check in the file |
+| `scripts/audit_history_browser.mjs` | `14-16` | `1440×1000` / `768×1024` / `390×844` |
+| `scripts/audit_canon_visual.mjs` | `98, 238, 261, 315` | `1440×1000` / `1680×1000` / `390×844` / `1024×900` |
+| `scripts/audit_canon_gateway_browser.mjs` | `102-103` | `1600×1000` / `390×844` |
+| `scripts/audit_gallery_preview.mjs` | `24, 62` | `1440×1000` |
+
+**There is no shared `VIEWPORTS` constant** — each script inlines its own context. So the change is additive and low-risk: extend `audit_visual_site.mjs`'s mobile block with the matrix for `/`, and lift assertion B's body (already at `audit_ui_interactions.mjs:64`) into a reusable helper. Nothing needs re-architecting, and no existing assertion is invalidated — the new cells are strictly additional.
 
 ## 5. What this lane would *not* have caught
 
-Stated so the row is not oversold: none of A/B/C catches **MS-03's** missing Escape handler, missing close button, or Tab escaping the dialog — those are behaviour, not geometry, and belong in the existing `audit:consent` gate as three explicit assertions (Escape closes; Tab from the last control stays inside; `document.activeElement` after open is inside the panel). Adding a viewport matrix without those three leaves MS-03 exactly as invisible as it is today. Same for **MS-08**: an editorial contradiction is a content assertion (forbidden transactional verbs, no absolute self-links), not a viewport one — see `data/editorial-boundary-witness.json`.
+Stated so the row is not oversold.
+
+**MS-03 is not a geometry bug — the existing consent gate has a precise hole.** `scripts/audit_consent_browser.mjs:44` and `:110` call `browser.newContext()` **with no `viewport` option**, so Playwright's default `1280×720` applies. Consequences, both verified in source:
+
+1. The consent panel is never rendered on a phone by the gate that owns it. At 1280 width the dock is `md:hidden`, so the 100 % dock coverage in MS-03 is structurally invisible to `audit:consent` — not missed by an assertion, but never in the viewport.
+2. The gate asserts focus **restoration** correctly (`:85` — `closing consent did not restore focus to its opener`), but asserts nothing about `Escape`, a close control, `inert`, or Tab containment while the panel is open. So the panel can lack all four and stay green.
+
+Three assertions fix it, all one-liners against the existing harness:
+- press `Escape` → panel must be gone (it currently stays open);
+- `Tab` from the last control inside the panel → `document.activeElement` must still be inside `.prs-consent`;
+- after `open()`, `document.activeElement` must be inside the panel (already true via autofocus — worth locking in).
+
+**MS-08 is a content assertion, not a viewport one** — forbidden transactional verbs in an article body, and no absolute self-links. See `data/editorial-boundary-witness.json`. It belongs in `audit_content.py` / `audit_editorial_quality.py`, not here.
 
 ## 6. Cost
 
