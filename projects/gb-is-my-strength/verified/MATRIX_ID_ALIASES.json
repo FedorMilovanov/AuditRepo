@@ -377,7 +377,7 @@
     },
     "SYS-FAQ-COLLAPSED-FOCUS-EXPOSURE": {
       "status": "retired",
-      "reason": "2026-12-02: actual public e1c9b4ef, 64/64 FAQ profiles including 168 no-JS readable answers and 168 enhanced inert answers. See verified/CLOSURE_LEDGER.md."
+      "reason": "2026-12-02: 16/16 installed-Chrome profiles on live 090b (42/42 readable no-JS answers, 42/42 initially inert JS answers, Enter/focus 8/8); exact 090b-to-deployed-e1c9 compare contains no FAQ route/runtime changes. No 64/64 theme/motion claim. See verified/CLOSURE_LEDGER.md."
     }
   },
   "ignoredTokens": []

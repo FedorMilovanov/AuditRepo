@@ -16,7 +16,7 @@
 | Owner decisions | **0** |
 | Closed/stale/duplicate/absorbed rows in MASTER | **0** |
 
-> **2026-12-02 SYSTEM MAX closure:** exact merged Product #2429 closes TTS CI propagation; actual public FAQ witness on e1c9b4ef closes no-JS residual. Current arithmetic **9 direct + 5 improvements + 1 residual + 22 systems = 37**. See [closure ledger](CLOSURE_LEDGER.md). Older arithmetic below is historical.
+> **2026-12-02 SYSTEM MAX closure:** exact merged Product #2429 closes TTS CI propagation; the FAQ no-JS residual is supported by 16/16 installed-Chrome profiles on live 090b and is unchanged in deployed e1c9 (exact compare contains no FAQ route/runtime changes). No 64/64 theme/motion claim. Current arithmetic **9 direct + 5 improvements + 1 residual + 22 systems = 37**. See [closure ledger](CLOSURE_LEDGER.md). Older arithmetic below is historical.
 
 > **2026-11-28 LIVE closure (AuditRepo MAX W28):** Product #2396 and exact public release `a7f8a28f` retire one archaeology bibliography improvement. Current arithmetic **9 direct + 6 improvements + 1 residual + 23 systems = 39**. See [closure ledger](CLOSURE_LEDGER.md). Older arithmetic below is historical.
 
