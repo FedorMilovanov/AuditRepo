@@ -109,6 +109,29 @@ def check_jsonl_against_table(table_rows, records, errors):
             fail(f'jsonl {rid}: admission says RETRACTED, record does not', errors)
 
 
+def check_census_numbers(report_text, errors):
+    """The C4-08 row and the census JSON must state the same totals.
+
+    The two once lived apart: the row said 223/156 and the shipped script said
+    213/147 on byte-identical files. Two rules is a choice; two numbers in one
+    package with no signpost is a defect.
+    """
+    path = INTAKE / 'evidence' / 'lang-of-parts-census.json'
+    if not path.is_file():
+        fail('evidence/lang-of-parts-census.json: missing', errors)
+        return
+    data = json.loads(path.read_text(encoding='utf-8'))
+    mine = [ln for ln in report_text.splitlines() if '**9 маршрутов с греческим' in ln]
+    if not mine:
+        fail('REPORT.md: §12 C4-08 row missing', errors)
+        return
+    want = f'{data["total_runs"]} прогонов'
+    if want not in mine[0] and f'{data["total_runs"]} прогона' not in mine[0]:
+        fail(f'REPORT.md §12 C4-08 row does not state the census total {data["total_runs"]}', errors)
+    if f'{data["total_untagged"]} без `lang`' not in mine[0]:
+        fail(f'REPORT.md §12 C4-08 row does not state {data["total_untagged"]} untagged', errors)
+
+
 def check_locator_recheck(records, errors):
     """Every verbatim product witness must have been re-located, not just written down."""
     path = INTAKE / 'evidence' / 'locator-recheck.json'
@@ -258,6 +281,7 @@ def main() -> int:
     check_jsonl_against_table(table_rows, records, errors)
     check_handoff_exists(errors)
     check_locator_recheck(records, errors)
+    check_census_numbers(report_text, errors)
     check_report_section_order(report_text, errors)
     check_report_121_matches_table(report_text, table_rows, errors)
     check_proposal_coverage(table_rows, errors)

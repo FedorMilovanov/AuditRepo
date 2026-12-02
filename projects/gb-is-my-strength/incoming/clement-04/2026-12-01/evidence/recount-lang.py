@@ -51,7 +51,10 @@ FILES = {
  '/hard-texts/duhi-v-temnice-noi-kreshchenie-pobeda/':'src/content/articles/duhi-v-temnice-noi-kreshchenie-pobeda.mdx',
  '/nagornaya/chast-4/':'src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro',
 }
-root = sys.argv[1] if len(sys.argv) > 1 else '.'
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+emit_json = '--json' in sys.argv
+root = args[0] if args else '.'
+rows = []
 tot = tg = un = 0
 for url, rel in FILES.items():
     p = os.path.join(root, rel)
@@ -59,5 +62,13 @@ for url, rel in FILES.items():
         print('MISSING', rel); continue
     n, t, u = scan(open(p, encoding='utf-8').read())
     tot += n; tg += t; un += u
-    print(f'{url:58s} runs={n:4d} tagged={t:4d} untagged={u:4d}')
-print(f'TOTAL runs={tot} tagged={tg} untagged={un}')
+    rows.append({'route': url, 'file': rel, 'runs': n, 'tagged': t, 'untagged': u})
+    if not emit_json:
+        print(f'{url:58s} runs={n:4d} tagged={t:4d} untagged={u:4d}')
+if emit_json:
+    import json
+    print(json.dumps({'anchor': None, 'method': 'runs of Greek (U+0370-03FF, U+1F00-1FFF) or Hebrew (U+0590-05FF) letters, '
+                      'tagged = run sits inside an element carrying lang="…" as computed by this script',
+                      'total_runs': tot, 'total_tagged': tg, 'total_untagged': un, 'routes': rows}, ensure_ascii=False, indent=2))
+else:
+    print(f'TOTAL runs={tot} tagged={tg} untagged={un}')
