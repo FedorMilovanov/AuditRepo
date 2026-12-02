@@ -154,6 +154,27 @@ def main():
     print(f"    documents strict={lm['documents_strict']} soft-only={lm['documents_soft_only']} "
           f"neither={lm['documents_neither']}   README.md strict_pass={lm['readme_strict_pass']}")
     print("    not packages: a file has no directory, so no identity file can be required of it")
+    # Distinct-object total. The trap this guards against: the .md files INSIDE the
+    # never-scanned directories are not separate surfaces from those directories.
+    inside_off = 0
+    for rec in off_with_id + off_no_id:
+        d = ROOT / 'projects' / rec['project'] / 'incoming' / rec['dir']
+        inside_off += sum(1 for _ in d.glob('*.md'))
+    # NOTE: must use o1 + o0 -- the off-depth directory with NO identity file is still an
+    # object on disk the gate never reads. Counting only o1 gave 149/46 instead of 150/47,
+    # which is exactly the kind of quiet off-by-one this whole exercise is about.
+    off_total = o1['total'] + o0['total']
+    distinct = s['total'] + off_total + lm['total']
+    unread = off_total + lm['total']
+    print(f"\nDISTINCT objects (dirs + loose .md)  : {distinct}")
+    print(f"  of which unread                    : {unread} ({100 * unread / distinct:.1f}%)")
+    print(f"  (the {inside_off} .md files inside the never-scanned dirs are NOT added separately -- "
+          f"they are their contents, not another surface)")
+    result['distinct_objects'] = {
+        'total': distinct,
+        'unread': unread,
+        'files_inside_unscanned_dirs_not_counted': inside_off,
+    }
     out = pathlib.Path(__file__).with_suffix('.json')
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(f'\nwrote {out.relative_to(ROOT)}')

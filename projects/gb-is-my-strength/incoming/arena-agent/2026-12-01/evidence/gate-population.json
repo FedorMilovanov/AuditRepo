@@ -1085,5 +1085,10 @@
       "strict": null,
       "soft": null
     }
-  ]
+  ],
+  "distinct_objects": {
+    "total": 150,
+    "unread": 47,
+    "files_inside_unscanned_dirs_not_counted": 21
+  }
 }

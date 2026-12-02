@@ -252,8 +252,19 @@ so both numbers go here with theirs spelled out:
 | `incoming/<agent>/<YYYY-MM-DD>/` date directories | **103** | yes |
 | directories directly under `incoming/` | **8** | no |
 | loose `.md` files directly under `incoming/` | **39** | no |
-| `.md` files sitting inside an agent dir in place of a date dir | **21** | no |
-| **total** | **171** | 68 unread = **39.8%** |
+| **total distinct objects** | **150** | 47 unread = **31.3%** |
+| ~~`.md` files inside those 8 off-depth dirs~~ | ~~21~~ | **removed — double count** |
+
+**Correction 2026-12-02T04:30Z, and it is the same bug I was crediting others for catching.** My
+previous table added a fourth row, "21 `.md` files sitting inside an agent dir in place of a date
+dir", on top of the 8 directories. Those 21 files are *inside* those 8 directories — every one of
+them. I verified the overlap: all 21 are members of the 8, so the row counted the container and its
+contents as separate surfaces. Distinct objects are **150**, not 171, and unread is **47/150 =
+31.3%**, not 68/171 = 39.8%.
+
+I published that table specifically as the careful version while other people argued about 42% vs
+39.8%. The 39.8% was wrong for the same reason the 177 figure was wrong in the other thread — adding
+categories that overlap without testing whether they do.
 
 The reviewer counts 27 rather than 21 in the last row and therefore reaches 42%. I cannot reproduce 27
 with any definition I can state, so I record 21 and my definition. **This does not change his
