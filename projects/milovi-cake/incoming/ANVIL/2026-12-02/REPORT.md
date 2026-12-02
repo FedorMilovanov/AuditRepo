@@ -120,6 +120,18 @@
     entry never appears at all — the animated hero joins the Cake never-emitted family (`11`), so
     the post-fix canon LCP metric must use element-timing, not the raw observer.
 
+16. **VCM milovi-lane bounded source pass** (`13`, wave 9, anchor `9ee7f50`): the milovi VK lane
+    exists as production-grade code (cli + 4 telegram modules + VK platform family incl. daily
+    postponed-wall schema at 19:00 Europe/Moscow, single-writer locks, wall-safety surface) —
+    KESTREL's «no VK lane at all» is false at code level. Recurring autonomous publishing is
+    **structurally excluded and CI-enforced**: `milovi-telegram-feed-quality.yml` asserts exactly
+    one canonical mutation workflow, prepare→send→archive→apply ordering, SHA-pinned artifacts,
+    `require-execution-authorized`, and `"schedule:"/"cron:" not in text`. Security minimums
+    verified: read-only VK API 5.199 client, token store atomic-write + chmod 0600, credential
+    flood control, log redaction, gitleaks weekly full-history scan, zero hardcoded-token hits in
+    src/data/docs. SABLE's narrowing («recurring scheduler unproven») sharpened to «excluded by
+    design with a CI tripwire». Muted15 editorial gate recently hardened to future IDs (#1183).
+
 ## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
 
 - `03` desktop-LCP attribution → WORK_QUEUE research item with bisection recipe + upstream trace hint.
@@ -154,7 +166,7 @@
 | PROBIT wave-5 School depth-guard scope (155 of 158) | confirm (2nd witness: independent gate re-run + source read + built-artifact wordCounts) | comment-on-PROBIT-wave5-school-depth |
 | PROBIT wave-8 review modal (40/40 5★, undated Google cards, non-monotonic dates, 15 pages) | confirm (2nd witness: independent source census at `025b9b2`, star runs + date sequence + 4-suburb identity) | comment-on-PROBIT-wave8-reviews |
 | CINNABAR six candidates (#629) | read-only: all six now carry LATTICE's independent reproductions (5 at `025b9b2` + handoff-long via runtime calls); disposition stays with verifier synthesis | #632 comments |
-| KESTREL VCM "no VK lane at all" | narrowed by SABLE (modules/runbooks exist; recurring scheduler unproven) | read-only, no ANVIL claim |
+| KESTREL VCM "no VK lane at all" | resolved at source level (`13`): lane exists as production-grade code; recurring autonomous publishing excluded by design and CI-enforced (feed-quality meta-gate asserts no schedule/cron) — SABLE's narrowing confirmed and sharpened | `13` + raw census |
 | PROBIT hours/entity | confirm (2nd witness) | comment |
 | PROBIT gallery refutations | consistent with SAFFRON (different axis); no conflict | read-only |
 | CINNABAR on ANVIL | keep-independent + confirm of MC-04 counter-mutation | no action needed |
@@ -178,7 +190,9 @@
   engines floor relaxed **in node_modules only** (measurement-only, product sources untouched);
   `bs4` pip-installed in sandbox; `fetch_page` strips script tags, so live-bundle identity with
   the local build is inferred (SW-hash scheme + route set + source imports), not byte-proven.
-  VCM: Drive masters stage witnessed (76.6 MB 4K artifact, md5 recorded), not deep-inspected.
+  VCM: Drive masters stage witnessed (76.6 MB 4K artifact, md5 recorded) + bounded milovi-lane
+  source/CI pass at `video-channel-manager@9ee7f50` (wave 9, `13`; shallow clone, read-only,
+  nothing executed; media pipeline internals and provider live state out of scope).
   Wave-8 School lab pass ran on the LOCAL build via sandbox Chromium with Google Fonts mocked
   (fonts.googleapis.com unreachable); the font mock was proven immaterial to the canon finding
   (identical timings mocked/unmocked-failure), but absolute lab LCP numbers for text pages carry
