@@ -207,3 +207,12 @@ Evidence for every line below: `incoming/slot-04-veritas-tua/2026-12-01/` (REPOR
 - **All three gates stay green on that tree** — `gill:reading-time:audit`, `readable-audit`, `article:qa` (0 errors). None of them measures reading time arithmetically.
 - Not claimed: why branches were left unmerged, whether `4786e4e2` still applies cleanly, whether 180 wpm is the current owner policy. All three need write access to Product.
 
+### F. The page the reader gets is not the file the audit measured (§AW)
+
+- **52 of 85 tracked HTML files are never delivered.** `migration/page-ownership.json` marks them `owner: astro, status: production-dist`; `copy-legacy-to-dist.js` skips exactly those routes. All five pages §AU and §AV measured are in that set — the words were counted in a build artefact that is never copied into `dist`. The finding survived (§AW4), the measurement was of the wrong object for two waves.
+- **The delivered number is `window.SITE_CONFIG.page.readingTime`, not the MDX frontmatter the gate treats as canonical.** The route profiles say so explicitly: `hasMDX: false`, `mdxStatus: reference-only`, `legacyStatus: reference-only`. The gate's own canonical is a file the route has demoted to a reference.
+- **`readingTime` and `wordCount` sit in one object literal, ten lines apart, and nothing compares them.** Nine page heads declare both; eight agree with themselves, one contradicts itself by 3.09× (`GillPart4PageHead.astro`, 71 vs 4060/180 = 23). Fourteen scripts mention `wordCount`; none divides it by the tree's own 180 wpm constant. The check is one line and the operands are already adjacent.
+- **Three of §AV's five findings were artefacts** of measuring the non-delivered file: `krajne` (41/56 → 41/46), `20-antisovetov` (67/84 → 67/75) and `spravochnik`'s 15-vs-12 are within 20 % on the delivered page. What survives is sharper: `ekzeget` 3.09×, `rimlyanam` 2.05× with no `wordCount` at all, and `spravochnik` **declaring 8 and 15 on the same rendered page**. Correction published rather than quietly dropped.
+- **`article-native-contract-audit.js` counts words, is not in `package.json` or `deploy.yml`, and is not arithmetical** — it compares to an immutable baseline floor, which is propagation again.
+- Fix, if the owner wants one: one line comparing `page.readingTime` to `Math.ceil(page.wordCount / 180)` in the page-head contract, and a decision on which file is canonical for these routes.
+

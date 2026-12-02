@@ -459,6 +459,21 @@ if have_product; then
     fi
 fi
 
+# 29. §AW: §AU and §AV measured `articles/<slug>/index.html`, which is tracked but
+#     not delivered — 52 of 85 tracked HTML files are `owner: astro` and are
+#     skipped by copy-legacy-to-dist.js. The delivered page declares readingTime
+#     AND wordCount in one SITE_CONFIG object; 9 page heads declare both, 8 agree
+#     and 1 contradicts itself by 3.09x. The finding survives the switch to the
+#     delivered page, and the §AV table was measuring a non-delivered artefact.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/delivered-page-truth.py") >"$OUT" 2>&1; then
+        pass "delivered-page-truth (§AU survives on delivered page: 3.09x; §AV measured non-delivered files)"
+    else
+        fail "delivered-page-truth (ownership map or page heads changed — re-read)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

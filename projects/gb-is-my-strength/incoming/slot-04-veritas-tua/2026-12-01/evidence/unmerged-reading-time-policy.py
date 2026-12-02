@@ -76,6 +76,13 @@ console.log(JSON.stringify(out));
 rows = json.loads(subprocess.run(["node", "-e", probe], cwd=ROOT,
                                  capture_output=True, text=True, check=True).stdout)
 
+# §AW: the files below are tracked but NOT delivered — migration/page-ownership.json
+# marks these routes owner=astro and copy-legacy-to-dist.js skips exactly those.
+# So this table answers «what would the policy say about this artefact», not
+# «what does the reader get». Check 29 measures the delivered page. Said here
+# because a table printed without its scope is how §AV's own finding happened.
+print("SCOPE: measured on articles/<slug>/index.html, which for astro-owned routes")
+print("       is NOT copied into dist — see check 29 for the delivered page.")
 print("\nseries parts with a page on disk: declared vs the branch's own policy")
 print(f"{'series':14s} {'part':40s} {'decl':>5} {'policy':>7} {'words':>6} {'dev':>6}")
 for r in sorted(rows, key=lambda x: -abs(x['declared'] - x['policy']) / x['policy']):

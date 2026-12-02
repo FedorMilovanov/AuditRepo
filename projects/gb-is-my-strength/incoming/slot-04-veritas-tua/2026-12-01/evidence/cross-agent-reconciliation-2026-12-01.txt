@@ -2931,6 +2931,56 @@ AV6. TWENTY-FOURTH FORM. §AU and §AV are one object seen twice: the fix was on
      defect is not that nobody wrote the check — it is that the check, the policy
      and the decision behind it are committed where main cannot see them.
 
-STATUS: verify-all.sh 30/30 PASS, 0 skipped — check 27 is §AU, check 28 is §AV.
+────────────────────────────────────────────────────────────────────────────
+§AW — EVIDENCE TRANSCRIPT  (the delivered page, not the file)
+
+AW1. THE MEASUREMENT WAS OF AN ARTEFACT. §AU and §AV counted words in
+     articles/<slug>/index.html. migration/page-ownership.json marks 52 of 85
+     tracked HTML files owner=astro / status=production-dist, and
+     copy-legacy-to-dist.js skips exactly those routes (shouldSkipLegacyFile ->
+     astroRoutes.has(route)). All five pages measured were in that set.
+     Route profile: hasMDX=false, contentSourceMode=astro-native-entry,
+     mdxStatus=reference-only, legacyStatus=reference-only.
+
+AW2. WHERE THE NUMBER IS. window.SITE_CONFIG.page in the page-head component:
+        readingTime: 71,  wordCount: 4060
+     One object, ten lines apart. Nine page heads declare both numbers.
+
+AW3. THE SELF-CHECK THAT SHOULD EXIST. wordCount / 180 vs readingTime:
+        32/5615->32 1.00 · 39/6784->38 1.03 · 54/9365->53 1.02
+        8/1597->9 0.89 · 41/8162->46 0.89 · 67/13321->75 0.89
+        71/4060->23 3.09  <-- the only self-contradicting page in the tree
+     No script in scripts/ performs this division. Fourteen mention wordCount;
+     none compares a word count to a declared reading time.
+
+AW4. §AU SURVIVES, §AV PARTLY DOES NOT. On the delivered page:
+        ekzeget 71 / 23 мин = 3.09x   (survives, and is now the page)
+        rimlyanam 45 / 22   = 2.05x   (survives; declares no wordCount)
+        spravochnik 8 vs 15 = two different numbers ON ONE PAGE, measured 16
+     But krajne (41/56 -> 41/46), 20-antisovetov (67/84 -> 67/75) and
+     spravochnik's 15-vs-12 were artefacts of measuring a non-delivered file
+     with no readable <main>. §AV's «5 of 9 off by >20%» does not survive.
+
+AW5. THE GATE'S WITNESS IS DEMOTED. gill-reading-time-canonical-audit.js takes
+     its canonical from src/content/articles/*.mdx, which these route profiles
+     mark mdxStatus=reference-only, and correctly prints «legacyStatus=
+     reference-only … enforced through native/data sources» for the legacy
+     pages. §AU's «proves propagation, not truth» was too generous: what it
+     proves the propagation of is itself marked non-authoritative.
+
+AW6. A WORD-COUNTING GATE EXISTS, IS NOT WIRED, AND IS NOT ARITHMETICAL.
+     article-native-contract-audit.js counts words against an immutable
+     baseline floor; grep in package.json and deploy.yml returns 0 for it.
+
+AW7. NOT CLAIMED: that the Astro page and the tracked file differ beyond prose
+     count; which file must be canonical (owner's migration decision); and no
+     retraction of §AV's structural finding — five policy scripts still exist
+     and are still absent from main.
+
+AW8. TWENTY-FIFTH FORM. A check that compares a thing to a copy of itself will
+     never look at the second number in the room.
+
+STATUS: verify-all.sh 31/31 PASS, 0 skipped — check 27 §AU, 28 §AV, 29 §AW.
+Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.
 Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.
 Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.

@@ -2156,3 +2156,85 @@ npm run article:qa              → 0 error(s), 0 warning(s)
 **§AV7. Twenty-fourth form.** §AP a rule that cannot fail · §AQ a mode nobody requests · §AR a check that skips its subject · §AS a check that reads text instead of code · §AT an expectation edited to match the defect · §AU a gate that verifies agreement among copies of a number · **§AV: the repair already exists and is unreachable — the defect is not that nobody wrote the check, but that the check, the policy, and the decision behind it are all committed to a branch that main cannot see.** §AU and §AV are one object seen twice: the fix was one branch away *and so was the instrument that finds the class of defect it belongs to*.
 
 **§AV8. Reproduce.** `evidence/unmerged-branches.txt` (blocks A–D and «WHAT THIS IS»). Gate **28** of `evidence/verify-all.sh` (`unmerged-reading-time-policy.py`) re-fetches the branch refs, re-checks the five files' presence in main and in the branch with `git cat-file -e`, recomputes the nine-part table, and refuses (exit 1) if the premise moves. It refuses in three ways, each tested: if any of the five files is **absent from the branch** (the premise moved); if any of them is **already in `origin/main`** (then the finding is closed on main and the arm no longer holds); and if either control fails — A, that the 20% criterion finds both kinds and is therefore measuring agreement rather than asserting disagreement, and B, that at least **two** parts are off by more than 2×, so the finding cannot silently shrink to one page's typo. Both mutation arms were run: setting `BRANCH = origin/main` gives `REFUSED: … is not in origin/main`, exit 1; raising control B's threshold to 5× gives `control B … BROKEN (0: [])`, exit 1. **A gate that only prints a table has checked nothing** — that was §AV's own criticism of `gill-reading-time-canonical-audit.js`, so the arm asserts its premise instead of narrating it. `verify-all.sh` **30/30 PASS, 0 skipped**. Product `b3b054c31`, corpus `759c5380ced6c54c`, 0 tracked changes; refs were fetched into `/tmp/gbs`, the working tree was not touched.
+
+## §AW — §AU and §AV measured a file, not the page, and the page contradicts itself in one object
+
+**§AW1. The measurement was of an artefact.** §AU and §AV counted words in `articles/<slug>/index.html`. That file is tracked, looks like the page, and is **not what the reader receives**. `migration/page-ownership.json` marks **52 of the tree's 85 tracked HTML files** `owner: astro, status: production-dist`, and `copy-legacy-to-dist.js` skips exactly those routes:
+
+```js
+function shouldSkipLegacyFile(srcAbs, astroRoutes) {
+  const route = routeForFile(srcAbs);
+  return astroRoutes.has(route);        // -> stats.skippedAstroOwned
+}
+```
+
+All five pages §AU/§AV measured are in that set:
+
+```
+articles/dzhon-gill-chast-4-ekzeget/index.html                     delivered=NO
+articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/index.html    delivered=NO
+articles/krajne-li-isporcheno-serdce/index.html                    delivered=NO
+articles/dzhon-gill-spravochnik/index.html                         delivered=NO
+articles/20-antisovetov-pastoru/index.html                         delivered=NO
+```
+
+The reader gets the Astro route built from `src/pages/**` and its components. So the honest statement of what §AU measured is: **a tracked build artefact that is never copied into `dist`.** The finding happened to survive (§AW4), but the measurement was of the wrong object, and I did not catch it for two waves.
+
+**§AW2. Where the delivered number actually lives.** Not in the MDX frontmatter the gate reads as canonical. It is baked into an inline script in the page head:
+
+```js
+window.SITE_CONFIG = {
+  version: 1781282355,
+  ...
+  page: {
+    type: 'article',
+    id: 'dzhon-gill-1697-1771',
+    title: 'Джон Гилл (1697–1771): доктор Многотомный',
+    section: 'Биографии служителей',
+    readingTime: 71,
+    wordCount: 4060
+  },
+```
+
+**`readingTime` and `wordCount`, in one object, ten lines apart.** The route profile confirms the split: `hasMDX: false`, `contentSourceMode: astro-native-entry`, `mdxStatus: reference-only`, `legacyStatus: reference-only`. The MDX is a reference copy. The gate treats it as the source of truth.
+
+**§AW3. The data that catches the error is already on the page.** Dividing a page's own `wordCount` by the tree's own 180 wpm constant:
+
+```
+page head (declared)                          rt  wordCount  ->мин   ratio
+GillPart1PageHead.astro                       32       5615     32    1.00
+GillPart2PageHead.astro                       39       6784     38    1.03
+GillPart3PageHead.astro                       54       9365     53    1.02
+GillSpravochnikPageHead.astro                  8       1597      9    0.89
+krajne/KrajnePageHead.astro                   41       8162     46    0.89
+antisovetov/AntisovetovPageHead.astro         67      13321     75    0.89
+GillPart4PageHead.astro                       71       4060     23    3.09  <-- self-contradicting
+```
+
+Nine page heads in the tree declare both numbers. **Eight agree with themselves; one does not, and it is the same page.** No script in `scripts/` performs this division — `grep` for `wordCount` finds fourteen files that *measure* words and none that compares a word count to a declared reading time. The comparison is three characters of arithmetic, and the two operands already sit in the same object literal.
+
+**§AW4. §AU survives the switch; §AV partly does not.** Measuring the **delivered** component prose instead of the artefact:
+
+```
+delivered page                                 rt  wordCount  mb/180  ratio
+dzhon-gill-chast-1-chelovek                    32       5615      27   1.19
+dzhon-gill-chast-2-uchenyi                     39       6784      41   0.95
+dzhon-gill-chast-3-nasledie                    54       9365      54   1.00
+dzhon-gill-chast-4-ekzeget                     71       4060      23   3.09
+dzhon-gill-spravochnik                          8       1597      16   0.50
+rimlyanam-7-veruyushchiy-ili-neveruyushchiy    45          —      22   2.05
+krajne-li-isporcheno-serdce                    41       8162      53   0.77
+20-antisovetov-pastoru                         67      13321      84   0.80
+```
+
+`ekzeget` is **3.09×** on the delivered page too — §AU's finding is real and stronger than stated, because now it is the page, not a file. But §AV's headline — «5 of 9 parts off by more than 20 %» — **does not survive**. Three of those five (`krajne` 41/56→41/46, `20-antisovetov` 67/84→67/75, `spravochnik` 15/12→8/16) were artefacts of counting a non-delivered file with no readable `<main>`; measured on the delivered page against each page's own `wordCount`, they are within 20 %. What survives is three different things: `ekzeget` at 3.09×, `rimlyanam` at 2.05× (no `wordCount` declared at all), and `spravochnik`, which **declares two different numbers on one page** — 8 in its own `SITE_CONFIG` and 15 in the series rail that the same page renders (measured 16). §AV's count was right about the artefact and wrong about the reader; the correction is smaller and sharper.
+
+**§AW5. The gate was listening to the wrong witness.** `gill-reading-time-canonical-audit.js` takes its canonical from `src/content/articles/*.mdx`, which the route profile marks `mdxStatus: reference-only` on these very routes. It then cross-checks `series.json`, `links-graph`, `search-manifest` and the six legacy pages — and for the legacy pages it correctly prints «legacyStatus=reference-only; canonical enforced through native/data sources» and enforces nothing. So the gate is precise about its sources and has picked, as its canonical, a file the route has explicitly demoted to a reference. **§AU's «it proves propagation, not truth» was too generous: the thing whose propagation it proves is itself marked non-authoritative.**
+
+**§AW6. One of the three gates is not in the chain.** `article-native-contract-audit.js` does count words (`wordCount(bodyHtml(html))`) and compares them to an immutable baseline floor — propagation from a baseline, still not arithmetic against `readingTime`. And it is not reachable: `grep` for it in `package.json` and in `deploy.yml` returns **0**. A gate that measures words and could have caught this exists, is neither wired nor arithmetical.
+
+**§AW7. What this is not.** Not a claim that the Astro page differs from the tracked file in layout or content beyond prose count. Not a claim about which file *should* be canonical — that is an owner decision about the migration lane. And not a retraction of §AV's structural finding: **five policy scripts still exist and still are in no branch main can see.** What is corrected is the table, and I would rather publish the correction than the count.
+
+**§AW8. Twenty-fifth form.** §AP a rule that cannot fail · §AQ a mode nobody requests · §AR a check that skips its subject · §AS a check that reads text instead of code · §AT an expectation edited to match the defect · §AU a gate that verifies agreement among copies of a number · §AV a repair that exists where main cannot see it · **§AW: the auditor measured a file that is never delivered, and the two numbers that would have caught the error sat ten lines apart in the same object literal — because a check that compares a thing to a *copy* of itself will never look at the *second* number in the room.**
+
+**§AW9. Reproduce.** `evidence/delivered-page-truth.txt`. Gate **29** of `evidence/verify-all.sh` (`delivered-page-truth.py`) reads the ownership map, asserts that the measured pages are *not* delivered, measures the component prose of eight pages, runs the self-check across all nine page heads that declare both numbers, and refuses in three proven ways: removing the ekzeget page → `REFUSED: … the arm cannot speak about the finding it exists for`; forcing every page into contradiction → `control E … BROKEN (9 of 9)`; and the tree-wide self-check must find strictly between zero and all. Gate 28 now prints its own scope, because a table without its scope is how this happened. `verify-all.sh` **31/31 PASS, 0 skipped**.
