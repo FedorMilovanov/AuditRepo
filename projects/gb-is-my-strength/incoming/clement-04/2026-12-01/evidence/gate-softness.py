@@ -293,6 +293,12 @@ def main(argv=None) -> int:
             'scheduled_job_is_soft':
                 'auditrepo-deep-audit.yml runs validate_audit_repo.py without '
                 'AUDITREPO_CHANGED_PATHS_FILE, so the weekly scan uses the soft rule',
+            'counting_rule':
+                'a date-named off-layout directory and the single markdown inside it are '
+                'the same surface, not two: count the container or count the file, never '
+                'both. With the container counted the branch total is 177 surfaces for '
+                '103 scanned; on origin/main it is 176 for 102 (41.5% unread on the '
+                'branch, 42.0% on main by the same rule)',
             'third_shape':
                 'markdown placed directly in incoming/ is never read by any anchor '
                 'rule: neither the 103 scanned date dirs nor the 8 off-layout dirs '
