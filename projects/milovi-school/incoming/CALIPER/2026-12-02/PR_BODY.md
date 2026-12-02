@@ -1,0 +1,68 @@
+# CALIPER — Milovi Cake wave 1 + Milovi School wave 2
+
+Independent audit passes by **CALIPER** in the MILOVI GALAXY OMEGA wave. Both packages are anchored to the SHA their production release endpoint reported on 2026-12-02, so each claim is about the code that is actually live — not about an older or newer HEAD.
+
+## What is in this PR
+
+### Wave 1 — `FedorMilovanov/Milovi_Cake` @ `c02678ae` (= live `milovicake.ru/release.json`)
+
+`projects/milovi-cake/incoming/CALIPER/2026-12-02/` — `README.md`, `REPORT.md`, `PR_BODY.md`, `data/asset-revision-consent-only.json`
+
+| ID | Class | One line |
+|---|---|---|
+| CALIPER-MC-01 | BUG | First visit stores `denied` before any choice and the dialog reports «Аналитика отключена» — a decision the visitor never made. |
+| CALIPER-MC-02 | NECESSARY IMPROVEMENT | The auto-opened consent sheet covers the hero on `/svadebnye-torty/` and locks scrolling, while nothing is loaded before consent. |
+| CALIPER-MC-03 | BUG + SYSTEM ROOT | `meta keywords` and 68 of 125 visible city chips are generated from the accusative city form → «Бенто торт в Гатчину» on all 14 suburb pages; one field in `_cities.csv`. |
+| CALIPER-MC-04 | SYSTEM ROOT | The consent loader is unversioned on all 30 pages, so the asset→revision invariant and both of its gates cannot fail — proven by mutation (`audit.py` and `release_contract.py` exit 0 on a fabricated revision). |
+| CALIPER-MC-05 | NECESSARY IMPROVEMENT | `/meringue-roll/` FAQ summary is 312×22 px, the smallest full-width control; spacing-exempt, so not a WCAG 2.5.8 violation. |
+
+### Wave 2 — `FedorMilovanov/Milovi_School` @ `9a0b52e` (= live `french.milovicake.ru/release.json`)
+
+`projects/milovi-school/incoming/CALIPER/2026-12-02/` — `README.md`, `REPORT.md`, `data/browser-matrix.json`, `data/anchor-table.json`, `shots/` (5 captures, each with a sha256 sidecar)
+
+| ID | Class | One line |
+|---|---|---|
+| CALIPER-MS-01 | BUG + SYSTEM ROOT | `.cat-img-card-lux` uses `content-visibility: auto` with `contain-intrinsic-size: 1px 340px`; the real card is 170–238 px below 1024 px, so `/#categories` shrinks by 104–414 px the first time it renders. `#archive` then lands up to 211 px past its target, and the card eyebrow badges measure **0 % visible** at ≤ 390 px. |
+| CALIPER-MS-02 | BUG | The fixed mobile dock covers the hero's only primary CTA **79 %** at 375×667 (iPhone SE class). A real touch at the CTA's lower fifth hits the dock's `/#categories` link instead. |
+| CALIPER-MS-03 | BUG | The first-visit consent panel covers **100 %** of the mobile dock, has no Escape, no close control and no focus trap — Tab walks straight into the page behind it. The panel text promises that refusal «не ограничивает чтение, поиск и сохранение материалов», while five dock destinations are unreachable until a choice is made. |
+| CALIPER-MS-04 | NECESSARY IMPROVEMENT | 0 local `.woff2`, 169/172 pages depend on `fonts.googleapis.com`. With fonts blocked the hero H1 grows 226 → 358 px of ink and is clipped by 54 px at 320 px. Not a privacy contradiction — `/privacy/` discloses the Google Fonts requests explicitly. |
+| CALIPER-MS-05 | NECESSARY IMPROVEMENT | Consent settings pill is hidden below 1024 px, so withdrawing consent on a phone is a three-tap Menu → Privacy detour. |
+| CALIPER-MS-06 | BUG (copy) | The home marquee spells one chef «Николя Пасьелло»; `categories.ts`, 4 articles and every JSON-LD say «Николя Пачелло» (265 occurrences). |
+| CALIPER-MS-07 | SYSTEM VERIFICATION LANE | Every browser gate samples 390×844 (plus desktop). That is why MS-01…MS-04 shipped green — all four live at 320–375 px wide or 568–740 px tall. |
+
+## What was confirmed healthy (do not "fix")
+
+**Cake:** canonicals/OG/titles/descriptions/sitemap/robots, JSON-LD honesty (no invented ratings, offers or availability), address-phone-price consistency across 27 pages, all 14 suburb prices vs `_cities.csv`, cache-bust for every versioned asset, link depth, the zero-third-party surface except SRI-pinned Swiper on `/gallery/`, the consent gate itself (0 GA/YM requests before `granted`), horizontal layout at 390/1440 on 18 routes, WCAG 2.5.8 spacing (0 violations over 8 routes), `/svadebnye-torty/` AI-visualisation labelling.
+
+**School:** 172 pages / 158 article routes build clean; `check`, `lint`, `audit:content`, `audit:site`, `audit:build`, `audit:privacy` green; SEO audit 31 030 checks over 168 indexable pages; 0 duplicate titles/descriptions, 0 missing canonical/H1/JSON-LD; sitemap `lastmod` only where a real `dateModified` exists; no `meta keywords`; 0 third-party runtime beyond Google Fonts; 0 analytics before `granted` and — unlike Cake — **no** consent pre-attribution (`readChoice()` returns `null`, nothing is persisted on open); service worker correctly ignores cross-origin font requests; 0 horizontal overflow, 0 WCAG 2.5.8 violations, CLS 0.0000–0.0006, LCP 124–172 ms local.
+
+## Withdrawn from my own earlier notes
+
+**Cake:** 1587 px "overflow" (carousel strip), 16 "broken" images (`data-src` slides), "sub-44 px tap targets".
+
+**School:** hero H1 negative line gap "clipping" (it is a `margin-top: -0.04em` design overlap that does not collide — the ink difference is a webfont-fallback effect, reported as MS-04), "`#archive` needs `scroll-margin-top`" (the miss is a consequence of MS-01, and `html { scroll-padding-top }` is already present), consent pill vs. scroll-to-top collision (the pill is on top and the button keeps a tappable band), missing intrinsic image dimensions (the gateway carries `width`/`height`, cards use aspect boxes, measured CLS ≈ 0), "158 `/materials/` images without dimensions", the `canon-research-timeline` "next work's name" label bug (rows pair correctly — `src/data/canon-research.ts` and geometry agree), `/canon/` 360 px overflow (a legitimate horizontal scroll container), and a programmatic-focus artefact that looked like the article action row being permanently hidden by the reading bar (real Tab presses scroll it into view; folded into MS-07 as a coverage gap, not a defect).
+
+## Validation
+
+Run locally on the branch, unpiped:
+
+```
+python3 scripts/validate_audit_repo.py            → AUDITREPO VALIDATION: PASS (exit 0)
+python3 scripts/check_auditrepo_structure.py      → PASS (exit 0)
+python3 scripts/check_artifact_admission.py ...   → PASS (exit 0)
+python3 scripts/check_matrix_coverage.py          → OK (exit 0)
+```
+
+School gates at the audited anchor (node 22.23.4, Python deps on `PYTHONPATH`):
+
+```
+npm run check / lint / audit:content / audit:site / audit:build / audit:privacy   → exit 0
+npm run audit:seo   → 31030 checks across 168 indexable pages and 158 articles
+npm run audit:source-links[:strict]                                              → NOT RUN (sandbox has no egress to the 158 citation hosts)
+```
+
+`audit:source-links` is therefore **not** claimed green in this PR, and §7 of the School report states that gap explicitly.
+
+## Scope discipline
+
+No MASTER row, no `WORK_QUEUE.md` entry and no Product file was changed. `verified/MASTER_BUG_MATRIX.md` for both projects is untouched; §6/§7 of each `REPORT.md` lists the exactly-shaped integration proposals, in priority order, for the authorised writer. Nothing in either package is a second witness for itself: every finding is marked single-witness and needs an independent angle before it can enter MASTER.
