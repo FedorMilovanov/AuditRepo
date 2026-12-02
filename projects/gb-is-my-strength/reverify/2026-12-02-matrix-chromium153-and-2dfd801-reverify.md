@@ -56,3 +56,22 @@
   - `404.html` Sepia contrast verified **`5.32:1` PASS** in Chromium 153 on the exact production file.
   - `09f060445` live `gospod-bog.ru` witnesses (`46884634022` Diotrophes & `46884633931` 73-route mobile PDF) and `2dfd80191` CI checks (`G3/JOURNAL real PDF A4/Letter JS/noJS`, `production-like-contract`) confirmed `success`.
 - **Sole remaining local build gap:** Sandbox Node is `v22.22.3` while `astro@7.4.12` requires `Node >=22.23.4` (`astro build` for built-HTML routes). Everything else (39-row source + contract + live Chromium `153.0.8010.0` CSS/JS/static-HTML + GitHub Actions check-run witnesses) is closed at `2dfd80191`.
+
+---
+
+## 4. Peer Cross-Check vs PR #617 Wave 4 (`6374fda`) on `2dfd80191`
+
+1. **`SYS-FAQ-COLLAPSED-FOCUS-EXPOSURE` (Refutes PR #617 Wave 4 #14 no-JS claim by Chromium 153 execution):**
+   - PR #617 Wave 4 #14 inspected `css/site.css:388` (`.faq-accordion__item:not(.open):not(.is-open) .faq-accordion__body { max-height:0; grid-template-rows:0fr }`) and concluded that without JS every answer stays `0fr`.
+   - **Verified on actual Antisovetov cascade (`AntisovetovBody.astro:2,6` -> `SeriesReaderChrome.astro:69` -> `ReaderActionsRuntime.astro:37` static import of `src/runtime/article-capabilities.css`):** `article-capabilities.css:125–137` (`0,5,0` `.faq-accordion .faq-accordion__item > .faq-accordion__q[data-gb-faq-static]:disabled + .faq-accordion__body`) overrides `css/site.css:388` (`0,3,0`).
+   - **Chromium `153.0.8010.0` (`javaScriptEnabled: false`, both `css/site.css` + `article-capabilities.css` loaded on the exact 7-item `AntisovetovBody.astro:868` DOM):** `a1Height = 986.09px`, `maxHeight = "none"`, `gridTemplateRows = "986.094px"`, `pointerEvents = "auto"`. With `javaScriptEnabled: true`, `installArticleFaqAccordions()` collapses to `0px` with `inert: true` (`aria-expanded="false"`) and opens on click (`825.02px`, `inert: false`). Verdict stays **`FIXED-CANDIDATE`** (no no-JS collapse regression; full built-route verification awaits Node `>=22.23.4`).
+2. **`SYS-READER-PRINT-ACTION-LABEL-SEMANTICS` (Nuance on PR #617 Wave 4 #3):**
+   - `reader-actions.js` (`readPdfArtifact`, `exportCommands`, `initializeExportTriggers`) does implement the `Скачать PDF` / `Распечатать` menu and rewrites `aria-label`/`title` to `'Скачать или распечатать'`, **however**:
+     - `prepareReaderPdfProjection` / `injectReaderPdfMetadata` is invoked **only** in `scripts/reader-pdf-projection-contract.mjs`, **not** in `package.json`, `scripts/build*`, `scripts/strangler*`, or `.github/workflows/deploy.yml` (`meta[name="gb-reader-pdf"]` is not emitted in production build), leaving the `"Скачать PDF"` item disabled (`"Файл пока не опубликован"`).
+     - `GillSeriesRail.astro:240` retains `data-tip="Скачать"` at runtime (`printDataTip: "Скачать"` in Chromium 153), and SSR markup retains `"Скачать страницу"` / `"Скачать PDF"` before JS hydration.
+3. **`SYS-SCRIPTURE-EXACT-DESTINATION-REACHABILITY` (Independently confirmed PR #617 Wave 4 #7 by execution):**
+   - Recount of `data/scripture-search-index.json`: `1,389` references, `3,550` occurrences, `1,620` `anchor: null` (`45.6%`), `803` first-record unanchored, `519` all-unanchored, `375` mixed.
+   - `evreyam:6` («Евреям 6»): `21` occurrences, indices `0–5` are `{ url: "/", anchor: null }`, first anchored is index `10`; `js/search.js` (`__gbScriptureOccurrenceItem` / `__gbRenderExactScripture`) tags all entries `["Точное вхождение"]` in source order.
+4. **`SYS-READER-PROJECTION-SPEAKABLE-AUTHORITY-OVERWRITE` (Confirmed PR #617 Wave 4 #16):**
+   - `GillPart[1-4]PageHead.astro` (`:138–140`) still emit `".summary-card"` and `"[data-speakable]"`, alongside `HermenevtikaBody.astro:80`, `KodDaVinchiSectionSummaryTitleAuto.astro:7`, and `KrajneBody.astro:16`.
+
