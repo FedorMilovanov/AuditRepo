@@ -260,6 +260,20 @@
      "text": "<p>Раз сердце — весь внутренний человек, то и вера живёт не в одном рассудке, а в сердце. «Сердцем веруют к праведности»"
     }
    ]
+  },
+  {
+   "id": "C4-13",
+   "file": "src/pages/articles/lot-i-sodom/index.astro",
+   "lines": [
+    27
+   ],
+   "verdict": "строка 27 — <span data-pagefind-meta=\"author\" hidden>Фёдор Милованов</span> без роли; область расширена до 8 файлов (см. row-locator-verification.json)",
+   "at_e52ae5a4": [
+    {
+     "line": 27,
+     "text": "<span data-pagefind-meta=\"author\" hidden>Фёдор Милованов</span>"
+    }
+   ]
   }
  ],
  "repo_side": [

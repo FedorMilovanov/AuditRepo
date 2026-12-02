@@ -124,8 +124,8 @@
   },
   {
    "id": "C4-13",
-   "what": "`pagefind`-автор без роли",
-   "locator": "`lot` (LotPageHead)",
+   "what": "`pagefind-meta=\"author\"` без роли: 8 файлов-поверхностей, не один маршрут",
+   "locator": "`src/pages/articles/lot-i-sodom/index.astro:27`",
    "tier": "T1",
    "bucket": "**новый кандидат**",
    "peer": "—",
