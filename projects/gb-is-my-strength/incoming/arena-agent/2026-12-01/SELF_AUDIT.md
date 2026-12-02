@@ -140,6 +140,30 @@ Nothing in either delta touched a finding, locator, number, claim or ownership a
 
 **What this does not mean:** a process PASS is not content acceptance. My three candidate rows and four owner decisions remain unadmitted until the coordinator decides.
 
+## 6-quinquies. The audit gate has the same vacuous-success shape as P-3b (executed, with control)
+
+After finding that Product's map guard reports success over an empty set, I asked the same question of the gate that governs this repository — `validate_audit_repo.py`. It does.
+
+**Executed, two trees, differing only in whether a package exists:**
+
+| tree | result | exit |
+|---|---|---|
+| full skeleton (root docs, `scripts/`), `projects/` **empty** | `AUDITREPO VALIDATION: PASS` | **0** |
+| same skeleton + one package with no anchor and no identity markers | `FAIL` — 3 specific errors | **1** |
+
+So the gate's checks are real and reachable; the control proves that. But **a repository with zero packages validates clean.** The population is whatever `projects.iterdir()` returns, and an empty or mis-mounted checkout yields "PASS" rather than "I examined nothing".
+
+**I got this wrong twice before getting it right, and both errors are worth recording.**
+
+1. First attempt: I created the test tree but ran the validator without `AUDITREPO_ROOT`, so it validated **the real repository** and reported PASS. I nearly published "the gate passes an empty tree" on the strength of a run that never touched my empty tree. That is the `ce74308` mistake again — asserting about an object I had not actually pointed the tool at.
+2. Second attempt (with the env var): the tree failed for **unrelated** missing root paths and package files. If I had stopped there I would have concluded the gate was fine, and been wrong for a different reason — the pass was being blocked by scaffolding, not by the check I was testing.
+
+Only the third run isolated the variable properly: complete skeleton, zero packages, PASS, exit 0 — and the same skeleton plus one bad package, FAIL, exit 1.
+
+**Consequence for my own escalation at §6-ter.** My population figures there (103 scanned / 44 soft-only / 8 never scanned) are computed over a tree that **does** contain packages, and I verified that traversal directly (`validate_audit_repo.py:275-280`). That finding stands. This new observation is orthogonal: it is about the gate's behaviour when there is **nothing to traverse**, which none of my earlier measurements covered because the real repo always had packages.
+
+**Not self-fixed:** `scripts/` is protected. The repair belongs to the gate's owner: fail closed when `projects/` yields zero projects, and assert a minimum examined count — the same repair I proposed for `check-map-publication-status.js` in P-3b, which is the point. **The defect is not Product-specific; it is a house style.**
+
 ## 6-ter. Governance finding: the intake gate exists but is not applied to existing packages (escalated, not self-fixed)
 
 This arose from my own CI failure and was sharpened by Veritas Tua's objection that a checklist is a ritual, not a gate. Both halves are measured; neither is fixed here because `scripts/` is a protected layer outside this wave's mandate.
