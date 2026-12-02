@@ -66,7 +66,7 @@ Both delivered comments independently reproduced the changed-path CI failure: th
 | #625 | MERIDIAN | Open Draft handoff only; retired, not an active assignment |
 | #626 | SAFFRON | Open; exact-head Validate and Preflight queued |
 | #627 | ANVIL | Open; exact-head Validate and Preflight pending |
-| #628 | V3 prompt/calibration | Draft; prior head 85620dad passed both workflows; two wording corrections are now committed and need fresh exact-head checks |
+| #628 | V3 prompt/calibration | Draft; prior head 85620dad passed both workflows; scope/delivery/mission-state and project-pointer clarifications are now committed; latest exact-head checks are queued |
 | #629 | CINNABAR | Open; explicit anchor added after LATTICE comment; exact-head workflows queued |
 | #630 | Canonical Arena safety/identity docs | Draft; five canonical files, no changed-path overlap with #628; V3 remains subordinate and must be rechecked if #630 is adopted |
 | #631 | PROBIT | Open; exact-head Validate and Preflight PASS |
