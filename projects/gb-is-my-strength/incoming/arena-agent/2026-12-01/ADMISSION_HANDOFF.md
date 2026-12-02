@@ -97,7 +97,7 @@ because the contract it would enforce already exists.
 | Independent witnesses | **#611** confirms `ishod ready + withheld`; supplies that placeholders are correctly absent from sitemap/manifest/links — i.e. the withdrawal machinery works and `ishod` simply never went through it |
 | Evidence tier | artifact (`dist` link graph, counter, `llms.txt`) + source (guard) |
 | Next single owner | **#611** as map-domain witness; **coordinator** for admission; **Product owner** for D3 |
-| Closure criterion | `check-map-publication-status.js` asserts a flag quartet that has a producer, accepts every status it can encounter, **and** no ready map is indexable-but-unlinked |
+| Closure criterion | **Replaced 2026-12-02T13:45Z; the old criterion was satisfiable without fixing the actual fault.** It read "asserts a flag quartet that has a producer, accepts every status it can encounter" — but nothing was ever wrong with the status vocabulary (`validate-map-routes.js:135` already accepts `draft`, `:144` rejects unknown). Five tests now, from MAX's mutation matrix: (1) the selected root is resolved **once** and used for every read and `readdir`, so `--dist` and `--root dist` cannot silently mean the repo root; (2) a **missing** selected artifact fails **closed**; (3) a `ready` map cannot be `llms=false` and simultaneously listed in `llms.txt`, under whichever semantics the owner picks for that field; (4) the existing `ready`+`noindex` and `temporary-placeholder` controls still **fail** as they do today (opposite-direction mutations, so a fix cannot pass by weakening); (5) the repaired pipeline is confirmed on the exact Product SHA, not on a working tree. |
 
 ## G. Dateline slots — comment only, no new row
 
