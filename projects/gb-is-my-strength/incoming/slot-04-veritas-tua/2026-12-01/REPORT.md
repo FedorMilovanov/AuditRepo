@@ -815,7 +815,7 @@
 | `cross-agent-reconciliation-2026-12-01.txt` | сверка с PR #606/#607/#611/#613: что подтверждено, что дубль, что ложное совпадение, кто следующий владелец; отзыв под-утверждения о порядке `series.json` | — |
 | `corpus-gate-blindness.txt` | экзекуция: починка 23 слов и внесение порчи в Ин 3:16 на копии Product, прогон настоящих гейтов, перебор `package.json` и `.github/workflows` на вызов регрессионного теста, прогон `mixed-script-tokens.js` по повреждённым строкам | воспроизводится на копии Product |
 | `resolver-output.txt` | вывод штатного `createPublicSynodalResolver` на 6 стихах | `node`-проба |
-| `checkquotes.py`, `synodal.py` | цитатный аудит: 134 → 109/25/0 | `python3 checkquotes.py <extracts>` |
+| `checkquotes.py`, `synodal.py` | цитатный аудит: 134 → 109/25/0. **§AH:** цифры воспроизводимы только при наличии файлов извлечений, которых в пакете нет; без аргументов скрипт **раньше** печатал `TOTAL 0 OK 0 FAIL 0` и выходил с 0 — «ноль цитат» читался как «все цитаты верны». Теперь отказывает (код 2), фиксированные FAIL дают код 1, а импорт берётся из пакета, а не из `/tmp/gbs-audit` | `python3 evidence/checkquotes.py <extracts…>` (из корня Product) |
 | `atomic-citation-parens.txt` | 48 несбалансированных спанов с номерами строк | — |
 | `standalone-conjunction-lines.txt` | 7 сиротских союзов с контекстами | — |
 | `lowercase-bold-paragraphs.txt` + `.py` | 14 абзацев со строчной после двоеточия — проверено и **снято** как не-дефект (см. §D-6) | — |
@@ -1210,3 +1210,37 @@ It **fails** on `SOURCE-MISSING` (a route whose source is gone — real, and fat
 **§AG4. The scope of this withdrawal.** Nothing in the package's main finding used `sweep.py`: the 25 verses come from `surface-glyph-scan` and the shipping rule, the population from `gate-population`, the ids from the id gate. This row was a supporting inventory line — exactly the kind that is written once, believed forever, and never run again.
 
 **§AG5. The rule, ninth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF an executable that cannot return non-zero is not a check. **§AG: a printed number that no one can re-run is a quotation, not a result — and a summary sentence must inherit the SCOPE of the instrument it summarises, not only its digits.**
+
+---
+
+## §AH — The quote audit named an instruction that could not be followed
+
+**§AH0. The row.** `| checkquotes.py, synodal.py | цитатный аудит: 134 → 109/25/0 | python3 checkquotes.py <extracts> |`. Everything a reader needs is in that line except the one thing that makes it runnable: `<extracts>` was never shipped, never described, and does not exist in the package.
+
+**§AH1. Three defects, each measured.**
+
+- **(a) The import path was a scratch directory.** `sys.path.insert(0, '/tmp/gbs-audit')` — which does not exist — while `synodal.py` is shipped **beside** the file. The program could only have run on the author's machine, on the day it was written. Fixed to import from the package.
+- **(b) No arguments read as a clean audit.** From the Product root: `TOTAL 0  OK 0  FAIL 0  NODATA 0`, **exit 0**. Zero quotes, zero failures, success. §AD in the document layer: the count is right and the sentence it invites is false. Now **refuses** with exit 2.
+- **(c) A file with no quotations proved nothing either** — same emptiness one level in. Also exit 2. And the verdict now reaches the status: `FAIL 1 → exit 1`.
+
+**§AH2. The inputs can now be produced.** `--extract` walks `src/content/articles`, so the program no longer needs files that were never shipped:
+
+```
+$ checkquotes.py --extract /tmp/ex.txt   ->  extracted 71 article files
+$ checkquotes.py /tmp/ex.txt             ->  TOTAL 313  OK 228  FAIL 85   exit 1
+```
+
+**§AH3. And the numbers do not match the published ones — stated plainly.** 313/228/85 is not 134/109/25. The published figures came from extract files that no longer exist, over a corpus I cannot reconstruct («site-wide по моим 16 + все распакованные тексты»). So **134 → 109/25/0 remains a quotation from a run I cannot reproduce**; it is not restated as a result. What I can stand behind is 313/228/85 on 71 article files — and that FAIL class is dominated by comparison artifacts, sampled four:
+
+```
+«Для чего вы помышляете в сердцах ваших?»  vs  «для чего так помышляете…»   wording, ref right
+«судит помышления и намерения сердечные»   vs  «судит намерения и помышления» word order swapped
+«Величит душа Моя Господа»                 vs  «величает душа моя Господа»   inflection
+«Человек смотрит на лицо»                  vs  «человек смотрит на лице»     one letter
+```
+
+A FAIL here means «the automated comparison did not match» — which is what §E already said about its own 25 («22 — не дефект»). **The ratio, not the count, is the finding.**
+
+**§AH4. What was not done, and why.** I did not adjudicate all 85 by hand this wave. The published 25 were adjudicated against a corpus I no longer have; adjudicating a **different** 85 and presenting it as the same audit would be the §AG error with extra steps. The claim is now scoped: the tool runs, refuses empty input, and reports 313/228/85 on this anchor with the artifact caveat.
+
+**§AH5. The rule, tenth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations. **§AH: an instruction that cannot be followed is not documentation. If the reader cannot produce the input, the sentence is a memory of a run — and the honest repair is to make the input producible, then publish what the producible run says, even when it disagrees with the number already in print.**

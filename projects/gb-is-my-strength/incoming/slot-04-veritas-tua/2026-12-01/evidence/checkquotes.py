@@ -1,5 +1,12 @@
 import re,sys,os
-sys.path.insert(0,'/tmp/gbs-audit')
+import os as _os
+# THE IMPORT PATH WAS A SCRATCH DIRECTORY. `/tmp/gbs-audit` was where this run
+# happened to keep synodal.py; it does not exist on any later machine, so this
+# file could not be run by anyone but its author on the day it was written —
+# while REPORT.md advertised `python3 checkquotes.py <extracts>` as the way to
+# reproduce «134 -> 109/25/0». synodal.py is shipped beside this file; use it.
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+sys.path.insert(0, _HERE)
 from synodal import *
 BOOKREF={
 'Быт':'GEN','Исх':'EXO','Лев':'LEV','Числ':'NUM','Втор':'DEU','Нав':'JOS','Суд':'JDG','Руфь':'RUT',
@@ -28,6 +35,45 @@ def quotes(t):
         yield m.group(1).strip(), m.group(2).strip()
 if __name__=='__main__':
     tot=ok_=fail=miss=0
+    # AN EMPTY INPUT IS NOT A CLEAN AUDIT (§AD, in the document layer). With no
+    # arguments this loop ran zero times and printed
+    #     TOTAL 0  OK 0  FAIL 0  NODATA 0
+    # then exited 0 — indistinguishable from «every quotation checks out».
+    # The count is right and the sentence is false; that is the whole family.
+    # --extract: build the input this program needs, from the Product tree.
+    # The published figures (134 -> 109/25/0) were computed from extract files
+    # that were never shipped, so the instruction `python3 checkquotes.py
+    # <extracts>` pointed at something the reader did not have. Rather than
+    # restate a number nobody can re-run (§AG), the program can now PRODUCE its
+    # own input from the audited slot articles.
+    if sys.argv[1] == '--extract':
+        out = sys.argv[2] if len(sys.argv) > 2 else 'extracts.txt'
+        targets = []
+        for root in ('src/content/articles', 'articles'):
+            if _os.path.isdir(root):
+                targets += [ _os.path.join(root, f) for f in sorted(_os.listdir(root))
+                             if f.endswith(('.mdx', '.md', '.html')) ]
+        n = 0
+        with open(out, 'w', encoding='utf-8') as fh:
+            for t in targets:
+                try:
+                    fh.write(open(t, encoding='utf-8', errors='ignore').read())
+                    fh.write('\n')
+                    n += 1
+                except OSError:
+                    pass
+        print(f'extracted {n} article files -> {out}')
+        if n == 0:
+            print('REFUSED: no article sources found; run from the Product root.')
+            sys.exit(2)
+        sys.exit(0)
+    if len(sys.argv) < 2:
+        print('REFUSED: no extracts given, so nothing was audited.')
+        print('  usage: python3 checkquotes.py <extracts-file> [...]')
+        print('  For this package the published run used the slot extract files;')
+        print('  without them this program cannot restate 134 -> 109/25/0, and it')
+        print('  will not print a zero that reads like agreement.')
+        sys.exit(2)
     for f in sys.argv[1:]:
         t=open(f).read(); print('=====',os.path.basename(f))
         for q,ref in quotes(t):
@@ -44,3 +90,12 @@ if __name__=='__main__':
             elif texts: fail+=1; print(f'  FAIL  [{ref}] «{q[:110]}»'); print(f'        SYNO: {texts[0][1][:260]}')
             else: miss+=1; print(f'  [no-data] [{ref}] «{q[:70]}»')
     print(f'\nTOTAL {tot}  OK {ok_}  FAIL {fail}  NODATA {miss}')
+    # A FILE THAT YIELDED NO QUOTATIONS ALSO PROVES NOTHING. This is the same
+    # emptiness question one level in: the argument was present, the content was
+    # not.
+    if tot == 0:
+        print('REFUSED: the given files yielded zero quotations — nothing was '
+              'compared. This is not a clean result.')
+        sys.exit(2)
+    # Failures are the point of the audit; they must reach the exit status.
+    sys.exit(1 if fail else 0)

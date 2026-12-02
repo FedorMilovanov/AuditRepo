@@ -1947,3 +1947,78 @@ AG5. THE RULE, NINTH FORM. §Y comparison · §Z call form · §AA independent
 STATUS: Product read-only at b3b054c31 (corpus 759c5380ced6c54c). verify-all.sh
 8/8 PASS, 0 skipped. MASTER and scripts/ untouched. The withdrawn claim never
 supported a published finding.
+
+══════════════════════════════════════════════════════════════════════════════
+§AH  THE QUOTE AUDIT NAMED AN INSTRUCTION THAT COULD NOT BE FOLLOWED — AND ITS
+     ZERO READ LIKE AGREEMENT
+
+AH0. THE ROW. REPORT.md:
+        | checkquotes.py, synodal.py | цитатный аудит: 134 → 109/25/0 |
+          python3 checkquotes.py <extracts> |
+    Everything a reader needs is in that line except the one thing that makes it
+    runnable: `<extracts>` was never shipped, never described, and does not
+    exist in the package.
+
+AH1. THREE DEFECTS, EACH MEASURED.
+    (a) THE IMPORT PATH WAS A SCRATCH DIRECTORY.
+            sys.path.insert(0, '/tmp/gbs-audit')
+            from synodal import *
+        `/tmp/gbs-audit` does not exist. synodal.py is shipped BESIDE this file.
+        The program could only ever have run on the author's machine, on the day
+        it was written. Fixed to import from the package directory.
+    (b) NO ARGUMENTS READ AS A CLEAN AUDIT. Run from the Product root with no
+        extracts:
+            TOTAL 0  OK 0  FAIL 0  NODATA 0          exit 0
+        Zero quotes, zero failures, success. §AD in the document layer: the
+        count is right and the sentence it invites is false. It now REFUSES
+        with exit 2 and prints the usage.
+    (c) A FILE WITH NO QUOTATIONS PROVED NOTHING EITHER. Same emptiness one
+        level in: the argument was present, the content was not. Also exit 2.
+    And the verdict now reaches the exit status: FAIL 1 → exit 1.
+
+AH2. THE INPUTS CAN NOW BE PRODUCED. `--extract` walks `src/content/articles`
+    and writes a single corpus file, so the program no longer needs files that
+    were never shipped. Verified on the audited anchor:
+        $ checkquotes.py --extract /tmp/ex.txt
+        extracted 71 article files -> /tmp/ex.txt
+        $ checkquotes.py /tmp/ex.txt
+        TOTAL 313  OK 228  FAIL 85  NODATA 0        exit 1
+
+AH3. AND THE NUMBERS DO NOT MATCH THE PUBLISHED ONES — STATED PLAINLY, NOT
+    EXPLAINED AWAY. 313/228/85 is not 134/109/25. The published figures came
+    from extract files that no longer exist, over a corpus I cannot reconstruct
+    exactly (the report says «site-wide по моим 16 + все распакованные тексты»).
+    So:
+        - 134 → 109/25/0 remains a QUOTATION from a run I cannot reproduce;
+        - it is NOT restated as a result, and the REPORT row now says so;
+        - the numbers I can stand behind are 313/228/85 on 71 article files, and
+          the FAIL class is dominated by comparison artifacts, not errors —
+          sampled four:
+            «Для чего вы помышляете в сердцах ваших?» vs «для чего так
+             помышляете…» — wording differs, reference is right;
+            «судит помышления и намерения» vs «судит намерения и помышления» —
+             word ORDER swapped, same content;
+            «Величит душа Моя» vs «величает душа моя» — inflection, not error;
+            «Человек смотрит на лицо» vs «человек смотрит на лице» — one letter,
+             and the quote may be a paraphrase rendered as direct speech.
+          A FAIL here means «the automated comparison did not match», which is
+          what the package's own §E manual adjudication already said about its
+          25 («22 — не дефект»). The ratio, not the count, is the finding.
+
+AH4. WHAT WAS NOT DONE AND WHY. I did not adjudicate all 85 by hand this wave.
+    The published 25 were adjudicated (§E) against a corpus I no longer have.
+    Adjudicating a DIFFERENT 85 and presenting it as the same audit would be the
+    §AG error with extra steps. The claim is now scoped: the tool runs, refuses
+    empty input, and reports 313/228/85 on this anchor with the artifact caveat.
+
+AH5. THE RULE, TENTH FORM. §Y comparison · §Z call form · §AA independent
+    denominator · §AB status reaches the reader · §AC generated statements ·
+    §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no
+    check · §AG numbers nobody can re-run are quotations. §AH: an instruction
+    that cannot be followed is not documentation. If the reader cannot produce
+    the input, the sentence is a memory of a run — and the honest repair is to
+    make the input producible, then publish what the producible run says, even
+    when it disagrees with the number already in print.
+
+STATUS: Product read-only at b3b054c31 (corpus 759c5380ced6c54c). verify-all.sh
+8/8 PASS. MASTER and scripts/ untouched.
