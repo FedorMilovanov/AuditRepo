@@ -10,7 +10,7 @@
 - **COLLABORATION:** ONE_SHARED_GOAL по умолчанию; если несколько исполнителей, у каждого отдельный complementary bounded scope. INDEPENDENT_FINISH — только по решению владельца.
 - **SOURCE OF TRUTH:** актуальные Product AGENTS / project authority / DOC_MAP / MASTER и точные source/evidence anchors. Исторические calibration notes — контекст, не текущая истина.
 - **SCOPE / NON-GOALS:** перечислить конкретные строки MASTER, компоненты, claim IDs, маршруты, источники или release gates; явно исключить уже занятые owners и чужие lanes.
-- **METHOD REFERENCE:** по необходимости указать точный существующий prompt/protocol. Методический образец задаёт приёмы и доказательную планку, но не права, scope, роли или project decisions.
+- **METHOD / QUALITY REFERENCE:** по необходимости указать точный существующий prompt/protocol. Методический образец задаёт приёмы и доказательную планку, но не права, scope, роли или project decisions.
 - **WRITE AUTHORITY:** READ_ONLY по умолчанию; если нужен repair, указать единственную назначенную ветку/ref и разрешённые пути.
 - **DELIVERABLE / ACCEPTANCE:** таблица dispositions (confirmed / disproved / narrowed / duplicate / stale / unknown / HOLD), root-cause evidence, минимальный reproducible case, проверенный diff/patch и точные gates — только то, что соответствует назначенной миссии.
 - **DONE / STOP:** выбранный bounded scope проверен; существенные выводы имеют локаторы; отозванные claims сняты с действующих инструкций; оставшиеся HOLD имеют конкретное условие разблокировки.
@@ -21,7 +21,7 @@ AGENT N - VISUAL VERIFICATION
 
 - **MISSION FUNCTION:** REVIEWER или EXECUTOR — по фактической задаче.
 - **MISSION / OUTCOME:** проверить указанный пользовательский путь и связанные UI-состояния на реальном rendered interface; выявить визуальные, геометрические, структурные и интерактивные дефекты, затем выдать точные findings и при разрешении исправить подтверждённые причины.
-- **METHOD REFERENCE:** FedorMilovanov/gb-is-my-strength/docs/ATLAS-VISUAL-QA-MARATHON-PROTOCOL-2026-08-02.md. Перенести применимые четыре evidence-класса (structural, geometry, visual, interaction), macro/micro viewport coverage, edge sweep, inventory-based click/keyboard/touch и exact-head final gate. Не переносить map-specific географию, маршруты и гидрографию на другой продукт.
+- **METHOD / QUALITY REFERENCE:** FedorMilovanov/gb-is-my-strength/docs/ATLAS-VISUAL-QA-MARATHON-PROTOCOL-2026-08-02.md. Перенести применимые четыре evidence-класса (structural, geometry, visual, interaction), macro/micro viewport coverage, edge sweep, inventory-based click/keyboard/touch и exact-head final gate. Не переносить map-specific географию, маршруты и гидрографию на другой продукт.
 - **SCOPE:** указать конкретные страницы/компоненты/flows, viewport/theme/state и точный baseline.
 - **DELIVERABLE / ACCEPTANCE:** отдельно TECHNICAL PASS и VISUAL/ART PASS; реальные просмотренные screenshots, geometry/interaction evidence, findings с reproduction и точный tested SHA. Не выдавать один desktop screenshot или зелёный CI за полную визуальную приёмку.
 
