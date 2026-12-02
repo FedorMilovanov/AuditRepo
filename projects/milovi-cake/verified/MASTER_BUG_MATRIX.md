@@ -6,18 +6,19 @@
 
 | Field | Value |
 |---|---:|
-| Active work units | **1** |
-| Direct current defects | **0** |
+| Active work units | **2** |
+| Direct current defects | **1** |
 | Verified necessary improvements | **0** |
 | Narrowed residuals | **1** |
 | System verification lanes | **0** |
 | Owner decisions | **0** |
 | Closed/stale/duplicate/absorbed rows in MASTER | **0** |
 
-## CURRENT DEFECTS — 0
+## CURRENT DEFECTS — 1
 
-| ID | Current problem | Boundary |
-|---|---|---|
+| ID | Current problem | Boundary | Evidence |
+|---|---|---|---|
+| `MC-CATALOG-ATTR-ESCAPE-001` | Product `Пирожное "Павлова"` is interpolated unescaped into catalog `alt` and prev/next `aria-label` attributes: on `/` and all 14 suburb routes, three image alts and two arrow names truncate, and five stray `Павлова""` attributes appear per route. Visible `h3` stays correct. | Keep the repair in Product `js/main.js` attribute construction (`renderCatalog()` / `switchBentoTab()`): escape attribute values or build DOM safely, preserve visible copy/cart/Telegram/images, and add an attribute-integrity regression guard. Static first-party data means accessibility/DOM integrity, not demonstrated XSS. Open PR `#200` does not repair the sink. | [`verification 2026-12-02`](../verification/2026-12-02-sable-current-head/REPORT.md), [`intake`](../incoming/SABLE/2026-12-02/REPORT.md) |
 
 ## VERIFIED NECESSARY IMPROVEMENTS — 0
 
@@ -41,6 +42,8 @@
 |---|---|
 
 ## Current disposition
+
+The 2026-12-02 SABLE current-head pass at Product `c02678ae8229ccae88116e71231e2d97c0748b7b` admits one bounded direct defect, `MC-CATALOG-ATTR-ESCAPE-001`. Evidence is local rendered DOM on `/` and all 14 suburb catalogs plus exact source; production association is the successful exact-SHA Pages deployment and same served JS, not direct production DOM.
 
 The 2026-09-12 suburb sitemap-freshness root and `MC-WEBKIT-RESILIENCE-001` (closed across PRs `#107`, `#181`, and `#182` at `main@8c67865d37e79f2772558f90c231f3aa2d604fc5`) remain closed and absent from MASTER.
 
