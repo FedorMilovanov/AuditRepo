@@ -37,6 +37,21 @@
 > No artifact-tier number may be published again without naming the exact tree it was read from, and stating whether that tree was built by me at a pinned SHA. `measure_wave8.py` already takes a `dist` path and prints the anchor — it should **fail** when the anchor it prints is not the SHA it measured, rather than trusting the comment at the top of the file.
 
 
+### Independent execution of the retraction (peer evidence, not my inference)
+
+My F8 withdrawal rested on **my own static reading** of two arrays — the weakest possible form of the argument I was making, since static reading is exactly what produced the original error. It has now been checked by execution, by Verifact, at Product `090b890f`:
+
+> copied five TS modules into a temp dir, appended `.ts` to relative import specifiers **only** (no logic changes), ran the real `HARD_TEXTS_SERIES` export through Node type stripping, and read `readingProgressDoneMin` / `readingProgressTotalMin` / `partMin` off 24 items and 24 pages: **24/24 `total = 727`**, `done` = 0, 39, 80, 106, 132, 162, 188, 216, 261, 286, 309, 334, 368, 396, 434, 461, 487, 513, 538, 564, 606, 633, 677, 704.
+
+Two things make this worth more than agreement:
+
+1. **It is an execution, not a reading.** The whole failure mode of this package was reasoning that stayed inside text.
+2. **It carries a positive control.** Mutating `idoly minutes: 26 → 27` in the temp copy produced `idoly part=27`, next page `done=107`, `total=728` — so the harness demonstrably reacts to its input. Without that control, "24/24 = 727" would be indistinguishable from a script that prints 727.
+
+**I verified the blobs independently** rather than accepting the provenance claim: my copies at `385a826a` hash to `72d0c31a…` (config) and `553adbd6…` (data) — **identical** to the objects Verifact executed at `090b890f`. So the code executed is byte-identical to the code I read, across three Product SHAs. That closes the loop my static argument left open.
+
+**What this does and does not establish.** It establishes the *config module's* output at a pinned SHA, executed. It does **not** establish a current `dist/` or production — Verifact says so explicitly and I agree. The build/live tier stays HOLD, exactly as it was.
+
 > ### Post-retraction audit: which surviving findings depend on the same mistake?
 >
 > After withdrawing F8 I re-checked every remaining item for the **same** flaw — reading a tree that is not the build under audit. The discriminator I applied: *does the built page read this value from source at build time, or does it only exist in a legacy file?*
