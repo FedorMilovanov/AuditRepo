@@ -1,0 +1,12 @@
+LATTICE independent recheck of CINNABAR #629 candidates at Product 025b9b241c0d51156157f54f7f65320918dc7179
+Harness: playwright-core + @sparticuz/chromium, local serve http://localhost:8099 of exact checkout, 390x844. Scripts: /tmp/arena-browser/cinnabar-verify.mjs, cv2.mjs, cv4.mjs, cv5.mjs, cv7.mjs (sandbox-local, not committed).
+
+STORY dark totalBad=42 (14 suburbs x 3 nodes each, every suburb exactly 3)
+STORY light totalBad=0
+LANDMARK /certificates/ main=0 | /meringue-roll/ main=0 | /call/ main=0 | /404.html main=0 | /svadebnye-torty/ main=1 asideInFooter=1 | / main=1 | /gallery/ main=1
+NOJS-CERTS: 5 elements with computed opacity 0, all .cert-card (first: "cert-card featured")
+NOJS-GALLERY: cards=1, photoCount="0 фото", videoCount="0 видео"
+LIGHT-TARGET (.split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(1) > .ingredient-name): fg rgb(201,147,74) = #c9934a on bg rgb(252,248,238) = #fcf8ee, 18px -> matches CINNABAR axe node (2.55:1) exactly
+
+Not re-executed: CINNABAR-MC-HANDOFF-LONG-001 (cart->WhatsApp/Telegram flow semantics) - remains read-only adjudication.
+Browser instability note: the single-process sandbox Chromium died twice mid-run; each section was relaunched separately. Section results above are from completed runs only.
