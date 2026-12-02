@@ -2,7 +2,9 @@
 
 **Supersedes the layering.** `REPORT.md`, `SELF_AUDIT.md` and `RECONCILIATION.md` now carry six successive correction banners, because this package was wrong about its own headline and was repaired in public over one session. Reading them in order reconstructs the current state, but it takes 1,178 lines to do it. **This page is the answer; those pages are the audit trail.**
 
-Last verified against Product `e52ae5a4d681943e4236b8b62e9fad0b4ee22f9b` (2026-12-03).
+Last verified against Product `a82a656a0ac56e9dcd7c47faeaa7880347dd6a46` (2026-12-03).
+
+**Delta discipline:** Product has moved four times during this review (`385a826a → 090b890f → e52ae5a4 → a82a656a`). Each move was checked by naming the changed files *and* re-reading the affected values, never by inferring from the file list. The last delta was a single file — `src/components/journal/journalEditorial.css`, +3 lines of print-header spacing — and touched no carrier; the values below were still re-read at the new head. Line numbers are re-anchored on each move: the guard's skip line is `:41` at both `e52ae5a4` and `a82a656a`, and was `:48` at my original `385a826a`, which is why it is now cited with the commit attached.
 
 ---
 
