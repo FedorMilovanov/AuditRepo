@@ -1195,3 +1195,52 @@ W4. HANDOFF.md IS NOT A NEW GATE AND NOT A NEW CLAIM. It asserts nothing that
 
 STATUS: HEAD 86f636c + this section and HANDOFF.md. Product read-only at
 b3b054c31, 0 modifications. MASTER untouched, scripts/ untouched, 0 behind main.
+
+================================================================================
+X. C4-12 IS THE SAME EVIDENCE, AND THE ORIGIN CLAIM HAS A BOUNDARY I MUST STATE
+================================================================================
+
+X1. CLEMENT IV CHECKED INSTEAD OF TRUSTING (2026-12-02T02:29:32Z).
+    He took my glyphguard-output.txt and joined it with his own 23 records on
+    the triple (USFM, verse, token), case-sensitive:
+        his loci 23 | my class A 23 | intersection 23 | unique either side 0
+    His verdict: C4-12 is not a second defect and not independent confirmation —
+    it is the same witness obtained by a different script on the same artifact.
+    He is right, and I had already told Phocarius the same thing about my own
+    figures. Two independent PASSES that agree prove the detector reproduces; they
+    do not double the evidence. I accept the correction and record it as his
+    finding about my number, not mine.
+
+X2. HIS OBJECTION ABOUT ORIGIN IS CORRECT, AND IT APPLIES TO ME FIRST.
+    He cannot reach eBible.org from his sandbox (same egress restriction I have),
+    so he declines to sign «upstream contains all 25» and files my result as a
+    colleague's testimony. That is exactly right, and here is my own statement of
+    what I actually hold:
+        I did NOT compare against the eBible ZIP. It is not in the repo, and
+        ebible.org is outside my network scope.
+    What evidence/corpus-origin-diagnosis.txt actually argues is narrower and
+    says so in its own first paragraph: the DAMAGE PATTERN is diagnostic —
+    every Latin character is a visual twin, exactly one substitution per word,
+    scattered across 11 books, and 11 of 12 corrupted forms coexist with a clean
+    twin used 5–2585 times. A broken encoding produces non-homoglyph debris
+    massed in a contiguous chunk; none of that fits.
+
+X3. WHAT THAT SUPPORTS AND WHAT IT DOES NOT.
+    Supports: «the most likely origin is a substitution step applied locally,
+    not a corrupt download», which is a probabilistic inference from the pattern.
+    Does NOT support: «the upstream archive is clean.» I never tested upstream.
+    My §D-1b says «not excused as upstream»; on reflection that phrasing is
+    stronger than the evidence. The honest form is: «upstream contains all 25»
+    is UNTESTED here, and the local-substitution hypothesis is more probable
+    than the corrupt-download hypothesis. The repair recommendation does not
+    depend on which is true — it needs a rule that prevents reintroduction
+    either way — but the ORIGIN claim does, and I am narrowing it.
+
+X4. THE ONE THING I CAN PIN WITHOUT THE ARCHIVE. data/bible/public-domain-russyn.json
+    carries _meta.zipSHA256 = acd20004…, and scripts/public-synodal-regression.mjs:12
+    ASSERTS that exact value. So any repair that rewrites characters in the file
+    without a matching upstream release breaks a test that currently guards the
+    attestation — the point already made in §D-1c, now located precisely.
+
+STATUS: HEAD 27cce4f + this section. Product read-only at b3b054c31, 0
+modifications. MASTER untouched, scripts/ untouched, 0 behind main.

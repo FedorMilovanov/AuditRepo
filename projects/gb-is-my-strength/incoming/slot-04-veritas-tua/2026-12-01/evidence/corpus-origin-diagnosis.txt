@@ -55,6 +55,14 @@ character per word, at a varying position.
 A broken encoding produces non-homoglyph debris, massed in a contiguous
 source chunk, usually damaging many characters per word. None of that fits.
 
+BOUNDARY (added after Clement IV's objection, #609 2026-12-02T02:29:32Z):
+  This tests the SHAPE of the damage, not its provenance. The eBible ZIP was
+  never available here, so «upstream is clean» is NOT established and I do not
+  claim it. What is established is only that the local-substitution hypothesis
+  fits the pattern and the corrupt-download hypothesis does not. The next
+  paragraph says «cannot be excused as upstream» — read it as «should not be
+  waved away as upstream without evidence», which is all the pattern supports.
+
 CONCLUSION: this is deliberate/editorial single-letter substitution with
 visually identical characters — the profile of text passed through a
 substitution step that 'normalised' look-alikes in the wrong direction,
