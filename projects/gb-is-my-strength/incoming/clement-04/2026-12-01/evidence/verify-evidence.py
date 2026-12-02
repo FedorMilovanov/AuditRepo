@@ -40,6 +40,17 @@ ID_IN_TABLE = re.compile(r'\| (C4-[0-9]{2}[a-z]?) \|')
 ID_IN_COUNTS = re.compile(r'\bC4-[0-9]{2}[a-z]?\b')
 
 
+
+def has_number(line: str, value) -> bool:
+    """True when `value` occurs as a standalone number, not inside another one.
+
+    Proved: substring matching let "177" satisfy a check for "7", so a gate that
+    compared §13 numbers passed on a mutated file. A number is a token, not a
+    substring.
+    """
+    return re.search(rf'(?<!\d){re.escape(str(value))}(?!\d)', line) is not None
+
+
 def fail(msg: str, errors: list) -> None:
     errors.append(msg)
 
@@ -182,11 +193,15 @@ def check_gate_softness_reverified(report_text, errors):
         return
     main = (json.loads(path.read_text(encoding='utf-8'))
             .get('reverified_2026_12_02') or {}).get('main') or {}
-    for key in ('intake_date_dirs', 'strict_ok', 'anchor_surfaces'):
-        val = main.get(key)
-        if val is not None and str(val) not in report_text:
-            fail(f'REPORT.md: §13 does not carry the re-measured {key}={val} '
-                 f'from gate-softness.json', errors)
+    vals = [main.get(k) for k in ('intake_date_dirs', 'strict_ok', 'anchor_surfaces')]
+    if all(v is not None for v in vals):
+        tokens = [str(v) for v in vals]
+        # A single digit such as "7" or "2" occurs in any text, so the numbers
+        # must be carried together on one line — that is the claim a reader sees.
+        if not any(all(has_number(line, tok) for tok in tokens)
+                   for line in report_text.splitlines()):
+            fail(f'REPORT.md: no line carries the re-measured §13 numbers together '
+                 f'({", ".join(tokens)}) from gate-softness.json', errors)
 
 
 def check_locator_recheck(records, errors):
@@ -251,14 +266,15 @@ def check_handoff_matches_evidence(errors):
             # A single digit like "2" appears in any text, so the numbers must
             # share one line: that is the claim a reviewer actually reads.
             tokens = [str(x) for x in (blobs, changed, added) if x is not None]
-            if tokens and not any(all(tok in line for tok in tokens)
+            if tokens and not any(all(has_number(line, tok) for tok in tokens)
                                   for line in h.splitlines()):
                 fail(f'HANDOFF.md: no line carries the latest checkpoint together '
                      f'(blobs {blobs}, changed {changed}, added {added}) — the entry '
                      f'point quotes a stale drift', errors)
-            if witness is not None and f'{witness} из 23' not in h:
+            wf = latest.get('witness_files')
+            if witness is not None and wf is not None and f'{witness} из {wf}' not in h:
                 fail(f'HANDOFF.md: witness_changed={witness} is not stated as '
-                     f'"{witness} из 23"', errors)
+                     f'"{witness} из {wf}" (the checkpoint\'s own witness count)', errors)
     pa_path = HERE / 'patch-applies.json'
     if pa_path.is_file():
         pa = json.loads(pa_path.read_text(encoding='utf-8'))
@@ -379,6 +395,22 @@ def check_report_121_matches_table(report_text, table_rows, errors):
             fail(f'§12.1 disagrees with admission-table.json for {row["id"]}: {got!r} != {want!r}', errors)
 
 
+def check_report_locators_match_table(report_text, table_rows, errors):
+    """§12 must carry the same locator the machine table carries.
+
+    Proved: C4-01 was corrected from line 8 to line 47 in the json, and §12 kept
+    pointing at line 8 for a whole revision — two truths about one row, and the
+    reader trusts the prose. C4-15 had the same shape, quoting a product-less
+    file without saying where it really lives.
+    """
+    for row in table_rows:
+        loc = (row.get('locator') or '').strip()
+        if loc and loc not in report_text:
+            fail(f'REPORT.md: §12 does not carry the locator of {row["id"]} '
+                 f'({loc[:60]}...) — prose and admission-table.json disagree',
+                 errors)
+
+
 def check_proposal_coverage(table_rows, errors):
     """Every admission row must appear in the MASTER row-text proposal.
 
@@ -466,6 +498,7 @@ def main() -> int:
     check_report_section_order(report_text, errors)
     check_report_121_matches_table(report_text, table_rows, errors)
     check_proposal_coverage(table_rows, errors)
+    check_report_locators_match_table(report_text, table_rows, errors)
     check_matrix_citations(table_rows, errors)
 
     for row in table_rows:

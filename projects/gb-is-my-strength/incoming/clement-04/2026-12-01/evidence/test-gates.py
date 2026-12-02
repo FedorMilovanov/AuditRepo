@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Prove that every gate in verify-evidence.py actually fires.
+
+Why this exists
+---------------
+A gate that never fails is worse than no gate: it looks like protection and
+removes the reviewer's vigilance. That happened here — the package-size check
+shipped with a regex written with doubled backslashes and could not match
+anything, while self-check kept printing PASS.
+
+So each gate gets a mutation: a temporary copy of the package is broken in the
+one way that gate is supposed to catch, `verify-evidence.py` is run inside the
+copy, and the run must fail. If a mutation passes, the gate is decorative.
+
+    python3 evidence/test-gates.py            # run all cases
+    python3 evidence/test-gates.py --json F   # also write a report
+
+Exit code is 0 only when every mutation is caught.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = pathlib.Path(__file__).resolve().parent
+INTAKE = HERE.parent            # .../clement-04/2026-12-01
+PROJECT = INTAKE.parents[2]     # .../gb-is-my-strength
+
+
+def snapshot(root: pathlib.Path) -> None:
+    """Copy package + MASTER into a sandbox that keeps the same depth."""
+    dest = root / 'projects' / 'gb-is-my-strength' / 'incoming' / INTAKE.parent.name / INTAKE.name
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(INTAKE, dest, ignore=shutil.ignore_patterns('__pycache__'))
+    master_src = PROJECT / 'verified' / 'MASTER_BUG_MATRIX.md'
+    master_dst = root / 'projects' / 'gb-is-my-strength' / 'verified' / 'MASTER_BUG_MATRIX.md'
+    master_dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(master_src, master_dst)
+    return dest
+
+
+def run(dest: pathlib.Path) -> tuple[int, str]:
+    proc = subprocess.run([sys.executable, 'evidence/verify-evidence.py'],
+                          cwd=dest, capture_output=True, text=True)
+    return proc.returncode, proc.stdout + proc.stderr
+
+
+def edit(path: pathlib.Path, old: str, new: str) -> None:
+    text = path.read_text(encoding='utf-8')
+    assert old in text, f'mutation anchor not found in {path.name}: {old[:60]!r}'
+    path.write_text(text.replace(old, new, 1), encoding='utf-8')
+
+
+# Each case: name -> (mutate(dest), expected substring in the failure output)
+def mut_handoff_drift(dest):
+    path = dest / 'HANDOFF.md'
+    text = path.read_text(encoding='utf-8')
+    assert '3932' in text, 'drift number not found in HANDOFF'
+    path.write_text(text.replace('3932', '3900').replace(' 24 ', ' 71 '), encoding='utf-8')
+
+
+def mut_handoff_package_size(dest):
+    text = (dest / 'HANDOFF.md').read_text(encoding='utf-8')
+    import re
+    m = re.search(r'\| файлов в пакете \| \*\*(\d+)\*\*', text)
+    assert m, 'package-size line not found'
+    edit(dest / 'HANDOFF.md', m.group(0), m.group(0).replace(m.group(1), str(int(m.group(1)) + 3)))
+
+
+def mut_softness(dest):
+    path = dest / 'evidence' / 'gate-softness.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['reverified_2026_12_02']['main']['strict_ok'] = 7
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+def mut_orphan(dest):
+    (dest / 'evidence' / 'orphan-probe.txt').write_text('x', encoding='utf-8')
+
+
+def mut_row_locator(dest):
+    path = dest / 'evidence' / 'row-locator-verification.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['rows'] = []
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+    edit(dest / 'evidence' / 'admission-table.json',
+         '"locator": "`GillPart4ArticleBody.astro` vs `GillPart4HeaderHero.astro`"',
+         '"locator": "`GillPart4ArticleBody.astro` vs `UnverifiedHeader.astro`"')
+
+
+def mut_row_line(dest):
+    path = dest / 'evidence' / 'row-line-verification.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['rows'] = [r for r in data['rows'] if r['id'] != 'C4-19']
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+def mut_report_locator(dest):
+    edit(dest / 'REPORT.md', '`BaptistyRossiiSpravochnikBody.astro:47,48,49`',
+         '`BaptistyRossiiSpravochnikBody.astro:8,48,49`')
+
+
+def mut_closure(dest):
+    path = dest / 'evidence' / 'admission-table.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['rows'][0]['closure'] = data['rows'][0]['closure'] + ' (изменено)'
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+def mut_section_order(dest):
+    path = dest / 'REPORT.md'
+    text = path.read_text(encoding='utf-8')
+    first = '## 1. Вывод слота и группы (проверяемо)'
+    second = '## 2. Волна 0 — что я принял как норму (и что из этого следует)'
+    assert first in text and second in text
+    text = text.replace(first, '@@TMP@@', 1).replace(second, first, 1).replace('@@TMP@@', second, 1)
+    path.write_text(text, encoding='utf-8')
+
+
+def mut_census(dest):
+    edit(dest / 'evidence' / 'lang-of-parts-census.json', '"total_runs": 213', '"total_runs": 212')
+
+
+CASES = [
+    ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
+    ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
+    ('§13 расходится с gate-softness.json', mut_softness, '§13'),
+    ('в пакете появился файл-сирота', mut_orphan, 'orphan'),
+    ('locator строки не разрешается', mut_row_locator, 'locator cites'),
+    ('числовая строка locator не перечитана', mut_row_line, 'not re-read'),
+    ('§12 разошёлся с admission-table.json по locator', mut_report_locator, '§12'),
+    ('closure в §12.1 разошёлся с json', mut_closure, '§12.1'),
+    ('разделы отчёта переставлены', mut_section_order, 'order'),
+    ('ценз языка в отчёте не совпадает с json', mut_census, 'census'),
+]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--json', dest='json_out')
+    args = ap.parse_args()
+    results, failures = [], []
+    for name, mutate, expect in CASES:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            dest = snapshot(root)
+            try:
+                mutate(dest)
+            except AssertionError as exc:
+                results.append({'case': name, 'result': 'SETUP-FAILED', 'detail': str(exc)})
+                failures.append(name)
+                continue
+            code, out = run(dest)
+            caught = code != 0
+            results.append({'case': name, 'result': 'CAUGHT' if caught else 'MISSED',
+                            'exit': code, 'expected': expect,
+                            'mentions_expected': expect in out})
+            print(f'{"CAUGHT " if caught else "MISSED "} {name}')
+            if not caught:
+                failures.append(name)
+                print(out[-600:])
+    payload = {'cases': len(CASES),
+               'caught': sum(1 for r in results if r['result'] == 'CAUGHT'),
+               'results': results}
+    if args.json_out:
+        pathlib.Path(args.json_out).write_text(
+            json.dumps(payload, ensure_ascii=False, indent=1), encoding='utf-8')
+    print(f'\ncaught {payload["caught"]}/{payload["cases"]}')
+    if failures:
+        print('DECORATIVE GATES:', failures)
+        return 1
+    print('GATE COVERAGE: PASS')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

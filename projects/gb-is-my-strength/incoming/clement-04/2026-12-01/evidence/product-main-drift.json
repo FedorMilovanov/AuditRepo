@@ -143,6 +143,15 @@
    "failures": 0,
    "same_file_line_set": true
   },
-  "conclusion": "ещё 8 коммитов и 24 файла в product main; ни один свидетель не изменился, перелокализация на новом коммите даёт те же 31 файл и те же строки"
+  "conclusion": "ещё 8 коммитов и 24 файла в product main; ни один свидетель не изменился, перелокализация на новом коммите даёт те же 31 файл и те же строки",
+  "tree": {
+   "anchor_blobs": 3930,
+   "current_blobs": 3932,
+   "changed": 24,
+   "added": 2,
+   "removed": 0
+  },
+  "witness_files": 26,
+  "witness_files_changed": 0
  }
 }
