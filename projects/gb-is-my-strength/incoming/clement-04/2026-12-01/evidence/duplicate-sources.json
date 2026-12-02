@@ -33,5 +33,22 @@
   "live_h": 14,
   "dead_only_headings": [],
   "note": "stale copy of the same 14 sections, already reformatted on the live page"
+ },
+ "reverified_2026_12_02": {
+  "product_main": "e1c9b4ef",
+  "method": "спарсенный клон продукта на этом коммите: файлы существуют, заголовки посчитаны по тегам <h2>/<h3>, ссылки исканы грепом по src/pages, src/layouts, src/components",
+  "files_exist": true,
+  "headings": {
+   "spravochnik": {
+    "dead": 11,
+    "live": 11
+   },
+   "iniciativnaya-gruppa": {
+    "dead": 14,
+    "live": 14
+   }
+  },
+  "inertness_check": "совпадения по slug есть только в конфигурации серий и навигации (baptistFlatSeriesConfig.ts, heartSeriesData.ts) — это ярлыки, а не рендер записи; импортов и вызовов getEntry/getCollection для этих записей нет",
+  "conclusion": "C4-22 воспроизводится: две записи-дубля по-прежнему лежат неиспользованными, содержимое расходится с живыми компонентами только у spravochnik (шесть разделов, которых в живом тексте нет)"
  }
 }

@@ -426,5 +426,11 @@
   "skipped": 18,
   "line_number_diffs_vs_385a826": 0,
   "note": "совпадение номеров строк подтверждает вывод §15 (0 из 23 свидетелей изменены) другим способом: не сравнением blob-sha, а повторным поиском цитат в живом дереве"
+ },
+ "rechecked_2026_12_02_b": {
+  "product_ref": "e1c9b4ef",
+  "relocated": 31,
+  "failures": 0,
+  "same_file_line_set_as_090b890f": true
  }
 }

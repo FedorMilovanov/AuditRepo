@@ -1,107 +1,148 @@
 {
-  "recorded_by": "clement-04",
-  "recorded_at": "2026-12-01",
-  "why": "Product main moved after this audit was anchored. The audit anchor names what was measured and does not move; the drift is recorded separately so a reader arriving later sees both the measured state and the current one.",
-  "source_repo": "FedorMilovanov/gb-is-my-strength",
-  "compare": {
-    "method": "GET /repos/FedorMilovanov/gb-is-my-strength/compare/{anchor}...main",
-    "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
-    "current_main": "c2170148a5…",
-    "status": "ahead",
+ "recorded_by": "clement-04",
+ "recorded_at": "2026-12-01",
+ "why": "Product main moved after this audit was anchored. The audit anchor names what was measured and does not move; the drift is recorded separately so a reader arriving later sees both the measured state and the current one.",
+ "source_repo": "FedorMilovanov/gb-is-my-strength",
+ "compare": {
+  "method": "GET /repos/FedorMilovanov/gb-is-my-strength/compare/{anchor}...main",
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "current_main": "c2170148a5…",
+  "status": "ahead",
+  "ahead_by": 2,
+  "behind_by": 0,
+  "changed_files": [
+   ".github/workflows/search-cold-bootstrap.yml",
+   "404.html",
+   "css/site.css",
+   "js/reader-preferences-head.js",
+   "scripts/print-pagination-contract.mjs",
+   "src/components/articles/ArticlesPageChrome.astro",
+   "src/lib/asset-version.js",
+   "sw.js"
+  ],
+  "history": [
+   {
+    "main": "b85ad8d204a2721d4e41c0a1faa88a7d4d55a347",
+    "ahead_by": 1,
+    "files": 7,
+    "overlap": 0
+   },
+   {
+    "main": "c2170148a5",
     "ahead_by": 2,
-    "behind_by": 0,
-    "changed_files": [
-      ".github/workflows/search-cold-bootstrap.yml",
-      "404.html",
-      "css/site.css",
-      "js/reader-preferences-head.js",
-      "scripts/print-pagination-contract.mjs",
-      "src/components/articles/ArticlesPageChrome.astro",
-      "src/lib/asset-version.js",
-      "sw.js"
-    ],
-    "history": [
-      {
-        "main": "b85ad8d204a2721d4e41c0a1faa88a7d4d55a347",
-        "ahead_by": 1,
-        "files": 7,
-        "overlap": 0
-      },
-      {
-        "main": "c2170148a5",
-        "ahead_by": 2,
-        "files": 8,
-        "overlap": 0
-      }
-    ]
+    "files": 8,
+    "overlap": 0
+   }
+  ]
+ },
+ "witness_intersection": {
+  "method": "witness paths only: jsonl file fields, admission-table locators, §5 locators; the §15 drift section itself is excluded because it names the changed files by construction",
+  "cited_paths": 88,
+  "overlapping_files": [],
+  "overlap_count": 0,
+  "notes": [
+   "ArticlesPageChrome.astro is cited in the repo only through cache-busting asset-version wiring; the commit touches exactly that wiring, not the article chrome semantics this audit reads.",
+   "No finding in this package reads css/site.css, sw.js, 404.html, js/reader-preferences-head.js or scripts/print-pagination-contract.mjs."
+  ],
+  "trap": "a naive full-text match returns 7/8 hits that are the drift paragraph quoting the changed file list; the comparison must use witnesses, not the report body"
+ },
+ "consequence": {
+  "findings_affected": 0,
+  "anchor_moved": false,
+  "reverification_rule": "If product main moves again, repeat the compare and the intersection check; a non-empty intersection requires re-anchoring the affected findings only, not a new full scan."
+ },
+ "remeasured": {
+  "date": "2026-12-02",
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "main": "385a826ad7e4379192801be6ca06a8468453583f",
+  "tree_blobs": {
+   "anchor": 3930,
+   "main": 3930,
+   "changed": 15,
+   "removed": 0,
+   "added": 0
   },
-  "witness_intersection": {
-    "method": "witness paths only: jsonl file fields, admission-table locators, §5 locators; the §15 drift section itself is excluded because it names the changed files by construction",
-    "cited_paths": 88,
-    "overlapping_files": [],
-    "overlap_count": 0,
-    "notes": [
-      "ArticlesPageChrome.astro is cited in the repo only through cache-busting asset-version wiring; the commit touches exactly that wiring, not the article chrome semantics this audit reads.",
-      "No finding in this package reads css/site.css, sw.js, 404.html, js/reader-preferences-head.js or scripts/print-pagination-contract.mjs."
-    ],
-    "trap": "a naive full-text match returns 7/8 hits that are the drift paragraph quoting the changed file list; the comparison must use witnesses, not the report body"
+  "witness_scope_files_identical": 384,
+  "witness_overlap": 0,
+  "method": "recursive tree API, blob sha compared path by path; witness scope = article-pilots, nagornaya, src/data, russyn corpus, lotQuiz, gillSeriesData"
+ },
+ "checkpoint_2026_12_02": {
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "product_main": "090b890f59",
+  "method": "recursive tree API, blob sha compared path by path against the audit anchor",
+  "tree": {
+   "anchor_blobs": 3930,
+   "current_blobs": 3932,
+   "changed": 17,
+   "added": 2,
+   "removed": 0
   },
-  "consequence": {
-    "findings_affected": 0,
-    "anchor_moved": false,
-    "reverification_rule": "If product main moves again, repeat the compare and the intersection check; a non-empty intersection requires re-anchoring the affected findings only, not a new full scan."
+  "witness_files": 23,
+  "witness_files_changed": 0,
+  "changed_paths": [
+   ".github/workflows/deploy-candidate-contract.yml",
+   ".github/workflows/deploy.yml",
+   ".github/workflows/journal-g3-history-publication-qa.yml",
+   ".github/workflows/live-mobile-print-pdf-witness.yml",
+   ".github/workflows/search-cold-bootstrap.yml",
+   "404.html",
+   "AUDIT_HISTORY.md",
+   "css/site.css",
+   "js/reader-preferences-head.js",
+   "scripts/journal-editorial-browser.mjs",
+   "scripts/lib/journal-print-pdf.py",
+   "scripts/print-pagination-contract.mjs",
+   "scripts/visual-parity-home-refutations-box-model-browser-test.js",
+   "src/components/articles/ArticlesPageChrome.astro",
+   "src/components/journal/newsLanding.css",
+   "src/lib/asset-version.js",
+   "sw.js"
+  ],
+  "added_paths": [
+   "scripts/lib/journal-print-pdf-test.py",
+   "scripts/live-mobile-print-pdf-scope.sh"
+  ],
+  "conclusion": "every witness file is byte-identical at the audit anchor and at current product main; locators and line numbers stay valid without re-anchoring, and re-anchoring is a bookkeeping statement, not a re-measurement"
+ },
+ "checkpoint_2026_12_02_b": {
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "product_main": "e1c9b4ef",
+  "method": "GitHub compare API b3b054c3...e1c9b4e (24 файла, 8 коммитов), пересечение с 26 файлами-свидетелями",
+  "commits": 8,
+  "changed_files": 24,
+  "changed_witnesses": 0,
+  "changed_paths": [
+   ".github/workflows/deploy-candidate-contract.yml",
+   ".github/workflows/deploy.yml",
+   ".github/workflows/interactive-audit.yml",
+   ".github/workflows/journal-g3-history-publication-qa.yml",
+   ".github/workflows/live-mobile-print-pdf-witness.yml",
+   ".github/workflows/search-cold-bootstrap.yml",
+   "404.html",
+   "AUDIT_HISTORY.md",
+   "css/site.css",
+   "js/reader-preferences-head.js",
+   "scripts/home-design-audit-pro.mjs",
+   "scripts/home-progressive-enhancement-browser-test.js",
+   "scripts/interactive-audit-runner.js",
+   "scripts/journal-editorial-browser.mjs",
+   "scripts/lib/journal-print-pdf-test.py",
+   "scripts/lib/journal-print-pdf.py",
+   "scripts/live-mobile-print-pdf-scope.sh",
+   "scripts/print-pagination-contract.mjs",
+   "scripts/visual-parity-home-refutations-box-model-browser-test.js",
+   "src/components/articles/ArticlesPageChrome.astro",
+   "src/components/home/HomePageChrome.astro",
+   "src/components/journal/newsLanding.css",
+   "src/lib/asset-version.js",
+   "sw.js"
+  ],
+  "locator_recheck": {
+   "ref": "e1c9b4ef",
+   "relocated": "31/31",
+   "failures": 0,
+   "same_file_line_set": true
   },
-  "remeasured": {
-    "date": "2026-12-02",
-    "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
-    "main": "385a826ad7e4379192801be6ca06a8468453583f",
-    "tree_blobs": {
-      "anchor": 3930,
-      "main": 3930,
-      "changed": 15,
-      "removed": 0,
-      "added": 0
-    },
-    "witness_scope_files_identical": 384,
-    "witness_overlap": 0,
-    "method": "recursive tree API, blob sha compared path by path; witness scope = article-pilots, nagornaya, src/data, russyn corpus, lotQuiz, gillSeriesData"
-  },
-  "checkpoint_2026_12_02": {
-    "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
-    "product_main": "090b890f59",
-    "method": "recursive tree API, blob sha compared path by path against the audit anchor",
-    "tree": {
-      "anchor_blobs": 3930,
-      "current_blobs": 3932,
-      "changed": 17,
-      "added": 2,
-      "removed": 0
-    },
-    "witness_files": 23,
-    "witness_files_changed": 0,
-    "changed_paths": [
-      ".github/workflows/deploy-candidate-contract.yml",
-      ".github/workflows/deploy.yml",
-      ".github/workflows/journal-g3-history-publication-qa.yml",
-      ".github/workflows/live-mobile-print-pdf-witness.yml",
-      ".github/workflows/search-cold-bootstrap.yml",
-      "404.html",
-      "AUDIT_HISTORY.md",
-      "css/site.css",
-      "js/reader-preferences-head.js",
-      "scripts/journal-editorial-browser.mjs",
-      "scripts/lib/journal-print-pdf.py",
-      "scripts/print-pagination-contract.mjs",
-      "scripts/visual-parity-home-refutations-box-model-browser-test.js",
-      "src/components/articles/ArticlesPageChrome.astro",
-      "src/components/journal/newsLanding.css",
-      "src/lib/asset-version.js",
-      "sw.js"
-    ],
-    "added_paths": [
-      "scripts/lib/journal-print-pdf-test.py",
-      "scripts/live-mobile-print-pdf-scope.sh"
-    ],
-    "conclusion": "every witness file is byte-identical at the audit anchor and at current product main; locators and line numbers stay valid without re-anchoring, and re-anchoring is a bookkeeping statement, not a re-measurement"
-  }
+  "conclusion": "ещё 8 коммитов и 24 файла в product main; ни один свидетель не изменился, перелокализация на новом коммите даёт те же 31 файл и те же строки"
+ }
 }
