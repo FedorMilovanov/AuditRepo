@@ -31,6 +31,7 @@ GitHub code search "CALIPER repo:FedorMilovanov/AuditRepo" → total_count 0
 | `README.md` | this identity/scope block |
 | `REPORT.md` | findings, classifications, integration proposals, limitations |
 | `data/asset-revision-consent-only.json` | mutation-test proof that a consent-only revision drift passes every gate |
+| `data/consent-reference-witness.json` | MC-04 re-enumerated page by page (31 of 32 script-bearing pages unversioned, not 30/30), the refuted "referenced twice on /" detail, the three-artefact conflict, and a live check of the unversioned URL |
 
 ## Preservation boundary
 
