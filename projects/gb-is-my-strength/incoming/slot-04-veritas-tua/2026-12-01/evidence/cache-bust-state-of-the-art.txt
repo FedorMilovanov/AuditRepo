@@ -1,0 +1,86 @@
+§AR — EVIDENCE TRANSCRIPT
+
+Run from the evidence directory with PRODUCT_ROOT=/tmp/gbs (Product b3b054c31,
+corpus 759c5380ced6c54c). Product is never written: every arm that needs to run
+a build step does so in a throwaway `git archive HEAD` copy, because §AQ already
+showed what measuring a tree directly costs.
+
+────────────────────────────────────────────────────────────────────────────
+ARM A — how much does the asset-revision step inspect?
+  script: cache-bust-protected-set.py    exit 0
+
+  HTML files cache-bust finds            : 57
+  protected (skipped)                    : 53
+  actually inspected                     : 4  ['404.html', 'google7e02f9855e02b89a.html',
+                                              'yandex_42bc0d54a1ca4952.html',
+                                              'yandex_d8876d66da1b4592.html']
+  baselined pages                        : 43
+    of them protected                    : 43
+    of them inspected                    : 0
+
+  The tool's own collectProtectedHtmlPaths() was called, not re-implemented.
+
+────────────────────────────────────────────────────────────────────────────
+ARM B — can the step fail at all?
+  script: cache-bust-blind-page.py       exit 0
+
+  file                                         role                         exit  verdict
+  404.html                                     CONTROL (inspected)             1  DETECTED
+  baptisty-rossii/spravochnik/index.html       baselined page (protected)      0  NOT DETECTED
+  articles/kod-da-vinchi/index.html            baselined page (protected)      0  NOT DETECTED
+  nagornaya/chast-1/index.html                 baselined page (protected)      0  NOT DETECTED
+
+  control (stale ?v= in an inspected file fails the step): OK
+  baselined pages that accepted a stale ?v= without a word: 3 / 3
+
+  The control matters: the breakage is real and the step does react to it —
+  on the four files it looks at. It is silent where it refuses to look.
+
+────────────────────────────────────────────────────────────────────────────
+ARM C — the population, not three samples
+  scripts: protected-pages-stale-revisions.py (exit 0)
+           legacy-shadow-divergence.py       (exit 0)
+
+  1. against the content hash of the file on disk (cache-bust's md5short):
+     versioned references inspected           : 640
+     pages carrying a stale revision          : 51 / 52
+     stale references                         : 613 / 640
+     control 404.html stale                   : 0  -> comparison works
+
+  2. against src/lib/asset-version.js, the repository's declared canonical:
+     canonical asset versions                 : 45
+     refs resolvable to a canonical value     : 720
+     refs that disagree                       : 684  (95%)
+     pages carrying a disagreeing ref         : 51 / 52
+     control — the four inspected files       : agree (comparison valid)
+
+────────────────────────────────────────────────────────────────────────────
+ARM D — the mechanism, from history
+  commit 9dc9064dd "chore(assets): resync governed asset revisions after the
+  reader fixes" touched:
+      404.html · js/highlights.js · ArticlesPageChrome.astro
+      src/lib/asset-version.js · sw.js
+  shadow pages touched: 0
+
+  A resync updates exactly the set the check inspects. The 52 hand-maintained
+  HTML copies are outside both sets, so each resync moves them one more step
+  out of date — and the step reports "Asset revisions are synchronized".
+
+────────────────────────────────────────────────────────────────────────────
+WHAT THIS DOES AND DOES NOT MEAN
+
+  DOES: ci:check's first link reports ✅ "Asset revisions are synchronized;
+  repository was not modified" while 51 of 52 files it protects disagree with
+  the canonical values by 95%. The number in that sentence is a claim about
+  files it never opened.
+
+  DOES NOT: ship a broken page. Every one of the 52 has a tracked
+  src/pages/.../index.astro; Astro renders dist, and
+  astro-cache-bust-postbuild.js rewrites ?v= across every HTML in dist. The
+  stale copies are never served. This is a check that cannot fail, not a site
+  that is wrong — the same class as §AP and §AQ, one layer lower.
+
+  The cost is not in the browser. It is that 52 files × ~14 versioned refs of
+  hand-maintained HTML sit in the tree looking canonical, get drift-corrected
+  by hand (commits 64dffff03, 53b63d66d, 369b63007 "синхронизировать хеш"),
+  and are counted as coverage by any audit that trusts cache-bust's ✅.

@@ -18,6 +18,10 @@
   PASS  mdx-audit-empty-corpus (0 files -> «passed»/exit 0; /\bмін\b/ rule dead, literal rule alive and exit 1)
   PASS  mdx-audit-strict-gap (7 of 9 rules warning-only without --strict; 2 error rules, 1 dead; 1 rule misses its own example)
   PASS  unrequested-strict-flags (--strict-title: 0 invocations; 2 titles changed; plain exit 0, strict exit 1)
+  PASS  cache-bust-protected-set (inspected: 4 of 57; baselined pages protected: 43/43)
+  PASS  cache-bust-blind-page (stale ?v= in 404.html -> exit 1; on baselined pages -> exit 0)
+  PASS  legacy-shadow-divergence (684/720 refs disagree with canonical; 51/52 pages; control agrees)
+  PASS  ci-check-not-in-ci (2 of 4 workflows:check scripts never run automatically; both proven able to fail)
 == Checks that need Product on disk ==
   PASS  surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
   PASS  glyphguard.py (shipped rule reproduces 23/2/25 — exit code, not a print)

@@ -340,6 +340,47 @@ if have_product; then
     fi
 fi
 
+# 19. §AR: the asset-revision step inspects four files and skips every page the
+#     publication baseline promises to guard. cache-bust.js's own protected set
+#     covers 43 of 43 baselined pages; a stale ?v= on one of them exits 0 while
+#     the same breakage in 404.html exits 1. 51 of 52 reference-only copies
+#     disagree with src/lib/asset-version.js by 95% while the step prints
+#     "Asset revisions are synchronized".
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/cache-bust-protected-set.py") >"$OUT" 2>&1; then
+        pass "cache-bust-protected-set (inspected: 4 of 57; baselined pages protected: 43/43)"
+    else
+        fail "cache-bust-protected-set (inspection surface changed)"
+        tail -10 "$OUT" | sed 's/^/        /'
+    fi
+    if (cd "$PROD" && python3 "$HERE/cache-bust-blind-page.py") >"$OUT" 2>&1; then
+        pass "cache-bust-blind-page (stale ?v= in 404.html -> exit 1; on baselined pages -> exit 0)"
+    else
+        fail "cache-bust-blind-page (control broke: harness invalid)"
+        tail -10 "$OUT" | sed 's/^/        /'
+    fi
+    if (cd "$PROD" && python3 "$HERE/legacy-shadow-divergence.py") >"$OUT" 2>&1; then
+        pass "legacy-shadow-divergence (684/720 refs disagree with canonical; 51/52 pages; control agrees)"
+    else
+        fail "legacy-shadow-divergence (control file now disagrees — comparison invalid)"
+        tail -10 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
+# 22. §AR-E: `ci:check` is named after CI and no automatic trigger reaches it.
+#     The chain does run (deploy.yml, deploy-candidate-contract.yml). The third
+#     segment does not: two of the four workflows:check scripts are reachable
+#     only through dist-dry-run.yml, whose sole trigger is workflow_dispatch.
+#     Both are real contracts — the arm proves each fails on a real violation.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/ci-check-not-in-ci.py") >"$OUT" 2>&1; then
+        pass "ci-check-not-in-ci (2 of 4 workflows:check scripts never run automatically; both proven able to fail)"
+    else
+        fail "ci-check-not-in-ci (control broke: scan cannot see the automatic executors)"
+        tail -10 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

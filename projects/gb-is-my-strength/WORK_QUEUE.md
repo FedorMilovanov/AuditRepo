@@ -186,7 +186,7 @@ Evidence for every line below: `incoming/slot-04-veritas-tua/2026-12-01/` (REPOR
 
 ### C. Checked this wave and clean — recorded so it is not re-litigated
 
-- `ci:check` **is** what CI runs: all 52 leaf commands reach an auto-triggered workflow, and the four files `deploy.yml` omits are exactly what `dist-dry-run.yml` runs.
+- ~~`ci:check` **is** what CI runs: all 52 leaf commands reach an auto-triggered workflow.~~ **CORRECTED in §AR-E — the second half was false.** The chain does run automatically (`deploy.yml` on push, `deploy-candidate-contract.yml` on pull_request, both via `validate:static-publication`), but `ci:check` itself is invoked by one workflow, `dist-dry-run.yml`, whose only trigger is `workflow_dispatch`. Two of the four `workflows:check` scripts — `github-actions-global-pin-contract-test.mjs` and `ci-browser-print-stability-contract-test.mjs` — are reachable only through that button. Both are real contracts (each proven to exit 1 on a real violation: unpinning `actions/checkout@v4`; removing the `domcontentloaded` reload anchor), and both subjects ship via workflows that do run on pull_request. The original line also claimed the four files `deploy.yml` omits are «exactly what `dist-dry-run.yml` runs», which cannot be true of a manual-only workflow.
 - The release verifier (`release-candidate-lib.mjs`) hashes **contents**, not sizes — it does not share the shape-blindness fixed in B.
 - 570 workflows are registered with GitHub against 86 in the tree; every extra name is a branch-scoped file deleted since. Registry residue, not executable code.
 - `notify-on-failure.yml` watches 13 workflow names; all 13 exist.

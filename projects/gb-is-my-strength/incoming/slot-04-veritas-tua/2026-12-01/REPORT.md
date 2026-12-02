@@ -1797,3 +1797,117 @@ Two article titles changed — the site suffix «| Господь Бог» repla
 
 **§AQ6. Nineteenth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation · §AI a gate that checks one edge certifies half · §AJ a check nothing invokes is a comment with an exit code · §AK a gate must not manufacture its own reference point · §AL an experiment must prove the tree it runs on · §AM a verdict the shell discards is not a verdict · §AN a green light wired to nothing · §AO a gate with nothing to examine must fail · §AP a rule that cannot change an exit code is a sentence in a log. **§AQ: a mode that exists but is never requested is a policy nobody has decided — and it is worse than no mode at all, because the baseline records the field it no longer protects. Five flags; one is asked for; and the one that is missing has two real titles behind it.**
 
+
+## §AR — The step that checks asset revisions inspects four files, and none of them is a page
+
+§AQ ended on a flag nobody passes. This wave asked the neighbouring question, one link earlier in the chain: `cache-bust` is the **first** command of `ci:check`, it is the only step that *writes*, and its name is the whole promise — the published output says `✅ Asset revisions are synchronized; repository was not modified`. Synchronized with what, across what?
+
+**§AR1. Where it looks.** The tool does not inspect every HTML file. It builds a *protected* set and skips it. The set is not a constant in the source; it is derived from `data/route-profiles/*.json` — every route whose `legacyStatus` is `reference-only`, plus built apps. Calling the tool's **own** `collectProtectedHtmlPaths()` in a `git archive` copy (not a re-implementation — the arm injects the real module, because §AQ taught what hand-copied logic costs):
+
+```
+HTML files cache-bust finds            : 57
+protected (skipped)                    : 53
+actually inspected                     : 4  ['404.html', 'google7e02f9855e02b89a.html',
+                                             'yandex_42bc0d54a1ca4952.html',
+                                             'yandex_d8876d66da1b4592.html']
+baselined pages                        : 43
+  of them protected                    : 43
+  of them inspected                    : 0
+```
+
+All 43 pages that `data/public-content-baseline.json` exists to guard — the same 43 §AQ compared titles against — are in the set the step **skips**. What remains is `404.html` and three search-engine verification stubs.
+
+**§AR2. The step can fail, just not there.** A control first, because a check that never fails and a check pointed at nothing look identical from outside:
+
+```
+404.html                                 CONTROL (inspected)   exit 1  DETECTED
+baptisty-rossii/spravochnik/index.html   protected             exit 0  NOT DETECTED
+articles/kod-da-vinchi/index.html        protected             exit 0  NOT DETECTED
+nagornaya/chast-1/index.html             protected             exit 0  NOT DETECTED
+```
+
+Breaking a `?v=` on `404.html` fails the step. Breaking the same thing on a baselined page does not move it. The step is not inert; it is aimed at four files, and its ✅ describes those four.
+
+**§AR3. The population.** Three samples prove nothing, so the whole set was measured — twice, by two independent references:
+
+```
+against the content hash of the asset on disk (cache-bust's own md5short):
+  versioned references inspected           : 640
+  pages carrying a stale revision          : 51 / 52
+  stale references                         : 613 / 640
+  control — 404.html stale references      : 0     (comparison works)
+
+against src/lib/asset-version.js, the repository's declared canonical:
+  canonical asset versions                 : 45
+  refs resolvable to a canonical value     : 720
+  refs that disagree                       : 684   (95%)
+  pages carrying a disagreeing ref         : 51 / 52
+  control — the four inspected files       : agree (comparison valid)
+```
+
+**§AR4. The mechanism, from history.** Commit `9dc9064dd`, `chore(assets): resync governed asset revisions after the reader fixes`, touched exactly five files:
+
+```
+404.html · js/highlights.js · ArticlesPageChrome.astro · src/lib/asset-version.js · sw.js
+shadow pages touched: 0
+```
+
+A resync updates the inspected file, the canonical map, and the Astro source — **and not one of the 52 hand-maintained HTML copies**. So every resync pushes those copies further out of date while the step, having looked only at the files the resync just fixed, reports them synchronized.
+
+**§AR5. What this is not.** It does not ship a broken page. Every one of the 52 has a tracked `src/pages/…/index.astro`; Astro renders `dist`, and `astro-cache-bust-postbuild.js` rewrites `?v=` across **every** HTML file in `dist`. The stale copies are never served. This is a check that cannot fail, not a site that is wrong — the same family as §AP and §AQ, one layer lower. What it costs is that 52 files × ~14 versioned refs of hand-maintained HTML sit in the tree looking canonical, get drift-corrected by hand (commits `64dffff03`, `53b63d66d`, `369b63007` — literally «синхронизировать хеш»), and are counted as coverage by any audit that trusts the step's ✅. The data is honest in one place (`asset-version.js`) and decorative in the other 52, and nothing in the chain can tell the difference.
+
+**§AR6. Nineteen forms, and a twentieth.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation · §AI a gate that checks one edge certifies half · §AJ a check nothing invokes is a comment with an exit code · §AK a gate must not manufacture its own reference point · §AL an experiment must prove the tree it runs on · §AM a verdict the shell discards is not a verdict · §AN a green light wired to nothing · §AO a gate with nothing to examine must fail · §AP a rule that cannot change an exit code is a sentence in a log · §AQ a mode nobody requests is a policy nobody decided.
+
+**§AR — twentieth: a check that skips every file it governs reports on the four it does not.** §AP counted rules that cannot fail; §AR finds the file list those rules were meant to cover, excluded by a status field (`reference-only`) that was written to mean «this copy is not the source of truth», and was then used as «this copy is nobody's problem». The two readings are not the same, and only the first one is true: the copy is still in the tree, still in the baseline, still hand-edited, and still counted.
+
+**§AR7. Reproduce.** `evidence/cache-bust-state-of-the-art.txt` holds the full transcript. Gates 19–21 of `evidence/verify-all.sh` (`cache-bust-protected-set.py`, `cache-bust-blind-page.py`, `legacy-shadow-divergence.py`) run all of it against Product, each carrying its own control, each in a throwaway copy. `verify-all.sh` is **24/24 PASS, 0 skipped**; Product `b3b054c31`, corpus `759c5380ced6c54c`, 0 tracked changes.
+
+## §AR-E — `ci:check` is named after CI, and no automated run invokes it
+
+Part of the §AR wave, but a separate defect in a separate layer. §AR-A…D looked inside the chain; this one looks at who pulls the trigger.
+
+**§AR-E1. The chain splits in three, and so does the answer.** `package.json`:
+
+```
+ci:check = cache-bust && validate:static-publication && workflows:check
+```
+
+The first two run automatically and widely — `deploy.yml` (`push: main`) and `deploy-candidate-contract.yml` (`pull_request`) both run `validate:static-publication`; `cache-bust` runs inside it. The third segment, `workflows:check`, is four scripts, and here the chain simply ends:
+
+```
+check-workflows.js                            automatic  (node-toolchain-contract, tts-download-consent, writer-lease-contract)
+node-toolchain-pin-contract-test.mjs          automatic  (node-toolchain-contract)
+github-actions-global-pin-contract-test.mjs   NONE
+ci-browser-print-stability-contract-test.mjs  NONE
+
+npm run ci:check is invoked by: dist-dry-run.yml  triggers=['workflow_dispatch']
+```
+
+Two of four parts of `workflows:check` are reachable **only** through a workflow that a human must start by hand, and that workflow's name is «Dist Strangler Dry Run» — nothing about it says «the only door to two contracts». The script whose whole purpose is «does CI run what CI claims to run», `check-workflows.js`, has a rule (`['ci:check', /workflows:check/, …]`) asserting that `ci:check` contains `workflows:check`. It does. It just never asks who runs `ci:check`.
+
+**§AR-E2. Both orphans were proven able to fail.** This is the part that keeps the finding from being «dead code»:
+
+```
+global-pin        clean exit 0  ·  after unpinning actions/checkout to @v4: exit 1  (fails on real violation)
+browser/print     clean exit 0  ·  after removing the domcontentloaded anchor:     exit 1  (fails on real regression)
+```
+
+The pin contract walks all 86 workflow files and rejects any `uses:` not pinned to a 40-hex commit — 303 declarations today. The browser/print contract asserts that `public-surface-cross-browser-matrix.mjs` reloads with `waitUntil: 'domcontentloaded'` and that `print-pagination-contract.mjs` waits on image readiness before printing. Both subjects **ship**: `route-registry-validators.yml` and `print-paper-contract.yml` run them on `pull_request`. So the blast radius is live and the guard is a button.
+
+**§AR-E3. Why this is not an honest simplification.** If the repository had decided that pinning and print stability are not release-critical, deleting the two scripts would be a decision. Keeping them, calling them from a command named `ci:check`, and never wiring that command to an automatic trigger, produces the worst of both: the contracts are trusted to hold (`ci:check` passes on a laptop, and `check-workflows.js` verifies `ci:check` still contains them), and they are never exercised where a violation would be caught. §AN's green light wired to nothing, one level up: here the wire exists, reaches a switch, and the switch is in a drawer.
+
+**§AR-E4. Also an admission.** `WORK_QUEUE.md`, written by this agent in an earlier wave, recorded «`ci:check` **is** what CI runs: all 52 leaf commands reach an auto-triggered workflow». That was wrong when written and this wave is the correction: 45 of the 47 chain leaves reach an automatic trigger, but the `workflows:check` segment — and therefore two contracts — does not, and the sentence asserted the opposite. A checked-and-clean list is evidence only for the question that was asked; the question asked was «does each leaf run somewhere», not «does each one run by itself». The corrected line belongs in `WORK_QUEUE.md` and is recorded there.
+
+**§AR-E5. Reproduce.** `evidence/ci-check-not-in-ci.py` (gate 22): parses trigger blocks, lists the four parts with their automatic executors, mutates a `git archive` copy to prove both orphans fail, and refuses to report if the control (`check-workflows.js` is reachable automatically) does not hold. `verify-all.sh` **24/24 PASS, 0 skipped**.
+
+**§AR-E6. A correction owed to this audit's own record.** `WORK_QUEUE.md`, written by this agent waves ago, carried the line «`ci:check` **is** what CI runs: all 52 leaf commands reach an auto-triggered workflow, and the four files `deploy.yml` omits are exactly what `dist-dry-run.yml` runs». It is wrong twice. The second clause describes a manual-only workflow as covering a gap, which it cannot; the first generalises from «every leaf is referenced by some auto-triggered workflow» to «the command runs automatically», and those are different statements — `workflows:check` is a segment of `ci:check`, not a leaf that some workflow calls directly. The line has been struck and corrected in place rather than deleted, because a clean-list entry that later proves false is worth more as a correction than as a silence.
+
+## §AR-F — Two counts measured and NOT reported, with the reasons
+
+This audit's rule is that a number in the report must be re-runnable from the evidence. Two counts produced this wave do not meet that bar and are recorded here as **measured and withheld**, not as findings.
+
+**§AR-F1. The PR gate's path filter.** `deploy-candidate-contract.yml` is the only workflow that runs the full 52-command chain on `pull_request`. Its `paths:` filter is 20 entries; testing all 3 930 tracked files against it says **42 of 43 baselined pages match none of them**, because `*.html` does not cross `/` and every baselined page is `<dir>/index.html`. `evidence/deploy-candidate-gate-scope.py` reproduces this, with two controls (a `scripts/**` path must be covered; a nested `index.html` must not be).
+
+It is withheld because the counterfactual is unmeasured. All 42 pages have a tracked `src/pages/…/index.astro`, so editing the source starts the gate; and `deploy.yml` runs the same chain on `push: main` with `paths: '**'`, so a defect that escapes review is still caught after merge. Whether the filter is a hole or a deliberate «gate the sources, not the render» is a decision this audit can describe but cannot test. What *is* re-runnable: 216 of 1 148 non-merge commits touching an ungated page touched no gated path in the same commit (`legacy-page-commits-ungated.py`) — so the situation is not hypothetical, and the verdict it deserves depends on a policy question, not on more measurement.
+
+**§AR-F2. The `?v=` degradation on copies that never ship.** §AR-A…D measured 51 of 52 reference-only copies carrying stale revisions (613/640 by content hash; 684/720 against `asset-version.js`). Those counts are exact and gated. What is **not** claimed is any user-visible consequence: Astro renders `dist`, and `astro-cache-bust-postbuild.js` rewrites `?v=` across every dist HTML, so the stale copies are never served. The finding stands as «a check that cannot fail», and any stronger reading — «the site serves stale assets» — would be false. Recording the boundary here so a later reader does not inflate it.
