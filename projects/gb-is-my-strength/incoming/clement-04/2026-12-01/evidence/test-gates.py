@@ -165,6 +165,11 @@ def mut_article_like_split(dest):
          '`article` **6** + `series-article` **76**')
 
 
+
+def mut_lang_row_pair(dest):
+    edit(dest / 'REPORT.md', '112/112, 26/29', '112/112, 26/32')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -181,6 +186,7 @@ CASES = [
     ('запись jsonl не имеет строки допуска', mut_jsonl_orphan_record, 'no matching admission row'),
     ('перелокализация сообщает о провале', mut_locator_failure, 'unresolved witness'),
     ('разбивка §1 расходится с цензом', mut_article_like_split, 'split'),
+    ('строка C4-08 не цитирует ценз построчно', mut_lang_row_pair, 'census pair'),
 ]
 
 

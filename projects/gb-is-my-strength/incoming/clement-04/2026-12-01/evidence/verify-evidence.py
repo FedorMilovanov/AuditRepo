@@ -217,6 +217,33 @@ def check_gate_softness_reverified(report_text, errors):
                  f'gate-softness.json says {branch[key]}', errors)
 
 
+def check_lang_row_pairs(report_text, errors):
+    """The C4-08 row must quote the census it cites, pair by pair.
+
+    Proved: the row carried the old rule's breakdown (119/119, 26/32 … = 156)
+    next to a parenthetical admitting the new canon (147). Half an update is
+    worse than none: the sum disagreed with the number in the same sentence.
+    """
+    path = HERE / 'lang-of-parts-census.json'
+    if not path.is_file():
+        return
+    data = json.loads(path.read_text(encoding='utf-8'))
+    rows = data.get('routes') or data.get('rows') or []
+    pairs = [f'{r["untagged"]}/{r["runs"]}' for r in rows if r.get('untagged')]
+    totals = (sum(r['untagged'] for r in rows), sum(r['runs'] for r in rows))
+    line = next((ln for ln in report_text.splitlines()
+                 if ln.startswith('| C4-08')), '')
+    if not line:
+        fail('REPORT.md: §12 row C4-08 not found', errors)
+        return
+    for pair in pairs:
+        if f' {pair}' not in line:
+            fail(f'C4-08 row does not quote the census pair {pair}', errors)
+    for value in totals:
+        if not has_number(line, value):
+            fail(f'C4-08 row does not carry the census total {value}', errors)
+
+
 def check_locator_recheck(records, errors):
     """Every verbatim product witness must have been re-located, not just written down."""
     path = INTAKE / 'evidence' / 'locator-recheck.json'
@@ -503,6 +530,7 @@ def main() -> int:
     check_gate_softness_reverified(report_text, errors)
     check_row_locators_resolvable(table_rows, errors)
     check_locator_recheck(records, errors)
+    check_lang_row_pairs(report_text, errors)
     check_census_numbers(report_text, errors)
     check_article_like_split(report_text, errors)
     check_no_orphan_files(errors)
