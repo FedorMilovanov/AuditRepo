@@ -206,6 +206,48 @@ def check_handoff_exists(errors):
         fail('HANDOFF.md: does not name the one command that proves the package', errors)
 
 
+def check_handoff_matches_evidence(errors):
+    """The entry point may not quote numbers the evidence has left behind.
+
+    Proved: HANDOFF advertised "3930 paths, 15 files" and "three recounts" long
+    after §15 moved to 3932/17/+2 and a fourth recount script landed. A reviewer
+    starting from HANDOFF saw stale figures the report and JSON already
+    contradicted, and no gate compared them.
+    """
+    h = (INTAKE / 'HANDOFF.md').read_text(encoding='utf-8')
+    h_plain = h.replace('*', '')  # markdown emphasis must not hide a count
+    drift_path = HERE / 'product-main-drift.json'
+    if drift_path.is_file():
+        drift = json.loads(drift_path.read_text(encoding='utf-8'))
+        checkpoints = {k: v for k, v in drift.items()
+                       if k.startswith('checkpoint') and isinstance(v, dict)}
+        if checkpoints:
+            latest = max(checkpoints.values(), key=lambda c: c.get('product_main', ''))
+            tree = latest.get('tree') or {}
+            blobs = tree.get('current_blobs')
+            changed = tree.get('changed')
+            added = tree.get('added')
+            witness = latest.get('witness_files_changed')
+            # A single digit like "2" appears in any text, so the numbers must
+            # share one line: that is the claim a reviewer actually reads.
+            tokens = [str(x) for x in (blobs, changed, added) if x is not None]
+            if tokens and not any(all(tok in line for tok in tokens)
+                                  for line in h.splitlines()):
+                fail(f'HANDOFF.md: no line carries the latest checkpoint together '
+                     f'(blobs {blobs}, changed {changed}, added {added}) — the entry '
+                     f'point quotes a stale drift', errors)
+            if witness is not None and f'{witness} из 23' not in h:
+                fail(f'HANDOFF.md: witness_changed={witness} is not stated as '
+                     f'"{witness} из 23"', errors)
+    scripts = sorted(HERE.glob('recount-*.py'))
+    words = {1: 'одна', 2: 'две', 3: 'три', 4: 'четыре', 5: 'пять'}
+    if len(scripts) in words:
+        claim = words[len(scripts)]
+        if f'{claim} переписи' not in h_plain:
+            fail(f'HANDOFF.md: nothing matches "{claim} переписи" while '
+                 f'{len(scripts)} recount scripts exist', errors)
+
+
 def check_report_section_order(report_text, errors):
     """Top-level sections must read in numeric order.
 
@@ -317,6 +359,7 @@ def main() -> int:
 
     check_jsonl_against_table(table_rows, records, errors)
     check_handoff_exists(errors)
+    check_handoff_matches_evidence(errors)
     check_locator_recheck(records, errors)
     check_census_numbers(report_text, errors)
     check_article_like_split(report_text, errors)
