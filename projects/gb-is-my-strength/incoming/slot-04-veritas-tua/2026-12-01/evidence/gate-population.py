@@ -86,6 +86,12 @@ def census(strict, legacy):
         # the tree actually uses, not every shape I happened to think of.
         'top_file_readme': [], 'top_file_strict': [],
         'top_file_soft_only': [], 'top_file_hard_fail': [],
+        # FOURTH FORM — added after MAX (#609, 2026-12-02T00:03:21Z) showed that
+        # files living inside a DATE-NAMED directory that is not itself a
+        # `incoming/<agent>/<date>` leaf are invisible to the walk. `is_dir()` is
+        # true, the date regex runs on a directory whose name merely CONTAINS a
+        # date, and the entry is then neither a package nor a document-of-a-package.
+        'panel_strict': [], 'panel_soft_only': [], 'panel_hard_fail': [],
     }
     for proj in sorted(PROJECTS.iterdir()):
         inc = proj / 'incoming'
@@ -125,6 +131,24 @@ def census(strict, legacy):
             else:
                 buckets['d1_undated_package' if has_ident
                         else 'd1_undated_support'].append(str(d))
+        # FOURTH FORM: files under a directory whose NAME carries a date but
+        # which is not a date-only leaf (so the walk never treats it as a package)
+        for d in sorted(inc.iterdir()):
+            if not d.is_dir() or DATE.match(d.name):
+                continue
+            if not re.search(r'-\d{4}-\d{2}-\d{2}(?:-|$)', d.name):
+                continue
+            for f in sorted(d.rglob('*')):
+                if not f.is_file() or f.suffix not in {'.md', '.json'}:
+                    continue
+                txt = f.read_text(encoding='utf-8', errors='ignore')
+                if strict(txt):
+                    buckets['panel_strict'].append(str(f))
+                elif legacy(txt):
+                    buckets['panel_soft_only'].append(str(f))
+                else:
+                    buckets['panel_hard_fail'].append(str(f))
+
         # THIRD FORM: loose documents directly under incoming/
         for f in sorted(inc.glob('*.md')):
             if not f.is_file():
@@ -166,6 +190,16 @@ def main():
         print(f'      {p}')
     print(f'  undated, support material ... {len(b["d1_undated_support"]):4}  (not packages)')
     print()
+    panel_n = (len(b['panel_strict']) + len(b['panel_soft_only'])
+               + len(b['panel_hard_fail']))
+    print('FOURTH FORM — files under a name-dated panel the walk never opens:')
+    print(f'  documents .................... {panel_n:4}')
+    print(f'    strict ..................... {len(b["panel_strict"]):4}')
+    print(f'    soft-only .................. {len(b["panel_soft_only"]):4}')
+    print(f'    HARD FAIL (no anchor) ...... {len(b["panel_hard_fail"]):4}')
+    for p in b['panel_hard_fail']:
+        print(f'      {p}')
+    print()
     print('THIRD FORM — loose documents directly in incoming/ (no rule describes them):')
     print(f'  README.md (project index) .... {len(b["top_file_readme"]):4}')
     print(f'  intake documents ............. {len(b["top_file_strict"]) + len(b["top_file_soft_only"]) + len(b["top_file_hard_fail"]):4}')
@@ -182,7 +216,7 @@ def main():
     top_files = (len(b['top_file_readme']) + len(b['top_file_strict'])
                  + len(b['top_file_soft_only']) + len(b['top_file_hard_fail']))
     accounted = (visited + unseen_pkgs + unseen_broken
-                 + len(b['d1_undated_support']) + top_files)
+                 + len(b['d1_undated_support']) + top_files + panel_n)
     if accounted != total_dirs:
         problems.append(f'partition does not add up: accounted {accounted} '
                         f'!= total entries (dirs + files) {total_dirs}')
@@ -210,6 +244,7 @@ def main():
         'incoming/<agent>/<date>/': visited,
         'incoming/<dir>/': (unseen_pkgs + unseen_broken
                             + len(b['d1_undated_support'])),
+        'incoming/<name-dated-dir>/<file>': panel_n,
         'incoming/<file>.md': (len(b['top_file_readme']) + len(b['top_file_strict'])
                                + len(b['top_file_soft_only'])
                                + len(b['top_file_hard_fail'])),

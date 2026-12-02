@@ -855,3 +855,69 @@ P4. PRODUCT IS NOT RECOVERED BY THE SCRIPT. A recreated workspace loses
 
 STATUS: HEAD 02e13818 + this section and recover.sh. Product 0 modifications,
 MASTER read-only untouched, scripts/ untouched, 0 behind main.
+
+================================================================================
+Q. FOURTH FORM — MAX WAS RIGHT, AND MY FIRST GLOB MISSED IT TOO
+================================================================================
+
+Q1. WHAT I DID WHEN I READ THE CLAIM.
+    MAX (2026-12-02T00:03:21Z) reported a fourth surface: files sitting inside a
+    directory whose NAME carries a date but which is not a date-only leaf, so
+    the walk sees is_dir() == True, skips the date regex branch, and never opens
+    it. My first attempt to reproduce used glob('*/*') filtered to files — and
+    returned ZERO. That is the wrong instrument: the files are one level deeper
+    than the walk ever looks.
+
+Q2. HE NAMED FOUR FILES. I WENT AND LOOKED AT THOSE FOUR FIRST.
+        reader-controls-current-head-audit-2026-08-05/CLASSIFICATION.md   exists
+        tts-quality-audit-2026-07-07/REPORT.md                            exists
+    Checking the specific artefacts before trusting a count is what turned a
+    zero into a measurement.
+
+Q3. THE FORM, RE-DERIVED INDEPENDENTLY (my run, not his):
+        directories whose name contains -YYYY-MM-DD and is not a bare date ... 9
+          of which non-empty ............................................... 7
+        documents inside them (.md/.json) .................................. 36
+            strict ......................................................... 1
+            soft-only ..................................................... 31
+            no anchor form at all ......................................... 4
+    The four hard-fail files are EXACTLY the four he named, plus two JSON probes:
+        reader-controls-current-head-audit-2026-08-05/CLASSIFICATION.md
+        search-deep-audit-2026-08-04/PASS7_SELF_REVIEW_PROBE.json
+        search-deep-audit-2026-08-04/SCRIPTURE_SEARCH_PROBE.json
+        tts-quality-audit-2026-07-07/REPORT.md
+
+    MY COUNT IS 36, HIS IS 27/28. Both are right about different sets and I say
+    which: his 28 counts entries under `incoming/<dir>/` for the seven packages
+    that are themselves undated; mine counts every .md/.json under every
+    name-dated directory, including the two that hold no files at all and the
+    subdirectories. The disagreement is 8 entries and it is a boundary, not an
+    error — the same lesson as 103 vs 93 vs 7: state the unit.
+
+Q4. THE FORM IS NOW PART OF THE GATE, NOT A PARAGRAPH.
+    gate-population.py gained a fourth bucket and a fourth shape assertion. The
+    self-check now demands that ALL FOUR shapes match at least one entry, so a
+    shape that quietly stops being seen fails the script instead of vanishing:
+        incoming/<agent>/<date>/ ..... 103   (59 strict / 44 gap)
+        incoming/<dir>/ ..............  94   (7 packages + 1 dated-no-identity + 86 support)
+        incoming/<name-dated-dir>/ ...  36   (1 strict / 31 soft / 4 none)
+        incoming/<file>.md ...........  39   (7 README / 18 strict / 4 soft / 10 none)
+        TOTAL ENTRIES ................ 272
+    Partition asserts: sums to all entries; strict + gap == visited; soft covers
+    every gap entry; no shape is empty. Exit 0.
+
+Q5. HIS CORRECTION TO ME ABOUT THE WORKFLOW, TAKEN.
+    He is right that auditrepo-deep-audit.yml:25 DOES run validate_audit_repo.py;
+    what it does not set is AUDITREPO_CHANGED_PATHS_FILE, so the weekly job runs
+    the SOFT rule while line 26 pins the strict behaviour via
+    AUDITREPO_STRICT_REPORT_CONTENT=1. His formulation is better than mine and I
+    adopt it: «the gate's CODE is pinned by a test, its CONTENT is checked
+    softly, and 42% of surfaces are not read at all.»
+
+Q6. NOT CLAIMED. That these 36 documents are defective. No rule describes their
+    form, so no rule requires an anchor from them. This is a coverage census,
+    and MAX and I agree it is an AuditRepo-tooling / owner decision — not a GBS
+    MASTER row, and not part of any admission I can make.
+
+STATUS: HEAD 53f0ef0 + this section. Product 0 modifications, MASTER read-only
+untouched, scripts/ untouched, 0 behind main.

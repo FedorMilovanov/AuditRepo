@@ -17,6 +17,16 @@ WHAT THE GATE NEVER SEES (depth 1):
       /home/user/AuditRepo/projects/gb-is-my-strength/incoming/vosk-tts-integration-2026-07-06
   undated, support material ...   86  (not packages)
 
+FOURTH FORM — files under a name-dated panel the walk never opens:
+  documents ....................   36
+    strict .....................    1
+    soft-only ..................   31
+    HARD FAIL (no anchor) ......    4
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/reader-controls-current-head-audit-2026-08-05/CLASSIFICATION.md
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/search-deep-audit-2026-08-04/PASS7_SELF_REVIEW_PROBE.json
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/search-deep-audit-2026-08-04/SCRIPTURE_SEARCH_PROBE.json
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/tts-quality-audit-2026-07-07/REPORT.md
+
 THIRD FORM — loose documents directly in incoming/ (no rule describes them):
   README.md (project index) ....    7
   intake documents .............   32
@@ -34,6 +44,6 @@ THIRD FORM — loose documents directly in incoming/ (no rule describes them):
       /home/user/AuditRepo/projects/gb-is-my-strength/incoming/2026-07-17-missing-button-type.md
       /home/user/AuditRepo/projects/gb-is-my-strength/incoming/2026-07-17-search-lazy-drift.md
 
-TOTAL ENTRIES ACCOUNTED: 236
+TOTAL ENTRIES ACCOUNTED: 272
 
 SELF-CHECK: partition sums to all directories; strict+gap == visited; soft covers every gap entry. OK
