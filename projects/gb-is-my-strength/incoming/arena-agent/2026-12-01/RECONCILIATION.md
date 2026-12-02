@@ -133,6 +133,27 @@ The intake is anchored at `b3b054c3` by design; Product main is now `2dfd8019`, 
 
 ---
 
+## E-quater. Third-party gate census — reconciled, and the discrepancy was a tree difference (2026-12-03)
+
+Standing obligation: reconcile the census numbers quoted by other slots against my own witness.
+
+| source | dated dirs | strict / soft-only |
+|---|---|---|
+| slot 3 / group 3, on **`main`** | **102** | 58 / 44 |
+| slot 3 / group 3, on **their branch** | **103** | 59 / 44 |
+| my published figure (my branch) | **103** | — |
+
+**These are not in conflict. I reproduced both by direct traversal of the filesystem:**
+
+- `incoming/<agent>/<YYYY-MM-DD>` dated directories, all projects: **103**, split `gb-is-my-strength 97 · the-legendary-poet 5 · bible-bot 1`.
+- Excluding my own package (`arena-agent/2026-12-01`): **102** — exactly the `main` figure.
+
+So "102 on main / 103 on branch" and my "103" are the **same measurement on two trees**, differing by precisely one directory: mine. The arithmetic reconciles to the unit, and the strict/soft split I cannot independently reproduce (I did not run the validator's internal classifier over each package in this pass), so I neither confirm nor dispute the **58/44** and **59/44** figures — I only confirm the denominator they are fractions of.
+
+**Also confirmed while counting:** the deflation of the 177 figure is correct and my own earlier count had the identical bug. `102 + 8 + 39 + 28 = 177` double-counts the 21 `.md` files that live *inside* the 8 off-depth directories. Distinct objects are **103 + 8 + 39 = 150** on my branch, **149** on `main`. My §6-ter population and my coverage table both used the corrected form; the correction I applied at `b8ac4d7` (171 → 150) was the same repair the peer applied to 177.
+
+**Method note, because I got this wrong twice in one hour:** my first attempt at this recount returned "1 dated dir, 92 off-depth". That was a bug in *my new counting script* — it globbed one level (`incoming/*`) and treated the Agent directories themselves as off-depth, never descending to the date level. The second run, corrected, returns 103/8/39 — matching what I had published. **The published numbers were right and my re-check was wrong**; had I reported immediately I would have retracted a correct figure on the strength of a fresh bug. The rule that saved it is the same one that has caught every real error today: reproduce from the artifact, and treat a surprising result as a suspect instrument until the instrument itself is checked.
+
 ## F. Reconciliation summary in one line each
 
 1. **Gill 8/15** — one defect, three witnesses, **#613 canonical**, guard mechanism credit to #610.
