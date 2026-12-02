@@ -30,16 +30,27 @@ here because this is the only place the mechanism is written out.
 
 `GillSeriesRail.astro:193` renders the current page's own row as
 `<a class="gbs2-satrow is-here" aria-current="page">` — an `<a>` with
-`href={isHere ? undefined : kid.href}`. It is announced as a link by assistive
-technology but cannot be activated, and `aria-current="page"` on a non-link is
-not a valid use of that attribute.
+`href={isHere ? undefined : kid.href}`.
+
+> **NOT ADMITTED (owner decision, 2026-12-02).** My mechanism was wrong on two counts.
+> W3C ARIA in HTML maps `a` without `href` to **`role=generic`**, not `link` — so it is
+> *not* announced as a link, and assistive technology never presents it as activatable.
+> `aria-current` is a **global** attribute and `aria-current="page"` identifies the current
+> item in a set, not a hyperlink; using it here is not an invalidity. WHATWG explicitly
+> permits an anchor without `href` as a placeholder for a link, which is exactly this
+> construction. **No accessibility defect is established.** The count 33 is also not
+> reproducible from preserved evidence.
+>
+> What survives is a style observation only: the rail uses `<a>` where a `<span>` would do.
+> That is not a defect and must not be admitted to MASTER. The repair direction below is
+> withdrawn as a recommendation.
 
 Scope: exactly one such anchor on each of 33 routes (the heart-book and Gill
 series rails). Not a sitewide pattern.
 
-Repair direction: render a `<span>`/`<div>` with `aria-current="true"`, or keep
-the `<a>` and give it a real self-href. The rail already knows the slug, so
-neither is expensive — but the choice belongs to the rail owner.
+Repair direction (withdrawn — see the owner decision above): render a `<span>`/`<div>`
+with `aria-current="true"`, or keep the `<a>` and give it a real self-href. Neither is
+expensive, but neither is required: the current markup conforms.
 
 
 # Wave 64 — citation integrity (same report)
