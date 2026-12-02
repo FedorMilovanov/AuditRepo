@@ -1244,3 +1244,105 @@ X4. THE ONE THING I CAN PIN WITHOUT THE ARCHIVE. data/bible/public-domain-russyn
 
 STATUS: HEAD 27cce4f + this section. Product read-only at b3b054c31, 0
 modifications. MASTER untouched, scripts/ untouched, 0 behind main.
+
+══════════════════════════════════════════════════════════════════════════════
+§Y  MY OWN HEADLINE NUMBER WAS GATED BY A SUBSTRING — AND THE FIX CAUGHT TWO
+    MORE DEFECTS IN THE FIX
+
+Y0. THE QUESTION I HAD NOT ASKED. For six waves I have published «23 tokens /
+    25 verses». verify-all.sh appeared to check it, twice per run, with a PASS.
+    But a check that has only ever printed PASS is indistinguishable from a
+    check that cannot print anything else — a rule I wrote down myself after
+    watching the id gate's first mutation succeeded. I had applied it to the id
+    gate and to gate-population, and never to this one.
+
+Y1. DEFECT 1 — THE GATE MATCHED A PREFIX, NOT A NUMBER. It read:
+
+        grep -q 'class A  tokens:  23'      and     grep -q '... (A ∪ B): 25'
+
+    A substring test. 'class A  tokens:  23' is a PREFIX of 'class A  tokens:
+    231'. Demonstrated, not argued:
+
+        $ printf '  class A  tokens:  231 ...' | grep -q 'class A  tokens:  23'
+          -> matches.  A ten-fold inflated token count PASSES the gate whose
+             entire job is to notice that the count changed.
+        $ printf '  affected verses (A ∪ B): 250 ...' | grep -q '... : 25'
+          -> matches.
+
+    Two published numbers. Zero real checks. The gate could only fire on the
+    string disappearing, never on the number moving.
+
+Y2. DEFECT 2 — MY HEADLINE CLAIM WAS NEVER CHECKED AT ALL. The claim the package
+    rests on is «the damage is in the corpus, not on the reader surface». The
+    gate asserted the CORPUS numbers twice and the SURFACE number zero times.
+    A class-A hit inside an article would have left both checks green.
+
+    Demonstrated on an isolated fixture (scratch dir outside the tree, Product
+    symlinked read-only): one .mdx containing «лицoм» ->
+        READER SURFACE — 1 files ... CLASS A HIT src/content/articles/broken.mdx:1
+        exit=0
+    A damaged word on the reader surface, and the scanner reports success.
+
+Y3. DEFECT 3 — AND MY FIX CONTAINED TWO MORE, WHICH THE FIX'S OWN REGRESSION FOUND.
+    I did not trust the new gate until it had rejected doctored input. It did
+    not. Its first run rejected the HEALTHY transcript:
+
+        FALSE class B char count (corpus): got 'absent', claimed 2
+        FALSE verses with no Cyrillic ...: got 'absent', claimed 0
+
+    Both were my label strings, not the scanner: «class B  chars :» carries a
+    space BEFORE the colon, and I had transcribed the scope label without its
+    closing paren. Had I written the gate and simply run it against the good
+    transcript, it would have failed loudly and I would have "fixed" it by
+    loosening the match — which is exactly how a gate becomes a decoration.
+    It was the REGRESSION that made the correct fix obvious.
+
+Y4. WHAT THE GATE IS NOW. surface-claims.sh extracts each number whole (sed
+    capture of the full digit run, compared with =, never grep -q) and checks
+    seven published facts: class A 23, class B 2, A∪B 25, overlap 0, corpus
+    total 31169, out-of-scope 0, and reader-surface class A 0. Factoring it out
+    of verify-all.sh was for one reason: it must be attackable on its own.
+    surface-claims-regression.sh feeds it the healthy transcript (must pass)
+    and seven doctored ones (must fail), including the exact 23 -> 231 defect
+    that started this. verify-all.sh now runs that regression as a
+    Product-independent check, so a future edit that re-weakens the comparison
+    fails the run even with Product absent.
+
+    verify-all.sh: 6/6 PASS, 0 skipped.
+      PASS id-attachment-check (13 attachments resolve)
+      PASS id-attachment-regression (mutant rejected)
+      PASS gate-population (partition sums, 4 shapes non-empty)
+      PASS surface-claims-regression (healthy transcript accepted, 7 rejected)
+      PASS surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
+      PASS glyphguard.py (shipped rule runs)
+
+Y5. TWO SILENT SCOPE FILTERS, NOW COUNTED RATHER THAN IMPLIED.
+    (a) corpus_scan() skipped any verse containing no Cyrillic letter. Correct
+        as a scope decision — such a verse cannot hold a mixed-script token —
+        but the skip printed nothing, so the declared scope and the measured
+        scope could drift apart invisibly. Now returned and printed:
+        «verses with no Cyrillic (declared out of scope, counted): 0».
+        Measured on this corpus: 0 of 31 169 verse records. The filter is inert
+        here; it is now visible rather than merely harmless.
+    (b) The reader-surface header printed «(70 MDX + {n-70} .astro)». 70 was a
+        CONSTANT, not a count. It happens to equal the real number today
+        (verified: 70 MDX, 625 .astro, 695 files), so the output was true —
+        but it was true for the wrong reason, and the same line would have
+        reported «70 MDX» for any other tree, from which it computed a
+        negative .astro count. On the 1-file fixture it printed
+        «1 files (70 MDX + -69 .astro)». Now globbed.
+
+Y6. WHAT DID NOT CHANGE. The numbers. 23 / 2 / 25 / 0 overlap / 31169, surface 0.
+    Re-run against the same anchor b3b054c31 (corpus sha256 759c5380ced6c54c)
+    and diffed against the previous transcript: exactly one added line (Y5a)
+    and zero changed numbers. The defect was in the GATE, not in the finding.
+
+Y7. THE RULE THIS ADDS. §V said a SKIP is honest but not proof. This is the
+    sibling: a PASS is honest only if it was produced by a comparison that has
+    been shown to fail. Three of the four Product-independent checks in this
+    package now carry a live mutation of themselves (id-attachment-regression,
+    gate-population's shape assertions, surface-claims-regression). The fourth,
+    id-attachment-check, is exercised by its own regression.
+
+STATUS: HEAD 4c221b1 + this section. Product read-only at b3b054c31 (0
+modifications). MASTER untouched, scripts/ untouched, 0 behind main.

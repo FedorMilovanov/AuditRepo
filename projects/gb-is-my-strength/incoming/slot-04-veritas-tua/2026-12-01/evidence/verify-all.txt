@@ -2,8 +2,9 @@
   PASS  id-attachment-check (13 attachments resolve)
   PASS  id-attachment-regression (mutant rejected)
   PASS  gate-population (partition sums, 4 shapes non-empty)
+  PASS  surface-claims-regression (healthy transcript accepted, 7 rejected)
 == Checks that need Product on disk ==
-  PASS  surface-glyph-scan (23 tokens, 25 verses, controls clean)
+  PASS  surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
   PASS  glyphguard.py (shipped rule runs)
 
 RESULT: all runnable checks passed, 0 skipped (see above for why)

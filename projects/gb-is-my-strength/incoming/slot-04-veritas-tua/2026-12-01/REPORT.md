@@ -840,3 +840,55 @@
 3. **Нумерация «Баптистов»:** справочник — часть серии или приложение? От ответа зависит §D-8.
 4. **Слаг `chast-4`:** менять (с редиректом) или оставить?
 5. **Глоссарий:** какой из трёх механизмов главный? Без этого не исправить ни 6 расходящихся определений, ни 44 термина, живущих мимо реестра.
+
+---
+
+## §Y — My headline number was gated by a substring, and the fix found two more defects in itself
+
+**§Y0. The question I never asked.** For six waves I published «23 tokens / 25 verses». `verify-all.sh` checked it twice per run, with a PASS. But a check that has only ever printed PASS is indistinguishable from one that cannot print anything else — the rule I wrote down myself after the id gate's first mutation succeeded. I applied it to the id gate and to `gate-population`, and never to this one.
+
+**§Y1. Defect 1 — the gate matched a prefix, not a number.** It read `grep -q 'class A  tokens:  23'`. `'class A  tokens:  23'` is a prefix of `'class A  tokens:  231'`. Demonstrated:
+
+```
+$ printf '  class A  tokens:  231 ...' | grep -q 'class A  tokens:  23'   -> matches
+$ printf '  affected verses (A ∪ B): 250 ...' | grep -q '... : 25'        -> matches
+```
+
+Two published numbers, zero real checks. The gate could fire only on the string vanishing, never on the number moving.
+
+**§Y2. Defect 2 — my headline claim was never checked.** The claim this package rests on is «damage is in the corpus, not on the reader surface». The gate asserted the corpus numbers twice and the surface number zero times. A class-A hit inside an article would have left both checks green. On an isolated fixture (scratch dir outside the tree, Product symlinked read-only), one `.mdx` containing «лицoм»:
+
+```
+READER SURFACE — 1 files ... CLASS A HIT src/content/articles/broken.mdx:1
+exit=0
+```
+
+A damaged word on the reader surface — and the scanner reports success.
+
+**§Y3. Defect 3 — my fix contained two more, which the fix's own regression found.** I did not trust the new gate until it rejected doctored input. It did not. Its first run rejected the **healthy** transcript:
+
+```
+FALSE class B char count (corpus): got 'absent', claimed 2
+FALSE verses with no Cyrillic ...: got 'absent', claimed 0
+```
+
+Both were my label strings: `class B  chars :` carries a space before the colon, and I transcribed the scope label without its closing paren. Had I written the gate and run it only against the good transcript, it would have failed loudly and I would have "fixed" it by loosening the match — which is how a gate becomes a decoration. It was the **regression** that made the correct fix obvious.
+
+**§Y4. What the gate is now.** `surface-claims.sh` extracts each number whole (sed capture of the full digit run, compared with `=`, never `grep -q`) and checks seven published facts: class A 23, class B 2, A∪B 25, overlap 0, corpus total 31169, out-of-scope 0, reader-surface class A 0. It was factored out of `verify-all.sh` for one reason — it must be attackable on its own. `surface-claims-regression.sh` feeds it the healthy transcript (must pass) and seven doctored ones (must fail), including the exact `23 -> 231` defect that started this. `verify-all.sh` runs that regression as a Product-independent check, so a future edit that re-weakens the comparison fails the run even with Product absent.
+
+`verify-all.sh`: **6/6 PASS, 0 skipped.**
+
+```
+PASS id-attachment-check (13 attachments resolve)
+PASS id-attachment-regression (mutant rejected)
+PASS gate-population (partition sums, 4 shapes non-empty)
+PASS surface-claims-regression (healthy transcript accepted, 7 rejected)
+PASS surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
+PASS glyphguard.py (shipped rule runs)
+```
+
+**§Y5. Two silent scope filters, now counted rather than implied.** (a) `corpus_scan()` skipped any verse with no Cyrillic letter — correct as a scope decision, but it printed nothing, so declared and measured scope could drift invisibly. Now printed: «verses with no Cyrillic (declared out of scope, counted): 0». Measured: 0 of 31 169 verse records; the filter is inert here, but visible rather than merely harmless. (b) The reader-surface header printed «(70 MDX + {n-70} .astro)» — 70 was a **constant**, not a count. It equals the real number today (verified: 70 MDX, 625 .astro, 695 files), so the output was true — true for the wrong reason, and the same line would have said «70 MDX» for any other tree. On the 1-file fixture it printed «1 files (70 MDX + -69 .astro)». Now globbed.
+
+**§Y6. What did not change: the numbers.** 23 / 2 / 25 / 0 overlap / 31169, surface 0. Re-run against the same anchor `b3b054c31` (corpus sha256 `759c5380ced6c54c`) and diffed against the previous transcript — exactly one added line (§Y5a) and zero changed numbers. **The defect was in the gate, not in the finding.**
+
+**§Y7. The rule this adds.** §V said a SKIP is honest but not proof. This is its sibling: **a PASS is honest only if it was produced by a comparison that has been shown to fail.** All four Product-independent checks in this package now carry a live mutation of themselves.

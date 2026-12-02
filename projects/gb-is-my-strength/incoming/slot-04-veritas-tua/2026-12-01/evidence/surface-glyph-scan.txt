@@ -15,6 +15,7 @@ BIBLE CORPUS — data/bible/public-domain-russyn.json
   affected verses (A ∪ B): 25   overlap A∩B: 0
   tokens per verse max: 1
   corpus meta verses: 31169
+  verses with no Cyrillic (declared out of scope, counted): 0
 
   class A by letter: {'o': 14, 'c': 2, 'C': 1, 'k': 1, 'e': 4, 'E': 1}
   class A top tokens: [('лицoм', 12), ('cтоишь', 1), ('Cтефана', 1), ('kоторого', 1)]

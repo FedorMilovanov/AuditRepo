@@ -39,8 +39,9 @@ RESULT: all runnable checks passed, 0 skipped
 | что именно предложено по каждому пункту | `D-1-D-11-master-disposition.md` |
 | главную находку (25 стихов) | `REPORT.md` §D-1, затем `evidence/red-team-fixtures.txt` |
 | воспроизвести числа | `evidence/surface-glyph-scan.py` + прогон из корня Product |
+| проверить, что гейт чисел умеет падать | `sh evidence/surface-claims-regression.sh` — здоровый транскрипт принят, 7 испорченных отвергнуты |
 | понять границы гейта | `evidence/gate-population.txt`, `evidence/current-base-receipt.txt` |
-| историю правок и отзывов | `evidence/cross-agent-reconciliation-2026-12-01.txt` (разделы A–V) |
+| историю правок и отзывов | `evidence/cross-agent-reconciliation-2026-12-01.txt` (разделы A–Y) |
 
 ---
 

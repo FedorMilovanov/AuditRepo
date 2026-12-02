@@ -203,15 +203,21 @@ def surface_scan():
 def corpus_scan():
     d = json.load(open('data/bible/public-domain-russyn.json', encoding='utf-8'))
     A, B = [], []
+    # SCOPE, STATED NOT IMPLIED. A verse with no Cyrillic letter at all cannot
+    # contain a mixed-script token, so it is skipped — but a skip that is not
+    # counted is a blind spot dressed as a zero. The count is printed below so
+    # the declared scope can be compared with the measured one.
+    skipped = 0
     for code, vs in d['books'].items():
         for key, text in vs.items():
             if not any(c in CYR for c in text):
+                skipped += 1
                 continue
             for tok in class_a_tokens(text):
                 A.append((code, key, tok))
             for ch in class_b_tokens(text):
                 B.append((code, key, ch))
-    return d, A, B
+    return d, A, B, skipped
 
 
 def main():
@@ -228,7 +234,7 @@ def main():
     print(f'  {len(POSITIVE_CONTROLS)} positive controls caught, incl. вo / кo (len 2)')
     print('  class B fires on «пьет B осуждение» and stays silent on «Раздел A»')
 
-    d, cA, cB = corpus_scan()
+    d, cA, cB, cSkipped = corpus_scan()
     versesA = {(c, k) for c, k, _ in cA}
     versesB = {(c, k) for c, k, _ in cB}
     print()
@@ -243,6 +249,7 @@ def main():
     print(f'  affected verses (A ∪ B): {len(versesA | versesB)}   overlap A∩B: {len(versesA & versesB)}')
     print(f'  tokens per verse max: {max(collections.Counter((c, k) for c, k, _ in cA).values())}')
     print(f'  corpus meta verses: {d["_meta"]["verses"]}')
+    print(f'  verses with no Cyrillic (declared out of scope, counted): {cSkipped}')
     print()
     print('  class A by letter:', dict(collections.Counter(c for _, _, t in cA for c in t if c in LAT)))
     print('  class A top tokens:', collections.Counter(t for _, _, t in cA).most_common(4))
@@ -256,7 +263,9 @@ def main():
     files, sA, sB = surface_scan()
     print()
     print('=' * 70)
-    print(f'READER SURFACE — {len(files)} files (70 MDX + {len(files) - 70} .astro)')
+    n_mdx = len(glob.glob('src/content/articles/*.mdx'))
+    print(f'READER SURFACE — {len(files)} files '
+          f'({n_mdx} MDX + {len(files) - n_mdx} .astro)')
     print('=' * 70)
     print(f'  class A tokens: {len(sA)}')
     print(f'  class B chars : {len(sB)}   (over-broad by design — adjudicate each)')

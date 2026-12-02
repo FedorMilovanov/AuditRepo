@@ -47,6 +47,13 @@ else
     fail "gate-population"; tail -5 "$OUT" | sed 's/^/        /'
 fi
 
+# 4. The claim comparison must still reject doctored numbers.
+if sh "$HERE/surface-claims-regression.sh" >"$OUT" 2>&1; then
+    pass "surface-claims-regression (healthy transcript accepted, 7 rejected)"
+else
+    fail "surface-claims-regression"; tail -5 "$OUT" | sed 's/^/        /'
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then
@@ -56,11 +63,13 @@ if ! have_product; then
          "run from Product root; see evidence/glyphguard-output.txt"
 else
     # 4. My corrected scanner, run against the audited anchor.
+    #    The claim comparison lives in surface-claims.sh, not inline: it must
+    #    itself be testable, and surface-claims-regression.sh proves it fails.
     if (cd "$PROD" && python3 "$HERE/surface-glyph-scan.py" >"$OUT" 2>&1); then
-        if grep -q 'class A  tokens:  23' "$OUT" && grep -q 'affected verses (A ∪ B): 25' "$OUT"; then
-            pass "surface-glyph-scan (23 tokens, 25 verses, controls clean)"
+        if sh "$HERE/surface-claims.sh" "$OUT" >"$OUT.claims" 2>&1; then
+            pass "surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)"
         else
-            fail "surface-glyph-scan: numbers changed"; grep -E 'class A|affected' "$OUT" | sed 's/^/        /'
+            fail "surface-glyph-scan: a published number changed"; sed 's/^/        /' "$OUT.claims"
         fi
     else
         fail "surface-glyph-scan (exit non-zero: controls tripped)"; tail -5 "$OUT" | sed 's/^/        /'
