@@ -116,6 +116,9 @@
     1200 ms). Consequences: enter/reveal choreography silently dead outside the homepage + any
     future canon-mobile Lighthouse would misreport LCP >3 s. Rest of the lab sweep is clean:
     CLS 0 on all five routes (single 0.00055 desktop `cursorAim` shift), LCP 208–396 ms elsewhere.
+    Armed-emulation control (probe 8): with the failsafe disarmed via init-script, the title's LCP
+    entry never appears at all — the animated hero joins the Cake never-emitted family (`11`), so
+    the post-fix canon LCP metric must use element-timing, not the raw observer.
 
 ## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
 
