@@ -9,6 +9,16 @@ recorded Product anchor:
 
 Product anchor used for the report: b3b054c3126a1f15f3a4107764127584c44932c0
 (2026-11-30, PR #2407). Build mode: production-like `strangler:build`, exit 0.
+
+PROVENANCE ASSERTION -- added 2026-12-03 after the F8 retraction.
+The anchor above is a COMMENT and for most of this audit it was the only claim about
+where DIST came from. It was wrong, and nothing failed. This script had zero
+provenance assertions while I was criticising a Product guard for exactly that shape
+of vacuous success, so the fix starts here.
+
+The script now requires --sha <40-hex> naming the commit DIST was built from, and it
+refuses to emit numbers without it. If you are re-running this against a tree you
+cannot name, the correct outcome is a refusal, not a table.
 Nothing here touches the network; every claim is artifact-typed.
 """
 import json
@@ -20,6 +30,44 @@ import html
 import statistics
 
 DIST = sys.argv[1] if len(sys.argv) > 1 else 'dist'
+
+# --- provenance gate (2026-12-03) -------------------------------------------
+# Rationale: the F8 retraction happened because this script happily measured a tree
+# whose commit nobody could name, while printing an anchor inherited from a comment.
+# A number without a named source is not evidence.
+_SHA = None
+for _i, _a in enumerate(sys.argv):
+    if _a == '--sha' and _i + 1 < len(sys.argv):
+        _SHA = sys.argv[_i + 1]
+
+if not _SHA or not re.fullmatch(r'[0-9a-f]{40}', _SHA or ''):
+    sys.stderr.write(
+        "\nREFUSING TO MEASURE: no --sha given.\n\n"
+        "This script must be told which commit DIST was built from:\n"
+        "    python3 measure_wave8.py <dist> --sha <40-hex-commit>\n\n"
+        "The F8 retraction in REPORT.md happened because a previous run measured a\n"
+        "tree that could not be named. Output without a named source is not evidence.\n"
+    )
+    sys.exit(2)
+
+if not os.path.isdir(DIST):
+    sys.stderr.write(f"\nREFUSING TO MEASURE: DIST '{DIST}' is not a directory.\n")
+    sys.exit(2)
+
+_index = 0
+for _root, _dirs, _files in os.walk(DIST):
+    _index += sum(1 for _f in _files if _f == 'index.html')
+if _index == 0:
+    sys.stderr.write(
+        f"\nREFUSING TO MEASURE: '{DIST}' contains zero index.html files.\n\n"
+        "An empty or unbuilt tree would yield a complete-looking table of zeroes --\n"
+        "the same vacuous success found in check-map-publication-status.js (P-3b).\n"
+    )
+    sys.exit(2)
+
+ANCHOR = _SHA
+print(f"[measure_wave8] DIST={DIST}  ANCHOR={ANCHOR}  index_pages={_index}")
+# -----------------------------------------------------------------------------
 OUT = {}
 
 

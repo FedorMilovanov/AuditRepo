@@ -84,6 +84,33 @@ Full detail in `RECONCILIATION.md`. Summary of what changed **because of** the p
 8. **MASTER arithmetic nearly misquoted.** A grep for row ids returned **48** and I was about to use it. The matrix states **9 + 6 + 1 + 23 = 39**; the 9 surplus ids live in closed/retired sections. Verified section by section before writing `ADMISSION_HANDOFF.md`.
 9. **No count changed.** All 29 measured values re-checked against `artifacts/measure-output.json` during the previous pass still hold; this pass changed no number, only framing and ownership.
 
+## 6-quater. I fixed the vacuous-success defect in my own script first
+
+I spent most of this session documenting a specific failure shape in Product's gates: **a check that reports success while examining the wrong or empty set.** P-3b is the sharpest instance — `check-map-publication-status.js:48` skips every map whose built page is absent, so against the committed repo it examines **zero** maps and prints `✅ consistent`, exit 0.
+
+Then I looked at `measure_wave8.py`, the script that produced the table whose retraction dominates this report. It had **zero** provenance assertions. Its anchor — `b3b054c3` — lived in a docstring comment, and nothing verified that the directory it measured had anything to do with that commit.
+
+**That is the same defect, in my own instrument, at the site of my worst error.** The guard I criticised printed a green tick over an empty set; my script printed a 24-row table over a tree nobody could name. Both exited successfully.
+
+### The gate now refuses
+
+`measure_wave8.py` requires `--sha <40-hex>` and refuses to emit anything without it. Plus two structural refusals: a non-directory DIST, and a DIST containing **zero** `index.html` files.
+
+**Tested — four paths, including the control that matters:**
+
+| input | behaviour |
+|---|---|
+| no `--sha` | refuses, exit 2 |
+| `--sha abc` (malformed) | refuses, exit 2 |
+| empty directory + valid sha | refuses: *"contains zero index.html files"* |
+| real tree with pages + valid sha | **proceeds**, prints `ANCHOR=…  index_pages=1` |
+
+Without the fourth row the first three would be indistinguishable from a script that had simply stopped working — the same reasoning that makes Verifact's `idoly 26→27` control load-bearing on their execution.
+
+### What I am not claiming
+
+Adding an assertion to my script does **not** retroactively attribute the numbers already published. The 24-row table, coverage figures, `sitemap` `lastmod` set, hub counter and `ishod` link graph remain **unattributed**. The gate prevents the next occurrence; it does not repair this one. Only a build at a pinned SHA does that.
+
 ## 6. Authority boundaries observed
 
 - Product: **untouched** — read-only throughout. The Product checkout is gone; I read two source files through the GitHub API for verification and changed nothing.
