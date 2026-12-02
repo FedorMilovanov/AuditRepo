@@ -10,6 +10,8 @@
   PASS  atomic-citation-mutation (gate catches 1 of 2 edges — right edge blind, §AI)
   PASS  gate-census (64 of 473 checks invoked by nothing: 64 still unreachable)
   PASS  gate-census --run (1 orphan red on content: teen-series ratchet; 35 writers not executed)
+  PASS  content-baseline-absence (inverted 1->0: passes only when the baseline is missing, §AK)
+  PASS  content-baseline still reachable from ci:check (the defect is live, not bypassed)
 == Checks that need Product on disk ==
   PASS  surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
   PASS  glyphguard.py (shipped rule reproduces 23/2/25 — exit code, not a print)

@@ -149,6 +149,34 @@ else
             fail "gate-census --run: 0 writers classified — the read-only guard is gone"
         fi
     fi
+
+    # 11. §AK: the content-baseline gate must not manufacture its own reference
+    #     point. The exit code is the finding, so the assertion is on the SHAPE:
+    #     present -> fails, absent -> passes by rewriting. Any other shape means
+    #     the gate changed, and the report's §AK must be re-read.
+    if python3 "$HERE/content-baseline-absence.py" --product "$PROD" >"$OUT" 2>&1; then
+        pass "content-baseline-absence (absence is refused or fails — §AK no longer reproduces)"
+    else
+        if grep -q "Inverted: WITH the real baseline it exits" "$OUT"; then
+            inv=$(sed -n 's/^  Inverted: WITH the real baseline it exits \([0-9]*\); WITHOUT it, \([0-9]*\)\.$/\1->\2/p' "$OUT" | head -1)
+            pass "content-baseline-absence (inverted ${inv:-?}: passes only when the baseline is missing, §AK)"
+        else
+            fail "content-baseline-absence: neither refused nor inverted — re-read §AK"
+            tail -8 "$OUT" | sed 's/^/        /'
+        fi
+    fi
+
+    # 12. …and the gate must still be wired into the umbrella chain. If it is
+    #     dropped from ci:check the defect stops firing, which is not a fix.
+    if (cd "$PROD" && node -e "
+        const s=require('./package.json').scripts;
+        const chain=(s['ci:check']||'')+(s['validate:static-publication']||'');
+        process.exit(/content:guard|check-public-content-baseline/.test(chain)?0:1);
+    "); then
+        pass "content-baseline still reachable from ci:check (the defect is live, not bypassed)"
+    else
+        fail "content-baseline-absence: the gate is no longer in the ci:check chain"
+    fi
 fi
 
 echo "== Checks that need Product on disk =="
