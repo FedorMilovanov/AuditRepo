@@ -817,3 +817,41 @@ O4. STATE. Gate: OK on the real package. Regression: OK, mutant rejected with
 
 STATUS: HEAD b726db61 + this section. Product 0 modifications, MASTER
 read-only untouched, scripts/ untouched, 0 behind main.
+
+================================================================================
+P. THIRD RECREATION — RECOVERY IS NOW A SCRIPT, AND IT REFUSES TO LIE
+================================================================================
+
+P1. THE WORKSPACE HAS NOW BEEN RECREATED THREE TIMES, identically each time:
+    HEAD back at f7d8b98 (the branch base), the whole package present but
+    UNTRACKED, and two policy files showing as modified. The safe recovery is
+    the same six steps every time, and I have now written them down as
+    evidence/recover.sh instead of performing them from memory under pressure.
+
+    That is not tidiness. The pressure of «my work looks gone» is exactly what
+    makes someone reach for reset --hard, which is the one command that would
+    actually destroy it. A script that walks the safe path removes the moment
+    where that decision gets made badly.
+
+P2. THE SCRIPT VERIFIES, IT DOES NOT ANNOUNCE.
+    It stops with a non-zero exit if HEAD != remote, or if the worktree is still
+    dirty, and only then runs the four gates. On its very first trial run it
+    stopped exactly there — because recover.sh itself was a new untracked file
+    and the worktree therefore WAS dirty. The script refused to print
+    «RECOVERED» over a tree it had not actually verified. That is the behaviour
+    I wanted, and it is worth recording that the first thing the recovery tool
+    did was refuse to claim success.
+
+P3. WHAT IT NEVER DOES: reset --hard, git clean, force-push. Stated in the file
+    header, not just here, because the header is what someone reads in a hurry.
+
+P4. PRODUCT IS NOT RECOVERED BY THE SCRIPT. A recreated workspace loses
+    /home/user/gbs as well. Restoring it is a read-only clone pinned to the
+    audited anchor:
+        git clone --filter=blob:none https://github.com/FedorMilovanov/gb-is-my-strength.git
+        git checkout b3b054c3126a1f15f3a4107764127584c44932c0
+    The script prints that line rather than doing it, so that a recovery never
+    silently changes what Product I am looking at.
+
+STATUS: HEAD 02e13818 + this section and recover.sh. Product 0 modifications,
+MASTER read-only untouched, scripts/ untouched, 0 behind main.
