@@ -41,6 +41,7 @@ modified. Nothing was published. No credentials touched.
 | raw | `raw/anvil-school-current-head-build-gates.txt` | School @9a0b52e local build + `audit_article_client_payload.py` PASS + `audit_seo.py` PASS (31,030 checks) + 0/20 leak; engines-shim disclosure |
 | raw | `raw/anvil-drive-artifact-inventory.txt` | 3 Drive artifacts (ids/md5/dates), gallery r26 p20/p21 → #147 mapping, MC↔School backlink census |
 | raw | `raw/anvil-lcp-repin-025b9b2.json` | desktop-LCP phenomenon re-pinned at new live head `025b9b2` (fresh Pages artifact; desktop candidates HEADER+consent-P, mobile controls intact, 0 errors) |
+| raw | `raw/anvil-025b9b2-diff-trace.txt` | source trace of the live perf diff: listener matrix + 8 edge sequences + dock-RO coalescing; verified-source negative; CSS zero-delta proof |
 | raw | `raw/anvil-lcp-{override,transplant,wrap-property,context,combo}-battery*.json` + `raw/anvil-lcp-matched-styles.json` + `raw/{override,transplant,wrap,context,zbat}.mjs` | wave-4 desktop-LCP batteries: 14 overrides, 6 transplants, 7-property wrap matrix, 4 context removals, 5 combos, CDP matched-styles dump |
 | comments | `comments/comment-on-SABLE-MC-CATALOG-ATTR-ESCAPE-001.md` | confirm / second witness |
 | comments | `comments/comment-on-CALIPER-MC-03-MC-04.md` | confirm MC-03; challenge MC-04 mutation evidence (conflict registry YES) |

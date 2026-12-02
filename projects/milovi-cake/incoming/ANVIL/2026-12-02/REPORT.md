@@ -94,6 +94,17 @@
     (footer href pinned by `landing-smoke.spec.js:827`, FAQPage JSON-LD, `llms.txt`, bidirectional
     commercial/educational delimitation).
 
+14. **Live-head perf diff `025b9b2` reviewed — verified-source negative** (wave 7c): the new
+    scroll/dock pipeline (`js/main.js` +72/−17) was traced at source across eight edge sequences
+    (top-resize RO gating, deferred `_scrollTotalDirty` measurement in the first nonzero frame,
+    mid-page resize, bfcache `pageshow`, RO-vs-scroll-frame race, `_scrollAtTop` staleness bound,
+    dock RO `borderBoxSize` coalescing incl. legacy shape and gBCR fallback, argumentless
+    `syncDockHeight()` path; `raw/anvil-025b9b2-diff-trace.txt`). No defect found; the HTML delta is revision bumps only
+    (`js/main.js?v=20261202r03`, SW `r192→r195`), so the claim «CSS unchanged → A10 matrix stands»
+    is exact. Not executed: the commit's own new tests (back-to-top +136, cart-accessibility +81
+    lines) — product playwright suite is out of ANVIL sandbox reach (§D); CI claims
+    («eight paired TBT improvements») remain unread artifacts.
+
 ## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
 
 - `03` desktop-LCP attribution → WORK_QUEUE research item with bisection recipe + upstream trace hint.
