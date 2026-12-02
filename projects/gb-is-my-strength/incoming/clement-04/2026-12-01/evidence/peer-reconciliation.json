@@ -1,85 +1,117 @@
 {
- "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
- "checked_at": "2026-12-01",
- "reviewed_peers": {
-  "uzziel-7 #607": "arena/f383cce4-auditrepo (REPORT revision with wave-9 cross-verification of PR #606)",
-  "fakel-8 #608": "arena/731624f9-auditrepo (peer-pr-review.md, revision-10 readback)",
-  "slot3/group3 #610": "arena/89ae9b06-auditrepo (G3-02 Gill reading time)",
-  "wave-8 #613": "arena/d27f8683-auditrepo (F7 reading time; comment on GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK)"
- },
- "adjudications": [
-  {
-   "claim": "C4-15",
-   "locator": "gillSeriesData.ts + WORK_QUEUE.md:153",
-   "status": "DUPLICATE",
-   "basis": "GILL-SLUG-NUMBERING-LEGACY already parked as optional; GBS-GILL-PART-NUMBERING-SWAP retired into it 2026-10-22; scripts/gill-series-data-consistency-audit.js locks the order, exit 0",
-   "action": "P2 removed from headline counts"
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "checked_at": "2026-12-01",
+  "reviewed_peers": {
+    "uzziel-7 #607": "arena/f383cce4-auditrepo (REPORT revision with wave-9 cross-verification of PR #606)",
+    "fakel-8 #608": "arena/731624f9-auditrepo (peer-pr-review.md, revision-10 readback)",
+    "slot3/group3 #610": "arena/89ae9b06-auditrepo (G3-02 Gill reading time)",
+    "wave-8 #613": "arena/d27f8683-auditrepo (F7 reading time; comment on GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK)"
   },
-  {
-   "claim": "C4-16",
-   "locator": "GillPart3ArticleBody.astro:649",
-   "status": "CONFIRMED-BY-PEERS",
-   "basis": "#610 G3-02 (GillSpravochnikHeaderHero.astro:20) and #613 F7 (2 routes today, sitewide mechanism) describe the same class on other carriers",
-   "action": "kept P3"
+  "adjudications": [
+    {
+      "claim": "C4-15",
+      "locator": "gillSeriesData.ts + WORK_QUEUE.md:153",
+      "status": "DUPLICATE",
+      "basis": "GILL-SLUG-NUMBERING-LEGACY already parked as optional; GBS-GILL-PART-NUMBERING-SWAP retired into it 2026-10-22; scripts/gill-series-data-consistency-audit.js locks the order, exit 0",
+      "action": "P2 removed from headline counts"
+    },
+    {
+      "claim": "C4-16",
+      "locator": "GillPart3ArticleBody.astro:649",
+      "status": "CONFIRMED-BY-PEERS",
+      "basis": "#610 G3-02 (GillSpravochnikHeaderHero.astro:20) and #613 F7 (2 routes today, sitewide mechanism) describe the same class on other carriers",
+      "action": "kept P3"
+    },
+    {
+      "claim": "C4-03a",
+      "locator": "ChtoBibliyaBody.astro:63",
+      "status": "CONFIRMED x2",
+      "basis": "uzziel-7 concurs; added in-repo witness data/bible/synodal/psaltir.json entry 94:6–8",
+      "action": "P2 kept"
+    },
+    {
+      "claim": "C4-03b",
+      "locator": "SkrytyeIdolyBody.astro:33",
+      "status": "CONFIRMED (peer rejection rebutted)",
+      "basis": "uzziel-7 rejected it citing a Synodal Deuteronomy reading of «всею крепостию»; two in-repo witnesses give «всеми силами твоими» (public-domain-russyn.json DEU 6:5; data/bible/synodal/vtorozakonie.json 6:5), and «крепостию» belongs to MRK 12:30 / LUK 10:27",
+      "action": "P2 kept; requested peer re-adjudication"
+    },
+    {
+      "claim": "C4-03c",
+      "locator": "ChtoBibliyaBody.astro:69",
+      "status": "CONFIRMED BY PEER",
+      "basis": "uzziel-7 P3",
+      "action": "P3 kept"
+    },
+    {
+      "claim": "C4-03d",
+      "locator": "SerdceTeloBody.astro:45",
+      "status": "CONFIRMED, priority P3",
+      "basis": "peer proposes P2; class rule applied: unmarked ellipsis inside a correctly addressed verse is P3 unless the argument changes, so that C4-03d and the John 14:26 compression stay in one class",
+      "action": "JSONL aligned P2->P3"
+    },
+    {
+      "claim": "C4-03e",
+      "locator": "ChtoBibliyaBody.astro:67",
+      "status": "RETRACTED",
+      "basis": "own self-retraction; peer concurs; duplicate RECORD removed",
+      "action": "one record, status RETRACTED"
+    },
+    {
+      "claim": "C4-20",
+      "locator": "NagornayaChast4MainShell.astro",
+      "status": "PROVEN-BY-PEER",
+      "basis": "uzziel-7 external check: CSBI signatory list includes John MacArthur, Jr. Not reproduced here (egress restricted to github/npm/pypi)",
+      "action": "UNPROVEN withdrawn, no defect"
+    },
+    {
+      "claim": "C4-07",
+      "locator": "evidence/reading-time-census.json",
+      "status": "CORRECTED",
+      "basis": "fakel-8 found report prose 15 routes/60.1-219.0/x3.6 vs its own JSON 16 rows/232.5/x3.87/median 99.65",
+      "action": "prose now states the 16-route basis and explains the 15-route variant"
+    },
+    {
+      "claim": "C4-08",
+      "locator": "evidence/lang-of-parts-census.json",
+      "status": "CORRECTED",
+      "basis": "fakel-8 found prose 8 routes/229/153 vs JSON 9 rows/223/156",
+      "action": "prose corrected to the machine artefact"
+    }
+  ],
+  "not_overlapping": {
+    "wave-8 surfaces": "Gill-context «том 68», Baptizm3D «78 research-досье», Lawson visible Drive link — internal-corpus provenance pointers, a different family from my reader-facing work-queue register (C4-01, C4-09, C4-21). Six manifestations of one row in two families; no duplicate records."
   },
-  {
-   "claim": "C4-03a",
-   "locator": "ChtoBibliyaBody.astro:63",
-   "status": "CONFIRMED x2",
-   "basis": "uzziel-7 concurs; added in-repo witness data/bible/synodal/psaltir.json entry 94:6–8",
-   "action": "P2 kept"
-  },
-  {
-   "claim": "C4-03b",
-   "locator": "SkrytyeIdolyBody.astro:33",
-   "status": "CONFIRMED (peer rejection rebutted)",
-   "basis": "uzziel-7 rejected it citing a Synodal Deuteronomy reading of «всею крепостию»; two in-repo witnesses give «всеми силами твоими» (public-domain-russyn.json DEU 6:5; data/bible/synodal/vtorozakonie.json 6:5), and «крепостию» belongs to MRK 12:30 / LUK 10:27",
-   "action": "P2 kept; requested peer re-adjudication"
-  },
-  {
-   "claim": "C4-03c",
-   "locator": "ChtoBibliyaBody.astro:69",
-   "status": "CONFIRMED BY PEER",
-   "basis": "uzziel-7 P3",
-   "action": "P3 kept"
-  },
-  {
-   "claim": "C4-03d",
-   "locator": "SerdceTeloBody.astro:45",
-   "status": "CONFIRMED, priority P3",
-   "basis": "peer proposes P2; class rule applied: unmarked ellipsis inside a correctly addressed verse is P3 unless the argument changes, so that C4-03d and the John 14:26 compression stay in one class",
-   "action": "JSONL aligned P2->P3"
-  },
-  {
-   "claim": "C4-03e",
-   "locator": "ChtoBibliyaBody.astro:67",
-   "status": "RETRACTED",
-   "basis": "own self-retraction; peer concurs; duplicate RECORD removed",
-   "action": "one record, status RETRACTED"
-  },
-  {
-   "claim": "C4-20",
-   "locator": "NagornayaChast4MainShell.astro",
-   "status": "PROVEN-BY-PEER",
-   "basis": "uzziel-7 external check: CSBI signatory list includes John MacArthur, Jr. Not reproduced here (egress restricted to github/npm/pypi)",
-   "action": "UNPROVEN withdrawn, no defect"
-  },
-  {
-   "claim": "C4-07",
-   "locator": "evidence/reading-time-census.json",
-   "status": "CORRECTED",
-   "basis": "fakel-8 found report prose 15 routes/60.1-219.0/x3.6 vs its own JSON 16 rows/232.5/x3.87/median 99.65",
-   "action": "prose now states the 16-route basis and explains the 15-route variant"
-  },
-  {
-   "claim": "C4-08",
-   "locator": "evidence/lang-of-parts-census.json",
-   "status": "CORRECTED",
-   "basis": "fakel-8 found prose 8 routes/229/153 vs JSON 9 rows/223/156",
-   "action": "prose corrected to the machine artefact"
-  }
- ],
- "not_overlapping": {
-  "wave-8 surfaces": "Gill-context «том 68», Baptizm3D «78 research-досье», Lawson visible Drive link — internal-corpus provenance pointers, a different family from my reader-facing work-queue register (C4-01, C4-09, C4-21). Six manifestations of one row in two families; no duplicate records."
- }
+  "waves": [
+    {
+      "date": "2026-12-02",
+      "from": "MAX #609 admission delta",
+      "accepted": [
+        {
+          "item": "C4-19",
+          "change": "снят как дефект: индексы ответов заданы явно, позиции [1,5,2,0], требования перемешивания в CONTENT-QUALITY-STANDARD §4.3 нет",
+          "effect": "осталось наблюдение; новых строк 10 вместо 11"
+        },
+        {
+          "item": "охват",
+          "change": "проценты смешанных единиц сняты, переходим на количества: 102+8+39=149 на main, 150 на ветке",
+          "effect": "§13 переформулирован"
+        },
+        {
+          "item": "C4-16",
+          "change": "дубль Gill-кандидата, имя предложено параллельно",
+          "effect": "в предложении помечено: слить с Gill-строкой, второй не заводить"
+        },
+        {
+          "item": "идентификаторы",
+          "change": "статусы машинного предложения нормализованы в enum (HOLD/MERGED/PARKED/RETRACTED/OBSERVATION)",
+          "effect": "master-rows.json пересобран"
+        }
+      ],
+      "rejected": [],
+      "unresolved": [
+        "C4-03: MAX просит не смешивать цитатную дисциплину с грамматикой перевода (C4-04) — в §12.3 смешения нет, но формулировки a/b касаются адреса и гармонизации; развёл явно"
+      ]
+    }
+  ]
 }

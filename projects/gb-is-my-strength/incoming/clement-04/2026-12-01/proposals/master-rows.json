@@ -4,8 +4,8 @@
   "generated_by": "evidence/build-master-proposals.py",
   "counts": {
     "extend": 8,
-    "new": 11,
-    "no_row": 5
+    "new": 10,
+    "no_row": 6
   },
   "rows": [
     {
@@ -123,7 +123,7 @@
     {
       "id": "C4-16",
       "action": "new",
-      "proposed_id": "GBS-READING-TIME-CARRIER-DIVERGENCE` (имя предложено #610/#613, в MASTER отсутствует)",
+      "proposed_id": "GBS-READING-TIME-CARRIER-DIVERGENCE` (имя предложено параллельно: при допущении слить с Gill-кандидатом, второй строки не заводить) (имя предложено #610/#613, в MASTER отсутствует)",
       "text": "«~8 мин» в карточке против 15 мин в серийных данных и в арифметике прогресса",
       "locator": "`GillPart3ArticleBody.astro:649`",
       "closure": "одно каноническое значение на маршрут"
@@ -145,14 +145,6 @@
       "closure": "предложение завершено"
     },
     {
-      "id": "C4-19",
-      "action": "new",
-      "proposed_id": "GBS-QUIZ-POSITIONAL-SKEW",
-      "text": "Установленный квиз Лота сопоставляет вопрос и ответ по позиции; вставка/сдвиг ломает соответствие",
-      "locator": "`lotQuiz.ts:14,34,54,74,94,114,134,154`",
-      "closure": "тест утверждает сохранение соответствия"
-    },
-    {
       "id": "C4-20",
       "action": "new",
       "proposed_id": "GBS-CSBI-SIGNATURE-VS-DRAFTING",
@@ -162,6 +154,11 @@
     }
   ],
   "no_row": [
+    {
+      "id": "C4-19",
+      "status": "OBSERVATION",
+      "reason": "не дефект: `answer` задан явным индексом, связи «вопрос↔ответ по позиции» нет; остаётся распределение 5 из 8 в позиции 2 — правка по желанию владельца"
+    },
     {
       "id": "C4-05",
       "status": "HOLD",
@@ -174,12 +171,12 @@
     },
     {
       "id": "C4-11",
-      "status": "дубль-merged",
+      "status": "MERGED",
       "reason": "`SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS` уже существует; моя запись — её подтверждение"
     },
     {
       "id": "C4-15",
-      "status": "parked",
+      "status": "PARKED",
       "reason": "`GILL-SLUG-NUMBERING-LEGACY` — пункт `WORK_QUEUE.md:153`, не строка MASTER"
     },
     {
