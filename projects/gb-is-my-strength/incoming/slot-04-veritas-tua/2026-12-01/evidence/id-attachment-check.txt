@@ -1,0 +1,17 @@
+MASTER ids used ...... 7
+   OK  GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK
+   OK  SYS-PRINT-LINKED-CARD-ATOMICITY
+   OK  SYS-PUBLICATION-MIXED-SCRIPT
+   OK  SYS-PUBLICATION-MIXED-SCRIPT-SURFACE-COVERAGE
+   OK  SYS-RELEASE-PRODUCTION-DRIFT
+   OK  SYS-SCRIPTURE-EXACT-DESTINATION-REACHABILITY
+   OK  SYS-TOOLTIP-INTERACTION-OWNER-EXCLUSIVITY
+FOREIGN ids used ..... 6 (attributed to Clement IV)
+   OK  C4-03  [not a MASTER row, and the package says so]
+   OK  C4-06  [not a MASTER row, and the package says so]
+   OK  C4-12  [not a MASTER row, and the package says so]
+   OK  C4-15  [not a MASTER row, and the package says so]
+   OK  C4-21  [not a MASTER row, and the package says so]
+   OK  C4-22  [not a MASTER row, and the package says so]
+
+OK: every attached id either resolves to a MASTER row or is explicitly attributed as foreign numbering.

@@ -712,3 +712,59 @@ M4. WHAT I DO NOT CLAIM. That this proves the artefacts are correct. It proves
 STATUS: HEAD eb2ff2cc, local == remote, worktree clean, 31 files.
 Product restored read-only at b3b054c31, 0 modifications. MASTER untouched,
 scripts/ untouched.
+
+================================================================================
+N. ID ATTACHMENT — CHECKED, AND A DISTINCTION I HAD LEFT IMPLICIT
+================================================================================
+
+N1. TRIGGER: MAX (#609, 22:20:55Z) found two ids circulating in this thread that
+    are not MASTER rows, and warned that this creates a «double ontology» — a
+    name present in three reports and zero matrices, later readable as two
+    independent lines of evidence for one row. He proposed the one-command check
+    I had not run on my own package.
+
+N2. RESULT ON MY PACKAGE: ALL 13 ATTACHMENTS RESOLVE. 7 MASTER rows + 6 ids from
+    Clement IV's internal numbering. Zero unattached.
+
+        MASTER rows attached (verified present in MASTER_BUG_MATRIX.md):
+            GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK
+            SYS-PRINT-LINKED-CARD-ATOMICITY
+            SYS-PUBLICATION-MIXED-SCRIPT-SURFACE-COVERAGE
+            SYS-RELEASE-PRODUCTION-DRIFT
+            SYS-SCRIPTURE-EXACT-DESTINATION-REACHABILITY
+            SYS-TOOLTIP-INTERACTION-OWNER-EXCLUSIVITY
+            (+ the wildcard form SYS-PUBLICATION-MIXED-SCRIPT-* used only in
+               master-row-citations.txt as a header for verbatim quoting)
+        FOREIGN (Clement IV's numbering, NOT MASTER): C4-03, C4-06, C4-12,
+            C4-15, C4-21, C4-22
+
+N3. THE DISTINCTION WAS IMPLICIT IN MY WRITING AND THAT IS A REAL WEAKNESS.
+    I used «DUPLICATE of Clement IV C4-21» without ever stating anywhere that
+    C4-xx is his INTERNAL counter, not a matrix row. A reader entering through
+    my package alone would have had to infer it. The gap is not in the facts —
+    every row I attach to exists — but in what the document says about itself.
+    Fixed by making it explicit and by asserting it (below).
+
+N4. NOW A GATE WITH A REGRESSION, NOT A SENTENCE.
+    evidence/id-attachment-check.py:
+      - every SYS-/GBS- id in the package must be found in MASTER_BUG_MATRIX.md
+      - every C4- id must be in the declared foreign set AND the package must
+        name whose numbering it is
+      - the reverse direction too: a declared foreign id that stops being used
+        is reported as a stale list
+      - refuses to print OK if MASTER cannot be located (no zeros from the
+        wrong directory)
+    REGRESSION VERIFIED BY MUTATION: injecting a fabricated id into REPORT.md
+      -> «SYS-FABRICATED-ROW-THAT-DOES-NOT-EXIST: used in the package but NOT a
+         MASTER row», exit 1.
+    A check that has never failed is indistinguishable from a check that cannot
+    fail. This one has been made to fail on purpose.
+
+N5. WHAT I DO NOT CLAIM. That my ids are the RIGHT ids — only that each one
+    resolves to a row that exists, or is labelled as someone else's counter.
+    Whether D-9 and C4-15 are genuinely one defect, and whether it belongs in
+    MASTER at all, remains the coordinator's call. My disposition table already
+    records «new MASTER rows: 0».
+
+STATUS: HEAD 10b53c9f + this section and the two new evidence files.
+Product 0 modifications, MASTER untouched (read-only), scripts/ untouched.

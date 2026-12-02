@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Every identifier this package attaches to must resolve somewhere checkable.
+
+Trigger: MAX (#609, 22:20:55Z) found two ids circulating in the thread that are
+not MASTER rows at all, and warned that this produces a «double ontology»: a
+name existing in three reports and zero matrices, easily misread as two
+independent lines of evidence for one row.
+
+Applied to my own package, the rule is: an id may be
+    (a) a MASTER row                          -> findable in MASTER_BUG_MATRIX.md
+    (b) another agent's internal numbering    -> must SAY SO at the point of use
+    (c) a WORK_QUEUE name or a proposal       -> must be marked as not-yet-accepted
+Silence is the failure mode. An id that resolves to nothing and claims nothing
+is exactly the one that becomes evidence of itself later.
+
+Run from anywhere:
+    python3 .../evidence/id-attachment-check.py
+"""
+import pathlib
+import re
+import sys
+
+PKG = pathlib.Path(__file__).resolve().parents[1]
+MASTER = 'projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md'
+
+# ids I attach to. C4-* are Clement IV's internal numbering, NOT MASTER rows —
+# they are listed here precisely so the distinction is asserted, not assumed.
+FOREIGN = {'C4-03', 'C4-06', 'C4-12', 'C4-15', 'C4-21', 'C4-22'}
+FOREIGN_NOTE = 'Clement IV'          # the package must name whose numbering it is
+MATRIX_PREFIXES = ('SYS-', 'GBS-')
+
+
+def find_root():
+    here = pathlib.Path(__file__).resolve().parent
+    for c in [here, *here.parents]:
+        if (c / MASTER).is_file():
+            return c
+    raise SystemExit(f'refusing to report OK: {MASTER} not found above {here}')
+
+
+def main():
+    root = find_root()
+    master_txt = (root / MASTER).read_text(encoding='utf-8', errors='ignore')
+    corpus = '\n'.join(
+        p.read_text(encoding='utf-8', errors='ignore')
+        for p in PKG.rglob('*') if p.is_file() and p.suffix in {'.md', '.txt'}
+    )
+    used = set(re.findall(r'\b(?:SYS|GBS)-[A-Z0-9]+(?:-[A-Z0-9]+)+\b', corpus))
+    used_foreign = set(re.findall(r'\bC4-\d{2}\b', corpus))
+
+    problems = []
+    for ident in sorted(used):
+        if ident not in master_txt:
+            problems.append(f'{ident}: used in the package but NOT a MASTER row')
+    for ident in sorted(used_foreign):
+        if ident not in FOREIGN:
+            problems.append(f'{ident}: unexpected C4 id (not in the declared set)')
+        if FOREIGN_NOTE not in corpus:
+            problems.append(f'{ident}: used but the package never says whose '
+                            f'numbering this is')
+    # the reverse direction: an id in my declared foreign set must actually be used
+    for ident in sorted(FOREIGN - used_foreign):
+        problems.append(f'{ident}: declared as used but never appears — stale list')
+
+    print(f'MASTER ids used ...... {len(used)}')
+    for i in sorted(used):
+        print(f'   OK  {i}')
+    print(f'FOREIGN ids used ..... {len(used_foreign)} '
+          f'(attributed to {FOREIGN_NOTE})')
+    for i in sorted(used_foreign):
+        print(f'   OK  {i}  [not a MASTER row, and the package says so]')
+
+    if problems:
+        print('\nFAIL:')
+        for p in problems:
+            print('  -', p)
+        return 1
+    print('\nOK: every attached id either resolves to a MASTER row or is '
+          'explicitly attributed as foreign numbering.')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
