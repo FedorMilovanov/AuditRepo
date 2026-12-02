@@ -108,6 +108,22 @@ def check_jsonl_against_table(table_rows, records, errors):
             fail(f'jsonl {rid}: admission says RETRACTED, record does not', errors)
 
 
+def check_proposal_coverage(table_rows, errors):
+    """Every admission row must appear in the MASTER row-text proposal.
+
+    The proposal file is what an integrator copies; a row missing from it is a row
+    that silently will not be admitted.
+    """
+    proposal = INTAKE / 'proposals' / 'master-row-text.md'
+    if not proposal.is_file():
+        fail('proposals/master-row-text.md: missing', errors)
+        return
+    text = proposal.read_text(encoding='utf-8')
+    missing = [row['id'] for row in table_rows if row['id'] not in text]
+    if missing:
+        fail(f'proposal does not cover {missing}', errors)
+
+
 def main() -> int:
     errors = []
 
@@ -156,6 +172,7 @@ def main() -> int:
         )
 
     check_jsonl_against_table(table_rows, records, errors)
+    check_proposal_coverage(table_rows, errors)
     check_matrix_citations(table_rows, errors)
 
     for row in table_rows:
@@ -182,6 +199,7 @@ def main() -> int:
     print(f'MASTER citations checked : {MASTER.name if MASTER.is_file() else "MISSING"}')
     print(f'rows with owner+closure  : {sum(1 for r in table_rows if r.get("next_owner") and r.get("closure"))}/{len(table_rows)}')
     print(f'§12 ids                  : {len(report_ids)}')
+    print(f'proposal rows covered    : {sum(1 for r in table_rows if r["id"] in (INTAKE / "proposals" / "master-row-text.md").read_text(encoding="utf-8"))}/{len(table_rows)}')
 
     if errors:
         print('\nEVIDENCE SELF-CHECK: FAIL')
