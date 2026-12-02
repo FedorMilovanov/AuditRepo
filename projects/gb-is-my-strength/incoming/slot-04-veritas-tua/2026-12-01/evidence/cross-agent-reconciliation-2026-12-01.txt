@@ -1156,3 +1156,42 @@ V4. WHAT THIS DOES AND DOES NOT SETTLE.
 
 STATUS: HEAD 24750d49, local == remote, 0 behind main, worktree clean.
 Product read-only at b3b054c31, 0 modifications. MASTER untouched. scripts/ untouched.
+
+================================================================================
+W. FIFTH RECREATION, AND THE GAP THAT TOOK ME ALL SESSION TO SEE
+================================================================================
+
+W1. FIFTH RECREATION, HANDLED BY THE SCRIPT IN ONE STEP.
+    recover.sh: safe path, HEAD == remote verified, worktree clean, four gates
+    PASS, RECOVERED. Product re-cloned read-only at b3b054c31, corpus
+    759c5380ced6c54c, and verify-all returned 5/5 with ZERO skips again.
+    Two recreations in a row have now cost one command each. That is the whole
+    return on writing recover.sh instead of remembering six steps.
+
+W2. THE GAP: 38 FILES AND NO WAY IN.
+    Every artefact in this package is reproducible, gated, and mutation-tested —
+    and a reviewer opening the directory saw REPORT.md, D-1-D-11-… and an
+    evidence/ folder with thirty-odd files and no statement of where to start.
+    I had spent the entire session making the package PROVABLE and none of it
+    making the package ENTERABLE.
+
+    HANDOFF.md now answers, in one page: what the finding is, which single
+    command proves it, in what order to read if you want a particular thing,
+    what was independently reproduced by a second agent, what remains the
+    owner's decision, what I do not claim, and how to recover the workspace.
+
+W3. THE SAME MISTAKE AS THE CORPUS DEFECT, ONE LEVEL UP.
+    §D-1 is about a gate that exists, works, and is applied to the wrong scope:
+    «the rule is not missing, the coverage is.» My package had exactly that
+    shape — the evidence was not missing, the entry point was. I built forty
+    provable artefacts and never applied the last one: a way for someone else to
+    begin. That is worth recording because I did not spot it by re-reading my own
+    files; I spotted it by asking what a reviewer would do first.
+
+W4. HANDOFF.md IS NOT A NEW GATE AND NOT A NEW CLAIM. It asserts nothing that
+    the scripts do not already check, and it repeats the two boundaries that
+    matter most: 871/871 class-B hits on the surface are legitimate, and the 36
+    panel documents are a coverage census, not defects.
+
+STATUS: HEAD 86f636c + this section and HANDOFF.md. Product read-only at
+b3b054c31, 0 modifications. MASTER untouched, scripts/ untouched, 0 behind main.
