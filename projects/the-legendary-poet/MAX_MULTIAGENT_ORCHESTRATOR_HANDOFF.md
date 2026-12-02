@@ -6,13 +6,25 @@ Date: 2026-12-02 (W133 current override; historical body originally dated 2026-0
 
 This section supersedes the historical source SHA, active-row counts, and worker-pool instructions below for the current assignment. The user explicitly appointed one **MAX SOLO**. Do not start parallel MAX instances, worker agents, duplicate implementations or speculative branches. Existing GitHub Actions are automated verification jobs, not editing agents. MAX is the sole coordinator and AuditRepo control-plane writer.
 
+### SUPER MAX SOLO — subsequent acceptance (2026-12-02, after W133)
+
+The W133 HEAD/check-count statements below are historical snapshots, not live gates. Current source and certification authority remains the Product PRs, not this handoff. Re-read GitHub instead of refreshing volatile check counts in MASTER.
+
+- [#659](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/659): automatic exact-head checks appeared on `69b3eb65`; no closure before full browser/merge certification and resulting-main production proof.
+- [#657](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/657): [a9ecb207](https://github.com/FedorMilovanov/TheLegendaryPoet/commit/a9ecb20778af1ced4eb2c42810d0b4d127d42e9f) adds native cover decode, solid-tile rejection and positive music-label paint checks. Original [historical artifact 15570185015](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/artifacts/15570185015) showed 160,380 uniformly black pixels after grain removal, despite the old variance gate passing; clean WebKit evidence is still required.
+- [#653](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/653): exact-head [Brand Deep Audit artifact](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/46932319327/artifacts/15639696474) at `9ec4ec93` is green but its 390×844 mobile screenshot still shows the first CTA cards entering the fixed dock band and labels at the viewport edge. Do not treat title-only geometry as CTA acceptance. Resolve on the combined release candidate; do not cancel active expensive checks merely to refresh this snapshot.
+- [#663](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/663): [90da553b](https://github.com/FedorMilovanov/TheLegendaryPoet/commit/90da553b2288c087de3840bf612964403cf9735c) removes the fixed-16:9 contradiction in the final Suno export checklist; verify and merge-certification remain the gates.
+- Desktop Commander CLI access to GitHub was verified without foreground UI or new credentials. Use the existing authorized API/CLI transport; do not request duplicate logins.
+
+These are scoped candidate/release-gate facts, not new production matrix rows or a terminal attestation. The one live Reader P2 stays open.
+
 ### Authoritative source and current production proof
 
 - Product: [FedorMilovanov/TheLegendaryPoet](https://github.com/FedorMilovanov/TheLegendaryPoet)
 - Product `main`: `cbcedf33d47ba16d87514a704aff48c2fdc61b66`.
 - AuditRepo `main` at W132 start: `5b59db0ab394023df09425eadcf8f491a62a9cb0`.
 - Product #654 merged by `FedorMilovanov` at 2026-12-02T15:15:03Z. Pages build/deploy PASS. Post-deploy live smoke [46919437764](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/46919437764) PASS; `site-source.txt` matched `cbcedf33` before and after. 16/16 Memory Places author routes, JSON parity and gallery interactions; 30/30 images decoded; zero runtime/network/asset errors.
-- Full W132 production evidence: [reverify report](../reverify/REVERIFY_cbcedf33_2026-12-02_post-deploy-museum-smoke.md), [artifact 15628668541](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/46919437764/artifacts/15628668541).
+- Full W132 production evidence: [reverify report](reverify/REVERIFY_cbcedf33_2026-12-02_post-deploy-museum-smoke.md), [artifact 15628668541](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/46919437764/artifacts/15628668541).
 
 ### Only active MASTER root
 
