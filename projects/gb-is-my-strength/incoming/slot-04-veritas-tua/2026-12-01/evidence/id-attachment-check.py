@@ -89,6 +89,12 @@ def main():
         # attaches to nothing. The mutation fixture below proves this exclusion
         # is not a hole.
         'id-attachment-check.txt',
+        # A generated REPORT of what the matrix contains. It states row ids and
+        # line numbers; it does not attach to anything. Kept out of the scan for
+        # the same reason the transcripts are — and proven non-hollow by
+        # master-row-citations.py --check, which regenerates it from the tree
+        # and fails on any drift, including a moved line number.
+        'master-row-citations.txt',
     }
     MARKER = '[mutation-fixture]'
     # THE MARKER'S OWN TRAP, FOUND AGAIN FROM THE OTHER SIDE (§Z1). The MARKER

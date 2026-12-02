@@ -1015,3 +1015,44 @@ EXIT=1
 **§AB4. Swept the rest of the package for the same shape.** The only remaining `| head`/`| tail` uses are inside number extraction (`sed … | head -1`), where the status of `sed` is irrelevant because the **value** is what gets compared — and where an empty value now fails the comparison rather than passing it (§Y). No other pipeline carries a gate's exit status.
 
 **§AB5. The rule, fourth form.** §Y: a PASS is honest only from a comparison shown to fail. §Z: and only if it fails the same way for every call form. §AA: a self-check must read the world, not the bookkeeping. **§AB: a pass is only a pass if the failing status can reach the reader. A gate whose status is discarded by a pipe has not passed; it has merely printed.**
+
+---
+
+## §AC — A file that said «every row the report relies on» listed four of six
+
+**§AC0. The document.** `evidence/master-row-citations.txt` opens with «every row the report relies on» and listed **four** rows. The package attaches to **six**. No script produced it: hand-written once, its first line made a completeness claim nothing checked, and the rows that arrived later were never added. It also carried the matrix's line count (335) and per-row statuses — true when written, checked by nothing.
+
+**§AC1. The row numbers were prose, not rows.** `ident in line` matches the matrix's dated consolidation notes, which mention most row ids in prose. First computed output:
+
+```
+SYS-…-SURFACE-COVERAGE                         79   (real row: 206)
+SYS-…-EXACT-DESTINATION-REACHABILITY           41   (real row: 201)
+SYS-PRINT-LINKED-CARD-ATOMICITY                33   (real row: 203)
+```
+
+**Five of the six ids occur twice in the matrix** — once in prose, once in the table. Taking the first hit put a prose paragraph where a row should be. This is §Z's defect in the **document** layer, in the file whose only job is to say where each row lives. Fixed by preferring the table row and **saying** which kind was found: `206  row`, or `prose only` when that is all there is.
+
+**§AC2. The generator then ate itself — three loops, all mine, in order.**
+
+- **(a)** it printed the mutation-fixture name as a table row, and the id gate — correctly — failed on the generated file: a name printed in an attaching document **is** an attachment;
+- **(b)** I excluded the generated file from the gate's scan, then had the generator **ask the gate** for its verdict; the gate could no longer see the name, the verdict came back empty, and the report asked a blind witness. A loop, not a check;
+- **(c)** with the loop removed the generator still saw the fixture, because it stripped only the invisible convention label and left the id in the line, while the gate strips `id` + label as **one unit**. Same convention, two implementations, two answers — and no error visible from inside either file.
+
+Resolved by using the gate's regex byte-for-byte, in the gate's order, and by **counting** unresolved names without printing their spelling.
+
+**§AC3. What is now true.** `evidence/master-row-citations.py` regenerates the file from the tree; `--check` fails on any difference and is live in `verify-all.sh`:
+
+```
+rows the documents attach to: 6
+GBS-…-READER-LEAK                             162  row
+SYS-PRINT-LINKED-CARD-ATOMICITY               203  row
+SYS-…-SURFACE-COVERAGE                        206  row
+SYS-RELEASE-PRODUCTION-DRIFT                  254  row
+SYS-…-EXACT-DESTINATION-REACHABILITY          201  row
+SYS-TOOLTIP-INTERACTION-OWNER-EXCLUSIVITY     207  row
+wildcard family forms: 1   ~ SYS-PUBLICATION-MIXED-SCRIPT-*
+```
+
+Proved able to fail: doctoring one line number to `41` makes `--check` print the diff and exit 1. **Two of the six line numbers (201, 203) had never been published before**, because those rows were never listed at all.
+
+**§AC4. The rule, fifth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader. **§AC: a document that states its own completeness must be generated, and the generator must be checked against the tree — otherwise the statement is a memory, and memories of coverage fail silently, in the direction of looking complete.**

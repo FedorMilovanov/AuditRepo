@@ -1622,3 +1622,70 @@ AB5. THE RULE, FOURTH FORM. §Y: a PASS is honest only from a comparison shown
 STATUS: Product read-only at b3b054c31 (0 modifications). MASTER untouched,
 scripts/ untouched. recover.sh syntax-checked with `sh -n`; the harness was
 exercised outside the tree.
+
+══════════════════════════════════════════════════════════════════════════════
+§AC  A FILE THAT SAID «EVERY ROW THE REPORT RELIES ON» LISTED FOUR OF SIX
+
+AC0. THE DOCUMENT. evidence/master-row-citations.txt opens with
+        MASTER_BUG_MATRIX.md citation check — every row the report relies on
+    and listed FOUR rows. The package attaches to SIX. No script produced it:
+    it was hand-written once, its first line made a completeness claim nothing
+    checked, and the rows that arrived later were never added.
+
+    It also carried two numbers true when written and checked by nothing: the
+    matrix's line count (335) and, for each row, a status token derived from a
+    substring search that could not distinguish a table row from prose.
+
+AC1. THE ROW NUMBERS WERE PROSE, NOT ROWS. Promoting the file to a generator
+    exposed it immediately. `ident in line` matches the matrix's dated
+    consolidation notes, which mention most row ids in prose. First computed
+    output:
+        SYS-PUBLICATION-MIXED-SCRIPT-SURFACE-COVERAGE   79   (real row: 206)
+        SYS-SCRIPTURE-EXACT-DESTINATION-REACHABILITY    41   (real row: 201)
+        SYS-PRINT-LINKED-CARD-ATOMICITY                 33   (real row: 203)
+    Five of the six ids occur twice in the matrix: once in prose, once in the
+    table. Taking the first hit put a prose paragraph where a row should be.
+    This is §Z's defect in the DOCUMENT layer, in the file whose only job is to
+    say where each row lives. Fixed by preferring the table row and SAYING
+    which kind was found:
+        SYS-…-SURFACE-COVERAGE   206  row
+    Prose-only would print as «prose only» rather than passing as a row.
+
+AC2. THE GENERATOR THEN ATE ITSELF. Three separate loops, all mine, in order:
+    (a) it printed the mutation-fixture name as a table row («NOT IN MATRIX»),
+        and the id gate — correctly — failed on the generated file, because a
+        name printed in an attaching document IS an attachment;
+    (b) I excluded the generated file from the gate's scan, then had the
+        generator ASK THE GATE for its verdict; the gate could no longer see
+        the name, the verdict came back empty, and the report asked a blind
+        witness. A loop, not a check;
+    (c) with the loop removed, the generator still saw the fixture, because it
+        stripped only the invisible convention label and left the id sitting in
+        the line, while the gate strips `id` + label as ONE unit. Same
+        convention, two implementations, two answers — and no error visible
+        from inside either file.
+    Resolved by using the gate's regex byte-for-byte, in the gate's order, and
+    by COUNTING unresolved names without printing their spelling.
+
+AC3. WHAT IS NOW TRUE. evidence/master-row-citations.py regenerates the file
+    from the tree; `--check` fails on any difference. Live in verify-all.sh.
+        rows the documents attach to: 6
+        GBS-…-READER-LEAK                             162  row
+        SYS-PRINT-LINKED-CARD-ATOMICITY               203  row
+        SYS-…-SURFACE-COVERAGE                        206  row
+        SYS-RELEASE-PRODUCTION-DRIFT                  254  row
+        SYS-…-EXACT-DESTINATION-REACHABILITY          201  row
+        SYS-TOOLTIP-INTERACTION-OWNER-EXCLUSIVITY     207  row
+        wildcard family forms: 1   ~ SYS-PUBLICATION-MIXED-SCRIPT-*
+    Proved able to fail: doctoring one line number to 41 makes `--check` print
+    the diff and exit 1. Two of the six line numbers (201, 203) had never been
+    published before, because those rows were never listed at all.
+
+AC4. THE RULE, FIFTH FORM. §Y comparison, §Z call form, §AA independent
+    denominator, §AB status reaches the reader. §AC: a document that states its
+    own completeness must be GENERATED, and the generator must be checked
+    against the tree — otherwise the statement is a memory, and memories of
+    coverage fail silently and in the direction of looking complete.
+
+STATUS: Product read-only at b3b054c31 (0 modifications). MASTER untouched,
+scripts/ untouched. verify-all.sh now runs EIGHT checks, 8/8 PASS, 0 skipped.

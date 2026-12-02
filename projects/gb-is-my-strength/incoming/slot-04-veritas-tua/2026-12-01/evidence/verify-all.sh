@@ -66,7 +66,18 @@ else
     fail "surface-claims-regression"; tail -5 "$OUT" | sed 's/^/        /'
 fi
 
-# 5. The recovery script's gate step must not swallow a failing status.
+# 5. master-row-citations.txt must still describe the tree.
+#    Hand-written once, it said «every row the report relies on» and listed four
+#    of six, with two row numbers taken from PROSE mentions instead of table
+#    rows. It is generated now, and this check fails when the document and the
+#    tree disagree — including when a row's line number moves.
+if python3 "$HERE/master-row-citations.py" --check >"$OUT" 2>&1; then
+    pass "master-row-citations (regenerated from the tree, no stale numbers)"
+else
+    fail "master-row-citations"; tail -8 "$OUT" | sed 's/^/        /'
+fi
+
+# 6. The recovery script's gate step must not swallow a failing status.
 if sh "$HERE/recover-regression.sh" >"$OUT" 2>&1; then
     pass "recover-regression (failing gate stops the run, no RECOVERED)"
 else
