@@ -243,6 +243,26 @@ path is pinned by a test** — what is not pinned is that any *existing* package
 repo-wide scan in the same job runs soft. The hole is narrower than "there is no gate": the gate is written,
 tested, and never pointed at the archive.
 
+**Surface coverage, measured with stated definitions (2026-12-02T00:20Z).** The reviewer puts the
+unread share at 42%; my definitions give **39.8%**, and the difference is definitions, not arithmetic,
+so both numbers go here with theirs spelled out:
+
+| surface | count | read by the gate? |
+|---|---|---|
+| `incoming/<agent>/<YYYY-MM-DD>/` date directories | **103** | yes |
+| directories directly under `incoming/` | **8** | no |
+| loose `.md` files directly under `incoming/` | **39** | no |
+| `.md` files sitting inside an agent dir in place of a date dir | **21** | no |
+| **total** | **171** | 68 unread = **39.8%** |
+
+The reviewer counts 27 rather than 21 in the last row and therefore reaches 42%. I cannot reproduce 27
+with any definition I can state, so I record 21 and my definition. **This does not change his
+conclusion, which I accept and which is the important part:** the contract settles the *procedure*
+(what an anchor must look like) and cannot settle the *coverage* (which surfaces are visited). Two
+parties agreeing on rule shape cannot make a gate visit a directory it does not walk — that is an
+owner/tooling decision. Where he and I differ is one row's cardinality; where we agree is that the
+gap is real, roughly four in ten surfaces, and not closeable by consensus.
+
 **The only option that closes the hole without rewriting history:** strict by default, with an explicit
 `--legacy` escape for unnamed historical intake. That needs a change to `scripts/validate_audit_repo.py`
 and the workflow, which is not mine to make.

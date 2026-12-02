@@ -21,16 +21,20 @@
 | Next single owner | **coordinator** (admission), then Product editor for one literal |
 | Closure criterion | rendered byline equals the canonical value on `dist`, **and** a guard assertion reads the rendered byline rather than the legacy mirror — the invariant #610 named |
 
-## B. Diotrefy 15-vs-35 — part of the same row
+## B. Diotrefy 15-vs-35 — **NON-DEFECT, stale legacy carrier** (reclassified 2026-12-02T00:20Z)
 
 | field | value |
 |---|---|
-| Existing MASTER row | **none**; rides with A as the second instance of one defect |
-| Exact locator | `src/pages/articles/diotrefy-nashego-vremeni/index.astro:16-17` (`part-min=15`, `total-min=15`) vs `DiotrophesPageHead.astro:119` (35) |
-| Independent witnesses | **none** — #610 explicitly records that it lacks this case |
-| Evidence tier | artifact (`dist` body attributes) + source (`index.astro:16-17`, `DiotrophesPageHead.astro:119`); carried by the same build as A |
-| Next single owner | **coordinator** (same admission as A) |
-| Closure criterion | one minutes value per route across byline / caption / attributes / manifest; `total-min` must express series position (157), not the article itself |
+| Existing MASTER row | **none, and none is requested.** Not part of row A, not a second instance of anything. |
+| Exact locator | `src/pages/articles/diotrefy-nashego-vremeni/index.astro:16-17` (`part-min=15`, `total-min=15`) vs `DiotrophesPageHead.astro:119` (`readingTime: 35`) |
+| Why it is not a defect | the legacy pair derives **100%** (`15/15`) and the canonical pair derives **100%** (`35/35`); no visible label reads the legacy values. Raw carrier mismatch, zero reader-visible effect. |
+| Independent witnesses | **none** — #610 explicitly records that it lacks this case; there is nothing to corroborate |
+| Evidence tier | artifact (`dist` body attributes) + source; carried by the same build as A |
+| Next single owner | **nobody.** No admission, no patch, no artefact change requested. |
+| Closure criterion | **none — closed on classification.** If the legacy attributes are ever retired as cleanup, that is a tidy-up ticket, not a bug; it must not be bundled into A's repair. |
+
+**What I got wrong here, since it is worth recording.** I filed this as "the second reader-visible conflict" and wrote a closure criterion demanding the attributes express series position (157). Both were wrong: the percentages are identical, so nothing reader-visible differs, and 157 was a number I had inferred rather than measured. The row existed because the raw values differ, not because a reader sees a difference — exactly the conflation I was criticising in the intake gate.
+
 
 ## C. Heart-book denominator and progress label
 
