@@ -1056,3 +1056,44 @@ wildcard family forms: 1   ~ SYS-PUBLICATION-MIXED-SCRIPT-*
 Proved able to fail: doctoring one line number to `41` makes `--check` print the diff and exit 1. **Two of the six line numbers (201, 203) had never been published before**, because those rows were never listed at all.
 
 **§AC4. The rule, fifth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader. **§AC: a document that states its own completeness must be generated, and the generator must be checked against the tree — otherwise the statement is a memory, and memories of coverage fail silently, in the direction of looking complete.**
+
+---
+
+## §AD — Sixth recovery, and §AB's fix immediately exposed a second defect
+
+**§AD0.** The environment was recreated again: HEAD at the branch base `f7d8b98`, the package present as **43 untracked files**, Product absent. `recover.sh` restored it — `HEAD f4af8dec… == remote`, dirty 0. This is the **sixth** recovery and the first one run through the **step-6 fix from §AB**: the fix that made a gate's failing status reach the reader.
+
+**§AD1. The fix paid for itself on its first real run, by exposing a gate that had been passing on nothing.**
+
+```
+﹥ git diff --name-only origin/main...HEAD > /tmp/changed-recover.txt
+fatal: origin/main...HEAD: no merge base
+﹥ check_artifact_admission.py --changed-paths /tmp/changed-recover.txt
+PASS
+```
+
+The three-dot diff needs a **merge base**. This checkout is **shallow** — `.git/shallow` listed two commits and `origin/main` arrived as **one commit** (`git rev-list --count origin/main` → `1`). So the diff errored, the redirection left an **empty** file, and the gate was handed zero paths. On an empty list and on the real 43-path list it prints exactly the same word:
+
+```
+--changed-paths (43 paths)  ->  AUDITREPO ARTIFACT ADMISSION: PASS
+--changed-paths (0 paths)   ->  AUDITREPO ARTIFACT ADMISSION: PASS
+```
+
+A gate that cannot distinguish «nothing to admit» from «nothing was given».
+
+Note what enabled the finding: **§AB did not create it.** §AB turned `| tail -1` into a status check and the status came back 0 — because the gate really did succeed. What §AB added was the surrounding visibility that let the **empty input** be seen. A correct status on a gate given no input is still a pass on nothing.
+
+**§AD2. The root, measured.** After `git fetch --unshallow origin`:
+
+```
+before: rev-list --count origin/main = 1,  diff = fatal,  0 paths
+after : 1 behind / 42 ahead,              diff = 43 paths
+```
+
+The 43 paths include this whole package; the gates were being told the package did not exist. All four gates pass on the real list, verified by hand before re-running the script.
+
+**§AD3. Repaired in `recover.sh`** — three guards in order: (a) if the clone is shallow, `--unshallow` before any diff, and refuse the recovery if that fails; (b) the diff is status-checked rather than written through `|| true`; (c) an **empty** changed-path list is a hard failure with its own message. Re-run end to end: `changed paths vs origin/main: 43`, four PASS, RECOVERED.
+
+**§AD4. What the previous five recoveries established, narrowed again.** §AB narrowed them from «the gates passed» to «the gates ran and their last lines were shown». This narrows them further: on any recovery performed in a shallow clone — **which is how this environment is recreated** — one of the four gates was passing on an empty input, so for that gate the earlier runs established neither that it ran on the tree nor that it passed. The other three do not consume the changed-path list for their verdicts.
+
+**§AD5. The rule, sixth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements. **§AD: a gate must also be able to prove it was given something. `PASS` over an empty input is not a weaker pass; it is a different event that prints the same word — and the only defence is to make emptiness itself fail.**
