@@ -1,70 +1,88 @@
 {
-  "method": {
-    "corpus": "data/bible/public-domain-russyn.json",
-    "corpus_blob_sha": "bab05142471395b62d60f92a000c5035a2985fae",
-    "product_main": "385a826ad7e4379192801be6ca06a8468453583f",
-    "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
-    "witness_files_identical_to_anchor": true,
-    "procedure": "normalise (lower, ё→е, non-alphanumerics→space) and test substring containment of the quoted text in the cited verse and, failing that, in the whole corpus"
+ "method": {
+  "corpus": "data/bible/public-domain-russyn.json",
+  "corpus_blob_sha": "bab05142471395b62d60f92a000c5035a2985fae",
+  "product_main": "385a826ad7e4379192801be6ca06a8468453583f",
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "witness_files_identical_to_anchor": true,
+  "procedure": "normalise (lower, ё→е, non-alphanumerics→space) and test substring containment of the quoted text in the cited verse and, failing that, in the whole corpus"
+ },
+ "results": [
+  {
+   "id": "C4-03a",
+   "quoted": "не ожесточите сердца вашего",
+   "cited_reference": "Евр. 3:12–13",
+   "verdict": "DEFECT holds",
+   "evidence": {
+    "present_in_cited_verse": false,
+    "found_where": [
+     "PSA 94:8"
+    ],
+    "cited_verse_text": "Смотрите, братия чтобы не было в ком из вас сердца лукавого и неверного, дабы вам не отсту",
+    "note": "фраза есть только в PSA 94:8; в HEB 3:13 — «не ожесточился»"
+   }
   },
-  "results": [
-    {
-      "id": "C4-03a",
-      "quoted": "не ожесточите сердца вашего",
-      "cited_reference": "Евр. 3:12–13",
-      "verdict": "DEFECT holds",
-      "evidence": {
-        "present_in_cited_verse": false,
-        "found_where": [
-          "PSA 94:8"
-        ],
-        "cited_verse_text": "Смотрите, братия чтобы не было в ком из вас сердца лукавого и неверного, дабы вам не отсту",
-        "note": "фраза есть только в PSA 94:8; в HEB 3:13 — «не ожесточился»"
-      }
-    },
-    {
-      "id": "C4-03b",
-      "quoted": "возлюби Господа Бога твоего всем сердцем твоим, и всею душою твоею, и всею крепостью твоею",
-      "cited_reference": "Втор. 6:5; ср. Мф. 22:37",
-      "verdict": "DEFECT holds",
-      "evidence": {
-        "present_in_cited_verse": false,
-        "corpus_deu_6_5": "и люби Господа, Бога твоего, всем сердцем твоим, и всею душею твоею и всеми силами твоими.",
-        "note": "корпус: «и люби … всем сердцем твоим, и всею душею твоею и всеми силами твоими»; «всею крепостью» — формула Мк. 12:30, а не Втор. 6:5"
-      }
-    },
-    {
-      "id": "C4-03c",
-      "quoted": "Помышляйте о горнем, а не о земном",
-      "cited_reference": "Кол. 3:2",
-      "verdict": "DEFECT holds (P3)",
-      "evidence": {
-        "present_in_cited_verse": false,
-        "corpus_col_3_2": "о горнем помышляйте, а не о земном.",
-        "note": "лексика та же, порядок слов обратный внутри кавычек при заявленной дословности"
-      }
-    },
-    {
-      "id": "C4-03d",
-      "quoted": "Посему прославляйте Бога и в телах ваших",
-      "cited_reference": "1 Кор. 6:19–20",
-      "verdict": "DEFECT holds (P3)",
-      "evidence": {
-        "present_in_cited_verse": true,
-        "corpus_1co_6_20": "Ибо вы куплены дорогою ценою. Посему прославляйте Бога и в телах ваших и в душах ваших, которые суть Божии.",
-        "note": "адрес верный, но цитата обрывается без многоточия, отбрасывая «и в душах ваших, которые суть Божии» — при том что статья о теле и душе"
-      }
-    },
-    {
-      "id": "C4-03-5th",
-      "quoted": "Дух Святой напомнит вам всё, что Я говорил вам",
-      "cited_reference": "Ин. 14:26",
-      "verdict": "DEFECT holds (P3)",
-      "evidence": {
-        "present_in_cited_verse": false,
-        "corpus_jhn_14_26": "Утешитель же, Дух Святый, Которого пошлет Отец во имя Мое, научит вас всему и напомнит вам все, что Я говорил вам.",
-        "note": "корпус: «Утешитель же, Дух Святый … научит вас всему и напомнит вам все»; в кавычках сжатый пересказ"
-      }
-    }
-  ]
+  {
+   "id": "C4-03b",
+   "quoted": "возлюби Господа Бога твоего всем сердцем твоим, и всею душою твоею, и всею крепостью твоею",
+   "cited_reference": "Втор. 6:5; ср. Мф. 22:37",
+   "verdict": "DEFECT holds",
+   "evidence": {
+    "present_in_cited_verse": false,
+    "corpus_deu_6_5": "и люби Господа, Бога твоего, всем сердцем твоим, и всею душею твоею и всеми силами твоими.",
+    "note": "корпус: «и люби … всем сердцем твоим, и всею душею твоею и всеми силами твоими»; «всею крепостью» — формула Мк. 12:30, а не Втор. 6:5"
+   }
+  },
+  {
+   "id": "C4-03c",
+   "quoted": "Помышляйте о горнем, а не о земном",
+   "cited_reference": "Кол. 3:2",
+   "verdict": "DEFECT holds (P3)",
+   "evidence": {
+    "present_in_cited_verse": false,
+    "corpus_col_3_2": "о горнем помышляйте, а не о земном.",
+    "note": "лексика та же, порядок слов обратный внутри кавычек при заявленной дословности"
+   }
+  },
+  {
+   "id": "C4-03d",
+   "quoted": "Посему прославляйте Бога и в телах ваших",
+   "cited_reference": "1 Кор. 6:19–20",
+   "verdict": "DEFECT holds (P3)",
+   "evidence": {
+    "present_in_cited_verse": true,
+    "corpus_1co_6_20": "Ибо вы куплены дорогою ценою. Посему прославляйте Бога и в телах ваших и в душах ваших, которые суть Божии.",
+    "note": "адрес верный, но цитата обрывается без многоточия, отбрасывая «и в душах ваших, которые суть Божии» — при том что статья о теле и душе"
+   }
+  },
+  {
+   "id": "C4-03-5th",
+   "quoted": "Дух Святой напомнит вам всё, что Я говорил вам",
+   "cited_reference": "Ин. 14:26",
+   "verdict": "DEFECT holds (P3)",
+   "evidence": {
+    "present_in_cited_verse": false,
+    "corpus_jhn_14_26": "Утешитель же, Дух Святый, Которого пошлет Отец во имя Мое, научит вас всему и напомнит вам все, что Я говорил вам.",
+    "note": "корпус: «Утешитель же, Дух Святый … научит вас всему и напомнит вам все»; в кавычках сжатый пересказ"
+   }
+  }
+ ],
+ "corpora_2026_12_02": {
+  "checked_at": "product main e52ae5a4",
+  "why": "Формулировка «единственный PD-корпус» держалась на слове PD, а не на задокументированном праве. В репозитории два корпуса, и различает их не возраст, а поле rightsState.",
+  "rusyn": {
+   "path": "data/bible/public-domain-russyn.json",
+   "translation": "Синодальный (RUSSYN)",
+   "rights": "Public Domain (eBible RUSSYN)",
+   "rightsState": "PUBLICATION_ELIGIBLE",
+   "publicationState": "PUBLICATION_APPROVED"
+  },
+  "kassian": {
+   "path": "data/bible/kassian/*.json (21 книга)",
+   "translation": "Перевод еп. Кассиана (Безобразова)",
+   "rights": null,
+   "note": "поля rights/rightsState нет вовсе, _meta ограничивается «сверено по открытым публикациям»; страницы сайта этот корпус не читают"
+  },
+  "conclusion": "цитаты проверяются против rusyn не потому, что он «единственный PD», а потому что он единственный с задокументированным rightsState=PUBLICATION_ELIGIBLE и publicationState=PUBLICATION_APPROVED"
+ }
 }
