@@ -29,6 +29,17 @@ This section supersedes the historical source SHA, active-row counts, and worker
 - #650 share-selection: HEAD `93fe854d`, Draft; exact-head Browser QA/merge-certification failures remain. Keep separate from #659's poem picker.
 - #651 Pages artifact action bump: HEAD `bce13720`, one-file `upload-pages-artifact@5.0.0` change, current base `cbcedf33`; required checks pending. Independent but not urgent.
 
+### W133 exact changed-path conflict graph
+
+Current GitHub changed-path readback (not inferred from old comments):
+
+- **#653 ↔ #657:** `index.html`, `src/index.css`, `qa/home-polish.spec.mjs`, `qa/shell-noise-singleton.spec.mjs`.
+- **#653 ↔ #659:** `.github/workflows/manual-browser-qa.yml`. Merge #659 first; when #653 is reconciled, preserve the desktop-WebKit picker step plus #653's Safari-before-Chromium and timeout changes additively.
+- **#657 ↔ #659:** `qa/poets-status.spec.mjs`. Preserve #659's Memory Places geometry/operability tests when bringing forward #657 visual changes.
+- **#653 ↔ #633:** `index.html`, `package.json`, `public/discovery-manifest.json`, `public/sitemap.xml`, `scripts/validate-library.ts`, `src/pages/PoetDetailPage.tsx`.
+
+Safe order: #659 independently on current main; then one combined #653/#657 no-layer release candidate; then #633 after canonical discovery regeneration and CSS budget repair. This supersedes any older note that #659 has no changed-path overlap with #653.
+
 ### Continuation rules
 
 1. Re-read current Product main, each PR head/base, exact check runs and deployment source before any edit or merge. This document is a handoff, not a live API.
