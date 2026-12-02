@@ -1097,3 +1097,40 @@ The 43 paths include this whole package; the gates were being told the package d
 **§AD4. What the previous five recoveries established, narrowed again.** §AB narrowed them from «the gates passed» to «the gates ran and their last lines were shown». This narrows them further: on any recovery performed in a shallow clone — **which is how this environment is recreated** — one of the four gates was passing on an empty input, so for that gate the earlier runs established neither that it ran on the tree nor that it passed. The other three do not consume the changed-path list for their verdicts.
 
 **§AD5. The rule, sixth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements. **§AD: a gate must also be able to prove it was given something. `PASS` over an empty input is not a weaker pass; it is a different event that prints the same word — and the only defence is to make emptiness itself fail.**
+
+---
+
+## §AE — The strict finding set was never reached by the recovery gate
+
+**§AE0. §AD's sibling, in the gate that was passing correctly.** `recover.sh` runs `validate_audit_repo.py` **without** `AUDITREPO_STRICT_REPORT_CONTENT`. Same tree, same 43 changed paths:
+
+```
+default mode  ->  AUDITREPO VALIDATION: PASS          (0 findings)
+strict mode   ->  44 findings
+```
+
+Both lines are true. Only the second is a sentence about the packages. The recovery script printed the first, one word, for six recoveries.
+
+**§AE1. Why strict could not simply be switched on — measured first.** The 44 findings exist on this branch and **none is mine**: `strict + real 43-path list -> 44 findings, 0 containing 'slot-04-veritas-tua'`. A strict gate in `recover.sh` would refuse a **correct** recovery over defects this session neither introduced nor may edit. Turning it on would have been a green-looking fix that fails every future recovery — the opposite error.
+
+**§AE2. What the script now prints, and what it now refuses.**
+
+```
+strict-mode findings: 44 total (baseline 44), 0 in this package
+```
+
+Two independent conditions, each shown to fire on a mutated copy:
+
+```
+planted finding naming my package : refused, exit 1
+unowned finding, baseline 0       : refused, exit 1
+zero findings, baseline 44        : recovered, exit 0    <- the control
+```
+
+The third case is the control: without it, the first two could pass for the trivial reason that nothing ever recovers.
+
+**§AE3. A measurement whose exit status meant something else — again.** `grep -c` exits 1 when it counts **zero**. Under `set -e` that aborted the script mid-step-6, silently: four gates never ran, nothing more was printed. §AD's family one level down — not a gate passing on nothing, but a **count of zero read as a failure by the shell**. `|| true` around it is not sloppiness; zero is a successful count.
+
+**§AE4. The script deleted its own repair, twice, without a message.** Step 4 runs `git restore --source=HEAD --worktree --staged .`. When `recover.sh` is the file being edited, its **uncommitted** repair is erased by the very run meant to exercise it. I watched a correct §AE block vanish and the next run pass the **old** code — twice — before looking at the file's byte size instead of its behaviour: `3194 bytes` on a 4000-byte edit is the tell. Now recorded in the file itself. This is not a defect to repair; it is a property of a script whose job is to make the worktree equal HEAD — and it is now documented where it bites.
+
+**§AE5. The rule, seventh form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail. **§AE: a PASS must name the measure it passed under. The same gate said PASS with 0 findings or with 44 depending on an environment variable the reader could not see — and the number of findings in this package was never the number being printed.**

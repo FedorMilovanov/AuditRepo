@@ -70,6 +70,45 @@ gate() {
     fi
 }
 export AUDITREPO_CHANGED_PATHS_FILE=/tmp/changed-recover.txt
+
+# WHAT «PASS» DID NOT SAY (§AE). validate_audit_repo.py in its default mode
+# returns PASS with ZERO content findings on this tree; the same tree in STRICT
+# mode reports 44. Both are true, but only the second is a sentence about the
+# packages — and for six recoveries this script printed the first, one word,
+# with no sign that a stricter measure existed.
+#
+# STRICT cannot simply be switched on: those 44 findings are in OTHER agents'
+# packages, pre-existing, so a strict gate here would refuse a correct recovery
+# over defects this session neither introduced nor may edit. The honest report
+# is the PAIR against a baseline: the strict TOTAL must not rise, and THIS
+# package's share must be zero.
+#
+# NOTE FOR FUTURE EDITS, LEARNED THE HARD WAY: step 4 restores the worktree from
+# HEAD, so an UNCOMMITTED edit to this very file is erased the moment the script
+# runs. Twice in a row a correct repair to this block vanished without a message
+# and the next run passed the OLD code. Commit the edit before running it, or
+# the fix tests itself by disappearing.
+BASELINE=44
+STRICT_OUT=$(AUDITREPO_STRICT_REPORT_CONTENT=1 \
+    python3 scripts/validate_audit_repo.py 2>&1 || true)
+# grep -c EXITS 1 WHEN IT COUNTS ZERO, and `set -e` turns that into a silent
+# abort — the script stopped mid-step-6 and printed nothing further. Same family
+# as everything above: a measurement whose exit status means something other
+# than what the caller assumes. Zero is a SUCCESSFUL count.
+STRICT_N=$(printf '%s\n' "$STRICT_OUT" | grep -c '^- ' || true)
+MINE_N=$(printf '%s\n' "$STRICT_OUT" | grep '^- ' | grep -c 'slot-04-veritas-tua' || true)
+STRICT_N=${STRICT_N:-0}
+MINE_N=${MINE_N:-0}
+echo "   strict-mode findings: $STRICT_N total (baseline $BASELINE), $MINE_N in this package"
+if [ "$MINE_N" -ne 0 ]; then
+    echo "RECOVERY INCOMPLETE: this package has $MINE_N strict findings of its own."
+    printf '%s\n' "$STRICT_OUT" | grep '^- ' | grep 'slot-04-veritas-tua'
+    exit 1
+fi
+if [ "$STRICT_N" -gt "$BASELINE" ]; then
+    echo "RECOVERY INCOMPLETE: strict findings rose above baseline ($BASELINE -> $STRICT_N)."
+    exit 1
+fi
 gate validate_audit_repo.py   python3 scripts/validate_audit_repo.py
 gate check_auditrepo_structure.py python3 scripts/check_auditrepo_structure.py
 gate check_matrix_coverage.py python3 scripts/check_matrix_coverage.py

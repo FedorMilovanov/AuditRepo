@@ -1765,3 +1765,63 @@ STATUS: sixth recovery complete at f4af8dec… == remote, dirty 0. Product
 re-cloned read-only at b3b054c3126a1f15f3a4107764127584c44932c0; corpus sha256
 759c5380ced6c54cc80db69db567f9fa978f152f10c250af506d722144fe3ff7. verify-all.sh
 8/8 PASS, 0 skipped.
+
+══════════════════════════════════════════════════════════════════════════════
+§AE  THE STRICT FINDING SET WAS NEVER REACHED BY THE RECOVERY GATE
+
+AE0. §AD'S SIBLING, IN THE GATE THAT WAS PASSING CORRECTLY. `recover.sh` runs
+    validate_audit_repo.py WITHOUT `AUDITREPO_STRICT_REPORT_CONTENT`. Measured on
+    the same tree and the same 43 changed paths:
+        default mode  ->  AUDITREPO VALIDATION: PASS          (0 findings)
+        strict mode   ->  44 findings
+    Both lines are true. Only the second is a sentence about the packages. The
+    recovery script printed the first, one word, for six recoveries.
+
+AE1. WHY STRICT COULD NOT SIMPLY BE SWITCHED ON — MEASURED FIRST.
+    44 findings exist on this branch and none of them is mine:
+        strict + real 43-path list -> 44 findings, 0 containing 'slot-04-veritas-tua'
+    A strict gate in recover.sh would therefore refuse a CORRECT recovery over
+    defects this session neither introduced nor may edit (MASTER and other
+    agents' packages are out of scope). Turning it on would have produced a
+    green-looking fix that fails every future recovery — the opposite error.
+
+AE2. WHAT THE SCRIPT NOW PRINTS, AND WHAT IT NOW REFUSES.
+        strict-mode findings: 44 total (baseline 44), 0 in this package
+    Two independent conditions, each shown to fire:
+        (a) this package's share != 0   -> RECOVERY INCOMPLETE + the offending lines
+        (b) strict total > baseline 44  -> RECOVERY INCOMPLETE
+    Mutations on a copy of the script, run standalone:
+        planted finding naming my package : refused, exit 1
+        unowned finding, baseline 0       : refused, exit 1
+        zero findings, baseline 44        : recovered, exit 0
+    The third case is the control: without it, (a) and (b) could pass for the
+    trivial reason that nothing ever recovers.
+
+AE3. A MEASUREMENT WHOSE EXIT STATUS MEANT SOMETHING ELSE — AGAIN.
+    `grep -c` exits 1 when it counts ZERO. Under `set -e` that aborted the
+    script in the middle of step 6, silently: four gates never ran, nothing more
+    was printed. This is §AD's family one level down — not a gate passing on
+    nothing, but a COUNT OF ZERO being read as a failure by the shell. `|| true`
+    around it is not sloppiness here; zero is a successful count.
+
+AE4. THE SCRIPT DELETED ITS OWN REPAIR, TWICE, WITHOUT A MESSAGE.
+    Step 4 runs `git restore --source=HEAD --worktree --staged .`. When
+    recover.sh is the file being edited, its UNCOMMITTED repair is erased by the
+    very run meant to exercise it. I watched a correct §AE block vanish and the
+    next run pass the OLD code — twice — before looking at the file's byte size
+    instead of its behaviour. `read -> 3194 bytes` on a 4000-byte edit is the
+    tell. Recorded in the file itself so the next editor does not repeat it:
+    commit the edit before running it, or the fix tests itself by disappearing.
+    This is not a defect to repair; it is a property of a script whose job is to
+    make the worktree equal HEAD. It is now documented where it bites.
+
+AE5. THE RULE, SEVENTH FORM. §Y comparison, §Z call form, §AA independent
+    denominator, §AB status reaches the reader, §AC generated statements, §AD
+    emptiness must fail. §AE: a PASS must name the MEASURE it passed under. The
+    same gate said PASS with 0 findings or with 44 depending on an environment
+    variable the reader could not see — and the number of findings in THIS
+    package was never the number being printed.
+
+STATUS: sixth recovery complete at 3d31fce1… == remote, dirty 0. Product
+read-only at b3b054c3126a1f15f3a4107764127584c44932c0 (corpus 759c5380ced6c54c).
+verify-all.sh 8/8 PASS, 0 skipped.
