@@ -50,5 +50,20 @@
     "findings_affected": 0,
     "anchor_moved": false,
     "reverification_rule": "If product main moves again, repeat the compare and the intersection check; a non-empty intersection requires re-anchoring the affected findings only, not a new full scan."
+  },
+  "remeasured": {
+    "date": "2026-12-02",
+    "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+    "main": "385a826ad7e4379192801be6ca06a8468453583f",
+    "tree_blobs": {
+      "anchor": 3930,
+      "main": 3930,
+      "changed": 15,
+      "removed": 0,
+      "added": 0
+    },
+    "witness_scope_files_identical": 384,
+    "witness_overlap": 0,
+    "method": "recursive tree API, blob sha compared path by path; witness scope = article-pilots, nagornaya, src/data, russyn corpus, lotQuiz, gillSeriesData"
   }
 }

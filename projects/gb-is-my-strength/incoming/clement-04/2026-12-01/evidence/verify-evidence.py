@@ -109,6 +109,23 @@ def check_jsonl_against_table(table_rows, records, errors):
             fail(f'jsonl {rid}: admission says RETRACTED, record does not', errors)
 
 
+def check_report_section_order(report_text, errors):
+    """Top-level sections must read in numeric order.
+
+    Sections appended over eleven revisions drifted out of order: §16 ended up
+    before §11 and §12.1 after §15. Nobody reads a package front to back to
+    notice that.
+    """
+    titles = re.findall(r'(?m)^## (.+)$', report_text)
+    nums = [int(m.group(1)) for t in titles if (m := re.match(r'(\d+)\.', t))]
+    if nums != sorted(nums):
+        fail(f'REPORT.md sections out of order: {titles}', errors)
+    if '### 12.1' in report_text:
+        body = report_text.split('\n## 12.')[1].split('\n## 13.')[0]
+        if '### 12.1' not in body:
+            fail('REPORT.md: §12.1 is not inside §12', errors)
+
+
 def check_report_121_matches_table(report_text, table_rows, errors):
     """The §12.1 table claims to be a duplicate of the json closure text.
 
@@ -202,6 +219,7 @@ def main() -> int:
         )
 
     check_jsonl_against_table(table_rows, records, errors)
+    check_report_section_order(report_text, errors)
     check_report_121_matches_table(report_text, table_rows, errors)
     check_proposal_coverage(table_rows, errors)
     check_matrix_citations(table_rows, errors)
