@@ -26,7 +26,7 @@
 
 | Work ID | Previous status | Proof state | Current status | W1–W6 evidence used | Claim boundary |
 |---|---|---|---|---|---|
-| `MC-CATALOG-ATTR-ESCAPE-001` | absent | `FAIL` | `current-confirmed-for-work` | W1 + W2 + W3 + W4 + W6: exact quoted product name and unescaped `alt`/`aria-label` interpolation at merged `025b9b2`; 15/15 routes have 3 truncated alts + 2 truncated arrow names + 5 stray attributes; independent CDP accessibility tree confirms 45 truncated image names + 30 truncated arrow names; predecessor exact-SHA Pages deployment success and same source mechanism | Exact current-head local rendered DOM/AX; predecessor production source association only; new deployment and direct production DOM unconfirmed; not XSS |
+| `MC-CATALOG-ATTR-ESCAPE-001` | absent | `FAIL` | `current-confirmed-for-work` | W1 + W2 + W3 + W4 + W6: exact quoted product name and unescaped `alt`/`aria-label` interpolation at merged `025b9b2`; 15/15 routes have 3 truncated alts + 2 truncated arrow names + 5 stray attributes; independent CDP accessibility tree confirms 45 truncated image names + 30 truncated arrow names; exact-current Pages deployment `8234699753` and CI live-release/transport-smoke succeed | Exact current-head local rendered DOM/AX plus exact deployment/CI association; SABLE direct production DOM unconfirmed; not XSS |
 | `MC-MOBILE-PERF-BUDGET-001` | narrowed residual | `UNPROVEN` for closure; `PASS` for retaining the residual | `still-confirmed` | W3 + W6: A/B `46932555667` completed `success`, artifact `15635893547` exists, but all three ZIP download attempts failed with `EOF`; owner reports TBT improvement while explicitly preserving open LCP/p75 boundaries; local unthrottled diagnostics are non-causal | No SABLE-verified performance closure/regression/CrUX/production field claim; owner acceptance boundary unchanged |
 
 ## Current disposition
@@ -35,7 +35,7 @@
 - narrowed residual: `MC-MOBILE-PERF-BUDGET-001`, unchanged;
 - retired/alias IDs remain retired/aliased and are not double-counted;
 - PR `#200` is merged as the current Product head; it changed scroll/dock behavior and asset revisions, not the catalog attribute boundary;
-- new Product deployment `46935923316` was still in progress at the last snapshot; production rendered DOM remains unobserved due sandbox network failure; no outage is inferred;
+- Product deployment `8234699753` for exact `025b9b2` reached `success` at `2026-12-02T18:41:28Z`; deploy run `46935923316` and its live-release/transport-smoke job succeeded. SABLE direct production fetch still failed (`SSL_ERROR_SYSCALL`), so production rendered DOM remains unobserved; no outage is inferred;
 - KESTREL Telegram duality is intentional Product contract behavior; categorical VK absence claims are narrowed by current VCM CLI/modules/runbooks and historical accepted writes; no current standing Milovi VK scheduler or new provider write authority is claimed;
 - ARGENT `#621` is closed/withdrawn and is not current peer verification.
 - CALIPER `#623` is open at `3d28576a`; SABLE corroborates its pre-choice consent-state mechanism only, does not admit its privacy/CRO/grammar/revision-gate/polish candidates, and does not count it as SABLE peer verification.

@@ -48,7 +48,7 @@
     "merge_commit": "025b9b241c0d51156157f54f7f65320918dc7179",
     "repair_effect": "The merge changed scroll/dock logic and revisioned assets; it did not change the Pavlova name or unescaped alt/aria-label sinks."
   },
-  "performance_boundary": "Owner reports #200 A/B TBT improvement 8/8 pairs (home median 326.976→282.308 ms; Pushkin 320.745→268.398 ms) and says #100 remains open with field p75 and stable simulated LCP acceptance unproven. SABLE did not read the raw artifact (third download EOF).",
+  "performance_boundary": "Owner reports #200 A/B TBT improvement 8/8 pairs (home median 326.976→282.308 ms; Pushkin 320.745→268.398 ms) and says #100 remains open with field p75 and stable simulated LCP acceptance unproven. SABLE did not read the raw artifact (three download EOF failures).",
   "artifact_sha256": {
     "pavlova-escape-probe.json": "973cde678a54454e1175e1917c5e813e3e2d444c3c22f77f62fa3e412f5a69bf",
     "malformed-cart-probe.json": "bf0445f8d49b0f3850c794e222c193167c60140bebf6405da687d6551599e953",
@@ -62,10 +62,27 @@
     "pr200-state.json": "6b027eed2ff0d8ba41cba4d50a1944ecad3589df7c84e18b0a9e72e34b6dfa19",
     "kestrel-pr622-state.json": "8de568a34178cdcabcd5d490814fe2709d326646c3241626885437ade80cebc0",
     "caliper-pr623-state.json": "4cfa2a5b133e6bd267a542333ea9121c10d9d036a27c50e35f3392af64c38dd1",
-    "product-deployments.json": "3222de2af5a11f8a1c17aee6b18bc48d6a05a4060c9f4cc9e3827d9a99d3f4ca",
-    "product-deploy-run.json": "7a7f1b7de53742cc50f204f794cd0ca804e011546b769e40dfce907022520064",
+    "product-deployments.json": "9e895c73ce5ded923441e4e78a0f45ba5af9f867b7af208ead669adb3e03f793",
+    "product-deploy-run.json": "2fbc442a093de500defa1ffbab50ca4b6b366defe1c766abb9e1ae21ce507f6f",
     "owner-issue100-latest-comment.json": "035992a3219dd7a0319662ab1c5d70320b6ef0182074091a285bdaa0448323b9",
-    "ab100-artifact-download-third-attempt.err": "649ae318b3e2cf4498e884cef2ee74543c6055e45a1e3a359ac8a8675be923cf"
+    "ab100-artifact-download-third-attempt.err": "649ae318b3e2cf4498e884cef2ee74543c6055e45a1e3a359ac8a8675be923cf",
+    "product-deploy-jobs.json": "8c59a2634b1069956d0810e6f5a1f9fa79a344f1f3a16619cd0de9da21adc1b4",
+    "product-deployment-current.json": "0a4d814d0a24fb92b8d26e04dfe3c19412a1e8ed630619490279589291c70d73",
+    "product-deployment-current-statuses.json": "e7b7a1e5fb714fa4223b3858aceb1e3bff32e640bea0b62b9d9ca2d238b6712d",
+    "product-hygiene-run.json": "e493fe5f141cfb61311873d36d46ae2a83399a9e61c06a207ba27d0d26590c17",
+    "production-live-fetch-attempt.err": "8316123c2ac4031c9ab8b33fc8db4612ff629b58d45752d4268abf9c7fdc41e4"
   },
-  "claim_boundary": "Exact current local Product source and runtime recheck. Product deployment of 025b9b2 was still in progress at evidence capture; production rendered DOM remains unobserved."
+  "claim_boundary": "Exact current local Product source and runtime recheck. Current-head Pages deployment 8234699753 and CI live-release/smoke succeeded. SABLE direct production fetch failed; production rendered DOM remains unobserved.",
+  "deployment": {
+    "id": 8234699753,
+    "sha": "025b9b241c0d51156157f54f7f65320918dc7179",
+    "run_id": 46935923316,
+    "run_conclusion": "success",
+    "state": "success",
+    "succeeded_at": "2026-12-02T18:41:28Z",
+    "live_release_smoke_job": "success at 2026-12-02T18:42:23Z (Prove live release, smoke production, notify IndexNow)",
+    "hygiene_run": "46935923309 success",
+    "direct_sable_production_fetch": "failed at 2026-12-02T18:47:52Z with curl SSL_ERROR_SYSCALL",
+    "claim_boundary": "Current-head deployment and CI live-release/transport-smoke success; not SABLE direct production rendered-DOM observation."
+  }
 }

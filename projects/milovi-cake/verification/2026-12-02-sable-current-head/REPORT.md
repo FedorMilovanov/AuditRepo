@@ -12,7 +12,7 @@
 - Live snapshot: `https://milovicake.ru/js/main.js` fetched 2026-12-02 at the predecessor boundary; not a current rendered-DOM witness
 - Signal class: Product + control-plane + historical
 - Proof state: `FAIL` for the new defect; `UNPROVEN` for production rendered DOM and performance closure
-- Claim boundary: exact current-head local browser/source proof and prior production-source association; Product PR `#200` is merged but its new canonical deployment and production rendered DOM remain unconfirmed; no field-performance claim
+- Claim boundary: exact current-head local browser/source proof plus successful current-head deployment and CI live-release/transport-smoke; SABLE direct production rendering remains unobserved; no field-performance claim
 - Preservation boundary: Product remains unmodified; one existing narrowed residual remains; Telegram and VK boundaries remain intact
 - Semantic owner: Product `js/main.js` catalog rendering; AuditRepo owns admission and matrix counters
 
@@ -20,7 +20,7 @@
 
 | Work ID | Previous status | Proof state | Current status | W1–W6 evidence used | Claim boundary |
 |---|---|---|---|---|---|
-| `MC-CATALOG-ATTR-ESCAPE-001` | absent / new candidate | `FAIL` | `current-confirmed-for-work` (one direct defect row) | W1 DOM accessibility/attribute census + W2 exact source + W3 predecessor exact-SHA Pages deployment + W4 Chromium/CDP AX 15/15 routes at current `025b9b2` + W6 merge and false-green test history | Local rendered DOM/AX on exact current Product head; predecessor production association only; new deployment and production rendered DOM unconfirmed; no XSS claim |
+| `MC-CATALOG-ATTR-ESCAPE-001` | absent / new candidate | `FAIL` | `current-confirmed-for-work` (one direct defect row) | W1 DOM accessibility/attribute census + W2 exact source + W3 exact-current-SHA Pages deployment `8234699753` and CI live-release/transport-smoke + W4 Chromium/CDP AX 15/15 routes at current `025b9b2` + W6 merge and false-green test history | Local rendered DOM/AX on exact current Product head and exact-current deployment/CI association; SABLE direct production rendered DOM unconfirmed; no XSS claim |
 | `MC-MOBILE-PERF-BUDGET-001` | narrowed residual | `UNPROVEN` for closure; `PASS` for continued need to preserve the row | `still-confirmed`, narrowed | W3 run/artifact metadata + W6 prior exact-head evidence and owner issue; raw artifact unreadable in three attempts; owner reports TBT improvement but keeps LCP/p75 boundary | No SABLE-verified performance closure or regression; owner acceptance boundary unchanged |
 | `MC-WEBKIT-RESILIENCE-001` | retired | `N/A` | remains retired | W6 alias/closure ledger | Not reopened by this package |
 | `MC-LIGHTHOUSE-TBT-DIVERGENCE-001` | alias of `MC-MOBILE-PERF-BUDGET-001` | `N/A` | remains alias | W6 alias registry | Not counted separately |
@@ -50,9 +50,11 @@ Product PR `#200` was merged at `2026-12-02T17:52:20Z` as `025b9b241c0d51156157f
 
 ## W3 — Artifact/control-plane witness
 
-Product Pages deployment `8230687652` for predecessor `c02678ae8229ccae88116e71231e2d97c0748b7b`, ref `main`, reached terminal `success` at `2026-12-02T15:49:36Z`. The same-day fetch of `https://milovicake.ru/js/main.js` contains the quoted name and unescaped interpolation.
+Product Pages deployment `8230687652` for predecessor `c02678ae8229ccae88116e71231e2d97c0748b7b`, ref `main`, reached terminal `success` at `2026-12-02T15:49:36Z`. The same-day fetch of `https://milovicake.ru/js/main.js` contained the quoted name and unescaped interpolation.
 
-At the latest snapshot, Product deploy run `46935923316` for merged head `025b9b2` was still `in_progress` (browser QA step), Repository hygiene `46935923309` had succeeded, and no new Pages deployment was listed. The owner's issue comment also says a new canonical deployment and exact live witness are required. Thus the earlier deployment supports source-level production association for the unchanged mechanism, not current-head production identity. Neither snapshot satisfies a production-rendered witness: direct Chromium navigation failed with `net::ERR_CONNECTION_CLOSED`, and curl failed TLS; neither is treated as an outage proof.
+Current Product Pages deployment `8234699753` for exact head `025b9b241c0d51156157f54f7f65320918dc7179` reached `success` at `2026-12-02T18:41:28Z`. Deploy run `46935923316` completed `success`; its `Prove live release, smoke production, notify IndexNow` job succeeded at `18:42:23Z`, and Repository hygiene `46935923309` also succeeded. This is current-head deployment/control-plane and CI live-release/transport-smoke proof.
+
+It is not SABLE direct production rendering. A post-deployment curl at `18:47:52Z` failed with `SSL_ERROR_SYSCALL` (`evidence/current-025b9b2/production-live-fetch-attempt.err`), and earlier Chromium navigation failed with `net::ERR_CONNECTION_CLOSED`. Neither is treated as an outage proof. The exact-head local DOM/AX evidence and exact-current deployment/CI evidence therefore remain distinct from production rendered DOM.
 
 ## W4 — Browser/runtime witness and reproduction
 

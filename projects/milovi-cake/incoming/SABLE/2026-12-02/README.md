@@ -5,7 +5,7 @@
 - Project: `milovi-cake`
 - Evidence anchor: `FedorMilovanov/Milovi_Cake@025b9b241c0d51156157f54f7f65320918dc7179` (current `main`, and the exact merge commit of Product PR `#200`), with the earlier `c02678a` evidence retained as predecessor history
 - Source commits: Product `025b9b241c0d51156157f54f7f65320918dc7179`; VCM `8b6f94b1fdb91118e6a23c3b49ee2df2a67f9254`; Milovi School `9a0b52e6`; AuditRepo base `5b59db0ab394023df09425eadcf8f491a62a9cb0`
-- Artifact identity: Product `js/main.js` SHA-256 `5228900af38543c87ac41cb67d5a5ffbc375aede446af38071c62a9d356414c6`; current 15-route probes `evidence/current-025b9b2/`; Product Pages deployment `8230687652` (`success`, predecessor `c02678a` only)
+- Artifact identity: Product `js/main.js` SHA-256 `5228900af38543c87ac41cb67d5a5ffbc375aede446af38071c62a9d356414c6`; current 15-route probes `evidence/current-025b9b2/`; current Product Pages deployment `8234699753` (`success` for exact `025b9b2`); predecessor deployment `8230687652` (`c02678a`)
 - Live snapshot: `https://milovicake.ru/js/main.js` fetched 2026-12-02; it carries the same quoted Pavlova name and unescaped attribute interpolation as the audited source
 - Role: independent current-head audit and overlap reconciliation; no Product mutation and no provider writes
 - Status: `candidate` (ready for verification), not yet independently peer-verified as a package
@@ -43,7 +43,7 @@ The current probe is `evidence/current-025b9b2/pavlova_escape_probe.mjs` (SHA-25
 ## Explicit exclusions
 
 - No Product file edits, test orders, messages, Telegram/VK writes, scheduling, deletion, replay or credential access.
-- No production rendered-DOM claim: direct Chromium navigation was unavailable (`net::ERR_CONNECTION_CLOSED`); production source and successful deployment are separate evidence.
+- No production rendered-DOM claim: direct Chromium navigation was unavailable (`net::ERR_CONNECTION_CLOSED`), and a post-deployment curl failed TLS (`SSL_ERROR_SYSCALL`). Current exact-head deployment `8234699753` and CI live-release/transport-smoke are control-plane witnesses, not SABLE-rendered production DOM.
 - No field CrUX, conversion, traffic, ranking or revenue claim.
 - No reopening of the alias `MC-LIGHTHOUSE-TBT-DIVERGENCE-001` or retired `MC-WEBKIT-RESILIENCE-001`. Product PR `#200` is now merged into the current head, not open/draft; its owner-reported A/B and performance boundary does not close `#100`, and the raw artifact remains unread after a third blob-storage `EOF`.
 - No import of CALIPER `#623` candidates into SABLE counters: SABLE corroborates the pre-choice consent-state mechanism only and leaves grammar/revision-gate candidates to independent verification; privacy/CRO/polish classification is not turned into a defect here.
