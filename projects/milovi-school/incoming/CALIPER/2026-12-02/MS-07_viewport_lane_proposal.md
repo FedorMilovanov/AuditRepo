@@ -13,9 +13,11 @@ This stopped being a paper proposal: all three assertions were implemented and r
 
 | Assertion | Executed result | Verdict |
 |---|---|---|
-| **A** document height stable after scroll-through | fails at **all 6** cells: −690 / −443 / −414 / −129 / −114 / −104 px | **detects it, but not portable** — see below |
+| **A** document height stable after scroll-through | fails at **all 6** cells (320×568 −690, 360×640 −443, 375×667 −414, 390×844 −129, 414×896 −114, 430×932 −104; each cell is `width × height`) | **detects it, but not portable** — see below |
 | **B** centre-point collision boolean | 1 collision at 360×640 and 375×667, **0 at 320×568** | **misses a real obstruction**; use a cover fraction instead |
 | **C** anchor lands in `[headerBottom, +120]` | passes at **every** cell (offset −1 px) | **the anchor is correct on a cold load** — my MS-01 Consequence A was measuring a different scenario |
+
+**Read every number above together with its viewport height.** The collapse is `n × (342 − realCardHeight)`, and `n` — the count of still-unrendered cards — depends on viewport *height*. So 320×568 and 320×800 are different cells with different answers (−690 vs −345) and neither is wrong. A re-measurement that changes the height is not a correction; it is a new cell. I made exactly this mistake in this pass and had to withdraw the resulting "correction" (see `data/collapse-witness.json → corrections_to_published_figures`).
 
 Three lessons, each of which changes the code below:
 

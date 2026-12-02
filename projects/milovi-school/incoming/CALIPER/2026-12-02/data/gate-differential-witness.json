@@ -9,7 +9,6 @@
   "chromium": "same sparticuz 153.0.8010.0 binary and same Playwright 1.64.1 the product pins, via CHROMIUM_EXECUTABLE_PATH (the hook the script itself provides at audit_ui_interactions.mjs:13)",
   "log_fidelity": "The CI step runs `node scripts/audit_ui_interactions.mjs` with BASE_URL=http://127.0.0.1:4174, UI_AUDIT_FULL=0, CHROMIUM_EXECUTABLE_PATH set and serviceWorkers blocked. Reproduced with those exact flags, plus UI_AUDIT_OFFLINE=1 so the sandbox needs no Google Fonts egress."
  },
-
  "gate_1_ui_interactions": {
   "script": "scripts/audit_ui_interactions.mjs",
   "ci": ".github/workflows/deep-polish-audit.yml:167 — 'Run required UI interaction browser audit'",
@@ -21,9 +20,8 @@
    "✓ trust-page titles reflow at narrow widths, JS=true",
    "✓ header wordmark never paints into controls — light / dark / no-js, across 320..1280"
   ],
-  "what_it_measured": "That 320 and 360 are tested for overflow — on ARTICLE and POLICY routes, not on `/`. The home page is loaded zero times by this script. So a green run here and a −690 px collapse on `/` at 320×568 are both true, and there is no contradiction."
+  "what_it_measured": "That 320 and 360 are tested for overflow — on ARTICLE and POLICY routes, not on `/`. The home page is loaded zero times by this script, and the width sweep pins height: 900 (audit_ui_interactions.mjs:54). At 320×900 the collapse is −345 px; at 320×568 it is −690 px, because `n` depends on viewport height. Either way nothing in this script could see it: it never loads `/`. So a green run here and a collapse on `/` are both true, and there is no contradiction."
  },
-
  "gate_2_consent": {
   "script": "scripts/audit_consent_browser.mjs",
   "ci": ".github/workflows/deep-polish-audit.yml:296 — 'Exercise configured consent in Chromium'",
@@ -31,18 +29,31 @@
   "result": "Consent lifecycle audit passed: pre-consent block, persisted denial, same-document re-grant, revocation, and focus restoration.",
   "viewports": "no viewport passed at :44 and :110 -> Playwright default 1280x720"
  },
-
  "my_probe_on_the_same_build": {
   "script": "/tmp/consent_diff.mjs — phone viewports the gate never uses, same dist",
   "cells": {
    "375x667": {
-    "panel": [14, 343, 347, 306],
-    "dock": [16, 584, 343, 64],
+    "panel": [
+     14,
+     343,
+     347,
+     306
+    ],
+    "dock": [
+     16,
+     584,
+     343,
+     64
+    ],
     "dock_covered_pct": 100,
     "tap_at_dock_centre_hits": "DIV 'Без аналитикиРазрешить' — a consent button, isConsentButton=true",
     "escape_closes": false,
     "close_control_present": false,
-    "controls_in_panel": ["политике конфиденциальности", "Без аналитики", "Разрешить"],
+    "controls_in_panel": [
+     "политике конфиденциальности",
+     "Без аналитики",
+     "Разрешить"
+    ],
     "focus_starts_inside": true,
     "tab_walk": [
      "1. inside=true  'Разрешить'",
@@ -53,8 +64,18 @@
     ]
    },
    "390x844": {
-    "panel": [14, 526, 362, 300],
-    "dock": [16, 761, 358, 64],
+    "panel": [
+     14,
+     526,
+     362,
+     300
+    ],
+    "dock": [
+     16,
+     761,
+     358,
+     64
+    ],
     "dock_covered_pct": 100,
     "tap_at_dock_centre_hits": "DIV 'Без аналитикиРазрешить' — isConsentButton=true",
     "escape_closes": false,
@@ -76,7 +97,6 @@
   },
   "note_on_fonts": "This probe aborts fonts.googleapis.com rather than substituting them, so the geometry is fallback-metric. That is legitimate here because the consent panel's height is driven by its own copy, not by the display face — and the rects reproduce the webfont run exactly, which is the check that this is true rather than assumed."
  },
-
  "the_differential": {
   "statement": "On one commit and one build: the repository's required UI gate reports 38/38 and the required consent gate reports 'passed', while four independently specified accessibility/obstruction assertions fail at both phone cells.",
   "why_it_is_not_a_contradiction": "The two gates measure different things in different places. `audit_ui_interactions` never loads `/`; `audit_consent_browser` never sets a phone viewport. Both are green for sound reasons. The defect lives in the intersection that neither covers — which is precisely the claim of MS-07, now demonstrated rather than argued.",
