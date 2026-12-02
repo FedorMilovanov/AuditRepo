@@ -10,3 +10,8 @@ LIGHT-TARGET (.split-text--light > .ingredients.rd3.reveal > .ingredient:nth-chi
 
 Not re-executed: CINNABAR-MC-HANDOFF-LONG-001 (cart->WhatsApp/Telegram flow semantics) - remains read-only adjudication.
 Browser instability note: the single-process sandbox Chromium died twice mid-run; each section was relaunched separately. Section results above are from completed runs only.
+
+HANDOFF-LONG (direct runtime calls window.buildWA/buildTG, window.open intercepted, consent granted, /prigorody/gatchina/, comment 1860 chars):
+WA-LONG opened=[] goals=[] recovery="Заказ не помещается в ссылку. Полный текст заказа скопирован..." step=["2 Данные"]
+TG-LONG opened=["https://t.me/milovi_cake"] goals=[ym reachGoal generate_lead lead_channel=telegram, gtag event generate_lead lead_channel=telegram] step=["3 Отправка"]
+Matches CINNABAR-MC-HANDOFF-LONG-001. Caveat (shared with CINNABAR): direct function calls, not visible-button E2E; no provider transmission occurred.
