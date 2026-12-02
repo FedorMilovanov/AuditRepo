@@ -239,6 +239,16 @@ def check_handoff_matches_evidence(errors):
             if witness is not None and f'{witness} из 23' not in h:
                 fail(f'HANDOFF.md: witness_changed={witness} is not stated as '
                      f'"{witness} из 23"', errors)
+    pa_path = HERE / 'patch-applies.json'
+    if pa_path.is_file():
+        pa = json.loads(pa_path.read_text(encoding='utf-8'))
+        total = ((pa.get('rechecked_2026_12_02') or {}).get('markers') or {}).get('всего до')
+        if total is not None:
+            lines = [ln for ln in h_plain.splitlines() if 'маркер' in ln]
+            if not lines or not any(str(total) in ln for ln in lines):
+                fail(f'HANDOFF.md: patch line does not state the real marker total '
+                     f'({total}) — one marker\'s count was quoted as if it were the sum',
+                     errors)
     scripts = sorted(HERE.glob('recount-*.py'))
     words = {1: 'одна', 2: 'две', 3: 'три', 4: 'четыре', 5: 'пять'}
     if len(scripts) in words:
