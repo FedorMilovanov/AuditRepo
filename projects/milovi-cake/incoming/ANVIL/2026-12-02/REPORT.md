@@ -99,7 +99,9 @@
 - Owner decisions carried from peers (ANVIL concurs where witnessed): CALIPER MC-01 consent
   wording (three-state model), CALIPER MC-02 first-visit modal CRO (measure before claiming),
   PROBIT hours sentence + entity shapes, KESTREL VK price/assortment reconciliation and legacy
-  domain disposition, SAFFRON gallery responsive reserve patch shape.
+  domain disposition, SAFFRON gallery responsive reserve patch shape, PROBIT wave-5 School
+  depth-guard reporting-contract fix ("155 of 158" in the printed green line; ANVIL second
+  witness with built-artifact wordCounts 1172/1084/1862 — not a content gap).
 - Second-witness statuses filed: SABLE Pavlova (supported), SAFFRON gallery CLS (supported),
   PROBIT hours/entity (supported), CALIPER MC-03 (supported), CALIPER MC-04 (conflicted, narrowed).
 
@@ -111,8 +113,10 @@
 | SAFFRON F-01 gallery CLS | confirm (2nd witness, exact value) | `09` + comment |
 | CALIPER MC-03 geo grammar | confirm (2nd witness) | `06` + comment |
 | CALIPER MC-04 dormant gate | challenge: mutation no-op; narrower design gap survives | `06` + comment, conflict YES |
-| KESTREL Telegram duality = defect | disproved as defect (guarded design); docs note survives | `07` (contract executed) |
+| KESTREL Telegram duality = defect | disproved as defect (guarded design); docs note survives | `07` (contract executed); KESTREL retired by owner decision (#622, 2026-12-02 19:17) — rows historical |
 | KESTREL VK price contradiction | site half anchored; VK half single-source (access-limited) | `07` |
+| PROBIT wave-5 School depth-guard scope (155 of 158) | confirm (2nd witness: independent gate re-run + source read + built-artifact wordCounts) | comment-on-PROBIT-wave5-school-depth |
+| CINNABAR six candidates (#629) | read-only: all six now carry LATTICE's independent reproductions (5 at `025b9b2` + handoff-long via runtime calls); disposition stays with verifier synthesis | #632 comments |
 | KESTREL VCM "no VK lane at all" | narrowed by SABLE (modules/runbooks exist; recurring scheduler unproven) | read-only, no ANVIL claim |
 | PROBIT hours/entity | confirm (2nd witness) | comment |
 | PROBIT gallery refutations | consistent with SAFFRON (different axis); no conflict | read-only |
@@ -153,7 +157,8 @@
 4. VK-side price re-read the moment provider access exists (owner-granted path only; Drive search
    found no VK exports — still blocked).
 5. Monitor PR #627 comments and new peer waves; file witnesses/challenges only where material
-   (wave 7: alignment comment on LATTICE #632 filed).
+   (wave 7: alignment comment on LATTICE #632 + second-witness comment on PROBIT wave-5 School
+   depth guard filed; KESTREL #622 retired by owner — no further KESTREL work).
 6. Never edit MASTER/WORK_QUEUE directly; synthesis stays with the authorised writer.
 7. School optional extension (only with new grounds): browser matrix (CLS/a11y/visual) for
    `french.milovicake.ru` — current wave covered build/gates/SEO/source layers only.
