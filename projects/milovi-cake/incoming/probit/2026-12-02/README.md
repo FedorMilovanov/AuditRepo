@@ -1,4 +1,4 @@
-# PROBIT — independent audit intake, 2026-12-02 (wave 1)
+# PROBIT — independent audit intake, 2026-12-02 (waves 1–9)
 
 | Field | Value |
 |---|---|
@@ -158,3 +158,27 @@ landings show `lp-btn lp-btn-primary — «НАПИСАТЬ В WHATSAPP»`; `/sv
 `«УТОЧНИТЬ ДАТУ СВАДЬБЫ ↗» → #wedDateForm`. Only `/` and the suburb pages rely on the dock.
 The cart finding is therefore about *returning buyers on 15 pages*, not about "no ordering
 path on the site".
+
+## Waves 4–9 (2026-12-02, later in the same session)
+
+| wave | artefact | result |
+|---|---|---|
+| 4 | `WAVE4-cross-repo.md` | claims vs artefacts — **negative**: no `aggregateRating`/`Review` on any of 30 pages, «5 Сертификатов» = 5 documented courses, six prices with no drift, 101/101 FAQ answers visible; VCM op-index measured (54 944 B, 6 362 words) |
+| 5 | (in `REPORT.md` §6) | scope-vs-claim pattern across three guards |
+| 6 | AuditRepo `incoming/probit/` | this repository's own weight: 3 261 files / 150.6 MB |
+| 7 | School `WAVE3-accents.md` | 214 unaccented French occurrences, 28 articles self-inconsistent |
+| 8 | `WAVE5-reviews.md` + `reviews-census.json` | 8 review cards, **40/40 five stars**, 4 undated, Яндекс dates out of order, duplicated on 15 pages |
+| 9 | `WAVE6-gallery-responsive.md` + `gallery-responsive-census.json` | `/gallery/` double-fetches hero (AVIF preload + WebP paint), 0 `srcset`, 706 KB images on mobile |
+
+## Post-anchor recheck (2026-12-02, end of session)
+
+- `FedorMilovanov/Milovi_Cake` `main` = **`025b9b24`** (2026-12-02T17:52:20Z) — unchanged since the
+  audit anchor. Deploy run for that exact SHA succeeded (2026-12-02T18:09:07Z; build → deploy →
+  "prove live release"), so production is that tree.
+- `FedorMilovanov/Milovi_School` `main` = **`9a0b52e6`** (2026-11-28) — unchanged; deploy run for
+  that SHA succeeded (2026-11-28T10:11:11Z, all five jobs including "Prove live domain serves this
+  commit").
+- Sandbox shell egress to `milovicake.ru` / `french.milovicake.ru` closed mid-session with
+  `SSL_ERROR_SYSCALL` (rc 35), so the live `release.json` could not be re-read directly. The
+  recheck above uses the public API and the successful live-proof workflow for the same SHA; that is
+  weaker than a direct `release.json` read and is labelled as such, not as a live snapshot.
