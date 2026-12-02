@@ -21,17 +21,17 @@ This is a user-visible reading obstruction, not a cosmetic-only difference. It i
 
 The existing Product #659 branch was extended; no second Product branch was created and the shared PoetDetailPage.tsx file was not touched.
 
-Current candidate head: c097f62d08161cf11de340d8e4bf2b36c5c4d818.
+Current candidate head: 94cd066b4b5470d7f1ccbe2006001d2f186c7d45.
 
 - One IntersectionObserver tracks both the poem-reading surface and Memory Places.
 - A Set retains all currently intersecting surfaces so one target leaving cannot incorrectly reveal the control while the other remains visible.
 - A short-lived MutationObserver discovers the lazy #memory-places section, attaches it once, then disconnects. No polling timer.
 - The existing 80px root margin and open/focused-menu exception remain intact.
-- A browser regression covers Lermontov and Yesenin, both .memory-lead and .memory-event-text, at 1280×720 Chromium and 390×844 iPhone Safari. It checks actual viewport geometry, hidden painted control, no painted overlap, and restoration in biography.
+- A browser regression covers Lermontov and Yesenin, both .memory-lead and .memory-event-text, at 1280×720 Chromium and 390×844 iPhone Safari. W126 strengthens the geometry witness: it aligns each prose box with the fixed picker, independently asserts their raw getBoundingClientRect() boxes intersect, and separately asserts that the picker and summary are visibility:hidden. It also opens the menu in biography and proves the open menu and its links remain visible while Memory Places is in view.
 
 ## Verification status
 
-The new exact-head workflow set was started for c097f62d08161cf11de340d8e4bf2b36c5c4d818. At the initial readback, Browser QA, route audit, verify, contracts, secret scan and merge certification were queued; Brand Deep Audit was in progress. This is **not** a PASS and the old 6032b924 results do not certify the new code.
+The first candidate c097f62d was superseded and its in-flight Browser QA was cancelled; none of its results count toward acceptance. Fresh exact-head workflows were started for 94cd066b4b5470d7f1ccbe2006001d2f186c7d45 (run family 469065*). At the latest readback, Brand Deep Audit was in progress; CI, contracts, secret scanning and merge certification were queued; route audit was pending; full Manual Browser QA was queued. This is **not** a PASS. The older 6032b924 and c097f62d results do not certify the current code.
 
 The repair is not merged or deployed. Product main remains b40561f9. Do not close this row until:
 
