@@ -519,5 +519,11 @@
     "series-article": 75,
     "translation": 1
   },
-  "counting_rule": "contentKind from data/route-search-policy.json (blob 750f5470…, identical at anchor b3b054c3 and main 385a826a); group N = routes sorted by URL with index % 5 == N-1"
+  "counting_rule": "contentKind from data/route-search-policy.json (blob 750f5470…, identical at anchor b3b054c3 and main 385a826a); group N = routes sorted by URL with index % 5 == N-1",
+  "script": "evidence/recount-article-like.py",
+  "reverified": {
+    "date": "2026-12-02",
+    "policy_blob_ref": "090b890f59",
+    "result": "113 routes, 82 article-like, kinds 6/75/1, slot 4, group 4 identical to the stored list"
+  }
 }
