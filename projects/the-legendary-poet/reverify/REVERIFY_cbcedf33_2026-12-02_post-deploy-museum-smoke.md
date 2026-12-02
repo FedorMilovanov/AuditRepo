@@ -78,3 +78,37 @@ These are Product PR states, not additional MASTER bug rows. Keep the MASTER mat
 ## Control-plane note
 
 This is a bounded W132 verification report, not a whole-project completion claim and not a replacement for the Product repository's current HEAD/CI data. Re-read GitHub before any subsequent source change or merge.
+
+
+## W133 checkpoint — current Product release gates (2026-12-02 16:58 UTC)
+
+Product `main` remains `cbcedf33d47ba16d87514a704aff48c2fdc61b66`. No Product PR was merged or deployed in this checkpoint.
+
+### Reader P2 — #659
+
+- Latest head: `69b3eb65f4bfe4c8049592f767d4d175b2366d04`; base `cbcedf33`; compare **28 ahead / 0 behind**; Draft.
+- This head adds a dedicated `webkit-reader-desktop` test project path and makes the Memory Places overlap regression eligible for desktop WebKit. The workflow invokes the same real geometry test used by Chromium and iPhone Safari; the test explicitly includes `webkit-reader-desktop` in its supported project set.
+- Exact-head check readback at 16:58 UTC: **0 check runs, 0 Actions runs**. The previous `cb29e7bf` queue is historical and cannot certify `69b3eb65`. No merge/rebase/deploy until fresh exact-head checks exist and pass.
+- The active MASTER remains exactly one P2; no new duplicate root is created.
+
+### Fet release — #653
+
+- Exact head `de8e7c311a6d0e8654f33f3f907beec8b4e1ffbe`, base `e37ebfed`, Draft.
+- Manual Browser QA run [46913694361](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/46913694361) completed with one iPhone Safari failure in `qa/audio-completion.spec.mjs:101`: the matching MP3 response observer returned `status() === 0`, not 200/206; the retry failed identically. The error-context snapshot shows the player still in `Буферизация`. This is **not** evidence of HTTP 404/403.
+- The exact source tree contains `public/audio/fet-siyala-noch.tlp-2026.mp3` (blob `506d0aaefc2211704eff039012bc20aca449c8a5`, 4,882,822 bytes); the manifest and audio validator agree on the file hash, size and 197.64 s duration. Do not replace/re-encode the approved master or weaken the assertion.
+- Next diagnostic after the current exact-head jobs finish: register request/response/request-failed listeners before navigation, capture every matching request's method/URL/status/headers/service-worker origin/failure text, and capture media `error`, `networkState`, `readyState`, `currentSrc`, duration, paused and currentTime. `FeaturedTrackPlayer` preloads metadata on mount, so distinguish a cancelled metadata request from the response actually used for playback; do not silently ignore status 0 without proving the subsequent media request.
+- Dependent Merge Certification waiter [143601450690](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/46913694265/job/143601450690) failed because the exact-head Browser QA run failed. Hall offline-exhibit/contrast/runtime jobs were still independently pending at this checkpoint.
+- `qa/reader-journeys.spec.mjs` still has the unsupported 15,000 ms natural-entry deadline; restore the measured 5,000 ms only after active jobs finish, preserving the separate 5,000 ms Escape-unmount gate.
+
+### Visual Safari repair — #657
+
+- Exact head `7ae99ae6be4c48c1c21f73ab8f893d535939e5a7`, Draft. W130 A/B evidence establishes the definitive no-layer repair: removing the entire fixed `.noise-bg` owner removes the historical Safari RGB tile; replacing its SVG background with raster `shell-grain.png` on the same fixed owner still retained the tile.
+- Two independent test-contract issues remain: (1) `qa/shell-noise-singleton.spec.mjs` still requires exactly one persistent noise node while #657 removes the node and CSS; update it to assert zero across initial document, hydration and SPA navigation, preserving route-viewport/CLS checks. (2) the isolated runner's wrapper path is valid because `qa/mobile-home-webkit.spec.mjs` imports `mobile-webkit-isolated.spec.mjs`, but its `music-cold-no-grain` grep title is stale and does not match the actual imported test title. Correct only the grep, then prove the process log contains the START/PASS record and both cold-load and after-scroll/reload pixel samples.
+- The combined #653/#657 candidate must remove `.noise-bg` from HTML/CSS and the now-unused `public/shell-grain.png` before the first Pages deployment. Do not deploy the raster variant as an intermediate state.
+
+### Downstream queue
+
+- #633 remains Draft: discovery artifacts are current; Verify and Analytics Route share the CSS overage `300174 / 300000` bytes. Six changed paths overlap with #653; reconcile only after the combined #653/#657 release tree is on main.
+- #650 remains a separate Draft share-selection lane; #651 remains a one-file Pages artifact action update with required checks pending.
+
+These are bounded Product release gates, not new MASTER bug rows. Preserve the single active Reader P2 and the MAX SOLO single-writer rule.
