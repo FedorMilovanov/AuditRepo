@@ -46,3 +46,38 @@ print CSS, page chrome, asset versioning and the service worker.
 
 COST OF THE CHECK: about four minutes. Cheaper than any argument about
 whether a one-commit drift matters.
+
+
+================================================================================
+SECOND DRIFT — main c2170148a5, RE-EXECUTED AGAIN (same day, ~50 min later)
+================================================================================
+
+DELTA FROM THE AUDITED ANCHOR
+    b3b054c3 .. c2170148a5 (two commits, not one):
+        b85ad8d20  fix(print): D9 closing caption; D6 closed as not-a-defect (#2408)
+        c2170148a  fix(ci): make search cold-bootstrap browser setup reliable (#2410)
+    cumulated files: .github/workflows/search-cold-bootstrap.yml, 404.html,
+    css/site.css, js/reader-preferences-head.js,
+    scripts/print-pagination-contract.mjs,
+    src/components/articles/ArticlesPageChrome.astro, src/lib/asset-version.js,
+    sw.js
+
+RE-EXECUTED ON c2170148a5, NOT INFERRED FROM THE FILE LIST
+    sha256(data/bible/public-domain-russyn.json) ... 759c5380ced6c54c  (same)
+    surface-glyph-scan.py:
+        class A tokens 23 / 12 distinct / 23 verses
+        class B chars 2 / 2, union 25, overlap 0
+        surface class B 869, EXIT 0
+    Identical to the anchored numbers, for the second drift in a row.
+
+WHY THIS IS RECORDED TWICE. One drift could be luck. Two drifts, re-run each
+time, establish that the claim is not bound to a SHA I happened to pick — it is
+bound to a property of data/bible/ and the reader surface, which neither commit
+touched. Re-anchoring my finding is therefore unnecessary, and I say so with
+evidence rather than by pointing at a path list.
+
+WHAT I STILL DO NOT CLAIM. That c2170148a5 has been audited. My audit remains an
+audit OF b3b054c3; the statement is that the published evidence is unaffected by
+both deltas, checked by re-running the artefacts on each new tree.
+
+Product returned to b3b054c31 read-only after every run, 0 modifications.
