@@ -1,0 +1,138 @@
+# CALIPER — Milovi Cake, wave 1 report (2026-12-02)
+
+Anchor: `FedorMilovanov/Milovi_Cake` @ `c02678ae8229ccae88116e71231e2d97c0748b7b` (`main`), which is also the SHA the live `release.json` returned on the same day.
+Agent: CALIPER. Independent pass — no other agent's Milovi evidence existed in AuditRepo when this pass started (`projects/milovi-{cake,school}/incoming/` contained only `README.md`).
+
+Method summary (detail per finding): full 30-route static census, generator/data cross-check of the 14 suburb pages, link graph over the checkout, contract-level reading of `js/consent-analytics.js`, `sw.js`, `scripts/audit.py`, `scripts/release_contract.py`, `scripts/a11y_static.py` and `npm run qa`, plus rendered Chromium `153.0.8010.0` at 390×844@2x and 1440×900 (18 routes for overflow, 8 routes for target sizing, 6 runs of a throttled LCP probe).
+
+---
+
+## 1. What was actually verified (facts)
+
+| Check | Result at `c02678a` |
+|---|---|
+| Route inventory | 30 `index.html` routes: 15 core, `/prigorody/` hub, 14 suburbs; `/call/` has no inbound link and is `noindex, nofollow` by design |
+| Sitemap | 29 URLs, valid XML, per-suburb `lastmod` present; `/call/` correctly absent |
+| Canonicals / OG | 30/30 absolute canonicals on `https://milovicake.ru`, 30/30 absolute `og:image`, unique `og:image` for 8 commercial pages, shared `og-cover.jpg` for 22 pages |
+| Titles / descriptions | 0 duplicate titles, all ≤70/170 chars, 1 `h1` per route |
+| Structured data | `LocalBusiness` (with canonical address `Пулковская ул., 19`, `196158`, `59.83494, 30.350265`, `+79119038886`, `Mo-Sa 10:00-21:00`), `Person`, `BreadcrumbList`, `FAQPage`, `ItemList`, `VideoObject`, `Product` (meringue-roll), `HowTo` (wedding) — no `aggregateRating` invented, no `availability` invented |
+| Address/phone/price contract | 0 mismatches: street/postal/geo/phone consistent on all 27 pages that carry them; all 14 suburb self-prices match `prigorody/_cities.csv` |
+| Suburb generator integrity | 14 `CITY_INFO` entries, 0 price/distance mismatches, no unknown `NEARBY` slug |
+| Cache-bust ↔ `sw.js` | 0 asset→revision mismatches for all versioned CSS/JS; 0 non-200 responses for every precache URL and every referenced asset |
+| Link graph | Deepest page = depth 1 from `/`; only `/call/` is an orphan (intentional); 0 `target="_blank"` without `noopener`/`noreferrer`; only one external runtime dependency site-wide (Swiper from jsdelivr, on `/gallery/`, SRI-pinned, interaction-loaded) |
+| Consent behaviour | 0 GA/Yandex requests and 0 console errors in all rendered runs; GA `G-94ZZ5B8YNY` and YM `106945185` load only on `granted` |
+| Horizontal overflow | `scrollWidth == clientWidth` at 390 and 1440 on all 18 rendered routes; earlier 1587 px capture was the screenshot of a 3479 px `.vstrip-track` carousel, not page overflow |
+| Rendered first screen | Home desktop hero and wedding mobile hero are visually coherent and premium (Pillow crops inspected) |
+
+## 2. Confirmed current state of the existing matrix
+
+- `MC-MOBILE-PERF-BUDGET-001` remains the only active row. My independent throttled probe of `/` (412×915@1.75, CPU×4, rtb 150 ms / 1638 Kbit/s, 6 cold runs) gives LCP 4292 / 4300 / 4304 / 4308 / 4376 / 4420 ms, with the LCP element the **`IMG` `img/hero-poster-cake.webp`** in `.hero-art`, not the `head_desktop`/`head_mobile` picture the preloads address. That does not contradict the narrow residual (my harness throttles harder than LHCI `simulate`); it adds a mechanism: the preloaded `head_desktop.avif` is **not** the mobile LCP element. Do not reopen or broaden the row on this alone.
+- Two first-pass observations from my own earlier run are now **withdrawn** (see §6).
+
+## 3. New findings
+
+### CALIPER-MC-01 — Consent is stored as an explicit `denied` before the visitor has chosen, and the dialog states that decision
+
+- **Category:** BUG (privacy statement / consent semantics). Confidence: high on mechanism, medium on legal weight → owner decision needed for the wording.
+- **Component:** `js/consent-analytics.js` `init()` — `if (!state) { saveChoice('denied'); openDialog(true); }`; `syncDialog()` renders `Аналитика отключена` for `denied`; the × close and the backdrop click call `closeDialog()` without changing state.
+- **Affected routes:** all 30 (single shared loader).
+- **Observation (rendered):** first visit → bottom sheet at 390 px / centred card at 1440 px titled «Настройки аналитики», status line «Текущее состояние — **Аналитика отключена**» before any interaction.
+- **Why it is a defect:** a non-choice is persisted as the visitor's refusal. `/privacy/` says «Необязательная аналитика не загружается до вашего явного согласия» and «Отказ не ограничивает каталог…», and the dialog says GA/YM «подключаются только после разрешения» — that part is true. What is misstated is the *state*: the visitor never opted out, yet the stored record says they did, and the UI tells them so. Practical consequences: (a) no way to distinguish "chose to refuse" from "never chose" in later re-consent logic or in any disclosure; (b) the site asserts a user decision it never received.
+- **Reproduction:** fresh profile → open `/` → before touching anything read the status row (`Аналитика отключена`); check `localStorage.milovi_analytics_consent_v1` → `"denied"`; press `Esc`/× → value stays `"denied"`.
+- **Suggested direction (needs owner sign-off, it is privacy/product wording, not a hotfix):** keep the default = no analytics (correct), but model three states — `unknown` (stored nothing, shows «Аналитика выключена — выбор не сделан»), `denied`, `granted` — and let `unknown` remain the default when the visitor dismisses the dialog. This preserves "click = action" and "respected until granted" while removing the false attribution.
+- **Regression risk:** the state value is read by `audit:analytics` contracts (`scripts/analytics_contract.py`) and by `tests/lcp-consent.spec.js`; any change touches the consent contract and must run `npm run qa`.
+- **Independent verification:** none yet (first report).
+
+### CALIPER-MC-02 — The first-visit consent modal blocks content on the single landing where content *is* the product
+
+- **Category:** NECESSARY IMPROVEMENT (CRO/UX hypothesis with a measured mechanism, not a stat claim). Confidence: medium-high on the mechanism, unproven on the conversion delta.
+- **Component:** same loader; mobile bottom sheet at ≤640 px covers the lower viewport and `body.mc-consent-open{overflow:hidden}` locks scrolling until dismissed.
+- **Affected routes:** all 30, most consequential on `/svadebnye-torty/` and `/gallery/`.
+- **Observation:** on `/svadebnye-torty/` the first mobile screen is the wedding hero; the sheet is raised on top of it before the visitor can scroll to the style collection or the portfolio. On desktop the card is centred over the hero photograph.
+- **Why it is not a pure opinion:** the sheet is warranted by *nothing the site does before a choice* (no analytics, no cookies are set) and it delays the one thing premium cake buyers need — looking at cakes. The dialog remains reachable through the existing triggers (footer «Настройки конфиденциальности» on desktop, `#mcPrivacyRow` in `#mcSheet` on mobile), which the loader already renders.
+- **Suggested direction:** keep the dialog and the denied-by-default data path; stop auto-opening it on first visit. If the owner wants an explicit ask, a non-blocking inline strip with the same two actions preserves the ask without a scroll lock.
+- **Measurement to settle it:** first-visit scroll depth into `wedCollection` and `wedBrief` on `/svadebnye-torty/`, and `lp_gallery_click`/`generate_lead` flow-through, before/after — the loader already emits `lp_*` goals, so no new instrumentation is required. **Do not claim a conversion gain without this.**
+- **Independent verification:** none yet.
+
+### CALIPER-MC-03 — `meta keywords` on 27 pages is auto-built from the same chip array that prints 68 grammatically wrong city chips ("в Гатчину", "в Колпино")
+
+- **Category:** BUG (visible copy correctness) + SYSTEM ROOT (one generator field feeds both the visible chips and the obsolete meta).
+- **Affected URLs:** all 14 `/prigorody/<city>/` pages; 68 of 125 chips.
+- **Evidence:** `<meta name="keywords" content="… Детский торт в Гатчину, Меренговый рулет в Гатчину, Бенто торт в Гатчину, Павлова в Гатчину" />` in `prigorody/gatchina/index.html`; the identical strings are rendered as `.geo-tag` chips in the «SEO» block of the same page (element screenshot `_prigorody_gatchina__d1440_-geo-tags_1.png`). Per-city wrong chips: gatchina 4, kolpino 7, krasnoe-selo 4, kronshtadt 4, kudrovo 7, lomonosov 4, murino 7, pavlovsk 4, peterhof 4, pushkin 4, sestroretsk 4, shushary 4, tosno 7, vsevolozhsk 4.
+- **Root cause:** `prigorody/_cities.csv` stores `seo_geo_tags` with the city already in the accusative (`ld_city` = `Гатчину`, `Колпино`) and the template glues `«<product> в {{city}}»`, so product+c city combos read as "торт в Гатчину". The «Торты в Гатчине» chips are separately hand-written and correct — the defect is only where the pattern is generated.
+- **Not a defect:** None of this affects the visible H1/H2 or the main SEO paragraph, which use correct prepositional forms.
+- **Fix direction (one edit in `_cities.csv`, one in the template's chip builder; then `python3 prigorody/build.py` and the idempotency + sitemap gates):** give the generator a separate prepositional form per city instead of reusing the accusative, and either drop the `meta_keywords` output (Google ignores it, Yandex has deprecated it) or keep it only once the grammar is right.
+- **Why it matters commercially:** these chips sit in the block a buyer sees after the delivery and calculator sections; "Бенто торт в Гатчину" reads as machine-generated text on an otherwise carefully written page, which is exactly the doorway-page signal the suburb family must avoid.
+- **Independent verification:** none yet (I re-derived the count twice, from the CSV and from the rendered DOM).
+
+### CALIPER-MC-04 — Every live page loads the consent/analytics loader *without* its revision, so the asset→revision invariant and its gate are vacuous for that file
+
+- **Category:** SYSTEM ROOT (verification gap in a declared Product invariant). Not currently a user-visible defect.
+- **Affected:** `js/consent-analytics.js`; `sw.js` PRECACHE entry `'/js/consent-analytics.js?v=20261128r01'`; all 30 pages.
+- **Evidence:**
+  - 30/30 pages carry `<script defer src="/js/consent-analytics.js"></script>` (unversioned). The home page's versioned reference at `index.html:1589` is a different, older script tag with `?v=20261128r01`, i.e. the same file is referenced twice on `/` with two URLs.
+  - `scripts/release_contract.py:118` explicitly tolerates a versionless consent reference (`if asset == 'js/consent-analytics.js' and not actual: continue`).
+  - `scripts/audit.py` CHECK 3 compares each HTML revision against the *set* of versions in `sw.js` (`html_ver not in sw_versions`), not per asset.
+  - Mutation proof (`data/asset-revision-consent-only.json`): with `consent-analytics.js?v=20269999r98` injected into `prigorody/gatchina/index.html`, `python3 scripts/audit.py` prints **AUDIT PASSED** (exit 0) and `python3 scripts/release_contract.py` prints **Release contract OK** (exit 0).
+- **Why it matters:** `AGENTS.md` §6.2–§6.3 makes "asset → revision, synced with `sw.js`" mandatory and names `npm run audit:release` as its proof. For the file that decides whether analytics may load at all, the proof cannot fail. The runtime consequence today is benign (the loader is fetched from the network with `cache:'reload'`), but the guard that is supposed to catch a real drift — and that historically already drifted (0d) — is asleep.
+- **Suggested direction:** make the consent loader versioned in every page like the other assets and change both checks to per-asset comparison (the `--rebuild-from-main` machinery in `scripts/analytics_contract.py` already treats the unversioned tag as the canonical form, so the two contracts must be reconciled in one change, with `npm run qa` and `npm run audit:release` as acceptance).
+- **Regression risk:** touching the tag string invalidates `scripts/analytics_contract.py`'s `LOADER_TAG` constant and the service-worker test that asserts the precache list; both are fail-closed, so a wrong change fails loudly — but it must be one coordinated PR, not two.
+- **Independent verification:** none yet.
+
+### CALIPER-MC-05 — The one non-blocking assistive element on `/meringue-roll/` is 312×22 px
+
+- **Category:** NECESSARY IMPROVEMENT (a11y polish). Low severity.
+- **Routes:** `/meringue-roll/` only; `SUMMARY` «Сколько хранится меренговый рулет?» measures 312×22 at 390 px.
+- **Why it is not a WCAG 2.5.8 violation:** I ran the spacing exception explicitly (24 px circle per target, neighbour intersection test) on 8 routes: **0 violations**. The summary is exempt because its 24 px circle does not intersect another target. It is still the smallest full-width control in the corpus.
+- **Direction:** raise the FAQ row's minimum height to 24 px (or 44 px for parity with `--tap-min`) inside the existing `mc-2026.css` tap-target block — no new CSS file (AGENTS.md §2 forbids it).
+- **Independent verification:** none yet.
+
+## 4. Reviewed and *not* raised (to keep the matrix clean)
+
+- **Touch targets generally.** 188 targets on `/`, 15 below 24×24 (footer/nav link rows at 350×20, hero rating badges at 84–98×19), 21 on `/prigorody/gatchina/`; all pass the WCAG 2.5.8 spacing exception; the mobile docking nav, messenger rings, calculator options, theme toggle, cart and back-to-top all meet 44 px. The 44 px product target remains a guideline, not a conformance failure — **no row**.
+- **Horizontal overflow.** None at 390 or 1440 on 18 routes. The offenders reported by element scans are the `.vstrip-track` carousel, `.style-band-grid` and `.sc-arr` decorations inside `overflow` containers. The 1587 px home screenshot is a full-page capture of that carousel, not layout overflow.
+- **Rendered LCP candidates.** The earlier "48 of 53 broken images" was the consent lock preventing scroll; after scrolling, the 16 images with empty `src` on `/` are `.slide-img` carousel slides that carry `data-src` and are hydrated by `js/main.js` — not broken assets. `loading="lazy"` on the hero `<img>` is immediately followed by `fetchpriority="high"` and the same `picture` element also sits in the SSR preload path; no defect proven, so no row.
+- **Delivery data.** All 14 suburb prices, distances, travel times and the 7 one-way `NEARBY` links are internally consistent with `_cities.csv`; visible price copy on `/dostavka-i-oplata/` and `/tort-s-dostavkoy/` matches. The one-way links are an internal-linking opportunity for `WORK_QUEUE`, not a bug.
+- **Commercial landing overlap.** Pairwise 5-gram Jaccard between the eight commercial pages is 0.047–0.124 and the shared-block share is ≤0.17 — these pages are genuinely distinct. The cannibalisation risk in this corpus lives in the **suburb family**, not here (31–41 % unique text), and that observation predates this pass; I did not re-open it as a new row.
+- **`/call/`** is `noindex, nofollow`, absent from the sitemap and intentionally unlinked; confirmed, not a defect.
+- **Rutube** appears nowhere in the site, `sameAs`, `llms.txt` or structured data (0 hits) — the standing owner prohibition is respected.
+- **No external runtime dependency** except Swiper on `/gallery/` (SRI-pinned, interaction-gated). No tracking pixels, no third-party fonts.
+- **`/svadebnye-torty/` AI-visualisation honesty** is a strength: four style images are explicitly labelled «Визуализация стиля» in the badge, the `wed-collection-index`, the section note, the `alt` text and the JSON-LD description; the hero is marked `aria-hidden` with empty `alt`, and the hero states «На фото и в видео — разные торты. Ниже — визуализации возможных стилей, а не фотографии выполненных заказов». Do not "fix" this.
+
+## 5. Proposals for `WORK_QUEUE.md` (not defects, not for MASTER)
+
+1. **Suburb family: fix the remaining similarity at the source.** `section_sub` is identical on 91/91 descriptor pairs, `seo_p2` on 66/91, `meta_desc`/`og_desc` on 66/91 after city-name normalisation; only `story` (avg Jaccard 0.169) and `local_flavor_text` (0.128) are genuinely distinct. The calibrated current values (≈0.58 average, ≈0.60 max) sit under the guard's 0.62/0.68 thresholds, i.e. the guard passes while the family is still mostly one template. Next step: raise the informational floor per field (the guard already computes per-field similarity) instead of raising the pass threshold.
+2. **Add `localBusiness` `openingHoursSpecification` consistency to `/svadebnye-torty/`** — its `LocalBusiness` node carries `Mo-Sa 10:00-21:00` like the rest; no change needed, but a schema diff gate across the 30 routes would have caught the historical omissions cheaply.
+3. **One-way `NEARBY` links (7 pairs)** — make the suburb adjacency symmetric or explain why not; this is internal-link equity, not a defect.
+4. **Mobile presentation of the 14-direction list** — on `/` at 390 px all 14 suburb links exist but sit in the mobile menu / footer below the fold; the delivery section names the cities in text. Consider surfacing 4–6 nearest directions inline on mobile (CRO hypothesis, measure `lp_cta_click` from the suburb hub first).
+
+## 6. Withdrawn / corrected from my own earlier notes
+
+- "Home desktop capture is 1587 px wide for a 1440 px viewport → horizontal overflow." **Withdrawn.** It is the carousel strip inside its own `overflow` container.
+- "16 broken images on the home page while scrolling." **Withdrawn.** They are `data-src` carousel slides hydrated by `js/main.js`; the same scan finds 0 after hydration and 0 on `/svadebnye-torty/`.
+- "Sub-44px tap targets are a finding." **Downgraded to none** after the WCAG 2.5.8 spacing test (0 violations) and after excluding inline links inside sentences.
+
+## 7. Integration proposals (for the authorised MASTER writer — I am not that writer)
+
+- `MC-MOBILE-PERF-BUDGET-001`: keep as is. Optional evidence note only: the live mobile LCP element is `img/hero-poster-cake.webp` (`.hero-art`), while the shipped image preload targets `head_desktop.avif` (`min-width:769px` only). This is a mechanism note for #100, not a new row.
+- Proposed new rows, in priority order, all requiring a second independent witness before they enter MASTER:
+  1. `MC-CONSENT-STATE-PREATTRIBUTION-001` (CALIPER-MC-01) — BUG, owner decision on wording.
+  2. `MC-GEO-CHIP-GRAMMAR-001` (CALIPER-MC-03) — BUG + SYSTEM ROOT, generator-level, 14 URLs.
+  3. `MC-ASSET-REVISION-CONSENT-GAP-001` (CALIPER-MC-04) — SYSTEM ROOT on the verification layer.
+  4. `MC-CONSENT-MODAL-BLOCKING-001` (CALIPER-MC-02) — NECESSARY IMPROVEMENT / CRO hypothesis.
+  5. `MC-MERINGUE-FAQ-TARGET-001` (CALIPER-MC-05) — NECESSARY IMPROVEMENT, low.
+- Nothing in this package should be merged into MASTER on my single witness.
+
+## 8. What remains unverified (honest gaps)
+
+- **Milovi School, Video Channel Manager, VK, YouTube, Telegram, Instagram, Dzen, Rutube:** not examined in this pass. `vk.ru/milovi_cake` returned an empty shell through the host-side fetcher (JS-rendered wall), so VK needs an authorised read path; sandbox egress cannot reach `milovicake.ru`, `french.milovicake.ru` or `vk.ru` at all.
+- **Firefox / WebKit / physical devices:** not exercised. All rendering evidence is Chromium `153.0.8010.0` emulation.
+- **Field data:** no CrUX/GSC/Yandex.Webmaster access was attempted in this pass; `MC-MOBILE-PERF-BUDGET-001`'s field-p75 question stays open.
+- **Login-gated areas, cart payment path, real order submission:** not touched (owner prohibition on external effects).
+- **The suburb family's indexation reality** (indexed vs published) is unproven from source alone.
+
+## 9. Next useful research (self-chosen)
+
+1. Independently witness `CALIPER-MC-01` and `-03` from a second method (source contract walk for -01; generator unit run for -03) so they can reach MASTER.
+2. Then move to the Milovi School ↔ Milovi Cake boundary: the `/o-konditere/` → `french.milovicake.ru/about/` hand-off is the only crossing point; audit its honesty and the School's own canonical/robots state.
+3. Then Video Channel Manager read-only: current-state doc, project identity registry, and whether the Milovi Cake media inventory has a canonical identity registry that can be compared with the public YouTube channel via the official Data API.
