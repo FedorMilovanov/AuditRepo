@@ -293,6 +293,23 @@ if have_product; then
     fi
 fi
 
+# 16. §AO: a content gate that says «passed» after checking zero things.
+#     mdx:structure:audit is in ci:check. With the article corpus empty it
+#     prints «MDX structure audit passed — 0 errors, 0 warnings», «Checked 0
+#     MDX files» and exits 0. Its self-check validates the REGEX against a
+#     synthetic string, so it certifies the rule while the rule's subject is
+#     gone. The same arm finds a SECOND defect in the same file: /\\bмін\\b/ uses
+#     \b on a Cyrillic word, and \b is ASCII-only in JavaScript, so one of its
+#     two ERROR rules cannot ever fire.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/mdx-audit-empty-corpus.py") >"$OUT" 2>&1; then
+        pass "mdx-audit-empty-corpus (0 files -> «passed»/exit 0; /\\bмін\\b/ rule dead, literal rule alive and exit 1)"
+    else
+        fail "mdx-audit-empty-corpus (empty corpus no longer passes, or a dead rule woke up)"
+        tail -10 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

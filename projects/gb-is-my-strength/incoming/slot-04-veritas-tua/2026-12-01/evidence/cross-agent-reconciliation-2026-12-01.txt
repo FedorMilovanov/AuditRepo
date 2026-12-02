@@ -2492,3 +2492,60 @@ AN6. THE RULE, SIXTEENTH FORM. … §AM a verdict the shell discards is not a
 STATUS: Product read-only at b3b054c31 (corpus 759c5380ced6c54c), 0 tracked
 changes, 0 untracked residue. verify-all.sh 17/17 PASS, 0 skipped — check 15 is
 the §AN census plus the real step executed in a temp tree, about five seconds.
+
+AO0. §AD APPLIED TO CONTENT. §AD («emptiness must fail») was found in
+    INSTRUMENTS. This wave found the same defect in a shipped CONTENT gate that
+    is in ci:check: scripts/mdx-structure-audit.js.
+
+AO1. THE GATE. It collects
+        const mdxFiles = fs.readdirSync(CONTENT_DIR).filter(f => f.endsWith('.mdx'));
+    and loops over them. Directory present, zero .mdx files -> the loop never
+    runs and it prints «✅ MDX structure audit passed — 0 errors, 0 warnings /
+    Checked 0 MDX files», exit 0. Its self-check (assertStructureScopeContract)
+    feeds a synthetic string to the REGEX and asserts the pattern still matches:
+    it certifies the RULE, never that there was anything to apply it to.
+
+AO2. REPRODUCED ON A FULL git archive COPY:
+        faithful           exit 0 | Checked 70
+        every .mdx gone    exit 0 | Checked 0 | «passed»
+        directory deleted  exit 1 | ENOENT in readdirSync — a crash, not a verdict
+    The only state with any signal is the crash. Empty-the-directory — what a bad
+    merge produces — is greener than one bad edit.
+
+AO3. A SECOND DEFECT IN THE SAME FILE, found because the first needed a control.
+    Inserting an ERROR-class defect produced 0 counts. The rule:
+        { kind: 'ukrainian-minute', rx: /\bмін\b/ }
+    In JavaScript \b is defined on [A-Za-z0-9_] — ASCII only — so there is no
+    boundary between a space and a Cyrillic letter and the rule can never match
+    the word it names. Its sibling /Спердген/ (plain literal) fires and exits 1.
+    One of this gate's two ERROR rules is decoration.
+
+AO4. NOT ONE FILE. Same pattern across scripts/:
+        mdx-structure-audit.js:30     /\bмін\b/                      dead
+        readable-audit.js:199         /\bмін\b/                      dead
+        editorial-lint.js:48          /\b(?:БРАУН|НА САМОМ ДЕЛЕ)\b/   dead
+        gill-reading-time-canonical-audit.js:189  /\b(?:16|8)\s*мин\b/  dead
+    Four rules, four gates, all in ci:check, each tested against the exact string
+    it names (all false; ASCII control true in the same process).
+
+AO5. WHAT THIS IS NOT. Not «the corpus is dirty» — the live rule does fire. The
+    claim is arithmetic: four rules are counted as coverage and none can produce
+    a finding. Repair is one character class in four files; Product read-only.
+
+AO6. THE RULE, SEVENTEENTH FORM. … §AN a green light wired to nothing. §AO: a
+    gate with nothing to examine must fail — and a rule that cannot match its own
+    subject is indistinguishable from a rule that finds nothing. Both are read as
+    «clean», and both say the same thing: the gate is reporting on a world where
+    its subject does not exist.
+
+ALSO THIS WAVE, AND IT WAS MY OWN ERROR TWICE:
+  · I first ran these gates from /tmp with the script's absolute path, but these
+    scripts resolve ROOT from __dirname — so they read PRODUCT while I mutated
+    /tmp. Two rounds of «evidence» were void. Every measurement above is from
+    `cd <copy> && node scripts/...` with the copy as cwd.
+  · My control arm asserted «gate exits 0 even with an error»; it exits 1. I had
+    inferred the exit code from one sub-case instead of measuring it. Corrected.
+
+STATUS: Product read-only at b3b054c31 (corpus 759c5380ced6c54c), 0 tracked
+changes, 0 untracked residue. verify-all.sh 18/18 PASS, 0 skipped — check 16 is
+the §AO stand (empty corpus -> «passed»; dead rule vs live rule).

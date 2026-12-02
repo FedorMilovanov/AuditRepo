@@ -1646,3 +1646,58 @@ workflows that instead run the retired downloader:
 
 **§AN6. Sixteenth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation · §AI a gate that checks one edge certifies half · §AJ a check nothing invokes is a comment with an exit code · §AK a gate must not manufacture its own reference point · §AL an experiment must prove the tree it runs on · §AM a verdict the shell discards is not a verdict. **§AN: a step that runs a command which cannot succeed, and reports success, is not a passing check — it is a green light wired to nothing. And a control written by the same hand as the parser inherits the parser's blind spot: my control used the block form my parser could read, so it certified a parser that could not read the file it was pointed at.**
 
+
+## §AO — A gate that says «passed» after checking zero things
+
+**§AO0. §AD, applied to content.** §AD («emptiness must fail») was found in *instruments*: a census with no scripts, a manifest with no files. This wave found the same defect in a **shipped content gate**, inside `ci:check`.
+
+`scripts/mdx-structure-audit.js` (`mdx:structure:audit`, reached from `validate:static-publication`) collects its subjects with
+
+```js
+const mdxFiles = fs.readdirSync(CONTENT_DIR).filter(f => f.endsWith('.mdx'));
+```
+
+and then loops over them. When the directory exists and holds no `.mdx` files, the loop body never runs and the script prints:
+
+```
+✅ MDX structure audit passed — 0 errors, 0 warnings
+Checked 0 MDX files, 0 errors, 0 warnings
+```
+
+exit **0**, inside `ci:check`.
+
+**§AO1. It has a self-check, and the self-check is aimed at the wrong thing.** The file calls `assertStructureScopeContract()`, which feeds a synthetic string to the footnote-glue regex and asserts the pattern still matches. It certifies the **rule**. Nothing asserts that `mdxFiles` is non-empty. So the guard validates its instrument while its subject is absent — §AL's lesson («prove the tree you run on») in a shipped script rather than in my harness.
+
+**§AO2. Reproduced on a full `git archive HEAD` copy of the audited tree.**
+
+```
+faithful copy            exit 0 | Checked 70 files
+every .mdx deleted       exit 0 | Checked 0 files | «passed»
+the directory deleted    exit 1 | ENOENT from readdirSync — a stack trace, not a verdict
+```
+
+The only state that produces any signal is the one that **crashes**, and that is not a check, it is an accident. Empty-the-directory — what a bad merge produces — is greener than a single bad edit.
+
+**§AO3. A second defect in the same file, found because the first one needed a control.** To prove the arms above were not measuring noise, I inserted a defect the gate classifies as an **error** and required it to be counted. It was not. The rule is:
+
+```js
+{ kind: 'ukrainian-minute', rx: /\bмін\b/, desc: 'Ukrainian "мін" instead of Russian "мин"' }
+```
+
+In JavaScript `\b` is defined on `[A-Za-z0-9_]` — **ASCII only**. There is no word boundary between a space and a Cyrillic letter, so `/\bмін\b/` can never match the word it names. Inserted into a real file, «мін» is counted **0 times**. Its sibling rule `/Спердген/`, a plain literal, fires and exits **1**. One of this gate's two error rules is decoration.
+
+**§AO4. It is not one file.** The same pattern, measured across `scripts/`:
+
+```
+scripts/mdx-structure-audit.js:30     /\bмін\b/                    -> cannot match
+scripts/readable-audit.js:199         /\bмін\b/                    -> cannot match
+scripts/editorial-lint.js:48          /\b(?:БРАУН|НА САМОМ ДЕЛЕ)\b/ -> cannot match
+scripts/gill-reading-time-canonical-audit.js:189  /\b(?:16|8)\s*мин\b/ -> cannot match
+```
+
+Four rules, four gates, all in the `ci:check` chain, all written to catch a specific word in Russian text, all **structurally incapable** of matching it. Each was tested against the exact string it names (`false`, with an ASCII control returning `true` in the same process). A gate cannot report a defect it cannot see, and nobody reads a gate for the defects it was never able to see.
+
+**§AO5. What this is and is not.** It is not a claim that the corpus is dirty — the four rules may have been meant as belt-and-braces, and the live `Спердген` rule does fire. It is a claim about arithmetic: four rules are counted as coverage, and none of them can produce a finding. The repair is one character class in four files (`(?:^|[^\p{L}])мін(?:[^\p{L}]|$)` or a `u`-flag boundary), and it is a Product change; Product is read-only for this audit (§K).
+
+**§AO6. Seventeenth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation · §AI a gate that checks one edge certifies half · §AJ a check nothing invokes is a comment with an exit code · §AK a gate must not manufacture its own reference point · §AL an experiment must prove the tree it runs on · §AM a verdict the shell discards is not a verdict · §AN a green light wired to nothing. **§AO: a gate with nothing to examine must fail — and a rule that cannot match its own subject is indistinguishable from a rule that finds nothing. Both are read as «clean», and both are the same sentence: the gate is reporting on a world where its subject does not exist.**
+
