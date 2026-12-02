@@ -45,6 +45,7 @@ def fail(msg: str, errors: list) -> None:
 
 MASTER = INTAKE.parents[2] / 'verified' / 'MASTER_BUG_MATRIX.md'
 MATRIX_ID = re.compile(r'\b(?:GBS|SYS|GILL)-[A-Z0-9-]{6,}\b')
+FINDING_ID = re.compile(r'^C4-\d{2}[a-z]?(-[a-z-]+)?$')
 DECLARED_NOT_IN_MASTER = ('не принят', 'ждёт admission', 'WORK_QUEUE', 'not admitted')
 
 
@@ -74,6 +75,37 @@ def check_matrix_citations(table_rows, errors):
                     'declared as proposed or as a WORK_QUEUE item',
                     errors,
                 )
+
+
+def check_jsonl_against_table(table_rows, records, errors):
+    """A finding's own record must not contradict the admission table.
+
+    C4-20 kept `class: FALSE POSITIVE (closed)` in the JSONL after revision 26
+    narrowed it to "signature proven, drafting not", and the metadata row still
+    said revision 19. Both were caught by a reviewer reading the files, which is
+    exactly the class of drift this script is supposed to surface.
+    """
+    buckets = {row['id']: row.get('bucket', '') for row in table_rows}
+    table_ids = set(buckets)
+    for record in records:
+        rid = record.get('id', '')
+        # Only C4-xx records are admission findings; NEG-/QUANT- records are the
+        # negative checks and correction notes that deliberately have no row.
+        if not FINDING_ID.match(rid):
+            continue
+        base_match = re.match(r'^(C4-\d{2})', rid)
+        base = base_match.group(1) if base_match else rid
+        if rid not in table_ids and base not in table_ids:
+            fail(f'jsonl {rid}: no matching admission row', errors)
+            continue
+        key = rid if rid in table_ids else base
+        bucket = buckets[key].lower()
+        cls = str(record.get('class', '')).lower()
+        narrowed = 'частично закрыт' in bucket or 'узкая' in bucket
+        if narrowed and 'false positive' in cls:
+            fail(f'jsonl {rid}: still claims FALSE POSITIVE while the admission row is narrowed', errors)
+        if 'retracted' in bucket and 'retract' not in cls and 'снято' not in cls:
+            fail(f'jsonl {rid}: admission says RETRACTED, record does not', errors)
 
 
 def main() -> int:
@@ -123,6 +155,7 @@ def main() -> int:
             errors,
         )
 
+    check_jsonl_against_table(table_rows, records, errors)
     check_matrix_citations(table_rows, errors)
 
     for row in table_rows:
