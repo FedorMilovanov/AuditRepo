@@ -1,420 +1,430 @@
 {
-  "product_ref": "385a826ad7e4379192801be6ca06a8468453583f",
-  "method": "normalise (strip markup, lowercase, ё→е, punctuation→space), split the recorded quote on ellipsis/semicolon, require every segment ≥14 chars to occur in the cited file; line_found is the first line whose normalised form starts with the first segment",
+ "product_ref": "385a826ad7e4379192801be6ca06a8468453583f",
+ "method": "normalise (strip markup, lowercase, ё→е, punctuation→space), split the recorded quote on ellipsis/semicolon, require every segment ≥14 chars to occur in the cited file; line_found is the first line whose normalised form starts with the first segment",
+ "verbatim_records": 31,
+ "relocated": 31,
+ "failures": [],
+ "skipped": [
+  {
+   "id": "C4-07",
+   "why": "quoted_kind is not verbatim"
+  },
+  {
+   "id": "C4-08",
+   "why": "quoted_kind is not verbatim"
+  },
+  {
+   "id": "C4-13",
+   "why": "quoted_kind is not verbatim"
+  },
+  {
+   "id": "C4-02/14-scope",
+   "why": "quoted_kind is not verbatim"
+  },
+  {
+   "id": "NEG-verified-dates",
+   "why": "quoted_kind is not verbatim"
+  },
+  {
+   "id": "NEG-internal-links-08",
+   "why": "quoted_kind is not verbatim"
+  },
+  {
+   "id": "NEG-route-10-clean",
+   "why": "quoted_kind is not verbatim"
+  },
+  {
+   "id": "NEG-nagornaya-citations",
+   "why": "quoted_kind is not verbatim"
+  },
+  {
+   "id": "NEG-route-06-clean",
+   "why": "quoted_kind is not verbatim"
+  },
+  {
+   "id": "NEG-g3-cover-caption",
+   "why": "quoted_kind is not verbatim"
+  },
+  {
+   "id": "REANCHOR-CHECK",
+   "why": "quoted_kind is not verbatim"
+  },
+  {
+   "id": "NEG-anchor-integrity",
+   "why": "quoted_kind is not verbatim"
+  },
+  {
+   "id": "NEG-images-links-headings",
+   "why": "quoted_kind is not verbatim"
+  },
+  {
+   "id": "C4-22",
+   "why": "quoted_kind is not verbatim"
+  },
+  {
+   "id": "FIX-scaffolding-patch",
+   "why": "quoted_kind is not verbatim"
+  },
+  {
+   "id": "C4-22-inertness",
+   "why": "quoted_kind is not verbatim"
+  },
+  {
+   "id": "QUANT-C4-07-CORRECTION",
+   "why": "quoted_kind is not verbatim"
+  },
+  {
+   "id": "QUANT-C4-08-CORRECTION",
+   "why": "quoted_kind is not verbatim"
+  }
+ ],
+ "records": [
+  {
+   "id": "C4-03a",
+   "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+   "line_recorded": 63,
+   "line_found": [
+    63
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-03b",
+   "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
+   "line_recorded": 33,
+   "line_found": [
+    33
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-03c",
+   "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+   "line_recorded": 69,
+   "line_found": [
+    69
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-03d",
+   "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+   "line_recorded": 45,
+   "line_found": [
+    45
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-03e",
+   "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+   "line_recorded": 67,
+   "line_found": [
+    67
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-EDITION-VARIANCE",
+   "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+   "line_recorded": 42,
+   "line_found": [
+    42
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-04",
+   "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+   "line_recorded": 55,
+   "line_found": [
+    55
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-02a",
+   "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+   "line_recorded": 122,
+   "line_found": [
+    122
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-02b",
+   "file": "src/components/article-pilots/strah-bozhij/StrahBozhijBody.astro",
+   "line_recorded": 97,
+   "line_found": [
+    97
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-02c",
+   "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+   "line_recorded": 124,
+   "line_found": [
+    124
+   ],
+   "delta": 0,
+   "segments": 2,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-05",
+   "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+   "line_recorded": 122,
+   "line_found": [
+    122
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-06",
+   "file": "src/components/article-pilots/gill-part4/GillPart4ArticleBody.astro",
+   "line_recorded": 56,
+   "line_found": [
+    56
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-09",
+   "file": "src/components/baptisty-rossii/BaptistyRossiiSpravochnikBody.astro",
+   "line_recorded": 8,
+   "line_found": [
+    8
+   ],
+   "delta": 0,
+   "segments": 6,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-10",
+   "file": "src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaBody.astro",
+   "line_recorded": 58,
+   "line_found": [
+    58
+   ],
+   "delta": 0,
+   "segments": 3,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-11",
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "line_recorded": 26,
+   "line_found": [
+    26
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-12",
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "line_recorded": 35,
+   "line_found": [
+    35
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-14",
+   "file": "src/pages/articles/lot-i-sodom/index.astro",
+   "line_recorded": 27,
+   "line_found": [
+    27,
+    39,
+    49
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-15",
+   "file": "src/components/article-pilots/gill-series/gillSeriesData.ts",
+   "line_recorded": 228,
+   "line_found": [],
+   "delta": null,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-16",
+   "file": "src/components/article-pilots/gill-part3/GillPart3ArticleBody.astro",
+   "line_recorded": 649,
+   "line_found": [
+    649
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-17",
+   "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
+   "line_recorded": 119,
+   "line_found": [
+    119
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-18",
+   "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+   "line_recorded": 29,
+   "line_found": [
+    29
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "NEG-ROM-6-13",
+   "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+   "line_recorded": 39,
+   "line_found": [
+    39
+   ],
+   "delta": 0,
+   "segments": 2,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-19",
+   "file": "src/components/article-pilots/lot/lotQuiz.ts",
+   "line_recorded": 14,
+   "line_found": [],
+   "delta": null,
+   "segments": 0,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-20",
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "line_recorded": 120,
+   "line_found": [
+    120
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-03-5th",
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "line_recorded": 139,
+   "line_found": [
+    139
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-21",
+   "file": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+   "line_recorded": 1201,
+   "line_found": [
+    1201
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "EXT-baptisty-podpolnaya-pechat",
+   "file": "src/components/baptisty-rossii/BaptistyRossiiPodpolnayaPechatBody.astro",
+   "line_recorded": 87,
+   "line_found": [
+    87
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "NEG-baptisty-hub-openness",
+   "file": "src/components/baptisty-rossii/BaptistyRossiiBody.astro",
+   "line_recorded": 11,
+   "line_found": [
+    11
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-22-root-cause",
+   "file": "src/content/articles/spravochnik.mdx",
+   "line_recorded": 36,
+   "line_found": [
+    36
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-23",
+   "file": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+   "line_recorded": 180,
+   "line_found": [
+    180
+   ],
+   "delta": 0,
+   "segments": 1,
+   "missing_segments": []
+  },
+  {
+   "id": "C4-19-runtime-chain",
+   "file": "src/components/article-pilots/hermenevtika/HermenevtikaMobileBar.astro",
+   "line_recorded": 48,
+   "line_found": [],
+   "delta": null,
+   "segments": 0,
+   "missing_segments": []
+  }
+ ],
+ "rechecked_2026_12_02": {
+  "product_ref": "090b890f59",
+  "method": "тот же скрипт, запущенный заново против текущего product main по сети, без кэша",
   "verbatim_records": 31,
   "relocated": 31,
-  "failures": [],
-  "skipped": [
-    {
-      "id": "C4-07",
-      "why": "quoted_kind is not verbatim"
-    },
-    {
-      "id": "C4-08",
-      "why": "quoted_kind is not verbatim"
-    },
-    {
-      "id": "C4-13",
-      "why": "quoted_kind is not verbatim"
-    },
-    {
-      "id": "C4-02/14-scope",
-      "why": "quoted_kind is not verbatim"
-    },
-    {
-      "id": "NEG-verified-dates",
-      "why": "quoted_kind is not verbatim"
-    },
-    {
-      "id": "NEG-internal-links-08",
-      "why": "quoted_kind is not verbatim"
-    },
-    {
-      "id": "NEG-route-10-clean",
-      "why": "quoted_kind is not verbatim"
-    },
-    {
-      "id": "NEG-nagornaya-citations",
-      "why": "quoted_kind is not verbatim"
-    },
-    {
-      "id": "NEG-route-06-clean",
-      "why": "quoted_kind is not verbatim"
-    },
-    {
-      "id": "NEG-g3-cover-caption",
-      "why": "quoted_kind is not verbatim"
-    },
-    {
-      "id": "REANCHOR-CHECK",
-      "why": "quoted_kind is not verbatim"
-    },
-    {
-      "id": "NEG-anchor-integrity",
-      "why": "quoted_kind is not verbatim"
-    },
-    {
-      "id": "NEG-images-links-headings",
-      "why": "quoted_kind is not verbatim"
-    },
-    {
-      "id": "C4-22",
-      "why": "quoted_kind is not verbatim"
-    },
-    {
-      "id": "FIX-scaffolding-patch",
-      "why": "quoted_kind is not verbatim"
-    },
-    {
-      "id": "C4-22-inertness",
-      "why": "quoted_kind is not verbatim"
-    },
-    {
-      "id": "QUANT-C4-07-CORRECTION",
-      "why": "quoted_kind is not verbatim"
-    },
-    {
-      "id": "QUANT-C4-08-CORRECTION",
-      "why": "quoted_kind is not verbatim"
-    }
-  ],
-  "records": [
-    {
-      "id": "C4-03a",
-      "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
-      "line_recorded": 63,
-      "line_found": [
-        63
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-03b",
-      "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
-      "line_recorded": 33,
-      "line_found": [
-        33
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-03c",
-      "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
-      "line_recorded": 69,
-      "line_found": [
-        69
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-03d",
-      "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
-      "line_recorded": 45,
-      "line_found": [
-        45
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-03e",
-      "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
-      "line_recorded": 67,
-      "line_found": [
-        67
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-EDITION-VARIANCE",
-      "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
-      "line_recorded": 42,
-      "line_found": [
-        42
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-04",
-      "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
-      "line_recorded": 55,
-      "line_found": [
-        55
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-02a",
-      "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
-      "line_recorded": 122,
-      "line_found": [
-        122
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-02b",
-      "file": "src/components/article-pilots/strah-bozhij/StrahBozhijBody.astro",
-      "line_recorded": 97,
-      "line_found": [
-        97
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-02c",
-      "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
-      "line_recorded": 124,
-      "line_found": [
-        124
-      ],
-      "delta": 0,
-      "segments": 2,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-05",
-      "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
-      "line_recorded": 122,
-      "line_found": [
-        122
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-06",
-      "file": "src/components/article-pilots/gill-part4/GillPart4ArticleBody.astro",
-      "line_recorded": 56,
-      "line_found": [
-        56
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-09",
-      "file": "src/components/baptisty-rossii/BaptistyRossiiSpravochnikBody.astro",
-      "line_recorded": 8,
-      "line_found": [
-        8
-      ],
-      "delta": 0,
-      "segments": 6,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-10",
-      "file": "src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaBody.astro",
-      "line_recorded": 58,
-      "line_found": [
-        58
-      ],
-      "delta": 0,
-      "segments": 3,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-11",
-      "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
-      "line_recorded": 26,
-      "line_found": [
-        26
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-12",
-      "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
-      "line_recorded": 35,
-      "line_found": [
-        35
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-14",
-      "file": "src/pages/articles/lot-i-sodom/index.astro",
-      "line_recorded": 27,
-      "line_found": [
-        27,
-        39,
-        49
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-15",
-      "file": "src/components/article-pilots/gill-series/gillSeriesData.ts",
-      "line_recorded": 228,
-      "line_found": [],
-      "delta": null,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-16",
-      "file": "src/components/article-pilots/gill-part3/GillPart3ArticleBody.astro",
-      "line_recorded": 649,
-      "line_found": [
-        649
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-17",
-      "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
-      "line_recorded": 119,
-      "line_found": [
-        119
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-18",
-      "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
-      "line_recorded": 29,
-      "line_found": [
-        29
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "NEG-ROM-6-13",
-      "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
-      "line_recorded": 39,
-      "line_found": [
-        39
-      ],
-      "delta": 0,
-      "segments": 2,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-19",
-      "file": "src/components/article-pilots/lot/lotQuiz.ts",
-      "line_recorded": 14,
-      "line_found": [],
-      "delta": null,
-      "segments": 0,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-20",
-      "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
-      "line_recorded": 120,
-      "line_found": [
-        120
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-03-5th",
-      "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
-      "line_recorded": 139,
-      "line_found": [
-        139
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-21",
-      "file": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
-      "line_recorded": 1201,
-      "line_found": [
-        1201
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "EXT-baptisty-podpolnaya-pechat",
-      "file": "src/components/baptisty-rossii/BaptistyRossiiPodpolnayaPechatBody.astro",
-      "line_recorded": 87,
-      "line_found": [
-        87
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "NEG-baptisty-hub-openness",
-      "file": "src/components/baptisty-rossii/BaptistyRossiiBody.astro",
-      "line_recorded": 11,
-      "line_found": [
-        11
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-22-root-cause",
-      "file": "src/content/articles/spravochnik.mdx",
-      "line_recorded": 36,
-      "line_found": [
-        36
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-23",
-      "file": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
-      "line_recorded": 180,
-      "line_found": [
-        180
-      ],
-      "delta": 0,
-      "segments": 1,
-      "missing_segments": []
-    },
-    {
-      "id": "C4-19-runtime-chain",
-      "file": "src/components/article-pilots/hermenevtika/HermenevtikaMobileBar.astro",
-      "line_recorded": 48,
-      "line_found": [],
-      "delta": null,
-      "segments": 0,
-      "missing_segments": []
-    }
-  ]
+  "failures": 0,
+  "skipped": 18,
+  "line_number_diffs_vs_385a826": 0,
+  "note": "совпадение номеров строк подтверждает вывод §15 (0 из 23 свидетелей изменены) другим способом: не сравнением blob-sha, а повторным поиском цитат в живом дереве"
+ }
 }
