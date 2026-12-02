@@ -35,3 +35,45 @@ V2 continuity insufficiently robust across agents; V3 adds real stop gate, claim
 Exact HEAD deltas: CALIPER #623 442778d7 (School small-screen/short-height UX, 8 candidates, 31,030 automated checks; old invalid mutation still in summary); SABLE #624 4f358994 (15-route exact-current DOM and AX, shared MASTER edits remain in branch, writer authority unverified); SAFFRON #626 5a1bd866 (integer viewport sweep 280–900, CI-profile CLS 0.068818 passes, rejects fixed reserve at some widths and exposes failure cost; VCM overbreadth narrowed); ANVIL #627 bf545160 (independent CLS witness, PROBIT hours/entity corroboration, limited mobile CSS coverage explicitly not deletion proof); CINNABAR #629 2426f98c (dark contrast 14 suburbs, no-JS, structural/contrast candidates, second current anchor, peer adjudication); PROBIT #631 12442dc9 (returning basket at top of mobile pages, hours contradiction, entity shape, gallery interaction and CDN failure control; School build unavailable). Links to PRs use the same AuditRepo. KESTREL #622 unchanged acbfb294ca88f581d8c0cbb61bb4995214c59cb2; no comments observed at latest check, so do not claim author saw peer objections. Owner expressed preference to retire KESTREL; useful external evidence should survive, no assumption of actual session termination. Six high-potential non-retired packages; score is a provisional task-fit preference, not certification. #630 independently proposes changes in five existing canonical rules; no overlap in modified paths with #628. Keep V3 as subordinate reusable mission profile, no competing normative rulebook.
 
 New transferable lessons: review real failure states, distinguish source/build/visual evidence; require correction across current report and PR headline, not just buried notes; distinguish experimental fix from deployable repair (geometry, JS failure, font and browser variance); evaluate useful evidence delta rather than waiting for repetitive proof of one issue. Different sources or independent methods need actual independence, not merely agreement. V3 still not experimentally validated.
+
+
+## Follow-up calibration — 2026-12-03, LATTICE adjudication and live control state
+
+This is a later evidence-bound snapshot; the 2026-12-02 tables above remain historical and are not silently rewritten.
+
+### LATTICE — KEEP / VERIFIER profile strengthened
+
+- [LATTICE #632](https://github.com/FedorMilovanov/AuditRepo/pull/632) merged at 2fc50576; [follow-up #634](https://github.com/FedorMilovanov/AuditRepo/pull/634) merged at c751b5b. Both exact-head AuditRepo Validate and Workflow Preflight runs completed successfully. Current AuditRepo main at this check is c751b5b37288b06fe0df5d862bdfd218c1b4a262.
+- At Product Milovi_Cake@025b9b241c0d51156157f54f7f65320918dc7179, LATTICE independently re-executed all six CINNABAR candidates: 14×3 dark-story contrast nodes (42; light 0); missing main on four routes plus the wedding aside inside footer contentinfo; five no-JS certificate cards stuck at opacity 0; no-JS gallery reduced to one card and zero counters; a light-theme text node at 2.55:1; and the long WhatsApp/Telegram handoff using direct runtime calls with window.open intercepted. For the handoff, WhatsApp opened no URL / emitted no lead / stayed at step 2 while recovery copy appeared; Telegram opened / emitted a lead / advanced to step 3. Visible-button E2E remains unproven; no provider message was sent. These are independent second witnesses, not automatic MASTER admissions.
+- The reduced-motion timeout was narrowed to a harness/emulation event-ordering question: the app re-checks MediaQueryList.matches, and the test instrumentation predates Product PR #200. The unchanged timeout is not admitted as a Product regression; the exact Chromium emulation cause is still not fully proved.
+- One readable live homepage Lighthouse report was added: run 46946665083, Performance 94, LCP 2509 ms, TBT 170 ms, CLS 0; LCP element is hero-poster-cake.webp with 780 ms TTFB, 820 ms load and 710 ms render delay. This is one simulated live run, not CrUX/field p75, not the artifact n=3 matrix, and not acceptance of MC-MOBILE-PERF-BUDGET-001. The two route-artifact LHRs remain unread.
+- The strongest role-fit is KEEP / VERIFIER: unusually useful at independent reproduction, narrowing false positives, and separating harness failure from Product regression. This does not yet establish broad discovery leadership or a general ELITE rating.
+
+### Peer-feedback delivery — actual versus prepared
+
+LATTICE's intake contains four peer-specific comment files, but a file in comments/ is not proof that a comment reached the author. At this check, two actual GitHub delivery receipts exist: [#622 comment 7360775870](https://github.com/FedorMilovanov/AuditRepo/pull/622#issuecomment-7360775870) and [#629 comment 7360776273](https://github.com/FedorMilovanov/AuditRepo/pull/629#issuecomment-7360776273). No GitHub comment was present on #624, #631, #623, #626 or #627 for the corresponding prepared notes. Treat those notes as prepared evidence, not delivered objections; do not infer that those authors saw or ignored them.
+
+Both delivered comments independently reproduced the changed-path CI failure: the intake README lacked an explicit labelled SHA/artifact/live evidence anchor. Full-tree validation had passed, but the CI changed-path mode correctly rejected the affected README. CINNABAR then added the labelled Product anchor to its current README at head d98139f7c7a70f0ce150aab3863822d76b0ab894; its two exact-head workflows were still QUEUED at this poll, so the correction is plausible and visible in source but not yet CI-certified. KESTREL's head acbfb294ca88f581d8c0cbb61bb4995214c59cb2 remains unchanged; its Validate workflow is FAIL for missing labelled anchors while Workflow Preflight is PASS. The owner STOP/RETIRE request remains on #622; no evidence proves the Arena session actually stopped or that KESTREL responded.
+
+### Current PR / gate snapshot
+
+| PR | Agent / purpose | Current state at this check |
+|---|---|---|
+| #621 | ARGENT | Closed, unmerged, zero changed files |
+| #622 | KESTREL | Open; owner STOP/RETIRE requested; Validate FAIL, Preflight PASS; session stop unconfirmed |
+| #623 | CALIPER | Open; Validate PASS, Preflight CANCELLED — not a full 2/2 pass |
+| #624 | SABLE | Merged; AuditRepo evidence and current MASTER admission integrated; no Product repair implied |
+| #625 | MERIDIAN | Open Draft handoff only; retired, not an active assignment |
+| #626 | SAFFRON | Open; exact-head Validate and Preflight queued |
+| #627 | ANVIL | Open; exact-head Validate and Preflight pending |
+| #628 | V3 prompt/calibration | Draft; prior head 85620dad passed both workflows; two wording corrections are now committed and need fresh exact-head checks |
+| #629 | CINNABAR | Open; explicit anchor added after LATTICE comment; exact-head workflows queued |
+| #630 | Canonical Arena safety/identity docs | Draft; five canonical files, no changed-path overlap with #628; V3 remains subordinate and must be rechecked if #630 is adopted |
+| #631 | PROBIT | Open; exact-head Validate and Preflight PASS |
+| #632 / #634 | LATTICE | Both merged; exact-head Validate and Preflight PASS |
+
+SABLE #624's merge integrates the verified AuditRepo evidence and leaves the Cake MASTER with one direct attribute-integrity defect plus the narrowed performance residual. It does not mean the Product defect has been repaired. #633 is a separate GB closure PR, outside this Milovi calibration.
+
+### V3 acceptance implications
+
+The LATTICE wave supports V3's proportional independent-verification model, negative-result value, verifier specialization, and rule that peer evidence does not automatically enter MASTER. It also exposed two wording hazards now corrected in the prompt: prepared peer notes must be distinguished from actually delivered comments, and mission lifecycle status must not be inferred from whether a PR is open, closed or merged. V3 remains a pilot: its two prior checks passed, but the new documentation commit still needs exact-head validation and the branch still needs a current-base check before any merge.
