@@ -33,6 +33,19 @@
 | Next single owner | **coordinator** (admission), then Product editor for one literal |
 | Closure criterion | **Sharpened 2026-12-02T18:10Z — three assertions, because there are three carriers.** (i) rendered byline equals canonical `15`; (ii) JSON-LD `readingTime` equals `15`; (iii) **every inbound card's minutes text equals the target page's canonical value** — this is the one a byline-only repair would miss entirely, and it is the only affordance that leads a reader to the page. Plus the guard must read the **rendered** page, not the legacy mirror, and `gill-part3/` must be inside its scan (it currently is not) — the invariant #610 named. |
 
+## A-ter. Map guard — new executed observation `GBS-MAP-GUARD-VACUOUS-SUCCESS`
+
+| field | value |
+|---|---|
+| Existing row or `NO EXISTING OWNER` | **NO EXISTING OWNER** for the vacuous-success behaviour. Nearest is `GBS-MAP-PUBLICATION-FIELD-DEAD-AND-GUARD-BYPASSED-2026-12-01` (my own candidate, also unregistered) — this is a **separate mechanism in the same script**, so I propose it as an addition to that candidate rather than a new id. |
+| Exact locator | `scripts/check-map-publication-status.js:48` — `if (!exists(routeRel) \|\| !exists(htmlRel)) continue;` |
+| One next owner | coordinator for registration; then whoever owns `scripts/` |
+| Closure criterion | the guard **fails closed** when the selected root holds map directories but zero built pages, and asserts a minimum number of examined routes — so `✅` cannot be printed for an empty set |
+| Evidence tier | **source + executed** (control in `proposals/ledger-wording.md` P-3b: three trees, three outputs, exit codes 0/1/0) |
+
+**Executed result:** committed repo shape (11 `route.json`, 0 `index.html`) → `✅ consistent`, exit **0**; add one `noindex` `ready` page → `❌ 2 issue(s)`, exit **1**; remove it → `✅`, exit **0**. The check works when a page exists; it reports success when none does.
+
+
 ## B. Diotrefy 15-vs-35 — **NON-DEFECT, stale legacy carrier** (reclassified 2026-12-02T00:20Z)
 
 | field | value |

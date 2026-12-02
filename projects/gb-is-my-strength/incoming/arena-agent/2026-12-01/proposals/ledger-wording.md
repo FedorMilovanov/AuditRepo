@@ -58,6 +58,28 @@ These are **proposals**; admission, arithmetic and terminal disposition belong t
 > Evidence: `incoming/arena-agent/2026-12-01/REPORT.md` §2; `artifacts/evidence.json → maps`; Product `385a826a` blobs `d73e310a` (guard) and `7f85ef57` (`karty/nachalo/route.json`).
 
 
+## P-3b — new observation (executed): the map guard reports ✅ when it has checked nothing
+
+> **Observation, medium. Source-tier + executed, no build required.**
+>
+> `check-map-publication-status.js:48` — `if (!exists(routeRel) || !exists(htmlRel)) continue;` — silently skips any map whose built page is absent. In the **committed repository at `090b890f`, all 11 `karty/*/` directories contain `route.json` and none contains `index.html`** (the pages are generated into `dist/`). So against the repo as checked in, the guard reads zero maps and prints **`✅ Map publication statuses are consistent`** with **exit 0**.
+>
+> **Executed, with a control:**
+>
+> | tree | guard output | exit |
+> |---|---|---|
+> | committed shape (11 `route.json`, 0 `index.html`) | `✅ consistent` | **0** |
+> | same tree + one `index.html` with `noindex` on a `ready` map | `❌ 2 issue(s)` | **1** |
+> | that page removed again | `✅ consistent` | **0** |
+>
+> So the assertion logic is correct **and reachable** — the control proves the check fires when a page exists — but the guard's success is indistinguishable between "everything is fine" and "I examined nothing". That is a **vacuous-truth** failure, not a logic error, and it is exactly the shape I spent this session criticising in other gates without noticing it here.
+>
+> **Why it matters.** `package.json`'s `maps:validate` invokes this script against the default root. Any CI path that runs it without a built `dist` gets a green check that proves nothing. It also explains, mechanically, why `publication.llms` being dead could persist: the one script that could protest is looking at an empty set.
+>
+> **Repair:** fail closed when the selected root contains map directories but zero built pages — i.e. distinguish "no maps" from "no maps checked", and assert a minimum examined count. Combined with the `--dist` wrong-tree bug documented in P-3(b) above, this script currently has **two independent ways to examine the wrong or empty set while exiting 0**.
+>
+> **What this does not prove:** it does not prove that production CI runs the degraded path. I have not inspected the deploy workflow's invocation, and I am not claiming it does. The artifact is the script's behaviour on a tree of the committed shape, executed.
+
 ## P-4 — scope extension to an open row (not a new id)
 
 > **Extend `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` (source-scope half).** Two merged repairs hold inside their stated scopes — `LAW-nn` is now **0** text nodes on Lawson (57 `id=`, 604 `href=`), and `_app/index.html` contains **0** occurrences of the Baptist sentence — but three surfaces remain outside both component families: `GillContextSectionSourcesAndSeriesTail.astro:83` («хранится в Research, том 68»); `Baptizm3DStaticProjection.astro:35` («78 research-досье» ×3 on `nowebgl-fallback`, `baptizm-print-projection` [via `@media print`], and `noscript-fallback` [also `data-pagefind-body`]); and one **visible** Drive anchor in `li#source-LAW-12` whose own label says «публичный доступ не подтверждён» (8 further Drive references are correctly hidden inside popovers). Policy basis: `docs/EDITORIAL-SOURCE-POLICY.md` §7 L198-205. Research repo is public (`private:false`), so this is editorial-surface policy, not confidentiality. Five visible public GitHub-Research links on the Lawson route are **not** claimed as violations pending the owner's reading of "публичный locator".
