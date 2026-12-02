@@ -109,6 +109,21 @@ def check_jsonl_against_table(table_rows, records, errors):
             fail(f'jsonl {rid}: admission says RETRACTED, record does not', errors)
 
 
+def check_handoff_exists(errors):
+    """The package must have an entry point, not only a report.
+
+    Proved internally: every artefact was reproducible and gated, and a reviewer
+    still had to guess where to start.
+    """
+    h = INTAKE / 'HANDOFF.md'
+    if not h.is_file():
+        fail('HANDOFF.md: missing (no entry point into the package)', errors)
+        return
+    text = h.read_text(encoding='utf-8')
+    if 'verify-evidence.py' not in text:
+        fail('HANDOFF.md: does not name the one command that proves the package', errors)
+
+
 def check_report_section_order(report_text, errors):
     """Top-level sections must read in numeric order.
 
@@ -219,6 +234,7 @@ def main() -> int:
         )
 
     check_jsonl_against_table(table_rows, records, errors)
+    check_handoff_exists(errors)
     check_report_section_order(report_text, errors)
     check_report_121_matches_table(report_text, table_rows, errors)
     check_proposal_coverage(table_rows, errors)
