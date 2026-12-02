@@ -1,6 +1,8 @@
 # Wave 63 — group-3 static class sweep
 
-Product anchor `b3b054c`. Companion to `incoming/arena-slot3-group3/2026-12-01/`.
+Product anchor `b3b054c`. Companion to the report at
+`incoming/arena-slot3-group3/2026-12-01/REPORT.md`. Every bare `REPORT.md` below means that
+file, not this directory's.
 This directory holds only the wave-level summary and its negative controls;
 the per-class evidence lives in the incoming report's `evidence/`.
 
