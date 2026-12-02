@@ -269,6 +269,18 @@ def check_handoff_matches_evidence(errors):
                 fail(f'HANDOFF.md: patch line does not state the real marker total '
                      f'({total}) — one marker\'s count was quoted as if it were the sum',
                      errors)
+    files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
+                              and '__pycache__' not in p.parts)
+    stated = None
+    for line in h_plain.splitlines():
+        if 'файлов в пакете' in line:
+            import re as _re
+            m = _re.search(r'\*\*(\d+)\*\*', line)
+            if m:
+                stated = int(m.group(1))
+    if stated is not None and stated != len(files_in_package):
+        fail(f'HANDOFF.md: says {stated} files in the package, but the package '
+             f'has {len(files_in_package)}', errors)
     scripts = sorted(HERE.glob('recount-*.py'))
     words = {1: 'одна', 2: 'две', 3: 'три', 4: 'четыре', 5: 'пять'}
     if len(scripts) in words:
