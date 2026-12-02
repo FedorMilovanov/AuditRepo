@@ -164,6 +164,43 @@
     adds to the accumulation it measures. Evidence: `raw/anvil-auditrepo-weight-crosscheck.txt`,
     `raw/anvil-repo-weight-census.json`.
 
+18. **Dead-CSS numbers reconciled: PROBIT 41 % / ANVIL A10 53 % / cold coverage 62 % are three
+    populations, not a conflict** (`15`, wave 11): PROBIT's `/` figure is gzip-based with
+    `:hover`/`:focus`/JS-toggled selectors counted **live** (their own caveat: «floors of dead on
+    this route»); A10 is a raw-byte 5-route union over 38 loads with interactions exercised; a cold
+    coverage load of `/` (390×844, light, consent denied, no interaction) gives **62.5 % raw /
+    66.4 % gzip-proxy** unused. ANVIL proved what the gap is *not* by experiment: four cold states
+    (mob/desk × light/dark) unioned move `/` from 62.5 % to **62.2 %** (1 099 B of 262 486 B), so
+    theme/viewport state explains ~nothing — the difference is the criterion. Rule-count
+    cross-check: CDP enumerates **1 723** rules on `/`; PROBIT's «1478 never match» = 85.8 % of
+    rules but 41 % of gzip bytes, i.e. internally consistent. Denominators corroborated against the
+    built artifact: `/` = 9 stylesheet links / 8 unique files → **80.8 KiB** gzip −9 (PROBIT 80.7),
+    `/prigorody/gatchina/` same set → 80.8 KiB (PROBIT 80.4). One basis mismatch isolated:
+    `/dostavka-i-oplata/` PROBIT 40.4 KB vs built **38.2 KiB** — their «`style.css` 39.8 KB gz» is
+    the **source** file (212 386 B), while the built/served file is 198 671 B → 36.3 KiB (served
+    `csh=c1af046f4112`); recomputed on built bytes their own numerator gives **90.6 %**, worse than
+    stated. Prune input stays A10; cold-load percentages must not be quoted as prunable mass.
+    Self-recorded boundary: A10's absolute totals are CSSOM text lengths at the wave-2/5/6 build
+    state (style.css 206.6 KB ≈ 211 558 B vs built 198 671 B), so its percentages are durable and
+    its KB figures carry ±5 % cross-anchor uncertainty.
+
+19. **PROBIT's Milovi School claims: second witness, all exact** (`15`, wave 11, anchor
+    `9a0b52e`): `articles.ts` 155/155/155/155; `canonArticles.ts` 2 + `historyArticles.ts` 1 →
+    `libraryClientMeta` **158 = 155+2+1**; collision throws at `library.ts:22/:28/:35/:40/:45/:156`;
+    built `dist/articles/` = 158 pages; SSR `data-stat-target` 158/19/14/100. Hardcoded literals at
+    the **exact lines cited**: `entityGraph.ts:92` («158 материалов» in EducationalOrganization
+    JSON-LD; header comment `:5` repeats it) and `StatsBar.tsx:171` (`target={100}`) — with the
+    drift mechanism added: the visible counter *is* computed (`HomeApp.tsx:53 articles.length` →
+    `StatsBar.tsx:168`), so one number is computed in the UI and literal in the schema. Two
+    orthographies inside one article confirmed with entry boundaries: `panande` 5 / `panade` 15
+    file-wide; `tech-choux` = `deepContents.ts:3507–3639` holding `panade` at **:3540** and
+    `panande` at **:3546**; the other four hits attributed (**:923** `couvreur-full-course`,
+    **:3419**/**:3480** `tech-glossary-cap` — the glossary entry for the term itself, **:6865**
+    `paris-brest-race-dessert`); tooltip keys on `panade` only (`ArticleView.tsx:67` TERMS, `:74`
+    TERMS_PATTERN) — **line-number correction**: PROBIT cited `:66/71`. `plunger pâte` =
+    `deepContents.ts:3511`, single occurrence file-wide, inside `tech-choux`. Live-page halves of
+    PROBIT's School claims remain single-source (host unreachable from sandbox).
+
 ## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
 
 - `03` desktop-LCP attribution → WORK_QUEUE research item with bisection recipe + upstream trace hint.
@@ -200,6 +237,8 @@
 | PROBIT wave-9 gallery responsive selection (dual high-priority hero fetch; JS-only picture/srcset layer) | challenge+confirm: dual hero fetch NOT reproduced — `gallery/index.html:269` has a static AVIF `<source srcset>` (1 srcset / 0 sizes in template; preload and picture source are the same file; runtime census fetched only `gallery-01.avif` 22.6 KB initiator `link`, `gallery-01.webp` never requested, painted `currentSrc=avif`). Surviving gap confirmed: no `sizes`; 44 cards get AVIF source only post-JS (`wrapInPictureWithAvif` main.js:41); phone variants via matchMedia + `PHONE_CARD_IDS` resolved by runtime string derivation (`phoneCardAvifFor` :28-31, zero static refs → preload-scanner-invisible). Asset nuance: `gallery-27-card.avif` is not a phone variant (static consumer `bento-torty/index.html:385`; p27 de-duplicated from p12, `data.js:56`). Artifact-level read (`WAVE6-gallery-responsive.md` + `gallery-responsive-census.json` @ `a835fa4`) locates the error: §2 asserts the quoted `<img>` «has no `<picture>` parent in the static document», but that element (`:270`, the only `class="card-media"` / `width="667"` hit) sits inside `<picture>` `:268`–`:271`; the census captured `staticMarkup.img` bare (`imgTagsInHtml = 1`, no `picture`/`source` field), and its `gap` field inherits the omission. Remedy §4.1's second branch («convert the static hero to `<picture>` with `<source type="image/avif">`») is already implemented at the cited anchor. PROBIT's own §2 quote `source.srcset = avifSrc` (`main.js:57`) and census wording («serves ONE format per browser via content negotiation») contradict the «never sets `srcset`» bullet — the defensible claim is single-candidate `srcset` + no `sizes` = format negotiation, which ANVIL confirms. Line numbers compatible (their `:52–76` body span vs ANVIL `:41` declaration; `:11` `PHONE_CARD_MEDIA`, `:47–53` phone `<source media>`, `:227–228`/`:232`/`:419` wiring). Net: finding survives for the 44 JS-rendered cards and for `sizes`/multi-candidate selection, not for the static hero | comment-on-PROBIT-wave9-gallery-hero + `raw/anvil-gallery-hero-census.txt` §6 |
 | CINNABAR six candidates (#629) | read-only: all six now carry LATTICE's independent reproductions (5 at `025b9b2` + handoff-long via runtime calls); disposition stays with verifier synthesis | #632 comments |
 | KESTREL VCM "no VK lane at all" | resolved at source level (`13`): lane exists as production-grade code; recurring autonomous publishing excluded by design and CI-enforced (feed-quality meta-gate asserts no schedule/cron) — SABLE's narrowing confirmed and sharpened | `13` + raw census |
+| PROBIT Cake «41 % dead CSS» (`NOTES-WAVE2`) vs ANVIL A10 «53 %» | no conflict — three populations: PROBIT = single route `/`, **gzip**, matcher counting `:hover`/`:focus`/JS-toggled as live (their own «floors» caveat); A10 = 5-route union, raw bytes, interactions exercised; ANVIL cold coverage `/` = 62.5 % raw / 66.4 % gzip-proxy. State-union experiment (4 cold states) moves `/` 62.5 % → **62.2 %**, so theme/viewport is not the driver — the criterion is. Denominators corroborate the built artifact (`/` and gatchina 80.8 KiB gz −9 vs PROBIT 80.7/80.4; 9 stylesheet links / 8 unique). One basis mismatch isolated: `/dostavka-i-oplata/` 40.4 KB is **source**-based (`style.css` 212 386 B → 39.8 KiB) while the built/served file is 198 671 B → 36.3 KiB; on built bytes their own numerator gives 90.6 %, worse than stated. Prune input stays A10 | `15` + `raw/anvil-css-population-reconciliation.txt`, `raw/anvil-css-coverage-home-4state.json`, `raw/csscov-state.mjs` |
+| PROBIT Milovi School claims (`entityGraph.ts:92` hardcoded 158, `StatsBar.tsx:171` `target={100}`, two orthographies in one article, 155+2+1 = 158) | confirm (2nd witness, all exact at `9a0b52e`) + additions: drift mechanism (visible counter computed at `HomeApp.tsx:53 articles.length`, schema literal), `tech-choux` entry boundaries `deepContents.ts:3507–3639` with `panade` :3540 / `panande` :3546, the other four `panande` hits attributed (**:3419/:3480 are inside `tech-glossary-cap` — the glossary entry for the term itself**), `plunger pâte` = :3511 single occurrence; **line-number correction**: tooltip anchors are `ArticleView.tsx:67`/`:74`, not `:66/71`. PROBIT's live-page halves stay single-source (host unreachable) | `15` + `raw/anvil-school-probit-claims.txt` |
 | PROBIT hours/entity | confirm (2nd witness) | comment |
 | PROBIT gallery refutations | consistent with SAFFRON (different axis); no conflict | read-only |
 | CINNABAR on ANVIL | keep-independent + confirm of MC-04 counter-mutation | no action needed |

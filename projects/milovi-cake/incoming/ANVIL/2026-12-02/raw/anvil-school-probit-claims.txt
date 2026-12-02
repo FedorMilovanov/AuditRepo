@@ -1,0 +1,75 @@
+ANVIL — second-witness census of PROBIT's Milovi School claims (#631, projects/milovi-school)
+Anchor: FedorMilovanov/Milovi_School @ 9a0b52e (clone /tmp/mschool, built dist/ = 169 pages).
+PROBIT source: `projects/milovi-school/incoming/probit/2026-12-02/REPORT.md` (branch
+arena/a5f1de8b-auditrepo @ a835fa4). Method: source reads + regex censuses + built-artifact reads
+only; no browser run for this item; nothing executed from the product repo.
+Result: every PROBIT claim checked below reproduces EXACTLY, including two exact line numbers.
+ANVIL adds per-entry attribution PROBIT did not list, and one line-number correction.
+
+=== 1. THE 158 IS CONSISTENT BUT NOT DERIVED — CONFIRMED EXACTLY ===
+  src/data/articles.ts            id= 155, unique ids= 155, category= 155, image= 155   (PROBIT: 155/155/155/155) EXACT
+  src/data/canonArticles.ts       id= 2   ['genin-tarte-au-citron-canon','herme-2000-feuilles-canon']
+  src/data/historyArticles.ts     id= 1   ['confectionery-profession-history']
+  => libraryClientMeta = 155 + 2 + 1 = 158                                             (PROBIT: "158 (155 + 2 + 1)") EXACT
+  collision guards exist and throw: library.ts:22 (empty catalog), :28, :35 (unknown override id),
+    :40 (canon id collides with legacy catalog), :45 (appendix targets unknown id),
+    :156 (history article id collides with existing catalog)                            (PROBIT: "library.ts throws on collision") CONFIRMED
+  built artifact: dist/articles/ contains 158 page directories                          EXACT
+  SSR stats bar: dist/index.html data-stat-target = 158 / 19 / 14 / 100                 (PROBIT: material 158, sections 19, chefs 14, "на русском" 100%) EXACT
+
+=== 2. THE TWO HARDCODED LITERALS — EXACT LINE NUMBERS CONFIRMED ===
+  src/data/entityGraph.ts:92  'школе: 158 материалов об истории, техниках, ингредиентах и шефах.'
+      -> inside schoolNode.description, emitted as EducationalOrganization JSON-LD. Nothing derives
+         it. ANVIL adds: the same file's header comment (:5) also says "the 158 article pages".
+  src/components/StatsBar.tsx:171  <AnimatedCounter target={100} label="на русском" suffix="%" .../>
+      -> PROBIT cited :171 for this; EXACT.
+  ANVIL adds the drift mechanism precisely: the VISIBLE material counter IS computed —
+      src/components/HomeApp.tsx:53   const statsArticleCount = articles.length
+      src/components/StatsBar.tsx:168 <AnimatedCounter target={articleCount} label="материалов" .../>
+  so one number has two representations in the same product: computed in the UI, literal in the
+  schema. Adding an article moves the UI and the JSON-LD stays at 158. (PROBIT's severity note
+  "low severity today because the numbers happen to agree" is correct as of 9a0b52e.)
+
+=== 3. TWO ORTHOGRAPHIES INSIDE ONE ARTICLE — CONFIRMED, WITH EXACT ENTRY BOUNDARIES ===
+  deepContents.ts whole-file counts: 'panande' 5, 'panade' 15                            (PROBIT: 5 vs 15) EXACT
+  Entry boundaries resolved from the file structure (`export const dc: Record<string,string>`,
+  keys as `'id': \`...\`` at line starts; 101 such entries detected):
+    'tech-choux' entry = lines 3507-3639 (133 lines, 7 398 chars)
+      :3540  «**Шаг 1 — panade (панада):**»        <- correct spelling, glossary form
+      :3546  «Перенести panande в чашу миксера …»  <- misspelling, SAME article
+    => exactly 1 'panande' and 1 'panade' inside tech-choux: PROBIT's claim EXACT.
+  ANVIL adds the attribution of the other four 'panande' hits (PROBIT did not list them):
+      :923   -> entry 'couvreur-full-course'
+      :3419  -> entry 'tech-glossary-cap'   («**Dessécher** … вымешивать panande в ковше»)
+      :3480  -> entry 'tech-glossary-cap'   («- Заварное тесто: яйца вводить при 60°C panande»)
+      :6865  -> entry 'paris-brest-race-dessert' («плохо подсушена panande или слишком мало яиц»)
+    Note 'tech-glossary-cap' holds 2 of the 5 — the glossary entry for the term itself misspells it
+    twice, which is the highest-value single fix in the set.
+  Runtime tooltip keys on the correct spelling only:
+      src/components/ArticleView.tsx:67   TERMS key  panade: 'заваренная масса до добавления яиц'
+      src/components/ArticleView.tsx:74   TERMS_PATTERN /\b(…|panade|ruban)\b/gi
+    -> the 5 'panande' occurrences can never receive a tooltip.
+    LINE-NUMBER CORRECTION: PROBIT cited `ArticleView.tsx:66/71`; the actual lines at 9a0b52e are
+    :67 (TERMS entry) and :74 (TERMS_PATTERN). Substance unaffected.
+
+=== 4. 'plunger pâte' — CONFIRMED, EXACT LINE ===
+  deepContents.ts:3511, inside the 'tech-choux' entry (3507-3639), single occurrence file-wide:
+    «…крахмальные зёрна в муке поглощают воду и набухают (желатинизируются). Это создаёт особую
+     структуру — plunger pâte — которая при выпечке удерживает пар и создаёт полость.»
+  Matches PROBIT's quote verbatim and their placement ("under tech-choux, in the sentence that
+  explains the mechanism"). 'plunger' appears exactly once in the file, so it is not a recurring
+  term — consistent with a translation artefact presented as a technical term. ANVIL makes no claim
+  about the correct French term (not a linguistics pass).
+
+=== 5. WHAT ANVIL DID NOT RE-DERIVE ===
+  - PROBIT's live-page confirmations (french.milovicake.ru hero 158, category chips summing to 158,
+    recipe-opera-dalloyau source block): the live host is unreachable from this sandbox, so those
+    remain PROBIT's single-source observations. ANVIL's dist/index.html SSR census independently
+    supports the 158/19/14/100 stats bar.
+  - PROBIT's sourceUrl/sourceLabel census (148/155 and 149/155, the 7 recipe ids covered by
+    articleOverrides.ts) and the depth-gate numbers (155 articles, median 1 082 words, min 766):
+    not re-run here. ANVIL's own doc 12 S4 independently reproduced the depth-gate scope finding
+    (155 of 158) in wave 7, which is the same gate.
+
+Boundary: source + built-artifact reads at 9a0b52e only; no browser, no live fetch, no mutation;
+no MASTER row claimed; disposition stays with the School owner / authorised synthesiser.
