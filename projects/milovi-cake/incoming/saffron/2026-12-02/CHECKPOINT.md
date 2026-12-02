@@ -32,3 +32,21 @@ Product anchor: `FedorMilovanov/Milovi_Cake@c02678ae8229ccae88116e71231e2d97c074
 - [ ] browser evidence
 - [ ] evidence package
 - [ ] PR
+
+---
+
+# Checkpoint: final evidence complete — 2026-12-02 SAFFRON wave 2
+
+Final audited anchors: Product `c02678ae` / recheck `025b9b24`; School `9a0b52e6`; VCM `8b6f94b1`.
+
+Completed since `1cc5a9b`:
+- 15-run gzip Lighthouse matrix and 3-run latest-head gallery recheck.
+- Fresh-consent and pre-consented gallery CLS probes, rAF geometry trace and controlled A/B arms (filter reserve vs rejected min-height removal).
+- DPR 1/1.75/2/3 gallery media matrix and no-Swiper fallback matrix.
+- Inquiry/cart/consent/mobile-menu/no-JS/404 final checks.
+- School exact-current build + full permanent audit suite + mobile browser/interaction/article checks.
+- VCM 79 focused tests + provider-free validation of all 27 Milovi feed bundles.
+
+Evidence: `README.md`, `REPORT.md`, `EVIDENCE_INDEX.md`, `evidence/`, `artifacts/gallery-cls-ab-summary.json`.
+
+One cumulative PR to be opened from this checkpoint. No duplicate PR, no Product/School/VCM source mutation, no provider mutation. External production/provider state remains UNPROVEN. Pixel review was not performed.
