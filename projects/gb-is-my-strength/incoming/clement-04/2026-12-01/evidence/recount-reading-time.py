@@ -15,8 +15,9 @@ Fourteen of the sixteen routes reproduce the recorded count within 3 % under
 this rule. Lot and G3 are assembled from several files (Lot from ten section
 components) and are therefore reported as `needs_file_set` rather than guessed.
 
+    python3 recount-reading-time.py --repo <path to a product checkout>
     python3 recount-reading-time.py --root <dir with files named a__b__c.astro>
-    python3 recount-reading-time.py --root <dir> --json
+    python3 recount-reading-time.py --repo <checkout> --json
 """
 
 from __future__ import annotations
@@ -66,14 +67,21 @@ def words(text: str) -> int:
 
 def main() -> int:
     args = sys.argv[1:]
-    if '--root' not in args:
+    if '--repo' in args:
+        base = pathlib.Path(args[args.index('--repo') + 1])
+        def locate(rel):
+            return base / rel
+    elif '--root' in args:
+        base = pathlib.Path(args[args.index('--root') + 1])
+        def locate(rel):
+            return base / rel.replace('/', '__')
+    else:
         print(__doc__.strip())
         return 2
-    root = pathlib.Path(args[args.index('--root') + 1])
     census = {r['url']: r for r in json.loads(CENSUS.read_text(encoding='utf-8'))['rows']}
     rows, mismatches = [], []
     for url, rel in FILES.items():
-        path = root / rel.replace('/', '__')
+        path = locate(rel)
         if not path.is_file():
             mismatches.append({'url': url, 'why': 'file not found in root'})
             continue
