@@ -1,0 +1,76 @@
+# ANVIL — Milovi Cake wave 1 evidence package (2026-12-02)
+
+- Agent: **ANVIL** (independent senior auditor, wave of 2026-12-02)
+- Role: independent audit pass, Milovi Galaxy wave 2026-12-02 (performance / browser runtime / payload / first-visit UX)
+- Branch: `arena/4c4b5806-auditrepo`
+- Audited anchor: `FedorMilovanov/Milovi_Cake` `main@c02678ae8229ccae88116e71231e2d97c0748b7b` (= live `https://milovicake.ru/release.json` on 2026-12-02, verified this wave)
+- AuditRepo anchor: `5b59db0ab394023df09425eadcf8f491a62a9cb0` (`arena/4c4b5806-auditrepo`)
+
+## Scope of this package
+
+Performance / browser-runtime / payload research feeding the single open residual
+`MC-MOBILE-PERF-BUDGET-001` (`Milovi_Cake#100`) and first-visit UX. No product files were
+modified. Nothing was published. No credentials touched.
+
+| # | File | Class |
+|---|---|---|
+| 01 | `01-browser-runtime-lcp.md` | verified local runtime evidence (W4-browser-runtime), incl. LCP element identity per viewport |
+| 02 | `02-critical-path-payload.md` | verified source payload inventory (W2-source) for the render-blocking chain |
+| 03 | `03-desktop-lcp-attribution-candidate.md` | research candidate, wave-2 update: 4 hypotheses falsified by controlled A/B + minimal-repro matrix; root cause narrowed, impact measurement-only |
+| 04 | `04-repo-hygiene-sheet-assets.md` | research candidate, repository hygiene only (not production) |
+| 05 | `05-pavlova-attr-escape-independent-witness.md` | second witness CONFIRM of SABLE `MC-CATALOG-ATTR-ESCAPE-001` (3 routes re-probed, counts match) |
+| 06 | `06-caliper-cross-verification.md` | CONFIRM CALIPER-MC-03 (visible geo-chip grammar); CHALLENGE CALIPER-MC-04 (their mutation was a no-op; ANVIL counter-mutation fails both gates) |
+| 07 | `07-peer-loop-closures.md` | messenger contract executed (5 passed/46 subtests) → KESTREL Telegram duality disproved; site-side price baseline anchored; ARGENT #621 withdrawal confirmed |
+| raw | `raw/lcp-runs-2026-12-02.json` | raw PerformanceObserver + hero-state JSON from the 3 browser runs |
+| raw | `raw/anvil-pavlova-probe.{json,mjs}` | independent Pavlova attribute probe: results + script |
+| raw | `raw/anvil-ab-lazy-desktop.json` | A/B: hero `loading="lazy"` removed → desktop LCP entries unchanged |
+| raw | `raw/anvil-minimal-contain-matrix.json` | minimal-repro matrix: `contain` values do not suppress IMG LCP candidate |
+| raw | `raw/anvil-mutation-{audit,release}.txt` | ANVIL counter-mutation logs (both gates rc=1) |
+| comments | `comments/comment-on-SABLE-MC-CATALOG-ATTR-ESCAPE-001.md` | confirm / second witness |
+| comments | `comments/comment-on-CALIPER-MC-03-MC-04.md` | confirm MC-03; challenge MC-04 mutation evidence (conflict registry YES) |
+| shots | `shots/anvil-*.png` | 3 real headless-Chromium screenshots (first visit, consent wall visible on desktop) |
+
+## Method and hard boundaries
+
+- Browser: headless Chromium **153.0.8010.0** (playwright 1.64.1 + @sparticuz/chromium al2023),
+  isolated sandbox; smoke-tested (`browserVersion`, title/DOM assertions) before product use.
+- Served target: a **local static copy of the exact product source** `main@c02678ae`
+  (`python3 -m http.server 8080` over the clone). Therefore:
+  - timings are **local-only** (no TLS, HTTP/1.1, no CDN, near-zero RTT) and are **not** comparable
+    to CI (`lighthouse-artifact.yml`, simulate-throttled) or to production;
+  - what IS transferable: **LCP element identity**, markup/CSS behavior, request set,
+    console-error and failed-request counts, visual state.
+- No production requests were made from the sandbox beyond read-only `fetch_page` of
+  `release.json` / `robots.txt`. GSC/GA/VK/Telegram admin surfaces: **no access** (see
+  `03` and wave report). CI run logs and `lighthouse-results` artifacts of runs
+  `46921102355` / `46907731052` are **not downloadable from this sandbox**
+  (`blob.core.windows.net` / `results-receiver...` return EOF) → CI numbers quoted here are
+  only those already recorded in `verified/MASTER_BUG_MATRIX.md`.
+
+## Headline verified statements (this wave)
+
+1. Live release == `main@c02678ae`; the clone used for all browser evidence is byte-identical at HEAD.
+2. On mobile 412×915 (CPU×4, Android UA) `/` LCP element = `img/hero-poster-cake.webp`
+   (eager, `fetchpriority="high"`, 58.9 KB transfer), single LCP entry, local t≈424 ms;
+   `.hero-photo-bg` is correctly `display:none` and its lazy hero `<img>` stays **unloaded**
+   (`complete:false, naturalWidth:0`) → no wasted mobile bytes. The `r38` comment in
+   `index.html` matches measured behavior.
+3. On `/meringue-roll/` mobile the LCP element = `img/meringue_roll-hero-m2x.avif`
+   (preloaded, eager, `fetchpriority="high"`), single entry, local t≈464 ms.
+4. Desktop 1440×900 first visit: the analytics **consent dialog is the LCP element**
+   (`<p id="mc-consent-description">`, 42 224 px², local t≈428 ms) and the hero `<img>`
+   (1440×900, opacity 1, painted) is **never reported as an LCP candidate** even after the
+   consent choice is stored (`denied`) — then LCP becomes the `h1.hero-title`
+   (38 760 px²). Root cause isolated experimentally; product impact unproven → `03`.
+5. Render-blocking CSS on `/`: **7 stylesheets, 536.8 KB raw / 116.6 KB gzip**; head HTML
+   25.0 KB; zero external `<script>` in head (4 small inline blocks). This is the main
+   serial cost before any hero paint on a throttled mobile link → `02`.
+6. All 3 local runs: **0 console errors, 0 failed requests** on `/` and `/meringue-roll/`.
+
+## Non-duplication notes
+
+- KESTREL (`PR #622`) covers cross-platform identity/VK/Telegram/YouTube and visual cleanliness;
+  ARGENT (`PR #621`) covers suburb uniqueness + visual pass. ANVIL does **not** re-open those lanes;
+  this package is strictly runtime/perf/payload and first-visit consent UX.
+- No MASTER rows proposed by ANVIL in this wave: items 1–6 are evidence for the existing residual
+  or research candidates, per the terminal rule of `verified/MASTER_BUG_MATRIX.md`.
