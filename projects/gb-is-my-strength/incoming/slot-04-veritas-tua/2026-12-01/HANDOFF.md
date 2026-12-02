@@ -40,8 +40,9 @@ RESULT: all runnable checks passed, 0 skipped
 | главную находку (25 стихов) | `REPORT.md` §D-1, затем `evidence/red-team-fixtures.txt` |
 | воспроизвести числа | `evidence/surface-glyph-scan.py` + прогон из корня Product |
 | проверить, что гейт чисел умеет падать | `sh evidence/surface-claims-regression.sh` — здоровый транскрипт принят, 7 испорченных отвергнуты |
+| проверить, что recover не врёт про успех | `sh evidence/recover-regression.sh` — падающий гейт останавливает прогон, словá RECOVERED не будет |
 | понять границы гейта | `evidence/gate-population.txt`, `evidence/current-base-receipt.txt` |
-| историю правок и отзывов | `evidence/cross-agent-reconciliation-2026-12-01.txt` (разделы A–Y) |
+| историю правок и отзывов | `evidence/cross-agent-reconciliation-2026-12-01.txt` (разделы A–AB) |
 
 ---
 

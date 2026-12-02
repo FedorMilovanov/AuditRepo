@@ -983,3 +983,35 @@ Under the old logic the three date-named packages and `stray/sub` all landed in 
 **§AA4. What I asserted before measuring, twice.** I wrote «two depth-1 undated dirs» over a tree that had **three**, then built a mutation on top of that miscount and reported it as passing. The check had not run; my denominator was wrong. The mutation only became usable when I stopped recomputing the expectation by hand and read both bucket contents side by side under one script.
 
 **§AA5. The rule, third form.** §Y: a PASS is honest only from a comparison shown to fail. §Z: and only if it fails the same way for every call form. **§AA: a check whose two sides come from the same source is not a comparison at all — it is a restatement. A self-check must read the world, not the bookkeeping about the world.**
+
+---
+
+## §AB — The recovery script printed «RECOVERED» over whatever the gates said
+
+**§AB0.** `recover.sh` step 6 ran every gate as `python3 scripts/<gate>.py | tail -1`. A shell pipeline exits with the status of its **last** component, and `tail` exits 0. So a gate returning 1 produced a pipeline returning 0, `set -e` never fired, and the next line printed `RECOVERED`.
+
+**§AB1. Demonstrated, not argued.** Throwaway repo, one gate that exits 1:
+
+```
+$ sh step6.sh
+ERROR: three problems
+RECOVERED.
+EXIT=0
+```
+
+The same tree with the status captured explicitly:
+
+```
+$ sh step6fix.sh
+ERROR: three problems
+GATE FAILED: validate_audit_repo.py
+EXIT=1
+```
+
+**§AB2. Why this one matters more than the others.** Every other gate here checks a document. This one runs **after the environment has been destroyed**, at the moment when «did the restore work» is the only question in the room — and it was the one thing in the package whose failure could not be seen. Five recoveries were performed and four `PASS` gates were printed each time, through the same pipe. So what those runs establish is narrower than «the gates passed»: **the gates ran and their last output lines were shown.** That their exit status was zero is established now and was not established before.
+
+**§AB3. Replaced.** Each gate runs through a function that captures status into a shared log and stops the run on failure (`FAIL <gate>` + `RECOVERY INCOMPLETE: … Do not proceed` + `exit 1`). Verified in both directions on a harness: failing command → no `RECOVERED`, exit 1; passing command → `PASS` + `RECOVERED`, exit 0.
+
+**§AB4. Swept the rest of the package for the same shape.** The only remaining `| head`/`| tail` uses are inside number extraction (`sed … | head -1`), where the status of `sed` is irrelevant because the **value** is what gets compared — and where an empty value now fails the comparison rather than passing it (§Y). No other pipeline carries a gate's exit status.
+
+**§AB5. The rule, fourth form.** §Y: a PASS is honest only from a comparison shown to fail. §Z: and only if it fails the same way for every call form. §AA: a self-check must read the world, not the bookkeeping. **§AB: a pass is only a pass if the failing status can reach the reader. A gate whose status is discarded by a pipe has not passed; it has merely printed.**

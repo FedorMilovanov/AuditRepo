@@ -44,11 +44,35 @@ echo "   dirty  $DIRTY"
 [ "$DIRTY" -eq 0 ] || { echo "worktree still dirty — stop and inspect"; exit 1; }
 
 echo "6. gates"
-git diff --name-only origin/main...HEAD > /tmp/changed-recover.txt
-AUDITREPO_CHANGED_PATHS_FILE=/tmp/changed-recover.txt \
-    python3 scripts/validate_audit_repo.py | tail -1
-python3 scripts/check_auditrepo_structure.py | tail -1
-python3 scripts/check_matrix_coverage.py | tail -1
-python3 scripts/check_artifact_admission.py \
-    --changed-paths /tmp/changed-recover.txt | tail -1
+# THE PIPELINE SWALLOWED THE EXIT STATUS. Every gate here used to be run as
+#     python3 scripts/<gate>.py | tail -1
+# and a pipeline reports the status of its LAST component. `tail` exits 0, so a
+# failing gate produced exit 0, `set -e` never fired, and the script printed
+# RECOVERED over a broken tree. Demonstrated on a throwaway repo with a gate
+# that exits 1:
+#     ERROR: three problems
+#     RECOVERED.          <- exit 0, failure swallowed
+# The recovery script is the one thing that runs when the environment has
+# already been destroyed once; «it said RECOVERED» must mean the gates passed.
+# Status is now captured explicitly, and the failing gate stops the run.
+git diff --name-only origin/main...HEAD > /tmp/changed-recover.txt || true
+GATELOG=/tmp/recover-gates.txt
+: > "$GATELOG"
+gate() {
+    name=$1; shift
+    if "$@" >>"$GATELOG" 2>&1; then
+        printf '   PASS  %s\n' "$name"
+    else
+        printf '   FAIL  %s\n' "$name"
+        tail -5 "$GATELOG"
+        echo "RECOVERY INCOMPLETE: $name failed. Do not proceed; inspect above."
+        exit 1
+    fi
+}
+export AUDITREPO_CHANGED_PATHS_FILE=/tmp/changed-recover.txt
+gate validate_audit_repo.py   python3 scripts/validate_audit_repo.py
+gate check_auditrepo_structure.py python3 scripts/check_auditrepo_structure.py
+gate check_matrix_coverage.py python3 scripts/check_matrix_coverage.py
+gate check_artifact_admission.py python3 scripts/check_artifact_admission.py \
+     --changed-paths /tmp/changed-recover.txt
 echo "RECOVERED. Product (if needed): clone read-only at b3b054c3126a1f15f3a4107764127584c44932c0"

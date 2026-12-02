@@ -3,6 +3,7 @@
   PASS  id-attachment-regression (mutant rejected)
   PASS  gate-population (partition sums, 4 shapes non-empty)
   PASS  surface-claims-regression (healthy transcript accepted, 7 rejected)
+  PASS  recover-regression (failing gate stops the run, no RECOVERED)
 == Checks that need Product on disk ==
   PASS  surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
   PASS  glyphguard.py (shipped rule runs)

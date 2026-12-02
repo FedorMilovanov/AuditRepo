@@ -66,6 +66,13 @@ else
     fail "surface-claims-regression"; tail -5 "$OUT" | sed 's/^/        /'
 fi
 
+# 5. The recovery script's gate step must not swallow a failing status.
+if sh "$HERE/recover-regression.sh" >"$OUT" 2>&1; then
+    pass "recover-regression (failing gate stops the run, no RECOVERED)"
+else
+    fail "recover-regression"; tail -5 "$OUT" | sed 's/^/        /'
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

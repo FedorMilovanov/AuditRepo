@@ -1551,3 +1551,74 @@ AA5. THE RULE, THIRD FORM. §Y: a PASS is honest only from a comparison shown
 STATUS: Product read-only at b3b054c31 (0 modifications). MASTER untouched,
 scripts/ untouched. Numbers unchanged: 272 = 197 dirs + 75 files; visited 103
 (59 strict / 44 gap).
+
+══════════════════════════════════════════════════════════════════════════════
+§AB  THE RECOVERY SCRIPT PRINTED «RECOVERED» OVER WHATEVER THE GATES SAID
+
+AB0. THE SHAPE. recover.sh step 6, as written from the first recovery onward:
+
+        AUDITREPO_CHANGED_PATHS_FILE=... python3 scripts/validate_audit_repo.py | tail -1
+        python3 scripts/check_auditrepo_structure.py | tail -1
+        python3 scripts/check_matrix_coverage.py | tail -1
+        python3 scripts/check_artifact_admission.py --changed-paths ... | tail -1
+        echo "RECOVERED. ..."
+
+A shell pipeline exits with the status of its LAST component. `tail` exits 0.
+So a gate that returned 1 produced a pipeline that returned 0, `set -e` never
+fired, and the next line printed RECOVERED.
+
+AB1. DEMONSTRATED, NOT ARGUED. Throwaway repo, one gate that exits 1:
+
+        $ sh step6.sh
+        ERROR: three problems
+        RECOVERED.
+        EXIT=0
+
+The same tree with the status captured explicitly:
+
+        $ sh step6fix.sh
+        ERROR: three problems
+        GATE FAILED: validate_audit_repo.py
+        EXIT=1
+
+AB2. WHY THIS ONE MATTERS MORE THAN THE OTHERS. Every other gate in this
+    package checks a document. This one runs AFTER the environment has been
+    destroyed, at the exact moment when «did the restore actually work» is the
+    only question in the room, and it was the one thing in the package whose
+    failure could not be seen. Five recoveries were performed; four PASS gates
+    were printed each time — and those prints came through the same pipe. What
+    the earlier runs establish is therefore narrower than «the gates passed»:
+    the gates RAN and their last output lines were shown. That the exit status
+    was zero is now established for the current run and was not established
+    before.
+
+AB3. REPLACED. Each gate runs through a function that captures status into a
+    shared log and stops the run on failure:
+
+        gate() {
+            name=$1; shift
+            if "$@" >>"$GATELOG" 2>&1; then printf '   PASS  %s\n' "$name"
+            else printf '   FAIL  %s\n' "$name"; tail -5 "$GATELOG"
+                 echo "RECOVERY INCOMPLETE: $name failed. Do not proceed; inspect above."
+                 exit 1; fi
+        }
+
+    Verified in both directions on the harness: a failing command prints
+    FAIL + RECOVERY INCOMPLETE and exits 1 with no RECOVERED; a passing one
+    prints PASS and RECOVERED and exits 0.
+
+AB4. SWEPT THE REST OF THE PACKAGE FOR THE SAME SHAPE. The only remaining
+    `| tail` / `| head` uses are inside number extraction (`sed … | head -1`),
+    where the status of sed is irrelevant because the VALUE is what is checked
+    — and where an empty value now fails the comparison rather than passing it
+    (§Y). No other pipeline carries a gate's exit status.
+
+AB5. THE RULE, FOURTH FORM. §Y: a PASS is honest only from a comparison shown
+    to fail. §Z: and only if it fails the same way for every call form. §AA: a
+    self-check must read the world, not the bookkeeping. §AB: a pass is only a
+    pass if the failing status can REACH THE READER. A gate whose status is
+    discarded by a pipe has not passed; it has merely printed.
+
+STATUS: Product read-only at b3b054c31 (0 modifications). MASTER untouched,
+scripts/ untouched. recover.sh syntax-checked with `sh -n`; the harness was
+exercised outside the tree.
