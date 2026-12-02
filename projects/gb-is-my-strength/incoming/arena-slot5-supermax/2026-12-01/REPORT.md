@@ -19,7 +19,7 @@
 - **Source repo:** `FedorMilovanov/gb-is-my-strength`
 - **Audited anchor:** `b3b054c3126a1f15f3a4107764127584c44932c0` (Product `main`, 2026-12-01)
 - **Evidence anchor:** `b3b054c3126a1f15f3a4107764127584c44932c0` (Product checkout @ b3b054c)
-- **Audit repo anchor:** `bf26b8fe92dbf0685956cb8fa2b4122d2ee57161` (AuditRepo `main`, 2026-12-01)
+- **Audit repo anchor:** `bf26b8fe6a30f54a4badd6e8cf8cb2d8878c6b2d` (AuditRepo `main`, 2026-12-01)
 - **Branch or event context:** `arena/d9fe9784-auditrepo` (Slot 5: `0xd9fe9784 % 10 + 1 = 5`)
 - **Agent:** `arena-slot5-supermax` (ARENA-SUPER-MAX-EXPERT-SLOT5 / «Веритас-5»)
 - **Date:** `2026-12-01`
