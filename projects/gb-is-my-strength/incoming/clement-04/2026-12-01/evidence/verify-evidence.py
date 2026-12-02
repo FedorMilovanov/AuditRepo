@@ -109,6 +109,23 @@ def check_jsonl_against_table(table_rows, records, errors):
             fail(f'jsonl {rid}: admission says RETRACTED, record does not', errors)
 
 
+def check_report_121_matches_table(report_text, table_rows, errors):
+    """The §12.1 table claims to be a duplicate of the json closure text.
+
+    A duplicate that is not checked becomes a second, older truth: C4-12 had
+    already drifted by the time this guard was written.
+    """
+    if '## 12.1' not in report_text:
+        fail('REPORT.md: §12.1 closure table missing', errors)
+        return
+    section = report_text.split('## 12.1')[1].split('## 12.2')[0]
+    stated = dict(re.findall(r'(?m)^\| (C4-\d{2}[a-z]?) \| (.+?) \|$', section))
+    for row in table_rows:
+        want, got = row['closure'].strip(), stated.get(row['id'], '').strip()
+        if want != got:
+            fail(f'§12.1 disagrees with admission-table.json for {row["id"]}: {got!r} != {want!r}', errors)
+
+
 def check_proposal_coverage(table_rows, errors):
     """Every admission row must appear in the MASTER row-text proposal.
 
@@ -185,6 +202,7 @@ def main() -> int:
         )
 
     check_jsonl_against_table(table_rows, records, errors)
+    check_report_121_matches_table(report_text, table_rows, errors)
     check_proposal_coverage(table_rows, errors)
     check_matrix_citations(table_rows, errors)
 
