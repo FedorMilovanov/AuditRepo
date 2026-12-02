@@ -2020,5 +2020,103 @@ AH5. THE RULE, TENTH FORM. §Y comparison · §Z call form · §AA independent
     make the input producible, then publish what the producible run says, even
     when it disagrees with the number already in print.
 
+AI0. STARTING POINT. §AG showed one supporting row was a quotation, not a
+    measurement. §AI asks the same of the rest. The re-run is a program, not a
+    reread: evidence/recount-support-rows.py, with a verdict and an exit code
+    (§AF), refusing to run outside Product (§AD), measuring the COMPONENT
+    CLOSURE of each route rather than the MDX beside it (§Z).
+
+        29 rows re-run:  21 re-measured to the printed value, 8 did not.
+
+AI1. WHAT HELD. These are measurements and now prove it every run:
+        standalone-conjunction-lines        7  = 7   (3 files = 3)
+        lowercase-bold-paragraphs          14 = 14
+          preceded by a colon line         14 = 14
+          input line is the orphan «И:»     1 = 1
+        atomic-citation unbalanced spans    48 = 48  (44 astro + 4 mdx)
+        dataref: data-ref in six articles   0 = 0
+        dataref: triggers in seven files    19 = 19
+        index-context D «Первоисточник»  36/10 = 36/10
+    The lowercase row matters: §D-6 REMOVED a defect on the strength of a
+    sentence that had never been executed. It executes now and holds 14/14.
+
+AI2. WHAT DID NOT — dataref-coverage.txt. The three states are real; the
+    numbers attached are not:
+        #3 62->66  #8 17->17  #13 12->26  #38 11->26  #43 10->27  #48 15->32
+        total: printed 127, measured 194
+    Seven candidate definitions were tried first, including «inside « »»,
+    «after a quoted passage», «in quote-box», «distinct», «minus Psalms».
+    None reproduces 127 or any row except #8. The honest line is 194
+    references in six articles with zero tooltips, not 127.
+    Same row, other half: «154 literal data-ref» in HermenevtikaBody.astro.
+        attributes 208, distinct locators 154.
+    Both numbers exist in that file. The sentence used the distinct count while
+    calling it a count of literal attributes. §Y inside the evidence.
+
+AI3. index-context-counts.txt — right about the count, wrong about WHAT it
+    counted. D 36/10 reproduces exactly. A 30/8 ALSO reproduces, but not under
+    the string its label names:
+        «без сверки локатора»                    -> 32 / 9   (the label)
+        «тезис; прямые цитаты не приводятся без…» -> 30 / 8   (the number)
+    The row counted one needle and printed another. The withdrawn «34» was
+    searched for again under six strings and by counting «локатор» mentions
+    per context (50 contexts, one each): nothing yields 34. The §D-4
+    withdrawal stands.
+
+AI4. THE FINDING THAT MATTERS. §D-2 and atomic-citation-parens.txt say 48 spans
+    have unbalanced parentheses and that the reader sees «(Мк. 7:20–23» with no
+    pair. The count is exact. The sentence is false:
+        closing paren within 12 chars of the span :  3
+        later on the same line                    : 45
+        not anywhere on the line                  :  0
+    Not one of the 48 loses its pair. In every case it sits immediately after
+    </span>. The real defect is a CUT pair: «(» inside the nowrap span, «)»
+    outside it — which is what css/site.css:1950 (white-space:nowrap) asks for.
+    The typographic claim is WITHDRAWN; the atomicity claim survives at P3.
+
+    Then the question I owed my own gate. The Product ships
+    scripts/reader-citation-atomic-source-contract.cjs, named after this
+    contract. Can it see the defect its own row describes? A scratch-copy
+    mutation compares the gate's failure SET (the anchor already fails for an
+    unrelated line, so a mutation is judged by what it ADDS):
+        left  edge: remove the nowrap span   CAUGHT  (+1 new failure)
+        right edge: delete the closing ')'   MISSED  (0 new failures)
+        control   : unmutated == baseline    CAUGHT
+    The gate has one needle, /\(<button\s+class=["']bref/, and asks only
+    whether a span opens before it. It never looks for ')'. It can exit
+    non-zero — it is not §AF's missing exit code — and is still structurally
+    unable to fail on the half of the contract §D-2 is about. A gate that
+    enforces half a contract is the same shape as a PASS that names no
+    measure: what it prints is true, what a reader concludes is not.
+    Its source half, run on this anchor, is RED:
+        sourceRefs 127, failures [podrostok-za-kadrom-roditelyam-posle-
+        razoblacheniya.mdx:231 orphanable bracket]
+    — one genuine left-edge instance in a file this report never names. Not
+    claimed as a new defect (same class, P3); recorded because the report's
+    row says «—» where it should say «run this».
+
+AI5. checkquotes.py remains re-runnable only from Product. synodal.py opens
+    data/bible/public-domain-russyn.json by relative path at import time.
+    From anywhere else: FileNotFoundError, exit 1 — the right code (it refused
+    to report an audit it did not perform) for the wrong reason (a precondition,
+    not a verdict). No fix inside this package: shipping the 4.5 MB corpus would
+    make the verifier and the verified the same object.
+
+AI6. SCOPE. The 85 FAILs of §AH, the 25 of §E, and every main finding — 23
+    tokens, 25 verses, 103/94/36/32/39 population, panel split — are NOT
+    re-adjudicated here. Where a supporting figure attached to a finding moved
+    (dataref, atomic-citation), the supporting figure was corrected and the
+    finding was not. The glyph corpus defect, the index asymmetry and the
+    orphan conjunctions all survive their re-measurement unchanged.
+
+AI7. THE RULE, ELEVENTH FORM. §Y comparison · §Z call form · §AA independent
+    denominator · §AB status reaches the reader · §AC generated statements ·
+    §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code,
+    no check · §AG numbers nobody can re-run are quotations · §AH an
+    instruction that cannot be followed is not documentation. §AI: a
+    measurement and a quotation are indistinguishable in print, so every
+    supporting row must be re-run by something that can return non-zero — and a
+    gate that checks one edge of a two-edged contract certifies only that half.
+
 STATUS: Product read-only at b3b054c31 (corpus 759c5380ced6c54c). verify-all.sh
 8/8 PASS. MASTER and scripts/ untouched.

@@ -84,6 +84,41 @@ else
     fail "recover-regression"; tail -5 "$OUT" | sed 's/^/        /'
 fi
 
+echo "== Supporting rows, re-run (§AI) =="
+
+# 7. Every printed supporting number must still resolve exactly as recorded.
+#    §AG's rule, executed — but NOT as «assert that 9 rows fail», which would
+#    enshrine a defect and go green while the tree rotted. The baseline file is
+#    GENERATED (§AC) and this check fails in BOTH directions: a row that starts
+#    reproducing and a row that stops. Needs Product (the numbers are about it).
+if ! have_product; then
+    skip "recount-support-rows --check-baseline (29 rows, 8 recorded as unreproducible)" \
+         "cd $PROD && python3 $HERE/recount-support-rows.py --check-baseline"
+else
+    if (cd "$PROD" && python3 "$HERE/recount-support-rows.py" --check-baseline >"$OUT" 2>&1); then
+        # The PASS label names the MEASURE (§AE), read from the gate's output.
+        n=$(sed -n 's/^\([0-9]*\) rows measured against a \([0-9]*\)-row baseline/\1/p' "$OUT" | head -1)
+        pass "recount-support-rows (${n:-?} rows resolve as recorded; 8 are known-unreproducible, §AI)"
+    else
+        fail "recount-support-rows: the tree moved without the baseline"; tail -12 "$OUT" | sed 's/^/        /'
+    fi
+
+    # 8. The shipped atomic-citation gate must be shown able to catch BOTH edges
+    #    of the contract it is named after. It catches one; the exit code is the
+    #    finding (§AI), so the assertion is on WHICH edge it missed.
+    if python3 "$HERE/atomic-citation-mutation.py" --product "$PROD" >"$OUT" 2>&1; then
+        pass "atomic-citation-mutation (gate catches both edges)"
+    else
+        caught=$(sed -n 's/^VERDICT: gate catches \([0-9]*\) of the 2 edges.*/\1/p' "$OUT" | head -1)
+        if [ "${caught:-}" = "1" ]; then
+            pass "atomic-citation-mutation (gate catches 1 of 2 edges — right edge blind, §AI)"
+        else
+            fail "atomic-citation-mutation: expected 1/2 edges, got ${caught:-?}"
+            tail -8 "$OUT" | sed 's/^/        /'
+        fi
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

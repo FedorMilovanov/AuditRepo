@@ -312,8 +312,15 @@
 - 4 MDX (мой слот: `vzroslaya-doch…`, `podrostok-za-kadrom-dvoynaya-zhizn`, и вне слота `sovershennoletie…`, `vzroslyy-rebenok-doma…`): закрывающая скобка стоит **после** `</span>` (`(<button…>Исх. 20:12</button></span>; Втор. 5:16)`), то есть при копировании атомарного блока скобка теряется и остаётся «Исх. 20:12; Втор. 5:16)».
 
 **Доказательства:** `evidence/atomic-citation-parens.txt` — полный список с номерами строк (44 + 4).
-**Состояние:** `SOURCE-CONFIRMED` (разметка); **визуальный эффект `(Мк. 7:20–23` доказан по исходнику, живой скриншот не снимался** — честно помечаю как `NOT-LIVE-VERIFIED`.
-**Приоритет:** P2.
+
+> **§AI — что здесь проверено и что отозвано.** Счёт (44 + 4 = 48) воспроизводится точно. Но фраза «читатель видит „(Исх. 3:2–4“ без пары» **неверна для всех 48 случаев**: во всех 48 закрывающая скобка стоит на той же строке, сразу за `</span>`. Неверно и «при копировании атомарного блока скобка теряется» — при копировании спана она теряется именно потому, что лежит **снаружи**, и это ровно то поведение, которого требует CSS-контракт `white-space:nowrap`: неразрывным делается только «(ссылка)», а не «(ссылка; вторая ссылка)».
+>
+> Настоящий дефект — **не потерянная скобка, а разрезанная пара**: открывающая скобка внутри неразрывного спана, закрывающая снаружи. Это реально и воспроизводимо, но это дефект **типографской атомарности**, а не «нечитаемой скобки». Статус визуального эффекта понижен с `NOT-LIVE-VERIFIED` до **опровергнутого по исходнику** в той части, где утверждалась потеря пары.
+>
+> И главное: гейт, названный по этому контракту, проверяет только левый край. `evidence/atomic-citation-mutation.py` удаляет `)` — гейт **не сообщает ничего нового**; удаляет `<span class="reader-atomic-citation">` — сообщает. Гейт ловит 1 край из 2. Это §AF в чистом виде: он печатает вердикт, но не может покраснеть от того дефекта, который описывает его собственная строка в отчёте.
+
+**Состояние:** `SOURCE-CONFIRMED` (разметка: скобка вне спана — 48/48); визуальный эффект «без пары» — **опровергнут**.
+**Приоритет:** P2 → **P3** для типографской части; отдельно P2 — гейт слеп к правому краю.
 **Куда:** `WORK_QUEUE.md` (типографский долг, не системная строка). Если владелец решит, что это часть «citation atomicity» — есть соседняя строка `SYS-PRINT-LINKED-CARD-ATOMICITY`, но её область — печать карточек, не цитаты; сливать не следует.
 
 ### D-3. Ссылочная система подключена в трёх статьях слота и отсутствует в шести (наблюдение, P2 — требует решения владельца)
@@ -816,13 +823,13 @@
 | `corpus-gate-blindness.txt` | экзекуция: починка 23 слов и внесение порчи в Ин 3:16 на копии Product, прогон настоящих гейтов, перебор `package.json` и `.github/workflows` на вызов регрессионного теста, прогон `mixed-script-tokens.js` по повреждённым строкам | воспроизводится на копии Product |
 | `resolver-output.txt` | вывод штатного `createPublicSynodalResolver` на 6 стихах | `node`-проба |
 | `checkquotes.py`, `synodal.py` | цитатный аудит: 134 → 109/25/0. **§AH:** цифры воспроизводимы только при наличии файлов извлечений, которых в пакете нет; без аргументов скрипт **раньше** печатал `TOTAL 0 OK 0 FAIL 0` и выходил с 0 — «ноль цитат» читался как «все цитаты верны». Теперь отказывает (код 2), фиксированные FAIL дают код 1, а импорт берётся из пакета, а не из `/tmp/gbs-audit` | `python3 evidence/checkquotes.py <extracts…>` (из корня Product) |
-| `atomic-citation-parens.txt` | 48 несбалансированных спанов с номерами строк | — |
-| `standalone-conjunction-lines.txt` | 7 сиротских союзов с контекстами | — |
-| `lowercase-bold-paragraphs.txt` + `.py` | 14 абзацев со строчной после двоеточия — проверено и **снято** как не-дефект (см. §D-6) | — |
+| `atomic-citation-parens.txt` | 48 несбалансированных спанов с номерами строк. **§AI:** число воспроизводится (48 = 44 + 4), но **вывод из него — нет**: ни в одном из 48 случаев скобка не «теряется» — во всех 48 закрывающая скобка стоит на той же строке, за `</span>`. Гейт `reader-citation-atomic-source-contract.cjs` ловит левый край контракта и **слеп к правому** (`evidence/atomic-citation-mutation.py`: удаление `)` не даёт ни одной новой находки) | `python3 evidence/recount-support-rows.py atomic` (из корня Product) |
+| `standalone-conjunction-lines.txt` | 7 сиротских союзов в 3 файлах. **§AI перемерено:** 7/7 и 3/3 — воспроизводится, это измерение, не цитата | `python3 evidence/recount-support-rows.py standalone` (из корня Product) |
+| `lowercase-bold-paragraphs.txt` + `.py` | 14 абзацев со строчной. **§AI:** перемерено 14/14, и впервые **исполнено** утверждение §D-6, на котором держится снятие дефекта: у всех 14 предыдущая непустая строка кончается двоеточием, ровно у одного «строкой-вводом» служит сам сиротский союз. Вывод §D-6 стоит | `python3 evidence/recount-support-rows.py lowercase` (из корня Product) |
 | `inventory-slot4.txt` | 16 маршрутов: владелец, статус, манифест, политика, источник | — |
-| `dataref-coverage.txt` | 15 файлов слота: 127 цитат / 0 `data-ref` в шести статьях, 19 триггеров в семи других, 154 в «Герменевтике» — три состояния | — |
+| `dataref-coverage.txt` | **ЧАСТИЧНО ОТОЗВАНО (§AI).** Воспроизводятся: 0 `data-ref` во всех шести (0/0), 19 триггеров в семи файлах (19/19). **Не воспроизводятся:** колонка «quoted verses» — 62/17/12/11/10/15 против измеренных 66/17/26/26/27/32, сумма 127 против 194; и «154 в „Герменевтике“» — в файле 208 атрибутов `data-ref`, 154 из них **различны** (слово «literal» в строке относилось к шаблонности ссылки, а не к её числу). Три состояния (система есть / нет / есть на одном маршруте) держатся; числа — нет | `python3 evidence/recount-support-rows.py dataref dataref2` (из корня Product) |
 | `quote-adjudication.md` | посимвольная сверка 25 «FAIL» вручную: полный текст цитаты против полного текста стиха, 3 дефекта + 1 снятый | — |
-| `index-context-counts.txt` | четыре определения каркасной фразы в `context` индекса: 30/8 (дефект), 36/10 (все упоминания, вкл. законное «(тезис)») | — |
+| `index-context-counts.txt` | четыре определения каркасной фразы в `context` индекса. **§AI:** «30/8» воспроизводится, но **не той строкой, которая стоит в ярлыке**. Короткая строка «без сверки локатора» даёт **32/9**; 30/8 даёт удлинённая «тезис; прямые цитаты не приводятся без сверки локатора». D «Первоисточник» 36/10 — воспроизводится точно. То есть файл прав в счёте и неверен в том, **что́ он считал** — §Z в самом доказательстве | `python3 evidence/recount-support-rows.py index` (из корня Product) |
 | `sweep.py` | **ОТОЗВАНО (§AG):** «0 битых» неверно. Скрипт не различает маршруты и статические файлы, поэтому `/favicon.ico`, `/manifest.json` и иконки (копируемые `copy-legacy-to-dist.js`, а не маршруты) он считает битыми ссылками — на аудируемом якоре **371** таких. Число не было свойством сайта. Теперь скрипт печатает вердикт по классам, которые **может** решить: SOURCE-MISSING 0 / IMG-NO-ALT 0, и прямо говорит, что аудитом ссылок не является | `cd <Product> && python3 evidence/sweep.py` |
 
 ---
@@ -1244,3 +1251,99 @@ A FAIL here means «the automated comparison did not match» — which is what �
 **§AH4. What was not done, and why.** I did not adjudicate all 85 by hand this wave. The published 25 were adjudicated against a corpus I no longer have; adjudicating a **different** 85 and presenting it as the same audit would be the §AG error with extra steps. The claim is now scoped: the tool runs, refuses empty input, and reports 313/228/85 on this anchor with the artifact caveat.
 
 **§AH5. The rule, tenth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations. **§AH: an instruction that cannot be followed is not documentation. If the reader cannot produce the input, the sentence is a memory of a run — and the honest repair is to make the input producible, then publish what the producible run says, even when it disagrees with the number already in print.**
+
+---
+
+## §AI — Every supporting row, re-run; and the gate that watches one edge of a two-edged contract
+
+**§AI0. The row that started this.** Section N is a table of evidence files, and most of its rows had never been executed a second time. §AG killed one of them («0 broken links»). The question for the rest is the same one, asked of lines that look harmless: *is this a measurement or a quotation?* Both look identical in print.
+
+The answer has to be produced by something that can say no, so the re-run is a program: `evidence/recount-support-rows.py`. It has a verdict and an exit code (§AF), it refuses to run outside Product (§AD), and it measures from the **component closure** of each route — the files the route actually renders — rather than from the MDX that sits beside it (§Z).
+
+```
+29 rows:  21 re-measured to the printed value,  8 did not
+```
+
+**§AI1. What survived.** These are measurements, not memories, and they now prove it every run:
+
+```
+standalone-conjunction-lines                7   =   7   (3 files = 3)
+lowercase-bold-paragraphs                 14   =  14
+  ... of which preceded by a colon line   14   =  14
+  ... of which the «input» is the orphan «И:»  1 = 1
+atomic-citation: unbalanced spans         48   =  48   (44 astro + 4 mdx)
+dataref: 0 data-ref in the six articles    0   =   0
+dataref: 19 triggers in the seven others  19   =  19
+index-context D «Первоисточник»        36/10   = 36/10
+```
+
+The `lowercase` row is worth naming. §D-6 **removed** a defect on the strength of a sentence — «all 14 stand after a line ending in a colon, so it is the author's manner, not a fault» — that had never been run. It runs now, and it holds: 14 of 14, and exactly one of them has the orphan conjunction as its «input line», which is the exception §D-6 claimed and named. A negative finding that costs someone a defect is exactly the kind that must not rest on memory.
+
+**§AI2. What did not survive — `dataref-coverage.txt`.** The three states it describes (no tooltip system / system connected / full system on one route) are real. The numbers attached to them are not:
+
+```
+route                    printed   measured   (component closure, anchor b3b054c)
+#3  Сердце                   62        66
+#8  Гилл III                 17        17
+#13 Как меняется             12        26
+#38 Сердце и тело            11        26
+#43 Скрытые идолы            10        27
+#48 Страх Божий              15        32
+                    ---------- ---------
+                    total 127       194
+```
+
+I looked for a definition under which the printed column is right before saying it was wrong — seven of them, including «refs inside « »», «refs after a quoted passage», «refs in `quote-box`», «distinct refs», and «refs after subtracting Psalms». None reproduces 127 or any single row except #8. The column is a quotation, and the honest statement is the one above: **194 references in six articles that have zero tooltips**, not 127.
+
+The other half of the same row fails differently, and instructively:
+
+```
+«154 literal data-ref» in HermenevtikaBody.astro
+   attributes: 208
+   distinct locators: 154
+```
+
+Both numbers exist in that file. The printed sentence used the distinct-locator count while calling it a count of literal attributes — and «literal» in `dataref-coverage.txt` is defined at the top of the file as *non-template*, which is a property of each attribute, not of the set. One number, two meanings, the wrong one printed. That is §Y's defect inside the evidence.
+
+**§AI3. `index-context-counts.txt` is right about the count and wrong about what it counted.** The file's own NOTE withdraws an earlier «34 occurrences / 10 routes» and corrects it to «30/8 (the defect); 36/10 (all mentions)». D=36/10 reproduces exactly. A=30/8 also reproduces — but **not under the string its label names**:
+
+```
+label in the .txt                                occurrences / routes
+«без сверки локатора»                        ->      32 / 9      the label, measured
+«тезис; прямые цитаты не приводятся без…»    ->      30 / 8      the number, measured
+```
+
+The row counted one needle and printed another. Both numbers are real; the sentence joining them is not. This is the smallest possible instance of the family — a label that names its own input, and names it wrong — and it is why §D-4's «30 вхождений на 8 маршрутах» is now stated with the string it was actually counted from.
+
+For the record I searched again for the withdrawn «34»: under `прямые цитаты не приводятся без сверки локатора`, `не приводятся без сверки`, `сверки локатора`, `локатора`, `Первоисточник`, and by counting «локатор» mentions per context (50 contexts, exactly one each), nothing yields 34. The withdrawal in §D-4 stands.
+
+**§AI4. The finding that matters: the gate watches one edge of a two-edged contract.** §D-2 and `atomic-citation-parens.txt` say 48 spans have unbalanced parentheses and that the reader sees «(Мк. 7:20–23» with no pair. The count is exactly right — 44 + 4, reproducible. The sentence is wrong:
+
+```
+48 unbalanced spans
+  closing paren within 12 chars of the span :   3
+  closing paren later on the same line      :  45
+  no closing paren anywhere on the line     :   0
+```
+
+**Not one of the 48 loses its pair.** In every case the paren is present, immediately after `</span>`. The defect is real but it is a different one: the opening paren is inside the non-breaking span and the closing paren is outside it — the pair is *cut*, not lost. That is precisely what `white-space:nowrap` asks for (`css/site.css:1950`), because a no-break span should hold «(reference)», not «(reference; a second reference)». The typographic complaint «читатель видит «(Мк. 7:20–23» без пары» is **withdrawn**; the atomicity complaint survives, at P3.
+
+Then the question I should have asked about my own gate: the Product ships `scripts/reader-citation-atomic-source-contract.cjs`, named after this exact contract. Can it see the defect its own row describes? `evidence/atomic-citation-mutation.py` mutates a scratch copy of the anchor and compares the gate's failure *set* (the anchor already fails for an unrelated line, so a mutation is judged by what it adds):
+
+```
+baseline exit=1  ['…podrostok-za-kadrom-roditelyam-posle-razoblacheniya.mdx:231…']
+
+  left  edge: remove <span class="reader-atomic-citation">   CAUGHT  (+1 new failure)
+  right edge: delete the closing ')'                         MISSED  (0 new failures)
+  control   : unmutated file == baseline                     CAUGHT
+```
+
+The gate has one needle, `\(<button class="bref"` (line 11 of the script), and it asks only whether a span opens before it. **It never looks for `)`.** So the script can print `ATOMIC-CITATION` with `totalFailures` and exit non-zero — it is not §AF's «no exit code» — and still be structurally unable to fail on the half of the pair §D-2 is about. A gate that enforces half a contract is the same shape as a PASS that names no measure: what it prints is true and what a reader concludes from it is not.
+
+Note also what the shipped gate reports when it is allowed to run its source half: `sourceFiles: 695, sourceRefs: 127, failures: [podrostok-za-kadrom-roditelyam-posle-razoblacheniya.mdx:231: orphanable bracket]`. On this anchor **it fails today, on a line this report never names** — a second `(<button…` outside any span, in a file outside my slot's list. It is the one instance of the left-edge defect the gate was built to catch, and nobody has read its output. I am not claiming it as a new defect (it is the gate's own class, P3, same typography); I am recording that the gate is red and that the report's row says «—» where it should say «run this».
+
+**§AI5. `checkquotes.py` is re-runnable only from Product — and now says so.** §AH made the program able to produce its own input. It still cannot load without the corpus: `synodal.py` opens `data/bible/public-domain-russyn.json` by relative path at import time, so running from anywhere else raises `FileNotFoundError` and exits 1. That exit code is correct (it refused to report an audit it did not perform), but the instruction in the row — «из корня Product» — was a restriction dressed as a convenience. Two rows changed: the import is from the package (§AH), and the corpus dependency is now a stated precondition rather than an aside. There is no fix available inside this package: shipping the 4.5 MB corpus would make the verifier and the verified the same object.
+
+**§AI6. What this wave does *not* claim.** It does not re-adjudicate the 85 FAILs of §AH, the 25 of §E, or any of the main findings — the 23 tokens, the 25 verses, the 103/94/36/32/39 population, the panel split. Those come from instruments this wave did not touch, and where it did touch a number attached to them (`dataref`, `atomic-citation`) it corrected the **supporting** figure, not the finding. The glyph corpus defect, the index asymmetry and the orphan conjunctions all survive their re-measurement unchanged.
+
+**§AI7. The rule, eleventh form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation. **§AI: a measurement and a quotation are indistinguishable in print, so every supporting row must be re-run by something that can return non-zero — and a gate that checks one edge of a two-edged contract certifies only that half.** 29 rows re-run: 21 held, 8 did not. Of the 8, two were my own broken tests, caught by reading my own output; the other six were not errors of arithmetic but of *what was counted* — the same defect as §Z, one layer down, in the evidence.

@@ -5,6 +5,9 @@
   PASS  surface-claims-regression (healthy transcript accepted, 7 rejected)
   PASS  master-row-citations (regenerated from the tree, no stale numbers)
   PASS  recover-regression (failing gate stops the run, no RECOVERED)
+== Supporting rows, re-run (§AI) ==
+  PASS  recount-support-rows (29 rows resolve as recorded; 8 are known-unreproducible, §AI)
+  PASS  atomic-citation-mutation (gate catches 1 of 2 edges — right edge blind, §AI)
 == Checks that need Product on disk ==
   PASS  surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
   PASS  glyphguard.py (shipped rule reproduces 23/2/25 — exit code, not a print)
