@@ -74,3 +74,29 @@ So the gate is correct but **structurally blind to runtime-injected chrome**, wh
 - `cake-ecosystem-axe-sweep.json` — 8 routes × 2 viewports, full tag set, per-rule cells.
 - `cake-galchip-label.json` — instance 1: DOM + CDP witnesses, three pointer modes, plus the keyboard-reveal control.
 - `cake-vview-gallery-label.json` — instances 2 and 3: both viewer branches opened through the real click path.
+
+## Whole-chain result: `qa` is fully green while the defect exists
+
+To make the false-green claim precise I ran the entire chain at `025b9b24` in a writable copy (`/tmp/mc-audit-probe`; the Product clone was not touched).
+
+- `npm ci` → 29 packages, exit 0; 54 packages installed; **no eslint/typescript-eslint tree**.
+- `npm audit --audit-level=high` → **exit 0, 0 vulnerabilities** (all severities 0). The 2026-12-01 advisories that turn School's gate red never reach Cake.
+- All 17 static/audit stages **PASSED**, including `audit:a11y` (34 documents), `audit:html` (34 documents), `audit:release`, prigorody idempotence and uniqueness, sitemap lastmod, and `scripts/audit.py` → *AUDIT PASSED — site ready for deploy*.
+- `npx playwright test --project=chromium-desktop` → **389 passed, 43 skipped, 0 failed**.
+
+And yet the three SC 2.5.3 instances are live on that same tree.
+
+The decisive detail: `tests/protected-interactions.spec.js:1082` — *«mobile viewer keyboard gallery link opens actual gallery»* — **passes**. It asserts the viewer is visible, `.vview-close` is focused, Tab reaches `.vview-sound` then `a.vview-gallery`, `href == /gallery/`, and Enter navigates. It never compares the link's accessible name with its visible text. So the project has a dedicated test for exactly this control, it is green, and the control is non-conformant. Coverage and conformance are different questions; the suite answers only the first.
+
+Mechanism summary across the ecosystem — the same class of defect survives both projects by **different** mechanisms:
+
+| | Milovi School | Milovi Cake |
+|---|---|---|
+| a11y automation | axe gate exists but is never enabled by CI; narrow tag set and one viewport | `a11y_static.py` runs in `qa`, parses static HTML only |
+| why the class is missed | gate is not wired; tags exclude `wcag22aa`/`best-practice`; only 3 routes | runtime-injected chrome never appears in static HTML; `aria-label` rules are a per-class allowlist |
+| browser suite | product has no axe execution at all | 389 green tests, including one for the offending link, none asserting name-vs-visible-text |
+| dependency gate | red (advisory timing) | green (no eslint tree) |
+
+Environment honesty: the first full-chain attempt reported 907 failed / 4 passed purely because Playwright's Chromium v1255 could not be downloaded (same blocked-egress class as the earlier Firefox failure) and because `ffmpeg-linux` was missing for `retain-on-failure` video. A local Chromium 153.0.8010.0 was symlinked into the expected path and an ffmpeg stub created; only then did the desktop suite run to 389/389. `chromium-mobile` and `layout-matrix` were not run to completion this wave — that is a gap, stated as one.
+
+Evidence: `cake-qa-full-chain.json`.
