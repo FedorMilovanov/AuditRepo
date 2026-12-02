@@ -48,6 +48,21 @@ removals (confounded, demoted), exotic author rules (CDP matched-styles dump).
    measures text/H1 on `/`, or use element-timing (`element` PerformanceObserver with
    `elementtiming` attribute on the hero img) as the desktop hero metric instead.
 
+## Second reproduction of the family (different codebase, same browser build)
+
+Wave 8 (`12` S5, `raw/anvil-school-lab-probes.json`) found a sibling symptom in Milovi School
+(Astro/React/Tailwind — completely unrelated stack): on `/canon/` mobile, the hero title span
+(`.luxury-color-text`, enter-up CSS animation, composited) is pixel-proven visibly painted by
+700–1200 ms, yet Chromium 153 emits its LCP entry **only** at the 3000 ms fail-safe repaint
+(constant 3048–3132 ms across CPU×1/×4 and font states). Non-animated text (article H1, 244 ms)
+and image paints (desktop hero SECTION, 344 ms) register normally. So in this browser build:
+animated/composited content can paint without emitting LCP candidates until a later main-thread
+repaint — the same registration-gap family as the Cake hero IMG (which never emits at all).
+Two independent apps, two element types (IMG vs animated text SPAN), one browser build: this
+materially strengthens a crbug filing (item 4 above) and suggests the probe path to instrument
+first is the paint-record → `LargestContentfulPaintProbe` hand-off for composited/animated
+content, not only the image visibility/occlusion check.
+
 ## Boundary
 
 No product change proposed; no MASTER/WORK_QUEUE edit by ANVIL; this note exists so the phenomenon
