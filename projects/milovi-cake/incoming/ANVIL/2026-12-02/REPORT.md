@@ -180,6 +180,7 @@
 | LATTICE "Negative: SAFFRON/ANVIL gallery CLS; ANVIL non-blocking-CSS counterfactual regressed LCP → do not adopt" | no conflict: ANVIL §A4 is itself that falsification (LCP ≈3157 ms regression was ANVIL's measurement against the lever); gallery-CLS witness stands as support, not as a patch proposal | comment on #632 |
 | LATTICE reproduction of 5/6 CINNABAR candidates | strengthens CINNABAR verify-first disposition; ANVIL stance unchanged (peer-owned, no MASTER rows) | read-only |
 | ARGENT #621 as peer verification | stale (withdrawn); historical only | `07` |
+| LATTICE follow-up #634 readable live LHR (LCP element = `.hero-art` `hero-poster-cake.webp` 790×1087, LCP 2509 ms simulated; «unused CSS est. 22 KiB (style.css)») | confirm (2nd witness on element identity) + nuance (unit of the savings estimate). ANVIL mobile-412 repin at `025b9b2`: `finalLcp` IMG `hero-poster-cake.webp` size **233,604 px² = exactly the painted `.hero-art` 412×567**, aspect 0.72663 vs LHR intrinsic 0.72677, `naturalWidth` 790, while preloaded `head_desktop.webp` stays `complete=false/nw=0` → CALIPER mechanism note holds. Timings NOT comparable (Lantern live TTFB 780 ms vs localhost `responseEnd` 9 ms); ANVIL's 268 ms is identity-only, budget disposition unchanged. ANVIL desktop-1440 consent-P LCP and doc-11 element-timing non-emission are distinct axes — instrumentation, **not** a claim that Lighthouse cannot record the hero IMG. Unit guard: A10 raw census for the same sheet is 206.6 KB total / **114.2 KB unused**; local gzip ratio 0.192 → `114.2 × 0.192 = 21.9 KiB ≈ 22 KiB`, i.e. consistent with a compressed savings estimate (numeric hypothesis — LHR unreachable from sandbox, internals not inspected); «22 KiB» must not be read as a small prune lever | comment-on-LATTICE-followup-live-lhr + `raw/anvil-lattice-lhr-crosscheck.txt` |
 
 ## D. Access limitations
 
@@ -191,6 +192,10 @@
   LH runs are independent local calibration.
 - Production rendered DOM not browsed from sandbox (only `release.json`/`robots.txt` via platform
   fetch); production association for DOM findings rests on deployment + served-source identity chains.
+- `storage.googleapis.com` (LHCI temporary public storage) is outside the sandbox allowlist → ANVIL
+  never opened any Lighthouse HTML report, including the one LATTICE read for #634. All LHR figures
+  in ANVIL's peer comments are quoted from the peer artefact and marked unchecked; ANVIL's own
+  contributions there are local-mirror measurements plus a gzip-ratio unit hypothesis.
 - Milovi School / VCM: direct-evidence wave executed in wave 7 (`12`) via owner-enabled
   `google_drive` connector + public `FedorMilovanov/Milovi_School` clone @ `9a0b52e` + live
   fetches of `french.milovicake.ru`. Disclosures: local build ran on Node v22.22.3 with astro's
