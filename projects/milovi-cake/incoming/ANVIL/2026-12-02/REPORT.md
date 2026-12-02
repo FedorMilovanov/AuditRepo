@@ -289,6 +289,64 @@
     Evidence: `raw/anvil-school-deepcontents-count-resolution.txt` + additive addendum in
     `raw/anvil-school-probit-claims.txt`; doc `16`.
 
+23. **PROBIT wave-8 consent: verified positive confirmed and strengthened; the date finding's
+    mechanism REFUTED and its cause reproduced** (`17`, wave 15, anchor `025b9b2`): runtime at
+    390×844 with analytics hosts *not* blocked gives **0** requests before a choice, **0** after
+    «Без аналитики» and **2** after «Разрешить аналитику» (`googletagmanager` + `mc.yandex.ru`) on
+    `/`, `/gallery/` and `/bento-torty/` — PROBIT's table reproduces exactly, and
+    `window['ga-disable-G-94ZZ5B8YNY']` tracks the choice. Every implementation note holds at the
+    exact lines (`js/consent-analytics.js:116-120` two-route LCP guard, `:124` prerender refusal,
+    `:141`+`:196-197` first *trusted* input, `:151` `gtag` presence, `:159-178` the nine `lcp_*`
+    fields, `:170-173` URL consumed only by `getEntriesByName`). Because `gtag` is defined locally
+    (`:67`), ANVIL captured the payload itself: `web_vital_lcp` keys are exactly the nine documented,
+    with no URL/text/identifier — and adds that **`/` also emits it** (their table listed the event
+    only for `/bento-torty/`) and that **`/gallery/` emits 2 × `lp_video_play {path}`** (`:249`),
+    absent from their census. **The positive half is CI-enforced**, which source reading could not
+    show: `tests/lcp-consent.spec.js` (7 tests) asserts `:80` every payload key matches `/^lcp_/`,
+    `:81` no image filename, `:82` no `http:` at all, plus the route guard (`:102`), prerender
+    (`:139`), hidden-state (`:119`), revocation (`:109`), exactly-once (`:47`/`:163`) and
+    release-sha↔`release.json` parity (`:66-69`). Loader census matches the product's own exclusion
+    rule: 33 built pages, **31** load the consent script, the 2 exceptions being the verification
+    files excluded by `scripts/analytics_contract.py:49-51`; policy word count 382 (378 in `<main>`)
+    vs their 383. **REFUTATION:** `privacy/index.html:147` does print «Последнее обновление: 26
+    октября 2026 года» but `c02678a` neither added the page nor introduced `web_vital_lcp` — it is 3
+    files / 55 insertions of QA tooling and is merely the commit *preceding* the anchor; both files
+    first appear in **`22ac79c`, 2026-11-05** (`git rev-list --all --full-history` + parent test),
+    that version already containing `web_vital_lcp`, so the real gap is **10 days**, not five weeks,
+    and the `<main>` prose is **byte-identical** (2 950 chars) from `22ac79c` to `025b9b2` (the span's
+    32/2-line diff is all infrastructure). **Cause reproduced:** in `git clone --depth 2`,
+    `--diff-filter=A` on both files and `-S web_vital_lcp` all print `c02678a 2026-12-02`, and
+    `git show c02678a --stat` reports **601 files / 98 123 insertions** — at a graft boundary every
+    file looks new, so all three of PROBIT's statements are exactly what a shallow clone prints
+    (method rule: unshallow before `--diff-filter=A`/pickaxe; ANVIL files the same class of error
+    against itself in §A22). **ADDITION:** the post-choice «Конфиденциальность» control exists on all
+    4 probed routes × 2 viewports in the two contract-specified forms — footer `.mc-consent-trigger`
+    (desktop everywhere; mobile on `/gallery/`, `/bento-torty/`) reopening the dialog in one click,
+    and `#mcPrivacyRow` inside `#mcSheet` on the 15 app-shell pages, where at 390×844 it is
+    `visibility:hidden` and `#mcMoreBtn` is unclickable at `scrollY=0` because `#mcNav` is `inert`
+    (the §A21 veiled dock), so the measured path is scroll ≥422 px → «Ещё» → row (3 steps vs 1).
+    Evidence: `raw/anvil-consent-wave8-crosscheck.txt`, `raw/anvil-consent-gate-probe.json`,
+    `raw/anvil-consent-trigger-probe.json`, `raw/anvil-consent-sheet-probe.json`; comment
+    `comments/comment-on-PROBIT-wave8-consent.md`.
+
+24. **CALIPER `MC-01` resolved: consent is stored as `'denied'` before any choice, and the dialog is
+    one-shot** (`17`, wave 15, anchor `025b9b2`) — the claim PROBIT explicitly declined to test
+    («I did not test their claim and do not contradict it»). Source: `js/consent-analytics.js:531-538`
+    `init()` → `if (!state) { saveChoice('denied'); openDialog(true); }`, the literal written at
+    `:536` before any visitor action, with intent documented in the module header `:3` and in
+    `docs/PRIVACY-RELEASE-CONTRACT.md` («the decision dialog opens once and may be closed without
+    granting analytics; in that case analytics remains disabled»). Runtime: on a cold context with
+    zero interaction the key is already `'denied'` on all three routes while the dialog is open;
+    reloading the same context does **not** re-open the dialog (`openDialog(true)` runs only when
+    `!state`), so a visitor who ignores or closes it is never asked again and is stored
+    indistinguishably from an active refusal — recovery exists but is never offered automatically.
+    Analytics-side reading ANVIL adds: `lcp_consent` separates `'previously_granted'` from
+    `'granted_on_visit'` (`:162`) but nothing separates *denied by choice* from *denied by default*.
+    Both peer halves therefore stand: CALIPER is right about the mechanism, PROBIT is right that no
+    traffic differs (0 requests either way); the disagreement is confined to the stored state's
+    meaning and the dialog wording. Evidence: `raw/anvil-consent-wave8-crosscheck.txt` §5,
+    `raw/anvil-consent-gate-probe.json`; doc `17` §D.
+
 ## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
 
 - `03` desktop-LCP attribution → WORK_QUEUE research item with bisection recipe + upstream trace hint.
@@ -318,6 +376,7 @@
 | SAFFRON F-01 gallery CLS | confirm (2nd witness, exact value) | `09` + comment |
 | CALIPER MC-03 geo grammar | confirm (2nd witness) | `06` + comment |
 | CALIPER MC-04 dormant gate | challenge: mutation no-op; narrower design gap survives | `06` + comment, conflict YES |
+| CALIPER `MC-01` consent stored as explicit `denied` before a choice | **confirm — first witness of the mechanism**, on the claim PROBIT explicitly declined to test (`js/consent-analytics.js:531-538` writes the literal at `:536` inside `init()` before any visitor action; intent documented in the module header `:3` and in `docs/PRIVACY-RELEASE-CONTRACT.md`); runtime: key is already `'denied'` on a cold zero-interaction load on all 3 probed routes, and a reload does **not** re-open the dialog (`openDialog(true)` only when `!state`) so an undecided visitor is never asked again and is stored indistinguishably from an active refusal; ANVIL adds the analytics-side asymmetry (`lcp_consent` splits `previously_granted`/`granted_on_visit` at `:162`, nothing splits denied-by-choice from denied-by-default) and confirms PROBIT's traffic half (0 requests either way) — so the dispute is confined to the stored state's meaning and the dialog wording | `17` §D + `raw/anvil-consent-wave8-crosscheck.txt` §5 |
 | KESTREL Telegram duality = defect | disproved as defect (guarded design); docs note survives | `07` (contract executed); KESTREL retired by owner decision (#622, 2026-12-02 19:17) — rows historical |
 | KESTREL VK price contradiction | site half anchored; VK half single-source (access-limited) | `07` |
 | PROBIT wave-5 School depth-guard scope (155 of 158) | confirm (2nd witness: independent gate re-run + source read + built-artifact wordCounts) | comment-on-PROBIT-wave5-school-depth |
@@ -330,6 +389,7 @@
 | PROBIT wave-11 phone validation (`main.js:1146`/`:839`, «rejects the right number, accepts the impossible one», «two identical copies with no test») | confirm (2nd witness at source + runtime + markup: exact lines, exact toast, 10-digit `8911903888`/`9119038886` rejected while `00000000000`/`11111111111`/`12345678901`/12-digit/`+1 415 555 0100` accepted and forwarded; no `pattern`/`maxlength`, form `novalidate`) + challenge of one sub-claim (four test sites exercise the rule on both call sites; only the 10-digit boundary and impossible-number acceptance are untested) + addition (proposed normalisation flips exactly one existing test input, `'+7 000 000 00 00'`, at `cart-pricing.spec.js:369` and `landing-smoke.spec.js:2656` — the recovery-panel assertion set) | comment-on-PROBIT-wave11-phone-validation + `raw/anvil-phone-validation-crosscheck.txt` |
 | PROBIT Milovi School claims (`entityGraph.ts:92` hardcoded 158, `StatsBar.tsx:171` `target={100}`, two orthographies in one article, 155+2+1 = 158) | confirm (2nd witness, all exact at `9a0b52e`) + additions: drift mechanism (visible counter computed at `HomeApp.tsx:53 articles.length`, schema literal), `tech-choux` entry boundaries `deepContents.ts:3507–3639` with `panade` :3540 / `panande` :3546, the other four `panande` hits attributed (**:3419/:3480 are inside `tech-glossary-cap` — the glossary entry for the term itself**), `plunger pâte` = :3511 single occurrence; **line-number correction**: tooltip anchors are `ArticleView.tsx:67`/`:74`, not `:66/71`. PROBIT's live-page halves stay single-source (host unreachable) | `15` + `raw/anvil-school-probit-claims.txt` |
 | PROBIT School `deepContents.ts` entry count («155 entries») | **confirm against ANVIL's own wave-11 number, which is retracted**: authoritative count is 155, verified five ways — ANVIL structural depth-1 parser (155 unique, 0 dup), the product's `TEMPLATE_ENTRY_RE` (`audit_article_depth.py:30`), executed `audit_content.py` («OK: 155 articles have unique deep content entries.», 0 missing / 0 orphan), executed `audit_article_depth.py` (155/155 expanded, severity `{'ok':155}`, words min 766 / median 1082 / max 2341), and a built-artifact witness matching all 155 entries verbatim into `dist/articles/<id>/index.html` (155/155; the 3 dirs without an entry are exactly the +2 canon +1 history ⇒ 158). Cause of ANVIL's 101: column-0-anchored regex over a file with mixed indentation (101 keys at indent 0, 54 at indent 2 = 34.8 % of the corpus lost). Blast radius re-derived: all five `panande` owners and `tech-choux` = 3507–3639 unchanged, so §A19 stands; unit note — «`panande` 5 / `panade` 15» is occurrences, `panade` spans 14 lines | `16` + `raw/anvil-school-deepcontents-count-resolution.txt` |
+| PROBIT wave-8 consent (`WAVE8-consent.md` + `consent-census.json`): «the consent gate is genuinely good; its own date is not» | **positive half confirm + strengthen** (0/0/2 analytics requests on 3 routes reproduces exactly; nine `lcp_*` payload keys captured in `dataLayer`; `/` also emits `web_vital_lcp` and `/gallery/` emits `lp_video_play {path}` — both additions; and the «never send the URL» promise is CI-enforced by `tests/lcp-consent.spec.js:80-82` key-prefix / no-filename / no-`http:` guards, plus route-guard `:102`, prerender `:139`, revocation `:109`, exactly-once `:47`/`:163`) · **date finding: string confirm, mechanism REFUTE** (`c02678a` is 3 files / 55 insertions of QA tooling and merely precedes the anchor; both `privacy/index.html` and `js/consent-analytics.js` — already carrying `web_vital_lcp` — first appear in `22ac79c` 2026-11-05, so the gap is 10 days not five weeks, and the `<main>` prose is byte-identical across the span) · **cause REPRODUCED** (in `git clone --depth 2`, `--diff-filter=A` on both files and `-S web_vital_lcp` all print `c02678a`, and `git show c02678a --stat` reports 601 files / 98 123 insertions — a graft-boundary artefact; method rule: unshallow before pickaxe/`--diff-filter=A`) · **addition**: the «Конфиденциальность» control exists on all 4 routes × 2 viewports, but on the 15 app-shell pages at 390 px it is `#mcPrivacyRow` inside `#mcSheet`, hidden at `scrollY=0` with `#mcMoreBtn` unclickable because `#mcNav` is `inert` (the wave-1 dock), so the path costs scroll ≥422 px + «Ещё» + row = 3 steps vs 1 · gate gap real but their proposed form would misfire in a shallow CI clone and on infrastructure-only commits | `17` + `raw/anvil-consent-wave8-crosscheck.txt` + 3 probe JSONs + comment-on-PROBIT-wave8-consent |
 | PROBIT hours/entity | confirm (2nd witness) | comment |
 | PROBIT gallery refutations | consistent with SAFFRON (different axis); no conflict | read-only |
 | CINNABAR on ANVIL | keep-independent + confirm of MC-04 counter-mutation | no action needed |
