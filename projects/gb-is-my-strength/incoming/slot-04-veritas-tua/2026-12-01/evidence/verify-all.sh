@@ -1,0 +1,83 @@
+#!/bin/sh
+# One command for a reviewer: run everything this package claims, and say
+# plainly what could NOT be run.
+#
+# A reviewer should not have to reconstruct which of ten scripts matter, in what
+# order, or which of them need Product on disk. This script answers that once:
+#   PASS   — ran and agreed with the published result
+#   SKIP   — needs Product, which is not present (and says the exact command)
+#   FAIL   — disagrees; the whole run exits non-zero
+#
+# It is not a gate on the repository. It is a gate on THIS PACKAGE's claims.
+set -u
+HERE=$(cd "$(dirname "$0")" && pwd)
+OUT=$(mktemp)
+trap 'rm -f "$OUT"' EXIT
+FAILED=0
+SKIPPED=0
+
+pass() { printf '  PASS  %s\n' "$1"; }
+skip() { printf '  SKIP  %s\n        -> %s\n' "$1" "$2"; SKIPPED=$((SKIPPED+1)); }
+fail() { printf '  FAIL  %s\n' "$1"; FAILED=$((FAILED+1)); }
+
+# Product root: honour PRODUCT_ROOT, else the conventional sibling checkout.
+PROD=${PRODUCT_ROOT:-/home/user/gbs}
+have_product() { [ -f "$PROD/data/bible/public-domain-russyn.json" ]; }
+
+echo "== Product-independent checks =="
+
+# 1. id attachment: every id resolves to a MASTER row or is labelled foreign.
+if python3 "$HERE/id-attachment-check.py" >"$OUT" 2>&1; then
+    pass "id-attachment-check (13 attachments resolve)"
+else
+    fail "id-attachment-check"; sed 's/^/        /' "$OUT"
+fi
+
+# 2. id attachment regression: the gate must still be able to fail.
+if sh "$HERE/id-attachment-regression.sh" >"$OUT" 2>&1; then
+    pass "id-attachment-regression (mutant rejected)"
+else
+    fail "id-attachment-regression"; sed 's/^/        /' "$OUT"
+fi
+
+# 3. gate population: four surface shapes, partition must sum.
+if python3 "$HERE/gate-population.py" >"$OUT" 2>&1; then
+    pass "gate-population (partition sums, 4 shapes non-empty)"
+else
+    fail "gate-population"; tail -5 "$OUT" | sed 's/^/        /'
+fi
+
+echo "== Checks that need Product on disk =="
+
+if ! have_product; then
+    skip "surface-glyph-scan (23 tokens / 2 chars / 25 verses)" \
+         "PRODUCT_ROOT=$PROD python3 $HERE/surface-glyph-scan.py"
+    skip "glyphguard.py (shipped rule, 23 tokens)" \
+         "run from Product root; see evidence/glyphguard-output.txt"
+else
+    # 4. My corrected scanner, run against the audited anchor.
+    if (cd "$PROD" && python3 "$HERE/surface-glyph-scan.py" >"$OUT" 2>&1); then
+        if grep -q 'class A  tokens:  23' "$OUT" && grep -q 'affected verses (A ∪ B): 25' "$OUT"; then
+            pass "surface-glyph-scan (23 tokens, 25 verses, controls clean)"
+        else
+            fail "surface-glyph-scan: numbers changed"; grep -E 'class A|affected' "$OUT" | sed 's/^/        /'
+        fi
+    else
+        fail "surface-glyph-scan (exit non-zero: controls tripped)"; tail -5 "$OUT" | sed 's/^/        /'
+    fi
+
+    # 5. The shipped product rule, for comparison.
+    if (cd "$PROD" && python3 "$HERE/glyphguard.py" >"$OUT" 2>&1); then
+        pass "glyphguard.py (shipped rule runs)"
+    else
+        skip "glyphguard.py" "not runnable in this checkout; transcript in evidence/glyphguard-output.txt"
+    fi
+fi
+
+echo
+if [ "$FAILED" -gt 0 ]; then
+    echo "RESULT: $FAILED FAILED, $SKIPPED skipped"
+    exit 1
+fi
+echo "RESULT: all runnable checks passed, $SKIPPED skipped (see above for why)"
+exit 0

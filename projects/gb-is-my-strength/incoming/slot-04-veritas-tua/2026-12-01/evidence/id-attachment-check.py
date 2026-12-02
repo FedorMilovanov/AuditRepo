@@ -56,13 +56,24 @@ def main():
     # WHAT it does: a line that records a mutation fixture quotes an id, it does
     # not attach to one. So exclude by explicit marker, one line at a time, and
     # exclude this script (it declares the sets rather than using them).
+    # WHAT THIS CHECK IS FOR: the ATTACHING documents — the report and the
+    # disposition table — must not cite ids that do not resolve. Logs and
+    # saved transcripts DISCUSS ids (including the fixtures used to prove this
+    # gate can fail); scanning them produced an infinite regress where my own
+    # description of the fix kept re-failing the fix. Excluding by NAME, not by
+    # a marker inside the text, is the honest boundary: a marker can be
+    # forgotten on one wrapped line, a filename cannot.
+    DISCUSS_ONLY = {
+        'cross-agent-reconciliation-2026-12-01.txt',   # evidence log
+        'verify-all.txt',                              # saved transcript
+    }
     MARKER = '[mutation-fixture]'
     self_path = pathlib.Path(__file__).resolve()
     lines = []
     for f in PKG.rglob('*'):
         if not f.is_file() or f.suffix not in {'.md', '.txt'}:
             continue
-        if f.resolve() == self_path:
+        if f.resolve() == self_path or f.name in DISCUSS_ONLY:
             continue
         for line in f.read_text(encoding='utf-8', errors='ignore').splitlines():
             if MARKER in line:
@@ -70,12 +81,24 @@ def main():
             lines.append(line)
     corpus = '\n'.join(lines)
     used = set(re.findall(r'\b(?:SYS|GBS)-[A-Z0-9]+(?:-[A-Z0-9]+)+\b', corpus))
+    # TRUNCATED FORMS ARE A HOLE, AND I FOUND IT IN MY OWN REPORT.
+    # I had written `SYS-FABRICATED-…` (abbreviated with an ellipsis) while
+    # telling the story of the gate. The full-id regex does not match it, so a
+    # name that does not exist sat in the attaching document and the gate
+    # reported clean. Any id visibly cut short has to be reported too — either
+    # it is a real id the author was too lazy to write out, or it is a name that
+    # does not exist. Both need a human, and neither may pass silently.
+    truncated = set(re.findall(r'\b(?:SYS|GBS)-[A-Z0-9]+(?:-[A-Z0-9]+)*-…', corpus))
     used_foreign = set(re.findall(r'\bC4-\d{2}\b', corpus))
 
     problems = []
     for ident in sorted(used):
         if ident not in master_txt:
             problems.append(f'{ident}: used in the package but NOT a MASTER row')
+    for ident in sorted(truncated):
+        problems.append(f'{ident}: TRUNCATED id — write it out or remove it; '
+                        f'a cut-short name cannot be checked against MASTER '
+                        f'and must not sit in an attaching document')
     for ident in sorted(used_foreign):
         if ident not in FOREIGN:
             problems.append(f'{ident}: unexpected C4 id (not in the declared set)')
@@ -89,6 +112,8 @@ def main():
     print(f'MASTER ids used ...... {len(used)}')
     for i in sorted(used):
         print(f'   OK  {i}')
+    if truncated:
+        print(f'TRUNCATED ids ....... {len(truncated)} (reported as failures)')
     print(f'FOREIGN ids used ..... {len(used_foreign)} '
           f'(attributed to {FOREIGN_NOTE})')
     for i in sorted(used_foreign):

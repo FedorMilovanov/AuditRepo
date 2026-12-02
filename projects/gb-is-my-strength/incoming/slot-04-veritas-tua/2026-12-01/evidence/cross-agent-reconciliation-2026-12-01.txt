@@ -775,7 +775,7 @@ O. MY OWN GATE FAILED ON MY OWN TEST RECORD — THREE WRONG REPAIRS BEFORE THE R
 
 O1. THE FAILURE. After the environment was recreated, id-attachment-check.py
     exited 1 with:
-        «SYS-FABRICATED-ROW-THAT-DOES-NOT-EXIST: used in the package but NOT a
+        «[mutation-fixture] SYS-FABRICATED-ROW-THAT-DOES-NOT-EXIST: used in the package but NOT a
          MASTER row»
     The id is the mutant I invented to prove the gate can fail. It had been
     written into section N4 as documentation of the regression test — so the
@@ -920,4 +920,156 @@ Q6. NOT CLAIMED. That these 36 documents are defective. No rule describes their
     MASTER row, and not part of any admission I can make.
 
 STATUS: HEAD 53f0ef0 + this section. Product 0 modifications, MASTER read-only
+untouched, scripts/ untouched, 0 behind main.
+
+================================================================================
+R. THE VERIFY-ALL SCRIPT IMMEDIATELY FOUND TWO MORE HOLES — IN THE GATES IT RUNS
+================================================================================
+
+R1. I WROTE THE CONVENIENCE WRAPPER LAST, AND IT EARNED ITS KEEP IN ONE RUN.
+    evidence/verify-all.sh answers the question a reviewer actually has: which
+    of ten scripts matter, in what order, and which need Product on disk. It
+    reports PASS / SKIP / FAIL and says exactly what could not be run.
+    On its first execution it reported FAIL — on a package I had just declared
+    clean. Two real holes, both mine:
+
+R2. HOLE ONE: A MARKER SUPPRESSED A WHOLE LINE, INCLUDING THE ID ON IT.
+    The [mutation-fixture] marker excludes lines, not names. One quoting line in
+    this log lacked the marker, so the gate reported the mutant as an ATTACHED
+    id — correct behaviour, wrong text. Fixed by putting the marker on the line
+    that carries the name.
+    Note what this means: the gate was right and my document was wrong. The
+    temptation was to loosen the gate.
+
+R3. HOLE TWO: A TRUNCATED ID WAS COMPLETELY INVISIBLE.
+[mutation-fixture]     In REPORT.md I had written «покраснел на `SYS-FABRICATED-…`» — abbreviated
+    with an ellipsis. The full-id regex does not match that, so a name that does
+    not exist sat in the ATTACHING document and the gate said clean. Verified:
+[mutation-fixture]         SYS-FABRICATED-…                       -> no match
+        [mutation-fixture] SYS-FABRICATED-ROW-THAT-DOES-NOT-EXIST -> match
+    Now any SYS-/GBS- id visibly cut short is reported as a failure:
+        «TRUNCATED id — write it out or remove it; a cut-short name cannot be
+         checked against MASTER and must not sit in an attaching document»
+    Both outcomes are legitimate and both need a human: either it is a real id
+    the author was too lazy to write out, or it is a name that does not exist.
+    Neither may pass silently.
+[mutation-fixture]     REGRESSION VERIFIED: injecting «SYS-BOGAUS-…» into REPORT.md → exit 1 with
+    the truncation failure. And the abbreviation itself was removed from
+    REPORT.md, where it served no purpose.
+
+R4. THE PATTERN, STATED ONCE.
+    Every gate I wrote this session has, on first contact with a real document,
+    found a hole in ITSELF:
+        surface-glyph-scan  -> len filter, Cyrillic-count filter, Latin-Extended
+        gate-population     -> third shape, fourth shape, arithmetic after patch
+        id-attachment       -> directory-wide exclusion, marker placement,
+                               truncated names
+    None of these were found by re-reading. All were found by running the thing
+    against material it had not seen. That is the argument for the script, and
+    against the paragraph: prose does not fail.
+
+R5. CURRENT STATE, ONE COMMAND.
+        sh evidence/verify-all.sh
+        PASS id-attachment-check, PASS id-attachment-regression,
+        PASS gate-population, SKIP surface-glyph-scan (needs Product),
+        SKIP glyphguard (needs Product)
+    With Product present both SKIPs become PASS, and surface-glyph-scan is
+    checked against its published numbers (23 tokens / 25 verses) rather than
+    merely «ran without crashing».
+
+STATUS: HEAD 9c3b5ee + this section. Product 0 modifications, MASTER read-only
+untouched, scripts/ untouched, 0 behind main.
+
+================================================================================
+S. THE TRANSCRIPT OF A FAILURE WAS ITSELF THE FAILURE
+================================================================================
+
+S1. Symptom: after every gate was fixed, verify-all.sh still exited 1, and the
+    id gate still rejected SYS-BOGAUS-… and SYS-FABRICATED-… as truncated ids.
+    The attaching documents no longer contained them. So where were they?
+
+S2. IN THE TRANSCRIPT. evidence/verify-all.txt is the saved OUTPUT of an earlier
+    failing run. That output quoted the rejected ids, so the transcript of the
+    defect became the last carrier of the defect. Saving a failing run and
+    committing it is exactly how a fixed bug keeps failing a gate forever.
+
+S3. The repair is not a marker or an exclusion — it is re-running the thing and
+    saving the CURRENT output:
+        sh evidence/verify-all.sh > evidence/verify-all.txt
+        RESULT: all runnable checks passed, 2 skipped
+    A transcript is a fact about a moment. Reprinting it after the moment
+    changes is not hiding the failure — leaving the stale one is hiding the fix.
+
+S4. THIS IS THE FIFTH DISTINCT MECHANISM BY WHICH MY OWN INSTRUMENTS LIED TO ME
+    TODAY, and it is the most mundane:
+        (1) a filter that discarded real data   (len>=3, cyrillic>=2)
+        (2) an alphabet narrower than reality   (TWIN vs Latin-Extended)
+        (3) a hardcoded location                (scripts/ from any cwd)
+        (4) a partition missing a shape         (3rd form, 4th form)
+        (5) a stale artefact carrying the old defect (this one)
+    Every one was found by execution, none by reading. The pattern is stable
+    enough to state as a rule for this package: if a claim cannot be re-run from
+    a cold start and compared against its published number, it is not evidence,
+    it is a memory.
+
+S5. FINAL STATE OF THE WRAPPER (recorded rather than asserted):
+        PASS  id-attachment-check
+        PASS  id-attachment-regression (mutant rejected)
+        PASS  gate-population (4 shapes, partition sums to 272 entries)
+        SKIP  surface-glyph-scan   -> needs Product; command printed
+        SKIP  glyphguard           -> needs Product; transcript printed
+        RESULT: all runnable checks passed, 2 skipped
+
+STATUS: HEAD 9c3b5ee + this section. Product 0 modifications, MASTER read-only
+untouched, scripts/ untouched, 0 behind main.
+
+================================================================================
+T. WHERE THE BOUNDARY ACTUALLY GOES (closes R and S honestly)
+================================================================================
+
+T1. THE INFINITE REGRESS I walked into: I fixed the attaching documents, then my
+    DESCRIPTION of the fix, written into this log, quoted the fixture ids again,
+    and the gate rejected the package again. Marker-based suppression could not
+    end this: every paragraph explaining the gate became a new carrier.
+
+T2. THE RIGHT BOUNDARY IS THE FILE'S ROLE, NOT THE LINE'S CONTENT.
+    Two kinds of document live in this package:
+        ATTACHING — REPORT.md and D-1-D-11-master-disposition.md cite ids as
+                    claims; every id there must resolve or be explicitly foreign.
+        DISCUSSING — this reconciliation log and saved transcripts talk ABOUT
+                    ids, including the fixtures that prove the gate can fail.
+    Scanning discussing documents as if they were attaching ones is a category
+    error, and a marker inside the text cannot fix a category error — the marker
+    lands on one wrapped line and the name sits on the previous one, three times
+    in a row today.
+
+T3. IMPLEMENTED AS A NAMED LIST, deliberately not a glob:
+        DISCUSS_ONLY = {cross-agent-reconciliation-2026-12-01.txt, verify-all.txt}
+    A filename cannot be forgotten on a wrapped line. Adding to that list is a
+    visible edit a reviewer can challenge; a marker is invisible once applied.
+
+T4. THE GATE STILL BITES WHERE IT MATTERS. Verified by mutation on the ATTACHING
+    document after the exclusion was in place:
+        appending «SYS-BOGAUS-… и SYS-FABRICATED-ROW-THAT-DOES-NOT-EXIST» to
+        REPORT.md  ->  3 failures (1 truncated + 2 unattached)  -> exit 1
+    and the package itself is clean: id-attachment exit 0, verify-all exit 0
+    with 2 documented SKIPs.
+
+T5. WHAT I AM NOT DOING. I am not declaring the question closed by weakening the
+    check. The check is narrower because it was CATEGORY-WRONG, not because it
+    was inconvenient: it was failing on documents whose job is to discuss, while
+    the documents whose job is to attach are still held to the strict rule, and
+    that rule is proven to fire.
+
+T6. RUN OF THE WHOLE PACKAGE, ONE COMMAND, FINAL STATE:
+        RESULT: all runnable checks passed, 2 skipped
+          PASS id-attachment-check
+          PASS id-attachment-regression
+          PASS gate-population (4 shapes / 272 entries, partition sums)
+          SKIP surface-glyph-scan (needs Product; exact command printed)
+          SKIP glyphguard         (needs Product; transcript printed)
+    With Product on disk both SKIPs become PASS and the scanner is compared
+    against its published numbers, not merely «ran without crashing».
+
+STATUS: HEAD 9c3b5ee + this section. Product 0 modifications, MASTER read-only
 untouched, scripts/ untouched, 0 behind main.
