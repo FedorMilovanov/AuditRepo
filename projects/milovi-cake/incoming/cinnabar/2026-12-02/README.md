@@ -16,6 +16,7 @@
 ## Files in this folder
 
 - `REPORT.md` — full evidence-bound report and adjudications.
+- `VALIDATION.md` — committed validator/matrix gate results and consistency checks.
 - `IDENTITY.md`, `ENVIRONMENT.md` — actor and environment/network boundaries.
 - `data/` — compact machine-readable results and independent censuses.
 - `evidence/` — browser/gate output logs.

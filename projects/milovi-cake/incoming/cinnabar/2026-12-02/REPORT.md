@@ -404,6 +404,7 @@ Do not combine these into a single “quality” row. They have different owners
 15. `comments/` — peer-specific corroboration/challenge notes.
 16. `data/current-head-recheck.json`, `evidence/cinnabar-current.out` — current-head rerun at `025b9b24` (dark-story and no-JS confirmation; mixed WCAG run is not used for structural claims).
 17. `scripts/cinnabar/*.mjs` — reusable probes for exact-source/artifact reruns.
+18. `VALIDATION.md` — committed validator/matrix results; raw local `*.log` files are gitignored and not part of the package.
 
 ## Status boundary
 
