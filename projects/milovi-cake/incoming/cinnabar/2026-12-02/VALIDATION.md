@@ -19,6 +19,7 @@
 - First CI run failed only because the 3.4 MB context screenshot `shots/gatchina-desktop.png` exceeded the 2 MiB sidecar threshold.
 - It was not load-bearing evidence (dark-story proof is `data/settled-axe-suburbs.json` and `data/current-head-recheck.json`), so it was removed rather than adding binary metadata. The two no-JS PNGs are below 2 MiB and remain.
 - Local `scripts/check_artifact_admission.py --changed-paths` passes on the final diff; the admission regression, structure, workflow preflight, validator, and matrix coverage gates also pass locally.
+- CI on `2426f98` then reached `Validate repository rules` and failed only because the changed-intake contract requires an explicit labelled evidence anchor. The Cake README label was normalized to `Audited anchor (SHA / artifact / live snapshot)`; `AUDITREPO_CHANGED_PATHS_FILE=<final diff> python3 scripts/validate_audit_repo.py` now passes. School cross-package references now point to the exact Cake `data/school-gates.json` path.
 
 ## Additional consistency checks
 
@@ -30,6 +31,7 @@
 - Geo census: 14 suburbs, 125 total chips, 56 product-form accusative chips (4 per page), 27 pages carrying meta keywords.
 - Handoff source/build parity: normal WA URL length 1,917 with one lead; long 1,928-char order has no WA URL, full recovery, no WA lead, while TG opens with one lead.
 - Bounded light-contrast follow-up at `025b9b24`: rule-only axe light nodes meringue 3 / call 2 / 404 4 / home 0 / certificates 0 / wedding 0; dark nodes only 404 `.btn-home` 1; home mixed/source-tree observations explicitly not admitted.
+- Validator with the CI changed-path environment is required for a truthful local result; running it without `AUDITREPO_CHANGED_PATHS_FILE` skips changed-intake strictness.
 - No real order/message/provider write was performed.
 
 ## Claim boundary

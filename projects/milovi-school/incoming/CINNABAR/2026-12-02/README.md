@@ -14,7 +14,7 @@
 
 - `REPORT.md` — bounded School/Cake boundary report.
 - `evidence/` — exact-head check/lint/content/build/site/privacy logs and production dependency audit.
-- `data/school-gates.json` is retained with the Cake package for cross-project indexing.
+- `projects/milovi-cake/incoming/cinnabar/2026-12-02/data/school-gates.json` is retained with the Cake package for cross-project indexing.
 
 ## Notes for verifier
 

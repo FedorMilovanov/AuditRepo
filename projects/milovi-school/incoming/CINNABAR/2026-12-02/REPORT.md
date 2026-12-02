@@ -36,7 +36,7 @@
 | Development advisory boundary | `cross-spawn` critical and `minimatch` high appear only in the full development audit; no shipped runtime path is asserted |
 | Local release marker | `dist/release.json` = `{"repository":"FedorMilovanov/Milovi_School","sha":"development"}`; expected local build mode, not production proof |
 
-Evidence: `evidence/school-build.log`, `school-check.log`, `school-lint.log`, `school-content.log`, `school-audit-build.log`, `school-audit-site.log`, `school-audit-prod.log`; compact `../CINNABAR/2026-12-02/data/school-gates.json` in the Cake package.
+Evidence: `evidence/school-build.log`, `school-check.log`, `school-lint.log`, `school-content.log`, `school-audit-build.log`, `school-audit-site.log`, `school-audit-prod.log`; compact `projects/milovi-cake/incoming/cinnabar/2026-12-02/data/school-gates.json` in the Cake package.
 
 ## 2. Cake ↔ School boundary
 

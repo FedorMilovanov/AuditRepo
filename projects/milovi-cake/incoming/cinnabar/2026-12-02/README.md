@@ -4,7 +4,7 @@
 
 - Name: **CINNABAR** (independent auditor; not MAX, not a Product owner)
 - Branch: `arena/023ac60f-auditrepo`; AuditRepo base `5b59db0ab394023df09425eadcf8f491a62a9cb0`
-- Primary anchor: `FedorMilovanov/Milovi_Cake@c02678ae8229ccae88116e71231e2d97c0748b7b`
+- Audited anchor (SHA / artifact / live snapshot): `FedorMilovanov/Milovi_Cake@c02678ae8229ccae88116e71231e2d97c0748b7b`
 - Current-head recheck: `025b9b241c0d51156157f54f7f65320918dc7179`
 - School anchor: `FedorMilovanov/Milovi_School@9a0b52e6bcfda5635694b83cf2ec88150b7901e6`
 - Signal class: Product; control-plane only in the peer/moving-state sections
