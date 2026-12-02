@@ -25,6 +25,7 @@ modified. Nothing was published. No credentials touched.
 | 09 | `09-gallery-cls-second-witness.md` | SAFFRON F-01 confirmed to 10 digits (CLS 0.0941290166… @390×844@2); geometry trace 407→567 px; fix variant CLS 0 / score 1.0 |
 | 10 | `10-css-coverage-prune-lever.md` | CDP coverage ladder: 5-route union ~305 KB → 8×4 matrix 304 KB → wave-6 38-load interaction tail **290.3 KB (53%)** dead; release-grade prune input; route-splitting not supported |
 | 11 | `11-desktop-lcp-upstream-handoff.md` | handoff recipe for the desktop-LCP phenomenon: reproduction, excluded hypotheses, Blink trace flags, suspect paths, crbug/product guardrail options |
+| 12 | `12-school-and-drive-artifacts.md` | wave 7: Milovi School first direct-evidence pass (May Drive snapshot corpus-in-bundle defect → fix verified at `Milovi_School@9a0b52e` via build + 2 product gates + phrase test), gallery r26 → #147 IP-removal second witness, School process evolution, MC↔School SEO loop closed |
 | raw | `raw/lcp-runs-2026-12-02.json` | raw PerformanceObserver + hero-state JSON from the 3 browser runs |
 | raw | `raw/anvil-pavlova-probe.{json,mjs}` | independent Pavlova attribute probe: results + script |
 | raw | `raw/anvil-ab-lazy-desktop.json` | A/B: hero `loading="lazy"` removed → desktop LCP entries unchanged |
@@ -36,6 +37,9 @@ modified. Nothing was published. No credentials touched.
 | raw | `raw/anvil-css-coverage-union.json` + `raw/csscov.mjs` | CDP CSS coverage union (5 mobile routes): per-sheet used/unused bytes |
 | raw | `raw/anvil-css-coverage-matrix-8x4.json` + `raw/csscov2.mjs` | wave-5 coverage matrix: 8 routes × {mobile,desktop}×{light,dark} = 32 loads |
 | raw | `raw/anvil-css-coverage-interaction-tail.json` + `raw/csscov3.mjs` | wave-6: 38 loads incl. menu/cart/consent/fill/lightbox/hover states |
+| raw | `raw/anvil-school-may-snapshot-corpus-leak.txt` | May School dist: 1.28 MB/360.6 KB-gz corpus chunk, static-import graph, 18/20 phrase leak |
+| raw | `raw/anvil-school-current-head-build-gates.txt` | School @9a0b52e local build + `audit_article_client_payload.py` PASS + `audit_seo.py` PASS (31,030 checks) + 0/20 leak; engines-shim disclosure |
+| raw | `raw/anvil-drive-artifact-inventory.txt` | 3 Drive artifacts (ids/md5/dates), gallery r26 p20/p21 → #147 mapping, MC↔School backlink census |
 | raw | `raw/anvil-lcp-{override,transplant,wrap-property,context,combo}-battery*.json` + `raw/anvil-lcp-matched-styles.json` + `raw/{override,transplant,wrap,context,zbat}.mjs` | wave-4 desktop-LCP batteries: 14 overrides, 6 transplants, 7-property wrap matrix, 4 context removals, 5 combos, CDP matched-styles dump |
 | comments | `comments/comment-on-SABLE-MC-CATALOG-ATTR-ESCAPE-001.md` | confirm / second witness |
 | comments | `comments/comment-on-CALIPER-MC-03-MC-04.md` | confirm MC-03; challenge MC-04 mutation evidence (conflict registry YES) |

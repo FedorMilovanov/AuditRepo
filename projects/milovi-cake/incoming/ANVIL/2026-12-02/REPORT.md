@@ -75,12 +75,27 @@
     suppression is positional in the hero-subtree cascade and lifts under no audit-level intervention;
     wave-3 sheet matrix self-corrected as confounded. Root cause OPEN → upstream Blink paint-timing
     lane. Impact: measurement/telemetry only.
+13. **Milovi School corpus-in-bundle: May defect, fix verified at current head** (`12`): the May
+    Drive snapshot's `dist` shipped the whole article corpus (1,284,015 B raw / 360,608 B gz chunk,
+    18/20 sampled deepContents phrases verbatim) as a static import of both entry chunks — every
+    one of 115 article pages + home. At `Milovi_School@9a0b52e` ANVIL independently rebuilt
+    (169 pages) and verified the fix three ways: 0/20 phrase hits across all chunks; product gate
+    `audit_article_client_payload.py` PASS (island props max 22,793 chars, index 137,316 B, no
+    full-library hydration); product gate `audit_seo.py` PASS (31,030 checks / 168 pages).
+    `deepContents.ts` grew 693 KB → 1.83 MB since May (unfixed impact would be ≈2.6×). Also
+    verified: gallery 46→44 = intentional clean IP removal (#147, second witness via Drive r26
+    snapshot, zero trademark-text residue); MC↔School SEO loop closed and contract-tested
+    (footer href pinned by `landing-smoke.spec.js:827`, FAQPage JSON-LD, `llms.txt`, bidirectional
+    commercial/educational delimitation).
 
 ## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
 
 - `03` desktop-LCP attribution → WORK_QUEUE research item with bisection recipe + upstream trace hint.
 - `10` CSS prune lever → owner-lane input for `#100` (one coordinated head-contract PR if pursued).
 - Owner housekeeping theme: unreferenced source/deploy assets (`sheet-*.png` + `img/` family).
+- School observation (not a defect; `12` S3): SW `activate` drops all previous caches, so each
+  deploy re-downloads unchanged content-hashed assets once for returning readers; bounded by the
+  user-confirmed SKIP_WAITING flow — owner may weigh version-scoped runtime cache retention.
 - Owner decisions carried from peers (ANVIL concurs where witnessed): CALIPER MC-01 consent
   wording (three-state model), CALIPER MC-02 first-visit modal CRO (measure before claiming),
   PROBIT hours sentence + entity shapes, KESTREL VK price/assortment reconciliation and legacy
@@ -102,6 +117,8 @@
 | PROBIT hours/entity | confirm (2nd witness) | comment |
 | PROBIT gallery refutations | consistent with SAFFRON (different axis); no conflict | read-only |
 | CINNABAR on ANVIL | keep-independent + confirm of MC-04 counter-mutation | no action needed |
+| LATTICE "Negative: SAFFRON/ANVIL gallery CLS; ANVIL non-blocking-CSS counterfactual regressed LCP → do not adopt" | no conflict: ANVIL §A4 is itself that falsification (LCP ≈3157 ms regression was ANVIL's measurement against the lever); gallery-CLS witness stands as support, not as a patch proposal | comment on #632 |
+| LATTICE reproduction of 5/6 CINNABAR candidates | strengthens CINNABAR verify-first disposition; ANVIL stance unchanged (peer-owned, no MASTER rows) | read-only |
 | ARGENT #621 as peer verification | stale (withdrawn); historical only | `07` |
 
 ## D. Access limitations
@@ -114,8 +131,13 @@
   LH runs are independent local calibration.
 - Production rendered DOM not browsed from sandbox (only `release.json`/`robots.txt` via platform
   fetch); production association for DOM findings rests on deployment + served-source identity chains.
-- Milovi School / VCM: not executed by ANVIL this wave (SAFFRON/CINNABAR/SABLE cover); ANVIL's
-  school/VCM statements are read-only cross-checks, explicitly labelled.
+- Milovi School / VCM: direct-evidence wave executed in wave 7 (`12`) via owner-enabled
+  `google_drive` connector + public `FedorMilovanov/Milovi_School` clone @ `9a0b52e` + live
+  fetches of `french.milovicake.ru`. Disclosures: local build ran on Node v22.22.3 with astro's
+  engines floor relaxed **in node_modules only** (measurement-only, product sources untouched);
+  `bs4` pip-installed in sandbox; `fetch_page` strips script tags, so live-bundle identity with
+  the local build is inferred (SW-hash scheme + route set + source imports), not byte-proven.
+  VCM: Drive masters stage witnessed (76.6 MB 4K artifact, md5 recorded), not deep-inspected.
 - Product's own `scripts/css_coverage.cjs` cannot complete in this sandbox (deterministic CDP
   crash under the symlinked-browser registry shim, css_coverage.cjs:299) → the two-instrument
   prune agreement is deferred to an owner/CI environment (`10`, wave-6 note).
@@ -128,9 +150,13 @@
    paths, crbug/product-guardrail options); execution needs headed/canary tooling outside sandbox.
 3. Pair the prune matrix with the product's `scripts/css_coverage.cjs` interaction scenarios to
    produce the agreed deletion-candidate list for the owner lane (both instruments must agree).
-4. VK-side price re-read the moment provider access exists (owner-granted path only).
-5. Monitor PR #627 comments and new peer waves; file witnesses/challenges only where material.
+4. VK-side price re-read the moment provider access exists (owner-granted path only; Drive search
+   found no VK exports — still blocked).
+5. Monitor PR #627 comments and new peer waves; file witnesses/challenges only where material
+   (wave 7: alignment comment on LATTICE #632 filed).
 6. Never edit MASTER/WORK_QUEUE directly; synthesis stays with the authorised writer.
+7. School optional extension (only with new grounds): browser matrix (CLS/a11y/visual) for
+   `french.milovicake.ru` — current wave covered build/gates/SEO/source layers only.
 
 ## F. Boundaries honoured
 
