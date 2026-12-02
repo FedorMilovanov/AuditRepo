@@ -199,7 +199,9 @@
     `paris-brest-race-dessert`); tooltip keys on `panade` only (`ArticleView.tsx:67` TERMS, `:74`
     TERMS_PATTERN) — **line-number correction**: PROBIT cited `:66/71`. `plunger pâte` =
     `deepContents.ts:3511`, single occurrence file-wide, inside `tech-choux`. Live-page halves of
-    PROBIT's School claims remain single-source (host unreachable from sandbox).
+    PROBIT's School claims remain single-source (host unreachable from sandbox). **Wave-14 note:**
+    the entry-count parenthetical in `raw/anvil-school-probit-claims.txt` §3 («101 such entries
+    detected») is retracted — see §A22; none of the boundaries or attributions quoted above change.
 
 20. **PROBIT wave-11 phone validation: confirmed at source + runtime, one sub-claim corrected, fix
     migration cost measured** (wave 12, anchor `025b9b2`): the rule is exactly
@@ -256,6 +258,37 @@
     `raw/anvil-cart-reachability-probe.json`, `raw/cartprobe.mjs`; comment
     `comments/comment-on-PROBIT-wave1-cart-reachability.md`.
 
+22. **School `deepContents.ts` entry count: ANVIL's own wave-11 «101» RETRACTED, PROBIT's «155»
+    confirmed five ways** (`16`, wave 14, anchor `9a0b52e`): the file mixes indentation — **101**
+    keys at column 0 and **54** keys at indent 2 — so ANVIL's column-anchored regex
+    (`^'id': \``) silently dropped 34.8 % of the corpus; its own header comment (line 3) says «155
+    статей» and is not stale. Four independent counts agree on **155**: ANVIL structural depth-1
+    parser (155 keys, 155 unique, 0 duplicates); the product's own `TEMPLATE_ENTRY_RE`
+    (`scripts/audit_article_depth.py:30`) → 155; **executed** `scripts/audit_content.py` → «OK: 155
+    articles have unique deep content entries.» with 0 missing / 0 orphan; **executed**
+    `scripts/audit_article_depth.py` → articles 155, expanded 155, added editorial words 35 291,
+    words min 766 / median 1082 / mean 1104 / max 2341, severity `{'ok':155}`, 0 below target, 0
+    missing metadata source, 0 read-time mismatches (`audit_canon_articles.py` also PASS: 15 Canon
+    routes ≥1000 words / ≥5 sections). **Fifth witness from the build:** each of the 155 entries was
+    matched verbatim (first substantive line, 70 chars, tags stripped + entities unescaped) into its
+    own `dist/articles/<id>/index.html` → **155/155**, 0 entries without a page, and exactly 3 built
+    dirs have no `dc` entry (`confectionery-profession-history`, `genin-tarte-au-citron-canon`,
+    `herme-2000-feuilles-canon`) ⇒ **158 = 155+2+1** witnessed from the artifact side too. The
+    contract is fail-closed, not thin: `src/pages/index.astro:6-7` («deepContents.ts is used only at
+    build time and never shipped») + `src/data/articles.ts:6-10` («Fallback-шаблон запрещён…» →
+    `body()` throws `[articles] Missing deepContents entry for …`). **Blast radius checked:** because
+    the same faulty anchor produced wave 11's entry boundaries, all five `panande` owners were
+    re-computed structurally and are identical (`:923` couvreur-full-course, `:3419`/`:3480`
+    tech-glossary-cap, `:3546` tech-choux, `:6865` paris-brest-race-dessert) and `tech-choux` =
+    **3507–3639** (next key `tech-mirror-glaze` at `:3640`) — §A19 stands unchanged. Unit
+    clarification: «`panande` 5 / `panade` 15» counts **occurrences**; `panade` = 15 occurrences on
+    **14 lines** (one line holds two), and `panad\w*` yields only `{panade}` so there is no third
+    orthography. Method correction carried forward: census hand-formatted multi-MB data files
+    structurally or with the product's own gate, and treat a count that contradicts both the file's
+    header comment and the product gate as a tooling artefact before publishing it as a measurement.
+    Evidence: `raw/anvil-school-deepcontents-count-resolution.txt` + additive addendum in
+    `raw/anvil-school-probit-claims.txt`; doc `16`.
+
 ## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
 
 - `03` desktop-LCP attribution → WORK_QUEUE research item with bisection recipe + upstream trace hint.
@@ -296,6 +329,7 @@
 | PROBIT wave-1 cart entry unreachable at 390 px (15 pages) | confirm (2nd witness: single `.header-nav{display:none}` in `@media (max-width:768px)`, `#cartBtn` inside it at `index.html:485`, `mc-2026.css:135-139` tap-rule computing to a `0×0` box, 15/15 built pages with identical header, runtime first screen at 390×844 with dock `inert`/`opacity 0` at y=864 and only 2 `openCart` callers, reveal threshold `max(50vh,200)`=422 px confirmed between 400 and 500) + challenge of the CI-guard sub-claim (`:1199` is the dock-geometry test; the only unconditional `#cartBtn` click is `:1280` **after** `setViewportSize(1440×900)`, so the suite is green by absent coverage, not by masking — the remedy needs a new assertion) + resolution of PROBIT's «20 items» vs «17 links» (17 `<a>` + 3 `<button>` = 20, zero cart entries) | comment-on-PROBIT-wave1-cart-reachability + `raw/anvil-cart-reachability-crosscheck.txt` |
 | PROBIT wave-11 phone validation (`main.js:1146`/`:839`, «rejects the right number, accepts the impossible one», «two identical copies with no test») | confirm (2nd witness at source + runtime + markup: exact lines, exact toast, 10-digit `8911903888`/`9119038886` rejected while `00000000000`/`11111111111`/`12345678901`/12-digit/`+1 415 555 0100` accepted and forwarded; no `pattern`/`maxlength`, form `novalidate`) + challenge of one sub-claim (four test sites exercise the rule on both call sites; only the 10-digit boundary and impossible-number acceptance are untested) + addition (proposed normalisation flips exactly one existing test input, `'+7 000 000 00 00'`, at `cart-pricing.spec.js:369` and `landing-smoke.spec.js:2656` — the recovery-panel assertion set) | comment-on-PROBIT-wave11-phone-validation + `raw/anvil-phone-validation-crosscheck.txt` |
 | PROBIT Milovi School claims (`entityGraph.ts:92` hardcoded 158, `StatsBar.tsx:171` `target={100}`, two orthographies in one article, 155+2+1 = 158) | confirm (2nd witness, all exact at `9a0b52e`) + additions: drift mechanism (visible counter computed at `HomeApp.tsx:53 articles.length`, schema literal), `tech-choux` entry boundaries `deepContents.ts:3507–3639` with `panade` :3540 / `panande` :3546, the other four `panande` hits attributed (**:3419/:3480 are inside `tech-glossary-cap` — the glossary entry for the term itself**), `plunger pâte` = :3511 single occurrence; **line-number correction**: tooltip anchors are `ArticleView.tsx:67`/`:74`, not `:66/71`. PROBIT's live-page halves stay single-source (host unreachable) | `15` + `raw/anvil-school-probit-claims.txt` |
+| PROBIT School `deepContents.ts` entry count («155 entries») | **confirm against ANVIL's own wave-11 number, which is retracted**: authoritative count is 155, verified five ways — ANVIL structural depth-1 parser (155 unique, 0 dup), the product's `TEMPLATE_ENTRY_RE` (`audit_article_depth.py:30`), executed `audit_content.py` («OK: 155 articles have unique deep content entries.», 0 missing / 0 orphan), executed `audit_article_depth.py` (155/155 expanded, severity `{'ok':155}`, words min 766 / median 1082 / max 2341), and a built-artifact witness matching all 155 entries verbatim into `dist/articles/<id>/index.html` (155/155; the 3 dirs without an entry are exactly the +2 canon +1 history ⇒ 158). Cause of ANVIL's 101: column-0-anchored regex over a file with mixed indentation (101 keys at indent 0, 54 at indent 2 = 34.8 % of the corpus lost). Blast radius re-derived: all five `panande` owners and `tech-choux` = 3507–3639 unchanged, so §A19 stands; unit note — «`panande` 5 / `panade` 15» is occurrences, `panade` spans 14 lines | `16` + `raw/anvil-school-deepcontents-count-resolution.txt` |
 | PROBIT hours/entity | confirm (2nd witness) | comment |
 | PROBIT gallery refutations | consistent with SAFFRON (different axis); no conflict | read-only |
 | CINNABAR on ANVIL | keep-independent + confirm of MC-04 counter-mutation | no action needed |
