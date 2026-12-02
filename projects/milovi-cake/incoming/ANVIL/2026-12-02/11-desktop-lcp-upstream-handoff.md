@@ -63,6 +63,15 @@ materially strengthens a crbug filing (item 4 above) and suggests the probe path
 first is the paint-record → `LargestContentfulPaintProbe` hand-off for composited/animated
 content, not only the image visibility/occlusion check.
 
+**Armed-emulation control (probe 8):** with the School failsafe disarmed via init-script
+(`__miloviRevealArmed=true`, product untouched), the animated title's LCP entry never appears at
+all over 7 s — identical signature to the Cake hero IMG (never-emitted), while the unanimated
+control elements on both sites register normally. The minimal cross-project repro set is now:
+(1) Cake `/` desktop hero IMG in `contain`/`overflow` context — never emitted; (2) School
+`/canon/` mobile animated gradient SPAN — emitted only upon a later main-thread repaint
+(here triggered by the 3 s `html.js` strip); (3) both sites' unanimated text/images — emitted
+on time. Same Chromium 153.0.8010.0 headless-shell build throughout.
+
 ## Boundary
 
 No product change proposed; no MASTER/WORK_QUEUE edit by ANVIL; this note exists so the phenomenon

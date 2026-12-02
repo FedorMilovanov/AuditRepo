@@ -819,5 +819,38 @@
   "failsafe": "BaseLayout.astro:197-199 setTimeout 3000ms removes html.js when !__miloviRevealArmed",
   "materials_route": "astro-island count 0 (static page — failsafe fires by design there)",
   "grep_command": "grep -rln revealReady src/ -> src/utils/revealReady.ts + src/components/MainCategories.tsx only"
+ },
+ "armed_emulation_probe8": {
+  "method": "context.addInitScript sets window.__miloviRevealArmed=true before page scripts -> BaseLayout 3s failsafe finds the flag and keeps html.js; zero product modification",
+  "armed_true_fixed_wiring": {
+   "htmlClass_end": "js",
+   "lcp": [
+    {
+     "t": 376,
+     "size": 2982,
+     "tag": "SPAN",
+     "text": "Pâtisserie Russe"
+    }
+   ],
+   "LE_CANON_entry": "NEVER (7s observation)"
+  },
+  "armed_false_control": {
+   "htmlClass_end": "",
+   "lcp": [
+    {
+     "t": 312,
+     "size": 2982,
+     "tag": "SPAN",
+     "text": "Pâtisserie Russe"
+    },
+    {
+     "t": 3088,
+     "size": 45892,
+     "tag": "SPAN",
+     "text": "LE CANON"
+    }
+   ]
+  },
+  "conclusion": "animated hero title is never-emitted family (Cake desktop IMG signature); post-fix canon-mobile lab LCP = 376 ms kicker span — nominally better, less representative; element-timing guardrail required"
  }
 }

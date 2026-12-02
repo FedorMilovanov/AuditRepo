@@ -127,11 +127,17 @@ could ever arm there).
 2. Any Lighthouse/CI run against `/canon/` mobile will report **LCP ≈3.0–3.1 s** (a constant
    artifact of the failsafe repaint, not of content delivery — users see the title ≈1.9 s earlier),
    misattributing blame to fonts/hero delivery.
-3. Honest caveat: fixing the wiring removes the 3 s artifact, but the deeper Chromium behaviour
-   (animated/composited text emitting its LCP candidate late or never — the doc `03`/`11` family;
-   note the desktop canon hero SECTION *image* paint registered fine at 344 ms, and the
-   non-animated article H1 at 244 ms) may leave the animated title's entry at animation end (~1 s)
-   or with the early smaller candidate. Either way ≪2.5 s; the upstream question stays with `11`.
+3. **Post-fix prediction — measured, not guessed** (probe 8, `armed` emulation: init-script sets
+   `__miloviRevealArmed=true` so the failsafe never fires; zero product modification): with `js`
+   kept, the "LE CANON" LCP entry **never appears at all** (7 s observation); canon-mobile LCP
+   stays the 2,982 px² header kicker span at ~376 ms. Control (unarmed): entry at 3088 ms as
+   before. So the animated title is in the **never-emitted** family (the Cake desktop hero IMG
+   signature), not a late-emission case: only a main-thread repaint (here, the failsafe) releases
+   it. Fixing the wiring therefore makes the lab number *nominally better* (376 ms) but *less
+   representative* — it would measure the kicker, not the 45,892 px² hero title. Any post-fix
+   canon LCP SLO should use element-timing on the hero (same guardrail as Cake doc `11` item 5).
+   Note the desktop canon hero SECTION *image* paint registered fine at 344 ms and the
+   non-animated article H1 at 244 ms — the suppression is specific to animated/composited content.
 
 **Candidate fix (owner lane, School Product):** call `markRevealReady()` in the mount effect of
 each island owning observers (`CanonPageShell`/`CanonExperience`, `ArticlePageShell`,
