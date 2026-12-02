@@ -74,16 +74,29 @@ Reproduction: `evidence/measure_wave8.py <dist>` prints every figure quoted here
 
 **Numerator drift, not only denominator drift — added 2026-12-02T04:10Z, and I under-reported this.** Four of the six core routes publish a `doneMin` that is not the cumulative sum of the pages before them:
 
-| pos | route | published `doneMin` | cumulative truth | Δ |
+| pos | route | published `doneMin` (core model) | same page, 727-model position | offset |
 |---|---|---|---|---|
-| 8 | `rimlyanam-7-veruyushchiy-ili-neveryushchiy` | 80 | **216** | −136 |
-| 14 | `novoe-serdce` | 125 | **396** | −271 |
-| 20 | `serdce-i-duh` | 163 | **564** | −401 |
-| 24 | `serdce-spravochnik` | 205 | **704** | −499 |
+| 8 | `rimlyanam-7-veruyushchiy-ili-neveryushchiy` | 80 | **216** | +136 |
+| 14 | `novoe-serdce` | 125 | **396** | +271 |
+| 20 | `serdce-i-duh` | 163 | **564** | +401 |
+| 24 | `serdce-spravochnik` | 205 | **704** | +499 |
 
-Every other one of the 24 rows is arithmetically exact, so the fault is confined to the core-denominator pages. The consequence is sharper than "two denominators": **`total = 228` cannot represent the corrected numerator at all** — with true cumulative `doneMin` those four would read **114.5%**, **190.4%**, **265.8%** and **318.9%** of 228. The 228 figures only work because the numerators were set to whatever made them work: `80→54.8%`, `125→71.5%`, `163→89.9%`, `205→100.0%` are internally tidy and externally false.
+*(Header corrected 2026-12-02T04:50Z. The third column was labelled "cumulative truth", which was a name for the 727 model masquerading as the only truth; the Δ was signed negative, implying an error magnitude that does not exist. The published values are **correct starts in the core model**.)*
 
-So the repair is not a denominator swap. Fixing the denominator alone leaves the final page at `227/727 = **31.4%**`; the numerator must be recomputed from reading order at the same time. My earlier closure criterion — "one `total-min` across all routes" — would have been satisfied by a change leaving four backwards transitions in place, which is why it was the wrong criterion. Both denominators are internally coherent — `sum(part-min) = 727` over the book order, and the 6 core pages sum to 228 — and they are **the same series** — all 24 routes carry one `data-gbs2-series="hard-texts"` id. The defect is one series publishing two denominators, not two series.
+Every other one of the 24 rows is arithmetically exact **within its own denominator**. I first read that as "the fault is confined to the core pages", then as "the numerators were bent to fit 228". **The second reading was an overreach and is withdrawn.** What the data actually shows is cleaner and survives checking.
+
+**The two denominators are not inconsistent — they are two complete, internally coherent models of the same 24 pages.**
+
+- The **18 satellite pages** carry `total=727` and their `doneMin` sits on the **full 24-page cumulative** in reading order — all 18 match it exactly, ending at 727.
+- The **6 core pages** carry `total=228` and their `doneMin` sits on a **separate core-only cumulative** — only those six pages' `partMin` (39+41+45+38+42+23 = **228**), advancing 0 → 39 → 80 → 125 → 163 → 205 → 228.
+
+So `80, 125, 163, 205` are each **correct in the core model** and are the *start* value for their page. Nothing is fudged. The honest statement is: *the same page sits 216 minutes into the book and 80 minutes into the core arc, because it belongs to both.*
+
+**What the defect actually is.** Two live progress models under one series id, so the ring changes model mid-series depending on which page the reader stands on. Reader-visible, that is the `start%` of the current page against the `end%` of the page just finished. Five of six transitions go backwards: 35→11 (pos 2→3), 55→36 (8→9), 71→60 (14→15), 90→83 (20→21), 97→90 (23→24); the sixth, 78→71 (19→20), crosses the other way. All six are model changes, not measurement noise.
+
+**The one quantitative claim that holds: 228 cannot be the unified denominator.** A core-only total cannot express a book-wide position — the later pages would land at 94.7%, 173.7%, 247.4% and 308.8% of 228 at their *starts* (114.5%–318.9% by their ends). That proves 727 must win, and it is a proof about the **model**, not an accusation that anyone bent numbers.
+
+**Closure test — both halves, because either alone is satisfiable without fixing anything a reader sees:** (i) `totalMin = 727` on all 24 routes, **and** (ii) every `doneMin` equal to the full 24-page cumulative in reading order. A denominator swap alone leaves six pages whose `doneMin` measures a different thing; a numerator rewrite alone leaves two totals live. My earlier criterion, "one `total-min` across all routes", would have been satisfied by relabelling with no number moving.
 
 Reading-order percentage (from the page attributes, `progress = done/total`):
 
@@ -262,7 +275,7 @@ Aggregate: no layout, no runtime, no performance change. Every repair is a text/
 - **Package of findings:** F7, F8, F5, F4-extension (§1 and §2 C-1).
 - **Questions the wave should answer:**
   1. Which minutes value is authoritative per route, and which carrier is the SSOT — MDX frontmatter, `series.json`, or a rendered component constant?
-  2. For the heart book, is 727 (book) or 228 (original six) the intended denominator for a reader on page 2 of 24?
+  2. ~~For the heart book, is 727 (book) or 228 (original six) the intended denominator?~~ **Not an open question — withdrawn 2026-12-02T04:45Z.** `docs/HEART-BOOK-SOURCE-TRUTH-CONTRACT.md` names 727 as normative, and arithmetic settles it independently: a core-only denominator cannot express a book-wide position (later pages would read 94.7%–308.8% of 228). Defect with a closure test, not a decision.
   3. Is `publication.llms` meant to be a real projection of `llms.txt` membership, or is it a placeholder-only assertion that should be removed?
   4. Was `hub:withheld` on `ishod` a staging decision with an owner receipt pending, or an omission?
   5. Is a public GitHub repository URL an acceptable "публичный locator" under §7, or is every Research pointer internal?
@@ -276,7 +289,7 @@ Aggregate: no layout, no runtime, no performance change. Every repair is a text/
 ## 7. Suggested repair boundaries
 
 - **Local lane (F7):** change `⏱ 8 мин` → `⏱ 15 мин` in `GillSpravochnikHeaderHero.astro:20` only. **Nothing for Diotrefy:** its legacy 15/15 derives the same percentage as the canonical 35/35, so editing those attributes would change no reader-visible output and would destroy a useful negative control. *(Earlier wording here proposed changing them; withdrawn 2026-12-02T00:20Z.)* **Do not** touch the bylines, the manifest, or `series.json` in the same change — that would erase the evidence of which side was wrong.
-- **Local lane (F8):** pick one accessor for the six core pages (either route them through `heartBookProgress()` or fold the book into `heartSeriesData`), and **keep** both guards' intents by adding the missing third assertion: *one series id ⇒ one `total-min` across all its routes*.
+- **Local lane (F8):** pick one accessor for the six core pages (either route them through `heartBookProgress()` or fold the book into `heartSeriesData`), and **keep** both guards' intents by adding **two** assertions, not one: (i) *one series id ⇒ one `total-min` across all its routes*, **and** (ii) *each route's `doneMin` equals the cumulative sum of preceding parts in reading order*. Assertion (i) alone is satisfied by a denominator swap that leaves six pages measuring a different quantity.
 - **Local lane (F5):** either set `publication.llms` from actual `llms.txt` membership, or delete the field and assert membership directly in `check-map-publication-status.js` for the `ready` branch; add `draft` to the accepted status set so it cannot fall through to `ready` semantics.
 - **Local lane (F4-extension):** remove or replace the three provenance sentences; for the Drive link, either drop it or gate it behind the same popover mechanism the other eight use.
 - **System lane:** a single "publication metadata carrier" contract that enumerates the carriers per route and fails on any pairwise disagreement, plus the map-state invariant in §6.
@@ -290,7 +303,7 @@ Aggregate: no layout, no runtime, no performance change. Every repair is a text/
 
 ## 8. Owner decisions
 
-1. **Heart-book denominator (F8).** Options: (a) 727 book-wide for all 24 pages; (b) 228 for the six-page core arc and a separate "book" widget for the 18 satellites; (c) drop the series ring on satellites and show chapter position only. Trade-off: (a) makes the ring honest across 24 pages but changes six pages' current numbers; (b) preserves the original series identity but keeps two denominators and needs two differently-labelled widgets. **Default recommendation: (a)** — it matches the owner's own 2026-07-15 book model and the guard that already asserts 727.
+1. ~~**Heart-book denominator (F8).**~~ **Withdrawn as an owner decision 2026-12-02T04:45Z — the contract already answers it.** Option (a) is what `docs/HEART-BOOK-SOURCE-TRUTH-CONTRACT.md` mandates, and option (b) is not "two denominators" but **an impossible one**: a core-only total cannot express a book-wide position (94.7%–308.8% of 228). What genuinely remained an owner choice — the *label* the six core pages should show — disappears once `doneMin` is corrected, since a correct core page reads 216/727 = 29.7% and needs no second widget. This is a **fix with a closure test**, not a decision. Original options kept for the record: (a) 727 book-wide; (b) 228 for the core arc plus a separate book widget; (c) drop the ring on satellites.
 2. ~~**Diotrefy minutes (F7).**~~ **Withdrawn 2026-12-02T00:20Z — not a question.** Both pairs derive 100%, so there is no reader-visible ambiguity to resolve; the legacy attributes are a stale duplicate. Original text kept for the record: is the dossier "35 минут" (visible carriers, head, manifest) or "15 минут" (body attributes, guard docstring)? The visible and machine-visible evidence favours 35; the attribute-only 15 then makes `total = part`, collapsing the series denominator. **Default recommendation: 35 everywhere, and `total` should be the core-series denominator (157) if the ring is meant to express series position.**
 3. **`ishod` hub visibility (F5).** Publish it (`hub: featured/listed` + a `hub_approval` receipt like `avraam`'s), or withdraw it from sitemap/llms/search/baseline/index until it is presentable. The current state — fully discoverable, not presentable — is the one combination that is wrong either way. **Default recommendation: withdraw the discovery surfaces until the hub receipt exists**, because a reader who lands there has no visible way back.
 4. **Public GitHub Research links (F4 ambiguity).** §7 permits "публичный locator". A public repo URL satisfies that reading; a `drive.google.com` link to a copy whose own label says access is unconfirmed does not. **Default recommendation: treat only the Drive pointer and the two "internal corpus" sentences as violations; leave the GitHub links, or keep them and document the exception in the policy.**
