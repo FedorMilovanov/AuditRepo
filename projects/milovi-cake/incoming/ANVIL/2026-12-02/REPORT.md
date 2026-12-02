@@ -58,10 +58,13 @@
    (`dostavka-i-oplata` L198 «до 20:00» vs L91/211/231 «10:00–21:00») and LocalBusiness
    `areaServed` three-shape asymmetry (home/o-konditere/meringue-roll = 0; suburb/bento = 1)
    reproduce at source. Owner-decision candidates.
-10. **CSS prune-lever estimate** (`10`, directional): CDP coverage union over 5 mobile routes —
-    305.4 KB raw of 512.4 KB never matched (style.css 116.5, final-fixes 54.8, premium 41.9,
-    v20-dark 39.6, mc-2026 33.6); unobserved ≠ unused (dark/desktop/hover/25 routes outside union);
-    prune-at-source is the remaining structural lever for `#100` after item 4.
+10. **CSS prune-lever estimate** (`10`): CDP coverage union over 5 mobile routes — 305.4 KB raw of
+    512.4 KB never matched; wave-5 8-route × 4-state matrix (32 loads, incl. dark theme and
+    desktop) moves the pool by only −1.3 KB (304.1 KB of 545.9 KB) while dark-sheet usage rises as
+    expected (method sensitivity validated) → the dead pool is robust, not a sampling artifact;
+    route-splitting not supported by the data; prune-at-source in one coordinated head-contract PR
+    is the remaining structural lever for `#100` after item 4. Still outside the union: hover/focus,
+    opened modal/cart/lightbox/nav, 22 other routes, print, reduced-motion.
 11. **Repo hygiene** (`04`): 24 root `sheet-*.png` (18.7 MB) tracked, excluded from Pages payload by
     `build_pages_artifact.py` → no production impact; cross-referenced with PROBIT §1.5
     (12 unreferenced `img/` files, 962 KB) as one owner housekeeping theme.

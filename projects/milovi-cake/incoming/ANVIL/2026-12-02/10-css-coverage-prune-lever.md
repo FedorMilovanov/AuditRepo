@@ -46,6 +46,37 @@ scroll to mid + bottom on each, union of used ranges per sheet.
   `scripts/lighthouse_regressions.py` guards and the n=3 artifact gate. One shared head contract
   (`02`) means one coordinated owner PR, not per-page hacks.
 
+## Wave-5 upgrade: 8 routes × 4 states matrix (32 loads)
+
+States: mobile 390 + desktop 1440, each in light and dark (`localStorage mc_theme`), same scroll
+protocol; routes add `/zakazat-tort-spb/`, `/otzyvy/`, `/dostavka-i-oplata/` and pull
+`gallery/gallery-2026.css` into the set. Raw: `raw/anvil-css-coverage-matrix-8x4.json`.
+
+| sheet | total KB | used KB | unused KB | used % |
+|---|---:|---:|---:|---:|
+| `/css/style.css` | 206.6 | 91.7 | 114.9 | 44.4 |
+| `/css/final-fixes.css` | 86.8 | 34.9 | 52.0 | 40.2 |
+| `/css/premium-overrides.css` | 71.8 | 36.9 | 34.9 | 51.4 |
+| `/css/mc-2026.css` | 58.3 | 24.1 | 34.2 | 41.4 |
+| `/css/v20-dark-and-fixes.css` | 50.1 | 25.1 | 25.0 | 50.1 |
+| `/css/gallery/gallery-2026.css` | 33.5 | 12.2 | 21.3 | 36.4 |
+| `/css/v20-fixes.css` | 32.8 | 16.9 | 15.8 | 51.6 |
+| `/css/fonts.css` / `fonts-italic.css` | 6.0 | ~0 | 6.0 | font-face semantics, excluded |
+| **Σ** | **545.9** | **241.8** | **304.1** | **44.3** |
+
+**Reading:** adding desktop widths, the full dark theme and three more routes moved the unused
+union by **−1.3 KB** versus the 5-route mobile union (305.4 → 304.1). Dark-theme sheets behave as
+expected (v20-dark used 10.5 → 25.1 KB), which validates the method's sensitivity: the ~304 KB pool
+is **robust dead weight**, not narrow-sampling artifact. Still outside the union: hover/focus
+states, opened modal/cart/lightbox/nav drawers, the other 22 routes, print and reduced-motion —
+so treat 304 KB as a conservative-stable pool with a further-unknown tail, and the product's own
+`scripts/css_coverage.cjs` interaction scenarios as the final arbiter before any deletion.
+
+**Corollary for route-splitting:** the matrix does **not** support per-route sheet splitting as a
+lever (every core sheet stays ~40–52% used on every route family; the only route-specific sheet,
+gallery's 33.5 KB, is already isolated and small). The lever is dead-rule pruning inside the six
+core sheets, in one coordinated head-contract PR.
+
 ## Disposition
 
 WORK_QUEUE research/owner-lane input. No MASTER row, no product change by ANVIL.
