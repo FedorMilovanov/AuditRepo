@@ -7,6 +7,22 @@
 
 ---
 
+## 0. These assertions were executed — results first
+
+This stopped being a paper proposal: all three assertions were implemented and run against the live local build in six phone cells (`/tmp/lane_dryrun.mjs`, then `/tmp/lane_verify2.mjs`, `/tmp/lane_verify3.mjs`). Raw data: `data/collapse-witness.json`. Two of the three needed changing as a result, and one of my published numbers was wrong.
+
+| Assertion | Executed result | Verdict |
+|---|---|---|
+| **A** document height stable after scroll-through | fails at **all 6** cells: −690 / −443 / −414 / −129 / −114 / −104 px | **detects it, but not portable** — see below |
+| **B** centre-point collision boolean | 1 collision at 360×640 and 375×667, **0 at 320×568** | **misses a real obstruction**; use a cover fraction instead |
+| **C** anchor lands in `[headerBottom, +120]` | passes at **every** cell (offset −1 px) | **the anchor is correct on a cold load** — my MS-01 Consequence A was measuring a different scenario |
+
+Three lessons, each of which changes the code below:
+
+1. **A is not portable.** It returns five different numbers for one defect because the scroll-through also renders the archive section, and at 375 px the page clamps so the archive's collapse is absorbed. Assert on `#categories` height, not on `document.scrollHeight` — same defect, one stable number per cell. The 8 px tolerance survives: the smallest real shift is 104 px and the largest legitimate movement is +5 px.
+2. **B must be a fraction, not a boolean.** At 320×568 the dock covers only the CTA's lower 37 px of 51, and the boolean's centre test disagrees with the fraction in opposite directions at that cell. The fraction reports 95 / 80 / 25 % at 360 / 375 / 390 and catches all three obstructed cells. Sample with `i/(samples-1)` so the outermost pixel rows are included.
+3. **C passes — and that is a finding about my own report, not about the lane.** The anchor lands 1 px above the header bottom on a cold load, because the archive is below the fold when navigation runs and the section above it then shrinks, pulling the target *up*. Keep the assertion (it is cheap and it guards the good state), but do not cite it as evidence of a defect.
+
 ## 1. The gap, restated as a number
 
 Two corrections to the framing this proposal started with, both established by reading the audit scripts at `9a0b52e` rather than inferring from the gate list:
@@ -50,7 +66,9 @@ These are the *only* new assertions proposed. They are deliberately mechanical �
 
 ```js
 // /, every cell in §2
-const before = await page.evaluate(() => document.documentElement.scrollHeight);
+// SECTION, not document — document.scrollHeight reads 5 different values for one
+// defect because the scroll-through also renders the archive below it.
+const before = await page.evaluate(() => document.querySelector('#categories').getBoundingClientRect().height);
 await page.evaluate(async () => {                       // real scroll, not scrollTo
   const step = window.innerHeight * 0.75;
   for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
@@ -59,9 +77,10 @@ await page.evaluate(async () => {                       // real scroll, not scro
   }
 });
 await page.waitForTimeout(400);                          // let content-visibility settle
-const after = await page.evaluate(() => document.documentElement.scrollHeight);
-assert(Math.abs(after - before) <= 8,
-  `doc height moved ${after - before}px after scroll-through (content-visibility placeholder?)`);
+const after = await page.evaluate(() => document.querySelector('#categories').getBoundingClientRect().height);
+assert(before - after <= 8,
+  `#categories shrank ${Math.round(before - after)}px after render (content-visibility placeholder?); ` +
+  `expected n x (342 - realCardHeight). Shrinkage only: growth (+5px at 600px) is not a defect.`);
 ```
 
 `8 px` is the tolerance, not the target: the real shift is 129–414 px, so any tolerance between 10 and 100 px catches it. Fail on **shrinkage**, warn on growth — shrinkage is what a too-large `contain-intrinsic-size` produces.
@@ -102,6 +121,21 @@ Two traps this deliberately avoids, both of which produced false results earlier
 
 - **`el.offsetParent === null` is not a visibility test** for fixed-position elements or elements under `overflow: hidden`. Use the computed-style + rect test above (the `effVisible` pattern).
 - **One sample point is ambiguous at an element's bottom edge.** The centre point is the only single point that is defensible; if a *partial* overlap is what you want to report (MS-02's 22 % and 10 % cases), sample five points on the vertical centre line and report the fraction obscured instead of asserting a boolean.
+
+**Executed result — prefer the fraction.** As written the boolean found 2 of 3 obstructed cells and missed 320×568, where the dock covers only the lower 37 px of a 51 px button. Replace the single centre sample with the fraction below and assert `coverFraction > 0.2`:
+
+```js
+const samples = 20
+let covered = 0
+for (let i = 0; i < samples; i++) {
+  const y = r.top + (r.height * i) / (samples - 1)   // i/(n-1): include the outer pixel rows
+  const hit = document.elementFromPoint(r.left + r.width / 2, y)
+  if (hit && !(el === hit || el.contains(hit) || hit.contains(el))) covered++
+}
+const coverFraction = covered / samples   // measured: 95% @360x640, 80% @375x667, 25% @390x844
+```
+
+Report the value even when it passes — 25 % at 390×844 is not a failure under this threshold, but it is the number that explains why MS-02 looked like a non-issue at the geometry CI samples.
 
 Silence it for the *intentional* case: an element covered by `[data-allowed-overlay]` (the consent panel's own ancestors) or by an element with a higher `z-index` that is a declared overlay, otherwise the consent panel's two buttons legitimately cover the dock's five and the lane goes red on correct behaviour.
 

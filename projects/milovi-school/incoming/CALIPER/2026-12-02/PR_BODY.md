@@ -18,7 +18,7 @@ Independent audit passes by **CALIPER** in the MILOVI GALAXY OMEGA wave. Both pa
 
 ### Wave 2 — `FedorMilovanov/Milovi_School` @ `9a0b52e` (= live `french.milovicake.ru/release.json`)
 
-`projects/milovi-school/incoming/CALIPER/2026-12-02/` — `README.md`, `REPORT.md`, `data/browser-matrix.json`, `data/anchor-table.json`, `data/spot-witness.json` (W3+W2 second angle on MS-01), `data/dock-clearance-witness.json` (W2 on MS-02/03/05), `data/editorial-boundary-witness.json` (W2/W3 on MS-08), `data/lifecycle-witness.json` (W6 history for MS-01/02/03/08), `MS-07_viewport_lane_proposal.md` (proposal only), `shots/` (5 captures, each with a sha256 sidecar)
+`projects/milovi-school/incoming/CALIPER/2026-12-02/` — `README.md`, `REPORT.md`, `data/browser-matrix.json`, `data/anchor-table.json`, `data/spot-witness.json` (W3+W2 second angle on MS-01), `data/dock-clearance-witness.json` (W2 on MS-02/03/05), `data/editorial-boundary-witness.json` (W2/W3 on MS-08), `data/lifecycle-witness.json` (W6 history for MS-01/02/03/08), `data/collapse-witness.json` (second-method re-measurement + executed lane assertions), `MS-07_viewport_lane_proposal.md` (proposal only), `shots/` (5 captures, each with a sha256 sidecar)
 
 | ID | Class | One line |
 |---|---|---|
@@ -39,6 +39,16 @@ The clone was shallow at first; after `git fetch --unshallow` (586 commits) four
 - **MS-02** came with the dock itself (`2b8aa17`, 2026-05-07), which is also the commit that introduced the lift expression `ScrollToTop`/`Toast` use. The convention is exactly as old as the bug.
 - **MS-03 is a missed migration.** The panel arrived 83 days after the dock (`0f7b844`). Then `f540e8d` (2026-11-05, "fix(ui): ... consent overlap") invented `syncConsentClearance()` for the gallery preview, commented «Hiding the floating control prevents covering bottom navigation or page CTAs», and hid the mobile pill rather than lifting anything — with a dock lift that had existed since May sitting unused beside it. One commit, all three facts, none applied to the panel.
 - **MS-08's transplant was authorised by a written rule** — `ebbb5aa`'s own docblock says «original archive source links remain in the article». Correct for citations; applied to a publisher cross-sell paragraph that was never a citation. A scope error in a sound rule, which is why fixing the sentence alone is not the fix.
+
+### The lane was executed, not just proposed
+
+The three MS-07 assertions were implemented and run against the live build in six phone cells. Outcomes, including the ones that went against this report:
+
+- **Assertion A** (document height stable after scroll-through) fails at all six cells but is **not portable** — it returns five different numbers for one defect. Rewritten to assert on `#categories` height.
+- **Assertion B** (centre-point collision) finds 2 of 3 obstructed cells and **misses 320×568**, where the dock covers only the lower 37 px of a 51 px button. Rewritten as a cover fraction: 95 % @360×640, 80 % @375×667, 25 % @390×844.
+- **Assertion C** (anchor landing) **passes at every cell** (target lands 1 px above the header bottom). That is a finding about this report, not the lane: on a *cold* `/#archive` load the archive is below the fold, `#categories` is still a placeholder, navigation measures the short layout, and the section then shrinks and pulls the target **up**. MS-01's Consequence A was measuring the scrolled-then-jumped case. **The cold-load anchor claim is withdrawn.**
+
+**Two of this package's own published numbers were also wrong** and are corrected: the `#categories` collapse at 320×568 is **−690 px**, not −345, and at 360×640 it is **−443 px**, not −295 (a harness that resized one page rather than using a fresh context under-counted how many cards were still placeholders). The mechanism is now stated as a formula — `n × (342 − realCardHeight)`, where `n` comes from viewport height and the card height from viewport width, which is precisely why the defect needs a two-axis matrix.
 
 ## What was confirmed healthy (do not "fix")
 
