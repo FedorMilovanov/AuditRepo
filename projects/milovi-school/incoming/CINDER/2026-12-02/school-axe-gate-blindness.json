@@ -1,0 +1,189 @@
+{
+  "generatedAt": "2026-12-02T20:35:01.558Z",
+  "question": "Why did the product pipeline not catch target-size / duplicate contentinfo / Label-in-Name?",
+  "method": "Same AxeBuilder call as scripts/audit_ui_interactions.mjs:504 against the same static dist server CI uses; one dimension relaxed per row.",
+  "findings": [
+    {
+      "variant": "harness-as-shipped (mobile 390, wcag2a/2aa/21aa, article)",
+      "config": {
+        "width": 390,
+        "height": 844,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21aa"
+        ],
+        "path": "/articles/recipe-kouglof/"
+      },
+      "violations": []
+    },
+    {
+      "variant": "harness + wcag22aa tags (mobile 390, article)",
+      "config": {
+        "width": 390,
+        "height": 844,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21aa",
+          "wcag22aa"
+        ],
+        "path": "/articles/recipe-kouglof/"
+      },
+      "violations": []
+    },
+    {
+      "variant": "harness + desktop 1440 (wcag2a/2aa/21aa, article)",
+      "config": {
+        "width": 1440,
+        "height": 900,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21aa"
+        ],
+        "path": "/articles/recipe-kouglof/"
+      },
+      "violations": []
+    },
+    {
+      "variant": "harness tags + desktop 1440 + wcag22aa (article)",
+      "config": {
+        "width": 1440,
+        "height": 900,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21aa",
+          "wcag22aa"
+        ],
+        "path": "/articles/recipe-kouglof/"
+      },
+      "violations": [
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "nodes": 2,
+          "sample": [
+            ".block.tracking-\\[0\\.2em\\].hover\\:text-amber-800:nth-child(4)"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "harness tags on /canon/ (mobile 390)",
+      "config": {
+        "width": 390,
+        "height": 844,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21aa"
+        ],
+        "path": "/canon/"
+      },
+      "violations": []
+    },
+    {
+      "variant": "harness tags + wcag21a on /canon/ (mobile 390)",
+      "config": {
+        "width": 390,
+        "height": 844,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21aa",
+          "wcag21a"
+        ],
+        "path": "/canon/"
+      },
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 17,
+          "sample": [
+            "a[href$=\"recipe-saint-honore/\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "harness tags (wcag2a/2aa/21aa) on article (mobile 390)",
+      "config": {
+        "width": 390,
+        "height": 844,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21aa"
+        ],
+        "path": "/articles/recipe-kouglof/"
+      },
+      "violations": []
+    },
+    {
+      "variant": "harness tags + best-practice on article (mobile 390)",
+      "config": {
+        "width": 390,
+        "height": 844,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21aa",
+          "best-practice"
+        ],
+        "path": "/articles/recipe-kouglof/"
+      },
+      "violations": [
+        {
+          "id": "landmark-no-duplicate-contentinfo",
+          "impact": "moderate",
+          "nodes": 1,
+          "sample": [
+            "#about"
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": 2,
+          "sample": [
+            "#about"
+          ]
+        },
+        {
+          "id": "landmark-complementary-is-top-level",
+          "impact": "moderate",
+          "nodes": 1,
+          "sample": [
+            ".my-10"
+          ]
+        }
+      ]
+    }
+  ],
+  "harnessFacts": {
+    "axeGateLocation": "scripts/audit_ui_interactions.mjs:496-519",
+    "skippedWithoutEnvVar": "yes — prints \"axe not requested\" and still exits 0",
+    "ciSetsEnvVar": "no — grep UI_AUDIT_AXE_MODULE .github/ = 0 matches",
+    "axeDependencyDeclared": "no — not in dependencies or devDependencies",
+    "tagsUsed": "wcag2a, wcag2aa, wcag21aa only (excludes wcag22aa => 2.5.8 Target Size, and all best-practice landmark rules)",
+    "viewportUsed": "390x844 only (reading rail is hidden lg:block, so desktop-only target-size cannot appear)",
+    "auditScopes": "article page + search dialog + menu only; /canon/ is never audited",
+    "observedChecksWithoutEnvVar": 38,
+    "observedChecksWithEnvVar": 40,
+    "result": "exit 0 in both cases"
+  },
+  "matrix": {
+    "target-size (2.5.8 AA)": "needs wcag22aa tag AND viewport >=1024 (harness has neither)",
+    "landmark-* (best-practice)": "needs best-practice tag (harness never enables it)",
+    "label-content-name-mismatch (2.5.3 A)": "needs wcag21a tag AND a /canon/ page (harness audits article+search+menu only)"
+  },
+  "silentSkipReachableInCI": {
+    "fact": "scripts/audit_ui_interactions.mjs reads UI_AUDIT_AXE_MODULE, and the workflow at .github/workflows/deep-polish-audit.yml:162-167 sets only BASE_URL and UI_AUDIT_FULL.",
+    "consequence": "Anyone who edits the workflow to add UI_AUDIT_AXE_MODULE (the documented way to enable the gate) can also change the env block — a PR could add UI_AUDIT_AXE_MODULE= and the run stays green with 38 checks and \"axe not requested\". The gate is opt-in by environment, not by declaration, so enabling it is not protected by CODEOWNERS review of scripts/.",
+    "observed": "with the variable set: 40 checks, exit 0; without it: 38 checks, exit 0. Both green while 3 violation classes exist.",
+    "riskClass": "audit-harness / false-green, not a reader-facing defect"
+  }
+}

@@ -74,5 +74,12 @@
     "results": "npm audit: 0 vulnerabilities (exit 0). npm run validate: exit 0 with every gate green (tsc, eslint, content/depth/editorial, source-link + quote + mixed-script selftests, build 169 pages, raw-build audit 170 documents/172 HTML/18,728,130 bytes, audit:site incl. SEO 31,030 checks over 168 pages, render, no-JS 16,317 checks, privacy 172 documents).",
     "status": "NOT a Product change. Performed in /tmp/school-sec only to prove the fix is sufficient and non-breaking; no branch, commit or PR was created in the Product repository."
   },
-  "confidence": "high for the advisory set and for the fix's sufficiency; the vulnerable code is dev-toolchain only, so this is a supply-chain hygiene defect, not a runtime risk to readers."
+  "confidence": "high for the advisory set and for the fix's sufficiency; the vulnerable code is dev-toolchain only, so this is a supply-chain hygiene defect, not a runtime risk to readers.",
+  "gateStructuralProperties": {
+    "lockfileVersion": 3,
+    "postinstallScript": "none — no path rewrites package-lock.json during npm ci",
+    "driftBehaviour": "npm ci on a package.json/lock mismatch exits 1 (EUSAGE: \"lock file's astro@7.4.12 does not satisfy astro@7.4.11\"), verified in the disposable worktree",
+    "silentSkip": "not reachable for the security gate: unlike the axe gate, audit:security has no opt-out branch and no env guard",
+    "conclusion": "The dependency gate is structurally sound: it cannot be skipped, and drift aborts the job. Its only failure was advisory-database timing, so the honest fix is the override bump, not a gate change."
+  }
 }

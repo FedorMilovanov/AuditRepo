@@ -70,6 +70,29 @@ The two act-transition links (`src/components/CanonExperience.tsx:341-356`) show
 - **Sufficient minimal fix, validated without touching the Product repo**: `overrides.minimatch = "^11.0.9"`, `overrides.cross-spawn = "^7.1.2"` resolves 11.0.10 / 7.1.2, `npm audit` → **0 vulnerabilities**, and full `npm run validate` → **exit 0** with all gates green.
 - Evidence: `school-dependency-security.json`.
 
+### MS-A11Y-GATE-001 — the product's own axe gate is skipped and cannot see these classes (audit-harness / false-green)
+
+`scripts/audit_ui_interactions.mjs:496-519` contains a real axe gate, but it only runs when `UI_AUDIT_AXE_MODULE` is set, and no workflow sets it: `.github/workflows/deep-polish-audit.yml:162-167` passes `BASE_URL` and `UI_AUDIT_FULL` only. `axe-core` is not a dependency either. So the run prints `axe not requested; set UI_AUDIT_AXE_MODULE…` and **exits 0** — 38 checks instead of 40, green either way.
+
+I ran that script unmodified against the same static `dist` server CI uses, with the module supplied:
+
+| Configuration | Result |
+|---|---|
+| as shipped (390×844, `wcag2a, wcag2aa, wcag21aa`, article+search+menu) | **no violations** — 40/40 checks pass |
+| \+ `wcag22aa` tag | still none at mobile |
+| \+ desktop 1440 | still none |
+| \+ desktop 1440 **and** `wcag22aa` | `target-size×2` ← needs **both** |
+| \+ `wcag21a` on `/canon/` | `label-content-name-mismatch×17` ← needs the tag **and** a page the harness never visits |
+| \+ `best-practice` on the article | `landmark-no-duplicate-contentinfo`, `landmark-unique`, `landmark-complementary-is-top-level` |
+
+Three independent blind spots: **tag set** (no `wcag22aa` ⇒ no 2.5.8; no `best-practice` ⇒ no landmark rules; no `wcag21a` ⇒ no 2.5.3), **viewport** (390 px only, while the affected rail is `hidden lg:block`), and **scope** (article, search dialog and menu only — `/canon/`, `/about/`, `/materials/` are never audited).
+
+This also makes the gate fragile in a way `CODEOWNERS` does not cover. Enabling it means editing the env block at `deep-polish-audit.yml:162`; the workflow's own comment there says these audits "arrive with the UI branch" and should stay ready "without copying its tests or introducing new dependencies here", which is a plausible reason the variable was never wired. Because the capability is selected by environment rather than declared in the repository, a change that sets `UI_AUDIT_AXE_MODULE` to an empty value would keep the job green, and `CODEOWNERS` protects `scripts/` but not the workflow's env values.
+
+By contrast the dependency gate is structurally sound — I checked: no opt-out branch, no `postinstall` rewriting the lock, and `npm ci` correctly aborts with `EUSAGE` on package.json/lock drift. Its only problem was advisory-database timing, so the fix there is the override bump, not a gate change.
+
+Evidence: `school-axe-gate-blindness.json`.
+
 ## 3. Checked and clean (so they are not re-reported)
 
 - Route matrix: 6 routes × 2 viewports (390×844 DPR2 mobile, 1440×900 desktop) — all HTTP 200, **zero page-level horizontal overflow**, one `<h1>` each, no broken images, no JS exceptions. The only failed request in every cell is `fonts.googleapis.com` (sandbox egress), so best-practices 96 is an environment artifact.
@@ -85,7 +108,8 @@ The two act-transition links (`src/components/CanonExperience.tsx:341-356`) show
 2. **Asides used as layout containers.** The article page composes `<aside>` for the reading rail, pull quotes and Canon navigation inside `<main>`; `complementary` semantics were assumed from the visual role, but an `aside` inside `main` is only a valid `complementary` when it is not nested in another landmark.
 3. **No vertical padding on two text buttons.** The control column relies on `mt-2` + line box only; every other control in the card has padding (`Копировать ссылку` is 28 px high because of `pt-3`).
 4. **`aria-label` on a container link.** The Canon card/transition links name the whole block with a sentence, overriding visible text — correct for the 15 dossiers (they need the intent verb) and wrong for the two transitions, whose visible words are the label.
-5. **Pinned override vs moving advisory DB.** `overrides.minimatch = "11.0.1"` was a deliberate past fix (`dd4d98e`); it is now inside the vulnerable range, and no override exists for cross-spawn.
+5. **The a11y gate is opt-in and narrow.** The harness exists but is triple-gated (env var, tag list, single viewport, three routes); its green result describes a much smaller surface than the product ships.
+6. **Pinned override vs moving advisory DB.** `overrides.minimatch = "11.0.1"` was a deliberate past fix (`dd4d98e`); it is now inside the vulnerable range, and no override exists for cross-spawn.
 
 ## 5. What to do / what not to do
 
@@ -93,7 +117,7 @@ Do:
 1. Bump the two `overrides` (`minimatch ^11.0.9`, `cross-spawn ^7.1.2`) and regenerate the lock — smallest change that clears the red gate; validated green end-to-end.
 2. Give the reading-control buttons vertical padding (e.g. `py-1.5`) — removes the only WCAG 2.5.8 failure at desktop widths.
 3. Make the policy footer a labelled region or give the site footer a distinct name; drop `aria-label` from the two Canon act-transition links.
-4. Consider wiring `UI_AUDIT_AXE_MODULE` in CI: `scripts/audit_ui_interactions.mjs` has a full axe gate but skips silently without that variable, and `axe-core` is not a dependency — which is why none of the above was caught by the product's own pipeline.
+4. Make the a11y gate real: declare `@axe-core/playwright` as a devDependency, always run the axe block (fail if the module is missing instead of printing a note), add `wcag22aa` + `best-practice`, run one desktop viewport, and include `/canon/` and the static pages. This is the single highest-leverage change of the four: it is what keeps the other three from coming back.
 
 Do not:
 - Do not treat the 15 Canon card `label-content-name-mismatch` items as defects; only the 2 transitions are.
@@ -104,7 +128,7 @@ Do not:
 ## 6. Saved evidence
 
 `README.md` (this file), `IDENTITY.md`, `REPORT.md` (Russian), `product-head.txt`, and:
-`school-dependency-security.json`, `school-route-matrix.json`, `school-lighthouse.json`, `school-axe-target-size.json`, `school-axe-full.json`, `school-wcag-theme-axe.json`, `school-reading-controls-target-size.json`, `school-landmark-census.json`, `school-landmark-dom.json`, `school-canon-accessible-names.json`, `school-disposition-verification.json`, `school-home-reveal-contrast-noise.json`, `school-home-contrast-settled.json`, `shots/school-article-reading-controls-1440.png`.
+`school-dependency-security.json`, `school-route-matrix.json`, `school-lighthouse.json`, `school-axe-target-size.json`, `school-axe-full.json`, `school-wcag-theme-axe.json`, `school-reading-controls-target-size.json`, `school-landmark-census.json`, `school-landmark-dom.json`, `school-canon-accessible-names.json`, `school-disposition-verification.json`, `school-home-reveal-contrast-noise.json`, `school-home-contrast-settled.json`, `school-axe-gate-blindness.json`, `shots/school-article-reading-controls-1440.png`.
 
 ## 7. Not verified
 

@@ -38,6 +38,9 @@
 **MS-A11Y-LABEL-001 — ссылки-переходы Canon ломают «Label in Name» (WCAG 2.1 SC 2.5.3 A).**
 `CanonExperience.tsx:341-356`: видимый текст `ACTE I / ACTE II / LA SIGNATURE ↓`, а `aria-label` = `Перейти к акту II: LA SIGNATURE` — видимых слов в имени нет. Lighthouse показывает 17 узлов `label-content-name-mismatch` на `/canon/`: 15 карточек — не дефект по существу (в их `aria-label` есть название работы, ловится подзаголовок и номер), реальны только **2** ссылки-перехода. Правило экспериментальное (`weight: 0`), поэтому оценка доступности всё равно 100.
 
+**MS-A11Y-GATE-001 — собственный axe-гейт продукта пропускается и слеп к этим классам (false-green).**
+В `scripts/audit_ui_interactions.mjs:496-519` есть настоящий axe-гейт, но он запускается только при заданной `UI_AUDIT_AXE_MODULE`, а её не задаёт ни один workflow (`.github/workflows/deep-polish-audit.yml:162-167` передаёт только `BASE_URL` и `UI_AUDIT_FULL`); `axe-core` в зависимостях отсутствует. Скрипт печатает `axe not requested…` и **выходит с кодом 0** — 38 проверок вместо 40, зелено в обоих случаях. Я запустил его без изменений против того же статического `dist`, что и CI, и добавил модуль: как есть — 40/40 и **ноль нарушений**; `target-size` появляется только при **одновременном** добавлении тега `wcag22aa` и desktop-вьюпорта 1440 (в гейте 390 px, а затронутая панель — `hidden lg:block`); `label-content-name-mismatch` — только с тегом `wcag21a` и на `/canon/`, который гейт вообще не посещает; landmark-правила — только с `best-practice`. Три независимые слепые зоны: набор тегов, вьюпорт, охват страниц. Плюс включение гейта требует правки env-блока `deep-polish-audit.yml:162`, а комментарий самого workflow объясняет, что эти аудиты «приходят с UI-веткой» и должны оставаться готовыми «без копирования тестов и новых зависимостей»; поэтому возможность выбирается окружением, а не объявляется в репозитории — установка переменной в пустое значение сохранит зелёный job, а `CODEOWNERS` защищает `scripts/`, но не значения env в workflow. Для сравнения: гейт зависимостей структурно корректен — нет opt-out, нет `postinstall`, `npm ci` падает с `EUSAGE` при расхождении lock и package.json, поэтому там нужна правка override, а не гейта.
+
 ## 3. Проверено и чисто (повторно не сообщать)
 
 - Матрица 6 маршрутов × 2 viewport: HTTP 200, **нулевой горизонтальный overflow страницы**, один `<h1>`, нет битых изображений и JS-исключений. Единственный неудавшийся запрос во всех ячейках — `fonts.googleapis.com` (нет egress из sandbox), поэтому best-practices 96 — артефакт среды.
@@ -53,17 +56,18 @@
 2. `<aside>` используется как контейнер вёрстки внутри `<main>` — визуальная роль подменила семантику `complementary`.
 3. В колонке управления у двух кнопок нет вертикального padding (у «Копировать ссылку» он есть — 28 px).
 4. `aria-label` на контейнерной ссылке перекрывает видимый текст: оправдано для 15 досье, ошибочно для 2 переходов.
-5. Закреплённый `overrides.minimatch = "11.0.1"` (прошлый фикс `dd4d98e`) теперь внутри уязвимого диапазона; для cross-spawn override отсутствует.
+5. **axe-гейт опционален и узок**: env-переменная + набор тегов + один вьюпорт + три страницы; его зелёный результат описывает гораздо меньшую поверхность, чем продукт.
+6. Закреплённый `overrides.minimatch = "11.0.1"` (прошлый фикс `dd4d98e`) теперь внутри уязвимого диапазона; для cross-spawn override отсутствует.
 
 ## 5. Что делать / чего не делать
 
-Делать: (1) поднять два `overrides` и перегенерировать lock — минимальная правка, проверенная сквозным зелёным `validate`; (2) дать кнопкам вертикальный padding; (3) сделать policy-footer именованным регионом либо дать сайт-футеру отдельное имя, снять `aria-label` с двух переходов Canon; (4) подумать о `UI_AUDIT_AXE_MODULE` в CI — в `scripts/audit_ui_interactions.mjs` есть полноценный axe-гейт, но без этой переменной он молча пропускается, а `axe-core` не в зависимостях, поэтому ни одна из находок выше не была поймана собственным пайплайном.
+Делать: (1) поднять два `overrides` и перегенерировать lock — минимальная правка, проверенная сквозным зелёным `validate`; (2) дать кнопкам вертикальный padding; (3) сделать policy-footer именованным регионом либо дать сайт-футеру отдельное имя, снять `aria-label` с двух переходов Canon; (4) сделать a11y-гейт настоящим: объявить `@axe-core/playwright` в devDependencies, всегда выполнять axe-блок (падать при отсутствии модуля, а не печатать заметку), добавить `wcag22aa` + `best-practice`, один desktop-вьюпорт и страницы `/canon/` и статические. Это самая важная из четырёх правок — именно она не даёт трём остальным вернуться.
 
 Не делать: не считать 15 карточек Canon нарушениями 2.5.3; не сообщать контраст главной; не заявлять production/CrUX-производительность по lab-прогону (локальный несжатый preview); не заявлять покрытие Firefox/WebKit — загрузка Firefox упала с `ECONNRESET`, всё браузерное — Chromium 153.
 
 ## 6. Доказательства
 
-`README.md`, `IDENTITY.md`, `REPORT.md`, `product-head.txt`; JSON: `school-dependency-security.json`, `school-route-matrix.json`, `school-lighthouse.json`, `school-axe-target-size.json`, `school-axe-full.json`, `school-wcag-theme-axe.json`, `school-reading-controls-target-size.json`, `school-landmark-census.json`, `school-landmark-dom.json`, `school-canon-accessible-names.json`, `school-disposition-verification.json`, `school-home-reveal-contrast-noise.json`, `school-home-contrast-settled.json`; скриншот `shots/school-article-reading-controls-1440.png`.
+`README.md`, `IDENTITY.md`, `REPORT.md`, `product-head.txt`; JSON: `school-dependency-security.json`, `school-route-matrix.json`, `school-lighthouse.json`, `school-axe-target-size.json`, `school-axe-full.json`, `school-wcag-theme-axe.json`, `school-reading-controls-target-size.json`, `school-landmark-census.json`, `school-landmark-dom.json`, `school-canon-accessible-names.json`, `school-disposition-verification.json`, `school-home-reveal-contrast-noise.json`, `school-home-contrast-settled.json`, `school-axe-gate-blindness.json`; скриншот `shots/school-article-reading-controls-1440.png`.
 
 ## 7. Не проверено
 
