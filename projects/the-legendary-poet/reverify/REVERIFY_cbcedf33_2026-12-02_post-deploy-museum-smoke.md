@@ -137,3 +137,17 @@ The new #657 commits now correct the two previously identified test-contract def
 #659 remains the only independently based candidate on current main and must be certified first. #653 and #657 are now diverged from current main by two and three commits respectively; do not merge their stale-base heads. After #659 is accepted, reconcile both against the resulting main and produce **one combined no-layer release candidate**: remove `.noise-bg` from HTML/CSS and the #653-only `public/shell-grain.png`; preserve #653's approved Fet release/home work and #657's Safari pixel regression plus zero-layer singleton contract. Run the full exact-head matrix on that combined tree and deploy it once. #633 remains downstream because of six shared paths with #653 and the 174-byte CSS overage.
 
 No P2 closure, no merge, no Pages deployment and no check waiver is claimed by this checkpoint.
+
+
+### W133 path-conflict refresh
+
+Current changed-path API readback after the new #659 desktop-WebKit commit shows these exact overlaps:
+
+| Pair | Shared changed paths | Integration rule |
+|---|---|---|
+| #653 ↔ #657 | `index.html`, `src/index.css`, `qa/home-polish.spec.mjs`, `qa/shell-noise-singleton.spec.mjs` | One combined no-layer release candidate; preserve both home-polish and zero-layer/shell viewport tests. |
+| #653 ↔ #659 | `.github/workflows/manual-browser-qa.yml` | Merge #659 first; when rebasing #653, preserve the new desktop-WebKit picker step and #653's Safari-before-Chromium/timeout changes additively. |
+| #657 ↔ #659 | `qa/poets-status.spec.mjs` | Preserve #659's Memory Places geometry/operability tests when reconciling #657 visual captures. |
+| #653 ↔ #633 | `index.html`, `package.json`, `public/discovery-manifest.json`, `public/sitemap.xml`, `scripts/validate-library.ts`, `src/pages/PoetDetailPage.tsx` | Keep #633 downstream of the combined #653/#657 release and regenerate discovery outputs from canonical generators. |
+
+This supersedes the earlier W132 statement that #659 had no changed-path overlap with #653: the new desktop-WebKit workflow step creates a real shared workflow-file seam. The safe order remains #659 first, then one combined #653/#657 no-layer candidate, then #633.
