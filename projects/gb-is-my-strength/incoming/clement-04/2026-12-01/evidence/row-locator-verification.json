@@ -36,6 +36,18 @@
    "scope_correction": "грепом по всему src найдено 41 вхождение pagefind-meta=\"author\": 26 «Автор-редактор: …», 5 «Редактор: …», 8 без роли. Прежняя формулировка «как все остальные маршруты» неверна: без роли ещё семь файлов — src/pages/podrostok-za-kadrom/index.astro, src/pages/otstupniki/index.astro, src/components/article-pilots/{teen-series/TeenSeriesArticlePage,pastor-series/PastorSeriesArticlePage,genesis6/Genesis6ArticlePage,apostasy-series/ApostasySeriesArticlePage}.astro и src/components/about/AboutArticle.astro",
    "about_exception": "AboutArticle.astro — страница-профиль автора, там имя без роли допустимо по смыслу; в область дефекта не включаю",
    "verdict": "подтверждено, область расширена с одного маршрута до семи страниц"
+  },
+  {
+   "id": "C4-16",
+   "file": "src/components/article-pilots/gill-part3/GillPart3ArticleBody.astro",
+   "line": 649,
+   "checked_against": "product main e52ae5a4",
+   "observed": "в навигации «Дальше по серии · 6 из 6 · ~8 мин» ведёт на «Справочник по Гиллу»",
+   "counterpart": {
+    "file": "src/components/article-pilots/gill-series/gillSeriesData.ts",
+    "observed": "readingTime: \"15 мин\" (строка 103) для того же маршрута; readingProgressPartMin: 15 (строка 264); readingProgressTotalMin: 239 (строка 116)"
+   },
+   "verdict": "противоречие 8 против 15 подтверждено на текущем main, а не только на якоре"
   }
  ],
  "gate": "verify-evidence.py проверяет, что каждый файл из locator строки допуска либо среди перелокализованных свидетелей, либо существует в этом репозитории, либо записан здесь с результатом проверки"
