@@ -109,6 +109,28 @@ def check_jsonl_against_table(table_rows, records, errors):
             fail(f'jsonl {rid}: admission says RETRACTED, record does not', errors)
 
 
+def check_locator_recheck(records, errors):
+    """Every verbatim product witness must have been re-located, not just written down."""
+    path = INTAKE / 'evidence' / 'locator-recheck.json'
+    if not path.is_file():
+        fail('evidence/locator-recheck.json: missing (run recheck-locators.py)', errors)
+        return
+    data = json.loads(path.read_text(encoding='utf-8'))
+    if data['failures']:
+        fail(f'locator recheck has {len(data["failures"])} unresolved witness(es)', errors)
+    expected = [r for r in records
+                if 'verbatim' in (r.get('quoted_kind') or '')
+                and r.get('file') not in ('n/a', None)
+                and not str(r.get('file', '')).startswith('evidence/')]
+    relocated = {x['id'] for x in data['records']}
+    missing = sorted({r['id'] for r in expected} - relocated)
+    if missing:
+        fail(f'locator recheck does not cover {missing}', errors)
+    for x in data['records']:
+        if x['delta'] not in (None, 0):
+            fail(f'{x["id"]}: recorded line {x["line_recorded"]} but found at {x["line_found"]}', errors)
+
+
 def check_handoff_exists(errors):
     """The package must have an entry point, not only a report.
 
@@ -235,6 +257,7 @@ def main() -> int:
 
     check_jsonl_against_table(table_rows, records, errors)
     check_handoff_exists(errors)
+    check_locator_recheck(records, errors)
     check_report_section_order(report_text, errors)
     check_report_121_matches_table(report_text, table_rows, errors)
     check_proposal_coverage(table_rows, errors)
