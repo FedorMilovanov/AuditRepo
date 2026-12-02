@@ -1,7 +1,7 @@
 # ARENA DEEP AUDIT — mission assignment example
 
 **Статус:** supporting assignment template for the single universal Arena core, 2026-12-03.  
-**Это НЕ самостоятельный промпт и НЕ отдельная система правил.** Для любой сессии копируй только [ARENA_CORE_PROMPT.md](ARENA_CORE_PROMPT.md), заполняй его MISSION ASSIGNMENT и добавляй только нужные предметные ссылки из этого документа.
+**Это НЕ самостоятельный промпт и НЕ отдельная система правил.** Для любой сессии копируй только [ARENA_CORE_PROMPT.md](ARENA_CORE_PROMPT.md), заполняй его MISSION ASSIGNMENT и добавляй только нужные предметные ссылки из этого документа. **Зависимость:** универсальное ядро пока находится в Draft PR [#630](https://github.com/FedorMilovanov/AuditRepo/pull/630); этот assignment brief не запускать как самостоятельный prompt и не использовать до интеграции #630.
 
 ## Example assignment — deep audit
 
