@@ -75,6 +75,35 @@ def main():
     print('A gate that checks only class A reports 23 and misses 2.')
     print('The Product rule (>=3 consecutive Latin chars) misses class B entirely.')
 
+    # ── THIS SCRIPT HAD NO EXIT CODE (§AE) ───────────────────────────────────
+    # It printed 23 / 2 / 25 and returned 0 for every possible corpus. Every
+    # caller — verify-all.sh included — treated that 0 as «the shipped rule
+    # agrees», because `if python3 glyphguard.py` asks exactly one question and
+    # this script answered it the same way whether the numbers were right or
+    # wrong. A print is not a verdict.
+    #
+    # It now asserts the figures this package publishes, and says which it
+    # compared. The numbers are the ones printed above, unchanged: the rule is
+    # the Product's, not mine.
+    EXPECT = {'class_a_tokens': 23, 'class_b_tokens': 2, 'verses': 25,
+              'non_homoglyph': 0, 'total_verses': 31169}
+    got = {'class_a_tokens': len(class_a), 'class_b_tokens': len(class_b),
+           'verses': len(verses_a | verses_b), 'non_homoglyph': len(nontwin),
+           'total_verses': total}
+    print()
+    bad = [(k, got[k], v) for k, v in EXPECT.items() if got[k] != v]
+    if bad:
+        print('VERDICT: FAIL — the shipped rule no longer reproduces this '
+              'package\'s published figures')
+        for k, g, e in bad:
+            print(f'   {k}: got {g}, published {e}')
+        sys.exit(1)
+    print(f'VERDICT: PASS — the shipped rule reproduces all {len(EXPECT)} '
+          f'published figures on this corpus '
+          f'({EXPECT["class_a_tokens"]} class A, {EXPECT["class_b_tokens"]} '
+          f'class B, {EXPECT["verses"]} verses)')
+    sys.exit(0)
+
 
 if __name__ == '__main__':
     main()

@@ -1134,3 +1134,39 @@ The third case is the control: without it, the first two could pass for the triv
 **§AE4. The script deleted its own repair, twice, without a message.** Step 4 runs `git restore --source=HEAD --worktree --staged .`. When `recover.sh` is the file being edited, its **uncommitted** repair is erased by the very run meant to exercise it. I watched a correct §AE block vanish and the next run pass the **old** code — twice — before looking at the file's byte size instead of its behaviour: `3194 bytes` on a 4000-byte edit is the tell. Now recorded in the file itself. This is not a defect to repair; it is a property of a script whose job is to make the worktree equal HEAD — and it is now documented where it bites.
 
 **§AE5. The rule, seventh form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail. **§AE: a PASS must name the measure it passed under. The same gate said PASS with 0 findings or with 44 depending on an environment variable the reader could not see — and the number of findings in this package was never the number being printed.**
+
+---
+
+## §AF — A check whose PASS label said «runs», and a gate with no exit code at all
+
+**§AF0. Applying §AE to my own suite.** §AE says a PASS must name the measure it passed under. Read against `verify-all.sh`, two labels failed that test: «gate-population (partition sums, 4 shapes non-empty)» describes the **tautology §AA removed** — the label outlived the check and would keep saying it if the new one broke; and «glyphguard.py (shipped rule runs)» names the weakest possible measure, that the file executed. The third item is not a label problem at all.
+
+**§AF1. `glyphguard.py` has no exit code.** `grep -n 'sys.exit\|exit('` returns nothing. It printed 23 / 2 / 25 and returned **0 for every possible corpus**. The suite called it as `if python3 glyphguard.py` — one question, one answer, identical whether the numbers agreed or not. **A print is not a verdict**, and this is the third member of the same family: §Y a grep that matched a prefix, §AD a gate given no input, now a script that cannot say «no».
+
+**§AF2. Made into a gate, with the published figures as the assertion.** It compares five numbers and exits 1 on any difference: class A 23 · class B 2 · verses 25 · non-homoglyph letters 0 · corpus verses 31169. Verified in **both** directions on a copy of the corpus with no other change:
+
+```
+real corpus            -> VERDICT: PASS, exit 0  (23 class A, 2 class B, 25 verses)
+one «лицoм» repaired   -> VERDICT: FAIL, exit 1  class_a_tokens: got 22, published 23
+                                                 verses: got 24, published 25
+```
+
+And through the suite against that doctored Product:
+
+```
+FAIL  glyphguard.py (exit non-zero: shipped rule disagrees with 23/2/25)
+RESULT: 6 FAILED, 0 skipped
+```
+
+**§AF3. The failure branch was a SKIP.** When `glyphguard.py` could not run, the suite printed SKIP — a status that reads as «not applicable» rather than «the checking of this could not happen». It is a FAIL now, printed with its tail. A verdict that is missing must not be filed under «nothing to report».
+
+**§AF4. The labels now state the measure:**
+
+```
+gate-population (197 dirs at the walked shapes == independent walk; 4 shapes non-empty)
+glyphguard.py   (shipped rule reproduces 23/2/25 — exit code, not a print)
+```
+
+The first is §AA's number, not §AA's removed tautology.
+
+**§AF5. The rule, eighth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure. **§AF: an executable that cannot return non-zero is not a check, whatever it prints. Reading its output proves nothing about whether anyone ever compares it.**

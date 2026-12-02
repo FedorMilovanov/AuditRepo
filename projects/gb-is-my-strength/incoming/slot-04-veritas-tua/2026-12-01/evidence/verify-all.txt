@@ -1,12 +1,12 @@
 == Product-independent checks ==
   PASS  id-attachment-check (6 MASTER rows, 1 wildcard family, 6 foreign, all resolve)
   PASS  id-attachment-regression (mutant rejected)
-  PASS  gate-population (partition sums, 4 shapes non-empty)
+  PASS  gate-population (197 dirs at the walked shapes == independent walk; 4 shapes non-empty)
   PASS  surface-claims-regression (healthy transcript accepted, 7 rejected)
   PASS  master-row-citations (regenerated from the tree, no stale numbers)
   PASS  recover-regression (failing gate stops the run, no RECOVERED)
 == Checks that need Product on disk ==
   PASS  surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
-  PASS  glyphguard.py (shipped rule runs)
+  PASS  glyphguard.py (shipped rule reproduces 23/2/25 — exit code, not a print)
 
 RESULT: all runnable checks passed, 0 skipped (see above for why)

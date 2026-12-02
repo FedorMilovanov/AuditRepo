@@ -1825,3 +1825,59 @@ AE5. THE RULE, SEVENTH FORM. §Y comparison, §Z call form, §AA independent
 STATUS: sixth recovery complete at 3d31fce1… == remote, dirty 0. Product
 read-only at b3b054c3126a1f15f3a4107764127584c44932c0 (corpus 759c5380ced6c54c).
 verify-all.sh 8/8 PASS, 0 skipped.
+
+══════════════════════════════════════════════════════════════════════════════
+§AF  A CHECK WHOSE PASS LABEL SAID «runs», AND A GATE WITH NO EXIT CODE AT ALL
+
+AF0. APPLYING §AE TO MY OWN SUITE. §AE says a PASS must name the measure it
+    passed under. Read against verify-all.sh, three labels failed that test:
+        «gate-population (partition sums, 4 shapes non-empty)»
+            — describes the TAUTOLOGY §AA removed. The label outlived the check
+              it described and would keep saying it if the new one broke.
+        «glyphguard.py (shipped rule runs)»
+            — names the weakest possible measure: that the file executed.
+        and the third, which is not a label problem at all:
+
+AF1. glyphguard.py HAS NO EXIT CODE. `grep -n 'sys.exit\|exit('` returns nothing.
+    It printed 23 / 2 / 25 and returned 0 for every possible corpus. The suite
+    called it as `if python3 glyphguard.py` — one question, one answer, and the
+    answer was identical whether the numbers agreed or not. A print is not a
+    verdict, and this is the third member of the same family this session
+    (§Y grep prefix, §AD empty input, now a script that cannot say «no»).
+
+AF2. MADE INTO A GATE, WITH THE PUBLISHED FIGURES AS THE ASSERTION.
+    It now compares five numbers and exits 1 on any difference:
+        class A tokens 23 · class B tokens 2 · verses 25 ·
+        non-homoglyph letters 0 · corpus verses 31169
+    Verified in BOTH directions, on a copy of the corpus with no other change:
+        real corpus                    -> VERDICT: PASS, exit 0
+                                        (23 class A, 2 class B, 25 verses)
+        one «лицoм» repaired           -> VERDICT: FAIL, exit 1
+                                        class_a_tokens: got 22, published 23
+                                        verses: got 24, published 25
+    And through the suite, against that doctored Product:
+        FAIL glyphguard.py (exit non-zero: shipped rule disagrees with 23/2/25)
+        RESULT: 6 FAILED, 0 skipped
+
+AF3. THE FAILURE BRANCH WAS A SKIP, INSIDE A GATE THAT COULD NOT FAIL.
+    When glyphguard.py could not run, verify-all.sh printed SKIP — a status that
+    looks like «not applicable» rather than «the checking of this could not
+    happen». It is a FAIL now, printed with its tail. A script whose verdict is
+    missing must not be filed under «nothing to report».
+
+AF4. THE LABELS NOW STATE THE MEASURE:
+        gate-population (197 dirs at the walked shapes == independent walk;
+                         4 shapes non-empty)
+        glyphguard.py  (shipped rule reproduces 23/2/25 — exit code, not a print)
+    The first is §AA's number, not §AA's removed tautology. The second says
+    plainly that the check is an exit code.
+
+AF5. THE RULE, EIGHTH FORM. §Y comparison · §Z call form · §AA independent
+    denominator · §AB status reaches the reader · §AC generated statements ·
+    §AD emptiness must fail · §AE a PASS names its measure · §AF: an executable
+    that cannot return non-zero is not a check, whatever it prints. Reading its
+    output proves nothing about whether anyone ever compares it.
+
+STATUS: Product read-only at b3b054c31 (corpus 759c5380ced6c54c). verify-all.sh
+8/8 PASS, 0 skipped, and now 6 FAILED when the corpus disagrees. MASTER and
+scripts/ untouched.

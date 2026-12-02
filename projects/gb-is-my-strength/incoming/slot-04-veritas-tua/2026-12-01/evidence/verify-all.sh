@@ -54,7 +54,7 @@ fi
 
 # 3. gate population: four surface shapes, partition must sum.
 if python3 "$HERE/gate-population.py" >"$OUT" 2>&1; then
-    pass "gate-population (partition sums, 4 shapes non-empty)"
+    pass "gate-population (197 dirs at the walked shapes == independent walk; 4 shapes non-empty)"
 else
     fail "gate-population"; tail -5 "$OUT" | sed 's/^/        /'
 fi
@@ -106,10 +106,15 @@ else
     fi
 
     # 5. The shipped product rule, for comparison.
+    # glyphguard.py had NO exit code until §AE: it printed 23/2/25 and returned
+    # 0 for every corpus, so this branch answered «did it run», never «did it
+    # agree». It asserts now.
     if (cd "$PROD" && python3 "$HERE/glyphguard.py" >"$OUT" 2>&1); then
-        pass "glyphguard.py (shipped rule runs)"
+        pass "glyphguard.py (shipped rule reproduces 23/2/25 — exit code, not a print)"
     else
-        skip "glyphguard.py" "not runnable in this checkout; transcript in evidence/glyphguard-output.txt"
+        fail "glyphguard.py (exit non-zero: shipped rule disagrees with 23/2/25)"
+        tail -5 "$OUT" | sed 's/^/        /'
+
     fi
 fi
 
