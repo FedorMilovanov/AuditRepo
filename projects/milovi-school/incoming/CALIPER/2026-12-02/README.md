@@ -25,6 +25,7 @@
 | `data/spot-witness.json` | W3 artifact + W2 source spot-witness for MS-01 (built CSS/HTML vs. source, independent of the browser harness) |
 | `data/dock-clearance-witness.json` | W2 source witness for MS-02/MS-03/MS-05 — the dock lift `ScrollToTop`/`Toast` already apply, and the consent panel's own viewport-anchored CSS |
 | `data/editorial-boundary-witness.json` | W2/W3 witness for MS-08 — corpus enumeration, on-page contradiction order, and the Telegraph provenance of the transplanted CTA |
+| `data/lifecycle-witness.json` | W6 history / W5 lifecycle witness — introduction commit for MS-01/02/03/08, the never-re-measured 340 px, and the `f540e8d` half-migration that set the shape of the MS-03/MS-05 fix |
 | `shots/*.jpg` + `*.artifact.json` | five witness captures, each with a sha256 sidecar |
 
 ## Reproduction
@@ -36,6 +37,8 @@ export PYTHONPATH=/tmp/pydeps                  # bs4/lxml/pillow
 npm ci && npm run build                        # 172 html, 158 article routes
 node /tmp/school_serve.mjs                     # static server on 0.0.0.0:8090
 ```
+
+**History work needs a full clone.** The anchor checkout was shallow (210 commits, grafted at `2b581a9`); `git fetch --unshallow` was required before any `git log -S` result could be trusted, and `--diff-filter=A` returned graft artefacts until it was done. Any commit citation in this package was produced after the unshallow.
 
 Rendered probes were run with the local Cormorant Garamond subsets installed through request interception (`/tmp/lib_fonts.mjs`); without that substitution the browser has no webfont at all in this sandbox, and every Cyrillic measurement below would be wrong for the fallback face rather than for the shipped design.
 

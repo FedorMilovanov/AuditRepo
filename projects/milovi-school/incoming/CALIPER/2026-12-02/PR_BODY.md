@@ -18,7 +18,7 @@ Independent audit passes by **CALIPER** in the MILOVI GALAXY OMEGA wave. Both pa
 
 ### Wave 2 — `FedorMilovanov/Milovi_School` @ `9a0b52e` (= live `french.milovicake.ru/release.json`)
 
-`projects/milovi-school/incoming/CALIPER/2026-12-02/` — `README.md`, `REPORT.md`, `data/browser-matrix.json`, `data/anchor-table.json`, `data/spot-witness.json` (W3+W2 second angle on MS-01), `data/dock-clearance-witness.json` (W2 on MS-02/03/05), `data/editorial-boundary-witness.json` (W2/W3 on MS-08), `MS-07_viewport_lane_proposal.md` (proposal only), `shots/` (5 captures, each with a sha256 sidecar)
+`projects/milovi-school/incoming/CALIPER/2026-12-02/` — `README.md`, `REPORT.md`, `data/browser-matrix.json`, `data/anchor-table.json`, `data/spot-witness.json` (W3+W2 second angle on MS-01), `data/dock-clearance-witness.json` (W2 on MS-02/03/05), `data/editorial-boundary-witness.json` (W2/W3 on MS-08), `data/lifecycle-witness.json` (W6 history for MS-01/02/03/08), `MS-07_viewport_lane_proposal.md` (proposal only), `shots/` (5 captures, each with a sha256 sidecar)
 
 | ID | Class | One line |
 |---|---|---|
@@ -30,6 +30,15 @@ Independent audit passes by **CALIPER** in the MILOVI GALAXY OMEGA wave. Both pa
 | CALIPER-MS-06 | BUG (copy) | The home marquee spells one chef «Николя Пасьелло»; `categories.ts`, 4 articles and every JSON-LD say «Николя Пачелло» (265 occurrences). |
 | CALIPER-MS-07 | SYSTEM VERIFICATION LANE | Two holes, not one. No browser audit uses a viewport height under 800 except a 320×400 empty-state dialog (568/667/740 appear in no script), and MS-02 is purely a height defect. Separately, the width sweep that does exist (`audit_ui_interactions.mjs:52` → 320–1280) runs on article and policy routes only — `/` is width-swept zero times. An `elementFromPoint`-at-centre assertion already exists in the repo (`:64`), pointed at the search button rather than the hero CTA. |
 | CALIPER-MS-08 | SYSTEM ROOT (editorial boundary) | One of 158 article bodies ends with «🎂 Нужен торт… заказать подходящий вариант» — a transactional order CTA. 67 KB further down, the same page says the material is «а не коммерческое меню», and its JSON-LD ships the same disclaimer. The paragraph is verbatim from the article's own cited Telegraph original, where the link direction was correct; the paragraph above it also links the library to itself. |
+
+### What the history adds (W6)
+
+The clone was shallow at first; after `git fetch --unshallow` (586 commits) four introduction commits were identified, and one result reframes three findings:
+
+- **MS-01** entered in `c30d560` (2026-05-20, a "performance" commit) as `contain-intrinsic-size: 1px 340px`. `git log -S '340px'` over the following 69 days is **empty** — never re-measured, while two later commits changed the card's `sizes` and left the number alone. Never correct by design; don't hand-tune it twice.
+- **MS-02** came with the dock itself (`2b8aa17`, 2026-05-07), which is also the commit that introduced the lift expression `ScrollToTop`/`Toast` use. The convention is exactly as old as the bug.
+- **MS-03 is a missed migration.** The panel arrived 83 days after the dock (`0f7b844`). Then `f540e8d` (2026-11-05, "fix(ui): ... consent overlap") invented `syncConsentClearance()` for the gallery preview, commented «Hiding the floating control prevents covering bottom navigation or page CTAs», and hid the mobile pill rather than lifting anything — with a dock lift that had existed since May sitting unused beside it. One commit, all three facts, none applied to the panel.
+- **MS-08's transplant was authorised by a written rule** — `ebbb5aa`'s own docblock says «original archive source links remain in the article». Correct for citations; applied to a publisher cross-sell paragraph that was never a citation. A scope error in a sound rule, which is why fixing the sentence alone is not the fix.
 
 ## What was confirmed healthy (do not "fix")
 
