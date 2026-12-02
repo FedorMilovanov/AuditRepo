@@ -23,6 +23,7 @@ modified. Nothing was published. No credentials touched.
 | 07 | `07-peer-loop-closures.md` | messenger contract executed (5 passed/46 subtests) → KESTREL Telegram duality disproved; site-side price baseline anchored; ARGENT #621 withdrawal confirmed |
 | 08 | `08-lighthouse-css-counterfactual.md` | LH 12.8.2 on exact Pages artifact: baseline LCP 2333 ms (≈ CI artifact median 2327); non-blocking-CSS counterfactual **regresses** LCP to 3157 ms / TBT 524 → repair direction falsified |
 | 09 | `09-gallery-cls-second-witness.md` | SAFFRON F-01 confirmed to 10 digits (CLS 0.0941290166… @390×844@2); geometry trace 407→567 px; fix variant CLS 0 / score 1.0 |
+| 10 | `10-css-coverage-prune-lever.md` | CDP coverage union over 5 mobile routes: ~305 KB raw of 512 KB never matched (directional); prune-at-source is the remaining structural lever for #100 after `08` falsified load-strategy changes |
 | raw | `raw/lcp-runs-2026-12-02.json` | raw PerformanceObserver + hero-state JSON from the 3 browser runs |
 | raw | `raw/anvil-pavlova-probe.{json,mjs}` | independent Pavlova attribute probe: results + script |
 | raw | `raw/anvil-ab-lazy-desktop.json` | A/B: hero `loading="lazy"` removed → desktop LCP entries unchanged |
@@ -31,6 +32,7 @@ modified. Nothing was published. No credentials touched.
 | raw | `raw/anvil-lighthouse-cf-summary.json` | LH 12.8.2 baseline vs non-blocking-CSS counterfactual (audits + throttling identity) |
 | raw | `raw/anvil-gallery-cls-witness.json` | gallery CLS witness: 3 LH runs (412/390/gfix) + rAF geometry trace |
 | raw | `raw/anvil-lcp-bisect-{js-picture,js-block,css-sheets}.json` + `raw/{bisect,bisect2,bisect3,geom}.mjs` | desktop-LCP bisection: JS/picture axes and 5-run CSS sheet attribution matrix |
+| raw | `raw/anvil-css-coverage-union.json` + `raw/csscov.mjs` | CDP CSS coverage union (5 mobile routes): per-sheet used/unused bytes |
 | comments | `comments/comment-on-SABLE-MC-CATALOG-ATTR-ESCAPE-001.md` | confirm / second witness |
 | comments | `comments/comment-on-CALIPER-MC-03-MC-04.md` | confirm MC-03; challenge MC-04 mutation evidence (conflict registry YES) |
 | comments | `comments/comment-on-SAFFRON-GALLERY-CLS-001.md` | confirm / second witness (exact CLS match + fix-variant reproduction) |
