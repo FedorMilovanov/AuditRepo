@@ -1,0 +1,224 @@
+# CALIPER — Milovi School, wave 2 report (2026-12-02)
+
+Anchor: `FedorMilovanov/Milovi_School` @ `9a0b52e6bcfda5635694b83cf2ec88150b7901e6` (`main`, 2026-11-28), which is also the SHA the live `https://french.milovicake.ru/release.json` returned on 2026-12-02.
+Agent: CALIPER. Independent pass — `projects/milovi-school/incoming/` contained only `README.md` when this pass started, and `verified/MASTER_BUG_MATRIX.md` was at 0 rows.
+
+Method: full build at the anchor (`npm ci`, `npm run build`), the complete gate surface, a static sweep of all 172 HTML files, and rendered Chromium measurement at 320/360/375/390/414/430/640/768/1024/1440/1680 px on both long (844–1024) and short (568–740) viewports, with Google Fonts substituted by local `@fontsource` Cormorant Garamond subsets so type metrics are the real ones. Raw numbers: `data/browser-matrix.json`, `data/anchor-table.json`.
+
+---
+
+## 1. What was actually verified (facts)
+
+| Check | Result at `9a0b52e` |
+|---|---|
+| Build | exit 0; **172** `dist/**/*.html`, **158** article routes, sitemap index + `sitemap-0.xml` with 168 `<url>`, 173 `image:loc`, 158 article `lastmod` values; service-worker cache version bumped |
+| Type-check / lint | `npm run check` exit 0, `npm run lint` exit 0 |
+| Content + site audits | `audit:content`, `audit:site` (site/media/canon-gateway/research/seo/render/no-js/history/indexnow), `audit:build`, `audit:privacy` all exit 0; `audit:seo` reports **31 030 checks across 168 indexable pages and 158 articles** |
+| Not run | `audit:source-links` / `:strict` — needs egress to the 158 citation hosts, which this sandbox does not have. **This pass does not claim that gate green.** |
+| Production identity | live `release.json` = `9a0b52e6…` = local HEAD; live `/` and `/privacy/` render the same text as the local build |
+| Crawl surface | 0 missing `title`/`description`/`canonical`/`h1`; 0 duplicate titles; 0 duplicate descriptions; descriptions ≤ 160 chars; all 158 article pages carry `Article` JSON-LD with `datePublished` **and** `dateModified` |
+| Structured-data honesty | no invented `aggregateRating`, no `availability`, no `keywords` meta; image sitemap emits only `image:loc` (Google's current spec), no deprecated `image:title`/`image:caption` |
+| External surfaces | one external runtime dependency family only: `fonts.googleapis.com` + `fonts.gstatic.com` on **169/172** pages. 0 analytics requests before consent. 0 third-party scripts otherwise |
+| Internal links | 165/172 pages link `https://milovicake.ru` (667 navigation links + 1 editorial body link), all `target="_blank" rel="noopener noreferrer"` |
+| Structured layout | 0 horizontal page overflow at 390 and 1440 on all 10 probed routes (`scrollWidth == clientWidth`) |
+| WCAG 2.5.8 (target size, spacing exception applied) | 0 violations across 10 routes at 390 px (92/179/83/85/50/49/24/7/7/6 targets inspected); every dock item measures ≥ 44 px |
+| Tap-target false-positive guard | the only flagged pair (`Pâtisserie Russe` breadcrumb, 128×15, over the header logo) is the standard "logo + home breadcrumb" pattern; not reported |
+| Consent loader | `public/analytics-consent.js` loads GA/YM **only** after `granted`; `AnalyticsConsent.astro` emits nothing when `PUBLIC_GA_ID`/`PUBLIC_YANDEX_METRIKA_ID` are absent; both come from `vars.*` in `deploy.yml:59-60`; CI builds with `G-CONSENTTEST`/`12345678`. No 3-state pre-attribution defect of the Cake kind exists here: `readChoice()` returns `null` until the visitor acts |
+| Service worker | 7-entry precache list, `CACHE_VERSION` build hash injection, `if (url.origin !== self.location.origin) return` — cross-origin font requests are deliberately not intercepted. Correct |
+| Typography metrics | with the real face, the hero H1 line 1 is **226 px** of ink at 390 px; with the webfont blocked the same line is **358 px** and is clipped by 14 px at 360 px and 54 px at 320 px |
+| CLS | 0.0000 at 390 px on `/`, `/canon/`, `/history/`, `/materials/`; 0.0006 at 1440 px on `/canon/` only. Google Fonts shift is not measurable in this emulation |
+| Images | 0 broken images in 20 rendered combinations; every `img` that matters carries `srcset` + `sizes`; hero has `fetchPriority="high"`, `loading="eager"` and a real LCP at 124–172 ms locally. LCP element on `/` is `IMG hero-chef{-960}.webp`; on `/articles/recipe-canele/` it is the `H1` |
+| Versioned assets | 0 asset→cache-bust mismatches; canonical/OG/sitemap consistent; `/404.html` and `/offline.html` present |
+
+## 2. Confirmed current state of the existing matrix
+
+`verified/MASTER_BUG_MATRIX.md` is at **0 active rows**, and `WORK_QUEUE.md` states that no optional work is admitted. `MS-GSC-OWNERSHIP-001` is closed with a dated revert (`reverify/REVERIFY_877c8f4_2026-10-29_gsc-ownership-closure.md`) and this pass found nothing that reopens it: robots, sitemap discovery, canonical host and the live SHA all still agree.
+
+Nothing below displaces that closure. The findings are new **current** defects and improvements at this anchor, not a re-litigation of closed work.
+
+---
+
+## 3. New findings
+
+### CALIPER-MS-01 — The whole "Архив по темам" card family is built on `content-visibility: auto` with a wrong intrinsic size, so the section shrinks by 104–414 px the moment it renders, and in-page anchors land off-target
+
+- **Category:** BUG (layout/scroll contract) + SYSTEM ROOT (one CSS declaration drives three separate visible symptoms). Confidence: high — reproduced 5/5 with a controlled A/B.
+- **Component:** `src/styles/global.css:773-775`
+
+  ```css
+  .cat-img-card-lux {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 340px;
+  ```
+
+  The card is `width: 100%` of a `grid-cols-1` cell; the replacement height `340px` is only correct at 1024 px and wider. At 320 px the real card is **170 px**, so every not-yet-rendered card reserves double its height.
+- **Affected routes:** `/` (the only page that renders `MainCategories`), which is also the landing target of every `/#categories` and `/#archive` link site-wide (header, mobile dock, footer, 165 pages of navigation).
+- **Measured, 390×844, `data/browser-calipers.json → F2`:**
+  - before any card is rendered: `#categories` = **1475 px**, fourth card = **342 px**, `#archive` sits at document offset **3419**
+  - after the cards enter the viewport once: `#categories` = **1346 px**, fourth card = **213 px**, `#archive` at **3290**
+  - with `content-visibility` disabled: `#categories` = **1346 px** from first paint and never moves
+  - the shift is viewport-dependent: **−129 px** at 390×844, **−295 px** at 360×740, **−414 px** at 375×667, **−345 px** at 320×800. At 768 px and 1440 px it is 0 px.
+- **Consequence A — anchors land wrong.** Tapping the header "Открыть архив", the dock "Архив" (`/#categories`) or any `#about` link lands at a scroll offset computed from the *pre-render* layout, and then the document shrinks under it:
+
+  | viewport | landed scrollY − target offset | `#archive` top in viewport | section heading top | header bottom |
+  |---|---|---|---|---|
+  | 360×740, as shipped | −84 px | **−211** | **−67** | 85 |
+  | 390×844, as shipped | −84 px | −45 | +99 | 85 |
+  | 320×568, as shipped | −84 px | — | **−462** | 85 |
+
+  With `content-visibility` disabled the same taps land at `target top = +84`, heading at +228 — i.e. the difference is structural, not a rounding artefact. At 360×740 the user arrives with the section heading **67 px above the top of the screen and under the sticky header**: they see the middle of a card, not the section they asked for.
+- **Consequence B — the card text is clipped even after render.** Each `aspect-[16/10]` media box is the *only* in-flow child (measured: card 213 px, media 211 px), and the 300–376 px text block is absolutely positioned over it inside a card with `overflow: hidden`. Measured visible share of each text element inside the card, real webfont loaded:
+
+  | viewport | card height | "Nouveau/Биографии" badge | card title | description | "58 материалов / →" |
+  |---|---|---|---|---|---|
+  | 320 px | 170 | **0 %** | **0 %** | 100 % | 100 % |
+  | 360 px | 195 | **0 %** | **50 %** | 100 % | 100 % |
+  | 375 px | 204 | **0 %** | **81 %** | 100 % | 100 % |
+  | 390 px | 213 | **0 %** | 100 % (4th card 56 %) | 100 % | 100 % |
+  | 414 px | 228 | 100 / **18** / 100 / **18 %** | 100 % | 100 % | 100 % |
+  | 768 px | 225 | 93 / **3** / 93 / **0 %** | 100 % (4th 74 %) | 100 % | 100 % |
+  | 1024 px, 1440 px | 300 / 380 | 100 % | 100 % | 100 % | 100 % |
+
+  Witness: `shots/cards_final_390.jpg` — the top of "Шефы & Мастера" is cut by the card edge and the category eyebrow badge is entirely absent on every card. The badges are the only place on the page where "Биографии · Школы", "Nouveau", "Аналитика · Рейтинги · Статистика" are stated.
+- **Why it is not a taste call:** a clipped accessible name (`Нouveau` badge, card eyebrow) and an anchor that lands 200 px past its target are both correctness failures, and the root is one declaration, not the visual design.
+- **Fix direction:** `contain-intrinsic-size: auto 213px` (or drop the declaration for this class and keep it for the leaf-only gallery cards) so the placeholder matches the real box, and let the media box grow with the text — e.g. give `.cat-card-img-wrap-lux` a `min-height` derived from the text block, or move the overlay text back into flow at `<sm`. Re-run `audit:visual_site` and the anchor probe as acceptance.
+- **Independent verification:** none yet.
+
+### CALIPER-MS-02 — On every phone narrower than 430 px the single primary call to action is covered by the fixed bottom dock
+
+- **Category:** BUG (interactive element obscured). Confidence: high — same defect measured on the rendered page and confirmed by real touch.
+- **Component:** `src/components/MobileBottomBar.tsx:58` (`fixed inset-x-4 bottom-5 z-40 md:hidden`, opaque `bg-[var(--bg-overlay-95)]` pill, 64 px tall) against `Hero.tsx` CTA row, which is laid out in normal flow with no bottom clearance.
+- **Measured, `data/browser-matrix.json → F1`** (real webfont metrics, dock top / CTA rect):
+
+  | viewport | dock top | "Открыть архив" | covered | tap at CTA centre lands on |
+  |---|---|---|---|---|
+  | 375×667 (iPhone SE 2/3, 8/SE) | 584 | 573–624 | **79 %** | dock "Архив" |
+  | 360×740 (Galaxy S8/S9, many Androids) | 657 | 573–624 | 0 % ("Milovi Cake →" 66 %) | dock |
+  | 390×844 (iPhone 12/13/14) | 761 | 721–772 | 22 % | CTA |
+  | 414×896 | 813 | 767–818 | 10 % | CTA |
+  | 430×932 | 849 | 799–850 | 1 % | CTA |
+
+- **Confirmed by input, not only by geometry** (`/tmp/tap375.mjs`): at 375×667 a touch at `(100, 615)` — the lower fifth of "Открыть архив", a natural thumb position — hits `A[href="/#categories"]` in the dock, and the page lands on the categories block without the `#archive` hash. At 360×740 the same coordinate hits the CTA itself, so the failure is a function of viewport height, not of the element.
+- **Also on the desktop-side:** the dock is `md:hidden`, so 375–767 px *phone-landscape and small-tablet* widths keep the pill while the hero gains height and the overlap disappears — the defect is specifically portrait phones with viewport height 640–860.
+- **Witness:** `shots/cta_390x667.jpg` (SE 2 geometry) shows the pill sitting on top of both buttons.
+- **Why it matters:** the hero's primary action is the archive entrance on a documentation site whose whole product is the archive, and on the most common small-phone geometry the first tap goes to a different section.
+- **Fix direction:** reserve the dock's height at the end of the hero (`padding-bottom: calc(64px + 1.25rem + env(safe-area-inset-bottom))` on the hero content, keyed to the same 5.5rem+inset token `ScrollToTop` already uses), or make the dock non-overlapping (sticky after the first screen instead of `fixed`). The tokens already exist in `ScrollToTop.tsx:12`.
+- **Independent verification:** none yet.
+
+### CALIPER-MS-03 — The first-visit consent panel covers the mobile navigation it says is not restricted, has no Escape and no close affordance, and leaks Tab focus to the page behind it
+
+- **Category:** BUG (accessibility of a blocking overlay + privacy statement about the site's own navigation). Confidence: high on mechanism; owner decision on the wording.
+- **Component:** `public/analytics-consent.js` — `open()` builds `role="dialog" aria-modal="false"`, autofocuses `[data-choice="denied"]`, and there is **no** `keydown`/Escape handler, no close button, no focus trap, no `inert` on the background. Compare `src/hooks/useModalFocus.ts`, which the product *already owns* and which does implement trap + scroll lock + `inert` for the command palette and search dialog — the consent panel is the one overlay that bypasses it.
+- **Measured, `data/browser-matrix.json → F6`, 390×844 first visit** (script loaded the way a production build with `vars.PUBLIC_GA_ID` set would):
+  - panel rect `[14, 526, 362, 300]`, opaque; dock rect `[16, 761, 358, 64]` → **overlap 358 × 64 px, i.e. 100 % of the dock is covered**. A tap at the dock's centre resolves to `BUTTON.prs-consent__deny`.
+  - The same at 375×667: overlap 343 × 64 (100 % of the dock).
+  - The panel copy reads «Отказ не ограничивает чтение, поиск и сохранение материалов» — while «Домой / Архив / Статьи / О нас / Поиск» are literally unreachable until a choice is made.
+  - `Escape` → panel stays open (`stillOpen: true`).
+  - Tab order from the panel: `Без аналитики` → `Разрешить` → **`Перейти к содержимому`** (the page skip link) → **`Pâtisserie Russe`** (the header logo) → **`Поиск⌘K`**. Focus escapes a dialog that is visually still on top of the content and the dock.
+  - No value is written to `localStorage` merely by opening (`storedChoiceAfterOpen: null`) — the Cake pre-attribution defect is **not** present here. Credit where due.
+- **Also measured (not a defect, recorded so it is not re-reported):** `@media(max-width:1023px){.prs-consent-settings{display:none}}` is deliberate (the comment says mobile reopens settings via Menu → Privacy), so the 0×0 settings rect on phones is by design, and the settings pill does **not** collide with the scroll-to-top button.
+- **Fix direction:** three separate edits, one change: (a) reuse `useModalFocus`'s contract for the injected panel — trap Tab, `inert` the background, restore focus; (b) add Escape and an explicit "Закрыть" (leaving `choice` unset, which is the honest state); (c) either raise the panel above the dock *and* give the dock `--prs-consent-clearance` bottom padding (the variable is already computed and exposed by `syncConsentClearance()`), or lower the panel so it sits above the dock, or fix the sentence to say the navigation is unavailable until the visitor answers.
+- **Regression risk:** `audit:consent` (browser) and `audit:visual_site`'s dialog checks read this file; a DOM restructure touches `tests`/`scripts` that assert the two `[data-choice]` buttons.
+- **Independent verification:** none yet.
+
+### CALIPER-MS-04 — Webfonts are the only way the design exists, and a blocked `fonts.googleapis.com` changes the layout enough to clip the hero headline
+
+- **Category:** NECESSARY IMPROVEMENT (robustness) — not a privacy contradiction (see §4). Confidence: high on measurement, medium on the real-world frequency of the failure.
+- **Component:** `src/layouts/BaseLayout.astro:150-161` (preconnect + `preload as=style` + `stylesheet` for 3 families), `src/styles/global.css:6-7`. **0** `.woff2` files in `dist`; 169/172 pages depend on the external stylesheet.
+- **Measured, `data/browser-calipers.json → F5`** (hero line 1 `Французская`, real face vs. blocked stylesheet):
+
+  | viewport | webfont | fonts blocked | clipped |
+  |---|---|---|---|
+  | 320 px | 226 px ink | **358 px** | **54 px** |
+  | 360 px | 226 px ink | **358 px** | **14 px** |
+  | 375 px | 226 px | 358 px | 0 px |
+  | 390 px | 226 px | 358 px | 0 px |
+
+  The fallback (`Playfair Display` → `ui-serif` → Georgia) is ~1.55× wider than Cormorant Garamond on Cyrillic, while the CSS already compensates with `letter-spacing: -0.08em` tuned for Cormorant. Witness: `shots/h1clip_320.jpg`, `shots/hero_edge_320.jpg` — at 320 px the last letter of «Французская» is drawn past the section's `overflow-hidden` edge.
+- **When this actually happens:** blocked/ISP-filtered Google domains (the site's own audience is in RU/UA/BY where `googleapis.com` is intermittently unavailable), corporate proxies, uBlock-style lists that block Google Fonts, and offline PWA use — the service worker explicitly ignores cross-origin requests (`public/sw.js:88`), so the offline shell has **no** fonts at all.
+- **Fix direction:** self-host the three families as `.woff2` (Cormorant Garamond cyrillic+latin already exists as `@fontsource` subsets, ~13–23 KB per subset), keep `display: swap`, and add `size-adjust`/`ascent-override` `@font-face` fallbacks only if self-hosting is refused. Precache the two hero-critical subsets in `PRECACHE_ASSETS`.
+- **Not claimed:** LCP or CLS damage. Both were measured and are negligible here (§1: CLS 0.0000–0.0006, LCP 124–172 ms local). The claim is *layout integrity under font failure*, nothing about Core Web Vitals.
+- **Independent verification:** none yet.
+
+### CALIPER-MS-05 — The consent panel's own stylesheet disables the settings control below 1024 px, so a phone visitor can only change their analytics choice through a two-step Menu → Privacy detour
+
+- **Category:** NECESSARY IMPROVEMENT (privacy UX reachability). Confidence: high on mechanism, product decision on whether it is acceptable.
+- **Component:** `public/analytics-consent.js:58` — `@media(max-width:1023px){.prs-consent-settings{display:none}}`, with the comment *"Mobile visitors can reopen settings via Menu > Privacy, then the privacy-page button."*
+- **Verified path:** header hamburger → «Конфиденциальность» (`Header.tsx:193`) → `/privacy/` → «Открыть настройки аналитики» → `window.MiloviSchoolConsent?.open()`. It exists and works; it is three taps deep, and the button only renders when the live build has an analytics id (locally it prints «Аналитические счётчики сейчас не подключены», which is correct for a build with no ids).
+- **Why raise it at all:** on desktop the same choice is one visible pill away; on mobile the withdrawal of consent — the operation privacy rules care most about — is hidden behind a menu. This is a compliance-adjacent asymmetry, not a bug.
+- **Fix direction:** either keep the pill on mobile but stack it above the dock (the dock already reports `--prs-consent-clearance`), or add «Настройки аналитики» to the footer, which every page renders.
+- **Independent verification:** none yet.
+
+### CALIPER-MS-06 — One chef is spelled two ways; «Николя Пасьелло» appears once, «Николя Пачелло» 265 times
+
+- **Category:** BUG (copy correctness / entity consistency). Confidence: high — deterministic string count.
+- **Affected:** `/` (hero marquee) only.
+- **Evidence:** `src/components/Hero.tsx:47` — `{ name: 'Николя Пасьелло', id: 'nicolas-paciello' }`. `src/data/categories.ts:19` and every article title, excerpt, body and JSON-LD use «Пачелло» (265 occurrences in `dist`). The marquee is visible on the home page as `Николя Пасьелло · Меркотт ·` (`shots` — the strip is also part of the rendered first screen). The correct Russian rendering of *Nicolas Paciello* is «Пасьелло»/«Пачелло»-class transcription; whichever the owner prefers, the site must pick one, and the marquee is the only place it disagrees with 158 articles.
+- **Why it matters:** the marquee is the home page's chef index; the same person is a category, four articles and a JSON-LD `author` under the other spelling. It is exactly the kind of inconsistency an editorial archive is judged on.
+- **Fix direction:** one string in `Hero.tsx` — take the name from `categories.ts` (`nicolas-paciello` → `name`) instead of a hardcoded array, which also prevents the next drift.
+- **Independent verification:** none yet.
+
+### CALIPER-MS-07 — `audit:visual_site` and friends test one phone geometry (390×844); every defect above lives at 320–375 px wide or 568–740 px tall
+
+- **Category:** SYSTEM ROOT (verification coverage). Confidence: high — enumerated the viewport list of every browser audit.
+- **Evidence:** `audit_visual_site.mjs:295` → 390×844; `audit_history_browser.mjs:14-16` → 1440×1000 / 768×1024 / 390×844; `audit_canon_visual.mjs:261`, `audit_canon_research_visual.mjs:141`, `audit_gallery_preview.mjs:456,541`, `audit_canon_gateway_browser.mjs:103` → 390×844. The narrowest is `audit_ui_interactions.mjs:121` → 320×400, which tests an empty-state dialog, not the layout.
+- **Consequence:** the gates cannot see MS-01 (shift is −129 px at 390 but −414 px at 375), MS-02 (CTA is uncovered at 390×844 by design, covered 79 % at 375×667), MS-03 (dock overlap is total at both, but Tab-escape and Escape are not asserted anywhere) or MS-04 (clipping only at ≤360 px). All six viewport widths were green in CI while all four defects were live.
+- **Fix direction:** add a two-axis matrix to the existing browser audit — at minimum `{320,360,375,390,414} × {568,640,740,844,932}` — and assert three things that would have caught this pass: (a) `document.body.scrollHeight` is identical before and after a full scroll-through on `/`; (b) no interactive element's centre point resolves to a different element at `elementFromPoint`; (c) an anchor jump lands with the target's top within `[headerBottom, headerBottom + 120]`.
+- **Independent verification:** none yet.
+
+---
+
+## 4. Reviewed and **not** raised (so the matrix stays clean)
+
+- **Google Fonts and the privacy page.** `/privacy/` says, in its own words: «Отдельно от аналитики, страницы загружают веб-шрифты через Google Fonts с серверов Google. Запросы за таблицей стилей и файлами шрифтов выполняются при открытии страниц независимо от выбора аналитического согласия». That is accurate and unusually explicit. **No contradiction, no privacy row.** The only issue is the fragility measured in MS-04.
+- **Consent semantics.** Unlike the Cake loader, `readChoice()` returns `null` until a real choice, nothing is persisted on open, and `denied` only exists after the visitor presses «Без аналитики». Green.
+- **Pre-consent network.** 0 requests to `googletagmanager.com`, `google-analytics.com` or `mc.yandex.ru` before `granted`; `location.reload()` on revoke is documented in the policy.
+- **Article titles 61–90 characters.** 153/158 exceed 60 chars and 128 exceed 70, but `docs/PRODUCTION_SECTION_PLAYBOOK.md:98` explicitly says *"Google не задаёт фиксированного лимита символов для `<title>`; presentation может быть обрезана под устройство. Любой внутренний лимит title/description — house style, не поисковый стандарт"*, and AGENTS §6 repeats it. Titles are unique, descriptive and unhidden. **Not a defect, not a house-style breach.**
+- **`lastmod` vs. publication date.** 156/158 articles carry a `dateModified` later than `datePublished`, in five corpus-wide waves (2026-08-03 ×104, 2026-09-16 ×26, 2026-11-08 ×19, 2026-08-10 ×6, 2026-11-27 ×2). `src/data/library.ts:104-118` documents the wave semantics and makes a later per-article correction win, and the visible «обновлено» date on the article page agrees with the JSON-LD and the sitemap. This is a truthful bulk-edit record, not synthetic freshness. **No row** — but a re-verifier should check that a *new* wave does not silently overwrite an older per-article correction.
+- **Sitemap `lastmod` absence on the 10 static pages.** Deliberate (`astro.config.mjs:62` — "static pages are not given synthetic timestamps"). Correct per Google's guidance.
+- **WCAG 2.5.8.** Two runs disagreed at 390 px (0 vs. 1 flag on `/history/`); the flagged element is the breadcrumb link above the header logo, wrapped by a 197×44 `haptic-btn`, and the 24 px circle test passes. Recorded in §1 as 0 violations; my earlier probe that reported "1" is superseded by the spacing-exception run.
+- **The obscured-sub-control scare.** An early probe reported «В закладки / Ссылка / Поделиться» as 100 % covered by the article's fixed reading bar at 390×844. **Withdrawn:** a real Tab press scrolls the target into view above the bar (measured: focus → `scrollY` 344, control 100 % visible above `barTop`). What survives is narrower and is folded into MS-07 as a coverage gap, not a defect.
+- **The 375 px "100 % hidden" reading in `data/browser-calipers.json → F4`.** That harness focused the buttons programmatically *before* the browser could scroll; at 375×667 the row genuinely sits below the fold on first paint, but keyboard and assistive navigation scroll it into view correctly. **Withdrawn as a defect** — kept in the data file only as the trigger that produced MS-07.
+- **`canon-research-timeline` label alignment.** The earlier suspicion that a period prints the *next* work's name is **not** a data bug: `src/data/canon-research.ts` pairs each `date` with its own `workIds`, and the rendered rows measure date-box top 150 / title top 236 (mobile) and 222 / 264 (desktop) — each date belongs to its own card. **Withdrawn.**
+- **Horizontal overflow at 360 px on `/canon/`.** The 12 "overflowing" nodes are the horizontal `canon-technique-scroll` strip, which is a legitimate scroll container. **Not a defect.**
+- **Asset weight.** `dist/images` is 53 MB and the hero source is 1296×864; all of it is `srcset`-served with correct `sizes` and 0 broken derivatives. No row.
+- **`rel="noopener noreferrer"` on all 667 Milovi Cake links.** Present and correct; the cross-link is a plain brand hand-off, editorially disclosed in the footer.
+
+## 5. Withdrawn / corrected from my own earlier notes in this pass
+
+- «The home hero H1 is clipped at 390 px by a negative line gap.» **Withdrawn.** With the shipped webfont the two lines overlap by design (`margin-top: -0.04em`, 10 px at mobile, 27 px at 1440), and the ink does not collide. The 226 vs. 358 px difference is a font-fallback effect, reported as MS-04.
+- «`#archive` lands 174 px past the anchor, so this is a `scroll-margin-top` defect.» **Partly withdrawn.** The 174 px is a *consequence* of MS-01's shrink; `html { scroll-padding-top: var(--header-height) }` is present and an anchor on a static section (`#categories`, above the shrinking block) lands exactly at `top = 84` with `header.bottom = 85`. The missing scroll margin is not the root cause.
+- «Consent dialog overlaps the scroll-to-top control on desktop.» **Withdrawn.** Measured at 1024/1280/1440/1920: the consent pill and «Наверх» overlap 48×28 px, but the pill is *on top* and is the interactive one; the scroll-top button keeps a 20 px tappable band and its own `scrollY → 0` path works. Cosmetic at worst; folded into MS-05 as a layout note, not a row.
+- «`cat-*.webp` cards and `canon-gateway-hero.webp` lack intrinsic dimensions → CLS risk.» **Withdrawn.** The gateway image carries `width={1916} height={821}`, the cards use `aspect-[16/10]` boxes, and measured CLS is 0.0000–0.0006 on every probed route.
+- «`/materials/` has 158 images without dimensions.» **Withdrawn.** They are grid thumbnails inside fixed-ratio tiles; 0 broken, 0 measurable shift.
+- «The mobile dock clips the `Milovi Cake →` secondary CTA at 320 px.» **Merged into MS-02** (it is the same overlap at a smaller viewport, not a separate defect).
+
+## 6. Integration proposals (for the authorised MASTER writer — I am not that writer)
+
+Proposed rows, priority order. None of them may enter MASTER on this single witness; each needs a second independent angle (W2 source walk / W3 artifact / W6 history) before admission.
+
+1. `MS-CATEGORY-CARD-INTRINSIC-SIZE-001` (CALIPER-MS-01) — **BUG + SYSTEM ROOT**, `/`, 4 cards, 5 viewports. Root: `global.css:773-775`.
+2. `MS-MOBILE-DOCK-CTA-OVERLAP-001` (CALIPER-MS-02) — **BUG**, `/`, 375×667 class of devices. Root: `MobileBottomBar.tsx:58` vs. `Hero.tsx` CTA row.
+3. `MS-CONSENT-PANEL-NAV-AND-FOCUS-001` (CALIPER-MS-03) — **BUG**, every page when analytics ids are configured; `analytics-consent.js`.
+4. `MS-STAGING-VIEWPORT-COVERAGE-001` (CALIPER-MS-07) — **SYSTEM VERIFICATION LANE**: the gates that should have caught 1–3 only sample 390×844 (and 768/1024/1440 desktop).
+5. `MS-WEBFONT-HARD-DEPENDENCY-001` (CALIPER-MS-04) — **NECESSARY IMPROVEMENT**, robustness; 0 local font files, 169/172 pages external.
+6. `MS-CONSENT-SETTINGS-MOBILE-001` (CALIPER-MS-05) — **NECESSARY IMPROVEMENT**, privacy reachability.
+7. `MS-CHEF-NAME-SPELLING-001` (CALIPER-MS-06) — **BUG (copy)**, `/` marquee only; trivial edit, high editorial value.
+
+For `WORK_QUEUE.md` (optional, not defects): self-hosted `.woff2` for the two hero-critical subsets and a `PRECACHE_ASSETS` entry (§MS-04 fix direction); a per-asset golden-image baseline for `/` at 375×667 so a clipped eyebrow badge cannot ship unnoticed.
+
+## 7. What remains unverified (honest gaps)
+
+- **`audit:source-links` / `:strict`.** Not run: the sandbox cannot reach the 158 citation hosts. The README's and AGENTS §6's "every cited French source is reachable" claim is **unproven in this pass**, not false.
+- **Firefox / WebKit / physical iOS and Android devices.** All rendering evidence is Chromium `153.0.8010.0` emulation. The `content-visibility` and dock overlap mechanisms are standard, but the exact pixel values may differ by engine.
+- **Field data.** No CrUX, GSC or Yandex.Webmaster access was attempted; nothing here speaks to real-user CLS/INP.
+- **Live production rendering.** `french.milovicake.ru` was read host-side (text, SHA, headers) but not rendered in a browser from this sandbox; MS-01…MS-04 are asserted on the local `dist` that reports the same SHA, which is the strongest claim available here.
+- **Analytics-enabled production build.** Locally `PUBLIC_GA_ID`/`PUBLIC_YANDEX_METRIKA_ID` are unset, so `/privacy/` prints «Аналитические счётчики сейчас не подключены» and no consent panel is mounted. MS-03 was measured by injecting `analytics-consent.js` with test ids; whether the live repository `vars` actually carry ids is an owner-side fact this sandbox cannot read (`gh api …/actions/variables` → 403 with the current token).
+- **The 158-citation corpus itself** (accuracy of individual sources, quotes, archive scans) — out of scope this pass; `audit:content` and `audit:attributed_quotes` are green, which is a different claim.
+- **Video Channel Manager and the other Milovi Galaxy properties** — untouched.
+
+## 8. Next useful research (self-chosen)
+
+1. Second-witness MS-01 and MS-02 by a different angle (W2 source contract walk for the CSS/DOM pair; W3 artifact check that `dist/index.html` really ships `content-visibility` inline in the built CSS), then hand to the MASTER writer.
+2. Add the viewport matrix (MS-07 fix direction) as a proposed patch against `scripts/audit_visual_site.mjs` — a *proposal file*, not a product change, since implementation lives in the Product repo.
+3. Then the Milovi Cake ↔ Milovi School boundary: the `/o-konditere/` → `french.milovicake.ru/about/` hand-off is the only crossing point, and the Cake package (PR #623) left it unexamined from the School side.

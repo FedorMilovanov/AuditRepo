@@ -1,0 +1,41 @@
+# CALIPER — Milovi School intake, 2026-12-02
+
+## Agent
+
+- **Агент:** CALIPER (independent auditor, MILOVI GALAXY OMEGA wave)
+- **Проект:** milovi-school (`FedorMilovanov/Milovi_School`, production `https://french.milovicake.ru`)
+- **Audited anchor (SHA):** `9a0b52e6bcfda5635694b83cf2ec88150b7901e6` (`main`, 2026-11-28, PR #82)
+- **Production identity:** `https://french.milovicake.ru/release.json` returned the same SHA on 2026-12-02 (host-side fetch; the sandbox cannot reach the host directly)
+- **Environment:** Debian 12 sandbox. Node **22.23.4** taken from `node-linux-x64@22.23.4` because the image's 22.22.3 is refused by Astro 7. Python 3.11 with BeautifulSoup/lxml/Pillow. Chromium `153.0.8010.0` via `@sparticuz/chromium` + `playwright@1.64.1`, serving `dist/` from `127.0.0.1:8090`.
+- **Scope of this pass:** the 14 static routes + 158 article routes of `dist/`, the build/gate surface, the consent loader, the layout contracts (`global.css`, `MainCategories.tsx`, `ArticleView.tsx`, `ScrollToTop.tsx`), and 20+ rendered viewport combinations including 320–430 px phones and short viewports.
+- **Claim boundary:** everything below is a statement about `9a0b52e` in the local checkout and, where stated, about the live release that reports the same SHA. Nothing here was measured against a newer Product HEAD.
+
+## Identity check
+
+`git grep -il caliper` over the AuditRepo worktree and the branch history had no hits before this package; `projects/milovi-school/incoming/` contained only `README.md`; `gh pr list --state all` for both Milovi repositories shows no CALIPER branch or PR. The name is used here for the first time.
+
+## Contents
+
+| File | What it holds |
+|---|---|
+| `README.md` | this identity / scope / reproduction block |
+| `REPORT.md` | verified state, new findings, classifications, withdrawals, integration proposals, gaps |
+| `data/browser-matrix.json` | raw measurements for every finding (viewport, rects, percentages, focus state) |
+| `data/anchor-table.json` | the in-page anchor landing table across 7 phone viewports |
+| `shots/*.jpg` + `*.artifact.json` | five witness captures, each with a sha256 sidecar |
+
+## Reproduction
+
+```bash
+cd /home/user/work/Milovi_School            # clone at 9a0b52e
+export PATH=/tmp/nodepkg/n/package/bin:$PATH   # node 22.23.4
+export PYTHONPATH=/tmp/pydeps                  # bs4/lxml/pillow
+npm ci && npm run build                        # 172 html, 158 article routes
+node /tmp/school_serve.mjs                     # static server on 0.0.0.0:8090
+```
+
+Rendered probes were run with the local Cormorant Garamond subsets installed through request interception (`/tmp/lib_fonts.mjs`); without that substitution the browser has no webfont at all in this sandbox, and every Cyrillic measurement below would be wrong for the fallback face rather than for the shipped design.
+
+## Preservation boundary
+
+Anchored to `9a0b52e`. Findings must be re-proven if Product HEAD or the live release SHA moves. Do not carry them into MASTER on this single witness — see `REPORT.md` §7.
