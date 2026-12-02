@@ -226,6 +226,36 @@
     `raw/anvil-phone-validation-crosscheck.txt`, `raw/anvil-phone-validation-probe.json`,
     `raw/phoneprobe.mjs`; comment `comments/comment-on-PROBIT-wave11-phone-validation.md`.
 
+21. **PROBIT wave-1 cart reachability at 390 px: confirmed exactly, CI-guard claim corrected**
+    (wave 13, anchor `025b9b2`): `css/style.css` holds exactly one `.header-nav{display:none}`,
+    inside `@media (max-width:768px)`; `index.html:469/:485` put `#cartBtn` inside that nav
+    (PROBIT's `:485` anchor exact); `css/mc-2026.css:135-139` gives `.header-cart-btn`
+    `var(--tap-min)` + `inline-flex`, which computes but yields a `0×0` box because the parent is
+    `display:none`; `js/nav.js:605-617` `setVeiled()` sets `inert` + `aria-hidden` (WCAG 2.4.7
+    comment in source), so the veiling itself is correct as PROBIT notes. **Page scope exact:** 15
+    built pages contain `id="cartBtn"` and in **15 of 15** it is inside `nav.header-nav` — `/` plus
+    all 14 `/prigorody/*/` (one shared header template, one edit fixes all). **Runtime at 390×844,
+    scrollY 0:** `.header-nav` `display:none 0×0`; `#cartBtn` `0×0`; dock `#mcNav` `366×60` at
+    **y=864** (viewport 844) with `opacity 0`, `pointer-events none`, `inert`, `aria-hidden=true`,
+    `body.mc-nav-veiled`; `.mc-btn--order` y=870 `pointer-events none`; `#calcOpenCartBtn` y=948
+    `visibility hidden`; `[onclick*=openCart]` = exactly 2 (`#cartBtn`, `#calcOpenCartBtn`);
+    `#burgerBtn` reachable `44×44` → no first-screen cart entry. **Reveal threshold confirmed:**
+    veiled+inert at 200/300/400 px, released at **500 px** (dock y 864→782, `pointer-events auto`),
+    matching `max(50vh,200)` = 422 px. **Burger census reconciles PROBIT's two counts:**
+    `#mobileMenu` = 17 `<a>` + 3 `<button>` = 20 interactive items, **0** cart-related tokens —
+    «20 items» and «17 links» are both right under their own definitions. **Correction:** the
+    CI-guard claim («line 1199 clicks `#cartBtn` unconditionally at 390 px … which is why the gap is
+    invisible to CI») is wrong twice — `:1199` is the dock-geometry test with no `#cartBtn`, and the
+    only unconditional click (`:1280`) runs **after `setViewportSize(1440×900)` at `:1276`**, i.e. at
+    desktop width where the click is legitimate; the other four references (`:226/:303/:606/:1319`)
+    are mobile-conditional via `openCartByUser()` (`:603-610`) which first calls
+    `revealMobileAppBar()` (`:555-567`). The suite is therefore green by **absence of coverage**, not
+    by masking, and the remedy must add a new assertion (first-screen reachability at 390×844, or an
+    explicit pin of the owner's «no bottom bar on the first screen» decision) rather than edit a
+    line. Evidence: `raw/anvil-cart-reachability-crosscheck.txt`,
+    `raw/anvil-cart-reachability-probe.json`, `raw/cartprobe.mjs`; comment
+    `comments/comment-on-PROBIT-wave1-cart-reachability.md`.
+
 ## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
 
 - `03` desktop-LCP attribution → WORK_QUEUE research item with bisection recipe + upstream trace hint.
@@ -263,6 +293,7 @@
 | CINNABAR six candidates (#629) | read-only: all six now carry LATTICE's independent reproductions (5 at `025b9b2` + handoff-long via runtime calls); disposition stays with verifier synthesis | #632 comments |
 | KESTREL VCM "no VK lane at all" | resolved at source level (`13`): lane exists as production-grade code; recurring autonomous publishing excluded by design and CI-enforced (feed-quality meta-gate asserts no schedule/cron) — SABLE's narrowing confirmed and sharpened | `13` + raw census |
 | PROBIT Cake «41 % dead CSS» (`NOTES-WAVE2`) vs ANVIL A10 «53 %» | no conflict — three populations: PROBIT = single route `/`, **gzip**, matcher counting `:hover`/`:focus`/JS-toggled as live (their own «floors» caveat); A10 = 5-route union, raw bytes, interactions exercised; ANVIL cold coverage `/` = 62.5 % raw / 66.4 % gzip-proxy. State-union experiment (4 cold states) moves `/` 62.5 % → **62.2 %**, so theme/viewport is not the driver — the criterion is. Denominators corroborate the built artifact (`/` and gatchina 80.8 KiB gz −9 vs PROBIT 80.7/80.4; 9 stylesheet links / 8 unique). One basis mismatch isolated: `/dostavka-i-oplata/` 40.4 KB is **source**-based (`style.css` 212 386 B → 39.8 KiB) while the built/served file is 198 671 B → 36.3 KiB; on built bytes their own numerator gives 90.6 %, worse than stated. Prune input stays A10 | `15` + `raw/anvil-css-population-reconciliation.txt`, `raw/anvil-css-coverage-home-4state.json`, `raw/csscov-state.mjs` |
+| PROBIT wave-1 cart entry unreachable at 390 px (15 pages) | confirm (2nd witness: single `.header-nav{display:none}` in `@media (max-width:768px)`, `#cartBtn` inside it at `index.html:485`, `mc-2026.css:135-139` tap-rule computing to a `0×0` box, 15/15 built pages with identical header, runtime first screen at 390×844 with dock `inert`/`opacity 0` at y=864 and only 2 `openCart` callers, reveal threshold `max(50vh,200)`=422 px confirmed between 400 and 500) + challenge of the CI-guard sub-claim (`:1199` is the dock-geometry test; the only unconditional `#cartBtn` click is `:1280` **after** `setViewportSize(1440×900)`, so the suite is green by absent coverage, not by masking — the remedy needs a new assertion) + resolution of PROBIT's «20 items» vs «17 links» (17 `<a>` + 3 `<button>` = 20, zero cart entries) | comment-on-PROBIT-wave1-cart-reachability + `raw/anvil-cart-reachability-crosscheck.txt` |
 | PROBIT wave-11 phone validation (`main.js:1146`/`:839`, «rejects the right number, accepts the impossible one», «two identical copies with no test») | confirm (2nd witness at source + runtime + markup: exact lines, exact toast, 10-digit `8911903888`/`9119038886` rejected while `00000000000`/`11111111111`/`12345678901`/12-digit/`+1 415 555 0100` accepted and forwarded; no `pattern`/`maxlength`, form `novalidate`) + challenge of one sub-claim (four test sites exercise the rule on both call sites; only the 10-digit boundary and impossible-number acceptance are untested) + addition (proposed normalisation flips exactly one existing test input, `'+7 000 000 00 00'`, at `cart-pricing.spec.js:369` and `landing-smoke.spec.js:2656` — the recovery-panel assertion set) | comment-on-PROBIT-wave11-phone-validation + `raw/anvil-phone-validation-crosscheck.txt` |
 | PROBIT Milovi School claims (`entityGraph.ts:92` hardcoded 158, `StatsBar.tsx:171` `target={100}`, two orthographies in one article, 155+2+1 = 158) | confirm (2nd witness, all exact at `9a0b52e`) + additions: drift mechanism (visible counter computed at `HomeApp.tsx:53 articles.length`, schema literal), `tech-choux` entry boundaries `deepContents.ts:3507–3639` with `panade` :3540 / `panande` :3546, the other four `panande` hits attributed (**:3419/:3480 are inside `tech-glossary-cap` — the glossary entry for the term itself**), `plunger pâte` = :3511 single occurrence; **line-number correction**: tooltip anchors are `ArticleView.tsx:67`/`:74`, not `:66/71`. PROBIT's live-page halves stay single-source (host unreachable) | `15` + `raw/anvil-school-probit-claims.txt` |
 | PROBIT hours/entity | confirm (2nd witness) | comment |
