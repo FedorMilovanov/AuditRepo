@@ -93,6 +93,12 @@
     snapshot, zero trademark-text residue); MC↔School SEO loop closed and contract-tested
     (footer href pinned by `landing-smoke.spec.js:827`, FAQPage JSON-LD, `llms.txt`, bidirectional
     commercial/educational delimitation).
+    Closed item: the earlier live-sighted negative pre-animation counter («-166 материалов» on
+    french.milovicake.ru) is **source-negative** at `9a0b52e` — SSR `dist/index.html` ships the
+    final digits 158 as `luxury-letter` spans (`data-stat-target="158"`, 0 negative-number
+    occurrences file-wide), and `StatsBar.tsx` starts `useState(target)` and counts only up
+    (`Math.round((1-(1-p)³)·target)`, monotonic for target>0); live re-check impossible from the
+    sandbox, so it is not recorded as a defect (`raw/anvil-school-negative-counter-check.txt`).
 
 14. **Live-head perf diff `025b9b2` reviewed — verified-source negative** (wave 7c): the new
     scroll/dock pipeline (`js/main.js` +72/−17) was traced at source across eight edge sequences
