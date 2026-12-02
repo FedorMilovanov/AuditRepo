@@ -152,3 +152,26 @@ Cause on the meringue page is mechanical, not editorial: each `<picture>` uses A
 Everything in §1 was reproduced in this session on the production bytes at the audited SHA. Two prior-session suspicions were **refuted** here: (a) the gallery filter "does nothing" — it works, the selector was wrong; (b) "meringue-roll is missing `availability`" — the whole site omits it by guarded design, and calling it a meringue-roll defect misreads an owner decision. One prior-session claim was **narrowed**: the opening-hours inconsistency is one page and one sentence, not three pages.
 
 Independent angles used: W1 surface (browser geometry, screenshots, real interaction), W2 source (`index.html:485`, `css/style.css`, `css/mc-2026.css`, `js/nav.js` `setVeiled`), W3 artefact (built HTML at the audited SHA), W4 runtime (3 phone widths, 1440, keyboard tab order, focus return, CDN abort), W5 lifecycle (CI guard gap in `cart-accessibility.spec.js:1199`, audit gate blind spots at `audit.py:1325` and `:1663`).
+
+---
+
+## 6. Cross-cutting pattern found by the two-project pass
+
+Three guards in this estate are green over a scope narrower than the claim their output makes.
+None of them hides a content defect; all three make a reviewer's "it passed" statement untrue if
+it is repeated without the scope.
+
+| Guard | Claim its green line makes | Actual scope | Consequence |
+|---|---|---|---|
+| `scripts/audit.py:1325` (hours) | "Business hours consistent" | rejects 4 literal markers only | `/dostavka-i-oplata/` mixes 20:00 and 21:00 and passes |
+| `scripts/audit.py:1663` (media) | "Unreferenced media" list | prints first 9 of 12, stops at 10 | 3 files / 214 KB never named |
+| `scripts/audit_article_depth.py:20` (School) | "155 articles, 0 below target" | reads `articles.ts` only | 3 of 158 pages unmeasured |
+
+Two others are libraries rather than gates: `scripts/faq_contract.py` and
+`scripts/release_identity.py` have no `__main__`, so running them directly prints nothing and
+exits 0. `faq_contract` is imported by `audit.py:762`, so nothing is unguarded today — but the
+file names invite a CI line that would be a guaranteed false green.
+
+The shared remedy is cheap and identical in all five cases: make the printed sentence contain the
+scope ("12 files", "155 of 158", "26 of 27 pages checked"), or assert `__main__` presence in a
+meta-guard. That is a single small change to the reporting contract rather than five code fixes.
