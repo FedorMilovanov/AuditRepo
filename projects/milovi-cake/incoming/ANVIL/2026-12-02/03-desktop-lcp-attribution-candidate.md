@@ -47,11 +47,36 @@ a parse-time observer).
 
 ## Resolution status
 
-Phenomenon: **verified** (both consent states, reproducible). Root cause: **open**, narrowed to
-site-specific markup/CSS/JS combination; four candidate mechanisms falsified. Impact boundary
-unchanged: measurement/telemetry only (desktop LCP blind to the hero photo); mobile budget lane
-unaffected (mobile LCP = eager poster, `01` R1). Disposition: WORK_QUEUE research item with the
-bisection recipe above; **not** a MASTER row; no product change proposed by ANVIL.
+Phenomenon: **verified** (both consent states, reproducible across harnesses). Root cause:
+**open at rule level, closed at sheet level** — the suppression lives in a cross-sheet CSS
+cascade, not in JS, markup or any single property:
+
+| bisect run (JS site scripts blocked, 1440×900, denied preset) | IMG LCP candidate? |
+|---|---|
+| control (all 7 sheets) | **no** (HEADER → H1) |
+| − `css/style.css` | **yes** (IMG 1 189 440 px²) |
+| − `css/final-fixes.css` | **yes** (IMG 632 000 px²) |
+| − mc-2026 + premium-overrides | **yes** (IMG 963 360 px²) |
+| − all four "fix layers" | **yes** (IMG 726 493 px²) |
+| − v20-dark-and-fixes + v20-fixes | **no** (still suppressed) |
+
+Plus earlier exclusions: `loading="lazy"` (A/B), `<picture>`/`<source>` chain (plain-img copy),
+site JS (route-blocked runs), `contain` values (minimal matrix), consent overlay, opacity/
+transform/animation computed states. Minimal pages carrying the same geometry, overlay, Ken
+Burns and `contain` **do** report the IMG → the trigger is a combination of rules spread over
+`style.css` + `final-fixes.css` + (`mc-2026.css` | `premium-overrides.css`), i.e. removing **any
+one** of three contributions breaks the suppression. Candidate rule families noted for the next
+witness: `.hero{transition:opacity .25s}` (style.css) with class-driven hero states
+(`hero--visible` via IntersectionObserver, `js/main.js:1431/2062`), `.hero-photo-bg{contain:layout
+style}` (style.css), hero pseudo-element/gradient layers (final-fixes). Exact single rule
+identification requires CDP matched-style diffing or Chromium-side paint-timing debugging —
+flagged as upstream/owner-lane work, not an audit blocker.
+
+Impact boundary unchanged: measurement/telemetry only (desktop LCP blind to the hero photo);
+mobile budget lane unaffected (mobile LCP = eager poster, `01` R1; gallery CLS lane = `09`).
+Disposition: WORK_QUEUE research item with the bisect recipe and attribution table above;
+**not** a MASTER row; no product change proposed by ANVIL.
+Raw: `raw/anvil-lcp-bisect-{js-picture,js-block,css-sheets}.json` + probe scripts in `raw/`.
 
 ## Exact reproduction (isolated)
 
