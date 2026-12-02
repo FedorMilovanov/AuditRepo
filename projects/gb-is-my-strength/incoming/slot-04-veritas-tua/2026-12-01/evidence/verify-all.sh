@@ -183,26 +183,64 @@ else
     fi
 fi
 
-# 13. §AL: the fidelity guard itself must work in all three directions, and it
+# 13. §AL/§AM: the fidelity guard itself must work in every direction, and it
 #     needs no Product to do so. A guard that certifies a partial copy is the
-#     §AK mistake with extra ceremony, so this check builds a tiny tree and
-#     proves: faithful -> 0, one file removed -> 1, partial -> REFUSED 2.
+#     §AK mistake with extra ceremony. Five arms are proven:
+#       faithful copy        -> 0
+#       one file removed     -> 1
+#       partial extract      -> REFUSED 2
+#       a committed SYMLINK  -> counted in the manifest, and its removal or its
+#                               retargeting must both read as DIFFERS.
+#     §AM found that the first manifest dropped symlinks entirely:
+#     `images/articles/genesis6` is a committed link to a DIRECTORY, os.walk
+#     files it under `dirs` and refuses to descend, so the path existed in NO
+#     row at all. 3929 was one short of the tracked 3930 and nothing — not the
+#     guard, not the report — could have noticed.
 FID=$(mktemp -d)
-mkdir -p "$FID/src/sub" "$FID/data"
-printf 'a\n' > "$FID/src/one.txt"; printf 'b\n' > "$FID/src/sub/two.txt"; printf 'c\n' > "$FID/data/three.json"
+mkdir -p "$FID/src/sub" "$FID/data" "$FID/real"
+printf 'a\n' > "$FID/src/one.txt"
+printf 'b\n' > "$FID/src/sub/two.txt"
+printf 'c\n' > "$FID/data/three.json"
+printf 'd\n' > "$FID/real/art.txt"
+ln -s ../../real "$FID/src/linkdir"
 if python3 "$HERE/copy-fidelity.py" --manifest "$FID" >"$FID.man" 2>&1 \
    && python3 "$HERE/copy-fidelity.py" --check "$FID" --against "$FID.man" >"$OUT" 2>&1; then
     ok_faithful=1
 else
     ok_faithful=0
 fi
+# The manifest must CONTAIN the link, or the two arms below prove nothing.
+# Four regular files plus one symlink = 5. Anything else means the guard is
+# measuring a smaller tree than the one it was handed.
+link_files=$(sed -n 's/.*"files": \([0-9][0-9]*\).*/\1/p' "$FID.man" | head -1)
+if [ "$link_files" != "5" ]; then ok_faithful=0; fi
+
 rm -f "$FID/src/sub/two.txt"
 if python3 "$HERE/copy-fidelity.py" --check "$FID" --against "$FID.man" >"$OUT" 2>&1; then
     ok_diff=0
 else
     ok_diff=1   # expected: a missing file must be detected
 fi
-printf 'a\n' > "$FID/src/sub/two.txt"
+printf 'b\n' > "$FID/src/sub/two.txt"
+
+rm -f "$FID/src/linkdir"
+if python3 "$HERE/copy-fidelity.py" --check "$FID" --against "$FID.man" >"$OUT" 2>&1; then
+    ok_link_gone=0
+else
+    ok_link_gone=1   # expected: a missing symlink must be detected
+fi
+ln -s ../../real "$FID/src/linkdir"
+
+rm -f "$FID/src/linkdir"
+ln -s ../../src "$FID/src/linkdir"
+if python3 "$HERE/copy-fidelity.py" --check "$FID" --against "$FID.man" >"$OUT" 2>&1; then
+    ok_link_moved=0
+else
+    ok_link_moved=1  # expected: a retargeted symlink must be detected
+fi
+rm -f "$FID/src/linkdir"
+ln -s ../../real "$FID/src/linkdir"
+
 # partial extract must leave a marker, and a partial manifest must be refused
 PARD=$(mktemp -d)
 python3 "$HERE/copy-fidelity.py" --extract "$FID" "$PARD" --only=src >/dev/null 2>&1
@@ -210,11 +248,31 @@ python3 "$HERE/copy-fidelity.py" --manifest "$PARD" >"$PARD.man" 2>&1
 python3 "$HERE/copy-fidelity.py" --check "$PARD" --against "$PARD.man" >"$OUT" 2>&1
 rc_partial=$?
 rm -rf "$FID" "$FID.man" "$PARD" "$PARD.man"
-if [ "$ok_faithful" = "1" ] && [ "$ok_diff" = "1" ] && [ "$rc_partial" = "2" ]; then
-    pass "copy-fidelity (faithful->0, missing file->1, partial copy->REFUSED 2)"
+if [ "$ok_faithful" = "1" ] && [ "$ok_diff" = "1" ] && [ "$rc_partial" = "2" ] \
+   && [ "$ok_link_gone" = "1" ] && [ "$ok_link_moved" = "1" ]; then
+    pass "copy-fidelity (faithful->0 with the symlink counted, missing file->1, missing link->1, retargeted link->1, partial->REFUSED 2)"
 else
-    fail "copy-fidelity: faithful=$ok_faithful diff=$ok_diff partial_rc=$rc_partial (want 1/1/2)"
+    fail "copy-fidelity: faithful=$ok_faithful diff=$ok_diff partial_rc=$rc_partial link_gone=$ok_link_gone link_moved=$ok_link_moved (want 1/1/2/1/1)"
     tail -6 "$OUT" | sed 's/^/        /'
+fi
+
+# 14. §AM: the census half of workflow-pipefail-swallow.py — how many `run:`
+#     blocks pipe a command into tee/cat/grep, and how many of those have no
+#     pipefail. Needs Product (it reads .github/workflows/), and deliberately
+#     does NOT run the reproduction arms: those re-execute two Product contracts
+#     on a 3930-file copy in a temp tree and take about a minute. The
+#     reproduction has its own artefact (workflow-pipefail-swallow.txt) and its
+#     own command, and this check names that command rather than pretending the
+#     cheap version covers it (§AE).
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/workflow-pipefail-swallow.py" --census) >"$OUT" 2>&1; then
+        npipes=$(sed -n 's/.*blocks piping into tee\/cat\/grep\/\.\.\.   : \([0-9][0-9]*\).*/\1/p' "$OUT" | head -1)
+        nunsafe=$(sed -n 's/.*of those WITHOUT pipefail             : \([0-9][0-9]*\).*/\1/p' "$OUT" | head -1)
+        pass "workflow-pipefail-swallow census ($npipes piped run-blocks, $nunsafe without pipefail; reproduction: workflow-pipefail-swallow.txt)"
+    else
+        fail "workflow-pipefail-swallow census (the expected unsafe block moved or changed)"
+        tail -8 "$OUT" | sed 's/^/        /'
+    fi
 fi
 
 echo "== Checks that need Product on disk =="

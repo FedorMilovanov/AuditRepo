@@ -167,3 +167,26 @@ The `/articles/` heart-book series card shows `2 мин` for its landing page; m
 - **Gill JSON-LD:** `GBS-GILL-SERIES-NO-HUB-NO-ISPARTOF` — optional унификация `isPartOf` у 5 частей. Серия уже есть в manifest; найденный общий Article guard этого поля не требует. Не переносить сюда специальный контракт Нагорной и не заводить новый хаб без отдельной необходимости.
 - **Иконки/темы «Баптистов России»:** `GBS-SERIES-TEXT-GLYPH-CONTROLS` — optional согласованность оформления, не обязательная замена рабочих именованных команд на SVG/три темы. Доказанные ошибки контраста и `#articleEndPrintBtn` остаются в `GBS-TEXT-CONTRAST-RESIDUAL-BATCH` / `GBS-CHROME-LABEL-IN-NAME-MISMATCH`.
 - Обоснования на неизменившемся Product `d14da74c`: `reverify/2026-10-22-premerge-necessity-reconciliation.md`. Это не закрытия Product fixes; исходные наблюдения сохраняются, повторное повышение в MASTER требует доказать необходимость.
+
+## 2026-12-01 — slot 04 (Veritas Tua), waves §AJ–§AM
+
+Evidence for every line below: `incoming/slot-04-veritas-tua/2026-12-01/` (REPORT.md, `evidence/`, `verify-all.sh` — 16/16 PASS, 0 skipped), measured read-only on Product `b3b054c3126a1f15f3a4107764127584c44932c0`, corpus `759c5380ced6c54c`. Nothing here was fixed: every repair is a Product change and Product was read-only for this audit.
+
+### A. Gates that cannot report — measured, not assumed
+
+- **`tts-reader-polish.yml:87` — a step that cannot fail.** The step «Check syntax and architecture» pipes two contracts into `tee` with no `set -o pipefail` and no `shell: bash`. GitHub's default shell returns `tee`'s status, so both contracts can fail and the step stays green. Reproduced on a proven copy of the whole tree (`evidence/workflow-pipefail-swallow.txt`): a deliberately corrupted worker makes the ORT contract fail, the step exits **0**; the same lines with `pipefail` exit **1**. Its own contract source already carries the sentence «CI masked it through tee without pipefail». Narrow scope, stated exactly: that workflow runs on a `paths:` filter and is not in `ci:check` — the defect is that two contracts **cannot fail the build there**, not that Product ships broken. One-line fix; the next block in the same file already has `pipefail`.
+- **`workflows:check` cannot see it.** The policy guard that reads `.github/workflows/` on every push contains **zero** occurrences of `pipefail`. Scope fact, not a bypass — but it is the reason the block could sit for months. If shell semantics are meant to be guarded at all, that guard is the place.
+- **64 checks in `scripts/` are invoked by nothing** (§AJ), of which 1 is red on content (`teen-series-foundation-contract.mjs`, 22 FAIL, 82 days) and 35 can write to the tree (not executed). A census that runs them is a mutation, not an observation.
+- **`check-public-content-baseline.js` manufactures its own reference** (§AD/§AK): `WRITE || !existsSync(BASELINE)` means a deleted baseline is recreated from the tree under test and reported green. Requires an absent or removed tracked file to fire; severity stated as such, not inflated.
+
+### B. My own instruments, corrected (§AL, §AM)
+
+- **A committed symlink is a file.** `images/articles/genesis6` is git mode `120000` pointing at a directory. The first fidelity manifest dropped it silently, so a copy missing that path certified as FAITHFUL and the published count was 3 929 against 3 930 tracked. `copy-fidelity.py` now records `path -> target` and prunes links from the walk; `verify-all.sh` check 13 asserts the link is counted and that removing or retargeting it reads as DIFFERS.
+- Rule, fifteenth form: **a verdict the shell discards is not a verdict** — and when three of my own tools disagreed about what a file is, the two that agreed were the two that were wrong.
+
+### C. Checked this wave and clean — recorded so it is not re-litigated
+
+- `ci:check` **is** what CI runs: all 52 leaf commands reach an auto-triggered workflow, and the four files `deploy.yml` omits are exactly what `dist-dry-run.yml` runs.
+- The release verifier (`release-candidate-lib.mjs`) hashes **contents**, not sizes — it does not share the shape-blindness fixed in B.
+- 570 workflows are registered with GitHub against 86 in the tree; every extra name is a branch-scoped file deleted since. Registry residue, not executable code.
+- `notify-on-failure.yml` watches 13 workflow names; all 13 exist.

@@ -1519,6 +1519,78 @@ The second of those is the corrected §AK: the gate works when it has its baseli
 
 **§AL5. One more false pass, found the same way.** The first run of the guarded harnesses refused with `DIFFERS — 3930 vs 3929 files`. The extra file was the harness's **own artefact**: `.fidelity.json` written inside the scratch tree, and in the atomic case `gate.cjs`. The guard was right and my harness was dirty. The fix is not to loosen the check but to keep harness artefacts out of the certified tree — the control file is excluded by name, and the mutated gate is written to a separate temporary directory. A guard that produces false positives gets switched off, and then it protects nothing.
 
-**§AL6. What this does not do.** It does not prove the copy's *contents* match byte-for-byte — the manifest digests relative paths and sizes, not file contents, because hashing 3 929 files would make the check itself the expensive thing. It detects the failure mode that actually occurred (roots missing, files absent, trees of the wrong shape) and does not claim to detect silent in-place edits. A content digest is the obvious next increment and I have not built it.
+**§AL6. What this does not do.** It does not prove the copy's *contents* match byte-for-byte — the manifest digests relative paths and sizes, not file contents, because hashing 3 930 files would make the check itself the expensive thing (**corrected in §AM4**: the count was 3 929 until §AM found that the manifest dropped a committed symlink — one short, and silently). It detects the failure mode that actually occurred (roots missing, files absent, trees of the wrong shape) and does not claim to detect silent in-place edits. A content digest is the obvious next increment and I have not built it.
 
 **§AL7. The rule, fourteenth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation · §AI a gate that checks one edge certifies half · §AJ a check nothing invokes is a comment with an exit code · §AK a gate must not manufacture its own reference point. **§AL: an experiment must prove the tree it runs on. A copy that describes itself as complete is the same defect as a baseline that creates itself — and the check that catches it has to exclude its own artefacts, or it will be switched off by the first false positive it produces.**
+
+## §AM — The gate ran, failed, and the step went green
+
+**§AM0. What §AJ did not ask.** §AJ found a class of gate that *cannot speak*: 64 checks in `scripts/` that nothing invokes. §AF had already found the smaller form — a script with no exit code — and fixed it in the report's own instruments. Both are about a check that produces no verdict.
+
+This wave found the last third of that sentence, and it is the one that hides in plain sight: a check that **does** produce a verdict, that **is** invoked, and whose verdict the shell **discards**.
+
+**§AM1. The mechanism.** GitHub's default shell for a `run:` step is `bash -e {0}`. `-e` stops the step when a *simple command* fails. But in `a | b`, the status of `a` is not the status of the pipeline: the shell returns `b`'s. So a step written as
+
+```yaml
+node scripts/some-contract.js | tee reports/some.log
+```
+
+returns **tee's** exit code. The contract can fail, print its failure, and the step still reports success. This is not folklore: the Product's own source comment, inside `scripts/tts-ort-worker-path-contract.js`, states it —
+
+> «…so the "relocation" fixture never relocated anything (false red locally while **CI masked it through tee without pipefail**).»
+
+The comment is in the code. The `pipefail` it names is **not** there.
+
+**§AM2. Census first, and a parser that proves itself.** Over all 86 workflow files, `evidence/workflow-pipefail-swallow.py` parses **747** `run:` blocks. **94** of them pipe a command into another process (`tee`, `cat`, `grep`, …). Of those, **93** enable `pipefail` — by `set -o pipefail` in the block or by `shell: bash` — and are therefore honest. **Exactly one is not:**
+
+```
+tts-reader-polish.yml   line 87   shell=None   (the step is "Check syntax and architecture")
+```
+
+That number is only worth reading because the parser is not taken on faith. Before any real workflow is opened, the script builds a synthetic control — one unsafe block, one block with `set -o pipefail`, one with `shell: bash` — and asserts it finds **3 piping blocks, of which 1 unsafe, and that it is the right one**. A parser that reports «0 unsafe» because it cannot see pipes is the §AD defect; this one refuses (exit 2) if it parses a tree and finds no pipes at all.
+
+**§AM3. Then reproduce it, on a real block, against a real contract.** The block under test contains two piped lines; the second is the ORT contract. The harness:
+
+1. extracts the **whole tracked tree at HEAD** (`git archive HEAD`) into a temp directory — not a list of files I predict, and not `js/ + scripts/`, both of which I tried and both of which were wrong (see §AM6);
+2. proves the copy: **3 930 tracked files present**, every regular file byte-identical by sha256;
+3. proves the contracts are **green before** the mutation (`stress exit 0, ort exit 0`) — otherwise a later red proves nothing about the corruption;
+4. corrupts one string in `js/vosk-tts-worker.js` inside the copy, and proves the corruption landed;
+5. proves the corruption breaks **exactly one** of the two contracts (`stress exit 0, ort exit 1`) — this is what makes the control readable;
+6. runs the two piped lines **exactly as the workflow writes them**, then the same lines with `set -o pipefail` added.
+
+Result:
+
+```
+A (the block as written, no pipefail): exit 0 | ORT failure text present: True
+C (same tree, pipefail added)        : exit 1 | ORT failure text present: True
+```
+
+**A red contract inside that step produces a green step.** That is the finding, and the control is not assumed: because the mutation left the stress contract green, with `-e` the first failing command in C can only be the ORT contract. My first version of this experiment got that wrong — `C` exited 1 because the *stress* contract failed, which would have proved only «some contract failed». The preconditions exist because of that mistake.
+
+**§AM4. A committed symlink is a file, and my §AL manifest said it was not.** The harness's first faithful copy was refused with `3930 vs 3929`. I assumed my own artefact again. It was not: `images/articles/genesis6` is a **committed symlink** (git mode `120000`) pointing at a *directory*. `os.walk` files a link-to-a-directory under `dirs`, `followlinks=False` refuses to descend, and the path therefore existed in **no row of the manifest at all**. A copy missing it certified as FAITHFUL.
+
+So the 3 929 files §AL published were one short of the tracked total, and **the guard could not have noticed** — it was counting the same tree the same wrong way. `copy-fidelity.py` now records symlinks as `path -> target` and prunes them from the descent. All four directions re-verified on a real 3 930-file tree:
+
+```
+faithful copy            -> FAITHFUL   exit 0   (3930 files, same sha256)
+link removed             -> DIFFERS    exit 1   "the copy is SMALLER: 1 files missing"
+link retargeted          -> DIFFERS    exit 1
+partial extract          -> REFUSED    exit 2
+```
+
+`verify-all.sh` check 13 now proves the link is **counted** (5 files in a tree of four regular files plus one link) and that removing it or moving it both read as DIFFERS. A guard that only checks the arms I thought of is the §AL defect again, one level down.
+
+**§AM5. What this does not claim.** It does not claim Product's CI is broken. The one unsafe block belongs to `TTS Reader Polish`, which runs on a `paths:` filter (39 successes, 2 failures, 59 cancellations in its last 100 runs over 18 days — mostly superseded) and is not in the `ci:check` chain. It claims something narrower and worse: **in that workflow, two contracts cannot fail the build.** They can print their failure and the step will be green. The fix is one line — `set -o pipefail` at the top of the block, which the very next block in the same file already has — and it is not my line to write; §K keeps Product read-only for this audit.
+
+**§AM6. Three harnesses, three different answers to "what is a file".** This is the honest shape of the wave. `git archive` handled the symlink correctly; my Python `os.path.isfile()` said «absent»; my §AL manifest said «not a file», silently. One repository, one tree, three tools, and until they were made to agree, **two of them agreed with each other and both were wrong**. That is why the guard is in `verify-all.sh` and not in a paragraph.
+
+**§AM7. Also checked this wave, and came out clean — recorded because a negative result is a result.** Each of the following was a candidate defect and none survived measurement:
+
+- **«`ci:check` is not what CI runs»** — false. All 52 leaf commands of `ci:check` are reached by at least one automatically-triggered workflow; every one of the 52 is also reached by `deploy.yml` or by `ci:check` itself through `dist-dry-run.yml`. The one file pair `deploy.yml` omits (`check-workflows.js` and its three contract tests) is exactly what `dist-dry-run.yml` runs.
+- **`workflows:check` — the policy guard that would catch a missing `pipefail` — has zero occurrences of the word.** It validates action pins, toolchain pins, and cache-bust policy. The unsafe block is invisible to it. That is a **scope** fact, not a bypass: the guard was never meant to read shell semantics. It is, however, why the defect could live for months with a guard pointed at `.github/workflows/` every push.
+- **`notify-on-failure.yml` watches 13 workflow names.** All 13 exist. The apparent mismatch in a naive scan is a quoting artefact of my own parser, not a defect.
+- **`release-candidate-lib.mjs` hashes contents, not sizes.** Given §AM4, I expected the release verifier to have the same shape-blindness. It does not: `canonicalTreeStats` walks every file, hashes path-length + path + content-length + content, and normalizes only the two self-referential provenance files. The release digest is a content digest. Claim withdrawn before it was published.
+- **570 workflows are registered with GitHub; 86 exist in the tree.** Every one of the 484 extra names was a branch-scoped file that has since been deleted — the file is gone from `main` and from the branches that ran it. Registry residue, not executable code.
+
+**§AM8. The fifteenth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation · §AI a gate that checks one edge certifies half · §AJ a check nothing invokes is a comment with an exit code · §AK a gate must not manufacture its own reference point · §AL an experiment must prove the tree it runs on. **§AM: a verdict that the shell discards is not a verdict — the contract may be right, may run, may fail, and the build still goes green, because the status that reaches the reader belongs to `tee`. And when three of my own tools disagreed about what a file *is*, the two that agreed with each other were the two that were wrong.**
+

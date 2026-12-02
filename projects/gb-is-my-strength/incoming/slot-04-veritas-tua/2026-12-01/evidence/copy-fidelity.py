@@ -43,6 +43,13 @@ def inventory(root, only=None):
     Size, not content hash: the question is «is this the same tree shape», and
     hashing 600 MB of a repository to answer it would make the check itself the
     expensive thing. Content hashes are used only for the roots a caller names.
+
+    §AM added the symlink rows. The first version of this manifest DROPPED
+    them, and `images/articles/genesis6` is a committed link to a directory:
+    os.walk files it under `dirs`, refuses to descend (followlinks=False), and
+    the path then existed in NO row at all. A copy missing that path certified
+    as FAITHFUL, and the count 3929 that §AL published was one short of the
+    tracked total. A tree's file count is not a fact about files.
     """
     rows = []
     if not os.path.isdir(root):
@@ -55,6 +62,18 @@ def inventory(root, only=None):
             if rel_base != '.' and top not in only:
                 dirs[:] = []
                 continue
+        # A symlink pointing at a DIRECTORY arrives in `dirs`, not in `files`,
+        # and os.walk (followlinks=False) then refuses to descend — so the path
+        # disappeared from the manifest completely. `images/articles/genesis6`
+        # is exactly this: a committed link to public/images/articles/genesis6.
+        # Record it and prune it from the descent.
+        for name in list(dirs):
+            path = os.path.join(base, name)
+            if os.path.islink(path):
+                dirs.remove(name)
+                rel = os.path.normpath(os.path.join(rel_base, name)).replace(os.sep, '/')
+                rows.append('%s\t-> %s' % (rel, os.readlink(path)))
+        dirs.sort()
         for name in sorted(files):
             # The guard's own control files are not part of the tree being
             # certified. Excluding them is what stops a false DIFFERS when the
@@ -64,6 +83,17 @@ def inventory(root, only=None):
                 continue
             path = os.path.join(base, name)
             if os.path.islink(path):
+                # §AM found this: the manifest used to DROP symlinks silently, so
+                # a tree missing `images/articles/genesis6` (a committed
+                # symlink) would certify as faithful. A file is not the same
+                # thing as its target. Recorded by its own link text, which is
+                # what git stores for mode 120000 and what a copy must preserve.
+                try:
+                    target = os.readlink(path)
+                except OSError:
+                    continue
+                rel = os.path.normpath(os.path.join(rel_base, name)).replace(os.sep, '/')
+                rows.append('%s\t-> %s' % (rel, target))
                 continue
             try:
                 size = os.path.getsize(path)

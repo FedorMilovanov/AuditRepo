@@ -2345,3 +2345,93 @@ STATUS: Product read-only at b3b054c31 (corpus 759c5380ced6c54c). verify-all.sh
 Product was modified and no untracked artefact from this session remains.
 The 64 orphans and the self-manufacturing baseline gate are reported, not
 fixed — both repairs are Product changes.
+
+AM0. WHAT §AJ DID NOT ASK. §AJ found gates that cannot speak (64 checks invoked by
+    nothing). §AF found the smaller form (a script with no exit code). Both are a
+    check that produces no verdict. This wave found the third form: a check that
+    IS invoked, DOES fail, and whose verdict the SHELL discards.
+
+AM1. THE MECHANISM. GitHub's default shell for `run:` is `bash -e {0}`. In
+    `node contract.js | tee log`, -e sees a PIPELINE, and the pipeline's status is
+    tee's, not the contract's. The step goes green with a red contract inside it.
+    Not folklore: scripts/tts-ort-worker-path-contract.js carries the sentence
+    «false red locally while CI masked it through tee without pipefail» in its own
+    comment — and the pipefail it names is absent from the workflow that runs it.
+
+AM2. CENSUS, ON A PARSER THAT PROVES ITSELF. All 86 workflow files,
+    evidence/workflow-pipefail-swallow.py:
+        run: blocks parsed                    747
+        piping into tee/cat/grep/…             94
+        of those WITHOUT pipefail                1   <- tts-reader-polish.yml:87
+    Before any real file is read, the script builds a synthetic control (one
+    unsafe block, one with `set -o pipefail`, one with `shell: bash`) and asserts
+    it finds exactly 3 piping blocks of which 1 unsafe and the right one. A
+    parser that reports 0 because it cannot see pipes refuses (exit 2) instead.
+
+AM3. REPRODUCTION, THREE ARMS, ON A PROVEN TREE.
+    copy: git archive HEAD -> full tracked tree, 3930 tracked files present,
+          every regular file byte-identical (sha256). Not a file list I predict.
+    preconditions: stress exit 0, ort exit 0   <- green BEFORE the mutation
+    mutation: one pinned string in js/vosk-tts-worker.js, landed and asserted
+    postcondition: stress exit 0, ort exit 1   <- exactly one contract broken
+    A  the two piped lines exactly as written   -> exit 0, ORT failure printed
+    C  the same lines with `set -o pipefail`    -> exit 1
+    A is the finding: a fully red contract, a green step. C is readable only
+    because the mutation left the OTHER contract green — my first version of this
+    experiment had C failing on the stress contract and proved nothing.
+
+AM4. §AL WAS ONE FILE SHORT AND I SAID 3929. images/articles/genesis6 is a
+    COMMITTED SYMLINK (mode 120000) to a DIRECTORY. os.walk files it under
+    `dirs`, followlinks=False refuses to descend, and the path existed in NO row
+    of the manifest — so a copy missing it certified FAITHFUL. The guard was
+    counting the same tree the same wrong way as the thing it guarded. Fixed:
+    symlinks are recorded as `path -> target` and pruned from the descent.
+    Re-verified on the real tree:
+        faithful          3930 files, same sha256 -> FAITHFUL   exit 0
+        link removed      3929 files              -> DIFFERS    exit 1
+        link retargeted   3930 files, other hash  -> DIFFERS    exit 1
+        partial extract                           -> REFUSED    exit 2
+    verify-all.sh check 13 now also asserts the manifest CONTAINS the link
+    (5 files in a tree of 4 files + 1 link) and that removing/retargeting it
+    both read as DIFFERS.
+
+AM5. WHAT THIS DOES NOT CLAIM. Not «Product's CI is broken». The block belongs to
+    TTS Reader Polish, which runs on a paths: filter (last 100 runs over 18 days:
+    39 success, 2 failure, 59 cancelled) and is not in the ci:check chain. The
+    narrower, worse claim: in that workflow two contracts CANNOT fail the build.
+    The fix is `set -o pipefail` — the very next block in the same file has it.
+    Not my line to write (§K: Product read-only).
+
+AM6. THREE TOOLS, THREE ANSWERS TO «WHAT IS A FILE». git archive handled the
+    symlink correctly; my Python os.path.isfile() called it absent; my §AL
+    manifest called it not-a-file and said so to nobody. Two of the three agreed
+    and both were wrong. That is why this guard lives in verify-all.sh.
+
+AM7. CHECKED AND CLEAN — a negative result is a result.
+    - «ci:check is not what CI runs»: FALSE. All 52 leaf commands are reached by
+      an auto-triggered workflow; deploy.yml omits exactly the four files that
+      dist-dry-run.yml runs (workflows:check).
+    - workflows:check (the guard pointed at .github/workflows/) contains ZERO
+      occurrences of «pipefail». Scope fact, not bypass — but it is why the
+      defect could live for months with a policy guard reading that directory.
+    - notify-on-failure.yml watches 13 workflow names; all 13 exist. The apparent
+      mismatch was a quoting artefact of my own parser.
+    - release-candidate-lib.mjs hashes CONTENTS (path+content sha256), not sizes.
+      I expected §AM4's shape-blindness there; it is not there. Withdrawn.
+    - 570 workflows registered with GitHub, 86 in the tree: every extra name is a
+      branch-scoped file deleted since. Registry residue, not executable code.
+
+AM8. THE RULE, FIFTEENTH FORM. … §AL an experiment must prove the tree it runs
+    on. §AM: a verdict the shell discards is not a verdict — the contract may be
+    right, may run, may fail, and the build still goes green, because the status
+    that reaches the reader belongs to tee. And when three of my own tools
+    disagreed about what a file is, the two that agreed were the two that were
+    wrong.
+
+STATUS: Product read-only at b3b054c31 (corpus 759c5380ced6c54c), 0 tracked
+changes, 0 untracked residue. verify-all.sh 16/16 PASS, 0 skipped — check 13 now
+carries the symlink arms and check 14 is the §AM census (the reproduction is a
+separate 57-second artefact, workflow-pipefail-swallow.txt, and check 14 names
+that command rather than claiming the cheap version covers it).
+The unsafe block, the 64 orphans and the self-manufacturing baseline gate are all
+reported, not fixed — every one of those repairs is a Product change.

@@ -12,7 +12,8 @@
   PASS  gate-census --run (1 orphan red on content: teen-series ratchet; 35 writers not executed)
   PASS  content-baseline-absence (present arm works; absence manufactures a baseline, §AD/§AK)
   PASS  content-baseline still reachable from ci:check (the defect is live, not bypassed)
-  PASS  copy-fidelity (faithful->0, missing file->1, partial copy->REFUSED 2)
+  PASS  copy-fidelity (faithful->0 with the symlink counted, missing file->1, missing link->1, retargeted link->1, partial->REFUSED 2)
+  PASS  workflow-pipefail-swallow census (94 piped run-blocks, 1 without pipefail; reproduction: workflow-pipefail-swallow.txt)
 == Checks that need Product on disk ==
   PASS  surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
   PASS  glyphguard.py (shipped rule reproduces 23/2/25 — exit code, not a print)
