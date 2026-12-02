@@ -14,6 +14,12 @@
 | `python3 scripts/validate_audit_repo.py` | 0 | `AUDITREPO VALIDATION: PASS` |
 | `python3 scripts/check_matrix_coverage.py` | 0 | 39 active ids, 0 closed rows, 39 open rows; 1,033 evidence files; 544 historical files; 1,124 legacy/archive ids; registry 90 (10 aliases, 9 informational, 66 retired, 5 false-positive); 1,899 evidence-only ids; compact active matrix checks passed |
 
+## Artifact admission
+
+- First CI run failed only because the 3.4 MB context screenshot `shots/gatchina-desktop.png` exceeded the 2 MiB sidecar threshold.
+- It was not load-bearing evidence (dark-story proof is `data/settled-axe-suburbs.json` and `data/current-head-recheck.json`), so it was removed rather than adding binary metadata. The two no-JS PNGs are below 2 MiB and remain.
+- Local `scripts/check_artifact_admission.py --changed-paths` must pass on the final diff.
+
 ## Additional consistency checks
 
 - All `data/*.json` files parse.

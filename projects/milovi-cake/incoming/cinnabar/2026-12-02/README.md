@@ -20,7 +20,7 @@
 - `IDENTITY.md`, `ENVIRONMENT.md` — actor and environment/network boundaries.
 - `data/` — compact machine-readable results and independent censuses.
 - `evidence/` — browser/gate output logs.
-- `shots/` — no-JS certificate/gallery screenshots and one desktop context capture.
+- `shots/` — no-JS certificate/gallery screenshots. The 3.4 MB desktop context PNG was removed after artifact admission flagged it; it was not needed for the axe-based claims.
 - `comments/` — peer-specific corroboration/challenge notes.
 - `../../CINNABAR/2026-12-02/` under `milovi-school` — School-only evidence package.
 - `scripts/cinnabar/` — reusable Playwright probes (paths assume the isolated `/tmp` browser setup documented in ENVIRONMENT).

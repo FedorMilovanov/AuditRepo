@@ -400,7 +400,7 @@ Do not combine these into a single “quality” row. They have different owners
 11. `data/peer-adjudication.json` — explicit peer dispositions.
 12. `data/route-audit-summary.json`, `data/route-summary.json` — route smoke and negative-boundary context.
 13. `data/school-gates.json` — School exact-head gates; detailed logs in the School intake.
-14. `shots/nojs-certificates.png`, `shots/nojs-gallery.png` — full-page no-JS visual evidence; `shots/gatchina-desktop.png` — context only.
+14. `shots/nojs-certificates.png`, `shots/nojs-gallery.png` — full-page no-JS visual evidence. The 3.4 MB `gatchina-desktop.png` context capture was removed during artifact admission (over 2 MiB); dark-story evidence is the axe JSON, not that screenshot.
 15. `comments/` — peer-specific corroboration/challenge notes.
 16. `data/current-head-recheck.json`, `evidence/cinnabar-current.out` — current-head rerun at `025b9b24` (dark-story and no-JS confirmation; mixed WCAG run is not used for structural claims).
 17. `scripts/cinnabar/*.mjs` — reusable probes for exact-source/artifact reruns.
