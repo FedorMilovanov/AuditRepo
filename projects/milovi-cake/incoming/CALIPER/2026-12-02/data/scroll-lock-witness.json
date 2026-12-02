@@ -1,6 +1,9 @@
 {
  "schemaVersion": 1,
- "anchor_checked": ["c02678a", "025b9b241c0d"],
+ "anchor_checked": [
+  "c02678a",
+  "025b9b241c0d"
+ ],
  "measured": "2026-12-02",
  "purpose": "New finding MC-06, discovered while re-measuring MC-02 at the post-pass anchor. The consent modal's scroll lock does not work, because the body-level overflow:hidden never propagates to the viewport.",
  "the_defect": {
@@ -26,10 +29,20 @@
   "evidence": "The same probe run at c02678a returns the identical result: html overflowX hidden / overflowY auto, body overflowY hidden, wheel +500, PageDown +738, scrollBy +500. The commit 025b9b2 rewrote dock measurement only, so neither the CSS nor the class toggle changed."
  },
  "why_the_existing_tests_do_not_catch_it": {
-  "note": "Not established in this pass — the Cake test suite was not enumerated for scroll-lock coverage. Recorded as an open question rather than a claim. What IS established is that the lock is broken in a real engine at both anchors."
+  "status": "ESTABLISHED this pass (was an open question in the previous commit)",
+  "method": "Enumerated all 24 files in tests/ at 025b9b2 for anything that could assert a scroll lock.",
+  "finding": "Nothing does. The consent tests assert the CLASS and the VISIBILITY, never the behaviour:",
+  "what_is_asserted": {
+   "tests/protected-interactions.spec.js:203-211": "`.mc-consent-overlay` has class /is-open/, `#mc-consent-dialog` is visible, 0 `script[data-milovi-ga]`, Escape removes /is-open/ and the state survives reload",
+   "tests/lcp-consent.spec.js:51-57": "overlay has class /is-open/, no vendor requests pre-consent, LCP buffered then sent once after opt-in",
+   "tests/layout-matrix.spec.js:219-222": "trigger click opens overlay, `.mc-consent-title` visible, font-family measured",
+   "tests/landing-smoke.spec.js:2151": "focus lands inside `.mc-consent-dialog`"
+  },
+  "what_is_never_asserted": "That `window.scrollY` stays put, that `wheel`/`PageDown` are inert, or that `mc-consent-open` actually takes effect. `document.body.classList.add('mc-consent-open')` is treated as the lock — the class is the proxy, and the class is present. So the suite is green while the behaviour is absent.",
+  "why_this_is_the_same_pattern_as_MC-04": "Both are cases where a proxy is asserted instead of the property. MC-04: the revision gate asserts 'some version exists', not 'this asset's version'. Here: the test asserts 'the lock class is applied', not 'the page does not scroll'. Same root: the assertion stops one step short of the thing the code is supposed to cause."
  },
  "impact_on_the_existing_rows": {
-  "MC-02": "STRENGTHENS it and slightly changes its wording. MC-02 said the sheet 'locks scrolling until dismissed'. That sentence is FALSE: the sheet covers the hero (measured: dialog 51-65% of viewport on phones, overlay full-viewport, elementFromPoint at 40% height hits the consent overlay at every phone cell) but it does not lock anything. The correct statement is: the sheet blocks the viewport visually and intercepts pointer input, while the page continues to scroll behind it. That is arguably worse for a first-time visitor — they scroll, nothing they scroll to is usable, because the overlay is fixed and full-viewport.",
+  "MC-02": "STRENGTHENS it and slightly changes its wording. MC-02 said the sheet 'locks scrolling until dismissed'. That sentence is FALSE: the sheet covers the hero (measured: dialog 51-65% of viewport on phones, overlay full-viewport, elementFromPoint at 40% height hits the consent overlay at every phone cell) but it does not lock anything. The correct statement is: the sheet blocks the viewport visually and intercepts pointer input, while the page continues to scroll behind it. That is arguably worse for a first-time visitor — they scroll, nothing they scroll to is usable, because the overlay is fixed and full-viewport. The test-coverage half is now established: of 24 spec files, none asserts a scroll lock — the class and the visibility are asserted, the behaviour is not.",
   "MC-01 / MC-03 / MC-04 / MC-05": "unaffected."
  },
  "claim_boundary": "Measured in Chromium 153 via a real wheel event, a real PageDown key and scrollBy, at two anchors. Keyboard and wheel are exactly what a visitor uses; nothing here depends on an unusual API. Not tested on Firefox/WebKit or on a physical device."
