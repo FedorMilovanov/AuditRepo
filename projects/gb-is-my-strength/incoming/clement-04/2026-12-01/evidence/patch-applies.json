@@ -1,0 +1,39 @@
+{
+  "product_main": "385a826ad7e4379192801be6ca06a8468453583f",
+  "patch": "patches/scaffolding-leaks-C4-21-C4-01-C4-09-C4-23.patch",
+  "method": "fetched the three touched files at product main via contents API, then `git apply --check` and a real `git apply` in a copy; marker counts before/after taken from those trees",
+  "apply_check": "clean (exit 0)",
+  "files": [
+    {
+      "path": "src/components/baptisty-rossii/BaptistyRossiiSpravochnikBody.astro",
+      "blob_sha": "7491b580e8762944bf0652806f2e5d5c554260bc"
+    },
+    {
+      "path": "src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaBody.astro",
+      "blob_sha": "219fe35f97cd44190a68440f7a17f91ac044be2b"
+    },
+    {
+      "path": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+      "blob_sha": "4838bf7c0be272ae5508ba4c9d277d81c6b8ade9"
+    }
+  ],
+  "markers": {
+    "для карты": {
+      "before": 12,
+      "after": 0
+    },
+    "ARENA AUDIT-2": {
+      "before": 1,
+      "after": 0
+    },
+    "далее следует проверить": {
+      "before": 1,
+      "after": 0
+    },
+    "держать на карте": {
+      "before": 1,
+      "after": 0
+    }
+  },
+  "note": "patch still applies to the current product main, 15-file drift after the audit anchor does not touch these files"
+}
