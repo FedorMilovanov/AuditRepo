@@ -15,6 +15,7 @@
 - `PYTHONPATH=scripts python3 audit.py` on `025b9b24`: exit 0, "AUDIT PASSED", 12 non-failing warnings (CSS 124,398 B / JS 118,298 B / total 242,696 B over the legacy gzip proxy budgets; nine unreferenced meringue media files). Log: `evidence/product-browser/product-audit-025b9b24.log`.
 - `python3 scripts/build_pages_artifact.py` on `025b9b24`: 406 source files + `.nojekyll` + `release.json`; JS hashes `main.js 82a70b5732c6`, `nav.js 31c94c2b4c6e`, `mc-2026.js c6505ef46311`, `v20-faq-fix.js 97ae196c8723`, `consent-analytics.js 1584dd76c682`. `_site/release.json` in the local development build reports `sha: development`; it is not a live release witness.
 - Product CI (`c02678ae`): Lighthouse, Lighthouse artifact, Lighthouse trace and deploy all `success` on 2026-12-02. Latest #100 comment: live home LCP median/max 2626/3122 ms; artifact 2584/2586 ms; roll 1888/2555 ms live and 2552/2554 ms artifact; CrUX unknown.
+- Product artifact workflow run `46921102614` at `c02678ae` succeeded, including the Lighthouse step and per-run report. Its log/artifact download failed at sandbox blob-storage egress (`EOF`), so SAFFRON does **not** claim to have inspected that artifact's LHR contents. SAFFRON independently reran the config locally instead.
 
 ## Product browser/inquiry evidence
 
@@ -25,8 +26,10 @@
 
 ## Product gallery CLS evidence
 
-- `evidence/perf/product-025b9b24-gallery-lighthouse-run1.summary.json`: latest-head run, CLS 0.094129; full LHR `product-025b9b24-gallery-lhr-run1.json` (3/3 latest runs had the same CLS; runs 2–3 full LHR retained in `/tmp/perf/latest/`).
-- `evidence/gallery-cls-ab/geom-latest.log` (`025b9b24`) and `geom-trace.log` (`c02678ae`): filter row 0→160 px; header 335→495 px; main/grid `y=407→567`.
+- `evidence/perf/product-025b9b24-gallery-lighthouse-run1.summary.json`: latest-head run at 390x844 DPR2, CLS 0.094129; full LHR `product-025b9b24-gallery-lhr-run1.json` (3/3 latest runs had the same CLS; runs 2–3 full LHR retained in `/tmp/perf/latest/`).
+- `evidence/perf/ci-profile-412x915-dpr1.75-run{1,2,3}.summary.json`: Product CI profile replicated on current `025b9b24`; performance 0.97/0.99/0.99, LCP 1956/1592/1504 ms, TBT 124/60/47 ms, CLS 0.0688179135 in 3/3 runs. The shift node is `#galleryGrid` in runs 1–2 and `main.gx-main` in run 3; responsive-image estimate at this DPR is 606,047 B. These are local HTTP runs, not Product's own CI artifact.
+- `evidence/gallery-cls-ab/geometry-widths-320-1440.log`: before/after filter-row and grid geometry at 320, 360, 390, 412, 430, 768, 1024 and 1440. Grid moves exactly by filter-row height (160 px at 320–390; 118 px at 412/430; 76 px at 768–1440).
+- `evidence/gallery-cls-ab/geom-latest.log` (`025b9b24`) and `geom-trace.log` (`c02678ae`): filter row 0→160 px; header 335→495 px; main/grid `y=407→567` at 390 DPR2.
 - `evidence/gallery-cls-ab/cls-probe.log`, `cls-consent.log`: raw shift entry exactly 0.09412901661503445 on `MAIN.gx-main`; pre-consented control had no counted shifts. `hadRecentInput=true` in these direct probes, so they are mechanism evidence, not independent field CLS evidence.
 - A/B copies were outside Product Git:
   - Baseline `c02678ae` gzip artifact: 3 runs, CLS 0.094129 each (`gallery-ab-baseline-run1.summary.json` + `/tmp/perf/ab/`).
@@ -49,6 +52,8 @@
 | `/svadebnye-torty/` | 0.99 | 2103 [1952–2110] | 28 | 0 | 267,282 |
 
 Accessibility/SEO 1.0 throughout; best-practices 1.0 except gallery 0.96 (sandbox CDN error). This is local lab evidence only; it is not a Product gate verdict and not CrUX.
+
+**Profile caveat:** this matrix is SAFFRON's 390x844 DPR2 profile, not Product's 412x915 DPR1.75 CI profile. The current-head gallery recheck at Product's CI profile is CLS 0.068818 (3/3), below the hard 0.1 gate; see the gallery CLS section above and REPORT F-01. The home/Gatchina LCP values are profile-specific and do not replace the owner issue's CI/live history.
 
 ## School evidence
 

@@ -28,10 +28,10 @@ Product anchor: `FedorMilovanov/Milovi_Cake@c02678ae8229ccae88116e71231e2d97c074
 - [x] mandatory docs read
 - [x] identity/collision check
 - [x] environment smoke
-- [ ] product QA baseline
-- [ ] browser evidence
-- [ ] evidence package
-- [ ] PR
+- [x] product QA baseline
+- [x] browser evidence
+- [x] evidence package
+- [x] PR #626
 
 ---
 
@@ -40,7 +40,7 @@ Product anchor: `FedorMilovanov/Milovi_Cake@c02678ae8229ccae88116e71231e2d97c074
 Final audited anchors: Product `c02678ae` / recheck `025b9b24`; School `9a0b52e6`; VCM `8b6f94b1`.
 
 Completed since `1cc5a9b`:
-- 15-run gzip Lighthouse matrix and 3-run latest-head gallery recheck.
+- 15-run gzip Lighthouse matrix and 3-run latest-head gallery recheck; CI-profile calibration at 412x915 DPR1.75 (CLS 0.068818, below Product hard 0.1 gate) and 320–1440 geometry matrix.
 - Fresh-consent and pre-consented gallery CLS probes, rAF geometry trace and controlled A/B arms (filter reserve vs rejected min-height removal).
 - DPR 1/1.75/2/3 gallery media matrix and no-Swiper fallback matrix.
 - Inquiry/cart/consent/mobile-menu/no-JS/404 final checks.
@@ -50,3 +50,5 @@ Completed since `1cc5a9b`:
 Evidence: `README.md`, `REPORT.md`, `EVIDENCE_INDEX.md`, `evidence/`, `artifacts/gallery-cls-ab-summary.json`.
 
 One cumulative PR to be opened from this checkpoint. No duplicate PR, no Product/School/VCM source mutation, no provider mutation. External production/provider state remains UNPROVEN. Pixel review was not performed.
+
+Profile calibration addendum: Product CI run `46921102614` at `c02678ae` succeeded; its LHR artifact could not be downloaded from Actions blob storage in this sandbox. The candidate is a real geometry defect but must not be described as a currently failing Product CLS gate. Evidence: `evidence/perf/ci-profile-412x915-dpr1.75-run{1,2,3}.summary.json`, `evidence/gallery-cls-ab/geometry-widths-320-1440.log`.

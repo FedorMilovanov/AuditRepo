@@ -26,28 +26,30 @@
 
 ### Observation `SAFFRON-MC-GALLERY-FILTER-CLS-001`
 
-- Title: `/gallery/` shifts the whole main content down by 160 px when JS renders the filter row; Lighthouse counts CLS 0.094129 on current main
+- Title: `/gallery/` shifts the whole main content when JS renders the empty filter row; CLS 0.0688 at Product's CI profile and 0.0941 at 390px DPR2
 - Kind: defect
-- Suggested impact: medium
+- Suggested impact: medium (real geometry defect; below Product's current hard CLS gate at the CI profile, so repair priority is a Product decision rather than an automatic CI emergency)
 - Route(s) / owner(s): Product `/gallery/`; `gallery/index.html:257`, `js/gallery/main.js:116-126`, `css/gallery/gallery-2026.css:62-69`
 - Observed on anchor: `025b9b241c0d51156157f54f7f65320918dc7179` (gallery source unchanged from `c02678ae`)
 - Expected: the parser-visible static LCP card and SEO panel keep stable geometry while the client gallery hydrates; the reserved space is replaced by real content without moving unrelated content.
-- Actual: `#gxFilters` is empty in HTML (height 0). `renderFilters()` injects nine chips that wrap to five rows / 160 px at 390 px width (four rows / 118 px at 412 px; three / 76 px at 768 px). This pushes `.gx-main` and `#galleryGrid` from `y=407` to `y=567`. Lighthouse attributes a 0.094129 layout shift to `main.gx-main` / `div#galleryGrid` on every run, on both `c02678ae` and `025b9b24` artifacts.
+- Actual: `#gxFilters` is empty in HTML (height 0). `renderFilters()` injects nine chips that wrap to five rows / 160 px at 390 px width (four rows / 118 px at 412 px; three / 76 px at 768 px). This pushes `.gx-main` and `#galleryGrid` from `y=407` to `y=567` at 390 and `y=407` to `y=525` at 412. SAFFRON's 390x844 DPR2 Lighthouse profile attributes a 0.094129 layout shift to `main.gx-main` / `div#galleryGrid` on every run, on both `c02678ae` and `025b9b24` artifacts. Product's own 412x915 DPR1.75 CI profile attributes a smaller 0.0688179 shift to the same elements in 3/3 local reproductions; this is below Product's hard `cumulative-layout-shift` threshold of 0.1 (pessimistic).
 - Reproduction or inspection steps: serve the Product Pages artifact with its gzip server; run Lighthouse mobile on `/gallery/`; inspect `layout-shifts` and `cls-culprits-insight`; or capture a rAF geometry trace. `renderGrid()` sets `data-hydrating` and removes it at the end, but the shift is caused by the independent `renderFilters()` insertion, not by the `100svh` reservation.
 - Evidence type: verified-source + verified-artifact + verified-browser
 - Evidence:
-  - `evidence/perf/product-025b9b24-gallery-lighthouse-run1.summary.json` and `evidence/perf/product-025b9b24-gallery-lhr-run1.json` (3/3 latest-head runs CLS = 0.0941290166).
+  - `evidence/perf/product-025b9b24-gallery-lighthouse-run1.summary.json` and `evidence/perf/product-025b9b24-gallery-lhr-run1.json` (3/3 latest-head runs CLS = 0.0941290166 at 390x844 DPR2).
+  - `evidence/perf/ci-profile-412x915-dpr1.75-run{1,2,3}.summary.json`: Product's own CI profile on current `025b9b24`; CLS = **0.0688179135 in 3/3 runs**, LCP 1504–1956 ms, TBT 47–124 ms, performance 0.97–0.99; shift nodes are `div#galleryGrid` / `main.gx-main`. Local reproduction, not a download of Product's CI artifact.
+  - `evidence/gallery-cls-ab/geometry-widths-320-1440.log`: geometry matrix: 320/360/390 → 160 px; 412/430 → 118 px; 768/1024/1440 → 76 px, with the grid moving by exactly the filter-row height.
   - `evidence/gallery-cls-ab/geom-latest.log`: `y=407→567`, filter row `height 0→160`, header `335→495`.
   - `evidence/gallery-cls-ab/cls-probe.log`, `cls-consent.log`: raw shift entry `0.094129` on `MAIN.gx-main`; pre-consented control CLS 0.
   - `evidence/gallery-cls-ab/geom-trace.log` on `c02678ae` artifact: same geometry.
-  - `evidence/perf/filters-run{1,2,3}.summary.json`: controlled A/B variant that only reserves `#gxFilters { min-height: 160px }` → CLS **0.0 in 3/3 runs**, LCP 1503–1648 ms, performance 0.96–1.0.
+  - `evidence/perf/filters-run{1,2,3}.summary.json`: controlled A/B variant that only reserves `#gxFilters { min-height: 160px }` at 390x844 → CLS **0.0 in 3/3 runs**, LCP 1503–1648 ms, performance 0.96–1.0.
   - `evidence/perf/gallery-ab-minheight0-variant-run1.summary.json`: naive removal of the `100svh` hydration reserve **worsens** CLS to 0.511016 in 3/3 runs; do not use that patch.
-- Confidence: high for the mechanism and local lab reproduction; medium for real-user field impact until CrUX/live evidence is available.
-- Limitations of this method: local gzip artifact, headless Chromium, Lighthouse simulated mobile. Direct JS probes marked the shift `hadRecentInput=true`, so the JS probes are not an independent field-CLS witness. CrUX p75 is unknown. The tested `#gxFilters {min-height:160px}` is a proof of mechanism, not a release-ready responsive patch (fixed 160 px only matches the 360–390 px row count).
+- Confidence: high for the mechanism and local lab reproduction at two profiles; medium for real-user field impact until CrUX/live evidence is available.
+- Limitations of this method: local HTTP artifact, headless Chromium, Lighthouse simulated mobile; Product CI uses HTTPS/HTTP2. Direct JS probes marked the shift `hadRecentInput=true`, so they are not an independent field-CLS witness. CrUX p75 is unknown. Product's CI gate uses the 412x915 DPR1.75 profile with hard CLS max 0.1; the local 390x844 DPR2 profile is more conservative and is not Product's gate profile. The tested `#gxFilters {min-height:160px}` is a proof of mechanism, not a release-ready responsive patch (fixed 160 px only matches the 320–390 px row count; the CI profile needs 118 px).
 - Possible mechanism: `renderFilters()` runs synchronously in `boot()` and replaces an empty flex container with wrapped chip buttons; no geometry is reserved server-side. `#galleryGrid[data-hydrating] {min-height:100svh}` reserves grid space, not header/filter space. The `gx-header` margin and grid placement make the entire main region move.
 - Related existing findings: Product `docs/TBT_VERDICT_2026-10-28.md` records historical gallery CLS 0.29; Product PRs #137/#144 addressed batching and CLS reporting, not this filter insertion. Existing MASTER residual is LCP/TBT only; no current CLS row.
-- Applicability: applies to mobile widths where chips wrap (measured 320–768 px) and to both fresh-consent and persisted-consent states.
-- What this evidence does **not** prove: production CrUX CLS, real-user frequency, Safari/Firefox behavior, or that a fixed `min-height` is the correct final fix.
+- Applicability: applies at all measured widths 320–1440 px where the filter row is non-empty after hydration (160 px at 320–390, 118 px at 412/430, 76 px at 768–1440) and to both fresh-consent and persisted-consent states. Lighthouse CLS was measured only at 390 DPR2 and Product's 412 DPR1.75 CI profile; other widths currently have geometry evidence only.
+- What this evidence does **not** prove: production CrUX CLS, real-user frequency, Safari/Firefox behavior, that the local shift currently breaks Product's CI threshold, or that a fixed `min-height` is the correct final fix.
 
 ### Observation `SAFFRON-MC-GALLERY-PHONE-SRC-002`
 
@@ -65,7 +67,7 @@
 - Limitations of this method: deliberate DPR cap may exist to protect sharpness; no visual quality comparison performed; six `-card.avif` files exist for IDs 05/06/09/12/18/27 only, so coverage is partial.
 - Possible mechanism: resolution-capped media query rather than width-only/`image-set` selection.
 - Related existing findings: none in MASTER.
-- Applicability: mobile DPR ≥ 2.
+- Applicability: mobile DPR ≥ 2. At Product's DPR1.75 CI profile, the gallery responsive-image estimate is smaller but still present (606,047 B in the current-head CI-profile runs), so the DPR-2 838 KiB number must not be generalized to all profiles.
 - What this evidence does **not** prove: that removing the DPR cap is net beneficial or visually acceptable; that the 838 KiB estimate is recoverable in full.
 
 ### Observation `SAFFRON-MC-PERF-CURRENT-003`
@@ -76,9 +78,9 @@
 - Route(s) / owner(s): `/`, `/meringue-roll/`, `/prigorody/gatchina/`, `/gallery/`; owner `Milovi_Cake#100` / `MC-MOBILE-PERF-BUDGET-001`
 - Observed on anchor: `c02678ae` artifact; `025b9b24` gallery recheck
 - Expected: LCP ≤2500 ms and TBT ≤300 ms across runs under the owner's strict boundary; CrUX p75 proven.
-- Actual (local gzip artifact, 390×844 DPR2, simulated throttling, medians):
+- Actual (local gzip artifact, SAFFRON 390×844 DPR2 profile, simulated throttling, medians):
   - `/`: LCP 2855 ms (range 2779–3062), TBT 151 ms, CLS 0.0001, 404,139 B.
-  - `/gallery/`: LCP 1503 ms, TBT 36 ms, CLS 0.0941, 1,276,162 B; current head LCP 1509–1880 ms with same CLS.
+  - `/gallery/`: LCP 1503 ms, TBT 36 ms, CLS 0.0941, 1,276,162 B; current head LCP 1509–1880 ms with same CLS. On Product's own CI profile (412×915 DPR1.75), current-head gallery LCP is 1504–1956 ms, TBT 47–124 ms and CLS 0.068818 in 3/3 runs.
   - `/meringue-roll/`: LCP 2109 ms (2107–2488), TBT 22 ms, CLS 0.0014.
   - `/prigorody/gatchina/`: LCP 2827 ms (2409–3023), TBT 104 ms.
   - `/svadebnye-torty/`: LCP 2103 ms, TBT 28 ms, CLS 0.
@@ -199,25 +201,25 @@
 
 - Findings/symptoms included: `SAFFRON-MC-GALLERY-FILTER-CLS-001`; `SAFFRON-MC-GALLERY-PHONE-SRC-002`
 - Shared mechanism: the gallery's parser-visible static root and its client-rendered media/filter enhancements are separate layout owners; CSS reserves grid space but not the JS-owned header row, and media selection is DPR-gated.
-- Surface evidence: 0.094 CLS and full-size phone image requests at DPR2.
+- Surface evidence: 0.094 CLS at 390x844 DPR2 and 0.0688 at Product's 412x915 DPR1.75 CI profile; full-size phone image requests at DPR2.
 - Mechanism evidence: `renderFilters()` inserts wrapped chips into an empty flex container; `PHONE_CARD_MEDIA` caps resolution at 1.75dppx.
 - Lifecycle evidence: Product has repeatedly patched gallery performance/CLS (PRs #137, #144, #57, #68), indicating a need for a geometry/media contract rather than another isolated tweak.
 - Why local patches may be insufficient: a fixed 160 px reserve is width-dependent; a width-only media query needs visual quality review.
 - Suggested status: keep independent, verify-first; do not inflate into a system root without ≥3 current manifestations.
-- Representative cases that should be tested: 320/360/390/412/768/1024 widths; DPR1.75/2/3; fresh/denied/granted consent; filters clicked before/after hydration.
+- Representative cases that should be tested: 320/360/390/412/768/1024 widths; DPR1.75/2/3; fresh/denied/granted consent; filters clicked before/after hydration. Geometry at 320–1440 is already recorded in `evidence/gallery-cls-ab/geometry-widths-320-1440.log`; the remaining matrix is for the repair witness.
 - Known exceptions: desktop ≥1024 has a two-row 76 px filter area; the tested 160 px reserve is not universal.
 
 ---
 
 ## 5. Value and cost assessment
 
-- User/operator impact: every first mobile gallery visit can move the visible photo grid and SEO content by 160 px after first paint; that is a visible stability defect near the LCP element.
-- Frequency or blast radius: `/gallery/` only; all mobile widths with wrapped filters; 3/3 local Lighthouse runs on two Product anchors.
+- User/operator impact: a first gallery visit can move the visible photo grid and SEO content by 76–160 px after first paint depending on viewport; at Product's CI profile the measured movement is 118 px with CLS 0.0688 (below the hard 0.1 gate but still visible), and at 390 DPR2 it is 160 px with CLS 0.0941.
+- Frequency or blast radius: `/gallery/` only; all measured widths 320–1440 with wrapped filters; 3/3 local Lighthouse runs at each of two profiles on current head, plus the `c02678ae` baseline.
 - Recurrence risk: medium; the static HTML and JS renderer can drift independently.
 - Estimated repair size: small (reserve responsive filter geometry or render static filter markup server-side); verification cost is the larger part.
 - Regression risk: medium if a fixed height is used across breakpoints or if the `100svh` reserve is removed (measured worse).
 - How many other findings this could absorb: one.
-- Recommendation: verify-first / fix in Product with a responsive contract and exact-head Lighthouse + geometry witness; not an AuditRepo MASTER admission by itself until the verifier accepts it.
+- Recommendation: verify-first / fix in Product with a responsive contract and exact-head Lighthouse + geometry witness; not an AuditRepo MASTER admission by itself until the verifier accepts it. Do not label it a currently failing CI gate: the CI-profile value is below 0.1.
 
 For `SAFFRON-MC-GALLERY-PHONE-SRC-002`: park as a bounded necessary-improvement candidate only if Product wants to pursue the Lighthouse image-delivery estimate; do not implement without visual quality review.
 
@@ -252,19 +254,19 @@ For School and VCM: no active work; preserve zero-state / provider HOLD.
 
 ## 8. Owner decisions
 
-- Decision needed: whether Product wants to treat local lab CLS 0.094 as fix-now despite unknown CrUX, and which reserve strategy to use.
+- Decision needed: whether Product wants to repair a real sub-threshold CLS now (0.0688 at the CI profile, 0.0941 at 390 DPR2) despite unknown CrUX, and which reserve strategy to use.
 - Available options: (a) static filter markup in HTML; (b) responsive reserved `min-height` per breakpoint; (c) CSS `contain`/fixed row layout with font-independent metrics; (d) accept and wait for field data.
-- Trade-offs: static markup duplicates filter definitions in HTML/JS; hard-coded reserves risk drift and wrong heights; waiting preserves a measurable stability defect.
+- Trade-offs: static markup duplicates filter definitions in HTML/JS; hard-coded reserves risk drift and wrong heights; waiting preserves a measurable stability defect but does not currently breach the hard 0.1 gate.
 - Default recommendation: (a) or a shared source-generated filter list with responsive reserve; verify exact geometry before merge.
 
 ---
 
 ## 9. Summary for verifier
 
-- Strongest new evidence: controlled A/B isolates `/gallery/` CLS 0.094129 to JS filter-row insertion (160 px at 390), while removing the `100svh` reserve makes it worse (0.511). The fix concept (reserve filter space) yields CLS 0 in 3/3 local runs.
-- Findings likely current when selected: one Product gallery CLS defect; one optional image-delivery improvement; existing #100 residual remains.
+- Strongest new evidence: controlled A/B isolates `/gallery/` CLS to JS filter-row insertion, while removing the `100svh` reserve makes it worse (0.511). The fix concept (reserve filter space) yields CLS 0 in 3/3 local runs. Current-head CLS is 0.094129 at 390 DPR2 and 0.068818 at Product's CI profile; the latter is below the hard 0.1 gate.
+- Findings likely current when selected: one Product gallery CLS defect (real but sub-threshold at CI profile); one optional image-delivery improvement; existing #100 residual remains.
 - Systemic clusters: none admitted; gallery runtime geometry is a local lane.
-- Likely stale/invalid items: mobile cart inaccessibility, 100svh root-cause hypothesis, gallery best-practices defect, suburb meta mismatch.
+- Likely stale/invalid items: mobile cart inaccessibility, 100svh root-cause hypothesis, gallery best-practices defect, suburb meta mismatch, and any claim that this candidate currently breaks Product's CLS gate.
 - Highest-value next work: verifier review of the gallery CLS candidate, then a bounded Product repair with responsive geometry contract. School zero and VCM HOLD are confirmed by independent build/tests.
 
 ---

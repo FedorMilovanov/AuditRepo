@@ -55,7 +55,7 @@ No open Milovi Cake / School / VK-specific AuditRepo PR at start (`gh pr list`, 
 
 - Final audited anchors: Product `c02678ae` plus current-head recheck `025b9b24`; School `9a0b52e6`; VCM `8b6f94b1`.
 - Final evidence: `REPORT.md`, `EVIDENCE_INDEX.md`, `evidence/`, `artifacts/gallery-cls-ab-summary.json`.
-- New candidate: Product `/gallery/` filter-row CLS 0.094129 at exact `025b9b24`; mechanism A/B tested (filter-row reserve → CLS 0/3 runs; naive 100svh removal → 0.511016, rejected).
+- New candidate: Product `/gallery/` filter-row CLS at exact `025b9b24`: 0.094129 at SAFFRON 390x844 DPR2 and 0.068818 at Product's 412x915 DPR1.75 CI profile. Mechanism A/B tested (filter-row reserve → CLS 0/3 runs at 390; naive 100svh removal → 0.511016, rejected). The CI-profile value is below Product's hard 0.1 gate, so the candidate is a real sub-threshold defect, not a currently failing gate.
 - Existing Product #100 residual remains unmodified and unclosed; no CrUX/live claim.
 - School exact-current build/audit/browser: PASS; no new work.
 - VCM 79 focused tests + 27 bundle validations: provider boundary HOLD; no provider mutation.
