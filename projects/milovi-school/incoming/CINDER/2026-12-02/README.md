@@ -47,28 +47,24 @@ Every page carries the app footer (`src/components/Footer.tsx:16`, `<footer id="
 - Disposition test: adding `py-1.5` to those two buttons in a throwaway worktree removed `target-size` entirely (`school-disposition-verification.json`). Not applied to the Product repo.
 - Evidence: `school-reading-controls-target-size.json`, `shots/school-article-reading-controls-1440.png`.
 
-### MS-A11Y-LABEL-001 — Canon transition links break "Label in Name" (WCAG 2.1 SC 2.5.3 A)
+### MS-A11Y-LABEL-001 — "Label in Name" is a **sitewide** defect, not a Canon curiosity (WCAG 2.1 SC 2.5.3 A) — **corrected finding**
 
-The two act-transition links (`src/components/CanonExperience.tsx:341-356`) show `ACTE I / ACTE II / LA SIGNATURE ↓` but declare `aria-label="Перейти к акту II: LA SIGNATURE"`, so no visible text is contained in the accessible name.
+**Correction to this report's first version.** It stated that only 2 Canon transition links were real and dismissed the other 15 Lighthouse nodes as non-defects. That was wrong, and for a self-inflicted reason: the rule `label-content-name-mismatch` carries the `wcag21a` tag, and the tag list I used in the main axe pass omitted `wcag21a`, so the rule never ran there. I read a partial result as the whole picture.
 
-- Lighthouse reports `label-content-name-mismatch`: 17 items on `/canon/` (15 work cards + 2 transitions). The 15 work cards are **not** violations in substance — their `aria-label` genuinely contains the work name (`Открыть разбор: Saint-Honoré`); Lighthouse flags them because the card also shows the order number and the subtitle. The **2 transition links are real**: `visibleTextInName: false`.
-- Disposition: the rule is experimental (`weight: 0`, `group: hidden`), which is why the a11y score still reads 100. The correct fix is to remove the `aria-label` and keep visible text as the name, or to include the visible words.
+Running the rule explicitly on every one of the 168 routes gives this:
 
-### MS-SUPPLY-DEPSEC-001 — `npm run audit:security` is red on the exact head (dev toolchain only)
-
-`npm audit --audit-level=moderate` → **10 advisories, 1 critical, 9 high**:
-
-| Package | Installed | Advisory | Severity | Patched |
+| Control | Visible text | Accessible name | Routes | Source |
 |---|---|---|---|---|
-| cross-spawn | 7.0.6 | GHSA-ghv9-86vm-4v8m / CVE-2026-137199 | critical | 7.1.0 |
-| minimatch | 11.0.1 | GHSA-cf2h-pxjq-68xw / CVE-2026-140008 | high | 11.0.7 |
-| minimatch | 11.0.1 | GHSA-c859-jr93-m5j4 / CVE-2026-140006 | moderate | 11.0.8 |
+| Header search button | «Поиск ⌘K» | «Открыть поиск» | **164** | `Header.tsx:98-107` |
+| Article copy-link button | «ссылка» | «Скопировать ссылку» | **158** | `ArticleView.tsx:875` |
+| Canon act-transition links | «ACTE I / ACTE II / LA SIGNATURE ↓» | «Перейти к акту II: LA SIGNATURE» | 1 (2 nodes) | `CanonExperience.tsx:345` |
+| Canon work cards (15) | order number + title + subtitle | «Открыть разбор: Saint-Honoré» | 1 (15 nodes) | `CanonExperience.tsx:167` |
 
-- **Not a runtime risk**: `npm ls cross-spawn minimatch --omit=dev` is empty — both arrive only through `eslint@10.14.0` and `typescript-eslint@8.72.2`.
-- **Why CI was green**: all three advisories were published **2026-12-01**, after the last green CI run on this SHA (2026-11-28T10:11Z). The gate is honest; the database moved.
-- **The open Dependabot PR #83 does not fix it**: `npm ci` + `npm run audit:security` on `dependabot/npm_and_yarn/npm-safe-updates-48c8ff9fb2` still exits 1 — it keeps `"minimatch": "11.0.1"` in `overrides` and never overrides `cross-spawn`.
-- **Sufficient minimal fix, validated without touching the Product repo**: `overrides.minimatch = "^11.0.9"`, `overrides.cross-spawn = "^7.1.2"` resolves 11.0.10 / 7.1.2, `npm audit` → **0 vulnerabilities**, and full `npm run validate` → **exit 0** with all gates green.
-- Evidence: `school-dependency-security.json`.
+The two high-frequency ones matter most: a speech-input user who says «Поиск» or «Ссылка» does not reach these controls, on essentially every page of the site. The Canon cards are a weaker case — the work name is inside the name, only the order number and subtitle are not.
+
+Conversely, the header Milovi Cake link («Milovi Cake →» / «Перейти на основной сайт Milovi Cake») is **not** a violation: the visible text is a substring of the name. It is recorded as an observation, not a defect.
+
+Evidence: `school-label-in-name-census.json`.
 
 ### MS-A11Y-GATE-001 — the product's own axe gate is skipped and cannot see these classes (audit-harness / false-green)
 
@@ -116,7 +112,7 @@ Evidence: `school-axe-gate-blindness.json`.
 Do:
 1. Bump the two `overrides` (`minimatch ^11.0.9`, `cross-spawn ^7.1.2`) and regenerate the lock — smallest change that clears the red gate; validated green end-to-end.
 2. Give the reading-control buttons vertical padding (e.g. `py-1.5`) — removes the only WCAG 2.5.8 failure at desktop widths.
-3. Make the policy footer a labelled region or give the site footer a distinct name; drop `aria-label` from the two Canon act-transition links.
+3. Make the policy footer a labelled region or give the site footer a distinct name. For Label in Name, start with the two sitewide controls (search, copy-link) and the two Canon transitions — those are 4 edits covering 324 route-instances; the 15 Canon cards are a lower-priority ordering fix.
 4. Make the a11y gate real: declare `@axe-core/playwright` as a devDependency, always run the axe block (fail if the module is missing instead of printing a note), add `wcag22aa` + `best-practice`, run one desktop viewport, and include `/canon/` and the static pages. This is the single highest-leverage change of the four: it is what keeps the other three from coming back.
 
 Do not:
@@ -128,7 +124,7 @@ Do not:
 ## 6. Saved evidence
 
 `README.md` (this file), `IDENTITY.md`, `REPORT.md` (Russian), `product-head.txt`, and:
-`school-dependency-security.json`, `school-route-matrix.json`, `school-lighthouse.json`, `school-axe-target-size.json`, `school-axe-full.json`, `school-wcag-theme-axe.json`, `school-reading-controls-target-size.json`, `school-landmark-census.json`, `school-landmark-dom.json`, `school-canon-accessible-names.json`, `school-disposition-verification.json`, `school-home-reveal-contrast-noise.json`, `school-home-contrast-settled.json`, `school-axe-gate-blindness.json`, `shots/school-article-reading-controls-1440.png`.
+`school-dependency-security.json`, `school-route-matrix.json`, `school-lighthouse.json`, `school-axe-target-size.json`, `school-axe-full.json`, `school-wcag-theme-axe.json`, `school-reading-controls-target-size.json`, `school-landmark-census.json`, `school-landmark-dom.json`, `school-canon-accessible-names.json`, `school-disposition-verification.json`, `school-home-reveal-contrast-noise.json`, `school-home-contrast-settled.json`, `school-axe-gate-blindness.json`, `school-label-in-name-census.json`, `shots/school-article-reading-controls-1440.png`.
 
 ## 7. Not verified
 

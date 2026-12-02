@@ -102,3 +102,35 @@ One flaky, disclosed rather than smoothed: on the first mobile pass, `tests/prot
 Environment honesty: the first full-chain attempt reported 907 failed / 4 passed purely because Playwright's Chromium v1255 could not be downloaded (same blocked-egress class as the earlier Firefox failure) and because `ffmpeg-linux` is required by `video: 'retain-on-failure'`. A local Chromium 153.0.8010.0 was symlinked into the expected path and an ffmpeg stub created; the stub is never invoked by passing tests. Both are sandbox workarounds, not product properties.
 
 Evidence: `cake-qa-full-chain.json`.
+
+## Fresh route sweep: the known instances are the whole text-level population
+
+Building the guard CINDER recommends, then running it as a census rather than trusting the three instances, changes one number materially and corrects another.
+
+**Prototype rule:** focusable control with non-empty visible text and an explicit `aria-label` that does not contain that visible text.
+
+| Site | Routes | Controls with visible text | Triggers | Text-level | Symbol/icon-level |
+|---|---|---|---|---|---|
+| Cake (desktop 1440) | 15 | 884 | 65 | **2** | 63 |
+| Cake (homepage 390) | 1 | 187 | 21 | **1** | 20 |
+| School (desktop 1440) | 168 | — | 497 | 497 | 0 |
+
+The 63 symbol-level Cake triggers are the carousel `‹`/`›` buttons, the calculator `−`/`+`, the review `←`, and the cart badge `0` — all correctly named («Предыдущее фото — Бисквитный торт», «Уменьшить вес», «Корзина»). A naive guard flags them because their visible text is a glyph or a number, which is exactly why the usable form must compare **textual** labels only.
+
+The 2 real text triggers on Cake desktop are the already-known `.vstrip-galchip` and one new observation: the header Milovi School link, visible «Milovi School Pâtisserie Russe», name «Milovi School — Pâtisserie Russe, образовательный проект…». The visible string is not a contiguous substring of the name (the em-dash interrupts it), but every word is present, and axe does not flag it. Recorded as an observation, **not** a defect.
+
+**Conclusion for Cake: the three documented instances are the complete text-level population at 1440 px and on the mobile homepage.** The finding is not under-counted.
+
+**Correction for School, which is the opposite case.** The same census shows School has 497 text-level triggers, collapsing to 20 distinct signatures, of which two are sitewide: the header search button (164 routes, visible «Поиск ⌘K» vs name «Открыть поиск») and the article copy-link button (158 routes, visible «ссылка» vs name «Скопировать ссылку»). My earlier School report said only the 2 Canon transition links were real; that was wrong, and the school package has been corrected. Details: `projects/milovi-school/incoming/CINDER/2026-12-02/school-label-in-name-census.json`.
+
+## Guard evaluation — honest verdict
+
+The naive rule is **not shippable**: 497 triggers on School and 65 on Cake, of which roughly 90% are false positives by axe's own standard. It fails for two structural reasons: (1) it treats the entire control subtree as the visible label, so a card's title *and* subtitle must both fit in the name; (2) it counts glyphs, keycap chips (`⌘K`) and numeric badges as speakable text.
+
+The usable form must compare the control's **own** textual label — a single text node or a short label span, excluding `aria-hidden` descendants and `<kbd>` — against the accessible name. CINDER stops at this evaluation: the prototype demonstrates the false-positive class it must avoid; it is not a validated implementation, and it is not presented as one.
+
+## Repository side-effect worth knowing
+
+Finalizing PR #83's head on 2026-11-30 auto-generated a Dependabot branch, and five repository workflows (gallery quality, deep-polish, CI, canon-gateway, repository hygiene) ran on it and are **green**. That branch still resolves `minimatch@11.0.1` and `cross-spawn@7.0.6`; I re-verified on that exact branch that `npm run audit:security` exits 1. So the repository currently displays five green checks on a branch that cannot pass its own security gate — a reader looking at checkmarks would draw the wrong conclusion.
+
+Evidence: `cake-class-guard-census.json`.

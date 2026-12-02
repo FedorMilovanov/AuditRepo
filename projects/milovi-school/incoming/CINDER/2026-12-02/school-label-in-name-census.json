@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-02",
+  "productHead": "9a0b52e6bcfda5635694b83cf2ec88150b7901e6",
+  "purpose": "Complete the SC 2.5.3 (Label in Name) picture for School, which the first wave under-reported, and evaluate the class-level guard CINDER recommends across all 168 routes.",
+  "whatTheFirstWaveMissed": "The first wave reported only the two Canon act-transition links. The axe rule tag list seduced the analysis: `label-content-name-mismatch` carries `wcag21a`, so my own earlier tag list `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice` also excluded it. Running the rule explicitly shows the defect is sitewide, not a Canon curiosity.",
+  "confirmedInstances": [
+    {
+      "signature": "header search control",
+      "visible": "Поиск ⌘K",
+      "accessibleName": "Открыть поиск",
+      "routes": 164,
+      "source": "src/components/Header.tsx:98-107",
+      "note": "visible label replaced by a verb phrase; 135x44 px"
+    },
+    {
+      "signature": "article copy-link control",
+      "visible": "ссылка",
+      "accessibleName": "Скопировать ссылку",
+      "routes": 158,
+      "source": "src/components/ArticleView.tsx:875",
+      "note": "the shared ArticleActions variant does not trigger it — only this one"
+    },
+    {
+      "signature": "header Milovi Cake link",
+      "visible": "Milovi Cake →",
+      "accessibleName": "Перейти на основной сайт Milovi Cake",
+      "routes": 158,
+      "note": "visible text IS a substring of the name ('milovi cake' occurs inside it), so this is reported by neither axe nor a substring guard — listed as an observation, not a defect"
+    },
+    {
+      "signature": "Canon work cards",
+      "visible": "01 Saint-Honoré + subtitle...",
+      "accessibleName": "Открыть разбор: Saint-Honoré",
+      "routes": 1,
+      "count": 15,
+      "note": "the work name is inside the name; only the order number and subtitle are not. Ordering defect, low impact"
+    },
+    {
+      "signature": "Canon act transitions",
+      "visible": "ACTE I / ACTE II / LA SIGNATURE ↓",
+      "accessibleName": "Перейти к акту II: LA SIGNATURE",
+      "routes": 1,
+      "count": 2,
+      "note": "verified real defect: no visible text in the name"
+    }
+  ],
+  "scopeCorrection": "The first-wave statement 'labels = 2 real Canon transition links' was wrong. Corrected: sitewide, with two high-frequency components (search on 164 routes, copy-link on 158) plus 17 Canon nodes.",
+  "guardEvaluation": {
+    "naiveRule": "focusable control with non-empty visible text and an explicit aria-label whose value does not contain that visible text",
+    "result": "497 triggers across 168 routes / 20 distinct signatures — unusable as written",
+    "why": "It treats the whole control subtree as the visible label. For composite cards the 'visible text' includes titles AND subtitles, so every card fails. For the search button the visible 'Поиск' IS in the name; the trigger comes from the passive ⌘K <kbd>, which a keyboard user does not speak.",
+    "calibration": "axe's own rule fires 1/2/18/1 nodes on /, /articles/adam-eclair/, /canon/, /about/ — the naive guard's 497 is ~90% false positives against that standard",
+    "usableRule": "compare the control's OWN textual label (single text node or short label span, not the whole subtree; exclude aria-hidden and <kbd> descendants) against the accessible name",
+    "honestVerdict": "The class guard is worth building only in that narrowed form. CINDER does not ship a validated implementation: the prototype here demonstrates the false-positive class, not a finished check."
+  },
+  "githubSideEffect": "Finalizing #83 head on 2026-11-30 auto-generated a Dependabot branch; five repository workflows (gallery, deep-polish, CI, canon-gateway, hygiene) ran on it and are green. The runner still resolves minimatch 11.0.1 and cross-spawn 7.0.6, and I re-verified on that exact branch that `npm run audit:security` exits 1. So the repository shows five green checks on a branch that cannot pass its own security gate."
+}
