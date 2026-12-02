@@ -15,7 +15,7 @@
 - Scope: all public Cake route families sampled; all 14 suburbs with settled axe in both themes; source/build/runtime for consent, catalog handoff, no-JS, landmarks; School build/static/boundary checks
 - Explicit exclusions: Product writes; provider writes; real order/message transmission; payment/login; Firefox/WebKit/physical devices; production browser DOM; CrUX/GSC/Yandex Metrica/analytics admin; legal conclusion; conversion-rate conclusion; full VK/Telegram/YouTube/Dzen state
 - Signal class: Product (findings); control-plane only for peer/release reconciliation
-- Proof state: `FAIL` for `CINNABAR-MC-DARK-STORY-001`, `CINNABAR-MC-LANDMARK-001`, `CINNABAR-MC-NOJS-CERTS-001`, `CINNABAR-MC-NOJS-GALLERY-001`, `CINNABAR-MC-HANDOFF-LONG-001`; School `PASS`; live runtime/field performance `UNPROVEN`
+- Proof state: `FAIL` for `CINNABAR-MC-DARK-STORY-001`, `CINNABAR-MC-LANDMARK-001`, `CINNABAR-MC-NOJS-CERTS-001`, `CINNABAR-MC-NOJS-GALLERY-001`, `CINNABAR-MC-HANDOFF-LONG-001`, and the bounded follow-up `CINNABAR-MC-LIGHT-CONTRAST-001`; School `PASS`; live runtime/field performance `UNPROVEN`
 - Claim boundary: browser evidence is local exact-source/artifact evidence. Production association is exact SHA and host-read release/source identity, not direct production DOM. No field CWV, legal, revenue or provider claim is made.
 - Preservation boundary: preserve no-analytics-before-consent, visible copy, prices, URLs, images, cart math, messenger destinations, existing no-JS content, reveal timing and all Product contracts. Do not mutate Product from this intake.
 - Semantic owner: Product source/components named per finding; durable verification and MASTER admission belong to the authorized verifier/synthesis path.
