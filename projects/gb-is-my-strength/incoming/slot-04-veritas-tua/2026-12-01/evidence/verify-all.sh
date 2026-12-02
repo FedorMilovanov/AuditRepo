@@ -403,6 +403,33 @@ if have_product; then
     fi
 fi
 
+# 25. §AT: the publication baseline can only see pages that have a file on disk.
+#     check-public-content-baseline.js walks the tree for *.html; an Astro page has
+#     no file, so 60 of the 104 URLs in sitemap.xml (58% of the site) are outside
+#     the guard's reach entirely. Two of the three files added since the baseline
+#     was written are build templates, not pages.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/baseline-corpus-blindspot.py") >"$OUT" 2>&1; then
+        pass "baseline-corpus-blindspot (gate corpus 46; 60/104 sitemap URLs Astro-only and unreachable)"
+    else
+        fail "baseline-corpus-blindspot (the walk no longer covers the baseline)"
+        tail -10 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
+# 26. §AT: two Gill parts carry a URL number that contradicts the heading number,
+#     and scripts/gill-series-data-consistency-audit.js encodes the contradiction
+#     as canonical reading order — it PASSES. check-public-content-baseline.js also
+#     passes, because H1 changes are «ℹ️ Non-blocking».
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/gill-slug-numeral-divergence.py") >"$OUT" 2>&1; then
+        pass "gill-slug-numeral-divergence (chast-4 = «Часть III», chast-3 = «Часть IV»; gate encodes and passes)"
+    else
+        fail "gill-slug-numeral-divergence (slug/heading agreement changed — re-read before publishing)"
+        tail -10 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

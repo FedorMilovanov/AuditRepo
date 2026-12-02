@@ -2800,3 +2800,49 @@ AS6. TWENTY-FIRST FORM. A check that reads source text as text certifies an
 
 STATUS: verify-all.sh 26/26 PASS, 0 skipped — checks 23–24 are §AS.
 Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.
+
+────────────────────────────────────────────────────────────────────────────
+§AT — THE GUARD SEES 42% OF THE SITE; THE SERIES GATE BLESSES A CONTRADICTION
+
+AT1. THE CORPUS IS DEFINED BY FILE EXTENSION.
+    check-public-content-baseline.js collects walk(ROOT).filter(*.html). An Astro
+    page has no file in the tree, so it can never enter the baseline.
+        html on disk 55 · indexable (gate corpus) 46 · baseline 43 · sitemap 104
+        sitemap URLs absent from the baseline 61 → 1 has an html file, 60 do not
+    60 of 104 published URLs (58%) are outside the guard's reach. Control: the
+    modelled walk covers the baseline (46 >= 43).
+    Also: two of the three files added since 2026-06-22 are BUILD TEMPLATES
+    (scripts/genealogy-build/*-template.html). A future --write publishes them as
+    public pages.
+
+AT2. A LIVE CONTRADICTION, ENCODED BY THE GATE.
+        dzhon-gill-chast-4-ekzeget  url#4  «Часть III: Экзегет»
+        dzhon-gill-chast-3-nasledie url#3  «Часть IV: Наследие»
+    Before 7e76cb44b every URL number matched its heading (slug 3 = «Часть III.
+    Наследие», slug 4 = «Часть IV. Богословие»). The commit renamed Богословие →
+    Экзегет, moved it above Наследие, renumbered headings, left URLs alone.
+    gill-series-data-consistency-audit.js encodes it:
+        const expectedOrder = ['context','part1','part2','part4','part3','spravochnik'];
+        {id:'part4', kind:'roman', value:'III'},
+        {id:'part3', kind:'roman', value:'IV'},
+    and prints «✅ ALL CHECKS PASSED». check-public-content-baseline.js also
+    passes: H1 changes are «ℹ️ Non-blocking», so its +3 delta lines are this swap.
+
+AT3. MY OWN RETRACTION. First reading was «parts numbered out of order (III after
+    IV)». A control refuted it — labels ARE monotonic (1,2,3,4) because the series
+    mixes an unnumbered introduction with four numbered parts. The defect is that
+    URL number and heading number disagree. The refuted script is not in this
+    package; only the claim that survived its control is.
+
+AT4. NOT A BROKEN SITE. Both URLs resolve, both pages render, the series reads in
+    the intended order. What is wrong is that the address bar and the heading
+    number the same part differently — and two green gates were edited until they
+    stopped saying so.
+
+AT5. TWENTY-SECOND FORM. A gate that is corrected by editing its expectation is a
+    gate that has been turned into a witness statement. The 2026-07-09 reorder was
+    a real editorial decision; writing it into expectedOrder is what makes the
+    audit unable ever to report it again.
+
+STATUS: verify-all.sh 28/28 PASS, 0 skipped — checks 25–26 are §AT.
+Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.

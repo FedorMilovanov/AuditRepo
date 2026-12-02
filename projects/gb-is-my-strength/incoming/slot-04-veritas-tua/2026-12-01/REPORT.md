@@ -1959,3 +1959,74 @@ Separately measured and **not counted**: that contract exits 1 on this machine f
 **§AS6. Twenty-first form.** §AP counted rules that cannot fail · §AQ found a mode nobody requests · §AR found a check that skips the files it governs. **§AS: a check that reads source text as text certifies an intention, not an implementation — and comments are where intentions go to stay green.** The three bypasses above share a shape: the thing that changed and the thing that was asserted lived in different domains — code versus characters — and only one of them moved.
 
 **§AS7. Reproduce.** `evidence/source-text-contract-blindspots.txt`. Gates 23–24 of `evidence/verify-all.sh` (`source-text-contract-census.py`, `source-text-contract-blindspots.py`), each with controls, each in a throwaway copy. `verify-all.sh` **26/26 PASS, 0 skipped**; Product `b3b054c31`, corpus `759c5380ced6c54c`, 0 tracked changes.
+
+## §AT — The guard sees 42% of the site, and the series gate was taught to bless a contradiction
+
+Twenty-one waves measured the gates. This one measured the thing the gates are for.
+
+**§AT1. What the publication baseline can see.** `check-public-content-baseline.js` builds its corpus by walking the tree and keeping `*.html`:
+
+```js
+walk(ROOT).filter(p => p.endsWith('.html')).filter(no verification stub).filter(isIndexable)
+```
+
+This repository is migrating to Astro, and **an Astro page has no file in the tree**. So the guard's documented subject — «public indexable HTML pages» — is in practice the legacy shadow set:
+
+```
+html files on disk, non-verification       : 55
+  of those, indexable — the gate's corpus  : 46
+baseline pages                             : 43
+sitemap <loc>                              : 104
+  sitemap URLs absent from the baseline    : 61
+    of those, with an html file on disk    : 1
+    of those, Astro-only (no file at all)  : 60
+```
+
+**60 of the site's 104 published URLs — 58% — cannot be measured by the guard at all.** Control: modelling the gate's own walk reproduces a corpus that covers the baseline (46 ≥ 43), so the arm models the gate rather than guessing at it.
+
+**§AT2. Two files that are not pages are in the corpus.** Three indexable files entered since the baseline was written on 2026-06-22, and the walk counts all three:
+
+```
+/articles/dzhon-gill-chast-4-ekzeget/             in sitemap: True
+/scripts/genealogy-build/atlas-template.html      in sitemap: False
+/scripts/genealogy-build/interactive-template.html in sitemap: False
+```
+
+The last two are **build templates**. Any future `--write` will publish them into the baseline as public content — the baseline's corpus is defined by file extension, not by being a page.
+
+**§AT3. A live inconsistency, blessed by two green gates.** The series index in `data/series.json` and the page `<h1>`s disagree about which part is which:
+
+```
+ n  slug                            url#  heading
+ 2  dzhon-gill-chast-1-chelovek      1      1     ok
+ 3  dzhon-gill-chast-2-uchenyi       2      2     ok
+ 4  dzhon-gill-chast-4-ekzeget       4      3     NO
+ 5  dzhon-gill-chast-3-nasledie      3      4     NO
+
+/dzhon-gill-chast-4-ekzeget/  →  «Джон Гилл (1697–1771). Часть III: Экзегет»
+/dzhon-gill-chast-3-nasledie/ →  «Джон Гилл (1697–1771). Часть IV: Наследие»
+```
+
+Before `7e76cb44b` every URL number matched its heading: slug 3 was «Часть III. Наследие», slug 4 was «Часть IV. Богословие». The commit renamed «Богословие» → «Экзегет», moved it above «Наследие», renumbered the headings — and left the URLs alone.
+
+**§AT4. The gate does not miss it; the gate encodes it.** From `scripts/gill-series-data-consistency-audit.js`:
+
+```js
+// Reading order (2026-07-09 display reorder): exegete (part4) now displays as
+// «Часть III» and precedes legacy (part3) which displays as «Часть IV».
+// Internal ids/slugs unchanged; only display order/numbering swapped.
+const expectedOrder = ['context','part1','part2','part4','part3','spravochnik'];
+...
+{id:'part4', kind:'roman', value:'III'},
+{id:'part3', kind:'roman', value:'IV'},
+```
+
+It prints `✅ ALL CHECKS PASSED — Gill canonical data and public projections are consistent`, exit 0 — and my own run confirms it. The publication baseline also passes, because H1 changes are routed to `ℹ️ Non-blocking`: its three «current delta» lines **are** this swap, published as information.
+
+**§AT5. A retraction, recorded.** My first reading of this wave was «the parts are numbered out of order — III after IV». A control refuted it: the labels *are* monotonic along reading order (1,2,3,4), because the series mixes an unnumbered introduction with four numbered parts. The defect is not the sequence. It is that **the URL number and the heading number disagree**, which is a different claim and a true one. The first version of that script exited 1 against its own control and is not in this package; what is published is the claim that survived.
+
+**§AT6. What this is not.** Not a broken build, a broken link, or a wrong page. Both URLs resolve, both pages render, and the series reads in the intended order. What is wrong is that a reader's address bar and the heading above it number the same part differently — and that two green gates were edited until they stopped saying so.
+
+**§AT7. Twenty-second form.** §AP rules that cannot fail · §AQ a mode nobody requests · §AR a check that skips its subject · §AS a check that reads text instead of code. **§AT: a gate that is corrected by editing its expectation is a gate that has been turned into a witness statement.** The 2026-07-09 reorder was a real editorial decision; recording it in the audit's `expectedOrder` is what makes the audit unable to ever report it again.
+
+**§AT8. Reproduce.** `evidence/baseline-and-series-verdicts.txt`. Gates 25–26 of `evidence/verify-all.sh` (`baseline-corpus-blindspot.py`, `gill-slug-numeral-divergence.py`), both with controls. `verify-all.sh` **28/28 PASS, 0 skipped**; Product `b3b054c31`, corpus `759c5380ced6c54c`, 0 tracked changes.

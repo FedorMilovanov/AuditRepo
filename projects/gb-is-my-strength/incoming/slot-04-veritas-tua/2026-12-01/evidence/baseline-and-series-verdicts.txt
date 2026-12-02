@@ -1,0 +1,94 @@
+§AT — EVIDENCE TRANSCRIPT
+
+Product b3b054c31, corpus 759c5380ced6c54c, read-only.
+
+This wave left the gates and measured the site they gate. Two results: a scale
+limit in what the publication baseline can see, and a live editorial
+inconsistency that two green gates actively bless.
+
+────────────────────────────────────────────────────────────────────────────
+ARM A — what the publication baseline can see
+  script: baseline-corpus-blindspot.py    exit 0
+
+  html files on disk, non-verification       : 55
+    of those, indexable                      : 46
+  baseline pages                             : 43
+  sitemap <loc>                              : 104
+    sitemap URLs absent from the baseline    : 61
+      of those, with an html file on disk    : 1
+      of those, Astro-only (no file at all)  : 60
+
+  control — gate's corpus covers the baseline (46 >= 43): OK
+
+  check-public-content-baseline.js builds its corpus by walking the tree and
+  keeping *.html. This site is migrating to Astro, and an Astro page has no file
+  in the tree. 60 of 104 published URLs — 58% of the site — cannot be measured
+  by the guard whose documented subject is «public indexable HTML pages».
+
+  indexable files added since the baseline was written : 3
+   * /articles/dzhon-gill-chast-4-ekzeget/   (in sitemap: True, commit 7e76cb44b,
+     which did NOT touch the baseline)
+   * /scripts/genealogy-build/atlas-template.html        (not a page at all)
+   * /scripts/genealogy-build/interactive-template.html  (not a page at all)
+
+  The last two are build templates that the gate's own walk counts as public
+  pages: any future `--write` will publish them into the baseline as content.
+
+────────────────────────────────────────────────────────────────────────────
+ARM B — a live editorial inconsistency, blessed by two green gates
+  script: gill-slug-numeral-divergence.py    exit 0
+
+   n  slug                           url# label  ok?
+   1  dzhon-gill-istoricheskiy-kontekst    —     —  —
+   2  dzhon-gill-chast-1-chelovek       1     1  yes
+   3  dzhon-gill-chast-2-uchenyi        2     2  yes
+   4  dzhon-gill-chast-4-ekzeget        4     3  NO
+   5  dzhon-gill-chast-3-nasledie       3     4  NO
+   6  dzhon-gill-spravochnik             —     —  —
+
+  control — early parts agree  : OK
+
+  /dzhon-gill-chast-4-ekzeget/  →  «Джон Гилл (1697–1771). Часть III: Экзегет»
+  /dzhon-gill-chast-3-nasledie/ →  «Джон Гилл (1697–1771). Часть IV: Наследие»
+
+  BEFORE 7e76cb44b: slug 3 was «Часть III. Наследие», slug 4 was «Часть IV.
+  Богословие» — every URL number matched its heading. The commit renamed
+  «Богословие» → «Экзегет» and moved it above «Наследие», renumbering the
+  headings and leaving the URLs alone.
+
+  The consistency gate does not miss this — it encodes it:
+      // Reading order (2026-07-09 display reorder): exegete (part4) now displays
+      // as «Часть III» and precedes legacy (part3) which displays as «Часть IV».
+      const expectedOrder = ['context','part1','part2','part4','part3','spravochnik'];
+      {id:'part4', kind:'roman', value:'III'},
+      {id:'part3', kind:'roman', value:'IV'},
+  and prints «✅ ALL CHECKS PASSED — Gill canonical data and public projections
+  are consistent» (exit 0).
+
+  The publication baseline also passes: H1 changes go to «ℹ️ Non-blocking», so
+  its «+3 current delta» lines are this swap, published as information.
+
+────────────────────────────────────────────────────────────────────────────
+MY OWN RETRACTION, RECORDED
+
+  My first reading of this wave was «the parts are numbered out of order, III
+  after IV». gill-part-numbering.py's control refuted it: the labels ARE
+  monotonic along reading order (1,2,3,4), because the series mixes an
+  unnumbered introduction with four numbered parts. The defect is not the
+  sequence — it is that the URL number and the heading number disagree, which is
+  a different claim and a real one. The first version of that script exited 1
+  against its own control and is not in this package; what is published is the
+  claim that survived the control.
+
+────────────────────────────────────────────────────────────────────────────
+WHAT THIS IS AND IS NOT
+
+  IS: (1) the baseline guard covers 42% of the site and counts build templates
+  as pages; (2) two public identifiers for two parts of a live series
+  permanently disagree, and the gate that exists to keep Gill data consistent
+  asserts the disagreement as canonical.
+
+  IS NOT: a broken build, a broken link, or a wrong page. Both URLs resolve,
+  both pages render, and the series reads in the intended order. What is wrong
+  is that a reader's address bar and the heading above it number the same part
+  differently, and that two green gates were taught to stop noticing.

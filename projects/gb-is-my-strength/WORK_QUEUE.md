@@ -190,3 +190,9 @@ Evidence for every line below: `incoming/slot-04-veritas-tua/2026-12-01/` (REPOR
 - The release verifier (`release-candidate-lib.mjs`) hashes **contents**, not sizes — it does not share the shape-blindness fixed in B.
 - 570 workflows are registered with GitHub against 86 in the tree; every extra name is a branch-scoped file deleted since. Registry residue, not executable code.
 - `notify-on-failure.yml` watches 13 workflow names; all 13 exist.
+
+### D. Live product findings, not gate findings (§AT)
+
+- **The publication baseline cannot see 58% of the site.** `check-public-content-baseline.js` builds its corpus by walking for `*.html`; an Astro page has no file in the tree. 60 of the 104 URLs in `sitemap.xml` are therefore outside the guard's reach. It also counts `scripts/genealogy-build/*-template.html` — build templates — as public pages, so a future `--write` will publish them into the baseline.
+- **Two live Gill parts carry a URL number that contradicts their own heading.** `/articles/dzhon-gill-chast-4-ekzeget/` is «Часть III», `/articles/dzhon-gill-chast-3-nasledie/` is «Часть IV». Introduced by `7e76cb44b` (2026-07-09), which swapped the two and renumbered headings but not URLs. `scripts/gill-series-data-consistency-audit.js` encodes the swap in `expectedOrder` and prints ✅ ALL CHECKS PASSED; `check-public-content-baseline.js` routes the H1 change to «ℹ️ Non-blocking». Fix is an owner decision: either rewrite the slugs and redirect, or renumber the headings back.
+- **My own retraction:** my first reading was «parts numbered out of order». A control refuted it — labels are monotonic; the defect is URL-vs-heading, a different claim.
