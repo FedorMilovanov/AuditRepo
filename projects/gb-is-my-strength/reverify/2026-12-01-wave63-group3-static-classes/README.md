@@ -20,9 +20,11 @@ below are recorded as clean** and are kept here so they are not re-derived:
 | duplicate `<title>` | 114 pages | 0 |
 | `datePublished`/`dateModified` ordering | all schema pages | 0 |
 
-Three findings came out of the wave and are filed in the incoming report:
-`articleSection` coverage/taxonomy (G3-09), schema `headline` vs `<h1>` (G3-08),
-and the anchor-without-href pattern below.
+Two findings came out of the wave as numbered G3 sections in the incoming report:
+`articleSection` coverage/taxonomy (G3-09) and schema `headline` vs `<h1>` (G3-08).
+A third — the anchor-without-href pattern below — is **not** a G3 finding: it has no
+section in `REPORT.md`, only one row in that file's W63 candidate table. It is recorded
+here because this is the only place the mechanism is written out.
 
 ## Wave-level finding: 33 `<a>` elements with no href
 
@@ -99,7 +101,9 @@ The prose is internally consistent. It says six clean, then names three findings
 6 clean + 3 findings = 9  = "nine static classes"
 ```
 
-So nine was never an error. What is wrong is the **commit subject** of `c6170b3`:
+So nine was never an error. Note that the third item is counted as a finding here even
+though it never got a G3 section — the count follows what the prose named, not what the
+report numbered. What is wrong is the **commit subject** of `c6170b3`:
 `"6 clean, 3 findings, 1 wave-level"` adds the wave-level finding as a fourth item, but that
 wave-level finding *is* the anchor-without-href already listed as finding #3. The subject
 double-counts it: 6+3+1 = 10 against a true 6+3 = 9.
