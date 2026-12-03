@@ -31,6 +31,7 @@ GitHub code search "CALIPER repo:FedorMilovanov/AuditRepo" → total_count 0
 | `README.md` | this identity/scope block |
 | `REPORT.md` | findings, classifications, integration proposals, limitations |
 | `data/asset-revision-consent-only.json` | mutation-test proof that a consent-only revision drift passes every gate |
+| `data/third-review-anvil.json` | ANVIL wave-18 cross-check: every number reproduced, but scope (26/30 not all), file attribution (JS fallback, not `v20-fixes.css`), a second suppressor (`clip`), the 30-was-never-measured sentence, and the test census all corrected |
 | `data/peer-adjudication-response.json` | Cross-check against the independent cinnabar adjudication already in `main`: **MC-04 withdrawn**, MC-02 defended with a measurement on cinnabar's own anchor, MC-03 left as a genuine count conflict |
 | `data/scroll-lock-witness.json` | **MC-06** — the consent modal's scroll lock does not work (`html{overflow-x:hidden}` blocks body overflow propagation); measured at both anchors, so pre-existing; promoted out of MC-02 |
 | `data/anchor-drift-witness.json` | Live `main` moved to `025b9b2` after this pass began; per-finding survival check at HEAD, and MC-02 flagged for re-measurement |

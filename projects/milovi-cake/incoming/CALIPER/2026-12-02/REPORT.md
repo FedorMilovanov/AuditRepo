@@ -142,6 +142,23 @@ Method summary (detail per finding): full 30-route static census, generator/data
 - **MC-03 — genuine open conflict.** cinnabar: 56 chips, 4 per page. Mine: 68, per-city (gatchina 4, kolpino 7, … tosno 7, vsevolozhsk 4); 40 change a character. "68/125" and "4 per page" cannot both hold. A third party should settle it — the per-city table is the falsifiable form.
 - **MC-01** corroborated; **MC-05** left open by both of us (cinnabar measures 44 px on a different element/page than my 312×22 meringue summary).
 
+## 0c. A second independent review — my numbers hold, my scope and attribution do not
+
+`projects/milovi-cake/incoming/ANVIL/2026-12-02/` reviewed MC-02, MC-03, MC-04 and MC-06 at `025b9b24`, after cinnabar. Full cross-check in `data/third-review-anvil.json`.
+
+**Every number of mine reproduced on their side**, including the MC-03 per-city table to the digit, and they added a third input I never tested (`Space` → **+738**). They also closed my "propagation rule, not a script bug" argument from the other side: every `wheel` is `cancelable:false` and `consent-analytics.js` registers no `wheel`/`touchmove` handler at all.
+
+Six things they corrected, in descending order of how much they would have cost an owner:
+
+1. **MC-06 is 26 of 30 built pages, not "every page".** The lock *holds* on `/call/`, `/certificates/`, `/gallery/`, `/meringue-roll/` — the only pages linking neither `style.css` nor `mc-2026.css`, so `html` computes `visible/visible` and my own rule lets it work. It holds by accident of their stylesheet set.
+2. **On my own reproduction page the rule is not in the file I cite.** `/svadebnye-torty/` does not link `v20-fixes.css`; `ensureUiAssets()` (`:47`) returns early when it does, else injects `style#milovi-consent-fallback` (`:60`). Verified myself by CSSOM attribution at `025b9b2`: owner `milovi-consent-fallback` on that page, owner `v20-fixes.css` on `/prigorody/gatchina/`. **Patching `v20-fixes.css:558` alone leaves 11 of 30 pages unchanged, including my repro page.**
+3. **Two suppressors, not one.** `css/style.css:1 html{overflow-x:hidden}` and `css/mc-2026.css:620 html,body{overflow-x:clip}` — the latter wins on the 16 pages that link it (later in link order, equal specificity). Verified: `/prigorody/gatchina/` computes `html` overflowX **`clip`**. My "remove nothing" caveat named the declaration that does nothing on those pages.
+4. **"30 was never a measured number" is false.** 30 = built, navigable, loader-bearing pages. The populations are 34 / 32 / 33 / 31 / 30 / 29 (source html / source loader / built html / built loader / built navigable / sitemap). `404.html` and `prigorody/_template.html` are the gap — verified (`build_pages_artifact.py:62`).
+5. **The test census was too narrow.** 26 recursive specs and 23 `test_*.py` contracts, not 24 — and the suite *does* own the assertion one component over (`cart-accessibility.spec.js:356`, `video-posters.spec.js:921`). So the consent gap is a coverage omission, not a missing technique.
+6. **The class has a working second consumer** (`v20-fixes.css:606-607`, nav hiding on 17 pages), so my withdrawn `html.mc-consent-open` proposal was doubly wrong.
+
+**Their fix beats mine.** Variant (d): keep the class on `body`, mirror it onto `<html>`, add `html.mc-consent-open{overflow:hidden}` in both delivery paths. Wheel 0, `PageDown` 0, no scroll restore needed, `body` stays `static`, nav rule keeps working. My `position:fixed` variant works but leaves the page at 0 after close — they reproduced that (600 → 0, doc 14 374 → 844).
+
 ## 4. Reviewed and *not* raised (to keep the matrix clean)
 
 - **Touch targets generally.** 188 targets on `/`, 15 below 24×24 (footer/nav link rows at 350×20, hero rating badges at 84–98×19), 21 on `/prigorody/gatchina/`; all pass the WCAG 2.5.8 spacing exception; the mobile docking nav, messenger rings, calculator options, theme toggle, cart and back-to-top all meet 44 px. The 44 px product target remains a guideline, not a conformance failure — **no row**.
