@@ -1,0 +1,72 @@
+{
+ "product_ref": "65cea73f",
+ "why": "C4-01 закрывается словами «в читаемом тексте нет маркеров рабочего регистра». Если мой набор маркеров неполон, закрытие ложное. Расширяю сеть и смотрю, что попадётся.",
+ "scope": [
+  "src/components/article-pilots",
+  "src/components/baptisty-rossii",
+  "src/components/nagornaya",
+  "src/components/journal",
+  "src/content/articles"
+ ],
+ "patterns": [
+  "TODO",
+  "FIXME",
+  "XXX",
+  "черновик",
+  "черновой",
+  "не для публикации",
+  "на карту",
+  "в карту",
+  "редакторск",
+  "уточнить",
+  "уточняется",
+  "в работе",
+  "ЗАМЕТКА",
+  "draft",
+  "[?]",
+  "(проверить)",
+  "не подтверждено",
+  "источник не указан"
+ ],
+ "files_with_hits": {
+  "проверить": 37,
+  "draft": 67,
+  "редакторск": 13,
+  "уточнить": 6,
+  "черновик": 4,
+  "в работе": 2,
+  "на карту": 1,
+  "TODO": 0,
+  "FIXME": 0,
+  "XXX": 0,
+  "не для публикации": 0,
+  "ЗАМЕТКА": 0
+ },
+ "judged_prose": [
+  {
+   "file": "src/components/article-pilots/antisovetov/AntisovetovBody.astro:891",
+   "why": "«строгое обличение…» — текст статьи, не пометка"
+  },
+  {
+   "file": "src/components/article-pilots/serdce-sokrovishche/SerdceSokrovishcheBody.astro:39",
+   "why": "«диагноз с хирургической точностью» — проза"
+  },
+  {
+   "file": "src/components/article-pilots/kod-da-vinchi/KodDaVinchiSectionFeminine.astro:36",
+   "why": "«Честная оговорка: откуда взялась…» — авторский приём, читателю адресован"
+  },
+  {
+   "file": "src/content/articles/mozhno-li-doveryat-1-enohu-kanonicheskiy-audit.mdx:115",
+   "why": "«не подтверждено каноном» — ячейка таблицы доказанности, это содержание"
+  },
+  {
+   "file": "src/content/articles/nesovershennyy-chelovek-v-nesovershennoy-cerkvi.mdx:241",
+   "why": "«попытка уточнить обвинение» — проза"
+  }
+ ],
+ "draft_field_note": "67 файлов с «draft» — это поле frontmatter (draft: false), а не пометка в тексте; в читаемый текст не попадает",
+ "new_markers_found": 0,
+ "markers_in_live_files": 16,
+ "markers_in_dead_duplicate": 13,
+ "conclusion": "сеть шире набора маркеров ничего нового не дала: 18 шаблонов, 0 новых маркеров в читаемом тексте. Четыре маркера C4-01 остаются единственными; 16 вхождений в живых файлах, 13 в мёртвом дубле"
+}

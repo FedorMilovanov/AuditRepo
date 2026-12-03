@@ -271,6 +271,14 @@ def mut_author_count(dest):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
+
+def mut_widening_narrow(dest):
+    path = dest / 'evidence' / 'marker-widening.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['patterns'] = data['patterns'][:3]
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -298,6 +306,7 @@ CASES = [
     ('маркер-файл не покрывает все строки без номеров', mut_marker_gap, 'does not cover'),
     ('положение ветки расходится с отчётом', mut_branch_position, 'ahead / behind disagrees'),
     ('ценз роли автора расходится со строкой C4-13', mut_author_count, 'real number of files without a role'),
+    ('широкая сеть на маркеры сузилась', mut_widening_narrow, 'barely wider'),
     ('MASTER отсутствует', mut_master_missing, 'MASTER_BUG_MATRIX.md'),
     ('файл предложения отсутствует', mut_proposal_missing, 'master-row-text.md'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),

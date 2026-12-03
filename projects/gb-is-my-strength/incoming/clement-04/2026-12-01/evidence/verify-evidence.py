@@ -492,6 +492,27 @@ def check_handoff_matches_evidence(errors):
                 fail(f'REPORT.md §14.12 does not carry the author-meta census number '
                      f'{value}', errors)
 
+    mw_path = HERE / 'marker-widening.json'
+    if not mw_path.is_file():
+        fail('marker-widening.json: missing, so the marker set C4-01 relies on has never '
+             'been tested for completeness', errors)
+    else:
+        mw = json.loads(mw_path.read_text(encoding='utf-8'))
+        if len(mw.get('patterns') or []) < 10:
+            fail(f'marker-widening.json tried only {len(mw.get("patterns") or [])} '
+                 f'patterns, so the net was barely wider than the markers themselves', errors)
+        pa_path = HERE / 'patch-applies.json'
+        if pa_path.is_file():
+            mk = ((json.loads(pa_path.read_text(encoding='utf-8'))
+                   .get('rechecked_2026_12_02') or {}).get('markers') or {})
+            if mw.get('markers_in_live_files') != mk.get('всего до'):
+                fail(f"marker-widening.json says {mw.get('markers_in_live_files')} live "
+                     f"markers, patch-applies.json says {mk.get('всего до')}", errors)
+        rep = (INTAKE / 'REPORT.md').read_text(encoding='utf-8')
+        if 'marker-widening.json' not in rep:
+            fail('REPORT.md never mentions marker-widening.json, so the wider search is '
+                 'invisible to the reader', errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None
