@@ -129,7 +129,7 @@ The 2 real text triggers on Cake desktop are the already-known `.vstrip-galchip`
 
 ## Guard evaluation — honest verdict
 
-The naive rule is **not shippable**: 497 triggers on School and 65 on Cake, of which roughly 90% are false positives by axe's own standard. It fails for two structural reasons: (1) it treats the entire control subtree as the visible label, so a card's title *and* subtitle must both fit in the name; (2) it counts glyphs, keycap chips (`⌘K`) and numeric badges as speakable text.
+The naive rule is **not shippable**: 497 triggers on School and 65 on Cake. The earlier clause "of which roughly 90% are false positives by axe's own standard" is **retracted** — it divided whole-site triggers by axe nodes taken from four routes. On those four routes the guard fires 23 and axe 22, so precision is not the problem; scope and duplication are. It fails for two structural reasons: (1) it treats the entire control subtree as the visible label, so a card's title *and* subtitle must both fit in the name; (2) it counts glyphs, keycap chips (`⌘K`) and numeric badges as speakable text.
 
 The usable form must compare the control's **own** textual label — a single text node or a short label span, excluding `aria-hidden` descendants and `<kbd>` — against the accessible name. CINDER stops at this evaluation: the prototype demonstrates the false-positive class it must avoid; it is not a validated implementation, and it is not presented as one.
 

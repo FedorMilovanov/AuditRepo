@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-02T23:06:49.492Z",
-  "purpose": "Prototype and evaluate the class-level guard CINDER recommends (accessible name must contain visible text, SC 2.5.3) across every route of both projects at 1440px, to size its real yield beyond the known instances.",
+  "purpose": "Prototype and evaluate the class-level guard CINDER recommends (accessible name must contain visible text, SC 2.5.3) across every route of both projects at 1440px, to size its real yield beyond the known instances. NOTE: the calibration ratio in this record was later found void and corrected in 'calibrationCorrection' (same file, appended).",
   "rule": "focusable control with non-empty visible text and an explicit aria-label whose value does not contain that visible text",
   "school": {
     "routesChecked": 168,
@@ -8525,5 +8525,39 @@
       }
     ]
   },
-  "note": "Naive prototype of the recommended class guard, plus the reason it is not shippable as written: 497 triggers / 20 signatures, ~90% false positives against axe own verdict. Kept as calibration evidence for the false-positive class, not as a product finding list."
+  "note": "Naive prototype of the recommended class guard, plus the reason it is not shippable as written: 497 triggers / 20 signatures, ~90% false positives against axe own verdict. Kept as calibration evidence for the false-positive class, not as a product finding list.",
+  "appendOnly": true,
+  "calibrationCorrection": {
+    "issue": "This record originally compared 497 whole-site triggers against 22 axe nodes found on 4 routes and called the guard '~90% false positives'. That ratio is arithmetically void: different denominators. It compared a whole-site trigger count with a four-route sample.",
+    "correctComparison": {
+      "sameFourRoutes": {
+        "/": {
+          "guard": 1,
+          "axe": 1
+        },
+        "/articles/adam-eclair/": {
+          "guard": 3,
+          "axe": 2
+        },
+        "/canon/": {
+          "guard": 18,
+          "axe": 18
+        },
+        "/about/": {
+          "guard": 1,
+          "axe": 1
+        },
+        "total": {
+          "guard": 23,
+          "axe": 22,
+          "agreement": "1.05x"
+        }
+      },
+      "sitewideGuardTotal": 497,
+      "falsePositiveRateOnAxeRoutableRoutes": "1 of 23 disagreements (the copy-link control on the article route, where axe's own subtree rule does not fire) — not 90%"
+    },
+    "whatIsActuallyWrong": "Not precision, but the opposite: on the routes axe can evaluate the naive rule is nearly exact. Its real failures are (a) scale — 480 of 497 triggers are the same two sitewide components repeated across 164 and 158 routes, so the raw count measures route duplication, not defect count; (b) it reports the 158-render header Milovi Cake link, which a substring test would NOT flag because 'milovi cake' is inside the name — so the engine's disqualifying power comes from a token/substring test, not from the whole-subtree comparison; (c) it cannot distinguish composite-card subtitles from labels except by heuristic.",
+    "whyThisMatters": "The earlier number would have over-sold the guard's unreliability and under-sold its precision. A reader could have dismissed a usable check on a void statistic. Corrected here, append-only, per CINDER's own rule that a corrected finding is worth more than a quietly deleted one.",
+    "verdictUnchanged": "Still not shippable as written — but because of ownership/scope, not precision. The narrowed own-label form remains the recommended shape."
+  }
 }
