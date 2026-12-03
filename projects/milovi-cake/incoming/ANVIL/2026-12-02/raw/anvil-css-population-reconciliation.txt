@@ -1,0 +1,107 @@
+ANVIL — dead-CSS population reconciliation: PROBIT 41% vs ANVIL A10 53% vs cold coverage 62%
+Product anchor: Milovi_Cake 025b9b2 (= live release.json). Built artifact: local `_site`
+(build_pages_artifact.py output), served over plain http.server :8080 for coverage runs.
+PROBIT source: `projects/milovi-cake/incoming/probit/2026-12-02/NOTES-WAVE2.md` §"CSS the route
+cannot use" (branch arena/a5f1de8b-auditrepo @ a835fa4), harness = their gzip mirror :8081.
+Conclusion up front: the three percentages are NOT in conflict. They measure three different
+populations in two different units. PROBIT's own caveat ("`:hover`/`:focus` and JS-toggled states
+are counted as live by my matcher, so these are floors of 'dead on this route'") is the key that
+makes them commensurable, and ANVIL's state-union experiment proves what the difference is NOT.
+
+=== 1. PROBIT'S NUMBERS (quoted, not re-derived) ===
+  /                      1478 rules never match -> 33.2 KB of 80.7 KB gzip CSS (~41%)
+  /dostavka-i-oplata/    1650 rules never match -> 34.6 KB of 40.4 KB gzip   (~86%)
+  /prigorody/gatchina/   1701 rules never match -> 37.7 KB of 80.4 KB gzip   (~47%)
+  also: homepage loads 9 <link rel=stylesheet>; fonts-italic linked twice by design (media=print +
+  onload swap, <noscript> twin) but measured as 1 request.
+
+=== 2. ANVIL SHEET-POPULATION CENSUS (built artifact, query strings stripped, resolved per route) ===
+  route                    links  unique  raw KiB  gz L9 KiB  gz L6 KiB
+  /                            9       8    411.4       80.8       81.6
+  /prigorody/gatchina/         9       8    411.4       80.8       81.6
+  /dostavka-i-oplata/          2       2    198.7       38.2       38.5
+  /meringue-roll/              7       6    175.7       35.1       35.5
+  /gallery/                    5       3*    88.5       20.0       20.1   (*2 hrefs resolve outside _site)
+Per-sheet on / (built bytes, gzip -9):
+  css/style.css              198 671 B -> 37 195      css/mc-2026.css            42 716 B ->  9 595
+  css/premium-overrides.css   54 469 B -> 10 648      css/final-fixes.css        50 852 B ->  9 568
+  css/v20-dark-and-fixes.css  40 754 B ->  7 036      css/v20-fixes.css          26 695 B ->  5 715
+  css/fonts.css                4 848 B ->  1 896      css/fonts-italic.css        2 311 B ->  1 122
+
+CORROBORATION: PROBIT's 80.7 KB denominator for / and 80.4 KB for /prigorody/gatchina/ reproduce
+against the BUILT artifact at gzip -9 (80.8 KiB both). The "9 stylesheet links" claim reproduces
+exactly (9 links, 8 unique files, fonts-italic twice, 1 of the 9 inside <noscript>).
+
+DISCREPANCY (basis mismatch, isolated): PROBIT's /dostavka-i-oplata/ denominator 40.4 KB does NOT
+match the built artifact (38.2 KiB at L9, 38.5 at L6). Their companion sentence "It ships
+style.css (39.8 KB gz)" identifies the source: SOURCE `css/style.css` is 212 386 B and gzips to
+39.8 KiB at L9, while the BUILT/SERVED `css/style.css` is 198 671 B -> 36.3 KiB (the served URL
+carries `csh=c1af046f4112`, the built file's sha256 prefix). So for that one route the denominator
+is source-based while / and gatchina are artifact-based; 39.8 + 1.9 = 41.7 KiB source-side vs their
+quoted 40.4, i.e. their 86% rests on a denominator ~5.7% larger than what the site actually ships.
+Recomputed on built bytes with their own numerator (34.6 KB): 34.6/38.2 = 90.6% — the route is
+worse than stated, not better. Substance unaffected (that route ships style.css for a page that
+uses a fraction of it); the number is basis-sensitive.
+
+=== 3. ANVIL COLD-LOAD COVERAGE ON / (Playwright CSS coverage; 390x844 mobile, light theme,
+       consent denied, 3.5 s settle, NO interaction, NO scroll) ===
+  raw text total 420 298 B ; unused 262 486 B = 62.5% unused
+  gzip-equivalent: total 82 775 B (80.8 KiB) ; unused 54 930 B (53.6 KiB) = 66.4% unused
+  per-sheet raw unused: fonts.css 99.4% | style.css 58.6% | v20-dark-and-fixes.css 93.3% |
+                        mc-2026.css 59.5% | v20-fixes.css 49.8% | final-fixes.css 57.0% |
+                        premium-overrides.css 62.7% | fonts-italic.css 100.0%
+  (method note: gzip-equivalent = gzip -9 of the concatenated complement-of-used-ranges text per
+   sheet, summed; not the same as gzipping in-context, stated as a proxy)
+
+=== 4. STATE-UNION EXPERIMENT — what the 41% <-> 62% gap is NOT ===
+Four cold loads of / (mob-light, mob-dark, desk-light, desk-dark), used-ranges unioned per sheet:
+  per-state raw unused:  mob-light 62.5% | mob-dark 58.4% | desk-light 70.9% | desk-dark 67.7%
+  4-state union:         raw unused 261 387 B of 420 298 = 62.2%   (gzip-equiv 58.7%)
+  union gain over the single mobile-light state: 1 099 B of 262 486 = 0.4% of the unused mass
+=> Theme and viewport state explain essentially NOTHING. The unused mass is the same bytes in all
+   four states, i.e. it is route-scoped dead CSS, not state-conditional CSS. The gap between
+   PROBIT's 41% and coverage's 62-66% is therefore a CRITERION difference, exactly as PROBIT's own
+   caveat says: their matcher counts `:hover`/`:focus`/JS-toggled selectors as live, while cold
+   coverage counts every rule the engine never applied as unused.
+
+=== 5. RULE-COUNT CROSS-CHECK ===
+CDP rule enumeration on / (CSS.startRuleUsageTracking, all sheets incl. 2 inline blocks):
+  1 723 rules total. PROBIT's "1478 rules never match" = 85.8% of that population.
+So their rule share (86%) and byte share (41% gzip) are consistent with each other: never-matching
+rules are much smaller than average. This also means their rule count is a plausible subset of the
+same enumerated population, not a different parse.
+
+=== 6. ANVIL A10 (wave 6) FOR COMPARISON — the prune-grade population ===
+  5-route union, 38 loads including menu open, cart open, consent states, form fill, lightbox and
+  hover states; 9 sheets; raw totals 545.9 KB, unused 290.3 KB = 53%; style.css 206.6 KB total /
+  114.2 KB unused.
+  Ordering is exactly as expected once the criteria are explicit:
+    PROBIT 41% (single route, gzip, hover/focus/JS-toggled counted LIVE -> self-declared floor)
+      < ANVIL A10 53% (5-route union, raw, interactions exercised -> prune-grade)
+      < ANVIL cold coverage 62-71% (single route, raw, NOTHING interacted -> includes
+        reachable-but-inert CSS; NOT prune-safe on its own)
+  A10 sits between because interaction marks more CSS used than a cold load, while the route union
+  adds route-specific dead CSS that a single-route measurement never sees.
+
+=== 7. SELF-CONSISTENCY BOUNDARY ON A10's ABSOLUTE TOTALS ===
+A10's per-sheet totals are CSSOM text lengths measured at the wave-2/5/6 anchor and build state.
+They do not byte-match the 025b9b2 built files: A10 style.css 206.6 KB (~211 558 B) vs built
+198 671 B vs source 212 386 B (source identical at c02678ae and 025b9b2). So A10's PERCENTAGES are
+the durable output and its absolute KB figures carry roughly +-5% cross-anchor uncertainty; any
+synthesis that mixes A10 absolute totals with 025b9b2 file bytes must re-base first. Recorded by
+ANVIL against its own earlier wave, not prompted by a peer.
+
+=== 8. PRACTICAL CONSEQUENCE FOR THE PRUNE DECISION ===
+- Use A10 (interaction-inclusive, 5-route union, raw bytes): 290.3 KB of 545.9 KB dead = the
+  prune input, with the +-5% re-basing note above.
+- Treat PROBIT's per-route percentages as conservative FLOORS for "dead on this route" (their own
+  wording), and their /dostavka-i-oplata/ figure as basis-mixed (source denominator).
+- Do NOT quote cold-load coverage percentages (62-71%) as prunable mass: they include
+  hover/focus/JS-toggled CSS that real users reach.
+- Route-splitting remains unsupported by all three populations (A10 conclusion unchanged): the
+  same 8 sheets ship to / and /prigorody/gatchina/ with identical bytes.
+
+Boundaries: coverage runs are single-environment (local `_site`, plain http.server, no network
+throttling, Chromium 153 headless shell); gzip proxies computed locally at -9 and -6; PROBIT's
+33.2/34.6/37.7 KB numerators were not re-derived (their matcher script is not in the artefact set);
+no Product file executed; nothing mutated.

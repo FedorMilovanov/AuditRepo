@@ -1,0 +1,43 @@
+{
+ "base-412": {
+  "screenEmulation": "412x823@1.75",
+  "cls": 0.06965842286822596,
+  "lcp_ms": 1877,
+  "tbt_ms": 57,
+  "score": 0.99,
+  "lighthouse": "12.8.2",
+  "fetchTime": "2026-12-02T18:19:01.315Z"
+ },
+ "base-390": {
+  "screenEmulation": "390x844@2",
+  "cls": 0.09412901661503445,
+  "lcp_ms": 1802,
+  "tbt_ms": 54,
+  "score": 0.97,
+  "lighthouse": "12.8.2",
+  "fetchTime": "2026-12-02T18:20:32.522Z"
+ },
+ "gfix-390": {
+  "screenEmulation": "390x844@2",
+  "cls": 0,
+  "lcp_ms": 1805,
+  "tbt_ms": 26,
+  "score": 1,
+  "lighthouse": "12.8.2",
+  "fetchTime": "2026-12-02T18:21:27.577Z"
+ },
+ "geometry_trace_anvil": {
+  "viewport": "390x844@2",
+  "first": {
+   "t_ms": 93,
+   "gxFilters_h": 0,
+   "galleryGrid_top": 407
+  },
+  "jump": {
+   "t_ms": 146,
+   "gxFilters_h": 160,
+   "galleryGrid_top": 567
+  },
+  "samples": 221
+ }
+}

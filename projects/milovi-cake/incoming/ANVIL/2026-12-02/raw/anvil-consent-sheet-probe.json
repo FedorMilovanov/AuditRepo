@@ -1,0 +1,412 @@
+{
+ "anchor": "025b9b2 local _site",
+ "viewport": "390x844 mobile DPR2",
+ "runs": [
+  {
+   "route": "/",
+   "steps": [
+    {
+     "step": "1 cold, scrollY=0",
+     "stored": "denied",
+     "sheetOpen": false,
+     "sheetBox": {
+      "w": 364,
+      "h": 537,
+      "y": 882,
+      "display": "block",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "navInert": true,
+     "moreBtn": {
+      "w": 71,
+      "h": 48,
+      "y": 870,
+      "display": "flex",
+      "visibility": "visible",
+      "pointerEvents": "none"
+     },
+     "privacyRow": {
+      "w": 339,
+      "h": 67,
+      "y": 1337,
+      "display": "flex",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "privacyRowLabel": "КонфиденциальностьОтключена",
+     "dialogOpen": true,
+     "dialogTitle": "Настройки аналитики"
+    },
+    {
+     "step": "2 after choice (deny), scrollY=0",
+     "stored": "denied",
+     "sheetOpen": false,
+     "sheetBox": {
+      "w": 364,
+      "h": 537,
+      "y": 882,
+      "display": "block",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "navInert": true,
+     "moreBtn": {
+      "w": 71,
+      "h": 48,
+      "y": 870,
+      "display": "flex",
+      "visibility": "visible",
+      "pointerEvents": "none"
+     },
+     "privacyRow": {
+      "w": 339,
+      "h": 67,
+      "y": 1337,
+      "display": "flex",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "privacyRowLabel": "КонфиденциальностьОтключена",
+     "dialogOpen": false,
+     "dialogTitle": "Настройки аналитики"
+    },
+    {
+     "step": "3 tried #mcMoreBtn click at scrollY=0 (count=1, clickSucceeded=false)",
+     "stored": "denied",
+     "sheetOpen": false,
+     "sheetBox": {
+      "w": 364,
+      "h": 537,
+      "y": 882,
+      "display": "block",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "navInert": true,
+     "moreBtn": {
+      "w": 71,
+      "h": 48,
+      "y": 870,
+      "display": "flex",
+      "visibility": "visible",
+      "pointerEvents": "none"
+     },
+     "privacyRow": {
+      "w": 339,
+      "h": 67,
+      "y": 1337,
+      "display": "flex",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "privacyRowLabel": "КонфиденциальностьОтключена",
+     "dialogOpen": false,
+     "dialogTitle": "Настройки аналитики"
+    },
+    {
+     "step": "4 after scroll to 520px (dock reveal threshold)",
+     "stored": "denied",
+     "sheetOpen": false,
+     "sheetBox": {
+      "w": 364,
+      "h": 537,
+      "y": 882,
+      "display": "block",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "navInert": false,
+     "moreBtn": {
+      "w": 71,
+      "h": 48,
+      "y": 782,
+      "display": "flex",
+      "visibility": "visible",
+      "pointerEvents": "auto"
+     },
+     "privacyRow": {
+      "w": 339,
+      "h": 67,
+      "y": 1337,
+      "display": "flex",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "privacyRowLabel": "КонфиденциальностьОтключена",
+     "dialogOpen": false,
+     "dialogTitle": "Настройки аналитики"
+    },
+    {
+     "step": "5 #mcMoreBtn clicked after reveal (succeeded=true)",
+     "stored": "denied",
+     "sheetOpen": true,
+     "sheetBox": {
+      "w": 370,
+      "h": 545,
+      "y": 233,
+      "display": "block",
+      "visibility": "visible",
+      "pointerEvents": "auto"
+     },
+     "navInert": false,
+     "moreBtn": {
+      "w": 71,
+      "h": 48,
+      "y": 782,
+      "display": "flex",
+      "visibility": "visible",
+      "pointerEvents": "auto"
+     },
+     "privacyRow": {
+      "w": 344,
+      "h": 68,
+      "y": 695,
+      "display": "flex",
+      "visibility": "visible",
+      "pointerEvents": "auto"
+     },
+     "privacyRowLabel": "КонфиденциальностьОтключена",
+     "dialogOpen": false,
+     "dialogTitle": "Настройки аналитики"
+    },
+    {
+     "step": "6 #mcPrivacyRow clicked (succeeded=true)",
+     "stored": "denied",
+     "sheetOpen": false,
+     "sheetBox": {
+      "w": 364,
+      "h": 537,
+      "y": 882,
+      "display": "block",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "navInert": false,
+     "moreBtn": {
+      "w": 71,
+      "h": 48,
+      "y": 851,
+      "display": "flex",
+      "visibility": "visible",
+      "pointerEvents": "none"
+     },
+     "privacyRow": {
+      "w": 339,
+      "h": 67,
+      "y": 1337,
+      "display": "flex",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "privacyRowLabel": "КонфиденциальностьОтключена",
+     "dialogOpen": true,
+     "dialogTitle": "Настройки аналитики"
+    }
+   ]
+  },
+  {
+   "route": "/prigorody/pushkin/",
+   "steps": [
+    {
+     "step": "1 cold, scrollY=0",
+     "stored": "denied",
+     "sheetOpen": false,
+     "sheetBox": {
+      "w": 364,
+      "h": 537,
+      "y": 882,
+      "display": "block",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "navInert": true,
+     "moreBtn": {
+      "w": 71,
+      "h": 48,
+      "y": 870,
+      "display": "flex",
+      "visibility": "visible",
+      "pointerEvents": "none"
+     },
+     "privacyRow": {
+      "w": 339,
+      "h": 67,
+      "y": 1337,
+      "display": "flex",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "privacyRowLabel": "КонфиденциальностьОтключена",
+     "dialogOpen": true,
+     "dialogTitle": "Настройки аналитики"
+    },
+    {
+     "step": "2 after choice (deny), scrollY=0",
+     "stored": "denied",
+     "sheetOpen": false,
+     "sheetBox": {
+      "w": 364,
+      "h": 537,
+      "y": 882,
+      "display": "block",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "navInert": true,
+     "moreBtn": {
+      "w": 71,
+      "h": 48,
+      "y": 870,
+      "display": "flex",
+      "visibility": "visible",
+      "pointerEvents": "none"
+     },
+     "privacyRow": {
+      "w": 339,
+      "h": 67,
+      "y": 1337,
+      "display": "flex",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "privacyRowLabel": "КонфиденциальностьОтключена",
+     "dialogOpen": false,
+     "dialogTitle": "Настройки аналитики"
+    },
+    {
+     "step": "3 tried #mcMoreBtn click at scrollY=0 (count=1, clickSucceeded=false)",
+     "stored": "denied",
+     "sheetOpen": false,
+     "sheetBox": {
+      "w": 364,
+      "h": 537,
+      "y": 882,
+      "display": "block",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "navInert": true,
+     "moreBtn": {
+      "w": 71,
+      "h": 48,
+      "y": 870,
+      "display": "flex",
+      "visibility": "visible",
+      "pointerEvents": "none"
+     },
+     "privacyRow": {
+      "w": 339,
+      "h": 67,
+      "y": 1337,
+      "display": "flex",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "privacyRowLabel": "КонфиденциальностьОтключена",
+     "dialogOpen": false,
+     "dialogTitle": "Настройки аналитики"
+    },
+    {
+     "step": "4 after scroll to 520px (dock reveal threshold)",
+     "stored": "denied",
+     "sheetOpen": false,
+     "sheetBox": {
+      "w": 364,
+      "h": 537,
+      "y": 882,
+      "display": "block",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "navInert": false,
+     "moreBtn": {
+      "w": 71,
+      "h": 48,
+      "y": 782,
+      "display": "flex",
+      "visibility": "visible",
+      "pointerEvents": "auto"
+     },
+     "privacyRow": {
+      "w": 339,
+      "h": 67,
+      "y": 1337,
+      "display": "flex",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "privacyRowLabel": "КонфиденциальностьОтключена",
+     "dialogOpen": false,
+     "dialogTitle": "Настройки аналитики"
+    },
+    {
+     "step": "5 #mcMoreBtn clicked after reveal (succeeded=true)",
+     "stored": "denied",
+     "sheetOpen": true,
+     "sheetBox": {
+      "w": 370,
+      "h": 545,
+      "y": 233,
+      "display": "block",
+      "visibility": "visible",
+      "pointerEvents": "auto"
+     },
+     "navInert": false,
+     "moreBtn": {
+      "w": 71,
+      "h": 48,
+      "y": 782,
+      "display": "flex",
+      "visibility": "visible",
+      "pointerEvents": "auto"
+     },
+     "privacyRow": {
+      "w": 344,
+      "h": 68,
+      "y": 695,
+      "display": "flex",
+      "visibility": "visible",
+      "pointerEvents": "auto"
+     },
+     "privacyRowLabel": "КонфиденциальностьОтключена",
+     "dialogOpen": false,
+     "dialogTitle": "Настройки аналитики"
+    },
+    {
+     "step": "6 #mcPrivacyRow clicked (succeeded=true)",
+     "stored": "denied",
+     "sheetOpen": false,
+     "sheetBox": {
+      "w": 364,
+      "h": 537,
+      "y": 882,
+      "display": "block",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "navInert": false,
+     "moreBtn": {
+      "w": 71,
+      "h": 48,
+      "y": 851,
+      "display": "flex",
+      "visibility": "visible",
+      "pointerEvents": "none"
+     },
+     "privacyRow": {
+      "w": 339,
+      "h": 67,
+      "y": 1337,
+      "display": "flex",
+      "visibility": "hidden",
+      "pointerEvents": "none"
+     },
+     "privacyRowLabel": "КонфиденциальностьОтключена",
+     "dialogOpen": true,
+     "dialogTitle": "Настройки аналитики"
+    }
+   ]
+  }
+ ]
+}
