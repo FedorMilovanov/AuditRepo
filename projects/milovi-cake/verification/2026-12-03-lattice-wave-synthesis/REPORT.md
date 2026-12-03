@@ -1,0 +1,117 @@
+# Verification Wave Synthesis
+
+## Meta
+
+- Date: 2026-12-03
+- Verifier: LATTICE (synthesis proposal; MASTER admission remains the authorised writer's decision)
+- Project: milovi-cake
+- Source repo: `FedorMilovanov/Milovi_Cake`
+- Wave purpose: classify the merged 2026-12-02 Milovi intake wave into recommended MASTER dispositions
+- Selected current-check anchor(s): Product `025b9b241c0d51156157f54f7f65320918dc7179`; School `9a0b52e6bcfda5635694b83cf2ec88150b7901e6`
+- Scope: intakes SABLE #624, SAFFRON #626, CINNABAR #629, ANVIL #627, PROBIT #631, CALIPER #623, LATTICE #632/#634 — all merged into AuditRepo `main`
+- Explicit exclusions: KESTREL #622 (still open, validate FAILURE — anchor-label fix pending with its author; not classified here); Product/provider mutation; field performance acceptance
+- Signal classes represented: Product, harness, control-plane
+- Semantic owners and overlap check: candidates keep their proposing agents as owners; this synthesis only recommends dispositions
+
+> This document classifies a selected package. It is not a promise to keep the whole AuditRepo synchronized with every future source commit.
+
+---
+
+## Inputs reviewed
+
+| Agent/report | Audited anchor | Evidence angles | Status in `main` |
+|---|---|---|---|
+| SABLE #624 | `c02678a` → re-anchored `025b9b2` | source, browser, CDP AX tree | merged; MASTER row admitted |
+| SAFFRON #626 | `025b9b2` | browser CLS/geometry | merged |
+| CINNABAR #629 | `c02678a` + recheck `025b9b2` | settled-axe, no-JS, handoff runtime | merged |
+| ANVIL #627 | `c02678a`/`025b9b2` | source, mutation, browser witness | merged |
+| PROBIT #631 | `c02678a` + recheck `025b9b2` | browser geometry, JSON-LD census | merged |
+| CALIPER #623 | `c02678a` | static census, rendered Chromium | merged |
+| LATTICE #632/#634 | `025b9b2` | bounded suites, peer re-execution, live LHR read | merged |
+
+---
+
+## Executive result
+
+| Input count | Current local | Systemic roots | Duplicate symptoms | Stale | Invalid/audit drift | Parked/risk accepted | Owner decisions |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| ~25 candidate claims | 7 | 2 | 1 | 0 | 2 | 3 | 6 |
+
+### What changed in our understanding
+
+- The attribute-escape defect is already admitted (`MC-CATALOG-ATTR-ESCAPE-001`); LATTICE's reproduction is a third witness, not a new row.
+- CINNABAR's six candidates moved from single-witness to **second-witnessed** (LATTICE re-execution at `025b9b2`, incl. handoff via direct runtime calls).
+- CALIPER MC-04 is invalid as published (no-op mutation); MC-03 narrows from 68 to 56 chips. Both corrections are witnessed by ANVIL + CINNABAR + LATTICE.
+
+### Highest-value next actions
+
+1. Admit CINNABAR's dark-story + no-JS certificates (highest user impact, two witnesses, small CSS-owner repairs).
+2. Decide the three PROBIT owner items (cart-at-top, `#business` shape, 20:00 sentence) — each is one bounded editorial/schema decision.
+3. Keep gallery CLS (SAFFRON/ANVIL) as measurement evidence inside `MC-MOBILE-PERF-BUDGET-001`, not a separate row.
+
+---
+
+## 1. Current local findings (recommended dispositions)
+
+| Finding | Proof state | Witnesses | Suggested lane |
+|---|---|---|---|
+| `MC-CATALOG-ATTR-ESCAPE-001` (SABLE) | FAIL at `025b9b2` | SABLE, ANVIL, LATTICE | already in MASTER — Product fix in `js/main.js` |
+| CINNABAR-MC-DARK-STORY-001 (14×3 dark, 0 light) | FAIL | CINNABAR, LATTICE | admit: current defect, one shared CSS owner |
+| CINNABAR-MC-NOJS-CERTS-001 (5 cards opacity 0) | FAIL | CINNABAR, LATTICE | admit: current defect, progressive-enhancement owner |
+| CINNABAR-MC-LANDMARK-001 (4 routes no `main`; wedding aside in contentinfo) | FAIL | CINNABAR, LATTICE | admit: current defect (structural; keep separate from contrast) |
+| CINNABAR-MC-NOJS-GALLERY-001 (1 card, `0 фото`/`0 видео`) | FAIL | CINNABAR, LATTICE | admit as verify-first (coordinate with gallery CLS work) |
+| CINNABAR-MC-LIGHT-CONTRAST-001 (3 owners; node 2.55:1) | FAIL | CINNABAR, LATTICE (target node) | admit: bounded defect, three local owners |
+| CINNABAR-MC-HANDOFF-LONG-001 | FAIL (direct-call) | CINNABAR, LATTICE | owner-decision: lead/step semantics per channel; not order loss |
+| PROBIT cart-at-top (`#cartBtn` 0×0, veiled bar) | PASS reproduced | PROBIT, ANVIL (part), LATTICE | owner-decision (veiled-bar design tradeoff) |
+| PROBIT `#business` shape asymmetry (`areaServed`) | PASS reproduced | PROBIT, ANVIL, LATTICE | owner-decision (schema canonical shape) |
+| PROBIT hours sentence («до 20:00» vs 21:00) | PASS reproduced | PROBIT, ANVIL, LATTICE | owner-decision → one-line editorial fix |
+| CALIPER MC-01/MC-02 (consent pre-attribution / modal blocking) | mechanism confirmed | CALIPER, CINNABAR | owner-decision (privacy wording / CRO hypothesis) |
+| CALIPER MC-03 (geo chips) | confirmed, narrowed to 56 | CALIPER, ANVIL, CINNABAR | admit with narrowed count: generator/CSV owner |
+| SAFFRON/ANVIL gallery filter CLS 0.094/0.069 (<0.1) | PASS measured | SAFFRON, ANVIL | park into `MC-MOBILE-PERF-BUDGET-001` evidence; reserve fix is mechanism proof only |
+
+## 2. Systemic root causes
+
+### System root `progressive-enhancement-contract`
+- Symptoms: NOJS-CERTS, NOJS-GALLERY (+ landmark structure as adjacent contract)
+- Shared mechanism: content exists only after client hydration; static HTML under-delivers (certificates hidden by reveal state, gallery counters/cards client-only)
+- Why local patches are insufficient: per-page fixes re-break on the next reveal-gated component; the contract needs an explicit no-JS rule + regression probe
+
+### System root `catalogue-rendering-sinks`
+- Symptoms: attribute escape (admitted), geo-chip grammar (generator sinks)
+- Shared mechanism: first-party data interpolated into HTML/attribute/meta sinks without a sink-appropriate encoding step
+- Proposed common owner: rendering helpers in `js/main.js` and the `prigorody` generator, each with a class-level guard
+
+## 3. Duplicate and merge decisions
+
+| Finding | Decision | Reason |
+|---|---|---|
+| LATTICE reproductions (SABLE/PROBIT/CINNABAR items) | duplicate-symptom as evidence, keep-independent as witness records | they strengthen, not replace, peer-owned candidates |
+| SAFFRON CLS vs CINNABAR no-JS gallery | keep-independent | JS-on layout shift vs JS-off content absence — different mechanisms |
+| ANVIL MC-04 counter-mutation | canonical challenge | real mutation is caught; published CALIPER mutation was a no-op |
+
+## 4. Stale, invalid and audit-drift
+
+| Claim | Disposition | Reason |
+|---|---|---|
+| CALIPER MC-04 as current defect | invalid | published mutation no-op; explicit-version mutations fail both gates |
+| CALIPER MC-03 count 68 | narrower-scope | census: 56 product-form chips |
+| KESTREL Telegram "inconsistency" | invalid as defect | intentional personal/channel role split (73/61 links) |
+| Reduced-motion queued-observer timeout (Product test) | audit-drift / harness | changed 12-case diagnostic passes; instrumentation predates Product #200 (`3d340149`); no Product regression admitted |
+| Local `audit.py` exit 1 during LATTICE pass | audit-drift | untracked probe files only; exit 0 after cleanup |
+
+## 5. Parked / risk accepted (recommended)
+
+- SAFFRON responsive-reserve v2 and ANVIL 160px reserve: mechanism proof, not release patches (ANVIL's non-blocking-CSS counterfactual regressed LCP to ~3157 ms — do not adopt).
+- School LATTICE candidates (hardcoded «158 материалов», `plunger pâte`/`panande`): latent/editorial; School MASTER stays 0 until owner acts.
+- `MC-MOBILE-PERF-BUDGET-001`: unchanged. Live LHR now read for `/` (LCP 2509 ms single run, hero-poster element, TTFB 780/load 820/render-delay 710) — still not CrUX p75, not closure.
+
+## 6. What remains unverified
+
+- KESTREL #622 package (PR open, CI validate failing on intake anchor labels — author fix pending).
+- Production rendered DOM for all candidates (claims are exact-source/local-runtime + CI live-release identity, not production DOM inspection).
+- Artifact LHR payloads (download blob EOF in this sandbox); field CrUX/GSC data.
+- Visible-button E2E for the handoff candidate (direct runtime calls only, both witnesses).
+
+## Status boundary
+
+Synthesis proposal only. No MASTER row was added, removed, or edited by this document; admission decisions belong to the authorised MASTER writer / repository owner.

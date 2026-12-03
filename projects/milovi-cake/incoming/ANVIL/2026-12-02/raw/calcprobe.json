@@ -1,0 +1,315 @@
+{
+ "anchor": "025b9b2 local _site",
+ "question": "PROBIT wave 10 (no-JS homepage FAQ) and wave 11 (calculator as a faithful consumer of products[]) re-measured with real clicks",
+ "nojs": {
+  "home": {
+   "questions": 9,
+   "questionsVisible": 9,
+   "answers": 9,
+   "answersVisible": 0,
+   "answerSampleClass": "cb-faq-a",
+   "answerSampleHeight": 0,
+   "answerSampleOverflow": "hidden",
+   "answerSampleMaxHeight": "0px",
+   "details": 0,
+   "detailsOpen": 0,
+   "detailsAnswerNodes": 0,
+   "detailsAnswersVisible": 0,
+   "docHeight": 12613
+  },
+  "bento": {
+   "questions": 0,
+   "questionsVisible": 0,
+   "answers": 0,
+   "answersVisible": 0,
+   "answerSampleClass": null,
+   "answerSampleHeight": null,
+   "answerSampleOverflow": null,
+   "answerSampleMaxHeight": null,
+   "details": 5,
+   "detailsOpen": 0,
+   "detailsAnswerNodes": 5,
+   "detailsAnswersVisible": 5,
+   "docHeight": 9387
+  },
+  "gallery": {
+   "cards": 1,
+   "photoCount": "0 фото",
+   "videoCount": "0 видео",
+   "counterRowLive": "polite",
+   "firstCardAlt": "",
+   "firstCardTitle": "Шоколадный торт с фигурками животных"
+  }
+ },
+ "calc": {
+  "markup": {
+   "typeCards": [
+    {
+     "type": "biscuit",
+     "dataPrice": "2800",
+     "hasOnclick": true
+    },
+    {
+     "type": "bento",
+     "dataPrice": "1600",
+     "hasOnclick": true
+    },
+    {
+     "type": "bentomaxi",
+     "dataPrice": "3000",
+     "hasOnclick": true
+    },
+    {
+     "type": "cake3d",
+     "dataPrice": "5000",
+     "hasOnclick": true
+    }
+   ],
+   "decorOptions": [
+    {
+     "label": "Базовый декор",
+     "dataPrice": "0"
+    },
+    {
+     "label": "Авторский декор",
+     "dataPrice": "1000"
+    }
+   ],
+   "fillGroups": [
+    {
+     "group": "calcFill",
+     "n": 12,
+     "nonzero": 0
+    },
+    {
+     "group": "calcFillBento",
+     "n": 5,
+     "nonzero": 0
+    },
+    {
+     "group": "calcFill3d",
+     "n": 3,
+     "nonzero": 0
+    }
+   ],
+   "productsArrayPrices": [],
+   "cakeConfigs": "not exposed"
+  },
+  "initial": {
+   "type": "biscuit",
+   "selectedCard": "biscuit",
+   "selectedCardDataPrice": "2800",
+   "weight": null,
+   "qty": null,
+   "weightVal": "2 кг",
+   "qtyVal": "1 шт",
+   "minusDisabled": true,
+   "plusDisabled": false,
+   "qtyMinusDisabled": false,
+   "qtyPlusDisabled": false,
+   "result": "5 600 ₽",
+   "collapsed": "5 600 ₽",
+   "note": "Дополнительный декор рассчитывается отдельно",
+   "decorSelected": {
+    "label": "Базовый декор",
+    "price": "0"
+   },
+   "fillSelected": {
+    "label": "Микс ягод",
+    "price": "0"
+   },
+   "cart": null
+  },
+  "biscuitFloor": {
+   "type": "biscuit",
+   "selectedCard": "biscuit",
+   "selectedCardDataPrice": "2800",
+   "weight": null,
+   "qty": null,
+   "weightVal": "2 кг",
+   "qtyVal": "1 шт",
+   "minusDisabled": true,
+   "plusDisabled": false,
+   "qtyMinusDisabled": false,
+   "qtyPlusDisabled": false,
+   "result": "5 600 ₽",
+   "collapsed": "5 600 ₽",
+   "note": "Дополнительный декор рассчитывается отдельно",
+   "decorSelected": {
+    "label": "Базовый декор",
+    "price": "0"
+   },
+   "fillSelected": {
+    "label": "Микс ягод",
+    "price": "0"
+   },
+   "cart": null
+  },
+  "biscuitHalfStep": {
+   "type": "biscuit",
+   "selectedCard": "biscuit",
+   "selectedCardDataPrice": "2800",
+   "weight": null,
+   "qty": null,
+   "weightVal": "2.5 кг",
+   "qtyVal": "1 шт",
+   "minusDisabled": false,
+   "plusDisabled": false,
+   "qtyMinusDisabled": false,
+   "qtyPlusDisabled": false,
+   "result": "7 000 ₽",
+   "collapsed": "7 000 ₽",
+   "note": "Дополнительный декор рассчитывается отдельно",
+   "decorSelected": {
+    "label": "Базовый декор",
+    "price": "0"
+   },
+   "fillSelected": {
+    "label": "Микс ягод",
+    "price": "0"
+   },
+   "cart": null
+  },
+  "decorPricedOption": {
+   "index": 1,
+   "price": "1000",
+   "label": "Авторский декор"
+  },
+  "biscuitWithDecor": {
+   "type": "biscuit",
+   "selectedCard": "biscuit",
+   "selectedCardDataPrice": "2800",
+   "weight": null,
+   "qty": null,
+   "weightVal": "2.5 кг",
+   "qtyVal": "1 шт",
+   "minusDisabled": false,
+   "plusDisabled": false,
+   "qtyMinusDisabled": false,
+   "qtyPlusDisabled": false,
+   "result": "~ 8 000 ₽",
+   "collapsed": "~ 8 000 ₽",
+   "note": "* Стоимость авторского декора рассчитывается индивидуально. Дополнительный декор рассчитывается отдельно",
+   "decorSelected": {
+    "label": "Авторский декор",
+    "price": "1000"
+   },
+   "fillSelected": {
+    "label": "Микс ягод",
+    "price": "0"
+   },
+   "cart": null
+  },
+  "cake3d4kg": {
+   "type": "cake3d",
+   "selectedCard": "cake3d",
+   "selectedCardDataPrice": "5000",
+   "weight": null,
+   "qty": null,
+   "weightVal": "9 кг",
+   "qtyVal": "1 шт",
+   "minusDisabled": false,
+   "plusDisabled": false,
+   "qtyMinusDisabled": false,
+   "qtyPlusDisabled": false,
+   "result": "~ 46 000 ₽",
+   "collapsed": "~ 46 000 ₽",
+   "note": "Сложный декор рассчитывается отдельно",
+   "decorSelected": {
+    "label": "Авторский декор",
+    "price": "1000"
+   },
+   "fillSelected": {
+    "label": "Микс ягод",
+    "price": "0"
+   },
+   "cart": null
+  },
+  "bento2pcs": {
+   "type": "bento",
+   "selectedCard": "bento",
+   "selectedCardDataPrice": "1600",
+   "weight": null,
+   "qty": null,
+   "weightVal": "9 кг",
+   "qtyVal": "2 шт",
+   "minusDisabled": false,
+   "plusDisabled": false,
+   "qtyMinusDisabled": false,
+   "qtyPlusDisabled": false,
+   "result": "~ 3 200 ₽",
+   "collapsed": "~ 3 200 ₽",
+   "note": "Декор рассчитывается отдельно",
+   "decorSelected": {
+    "label": "Авторский декор",
+    "price": "1000"
+   },
+   "fillSelected": {
+    "label": "Микс ягод",
+    "price": "0"
+   },
+   "cart": null
+  },
+  "bentomaxiFloor": {
+   "type": "bentomaxi",
+   "selectedCard": "bentomaxi",
+   "selectedCardDataPrice": "3000",
+   "weight": null,
+   "qty": null,
+   "weightVal": "9 кг",
+   "qtyVal": "1 шт",
+   "minusDisabled": false,
+   "plusDisabled": false,
+   "qtyMinusDisabled": true,
+   "qtyPlusDisabled": false,
+   "result": "~ 3 000 ₽",
+   "collapsed": "~ 3 000 ₽",
+   "note": "Декор рассчитывается отдельно",
+   "decorSelected": {
+    "label": "Авторский декор",
+    "price": "1000"
+   },
+   "fillSelected": {
+    "label": "Микс ягод",
+    "price": "0"
+   },
+   "cart": null
+  },
+  "addBtnId": "calcOpenCartBtn",
+  "afterAddToCart": {
+   "type": "cake3d",
+   "selectedCard": "cake3d",
+   "selectedCardDataPrice": "5000",
+   "weight": null,
+   "qty": null,
+   "weightVal": "15 кг",
+   "qtyVal": "1 шт",
+   "minusDisabled": false,
+   "plusDisabled": true,
+   "qtyMinusDisabled": true,
+   "qtyPlusDisabled": false,
+   "result": "~ 76 000 ₽",
+   "collapsed": "~ 76 000 ₽",
+   "note": "Сложный декор рассчитывается отдельно",
+   "decorSelected": {
+    "label": "Авторский декор",
+    "price": "1000"
+   },
+   "fillSelected": {
+    "label": "Микс ягод",
+    "price": "0"
+   },
+   "cart": null
+  },
+  "cartDrawerLines": [],
+  "dataPriceCounterfactual": {
+   "original": "2800",
+   "mutatedTo": "9999",
+   "resultBefore": "~ 76 000 ₽",
+   "resultAfterMutation": "~ 29 000 ₽",
+   "resultRestored": "~ 29 000 ₽",
+   "unchanged": false
+  },
+  "sourceIdentity": "not exposed as globals"
+ }
+}
