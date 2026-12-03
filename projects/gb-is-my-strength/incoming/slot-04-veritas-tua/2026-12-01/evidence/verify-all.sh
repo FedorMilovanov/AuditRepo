@@ -585,6 +585,20 @@ if have_product; then
     fi
 fi
 
+# 38. §BF: 19 pages publish a BreadcrumbList to search engines and show the
+#     reader no breadcrumb at all. Google's breadcrumb feature requires the trail
+#     to be on the page. G78 (audit-pro.js:3388) tests for the string
+#     "BreadcrumbList" inside two path regexes, so it passes what it can see and
+#     never looks at the other 27 routes carrying breadcrumbs.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/breadcrumbs-markup-not-path.py") >"$OUT" 2>&1; then
+        pass "breadcrumbs-markup-not-path (42 markup trails, 19 with no visible path)"
+    else
+        fail "breadcrumbs-markup-not-path (the split changed — re-read before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

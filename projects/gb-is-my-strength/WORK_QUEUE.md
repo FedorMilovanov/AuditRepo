@@ -298,3 +298,12 @@ Read in order, §AU–§AZ describe a single system rather than six findings. Ga
 - **Thirty-second form:** a guard that compares its output to its own input cannot fail, and its green means «the copying happened», not «the values are right».
 - Fix (owner's decision): decide which date is the publication date — the page's or the index's — and derive the other; then have `--check` read the pages, not just the manifest.
 
+### O. 19 pages promise a breadcrumb trail they never show (§BF)
+
+- **The markup layer is otherwise clean — measured first.** 55 tracked pages, 64 `ld+json` blocks, 223 `@graph` nodes, 0 invalid JSON; 0 page-scoped nodes pointing at another route; 0 of 42 breadcrumb trails with bad positions or a last crumb that is not the page; 0 of 20 `speakable` selectors pointing at a class the page lacks.
+- **19 of 42 pages with a `BreadcrumbList` render no visible breadcrumb.** `/articles/`, `/biografii/`, `/hard-texts/`, `/karty/` and its two maps, `/konfessii/` and `/konfessii/russkij-baptizm/`, `/map/`, `/nagornaya/` and its five parts plus `istochniki`, `nakhodki`, `seriya`, and `/pastor-series/`. Google's breadcrumb feature requires the trail to be on the page; markup without a visible path describes a hierarchy that does not exist.
+- **The rule written for exactly this tests a string.** `audit-pro.js:3385` explains that Google uses BreadcrumbList for SERP rendering; the code (3388–3405) picks files with two path regexes and checks `/"BreadcrumbList"/.test(html)`. It cannot see that the breadcrumb is invisible, and it sees only **15 of the 42** pages carrying breadcrumbs — the other 27 (maps, konfessii, about, map, rodosloviye, nagornaya parts) are outside both patterns.
+- **Form 33:** a gate that tests for the presence of a *name* instead of the presence of the *thing*. Same spring as §BD (validates what is listed) and §BE (compares output to input): the check picks what is easy, and «easy» coincides with what it never checks.
+- **Measurement trap, recorded:** reading only the first `ld+json` block per page gives 32 pages with crumbs; reading every block gives 42. The gap is exactly the 10 pages that keep their breadcrumb in a second block.
+- Fix (owner's decision): render a visible breadcrumb wherever a `BreadcrumbList` is emitted, or stop emitting the markup; and widen G78 to every route carrying breadcrumbs instead of two regexes.
+

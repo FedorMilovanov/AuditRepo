@@ -37,6 +37,7 @@
   PASS  five-carriers-one-number (4 carriers say 15, page says 8, page arithmetic agrees)
   PASS  llms-txt-completeness (49 of 104 pages absent; 18 belong to 3 unlisted series)
   PASS  rss-dates-two-sources (feed==manifest, 16 of 26 pages disagree with both)
+  PASS  breadcrumbs-markup-not-path (42 markup trails, 19 with no visible path)
 == Checks that need Product on disk ==
   PASS  surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
   PASS  glyphguard.py (shipped rule reproduces 23/2/25 — exit code, not a print)

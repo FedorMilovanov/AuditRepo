@@ -3447,6 +3447,57 @@ BE9. REPRODUCE. evidence/rss-dates-two-sources.txt; gate 37 of verify-all.sh.
      half-day delta as a timezone -> exit 1; claim the pages are outside the
      registries -> exit 1.
 
-STATUS: verify-all.sh 39/39 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
-30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD, 37 §BE. Product
+BF1. THE MACHINE LAYER IS INTACT — MEASURED FIRST. 55 tracked pages, 64 ld+json
+     blocks, 223 @graph nodes, 0 invalid JSON. Page-scoped nodes (WebPage,
+     Article, CollectionPage, ProfilePage, ScholarlyArticle, FAQPage,
+     BreadcrumbList) whose url/@id points at a different route: 0. BreadcrumbLists
+     with positions that are not 1..n or whose last crumb is not the page: 0 of 42.
+     speakable cssSelectors pointing at a class the page lacks: 0 of 20.
+
+BF2. THE DEFECT: 19 PAGES PROMISE A PATH THEY DO NOT SHOW. Of 42 pages publishing
+     a BreadcrumbList, 23 render a visible breadcrumb and 19 render none:
+     /articles/, /biografii/, /hard-texts/, /karty/, /karty/avraam/, /karty/ishod/,
+     /konfessii/, /konfessii/russkij-baptizm/, /map/, /nagornaya/ and its five
+     parts, /nagornaya/istochniki/, /nagornaya/nakhodki/, /nagornaya/seriya/,
+     /pastor-series/. Google's breadcrumb feature requires the trail to be on the
+     page; markup without it describes a hierarchy that does not exist.
+
+BF3. THE RULE WRITTEN FOR THIS CHECKS A STRING IN TWO REGEXES. audit-pro.js:3385
+     says «Google specifically uses BreadcrumbList for SERP rendering». The
+     implementation (3388-3405) selects files by two path regexes and tests
+     /"BreadcrumbList"/.test(html). It cannot see that a breadcrumb is invisible —
+     it tests for the NAME of the thing, never the thing. It also sees 15 of the
+     42 pages carrying breadcrumbs; 27 sit outside both patterns (all maps,
+     konfessii, about, map, rodosloviye, nagornaya parts and its two sub-pages).
+
+BF4. FORM 33. §BD: a gate validates everything listed and never asks what is
+     missing. §BE: a gate compares its output to its input. §BF: a gate tests for
+     the presence of a name instead of the presence of the thing. The spring is
+     the same in all three — the check picks what is easy to check, and «easy»
+     coincides exactly with what it never checks.
+
+BF5. TWO PREMISES FALSIFIED BEFORE PUBLICATION. (a) «The breadcrumb markup is
+     broken» — no: 0 violations of any kind in 42 trails. (b) The first pass read
+     only the FIRST ld+json block per page and counted 32 pages with crumbs;
+     reading every block gives 42. The gap is exactly the 10 pages that keep their
+     breadcrumb in a second block — stopping at the first number would have
+     dropped 10 pages from the measurement silently.
+
+BF6. WHAT THIS IS NOT. Not a layout defect: 23 pages render the trail, so the
+     mechanism works. Not a JSON-LD defect: valid, structurally correct, no stray
+     addresses. Not «G78 is useless»: it does catch outright absence on the 15
+     pages it can see. The defect is that markup and path have diverged and no
+     rule looks at both at once — least of all the rule named after their
+     relationship.
+
+BF7. REPRODUCE. evidence/breadcrumbs-markup-not-path.txt; gate 38 of verify-all.sh.
+     Controls: A the file is otherwise correct, so this is one defect (0/0/0);
+     B both outcomes exist in quantity (19 without, 23 with); C the guard cannot
+     see every page it should (15 covered, 27 outside); D the neighbouring promise
+     (speakable) is kept (0 dead selectors). Mutations: inject an invalid block ->
+     exit 1; claim the guard covers every page -> exit 1; make control D
+     unsatisfiable -> exit 1.
+
+STATUS: verify-all.sh 40/40 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
+30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD, 37 §BE, 38 §BF. Product
 b3b054c31, 0 tracked changes.
