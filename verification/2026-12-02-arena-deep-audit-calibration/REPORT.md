@@ -1,6 +1,6 @@
 # Arena deep-audit calibration — 2026-12-02
 
-Historical calibration, not Product backlog, not accepted rating or current session telemetry. Scope: compare common Milovi prompt behavior and related GB matrix work; connector read-only sampling, not rerun of agents' experiments. Owner preference: fast replacement of low-yield agents, retain elite and reliable high-throughput specialists; no new MAX or coordination layer. Proposed reusable profile: [V3](../../references/ARENA_DEEP_AUDIT_PROMPT.md).
+Historical calibration evidence only — not Product backlog, not an accepted rating, not a current roster and not current Arena-session telemetry. Scope: compare observed Milovi prompt behavior and related GB matrix work; connector read-only sampling, not rerun of agents' experiments. Durable owner preference: fast evidence-based replacement of low-yield agents, retain elite and reliable high-throughput specialists, preserve useful evidence, and do not add another MAX or coordination layer. Current operating rules live in the single [ARENA_CORE_PROMPT.md](../../references/ARENA_CORE_PROMPT.md) and MAX-only [ARENA_COLLABORATIVE_WORKFLOW.md](../../references/ARENA_COLLABORATIVE_WORKFLOW.md). The historical scores below are not current agent scores; apply the current 9.0+ role-fit gate only to fresh, attributed evidence.
 
 ## Exact PR snapshot (UTC date, 2026-12-02)
 
