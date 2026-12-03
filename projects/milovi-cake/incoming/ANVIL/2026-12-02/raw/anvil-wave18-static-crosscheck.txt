@@ -1,0 +1,403 @@
+====================================================================================================
+ANVIL wave 18 static cross-check -- CALIPER #623 (MC-01..MC-06) + the page-census reconciliation
+====================================================================================================
+
+S0  ANCHORS, INPUTS, METHOD
+  Product clone      : /tmp/mc
+  Product HEAD       : 025b9b241c0d51156157f54f7f65320918dc7179
+  expected anchor    : 025b9b241c0d51156157f54f7f65320918dc7179
+  anchor matches     : True
+  worktree dirty     : 0 (nothing below modifies the Product tree)
+  built site         : /tmp/mc/_site (True)
+  probe JSONs read   : /home/user/AuditRepo/projects/milovi-cake/incoming/ANVIL/2026-12-02/raw
+  runtime harness    : playwright-core 1.59.1 + @sparticuz/chromium 153.0.0, headless,
+                       viewport 390x844 unless stated, served from the built _site on :8080
+  method             : static census in Python over the pristine clone; runtime numbers are
+                       read back from probe JSONs produced by the .mjs files mirrored beside
+                       this script (mc06scrolllock, mc06b..mc06g). No number in this file is
+                       transcribed from a report.
+
+----------------------------------------------------------------------------------------------------
+S1  PAGE CENSUS -- why ANVIL/PROBIT say 30 and CALIPER says 32 (both are right)
+----------------------------------------------------------------------------------------------------
+  SOURCE tree (.html, _site excluded)
+    total .html files                 : 34
+    search-engine verification stubs  : 2  ['google7e02f9855e02b89a.html', 'yandex_9bde19424208d6ce.html']
+    carrying the consent loader       : 32
+    without the loader                : 0  []
+    of the loader-bearing, never built: ['prigorody/_template.html']
+  BUILT tree (_site)
+    total .html files                 : 33
+    navigable pages                   : 30
+    404                               : 1  ['/404.html']
+    stubs copied through              : 2  ['/google7e02f9855e02b89a.html', '/yandex_9bde19424208d6ce.html']
+    carrying the consent loader       : 31 (= 30 navigable + 1 404)
+  sitemap.xml
+    source <loc> entries              : 29
+    built  <loc> entries              : 29
+    identical                         : True
+    /call/ present                    : False
+  RECONCILIATION
+    CALIPER's 32 = source .html carrying the loader (32) -- includes 404.html and
+                   prigorody/_template.html, which is never built.
+    ANVIL/PROBIT's 30 = built navigable pages (30) = 33 built .html - 1 (404) - 2 (stubs).
+    The two populations differ by exactly: 404.html, prigorody/_template.html.
+    Neither number is an error; CALIPER's sentence '"30" was never one of the measured
+    numbers' is the only overstatement -- 30 is precisely the set every runtime census
+    iterates, because it is the set of built, navigable, loader-bearing pages.
+
+----------------------------------------------------------------------------------------------------
+S2  CONSENT-LOADER REFERENCE CENSUS (ANVIL doc 06 said 29/30; CALIPER says 31/32)
+----------------------------------------------------------------------------------------------------
+  SOURCE, loader-bearing pages (32): versioned 1, unversioned 31
+    versioned: [('index.html', '/js/consent-analytics.js?v=20261128r01')]
+  BUILT navigable + 404 (31): versioned 1, no ?v= 30
+    versioned: [('/', '/js/consent-analytics.js?v=20261128r01&jsh=1584dd76c682')]
+    example of a 'versionless' built tag: /js/consent-analytics.js?jsh=1584dd76c682
+    built loader references carrying a build hash (?jsh=): 31/31
+  => CALIPER MC-04's '31 unversioned + 1 versioned = 32' is the SOURCE population.
+  => ANVIL doc 06's '29/30 unversioned, 1 versioned, 30 references' is the BUILT NAVIGABLE
+     population. Same split, same single outlier (index.html), two denominators.
+  => In the BUILT artefact no loader reference is bare: the build appends a content hash
+     (?jsh= for scripts, &csh= for stylesheets) to every URL, so the request URL never
+     equals the source URL. That is what makes the precache census below possible.
+  analytics_contract.py LOADER_TAG    : ['\'<script defer src="/js/consent-analytics.js"></script>\'']
+  release_contract.py tolerance:
+      116| # consent-analytics.js is intentionally versionless in HTML and is forced
+      118| if asset == 'js/consent-analytics.js' and not actual:
+      120| if actual != expected:
+
+----------------------------------------------------------------------------------------------------
+S2b sw.js PRECACHE vs THE URLS THE BUILT PAGES ACTUALLY REQUEST
+----------------------------------------------------------------------------------------------------
+  precache list declared in sw.js     : 24 entries
+  caches.match() call sites in sw.js  : [89, 112, 119]
+  ignoreSearch used anywhere          : NO -- every match is on the full URL, query string included
+  loader branch (forces network)      : [80]
+  ES module imports inside built JS (also real requests)  : 1  ['/js/gallery/data.js?v=20261120r03']
+  distinct absolute asset URLs the built pages actually request: 201
+  (relative refs resolved against each page URL; srcset and manifest icons included)
+  precache entries matched EXACTLY by a real request URL : 10
+      /
+      /js/gallery/main.js?v=20261128r01
+      /js/gallery/data.js?v=20261120r03
+      /img/head_mobile.avif
+      /img/head_desktop.avif
+      /img/head_mobile.webp
+      /img/head_desktop.webp
+      /manifest.json
+      /favicon.svg
+      /gallery/
+  precache entries matched only by PATHNAME (query differs): 14
+      /css/style.css?v=20261120r34                         -> requested as ['/css/style.css?v=20261120r34&csh=c1af046f4112']   (198671 B on disk)
+      /css/fonts.css?v=20261102r01                         -> requested as ['/css/fonts.css?v=20261102r01&csh=2d50fb03700a']   (4848 B on disk)
+      /css/fonts-italic.css?v=20261102r01                  -> requested as ['/css/fonts-italic.css?v=20261102r01&csh=95f3915037bf']   (2311 B on disk)
+      /css/mc-2026.css?v=20261120r47                       -> requested as ['/css/mc-2026.css?v=20261120r47&csh=f81f4771110d']   (42716 B on disk)
+      /css/premium-overrides.css?v=20261116r40             -> requested as ['/css/premium-overrides.css?v=20261116r40&csh=9f59f8260cf0']   (54469 B on disk)
+      /css/v20-dark-and-fixes.css?v=20261120r28            -> requested as ['/css/v20-dark-and-fixes.css?v=20261120r28&csh=2ddf06410c20']   (40754 B on disk)
+      /css/v20-fixes.css?v=20261128r03                     -> requested as ['/css/v20-fixes.css?v=20261128r03&csh=83fe91ad6fda']   (26695 B on disk)
+      /css/final-fixes.css?v=20261128r04                   -> requested as ['/css/final-fixes.css?v=20261128r04&csh=b51c701885fc']   (50852 B on disk)
+      /css/gallery/gallery-2026.css?v=20261127r02          -> requested as ['/css/gallery/gallery-2026.css?v=20261127r02&csh=f907f331ba25']   (34964 B on disk)
+      /js/main.js?v=20261202r03                            -> requested as ['/js/main.js?v=20261202r03&jsh=82a70b5732c6']   (130490 B on disk)
+      /js/nav.js?v=20261116r27                             -> requested as ['/js/nav.js?v=20261116r27&jsh=31c94c2b4c6e']   (25545 B on disk)
+      /js/mc-2026.js?v=20261116r45                         -> requested as ['/js/mc-2026.js?v=20261116r45&jsh=c6505ef46311']   (28332 B on disk)
+      /js/v20-faq-fix.js?v=20260728r27                     -> requested as ['/js/v20-faq-fix.js?v=20260728r27&jsh=97ae196c8723']   (6284 B on disk)
+      /js/consent-analytics.js?v=20261128r01               -> requested as ['/js/consent-analytics.js?jsh=1584dd76c682', '/js/consent-analytics.js?v=20261128r01&jsh=1584dd76c682']   (18144 B on disk)
+  precache entries no built page requests at all          : 0  []
+  bytes precached under a URL no page ever requests       : 665075 B (649.5 KB) over 14 entries
+  => each of those files is downloaded twice on a first visit (once by the install
+     precache, once by the page under its ?jsh=/&csh= URL) and the precached copy can
+     never be served, because no caches.match() in sw.js ignores the query string.
+
+----------------------------------------------------------------------------------------------------
+S3  WHICH DECLARATION DECIDES `html` OVERFLOW ON WHICH PAGE
+----------------------------------------------------------------------------------------------------
+  css/style.css     :1     html{overflow-x:hidden}                        enclosing=TOP LEVEL
+  css/mc-2026.css   :620   html, body{ overflow-x: clip; }                enclosing=['@supports (overflow-x: clip)']
+  css/mc-2026.css   :582   body{ overscroll-behavior-y: none; }           enclosing=TOP LEVEL
+
+  predicted html overflow-x = clip                     : 16 pages
+      /, /prigorody/gatchina/, /prigorody/, /prigorody/kolpino/, /prigorody/krasnoe-selo/, /prigorody/kronshtadt/, /prigorody/kudrovo/, /prigorody/lomonosov/, /prigorody/murino/, /prigorody/pavlovsk/, /prigorody/peterhof/, /prigorody/pushkin/, /prigorody/sestroretsk/, /prigorody/shushary/, /prigorody/tosno/, /prigorody/vsevolozhsk/
+  predicted html overflow-x = hidden                   : 10 pages
+      /bento-torty/, /detskie-torty/, /dostavka-i-oplata/, /o-konditere/, /otzyvy/, /privacy/, /svadebnye-torty/, /tort-na-den-rozhdeniya/, /tort-s-dostavkoy/, /zakazat-tort-spb/
+  predicted html overflow-x = visible                  :  4 pages
+      /call/, /certificates/, /gallery/, /meringue-roll/
+  NOTE `html,body{overflow-x:clip}` sits inside `@supports (overflow-x: clip)`, and
+  `html{overscroll-behavior-y:none}` inside `@media (max-width:768px)` -- both apply at
+  390 px in Chromium 153, which the runtime census in S9 confirms per page.
+  mc-2026.css is later in link order than style.css on every page that has both, so
+  `clip` wins over `hidden` there (equal specificity, neither !important).
+
+----------------------------------------------------------------------------------------------------
+S4  THE TWO DELIVERY PATHS OF `body.mc-consent-open{overflow:hidden}` -- and its second consumer
+----------------------------------------------------------------------------------------------------
+  css/v20-fixes.css:558   body.mc-consent-open { overflow:hidden; }
+  css/v20-fixes.css:606   body.mc-consent-open #mcNav, body.mc-consent-open .mc-nav { transform:translateY(115%) !important; pointer-events:none !
+  js/consent-analytics.js:60    'body.mc-consent-open{overflow:hidden}.mc-consent-handle{display:none}@media(max-width:640px){.mc-consent-overlay{place-items:end 
+  js/consent-analytics.js:482   document.body.classList.add('mc-consent-open');
+  js/consent-analytics.js:504   document.body.classList.remove('mc-consent-open');
+  ensureUiAssets() early-returns when the stylesheet link exists:
+    js/consent-analytics.js:47    if (document.querySelector('link[href*="/css/v20-fixes.css"],link[href*="css/v20-fixes.css"]')) return;
+  built navigable pages linking css/v20-fixes.css : 19
+  built navigable pages WITHOUT it (rule comes only from the injected
+  <style id="milovi-consent-fallback">)          : 11
+      /bento-torty/, /detskie-torty/, /dostavka-i-oplata/, /gallery/, /o-konditere/, /otzyvy/, /privacy/, /svadebnye-torty/, /tort-na-den-rozhdeniya/, /tort-s-dostavkoy/, /zakazat-tort-spb/
+  => the two definitions are mutually exclusive by design, never both active. Patching only
+     css/v20-fixes.css:558 leaves these 11 pages untouched -- including /svadebnye-torty/,
+     the page CALIPER measured.
+  pages loading js/nav.js (i.e. having #mcNav)    : 17
+  ...of which also link v20-fixes.css (nav rule)  : 17  => no gap
+
+----------------------------------------------------------------------------------------------------
+S5  THE WORKING PRIMITIVE ALREADY IN THE CODEBASE -- and where it is absent
+----------------------------------------------------------------------------------------------------
+  js/main.js:1182-1207  lockBody()/unlockBody() + window exports
+     1182| function lockBody() {
+     1183|   var count = parseInt(document.body.dataset.lockCount || '0');
+     1184|   if (count === 0) {
+     1185|     _lockScrollY = window.scrollY || window.pageYOffset || 0;
+     1186|     document.body.style.position = 'fixed';
+     1187|     document.body.style.top = (-_lockScrollY) + 'px';
+     1188|     document.body.style.left = '0';
+     1189|     document.body.style.right = '0';
+     1190|     document.body.style.overflow = 'hidden';
+     1191|     document.documentElement.style.overflow = 'hidden';
+     1192|   }
+     1193|   document.body.dataset.lockCount = count + 1;
+     1194| }
+     1195| function unlockBody() {
+     1196|   var count = parseInt(document.body.dataset.lockCount || '0');
+     1197|   if (count <= 0) { document.body.style.position = ''; document.body.style.top = ''; document.body.style.left = ''; document.body.st
+     1198|   var newCount = count - 1;
+     1199|   document.body.dataset.lockCount = newCount;
+     1200|   if (newCount === 0) {
+     1201|     document.body.style.position = ''; document.body.style.top = ''; document.body.style.left = ''; document.body.style.right = '';
+     1202|     document.body.style.overflow = ''; document.documentElement.style.overflow = '';
+     1203|     window.scrollTo(0, _lockScrollY);
+     1204|   }
+     1205| }
+     1206| window.lockBody = lockBody;
+     1207| window.unlockBody = unlockBody;
+  call sites per file: {'js/main.js': 13, 'js/nav.js': 4}
+  built navigable pages loading js/main.js        : 16/30
+  => window.lockBody is undefined on 14/30 pages, including /svadebnye-torty/
+  js/nav.js guarded fallback (the in-repo precedent for degrading without main.js):
+      390| // immediately creates two simultaneous overlays + double lockBody() → scroll freeze.
+      497| // iOS-safe: только overflow:hidden, БЕЗ position:fixed (не смещаем контент)
+      498| if (typeof window.lockBody === 'function') {
+      499| window.lockBody();
+      501| body.style.overflow = 'hidden';
+      515| if (typeof window.unlockBody === 'function') {
+      516| window.unlockBody();
+      518| document.body.style.overflow = '';
+      707| if (typeof window.unlockBody === 'function') window.unlockBody();
+      739| document.body.style.overflow = '';
+      750| document.body.style.overflow = '';
+  => nav.js:497 comment says 'BEZ position:fixed' while the branch it guards calls
+     lockBody(), which sets position:fixed and top:-Y; its else-branch uses the same
+     inert `body.style.overflow='hidden'` idiom the consent dialog uses.
+
+----------------------------------------------------------------------------------------------------
+S6  TEST-SUITE CENSUS -- what is asserted about scroll position, and for which component
+----------------------------------------------------------------------------------------------------
+  tests/*.spec.js (top level)         : 24   <- CALIPER's '24 spec files'
+  tests/**/*.spec.js (recursive)      : 26   (+ ['tests/diagnostics/sw-https.spec.js', 'tests/diagnostics/webkit-sw-diagnostics.spec.js'])
+  tests/test_*.py contract files      : 23
+  assertions that mention scrollY inside an expect():
+    tests/back-to-top.spec.js                 :98    expected: Number(((1 - window.scrollY / total) * 100).toFixed(2)),
+    tests/back-to-top.spec.js                 :290   return { offset: Number(fill.style.strokeDashoffset), expected: Number(((1 - window.scrollY / total) * 100).toFixed(2)) 
+    tests/cart-accessibility.spec.js          :356   expect(await page.evaluate(() => window.scrollY)).toBeCloseTo(scrollBefore, 0);
+    tests/cart-accessibility.spec.js          :1114  expect(await page.evaluate(() => window.scrollY)).toBe(before);
+    tests/cart-accessibility.spec.js          :1121  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before);
+    tests/video-posters.spec.js               :921   expect(Math.abs((await page.evaluate(() => window.scrollY)) - scrollBefore)).toBeLessThanOrEqual(1);
+  => the suite DOES own the 'scroll position must not move' pattern -- for the CART drawer.
+     No spec asserts it for the consent dialog. CALIPER's 'never that window.scrollY stays
+     put' is true of consent but too broad of the suite; the precedent is copy-pasteable.
+  specs touching the consent overlay  : 6  ['tests/landing-smoke.spec.js', 'tests/layout-matrix.spec.js', 'tests/lcp-consent.spec.js', 'tests/protected-interactions.spec.js', 'tests/theme-smoke.spec.js', 'tests/video-posters.spec.js']
+
+----------------------------------------------------------------------------------------------------
+S7  ANCHOR STABILITY -- CALIPER measured at c02678a, HEAD is 025b9b2
+----------------------------------------------------------------------------------------------------
+  git diff c02678a..025b9b24 over the five governing files: EMPTY (byte-identical)
+  files 025b9b2 DID change (20): index.html, js/main.js, prigorody/_template.html, prigorody/gatchina/index.html, prigorody/kolpino/index.html, prigorody/krasnoe-selo/index.html, prigorody/kronshtadt/index.html, prigorody/kudrovo/index.html, prigorody/lomonosov/index.html, prigorody/murino/index.html, prigorody/pavlovsk/index.html, prigorody/peterhof/index.html, prigorody/pushkin/index.html, prigorody/sestroretsk/index.html, prigorody/shushary/index.html, prigorody/tosno/index.html, prigorody/vsevolozhsk/index.html, sw.js, tests/back-to-top.spec.js, tests/cart-accessibility.spec.js
+  => CALIPER's 'the identical probe at c02678a returns identical numbers' is supported
+     statically for the lock: none of the five files that govern it changed. Its MC-02
+     pixel geometry, however, depends on index.html + js/main.js + the suburb pages, all
+     of which DID change -- which is why the coverage re-measurement in S9 was needed.
+
+----------------------------------------------------------------------------------------------------
+S8  MC-03 GEO-CHIP CENSUS UNDER EIGHT EXPLICIT DEFINITIONS (68 / 56 / 40)
+----------------------------------------------------------------------------------------------------
+  _cities.csv rows: 14
+  first_geo_tags column populated on 0/14 rows (the hand-written chips live inside seo_geo_tags)
+  head phrases of the pattern-matching chips, with their frequency over 14 cities:
+    Бенто торт                   14  <- generated product chip (present in all 14 cities)
+    Детский торт                 14  <- generated product chip (present in all 14 cities)
+    Меренговый рулет             14  <- generated product chip (present in all 14 cities)
+    Павлова                      14  <- generated product chip (present in all 14 cities)
+    Торт на день рождения         4  <- hand-written chip, only in cities whose form is indeclinable
+    Торт на свадьбу               4  <- hand-written chip, only in cities whose form is indeclinable
+    Торты                         4  <- hand-written chip, only in cities whose form is indeclinable
+
+  per-city derivation of the prepositional form (from the hand-written «Торты в <city>» chip):
+    gatchina         ld_city(accusative)=Гатчину        hand-written(prepositional)=Гатчине          identical=False
+    kolpino          ld_city(accusative)=Колпино        hand-written(prepositional)=Колпино          identical=True
+    krasnoe-selo     ld_city(accusative)=Красное Село   hand-written(prepositional)=Красном Селе     identical=False
+    kronshtadt       ld_city(accusative)=Кронштадт      hand-written(prepositional)=Кронштадте       identical=False
+    kudrovo          ld_city(accusative)=Кудрово        hand-written(prepositional)=Кудрово          identical=True
+    lomonosov        ld_city(accusative)=Ломоносов      hand-written(prepositional)=Ломоносове       identical=False
+    murino           ld_city(accusative)=Мурино         hand-written(prepositional)=Мурино           identical=True
+    pavlovsk         ld_city(accusative)=Павловск       hand-written(prepositional)=Павловске        identical=False
+    peterhof         ld_city(accusative)=Петергоф       hand-written(prepositional)=Петергофе        identical=False
+    pushkin          ld_city(accusative)=Пушкин         hand-written(prepositional)=Пушкине          identical=False
+    sestroretsk      ld_city(accusative)=Сестрорецк     hand-written(prepositional)=Сестрорецке      identical=False
+    shushary         ld_city(accusative)=Шушары         hand-written(prepositional)=Шушарах          identical=False
+    tosno            ld_city(accusative)=Тосно          hand-written(prepositional)=Тосно            identical=True
+    vsevolozhsk      ld_city(accusative)=Всеволожск     hand-written(prepositional)=Всеволожске      identical=False
+
+  definition                                           total over 14 cities
+    A chips matching (в|во)+ld_city                    68
+    B chips matching literal 'в '+ld_city              64
+    C chips ending with ld_city (any prep)             69
+    E A and head phrase is delivery-ish                0
+    F A and ld_city != prepositional form              40
+    H all chips in seo_geo_tags                        125
+    I A and head phrase is one of the 4 generated products 56
+    J I and the city actually declines                 40
+
+  per-city detail:
+    city             A    F    I    J   
+    gatchina         4    4    4    4   
+    kolpino          7    0    4    0   
+    krasnoe-selo     4    4    4    4   
+    kronshtadt       4    4    4    4   
+    kudrovo          7    0    4    0   
+    lomonosov        4    4    4    4   
+    murino           7    0    4    0   
+    pavlovsk         4    4    4    4   
+    peterhof         4    4    4    4   
+    pushkin          4    4    4    4   
+    sestroretsk      4    4    4    4   
+    shushary         4    4    4    4   
+    tosno            7    0    4    0   
+    vsevolozhsk      4    4    4    4   
+  RECONCILIATION OF THE THREE PUBLISHED NUMBERS (they are three nested populations):
+    A = 68  pattern match '(в|во) + accusative city'. Over-counts by 12: in the four
+          indeclinable cities the hand-written CORRECT chips («Торты в Колпино», «Торт на
+          день рождения в Колпино», «Торт на свадьбу в Колпино») are string-identical to
+          the accusative, so a pattern match claims them.
+    I = 56  generated product chips only = 4 products x 14 cities. This is the
+          population that can be wrong at all.
+    J = 40  of those, the cities that actually decline (10 x 4). The other 16 sit in
+          Колпино/Кудрово/Мурино/Тосно, where accusative == prepositional, so they are
+          stylistic at most and cannot be grammar errors.
+    F = 40  same subset reached by comparing the two case forms instead of by head
+          phrase -- two independent derivations of the same number.
+    E = 0  no chip in seo_geo_tags has a delivery head noun, so CALIPER's withdrawn
+          false positives («Доставка в Гатчину» etc.) live in other columns, not here.
+
+----------------------------------------------------------------------------------------------------
+S9  RUNTIME RESULTS READ BACK FROM THE MIRRORED PROBE JSONs
+----------------------------------------------------------------------------------------------------
+  30-page census at 390x844, fresh profile, dialog auto-open (anvil-mc06b-scope.json)
+    route                    html overflow wheelD    pgDownD  lockBody  dialog%  rule source
+    /                        clip/visible  500       598      function  55.7     v20-fixes.css
+    /bento-torty/            hidden/auto   500       738      undefined 51.3     style#milovi-consent-fallback
+    /call/                   visible/visible 0         0        undefined 55.4     v20-fixes.css
+    /certificates/           visible/visible 0         0        undefined 50.3     v20-fixes.css
+    /detskie-torty/          hidden/auto   500       738      undefined 51.3     style#milovi-consent-fallback
+    /dostavka-i-oplata/      hidden/auto   500       738      undefined 51.3     style#milovi-consent-fallback
+    /gallery/                visible/visible 0         0        undefined 60.2     style#milovi-consent-fallback
+    /meringue-roll/          visible/visible 0         0        undefined 50.3     v20-fixes.css
+    /o-konditere/            hidden/auto   500       738      undefined 51.3     style#milovi-consent-fallback
+    /otzyvy/                 hidden/auto   500       738      undefined 51.3     style#milovi-consent-fallback
+    /prigorody/              clip/visible  0         612      undefined 55.7     v20-fixes.css
+    /prigorody/gatchina/     clip/visible  500       598      function  55.7     v20-fixes.css
+    /prigorody/kolpino/      clip/visible  500       598      function  55.7     v20-fixes.css
+    /prigorody/krasnoe-selo/ clip/visible  500       598      function  55.7     v20-fixes.css
+    /prigorody/kronshtadt/   clip/visible  500       598      function  55.7     v20-fixes.css
+    /prigorody/kudrovo/      clip/visible  500       598      function  55.7     v20-fixes.css
+    /prigorody/lomonosov/    clip/visible  500       598      function  55.7     v20-fixes.css
+    /prigorody/murino/       clip/visible  500       598      function  55.7     v20-fixes.css
+    /prigorody/pavlovsk/     clip/visible  500       598      function  55.7     v20-fixes.css
+    /prigorody/peterhof/     clip/visible  500       598      function  55.7     v20-fixes.css
+    /prigorody/pushkin/      clip/visible  500       598      function  55.7     v20-fixes.css
+    /prigorody/sestroretsk/  clip/visible  500       598      function  55.7     v20-fixes.css
+    /prigorody/shushary/     clip/visible  500       598      function  55.7     v20-fixes.css
+    /prigorody/tosno/        clip/visible  500       598      function  55.7     v20-fixes.css
+    /prigorody/vsevolozhsk/  clip/visible  500       598      function  55.7     v20-fixes.css
+    /privacy/                hidden/auto   500       738      undefined 60.2     style#milovi-consent-fallback
+    /svadebnye-torty/        hidden/auto   500       738      undefined 51.3     style#milovi-consent-fallback
+    /tort-na-den-rozhdeniya/ hidden/auto   500       738      undefined 51.3     style#milovi-consent-fallback
+    /tort-s-dostavkoy/       hidden/auto   500       738      undefined 51.3     style#milovi-consent-fallback
+    /zakazat-tort-spb/       hidden/auto   500       738      undefined 51.3     style#milovi-consent-fallback
+
+    lock HOLDS on 4/30 : /call/, /certificates/, /gallery/, /meringue-roll/
+    lock FAILS on 26/30
+    dialog area as % of the 390x844 viewport: min=50.3 max=60.2  (CALIPER MC-02 claims 51-65%)
+
+  coverage by width on the two deep-measured routes (dialog area as % of viewport):
+    /svadebnye-torty/    320px=56.9%, 390px=51.3%, 768px=31.6%, 1440px=16.0%
+      elementFromPoint at 40% height, 390px: div.mc-consent-overlay.is-open
+    /                    320px=61.5%, 390px=55.7%, 768px=50.9%, 1440px=16.0%
+      elementFromPoint at 40% height, 390px: div.mc-consent-overlay.is-open
+
+  CALIPER's stated working fix applied literally (body{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden}):
+    route                  wheel     pgDown    scrollBy  scrollY     docHeight   jumped to top
+    /prigorody/            0         0         0         600->0      2709->844   True
+    /                      0         0         0         600->0      12039->844  True
+    /gallery/              0         0         0         600->0      6443->844   True
+    /svadebnye-torty/      0         0         0         600->0      14374->844  True
+
+  ANVIL variant (keep the class on body, mirror it onto <html>, add html.mc-consent-open{overflow:hidden}):
+    route                  shipped w/pgDn variant w/pgDn | posKept docH    bodyPos  nav still scrollBy  html overflow
+    /svadebnye-torty/      500/738       0/0           | True    14374   static   n/a       500       hidden/auto -> hidden/hidden
+    /                      500/598       0/0           | True    12708   static   hidden(pe=none) 500       clip/visible -> hidden/hidden
+    /prigorody/            0/612         0/0           | True    2709    static   hidden(pe=none) 500       clip/visible -> hidden/hidden
+    /gallery/              0/0           0/0           | True    6443    static   n/a       500       visible/visible -> hidden/hidden
+    /bento-torty/          500/738       0/0           | True    9412    static   n/a       500       hidden/auto -> hidden/hidden
+
+  overscroll-behavior counterfactual (is mc-2026.css:582 the proximate wheel blocker?):
+    route                  mainJs   shipped   bodyOS=a  +htmlOS=a +PE off   restored pgDown
+    /prigorody/            NO       0         500       500       500       0        612
+    /                      yes      500       500       500       500       500      598
+    /prigorody/gatchina/   yes      500       500       500       500       500      598
+    /svadebnye-torty/      NO       500       500       500       500       500      738
+
+  nav-sheet generalisation (nav.js fallback path, consent pre-denied):
+    /prigorody/          lockBody=undefined bodyInlineOverflow=hidden  bodyPos=static  wheel over backdrop=500   pgDown=0     positionRestored=False
+    /meringue-roll/      lockBody=undefined bodyInlineOverflow=hidden  bodyPos=static  wheel over backdrop=0     pgDown=0     positionRestored=True
+    /                    lockBody=function  bodyInlineOverflow=hidden  bodyPos=fixed   wheel over backdrop=0     pgDown=0     positionRestored=True
+
+----------------------------------------------------------------------------------------------------
+S10  RESIDUALS AND BOUNDARIES -- what this pass does NOT settle
+----------------------------------------------------------------------------------------------------
+  1. /prigorody/ blocks the wheel (0) while / and /prigorody/gatchina/ do not (+500),
+     although all three measure identically on html overflow (clip/visible),
+     overscroll-behavior-y (none/none), body overflow (hidden) and body position
+     (static). Setting body overscroll-behavior-y:auto unblocks /prigorody/ (0 -> 500)
+     and restoring it re-blocks (500 -> 0), so the declaration is the proximate cause
+     THERE; why the same declaration does not block the other two pages is not isolated.
+     The only structural difference is that /prigorody/ does not load js/main.js.
+     This does not affect any verdict: PageDown scrolls the document behind the open
+     modal on all three (+612 / +598 / +598).
+  2. Wheel events on the open dialog are passive (event.cancelable === false in every
+     captured wheel), so no script could block them; the failure is CSS-only. No
+     wheel/touchmove preventDefault exists in js/consent-analytics.js -- its only
+     preventDefault calls are Escape (:557) and the Tab focus trap (:415/:425/:428).
+  3. The 4 pages where the lock holds (/call/, /certificates/, /gallery/,
+     /meringue-roll/) hold it by accident: they are the only built pages that link
+     neither css/style.css nor css/mc-2026.css, so html computes to visible/visible
+     and the body's overflow propagates to the viewport. Any change to their
+     stylesheet set silently breaks the lock there too.
+  4. Not re-measured at c02678a (would need a second build); S7 settles the lock half
+     statically instead, and the coverage half is re-measured at HEAD in S9.
+  5. Touch scrolling (real finger drag) was not measured -- headless Chromium wheel and
+     keyboard only. `touch-action` computes to `auto` on html, and body
+     `overscroll-behavior-y:none` is present on the 16 mc-2026.css pages, so the touch
+     path may differ from the wheel path on those pages.
+  6. School half of the Cake<->School aria-modal inversion: no School clone in this
+     environment, so only the Cake side is witnessed here (aria-modal="true" on
+     #mc-consent-dialog, role=dialog, on all 30 pages).
+
+generated by raw/wave18crosscheck.py at anchor Павлова

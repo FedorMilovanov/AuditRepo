@@ -1,0 +1,139 @@
+{
+ "anchor": "025b9b2 local _site",
+ "question": "PROBIT wave 10: does the v20-faq-fix.js shim really give the homepage FAQ items role/tabindex/aria-expanded, and do the answers open on click and on Enter?",
+ "home": {
+  "beforeShimTick": {
+   "items": 9,
+   "questions": 9,
+   "answers": 9,
+   "answersVisible": 0,
+   "qWithRoleButton": 9,
+   "qWithTabindex0": 9,
+   "qWithAriaExpanded": 9,
+   "qAriaExpandedValues": [
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "itemCarryingRole": 0,
+   "itemCarryingTabindex": 0,
+   "itemCarryingAriaLabel": 0,
+   "openItems": 0,
+   "cbFaqExported": "function",
+   "detailsOnPage": 0
+  },
+  "afterLoad": {
+   "items": 9,
+   "questions": 9,
+   "answers": 9,
+   "answersVisible": 0,
+   "qWithRoleButton": 9,
+   "qWithTabindex0": 9,
+   "qWithAriaExpanded": 9,
+   "qAriaExpandedValues": [
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "itemCarryingRole": 0,
+   "itemCarryingTabindex": 0,
+   "itemCarryingAriaLabel": 0,
+   "openItems": 0,
+   "cbFaqExported": "function",
+   "detailsOnPage": 0
+  },
+  "afterClick": {
+   "items": 9,
+   "questions": 9,
+   "answers": 9,
+   "answersVisible": 1,
+   "qWithRoleButton": 9,
+   "qWithTabindex0": 9,
+   "qWithAriaExpanded": 9,
+   "qAriaExpandedValues": [
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "itemCarryingRole": 0,
+   "itemCarryingTabindex": 0,
+   "itemCarryingAriaLabel": 0,
+   "openItems": 1,
+   "cbFaqExported": "function",
+   "detailsOnPage": 0
+  },
+  "firstAnswerText": {
+   "text": "Доставка возможна по Санкт-Петербургу и пригородам, в том числе в Пушкин, Петергоф, Гатчин",
+   "height": 39,
+   "maxHeight": "200px"
+  },
+  "afterEnterOnSecond": {
+   "items": 9,
+   "questions": 9,
+   "answers": 9,
+   "answersVisible": 1,
+   "qWithRoleButton": 9,
+   "qWithTabindex0": 9,
+   "qWithAriaExpanded": 9,
+   "qAriaExpandedValues": [
+    "false",
+    "true",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "itemCarryingRole": 0,
+   "itemCarryingTabindex": 0,
+   "itemCarryingAriaLabel": 0,
+   "openItems": 1,
+   "cbFaqExported": "function",
+   "detailsOnPage": 0
+  },
+  "focusedElement": {
+   "tag": "DIV",
+   "cls": "cb-faq-q",
+   "role": "button",
+   "tabindex": "0",
+   "ariaExpanded": "true"
+  }
+ },
+ "detailsPage": {
+  "beforeClick": {
+   "details": 5,
+   "open": 0,
+   "summaries": 5,
+   "answers": 5,
+   "answersVisible": 5,
+   "cbFaqItems": 0,
+   "firstSummaryText": "Сколько весит бенто-торт?"
+  },
+  "afterClick": {
+   "details": 5,
+   "open": 1,
+   "answers": 5,
+   "answersVisible": 5
+  }
+ }
+}
