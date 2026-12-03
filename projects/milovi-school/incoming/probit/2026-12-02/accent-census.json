@@ -1,0 +1,112 @@
+{
+ "anchor": "Milovi_School@9a0b52e6",
+ "method": "Latin-script tokens in src/data/{deepContents,canonArticles,historyArticles}.ts; slug/URL/attribute material stripped; NFD-normalised base form; ascii-diacritic test on the surface form",
+ "totals": {
+  "accentedOccurrences": 1004,
+  "unaccentedOccurrences": 214,
+  "shareUnaccented": 0.176
+ },
+ "perTerm": [
+  {
+   "term": "crème",
+   "accented": 262,
+   "plain": 6,
+   "variant": "créme×1 (wrong accent)"
+  },
+  {
+   "term": "pâte",
+   "accented": 132,
+   "plain": 15,
+   "variant": null
+  },
+  {
+   "term": "pâtisserie",
+   "accented": 96,
+   "plain": 11,
+   "variant": null
+  },
+  {
+   "term": "goût",
+   "accented": 54,
+   "plain": 12,
+   "variant": null
+  },
+  {
+   "term": "académie",
+   "accented": 49,
+   "plain": 12,
+   "variant": null
+  },
+  {
+   "term": "pâtissier",
+   "accented": 51,
+   "plain": 4,
+   "variant": null
+  },
+  {
+   "term": "wikipédia",
+   "accented": 26,
+   "plain": 22,
+   "variant": "brand: both acceptable"
+  },
+  {
+   "term": "praliné",
+   "accented": 25,
+   "plain": 4,
+   "variant": null
+  },
+  {
+   "term": "gâteau",
+   "accented": 27,
+   "plain": 1,
+   "variant": null
+  },
+  {
+   "term": "feuilletée",
+   "accented": 23,
+   "plain": 4,
+   "variant": null
+  },
+  {
+   "term": "détrempe",
+   "accented": 22,
+   "plain": 3,
+   "variant": "détrempé×2 (different word)"
+  },
+  {
+   "term": "œufs",
+   "accented": 10,
+   "plain": 4,
+   "variant": "oeufs"
+  },
+  {
+   "term": "montélimar",
+   "accented": 2,
+   "plain": 9,
+   "variant": null
+  },
+  {
+   "term": "génin",
+   "accented": 1,
+   "plain": 10,
+   "variant": null
+  },
+  {
+   "term": "spéculoos",
+   "accented": 2,
+   "plain": 4,
+   "variant": null
+  },
+  {
+   "term": "napoléon",
+   "accented": 2,
+   "plain": 4,
+   "variant": null
+  }
+ ],
+ "articlesWithBothFormsOfSameTerm": 28,
+ "citationLinesUnaccented": 19,
+ "citationLinesNamingAFrenchTerm": 20,
+ "structuralCause": "deepContents.ts prose is rich in diacritics (1,004 accented occurrences); the source/citation blocks appended as '- Author — dish' lines are typed without them (19 of 20 such lines). Two files therefore disagree about the same words.",
+ "notClaimed": "Accent omission is not an error in every context: 'Patisserie des Reves' and 'Academie du Gout' are proper names whose house styling may be unaccented; Wikipedia/Wikipédia is a brand. The finding is the inconsistency inside one article, not a rule that all French must be accented."
+}

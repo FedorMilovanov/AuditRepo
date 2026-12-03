@@ -1,0 +1,44 @@
+# PROBIT — Milovi Cake intake index, 2026-12-02
+
+Anchor `Milovi_Cake@025b9b24` (= live `release.json`) unless a file states otherwise. One row per
+artefact, in the order the waves ran. Everything here is evidence; **nothing here is a MASTER row** —
+`verified/MASTER_BUG_MATRIX.md` and `WORK_QUEUE.md` were not edited by this agent.
+
+| # | file | what it establishes | verdict |
+|---|---|---|---|
+| 1 | `REPORT.md` | Cart unreachable at the top of 15 pages; Product/Offer asymmetry (25 nodes, 14 per-kg without `offers` by contract); hours split; gallery filters/video/CDN behaviour; media gate hides 3 files | **defects** |
+| 1b | `REPORT.md` §2 | School hardcoded 158 in JSON-LD; `StatsBar` 100 %; VCM index shape; two gate modules without `__main__` | candidates |
+| 2 | `NOTES-WAVE2.md` | Raw numbers behind wave 2, plus the do-not-reuse list | raw data |
+| 3 | `WAVE3-runtime.md` | 252-state breakpoint table: `#cartBtn` 34×30 on all 7 desktop widths, 0×0 below 769; 0 horizontal overflow; sitemap/robots/inbound links | **defects** |
+| 4 | `WAVE4-cross-repo.md` | Claims vs artefacts: no `aggregateRating` anywhere, 5 certificates = 5, six prices with no drift, 101/101 FAQ answers visible; VCM op-index measured | **negatives** |
+| 5 | `WAVE5-reviews.md` | 8 review cards, **40/40 five stars**, 4 undated, Яндекс dates out of order, identical on 15 pages; suburb stories refuted as templated | **defect** |
+| 6 | `WAVE6-gallery-responsive.md` | `/gallery/` double-fetches the hero (AVIF preload + WebP paint), 0 `srcset`/`sizes`, 706 KB images on mobile | **defect** |
+| 7 | `WAVE7-form-validation.md` | Phone rule `length < 11`: rejects a correct 10-digit number, accepts `00000000000`; two copies, no test | **defect** |
+| 8 | `WAVE8-consent.md` | Consent gate verified real (0 requests before a choice); `privacy/` prints a last-updated date five weeks older than the file | **defect (small)** |
+| 9 | `WAVE9-alt-and-counters.md` | 0 of 236 images missing `alt`; the one `alt=""` exception is `/gallery/`'s deliberate LCP card; counters say «0 фото» for 44 items | **defect (small)** |
+| 10 | `WAVE10-a11y-structure.md` | 0 heading jumps, 0 dangling `aria-*`, 77 labelled dialogs; homepage FAQ shows **0 of 9 answers without JS** while 51 `<details>` elsewhere need none | **defect** |
+| 11 | `WAVE11-calculator.md` | Calculator, minimums, arithmetic and cart handoff all agree with the price table; only the `~` marker is arbitrary | **negative + nit** |
+| 12 | `WAVE12-call-page.md` | `/call/` is `noindex,nofollow`, unreachable from 30 pages, 6 visible words, 0 chat links — while its head promises a catalogue | **decision, not a bug** |
+
+Machine-readable censuses beside them: `reviews-census.json`, `gallery-responsive-census.json`,
+`form-validation-census.json`, `consent-census.json`, `alt-census.json`, `a11y-structure-census.json`,
+`calculator-census.json`, `call-page-census.json`. Screenshots `01`–`12` are the visual witnesses named in the files that use them.
+
+## The four things this intake refutes (do not re-report)
+
+1. **Perf budget is met** — `/` LCP 1700 ms, `/meringue-roll/` 1376 ms, `/prigorody/gatchina/` 1428 ms
+   on gzip `:8081`, 390×844 DPR2, Slow-4G, CPU×4, median of 3. My own earlier 4188 ms figure came
+   from the **uncompressed** mirror and was wrong; it is withdrawn in `REPORT.md` §6.
+2. **Duplicate stylesheets** — the "same sheet loaded twice" suspicion does not survive the network log.
+3. **The 641–768 px touch-target "gap"** — a later CSS layer re-applies the 44 px floor at 641/700/768;
+   geometry alone without `getComputedStyle` produced that false positive.
+4. **Templated suburb stories** — 14 pages, 14 distinct ~163-word texts; the 0.56–0.58 n-gram overlap is
+   delivery/filling/contact boilerplate plus the review module.
+
+## Boundaries that apply to every file here
+
+- Lab measurements only; no field data, no analytics readback.
+- Shell egress to `*.milovicake.ru` closed mid-session, so no live re-read after wave 1; the close-out
+  recheck in `README.md` relies on the public API plus the successful live-proof deploy run and is
+  labelled as weaker than a snapshot.
+- No Product file was modified, no provider was written, no PR outside AuditRepo was touched.
