@@ -47,5 +47,35 @@
  },
  "claim_boundary": "Measured in Chromium 153 via a real wheel event, a real PageDown key and scrollBy, at two anchors. Keyboard and wheel are exactly what a visitor uses; nothing here depends on an unusual API. Not tested on Firefox/WebKit or on a physical device.",
  "promoted": "This started as a correction inside MC-02 and is now the standalone row CALIPER-MC-06. Reason: MC-02 is classified NECESSARY IMPROVEMENT / CRO hypothesis (should the modal auto-open at all?), which is an owner question. A scroll lock that does not lock is a defect with a one-line fix and no product judgement required. Keeping it inside a hypothesis row under-classified it and meant it would be triaged as 'optional polish'.",
- "classification": "BUG + SYSTEM ROOT (test asserts the class, not the behaviour)"
+ "classification": "BUG + SYSTEM ROOT (test asserts the class, not the behaviour)",
+ "the_fix_i_first_proposed_does_not_work": {
+  "proposal": "html.mc-consent-open{overflow:hidden}",
+  "why_it_fails": "The class is attached to document.body (js/consent-analytics.js:482), never to document.documentElement. html.mc-consent-open therefore matches nothing.",
+  "measured": "Applied the rule at runtime and re-ran the probe at 390x844 on /svadebnye-torty/: wheel +500, PageDown +738, scrollBy +500 - byte-identical to baseline. htmlOy stayed 'auto', htmlClass stayed ''.",
+  "lesson": "A fix that is never executed looks exactly like a fix that works when neither is run. I proposed this without testing it; testing it took one browser launch."
+ },
+ "fix_candidates_measured": [
+  {
+   "rule": "html.mc-consent-open{overflow:hidden}",
+   "result": "INERT - wheel +500 / PageDown +738 / scrollBy +500 (unchanged)",
+   "verdict": "rejected, selector never matches"
+  },
+  {
+   "rule": "body.mc-consent-open{position:fixed;inset:0;width:100%;overflow:hidden}",
+   "result": "wheel 0 / PageDown 0 / scrollBy 0",
+   "verdict": "WORKS - recommended"
+  },
+  {
+   "rule": "body.mc-consent-open{position:fixed;top:0;left:0;right:0;width:100%;overflow:hidden}",
+   "result": "wheel 0 / PageDown 0 / scrollBy 0",
+   "verdict": "WORKS - equivalent"
+  },
+  {
+   "rule": "remove html{overflow-x:hidden}",
+   "result": "not tested, not recommended",
+   "verdict": "this would restore propagation and make body{overflow:hidden} work, but at the cost of whatever horizontal-overflow protection html{overflow-x:hidden} is providing site-wide"
+  }
+ ],
+ "caveat_of_the_working_fix": "position:fixed on the body collapses the document to viewport height, so on close the page returns to the top. Companion code needed: capture window.scrollY before adding the class, restore it with window.scrollTo(0, y) after removing it. Two short statements, and without them the fix trades 'scrolls when it should not' for 'loses your position'.",
+ "recommended_fix": "body.mc-consent-open{position:fixed;inset:0;width:100%;overflow:hidden} plus scroll-position capture/restore around the class toggle."
 }
