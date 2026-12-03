@@ -88,7 +88,17 @@ Running the rule explicitly on every one of the 168 routes gives this:
 | Canon act-transition links | «ACTE I / ACTE II / LA SIGNATURE ↓» | «Перейти к акту II: LA SIGNATURE» | 1 (2 nodes) | `CanonExperience.tsx:345` |
 | Canon work cards (15) | order number + title + subtitle | «Открыть разбор: Saint-Honoré» | 1 (15 nodes) | `CanonExperience.tsx:167` |
 
-The two high-frequency ones matter most: a speech-input user who says «Поиск» or «Ссылка» does not reach these controls, on essentially every page of the site. The Canon cards are a weaker case — the work name is inside the name, only the order number and subtitle are not.
+**What the success criterion actually requires, stated precisely.** SC 2.5.3 asks that the accessible name **contain** the visible text. It does not require the two to be identical, and it is not violated merely because extra words are added. Measured word by word:
+
+| Control | Visible | Name | Whole visible string inside the name? | Speech user says… | Reachable? |
+|---|---|---|---|---|---|
+| Header search | «Поиск ⌘K» | «Открыть поиск» | no (the keycap breaks it) | «Поиск» | **yes** — «поиск» is in the name |
+| Article copy-link | «ссылка» | «Скопировать ссылку» | no | «ссылка» | **yes** — the same word, different inflection |
+| Canon act transition | «ACTE I» | «Перейти к акту II: LA SIGNATURE» | no | «Акт первый» | **no** — «acte» appears nowhere in the name |
+
+So the two sitewide instances are **technical** failures of the string-containment requirement, not practical barriers for a speech-input user: they are driven by extra decoration (`⌘K`) or an inflection («ссылка» → «Ссылку»), and the user's spoken word still lands. Only the Canon act transitions are a real mismatch, where the visible «ACTE I» and the target «акт II» disagree. The Canon cards are weaker still: the work name is inside the name; only the order number and the subtitle are not.
+
+This does not make the finding go away — the criterion is mechanical and these do fail it — but it does change severity, and I would rather state that than let the earlier sentence imply a blocked control that a user cannot reach.
 
 Conversely, the header Milovi Cake link («Milovi Cake →» / «Перейти на основной сайт Milovi Cake») is **not** a violation: the visible text is a substring of the name. It is recorded as an observation, not a defect.
 
