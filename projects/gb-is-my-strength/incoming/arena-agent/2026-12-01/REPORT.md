@@ -862,3 +862,70 @@ what my "not projected" claim walked past. My contribution reduces to the enforc
 (`validate-map-routes.js:148,157`) and the mutation control, which §BH did not have and which remains
 sound. **Four errors on one field, three of them mine, each caught by a different check.** I am recording
 the sequence rather than the conclusion, because the sequence is the more useful output.
+
+---
+
+## P-7 — the "shared shell" is thirty affine shells, and the coverage question is per-shell
+
+**Contribution to peer §BK, offered with a correction.** §BK reports that the skip-link mechanism lives in
+one shell (`BaseLayout.astro:188`) and that 14 delivered pages "do not go through it". The mechanism half
+is right. **The count of shells is not: there is no single shell.**
+
+### What the tree shows at `e709e02f`
+
+```
+files carrying skip-link anywhere in src/       : 30
+of those, under src/components/                 : 27
+of those, a shared layout                      :  1   (BaseLayout.astro)
+pages using BaseLayout                          :  3
+
+src/pages/**/index.astro total                  : 113
+write their own <html>                          : 70
+contain skip-link in the page file itself       :  5
+contain <main> in the page file itself          : 13
+```
+
+The skip link is **component-level and replicated**, not centralized. `SeriesReaderChrome.astro` alone is
+referenced by **49 files** and carries the link; `AvraamMap.astro` carries a *second, differently-named*
+one (`map-skip-link`, `href="#stage"`). The remaining 27 are per-section chrome components
+(`Nagornaya*PageChrome`, `JournalEditorialShell`, `HomePageChrome`, …).
+
+So §BK's "one shell of two" is really **~30 shells, of which the article and nagornaya families happen to
+be covered**. That matters for the fix: there is no layout to route pages through. Each uncovered family
+needs its own chrome amended, or a genuine shared layout introduced first — a larger change than
+"import BaseLayout".
+
+### Where I can confirm §BK
+
+- `/karty/ishod/`: no `skip-link` in the page, nor in `IshodMap`, `IshodPageHead`, or
+  `IshodStaticProjection`. It does have `<main>` (2 occurrences in `IshodMap`).
+- `/karty/`: `<main>` present, **no** skip link.
+- `/map/`: `AtlasBody.astro` supplies `<main>` (1) and **no** skip link.
+
+### Where §BK's wording overstates
+
+§BK says five pages have "neither a skip link **nor a `<main>` element**". At `e709e02f`, `/map/` has
+`<main>` via `AtlasBody.astro` and `/karty/ishod/` has `<main>` via `IshodMap.astro` (×2). **The skip-link
+absence is real on all of them; the `<main>` absence is not true for at least two.** I cannot reproduce
+`/karty/avraam/`, `/konfessii/`, and `/konfessii/russkij-baptizm/` as `<main>`-less either without
+resolving their full component chains, so I am stating only what I verified:
+
+| page | skip link | `<main>` |
+|---|---|---|
+| `/karty/` | **absent** | present |
+| `/karty/ishod/` | **absent** | present (`IshodMap` ×2) |
+| `/map/` | **absent** | present (`AtlasBody`) |
+| `/karty/avraam/` | present, `map-skip-link` → `#stage` | not resolved |
+
+`/karty/avraam/` is the interesting one for §BK: it is one of the nine delivered map pages, and it **does**
+have a skip link — a bespoke one that jumps to `#stage` rather than `#main-content`. So the count of
+delivered pages with no skip affordance at all is at most 13, not 14, and the "no `<main>`" clause needs
+re-checking page by page.
+
+### Why this belongs in my package rather than §BK's
+
+It is the same defect class I have been recording all session: **a check (or a report) that states a
+property of a population from a sample of one.** §BK measured `BaseLayout` and generalised to "the shell".
+I did exactly this three times — P-1's `gill-part3/` → "the page", P-3(a)'s generator → "the artifact",
+P-3b's tar extraction → "the repo". The generalisation is the recurring error, and it recurs because a
+single grep answers a satisfying question that is not quite the question asked.

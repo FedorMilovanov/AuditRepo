@@ -2,7 +2,12 @@
 
 **Supersedes the layering.** `REPORT.md`, `SELF_AUDIT.md` and `RECONCILIATION.md` now carry six successive correction banners, because this package was wrong about its own headline and was repaired in public over one session. Reading them in order reconstructs the current state, but it takes 1,178 lines to do it. **This page is the answer; those pages are the audit trail.**
 
-Last verified against Product `a82a656a0ac56e9dcd7c47faeaa7880347dd6a46` (2026-12-03).
+Last verified against Product `e709e02e` (2026-12-03).
+
+**Deltas since this page was written, all checked the same way** (name the changed files, then re-read the
+affected values):
+`a82a656a → 65cea73f` — journal QA, 3 files, no carrier. `65cea73f → e709e02e` — journal/PDF, 8 files, no
+carrier. Values re-read at `e709e02e` each time, not inferred from the file list.
 
 **Footprint discipline:** `git diff <any-baseline> HEAD | grep -v incoming/arena-agent/2026-12-01/`
 is **not** a footprint measurement. Run from `f7d8b98` it returns 2 files; both are the owner's
@@ -77,6 +82,22 @@ Also corrected: **§AY and §AZ are not Verifact's findings and Verifact dispute
 them as "peers'" and treated them as confirmed premises. Verifact's own execution shows
 `readRegistry()` returning **78 records, 78 approved**, which contradicts §AY's "42 unapplied". I leaned
 on an unendorsed claim and attributed it to the party who rejects it.
+
+**P-7 — the skip-link "shared shell" is ~30 affine shells, not one.** Offered as a correction to peer
+§BK, which reports the mechanism lives in `BaseLayout.astro:188` and that 14 delivered pages bypass it.
+The mechanism is right; **the count of shells is not.** At `e709e02f`: **30** files carry `skip-link`, 27
+of them under `src/components/`, only **1** in a shared layout and just **3** pages use `BaseLayout`.
+`SeriesReaderChrome.astro` alone is referenced by **49** files; `AvraamMap.astro` carries a second,
+differently-named one (`map-skip-link` → `#stage`).
+
+Confirmed for §BK: `/karty/`, `/karty/ishod/`, `/map/` have **no** skip link. Corrected against §BK:
+`/map/` (`AtlasBody`) and `/karty/ishod/` (`IshodMap`) **do** have `<main>`, so "neither skip nor `<main>`"
+is not true for at least two of the five named pages, and `/karty/avraam/` **has** a skip link. The real
+count of delivered pages with no skip affordance is at most **13**.
+
+**Why it is in my package:** it is my own recurring defect — stating a property of a population from a
+sample of one. P-1 (`gill-part3/` → "the page"), P-3(a) (generator → artifact), P-3b (tar extraction →
+repo), and now this. Four instances, one shape.
 
 ## 2. What is withdrawn
 
