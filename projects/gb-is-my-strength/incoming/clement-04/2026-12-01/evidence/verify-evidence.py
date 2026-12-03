@@ -466,6 +466,32 @@ def check_handoff_matches_evidence(errors):
                 fail(f'{label}: ahead / behind disagrees with branch-position.json '
                      f"({bp.get('ahead')} / {bp.get('behind')})", errors)
 
+    am_path = HERE / 'author-meta-census.json'
+    if not am_path.is_file():
+        fail('author-meta-census.json: missing, so the C4-13 count is quoted from an older, '
+             'narrower grep', errors)
+    else:
+        am = json.loads(am_path.read_text(encoding='utf-8'))
+        rows_tbl = json.loads((HERE / 'admission-table.json').read_text(encoding='utf-8'))['rows']
+        row = next((x for x in rows_tbl if x['id'] == 'C4-13'), None)
+        if row is None:
+            fail('admission table has no C4-13 row', errors)
+        else:
+            # The row also mentions the old, wrong count in its history note, so the gate
+            # reads the emphasised headline number instead of "any number on the line".
+            m = re.search(r'\*\*(\d+) файл', row.get('what', ''))
+            if m is None:
+                fail('C4-13 row states no file count at all', errors)
+            elif int(m.group(1)) != am.get('files_without_role'):
+                fail(f"C4-13 row claims {m.group(1)} files without a role, the census says "
+                     f"{am.get('files_without_role')}", errors)
+        rep = (INTAKE / 'REPORT.md').read_text(encoding='utf-8')
+        sect = rep[rep.find('### 14.12'):rep.find('### 14.11')]
+        for value in (am.get('occurrences'), am.get('files_without_role')):
+            if not has_number(sect, value):
+                fail(f'REPORT.md §14.12 does not carry the author-meta census number '
+                     f'{value}', errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None

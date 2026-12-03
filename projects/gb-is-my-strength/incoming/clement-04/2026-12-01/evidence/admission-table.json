@@ -124,7 +124,7 @@
   },
   {
    "id": "C4-13",
-   "what": "`pagefind-meta=\"author\"` без роли: 8 файлов-поверхностей, не один маршрут",
+   "what": "`data-pagefind-meta=\"author\"` без роли: **12 файлов**, из них 2 шаблона (`ArticleLayout`, `SeriesArticleLayout`) и страница об авторе; прежние «8 файлов» были занижены",
    "locator": "`src/pages/articles/lot-i-sodom/index.astro:27`",
    "tier": "T1",
    "bucket": "**новый кандидат**",

@@ -30,7 +30,7 @@
 | C4-04 | `GBS-QUOTE-IN-LAW-GRAMMAR` | «и поскольку во законе нет Христа» — невалидная конструкция, искажающая цитату | `KakMenyaetsyaBody.astro:55` | совпадение с корпусом либо сноска |
 | C4-06 | `GBS-WHITBY-NAME-TWO-SPELLINGS` | Два написания имени Уитби в двух файлах одного маршрута | `GillPart4ArticleBody.astro` / `GillPart4HeaderHero.astro` | одно написание либо алиас |
 | C4-10 | `GBS-TOC-ITEMS-NOT-SECTIONS` | Пункты оглавления не соответствуют разделам («Коротко», пункт 01) | `NagornayaChast4*` | соответствие пунктов разделам |
-| C4-13 | `GBS-PAGEFIND-AUTHOR-WITHOUT-ROLE` | Автор в поисковой карточке без роли/контекста | `LotPageHead.astro` | роль есть либо поле удалено |
+| C4-13 | `GBS-PAGEFIND-AUTHOR-WITHOUT-ROLE` | Автор в поисковой карточке без роли — 12 файлов (2 шаблона, 3 страницы, 6 компонентов, страница об авторе) | `src/pages/articles/lot-i-sodom/index.astro:27`, `layouts/ArticleLayout.astro:198` | роль есть либо поле удалено |
 | C4-16 | `GBS-READING-TIME-CARRIER-DIVERGENCE` (имя предложено параллельно: при допущении слить с Gill-кандидатом, второй строки не заводить) (имя предложено #610/#613, в MASTER отсутствует) | «~8 мин» в карточке против 15 мин в серийных данных и в арифметике прогресса | `GillPart3ArticleBody.astro:649` | одно каноническое значение на маршрут |
 | C4-17 | `GBS-CHALMERS-DATE-CONFLICT` | «ок. 1855» при дате смерти 1847 | `SkrytyeIdolyBody.astro:119` | дата по внешнему локатору либо помета снята |
 | C4-18 | `GBS-SENTENCE-TRUNCATED-OTO` | Предложение обрывается на «продолжает Движение о том…» | `SerdceTeloBody.astro:29` | предложение завершено |

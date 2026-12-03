@@ -116,8 +116,8 @@
       "id": "C4-13",
       "action": "new",
       "proposed_id": "GBS-PAGEFIND-AUTHOR-WITHOUT-ROLE",
-      "text": "Автор в поисковой карточке без роли/контекста",
-      "locator": "`LotPageHead.astro`",
+      "text": "Автор в поисковой карточке без роли — 12 файлов (2 шаблона, 3 страницы, 6 компонентов, страница об авторе)",
+      "locator": "`src/pages/articles/lot-i-sodom/index.astro:27`, `layouts/ArticleLayout.astro:198`",
       "closure": "роль есть либо поле удалено"
     },
     {
