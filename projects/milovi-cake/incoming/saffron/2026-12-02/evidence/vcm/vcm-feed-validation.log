@@ -1,0 +1,28 @@
+milovi-feed-20260819-001 blockers= ['release_authorized=false', 'execution_authorized=false', 'provider_mutation_allowed=false'] payload= photo
+milovi-feed-20260820-001 blockers= ['release_authorized=false', 'execution_authorized=false', 'provider_mutation_allowed=false'] payload= photo
+milovi-feed-20260820-002 blockers= [] payload= photo
+milovi-feed-20260821-001 blockers= [] payload= photo
+milovi-feed-20260906-001 blockers= ['release_authorized=false', 'execution_authorized=false', 'provider_mutation_allowed=false'] payload= photo
+milovi-feed-20261106-001 blockers= [] payload= photo
+milovi-feed-20261107-001 retired_proven_never_send
+milovi-feed-20261107-002 blockers= [] payload= video
+milovi-feed-20261107-003 blockers= [] payload= photo
+milovi-feed-20261108-001 blockers= ['source_visual_rights_not_verified', 'historical_duplicate_reconciliation_pending'] payload= video
+milovi-feed-20261109-001 blockers= ['source_visual_rights_not_verified', 'historical_duplicate_reconciliation_pending'] payload= video
+milovi-feed-20261110-001 blockers= ['source_visual_rights_not_verified', 'historical_duplicate_reconciliation_pending'] payload= video
+milovi-feed-20261111-001 blockers= ['source_visual_rights_not_verified', 'historical_duplicate_reconciliation_pending'] payload= video
+milovi-feed-20261112-001 blockers= ['source_visual_rights_not_verified', 'historical_duplicate_reconciliation_pending'] payload= video
+milovi-feed-20261113-001 blockers= ['source_visual_rights_not_verified', 'historical_duplicate_reconciliation_pending'] payload= video
+milovi-feed-20261114-001 blockers= ['source_visual_rights_not_verified', 'historical_duplicate_reconciliation_pending'] payload= video
+milovi-feed-20261115-001 blockers= ['source_visual_rights_not_verified', 'historical_duplicate_reconciliation_pending'] payload= video
+milovi-feed-20261116-001 blockers= ['source_visual_rights_not_verified', 'historical_duplicate_reconciliation_pending'] payload= video
+milovi-feed-20261117-001 blockers= ['source_visual_rights_not_verified', 'historical_duplicate_reconciliation_pending'] payload= video
+milovi-feed-20261117-002 blockers= [] payload= photo
+milovi-feed-20261118-001 blockers= ['source_visual_rights_not_verified', 'historical_duplicate_reconciliation_pending'] payload= video
+milovi-feed-20261119-001 blockers= ['source_visual_rights_not_verified', 'historical_duplicate_reconciliation_pending'] payload= video
+milovi-feed-20261120-001 blockers= ['source_visual_rights_not_verified', 'historical_duplicate_reconciliation_pending'] payload= video
+milovi-feed-20261121-001 blockers= ['source_visual_rights_not_verified', 'historical_duplicate_reconciliation_pending'] payload= video
+milovi-feed-20261121-002 blockers= [] payload= photo
+milovi-feed-20261122-001 blockers= ['source_visual_rights_not_verified', 'historical_duplicate_reconciliation_pending'] payload= video
+milovi-feed-20261124-001 blockers= [] payload= video
+milovi-feed-20261125-001 blockers= [] payload= photo

@@ -1,0 +1,176 @@
+ANVIL — independent cross-check of PROBIT's AuditRepo-project findings (#631, projects/auditrepo)
+Target: PROBIT `projects/auditrepo/incoming/probit/2026-12-02/REPORT.md` + `repo-weight-census.json`
+        (branch arena/a5f1de8b-auditrepo; PROBIT's stated measurement anchor `fce630b`, base `5b59db0`)
+ANVIL method: own one-shot census `raw/repoweight.py` (git ls-tree -r -l + exact blob byte sizes;
+no checkout, no network, no build) run at THREE refs: `fce630b` (PROBIT's anchor), `c751b5b`
+(current origin/main), `0573dd7` (ANVIL HEAD). Raw output for the anchor-matched run is committed
+as `raw/anvil-repo-weight-census.json`.
+Result summary: PROBIT's substance CONFIRMS; five precision defects found, three of which change a
+number a synthesiser would quote. None of them weakens the finding — two strengthen it.
+
+=== 1. HEADLINE WEIGHT: confirmed, unit basis identified ===
+ANVIL exact measurement at fce630b:
+  tracked blobs      3 261          (PROBIT: 3 261  -> EXACT)
+  total bytes        150 612 193 B
+    = 150.61 decimal MB (10^6)      (PROBIT: "150.6 MB" -> EXACT in DECIMAL MB)
+    = 143.63 MiB      (2^20)
+So PROBIT's aggregate MB figures are decimal MB. Anyone re-measuring in MiB (du -sb, Python
+len()/1048576, git cat-file batch sizes) will get 143.6 and must not book a 7 MB discrepancy.
+
+Area table (files exact; MB shown both ways):
+  projects/gb-is-my-strength/incoming     1 249   66.99 MiB  =  70.24 dec MB   (PROBIT 70.2) EXACT
+  projects/gb-is-my-strength/verification   177   37.41 MiB  =  39.23 dec MB   (PROBIT 39.2) EXACT
+  projects/gb-is-my-strength/archive        647   12.07 MiB  =  12.66 dec MB   (PROBIT 12.7) EXACT
+  references                                 74    9.10 MiB  =   9.54 dec MB   (PROBIT 9.5)  EXACT
+  projects/milovi-cake/incoming              16    6.27 MiB  =   6.57 dec MB   (PROBIT 6.6)  EXACT
+  projects/gb-is-my-strength/reverify       431    4.62 MiB  =   4.84 dec MB   (PROBIT 4.8)  EXACT
+By type: .png 293 files 106.51 MiB = 111.7 dec MB (74.2%) EXACT; .md 2 139 / 17.7 EXACT;
+.zip 3 / 6.1 EXACT. PROBIT's "a screenshot archive that happens to contain markdown" reproduces.
+
+=== 2. PROJECT CONCENTRATION: PROBIT UNDERSTATED IT (84% -> 87.7%) ===
+PROBIT: "One project — gb-is-my-strength — holds 126.9 MB of 150.6 MB (84 %)".
+ANVIL: 126.9/127.0 dec MB is the sum of ONLY the four gb areas listed in their table
+(incoming 70.24 + verification 39.23 + archive 12.66 + reverify 4.84 = 126.97, 84.3%).
+The whole project also holds prototype 2.4, PremiumControls 1.4, verified 0.5, references 0.4,
+working/passes/legacy/research/evidence/forensics/repairs + 6 root docs.
+  ANVIL whole-project total: 2 707 files, 132.0 dec MB (125.92 MiB) = 87.7% of the tree.
+So the concentration claim is correct in direction and conservative in magnitude: the true
+single-project share at the same anchor is 87.7%, not 84%.
+
+=== 3. THE RETENTION SENTENCE MISLABELS ITS OWN CUTOFF (numbers = through October, not "older than the current month") ===
+PROBIT: "48.9 MB in 842 files belong to intakes older than the current month."
+ANVIL gb-incoming month census at fce630b (files / decimal MB), identical to PROBIT's own table:
+  2026-07  389  26.8      2026-08  132  0.9      2026-09  183  18.5
+  2026-10  138   2.7      2026-11  339  20.7
+  cutoff < 2026-11 (through October)          = 842 files / 48.9 dec MB   <- PROBIT's headline numbers
+  cutoff < 2026-12 (older than current month) = 1 181 files / 69.6 dec MB <- what the sentence says
+Arithmetic is unambiguous: 389+132+183+138 = 842 and 26.8+0.9+18.5+2.7 = 48.9. PROBIT's own month
+table therefore sums to 1 181 / 69.6, i.e. the headline understates the aged mass it describes by
+339 files / 20.7 MB. The retention finding is STRENGTHENED by the correction: at the stated cutoff
+("older than the current month", current month = 2026-12) the aged intake mass is 69.6 dec MB in
+1 181 files (66.35 MiB), 100% of gb incoming since every gb intake month precedes 2026-12.
+
+=== 4. ARCHIVE-SWEEP FIGURES ARE `du` BLOCK-ROUNDED, NOT BYTE COUNTS ===
+PROBIT: 2026-07-03-stale-incoming (307 files, 9.8 MB); -2 (51 files, 953 KB);
+        2026-07-05-incoming-consolidated (123 files, 841 KB); 2026-09-06-hygiene = single md.
+ANVIL file counts EXACT (307 / 51 / 123 / 1). Sizes, measured on the working tree:
+  stale-incoming        apparent 9 614 193 B = 9.61 dec MB ; git-blob sum 9.51 dec MB ; du -s 10 013 KiB
+                        -> `du -sh` prints 9.8M            <- PROBIT's 9.8 MB reproduced EXACTLY
+  stale-incoming-2      apparent   853 415 B = 0.85 dec MB ; du -s 953 KiB -> prints 953K  <- EXACT
+  incoming-consolidated apparent   534 489 B = 0.53 dec MB ; du -s 841 KiB -> prints 841K  <- EXACT
+So those three figures are `du` output: block-rounded (4 KiB granularity), the first formatted with
+-h (MiB) and the other two quoted as raw KiB but labelled "KB". Block rounding inflates small-file
+directories heavily: consolidated is 0.53 MB of content reported as 841 KB (+61%).
+=> THREE unit conventions coexist inside one PROBIT report: decimal MB for aggregates (150.6),
+   MiB for the two oversized PNGs (see §5), du block-rounded for archive sweeps. Recorded so a
+   synthesiser does not mix them.
+
+=== 5. OVERSIZED PNGs AND SIDECARS: confirmed exactly (and their unit is MiB) ===
+  .artifact.json sidecars in the whole tree at fce630b: 1 (EXACT match)
+    projects/gb-is-my-strength/incoming/arena-quiz-draft-review/2026-11-18/evidence/browser-traces.zip.artifact.json
+  PNGs > 1 MiB: 29 files (EXACT), total 45.31 MiB = 47.5 dec MB (PROBIT 47.5 MB EXACT), with sidecar: 0 (EXACT)
+  PNGs > 2 MiB (the gate's LARGE_BYTES): 2 files (EXACT), exact byte sizes:
+    references/gb-ui-canon-2026-07-13/reader-engine-settings-canon.png  3 379 862 B = 3.22 MiB = 3.38 dec MB
+    references/gb-ui-canon-2026-07-13/desktop-settings-popover-canon.png 2 328 499 B = 2.22 MiB = 2.33 dec MB
+  PROBIT quoted "3.22 MB" and "2.22 MB" -> those are the MiB values, while their 47.5/150.6 are
+  decimal MB. Not wrong in substance (both do exceed 2 MiB), but the same token "MB" carries two
+  meanings inside §1/§3.
+
+=== 6. DUPLICATION CENSUS: confirmed ===
+ANVIL by blob SHA (git content-addresses identical bytes, so equal SHA == identical content), files >= 4 KiB:
+  26 content-identical groups (EXACT), 35 redundant files (EXACT),
+  4.34 MiB = 4.55 dec MB re-stored (PROBIT 4.56 MB; 0.01 rounding), 3.0% of tree (EXACT).
+PROBIT's own caveat ("not where the 150 MB lives", gate already rejects new exact duplicates) is
+correct and ANVIL adds nothing to it.
+
+=== 7. THE GATE: body text CONFIRMED, title OVERSTATES ===
+scripts/check_artifact_admission.py read at ANVIL HEAD:
+  :25  LARGE_BYTES = 2 * 1024 * 1024                                    (EXACT: 2 MiB)
+  :1-6 docstring "Historical evidence is not rescanned into failure. The gate applies to paths in
+       the current transaction..."                                      (PROBIT's quote EXACT)
+  :46  required sidecar fields {schemaVersion,path,sha256,sizeBytes,purpose,provenance,retention}
+  :53-55 purpose/provenance/retention must be non-empty TEXT -> `retention` is free text with no
+       duration, deadline or graduation semantics anywhere. Confirmed by grep: the only `retention`
+       occurrences in scripts/ are the gate's field list and two test fixtures ('test only','fixture').
+       No retention rule exists in the repository.                        (PROBIT CONFIRMED)
+  :120/:129/:132 changed-path capture = git diff base..HEAD (or HEAD^1..HEAD, or diff-tree --root)
+       -> enforcement population is the transaction, EXACTLY as PROBIT says.
+  Tree-size logic: grep disk_usage/total_bytes/tree_size across scripts/*.py returns only
+       scripts/local_resource_guard.py:244 shutil.disk_usage(...).free (free-space check).
+       No gate computes repository weight.                                (PROBIT CONFIRMED)
+NUANCE (title-level): PROBIT's title says "an artifact gate that inspects only new blobs". The gate
+does hash EVERY tracked artifact (:80-86 `for relative in tracked: ... sha256(path)`) — but only to
+detect exact duplicates OF changed paths, and it adjudicates only changed paths. So "inspects only
+new blobs" is true of enforcement and false of inspection. Their §3 body wording ("applies to paths
+in the current transaction", "an oversized blob is inspected only if somebody re-adds it") is
+accurate; only the title is loose. Regression test check: `check_artifact_admission_regression_test.py`
+asserts duplicate rejection, sidecar requirement, identity mismatch, whitespace rejection and
+sidecar-only changes re-validating their artifact (:22,:27,:40,:47,:50,:53,:56,:59,:62,:65,:70,:87,
+:90,:95,:97,:102) — i.e. it pins the prospective scope as PROBIT states.
+
+=== 8. INTAKE FOLDER CENSUS: 104 CONFIRMED, "~54 agent names" DOES NOT REPRODUCE ===
+ANVIL: distinct (project, agent, third-component) triples under */incoming/ = 104 (EXACT match),
+distributed gb-is-my-strength 96 / the-legendary-poet 5 / milovi-school 1 / bible-bot 1 /
+milovi-cake 1 (EXACT match to PROBIT's 96/5/1/1/1).
+Detail ANVIL adds: of the 104, 99 have a strict YYYY-MM-DD third component and 5 carry revision
+suffixes (auditor-brain 2026-07-25-r2/-r3/-r5; claude-genealogy-atlas-strategy 2026-07-14-r1,
+2026-07-17-r1). Distinct (project, agent) pairs = 87.
+PROBIT's "~54 distinct agent names" does not reproduce under any natural normalisation ANVIL tried:
+  raw distinct second components (incl. 8 intakes with no date layer)   91
+  within agent/date structures only                                    83
+  strict-date third component                                          82
+  gb project only, strict date                                         78
+  embedded dates stripped                                              89
+  embedded dates + -rN stripped                                        88
+  trailing role suffixes stripped                                      72
+  first three name tokens                                              61
+  first two name tokens                                                33
+  all arena-* collapsed to one family                                  34
+Low stakes (the finding does not rest on it), but recorded: the quoted ~54 is not obtainable, and
+the defensible counts are 83 agent folders / 87 (project,agent) pairs / 104 intake folders.
+
+=== 9. CURRENT-TRUNK RE-MEASUREMENT (ANVIL adds; PROBIT measured only its own branch) ===
+  origin/main c751b5b : 3 318 files, 144.36 dec MB (137.67 MiB); sidecars 1; PNG>1MiB 28; PNG>2MiB 2;
+                        dup groups 26; intake triples 100
+  ANVIL HEAD  0573dd7 : 3 312 files, 146.42 dec MB (139.64 MiB); sidecars 1; PNG>1MiB 28; PNG>2MiB 2;
+                        dup groups 26; intake triples 98
+Note the trunk total is LOWER in bytes than PROBIT's anchor despite more files: main has since
+merged retirements (#633 line of work) and does not carry PROBIT's own intake PNGs, while PROBIT's
+branch sits on the older base 5b59db0. The two oversized reference PNGs and the single sidecar
+persist on trunk, i.e. the fail-open shape is unchanged after the merge.
+
+=== 10. ANVIL'S OWN FOOTPRINT (self-application; ANVIL is part of the problem it measures) ===
+  projects/milovi-cake/incoming/ANVIL/2026-12-02 at 0573dd7: 69 files, 2 396 991 B = 2.40 dec MB
+  (2.29 MiB), of which 3 PNGs = 2 146 622 B (89.6% of the package):
+    shots/anvil-home-mobile-412.png        869 164 B
+    shots/anvil-meringue-mobile-412.png    669 144 B
+    shots/anvil-home-desktop-1440.png      608 314 B
+  No ANVIL blob reaches 1 MiB, so none trips LARGE_BYTES and none needs a sidecar; the package is
+  ~1.6% of the tree. ANVIL states this because it is adding to the same ungoverned accumulation it
+  is measuring, and because a retention rule written from this finding would apply to ANVIL too.
+
+=== 11. VERDICT TABLE ===
+  3 261 files / 150.6 MB total                      CONFIRMED EXACT (unit = decimal MB)
+  area + type tables                                CONFIRMED EXACT (all six areas, .png/.md/.zip)
+  gb share "84%"                                    UNDERSTATED -> 87.7% whole-project
+  "842 files / 48.9 MB older than the current month" MISLABELLED cutoff -> those numbers are
+                                                     "through October"; the stated cutoff gives
+                                                     1 181 files / 69.6 MB (finding strengthened)
+  104 intake folders, 96/5/1/1/1 split              CONFIRMED EXACT (+99 strict-date detail)
+  "~54 distinct agent names"                        DOES NOT REPRODUCE (83/87/91 measured)
+  1 sidecar; 29 PNG>1MiB / 47.5 MB / 0 sidecars;
+  2 PNG>2MiB with those exact paths                 CONFIRMED EXACT (per-file unit is MiB)
+  26 dup groups / 35 files / 4.56 MB / 3.0%         CONFIRMED (4.55 vs 4.56 rounding)
+  archive sweeps 9.8 MB / 953 KB / 841 KB           REPRODUCED as `du` block-rounded output,
+                                                    not byte counts (content 9.51 / 0.85 / 0.53 MB)
+  gate prospective by design; retention = free text;
+  no gate computes tree size                        CONFIRMED at source (:25,:1-6,:46,:53,:120-132;
+                                                    local_resource_guard.py:244 only disk_usage)
+  title "inspects only new blobs"                   OVERSTATES: all tracked artifacts are hashed
+                                                    for duplicate detection; enforcement is
+                                                    transaction-scoped (their §3 body is accurate)
+
+Boundaries: byte counts are git blob sizes at the named refs (content bytes, no filesystem block
+rounding, no .git pack); ANVIL makes no pack-size claim (same limitation PROBIT declared); working
+tree used only for the `du` comparison in §4; no file outside ANVIL's own intake folder was created
+or edited; no MASTER row claimed; disposition stays with the AuditRepo owner / synthesiser.

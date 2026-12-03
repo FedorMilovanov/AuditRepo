@@ -1,0 +1,117 @@
+
+[1;36m════════════════════════════════════════════════════════════════════════
+  MILOVI CAKE — AUDIT REPORT
+  2026-12-02 18:00 UTC
+════════════════════════════════════════════════════════════════════════[0m
+
+[2m  Section timings:[0m
+[2m    1. File Structure Guard       0.02s  ░░░░░░░░░░░░░░░░░░░░   0.9%[0m
+[2m    2. File Size Budget           0.07s  ░░░░░░░░░░░░░░░░░░░░   4.1%[0m
+[2m    3. Version Sync (sw.js ↔ HTML)  0.03s  ░░░░░░░░░░░░░░░░░░░░   1.9%[0m
+[2m    4. SEO Validation             0.15s  █░░░░░░░░░░░░░░░░░░░   8.8%[0m
+[2m    4b. Structured Data JSON-LD Integrity  0.27s  ███░░░░░░░░░░░░░░░░░  16.0%[0m
+[2m    5. Accessibility (a11y)       0.15s  █░░░░░░░░░░░░░░░░░░░   8.5%[0m
+[2m    6. Duplicate IDs              0.13s  █░░░░░░░░░░░░░░░░░░░   7.6%[0m
+[2m    7. Internal Link Integrity    0.14s  █░░░░░░░░░░░░░░░░░░░   8.1%[0m
+[2m    8. PWA / Manifest             0.00s  ░░░░░░░░░░░░░░░░░░░░   0.0%[0m
+[2m    9. Prigorody Build Integrity  0.01s  ░░░░░░░░░░░░░░░░░░░░   0.5%[0m
+[2m    10. Forbidden Patterns        0.03s  ░░░░░░░░░░░░░░░░░░░░   1.9%[0m
+[2m    11. Encoding (UTF-8)          0.02s  ░░░░░░░░░░░░░░░░░░░░   1.0%[0m
+[2m    12. robots.txt & Sitemap      0.15s  █░░░░░░░░░░░░░░░░░░░   8.8%[0m
+[2m    13. HTML Size                 0.00s  ░░░░░░░░░░░░░░░░░░░░   0.0%[0m
+[2m    14. Resource Integrity        0.02s  ░░░░░░░░░░░░░░░░░░░░   1.1%[0m
+[2m    15. SW Strategy               0.00s  ░░░░░░░░░░░░░░░░░░░░   0.0%[0m
+[2m    16. HTML Validation           0.04s  ░░░░░░░░░░░░░░░░░░░░   2.2%[0m
+[2m    17. CNAME                     0.00s  ░░░░░░░░░░░░░░░░░░░░   0.0%[0m
+[2m    18. Repo Hygiene              0.01s  ░░░░░░░░░░░░░░░░░░░░   0.4%[0m
+[2m    18b. File Hygiene Guards      0.48s  █████░░░░░░░░░░░░░░░  28.0%[0m
+[2m    19. Security Patterns         0.00s  ░░░░░░░░░░░░░░░░░░░░   0.1%[0m
+[2m    TOTAL                         1.71s[0m
+
+[1m  Summary:[0m
+    ✅ Passed:   [32m44[0m
+    ⚠️  Warnings: [33m12[0m
+    ❌ Errors:   [31m1[0m
+    ℹ️  Info:     10
+
+[32m  ── PASSED ──[0m
+[32m    ✅ CSS structure: exactly 9 files as specified in AGENTS.md[0m
+[32m    ✅ JS structure: exactly 7 files as specified in AGENTS.md[0m
+[32m    ✅ Lean landing CSS payload: 9 pages use only style.css + fonts.css[0m
+[32m    ✅ SW CACHE_NAME: milovi-cake-v2026.11.16-r192[0m
+[32m    ✅ PWA precache: 24 URLs[0m
+[32m    ✅ ESM relative imports are cache-busted[0m
+[32m    ✅ SEO & GEO validation passed for 33 pages + llms.txt + robots.txt[0m
+[32m    ✅ JSON-LD validation passed for 29 indexable pages; FAQ question/answer parity checked on 26 pages[0m
+[32m    ✅ a11y checks passed for 33 pages[0m
+[32m    ✅ No duplicate IDs across all pages[0m
+[32m    ✅ All internal links valid (622 checked)[0m
+[32m    ✅ manifest.json is valid JSON[0m
+[32m    ✅ SW registration in: index.html[0m
+[32m    ✅ CSV defines 14 cities[0m
+[32m    ✅ All 14 cities have generated pages[0m
+[32m    ✅ No stale template vars in generated pages (checked 3 cities)[0m
+[32m    ✅ !important counts within protected baseline budget[0m
+[32m    ✅ Protected UI contracts intact (hero messengers, reviews, cart, theme, prigorody lightbox)[0m
+[32m    ✅ All text files valid UTF-8[0m
+[32m    ✅ robots.txt found[0m
+[32m    ✅ /call/ is crawlable so bots can read its noindex[0m
+[32m    ✅ Sitemaps: ['https://milovicake.ru/sitemap.xml', 'https://milovicake.ru/sitemap-videos.xml'][0m
+[32m    ✅ sitemap.xml found[0m
+[32m    ✅ sitemap.xml covers all indexable pages (29 URLs)[0m
+[32m    ✅ Gallery image sitemap labels and files match 30 reviewed photo records (one wedding work)[0m
+[32m    ✅ Business hours consistent: Пн–Сб / Mo-Sa[0m
+[32m    ✅ All HTML within budget (max: 152,354 bytes)[0m
+[32m    ✅ All resources found (42 checked)[0m
+[32m    ✅ SW install handler: ✓[0m
+[32m    ✅ SW activate handler: ✓[0m
+[32m    ✅ SW old cache cleanup: ✓[0m
+[32m    ✅ SW fetch handler: ✓[0m
+[32m    ✅ SW skipWaiting: ✓[0m
+[32m    ✅ SW clients.claim: ✓[0m
+[32m    ✅ SW network-first pattern: ✓[0m
+[32m    ✅ SW video/range bypass: ✓[0m
+[32m    ✅ HTML validation passed for 15 pages[0m
+[32m    ✅ CNAME: milovicake.ru[0m
+[32m    ✅ .gitignore found[0m
+[32m    ✅ No files > 5 MB in repo[0m
+[32m    ✅ No unexpected duplicate media (whitelist applied)[0m
+[32m    ✅ No stale patch/archive/backup files in repo[0m
+[32m    ✅ No .gitignore drift (no tracked-but-ignored files)[0m
+[32m    ✅ Security pattern scan complete[0m
+
+[33m  ── WARNINGS (12) ──[0m
+[33m    ⚠️  Gzip CSS exceeds budget: 124,398 bytes (budget 100,000)[0m
+[33m    ⚠️  Gzip JS exceeds budget: 117,751 bytes (budget 80,000)[0m
+[33m    ⚠️  Total gzip CSS+JS exceeds budget: 242,149 bytes (budget 180,000)[0m
+[33m    ⚠️  Unreferenced media: img/meringue_roll-hero-d2x.webp (105,982 bytes)[0m
+[33m    ⚠️  Unreferenced media: img/meringue_roll_4.avif (103,779 bytes)[0m
+[33m    ⚠️  Unreferenced media: img/meringue_roll_6.avif (96,113 bytes)[0m
+[33m    ⚠️  Unreferenced media: img/meringue_roll_5.avif (87,711 bytes)[0m
+[33m    ⚠️  Unreferenced media: img/meringue_roll-hero-d.webp (85,772 bytes)[0m
+[33m    ⚠️  Unreferenced media: img/meringue_roll_3.avif (75,538 bytes)[0m
+[33m    ⚠️  Unreferenced media: img/meringue_roll-hero-m2x.webp (71,550 bytes)[0m
+[33m    ⚠️  Unreferenced media: img/meringue_roll-hero-m.webp (50,332 bytes)[0m
+[33m    ⚠️  Unreferenced media: img/meringue_roll_2.avif (49,606 bytes)[0m
+
+[31m  ── ERRORS (1) ──[0m
+[31m    ❌ Version mismatch: prigorody/gatchina/index.html: js/consent-analytics.js?v=20269999r98 NOT in sw.js[0m
+
+[2m  ── INFO ──[0m
+[2m    ℹ️  Discovered 33 HTML pages to audit[0m
+[2m    ℹ️  Raw CSS reference: css/style.css 212,386 bytes[0m
+[2m    ℹ️  Raw JS reference: js/main.js 220,645 bytes[0m
+[2m    ℹ️  Raw CSS/JS totals: CSS 586,943 bytes | JS 428,746 bytes[0m
+[2m    ℹ️  Legacy concatenated gzip proxy: CSS 124,398 B | JS 117,751 B | total 242,149 B[0m
+[2m    ℹ️  Independent gzip estimate (all allowed files): CSS 129,525 B | JS 121,653 B | total 251,178 B[0m
+[2m    ℹ️  Actual per-route HTTP transfer and execution: use Lighthouse LHR resource and main-thread metrics[0m
+[2m    ℹ️  SW version date: 2026.11.16[0m
+[2m    ℹ️  PWA theme: #c9934a | bg: #2e1a0e[0m
+[2m    ℹ️  !important counts: {'css/v20-dark-and-fixes.css': 584, 'css/premium-overrides.css': 571, 'css/final-fixes.css': 308, 'css/v20-fixes.css': 259, 'css/mc-2026.css': 190, 'css/style.css': 110, 'css/gallery/gallery-2026.css': 26}[0m
+
+[31m[1m  ❌ AUDIT FAILED — 1 error(s) must fix before deploy[0m
+[33m  ⚠️  12 warning(s) to review[0m
+[1;36m════════════════════════════════════════════════════════════════════════[0m
+
+  📄 Report saved: audit/audit-2026-12-02_1800.md
+

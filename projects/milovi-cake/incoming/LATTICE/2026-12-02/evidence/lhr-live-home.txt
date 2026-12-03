@@ -1,0 +1,15 @@
+Readable LHR obtained after merge of PR #632 (closes the "no LHR read" gap for ONE route/run only).
+Source: live Lighthouse run 46946665083 (job 143696803795, success), Product 025b9b241c0d51156157f54f7f65320918dc7179.
+Report (temporary public storage, read via host fetch 2026-12-02):
+https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1796239198117-90909.report.html
+URL audited: https://milovicake.ru/ (mobile, Lighthouse 12.6.1 per scorecalc link)
+
+Scores: Performance 94, Accessibility 100, Best Practices 100, SEO 100
+Metrics (this single run): FCP 1528 ms, LCP 2509 ms (assertion median for the run set: 2508.912 ms), TBT 170 ms, CLS 0, Speed Index 2411 ms, TTI 2998 ms
+LCP element: section#home > div.hero-art > picture > img  (img/hero-poster-cake.webp, 790x1087, fetchpriority=high)
+LCP phases: TTFB 780 ms (31%), Load Delay 200 ms (8%), Load Time 820 ms (32%), Render Delay 710 ms (28%)
+Main-thread work 2.7 s: Other 1196 ms, Style & Layout 878 ms, Script Evaluation 373 ms, Rendering 197 ms
+Diagnostics: DOM 1818 elements; unused CSS est. 22 KiB (style.css), unused JS est. 24 KiB (main.js); render-blocking est. savings 10 ms headline (style.css 300 ms / v20-dark-and-fixes.css 150 ms table); 10 long main-thread tasks, longest attributed to main.js (156 ms at 2878 ms)
+Corroboration: LCP element identity (hero-poster IMG, not the head_desktop preload picture) matches CALIPER #623's mechanism note for MC-MOBILE-PERF-BUDGET-001.
+
+Boundaries: single live LHCI simulated run; NOT the artifact matrix, NOT a median of 3 by itself, NOT CrUX/field p75, NOT budget acceptance. MC-MOBILE-PERF-BUDGET-001 remains open.

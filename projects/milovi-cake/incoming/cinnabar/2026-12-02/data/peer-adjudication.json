@@ -1,0 +1,43 @@
+{
+  "anchor": "c02678ae8229ccae88116e71231e2d97c0748b7b",
+  "CALIPER": {
+    "MC-01": {
+      "result": "corroborated_with_owner_decision",
+      "evidence": "first-run source and Chromium at 390/1440: localStorage denied before choice; status Аналитика отклющена; body overflow hidden; modal visible; h1 click blocked"
+    },
+    "MC-02": {
+      "result": "corroborated_mechanism_no_cro_effect_claim",
+      "evidence": "overlay 390x844 at 390 and 1440x844 at 1440; mobile dialog y=411..844; h1 click timed out; scroll locked"
+    },
+    "MC-03": {
+      "result": "narrowed",
+      "evidence": "56 product chips across 14 pages, 4 per page, not 68/125. Satellite Torы chips are grammatically valid. 27 meta keywords pages confirmed. Full H1/H2 not affected."
+    },
+    "MC-04": {
+      "result": "rejected_as_current_defect",
+      "evidence": "source: 30 unversioned + home versioned, but build rewrites all 31 to jsh=1584dd76c682; artifact sw and HTML match; minify_pages_js --verify pass. Proposed sed mutation is no-op on unversioned Gatchina source; independent replay produced no diff and gate exit 0."
+    },
+    "MC-05": {
+      "result": "needs_direct_remeasure",
+      "evidence": "not imported; direct meringue FAQ measurements are 44px on wedding and need meringue-specific source/runtime confirmation"
+    }
+  },
+  "KESTREL": {
+    "visual_cleanliness": {
+      "result": "scope_bounded",
+      "evidence": "KESTREL sampled home/catalog/reviews/wedding/gatchina at light states. CINNABAR settled dark suburb axe extends scope: all 14 suburbs x3 nodes. Does not contradict sampled scope."
+    },
+    "school_synergy": {
+      "result": "corroborated",
+      "evidence": "School source + successful local build gates; Cake source links; bounded two-way educational/commercial distinction; no new defect"
+    },
+    "external_platform_claims": {
+      "result": "not_independently_verified",
+      "evidence": "VK/Telegram/YouTube/legacy domains remain KESTREL claims; CINNABAR did not mutate or verify provider records"
+    }
+  },
+  "ARGENT": {
+    "result": "excluded",
+    "evidence": "PR #621 closed; head withdraws artifacts per owner request"
+  }
+}

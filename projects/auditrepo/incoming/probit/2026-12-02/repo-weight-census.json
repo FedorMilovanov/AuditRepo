@@ -1,0 +1,391 @@
+{
+  "anchor": "AuditRepo branch arena/a5f1de8b-auditrepo (base 5b59db0), measured 2026-12-02",
+  "total": {
+    "files": 3261,
+    "bytes": 150612193
+  },
+  "byArea": [
+    {
+      "area": "projects/gb-is-my-strength/incoming",
+      "files": 1249,
+      "bytes": 70239627
+    },
+    {
+      "area": "projects/gb-is-my-strength/verification",
+      "files": 177,
+      "bytes": 39226593
+    },
+    {
+      "area": "projects/gb-is-my-strength/archive",
+      "files": 647,
+      "bytes": 12656646
+    },
+    {
+      "area": "references",
+      "files": 74,
+      "bytes": 9545749
+    },
+    {
+      "area": "projects/milovi-cake/incoming",
+      "files": 16,
+      "bytes": 6571442
+    },
+    {
+      "area": "projects/gb-is-my-strength/reverify",
+      "files": 431,
+      "bytes": 4839311
+    },
+    {
+      "area": "projects/gb-is-my-strength/prototype",
+      "files": 49,
+      "bytes": 2389026
+    },
+    {
+      "area": "projects/gb-is-my-strength/PremiumControls",
+      "files": 7,
+      "bytes": 1407383
+    },
+    {
+      "area": "projects/the-legendary-poet/verification",
+      "files": 93,
+      "bytes": 674840
+    },
+    {
+      "area": "projects/gb-is-my-strength/verified",
+      "files": 31,
+      "bytes": 520209
+    },
+    {
+      "area": "scripts",
+      "files": 46,
+      "bytes": 506272
+    },
+    {
+      "area": "projects/gb-is-my-strength/references",
+      "files": 60,
+      "bytes": 383758
+    }
+  ],
+  "gbIncomingByMonth": {
+    "2026-07": {
+      "files": 389,
+      "bytes": 26830118
+    },
+    "2026-08": {
+      "files": 132,
+      "bytes": 850770
+    },
+    "2026-09": {
+      "files": 183,
+      "bytes": 18504276
+    },
+    "2026-10": {
+      "files": 138,
+      "bytes": 2665435
+    },
+    "2026-11": {
+      "files": 339,
+      "bytes": 20719942
+    }
+  },
+  "duplicateGroups": [
+    {
+      "copies": 2,
+      "bytesEach": 1158108,
+      "paths": [
+        "projects/gb-is-my-strength/PremiumControls/screenshots/speed-pill-full-cluster.png",
+        "projects/gb-is-my-strength/archive/2026-07-03-stale-incoming/arena-agent-premiumcontrols-verifier/2026-06-26/artifacts/premium-controls-reference-mobile.png"
+      ]
+    },
+    {
+      "copies": 2,
+      "bytesEach": 698907,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/screenshots/article-reader-d.png",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/screenshots/article-reader-d.png"
+      ]
+    },
+    {
+      "copies": 2,
+      "bytesEach": 504423,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/screenshots/series-flat-d.png",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/screenshots/series-flat-d.png"
+      ]
+    },
+    {
+      "copies": 2,
+      "bytesEach": 288432,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/screenshots/page-engine-d.png",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/screenshots/page-engine-d.png"
+      ]
+    },
+    {
+      "copies": 3,
+      "bytesEach": 270256,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/series-book.html",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototype/book-engine-reference-prototype.html",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/series-book.html"
+      ]
+    },
+    {
+      "copies": 2,
+      "bytesEach": 248945,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/arena-agent-visual-playwright/2026-09-23/evidence/tooltip-clip-krajne-li-isporcheno-serdce-390-0.png",
+        "projects/gb-is-my-strength/incoming/arena-agent-visual-playwright/2026-09-23/evidence/tooltip-krajne-after-tap-390.png"
+      ]
+    },
+    {
+      "copies": 2,
+      "bytesEach": 134283,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/arena-agent-visual-playwright/2026-09-23/evidence/search-lot-article-local.png",
+        "projects/gb-is-my-strength/incoming/arena-agent-visual-playwright/2026-09-23/evidence/search-mobile-article.png"
+      ]
+    },
+    {
+      "copies": 3,
+      "bytesEach": 129370,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/assets/kod.webp",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/assets/kod.webp",
+        "projects/gb-is-my-strength/prototype/assets/kod.webp"
+      ]
+    },
+    {
+      "copies": 2,
+      "bytesEach": 100067,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/screenshots/page-engine-m.png",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/screenshots/page-engine-m.png"
+      ]
+    },
+    {
+      "copies": 2,
+      "bytesEach": 99177,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/screenshots/series-flat-m.png",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/screenshots/series-flat-m.png"
+      ]
+    },
+    {
+      "copies": 2,
+      "bytesEach": 98611,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/screenshots/article-reader-m.png",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/screenshots/article-reader-m.png"
+      ]
+    },
+    {
+      "copies": 2,
+      "bytesEach": 61747,
+      "paths": [
+        "projects/gb-is-my-strength/PremiumControls/screenshots/speed-pill-desktop.png",
+        "projects/gb-is-my-strength/archive/2026-07-03-stale-incoming/arena-agent-premiumcontrols-verifier/2026-06-26/artifacts/premium-controls-reference-compact.png"
+      ]
+    },
+    {
+      "copies": 3,
+      "bytesEach": 52172,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/assets/gill.webp",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/assets/gill.webp",
+        "projects/gb-is-my-strength/prototype/assets/gill.webp"
+      ]
+    },
+    {
+      "copies": 3,
+      "bytesEach": 27986,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/assets/heart.webp",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/assets/heart.webp",
+        "projects/gb-is-my-strength/prototype/assets/heart.webp"
+      ]
+    },
+    {
+      "copies": 3,
+      "bytesEach": 22562,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/assets/herm.webp",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/assets/herm.webp",
+        "projects/gb-is-my-strength/prototype/assets/herm.webp"
+      ]
+    },
+    {
+      "copies": 2,
+      "bytesEach": 14919,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/prototype-shared.css",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/prototype-shared.css"
+      ]
+    },
+    {
+      "copies": 3,
+      "bytesEach": 12056,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/fonts/lora-600.woff2",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/fonts/lora-600.woff2",
+        "projects/gb-is-my-strength/prototype/assets/lora-600.woff2"
+      ]
+    },
+    {
+      "copies": 2,
+      "bytesEach": 11899,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/series-flat.html",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/series-flat.html"
+      ]
+    },
+    {
+      "copies": 2,
+      "bytesEach": 11664,
+      "paths": [
+        "projects/gb-is-my-strength/archive/2026-09-06-hygiene/DEBT-REGISTER-ROOT-STRAY-2026-07-14.md",
+        "projects/gb-is-my-strength/working/atlas/DEBT-REGISTER.md"
+      ]
+    },
+    {
+      "copies": 3,
+      "bytesEach": 11480,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/fonts/lora-400.woff2",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/fonts/lora-400.woff2",
+        "projects/gb-is-my-strength/prototype/assets/lora-400.woff2"
+      ]
+    },
+    {
+      "copies": 2,
+      "bytesEach": 11091,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/article-reader.html",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/article-reader.html"
+      ]
+    },
+    {
+      "copies": 2,
+      "bytesEach": 9835,
+      "paths": [
+        "projects/gb-is-my-strength/archive/2026-06-27-working/PREMIUM_CONTROLS_ROUTE_MAP_2026-06-25.md",
+        "projects/gb-is-my-strength/archive/2026-07-03-stale-incoming/arena-agent/2026-06-25/PREMIUM_CONTROLS_ROUTE_MAP_2026-06-25.md"
+      ]
+    },
+    {
+      "copies": 3,
+      "bytesEach": 9644,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/fonts/source-600.woff2",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/fonts/source-600.woff2",
+        "projects/gb-is-my-strength/prototype/assets/source-600.woff2"
+      ]
+    },
+    {
+      "copies": 3,
+      "bytesEach": 9604,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/fonts/source-400.woff2",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/fonts/source-400.woff2",
+        "projects/gb-is-my-strength/prototype/assets/source-400.woff2"
+      ]
+    },
+    {
+      "copies": 2,
+      "bytesEach": 8087,
+      "paths": [
+        "projects/gb-is-my-strength/archive/2026-06-27-working/premium-surface-bug-matrix-2026-06-25.md",
+        "projects/gb-is-my-strength/archive/2026-07-03-stale-incoming/arena-agent/2026-06-25/premium-surface-bug-matrix-2026-06-25.md"
+      ]
+    },
+    {
+      "copies": 2,
+      "bytesEach": 5505,
+      "paths": [
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/prototypes/page-engine.html",
+        "projects/gb-is-my-strength/incoming/gbs-book-engine-research/2026-07-15/research-package/prototypes/page-engine.html"
+      ]
+    }
+  ],
+  "largestPng": [
+    {
+      "path": "references/gb-ui-canon-2026-07-13/reader-engine-settings-canon.png",
+      "bytes": 3379862
+    },
+    {
+      "path": "references/gb-ui-canon-2026-07-13/desktop-settings-popover-canon.png",
+      "bytes": 2328499
+    },
+    {
+      "path": "projects/gb-is-my-strength/verification/atlas/root-evidence-2026-07-11/2026-07-12-rivers-avraam.png",
+      "bytes": 1881454
+    },
+    {
+      "path": "projects/gb-is-my-strength/verification/atlas/root-evidence-2026-07-11/2026-07-11-graticule-rose.png",
+      "bytes": 1779964
+    },
+    {
+      "path": "projects/gb-is-my-strength/verification/atlas/root-evidence-2026-07-11/2026-07-12-qa-avraam-batch1.png",
+      "bytes": 1779589
+    },
+    {
+      "path": "projects/gb-is-my-strength/verification/atlas/root-evidence-2026-07-11/2026-07-12-controlpass-avraam.png",
+      "bytes": 1778645
+    },
+    {
+      "path": "projects/gb-is-my-strength/verification/atlas/root-evidence-2026-07-11/2026-07-11-avraam-covenant-lot.png",
+      "bytes": 1775855
+    },
+    {
+      "path": "projects/gb-is-my-strength/verification/atlas/root-evidence-2026-07-11/2026-07-12-lod-z2.png",
+      "bytes": 1765091
+    },
+    {
+      "path": "projects/gb-is-my-strength/verification/atlas/root-evidence-2026-07-11/2026-07-11-avraam-lexicon-war.png",
+      "bytes": 1757051
+    },
+    {
+      "path": "projects/gb-is-my-strength/verification/atlas/root-evidence-2026-07-11/2026-07-11-avraam-minimalism-full.png",
+      "bytes": 1741129
+    },
+    {
+      "path": "projects/gb-is-my-strength/verification/atlas/root-evidence-2026-07-11/2026-07-11-zoom-judea.png",
+      "bytes": 1708943
+    },
+    {
+      "path": "projects/gb-is-my-strength/verification/atlas/root-evidence-2026-07-11/2026-07-12-lod-z3.png",
+      "bytes": 1706824
+    },
+    {
+      "path": "projects/gb-is-my-strength/verification/atlas/root-evidence-2026-07-11/2026-07-11-jordan-rivers.png",
+      "bytes": 1698108
+    },
+    {
+      "path": "projects/gb-is-my-strength/verification/atlas/root-evidence-2026-07-11/2026-07-12-controlpass-nachalo.png",
+      "bytes": 1697224
+    },
+    {
+      "path": "projects/gb-is-my-strength/verification/atlas/root-evidence-2026-07-11/2026-07-12-rivers-nachalo.png",
+      "bytes": 1696649
+    }
+  ],
+  "archivePrecedent": {
+    "stale-incoming": {
+      "files": 307,
+      "bytes": 10276044
+    },
+    "stale-incoming-2": {
+      "files": 51,
+      "bytes": 975872
+    },
+    "incoming-consolidated": {
+      "files": 123,
+      "bytes": 861184
+    }
+  },
+  "sidecars": {
+    "artifactJsonInTree": 1,
+    "pngOver1MiB": 29,
+    "pngOver2MiB": 2
+  }
+}
