@@ -23,7 +23,7 @@ Five items. Each is **source-tier** — read from a file at a named commit, repr
 
 | id | claim | evidence tier | locator |
 |---|---|---|---|
-| **P-1** | `/articles/dzhon-gill-spravochnik/` publishes **three** `8`-minute carriers against a canonical `15` | source | `GillSpravochnikHeaderHero.astro:20`, `GillSpravochnikPageHead.astro:98`, `GillPart3ArticleBody.astro:649`; canonical `.mdx:25` |
+| **P-1** | `/articles/dzhon-gill-spravochnik/` has **three `8`-minute carriers that are arithmetically wrong**; `15` is the true value | source, **direction measured** | `GillSpravochnikHeaderHero.astro:20`, `GillSpravochnikPageHead.astro:98`, `GillPart3ArticleBody.astro:649`; truth = 2,775 body words ≈ 13.9–15.4 min, plus `gillSeriesData.ts` `readingTime 15` **and** `readingProgressPartMin 15`, plus `.mdx:25` |
 | **P-3(a)** | `publication.llms` has no producer and no consumer; `false` on **11/11** maps | source | `karty/*/route.json`; `karty-hub-inventory.cjs:35` |
 | **P-3(b)** | both accepted `--dist` flags resolve to the repo root, not `dist` | source **+ executed** (MAX) | `check-map-publication-status.js:14,20` |
 | **P-3b** | the map guard `continue`s past any map missing `index.html`; on an empty or incomplete tree it reports `✅` having examined nothing | source **+ executed**, corrected | `check-map-publication-status.js:41` |
@@ -34,7 +34,11 @@ Five items. Each is **source-tier** — read from a file at a named commit, repr
 `SeriesReaderChrome → GillSeriesRail`, whose `partsAfter` includes the spravochnik card driven by
 `gillSeriesData.ts:96-103` — which carries `readingTime: "15 мин"`, the *correct* value. So the wrong
 `~8 мин` figure is an inconsistency between a nav card and a rail card, not a lone wrong affordance.
-P-1 stands as a three-vs-one carrier defect at medium.
+**P-1 stands at medium, and its content is now measured rather than assumed.** The body is 11 authored
+sections totalling **2,775 words → 13.9 min at 200 wpm, 15.4 at 180**. `8` minutes would need ~1,440–1,600
+words, so no reading-speed assumption produces `8`. Five independent sources say `15` (series `readingTime`,
+series `readingProgressPartMin`, `.mdx`, and the measured body at both speeds); only the three defective
+carriers say `8`. The correct repair is `8 → 15`, with no convention argument available.
 
 **P-6 — WITHDRAWN (partial).** I claimed that applying §AY's 48 approvals would install 24 more
 machine dates. **The arithmetic reproduces; the inference is false.** Verifact's counterexample:

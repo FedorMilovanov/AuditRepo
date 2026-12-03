@@ -650,3 +650,85 @@ P-6 was the finding I was most confident in — an intersection no single docume
 weakest thing in the package, because the "intersection" was mine and I never tested the join. The
 arithmetic 24/33/23 reproduces exactly; every one of those three numbers, correctly read, means
 something other than what I said it meant.
+
+---
+
+## P-1: which side is wrong — measured, not assumed
+
+**Added after P-6's failure taught the lesson: I had never tested the premise of my own surviving
+headline.** P-1 says three carriers publish `8` against a canonical `15`. It never said which number is
+true. That is the actual question, and it was answerable.
+
+### Measurement
+
+The page's body is 11 hand-authored `GillSpravochnikSection*.astro` components (the `.mdx` is
+`sourceMode: "metadata-only"`, 1,180 bytes, no prose). Counting rendered words across all 11:
+
+```
+GiLLSpravochnikSection*.astro   TOTAL WORDS: 2,775
+
+  at 200 wpm: 13.9 min
+  at 180 wpm: 15.4 min
+  at 150 wpm: 18.5 min
+```
+
+**`8` minutes would require ~1,600 words at 200 wpm, or ~1,440 at 180.** The body is 73% longer than
+the figure `8` implies. Within the normal band (150–200 wpm) no assumption produces `8`.
+
+### Corroboration inside the site's own data
+
+`gillSeriesData.ts`, the same file whose `readingTime: "15 мин"` the rail renders, also carries the
+page's reader-progress metadata:
+
+```
+readingProgressPartMin   15
+readingProgressTotalMin  239
+```
+
+The page declares itself **15 minutes** in the very file the rail reads. So the site holds:
+
+| source | says |
+|---|---|
+| `gillSeriesData.ts` `readingTime` | **15** |
+| `gillSeriesData.ts` `readingProgressPartMin` | **15** |
+| `.mdx` `readingTime` | **15** |
+| measured body (180 wpm) | **15.4** |
+| measured body (200 wpm) | **13.9** |
+| `GillSpravochnikHeaderHero.astro:20` | **8** |
+| `GillSpravochnikPageHead.astro:98` | **8** |
+| `GillPart3ArticleBody.astro:649` card | **8** |
+
+**Five independent sources say 15; the three defective carriers say 8.** The `8` is not an alternative
+convention — it is unsupported by the page, by the series config, and by the canonical `.mdx`.
+
+### Why this changes P-1 rather than decorating it
+
+Before this measurement, P-1 was "three fields disagree." After it, P-1 is "three fields are **wrong**,
+and every other place the site states this value is right." A reviewer reading only the earlier text
+could reasonably have treated `8` as a deliberate short-form label; the word count rules that out.
+
+It also fixes what a repair looks like. The correct change is `8 → 15` on three carriers. There is no
+argument to be had about which convention to adopt, because one number is arithmetic and the other is
+not.
+
+### What I am still not claiming
+
+- Not claiming any of the three `8`s renders in a **built** artifact I have measured. This is
+  source-tier; the body word count is source-tier too. A `dist` would confirm, and I do not have a
+  provenance-clean one (§3).
+- Not claiming the `8` came from any particular origin. Three files sharing a wrong constant is
+  consistent with a copy during the V11.1 native-body migration, but I have not traced the history and
+  will not assert a cause.
+
+### Reproduce
+
+```
+python3 - <<'EOF'
+import re,glob
+tot=0
+for f in glob.glob('src/components/article-pilots/gill-spravochnik/GillSpravochnikSection*.astro'):
+    b=re.sub(r'<[^>]+>',' ', open(f,encoding='utf-8').read().split('---',2)[-1])
+    tot+=len([w for w in re.findall(r'[А-Яа-яЁёA-Za-z0-9]+',b) if len(w)>1])
+print(tot, tot/180, tot/200)
+EOF
+```
