@@ -346,3 +346,13 @@ Read in order, §AU–§AZ describe a single system rather than six findings. Ga
 - **Form 37, the sharpest yet:** §BI ran a correct rule whose condition went false; §BJ runs the rule and it performs the wrong operation — it does not check an empty alt for decoration, it declares the empty alt to be the decoration.
 - Fix: require `aria-hidden="true"` or `role="presentation"` whenever `alt=""`, and fill the 10 delivered cases from the caption that already exists beside them.
 
+### T. The skip link lives in one layout, and 14 delivered pages do not use it (§BK)
+
+- **The mechanism works — measured first.** `BaseLayout.astro:188` renders `<a class="astro-skip-link" href="#main-content">`; **38** tracked pages carry a skip link and **all 38** resolve to an id that exists. 47 of 55 pages have `<main>`.
+- **The defect is architectural.** `/map/`, `/karty/*` and `/konfessii/*` hand-write their own `<html>` and never import `BaseLayout`, so **14 delivered pages have no skip link**: `/karty/` and its nine maps, `/konfessii/`, `/konfessii/russkij-baptizm/`, `/map/`.
+- **Five are worse than «no link».** `/karty/`, `/karty/avraam/`, `/karty/ishod/`, `/konfessii/russkij-baptizm/` and `/map/` have neither a skip link **nor a `<main>`** — there is no landmark to skip to, and a screen reader reads them as an unstructured flow.
+- **The only assertion covers one page.** `articles-editorial-contract.mjs` asserts exactly one skip link, computed over `/articles/` alone. `audit-pro.js` never mentions `skip-link`. The 38 working links are not the product of a check but of those pages happening to use the shared layout.
+- **Form 38, the first wholly architectural one:** shared behaviour lives in a shared component, and pages that do not import it inherit nothing — not a cut-down version, nothing. Everything the shell gives for free (skip link, `<main>`, `tabindex`) is absent on the hand-built branch, and no gate asks «do all pages go through the shell?».
+- **Where it hurts most:** `/map/` (interactive atlas) and `/karty/` (map catalogue) are the pages with the densest navigation, where Tab is pressed most.
+- Fix: render the skip link and `<main>` in the shared page head used by the hand-built routes (or make those routes use the shell), and add a global rule that every delivered page has exactly one skip link resolving to an existing id.
+

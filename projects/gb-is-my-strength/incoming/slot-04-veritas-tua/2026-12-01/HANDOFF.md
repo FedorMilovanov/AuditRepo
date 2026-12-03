@@ -45,6 +45,7 @@ RESULT: all runnable checks passed, 0 skipped
 | **карта объявляет себя снятой и при этом индексируется** | `REPORT.md` §BH → `python3 evidence/route-json-self-contradiction.py` (гейт 40) |
 | **правило есть, а выполняется на нуле страниц** | `REPORT.md` §BI → `python3 evidence/gate-reaches-zero-pages.py` (гейт 41) |
 | **пустой `alt` объявлен декоративным без проверки** | `REPORT.md` §BJ → `python3 evidence/alt-empty-is-not-decorative.py` (гейт 42) |
+| **пропуск к содержимому есть в одной оболочке из двух** | `REPORT.md` §BK → `python3 evidence/skip-link-one-layout-only.py` (гейт 43) |
 | что именно предложено по каждому пункту | `D-1-D-11-master-disposition.md` |
 | главную находку (25 стихов) | `REPORT.md` §D-1, затем `evidence/red-team-fixtures.txt` |
 | воспроизвести числа | `evidence/surface-glyph-scan.py` + прогон из корня Product |
@@ -191,6 +192,12 @@ Red-team ревьюер (Фокарий, PR #611) воспроизвёл **4 и�
   пропускает пустой `alt` строкой `if (!alt) continue; // empty alt = decorative`
   и печатает успех. У пяти из десяти нужный текст уже напечатан на странице
   подписью в двух строках ниже (§BJ).
+- Что клавиатурный пропуск есть на всех страницах. Он есть на **38**: все
+  разрешаются на существующий `id`, ноль битых. **Но 14 доставляемых страниц
+  идут не через `BaseLayout`, а через собственный `<html>`** (`/map/`, `/karty/*`,
+  `/konfessii/*`) и пропуска не имеют вовсе, а у **5 из них нет и `<main>`** —
+  пропускать некуда. Единственное утверждение (`articles-editorial-contract.mjs`)
+  считает по одной странице; в `audit-pro.js` слова `skip-link` нет (§BK).
 - Что отдаваемые даты редакционные. **14 из 48 страниц** публикуют `dateModified`,
   который до секунды равен времени служебного коммита; девять из них — один и тот
   же прогон `github-actions[bot]` «chore: auto-update meta, cache-bust», и тот же

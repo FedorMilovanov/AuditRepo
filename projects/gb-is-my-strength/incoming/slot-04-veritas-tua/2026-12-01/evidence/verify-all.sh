@@ -652,6 +652,20 @@ if have_product; then
     fi
 fi
 
+# 43. §BK: the skip link lives in BaseLayout.astro:188 and 38 pages use it, all
+#     resolving to a real id. The routes that hand-write their own <html> —
+#     /map/, /karty/*, /konfessii/* — never render it: 14 delivered pages have no
+#     skip link, 5 of them no <main> to skip to. The one contract that asserts it
+#     computes over /articles/ alone; audit-pro.js never mentions skip-link.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/skip-link-one-layout-only.py") >"$OUT" 2>&1; then
+        pass "skip-link-one-layout-only (38 work, 14 delivered pages omit it, 5 have no <main>)"
+    else
+        fail "skip-link-one-layout-only (the population changed — re-read before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

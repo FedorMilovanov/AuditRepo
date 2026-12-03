@@ -3729,6 +3729,55 @@ BJ7. REPRODUCE. evidence/alt-empty-is-not-decorative.txt; gate 42 of
      is absent -> exit 1; claim wider coverage than measured -> exit 1; substitute
      an input where every empty alt is marked decorative -> exit 1.
 
-STATUS: verify-all.sh 44/44 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
+BK1. THE MECHANISM WORKS AND IS USED — MEASURED FIRST. BaseLayout.astro:188
+     renders <a class="astro-skip-link" ... href="#main-content">, and 38 tracked
+     pages carry a skip link. All 38 resolve to an id that exists on the same
+     page: 0 broken. 47 of 55 pages have a <main> element.
+
+BK2. THE DEFECT IS WHO DOES NOT USE THE LAYOUT. /map/, /karty/* and /konfessii/*
+     hand-write their own <html> and never import BaseLayout. 14 delivered pages
+     therefore have no skip link at all: /karty/ and its nine maps, /konfessii/,
+     /konfessii/russkij-baptizm/, /map/.
+
+BK3. FIVE OF THEM ARE WORSE THAN «NO LINK». /karty/, /karty/avraam/,
+     /karty/ishod/, /konfessii/russkij-baptizm/ and /map/ have neither a skip link
+     NOR a <main> element. There is nothing to skip to: the browser has no main
+     landmark to announce, and a screen reader reads those pages as an
+     unstructured flow.
+
+BK4. THE ONLY ASSERTION COVERS ONE PAGE. articles-editorial-contract.mjs really
+     does assert exactly one skip link — computed over /articles/ alone. Nothing
+     asks about the other 54 routes: audit-pro.js does not contain the string
+     «skip-link» at all (checked). The 38 working links are not the product of a
+     check; they are the product of those 38 pages happening to use the shared
+     layout.
+
+BK5. FORM 38, AND THE FIRST WHOLLY ARCHITECTURAL ONE. §BD-§BJ were checks that did
+     not check. Here the mechanism is right and the missing thing is coverage by
+     construction: shared behaviour lives in a shared component, and pages that
+     do not import it inherit nothing — not «a cut-down version», nothing. The
+     site grows two ways, through the shell and hand-built, and everything the
+     shell gives for free (skip link, <main>, tabindex) does not appear on the
+     second branch. No gate asks «do all pages go through the shell?», because the
+     gates were written for the pages that do.
+
+BK6. WHY IT IS NOT NITPICKING. The skip link serves one user in one scenario: a
+     keyboard user must reach the content in one Tab instead of tabbing through
+     the whole header and nav. On 14 pages that jump does not exist and on 5 of
+     them the target does not either. /map/ is an interactive atlas and /karty/ a
+     map catalogue — the pages where navigation is densest and Tab is pressed most.
+
+BK7. WHAT THIS IS NOT. Not a BaseLayout defect: it does everything right and all 38
+     pages using it get a working link. Not «the link is broken»: 0 of 38. Not a
+     defect of the /articles/ contract: it checks its own page honestly.
+
+BK8. REPRODUCE. evidence/skip-link-one-layout-only.txt; gate 43 of verify-all.sh.
+     Controls: A where the link exists it works (38 resolve, 0 broken); B the
+     omission is a fixed countable population (14); C five pages have neither the
+     link nor a target; D the only assertion covers one page and no global rule
+     exists. Mutations: claim no omissions -> exit 1; claim nobody has a target ->
+     exit 1; substitute an input where every page has <main> -> exit 1.
+
+STATUS: verify-all.sh 45/45 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
 30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD, 37 §BE, 38 §BF, 39 §BG,
-40 §BH, 41 §BI, 42 §BJ. Product b3b054c31, 0 tracked changes.
+40 §BH, 41 §BI, 42 §BJ, 43 §BK. Product b3b054c31, 0 tracked changes.

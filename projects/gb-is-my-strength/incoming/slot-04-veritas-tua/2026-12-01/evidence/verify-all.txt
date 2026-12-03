@@ -42,6 +42,7 @@
   PASS  route-json-self-contradiction (2 contradicted; ishod is withheld and public)
   PASS  gate-reaches-zero-pages (guard satisfied by 0 of 104; 5 genuine drifts behind it)
   PASS  alt-empty-is-not-decorative (0 missing alt; 20 content images empty, 0 marked decorative)
+  PASS  skip-link-one-layout-only (38 work, 14 delivered pages omit it, 5 have no <main>)
 == Checks that need Product on disk ==
   PASS  surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
   PASS  glyphguard.py (shipped rule reproduces 23/2/25 — exit code, not a print)
