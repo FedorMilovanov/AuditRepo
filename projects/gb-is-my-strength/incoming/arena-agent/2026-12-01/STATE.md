@@ -4,6 +4,15 @@
 
 Last verified against Product `a82a656a0ac56e9dcd7c47faeaa7880347dd6a46` (2026-12-03).
 
+**Footprint discipline:** `git diff <any-baseline> HEAD | grep -v incoming/arena-agent/2026-12-01/`
+is **not** a footprint measurement. Run from `f7d8b98` it returns 2 files; both are the owner's
+policy commits (`bb55544`, `bf26b8f`), which reached this branch only through my merge of `main`
+(`17c49d9`). Measured from `bf26b8f` — the main tip actually merged — the answer is **0**, and an
+authorship-only walk (`git log bf26b8f..HEAD --no-merges`, per-commit `--name-only`) returns the
+empty set. **Five times now a re-check has been wrong while the published figure was right**
+(`:48`/`:41`, the one-level glob, and now this). When a quick re-measure disagrees with a published
+number, the prior should be that the re-measure is wrong.
+
 **Delta discipline:** Product has moved four times during this review (`385a826a → 090b890f → e52ae5a4 → a82a656a`). Each move was checked by naming the changed files *and* re-reading the affected values, never by inferring from the file list. The last delta was a single file — `src/components/journal/journalEditorial.css`, +3 lines of print-header spacing — and touched no carrier; the values below were still re-read at the new head. Line numbers are re-anchored on each move: the guard's skip line is `:41` at both `e52ae5a4` and `a82a656a`, and was `:48` at my original `385a826a`, which is why it is now cited with the commit attached.
 
 ---
