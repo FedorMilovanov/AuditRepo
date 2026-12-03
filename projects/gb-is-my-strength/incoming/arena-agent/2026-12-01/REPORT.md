@@ -732,3 +732,67 @@ for f in glob.glob('src/components/article-pilots/gill-spravochnik/GillSpravochn
 print(tot, tot/180, tot/200)
 EOF
 ```
+
+---
+
+## P-3(a): half retracted — the field **has** an enforcing consumer
+
+**Corrected by my own probe, not by a reviewer.** P-3(a) claimed `publication.llms` "has no producer and
+no consumer". The producer half stands. **The consumer half is false**, and I had never swept outside
+`src/`.
+
+### The consumer I missed
+
+`scripts/validate-map-routes.js`:
+
+```js
+:148  for (const key of ['indexable','sitemap','llms','pagefind']) {
+:149    if (typeof publication[key] !== 'boolean') bad(`${label}: publication.${key} must be boolean`);
+      }
+...
+:156  } else if (publication.status === 'temporary-placeholder' || publication.status === 'draft') {
+:157    for (const key of ['indexable','sitemap','llms','pagefind']) {
+:158      if (publication[key] !== false) bad(`${label}: ${publication.status} requires publication.${key}=false`);
+```
+
+This is wired to `npm run maps:validate` (`package.json:59`) and is a **hard constraint**, not a type
+assertion: a placeholder route *must* carry `llms === false`, exactly as a draft must.
+
+### Mutation control
+
+On a disposable copy, I set `karty/nachalo` to `status: temporary-placeholder, llms: true`:
+
+```
+❌ karty/nachalo/route.json: temporary-placeholder requires publication.llms=false
+❌ Map route validation failed: 10 issue(s)
+```
+
+**The field is load-bearing.** Setting it `true` where policy forbids it breaks validation. That is a
+consumer by any definition — I claimed there was none, and the claim is wrong.
+
+### What actually survives
+
+A much narrower statement, which I am now confident in:
+
+> `publication.llms` is **enforced but not projected**. Validation requires it to be `false` on draft and
+> placeholder routes; `llms.txt` is a static 15,922-byte file, and no code path reads the field to
+> generate or modify it. **Every one of the 11 routes carries `false` — including the 2 `ready` routes
+> and the 1 `draft`** — so the field never varies and therefore carries no per-route information.
+
+That last clause is the interesting part and it survives the correction: `avraam` and `ishod` are
+`status: ready`, `indexable: true`, `sitemap: true`, and still `llms: false`. For a ready route the
+validator only requires `indexable`, `sitemap`, and `pagefind` — `llms` is unchecked — so a ready route is
+*free* to be `true` and none is. **The value is constant across every status**, which is what makes it
+uninformative, not the absence of a consumer.
+
+### What this costs
+
+P-3(a) was one of six admissible items and one of the ones I had described as "source-tier, holds".
+Half of it does not hold. The correction makes it a weaker but still real observation: a policy field
+that is enforced only in one direction, never varies, and is never projected.
+
+### Note on method
+
+I found this by asking which of my findings still asserts an untested premise *after* P-6 died for
+exactly that. P-1 had an unmeasured direction; P-3(a) had an unswept scope. Both were "holds, source-tier"
+in `STATE.md` and both were wrong in the same way — a conclusion broader than the search that produced it.
