@@ -1,0 +1,496 @@
+{
+  "url": "http://127.0.0.1:4312/gallery/",
+  "fetchTime": "2026-12-02T17:56:25.813Z",
+  "scores": {
+    "performance": 0.99,
+    "accessibility": 1,
+    "best-practices": 0.96,
+    "seo": 1
+  },
+  "metrics": {
+    "firstContentfulPaint": 1176,
+    "largestContentfulPaint": 1587,
+    "interactive": 1716,
+    "speedIndex": 1176,
+    "totalBlockingTime": 115,
+    "maxPotentialFID": 91,
+    "cumulativeLayoutShift": 0,
+    "cumulativeLayoutShiftMainFrame": 0,
+    "lcpLoadStart": 451,
+    "lcpLoadEnd": 679,
+    "timeToFirstByte": 451,
+    "observedTimeOrigin": 0,
+    "observedTimeOriginTs": 1797101706,
+    "observedNavigationStart": 0,
+    "observedNavigationStartTs": 1797101706,
+    "observedFirstPaint": 152,
+    "observedFirstPaintTs": 1797254179,
+    "observedFirstContentfulPaint": 152,
+    "observedFirstContentfulPaintTs": 1797254179,
+    "observedFirstContentfulPaintAllFrames": 152,
+    "observedFirstContentfulPaintAllFramesTs": 1797254179,
+    "observedLargestContentfulPaint": 167,
+    "observedLargestContentfulPaintTs": 1797268971,
+    "observedLargestContentfulPaintAllFrames": 167,
+    "observedLargestContentfulPaintAllFramesTs": 1797268971,
+    "observedTraceEnd": 2749,
+    "observedTraceEndTs": 1799850587,
+    "observedLoad": 430,
+    "observedLoadTs": 1797531680,
+    "observedDomContentLoaded": 1,
+    "observedDomContentLoadedTs": 1797102841,
+    "observedCumulativeLayoutShift": 0,
+    "observedCumulativeLayoutShiftMainFrame": 0,
+    "observedFirstVisualChange": 151,
+    "observedFirstVisualChangeTs": 1797252706,
+    "observedLastVisualChange": 2736,
+    "observedLastVisualChangeTs": 1799837706,
+    "observedSpeedIndex": 389,
+    "observedSpeedIndexTs": 1797490903
+  },
+  "lcp": 1587.038,
+  "lcpElement": [
+    {
+      "type": "table",
+      "headings": [
+        {
+          "key": "node",
+          "valueType": "node",
+          "label": "Element"
+        }
+      ],
+      "items": [
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-0-IMG",
+            "path": "1,HTML,1,BODY,2,DIV,1,MAIN,0,DIV,0,BUTTON,0,PICTURE,1,IMG",
+            "selector": "div#galleryGrid > button.card > picture > img.card-media",
+            "boundingRect": {
+              "top": 570,
+              "bottom": 750,
+              "left": 11,
+              "right": 379,
+              "width": 368,
+              "height": 180
+            },
+            "snippet": "<img class=\"card-media\" alt=\"\" width=\"667\" height=\"1000\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\" src=\"http://127.0.0.1:4312/img/gallery/gallery-01.avif\">",
+            "nodeLabel": "div#galleryGrid > button.card > picture > img.card-media"
+          }
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headings": [
+        {
+          "key": "phase",
+          "valueType": "text",
+          "label": "Phase"
+        },
+        {
+          "key": "percent",
+          "valueType": "text",
+          "label": "% of LCP"
+        },
+        {
+          "key": "timing",
+          "valueType": "ms",
+          "label": "Timing"
+        }
+      ],
+      "items": [
+        {
+          "phase": "TTFB",
+          "timing": 451.346,
+          "percent": "28%"
+        },
+        {
+          "phase": "Load Delay",
+          "timing": 0,
+          "percent": "0%"
+        },
+        {
+          "phase": "Load Time",
+          "timing": 227.7694446554607,
+          "percent": "14%"
+        },
+        {
+          "phase": "Render Delay",
+          "timing": 907.9225553445393,
+          "percent": "57%"
+        }
+      ]
+    }
+  ],
+  "tbt": 114.5,
+  "cls": 0,
+  "fcp": 1176.365,
+  "si": 1176.365,
+  "tti": 1716.288,
+  "serverResponse": 2.139999999999999,
+  "mainthread": [
+    {
+      "group": "other",
+      "groupLabel": "Other",
+      "duration": 1799.7639999999967
+    },
+    {
+      "group": "styleLayout",
+      "groupLabel": "Style & Layout",
+      "duration": 676.6480000000003
+    },
+    {
+      "group": "paintCompositeRender",
+      "groupLabel": "Rendering",
+      "duration": 352.5360000000079
+    },
+    {
+      "group": "scriptEvaluation",
+      "groupLabel": "Script Evaluation",
+      "duration": 299.59600000000023
+    },
+    {
+      "group": "parseHTML",
+      "groupLabel": "Parse HTML & CSS",
+      "duration": 53.10799999999995
+    },
+    {
+      "group": "scriptParseCompile",
+      "groupLabel": "Script Parsing & Compilation",
+      "duration": 27.256
+    }
+  ],
+  "bootup": [
+    {
+      "url": "http://127.0.0.1:4312/gallery/",
+      "total": 2215.2000000000066,
+      "scripting": 38.51999999999997,
+      "scriptParseCompile": 3.7880000000000003
+    },
+    {
+      "url": "Unattributable",
+      "total": 493.3879999999999,
+      "scripting": 8.376,
+      "scriptParseCompile": 0
+    },
+    {
+      "url": "http://127.0.0.1:4312/js/gallery/main.js?v=20261128r01",
+      "total": 343.34000000000015,
+      "scripting": 210.4200000000001,
+      "scriptParseCompile": 0.736
+    },
+    {
+      "url": "http://127.0.0.1:4312/js/consent-analytics.js?jsh=1584dd76c682",
+      "total": 125.572,
+      "scripting": 25.211999999999993,
+      "scriptParseCompile": 22.612000000000002
+    }
+  ],
+  "diagnostics": {
+    "numRequests": 35,
+    "numScripts": 3,
+    "numStylesheets": 4,
+    "numFonts": 2,
+    "numTasks": 1442,
+    "numTasksOver10ms": 11,
+    "numTasksOver25ms": 5,
+    "numTasksOver50ms": 1,
+    "numTasksOver100ms": 0,
+    "numTasksOver500ms": 0,
+    "rtt": 0.054000000000000006,
+    "throughput": 35501842.914067194,
+    "maxRtt": 0.054000000000000006,
+    "maxServerLatency": 1.346,
+    "totalByteWeight": 1276238,
+    "totalTaskTime": 802.2269999999965,
+    "mainDocumentTransferSize": 9019
+  },
+  "network": [
+    {
+      "url": "http://127.0.0.1:4312/gallery/",
+      "type": "Document",
+      "transfer": 9019,
+      "resource": 29854,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-01.avif",
+      "type": "Image",
+      "transfer": 22504,
+      "resource": 22338,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/fonts/cormorant-garamond-cyrillic-wght-normal.woff2",
+      "type": "Font",
+      "transfer": 19546,
+      "resource": 19380,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/fonts/jost-cyrillic-wght-normal.woff2",
+      "type": "Font",
+      "transfer": 10013,
+      "resource": 9848,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/css/fonts.css?v=20261102r01&csh=2d50fb03700a",
+      "type": "Stylesheet",
+      "transfer": 2121,
+      "resource": 4848,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/css/gallery/gallery-2026.css?v=20261127r02&csh=f907f331ba25",
+      "type": "Stylesheet",
+      "transfer": 9291,
+      "resource": 34964,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/css/final-fixes.css?v=20261128r04&csh=b51c701885fc",
+      "type": "Stylesheet",
+      "transfer": 9865,
+      "resource": 50852,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/js/gallery/main.js?v=20261128r01",
+      "type": "Script",
+      "transfer": 14516,
+      "resource": 43216,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/js/consent-analytics.js?jsh=1584dd76c682",
+      "type": "Script",
+      "transfer": 6455,
+      "resource": 18144,
+      "status": 200
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css",
+      "type": "Stylesheet",
+      "transfer": 0,
+      "resource": 0,
+      "status": -1
+    },
+    {
+      "url": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter i…",
+      "type": "Image",
+      "transfer": 0,
+      "resource": 236,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/js/gallery/data.js?v=20261120r03",
+      "type": "Script",
+      "transfer": 3401,
+      "resource": 15467,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/video-01-knigi-poster.webp",
+      "type": "Image",
+      "transfer": 27194,
+      "resource": 27028,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-02.avif",
+      "type": "Image",
+      "transfer": 31342,
+      "resource": 31176,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-03.avif",
+      "type": "Image",
+      "transfer": 40173,
+      "resource": 40007,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-04.avif",
+      "type": "Image",
+      "transfer": 42989,
+      "resource": 42823,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-05.avif",
+      "type": "Image",
+      "transfer": 65046,
+      "resource": 64880,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-06.avif",
+      "type": "Image",
+      "transfer": 72478,
+      "resource": 72312,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-07.avif",
+      "type": "Image",
+      "transfer": 71247,
+      "resource": 71081,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-08.avif",
+      "type": "Image",
+      "transfer": 63374,
+      "resource": 63208,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-09.avif",
+      "type": "Image",
+      "transfer": 73930,
+      "resource": 73764,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-10.avif",
+      "type": "Image",
+      "transfer": 58725,
+      "resource": 58559,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-11.avif",
+      "type": "Image",
+      "transfer": 38554,
+      "resource": 38388,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-12.avif",
+      "type": "Image",
+      "transfer": 73613,
+      "resource": 73447,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-13.avif",
+      "type": "Image",
+      "transfer": 46591,
+      "resource": 46425,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-14.avif",
+      "type": "Image",
+      "transfer": 41115,
+      "resource": 40949,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-15.avif",
+      "type": "Image",
+      "transfer": 80235,
+      "resource": 80069,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-16.avif",
+      "type": "Image",
+      "transfer": 55267,
+      "resource": 55101,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-17.avif",
+      "type": "Image",
+      "transfer": 52796,
+      "resource": 52630,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-18.avif",
+      "type": "Image",
+      "transfer": 74610,
+      "resource": 74444,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-19.avif",
+      "type": "Image",
+      "transfer": 47509,
+      "resource": 47343,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-22.avif",
+      "type": "Image",
+      "transfer": 37043,
+      "resource": 36877,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/gallery-23.avif",
+      "type": "Image",
+      "transfer": 34510,
+      "resource": 34344,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/video-02-spb-cakes-poster.webp",
+      "type": "Image",
+      "transfer": 23212,
+      "resource": 23046,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4312/img/gallery/video-03-bday-poster.webp",
+      "type": "Image",
+      "transfer": 17954,
+      "resource": 17788,
+      "status": 200
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "server-response-time",
+      "title": "Initial server response time was short",
+      "savingsMs": 2.139999999999999,
+      "display": "Root document took 0 ms"
+    },
+    {
+      "id": "render-blocking-resources",
+      "title": "Eliminate render-blocking resources",
+      "savingsMs": 300,
+      "display": "Est savings of 300 ms"
+    },
+    {
+      "id": "uses-responsive-images",
+      "title": "Properly size images",
+      "savingsMs": 60,
+      "display": "Est savings of 838 KiB"
+    }
+  ],
+  "a11yFailures": [
+    {
+      "id": "errors-in-console",
+      "title": "Browser errors were logged to the console",
+      "items": [
+        {
+          "source": "network",
+          "description": "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+          "sourceLocation": {
+            "type": "source-location",
+            "url": "https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css",
+            "urlProvider": "network",
+            "line": 0,
+            "column": 0
+          }
+        }
+      ]
+    }
+  ],
+  "seoFailures": []
+}
