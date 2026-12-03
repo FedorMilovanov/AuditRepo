@@ -1,0 +1,92 @@
+{
+  "url": "http://127.0.0.1:4313/gallery/",
+  "scores": {
+    "performance": 0.99,
+    "accessibility": 1,
+    "best-practices": 0.96,
+    "seo": 1
+  },
+  "lcp": 1503.6554999999998,
+  "tbt": 47,
+  "cls": 0.06881791354761611,
+  "fcp": 1052.437,
+  "si": 1073.877150336673,
+  "clsItems": [
+    {
+      "type": "table",
+      "headings": [
+        {
+          "key": "node",
+          "valueType": "node",
+          "subItemsHeading": {
+            "key": "extra"
+          },
+          "label": "Element"
+        },
+        {
+          "key": "score",
+          "valueType": "numeric",
+          "subItemsHeading": {
+            "key": "cause",
+            "valueType": "text"
+          },
+          "granularity": 0.001,
+          "label": "Layout shift score"
+        }
+      ],
+      "items": [
+        {
+          "node": {
+            "type": "text",
+            "value": "Total"
+          },
+          "score": 0.06881791354761611
+        },
+        {
+          "node": {
+            "type": "node",
+            "lhId": "page-1-MAIN",
+            "path": "1,HTML,1,BODY,2,DIV,1,MAIN",
+            "selector": "body.mc-consent-open > div.gx-page > main.gx-main",
+            "boundingRect": {
+              "top": 525,
+              "bottom": 5996,
+              "left": 8,
+              "right": 404,
+              "width": 396,
+              "height": 5471
+            },
+            "snippet": "<main class=\"gx-main\">",
+            "nodeLabel": "ШОКОЛАДНЫЙ ТОРТ С ФИГУРКАМИ ЖИВОТНЫХ\nВИДЕО: 3D-ТОРТ «КНИГИ»\nРОЗОВЫЙ ТОРТ С ЦВЕТ…"
+          },
+          "score": 0.06881791354761611
+        }
+      ]
+    }
+  ],
+  "shifts": [
+    {
+      "node": {
+        "type": "node",
+        "lhId": "page-1-MAIN",
+        "path": "1,HTML,1,BODY,2,DIV,1,MAIN",
+        "selector": "body.mc-consent-open > div.gx-page > main.gx-main",
+        "boundingRect": {
+          "top": 525,
+          "bottom": 5996,
+          "left": 8,
+          "right": 404,
+          "width": 396,
+          "height": 5471
+        },
+        "snippet": "<main class=\"gx-main\">",
+        "nodeLabel": "ШОКОЛАДНЫЙ ТОРТ С ФИГУРКАМИ ЖИВОТНЫХ\nВИДЕО: 3D-ТОРТ «КНИГИ»\nРОЗОВЫЙ ТОРТ С ЦВЕТ…"
+      },
+      "score": 0.06881791354761611
+    }
+  ],
+  "responsive": 606047,
+  "a11y": [
+    "errors-in-console"
+  ]
+}
