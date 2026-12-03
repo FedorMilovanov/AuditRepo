@@ -231,6 +231,14 @@ def mut_coverage_blind(dest):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
+
+def mut_fingerprint_changed(dest):
+    path = dest / 'evidence' / 'line-fingerprints.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['changed_since_previous'] = [{'id': 'C4-01', 'file': 'x.astro', 'line': 47}]
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -253,6 +261,7 @@ CASES = [
     ('прогон locator показывает пропуск', mut_sweep_stale, 'rows'),
     ('ценз языка потерял маршрут', mut_census16_short, 'routes'),
     ('сводка покрытия показывает слепую зону', mut_coverage_blind, 'routes with no examination'),
+    ('отпечаток строки изменился, а отчёт молчит', mut_fingerprint_changed, 'cited lines changed'),
     ('MASTER отсутствует', mut_master_missing, 'MASTER_BUG_MATRIX.md'),
     ('файл предложения отсутствует', mut_proposal_missing, 'master-row-text.md'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),

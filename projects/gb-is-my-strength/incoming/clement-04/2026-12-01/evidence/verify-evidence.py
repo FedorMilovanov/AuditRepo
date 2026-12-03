@@ -400,6 +400,35 @@ def check_handoff_matches_evidence(errors):
             fail(f'route-coverage.json: routes with no examination evidence: '
                  f'{sorted(rc["blind_spots"])}', errors)
 
+    fp_path = HERE / 'line-fingerprints.json'
+    if not fp_path.is_file():
+        fail('line-fingerprints.json: missing, so nothing shows whether the drift touched '
+             'the very lines the table cites', errors)
+    else:
+        fp = json.loads(fp_path.read_text(encoding='utf-8'))
+        if (fp.get('cited_lines') or 0) < 20:
+            fail(f'line-fingerprints.json: only {fp.get("cited_lines")} cited lines '
+                 f'fingerprinted, the table cites more', errors)
+        drift_path = HERE / 'product-main-drift.json'
+        if drift_path.is_file():
+            drift = json.loads(drift_path.read_text(encoding='utf-8'))
+            cps = [v for k, v in drift.items()
+                   if k.startswith('checkpoint_') and isinstance(v, dict)]
+            latest = max(cps, key=lambda c: c.get('sequence', 0))
+            want = latest.get('product_main', '')
+            if want and fp.get('product_main') and not want.startswith(fp['product_main']):
+                fail(f'line-fingerprints.json is for {fp["product_main"]}, but the newest '
+                     f'drift checkpoint is {want[:8]}', errors)
+        changed = fp.get('changed_since_previous') or []
+        report_text = (INTAKE / 'REPORT.md').read_text(encoding='utf-8')
+        m = re.search(r'<!--\s*lines-changed:\s*(\d+)\s*-->', report_text)
+        if m is None:
+            fail('REPORT.md: no <!-- lines-changed: N --> marker, so the number of cited '
+                 'lines that moved is stated nowhere', errors)
+        elif int(m.group(1)) != len(changed):
+            fail(f'REPORT.md says {m.group(1)} cited lines changed, the fingerprints say '
+                 f'{len(changed)}', errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None
