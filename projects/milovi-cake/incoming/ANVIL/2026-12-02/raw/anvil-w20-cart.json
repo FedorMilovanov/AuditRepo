@@ -1,0 +1,2146 @@
+{
+ "probe": "wave20-cart",
+ "anchor": "025b9b24",
+ "viewport": "390x844",
+ "method": "real wheel + real mouse clicks + real keyboard only; no direct function calls; window.open intercepted before navigation",
+ "phases": {
+  "p1_initial": {
+   "scrollY": 0,
+   "dockIdle": true,
+   "dockOut": true,
+   "dockShown": false,
+   "panelOpen": false,
+   "calcRightCol": {
+    "pe": "none",
+    "vis": "visible",
+    "op": "1",
+    "ty": "119)",
+    "rect": [
+     12,
+     822,
+     366,
+     95
+    ],
+    "inVp": 22,
+    "centreSelf": false,
+    "centreTop": "offscreen"
+   },
+   "collapsedBar": {
+    "pe": "none",
+    "vis": "visible",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     12,
+     823,
+     366,
+     94
+    ],
+    "inVp": 21,
+    "centreSelf": false,
+    "centreTop": "offscreen"
+   },
+   "addBtn": {
+    "pe": "none",
+    "vis": "hidden",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     30,
+     949,
+     266,
+     50
+    ],
+    "inVp": 0,
+    "centreSelf": false,
+    "centreTop": "offscreen"
+   },
+   "openCartBtn": {
+    "pe": "none",
+    "vis": "hidden",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     308,
+     948,
+     52,
+     52
+    ],
+    "inVp": 0,
+    "centreSelf": false,
+    "centreTop": "offscreen"
+   },
+   "dockCart": {
+    "pe": "none",
+    "vis": "visible",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     159,
+     870,
+     71,
+     48
+    ],
+    "inVp": 0,
+    "centreSelf": false,
+    "centreTop": "offscreen"
+   },
+   "ariaExpanded": "false",
+   "badge": "0",
+   "calcResult": "5 600 ₽",
+   "calcCollapsed": "5 600 ₽",
+   "guests": "≈ 10 чел.",
+   "weight": "2 кг",
+   "qty": "1 шт",
+   "maxHints": []
+  },
+  "p1_wheelToCalc": {
+   "steps": 10,
+   "ok": true
+  },
+  "p1_atCalc": {
+   "scrollY": 3200,
+   "dockIdle": true,
+   "dockOut": false,
+   "dockShown": false,
+   "panelOpen": false,
+   "calcRightCol": {
+    "pe": "none",
+    "vis": "visible",
+    "op": "1",
+    "ty": "119)",
+    "rect": [
+     12,
+     822,
+     366,
+     95
+    ],
+    "inVp": 22,
+    "centreSelf": false,
+    "centreTop": "offscreen"
+   },
+   "collapsedBar": {
+    "pe": "none",
+    "vis": "visible",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     12,
+     823,
+     366,
+     94
+    ],
+    "inVp": 21,
+    "centreSelf": false,
+    "centreTop": "offscreen"
+   },
+   "addBtn": {
+    "pe": "none",
+    "vis": "hidden",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     30,
+     949,
+     266,
+     50
+    ],
+    "inVp": 0,
+    "centreSelf": false,
+    "centreTop": "offscreen"
+   },
+   "openCartBtn": {
+    "pe": "none",
+    "vis": "hidden",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     308,
+     948,
+     52,
+     52
+    ],
+    "inVp": 0,
+    "centreSelf": false,
+    "centreTop": "offscreen"
+   },
+   "dockCart": {
+    "pe": "auto",
+    "vis": "visible",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     159,
+     782,
+     71,
+     48
+    ],
+    "inVp": 48,
+    "centreSelf": true,
+    "centreTop": "svg.[object SVGAnima"
+   },
+   "ariaExpanded": "false",
+   "badge": "0",
+   "calcResult": "5 600 ₽",
+   "calcCollapsed": "5 600 ₽",
+   "guests": "≈ 10 чел.",
+   "weight": "2 кг",
+   "qty": "1 шт",
+   "maxHints": []
+  },
+  "p1_clickTypeCard": {
+   "sel": "#calcType .calc-opt[data-type=\"biscuit\"]",
+   "note": "HOT selector -> reveal()",
+   "found": true,
+   "rect": [
+    60,
+    547,
+    131,
+    116.4
+   ],
+   "scanned": 25,
+   "hittable": 25,
+   "point": {
+    "x": 82,
+    "y": 567,
+    "self": true,
+    "top": "DIV.calc-opt calc-type"
+   },
+   "blockers": [],
+   "clicked": true,
+   "scroll": "in-view",
+   "clicks": 1,
+   "trusted": true,
+   "targets": [
+    "DIV.calc-opt calc-type-card sele"
+   ]
+  },
+  "p1_afterReveal": {
+   "scrollY": 3200,
+   "dockIdle": false,
+   "dockOut": false,
+   "dockShown": true,
+   "panelOpen": false,
+   "calcRightCol": {
+    "pe": "auto",
+    "vis": "visible",
+    "op": "1",
+    "ty": "1.82872)",
+    "rect": [
+     12,
+     705,
+     366,
+     95
+    ],
+    "inVp": 95,
+    "centreSelf": true,
+    "centreTop": "calcResultCollapsed"
+   },
+   "collapsedBar": {
+    "pe": "auto",
+    "vis": "visible",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     12,
+     706,
+     366,
+     94
+    ],
+    "inVp": 94,
+    "centreSelf": true,
+    "centreTop": "calcResultCollapsed"
+   },
+   "addBtn": {
+    "pe": "auto",
+    "vis": "hidden",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     30,
+     832,
+     266,
+     50
+    ],
+    "inVp": 12,
+    "centreSelf": false,
+    "centreTop": "offscreen"
+   },
+   "openCartBtn": {
+    "pe": "auto",
+    "vis": "hidden",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     308,
+     831,
+     52,
+     52
+    ],
+    "inVp": 13,
+    "centreSelf": false,
+    "centreTop": "offscreen"
+   },
+   "dockCart": {
+    "pe": "auto",
+    "vis": "visible",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     159,
+     782,
+     71,
+     48
+    ],
+    "inVp": 48,
+    "centreSelf": true,
+    "centreTop": "svg.[object SVGAnima"
+   },
+   "ariaExpanded": "false",
+   "badge": "0",
+   "calcResult": "5 600 ₽",
+   "calcCollapsed": "5 600 ₽",
+   "guests": "≈ 10 чел.",
+   "weight": "2 кг",
+   "qty": "1 шт",
+   "maxHints": []
+  },
+  "p2_stepperWalk": {
+   "sel": "#calcWeightPlus",
+   "label": "calculator weight stepper",
+   "presses": 19,
+   "requested": 20,
+   "rows": [
+    {
+     "press": 1,
+     "scroll": "in-view",
+     "rect": [
+      240,
+      146,
+      48,
+      48
+     ],
+     "hittable": "25/25",
+     "point": [
+      248,
+      154
+     ],
+     "value": "2.5 кг",
+     "result": "7 000 ₽",
+     "guests": "≈ 13 чел.",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "calcWeightPlus"
+     ]
+    },
+    {
+     "press": 2,
+     "scroll": "in-view",
+     "rect": [
+      230,
+      136,
+      67.2,
+      67.2
+     ],
+     "hittable": "19/25",
+     "point": [
+      242,
+      148
+     ],
+     "value": "3 кг",
+     "result": "8 400 ₽",
+     "guests": "≈ 15 чел.",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "calcWeightPlus"
+     ]
+    },
+    {
+     "press": 3,
+     "scroll": "in-view",
+     "rect": [
+      230,
+      136,
+      67.2,
+      67.2
+     ],
+     "hittable": "19/25",
+     "point": [
+      242,
+      148
+     ],
+     "value": "3.5 кг",
+     "result": "9 800 ₽",
+     "guests": "≈ 18 чел.",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "calcWeightPlus"
+     ]
+    },
+    {
+     "press": 4,
+     "scroll": "in-view",
+     "rect": [
+      230,
+      136,
+      67.2,
+      67.2
+     ],
+     "hittable": "19/25",
+     "point": [
+      242,
+      148
+     ],
+     "value": "4 кг",
+     "result": "11 200 ₽",
+     "guests": "≈ 20 чел.",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "calcWeightPlus"
+     ]
+    },
+    {
+     "press": 5,
+     "scroll": "in-view",
+     "rect": [
+      230,
+      136,
+      67.2,
+      67.2
+     ],
+     "hittable": "19/25",
+     "point": [
+      242,
+      148
+     ],
+     "value": "4.5 кг",
+     "result": "12 600 ₽",
+     "guests": "≈ 23 чел.",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "calcWeightPlus"
+     ]
+    },
+    {
+     "press": 6,
+     "scroll": "in-view",
+     "rect": [
+      230,
+      136,
+      67.2,
+      67.2
+     ],
+     "hittable": "19/25",
+     "point": [
+      242,
+      148
+     ],
+     "value": "5 кг",
+     "result": "14 000 ₽",
+     "guests": "≈ 25 чел.",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "calcWeightPlus"
+     ]
+    },
+    {
+     "press": 7,
+     "scroll": "in-view",
+     "rect": [
+      230,
+      136,
+      67.2,
+      67.2
+     ],
+     "hittable": "19/25",
+     "point": [
+      242,
+      148
+     ],
+     "value": "5.5 кг",
+     "result": "15 400 ₽",
+     "guests": "≈ 28 чел.",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "calcWeightPlus"
+     ]
+    },
+    {
+     "press": 8,
+     "scroll": "in-view",
+     "rect": [
+      230,
+      136,
+      67.2,
+      67.2
+     ],
+     "hittable": "19/25",
+     "point": [
+      242,
+      148
+     ],
+     "value": "6 кг",
+     "result": "16 800 ₽",
+     "guests": "≈ 30 чел.",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "calcWeightPlus"
+     ]
+    },
+    {
+     "press": 9,
+     "scroll": "in-view",
+     "rect": [
+      230,
+      136,
+      67.2,
+      67.2
+     ],
+     "hittable": "19/25",
+     "point": [
+      242,
+      148
+     ],
+     "value": "6.5 кг",
+     "result": "18 200 ₽",
+     "guests": "≈ 33 чел.",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "calcWeightPlus"
+     ]
+    },
+    {
+     "press": 10,
+     "scroll": "in-view",
+     "rect": [
+      230,
+      136,
+      67.2,
+      67.2
+     ],
+     "hittable": "19/25",
+     "point": [
+      242,
+      148
+     ],
+     "value": "7 кг",
+     "result": "19 600 ₽",
+     "guests": "≈ 35 чел.",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "calcWeightPlus"
+     ]
+    },
+    {
+     "press": 11,
+     "scroll": "in-view",
+     "rect": [
+      230,
+      136,
+      67.2,
+      67.2
+     ],
+     "hittable": "19/25",
+     "point": [
+      242,
+      148
+     ],
+     "value": "7.5 кг",
+     "result": "21 000 ₽",
+     "guests": "≈ 38 чел.",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "calcWeightPlus"
+     ]
+    },
+    {
+     "press": 12,
+     "scroll": "in-view",
+     "rect": [
+      230,
+      136,
+      67.2,
+      67.2
+     ],
+     "hittable": "19/25",
+     "point": [
+      242,
+      148
+     ],
+     "value": "8 кг",
+     "result": "22 400 ₽",
+     "guests": "≈ 40 чел.",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "calcWeightPlus"
+     ]
+    },
+    {
+     "press": 13,
+     "scroll": "in-view",
+     "rect": [
+      230,
+      136,
+      67.2,
+      67.2
+     ],
+     "hittable": "19/25",
+     "point": [
+      242,
+      148
+     ],
+     "value": "8.5 кг",
+     "result": "23 800 ₽",
+     "guests": "≈ 43 чел.",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "calcWeightPlus"
+     ]
+    },
+    {
+     "press": 14,
+     "scroll": "in-view",
+     "rect": [
+      230,
+      136,
+      67.2,
+      67.2
+     ],
+     "hittable": "19/25",
+     "point": [
+      242,
+      148
+     ],
+     "value": "9 кг",
+     "result": "25 200 ₽",
+     "guests": "≈ 45 чел.",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "calcWeightPlus"
+     ]
+    },
+    {
+     "press": 15,
+     "scroll": "in-view",
+     "rect": [
+      230,
+      136,
+      67.2,
+      67.2
+     ],
+     "hittable": "19/25",
+     "point": [
+      242,
+      148
+     ],
+     "value": "9.5 кг",
+     "result": "26 600 ₽",
+     "guests": "≈ 48 чел.",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "calcWeightPlus"
+     ]
+    },
+    {
+     "press": 16,
+     "scroll": "in-view",
+     "rect": [
+      230,
+      136,
+      67.2,
+      67.2
+     ],
+     "hittable": "19/25",
+     "point": [
+      242,
+      148
+     ],
+     "value": "10 кг",
+     "result": "28 000 ₽",
+     "guests": "≈ 50 чел.",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "calcWeightPlus"
+     ]
+    },
+    {
+     "press": 17,
+     "scroll": "in-view",
+     "rect": [
+      240,
+      146,
+      48,
+      48
+     ],
+     "hittable": "25/25",
+     "point": [
+      248,
+      154
+     ],
+     "value": "10 кг",
+     "result": "28 000 ₽",
+     "guests": "≈ 50 чел.",
+     "clicks": 0,
+     "trusted": true,
+     "targets": []
+    },
+    {
+     "press": 18,
+     "scroll": "in-view",
+     "rect": [
+      240,
+      146,
+      48,
+      48
+     ],
+     "hittable": "25/25",
+     "point": [
+      248,
+      154
+     ],
+     "value": "10 кг",
+     "result": "28 000 ₽",
+     "guests": "≈ 50 чел.",
+     "clicks": 0,
+     "trusted": true,
+     "targets": []
+    },
+    {
+     "press": 19,
+     "scroll": "in-view",
+     "rect": [
+      240,
+      146,
+      48,
+      48
+     ],
+     "hittable": "25/25",
+     "point": [
+      248,
+      154
+     ],
+     "value": "10 кг",
+     "result": "28 000 ₽",
+     "guests": "≈ 50 чел.",
+     "clicks": 0,
+     "trusted": true,
+     "targets": []
+    }
+   ],
+   "first": {
+    "press": 1,
+    "scroll": "in-view",
+    "rect": [
+     240,
+     146,
+     48,
+     48
+    ],
+    "hittable": "25/25",
+    "point": [
+     248,
+     154
+    ],
+    "value": "2.5 кг",
+    "result": "7 000 ₽",
+    "guests": "≈ 13 чел.",
+    "clicks": 1,
+    "trusted": true,
+    "targets": [
+     "calcWeightPlus"
+    ]
+   },
+   "last": {
+    "press": 19,
+    "scroll": "in-view",
+    "rect": [
+     240,
+     146,
+     48,
+     48
+    ],
+    "hittable": "25/25",
+    "point": [
+     248,
+     154
+    ],
+    "value": "10 кг",
+    "result": "28 000 ₽",
+    "guests": "≈ 50 чел.",
+    "clicks": 0,
+    "trusted": true,
+    "targets": []
+   },
+   "stoppedAt": null
+  },
+  "p2_calculatorCeiling": {
+   "scrollY": 3903,
+   "dockIdle": false,
+   "dockOut": false,
+   "dockShown": true,
+   "panelOpen": false,
+   "calcRightCol": {
+    "pe": "auto",
+    "vis": "visible",
+    "op": "1",
+    "ty": "0)",
+    "rect": [
+     12,
+     703,
+     366,
+     95
+    ],
+    "inVp": 95,
+    "centreSelf": true,
+    "centreTop": "calcResultCollapsed"
+   },
+   "collapsedBar": {
+    "pe": "auto",
+    "vis": "visible",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     12,
+     704,
+     366,
+     94
+    ],
+    "inVp": 94,
+    "centreSelf": true,
+    "centreTop": "calcResultCollapsed"
+   },
+   "addBtn": {
+    "pe": "auto",
+    "vis": "hidden",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     30,
+     830,
+     266,
+     50
+    ],
+    "inVp": 14,
+    "centreSelf": false,
+    "centreTop": "offscreen"
+   },
+   "openCartBtn": {
+    "pe": "auto",
+    "vis": "hidden",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     308,
+     829,
+     52,
+     52
+    ],
+    "inVp": 15,
+    "centreSelf": false,
+    "centreTop": "offscreen"
+   },
+   "dockCart": {
+    "pe": "auto",
+    "vis": "visible",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     159,
+     782,
+     71,
+     48
+    ],
+    "inVp": 48,
+    "centreSelf": true,
+    "centreTop": "svg.[object SVGAnima"
+   },
+   "ariaExpanded": "false",
+   "badge": "0",
+   "calcResult": "28 000 ₽",
+   "calcCollapsed": "28 000 ₽",
+   "guests": "≈ 50 чел.",
+   "weight": "10 кг",
+   "qty": "1 шт",
+   "maxHints": []
+  },
+  "p3_clickBar": {
+   "sel": "#calcCollapsedBar",
+   "note": "toggleCalcPanel()",
+   "found": true,
+   "rect": [
+    12,
+    704,
+    366,
+    94
+   ],
+   "scanned": 25,
+   "hittable": 20,
+   "point": {
+    "x": 73,
+    "y": 720,
+    "self": true,
+    "top": "calcCollapsedBar"
+   },
+   "blockers": [
+    "A.mc-btn",
+    "A.mc-btn mc-active",
+    "BUTTON.mc-btn mc-btn--ord",
+    "mcMoreBtn"
+   ],
+   "clicked": true,
+   "scroll": "in-view",
+   "clicks": 1,
+   "trusted": true,
+   "targets": [
+    "calcCollapsedBar"
+   ]
+  },
+  "p3_afterExpand": {
+   "scrollY": 3903,
+   "dockIdle": false,
+   "dockOut": false,
+   "dockShown": true,
+   "panelOpen": true,
+   "calcRightCol": {
+    "pe": "auto",
+    "vis": "visible",
+    "op": "1",
+    "ty": "0)",
+    "rect": [
+     12,
+     454,
+     366,
+     344
+    ],
+    "inVp": 344,
+    "centreSelf": true,
+    "centreTop": "SPAN.calc-summary-chi"
+   },
+   "collapsedBar": {
+    "pe": "auto",
+    "vis": "visible",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     12,
+     455,
+     366,
+     94
+    ],
+    "inVp": 94,
+    "centreSelf": true,
+    "centreTop": "calcResultCollapsed"
+   },
+   "addBtn": {
+    "pe": "auto",
+    "vis": "visible",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     30,
+     707,
+     266,
+     50
+    ],
+    "inVp": 50,
+    "centreSelf": true,
+    "centreTop": "SPAN.calc-add-btn-lab"
+   },
+   "openCartBtn": {
+    "pe": "auto",
+    "vis": "visible",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     308,
+     706,
+     52,
+     52
+    ],
+    "inVp": 52,
+    "centreSelf": true,
+    "centreTop": "svg.[object SVGAnima"
+   },
+   "dockCart": {
+    "pe": "auto",
+    "vis": "visible",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     159,
+     782,
+     71,
+     48
+    ],
+    "inVp": 48,
+    "centreSelf": true,
+    "centreTop": "svg.[object SVGAnima"
+   },
+   "ariaExpanded": "true",
+   "badge": "0",
+   "calcResult": "28 000 ₽",
+   "calcCollapsed": "28 000 ₽",
+   "guests": "≈ 50 чел.",
+   "weight": "10 кг",
+   "qty": "1 шт",
+   "maxHints": []
+  },
+  "p3_clickAdd": {
+   "sel": ".calc-add-btn",
+   "note": "addCalcToCartOnly(this)",
+   "found": true,
+   "rect": [
+    30,
+    707,
+    266,
+    50
+   ],
+   "scanned": 25,
+   "hittable": 25,
+   "point": {
+    "x": 74,
+    "y": 715,
+    "self": true,
+    "top": "BUTTON.calc-add-btn"
+   },
+   "blockers": [],
+   "clicked": true,
+   "scroll": "in-view",
+   "clicks": 1,
+   "trusted": true,
+   "targets": [
+    "BUTTON.calc-add-btn"
+   ]
+  },
+  "p3_afterAdd": {
+   "scrollY": 3903,
+   "dockIdle": false,
+   "dockOut": false,
+   "dockShown": true,
+   "panelOpen": true,
+   "calcRightCol": {
+    "pe": "auto",
+    "vis": "visible",
+    "op": "1",
+    "ty": "0)",
+    "rect": [
+     12,
+     454,
+     366,
+     344
+    ],
+    "inVp": 344,
+    "centreSelf": true,
+    "centreTop": "SPAN.calc-summary-chi"
+   },
+   "collapsedBar": {
+    "pe": "auto",
+    "vis": "visible",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     12,
+     455,
+     366,
+     94
+    ],
+    "inVp": 94,
+    "centreSelf": true,
+    "centreTop": "calcResultCollapsed"
+   },
+   "addBtn": {
+    "pe": "auto",
+    "vis": "visible",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     30,
+     707,
+     266,
+     50
+    ],
+    "inVp": 50,
+    "centreSelf": true,
+    "centreTop": "SPAN.calc-add-btn-lab"
+   },
+   "openCartBtn": {
+    "pe": "auto",
+    "vis": "visible",
+    "op": "1",
+    "ty": "-2.3884)",
+    "rect": [
+     305,
+     701,
+     58,
+     58
+    ],
+    "inVp": 58,
+    "centreSelf": true,
+    "centreTop": "svg.[object SVGAnima"
+   },
+   "dockCart": {
+    "pe": "auto",
+    "vis": "visible",
+    "op": "1",
+    "ty": "-",
+    "rect": [
+     159,
+     782,
+     71,
+     48
+    ],
+    "inVp": 48,
+    "centreSelf": true,
+    "centreTop": "svg.[object SVGAnima"
+   },
+   "ariaExpanded": "true",
+   "badge": "1",
+   "calcResult": "28 000 ₽",
+   "calcCollapsed": "28 000 ₽",
+   "guests": "≈ 50 чел.",
+   "weight": "10 кг",
+   "qty": "1 шт",
+   "maxHints": []
+  },
+  "p4_clickDockCart": {
+   "sel": "#mcNav .mc-btn--order",
+   "note": "dock cart button",
+   "found": true,
+   "rect": [
+    159,
+    782,
+    71.2,
+    48
+   ],
+   "scanned": 25,
+   "hittable": 25,
+   "point": {
+    "x": 171,
+    "y": 790,
+    "self": true,
+    "top": "BUTTON.mc-btn mc-btn--ord"
+   },
+   "blockers": [],
+   "clicked": true,
+   "scroll": "in-view",
+   "clicks": 1,
+   "trusted": true,
+   "targets": [
+    "BUTTON.mc-btn mc-btn--order"
+   ]
+  },
+  "p4_drawer": {
+   "inert": false,
+   "ariaHidden": "false",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "total": "28 000 ₽",
+   "itemCount": 1,
+   "firstItem": {
+    "name": "Бисквитный торт",
+    "qty": "10 кг",
+    "line": "28 000 ₽",
+    "price": "от 2 800 ₽/кг",
+    "mins": [
+     "🎨 Базовый декор"
+    ]
+   }
+  },
+  "p4_cartWalk": {
+   "sel": "#cartBody .cart-item .qty-btn:nth-of-type(2)",
+   "label": "cart line quantity +",
+   "presses": 23,
+   "requested": 44,
+   "rows": [
+    {
+     "press": 1,
+     "scroll": "in-view",
+     "rect": [
+      135,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      142,
+      336
+     ],
+     "value": "10.5 кг",
+     "line": "29 400 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "29 400 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 2,
+     "scroll": "in-view",
+     "rect": [
+      147,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      154,
+      336
+     ],
+     "value": "11 кг",
+     "line": "30 800 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "30 800 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 3,
+     "scroll": "in-view",
+     "rect": [
+      132,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      139,
+      336
+     ],
+     "value": "11.5 кг",
+     "line": "32 200 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "32 200 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 4,
+     "scroll": "in-view",
+     "rect": [
+      144,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      151,
+      336
+     ],
+     "value": "12 кг",
+     "line": "33 600 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "33 600 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 5,
+     "scroll": "in-view",
+     "rect": [
+      134,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      141,
+      336
+     ],
+     "value": "12.5 кг",
+     "line": "35 000 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "35 000 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 6,
+     "scroll": "in-view",
+     "rect": [
+      146,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      153,
+      336
+     ],
+     "value": "13 кг",
+     "line": "36 400 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "36 400 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 7,
+     "scroll": "in-view",
+     "rect": [
+      133,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      140,
+      336
+     ],
+     "value": "13.5 кг",
+     "line": "37 800 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "37 800 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 8,
+     "scroll": "in-view",
+     "rect": [
+      145,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      152,
+      336
+     ],
+     "value": "14 кг",
+     "line": "39 200 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "39 200 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 9,
+     "scroll": "in-view",
+     "rect": [
+      135,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      142,
+      336
+     ],
+     "value": "14.5 кг",
+     "line": "40 600 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "40 600 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 10,
+     "scroll": "in-view",
+     "rect": [
+      147,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      154,
+      336
+     ],
+     "value": "15 кг",
+     "line": "42 000 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "42 000 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 11,
+     "scroll": "in-view",
+     "rect": [
+      133,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      140,
+      336
+     ],
+     "value": "15.5 кг",
+     "line": "43 400 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "43 400 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 12,
+     "scroll": "in-view",
+     "rect": [
+      145,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      152,
+      336
+     ],
+     "value": "16 кг",
+     "line": "44 800 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "44 800 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 13,
+     "scroll": "in-view",
+     "rect": [
+      134,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      141,
+      336
+     ],
+     "value": "16.5 кг",
+     "line": "46 200 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "46 200 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 14,
+     "scroll": "in-view",
+     "rect": [
+      146,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      153,
+      336
+     ],
+     "value": "17 кг",
+     "line": "47 600 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "47 600 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 15,
+     "scroll": "in-view",
+     "rect": [
+      133,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      140,
+      336
+     ],
+     "value": "17.5 кг",
+     "line": "49 000 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "49 000 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 16,
+     "scroll": "in-view",
+     "rect": [
+      144,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      151,
+      336
+     ],
+     "value": "18 кг",
+     "line": "50 400 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "50 400 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 17,
+     "scroll": "in-view",
+     "rect": [
+      134,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      141,
+      336
+     ],
+     "value": "18.5 кг",
+     "line": "51 800 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "51 800 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 18,
+     "scroll": "in-view",
+     "rect": [
+      146,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      153,
+      336
+     ],
+     "value": "19 кг",
+     "line": "53 200 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "53 200 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 19,
+     "scroll": "in-view",
+     "rect": [
+      134,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      141,
+      336
+     ],
+     "value": "19.5 кг",
+     "line": "54 600 ₽",
+     "ariaDisabled": "false",
+     "title": "Увеличить количество",
+     "mins": "🎨 Базовый декор",
+     "total": "54 600 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 20,
+     "scroll": "in-view",
+     "rect": [
+      145,
+      329,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      152,
+      336
+     ],
+     "value": "20 кг",
+     "line": "56 000 ₽",
+     "ariaDisabled": "true",
+     "title": "Максимум: 20 кг",
+     "mins": "🎨 Базовый декор",
+     "total": "56 000 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 21,
+     "scroll": "in-view",
+     "rect": [
+      137,
+      354,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      144,
+      362
+     ],
+     "value": "20 кг",
+     "line": "56 000 ₽",
+     "ariaDisabled": "true",
+     "title": "Максимум: 20 кг",
+     "mins": "🎨 Базовый декор",
+     "total": "56 000 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 22,
+     "scroll": "in-view",
+     "rect": [
+      137,
+      354,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      144,
+      362
+     ],
+     "value": "20 кг",
+     "line": "56 000 ₽",
+     "ariaDisabled": "true",
+     "title": "Максимум: 20 кг",
+     "mins": "🎨 Базовый декор",
+     "total": "56 000 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    },
+    {
+     "press": 23,
+     "scroll": "in-view",
+     "rect": [
+      137,
+      354,
+      44,
+      44
+     ],
+     "hittable": "25/25",
+     "point": [
+      144,
+      362
+     ],
+     "value": "20 кг",
+     "line": "56 000 ₽",
+     "ariaDisabled": "true",
+     "title": "Максимум: 20 кг",
+     "mins": "🎨 Базовый декор",
+     "total": "56 000 ₽",
+     "clicks": 1,
+     "trusted": true,
+     "targets": [
+      "BUTTON.qty-btn"
+     ]
+    }
+   ],
+   "first": {
+    "press": 1,
+    "scroll": "in-view",
+    "rect": [
+     135,
+     329,
+     44,
+     44
+    ],
+    "hittable": "25/25",
+    "point": [
+     142,
+     336
+    ],
+    "value": "10.5 кг",
+    "line": "29 400 ₽",
+    "ariaDisabled": "false",
+    "title": "Увеличить количество",
+    "mins": "🎨 Базовый декор",
+    "total": "29 400 ₽",
+    "clicks": 1,
+    "trusted": true,
+    "targets": [
+     "BUTTON.qty-btn"
+    ]
+   },
+   "last": {
+    "press": 23,
+    "scroll": "in-view",
+    "rect": [
+     137,
+     354,
+     44,
+     44
+    ],
+    "hittable": "25/25",
+    "point": [
+     144,
+     362
+    ],
+    "value": "20 кг",
+    "line": "56 000 ₽",
+    "ariaDisabled": "true",
+    "title": "Максимум: 20 кг",
+    "mins": "🎨 Базовый декор",
+    "total": "56 000 ₽",
+    "clicks": 1,
+    "trusted": true,
+    "targets": [
+     "BUTTON.qty-btn"
+    ]
+   },
+   "stoppedAt": null
+  },
+  "p4_cartCeiling": {
+   "qty": "20 кг",
+   "line": "56 000 ₽",
+   "mins": [
+    "🎨 Базовый декор"
+   ],
+   "ariaDisabled": "true",
+   "title": "Максимум: 20 кг",
+   "plusRect": [
+    137,
+    354,
+    44,
+    44
+   ],
+   "plusTopAtCentre": "BUTTON.qty-btn",
+   "total": "56 000 ₽",
+   "calcResult": "28 000 ₽",
+   "calcCollapsed": "28 000 ₽",
+   "calcWeight": "10 кг"
+  },
+  "p5_clickCheckout": {
+   "sel": "#cartStep1Footer button",
+   "note": "goToFormStep via the visible button",
+   "found": true,
+   "rect": [
+    20,
+    527,
+    350,
+    50
+   ],
+   "scanned": 25,
+   "hittable": 25,
+   "point": {
+    "x": 78,
+    "y": 536,
+    "self": true,
+    "top": "BUTTON."
+   },
+   "blockers": [],
+   "clicked": true,
+   "scroll": "in-view",
+   "clicks": 1,
+   "trusted": true,
+   "targets": [
+    "BUTTON."
+   ]
+  },
+  "p5_step2": {
+   "footer": "block",
+   "body": "none",
+   "steps": [
+    "cart-step done",
+    "cart-step active",
+    "cart-step"
+   ]
+  },
+  "p5_form": {
+   "cname": {
+    "sel": "#cname",
+    "note": null,
+    "found": true,
+    "rect": [
+     20,
+     377,
+     350,
+     53
+    ],
+    "scanned": 25,
+    "hittable": 25,
+    "point": {
+     "x": 78,
+     "y": 386,
+     "self": true,
+     "top": "cname"
+    },
+    "blockers": [],
+    "clicked": true,
+    "scroll": "in-view",
+    "clicks": 1,
+    "trusted": true,
+    "targets": [
+     "cname"
+    ]
+   },
+   "cphone": {
+    "sel": "#cphone",
+    "note": null,
+    "found": true,
+    "rect": [
+     20,
+     452,
+     350,
+     53
+    ],
+    "scanned": 25,
+    "hittable": 25,
+    "point": {
+     "x": 78,
+     "y": 461,
+     "self": true,
+     "top": "cphone"
+    },
+    "blockers": [],
+    "clicked": true,
+    "scroll": "in-view",
+    "clicks": 1,
+    "trusted": true,
+    "targets": [
+     "cphone"
+    ]
+   },
+   "cdate": {
+    "sel": "#cdate",
+    "note": null,
+    "found": true,
+    "rect": [
+     20,
+     527,
+     350,
+     55
+    ],
+    "scanned": 25,
+    "hittable": 25,
+    "point": {
+     "x": 78,
+     "y": 536,
+     "self": true,
+     "top": "cdate"
+    },
+    "blockers": [],
+    "clicked": true,
+    "scroll": "in-view",
+    "clicks": 1,
+    "trusted": true,
+    "targets": [
+     "cdate"
+    ]
+   },
+   "ccomment": {
+    "sel": "#ccomment",
+    "note": null,
+    "found": true,
+    "rect": [
+     20,
+     604,
+     350,
+     76
+    ],
+    "scanned": 25,
+    "hittable": 25,
+    "point": {
+     "x": 78,
+     "y": 617,
+     "self": true,
+     "top": "ccomment"
+    },
+    "blockers": [],
+    "clicked": true,
+    "scroll": "in-view",
+    "clicks": 1,
+    "trusted": true,
+    "targets": [
+     "ccomment"
+    ]
+   },
+   "fields": {
+    "name": 12,
+    "phone": 12,
+    "date": "2026-12-20",
+    "comment": 61
+   },
+   "allHittable": true
+  },
+  "p5_btnWAdiag": {
+   "found": true,
+   "rect": [
+    20,
+    708,
+    350,
+    54
+   ],
+   "scanned": 25,
+   "hittable": 25,
+   "point": {
+    "x": 78,
+    "y": 717,
+    "self": true,
+    "top": "btnWA"
+   },
+   "blockers": []
+  },
+  "p5_clickBtnWA": {
+   "sel": "#btnWA",
+   "note": "the real footer WhatsApp button",
+   "found": true,
+   "rect": [
+    20,
+    708,
+    350,
+    54
+   ],
+   "scanned": 25,
+   "hittable": 25,
+   "point": {
+    "x": 78,
+    "y": 717,
+    "self": true,
+    "top": "btnWA"
+   },
+   "blockers": [],
+   "clicked": true,
+   "scroll": "in-view",
+   "clicks": 1,
+   "trusted": true,
+   "targets": [
+    "btnWA"
+   ]
+  },
+  "p5_afterWA": {
+   "opened": [
+    {
+     "url": "https://wa.me/79119038886?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%20%F0%9F%8E%82%0A%0A%E2%80%A2%20%D0%91%D0%B8%D1%81%D0%BA%D0%B2%D0%B8%D1%82%D0%BD%D1%8B%D0%B9%20%D1%82%D0%BE%D1%80%D1%82%20%E2%80%94%2020%20%D0%BA%D0%B3%20(%D0%BE%D1%82%202%20800%20%E2%82%BD%2F%D0%BA%D0%B3)%0A%20%20%D0%B4%D0%B5%D1%81%D0%B5%D1%80%D1%82%3A%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%20%C2%B7%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%BA%D0%B0%3A%20%D0%9C%D0%B8%D0%BA%D1%81%20%D1%8F%D0%B3%D0%BE%D0%B4%20%C2%B7%20%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%3A%20%D0%91%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%0A%0A%D0%98%D1%82%D0%BE%D0%B3%D0%BE%20(%D0%BF%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE)%3A%2056%C2%A0000%20%E2%82%BD%0A%E2%9A%A0%EF%B8%8F%20%D0%A6%D0%B5%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%E2%80%94%20%D0%BE%D0%BA%D0%BE%D0%BD%D1%87%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%BE%D0%B2%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%D1%81%D1%8F%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BE%D0%B1%D1%81%D1%83%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%20%D0%B8%20%D0%BD%D1%8E%D0%B0%D0%BD%D1%81%D0%BE%D0%B2.%0A%0A%D0%98%D0%BC%D1%8F%3A%20%D0%90%D0%BD%D0%BD%D0%B0%20%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D0%B0%0A%D0%A2%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%3A%20%2B79210000000%0A%D0%94%D0%B0%D1%82%D0%B0%3A%202026-12-20%0A%D0%9A%D0%BE%D0%BC%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D0%B9%3A%20%D0%91%D0%B8%D1%81%D0%BA%D0%B2%D0%B8%D1%82%D0%BD%D1%8B%D0%B9%20%D1%82%D0%BE%D1%80%D1%82%202%20%D0%BA%D0%B3%2C%20%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0%20%D0%B2%20%D1%86%D0%B5%D0%BD%D1%82%D1%80%20%D0%B2%20%D1%81%D1%83%D0%B1%D0%B1%D0%BE%D1%82%D1%83%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%2014%3A00.",
+     "len": 2016
+    }
+   ],
+   "leads": [
+    {
+     "channel": "whatsapp",
+     "source": "cart"
+    }
+   ],
+   "toasts": [],
+   "dataLayer": 6,
+   "steps": [
+    "cart-step done",
+    "cart-step done",
+    "cart-step active"
+   ],
+   "panel": false,
+   "panelRect": null,
+   "panelInView": false,
+   "textInView": false,
+   "statusText": null,
+   "textLen": null,
+   "textHead": null,
+   "bareLink": null,
+   "toastNow": "",
+   "toastShown": false
+  },
+  "p5_clickBtnTG": {
+   "sel": "#btnTG",
+   "note": "the real footer Telegram button",
+   "found": true,
+   "rect": [
+    20,
+    770,
+    350,
+    54
+   ],
+   "scanned": 25,
+   "hittable": 25,
+   "point": {
+    "x": 78,
+    "y": 779,
+    "self": true,
+    "top": "btnTG"
+   },
+   "blockers": [],
+   "clicked": true,
+   "scroll": "in-view",
+   "clicks": 1,
+   "trusted": true,
+   "targets": [
+    "btnTG"
+   ]
+  },
+  "p5_afterTG": {
+   "opened": [
+    {
+     "url": "https://wa.me/79119038886?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%20%F0%9F%8E%82%0A%0A%E2%80%A2%20%D0%91%D0%B8%D1%81%D0%BA%D0%B2%D0%B8%D1%82%D0%BD%D1%8B%D0%B9%20%D1%82%D0%BE%D1%80%D1%82%20%E2%80%94%2020%20%D0%BA%D0%B3%20(%D0%BE%D1%82%202%20800%20%E2%82%BD%2F%D0%BA%D0%B3)%0A%20%20%D0%B4%D0%B5%D1%81%D0%B5%D1%80%D1%82%3A%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%20%C2%B7%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%BA%D0%B0%3A%20%D0%9C%D0%B8%D0%BA%D1%81%20%D1%8F%D0%B3%D0%BE%D0%B4%20%C2%B7%20%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%3A%20%D0%91%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%0A%0A%D0%98%D1%82%D0%BE%D0%B3%D0%BE%20(%D0%BF%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE)%3A%2056%C2%A0000%20%E2%82%BD%0A%E2%9A%A0%EF%B8%8F%20%D0%A6%D0%B5%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D0%B4%D0%B2%D0%B0%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%E2%80%94%20%D0%BE%D0%BA%D0%BE%D0%BD%D1%87%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%BE%D0%B2%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%D1%81%D1%8F%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%20%D0%BE%D0%B1%D1%81%D1%83%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%20%D0%B8%20%D0%BD%D1%8E%D0%B0%D0%BD%D1%81%D0%BE%D0%B2.%0A%0A%D0%98%D0%BC%D1%8F%3A%20%D0%90%D0%BD%D0%BD%D0%B0%20%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D0%B0%0A%D0%A2%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%3A%20%2B79210000000%0A%D0%94%D0%B0%D1%82%D0%B0%3A%202026-12-20%0A%D0%9A%D0%BE%D0%BC%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D0%B9%3A%20%D0%91%D0%B8%D1%81%D0%BA%D0%B2%D0%B8%D1%82%D0%BD%D1%8B%D0%B9%20%D1%82%D0%BE%D1%80%D1%82%202%20%D0%BA%D0%B3%2C%20%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0%20%D0%B2%20%D1%86%D0%B5%D0%BD%D1%82%D1%80%20%D0%B2%20%D1%81%D1%83%D0%B1%D0%B1%D0%BE%D1%82%D1%83%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%2014%3A00.",
+     "len": 2016
+    },
+    {
+     "url": "https://t.me/milovi_cake",
+     "len": 24
+    }
+   ],
+   "leads": [
+    {
+     "channel": "whatsapp",
+     "source": "cart"
+    },
+    {
+     "channel": "telegram",
+     "source": "cart"
+    }
+   ],
+   "toasts": [
+    "Скопировано! Вставьте текст заказа в Telegram."
+   ],
+   "dataLayer": 8,
+   "steps": [
+    "cart-step done",
+    "cart-step done",
+    "cart-step active"
+   ],
+   "panel": false,
+   "panelRect": null,
+   "panelInView": false,
+   "textInView": false,
+   "statusText": null,
+   "textLen": null,
+   "textHead": null,
+   "bareLink": null,
+   "toastNow": "Скопировано! Вставьте текст заказа в Telegram.",
+   "toastShown": true
+  }
+ }
+}
