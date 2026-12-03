@@ -239,6 +239,22 @@ def mut_fingerprint_changed(dest):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
+
+def mut_marker_gone(dest):
+    path = dest / 'evidence' / 'claim-markers.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['rows'][0]['markers'][0]['count'] = 0
+    data['all_found'] = False
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+def mut_marker_gap(dest):
+    path = dest / 'evidence' / 'claim-markers.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['rows'] = data['rows'][1:]
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -262,6 +278,8 @@ CASES = [
     ('ценз языка потерял маршрут', mut_census16_short, 'routes'),
     ('сводка покрытия показывает слепую зону', mut_coverage_blind, 'routes with no examination'),
     ('отпечаток строки изменился, а отчёт молчит', mut_fingerprint_changed, 'cited lines changed'),
+    ('маркер строки исчез из продукта', mut_marker_gone, 'no longer found'),
+    ('маркер-файл не покрывает все строки без номеров', mut_marker_gap, 'does not cover'),
     ('MASTER отсутствует', mut_master_missing, 'MASTER_BUG_MATRIX.md'),
     ('файл предложения отсутствует', mut_proposal_missing, 'master-row-text.md'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),

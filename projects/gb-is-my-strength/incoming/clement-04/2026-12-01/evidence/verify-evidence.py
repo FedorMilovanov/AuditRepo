@@ -429,6 +429,27 @@ def check_handoff_matches_evidence(errors):
             fail(f'REPORT.md says {m.group(1)} cited lines changed, the fingerprints say '
                  f'{len(changed)}', errors)
 
+    cm_path = HERE / 'claim-markers.json'
+    if not cm_path.is_file():
+        fail('claim-markers.json: missing, so the rows without line numbers have no '
+             'product-side check at all', errors)
+    else:
+        cm = json.loads(cm_path.read_text(encoding='utf-8'))
+        if not cm.get('all_found'):
+            bad = [c['id'] for c in cm.get('rows', [])
+                   if any(m.get('count', 0) <= 0 for m in c.get('markers', []))]
+            fail(f'claim-markers.json: markers of {bad} are no longer found in the '
+                 f'product, so the row now says something untrue', errors)
+        fp_path = HERE / 'line-fingerprints.json'
+        if fp_path.is_file():
+            fp = json.loads(fp_path.read_text(encoding='utf-8'))
+            no_lines = {r['id'] for r in fp.get('rows', []) if not r.get('cited_lines')}
+            covered = {c['id'] for c in cm.get('rows', [])}
+            gap = sorted(no_lines - covered)
+            if gap:
+                fail(f'claim-markers.json does not cover the rows that have no line '
+                     f'numbers: {gap}', errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None
