@@ -638,6 +638,20 @@ if have_product; then
     fi
 fi
 
+# 42. §BJ: G74 is the only alt-text rule, and it does `if (!alt) continue; // empty
+#     alt = decorative, that's OK`. That is true only when the image IS decorative;
+#     WCAG requires the author to say so with aria-hidden/role. 20 content images
+#     carry an empty alt with no such marker, 10 of them on delivered pages, and
+#     the neighbouring caption already holds the text the alt should contain.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/alt-empty-is-not-decorative.py") >"$OUT" 2>&1; then
+        pass "alt-empty-is-not-decorative (0 missing alt; 20 content images empty, 0 marked decorative)"
+    else
+        fail "alt-empty-is-not-decorative (the alt population changed — re-read before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

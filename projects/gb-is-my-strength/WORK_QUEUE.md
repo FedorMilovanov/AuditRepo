@@ -336,3 +336,13 @@ Read in order, §AU–§AZ describe a single system rather than six findings. Ga
 - **Form 36, the quietest of the six:** correct code whose subject moved away and which still sits at the old address — because «the condition is false for everyone» is indistinguishable from «everything is fine».
 - Fix (owner's decision): decide which of the three names is canonical per page, then move the comparison to that source (built `PageHead` for native routes) instead of leaving it gated off; or delete the two rules so the gate stops implying it checks them.
 
+### S. The only alt-text rule accepts the value it should be checking (§BJ)
+
+- **The tree is complete on alt — measured first.** 55 tracked pages, 431 `<img>`, **0** without an `alt` attribute. That is rare and real.
+- **The rule trusts what it should police.** G74 in `audit-pro.js` is the only alt-text rule; its comment promises «not empty», its code does `if (!alt) continue; // empty alt = decorative, that's OK`. That holds only when the image *is* decorative, and HTML cannot distinguish that from a forgotten alt — which is why WCAG 1.1.1 requires the author to say so with `aria-hidden="true"` or `role="presentation"`. The rule reads the value it was meant to check and prints «Image alt text: no "image of…" / filename / too-short patterns».
+- **What is underneath:** `alt=""` on 51 tags; 29 are the 1×1 Yandex counter; of the 22 remaining, **0** carry a decorative marker. Two are empty-`src` placeholders filled at runtime, and all 40 photo records on `/karty/avraam/` carry real alt in `route.json` — so those are correct and counted apart.
+- **Result: 20 content images with no alt and no marker, 10 of them on delivered pages** (`/articles/krajne-li-isporcheno-serdce/` 5, `/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/` 5), plus 10 on the internal `/audit/atlas-preview/`.
+- **The text already exists two lines away.** Behind five of them the caption reads «I · Испорчено ли сердце верующего? Иеремия 17 · 41 мин». The description is printed on the page; it never went into the `alt`.
+- **Form 37, the sharpest yet:** §BI ran a correct rule whose condition went false; §BJ runs the rule and it performs the wrong operation — it does not check an empty alt for decoration, it declares the empty alt to be the decoration.
+- Fix: require `aria-hidden="true"` or `role="presentation"` whenever `alt=""`, and fill the 10 delivered cases from the caption that already exists beside them.
+

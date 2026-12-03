@@ -3675,6 +3675,60 @@ BI8. REPRODUCE. evidence/gate-reaches-zero-pages.txt; gate 41 of verify-all.sh.
      -> exit 1; assert more drift than measured -> exit 1; substitute an input in
      which every route is authoritative -> exit 1.
 
-STATUS: verify-all.sh 43/43 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
+BJ0. SECOND SESSION RESET, RECOVERED THE SAME WAY. /tmp/gbs gone, checkout at the
+     base commit and shallow again. git fetch --unshallow, hard reset to
+     origin/arena/8494d681-auditrepo (e59b8932), fresh Product clone at b3b054c31,
+     then verify-all.sh re-run: 43/43 before any new work.
+
+BJ1. THE TREE IS COMPLETE ON ALT — MEASURED FIRST. 55 tracked pages, 431 <img>
+     tags, 0 without an alt attribute. That is rare and it is real.
+
+BJ2. THE RULE ACCEPTS WHAT IT SHOULD POLICE. G74 (audit-pro.js) is the only
+     alt-text rule. Its comment promises «not empty, not redundant, not the
+     filename»; its code does:
+
+         if (!alt) continue; // empty alt = decorative, that's OK
+
+     «empty alt = decorative» holds only when the image IS decorative, and HTML
+     cannot tell that from «forgot to write one» — which is exactly what WCAG
+     1.1.1 exists for: the author must SAY so with aria-hidden or
+     role=presentation. The rule reads the value it was meant to check, trusts it
+     as proof of its own correctness, and prints «Image alt text: no "image of…" /
+     filename / too-short patterns» — true of the subset it looked at, silent on
+     the subset it skipped.
+
+BJ3. WHAT IS UNDERNEATH. 431 tags, alt="" on 51. Of those, 29 are the 1x1 Yandex
+     counter (honestly decorative). 22 remain; how many carry aria-hidden or
+     role=presentation? Zero. Two of the 22 are empty-src placeholders filled at
+     runtime, and on /karty/avraam/ all 40 photo records in route.json carry real
+     alt text («Зиккурат Ура — вид с воздуха»), so those two are correct by
+     construction and are counted apart. That leaves 20 content images with no
+     alt text and no decorative marker; 10 of them on delivered pages
+     (/articles/krajne-li-isporcheno-serdce/ 5, /articles/rimlyanam-7-.../ 5).
+
+BJ4. THE TEXT IS ALREADY TWO LINES AWAY. Behind five images on the first article
+     the caption reads «I · Испорчено ли сердце верующего? Иеремия 17 · 41 мин»
+     and «II · Римлянам 7 Верующий или неверующий? · 12 мин». The description
+     exists and is printed on the page; it simply did not go into the alt.
+
+BJ5. FORM 37, AND THE SHARPEST YET. §BI wrote a correct rule whose condition went
+     false; §BJ runs the rule and has it perform the wrong operation — it does not
+     check an empty alt for decoration, it declares the empty alt to be the
+     decoration. Not an omission: the substitution of a judgement by its absence.
+
+BJ6. WHAT THIS IS NOT. Not a missing attribute (0 of 431). Not «empty alt is
+     always wrong» (29 counters and 2 placeholders are correct). Not a data defect
+     on /karty/avraam/ (40 of 40 records have real alt). Not «G74 is useless» (it
+     does catch «image of…» and filenames among non-empty alts).
+
+BJ7. REPRODUCE. evidence/alt-empty-is-not-decorative.txt; gate 42 of
+     verify-all.sh. Controls: A the tree is otherwise complete (0 of 431); B the
+     empty alts are not marked decorative anywhere (20 content, 0 explicit, 2
+     proven placeholders); C the defect reaches delivered pages (10); D the rule
+     accepts empty alt without checking for decoration. Mutations: claim the rule
+     is absent -> exit 1; claim wider coverage than measured -> exit 1; substitute
+     an input where every empty alt is marked decorative -> exit 1.
+
+STATUS: verify-all.sh 44/44 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
 30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD, 37 §BE, 38 §BF, 39 §BG,
-40 §BH, 41 §BI. Product b3b054c31, 0 tracked changes.
+40 §BH, 41 §BI, 42 §BJ. Product b3b054c31, 0 tracked changes.

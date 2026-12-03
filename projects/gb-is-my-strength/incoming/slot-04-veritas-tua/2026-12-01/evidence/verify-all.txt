@@ -41,6 +41,7 @@
   PASS  offline-says-not-found (fallback works, says «не найдена» x2, «offline» x0)
   PASS  route-json-self-contradiction (2 contradicted; ishod is withheld and public)
   PASS  gate-reaches-zero-pages (guard satisfied by 0 of 104; 5 genuine drifts behind it)
+  PASS  alt-empty-is-not-decorative (0 missing alt; 20 content images empty, 0 marked decorative)
 == Checks that need Product on disk ==
   PASS  surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
   PASS  glyphguard.py (shipped rule reproduces 23/2/25 — exit code, not a print)
