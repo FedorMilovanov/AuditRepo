@@ -367,6 +367,34 @@ def check_handoff_matches_evidence(errors):
                 fail(f'product-locator-sweep.json is for {sw["product_main"]}, '
                      f'but the newest drift checkpoint is {ref[:8]}', errors)
 
+    c16_path = HERE / 'lang-of-parts-census-16.json'
+    old_path = HERE / 'lang-of-parts-census.json'
+    if not c16_path.is_file():
+        fail('lang-of-parts-census-16.json: missing, so nothing shows that the language '
+             'census covers all 16 routes rather than the nine it was measured on', errors)
+    else:
+        c16 = json.loads(c16_path.read_text(encoding='utf-8'))
+        g16 = json.loads((HERE / 'article-like-census-and-groups.json').read_text(encoding='utf-8'))
+        want = sum(1 for r in g16['routes'] if r.get('group') == 4)
+        if len(c16.get('routes') or []) != want or c16.get('missing'):
+            fail(f'lang-of-parts-census-16.json covers {len(c16.get("routes") or [])} '
+                 f'routes of {want}, missing {c16.get("missing")}', errors)
+        if old_path.is_file():
+            old = json.loads(old_path.read_text(encoding='utf-8'))
+            if old.get('total_untagged') != c16.get('total_untagged'):
+                fail(f'language census disagrees with itself: 9 routes say '
+                     f'{old.get("total_untagged")} untagged, 16 routes say '
+                     f'{c16.get("total_untagged")}', errors)
+    rc_path = HERE / 'route-coverage.json'
+    if not rc_path.is_file():
+        fail('route-coverage.json: missing, so nothing shows that every group-4 route '
+             'was examined at all', errors)
+    else:
+        rc = json.loads(rc_path.read_text(encoding='utf-8'))
+        if rc.get('blind_spots'):
+            fail(f'route-coverage.json: routes with no examination evidence: '
+                 f'{sorted(rc["blind_spots"])}', errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None

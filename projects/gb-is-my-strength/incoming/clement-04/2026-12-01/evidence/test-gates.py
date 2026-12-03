@@ -215,6 +215,22 @@ def mut_sweep_stale(dest):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
+
+def mut_census16_short(dest):
+    path = dest / 'evidence' / 'lang-of-parts-census-16.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['routes'] = data['routes'][:-1]
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+def mut_coverage_blind(dest):
+    path = dest / 'evidence' / 'route-coverage.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['blind_spots'] = {evidence_row: ['файлы маршрута']
+                           for evidence_row in [data['rows'][0]['route']]}
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -235,6 +251,8 @@ CASES = [
     ('locator сокращён многоточием', mut_locator_abbreviated, 'ellipsis'),
     ('число маркеров в патче расходится с json', mut_marker_total, 'marker total'),
     ('прогон locator показывает пропуск', mut_sweep_stale, 'rows'),
+    ('ценз языка потерял маршрут', mut_census16_short, 'routes'),
+    ('сводка покрытия показывает слепую зону', mut_coverage_blind, 'routes with no examination'),
     ('MASTER отсутствует', mut_master_missing, 'MASTER_BUG_MATRIX.md'),
     ('файл предложения отсутствует', mut_proposal_missing, 'master-row-text.md'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),
