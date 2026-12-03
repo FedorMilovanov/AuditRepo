@@ -5,8 +5,8 @@
 - Project: `milovi-cake`. One bounded cross-project read of `milovi-school` is included, and §2.4 states exactly why it is inside this package rather than in a School intake.
 - Cake anchor measured: `025b9b241c0d51156157f54f7f65320918dc7179` (checkout clean, `git status --porcelain` empty).
 - School anchor read: `9a0b52e6bcfda5635694b83cf2ec88150b7901e6` — **identical to the anchor CALIPER and CINNABAR both published for School, so there is no drift to reconcile**.
-- Machine-readable cross-check: `raw/anvil-wave19-static-crosscheck.txt` (678 lines, S0–S11). Every figure quoted below is computed at run time by `raw/wave19crosscheck.py` from the two checkouts and the eleven witness JSONs; nothing is transcribed by hand.
-- Witnesses added this wave: 11 JSONs (`anvil-cnb-landmark`, `anvil-cnb-contrast`, `anvil-cnb-darkstory`, `anvil-cnb-nojs`, `anvil-ms03-modality`, `anvil-ms03b-modality`, `anvil-mc05-targetsize`, `anvil-mc05b-targetsize`, `anvil-mc05c-validity`, `anvil-mc05d-badges`, `anvil-mc05e-badges2`) and their 11 probes (`raw/wave19-*.mjs`).
+- Machine-readable cross-check: `raw/anvil-wave19-static-crosscheck.txt` (776 lines, S0–S12). Every figure quoted below is computed at run time by `raw/wave19crosscheck.py` from the two checkouts and the twelve witness JSONs; nothing is transcribed by hand.
+- Witnesses added this wave: 12 JSONs (`anvil-cnb-landmark`, `anvil-cnb-contrast`, `anvil-cnb-darkstory`, `anvil-cnb-nojs`, `anvil-ms03-modality`, `anvil-ms03b-modality`, `anvil-mc05-targetsize`, `anvil-mc05b-targetsize`, `anvil-mc05c-validity`, `anvil-mc05d-badges`, `anvil-mc05e-badges2`, `anvil-probit-dataprice`) and their 12 probes (`raw/wave19-*.mjs`).
 - Tooling: Chromium via `playwright-core` + `@sparticuz/chromium`, mobile emulation `390×844` unless stated, `isMobile + hasTouch`; **axe-core 4.14.1** installed from the package registry for this wave.
 
 ---
@@ -28,9 +28,11 @@
 | 11 | MS-03's direction: the consent panel should use the `useModalFocus.ts` the product already owns | CALIPER MS-03 | **CORRECTED** — the hook's lock is not optional, it also sets `inert` on the background, and Escape is explicitly outside its contract; adopting it would import Cake's MC-06 semantics into the one site that must keep scrolling | §12.1 |
 | 12 | MS-02's cover percentages (95 % at 360×640, ~73 % at 320×568) | CALIPER MS-02 | **NOT REPRODUCIBLE IN THIS ENVIRONMENT** — direction confirmed (22.2 % at 390×844, 83.2 % at 375×667), percentages are webfont-state dependent and School loads zero fonts locally | §12.2 |
 | 13 | ANVIL wave 18's witness "all wheel events `cancelable===false`, so no handler cancels the wheel" | ANVIL doc 20 | **WITHDRAWN BY ANVIL** — School shows the same flag while scrolling freely; the datum carries no information about handlers | §13 |
-| 14 | `CINNABAR-MC-HANDOFF-LONG-001` (long WhatsApp handoff) | CINNABAR §1 | **NOT ADJUDICATED** — needs a cart + messenger runtime harness; out of this wave's scope | §14 |
+| 14 | `CINNABAR-MC-HANDOFF-LONG-001` (long WhatsApp handoff) | CINNABAR §1 | **NOT ADJUDICATED** — needs a cart + messenger runtime harness; out of this wave's scope | §15 |
+| 15 | PROBIT wave 19 §5: the type cards' `data-price` *is* read at `js/main.js:2495` to set `calcDecorHint` visibility, so ANVIL's «inert» understates it | PROBIT `WAVE14-corrections.md` §5 | **REFUTED — the citation does not survive contact with the file.** `:2495` is `}`; the read is `:2510` behind `if (groupId === 'calcDecor')`; type cards call `selectCakeType`, which reads no price; `selectOpt` is never invoked with `calcType` at any of its 352 source call sites. A logging proxy records **0** reads from `calcType` and **0** `selectOpt` calls on a type-card click, and the decisive counterfactual (type card set to `0` while the hint is visible) leaves the hint visible. ANVIL's «inert» holds for the type cards; PROBIT's wording is correct for the *decor* card. Its measurement (`5 600 ₽` unmoved, `~ 12 600 ₽`) and its recommendation both stand | §14 |
+| 16 | PROBIT wave 19 §5: «the next author … will change 16 files and move nothing» | PROBIT `WAVE14-corrections.md` §5 | **CONFIRMED, and sharpened into W19-8** — 16 source HTML files carry 64 type-card attributes, but only 15 of the 31 built pages carry them (60), because the 16th is `prigorody/_template.html`, which is not emitted as a route; a repair scoped to what a browser can see re-regresses on the next suburb | §14.3 |
 
-New candidate rows ANVIL adds from this wave: **W19-1** the orphan-shell cluster (§3), **W19-2** the unresolved-contrast denominator (§6.2), **W19-3** the gallery's three-way no-JS contradiction (§7.2), **W19-5** the `--tap-min` availability split, 16 pages versus 15 (§9.3), **W19-6** the phantom-violation trap that any target-size gate on this site must avoid (§10.3), and **W19-7** the withdrawal of ANVIL's own wave-18 wheel-`cancelable` witness (§13).
+New candidate rows ANVIL adds from this wave: **W19-1** the orphan-shell cluster (§3), **W19-2** the unresolved-contrast denominator (§6.2), **W19-3** the gallery's three-way no-JS contradiction (§7.2), **W19-5** the `--tap-min` availability split, 16 pages versus 15 (§9.3), **W19-6** the phantom-violation trap that any target-size gate on this site must avoid (§10.3), **W19-7** the withdrawal of ANVIL's own wave-18 wheel-`cancelable` witness (§13), and **W19-8** the authoring-template repair scope, 16 source files against 15 built pages (§14.3).
 
 ---
 
@@ -69,7 +71,7 @@ One string was changed locally so both branches read `'>=22.22.0'`. That file is
 
 `src/components/AnalyticsConsent.astro` emits the panel **only** when `PUBLIC_GA_ID` or `PUBLIC_YANDEX_METRIKA_ID` is set (`:8 const enabled = Boolean(gaId || yandexId)`), and `public/analytics-consent.js:8` returns early when both are empty. With neither set, the built home page contains **zero** references to `/analytics-consent.js`: the component does not exist in the artifact, so CALIPER's School measurements cannot be reproduced from a default local build at all. The dist was therefore rebuilt once with a synthetic `PUBLIC_GA_ID=G-ANVILSYNTH00`. **No analytics request was observed leaving any page** (0 requests on all eight cells), which is expected: the sandbox has no egress to those hosts.
 
-Why this belongs in the Cake package: ANVIL is registered in `projects/milovi-cake`, and the only reason School was read at all is that CALIPER's *Cake* row MC-06 is classified by comparison with School («each site is wrong in the opposite direction, and neither can be fixed by copying the other»). Settling that comparison settles the Cake row. **No School matrix row is created here, no School defect is asserted beyond what CALIPER already published, and no School intake is opened** — the School material is a bounded cross-project source-and-build read, and it is handed to the School lane as such (§15).
+Why this belongs in the Cake package: ANVIL is registered in `projects/milovi-cake`, and the only reason School was read at all is that CALIPER's *Cake* row MC-06 is classified by comparison with School («each site is wrong in the opposite direction, and neither can be fixed by copying the other»). Settling that comparison settles the Cake row. **No School matrix row is created here, no School defect is asserted beyond what CALIPER already published, and no School intake is opened** — the School material is a bounded cross-project source-and-build read, and it is handed to the School lane as such (§16).
 
 ### 2.5 Method notes carried into this wave from earlier ones
 
@@ -417,17 +419,77 @@ A second, related method note: the first probe in this wave measured `cancelable
 
 ---
 
-## 14. Not adjudicated, and open
+## 14. PROBIT wave 19 §5 — a contradiction of an ANVIL claim, tested against its own citation
+
+PROBIT's wave 19 (`projects/milovi-cake/incoming/probit/2026-12-02/WAVE14-corrections.md`, landed at `d45acdf` while this wave was in flight) accepts three ANVIL corrections from wave 17, withdraws one of its own readings, and **contradicts one ANVIL claim**: that the calculator's type cards carry an inert fourth copy of the price table. Its §5 states that «`selectCakeType` passes the clicked element to a handler that reads `data-price` to set the `calcDecorHint` visibility (`:2495`)», and concludes the attribute is «a duplicated datum with one non-price consumer, not an inert copy».
+
+ANVIL tested that sentence instead of accepting it, for two reasons: it is falsifiable from the file in a few minutes, and it belongs to the same class of error ANVIL is withdrawing from its own wave 18 in §13 — a datum cited as carrying information it does not carry.
+
+### 14.1 The citation does not survive contact with the file
+
+At anchor `025b9b24`, `js/main.js:2495` is `}` — the closing brace of the preceding function. `selectOpt` begins at `:2497`, and the `calcDecorHint` read PROBIT describes is at **`:2510`**, inside a guard that is true for exactly one group:
+
+```js
+if (groupId === 'calcDecor') { const hint = document.getElementById('calcDecorHint'); if (hint) { const price = parseInt(opt.dataset.price || 0); hint.classList.toggle('visible', price > 0); } }
+```
+
+A census of the whole shipped JS tree finds **exactly three** `data-price` consumers — all three `dataset.price`, none `getAttribute` — and each is scoped away from the type group:
+
+| line | consumer | why it cannot reach a type card |
+|---|---|---|
+| `:439` | `calcDecorSurcharge(_cakeType, decorEl)` | `decorEl = document.querySelector('#calcDecor .selected')` (`:2532`) — decor group only |
+| `:2510` | the `calcDecorHint` toggle | guarded by `groupId === 'calcDecor'` |
+| `:2533` | `fillPrice` | `fillEl = document.querySelector('#' + cfg.fillGroup + ' .selected')` (`:2531`) — a fill group only |
+
+The type cards never enter `selectOpt` at all. Their markup is `onclick="selectCakeType(this,'biscuit')"`, and `selectCakeType` (`:2377`) contains no price read; `selectOpt` is invoked from **352 source call sites** passing exactly four group ids — `calcFill` 192, `calcFillBento` 80, `calcFill3d` 48, `calcDecor` 32 — and **`calcType` is never among them**. `CAKE_CONFIGS[*].fillGroup` is likewise never `calcType`. So all three consumers are unreachable from a type-card click, statically.
+
+### 14.2 The runtime test, and the counterfactual that decides it
+
+`raw/wave19-dataprice.mjs` patches `HTMLElement.prototype.dataset` with a logging proxy before any page script runs, so every `price` read is recorded with the element's calculator group and the function that performed it, and wraps `window.selectOpt` to record its arguments. Four phases on `/` at 390×844, consent pre-denied (`raw/anvil-probit-dataprice.json`):
+
+| phase | `#calcResult` | `#calcDecorHint` | `dataset.price` reads by group (function) | `selectOpt` calls |
+|---|---|---|---|---|
+| p0 baseline | `5 600 ₽` | `calc-decor-hint` | — | — |
+| pA type card `2800 → 9999`, clicked | `5 600 ₽` | `calc-decor-hint` | `calcFill` 1 (`updateCalc`), `calcDecor` 1 (`calcDecorSurcharge`) | **0** |
+| pB decor card `1000 → 7000`, clicked | `~ 12 600 ₽` | `calc-decor-hint visible` | `calcDecor` 2 (**one inside `selectOpt`** = `:2510`), `calcFill` 1 | `['calcDecor']` |
+| pC type card set to `0` **while the hint is visible**, clicked | `~ 12 600 ₽` | `calc-decor-hint visible` | `calcFill` 1, `calcDecor` 1 | **0** |
+
+- **pA is PROBIT's own mutation, reproduced.** The result does not move, and neither does the hint. Had `:2510` been reachable from a type-card click, `9999 > 0` would have added `visible`. The two reads that do happen are on *other* elements, and their recorded stacks name the functions that performed them.
+- **pB proves the instrument sees consumers at all** — without it, "0 reads" would be indistinguishable from a broken probe. Mutating the decor card logs a read *inside `selectOpt` itself*, toggles the hint to `visible`, and moves the result to `~ 12 600 ₽`: PROBIT's figure, reproduced to the character.
+- **pC is the decisive counterfactual**, because it is the only phase in which PROBIT's mechanism would produce a change *in the opposite direction*. With the hint already showing, the type card's `data-price` is set to `0` and the type card is clicked; `price > 0` would then be false and `visible` would be removed. It is not: the hint keeps `visible`, with zero reads from `calcType` and zero `selectOpt` calls.
+
+Instrument self-consistency, asserted by the generator rather than trusted: in every phase, `getAttribute('data-price')` calls equal `dataset.price` reads **+ 6**, and the 6 is the probe's own snapshot (4 type cards + 2 decor cards). The `getAttribute` channel is therefore not used as evidence — Blink routes `dataset` through it and the snapshot contaminates it — but its exact accounting shows no consumer escaping the log.
+
+### 14.3 W19-8 — PROBIT's «16 files» is exact, and the 16th is the one that matters
+
+PROBIT writes that the next author who believes the attribute moves a price «will change 16 files and move nothing». Measured, the number is right: **16 source HTML files** carry the four type cards (64 attributes) — `index.html`, the 14 suburb pages, and **`prigorody/_template.html`**. Only **15 of the 31 built pages** carry them (60 attributes), because the template is not emitted as a route.
+
+That one-file delta is the operative point. **W19-8**: on this product the repair scope is the authoring source, not the built output, and the suburb template is the file that silently re-regresses — a repair scoped to what a browser can see would fix 15 pages, leave the template, and re-introduce all four duplicates the next time a suburb is generated from it. It is the same source-versus-output asymmetry that every count in this package keeps explicit.
+
+For completeness: the four values duplicate `CAKE_CONFIGS` exactly today — biscuit `2800` = `pricePerKg`, bento `1600` and bentomaxi `3000` = `fixedPrice`, cake3d `5000` = `pricePerKg` — so the attribute is a *faithful* duplicate, which is precisely what makes it dangerous. One non-shipped file also mentions it, `scripts/css_coverage.cjs:144`, but as a hover selector (`.calc-opt[data-price], .bento-seg-opt`) used to measure CSS coverage, not as a price read.
+
+### 14.4 Verdict
+
+PROBIT's **measurement reproduces exactly**, and its **recommendation stands unchanged**: delete `data-price` from the type cards, take the hint's price from `CAKE_CONFIGS`, and the duplicate disappears. Its **§5 contradiction is refuted.** The cited line is a closing brace; the real read sits behind a decor-only guard; type cards call a different function that never reads the attribute; and the decisive counterfactual shows the claimed mechanism does not fire in the one direction that would expose it.
+
+The two packages were describing two different elements. ANVIL's «inert» is correct **for the type cards**; PROBIT's «a duplicated datum with one non-price consumer» is correct **for the decor card**, which is where the `:2510` read actually happens. The distinction PROBIT wanted to record — that «inert» understates the risk — survives, but for a different reason than the one given: not because something reads the value, but because the value matches the authoritative table on all four cards across 16 source files, so it reads like a source of truth and is not one.
+
+**Method note, and it is the second time this wave that it has mattered:** a line citation is itself a claim, and the cheapest test of a claim is to read the line. `:2495` and `:2510` are fifteen lines apart in a 3 400-line file, and the difference between them is a guard that changes the verdict. The same discipline produced §8, where a *reason* was wrong behind a correct conclusion.
+
+---
+
+## 15. Not adjudicated, and open
 
 1. **`CINNABAR-MC-HANDOFF-LONG-001`** — the long-WhatsApp-handoff row (lead event suppressed, step stays at 2, full-text recovery shown, Telegram diverges) was **not** adjudicated. It needs a cart + messenger runtime harness with `window.open` interception and a `dataLayer` observer, and it is the one CINNABAR row left open. Its source anchors (`js/main.js:827`, `:992–1070`, the 4 096-character budget in `fitCartWhatsAppUrl`) were not re-read this wave, so nothing here supports or contradicts it.
 2. **CINNABAR's §2 confirmations** of CALIPER MC-01/MC-02/MC-03 and its §4 challenge to MC-04 were not re-adjudicated row by row, because ANVIL has already adjudicated all four independently (docs 06, 17, 20). One connection is worth recording: CINNABAR's MC-04 challenge states that «the Pages build rewrites all 31 pages to a single `jsh=1584dd76c682` identity» — an independent confirmation of the build-hashing behaviour behind wave 18's **W18-1**, whose consequence CINNABAR did not draw (14 pathname-only precache entries, 665 075 B never serveable). The two packages agree on the mechanism and differ only in how far it was followed.
 3. **Touch modality** was still never measured on either site. Every input here is wheel, PageDown, `scrollBy`, Tab and Escape.
 4. **School-side findings are not filed.** MS-01, MS-02, MS-04, MS-05, MS-06, MS-07 and MS-08 were read but not adjudicated; only MS-03 was, and only because a Cake row is classified by comparison with it.
 5. **The LATTICE PR #634 Lighthouse quotation remains unverified** — `storage.googleapis.com` is not reachable from this sandbox, unchanged since wave 16.
+6. **PROBIT wave 19's other three dispositions needed no ANVIL action.** Its §1–§3 are PROBIT accepting ANVIL's wave-17 challenges (the `/gallery/` `alt` withdrawal, `selectCakeType` reading `CAKE_CONFIGS` rather than `products[]`, and the tilde rule at `:2534`), and its §4 withdraws its own reading of the `js/main.js:428–435` comment. None of the four is a claim about ANVIL, so none was re-adjudicated; only §5 was testable, and it is refuted in §14.
 
 ---
 
-## 15. Boundaries — what this wave does not prove
+## 16. Boundaries — what this wave does not prove
 
 1. The School build ran on a **patched vendor CLI preflight** and a **synthetic analytics id**. The panel's geometry and behaviour come from the shipped `public/analytics-consent.js`, but this is not a production artifact, no analytics request was ever made, and the School service worker is skipped in local development builds by the project's own configuration.
 2. All School measurements are **font-fallback** measurements. Anything depending on hero height is environment-bound (§12.2).
@@ -436,4 +498,5 @@ A second, related method note: the first probe in this wave measured `cancelable
 5. The 2.5.8 census **under-reports** (circle-versus-box only) and did not evaluate the essential/equivalent exceptions systematically (§10.3).
 6. The orphan-shell cluster is a **correlation across four rows**, computed from sheet links, `<main>` presence and token resolution. It is not proof of a single authoring decision, and `/gallery/` shows the set is not perfectly closed.
 7. **No School defect is asserted and no School matrix row is created.** The School material is a bounded cross-project read for the purpose of settling a Cake row's classification, and it should be handed to the School lane rather than admitted here.
-8. No production DOM, CrUX, Search Console, Yandex Metrica, analytics-admin or provider data was read. No legal, revenue, conversion or field-performance claim is made. Nothing was written to either product repository; both checkouts are clean.
+8. §14 **mutates `data-price` attributes in a live page and patches `HTMLElement.prototype.dataset`** to log reads. That is a counterfactual lab instrument, not a shipped state; the patch is installed before any page script runs, so it cannot miss an early consumer, and its own accounting is asserted (`getAttribute` calls = `dataset` reads + 6, the probe's snapshot) rather than trusted.
+9. No production DOM, CrUX, Search Console, Yandex Metrica, analytics-admin or provider data was read. No legal, revenue, conversion or field-performance claim is made. Nothing was written to either product repository; both checkouts are clean.

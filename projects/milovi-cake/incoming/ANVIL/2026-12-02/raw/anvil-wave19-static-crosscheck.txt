@@ -652,7 +652,102 @@ S10  RECONCILIATION WITH THE WAVE-18 POPULATIONS
   Nothing in wave 18 is contradicted; one more consequence of the same cause is added.
 
 ==============================================================================
-S11  WHAT THIS WAVE DOES NOT PROVE
+S11  PROBIT WAVE 19 S5 - THE 'data-price IS READ' CONTRADICTION, TESTED AGAINST ITS OWN CITATION
+==============================================================================
+  Claim under test (projects/milovi-cake/incoming/probit/2026-12-02/WAVE14-corrections.md S5):
+    'selectCakeType passes the clicked element to a handler that reads data-price to set the
+     calcDecorHint visibility (:2495)' - so the type-card attribute is not inert.
+
+-- S11.1  what is actually at the cited line, and where the real read is -----
+     js/main.js:2495  (the line PROBIT cites)     : '}'
+     js/main.js:2497  (the function it belongs to): function selectOpt(el, groupId) {
+     js/main.js:2510  (the real dataset.price read): if (groupId === 'calcDecor') { const hint = document.getElementById('calcDecorHint'); if (hint) { const price = parseInt(opt.dataset.price || 0); hint
+     -> :2495 is the closing brace of the preceding function. The read PROBIT describes is at
+        :2510, inside selectOpt, behind a guard that is true only for the decor group.
+
+-- S11.2  census: every data-price consumer in the shipped JS ----------------
+     js/main.js       :439   dataset.price
+     js/main.js       :2510  dataset.price
+     js/main.js       :2533  dataset.price
+     total occurrences in shipped JS : 3
+     -> all three consumers use dataset.price; none uses getAttribute, which is why the
+        dataset proxy in S11.4 is the right instrument and sees every one of them.
+
+-- S11.3  can any of the three reach a type card? ----------------------------
+     :439   decorEl = document.querySelector('#calcDecor .selected')  -> decor group only
+     :2510  guarded by if (groupId === 'calcDecor')                  -> decor group only
+     :2533  fillEl = document.querySelector('#' + cfg.fillGroup + ..) -> a fill group only
+     source of :2531-2533 : const fillEl = document.querySelector('#' + cfg.fillGroup + ' .selected');
+     source of :2532      : const decorEl = document.querySelector('#calcDecor .selected');
+     selectOpt(this,'X') call sites in source HTML, by group id:
+        calcFill       192
+        calcFillBento  80
+        calcFill3d     48
+        calcDecor      32
+        TOTAL          352
+     -> 'calcType' is never passed to selectOpt, so :2510 cannot fire on a type-card click.
+     type-card markup (index.html) : 4 cards, each onclick="selectCakeType(this,'..')"
+     the duplicated datum, card by card, against the authoritative table:
+        biscuit    data-price=2800  CAKE_CONFIGS.pricePerKg=2800  fillGroup=calcFill      IDENTICAL
+        bento      data-price=1600  CAKE_CONFIGS.fixedPrice=1600  fillGroup=calcFillBento IDENTICAL
+        bentomaxi  data-price=3000  CAKE_CONFIGS.fixedPrice=3000  fillGroup=calcFillBento IDENTICAL
+        cake3d     data-price=5000  CAKE_CONFIGS.pricePerKg=5000  fillGroup=calcFill3d    IDENTICAL
+     -> the four values duplicate CAKE_CONFIGS exactly today. That is precisely the risk PROBIT
+        describes, and it is why the recommendation to delete them stands either way.
+     built pages carrying type-card data-price : 15 of 31 (60 cards)
+     SOURCE files an author must edit          : 16 (64 cards)
+        of which the authoring template        : ['prigorody/_template.html']
+     -> PROBIT's '16 files' is exact, and the 16-vs-15 delta is prigorody/_template.html, which
+        is not emitted as a route. That file is the one that matters most: repairing the 15
+        built pages would leave the template, and the next suburb would re-introduce all four
+        duplicates on build. The repair scope is the source, not the output.
+     non-shipped files mentioning data-price   : [('scripts/css_coverage.cjs', 1)]
+
+-- S11.4  runtime: a proxy over HTMLElement.prototype.dataset logs every price read 
+     phase                                      result         hint class                 dataset.price reads by group
+     p0_baseline                                5 600 ₽        calc-decor-hint            {}
+     pA_type_2800_to_9999_then_click            5 600 ₽        calc-decor-hint            {"calcDecor": 1, "calcFill": 1}
+     pB_decor_1000_to_7000_then_click           ~ 12 600 ₽     calc-decor-hint visible    {"calcDecor": 2, "calcFill": 1}
+     pC_type_price_0_while_hint_visible_then_cl ~ 12 600 ₽     calc-decor-hint visible    {"calcDecor": 1, "calcFill": 1}
+
+     call stacks recorded by the proxy (the function that performed each read):
+        pA_type_2800_to_9999_then_click            calcFill   updateCalc
+        pA_type_2800_to_9999_then_click            calcDecor  calcDecorSurcharge
+        pB_decor_1000_to_7000_then_click           calcDecor  selectOpt
+        pB_decor_1000_to_7000_then_click           calcFill   updateCalc
+        pB_decor_1000_to_7000_then_click           calcDecor  calcDecorSurcharge
+        pC_type_price_0_while_hint_visible_then_cl calcFill   updateCalc
+        pC_type_price_0_while_hint_visible_then_cl calcDecor  calcDecorSurcharge
+
+     pA is PROBIT's own mutation, reproduced: biscuit data-price 2800 -> 9999, then a real
+        click. The result stays 5 600 ₽, the hint stays 'calc-decor-hint', selectOpt is never called, and the two
+        reads that do happen are calcFill (updateCalc) and calcDecor (calcDecorSurcharge) - both
+        on other elements. Had :2510 been reachable, 9999 > 0 would have shown the hint.
+     pB proves the instrument sees consumers: the decor card 1000 -> 7000, clicked, logs a read
+        inside selectOpt itself (the :2510 line), toggles the hint to 'visible', and moves the
+        result to ~ 12 600 ₽ - PROBIT's figure, reproduced to the character.
+     pC is the decisive counterfactual. With the hint already visible, the type card's
+        data-price is set to 0 and the type card is clicked. If :2510 were reachable from a
+        type-card click, its 'price > 0' test would be false and the hint would LOSE 'visible'.
+        It keeps it: 'calc-decor-hint visible', with zero reads from calcType and zero selectOpt calls.
+
+     instrument self-consistency: in every phase, getAttribute('data-price') calls equal
+        dataset.price reads + 6, and the 6 is the probe's own snapshot (4 type cards + 2 decor
+        cards). The getAttribute channel is therefore NOT used as evidence - Blink routes
+        dataset through it and the snapshot contaminates it - but its exact accounting shows
+        that no consumer is escaping the log.
+
+     VERDICT: PROBIT's measurement reproduces exactly and its recommendation stands, but its S5
+     contradiction is refuted. The cited :2495 is the closing brace of the preceding function;
+     the real read is :2510 behind a decor-only guard; type cards call selectCakeType, which
+     contains no data-price read; and selectOpt is never invoked with 'calcType' at any of its
+     352 source call sites. ANVIL wave 17's 'inert' is correct FOR THE TYPE CARDS, and PROBIT's
+     'duplicated datum with one non-price consumer' is correct FOR THE DECOR CARD - a different
+     element in a different group. Both packages recommend the same repair: delete the four
+     attributes, take the hint's price from CAKE_CONFIGS, and the duplicate disappears.
+
+==============================================================================
+S12  WHAT THIS WAVE DOES NOT PROVE
 ==============================================================================
   1. CINNABAR-MC-HANDOFF-LONG-001 is NOT adjudicated: it needs a cart + messenger runtime
      harness and was out of this wave's scope. Its source anchors were not re-read.
@@ -674,5 +769,8 @@ S11  WHAT THIS WAVE DOES NOT PROVE
      targets, so the funnel in S6 UNDER-reports. Its 0 result is a lower bound that
      happens to match CALIPER's independent 8-route run.
   8. No production DOM, CrUX, Search Console, analytics or provider data was read.
+  9. S11 mutates data-price attributes in a live page and patches HTMLElement.prototype.dataset
+     to log reads. That is a counterfactual lab instrument, not a shipped state, and the patch is
+     installed before any page script runs so it cannot miss an early consumer.
 
 generated by raw/wave19crosscheck.py; every figure above is computed at run time.

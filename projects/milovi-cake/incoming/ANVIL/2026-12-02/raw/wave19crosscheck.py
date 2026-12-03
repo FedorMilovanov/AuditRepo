@@ -862,7 +862,192 @@ p("  seen from two axes: 16 pages carry both shared sheets, 15 carry neither or 
 p("  Nothing in wave 18 is contradicted; one more consequence of the same cause is added.")
 
 # --------------------------------------------------------------------------- S11
-head("S11  WHAT THIS WAVE DOES NOT PROVE")
+head("S11  PROBIT WAVE 19 S5 - THE 'data-price IS READ' CONTRADICTION, TESTED AGAINST ITS OWN CITATION")
+p("  Claim under test (projects/milovi-cake/incoming/probit/2026-12-02/WAVE14-corrections.md S5):")
+p("    'selectCakeType passes the clicked element to a handler that reads data-price to set the")
+p("     calcDecorHint visibility (:2495)' - so the type-card attribute is not inert.")
+
+sub("S11.1  what is actually at the cited line, and where the real read is")
+main_js = read(os.path.join(MC, "js", "main.js"))
+mlines = main_js.split("\n")
+p("     js/main.js:2495  (the line PROBIT cites)     : %r" % mlines[2494].strip()[:90])
+p("     js/main.js:2497  (the function it belongs to): %s" % mlines[2496].strip()[:90])
+p("     js/main.js:2510  (the real dataset.price read): %s" % mlines[2509].strip()[:150])
+assert mlines[2494].strip() == "}", "line 2495 is no longer the closing brace; re-derive"
+assert "calcDecorHint" in mlines[2509], "the hint read moved; re-derive"
+assert "groupId === 'calcDecor'" in mlines[2509], "the guard moved; re-derive"
+p("     -> :2495 is the closing brace of the preceding function. The read PROBIT describes is at")
+p("        :2510, inside selectOpt, behind a guard that is true only for the decor group.")
+
+sub("S11.2  census: every data-price consumer in the shipped JS")
+consumers = []
+for root, dirs, files in os.walk(MC):
+    dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "_site")]
+    for f in sorted(files):
+        if not f.endswith(".js"):
+            continue
+        path = os.path.join(root, f)
+        txt = read(path)
+        for m in re.finditer(r"(data-price|dataset\.price)", txt):
+            consumers.append((os.path.relpath(path, MC).replace(os.sep, "/"),
+                              txt[: m.start()].count("\n") + 1, m.group(1)))
+for c in consumers:
+    p("     %-16s :%-5d %s" % c)
+p("     total occurrences in shipped JS : %d" % len(consumers))
+assert len(consumers) == 3, "the consumer census changed; re-derive"
+assert all(c[2] == "dataset.price" for c in consumers), \
+    "a getAttribute('data-price') consumer appeared; re-derive"
+p("     -> all three consumers use dataset.price; none uses getAttribute, which is why the")
+p("        dataset proxy in S11.4 is the right instrument and sees every one of them.")
+
+sub("S11.3  can any of the three reach a type card?")
+for ln, why in ((439, "decorEl = document.querySelector('#calcDecor .selected')  -> decor group only"),
+                (2510, "guarded by if (groupId === 'calcDecor')                  -> decor group only"),
+                (2533, "fillEl = document.querySelector('#' + cfg.fillGroup + ..) -> a fill group only")):
+    p("     :%-5d %s" % (ln, why))
+i = main_js.find("const fillEl")
+p("     source of :2531-2533 : %s" % mlines[i and main_js[:i].count("\n")].strip()[:110])
+p("     source of :2532      : %s" % mlines[2531].strip()[:110])
+groupids = {}
+for root, dirs, files in os.walk(MC):
+    dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "_site")]
+    for f in sorted(files):
+        if not f.endswith(".html"):
+            continue
+        txt = read(os.path.join(root, f))
+        for m in re.finditer(r"selectOpt\(this,'([A-Za-z0-9]+)'\)", txt):
+            groupids[m.group(1)] = groupids.get(m.group(1), 0) + 1
+p("     selectOpt(this,'X') call sites in source HTML, by group id:")
+for k in sorted(groupids, key=lambda x: -groupids[x]):
+    p("        %-14s %d" % (k, groupids[k]))
+p("        %-14s %d" % ("TOTAL", sum(groupids.values())))
+assert "calcType" not in groupids, "selectOpt is reachable from a type card; rewrite the verdict"
+p("     -> 'calcType' is never passed to selectOpt, so :2510 cannot fire on a type-card click.")
+card_re = re.compile(r'<div class="calc-opt calc-type-card[^"]*" data-price="(\d+)" data-type="(\w+)"'
+                     r' onclick="selectCakeType\(this,\'(\w+)\'\)">')
+cards = card_re.findall(read(os.path.join(MC, "index.html")))
+p("     type-card markup (index.html) : %d cards, each onclick=\"selectCakeType(this,'..')\"" % len(cards))
+assert len(cards) == 4, "the type-card count changed; re-derive"
+ci = main_js.find("CAKE_CONFIGS = {")
+cfgblock = main_js[ci:main_js.find("};", ci) + 2]
+cfgmap = {}
+for name, body in re.findall(r"(\w+):\s*\{([^}]*)\}", cfgblock):
+    cfgmap[name] = (re.search(r"pricePerKg:\s*(\w+)", body).group(1),
+                    re.search(r"fixedPrice:\s*(\w+)", body).group(1),
+                    re.search(r"fillGroup:\s*'(\w+)'", body).group(1))
+p("     the duplicated datum, card by card, against the authoritative table:")
+for price, dtype, otype in cards:
+    assert dtype == otype, "data-type and the onclick argument disagree; re-derive"
+    ppk, fp, fg = cfgmap[dtype]
+    auth = ppk if ppk != "null" else fp
+    p("        %-10s data-price=%-5s CAKE_CONFIGS.%-9s=%-5s fillGroup=%-13s %s" % (
+        dtype, price, "pricePerKg" if ppk != "null" else "fixedPrice", auth, fg,
+        "IDENTICAL" if auth == price else "DIFFERS"))
+    assert auth == price, "a card's data-price no longer duplicates CAKE_CONFIGS; rewrite"
+    assert fg != "calcType", "a fillGroup points at the type group; re-derive"
+p("     -> the four values duplicate CAKE_CONFIGS exactly today. That is precisely the risk PROBIT")
+p("        describes, and it is why the recommendation to delete them stands either way.")
+pages = built_pages()
+npages = ncards = 0
+for route, path in pages:
+    n = len(card_re.findall(read(path)))
+    if n:
+        npages += 1
+        ncards += n
+p("     built pages carrying type-card data-price : %d of %d (%d cards)" % (npages, len(pages), ncards))
+srcfiles = []
+for root, dirs, files in os.walk(MC):
+    dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "_site")]
+    for f in sorted(files):
+        if not f.endswith(".html"):
+            continue
+        path = os.path.join(root, f)
+        n = len(card_re.findall(read(path)))
+        if n:
+            srcfiles.append((os.path.relpath(path, MC).replace(os.sep, "/"), n))
+p("     SOURCE files an author must edit          : %d (%d cards)" % (len(srcfiles), sum(n for _, n in srcfiles)))
+tpl = [f for f, n in srcfiles if "_template" in f]
+p("        of which the authoring template        : %s" % (tpl or "none"))
+assert len(srcfiles) == 16, "the repair scope changed; PROBIT's '16 files' must be re-checked"
+assert len(tpl) == 1, "the suburb template no longer carries the cards; re-derive"
+assert len(srcfiles) == npages + 1, "the 16-vs-15 delta is not the template; re-derive"
+p("     -> PROBIT's '16 files' is exact, and the 16-vs-15 delta is prigorody/_template.html, which")
+p("        is not emitted as a route. That file is the one that matters most: repairing the 15")
+p("        built pages would leave the template, and the next suburb would re-introduce all four")
+p("        duplicates on build. The repair scope is the source, not the output.")
+devscript = []
+for root, dirs, files in os.walk(MC):
+    dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "_site")]
+    for f in sorted(files):
+        if not f.endswith((".cjs", ".mjs")):
+            continue
+        path = os.path.join(root, f)
+        txt = read(path)
+        if "data-price" in txt:
+            devscript.append((os.path.relpath(path, MC).replace(os.sep, "/"), txt.count("data-price")))
+p("     non-shipped files mentioning data-price   : %s" % (devscript or "none"))
+
+sub("S11.4  runtime: a proxy over HTMLElement.prototype.dataset logs every price read")
+dp = load("anvil-probit-dataprice.json")
+ph = dp["phases"]
+order = ["p0_baseline", "pA_type_2800_to_9999_then_click", "pB_decor_1000_to_7000_then_click",
+         "pC_type_price_0_while_hint_visible_then_click"]
+p("     %-42s %-14s %-26s %s" % ("phase", "result", "hint class", "dataset.price reads by group"))
+for k in order:
+    x = ph[k]
+    by = {}
+    for r in x["reads"]:
+        by[r["group"]] = by.get(r["group"], 0) + 1
+    p("     %-42s %-14s %-26s %s" % (k[:42], x["result"], x["hint"], json.dumps(by, sort_keys=True)))
+    assert len(x["getAttr"]) == len(x["reads"]) + 6, \
+        "instrument accounting changed; re-derive"
+p()
+p("     call stacks recorded by the proxy (the function that performed each read):")
+for k in order:
+    for r in ph[k]["reads"]:
+        frame = r["stack"].split(" | ")[0].strip().replace("at ", "").split(" (")[0]
+        p("        %-42s %-10s %s" % (k[:42], r["group"], frame))
+base, a, b, c = (ph[x] for x in order)
+assert not [r for r in a["reads"] if r["group"] == "calcType"], "a type-card read appeared"
+assert not [r for r in c["reads"] if r["group"] == "calcType"], "a type-card read appeared"
+assert a["selectOptCalls"] == [] and c["selectOptCalls"] == [], "selectOpt ran on a type click"
+assert b["selectOptCalls"] == ["calcDecor"], "the decor counterfactual did not reach selectOpt"
+assert a["result"] == base["result"] and a["hint"] == base["hint"], "phase A moved something"
+assert "visible" not in a["hint"], "the hint became visible on a 9999 type card"
+assert "visible" in b["hint"] and "visible" in c["hint"], "the hint lost visible in pB/pC"
+assert b["result"] == c["result"], "phase C moved the result"
+assert any("selectOpt" in r["stack"] for r in b["reads"]), "pB did not log the :2510 read"
+p()
+p("     pA is PROBIT's own mutation, reproduced: biscuit data-price 2800 -> 9999, then a real")
+p("        click. The result stays %s, the hint stays %r, selectOpt is never called, and the two" % (a["result"], a["hint"]))
+p("        reads that do happen are calcFill (updateCalc) and calcDecor (calcDecorSurcharge) - both")
+p("        on other elements. Had :2510 been reachable, 9999 > 0 would have shown the hint.")
+p("     pB proves the instrument sees consumers: the decor card 1000 -> 7000, clicked, logs a read")
+p("        inside selectOpt itself (the :2510 line), toggles the hint to 'visible', and moves the")
+p("        result to %s - PROBIT's figure, reproduced to the character." % b["result"])
+p("     pC is the decisive counterfactual. With the hint already visible, the type card's")
+p("        data-price is set to 0 and the type card is clicked. If :2510 were reachable from a")
+p("        type-card click, its 'price > 0' test would be false and the hint would LOSE 'visible'.")
+p("        It keeps it: %r, with zero reads from calcType and zero selectOpt calls." % c["hint"])
+p()
+p("     instrument self-consistency: in every phase, getAttribute('data-price') calls equal")
+p("        dataset.price reads + 6, and the 6 is the probe's own snapshot (4 type cards + 2 decor")
+p("        cards). The getAttribute channel is therefore NOT used as evidence - Blink routes")
+p("        dataset through it and the snapshot contaminates it - but its exact accounting shows")
+p("        that no consumer is escaping the log.")
+p()
+p("     VERDICT: PROBIT's measurement reproduces exactly and its recommendation stands, but its S5")
+p("     contradiction is refuted. The cited :2495 is the closing brace of the preceding function;")
+p("     the real read is :2510 behind a decor-only guard; type cards call selectCakeType, which")
+p("     contains no data-price read; and selectOpt is never invoked with 'calcType' at any of its")
+p("     %d source call sites. ANVIL wave 17's 'inert' is correct FOR THE TYPE CARDS, and PROBIT's" % sum(groupids.values()))
+p("     'duplicated datum with one non-price consumer' is correct FOR THE DECOR CARD - a different")
+p("     element in a different group. Both packages recommend the same repair: delete the four")
+p("     attributes, take the hint's price from CAKE_CONFIGS, and the duplicate disappears.")
+
+
+# --------------------------------------------------------------------------- S12
+head("S12  WHAT THIS WAVE DOES NOT PROVE")
 p("  1. CINNABAR-MC-HANDOFF-LONG-001 is NOT adjudicated: it needs a cart + messenger runtime")
 p("     harness and was out of this wave's scope. Its source anchors were not re-read.")
 p("  2. School findings are NOT filed here. ANVIL is registered in projects/milovi-cake; the")
@@ -883,6 +1068,9 @@ p("     WCAG wording also forbids circle-versus-circle intersections between und
 p("     targets, so the funnel in S6 UNDER-reports. Its 0 result is a lower bound that")
 p("     happens to match CALIPER's independent 8-route run.")
 p("  8. No production DOM, CrUX, Search Console, analytics or provider data was read.")
+p("  9. S11 mutates data-price attributes in a live page and patches HTMLElement.prototype.dataset")
+p("     to log reads. That is a counterfactual lab instrument, not a shipped state, and the patch is")
+p("     installed before any page script runs so it cannot miss an early consumer.")
 
 p()
 p("generated by raw/wave19crosscheck.py; every figure above is computed at run time.")
