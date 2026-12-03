@@ -39,6 +39,22 @@ Because `audit:security` aborts `validate`, the downstream gates were also execu
 
 ## 2. Findings
 
+### MS-SUPPLY-DEPSEC-001 — `npm run audit:security` is red on the exact head (dev toolchain only)
+
+`npm audit --audit-level=moderate` → **10 advisories, 1 critical, 9 high**:
+
+| Package | Installed | Advisory | Severity | Patched |
+|---|---|---|---|---|
+| cross-spawn | 7.0.6 | GHSA-ghv9-86vm-4v8m / CVE-2026-137199 | critical | 7.1.0 |
+| minimatch | 11.0.1 | GHSA-cf2h-pxjq-68xw / CVE-2026-140008 | high | 11.0.7 |
+| minimatch | 11.0.1 | GHSA-c859-jr93-m5j4 / CVE-2026-140006 | moderate | 11.0.8 |
+
+- **Not a runtime risk**: `npm ls cross-spawn minimatch --omit=dev` is empty — both arrive only through `eslint@10.14.0` and `typescript-eslint@8.72.2`.
+- **Why CI was green**: all three advisories were published **2026-12-01**, after the last green CI run on this SHA (2026-11-28T10:11Z). The gate is honest; the database moved.
+- **The open Dependabot PR #83 does not fix it**: `npm ci` + `npm run audit:security` on `dependabot/npm_and_yarn/npm-safe-updates-48c8ff9fb2` still exits 1 — it keeps `"minimatch": "11.0.1"` in `overrides` and never overrides `cross-spawn`.
+- **Sufficient minimal fix, validated without touching the Product repo**: `overrides.minimatch = "^11.0.9"`, `overrides.cross-spawn = "^7.1.2"` resolves 11.0.10 / 7.1.2, `npm audit` → **0 vulnerabilities**, and full `npm run validate` → **exit 0** with all gates green.
+- Evidence: `school-dependency-security.json`.
+
 ### MS-A11Y-LANDMARK-001 — two unlabelled `contentinfo` landmarks on 161 of 168 indexable routes (WCAG-adjacent, best-practice)
 
 Every page carries the app footer (`src/components/Footer.tsx:16`, `<footer id="about">`) **and** the policy footer (`src/components/PolicyFooter.astro`, `<footer>`). Both are top-level siblings, so the document exposes two implicit `role="contentinfo"` landmarks with no distinguishing accessible name. Three pages suppress the policy footer via `hidePolicyFooter` (`/`, `/canon/`, `/history/`); policy pages built by `PolicyPage.astro` render only one.
