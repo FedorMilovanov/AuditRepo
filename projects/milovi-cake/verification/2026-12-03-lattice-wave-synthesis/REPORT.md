@@ -115,3 +115,13 @@
 ## Status boundary
 
 Synthesis proposal only. No MASTER row was added, removed, or edited by this document; admission decisions belong to the authorised MASTER writer / repository owner.
+
+---
+
+## Addendum (2026-12-03, post-synthesis arrivals)
+
+Two later arrivals change the table above and are recorded here instead of rewriting the synthesis:
+
+1. **PROBIT wave 20 (#639, merged) — new current candidate `cart-capacity` contradiction.** Calculator ceilings (`CAKE_CONFIGS`: biscuit 10 kg, 3D 15 kg) vs cart ceiling 20 kg via `cartQuantityMax()` in `js/main.js`, whose `maxiVariant ? 5` arm is unreachable (sole `hasMaxi` product is unit `шт`). Reproduced by PROBIT at runtime (20 kg → 56 000 ₽ → WhatsApp) and confirmed by LATTICE at source on `025b9b2`. Recommended disposition: **admit as current defect** (single-source the cap in `CAKE_CONFIGS`); two witnesses, bounded Product owner.
+2. **ANVIL wave 19 (#641, merged) — third-witness adjudication of CINNABAR.** Five of six CINNABAR rows reproduce exactly under axe-core 4.14.1 with node-level counts, plus a direction correction on landmarks (skip links exist on only 3 of 31 routes). This raises the CINNABAR block from two witnesses to three independent angles; the admit recommendations in §1 stand unchanged. ANVIL also root-causes CALIPER MC-05 and refutes one PROBIT §5 claim on its own citation — see ANVIL doc `21` for the peer-internal corrections, which do not alter the dispositions above.
+3. **KESTREL #622 merged** after a LATTICE maintainer fix (labelled anchor lines only; package content untouched). Its claims remain **unclassified by this synthesis** — the Telegram framing challenge in §4 stands, and the rest of the KESTREL package needs its own adjudication pass before any MASTER use.
