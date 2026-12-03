@@ -530,6 +530,21 @@ if have_product; then
     fi
 fi
 
+# 34. §BB: 22 of 34 asset references in tracked pages name a revision the file no
+#     longer has — and cache-bust, whose job is to fix that, is forbidden to
+#     touch them because they are `reference-only` protected. It prints 「↪
+#     preserved protected HTML artifacts: 53」 and then ✅ synchronized. The one
+#     unprotected file (404.html) is fully current, which proves the rewrite
+#     works and the protection is what freezes the stale set.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/stale-asset-revisions.py") >"$OUT" 2>&1; then
+        pass "stale-asset-revisions (22 of 34 references stale; protected files frozen; 404.html current)"
+    else
+        fail "stale-asset-revisions (guard behaviour or asset set changed — re-read)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

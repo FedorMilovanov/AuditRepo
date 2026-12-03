@@ -3183,8 +3183,56 @@ BA6. TWENTY-NINTH FORM. The report of this mechanism would have been the
      seventh instance of it, had the chain been a paragraph instead of nine
      executable links.
 
-STATUS: verify-all.sh 35/35 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
-30 §AX, 31 §AY, 32 §AZ, 33 §BA. Product b3b054c31, 0 tracked changes.
+────────────────────────────────────────────────────────────────────────────
+§BB — EVIDENCE TRANSCRIPT  (stale revisions, correctly refused, reported green)
+
+BB1. NEW GROUND. §AR asked which step verifies revisions and found it opens no
+     page. §BB asks the complementary question: when the revisions are wrong,
+     what happens — and what does the tool whose job is to fix them do.
+
+BB2. THE MEASUREMENT. Every ?v= in a tracked page against md5(bytes)[:8]:
+        references examined (file exists) : 34
+        ?v= != md5(file)[:8]              : 22
+        assets referenced but absent      :  0
+     Two thirds stale; 12 current, so the criterion separates.
+
+BB3. THREE SOURCES, TWO AGREE. src/lib/asset-version.js (43 entries) matches
+     the bytes in 43 of 43. sw.js PRECACHE_ASSETS agrees with it (guard G61 in
+     audit-pro.js compares exactly these two). The SHIPPED PAGES are the third,
+     and where they overlap: 11 of 23 disagree.
+        css/site.css   asset-version=a0716ec7  page=e3f745d1  md5=a0716ec7
+
+BB4. WHY NOTHING FIXES THEM — AND THE GUARD IS RIGHT.
+        if (authority.status === 'reference-only') { protectedPaths.add(...) }
+     The protected set is exactly the astro-owned routes §AW showed are never
+     delivered. cache-bust declines to rewrite reference copies — correct.
+     But per file: 1 fully current, 0 fully stale, 20 mixed.
+        articles/*/index.html  stale=18 current=1
+        404.html               fully current — it is NOT in the protected set.
+     So the rewrite works; the protection is what freezes the stale set.
+
+BB5. THE RUN REPORTS SUCCESS:
+        ✔ code-owned revision literals: 54
+        ↪ preserved protected HTML artifacts: 53
+        ✅ Asset revisions are synchronized; repository was not modified.  exit 0
+     «Synchronized» is true of the set it rewrote and false of the set it
+     protected, and the summary does not distinguish them. §AY's shape in
+     another subsystem.
+
+BB6. NOT CLAIMED: a live-cache defect (these 19 pages are not delivered, so a
+     returning visitor is not served a stale asset by them). The stale refs
+     matter as EVIDENCE — what an auditor, a migration script or audit-pro.js
+     reads as current state, and what the next faithful port copies forward.
+     Nor that cache-bust.js is wrong: given its contract it behaves as written,
+     including the deliberate 404 exception.
+
+BB7. TWENTY-NINTH FORM, SECOND INSTANCE. The tool is correct to refuse, the
+     refusal is correct, and the summary prints ✅ over a set it never examined
+     — so the only artefact that could have caught the drift reports it as
+     success.
+
+STATUS: verify-all.sh 36/36 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
+30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB. Product b3b054c31, 0 tracked changes.
 Product b3b054c31, 0 tracked changes.
 Product b3b054c31 (recloned read-only this wave), 0 tracked changes.
 Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.

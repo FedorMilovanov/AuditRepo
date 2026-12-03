@@ -2484,3 +2484,62 @@ BROKEN LINKS: ['AU  declared reading time is wrong']
 **§BA7. Twenty-ninth form.** §AP a rule that cannot fail · §AQ a mode nobody requests · §AR a check that skips its subject · §AS a check that reads text instead of code · §AT an expectation edited to match the defect · §AU a gate that verifies agreement among copies of a number · §AV a repair where main cannot see it · §AW a measurement of a file never delivered · §AX a process certified by a screenshot · §AY an approval that cannot be applied · §AZ a field filled by the clock of the process that fills it · **§BA: six findings, one mechanism — and the report of that mechanism would have been the seventh instance of it had the chain been a paragraph instead of nine executable links.**
 
 **§BA8. Reproduce.** `evidence/reading-time-chain.txt`. Gate **33** of `evidence/verify-all.sh` (`reading-time-chain.py`) re-derives all nine links from the tree: the declared-vs-implied ratio, the absence of any `/180` in the canonical audit, the reachability of `20f1d8b73`, the ownership class of the measured route, the presence of both numbers in one object, the five policy files' absence from `origin/main`, the JSON-LD overstatement, the decision/approval counts, and the machine-instant census. Controls: at least nine links, **every wave from AU to AZ represented by name**, the AZ criterion still discriminating, and no link a constant. `verify-all.sh` **35/35 PASS, 0 skipped**. Product `b3b054c31`, 0 tracked changes.
+
+## §BB — Twenty-two stale revisions, and the tool that would fix them is ordered not to
+
+**§BB1. New ground.** Service-worker and asset-revision behaviour had not been audited in this slot. §AR checked *which* step verifies revisions and found it opens no page (§AR, 20th form). This wave asks the complementary question: when the revisions themselves are wrong, what happens — and what does the tool whose entire job is to fix them do?
+
+**§BB2. The measurement.** Every `?v=` referenced by a tracked page, compared to `md5(bytes)[:8]` of the file it names:
+
+```
+asset references examined (file exists) : 34
+references whose ?v= != md5(file)[:8]   : 22
+assets referenced but absent from tree  : 0
+```
+
+Two thirds. `css/site.css` is referenced as `…?v=a0716ec7` on some pages and the file's digest is `a0716ec7` — so the revision scheme is sound and 22 references are simply behind it. Twelve are current, so the criterion separates rather than condemns.
+
+**§BB3. Three sources, and only two agree.** `src/lib/asset-version.js` is the declared single source of truth (`// Asset version helper — central source of truth`). Checked against the bytes: **all 43 of its entries equal `md5(file)[:8]`.** `sw.js`'s `PRECACHE_ASSETS` agrees with it too (and its own guard G61 in `audit-pro.js` compares precisely these two). The **shipped pages** are the third source, and where they overlap with the declaration, **11 of 23 disagree**:
+
+```
+css/site.css                asset-version=a0716ec7  page=e3f745d1  md5=a0716ec7
+css/command-palette.css     asset-version=3b88813f  page=c174cedb  md5=3b88813f
+js/site.js                  asset-version=a505847b  page=8009e039  md5=a505847b
+```
+
+The declaration is right in every case checked. The pages are stale.
+
+**§BB4. Why nothing fixes them — and the guard is correct.** `scripts/cache-bust.js` computes the digest and rewrites `?v=` everywhere it is permitted. It is not permitted here, and its own code says why:
+
+```js
+if (authority.status === 'reference-only') {
+  if (target.abs === path.join(ROOT, '404.html')) throw new Error(...);
+  protectedPaths.add(target.abs);
+}
+```
+
+The protected files are exactly the astro-owned routes §AW found are never delivered — 19 tracked pages. So the guard protects the right thing: it declines to rewrite reference copies. **But the reference copies are the ones still being read as evidence**, and the same asset carries a current revision in the one unprotected file and a stale one in every protected file:
+
+```
+per-file: 1 file fully current, 0 fully stale, 20 mixed
+  articles/20-antisovetov-pastoru/index.html    stale=18 current=1
+  articles/dzhon-gill-chast-4-ekzeget/index.html stale=18 current=1
+  the fully-current file is 404.html — not in the protected set
+```
+
+**§BB5. So the run reports success.** `node scripts/cache-bust.js`:
+
+```
+✔ code-owned revision literals: 54
+↪ preserved protected HTML artifacts: 53
+✅ Asset revisions are synchronized; repository was not modified.
+exit 0
+```
+
+It says *synchronized* while 22 references point at revisions that do not exist. The word is true of the set it rewrote and false of the set it protected, and the summary line does not distinguish them. This is §AY's shape in a different subsystem: **a guard that is right about what it may not touch, reporting as though it had checked what it did not touch.**
+
+**§BB6. What this is not.** Not a live-cache defect: these 19 pages are not delivered (§AW), so a returning visitor is not served a stale asset by them. The stale references matter as *evidence* — they are what an auditor, a migration script, or `audit-pro.js` would read as the current state — and they are what the next faithful-port of these pages will copy forward. Nor is it a claim that `cache-bust.js` is wrong: given its contract it behaves exactly as written, including the deliberate 404 exception. The defect is that nothing reconciles the protected set, and the success line is printed over both sets at once.
+
+**§BB7. Twenty-ninth form, second instance.** §AP a rule that cannot fail · §AQ a mode nobody requests · §AR a check that skips its subject · §AS a check that reads text instead of code · §AT an expectation edited to match the defect · §AU a gate verifying agreement among copies of a number · §AV a repair where main cannot see it · §AW a measurement of a file never delivered · §AX a process certified by a screenshot · §AY an approval that cannot be applied · §AZ a field filled by the clock of the process that fills it · §BA the report that would have been the seventh instance of its own subject · **§BB: the tool is correct to refuse, the refusal is correct, and the summary prints ✅ over a set it never examined — so the only artefact that could have caught the drift is the one that reports the drift as success.**
+
+**§BB8. Reproduce.** `evidence/stale-asset-revisions.txt`. Gate **34** of `evidence/verify-all.sh` (`stale-asset-revisions.py`) recomputes `md5(bytes)[:8]` for every referenced asset, compares three sources (bytes, `asset-version.js`, shipped pages), classifies each file as fully current / fully stale / mixed, and quotes what `cache-bust.js` prints. Controls: both stale and current references must exist; the two declarations must actually disagree; and the *unprotected* file must be current while the protected ones are stale — which is what proves the rewrite works and protection is what freezes the set. Two mutations ran and both exit 1. `verify-all.sh` **36/36 PASS, 0 skipped**. Product `b3b054c31`, 0 tracked changes.

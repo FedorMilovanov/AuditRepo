@@ -256,3 +256,12 @@ Read in order, §AU–§AZ describe a single system rather than six findings. Ga
 - **Six decisions the audit cannot make, listed in REPORT §BA5:** merge the 180-wpm policy; which file is canonical; how `readingTime`/`wordCount` are kept in agreement; the 35 orphaned section components; the six orphaned decision routes; stopping the bot writing editorial dates.
 - **Corrections kept where they were made:** §AW retracted three of §AV's five counts; §AZ corrected §AY's commit and count. A summary that absorbed them silently would be worse than no summary.
 
+### K. Stale asset revisions, frozen by a correct guard (§BB)
+
+- **22 of 34 asset references in tracked pages name a revision the file no longer has.** Compared against `md5(bytes)[:8]`: 22 stale, 12 current, 0 assets missing from the tree. `css/site.css` is referenced as `?v=e3f745d1` while the file's digest is `a0716ec7`.
+- **Three sources of a revision; two agree.** `src/lib/asset-version.js` matches the bytes in **43 of 43** entries; `sw.js`'s `PRECACHE_ASSETS` agrees with it (guard G61 in `audit-pro.js` compares exactly those two). The shipped pages are the third, and where they overlap, **11 of 23 disagree**. The declaration is right; the pages are stale.
+- **Nothing fixes them, and the guard is correct.** `cache-bust.js` refuses to rewrite files whose authority is `reference-only` — exactly the astro-owned routes §AW showed are never delivered. Per file: 1 fully current, 0 fully stale, 20 mixed, with **18 stale of 19 references** on each article. The one unprotected file, `404.html`, is fully current — which shows the rewrite works and protection is what freezes the set.
+- **The run reports success:** `↪ preserved protected HTML artifacts: 53` … `✅ Asset revisions are synchronized`, exit 0. True of the set it rewrote, false of the set it protected, and the summary does not distinguish them.
+- **Not a live-cache defect.** These pages are not delivered, so no returning visitor gets a stale asset from them. They matter as *evidence* — what an auditor or migration script reads as current, and what the next faithful port copies forward.
+- Fix: make `cache-bust.js` report the protected set's drift separately (two counts, not one ✅), or have the porting step recompute revisions when it materialises a page from a head component.
+
