@@ -1,0 +1,141 @@
+{
+ "anchor": "Milovi_Cake@025b9b24 (live release.json)",
+ "scope": "8 review cards (4 Яндекс + 4 Google) in a modal on the homepage and on all 14 /prigorody/<city>/ pages; identical on every page",
+ "perPage": [
+  {
+   "page": "index.html",
+   "yandex": 4,
+   "google": 4,
+   "yandexDated": 0,
+   "googleDated": 0
+  },
+  {
+   "page": "prigorody/gatchina/index.html",
+   "yandex": 4,
+   "google": 4,
+   "yandexDated": 4,
+   "googleDated": 0
+  },
+  {
+   "page": "prigorody/kolpino/index.html",
+   "yandex": 4,
+   "google": 4,
+   "yandexDated": 4,
+   "googleDated": 0
+  },
+  {
+   "page": "prigorody/krasnoe-selo/index.html",
+   "yandex": 4,
+   "google": 4,
+   "yandexDated": 4,
+   "googleDated": 0
+  },
+  {
+   "page": "prigorody/kronshtadt/index.html",
+   "yandex": 4,
+   "google": 4,
+   "yandexDated": 4,
+   "googleDated": 0
+  },
+  {
+   "page": "prigorody/kudrovo/index.html",
+   "yandex": 4,
+   "google": 4,
+   "yandexDated": 4,
+   "googleDated": 0
+  },
+  {
+   "page": "prigorody/lomonosov/index.html",
+   "yandex": 4,
+   "google": 4,
+   "yandexDated": 4,
+   "googleDated": 0
+  },
+  {
+   "page": "prigorody/murino/index.html",
+   "yandex": 4,
+   "google": 4,
+   "yandexDated": 4,
+   "googleDated": 0
+  },
+  {
+   "page": "prigorody/pavlovsk/index.html",
+   "yandex": 4,
+   "google": 4,
+   "yandexDated": 4,
+   "googleDated": 0
+  },
+  {
+   "page": "prigorody/peterhof/index.html",
+   "yandex": 4,
+   "google": 4,
+   "yandexDated": 4,
+   "googleDated": 0
+  },
+  {
+   "page": "prigorody/pushkin/index.html",
+   "yandex": 4,
+   "google": 4,
+   "yandexDated": 4,
+   "googleDated": 0
+  },
+  {
+   "page": "prigorody/sestroretsk/index.html",
+   "yandex": 4,
+   "google": 4,
+   "yandexDated": 4,
+   "googleDated": 0
+  },
+  {
+   "page": "prigorody/shushary/index.html",
+   "yandex": 4,
+   "google": 4,
+   "yandexDated": 4,
+   "googleDated": 0
+  },
+  {
+   "page": "prigorody/tosno/index.html",
+   "yandex": 4,
+   "google": 4,
+   "yandexDated": 4,
+   "googleDated": 0
+  },
+  {
+   "page": "prigorody/vsevolozhsk/index.html",
+   "yandex": 4,
+   "google": 4,
+   "yandexDated": 4,
+   "googleDated": 0
+  }
+ ],
+ "stars": {
+  "total": 40,
+  "distribution": {
+   "5": 40
+  },
+  "undatedGoogleCards": 4
+ },
+ "yandexDatesInDocumentOrder": [
+  "20 декабря 2025",
+  "24 ноября 2025",
+  "29 ноября 2025",
+  "2 февраля 2026"
+ ],
+ "declaredRatings": {
+  "yandex": 4.8,
+  "google": 4.7
+ },
+ "tabRatings": {
+  "yandex": 4.8,
+  "google": 4.7
+ },
+ "claim": "8 reviews over 15 pages, every one 5 stars, three of four Яндекс dates inside five weeks, and the two named profiles the markup points at declare 4.8 and 4.7 rather than 5.0",
+ "notClaimed": [
+  "reviews are fabricated",
+  "reviewers are not real customers",
+  "dates are wrong"
+ ],
+ "measuredNotClaimed": {
+  "suburbStoryDedup": "14 story sections are city-specific (14 distinct texts, ~163 words each); the 64% shared-sentence figure is delivery/filling/contact boilerplate and review cards, not story duplication"
+ }
+}
