@@ -70,10 +70,10 @@ The same suspicion — "is the consent panel really modal, and does it say so?" 
 | declares | `aria-modal="true"` | `aria-modal="false"` |
 | surface | full-viewport overlay `inset:0` | bottom sheet `bottom:max(18px,…)` |
 | attempts a scroll lock | **yes** (`body{overflow:hidden}`) | **no** |
-| lock works | **no** — wheel +500, `PageDown` +738 | n/a, and correctly so |
+| lock works | **no** — wheel +500, `PageDown` +738, `scrollBy` +500 | n/a, and correctly so — wheel +500, `PageDown` +665, `scrollBy` +500 on a 25 787 px page |
 | verdict | **announces modal, delivers non-modal** (MC-06) | **announces non-modal, is effectively modal** — dock 100 % covered (MS-03) |
 
-Both sites are wrong, in opposite directions, and **neither fix can be copied from the other**. This also narrowed MS-03: `aria-modal="false"` is arguably the *correct* value for a non-blocking sheet, so the defect is that the sheet behaves modally while advertising otherwise — not that the attribute is wrong.
+Both sides are now **measured live with the same probe**, not read from source on one — and the live run names the structural difference: School's `html` overflow is `visible`/`visible`, Cake's is `hidden`/`auto`. That single computed value is why Cake's lock silently fails and School's absence of a lock is harmless. Both sites are wrong, in opposite directions, and **neither fix can be copied from the other**. This also narrowed MS-03: `aria-modal="false"` is arguably the *correct* value for a non-blocking sheet, so the defect is that the sheet behaves modally while advertising otherwise — not that the attribute is wrong.
 
 ### Anchor drift (checked at the end of the pass)
 

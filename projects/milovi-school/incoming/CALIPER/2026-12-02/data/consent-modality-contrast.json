@@ -13,14 +13,80 @@
   "declares": "role=\"dialog\" aria-modal=\"false\" (public/analytics-consent.js:141)",
   "surface": "bottom sheet, left:50% bottom:max(18px,env(...)) width:min(760px,calc(100% - 28px)) (public/analytics-consent.js:52)",
   "lock_attempted": "NO - no overflow toggle anywhere in public/analytics-consent.js",
-  "lock_works": "n/a, and correctly so: the page must stay scrollable or content behind a sheet called non-restricting is unreachable",
-  "verdict": "announces non-modal, is effectively modal - 100% of the dock covered at 390x844 and 375x667 (browser-matrix.json F6). Defect = MS-03, and it is about the covered dock, not about aria-modal being 'false'."
+  "lock_works": "MEASURED LIVE (upgraded from source-read in this pass, same probe shape as Cake, Chromium at 390x844 on /articles/confectionery-profession-history/, 25787px document): real wheel +500, PageDown +665, scrollBy +500. Scrolling works fully, and correctly so - the page must stay scrollable or content behind a sheet the copy calls non-restricting is unreachable. html overflowX/Y both 'visible', body overflowY 'visible', no class toggled: there is no lock and no attempt at one, which is why no propagation problem exists here.",
+  "verdict": "announces non-modal, is effectively modal - 100% of the dock covered at 390x844 and 375x667 (browser-matrix.json F6). Defect = MS-03, and it is about the covered dock, not about aria-modal being 'false'.",
+  "measured_live": {
+   "probe": "/tmp/school_lockcheck.mjs and /tmp/school_ms03b.mjs, same launch args and viewport as the Cake probe",
+   "scroll": {
+    "wheel": 500,
+    "pageDown": 665,
+    "programmatic": 500,
+    "documentHeight": 25787,
+    "viewport": 844
+   },
+   "html_overflow": "visible / visible (Cake: hidden / auto) - the single structural difference that makes Cake's lock silently fail and School's absence of a lock harmless",
+   "dock_coverage": [
+    {
+     "cell": "390x844",
+     "panel": [
+      14,
+      526,
+      362,
+      300
+     ],
+     "dock": [
+      16,
+      761,
+      358,
+      64
+     ],
+     "overlap": "358x64 = 100% of dock",
+     "tap_at_dock_centre": "DIV.prs-consent__actions (lands inside consent)"
+    },
+    {
+     "cell": "375x667",
+     "panel": [
+      14,
+      343,
+      347,
+      306
+     ],
+     "dock": [
+      16,
+      584,
+      343,
+      64
+     ],
+     "overlap": "343x64 = 100% of dock",
+     "tap_at_dock_centre": "DIV.prs-consent__actions"
+    },
+    {
+     "cell": "414x896",
+     "panel": [
+      14,
+      578,
+      386,
+      300
+     ],
+     "dock": [
+      16,
+      813,
+      382,
+      64
+     ],
+     "overlap": "382x64 = 100% of dock",
+     "tap_at_dock_centre": "DIV.prs-consent__actions"
+    }
+   ],
+   "new_cell_note": "414x896 was not in the earlier browser-matrix F6 run; it reproduces 100% coverage and was added here.",
+   "aria_modal_live": "confirmed 'false' on the live DOM at both 390x844 and 375x667"
+  }
  },
  "why_this_matters": [
   "It corrects my own earlier framing: I had described School's aria-modal=\"false\" as part of one accessibility gap. It is arguably the correct value for a sheet. The defect is that the sheet behaves modally while saying it does not.",
   "It makes the two rows non-mergeable. A single 'fix consent a11y on both sites' instruction would produce the wrong edit on one of them: Cake needs html.mc-consent-open{overflow:hidden} plus honest modal semantics; School needs the dock cleared and the semantics left alone, or the surface made definitively modal.",
   "It is a counter-example that strengthens MC-06 rather than repeating it: a site that does not attempt a lock is not thereby broken."
  ],
- "method": "read both sources (no inference from screenshots); Cake numbers from scroll-lock-witness.json and the 4-cell geometry probe at 025b9b2; School numbers from data/browser-matrix.json F6 at 9a0b52e6bcfd",
- "independent_verification": "none yet"
+ "method": "Live browser probes on BOTH halves, not source-read on one. Cake: /tmp/lockcheck.mjs + 4-cell geometry at 025b9b2. School: /tmp/school_lockcheck.mjs + /tmp/school_ms03b.mjs at 9a0b52e, same launch configuration. The earlier version of this file leaned on source reading for School; that asymmetry is now removed, and it was worth removing because the live run surfaced the structural difference the source read only implied: School's html overflow stays 'visible', Cake's does not.",
+ "independent_verification": "none yet (single witness on both halves)"
 }
