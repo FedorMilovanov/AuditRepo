@@ -106,7 +106,7 @@ I ran that script unmodified against the same static `dist` server CI uses, with
 | \+ `wcag22aa` tag | still none at mobile |
 | \+ desktop 1440 | still none |
 | \+ desktop 1440 **and** `wcag22aa` | `target-size×2` ← needs **both** |
-| \+ `wcag21a` on `/canon/` | `label-content-name-mismatch×17` ← needs the tag **and** a page the harness never visits |
+| \+ `wcag21a` on `/canon/` | `label-content-name-mismatch×17` ← the 17 Canon nodes need the tag **and** a page the harness never visits |
 | \+ `wcag21a` on the **audited article route**, tag alone | **still none** — both sitewide instances are invisible at 390 px (see below) |
 | \+ `best-practice` on the article | `landmark-no-duplicate-contentinfo`, `landmark-unique`, `landmark-complementary-is-top-level` |
 

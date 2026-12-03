@@ -178,7 +178,7 @@
   "matrix": {
     "target-size (2.5.8 AA)": "needs wcag22aa tag AND viewport >=1024 (harness has neither)",
     "landmark-* (best-practice)": "needs best-practice tag (harness never enables it)",
-    "label-content-name-mismatch (2.5.3 A)": "needs wcag21a tag AND a /canon/ page (harness audits article+search+menu only)"
+    "label-content-name-mismatch (2.5.3 A)": "needs wcag21a tag AND a /canon/ page for the 17 Canon nodes (harness audits article+search+menu only). NOTE: this row describes the Canon nodes only — for the two sitewide instances the tag is necessary but NOT sufficient; see sourceVerification.correction"
   },
   "silentSkipReachableInCI": {
     "fact": "scripts/audit_ui_interactions.mjs reads UI_AUDIT_AXE_MODULE, and the workflow at .github/workflows/deep-polish-audit.yml:162-167 sets only BASE_URL and UI_AUDIT_FULL.",
