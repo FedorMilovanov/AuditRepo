@@ -559,6 +559,19 @@ if have_product; then
     fi
 fi
 
+# 36. §BD: llms.txt is the file published FOR machines. It lists 56 URLs; the
+#     site advertises 104. 49 sitemap pages are not in it, and 18 of those belong
+#     to whole series the file never names. The guard that exists (G88) checks
+#     only what IS listed. This checks what is missing.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/llms-txt-completeness.py") >"$OUT" 2>&1; then
+        pass "llms-txt-completeness (49 of 104 pages absent; 18 belong to 3 unlisted series)"
+    else
+        fail "llms-txt-completeness (the omission set changed — re-read before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

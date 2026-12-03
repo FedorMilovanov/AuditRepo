@@ -3299,6 +3299,83 @@ BC8. REPRODUCE. evidence/five-carriers-one-number.txt; gate 35 of verify-all.sh
      values[0] (the page) instead of the majority; the control caught the error in
      my own script, the logic was fixed, and no output was adjusted to match.
 
-STATUS: verify-all.sh 37/37 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
-30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC. Product b3b054c31, 0 tracked
-changes.
+BD1. THE FILE PUBLISHED FOR MACHINES. llms.txt is not documentation — robots.txt
+     allows it to every blocked agent (Allow: /llms.txt for GPTBot, ClaudeBot,
+     CCBot, anthropic-ai, Google-Extended and nine more) and its own header calls
+     it «AI-readable content index for LLM search engines». It lists 56 URLs.
+     sitemap.xml advertises 104. 0 llms.txt URLs are missing from the sitemap —
+     the file does not invent, it only omits. 49 pages omitted: 37 articles, 8
+     hard-texts, 3 journal digests, 1 /updates/.
+
+BD2. NOT A SHORT LIST — THREE WHOLE SERIES. data/series.json declares 8 series,
+     54 parts. llms.txt lists 31. Absent: genesis-6 6/6, teen-double-life 7/7,
+     apostasy-series 5/5 — 18 pages forming three entire series the file never
+     names — plus dzhon-gill 1 (Часть III. Экзегет) and hard-texts 4. All 23 are
+     in sitemap.xml: 0 are lost to both systems.
+
+BD3. THE LINE THAT COUNTS ITSELF WRONG. llms.txt says of John Gill: «5 текстов
+     (Часть I — Человек, Часть II — Учёный, Часть III — Наследие, Исторический
+     контекст, Справочник)». Five carriers hold the count of parts — series.json
+     (6), sitemap.xml (6), the pages' own h1 (each names its part),
+     search-manifest.json (indexes them) — and llms.txt says 5. Its enumeration
+     omits the existing /articles/dzhon-gill-chast-4-ekzeget/ and lists
+     «Часть III» for the page whose h1 says Часть IV.
+
+BD4. SWAPPED NUMBERS IN THE URLS (fact, not defect). /articles/dzhon-gill-chast-4-
+     ekzeget/ declares itself «Часть III: Экзегет» in h1 and title; /articles/
+     dzhon-gill-chast-3-nasledie/ declares «Часть IV: Наследие». series.json keeps
+     the swapped slugs but the correct titles, so the rail renders correctly and
+     nothing on any page shows the mismatch — only code that builds a URL from a
+     part number.
+
+BD5. THE SERIES DESCRIBED BY ITS COUNT INSTEAD OF BY ITS ADDRESSES. d19c4c781
+     (2026-10-29, apostasy series discovery) added exactly one line:
+     «серия из 5 частей…» pointing at /otstupniki/. 0 of the 5 part URLs appear.
+     The pages existed before that commit (apostasy 2026-10-03, teen 2026-09-09,
+     genesis-6 2026-07-24) and the file, edited after them, did not learn them.
+     genesis-6 is not mentioned in llms.txt in any form, series or part.
+
+BD6. THE FILE DECLARES ITSELF CURRENT. Header: «Updated: 2026-10-24». Last commit
+     to the file: 2026-10-29. The date lags its own edit by five days and the
+     newest series by five weeks. Same class as §AZ: a hand-written field posing
+     as a measurement.
+
+BD7. TWO SITEMAPS, THREE SHARED URLS, TWO REAL ANSWERS. 2 of 3 share the same
+     instant in different timezones (2026-08-01T21:00:00Z = 2026-08-02T00:00:00
+     +03:00) — I first counted this as a conflict, and the timezone check
+     retracted it before publication. 1 of 3 is real: /articles/20-antisovetov-
+     pastoru/ is 2026-05-21T20:09:05Z in sitemap.xml, 2026-08-02T00:00:00+03:00
+     in sitemap-pastor-series.xml, and 2026-07-09T02:34:58+03:00 in the page's own
+     JSON-LD — three different last-modified dates for one article, 72 days apart.
+
+BD8. FORM 30, SECOND INSTANCE; FORM 31, FIRST. §BC was a number with five
+     carriers and no canon. BD7 is the same object as a date: one lastmod in
+     three declarations, none declared authoritative. And the guard that exists
+     asks only whether everything LISTED is valid: audit-pro.js G88 (lines 3706-
+     3740) resolves each llms.txt URL and checks noindex, then prints «llms.txt:
+     all N referenced URLs exist and are indexable» — true, with N = 56 of 104,
+     and the question «how many should there be» never asked.
+
+BD9. TWO PREMISES FALSIFIED BEFORE PUBLICATION. (a) «The sitemap advertises pages
+     nothing builds»: all 104 <loc> have a producer in the source tree — 0
+     orphans, checked by prefix-aware resolution after my first scan looked in the
+     wrong directory. (b) «Three sitemap dates disagree»: two of three are the
+     same instant; one is real.
+
+BD10. THE FIRST DRAFT OF THE GATE PASSED ALL THREE MUTATIONS. Its controls read
+     the inputs (listed == 31 and total == 54) instead of the claim, so mutants
+     that deleted the whole-series gap, the date conflict, and the omission set
+     itself all returned exit 0. That is §AP — a rule that cannot change when its
+     subject changes. Rewritten to read the claim: all three mutations now exit 1.
+     Recorded because «the controls passed» and «the controls survive mutation»
+     are different sentences and I conflated them on the first run.
+
+BD11. REPRODUCE. evidence/llms-txt-completeness.txt; gate 36 of verify-all.sh.
+     Controls: A whole series are missing (3 series, 18 pages); B the gap is in
+     llms.txt, not the build (0 sitemap orphans); C one date clash survives the
+     timezone check (1 of 3); D the omission set is non-empty and a subset of the
+     sitemap (23 parts, all in sitemap).
+
+STATUS: verify-all.sh 38/38 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
+30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD. Product b3b054c31, 0
+tracked changes.
