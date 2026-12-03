@@ -22,10 +22,11 @@ artefact, in the order the waves ran. Everything here is evidence; **nothing her
 | 13 | `WAVE13-pwa.md` | Icons/screenshots match their real pixel sizes byte for byte, 16 versioned precache entries agree with the pages, both shortcuts resolve; only `CACHE_NAME` still says `r192` | **negative + nit** |
 | 14 | `WAVE14-corrections.md` | Peer review accepted: wave 9's alt finding withdrawn, wave 11's price-table and tilde claims corrected, one inherited claim withdrawn, one ANVIL conclusion narrowed | **corrections** |
 | 15 | `WAVE15-cart-capacity.md` | The cart carries **20 кг** of a cake the calculator caps at **10 кг**, the hint prints «Максимум: 20 кг», and the WhatsApp handoff sends «Бисквитный торт — 20 кг»; `cartQuantityMax` reads no product cap at all and its `5` arm is unreachable | **defect** |
+| 16 | `WAVE16-guest-model.md` | Two guest models ship: calculator `weight/0.2` (**200 г/гость**) vs wedding page `guests*0.17` (**170 г/гость**) — 50 guests = `10 кг/28 000 ₽` vs `8,5 кг/25 500 ₽`; 1 855 internal links, 0 dead | **defect** |
 
 Machine-readable censuses beside them: `reviews-census.json`, `gallery-responsive-census.json`,
 `form-validation-census.json`, `consent-census.json`, `alt-census.json`, `a11y-structure-census.json`,
-`calculator-census.json`, `call-page-census.json`, `pwa-census.json`, `cart-capacity-census.json`. Screenshots `01`–`13` are the visual witnesses named in the files that use them.
+`calculator-census.json`, `call-page-census.json`, `pwa-census.json`, `cart-capacity-census.json`, `guest-model-census.json`. Screenshots `01`–`14` are the visual witnesses named in the files that use them.
 
 ## The four things this intake refutes (do not re-report)
 
