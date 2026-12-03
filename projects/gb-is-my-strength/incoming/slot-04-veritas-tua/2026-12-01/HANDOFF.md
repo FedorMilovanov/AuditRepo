@@ -42,6 +42,7 @@ RESULT: all runnable checks passed, 0 skipped
 | **RSS берёт даты из индекса, а страницы говорят другое** | `REPORT.md` §BE → `python3 evidence/rss-dates-two-sources.py` (гейт 37) |
 | **19 страниц обещают крошки, которых не видно** | `REPORT.md` §BF → `python3 evidence/breadcrumbs-markup-not-path.py` (гейт 38) |
 | **в офлайне читателю говорят «страница не найдена»** | `REPORT.md` §BG → `python3 evidence/offline-says-not-found.py` (гейт 39) |
+| **карта объявляет себя снятой и при этом индексируется** | `REPORT.md` §BH → `python3 evidence/route-json-self-contradiction.py` (гейт 40) |
 | что именно предложено по каждому пункту | `D-1-D-11-master-disposition.md` |
 | главную находку (25 стихов) | `REPORT.md` §D-1, затем `evidence/red-team-fixtures.txt` |
 | воспроизвести числа | `evidence/surface-glyph-scan.py` + прогон из корня Product |
@@ -166,6 +167,13 @@ Red-team ревьюер (Фокарий, PR #611) воспроизвёл **4 и�
   Pagefind. Офлайн-тест проверяет `h1` **своей фикстуры** и настоящий текст не
   читает; `audit-pro.js` исключает `404.html` из восьми правил. При лимите кэша
   30 маршрутов книжные серии дают 36 частей — попадание в fallback штатное (§BG).
+- Что `route.json` карт описывают действительность. У 10 из 11 маршрутов есть
+  секция `publication`, и **два** ей противоречат: `avraam` и `ishod` объявляют
+  `llms: false`, а в `llms.txt` оба есть. Хуже: `karty/ishod/route.json` в одном
+  объекте держит `hub: "withheld"` (ключ, на котором шаблон `KartyHoldingPage`
+  бросает исключение и печатает `noindex`) **и** `indexable: true, sitemap: true,
+  pagefind: true` — и сайт действительно полностью публикует эту карту. Остальные
+  восемь withheld-маршрутов согласованы безупречно (§BH).
 - Что отдаваемые даты редакционные. **14 из 48 страниц** публикуют `dateModified`,
   который до секунды равен времени служебного коммита; девять из них — один и тот
   же прогон `github-actions[bot]` «chore: auto-update meta, cache-bust», и тот же

@@ -612,6 +612,19 @@ if have_product; then
     fi
 fi
 
+# 40. §BH: every map route ships a route.json declaring its own publication
+#     policy; nothing executes it. /karty/ishod/route.json says hub=withheld AND
+#     indexable:true, sitemap:true — and the site is wholly public. Two routes
+#     declare llms:false while llms.txt lists them.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/route-json-self-contradiction.py") >"$OUT" 2>&1; then
+        pass "route-json-self-contradiction (2 contradicted; ishod is withheld and public)"
+    else
+        fail "route-json-self-contradiction (the flags moved — re-read before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

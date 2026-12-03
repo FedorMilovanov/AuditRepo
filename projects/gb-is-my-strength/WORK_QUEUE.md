@@ -316,3 +316,13 @@ Read in order, §AU–§AZ describe a single system rather than six findings. Ga
 - **Form 34:** a check that verifies the mechanism delivered a page and never asks what the page says. §BD validated what is listed, §BE compared output to input, §BF tested a name instead of the thing — same spring, four faces.
 - Fix (owner's decision): give the service worker a dedicated offline page that says «вы офлайн, эта глава откроется при подключении», or branch the copy in `404.html` on `navigator.onLine`; and raise `CONTENT_CACHE_LIMIT` above the largest series, or cache whole series on entry.
 
+### Q. Every map declares its own publication policy and nothing executes it (§BH)
+
+- **`karty/*/route.json` carries a `publication` block** — `status`, `indexable`, `sitemap`, `llms`, `pagefind`, `hub` — a machine-readable claim about where the route belongs. It can be tested against the site, and it was.
+- **Two of ten built routes contradict it:** `/karty/avraam/` and `/karty/ishod/` both say `llms: false` and both are listed in `llms.txt`.
+- **One document contradicts itself.** `karty/ishod/route.json`: `{"status":"ready","indexable":true,"sitemap":true,"llms":false,"pagefind":true,"hub":"withheld"}`. `withheld` is the key `KartyHoldingPage.astro` throws on and hard-codes `noindex` for. ishod does not use that template — it renders a full, indexable map that is in the sitemap, `llms.txt` and the search manifest, with no `noindex`. «Withdrawn from the showcase» and «indexable, in sitemap, in pagefind» are asserted in the same object.
+- **The other eight are flawless:** `early-church`, `maccabim`, `melachim`, `pavel`, `revelation`, `shoftim`, `shvatim`, `yeshua` — all four flags false, all genuinely absent everywhere, all carrying `noindex`. The system keeps its word 8 times out of 10; the defect is that the two exceptions are invisible because nothing reads the file.
+- **Either answer is a decision the owner must make:** is `/karty/ishod/` ready (then fix `hub` and `status`) or not (then remove it from the sitemap, `llms.txt`, the search manifest and add `noindex`)? It cannot be both, and today it is both.
+- **Form 35:** the first case in this slot where the defect is not a check that misses something, but a **direct claim about itself** that is false.
+- Fix: make `check-data-consistency.js` compare each `publication` flag with the site (sitemap membership, `llms.txt`, search manifest, `noindex`), and derive the sitemap/`llms.txt`/manifest from the flags rather than maintaining all four by hand.
+

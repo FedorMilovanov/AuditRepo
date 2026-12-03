@@ -3551,6 +3551,64 @@ BG7. REPRODUCE. evidence/offline-says-not-found.txt; gate 39 of verify-all.sh.
      replace the input with a fixed offline page -> exit 1; claim the cache bound
      is adequate -> exit 1; claim a dedicated offline page exists -> exit 1.
 
-STATUS: verify-all.sh 41/41 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
-30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD, 37 §BE, 38 §BF, 39 §BG.
-Product b3b054c31, 0 tracked changes.
+BH1. A FILE THAT DECLARES WHERE IT BELONGS. Every karty/* route ships a
+     route.json with a publication block: status, indexable, sitemap, llms,
+     pagefind, hub. That is a machine-readable claim about the site, and it can be
+     tested against the site.
+
+BH2. TWO OF TEN BUILT ROUTES CONTRADICT THEIR OWN DECLARATION.
+       /karty/avraam/  llms: false  -> present in llms.txt
+       /karty/ishod/   llms: false  -> present in llms.txt
+     The other eight (early-church, maccabim, melachim, pavel, revelation,
+     shoftim, shvatim, yeshua) are flawless: indexable/sitemap/llms/pagefind all
+     false, hub withheld — and all eight are absent from the sitemap, llms.txt and
+     the search manifest and carry <meta name="robots" content="noindex, follow">.
+     The system can keep its word; it does so 8 times out of 10.
+
+BH3. ONE DOCUMENT CONTRADICTS ITSELF. karty/ishod/route.json publication, whole:
+       {"status":"ready","indexable":true,"sitemap":true,
+        "llms":false,"pagefind":true,"hub":"withheld"}
+     «withheld» is the key the shared template reads: KartyHoldingPage.astro
+     THROWS unless publication.hub === 'withheld' and hard-codes noindex. ishod
+     does not use that template; it renders a full, indexable map that is in the
+     sitemap, llms.txt and the search manifest, with no noindex. In one object:
+     «withdrawn from the showcase» and «indexable, in sitemap, in pagefind».
+
+BH4. WHY IT IS NOT HARMLESS. withheld is a STATE the code knows about — the
+     template throws on it. A route that declares itself withheld and is served
+     to search engines is a route that, by its own declaration, awaits manual
+     review but is already published as finished. Either the page is ready and
+     hub/status are wrong, or it is not and indexable/sitemap/pagefind/noindex are
+     wrong. Both cannot be true; nobody decided which, because nobody reads the
+     file.
+
+BH5. THE llms FLAG IS EXECUTED BY NOTHING. llms:false on avraam and ishod,
+     llms:true on the rest — and llms.txt lists every route that has a page,
+     including both false ones. No generator reads it, no check compares it.
+
+BH6. FORM 35. §BD validated what is listed; §BE compared a copy to a copy; §BF
+     tested a name instead of the thing; §BG verified delivery instead of content;
+     §BH checks neither — it finds a DIRECT CLAIM ABOUT ITSELF in the tree and
+     shows it false. publication is a declarative manifest, and a manifest works
+     only if something executes it or something checks it against the world.
+     check-data-consistency.js parses route.json and compares readTime to
+     readingTime; it never asks the file whether its own flags are true.
+
+BH7. WHAT THIS IS NOT. Not a defect of KartyHoldingPage.astro: it is guarded by a
+     throw and behaves strictly. Not «withheld means something else»: the template
+     means one thing by it and eight routes confirm. Not one typo: two independent
+     contradictions, one in hub, one in llms. And not «the site is broken»: 8 of
+     10 declarations are executed exactly.
+
+BH8. REPRODUCE. evidence/route-json-self-contradiction.txt; gate 40 of
+     verify-all.sh. Controls: A the contradiction set is exactly the measured two;
+     B ishod is withheld and wholly public at once; C the other withheld routes
+     agree with their flag (8 of 8 noindex); D the policy registry sides with
+     indexable, not withheld (indexPolicy: index) — the system has already taken a
+     decision route.json does not know about. Mutations: drop the llms comparison
+     -> exit 1; assert that withheld implies noindex -> exit 1; substitute a
+     consistent ishod -> exit 1 (A and B break).
+
+STATUS: verify-all.sh 42/42 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
+30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD, 37 §BE, 38 §BF, 39 §BG,
+40 §BH. Product b3b054c31, 0 tracked changes.
