@@ -2,7 +2,7 @@
 
 Date: 2026-12-02 (W137 controlling override; historical body originally dated 2026-08-12)
 
-**Universal Arena launch rule (2026-12-03):** this is project-specific handoff/context, not a standalone MAX prompt. Start a fresh session with the single AuditRepo `ARENA_CORE_PROMPT.md`; use this file to populate MISSION ASSIGNMENT and preserve the current W137 authority. Do not copy the historical kickoff text as a separate prompt.
+**Universal Arena launch rule (2026-12-03):** this is project-specific handoff/context, not a standalone MAX prompt. Start a fresh session with the single AuditRepo [ARENA_CORE_PROMPT.md](../../references/ARENA_CORE_PROMPT.md); use this file to populate MISSION ASSIGNMENT and preserve the current W137 authority. Do not copy the historical kickoff text as a separate prompt.
 
 ## CURRENT HANDOFF OVERRIDE — W137 / MAX SOLO
 
@@ -352,7 +352,7 @@ MAX should think deeply before dispatching. The goal is not maximum simultaneous
 
 **Current authority:** W137 MAX SOLO override above controls the present assignment. It forbids parallel MAX instances, worker agents, duplicate implementations and speculative branches. Do not use the historical multiagent body below that override to launch workers.
 
-For a fresh owner-authorized Arena session, copy the single AuditRepo `ARENA_CORE_PROMPT.md` and use this project-specific assignment context:
+For a fresh owner-authorized Arena session, copy the single AuditRepo [ARENA_CORE_PROMPT.md](../../references/ARENA_CORE_PROMPT.md) and use this project-specific assignment context:
 
 - **MISSION FUNCTION:** MAX.
 - **PROJECT / REPOSITORY:** FedorMilovanov/TheLegendaryPoet, with AuditRepo project authority under `projects/the-legendary-poet/`.
