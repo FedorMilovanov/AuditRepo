@@ -43,6 +43,7 @@ RESULT: all runnable checks passed, 0 skipped
 | **19 страниц обещают крошки, которых не видно** | `REPORT.md` §BF → `python3 evidence/breadcrumbs-markup-not-path.py` (гейт 38) |
 | **в офлайне читателю говорят «страница не найдена»** | `REPORT.md` §BG → `python3 evidence/offline-says-not-found.py` (гейт 39) |
 | **карта объявляет себя снятой и при этом индексируется** | `REPORT.md` §BH → `python3 evidence/route-json-self-contradiction.py` (гейт 40) |
+| **правило есть, а выполняется на нуле страниц** | `REPORT.md` §BI → `python3 evidence/gate-reaches-zero-pages.py` (гейт 41) |
 | что именно предложено по каждому пункту | `D-1-D-11-master-disposition.md` |
 | главную находку (25 стихов) | `REPORT.md` §D-1, затем `evidence/red-team-fixtures.txt` |
 | воспроизвести числа | `evidence/surface-glyph-scan.py` + прогон из корня Product |
@@ -174,6 +175,15 @@ Red-team ревьюер (Фокарий, PR #611) воспроизвёл **4 и�
   бросает исключение и печатает `noindex`) **и** `indexable: true, sitemap: true,
   pagefind: true` — и сайт действительно полностью публикует эту карту. Остальные
   восемь withheld-маршрутов согласованы безупречно (§BH).
+- Что проверка согласованности проверяет названия. Политика поиска исполнена
+  идеально (104/104/104/82, ноль нарушений), **но два правила внутри
+  `check-data-consistency.js` — `search-title-h1-drift` и
+  `search-manifest-read-time-drift` — обёрнуты условием
+  `legacyIsAuthoritative`, которое выполнено для 0 из 104 маршрутов.** Скрипт
+  печатает `✅ Data consistency passed`, выполнив их на пустом множестве. Если
+  включить сравнение, оно находит **пять** подлинных расхождений (и пять
+  структурных многоколоночных `<h1>`), причём на всех пяти `title` в индексе
+  дословно равен `og:title`, а `<h1>` — третий текст (§BI).
 - Что отдаваемые даты редакционные. **14 из 48 страниц** публикуют `dateModified`,
   который до секунды равен времени служебного коммита; девять из них — один и тот
   же прогон `github-actions[bot]` «chore: auto-update meta, cache-bust», и тот же

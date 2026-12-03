@@ -625,6 +625,19 @@ if have_product; then
     fi
 fi
 
+# 41. §BI: check-data-consistency.js holds a rule comparing the search manifest's
+#     title with the page's h1, and its readTime with the page's printed times.
+#     Both are guarded by legacyIsAuthoritative(profile) — and 0 of 104 routes
+#     qualify, so the rule runs for nobody while the file exits 0.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/gate-reaches-zero-pages.py") >"$OUT" 2>&1; then
+        pass "gate-reaches-zero-pages (guard satisfied by 0 of 104; 5 genuine drifts behind it)"
+    else
+        fail "gate-reaches-zero-pages (the population changed — re-read before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

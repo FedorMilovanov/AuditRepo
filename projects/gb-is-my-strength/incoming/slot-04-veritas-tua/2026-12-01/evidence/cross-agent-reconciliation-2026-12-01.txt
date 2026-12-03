@@ -3609,6 +3609,72 @@ BH8. REPRODUCE. evidence/route-json-self-contradiction.txt; gate 40 of
      -> exit 1; assert that withheld implies noindex -> exit 1; substitute a
      consistent ishod -> exit 1 (A and B break).
 
-STATUS: verify-all.sh 42/42 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
+BI0. SESSION RESET, MEASURED. The sandbox was recreated between waves: /tmp/gbs
+     was gone and the checkout sat at the base commit f7d8b98, shallow. Recovered
+     by git fetch --unshallow and git reset --hard origin/arena/8494d681-auditrepo
+     (af6ca797), then a fresh clone of Product at b3b054c31. verify-all.sh
+     re-run afterwards: 42/42 at the time, every gate still passing. Nothing in
+     this package was rewritten from memory.
+
+BI1. THE POLICY LAYER KEEPS ITS WORD COMPLETELY. route-search-policy.json declares
+     per route: indexPolicy, sitemapPolicy, searchManifestPolicy, pagefindPolicy,
+     rssPolicy. Measured against the site: searchManifestPolicy=include 104 ->
+     104 manifest items (the single extra is /biografii/#dzhon-gill-series, an
+     anchor, §BC); sitemapPolicy=include 104 -> 104 <loc>; rssPolicy include 82 ->
+     82 feed items, exclude 9 -> 9 absent. Zero violations. This is the only layer
+     audited so far that is entirely true.
+
+BI2. AND THE RULE THAT CHECKS IT RUNS ON NOBODY. check-data-consistency.js holds
+     search-title-h1-drift (line 169) and search-manifest-read-time-drift (line
+     177), both gated at line 158 by legacyIsAuthoritative(profile). Asking the
+     repository's own classifier: authoritative 0, not authoritative 104, no
+     profile 0. Both rules run on the empty set while the file prints
+     «✅ Data consistency passed».
+
+BI3. THIS IS A DECISION, NOT MADNESS. Legacy HTML used to be the source of truth;
+     strict-native routes take their title from the built PageHead, so comparing
+     them to the root HTML would compare a copy to a copy (the §BE error). The
+     code comment says so. The defect is that when the condition stopped holding
+     for everyone, the comparison did not move to the new source of truth — it
+     stayed in the file, counted as part of the check, and stopped checking.
+
+BI4. WHAT IT WOULD HAVE FOUND. Pointed at the 42 pages with both a title and an
+     h1, ten fail. Five are a multi-column <h1> made of spans (layout, not drift).
+     Five are genuine:
+       /articles/kod-da-vinchi/   h1 «Код да Винчи»: блестящий триллер или
+                                  историческая подмена?
+       /nagornaya/chast-2/        h1 «Как это записывалось»
+       /nagornaya/chast-3/        h1 «Кому это сказано?»
+       /nagornaya/istochniki/     h1 «Источники серии»
+       /nagornaya/nakhodki/       h1 «Верифицированные находки»
+
+BI5. THEY DIVERGE THREE WAYS. On all five, the manifest title is byte-equal to the
+     page's og:title (5 of 5). So one page carries three names: the <h1>, the
+     og:title, and the <title>. Search shows the second, social shows the second,
+     the reader sees the first, and no rule looks at all three at once — the one
+     that would look at two is switched off.
+
+BI6. FOURTH INSTANCE OF ONE FORM IN ONE LAYER. §BC a number with five carriers;
+     §BD a date with three; §BE a date with two; §BI a NAME with three. In every
+     case no carrier is declared canonical, so every carrier is published.
+
+BI7. FORM 36. §BD validates what is listed; §BE compares output to input; §BF
+     tests a name instead of the thing; §BG verifies delivery instead of content;
+     §BH never tests the file's claim about itself; §BI writes a correct rule,
+     wraps it in a condition that a migration made false for everyone, and does
+     not notice, because «the condition is false for everyone» is
+     indistinguishable from «everything is fine». The quietest of the six: no
+     coverage hole, no substituted subject — correct code whose subject moved
+     away, still sitting at the old address.
+
+BI8. REPRODUCE. evidence/gate-reaches-zero-pages.txt; gate 41 of verify-all.sh.
+     Controls: A the rule exists where claimed; B the condition is met by nobody
+     across 104 routes; C the disabled comparison would have something to say,
+     with structural h1s separated (5 genuine + 5 structural of 42); D the script
+     prints success while skipping them. Mutations: assert the rule runs for all
+     -> exit 1; assert more drift than measured -> exit 1; substitute an input in
+     which every route is authoritative -> exit 1.
+
+STATUS: verify-all.sh 43/43 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
 30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD, 37 §BE, 38 §BF, 39 §BG,
-40 §BH. Product b3b054c31, 0 tracked changes.
+40 §BH, 41 §BI. Product b3b054c31, 0 tracked changes.
