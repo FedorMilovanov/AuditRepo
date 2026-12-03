@@ -9,7 +9,7 @@
 - Audited branch/ref: Product `main`
 - Audited anchor (SHA / artifact / live snapshot): Product `main@c02678ae8229ccae88116e71231e2d97c0748b7b`; live `https://milovicake.ru/release.json` returned the same SHA on 2026-12-02 (platform fetch); ANVIL-built Pages artifact from the same SHA used for Lighthouse/CLS runs
 - Source commits: Product `c02678ae…`; AuditRepo base `5b59db0ab394023df09425eadcf8f491a62a9cb0`, branch `arena/4c4b5806-auditrepo`; one cumulative PR per wave — `#627` (waves 1–16, merged `3286307`), `#636` (17–18, merged `3e74a09`), `#641` (19, merged `4c97751d`), wave 20 opens its own from the same branch
-- Artifact identity: raw JSON/logs/probe scripts under `raw/` (146 files, incl. the wave-16 generator `wave34crosscheck.py`, the wave-17 generator `wave17crosscheck.py`, the wave-18 generator `wave18crosscheck.py`, the wave-19 generator `wave19crosscheck.py` and the wave-20 generator `wave20crosscheck.py` — the first generator that reads a *peer's* artifact, CINNABAR's `data/handoff-final.json`, at run time); screenshots `shots/anvil-*.png` (3); docs `01`–`22`; comments 29
+- Artifact identity: raw JSON/logs/probe scripts under `raw/` (147 files, incl. the wave-16 generator `wave34crosscheck.py`, the wave-17 generator `wave17crosscheck.py`, the wave-18 generator `wave18crosscheck.py`, the wave-19 generator `wave19crosscheck.py` and the wave-20 generator `wave20crosscheck.py` — the first generator that reads a *peer's* artifact, CINNABAR's `data/handoff-final.json`, at run time); screenshots `shots/anvil-*.png` (3); docs `01`–`22`; comments 29
 - Environment: isolated sandbox; headless Chromium 153.0.8010.0 (waves 1–18: playwright 1.64.1 + @sparticuz/chromium; waves 19–20: `playwright-core` 1.59.1 + `@sparticuz/chromium` 153.0.0, versions read from the harness's own `package.json`), Lighthouse 12.8.2, local static + Product `serve_pages_artifact_h2.mjs` HTTP/2 fixture; venv pytest for contract execution
 - Build mode: source / local production-like static / built Pages artifact / counterfactual copies in /tmp (never in Product)
 - Scope: browser runtime & LCP/CLS/perf payload research; independent cross-verification of peer findings; repo hygiene; peer-loop closures
@@ -746,7 +746,7 @@
    W19-3 already measured independently; the row's three-way-contradiction conclusion stands.
    Evidence: doc `22`; `raw/anvil-wave20-static-crosscheck.txt` (560 lines, S0–S9, generated — S8.8
    and S8.9 read CINNABAR's own `data/handoff-final.json` at run time); 9 witness JSONs
-   (`anvil-w20-{cart,capacity,state,handoff,handoff-extra,handoff-extra2..5}.json`); 6 probes
+   (`anvil-w20-{cart,capacity,state,handoff,handoff-extra,handoff-extra2..5}.json`); 7 probe files
    (`raw/wave20-{lib,cart,capacity,handoff,handoff-extra,dockstate,backdrop}.mjs`); comments
    `comment-on-PROBIT-wave15-cart-capacity.md`, `comment-on-CINNABAR-handoff-success-semantics.md`.
 
