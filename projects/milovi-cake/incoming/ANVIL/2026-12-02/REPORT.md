@@ -9,7 +9,7 @@
 - Audited branch/ref: Product `main`
 - Audited anchor (SHA / artifact / live snapshot): Product `main@c02678ae8229ccae88116e71231e2d97c0748b7b`; live `https://milovicake.ru/release.json` returned the same SHA on 2026-12-02 (platform fetch); ANVIL-built Pages artifact from the same SHA used for Lighthouse/CLS runs
 - Source commits: Product `c02678ae…`; AuditRepo base `5b59db0ab394023df09425eadcf8f491a62a9cb0`, branch `arena/4c4b5806-auditrepo`, PR `#627`
-- Artifact identity: raw JSON/logs/probe scripts under `raw/` (87 files, incl. the wave-16 generator `wave34crosscheck.py` and the wave-17 generator `wave17crosscheck.py`); screenshots `shots/anvil-*.png` (3); docs `01`–`19`; comments 18
+- Artifact identity: raw JSON/logs/probe scripts under `raw/` (103 files, incl. the wave-16 generator `wave34crosscheck.py`, the wave-17 generator `wave17crosscheck.py` and the wave-18 generator `wave18crosscheck.py`); screenshots `shots/anvil-*.png` (3); docs `01`–`19`; comments 18
 - Environment: isolated sandbox; headless Chromium 153.0.8010.0 (playwright 1.64.1 + @sparticuz/chromium), Lighthouse 12.8.2, local static + Product `serve_pages_artifact_h2.mjs` HTTP/2 fixture; venv pytest for contract execution
 - Build mode: source / local production-like static / built Pages artifact / counterfactual copies in /tmp (never in Product)
 - Scope: browser runtime & LCP/CLS/perf payload research; independent cross-verification of peer findings; repo hygiene; peer-loop closures
@@ -477,6 +477,98 @@
     throttling: ANVIL brackets it at 424 ms (raw observer, loopback) and **2333 ms** (Lighthouse 12.8.2
     simulate ≈ CI artifact median **2327 ms**). Evidence: `raw/anvil-wave9-11-static-crosscheck.txt` §12,
     §15, §16; `raw/sheetdup.json`, `raw/ctlprobe.json`; doc `19` §K.1–§K.4.
+30. **CALIPER MC-06 (consent scroll lock) confirmed on every published number, re-scoped from «all 32
+    pages» to 26 of 30, and its attribution corrected twice** (`20`, wave 18, anchor `025b9b24`, one page
+    load per route over all 30 built pages at 390×844 with the dialog auto-opened): wheel **+500**,
+    `PageDown` **+738**, `scrollBy` **+500**, `html` `hidden/auto`, `body` `overflow-y:hidden`,
+    `scrollingElement` `HTML`, document height **14 374** on `/svadebnye-torty/` — all exact, and `Space`
+    **+738** adds a third modality CALIPER did not test. Every captured wheel event has
+    `cancelable === false` and `js/consent-analytics.js` has no `wheel`/`touchmove` handler at all (its only
+    `preventDefault` calls are Escape `:557` and the Tab trap `:415/:425/:428`), so no script could have
+    blocked it — the failure is CSS-only, as claimed. The lock **holds on 4 pages** (`/call/`,
+    `/certificates/`, `/gallery/`, `/meringue-roll/`) — the only built pages linking neither `css/style.css`
+    nor `css/mc-2026.css`, where `html` computes `visible/visible` and the body's overflow propagates —
+    and **fails on 26**. Two suppressors, not one: `css/style.css:1 html{overflow-x:hidden}` (26 pages) and
+    `css/mc-2026.css:620 html,body{overflow-x:clip}` inside `@supports (overflow-x:clip)` (16 pages, later
+    in link order, equal specificity, so `clip` wins), which is why removing the first would fix nothing on
+    the second. A third declaration is the proximate wheel blocker on `/prigorody/`:
+    `css/mc-2026.css:582 body{overscroll-behavior-y:none}` — setting it to `auto` moves the wheel 0 → +500
+    and restoring it moves +500 → 0, while `PageDown` stays +612. And on the page CALIPER measured the rule
+    does not come from the file cited: `body.mc-consent-open{overflow:hidden}` ships on two mutually
+    exclusive paths — `css/v20-fixes.css:558` (19 built pages) and the injected
+    `<style id="milovi-consent-fallback">` string at `js/consent-analytics.js:60` (11 pages;
+    `ensureUiAssets():47` early-returns when the `<link>` exists) — and `/svadebnye-torty/` is one of the 11,
+    so **patching `v20-fixes.css` alone leaves 11 pages, including the reproduction page, unfixed**. The
+    class is not dead either: `css/v20-fixes.css:606-607` hides `#mcNav` with it (measured
+    `matrix(1,0,0,1,0,69)` = 115 % of the 60 px bar, `pointer-events:none`, both restored on removal), a
+    second independent reason the withdrawn «move the class to `<html>`» must stay withdrawn.
+    Evidence: `raw/anvil-wave18-static-crosscheck.txt` §S3–§S5, §S9; `raw/anvil-mc06b-scope.json`,
+    `raw/anvil-mc06d-absorb-nav.json`, `raw/anvil-mc06f-overscroll-cf.json`; doc `20` §2–§5.
+31. **Four scroll-lock fix variants measured; the working one already exists in the repo but is loaded on
+    only 16 of 30 pages, and ANVIL's variant needs no scroll restore** (`20`, wave 18): CALIPER's withdrawn
+    `html.mc-consent-open{overflow:hidden}` is **inert exactly as reported** (wheel +500 with the class on
+    `<html>` and the CSS untouched); its `body.mc-consent-open{position:fixed;top:0;left:0;right:0;width:100%;
+    overflow:hidden}` variant **works and its caveat reproduces** — wheel/`PageDown`/`scrollBy` all 0,
+    scrollY 600 → 0, document height 14 374 → 844, page left at 0 after removal, on all four routes;
+    `js/main.js:1182-1204 lockBody()/unlockBody()` (refcounted, locks `documentElement` too, restores with
+    `window.scrollTo(0,_lockScrollY)`) is **verified end-to-end** — 738 → 0 → **738** — but `window.lockBody`
+    is `undefined` on **14/30** pages including `/svadebnye-torty/`, because `js/main.js` loads on 16/30, so
+    a consent-side fix cannot call it unguarded; ANVIL variant (d) — keep the class on `body`, mirror it onto
+    `<html>`, add `html.mc-consent-open{overflow:hidden}` in **both** delivery paths — gives wheel **0** and
+    `PageDown` **0** across all four page groups while preserving scrollY (620 → 620), document height
+    (14 374 → 14 374), `body` position `static` and the nav rule, with no restore code; its single difference
+    is that `window.scrollBy` still moves the document (+500), because an `overflow:hidden` root stays
+    script-scrollable. Wave 16's unclip counterfactual clears the safety question for the 4 group-C pages:
+    at 390 px `document.scrollWidth` stays 390 with clipping removed, so locking the root there clips nothing
+    new. Evidence: `raw/anvil-mc06c-fixvariants.json`, `raw/anvil-mc06g-anvil-fix.json`,
+    `raw/anvil-overflow-counterfactual.json`; doc `20` §6.
+32. **MC-02's pixel geometry re-measured at HEAD as CALIPER's own anchor-drift note requested, and its
+    test-census sentence corrected** (`20`, wave 18): dialog area is **50.3–60.2 %** of the 390×844 viewport
+    across all 30 pages (51.3 % on `/svadebnye-torty/`, 55.7 % on `/` and the 15 nav pages, max 60.2 % on
+    `/gallery/` and `/privacy/`, min 50.3 % on `/certificates/` and `/meringue-roll/`), **61.5 %** maximum at
+    320 px, 31.6–50.9 % at 768 px, 16.0 % at 1440 px — so the published «51–65 %» band is 50.3–61.5 % at HEAD
+    and 65 % is not reached at any measured width. The overlay is **100 %** of viewport area at every width,
+    and `elementFromPoint` at 40 % height returns `div.mc-consent-overlay.is-open` — the **backdrop**, not the
+    dialog — at 390 px (the dialog itself at 768/1440), confirming that half with a refinement. «No test would
+    have caught it» stands for consent and not for the suite: there are **26** `.spec.js` files (24 top-level
+    + 2 in `tests/diagnostics/`) plus 23 `test_*.py` contracts, and **three** specs already assert
+    scroll-position stability — `cart-accessibility.spec.js:356` `toBeCloseTo(scrollBefore,0)` with `:355`
+    asserting `data-lockCount === '0'`, `:1114` `toBe(before)`, `video-posters.spec.js:921` `|Δ| ≤ 1` — while
+    the 6 specs that touch the consent overlay assert class, visibility, Escape and focus only. Anchor
+    stability settled without a second build: `git diff c02678a..025b9b24` over `consent-analytics.js`,
+    `v20-fixes.css`, `style.css`, `mc-2026.css`, `final-fixes.css` is **empty**, while `025b9b2` did change
+    `index.html`, `js/main.js`, `sw.js`, 15 suburb/template pages and the two specs that own the scrollY
+    pattern. Evidence: `raw/anvil-wave18-static-crosscheck.txt` §S6, §S7, §S9; `raw/anvil-mc06b-scope.json`;
+    doc `20` §8–§9.
+33. **Two of CALIPER's contested numbers are population mismatches rather than errors; and the `sw.js`
+    precache is systematically unreachable** (`20`, wave 18): the page census is six nested populations —
+    source **34** `.html` = **32** loader-bearing + 2 verification stubs; built **33** = **30** navigable +
+    `404.html` + 2 stubs; built loader-bearing **31**; `sitemap.xml` **29** URLs, identical in both trees,
+    `/call/` absent — so 32 and 30 differ by exactly `404.html` and the never-built
+    `prigorody/_template.html`, and CALIPER's «"30" was never one of the measured numbers» is the only error
+    in that note (substituting 32 makes every runtime statement in the report unfalsifiable, since no probe
+    can visit 32 pages). The same split reconciles ANVIL doc 06's «29/30 versionless» with CALIPER MC-04's
+    «31/32» — neither owed the other a correction. MC-03's three numbers are nested the same way: **68**
+    pattern chips ⊃ **56** generated product chips (4 products × 14 cities) ⊃ **40** chips in cities that
+    actually decline; 68 over-counts by 12 because in Колпино/Кудрово/Мурино/Тосно the hand-written *correct*
+    chips are string-identical to the accusative; 40 is derived twice independently (by head phrase and by
+    comparing the two case forms per city); and 0 chips in `seo_geo_tags` have a delivery head noun, which
+    confirms CALIPER's withdrawn false positives live in other columns. **New (W18-1):** the build appends
+    `?jsh=`/`&csh=` to every asset reference (31/31 built loader references carry one), `sw.js` precaches
+    source-form URLs, and none of its three `caches.match()` sites (`:89`, `:112`, `:119`) passes
+    `ignoreSearch` — the string does not occur in the file — so **14 of 24** precache entries, **665 075 B
+    (649.5 KB)**, can never be served: each is downloaded by `install` and again by the page under its hashed
+    URL, inside the first-visit window where FCP/LCP are decided, and `sw.js:48-53` counts any `.js`/`.css`
+    miss as critical and refuses to activate. The 10 exact matches include `/js/gallery/data.js?v=20261120r03`,
+    reached only by the ES `import` at `js/gallery/main.js:1`, which the build does not hash. This
+    contradicts MC-04's «benign at runtime» and widens doc 06's «one dead precache entry» without
+    resurrecting MC-04's invalidated mutation proof. **New (W18-2):** the same inert idiom ships in
+    `js/nav.js:497-502`'s fallback, whose comment says «БЕЗ position:fixed» while the branch it guards calls
+    `lockBody()`, which sets exactly that; measured with the sheet open on `/prigorody/` — wheel over the
+    backdrop **+500**, and scrollY 1400 after close against 900 before, i.e. position **not** restored —
+    while `/meringue-roll/` holds (group C, propagation works) and `/` holds via `lockBody()` (900 → 0 → 900).
+    Evidence: `raw/anvil-wave18-static-crosscheck.txt` §S1, §S2, §S2b, §S8; `raw/anvil-mc06c-fixvariants.json`;
+    doc `20` §7, §10–§12.
 
 ## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
 
@@ -537,6 +629,19 @@
   `/svadebnye-torty/` `<title>` and meta description) are the same digits with different units, and no
   wedding entry exists in `products[]` or `CAKE_CONFIGS`, so the per-kg figure is prose nothing computes.
   ANVIL cannot decide which is wrong from artifacts; the owner can confirm the wedding price in one line.
+- `20` scroll-lock fix lane (wave 18) → owner decision between two measured-working variants: CALIPER's
+  `body.mc-consent-open{position:fixed;…}` (also blocks script scroll, needs the scrollY restore it warns
+  about) and ANVIL's root-level `html.mc-consent-open{overflow:hidden}` with the class mirrored at
+  `js/consent-analytics.js:482/:504` (no restore, nav rule untouched, `scrollBy` still works). Either way the
+  selector must be added in **both** delivery paths — `css/v20-fixes.css:558` and the injected string at
+  `js/consent-analytics.js:60` — or 11 of 30 pages stay unfixed, and `js/nav.js:497-502`'s fallback should
+  stop reusing the same inert idiom (its comment also contradicts the `lockBody()` branch it guards). One PR,
+  two components, no new files, `npm run qa` as acceptance.
+- `20` service-worker precache lane (wave 18) → owner decision between `{ignoreSearch:true}` at `sw.js:119`
+  (makes the existing 14 dead entries serveable, changes cache semantics for every asset) and emitting the
+  precache list from the build so its URLs carry the same `?jsh=`/`&csh=` hashes the pages do (no semantic
+  change, build work). Both remove a 649.5 KB first-visit double download and both keep `sw.js:48-53`'s
+  fail-closed activation intact; neither is an auditor's call.
 
 ## C. Peer adjudication table (ANVIL stance)
 
@@ -574,6 +679,15 @@
 | PROBIT wave-10 a11y structure (`WAVE10-a11y-structure.md` §1–§2): heading/aria/dialog/skip-link/`<details>` census, the no-JS homepage FAQ, and two claims PROBIT withdrew itself | **confirm all seven static figures exactly** — `<h1>` distribution {1: 30}, 0 heading jumps, 0 dangling `aria-labelledby`/`-describedby`/`-controls`, 77 `role="dialog"` with 0 unlabelled (±500 chars), skip link 17/30, 51 `<details>` on 11 pages (7/5/5/5/5/5/4/4/4/4/3), homepage 9 `.cb-faq-item` + 9 `.cb-faq-q` + 0 `<details>` · **confirm the no-JS gap at runtime** — 9 questions visible, **0 of 9** answers (`.cb-faq-a` computed `max-height:0px`, `overflow:hidden`, rect 0) vs `/bento-torty/` native `<details>` reachable by a real click (`open` 0→1) · **confirm PROBIT's §2.1 self-refutation** — the shim at `js/v20-faq-fix.js:317-343` gives 9/9 `.cb-faq-q` `role=button`+`tabindex=0`+`aria-expanded`, strips all three from 9/9 wrappers, click and `Enter` both work, `document.activeElement` ends as `DIV.cb-faq-q role=button tabindex=0 aria-expanded=true`, and the accordion is **single-open** (Enter on Q2 closes Q1) · **confirm the §2.2 withdrawal** and record the denominators so 454 is not re-derived — 1 308 `onclick=`, 1 396 inline `on*`, 51 faq/accordion `onclick` on 15 pages, 66 `addEventListener('click')`, 253 `addEventListener(any)` · **two caveats added** — a rect-only visibility test reports closed `<details>` content as visible in this Chromium (the claim rests on `open` 0→1), and an unstripped-`<style>` class census yields `.cb-faq-a` = 18 where the DOM has 9 | `19` §C–§E + `raw/anvil-wave9-11-static-crosscheck.txt` §5–§7 + `raw/faqshimprobe.json`, `raw/calcprobe.json` + comment-on-PROBIT-wave10-a11y-structure |
 | PROBIT wave-11 calculator (`WAVE11-calculator.md` §1–§3): minima, 0.5 step, arithmetic, result/collapsed agreement, cart handoff, stored key; «not a second source of truth — a faithful consumer of `const products`»; «the tilde appears only on 3D results» and is «a display decision inside the 3D branch» carrying «no information» | **confirm the adversarial table** — biscuit floor 2 кг (minus disabled, 30 presses inert), 3D floor 3 кг reached in 24 exact 0.5 кг steps with minus disabled, `2 800 × 2.5 = 7 000`, cart handoff «~ 20 000 ₽» → drawer «20 000 ₽» / «Итого:20 000 ₽» / stored `3:regular:Молочная девочка:Базовый декор` `qty:4` **character-identical** · **add the ceilings PROBIT did not test** — biscuit stops at 10 кг «28 000 ₽», 3D at 15 кг «~ 75 000 ₽», both `plusDisabled:true` = `weightMax`; `#calcResult` and `#calcResultCollapsed` agree in **13/13** states (PROBIT tested 1); the `[r32]` surcharge exclusion now has an end-to-end witness (bento 2 шт + 1 000 ₽ decor → «~ 3 200 ₽», stored `decorAdd:0`, drawer «Итого (предварительно):3 200 ₽») · **refute «not a second source of truth»** — five consumers read `CAKE_CONFIGS` (`js/main.js:347-352`; at `:437`, `:2382`, `:2434`, `:2530`, `:3305`), a separate const with its own literals, while `products[]` enters only via a hardcoded `typeToProduct` map at `:3306`; `js/main.js:428-435` documents a shipped drift of exactly this class (Макси Бенто «~3 000 ₽» calculator vs «4 000 ₽» cart) · **refute the tilde mechanism and scope** — `:2549` is `decorPrice > 0 \|\| cake3d \|\| bento \|\| bentomaxi`, written to both nodes at `:2550-2554`; biscuit + «Авторский декор» renders «~ 8 000 ₽», bento 2 шт renders «~ 3 200 ₽» (**PROBIT's own table row records it bare**), макси-бенто «~ 3 000 ₽»; the marker decodes as «a separately-billed decor surcharge or a negotiated fixed-price family», and it is **dropped at the cart handoff** (`hasTilde:false`, prose caveat substituted) — so §2's fix branch «apply it to every pre-discussion figure» would erase a real distinction · **qualify «minus disabled at the floor»** — false for the two `hasQty` types on a fresh load: `stepQty` (`:2421-2431`) returns before its `disabled` bookkeeping, so 8 minus presses leave «1 шт» with `qtyMinusDisabled:false`; `weightMin/weightMax/weightStep` are dead for both (declared 3…5 vs runtime floor 1 шт, hardcoded 1…20 ceiling, cart validator uses `maxiVariant.minQty = 1`) · **new** — the type cards' `data-price` (2800/1600/3000/5000 × 16 source HTML files) is **inert**: only 3 read sites exist (`:439`, `:2510`, `:2533`, all decor/fill); 2800→9999 through the real handler changes nothing while decor 1000→7000 moves «~ 6 600 ₽» to «~ 12 600 ₽» → sixth definitional site for 3000 · **method trap recorded** — `window.updateCalc`/`calcDecorSurcharge`/`CAKE_CONFIGS`/`products` are not exported, so a `typeof fn === 'function'` guard silently no-ops and fakes an inert attribute; ANVIL's first run reported the decor `data-price` unread and was reversed by re-entering through `window.selectOpt` | `19` §F–§J, §M + `raw/anvil-wave9-11-static-crosscheck.txt` §8–§11, §14 + `raw/calcprobe.json`, `raw/cartcalc.json`, `raw/calcprobe2.json` + comment-on-PROBIT-wave11-calculator |
 | PROBIT `INDEX.md` (added at peer head `eb49bf4`) «The four things this intake refutes (do not re-report)»: perf budget met at `/` LCP 1700 ms with 4188 ms withdrawn; duplicate stylesheets; the 641–768 px touch-target gap; templated suburb stories | **refute #3 on three independent legs** — the literal `641` occurs **0** times in all 9 CSS files; the single `(max-width:700px)` block is `.wed-*` layout with **0** tap declarations; the **7** literal 44 px floors inside `(max-width:768px)` are component-scoped (`#contacts .social-link`, `.btn-add`, `.mm-sublink`, `.mm-msg`, `.mm-call`, `.mm-theme-opt`, `.calc-opt`), none matches `#cartBtn`/`.header-cart-btn`, and as `max-width` rules they cannot apply at the widths **≥769** where wave 16 measured 34×30 **with** computed `min-width`/`min-height:auto` (at 390 the button is not in the first viewport at all) — so «geometry alone without `getComputedStyle` produced that false positive» misdescribes the measurement · **ANVIL self-correction on wave 16 §B** — the floor is expressed **28** times (9 `var(--tap-min)` consumers + **19** literal `min-height`/`min-width:44px` sites over 5 files, 8 media contexts: 480/500/560/768/860/`min-width:769`/top level), of 82 literal `44px` occurrences site-wide (20 tap-floor, 40 box, 22 shadow/padding); «defined once» is true of the variable and false of the floor · **confirm #2** — 0 duplicate `<link>` hrefs and 0 duplicate CSSOM entries on `/`, `/gallery/`, `/bento-torty/`, `/prigorody/gatchina/`; the 18 markup-level pairs are `<noscript>` defer-CSS fallbacks (**164** live links, not 182) — ANVIL's static census produced that false positive first; additions: `/bento-torty/` is the only route whose network log repeats a URL (preload + promotion, one CSSOM entry), and the deferred `fonts-italic.css` (1 687 B, end of `<body>`) is ANVIL §A4's falsified technique applied to one non-critical sheet, consistent not contradictory · **confirm and strengthen #4** — 14 pages, 14/14 distinct, story-block word-3-gram Jaccard median **0.010** (max 0.042, containment max 0.083) vs whole-page median **0.649** (0.602–0.671), which locates the cited 0.56–0.58 as a whole-page measure and verifies PROBIT's own boilerplate explanation; correction — story lengths 133–162 words, mean **150.9**, so «~163» is the maximum · **#1: withdrawal of 4188 ms confirmed directionally** (536.8 KB raw vs 116.6 KB gzip chain = 4.6×, hero image incompressible at 58 894 B disk / 58 932 B gzip) **but 1700 ms declared non-comparable** to `MC-MOBILE-PERF-BUDGET-001`, which CI asserts under `throttlingMethod: simulate` — ANVIL brackets it at 424 ms (raw observer, loopback) and **2333 ms** (Lighthouse 12.8.2 simulate ≈ CI artifact median **2327 ms**); ANVIL re-ran no throttled Lighthouse this wave and makes no claim that 1700 ms is wrong for PROBIT's own configuration | `19` §K.1–§K.4 + `raw/anvil-wave9-11-static-crosscheck.txt` §12, §15, §16 + `raw/sheetdup.json`, `raw/ctlprobe.json` + comment-on-PROBIT-INDEX-refutations |
+
+| CALIPER MC-06 consent scroll lock: wheel +500 / `PageDown` +738 / `scrollBy` +500 at 390×844 on `/svadebnye-torty/`, CSS-propagation root cause, first fix proposal inert, `position:fixed` variant works and needs a scroll restore, «do not remove `html{overflow-x:hidden}`», «affected routes: every page that loads the loader» | **confirm every measured number and the propagation rule; correct the scope and the attribution** — fails on **26/30** built pages and holds on 4; **two** suppressors (`css/style.css:1` `hidden` on 26 pages, `css/mc-2026.css:620` `clip` inside `@supports` on 16), plus `mc-2026.css:582` `overscroll-behavior-y:none` as the proximate wheel blocker on `/prigorody/` (counterfactually verified both ways); on the measured page the rule arrives from `js/consent-analytics.js:60`, not `css/v20-fixes.css:558`, so a single-file patch leaves 11/30 pages unfixed; both fix variants reproduce, and a third needs no restore | `20` §2–§6 + comment; conflict NO (scope/attribution only) |
+| CALIPER MC-02 modal coverage «51–65 %» on phones + `elementFromPoint` intercepted at 40 % height, with geometry flagged for re-measurement at `025b9b2` | **confirm the mechanism, correct the band** — 50.3–60.2 % at 390×844 over all 30 pages, 61.5 % maximum at 320 px, 31.6–50.9 % at 768 px, 16.0 % at 1440 px; overlay 100 % of viewport area at every width; the element at 40 % height is the **backdrop** `div.mc-consent-overlay.is-open`, not the dialog | `20` §9 |
+| CALIPER MC-02/MC-06 test census «all 24 spec files enumerated … never that `window.scrollY` stays put» | **confirm for consent, correct for the suite** — **26** `.spec.js` (24 top-level + 2 diagnostics) plus 23 `test_*.py`; three specs already assert scroll stability for other components (`cart-accessibility.spec.js:356`/`:1114`, `video-posters.spec.js:921`) including the `data-lockCount` invariant, so the pattern is written down one component over | `20` §8 |
+| CALIPER page-census note «"30" was never one of the measured numbers and is replaced throughout by "32"» | **refute the sentence, confirm both numbers** — 34 ⊃ 33 ⊃ 32 ⊃ 31 ⊃ 30 ⊃ 29 are six populations differing by exactly `404.html` and the never-built `prigorody/_template.html`; 30 is what a runtime census can visit, and substituting 32 makes every runtime claim unfalsifiable | `20` §10 |
+| CALIPER MC-03 counts (68 pattern chips, 40 character-changing) and the synthesis' 56 | **confirm all three as nested populations** — 68 ⊃ 56 (4 generated products × 14 cities) ⊃ 40 (cities that decline); the 12-chip over-count is the four indeclinable cities' hand-written *correct* chips; 40 derived twice independently; 0 delivery-head-noun chips in `seo_geo_tags`, so the withdrawn false positives were never inside the 68 | `20` §11 |
+| CALIPER MC-04 «the runtime consequence today is benign» | **contradict** — 14 of 24 precache entries (**649.5 KB**) can never be matched because the build's `?jsh=`/`&csh=` suffix never appears in `sw.js`'s list and no `caches.match()` ignores the query string; each such file is downloaded twice on the first visit; doc 06's invalidation of the published mutation proof is unchanged and is not reopened | `20` §12 |
+| LATTICE wave synthesis (`verification/2026-12-03-lattice-wave-synthesis/REPORT.md`) §3 «ANVIL MC-04 counter-mutation = canonical challenge» and §4 «CALIPER MC-03 count 68 → narrower-scope, census: 56 product-form chips» | **confirm both dispositions and supply the missing link** — 56 and CALIPER's own 40 are not competing counts but nested ones (68 ⊃ 56 ⊃ 40), which makes the «narrower-scope» reason exact instead of a discrepancy; the MC-04 disposition stands, with its «benign at runtime» premise replaced by §12 | `20` §11–§12 + comment |
+| PROBIT `WAVE12-call-page.md`: `/call/` is a built page absent from the sitemap, 892 px of content in an 844 px viewport, 0 inbound links | **confirm both measured figures at a later anchor** — `sitemap.xml` holds **29** URLs, identical in source and `_site`, with `/call/` absent; document height measures **892 px** at 390×844; and `/call/` is one of the 4 pages where the consent lock holds, because it links neither `style.css` nor `mc-2026.css` | `20` §2, §10 |
 
 ## D. Access limitations
 
@@ -644,6 +758,21 @@
    ask a screen reader rather than the name computation whether the `/gallery/` card announces once or
    twice; and re-measure the suburb stories semantically rather than lexically if the templating question
    is ever reopened.
+10. ~~CALIPER MC-02/MC-03/MC-06 + the page-census note + PROBIT WAVE12 + the LATTICE synthesis dispositions~~
+   — done (wave 18, `20`): MC-06 re-measured over all 30 built pages instead of one, its two attribution
+   errors located in files rather than argued, four fix variants measured including one already shipped in
+   the repo, MC-02's geometry re-measured at HEAD exactly as its own anchor-drift note asked, and both
+   contested counts (pages, chips) resolved as nested populations rather than as one side being wrong. What
+   made the difference was reading the *computed* root overflow per page instead of trusting a single file's
+   declaration, and attributing the rule through the runtime CSSOM instead of through the source tree — the
+   page CALIPER measured does not even load the stylesheet it cites. Optional remainders (only with new
+   grounds): measure the touch path on the 16 `overscroll-behavior-y:none` pages, where finger and wheel may
+   diverge; isolate why `/prigorody/` blocks the wheel while `/` and the 14 suburb pages do not (the only
+   structural difference is the absence of `js/main.js`); re-measure Cache Storage across two builds to turn
+   the W18-1 mechanism into an accumulation measurement; take the School side of the `aria-modal` inversion
+   if a School clone becomes available; adjudicate MC-05 (the 312×22 px `<summary>`), the one CALIPER row
+   ANVIL has not touched; and re-run the coverage sweep at 360 px and 412 px if the owner wants the band
+   quoted across the real device population rather than at 320/390.
 
 ## F. Boundaries honoured
 
