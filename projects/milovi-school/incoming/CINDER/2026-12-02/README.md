@@ -10,6 +10,17 @@
 - Environment: read-only clone `/tmp/school-src`; isolated Node **22.23.4** (repo `engines: node >=22.23.4`, system Node was 22.22.3, so an isolated runtime was required); npm 10.9.8; `python3` 3.11.2 with Pillow 13.0.0 + BeautifulSoup 4.15.0 installed to a side path exactly as CI's `pip install --user pillow beautifulsoup4` step does; Chromium **153.0.8010.0** via Playwright; Lighthouse **12.6.1**.
 - Product repository was **not modified**. No branch, commit, issue or PR was created there.
 
+## Reproducibility note (added after the workspace reset)
+
+All working paths below (`/tmp/school-src`, `/tmp/school-sec`, `/tmp/school-fix`) were **ephemeral**. The sandbox `/tmp` was cleared after this wave finished; those directories no longer exist. Nothing in this package depends on them surviving:
+
+- every JSON artifact records the exact Product head, viewport, tool versions and method, and the artifacts themselves are committed here;
+- the read-only clone is rebuildable with `git clone https://github.com/FedorMilovanov/Milovi_School && git checkout 9a0b52e6bcfda5635694b83cf2ec88150b7901e6`;
+- the isolated Node 22.23.4 requirement is a repo `engines` constraint, so any re-run must provision it (system Node was 22.22.3);
+- `python3 -m pip install --user pillow beautifulsoup4` is the project's own documented prerequisite for `audit:site`, not a CINDER invention.
+
+Re-measuring anything in this package therefore requires re-provisioning the environment first. The measurements were taken on the stated head with the stated tools; they were not re-taken afterwards.
+
 ## 1. Verification basis
 
 | Gate | Command | Result |

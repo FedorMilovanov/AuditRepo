@@ -7,6 +7,10 @@ This file records one **new, previously unrecorded** Cake finding — a systemic
 - AuditRepo base `5b59db0ab394023df09425eadcf8f491a62a9cb0`, branch `arena/3eef4934-auditrepo`.
 - No Product file was modified.
 
+## Reproducibility note (added after the workspace reset)
+
+`/tmp/mc-head`, `/tmp/mc-audit-probe` and the Playwright/Chromium tooling referenced below were **ephemeral** and have been cleared from the sandbox. The artifacts in this directory are the committed record; re-measuring them requires re-provisioning the clone at `025b9b241c0d51156157f54f7f65320918dc7179` plus Chromium and an ffmpeg binary (Playwright's `video: retain-on-failure` needs one before any test can launch). The Product head is immutable, so the measurements remain checkable against it.
+
 ## MC-A11Y-GALCHIP-LABEL-001 — runtime-injected "Вся галерея" links break Label in Name (WCAG 2.1 SC 2.5.3, Level A) — **systemic root, 3 instances**
 
 One mechanism, three code sites, all inside `js/mc-2026.js`, all links whose **visible** label is «Вся галерея…» while the **accessible name** uses a verb phrase that does not contain it:
