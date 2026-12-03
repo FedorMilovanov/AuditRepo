@@ -185,5 +185,23 @@
     "consequence": "Anyone who edits the workflow to add UI_AUDIT_AXE_MODULE (the documented way to enable the gate) can also change the env block — a PR could add UI_AUDIT_AXE_MODULE= and the run stays green with 38 checks and \"axe not requested\". The gate is opt-in by environment, not by declaration, so enabling it is not protected by CODEOWNERS review of scripts/.",
     "observed": "with the variable set: 40 checks, exit 0; without it: 38 checks, exit 0. Both green while 3 violation classes exist.",
     "riskClass": "audit-harness / false-green, not a reader-facing defect"
+  },
+  "sourceVerification": {
+    "addedAt": "2026-12-02, re-read against the exact-head source after the equivalent check on Cake",
+    "whatWasVerified": "Every harness fact in this file was re-checked against `scripts/audit_ui_interactions.mjs` and `src/components/ArticleView.tsx` at 9a0b52e6, fetched by blob from the GitHub API. Line numbers, tags, viewport and the exit-0 skip branch are confirmed.",
+    "correction": {
+      "whatTheEarlierTextImplied": "That the 2.5.3 instances escaped because the pass audits 'article page + search dialog + menu only; /canon/ is never audited'.",
+      "whatTheSourceShows": "Two separate facts, and they are not the same kind of gap.",
+      "factOne_tagGapIsReal": "The pass enables wcag2a/wcag2aa/wcag21aa (line 504). `label-content-name-mismatch` carries wcag21a, which is not implied by wcag21aa, so the rule is not enabled at all when the block runs.",
+      "factTwo_butTheTagGapIsNotTheWholeStory": "In the 9-route x 2-viewport diagnostic run CINDER performed with the rule explicitly enabled (wcag21a in the tag list), `label-content-name-mismatch` produced ZERO nodes across ALL 18 cells. Attempts to reproduce the two high-frequency instances inside that harness therefore fail for a reason the tag gap does not explain.",
+      "whyTheArticleRouteCannotShowTheSearchButton": "The search button's visible text is responsive: the span with 'Поиск' is hidden below 640 px and the kbd with the keycap is hidden below 1024 px (Header.tsx:106-107). The harness audited at 390x844 only, where the button has NO visible text, so there is no label to be mismatched.",
+      "whyTheArticleRouteCannotShowTheCopyLink": "The copy-link button sits inside an aside with 'hidden lg:block' (ArticleView.tsx:866), hidden below 1024 px; the mobile variant renders the text 'Копировать ссылку', which CONTAINS the accessible name rather than contradicting it.",
+      "soWhatWasTheEarlierStatement": "The rows in README.md reading '+ wcag21a on /canon/' were measured on /canon/ (where the 17 Canon nodes live), not on the audited article route. My sentence 'needs the tag AND a page the harness never visits' was imprecise: adding the tag alone yields nothing on the audited route, because both sitewide instances are absent or text-free at the audited 390 px viewport.",
+      "correctedMechanism": "Three gaps, not one: tag (rule never enabled in CI), viewport (two of the four instances cannot render their visible text at 390 px), and route (the 17 Canon nodes need /canon/, which is never visited). The viewport gap is the load-bearing one for the sitewide instances; the tag gap is what a one-line fix addresses but which alone would still find nothing.",
+      "whyThisMatters": "The remedy order changes. Enabling the tag without widening the viewport would produce a green run and a false sense of coverage — the exact failure mode this package criticises. The recommendation already asks for both; this note records that neither is optional."
+    },
+    "secondLayerChecked": "The desktop reading rail at ArticleView.tsx:866-877 carries the copy-link button inside `aside.hidden lg:block` and is hidden at 390x844, so the second sitewide instance (158 routes) could not appear in any run of this harness regardless of tags. That one is a true viewport gap and the earlier viewport fact covers it correctly.",
+    "ciReachability": "deep-polish-audit.yml:166-167 runs `node scripts/audit_ui_interactions.mjs` with UI_AUDIT_FULL='0' and sets BASE_URL only — it does NOT set UI_AUDIT_AXE_MODULE. So in CI the axe block takes the else branch and prints 'axe not requested'. Confirms the skip is reachable from CI, not just locally, and that no School workflow runs an axe pass at all (ci.yml runs check/lint/audit:*/build only).",
+    "conclusion": "The finding stands and is now stronger: the gate is green not because the defect is invisible to it by geography, but because the rule is not enabled and, separately, because the only desktop-width surface carrying the other instance is hidden at the sole viewport audited."
   }
 }
