@@ -1,0 +1,1099 @@
+{
+  "generated": "2026-12-03T02:57:03.823Z",
+  "axeVersion": "4.14.1",
+  "base": "http://localhost:8080",
+  "viewport": "390x844 isMobile hasTouch",
+  "structRules": [
+    "landmark-one-main",
+    "region",
+    "landmark-unique",
+    "landmark-main-is-top-level",
+    "landmark-complementary-is-top-level",
+    "landmark-banner-is-top-level",
+    "landmark-contentinfo-is-top-level",
+    "landmark-no-duplicate-banner",
+    "landmark-no-duplicate-contentinfo",
+    "landmark-no-duplicate-main"
+  ],
+  "routes": [
+    "/certificates/",
+    "/meringue-roll/",
+    "/call/",
+    "/404.html",
+    "/svadebnye-torty/",
+    "/",
+    "/gallery/",
+    "/prigorody/gatchina/",
+    "/bento-torty/",
+    "/o-konditere/",
+    "/otzyvy/",
+    "/dostavka-i-oplata/",
+    "/privacy/"
+  ],
+  "runs": [
+    {
+      "theme": "light",
+      "route": "/certificates/",
+      "axeOk": true,
+      "structuralNodeTotal": 5,
+      "violations": [
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 4,
+          "targets": [
+            ".hero",
+            ".trust-section:nth-child(5)",
+            ".timeline-section",
+            ".trust-section:nth-child(7)"
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passCount": 6,
+      "dom": {
+        "themeAttr": "light",
+        "mainCount": 0,
+        "mainIds": [],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "cert-footer"
+        ],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "fonts.css",
+          "premium-overrides.css",
+          "v20-dark-and-fixes.css",
+          "v20-fixes.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "light",
+      "route": "/meringue-roll/",
+      "axeOk": true,
+      "structuralNodeTotal": 46,
+      "violations": [
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 45,
+          "targets": [
+            ".hero-photo",
+            ".hero-eyebrow",
+            "h1",
+            "#heroDesc",
+            ".hero-price-block"
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passCount": 6,
+      "dom": {
+        "themeAttr": "light",
+        "mainCount": 0,
+        "mainIds": [],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "site-footer"
+        ],
+        "skipLinkHrefs": [
+          "#order"
+        ],
+        "skipTargetsExist": [
+          true
+        ],
+        "hasMainContentId": false,
+        "bodyClass": "has-mc-nav mc-nav-veiled",
+        "sheetHrefs": [
+          "fonts.css",
+          "premium-overrides.css",
+          "v20-dark-and-fixes.css",
+          "v20-fixes.css",
+          "final-fixes.css",
+          "fonts-italic.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "light",
+      "route": "/call/",
+      "axeOk": true,
+      "structuralNodeTotal": 4,
+      "violations": [
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 3,
+          "targets": [
+            "h1",
+            ".phone-link",
+            ".back"
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passCount": 1,
+      "dom": {
+        "themeAttr": "light",
+        "mainCount": 0,
+        "mainIds": [],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 0,
+        "footerClasses": [],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "fonts.css",
+          "premium-overrides.css",
+          "v20-dark-and-fixes.css",
+          "v20-fixes.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "light",
+      "route": "/404.html",
+      "axeOk": true,
+      "structuralNodeTotal": 5,
+      "violations": [
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 4,
+          "targets": [
+            "h1",
+            "body > p",
+            ".actions",
+            ".brand"
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passCount": 2,
+      "dom": {
+        "themeAttr": "light",
+        "mainCount": 0,
+        "mainIds": [],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 0,
+        "footerClasses": [],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "v20-dark-and-fixes.css",
+          "v20-fixes.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "light",
+      "route": "/svadebnye-torty/",
+      "axeOk": true,
+      "structuralNodeTotal": 1,
+      "violations": [
+        {
+          "id": "landmark-complementary-is-top-level",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            "aside"
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passCount": 9,
+      "dom": {
+        "themeAttr": "light",
+        "mainCount": 1,
+        "mainIds": [
+          null
+        ],
+        "asideCount": 1,
+        "asideClasses": [
+          "wed-school-project"
+        ],
+        "asideInsideFooter": [
+          "wed-school-project"
+        ],
+        "footerCount": 1,
+        "footerClasses": [
+          "landing-footer"
+        ],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "fonts.css",
+          "style.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "light",
+      "route": "/",
+      "axeOk": true,
+      "structuralNodeTotal": 0,
+      "violations": [],
+      "incomplete": [],
+      "passCount": 9,
+      "dom": {
+        "themeAttr": "light",
+        "mainCount": 1,
+        "mainIds": [
+          "main-content"
+        ],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "site-footer"
+        ],
+        "skipLinkHrefs": [
+          "#main-content",
+          "#catalog"
+        ],
+        "skipTargetsExist": [
+          true,
+          true
+        ],
+        "hasMainContentId": true,
+        "bodyClass": "mc-home mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready mc-dock-out",
+        "sheetHrefs": [
+          "fonts.css",
+          "style.css",
+          "mc-2026.css",
+          "premium-overrides.css",
+          "v20-dark-and-fixes.css",
+          "v20-fixes.css",
+          "final-fixes.css",
+          "fonts-italic.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "light",
+      "route": "/gallery/",
+      "axeOk": true,
+      "structuralNodeTotal": 0,
+      "violations": [],
+      "incomplete": [],
+      "passCount": 9,
+      "dom": {
+        "themeAttr": "light",
+        "mainCount": 1,
+        "mainIds": [
+          null
+        ],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "gx-footer"
+        ],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "fonts.css",
+          "swiper-bundle.min.css",
+          "gallery-2026.css",
+          "final-fixes.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "light",
+      "route": "/prigorody/gatchina/",
+      "axeOk": true,
+      "structuralNodeTotal": 0,
+      "violations": [],
+      "incomplete": [],
+      "passCount": 9,
+      "dom": {
+        "themeAttr": "light",
+        "mainCount": 1,
+        "mainIds": [
+          "main-content"
+        ],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "site-footer"
+        ],
+        "skipLinkHrefs": [
+          "#catalog",
+          "#catalog"
+        ],
+        "skipTargetsExist": [
+          true,
+          true
+        ],
+        "hasMainContentId": true,
+        "bodyClass": "prigorody-page mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready page-loaded mc-dock-out",
+        "sheetHrefs": [
+          "fonts.css",
+          "style.css",
+          "mc-2026.css",
+          "premium-overrides.css",
+          "v20-dark-and-fixes.css",
+          "v20-fixes.css",
+          "final-fixes.css",
+          "fonts-italic.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "light",
+      "route": "/bento-torty/",
+      "axeOk": true,
+      "structuralNodeTotal": 0,
+      "violations": [],
+      "incomplete": [],
+      "passCount": 8,
+      "dom": {
+        "themeAttr": "light",
+        "mainCount": 1,
+        "mainIds": [
+          null
+        ],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "landing-footer"
+        ],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "fonts.css",
+          "style.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "light",
+      "route": "/o-konditere/",
+      "axeOk": true,
+      "structuralNodeTotal": 0,
+      "violations": [],
+      "incomplete": [],
+      "passCount": 8,
+      "dom": {
+        "themeAttr": "light",
+        "mainCount": 1,
+        "mainIds": [
+          null
+        ],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "landing-footer"
+        ],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "fonts.css",
+          "style.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "light",
+      "route": "/otzyvy/",
+      "axeOk": true,
+      "structuralNodeTotal": 0,
+      "violations": [],
+      "incomplete": [],
+      "passCount": 8,
+      "dom": {
+        "themeAttr": "light",
+        "mainCount": 1,
+        "mainIds": [
+          null
+        ],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "landing-footer"
+        ],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "fonts.css",
+          "style.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "light",
+      "route": "/dostavka-i-oplata/",
+      "axeOk": true,
+      "structuralNodeTotal": 0,
+      "violations": [],
+      "incomplete": [],
+      "passCount": 8,
+      "dom": {
+        "themeAttr": "light",
+        "mainCount": 1,
+        "mainIds": [
+          null
+        ],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "landing-footer"
+        ],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "fonts.css",
+          "style.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "light",
+      "route": "/privacy/",
+      "axeOk": true,
+      "structuralNodeTotal": 0,
+      "violations": [],
+      "incomplete": [],
+      "passCount": 5,
+      "dom": {
+        "themeAttr": "light",
+        "mainCount": 1,
+        "mainIds": [
+          null
+        ],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 0,
+        "footerClasses": [],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "style.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "dark",
+      "route": "/certificates/",
+      "axeOk": true,
+      "structuralNodeTotal": 5,
+      "violations": [
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 4,
+          "targets": [
+            ".hero",
+            ".trust-section:nth-child(5)",
+            ".timeline-section",
+            ".trust-section:nth-child(7)"
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passCount": 6,
+      "dom": {
+        "themeAttr": "dark",
+        "mainCount": 0,
+        "mainIds": [],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "cert-footer"
+        ],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "fonts.css",
+          "premium-overrides.css",
+          "v20-dark-and-fixes.css",
+          "v20-fixes.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "dark",
+      "route": "/meringue-roll/",
+      "axeOk": true,
+      "structuralNodeTotal": 46,
+      "violations": [
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 45,
+          "targets": [
+            ".hero-photo",
+            ".hero-eyebrow",
+            "h1",
+            "#heroDesc",
+            ".hero-price-block"
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passCount": 6,
+      "dom": {
+        "themeAttr": "dark",
+        "mainCount": 0,
+        "mainIds": [],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "site-footer"
+        ],
+        "skipLinkHrefs": [
+          "#order"
+        ],
+        "skipTargetsExist": [
+          true
+        ],
+        "hasMainContentId": false,
+        "bodyClass": "has-mc-nav mc-nav-veiled",
+        "sheetHrefs": [
+          "fonts.css",
+          "premium-overrides.css",
+          "v20-dark-and-fixes.css",
+          "v20-fixes.css",
+          "final-fixes.css",
+          "fonts-italic.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "dark",
+      "route": "/call/",
+      "axeOk": true,
+      "structuralNodeTotal": 4,
+      "violations": [
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 3,
+          "targets": [
+            "h1",
+            ".phone-link",
+            ".back"
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passCount": 1,
+      "dom": {
+        "themeAttr": "dark",
+        "mainCount": 0,
+        "mainIds": [],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 0,
+        "footerClasses": [],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "fonts.css",
+          "premium-overrides.css",
+          "v20-dark-and-fixes.css",
+          "v20-fixes.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "dark",
+      "route": "/404.html",
+      "axeOk": true,
+      "structuralNodeTotal": 5,
+      "violations": [
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 4,
+          "targets": [
+            "h1",
+            "body > p",
+            ".actions",
+            ".brand"
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passCount": 2,
+      "dom": {
+        "themeAttr": "dark",
+        "mainCount": 0,
+        "mainIds": [],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 0,
+        "footerClasses": [],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "v20-dark-and-fixes.css",
+          "v20-fixes.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "dark",
+      "route": "/svadebnye-torty/",
+      "axeOk": true,
+      "structuralNodeTotal": 1,
+      "violations": [
+        {
+          "id": "landmark-complementary-is-top-level",
+          "impact": "moderate",
+          "nodes": 1,
+          "targets": [
+            "aside"
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passCount": 9,
+      "dom": {
+        "themeAttr": "dark",
+        "mainCount": 1,
+        "mainIds": [
+          null
+        ],
+        "asideCount": 1,
+        "asideClasses": [
+          "wed-school-project"
+        ],
+        "asideInsideFooter": [
+          "wed-school-project"
+        ],
+        "footerCount": 1,
+        "footerClasses": [
+          "landing-footer"
+        ],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "fonts.css",
+          "style.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "dark",
+      "route": "/",
+      "axeOk": true,
+      "structuralNodeTotal": 0,
+      "violations": [],
+      "incomplete": [],
+      "passCount": 9,
+      "dom": {
+        "themeAttr": "dark",
+        "mainCount": 1,
+        "mainIds": [
+          "main-content"
+        ],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "site-footer"
+        ],
+        "skipLinkHrefs": [
+          "#main-content",
+          "#catalog"
+        ],
+        "skipTargetsExist": [
+          true,
+          true
+        ],
+        "hasMainContentId": true,
+        "bodyClass": "mc-home mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready mc-dock-out",
+        "sheetHrefs": [
+          "fonts.css",
+          "style.css",
+          "mc-2026.css",
+          "premium-overrides.css",
+          "v20-dark-and-fixes.css",
+          "v20-fixes.css",
+          "final-fixes.css",
+          "fonts-italic.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "dark",
+      "route": "/gallery/",
+      "axeOk": true,
+      "structuralNodeTotal": 0,
+      "violations": [],
+      "incomplete": [],
+      "passCount": 9,
+      "dom": {
+        "themeAttr": "dark",
+        "mainCount": 1,
+        "mainIds": [
+          null
+        ],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "gx-footer"
+        ],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "fonts.css",
+          "swiper-bundle.min.css",
+          "gallery-2026.css",
+          "final-fixes.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "dark",
+      "route": "/prigorody/gatchina/",
+      "axeOk": true,
+      "structuralNodeTotal": 0,
+      "violations": [],
+      "incomplete": [],
+      "passCount": 9,
+      "dom": {
+        "themeAttr": "dark",
+        "mainCount": 1,
+        "mainIds": [
+          "main-content"
+        ],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "site-footer"
+        ],
+        "skipLinkHrefs": [
+          "#catalog",
+          "#catalog"
+        ],
+        "skipTargetsExist": [
+          true,
+          true
+        ],
+        "hasMainContentId": true,
+        "bodyClass": "prigorody-page mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready page-loaded mc-dock-out",
+        "sheetHrefs": [
+          "fonts.css",
+          "style.css",
+          "mc-2026.css",
+          "premium-overrides.css",
+          "v20-dark-and-fixes.css",
+          "v20-fixes.css",
+          "final-fixes.css",
+          "fonts-italic.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "dark",
+      "route": "/bento-torty/",
+      "axeOk": true,
+      "structuralNodeTotal": 0,
+      "violations": [],
+      "incomplete": [],
+      "passCount": 8,
+      "dom": {
+        "themeAttr": "dark",
+        "mainCount": 1,
+        "mainIds": [
+          null
+        ],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "landing-footer"
+        ],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "fonts.css",
+          "style.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "dark",
+      "route": "/o-konditere/",
+      "axeOk": true,
+      "structuralNodeTotal": 0,
+      "violations": [],
+      "incomplete": [],
+      "passCount": 8,
+      "dom": {
+        "themeAttr": "dark",
+        "mainCount": 1,
+        "mainIds": [
+          null
+        ],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "landing-footer"
+        ],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "fonts.css",
+          "style.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "dark",
+      "route": "/otzyvy/",
+      "axeOk": true,
+      "structuralNodeTotal": 0,
+      "violations": [],
+      "incomplete": [],
+      "passCount": 8,
+      "dom": {
+        "themeAttr": "dark",
+        "mainCount": 1,
+        "mainIds": [
+          null
+        ],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "landing-footer"
+        ],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "fonts.css",
+          "style.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "dark",
+      "route": "/dostavka-i-oplata/",
+      "axeOk": true,
+      "structuralNodeTotal": 0,
+      "violations": [],
+      "incomplete": [],
+      "passCount": 8,
+      "dom": {
+        "themeAttr": "dark",
+        "mainCount": 1,
+        "mainIds": [
+          null
+        ],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 1,
+        "footerClasses": [
+          "landing-footer"
+        ],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "fonts.css",
+          "style.css"
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "theme": "dark",
+      "route": "/privacy/",
+      "axeOk": true,
+      "structuralNodeTotal": 0,
+      "violations": [],
+      "incomplete": [],
+      "passCount": 5,
+      "dom": {
+        "themeAttr": "dark",
+        "mainCount": 1,
+        "mainIds": [
+          null
+        ],
+        "asideCount": 0,
+        "asideClasses": [],
+        "asideInsideFooter": [],
+        "footerCount": 0,
+        "footerClasses": [],
+        "skipLinkHrefs": [],
+        "skipTargetsExist": [],
+        "hasMainContentId": false,
+        "bodyClass": "",
+        "sheetHrefs": [
+          "style.css"
+        ]
+      },
+      "pageErrors": []
+    }
+  ]
+}
