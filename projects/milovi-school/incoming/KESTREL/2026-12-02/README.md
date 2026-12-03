@@ -1,4 +1,5 @@
 # KESTREL — Milovi School (Patisserie Russe) analysis, Wave 1
+- Audited anchor (SHA / artifact / live snapshot): `FedorMilovanov/Milovi_Cake@025b9b241c0d51156157f54f7f65320918dc7179`
 
 - **Agent:** KESTREL
 - **Date:** 2026-12-02
