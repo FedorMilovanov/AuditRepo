@@ -572,6 +572,19 @@ if have_product; then
     fi
 fi
 
+# 37. §BE: feed.xml takes each <pubDate> from search-manifest.publishedTime, and
+#     the manifest says something different from the page's own JSON-LD on 16 of
+#     26 measurable items. `rss-feed-normalizer.js --check` is green because it
+#     compares the feed to its own two inputs, never to the pages it describes.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/rss-dates-two-sources.py") >"$OUT" 2>&1; then
+        pass "rss-dates-two-sources (feed==manifest, 16 of 26 pages disagree with both)"
+    else
+        fail "rss-dates-two-sources (the divergence moved — re-read before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

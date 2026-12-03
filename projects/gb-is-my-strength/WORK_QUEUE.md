@@ -287,3 +287,14 @@ Read in order, §AU–§AZ describe a single system rather than six findings. Ga
 - **The existing guard checks only what is listed.** `audit-pro.js` G88 resolves each llms.txt URL and checks `noindex`, then prints «all N referenced URLs exist and are indexable» — true at N = 56 of 104, with the question «how many should there be» never asked. Thirty-first form.
 - Fix (owner's decision): generate llms.txt from `sitemap.xml` + `series.json` instead of maintaining it by hand, and have G88 compare counts against the sitemap rather than validating only the listed subset.
 
+### N. RSS publishes dates from the search index, and 16 of 26 pages disagree (§BE)
+
+- **feed.xml is well-formed and its dates come from somewhere else.** 82 items, all with `pubDate`, sorted newest-first (2026-11-23 → 2016-08-31), none in the future, all 82 links in `sitemap.xml`. And every `pubDate` is a copy: `rss-feed-normalizer.js:78` reads `item.publishedTime` from `data/search-manifest.json`. The page publishes its own date separately in JSON-LD `datePublished`.
+- **26 measurable pages: 10 identical, 16 different.** In groups, not randomly: `−5.0d × 9` (Baptisty Rossii — feed says 17 June, the page says 12 June), `−4.0d × 1` (its `spravochnik`), `+5.0d × 3` (Gill I–III — 25 May vs 30 May), `+0.8d × 2`, `+0.5d × 1`.
+- **Not a timezone.** A first pass compared dates only and looked like a one-day UTC/+03:00 offset. Compared as instants in UTC: 10 of 26 are identical and the deltas are exactly 0.5, 0.8, 4 and 5 days. A timezone shifts at most 0.125 days; the smallest divergence here is 0.50. The «timezones» claim was retracted before publication.
+- **The check is green and cannot be otherwise.** `node scripts/rss-feed-normalizer.js --check` → exit 0, «✅ feed.xml exactly matches route policy and search manifest». True: it differs from the manifest on 0 of 82 items, because the `pubDate` was read from the manifest. The check compares the output to its own input and never opens the page.
+- **No registry catches it — measured, not assumed.** A first pass said all 16 were outside the policy; that was my URL-key bug (`//articles/…`). Fixed: **16 of 16** are in `data/route-search-policy.json` (113 routes, «explicit search and index policy for every production route») and **16 of 16** in the search manifest. The divergence lives inside what both registries call normal.
+- **`spravochnik` is the same file twice.** §BC found it disagreeing on `readTime` (8 vs 15); here it disagrees on the publication date (2026-06-12 vs 2026-06-18).
+- **Thirty-second form:** a guard that compares its output to its own input cannot fail, and its green means «the copying happened», not «the values are right».
+- Fix (owner's decision): decide which date is the publication date — the page's or the index's — and derive the other; then have `--check` read the pages, not just the manifest.
+

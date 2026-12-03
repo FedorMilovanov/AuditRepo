@@ -3376,6 +3376,77 @@ BD11. REPRODUCE. evidence/llms-txt-completeness.txt; gate 36 of verify-all.sh.
      timezone check (1 of 3); D the omission set is non-empty and a subset of the
      sitemap (23 parts, all in sitemap).
 
-STATUS: verify-all.sh 38/38 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
-30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD. Product b3b054c31, 0
-tracked changes.
+BE1. THE FEED IS WELL-FORMED AND ITS DATES ARE FROM ANOTHER PLACE. feed.xml has 82
+     items, all with a pubDate, sorted newest-first (2026-11-23 -> 2016-08-31),
+     none in the future, all 82 links present in sitemap.xml. And every pubDate
+     is a copy: rss-feed-normalizer.js:78 reads `item.publishedTime` out of
+     data/search-manifest.json. The page publishes its own date separately, in
+     JSON-LD datePublished.
+
+BE2. 26 MEASURABLE PAGES: 10 IDENTICAL, 16 DIFFERENT. Of 82 items, 26 point at
+     pages with a tracked index.html (the rest are astro-owned, §AW). Ten agree
+     to the second; sixteen do not, in groups:
+        -5.0d x9  Baptisty Rossii: 9 of 10 articles   (feed 17 June, page 12 June)
+        -4.0d x1  baptisty-rossii/spravochnik         (the tenth)
+        +5.0d x3  Gill parts I-III                    (feed 25 May, page 30 May)
+        +0.8d x2  Gill: context, spravochnik
+        +0.5d x1  Gill: chast-4-ekzeget
+
+BE3. «IT IS TIMEZONES» WAS FALSIFIED BEFORE PUBLICATION. Comparing date-only made
+     it look like a one-day UTC/+03:00 offset on almost every row. Comparing
+     instants in UTC: 10 of 26 are identical, and the deltas are exactly 0.5,
+     0.8, 4.0 and 5.0 days. A timezone can shift at most 0.125 days. The minimum
+     divergence here is 0.50 — four times the largest possible zone offset.
+
+BE4. THE CHECK THAT SAYS ✅ AND CANNOT SAY ANYTHING ELSE. `node
+     scripts/rss-feed-normalizer.js --check` exits 0 and prints «✅ feed.xml
+     exactly matches route policy and search manifest». It is literally true: the
+     feed differs from the manifest on 0 of 82 items — because the pubDate was
+     READ from the manifest. The check compares the output to its own input and
+     never opens the page the item describes. Third face of the same object:
+     §AC (a list that names four of six), §BD (a guard that validates everything
+     listed and never asks what is missing), §BE (a guard that compares output to
+     input and calls it a check of the output).
+
+BE5. NO REGISTRY COVERS THESE PAGES — MEASURED, NOT ASSUMED. A first pass reported
+     all 16 outside the policy. That was my bug: I built keys as '/'+url from a
+     string already starting with '/', producing '//articles/...'. After fixing:
+     16 of 16 are in data/route-search-policy.json (113 routes, «explicit search
+     and index policy for EVERY production route») and 16 of 16 are in
+     data/search-manifest.json. The divergence lives inside what both registries
+     consider normal.
+
+BE6. WHAT THE MANIFEST ACTUALLY SAYS. Baptisty Rossiia: publishedTime 2026-06-18
+     against the page's 2026-06-12. Gill I-III: 2026-05-26 against 2026-05-30.
+     spravochnik: 2026-06-18 against 2026-06-12 — and that same file is the one
+     §BC found disagreeing on readTime. It disagrees on both the number and the
+     date.
+
+BE7. FORM 31, THIRD INSTANCE; FORM 32, FIRST. §BC: a number with five carriers
+     and no canon. §BD: a date with three carriers and no canon. §BE: a date with
+     two carriers where one was silently made canonical inside the generator and
+     written down nowhere. This is no longer a coincidence: in this system any
+     fact published in more than one place diverges across those places, because
+     no object is declared the source and no check compares two places to each
+     other. Form 32: a guard that compares its output to its own input cannot
+     fail, and its green means «the copying happened», not «the values are
+     right».
+
+BE8. WHAT THIS IS NOT. Not a sorting defect (82/82 ordered, 0 future dates, 0
+     broken links, all 82 in the sitemap). Not a defect of rss-feed-normalizer.js
+     — it does exactly what it was told, with 0 divergence from the manifest. Not
+     «the feed is stale» — it is rebuilt from the current manifest. The defect is
+     that nobody decided which date is the real one, so both are published and an
+     RSS reader and a page reader learn different things about the same article.
+
+BE9. REPRODUCE. evidence/rss-dates-two-sources.txt; gate 37 of verify-all.sh.
+     Controls: A enough pages measurable (26); B the feed is faithful to the
+     manifest AND the pages differ (0 and 16 at once); C no divergence is a
+     timezone artefact (min 0.50d); D every divergent page is inside both
+     registries (16 and 16). Mutations: hide the divergence -> exit 1; treat a
+     half-day delta as a timezone -> exit 1; claim the pages are outside the
+     registries -> exit 1.
+
+STATUS: verify-all.sh 39/39 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
+30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD, 37 §BE. Product
+b3b054c31, 0 tracked changes.
