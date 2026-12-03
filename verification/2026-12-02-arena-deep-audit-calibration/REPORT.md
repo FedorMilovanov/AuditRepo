@@ -1,6 +1,6 @@
 # Arena deep-audit calibration — 2026-12-02
 
-Historical calibration evidence only — not Product backlog, not an accepted rating, not a current roster and not current Arena-session telemetry. Scope: compare observed Milovi prompt behavior and related GB matrix work; connector read-only sampling, not rerun of agents' experiments. Durable owner preference: fast evidence-based replacement of low-yield agents, retain elite and reliable high-throughput specialists, preserve useful evidence, and do not add another MAX or coordination layer. Upon integration of #630, current operating rules live in the single [ARENA_CORE_PROMPT.md](../../references/ARENA_CORE_PROMPT.md) and MAX-only [ARENA_COLLABORATIVE_WORKFLOW.md](../../references/ARENA_COLLABORATIVE_WORKFLOW.md). The historical scores below are not current agent scores; apply the core §2 role-fit gate only to fresh, attributed evidence.
+Historical calibration evidence only — not Product backlog, not an accepted rating, not a current roster and not current Arena-session telemetry. Scope: compare observed Milovi prompt behavior and related GB matrix work; connector read-only sampling, not rerun of agents' experiments. Durable owner preference: fast evidence-based replacement of low-yield agents, retain elite and reliable high-throughput specialists, preserve useful evidence, and do not add another MAX or coordination layer. Following the merge of #630, current operating rules on main live in the single [ARENA_CORE_PROMPT.md](../../references/ARENA_CORE_PROMPT.md) and MAX-only [ARENA_COLLABORATIVE_WORKFLOW.md](../../references/ARENA_COLLABORATIVE_WORKFLOW.md). The historical scores below are not current agent scores; apply the core §2 role-fit gate only to fresh, attributed evidence.
 
 ## Exact PR snapshot (UTC date, 2026-12-02)
 
@@ -55,7 +55,7 @@ LATTICE's intake contains four peer-specific review notes, but none of those fou
 
 Both delivered comments independently reproduced the changed-path CI failure: the intake README lacked an explicit labelled SHA/artifact/live evidence anchor. Full-tree validation had passed, but the CI changed-path mode correctly rejected the affected README. CINNABAR then added the labelled Product anchor to its current README at head d98139f7c7a70f0ce150aab3863822d76b0ab894; its two exact-head workflows were still QUEUED at this poll, so the correction is plausible and visible in source but not yet CI-certified. KESTREL's head acbfb294ca88f581d8c0cbb61bb4995214c59cb2 remains unchanged; its Validate workflow is FAIL for missing labelled anchors while Workflow Preflight is PASS. The owner STOP/RETIRE request remains on #622; no evidence proves the Arena session actually stopped or that KESTREL responded.
 
-### Current PR / gate snapshot
+### PR / gate snapshot at the 2026-12-03 poll (historical, not current state)
 
 | PR | Agent / purpose | Current state at this check |
 |---|---|---|
@@ -82,3 +82,11 @@ The LATTICE wave supports V3's proportional independent-verification model, nega
 ## Operating-model clarification — 2026-12-03
 
 This report remains a historical calibration record. Labels used in its dated observations (including ELITE, POWERHOUSE, SPECIALIST, VERIFIER, PROBATION and candidate ratings) are not adopted as permanent Arena agent classes, ranks, prompt modes, permissions or privileges. Preserve those labels only as historical descriptions of the specific evidence available at that time. Future assignment selection is mission-specific: match the current task to demonstrated relevant capability and evidence; the same agent may be a reviewer in one mission and an executor in another. No global ranking registry or fixed role taxonomy is created.
+
+
+## Integration receipt — 2026-12-03, canonical core merged
+
+- AuditRepo PR #630 merged to main at commit 2efadfff1a3e140c1e793941027d889dca5192fd. Its exact candidate HEAD was 7d89e21d9c75e76567cb99399bf39504d1330928; Validate run 47012617904 and Workflow Preflight run 47012617925 both passed on that exact HEAD.
+- The proposal branch was synchronized to main by a non-force two-parent merge. Current-main comparison showed exactly nine changed paths owned by #630 and zero paths overlapping the 203-path main delta accumulated since the older base. The final PR base was refreshed to the current main SHA before merge.
+- The single copy-ready core is now references/ARENA_CORE_PROMPT.md on main. ACD is the MAX-only runbook; the environment guide is reference-only. GB/TLP entrypoints are project context, not competing universal prompts.
+- This report remains historical calibration evidence only. It is not a second prompt, current agent roster, current session telemetry or Product acceptance. The remaining PR #628 carries this report alone; it must be synchronized and validated independently.
