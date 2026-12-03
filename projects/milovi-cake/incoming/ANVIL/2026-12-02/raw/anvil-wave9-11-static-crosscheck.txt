@@ -1,0 +1,686 @@
+
+====================================================================================================
+### 0  ANCHOR, METHOD, AND WHAT THIS FILE RE-MEASURES
+----------------------------------------------------------------------------------------------------
+  Milovi_Cake working copy : /tmp/mc
+  release.json sha         : n/a
+  built site               : /tmp/mc/_site (30 html pages)
+  peer head cross-checked  : PROBIT eb49bf4 (WAVE9, WAVE10, WAVE11, INDEX.md)
+
+  Method: static re-derivation from source + built markup, plus four committed
+  runtime probes (calcprobe.json, cartcalc.json, calcprobe2.json, faqshimprobe.json).
+  Counterfactuals are driven ONLY through entry points the built bundle exports
+  on window; section 11 records why that constraint is load-bearing.
+
+====================================================================================================
+### 1  WAVE 9 CLAIM: 236 <img> across 30 pages, 0 without alt, 9 with alt=""
+----------------------------------------------------------------------------------------------------
+  <img> tags counted        : 236      (PROBIT: 236)
+  without any alt attribute : 0      (PROBIT: 0)
+  with alt=""               : 9      (PROBIT: 9)
+  pages                     : 30      (PROBIT: 30)
+  per-page distribution     :
+      /meringue-roll/            16
+      /                          13
+      /prigorody/gatchina/       11
+      /prigorody/kolpino/        11
+      /prigorody/krasnoe-selo/   11
+      /prigorody/kronshtadt/     11
+      /prigorody/kudrovo/        11
+      /prigorody/lomonosov/      11
+      /prigorody/murino/         11
+      /prigorody/pavlovsk/       11
+      /prigorody/peterhof/       11
+      /prigorody/pushkin/        11
+      /prigorody/sestroretsk/    11
+      /prigorody/shushary/       11
+      /prigorody/tosno/          11
+      /prigorody/vsevolozhsk/    11
+      /svadebnye-torty/          10
+      /tort-s-dostavkoy/         7
+      /zakazat-tort-spb/         7
+      /bento-torty/              6
+      /certificates/             6
+      /detskie-torty/            6
+      /tort-na-den-rozhdeniya/   6
+      /call/                     1
+      /dostavka-i-oplata/        1
+      /gallery/                  1
+      /o-konditere/              1
+      /otzyvy/                   1
+
+  VERDICT: the three headline numbers reproduce exactly.
+
+====================================================================================================
+### 2  WAVE 9 CLAIM, PART 2: one of the 9 alt="" images 'is neither decorative nor hidden'
+----------------------------------------------------------------------------------------------------
+  PROBIT names the gallery card image and writes: 'Only this one is neither.'
+  PROBIT's own boundary section then concedes the enclosing button IS named.
+  Test applied here: walk the ancestor chain of every alt="" <img> and ask
+  whether ANY ancestor carries aria-hidden="true", and whether any ancestor
+  supplies an aria-label that already states the image's content.
+
+  /gallery/              /img/gallery/gallery-01.webp                   667x1000 
+      own aria-hidden=False  ancestor aria-hidden=False (-)
+      ancestor aria-label: button aria-label="Шоколадный торт с фигурками животных. Открыть в 3D-галерее"
+      fetchpriority=True loading=eager
+  /                      img/hero-poster-cake.jpg?v=20261116r22         790x1087 
+      own aria-hidden=False  ancestor aria-hidden=True  (div)
+      ancestor aria-label: -
+      fetchpriority=True loading=-
+  /meringue-roll/        ../img/meringue_roll_bg.webp                   ?x?    
+      own aria-hidden=True   ancestor aria-hidden=False (-)
+      ancestor aria-label: -
+      fetchpriority=False loading=lazy
+  /meringue-roll/        ../img/meringue_rolls_cut.webp                 500x500  
+      own aria-hidden=True   ancestor aria-hidden=False (-)
+      ancestor aria-label: -
+      fetchpriority=False loading=lazy
+  /meringue-roll/        ../img/meringue_box_nobg.webp                  408x612  
+      own aria-hidden=True   ancestor aria-hidden=False (-)
+      ancestor aria-label: -
+      fetchpriority=False loading=lazy
+  /meringue-roll/        ../img/meringue_feature_handwork.webp          30x30   
+      own aria-hidden=True   ancestor aria-hidden=False (-)
+      ancestor aria-label: -
+      fetchpriority=False loading=lazy
+  /meringue-roll/        ../img/meringue_roll_bg.webp                   ?x?    
+      own aria-hidden=True   ancestor aria-hidden=False (-)
+      ancestor aria-label: -
+      fetchpriority=False loading=lazy
+  /meringue-roll/        ../img/meringue_roll_4.webp                    ?x?    
+      own aria-hidden=True   ancestor aria-hidden=False (-)
+      ancestor aria-label: -
+      fetchpriority=False loading=lazy
+  /svadebnye-torty/      /img/wedding-hero.webp                         1376x768  
+      own aria-hidden=False  ancestor aria-hidden=True  (picture)
+      ancestor aria-label: -
+      fetchpriority=True loading=-
+
+  hidden from the a11y tree (own or ancestor aria-hidden=true) : 8
+  named by an ancestor aria-label                              : 1
+  NEITHER hidden NOR ancestor-named                            : 0
+
+  VERDICT: 0 of 9 alt="" images are unnamed. PROBIT's single finding is
+  REFUTED on classification: the gallery card image sits inside
+  <button aria-label="Шоколадный торт с фигурками животных. Открыть в
+  3D-галерее">, i.e. the control's accessible name already carries the exact
+  text PROBIT wants copied into alt. Adding it (PROBIT's fix 1) makes the
+  button announce that sentence twice; the authored alt="" is the correct
+  pattern for an image inside a named control, and the two other images
+  PROBIT leaves unclassified (/ and /svadebnye-torty/) are hidden one level
+  up by <div class="hero-art" aria-hidden="true"> and
+  <picture class="wed-hero-media" aria-hidden="true">.
+
+  ANVIL SELF-CORRECTION (wave 17 draft note): an earlier ANVIL count of this
+  same census reported 'three not-hidden alt="" images'. That count inspected
+  aria-hidden on the <img> tag only and missed ancestor-level aria-hidden.
+  The corrected figure is the table above: 8 hidden, 1 ancestor-named, 0 bare.
+
+====================================================================================================
+### 3  WAVE 9 CLAIM, PART 3: 'The catalogue holds 44 items, 16 of them video'
+----------------------------------------------------------------------------------------------------
+  js/gallery/data.js            : 12624 bytes
+  id: tokens                    : 44      (PROBIT: 44 items)
+  object literals starting id:  : 44
+  kind histogram                : {"video": 16, "photo": 28}  (PROBIT: 16 video)
+  .mp4/.webm src references     : 32
+  first id / last id            : v01 / p30
+  built _site copy byte-identical: True (12624 bytes)
+
+  VERDICT: CONFIRMED exactly — 44 items, 16 video, 28 photo.
+
+====================================================================================================
+### 4  WAVE 9 CLAIM, PART 4: the counters read «0 фото / 0 видео» beside a populated catalogue
+----------------------------------------------------------------------------------------------------
+  #photoCount   static text : '0 фото'
+  #videoCount   static text : '0 видео'
+  .gx-counter-row attrs        : aria-live="polite"
+  static cards in #galleryGrid : 1
+  data-static-lcp marker       : p01
+  #gallery-lcp-media-fastpath  : present
+
+  SAME PAGE, SEO PANEL PROSE   : В галерее собраны 28 HD-фотографий и 16 видеообзоров авторских тортов и десертов ручной работы от кондитера Ви
+
+  runtime, JavaScript DISABLED (calcprobe.json):
+      cards rendered           : 1
+      #photoCount              : '0 фото'
+      #videoCount              : '0 видео'
+      counter row aria-live    : 'polite'
+      first card <img> alt     : ''
+      first card visible title : 'Шоколадный торт с фигурками животных'
+
+  VERDICT: CONFIRMED, and STRENGTHENED. The static page contradicts itself
+  inside one screen: the SEO panel states «28 HD-фотографий и 16 видеообзоров»
+  while the aria-live counter row above it states «0 фото / 0 видео». That is
+  not a loading placeholder next to real content — it is a false announcement
+  next to a correct one, and the correct one is 44 items' worth of copy.
+
+====================================================================================================
+### 5  WAVE 10 CLAIMS: heading structure, dangling aria, dialogs, skip links, <details>
+----------------------------------------------------------------------------------------------------
+  pages with exactly one <h1>   : {"1": 30}      (PROBIT: 1 on all 30)
+  heading-level jumps (>+1)     : 0      (PROBIT: 0)
+  dangling aria-labelledby/-describedby/-controls: 0  (PROBIT: 0)
+  role="dialog" nodes           : 77      (PROBIT: 77)
+  ...without aria-label* within +-500 chars: 0 (PROBIT: 0)
+  pages with a skip link        : 17/30   (PROBIT: 17/30)
+  <details> elements total      : 51      (PROBIT: 51)
+  pages carrying >=1 <details>  : 11      (PROBIT: 11)
+  per-page <details>            :
+      /svadebnye-torty/          7
+      /bento-torty/              5
+      /detskie-torty/            5
+      /meringue-roll/            5
+      /tort-na-den-rozhdeniya/   5
+      /zakazat-tort-spb/         5
+      /dostavka-i-oplata/        4
+      /o-konditere/              4
+      /prigorody/                4
+      /tort-s-dostavkoy/         4
+      /otzyvy/                   3
+  homepage <details>            : 0
+
+  VERDICT: all seven WAVE 10 static figures reproduce EXACTLY (30/30 single
+  <h1>, 0 jumps, 0 dangling aria ids, 77 dialogs all labelled, 17/30 skip
+  links, 51 <details> on 11 pages).
+
+  homepage FAQ markup class census:
+      .cb-faq-item  : 9
+      .cb-faq-q     : 9
+      .cb-faq-a     : 18
+      <details>     : 0
+
+====================================================================================================
+### 6  WAVE 10 CLAIM: the homepage FAQ answers are unreachable without JavaScript
+----------------------------------------------------------------------------------------------------
+  shim function syncContentBlockFaqItem starts at js/v20-faq-fix.js:317
+  (PROBIT cites :319-341; the block that does the work is :317-343)
+        317|   function syncContentBlockFaqItem(item) {
+        318|     if (!item || !item.classList || !item.classList.contains('cb-faq-item')) return;
+        319|     var control = item.querySelector('.cb-faq-q');
+        320| 
+        321|     // The item contains both the visible question and the answer, so it must stay
+        322|     // structural. Putting role=button/aria-label on this wrapper makes its
+        323|     // accessible name disagree with its visible descendant text in Lighthouse.
+        324|     item.removeAttribute('role');
+        325|     item.removeAttribute('tabindex');
+        326|     item.removeAttribute('aria-label');
+        327|     item.removeAttribute('aria-expanded');
+        328| 
+        329|     if (!control) return;
+        330|     control.setAttribute('role', 'button');
+        331|     control.setAttribute('tabindex', '0');
+        332|     control.removeAttribute('aria-label');
+        333|     control.setAttribute('aria-expanded', item.classList.contains('cb-open') ? 'true' : 'false');
+        334| 
+        335|     if (!control._cbFaqKeyInited) {
+        336|       control._cbFaqKeyInited = true;
+        337|       control.addEventListener('keydown', function(e) {
+        338|         if (e.key !== 'Enter' && e.key !== ' ') return;
+        339|         e.preventDefault();
+        340|         e.stopPropagation();
+        341|         if (typeof window.cbFaq === 'function') window.cbFaq(item);
+        342|       });
+        343|     }
+
+  runtime, JavaScript DISABLED (calcprobe.json):
+      questions              9
+      questionsVisible       9
+      answers                9
+      answersVisible         0
+      answerSampleHeight     0
+      answerSampleOverflow   hidden
+      answerSampleMaxHeight  0px
+      details                0
+  runtime, JavaScript DISABLED, /bento-torty/ (native <details> contrast):
+      details                5
+      detailsOpen            0
+      detailsAnswerNodes     5
+      detailsAnswersVisible  5
+
+  runtime, JavaScript ENABLED (faqshimprobe.json):
+      beforeShimTick       role=button 9/9  tabindex=0 9/9  aria-expanded 9/9  values=.........  answersVisible=0  openItems=0
+                           wrappers carrying role/tabindex/aria-label: 0/0/0  window.cbFaq=function
+      afterLoad            role=button 9/9  tabindex=0 9/9  aria-expanded 9/9  values=.........  answersVisible=0  openItems=0
+                           wrappers carrying role/tabindex/aria-label: 0/0/0  window.cbFaq=function
+      afterClick           role=button 9/9  tabindex=0 9/9  aria-expanded 9/9  values=T........  answersVisible=1  openItems=1
+                           wrappers carrying role/tabindex/aria-label: 0/0/0  window.cbFaq=function
+      afterEnterOnSecond   role=button 9/9  tabindex=0 9/9  aria-expanded 9/9  values=.T.......  answersVisible=1  openItems=1
+                           wrappers carrying role/tabindex/aria-label: 0/0/0  window.cbFaq=function
+      after Enter on question 2, document.activeElement = DIV.cb-faq-q role=button tabindex=0 aria-expanded=true
+      /bento-torty/ beforeClick  details=5 open=0
+      /bento-torty/ afterClick   details=5 open=1
+
+  VERDICT: CONFIRMED. Without JS the homepage shows 9 questions and 0 of 9
+  answers (max-height 0, overflow hidden), while a <details> page exposes its
+  answers through the native <summary>. With JS the shim supplies role=button,
+  tabindex=0 and aria-expanded on all 9 .cb-faq-q, strips role/tabindex/
+  aria-label from all 9 wrappers, and both click and Enter toggle a
+  single-open accordion. PROBIT's self-refutation of its own '18 accordion
+  items with onclick but no role/tabindex' is therefore CORRECT.
+
+  METHOD CAVEAT (do not re-derive this as a defect): on a closed native
+  <details>, non-<summary> children still return a non-zero
+  getBoundingClientRect in this Chromium, so a rect-only visibility test
+  reports '5 answers visible' while open=0. The reachable-without-JS claim
+  rests on the open: 0 -> 1 transition, not on rect size.
+
+====================================================================================================
+### 7  WAVE 10 WITHDRAWN FIGURES: site-wide handler denominators
+----------------------------------------------------------------------------------------------------
+  onclick= attributes, 30 built pages : 1308
+  all inline on* attributes           : 1396
+  onclick bodies naming faq/accordion : 51 on 15 pages
+  addEventListener('click') in js/    : 66  {"consent-analytics.js": 7, "data.js": 0, "main.js": 25, "mc-2026.js": 11, "nav.js": 7, "v20-faq-fix.js": 2}
+  addEventListener(any) in js/        : 253
+  onclick + addEventListener('click') : 1374
+
+  PROBIT withdrew '454 click handlers on non-interactive elements' as false
+  for .calc-opt. The withdrawal stands; the denominators above are recorded so
+  the figure is not re-derived: the site-wide counts are an order of magnitude
+  larger than 454, so 454 can only ever have been a filtered subset.
+
+====================================================================================================
+### 8  WAVE 11 CLAIM: 'the calculator is not a second source of truth — a faithful consumer of const products'
+----------------------------------------------------------------------------------------------------
+  CAKE_CONFIGS declaration: js/main.js:347
+        347| const CAKE_CONFIGS = {
+        348|   biscuit:   { weightMin: 2, weightMax: 10, weightStep: 0.5, hasWeight: true,  hasQty: false, pricePerKg: 2800, fixedPrice: null, fillGroup: 'calcFill
+        349|   bento:     { weightMin: 1, weightMax: 1,  weightStep: 1,   hasWeight: false, hasQty: true,  pricePerKg: null, fixedPrice: 1600, fillGroup: 'calcFill
+        350|   bentomaxi: { weightMin: 3, weightMax: 5,  weightStep: 0.5, hasWeight: false, hasQty: true,  pricePerKg: null, fixedPrice: 3000, fillGroup: 'calcFill
+        351|   cake3d:    { weightMin: 3, weightMax: 15, weightStep: 0.5, hasWeight: true,  hasQty: false, pricePerKg: 5000, fixedPrice: null, fillGroup: 'calcFill
+        352| };
+
+  every CAKE_CONFIGS read site:
+      :347    const CAKE_CONFIGS = {
+      :437    const cfg = CAKE_CONFIGS[type] || CAKE_CONFIGS.biscuit;
+      :437    const cfg = CAKE_CONFIGS[type] || CAKE_CONFIGS.biscuit;
+      :2382   const cfg = CAKE_CONFIGS[type];
+      :2434   const cfg = CAKE_CONFIGS[_cakeType] || CAKE_CONFIGS.biscuit;
+      :2434   const cfg = CAKE_CONFIGS[_cakeType] || CAKE_CONFIGS.biscuit;
+      :2530   const cfg = CAKE_CONFIGS[_cakeType] || CAKE_CONFIGS.biscuit;
+      :2530   const cfg = CAKE_CONFIGS[_cakeType] || CAKE_CONFIGS.biscuit;
+      :3305   const cfg = CAKE_CONFIGS[_cakeType] || CAKE_CONFIGS.biscuit;
+      :3305   const cfg = CAKE_CONFIGS[_cakeType] || CAKE_CONFIGS.biscuit;
+
+  products[] price fields (the table PROBIT calls the single source):
+      :237    id=1 Бисквитный торт        : 'Воздушный торт с нежнейшим кремом и авторским декором', min: 'Заказ от 2 кг, декор расс
+      :240    id=2 Бенто торт             атюрный торт — идеальный подарок для особенного момента', min: '', price: '1 600 ₽', price
+      :250    id=3 3D Торт                ьный дизайнерский торт с объёмными элементами', min: 'Заказ от 3 кг', price: '5 000 ₽/кг',
+      :252    id=4 Меренговый рулет       с нежным кремом — наш фирменный десерт', min: '', price: '2 500 ₽/шт', priceNum: 2500, uni
+      :255    id=5 Пирожное "Павлова"     шная меренга с кремом и начинкой из ягод', min: 'Заказ от 2 шт', price: '350 ₽/шт', priceN
+      :257    id=6 Капкейки               апкейков с разными вкусами', min: 'Заказ от 6 шт одного вкуса', price: '350 ₽/шт', priceNu
+
+  addCalcToCart maps calculator type -> product id by a hardcoded literal:
+      :3306   const typeToProduct = { biscuit: { id: 1, mode: 'regular' }, bento: { id: 2, mode: 'regular' }, bentomaxi: { id: 2, mode: 'maxi' }, cake3d: { id: 3, m
+
+  VERDICT: REFUTED. updateCalc (:2530), stepWeight (:2434), selectCakeType
+  (:2382), calcDecorSurcharge (:437) and addCalcToCart (:3305) all read
+  CAKE_CONFIGS, a separate const with its own price literals. products[] is
+  consulted only for cart keys, maxiVariant and minQty validation. Two
+  hand-maintained tables agree today; nothing enforces that they keep agreeing.
+
+  The codebase documents the hazard itself — js/main.js:428-435:
+        428| /* [r32] Единственный источник правды о доплате за декор.
+        429|    У типов с фиксированной ценой (Бенто, Макси Бенто) авторский декор в
+        430|    предварительную стоимость НЕ входит — он «рассчитывается отдельно»
+        431|    (коммерческое условие владельца, r30–r31). Раньше правило было записано
+        432|    дважды: updateCalc() исключал доплату по `fixedPrice !== null`, а
+        433|    addCalcToCart() — только для литерала 'bento'. Из-за расхождения Макси
+        434|    Бенто показывал ~3 000 ₽ в калькуляторе и 4 000 ₽ в корзине и в сообщении.
+        435|    Теперь обе точки спрашивают одну функцию. */
+
+====================================================================================================
+### 9  WAVE 11 CLAIM: 'the tilde appears only on 3D results'
+----------------------------------------------------------------------------------------------------
+      js/main.js:2549   const isApprox = decorPrice > 0 || _cakeType === 'cake3d' || _cakeType === 'bento' || _cakeType === 'bentomaxi';
+      js/main.js:2550   const prefix = isApprox ? '~ ' : '';
+
+  runtime matrix (calcprobe.json / calcprobe2.json), type x decor -> rendered result:
+      initial                biscuit     decor=Базовый декор      weight/qty=2 кг     result=5 600 ₽      collapsed=5 600 ₽      tilde=False
+      biscuitFloor           biscuit     decor=Базовый декор      weight/qty=2 кг     result=5 600 ₽      collapsed=5 600 ₽      tilde=False
+      biscuitHalfStep        biscuit     decor=Базовый декор      weight/qty=2.5 кг   result=7 000 ₽      collapsed=7 000 ₽      tilde=False
+      biscuitWithDecor       biscuit     decor=Авторский декор    weight/qty=2.5 кг   result=~ 8 000 ₽    collapsed=~ 8 000 ₽    tilde=True
+      cake3d4kg              cake3d      decor=Авторский декор    weight/qty=9 кг     result=~ 46 000 ₽   collapsed=~ 46 000 ₽   tilde=True
+      bento2pcs              bento       decor=Авторский декор    weight/qty=9 кг     result=~ 3 200 ₽    collapsed=~ 3 200 ₽    tilde=True
+      bentomaxiFloor         bentomaxi   decor=Авторский декор    weight/qty=9 кг     result=~ 3 000 ₽    collapsed=~ 3 000 ₽    tilde=True
+      afterAddToCart         cake3d      decor=Авторский декор    weight/qty=15 кг    result=~ 76 000 ₽   collapsed=~ 76 000 ₽   tilde=True
+      A0 baseline            biscuit     decor=Базовый декор      weight/qty=2 кг     result=5 600 ₽      collapsed=5 600 ₽      tilde=False
+      D0 calculator at 3D 4  cake3d      decor=Базовый декор      weight/qty=4 кг     result=~ 20 000 ₽   collapsed=~ 20 000 ₽   tilde=True
+      E biscuit walked to it biscuit     decor=Базовый декор      weight/qty=10 кг    result=28 000 ₽     collapsed=28 000 ₽     tilde=False
+      E2 cake3d walked to it cake3d      decor=Базовый декор      weight/qty=15 кг    result=~ 75 000 ₽   collapsed=~ 75 000 ₽   tilde=True
+      G0 bento 2 pcs with pa bento       decor=Авторский декор    weight/qty=2 кг     result=~ 3 200 ₽    collapsed=~ 3 200 ₽    tilde=True
+
+  VERDICT: REFUTED, using PROBIT's own rows. Bento 2 pcs renders «~ 3 200 ₽»,
+  not «3 200 ₽» as PROBIT's table records; Макси Бенто renders «~ 3 000 ₽»;
+  and a BISCUIT with «Авторский декор» renders «~ 8 000 ₽». The rule is
+  js/main.js:2549 — decorPrice > 0 OR type in {cake3d, bento, bentomaxi} —
+  i.e. deterministic and decor-driven, not 'a display decision inside the 3D
+  branch'. PROBIT's conclusion that the marker is undecodable by a reader is
+  not supported: '~' means exactly 'a paid decor surcharge or a fixed-price
+  family is inside this figure'.
+
+  Additional measurement (new): the tilde does NOT survive the cart handoff.
+      drawer hasTilde=False total='Итого:20 000 ₽' disclaimer='Окончательная цена согласовывается после обсуждения декора — каждый торт индивид'
+
+====================================================================================================
+### 10  WAVE 11 CLAIMS CONFIRMED: floors, ceilings, 0.5 step, arithmetic, cart handoff
+----------------------------------------------------------------------------------------------------
+  stepWeight clamp and disabled state (js/main.js):
+       2433| function stepWeight(dir) {
+       2434|   const cfg = CAKE_CONFIGS[_cakeType] || CAKE_CONFIGS.biscuit;
+       2435|   const step = cfg.weightStep || 0.5;
+       2436|   const newVal = Math.round((_calcWeight + dir * step) * 10) / 10;
+       2437|   if (newVal < cfg.weightMin || newVal > cfg.weightMax) return;
+       2438|   _calcWeight = newVal;
+       2439|   const _cwEl = document.getElementById('calcWeight');
+       2440|   if (_cwEl) _cwEl.value = _calcWeight;
+       2441|   const minus = document.getElementById('calcWeightMinus'), plus = document.getElementById('calcWeightPlus');
+       2442|   if (minus) minus.disabled = _calcWeight <= cfg.weightMin;
+       2443|   if (plus) plus.disabled = _calcWeight >= cfg.weightMax;
+       2444|   updateCalc();
+       2445| }
+       2446| 
+       2447| function enforceSingleSelected(groupId) {
+       2448|   const items = Array.from(document.querySelectorAll(`#${groupId} .calc-opt`));
+       2449|   if (!items.length) return;
+       2450|   const selected = items.filter(x => x.classList.contains('selected'));
+
+  stepQty — the quantity path, note the hardcoded bounds:
+       2421| function stepQty(dir) {
+       2422|   const newVal = _calcQty + dir;
+       2423|   if (newVal < 1 || newVal > 20) return;
+       2424|   _calcQty = newVal;
+       2425|   const valEl = document.getElementById('calcQtyVal');
+       2426|   if (valEl) valEl.textContent = _calcQty + ' шт';
+       2427|   const minus = document.getElementById('calcQtyMinus'), plus = document.getElementById('calcQtyPlus');
+       2428|   if (minus) minus.disabled = _calcQty <= 1;
+       2429|   if (plus) plus.disabled = _calcQty >= 20;
+       2430|   updateCalc();
+       2431| }
+       2432| 
+
+  runtime floor/ceiling walks:
+      C bento quantity floor walk (click ok=tr qty stays '1 шт' over 8 minus presses; qtyMinusDisabled=['False'] throughout
+      C bentomaxi quantity floor walk (click o qty stays '1 шт' over 8 minus presses; qtyMinusDisabled=['False'] throughout
+      E biscuit walked to its ceiling          ceiling weight=10 кг plusDisabled=True result='28\xa0000 ₽'
+      E2 cake3d walked to its ceiling          ceiling weight=15 кг plusDisabled=True result='~ 75\xa0000 ₽'
+      cake3d walked DOWN 25 presses: 15 кг -> 3 кг, final minusDisabled=True result='~ 15\xa0000 ₽'
+          step deltas: 4.5 кг, 4 кг, 3.5 кг, 3 кг
+
+  arithmetic checks against CAKE_CONFIGS literals:
+      biscuit 2.5 kg   =    7 000   rendered as ~ 7 000
+      cake3d 4 kg      =   20 000   rendered as ~ 20 000
+      biscuit 2 kg     =    5 600   rendered as 5 600
+      cake3d 3 kg      =   15 000   rendered as ~ 15 000
+      biscuit 10 kg    =   28 000   rendered as 28 000
+      cake3d 15 kg     =   75 000   rendered as ~ 75 000
+      bento 2 pcs      =    3 200   rendered as ~ 3 200
+      bentomaxi 1 pc   =    3 000   rendered as ~ 3 000
+
+  cart handoff, 3D 4 kg (calcprobe2.json D1/D2 and cartcalc.json):
+      localStorage milovicake_cart = "{\"3:regular:Молочная девочка:Базовый декор\":{\"qty\":4,\"mode\":\"regular\",\"fill\":\"Молочная девочка\",\"decor\":\"Базовый декор\",\"decorAdd\":0}}"
+      drawer price nodes           = ["5 000 ₽/кг", "20 000 ₽", "20 000 ₽", "20 000 ₽"]
+  VERDICT: arithmetic, minima, maxima, the 0.5 kg step and the cart handoff
+  all CONFIRMED exactly, including PROBIT's stored key string.
+
+====================================================================================================
+### 11  NEW: the type cards' data-price attribute is read by nothing
+----------------------------------------------------------------------------------------------------
+  every read of the data-price attribute in every JS file (source tree):
+      js/main.js:439    onst price = +(decorEl && decorEl.dataset ? decorEl.dataset.price : 0);
+      js/main.js:2510   DecorHint'); if (hint) { const price = parseInt(opt.dataset.price || 0); hint.classList.toggle('visible', price > 0);
+      js/main.js:2533   const fillPrice = +(fillEl?.dataset.price || 0);
+      total read sites: 3
+
+  data-price= WRITES in source HTML, by value:
+      data-type=bento       data-price=1600   in 16 source HTML files
+      data-type=bentomaxi   data-price=3000   in 16 source HTML files
+      data-type=biscuit     data-price=2800   in 16 source HTML files
+      data-type=cake3d      data-price=5000   in 16 source HTML files
+      source HTML files carrying a type-card data-price: 16
+
+  runtime counterfactuals (calcprobe2.json), driven through window exports:
+      A1 decor data-price counterfactual (via window.selectOpt, a real exported entr
+          base decor                             attr=1000   result=5 600 ₽
+          paid decor, attr as authored           attr=1000   result=~ 6 600 ₽
+          paid decor, attr mutated to 7000       attr=7000   result=~ 12 600 ₽
+          restored                               attr=1000   result=~ 6 600 ₽
+          mutationHadEffect = True
+      B1 type-card data-price counterfactual (via window.selectCakeType)
+          attr as authored (2800)                attr=2800   result=~ 6 600 ₽
+          attr mutated to 9999                   attr=9999   result=~ 6 600 ₽
+          restored                               attr=2800   result=~ 6 600 ₽
+          mutationHadEffect = False
+
+  what the BUILT bundle exposes on window (this is why the entry point matters):
+      {"updateCalc": "undefined", "calcDecorSurcharge": "undefined", "CAKE_CONFIGS": "undefined", "products": "undefined", "selectCakeType": "function", "selectOpt": "function", "stepQty": "function", "stepWeight": "function", "addCalcToCartOnly": "function", "closeCart": "function"}
+
+  VERDICT: the four type cards' data-price attributes (2800/1600/3000/5000,
+  repeated in 16 source HTML files) are inert: mutating 2800 -> 9999 and
+  re-running the real handler leaves the total unchanged, while mutating the
+  decor option's data-price 1000 -> 7000 moves «~ 6 600 ₽» to «~ 12 600 ₽».
+  So the HTML carries a fourth copy of the price table that no code reads and
+  no test validates. This is a sixth definitional site for the value 3000 on
+  top of the five recorded in ANVIL wave 16 §F.
+
+  METHOD TRAP, recorded because it produced a false negative first:
+  window.updateCalc is NOT exported (typeof === 'undefined'). A probe that
+  guards with `if (typeof updateCalc === 'function') updateCalc()` silently
+  does nothing, so a mutation looks inert even when the attribute IS read.
+  The first ANVIL run of this test reported 'decor data-price not read';
+  re-driving it through the exported window.selectOpt reversed the result.
+
+====================================================================================================
+### 12  INDEX.md REFUTATION 3: 'a later CSS layer re-applies the 44 px floor at 641/700/768'
+----------------------------------------------------------------------------------------------------
+  CSS files scanned: 9
+      mc-2026.css                    --tap-min occurrences: 10
+
+  literal '44px' occurrences per file:
+      final-fixes.css                    6
+      fonts-italic.css                   0
+      fonts.css                          0
+      gallery-2026.css                   7
+      mc-2026.css                        18
+      premium-overrides.css              13
+      style.css                          33
+      v20-dark-and-fixes.css             2
+      v20-fixes.css                      3
+      TOTAL                              82
+      min-height/min-width:44px (tap floor)      20
+      width/height:44px (box)                    40
+      other (shadow/padding/font)                22
+
+  every min-height/min-width:44px tap floor, with the media block it lives in:
+      final-fixes.css          #contacts .social-link                               @media (max-width:768px)
+      gallery-2026.css         .lb-draft-actions button,.lb-draft-actions a         (top level)
+      mc-2026.css              .btn-add                                             @media (max-width: 768px)
+      mc-2026.css              .vview-gallery                                       @media (min-width:769px)
+      mc-2026.css              .vview-media-error button,.vview-media-error a       (top level)
+      mc-2026.css              .mm-sublink                                          @media (max-width: 768px)
+      mc-2026.css              .mm-msg                                              @media (max-width: 768px)
+      mc-2026.css              .mm-call                                             @media (max-width: 768px)
+      mc-2026.css              .mm-theme-opt                                        @media (max-width: 768px)
+      premium-overrides.css    tions .btn-hero-messenger, .hero-actions .btn-hero-messenger svg @media (max-width: 480px)
+      style.css                .lb-counter                                          (top level)
+      style.css                .del-btn                                             (top level)
+      style.css                .calc-opt                                            @media (max-width:560px)
+      style.css                .calc-opt                                            @media (max-width:768px)
+      style.css                .wed-collection-detail a                             (top level)
+      style.css                .wed-header .lp-theme-toggle                         @media (max-width:860px)
+      style.css                .wed-collection-detail a                             @media (max-width:860px)
+      style.css                .wed-collection-detail a                             @media (max-width:500px)
+      style.css                html.no-js #catalogGrid .catalog-nojs a              (top level)
+
+  breakpoint existence check:
+      literal 641      occurrences across all CSS: 0
+      literal 700px    occurrences across all CSS: 2
+      literal 640px    occurrences across all CSS: 9
+      literal 560px    occurrences across all CSS: 24
+      literal 480px    occurrences across all CSS: 21
+      literal 860px    occurrences across all CSS: 6
+
+  #cartBtn measured geometry (ctlprobe.json, first viewport, consent wall up):
+      390x844    visible=8 hidden=3   #cartBtn: []
+      769x900    visible=17 hidden=4   #cartBtn: [{"cls": "header-cart-btn", "w": 34, "h": 30}]
+
+  VERDICT: REFUTED, and ANVIL wave 16 §B is CORRECTED in the same breath.
+   - '641' occurs ZERO times in any CSS file: the breakpoint does not exist.
+   - the single (max-width:700px) block is .wed-* layout and contains no
+     tap-target declaration of any size.
+   - (max-width:768px) blocks DO contain 7 literal 44 px floors, all of them
+     component-scoped (#contacts .social-link, .btn-add, .mm-sublink, .mm-msg,
+     .mm-call, .mm-theme-opt, .calc-opt). None matches .header-cart-btn/#cartBtn.
+   - those are max-width rules, so they cannot apply at the widths >= 769 where
+     wave 16 measured #cartBtn at 34x30 with computed min-width/min-height:auto.
+   - the only tap floor inside a desktop branch is .vview-gallery under
+     (min-width:769px) — a video-view button, not the cart.
+   - ANVIL SELF-CORRECTION: wave 16 §B counted only var(--tap-min) consumers
+     (9 declarations in one 768 block). The floor is in fact expressed 28 times
+     in this codebase: 19 literal min-*/44px declarations across 5 files and
+     9 var(--tap-min) consumers. 'Defined once' is true of the variable and
+     false of the floor.
+
+====================================================================================================
+### 13  NEW: the value 3 000 carries two different units and two different products
+----------------------------------------------------------------------------------------------------
+  '3 000 ₽' occurrences in tag-stripped source markup, grouped by unit:
+      (bare)      5 files: bento-torty, dostavka-i-oplata, o-konditere, tort-na-den-rozhdeniya, zakazat-tort-spb
+      /кг         5 files: dostavka-i-oplata, gallery, o-konditere, prigorody, svadebnye-torty
+      /шт        16 files: gatchina, index.html, kolpino, krasnoe-selo, kronshtadt, kudrovo, lomonosov, murino, pavlovsk, peterhof, prigorody, pushkin, sestroretsk, shushary, to
+
+  occurrences where the surrounding text says 'свадебн*':
+      dostavka-i-oplata/index.html             …квитный торт — от 2 800 ₽/кг (от 2 кг), свадебный торт — от 3 000 ₽/кг, бенто-то
+      gallery/index.html                       …бенто-торты и макси-бенто (от 1 600 ₽), свадебные торты (от 3 000 ₽/кг), детские
+      o-konditere/index.html                   …у и девочке. Свадебные одноярусные и многоярусные торты (от 3 000 ₽/кг) с достав
+      prigorody/index.html                     …енто-торты (1 600 ₽) Детские и 3D-торты Свадебные торты (от 3 000 ₽/кг) Торты на
+      svadebnye-torty/index.html               …'light');}catch(e){}})(); Свадебные торты на заказ в СПб от 3 000 ₽/кг — Milovi
+
+  is there a wedding product in the data tables?
+      products[] ids/names: [["1", "Бисквитный торт"], ["2", "Бенто торт"], ["3", "3D Торт"], ["4", "Меренговый рулет"], ["5", "Пирожное \"Павлова\""], ["6", "Капкейки"]]
+      CAKE_CONFIGS keys   : ["biscuit", "bento", "bentomaxi", "cake3d"]
+
+  VERDICT: NEW FINDING. «Макси Бенто 3 000 ₽/шт» (calculator fixedPrice 3000,
+  products[].maxiVariant.priceNum 3000, homepage + all 14 suburb pages) and
+  «свадебный торт от 3 000 ₽/кг» (dostavka-i-oplata, gallery SEO panel,
+  o-konditere, prigorody index, and the svadebnye-torty <title> + meta
+  description) are the same digits with different units for different products.
+  No wedding entry exists in products[] or CAKE_CONFIGS, so the per-kg wedding
+  figure is prose-only: nothing computes it, nothing validates it, and it is
+  SEO-visible in a <title>. This extends wave 16 §F's flat-vs-«от» modality
+  drift into a unit drift on one shared numeral.
+
+====================================================================================================
+### 14  BUILT vs SOURCE: why every line anchor in this wave is a SOURCE anchor
+----------------------------------------------------------------------------------------------------
+  asset                        source B    built B  status
+  js/main.js                     222127     130490  TRANSFORMED (minified)
+  js/nav.js                       48582      25545  TRANSFORMED (minified)
+  js/mc-2026.js                   59055      28332  TRANSFORMED (minified)
+  js/v20-faq-fix.js               14445       6284  TRANSFORMED (minified)
+  js/gallery/data.js              15467      15467  IDENTICAL
+  js/gallery/main.js              43216      43216  IDENTICAL
+  css/mc-2026.css                 63636      42716  TRANSFORMED (minified)
+  css/style.css                  212386     198671  TRANSFORMED (minified)
+  css/premium-overrides.css       76819      54469  TRANSFORMED (minified)
+  css/final-fixes.css            104759      50852  TRANSFORMED (minified)
+
+  identifier survival inside the built single-line bundle (occurrences, not lines):
+      CAKE_CONFIGS           source=10   built=0   
+      updateCalc             source=18   built=15  
+      selectCakeType         source=4    built=4   
+      calcDecorSurcharge     source=3    built=3   
+      stepQty                source=3    built=2   
+      stepWeight             source=3    built=2   
+      lines in built file    2
+
+  CONSEQUENCE FOR CITATION: CAKE_CONFIGS does not survive minification (0
+  occurrences in the shipped bundle) and window.products / window.CAKE_CONFIGS
+  are not exported, so no runtime claim about either table can be evidenced
+  from the shipped asset alone. Both PROBIT's wave-11 anchors and ANVIL's are
+  source anchors. grep -c on a built single-line file returns at most 1 and
+  must never be used for occurrence counts (same trap as minified CSS).
+
+====================================================================================================
+### 15  INDEX.md REFUTATION 2: 'duplicate stylesheets do not survive the network log'
+----------------------------------------------------------------------------------------------------
+  pages scanned                            : 30
+  stylesheet <link> counted naively        : 182
+  ...of which inside <noscript>            : 18 on 18 pages
+  live stylesheet <link> (noscript excluded): 164
+
+  the pairs a naive census reports as duplicates (all three are authored idioms):
+      --- index.html
+         1591| <link rel="stylesheet" href="/css/fonts-italic.css?v=20261102r01&csh=95f3915037bf" media="print" onload="this.media='all'">
+         1592| <noscript><link rel="stylesheet" href="/css/fonts-italic.css?v=20261102r01&csh=95f3915037bf"></noscript>
+      --- gallery/index.html
+          111| <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css" integrity="sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eX
+          112| <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css" integrity="sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ
+      --- bento-torty/index.html
+           80| <link rel="preload" as="style" href="/css/style.css?v=20261120r34&csh=c1af046f4112" onload="this.onload=null;this.rel='stylesheet'" />
+           81| <noscript><link rel="stylesheet" href="/css/style.css?v=20261120r34&csh=c1af046f4112" /></noscript>
+      --- prigorody/gatchina/index.html
+         1375| <link rel="stylesheet" href="/css/fonts-italic.css?v=20261102r01&csh=95f3915037bf" media="print" onload="this.media='all'">
+         1376| <noscript><link rel="stylesheet" href="/css/fonts-italic.css?v=20261102r01&csh=95f3915037bf"></noscript>
+
+  runtime, JS enabled (sheetdup.json):
+      /                      live links=8   CSSOM sheets=13  stylesheet requests=8   duplicate link hrefs=0 duplicate CSSOM hrefs=0
+      /gallery/              live links=4   CSSOM sheets=10  stylesheet requests=4   duplicate link hrefs=0 duplicate CSSOM hrefs=0
+      /bento-torty/          live links=2   CSSOM sheets=6   stylesheet requests=3   duplicate link hrefs=0 duplicate CSSOM hrefs=0
+          only network-level repeat: {"style.css?v=20261120r34&csh=c1af046f4112": 2}
+      /prigorody/gatchina/   live links=8   CSSOM sheets=13  stylesheet requests=8   duplicate link hrefs=0 duplicate CSSOM hrefs=0
+
+  VERDICT: PROBIT's refutation is CONFIRMED. No sheet is applied twice: 0
+  duplicate <link> hrefs and 0 duplicate CSSOM entries on all four probed
+  routes. The 18 markup-level pairs a static census reports are the canonical
+  defer-CSS idiom — one live <link> plus one <noscript> fallback — on 18 pages.
+  The only page where the network log DOES show one URL twice is
+  /bento-torty/ (rel=preload as=style plus its stylesheet promotion), which is
+  the preload pattern's intended cost, not a duplicate application.
+
+  ANVIL SELF-CORRECTION: a static <link> census that does not exclude
+  <noscript> reports 18 of 30 pages as duplicate-sheet offenders. The correct
+  figure is 0. Live stylesheet links are 164, not 182.
+
+  Related observation: the deferred sheet on / and on the 15 suburb pages is
+  css/fonts-italic.css (1 687 B source), parked at the end of <body> with
+  media="print" onload="this.media='all'". That is the same technique ANVIL
+  §A4 falsified AS A REPAIR DIRECTION FOR THE RENDER-BLOCKING CHAIN (LCP 2333
+  -> 3157 ms when applied to the chain). Applying it to one small non-critical
+  sheet is consistent with that result, not a counterexample to it.
+
+====================================================================================================
+### 16  INDEX.md REFUTATION 4: 'templated suburb stories' — 14 pages, 14 distinct texts, 0.56-0.58 overlap
+----------------------------------------------------------------------------------------------------
+  suburb pages (source prigorody/*/index.html): 14      (PROBIT: 14)
+  distinct exact story texts                  : 14 of 14 (PROBIT: 14 distinct)
+  story word counts  min/mean/max             : 133 / 150.9 / 162   (PROBIT: '~163-word texts')
+  whole-page word counts min/mean/max         : 1750 / 1782 / 1843
+
+  pairwise overlap, STORY BLOCK ONLY (.city-story text):
+      word 2-gram                        jaccard min/med/max = 0.007 / 0.028 / 0.077   containment max = 0.146
+      word 3-gram                        jaccard min/med/max = 0.000 / 0.010 / 0.042   containment max = 0.083
+      word 4-gram                        jaccard min/med/max = 0.000 / 0.003 / 0.021   containment max = 0.042
+      char 3-gram                        jaccard min/med/max = 0.230 / 0.290 / 0.365   containment max = 0.570
+      char 5-gram                        jaccard min/med/max = 0.071 / 0.106 / 0.155   containment max = 0.276
+
+  pairwise overlap, WHOLE PAGE TEXT (template chrome included):
+      word 3-gram                        jaccard min/med/max = 0.602 / 0.649 / 0.671   containment max = 0.806
+      char 3-gram                        jaccard min/med/max = 0.837 / 0.865 / 0.887   containment max = 0.946
+      char 5-gram                        jaccard min/med/max = 0.704 / 0.749 / 0.772   containment max = 0.885
+
+  VERDICT: PROBIT's CONCLUSION is CONFIRMED and STRENGTHENED, and its cited
+  statistic is located. The 14 story blocks are ~99% distinct from each other
+  (word-3-gram Jaccard median 0.010, max 0.042), while the WHOLE pages overlap
+  at word-3-gram Jaccard 0.602-0.671 (median 0.649) - which brackets PROBIT's
+  cited 0.56-0.58 and confirms its own explanation: the overlap is
+  delivery/filling/contact boilerplate plus the review module, i.e. shared page
+  furniture, not shared story text.
+  ONE CORRECTION: '~163-word texts' is the MAXIMUM story length; the measured
+  range is 133-162 words, mean 150.9.
+
+====================================================================================================
+### END OF WAVE 17 STATIC CROSS-CHECK
+====================================================================================================

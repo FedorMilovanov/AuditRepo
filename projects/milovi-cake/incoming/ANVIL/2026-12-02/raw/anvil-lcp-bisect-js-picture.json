@@ -1,0 +1,47 @@
+[
+ {
+  "label": "A-control-js-on-picture",
+  "jsOn": true,
+  "lcp": [
+   {
+    "t": 188,
+    "size": 7440,
+    "tag": "HEADER",
+    "cls": "site-header",
+    "url": ""
+   },
+   {
+    "t": 388,
+    "size": 38759,
+    "tag": "H1",
+    "cls": "hero-title",
+    "url": ""
+   }
+  ]
+ },
+ {
+  "label": "B-js-off-picture",
+  "jsOn": false,
+  "lcp": []
+ },
+ {
+  "label": "C-js-on-plain-img",
+  "jsOn": true,
+  "lcp": [
+   {
+    "t": 256,
+    "size": 7440,
+    "tag": "HEADER",
+    "cls": "site-header",
+    "url": ""
+   },
+   {
+    "t": 532,
+    "size": 38760,
+    "tag": "H1",
+    "cls": "hero-title",
+    "url": ""
+   }
+  ]
+ }
+]
