@@ -311,6 +311,10 @@ I/II/III/IV, но раздел «IX. Вся серия по порядку» в�
 
 - Severity: **P3**
 - Status recommendation: **repair-ready, одна строка**
+- Локус: источник селекторов `/pastor-series/` — head-компонент серии (`src/components/**/SeriesPageHead*.astro`
+  или эквивалент в `src/components/pastor-series/`); **точный путь не подтверждён** — Product-checkout отсутствует,
+  вывод по имени компонента сделан из соглашения репозитория, а не из чтения файла. Проверять по коду, а не по отчёту.
+  Исправление — добавить `[data-speakable]` в список `SpeakableSpecification` на этом маршруте.
 
 На `/pastor-series/` схема объявляет `['h1', '.h-hero-desc', '#seriesLabel']` — все три живы,
 но в разметке дополнительно стоит `<section class="summary-card" data-speakable
