@@ -146,7 +146,7 @@ Method summary (detail per finding): full 30-route static census, generator/data
 
 `projects/milovi-cake/incoming/ANVIL/2026-12-02/` reviewed MC-02, MC-03, MC-04 and MC-06 at `025b9b24`, after cinnabar. Full cross-check in `data/third-review-anvil.json`.
 
-**Every number of mine reproduced on their side**, including the MC-03 per-city table to the digit, and they added a third input I never tested (`Space` → **+738**). They also closed my "propagation rule, not a script bug" argument from the other side: every `wheel` is `cancelable:false` and `consent-analytics.js` registers no `wheel`/`touchmove` handler at all.
+**Every number of mine reproduced on their side**, including the MC-03 per-city table to the digit, and they added a third input I never tested (`Space` → **+738**). They also offered to close my "propagation rule, not a script bug" argument from the other side — but **that support has since been withdrawn by ANVIL itself**: School shows the same `cancelable:false` flag while scrolling freely, so the flag says nothing about handlers and is a property of the emulated event path. My argument now rests only on the CSSOM attribution and the two-way `overscroll-behavior` counterfactual, which is enough, but not on the datum I first repeated here.
 
 Six things they corrected, in descending order of how much they would have cost an owner:
 
