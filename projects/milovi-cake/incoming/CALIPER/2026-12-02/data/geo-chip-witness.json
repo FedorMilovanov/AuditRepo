@@ -42,5 +42,21 @@
   "corrected": "Nothing. The published row needed no correction: 68 of 125 reproduced exactly, per-city counts identical, and its 'does not affect the visible H1/H2' sentence is correct. One claim I drafted against it was withdrawn before commit.",
   "confidence": "high — count reproduced exactly from source, and the mechanism is now stated in terms that survive both failure modes above."
  },
- "note_on_seo_h2": "INVESTIGATED AND WITHDRAWN. I had prepared a claim that prigorody/_cities.csv seo_h2 carries the accusative error into a visible H2, citing «Частный кондитер с доставкой во Всеволожск — Milovi Cake». On inspection that construction is correct: 'доставка' is a direction noun. The rendered headings confirm it — «Доставка в Гатчину», «Торты в Гатчину: как устроена доставка из Петербурга». The published row's sentence 'None of this affects the visible H1/H2 ... which use correct prepositional forms' is CORRECT and needs no correction. What is wrong in those headings is nothing at all; what is wrong is confined to the chips whose head noun is a product. Recorded because a later auditor will hit the same false positive from the same grep."
+ "note_on_seo_h2": "INVESTIGATED AND WITHDRAWN. I had prepared a claim that prigorody/_cities.csv seo_h2 carries the accusative error into a visible H2, citing «Частный кондитер с доставкой во Всеволожск — Milovi Cake». On inspection that construction is correct: 'доставка' is a direction noun. The rendered headings confirm it — «Доставка в Гатчину», «Торты в Гатчину: как устроена доставка из Петербурга». The published row's sentence 'None of this affects the visible H1/H2 ... which use correct prepositional forms' is CORRECT and needs no correction. What is wrong in those headings is nothing at all; what is wrong is confined to the chips whose head noun is a product. Recorded because a later auditor will hit the same false positive from the same grep.",
+ "fix_verified_not_merely_proposed": {
+  "why": "After MC-06's first fix turned out inert, every fix direction in this package gets tested before it is published. This is MC-03's turn.",
+  "method": "Rewrote prigorody/_cities.csv from a hand-built accusative/locative table, re-derived the chip columns, and re-counted with the same counter that produced the published figure. The case tables were first cross-checked against BOTH case columns the CSV already carries (ld_city = accusative, h1_city = locative): 28/28 agree, zero mismatches.",
+  "results": {
+   "baseline_reproduced": "125 chips / 68 wrong, per-city zero differences - the published figure reproduces exactly",
+   "chips_flagged": "68",
+   "actual_text_changes": "40",
+   "no_op_replacements": "28 - kolpino, kudrovo, murino, tosno are indeclinable, so accusative == locative and the 'fix' changes no characters",
+   "real_changes_per_declinable_city": "4 each, 10 cities, 40 total",
+   "after_fix_true_errors_remaining": 0
+  },
+  "the_distinction_this_forced": "I had been carrying two different statements as if they were one: '68 chips are formatted as a visitor would not write them' and '40 chips are grammatically wrong'. Both are true and they are NOT the same number. 68 is the pattern count (includes the 28 indeclinable chips, which are stylistic oddities at most); 40 is the number of chips where a character actually changes and where the grammar is genuinely broken.",
+  "patch_size": "60 replacements across 10 rows of _cities.csv; no template edit, no generator edit",
+  "not_done": "NOT applied to the repository. The clone was left clean at 025b9b2 and the patch exists only as this record, because the audit package is evidence and a fix direction, not a change to the product."
+ },
+ "count_honesty_note": "Published numbers to use, with their meanings kept apart: 125 chips across 14 pages; 68 chips match the 'product noun + в + accusative' pattern and should read locative; 40 of those differ by an actual character and are the true grammar defects; 28 are indeclinable city names where the two cases are identical strings and the issue is stylistic at most. Earlier text in this witness used 68 for both, which overstated the defect count."
 }
