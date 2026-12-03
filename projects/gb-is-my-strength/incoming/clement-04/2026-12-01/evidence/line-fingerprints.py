@@ -31,8 +31,19 @@ def main() -> int:
             index.setdefault(p.name, p)
 
     rows = json.loads((HERE / 'admission-table.json').read_text(encoding='utf-8'))['rows']
+    # Строки из jsonl — тоже цитаты: там file + line указывают на конкретное место,
+    # и при сдвиге файла номер молча уезжает (так и вышло с NEG-g3-cover-caption).
+    jsonl_rows = []
+    jl = HERE / 'scripture-and-copy-findings.jsonl'
+    if jl.is_file():
+        for ln in jl.read_text(encoding='utf-8').splitlines():
+            if ln.strip():
+                rec = json.loads(ln)
+                if rec.get('file') and isinstance(rec.get('line'), int):
+                    jsonl_rows.append({'id': f"{rec['id']}#jsonl",
+                                       'locator': f"{rec['file']}:{rec['line']}"})
     out, cited = [], 0
-    for row in rows:
+    for row in rows + jsonl_rows:
         entries = []
         for name, nums in NAME.findall(row.get('locator', '')):
             path = index.get(name)

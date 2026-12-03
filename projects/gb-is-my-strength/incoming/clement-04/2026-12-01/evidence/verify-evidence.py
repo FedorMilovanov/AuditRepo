@@ -443,7 +443,10 @@ def check_handoff_matches_evidence(errors):
         fp_path = HERE / 'line-fingerprints.json'
         if fp_path.is_file():
             fp = json.loads(fp_path.read_text(encoding='utf-8'))
-            no_lines = {r['id'] for r in fp.get('rows', []) if not r.get('cited_lines')}
+            table_ids = {x['id'] for x in json.loads(
+                (HERE / 'admission-table.json').read_text(encoding='utf-8'))['rows']}
+            no_lines = {r['id'] for r in fp.get('rows', [])
+                        if not r.get('cited_lines') and r['id'] in table_ids}
             covered = {c['id'] for c in cm.get('rows', [])}
             gap = sorted(no_lines - covered)
             if gap:
@@ -512,6 +515,29 @@ def check_handoff_matches_evidence(errors):
         if 'marker-widening.json' not in rep:
             fail('REPORT.md never mentions marker-widening.json, so the wider search is '
                  'invisible to the reader', errors)
+
+    ff_path = HERE / 'file-fingerprints.json'
+    if not ff_path.is_file():
+        fail('file-fingerprints.json: missing, so a drift that touches a cited file goes '
+             'unnoticed — which is exactly what happened at e709e02', errors)
+    else:
+        ff = json.loads(ff_path.read_text(encoding='utf-8'))
+        if (ff.get('cited_files') or 0) < 100:
+            fail(f'file-fingerprints.json covers only {ff.get("cited_files")} cited files', errors)
+        drift_path = HERE / 'product-main-drift.json'
+        if drift_path.is_file():
+            drift = json.loads(drift_path.read_text(encoding='utf-8'))
+            cps = [v for k, v in drift.items()
+                   if k.startswith('checkpoint_') and isinstance(v, dict)]
+            latest = max(cps, key=lambda c: c.get('sequence', 0))
+            want = latest.get('product_main', '')
+            if want and ff.get('product_ref') and not want.startswith(ff['product_ref']):
+                fail(f'file-fingerprints.json is for {ff["product_ref"]}, the newest drift '
+                     f'checkpoint is {want[:8]}', errors)
+            hit = latest.get('witness_files_changed')
+            if hit is not None and hit != len(ff.get('changed_since_previous') or []):
+                fail(f'newest checkpoint says {hit} cited files were hit by the drift, the '
+                     f'fingerprints say {len(ff.get("changed_since_previous") or [])}', errors)
 
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)

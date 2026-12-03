@@ -290,5 +290,60 @@
   "newest_change": "scripts/journal-print-semantic-pagination.py",
   "conclusion": "коммит снова вне моих свидетелей: правка журнальной вёрстки и печатной пагинации; маркеров редакции по-прежнему 15 (13 в мёртвом дубле, 2 в живом файле), патч применяется чисто",
   "sequence": 5
+ },
+ "checkpoint_2026_12_02_f": {
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "product_main": "e709e02",
+  "method": "GitHub compare API 65cea73f...e709e02: 1 коммит, 8 файлов (все изменённые, добавленных нет); из них 1 — цитируемый пакетом",
+  "commits": 1,
+  "tree": {
+   "anchor_blobs": 3930,
+   "current_blobs": 3933,
+   "changed": 8,
+   "added": 0,
+   "removed": 0
+  },
+  "witness_files": 200,
+  "witness_files_changed": 1,
+  "witness_changed_paths": [
+   "src/components/journal/G3Dossier.astro"
+  ],
+  "changed_paths": [
+   "scripts/journal-editorial-browser.mjs",
+   "scripts/lib/journal-print-pdf-test.py",
+   "scripts/lib/journal-print-pdf.py",
+   "src/components/journal/G3Dossier.astro",
+   "src/components/journal/JournalArticleHeader.astro",
+   "src/components/journal/editorial/NewsStoryCard.astro",
+   "src/components/journal/g3-graphics/G3HistoricalPanorama.astro",
+   "src/components/journal/g3-visual/G3AnnualFinance.astro"
+  ],
+  "first_real_witness_hit": {
+   "why": "впервые дрейф задел файл, который пакет цитирует: G3Dossier.astro",
+   "consequence": "строка находки NEG-g3-cover-caption уехала с 214 на 216; подпись «G3 Ministries {cover.caption}» осталась дословно, вывод не изменился",
+   "found_by": "file-fingerprints.py и расширенные line-fingerprints.py (jsonl-строки), а не глазами"
+  },
+  "locator_recheck": {
+   "ref": "e709e02",
+   "rows": "24/24",
+   "refs": 27,
+   "failures": 0
+  },
+  "language_census": {
+   "ref": "e709e02",
+   "runs": 213,
+   "untagged": 147
+  },
+  "author_meta_census": {
+   "ref": "e709e02",
+   "files": 43,
+   "without_role": 12
+  },
+  "patch_applies": {
+   "ref": "e709e02",
+   "result": "clean"
+  },
+  "conclusion": "первый чекпойнт, где свидетель действительно задет: изменён файл цитаты, номер строки переехал, утверждение выдержало",
+  "sequence": 6
  }
 }
