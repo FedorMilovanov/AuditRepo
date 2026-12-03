@@ -311,6 +311,20 @@ what made 68 and 56 look like a disagreement.
 
 ## 12. ANVIL W18-1 — 649.5 KB of the `sw.js` precache can never be served, and is downloaded anyway
 
+> **[WITHDRAWN by ANVIL wave 21 — see `23-wave21-pwa-offline-precache-and-a-withdrawal.md` §4 and
+> `raw/anvil-wave21-static-crosscheck.txt` S7. This section is left standing as the record of the error, not as a
+> current claim.]** The premise below is correct — the build does append `?jsh=`/`&csh=` — but it appends them to
+> `sw.js` as well as to the pages, and the browser registers the **built** `_site/sw.js`
+> (`_site/index.html:1551–1555`), whose precache URLs are therefore exactly the strings the pages request.
+> Measured at runtime with the worker `activated`: one store
+> `milovi-cake-v2026.11.16-r195-jshe5da0d5c4539-csh6f7f642d2515`, **24** entries, **1 147 815 B**, **24/24**
+> precache entries hit `caches.match()` exactly, **0** needing `{ignoreSearch:true}`, and after a full 12 039 px
+> scroll of `/` **32** of **40** same-origin requests are exact cache hits with cache bytes == network bytes. So
+> nothing is downloaded twice and no 649.5 KB is unreachable; the figure was computed against a file that never
+> runs. What survives is the method rule (never reason about `sw.js` from SOURCE) and one genuine residual of the
+> same family: BUILT `/gallery/` requests a second URL form, `/js/consent-analytics.js?jsh=1584dd76c682`, which is
+> not the precached URL and fails offline before any page requesting it has been visited.
+
 The build appends a content hash to every asset reference it emits: `?jsh=` for scripts, `&csh=`
 for stylesheets. All **31/31** built loader references carry one
 (`/js/consent-analytics.js?jsh=1584dd76c682`, and on `/` `?v=20261128r01&jsh=1584dd76c682`), so
