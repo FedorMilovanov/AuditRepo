@@ -39,7 +39,7 @@ For a mutation:
 4. update/rebase from current `main` before merge;
 5. merge with a narrow reviewed diff.
 
-An unrelated movement of Product `main` is not an AuditRepo branch conflict. Only AuditRepo content overlap and materially changed evidence matter here.
+An unrelated movement of Product `main` is not an AuditRepo branch conflict. Only AuditRepo content overlap and materially changed evidence matter here. A writer-authority conflict is separate from textual conflict: two sessions must not publish to the same owned ref without explicit serialized handoff, even if their file sets are disjoint. In Arena apply [the assignment/remote identity check](references/ARENA_GIT_WORKFLOW.md#5-hygiene-rules-that-arena-sandboxes-make-mandatory); unconfirmed ref ownership means read-only inspection until resolved. This does not require syncing every unrelated branch.
 
 ---
 
