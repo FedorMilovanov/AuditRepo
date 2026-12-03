@@ -227,3 +227,13 @@ Evidence for every line below: `incoming/slot-04-veritas-tua/2026-12-01/` (REPOR
 - **Correction inside the wave:** my first formulation was «the same seven in all five parts». My own control refuted it; the claim above is the corrected one.
 - Fix: compare the JSON-LD `wordCount` to the assembled prose in `dist-jsonld-audit.js`, and delete or wire the 35 orphaned section components.
 
+### H. Approvals that cannot be applied (§AY)
+
+- **48 owner-approved editorial date decisions exist; the registry holds the state before all of them.** Nine ledgers in `data/editorial-metadata-review-decisions/` contain 48 route decisions, every one ending in `reviewStatus: approved`, with `from`/`to` snapshots and provenance naming an owner approval dated 2026-09-08. The registry: **1 approved, 42 `inconsistent-needs-review`**.
+- **They are not merely unapplied — they are unappliable.** `writeRegistry()` reverses decisions before writing, so disk deliberately holds the pre-decision state. Of the 48, **42 apply cleanly, 0 are stale, and 6 name routes the registry does not contain**. The contract is hard (`if (!record) throw ... has no registry record`), so the first orphan aborts the run before any valid decision is reached. Actual invocation throws on `/articles/diotrefy-nashego-vremeni/`.
+- **The check that runs says fine.** `editorial-metadata-registry.js --check`: «78 eligible · 78 records · ✅ structurally and semantically complete», exit 0. It asks completeness, not history.
+- **The check that would report the split cannot run read-only.** `editorial-metadata-freeze-audit.js` needs a production-like `dist/`; without one it prints `❌ dist/ missing` and **exits 0**.
+- **Consequence for readers and crawlers:** the `dateModified` served is the one from 2026-06-12. Eight routes across three unrelated series share the identical string `2026-07-09T02:34:58+03:00` — the timestamp of chore commit `23a52b36b`, despite the registry's own policy field `technicalCommitsMayChangeEditorialDates: false`.
+- **Checked and clean in the same sweep** (so it is not re-litigated): 28/28 JSON-LD image dimensions match their files; 60 breadcrumb lists with 172 positions all in order; 0 date inversions; 32 routes with no `datePublished`/MDX disagreement.
+- Fix: reconcile the six orphaned routes into the registry (or drop their ledgers), then re-run the applier at registry-write time and let `--check` compare decision membership, not only shape.
+

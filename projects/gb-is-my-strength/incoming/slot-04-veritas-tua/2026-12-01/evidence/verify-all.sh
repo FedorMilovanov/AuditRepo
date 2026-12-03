@@ -488,6 +488,21 @@ if have_product; then
     fi
 fi
 
+# 31. §AY: 48 owner-approved editorial date decisions in 9 ledgers, and the
+#     registry holds the state BEFORE them (1 approved, 42 inconsistent). The
+#     decisions can no longer be applied at all: 6 name routes the registry does
+#     not contain, and applyReviewDecisions() throws on the first of them, so the
+#     42 perfectly applicable ones never run. The check that would report the
+#     split needs a dist/ build; the one that runs without one prints ✅.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/editorial-decisions-unapplied.py") >"$OUT" 2>&1; then
+        pass "editorial-decisions-unapplied (48 approved decisions; 6 orphan the apply step; registry 1 approved / 42 inconsistent)"
+    else
+        fail "editorial-decisions-unapplied (ledgers or registry changed — re-read)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

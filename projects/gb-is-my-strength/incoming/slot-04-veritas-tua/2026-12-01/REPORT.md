@@ -2298,3 +2298,79 @@ I claimed «the same seven everywhere» first; my own control refuted it — cha
 **§AX9. Twenty-sixth form.** §AP a rule that cannot fail · §AQ a mode nobody requests · §AR a check that skips its subject · §AS a check that reads text instead of code · §AT an expectation edited to match the defect · §AU a gate that verifies agreement among copies of a number · §AV a repair where main cannot see it · §AW a measurement of a file that is never delivered · **§AX: the page's visible number is right and its invisible number is wrong, and the process that moved the invisible one was certified by a screenshot.** Pixel parity measures what can be seen; it cannot see the thing that is published precisely so machines will read it.
 
 **§AX10. Reproduce.** `evidence/published-wordcount-truth.txt`. Gate **30** of `evidence/verify-all.sh` (`published-wordcount-truth.py`) enumerates every page head publishing a JSON-LD `wordCount`, measures the section prose each assembles, runs four controls, and was proven to refuse in two mutations: an impossible threshold → `control C … BROKEN` exit 1; measuring the whole directory including chrome → `control A … BROKEN (0 agree, 5 disagree)` exit 1. `verify-all.sh` **32/32 PASS, 0 skipped**. Product `b3b054c31` (recloned read-only this wave), 0 tracked changes.
+
+## §AY — Forty-eight owner-approved dates, and every consumer reads the state before them
+
+**§AY1. What was checked first, and was clean.** Before this finding, two classes of published number were verified and came back sound, and recording that matters as much as the defect:
+
+```
+JSON-LD image dimensions : 28 declared, 28 match the actual file, 0 mismatched
+breadcrumb position      : 60 lists, 172 values, all exactly 1..n in order
+dateModified < datePublished : 48 blocks with both, 0 inverted
+datePublished vs MDX     : 32 routes, 0 disagreements
+```
+
+The site publishes relatively few machine-read numbers: four numeric keys in JSON-LD (`position` 172, `width`/`height` 88, `wordCount` 5) and two date fields. Three of the four are correct, `wordCount` was §AX.
+
+**§AY2. The date field that is *not* correct.** Nine decision ledgers in `data/editorial-metadata-review-decisions/` contain **48 route decisions, every one ending in `reviewStatus: approved`**, each with `from`/`to` snapshots and a provenance string naming the exact commit and an owner approval dated 2026-09-08. The registry they are supposed to govern contains:
+
+```
+registry on disk: 43 records
+  approved                   :  1
+  inconsistent-needs-review  : 42
+```
+
+**One approved, forty-two still marked inconsistent — with forty-eight approvals on file.** §AY1's dates are internally consistent (no inversion, no MDX disagreement); §AY2's are not, and the difference is that the first were compared to a *copy* while the second was compared to a *decision*.
+
+**§AY3. Why the decisions do not apply — and it is not indolence.** `writeRegistry()` calls `reverseReviewDecisions()` before writing, so the file on disk **deliberately** holds the pre-decision state; a consumer is expected to call `applyReviewDecisions()`. Running that call is not a matter of someone forgetting:
+
+```
+apply-ready (from matches the record)  : 42
+STALE      (from no longer matches)    :  0
+route absent from the registry         :  6
+```
+
+Forty-two decisions are perfectly applicable. But **six name routes the registry does not contain**, and the contract in `lib/editorial-metadata-review-decisions.js` is hard:
+
+```js
+if (!record) throw new Error(`${route}: review decision in ${rel} has no registry record`);
+```
+
+so the first orphan aborts the whole application before any of the forty-two are reached:
+
+```
+actual outcome of applying the ledgers: THROWS —
+/articles/diotrefy-nashego-vremeni/: review decision in
+data/editorial-metadata-review-decisions/diotrophes-reconciliation-20260908.json
+has no registry record
+```
+
+**Six orphans at the front of the queue make forty-two correct decisions inert.** The decision set and the registry have drifted apart, and nothing in the chain compares their membership.
+
+**§AY4. The check that runs says fine.** `node scripts/editorial-metadata-registry.js --check`:
+
+```
+Eligible routes: 78
+Registry records: 78
+✅ Editorial metadata registry is structurally and semantically complete
+exit 0
+```
+
+It is structurally and semantically complete. It is not *historically* complete, and no check asks that question. The one that would — `editorial-metadata-freeze-audit.js`, which prints `Approved and projected: N` and `Inconsistent, blocked pending editorial review: N` — requires a production-like `dist/`; in a read-only clone it prints `❌ dist/ missing; build production-like dist first` and **exits 0**.
+
+**§AY5. So what does the reader get?** Every one of the forty-eight routes is served with the `dateModified` its page head carried on 2026-06-12, not the date the owner approved on 2026-09-08. Eight of them carry the *identical* string `2026-07-09T02:34:58+03:00` — across three unrelated series (Gill, hard-texts, pastor-series) — which is not a plausible editorial date but the timestamp of an automated chore commit, `23a52b36b`, «chore: auto-update meta, cache-bust [skip ci]». The registry's own policy field says exactly what that is not allowed to be:
+
+```json
+{"model": "editorial-time-is-not-build-time",
+ "technicalCommitsMayChangeEditorialDates": false}
+```
+
+The policy is written, the decisions are written, the reversal is written, the applier is written, and the dates the reader and the crawler see are still the build's.
+
+**§AY6. What this is not.** Not a claim that the forty-eight approved dates are *right* — this audit cannot verify an editorial date against a publication event it did not witness; it verifies that an approved decision exists and is not applied. Not a claim that the six orphaned routes are deleted: they simply have no record, and why is a migration question. And not a retraction of §AX: the `wordCount` finding is a different field with a different failure.
+
+**§AY7. Twenty-seventh form.** §AP a rule that cannot fail · §AQ a mode nobody requests · §AR a check that skips its subject · §AS a check that reads text instead of code · §AT an expectation edited to match the defect · §AU a gate that verifies agreement among copies of a number · §AV a repair where main cannot see it · §AW a measurement of a file never delivered · §AX a process certified by a screenshot · **§AY: the decision is written, signed, dated and reversible — and six stale references stand in front of forty-two valid ones, so the correct state is not merely unapplied, it is unappliable, and the check that runs reports the registry complete because completeness was the only question it asked.**
+
+**§AY8. Reproduce.** `evidence/editorial-decisions-unapplied.txt`. Gate **31** of `evidence/verify-all.sh` (`editorial-decisions-unapplied.py`) counts the ledgers and decisions, matches every decision's `from` snapshot against the registry, runs the applier for real and captures what it throws, and checks what the shipped `--check` reports. Controls: the counts must be the ones described; **not** every decision may apply cleanly (or there is nothing to report); and the approved state must be absent from disk. Two mutations were run and both refuse: an impossible approved count → `control C … BROKEN`, exit 1; a count threshold that cannot hold → `control A` exit 1. `verify-all.sh` **33/33 PASS, 0 skipped**. Product `b3b054c31`, 0 tracked changes.
+
+> **Note on the base.** The environment was recreated twice during this wave. The repository was shallow with two unrelated cut points, which makes `origin/main` look like a single commit and reports a nonsensical ahead-count; `git fetch --unshallow` restores the real figure (**65 ahead, 16 behind**, merge-base `bf26b8f`, exactly as recorded in `evidence/current-base-receipt.txt`). Recorded because a shallow clone can make any distance claim look either alarming or trivial, and neither is a measurement.

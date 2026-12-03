@@ -1,0 +1,36 @@
+decision ledgers                              : 9
+routes with an owner-approved decision        : 48
+  decisions ending in reviewStatus=approved   : 48
+
+registry on disk: 43 records
+  approved                   : 1
+  inconsistent-needs-review  : 42
+
+can the decisions still be applied?
+  apply-ready (from matches the record)  : 42
+  STALE      (from no longer matches)    : 0
+  route absent from the registry         : 6
+  -> applyReviewDecisions() throws on the first route with NO registry record
+     and mutates nothing; the 42 perfectly applicable decisions never run.
+     This is a hard contract (lib line ~70: «has no registry record»), so the
+     decision set and the registry have drifted apart, and nothing reports it.
+
+node scripts/editorial-metadata-registry.js --check   exit=0
+  last line: ✅ Editorial metadata registry is structurally and semantically complete
+
+  actual outcome of applying the ledgers: THROWS — /articles/diotrefy-nashego-vremeni/: review decision in data/editorial-metadata-review-decisions/diotrophes-reconciliation-20260908.json has no registry record
+
+the check that reports the approved/inconsistent split:
+  needs a production-like dist/ build: True
+  in this read-only clone there is no dist/, so it prints
+  «❌ dist/ missing; build production-like dist first» and exits 0.
+
+scripts referencing the registry file directly:
+  scripts/editorial-metadata-workflow-contract-test.js
+  scripts/gill-claim-surface-audit.js
+  scripts/lib/editorial-metadata-v3.js
+  scripts/lib/editorial-metadata.js
+
+control A — the counts are the ones described  : OK (48 decisions, 42 inconsistent)
+control B — not every decision applies cleanly : OK (42 of 48 apply)
+control C — the approved state is absent on disk: OK (1 approved of 48 decided)
