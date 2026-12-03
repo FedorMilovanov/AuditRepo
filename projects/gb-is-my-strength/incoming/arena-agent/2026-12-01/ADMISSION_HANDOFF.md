@@ -177,21 +177,24 @@ Keyword proximity is not ownership. That is the whole point of the three refusal
 
 ---
 
-## P-6 — REJECT-AS-BULK, ADMIT-AS-SUBSET
+## P-6 — WITHDRAWN
 
-Applying §AY's 48 approvals wholesale would install machine dates on 24 routes. Admissible only as the
-24-value non-round subset. **Row status: OPEN, blocking a proposed repair by a peer.**
+**Withdrawn at Verifact's review (#609 `7364297539`).** The claimed defect was that applying the 48
+approvals would install 24 machine dates. The arithmetic (24 round / 33 §AZ-colliding / 23 pairs)
+reproduces, but **23 of the 48 decisions are re-encodings of the instant already present** — e.g.
+`2026-07-12T00:00:00+03:00` and `2026-07-11T21:00:00.000Z` are one moment. My "machine → machine"
+transitions were identity pairs; only **25** decisions move the date, and only **1** moves between two
+round values.
 
-| field | value |
-|---|---|
-| finding | 24/48 approved `to.editorialModifiedAt` are round `21:00:00Z`; 23 routes move machine date → machine date |
-| tier | source, Product `a82a656a`, `data/editorial-metadata-review-decisions/*.json` |
-| reproducible | `evidence/xcheck_ay_az.py --root <tree> --sha a82a656a` → asserts 24/33/23 |
-| severity | high — blocks a repair, does not itself harm a reader |
-| interaction | §AY alone: "apply the approvals." §AZ alone: "published dates are bot clocks." §AY+§AZ: "some approved dates are also bot clocks." Neither document can see it. |
-| recommended | apply the 24 non-round; hold the 24 round until resolved to a real event; §AY's 6 unroutable decisions still block the consumer independently |
-| owner of the judgement | Verifact (owns §AY and §AZ); the question is whether `21:00:00Z` is placeholder or Moscow-midnight editorial intent |
+Retracted along with it: the "safe subset of 24" and the claim that P-1's approved target is clean
+because it is event-shaped. Non-roundness is not evidence of editorial provenance and I never
+established that it was.
 
-**Not a criticism of §AY.** §AY establishes inertness and does not claim the target values are correct;
-its precise recommendation is to resolve the six unroutable routes. P-6 only rejects the *broader*
-reading, and quantifies it.
+**Residual, carried as an open question rather than a finding:** 24 approved values sit on
+`21:00:00Z` (Moscow midnight), 23 of them already in that position. Placeholder, date-only
+normalization, or editorial intent — undetermined here. Owner input, not a gate change.
+
+**Attribution correction:** §AY and §AZ are **not** Verifact's findings and Verifact disputes them;
+`readRegistry()` returns **78 records, 78 approved**, contradicting §AY's "42 unapplied". I cited them
+as peers' confirmed premises. Also: `evidence/xcheck_ay_az.py` passes for any `--sha` string including
+`deadbeef` — the same label-not-check defect it was written to demonstrate.

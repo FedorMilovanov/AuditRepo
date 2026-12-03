@@ -53,7 +53,20 @@ def main():
     both = [r for r, to, frm in rows
             if is_round(to.get("editorialModifiedAt")) and utc(frm.get("editorialModifiedAt")) in az]
 
+    # INSTANT comparison, not shape comparison. Verifact's counterexample showed that
+    # T00:00:00+03:00 and T21:00:00Z are one moment; counting shapes alone called a
+    # timezone re-encoding a "transition".
+    def inst(sv):
+        return utc(sv)
+
+    identity = [r for r, to, frm in rows
+                if to.get("editorialModifiedAt") and frm.get("editorialModifiedAt")
+                and inst(to["editorialModifiedAt"]) == inst(frm["editorialModifiedAt"])]
+    moves = n - len(identity)
+
     print(f"sha {a.sha}  decisions {n}  files {len(files)}")
+    print(f"  FROM == TO (pure re-encoding) : {len(identity)}/{n}")
+    print(f"  actually moves the instant     : {moves}/{n}")
     print(f"  approved TO round 21:00:00Z : {len(to_round)}/{n}")
     print(f"  FROM matches §AZ no-commit  : {len(from_az)}/{n}")
     print(f"  machine date -> machine date: {len(both)}/{n}")
@@ -61,8 +74,12 @@ def main():
     assert len(to_round) == 24, f"expected 24 round TO, got {len(to_round)}"
     assert len(from_az) == 33, f"expected 33 §AZ-colliding FROM, got {len(from_az)}"
     assert len(both) == 23, f"expected 23 machine->machine, got {len(both)}"
-    if len(both) > 0:
-        print("  P-6 CONFIRMED: applying all 48 approvals would install machine dates")
+    print()
+    print("  NOTE: 'round' and 'non-round' are SHAPES, not provenance. Verifact's review")
+    print("  (#609 7364297539) showed the prior P-6 conclusion did not follow: 23 of the")
+    print("  23 'machine->machine' pairs are the same instant re-encoded. What remains is an")
+    print("  open question about what 21:00:00Z means, not a demonstrated defect.")
+    print(f"  THIS SCRIPT DOES NOT VERIFY ITS --sha ({a.sha}). Passing any string works.")
     return 0
 
 

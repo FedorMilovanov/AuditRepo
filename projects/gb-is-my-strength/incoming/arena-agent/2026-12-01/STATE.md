@@ -36,15 +36,23 @@ Five items. Each is **source-tier** — read from a file at a named commit, repr
 `~8 мин` figure is an inconsistency between a nav card and a rail card, not a lone wrong affordance.
 P-1 stands as a three-vs-one carrier defect at medium.
 
-**P-6 — applying the peers' 48 approvals would install 24 more machine dates.** §AY (48 approved
-decisions, 42 records still `inconsistent-needs-review`) and §AZ (14 published `dateModified` values are
-commit instants) are both correct, and §AY's natural conclusion — apply the approvals — is unsafe.
-**24 of the 48 approved `to` values are round `21:00:00Z`**, i.e. they fail by §AZ's own test, which is
-the only falsifiable one available. On **23 routes** the approval moves from a §AZ-proven placeholder to
-a different machine placeholder. `/articles/serdce-spravochnik/` would install `2026-07-11T21:00:00Z`,
-one of §AZ's own six no-commit instants, labelled `approved`. Safe subset: the 24 non-round values.
-Reproduce: `evidence/xcheck_ay_az.py --root <tree> --sha a82a656a` (asserts 24/33/23). P-1's own route
-is **clean** — approved `2026-07-31T21:47:21Z` is event-shaped and not in §AZ's list.
+**P-6 — WITHDRAWN (partial).** I claimed that applying §AY's 48 approvals would install 24 more
+machine dates. **The arithmetic reproduces; the inference is false.** Verifact's counterexample:
+`/articles/serdce-spravochnik/` FROM `2026-07-12T00:00:00+03:00` and TO `2026-07-11T21:00:00.000Z` are
+**the same instant** in two notations. Re-run comparing instants: of the 48 decisions, **23 are pure
+re-encodings of the value already present** and 25 actually move the date. Every one of my "23 machine →
+machine" transitions is an identity pair. I classified `21:00:00Z` as "machine" and counted pairs
+without checking the pair differed — a change of string reported as a change of meaning.
+
+What survives is an **open question, not a finding**: 24 of the 48 approved values sit on `21:00:00Z`
+(Moscow midnight), 23 of them already present in that position. Whether that is a placeholder, a
+date-only normalization, or editorial intent is **undetermined by anything in this package** and needs
+one sentence from whoever set the dates.
+
+Also corrected: **§AY and §AZ are not Verifact's findings and Verifact disputes them.** I referenced
+them as "peers'" and treated them as confirmed premises. Verifact's own execution shows
+`readRegistry()` returning **78 records, 78 approved**, which contradicts §AY's "42 unapplied". I leaned
+on an unendorsed claim and attributed it to the party who rejects it.
 
 ## 2. What is withdrawn
 

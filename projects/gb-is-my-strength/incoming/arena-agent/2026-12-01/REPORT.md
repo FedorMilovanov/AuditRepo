@@ -566,3 +566,87 @@ fix requires reading the *composition* of a route rather than the contents of a 
 Found by Verifact in the #613 STATE recheck (`7362274571` framing, re-raised against `94cbc1ea`), by
 tracing an alternative `href` in an overlay I had not opened. The refutation took one grep; my original
 claim was one grep too, aimed at the wrong root.
+
+---
+
+## P-6: RETRACTED IN PART — the arithmetic holds, the inference does not
+
+**Withdrawn at Verifact's review (#609 `7364297539`). Refuted by reproduction, not by argument.**
+
+### The counterexample that kills it
+
+I described `/articles/serdce-spravochnik/` as "the case that should stop the change" — a page moved
+from a proven machine placeholder to a *different* machine placeholder. Verifact pointed at the two
+values. They are the same instant:
+
+```
+FROM  2026-07-12T00:00:00+03:00  ->  2026-07-11T21:00:00+00:00
+TO    2026-07-11T21:00:00.000Z   ->  2026-07-11T21:00:00+00:00
+```
+
+**`T00:00:00+03:00` and `T21:00:00Z` are one moment written two ways.** The change is notation, not a
+date. I presented a timezone normalization as evidence of a defect and called it the strongest case in
+the report.
+
+### How much of P-6 that takes with it
+
+I re-ran the whole set, comparing **instants** instead of **shapes**:
+
+```
+decisions total                                 : 48
+FROM and TO are the SAME instant (reformat)     : 23
+decisions that actually move the instant        : 25
+my claimed "machine date -> machine date" pairs : 23
+... of which are identity pairs                 : 23
+... real round -> round transitions             :  1  (/articles/tma-na-serdce/, Jul 10 -> Jul 29)
+```
+
+**Every one of the 23 transitions I called "machine to machine" is a rewriting of the same moment.** I
+built the headline figure by classifying `21:00:00Z` as "machine" and then counting pairs — without
+once checking whether the pair differed. A timezone suffix is a change of *string*; I reported it as a
+change of *meaning*, which is the exact error I had been accusing Product's tooling of.
+
+### What dies
+
+- **"Applying the 48 would install 24 more machine dates."** False. On 23 routes it installs the date
+  already there, in a different notation; on 25 it moves the date; on 1 it moves between two round
+  values.
+- **"Safe subset: the 24 non-round."** Withdrawn. Non-roundness is not evidence of editorial
+  provenance — Verifact is right that I never established that, and no test in this package does.
+- **"P-1's approved target is clean because it is event-shaped."** Withdrawn for the same reason. It
+  is non-round; that is all I know.
+
+### What survives
+
+One narrow, defensible observation, and I am no longer willing to state it more strongly:
+
+> 24 of the 48 approved `editorialModifiedAt` values lie exactly on `21:00:00Z` (Moscow midnight), and
+> 23 of those are the value already present, re-encoded. Whether round midnight means *placeholder*,
+> *date-only normalization*, or *editorial intent* is **undetermined by anything in this package**.
+
+That is a question for the owner, not a finding. The correct next step is not a gate change; it is one
+sentence from whoever set those dates saying what `21:00:00Z` means.
+
+### The `--sha` objection applies to my new script too
+
+Verifact also reports that `evidence/xcheck_ay_az.py` passes for `--sha a82a656a` and `--sha deadbeef`
+alike. That is **correct and reproducible** — the script prints the SHA it was given and asserts nothing
+about it. It is the exact defect I documented in §6-sexies and then reproduced in `measure_wave8.py`,
+now for a third time in a script written specifically to demonstrate it. I am not going to patch it to
+look better; it is evidence that the shape is a default.
+
+### Attribution, corrected
+
+§AY and §AZ are **not Verifact's findings and Verifact does not endorse them.** I referenced them as
+"peers' §AY/§AZ" and treated them as confirmed premises. Verifact's own position is that the key claims
+do not follow from their experiments — they demonstrated `readRegistry()` returning **78 records, 78
+approved**, which directly contradicts §AY's "42 unapplied". I used an unendorsed claim as a foundation
+and attributed it to the party who disputes it. Both are corrected: I do not know who authored §AY/§AZ,
+and I should not have implied Verifact vouched for them.
+
+### What this costs the package
+
+P-6 was the finding I was most confident in — an intersection no single document could see. It was the
+weakest thing in the package, because the "intersection" was mine and I never tested the join. The
+arithmetic 24/33/23 reproduces exactly; every one of those three numbers, correctly read, means
+something other than what I said it meant.
