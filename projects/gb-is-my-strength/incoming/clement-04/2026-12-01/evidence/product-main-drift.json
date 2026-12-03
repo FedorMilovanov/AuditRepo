@@ -256,5 +256,39 @@
   "newest_change": "src/components/journal/journalEditorial.css",
   "conclusion": "десятый коммит снова вне моих свидетелей; перелокализация на новом коммите даёт тот же набор файл:строка",
   "sequence": 4
+ },
+ "checkpoint_2026_12_02_e": {
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "product_main": "65cea73f",
+  "method": "GitHub compare API a82a656a...65cea73f: 1 коммит, 3 файла (2 изменённых, 1 добавленный); пересечение с 26 файлами-свидетелями пусто",
+  "commits": 1,
+  "tree": {
+   "anchor_blobs": 3930,
+   "current_blobs": 3933,
+   "changed": 3,
+   "added": 1,
+   "removed": 0
+  },
+  "witness_files": 26,
+  "witness_files_changed": 0,
+  "changed_paths": [
+   ".github/workflows/journal-g3-history-publication-qa.yml",
+   "scripts/journal-print-semantic-pagination.py",
+   "src/components/journal/journalEditorial.css"
+  ],
+  "locator_recheck": {
+   "ref": "65cea73f",
+   "rows": "24/24",
+   "refs": 27,
+   "failures": 0,
+   "note": "прогон locator-sweep.py по всему дереву; набор файл:строка тот же"
+  },
+  "patch_applies": {
+   "ref": "65cea73f",
+   "result": "clean"
+  },
+  "newest_change": "scripts/journal-print-semantic-pagination.py",
+  "conclusion": "коммит снова вне моих свидетелей: правка журнальной вёрстки и печатной пагинации; маркеров редакции по-прежнему 15 (13 в мёртвом дубле, 2 в живом файле), патч применяется чисто",
+  "sequence": 5
  }
 }
