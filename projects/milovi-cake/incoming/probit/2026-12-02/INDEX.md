@@ -18,10 +18,11 @@ artefact, in the order the waves ran. Everything here is evidence; **nothing her
 | 9 | `WAVE9-alt-and-counters.md` | 0 of 236 images missing `alt`; the one `alt=""` exception is `/gallery/`'s deliberate LCP card; counters say «0 фото» for 44 items | **defect (small)** |
 | 10 | `WAVE10-a11y-structure.md` | 0 heading jumps, 0 dangling `aria-*`, 77 labelled dialogs; homepage FAQ shows **0 of 9 answers without JS** while 51 `<details>` elsewhere need none | **defect** |
 | 11 | `WAVE11-calculator.md` | Calculator, minimums, arithmetic and cart handoff all agree with the price table; only the `~` marker is arbitrary | **negative + nit** |
+| 12 | `WAVE12-call-page.md` | `/call/` is `noindex,nofollow`, unreachable from 30 pages, 6 visible words, 0 chat links — while its head promises a catalogue | **decision, not a bug** |
 
 Machine-readable censuses beside them: `reviews-census.json`, `gallery-responsive-census.json`,
 `form-validation-census.json`, `consent-census.json`, `alt-census.json`, `a11y-structure-census.json`,
-`calculator-census.json`. Screenshots `01`–`11` are the visual witnesses named in the files that use them.
+`calculator-census.json`, `call-page-census.json`. Screenshots `01`–`12` are the visual witnesses named in the files that use them.
 
 ## The four things this intake refutes (do not re-report)
 
