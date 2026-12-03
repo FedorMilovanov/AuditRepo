@@ -9,7 +9,7 @@
 - Audited branch/ref: Product `main`
 - Audited anchor (SHA / artifact / live snapshot): Product `main@c02678ae8229ccae88116e71231e2d97c0748b7b`; live `https://milovicake.ru/release.json` returned the same SHA on 2026-12-02 (platform fetch); ANVIL-built Pages artifact from the same SHA used for Lighthouse/CLS runs
 - Source commits: Product `c02678ae…`; AuditRepo base `5b59db0ab394023df09425eadcf8f491a62a9cb0`, branch `arena/4c4b5806-auditrepo`, PR `#627`
-- Artifact identity: raw JSON/logs/probe scripts under `raw/` (103 files, incl. the wave-16 generator `wave34crosscheck.py`, the wave-17 generator `wave17crosscheck.py` and the wave-18 generator `wave18crosscheck.py`); screenshots `shots/anvil-*.png` (3); docs `01`–`19`; comments 18
+- Artifact identity: raw JSON/logs/probe scripts under `raw/` (129 files, incl. the wave-16 generator `wave34crosscheck.py`, the wave-17 generator `wave17crosscheck.py`, the wave-18 generator `wave18crosscheck.py` and the wave-19 generator `wave19crosscheck.py`); screenshots `shots/anvil-*.png` (3); docs `01`–`21`; comments 27
 - Environment: isolated sandbox; headless Chromium 153.0.8010.0 (playwright 1.64.1 + @sparticuz/chromium), Lighthouse 12.8.2, local static + Product `serve_pages_artifact_h2.mjs` HTTP/2 fixture; venv pytest for contract execution
 - Build mode: source / local production-like static / built Pages artifact / counterfactual copies in /tmp (never in Product)
 - Scope: browser runtime & LCP/CLS/perf payload research; independent cross-verification of peer findings; repo hygiene; peer-loop closures
@@ -569,6 +569,105 @@
     while `/meringue-roll/` holds (group C, propagation works) and `/` holds via `lockBody()` (900 → 0 → 900).
     Evidence: `raw/anvil-wave18-static-crosscheck.txt` §S1, §S2, §S2b, §S8; `raw/anvil-mc06c-fixvariants.json`;
     doc `20` §7, §10–§12.
+34. **CINNABAR's five adjudicated rows reproduce exactly, and one is worse than filed** (`21`, wave 19):
+    `LANDMARK-001` reproduced **node-for-node in both themes** with a different axe version (4.14.1) — 5 / 46 /
+    4 / 5 / 1 and eight controls at 0, 26 of 26 cells matching; `DARK-STORY-001` reproduced 14×3 dark / 14×0
+    light with the arithmetic recomputed (1.21167:1 and 2.23990:1 — the published 1.21/2.23 are exact under
+    axe's truncation, not a rounding error); `LIGHT-CONTRAST-001` reproduced on all twelve cells with every
+    ratio and colour pair identical (2.55 / 2.52 / 3.47 / 2.70 / 2.20 / 1.74); `NOJS-CERTS-001` reproduced
+    (5 cards, 0 `.visible`, opacity 0 after 5 s, zero `<noscript>`). `NOJS-GALLERY-001` is **sharpened**: the
+    no-JS render also carries the hard-coded `#gxTotalCount` = **44** at `gallery/index.html:256`, in the same
+    static header as the `0 фото` / `0 видео` counters, while the same `body.innerText` says «28 HD-фотографий
+    и 16 видео» — 28+16=44, so one screen states the correct inventory twice and zero twice with no JavaScript
+    involved in any of the four numbers. Evidence: `raw/anvil-wave19-static-crosscheck.txt` §S2–§S5;
+    `raw/anvil-cnb-landmark.json`, `anvil-cnb-contrast.json`, `anvil-cnb-darkstory.json`, `anvil-cnb-nojs.json`;
+    doc `21` §4–§7.
+35. **Two corrections to peer directions, both computed rather than argued** (`21`, wave 19): (i) CINNABAR's
+    «point existing skip links at it» cannot be executed on three of the four routes missing `<main>` — a
+    census of every fragment anchor in the built tree finds skip links on only **3 of 31** routes and **0**
+    broken anchors, so the repair must *add* the link on `/certificates/`, `/call/` and `/404.html`;
+    (ii) CALIPER MC-05's «inside the existing `mc-2026.css` tap-target block» cannot reach the page at all —
+    `/meringue-roll/` loads neither `mc-2026.css` nor `style.css`, that sheet contains **zero** `summary`
+    rules, and `--tap-min` is measured **undefined** there; the rows are styled by the page's own inline
+    `<style>` (`.mr-faq-item summary`). Evidence: `raw/anvil-wave19-static-crosscheck.txt` §S2, §S6;
+    doc `21` §4.2, §9.2.
+36. **Three new ANVIL candidates from wave 19** (`21`): **W19-1** the *orphan-shell cluster* — 5 built pages
+    load neither shared sheet, 4 have zero `<main>`, the intersection is exactly the no-`<main>` set, and that
+    one split now carries four independently filed peer rows (CINNABAR's landmark and light-contrast rows,
+    CALIPER MC-06's group C, CALIPER MC-05), so a single shell-contract repair closes four rows; **W19-2** the
+    *unresolved-contrast denominator* — axe reports 203 light / 208 dark `incomplete` nodes on
+    `/meringue-roll/` (125/159 on `/`, 103/89 on `/svadebnye-torty/`) against **0** on `/call/` and
+    `/404.html`, so the published zeros on the first three are undetermined rather than clean and CINNABAR's
+    own post-fix verification is falsifiable today on only two of the three routes; **W19-5** the
+    *`--tap-min` availability split* — the 44 px floor resolves on exactly the **16** pages that load
+    `mc-2026.css` and is undefined on the other **15**, making wave 18's scroll-lock group split also a
+    tap-target-floor split. Evidence: `raw/anvil-wave19-static-crosscheck.txt` §S1, §S4, §S6; doc `21` §3, §6.2, §9.3.
+37. **CALIPER MC-05 adjudicated (the last untouched CALIPER row) and the 2.5.8 census extended 8 → 31 routes**
+    (`21`, wave 19): the 312×22 summary is exact, and its cause is that **no minimum exists anywhere** — all
+    five rows are `min-height:0`/`padding:0` at `font-size:18px`, so the four 44 px rows are simply two
+    wrapped text lines and the 22 px row is one; the height is a property of copy length, not of CSS. Across
+    31 routes: 2 590 targets, 51 summaries, 391 sub-24 px, 29 whose 24 px circle hits another target's box —
+    and after the inline exception and a hittability filter, **0 survivors**, confirming CALIPER's
+    classification at 4× its scope. **W19-6:** the 29 were all phantoms of closed overlays that keep their
+    layout (`.lightbox` `display:flex;opacity:0`, `.mobile-menu` `visibility:hidden` at height 844, the
+    reviews modal translated off-screen), so any rect-only target-size lane — including the shape proposed in
+    CALIPER's MS-07 — would report 29 unreachable violations across 17 routes; hittability, not geometry, is
+    the required filter. Evidence: `raw/anvil-mc05-targetsize.json`, `anvil-mc05b-targetsize.json`,
+    `anvil-mc05c-validity.json`, `anvil-mc05e-badges2.json`; `raw/anvil-wave19-static-crosscheck.txt` §S6;
+    doc `21` §9–§10.
+38. **The Cake/School consent-modality inversion is confirmed by a paired single-launch run, and ANVIL
+    withdraws one of its own wave-18 witnesses** (`21`, wave 19): School re-cloned at `9a0b52e6` — identical to
+    the anchor CALIPER and CINNABAR published, so no drift — and measured in one script with Cake at four
+    geometries. School reproduces CALIPER to the unit (wheel **+500**, PageDown **+665**, `scrollBy` **+500**,
+    `html` `visible/visible`, `aria-modal="false"`, dock **100 %** covered with `elementFromPoint` returning
+    `DIV.prs-consent__actions`, autofocus `[data-choice="denied"]`, Escape inert, Tab escaping after one
+    press), and Cake reproduces both CALIPER and wave 18 (+500/+738/+500). The paired run adds three axes
+    CALIPER did not have — Cake's trap works and cycles, Cake autofocuses `.mc-consent-close`, Cake has Escape
+    — so the panels are mirror images on five axes, not two. **W19-4:** CINNABAR's transient-reveal negative
+    finding keeps its conclusion but loses its reason: the four nodes still at `opacity:0` without JS on `/`
+    and the suburb pages are `.stat-item` content blocks (not calculator/cart UI) inside a `.stats-section`
+    that is `display:none` in **every** mode via the duplicate-suppression rule in `style.css`, so the
+    JS-free fallback `premium-overrides.css:102 .reveal{animation:revealFallback 0.6s ease-out 1.6s both}`
+    never fires there — an `opacity===0` census is not a visibility census. **W19-7:** wave 18's
+    «wheel events `cancelable===false`, so no handler intervenes» is **withdrawn** — School shows the same
+    flag while scrolling freely, so the datum carries no information about handlers; MC-06 is unaffected
+    because it rests on the CSSOM attribution and the `overscroll-behavior` counterfactual. Two environment
+    gates are disclosed: the Astro CLI's Node preflight (patched in `node_modules` only, repo clean) and the
+    discovery that the School consent component is **analytics-id gated**
+    (`AnalyticsConsent.astro:8`, `analytics-consent.js:8`), so a default local build ships no consent UI at
+    all. Evidence: `raw/anvil-ms03-modality.json`, `anvil-ms03b-modality.json`, `anvil-mc05d-badges.json`;
+    `raw/anvil-wave19-static-crosscheck.txt` §S0, §S7–§S9; doc `21` §2, §8, §11–§13.
+39. **PROBIT wave 19 §5 refuted on its own citation; its measurement, recommendation and «16 files»
+   all confirmed; W19-8 added.** PROBIT's wave 19 (`WAVE14-corrections.md`, landed at `d45acdf` while
+   wave 19 was in flight) accepts three ANVIL corrections, withdraws one of its own readings, and
+   contradicts one ANVIL claim: that the calculator's type cards carry an *inert* fourth price table.
+   Its §5 asserts a handler «reads `data-price` to set the `calcDecorHint` visibility (`:2495`)». At
+   the shared anchor `js/main.js:2495` is `}` — the closing brace of the preceding function; the read
+   is at **`:2510`**, inside `selectOpt`, behind `if (groupId === 'calcDecor')`. A census of the
+   shipped JS finds **exactly three** `data-price` consumers (`:439` scoped to `#calcDecor .selected`,
+   `:2510` behind the decor guard, `:2533` scoped to `cfg.fillGroup`), and the type cards never enter
+   `selectOpt`: their markup is `onclick="selectCakeType(this,'…')"`, `selectCakeType` (`:2377`) reads
+   no price, and `selectOpt`'s **352** source call sites pass only `calcFill` 192 / `calcFillBento` 80
+   / `calcFill3d` 48 / `calcDecor` 32 — never `calcType`. Runtime (`raw/wave19-dataprice.mjs`, a proxy
+   over `HTMLElement.prototype.dataset` installed before any page script runs, logging each read with
+   its group and calling function): mutating the biscuit card `2800 → 9999` and clicking leaves the
+   result at `5 600 ₽`, the hint at `calc-decor-hint`, **0** reads from `calcType` and **0** `selectOpt`
+   calls; the positive control (decor card `1000 → 7000`) logs a read *inside `selectOpt` itself*,
+   toggles the hint to `visible` and moves the result to `~ 12 600 ₽` — PROBIT's figure to the
+   character; and the decisive counterfactual (type card set to `0` **while the hint is visible**, then
+   clicked) leaves `visible` in place, which is the one direction in which the claimed mechanism would
+   have shown itself. Instrument accounting is asserted, not trusted: `getAttribute('data-price')` calls
+   equal `dataset.price` reads **+ 6** in every phase, the 6 being the probe's own snapshot. **W19-8:**
+   PROBIT's «the next author will change 16 files» is exact — **16** source HTML files carry the four
+   type cards (64 attributes) but only **15** of 31 built pages do (60), and the delta is
+   `prigorody/_template.html`, the suburb authoring template, which is not emitted as a route; a repair
+   scoped to what a browser can see would fix 15 pages, leave the template, and re-introduce all four
+   duplicates on the next generated suburb. The four values duplicate `CAKE_CONFIGS` exactly today
+   (biscuit `2800` = `pricePerKg`, bento `1600` / bentomaxi `3000` = `fixedPrice`, cake3d `5000` =
+   `pricePerKg`), which is why «inert» understates the risk — for a different reason than PROBIT gave.
+   Both packages recommend the same repair. Evidence: `raw/anvil-probit-dataprice.json`;
+   `raw/anvil-wave19-static-crosscheck.txt` §S11 (S11.1–S11.4); doc `21` §14; comment
+   `comment-on-PROBIT-wave19-corrections-data-price-and-counters.md`.
 
 ## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
 
@@ -642,6 +741,34 @@
   precache list from the build so its URLs carry the same `?jsh=`/`&csh=` hashes the pages do (no semantic
   change, build work). Both remove a 649.5 KB first-visit double download and both keep `sw.js:48-53`'s
   fail-closed activation intact; neither is an auditor's call.
+- `21` shell-contract lane (wave 19) → owner decision between repairing four rows separately or the cause once.
+  Five built pages load neither `style.css` nor `mc-2026.css` (`/404.html`, `/call/`, `/certificates/`,
+  `/gallery/`, `/meringue-roll/`); four of the five have zero `<main>`; all three of CINNABAR's light-theme
+  contrast owners are in the set; the set is exactly wave 18's group C where the consent lock *holds*; and
+  `--tap-min` is undefined on 15 of 31 built pages because it is declared in a sheet only 16 load. One
+  decision — bring those pages onto the shared shell, or extract the shell invariants (`main`, theme tokens,
+  tap-target floor, lock delivery) into something every page loads — closes CINNABAR `LANDMARK-001`,
+  CINNABAR `LIGHT-CONTRAST-001`, CALIPER `MC-05` and part of `MC-06`, and prevents the next row of the same
+  shape. ANVIL cannot choose between "one shell PR" and "four row PRs"; that is a sequencing call. Acceptance
+  would be a per-page assertion that the invariants resolve, not a page-by-page visual check.
+- `21` consent-panel semantics lane (wave 19, cross-project) → owner decision on **which** modality contract
+  each site wants, now that both are measured in one paired run. Cake announces `aria-modal="true"` over a
+  full-viewport overlay and fails to lock; School announces `aria-modal="false"` on a bottom sheet, never
+  attempts a lock, and covers 100 % of its navigation dock while its own copy says declining «не ограничивает
+  чтение, поиск и сохранение материалов». ANVIL's contribution is negative and load-bearing: routing the
+  School sheet through the `useModalFocus.ts` the product already owns would **not** add the missing Escape
+  (the hook's own `:9` comment places Escape outside its contract) while **adding** a non-optional scroll lock
+  (`:15–:21`) and background `inert` (`:25–:38`) to the one panel that must not have them. The narrower fix is
+  the lift CALIPER already specified in MS-05. This lane is recorded in the Cake package because a Cake row's
+  classification depends on the comparison; the School decision itself belongs to the School lane.
+- `21` calculator duplicate-datum lane (wave 19) → owner decision, uncontested by any package: delete
+  `data-price` from the four calculator type cards and take the hint's price from `CAKE_CONFIGS`. ANVIL
+  and PROBIT reach it from opposite verdicts about whether anything reads the attribute, so the repair
+  is not blocked by that disagreement. What ANVIL adds is the **scope**: 16 source files including
+  `prigorody/_template.html`, not the 15 built pages a browser can see, because the template silently
+  re-introduces all four duplicates on the next generated suburb (W19-8). Acceptance would be a source
+  census asserting zero `data-price` attributes inside `#calcType` across all 16 files, plus the
+  calculator still producing `5 600 ₽` for biscuit and `~ 12 600 ₽` for biscuit + авторский декор.
 
 ## C. Peer adjudication table (ANVIL stance)
 
@@ -689,6 +816,26 @@
 | LATTICE wave synthesis (`verification/2026-12-03-lattice-wave-synthesis/REPORT.md`) §3 «ANVIL MC-04 counter-mutation = canonical challenge» and §4 «CALIPER MC-03 count 68 → narrower-scope, census: 56 product-form chips» | **confirm both dispositions and supply the missing link** — 56 and CALIPER's own 40 are not competing counts but nested ones (68 ⊃ 56 ⊃ 40), which makes the «narrower-scope» reason exact instead of a discrepancy; the MC-04 disposition stands, with its «benign at runtime» premise replaced by §12 | `20` §11–§12 + comment |
 | PROBIT `WAVE12-call-page.md`: `/call/` is a built page absent from the sitemap, 892 px of content in an 844 px viewport, 0 inbound links | **confirm both measured figures at a later anchor** — `sitemap.xml` holds **29** URLs, identical in source and `_site`, with `/call/` absent; document height measures **892 px** at 390×844; and `/call/` is one of the 4 pages where the consent lock holds, because it links neither `style.css` nor `mc-2026.css` | `20` §2, §10 |
 
+| CINNABAR `MC-LANDMARK-001` (4 routes without `main`, wedding aside inside `contentinfo`) | **confirm node-for-node in both themes** — 5 / 46 / 4 / 5 / 1, eight controls 0, 26 of 26 cells, on axe 4.14.1 rather than CINNABAR's version; **correct the direction** — skip links exist on only 3 of 31 routes and 0 anchors are broken, so three affected routes have nothing to point | `21` §4 + comment |
+| CINNABAR `MC-DARK-STORY-001` (`.city-story` falls back to light ink in dark) | **confirm at three levels** — arithmetic recomputed (1.21167:1, 2.23990:1; the published 1.21/2.23 are exact under axe's truncation), all four `--mm-ink*` definitions brace-matched inside `.mobile-menu` scopes, and both properties measured unresolved on the story element while `.mobile-menu` on the same page resolves `#f0e4d0`; 14×3 dark / 14×0 light reproduced | `21` §5 + comment |
+| CINNABAR `MC-LIGHT-CONTRAST-001` (light 3/2/4, dark 0/0/1) | **confirm all twelve cells and every ratio/colour pair, add the denominator** — 203 light / 208 dark `incomplete` nodes on `/meringue-roll/`, 125/159 on `/`, 103/89 on `/svadebnye-torty/`, **0** on `/call/` and `/404.html`, so its zeros are undetermined rather than clean and the published post-fix verification is falsifiable on two routes only | `21` §6 + comment |
+| CINNABAR `MC-NOJS-CERTS-001` (five cards invisible without JS) | **confirm** — 5 `.cert-card`, 0 `.visible`, opacity 0 after 5 s, zero `<noscript>`, unguarded `IntersectionObserver` at `certificates/index.html:993` | `21` §7.1 + comment |
+| CINNABAR `MC-NOJS-GALLERY-001` (one card, zero counters vs copy promising 28+16) | **confirm and sharpen** — the same no-JS header also carries hard-coded `#gxTotalCount` = **44** at `gallery/index.html:256`, and 28+16=44, so one static screen states the correct inventory twice and zero twice; the page's single `<noscript>` is a Swiper CDN stylesheet link, not a fallback | `21` §7.2 + comment |
+| CINNABAR negative finding «the only persistent hidden nodes are closed calculator/cart UI» | **refute the reason, preserve the conclusion** — they are four `.stat-item` content blocks (`insideCalc=false`, `insideCart=false`) inside a `.stats-section` that is `display:none` in every mode by the duplicate-suppression rule in `style.css`, so the JS-free `revealFallback` (1.6 s + 0.6 s = the ~2.2 s CINNABAR saw) never fires there; no no-JS outage exists, and no row is owed | `21` §8 + comment |
+| CINNABAR `MC-HANDOFF-LONG-001` (long WhatsApp handoff) | **not adjudicated** — needs a cart + messenger harness with `window.open` interception; its source anchors were not re-read, so nothing here supports or contradicts it, including CINNABAR's own "not order loss" negative | `21` §14 |
+| CINNABAR §4 challenge to CALIPER `MC-04` («the Pages build rewrites all 31 pages to a single `jsh=` identity») | **confirm, and note the consequence CINNABAR did not draw** — the same build behaviour produces wave 18's W18-1 (14 of 24 precache entries, 665 075 B, never serveable); the two packages agree on the mechanism and differ only in how far it was followed | `20` §12, `21` §14 |
+| CALIPER `MC-05` (312×22 px `<summary>` on `/meringue-roll/`, «not a 2.5.8 violation») | **confirm the measurement and the classification at 4× the scope, supply the cause, refute the fix direction** — all five rows are `min-height:0`/`padding:0`, so 44 px is two wrapped text lines and 22 px is one; 31 routes / 2 590 targets / 391 sub-24 px / 29 rect-only circle hits reduce to **0 survivors** after the inline exception and a hittability filter; but `mc-2026.css` is not loaded by that page, contains zero `summary` rules, and `--tap-min` is undefined there | `21` §9–§10 + comment |
+| ANVIL wave-18 witness «wheel events `cancelable===false`, so no handler intervenes» | **withdrawn by ANVIL** — School reports the same flag while scrolling freely (+500, `html` `visible/visible`, no handler), so the datum carries no information about handlers; MC-06 is unaffected, resting on the CSSOM attribution and the `overscroll-behavior` counterfactual | `21` §13 + comment |
+| CALIPER `MS-03` correction: the Cake/School `aria-modal` inversion, each site wrong in the opposite direction | **confirm by a paired single-launch run** — School reproduces to the unit (wheel +500, PageDown **+665**, `scrollBy` +500, `html` `visible/visible`, `aria-modal="false"`, dock **100 %** covered, autofocus `denied`, Escape inert, Tab escaping after one press) and Cake reproduces (+500/+738/+500); ANVIL adds three axes CALIPER lacked (Cake's trap cycles, Cake autofocuses `.mc-consent-close`, Cake has Escape), so the panels mirror each other on five axes | `21` §11 + comment |
+| CALIPER `MS-03` direction: reuse the `useModalFocus.ts` the product already owns | **confirm the fact, correct the inference** — the hook does implement lock/inert/trap and consent is the only overlay outside it, but the lock is not optional, `inert` follows, and `:9` places Escape outside its contract, so adopting it would miss the actual gap and import Cake's MC-06 semantics into the one site that must keep scrolling | `21` §12.1 + comment |
+| CALIPER `MS-02` cover fractions (95 % at 360×640, ~73 % at 320×568) and the 25 787 px School document | **direction confirmed, percentages not reproducible in this environment** — ANVIL measures 22.2 % (390×844, CALIPER 22 %), 83.2 % (375×667, CALIPER 79/80 %), 29.7 % and 0 %; the local School build loads **zero** webfonts and MS-04 itself documents a 226 vs 358 px hero swing from that state; `docHeight` is 6 876 px locally while every scroll delta still agrees to the pixel | `21` §12.2 + comment |
+
+| PROBIT wave 19 §5: the type cards' `data-price` *is* read at `js/main.js:2495` to set `calcDecorHint` visibility, so ANVIL's «inert» understates it | **refuted on its own citation; the measurement and the recommendation both stand** — `:2495` is `}`, the read is `:2510` behind a decor-only guard, none of the three shipped consumers can reach a type card, `selectOpt` is never called with `calcType` at any of 352 call sites, and a logging proxy records 0 reads / 0 `selectOpt` calls on a type click while the decisive counterfactual (type card `0` with the hint visible) leaves the hint visible. ANVIL's «inert» holds for the type cards; PROBIT's wording is correct for the decor card | `21` §14 + comment |
+| PROBIT wave 19 §5: «the next author … will change 16 files and move nothing» | **confirm exactly, and sharpen into W19-8** — 16 source HTML files / 64 attributes against 15 of 31 built pages / 60; the delta is `prigorody/_template.html`, not emitted as a route, so a repair scoped to built pages re-regresses on the next suburb | `21` §14.3 + comment |
+| PROBIT wave 19 §1: its acceptance of ANVIL's gallery-counter strengthening («28 HD-фотографий и 16 видеообзоров» beside «0 фото / 0 видео») | **confirm, and note the convergence runs one step further than either package knew** — `#gxTotalCount` is hard-coded to **44** in the same static header (`gallery/index.html:256`) and wave 17's independent census of `js/gallery/data.js` counted 28 + 16 = 44, so one JS-disabled screen states the correct inventory twice and zero twice; PROBIT's own census (236 / 0 / 9 / 30) is unaffected | `21` §7.2 + comment §7 |
+| KESTREL `06-anchor-reverification.md` and `11-performance-throttled.md`, landed mid-flight in the same window as PROBIT wave 19 | **scanned for overlap; no ANVIL claim contested, nothing adjudicated** — KESTREL's anchor story (MASTER `8c67865d` stale, product HEAD at `c02678ae`) agrees with this package's README, which records the same move and then measures the later `025b9b24`; KESTREL's §11 records `largest-contentful-paint` and `longtask` returning empty arrays in Chromium 153, a limitation ANVIL shares and has never worked around (ANVIL measured payload, precache and runtime behaviour, not LCP). Recorded so the verifier lane does not look for a missing ANVIL response | `21` §15 |
+| PROBIT wave 19 §1–§4: its `alt` withdrawal, the `selectCakeType`/`CAKE_CONFIGS` correction, the `:2534` tilde rule re-measured on four rows, and its withdrawal of the `js/main.js:428–435` reading | **accepted without re-adjudication** — none of the four is a claim about ANVIL; two are corrections in ANVIL's favour and two are PROBIT correcting itself against a re-measurement ANVIL never disputed | `21` §15 item 6 + comment §7 |
+
 ## D. Access limitations
 
 - `vk.com`, Telegram, Instagram, YouTube live state: unreachable from sandbox network → KESTREL's
@@ -716,6 +863,18 @@
   (fonts.googleapis.com unreachable); the font mock was proven immaterial to the canon finding
   (identical timings mocked/unmocked-failure), but absolute lab LCP numbers for text pages carry
   the usual font-swap caveat.
+- Milovi School, wave 19 (`21`): re-cloned at `9a0b52e6` (identical to the published anchor, no drift) and
+  the consent panel measured, which closes the deferral wave 18 recorded in §E item 10. Two environment gates
+  are disclosed there and in §S0 of the cross-check: the Astro CLI's Node preflight was patched **in
+  `node_modules` only** (repo `git status` clean, lockfile restored to pristine, `npm ci` used), and
+  `AnalyticsConsent.astro:8` + `analytics-consent.js:8` make the panel **analytics-id gated**, so a default
+  local build ships no consent UI at all — one rebuild with a synthetic `PUBLIC_GA_ID` was required, and no
+  analytics request was ever observed (0 on all cells). Remaining School limits: `fonts.googleapis.com` is
+  unreachable, so `document.fonts.size` is 0 and every School measurement is a font-fallback measurement
+  (this bounds MS-02's percentages, not its direction); the School service worker is skipped in local
+  development builds by the project's own configuration; and **no School row is filed from this package** —
+  the School material exists here only to settle the comparative half of a Cake row and belongs to the School
+  lane for admission.
 - Product's own `scripts/css_coverage.cjs` cannot complete in this sandbox (deterministic CDP
   crash under the symlinked-browser registry shim, css_coverage.cjs:299) → the two-instrument
   prune agreement is deferred to an owner/CI environment (`10`, wave-6 note).
@@ -773,6 +932,29 @@
    if a School clone becomes available; adjudicate MC-05 (the 312×22 px `<summary>`), the one CALIPER row
    ANVIL has not touched; and re-run the coverage sweep at 360 px and 412 px if the owner wants the band
    quoted across the real device population rather than at 320/390.
+11. ~~Take the School side of the `aria-modal` inversion; adjudicate CALIPER MC-05~~ — both done (wave 19, `21`),
+   discharging two of item 10's remainders, together with the first full adjudication of the CINNABAR intake.
+   What made the difference was instrument discipline of a specific kind: installing axe-core from the registry
+   so a peer's node counts could be reproduced independently rather than re-argued; filtering targets by
+   hittability instead of by rectangle, which removed 29 phantom 2.5.8 violations; and walking ancestor chains
+   instead of reading computed opacity, which turned a "no-JS concealment" suspicion into a `display:none`
+   duplicate-suppression rule that has nothing to do with JavaScript. Two of the wave's results corrected ANVIL
+   or a peer's *method* rather than a number (the `incomplete` denominator, the withdrawn `cancelable`
+   witness). A peer wave landed mid-flight and was
+   adjudicated in the same commit: PROBIT wave 19 (`d45acdf`), whose §5 contradiction of an ANVIL
+   wave-17 claim was tested rather than accepted and did not survive its own line citation, while its
+   measurement, its recommendation and its «16 files» all reproduced (W19-8). KESTREL's Cake and School
+   packages landed in the same window and were scanned for overlap: no ANVIL claim is contested there, so
+   nothing was adjudicated and a §C row records that fact rather than leaving it implicit. Optional
+   remainders (only
+   with new grounds): adjudicate `CINNABAR-MC-HANDOFF-LONG-001` with a cart
+   + messenger harness (`window.open` interception, `dataLayer` observer, the 4 096-character budget in
+   `fitCartWhatsAppUrl`), which is the one CINNABAR row still open; extend the 2.5.8 census past the
+   circle-versus-box test to the full wording (circle-versus-circle between undersized targets) and evaluate the
+   essential/equivalent exceptions systematically; resolve or bound the `incomplete` contrast set on
+   `/meringue-roll/`, `/` and `/svadebnye-torty/` so CINNABAR's light-contrast row becomes closable; measure
+   touch modality on both sites, still never done in nineteen waves; and re-run the School geometry with
+   webfonts available, if a font-faithful path ever exists in this sandbox.
 
 ## F. Boundaries honoured
 
