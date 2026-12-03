@@ -385,5 +385,13 @@
       "route": "/zakazat-tort-spb/",
       "violations": []
     }
-  ]
+  ],
+  "scopeLimitation": {
+    "addedAt": "2026-12-02, on re-reading the sweep against cake-galchip-label.json",
+    "issue": "This sweep records only `viewport` (390 / 1440). It records no pointer/hover capability, and Playwright's device emulation differs between `browser.newContext({viewport:...)` and a mobile device descriptor. The vstrip gallery chip `a.vstrip-galchip` is injected only for coarse pointers and is `opacity: 0` at rest on a fine-pointer desktop.",
+    "consequence": "Therefore this sweep cannot by itself establish the ecosystem-wide label-in-name answer for Cake. It found the chip on `/` at mobile-390 (labelNameDetail: 1 cell) and not on the other 7 routes; whether that absence is real or an artifact of pointer emulation is NOT resolved by this file.",
+    "whatDoesResolveIt": "`cake-galchip-label.json`, which drove explicit pointer modes: mobile-touch-390 (opacity 1), desktop-touch-1440 (opacity 1), desktop-no-touch-1440 (opacity 0) — all three with visibleText 'Вся галерея' and visibleTextInAccessibleName=false. That file is the evidence for the chip; this sweep is corroboration for one cell only.",
+    "notAProductFinding": "This is a limit of CINDER's sweep configuration, not a defect in the product. Recorded so the ecosystem conclusion does not rest on a measurement that cannot carry it.",
+    "unaffectedPartOfTheConclusion": "The gating finding stands independently of pointer emulation: Cake's rendered suite is green (881 tests) and its own layer never compares accessible name with visible text, while `label-content-name-mismatch` needs `withRules` to run at all. That half of the ecosystem answer does not depend on this sweep."
+  }
 }
