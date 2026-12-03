@@ -198,6 +198,14 @@ def mut_proposal_missing(dest):
     (dest / 'proposals' / 'master-row-text.md').unlink()
 
 
+
+def mut_marker_total(dest):
+    path = dest / 'evidence' / 'patch-applies.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['rechecked_2026_12_02']['markers']['всего до'] = 99
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -216,6 +224,7 @@ CASES = [
     ('разбивка §1 расходится с цензом', mut_article_like_split, 'split'),
     ('строка C4-08 не цитирует ценз построчно', mut_lang_row_pair, 'census pair'),
     ('locator сокращён многоточием', mut_locator_abbreviated, 'ellipsis'),
+    ('число маркеров в патче расходится с json', mut_marker_total, 'marker total'),
     ('MASTER отсутствует', mut_master_missing, 'MASTER_BUG_MATRIX.md'),
     ('файл предложения отсутствует', mut_proposal_missing, 'master-row-text.md'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),

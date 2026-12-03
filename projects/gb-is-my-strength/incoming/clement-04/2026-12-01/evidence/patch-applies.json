@@ -6,15 +6,19 @@
  "files": [
   {
    "path": "src/components/baptisty-rossii/BaptistyRossiiSpravochnikBody.astro",
-   "blob_sha": "7491b580e8762944bf0652806f2e5d5c554260bc"
+   "role": "заголовок и список: 13 маркеров"
   },
   {
    "path": "src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaBody.astro",
-   "blob_sha": "219fe35f97cd44190a68440f7a17f91ac044be2b"
+   "role": "C4-09: «факсимиле», «архивные байты», «экземпляр» — маркеров нет"
   },
   {
    "path": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
-   "blob_sha": "4838bf7c0be272ae5508ba4c9d277d81c6b8ade9"
+   "role": "2 маркера в библиографии и абзаце о Ревекке"
+  },
+  {
+   "path": "src/components/article-pilots/_shared/series/baptistFlatSeriesConfig.ts",
+   "role": "подпись оглавления «кого держать на карте» — обязана меняться вместе с заголовком"
   }
  ],
  "markers": {
@@ -37,19 +41,14 @@
  },
  "note": "patch still applies to the current product main, 15-file drift after the audit anchor does not touch these files",
  "rechecked_2026_12_02": {
-  "product_main": "090b890f59",
-  "method": "independent shallow clone (git clone --depth 1 --filter=blob:none, sparse src/components/baptisty-rossii + src/content), patch applied to that tree, markers counted before and after, tree reverted",
+  "product_main": "a82a656a",
+  "method": "клон продукта на этом коммите, применение патча, подсчёт маркеров до и после",
   "apply_check": "clean (exit 0)",
   "markers": {
-   "всего до": 15,
-   "по маркерам": {
-    "для карты": 12,
-    "ARENA AUDIT-2": 1,
-    "далее следует проверить": 1,
-    "держать на карте": 1
-   },
-   "после": 0
+   "всего до": 16,
+   "после": 0,
+   "в мёртвом дубле остаётся": 13
   },
-  "note": "ранее проверка была на 385a826; дрейф product main до 090b890f патча не касается (ни один из 17 изменённых и 2 новых файлов не входит в патч), но перепроверено на самом дереве, а не рассуждением об отсутствии пересечения"
+  "note": "патч вырос на четвёртый файл: подпись оглавления в baptistFlatSeriesConfig.ts цитировала заголовок, который патч переписывает. Без этой правки патч создавал новый рассинхрон — ровно тот класс, который аудит и ищет. 13 маркеров в spravochnik.mdx остаются: это мёртвый дубль (C4-22), его судьба — решение владельца"
  }
 }

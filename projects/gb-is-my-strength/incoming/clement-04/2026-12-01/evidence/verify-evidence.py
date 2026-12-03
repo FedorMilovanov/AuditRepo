@@ -332,6 +332,21 @@ def check_handoff_matches_evidence(errors):
                     if str(want[key]) != str(got[key]):
                         fail(f'HANDOFF.md: drift line says {key}={got[key]}, the '
                              f'latest checkpoint says {want[key]}', errors)
+    pa_path = HERE / 'patch-applies.json'
+    if pa_path.is_file():
+        pa = json.loads(pa_path.read_text(encoding='utf-8'))
+        mk = ((pa.get('rechecked_2026_12_02') or {}).get('markers') or {})
+        total = mk.get('всего до')
+        dead = mk.get('в мёртвом дубле остаётся')
+        if total is not None:
+            lines = [ln for ln in h.splitlines() if 'маркер' in ln]
+            if not any(has_number(ln, total) for ln in lines):
+                fail(f'HANDOFF.md: patch line does not state the real marker total '
+                     f'({total}) — one marker\'s count was quoted as if it were the sum',
+                     errors)
+            if dead is not None and not any(has_number(ln, dead) for ln in lines):
+                fail(f'HANDOFF.md: patch line does not say that {dead} markers remain '
+                     f'in the dead duplicate', errors)
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None
