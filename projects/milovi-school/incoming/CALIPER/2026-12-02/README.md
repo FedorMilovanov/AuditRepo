@@ -21,6 +21,7 @@
 | `README.md` | this identity / scope / reproduction block |
 | `REPORT.md` | verified state, new findings, classifications, withdrawals, integration proposals, gaps |
 | `data/browser-matrix.json` | raw measurements for every finding (viewport, rects, percentages, focus state) |
+| `data/consent-modality-contrast.json` | The two consent panels differ on the *modality* axis: Cake announces `aria-modal="true"` and delivers non-modal (lock fails), School announces `"false"` and is effectively modal (dock covered) — each wrong in the opposite direction |
 | `data/anchor-table.json` | the in-page anchor landing table across 7 phone viewports |
 | `data/spot-witness.json` | W3 artifact + W2 source spot-witness for MS-01 (built CSS/HTML vs. source, independent of the browser harness) |
 | `data/dock-clearance-witness.json` | W2 source witness for MS-02/MS-03/MS-05 — the dock lift `ScrollToTop`/`Toast` already apply, and the consent panel's own viewport-anchored CSS |

@@ -1,0 +1,26 @@
+{
+ "what_this_compares": "The consent panel on the two Milovi sites, on the specific axis of 'is it modal, and does it say so'. This exists because the same defect class was suspected on both halves and turns out to be inverted on each.",
+ "cake": {
+  "anchor": "025b9b2",
+  "declares": "role=\"dialog\" aria-modal=\"true\" (js/consent-analytics.js:440)",
+  "surface": "full-viewport overlay, .mc-consent-overlay{position:fixed;inset:0}",
+  "lock_attempted": "yes - body.mc-consent-open{overflow:hidden} at css/v20-fixes.css:558",
+  "lock_works": "NO - real wheel +500px, PageDown +738px, scrollBy +500px (see scroll-lock-witness.json)",
+  "verdict": "announces modal, delivers non-modal. Defect = MC-06."
+ },
+ "school": {
+  "anchor": "9a0b52e6bcfd",
+  "declares": "role=\"dialog\" aria-modal=\"false\" (public/analytics-consent.js:141)",
+  "surface": "bottom sheet, left:50% bottom:max(18px,env(...)) width:min(760px,calc(100% - 28px)) (public/analytics-consent.js:52)",
+  "lock_attempted": "NO - no overflow toggle anywhere in public/analytics-consent.js",
+  "lock_works": "n/a, and correctly so: the page must stay scrollable or content behind a sheet called non-restricting is unreachable",
+  "verdict": "announces non-modal, is effectively modal - 100% of the dock covered at 390x844 and 375x667 (browser-matrix.json F6). Defect = MS-03, and it is about the covered dock, not about aria-modal being 'false'."
+ },
+ "why_this_matters": [
+  "It corrects my own earlier framing: I had described School's aria-modal=\"false\" as part of one accessibility gap. It is arguably the correct value for a sheet. The defect is that the sheet behaves modally while saying it does not.",
+  "It makes the two rows non-mergeable. A single 'fix consent a11y on both sites' instruction would produce the wrong edit on one of them: Cake needs html.mc-consent-open{overflow:hidden} plus honest modal semantics; School needs the dock cleared and the semantics left alone, or the surface made definitively modal.",
+  "It is a counter-example that strengthens MC-06 rather than repeating it: a site that does not attempt a lock is not thereby broken."
+ ],
+ "method": "read both sources (no inference from screenshots); Cake numbers from scroll-lock-witness.json and the 4-cell geometry probe at 025b9b2; School numbers from data/browser-matrix.json F6 at 9a0b52e6bcfd",
+ "independent_verification": "none yet"
+}

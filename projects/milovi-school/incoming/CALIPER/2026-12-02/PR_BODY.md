@@ -62,6 +62,19 @@ On that same `dist`, at 375×667 and 390×844: the dock is **100 % covered**, a 
 
 Both gates are green for sound reasons — one never loads `/`, the other never sets a phone viewport. MS-03 and MS-01 live in the intersection neither covers, which is MS-07's claim demonstrated rather than argued. It still does not substitute for a second reader: I wrote the probe and the report. It does remove the "the gate would have caught it" objection.
 
+### One defect class, checked on both halves
+The same suspicion — "is the consent panel really modal, and does it say so?" — was run against both sites instead of only the one where it was first noticed. The answer inverted:
+
+| | Cake `025b9b2` | School `9a0b52e` |
+|---|---|---|
+| declares | `aria-modal="true"` | `aria-modal="false"` |
+| surface | full-viewport overlay `inset:0` | bottom sheet `bottom:max(18px,…)` |
+| attempts a scroll lock | **yes** (`body{overflow:hidden}`) | **no** |
+| lock works | **no** — wheel +500, `PageDown` +738 | n/a, and correctly so |
+| verdict | **announces modal, delivers non-modal** (MC-06) | **announces non-modal, is effectively modal** — dock 100 % covered (MS-03) |
+
+Both sites are wrong, in opposite directions, and **neither fix can be copied from the other**. This also narrowed MS-03: `aria-modal="false"` is arguably the *correct* value for a non-blocking sheet, so the defect is that the sheet behaves modally while advertising otherwise — not that the attribute is wrong.
+
 ### Anchor drift (checked at the end of the pass)
 
 Both packages name a SHA; both were re-checked against live `main` before closing.
