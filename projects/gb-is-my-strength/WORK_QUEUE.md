@@ -307,3 +307,12 @@ Read in order, §AU–§AZ describe a single system rather than six findings. Ga
 - **Measurement trap, recorded:** reading only the first `ld+json` block per page gives 32 pages with crumbs; reading every block gives 42. The gap is exactly the 10 pages that keep their breadcrumb in a second block.
 - Fix (owner's decision): render a visible breadcrumb wherever a `BreadcrumbList` is emitted, or stop emitting the markup; and widen G78 to every route carrying breadcrumbs instead of two regexes.
 
+### P. Offline, the site tells the reader the page does not exist (§BG)
+
+- **The mechanism works and leads somewhere wrong.** `sw.js:18` sets `OFFLINE_FALLBACK = '/404.html'`, precaches it, and serves it (line 289) when the network fails and nothing is cached for the route. The file exists and is shipped as-is. Nothing in the chain is broken.
+- **What the reader is told:** «Страница не найдена. Возможно, ссылка устарела, материал был перемещён или адрес введён с ошибкой». Four claims, all false here — the page exists, the link is current, nothing moved, the address is right — and the true cause is never named: офлайн/offline/нет соединения appears **0 times**, `navigator.onLine` is never consulted. The three offered exits need the network; the Ctrl/⌘+K search hint reaches `js/search.js`, which lazy-loads Pagefind on demand.
+- **Not an edge case.** `CONTENT_CACHE_LIMIT = 30` routes. The book series alone total **36 parts** (nagornaya 5 + baptists 10 + hard-texts 6 + genesis-6 6 + pastor 9) — one series exceeds the entire offline cache, so serial reading reaches the fallback by design.
+- **The offline test never reads the page.** `sw-offline-browser-test.mjs` sets `context.setOffline(true)` and asserts `h1 === 'A07_OFFLINE_FALLBACK'` — the h1 of its own fixture, which replaces `/404.html`. `audit-pro.js` excludes `404.html` from eight rules as «always noindex».
+- **Form 34:** a check that verifies the mechanism delivered a page and never asks what the page says. §BD validated what is listed, §BE compared output to input, §BF tested a name instead of the thing — same spring, four faces.
+- Fix (owner's decision): give the service worker a dedicated offline page that says «вы офлайн, эта глава откроется при подключении», or branch the copy in `404.html` on `navigator.onLine`; and raise `CONTENT_CACHE_LIMIT` above the largest series, or cache whole series on entry.
+

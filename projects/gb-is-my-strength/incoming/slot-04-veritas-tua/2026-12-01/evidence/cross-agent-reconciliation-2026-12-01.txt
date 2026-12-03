@@ -3498,6 +3498,59 @@ BF7. REPRODUCE. evidence/breadcrumbs-markup-not-path.txt; gate 38 of verify-all.
      exit 1; claim the guard covers every page -> exit 1; make control D
      unsatisfiable -> exit 1.
 
-STATUS: verify-all.sh 40/40 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
-30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD, 37 §BE, 38 §BF. Product
-b3b054c31, 0 tracked changes.
+BG1. THE MECHANISM WORKS AND LEADS SOMEWHERE WRONG. sw.js:18 declares
+     OFFLINE_FALLBACK = '/404.html', includes it in PRECACHE_ASSETS, and serves it
+     at line 289 when the network fails and neither the exact nor the canonical
+     URL is cached. The file exists, copy-legacy-to-dist.js:39 ships it as-is, it
+     is precached. Nothing in the chain is broken.
+
+BG2. WHAT THE READER IS TOLD. «404 — Страница не найдена … Возможно, ссылка
+     устарела, материал был перемещён или адрес введён с ошибкой». Four claims,
+     all false in this scenario: the page exists, the link is current, nothing
+     moved, the address is right. The one true cause — no connection — is never
+     named: офлайн/offline/нет соединения/без подключения/нет сети appears 0
+     times, navigator.onLine is never consulted, no script branches on
+     connectivity. And the three offered exits (home, catalogue, three series)
+     need the network too; the Ctrl/⌘+K search hint leads to js/search.js, which
+     lazy-loads Pagefind on demand — unavailable offline.
+
+BG3. IT IS NOT AN EDGE CASE. CONTENT_CACHE_LIMIT = 30 (sw.js:63) routes kept for
+     offline reading. The book series alone, from data/series.json: nagornaya 5 +
+     russian-baptism 10 + hard-texts 6 + genesis-6 6 + pastor-series 9 = 36. One
+     series exceeds the whole offline cache, so any reader moving through a book
+     series serially reaches the fallback by design.
+
+BG4. THE OFFLINE TEST NEVER READS THE PAGE. sw-offline-browser-test.mjs is a real
+     browser test: it sets context.setOffline(true) and asserts the fallback is
+     delivered. But its assertion (line 281) is
+     assert.equal(await page.locator('h1').textContent(), 'A07_OFFLINE_FALLBACK')
+     — the h1 of the TEST FIXTURE, which replaces /404.html at line 113. It never
+     loads the real page or reads a word of it. audit-pro.js mentions 404.html 15
+     times and excludes it from eight rules (635, 667, 1932, 2079, 2170, 2363,
+     2529, 2200) as «always noindex, not participating».
+
+BG5. FORM 34. §BD validates what is listed; §BE compares output to input; §BF
+     tests for a name instead of the thing; §BG verifies that the mechanism
+     delivered a page and never asks what the page says. Same spring in all four:
+     the cheap check is chosen, and the cheap check coincides with what is never
+     checked. Here it costs more than usual — 404.html is the one page a reader is
+     guaranteed to see at the worst moment, and the one page no rule reads.
+
+BG6. WHAT THIS IS NOT. Not a defect of sw.js: network-first, then exact, then
+     canonical, then fallback is the intended strategy, in the right order. Not a
+     defect of 404.html as a 404: for a real typo the text is accurate and useful.
+     Not «the test is bad»: it tests service-worker behaviour, its own subject.
+     The defect is that one page serves two situations requiring opposite
+     messages, and nobody decided the second one needs a different message.
+
+BG7. REPRODUCE. evidence/offline-says-not-found.txt; gate 39 of verify-all.sh.
+     Controls: A the fallback exists, is precached and is served; B the page says
+     «не найдена» and never «офлайн» (recomputed from the text inside the control);
+     C the cache bound is smaller than one book series (30 < 36); D the offline
+     test asserts the fixture's h1 and never reads the real wording. Mutations:
+     replace the input with a fixed offline page -> exit 1; claim the cache bound
+     is adequate -> exit 1; claim a dedicated offline page exists -> exit 1.
+
+STATUS: verify-all.sh 41/41 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
+30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD, 37 §BE, 38 §BF, 39 §BG.
+Product b3b054c31, 0 tracked changes.

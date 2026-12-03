@@ -599,6 +599,19 @@ if have_product; then
     fi
 fi
 
+# 39. §BG: offline, an unvisited chapter falls back to 404.html — which tells the
+#     reader the page does not exist, the link is stale and the address may be
+#     wrong. The page exists; the reader is offline. The offline browser test
+#     asserts the fixture's own h1 and never reads the real page's wording.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/offline-says-not-found.py") >"$OUT" 2>&1; then
+        pass "offline-says-not-found (fallback works, says «не найдена» x2, «offline» x0)"
+    else
+        fail "offline-says-not-found (the fallback changed — re-read before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then
