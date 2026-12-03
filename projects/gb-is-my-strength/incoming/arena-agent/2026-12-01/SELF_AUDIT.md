@@ -483,3 +483,51 @@ stays a finding with a patch attached, for the owner to accept or reject.
 **Coverage note:** this raises my own §6 coverage claim. Four vacuous-success gates is a materially
 different picture from the "one defective gate" I reported at `434ef44`, and it is a defect in the
 *auditing apparatus itself*, which is the one place a self-audit is least likely to look.
+
+## 6-septies. I reproduced the vacuous-success defect in my own document writer, minutes after documenting it
+
+While adding P-6 to `STATE.md` I ran a helper that did this:
+
+```python
+m = re.search(r'(\| \*\*P-3b\*\*[^\n]*\n)', s)
+if not m:
+    idx = s.index('## 2.'); s = s[:idx] + ins + s[idx:]      # fallback branch
+open(p,'w').write(s)
+print("STATE.md: P-6 recorded")                              # unconditional
+```
+
+The regex **matched**, so the fallback never ran, so the insertion never happened — and the script
+printed `STATE.md: P-6 recorded` and exited 0. `grep -c "P-6"` returned 0. I had written a
+success message that was not conditioned on doing anything, which is §6-sexies verbatim, in my own
+tooling, four minutes after publishing §6-sexies.
+
+**This is instance five**, and the only one I caught within one turn:
+
+1. Product's `check-map-publication-status.js` — P-3b
+2. My `measure_wave8.py` — §6-quater
+3. This repo's audit gate — §6-quinquies
+4. This repo's structure + matrix gates — §6-sexies
+5. **My STATE.md writer — here**
+
+The fix I applied to my own script is the same three lines I prescribed for the repo's gates:
+
+```python
+assert 'P-6' in s, "insertion failed"
+assert len(s) > before, "nothing written"
+```
+
+### What this does to the argument
+
+It converts §6-sexies from an audit observation into a demonstrated failure mode. I asserted that
+"none of these scripts contains a wrong line" — that the defect is structural, not careless — and
+then produced a fresh instance of it while writing prose about it. That is the strongest available
+evidence that the shape is a default, not an oversight: it reappears under an author who is actively
+looking for it.
+
+It also weakens any reading of this package as a competent party auditing less competent parties. The
+first four instances were found *because* I went looking after the fifth nearly shipped. The only
+difference between my writer and the repo's gates is that mine had a `grep` run against it in the same
+turn.
+
+**Recommendation unchanged:** the repo-level patch stays unapplied (protected path, escalation §4). My
+own scripts now assert.

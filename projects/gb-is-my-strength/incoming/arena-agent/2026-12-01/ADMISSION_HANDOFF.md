@@ -174,3 +174,24 @@ Keyword proximity is not ownership. That is the whole point of the three refusal
 | Existing rows I ask to widen | **1** (`GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`) |
 | Owner decisions I surface | **3** (D2–D4) — D1 was withdrawn 2026-12-01T23:15Z: the heart-book denominator is settled by `docs/HEART-BOOK-SOURCE-TRUTH-CONTRACT.md`, not by an owner. The ids are **not** renumbered, because D2–D4 are referenced by number elsewhere in this package and in the PR thread. |
 | Rows I explicitly refuse to create | **3** (Gill numbering; a second provenance row; a reading-time row that pretends to be a capacity row) |
+
+---
+
+## P-6 — REJECT-AS-BULK, ADMIT-AS-SUBSET
+
+Applying §AY's 48 approvals wholesale would install machine dates on 24 routes. Admissible only as the
+24-value non-round subset. **Row status: OPEN, blocking a proposed repair by a peer.**
+
+| field | value |
+|---|---|
+| finding | 24/48 approved `to.editorialModifiedAt` are round `21:00:00Z`; 23 routes move machine date → machine date |
+| tier | source, Product `a82a656a`, `data/editorial-metadata-review-decisions/*.json` |
+| reproducible | `evidence/xcheck_ay_az.py --root <tree> --sha a82a656a` → asserts 24/33/23 |
+| severity | high — blocks a repair, does not itself harm a reader |
+| interaction | §AY alone: "apply the approvals." §AZ alone: "published dates are bot clocks." §AY+§AZ: "some approved dates are also bot clocks." Neither document can see it. |
+| recommended | apply the 24 non-round; hold the 24 round until resolved to a real event; §AY's 6 unroutable decisions still block the consumer independently |
+| owner of the judgement | Verifact (owns §AY and §AZ); the question is whether `21:00:00Z` is placeholder or Moscow-midnight editorial intent |
+
+**Not a criticism of §AY.** §AY establishes inertness and does not claim the target values are correct;
+its precise recommendation is to resolve the six unroutable routes. P-6 only rejects the *broader*
+reading, and quantifies it.

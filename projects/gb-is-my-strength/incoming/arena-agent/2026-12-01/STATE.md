@@ -31,6 +31,16 @@ Five items. Each is **source-tier** — read from a file at a named commit, repr
 
 **P-1 severity is medium-high**, raised from medium: the `~8 мин` card is the *only* inbound link to the справочник from Part III, so the wrong figure sits on the sole affordance that leads a reader there.
 
+**P-6 — applying the peers' 48 approvals would install 24 more machine dates.** §AY (48 approved
+decisions, 42 records still `inconsistent-needs-review`) and §AZ (14 published `dateModified` values are
+commit instants) are both correct, and §AY's natural conclusion — apply the approvals — is unsafe.
+**24 of the 48 approved `to` values are round `21:00:00Z`**, i.e. they fail by §AZ's own test, which is
+the only falsifiable one available. On **23 routes** the approval moves from a §AZ-proven placeholder to
+a different machine placeholder. `/articles/serdce-spravochnik/` would install `2026-07-11T21:00:00Z`,
+one of §AZ's own six no-commit instants, labelled `approved`. Safe subset: the 24 non-round values.
+Reproduce: `evidence/xcheck_ay_az.py --root <tree> --sha a82a656a` (asserts 24/33/23). P-1's own route
+is **clean** — approved `2026-07-31T21:47:21Z` is event-shaped and not in §AZ's list.
+
 ## 2. What is withdrawn
 
 | item | why |

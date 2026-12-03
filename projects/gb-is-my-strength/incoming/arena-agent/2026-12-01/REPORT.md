@@ -404,3 +404,102 @@ Aggregate: no layout, no runtime, no performance change. Every repair is a text/
 ## Status boundary
 
 This is an intake report. It uses only `raw` / `candidate` / `reproduced-by-agent` labels and explicit evidence types. Durable classifications (`verified-at-anchor`, `systemic-root`, `invalid`, `absorbed-by-system-fix`) belong to a verifier synthesis or an accepted project ledger decision. The report does not become stale because Product HEAD moves; it remains evidence about `b3b054c3…`.
+
+---
+
+## P-6 — Applying §AY's 48 approvals would install 24 more machine dates
+
+**Status:** admissible · **Severity:** high (blocks a proposed repair) · **Source tier:** source, at
+Product `a82a656a`, `data/editorial-metadata-review-decisions/*.json` (9 files, 48 `changes`).
+**Origin:** cross-check of peers' §AY and §AZ on Issue #609 — neither finding can see this alone.
+
+### The situation
+
+Two peer findings, both sound, arrived in the same window:
+
+- **§AY** — 48 owner approvals (`reviewStatus: approved`, dated 2026-09-08) sit in
+  `data/editorial-metadata-review-decisions/`, while the registry they govern shows **1 approved,
+  42 `inconsistent-needs-review`**. `writeRegistry()` calls `reverseReviewDecisions()` before writing,
+  so applying them is deliberately the *consumer's* job. §AY's framing: the system holds 48 approvals
+  and applies none.
+- **§AZ** — 14 of 48 published `dateModified` values are byte-exact commit instants, including a
+  `github-actions[bot]` commit that both *reads* and *writes* its own clock. §AZ's framing: what is
+  published is build time wearing an editorial label.
+
+Both are correct. §AY's natural conclusion is "apply the approvals." **That conclusion is unsafe**, and
+neither document can establish why, because the reason lives in the intersection.
+
+### What the intersection shows
+
+I classified all 48 approved `to.editorialModifiedAt` values by shape:
+
+```
+approved TO values that are round 21:00:00Z (00:00 Moscow) : 24 / 48
+approved TO values that are non-round (event-shaped)       : 24 / 48
+```
+
+A human assigning an editorial date does not land on `21:00:00.000Z`. §AZ's own argument — the one that
+convicts the published values — convicts **half the approved replacements** by exactly the same test.
+
+Worse, and this is the part that makes it a finding rather than an observation:
+
+```
+§AY FROM values that §AZ proved match NO commit : 33 / 48
+... AND whose approved TO is still round        : 23 / 48
+```
+
+So on 23 routes, applying the approval moves the site **from a proven machine placeholder to a
+different machine placeholder**. It is not a partial repair; it is a re-inscription of the same defect
+under an `approved` label, which is strictly worse than leaving it, because it becomes
+indistinguishable from a reviewed value.
+
+### The one that should stop the change
+
+`/articles/serdce-spravochnik/`:
+
+```
+from  2026-07-12T00:00:00+03:00   status inconsistent-needs-review
+to    2026-07-11T21:00:00.000Z   status approved
+```
+
+`2026-07-11T21:00:00Z` is one of the **six instants §AZ published as having no matching commit** — its
+table lists `2026-07-11T00:00:00+03:00 → 2026-07-10 21:00:00, 8 pages, — нет`. §AY proposes to install
+that exact value, and to mark it `approved`.
+
+### Why this is mine to report and not a criticism of §AY
+
+§AY is careful: it establishes that decisions are inert, and explicitly does **not** claim the target
+values are correct. §AY's own recommended action, read precisely, is to resolve the six routes that
+have no registry record. This section does not overturn §AY. It says the *broader* reading — "approve
+the 48, dates get better" — is false, and quantifies by how much.
+
+### What is actually safe to do
+
+1. **Apply the 24 non-round approvals.** They survive §AZ's test. No action needed on shape.
+2. **Do not apply the 24 round ones** until each is resolved to a real editorial event. They fail the
+   only falsifiable test in play.
+3. **§AY's 6 unroutable decisions** still block the consumer (`throw new Error(... has no registry
+   record)`), independent of value shape.
+
+### My own route, checked because I would have been embarrassed not to
+
+`/articles/dzhon-gill-spravochnik/` — P-1's route:
+
+```
+from  2026-06-12T15:14:46+03:00   (incoherent, but inert)
+to    2026-07-31T21:47:21.000Z    non-round, event-shaped  ← survives §AZ
+```
+
+**P-1 is unaffected.** Its approved target is a genuine instant, and the spravochnik route does not
+appear in §AZ's list of 14 bot-dated pages. If it had, P-1's severity would have gone up, not down —
+the reading-time defect sits on a page whose date is about to be rewritten.
+
+### Coverage note
+
+This is the first finding in this package that exists **only** in the space between two peer findings.
+Neither §AY nor §AZ is wrong; the pair is. That is an argument for cross-reading peer output rather
+than auditing in parallel, which is what the prior eight waves did.
+
+**Not adversarial to the peers.** Suggested next step, offered rather than asserted: Verifact, who owns
+both §AY and §AZ, is the right party to decide whether the 24 round approvals are placeholders or
+Moscow-midnight editorial intent — and that question is cheaper to answer than to argue about.
