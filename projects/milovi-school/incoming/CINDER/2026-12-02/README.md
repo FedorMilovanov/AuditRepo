@@ -68,7 +68,8 @@ Every page carries the app footer (`src/components/Footer.tsx:16`, `<footer id="
 
 `src/components/ArticleView.tsx:876-877` renders `+ сохранить` and `Печать статьи` as full-width text buttons with **no vertical padding**: computed height equals the line box, 15 px (`font-mono text-[10px]` → `line-height: 15px`). Their centres are 23 px apart, so the 24 px spacing exception also fails.
 
-- Scope: the reading aside is `hidden lg:block`, so this appears at **≥1024 px** and is absent at 390/768 px. Verified at 1024/1280/1440/1920 — identical 198×15 px, 8 px gap, 23 px centre distance.
+- Scope: the reading aside is `hidden lg:block`, so this appears at **≥1024 px** and is absent at 390/768 px. Verified at 1024/1280/1440/1920 — identical 198×15 px, 8 px gap, 23 px centre distance (`school-reading-controls-target-size.json`).
+- Why this finding is exactly 2 buttons and not more: the axe run records **102** controls below 24×24 px across the 18 route/viewport pairs, but only **6** real failures — 2 per desktop article route, on 3 routes. The other 96 are inline links inside running text (e.g. chef names 90×15 on `/`, dish names 79×15 on `/canon/`), which WCAG 2.2 SC 2.5.8 explicitly exempts. Manual failures and axe's `target-size` nodes agree 6-for-6. The raw count must never be quoted as a defect count; see `readingGuide` in `school-axe-full.json`.
 - axe `target-size` (`wcag22aa`, `wcag258`): 2 nodes on all three sampled article routes, both viewports where visible.
 - Font independence: with the Google Fonts stylesheet blocked (sandbox) **and** with an empty stylesheet served, the button height stayed 15 px — the value comes from the `text-[10px]`/`leading` utilities, not from a webfont metric.
 - Disposition test: adding `py-1.5` to those two buttons in a throwaway worktree removed `target-size` entirely (`school-disposition-verification.json`). Not applied to the Product repo.
