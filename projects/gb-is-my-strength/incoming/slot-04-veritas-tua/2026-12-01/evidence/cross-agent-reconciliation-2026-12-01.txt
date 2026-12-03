@@ -3781,3 +3781,73 @@ BK8. REPRODUCE. evidence/skip-link-one-layout-only.txt; gate 43 of verify-all.sh
 STATUS: verify-all.sh 45/45 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
 30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD, 37 §BE, 38 §BF, 39 §BG,
 40 §BH, 41 §BI, 42 §BJ, 43 §BK. Product b3b054c31, 0 tracked changes.
+
+§BL — THE DELIVERED LAYER vs THE FILE THE CHECKS READ
+=====================================================
+
+BL1. WHAT WAS MEASURED FIRST. migration/page-ownership.json declares 114 routes;
+     113 are `owner: "astro"`. scripts/copy-legacy-to-dist.js skips every
+     astro-owned route (shouldSkipLegacyFile, line 151). deploy.yml publishes
+     `path: dist` (line 444). So none of the 52 root `index.html` copies reaches
+     dist. The one shadow actually copied is /konfessii/russkij-baptizm/_app/
+     (owner: built-app, status: copy-as-built-asset) — a compiled app, not a page.
+
+BL2. THE PRODUCT SAYS SO ITSELF, IN GATES IT RUNS. scripts/check-mdx-html-parity.js
+     (behind `npm run content:parity`): «MDX and root legacy HTML are reference
+     representations … Comparing two reference copies cannot prove production
+     parity.» audit-pro.js walks the ROOT, keeps 'dist' in skipDirs (line 125),
+     and its own header calls its subject «source-shadow contracts».
+
+BL3. WHAT THAT DID TO §BJ. §BJ counted 20 content images with alt="" on the shadow.
+     On the delivered layer (113 pages + transitive local .astro imports, 3218
+     files): 309 <img>, 0 without alt, 56 Yandex counter, 21 content images with
+     alt="". The ten §BJ called «delivered»: /articles/krajne-li-isporcheno-serdce/
+     5 in shadow / 0 in source; /articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/
+     5 in shadow / 0 in source. KrajneBody.astro holds 19 images, all 19 with alt.
+     The other 10 are on /audit/atlas-preview/, which is not a registered route.
+
+BL4. WHAT THAT DID TO §BK — AND WHERE §BK WAS RIGHT ANYWAY. The five pages §BK
+     reported without <main> all have one in the delivered source: karty/index.astro
+     (<KartyMain> inside <main>), IshodMap.astro (`<main class="map-document">`),
+     Baptizm3DBody.astro (`<main id="main-content" class="stage">`), AtlasBody.astro
+     (`<main class="atlas-main">`). 0 of 113 delivered routes lack <main>.
+     The skip link, however, is still absent on 14 delivered pages — and §BK
+     mis-scored one of them: /karty/avraam/ HAS a skip link, AvraamMap.astro:14,
+     `<a class="map-skip-link" data-map-skip-link href="#stage">` with its own
+     :focus-visible. §BK looked only for the class `skip-link`. A fifteenth address
+     appeared: /app/ (src/pages/app/index.astro). Total: 99 with, 14 without.
+
+BL5. A CONTRADICTION INSIDE THE DELIVERED COMPONENT. ChtoBibliyaBody.astro:117–118 —
+     two siblings in one «Читайте также» block: the first carries
+     alt="Иллюстрация к статье «Крайне ли испорчено сердце»", the second alt="".
+     Same presentation, same role, two opposite answers; both images carry link text,
+     so neither is decorative. Same class as §BJ, first time in a file that ships.
+
+BL6. WHAT THIS IS NOT. Not «the shadows are harmful»: 52 files are the documented
+     strangler layer and skipping them is deliberate. Not «§BJ/§BK were wrong»: their
+     arithmetic was right, their premise about the layer was not. Not a repeat of
+     §AW/§AR, which established the shadow is not delivered and measured asset
+     revisions and word counts; this measures what it means for the checks themselves
+     and re-computes two published results.
+
+BL7. FORM 39. §BD checked a list instead of the thing; §BE compared output to input;
+     §BF tested a name; §BG did not read what it served; §BH asserted a falsehood
+     about itself; §BI kept a rule whose condition went false; §BJ read the value it
+     policed as proof; §BK showed the shell does not inherit. §BL: the instrument and
+     the subject drifted apart, and neither is wrong — they stopped being the same
+     thing. The gates check a copy; the reader gets the original; both are honest and
+     diverge silently. The product already knows this and writes it in two gates, but
+     the knowledge lives in comments, not in scope.
+
+BL8. REPRODUCE. evidence/delivered-layer-is-not-the-file.txt; gate 44.
+     Controls: A the delivered layer is measurable (309 imgs, 113 pages, 0 without
+     <main>); B no hand-written shadow ships (52 astro-skipped + 1 built-asset = 53,
+     0 pages copied); C §BJ's 20 empty-alt images are 0 in delivered sources;
+     D the contradiction survives in the delivered component (1 page);
+     E the pipeline documents the split itself. Mutations: owner stops being astro ->
+     exit 1 (A, B, D); the shadow's empty alt is declared delivered -> exit 1 (C, 20->2);
+     the delivered layer is blanked -> exit 1 (A, D).
+
+STATUS: verify-all.sh 46/46 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
+30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD, 37 §BE, 38 §BF, 39 §BG,
+40 §BH, 41 §BI, 42 §BJ, 43 §BK, 44 §BL. Product b3b054c31, 0 tracked changes.

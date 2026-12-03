@@ -1,0 +1,63 @@
+THE DELIVERED LAYER vs THE FILE THE CHECKS READ
+  routes in migration/page-ownership.json        : 114
+    owner: astro (built, and what ships)         : 113
+  root index.html 'shadows' in the tree          : 53
+    skipped by copy-legacy-to-dist.js            : 52
+    actually copied to dist (hand-written page)  : 0
+    declared copy-as-built-asset (not a page)    : 1 ['/konfessii/russkij-baptizm/_app/']
+  deploy.yml publishes 'dist'                    : True
+  delivered pages measured (source + components) : 113
+    component files pulled in                   : 3218
+
+1. alt, ON THE LAYER THAT SHIPS vs ON THE SHADOW
+                                       delivered    shadow
+  <img> elements                             309       421
+    without an alt attribute                   0         0
+    Yandex counter (alt="" is right)          56        29
+    content images with alt=""                21        12
+
+2. §BJ's ten 'delivered' empty-alt images, re-measured
+  route                                                    in shadow  ships?  in source
+  /articles/krajne-li-isporcheno-serdce/                           5     yes          0
+  /articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/           5     yes          0
+  /audit/atlas-preview/                                           10      no          0
+
+3. skip link and <main>, measured on the delivered layer (§BK)
+  delivered pages with a skip link               : 99
+    the classes it is rendered with              : ['skip-link']
+  delivered pages with NO skip link              : 14
+      /app/                              <main>=yes
+      /karty/                            <main>=yes
+      /karty/early-church/               <main>=yes
+      /karty/ishod/                      <main>=yes
+      /karty/maccabim/                   <main>=yes
+      /karty/melachim/                   <main>=yes
+      /karty/pavel/                      <main>=yes
+      /karty/revelation/                 <main>=yes
+      /karty/shoftim/                    <main>=yes
+      /karty/shvatim/                    <main>=yes
+      /karty/yeshua/                     <main>=yes
+      /konfessii/                        <main>=yes
+      /konfessii/russkij-baptizm/        <main>=yes
+      /map/                              <main>=yes
+  delivered pages with NO <main>                 : 0  
+
+4. §BK's measure, on the shadow, for comparison
+  shadow pages with NO skip link                 : 14
+  shadow pages with NO <main>                    : 5  ['/karty/', '/karty/avraam/', '/karty/ishod/', '/konfessii/russkij-baptizm/', '/map/']
+
+5. A contradiction that IS in the delivered component
+  pages whose 'related articles' blocks mix filled and empty alt : 1
+      /articles/chto-bibliya-nazyvaet-serdcem/ filled=1 empty=1
+
+6. What the pipeline says about its own corpora
+  check-mdx-html-parity.js: "root legacy HTML are reference representations" : True
+  audit-pro.js skips 'dist' when it walks       : True
+  audit-pro.js calls its subject 'source-shadow contracts' : True
+  copy-legacy-to-dist.js has shouldSkipLegacyFile : True
+
+control A — the delivered layer is measurable, not empty : OK (309 imgs, 113 pages)
+control B — no hand-written shadow ships (every one is registry-owned) : OK (52 astro-skipped + 1 built-asset = 53; 0 pages copied)
+control C — §BJ's 20 empty-alt images are 0 in the delivered sources : OK (shadow 20, delivered 0)
+control D — the contradiction survives in the delivered component : OK (1 page(s))
+control E — the pipeline documents the split itself : OK

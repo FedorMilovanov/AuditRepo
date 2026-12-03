@@ -666,6 +666,23 @@ if have_product; then
     fi
 fi
 
+# 44. §BL: 113 of 114 routes are `owner: astro`; copy-legacy-to-dist.js skips
+#     every one of them and deploy.yml ships `dist`. So the 52 root index.html
+#     files are shadows — and audit-pro.js, the tree-wide HTML checker, walks the
+#     root with `dist` in skipDirs and calls its own subject "source-shadow
+#     contracts". The repo says the same thing in check-mdx-html-parity.js:
+#     "root legacy HTML are reference representations". Measured on the layer that
+#     ships instead: §BJ's 20 empty-alt images are 0 (10 of them were never
+#     delivered), and §BK's "5 pages with no <main>" is 0 (all 14 have <main>).
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/delivered-layer-is-not-the-file.py") >"$OUT" 2>&1; then
+        pass "delivered-layer-is-not-the-file (113 astro routes; 52 shadows ship none; §BJ 20->0, §BK 5->0)"
+    else
+        fail "delivered-layer-is-not-the-file (the shadow/delivered split changed — re-read before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

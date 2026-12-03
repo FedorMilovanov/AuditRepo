@@ -46,6 +46,7 @@ RESULT: all runnable checks passed, 0 skipped
 | **правило есть, а выполняется на нуле страниц** | `REPORT.md` §BI → `python3 evidence/gate-reaches-zero-pages.py` (гейт 41) |
 | **пустой `alt` объявлен декоративным без проверки** | `REPORT.md` §BJ → `python3 evidence/alt-empty-is-not-decorative.py` (гейт 42) |
 | **пропуск к содержимому есть в одной оболочке из двух** | `REPORT.md` §BK → `python3 evidence/skip-link-one-layout-only.py` (гейт 43) |
+| **все HTML-проверки читают копию, которую читатель не получает** | `REPORT.md` §BL → `python3 evidence/delivered-layer-is-not-the-file.py` (гейт 44) |
 | что именно предложено по каждому пункту | `D-1-D-11-master-disposition.md` |
 | главную находку (25 стихов) | `REPORT.md` §D-1, затем `evidence/red-team-fixtures.txt` |
 | воспроизвести числа | `evidence/surface-glyph-scan.py` + прогон из корня Product |
