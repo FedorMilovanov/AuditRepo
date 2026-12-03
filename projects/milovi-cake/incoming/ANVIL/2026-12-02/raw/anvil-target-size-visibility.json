@@ -1,0 +1,338 @@
+{
+ "anchor": "025b9b2 local _site",
+ "question": "sub-44px controls in the first viewport, split by real visibility and by closed-overlay ancestry",
+ "runs": [
+  {
+   "viewport": "390x844",
+   "rawCount": 11,
+   "visibleCount": 8,
+   "hiddenCount": 3,
+   "visible": [
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "header-logo",
+     "w": 176,
+     "h": 38,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Milovi Cakeчастный кондитер · СПб"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "btn-hero-messenger.btn-hero-wa",
+     "w": 38,
+     "h": 40,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Написать в WhatsApp"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "btn-hero-messenger.btn-hero-tg",
+     "w": 38,
+     "h": 40,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Написать в Telegram"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "btn-hero-messenger.btn-hero-max",
+     "w": 38,
+     "h": 40,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Написать в MAX"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "hero-trust-badge",
+     "w": 84,
+     "h": 19,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Яндекс Карты: рейтинг 4.8 из 5"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "hero-trust-badge",
+     "w": 98,
+     "h": 19,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Google Maps: рейтинг 4.7 из 5"
+    },
+    {
+     "tag": "button",
+     "id": null,
+     "cls": "mc-consent-close",
+     "w": 38,
+     "h": 38,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Закрыть настройки конфиденциальнос"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "",
+     "w": 185,
+     "h": 19,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "политике конфиденциальности"
+    }
+   ],
+   "hiddenByAncestor": [
+    {
+     "cls": "lightbox-close",
+     "w": 110,
+     "h": 38,
+     "hiddenBy": ".lightbox-close",
+     "vis": false
+    },
+    {
+     "cls": "lb-x",
+     "w": 22,
+     "h": 22,
+     "hiddenBy": "#lbX.lb-x",
+     "vis": false
+    },
+    {
+     "cls": "cart-step.active",
+     "w": 42,
+     "h": 46,
+     "hiddenBy": "#cartDrawer.cart-drawer",
+     "vis": false
+    }
+   ]
+  },
+  {
+   "viewport": "769x900",
+   "rawCount": 21,
+   "visibleCount": 17,
+   "hiddenCount": 4,
+   "visible": [
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "header-logo",
+     "w": 176,
+     "h": 38,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Milovi Cakeчастный кондитер · СПб"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "",
+     "w": 38,
+     "h": 18,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "О нас"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "",
+     "w": 51,
+     "h": 18,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Каталог"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "",
+     "w": 49,
+     "h": 18,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Галерея"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "",
+     "w": 60,
+     "h": 18,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Начинки"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "",
+     "w": 49,
+     "h": 18,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Отзывы"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "",
+     "w": 62,
+     "h": 18,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Контакты"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "header-order.ripple-wrap",
+     "w": 91,
+     "h": 36,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Заказать"
+    },
+    {
+     "tag": "button",
+     "id": "themeToggleBtn",
+     "cls": "theme-toggle",
+     "w": 32,
+     "h": 32,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Включить тёмную тему"
+    },
+    {
+     "tag": "button",
+     "id": "cartBtn",
+     "cls": "header-cart-btn",
+     "w": 34,
+     "h": 30,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Корзина"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "btn-hero-messenger.btn-hero-wa",
+     "w": 40,
+     "h": 40,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Написать в WhatsApp"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "btn-hero-messenger.btn-hero-tg",
+     "w": 40,
+     "h": 40,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Написать в Telegram"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "btn-hero-messenger.btn-hero-max",
+     "w": 40,
+     "h": 40,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Написать в MAX"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "hero-trust-badge",
+     "w": 121,
+     "h": 34,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Яндекс Карты: рейтинг 4.8 из 5"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "hero-trust-badge",
+     "w": 117,
+     "h": 34,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Google Maps: рейтинг 4.7 из 5"
+    },
+    {
+     "tag": "button",
+     "id": null,
+     "cls": "mc-consent-close",
+     "w": 38,
+     "h": 38,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "Закрыть настройки конфиденциальнос"
+    },
+    {
+     "tag": "a",
+     "id": null,
+     "cls": "",
+     "w": 188,
+     "h": 20,
+     "checkVisibility": true,
+     "hiddenBy": null,
+     "label": "политике конфиденциальности"
+    }
+   ],
+   "hiddenByAncestor": [
+    {
+     "cls": "lightbox-close",
+     "w": 110,
+     "h": 38,
+     "hiddenBy": ".lightbox-close",
+     "vis": false
+    },
+    {
+     "cls": "reviews-modal-close",
+     "w": 38,
+     "h": 38,
+     "hiddenBy": ".reviews-modal-close",
+     "vis": false
+    },
+    {
+     "cls": "lb-x",
+     "w": 22,
+     "h": 22,
+     "hiddenBy": "#lbX.lb-x",
+     "vis": false
+    },
+    {
+     "cls": "cart-step.active",
+     "w": 42,
+     "h": 46,
+     "hiddenBy": "#cartDrawer.cart-drawer",
+     "vis": false
+    }
+   ]
+  }
+ ],
+ "privacyCulprit": {
+  "before": {
+   "docSW": 390,
+   "iw": 390
+  },
+  "after": {
+   "docSW": 714,
+   "overflow": 324
+  },
+  "candidates": [],
+  "bodyWidth": "390px",
+  "htmlScrollW": 390
+ }
+}
