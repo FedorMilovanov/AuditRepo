@@ -1,0 +1,31 @@
+{
+ "purpose": "Closes the one gap both independent reviewers named as unmeasured: touch scrolling. ANVIL said 'touch scrolling was not measured (headless wheel and keyboard only; touch-action computes to auto on html, and the 16 group-B pages carry overscroll-behavior-y:none, so finger and wheel may diverge there)'. Measured here.",
+ "method": "CDP Input.dispatchTouchEvent, 10 touchMove steps of 40 px from y=600 at 390x844, isMobile/hasTouch context, Chromium 153, page anchored at scrollY=0 so baseline and fixed runs start identically. Variant D applied exactly as ANVIL specifies: html.mc-consent-open{overflow:hidden} plus the class mirrored onto <html>.",
+ "results": {
+  "group_A_svadebnye_torty": {
+   "baseline_touch_delta_px": 385,
+   "with_variant_D": 0,
+   "under_finger": "P.mc-consent-text — the touch starts on the dialog's own text, so this is the worst case: a finger on the modal still drags the page behind it"
+  },
+  "group_B_gatchina": {
+   "baseline_touch_delta_px": 385,
+   "with_variant_D": 0,
+   "under_finger": "A. (the overlay link)"
+  },
+  "group_B_prigorody_index": {
+   "baseline_touch_delta_px": 0,
+   "with_variant_D": 0,
+   "note": "wheel is also 0 here (overscroll-behavior-y:none, mc-2026.css:582) but PageDown is +612 — so this page is broken for keyboard and inert for wheel/touch. Confirms ANVIL's boundary observation rather than contradicting it."
+  },
+  "group_C_gallery": {
+   "baseline_touch_delta_px": 0,
+   "with_variant_D": 0,
+   "note": "lock legitimately holds here; variant D changes nothing, as expected"
+  }
+ },
+ "verdict": "Touch diverges from wheel exactly where ANVIL predicted, and in the harsher direction: on /prigorody/gatchina/ the wheel moves the page +500 and a finger moves it +385. Variant D fixes both to 0 on every page measured, so ANVIL's proposed fix is sufficient for touch as well as wheel and keyboard — no additional rule is needed for touch-action or overscroll-behavior.",
+ "a_methodological_error_I_made_and_corrected": "My first touch run reported 0 on /prigorody/gatchina/ and I nearly recorded 'touch does not scroll there'. It was an artefact: the run reached scrollY=844 before the touch, so there was nowhere left to scroll and the drag was pinned by the scroll limit, not by any lock. Re-run with both arms anchored at scrollY=0, the same page moves +385. Baseline and fixed runs must start from the same scroll position or the comparison measures the scroll ceiling instead of the lock.",
+ "what_this_settles": "MC-06 is now measured on all three input modalities: wheel, keyboard, touch. The defect is present on two of the three on group A and B, absent on group C, and ANVIL's variant D zeroes all of them.",
+ "what_remains_unmeasured": "Multi-touch/pinch, iOS Safari's rubber-band behaviour, and real-device momentum scrolling. This is emulated touch in Chromium, which is the same engine class as the rest of the package's numbers - it is not an iOS measurement and I am not claiming one.",
+ "independent_verification": "none for this specific run (single witness), but it closes a gap named by ANVIL, and its result agrees with the mechanism both reviewers established."
+}

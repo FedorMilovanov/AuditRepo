@@ -157,6 +157,10 @@ Six things they corrected, in descending order of how much they would have cost 
 5. **The test census was too narrow.** 26 recursive specs and 23 `test_*.py` contracts, not 24 — and the suite *does* own the assertion one component over (`cart-accessibility.spec.js:356`, `video-posters.spec.js:921`). So the consent gap is a coverage omission, not a missing technique.
 6. **The class has a working second consumer** (`v20-fixes.css:606-607`, nav hiding on 17 pages), so my withdrawn `html.mc-consent-open` proposal was doubly wrong.
 
+**Touch, the gap both reviewers left open, is now measured — and it is worse than the wheel.** CDP touch drags at 390×844, both arms anchored at `scrollY=0`: `/svadebnye-torty/` **+385 px**, `/prigorody/gatchina/` **+385 px**; `/prigorody/` and `/gallery/` 0 (pinned by `overscroll-behavior` and by a legitimate lock, respectively). The worst detail is *where the finger lands*: on `/svadebnye-torty/` the element under the touch point is `P.mc-consent-text` — a finger on the dialog's own text still drags the page behind it. Variant (d) takes all of them to **0**, so it needs no extra `touch-action` or `overscroll-behavior` rule. Witness: `data/touch-scroll-witness.json`.
+
+**A method error I made and corrected in the same pass:** my first touch run reported 0 on `/prigorody/gatchina/` and I nearly wrote "touch does not scroll there". The run had already reached `scrollY=844`, so the drag was pinned by the scroll ceiling, not by a lock. Re-run with both arms at zero, the same page moves +385. Baseline and fixed arms must start at the same scroll position or the comparison measures the ceiling instead of the lock.
+
 **Their fix beats mine.** Variant (d): keep the class on `body`, mirror it onto `<html>`, add `html.mc-consent-open{overflow:hidden}` in both delivery paths. Wheel 0, `PageDown` 0, no scroll restore needed, `body` stays `static`, nav rule keeps working. My `position:fixed` variant works but leaves the page at 0 after close — they reproduced that (600 → 0, doc 14 374 → 844).
 
 ## 4. Reviewed and *not* raised (to keep the matrix clean)
