@@ -69,7 +69,7 @@
 
 ## 6. Доказательства
 
-`README.md`, `IDENTITY.md`, `REPORT.md`, `product-head.txt`; JSON: `school-dependency-security.json`, `school-route-matrix.json`, `school-lighthouse.json`, `school-axe-target-size.json`, `school-axe-full.json`, `school-wcag-theme-axe.json`, `school-reading-controls-target-size.json`, `school-landmark-census.json`, `school-landmark-dom.json`, `school-canon-accessible-names.json`, `school-disposition-verification.json`, `school-home-reveal-contrast-noise.json`, `school-home-contrast-settled.json`, `school-axe-gate-blindness.json`, `school-label-in-name-census.json`; скриншот `shots/school-article-reading-controls-1440.png`.
+`README.md`, `IDENTITY.md`, `REPORT.md`, `product-head.txt`; JSON: `school-dependency-security.json`, `school-route-matrix.json`, `school-lighthouse.json`, `school-axe-target-size.json`, `school-axe-full.json`, `school-wcag-theme-axe.json`, `school-reading-controls-target-size.json`, `school-landmark-census.json`, `school-landmark-dom.json`, `school-canon-accessible-names.json`, `school-disposition-verification.json`, `school-home-reveal-contrast-noise.json`, `school-home-contrast-settled.json`, `school-axe-gate-blindness.json`, `school-label-in-name-census.json`, `school-class-guard-census.json` (калибровка наивного класс-гейта — как доказательство ложных срабатываний, а не список находок); скриншот `shots/school-article-reading-controls-1440.png`.
 
 ## 7. Не проверено
 

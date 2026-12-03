@@ -151,7 +151,7 @@ Do not:
 ## 6. Saved evidence
 
 `README.md` (this file), `IDENTITY.md`, `REPORT.md` (Russian), `product-head.txt`, and:
-`school-dependency-security.json`, `school-route-matrix.json`, `school-lighthouse.json`, `school-axe-target-size.json`, `school-axe-full.json`, `school-wcag-theme-axe.json`, `school-reading-controls-target-size.json`, `school-landmark-census.json`, `school-landmark-dom.json`, `school-canon-accessible-names.json`, `school-disposition-verification.json`, `school-home-reveal-contrast-noise.json`, `school-home-contrast-settled.json`, `school-axe-gate-blindness.json`, `school-label-in-name-census.json`, `shots/school-article-reading-controls-1440.png`.
+`school-dependency-security.json`, `school-route-matrix.json`, `school-lighthouse.json`, `school-axe-target-size.json`, `school-axe-full.json`, `school-wcag-theme-axe.json`, `school-reading-controls-target-size.json`, `school-landmark-census.json`, `school-landmark-dom.json`, `school-canon-accessible-names.json`, `school-disposition-verification.json`, `school-home-reveal-contrast-noise.json`, `school-home-contrast-settled.json`, `school-axe-gate-blindness.json`, `school-label-in-name-census.json`, `school-class-guard-census.json` (naive class-guard calibration — kept as false-positive evidence, not a findings list), `shots/school-article-reading-controls-1440.png`.
 
 ## 7. Not verified
 
