@@ -450,6 +450,22 @@ def check_handoff_matches_evidence(errors):
                 fail(f'claim-markers.json does not cover the rows that have no line '
                      f'numbers: {gap}', errors)
 
+    bp_path = HERE / 'branch-position.json'
+    if not bp_path.is_file():
+        fail('branch-position.json: missing, so "ahead / behind" is quoted from memory '
+             'again', errors)
+    else:
+        bp = json.loads(bp_path.read_text(encoding='utf-8'))
+        for label, text in (('HANDOFF.md', h), ('REPORT.md',
+                                                (INTAKE / 'REPORT.md').read_text(encoding='utf-8'))):
+            line = next((ln for ln in text.splitlines() if 'ahead / behind' in ln), '')
+            if not line:
+                fail(f'{label}: no "ahead / behind" line at all', errors)
+                continue
+            if not (has_number(line, bp.get('ahead')) and has_number(line, bp.get('behind'))):
+                fail(f'{label}: ahead / behind disagrees with branch-position.json '
+                     f"({bp.get('ahead')} / {bp.get('behind')})", errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None
