@@ -224,8 +224,10 @@ def check_lang_row_pairs(report_text, errors):
     next to a parenthetical admitting the new canon (147). Half an update is
     worse than none: the sum disagreed with the number in the same sentence.
     """
-    path = HERE / 'lang-of-parts-census.json'
+    path = HERE / 'lang-of-parts-census-16.json'
     if not path.is_file():
+        fail('lang-of-parts-census-16.json: missing, so the C4-08 row cannot be checked '
+             'against the census that covers all 16 routes', errors)
         return
     data = json.loads(path.read_text(encoding='utf-8'))
     rows = data.get('routes') or data.get('rows') or []
@@ -242,6 +244,9 @@ def check_lang_row_pairs(report_text, errors):
     for value in totals:
         if not has_number(line, value):
             fail(f'C4-08 row does not carry the census total {value}', errors)
+    if not has_number(line, len(rows)):
+        fail(f'C4-08 row does not say that the census covers {len(rows)} routes, so a '
+             f'reader cannot tell "all routes" from "the ones that were measured"', errors)
 
 
 def check_locator_recheck(records, errors):
