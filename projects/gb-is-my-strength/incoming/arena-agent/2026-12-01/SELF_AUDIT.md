@@ -86,7 +86,7 @@ Full detail in `RECONCILIATION.md`. Summary of what changed **because of** the p
 
 ## 6-quater. I fixed the vacuous-success defect in my own script first
 
-I spent most of this session documenting a specific failure shape in Product's gates: **a check that reports success while examining the wrong or empty set.** P-3b is the sharpest instance — `check-map-publication-status.js:41` skips every map whose built page is absent, so against the committed repo it examines **zero** maps and prints `✅ consistent`, exit 0.
+I spent most of this session documenting a specific failure shape in Product's gates: **a check that reports success while examining the wrong or empty set.** P-3b is the sharpest instance — `check-map-publication-status.js:41` skips every map whose built page is absent, so a tree missing those pages is audited as consistent. **Correction (Verifact, reproduced):** "examines **zero** maps" was false for the committed tree. At `a82a656a` there are 11 `karty/*/route.json` and **10** `karty/*/index.html`, so the guard examines **10 of 11** and skips only `karty/nachalo`. The "zero" came from my own `tar` extraction, whose wildcard `*/karty/*/route.json` did not match `karty/*/index.html` — I measured my incomplete copy and reported it as the repo. The defect is real (a tree with no built pages passes), but the *observation* was an artifact.
 
 Then I looked at `measure_wave8.py`, the script that produced the table whose retraction dominates this report. It had **zero** provenance assertions. Its anchor — `b3b054c3` — lived in a docstring comment, and nothing verified that the directory it measured had anything to do with that commit.
 
@@ -453,7 +453,7 @@ right up until the moment it isn't.
 
 Every instance has the identical shape, and the shape now has **four** members:
 
-1. Product's `check-map-publication-status.js` — P-3b: zero map pages inspected → exit 0.
+1. Product's `check-map-publication-status.js` — P-3b: a tree with no built pages is reported consistent → exit 0 (on the real tree it inspects 10 of 11, see the correction in §1).
 2. My own `measure_wave8.py` — §6-quater: measured nothing → reported success.
 3. This repo's audit gate — §6-quinquies.
 4. This repo's structure + matrix gates — here.

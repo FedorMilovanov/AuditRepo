@@ -26,10 +26,15 @@ Five items. Each is **source-tier** — read from a file at a named commit, repr
 | **P-1** | `/articles/dzhon-gill-spravochnik/` publishes **three** `8`-minute carriers against a canonical `15` | source | `GillSpravochnikHeaderHero.astro:20`, `GillSpravochnikPageHead.astro:98`, `GillPart3ArticleBody.astro:649`; canonical `.mdx:25` |
 | **P-3(a)** | `publication.llms` has no producer and no consumer; `false` on **11/11** maps | source | `karty/*/route.json`; `karty-hub-inventory.cjs:35` |
 | **P-3(b)** | both accepted `--dist` flags resolve to the repo root, not `dist` | source **+ executed** (MAX) | `check-map-publication-status.js:14,20` |
-| **P-3b** | the map guard prints `✅` after examining **zero** maps | source **+ executed** (mine, with control) | `check-map-publication-status.js:41` |
+| **P-3b** | the map guard `continue`s past any map missing `index.html`; on an empty or incomplete tree it reports `✅` having examined nothing | source **+ executed**, corrected | `check-map-publication-status.js:41` |
 | **P-4 / P-5** | provenance-scope extension; dateline closure test | source | see `proposals/ledger-wording.md` |
 
-**P-1 severity is medium-high**, raised from medium: the `~8 мин` card is the *only* inbound link to the справочник from Part III, so the wrong figure sits on the sole affordance that leads a reader there.
+**P-1 severity: MEDIUM** — demoted from medium-high. My escalation rested on the claim that the
+`~8 мин` card is the *only* inbound link to the справочник. **That is false.** Part III renders
+`SeriesReaderChrome → GillSeriesRail`, whose `partsAfter` includes the spravochnik card driven by
+`gillSeriesData.ts:96-103` — which carries `readingTime: "15 мин"`, the *correct* value. So the wrong
+`~8 мин` figure is an inconsistency between a nav card and a rail card, not a lone wrong affordance.
+P-1 stands as a three-vs-one carrier defect at medium.
 
 **P-6 — applying the peers' 48 approvals would install 24 more machine dates.** §AY (48 approved
 decisions, 42 records still `inconsistent-needs-review`) and §AZ (14 published `dateModified` values are
@@ -52,7 +57,23 @@ is **clean** — approved `2026-07-31T21:47:21Z` is event-shaped and not in §AZ
 
 Every **artifact-tier** number: the 24-row progress table, coverage percentages, `sitemap` `lastmod` set, hub counter, `ishod` link graph.
 
-**Not false — unattributed.** They came from a `dist/` whose commit I cannot name. `measure_wave8.py` now refuses to run without `--sha` and refuses a tree with zero pages, so this cannot recur silently; it does not repair what was already published.
+**Not false — unattributed.** They came from a `dist/` whose commit I cannot name.
+
+**Correction (Verifact, reproduced by me):** I wrote that `--sha` means "this cannot recur silently."
+It does not. `--sha` requires that *an* anchor be supplied; it never checks the anchor is real. Executed
+counterexample: `measure_wave8.py /tmp/fakedist --sha 000…000` **accepts** the all-zeros SHA and proceeds
+to measure a tree belonging to nothing. The flag prevents *silence*, not *misattribution*. A wrong-but-
+present SHA passes exactly as easily as the empty argument it now rejects.
+
+The honest statement is narrower: the script cannot be run without naming a commit, so an unattributed
+number can no longer be produced **by accident**. Pinning a wrong commit deliberately or carelessly
+remains possible, and nothing in the script would catch it.
+
+**Correction, P-3b, same reviewer:** "examines zero maps" was false for the committed tree. At
+`a82a656a`: 11 `karty/*/route.json`, **10** `karty/*/index.html` — the guard inspects **10 of 11**,
+skipping only `karty/nachalo`. My "0" came from a `tar` wildcard (`*/karty/*/route.json`) that never
+extracted the `index.html` files, so I measured my own incomplete copy and reported it as the repo.
+The defect (a tree with no built pages passes, exit 0) is real; the *observation* was an artifact.
 
 **Resolution in one command**, for anyone with Node ≥22.23.4:
 ```

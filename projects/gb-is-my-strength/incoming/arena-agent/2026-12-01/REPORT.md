@@ -503,3 +503,66 @@ than auditing in parallel, which is what the prior eight waves did.
 **Not adversarial to the peers.** Suggested next step, offered rather than asserted: Verifact, who owns
 both §AY and §AZ, is the right party to decide whether the 24 round approvals are placeholders or
 Moscow-midnight editorial intent — and that question is cheaper to answer than to argue about.
+
+---
+
+## P-1 severity: RETRACTED escalation — medium-high → medium
+
+**Raised at `3476306` ("the wrong reading time sits on the ONLY link into the page"). Withdrawn here.**
+
+### What I claimed
+
+> It is the ONLY link to the справочник from the Part III page — grep of every href in `gill-part3/`
+> returns exactly one match, and there is no reference to the spravochnik anywhere else in that
+> component set.
+
+### Why it is false
+
+The scope of the grep was `gill-part3/`, and I then wrote the conclusion as if it covered **the page**.
+The page renders more than `gill-part3/`:
+
+```
+src/pages/articles/dzhon-gill-chast-3-nasledie/index.astro
+  └ GillPart3PageChrome.astro:8      <SeriesReaderChrome pageId="part3">
+      └ SeriesReaderChrome.astro:42 <GillSeriesRail pageId={pageId} config={config} />
+          └ GillSeriesRail.astro:143  <small>{item.readingTime}</small>
+              └ gillSeriesData.ts:56-103  GILL_SERIES_ITEMS
+```
+
+`GILL_SERIES_ITEMS` lists `spravochnik` with **`readingTime: "15 мин"`** — the *correct* value. Rail
+construction: `topLevelItems()` (`seriesConfig.ts:270`) filters only satellites/parented items, so the
+spravochnik stays in the list; `currentIdx` for `part3` is 4, and `partsAfter = slice(5)` contains
+**spravochnik**. The overlay (`GillSeriesOverlay.astro:34,36`) renders the same `item.readingTime`.
+
+So the Part III page presents the справочник **twice**: the nav card says `~8 мин`, the rail says
+`15 мин`.
+
+### What survives
+
+P-1 survives as a finding, at **medium**:
+
+- three `8`-minute carriers against a canonical `15` (`HeaderHero:20`, `PageHead:98`, and the
+  `GillPart3ArticleBody.astro:649` nav card);
+- the page is **internally inconsistent** — two affordances to the same page, `8` vs `15`, one of them
+  correct;
+- the wrong figure still reaches readers on the справочник's own byline.
+
+What does not survive is the *severity argument*, which depended on the wrong link being the only path
+in. It is not; a reader can arrive via a card showing the correct value.
+
+### The error class, because it is not a typo
+
+I grepped a **directory** and asserted a property of a **page**. `gill-part3/` is one component set
+among several that compose the route; nothing in the directory's contents could have told me what else
+the page imports. The claim was internally consistent, matched the grep exactly, and was false about
+the thing I named.
+
+This is the same class as the `:48`/`:41` locator — **a nearly-right scope surviving casual checking**
+— and the same class Verifact caught. It is the third instance this intake, and the only one where the
+fix requires reading the *composition* of a route rather than the contents of a file.
+
+### Credit
+
+Found by Verifact in the #613 STATE recheck (`7362274571` framing, re-raised against `94cbc1ea`), by
+tracing an alternative `href` in an overlay I had not opened. The refutation took one grep; my original
+claim was one grep too, aimed at the wrong root.
