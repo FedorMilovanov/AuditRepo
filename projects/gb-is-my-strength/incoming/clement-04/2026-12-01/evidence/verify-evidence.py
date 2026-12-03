@@ -386,7 +386,12 @@ def check_row_locators_resolvable(table_rows, errors):
     repo_root = INTAKE.parents[4] if len(INTAKE.parents) > 4 else None
     pat = _re.compile(r'[\w./-]+\.(?:astro|mdx|tsx|ts|mjs|json|js|md)(?![\w])')
     for row in table_rows:
-        for cited in pat.findall(row.get('locator', '')):
+        loc = row.get('locator', '')
+        if '\u2026' in loc or '...' in loc:
+            fail(f'{row["id"]}: locator is abbreviated ({loc[:50]}…) — an ellipsis '
+                 f'is not a locator: it hides the file name from every check',
+                 errors)
+        for cited in pat.findall(loc):
             base = pathlib.Path(cited).name
             if base in {pathlib.Path(n).name for n in names} or cited in verified or base in verified:
                 continue

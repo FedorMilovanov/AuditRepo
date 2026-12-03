@@ -274,6 +274,34 @@
      "text": "<span data-pagefind-meta=\"author\" hidden>Фёдор Милованов</span>"
     }
    ]
+  },
+  {
+   "id": "C4-21",
+   "file": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+   "lines": [
+    1201
+   ],
+   "verdict": "строка 1201 — запись библиографии Stennett, в конце строки стоит служебный маркер «ARENA AUDIT-2 Rev.4» (проверено grep -n на a82a656a)",
+   "at_a82a656a": [
+    {
+     "line": 1201,
+     "text": "…печатные стр. 161–162, … ARENA AUDIT-2 Rev.4"
+    }
+   ]
+  },
+  {
+   "id": "C4-23",
+   "file": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+   "lines": [
+    180
+   ],
+   "verdict": "строка 180 — абзац о Ревекке, в конце строки служебная пометка «далее следует проверить по 1689 и Гиллу» (проверено grep -n на a82a656a)",
+   "at_a82a656a": [
+    {
+     "line": 180,
+     "text": "…Она отвечает: «Пойду» (Быт. 24:58). … далее следует проверить по 1689 и Гиллу"
+    }
+   ]
   }
  ],
  "repo_side": [

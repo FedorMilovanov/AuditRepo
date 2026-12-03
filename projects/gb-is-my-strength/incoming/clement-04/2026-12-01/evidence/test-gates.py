@@ -179,6 +179,16 @@ def mut_corrections_future_revision(dest):
     edit(dest / 'CORRECTIONS.md', '| 72 | `recount-lang.py`', '| 99 | `recount-lang.py`')
 
 
+
+def mut_locator_abbreviated(dest):
+    path = dest / 'evidence' / 'admission-table.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    for row in data['rows']:
+        if row['id'] == 'C4-21':
+            row['locator'] = '`vzroslaya-doch\u2026mdx:1201`'
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -196,6 +206,7 @@ CASES = [
     ('перелокализация сообщает о провале', mut_locator_failure, 'unresolved witness'),
     ('разбивка §1 расходится с цензом', mut_article_like_split, 'split'),
     ('строка C4-08 не цитирует ценз построчно', mut_lang_row_pair, 'census pair'),
+    ('locator сокращён многоточием', mut_locator_abbreviated, 'ellipsis'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),
     ('журнал исправлений ссылается на будущую ревизию', mut_corrections_future_revision, 'entry claims revision'),
 ]

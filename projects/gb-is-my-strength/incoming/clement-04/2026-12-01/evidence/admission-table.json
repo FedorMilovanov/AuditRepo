@@ -205,7 +205,7 @@
   {
    "id": "C4-21",
    "what": "«ARENA AUDIT-2 Rev.4»",
-   "locator": "`vzroslaya-doch…mdx:1201`",
+   "locator": "`src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx:1201`",
    "tier": "T1",
    "bucket": "**существующая строка** `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`",
    "peer": "#613 (иное семейство)",
@@ -225,7 +225,7 @@
   {
    "id": "C4-23",
    "what": "«далее следует проверить по 1689 и Гиллу»",
-   "locator": "`vzroslaya-doch…mdx:180`",
+   "locator": "`src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx:180`",
    "tier": "T1",
    "bucket": "**существующая строка** `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`",
    "peer": "—",
