@@ -134,5 +134,39 @@
     "ffmpegNote": "Playwright required an ffmpeg binary only because video: 'retain-on-failure' is configured; a stub was placed at the expected path. The stub is never invoked on passing tests."
   },
   "conclusion": "False-green is systemic on the Cake side too, but by a different mechanism than School: the gate and the 389-test suite are healthy and complete for interaction behaviour, while no layer compares a control's accessible name with its visible text. That is why a 3-instance SC 2.5.3 defect survives a fully green qa chain.",
-  "decisiveTestUnchanged": true
+  "decisiveTestUnchanged": true,
+  "sourceVerification": {
+    "addedAt": "2026-12-02, after fetching the product source at the exact head through the GitHub API",
+    "whyItWasNeeded": "The ecosystem conclusion ('Cake's own layer never compares accessible name with visible text') was stated from a passing run plus the harness's output messages. A passing run cannot prove the absence of a check. It is now verified against source at 025b9b241c0d51156157f54f7f65320918dc7179.",
+    "a11yStatic": {
+      "path": "scripts/a11y_static.py",
+      "blob": "770538018d50c1db194cc87c7c998bf097f95281",
+      "bytes": 6932,
+      "staticHtmlOnly": "line 63: for path in ROOT.rglob('*.html')",
+      "fileTypesRead": [
+        "*.html",
+        "css/mc-2026.css",
+        "css/style.css"
+      ],
+      "readsJavaScript": false,
+      "ariaLabelRulesAreClassAllowlists": [
+        "calc-result-collapsed-arrow:35",
+        "calc-approx-badge:37",
+        "map-badge-yandex:42",
+        "map-badge-google:44",
+        "mr-city-tag:49"
+      ],
+      "genericNameContainsVisibleTextRule": false,
+      "note": "mr-city-tag:49 only requires that the name is not empty — it does not compare it with visible text. The two map badges are the only rules that compare a name against visible text, and they hardcode an exact expected string for one class each."
+    },
+    "playwright": {
+      "specFilesAtHead": 26,
+      "filesUsingToHaveAccessibleName": 2,
+      "filesComparingNameWithVisibleText": 0,
+      "nearestExistingCheck": "tests/protected-interactions.spec.js:152 and :163 assert catalog items and FAQ questions have NO aria-label AND non-empty text (a no-redundant-label check), not that an existing aria-label contains the visible text",
+      "whyThatDoesNotCoverTheInstances": "All three instances carry an aria-label; a no-redundant-label check passes on them by construction. The missing check is containment.",
+      "targetLinkNotNameChecked": "a.vview-gallery is asserted focused at :917 and :1093, never name-checked"
+    },
+    "conclusion": "The gating claim is now source-verified rather than inferred: Cake's static gate parses HTML only and cannot see runtime-injected chrome, and no test in the suite performs a label-containment comparison. This does not change the finding count; it changes its evidentiary basis from observation to code inspection."
+  }
 }
