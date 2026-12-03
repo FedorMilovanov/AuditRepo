@@ -1,0 +1,616 @@
+{
+ "probe": "wave21-offline",
+ "base": "http://localhost:8080",
+ "started": "2026-12-03T21:04:38.867Z",
+ "sw": {
+  "supported": true,
+  "registered": true,
+  "scope": "http://localhost:8080/",
+  "installing": null,
+  "waiting": null,
+  "active": {
+   "state": "activated",
+   "scriptURL": "http://localhost:8080/sw.js"
+  },
+  "controller": "http://localhost:8080/sw.js"
+ },
+ "online": {
+  "snapshot": {
+   "href": "http://localhost:8080/",
+   "path": "/",
+   "title": "Milovi Cake — Торты и десерты на заказ в Санкт-Петербурге",
+   "h1": "Milovi Cake — частный кондитер в СПб",
+   "hasNav": true,
+   "navLinks": 3,
+   "sections": 15,
+   "stylesheets": 13,
+   "heroSrc": "/img/head_desktop.webp",
+   "heroNatural": 0,
+   "heroComplete": false,
+   "bodyBg": "rgb(245, 240, 232)",
+   "bodyFont": "Jost, sans-serif",
+   "fonts": {
+    "jost": true,
+    "cormorant": true,
+    "loaded": 6,
+    "total": 8
+   },
+   "consentGlobal": true,
+   "productsGlobal": null,
+   "cartBtn": true
+  },
+  "swController": "http://localhost:8080/sw.js"
+ },
+ "offlineMode": {
+  "cacheKeys": [
+   "milovi-cake-v2026.11.16-r195-jshe5da0d5c4539-csh6f7f642d2515"
+  ],
+  "online": false
+ },
+ "reloadHome": {
+  "ok": true,
+  "snapshot": {
+   "href": "http://localhost:8080/",
+   "path": "/",
+   "title": "Milovi Cake — Торты и десерты на заказ в Санкт-Петербурге",
+   "h1": "Milovi Cake — частный кондитер в СПб",
+   "hasNav": true,
+   "navLinks": 3,
+   "sections": 15,
+   "stylesheets": 13,
+   "heroSrc": "/img/head_desktop.webp",
+   "heroNatural": 0,
+   "heroComplete": false,
+   "bodyBg": "rgb(245, 240, 232)",
+   "bodyFont": "Jost, sans-serif",
+   "fonts": {
+    "jost": true,
+    "cormorant": true,
+    "loaded": 6,
+    "total": 8
+   },
+   "consentGlobal": true,
+   "productsGlobal": null,
+   "cartBtn": true
+  },
+  "requests": [
+   {
+    "url": "/",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/css/fonts.css?v=20261102r01&csh=2d50fb03700a",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/css/style.css?v=20261120r34&csh=c1af046f4112",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/css/mc-2026.css?v=20261120r47&csh=f81f4771110d",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/css/premium-overrides.css?v=20261116r40&csh=9f59f8260cf0",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/css/v20-dark-and-fixes.css?v=20261120r28&csh=2ddf06410c20",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/css/final-fixes.css?v=20261128r04&csh=b51c701885fc",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/fonts/cormorant-garamond-cyrillic-wght-normal.woff2",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/fonts/jost-cyrillic-wght-normal.woff2",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/css/v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/img/hero-poster-cake.webp?v=20261116r22",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/fonts/cormorant-garamond-latin-wght-normal.woff2",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/fonts/jost-latin-wght-normal.woff2",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/js/nav.js?v=20261116r27&jsh=31c94c2b4c6e",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/js/main.js?v=20261202r03&jsh=82a70b5732c6",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/js/mc-2026.js?v=20261116r45&jsh=c6505ef46311",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/js/v20-faq-fix.js?v=20260728r27&jsh=97ae196c8723",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/js/consent-analytics.js?v=20261128r01&jsh=1584dd76c682",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/img/viktoria-480.avif",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/css/fonts-italic.css?v=20261102r01&csh=95f3915037bf",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/fonts/cormorant-garamond-latin-wght-italic.woff2",
+    "status": 200,
+    "fromSW": false
+   },
+   {
+    "url": "/fonts/cormorant-garamond-cyrillic-wght-italic.woff2",
+    "status": 200,
+    "fromSW": false
+   }
+  ],
+  "failed": []
+ },
+ "routes": [
+  {
+   "path": "/gallery/",
+   "navStatus": 200,
+   "ok": true,
+   "snapshot": {
+    "href": "http://localhost:8080/gallery/",
+    "path": "/gallery/",
+    "title": "Галерея тортов на заказ в СПб — фото и видео | Milovi Cake",
+    "h1": "Галерея тортов Milovi Cake",
+    "hasNav": false,
+    "navLinks": 0,
+    "sections": 1,
+    "stylesheets": 9,
+    "heroSrc": "/img/gallery/gallery-01.webp",
+    "heroNatural": 0,
+    "heroComplete": true,
+    "bodyBg": "rgb(245, 240, 232)",
+    "bodyFont": "system-ui, -apple-system, BlinkMacSystemFont, \"Seg",
+    "fonts": {
+     "jost": false,
+     "cormorant": false,
+     "loaded": 0,
+     "total": 6
+    },
+    "consentGlobal": false,
+    "productsGlobal": null,
+    "cartBtn": false
+   },
+   "failed": [
+    {
+     "url": "/img/gallery/gallery-01.avif",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css",
+     "failure": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+     "url": "/js/consent-analytics.js?jsh=1584dd76c682",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/img/gallery/gallery-01.webp",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/img/gallery/video-01-knigi-poster.webp",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/img/gallery/gallery-02.avif",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/img/gallery/gallery-03.avif",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/img/gallery/gallery-02.webp",
+     "failure": "net::ERR_FAILED"
+    }
+   ]
+  },
+  {
+   "path": "/call/",
+   "navStatus": 200,
+   "ok": true,
+   "snapshot": {
+    "href": "http://localhost:8080/call/",
+    "path": "/call/",
+    "title": "Milovi Cake — Торты и десерты на заказ в Санкт-Петербурге",
+    "h1": "Milovi Cake — частный кондитер в СПб",
+    "hasNav": false,
+    "navLinks": 0,
+    "sections": 15,
+    "stylesheets": 10,
+    "heroSrc": "/call/img/head_desktop.webp",
+    "heroNatural": 0,
+    "heroComplete": false,
+    "bodyBg": "rgb(245, 240, 232)",
+    "bodyFont": "Jost, system-ui, -apple-system, \"Segoe UI\", Roboto",
+    "fonts": {
+     "jost": true,
+     "cormorant": true,
+     "loaded": 6,
+     "total": 8
+    },
+    "consentGlobal": true,
+    "productsGlobal": null,
+    "cartBtn": false
+   },
+   "failed": [
+    {
+     "url": "/call/css/style.css?v=20261120r34&csh=c1af046f4112",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/call/css/mc-2026.css?v=20261120r47&csh=f81f4771110d",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/call/css/premium-overrides.css?v=20261116r40&csh=9f59f8260cf0",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/call/img/hero-poster-cake.webp?v=20261116r22",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/fonts/jost-cyrillic-wght-italic.woff2",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/fonts/jost-latin-wght-italic.woff2",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/call/js/main.js?v=20261202r03&jsh=82a70b5732c6",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/call/js/nav.js?v=20261116r27&jsh=31c94c2b4c6e",
+     "failure": "net::ERR_FAILED"
+    }
+   ]
+  },
+  {
+   "path": "/privacy/",
+   "navStatus": 200,
+   "ok": true,
+   "snapshot": {
+    "href": "http://localhost:8080/privacy/",
+    "path": "/privacy/",
+    "title": "Milovi Cake — Торты и десерты на заказ в Санкт-Петербурге",
+    "h1": "Milovi Cake — частный кондитер в СПб",
+    "hasNav": false,
+    "navLinks": 0,
+    "sections": 15,
+    "stylesheets": 10,
+    "heroSrc": "/privacy/img/head_desktop.webp",
+    "heroNatural": 0,
+    "heroComplete": false,
+    "bodyBg": "rgb(245, 240, 232)",
+    "bodyFont": "Jost, system-ui, -apple-system, \"Segoe UI\", Roboto",
+    "fonts": {
+     "jost": true,
+     "cormorant": true,
+     "loaded": 6,
+     "total": 8
+    },
+    "consentGlobal": true,
+    "productsGlobal": null,
+    "cartBtn": false
+   },
+   "failed": [
+    {
+     "url": "/privacy/css/style.css?v=20261120r34&csh=c1af046f4112",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/privacy/css/mc-2026.css?v=20261120r47&csh=f81f4771110d",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/privacy/css/premium-overrides.css?v=20261116r40&csh=9f59f8260cf0",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/privacy/img/hero-poster-cake.webp?v=20261116r22",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/fonts/jost-cyrillic-wght-italic.woff2",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/fonts/jost-latin-wght-italic.woff2",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/privacy/js/main.js?v=20261202r03&jsh=82a70b5732c6",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/privacy/js/nav.js?v=20261116r27&jsh=31c94c2b4c6e",
+     "failure": "net::ERR_FAILED"
+    }
+   ]
+  },
+  {
+   "path": "/prigorody/murino/",
+   "navStatus": 200,
+   "ok": true,
+   "snapshot": {
+    "href": "http://localhost:8080/prigorody/murino/",
+    "path": "/prigorody/murino/",
+    "title": "Milovi Cake — Торты и десерты на заказ в Санкт-Петербурге",
+    "h1": "Milovi Cake — частный кондитер в СПб",
+    "hasNav": false,
+    "navLinks": 0,
+    "sections": 15,
+    "stylesheets": 10,
+    "heroSrc": "/prigorody/murino/img/head_desktop.webp",
+    "heroNatural": 0,
+    "heroComplete": false,
+    "bodyBg": "rgb(245, 240, 232)",
+    "bodyFont": "Jost, system-ui, -apple-system, \"Segoe UI\", Roboto",
+    "fonts": {
+     "jost": true,
+     "cormorant": true,
+     "loaded": 6,
+     "total": 8
+    },
+    "consentGlobal": true,
+    "productsGlobal": null,
+    "cartBtn": false
+   },
+   "failed": [
+    {
+     "url": "/prigorody/murino/css/style.css?v=20261120r34&csh=c1af046f4112",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/prigorody/murino/css/mc-2026.css?v=20261120r47&csh=f81f4771110d",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/prigorody/murino/css/premium-overrides.css?v=20261116r40&csh=9f59f8260cf0",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/prigorody/murino/img/hero-poster-cake.webp?v=20261116r22",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/fonts/jost-cyrillic-wght-italic.woff2",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/fonts/jost-latin-wght-italic.woff2",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/prigorody/murino/js/main.js?v=20261202r03&jsh=82a70b5732c6",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/prigorody/murino/js/nav.js?v=20261116r27&jsh=31c94c2b4c6e",
+     "failure": "net::ERR_FAILED"
+    }
+   ]
+  },
+  {
+   "path": "/catalog/",
+   "navStatus": 200,
+   "ok": true,
+   "snapshot": {
+    "href": "http://localhost:8080/catalog/",
+    "path": "/catalog/",
+    "title": "Milovi Cake — Торты и десерты на заказ в Санкт-Петербурге",
+    "h1": "Milovi Cake — частный кондитер в СПб",
+    "hasNav": false,
+    "navLinks": 0,
+    "sections": 15,
+    "stylesheets": 10,
+    "heroSrc": "/catalog/img/head_desktop.webp",
+    "heroNatural": 0,
+    "heroComplete": false,
+    "bodyBg": "rgb(245, 240, 232)",
+    "bodyFont": "Jost, system-ui, -apple-system, \"Segoe UI\", Roboto",
+    "fonts": {
+     "jost": true,
+     "cormorant": true,
+     "loaded": 6,
+     "total": 8
+    },
+    "consentGlobal": true,
+    "productsGlobal": null,
+    "cartBtn": false
+   },
+   "failed": [
+    {
+     "url": "/catalog/css/style.css?v=20261120r34&csh=c1af046f4112",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/catalog/css/mc-2026.css?v=20261120r47&csh=f81f4771110d",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/catalog/css/premium-overrides.css?v=20261116r40&csh=9f59f8260cf0",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/catalog/img/hero-poster-cake.webp?v=20261116r22",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/catalog/js/main.js?v=20261202r03&jsh=82a70b5732c6",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/catalog/js/nav.js?v=20261116r27&jsh=31c94c2b4c6e",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/fonts/jost-cyrillic-wght-italic.woff2",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/fonts/jost-latin-wght-italic.woff2",
+     "failure": "net::ERR_FAILED"
+    }
+   ]
+  },
+  {
+   "path": "/no-such-page-404/",
+   "navStatus": 200,
+   "ok": true,
+   "snapshot": {
+    "href": "http://localhost:8080/no-such-page-404/",
+    "path": "/no-such-page-404/",
+    "title": "Milovi Cake — Торты и десерты на заказ в Санкт-Петербурге",
+    "h1": "Milovi Cake — частный кондитер в СПб",
+    "hasNav": false,
+    "navLinks": 0,
+    "sections": 15,
+    "stylesheets": 10,
+    "heroSrc": "/no-such-page-404/img/head_desktop.webp",
+    "heroNatural": 0,
+    "heroComplete": false,
+    "bodyBg": "rgb(245, 240, 232)",
+    "bodyFont": "Jost, system-ui, -apple-system, \"Segoe UI\", Roboto",
+    "fonts": {
+     "jost": true,
+     "cormorant": true,
+     "loaded": 6,
+     "total": 8
+    },
+    "consentGlobal": true,
+    "productsGlobal": null,
+    "cartBtn": false
+   },
+   "failed": [
+    {
+     "url": "/no-such-page-404/css/style.css?v=20261120r34&csh=c1af046f4112",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/no-such-page-404/css/mc-2026.css?v=20261120r47&csh=f81f4771110d",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/no-such-page-404/css/premium-overrides.css?v=20261116r40&csh=9f59f8260cf0",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/no-such-page-404/img/hero-poster-cake.webp?v=20261116r22",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/fonts/jost-cyrillic-wght-italic.woff2",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/fonts/jost-latin-wght-italic.woff2",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/no-such-page-404/js/main.js?v=20261202r03&jsh=82a70b5732c6",
+     "failure": "net::ERR_FAILED"
+    },
+    {
+     "url": "/no-such-page-404/js/nav.js?v=20261116r27&jsh=31c94c2b4c6e",
+     "failure": "net::ERR_FAILED"
+    }
+   ]
+  }
+ ],
+ "offlineMatchChecks": {
+  "/img/hero-poster-cake.webp?v=20261116r22": {
+   "exact": 58894,
+   "ignoreSearch": 58894
+  },
+  "/fonts/jost-latin-wght-normal.woff2": {
+   "exact": 25016,
+   "ignoreSearch": 25016
+  },
+  "/icon-192.png": {
+   "exact": null,
+   "ignoreSearch": null
+  },
+  "/img/head.webp": {
+   "exact": null,
+   "ignoreSearch": null
+  }
+ },
+ "recovery": {
+  "ok": true,
+  "snapshot": {
+   "href": "http://localhost:8080/privacy/",
+   "path": "/privacy/",
+   "title": "Политика конфиденциальности — Milovi Cake",
+   "h1": "Политика конфиденциальности",
+   "hasNav": false,
+   "navLinks": 0,
+   "sections": 1,
+   "stylesheets": 4,
+   "heroSrc": null,
+   "heroNatural": null,
+   "heroComplete": null,
+   "bodyBg": "rgb(245, 240, 232)",
+   "bodyFont": "Jost, sans-serif",
+   "fonts": {
+    "jost": true,
+    "cormorant": true,
+    "loaded": 0,
+    "total": 0
+   },
+   "consentGlobal": true,
+   "productsGlobal": null,
+   "cartBtn": false
+  }
+ },
+ "finished": "2026-12-03T21:04:55.986Z"
+}
