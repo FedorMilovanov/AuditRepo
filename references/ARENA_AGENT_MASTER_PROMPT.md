@@ -1,7 +1,7 @@
-# ARENA AGENT MASTER PROMPT — discover, enable and verifiably use what the environment offers
+# ARENA ENVIRONMENT & CAPABILITY GUIDE — reference module for the universal Arena core
 
-**Purpose:** reusable master instruction for agents working inside LM Arena or a comparable hosted coding sandbox.
-**Scope:** capability discovery, safe enablement, execution-surface selection and evidence. This is not permission to bypass platform, repository, account, network, security or owner restrictions.
+**Purpose:** reference-only environment/capability module used when the universal [ARENA_CORE_PROMPT.md](ARENA_CORE_PROMPT.md) identifies a material need for capability discovery or safe enablement. This is not a second copy-ready prompt; never send it instead of or alongside the core as a separate role prompt.
+**Scope:** capability discovery, safe enablement, execution-surface selection and evidence. It does not grant permission to bypass platform, repository, account, network, security or owner restrictions.
 **Ownership:** `references/` of AuditRepo is the canonical source; projects link here, they do not fork divergent copies.
 **Rule for edits:** keep this file compact and stable. Procedures live in the focused modules; dated observations live in the passport; evidence and verification results live in `verification/arena-capability-release-2026-12-01/`. Do not grow this file with one session's inventory.
 **Snippets:** either executable exactly as printed, or fenced as text and labeled a template — nothing in between.
