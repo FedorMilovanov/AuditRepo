@@ -20,6 +20,7 @@ artefact, in the order the waves ran. Everything here is evidence; **nothing her
 | 11 | `WAVE11-calculator.md` | Calculator, minimums, arithmetic and cart handoff all agree with the price table; only the `~` marker is arbitrary | **negative + nit** |
 | 12 | `WAVE12-call-page.md` | `/call/` is `noindex,nofollow`, unreachable from 30 pages, 6 visible words, 0 chat links — while its head promises a catalogue | **decision, not a bug** |
 | 13 | `WAVE13-pwa.md` | Icons/screenshots match their real pixel sizes byte for byte, 16 versioned precache entries agree with the pages, both shortcuts resolve; only `CACHE_NAME` still says `r192` | **negative + nit** |
+| 14 | `WAVE14-corrections.md` | Peer review accepted: wave 9's alt finding withdrawn, wave 11's price-table and tilde claims corrected, one inherited claim withdrawn, one ANVIL conclusion narrowed | **corrections** |
 
 Machine-readable censuses beside them: `reviews-census.json`, `gallery-responsive-census.json`,
 `form-validation-census.json`, `consent-census.json`, `alt-census.json`, `a11y-structure-census.json`,
