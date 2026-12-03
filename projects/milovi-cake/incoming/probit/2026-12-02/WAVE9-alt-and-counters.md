@@ -1,5 +1,10 @@
 # PROBIT — Milovi Cake, wave 9: alt text is fine everywhere except the one image that was added on purpose
 
+> **PARTLY WITHDRAWN — see `WAVE14-corrections.md` §1.** ANVIL wave 17 (PR #636) showed the `/gallery/`
+> card is named by its ancestor `<button aria-label=…>`, so §1 and §4.1 of this file are wrong; the census
+> (236 `<img>` / 0 missing `alt` / 9 `alt=""` / 30 pages) stands, and the counters finding is confirmed and
+> strengthened.
+
 Anchor `Milovi_Cake@025b9b24` (= live). Evidence: `alt-census.json`. Static census, 30 pages.
 
 ### Anchor and evidence
