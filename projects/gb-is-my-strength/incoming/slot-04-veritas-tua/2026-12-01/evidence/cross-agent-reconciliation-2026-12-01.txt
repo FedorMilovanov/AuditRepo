@@ -3231,10 +3231,74 @@ BB7. TWENTY-NINTH FORM, SECOND INSTANCE. The tool is correct to refuse, the
      — so the only artefact that could have caught the drift reports it as
      success.
 
-STATUS: verify-all.sh 36/36 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
-30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB. Product b3b054c31, 0 tracked changes.
-Product b3b054c31, 0 tracked changes.
-Product b3b054c31 (recloned read-only this wave), 0 tracked changes.
-Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.
-Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.
-Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.
+BC1. THE SEARCH INDEX, MEASURED WHOLE. data/search-manifest.json: 105 items.
+     readTime/section/image/modifiedTime 105/105; editor 98; featured/priority
+     100; publishedTime 99; author 26; scripture 16; wordCount 1. sitemap.xml
+     has 104 <loc>: 0 pages only-in-sitemap, 1 item only-in-index, and that one
+     is /biografii/#dzhon-gill-series — an anchor inside a page that IS in the
+     sitemap. check-data-consistency.js exits 0.
+
+BC2. A PREMISE FALSIFIED BEFORE PUBLICATION. The first pass looked for the
+     manifest's images relative to the repo root and reported 18 missing. The
+     images live in public/images/, and scripts/lib/static-public-asset.js checks
+     both root/public/rel and root/rel. Counting public/: 0 of 105 missing. The
+     gate search-item-image-missing is correct; there is no defect there. This is
+     recorded because it is the wave's rule — nothing is published until a control
+     confirms the premise, and here the control said the premise was mine, not the
+     repo's.
+
+BC3. 42 ROUTES COMPARED, ONE DISAGREES. 42 manifest items target routes whose
+     readingTime is declared in a delivered PageHead. Index vs page on all 42: 41
+     match, 1 differs — /articles/dzhon-gill-spravochnik/, page 8, index 15.
+
+BC4. FIVE CARRIERS, ONE NUMBER.
+
+        page head SITE_CONFIG (what the reader opens)    8   <-- delivered
+        series rail card (gillSeriesData.ts)            15
+        data/series.json                                15
+        data/search-manifest.json (what search shows)   15
+        src/content/articles/*.mdx frontmatter           15
+
+     Four of five say 15. The page says 8 — and the page carries wordCount: 1597
+     beside it: 1597/180 = 8.9 -> 9 min. The arithmetic is one minute from the
+     page and six from the registries. 15 is a hand estimate multiplied across
+     four places; 8 is what the native port computed.
+
+BC5. GENESIS. 6a2430d54 (2026-06-23, «close context and spravochnik to
+     strict-native runtime») ADDED the line readingTime: 8, wordCount: 1597. It
+     did not carry a value over; it computed one, and computed it correctly. The
+     four other carriers were not touched, and data/series.json has said 15 since
+     at least 2026-07-24. The defect is not «someone changed a number and forgot
+     the rest» — it is «one subsystem recalculated and the system kept publishing
+     the old hand estimate». Five months.
+
+BC6. THIRTIETH FORM. A number with five independent carriers and no declared
+     canonical one — so each subsystem treats its own as canonical, and the one
+     that recalculated from the words is outvoted four to one by copies of a hand
+     estimate. §AU was a gate comparing copies of a number; §BC is the case where
+     no such gate exists at all, and the copies therefore diverged. Difference
+     from §BB: there the disagreement was between a declaration and the bytes,
+     with a guard that worked; here it is between declarations, with no guard.
+
+BC7. WHAT THIS IS NOT. Not search.js's fault — it renders the manifest faithfully.
+     Not check-data-consistency.js's fault — it checks integrity, not agreement.
+     Not «the index is stale» — the index did not fall behind the page, it fell
+     behind a DECISION taken 23 June, because the decision is not an object in
+     this system. Not one article's typo either: it was found only because all 42
+     routes were compared at once. One article is an oversight; the point is that
+     nothing would catch the second, the third, or the hundredth.
+
+BC8. REPRODUCE. evidence/five-carriers-one-number.txt; gate 35 of verify-all.sh
+     reads all five carriers, computes the majority, prints the wordCount
+     arithmetic, and clears the two premises above (images 0/105, modifiedTime in
+     the future 0). Controls: A the other four agree among themselves and differ
+     from the page; B the page's arithmetic backs the page (8 vs 9); C the
+     disagreement reaches the search UI. Mutations: «the page agrees with the
+     majority» -> exit 1; «there is no disagreement» -> exit 1. The first run of
+     the gate reported control A BROKEN — because the script compared against
+     values[0] (the page) instead of the majority; the control caught the error in
+     my own script, the logic was fixed, and no output was adjusted to match.
+
+STATUS: verify-all.sh 37/37 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
+30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC. Product b3b054c31, 0 tracked
+changes.

@@ -265,3 +265,13 @@ Read in order, §AU–§AZ describe a single system rather than six findings. Ga
 - **Not a live-cache defect.** These pages are not delivered, so no returning visitor gets a stale asset from them. They matter as *evidence* — what an auditor or migration script reads as current, and what the next faithful port copies forward.
 - Fix: make `cache-bust.js` report the protected set's drift separately (two counts, not one ✅), or have the porting step recompute revisions when it materialises a page from a head component.
 
+### L. One reading time, five carriers, no canon (§BC)
+
+- **`/articles/dzhon-gill-spravochnik/` declares 8 minutes; four other carriers say 15.** The delivered `PageHead` says 8; the series rail card, `data/series.json`, `data/search-manifest.json` (what search actually shows) and the MDX frontmatter all say 15. Four-to-one, and the majority is the stale hand estimate.
+- **The page's own arithmetic backs the page.** `wordCount: 1597` sits in the same object literal: 1597/180 = 8.9 → 9 min. That is one minute from 8 and six from 15.
+- **Genesis is not a typo.** `6a2430d54` (2026-06-23, strict-native closeout) *added* `readingTime: 8, wordCount: 1597` — a freshly computed value, correctly computed. Nothing propagated it. `data/series.json` has said 15 since at least 2026-07-24; the disagreement is five months old.
+- **Nothing catches it.** `check-data-consistency.js` verifies that fields exist and are non-empty, not that they agree across carriers. There is no declared canonical carrier for `readingTime`, so every subsystem treats its own as canonical — and search shows a number the article contradicts.
+- **Everything else in the index is clean (this was measured, not assumed).** 105 items; `readTime`/`section`/`image`/`modifiedTime` on 105/105; sitemap 104 `<loc>` with 0 only-in-sitemap and 1 only-in-index (an in-page anchor, `/biografii/#dzhon-gill-series`); **0 of 105 images missing** once `public/` is counted; 0 `modifiedTime` in the future; `check-data-consistency.js` exit 0.
+- **One premise was falsified before publication:** a root-relative image scan reported 18 missing. The images are under `public/images/`, and `static-public-asset.js` checks both roots. Recorded so the false claim is not re-derived.
+- Fix (a product decision, not taken here): name a canonical carrier for `readingTime` and derive the others — or make `check-data-consistency.js` compare the carriers instead of merely checking they are populated.
+

@@ -545,6 +545,20 @@ if have_product; then
     fi
 fi
 
+# 35. §BC: the reading time of one article is declared in five carriers. Four of
+#     them say 15; the page the reader opens says 8, and the page's own wordCount
+#     (1597 -> 9 min) backs the page. The search UI shows the wrong one. The page
+#     head has said 8 since the native port (6a2430d54, 2026-06-23) — one carrier
+#     was corrected and four were left behind.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/five-carriers-one-number.py") >"$OUT" 2>&1; then
+        pass "five-carriers-one-number (4 carriers say 15, page says 8, page arithmetic agrees)"
+    else
+        fail "five-carriers-one-number (carriers changed — re-read; do not trust the count)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then
