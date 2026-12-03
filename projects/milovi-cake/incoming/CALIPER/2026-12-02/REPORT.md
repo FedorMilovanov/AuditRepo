@@ -133,6 +133,15 @@ Method summary (detail per finding): full 30-route static census, generator/data
 - **Witness:** `data/scroll-lock-witness.json` (measurements, the propagation mechanism, the 24-file test enumeration).
 - **Independent verification:** none yet.
 
+## 0b. Independent witness arrived — and one of my rows is withdrawn
+
+`projects/milovi-cake/incoming/cinnabar/2026-12-02/data/peer-adjudication.json` (anchor `c02678a`) adjudicates my six rows before I could. Recorded in full in `data/peer-adjudication-response.json`.
+
+- **MC-04 — WITHDRAWN as a current defect.** cinnabar is right. I measured **source** HTML; the deployed site is the `_site` artifact (`.github/workflows/deploy.yml:66`), and `scripts/minify_pages_js.cjs` versions `consent-analytics.js` like the other four classic scripts and fails closed on a wrong hash (`auditHtml` `:80-90`). My mutation proof showed only that the **source-tree** gates are blind — true, but narrower than "the invariant is vacuous". What survives is a documentation nit: two gates check two different trees.
+- **MC-02 — I hold, and the disagreement is now documented.** cinnabar's evidence says "scroll locked". Measured on **cinnabar's own anchor** `c02678a` at 390×844: `/svadebnye-torty/` wheel **+500**, `PageDown` **+738**; `/prigorody/gatchina/` wheel **+500**, `PageDown` **+598**; `body` overflow `hidden`, `position: static`. Same at `025b9b2`. The class is applied and does nothing — the proxy error MC-06 names.
+- **MC-03 — genuine open conflict.** cinnabar: 56 chips, 4 per page. Mine: 68, per-city (gatchina 4, kolpino 7, … tosno 7, vsevolozhsk 4); 40 change a character. "68/125" and "4 per page" cannot both hold. A third party should settle it — the per-city table is the falsifiable form.
+- **MC-01** corroborated; **MC-05** left open by both of us (cinnabar measures 44 px on a different element/page than my 312×22 meringue summary).
+
 ## 4. Reviewed and *not* raised (to keep the matrix clean)
 
 - **Touch targets generally.** 188 targets on `/`, 15 below 24×24 (footer/nav link rows at 350×20, hero rating badges at 84–98×19), 21 on `/prigorody/gatchina/`; all pass the WCAG 2.5.8 spacing exception; the mobile docking nav, messenger rings, calculator options, theme toggle, cart and back-to-top all meet 44 px. The 44 px product target remains a guideline, not a conformance failure — **no row**.

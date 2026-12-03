@@ -31,6 +31,7 @@ GitHub code search "CALIPER repo:FedorMilovanov/AuditRepo" → total_count 0
 | `README.md` | this identity/scope block |
 | `REPORT.md` | findings, classifications, integration proposals, limitations |
 | `data/asset-revision-consent-only.json` | mutation-test proof that a consent-only revision drift passes every gate |
+| `data/peer-adjudication-response.json` | Cross-check against the independent cinnabar adjudication already in `main`: **MC-04 withdrawn**, MC-02 defended with a measurement on cinnabar's own anchor, MC-03 left as a genuine count conflict |
 | `data/scroll-lock-witness.json` | **MC-06** — the consent modal's scroll lock does not work (`html{overflow-x:hidden}` blocks body overflow propagation); measured at both anchors, so pre-existing; promoted out of MC-02 |
 | `data/anchor-drift-witness.json` | Live `main` moved to `025b9b2` after this pass began; per-finding survival check at HEAD, and MC-02 flagged for re-measurement |
 | `data/geo-chip-witness.json` | MC-03 reproduced per city (68 of 125 match the pattern, zero differences; 40 are true grammar defects), the fix built and re-counted to 0, and the three greps that give 69 / 64 / 68, the three greps that give 69 / 64 / 68, and one false positive withdrawn |
