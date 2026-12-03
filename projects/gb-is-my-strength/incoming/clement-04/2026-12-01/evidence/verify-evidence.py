@@ -289,7 +289,12 @@ def check_handoff_matches_evidence(errors):
     starting from HANDOFF saw stale figures the report and JSON already
     contradicted, and no gate compared them.
     """
-    h = (INTAKE / 'HANDOFF.md').read_text(encoding='utf-8')
+    handoff_path = INTAKE / 'HANDOFF.md'
+    if not handoff_path.is_file():
+        fail('HANDOFF.md: missing, so nothing can be compared against the evidence',
+             errors)
+        return
+    h = handoff_path.read_text(encoding='utf-8')
     h_plain = h.replace('*', '')  # markdown emphasis must not hide a count
     drift_path = HERE / 'product-main-drift.json'
     if drift_path.is_file():
@@ -603,7 +608,10 @@ def main() -> int:
     print(f'MASTER citations checked : {MASTER.name if MASTER.is_file() else "MISSING"}')
     print(f'rows with owner+closure  : {sum(1 for r in table_rows if r.get("next_owner") and r.get("closure"))}/{len(table_rows)}')
     print(f'§12 ids                  : {len(report_ids)}')
-    print(f'proposal rows covered    : {sum(1 for r in table_rows if r["id"] in (INTAKE / "proposals" / "master-row-text.md").read_text(encoding="utf-8"))}/{len(table_rows)}')
+    proposal_path = INTAKE / 'proposals' / 'master-row-text.md'
+    proposal_text = proposal_path.read_text(encoding='utf-8') if proposal_path.is_file() else ''
+    print(f'proposal rows covered    : '
+          f'{sum(1 for r in table_rows if r["id"] in proposal_text)}/{len(table_rows)}')
 
     if errors:
         print('\nEVIDENCE SELF-CHECK: FAIL')

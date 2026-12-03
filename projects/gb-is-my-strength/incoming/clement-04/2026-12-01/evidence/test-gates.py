@@ -189,6 +189,15 @@ def mut_locator_abbreviated(dest):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
+
+def mut_master_missing(dest):
+    (dest.parents[2] / 'verified' / 'MASTER_BUG_MATRIX.md').unlink()
+
+
+def mut_proposal_missing(dest):
+    (dest / 'proposals' / 'master-row-text.md').unlink()
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -207,6 +216,8 @@ CASES = [
     ('разбивка §1 расходится с цензом', mut_article_like_split, 'split'),
     ('строка C4-08 не цитирует ценз построчно', mut_lang_row_pair, 'census pair'),
     ('locator сокращён многоточием', mut_locator_abbreviated, 'ellipsis'),
+    ('MASTER отсутствует', mut_master_missing, 'MASTER_BUG_MATRIX.md'),
+    ('файл предложения отсутствует', mut_proposal_missing, 'master-row-text.md'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),
     ('журнал исправлений ссылается на будущую ревизию', mut_corrections_future_revision, 'entry claims revision'),
 ]
@@ -231,7 +242,8 @@ def main() -> int:
             caught = code != 0
             results.append({'case': name, 'result': 'CAUGHT' if caught else 'MISSED',
                             'exit': code, 'expected': expect,
-                            'mentions_expected': expect in out})
+                            'mentions_expected': expect in out,
+                            'traceback': 'Traceback (most recent call last)' in out})
             print(f'{"CAUGHT " if caught else "MISSED "} {name}')
             if not caught:
                 failures.append(name)
@@ -242,7 +254,12 @@ def main() -> int:
     if args.json_out:
         pathlib.Path(args.json_out).write_text(
             json.dumps(payload, ensure_ascii=False, indent=1), encoding='utf-8')
+    crashed = [r['case'] for r in results if r.get('traceback')]
     print(f'\ncaught {payload["caught"]}/{payload["cases"]}')
+    if crashed:
+        print('CRASHED INSTEAD OF FAILING:', crashed)
+    if crashed:
+        return 1
     if failures:
         print('DECORATIVE GATES:', failures)
         return 1
