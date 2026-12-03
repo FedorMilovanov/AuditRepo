@@ -36,6 +36,7 @@ RESULT: all runnable checks passed, 0 skipped
 | если вы хотите | читайте |
 |---|---|
 | итог одной страницей | `REPORT.md` §A |
+| **шесть волн как одна история — и одна команда, которая её проверяет** | `REPORT.md` §BA → `sh evidence/verify-all.sh` (гейт 33) |
 | что именно предложено по каждому пункту | `D-1-D-11-master-disposition.md` |
 | главную находку (25 стихов) | `REPORT.md` §D-1, затем `evidence/red-team-fixtures.txt` |
 | воспроизвести числа | `evidence/surface-glyph-scan.py` + прогон из корня Product |

@@ -517,6 +517,19 @@ if have_product; then
     fi
 fi
 
+# 33. §BA: §AU..§AZ are one causal chain, not six findings. This asserts the
+#     chain — every arrow is a check. If a link stops being true the arm names
+#     it and fails, because a narrative whose links are not executable is the
+#     exact defect this series has been documenting for six waves.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/reading-time-chain.py") >"$OUT" 2>&1; then
+        pass "reading-time-chain (9 links AU->AZ all hold; every wave represented)"
+    else
+        fail "reading-time-chain (a link in the AU..AZ chain no longer holds — see which)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

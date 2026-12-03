@@ -2434,3 +2434,53 @@ The previous run wrote `00:50:48`. The run that changes it is stamped `02:34:58`
 **§AZ7. Twenty-eighth form.** §AP a rule that cannot fail · §AQ a mode nobody requests · §AR a check that skips its subject · §AS a check that reads text instead of code · §AT an expectation edited to match the defect · §AU a gate that verifies agreement among copies of a number · §AV a repair where main cannot see it · §AW a measurement of a file never delivered · §AX a process certified by a screenshot · §AY an approval that cannot be applied · **§AZ: the system forbids technical commits from setting editorial dates, the enforcement is written, reviewed and unreachable — and the field it protects is being filled, to the second, by the timestamp of the bot run that fills it.**
 
 **§AZ8. Reproduce.** `evidence/editorial-dates-are-build-times.txt`. Gate **32** of `evidence/verify-all.sh` (`editorial-dates-are-build-times.py`) collects every published `dateModified`, converts to UTC, and asks `git log --since/--until` for a commit at that exact instant; it prints the authoring bot and quotes the diff that both reads and writes the clock. Controls: both kinds must be present (14 machine / 34 not), not every date may be machine time, and the violated policy must still be stated in the tree — else the arm refuses. Two mutations ran and both exit 1. `verify-all.sh` **34/34 PASS, 0 skipped**. Product `b3b054c31`, 0 tracked changes.
+
+## §BA — Six waves, one machine: the reading-time story told as a single chain
+
+**§BA1. Why this section exists.** §AU, §AV, §AW, §AX, §AY and §AZ each reported a defect, and each was corrected in place as the next wave falsified part of the last. Six separate sections is the right shape for evidence and the wrong shape for a decision: an owner reading them in order sees six findings and cannot see that they are **one**. This section states the chain, and — because a chain asserted in prose is exactly the defect this series has spent six waves documenting — it is also a runnable check, gate 33.
+
+**§BA2. The chain.**
+
+```
+AU  the number is wrong                 71 мин declared, 23 implied by its own wordCount (3.09x)
+AU  the gate never counts words         it cross-checks copies of the value, not the value
+AU  the repair exists and is unmerged   commit 20f1d8b73, not reachable from HEAD
+AW  the measured file is not delivered  the route is owner=astro, skipped by copy-legacy-to-dist
+AW  the delivered object contradicts itself   readingTime and wordCount share one literal
+AV  the policy that would catch it is off-main   5 policy files, 0 in origin/main
+AX  another published count is wrong and unchecked   JSON-LD 8094 vs 5223 assembled
+AY  the approvals are inert             48 owner-approved decisions, 1 approved in the registry
+AZ  the vacuum is filled by a bot clock 14 of 48 pages carry an exact commit instant
+```
+
+Nine links, six waves. Gate 33 asserts each arrow against the tree and prints `LINK` or `BREAK` with the number that decides it; when one arrow is falsified it names that arrow and fails. The mutation was run: forcing the first link to claim the number is fine produces
+
+```
+BREAK  AU  declared reading time is wrong         71 declared vs 23 … (3.09x)
+BROKEN LINKS: ['AU  declared reading time is wrong']
+```
+
+**§BA3. What a single reader should understand in one paragraph.** The site declares reading times that are wrong by up to 3.09×. The audit that is supposed to catch this compares five copies of the number to each other and never divides a word count by anything, so it passes on a page that declares 71 minutes for 23 minutes of text. The repair — a commit, and a whole documented 180-wpm policy in five scripts — exists on a branch, and `main` contains none of it. Two waves of this audit then measured the tracked `articles/*/index.html` files, which are not delivered at all: the route is Astro-owned and the copy step skips it, so the correct object to measure is the page head, where `readingTime` and `wordCount` sit ten lines apart and one of the nine pages contradicts itself. Beyond reading time, the same shape repeats twice more: a word count published inside JSON-LD for machines is 55 % too high and no gate reads the field, and the editorial dates the owner formally approved in 48 signed decisions cannot be applied at all, because six of them name routes the registry does not contain and the first orphan aborts the run — so what readers and crawlers receive is, on fourteen pages, the timestamp of the automated commit that wrote it.
+
+**§BA4. The single mechanism, named once.** Every one of the six waves is the same defect wearing a different field:
+
+> a value is copied, propagated, frozen or published — and the only check attached to it compares it to *another copy of itself*.
+
+`gill-reading-time-canonical-audit.js` compares five copies. The editorial freeze compares five clock sources to each other. The `dateModified` field is written by the process whose clock it records. Nothing in the chain ever asks the independent question: **is this number true of the thing it describes?** That is why the defects cluster in one place — the site is thorough about consistency and silent about correspondence, and a consistent copy of a wrong number passes every gate it has.
+
+**§BA5. What an owner would have to decide, in one list.** Not what the audit recommends — what the audit cannot decide:
+
+| # | decision | why it is the owner's |
+|---|---|---|
+| 1 | merge `4786e4e2` (or its policy alone) → makes reading time arithmetic, at 180 wpm | is 180 wpm the current policy; does the branch still apply |
+| 2 | which file is canonical for these routes: MDX, page head, or legacy HTML | migration-lane policy, not a measurement |
+| 3 | how `readingTime` and `wordCount` are kept in agreement — one derived from the other at build time, or checked | editorial vs build-time authority |
+| 4 | delete or wire the 35 orphaned Nagornaya section components | they may be the intended page or abandoned scaffolding |
+| 5 | reconcile the six orphaned decision routes, then re-apply the 48 approvals | six routes were removed or renamed; which is correct |
+| 6 | stop the bot writing editorial dates, and decide what fills the field | §AZ shows the policy exists; the mechanism to honour it does not |
+
+**§BA6. What this section does not do.** It does not add a finding — every line above is one already proven in its own section, with its own gate and its own controls. It does not re-rank them, and it does not soften the corrections: §AW retracted three of §AV's five counts, §AZ corrected §AY's commit and count, and both corrections stand in the sections where they were made. **A summary that quietly absorbed a correction would be a worse artefact than no summary.**
+
+**§BA7. Twenty-ninth form.** §AP a rule that cannot fail · §AQ a mode nobody requests · §AR a check that skips its subject · §AS a check that reads text instead of code · §AT an expectation edited to match the defect · §AU a gate that verifies agreement among copies of a number · §AV a repair where main cannot see it · §AW a measurement of a file never delivered · §AX a process certified by a screenshot · §AY an approval that cannot be applied · §AZ a field filled by the clock of the process that fills it · **§BA: six findings, one mechanism — and the report of that mechanism would have been the seventh instance of it had the chain been a paragraph instead of nine executable links.**
+
+**§BA8. Reproduce.** `evidence/reading-time-chain.txt`. Gate **33** of `evidence/verify-all.sh` (`reading-time-chain.py`) re-derives all nine links from the tree: the declared-vs-implied ratio, the absence of any `/180` in the canonical audit, the reachability of `20f1d8b73`, the ownership class of the measured route, the presence of both numbers in one object, the five policy files' absence from `origin/main`, the JSON-LD overstatement, the decision/approval counts, and the machine-instant census. Controls: at least nine links, **every wave from AU to AZ represented by name**, the AZ criterion still discriminating, and no link a constant. `verify-all.sh` **35/35 PASS, 0 skipped**. Product `b3b054c31`, 0 tracked changes.

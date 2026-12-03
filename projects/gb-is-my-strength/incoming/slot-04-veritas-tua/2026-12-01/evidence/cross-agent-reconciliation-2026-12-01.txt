@@ -3135,8 +3135,56 @@ AZ7. TWENTY-EIGHTH FORM. The system forbids technical commits from setting
      and the field it protects is filled, to the second, by the timestamp of
      the bot run that fills it.
 
-STATUS: verify-all.sh 34/34 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
-30 §AX, 31 §AY, 32 §AZ. Product b3b054c31, 0 tracked changes.
+────────────────────────────────────────────────────────────────────────────
+§BA — EVIDENCE TRANSCRIPT  (six waves as one chain, asserted not narrated)
+
+BA1. WHY. Six sections is right for evidence and wrong for a decision: an owner
+     reading them sees six findings, not one machine. This states the chain AND
+     makes it a check, because a chain asserted in prose is the very defect the
+     series documents.
+
+BA2. THE NINE LINKS, each re-derived from the tree by gate 33:
+        AU declared reading time is wrong            71 vs 23 implied (3.09x)
+        AU the canonical audit never divides by 180  no /180 in its source
+        AU the repair exists but is not an ancestor  20f1d8b73 unreachable from HEAD
+        AW the measured route is astro-owned         owner=astro, never copied
+        AW readingTime and wordCount share one literal
+        AV the policy exists only off main           5 of 5 absent from origin/main
+        AX a published JSON-LD wordCount overstates  8094 vs 5223 (1.55x)
+        AY approvals exist and are not reflected     48 on file, 1 approved
+        AZ pages dated by an exact commit instant    14 of 48 (29%)
+
+     Mutation: forcing link 1 to claim the number is fine ->
+        BREAK  AU  declared reading time is wrong   71 vs 23 (3.09x)
+        BROKEN LINKS: ['AU  declared reading time is wrong']
+     The gate names the arrow, it does not merely fail.
+
+BA3. THE ONE MECHANISM. All six waves are one defect wearing different fields:
+     a value copied / propagated / frozen / published, where the only attached
+     check compares it to ANOTHER COPY OF ITSELF. Five copies of a reading time;
+     five clock sources against each other; a date field written by the process
+     whose clock it records. Nothing asks the independent question — is this
+     number true of the thing it describes. The site is thorough about
+     consistency and silent about correspondence.
+
+BA4. THE SIX DECISIONS THAT ARE THE OWNER'S (table in REPORT §BA5): merge the
+     policy and confirm 180 wpm; which file is canonical; how readingTime and
+     wordCount are kept in agreement; the 35 orphaned section components;
+     reconciling the six orphaned decision routes; stopping the bot from
+     writing editorial dates.
+
+BA5. WHAT THIS SECTION DOES NOT DO. It adds no finding. It does not re-rank.
+     It does not absorb the corrections: §AW retracted three of §AV's five
+     counts and §AZ corrected §AY's commit and count, and both stand where they
+     were made. A summary that quietly absorbed a correction would be worse
+     than no summary.
+
+BA6. TWENTY-NINTH FORM. The report of this mechanism would have been the
+     seventh instance of it, had the chain been a paragraph instead of nine
+     executable links.
+
+STATUS: verify-all.sh 35/35 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
+30 §AX, 31 §AY, 32 §AZ, 33 §BA. Product b3b054c31, 0 tracked changes.
 Product b3b054c31, 0 tracked changes.
 Product b3b054c31 (recloned read-only this wave), 0 tracked changes.
 Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.

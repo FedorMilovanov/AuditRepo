@@ -247,3 +247,12 @@ Evidence for every line below: `incoming/slot-04-veritas-tua/2026-12-01/` (REPOR
 - **Correction to §AY published in place:** §AY named `23a52b36b` and said eight pages. The commit is `27ab9a544` and the count is nine; `23a52b36b` is the *next* bot run, and I had matched the subject instead of the instant.
 - Not claimed: that the other 34 dates are correct. «No commit at that instant» only rules out lift-from-committer-time; matching the publication event needs the owner's record, which is what the inert ledgers were meant to provide.
 
+### J. The six reading-time waves are one mechanism (§BA)
+
+Read in order, §AU–§AZ describe a single system rather than six findings. Gate 33 (`reading-time-chain.py`) asserts the chain link by link against the tree and names the arrow when one is falsified — because the summary of this defect, written as prose, would have been the seventh instance of it.
+
+- **The mechanism, named once:** a value is copied, propagated, frozen or published, and the only check attached to it compares it to **another copy of itself**. Five copies of a reading time (§AU); five clock sources against one another (§AY); a date field written by the process whose clock it records (§AZ). Nothing asks the independent question — *is this number true of the thing it describes?*
+- **Why the defects cluster:** the repository is thorough about consistency and silent about correspondence. A consistent copy of a wrong number passes every gate it has.
+- **Six decisions the audit cannot make, listed in REPORT §BA5:** merge the 180-wpm policy; which file is canonical; how `readingTime`/`wordCount` are kept in agreement; the 35 orphaned section components; the six orphaned decision routes; stopping the bot writing editorial dates.
+- **Corrections kept where they were made:** §AW retracted three of §AV's five counts; §AZ corrected §AY's commit and count. A summary that absorbed them silently would be worse than no summary.
+
