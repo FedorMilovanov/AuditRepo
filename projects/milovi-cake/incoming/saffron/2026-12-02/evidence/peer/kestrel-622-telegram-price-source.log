@@ -1,0 +1,91 @@
+=== Product HEAD ===
+025b9b241c0d51156157f54f7f65320918dc7179
+=== Telegram href counts (HTML, excluding _site) ===
+     73 https://t.me/milovi_cake
+     61 https://t.me/MiloviCake
+=== personal account files ===
+./gallery/index.html
+./index.html
+./meringue-roll/index.html
+./prigorody/_template.html
+./prigorody/gatchina/index.html
+./prigorody/kolpino/index.html
+./prigorody/krasnoe-selo/index.html
+./prigorody/kronshtadt/index.html
+./prigorody/kudrovo/index.html
+./prigorody/lomonosov/index.html
+./prigorody/murino/index.html
+./prigorody/pavlovsk/index.html
+./prigorody/peterhof/index.html
+./prigorody/pushkin/index.html
+./prigorody/sestroretsk/index.html
+./prigorody/shushary/index.html
+./prigorody/tosno/index.html
+./prigorody/vsevolozhsk/index.html
+./privacy/index.html
+./svadebnye-torty/index.html
+=== channel files ===
+./bento-torty/index.html
+./call/index.html
+./detskie-torty/index.html
+./dostavka-i-oplata/index.html
+./index.html
+./meringue-roll/index.html
+./o-konditere/index.html
+./otzyvy/index.html
+./prigorody/_template.html
+./prigorody/gatchina/index.html
+./prigorody/index.html
+./prigorody/kolpino/index.html
+./prigorody/krasnoe-selo/index.html
+./prigorody/kronshtadt/index.html
+./prigorody/kudrovo/index.html
+./prigorody/lomonosov/index.html
+./prigorody/murino/index.html
+./prigorody/pavlovsk/index.html
+./prigorody/peterhof/index.html
+./prigorody/pushkin/index.html
+./prigorody/sestroretsk/index.html
+./prigorody/shushary/index.html
+./prigorody/tosno/index.html
+./prigorody/vsevolozhsk/index.html
+./svadebnye-torty/index.html
+./tort-na-den-rozhdeniya/index.html
+./tort-s-dostavkoy/index.html
+./zakazat-tort-spb/index.html
+=== home contexts ===
+162:        "https://t.me/MiloviCake",
+560:         href="https://t.me/milovi_cake"
+681:          <a href="https://t.me/milovi_cake" target="_blank" rel="noopener noreferrer" class="btn-hero-messenger btn-hero-tg btn-hero-ring" aria-label="Написать в Telegram">
+1198:          <a href="https://t.me/milovi_cake" target="_blank" rel="noopener noreferrer" class="messenger-bar-btn messenger-bar-tg">
+1214:          <a href="https://t.me/MiloviCake" target="_blank" rel="noopener noreferrer" class="social-link tg">
+1266:          <a href="https://t.me/MiloviCake" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+1283:          <a href="https://t.me/milovi_cake" target="_blank" rel="noopener noreferrer">Telegram</a>
+1542:      <a id="btnTG" href="https://t.me/milovi_cake" target="_blank" rel="noopener noreferrer" class="btn-tg tg" onclick="buildTG(event)">Отправить в Telegram</a>
+=== sameAs ===
+        }
+      ],
+      "priceRange": "₽₽",
+      "servesCuisine": "Кондитерские изделия",
+      "hasMap": "https://yandex.ru/maps/org/milovi_cake_torty_na_zakaz/89655951103/",
+      "sameAs": [
+        "https://vk.com/milovi_cake",
+        "https://t.me/MiloviCake",
+        "https://www.youtube.com/@milovi_cake",
+        "https://yandex.ru/maps/org/milovi_cake_torty_na_zakaz/89655951103/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+=== canonical site price lines ===
+Ориентиры по каталогу; окончательную стоимость, состав, оформление и дату изготовления согласовывают при заказе.
+
+- Бисквитный торт: от 2 800 ₽/кг, заказ от 2 кг.
+- Бенто-торт: от 1 600 ₽, вес примерно 350 г.
+- Макси-бенто: от 3 000 ₽, вес примерно 1 100 г.
+- 3D-торт: от 5 000 ₽/кг, заказ от 3 кг.
+- Свадебный торт: от 3 000 ₽/кг. Можно обсудить стиль Ламбет с кремовыми рюшами, крупный бант или небольшие бантики. Детали декора и возможность исполнения согласовываются индивидуально.
+- Дегустационный сет начинок для свадебного торта: обсуждается по запросу. Состав, стоимость, сроки и возможность изготовления согласовываются индивидуально; фиксированные условия не установлены на сайте. Подробнее: https://milovicake.ru/svadebnye-torty/#wedTasting
+- Меренговый рулет: 2 500 ₽ за рулет весом 1 100 г. Хранить в холодильнике при +2…+6 °C не более 48 часов с момента изготовления.
+- Пирожное «Павлова»: от 350 ₽/шт., заказ от 2 шт.
+- Капкейки: от 350 ₽/шт., заказ от 6 шт. одного вкуса.
