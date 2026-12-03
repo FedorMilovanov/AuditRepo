@@ -33,7 +33,7 @@ GitHub code search "CALIPER repo:FedorMilovanov/AuditRepo" → total_count 0
 | `data/asset-revision-consent-only.json` | mutation-test proof that a consent-only revision drift passes every gate |
 | `data/scroll-lock-witness.json` | **MC-06** — the consent modal's scroll lock does not work (`html{overflow-x:hidden}` blocks body overflow propagation); measured at both anchors, so pre-existing; promoted out of MC-02 |
 | `data/anchor-drift-witness.json` | Live `main` moved to `025b9b2` after this pass began; per-finding survival check at HEAD, and MC-02 flagged for re-measurement |
-| `data/geo-chip-witness.json` | MC-03 reproduced per city (68 of 125, zero differences), the three greps that give 69 / 64 / 68, and one false positive withdrawn |
+| `data/geo-chip-witness.json` | MC-03 reproduced per city (68 of 125 match the pattern, zero differences; 40 are true grammar defects), the fix built and re-counted to 0, and the three greps that give 69 / 64 / 68, the three greps that give 69 / 64 / 68, and one false positive withdrawn |
 | `data/consent-reference-witness.json` | MC-04 re-enumerated page by page (31 of 32 script-bearing pages unversioned, not 30/30), the refuted "referenced twice on /" detail, the three-artefact conflict, and a live check of the unversioned URL |
 
 ## Preservation boundary

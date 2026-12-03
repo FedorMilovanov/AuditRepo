@@ -60,7 +60,7 @@ Method summary (detail per finding): full 30-route static census, generator/data
 - **Measurement to settle it:** first-visit scroll depth into `wedCollection` and `wedBrief` on `/svadebnye-torty/`, and `lp_gallery_click`/`generate_lead` flow-through, before/after — the loader already emits `lp_*` goals, so no new instrumentation is required. **Do not claim a conversion gain without this.**
 - **Independent verification:** none yet.
 
-### CALIPER-MC-03 — `meta keywords` on 27 pages is auto-built from the same chip array that prints 68 grammatically wrong city chips ("в Гатчину", "в Колпино")
+### CALIPER-MC-03 — `meta keywords` on 27 pages is auto-built from the same chip array that prints city chips in the wrong case ("в Гатчину" — 40 that change a character, 68 that match the pattern)
 
 - **Category:** BUG (visible copy correctness) + SYSTEM ROOT (one generator field feeds both the visible chips and the obsolete meta).
 - **Affected URLs:** all 14 `/prigorody/<city>/` pages; 68 of 125 chips.
