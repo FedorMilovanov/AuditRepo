@@ -108,12 +108,13 @@ After that, absorbed symptom rows leave MASTER; they do not remain forever as cl
 
 Use specific labels as applicable: `verified-source`, `verified-build`, `verified-artifact`, `verified-browser`, `verified-production-like-dist`, `verified-live`, `verified-lifecycle`, `current-confirmed-for-work`, `necessary-improvement`, `systemic-root`, `audit-drift`, `wrong-build`, `stale`, `invalid`.
 
-Do not write only `verified` without saying what was witnessed and what decision it supports.
+Do not write only `verified` without saying what was witnessed and what decision it supports. Bind artifact/runtime evidence to the exact source/build identity (or clearly mark it unattributed), command/input, relevant environment and measured output. A gate's own PASS is not a witness for an unmeasured condition: for disputed/high-risk validation, use a distinguishing negative control when feasible (e.g. missing reference/input must not silently regenerate its own baseline and pass). Separate source/module execution from actual build and live evidence.
 
 ## Anti-patterns
 
 - requiring three agents for every normal task;
 - treating agent count as independence;
+- leaving active repair instructions, candidate rows or machine statuses after a claim was withdrawn; preserve history, but reconcile operative fields before admission;
 - promoting a nice-to-have refactor to MASTER without proving necessity;
 - requiring live deployment for a source-only claim;
 - reopening legacy because Product HEAD moved;

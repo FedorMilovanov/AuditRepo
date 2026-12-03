@@ -1,0 +1,82 @@
+{
+  "article": {
+    "title": "Гато Opéra: Dalloyau, Lenôtre и спор об авторстве — Patisserie Russe",
+    "h1": [
+      "Гато Opéra: Dalloyau, Lenôtre и спор об авторстве"
+    ],
+    "canonical": "https://french.milovicake.ru/articles/opera-gateau-histoire/",
+    "jsonld": [
+      "Article",
+      "BreadcrumbList"
+    ],
+    "images": [
+      {
+        "src": "http://127.0.0.1:8081/images/logo-128.webp",
+        "w": 64,
+        "h": 64,
+        "complete": true,
+        "alt": "Patisserie Russe"
+      },
+      {
+        "src": "http://127.0.0.1:8081/images/articles/opera-gateau-histoire.webp",
+        "w": 1280,
+        "h": 800,
+        "complete": true,
+        "alt": "AI-иллюстрация исторического материала: Торт «Опер"
+      },
+      {
+        "src": "http://127.0.0.1:8081/images/articles/history-confectionery-profession-cover.webp",
+        "w": 0,
+        "h": 0,
+        "complete": false,
+        "alt": "Иллюстрация исторической кондитерской мастерской с"
+      },
+      {
+        "src": "http://127.0.0.1:8081/images/articles/financier-histoire.webp",
+        "w": 0,
+        "h": 0,
+        "complete": false,
+        "alt": "AI-иллюстрация исторического материала: Финансье: "
+      },
+      {
+        "src": "http://127.0.0.1:8081/images/articles/canele-bordeaux-histoire.webp",
+        "w": 0,
+        "h": 0,
+        "complete": false,
+        "alt": "AI-иллюстрация исторического материала: Канеле Бор"
+      }
+    ],
+    "text": 12210,
+    "faq": 0,
+    "links": [
+      "https://milovicake.ru/",
+      "https://milovicake.ru/",
+      "https://milovicake.ru/",
+      "https://milovicake.ru/"
+    ]
+  },
+  "menu": {
+    "exists": true,
+    "hidden": false,
+    "aria": null,
+    "w": 390,
+    "h": 405,
+    "display": "block",
+    "visibility": "visible",
+    "links": [
+      "История",
+      "Конфиденциальность"
+    ],
+    "expanded": "true"
+  },
+  "menuEscape": {
+    "expanded": "false",
+    "display": null
+  },
+  "search": {
+    "dialog": true,
+    "input": true,
+    "text": "ESC\nВСЕ · 158\n✦ШЕФЫ И МАСТЕРА58\nTKТЕХНИКИ14\nRCРЕЦЕПТЫ55\nECЦИФРЫ ГУРМАНА5\nHCHISTOIRE CULINAIRE19\nFRФРАНЦУЗСКАЯ КУХНЯ7\n\nСтрелки вверх и вниз выбирают результат, Enter открывает его. Tab переходит к кнопкам. Escape сбрасывает запрос или закрывает поиск.\n\nШефы и Мастера. 1 из 7. Enter — открыть.\nПЕРЕЙТИ"
+  },
+  "errors": []
+}

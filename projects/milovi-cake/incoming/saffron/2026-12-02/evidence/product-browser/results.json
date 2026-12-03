@@ -1,0 +1,46 @@
+{
+  "nojs/": {
+    "h1": [
+      "Milovi Cake\n         — частный кондитер в СПб"
+    ],
+    "imgs": 13,
+    "overflow": false,
+    "bodyText": 7056,
+    "status": 200
+  },
+  "nojs/gallery/": {
+    "h1": [
+      "Галерея тортов Milovi Cake"
+    ],
+    "imgs": 1,
+    "overflow": false,
+    "bodyText": 1252,
+    "status": 200
+  },
+  "nojs/prigorody/pushkin/": {
+    "h1": [
+      "Торты на заказ\n        в Пушкине\n        от Milovi Cake"
+    ],
+    "imgs": 11,
+    "overflow": false,
+    "bodyText": 6537,
+    "status": 200
+  },
+  "burgerCount": 1,
+  "menu": {
+    "cls": "mobile-menu open",
+    "w": 390,
+    "h": 844,
+    "visibility": "visible",
+    "links": 17,
+    "bodyCls": "mc-home mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready mc-dock-out menu-open"
+  },
+  "menuEsc": "mc-home mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready mc-dock-out",
+  "notFound": {
+    "status": 404,
+    "title": "Страница не найдена — Milovi Cake",
+    "h1": [
+      "Страница не найдена"
+    ]
+  }
+}

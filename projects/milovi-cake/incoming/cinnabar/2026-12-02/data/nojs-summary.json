@@ -1,0 +1,64 @@
+{
+  "/": {
+    "body_text_chars": 7056,
+    "h1": "Milovi Cake\n— ЧАСТНЫЙ КОНДИТЕР В СПБ",
+    "persistent_hidden": []
+  },
+  "/prigorody/gatchina/": {
+    "body_text_chars": 6386,
+    "h1": "Торты на заказ\nв Гатчине\nот Milovi Cake",
+    "persistent_hidden": []
+  },
+  "/prigorody/kolpino/": {
+    "body_text_chars": 6151,
+    "h1": "Торты на заказ\nв Колпино\nот Milovi Cake",
+    "persistent_hidden": []
+  },
+  "/certificates/": {
+    "body_text_chars": 2228,
+    "h1": "Пройденные мной школы обучения",
+    "persistent_hidden": [
+      {
+        "tag": "ARTICLE",
+        "class": "cert-card featured",
+        "text": "ОКТЯБРЬ 2022\n«Торт на миллион 3.0»\n\nТрансформационный курс для кондитеров от Ксении Большан (@mafita"
+      },
+      {
+        "tag": "ARTICLE",
+        "class": "cert-card",
+        "text": "МАЙ 2024\nШоколадная флористика\n\nИрина Мошкина — золотой призёр Чемпионата России по кондитерскому ис"
+      },
+      {
+        "tag": "ARTICLE",
+        "class": "cert-card",
+        "text": "МАЙ 2024\nДетские торты\n\nКондитерская школа Praline — Припутнева Юлия\n\nОткрыть сертификат мастер-клас"
+      },
+      {
+        "tag": "ARTICLE",
+        "class": "cert-card",
+        "text": "ДЕКАБРЬ 2023\nАкварельная роспись по мастике. Барельеф\n\nКондитерская школа Praline — Припутнева Юлия\n"
+      },
+      {
+        "tag": "ARTICLE",
+        "class": "cert-card",
+        "text": "ОКТЯБРЬ 2022\nТорт от А до Я\n\nКондитерская школа Praline — Припутнева Юлия\n\nОткрыть сертификат мастер"
+      }
+    ]
+  },
+  "/gallery/": {
+    "body_text_chars": 1250,
+    "h1": "Галерея тортов Milovi Cake",
+    "persistent_hidden": [],
+    "counters": [
+      "0 ФОТО",
+      "0 ВИДЕО"
+    ],
+    "static_product_card": true,
+    "claimed_inventory": true
+  },
+  "/meringue-roll/": {
+    "body_text_chars": 3754,
+    "h1": "Меренговый\nрулет\nна заказ в СПб",
+    "persistent_hidden": []
+  }
+}
