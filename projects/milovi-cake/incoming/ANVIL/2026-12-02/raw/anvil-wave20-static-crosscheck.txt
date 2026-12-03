@@ -1,0 +1,560 @@
+
+==============================================================================
+S0  ANCHOR AND BUILD IDENTITY
+==============================================================================
+  Milovi_Cake checkout      : 025b9b241c0d51156157f54f7f65320918dc7179
+  checkout subject          : fix(perf): eliminate redundant scroll and dock layout work
+  working tree              : clean
+  built HTML pages          : 33
+  js/main.js               built sha256-12 82a70b5732c6 | wave 19 recorded 82a70b5732c6 | same artifact True
+                           source sha256-12 5228900af385 (the Pages build minifies, so source != built)
+  js/consent-analytics.js  built sha256-12 1584dd76c682 | wave 19 recorded 1584dd76c682 | same artifact True
+                           source sha256-12 e7ad04b3357c (the Pages build minifies, so source != built)
+  viewport under test       : 390x844, isMobile, hasTouch (Chromium 153 headless)
+  consent storage key       : 'milovi_analytics_consent_v1' (js/consent-analytics.js:10)
+  bottom nav is built by    : js/nav.js (945 lines), not by index.html
+
+==============================================================================
+S1  products[] CENSUS AND cartQuantityMax() REPLICATED PER ROW
+==============================================================================
+  declaration               : 'const products = [' at js/main.js:236
+  top-level rows            : 6  (brace-matched; a regex over `{...}` misses the
+                             row that carries a nested object literal)
+
+  line  id   name               unit  hasMaxi  maxiVariant maxi.unit cartQuantityMax()
+  237   1    Бисквитный торт    кг    -        False       -         20
+  240   2    Бенто торт         шт    true     True        шт        20
+  250   3    3D Торт            кг    -        False       -         20
+  252   4    Меренговый рулет   шт    -        False       -         20
+  255   5    Пирожное "Павлова" шт    -        False       -         20
+  257   6    Капкейки           шт    -        False       -         20
+
+  distinct caps over the shipped catalogue : [20]
+  'кг' rows carrying a maxiVariant         : NONE
+  => the `product.maxiVariant ? 5 : 20` branch is unreachable: it sits behind
+     `product.unit === 'кг'`, and the only row with a maxiVariant (id 2) is unit 'шт'
+     whose maxiVariant is also unit 'шт'. cartQuantityMax() is the constant 20.
+
+-- the function itself
+  js/main.js:671  function cartQuantityMax(product){
+  js/main.js:672  // Keep current business caps, rather than inventing new ones in the UI.
+  js/main.js:673  return product.unit === 'кг' ? (product.maxiVariant ? 5 : 20) : 20;
+  js/main.js:674  }
+
+-- the id-2 row verbatim (the citation PROBIT wave 15 §2 mis-numbers)
+  row starts at js/main.js:240 and spans 10 lines
+    :240   { id: 2, name: 'Бенто торт', fillGroup: 'bento', desc: 'Миниатюрный торт — идеальный подарок для особенного момента', min: '', price: '1 600 ₽', price
+    :241   slides: [IMG_BASE + '/bento_1.webp', IMG_BASE + '/bento_2.webp', IMG_BASE + '/bento_4.webp'],
+    :242   slidePos: ['60% 50%', 'center 5%', 'center 40%'],
+    :243   slideScale: [1.4, 1, 1],
+    :244   hasMaxi: true,
+    :245   maxiVariant: {
+    :246   name: 'Макси Бенто', desc: 'Увеличенный бенто торт — больше радости, больше вкуса', price: 'от 3 000 ₽/шт', priceNum: 3000, unit: 'шт', minQty: 1,
+    :247   slides: [IMG_BASE + '/bento_maxi.webp'], slidePos: ['center 40%'], slideScale: [1]
+    :248   }
+    :249   },
+
+==============================================================================
+S2  CAKE_CONFIGS versus THE CART CAP (the unreconciled pair)
+==============================================================================
+  CAKE_CONFIGS declared at js/main.js:347
+
+  type         weightMin  weightMax  step    pricePerKg fixedPrice  cart cap
+  biscuit      2          10         0.5     2800       null        20 (unit 'кг')
+  bento        1          1          1       null       1600        20 (unit 'шт')
+  bentomaxi    3          5          0.5     null       3000        20 (unit 'шт')
+  cake3d       3          15         0.5     5000       null        20 (unit 'кг')
+
+  divergence for biscuit    : calculator weightMax 10 kg versus cart cap 20 kg
+  the calculator's own guard: stepWeight() early-returns above weightMax and sets
+    js/main.js:2408  if (plus) plus.disabled = _calcWeight >= cfg.weightMax;
+    js/main.js:2443  if (plus) plus.disabled = _calcWeight >= cfg.weightMax;
+    js/main.js:2437  if (newVal < cfg.weightMin || newVal > cfg.weightMax) return;
+  the cart's guard          : changeQty() clamps to cartQuantityMax() and marks the
+                             button aria-disabled, never `disabled`
+    js/main.js:688  entry.qty = delta > 0 ? Math.min(nextQty, Math.max(maxQty, entry.qty)) : nextQty;
+
+-- price arithmetic at the two ceilings (pricePerKg 2800)
+  10 kg x 2800 = 28 000 RUB   (calculator ceiling, reproduced at runtime)
+  20 kg x 2800 = 56 000 RUB   (cart ceiling, reproduced at runtime)
+
+==============================================================================
+S3  TOKEN CENSUS: maxKg AND maxQty SPLIT (never as one alternation)
+==============================================================================
+  maxKg    occurrences in js/main.js : 0
+  maxQty   occurrences in js/main.js : 5
+      :683   const maxQty = cartQuantityMax(p);
+      :688   entry.qty = delta > 0 ? Math.min(nextQty, Math.max(maxQty, entry.qty)) : nextQty;
+      :786   const maxQty = cartQuantityMax(p);
+      :787   const atMax = qty >= maxQty;
+      :788   const limitText = 'Максимум: ' + maxQty + (isKg ? ' кг' : ' шт.');
+
+  => PROBIT wave 15 §3's «declared zero times» is false as written for the pair:
+     maxKg is 0, maxQty is 5. The substantive point survives - maxQty is a local
+     `const` inside renderCart(), never a field on any products[] row (S1) - but the
+     evidence sentence has to be split before it can be quoted.
+
+-- other shipped JS carrying either token
+  (no other shipped JS file carries either token)
+
+-- where the limit text is rendered
+  js/main.js:788  const limitText = 'Максимум: ' + maxQty + (isKg ? ' кг' : ' шт.');
+  js/main.js:789  const limitHint = atMax ? '<div class="cart-qty-limit" role="status">' + limitText + '</div>' : '';
+  js/main.js:803  return `<div class="cart-item" data-cart-id="${keyAttr}"><div class="cart-item-info"><h4>${p.name}</h4><div class="item-price">${p.price}</div>${p.min
+
+==============================================================================
+S4  PROBIT WAVE 15 CITATIONS, CHECKED LINE BY LINE
+==============================================================================
+  line   what PROBIT wave 15 says is there                          what is actually there
+  :236   the products[] declaration                                 const products = [
+  :348   CAKE_CONFIGS.biscuit (weightMax 10)                        biscuit:   { weightMin: 2, weightMax: 10, weightStep: 0.5, hasWeight: true,  hasQty: false, pric
+  :671   cartQuantityMax()                                          function cartQuantityMax(product){
+  :687   the changeQty() clamp                                      const nextQty = Math.round((entry.qty + delta * step) * 10) / 10;
+  :786   the cart's maxQty const                                    const maxQty = cartQuantityMax(p);
+  :788   the «Максимум: N кг» render site                           const limitText = 'Максимум: ' + maxQty + (isKg ? ' кг' : ' шт.');
+  :243   what PROBIT cites as «Бенто's unit is 'шт'»                slideScale: [1.4, 1, 1],
+  :250   what PROBIT cites as «its maxiVariant block»               { id: 3, name: '3D Торт', fillGroup: 'cake3d', desc: 'Уникальный дизайнерский торт с объёмными э
+
+  id 2 («Бенто торт», unit 'шт') starts at :240; its maxiVariant block is nested at
+  :240-:249. PROBIT's :243 is `slideScale:[1.4,1,1],` and its :250 is the id-3 row.
+  Same failure mode as PROBIT wave 19 §5 (ANVIL doc 21 §14): the mechanism and the
+  arithmetic are right, the line citations are not.
+
+==============================================================================
+S5  THE HANDOFF LADDER IN SOURCE
+==============================================================================
+
+-- fitCartWhatsAppUrl - three tiers and one refusal
+  :996   function fitCartWhatsAppUrl(chat, full) {
+  :997   const link = text => chat + '?text=' + encodeURIComponent(text);
+  :998   const direct = link(full);
+  :999   if (direct.length <= 4096) return { url: direct, compact: false };
+  :1000  const compact = buildMessage(true);
+  :1001  if (!compact) return null;
+  :1002  const compactUrl = link(compact);
+  :1003  if (compactUrl.length <= 4096) return { url: compactUrl, compact: true };
+  :1004  const lines = compact.split('\n');
+  :1005  const tailStart = lines.findIndex(line => line.startsWith('Итого (предварительно)'));
+  :1006  if (tailStart < 0) return null;
+  :1007  const items = lines.slice(2, tailStart).filter(line => line.startsWith('•'));
+  :1008  for (let count = items.length - 1; count >= 1; count--) {
+  :1009  const candidate = lines.slice(0, 2).concat(items.slice(0, count),
+  :1010  '  …и ещё ' + (items.length - count) + ' поз.', lines.slice(tailStart)).join('\n');
+  :1011  const url = link(candidate);
+  :1012  if (url.length <= 4096) return { url, compact: true };
+  :1013  }
+  :1014  return null;
+  :1015  }
+
+  the budget constant       : :999, :1003, :1012, :1150
+  tier 1 direct             : full message, url <= 4096
+  tier 2 compact            : buildMessage(true) drops the per-item detail lines
+  tier 3 trim               : item-by-item, emitting «...и ещё N поз.»; the loop runs
+                             from items.length-1 down to 1, so a ONE-line cart has no
+                             tier 3 at all
+  refusal                   : null -> «Заказ не помещается в ссылку. » + setCartStep(2)
+
+-- buildWA branches
+  :1024  if (fit && !fit.compact) {
+  :1026  const notice = 'Не удалось открыть WhatsApp. Откройте чат по ссылке ниже.';
+  :1029  showToast('Не удалось открыть WhatsApp');
+  :1035  const reason = fit
+  :1041  const opened = fit ? openCartMessenger(fit.url, 'whatsapp') : false;
+  :1042  if (!fit) setCartStep(2);
+  :1046  const notice = reason + (copied
+  :1052  showToast(fit ? 'Состав сокращён. Полный текст заказа доступен ниже.'
+
+-- the messenger opener and where the lead is emitted
+  :982   function openPrivateMessenger(url) {
+  :989   function openCartMessenger(url, channel) {
+  :992   if (handoff && window.MiloviConsent) window.MiloviConsent.leadHandoff(channel, 'cart');
+  :990   const handoff = openPrivateMessenger(url);
+  :991   setCartStep(handoff ? 3 : 2);
+  :992   if (handoff && window.MiloviConsent) window.MiloviConsent.leadHandoff(channel, 'cart');
+  :993   return handoff;
+  :994   }
+
+-- showCartHandoffRecovery - the retry link never carries the order in the DOM
+  :915   area.value = text;
+  :923   const retryWithText = channel === 'whatsapp' && destination.searchParams.has('text');
+  :924   destination.search = '';
+  :925   destination.hash = '';
+  :926   link.href = destination.href;
+  :930   if (retryWithText) {
+
+-- what step 3 does and does not hide
+  :663   if (cartFooter) cartFooter.style.display = 'none';
+  :702   function setCartStep(step) {
+  :821   cartFooter.style.display = 'block';
+  :1166  function goBackToCart() {
+  :1172  cartFooter.style.display = 'none';
+  => setCartStep() only toggles the indicator classes; the only place that hides
+     #cartFooter is goBackToCart(), so a recovery panel inserted into the footer is
+     still on screen while the indicator reads «3 Отправка».
+
+==============================================================================
+S6  THE PRICE DOCK STATE MACHINE (why the cart needs a calculator click first)
+==============================================================================
+  css/final-fixes.css:885
+      body:not(.mc-dock-idle):not(.mc-dock-out) .calc-right-col  {  transform: translateY(0);
+      }
+  css/final-fixes.css:888
+      body.mc-dock-idle .calc-right-col, body.mc-dock-out .calc-right-col  {  pointer-events: none;
+      transform: translateY(calc(100% + var(--mc-dock-overlap) + 2px));
+      }
+
+  => both hiding classes are on <body>, and the column is position:fixed, so no amount
+     of scrolling exposes it: only reveal() (removing mc-dock-idle) and the calculator
+     section intersecting (removing mc-dock-out) make it hit-testable.
+  js/main.js:3396  // toggle: `body.mc-dock-idle` hides the fixed strip until reveal.
+  js/main.js:3415  if (!document.body.classList.contains('mc-dock-idle')) return;
+  js/main.js:3416  document.body.classList.remove('mc-dock-idle');
+  js/main.js:3417  document.body.classList.add('mc-dock-shown');
+  js/main.js:3422  if (mq.matches && !document.body.classList.contains('mc-dock-shown')) {
+  js/main.js:3423  document.body.classList.add('mc-dock-idle');
+  js/main.js:3425  document.body.classList.remove('mc-dock-idle');
+  js/main.js:3492  document.body.classList.toggle('mc-dock-out', !entry.isIntersecting);
+
+
+-- the reveal triggers (the HOT list) and the observer that re-hides the dock
+  js/main.js:1510  const io = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.targ
+  js/main.js:1613  }, { threshold: 0.5, rootMargin: '-30% 0px -30% 0px' });
+  js/main.js:2024  }, { threshold: 0, rootMargin: '200px 0px' });
+  js/main.js:2260  const counterObserver = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { animateCounter(e.target); counterObserver
+  js/main.js:3165  }, { rootMargin: '300px 0px 300px 0px', threshold: 0 });
+  js/main.js:3167  const _revTypeObserver = new IntersectionObserver(function(entries) { if (entries[0].isIntersecting && STATE === 'typing' && !typeTimer) { setTimeout(
+  js/main.js:3414  function reveal() {
+  js/main.js:3474  var HOT = '.calc-opt, .calc-type-card, .calc-biscuit-opt, .calc-stepper-btn, .calc-add-btn, .btn-add, #calcOpenCartBtn, #calcCollapsedBar';
+  js/main.js:3475  function engaged(e) {
+  js/main.js:3494  }, { rootMargin: '0px 0px -15% 0px', threshold: 0 });
+
+-- the bottom nav: a second mobile cart entry that wave 13 never recorded
+  <nav id="mcNav"> is not in index.html at all - js/nav.js builds it at runtime.
+  js/nav.js:320   anchors rendered in the bar        var barItems = anchors.slice(0, 3)
+  js/nav.js:331   split around the order button      var leadingItems = barItems.slice
+  js/nav.js:361   the order button's class           orderBtn.className = 'mc-btn mc-btn--order'
+  js/nav.js:412   the overflow button                moreBtn.setAttribute('aria-label', 'Ещё')
+  anchors declared for PAGE 'main' : Каталог, Начинки, Отзывы, Контакты
+  => only the first three reach the bar; the fourth lives in the «Ещё» sheet, so the
+     home-page bar is 3 anchors + the order button + «Ещё» = 5 controls, which is what
+     the runtime census saw.
+
+  the order button's label and badge depend on the cart being non-empty:
+  js/nav.js:366   orderBtn.setAttribute('aria-label', hasCart ? 'Корзина' : 'Заказать');
+  js/nav.js:370   (hasCart ? '<span class="mc-btn-badge" data-cart-badge aria-hidden="true">0</span>' : '') +
+  js/nav.js:371   '<span class="mc-btn-label">' + (hasCart ? 'Корзина' : 'Заказать') + '</span>';
+  js/nav.js:372   // [r26] Счётчик в баре: updateCartUI() обновляет его через [data-cart-badge];
+  js/nav.js:375   var badge = orderBtn.querySelector('[data-cart-badge]');
+  js/nav.js:362   // [r31] На страницах без корзины (меренговый рулет, хаб пригородов) кнопка
+  js/nav.js:363   // называлась «Корзина», но открывала WhatsApp — покупатель ждал корзину.
+  js/nav.js:364   // Теперь подпись честная: есть корзина → «Корзина», нет → «Заказать».
+  => wave 13's cart-reachability census probed an EMPTY cart, where this control reads
+     «Заказать» and carries no badge; with one line added it reads «Корзина», shows the
+     count, and is hit-testable at 71x48 px - a working mobile cart entry.
+
+-- the estimate panel's backdrop
+  js/main.js:2646  let bd = document.getElementById('calcPanelBackdrop');
+  js/main.js:2648  if (!bd) { bd = document.createElement('div'); bd.id = 'calcPanelBackdrop'; bd.setAttribute('aria-hidden', 'true'); bd.addEventListener('click', close
+  css/style.css (minified, rule 1)  #calcPanelBackdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:103;pointer-events:auto}
+  css/style.css (minified, rule 1)  #calcPanelBackdrop.visible{display:block;animation:fadeIn 0.22s ease}
+
+==============================================================================
+S7  GALLERY INVENTORY (CINNABAR's «27 photos + 16 videos»)
+==============================================================================
+  js/gallery/data.js        : 28 photo + 16 video = 44 items
+  declaration               : js/gallery/data.js:10
+  header comment            : 44 works: 28 photos + 16 videos
+  #gxTotalCount in the static header : '44'
+  the SEO panel in the same static header : 28 HD-фотографий и 16 видеообзоров
+
+  => CINNABAR's NOJS-GALLERY row says 27 + 16; the shipped data file says 28 + 16.
+     ANVIL wave 19 measured 28 + 16 = 44 independently, so the row's conclusion
+     stands and its count is off by one on the photo side.
+
+==============================================================================
+S8  RUNTIME WITNESS ROLL-UP (every figure read back out of the JSON witnesses)
+==============================================================================
+
+-- S8.1 the dock state machine, 390x844
+  cold load, scrollY 0                           idle=True  out=True  shown=False col.pe=none  col.translateY=119)    
+                                                 bar: 21 px in viewport, centre hit-testable=False | add: pe=none vis=hidden 0 px in viewport
+  after 10 real wheel steps, calculator in view  idle=True  out=False shown=False col.pe=none  col.translateY=119)    
+                                                 bar: 21 px in viewport, centre hit-testable=False | add: pe=none vis=hidden 0 px in viewport
+  after one real click on a type card            idle=False out=False shown=True  col.pe=auto  col.translateY=3.60075)
+                                                 bar: 94 px in viewport, centre hit-testable=True | add: pe=auto vis=hidden 10 px in viewport
+  p1_barGeometry                 rect=[12, 823, 366, 94] hittable=0/5 blockers=['home']
+  p1_barGeometryAtCalc           rect=[12, 823, 366, 94] hittable=0/5 blockers=['calcWeightRow']
+  p1_barGeometryAfterReveal      rect=[12, 707, 366, 94] hittable=20/25 blockers=['A.mc-btn', 'A.mc-btn mc-active', 'BUTTON.mc-btn mc-btn--ord', 'mcMoreBtn']
+  the revealing click: hittable 25/25, 1 click event(s) reached the document, all isTrusted=True,
+                     target=['DIV.calc-opt calc-type-card se']
+
+-- S8.2 the calculator ceiling
+  presses 18 of 20 requested; every press re-scanned geometry before clicking
+  presses that delivered a click event  : 16 (all isTrusted=True, all target=['calcWeightPlus'])
+  presses swallowed by the native disabled attribute : 2 (clicks=0)
+  first press {"value": "2.5 кг", "result": "7 000 ₽", "guests": "≈ 13 чел."} -> last effective press {"value": "10 кг", "result": "28 000 ₽", "guests": "≈ 50 чел."}
+  ceiling state: weight=10 кг result=28 000 ₽ collapsed=28 000 ₽ guests=≈ 50 чел. plus.disabled=True plus.title=''
+  «Максимум» nodes anywhere in the calculator: none
+  one further real press on the disabled +: clicked=True hittable=25/25 click events=0 -> weight 10 кг
+
+-- S8.3 the cart ceiling
+  add to cart: hittable 25/25, target=['BUTTON.calc-add-btn'], badge 1 -> True
+  drawer opened from the dock cart button: inert=False aria-hidden=false rect=[0, 0, 390, 844] lines=1 total=28 000 ₽
+  presses 22 of 44 requested; clicks delivered on every press=True; all isTrusted=True
+  first {"value": "10.5 кг", "line": "29 400 ₽", "total": "29 400 ₽"}
+  last  {"value": "20 кг", "line": "56 000 ₽", "total": "56 000 ₽", "ariaDisabled": "true", "title": "Максимум: 20 кг", "limitNode": "Максимум: 20 кг", "limitRole": "status"}
+  presses at or beyond the cap: 3 (value frozen, click still delivered, no native disabled)
+  ceiling nodes: plus aria-disabled=true native disabled=False pointer-events=all title='Максимум: 20 кг'
+               limit node {"text": "Максимум: 20 кг", "role": "status", "fontSize": "12px", "colour": "rgb(107, 76, 56)", "rect": [36, 329, 318, 17], "visible": true}
+  three further real presses on the capped +: [{"clicked": true, "hittable": "25/25", "clicks": 1, "trusted": true, "qty": "20 кг"}, {"clicked": true, "hittable": "25/25", "clicks": 1, "trusted": true, "qty": "20 кг"}, {"clicked": true, "hittable": "25/25", "clicks": 1, "trusted": true, "qty": "20 кг"}]
+
+-- S8.4 the WhatsApp message produced by the 20 kg cart
+  window.open calls: 1; url length 2016; host https://wa.me/79119038886
+  decoded message length: 401 characters
+      | Привет! Хочу сделать заказ 🎂
+      | 
+      | • Бисквитный торт — 20 кг (от 2 800 ₽/кг)
+      |   десерт: базовый · начинка: Микс ягод · декор: Базовый декор
+      | 
+      | Итого (предварительно): 56 000 ₽
+      | ⚠️ Цена предварительная — окончательная стоимость согласовывается после обсуждения декора и нюансов.
+      | 
+      | Имя: Анна Петрова
+      | Телефон: +79210000000
+      | Дата: 2026-12-20
+      | Комментарий: Бисквитный торт 2 кг, доставка в центр в субботу после 14:00.
+  leads: [{"channel": "whatsapp", "source": "cart"}]
+  steps: ["cart-step done", "cart-step done", "cart-step active"]
+
+-- S8.5 the handoff scenarios driven by real clicks on the visible buttons
+
+  h1_shortWA
+    cart when the drawer opened : 1 line(s), 2 кг, 5 600 ₽
+    quantity walk               : 38 real presses, every one re-scanning geometry;
+                                last press -> 20 кг, line 56 000 ₽, total 56 000 ₽, aria-disabled=true
+    cart at step 2 (measured)   : 20 кг, 56 000 ₽, indicator ["cart-step done", "cart-step active", "cart-step"]
+    fields                      : comment 43 chars, name 12, phone 12, date 2026-12-20
+    #btnWA                       rect=[20, 708, 350, 54]     hittable=25/25
+    #btnTG                       rect=[20, 770, 350, 54]     hittable=25/25
+    .cart-form-submit (sr-only)  rect=[19, 707, 1, 1]        hittable=0/25
+    .cart-actions                rect=[20, 708, 350, 180]    hittable=15/20
+    click on #btnWA: clicked=True hittable=25/25 click events=1 isTrusted=True target=['btnWA']
+    window.open: [{"len": 1940, "mode": "success", "host": "https://wa.me/79119038886", "textLen": 384, "trimmed": false}]
+    leads=[{"channel": "whatsapp", "source": "cart", "consent": "granted", "dataLayer": 5}] steps=["cart-step done", "cart-step done", "cart-step active"] panel=False dataLayer=6 toasts=[]
+
+  h2_longWA
+    cart when the drawer opened : 1 line(s), 2 кг, 5 600 ₽
+    quantity walk               : 38 real presses, every one re-scanning geometry;
+                                last press -> 20 кг, line 56 000 ₽, total 56 000 ₽, aria-disabled=true
+    cart at step 2 (measured)   : 20 кг, 56 000 ₽, indicator ["cart-step done", "cart-step active", "cart-step"]
+    fields                      : comment 1588 chars, name 12, phone 12, date 2026-12-20
+    #btnWA                       rect=[20, 708, 350, 54]     hittable=25/25
+    #btnTG                       rect=[20, 770, 350, 54]     hittable=25/25
+    .cart-form-submit (sr-only)  rect=[19, 707, 1, 1]        hittable=0/25
+    .cart-actions                rect=[20, 708, 350, 180]    hittable=15/20
+    click on #btnWA: clicked=True hittable=25/25 click events=1 isTrusted=True target=['btnWA']
+    window.open: []
+    leads=[] steps=["cart-step done", "cart-step active", "cart-step"] panel=True dataLayer=5 toasts=["Полный текст заказа доступен ниже."]
+    panel status text: Заказ не помещается в ссылку. Полный текст заказа скопирован. Вставьте его в чат WhatsApp. Откройте WhatsApp по ссылке ниже.
+    #cartHandoffText length 1929; bare retry link https://wa.me/79119038886 (carries a query: False)
+    then a real click on #btnTG: window.open=[{"len": 24, "host": "https://t.me/milovi_cake"}] leads=[{"channel": "telegram", "source": "cart", "consent": "granted", "dataLayer": 6}] steps=["cart-step done", "cart-step done", "cart-step active"] toasts=["Скопировано! Вставьте текст заказа в Telegram."]
+    clipboardAfterWA: {"len": 1929, "head": "Привет! Хочу сделать заказ 🎂\n\n• Бисквитный торт — 20 кг (от 2 800 ₽/кг)\n  десер", "tail": "оту после 14:00, нужна надпись на
+    clipboardAfterTG: {"len": 1929, "head": "Привет! Хочу сделать заказ 🎂\n\n• Бисквитный торт — 20 кг (от 2 800 ₽/кг)\n  десер"}
+
+  h3_blockedWA
+    cart when the drawer opened : 1 line(s), 2 кг, 5 600 ₽
+    quantity walk               : 38 real presses, every one re-scanning geometry;
+                                last press -> 20 кг, line 56 000 ₽, total 56 000 ₽, aria-disabled=true
+    cart at step 2 (measured)   : 20 кг, 56 000 ₽, indicator ["cart-step done", "cart-step active", "cart-step"]
+    fields                      : comment 43 chars, name 12, phone 12, date 2026-12-20
+    #btnWA                       rect=[20, 708, 350, 54]     hittable=25/25
+    #btnTG                       rect=[20, 770, 350, 54]     hittable=25/25
+    .cart-form-submit (sr-only)  rect=[19, 707, 1, 1]        hittable=0/25
+    .cart-actions                rect=[20, 708, 350, 180]    hittable=15/20
+    click on #btnWA: clicked=True hittable=25/25 click events=1 isTrusted=True target=['btnWA']
+    window.open: [{"len": 1940, "mode": "blocked", "host": "https://wa.me/79119038886", "textLen": 384, "trimmed": false}]
+    leads=[] steps=["cart-step done", "cart-step active", "cart-step"] panel=True dataLayer=5 toasts=["Не удалось открыть WhatsApp"]
+    panel status text: Не удалось открыть WhatsApp. Откройте чат по ссылке ниже.
+    #cartHandoffText length 384; bare retry link https://wa.me/79119038886 (carries a query: False)
+    retry link (real click, {"clicked": true, "hittable": 25, "scanned": 25, "trusted": true}): window.open=[{"len": 1940, "textLen": 384}] leads=[{"channel": "whatsapp", "source": "cart", "consent": "granted", "dataLayer": 6}] steps=["cart-step done", "cart-step done", "cart-step active"] panel still=True text="Не удалось открыть WhatsApp. Откройте чат по ссылке ниже."
+
+  h4_deniedConsent
+    cart when the drawer opened : 1 line(s), 2 кг, 5 600 ₽
+    quantity walk               : 38 real presses, every one re-scanning geometry;
+                                last press -> 20 кг, line 56 000 ₽, total 56 000 ₽, aria-disabled=true
+    cart at step 2 (measured)   : 20 кг, 56 000 ₽, indicator ["cart-step done", "cart-step active", "cart-step"]
+    fields                      : comment 43 chars, name 12, phone 12, date 2026-12-20
+    #btnWA                       rect=[20, 708, 350, 54]     hittable=25/25
+    #btnTG                       rect=[20, 770, 350, 54]     hittable=25/25
+    .cart-form-submit (sr-only)  rect=[19, 707, 1, 1]        hittable=0/25
+    .cart-actions                rect=[20, 708, 350, 180]    hittable=15/20
+    click on #btnWA: clicked=True hittable=25/25 click events=1 isTrusted=True target=['btnWA']
+    *** SUPERSEDED: the scenario is named for consent='denied' but the witness
+        recorded consent=['granted']. This run set the preference in a second
+        browser context, which does not share localStorage with the first.
+        The valid re-run is anvil-w20-handoff-extra.json (S8.6). ***
+    window.open: [{"len": 1940, "mode": "success", "host": "https://wa.me/79119038886", "textLen": 384, "trimmed": false}]
+    leads=[{"channel": "whatsapp", "source": "cart", "consent": "granted", "dataLayer": 5}] steps=["cart-step done", "cart-step done", "cart-step active"] panel=False dataLayer=6 toasts=[]
+
+-- S8.6 consent denied from the first script (anvil-w20-handoff-extra.json)
+  h4_deniedConsent: consent stored 'denied', cart lines 1, comment 43 chars
+    window.open=[{"len": 1938, "host": "https://wa.me/79119038886", "textLen": 382, "trimmed": false}] leads=[{"channel": "whatsapp", "source": "cart", "consent": "denied", "dataLayer": null}] steps=["cart-step done", "cart-step done", "cart-step active"] panel=False recoveryLen=None dataLayer=None
+    opened text head: 'Привет! Хочу сделать заказ 🎂\n\n• Бисквитный торт — 2 кг (от 2 800 ₽/кг)\n  десерт: базовый '
+    clipboard: {"len": 0, "head": ""}
+  h5_trimmedTier: consent stored 'granted', cart lines 2, comment 900 chars
+    window.open=[] leads=[] steps=["cart-step done", "cart-step active", "cart-step"] panel=True recoveryLen=1353 dataLayer=5
+    panel status text: Заказ не помещается в ссылку. Полный текст заказа скопирован. Вставьте его в чат WhatsApp. Откройте WhatsApp по ссылке ниже.
+    clipboard: {"len": 1353, "head": "Привет! Хочу сделать заказ 🎂\n\n• Бисквитный торт — 2 кг (от 2 800 ₽/кг)\n  десерт"}
+
+-- S8.6 direct-tier boundary (anvil-w20-handoff-extra2.json)
+  h5_compactTier: consent stored 'granted', cart lines 2, comment 340 chars
+    window.open=[{"len": 4049, "host": "https://wa.me/79119038886", "textLen": 793, "trimmed": false}] leads=[{"channel": "whatsapp", "source": "cart", "consent": "granted", "dataLayer": 5}] steps=["cart-step done", "cart-step done", "cart-step active"] panel=False recoveryLen=None dataLayer=6
+    opened text head: 'Привет! Хочу сделать заказ 🎂\n\n• Бисквитный торт — 2 кг (от 2 800 ₽/кг)\n  десерт: базовый '
+    clipboard: {"len": 0, "head": ""}
+
+-- S8.6 compact tier (anvil-w20-handoff-extra3.json)
+  h5_compactTier: consent stored 'granted', cart lines 2, comment 355 chars
+    window.open=[{"len": 3363, "host": "https://wa.me/79119038886", "textLen": 663, "trimmed": false}] leads=[{"channel": "whatsapp", "source": "cart", "consent": "granted", "dataLayer": 5}] steps=["cart-step done", "cart-step done", "cart-step active"] panel=True recoveryLen=808 dataLayer=6
+    panel status text: Заказ очень длинный — состав сокращён, контакты и итог сохранены. Полный текст заказа скопирован. Вставьте его в чат WhatsApp.
+    opened text head: 'Привет! Хочу сделать заказ 🎂\n\n• Бисквитный торт — 2 кг (от 2 800 ₽/кг)\n• Бенто торт — 1 ш'
+    clipboard: {"len": 808, "head": "Привет! Хочу сделать заказ 🎂\n\n• Бисквитный торт — 2 кг (от 2 800 ₽/кг)\n  десерт"}
+
+-- S8.6 one-line refusal (anvil-w20-handoff-extra4.json)
+  h6_trimTier: consent stored 'granted', cart lines 1, comment 545 chars
+    window.open=[] leads=[] steps=["cart-step done", "cart-step active", "cart-step"] panel=True recoveryLen=884 dataLayer=5
+    panel status text: Заказ не помещается в ссылку. Полный текст заказа скопирован. Вставьте его в чат WhatsApp. Откройте WhatsApp по ссылке ниже.
+    panel visibility: {"footerDisplay": "block", "footerVisibility": "visible", "footerOpacity": "1", "panelRect": [20, 263, 350, 295], "panelDisplay": "block", "panelVisibility": "visible", "panelOpacity": "1", "step3Class": "cart-step", "step3Text": "3Отправка"}
+    clipboard: {"len": 884, "head": "Привет! Хочу сделать заказ 🎂\n\n• Бисквитный торт — 2 кг (от 2 800 ₽/кг)\n  десерт"}
+
+-- S8.6 two-line refusal (anvil-w20-handoff-extra5.json)
+  h6_trimTier: consent stored 'granted', cart lines 2, comment 545 chars
+    window.open=[] leads=[] steps=["cart-step done", "cart-step active", "cart-step"] panel=True recoveryLen=998 dataLayer=5
+    panel status text: Заказ не помещается в ссылку. Полный текст заказа скопирован. Вставьте его в чат WhatsApp. Откройте WhatsApp по ссылке ниже.
+    panel visibility: {"footerDisplay": "block", "footerVisibility": "visible", "panelRect": [20, 263, 350, 295], "panelDisplay": "block", "panelVisibility": "visible", "step3Class": "cart-step", "step3Text": "3Отправка"}
+    clipboard: {"len": 998, "head": "Привет! Хочу сделать заказ 🎂\n\n• Бисквитный торт — 2 кг (от 2 800 ₽/кг)\n  десерт"}
+
+-- S8.7 the ladder, computed out of the witnesses (no row is transcribed)
+  witness                scenario                       cart at send      full  sent    url tier              lead      step
+  handoff-extra          h4_deniedConsent               1 line(s) / 5 600 ₽   382   382   1938 tier 1 direct     whatsapp     3
+  handoff                h1_shortWA                     20 кг / 56 000 ₽   384   384   1940 tier 1 direct     whatsapp     3
+  handoff                h3_blockedWA                   20 кг / 56 000 ₽   384   384   1940 tier 1 direct     none         2
+  handoff                h4_deniedConsent (superseded r 20 кг / 56 000 ₽   384   384   1940 tier 1 direct     whatsapp     3
+  cart (capacity walk)   p5_afterWA                     20 кг / 56 000 ₽   401   401   2016 tier 1 direct     whatsapp     3
+  handoff-extra2         h5_compactTier                 2 line(s) / 7 200 ₽   793   793   4049 tier 1 direct     whatsapp     3
+  handoff-extra3         h5_compactTier                 2 line(s) / 7 200 ₽   808   663   3363 tier 2/3 compact  whatsapp     3
+  handoff-extra4         h6_trimTier                    1 line(s) / 5 600 ₽   884     -      - REFUSED           none         2
+  handoff-extra5         h6_trimTier                    2 line(s) / 7 200 ₽   998     -      - REFUSED           none         2
+  handoff-extra          h5_trimmedTier                 2 line(s) / 7 200 ₽  1353     -      - REFUSED           none         2
+  handoff                h2_longWA                      20 кг / 56 000 ₽  1929     -      - REFUSED           none         2
+
+  «full» is the length of the whole order text (#cartHandoffText or the decoded
+  ?text= parameter); «sent» is what the URL actually carried; «url» is the length of
+  the string handed to window.open. A row where sent < full is a compacted handoff.
+  The superseded row is flagged by the consent cross-check in S8.5, not by hand.
+
+-- S8.8 what the 4096 budget actually admits (arithmetic over every measured pair)
+  peer artifact read at run time: ../../../cinnabar/2026-12-02/data/handoff-final.json
+  the peer recorded TWO origins, 8080, 8081 - its own source/build parity claim, which this
+  table reproduces by showing both rows and their identical lengths.
+
+  url = len(chat) + len('?text=') + len(encodeURIComponent(text)), chat = 'https://wa.me/79119038886' (25 chars)
+  => the message itself may occupy at most 4065 encoded characters.
+
+  witness                        scenario                             text    url  encoded  ratio headroom
+  handoff-extra                  …4_deniedConsent.afterWA.opened[0]    382   1938     1907   4.99     2158
+  cinnabar handoff-final         source :8080 granted.wa               383   1917     1886   4.92     2179
+  cinnabar handoff-final         source :8080 blocked.wa               383   1917     1886   4.92     2179
+  cinnabar handoff-final         source :8080 denied.wa                383   1917     1886   4.92     2179
+  cinnabar handoff-final         built  :8081 granted.wa               383   1917     1886   4.92     2179
+  cinnabar handoff-final         built  :8081 blocked.wa               383   1917     1886   4.92     2179
+  cinnabar handoff-final         built  :8081 denied.wa                383   1917     1886   4.92     2179
+  handoff                        …narios.h1_shortWA.after.opened[0]    384   1940     1909   4.97     2156
+  handoff                        …rios.h3_blockedWA.after.opened[0]    384   1940     1909   4.97     2156
+  handoff                        …h3_blockedWA.afterRetry.opened[0]    384   1940     1909   4.97     2156
+  handoff                        ….h4_deniedConsent.after.opened[0]    384   1940     1909   4.97     2156
+  cart                           p5_afterWA.opened                     401   2016     1985   4.95     2080
+  handoff-extra3                 ….h5_compactTier.afterWA.opened[0]    663   3363     3332   5.03      733
+  handoff-extra2                 ….h5_compactTier.afterWA.opened[0]    793   4049     4018   5.07       47
+  (telegram, for contrast)       buildTG never fits or trims             0     24        -      -     4072
+
+  the refusals, from the same witnesses (no URL is produced, so only the text is measured):
+  handoff-extra4                 h6_trimTier                           884   none        -      -        -
+  handoff-extra5                 h6_trimTier                           998   none        -      -        -
+  handoff-extra                  h5_trimmedTier                       1353   none        -      -        -
+  handoff                        h2_longWA                            1929   none        -      -        -
+  => every refused order text (884-1929 chars) is longer than every accepted one
+     (382-793 chars): the boundary is a single number, not a shape of cart.
+
+  encoding expansion over Russian order text: 4.92-5.07 encoded chars per character
+  => the 4096-char budget admits roughly 802-825 characters of order text. Every refusal
+     measured above sits past that bound and every success sits inside it, so the
+     ladder is monotonic in ENCODED URL LENGTH and not in cart size: the 20 kg /
+     56 000 RUB ceiling order (PROBIT wave 15's subject) hands off on tier 1 with
+     2080 characters of headroom, while a two-line 7 200 RUB order with a 545-character
+     comment is refused outright.
+
+-- the peer's cart and ours are not the same cart, even at the same total
+  cinnabar granted item lines : '• Бисквитный торт — 2 кг (от 2 800 ₽/кг)\n  десерт: базовый\n• Бенто торт — 1 шт. (1 600 ₽)\n  десерт: базовый'
+  anvil ceiling item lines    : '• Бисквитный торт — 20 кг (от 2 800 ₽/кг)\n  десерт: базовый · начинка: Микс ягод · декор: Базовый декор\n'
+  => both are «Бисквитный торт — 2 кг», but only the ANVIL line carries «начинка: Микс
+     ягод · декор: Базовый декор»: the calculator path records the filling and decor
+     choices on the entry, the peer's line does not. Message lengths therefore cannot
+     be compared across reports by cart description alone - only by the message.
+
+-- S8.9 the ladder replicated in Python and validated against the peer's own URL
+  fitCartWhatsAppUrl() is pure string arithmetic, so it can be replayed off a stored
+  order text. The replication below uses urllib.parse.quote(t, safe="!*'()") , which is
+  byte-for-byte encodeURIComponent for UTF-8 input. Its first job is to prove itself:
+    the peer's granted URL is 1917 chars; the replication rebuilds 1917 chars from the
+    peer's own stored message text -> the encoding model is EXACT.
+
+  the peer's stored order text  chars   tier 1   tier 2   tier 3   budget  verdict
+  granted / blocked / denied      383     1917     1731     1671     4096  tier 1
+      -> compacting this text saves 36 characters; dropping a line saves 16 more
+  long comment (1 574 chars)     1928    10437    10251    10191     4096  REFUSED
+      -> compacting this text saves 36 characters; dropping a line saves 16 more
+
+  what the two fallback tiers are actually worth, for a two-line cart:
+    tier 1 ceiling  : 802-825 characters of order text (4065 encoded chars available)
+    tier 2 adds     : 36 characters (it drops the «  десерт: ...» detail lines only)
+    tier 3 adds     : 16 characters per dropped line, and needs >= 2 cart lines
+    whole ladder    : 854-877 characters - the fallbacks extend the ceiling by 6%
+  => the compact and trim tiers can only rescue an order that misses the budget by
+     less than about fifty characters. Any longer comment loses the WhatsApp handoff
+     outright, and #ccomment carries no maxlength, so nothing upstream bounds it.
+     The replication predicts REFUSED for the peer's long order (tier 1 10437, tier 2 10251,
+     tier 3 10191, budget 4096), which is exactly what the peer observed.
+
+==============================================================================
+S9  METHOD, SCOPE AND LIMITS
+==============================================================================
+  1. Every interaction in the witnesses is a real wheel, a real mouse click or a real
+     key event. No page function was called directly anywhere in the wave-20 probes.
+  2. Each click is accounted for twice: a 5x5 elementFromPoint scan over the target's
+     border box before the click, and a capture-phase document listener that records
+     the click events that actually arrived, with isTrusted and the target identity.
+  3. Positioning is separated from interaction. Scrolling tries a real wheel first and
+     verifies that scrollY moved; only if the wheel was swallowed (the opened estimate
+     panel is its own scroller with overscroll-behavior:contain) does it fall back to
+     window.scrollBy, and every press records which of the two happened.
+  4. window.open is replaced before any page script runs, so no navigation leaves the
+     sandbox; the replacement records the URL and returns null in 'blocked' mode.
+  5. MiloviConsent.leadHandoff is wrapped, not replaced: the wrapper records the call
+     and forwards to the shipped function, so a suppressed push is distinguishable
+     from a call that never happened.
+  6. The long comment is inserted with CDP Input.insertText (real input events, one
+     call). No cart form field carries a maxlength, so a 1 588-character comment is
+     reachable by a visitor; nothing about the long-order scenarios is synthetic
+     beyond the typing speed.
+  7. Contact details in the witnesses (Анна Петрова, +79210000000, 2026-12-20) are
+     invented for the probe. No production data was read or written.
+  8. Tier 3 of fitCartWhatsAppUrl («...и ещё N поз.») was never observed firing in six
+     attempts spanning 808-1929 characters and one to two cart lines; it is reported
+     as a source-read path with measured bounds, not as a runtime observation.
+  9. One browser profile per scenario group. Cart state is cleared through
+     localStorage before each reload so lines do not accumulate; that is setup, and it
+     is the only non-input mutation in the witnesses.
+ 10. Touch modality was still not measured: the probes run a mouse against a mobile
+     viewport with hasTouch enabled, which is not a finger.
+
+generated by raw/wave20crosscheck.py; every figure above is computed at run time.

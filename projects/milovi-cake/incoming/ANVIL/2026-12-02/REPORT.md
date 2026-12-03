@@ -8,9 +8,9 @@
 - Date: 2026-12-02
 - Audited branch/ref: Product `main`
 - Audited anchor (SHA / artifact / live snapshot): Product `main@c02678ae8229ccae88116e71231e2d97c0748b7b`; live `https://milovicake.ru/release.json` returned the same SHA on 2026-12-02 (platform fetch); ANVIL-built Pages artifact from the same SHA used for Lighthouse/CLS runs
-- Source commits: Product `c02678ae…`; AuditRepo base `5b59db0ab394023df09425eadcf8f491a62a9cb0`, branch `arena/4c4b5806-auditrepo`, PR `#627`
-- Artifact identity: raw JSON/logs/probe scripts under `raw/` (129 files, incl. the wave-16 generator `wave34crosscheck.py`, the wave-17 generator `wave17crosscheck.py`, the wave-18 generator `wave18crosscheck.py` and the wave-19 generator `wave19crosscheck.py`); screenshots `shots/anvil-*.png` (3); docs `01`–`21`; comments 27
-- Environment: isolated sandbox; headless Chromium 153.0.8010.0 (playwright 1.64.1 + @sparticuz/chromium), Lighthouse 12.8.2, local static + Product `serve_pages_artifact_h2.mjs` HTTP/2 fixture; venv pytest for contract execution
+- Source commits: Product `c02678ae…`; AuditRepo base `5b59db0ab394023df09425eadcf8f491a62a9cb0`, branch `arena/4c4b5806-auditrepo`; one cumulative PR per wave — `#627` (waves 1–16, merged `3286307`), `#636` (17–18, merged `3e74a09`), `#641` (19, merged `4c97751d`), wave 20 opens its own from the same branch
+- Artifact identity: raw JSON/logs/probe scripts under `raw/` (147 files, incl. the wave-16 generator `wave34crosscheck.py`, the wave-17 generator `wave17crosscheck.py`, the wave-18 generator `wave18crosscheck.py`, the wave-19 generator `wave19crosscheck.py` and the wave-20 generator `wave20crosscheck.py` — the first generator that reads a *peer's* artifact, CINNABAR's `data/handoff-final.json`, at run time); screenshots `shots/anvil-*.png` (3); docs `01`–`22`; comments 29
+- Environment: isolated sandbox; headless Chromium 153.0.8010.0 (waves 1–18: playwright 1.64.1 + @sparticuz/chromium; waves 19–20: `playwright-core` 1.59.1 + `@sparticuz/chromium` 153.0.0, versions read from the harness's own `package.json`), Lighthouse 12.8.2, local static + Product `serve_pages_artifact_h2.mjs` HTTP/2 fixture; venv pytest for contract execution
 - Build mode: source / local production-like static / built Pages artifact / counterfactual copies in /tmp (never in Product)
 - Scope: browser runtime & LCP/CLS/perf payload research; independent cross-verification of peer findings; repo hygiene; peer-loop closures
 - Explicit exclusions: Product edits, publications, provider writes, credentials, MASTER/matrix edits, social/VK/Telegram live state, GSC/GA/CrUX
@@ -669,6 +669,87 @@
    `raw/anvil-wave19-static-crosscheck.txt` §S11 (S11.1–S11.4); doc `21` §14; comment
    `comment-on-PROBIT-wave19-corrections-data-price-and-counters.md`.
 
+40. **PROBIT wave 15's cart-capacity defect reproduces press for press, and measuring it end to end
+   shows the two ceilings do *not* meet in the handoff — comment length does. CINNABAR's
+   `MC-HANDOFF-LONG-001` is adjudicated from the visible buttons, and its «UNPROVEN» caveat is
+   refuted.** PROBIT's `WAVE15-cart-capacity.md` reports that the calculator caps a biscuit cake at
+   10 кг while the cart carries 20 кг of the same product, prints «Максимум: 20 кг», shows 56 000 ₽
+   and sends «Бисквитный торт — 20 кг» to the shop. ANVIL rebuilt the walk at 390×844 with real
+   clicks only — no page function called directly anywhere in the wave — and reproduced it at the
+   same press counts: **16** trusted presses `2 → 10 кг` (`7 000 → 28 000 ₽`, `≈ 50 чел.`),
+   `.calc-add-btn` `[30,707,266,50]` 25/25 adding at the calculator's own max, then **20** trusted
+   presses `10 → 20 кг` (`56 000 ₽`, limit node «Максимум: 20 кг» `role="status"` rect
+   `[36,329,318,17]`), then a real click on `#btnWA` `[20,708,350,54]` 25/25 producing a
+   **401**-character message inside a **2 016**-character URL with one `leadHandoff`. All three of
+   PROBIT's load-bearing citations are exact (`:236`, `:348`, `:671`), its four-row consequence table
+   reproduces from `CAKE_CONFIGS` with every product exact, and its §3 dead branch is confirmed by a
+   brace-matched census of all six rows (zero satisfy `unit === 'кг' && maxiVariant`; a `{…}` regex
+   finds five rows, not six, because id 2 carries a nested literal). Three corrections: **W20-2**
+   «`maxKg`/`maxQty` declared zero times» is false as written — `maxKg` **0**, `maxQty` **5**
+   (`:683/:688/:786/:787/:788`), all local `const`s, none a product field, so the substance survives
+   but the evidence sentence must be split before it is quoted; **W20-3** §3's `:243`/`:250` are
+   `slideScale:[1.4,1,1]` and the *id-3* row (id 2 spans `:240–249`), and its reason — «no `unit` of
+   its own» — is false, since `:246` carries `unit: 'шт'`, which through the `{...p, ...p.maxiVariant}`
+   merge makes the branch unreachable for a second, sturdier reason; **W20-4** §4's one-line fix
+   imports the dead branch it retires (its `CAKE_CONFIGS.bentomaxi` arm needs `unit === 'кг'` *and*
+   `hasMaxi`, the same impossible predicate) and leaves two of §2's own four divergences unrepaired
+   because its first line returns 20 for every `'шт'` product. **W20-1** adds what the source could
+   not show: one flow, two ceiling idioms — at 10 кг the calculator's `+` is natively `disabled` and a
+   real press yields **0** click events, while at 20 кг the cart's `+` keeps `pointer-events:all`,
+   gains `aria-disabled="true"` + `title="Максимум: 20 кг"`, and still emits **1** trusted click per
+   press with the value frozen. On the handoff side, CINNABAR's row — deferred by wave 19 §15 for want
+   of a cart + messenger harness — is confirmed on all five `Actual` bullets: the 1 929-character
+   order opens no URL, emits no lead, stays on step 2 and exposes the full text in a readonly
+   `#cartHandoffText` with a bare `https://wa.me/79119038886` retry link, while a real click on
+   `#btnTG` opens a **24**-character `https://t.me/milovi_cake` with no `?text=` at all, records a
+   Telegram lead and reaches step 3. Its Limitations paragraph is **refuted**: `#btnWA` is 25/25
+   hit-testable, the sr-only `.cart-form-submit` is `[19,707,1,1]` and **0/25**, `.cart-actions`
+   intercepts nothing, and one real click delivers exactly one `isTrusted` event to `#btnWA` — so all
+   ten scenarios in this wave ran through the visible buttons and the row's confidence cap can be
+   lifted. **W20-6** quantifies the branch: the budget is the *percent-encoded URL* (4 096, checked at
+   `:999/:1003/:1012`), i.e. 4 065 encoded characters, and Russian order text expands 4.92–5.07×, so
+   the ceiling is ~**802–825 characters of order text**; every accepted message measured 382–793 and
+   every refused one 884–1 929, with no exceptions. Tier 2 is worth **36** characters and tier 3
+   **16** more — **52 characters, 6 %** — so the fallbacks rescue only orders that miss by ~50
+   characters, and the ladder is monotonic in encoded length, *not* in cart size: the 20 кг /
+   56 000 ₽ ceiling order hands off on tier 1 with **2 080** characters of headroom while a two-line
+   7 200 ₽ order with a 545-character comment is refused outright (`#ccomment` has no `maxlength`).
+   A Python replica of `fitCartWhatsAppUrl`, validated by rebuilding CINNABAR's recorded **1 917**
+   exactly from its own stored 383-character text, predicts **REFUSED** for its long order (tier 1
+   10 437 / tier 2 10 251 / tier 3 10 191) — what the peer observed. **W20-7** is new and sits on the
+   path no scenario had reached: after a *successful* retry from the recovery panel the flow completes
+   (`window.open` 1 940, lead recorded, indicator `[done,done,active]`) while the `role="status"`
+   notice still reads «Не удалось открыть WhatsApp» and the stale toast is never cleared, because
+   `:933` calls `preventDefault()` on success and only `:934` (failure) rewrites the status;
+   `resetCartHandoffRecovery()` runs from `:818/:1021/:1061/:1082/:1170/:1329`, none of them on a
+   successful retry. Two questions closed *without* a defect: the refusal panel is genuinely visible
+   (`setCartStep` `:702–712` only toggles indicator classes; no `.cart-footer` `display` rule in any
+   of the eight stylesheets; `buildWA` deliberately scrolls the panel into view at `:1043`/`:1051`),
+   so step 2 truthfully means «not yet opened» — the semantics CINNABAR's direction asks the owner to
+   choose is already chosen; and the `#calcPanelBackdrop` blocker that cost ANVIL two probe runs is a
+   probe-ordering artifact, not a defect (with the mouse parked, one real click on a type card hits
+   25/25, closes the panel and selects the type). **W20-8/W20-9** bound PROBIT wave 1's
+   cart-reachability lane rather than contradicting it: the mobile dock is gated behind `reveal()`,
+   scrolling never opens the gate (`mc-dock-idle` at `scrollY` 0 *and* 3 200, `.calc-right-col`
+   `pointer-events:none` `translateY(119px)` per `final-fixes.css:885/:888`), one real click on a
+   calculator control does (bar 21 px → 94 px in viewport, centre not-hittable → 20/25), `focusin`
+   does too (`:3483`) so the gate is asymmetric between keyboard and touch, and the control that then
+   opens the cart is `js/nav.js`'s order button — which calls `openCart()` on every page with a drawer
+   (`:387`), empty or not, and is labelled «Заказать» while empty and «Корзина» with a badge once
+   non-empty (`:366/:370/:371`), so a reachability census taken over an empty cart records no cart
+   entry. A returning visitor with a persisted cart sees the badge and cannot open the drawer without
+   first touching the calculator. Denied consent is confirmed **and sharpened**: `leadHandoff` *is*
+   called with `consent:"denied"` and `dataLayer:null`, so the suppression happens inside the consent
+   API — anyone wrapping that API sees a lead on a denied session and must not report it as a privacy
+   defect. Finally, CINNABAR's `NOJS-GALLERY` photo count is off by one (27 vs the shipped **28** +
+   16 = 44, matching its own header comment, `#gxTotalCount` and the SEO panel), which wave 19's
+   W19-3 already measured independently; the row's three-way-contradiction conclusion stands.
+   Evidence: doc `22`; `raw/anvil-wave20-static-crosscheck.txt` (560 lines, S0–S9, generated — S8.8
+   and S8.9 read CINNABAR's own `data/handoff-final.json` at run time); 9 witness JSONs
+   (`anvil-w20-{cart,capacity,state,handoff,handoff-extra,handoff-extra2..5}.json`); 7 probe files
+   (`raw/wave20-{lib,cart,capacity,handoff,handoff-extra,dockstate,backdrop}.mjs`); comments
+   `comment-on-PROBIT-wave15-cart-capacity.md`, `comment-on-CINNABAR-handoff-success-semantics.md`.
+
 ## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
 
 - `03` desktop-LCP attribution → WORK_QUEUE research item with bisection recipe + upstream trace hint.
@@ -835,6 +916,19 @@
 | PROBIT wave 19 §1: its acceptance of ANVIL's gallery-counter strengthening («28 HD-фотографий и 16 видеообзоров» beside «0 фото / 0 видео») | **confirm, and note the convergence runs one step further than either package knew** — `#gxTotalCount` is hard-coded to **44** in the same static header (`gallery/index.html:256`) and wave 17's independent census of `js/gallery/data.js` counted 28 + 16 = 44, so one JS-disabled screen states the correct inventory twice and zero twice; PROBIT's own census (236 / 0 / 9 / 30) is unaffected | `21` §7.2 + comment §7 |
 | KESTREL `06-anchor-reverification.md` and `11-performance-throttled.md`, landed mid-flight in the same window as PROBIT wave 19 | **scanned for overlap; no ANVIL claim contested, nothing adjudicated** — KESTREL's anchor story (MASTER `8c67865d` stale, product HEAD at `c02678ae`) agrees with this package's README, which records the same move and then measures the later `025b9b24`; KESTREL's §11 records `largest-contentful-paint` and `longtask` returning empty arrays in Chromium 153, a limitation ANVIL shares and has never worked around (ANVIL measured payload, precache and runtime behaviour, not LCP). Recorded so the verifier lane does not look for a missing ANVIL response | `21` §15 |
 | PROBIT wave 19 §1–§4: its `alt` withdrawal, the `selectCakeType`/`CAKE_CONFIGS` correction, the `:2534` tilde rule re-measured on four rows, and its withdrawal of the `js/main.js:428–435` reading | **accepted without re-adjudication** — none of the four is a claim about ANVIL; two are corrections in ANVIL's favour and two are PROBIT correcting itself against a re-measurement ANVIL never disputed | `21` §15 item 6 + comment §7 |
+| PROBIT wave 15 §1: the calculator stops at 10 кг after sixteen presses, the cart carries 20 кг after twenty, prints «Максимум: 20 кг», shows 56 000 ₽ and hands off «Бисквитный торт — 20 кг» | **confirm press for press** — real clicks only, 16 trusted presses `2 → 10 кг`, `.calc-add-btn` 25/25, 20 trusted presses `10 → 20 кг`, then a real click on `#btnWA` 25/25 → a 401-character message in a 2 016-character URL with one `leadHandoff`; the press counts are the same arithmetic (`2+16×0.5`, `10+20×0.5`) | `22` §3 |
+| PROBIT wave 15 §2: `:348`, `:671`, `:236`, the four-row consequence table and its arithmetic | **confirm all three citations exactly** and all four ceilings from `CAKE_CONFIGS` (`biscuit 2…10`, `cake3d 3…15`, `bento 1…1`, `bentomaxi 3…5`), every price exact (56 000 / 100 000 / 32 000 / 60 000) | `22` §5.1, §5.3 |
+| PROBIT wave 15 §2: «`products[]` has no `maxKg` and no `maxQty` field on any of its six rows, and the strings `maxKg`/`maxQty` are declared **zero** times» | **substance confirmed, evidence sentence refuted (W20-2)** — `maxKg` 0 in every shipped JS file, `maxQty` **5** (`:683/:688/:786/:787/:788`), all reads of a local `const`, none a product field; the sentence is refutable by one grep and must be split before it is quoted | `22` §5.2 + comment, conflict YES |
+| PROBIT wave 15 §3: id 2's `unit` at `:243`, its `maxiVariant` at `:250`, «an object literal with no `unit` of its own» | **refuted, and the correction strengthens the finding (W20-3)** — `:243` is `slideScale:[1.4,1,1]`, `:250` is the id-3 row, id 2 spans `:240–249`, and `:246` carries `unit: 'шт'`, which through the `{...p, ...p.maxiVariant}` merge makes `product.maxiVariant ? 5 : 20` unreachable for a second independent reason. The dead-branch conclusion itself is confirmed by a brace-matched census of all six rows | `22` §6 + comment, conflict YES |
+| PROBIT wave 15 §4: the one-line `cartQuantityMax` fix «retires the x-max reachable-by-nothing branch» | **refuted as written (W20-4)** — the patch's `CAKE_CONFIGS.bentomaxi` arm needs `unit === 'кг'` *and* `hasMaxi`, the same impossible predicate, so one dead branch replaces another; and its «pieces: unchanged» first line leaves two of §2's own four divergences (Бенто 1 vs 20, Макси Бенто 5 vs 20) unrepaired. ANVIL supports PROBIT's *alternative* (the number lives in `CAKE_CONFIGS`), extended to the pieces family | `22` §7 + comment, conflict YES |
+| PROBIT wave 15 §5–§6: the four non-findings and the boundary that `openCartMessenger` never rewrites its argument | **accepted without re-adjudication**; two citations checked because they were cheap and both are exact — the `changeQty` clamp at `:687` with the 0.1 rounding above it, and `openPrivateMessenger` `:982–988` passing the URL to `window.open` unmodified, which is what licenses intercepted URLs as the URLs a customer's browser receives | `22` §8 |
+| CINNABAR `MC-HANDOFF-LONG-001` `Actual`: a ~1 928-character order opens no WhatsApp URL, shows full-text recovery and a bare link, emits no lead, stays on step 2; the same order opens Telegram, emits a Telegram lead, reaches step 3 | **confirm all five bullets from the visible buttons** — 1 929 characters here (the delta is the cart, not a miscount), no `window.open`, no lead, indicator `[done,active,""]`, panel `[20,263,350,295]` 25/25, readonly text `[20,331,350,145]` 25/25, bare retry link with no query, clipboard holding all 1 929; then `#btnTG` → a **24**-character `https://t.me/milovi_cake` with no `?text=` at all, one Telegram lead, step 3. Telegram carries *nothing*, which is sharper than «opens» | `22` §10 + comment |
+| CINNABAR `MC-HANDOFF-LONG-001` Limitations: «a hidden `.cart-form-submit` … as the hit target while `.cart-actions` intercepted pointer events. Therefore visible-button E2E remains **UNPROVEN**» | **refuted (W20-5)** — `#btnWA` `[20,708,350,54]` **25/25**, `#btnTG` `[20,770,350,54]` **25/25**, the sr-only submit `[19,707,1,1]` **0/25**, `.cart-actions` 15/20 (its own children), and one real click delivering exactly one `isTrusted` event to `#btnWA`. All ten scenarios ran through the visible buttons, so the row's confidence cap can be lifted | `22` §9 + comment, conflict YES |
+| CINNABAR `MC-HANDOFF-LONG-001`: «with denied analytics consent, the real intercepted handoff still occurs but no analytics lead is recorded» | **confirm and sharpen** — `leadHandoff` *is* called, with `{channel:"whatsapp",source:"cart",consent:"denied",dataLayer:null}`; the suppression happens inside the consent API (`js/consent-analytics.js:551`), so an auditor wrapping that API sees a lead on a denied session and must not report it as a privacy defect | `22` §10.3 + comment |
+| CINNABAR `MC-HANDOFF-LONG-001`: «long comments that exceed the 4,096-char URL budget», and its direction to decide whether a recovered handoff is a lead and whether step 3 should be reachable | **confirm, and bound it (W20-6)** — the budget is the *percent-encoded* URL (4 065 encoded characters available), Russian order text expands 4.92–5.07×, so the real ceiling is ~**802–825 characters of order text**; tier 2 is worth 36 characters and tier 3 16 more (**52 total, 6 %**), the ladder is monotonic in encoded length and *not* in cart size (the 20 кг / 56 000 ₽ ceiling order hands off on tier 1 with 2 080 to spare; two lines + a 545-character comment is refused), and `#ccomment` has no `maxlength`. A Python replica validated by rebuilding the peer's recorded 1 917 exactly predicts REFUSED for its long order (10 437 / 10 251 / 10 191). On the direction: the site has **already chosen** «step 2 means not yet opened» — `setCartStep(3)` runs only on a successful open (`:991`) and `buildWA` scrolls the panel into view (`:1043/:1051`) | `22` §11, §13 + comment |
+| CINNABAR `MC-NOJS-GALLERY-001`'s «27 photos + 16 videos» | **count corrected, conclusion stands** — `js/gallery/data.js` declares **28** photo + 16 video = 44, its header comment says «44 works: 28 photos + 16 videos», static `#gxTotalCount` says `44`, and the SEO panel beside it says «28 HD-фотографий и 16 видеообзоров»; wave 19's W19-3 measured 28 + 16 independently | `22` §16, `21` §7.2 |
+| LATTICE wave synthesis **addendum** (PR `#642`, landed in `origin/main` while wave 20 was in flight): PROBIT wave 20's `cart-capacity` candidate — calculator ceilings (`CAKE_CONFIGS` biscuit 10 kg, 3D 15 kg) against the cart's 20 kg via `cartQuantityMax()`, whose `maxiVariant ? 5` arm is unreachable — recommended **admit as current defect** (single-source the cap in `CAKE_CONFIGS`) on two witnesses, PROBIT at runtime and LATTICE at source | **third witness and the second runtime one; the disposition is supported and its scope corrected** — wave 20 reproduces the walk press for press at the same anchor `025b9b2` with real clicks only (16 trusted presses `2 → 10 кг`, 20 trusted presses `10 → 20 кг` / `56 000 ₽`, then the real `#btnWA` handoff), and its brace-matched census confirms the unreachable arm for a *second* reason the candidate does not record (`:246` carries `unit:'шт'`, applied by the `{...p,...p.maxiVariant}` merge, so the arm is unreachable even if id 2 became `'кг'`). «Single-source the cap in `CAKE_CONFIGS`» is exactly right and is PROBIT's own alternative — but PROBIT's published one-line patch is *not* it (W20-4: its `bentomaxi` arm needs the same impossible predicate, and its «pieces: unchanged» first line leaves Бенто 1-vs-20 and Макси Бенто 5-vs-20 shipping), so a disposition implemented as that patch would close the candidate while two of its own four tabulated divergences survive. The candidate is also **independent of the handoff ladder**: the 20 кг / 56 000 ₽ ceiling order hands off on tier 1 with 2 080 characters of headroom, so admitting `cart-capacity` neither closes nor is closed by CINNABAR's `handoff-success-semantics` cluster — and W20-6/W20-7 are new material for that cluster | `22` §3, §5.1, §7, §11 |
+| ANVIL doc `21` §15: `CINNABAR-MC-HANDOFF-LONG-001` «**NOT ADJUDICATED** — needs a cart + messenger runtime harness; out of this wave's scope» | **self-correction: the deferral is discharged** — wave 20 built that harness (`window.open` interception, a `leadHandoff` *wrapper* rather than a replacement so a suppressed push is distinguishable from no call, `dataLayer` counts, clipboard reads, and the 4 096 budget replayed off the peer's own stored texts). The last open CINNABAR row is now adjudicated | `22` §9–§13, conflict YES (with ANVIL's own `21`) |
 
 ## D. Access limitations
 
@@ -945,20 +1039,44 @@
    wave-17 claim was tested rather than accepted and did not survive its own line citation, while its
    measurement, its recommendation and its «16 files» all reproduced (W19-8). KESTREL's Cake and School
    packages landed in the same window and were scanned for overlap: no ANVIL claim is contested there, so
-   nothing was adjudicated and a §C row records that fact rather than leaving it implicit. Optional
+   nothing was adjudicated and a §C row records that fact rather than leaving it implicit. Its one
+   optional remainder that had new grounds waiting — the CINNABAR handoff row — was taken up in wave 20
+   (item 12). Optional
    remainders (only
-   with new grounds): adjudicate `CINNABAR-MC-HANDOFF-LONG-001` with a cart
-   + messenger harness (`window.open` interception, `dataLayer` observer, the 4 096-character budget in
-   `fitCartWhatsAppUrl`), which is the one CINNABAR row still open; extend the 2.5.8 census past the
+   with new grounds): extend the 2.5.8 census past the
    circle-versus-box test to the full wording (circle-versus-circle between undersized targets) and evaluate the
    essential/equivalent exceptions systematically; resolve or bound the `incomplete` contrast set on
    `/meringue-roll/`, `/` and `/svadebnye-torty/` so CINNABAR's light-contrast row becomes closable; measure
    touch modality on both sites, still never done in nineteen waves; and re-run the School geometry with
    webfonts available, if a font-faithful path ever exists in this sandbox.
 
+12. ~~Adjudicate `CINNABAR-MC-HANDOFF-LONG-001` with a cart + messenger harness~~ — done (wave 20, `22`),
+   together with PROBIT wave 15's cart-capacity defect, because the two turn out to be one flow: the
+   capacity walk produces the longest *ordinary* order the site can send, so measuring it and the
+   handoff ladder in one harness answers both. The harness was the point — `window.open` intercepted
+   before navigation, `leadHandoff` **wrapped rather than replaced** so a suppressed `dataLayer` push is
+   distinguishable from a call that never happened, clipboard reads, and `fitCartWhatsAppUrl` replayed
+   in Python off the peer's own stored texts after the replica proved itself by rebuilding CINNABAR's
+   recorded 1 917 exactly. Three things only a real-input harness could have shown: the visible-button
+   caveat that capped the peer's confidence does not reproduce with a real mouse (W20-5); the budget is
+   the *encoded* URL, so the ceiling is ~800 characters of order text and the two fallback tiers are
+   worth 52 of them (W20-6); and the *success* path — which no direct-call scenario reaches — leaves a
+   `role="status"` region asserting a failure that has just been resolved (W20-7). The wave also
+   corrected a peer's fix rather than only its numbers (W20-4: the proposed patch imports the dead
+   branch it retires and repairs half the divergences it tabulates), and closed two suspicions as
+   non-defects after measuring them (the refusal panel is genuinely visible; ANVIL's own
+   `#calcPanelBackdrop` blocker was probe ordering). Optional remainders (only with new grounds):
+   measure the touch modality that nineteen waves have never touched, on both sites; decide with the
+   owner whether W20-1's two ceiling idioms should converge before anyone writes a target-size or
+   disabled-state gate that would have to pick one; extend the handoff ladder to the Telegram side,
+   which this wave measured only as an escape (24 characters, no `?text=`) and never as a carrier;
+   and re-measure the dock-reveal gate (W20-8) with a finger rather than a mouse, since its asymmetry
+   between touch and keyboard is exactly the kind of claim a `hasTouch` emulation cannot settle.
+
 ## F. Boundaries honoured
 
 Product repos read-only; no publications/deletions/provider writes; no credentials or secrets in
 AuditRepo; counterfactuals lived in /tmp copies; retention respected (no full LHRs committed,
-summaries only); one cumulative PR (#627); validator `scripts/validate_audit_repo.py` PASS
+summaries only); one cumulative PR per wave (#627 waves 1–16, #636 waves 17–18, #641 wave 19 — all
+merged; wave 20 opens its own); validator `scripts/validate_audit_repo.py` PASS
 (exit 0) at every commit.
