@@ -1,0 +1,34 @@
+[
+  {
+    "name": "responsive-v2",
+    "standard": 16,
+    "filterH": 160,
+    "gridY": 567,
+    "cls": 0,
+    "shifts": []
+  },
+  {
+    "name": "responsive-v2",
+    "standard": 20,
+    "filterH": 160,
+    "gridY": 571,
+    "cls": 0,
+    "shifts": []
+  },
+  {
+    "name": "responsive-v2",
+    "standard": 24,
+    "filterH": 160,
+    "gridY": 574,
+    "cls": 0,
+    "shifts": []
+  },
+  {
+    "name": "responsive-v2",
+    "standard": 32,
+    "filterH": 160,
+    "gridY": 582,
+    "cls": 0,
+    "shifts": []
+  }
+]
