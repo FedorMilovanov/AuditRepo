@@ -514,3 +514,32 @@ defer it» rather than competing with it.
    are a lower bound. The gallery's 44 works were not enumerated offline.
 8. **No product file was modified**, nothing was published, no credentials were touched, and no cache was cleared
    on any real user's behalf: every measurement happened in a throwaway browser context in this sandbox.
+
+---
+
+## 19. Mid-flight arrival: synthesis addendum 2, and what wave 21 does about it
+
+While wave 21 was being written, `origin/main` took PR `#644`
+(`0b73a779`, merged `42256c24`): **addendum 2** to the LATTICE wave synthesis of 2026-12-03, registering ANVIL
+wave 20 on four points — cart-capacity as three witnesses / two runtime with wave 20's two refinements and the
+`maxQty` wording correction; the `MC-HANDOFF-LONG-001` confidence cap lifted; **W20-7** admitted as a new bounded
+candidate with «second witness not yet sought»; and **W20-8/9** recorded as a reachability bound that bounds rather
+than contradicts PROBIT's cart lane.
+
+Wave 21 was merged into the branch (`6b3698fa`) and scanned for overlap. **No ANVIL claim in addendum 2 is
+contested by anything wave 21 measured, and nothing in it is re-opened**: wave 21 touches the PWA layer only —
+`sw.js`, `manifest.json`, the icon and screenshot assets, the build's cache-name derivation, and offline
+navigation. It does not touch the cart, the calculator ceilings, the handoff ladder, the recovery panel or the
+dock, so none of the four items has a second witness or a correction from this wave. Addendum 2's four statements
+stand as written, and its numbers (16 presses 2→10 kg, 20 presses 10→20 kg, a 401-character message, ~802–825
+characters of encoded-URL budget, 52 characters for tiers 2+3) are the same ones doc `22` recorded.
+
+One consequence is procedural, and it cuts in wave 21's favour. Addendum 2 demonstrates that the synthesis *does*
+classify ANVIL results that arrive in later PRs — it picked up `#643`, four waves after the synthesis's own ANVIL
+scope row named `#627`. W18-1 arrived in `#636` and was never classified, so the claim withdrawn in §4 sits in
+merged ANVIL reports (`20` §12, `REPORT.md` §A33) with no synthesis disposition attached to it. That is exactly the
+case where a withdrawal has to be filed rather than assumed: `comments/comment-on-LATTICE-synthesis-w18-1-withdrawal.md`
+registers it, states that nothing in the existing synthesis tables is contested, and offers four replacements —
+W21-5 and W21-6 recommended for admission as current defects, W21-4 and W21-3 as design gaps — for whatever
+disposition process runs next. If addendum 3 is written, both halves are in one place: the withdrawal, and the
+candidates that replace it.
