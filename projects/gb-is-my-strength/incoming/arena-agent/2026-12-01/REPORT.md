@@ -796,3 +796,69 @@ that is enforced only in one direction, never varies, and is never projected.
 I found this by asking which of my findings still asserts an untested premise *after* P-6 died for
 exactly that. P-1 had an unmeasured direction; P-3(a) had an unswept scope. Both were "holds, source-tier"
 in `STATE.md` and both were wrong in the same way — a conclusion broader than the search that produced it.
+
+---
+
+## P-3(a): SECOND correction — "not projected" was also wrong. The flag is **contradicted by the artifact.**
+
+**Corrected again, this time because the peer finding §BH (#609, Product `af6ca797`) covers the same
+field from the other end.** My sequence of claims on `publication.llms`, and what each actually was:
+
+| claim | verdict |
+|---|---|
+| "no producer and no consumer" | **false** — `validate-map-routes.js:148,157` enforces it |
+| "enforced but not projected" | **false** — `llms.txt` lists routes that declare `llms: false` |
+| "constant `false` on 11/11" | true, and the fact that matters |
+
+### What the artifact shows
+
+`llms.txt` (15,922 bytes, hand-maintained, `Updated: 2026-10-24`) lists:
+
+```
+/karty/avraam/
+/karty/ishod/
+```
+
+`avraam` declares `status: ready, llms: false`. `ishod` declares `status: ready, llms: false`. **Both are
+in the AI-readable index while declaring they should not be.** And `sitemap.xml` and the search manifest
+carry the same two routes.
+
+I had this data. I checked `llms.txt`'s existence and byte count, concluded "no code path generates it",
+and stopped — without ever looking at *what it lists*. "Not projected" was a statement about the
+generator, not about the artifact, and I reported the former as if it settled the latter. That is the
+same scope error as P-1's "only link": I verified the mechanism and asserted the outcome.
+
+### And the `ishod` contradiction I also carried
+
+`karty/ishod/route.json`:
+
+```json
+{ "status": "ready", "indexable": true, "sitemap": true,
+  "llms": false, "pagefind": true, "hub": "withheld" }
+```
+
+`KartyHoldingPage.astro:24` **throws** unless `publication.hub === 'withheld'`, and that template emits
+`noindex, follow`. `ishod` does not go through it — `src/pages/karty/ishod/index.astro` renders
+`IshodMap` natively, and `IshodPageHead.astro:25` emits `robots: index, follow`.
+
+So the file says *withheld from hub* and the site says *indexed, in sitemap, in search*. **Both cannot be
+true.** Verified: of the 10 routes with `hub === withheld`, **9 are fully self-consistent** (placeholder
+or draft, all four flags `false`) and **`ishod` is the single exception** — `withheld` + `ready` +
+`indexable` + `sitemap`.
+
+### Final form of P-3(a), which I will not revise again without new evidence
+
+> `publication.llms` is **enforced** (`validate-map-routes.js:148,157`) but **never written**: all 11
+> routes carry `false`, including the 2 `ready` ones. The artifact **contradicts** it for those 2 —
+> `llms.txt`, `sitemap.xml` and the search manifest all list `avraam` and `ishod`. On those routes the
+> declared policy is unenforced and the enforcement is vacuous, because no consumer reads the flag to
+> decide what to publish. Separately, `ishod`'s `hub: withheld` contradicts its `ready`/`indexable`/
+> `sitemap` flags and its rendered `robots: index, follow`.
+
+### Credit where the correction came from
+
+§BH reached the artifact half — the `llms.txt` contradiction and the `ishod` self-contradiction — which is
+what my "not projected" claim walked past. My contribution reduces to the enforcement locator
+(`validate-map-routes.js:148,157`) and the mutation control, which §BH did not have and which remains
+sound. **Four errors on one field, three of them mine, each caught by a different check.** I am recording
+the sequence rather than the conclusion, because the sequence is the more useful output.

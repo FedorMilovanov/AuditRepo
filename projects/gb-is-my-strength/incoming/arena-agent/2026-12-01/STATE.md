@@ -24,7 +24,7 @@ Five items. Each is **source-tier** — read from a file at a named commit, repr
 | id | claim | evidence tier | locator |
 |---|---|---|---|
 | **P-1** | `/articles/dzhon-gill-spravochnik/` has **three `8`-minute carriers that are arithmetically wrong**; `15` is the true value | source, **direction measured** | `GillSpravochnikHeaderHero.astro:20`, `GillSpravochnikPageHead.astro:98`, `GillPart3ArticleBody.astro:649`; truth = 2,775 body words ≈ 13.9–15.4 min, plus `gillSeriesData.ts` `readingTime 15` **and** `readingProgressPartMin 15`, plus `.mdx:25` |
-| **P-3(a)** | `publication.llms` is **enforced but not projected**, and is constant `false` on **11/11** — including the 2 `ready` routes where nothing forces it | source **+ mutation control** | `karty/*/route.json`; enforcement at `validate-map-routes.js:148,157` (`maps:validate`, `package.json:59`); only reader `karty-hub-inventory.cjs:35`; `llms.txt` static |
+| **P-3(a)** | `publication.llms` is **enforced but never written**, and the artifact **contradicts** it: `avraam` and `ishod` declare `llms: false` yet both are in `llms.txt`, `sitemap.xml` and the search manifest | source **+ mutation control + artifact** | enforcement `validate-map-routes.js:148,157`; `llms.txt` (hand-maintained, `Updated: 2026-10-24`); `karty/{avraam,ishod}/route.json` |
 | **P-3(b)** | both accepted `--dist` flags resolve to the repo root, not `dist` | source **+ executed** (MAX) | `check-map-publication-status.js:14,20` |
 | **P-3b** | the map guard `continue`s past any map missing `index.html`; on an empty or incomplete tree it reports `✅` having examined nothing | source **+ executed**, corrected | `check-map-publication-status.js:41` |
 | **P-4 / P-5** | provenance-scope extension; dateline closure test | source | see `proposals/ledger-wording.md` |
@@ -40,17 +40,25 @@ words, so no reading-speed assumption produces `8`. Five independent sources say
 series `readingProgressPartMin`, `.mdx`, and the measured body at both speeds); only the three defective
 carriers say `8`. The correct repair is `8 → 15`, with no convention argument available.
 
-**P-3(a) — HALF RETRACTED.** I wrote "no producer and no consumer". **The consumer half is false.**
-`scripts/validate-map-routes.js:148,157` — wired to `npm run maps:validate` — requires
-`publication.llms === false` on every draft and placeholder route, and my mutation control confirms it:
-setting `karty/nachalo` to `temporary-placeholder, llms: true` produces
-`❌ temporary-placeholder requires publication.llms=false` and validation failure. **The field is
-load-bearing.** I had never swept outside `src/`.
+**P-3(a) — CORRECTED TWICE, and the second correction is the important one.** I have made four claims
+about `publication.llms` in this package:
 
-What survives is narrower and still real: the field is **enforced but not projected** — `llms.txt` is a
-static 15,922-byte file, no code path reads the field to generate it — and it is **constant `false` on all
-11 routes, including the 2 `ready` ones**, where the validator requires only `indexable`, `sitemap` and
-`pagefind`. A ready route is free to be `true` and none is. The value carries no per-route information.
+| claim | verdict |
+|---|---|
+| "no producer and no consumer" | **false** — `validate-map-routes.js:148,157` enforces it (mutation control: `llms: true` on a placeholder fails validation) |
+| "enforced but not projected" | **false** — `llms.txt` lists `avraam` and `ishod`, both of which declare `llms: false` |
+| "constant `false` on 11/11, including 2 `ready`" | **true**, and it is the fact that matters |
+
+`llms.txt` is hand-maintained (`Updated: 2026-10-24`), so nothing *generates* it from routes — I checked
+that, stopped, and reported "not projected" as though it settled what the artifact *contains*. It does
+not. **`avraam` and `ishod` are in `llms.txt`, `sitemap.xml` and the search manifest while declaring
+`llms: false`.** The declared policy is unenforced for exactly the two routes that are ready.
+
+**Related, also corrected (from peer §BH):** `karty/ishod/route.json` is `hub: withheld` with
+`status: ready, indexable: true, sitemap: true`, and renders `robots: index, follow`
+(`IshodPageHead.astro:25`) while `KartyHoldingPage.astro:24` throws for anything not `withheld`. Of the 10
+`withheld` routes, **9 are fully self-consistent; `ishod` is the single exception.** Both readings cannot
+be true and no one has decided which is wrong.
 
 **P-6 — WITHDRAWN (partial).** I claimed that applying §AY's 48 approvals would install 24 more
 machine dates. **The arithmetic reproduces; the inference is false.** Verifact's counterexample:
