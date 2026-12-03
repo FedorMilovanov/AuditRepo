@@ -407,3 +407,79 @@ two published numbers. That is the process working, and it is recorded here rath
 smoothed over.
 
 Nothing is BLOCKED: the one environmental loss (`/home/user/src`) does not block any published claim, because every claim is either re-checkable from the committed JSON or from Product source at the anchor.
+
+## 6-sexies. The fail-open shape is not one gate — it is the default in this repo's CI
+
+§6-quinquies established that `validate_audit_repo.py` returns **PASS, exit 0** on an empty
+`projects/`. I treated that as one defective gate. It is not. I ran the **same empty-population
+probe against every gate CI invokes**, in a complete skeleton (`AUDITREPO_ROOT` set, all root docs
+and `scripts/` present — the incomplete-skeleton trap from §6-quinquies did not recur).
+
+Result, all three gates, same genuinely empty repository:
+
+| gate | CI invocation | empty population | correct? |
+|---|---|---|---|
+| `check_auditrepo_structure.py` | `auditrepo-deep-audit.yml:24` | **PASS, exit 0** | ✗ |
+| `validate_audit_repo.py` | `auditrepo-deep-audit.yml:25` | **PASS, exit 0** | ✗ |
+| `check_matrix_coverage.py` | separate step, same workflow | **PASS, exit 0** | ✗ |
+
+### The structural cause, exactly
+
+`check_auditrepo_structure.py:25` — `for project in projects.iterdir():` — every assertion lives
+*inside* the loop body. An empty `projects/` executes the loop zero times and falls through to the
+PASS at line 44. There is no statement of the form "I examined N ≥ 1 projects".
+
+`validate_audit_repo.py` — same shape: it validates packages that exist, and has no floor on how
+many that is. (Confirmed §6-quinquies: PASS on empty, FAIL with 3 errors when one anchor-less
+package is added.)
+
+`check_matrix_coverage.py` — I expected this one to be the counter-example, and it is not.
+**I was wrong about it, and the correction matters.** Its default `--project` is a *hardcoded*
+`projects/gb-is-my-strength` (`matrix_coverage_contexts.py:61`). In an empty skeleton that path
+does not exist, so it dies with `FATAL: ...MASTER_BUG_MATRIX.md` and exit 2 — which I first read as
+"fails closed." It does not. Once the path exists but holds a matrix with **zero active rows**:
+
+```
+matrix: 0 active ids, 0 closed rows, 0 open rows; ... evidence-only ids: 0
+OK: compact active matrix coverage checks passed          exit 0
+```
+
+Zero findings at zero coverage is reported as `OK`. The exit-2 was a missing-file crash, not an
+assertion. **A gate that fails only because a path is absent will pass the moment someone creates an
+empty file at that path** — which is the more dangerous behaviour, because it looks like a guard
+right up until the moment it isn't.
+
+### Why this is one finding, not three
+
+Every instance has the identical shape, and the shape now has **four** members:
+
+1. Product's `check-map-publication-status.js` — P-3b: zero map pages inspected → exit 0.
+2. My own `measure_wave8.py` — §6-quater: measured nothing → reported success.
+3. This repo's audit gate — §6-quinquies.
+4. This repo's structure + matrix gates — here.
+
+All four were found by **executing a control**, never by reading the code. I have now read all four
+scripts and the defect is invisible in every one of them: none contains a wrong line. Each is a
+correct check of a possibly-empty set that forgot to ask whether the set was empty.
+
+### The fix, and why I am not applying it
+
+Fail closed on zero, and assert a minimum examined count — the same repair as P-3b. In
+`check_auditrepo_structure.py` this is three lines:
+
+```python
+projects = [p for p in (root / 'projects').iterdir() if p.is_dir() and not p.name.startswith('_')]
+if not projects:
+    errors.append('projects/ contains no projects — gate examined nothing')
+else:
+    for project in projects: ...
+```
+
+**I have not applied it.** `scripts/` and `.github/` are protected, and my standing rule this whole
+intake has been that an agent auditing a repository does not get to loosen or tighten its governance
+thresholds on its own authority — that is precisely the escalation path §4 exists to prevent. This
+stays a finding with a patch attached, for the owner to accept or reject.
+
+**Coverage note:** this raises my own §6 coverage claim. Four vacuous-success gates is a materially
+different picture from the "one defective gate" I reported at `434ef44`, and it is a defect in the
+*auditing apparatus itself*, which is the one place a self-audit is least likely to look.

@@ -47,9 +47,9 @@ My static computation predicts 6 of 24 rows will differ from the published table
 `scripts/` and `.github/` are protected; I do not self-fix governance.
 
 - **Intake gate history gap** — 103 dated dirs scanned on this branch (102 on `main`), **44 soft-only**, 0 hard-fail; 8 off-depth dirs never scanned, 7 of them real packages.
-- **The audit gate passes a repository with zero packages** — executed, with control: empty `projects/` → PASS, exit 0; one bad package → FAIL, exit 1. Same repair as P-3b: fail closed on zero, assert a minimum examined count.
+- **All three CI gates pass a repository with zero packages** — executed in a complete skeleton, with control. `check_auditrepo_structure.py` PASS/0, `validate_audit_repo.py` PASS/0, `check_matrix_coverage.py` PASS/0 on a genuinely empty repo. The matrix gate is the instructive one: it only *appeared* to fail closed, because its default `--project` is a hardcoded path that is absent in an empty repo (exit 2 = crash, not assertion). With the path present and zero active rows it prints `OK ... checks passed`. **A gate that fails only because a path is missing passes the moment someone creates an empty file there.** See §6-sexies.
 
-**Both are one shape: a check that reports its own success rather than the sufficiency of what it examined.** Instances now: Product's map guard, Product's measurement in my script, this repo's audit gate. None were found by reading.
+**Both are one shape: a check that reports its own success rather than the sufficiency of what it examined.** Instances now: Product's map guard (P-3b), my own `measure_wave8.py` (§6-quater), this repo's audit gate (§6-quinquies), this repo's structure + matrix gates (§6-sexies). **All four were found by executing a control; none by reading the code** — and none of the four scripts contains a wrong line.
 
 ## 5. Counts, corrected
 
