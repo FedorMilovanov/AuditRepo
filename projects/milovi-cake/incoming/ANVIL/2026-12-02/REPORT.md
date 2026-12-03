@@ -8,9 +8,9 @@
 - Date: 2026-12-02
 - Audited branch/ref: Product `main`
 - Audited anchor (SHA / artifact / live snapshot): Product `main@c02678ae8229ccae88116e71231e2d97c0748b7b`; live `https://milovicake.ru/release.json` returned the same SHA on 2026-12-02 (platform fetch); ANVIL-built Pages artifact from the same SHA used for Lighthouse/CLS runs
-- Source commits: Product `c02678ae…`; AuditRepo base `5b59db0ab394023df09425eadcf8f491a62a9cb0`, branch `arena/4c4b5806-auditrepo`; one cumulative PR per wave — `#627` (waves 1–16, merged `3286307`), `#636` (17–18, merged `3e74a09`), `#641` (19, merged `4c97751d`), wave 20 opens its own from the same branch
-- Artifact identity: raw JSON/logs/probe scripts under `raw/` (147 files, incl. the wave-16 generator `wave34crosscheck.py`, the wave-17 generator `wave17crosscheck.py`, the wave-18 generator `wave18crosscheck.py`, the wave-19 generator `wave19crosscheck.py` and the wave-20 generator `wave20crosscheck.py` — the first generator that reads a *peer's* artifact, CINNABAR's `data/handoff-final.json`, at run time); screenshots `shots/anvil-*.png` (3); docs `01`–`22`; comments 29
-- Environment: isolated sandbox; headless Chromium 153.0.8010.0 (waves 1–18: playwright 1.64.1 + @sparticuz/chromium; waves 19–20: `playwright-core` 1.59.1 + `@sparticuz/chromium` 153.0.0, versions read from the harness's own `package.json`), Lighthouse 12.8.2, local static + Product `serve_pages_artifact_h2.mjs` HTTP/2 fixture; venv pytest for contract execution
+- Source commits: Product `c02678ae…`; AuditRepo base `5b59db0ab394023df09425eadcf8f491a62a9cb0`, branch `arena/4c4b5806-auditrepo`; one cumulative PR per wave — `#627` (waves 1–16, merged `3286307`), `#636` (17–18, merged `3e74a09`), `#641` (19, merged `4c97751d`), `#643` (20, merged `3d87c4b4`), wave 21 opens its own from the same branch
+- Artifact identity: raw JSON/logs/probe scripts under `raw/` (156 files, incl. the wave-16 generator `wave34crosscheck.py`, the wave-17 generator `wave17crosscheck.py`, the wave-18 generator `wave18crosscheck.py`, the wave-19 generator `wave19crosscheck.py` the wave-20 generator `wave20crosscheck.py` — the first generator that reads a *peer's* artifact, CINNABAR's `data/handoff-final.json`, at run time — and the wave-21 generator `wave21crosscheck.py`, which reads PROBIT's `pwa-census.json` at run time and re-audits ANVIL's own wave-18 claim); screenshots `shots/anvil-*.png` (3); docs `01`–`23`; comments 31
+- Environment: isolated sandbox; headless Chromium 153.0.8010.0 (waves 1–18: playwright 1.64.1 + @sparticuz/chromium; waves 19–21: `playwright-core` 1.59.1 + `@sparticuz/chromium` 153.0.0, versions read from the harness's own `package.json`), Lighthouse 12.8.2, local static + Product `serve_pages_artifact_h2.mjs` HTTP/2 fixture; venv pytest for contract execution
 - Build mode: source / local production-like static / built Pages artifact / counterfactual copies in /tmp (never in Product)
 - Scope: browser runtime & LCP/CLS/perf payload research; independent cross-verification of peer findings; repo hygiene; peer-loop closures
 - Explicit exclusions: Product edits, publications, provider writes, credentials, MASTER/matrix edits, social/VK/Telegram live state, GSC/GA/CrUX
@@ -553,7 +553,7 @@
     actually decline; 68 over-counts by 12 because in Колпино/Кудрово/Мурино/Тосно the hand-written *correct*
     chips are string-identical to the accusative; 40 is derived twice independently (by head phrase and by
     comparing the two case forms per city); and 0 chips in `seo_geo_tags` have a delivery head noun, which
-    confirms CALIPER's withdrawn false positives live in other columns. **New (W18-1):** the build appends
+    confirms CALIPER's withdrawn false positives live in other columns. **New (W18-1)** — **[WITHDRAWN by wave 21: see §A42 and doc `23` §4. The browser registers the BUILT `_site/sw.js`, whose 14 hashed precache URLs are exactly the strings the pages request; runtime census 24/24 exact `caches.match()` hits, 0 needing `ignoreSearch`, 32/40 scrolled requests cached with identical byte counts. The premise (the build appends hashes) is right, the inference was not.]** the build appends
     `?jsh=`/`&csh=` to every asset reference (31/31 built loader references carry one), `sw.js` precaches
     source-form URLs, and none of its three `caches.match()` sites (`:89`, `:112`, `:119`) passes
     `ignoreSearch` — the string does not occur in the file — so **14 of 24** precache entries, **665 075 B
@@ -750,6 +750,89 @@
    (`raw/wave20-{lib,cart,capacity,handoff,handoff-extra,dockstate,backdrop}.mjs`); comments
    `comment-on-PROBIT-wave15-cart-capacity.md`, `comment-on-CINNABAR-handoff-success-semantics.md`.
 
+41. **PROBIT wave 13's PWA asset census confirms row for row — re-derived twice, by two independent methods**
+   (wave 21): every declared icon and screenshot dimension is exact under ANVIL's own PNG `IHDR` / WebP `VP8`
+   parse (192/384/512 + `maskable` 512; 1440×960 and 768×512) **and** under a runtime
+   `createImageBitmap` → `OffscreenCanvas` alpha scan of all eight assets; both shortcuts resolve
+   (`id="catalog"` occurs exactly once in BUILT `/index.html`; `/call/` is a built route with its own
+   `index.html`, `robots: noindex, nofollow`, title «Позвонить — Milovi Cake»); `PRECACHE` = **24** entries /
+   **16** versioned, identical at `c02678ae` and at `025b9b24`. PASS.
+   Evidence: doc `23` §5, §17; `raw/anvil-wave21-static-crosscheck.txt` S4–S6; `raw/anvil-w21-icons.json`.
+42. **W21-1 — ANVIL withdraws its own W18-1** («14 of 24 `sw.js` precache entries, 649.5 KB, can never be
+   served»). The premise was right and the inference wrong: the browser registers **BUILT** `_site/sw.js`
+   (unconditionally, `_site/index.html:1551–1555`), and the build rewrites that file — `transformSw`
+   (`scripts/minify_pages_js.cjs:134`) appends `&jsh=`/`&csh=` to the 14 precache entries named in `names`/`cssNames`
+   (`:14`, `:18`), `:162` composes the served `CACHE_NAME` as source + `-jsh<digest>` + `-csh<digest>`, and
+   `auditSw` (`:168–183`) **throws** if any version drifts. SOURCE 4 898 B / sha256[:16] `aef69f7f525b9f98`
+   vs BUILT 5 168 B / `0bc001ac5e75194f`. RUNTIME with the worker `activated` and a controller set: **1** store
+   `milovi-cake-v2026.11.16-r195-jshe5da0d5c4539-csh6f7f642d2515`, **24** entries, **1 147 815 B (1 120.9 KiB)**,
+   **24/24** precache entries hit `caches.match()` exactly, **0** needing `{ignoreSearch:true}`, **0** misses,
+   install guard (`sw.js:42–56`, fail-closed) not tripped; after a full 12 039 px scroll of `/` (25 steps),
+   **40** same-origin requests → **32** exact cache hits, all 32 with **cache bytes == network bytes**, 8 absent
+   through stale-while-revalidate write lag (6 woff2 = 138 532 B, `hero-poster-cake.webp` 58 894 B,
+   `viktoria-480.avif` 20 012 B) and found cached by the later offline witness. What survives: a method rule
+   (no claim about `sw.js` may be drawn from the committed file) and one residual of the same family — BUILT
+   `/gallery/` requests a **second URL form** `/js/consent-analytics.js?jsh=1584dd76c682` (no `?v=`), which is not
+   the precached URL; online it self-heals via `cache.put` (`sw.js:82–90`), offline before any visit to a page
+   requesting that form it fails while a differently-queried copy of the same file sits in the store.
+   Evidence: doc `23` §2–§4; crosscheck S1–S3, S7; `raw/anvil-w21-swcache.json`.
+43. **W21-5 — offline, every route that is not precached returns HTTP 200 with the home document at the
+   requested URL** (`sw.js:112`: `caches.match(req).then((m) => m || caches.match('/'))`; only `/` and `/gallery/`
+   are precached). Measured with `context.setOffline(true)`, `navigator.onLine === false`, worker `activated`:
+   `/call/`, `/privacy/`, `/prigorody/murino/` serve the home title and home `h1` at their own URLs, and
+   `/catalog/` and `/no-such-page-404/` — which have **no built directory at all** — return **200** with home
+   content instead of a 404. The served document is also unstyled and unscripted: BUILT `/index.html` mixes
+   **3 relative** CSS links with 6 absolute and **3 relative** script `src`s with 2 absolute, so at `/privacy/` the
+   relative ones resolve to `/privacy/css/style.css?…`, `/privacy/js/main.js?…`, `/privacy/js/nav.js?…` and fail
+   (`net::ERR_FAILED`) — stylesheets 13 − 3 = **10** observed, `#mcNav` absent. Control: online again `/privacy/`
+   serves «Политика конфиденциальности — Milovi Cake», so the fallback is not sticky. FAIL (current defect).
+   Evidence: doc `23` §13–§14; crosscheck S6, S8; `raw/anvil-w21-offline.json`.
+44. **W21-6 — offline `/gallery/` renders its own HTML and no content**: correct title and `h1` «Галерея тортов
+   Milovi Cake», but **0/6** fonts loaded, first gallery image `naturalWidth 0`, `#mcNav` absent, 1 section /
+   9 stylesheets, and eight recorded failures — `gallery-01.avif`, `gallery-01.webp`, `gallery-02.avif`,
+   `gallery-02.webp`, `gallery-03.avif`, `video-01-knigi-poster.webp`, the versionless
+   `/js/consent-analytics.js?jsh=1584dd76c682`, plus one **cross-origin** failure
+   `https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css`, which `sw.js:73` (early return for any
+   non-same-origin request) can never cache by design. The gallery advertises 44 works (`js/gallery/data.js:3`);
+   the precache buys its 29 690 B HTML and none of them. The eight failures are the witness's per-route cap, so
+   the absent-image count is a lower bound. FAIL (current defect). Evidence: doc `23` §15; crosscheck S8.
+45. **W21-2 — the `maskable` icon carries no maskable artwork**: `/icon-maskable.png` is **byte-identical** to
+   `/icon-512.png` (sha256[:16] `e58cacf6d9868663`, 132 336 B each), and scanned at runtime it is **100 % opaque**
+   with an opaque bbox of `[0,0]–[511,511]` (the whole canvas) and alpha **255** at all four corners and all four
+   edge midpoints ⇒ **0 px** of padding on every side, against Android's inner-80 % adaptive-icon rule (artwork
+   expected inside `[51, 461]` on a 512×512 canvas). `purpose: "maskable"` therefore declares a property the asset
+   does not have; a header read cannot see it, which is why PROBIT §1's «the one that decides whether an installed
+   shortcut looks broken on Android» is overturned rather than confirmed. Same family, smaller stakes:
+   `/img/head.webp` (the manifest's `wide` screenshot) is byte-identical to `/img/head_desktop.webp`
+   (`404b1f3e447a4218`, 104 572 B each) and the manifest points at the copy that is **not** precached.
+   FAIL (asset defect); the twin is recorded as hygiene, not numbered. Evidence: doc `23` §6–§7; crosscheck S5.
+46. **W21-4 — the precache is composed for the wrong viewport**: at 390×844, over the full 12 039 px scroll,
+   **none** of the four precached hero variants is requested by `/` — `head_desktop.webp` 104 572 B,
+   `head_desktop.avif` 62 554 B, `head_mobile.webp` 38 558 B, `head_mobile.avif` 33 462 B = **239 146 B, 20.8 % of
+   the 1 147 815 B store**. They belong to `#heroPhotoBg`'s `<picture>` (BUILT `index.html:632–638`, `loading="lazy"`,
+   desktop sources `media="(min-width: 769px)"`), which §A2 (wave 1) already showed is provably unloaded on mobile
+   (`complete:false, naturalWidth:0`). Meanwhile the mobile LCP image `img/hero-poster-cake.webp?v=20261116r22`
+   (58 894 B, eager, `fetchpriority="high"`, named «это LCP главной на телефоне» by the site's own comment at BUILT
+   `index.html:645–648`) is **absent from `PRECACHE`** and reaches the store only by stale-while-revalidate after an
+   online paint — so a cold install that goes offline before any online paint has no LCP image. Design gap, and
+   viewport-specific: a desktop visitor does request the `head_desktop.*` pair. Evidence: doc `23` §12; crosscheck S7.
+47. **W21-3 — the cache generation rotates on JS and CSS only.** `aggregateHash` (`minify_pages_js.cjs:208`) covers
+   the 5 files in `names` and `cssAggregateHash` (`:239`) the 9 in `cssNames`: **14 of the 16** versioned precache
+   entries, and none of the unversioned ones (`/`, `/gallery/`, four hero images, `/manifest.json`, `/favicon.svg`)
+   — nor the two `/js/gallery/*.js` entries, which are versioned but outside both name lists and so carry a
+   hand-typed `?v=` with no content hash. Chain: an HTML/image/manifest-only release leaves both digests and
+   therefore BUILT `CACHE_NAME` unchanged → `sw.js` byte-identical → no new worker installs → `install` never
+   re-runs → `activate` (`sw.js:60–66`) deletes only differing keys, retaining the generation by design → and since
+   stale-while-revalidate refreshes an entry only when a fetch arrives for that exact URL, a precached asset that no
+   visited page requests has **no refresh path at all** (not hypothetical: §A46 names 239 146 B of such images).
+   This is what survives of PROBIT wave 13 §3, whose own figures do not hold at its declared anchor — it quotes
+   `CACHE_NAME …-r192` and `/js/main.js?v=20261128r02`, both `c02678ae`'s values, while `025b9b24` says `r195` and
+   `?v=20261202r03`; «every asset … stamped `20261120`–`20261128`» misses **7 of 16** entries, the real range being
+   `20260728 → 20261202` (7 distinct stamps) — and whose proposed `Math.max`-over-`?v=` fix is already shipped in a
+   stronger form at `:162`, editing which would change a constant the browser never receives. Design gap.
+   Evidence: doc `23` §3, §9–§10; crosscheck S2, S4.
+
+
 ## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
 
 - `03` desktop-LCP attribution → WORK_QUEUE research item with bisection recipe + upstream trace hint.
@@ -904,7 +987,7 @@
 | CINNABAR `MC-NOJS-GALLERY-001` (one card, zero counters vs copy promising 28+16) | **confirm and sharpen** — the same no-JS header also carries hard-coded `#gxTotalCount` = **44** at `gallery/index.html:256`, and 28+16=44, so one static screen states the correct inventory twice and zero twice; the page's single `<noscript>` is a Swiper CDN stylesheet link, not a fallback | `21` §7.2 + comment |
 | CINNABAR negative finding «the only persistent hidden nodes are closed calculator/cart UI» | **refute the reason, preserve the conclusion** — they are four `.stat-item` content blocks (`insideCalc=false`, `insideCart=false`) inside a `.stats-section` that is `display:none` in every mode by the duplicate-suppression rule in `style.css`, so the JS-free `revealFallback` (1.6 s + 0.6 s = the ~2.2 s CINNABAR saw) never fires there; no no-JS outage exists, and no row is owed | `21` §8 + comment |
 | CINNABAR `MC-HANDOFF-LONG-001` (long WhatsApp handoff) | **not adjudicated** — needs a cart + messenger harness with `window.open` interception; its source anchors were not re-read, so nothing here supports or contradicts it, including CINNABAR's own "not order loss" negative | `21` §14 |
-| CINNABAR §4 challenge to CALIPER `MC-04` («the Pages build rewrites all 31 pages to a single `jsh=` identity») | **confirm, and note the consequence CINNABAR did not draw** — the same build behaviour produces wave 18's W18-1 (14 of 24 precache entries, 665 075 B, never serveable); the two packages agree on the mechanism and differ only in how far it was followed | `20` §12, `21` §14 |
+| CINNABAR §4 challenge to CALIPER `MC-04` («the Pages build rewrites all 31 pages to a single `jsh=` identity») | **confirm, and note the consequence CINNABAR did not draw** — the same build behaviour produces wave 18's W18-1 (14 of 24 precache entries, 665 075 B, never serveable — **the mechanism confirmed, the «never serveable» inference withdrawn by wave 21, see §A42**: the build rewrites `sw.js` too, so the served precache URLs are the request URLs); the two packages agree on the mechanism and differ only in how far it was followed | `20` §12, `21` §14 |
 | CALIPER `MC-05` (312×22 px `<summary>` on `/meringue-roll/`, «not a 2.5.8 violation») | **confirm the measurement and the classification at 4× the scope, supply the cause, refute the fix direction** — all five rows are `min-height:0`/`padding:0`, so 44 px is two wrapped text lines and 22 px is one; 31 routes / 2 590 targets / 391 sub-24 px / 29 rect-only circle hits reduce to **0 survivors** after the inline exception and a hittability filter; but `mc-2026.css` is not loaded by that page, contains zero `summary` rules, and `--tap-min` is undefined there | `21` §9–§10 + comment |
 | ANVIL wave-18 witness «wheel events `cancelable===false`, so no handler intervenes» | **withdrawn by ANVIL** — School reports the same flag while scrolling freely (+500, `html` `visible/visible`, no handler), so the datum carries no information about handlers; MC-06 is unaffected, resting on the CSSOM attribution and the `overscroll-behavior` counterfactual | `21` §13 + comment |
 | CALIPER `MS-03` correction: the Cake/School `aria-modal` inversion, each site wrong in the opposite direction | **confirm by a paired single-launch run** — School reproduces to the unit (wheel +500, PageDown **+665**, `scrollBy` +500, `html` `visible/visible`, `aria-modal="false"`, dock **100 %** covered, autofocus `denied`, Escape inert, Tab escaping after one press) and Cake reproduces (+500/+738/+500); ANVIL adds three axes CALIPER lacked (Cake's trap cycles, Cake autofocuses `.mc-consent-close`, Cake has Escape), so the panels mirror each other on five axes | `21` §11 + comment |
@@ -929,6 +1012,19 @@
 | CINNABAR `MC-NOJS-GALLERY-001`'s «27 photos + 16 videos» | **count corrected, conclusion stands** — `js/gallery/data.js` declares **28** photo + 16 video = 44, its header comment says «44 works: 28 photos + 16 videos», static `#gxTotalCount` says `44`, and the SEO panel beside it says «28 HD-фотографий и 16 видеообзоров»; wave 19's W19-3 measured 28 + 16 independently | `22` §16, `21` §7.2 |
 | LATTICE wave synthesis **addendum** (PR `#642`, landed in `origin/main` while wave 20 was in flight): PROBIT wave 20's `cart-capacity` candidate — calculator ceilings (`CAKE_CONFIGS` biscuit 10 kg, 3D 15 kg) against the cart's 20 kg via `cartQuantityMax()`, whose `maxiVariant ? 5` arm is unreachable — recommended **admit as current defect** (single-source the cap in `CAKE_CONFIGS`) on two witnesses, PROBIT at runtime and LATTICE at source | **third witness and the second runtime one; the disposition is supported and its scope corrected** — wave 20 reproduces the walk press for press at the same anchor `025b9b2` with real clicks only (16 trusted presses `2 → 10 кг`, 20 trusted presses `10 → 20 кг` / `56 000 ₽`, then the real `#btnWA` handoff), and its brace-matched census confirms the unreachable arm for a *second* reason the candidate does not record (`:246` carries `unit:'шт'`, applied by the `{...p,...p.maxiVariant}` merge, so the arm is unreachable even if id 2 became `'кг'`). «Single-source the cap in `CAKE_CONFIGS`» is exactly right and is PROBIT's own alternative — but PROBIT's published one-line patch is *not* it (W20-4: its `bentomaxi` arm needs the same impossible predicate, and its «pieces: unchanged» first line leaves Бенто 1-vs-20 and Макси Бенто 5-vs-20 shipping), so a disposition implemented as that patch would close the candidate while two of its own four tabulated divergences survive. The candidate is also **independent of the handoff ladder**: the 20 кг / 56 000 ₽ ceiling order hands off on tier 1 with 2 080 characters of headroom, so admitting `cart-capacity` neither closes nor is closed by CINNABAR's `handoff-success-semantics` cluster — and W20-6/W20-7 are new material for that cluster | `22` §3, §5.1, §7, §11 |
 | ANVIL doc `21` §15: `CINNABAR-MC-HANDOFF-LONG-001` «**NOT ADJUDICATED** — needs a cart + messenger runtime harness; out of this wave's scope» | **self-correction: the deferral is discharged** — wave 20 built that harness (`window.open` interception, a `leadHandoff` *wrapper* rather than a replacement so a suppressed push is distinguishable from no call, `dataLayer` counts, clipboard reads, and the 4 096 budget replayed off the peer's own stored texts). The last open CINNABAR row is now adjudicated | `22` §9–§13, conflict YES (with ANVIL's own `21`) |
+
+| PROBIT wave 13 §1: every icon and screenshot in `manifest.json` matches its real pixel size (192/384/512 + a `maskable` 512; 1440×960 and 768×512), read from PNG `IHDR` and WebP `VP8`/`VP8L` headers | **confirm row for row, by two independent methods** — ANVIL's own `IHDR`/`VP8` parse of the same twelve assets, then a runtime `createImageBitmap` → `OffscreenCanvas` scan: every declared dimension exact, all eight canvas-decoded assets 100 % opaque | `23` §5, crosscheck S5 |
+| PROBIT wave 13 §1: «A `maskable` icon exists at all — the most commonly forgotten icon variant, and the one that decides whether an installed shortcut looks broken on Android» | **refuted in substance (W21-2)** — `/icon-maskable.png` is byte-identical to `/icon-512.png` (sha256[:16] `e58cacf6d9868663`, 132 336 B each), opaque bbox `[0,0]–[511,511]`, alpha 255 at four corners and four edge midpoints ⇒ **0 px** padding against Android's inner-80 % rule (artwork expected inside `[51,461]`); the variant exists as a filename, not as artwork, and a header read cannot see it | `23` §6, crosscheck S5 |
+| PROBIT wave 13 §1: both shortcuts resolve, `/#catalog` «presupposing an anchor with that id on `/`» and `/call/` | **confirm** — `id="catalog"` occurs exactly once in BUILT `/index.html`; `/call/` is a built route with its own `index.html`, `robots: noindex, nofollow`, title «Позвонить — Milovi Cake» | `23` §17, crosscheck S6 |
+| PROBIT wave 13 §2: `PRECACHE` 24 entries / 16 versioned, **0** version mismatches against what the pages request; and its pre-empted non-defect that `/js/main.js?v=…` / `/js/gallery/data.js?v=…` appear although no HTML requests those exact strings | **confirm the counts and the invariant, supersede the premise** — the invariant is enforced fail-closed by `auditSw` (`minify_pages_js.cjs:168–183`), and at runtime 24/24 entries hit exactly, 32/40 scrolled requests are exact hits with cache bytes == network bytes, 0 needing `ignoreSearch`; but in BUILT `sw.js` the `main.js` entry *is* the string `index.html:1583` requests (`?v=20261202r03&jsh=82a70b5732c6`), so there was no discrepancy to excuse — the peer defended a gap the build had closed, in a file that never runs (`data.js` remains the genuine half) | `23` §8, crosscheck S1, S4 |
+| PROBIT wave 13 §3: `CACHE_NAME = 'milovi-cake-v2026.11.16-r192'` at declared anchor `025b9b24 (= live)` | **refuted at that anchor** — `025b9b24` says **r195** and `/js/main.js?v=20261202r03`; `r192` and `?v=20261128r02` are `c02678ae`'s values, so the census was taken at the earlier revision or from a lagging deployment; ANVIL cannot settle which (no egress to `*.milovicake.ru`), and it matters because this string is the peer's only defect | `23` §9, crosscheck S4 |
+| PROBIT wave 13 §3: «Every asset it precaches is stamped `20261120`–`20261128`, i.e. twelve to fifteen builds later» | **refuted** — the 16 versioned entries carry 7 distinct stamps running **20260728 → 20261202**; **7 of 16** fall outside the quoted range, at both ends (`v20-faq-fix.js` `20260728`, `fonts*.css` `20261102`, `premium-overrides.css`/`nav.js`/`mc-2026.js` `20261116` below; `main.js` `20261202` above), so the «twelve to fifteen builds» arithmetic loses its basis | `23` §9, crosscheck S3–S4 |
+| PROBIT wave 13 §3 fix: «derive the cache name from the newest `?v=` in `PRECACHE` (one `Math.max`) … then it cannot go stale», with «the name is only a key, so nothing breaks» | **already shipped, in a stronger form — the patch would edit a constant the browser never receives** — BUILT `CACHE_NAME` is `…-r195-jshe5da0d5c4539-csh6f7f642d2515` (`minify_pages_js.cjs:162`), content-derived over 5 JS + 9 CSS digests and asserted fail-closed; **what survives is narrower and different (W21-3)**: the rotation covers 14 of 16 versioned entries and none of the unversioned ones, so an HTML/image/manifest-only release leaves `sw.js` byte-identical, installs no new worker, and leaves a precached asset that no visited page requests with no refresh path at all | `23` §3, §9–§10, crosscheck S2 |
+| PROBIT wave 13 `notCovered`: «no offline run and no install-audit (Lighthouse PWA) in this wave» | **boundary honoured, and the offline half is now discharged** — wave 21 ran the offline session (worker `activated`, `setOffline(true)`, 6 routes + a recovery control) and found two current defects: **W21-5** every non-precached route returns 200 with the home document at the requested URL, including two routes that do not exist, unstyled because the home HTML's relative asset URLs resolve under the route prefix; **W21-6** offline `/gallery/` is a frame with no content, its Swiper CSS cross-origin and structurally uncacheable (`sw.js:73`). No install/Lighthouse PWA audit was run by ANVIL either | `23` §13–§16, crosscheck S8 |
+| PROBIT wave 13 §4: the «Позвонить» shortcut targets `/call/`, which its wave 17 showed is `noindex,nofollow` and unreachable — «not a new defect … one more reason the `/call/` decision should be taken rather than deferred» | **accepted without re-adjudication, facts confirmed independently, and one fact added** — `/call/` is also a route that offline serves the **home page** instead of its own content, so an installed PWA cannot show the shortcut's destination without a network; that strengthens the peer's conclusion rather than competing with it | `23` §17 |
+| ANVIL doc `20` §12 and §A33: **W18-1** «14 of 24 `sw.js` precache entries (**649.5 KB**) can never be served, because the build appends `?jsh=`/`&csh=` and no `caches.match()` ignores the query string», each «downloaded by `install` and again by the page … inside the first-visit window where FCP/LCP are decided» | **self-correction: WITHDRAWN (W21-1)** — the premise holds and the inference does not: the build rewrites `sw.js` too (`transformSw` `:134`, name composition `:162`, fail-closed `auditSw` `:168–183`), and the browser registers the served file, so the precache URLs *are* the request URLs. Runtime: 1 store, 24 entries, 1 147 815 B, 24/24 exact hits, 0 needing `ignoreSearch`, 32/40 scrolled requests cached with identical bytes ⇒ no second download, no dead weight of that kind. Survivors: the method rule (never reason about `sw.js` from SOURCE) and one residual — the versionless `/js/consent-analytics.js?jsh=1584dd76c682` form. §A33 and the §C MC-04 row are annotated in place; doc `20` §12 carries a pointer to doc `23` §4 | `23` §4, crosscheck S7 |
+
+| LATTICE wave synthesis **addendum 2** (PR `#644`, landed in `origin/main` while wave 21 was in flight): ANVIL wave 20 registered on four points — cart-capacity now three witnesses / two runtime with ANVIL's two refinements and the `maxQty` wording correction, the `MC-HANDOFF-LONG-001` confidence cap lifted, **W20-7** admitted as a new bounded candidate («second witness not yet sought»), **W20-8/9** as a reachability bound that bounds rather than contradicts PROBIT's cart lane | **scanned for overlap; no ANVIL claim contested, nothing to correct, nothing re-opened** — wave 21 touches the PWA layer only (`sw.js`, `manifest.json`, icons, offline navigation), not the cart, the handoff ladder or the dock, so all four items stand as written. One consequence is procedural and cuts in wave 21's favour: addendum 2 demonstrates that the synthesis *does* classify ANVIL results arriving in later PRs (it picked up `#643`), while W18-1 arrived in `#636` and was never classified — so the W18-1 withdrawal is filed with LATTICE explicitly now, rather than left to be inferred from the annotation on doc `20` §12 | `23` §19 |
 
 ## D. Access limitations
 
@@ -1021,8 +1117,10 @@
    page CALIPER measured does not even load the stylesheet it cites. Optional remainders (only with new
    grounds): measure the touch path on the 16 `overscroll-behavior-y:none` pages, where finger and wheel may
    diverge; isolate why `/prigorody/` blocks the wheel while `/` and the 14 suburb pages do not (the only
-   structural difference is the absence of `js/main.js`); re-measure Cache Storage across two builds to turn
-   the W18-1 mechanism into an accumulation measurement; take the School side of the `aria-modal` inversion
+   structural difference is the absence of `js/main.js`); ~~re-measure Cache Storage across two builds to turn
+   the W18-1 mechanism into an accumulation measurement~~ — **void (wave 21, `23` §4): W18-1 is withdrawn, so
+   there is no mechanism to accumulate; Cache Storage was instead censused at runtime (1 store, 24 entries,
+   1 147 815 B, 24/24 exact hits)**; take the School side of the `aria-modal` inversion
    if a School clone becomes available; adjudicate MC-05 (the 312×22 px `<summary>`), the one CALIPER row
    ANVIL has not touched; and re-run the coverage sweep at 360 px and 412 px if the owner wants the band
    quoted across the real device population rather than at 320/390.
@@ -1073,10 +1171,29 @@
    and re-measure the dock-reveal gate (W20-8) with a finger rather than a mouse, since its asymmetry
    between touch and keyboard is exactly the kind of claim a `hasTouch` emulation cannot settle.
 
+13. ~~Adjudicate PROBIT wave 13 (PWA) and re-audit ANVIL's own W18-1~~ — done (wave 21, `23`), which discharged
+   the last un-audited PROBIT Cake file whose subject ANVIL had already touched, and turned the exercise into a
+   self-correction: the peer's asset table confirms row for row under two independent methods, its §2 invariant is
+   real but enforced by a build gate the peer did not cite, and its only defect fails three ways at its own declared
+   anchor (wrong revision's `CACHE_NAME`, wrong stamp range, a fix already shipped in a stronger form). The
+   decisive move was separating SOURCE from BUILT for `sw.js`: the same separation withdrew ANVIL's W18-1
+   (649.5 KB «never serveable» → 24/24 exact cache hits at runtime) and produced the two current defects the wave
+   offers the synthesis (W21-5 offline 200-with-home-document on every non-precached route, including two routes
+   that do not exist; W21-6 offline `/gallery/` a frame with no content and an uncacheable cross-origin
+   stylesheet), plus two design gaps (W21-4 239 146 B / 20.8 % of the store is hero art a mobile viewport never
+   requests while the mobile LCP image is absent from `PRECACHE`; W21-3 the generation rotates on 14 of 16
+   versioned entries) and one asset defect a header read cannot see (W21-2 the `maskable` icon is byte-identical to
+   the `any` 512 icon with 0 px of safe-zone padding). Optional remainders (only with new grounds): measure the
+   desktop viewport, since W21-4 inverts there and no desktop number exists in twenty-one waves; run an actual
+   install/Lighthouse PWA audit, which neither package has done; measure a cold install → offline path with no
+   prior online paint, the one scenario where W21-4's missing LCP image bites and which wave 21 could only infer;
+   enumerate the gallery's 44 works offline rather than capping at eight failures per route; and test the offline
+   fallback with a real router-level disconnect rather than `setOffline(true)`.
+
 ## F. Boundaries honoured
 
 Product repos read-only; no publications/deletions/provider writes; no credentials or secrets in
 AuditRepo; counterfactuals lived in /tmp copies; retention respected (no full LHRs committed,
-summaries only); one cumulative PR per wave (#627 waves 1–16, #636 waves 17–18, #641 wave 19 — all
-merged; wave 20 opens its own); validator `scripts/validate_audit_repo.py` PASS
+summaries only); one cumulative PR per wave (#627 waves 1–16, #636 waves 17–18, #641 wave 19, #643 wave 20 —
+all merged; wave 21 opens its own); validator `scripts/validate_audit_repo.py` PASS
 (exit 0) at every commit.
