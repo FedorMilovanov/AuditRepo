@@ -1,0 +1,1024 @@
+{
+ "anchor": "025b9b2 local _site",
+ "method": "unclip html+body overflow-x; rank every element by document-space right edge (auto margins handled); plus per-child contribution table",
+ "runs": [
+  {
+   "route": "/privacy/",
+   "width": 390,
+   "shipped": 390,
+   "shippedOV": 0,
+   "unclipped": 714,
+   "ov": 324,
+   "top": [
+    {
+     "n": "main.privacy-page",
+     "rightDoc": 390,
+     "w": 390,
+     "cssW": "390px",
+     "minW": "0px",
+     "padL": "22px",
+     "padR": "22px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "← Вернуться на сайт Полити"
+    },
+    {
+     "n": "div.mc-consent-overlay.is-open",
+     "rightDoc": 390,
+     "w": 390,
+     "cssW": "390px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "fixed",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "×КонфиденциальностьНастрой"
+    },
+    {
+     "n": "section#mc-consent-dialog.mc-consent-dialog",
+     "rightDoc": 390,
+     "w": 390,
+     "cssW": "390px",
+     "minW": "auto",
+     "padL": "20px",
+     "padR": "20px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "relative",
+     "tf": "matrix(1, 0, 0, 1, 0, 0)",
+     "ovX": "auto",
+     "txt": "×КонфиденциальностьНастрой"
+    },
+    {
+     "n": "button.mc-consent-close",
+     "rightDoc": 373,
+     "w": 38,
+     "cssW": "38px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "absolute",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "×"
+    },
+    {
+     "n": "div.mc-consent-handle",
+     "rightDoc": 369,
+     "w": 44,
+     "cssW": "44px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "152px",
+     "marR": "152px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": ""
+    },
+    {
+     "n": "p.mc-consent-eyebrow",
+     "rightDoc": 369,
+     "w": 294,
+     "cssW": "294px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "54px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "Конфиденциальность"
+    },
+    {
+     "n": "h2#mc-consent-title.mc-consent-title",
+     "rightDoc": 369,
+     "w": 294,
+     "cssW": "294px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "54px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "Настройки аналитики"
+    },
+    {
+     "n": "p#mc-consent-description.mc-consent-text",
+     "rightDoc": 369,
+     "w": 348,
+     "cssW": "348px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "Сайт полностью работает бе"
+    }
+   ],
+   "contrib": [
+    {
+     "container": "body body.mc-consent-open",
+     "children": [
+      {
+       "child": "main.privacy-page",
+       "docSWwhenHidden": 390,
+       "carries": 324
+      },
+      {
+       "child": "script",
+       "docSWwhenHidden": 714,
+       "carries": 0
+      },
+      {
+       "child": "div.mc-consent-overlay.is-open",
+       "docSWwhenHidden": 714,
+       "carries": 0
+      }
+     ]
+    },
+    {
+     "container": "main main.privacy-page",
+     "children": [
+      {
+       "child": "div.privacy-page__panel",
+       "docSWwhenHidden": 476,
+       "carries": 238
+      },
+      {
+       "child": "a.privacy-page__back",
+       "docSWwhenHidden": 714,
+       "carries": 0
+      },
+      {
+       "child": "h1",
+       "docSWwhenHidden": 714,
+       "carries": 0
+      },
+      {
+       "child": "p.privacy-page__lead",
+       "docSWwhenHidden": 714,
+       "carries": 0
+      },
+      {
+       "child": "h2",
+       "docSWwhenHidden": 714,
+       "carries": 0
+      },
+      {
+       "child": "p",
+       "docSWwhenHidden": 714,
+       "carries": 0
+      }
+     ]
+    },
+    {
+     "container": "main>div div.privacy-page__panel",
+     "children": [
+      {
+       "child": "button.btn.btn-primary",
+       "docSWwhenHidden": 476,
+       "carries": 238
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "route": "/privacy/",
+   "width": 320,
+   "shipped": 320,
+   "shippedOV": 0,
+   "unclipped": 563,
+   "ov": 243,
+   "top": [
+    {
+     "n": "main.privacy-page",
+     "rightDoc": 320,
+     "w": 320,
+     "cssW": "320px",
+     "minW": "0px",
+     "padL": "22px",
+     "padR": "22px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "← Вернуться на сайт Полити"
+    },
+    {
+     "n": "div.mc-consent-overlay.is-open",
+     "rightDoc": 320,
+     "w": 320,
+     "cssW": "320px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "fixed",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "×КонфиденциальностьНастрой"
+    },
+    {
+     "n": "section#mc-consent-dialog.mc-consent-dialog",
+     "rightDoc": 320,
+     "w": 320,
+     "cssW": "320px",
+     "minW": "auto",
+     "padL": "20px",
+     "padR": "20px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "relative",
+     "tf": "matrix(1, 0, 0, 1, 0, 0)",
+     "ovX": "auto",
+     "txt": "×КонфиденциальностьНастрой"
+    },
+    {
+     "n": "button.mc-consent-close",
+     "rightDoc": 303,
+     "w": 38,
+     "cssW": "38px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "absolute",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "×"
+    },
+    {
+     "n": "div.mc-consent-handle",
+     "rightDoc": 299,
+     "w": 44,
+     "cssW": "44px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "117px",
+     "marR": "117px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": ""
+    },
+    {
+     "n": "p.mc-consent-eyebrow",
+     "rightDoc": 299,
+     "w": 224,
+     "cssW": "224px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "54px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "Конфиденциальность"
+    },
+    {
+     "n": "h2#mc-consent-title.mc-consent-title",
+     "rightDoc": 299,
+     "w": 224,
+     "cssW": "224px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "54px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "Настройки аналитики"
+    },
+    {
+     "n": "p#mc-consent-description.mc-consent-text",
+     "rightDoc": 299,
+     "w": 278,
+     "cssW": "278px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "Сайт полностью работает бе"
+    }
+   ],
+   "contrib": [
+    {
+     "container": "body body.mc-consent-open",
+     "children": [
+      {
+       "child": "main.privacy-page",
+       "docSWwhenHidden": 320,
+       "carries": 243
+      },
+      {
+       "child": "script",
+       "docSWwhenHidden": 563,
+       "carries": 0
+      },
+      {
+       "child": "div.mc-consent-overlay.is-open",
+       "docSWwhenHidden": 563,
+       "carries": 0
+      }
+     ]
+    },
+    {
+     "container": "main main.privacy-page",
+     "children": [
+      {
+       "child": "div.privacy-page__panel",
+       "docSWwhenHidden": 476,
+       "carries": 87
+      },
+      {
+       "child": "a.privacy-page__back",
+       "docSWwhenHidden": 563,
+       "carries": 0
+      },
+      {
+       "child": "h1",
+       "docSWwhenHidden": 563,
+       "carries": 0
+      },
+      {
+       "child": "p.privacy-page__lead",
+       "docSWwhenHidden": 563,
+       "carries": 0
+      },
+      {
+       "child": "h2",
+       "docSWwhenHidden": 563,
+       "carries": 0
+      },
+      {
+       "child": "p",
+       "docSWwhenHidden": 563,
+       "carries": 0
+      }
+     ]
+    },
+    {
+     "container": "main>div div.privacy-page__panel",
+     "children": [
+      {
+       "child": "button.btn.btn-primary",
+       "docSWwhenHidden": 476,
+       "carries": 87
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "route": "/",
+   "width": 320,
+   "shipped": 320,
+   "shippedOV": 0,
+   "unclipped": 380,
+   "ov": 60,
+   "top": [
+    {
+     "n": "div#mcVideoTrack.vstrip-track",
+     "rightDoc": 3274,
+     "w": 3254,
+     "cssW": "3254px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "matrix(1, 0, 0, 1, 0, 0)",
+     "ovX": "visible",
+     "txt": "3D-торт «Книги»Торт с золо"
+    },
+    {
+     "n": "a.vtile",
+     "rightDoc": 3274,
+     "w": 92,
+     "cssW": "92px",
+     "minW": "auto",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "relative",
+     "tf": "none",
+     "ovX": "hidden",
+     "txt": "Луна и звёзды"
+    },
+    {
+     "n": "img",
+     "rightDoc": 3274,
+     "w": 92,
+     "cssW": "92px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "clip",
+     "txt": ""
+    },
+    {
+     "n": "div.vtile-cap",
+     "rightDoc": 3274,
+     "w": 92,
+     "cssW": "92px",
+     "minW": "0px",
+     "padL": "6px",
+     "padR": "6px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "absolute",
+     "tf": "matrix(1, 0, 0, 1, 0, 5)",
+     "ovX": "visible",
+     "txt": "Луна и звёзды"
+    },
+    {
+     "n": "span.vtile-play",
+     "rightDoc": 3245,
+     "w": 34,
+     "cssW": "34px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "absolute",
+     "tf": "matrix(1, 0, 0, 1, -17, -1",
+     "ovX": "visible",
+     "txt": ""
+    },
+    {
+     "n": "svg",
+     "rightDoc": 3235,
+     "w": 12,
+     "cssW": "12px",
+     "minW": "auto",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "1px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "hidden",
+     "txt": ""
+    },
+    {
+     "n": "path",
+     "rightDoc": 3232,
+     "w": 6,
+     "cssW": "auto",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": ""
+    },
+    {
+     "n": "a.vtile",
+     "rightDoc": 3172,
+     "w": 92,
+     "cssW": "92px",
+     "minW": "auto",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "relative",
+     "tf": "none",
+     "ovX": "hidden",
+     "txt": "3D-торт «Баскетбол»"
+    }
+   ],
+   "contrib": [
+    {
+     "container": "body body.mc-home.mc-dock-idle.has-mc-nav",
+     "children": [
+      {
+       "child": "main#main-content",
+       "docSWwhenHidden": 320,
+       "carries": 60
+      },
+      {
+       "child": "a.skip-link",
+       "docSWwhenHidden": 380,
+       "carries": 0
+      },
+      {
+       "child": "div#scroll-progress",
+       "docSWwhenHidden": 380,
+       "carries": 0
+      },
+      {
+       "child": "div#toast.toast",
+       "docSWwhenHidden": 380,
+       "carries": 0
+      },
+      {
+       "child": "header#siteHeader.site-header",
+       "docSWwhenHidden": 380,
+       "carries": 0
+      },
+      {
+       "child": "div#mobileMenu.mobile-menu",
+       "docSWwhenHidden": 380,
+       "carries": 0
+      }
+     ]
+    },
+    {
+     "container": "main main#main-content",
+     "children": [
+      {
+       "child": "section.content-block",
+       "docSWwhenHidden": 320,
+       "carries": 60
+      },
+      {
+       "child": "section#home.hero.hero--visible",
+       "docSWwhenHidden": 380,
+       "carries": 0
+      },
+      {
+       "child": "div.section-fade-divider",
+       "docSWwhenHidden": 380,
+       "carries": 0
+      },
+      {
+       "child": "section#about.about-section",
+       "docSWwhenHidden": 380,
+       "carries": 0
+      },
+      {
+       "child": "div.section-fade-divider",
+       "docSWwhenHidden": 380,
+       "carries": 0
+      },
+      {
+       "child": "section#catalog",
+       "docSWwhenHidden": 380,
+       "carries": 0
+      }
+     ]
+    },
+    {
+     "container": "main>div div.section-fade-divider",
+     "children": []
+    }
+   ]
+  },
+  {
+   "route": "/",
+   "width": 1440,
+   "shipped": 1440,
+   "shippedOV": 0,
+   "unclipped": 1587,
+   "ov": 147,
+   "top": [
+    {
+     "n": "div#mcVideoTrack.vstrip-track",
+     "rightDoc": 3479,
+     "w": 3479,
+     "cssW": "3479px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "matrix(1, 0, 0, 1, 0, 0)",
+     "ovX": "visible",
+     "txt": "3D-торт «Книги»Торт с золо"
+    },
+    {
+     "n": "a.vtile",
+     "rightDoc": 3479,
+     "w": 100,
+     "cssW": "100px",
+     "minW": "auto",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "relative",
+     "tf": "none",
+     "ovX": "hidden",
+     "txt": "Луна и звёзды"
+    },
+    {
+     "n": "img",
+     "rightDoc": 3479,
+     "w": 100,
+     "cssW": "100px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "clip",
+     "txt": ""
+    },
+    {
+     "n": "div.vtile-cap",
+     "rightDoc": 3479,
+     "w": 100,
+     "cssW": "100px",
+     "minW": "0px",
+     "padL": "10px",
+     "padR": "10px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "absolute",
+     "tf": "matrix(1, 0, 0, 1, 0, 5)",
+     "ovX": "visible",
+     "txt": "Луна и звёзды"
+    },
+    {
+     "n": "span.vtile-play",
+     "rightDoc": 3405,
+     "w": 20,
+     "cssW": "20px",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "absolute",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": ""
+    },
+    {
+     "n": "svg",
+     "rightDoc": 3400,
+     "w": 9,
+     "cssW": "9px",
+     "minW": "auto",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "1px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "hidden",
+     "txt": ""
+    },
+    {
+     "n": "path",
+     "rightDoc": 3398,
+     "w": 4,
+     "cssW": "auto",
+     "minW": "0px",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": ""
+    },
+    {
+     "n": "a.vtile",
+     "rightDoc": 3370,
+     "w": 100,
+     "cssW": "100px",
+     "minW": "auto",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "relative",
+     "tf": "none",
+     "ovX": "hidden",
+     "txt": "3D-торт «Баскетбол»"
+    }
+   ],
+   "contrib": [
+    {
+     "container": "body body.mc-home.mc-consent-open.mc-dock-out",
+     "children": [
+      {
+       "child": "main#main-content",
+       "docSWwhenHidden": 1440,
+       "carries": 147
+      },
+      {
+       "child": "a.skip-link",
+       "docSWwhenHidden": 1587,
+       "carries": 0
+      },
+      {
+       "child": "div#scroll-progress",
+       "docSWwhenHidden": 1587,
+       "carries": 0
+      },
+      {
+       "child": "div#toast.toast",
+       "docSWwhenHidden": 1587,
+       "carries": 0
+      },
+      {
+       "child": "header#siteHeader.site-header",
+       "docSWwhenHidden": 1587,
+       "carries": 0
+      },
+      {
+       "child": "div#mobileMenu.mobile-menu",
+       "docSWwhenHidden": 1587,
+       "carries": 0
+      }
+     ]
+    },
+    {
+     "container": "main main#main-content",
+     "children": [
+      {
+       "child": "section.vstrip-section",
+       "docSWwhenHidden": 1440,
+       "carries": 147
+      },
+      {
+       "child": "section#home.hero.hero--visible",
+       "docSWwhenHidden": 1587,
+       "carries": 0
+      },
+      {
+       "child": "div.section-fade-divider",
+       "docSWwhenHidden": 1587,
+       "carries": 0
+      },
+      {
+       "child": "section#about.about-section",
+       "docSWwhenHidden": 1587,
+       "carries": 0
+      },
+      {
+       "child": "div.section-fade-divider",
+       "docSWwhenHidden": 1587,
+       "carries": 0
+      },
+      {
+       "child": "section#catalog",
+       "docSWwhenHidden": 1587,
+       "carries": 0
+      }
+     ]
+    },
+    {
+     "container": "main>div div.section-fade-divider",
+     "children": []
+    }
+   ]
+  },
+  {
+   "route": "/prigorody/",
+   "width": 320,
+   "shipped": 320,
+   "shippedOV": 0,
+   "unclipped": 370,
+   "ov": 50,
+   "top": [
+    {
+     "n": "a.hub-card",
+     "rightDoc": 370,
+     "w": 171,
+     "cssW": "171.094px",
+     "minW": "auto",
+     "padL": "14px",
+     "padR": "14px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "Петергоф · от 1 500 ₽→"
+    },
+    {
+     "n": "a.hub-card",
+     "rightDoc": 370,
+     "w": 171,
+     "cssW": "171.094px",
+     "minW": "auto",
+     "padL": "14px",
+     "padR": "14px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "Всеволожск · от 1 500 ₽→"
+    },
+    {
+     "n": "a.hub-card",
+     "rightDoc": 370,
+     "w": 171,
+     "cssW": "171.094px",
+     "minW": "auto",
+     "padL": "14px",
+     "padR": "14px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "Красное Село · от 800 ₽→"
+    },
+    {
+     "n": "a.hub-card",
+     "rightDoc": 370,
+     "w": 171,
+     "cssW": "171.094px",
+     "minW": "auto",
+     "padL": "14px",
+     "padR": "14px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "Сестрорецк · от 1 500 ₽→"
+    },
+    {
+     "n": "a.hub-card",
+     "rightDoc": 370,
+     "w": 171,
+     "cssW": "171.094px",
+     "minW": "auto",
+     "padL": "14px",
+     "padR": "14px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "Кронштадт · от 1 500 ₽→"
+    },
+    {
+     "n": "a.hub-card",
+     "rightDoc": 370,
+     "w": 171,
+     "cssW": "171.094px",
+     "minW": "auto",
+     "padL": "14px",
+     "padR": "14px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "Мурино · от 1 200 ₽→"
+    },
+    {
+     "n": "a.hub-card",
+     "rightDoc": 370,
+     "w": 171,
+     "cssW": "171.094px",
+     "minW": "auto",
+     "padL": "14px",
+     "padR": "14px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "Шушары · от 600 ₽→"
+    },
+    {
+     "n": "span.hub-arrow",
+     "rightDoc": 355,
+     "w": 15,
+     "cssW": "15.0938px",
+     "minW": "auto",
+     "padL": "0px",
+     "padR": "0px",
+     "marL": "0px",
+     "marR": "0px",
+     "pos": "static",
+     "tf": "none",
+     "ovX": "visible",
+     "txt": "→"
+    }
+   ],
+   "contrib": [
+    {
+     "container": "body body.has-mc-nav.mc-nav-veiled.mc-nav-ready",
+     "children": [
+      {
+       "child": "main#main",
+       "docSWwhenHidden": 320,
+       "carries": 50
+      },
+      {
+       "child": "a.skip-link",
+       "docSWwhenHidden": 370,
+       "carries": 0
+      },
+      {
+       "child": "header#siteHeader.site-header",
+       "docSWwhenHidden": 370,
+       "carries": 0
+      },
+      {
+       "child": "footer.site-footer",
+       "docSWwhenHidden": 370,
+       "carries": 0
+      },
+      {
+       "child": "script",
+       "docSWwhenHidden": 370,
+       "carries": 0
+      },
+      {
+       "child": "script",
+       "docSWwhenHidden": 370,
+       "carries": 0
+      }
+     ]
+    },
+    {
+     "container": "main main#main",
+     "children": [
+      {
+       "child": "div.hub-grid",
+       "docSWwhenHidden": 320,
+       "carries": 50
+      },
+      {
+       "child": "div.hub-hero",
+       "docSWwhenHidden": 370,
+       "carries": 0
+      },
+      {
+       "child": "section.hub-seo",
+       "docSWwhenHidden": 370,
+       "carries": 0
+      },
+      {
+       "child": "div.hub-back",
+       "docSWwhenHidden": 370,
+       "carries": 0
+      }
+     ]
+    },
+    {
+     "container": "main>div div.hub-hero",
+     "children": [
+      {
+       "child": "p.header-logo-sub",
+       "docSWwhenHidden": 370,
+       "carries": 0
+      },
+      {
+       "child": "h1",
+       "docSWwhenHidden": 370,
+       "carries": 0
+      },
+      {
+       "child": "p",
+       "docSWwhenHidden": 370,
+       "carries": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

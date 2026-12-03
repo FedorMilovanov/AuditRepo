@@ -1,0 +1,237 @@
+ANVIL — cross-check of PROBIT wave 8 (Cake consent gate + the privacy policy's own date)
+Target: PROBIT #631 `WAVE8-consent.md` + `consent-census.json` + shot `11-consent-panel-390.png`.
+ANVIL anchor: Milovi_Cake `025b9b2` (= live release.json), local `_site` build on http.server :8080,
+        Chromium 153 headless shell, 390x844 DPR2 mobile and 1440x900 desktop contexts, no network
+        throttling. Analytics hosts were NOT blocked in the gate probe (requests are counted as they
+        are issued; they fail at the sandbox edge, which does not change the count).
+        Probes: `raw/consentprobe.mjs` -> `raw/anvil-consent-gate-probe.json`;
+                `raw/triggerprobe.mjs` -> `raw/anvil-consent-trigger-probe.json`;
+                `raw/sheetprobe.mjs`   -> `raw/anvil-consent-sheet-probe.json`.
+VERDICT: the «consent gate is genuinely good» half is CONFIRMED and is stronger than PROBIT states —
+        it is machine-enforced by 7 dedicated Playwright tests, including a payload-key prefix guard
+        and an explicit «no `http:`» assertion. The «its own date is not» half is CONFIRMED as to the
+        printed string but its MECHANISM FAILS: `c02678a` neither added `privacy/index.html` nor
+        introduced `web_vital_lcp`. Real introduction commit is `22ac79c` (2026-11-05) for BOTH
+        files, and PROBIT's error is reproducible as a shallow-clone artefact (§3). ADDITION: the
+        same wave resolves CALIPER's `MC-01`, which PROBIT explicitly declined to test (§5).
+
+=== 1. THE CONSENT GATE — CONFIRMED LINE BY LINE, AND TEST-ENFORCED ===
+Source `js/consent-analytics.js` (566 lines, 27 336 B) at `025b9b2`:
+  :1-6   header contract: «No third-party request is made before explicit opt-in. Unknown consent
+         defaults locally to denied and opens the decision dialog once…»
+  :10    STORAGE_KEY = 'milovi_analytics_consent_v1';  :11 GA_ID 'G-94ZZ5B8YNY'; :12 YM_ID 106945185
+  :35    readChoice() accepts only 'granted' | 'denied', else null
+  :104-110 loadAnalytics(): `if (loaded || state !== 'granted') return;` -> GA + YM + startLcpTracking()
+  :116-120 startLcpTracking() route guard: page = 'home' for '/' | '/index.html', 'bento' for
+         '/bento-torty/' | '/bento-torty/index.html', else null; `if (!page || visibilityState ===
+         'hidden' || !window.PerformanceObserver) return;`  -> exactly the two pages the policy names
+         (ANVIL adds: the guard also accepts the `index.html` spellings, which PROBIT's prose omits)
+  :124   `if (nav?.activationStart) return;`  -> prerendered navigations refused
+  :126-129 scans `visibility-state` entries for an earlier 'hidden' and excludes later candidates
+         via `entry.startTime < firstHidden`
+  :141   `onInput(event){ if (event.isTrusted) setTimeout(finish, 0) }`, registered capture-phase on
+         click + keydown (:196-197) -> first trusted input finalises
+  :151   `if (state !== 'granted' || !candidate || typeof window.gtag !== 'function') return;`
+  :159-178 payload = lcp_ms, lcp_page, lcp_element ('hero'|'other'), lcp_consent
+         ('previously_granted'|'granted_on_visit'), lcp_release (40-hex or 'unverified'),
+         lcp_viewport ('narrow'|'wide'), + lcp_ttfb_ms / lcp_navigation when a nav entry exists,
+         + lcp_resource_end_ms when the image timing resolves  -> **exactly PROBIT's 9 fields**
+  :170-172 comment «The resource URL is used only locally to find timing; never send it, image text,
+         full page URL, cart data, or any visitor identifier.»; :173 `performance.getEntriesByName(
+         candidate.url, 'resource')` is the only use of the URL and no payload key carries it
+  :180   `window.gtag('event','web_vital_lcp', payload)` in try/catch
+  :190-194 visibilitychange -> finish(); :195 pagehide -> finish(); :200 `if (!consentAtNavigation)
+         setTimeout(finish, 300)` (the consent click itself is the first interaction)
+Runtime gate probe (`raw/anvil-consent-gate-probe.json`), 390x844, three routes:
+  route          analytics requests BEFORE choice   after «Без аналитики»   after «Разрешить аналитику»
+  /              0                                  0                       2  (googletagmanager, mc.yandex.ru)
+  /gallery/      0                                  0                       2  (same two hosts)
+  /bento-torty/  0                                  0                       2  (same two hosts)
+  -> PROBIT's table (0 before, 2 after on / and /gallery/; 0 after refusal; web_vital_lcp on bento)
+     reproduces EXACTLY. `window['ga-disable-G-94ZZ5B8YNY']` = true while denied, false after allow.
+Captured `window.dataLayer` after allow (gtag is defined locally at :67, so events are observable
+without network): on `/` and on `/bento-torty/` -> consent default, js, config G-94ZZ5B8YNY, then
+`web_vital_lcp` with keys exactly
+  ['lcp_ms','lcp_page','lcp_element','lcp_consent','lcp_release','lcp_viewport','lcp_ttfb_ms',
+   'lcp_navigation','lcp_resource_end_ms']
+  -> the 9-field payload witnessed at runtime, no url/text/identifier key present.
+  ADDITION: `/` also emits `web_vital_lcp` (PROBIT's table listed the event only for `/bento-torty/`,
+  where they probed event names rather than request counts). Both LCP routes behave as the policy says.
+  ADDITION: `/gallery/` after allow emits 2 x `lp_video_play` with payload `{path}` only (`:249`
+  `sendGoal('lp_video_play', {path})` on VIDEO targets) — no PII, not in PROBIT's census.
+Test enforcement ANVIL adds (PROBIT read source only; the suite was not executed here — permanent
+sandbox dead end — these are quoted assertions): `tests/lcp-consent.spec.js` (189 lines, 7 tests):
+  :47  'first-visit bento LCP is buffered but sent exactly once only after opt-in' — asserts
+       lcp_page 'bento', lcp_consent 'granted_on_visit', lcp_release, lcp_ms in (0, 30000),
+       lcp_ttfb_ms >= 0, lcp_navigation 'navigate', lcp_element /^(hero|other)$/, then
+       **:80 `expect(Object.keys(metric).every((key) => /^lcp_/.test(key))).toBe(true)`**
+       **:81 `expect(JSON.stringify(metric)).not.toContain('bento_1-mobile')`** (the image filename)
+       **:82 `expect(JSON.stringify(metric)).not.toContain('http:')`** (no URL of any kind)
+       :84-85 exactly one vital event; a googletagmanager request happened
+  :88  'denied homepage never starts analytics or sends a performance event'
+  :102 'grant on an unrelated page does not create an LCP event'      <- the route guard IS tested
+  :109 'revoking consent before LCP finalization never sends an event' (:115 asserts the stored key
+       returns to 'denied')
+  :119 'an entry after an earlier hidden state is not a visible-load LCP'
+  :139 'prerendered pages do not misreport pre-activation time as visible LCP'  <- :124 guard tested
+  :163 'returning opt-in homepage sends a single LCP when interaction ends it' (lcp_page 'home',
+       lcp_consent 'previously_granted', lcp_resource_end_ms <= lcp_ms + 1)
+  :66-69 additionally ties `meta[name=milovi-release-sha]` (40-hex) to `/release.json`'s `sha`.
+  => «never send the image URL» is not only a source comment: it is a prefix guard plus a literal
+     «no `http:`» assertion in CI. PROBIT's verified positive is therefore stronger than stated.
+Loader census (built artefact): 33 html files in `_site`; **31** load `/js/consent-analytics.js`; the
+  2 that do not are `google7e02f9855e02b89a.html` and `yandex_9bde19424208d6ce.html` — exactly the
+  search-console verification files the product's own contract excludes
+  (`scripts/analytics_contract.py:49-51 is_verification_html()`). 16 of 33 pages carry a static
+  `/privacy/` link; the post-choice control is injected at runtime (§4).
+
+=== 2. THE PRINTED DATE — STRING CONFIRMED ===
+`privacy/index.html:147` (source and `_site` identical):
+    <p><strong>Последнее обновление:</strong> 26 октября 2026 года.</p>
+PROBIT's census `lastUpdatedLine: "26 октября 2026 года"` -> EXACT.
+Word count: ANVIL measures **382** words with scripts/styles/header/footer stripped (**378** inside
+`<main>`) vs their census `wordCount: 383` -> method-sensitive, agrees to ±1 word (±0.3 %).
+
+=== 3. THE DATE'S MECHANISM — FAILS, AND THE FAILURE IS REPRODUCIBLE ===
+PROBIT: «`privacy/index.html` was added in `c02678a` — the commit of 2026-12-02 — and the same commit
+introduced the `web_vital_lcp` payload the page describes»; «Five weeks older than the document».
+Measured in a FULL clone at `025b9b2`:
+  - `git show c02678a --stat` -> 3 files, 55 insertions: `scripts/run_html_validate.py`,
+    `tests/test_html_validate_runner_contract.py`, `tests/video-posters.spec.js`. It touches neither
+    `privacy/index.html` nor `js/consent-analytics.js`.
+  - `git show c02678a -- js/consent-analytics.js | grep -c web_vital_lcp` -> **0**.
+  - `git merge-base --is-ancestor c02678a 025b9b2` -> YES; `git log --oneline 025b9b2` ranks it
+    **#2**, i.e. it is simply the commit immediately preceding the anchor.
+  - First appearance of BOTH files, `git rev-list --all --full-history -- <path> | tail -1` with a
+    parent check (`git cat-file -e <commit>^:<path>`):
+        privacy/index.html        -> `22ac79c` 2026-11-05  (parent does NOT have it)
+        js/consent-analytics.js   -> `22ac79c` 2026-11-05  (parent does NOT have it)
+    and `git show 22ac79c:js/consent-analytics.js | grep -c web_vital_lcp` -> **1**.
+    (`22ac79c` = «fix(local-seo): align site business hours to 10:00–21:00 (#142)». Two later
+    re-additions appear on a parallel line — `6cc4644` 2026-11-17 and `c6df6e7` 2026-11-18 — which is
+    why `--diff-filter=A` without `--full-history` prints November commits and hides `22ac79c`: it is
+    a merge, and path-simplified history walks past it.)
+  => PROBIT's *structural intuition is right and their commit is wrong*: the policy page and the
+     `web_vital_lcp` payload it describes really were introduced together — in `22ac79c` on
+     **2026-11-05**, 27 days earlier than stated. The printed date therefore predates the file's git
+     birth by **10 days**, not five weeks.
+  - The prose never moved after that: `<main>` text of `22ac79c:privacy/index.html` vs
+    `025b9b2:privacy/index.html` is **byte-identical** (2 950 normalised chars both). The whole
+    `22ac79c..025b9b2` diff for the file is 32 insertions / 2 deletions, all infrastructure:
+    og:image:alt/height/width, apple-touch-icon, `?v=20261103r01` -> `?v=20261120r34`, and the
+    `[P100] mc-fast-init-css` block + snippet. No legal text changed, so no recorded content change
+    ever required bumping the date. Last commit touching the file: `5411478`, 2026-11-19.
+  => Their own limitation («the intended publication date is unknown … the page may have existed
+     elsewhere first») is the operative reading, and the finding downgrades from «the one date with
+     legal weight is five weeks wrong» to «the printed date precedes the file's first git appearance
+     by 10 days and cannot be reconciled against any recorded content change».
+REPRODUCTION OF THE ERROR (this is the transferable part). In a `git clone --depth 2` of the same
+repository, checked out at the anchor:
+    git rev-parse --is-shallow-repository            -> true   (2 visible commits)
+    git log --diff-filter=A -- privacy/index.html    -> c02678a 2026-12-02 fix(qa): stabilize Windows…
+    git log --diff-filter=A -- js/consent-analytics.js -> c02678a 2026-12-02 (same)
+    git log -S web_vital_lcp -- js/consent-analytics.js -> c02678a 2026-12-02
+    git show c02678a --stat                          -> **601 files changed, 98 123 insertions(+)**
+                                                       (incl. yandex_9bde19424208d6ce.html,
+                                                        zakazat-tort-spb/index.html …)
+  i.e. at the graft boundary every file looks freshly added and every string looks freshly
+  introduced. PROBIT's three statements are exactly what a depth-2 clone prints. Method rule:
+  `--diff-filter=A` / pickaxe archaeology is only valid in an unshallowed clone
+  (`git fetch --unshallow` or `--deepen`), and any date derived from it must be cross-checked against
+  `git rev-list --all --full-history -- <path> | tail -1` plus a parent existence test.
+
+=== 4. «A 'Конфиденциальность' button appears on every page» — TRUE, IN TWO FORMS AT TWO COSTS ===
+The product's own contract states the intended split (`docs/PRIVACY-RELEASE-CONTRACT.md`, "Privacy
+boundary"): «on desktop it is a static “Настройки конфиденциальности” control inside the footer
+utility capsule; on mobile it is the “Конфиденциальность” row inside the single app navigation sheet
+opened by “Ещё”». Measured (4 routes x 2 viewports, `raw/anvil-consent-trigger-probe.json`):
+  route                viewport      control                       box            click reopens dialog
+  /                    1440x900      .mc-consent-trigger (footer)  181x25 y=9917  YES
+  /prigorody/pushkin/  1440x900      .mc-consent-trigger (footer)  181x25 y=9887  YES
+  /gallery/            390x844       .mc-consent-trigger (footer)  210x24 y=6353  YES
+  /gallery/            1440x900      .mc-consent-trigger (footer)  210x24 y=5290  YES
+  /bento-torty/        390x844       .mc-consent-trigger (footer)  176x23 y=9355  YES
+  /bento-torty/        1440x900      .mc-consent-trigger (footer)  176x23 y=5548  YES
+  /                    390x844       #mcPrivacyRow in #mcSheet     339x67 hidden  YES, but only after
+  /prigorody/pushkin/  390x844       #mcPrivacyRow in #mcSheet     339x67 hidden  the 3-step path below
+  Mechanism: `isMobileApp()` (:29) = `max-width:768px` AND (`#mcNav` OR `#mcSheet` present). The
+  homepage and the 14 suburb pages have the app shell -> `ensureMobilePrivacyRow()` (:338-370)
+  injects `#mcPrivacyRow` («Конфиденциальность» + state sub-label «Отключена»/«Разрешена», :298-305)
+  into `#mcSheet`; `/gallery/` and `/bento-torty/` have no shell -> `renderFooterTrigger()` (:284-288)
+  applies at every width. Both are removed/added by `syncResponsiveControls()` (:372-377).
+  The mobile app-shell path, measured step by step (`raw/anvil-consent-sheet-probe.json`, `/` and
+  `/prigorody/pushkin/` at 390x844):
+    1 cold, scrollY=0        #mcPrivacyRow exists 339x67 at y=1337, visibility:hidden,
+                             pointer-events:none; #mcMoreBtn 71x48 at y=870 pointer-events:none
+                             because #mcNav is `inert` (the wave-13 veiled dock)
+    2 click #mcMoreBtn       **FAILS** (Playwright timeout) — the veiled dock is not interactive
+    3 scroll to 520 px       #mcNav inert removed; #mcMoreBtn pointer-events:auto (dock y 870->782)
+    4 click #mcMoreBtn       sheet opens (`.mc-open`); #mcPrivacyRow 344x68 at y=695,
+                             visibility:visible, pointer-events:auto
+    5 click #mcPrivacyRow    sheet closes, dialog opens («Настройки аналитики») — recovery works
+  => CROSS-WAVE ADDITION: PROBIT's wave-1 veiled dock does not only delay the cart. On the same 15
+     app-shell pages it also delays the *privacy settings entry point*: at scrollY=0 a mobile visitor
+     cannot reach «Конфиденциальность» at all, and reaching it costs scroll >= 422 px + open «Ещё» +
+     tap the row (3 steps), versus 1 tap on a landing page and 1 tap in the desktop footer. The
+     contract's own mobile app-shell boundary says «The app bar stays available while scrolling»,
+     which the owner may want to read against `setVeiled()` (`js/nav.js:605-617`): the bar is
+     present but inert and opacity 0 until max(50vh,200px). ANVIL raises this as a
+     contract-interpretation question for the owner, not as a defect claim.
+
+=== 5. ADDITION — CALIPER's MC-01, which PROBIT explicitly declined to test, is CONFIRMED ===
+PROBIT wave 8 §4: «I am not re-raising CALIPER's MC-01 (consent stored as explicit `denied` before a
+choice) … I did not test their claim and do not contradict it.» ANVIL tested it.
+  Source: `js/consent-analytics.js:531-538 init()`:
+        if (!state) {
+          saveChoice('denied');     // :536 — writes the literal 'denied' BEFORE any visitor choice
+          openDialog(true);
+        }
+        if (state === 'granted') loadAnalytics(); else window['ga-disable-'+GA_ID] = true;
+    with the intent documented in the module header (:3) and in
+    `docs/PRIVACY-RELEASE-CONTRACT.md`: «The choice is stored as `milovi_analytics_consent_v1`. On a
+    first visit, the decision dialog opens once and may be closed without granting analytics; in that
+    case analytics remains disabled.»
+  Runtime (cold context, zero interaction, all three routes): `localStorage.milovi_analytics_consent_v1`
+    is already **'denied'** while the dialog is open, and `ga-disable-G-94ZZ5B8YNY` is true.
+    Measured values: `/` stored='denied' overlayOpen=true; `/gallery/` same; `/bento-torty/` same.
+  Consequence, measured: reloading the same context does **NOT** re-open the dialog
+    (overlayOpen=false on the second load, stored still 'denied', 0 analytics requests) — because
+    `openDialog(true)` only runs when `!state`, and `state` is now the persisted 'denied'. So a
+    visitor who ignores or closes the first-visit dialog is never asked again and is stored
+    indistinguishably from someone who actively refused. Recovery exists (§4) but is not offered
+    again automatically.
+  => CALIPER's mechanism claim is CORRECT and is contract-intended behaviour, not an accident; and
+     PROBIT's traffic measurement is also correct (0 requests either way). Both halves stand: the
+     disagreement is about the *stored state's meaning and the dialog wording*, not about traffic —
+     which is exactly how PROBIT framed it. ANVIL adds the missing anchors: `:536`, the header
+     comment `:3`, the contract sentence, and the one-shot reload measurement.
+  Also relevant to any analytics-side reading: `lcp_consent` distinguishes 'previously_granted' from
+  'granted_on_visit' (:162), but nothing distinguishes 'denied by choice' from 'denied by default',
+  because both are the same stored string.
+
+=== 6. THE PROPOSED GATE — MISSING, BUT NOT IN THE PROPOSED FORM ===
+  - No gate on the date exists anywhere: `grep -rn "Последнее обновление" scripts/ tests/ docs/` -> 0
+    hits; `scripts/audit.py` exists (PROBIT's suggested host) but contains no privacy-date check.
+  - PROBIT's proposed invariant («if the page prints `Последнее обновление: <date>`, the file's last
+    content commit must not be later than that date») would fire on the real history — last content
+    commit `5411478` 2026-11-19 > 26 Oct 2026 — i.e. it reports the very inconsistency they found,
+    but it is fragile in two ways ANVIL measured: (a) in a shallow CI clone the "last content commit"
+    is the graft boundary (§3), so it would flag every file; (b) it compares against *file* history,
+    while the legal text has been byte-identical since 2026-11-05 (§3), so infrastructure commits
+    (og metas, CSS version bump, the [P100] snippet) would keep re-flagging a page whose prose never
+    changed.
+  - Durable alternatives: compare the printed date against the last commit touching the page's
+    `<main>` prose (not the file) with an unshallowed history; or take PROBIT's own second option —
+    print no date and let the release identity carry it, which the site already publishes
+    (`release.json` + `meta[name=milovi-release-sha]`, already tied together by
+    `tests/lcp-consent.spec.js:66-69`) and which needs no git history at all.
+
+=== 7. BOUNDARIES ===
+One lab environment (local `_site` at `025b9b2`, plain `http.server`, no gzip mirror, no throttling);
+the product's Playwright suite was NOT executed (permanent sandbox dead end) — all quoted assertions
+are read from `tests/lcp-consent.spec.js`; analytics requests were counted as issued and could not
+complete (sandbox egress), so ANVIL confirms *attempt* counts, not vendor-side receipts; no real
+GA/YM data was collected and no live-host check was possible (`*.milovicake.ru` egress is dead this
+session), so PROBIT's gzip-mirror figures are not re-derived on their own harness; ANVIL probed 3
+routes for the gate and 4 routes x 2 viewports for the controls, not all 31 loader pages; nothing was
+mutated; no MASTER row claimed. Disposition stays with the Product owner / authorised synthesiser.

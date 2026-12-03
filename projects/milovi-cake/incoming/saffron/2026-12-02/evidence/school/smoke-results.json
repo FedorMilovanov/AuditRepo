@@ -1,0 +1,515 @@
+{
+  "results": [
+    {
+      "route": "/",
+      "scheme": "light",
+      "console": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "errors": [],
+      "status": 200,
+      "title": "Patisserie Russe — Французская кондитерская школа",
+      "h1": [
+        "ФранцузскаяPâtisserie"
+      ],
+      "theme": "js",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "canonical": "https://french.milovicake.ru/",
+      "crosslinks": [
+        "https://milovicake.ru/",
+        "https://milovicake.ru/",
+        "https://milovicake.ru/",
+        "https://milovicake.ru/"
+      ],
+      "crosslinkTexts": [
+        "Milovi Cake",
+        "Milovi Cake →",
+        "Milovi Cake (Санкт-Петербург)",
+        "Milovi Cake ↗"
+      ],
+      "bodyFont": "\"Cormorant Garamond\", \"Playfair Display\", serif",
+      "bodyBg": "rgb(252, 250, 248)",
+      "disclaimers": [
+        "Pâtisserie RusseFrench Pastry ArchiveГлавнаяАрхивГалереяИсторияО проектеПоиск⌘KPatisserie Russe · Образовательный проект Milovi CakeФранцузскаяPâtisserieБесплатная библиотека о французской кондитерской школе на русском языке. Техники, рецеп",
+        "Patisserie Russe · Образовательный проект Milovi CakeФранцузскаяPâtisserieБесплатная библиотека о французской кондитерской школе на русском языке. Техники, рецепты и разборы от ведущих мировых шефов — без пафоса, с практическим упором.158 м",
+        "Patisserie Russe · Образовательный проект Milovi CakeФранцузскаяPâtisserieБесплатная библиотека о французской кондитерской школе на русском языке. Техники, рецепты и разборы от ведущих мировых шефов — без пафоса, с практическим упором.158 м"
+      ]
+    },
+    {
+      "route": "/articles/",
+      "scheme": "light",
+      "console": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "errors": [],
+      "status": 404,
+      "title": "",
+      "h1": [],
+      "theme": "",
+      "scrollWidth": 980,
+      "innerWidth": 980,
+      "overflow": false,
+      "crosslinks": [],
+      "crosslinkTexts": [],
+      "bodyFont": "\"Times New Roman\"",
+      "bodyBg": "rgba(0, 0, 0, 0)",
+      "disclaimers": []
+    },
+    {
+      "route": "/history/",
+      "scheme": "light",
+      "console": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "errors": [],
+      "status": 200,
+      "title": "История кондитерского искусства — Patisserie Russe",
+      "h1": [
+        "История кондитерского искусства"
+      ],
+      "theme": "js",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "canonical": "https://french.milovicake.ru/history/",
+      "crosslinks": [
+        "https://milovicake.ru/",
+        "https://milovicake.ru/"
+      ],
+      "crosslinkTexts": [
+        "Milovi Cake (Санкт-Петербург)",
+        "Milovi Cake ↗"
+      ],
+      "bodyFont": "\"Cormorant Garamond\", \"Playfair Display\", serif",
+      "bodyBg": "rgb(252, 250, 248)",
+      "disclaimers": [
+        "Pâtisserie RusseFrench Pastry ArchiveГлавнаяАрхивГалереяИсторияО проектеПоиск⌘KPâtisserie Russe/ИсторияHistoire Culinaire / Исследовательская библиотекаИстория кондитерского искусстваОт парижских ремесленных цехов до великой pâtisserie. Люд",
+        "О проектеФранцузская pâtisserieна русском языкеMilovi School — образовательный проект Milovi Cake о людях, техниках и десертах французской pâtisserie. Учебные материалы не являются меню кондитерской: здесь собраны справочные материалы, пере",
+        "О проектеФранцузская pâtisserieна русском языкеMilovi School — образовательный проект Milovi Cake о людях, техниках и десертах французской pâtisserie. Учебные материалы не являются меню кондитерской: здесь собраны справочные материалы, пере"
+      ]
+    },
+    {
+      "route": "/canon/",
+      "scheme": "light",
+      "console": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "errors": [],
+      "status": 200,
+      "title": "Le Canon Sucré — 15 форм французской pâtisserie | Patisserie Russe",
+      "h1": [
+        "LE CANONSUCRÉ"
+      ],
+      "theme": "js",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "canonical": "https://french.milovicake.ru/canon/",
+      "crosslinks": [
+        "https://milovicake.ru/",
+        "https://milovicake.ru/"
+      ],
+      "crosslinkTexts": [
+        "Milovi Cake (Санкт-Петербург)",
+        "Milovi Cake ↗"
+      ],
+      "bodyFont": "\"Cormorant Garamond\", \"Playfair Display\", serif",
+      "bodyBg": "rgb(252, 250, 248)",
+      "disclaimers": [
+        "Pâtisserie RusseFrench Pastry ArchiveГлавнаяАрхивГалереяИсторияО проектеПоиск⌘KPÂTISSERIE RUSSE · COLLECTION 01LE CANONSUCRÉ15 десертов. Три акта. Формы, техники и переосмысления, ставшие профессиональным языком французской pâtisserie.15 PI",
+        "ACTE ILA FORMEКогда конструкция стала языком.01Saint-HonoréАрхитектура pâte à choux, карамели и крема — один из самых узнаваемых конструктивных языков французской pâtisserie.DOSSIER·8 MINГато Сент-Оноре: подробный рецепт с кремом шибуст, ис",
+        "06Baba au RhumСироп, ферментированное тесто и подача делают пропитку не дополнением, а главным конструктивным жестом.DOSSIER·7 MINОдин из самых известных десертов в трехзвездочных ресторанах Дюкасса. Техника замеса теста саварен, идеальная "
+      ]
+    },
+    {
+      "route": "/sources/",
+      "scheme": "light",
+      "console": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "errors": [],
+      "status": 200,
+      "title": "Источники и цитирование — Patisserie Russe",
+      "h1": [
+        "Источники и цитирование"
+      ],
+      "theme": "js",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "canonical": "https://french.milovicake.ru/sources/",
+      "crosslinks": [],
+      "crosslinkTexts": [],
+      "bodyFont": "\"Cormorant Garamond\", \"Playfair Display\", serif",
+      "bodyBg": "rgb(252, 250, 248)",
+      "disclaimers": []
+    },
+    {
+      "route": "/about/",
+      "scheme": "light",
+      "console": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "errors": [],
+      "status": 200,
+      "title": "О проекте — Patisserie Russe / Milovi School",
+      "h1": [
+        "О проекте"
+      ],
+      "theme": "js",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "canonical": "https://french.milovicake.ru/about/",
+      "crosslinks": [
+        "https://milovicake.ru/",
+        "https://milovicake.ru/",
+        "https://milovicake.ru/"
+      ],
+      "crosslinkTexts": [
+        "Milovi Cake",
+        "Milovi Cake (Санкт-Петербург)",
+        "Milovi Cake ↗"
+      ],
+      "bodyFont": "\"Cormorant Garamond\", \"Playfair Display\", serif",
+      "bodyBg": "rgb(252, 250, 248)",
+      "disclaimers": [
+        "Pâtisserie RusseFrench Pastry ArchiveГлавнаяАрхивГалереяИсторияО проектеПоиск⌘K← На главнуюMilovi School / БиблиотекаО проектеPatisserie Russe (Milovi School) — образовательный проект Milovi Cake о французской кондитерской школе. Библиотеку",
+        "← На главнуюMilovi School / БиблиотекаО проектеPatisserie Russe (Milovi School) — образовательный проект Milovi Cake о французской кондитерской школе. Библиотеку создал и редактирует Фёдор Милованов с применением генеративных нейросетей. Зд",
+        "Patisserie Russe (Milovi School) — образовательный проект Milovi Cake о французской кондитерской школе. Библиотеку создал и редактирует Фёдор Милованов с применением генеративных нейросетей. Здесь собраны открытые материалы для читателей, к"
+      ]
+    },
+    {
+      "route": "/canon/opera/",
+      "scheme": "light",
+      "console": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "errors": [],
+      "status": 404,
+      "title": "",
+      "h1": [],
+      "theme": "",
+      "scrollWidth": 980,
+      "innerWidth": 980,
+      "overflow": false,
+      "crosslinks": [],
+      "crosslinkTexts": [],
+      "bodyFont": "\"Times New Roman\"",
+      "bodyBg": "rgba(0, 0, 0, 0)",
+      "disclaimers": []
+    },
+    {
+      "route": "/",
+      "scheme": "dark",
+      "console": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "errors": [],
+      "status": 200,
+      "title": "Patisserie Russe — Французская кондитерская школа",
+      "h1": [
+        "ФранцузскаяPâtisserie"
+      ],
+      "theme": "js dark",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "canonical": "https://french.milovicake.ru/",
+      "crosslinks": [
+        "https://milovicake.ru/",
+        "https://milovicake.ru/",
+        "https://milovicake.ru/",
+        "https://milovicake.ru/"
+      ],
+      "crosslinkTexts": [
+        "Milovi Cake",
+        "Milovi Cake →",
+        "Milovi Cake (Санкт-Петербург)",
+        "Milovi Cake ↗"
+      ],
+      "bodyFont": "\"Cormorant Garamond\", \"Playfair Display\", serif",
+      "bodyBg": "rgb(16, 16, 15)",
+      "disclaimers": [
+        "Pâtisserie RusseFrench Pastry ArchiveГлавнаяАрхивГалереяИсторияО проектеПоиск⌘KPatisserie Russe · Образовательный проект Milovi CakeФранцузскаяPâtisserieБесплатная библиотека о французской кондитерской школе на русском языке. Техники, рецеп",
+        "Patisserie Russe · Образовательный проект Milovi CakeФранцузскаяPâtisserieБесплатная библиотека о французской кондитерской школе на русском языке. Техники, рецепты и разборы от ведущих мировых шефов — без пафоса, с практическим упором.158 м",
+        "Patisserie Russe · Образовательный проект Milovi CakeФранцузскаяPâtisserieБесплатная библиотека о французской кондитерской школе на русском языке. Техники, рецепты и разборы от ведущих мировых шефов — без пафоса, с практическим упором.158 м"
+      ]
+    },
+    {
+      "route": "/articles/",
+      "scheme": "dark",
+      "console": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "errors": [],
+      "status": 404,
+      "title": "",
+      "h1": [],
+      "theme": "",
+      "scrollWidth": 980,
+      "innerWidth": 980,
+      "overflow": false,
+      "crosslinks": [],
+      "crosslinkTexts": [],
+      "bodyFont": "\"Times New Roman\"",
+      "bodyBg": "rgba(0, 0, 0, 0)",
+      "disclaimers": []
+    },
+    {
+      "route": "/history/",
+      "scheme": "dark",
+      "console": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "errors": [],
+      "status": 200,
+      "title": "История кондитерского искусства — Patisserie Russe",
+      "h1": [
+        "История кондитерского искусства"
+      ],
+      "theme": "js dark",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "canonical": "https://french.milovicake.ru/history/",
+      "crosslinks": [
+        "https://milovicake.ru/",
+        "https://milovicake.ru/"
+      ],
+      "crosslinkTexts": [
+        "Milovi Cake (Санкт-Петербург)",
+        "Milovi Cake ↗"
+      ],
+      "bodyFont": "\"Cormorant Garamond\", \"Playfair Display\", serif",
+      "bodyBg": "rgb(16, 16, 15)",
+      "disclaimers": [
+        "Pâtisserie RusseFrench Pastry ArchiveГлавнаяАрхивГалереяИсторияО проектеПоиск⌘KPâtisserie Russe/ИсторияHistoire Culinaire / Исследовательская библиотекаИстория кондитерского искусстваОт парижских ремесленных цехов до великой pâtisserie. Люд",
+        "О проектеФранцузская pâtisserieна русском языкеMilovi School — образовательный проект Milovi Cake о людях, техниках и десертах французской pâtisserie. Учебные материалы не являются меню кондитерской: здесь собраны справочные материалы, пере",
+        "О проектеФранцузская pâtisserieна русском языкеMilovi School — образовательный проект Milovi Cake о людях, техниках и десертах французской pâtisserie. Учебные материалы не являются меню кондитерской: здесь собраны справочные материалы, пере"
+      ]
+    },
+    {
+      "route": "/canon/",
+      "scheme": "dark",
+      "console": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "errors": [],
+      "status": 200,
+      "title": "Le Canon Sucré — 15 форм французской pâtisserie | Patisserie Russe",
+      "h1": [
+        "LE CANONSUCRÉ"
+      ],
+      "theme": "js dark",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "canonical": "https://french.milovicake.ru/canon/",
+      "crosslinks": [
+        "https://milovicake.ru/",
+        "https://milovicake.ru/"
+      ],
+      "crosslinkTexts": [
+        "Milovi Cake (Санкт-Петербург)",
+        "Milovi Cake ↗"
+      ],
+      "bodyFont": "\"Cormorant Garamond\", \"Playfair Display\", serif",
+      "bodyBg": "rgb(16, 16, 15)",
+      "disclaimers": [
+        "Pâtisserie RusseFrench Pastry ArchiveГлавнаяАрхивГалереяИсторияО проектеПоиск⌘KPÂTISSERIE RUSSE · COLLECTION 01LE CANONSUCRÉ15 десертов. Три акта. Формы, техники и переосмысления, ставшие профессиональным языком французской pâtisserie.15 PI",
+        "ACTE ILA FORMEКогда конструкция стала языком.01Saint-HonoréАрхитектура pâte à choux, карамели и крема — один из самых узнаваемых конструктивных языков французской pâtisserie.DOSSIER·8 MINГато Сент-Оноре: подробный рецепт с кремом шибуст, ис",
+        "06Baba au RhumСироп, ферментированное тесто и подача делают пропитку не дополнением, а главным конструктивным жестом.DOSSIER·7 MINОдин из самых известных десертов в трехзвездочных ресторанах Дюкасса. Техника замеса теста саварен, идеальная "
+      ]
+    },
+    {
+      "route": "/sources/",
+      "scheme": "dark",
+      "console": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "errors": [],
+      "status": 200,
+      "title": "Источники и цитирование — Patisserie Russe",
+      "h1": [
+        "Источники и цитирование"
+      ],
+      "theme": "js dark",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "canonical": "https://french.milovicake.ru/sources/",
+      "crosslinks": [],
+      "crosslinkTexts": [],
+      "bodyFont": "\"Cormorant Garamond\", \"Playfair Display\", serif",
+      "bodyBg": "rgb(16, 16, 15)",
+      "disclaimers": []
+    },
+    {
+      "route": "/about/",
+      "scheme": "dark",
+      "console": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "errors": [],
+      "status": 200,
+      "title": "О проекте — Patisserie Russe / Milovi School",
+      "h1": [
+        "О проекте"
+      ],
+      "theme": "js dark",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "canonical": "https://french.milovicake.ru/about/",
+      "crosslinks": [
+        "https://milovicake.ru/",
+        "https://milovicake.ru/",
+        "https://milovicake.ru/"
+      ],
+      "crosslinkTexts": [
+        "Milovi Cake",
+        "Milovi Cake (Санкт-Петербург)",
+        "Milovi Cake ↗"
+      ],
+      "bodyFont": "\"Cormorant Garamond\", \"Playfair Display\", serif",
+      "bodyBg": "rgb(16, 16, 15)",
+      "disclaimers": [
+        "Pâtisserie RusseFrench Pastry ArchiveГлавнаяАрхивГалереяИсторияО проектеПоиск⌘K← На главнуюMilovi School / БиблиотекаО проектеPatisserie Russe (Milovi School) — образовательный проект Milovi Cake о французской кондитерской школе. Библиотеку",
+        "← На главнуюMilovi School / БиблиотекаО проектеPatisserie Russe (Milovi School) — образовательный проект Milovi Cake о французской кондитерской школе. Библиотеку создал и редактирует Фёдор Милованов с применением генеративных нейросетей. Зд",
+        "Patisserie Russe (Milovi School) — образовательный проект Milovi Cake о французской кондитерской школе. Библиотеку создал и редактирует Фёдор Милованов с применением генеративных нейросетей. Здесь собраны открытые материалы для читателей, к"
+      ]
+    },
+    {
+      "route": "/canon/opera/",
+      "scheme": "dark",
+      "console": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "errors": [],
+      "status": 404,
+      "title": "",
+      "h1": [],
+      "theme": "",
+      "scrollWidth": 980,
+      "innerWidth": 980,
+      "overflow": false,
+      "crosslinks": [],
+      "crosslinkTexts": [],
+      "bodyFont": "\"Times New Roman\"",
+      "bodyBg": "rgba(0, 0, 0, 0)",
+      "disclaimers": []
+    }
+  ],
+  "nav": {
+    "buttons": [
+      {
+        "text": "Поиск⌘K",
+        "cls": "inline-flex h-11 w-11 shrink-0 items-center justify-center gap-2 border border-[var(--border-subtle)] px-0 text-[11px] font-mono uppercase tracking-[0.22em] text-stone-700 transition hover:border-stone-400 hover:bg-stone-950 hover:text-amber-50 sm:w-auto sm:px-4 dark:text-stone-300 dark:hover:border-stone-500 dark:hover:bg-amber-100 dark:hover:text-stone-950",
+        "aria": null,
+        "controls": null,
+        "visible": true
+      },
+      {
+        "text": "",
+        "cls": "inline-flex h-11 w-11 shrink-0 items-center justify-center border border-[var(--border-subtle)] text-stone-700 transition hover:border-stone-400 hover:bg-stone-950 hover:text-amber-50 dark:text-stone-300 dark:hover:border-stone-500 dark:hover:bg-amber-100 dark:hover:text-stone-950",
+        "aria": null,
+        "controls": null,
+        "visible": true
+      },
+      {
+        "text": "",
+        "cls": "flex h-11 w-11 shrink-0 items-center justify-center border border-[var(--border-subtle)] text-stone-700 transition hover:border-stone-400 lg:hidden dark:text-stone-300",
+        "aria": "false",
+        "controls": "mobile-navigation-menu",
+        "visible": true
+      },
+      {
+        "text": "Пьер Эрме",
+        "cls": "text-stone-500 transition-colors hover:text-amber-400 cursor-pointer",
+        "aria": null,
+        "controls": null,
+        "visible": true
+      },
+      {
+        "text": "Седрик Гроле",
+        "cls": "text-stone-500 transition-colors hover:text-amber-400 cursor-pointer",
+        "aria": null,
+        "controls": null,
+        "visible": true
+      },
+      {
+        "text": "Филипп Контисини",
+        "cls": "text-stone-500 transition-colors hover:text-amber-400 cursor-pointer",
+        "aria": null,
+        "controls": null,
+        "visible": true
+      },
+      {
+        "text": "Янн Куврер",
+        "cls": "text-stone-500 transition-colors hover:text-amber-400 cursor-pointer",
+        "aria": null,
+        "controls": null,
+        "visible": true
+      },
+      {
+        "text": "Кристоф Мишалак",
+        "cls": "text-stone-500 transition-colors hover:text-amber-400 cursor-pointer",
+        "aria": null,
+        "controls": null,
+        "visible": true
+      },
+      {
+        "text": "Нина Метайе",
+        "cls": "text-stone-500 transition-colors hover:text-amber-400 cursor-pointer",
+        "aria": null,
+        "controls": null,
+        "visible": true
+      },
+      {
+        "text": "Доминик Ансель",
+        "cls": "text-stone-500 transition-colors hover:text-amber-400 cursor-pointer",
+        "aria": null,
+        "controls": null,
+        "visible": true
+      },
+      {
+        "text": "Франсуа Перре",
+        "cls": "text-stone-500 transition-colors hover:text-amber-400 cursor-pointer",
+        "aria": null,
+        "controls": null,
+        "visible": true
+      },
+      {
+        "text": "Клер Эйцлер",
+        "cls": "text-stone-500 transition-colors hover:text-amber-400 cursor-pointer",
+        "aria": null,
+        "controls": null,
+        "visible": true
+      },
+      {
+        "text": "Сириль Линьяк",
+        "cls": "text-stone-500 transition-colors hover:text-amber-400 cursor-pointer",
+        "aria": null,
+        "controls": null,
+        "visible": true
+      },
+      {
+        "text": "Жак Жени",
+        "cls": "text-stone-500 transition-colors hover:text-amber-400 cursor-pointer",
+        "aria": null,
+        "controls": null,
+        "visible": true
+      },
+      {
+        "text": "Кристоф Фельдер",
+        "cls": "text-stone-500 transition-colors hover:text-amber-400 cursor-pointer",
+        "aria": null,
+        "controls": null,
+        "visible": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,288 @@
+{
+ "schemaVersion": 1,
+ "anchor": "9a0b52e6bcfda5635694b83cf2ec88150b7901e6",
+ "measured": "2026-12-02",
+ "method": "Re-measurement in fresh browser contexts. IMPORTANT: run 3 (/tmp/lane_verify3.mjs) used 320x568 and 360x640, which are NOT the heights the wave-1 matrix published. The final, authoritative run is /tmp/lane_verify4.mjs, which uses the original heights 320x800 / 360x740 and reproduces every published figure exactly.",
+ "purpose": "Second measurement of CALIPER-MS-01 by a different method and a fresh browser context, and the correction of the two published figures that this method did not reproduce.",
+ "declared_intrinsic": {
+  "height_px": 340,
+  "border_px": 1,
+  "total_placeholder_px": 342,
+  "file": "src/styles/global.css:773-775"
+ },
+ "per_card_measured": {
+  "320x568": {
+   "skipped": [
+    342,
+    342,
+    342,
+    342
+   ],
+   "rendered": [
+    170,
+    170,
+    170,
+    170
+   ],
+   "section_skipped": 1890,
+   "section_rendered": 1200,
+   "section_delta": -690
+  },
+  "360x640": {
+   "skipped": [
+    195,
+    342,
+    342,
+    342
+   ],
+   "rendered": [
+    195,
+    195,
+    195,
+    195
+   ],
+   "section_skipped": 1714,
+   "section_rendered": 1271,
+   "section_delta": -443
+  },
+  "375x667": {
+   "skipped": [
+    204,
+    342,
+    342,
+    342
+   ],
+   "rendered": [
+    204,
+    204,
+    204,
+    204
+   ],
+   "section_skipped": 1723,
+   "section_rendered": 1309,
+   "section_delta": -414
+  },
+  "390x844": {
+   "skipped": [
+    213,
+    213,
+    213,
+    342
+   ],
+   "rendered": [
+    213,
+    213,
+    213,
+    213
+   ],
+   "section_skipped": 1475,
+   "section_rendered": 1346,
+   "section_delta": -129
+  },
+  "414x896": {
+   "skipped": [
+    228,
+    228,
+    228,
+    342
+   ],
+   "rendered": [
+    228,
+    228,
+    228,
+    228
+   ],
+   "section_skipped": 1520,
+   "section_rendered": 1406,
+   "section_delta": -114
+  },
+  "430x932": {
+   "skipped": [
+    238,
+    238,
+    238,
+    342
+   ],
+   "rendered": [
+    238,
+    238,
+    238,
+    238
+   ],
+   "section_skipped": 1550,
+   "section_rendered": 1446,
+   "section_delta": -104
+  },
+  "600x800": {
+   "skipped": [
+    345,
+    345,
+    342,
+    342
+   ],
+   "rendered": [
+    345,
+    345,
+    345,
+    345
+   ],
+   "section_skipped": 1837,
+   "section_rendered": 1842,
+   "section_delta": 5,
+   "note": "positive control: real card 345 > reservation 342, so the section GROWS +5 px"
+  },
+  "640x800": {
+   "skipped": [
+    185,
+    185,
+    185,
+    185
+   ],
+   "rendered": [
+    185,
+    185,
+    185,
+    185
+   ],
+   "section_skipped": 843,
+   "section_rendered": 843,
+   "section_delta": 0
+  }
+ },
+ "mechanism_confirmed": {
+  "formula": "shift = n x (342 - realCardHeight), where n = number of cards still unrendered (below the viewport) at load",
+  "worked": "320: n=4, real 170 -> 4x172 = 688 (measured 690, +2 from border rounding). 360: n=3, real 195 -> 3x147 = 441 (measured 443). 375: n=3, real 204 -> 3x138 = 414 (measured 414). 390: n=1, real 213 -> 129 (measured 129).",
+  "why_two_axes": "n comes from viewport HEIGHT (how many cards are above the fold) and realCardHeight comes from viewport WIDTH. That is why the defect needs a two-axis matrix and why a width-only sweep cannot see it.",
+  "positive_control": "At 600 px the real card (345) is slightly LARGER than the reservation (342) and the section grows +5 px; at 640 px the 2-column layout makes cards 185 px and all four are above the fold, so n=0 and the delta is exactly 0. Both directions are represented, so the measurement is not an artefact of one sign."
+ },
+ "corrections_to_published_figures": {
+  "status": "WITHDRAWN — the published figures were correct",
+  "what_i_claimed": "That 320x568 is -690 (not -345) and 360x640 is -443 (not -295).",
+  "why_it_was_wrong": "I changed the viewport HEIGHTS and then presented the results as corrections of cells published at different heights. shift = n x (342 - realCardHeight) and n is a function of viewport height, so a 568-tall viewport legitimately has n=4 while an 800-tall one has n=2. Comparing them is a category error, not a measurement error.",
+  "proof": "lane_verify4 re-ran the six original heights in fresh contexts: every delta matches the published value exactly.",
+  "both_runs_are_valid_for_their_own_heights": {
+   "320x568": {
+    "n": 4,
+    "delta": -690
+   },
+   "320x800": {
+    "n": 2,
+    "delta": -345
+   },
+   "360x640": {
+    "n": 3,
+    "delta": -443
+   },
+   "360x740": {
+    "n": 2,
+    "delta": -295
+   }
+  },
+  "lesson": "A viewport delta is only comparable at equal viewport dimensions. Any cell label must carry both axes, and a re-measurement must reuse the original geometry or state that it has changed it. This file originally violated that rule in the very act of recording a correction."
+ },
+ "assertion_A_diagnosis": {
+  "result": "document.documentElement.scrollHeight after a full scroll-through: 320x568 -690, 360x640 -443, 375x667 -414, 390x844 -129, 414x896 -114, 430x932 -104 -> fails at all six cells",
+  "verdict": "detects the defect but is NOT portable: it reads -690 at 320 and only -414 at 375 because the scroll-through also renders the archive section, and at 375 the page clamps so the archive's collapse is absorbed. It measured 5 different numbers for one defect.",
+  "recommendation": "Assert on the section, not the document: capture #categories.getBoundingClientRect().height at load and after scrollIntoView, fail if it shrinks by more than 8 px. Same defect, one stable number per cell.",
+  "also_learned": "The proposal's 8 px tolerance is safe: the smallest real shift is 104 px, the largest non-defect movement is +5 px."
+ },
+ "assertion_B_diagnosis": {
+  "result_v1_boolean_centre_point": "320x568: 0 collisions (MISSED), 360x640: 1, 375x667: 1, 390x844: 0, 414x896: 0, 430x932: 0",
+  "result_v2_cover_fraction_20_samples": {
+   "320x568": "0% covered",
+   "360x640": "95%",
+   "375x667": "80%",
+   "390x844": "25%"
+  },
+  "why_the_boolean_missed_320": "At 320x568 the CTA rect is [16,620,168,51] and the dock's top edge sits at ~634 px and is also md:hidden-free, i.e. it covers only the lower ~37 px of a 51 px button. The centre point (y=645) falls in that covered band, so coveredPct is 0 yet centre=other: the 20 samples begin 1.28 px into the rect, below the dock's top edge, so not one of them lands on the exposed upper strip. The boolean and the fraction therefore disagree in opposite directions at this cell, which is exactly the 'partial overlap is ambiguous in a boolean' trap the proposal warns about.",
+  "verdict": "Assertion B as written (centre-point boolean) detects 2 of 3 obstructed cells. The cover-fraction form detects the obstruction at all three and additionally reports magnitude (95/80/25 %), which matches the previously published 79/22/10 % pattern within sampling error.",
+  "recommendation": "Use the fraction, and assert on it: fail if coverFraction > 0.2, report the value. Sample across the full rect (i/(samples-1), not (i+0.5)/samples) so the first and last pixel rows are included.",
+  "credit_where_due": "At 320 the dock does NOT cover the CTA's upper half, so a 320-only probe would have under-reported MS-02. The 360x640 cell (95 %) is the worst and is the one a height-aware matrix was needed to reach."
+ },
+ "assertion_C_diagnosis": {
+  "result": "cold load at /#archive, fresh context per cell: target top = 84, header bottom = 85, offset = -1 at 320x568, 360x640, 375x667 and 390x844 -> PASS at every cell",
+  "verdict": "The anchor lands CORRECTLY. But it passes for the wrong reason: at load the archive is below the fold, so #categories is still an unrendered placeholder. The navigation measures the short layout, jumps, and only afterwards does the section above it shrink - which moves the target UP, not down, and lands it under the header. The -84 px offset recorded in MS-01 Consequence A is the harness's post-hoc diagnostic (position recomputed after the collapse had registered), not the landing position a visitor experiences.",
+  "consequence_for_MS_01": "The 'anchors land wrong / the user sees the middle of a card' claim, as a claim about a COLD load, is NOT reproduced by this method: on a cold /#archive load the target lands 1 px above the header bottom, i.e. flush against the header - which is correct, and better than the 0..120 window the assertion allows. The -211 / -45 / -462 readings in Consequence A describe the anchor drifting when the page was already scrolled and settled before the jump. Both behaviours are real; they are different scenarios, and the report must say which one it means.",
+  "status": "RESOLVED IN FAVOUR OF THE PRODUCT, per my own evidence. Do not claim cold-load anchor breakage."
+ },
+ "authoritative_run_lane_verify4": {
+  "320x800": {
+   "first": [
+    170,
+    170,
+    342,
+    342
+   ],
+   "section_first": 1545,
+   "section_settled": 1200,
+   "delta": -345,
+   "published": -345,
+   "match": true
+  },
+  "360x740": {
+   "first": [
+    195,
+    195,
+    342,
+    342
+   ],
+   "section_first": 1566,
+   "section_settled": 1271,
+   "delta": -295,
+   "published": -295,
+   "match": true
+  },
+  "375x667": {
+   "first": [
+    204,
+    342,
+    342,
+    342
+   ],
+   "section_first": 1723,
+   "section_settled": 1309,
+   "delta": -414,
+   "published": -414,
+   "match": true
+  },
+  "390x844": {
+   "first": [
+    213,
+    213,
+    213,
+    342
+   ],
+   "section_first": 1475,
+   "section_settled": 1346,
+   "delta": -129,
+   "published": -129,
+   "match": true
+  },
+  "414x896": {
+   "first": [
+    228,
+    228,
+    228,
+    342
+   ],
+   "section_first": 1520,
+   "section_settled": 1406,
+   "delta": -114,
+   "published": -114,
+   "match": true
+  },
+  "430x932": {
+   "first": [
+    238,
+    238,
+    238,
+    342
+   ],
+   "section_first": 1550,
+   "section_settled": 1446,
+   "delta": -104,
+   "published": -104,
+   "match": true
+  }
+ }
+}

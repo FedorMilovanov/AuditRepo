@@ -1,0 +1,9 @@
+{
+ "schemaVersion": 1,
+ "path": "projects/milovi-school/incoming/CALIPER/2026-12-02/shots/hero_edge_320.jpg",
+ "sha256": "5cfcac4856469c9f4748c55f19fef0baf265941f1b4f4ec7069907f13493215d",
+ "sizeBytes": 18584,
+ "purpose": "Right edge of the hero H1 at 320px with the webfont blocked, showing the glyph clipped past the viewport edge (CALIPER-MS-07).",
+ "provenance": "CALIPER local Chromium 153.0.8010.0 capture of the Milovi_School dist build at 9a0b52e6bcfda5635694b83cf2ec88150b7901e6, served from 127.0.0.1:8090 on 2026-12-02; downscaled to 760px and re-encoded to JPEG q82 from the original PNG.",
+ "retention": "Keep with this intake package as the visual witness for the cited finding; superseded only by a re-capture at a newer anchor."
+}
