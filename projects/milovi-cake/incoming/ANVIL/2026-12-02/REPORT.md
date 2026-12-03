@@ -8,9 +8,9 @@
 - Date: 2026-12-02
 - Audited branch/ref: Product `main`
 - Audited anchor (SHA / artifact / live snapshot): Product `main@c02678ae8229ccae88116e71231e2d97c0748b7b`; live `https://milovicake.ru/release.json` returned the same SHA on 2026-12-02 (platform fetch); ANVIL-built Pages artifact from the same SHA used for Lighthouse/CLS runs
-- Source commits: Product `c02678ae…`; AuditRepo base `5b59db0ab394023df09425eadcf8f491a62a9cb0`, branch `arena/4c4b5806-auditrepo`, PR `#627`
-- Artifact identity: raw JSON/logs/probe scripts under `raw/` (75 files, incl. the wave-16 generator `wave34crosscheck.py`); screenshots `shots/anvil-*.png` (3); docs `01`–`18`; comments 14
-- Environment: isolated sandbox; headless Chromium 153.0.8010.0 (playwright 1.64.1 + @sparticuz/chromium), Lighthouse 12.8.2, local static + Product `serve_pages_artifact_h2.mjs` HTTP/2 fixture; venv pytest for contract execution
+- Source commits: Product `c02678ae…`; AuditRepo base `5b59db0ab394023df09425eadcf8f491a62a9cb0`, branch `arena/4c4b5806-auditrepo`; one cumulative PR per wave — `#627` (waves 1–16, merged `3286307`), `#636` (17–18, merged `3e74a09`), `#641` (19, merged `4c97751d`), wave 20 opens its own from the same branch
+- Artifact identity: raw JSON/logs/probe scripts under `raw/` (147 files, incl. the wave-16 generator `wave34crosscheck.py`, the wave-17 generator `wave17crosscheck.py`, the wave-18 generator `wave18crosscheck.py`, the wave-19 generator `wave19crosscheck.py` and the wave-20 generator `wave20crosscheck.py` — the first generator that reads a *peer's* artifact, CINNABAR's `data/handoff-final.json`, at run time); screenshots `shots/anvil-*.png` (3); docs `01`–`22`; comments 29
+- Environment: isolated sandbox; headless Chromium 153.0.8010.0 (waves 1–18: playwright 1.64.1 + @sparticuz/chromium; waves 19–20: `playwright-core` 1.59.1 + `@sparticuz/chromium` 153.0.0, versions read from the harness's own `package.json`), Lighthouse 12.8.2, local static + Product `serve_pages_artifact_h2.mjs` HTTP/2 fixture; venv pytest for contract execution
 - Build mode: source / local production-like static / built Pages artifact / counterfactual copies in /tmp (never in Product)
 - Scope: browser runtime & LCP/CLS/perf payload research; independent cross-verification of peer findings; repo hygiene; peer-loop closures
 - Explicit exclusions: Product edits, publications, provider writes, credentials, MASTER/matrix edits, social/VK/Telegram live state, GSC/GA/CrUX
@@ -405,6 +405,350 @@
     bullet. The document-shape conclusion itself is anchored — all three supersession quotes are verbatim
     at offsets 124 / 749 / 8376. Evidence: `raw/anvil-wave3-4-static-crosscheck.txt` §8–§11; doc `18`
     §F–§I, §J.
+27. **PROBIT wave 10 reproduces exactly on all seven structural figures; wave 9's census reproduces and
+    its single finding does not survive the ancestor chain** (`19`, wave 17, anchor `025b9b24` + local
+    `_site`, JS-off and JS-on Chromium) — 1 `<h1>` on **30/30** pages, **0** heading jumps, **0** dangling
+    `aria-labelledby`/`-describedby`/`-controls`, **77** `role="dialog"` nodes of which **0** unlabelled,
+    skip link on **17/30**, **51** `<details>` on **11** pages, homepage 9 `.cb-faq-item` / 9 `.cb-faq-q` /
+    **0** `<details>` — all exact. Without JS the homepage shows 9 questions and **0 of 9** answers
+    (`.cb-faq-a` computed `max-height:0px`, `overflow:hidden`) while `/bento-torty/` exposes 5 native
+    `<details>` answers; with JS the shim at `js/v20-faq-fix.js:317-343` gives all 9 `.cb-faq-q`
+    `role=button`+`tabindex=0`+`aria-expanded` and strips all three from all 9 wrappers, click and `Enter`
+    both toggle a **single-open** accordion. PROBIT's self-refutation of «18 accordion items with `onclick`
+    but no `role`/`tabindex`» is therefore correct; its withdrawn «454 click handlers» is bracketed by the
+    real denominators (**1 308** `onclick=`, **1 396** inline `on*`, **66** `addEventListener('click')`,
+    **253** `addEventListener(any)`). Wave 9: **236** `<img>` / **0** missing `alt` / **9** `alt=""` / 30
+    pages, distribution identical — but **0 of the 9 are unnamed**: 8 hidden from AT (6 own
+    `aria-hidden`, `/` via `<div class="hero-art" aria-hidden="true">`, `/svadebnye-torty/` via
+    `<picture class="wed-hero-media" aria-hidden="true">`) and the `/gallery/` card named by its ancestor
+    `<button aria-label="Шоколадный торт с фигурками животных. Открыть в 3D-галерее">`, which already
+    carries the exact text PROBIT's fix would copy into `alt`. Catalogue **44** items = **16** video +
+    **28** photo from `js/gallery/data.js` (built copy byte-identical), counters «0 фото»/«0 видео» with
+    `aria-live="polite"` and **1** static card — confirmed with JS disabled and **strengthened**: the same
+    page's SEO panel states «28 HD-фотографий и 16 видеообзоров». Evidence:
+    `raw/anvil-wave9-11-static-crosscheck.txt` §1–§7; `raw/calcprobe.json`, `raw/faqshimprobe.json`; doc
+    `19` §A–§E.
+28. **The calculator recomputes correctly from a *second* price table, the tilde rule is decor-driven and
+    not 3D-only, and the HTML's `data-price` is a fourth copy no code reads** (`19`, wave 17, real clicks at
+    1440×900 + `localStorage` + reload) — PROBIT wave 11's arithmetic half reproduces exactly: biscuit
+    floor 2 кг with minus disabled, 3D floor 3 кг reached in 24 exact 0.5 кг steps with minus disabled,
+    ceilings **10 кг** «28 000 ₽» and **15 кг** «~ 75 000 ₽» with plus disabled (not tested by PROBIT),
+    `2 800 × 2.5 = 7 000`, `#calcResult` and `#calcResultCollapsed` agreeing in **13/13** states, and the
+    cart handoff character-identical (`3:regular:Молочная девочка:Базовый декор`, `qty:4`, drawer
+    «5 000 ₽/кг» «20 000 ₽» «Итого:20 000 ₽»). Its structural half does not: five consumers read
+    **`CAKE_CONFIGS`** (`js/main.js:347-352`, at `:437`, `:2382`, `:2434`, `:2530`, `:3305`) — a separate
+    const with its own literals — while `products[]` enters only through a hardcoded `typeToProduct` map at
+    `:3306`, so «not a second source of truth, a faithful consumer of `const products`» is refuted, and
+    `js/main.js:428-435` documents a shipped drift of exactly that class (Макси Бенто «~3 000 ₽» in the
+    calculator vs «4 000 ₽» in the cart). The tilde is `js/main.js:2549` — `decorPrice > 0 || cake3d ||
+    bento || bentomaxi` — so biscuit with «Авторский декор» renders «**~** 8 000 ₽», bento 2 шт renders
+    «**~** 3 200 ₽» (PROBIT's own table row records it bare), макси-бенто «~ 3 000 ₽»; it is dropped at the
+    cart handoff (`hasTilde:false`, prose caveat instead). New: the type cards' `data-price`
+    (2800/1600/3000/5000 × **16** source HTML files) is **inert** — mutating 2800→9999 through the real
+    handler changes nothing while a decor `data-price` 1000→7000 moves «~ 6 600 ₽» to «~ 12 600 ₽» — making
+    it the **sixth** definitional site for 3000; and `stepQty` (`:2421-2431`) returns before its `disabled`
+    bookkeeping, so on a fresh load bento/макси-бенто show an **enabled minus button that silently does
+    nothing**, with `weightMin/weightMax/weightStep` dead for both `hasQty` types (declared 3…5 vs runtime
+    floor 1 шт, ceiling hardcoded 20). The `[r32]` surcharge rule now has an end-to-end witness: bento 2 шт
+    with a 1 000 ₽ decor selected → calculator «~ 3 200 ₽», stored `decorAdd:0`, drawer «Итого
+    (предварительно):3 200 ₽». Evidence: `raw/anvil-wave9-11-static-crosscheck.txt` §8–§11, §14;
+    `raw/calcprobe.json`, `raw/cartcalc.json`, `raw/calcprobe2.json`; doc `19` §F–§J, §M.
+29. **Three of PROBIT's four INDEX «do not re-report» refutations hold and one does not; two ANVIL censuses
+    are self-corrected in the process** (`19`, wave 17, peer head `eb49bf4`) — refutation 3 («a later CSS
+    layer re-applies the 44 px floor at 641/700/768; geometry alone without `getComputedStyle` produced that
+    false positive») is **refuted on three independent legs**: the literal `641` occurs **0** times in all 9
+    CSS files, the single `(max-width:700px)` block is `.wed-*` layout with **0** tap declarations, and the
+    **7** literal 44 px floors inside `(max-width:768px)` are component-scoped (`#contacts .social-link`,
+    `.btn-add`, `.mm-sublink`, `.mm-msg`, `.mm-call`, `.mm-theme-opt`, `.calc-opt`) — none matches
+    `#cartBtn`/`.header-cart-btn`, and being `max-width` rules they cannot apply at the widths **≥769**
+    where wave 16 measured 34×30 **with** computed `min-width`/`min-height:auto`. ANVIL wave 16 §B is
+    **self-corrected** in the same breath: the floor is expressed **28** times (9 `var(--tap-min)` consumers
+    + **19** literal `min-height`/`min-width:44px` sites over 5 files and 8 media contexts), not 9 — of 82
+    literal `44px` occurrences site-wide (20 tap-floor class, 40 box, 22 shadow/padding). Refutation 2
+    (duplicate stylesheets) is **confirmed**: 0 duplicate `<link>` hrefs and 0 duplicate CSSOM entries on 4
+    probed routes, and the 18 markup-level pairs are `<noscript>` fallbacks (**164** live stylesheet links,
+    not 182) — ANVIL's own static census produced that false positive first. Refutation 4 (templated suburb
+    stories) is **confirmed and strengthened**: 14 pages, 14/14 distinct, story-block word-3-gram Jaccard
+    median **0.010** (max 0.042) against **0.649** median for whole pages, which locates PROBIT's cited
+    0.56–0.58 as a whole-page measure and verifies its own boilerplate explanation; one correction — story
+    lengths are 133–162 words (mean 150.9), so «~163» is the maximum. Refutation 1's withdrawal of 4188 ms
+    is **directionally confirmed** (536.8 KB raw vs 116.6 KB gzip chain, hero image incompressible at
+    58 894/58 932 B) but its 1700 ms is **not comparable** to the CI budget gate, which asserts in simulated
+    throttling: ANVIL brackets it at 424 ms (raw observer, loopback) and **2333 ms** (Lighthouse 12.8.2
+    simulate ≈ CI artifact median **2327 ms**). Evidence: `raw/anvil-wave9-11-static-crosscheck.txt` §12,
+    §15, §16; `raw/sheetdup.json`, `raw/ctlprobe.json`; doc `19` §K.1–§K.4.
+30. **CALIPER MC-06 (consent scroll lock) confirmed on every published number, re-scoped from «all 32
+    pages» to 26 of 30, and its attribution corrected twice** (`20`, wave 18, anchor `025b9b24`, one page
+    load per route over all 30 built pages at 390×844 with the dialog auto-opened): wheel **+500**,
+    `PageDown` **+738**, `scrollBy` **+500**, `html` `hidden/auto`, `body` `overflow-y:hidden`,
+    `scrollingElement` `HTML`, document height **14 374** on `/svadebnye-torty/` — all exact, and `Space`
+    **+738** adds a third modality CALIPER did not test. Every captured wheel event has
+    `cancelable === false` and `js/consent-analytics.js` has no `wheel`/`touchmove` handler at all (its only
+    `preventDefault` calls are Escape `:557` and the Tab trap `:415/:425/:428`), so no script could have
+    blocked it — the failure is CSS-only, as claimed. The lock **holds on 4 pages** (`/call/`,
+    `/certificates/`, `/gallery/`, `/meringue-roll/`) — the only built pages linking neither `css/style.css`
+    nor `css/mc-2026.css`, where `html` computes `visible/visible` and the body's overflow propagates —
+    and **fails on 26**. Two suppressors, not one: `css/style.css:1 html{overflow-x:hidden}` (26 pages) and
+    `css/mc-2026.css:620 html,body{overflow-x:clip}` inside `@supports (overflow-x:clip)` (16 pages, later
+    in link order, equal specificity, so `clip` wins), which is why removing the first would fix nothing on
+    the second. A third declaration is the proximate wheel blocker on `/prigorody/`:
+    `css/mc-2026.css:582 body{overscroll-behavior-y:none}` — setting it to `auto` moves the wheel 0 → +500
+    and restoring it moves +500 → 0, while `PageDown` stays +612. And on the page CALIPER measured the rule
+    does not come from the file cited: `body.mc-consent-open{overflow:hidden}` ships on two mutually
+    exclusive paths — `css/v20-fixes.css:558` (19 built pages) and the injected
+    `<style id="milovi-consent-fallback">` string at `js/consent-analytics.js:60` (11 pages;
+    `ensureUiAssets():47` early-returns when the `<link>` exists) — and `/svadebnye-torty/` is one of the 11,
+    so **patching `v20-fixes.css` alone leaves 11 pages, including the reproduction page, unfixed**. The
+    class is not dead either: `css/v20-fixes.css:606-607` hides `#mcNav` with it (measured
+    `matrix(1,0,0,1,0,69)` = 115 % of the 60 px bar, `pointer-events:none`, both restored on removal), a
+    second independent reason the withdrawn «move the class to `<html>`» must stay withdrawn.
+    Evidence: `raw/anvil-wave18-static-crosscheck.txt` §S3–§S5, §S9; `raw/anvil-mc06b-scope.json`,
+    `raw/anvil-mc06d-absorb-nav.json`, `raw/anvil-mc06f-overscroll-cf.json`; doc `20` §2–§5.
+31. **Four scroll-lock fix variants measured; the working one already exists in the repo but is loaded on
+    only 16 of 30 pages, and ANVIL's variant needs no scroll restore** (`20`, wave 18): CALIPER's withdrawn
+    `html.mc-consent-open{overflow:hidden}` is **inert exactly as reported** (wheel +500 with the class on
+    `<html>` and the CSS untouched); its `body.mc-consent-open{position:fixed;top:0;left:0;right:0;width:100%;
+    overflow:hidden}` variant **works and its caveat reproduces** — wheel/`PageDown`/`scrollBy` all 0,
+    scrollY 600 → 0, document height 14 374 → 844, page left at 0 after removal, on all four routes;
+    `js/main.js:1182-1204 lockBody()/unlockBody()` (refcounted, locks `documentElement` too, restores with
+    `window.scrollTo(0,_lockScrollY)`) is **verified end-to-end** — 738 → 0 → **738** — but `window.lockBody`
+    is `undefined` on **14/30** pages including `/svadebnye-torty/`, because `js/main.js` loads on 16/30, so
+    a consent-side fix cannot call it unguarded; ANVIL variant (d) — keep the class on `body`, mirror it onto
+    `<html>`, add `html.mc-consent-open{overflow:hidden}` in **both** delivery paths — gives wheel **0** and
+    `PageDown` **0** across all four page groups while preserving scrollY (620 → 620), document height
+    (14 374 → 14 374), `body` position `static` and the nav rule, with no restore code; its single difference
+    is that `window.scrollBy` still moves the document (+500), because an `overflow:hidden` root stays
+    script-scrollable. Wave 16's unclip counterfactual clears the safety question for the 4 group-C pages:
+    at 390 px `document.scrollWidth` stays 390 with clipping removed, so locking the root there clips nothing
+    new. Evidence: `raw/anvil-mc06c-fixvariants.json`, `raw/anvil-mc06g-anvil-fix.json`,
+    `raw/anvil-overflow-counterfactual.json`; doc `20` §6.
+32. **MC-02's pixel geometry re-measured at HEAD as CALIPER's own anchor-drift note requested, and its
+    test-census sentence corrected** (`20`, wave 18): dialog area is **50.3–60.2 %** of the 390×844 viewport
+    across all 30 pages (51.3 % on `/svadebnye-torty/`, 55.7 % on `/` and the 15 nav pages, max 60.2 % on
+    `/gallery/` and `/privacy/`, min 50.3 % on `/certificates/` and `/meringue-roll/`), **61.5 %** maximum at
+    320 px, 31.6–50.9 % at 768 px, 16.0 % at 1440 px — so the published «51–65 %» band is 50.3–61.5 % at HEAD
+    and 65 % is not reached at any measured width. The overlay is **100 %** of viewport area at every width,
+    and `elementFromPoint` at 40 % height returns `div.mc-consent-overlay.is-open` — the **backdrop**, not the
+    dialog — at 390 px (the dialog itself at 768/1440), confirming that half with a refinement. «No test would
+    have caught it» stands for consent and not for the suite: there are **26** `.spec.js` files (24 top-level
+    + 2 in `tests/diagnostics/`) plus 23 `test_*.py` contracts, and **three** specs already assert
+    scroll-position stability — `cart-accessibility.spec.js:356` `toBeCloseTo(scrollBefore,0)` with `:355`
+    asserting `data-lockCount === '0'`, `:1114` `toBe(before)`, `video-posters.spec.js:921` `|Δ| ≤ 1` — while
+    the 6 specs that touch the consent overlay assert class, visibility, Escape and focus only. Anchor
+    stability settled without a second build: `git diff c02678a..025b9b24` over `consent-analytics.js`,
+    `v20-fixes.css`, `style.css`, `mc-2026.css`, `final-fixes.css` is **empty**, while `025b9b2` did change
+    `index.html`, `js/main.js`, `sw.js`, 15 suburb/template pages and the two specs that own the scrollY
+    pattern. Evidence: `raw/anvil-wave18-static-crosscheck.txt` §S6, §S7, §S9; `raw/anvil-mc06b-scope.json`;
+    doc `20` §8–§9.
+33. **Two of CALIPER's contested numbers are population mismatches rather than errors; and the `sw.js`
+    precache is systematically unreachable** (`20`, wave 18): the page census is six nested populations —
+    source **34** `.html` = **32** loader-bearing + 2 verification stubs; built **33** = **30** navigable +
+    `404.html` + 2 stubs; built loader-bearing **31**; `sitemap.xml` **29** URLs, identical in both trees,
+    `/call/` absent — so 32 and 30 differ by exactly `404.html` and the never-built
+    `prigorody/_template.html`, and CALIPER's «"30" was never one of the measured numbers» is the only error
+    in that note (substituting 32 makes every runtime statement in the report unfalsifiable, since no probe
+    can visit 32 pages). The same split reconciles ANVIL doc 06's «29/30 versionless» with CALIPER MC-04's
+    «31/32» — neither owed the other a correction. MC-03's three numbers are nested the same way: **68**
+    pattern chips ⊃ **56** generated product chips (4 products × 14 cities) ⊃ **40** chips in cities that
+    actually decline; 68 over-counts by 12 because in Колпино/Кудрово/Мурино/Тосно the hand-written *correct*
+    chips are string-identical to the accusative; 40 is derived twice independently (by head phrase and by
+    comparing the two case forms per city); and 0 chips in `seo_geo_tags` have a delivery head noun, which
+    confirms CALIPER's withdrawn false positives live in other columns. **New (W18-1):** the build appends
+    `?jsh=`/`&csh=` to every asset reference (31/31 built loader references carry one), `sw.js` precaches
+    source-form URLs, and none of its three `caches.match()` sites (`:89`, `:112`, `:119`) passes
+    `ignoreSearch` — the string does not occur in the file — so **14 of 24** precache entries, **665 075 B
+    (649.5 KB)**, can never be served: each is downloaded by `install` and again by the page under its hashed
+    URL, inside the first-visit window where FCP/LCP are decided, and `sw.js:48-53` counts any `.js`/`.css`
+    miss as critical and refuses to activate. The 10 exact matches include `/js/gallery/data.js?v=20261120r03`,
+    reached only by the ES `import` at `js/gallery/main.js:1`, which the build does not hash. This
+    contradicts MC-04's «benign at runtime» and widens doc 06's «one dead precache entry» without
+    resurrecting MC-04's invalidated mutation proof. **New (W18-2):** the same inert idiom ships in
+    `js/nav.js:497-502`'s fallback, whose comment says «БЕЗ position:fixed» while the branch it guards calls
+    `lockBody()`, which sets exactly that; measured with the sheet open on `/prigorody/` — wheel over the
+    backdrop **+500**, and scrollY 1400 after close against 900 before, i.e. position **not** restored —
+    while `/meringue-roll/` holds (group C, propagation works) and `/` holds via `lockBody()` (900 → 0 → 900).
+    Evidence: `raw/anvil-wave18-static-crosscheck.txt` §S1, §S2, §S2b, §S8; `raw/anvil-mc06c-fixvariants.json`;
+    doc `20` §7, §10–§12.
+34. **CINNABAR's five adjudicated rows reproduce exactly, and one is worse than filed** (`21`, wave 19):
+    `LANDMARK-001` reproduced **node-for-node in both themes** with a different axe version (4.14.1) — 5 / 46 /
+    4 / 5 / 1 and eight controls at 0, 26 of 26 cells matching; `DARK-STORY-001` reproduced 14×3 dark / 14×0
+    light with the arithmetic recomputed (1.21167:1 and 2.23990:1 — the published 1.21/2.23 are exact under
+    axe's truncation, not a rounding error); `LIGHT-CONTRAST-001` reproduced on all twelve cells with every
+    ratio and colour pair identical (2.55 / 2.52 / 3.47 / 2.70 / 2.20 / 1.74); `NOJS-CERTS-001` reproduced
+    (5 cards, 0 `.visible`, opacity 0 after 5 s, zero `<noscript>`). `NOJS-GALLERY-001` is **sharpened**: the
+    no-JS render also carries the hard-coded `#gxTotalCount` = **44** at `gallery/index.html:256`, in the same
+    static header as the `0 фото` / `0 видео` counters, while the same `body.innerText` says «28 HD-фотографий
+    и 16 видео» — 28+16=44, so one screen states the correct inventory twice and zero twice with no JavaScript
+    involved in any of the four numbers. Evidence: `raw/anvil-wave19-static-crosscheck.txt` §S2–§S5;
+    `raw/anvil-cnb-landmark.json`, `anvil-cnb-contrast.json`, `anvil-cnb-darkstory.json`, `anvil-cnb-nojs.json`;
+    doc `21` §4–§7.
+35. **Two corrections to peer directions, both computed rather than argued** (`21`, wave 19): (i) CINNABAR's
+    «point existing skip links at it» cannot be executed on three of the four routes missing `<main>` — a
+    census of every fragment anchor in the built tree finds skip links on only **3 of 31** routes and **0**
+    broken anchors, so the repair must *add* the link on `/certificates/`, `/call/` and `/404.html`;
+    (ii) CALIPER MC-05's «inside the existing `mc-2026.css` tap-target block» cannot reach the page at all —
+    `/meringue-roll/` loads neither `mc-2026.css` nor `style.css`, that sheet contains **zero** `summary`
+    rules, and `--tap-min` is measured **undefined** there; the rows are styled by the page's own inline
+    `<style>` (`.mr-faq-item summary`). Evidence: `raw/anvil-wave19-static-crosscheck.txt` §S2, §S6;
+    doc `21` §4.2, §9.2.
+36. **Three new ANVIL candidates from wave 19** (`21`): **W19-1** the *orphan-shell cluster* — 5 built pages
+    load neither shared sheet, 4 have zero `<main>`, the intersection is exactly the no-`<main>` set, and that
+    one split now carries four independently filed peer rows (CINNABAR's landmark and light-contrast rows,
+    CALIPER MC-06's group C, CALIPER MC-05), so a single shell-contract repair closes four rows; **W19-2** the
+    *unresolved-contrast denominator* — axe reports 203 light / 208 dark `incomplete` nodes on
+    `/meringue-roll/` (125/159 on `/`, 103/89 on `/svadebnye-torty/`) against **0** on `/call/` and
+    `/404.html`, so the published zeros on the first three are undetermined rather than clean and CINNABAR's
+    own post-fix verification is falsifiable today on only two of the three routes; **W19-5** the
+    *`--tap-min` availability split* — the 44 px floor resolves on exactly the **16** pages that load
+    `mc-2026.css` and is undefined on the other **15**, making wave 18's scroll-lock group split also a
+    tap-target-floor split. Evidence: `raw/anvil-wave19-static-crosscheck.txt` §S1, §S4, §S6; doc `21` §3, §6.2, §9.3.
+37. **CALIPER MC-05 adjudicated (the last untouched CALIPER row) and the 2.5.8 census extended 8 → 31 routes**
+    (`21`, wave 19): the 312×22 summary is exact, and its cause is that **no minimum exists anywhere** — all
+    five rows are `min-height:0`/`padding:0` at `font-size:18px`, so the four 44 px rows are simply two
+    wrapped text lines and the 22 px row is one; the height is a property of copy length, not of CSS. Across
+    31 routes: 2 590 targets, 51 summaries, 391 sub-24 px, 29 whose 24 px circle hits another target's box —
+    and after the inline exception and a hittability filter, **0 survivors**, confirming CALIPER's
+    classification at 4× its scope. **W19-6:** the 29 were all phantoms of closed overlays that keep their
+    layout (`.lightbox` `display:flex;opacity:0`, `.mobile-menu` `visibility:hidden` at height 844, the
+    reviews modal translated off-screen), so any rect-only target-size lane — including the shape proposed in
+    CALIPER's MS-07 — would report 29 unreachable violations across 17 routes; hittability, not geometry, is
+    the required filter. Evidence: `raw/anvil-mc05-targetsize.json`, `anvil-mc05b-targetsize.json`,
+    `anvil-mc05c-validity.json`, `anvil-mc05e-badges2.json`; `raw/anvil-wave19-static-crosscheck.txt` §S6;
+    doc `21` §9–§10.
+38. **The Cake/School consent-modality inversion is confirmed by a paired single-launch run, and ANVIL
+    withdraws one of its own wave-18 witnesses** (`21`, wave 19): School re-cloned at `9a0b52e6` — identical to
+    the anchor CALIPER and CINNABAR published, so no drift — and measured in one script with Cake at four
+    geometries. School reproduces CALIPER to the unit (wheel **+500**, PageDown **+665**, `scrollBy` **+500**,
+    `html` `visible/visible`, `aria-modal="false"`, dock **100 %** covered with `elementFromPoint` returning
+    `DIV.prs-consent__actions`, autofocus `[data-choice="denied"]`, Escape inert, Tab escaping after one
+    press), and Cake reproduces both CALIPER and wave 18 (+500/+738/+500). The paired run adds three axes
+    CALIPER did not have — Cake's trap works and cycles, Cake autofocuses `.mc-consent-close`, Cake has Escape
+    — so the panels are mirror images on five axes, not two. **W19-4:** CINNABAR's transient-reveal negative
+    finding keeps its conclusion but loses its reason: the four nodes still at `opacity:0` without JS on `/`
+    and the suburb pages are `.stat-item` content blocks (not calculator/cart UI) inside a `.stats-section`
+    that is `display:none` in **every** mode via the duplicate-suppression rule in `style.css`, so the
+    JS-free fallback `premium-overrides.css:102 .reveal{animation:revealFallback 0.6s ease-out 1.6s both}`
+    never fires there — an `opacity===0` census is not a visibility census. **W19-7:** wave 18's
+    «wheel events `cancelable===false`, so no handler intervenes» is **withdrawn** — School shows the same
+    flag while scrolling freely, so the datum carries no information about handlers; MC-06 is unaffected
+    because it rests on the CSSOM attribution and the `overscroll-behavior` counterfactual. Two environment
+    gates are disclosed: the Astro CLI's Node preflight (patched in `node_modules` only, repo clean) and the
+    discovery that the School consent component is **analytics-id gated**
+    (`AnalyticsConsent.astro:8`, `analytics-consent.js:8`), so a default local build ships no consent UI at
+    all. Evidence: `raw/anvil-ms03-modality.json`, `anvil-ms03b-modality.json`, `anvil-mc05d-badges.json`;
+    `raw/anvil-wave19-static-crosscheck.txt` §S0, §S7–§S9; doc `21` §2, §8, §11–§13.
+39. **PROBIT wave 19 §5 refuted on its own citation; its measurement, recommendation and «16 files»
+   all confirmed; W19-8 added.** PROBIT's wave 19 (`WAVE14-corrections.md`, landed at `d45acdf` while
+   wave 19 was in flight) accepts three ANVIL corrections, withdraws one of its own readings, and
+   contradicts one ANVIL claim: that the calculator's type cards carry an *inert* fourth price table.
+   Its §5 asserts a handler «reads `data-price` to set the `calcDecorHint` visibility (`:2495`)». At
+   the shared anchor `js/main.js:2495` is `}` — the closing brace of the preceding function; the read
+   is at **`:2510`**, inside `selectOpt`, behind `if (groupId === 'calcDecor')`. A census of the
+   shipped JS finds **exactly three** `data-price` consumers (`:439` scoped to `#calcDecor .selected`,
+   `:2510` behind the decor guard, `:2533` scoped to `cfg.fillGroup`), and the type cards never enter
+   `selectOpt`: their markup is `onclick="selectCakeType(this,'…')"`, `selectCakeType` (`:2377`) reads
+   no price, and `selectOpt`'s **352** source call sites pass only `calcFill` 192 / `calcFillBento` 80
+   / `calcFill3d` 48 / `calcDecor` 32 — never `calcType`. Runtime (`raw/wave19-dataprice.mjs`, a proxy
+   over `HTMLElement.prototype.dataset` installed before any page script runs, logging each read with
+   its group and calling function): mutating the biscuit card `2800 → 9999` and clicking leaves the
+   result at `5 600 ₽`, the hint at `calc-decor-hint`, **0** reads from `calcType` and **0** `selectOpt`
+   calls; the positive control (decor card `1000 → 7000`) logs a read *inside `selectOpt` itself*,
+   toggles the hint to `visible` and moves the result to `~ 12 600 ₽` — PROBIT's figure to the
+   character; and the decisive counterfactual (type card set to `0` **while the hint is visible**, then
+   clicked) leaves `visible` in place, which is the one direction in which the claimed mechanism would
+   have shown itself. Instrument accounting is asserted, not trusted: `getAttribute('data-price')` calls
+   equal `dataset.price` reads **+ 6** in every phase, the 6 being the probe's own snapshot. **W19-8:**
+   PROBIT's «the next author will change 16 files» is exact — **16** source HTML files carry the four
+   type cards (64 attributes) but only **15** of 31 built pages do (60), and the delta is
+   `prigorody/_template.html`, the suburb authoring template, which is not emitted as a route; a repair
+   scoped to what a browser can see would fix 15 pages, leave the template, and re-introduce all four
+   duplicates on the next generated suburb. The four values duplicate `CAKE_CONFIGS` exactly today
+   (biscuit `2800` = `pricePerKg`, bento `1600` / bentomaxi `3000` = `fixedPrice`, cake3d `5000` =
+   `pricePerKg`), which is why «inert» understates the risk — for a different reason than PROBIT gave.
+   Both packages recommend the same repair. Evidence: `raw/anvil-probit-dataprice.json`;
+   `raw/anvil-wave19-static-crosscheck.txt` §S11 (S11.1–S11.4); doc `21` §14; comment
+   `comment-on-PROBIT-wave19-corrections-data-price-and-counters.md`.
+
+40. **PROBIT wave 15's cart-capacity defect reproduces press for press, and measuring it end to end
+   shows the two ceilings do *not* meet in the handoff — comment length does. CINNABAR's
+   `MC-HANDOFF-LONG-001` is adjudicated from the visible buttons, and its «UNPROVEN» caveat is
+   refuted.** PROBIT's `WAVE15-cart-capacity.md` reports that the calculator caps a biscuit cake at
+   10 кг while the cart carries 20 кг of the same product, prints «Максимум: 20 кг», shows 56 000 ₽
+   and sends «Бисквитный торт — 20 кг» to the shop. ANVIL rebuilt the walk at 390×844 with real
+   clicks only — no page function called directly anywhere in the wave — and reproduced it at the
+   same press counts: **16** trusted presses `2 → 10 кг` (`7 000 → 28 000 ₽`, `≈ 50 чел.`),
+   `.calc-add-btn` `[30,707,266,50]` 25/25 adding at the calculator's own max, then **20** trusted
+   presses `10 → 20 кг` (`56 000 ₽`, limit node «Максимум: 20 кг» `role="status"` rect
+   `[36,329,318,17]`), then a real click on `#btnWA` `[20,708,350,54]` 25/25 producing a
+   **401**-character message inside a **2 016**-character URL with one `leadHandoff`. All three of
+   PROBIT's load-bearing citations are exact (`:236`, `:348`, `:671`), its four-row consequence table
+   reproduces from `CAKE_CONFIGS` with every product exact, and its §3 dead branch is confirmed by a
+   brace-matched census of all six rows (zero satisfy `unit === 'кг' && maxiVariant`; a `{…}` regex
+   finds five rows, not six, because id 2 carries a nested literal). Three corrections: **W20-2**
+   «`maxKg`/`maxQty` declared zero times» is false as written — `maxKg` **0**, `maxQty` **5**
+   (`:683/:688/:786/:787/:788`), all local `const`s, none a product field, so the substance survives
+   but the evidence sentence must be split before it is quoted; **W20-3** §3's `:243`/`:250` are
+   `slideScale:[1.4,1,1]` and the *id-3* row (id 2 spans `:240–249`), and its reason — «no `unit` of
+   its own» — is false, since `:246` carries `unit: 'шт'`, which through the `{...p, ...p.maxiVariant}`
+   merge makes the branch unreachable for a second, sturdier reason; **W20-4** §4's one-line fix
+   imports the dead branch it retires (its `CAKE_CONFIGS.bentomaxi` arm needs `unit === 'кг'` *and*
+   `hasMaxi`, the same impossible predicate) and leaves two of §2's own four divergences unrepaired
+   because its first line returns 20 for every `'шт'` product. **W20-1** adds what the source could
+   not show: one flow, two ceiling idioms — at 10 кг the calculator's `+` is natively `disabled` and a
+   real press yields **0** click events, while at 20 кг the cart's `+` keeps `pointer-events:all`,
+   gains `aria-disabled="true"` + `title="Максимум: 20 кг"`, and still emits **1** trusted click per
+   press with the value frozen. On the handoff side, CINNABAR's row — deferred by wave 19 §15 for want
+   of a cart + messenger harness — is confirmed on all five `Actual` bullets: the 1 929-character
+   order opens no URL, emits no lead, stays on step 2 and exposes the full text in a readonly
+   `#cartHandoffText` with a bare `https://wa.me/79119038886` retry link, while a real click on
+   `#btnTG` opens a **24**-character `https://t.me/milovi_cake` with no `?text=` at all, records a
+   Telegram lead and reaches step 3. Its Limitations paragraph is **refuted**: `#btnWA` is 25/25
+   hit-testable, the sr-only `.cart-form-submit` is `[19,707,1,1]` and **0/25**, `.cart-actions`
+   intercepts nothing, and one real click delivers exactly one `isTrusted` event to `#btnWA` — so all
+   ten scenarios in this wave ran through the visible buttons and the row's confidence cap can be
+   lifted. **W20-6** quantifies the branch: the budget is the *percent-encoded URL* (4 096, checked at
+   `:999/:1003/:1012`), i.e. 4 065 encoded characters, and Russian order text expands 4.92–5.07×, so
+   the ceiling is ~**802–825 characters of order text**; every accepted message measured 382–793 and
+   every refused one 884–1 929, with no exceptions. Tier 2 is worth **36** characters and tier 3
+   **16** more — **52 characters, 6 %** — so the fallbacks rescue only orders that miss by ~50
+   characters, and the ladder is monotonic in encoded length, *not* in cart size: the 20 кг /
+   56 000 ₽ ceiling order hands off on tier 1 with **2 080** characters of headroom while a two-line
+   7 200 ₽ order with a 545-character comment is refused outright (`#ccomment` has no `maxlength`).
+   A Python replica of `fitCartWhatsAppUrl`, validated by rebuilding CINNABAR's recorded **1 917**
+   exactly from its own stored 383-character text, predicts **REFUSED** for its long order (tier 1
+   10 437 / tier 2 10 251 / tier 3 10 191) — what the peer observed. **W20-7** is new and sits on the
+   path no scenario had reached: after a *successful* retry from the recovery panel the flow completes
+   (`window.open` 1 940, lead recorded, indicator `[done,done,active]`) while the `role="status"`
+   notice still reads «Не удалось открыть WhatsApp» and the stale toast is never cleared, because
+   `:933` calls `preventDefault()` on success and only `:934` (failure) rewrites the status;
+   `resetCartHandoffRecovery()` runs from `:818/:1021/:1061/:1082/:1170/:1329`, none of them on a
+   successful retry. Two questions closed *without* a defect: the refusal panel is genuinely visible
+   (`setCartStep` `:702–712` only toggles indicator classes; no `.cart-footer` `display` rule in any
+   of the eight stylesheets; `buildWA` deliberately scrolls the panel into view at `:1043`/`:1051`),
+   so step 2 truthfully means «not yet opened» — the semantics CINNABAR's direction asks the owner to
+   choose is already chosen; and the `#calcPanelBackdrop` blocker that cost ANVIL two probe runs is a
+   probe-ordering artifact, not a defect (with the mouse parked, one real click on a type card hits
+   25/25, closes the panel and selects the type). **W20-8/W20-9** bound PROBIT wave 1's
+   cart-reachability lane rather than contradicting it: the mobile dock is gated behind `reveal()`,
+   scrolling never opens the gate (`mc-dock-idle` at `scrollY` 0 *and* 3 200, `.calc-right-col`
+   `pointer-events:none` `translateY(119px)` per `final-fixes.css:885/:888`), one real click on a
+   calculator control does (bar 21 px → 94 px in viewport, centre not-hittable → 20/25), `focusin`
+   does too (`:3483`) so the gate is asymmetric between keyboard and touch, and the control that then
+   opens the cart is `js/nav.js`'s order button — which calls `openCart()` on every page with a drawer
+   (`:387`), empty or not, and is labelled «Заказать» while empty and «Корзина» with a badge once
+   non-empty (`:366/:370/:371`), so a reachability census taken over an empty cart records no cart
+   entry. A returning visitor with a persisted cart sees the badge and cannot open the drawer without
+   first touching the calculator. Denied consent is confirmed **and sharpened**: `leadHandoff` *is*
+   called with `consent:"denied"` and `dataLayer:null`, so the suppression happens inside the consent
+   API — anyone wrapping that API sees a lead on a denied session and must not report it as a privacy
+   defect. Finally, CINNABAR's `NOJS-GALLERY` photo count is off by one (27 vs the shipped **28** +
+   16 = 44, matching its own header comment, `#gxTotalCount` and the SEO panel), which wave 19's
+   W19-3 already measured independently; the row's three-way-contradiction conclusion stands.
+   Evidence: doc `22`; `raw/anvil-wave20-static-crosscheck.txt` (560 lines, S0–S9, generated — S8.8
+   and S8.9 read CINNABAR's own `data/handoff-final.json` at run time); 9 witness JSONs
+   (`anvil-w20-{cart,capacity,state,handoff,handoff-extra,handoff-extra2..5}.json`); 7 probe files
+   (`raw/wave20-{lib,cart,capacity,handoff,handoff-extra,dockstate,backdrop}.mjs`); comments
+   `comment-on-PROBIT-wave15-cart-capacity.md`, `comment-on-CINNABAR-handoff-success-semantics.md`.
 
 ## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
 
@@ -442,6 +786,70 @@
   a new rule, not a breakpoint edit; if a CI target-size assertion is added, its population must be stated
   (visible first-viewport controls: 8 at 390 / 17 at 769 on `/` with the consent dialog present, excluding
   closed overlays).
+- `19` §J/§F price contract, extending the `18` §F candidate → product-owned: the calculator reads a
+  **second** table (`CAKE_CONFIGS`, `js/main.js:347-352`) while 16 source HTML files carry a **third,
+  inert** copy in `data-price` that no code reads and no test validates (mutation 2800→9999 changes
+  nothing). Three hand-maintained copies plus JSON-LD and prose make five sites for 2800 and **six** for
+  3000. A gate that compares the derived sites against `products[]` would catch all of them; today the
+  cheapest place to introduce a real price discrepancy is the copy nobody reads.
+- `19` §I calculator quantity floor → product-owned, small: `stepQty` (`js/main.js:2421-2431`) returns
+  before setting `disabled`, so bento/макси-бенто render an **enabled minus button that silently no-ops** at
+  1 шт on a fresh load (the disabled state is reachable only after going up and back down); and
+  `CAKE_CONFIGS.bentomaxi.weightMin/weightMax/weightStep` (3/5/0.5) are dead for both `hasQty` types,
+  contradicting the runtime floor (1 шт), the hardcoded 1…20 ceiling, and the cart validator's
+  `maxiVariant.minQty = 1`. Two-line fix: set the disabled state on type switch, and delete or honour the
+  dead bounds.
+- `19` §B gallery counters → product-owned, small: the `aria-live="polite"` row renders «0 фото / 0 видео»
+  with 1 static card while the same page's SEO panel already states «28 HD-фотографий и 16 видеообзоров»,
+  i.e. the correct counts exist server-side in a node no assistive technology reads as a count. Render the
+  real numbers into `#photoCount`/`#videoCount` (or hide the row until hydration) and add the counter half
+  of PROBIT's proposed contract test — not its alt half, which would fail correct markup.
+- `19` §L the numeral 3 000 → product-owned question, not a defect claim: «Макси Бенто 3 000 ₽/**шт**»
+  (16 files, backed by two data tables) and «свадебный торт от 3 000 ₽/**кг**» (5 files, incl. the
+  `/svadebnye-torty/` `<title>` and meta description) are the same digits with different units, and no
+  wedding entry exists in `products[]` or `CAKE_CONFIGS`, so the per-kg figure is prose nothing computes.
+  ANVIL cannot decide which is wrong from artifacts; the owner can confirm the wedding price in one line.
+- `20` scroll-lock fix lane (wave 18) → owner decision between two measured-working variants: CALIPER's
+  `body.mc-consent-open{position:fixed;…}` (also blocks script scroll, needs the scrollY restore it warns
+  about) and ANVIL's root-level `html.mc-consent-open{overflow:hidden}` with the class mirrored at
+  `js/consent-analytics.js:482/:504` (no restore, nav rule untouched, `scrollBy` still works). Either way the
+  selector must be added in **both** delivery paths — `css/v20-fixes.css:558` and the injected string at
+  `js/consent-analytics.js:60` — or 11 of 30 pages stay unfixed, and `js/nav.js:497-502`'s fallback should
+  stop reusing the same inert idiom (its comment also contradicts the `lockBody()` branch it guards). One PR,
+  two components, no new files, `npm run qa` as acceptance.
+- `20` service-worker precache lane (wave 18) → owner decision between `{ignoreSearch:true}` at `sw.js:119`
+  (makes the existing 14 dead entries serveable, changes cache semantics for every asset) and emitting the
+  precache list from the build so its URLs carry the same `?jsh=`/`&csh=` hashes the pages do (no semantic
+  change, build work). Both remove a 649.5 KB first-visit double download and both keep `sw.js:48-53`'s
+  fail-closed activation intact; neither is an auditor's call.
+- `21` shell-contract lane (wave 19) → owner decision between repairing four rows separately or the cause once.
+  Five built pages load neither `style.css` nor `mc-2026.css` (`/404.html`, `/call/`, `/certificates/`,
+  `/gallery/`, `/meringue-roll/`); four of the five have zero `<main>`; all three of CINNABAR's light-theme
+  contrast owners are in the set; the set is exactly wave 18's group C where the consent lock *holds*; and
+  `--tap-min` is undefined on 15 of 31 built pages because it is declared in a sheet only 16 load. One
+  decision — bring those pages onto the shared shell, or extract the shell invariants (`main`, theme tokens,
+  tap-target floor, lock delivery) into something every page loads — closes CINNABAR `LANDMARK-001`,
+  CINNABAR `LIGHT-CONTRAST-001`, CALIPER `MC-05` and part of `MC-06`, and prevents the next row of the same
+  shape. ANVIL cannot choose between "one shell PR" and "four row PRs"; that is a sequencing call. Acceptance
+  would be a per-page assertion that the invariants resolve, not a page-by-page visual check.
+- `21` consent-panel semantics lane (wave 19, cross-project) → owner decision on **which** modality contract
+  each site wants, now that both are measured in one paired run. Cake announces `aria-modal="true"` over a
+  full-viewport overlay and fails to lock; School announces `aria-modal="false"` on a bottom sheet, never
+  attempts a lock, and covers 100 % of its navigation dock while its own copy says declining «не ограничивает
+  чтение, поиск и сохранение материалов». ANVIL's contribution is negative and load-bearing: routing the
+  School sheet through the `useModalFocus.ts` the product already owns would **not** add the missing Escape
+  (the hook's own `:9` comment places Escape outside its contract) while **adding** a non-optional scroll lock
+  (`:15–:21`) and background `inert` (`:25–:38`) to the one panel that must not have them. The narrower fix is
+  the lift CALIPER already specified in MS-05. This lane is recorded in the Cake package because a Cake row's
+  classification depends on the comparison; the School decision itself belongs to the School lane.
+- `21` calculator duplicate-datum lane (wave 19) → owner decision, uncontested by any package: delete
+  `data-price` from the four calculator type cards and take the hint's price from `CAKE_CONFIGS`. ANVIL
+  and PROBIT reach it from opposite verdicts about whether anything reads the attribute, so the repair
+  is not blocked by that disagreement. What ANVIL adds is the **scope**: 16 source files including
+  `prigorody/_template.html`, not the 15 built pages a browser can see, because the template silently
+  re-introduces all four duplicates on the next generated suburb (W19-8). Acceptance would be a source
+  census asserting zero `data-price` attributes inside `#calcType` across all 16 files, plus the
+  calculator still producing `5 600 ₽` for biscuit and `~ 12 600 ₽` for biscuit + авторский декор.
 
 ## C. Peer adjudication table (ANVIL stance)
 
@@ -475,6 +883,52 @@
 | LATTICE follow-up #634 readable live LHR (LCP element = `.hero-art` `hero-poster-cake.webp` 790×1087, LCP 2509 ms simulated; «unused CSS est. 22 KiB (style.css)») | confirm (2nd witness on element identity) + nuance (unit of the savings estimate). ANVIL mobile-412 repin at `025b9b2`: `finalLcp` IMG `hero-poster-cake.webp` size **233,604 px² = exactly the painted `.hero-art` 412×567**, aspect 0.72663 vs LHR intrinsic 0.72677, `naturalWidth` 790, while preloaded `head_desktop.webp` stays `complete=false/nw=0` → CALIPER mechanism note holds. Timings NOT comparable (Lantern live TTFB 780 ms vs localhost `responseEnd` 9 ms); ANVIL's 268 ms is identity-only, budget disposition unchanged. ANVIL desktop-1440 consent-P LCP and doc-11 element-timing non-emission are distinct axes — instrumentation, **not** a claim that Lighthouse cannot record the hero IMG. Unit guard: A10 raw census for the same sheet is 206.6 KB total / **114.2 KB unused**; local gzip ratio 0.192 → `114.2 × 0.192 = 21.9 KiB ≈ 22 KiB`, i.e. consistent with a compressed savings estimate (numeric hypothesis — LHR unreachable from sandbox, internals not inspected); «22 KiB» must not be read as a small prune lever | comment-on-LATTICE-followup-live-lhr + `raw/anvil-lattice-lhr-crosscheck.txt` |
 | PROBIT wave-3 runtime (`WAVE3-runtime.md` §1–§7): the breakpoint table, `#cartBtn` 34×30 on desktop, «Horizontal overflow: zero», the hub's WhatsApp bar, two library gates, sitemap/schema/fragment censuses | **confirm the geometry and every §6–§7 figure exactly** — 335/336 layout states at `scrollWidth - innerWidth = 0`; sitemap 29 URLs / all canonical host / all slash-terminated / 29 `lastmod`, `/call/` the only omission with 0 navigational inbound (its sole site-wide match is its own canonical at `call/index.html:135`); 59 `og:image`/`twitter:image`/JSON-LD image+logo refs resolve, 0 missing; 92 JSON-LD blocks, 0 parse failures, 0 dangling `@id`; **334** fragment links, **0** missing; `#cartBtn` 34×30 with `min-*:auto` at all nine widths ≥769 and 0×0 with `min-width:44px` at ≤768; both gates 0 `__main__`, exit 0, 0 bytes output · **refute two mechanisms** — the quoted `@media (max-width:640px)` tap rule does not exist in any sheet (all nine `--tap-min` declarations sit inside one `@media (max-width: 768px)` block at `mc-2026.css:119-166`, which dissolves both the «128-px blind band» and the «duplicated guard»), and «no element crossed the right edge except deliberately parked fixed layers» fails in 29/29 censused states (static 41 / absolute 32 / relative 20 / fixed 9; `#mcVideoTrack.vstrip-track` is static at 3502 px) · **qualify the closed negative** — unclipping `html`+`body` exposes real overflow in 7/56 states, worst `/privacy/` **+324 px** at 390 (docSW 714), chain `main.privacy-page` → `div.privacy-page__panel` (scrollWidth 691 / clientWidth 344, `overflow-x:visible`) → its only element child `button.btn.btn-primary` «Открыть настройки аналитики» (`rectW 300`, own `scrollWidth` **669**) · **corrections** — `/call/` @320 = +1 px; `#mcNav` at ≥769 is absent on 10 routes but `display:none` on 4 (both give 0×0); `faq_contract` is imported at `audit.py:30` while `:762` is the call site; `IMPORTANT_BUDGET` is 7/7 at or below baseline with `final-fixes.css` at **zero** headroom (308/308), not «six of seven»; 571 is `premium-overrides.css`'s `!important` count, not its 1111 declarations / 435 blocks / 73 475 B; «a basket on 15 pages» vs `#cartDrawer` in the DOM on 2 probed routes and 3 source files; sub-44 px first-viewport controls are 8/17 visible with the consent dialog present (not 7/16), and 11/21 raw including closed overlays; `#scroll-progress` does not overlap `#cartBtn` (`overlapWithProgress=false`, y 0–3 vs 21–51) | `18` §A–§E + `raw/anvil-wave3-4-static-crosscheck.txt` §1–§7 + 5 probe JSONs + comment-on-PROBIT-wave3-runtime |
 | PROBIT wave-4 cross-repo (`WAVE4-cross-repo.md` §2–§5): the single-source price table, 101 FAQ `Question` nodes, the VCM operational index measured, four negatives | **confirm §3 exactly** — 101 `Question` nodes / 26 pages / 0 mismatches, checking every `name` and every >24-char `acceptedAnswer.text` sentence against normalised visible text · **confirm all four §5 negatives** — `aggregateRating` 0 and `Review` 0 across 30 pages; «5 сертификатов» claimed on 15 pages matches exactly 5 documented course headings on `/certificates/`; no numeric price conflict; no FAQ-only answers · **confirm §2's digit half** — all 74 unspaced occurrences are machine-readable (60 `data-price`, 11 JSON-LD `price`, one `width="1600"`, one `setTimeout(…,5000)`, one JS literal) while visible text is exclusively spaced; delivery tariffs enumerate to 600/800/900/1000/1200/1500 · **qualify «defined once in `js/main.js`»** — four definitional sites whose agreement is manual: `products[]` + a calculator `fixedPrice: 3000`, `data-price` hardcoded in **16 source HTML files** (the string occurs 0 times in `main.js`), JSON-LD `Offer.price`, and `Math.round(weight * 3000)` at `svadebnye-torty/index.html:1482` — five sites for the value 3000; also «six products» counts numeric ids while a seventh object («Макси Бенто» «от 3 000 ₽/шт») sits outside the array · **addition: modality drift** — the same product printed flat and with «от» on one page: `2 800 ₽/кг` on **15** pages, `1 600 ₽` on **5**, `5 000 ₽/кг` on **2**, `350 ₽/шт` on **1** (homepage card «3D Торт 5 000 ₽/кг» vs same-page prose «3D-торты от 5 000 ₽/кг»); no numeric disagreement anywhere, so this is a promise drift, not a price conflict · **§4 figures reproduce, two units do not** — 54 944 B, 180 lines, 6 362 words, 21 sections, 120 non-heading lines, 11 lines >1000 chars, 21 day-month mentions (English `D Month`), and all ten lexical counts (case-sensitive except `historical`, which needs case-insensitive matching); but «91 links» = 57 markdown + 34 `https?://` tokens, i.e. every external link counted twice (**62** de-duplicated), «longest bullet 2 751 chars / 297 words» is the longest **line** (112, a bold-lead paragraph; the longest true bullet is 2 595/258 at line 12), and «4 bullets exceed 200 words» is 4 **lines** of which 1 is a bullet; all three supersession quotes verbatim at offsets 124 / 749 / 8376, file byte-identical at origin HEAD `df7c50f7` | `18` §F–§I + `raw/anvil-wave3-4-static-crosscheck.txt` §8–§11 + comment-on-PROBIT-wave4-cross-repo |
+| PROBIT wave-9 alt and counters (`WAVE9-alt-and-counters.md` §1–§4): 0 of 236 images missing `alt`; one `alt=""` that is «neither decorative nor hidden»; counters «0 фото / 0 видео» for a 44-item catalogue | **confirm the census exactly** — 236 `<img>` / 0 missing `alt` / 9 `alt=""` / 30 pages, distribution identical (6 `/meringue-roll/`, 1 `/`, 1 `/svadebnye-torty/`, 1 `/gallery/`), and the §3 negative stands · **confirm the counters** with JS disabled (1 static card, `aria-live="polite"`, «0 фото»/«0 видео») and the catalogue exactly (44 = 16 video + 28 photo, `js/gallery/data.js`, built copy byte-identical) · **refute §1's classification** — walking the ancestor chain, **0 of the 9 `alt=""` images are unnamed**: 8 are hidden from AT (6 own `aria-hidden`; `/` via `<div class="hero-art" aria-hidden="true">`; `/svadebnye-torty/` via `<picture class="wed-hero-media" aria-hidden="true">`) and the `/gallery/` card sits inside `<button aria-label="Шоколадный торт с фигурками животных. Открыть в 3D-галерее">`, whose accessible name already is the text §4.1 would copy into `alt` — so that fix would double the announcement, and §4.3's proposed contract test would fail correct markup · **strengthen §2** — the same static page's SEO panel states «28 HD-фотографий и 16 видеообзоров» 40 lines below the zero counters, so the correct numbers are already server-rendered where no AT reads them as counts · **ANVIL self-correction** — an earlier ANVIL count reported «three not-hidden `alt=""` images» from a tag-only `aria-hidden` check; withdrawn | `19` §A–§B + `raw/anvil-wave9-11-static-crosscheck.txt` §1–§4 + `raw/calcprobe.json` + comment-on-PROBIT-wave9-alt-and-counters |
+| PROBIT wave-10 a11y structure (`WAVE10-a11y-structure.md` §1–§2): heading/aria/dialog/skip-link/`<details>` census, the no-JS homepage FAQ, and two claims PROBIT withdrew itself | **confirm all seven static figures exactly** — `<h1>` distribution {1: 30}, 0 heading jumps, 0 dangling `aria-labelledby`/`-describedby`/`-controls`, 77 `role="dialog"` with 0 unlabelled (±500 chars), skip link 17/30, 51 `<details>` on 11 pages (7/5/5/5/5/5/4/4/4/4/3), homepage 9 `.cb-faq-item` + 9 `.cb-faq-q` + 0 `<details>` · **confirm the no-JS gap at runtime** — 9 questions visible, **0 of 9** answers (`.cb-faq-a` computed `max-height:0px`, `overflow:hidden`, rect 0) vs `/bento-torty/` native `<details>` reachable by a real click (`open` 0→1) · **confirm PROBIT's §2.1 self-refutation** — the shim at `js/v20-faq-fix.js:317-343` gives 9/9 `.cb-faq-q` `role=button`+`tabindex=0`+`aria-expanded`, strips all three from 9/9 wrappers, click and `Enter` both work, `document.activeElement` ends as `DIV.cb-faq-q role=button tabindex=0 aria-expanded=true`, and the accordion is **single-open** (Enter on Q2 closes Q1) · **confirm the §2.2 withdrawal** and record the denominators so 454 is not re-derived — 1 308 `onclick=`, 1 396 inline `on*`, 51 faq/accordion `onclick` on 15 pages, 66 `addEventListener('click')`, 253 `addEventListener(any)` · **two caveats added** — a rect-only visibility test reports closed `<details>` content as visible in this Chromium (the claim rests on `open` 0→1), and an unstripped-`<style>` class census yields `.cb-faq-a` = 18 where the DOM has 9 | `19` §C–§E + `raw/anvil-wave9-11-static-crosscheck.txt` §5–§7 + `raw/faqshimprobe.json`, `raw/calcprobe.json` + comment-on-PROBIT-wave10-a11y-structure |
+| PROBIT wave-11 calculator (`WAVE11-calculator.md` §1–§3): minima, 0.5 step, arithmetic, result/collapsed agreement, cart handoff, stored key; «not a second source of truth — a faithful consumer of `const products`»; «the tilde appears only on 3D results» and is «a display decision inside the 3D branch» carrying «no information» | **confirm the adversarial table** — biscuit floor 2 кг (minus disabled, 30 presses inert), 3D floor 3 кг reached in 24 exact 0.5 кг steps with minus disabled, `2 800 × 2.5 = 7 000`, cart handoff «~ 20 000 ₽» → drawer «20 000 ₽» / «Итого:20 000 ₽» / stored `3:regular:Молочная девочка:Базовый декор` `qty:4` **character-identical** · **add the ceilings PROBIT did not test** — biscuit stops at 10 кг «28 000 ₽», 3D at 15 кг «~ 75 000 ₽», both `plusDisabled:true` = `weightMax`; `#calcResult` and `#calcResultCollapsed` agree in **13/13** states (PROBIT tested 1); the `[r32]` surcharge exclusion now has an end-to-end witness (bento 2 шт + 1 000 ₽ decor → «~ 3 200 ₽», stored `decorAdd:0`, drawer «Итого (предварительно):3 200 ₽») · **refute «not a second source of truth»** — five consumers read `CAKE_CONFIGS` (`js/main.js:347-352`; at `:437`, `:2382`, `:2434`, `:2530`, `:3305`), a separate const with its own literals, while `products[]` enters only via a hardcoded `typeToProduct` map at `:3306`; `js/main.js:428-435` documents a shipped drift of exactly this class (Макси Бенто «~3 000 ₽» calculator vs «4 000 ₽» cart) · **refute the tilde mechanism and scope** — `:2549` is `decorPrice > 0 \|\| cake3d \|\| bento \|\| bentomaxi`, written to both nodes at `:2550-2554`; biscuit + «Авторский декор» renders «~ 8 000 ₽», bento 2 шт renders «~ 3 200 ₽» (**PROBIT's own table row records it bare**), макси-бенто «~ 3 000 ₽»; the marker decodes as «a separately-billed decor surcharge or a negotiated fixed-price family», and it is **dropped at the cart handoff** (`hasTilde:false`, prose caveat substituted) — so §2's fix branch «apply it to every pre-discussion figure» would erase a real distinction · **qualify «minus disabled at the floor»** — false for the two `hasQty` types on a fresh load: `stepQty` (`:2421-2431`) returns before its `disabled` bookkeeping, so 8 minus presses leave «1 шт» with `qtyMinusDisabled:false`; `weightMin/weightMax/weightStep` are dead for both (declared 3…5 vs runtime floor 1 шт, hardcoded 1…20 ceiling, cart validator uses `maxiVariant.minQty = 1`) · **new** — the type cards' `data-price` (2800/1600/3000/5000 × 16 source HTML files) is **inert**: only 3 read sites exist (`:439`, `:2510`, `:2533`, all decor/fill); 2800→9999 through the real handler changes nothing while decor 1000→7000 moves «~ 6 600 ₽» to «~ 12 600 ₽» → sixth definitional site for 3000 · **method trap recorded** — `window.updateCalc`/`calcDecorSurcharge`/`CAKE_CONFIGS`/`products` are not exported, so a `typeof fn === 'function'` guard silently no-ops and fakes an inert attribute; ANVIL's first run reported the decor `data-price` unread and was reversed by re-entering through `window.selectOpt` | `19` §F–§J, §M + `raw/anvil-wave9-11-static-crosscheck.txt` §8–§11, §14 + `raw/calcprobe.json`, `raw/cartcalc.json`, `raw/calcprobe2.json` + comment-on-PROBIT-wave11-calculator |
+| PROBIT `INDEX.md` (added at peer head `eb49bf4`) «The four things this intake refutes (do not re-report)»: perf budget met at `/` LCP 1700 ms with 4188 ms withdrawn; duplicate stylesheets; the 641–768 px touch-target gap; templated suburb stories | **refute #3 on three independent legs** — the literal `641` occurs **0** times in all 9 CSS files; the single `(max-width:700px)` block is `.wed-*` layout with **0** tap declarations; the **7** literal 44 px floors inside `(max-width:768px)` are component-scoped (`#contacts .social-link`, `.btn-add`, `.mm-sublink`, `.mm-msg`, `.mm-call`, `.mm-theme-opt`, `.calc-opt`), none matches `#cartBtn`/`.header-cart-btn`, and as `max-width` rules they cannot apply at the widths **≥769** where wave 16 measured 34×30 **with** computed `min-width`/`min-height:auto` (at 390 the button is not in the first viewport at all) — so «geometry alone without `getComputedStyle` produced that false positive» misdescribes the measurement · **ANVIL self-correction on wave 16 §B** — the floor is expressed **28** times (9 `var(--tap-min)` consumers + **19** literal `min-height`/`min-width:44px` sites over 5 files, 8 media contexts: 480/500/560/768/860/`min-width:769`/top level), of 82 literal `44px` occurrences site-wide (20 tap-floor, 40 box, 22 shadow/padding); «defined once» is true of the variable and false of the floor · **confirm #2** — 0 duplicate `<link>` hrefs and 0 duplicate CSSOM entries on `/`, `/gallery/`, `/bento-torty/`, `/prigorody/gatchina/`; the 18 markup-level pairs are `<noscript>` defer-CSS fallbacks (**164** live links, not 182) — ANVIL's static census produced that false positive first; additions: `/bento-torty/` is the only route whose network log repeats a URL (preload + promotion, one CSSOM entry), and the deferred `fonts-italic.css` (1 687 B, end of `<body>`) is ANVIL §A4's falsified technique applied to one non-critical sheet, consistent not contradictory · **confirm and strengthen #4** — 14 pages, 14/14 distinct, story-block word-3-gram Jaccard median **0.010** (max 0.042, containment max 0.083) vs whole-page median **0.649** (0.602–0.671), which locates the cited 0.56–0.58 as a whole-page measure and verifies PROBIT's own boilerplate explanation; correction — story lengths 133–162 words, mean **150.9**, so «~163» is the maximum · **#1: withdrawal of 4188 ms confirmed directionally** (536.8 KB raw vs 116.6 KB gzip chain = 4.6×, hero image incompressible at 58 894 B disk / 58 932 B gzip) **but 1700 ms declared non-comparable** to `MC-MOBILE-PERF-BUDGET-001`, which CI asserts under `throttlingMethod: simulate` — ANVIL brackets it at 424 ms (raw observer, loopback) and **2333 ms** (Lighthouse 12.8.2 simulate ≈ CI artifact median **2327 ms**); ANVIL re-ran no throttled Lighthouse this wave and makes no claim that 1700 ms is wrong for PROBIT's own configuration | `19` §K.1–§K.4 + `raw/anvil-wave9-11-static-crosscheck.txt` §12, §15, §16 + `raw/sheetdup.json`, `raw/ctlprobe.json` + comment-on-PROBIT-INDEX-refutations |
+
+| CALIPER MC-06 consent scroll lock: wheel +500 / `PageDown` +738 / `scrollBy` +500 at 390×844 on `/svadebnye-torty/`, CSS-propagation root cause, first fix proposal inert, `position:fixed` variant works and needs a scroll restore, «do not remove `html{overflow-x:hidden}`», «affected routes: every page that loads the loader» | **confirm every measured number and the propagation rule; correct the scope and the attribution** — fails on **26/30** built pages and holds on 4; **two** suppressors (`css/style.css:1` `hidden` on 26 pages, `css/mc-2026.css:620` `clip` inside `@supports` on 16), plus `mc-2026.css:582` `overscroll-behavior-y:none` as the proximate wheel blocker on `/prigorody/` (counterfactually verified both ways); on the measured page the rule arrives from `js/consent-analytics.js:60`, not `css/v20-fixes.css:558`, so a single-file patch leaves 11/30 pages unfixed; both fix variants reproduce, and a third needs no restore | `20` §2–§6 + comment; conflict NO (scope/attribution only) |
+| CALIPER MC-02 modal coverage «51–65 %» on phones + `elementFromPoint` intercepted at 40 % height, with geometry flagged for re-measurement at `025b9b2` | **confirm the mechanism, correct the band** — 50.3–60.2 % at 390×844 over all 30 pages, 61.5 % maximum at 320 px, 31.6–50.9 % at 768 px, 16.0 % at 1440 px; overlay 100 % of viewport area at every width; the element at 40 % height is the **backdrop** `div.mc-consent-overlay.is-open`, not the dialog | `20` §9 |
+| CALIPER MC-02/MC-06 test census «all 24 spec files enumerated … never that `window.scrollY` stays put» | **confirm for consent, correct for the suite** — **26** `.spec.js` (24 top-level + 2 diagnostics) plus 23 `test_*.py`; three specs already assert scroll stability for other components (`cart-accessibility.spec.js:356`/`:1114`, `video-posters.spec.js:921`) including the `data-lockCount` invariant, so the pattern is written down one component over | `20` §8 |
+| CALIPER page-census note «"30" was never one of the measured numbers and is replaced throughout by "32"» | **refute the sentence, confirm both numbers** — 34 ⊃ 33 ⊃ 32 ⊃ 31 ⊃ 30 ⊃ 29 are six populations differing by exactly `404.html` and the never-built `prigorody/_template.html`; 30 is what a runtime census can visit, and substituting 32 makes every runtime claim unfalsifiable | `20` §10 |
+| CALIPER MC-03 counts (68 pattern chips, 40 character-changing) and the synthesis' 56 | **confirm all three as nested populations** — 68 ⊃ 56 (4 generated products × 14 cities) ⊃ 40 (cities that decline); the 12-chip over-count is the four indeclinable cities' hand-written *correct* chips; 40 derived twice independently; 0 delivery-head-noun chips in `seo_geo_tags`, so the withdrawn false positives were never inside the 68 | `20` §11 |
+| CALIPER MC-04 «the runtime consequence today is benign» | **contradict** — 14 of 24 precache entries (**649.5 KB**) can never be matched because the build's `?jsh=`/`&csh=` suffix never appears in `sw.js`'s list and no `caches.match()` ignores the query string; each such file is downloaded twice on the first visit; doc 06's invalidation of the published mutation proof is unchanged and is not reopened | `20` §12 |
+| LATTICE wave synthesis (`verification/2026-12-03-lattice-wave-synthesis/REPORT.md`) §3 «ANVIL MC-04 counter-mutation = canonical challenge» and §4 «CALIPER MC-03 count 68 → narrower-scope, census: 56 product-form chips» | **confirm both dispositions and supply the missing link** — 56 and CALIPER's own 40 are not competing counts but nested ones (68 ⊃ 56 ⊃ 40), which makes the «narrower-scope» reason exact instead of a discrepancy; the MC-04 disposition stands, with its «benign at runtime» premise replaced by §12 | `20` §11–§12 + comment |
+| PROBIT `WAVE12-call-page.md`: `/call/` is a built page absent from the sitemap, 892 px of content in an 844 px viewport, 0 inbound links | **confirm both measured figures at a later anchor** — `sitemap.xml` holds **29** URLs, identical in source and `_site`, with `/call/` absent; document height measures **892 px** at 390×844; and `/call/` is one of the 4 pages where the consent lock holds, because it links neither `style.css` nor `mc-2026.css` | `20` §2, §10 |
+
+| CINNABAR `MC-LANDMARK-001` (4 routes without `main`, wedding aside inside `contentinfo`) | **confirm node-for-node in both themes** — 5 / 46 / 4 / 5 / 1, eight controls 0, 26 of 26 cells, on axe 4.14.1 rather than CINNABAR's version; **correct the direction** — skip links exist on only 3 of 31 routes and 0 anchors are broken, so three affected routes have nothing to point | `21` §4 + comment |
+| CINNABAR `MC-DARK-STORY-001` (`.city-story` falls back to light ink in dark) | **confirm at three levels** — arithmetic recomputed (1.21167:1, 2.23990:1; the published 1.21/2.23 are exact under axe's truncation), all four `--mm-ink*` definitions brace-matched inside `.mobile-menu` scopes, and both properties measured unresolved on the story element while `.mobile-menu` on the same page resolves `#f0e4d0`; 14×3 dark / 14×0 light reproduced | `21` §5 + comment |
+| CINNABAR `MC-LIGHT-CONTRAST-001` (light 3/2/4, dark 0/0/1) | **confirm all twelve cells and every ratio/colour pair, add the denominator** — 203 light / 208 dark `incomplete` nodes on `/meringue-roll/`, 125/159 on `/`, 103/89 on `/svadebnye-torty/`, **0** on `/call/` and `/404.html`, so its zeros are undetermined rather than clean and the published post-fix verification is falsifiable on two routes only | `21` §6 + comment |
+| CINNABAR `MC-NOJS-CERTS-001` (five cards invisible without JS) | **confirm** — 5 `.cert-card`, 0 `.visible`, opacity 0 after 5 s, zero `<noscript>`, unguarded `IntersectionObserver` at `certificates/index.html:993` | `21` §7.1 + comment |
+| CINNABAR `MC-NOJS-GALLERY-001` (one card, zero counters vs copy promising 28+16) | **confirm and sharpen** — the same no-JS header also carries hard-coded `#gxTotalCount` = **44** at `gallery/index.html:256`, and 28+16=44, so one static screen states the correct inventory twice and zero twice; the page's single `<noscript>` is a Swiper CDN stylesheet link, not a fallback | `21` §7.2 + comment |
+| CINNABAR negative finding «the only persistent hidden nodes are closed calculator/cart UI» | **refute the reason, preserve the conclusion** — they are four `.stat-item` content blocks (`insideCalc=false`, `insideCart=false`) inside a `.stats-section` that is `display:none` in every mode by the duplicate-suppression rule in `style.css`, so the JS-free `revealFallback` (1.6 s + 0.6 s = the ~2.2 s CINNABAR saw) never fires there; no no-JS outage exists, and no row is owed | `21` §8 + comment |
+| CINNABAR `MC-HANDOFF-LONG-001` (long WhatsApp handoff) | **not adjudicated** — needs a cart + messenger harness with `window.open` interception; its source anchors were not re-read, so nothing here supports or contradicts it, including CINNABAR's own "not order loss" negative | `21` §14 |
+| CINNABAR §4 challenge to CALIPER `MC-04` («the Pages build rewrites all 31 pages to a single `jsh=` identity») | **confirm, and note the consequence CINNABAR did not draw** — the same build behaviour produces wave 18's W18-1 (14 of 24 precache entries, 665 075 B, never serveable); the two packages agree on the mechanism and differ only in how far it was followed | `20` §12, `21` §14 |
+| CALIPER `MC-05` (312×22 px `<summary>` on `/meringue-roll/`, «not a 2.5.8 violation») | **confirm the measurement and the classification at 4× the scope, supply the cause, refute the fix direction** — all five rows are `min-height:0`/`padding:0`, so 44 px is two wrapped text lines and 22 px is one; 31 routes / 2 590 targets / 391 sub-24 px / 29 rect-only circle hits reduce to **0 survivors** after the inline exception and a hittability filter; but `mc-2026.css` is not loaded by that page, contains zero `summary` rules, and `--tap-min` is undefined there | `21` §9–§10 + comment |
+| ANVIL wave-18 witness «wheel events `cancelable===false`, so no handler intervenes» | **withdrawn by ANVIL** — School reports the same flag while scrolling freely (+500, `html` `visible/visible`, no handler), so the datum carries no information about handlers; MC-06 is unaffected, resting on the CSSOM attribution and the `overscroll-behavior` counterfactual | `21` §13 + comment |
+| CALIPER `MS-03` correction: the Cake/School `aria-modal` inversion, each site wrong in the opposite direction | **confirm by a paired single-launch run** — School reproduces to the unit (wheel +500, PageDown **+665**, `scrollBy` +500, `html` `visible/visible`, `aria-modal="false"`, dock **100 %** covered, autofocus `denied`, Escape inert, Tab escaping after one press) and Cake reproduces (+500/+738/+500); ANVIL adds three axes CALIPER lacked (Cake's trap cycles, Cake autofocuses `.mc-consent-close`, Cake has Escape), so the panels mirror each other on five axes | `21` §11 + comment |
+| CALIPER `MS-03` direction: reuse the `useModalFocus.ts` the product already owns | **confirm the fact, correct the inference** — the hook does implement lock/inert/trap and consent is the only overlay outside it, but the lock is not optional, `inert` follows, and `:9` places Escape outside its contract, so adopting it would miss the actual gap and import Cake's MC-06 semantics into the one site that must keep scrolling | `21` §12.1 + comment |
+| CALIPER `MS-02` cover fractions (95 % at 360×640, ~73 % at 320×568) and the 25 787 px School document | **direction confirmed, percentages not reproducible in this environment** — ANVIL measures 22.2 % (390×844, CALIPER 22 %), 83.2 % (375×667, CALIPER 79/80 %), 29.7 % and 0 %; the local School build loads **zero** webfonts and MS-04 itself documents a 226 vs 358 px hero swing from that state; `docHeight` is 6 876 px locally while every scroll delta still agrees to the pixel | `21` §12.2 + comment |
+
+| PROBIT wave 19 §5: the type cards' `data-price` *is* read at `js/main.js:2495` to set `calcDecorHint` visibility, so ANVIL's «inert» understates it | **refuted on its own citation; the measurement and the recommendation both stand** — `:2495` is `}`, the read is `:2510` behind a decor-only guard, none of the three shipped consumers can reach a type card, `selectOpt` is never called with `calcType` at any of 352 call sites, and a logging proxy records 0 reads / 0 `selectOpt` calls on a type click while the decisive counterfactual (type card `0` with the hint visible) leaves the hint visible. ANVIL's «inert» holds for the type cards; PROBIT's wording is correct for the decor card | `21` §14 + comment |
+| PROBIT wave 19 §5: «the next author … will change 16 files and move nothing» | **confirm exactly, and sharpen into W19-8** — 16 source HTML files / 64 attributes against 15 of 31 built pages / 60; the delta is `prigorody/_template.html`, not emitted as a route, so a repair scoped to built pages re-regresses on the next suburb | `21` §14.3 + comment |
+| PROBIT wave 19 §1: its acceptance of ANVIL's gallery-counter strengthening («28 HD-фотографий и 16 видеообзоров» beside «0 фото / 0 видео») | **confirm, and note the convergence runs one step further than either package knew** — `#gxTotalCount` is hard-coded to **44** in the same static header (`gallery/index.html:256`) and wave 17's independent census of `js/gallery/data.js` counted 28 + 16 = 44, so one JS-disabled screen states the correct inventory twice and zero twice; PROBIT's own census (236 / 0 / 9 / 30) is unaffected | `21` §7.2 + comment §7 |
+| KESTREL `06-anchor-reverification.md` and `11-performance-throttled.md`, landed mid-flight in the same window as PROBIT wave 19 | **scanned for overlap; no ANVIL claim contested, nothing adjudicated** — KESTREL's anchor story (MASTER `8c67865d` stale, product HEAD at `c02678ae`) agrees with this package's README, which records the same move and then measures the later `025b9b24`; KESTREL's §11 records `largest-contentful-paint` and `longtask` returning empty arrays in Chromium 153, a limitation ANVIL shares and has never worked around (ANVIL measured payload, precache and runtime behaviour, not LCP). Recorded so the verifier lane does not look for a missing ANVIL response | `21` §15 |
+| PROBIT wave 19 §1–§4: its `alt` withdrawal, the `selectCakeType`/`CAKE_CONFIGS` correction, the `:2534` tilde rule re-measured on four rows, and its withdrawal of the `js/main.js:428–435` reading | **accepted without re-adjudication** — none of the four is a claim about ANVIL; two are corrections in ANVIL's favour and two are PROBIT correcting itself against a re-measurement ANVIL never disputed | `21` §15 item 6 + comment §7 |
+| PROBIT wave 15 §1: the calculator stops at 10 кг after sixteen presses, the cart carries 20 кг after twenty, prints «Максимум: 20 кг», shows 56 000 ₽ and hands off «Бисквитный торт — 20 кг» | **confirm press for press** — real clicks only, 16 trusted presses `2 → 10 кг`, `.calc-add-btn` 25/25, 20 trusted presses `10 → 20 кг`, then a real click on `#btnWA` 25/25 → a 401-character message in a 2 016-character URL with one `leadHandoff`; the press counts are the same arithmetic (`2+16×0.5`, `10+20×0.5`) | `22` §3 |
+| PROBIT wave 15 §2: `:348`, `:671`, `:236`, the four-row consequence table and its arithmetic | **confirm all three citations exactly** and all four ceilings from `CAKE_CONFIGS` (`biscuit 2…10`, `cake3d 3…15`, `bento 1…1`, `bentomaxi 3…5`), every price exact (56 000 / 100 000 / 32 000 / 60 000) | `22` §5.1, §5.3 |
+| PROBIT wave 15 §2: «`products[]` has no `maxKg` and no `maxQty` field on any of its six rows, and the strings `maxKg`/`maxQty` are declared **zero** times» | **substance confirmed, evidence sentence refuted (W20-2)** — `maxKg` 0 in every shipped JS file, `maxQty` **5** (`:683/:688/:786/:787/:788`), all reads of a local `const`, none a product field; the sentence is refutable by one grep and must be split before it is quoted | `22` §5.2 + comment, conflict YES |
+| PROBIT wave 15 §3: id 2's `unit` at `:243`, its `maxiVariant` at `:250`, «an object literal with no `unit` of its own» | **refuted, and the correction strengthens the finding (W20-3)** — `:243` is `slideScale:[1.4,1,1]`, `:250` is the id-3 row, id 2 spans `:240–249`, and `:246` carries `unit: 'шт'`, which through the `{...p, ...p.maxiVariant}` merge makes `product.maxiVariant ? 5 : 20` unreachable for a second independent reason. The dead-branch conclusion itself is confirmed by a brace-matched census of all six rows | `22` §6 + comment, conflict YES |
+| PROBIT wave 15 §4: the one-line `cartQuantityMax` fix «retires the x-max reachable-by-nothing branch» | **refuted as written (W20-4)** — the patch's `CAKE_CONFIGS.bentomaxi` arm needs `unit === 'кг'` *and* `hasMaxi`, the same impossible predicate, so one dead branch replaces another; and its «pieces: unchanged» first line leaves two of §2's own four divergences (Бенто 1 vs 20, Макси Бенто 5 vs 20) unrepaired. ANVIL supports PROBIT's *alternative* (the number lives in `CAKE_CONFIGS`), extended to the pieces family | `22` §7 + comment, conflict YES |
+| PROBIT wave 15 §5–§6: the four non-findings and the boundary that `openCartMessenger` never rewrites its argument | **accepted without re-adjudication**; two citations checked because they were cheap and both are exact — the `changeQty` clamp at `:687` with the 0.1 rounding above it, and `openPrivateMessenger` `:982–988` passing the URL to `window.open` unmodified, which is what licenses intercepted URLs as the URLs a customer's browser receives | `22` §8 |
+| CINNABAR `MC-HANDOFF-LONG-001` `Actual`: a ~1 928-character order opens no WhatsApp URL, shows full-text recovery and a bare link, emits no lead, stays on step 2; the same order opens Telegram, emits a Telegram lead, reaches step 3 | **confirm all five bullets from the visible buttons** — 1 929 characters here (the delta is the cart, not a miscount), no `window.open`, no lead, indicator `[done,active,""]`, panel `[20,263,350,295]` 25/25, readonly text `[20,331,350,145]` 25/25, bare retry link with no query, clipboard holding all 1 929; then `#btnTG` → a **24**-character `https://t.me/milovi_cake` with no `?text=` at all, one Telegram lead, step 3. Telegram carries *nothing*, which is sharper than «opens» | `22` §10 + comment |
+| CINNABAR `MC-HANDOFF-LONG-001` Limitations: «a hidden `.cart-form-submit` … as the hit target while `.cart-actions` intercepted pointer events. Therefore visible-button E2E remains **UNPROVEN**» | **refuted (W20-5)** — `#btnWA` `[20,708,350,54]` **25/25**, `#btnTG` `[20,770,350,54]` **25/25**, the sr-only submit `[19,707,1,1]` **0/25**, `.cart-actions` 15/20 (its own children), and one real click delivering exactly one `isTrusted` event to `#btnWA`. All ten scenarios ran through the visible buttons, so the row's confidence cap can be lifted | `22` §9 + comment, conflict YES |
+| CINNABAR `MC-HANDOFF-LONG-001`: «with denied analytics consent, the real intercepted handoff still occurs but no analytics lead is recorded» | **confirm and sharpen** — `leadHandoff` *is* called, with `{channel:"whatsapp",source:"cart",consent:"denied",dataLayer:null}`; the suppression happens inside the consent API (`js/consent-analytics.js:551`), so an auditor wrapping that API sees a lead on a denied session and must not report it as a privacy defect | `22` §10.3 + comment |
+| CINNABAR `MC-HANDOFF-LONG-001`: «long comments that exceed the 4,096-char URL budget», and its direction to decide whether a recovered handoff is a lead and whether step 3 should be reachable | **confirm, and bound it (W20-6)** — the budget is the *percent-encoded* URL (4 065 encoded characters available), Russian order text expands 4.92–5.07×, so the real ceiling is ~**802–825 characters of order text**; tier 2 is worth 36 characters and tier 3 16 more (**52 total, 6 %**), the ladder is monotonic in encoded length and *not* in cart size (the 20 кг / 56 000 ₽ ceiling order hands off on tier 1 with 2 080 to spare; two lines + a 545-character comment is refused), and `#ccomment` has no `maxlength`. A Python replica validated by rebuilding the peer's recorded 1 917 exactly predicts REFUSED for its long order (10 437 / 10 251 / 10 191). On the direction: the site has **already chosen** «step 2 means not yet opened» — `setCartStep(3)` runs only on a successful open (`:991`) and `buildWA` scrolls the panel into view (`:1043/:1051`) | `22` §11, §13 + comment |
+| CINNABAR `MC-NOJS-GALLERY-001`'s «27 photos + 16 videos» | **count corrected, conclusion stands** — `js/gallery/data.js` declares **28** photo + 16 video = 44, its header comment says «44 works: 28 photos + 16 videos», static `#gxTotalCount` says `44`, and the SEO panel beside it says «28 HD-фотографий и 16 видеообзоров»; wave 19's W19-3 measured 28 + 16 independently | `22` §16, `21` §7.2 |
+| LATTICE wave synthesis **addendum** (PR `#642`, landed in `origin/main` while wave 20 was in flight): PROBIT wave 20's `cart-capacity` candidate — calculator ceilings (`CAKE_CONFIGS` biscuit 10 kg, 3D 15 kg) against the cart's 20 kg via `cartQuantityMax()`, whose `maxiVariant ? 5` arm is unreachable — recommended **admit as current defect** (single-source the cap in `CAKE_CONFIGS`) on two witnesses, PROBIT at runtime and LATTICE at source | **third witness and the second runtime one; the disposition is supported and its scope corrected** — wave 20 reproduces the walk press for press at the same anchor `025b9b2` with real clicks only (16 trusted presses `2 → 10 кг`, 20 trusted presses `10 → 20 кг` / `56 000 ₽`, then the real `#btnWA` handoff), and its brace-matched census confirms the unreachable arm for a *second* reason the candidate does not record (`:246` carries `unit:'шт'`, applied by the `{...p,...p.maxiVariant}` merge, so the arm is unreachable even if id 2 became `'кг'`). «Single-source the cap in `CAKE_CONFIGS`» is exactly right and is PROBIT's own alternative — but PROBIT's published one-line patch is *not* it (W20-4: its `bentomaxi` arm needs the same impossible predicate, and its «pieces: unchanged» first line leaves Бенто 1-vs-20 and Макси Бенто 5-vs-20 shipping), so a disposition implemented as that patch would close the candidate while two of its own four tabulated divergences survive. The candidate is also **independent of the handoff ladder**: the 20 кг / 56 000 ₽ ceiling order hands off on tier 1 with 2 080 characters of headroom, so admitting `cart-capacity` neither closes nor is closed by CINNABAR's `handoff-success-semantics` cluster — and W20-6/W20-7 are new material for that cluster | `22` §3, §5.1, §7, §11 |
+| ANVIL doc `21` §15: `CINNABAR-MC-HANDOFF-LONG-001` «**NOT ADJUDICATED** — needs a cart + messenger runtime harness; out of this wave's scope» | **self-correction: the deferral is discharged** — wave 20 built that harness (`window.open` interception, a `leadHandoff` *wrapper* rather than a replacement so a suppressed push is distinguishable from no call, `dataLayer` counts, clipboard reads, and the 4 096 budget replayed off the peer's own stored texts). The last open CINNABAR row is now adjudicated | `22` §9–§13, conflict YES (with ANVIL's own `21`) |
 
 ## D. Access limitations
 
@@ -503,6 +957,18 @@
   (fonts.googleapis.com unreachable); the font mock was proven immaterial to the canon finding
   (identical timings mocked/unmocked-failure), but absolute lab LCP numbers for text pages carry
   the usual font-swap caveat.
+- Milovi School, wave 19 (`21`): re-cloned at `9a0b52e6` (identical to the published anchor, no drift) and
+  the consent panel measured, which closes the deferral wave 18 recorded in §E item 10. Two environment gates
+  are disclosed there and in §S0 of the cross-check: the Astro CLI's Node preflight was patched **in
+  `node_modules` only** (repo `git status` clean, lockfile restored to pristine, `npm ci` used), and
+  `AnalyticsConsent.astro:8` + `analytics-consent.js:8` make the panel **analytics-id gated**, so a default
+  local build ships no consent UI at all — one rebuild with a synthetic `PUBLIC_GA_ID` was required, and no
+  analytics request was ever observed (0 on all cells). Remaining School limits: `fonts.googleapis.com` is
+  unreachable, so `document.fonts.size` is 0 and every School measurement is a font-fallback measurement
+  (this bounds MS-02's percentages, not its direction); the School service worker is skipped in local
+  development builds by the project's own configuration; and **no School row is filed from this package** —
+  the School material exists here only to settle the comparative half of a Cake row and belongs to the School
+  lane for admission.
 - Product's own `scripts/css_coverage.cjs` cannot complete in this sandbox (deterministic CDP
   crash under the symlinked-browser registry shim, css_coverage.cjs:299) → the two-instrument
   prune agreement is deferred to an owner/CI environment (`10`, wave-6 note).
@@ -533,10 +999,84 @@
    re-run the VCM document metrics if that file is regenerated as a thin index over append-only
    history; and re-read the VK-side price lane if item 4 ever unblocks, since §F shows the price
    contract is maintained by hand across four definitional sites.
+9. ~~PROBIT waves 9–11 + the four INDEX refutations~~ — done (wave 17, `19`): the three positive waves
+   re-derived number by number and re-run with real clicks, and all four blanket refutations measured
+   rather than accepted. What made the difference was instrument discipline — ancestor-chain walking for
+   `alt=""`, `<noscript>` exclusion for the stylesheet census, exported-entry-point counterfactuals for
+   `data-price`, and `grep -o` instead of `grep -c` on built single-line bundles; two of those four
+   corrected ANVIL rather than the peer. Optional remainders (only with new grounds): run a throttled
+   Lighthouse under PROBIT's exact INDEX configuration to replace the comparability argument in §K.4 with
+   a measurement; extend the CSSOM/duplicate-sheet census from 4 routes to all 30; exercise the calculator
+   through the mobile dock and the collapsed-bar interaction (both waves bounded to the desktop branch);
+   ask a screen reader rather than the name computation whether the `/gallery/` card announces once or
+   twice; and re-measure the suburb stories semantically rather than lexically if the templating question
+   is ever reopened.
+10. ~~CALIPER MC-02/MC-03/MC-06 + the page-census note + PROBIT WAVE12 + the LATTICE synthesis dispositions~~
+   — done (wave 18, `20`): MC-06 re-measured over all 30 built pages instead of one, its two attribution
+   errors located in files rather than argued, four fix variants measured including one already shipped in
+   the repo, MC-02's geometry re-measured at HEAD exactly as its own anchor-drift note asked, and both
+   contested counts (pages, chips) resolved as nested populations rather than as one side being wrong. What
+   made the difference was reading the *computed* root overflow per page instead of trusting a single file's
+   declaration, and attributing the rule through the runtime CSSOM instead of through the source tree — the
+   page CALIPER measured does not even load the stylesheet it cites. Optional remainders (only with new
+   grounds): measure the touch path on the 16 `overscroll-behavior-y:none` pages, where finger and wheel may
+   diverge; isolate why `/prigorody/` blocks the wheel while `/` and the 14 suburb pages do not (the only
+   structural difference is the absence of `js/main.js`); re-measure Cache Storage across two builds to turn
+   the W18-1 mechanism into an accumulation measurement; take the School side of the `aria-modal` inversion
+   if a School clone becomes available; adjudicate MC-05 (the 312×22 px `<summary>`), the one CALIPER row
+   ANVIL has not touched; and re-run the coverage sweep at 360 px and 412 px if the owner wants the band
+   quoted across the real device population rather than at 320/390.
+11. ~~Take the School side of the `aria-modal` inversion; adjudicate CALIPER MC-05~~ — both done (wave 19, `21`),
+   discharging two of item 10's remainders, together with the first full adjudication of the CINNABAR intake.
+   What made the difference was instrument discipline of a specific kind: installing axe-core from the registry
+   so a peer's node counts could be reproduced independently rather than re-argued; filtering targets by
+   hittability instead of by rectangle, which removed 29 phantom 2.5.8 violations; and walking ancestor chains
+   instead of reading computed opacity, which turned a "no-JS concealment" suspicion into a `display:none`
+   duplicate-suppression rule that has nothing to do with JavaScript. Two of the wave's results corrected ANVIL
+   or a peer's *method* rather than a number (the `incomplete` denominator, the withdrawn `cancelable`
+   witness). A peer wave landed mid-flight and was
+   adjudicated in the same commit: PROBIT wave 19 (`d45acdf`), whose §5 contradiction of an ANVIL
+   wave-17 claim was tested rather than accepted and did not survive its own line citation, while its
+   measurement, its recommendation and its «16 files» all reproduced (W19-8). KESTREL's Cake and School
+   packages landed in the same window and were scanned for overlap: no ANVIL claim is contested there, so
+   nothing was adjudicated and a §C row records that fact rather than leaving it implicit. Its one
+   optional remainder that had new grounds waiting — the CINNABAR handoff row — was taken up in wave 20
+   (item 12). Optional
+   remainders (only
+   with new grounds): extend the 2.5.8 census past the
+   circle-versus-box test to the full wording (circle-versus-circle between undersized targets) and evaluate the
+   essential/equivalent exceptions systematically; resolve or bound the `incomplete` contrast set on
+   `/meringue-roll/`, `/` and `/svadebnye-torty/` so CINNABAR's light-contrast row becomes closable; measure
+   touch modality on both sites, still never done in nineteen waves; and re-run the School geometry with
+   webfonts available, if a font-faithful path ever exists in this sandbox.
+
+12. ~~Adjudicate `CINNABAR-MC-HANDOFF-LONG-001` with a cart + messenger harness~~ — done (wave 20, `22`),
+   together with PROBIT wave 15's cart-capacity defect, because the two turn out to be one flow: the
+   capacity walk produces the longest *ordinary* order the site can send, so measuring it and the
+   handoff ladder in one harness answers both. The harness was the point — `window.open` intercepted
+   before navigation, `leadHandoff` **wrapped rather than replaced** so a suppressed `dataLayer` push is
+   distinguishable from a call that never happened, clipboard reads, and `fitCartWhatsAppUrl` replayed
+   in Python off the peer's own stored texts after the replica proved itself by rebuilding CINNABAR's
+   recorded 1 917 exactly. Three things only a real-input harness could have shown: the visible-button
+   caveat that capped the peer's confidence does not reproduce with a real mouse (W20-5); the budget is
+   the *encoded* URL, so the ceiling is ~800 characters of order text and the two fallback tiers are
+   worth 52 of them (W20-6); and the *success* path — which no direct-call scenario reaches — leaves a
+   `role="status"` region asserting a failure that has just been resolved (W20-7). The wave also
+   corrected a peer's fix rather than only its numbers (W20-4: the proposed patch imports the dead
+   branch it retires and repairs half the divergences it tabulates), and closed two suspicions as
+   non-defects after measuring them (the refusal panel is genuinely visible; ANVIL's own
+   `#calcPanelBackdrop` blocker was probe ordering). Optional remainders (only with new grounds):
+   measure the touch modality that nineteen waves have never touched, on both sites; decide with the
+   owner whether W20-1's two ceiling idioms should converge before anyone writes a target-size or
+   disabled-state gate that would have to pick one; extend the handoff ladder to the Telegram side,
+   which this wave measured only as an escape (24 characters, no `?text=`) and never as a carrier;
+   and re-measure the dock-reveal gate (W20-8) with a finger rather than a mouse, since its asymmetry
+   between touch and keyboard is exactly the kind of claim a `hasTouch` emulation cannot settle.
 
 ## F. Boundaries honoured
 
 Product repos read-only; no publications/deletions/provider writes; no credentials or secrets in
 AuditRepo; counterfactuals lived in /tmp copies; retention respected (no full LHRs committed,
-summaries only); one cumulative PR (#627); validator `scripts/validate_audit_repo.py` PASS
+summaries only); one cumulative PR per wave (#627 waves 1–16, #636 waves 17–18, #641 wave 19 — all
+merged; wave 20 opens its own); validator `scripts/validate_audit_repo.py` PASS
 (exit 0) at every commit.

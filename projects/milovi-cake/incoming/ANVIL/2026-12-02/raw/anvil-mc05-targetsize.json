@@ -1,0 +1,2371 @@
+{
+  "generated": "2026-12-03T03:10:39.994Z",
+  "base": "http://localhost:8080",
+  "viewport": "390x844 isMobile hasTouch",
+  "rule": "WCAG 2.5.8 Target Size (Minimum): 24x24 CSS px, with the spacing exception tested as a 24px-diameter circle at the target centre vs every other target rect",
+  "routes": 31,
+  "runs": [
+    {
+      "route": "/",
+      "themeAttr": "light",
+      "tapMin": "44px",
+      "targetTotal": 150,
+      "summaryTotal": 0,
+      "smallCount": 15,
+      "smallWithSpacingFail": 0,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "hero-trust-badge",
+          "txt": "4.8",
+          "w": 84.3,
+          "h": 19,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "hero-trust-badge",
+          "txt": "4.7",
+          "w": 98.3,
+          "h": 19,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "О кондитере",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Доставка и оплата",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Отзывы",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт СПб",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Торт с доставкой",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Торт на день рождения",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Бенто",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Детские",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/bento-torty/",
+      "themeAttr": "light",
+      "tapMin": null,
+      "targetTotal": 27,
+      "summaryTotal": 5,
+      "smallCount": 1,
+      "smallWithSpacingFail": 0,
+      "summaries": [
+        {
+          "txt": "Сколько весит бенто-торт?",
+          "w": 342,
+          "h": 28,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Можно сделать любую надпись или мем на бенто",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Какие начинки доступны для бенто?",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Можно ли заказать бенто-торт срочно день в д",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Можно заказать бенто с доставкой или самовыв",
+          "w": 342,
+          "h": 84,
+          "belowMin": false,
+          "spacingHits": []
+        }
+      ],
+      "smallest": [
+        {
+          "tag": "BUTTON",
+          "cls": "mc-consent-trigger",
+          "txt": "Настройки конфиденциальности",
+          "w": 176,
+          "h": 23.2,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/call/",
+      "themeAttr": "light",
+      "tapMin": null,
+      "targetTotal": 2,
+      "summaryTotal": 0,
+      "smallCount": 1,
+      "smallWithSpacingFail": 0,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "← На главную",
+          "w": 84.7,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/certificates/",
+      "themeAttr": "light",
+      "tapMin": null,
+      "targetTotal": 23,
+      "summaryTotal": 0,
+      "smallCount": 14,
+      "smallWithSpacingFail": 12,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "header-back",
+          "txt": "На главную",
+          "w": 111,
+          "h": 18,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Milovi Cake",
+          "w": 62.3,
+          "h": 16,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Patisserie Russe",
+          "w": 104,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "О кондитере",
+          "w": 69,
+          "h": 18,
+          "hits": 2
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт СПб",
+          "w": 96,
+          "h": 18,
+          "hits": 2
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Бенто-торты",
+          "w": 59,
+          "h": 18,
+          "hits": 2
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Детские торты",
+          "w": 76,
+          "h": 18,
+          "hits": 2
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Свадебные торты",
+          "w": 94,
+          "h": 18,
+          "hits": 3
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Торт на день рождения",
+          "w": 132,
+          "h": 18,
+          "hits": 4
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Меренговый рулет",
+          "w": 102,
+          "h": 18,
+          "hits": 1
+        }
+      ]
+    },
+    {
+      "route": "/detskie-torty/",
+      "themeAttr": "light",
+      "tapMin": null,
+      "targetTotal": 27,
+      "summaryTotal": 5,
+      "smallCount": 1,
+      "smallWithSpacingFail": 0,
+      "summaries": [
+        {
+          "txt": "Какие начинки лучше для детского торта на 1 ",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Можно ли заказать детский торт с фигурками?",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Можно сделать торт с индивидуальным тематиче",
+          "w": 342,
+          "h": 84,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "За сколько дней заказывать детский торт?",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Доставляете детские торты по Санкт-Петербург",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        }
+      ],
+      "smallest": [
+        {
+          "tag": "BUTTON",
+          "cls": "mc-consent-trigger",
+          "txt": "Настройки конфиденциальности",
+          "w": 176,
+          "h": 23.2,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/dostavka-i-oplata/",
+      "themeAttr": "light",
+      "tapMin": null,
+      "targetTotal": 25,
+      "summaryTotal": 4,
+      "smallCount": 1,
+      "smallWithSpacingFail": 0,
+      "summaries": [
+        {
+          "txt": "Сколько стоит доставка торта по СПб?",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Доставляете ли в пригороды?",
+          "w": 342,
+          "h": 28,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Есть ли самовывоз?",
+          "w": 342,
+          "h": 28,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Когда оплачивать заказ?",
+          "w": 342,
+          "h": 28,
+          "belowMin": false,
+          "spacingHits": []
+        }
+      ],
+      "smallest": [
+        {
+          "tag": "BUTTON",
+          "cls": "mc-consent-trigger",
+          "txt": "Настройки конфиденциальности",
+          "w": 176,
+          "h": 23.2,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/gallery/",
+      "themeAttr": "light",
+      "tapMin": null,
+      "targetTotal": 76,
+      "summaryTotal": 0,
+      "smallCount": 8,
+      "smallWithSpacingFail": 2,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "gx-back-link",
+          "txt": "На главную",
+          "w": 113.6,
+          "h": 14,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "свадебные торты",
+          "w": 120.3,
+          "h": 16,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "детские и 3D-торты",
+          "w": 137.3,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "меренговые рулеты",
+          "w": 137.5,
+          "h": 16,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "бережную доставку по СПб",
+          "w": 189.7,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "пригороды Ленинградской области",
+          "w": 245.8,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "gx-footer-link",
+          "txt": "Telegram",
+          "w": 70,
+          "h": 13,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "gx-footer-link",
+          "txt": "+7 911 903‑88‑86",
+          "w": 122.3,
+          "h": 13,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/meringue-roll/",
+      "themeAttr": "light",
+      "tapMin": null,
+      "targetTotal": 67,
+      "summaryTotal": 5,
+      "smallCount": 21,
+      "smallWithSpacingFail": 0,
+      "summaries": [
+        {
+          "txt": "Сколько стоит меренговый рулет на заказ в Са",
+          "w": 312,
+          "h": 44,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Из чего сделан меренговый рулет Milovi Cake?",
+          "w": 312,
+          "h": 44,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Как заказать меренговый рулет с доставкой по",
+          "w": 312,
+          "h": 44,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Сколько хранится меренговый рулет?",
+          "w": 312,
+          "h": 22,
+          "belowMin": true,
+          "spacingHits": []
+        },
+        {
+          "txt": "Есть ли доставка меренгового рулета в пригор",
+          "w": 312,
+          "h": 44,
+          "belowMin": false,
+          "spacingHits": []
+        }
+      ],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Главная",
+          "w": 59.3,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "SUMMARY",
+          "cls": "",
+          "txt": "Сколько хранится меренговый рулет?",
+          "w": 312,
+          "h": 22,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Спросите в WhatsApp",
+          "w": 122,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Главная",
+          "w": 350,
+          "h": 19.5,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт в СПб",
+          "w": 350,
+          "h": 19.5,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Бенто-торты",
+          "w": 350,
+          "h": 19.5,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Детские торты",
+          "w": 350,
+          "h": 19.5,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Свадебные торты",
+          "w": 350,
+          "h": 19.5,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Галерея работ",
+          "w": 350,
+          "h": 19.5,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "О кондитере",
+          "w": 350,
+          "h": 19.5,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/o-konditere/",
+      "themeAttr": "light",
+      "tapMin": null,
+      "targetTotal": 32,
+      "summaryTotal": 4,
+      "smallCount": 6,
+      "smallWithSpacingFail": 1,
+      "summaries": [
+        {
+          "txt": "Где находится кондитерская Milovi Cake в Сан",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Какие ингредиенты использует кондитер Виктор",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Оформляются ли официальные чеки для частных ",
+          "w": 342,
+          "h": 84,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Связана ли библиотека Patisserie Russe (fren",
+          "w": 342,
+          "h": 84,
+          "belowMin": false,
+          "spacingHits": []
+        }
+      ],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "о проекте",
+          "w": 57,
+          "h": 21,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Отзывы",
+          "w": 53,
+          "h": 23,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Сертификаты",
+          "w": 91,
+          "h": 23,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Patisserie Russe (french.milovicake.ru)",
+          "w": 259,
+          "h": 23,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "milovicake.ru",
+          "w": 85,
+          "h": 23,
+          "hits": 0
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "mc-consent-trigger",
+          "txt": "Настройки конфиденциальности",
+          "w": 176,
+          "h": 23.2,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/otzyvy/",
+      "themeAttr": "light",
+      "tapMin": null,
+      "targetTotal": 26,
+      "summaryTotal": 3,
+      "smallCount": 2,
+      "smallWithSpacingFail": 0,
+      "summaries": [
+        {
+          "txt": "Где проверить независимые отзывы о кондитерс",
+          "w": 342,
+          "h": 84,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Присылаете ли вы фотографию готового торта п",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Какие десерты можно заказать в Milovi Cake?",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        }
+      ],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "открыть отзывы на Яндекс Картах",
+          "w": 235,
+          "h": 23,
+          "hits": 0
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "mc-consent-trigger",
+          "txt": "Настройки конфиденциальности",
+          "w": 176,
+          "h": 23.2,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/",
+      "themeAttr": "light",
+      "tapMin": "44px",
+      "targetTotal": 37,
+      "summaryTotal": 4,
+      "smallCount": 1,
+      "smallWithSpacingFail": 0,
+      "summaries": [
+        {
+          "txt": "В какие пригороды Санкт-Петербурга вы достав",
+          "w": 308,
+          "h": 44,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Сколько стоит доставка торта в пригород СПб?",
+          "w": 308,
+          "h": 44,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Как быстро можно заказать торт с доставкой в",
+          "w": 308,
+          "h": 44,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Какие десерты доставляются в пригороды?",
+          "w": 308,
+          "h": 44,
+          "belowMin": false,
+          "spacingHits": []
+        }
+      ],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "← На главную",
+          "w": 84.7,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/privacy/",
+      "themeAttr": "light",
+      "tapMin": null,
+      "targetTotal": 10,
+      "summaryTotal": 0,
+      "smallCount": 9,
+      "smallWithSpacingFail": 0,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "privacy-page__back",
+          "txt": "← Вернуться на сайт",
+          "w": 175.3,
+          "h": 19,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "+7 911 903 88 86",
+          "w": 154.8,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Telegram",
+          "w": 77.9,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Главная",
+          "w": 73.4,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "О кондитере",
+          "w": 115,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Сертификаты",
+          "w": 123.7,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Доставка и оплата",
+          "w": 169,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Отзывы",
+          "w": 69.2,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт СПб",
+          "w": 168.3,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/svadebnye-torty/",
+      "themeAttr": "light",
+      "tapMin": null,
+      "targetTotal": 50,
+      "summaryTotal": 7,
+      "smallCount": 0,
+      "smallWithSpacingFail": 0,
+      "summaries": [
+        {
+          "txt": "",
+          "w": 44,
+          "h": 44,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "За сколько времени заказывать свадебный торт",
+          "w": 342,
+          "h": 72,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Как рассчитать вес свадебного торта?",
+          "w": 342,
+          "h": 72,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Можно сделать торт под стиль свадьбы?",
+          "w": 342,
+          "h": 72,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Можно ли заказать дегустационный сет начинок",
+          "w": 342,
+          "h": 100,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Доставляете торт к ресторану?",
+          "w": 342,
+          "h": 44,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Что нужно прислать для расчёта свадебного то",
+          "w": 342,
+          "h": 72,
+          "belowMin": false,
+          "spacingHits": []
+        }
+      ],
+      "smallest": []
+    },
+    {
+      "route": "/tort-na-den-rozhdeniya/",
+      "themeAttr": "light",
+      "tapMin": null,
+      "targetTotal": 27,
+      "summaryTotal": 5,
+      "smallCount": 1,
+      "smallWithSpacingFail": 0,
+      "summaries": [
+        {
+          "txt": "Какой торт лучше заказать на день рождения и",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Как рассчитать вес торта по количеству госте",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Можно сделать надпись, торт с сюрпризом или ",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Доставляете ли торт на день рождения на дом ",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Можно заказать торт на день рождения срочно?",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        }
+      ],
+      "smallest": [
+        {
+          "tag": "BUTTON",
+          "cls": "mc-consent-trigger",
+          "txt": "Настройки конфиденциальности",
+          "w": 176,
+          "h": 23.2,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/tort-s-dostavkoy/",
+      "themeAttr": "light",
+      "tapMin": null,
+      "targetTotal": 26,
+      "summaryTotal": 4,
+      "smallCount": 1,
+      "smallWithSpacingFail": 0,
+      "summaries": [
+        {
+          "txt": "Как заказать торт с доставкой на дом в СПб?",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Сколько стоит доставка по Санкт-Петербургу?",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "В какие пригороды СПб и районы Ленобласти вы",
+          "w": 342,
+          "h": 84,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Как упакован торт при доставке и можно ли от",
+          "w": 342,
+          "h": 84,
+          "belowMin": false,
+          "spacingHits": []
+        }
+      ],
+      "smallest": [
+        {
+          "tag": "BUTTON",
+          "cls": "mc-consent-trigger",
+          "txt": "Настройки конфиденциальности",
+          "w": 176,
+          "h": 23.2,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/zakazat-tort-spb/",
+      "themeAttr": "light",
+      "tapMin": null,
+      "targetTotal": 26,
+      "summaryTotal": 5,
+      "smallCount": 1,
+      "smallWithSpacingFail": 0,
+      "summaries": [
+        {
+          "txt": "Сколько стоит заказать торт в СПб?",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Какие начинки можно выбрать для торта на зак",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Можно заказать торт с доставкой на дом или с",
+          "w": 342,
+          "h": 84,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "За сколько дней лучше оформлять заказ?",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        },
+        {
+          "txt": "Как быстро рассчитать стоимость торта?",
+          "w": 342,
+          "h": 56,
+          "belowMin": false,
+          "spacingHits": []
+        }
+      ],
+      "smallest": [
+        {
+          "tag": "BUTTON",
+          "cls": "mc-consent-trigger",
+          "txt": "Настройки конфиденциальности",
+          "w": 176,
+          "h": 23.2,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/404.html",
+      "themeAttr": "light",
+      "tapMin": null,
+      "targetTotal": 10,
+      "summaryTotal": 0,
+      "smallCount": 0,
+      "smallWithSpacingFail": 0,
+      "summaries": [],
+      "smallest": []
+    },
+    {
+      "route": "/prigorody/gatchina/",
+      "themeAttr": "light",
+      "tapMin": "44px",
+      "targetTotal": 140,
+      "summaryTotal": 0,
+      "smallCount": 22,
+      "smallWithSpacingFail": 1,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Milovi Cake",
+          "w": 58.8,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Пригороды",
+          "w": 60,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "meringue-promo__link",
+          "txt": "пирожное Павлова",
+          "w": 131.1,
+          "h": 21,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Каталог",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Начинки",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Отзывы",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Контакты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт СПб",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Торт с доставкой",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Бенто-торты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/kolpino/",
+      "themeAttr": "light",
+      "tapMin": "44px",
+      "targetTotal": 140,
+      "summaryTotal": 0,
+      "smallCount": 22,
+      "smallWithSpacingFail": 1,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Milovi Cake",
+          "w": 58.8,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Пригороды",
+          "w": 60,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "meringue-promo__link",
+          "txt": "пирожное Павлова",
+          "w": 131.1,
+          "h": 21,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Каталог",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Начинки",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Отзывы",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Контакты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт СПб",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Торт с доставкой",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Бенто-торты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/krasnoe-selo/",
+      "themeAttr": "light",
+      "tapMin": "44px",
+      "targetTotal": 140,
+      "summaryTotal": 0,
+      "smallCount": 22,
+      "smallWithSpacingFail": 1,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Milovi Cake",
+          "w": 58.8,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Пригороды",
+          "w": 60,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "meringue-promo__link",
+          "txt": "пирожное Павлова",
+          "w": 131.1,
+          "h": 21,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Каталог",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Начинки",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Отзывы",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Контакты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт СПб",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Торт с доставкой",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Бенто-торты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/kronshtadt/",
+      "themeAttr": "light",
+      "tapMin": "44px",
+      "targetTotal": 139,
+      "summaryTotal": 0,
+      "smallCount": 22,
+      "smallWithSpacingFail": 1,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Milovi Cake",
+          "w": 58.8,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Пригороды",
+          "w": 60,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "meringue-promo__link",
+          "txt": "пирожное Павлова",
+          "w": 131.1,
+          "h": 21,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Каталог",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Начинки",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Отзывы",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Контакты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт СПб",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Торт с доставкой",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Бенто-торты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/kudrovo/",
+      "themeAttr": "light",
+      "tapMin": "44px",
+      "targetTotal": 139,
+      "summaryTotal": 0,
+      "smallCount": 22,
+      "smallWithSpacingFail": 1,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Milovi Cake",
+          "w": 58.8,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Пригороды",
+          "w": 60,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "meringue-promo__link",
+          "txt": "пирожное Павлова",
+          "w": 131.1,
+          "h": 21,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Каталог",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Начинки",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Отзывы",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Контакты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт СПб",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Торт с доставкой",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Бенто-торты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/lomonosov/",
+      "themeAttr": "light",
+      "tapMin": "44px",
+      "targetTotal": 139,
+      "summaryTotal": 0,
+      "smallCount": 22,
+      "smallWithSpacingFail": 1,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Milovi Cake",
+          "w": 58.8,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Пригороды",
+          "w": 60,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "meringue-promo__link",
+          "txt": "пирожное Павлова",
+          "w": 131.1,
+          "h": 21,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Каталог",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Начинки",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Отзывы",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Контакты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт СПб",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Торт с доставкой",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Бенто-торты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/murino/",
+      "themeAttr": "light",
+      "tapMin": "44px",
+      "targetTotal": 138,
+      "summaryTotal": 0,
+      "smallCount": 22,
+      "smallWithSpacingFail": 1,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Milovi Cake",
+          "w": 58.8,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Пригороды",
+          "w": 60,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "meringue-promo__link",
+          "txt": "пирожное Павлова",
+          "w": 131.1,
+          "h": 21,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Каталог",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Начинки",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Отзывы",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Контакты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт СПб",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Торт с доставкой",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Бенто-торты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/pavlovsk/",
+      "themeAttr": "light",
+      "tapMin": "44px",
+      "targetTotal": 139,
+      "summaryTotal": 0,
+      "smallCount": 22,
+      "smallWithSpacingFail": 1,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Milovi Cake",
+          "w": 58.8,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Пригороды",
+          "w": 60,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "meringue-promo__link",
+          "txt": "пирожное Павлова",
+          "w": 131.1,
+          "h": 21,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Каталог",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Начинки",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Отзывы",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Контакты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт СПб",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Торт с доставкой",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Бенто-торты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/peterhof/",
+      "themeAttr": "light",
+      "tapMin": "44px",
+      "targetTotal": 139,
+      "summaryTotal": 0,
+      "smallCount": 22,
+      "smallWithSpacingFail": 1,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Milovi Cake",
+          "w": 58.8,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Пригороды",
+          "w": 60,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "meringue-promo__link",
+          "txt": "пирожное Павлова",
+          "w": 131.1,
+          "h": 21,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Каталог",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Начинки",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Отзывы",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Контакты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт СПб",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Торт с доставкой",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Бенто-торты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/pushkin/",
+      "themeAttr": "light",
+      "tapMin": "44px",
+      "targetTotal": 140,
+      "summaryTotal": 0,
+      "smallCount": 22,
+      "smallWithSpacingFail": 1,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Milovi Cake",
+          "w": 58.8,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Пригороды",
+          "w": 60,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "meringue-promo__link",
+          "txt": "пирожное Павлова",
+          "w": 131.1,
+          "h": 21,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Каталог",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Начинки",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Отзывы",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Контакты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт СПб",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Торт с доставкой",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Бенто-торты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/sestroretsk/",
+      "themeAttr": "light",
+      "tapMin": "44px",
+      "targetTotal": 139,
+      "summaryTotal": 0,
+      "smallCount": 22,
+      "smallWithSpacingFail": 1,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Milovi Cake",
+          "w": 58.8,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Пригороды",
+          "w": 60,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "meringue-promo__link",
+          "txt": "пирожное Павлова",
+          "w": 131.1,
+          "h": 21,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Каталог",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Начинки",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Отзывы",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Контакты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт СПб",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Торт с доставкой",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Бенто-торты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/shushary/",
+      "themeAttr": "light",
+      "tapMin": "44px",
+      "targetTotal": 139,
+      "summaryTotal": 0,
+      "smallCount": 22,
+      "smallWithSpacingFail": 1,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Milovi Cake",
+          "w": 58.8,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Пригороды",
+          "w": 60,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "meringue-promo__link",
+          "txt": "пирожное Павлова",
+          "w": 131.1,
+          "h": 21,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Каталог",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Начинки",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Отзывы",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Контакты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт СПб",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Торт с доставкой",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Бенто-торты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/tosno/",
+      "themeAttr": "light",
+      "tapMin": "44px",
+      "targetTotal": 139,
+      "summaryTotal": 0,
+      "smallCount": 22,
+      "smallWithSpacingFail": 1,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Milovi Cake",
+          "w": 58.8,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Пригороды",
+          "w": 60,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "meringue-promo__link",
+          "txt": "пирожное Павлова",
+          "w": 131.1,
+          "h": 21,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Каталог",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Начинки",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Отзывы",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Контакты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт СПб",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Торт с доставкой",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Бенто-торты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "route": "/prigorody/vsevolozhsk/",
+      "themeAttr": "light",
+      "tapMin": "44px",
+      "targetTotal": 139,
+      "summaryTotal": 0,
+      "smallCount": 22,
+      "smallWithSpacingFail": 1,
+      "summaries": [],
+      "smallest": [
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Milovi Cake",
+          "w": 58.8,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Пригороды",
+          "w": 60,
+          "h": 16,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "meringue-promo__link",
+          "txt": "пирожное Павлова",
+          "w": 131.1,
+          "h": 21,
+          "hits": 1
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Каталог",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Начинки",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Отзывы",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Контакты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Заказать торт СПб",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Торт с доставкой",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        },
+        {
+          "tag": "A",
+          "cls": "",
+          "txt": "Бенто-торты",
+          "w": 350,
+          "h": 20,
+          "hits": 0
+        }
+      ]
+    }
+  ]
+}

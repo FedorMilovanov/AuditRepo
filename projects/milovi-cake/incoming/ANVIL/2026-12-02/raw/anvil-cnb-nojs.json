@@ -1,0 +1,144 @@
+{
+  "generated": "2026-12-03T03:03:39.992Z",
+  "base": "http://localhost:8080",
+  "javaScriptEnabled": false,
+  "viewport": "390x844 isMobile hasTouch",
+  "runs": [
+    {
+      "route": "/certificates/",
+      "jsAvailable": true,
+      "title": "Сертификаты кондитера | Milovi Cake — Виктория Милованова",
+      "certCards": [
+        {
+          "opacity": "0",
+          "visibility": "visible",
+          "display": "block",
+          "w": 358,
+          "h": 396,
+          "cls": "cert-card featured"
+        },
+        {
+          "opacity": "0",
+          "visibility": "visible",
+          "display": "block",
+          "w": 358,
+          "h": 378,
+          "cls": "cert-card"
+        },
+        {
+          "opacity": "0",
+          "visibility": "visible",
+          "display": "block",
+          "w": 358,
+          "h": 360,
+          "cls": "cert-card"
+        },
+        {
+          "opacity": "0",
+          "visibility": "visible",
+          "display": "block",
+          "w": 358,
+          "h": 386,
+          "cls": "cert-card"
+        },
+        {
+          "opacity": "0",
+          "visibility": "visible",
+          "display": "block",
+          "w": 358,
+          "h": 360,
+          "cls": "cert-card"
+        }
+      ],
+      "certVisible": 0,
+      "certNoscript": 0,
+      "staticLcp": 0,
+      "galleryCards": 0,
+      "gxFiltersChildren": 0,
+      "photoCount": null,
+      "videoCount": null,
+      "gxTotalCount": null,
+      "galleryNoscript": [],
+      "revealHidden": 0,
+      "revealTotal": 0,
+      "bodyTextLen": 2228,
+      "h1": "Пройденные мной школы обучения",
+      "seoCopyMatch": null,
+      "anyText44": false
+    },
+    {
+      "route": "/gallery/",
+      "jsAvailable": true,
+      "title": "Галерея тортов на заказ в СПб — фото и видео | Milovi Cake",
+      "certCards": [],
+      "certVisible": 0,
+      "certNoscript": 1,
+      "staticLcp": 1,
+      "galleryCards": 1,
+      "gxFiltersChildren": 0,
+      "photoCount": "0 фото",
+      "videoCount": "0 видео",
+      "gxTotalCount": "44",
+      "galleryNoscript": [
+        "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css\" integrity=\"sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eXqwNycOr4iF"
+      ],
+      "revealHidden": 0,
+      "revealTotal": 0,
+      "bodyTextLen": 1250,
+      "h1": "Галерея тортов Milovi Cake",
+      "seoCopyMatch": {
+        "photos": "28",
+        "videos": "16",
+        "full": "28 HD-фотографий и 16 видео"
+      },
+      "anyText44": true
+    },
+    {
+      "route": "/",
+      "jsAvailable": true,
+      "title": "Milovi Cake — Торты и десерты на заказ в Санкт-Петербурге",
+      "certCards": [],
+      "certVisible": 0,
+      "certNoscript": 2,
+      "staticLcp": 0,
+      "galleryCards": 0,
+      "gxFiltersChildren": 0,
+      "photoCount": null,
+      "videoCount": null,
+      "gxTotalCount": null,
+      "galleryNoscript": [
+        "<div class=\"container\"><p class=\"section-sub\" style=\"text-align:center;margin-top:14px;\">\n      <a href=\"/gallery/\">Смотреть все работы в галерее →</a></p></div",
+        "<link rel=\"stylesheet\" href=\"/css/fonts-italic.css?v=20261102r01&amp;csh=95f3915037bf\">"
+      ],
+      "revealHidden": 4,
+      "revealTotal": 25,
+      "bodyTextLen": 7056,
+      "h1": "Milovi Cake\n         — частный кондитер в СПб",
+      "seoCopyMatch": null,
+      "anyText44": false
+    },
+    {
+      "route": "/prigorody/gatchina/",
+      "jsAvailable": true,
+      "title": "Торты на заказ в Гатчине — Milovi Cake | Доставка из СПб",
+      "certCards": [],
+      "certVisible": 0,
+      "certNoscript": 1,
+      "staticLcp": 0,
+      "galleryCards": 0,
+      "gxFiltersChildren": 0,
+      "photoCount": null,
+      "videoCount": null,
+      "gxTotalCount": null,
+      "galleryNoscript": [
+        "<link rel=\"stylesheet\" href=\"/css/fonts-italic.css?v=20261102r01&amp;csh=95f3915037bf\">"
+      ],
+      "revealHidden": 4,
+      "revealTotal": 23,
+      "bodyTextLen": 6386,
+      "h1": "Торты на заказ\n        в Гатчине\n        от Milovi Cake",
+      "seoCopyMatch": null,
+      "anyText44": false
+    }
+  ]
+}

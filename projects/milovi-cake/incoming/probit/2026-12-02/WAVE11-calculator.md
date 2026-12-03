@@ -1,5 +1,10 @@
 # PROBIT — Milovi Cake, wave 11: the calculator survives an adversarial pass; one tilde does not
 
+> **PARTLY CORRECTED — see `WAVE14-corrections.md` §2–§5.** The arithmetic, floors, ceilings and cart
+> handoff reproduce exactly, but two claims here are wrong: the calculator consumes `CAKE_CONFIGS`, not
+> `const products` (§2), and the tilde rule is `decorPrice > 0 || 3d || bento || bentomaxi`, so bento is
+> tilded and biscuit-with-decor is tilded (§3). A claim I repeated from `js/main.js:428–435` is withdrawn (§4).
+
 Anchor `Milovi_Cake@025b9b24` (= live). Evidence: `calculator-census.json`. Runtime probe, real clicks.
 
 ### Anchor and evidence
