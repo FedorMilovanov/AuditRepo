@@ -503,6 +503,20 @@ if have_product; then
     fi
 fi
 
+# 32. §AZ: the registry's own policy says editorial-time-is-not-build-time, and
+#     14 of 48 pages publish a dateModified that is, to the second, the committer
+#     timestamp of a service commit — 9 of them a github-actions bot run whose
+#     own clock it wrote back into the article. 34 pages carry human dates, so
+#     the criterion measures provenance rather than asserting it.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/editorial-dates-are-build-times.py") >"$OUT" 2>&1; then
+        pass "editorial-dates-are-build-times (14 of 48 pages dated by a machine instant; 34 human)"
+    else
+        fail "editorial-dates-are-build-times (page heads or history changed — re-read)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

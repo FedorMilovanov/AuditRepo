@@ -2358,7 +2358,7 @@ exit 0
 
 It is structurally and semantically complete. It is not *historically* complete, and no check asks that question. The one that would — `editorial-metadata-freeze-audit.js`, which prints `Approved and projected: N` and `Inconsistent, blocked pending editorial review: N` — requires a production-like `dist/`; in a read-only clone it prints `❌ dist/ missing; build production-like dist first` and **exits 0**.
 
-**§AY5. So what does the reader get?** Every one of the forty-eight routes is served with the `dateModified` its page head carried on 2026-06-12, not the date the owner approved on 2026-09-08. Eight of them carry the *identical* string `2026-07-09T02:34:58+03:00` — across three unrelated series (Gill, hard-texts, pastor-series) — which is not a plausible editorial date but the timestamp of an automated chore commit, `23a52b36b`, «chore: auto-update meta, cache-bust [skip ci]». The registry's own policy field says exactly what that is not allowed to be:
+**§AY5. So what does the reader get?** Every one of the forty-eight routes is served with the `dateModified` its page head carried on 2026-06-12, not the date the owner approved on 2026-09-08. Nine of them carry the *identical* string `2026-07-09T02:34:58+03:00` — across three unrelated series (Gill, hard-texts, pastor-series) — which is not a plausible editorial date but the timestamp of an automated chore commit, «chore: auto-update meta, cache-bust [skip ci]». **§AZ corrects this line twice over:** the count is nine, not eight, and the commit is `27ab9a544`, not `23a52b36b` — I had matched the subject instead of the instant, and `23a52b36b` is the *next* bot run, stamped eleven hours later. §AZ does the resolution properly, by committer timestamp. The registry's own policy field says exactly what that is not allowed to be:
 
 ```json
 {"model": "editorial-time-is-not-build-time",
@@ -2374,3 +2374,63 @@ The policy is written, the decisions are written, the reversal is written, the a
 **§AY8. Reproduce.** `evidence/editorial-decisions-unapplied.txt`. Gate **31** of `evidence/verify-all.sh` (`editorial-decisions-unapplied.py`) counts the ledgers and decisions, matches every decision's `from` snapshot against the registry, runs the applier for real and captures what it throws, and checks what the shipped `--check` reports. Controls: the counts must be the ones described; **not** every decision may apply cleanly (or there is nothing to report); and the approved state must be absent from disk. Two mutations were run and both refuse: an impossible approved count → `control C … BROKEN`, exit 1; a count threshold that cannot hold → `control A` exit 1. `verify-all.sh` **33/33 PASS, 0 skipped**. Product `b3b054c31`, 0 tracked changes.
 
 > **Note on the base.** The environment was recreated twice during this wave. The repository was shallow with two unrelated cut points, which makes `origin/main` look like a single commit and reports a nonsensical ahead-count; `git fetch --unshallow` restores the real figure (**65 ahead, 16 behind**, merge-base `bf26b8f`, exactly as recorded in `evidence/current-base-receipt.txt`). Recorded because a shallow clone can make any distance claim look either alarming or trivial, and neither is a measurement.
+
+## §AZ — Fourteen pages are dated by a bot writing its own clock
+
+**§AZ1. The question §AY could not answer.** §AY established that 48 owner-approved editorial decisions never reach the registry, so the dates served are whatever the page heads carry. It explicitly did **not** claim the served dates were wrong. This wave asks that question directly:
+
+> Does the published `dateModified` correspond to an editorial event, or to a machine event?
+
+The test is falsifiable without knowing anything about the editors. Take every published value, express it in UTC, and ask git whether a commit exists whose committer timestamp is **exactly** that instant. A human choosing a publication date does not land on a commit instant to the second. A value copied from `git log` does, by construction.
+
+**§AZ2. The answer, by value.**
+
+```
+dateModified (as published)      UTC                    pages  matching commit
+2026-06-13T12:00:00+03:00        2026-06-13 09:00:00        9  — no commit at that instant
+2026-06-22T16:21:02+03:00        2026-06-22 13:21:02        5  1af174a18 fix(audit): close current recheck bugs
+2026-07-09T02:34:58+03:00        2026-07-08 23:34:58        9  27ab9a544 chore: auto-update meta, cache-bust [skip ci]
+2026-07-09T12:00:00+03:00        2026-07-09 09:00:00        1  — no commit at that instant
+2026-07-11T00:00:00+03:00        2026-07-10 21:00:00        8  — no commit at that instant
+2026-07-12T00:00:00+03:00        2026-07-11 21:00:00       14  — no commit at that instant
+2026-07-30T00:00:00+03:00        2026-07-29 21:00:00        1  — no commit at that instant
+2026-08-20T00:00:00+03:00        2026-08-19 21:00:00        1  — no commit at that instant
+```
+
+**Fourteen of forty-eight pages (29 %) publish a date that is an exact commit instant.** Sixteen wouldn't be enough to call it a pattern; thirty-four carry dates that match no commit, which is what a curated date looks like. The criterion separates the two.
+
+**§AZ3. The nine.** `2026-07-09T02:34:58+03:00` is carried by nine pages across **three unrelated series** — Gill, the hard-texts, and the pastor series. Its single origin:
+
+```
+commit   27ab9a544
+author   github-actions[bot]
+subject  chore: auto-update meta, cache-bust [skip ci]
+```
+
+**A bot commit is itself the editorial publication date.** And the diff shows why it perpetually is, because the same commit both reads and writes the clock:
+
+```diff
+-  <meta property="article:modified_time" content="2026-07-09T00:50:48+03:00">
++  <meta property="article:modified_time" content="2026-07-09T02:34:58+03:00">
+```
+
+The previous run wrote `00:50:48`. The run that changes it is stamped `02:34:58`, and writes `02:34:58`. **Each run writes the previous run's clock into the article's date**, so the value is a function of when the automation happened to fire, not of when anything was edited.
+
+**§AZ4. The five.** `2026-06-22T16:21:02+03:00` — five pages — resolves to `1af174a18`, `fix(audit): close current recheck bugs and harden guards`. Same shape, different automation: a maintenance commit, not an editorial one.
+
+**§AZ5. The policy this violates is in the tree, in the same file §AY read.**
+
+```json
+{"model": "editorial-time-is-not-build-time",
+ "freezeMode": "observed-projections-with-review-status",
+ "approvedRecordsRequireProjectionConvergence": true,
+ "technicalCommitsMayChangeEditorialDates": false}
+```
+
+`technicalCommitsMayChangeEditorialDates: false` — and two technical commits set the date on fourteen pages. §AY showed the *approved* dates are inert. §AZ shows what is served **instead**: not an older editorial date, but a build clock.
+
+**§AZ6. What this is not.** Not a claim that the other thirty-four dates are *right* — 「no commit at that instant」 only means they were not lifted from a committer timestamp; whether they match the actual publication event needs the owner's record, which is exactly what the inert ledgers were supposed to supply. Not a claim that the pages changed nothing editorially on those days. And not a retraction of §AY: §AY is about decisions not applying, §AZ about which date fills the vacuum.
+
+**§AZ7. Twenty-eighth form.** §AP a rule that cannot fail · §AQ a mode nobody requests · §AR a check that skips its subject · §AS a check that reads text instead of code · §AT an expectation edited to match the defect · §AU a gate that verifies agreement among copies of a number · §AV a repair where main cannot see it · §AW a measurement of a file never delivered · §AX a process certified by a screenshot · §AY an approval that cannot be applied · **§AZ: the system forbids technical commits from setting editorial dates, the enforcement is written, reviewed and unreachable — and the field it protects is being filled, to the second, by the timestamp of the bot run that fills it.**
+
+**§AZ8. Reproduce.** `evidence/editorial-dates-are-build-times.txt`. Gate **32** of `evidence/verify-all.sh` (`editorial-dates-are-build-times.py`) collects every published `dateModified`, converts to UTC, and asks `git log --since/--until` for a commit at that exact instant; it prints the authoring bot and quotes the diff that both reads and writes the clock. Controls: both kinds must be present (14 machine / 34 not), not every date may be machine time, and the violated policy must still be stated in the tree — else the arm refuses. Two mutations ran and both exit 1. `verify-all.sh` **34/34 PASS, 0 skipped**. Product `b3b054c31`, 0 tracked changes.

@@ -3084,7 +3084,59 @@ shallow with two unrelated cut points, which makes origin/main look like one
 commit and the ahead-count nonsensical. git fetch --unshallow restores the real
 figure: 65 ahead, 16 behind, merge-base bf26b8f — as in current-base-receipt.
 
-STATUS: verify-all.sh 33/33 PASS, 0 skipped — check 27 §AU, 28 §AV, 29 §AW, 30 §AX, 31 §AY.
+────────────────────────────────────────────────────────────────────────────
+§AZ — EVIDENCE TRANSCRIPT  (the bot writes its own clock)
+
+AZ1. THE TEST. §AY proved the approved dates never reach the registry; it did
+     not claim the served dates are wrong. This wave asks it falsifiably: take
+     every published dateModified, express it in UTC, and ask git whether a
+     commit exists whose COMMITTER timestamp is exactly that instant. A curated
+     date does not land on a commit instant to the second; a value copied from
+     git log does, by construction.
+
+AZ2. THE RESULT, by value:
+        2026-06-13T12:00:00+03:00  x9   — no commit at that instant
+        2026-06-22T16:21:02+03:00  x5   <- 1af174a18 fix(audit): …
+        2026-07-09T02:34:58+03:00  x9   <- 27ab9a544 chore: auto-update meta
+        2026-07-09T12:00:00+03:00  x1   — no commit at that instant
+        2026-07-11T00:00:00+03:00  x8   — no commit at that instant
+        2026-07-12T00:00:00+03:00  x14  — no commit at that instant
+        2026-07-30T00:00:00+03:00  x1   — no commit at that instant
+        2026-08-20T00:00:00+03:00  x1   — no commit at that instant
+     14 of 48 pages (29%) publish an exact commit instant; 34 do not. The
+     criterion separates the two, so it measures provenance, not asserts it.
+
+AZ3. THE NINE. One value across three unrelated series (Gill, hard-texts,
+     pastor-series). Origin: 27ab9a544, author github-actions[bot], subject
+     «chore: auto-update meta, cache-bust [skip ci]». The same commit both
+     reads and writes the clock:
+        article:modified_time  ...00:50:48+03:00 -> ...02:34:58+03:00
+     and the commit that makes that edit is stamped 02:34:58. Each run writes
+     the previous run's clock into the article date.
+
+AZ4. CORRECTION TO §AY. §AY named 23a52b36b as the origin and said eight
+     pages. Both wrong: the count is nine, and 23a52b36b is the NEXT bot run
+     (11:13:42Z = 14:13:42+03:00), matched by subject rather than by instant.
+     Corrected in place in REPORT §AY5; the resolution here is by committer
+     timestamp, which is the only sound way.
+
+AZ5. THE POLICY VIOLATED, from the file §AY read:
+        {"model": "editorial-time-is-not-build-time",
+         "technicalCommitsMayChangeEditorialDates": false}
+     Two technical commits set the date on fourteen pages.
+
+AZ6. NOT CLAIMED: that the other 34 dates are right («no commit at that
+     instant» only rules out lift-from-committer-time; whether they match the
+     publication event needs the owner's record — which is what §AY's inert
+     ledgers were meant to be). Not a retraction of §AY.
+
+AZ7. TWENTY-EIGHTH FORM. The system forbids technical commits from setting
+     editorial dates, the enforcement is written, reviewed and unreachable —
+     and the field it protects is filled, to the second, by the timestamp of
+     the bot run that fills it.
+
+STATUS: verify-all.sh 34/34 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
+30 §AX, 31 §AY, 32 §AZ. Product b3b054c31, 0 tracked changes.
 Product b3b054c31, 0 tracked changes.
 Product b3b054c31 (recloned read-only this wave), 0 tracked changes.
 Product b3b054c31, corpus 759c5380ced6c54c, 0 tracked changes.

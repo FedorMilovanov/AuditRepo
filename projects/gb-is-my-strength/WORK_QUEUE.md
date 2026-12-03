@@ -237,3 +237,13 @@ Evidence for every line below: `incoming/slot-04-veritas-tua/2026-12-01/` (REPOR
 - **Checked and clean in the same sweep** (so it is not re-litigated): 28/28 JSON-LD image dimensions match their files; 60 breadcrumb lists with 172 positions all in order; 0 date inversions; 32 routes with no `datePublished`/MDX disagreement.
 - Fix: reconcile the six orphaned routes into the registry (or drop their ledgers), then re-run the applier at registry-write time and let `--check` compare decision membership, not only shape.
 
+### I. The served dates are bot clock (§AZ)
+
+- **14 of 48 pages publish a `dateModified` that is, to the second, the committer timestamp of a service commit.** Test: express each published value in UTC and ask git for a commit stamped at exactly that instant. A curated date does not land there; a value lifted from `git log` does by construction. 34 pages carry dates matching no commit, so the criterion separates provenance rather than asserting it.
+- **Nine pages across three unrelated series** (Gill, hard-texts, pastor-series) share `2026-07-09T02:34:58+03:00`, whose origin is `27ab9a544`, author `github-actions[bot]`, «chore: auto-update meta, cache-bust [skip ci]».
+- **The loop is visible in the diff:** the same commit changes `article:modified_time` from `00:50:48` to `02:34:58`, and is itself stamped `02:34:58`. Each automation run writes the previous run's clock into the article's date, so the value depends on when the bot fired, not on when anything was edited.
+- **Five more** pages carry `2026-06-22T16:21:02+03:00` → `1af174a18 fix(audit): close current recheck bugs and harden guards` — same shape, maintenance commit instead of editorial.
+- **It violates the registry's own stated policy** `technicalCommitsMayChangeEditorialDates: false`, in the same file §AY read. §AY showed the approved dates are inert; §AZ shows what fills the vacuum — not an older editorial date, but a build clock.
+- **Correction to §AY published in place:** §AY named `23a52b36b` and said eight pages. The commit is `27ab9a544` and the count is nine; `23a52b36b` is the *next* bot run, and I had matched the subject instead of the instant.
+- Not claimed: that the other 34 dates are correct. «No commit at that instant» only rules out lift-from-committer-time; matching the publication event needs the owner's record, which is what the inert ledgers were meant to provide.
+

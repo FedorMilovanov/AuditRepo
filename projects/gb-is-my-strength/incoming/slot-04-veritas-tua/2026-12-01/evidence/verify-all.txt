@@ -31,6 +31,7 @@
   PASS  delivered-page-truth (§AU survives on delivered page: 3.09x; §AV measured non-delivered files)
   PASS  published-wordcount-truth (4 of 5 JSON-LD word counts honest; chast-4 1.55x; 35 orphan sections)
   PASS  editorial-decisions-unapplied (48 approved decisions; 6 orphan the apply step; registry 1 approved / 42 inconsistent)
+  PASS  editorial-dates-are-build-times (14 of 48 pages dated by a machine instant; 34 human)
 == Checks that need Product on disk ==
   PASS  surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
   PASS  glyphguard.py (shipped rule reproduces 23/2/25 — exit code, not a print)
