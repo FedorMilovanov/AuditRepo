@@ -1,6 +1,6 @@
 # ARENA CORE PROMPT — единое операционное ядро
 
-**Статус:** proposed canonical core, 2026-12-03.  
+**Статус:** canonical universal core, merged via AuditRepo PR #630 on 2026-12-03.  
 **Назначение:** один и тот же copy-ready prompt для MAX, исполнителя и независимого проверяющего.  
 **Единственная переменная часть:** блок MISSION ASSIGNMENT в начале. Остальное ядро не переписывается под проект, модель, роль или метод.
 
