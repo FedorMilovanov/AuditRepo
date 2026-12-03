@@ -206,6 +206,15 @@ def mut_marker_total(dest):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
+
+def mut_sweep_stale(dest):
+    path = dest / 'evidence' / 'product-locator-sweep.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['rows_ok'] = data['rows'] - 1
+    data['missing'] = [{'row': 'C4-07', 'file': 'reading-time-census.json'}]
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -225,6 +234,7 @@ CASES = [
     ('строка C4-08 не цитирует ценз построчно', mut_lang_row_pair, 'census pair'),
     ('locator сокращён многоточием', mut_locator_abbreviated, 'ellipsis'),
     ('число маркеров в патче расходится с json', mut_marker_total, 'marker total'),
+    ('прогон locator показывает пропуск', mut_sweep_stale, 'rows'),
     ('MASTER отсутствует', mut_master_missing, 'MASTER_BUG_MATRIX.md'),
     ('файл предложения отсутствует', mut_proposal_missing, 'master-row-text.md'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),

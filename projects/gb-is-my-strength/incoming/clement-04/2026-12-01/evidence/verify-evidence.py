@@ -347,6 +347,26 @@ def check_handoff_matches_evidence(errors):
             if dead is not None and not any(has_number(ln, dead) for ln in lines):
                 fail(f'HANDOFF.md: patch line does not say that {dead} markers remain '
                      f'in the dead duplicate', errors)
+    sweep_path = HERE / 'product-locator-sweep.json'
+    if not sweep_path.is_file():
+        fail('product-locator-sweep.json: missing, so nothing proves the locators still '
+             'resolve on the current product tree', errors)
+    else:
+        sw = json.loads(sweep_path.read_text(encoding='utf-8'))
+        if sw.get('rows_ok') != sw.get('rows') or sw.get('missing'):
+            fail(f'product-locator-sweep.json: {sw.get("rows_ok")}/{sw.get("rows")} rows '
+                 f'resolve, missing {sw.get("missing")}', errors)
+        drift_path = HERE / 'product-main-drift.json'
+        if drift_path.is_file():
+            drift = json.loads(drift_path.read_text(encoding='utf-8'))
+            cps = [v for k, v in drift.items()
+                   if k.startswith('checkpoint_') and isinstance(v, dict)]
+            latest = max(cps, key=lambda c: c.get('sequence', 0))
+            ref = latest.get('to') or latest.get('ref')
+            if ref and sw.get('product_main') and not ref.startswith(sw['product_main']):
+                fail(f'product-locator-sweep.json is for {sw["product_main"]}, '
+                     f'but the newest drift checkpoint is {ref[:8]}', errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None
