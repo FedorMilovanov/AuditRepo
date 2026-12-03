@@ -31,6 +31,7 @@ GitHub code search "CALIPER repo:FedorMilovanov/AuditRepo" → total_count 0
 | `README.md` | this identity/scope block |
 | `REPORT.md` | findings, classifications, integration proposals, limitations |
 | `data/asset-revision-consent-only.json` | mutation-test proof that a consent-only revision drift passes every gate |
+| `data/orphan-shell-split.json` | The one structural split two of my rows sit on: **five pages link neither `style.css` nor `mc-2026.css`**, and `--tap-min` resolves on only the 16 pages that load `mc-2026.css`. Four independently filed rows share this cause; one shell contract closes them all |
 | `data/touch-scroll-witness.json` | The gap both reviewers left open: touch drags the page **+385 px** with the modal open (on `/svadebnye-torty/` the finger lands on `P.mc-consent-text`); ANVIL's variant (d) takes it to 0 on every page |
 | `data/third-review-anvil.json` | ANVIL wave-18 cross-check: every number reproduced, but scope (26/30 not all), file attribution (JS fallback, not `v20-fixes.css`), a second suppressor (`clip`), the 30-was-never-measured sentence, and the test census all corrected |
 | `data/peer-adjudication-response.json` | Cross-check against the independent cinnabar adjudication already in `main`: **MC-04 withdrawn**, MC-02 defended with a measurement on cinnabar's own anchor, MC-03 left as a genuine count conflict |

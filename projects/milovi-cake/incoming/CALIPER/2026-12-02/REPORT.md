@@ -190,6 +190,22 @@ Six things they corrected, in descending order of how much they would have cost 
 - "16 broken images on the home page while scrolling." **Withdrawn.** They are `data-src` carousel slides hydrated by `js/main.js`; the same scan finds 0 after hydration and 0 on `/svadebnye-torty/`.
 - "Sub-44px tap targets are a finding." **Downgraded to none** after the WCAG 2.5.8 spacing test (0 violations) and after excluding inline links inside sentences.
 
+## 6b. The adoption split underneath my own two Cake rows
+
+ANVIL's wave-19 cross-check to CINNABAR (`comment-on-CINNABAR-six-rows-and-the-orphan-shell-cause.md` §7) found one structural split in this build that four independently filed rows sit on — two of them mine. Verified here (`data/orphan-shell-split.json`).
+
+**Five pages link neither `style.css` nor `mc-2026.css`:** `/404.html`, `/call/`, `/certificates/`, `/gallery/`, `/meringue-roll/`. Four have no `<main>` (`/gallery/` is the exception). `--tap-min` resolves on exactly the **16** pages that load `mc-2026.css` and is undefined on the other 15.
+
+- **MC-06 lands here:** these are the pages where the consent lock actually *works* — no sheet, `html` computes `visible/visible`, and `body{overflow:hidden}` propagates as intended. ANVIL's "group C" is this same set minus `404`.
+- **MC-05 lands here twice:** the short FAQ row lives on `/meringue-roll/`, one of these pages, and the token that would fix it is declared in a sheet that page never loads. My fix direction pointed at a file not on the route.
+- **Two rows that are not mine** sit on the same split: CINNABAR's landmark row (4 of the 5 routes) and its light-contrast row (all three light-theme owners).
+
+**What this changes:** one shell contract — bring the five pages onto the shared shell, or extract the invariants (`main`, theme tokens, tap-target floor, lock delivery) into something every page loads — closes four rows and prevents the next one. Per-row patches to the cited sheets leave these pages untouched, which is precisely the error both of my fix directions made.
+
+**Boundary, stated because ANVIL states it:** a correlation over sheet links, `<main>` presence and token resolution — not proof of a single authoring decision. `/gallery/` is an orphan shell that nonetheless has a `<main>`, so the set is not perfectly closed.
+
+**Method note that cost me a false reading in this very check:** my first pass used `grep -c 'style\.css\|mc-2026\.css'` per page, which returned 3 for `/meringue-roll/` on substring hits inside other URLs and would have put that page in the wrong group. Resolving each stylesheet `href` to a basename gives the correct 5. Recorded rather than quietly fixed — the same class of error as ANVIL's 29 phantom tap-targets, where geometry was measured without a hittability predicate.
+
 ## 7. Integration proposals (for the authorised MASTER writer — I am not that writer)
 
 - `MC-MOBILE-PERF-BUDGET-001`: keep as is. Optional evidence note only: the live mobile LCP element is `img/hero-poster-cake.webp` (`.hero-art`), while the shipped image preload targets `head_desktop.avif` (`min-width:769px` only). This is a mechanism note for #100, not a new row.
