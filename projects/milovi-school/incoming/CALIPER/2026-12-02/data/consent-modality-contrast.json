@@ -84,7 +84,7 @@
  },
  "why_this_matters": [
   "It corrects my own earlier framing: I had described School's aria-modal=\"false\" as part of one accessibility gap. It is arguably the correct value for a sheet. The defect is that the sheet behaves modally while saying it does not.",
-  "It makes the two rows non-mergeable. A single 'fix consent a11y on both sites' instruction would produce the wrong edit on one of them: Cake needs html.mc-consent-open{overflow:hidden} plus honest modal semantics; School needs the dock cleared and the semantics left alone, or the surface made definitively modal.",
+  "It makes the two rows non-mergeable. A single 'fix consent a11y on both sites' instruction would produce the wrong edit on one of them: Cake needs the lock actually engaged - body.mc-consent-open{position:fixed;inset:0;width:100%;overflow:hidden} plus scroll-position restore, measured to take wheel/PageDown/scrollBy to 0 (note: the html.mc-consent-open selector I first proposed is inert, the class lives on body) - plus honest modal semantics; School needs the dock cleared and the semantics left alone, or the surface made definitively modal.",
   "It is a counter-example that strengthens MC-06 rather than repeating it: a site that does not attempt a lock is not thereby broken."
  ],
  "method": "Live browser probes on BOTH halves, not source-read on one. Cake: /tmp/lockcheck.mjs + 4-cell geometry at 025b9b2. School: /tmp/school_lockcheck.mjs + /tmp/school_ms03b.mjs at 9a0b52e, same launch configuration. The earlier version of this file leaned on source reading for School; that asymmetry is now removed, and it was worth removing because the live run surfaced the structural difference the source read only implied: School's html overflow stays 'visible', Cake's does not.",
