@@ -1,6 +1,6 @@
 {
  "product_ref": "6542c9b2",
- "previous_ref": "e709e02",
+ "previous_ref": "6542c9b2",
  "files": [
   {
    "file": "src/components/about/AboutArticle.astro",
@@ -972,8 +972,10 @@
   "SCRIPTURE_SEARCH_PROBE.json",
   "validate_audit_repo.py"
  ],
- "changed_since_previous": [
+ "changed_since_previous": [],
+ "changed_vs_previous_ref": [
   "src/pages/biografii/index.astro"
  ],
+ "previous_ref_of_drift": "e709e02",
  "method": "sha1 содержимого каждого файла, который цитирует пакет"
 }

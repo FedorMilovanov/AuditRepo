@@ -1,5 +1,5 @@
 {
- "product_ref": "e709e02",
+ "product_ref": "6542c9b2",
  "mdx_total": 70,
  "astro_total": 625,
  "dead_mdx": [
@@ -491,10 +491,5 @@
  "dead_bytes": 1881633,
  "dynamic_routes": [],
  "rule": "нет динамических маршрутов; getCollection не рендерит контент; компонент жив, только если достижим от src/pages по импортам",
- "risk": "правки в мёртвом исходнике не доходят до читателя: именно так 13 маркеров C4-01 остались в `spravochnik.mdx`, который никто не читает",
- "measured_by_censuses": {
-  "lang_of_parts_16": "16 файлов, все живые",
-  "author_meta": "43 файла, 1 мёртвый: src/layouts/SeriesArticleLayout.astro — учтён в dead_layouts",
-  "checked": true
- }
+ "risk": "правки в мёртвом исходнике не доходят до читателя: именно так 13 маркеров C4-01 остались в `spravochnik.mdx`, который никто не читает"
 }

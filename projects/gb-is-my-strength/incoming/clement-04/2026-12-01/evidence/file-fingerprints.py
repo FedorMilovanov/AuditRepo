@@ -78,8 +78,8 @@ def main() -> int:
             })
 
     prev_path = HERE / 'file-fingerprints.json'
-    changed = []
-    prev_ref = None
+    changed, prev_ref = [], None
+    carried = []
     if prev_path.is_file():
         old = json.loads(prev_path.read_text(encoding='utf-8'))
         prev_ref = old.get('product_ref')
@@ -87,6 +87,11 @@ def main() -> int:
         for f in files:
             if f['file'] in old_map and old_map[f['file']] != f['sha1']:
                 changed.append(f['file'])
+        # Повторный прогон на том же коммите обнуляет `changed_since_previous`:
+        # сравнивать уже не с чем. Поэтому то, что сделал сам дрейф, хранится отдельно
+        # и переживает повторные прогоны — иначе чекпойнт и отпечатки расходятся.
+        if prev_ref == ref:
+            carried = old.get('changed_vs_previous_ref') or []
 
     payload = {
         'product_ref': ref,
@@ -95,6 +100,9 @@ def main() -> int:
         'cited_files': len(files),
         'missing': missing,
         'changed_since_previous': changed,
+        'changed_vs_previous_ref': carried if prev_ref == ref else changed,
+        'previous_ref_of_drift': (old.get('previous_ref_of_drift') if prev_ref == ref
+                                  else prev_ref),
         'method': 'sha1 содержимого каждого файла, который цитирует пакет',
     }
     prev_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

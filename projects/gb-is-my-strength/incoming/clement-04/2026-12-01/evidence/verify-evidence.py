@@ -538,7 +538,10 @@ def check_handoff_matches_evidence(errors):
                 fail(f'file-fingerprints.json is for {ff["product_ref"]}, the newest drift '
                      f'checkpoint is {want[:8]}', errors)
             hit = latest.get('witness_files_changed')
-            if hit is not None and hit != len(ff.get('changed_since_previous') or []):
+            drift_hit = ff.get('changed_vs_previous_ref')
+            if drift_hit is None:
+                drift_hit = ff.get('changed_since_previous') or []
+            if hit is not None and hit != len(drift_hit):
                 fail(f'newest checkpoint says {hit} cited files were hit by the drift, the '
                      f'fingerprints say {len(ff.get("changed_since_previous") or [])}', errors)
 

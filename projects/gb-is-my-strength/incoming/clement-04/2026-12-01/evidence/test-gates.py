@@ -285,6 +285,7 @@ def mut_file_fingerprint_quiet(dest):
     path = dest / 'evidence' / 'file-fingerprints.json'
     data = json.loads(path.read_text(encoding='utf-8'))
     data['changed_since_previous'] = []
+    data['changed_vs_previous_ref'] = []
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
