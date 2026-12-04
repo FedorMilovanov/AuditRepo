@@ -4300,3 +4300,62 @@ BS8. REPRODUCE. evidence/updated-slot-carries-publication-date.txt; gate 51.
 
 STATUS: verify-all.sh 53/53 PASS, 0 skipped — checks 27 §AU … 50 §BR, 51 §BS.
 Product b3b054c31.
+
+§BT — ONE URL, TWO NAMES; 17 ROUTES DECLARE A TRAIL THEY NEVER SHOW
+==================================================================
+
+BT1. THE MARKUP. A breadcrumb is a claim about hierarchy made twice: machine-
+     readable (BreadcrumbList in JSON-LD, written in *PageHead.astro) and to the
+     reader (a visible trail, written in Body/Chrome components). Both hand-
+     written, nothing compares them.
+
+BT2. ONE URL, TWO NAMES. The crumb standing for /articles/:
+       «Публикации» -> https://gospod-bog.ru/articles/   in 23 PageHead files
+       «Статьи»     -> https://gospod-bog.ru/articles/   in  3 PageHead files
+
+BT3. DECLARED vs SHOWN. 97 routes declare a BreadcrumbList, 82 render a visible
+     trail, 80 have both. 17 DECLARE A TRAIL THEY NEVER SHOW: the whole
+     /nagornaya/ series (chast-1…5), /karty/, /karty/avraam/, /karty/ishod/,
+     /journal/, /journal/dossiers/g3/, /journal/dossiers/g3/history/, /konfessii/,
+     /konfessii/russkij-baptizm/, /map/, /articles/, /articles/steven-lawson-…/,
+     /hard-texts/otstuplenie-ot-very-iuda-evreyam-6/. And 2 SHOW ONE THEY NEVER
+     DECLARE: /hard-texts/genesis-6/, /updates/.
+
+BT4. WHERE BOTH ARE STATIC THEY DISAGREE. 11 routes are statically comparable;
+     9 disagree — /about/ («О проекте» declared, «Об авторе» shown),
+     hermenevtika and kod-da-vinchi («Статьи» vs «Публикации» / «Разбор
+     заблуждений»), /nagornaya/seriya/ (three crumb levels declared, «← Главная»
+     shown).
+
+BT5. NO SINGLE IDENTIFYING MARK ON THE VISIBLE TRAIL. 81 pages use
+     aria-label="Хлебные крошки"; 1 (/baptisty-rossii/) uses class="breadcrumb"
+     with no label. This is not a separate defect but a MEASUREMENT TRAP: a
+     detector knowing one form reports the other page as having no trail. I fell
+     into it — the first run said 18 instead of 17, and the difference was in my
+     detector, not in the product. Recorded because the same trap will catch the
+     next reader.
+
+BT6. FORM 47 — a hierarchy claim in two copies, one of them invisible. §BQ was a
+     date in two copies; §BS a slot name against its value; §BT is DECLARATION
+     against WHAT A PERSON SEES, and in 17 cases the reader is shown nothing at
+     all while the machine tells a search engine about a hierarchy the page does
+     not display.
+
+BT7. WHAT THIS IS NOT. «Публикации»/«Статьи» is not an error by itself — both are
+     descriptive; the defect is no choice fixed in one place. The different
+     labels on the link to /articles/ («Каталог», «Все статьи», «Статьи и
+     ответы») are NOT a defect: those are invitations to one action, not the name
+     of a hierarchy step. /nagornaya/seriya/ with «← Главная» may be a deliberate
+     simplification — but then its BreadcrumbList asserts a three-level path the
+     reader never sees.
+
+BT8. REPRODUCE. evidence/breadcrumb-one-url-two-names.txt; gate 52. Controls:
+     A one URL carries exactly two names, both present; B both names genuinely in
+     use (23 and 3) — a split, not a stray file; C the counts are exactly 23 and
+     3; D declared-without-shown is exactly 17; E a statically comparable pair
+     exists and 9 of 11 disagree. Mutations: collapse the two names to one -> exit
+     1 (A); claim the trail is shown everywhere -> exit 1 (D); claim the copies do
+     not disagree -> exit 1 (E).
+
+STATUS: verify-all.sh 54/54 PASS, 0 skipped — checks 27 §AU … 51 §BS, 52 §BT.
+Product b3b054c31.

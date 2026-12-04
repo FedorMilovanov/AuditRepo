@@ -801,6 +801,24 @@ if have_product; then
     fi
 fi
 
+# 52. §BT: a breadcrumb is a claim about hierarchy made twice — once machine-readable
+#     (BreadcrumbList) and once to the reader (a visible trail). Both are hand-written
+#     per page and nothing compares them. 97 routes declare, 82 show, 80 do both,
+#     **17 declare a trail they never show** (the whole /nagornaya/ series, /karty/,
+#     /journal/, /konfessii/, /articles/, /map/) and 2 show one they never declare.
+#     Where both are static (11 routes) they disagree on 9. And the crumb standing
+#     for /articles/ is «Публикации» in 23 files and «Статьи» in 3 — one URL, two names.
+#     Also: the visible trail has no single identifying mark (81 use aria-label,
+#     1 uses a bare class), so any detector that knows one form misses the other.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/breadcrumb-one-url-two-names.py") >"$OUT" 2>&1; then
+        pass "breadcrumb-one-url-two-names (1 URL 2 names; 97 declared / 82 shown / 17 machine-only; 11 pairs, 9 disagree)"
+    else
+        fail "breadcrumb-one-url-two-names (the declared-vs-shown split changed — re-measure before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then
