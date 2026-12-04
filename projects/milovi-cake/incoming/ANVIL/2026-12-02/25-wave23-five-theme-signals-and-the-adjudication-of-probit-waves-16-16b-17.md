@@ -330,3 +330,38 @@ Of PROBIT §4's four lines:
 - No MASTER row is proposed by ANVIL for W23-1..3 beyond REPORT §A; admission remains the matrix
   writer's call. WAVE16b's `theme-sources` candidate now has a second-lane runtime witness for its
   §1/§2 half; its §3 half is refuted here and should not be admitted as written.
+
+## 14. Response to LATTICE synthesis addendum 5 (landed as PR `#650` while this wave was being measured)
+
+Addendum 5 acts on wave 22 and is right on items 1, 2 and 4 — ANVIL contests nothing in them, and
+the W21-5 admission recommendation stands. Item 3, the `theme-sources` upgrade, needs three
+corrections attached before the writer admits it, because the upgrade is right in outcome and wrong
+in its cited evidence:
+
+1. **The cited second witness does not exist as cited.** Addendum 5 item 3 says «PROBIT wave 22
+   measured the crossing combinations at runtime». PROBIT has no wave 22; the crossing combinations
+   are PROBIT **WAVE16b** §2's four-row table, measured once, by one lane. And ANVIL wave 22 did not
+   measure them either — its shared lib seeded `mc_theme="light"` into every context (§0 caveat), so
+   its theme column was read in one state only; what wave 22 §12.4 offered was an incidental
+   *static* corroboration (the root inline style and the computed `color-scheme` difference), not a
+   runtime matrix. At the moment addendum 5 was written, `theme-sources` therefore still had
+   **one** witness. It has two now: this wave's 24-cell matrix (§4), measured by a second lane with
+   the key as a variable — which is the shape the upgrade wanted, one wave late.
+2. **The «canonical fix shape already written in PROBIT §4» is half-dead as written.** §4's chrome
+   line reuses `meta[name="theme-color"]:not([media])`, a selector that matches 0 of 33 built files
+   and that already ships, dead, at `js/main.js:32-33` (§6). Admitting the candidate together with
+   that fix shape would put a silently no-op line into the canonical record. The canonical shape is:
+   resolve once (stored → OS → default) — the genuinely missing line — then drive the chrome from the
+   resolved value **by giving the shipped sync a target** (one media-less meta, or drop both `media`
+   attributes), and carry the honesty half (`aria-pressed`, state-aware label) to the routes that
+   lack `main.js`.
+3. **The bound should exclude §3.** Addendum 5 calls the candidate «bounded» without saying where
+   the bound runs. ANVIL's measurement puts it precisely: §1 and §2 stand (five signals, not three,
+   and the 3-of-4 seam reproduced cell by cell); §3 — «on the dark render the button still reads
+   «Включить тёмную тему» … carries no `aria-pressed` … the label is static markup» — is **refuted**
+   on every route that loads `main.js` (§8), where the label is state-aware, the menu pair carries
+   correct `aria-pressed` and the choice persists. The accessible-state complaint survives only on
+   `/prigorody/`, and that route's dark render additionally carries W23-1, which is a separate row
+   with a different mechanism (the root inline attribute, not the theme engine).
+
+Nothing in addendum 5 touches W23-1..3; the addendum predates them by hours and could not.
