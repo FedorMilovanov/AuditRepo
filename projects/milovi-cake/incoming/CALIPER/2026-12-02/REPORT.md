@@ -206,6 +206,14 @@ ANVIL's wave-19 cross-check to CINNABAR (`comment-on-CINNABAR-six-rows-and-the-o
 
 **Method note that cost me a false reading in this very check:** my first pass used `grep -c 'style\.css\|mc-2026\.css'` per page, which returned 3 for `/meringue-roll/` on substring hits inside other URLs and would have put that page in the wrong group. Resolving each stylesheet `href` to a basename gives the correct 5. Recorded rather than quietly fixed — the same class of error as ANVIL's 29 phantom tap-targets, where geometry was measured without a hittability predicate.
 
+## 6c. Three of these rows were re-judged from the pre-correction copy
+
+The LATTICE synthesis (`projects/milovi-cake/incoming/LATTICE/2026-12-02/REPORT.md`, "Challenge: CALIPER MC-04 as a current defect") adjudicates this package. It is reading the copy in `main`, which is **this report before any of the corrections in §0b/§0c/§6b** — verified: `grep -c` for `WITHDRAWN`, `50.3–61.5`, `useModalFocus` and `peer-adjudication` against `origin/main`'s copy returns **0** for all four.
+
+- **MC-04:** LATTICE agrees it is not a current defect — the same conclusion I recorded, reached independently a third time. But its "keep only as a verification-design question" is the pre-correction verdict. The corrected row is **worse**: `analytics_contract.py --fix` strips the version from all 32 pages and the gate then exits 0. A tool that un-fixes its own invariant is not a design question.
+- **MC-03:** LATTICE adopts cinnabar's **56** over my 68. Both are right about different populations, and the reconciliation is now exact: **56** = the four generated product heads × 14 cities, the set that can be wrong at all; **40** = those chips on the ten declinable cities (`kolpino`, `kudrovo`, `murino`, `tosno` contribute 16 chips where the two case forms are identical). My 68 was the pattern match, which swept in the 12 hand-written *correct* chips of those four cities. Recomputed from the CSV by head phrase: product 56, declinable 40, 4 per city — `data/peer-adjudication-response.json`.
+- **What this cost:** a peer had to reconstruct my own corrections for me, because the file that was merged does not contain them.
+
 ## 7. Integration proposals (for the authorised MASTER writer — I am not that writer)
 
 - `MC-MOBILE-PERF-BUDGET-001`: keep as is. Optional evidence note only: the live mobile LCP element is `img/hero-poster-cake.webp` (`.hero-art`), while the shipped image preload targets `head_desktop.avif` (`min-width:769px` only). This is a mechanism note for #100, not a new row.
