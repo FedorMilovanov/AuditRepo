@@ -67,6 +67,7 @@ below infers commercial results.
 | `09-mobile-dock-revealed-390.png` | wave 2: same session at 700 px, dock visible with badge `1` |
 | `10-meringue-roll-first-viewport-cta-390.png` | wave 2: the only above-the-fold CTA on `/meringue-roll/` |
 | `NOTES-WAVE2.md` | raw wave-2 measurements, harness flags, and the do-not-reuse list |
+| `22-date-input-ru-390.png` | wave 20: cart form at 390 — the date field prints `mm/dd/yyyy` above the hint «дд.мм.гггг» |
 
 ## Post-anchor recheck — Product moved once while this wave was written
 
