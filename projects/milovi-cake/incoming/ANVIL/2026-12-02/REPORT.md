@@ -493,7 +493,17 @@
     in link order, equal specificity, so `clip` wins), which is why removing the first would fix nothing on
     the second. A third declaration is the proximate wheel blocker on `/prigorody/`:
     `css/mc-2026.css:582 body{overscroll-behavior-y:none}` — setting it to `auto` moves the wheel 0 → +500
-    and restoring it moves +500 → 0, while `PageDown` stays +612. And on the page CALIPER measured the rule
+    and restoring it moves +500 → 0, while `PageDown` stays +612. **The counterfactual stands; the label
+    «proximate wheel blocker» is WITHDRAWN (wave 22, `24` §5.4).** The declaration is neither necessary nor
+    sufficient: `/prigorody/` (wheel 0) computes `overscroll-behavior-y: none/none` *identically* to `/` and
+    `/prigorody/murino/` (wheel +600), and the blocked `/gallery/` computes `auto/auto`. A second,
+    independent single-property mutation also releases the same block — forcing `body{overflow:visible}`
+    inline gives +600 while `overscroll-behavior-y` stays `none` — so the block on that route is
+    **over-determined** and naming either property as its proximate cause overstates what either
+    counterfactual shows. What replaces it is a measured bound: on `/prigorody/` the body's
+    `overflow:hidden` reaches the viewport under every root overflow tried, and on the other four routes of
+    that matrix (`/`, `/otzyvy/`, `/gallery/`, `/prigorody/murino/`) it does not; root cause remains open
+    (see §A48). And on the page CALIPER measured the rule
     does not come from the file cited: `body.mc-consent-open{overflow:hidden}` ships on two mutually
     exclusive paths — `css/v20-fixes.css:558` (19 built pages) and the injected
     `<style id="milovi-consent-fallback">` string at `js/consent-analytics.js:60` (11 pages;
@@ -831,6 +841,97 @@
    `20260728 → 20261202` (7 distinct stamps) — and whose proposed `Math.max`-over-`?v=` fix is already shipped in a
    stronger form at `:162`, editing which would change a constant the browser never receives. Design gap.
    Evidence: doc `23` §3, §9–§10; crosscheck S2, S4.
+48. **W22-1 — the consent scroll lock fails on 25 of 30 routes under a finger exactly as it does under a
+    wheel, holds on 5, and dismissing the wall *is* the unlock.** Wave 22 measured all 30 built routes twice
+    — consent granted, then wall open — with real CDP touch and wheel at 390×844, one fresh context per
+    measurement (`24`, anchor `025b9b24`). With consent granted **30/30** routes scroll under both
+    modalities (wheel +600 everywhere except `/call/`, whose whole range is 48 px; finger +48…+895). With the
+    wall open **25** leak under both and **5** hold under both (`/call/`, `/certificates/`, `/gallery/`,
+    `/meringue-roll/`, `/prigorody/`): **modality divergence 0**, in both regimes — the divergence wave 18
+    feared on the 16 `overscroll-behavior-y:none` pages does not exist. The blocker is
+    `body.mc-consent-open{overflow:hidden}`, the only overflow declaration in the runtime CSSOM while the wall
+    is open; nothing cancels anything (wheel `preventDefault`ed false, `cancelable` false, **zero** `scroll`
+    events). **Dismissing the wall is the whole of the unlock**: in 19/19 dismissed cells the following wheel
+    equals that route's consent-granted delta (17 at +600, 2 at +48 on `/call/`), and in the 5 non-dismissed
+    cells nothing changes. Four of the five hold-outs resist *every* instrument including the keyboard
+    (PageDown / ArrowDown×40 / End = 0/0/0); `/prigorody/` is the split route — pointer 0/0, keyboard
+    **612/1600/1865**, reaching the very bottom of a 2 709 px document with the wall open. Verified before
+    use: `Input.synthesizeScrollGesture` with `gestureSourceType:'touch'` is a **silent no-op** in this
+    harness (+0, `error:null`) on a CSS-free control page where the wheel gives +600 and real finger drags
+    give +789/+713, so every «blocked» below comes from an instrument shown to move a page that cannot block.
+    Two corrections to earlier waves fall out: `/certificates/`'s apparent «stronger lock» is a synchronous
+    `scrollY` read on a route whose computed `scroll-behavior` is `smooth` (0 at 0 ms, 148 at 120 ms, **500**
+    at 400 ms and 1 200 ms, lock on throughout), and «blocked» is not position-dependent — on `/prigorody/`
+    the wheel is 0 at `scrollY` 0, 300 and 612, on the first, second and third consecutive gesture, over the
+    dialog and over the bare overlay. The 25/5 split itself stays **unattributed by exhaustion**: not
+    `js/main.js` (injected into `/prigorody/` → still 0/0/612; route-aborted on `/` → still 600/726/598,
+    which refutes §E item 10's hypothesis), not the overlay, not computed overflow, not the runtime rule set,
+    not `overscroll-behavior-y` (§A30), and not the route's unique inline capture-phase `wheel`/`touchstart`
+    listeners or their `mc-fast-init` class — both **ablated in flight** by rewriting the served document
+    (24 071 → 23 918 B and → 22 799 B) against a byte-identical rewrite control, with no change — and not the
+    last markup difference between the pair either: `prigorody/index.html:2` hard-codes
+    `<html lang="ru" style="background:#f5f0e8;color-scheme:light">`, which no sibling carries, and removing
+    it from the blocked route (at runtime **and** in the served markup, 24 071 → 24 025 B) or adding it to the
+    free sibling (113 713 → 113 759 B) changes nothing, with each mutation's effect verified in the same cell
+    by the computed `color-scheme` (`light dark` ↔ `light`). The audit-level candidate list is therefore
+    **exhausted**, not merely shorter, and what survives is the bound above. Evidence:
+    doc `24` §2–§6; crosscheck S1–S5 (incl. S5.13–S5.21).
+49. **W22-2 — the consent decision is written down, and rendered as already chosen, before the visitor does
+    anything; a refusal is then indistinguishable from a non-decision.** On **6 of 6** clean first visits
+    (fresh context, no init script) `localStorage['milovi_analytics_consent_v1']` reads `"denied"` with the
+    wall still open, written by `init()` (`js/consent-analytics.js:534-537`) — a correct fail-closed default.
+    But the deny button also loads with `mc-consent-button mc-consent-button--deny is-selected` on **24 of 24**
+    cells, so the UI presents the default as a selection the visitor made. Consequence: **0 of 24** finger taps
+    changed the stored value — a tap on `[data-choice="denied"]` writes `denied` over `denied`, a tap on the
+    backdrop writes nothing — so storage alone cannot answer «did this visitor ever choose?»; only `--allow`
+    (`granted`, survives reload) is distinguishable. Dismissal without a decision is available by finger on
+    the backdrop (**16/16** overlay cells across all 8 routes tested) and by the first `Space` (the dialog
+    auto-focuses `.mc-consent-close`, `:486-488`), and is unrecoverable in-session (`0 → 598 → 598`, overlay
+    `display:none`, `stored` unchanged). One apparent route asymmetry is layout, not semantics: at `y=700` the
+    finger lands on `[data-choice="denied"]` on `/prigorody/`, `/prigorody/murino/` and `/` (dialog box
+    `y=374`, button `[20,687,350,50]`) and on the dialog surface on five other routes (box `y=336/411/420`,
+    button ~30 px lower at `[21,717,348,48]`) — ANVIL first read this as route-dependent dismissal and it is
+    not. Evidence: doc `24` §7; crosscheck S6.
+50. **W22-3 — W20-8 holds under a finger, and ANVIL's own 80-Tab result is withdrawn as a false negative
+    produced by the probe's own cap.** Seven real finger drags to `scrollY 3395` leave the calculator's right
+    column exactly as veiled as a cold load (`dockShown` false, `pointer-events:none`, `translateY 119`, 22 px
+    in viewport, hit-test **0/5**), identical to 10 wheel steps (+3200) and 6 PageDowns (+3588); **one**
+    finger tap on `.calc-type-card` opens it (`shown` true, `pointer-events:auto`, `translateY 0`, 95 px,
+    **4/5** hits). So «scrolling never opens the gate» now holds for finger, wheel and keyboard alike. The
+    wave-20 claim that a Tab walk never enters `#calcRightCol` came from a probe capped at **80** presses on a
+    page with **301** focusables: the walk enters at press **#110** and ends on
+    `div.calc-result-collapsed#calcCollapsedBar`. That element is the asymmetry, exactly — `tabindex="0"`,
+    `visibility:visible`, `checkVisibility() true`, `pointer-events:none`, rect `[12,823,366,94]`, i.e. **21 px
+    of a 94 px bar inside the viewport** — so hit-testing cannot see it while the tab order contains it, and
+    programmatic `.focus()` on it sets `dockShown` true. Method rule: size a walk's cap from a measured
+    population count, never from a round number; a cap smaller than the population measures the cap. Also
+    corrected: doc `22` §14's `css/final-fixes.css:885` and `:888` are **closing braces** at the audited
+    revision (the reveal rule is `:886-887`, the hiding block `:889-892`), and the BUILT
+    `css/final-fixes.css` is **one minified line**, so CSS line citations are meaningful only against SOURCE.
+    Evidence: doc `24` §8; crosscheck S8.
+51. **W22-4 — the same instruments on `milovi-school` measure the other half of the MC-06 inversion, and it is
+    deeper than `aria-modal`.** School re-measured at `9a0b52e6`, `dist/` built with a synthetic
+    `PUBLIC_GA_ID` because the panel is analytics-id gated (`src/components/AnalyticsConsent.astro:8`), 23 of
+    172 built `.html` sampled. The banner is open on **20**, absent on exactly the 3 files that do not
+    reference `analytics-consent.js` (169 of 172 do) — which is what resolves wave 19's 172/169 pair. Rect
+    `[14,526,362,300]`, bottom 826, **33 %** of the viewport against Cake's 100 % overlay;
+    `role="dialog"` with **`aria-modal="false"`**; `html` and `body` computed `visible`, the banner's own
+    `scrollHeight == clientHeight` (298 = 298), `docHeight 6 876`, autofocus `button.prs-consent__deny`, and
+    **no scroll lock of any kind** — there is no overflow or scroll-lock code anywhere in the 8 904 B script or
+    the 18-line component. **Modality divergence 0**: wheel above the banner +600, wheel *on* the banner +600,
+    finger from the banner non-zero, finger above non-zero, PageDown **+665** — doc `21` §5's number reproduced
+    to the unit on every route tall enough to show it (one short route clamps to its own 157 px range). Ten
+    decision cells: first `Space` → `denied` persisted and surviving reload, `Enter` the same, tap allow →
+    `granted`, tap deny → `denied`, **no action → `null` with the banner still open after reload**; at load
+    `localStorage` holds only `quote-seed` and `theme`, no consent key at all. The inversion therefore runs on
+    three axes, not one, and the «worse» side differs on each: Cake announces `aria-modal="true"` and then
+    lets the page scroll on 25 of 30 routes; School announces `false` and never locks. Cake records nothing on
+    dismissal because the default is pre-written and pre-selected; School records a choice on every dismissal
+    path. Neither can be fixed by copying the other: making School lock would import Cake's 25-route failure,
+    and making Cake stop pre-writing `denied` would trade a correct fail-closed default for School's `null`.
+    **No School row is filed and no School defect is asserted** — ANVIL is registered in `projects/milovi-cake`
+    and the School material exists here only because a Cake row is classified by comparison with it. Evidence:
+    doc `24` §9–§10; crosscheck S7.
 
 
 ## B. Candidates and proposals (not verified defects; no MASTER rows from ANVIL)
@@ -1025,6 +1126,12 @@
 | ANVIL doc `20` §12 and §A33: **W18-1** «14 of 24 `sw.js` precache entries (**649.5 KB**) can never be served, because the build appends `?jsh=`/`&csh=` and no `caches.match()` ignores the query string», each «downloaded by `install` and again by the page … inside the first-visit window where FCP/LCP are decided» | **self-correction: WITHDRAWN (W21-1)** — the premise holds and the inference does not: the build rewrites `sw.js` too (`transformSw` `:134`, name composition `:162`, fail-closed `auditSw` `:168–183`), and the browser registers the served file, so the precache URLs *are* the request URLs. Runtime: 1 store, 24 entries, 1 147 815 B, 24/24 exact hits, 0 needing `ignoreSearch`, 32/40 scrolled requests cached with identical bytes ⇒ no second download, no dead weight of that kind. Survivors: the method rule (never reason about `sw.js` from SOURCE) and one residual — the versionless `/js/consent-analytics.js?jsh=1584dd76c682` form. §A33 and the §C MC-04 row are annotated in place; doc `20` §12 carries a pointer to doc `23` §4 | `23` §4, crosscheck S7 |
 
 | LATTICE wave synthesis **addendum 2** (PR `#644`, landed in `origin/main` while wave 21 was in flight): ANVIL wave 20 registered on four points — cart-capacity now three witnesses / two runtime with ANVIL's two refinements and the `maxQty` wording correction, the `MC-HANDOFF-LONG-001` confidence cap lifted, **W20-7** admitted as a new bounded candidate («second witness not yet sought»), **W20-8/9** as a reachability bound that bounds rather than contradicts PROBIT's cart lane | **scanned for overlap; no ANVIL claim contested, nothing to correct, nothing re-opened** — wave 21 touches the PWA layer only (`sw.js`, `manifest.json`, icons, offline navigation), not the cart, the handoff ladder or the dock, so all four items stand as written. One consequence is procedural and cuts in wave 21's favour: addendum 2 demonstrates that the synthesis *does* classify ANVIL results arriving in later PRs (it picked up `#643`), while W18-1 arrived in `#636` and was never classified — so the W18-1 withdrawal is filed with LATTICE explicitly now, rather than left to be inferred from the annotation on doc `20` §12 | `23` §19 |
+| CALIPER MC-06 consent scroll lock — wave-22 extension: does the failure depend on the input modality, and what exactly unlocks the page? | **confirm the mechanism, reconcile the scope count, add the missing modality** — all 30 routes measured under a real finger *and* a real wheel in both consent regimes: **25 leak / 5 hold, modality divergence 0** (doc `20`'s «26 fail / 4 hold» classified by mechanism group and counted `/prigorody/` as failing while recording its wheel as 0 in the same table; the route-by-route measurements agree, the criterion differs on that one route, and wave 22's five are exactly doc `20`'s group C plus `/prigorody/`). The blocker is `body.mc-consent-open{overflow:hidden}` — the only overflow declaration in the runtime CSSOM while the wall is open, with no handler cancelling anything and zero `scroll` events — and **dismissing the wall is the entire unlock**: in 19/19 dismissed cells the next wheel equals that route's consent-granted delta, in 5/5 non-dismissed cells nothing changes. Four hold-outs resist the keyboard too (0/0/0); `/prigorody/` does not (612/1600/1865 to the bottom of a 2 709 px document). Instrument validated first: `Input.synthesizeScrollGesture` with `gestureSourceType:'touch'` is a silent no-op in this harness, so no «blocked» rests on it | `24` §2–§5 + crosscheck S1–S5; conflict NO (criterion only) |
+| ANVIL doc `20` §2 / §A30: `css/mc-2026.css:582` `body{overscroll-behavior-y:none}` is «the proximate wheel blocker on `/prigorody/` (counterfactually verified both ways)» | **self-correction: the label is WITHDRAWN, the counterfactual is not disputed** — the declaration is neither necessary (blocked `/gallery/` computes `auto/auto`) nor sufficient (free `/` and `/prigorody/murino/` compute `none/none`, identically to blocked `/prigorody/`, and split 0 versus +600 on the wheel), and a *second* independent single-property mutation releases the same block while it stays `none` (forcing `body{overflow:visible}` inline → +600). Two one-property changes each releasing one block means the block is **over-determined**, so naming either property as its proximate cause overstates what either counterfactual shows; §A30 is annotated in place | `24` §5.3–§5.4 + crosscheck S5.18–S5.19 |
+| ANVIL doc `22` §14 (W20-8): scrolling never opens the dock-reveal gate; a Tab walk never enters `#calcRightCol`; mechanism at `css/final-fixes.css:885` and `:888` | **the gate finding is CONFIRMED under a finger; the Tab claim is WITHDRAWN; the two CSS anchors are corrected** — 7 real finger drags to `scrollY 3395` leave the column veiled with **0/5** hit-test points, identical to 10 wheel steps (+3200) and 6 PageDowns (+3588), and **one** tap on `.calc-type-card` opens it (`shown` true, `pointer-events:auto`, 4/5). The walk *does* enter the column, at press **#110 of 301** focusables — the 80-press cap produced a false negative, and the method rule is to size a cap from a measured population. It lands on `div.calc-result-collapsed#calcCollapsedBar`: `tabindex="0"`, `visibility:visible`, `checkVisibility() true`, `pointer-events:none`, rect `[12,823,366,94]` = 21 of 94 px in the viewport, which is the asymmetry exactly. `:885`/`:888` are **closing braces** at the audited revision (the rules are `:886-887` and `:889-892`) and the BUILT file is one minified line, so CSS line citations are meaningful only against SOURCE | `24` §8 + crosscheck S8, S5.12 |
+| CALIPER `MS-03` / `MS-06` consent-modality inversion, and ANVIL's own closing statement «touch modality was never measured on either site» | **confirmed, deepened on a third axis, and the boundary closed on both sides** — one instrument set, two repositories: Cake `aria-modal="true"` + a full-viewport lock that holds on 5 of 30 routes + dismissal that records nothing (the fail-closed `denied` is pre-written by `init()` *and* pre-rendered as `.mc-consent-button--deny.is-selected`, so 0 of 24 taps changed storage); School `aria-modal="false"` + a banner covering 33 % of the viewport + no lock code anywhere in its 8 904 B script or 18-line component + every dismissal path recording a choice and inaction persisting `null`. Divergence 0 on both sites; School PageDown **+665** reproduced to the unit. Neither side can be fixed by copying the other. **No School row filed and no School defect asserted** | `24` §9–§10 + crosscheck S7 |
+| PROBIT waves 16–19 (`WAVE16-guest-model.md`, `WAVE16b-theme-sources.md`, `WAVE17-verification.md`, `WAVE18-owner-gates.md`, `WAVE19-offline-navigation.md`), which landed in `origin/main` as PR `#647` while wave 22 was in flight | **scanned for overlap; WAVE19 adjudicated in three parts, WAVE16/16b/17/18 uncontested** — (i) its §1 is an **independent second witness for ANVIL's W21-5** (offline: any uncached route returns 200 with the home document under the requested URL), naming the same `caches.match('/')` fallback and the same `OFFLINE_URL` fix shape, so a defect LATTICE addendum 3 registered as «pending the matrix writer» now has the two-witness shape LATTICE itself used to admit `guest-model` — ANVIL recommends admission; (ii) its §0 runtime cache name `…-r192` is the **stale anchor's** value: at `025b9b24` the runtime name is `…-r195-jshe5da0d5c4539-csh6f7f642d2515` (24 entries, 1 147 815 B), the same slip ANVIL corrected in PROBIT wave 13 §3, and the entry count agrees so neither of its defects moves; (iii) its §2 «24 entries and only 5 images» is **confirmed** against ANVIL's independent runtime census (the same five, no others) and its fix #2 (precache `hero-poster-cake.webp`) is the fix ANVIL's W21-4 reached from a different measurement — two lanes, one fix. WAVE16b's theme-source candidate acquires an incidental second-lane witness (ANVIL's ablation records computed `color-scheme: light` on `/prigorody/` versus `light dark` on its sibling, and the root's inline `background`) without being adjudicated; WAVE18 corroborates ANVIL's wave-1 gate runs at a shared anchor (`audit.py` PASSED 0/12/45, `run_contract_tests.py` 113 OK) and ANVIL re-ran nothing; WAVE16's guest-rate divergence is a different constant family from W20-1/W20-2 and WAVE17 is negative evidence | `24` §12 + crosscheck S0; conflict NO |
+| LATTICE wave synthesis **addendum 4** (PROBIT waves 21–23, `#640` merged): a new admit-ready `guest-model` candidate with two witnesses, a single-witness `theme-sources` candidate, and verification wave 23 registered as negative evidence whose FP-1 is offered to all lanes as the instructive false positive | **scanned; no ANVIL claim contested, nothing re-opened, and one point adopted into ANVIL's own method** — wave 22 touches neither the guest-rate constants nor the theme toggle's label/`aria-pressed`, so both candidates stand as written; ANVIL's §6.2 does bound one thing about `theme-sources`, that the root inline style it describes is **not** the consent-lock discriminator. Addendum 4's FP-1 rule («a setup that cannot hold the state it measures yields clean, repeatable, wrong evidence — probe-validity checks belong before behaviour claims») is the rule wave 22 needed three times over and now applies mechanically: a Tab walk capped below the population (§A50), a force-cell guard that never fired so three cells labelled «force» forced nothing, and a probe whose own tap dismissed the wall it was measuring — all three disclosed in `24` §6.3/§8.1 rather than deleted, and every mutating cell in this wave now asserts its own effect inside the same cell | `24` §12.7, §6.3, §8.1 |
 
 ## D. Access limitations
 
@@ -1115,9 +1222,17 @@
    made the difference was reading the *computed* root overflow per page instead of trusting a single file's
    declaration, and attributing the rule through the runtime CSSOM instead of through the source tree — the
    page CALIPER measured does not even load the stylesheet it cites. Optional remainders (only with new
-   grounds): measure the touch path on the 16 `overscroll-behavior-y:none` pages, where finger and wheel may
-   diverge; isolate why `/prigorody/` blocks the wheel while `/` and the 14 suburb pages do not (the only
-   structural difference is the absence of `js/main.js`); ~~re-measure Cache Storage across two builds to turn
+   grounds): ~~measure the touch path on the 16 `overscroll-behavior-y:none` pages, where finger and wheel may
+   diverge~~ — **done (wave 22, `24` §3–§4): all 30 routes measured under both modalities in both consent
+   regimes, divergence 0; the feared finger/wheel split does not exist, and `overscroll-behavior-y:none`
+   turns out not to discriminate at all (§A30)**; ~~isolate why `/prigorody/` blocks the wheel while `/` and
+   the 14 suburb pages do not (the only structural difference is the absence of `js/main.js`)~~ — **the
+   hypothesis is REFUTED and the isolation ends in a bound, not a cause (wave 22, `24` §5–§6): injecting
+   `main.js` into `/prigorody/` leaves it 0/0/612, route-aborting it on `/` leaves 600/726/598, and the last
+   remaining structural candidate — the route's unique inline capture-phase `wheel`/`touchstart` listeners
+   and their `mc-fast-init` block — was ablated in flight against a byte-identical rewrite control with no
+   change. Excluded: `main.js`, the overlay, computed overflow, the runtime rule set,
+   `overscroll-behavior-y`, the inline listeners, the fast-init class**; ~~re-measure Cache Storage across two builds to turn
    the W18-1 mechanism into an accumulation measurement~~ — **void (wave 21, `23` §4): W18-1 is withdrawn, so
    there is no mechanism to accumulate; Cache Storage was instead censused at runtime (1 store, 24 entries,
    1 147 815 B, 24/24 exact hits)**; take the School side of the `aria-modal` inversion
@@ -1145,7 +1260,8 @@
    circle-versus-box test to the full wording (circle-versus-circle between undersized targets) and evaluate the
    essential/equivalent exceptions systematically; resolve or bound the `incomplete` contrast set on
    `/meringue-roll/`, `/` and `/svadebnye-torty/` so CINNABAR's light-contrast row becomes closable; measure
-   touch modality on both sites, still never done in nineteen waves; and re-run the School geometry with
+   ~~touch modality on both sites, still never done in nineteen waves~~ — **done (wave 22, `24` §4, §9:
+   divergence 0 on Cake's 30 routes and on School's 20 banner routes)**; and re-run the School geometry with
    webfonts available, if a font-faithful path ever exists in this sandbox.
 
 12. ~~Adjudicate `CINNABAR-MC-HANDOFF-LONG-001` with a cart + messenger harness~~ — done (wave 20, `22`),
@@ -1164,12 +1280,19 @@
    branch it retires and repairs half the divergences it tabulates), and closed two suspicions as
    non-defects after measuring them (the refusal panel is genuinely visible; ANVIL's own
    `#calcPanelBackdrop` blocker was probe ordering). Optional remainders (only with new grounds):
-   measure the touch modality that nineteen waves have never touched, on both sites; decide with the
+   ~~measure the touch modality that nineteen waves have never touched, on both sites~~ — **done (wave 22,
+   `24`)**; decide with the
    owner whether W20-1's two ceiling idioms should converge before anyone writes a target-size or
    disabled-state gate that would have to pick one; extend the handoff ladder to the Telegram side,
    which this wave measured only as an escape (24 characters, no `?text=`) and never as a carrier;
-   and re-measure the dock-reveal gate (W20-8) with a finger rather than a mouse, since its asymmetry
-   between touch and keyboard is exactly the kind of claim a `hasTouch` emulation cannot settle.
+   ~~and re-measure the dock-reveal gate (W20-8) with a finger rather than a mouse, since its asymmetry
+   between touch and keyboard is exactly the kind of claim a `hasTouch` emulation cannot settle~~ — **done
+   (wave 22, `24` §8): W20-8 holds under a finger (7 drags to `scrollY 3395`, still 0/5 hit-test points,
+   identical to wheel and PageDown; one tap on `.calc-type-card` opens it), and the asymmetry is resolved
+   exactly — `#calcCollapsedBar` is `tabindex="0"`, `visibility:visible`, `checkVisibility() true`,
+   `pointer-events:none` with 21 of its 94 px inside the viewport, so hit-testing cannot see it while the tab
+   order contains it at press #110 of 301. ANVIL's own 80-press result is withdrawn as a false negative
+   produced by the probe's cap (§A50)**.
 
 13. ~~Adjudicate PROBIT wave 13 (PWA) and re-audit ANVIL's own W18-1~~ — done (wave 21, `23`), which discharged
    the last un-audited PROBIT Cake file whose subject ANVIL had already touched, and turned the exercise into a
@@ -1189,11 +1312,27 @@
    prior online paint, the one scenario where W21-4's missing LCP image bites and which wave 21 could only infer;
    enumerate the gallery's 44 works offline rather than capping at eight failures per route; and test the offline
    fallback with a real router-level disconnect rather than `setOffline(true)`.
+14. ~~Measure the touch modality on both sites, and settle MC-06's mechanism~~ — done (wave 22, `24`), which
+   closed the boundary three separate documents had left open (doc `22` §17 and the closing sections of both
+   CALIPER comments) and turned into two self-corrections plus one withdrawal: ANVIL's 80-Tab dock result is a
+   false negative from a probe cap smaller than the page's 301 focusables (§A50); doc `22` §14's two
+   `css/final-fixes.css` anchors are closing braces at the audited revision; and the «proximate wheel
+   blocker» label on `overscroll-behavior-y:none` is withdrawn while the counterfactual behind it stands
+   (§A30). The wave also filed the consent-semantics finding that the fail-closed default is pre-written *and*
+   pre-rendered as selected, so a refusal cannot be told from a non-decision in storage (§A49), and measured
+   the School half of the inversion with the same instruments (§A51). Optional remainders (only with new
+   grounds): attribute the 25/5 split by a product-side markup bisect of the five hold-outs, the one
+   instrument ANVIL cannot run without editing product files; measure the same five routes on a real device,
+   since inertial scrolling, rubber-banding and `touch-action` handling differ from headless Chromium and a
+   real finger may diverge where this harness found 0 divergence; explain the two cells that run the other
+   way (hiding the overlay on `/` turned a leak into a block; the third consecutive wheel on
+   `/prigorody/murino/` did not scroll); extend the dismissal census from 8 routes to all 30; and re-run the
+   School decision cells across more of its 169 consenting routes rather than the 2 measured.
 
 ## F. Boundaries honoured
 
 Product repos read-only; no publications/deletions/provider writes; no credentials or secrets in
 AuditRepo; counterfactuals lived in /tmp copies; retention respected (no full LHRs committed,
-summaries only); one cumulative PR per wave (#627 waves 1–16, #636 waves 17–18, #641 wave 19, #643 wave 20 —
-all merged; wave 21 opens its own); validator `scripts/validate_audit_repo.py` PASS
+summaries only); one cumulative PR per wave (#627 waves 1–16, #636 waves 17–18, #641 wave 19, #643 wave 20,
+#645 wave 21 — all merged; wave 22 opens its own); validator `scripts/validate_audit_repo.py` PASS
 (exit 0) at every commit.
