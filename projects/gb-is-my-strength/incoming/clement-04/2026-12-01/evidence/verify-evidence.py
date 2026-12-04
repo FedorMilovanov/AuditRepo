@@ -581,6 +581,27 @@ def check_handoff_matches_evidence(errors):
                  f"({ds.get('dead_mdx_count')} mdx, {ds.get('dead_components_count')} astro)",
                  errors)
 
+    ds2_path = HERE / 'dead-sources.json'
+    if ds2_path.is_file():
+        ds = json.loads(ds2_path.read_text(encoding='utf-8'))
+        dead = {c['file'] for c in ds.get('dead_components') or []}
+        dead |= {c['file'] for c in ds.get('dead_mdx') or []}
+        acknowledged = set()
+        for name in ('lang-of-parts-census-16.json', 'author-meta-census.json'):
+            path = HERE / name
+            if not path.is_file():
+                continue
+            data = json.loads(path.read_text(encoding='utf-8'))
+            files = [r.get('file') for r in
+                     (data.get('routes') or data.get('rows') or []) if r.get('file')]
+            hit = [f for f in files if f in dead]
+            if name == 'author-meta-census.json':
+                acknowledged |= set(data.get('dead_layouts') or [])
+                hit = [f for f in hit if f not in acknowledged]
+            if hit:
+                fail(f'{name} measures files that no page renders: {hit} — the numbers then '
+                     f'describe text no reader sees', errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None
