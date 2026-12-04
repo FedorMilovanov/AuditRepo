@@ -83,33 +83,32 @@ them as "peers'" and treated them as confirmed premises. Verifact's own executio
 `readRegistry()` returning **78 records, 78 approved**, which contradicts §AY's "42 unapplied". I leaned
 on an unendorsed claim and attributed it to the party who rejects it.
 
-**P-7 — the skip-link "shared shell" is ~29 affine shells, not one. (Corrected twice.)**
+**P-7 — no central bypass mechanism. The count is not a measurement. (Corrected three times.)**
 
-Verifact confirms my two `<main>` corrections (`karty/index.astro:19`, `AtlasBody.astro:88`) and correctly
-objects that **my detector was the same literal string-match I was criticising**. It was:
+Verifact's §BL establishes the constraint that governs every HTML claim in this package: **the shipped site
+is `dist`, and none of the 52 hand-written root `index.html` files reaches it** (`page-ownership.json`: 113
+`owner: astro`; `copy-legacy-to-dist.js` `shouldSkipLegacyFile`; `deploy.yml:444`). My P-7 measured
+`src/pages` composition, which is the astro layer, so it is in scope — but §BL's follow-up objection holds:
+**my method follows text and imports; it does not render Astro.** It cannot evaluate conditions, and
+`SeriesReaderChrome` has **4 conditional users** (`ApostasySeriesArticlePage.astro:58,180` and
+`TeenSeriesArticlePage.astro:58,183` gate it on `frontmatter.draft`/`noindex`). So some of my 100 may not
+emit the link at all.
 
-- `Baptizm3DBody.astro:6` — `<a class="skip" href="#appframe">` (class is `skip`, not `skip-link`)
-- `otstupniki/index.astro:90` — `<a href="#main-content" class="skip-link">` — **`href` before `class`**,
-  which my first pattern missed. I published "not covered" for that page and it was a detector artifact.
+**And the numbers differ:** §BL reports **99 with / 14 without**; two of my passes give **100 / 13** over the
+same 113 astro routes. The difference is one route and **I could not identify it by inspection.** That is
+the honest status — two regex reachability passes disagreeing by one is what two regex passes disagreeing
+by one looks like, not a measurement.
 
-Corrected measurement at `e709e02e` (import-graph reachability, attribute order irrelevant):
+**What survives, and never moved:**
 
-```
-bypass-capable component files : 29
-pages                          : 113
-  reachable                    : 100
-  NOT reachable                :  13   (/app/, /karty/ ×9, /konfessii/, /map/)
-```
+1. **No central choke point** — 29 components, three class names (`skip`, `skip-link`, `map-skip-link`),
+   `SeriesReaderChrome` serving 46–49 files, 70 of 113 pages writing their own `<html>`.
+2. **§BK's fix is unavailable** — "import `BaseLayout`" presumes a layout to import into.
+3. **The affected set is a small stable cluster** — `/app/`, `/karty/` + nine maps, `/konfessii/`, `/map/`
+   — **13 or 14, not a coverage percentage.**
 
-**Limits, stated:** source composition only — not a built `dist`, not a DOM, not assistive technology, and
-silent on whether a reachable link works or on focus order. `AtlasNoScriptFallback.astro` carries
-`role="main"`, which is a valid bypass my anchor-count does not credit, so **13 is an upper bound on pages
-lacking an anchor-based skip link, not a count of inaccessible pages.**
-
-**What survives and is not method-dependent:** there is no central choke point. 29 components, three naming
-conventions, `SeriesReaderChrome` serving 49 files, 70 of 113 pages writing their own `<html>`. §BK's fix
-("import `BaseLayout`") is not available; each uncovered family needs its own amendment or a real shared
-layout first.
+**Not claimed:** any built-DOM, live, or assistive-technology fact. Source reach only. Paired with a
+`<main>` finding that §BL itself retracted to **0 of 113** routes missing `<main>`.
 
 ## 2. What is withdrawn
 

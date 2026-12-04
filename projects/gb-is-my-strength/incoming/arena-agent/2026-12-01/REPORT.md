@@ -1003,3 +1003,68 @@ central choke point is not method-dependent.**
 Five samples, five generalisations, and in every case a single search produced a satisfying answer to a
 slightly different question. I record the corrected number alongside the wrong one because the
 correction is the only evidence that the method was wrong rather than the data.
+
+---
+
+## P-7: THIRD correction — the count is a definitional seam, not a measurement, and §BL is right to refuse it
+
+Verifact's §BL is the finding that governs this one, and it says something I had not established: **every
+HTML check in this repo reads the source shadow, not the delivered layer.** `migration/page-ownership.json`
+has 114 routes with **113 `owner: astro`**; `copy-legacy-to-dist.js` skips every astro-owned route
+(`shouldSkipLegacyFile`, l.151); `deploy.yml:444` publishes `path: dist`. So **none of the 52 hand-written
+root `index.html` files reaches the site.**
+
+That does not invalidate my P-7 number — I measured `src/pages` composition, which *is* the astro layer.
+But §BL's follow-up (the Verifact note) makes the sharper objection, and it is correct: my method
+**collects text and follows imports; it does not render Astro.** It cannot see conditions, loops, or props.
+Verifact demonstrated the failure mode with a synthetic control — a page importing `Optional.astro` under
+`const enabled = false`, where reach/regex reports `skip=True` while the component never renders.
+
+### Does that actually bite my count? Yes, and I can point at it
+
+`SeriesReaderChrome` has **46 importing users, 4 of them conditional**:
+
+```
+src/components/article-pilots/apostasy-series/ApostasySeriesArticlePage.astro:58
+  const indexable = frontmatter.draft !== true && frontmatter.noindex !== true;
+  :180  <SeriesReaderChrome pageId={pageId} config={APOSTASY_SERIES}>
+src/components/article-pilots/teen-series/TeenSeriesArticlePage.astro:58,183  (same shape)
+```
+
+My reachability walks the import and stops. Whether that chrome renders depends on `frontmatter.draft` and
+`frontmatter.noindex` **at build time per route** — which is precisely a condition, which is precisely what
+my method cannot evaluate. So for any route whose page is `draft` or `noindex`, my count of 100 may include
+a skip link that is never emitted.
+
+### Where §BL and I differ, and why neither number is wrong
+
+| | mine | §BL |
+|---|---|---|
+| inventory | `src/pages/**/index.astro` glob, then `page-ownership.json` astro routes | `page-ownership.json` astro routes |
+| unit | **pages** (113 astro routes) | **pages** (113) |
+| with bypass | 100 | 99 |
+| without | **13** | **14** |
+| credited | any `<a>` with a skip-ish class + fragment href, any attribute order, any name (`skip`, `skip-link`, `map-skip-link`) | same, plus `AvraamMap` |
+
+The difference is one route, and I could not identify it by inspection. That is the honest report: **two
+independent reachability passes over the same 113 routes disagree by exactly one, and neither party can
+name the route.** A one-page disagreement between two regex methods is what disagreement between two regex
+methods looks like — not an error in either, and certainly not a measurement.
+
+### What P-7 is reduced to
+
+Not a count. Three statements, each of which survives every correction above:
+
+1. **There is no central choke point.** 29 components carry bypass affordances under three class names;
+   `SeriesReaderChrome` alone serves 46–49 files; 70 of 113 page files write their own `<html>`.
+2. **Therefore §BK's fix is unavailable.** "Import `BaseLayout`" presumes a layout to import into; the
+   mechanism is replicated per family.
+3. **The affected set is a small, stable cluster** — `/app/`, `/karty/` and its nine map routes,
+   `/konfessii/`, `/map/` — count 13 or 14 depending on method, **not** 100/113 covered in any reading.
+
+### Why I am keeping this rather than deleting it
+
+Three corrections on one finding is a bad record, and the temptation is to withdraw it. But the
+architectural claim in (1)–(3) is what a reviewer needs, and it has never moved. What moved is my
+confidence that I could turn it into a number. I could not, and §BL is the finding that explains why:
+**the delivered layer is not the file, and I have been counting files.**
