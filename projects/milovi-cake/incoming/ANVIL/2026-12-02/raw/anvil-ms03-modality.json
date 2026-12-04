@@ -1,0 +1,758 @@
+{
+  "generated": "2026-12-03T03:04:59.688Z",
+  "note": "Paired Cake/School consent-modality probe, one launch config, fresh context per cell",
+  "cells": [
+    {
+      "side": "school",
+      "viewport": "390x844",
+      "state": {
+        "dialogPresent": false,
+        "dialogRole": null,
+        "ariaModal": null,
+        "ariaModalOn": null,
+        "dialogRect": null,
+        "dockRect": {
+          "x": 16,
+          "y": 760.5,
+          "w": 358,
+          "h": 63.5
+        },
+        "ctaRect": {
+          "x": 16,
+          "y": 721.21875,
+          "w": 167.5625,
+          "h": 50.5
+        },
+        "dockCoveredByDialog": null,
+        "ctaCoveredByDock": {
+          "pct": 22.2,
+          "ix": 168,
+          "iy": 11
+        },
+        "ctaCoveredByDialog": null,
+        "dockTopAtCentre": {
+          "tag": "A",
+          "cls": "relative flex min-h-11 w-full flex-col items-center gap-1 py",
+          "isSelfOrChild": true
+        },
+        "ctaTopAtCentre": {
+          "tag": "A",
+          "cls": "inline-flex items-center justify-center border border-amber-",
+          "isSelfOrChild": true
+        },
+        "activeElement": {
+          "tag": "BODY",
+          "choice": null,
+          "cls": ""
+        },
+        "htmlOvX": "visible",
+        "htmlOvY": "visible",
+        "bodyOvY": "visible",
+        "bodyPos": "static",
+        "docHeight": 6876,
+        "scrollingElement": "HTML",
+        "settingsPill": null,
+        "dialogText": null
+      },
+      "before": 0,
+      "afterWheel": 500,
+      "dWheel": 500,
+      "wheelCancelable": true,
+      "afterPgDn": 665,
+      "dPgDn": 665,
+      "afterScrollBy": 500,
+      "dScrollBy": 500,
+      "afterEscape": {
+        "dialogStillPresent": false,
+        "dialogOpen": null
+      },
+      "tabSeq": [
+        {
+          "tag": "A",
+          "txt": "Перейти к содержимому",
+          "cls": "skip-to-content",
+          "insideDialog": null
+        },
+        {
+          "tag": "A",
+          "txt": "Pâtisserie RusseFrench Pastr",
+          "cls": "haptic-btn group flex min-w-0 items-center ga",
+          "insideDialog": null
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "Поиск⌘K",
+          "cls": "inline-flex h-11 w-11 shrink-0 items-center j",
+          "insideDialog": null
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "",
+          "cls": "inline-flex h-11 w-11 shrink-0 items-center j",
+          "insideDialog": null
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "",
+          "cls": "flex h-11 w-11 shrink-0 items-center justify-",
+          "insideDialog": null
+        },
+        {
+          "tag": "A",
+          "txt": "Milovi Cake",
+          "cls": "text-amber-300 underline-offset-2 hover:under",
+          "insideDialog": null
+        }
+      ]
+    },
+    {
+      "side": "school",
+      "viewport": "375x667",
+      "state": {
+        "dialogPresent": false,
+        "dialogRole": null,
+        "ariaModal": null,
+        "ariaModalOn": null,
+        "dialogRect": null,
+        "dockRect": {
+          "x": 16,
+          "y": 583.5,
+          "w": 343,
+          "h": 63.5
+        },
+        "ctaRect": {
+          "x": 16,
+          "y": 604.984375,
+          "w": 167.5625,
+          "h": 50.5
+        },
+        "dockCoveredByDialog": null,
+        "ctaCoveredByDock": {
+          "pct": 83.2,
+          "ix": 168,
+          "iy": 42
+        },
+        "ctaCoveredByDialog": null,
+        "dockTopAtCentre": {
+          "tag": "A",
+          "cls": "relative flex min-h-11 w-full flex-col items-center gap-1 py",
+          "isSelfOrChild": true
+        },
+        "ctaTopAtCentre": {
+          "tag": "SPAN",
+          "cls": "relative font-mono text-[11px] uppercase tracking-[0.16em] t",
+          "isSelfOrChild": false
+        },
+        "activeElement": {
+          "tag": "BODY",
+          "choice": null,
+          "cls": ""
+        },
+        "htmlOvX": "visible",
+        "htmlOvY": "visible",
+        "bodyOvY": "visible",
+        "bodyPos": "static",
+        "docHeight": 6985,
+        "scrollingElement": "HTML",
+        "settingsPill": null,
+        "dialogText": null
+      },
+      "before": 0,
+      "afterWheel": 500,
+      "dWheel": 500,
+      "wheelCancelable": true,
+      "afterPgDn": 510,
+      "dPgDn": 510,
+      "afterScrollBy": 500,
+      "dScrollBy": 500,
+      "afterEscape": {
+        "dialogStillPresent": false,
+        "dialogOpen": null
+      },
+      "tabSeq": [
+        {
+          "tag": "A",
+          "txt": "Перейти к содержимому",
+          "cls": "skip-to-content",
+          "insideDialog": null
+        },
+        {
+          "tag": "A",
+          "txt": "Pâtisserie RusseFrench Pastr",
+          "cls": "haptic-btn group flex min-w-0 items-center ga",
+          "insideDialog": null
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "Поиск⌘K",
+          "cls": "inline-flex h-11 w-11 shrink-0 items-center j",
+          "insideDialog": null
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "",
+          "cls": "inline-flex h-11 w-11 shrink-0 items-center j",
+          "insideDialog": null
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "",
+          "cls": "flex h-11 w-11 shrink-0 items-center justify-",
+          "insideDialog": null
+        },
+        {
+          "tag": "A",
+          "txt": "Milovi Cake",
+          "cls": "text-amber-300 underline-offset-2 hover:under",
+          "insideDialog": null
+        }
+      ]
+    },
+    {
+      "side": "school",
+      "viewport": "360x640",
+      "state": {
+        "dialogPresent": false,
+        "dialogRole": null,
+        "ariaModal": null,
+        "ariaModalOn": null,
+        "dialogRect": null,
+        "dockRect": {
+          "x": 16,
+          "y": 556.5,
+          "w": 328,
+          "h": 63.5
+        },
+        "ctaRect": {
+          "x": 16,
+          "y": 604.984375,
+          "w": 167.5625,
+          "h": 50.5
+        },
+        "dockCoveredByDialog": null,
+        "ctaCoveredByDock": {
+          "pct": 29.7,
+          "ix": 168,
+          "iy": 15
+        },
+        "ctaCoveredByDialog": null,
+        "dockTopAtCentre": {
+          "tag": "A",
+          "cls": "relative flex min-h-11 w-full flex-col items-center gap-1 py",
+          "isSelfOrChild": true
+        },
+        "ctaTopAtCentre": {
+          "tag": "A",
+          "cls": "inline-flex items-center justify-center border border-amber-",
+          "isSelfOrChild": true
+        },
+        "activeElement": {
+          "tag": "BODY",
+          "choice": null,
+          "cls": ""
+        },
+        "htmlOvX": "visible",
+        "htmlOvY": "visible",
+        "bodyOvY": "visible",
+        "bodyPos": "static",
+        "docHeight": 7184,
+        "scrollingElement": "HTML",
+        "settingsPill": null,
+        "dialogText": null
+      },
+      "before": 0,
+      "afterWheel": 500,
+      "dWheel": 500,
+      "wheelCancelable": true,
+      "afterPgDn": 486,
+      "dPgDn": 486,
+      "afterScrollBy": 500,
+      "dScrollBy": 500,
+      "afterEscape": {
+        "dialogStillPresent": false,
+        "dialogOpen": null
+      },
+      "tabSeq": [
+        {
+          "tag": "A",
+          "txt": "Перейти к содержимому",
+          "cls": "skip-to-content",
+          "insideDialog": null
+        },
+        {
+          "tag": "A",
+          "txt": "Pâtisserie RusseFrench Pastr",
+          "cls": "haptic-btn group flex min-w-0 items-center ga",
+          "insideDialog": null
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "Поиск⌘K",
+          "cls": "inline-flex h-11 w-11 shrink-0 items-center j",
+          "insideDialog": null
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "",
+          "cls": "inline-flex h-11 w-11 shrink-0 items-center j",
+          "insideDialog": null
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "",
+          "cls": "flex h-11 w-11 shrink-0 items-center justify-",
+          "insideDialog": null
+        },
+        {
+          "tag": "A",
+          "txt": "Milovi Cake",
+          "cls": "text-amber-300 underline-offset-2 hover:under",
+          "insideDialog": null
+        }
+      ]
+    },
+    {
+      "side": "school",
+      "viewport": "320x568",
+      "state": {
+        "dialogPresent": false,
+        "dialogRole": null,
+        "ariaModal": null,
+        "ariaModalOn": null,
+        "dialogRect": null,
+        "dockRect": {
+          "x": 16,
+          "y": 484.5,
+          "w": 288,
+          "h": 63.5
+        },
+        "ctaRect": {
+          "x": 16,
+          "y": 604.984375,
+          "w": 167.5625,
+          "h": 50.5
+        },
+        "dockCoveredByDialog": null,
+        "ctaCoveredByDock": {
+          "pct": 0,
+          "ix": 168,
+          "iy": 0
+        },
+        "ctaCoveredByDialog": null,
+        "dockTopAtCentre": {
+          "tag": "A",
+          "cls": "relative flex min-h-11 w-full flex-col items-center gap-1 py",
+          "isSelfOrChild": true
+        },
+        "ctaTopAtCentre": null,
+        "activeElement": {
+          "tag": "BODY",
+          "choice": null,
+          "cls": ""
+        },
+        "htmlOvX": "visible",
+        "htmlOvY": "visible",
+        "bodyOvY": "visible",
+        "bodyPos": "static",
+        "docHeight": 7467,
+        "scrollingElement": "HTML",
+        "settingsPill": null,
+        "dialogText": null
+      },
+      "before": 0,
+      "afterWheel": 500,
+      "dWheel": 500,
+      "wheelCancelable": true,
+      "afterPgDn": 423,
+      "dPgDn": 423,
+      "afterScrollBy": 500,
+      "dScrollBy": 500,
+      "afterEscape": {
+        "dialogStillPresent": false,
+        "dialogOpen": null
+      },
+      "tabSeq": [
+        {
+          "tag": "A",
+          "txt": "Перейти к содержимому",
+          "cls": "skip-to-content",
+          "insideDialog": null
+        },
+        {
+          "tag": "A",
+          "txt": "Pâtisserie RusseFrench Pastr",
+          "cls": "haptic-btn group flex min-w-0 items-center ga",
+          "insideDialog": null
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "Поиск⌘K",
+          "cls": "inline-flex h-11 w-11 shrink-0 items-center j",
+          "insideDialog": null
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "",
+          "cls": "inline-flex h-11 w-11 shrink-0 items-center j",
+          "insideDialog": null
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "",
+          "cls": "flex h-11 w-11 shrink-0 items-center justify-",
+          "insideDialog": null
+        },
+        {
+          "tag": "A",
+          "txt": "Milovi Cake",
+          "cls": "text-amber-300 underline-offset-2 hover:under",
+          "insideDialog": null
+        }
+      ]
+    },
+    {
+      "side": "cake",
+      "viewport": "390x844",
+      "state": {
+        "dialogPresent": true,
+        "dialogRole": "dialog(nested)",
+        "ariaModal": "true",
+        "ariaModalOn": "nested[role=dialog]",
+        "dialogRect": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844
+        },
+        "dockRect": null,
+        "ctaRect": null,
+        "dockCoveredByDialog": null,
+        "ctaCoveredByDock": null,
+        "ctaCoveredByDialog": null,
+        "dockTopAtCentre": null,
+        "ctaTopAtCentre": null,
+        "activeElement": {
+          "tag": "BUTTON",
+          "choice": null,
+          "cls": "mc-consent-close"
+        },
+        "htmlOvX": "hidden",
+        "htmlOvY": "auto",
+        "bodyOvY": "hidden",
+        "bodyPos": "static",
+        "docHeight": 14374,
+        "scrollingElement": "HTML",
+        "settingsPill": null,
+        "dialogText": "× КОНФИДЕНЦИАЛЬНОСТЬ Настройки аналитики Сайт полностью работает без аналитики. Google Analytics и Яндекс.Метрика подключаются только после разрешения"
+      },
+      "before": 0,
+      "afterWheel": 500,
+      "dWheel": 500,
+      "wheelCancelable": true,
+      "afterPgDn": 738,
+      "dPgDn": 738,
+      "afterScrollBy": 500,
+      "dScrollBy": 500,
+      "afterEscape": {
+        "dialogStillPresent": true,
+        "dialogOpen": false
+      },
+      "tabSeq": [
+        {
+          "tag": "A",
+          "txt": "Milovi Cake",
+          "cls": "lp-logo",
+          "insideDialog": false
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "",
+          "cls": "lp-theme-toggle",
+          "insideDialog": false
+        },
+        {
+          "tag": "SUMMARY",
+          "txt": "",
+          "cls": "",
+          "insideDialog": false
+        },
+        {
+          "tag": "A",
+          "txt": "Уточнить дату свадьбы ↗",
+          "cls": "wed-mobile-first-action",
+          "insideDialog": false
+        },
+        {
+          "tag": "INPUT",
+          "txt": "",
+          "cls": "ym-disable-keys",
+          "insideDialog": false
+        },
+        {
+          "tag": "INPUT",
+          "txt": "",
+          "cls": "ym-disable-keys",
+          "insideDialog": false
+        }
+      ]
+    },
+    {
+      "side": "cake",
+      "viewport": "375x667",
+      "state": {
+        "dialogPresent": true,
+        "dialogRole": "dialog(nested)",
+        "ariaModal": "true",
+        "ariaModalOn": "nested[role=dialog]",
+        "dialogRect": {
+          "x": 0,
+          "y": 0,
+          "w": 375,
+          "h": 667
+        },
+        "dockRect": null,
+        "ctaRect": null,
+        "dockCoveredByDialog": null,
+        "ctaCoveredByDock": null,
+        "ctaCoveredByDialog": null,
+        "dockTopAtCentre": null,
+        "ctaTopAtCentre": null,
+        "activeElement": {
+          "tag": "BUTTON",
+          "choice": null,
+          "cls": "mc-consent-close"
+        },
+        "htmlOvX": "hidden",
+        "htmlOvY": "auto",
+        "bodyOvY": "hidden",
+        "bodyPos": "static",
+        "docHeight": 15977,
+        "scrollingElement": "HTML",
+        "settingsPill": null,
+        "dialogText": "× КОНФИДЕНЦИАЛЬНОСТЬ Настройки аналитики Сайт полностью работает без аналитики. Google Analytics и Яндекс.Метрика подключаются только после разрешения"
+      },
+      "before": 0,
+      "afterWheel": 500,
+      "dWheel": 500,
+      "wheelCancelable": true,
+      "afterPgDn": 583,
+      "dPgDn": 583,
+      "afterScrollBy": 500,
+      "dScrollBy": 500,
+      "afterEscape": {
+        "dialogStillPresent": true,
+        "dialogOpen": false
+      },
+      "tabSeq": [
+        {
+          "tag": "A",
+          "txt": "Milovi Cake",
+          "cls": "lp-logo",
+          "insideDialog": false
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "",
+          "cls": "lp-theme-toggle",
+          "insideDialog": false
+        },
+        {
+          "tag": "SUMMARY",
+          "txt": "",
+          "cls": "",
+          "insideDialog": false
+        },
+        {
+          "tag": "A",
+          "txt": "Уточнить дату свадьбы ↗",
+          "cls": "wed-mobile-first-action",
+          "insideDialog": false
+        },
+        {
+          "tag": "INPUT",
+          "txt": "",
+          "cls": "ym-disable-keys",
+          "insideDialog": false
+        },
+        {
+          "tag": "INPUT",
+          "txt": "",
+          "cls": "ym-disable-keys",
+          "insideDialog": false
+        }
+      ]
+    },
+    {
+      "side": "cake",
+      "viewport": "360x640",
+      "state": {
+        "dialogPresent": true,
+        "dialogRole": "dialog(nested)",
+        "ariaModal": "true",
+        "ariaModalOn": "nested[role=dialog]",
+        "dialogRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 640
+        },
+        "dockRect": null,
+        "ctaRect": null,
+        "dockCoveredByDialog": null,
+        "ctaCoveredByDock": null,
+        "ctaCoveredByDialog": null,
+        "dockTopAtCentre": null,
+        "ctaTopAtCentre": null,
+        "activeElement": {
+          "tag": "BUTTON",
+          "choice": null,
+          "cls": "mc-consent-close"
+        },
+        "htmlOvX": "hidden",
+        "htmlOvY": "auto",
+        "bodyOvY": "hidden",
+        "bodyPos": "static",
+        "docHeight": 16066,
+        "scrollingElement": "HTML",
+        "settingsPill": null,
+        "dialogText": "× КОНФИДЕНЦИАЛЬНОСТЬ Настройки аналитики Сайт полностью работает без аналитики. Google Analytics и Яндекс.Метрика подключаются только после разрешения"
+      },
+      "before": 0,
+      "afterWheel": 500,
+      "dWheel": 500,
+      "wheelCancelable": true,
+      "afterPgDn": 560,
+      "dPgDn": 560,
+      "afterScrollBy": 500,
+      "dScrollBy": 500,
+      "afterEscape": {
+        "dialogStillPresent": true,
+        "dialogOpen": false
+      },
+      "tabSeq": [
+        {
+          "tag": "A",
+          "txt": "Milovi Cake",
+          "cls": "lp-logo",
+          "insideDialog": false
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "",
+          "cls": "lp-theme-toggle",
+          "insideDialog": false
+        },
+        {
+          "tag": "SUMMARY",
+          "txt": "",
+          "cls": "",
+          "insideDialog": false
+        },
+        {
+          "tag": "A",
+          "txt": "Уточнить дату свадьбы ↗",
+          "cls": "wed-mobile-first-action",
+          "insideDialog": false
+        },
+        {
+          "tag": "INPUT",
+          "txt": "",
+          "cls": "ym-disable-keys",
+          "insideDialog": false
+        },
+        {
+          "tag": "INPUT",
+          "txt": "",
+          "cls": "ym-disable-keys",
+          "insideDialog": false
+        }
+      ]
+    },
+    {
+      "side": "cake",
+      "viewport": "320x568",
+      "state": {
+        "dialogPresent": true,
+        "dialogRole": "dialog(nested)",
+        "ariaModal": "true",
+        "ariaModalOn": "nested[role=dialog]",
+        "dialogRect": {
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 568
+        },
+        "dockRect": null,
+        "ctaRect": null,
+        "dockCoveredByDialog": null,
+        "ctaCoveredByDock": null,
+        "ctaCoveredByDialog": null,
+        "dockTopAtCentre": null,
+        "ctaTopAtCentre": null,
+        "activeElement": {
+          "tag": "BUTTON",
+          "choice": null,
+          "cls": "mc-consent-close"
+        },
+        "htmlOvX": "hidden",
+        "htmlOvY": "auto",
+        "bodyOvY": "hidden",
+        "bodyPos": "static",
+        "docHeight": 16544,
+        "scrollingElement": "HTML",
+        "settingsPill": null,
+        "dialogText": "× КОНФИДЕНЦИАЛЬНОСТЬ Настройки аналитики Сайт полностью работает без аналитики. Google Analytics и Яндекс.Метрика подключаются только после разрешения"
+      },
+      "before": 0,
+      "afterWheel": 500,
+      "dWheel": 500,
+      "wheelCancelable": true,
+      "afterPgDn": 497,
+      "dPgDn": 497,
+      "afterScrollBy": 500,
+      "dScrollBy": 500,
+      "afterEscape": {
+        "dialogStillPresent": true,
+        "dialogOpen": false
+      },
+      "tabSeq": [
+        {
+          "tag": "A",
+          "txt": "Milovi Cake",
+          "cls": "lp-logo",
+          "insideDialog": false
+        },
+        {
+          "tag": "BUTTON",
+          "txt": "",
+          "cls": "lp-theme-toggle",
+          "insideDialog": false
+        },
+        {
+          "tag": "SUMMARY",
+          "txt": "",
+          "cls": "",
+          "insideDialog": false
+        },
+        {
+          "tag": "A",
+          "txt": "Уточнить дату свадьбы ↗",
+          "cls": "wed-mobile-first-action",
+          "insideDialog": false
+        },
+        {
+          "tag": "INPUT",
+          "txt": "",
+          "cls": "ym-disable-keys",
+          "insideDialog": false
+        },
+        {
+          "tag": "INPUT",
+          "txt": "",
+          "cls": "ym-disable-keys",
+          "insideDialog": false
+        }
+      ]
+    }
+  ]
+}

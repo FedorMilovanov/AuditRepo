@@ -1,0 +1,534 @@
+{
+ "anchor": "025b9b2 local _site",
+ "part3": "wheel-absorption artifact, CALIPER's working fix variant, the class's second consumer (nav hiding), nav-sheet fallback",
+ "A": [
+  {
+   "route": "/prigorody/",
+   "openState": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 2709,
+    "seScrollRange": 1865,
+    "dialog": {
+     "y": 374,
+     "h": 470,
+     "scrollTop": 0,
+     "scrollHeight": 469,
+     "clientHeight": 469,
+     "scrollable": false
+    },
+    "nav": {
+     "id": "mcNav",
+     "transform": "matrix(1, 0, 0, 1, 0, 88)",
+     "pointerEvents": "none",
+     "y": 864,
+     "h": 60,
+     "inViewport": false
+    }
+   },
+   "wheelOutsideDialog": {
+    "point": {
+     "x": 195,
+     "y": 187
+    },
+    "dy": 500,
+    "windowDelta": 0,
+    "dialogScrollTopDelta": 0,
+    "before": {
+     "w": 0,
+     "d": 0
+    },
+    "after": {
+     "w": 0,
+     "d": 0
+    }
+   },
+   "wheelInsideDialog": {
+    "point": {
+     "x": 195,
+     "y": 832
+    },
+    "dy": 500,
+    "windowDelta": 0,
+    "dialogScrollTopDelta": 0,
+    "before": {
+     "w": 0,
+     "d": 0
+    },
+    "after": {
+     "w": 0,
+     "d": 0
+    }
+   },
+   "pageDown": 612,
+   "navWithClass": {
+    "transform": "matrix(1, 0, 0, 1, 0, 88)",
+    "pe": "none",
+    "y": 864,
+    "visible": false
+   },
+   "navAfterRemovingClass": {
+    "transform": "matrix(1, 0, 0, 1, 0, 88)",
+    "pe": "none",
+    "y": 864,
+    "visible": false
+   },
+   "fixApplied": {
+    "scrollYBefore": 0,
+    "bodyPos": "fixed",
+    "docHeight": 844
+   },
+   "fix_scrollYImmediately": 0,
+   "fix_yBeforeApply": 600,
+   "fix_wheelOutside": {
+    "point": {
+     "x": 195,
+     "y": 187
+    },
+    "dy": 500,
+    "windowDelta": 0,
+    "dialogScrollTopDelta": 0,
+    "before": {
+     "w": 0,
+     "d": 0
+    },
+    "after": {
+     "w": 0,
+     "d": 0
+    }
+   },
+   "fix_pageDown": 0,
+   "fix_scrollBy": {
+    "before": 0,
+    "after": 0
+   },
+   "fix_afterRemove": {
+    "scrollY": 0,
+    "bodyPos": "static",
+    "docHeight": 2709
+   },
+   "fix_jumpedToTop": true
+  },
+  {
+   "route": "/",
+   "openState": {
+    "scrollY": 0,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 12039,
+    "seScrollRange": 11195,
+    "dialog": {
+     "y": 374,
+     "h": 470,
+     "scrollTop": 0,
+     "scrollHeight": 469,
+     "clientHeight": 469,
+     "scrollable": false
+    },
+    "nav": {
+     "id": "mcNav",
+     "transform": "matrix(1, 0, 0, 1, 0, 88)",
+     "pointerEvents": "none",
+     "y": 864,
+     "h": 60,
+     "inViewport": false
+    }
+   },
+   "wheelOutsideDialog": {
+    "point": {
+     "x": 195,
+     "y": 187
+    },
+    "dy": 500,
+    "windowDelta": 500,
+    "dialogScrollTopDelta": 0,
+    "before": {
+     "w": 0,
+     "d": 0
+    },
+    "after": {
+     "w": 500,
+     "d": 0
+    }
+   },
+   "wheelInsideDialog": {
+    "point": {
+     "x": 195,
+     "y": 832
+    },
+    "dy": 500,
+    "windowDelta": 500,
+    "dialogScrollTopDelta": 0,
+    "before": {
+     "w": 500,
+     "d": 0
+    },
+    "after": {
+     "w": 1000,
+     "d": 0
+    }
+   },
+   "pageDown": 598,
+   "navWithClass": {
+    "transform": "matrix(1, 0, 0, 1, 0, 88)",
+    "pe": "none",
+    "y": 864,
+    "visible": false
+   },
+   "navAfterRemovingClass": {
+    "transform": "matrix(1, 0, 0, 1, 0, 88)",
+    "pe": "none",
+    "y": 864,
+    "visible": false
+   },
+   "fixApplied": {
+    "scrollYBefore": 0,
+    "bodyPos": "fixed",
+    "docHeight": 844
+   },
+   "fix_scrollYImmediately": 0,
+   "fix_yBeforeApply": 600,
+   "fix_wheelOutside": {
+    "point": {
+     "x": 195,
+     "y": 187
+    },
+    "dy": 500,
+    "windowDelta": 0,
+    "dialogScrollTopDelta": 0,
+    "before": {
+     "w": 0,
+     "d": 0
+    },
+    "after": {
+     "w": 0,
+     "d": 0
+    }
+   },
+   "fix_pageDown": 0,
+   "fix_scrollBy": {
+    "before": 0,
+    "after": 0
+   },
+   "fix_afterRemove": {
+    "scrollY": 0,
+    "bodyPos": "static",
+    "docHeight": 12708
+   },
+   "fix_jumpedToTop": true
+  },
+  {
+   "route": "/gallery/",
+   "openState": {
+    "scrollY": 0,
+    "htmlOvX": "visible",
+    "htmlOvY": "visible",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 6443,
+    "seScrollRange": 5599,
+    "dialog": {
+     "y": 336,
+     "h": 508,
+     "scrollTop": 0,
+     "scrollHeight": 506,
+     "clientHeight": 506,
+     "scrollable": false
+    },
+    "nav": null
+   },
+   "wheelOutsideDialog": {
+    "point": {
+     "x": 195,
+     "y": 168
+    },
+    "dy": 500,
+    "windowDelta": 0,
+    "dialogScrollTopDelta": 0,
+    "before": {
+     "w": 0,
+     "d": 0
+    },
+    "after": {
+     "w": 0,
+     "d": 0
+    }
+   },
+   "wheelInsideDialog": {
+    "point": {
+     "x": 195,
+     "y": 832
+    },
+    "dy": 500,
+    "windowDelta": 0,
+    "dialogScrollTopDelta": 0,
+    "before": {
+     "w": 0,
+     "d": 0
+    },
+    "after": {
+     "w": 0,
+     "d": 0
+    }
+   },
+   "pageDown": 0,
+   "navWithClass": "no nav element",
+   "navAfterRemovingClass": "no nav element",
+   "fixApplied": {
+    "scrollYBefore": 0,
+    "bodyPos": "fixed",
+    "docHeight": 844
+   },
+   "fix_scrollYImmediately": 0,
+   "fix_yBeforeApply": 600,
+   "fix_wheelOutside": {
+    "point": {
+     "x": 195,
+     "y": 168
+    },
+    "dy": 500,
+    "windowDelta": 0,
+    "dialogScrollTopDelta": 0,
+    "before": {
+     "w": 0,
+     "d": 0
+    },
+    "after": {
+     "w": 0,
+     "d": 0
+    }
+   },
+   "fix_pageDown": 0,
+   "fix_scrollBy": {
+    "before": 0,
+    "after": 0
+   },
+   "fix_afterRemove": {
+    "scrollY": 0,
+    "bodyPos": "static",
+    "docHeight": 6443
+   },
+   "fix_jumpedToTop": true
+  },
+  {
+   "route": "/svadebnye-torty/",
+   "openState": {
+    "scrollY": 0,
+    "htmlOvX": "hidden",
+    "htmlOvY": "auto",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "docHeight": 14374,
+    "seScrollRange": 13530,
+    "dialog": {
+     "y": 411,
+     "h": 433,
+     "scrollTop": 0,
+     "scrollHeight": 431,
+     "clientHeight": 431,
+     "scrollable": false
+    },
+    "nav": null
+   },
+   "wheelOutsideDialog": {
+    "point": {
+     "x": 195,
+     "y": 206
+    },
+    "dy": 500,
+    "windowDelta": 500,
+    "dialogScrollTopDelta": 0,
+    "before": {
+     "w": 0,
+     "d": 0
+    },
+    "after": {
+     "w": 500,
+     "d": 0
+    }
+   },
+   "wheelInsideDialog": {
+    "point": {
+     "x": 195,
+     "y": 832
+    },
+    "dy": 500,
+    "windowDelta": 500,
+    "dialogScrollTopDelta": 0,
+    "before": {
+     "w": 500,
+     "d": 0
+    },
+    "after": {
+     "w": 1000,
+     "d": 0
+    }
+   },
+   "pageDown": 738,
+   "navWithClass": "no nav element",
+   "navAfterRemovingClass": "no nav element",
+   "fixApplied": {
+    "scrollYBefore": 0,
+    "bodyPos": "fixed",
+    "docHeight": 844
+   },
+   "fix_scrollYImmediately": 0,
+   "fix_yBeforeApply": 600,
+   "fix_wheelOutside": {
+    "point": {
+     "x": 195,
+     "y": 206
+    },
+    "dy": 500,
+    "windowDelta": 0,
+    "dialogScrollTopDelta": 0,
+    "before": {
+     "w": 0,
+     "d": 0
+    },
+    "after": {
+     "w": 0,
+     "d": 0
+    }
+   },
+   "fix_pageDown": 0,
+   "fix_scrollBy": {
+    "before": 0,
+    "after": 0
+   },
+   "fix_afterRemove": {
+    "scrollY": 0,
+    "bodyPos": "static",
+    "docHeight": 14374
+   },
+   "fix_jumpedToTop": true
+  }
+ ],
+ "B": [
+  {
+   "route": "/prigorody/",
+   "baseline": {
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "lockBody": "undefined",
+    "trigger": true
+   },
+   "sheet": {
+    "open": "1",
+    "bodyInlineOverflow": "hidden",
+    "bodyPos": "static",
+    "lockCount": null,
+    "scrollY": 900,
+    "sheet": {
+     "id": "mcSheet",
+     "y": 233,
+     "h": 545,
+     "overflowY": "auto",
+     "scrollHeight": 543,
+     "clientHeight": 543,
+     "position": "fixed"
+    },
+    "y0": 900
+   },
+   "wheelOutsideSheet": {
+    "point": 117,
+    "before": 900,
+    "after": 1400,
+    "delta": 500
+   },
+   "pageDownWithSheet": 0,
+   "afterClose": {
+    "scrollY": 1400,
+    "bodyPos": "static",
+    "lockCount": null,
+    "bodyInlineOverflow": ""
+   },
+   "positionRestored": false
+  },
+  {
+   "route": "/meringue-roll/",
+   "baseline": {
+    "htmlOvX": "visible",
+    "htmlOvY": "visible",
+    "lockBody": "undefined",
+    "trigger": true
+   },
+   "sheet": {
+    "open": "1",
+    "bodyInlineOverflow": "hidden",
+    "bodyPos": "static",
+    "lockCount": null,
+    "scrollY": 900,
+    "sheet": {
+     "id": "mcSheet",
+     "y": 233,
+     "h": 545,
+     "overflowY": "auto",
+     "scrollHeight": 543,
+     "clientHeight": 543,
+     "position": "fixed"
+    },
+    "y0": 900
+   },
+   "wheelOutsideSheet": {
+    "point": 117,
+    "before": 900,
+    "after": 900,
+    "delta": 0
+   },
+   "pageDownWithSheet": 0,
+   "afterClose": {
+    "scrollY": 900,
+    "bodyPos": "static",
+    "lockCount": null,
+    "bodyInlineOverflow": ""
+   },
+   "positionRestored": true
+  },
+  {
+   "route": "/",
+   "baseline": {
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "lockBody": "function",
+    "trigger": true
+   },
+   "sheet": {
+    "open": "1",
+    "bodyInlineOverflow": "hidden",
+    "bodyPos": "fixed",
+    "lockCount": "1",
+    "scrollY": 0,
+    "sheet": {
+     "id": "mcSheet",
+     "y": 233,
+     "h": 545,
+     "overflowY": "auto",
+     "scrollHeight": 543,
+     "clientHeight": 543,
+     "position": "fixed"
+    },
+    "y0": 900
+   },
+   "wheelOutsideSheet": {
+    "point": 117,
+    "before": 0,
+    "after": 0,
+    "delta": 0
+   },
+   "pageDownWithSheet": 0,
+   "afterClose": {
+    "scrollY": 900,
+    "bodyPos": "static",
+    "lockCount": "0",
+    "bodyInlineOverflow": ""
+   },
+   "positionRestored": true
+  }
+ ]
+}

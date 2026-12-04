@@ -2,6 +2,8 @@
 
 Date: 2026-12-02 (W137 controlling override; historical body originally dated 2026-08-12)
 
+**Universal Arena launch rule (2026-12-03):** this is project-specific handoff/context, not a standalone MAX prompt. For a fresh session, an ordinary owner assignment is sufficient; apply the common [ARENA_CORE_PROMPT.md](../../references/ARENA_CORE_PROMPT.md) principles and use this file as project context, preserving the current W137 authority. Do not copy the historical kickoff text as a separate prompt.
+
 ## CURRENT HANDOFF OVERRIDE — W137 / MAX SOLO
 
 This section supersedes the historical source SHA, active-row counts, and worker-pool instructions below for the current assignment. The user explicitly appointed one **MAX SOLO**. Do not start parallel MAX instances, worker agents, duplicate implementations or speculative branches. Existing GitHub Actions are automated verification jobs, not editing agents. MAX is the sole coordinator and AuditRepo control-plane writer.
@@ -247,9 +249,9 @@ Suggested first wave, after fresh conflict inspection:
 
 As soon as a worker reports, MAX reviews it, updates the conflict graph and assigns the next eligible family. Keep the pool continuously busy, but never trade file-authority safety for agent count.
 
-## 6. Worker prompt contract
+## 6. TLP-specific assignment contract
 
-Every worker prompt MAX generates must include all of the following:
+If the owner authorizes delegation, each worker assignment must convey the following substantive information, in ordinary language where sufficient:
 
 - Product repository and exact current base SHA.
 - Exact root ID(s) owned by the worker.
@@ -339,15 +341,26 @@ After reading current Product/AuditRepo state, MAX should output:
 1. a current dependency/conflict graph of all still-open roots;
 2. a prioritized repair order with rationale (integrity/security/data-loss first, then correctness/a11y/release, then P3 polish/performance);
 3. the exact first worker pool and why those branches are non-conflicting enough;
-4. **ready-to-paste worker prompts** for each selected agent;
+4. bounded worker assignments, only when delegation is explicitly owner-authorized and not prohibited by the controlling W137 override;
 5. an audit/merge scribe plan;
 6. a reporting/turnaround loop: when report A returns, what MAX checks and which next worker is launched;
 7. stop conditions for each root and the whole program.
 
 MAX should think deeply before dispatching. The goal is not maximum simultaneous agents; it is maximum safe throughput with one coherent source of truth.
 
-## 12. Ready-made MAX kickoff instruction
+## 12. Project-specific MAX MISSION ASSIGNMENT — context only, not a separate prompt
 
-Use the following as the first instruction to the MAX brain:
+**Current authority:** W137 MAX SOLO override above controls the present assignment. It forbids parallel MAX instances, worker agents, duplicate implementations and speculative branches. Do not use the historical multiagent body below that override to launch workers.
 
-> You are the orchestration brain for The Legendary Poet engineering repair marathon. Read `FedorMilovanov/TheLegendaryPoet` current `main` and `FedorMilovanov/AuditRepo/projects/the-legendary-poet/verified/MASTER_BUG_MATRIX.md`, `WORK_QUEUE.md`, README and latest verification reports before deciding anything. Treat current repository state as authoritative over this handoff. Build a dependency/file-conflict graph for every active root, collapse duplicates, preserve negative findings, and design a rolling multiagent repair pool. You do not blindly code every root yourself: you create precise bounded prompts for worker agents, receive their reports, challenge weak evidence, decide merge order, and continuously dispatch the next safe task. Only you (or one explicitly delegated audit scribe) update the AuditRepo control plane. Product workers must own exact root IDs, verify current behavior before editing, make root-cause fixes, add exact regressions, run required gates/browser QA, and report base/final SHA, files, tests, conflicts and unresolved scope. Never accept a worker's green branch as closure after overlapping merges until exact resulting `main` is reverified. Start by giving me: current source/audit heads, active root inventory, conflict graph, prioritized waves, then ready-to-paste prompts for the first 5–6 workers and one verifier. After each worker report, act as the brain again: review, merge/reject/reassign, update the graph and issue the next prompts. Keep the system continuously moving until the active matrix is empty or only explicit owner/external-evidence blocks remain.
+For a fresh owner-authorized Arena session, apply the [ARENA_CORE_PROMPT.md](../../references/ARENA_CORE_PROMPT.md) principles and use this project-specific assignment context as needed; an ordinary instruction is sufficient:
+
+- **MISSION FUNCTION:** MAX.
+- **PROJECT / REPOSITORY:** FedorMilovanov/TheLegendaryPoet, with AuditRepo project authority under `projects/the-legendary-poet/`.
+- **MISSION / OUTCOME:** continue the current owner-authorized TLP engineering repair/acceptance work from live Product main and current AuditRepo MASTER, preserving the W137 MAX SOLO decision unless the owner explicitly changes it.
+- **DEPTH:** FULL for initial context load and current-state reconstruction; use STANDARD for subsequent bounded repair/verification tasks unless the owner requests another full audit.
+- **SCOPE:** current open MASTER roots, active Product PRs, their dependencies/conflicts and required release/production evidence. Read the current source, not stale SHA/count snapshots in this handoff.
+- **METHOD / QUALITY REFERENCE:** this handoff's controlling W137 section, current Product `AGENTS.md`/docs, AuditRepo `MASTER_BUG_MATRIX.md`, `WORK_QUEUE.md`, browser/visual QA and independent verification protocols. Transfer only relevant methods; this handoff is not a second policy core.
+- **WRITE AUTHORITY:** one MAX/control-plane writer. Product changes only within current owner-authorized scope. No worker agents while W137 MAX SOLO remains controlling. No production/provider action without its separate authorization.
+- **ACCEPTANCE:** exact current Product/AuditRepo heads; active-root and dependency/conflict graph; prioritized next action; evidence-backed disposition; exact-head tests and browser QA; after any merge, verification on resulting main and production readback when release is authorized.
+
+If the owner later authorizes a worker pool, each worker receives one unique bounded assignment under the same common principles; use section 6 only for TLP-specific acceptance additions.

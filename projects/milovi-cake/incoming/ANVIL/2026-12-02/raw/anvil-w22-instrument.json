@@ -1,0 +1,233 @@
+{
+ "probe": "wave22-instrument",
+ "base": "http://localhost:8080",
+ "vp": "390x844",
+ "started": "2026-12-03T23:55:17.627Z",
+ "control": {
+  "docH": 6000,
+  "styleSheets": 0,
+  "scripts": 0,
+  "wheel": {
+   "before": 0,
+   "after": 600
+  },
+  "synth_touch": {
+   "before": 0,
+   "after": 0,
+   "error": null
+  },
+  "synth_default": {
+   "before": 0,
+   "after": 500,
+   "error": null
+  },
+  "synth_mouse": {
+   "before": 0,
+   "after": 500,
+   "error": null
+  },
+  "touchDrag1": {
+   "before": 0,
+   "after": 789,
+   "fingerPx": 500,
+   "steps": 12
+  },
+  "touchDrag2": {
+   "before": 0,
+   "after": 713,
+   "fingerPx": 650,
+   "steps": 30
+  },
+  "pageDown": {
+   "before": 0,
+   "after": 738
+  },
+  "tapChain": [
+   {
+    "type": "pointerdown",
+    "isTrusted": true,
+    "pointerType": "touch",
+    "button": 0,
+    "detail": 0
+   },
+   {
+    "type": "touchstart",
+    "isTrusted": true,
+    "pointerType": null,
+    "button": null,
+    "detail": 0
+   },
+   {
+    "type": "pointerup",
+    "isTrusted": true,
+    "pointerType": "touch",
+    "button": 0,
+    "detail": 0
+   },
+   {
+    "type": "touchend",
+    "isTrusted": true,
+    "pointerType": null,
+    "button": null,
+    "detail": 0
+   },
+   {
+    "type": "mousedown",
+    "isTrusted": true,
+    "pointerType": null,
+    "button": 0,
+    "detail": 1
+   },
+   {
+    "type": "mouseup",
+    "isTrusted": true,
+    "pointerType": null,
+    "button": 0,
+    "detail": 1
+   },
+   {
+    "type": "click",
+    "isTrusted": true,
+    "pointerType": "touch",
+    "button": 0,
+    "detail": 1
+   }
+  ]
+ },
+ "site": {
+  "beforeTap": {
+   "scrollY": 0,
+   "docH": 12039,
+   "innerH": 844,
+   "bodyOverscrollY": "none",
+   "htmlOverscrollY": "none",
+   "bodyOverflowY": "hidden",
+   "htmlOverflowY": "visible",
+   "bodyTouchAction": "auto",
+   "htmlTouchAction": "auto",
+   "consentOpen": true,
+   "dockIdle": true,
+   "bodyClasses": "mc-home mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready mc-consent-open mc-dock-out",
+   "hasNav": true,
+   "sheetsCount": 13,
+   "hasMc2026": true,
+   "hasMainJs": true,
+   "navJsLoaded": false
+  },
+  "allowBtn": {
+   "x": 195,
+   "y": 771,
+   "w": 350,
+   "h": 50,
+   "text": "Разрешить аналитику"
+  },
+  "elementAtAllowCentre": "button.mc-consent-button.mc-consent-button--allow",
+  "afterTap": {
+   "scrollY": 0,
+   "docH": 12708,
+   "innerH": 844,
+   "bodyOverscrollY": "none",
+   "htmlOverscrollY": "none",
+   "bodyOverflowY": "visible",
+   "htmlOverflowY": "visible",
+   "bodyTouchAction": "auto",
+   "htmlTouchAction": "auto",
+   "consentOpen": false,
+   "dockIdle": true,
+   "bodyClasses": "mc-home mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready mc-dock-out",
+   "hasNav": true,
+   "sheetsCount": 14,
+   "hasMc2026": true,
+   "hasMainJs": true,
+   "navJsLoaded": false
+  },
+  "wheelAfter": {
+   "before": 0,
+   "after": 600
+  },
+  "touchAfter1": {
+   "before": 0,
+   "after": 485,
+   "fingerPx": 500,
+   "steps": 12
+  },
+  "touchAfter2": {
+   "before": 0,
+   "after": 635,
+   "fingerPx": 650,
+   "steps": 30
+  }
+ },
+ "chain": [
+  {
+   "type": "pointerdown",
+   "isTrusted": true,
+   "pointerType": "touch",
+   "button": 0,
+   "detail": 0
+  },
+  {
+   "type": "touchstart",
+   "isTrusted": true,
+   "pointerType": null,
+   "button": null,
+   "detail": 0
+  },
+  {
+   "type": "pointerup",
+   "isTrusted": true,
+   "pointerType": "touch",
+   "button": 0,
+   "detail": 0
+  },
+  {
+   "type": "touchend",
+   "isTrusted": true,
+   "pointerType": null,
+   "button": null,
+   "detail": 0
+  },
+  {
+   "type": "mousedown",
+   "isTrusted": true,
+   "pointerType": null,
+   "button": 0,
+   "detail": 1
+  },
+  {
+   "type": "mouseup",
+   "isTrusted": true,
+   "pointerType": null,
+   "button": 0,
+   "detail": 1
+  },
+  {
+   "type": "click",
+   "isTrusted": true,
+   "pointerType": "touch",
+   "button": 0,
+   "detail": 1
+  }
+ ],
+ "summary": {
+  "controlWheel": 600,
+  "controlSynthTouch": 0,
+  "controlSynthDefault": 500,
+  "controlSynthMouse": 500,
+  "controlTouchDrag1": 789,
+  "controlTouchDrag2": 713,
+  "controlPageDown": 738,
+  "tapChainTrusted": true,
+  "tapChainTypes": "pointerdown,touchstart,pointerup,touchend,mousedown,mouseup,click",
+  "tapChainPointerType": "touch",
+  "siteWallClosedByFinger": true,
+  "siteBodyOverflowBefore": "hidden",
+  "siteBodyOverflowAfter": "visible",
+  "siteDocHBefore": 12039,
+  "siteDocHAfter": 12708,
+  "siteWheelAfterTap": 600,
+  "siteTouchAfterTap1": 485,
+  "siteTouchAfterTap2": 635
+ },
+ "finished": "2026-12-03T23:55:39.874Z"
+}
