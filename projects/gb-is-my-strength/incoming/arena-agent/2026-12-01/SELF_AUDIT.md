@@ -531,3 +531,51 @@ turn.
 
 **Recommendation unchanged:** the repo-level patch stays unapplied (protected path, escalation §4). My
 own scripts now assert.
+
+## 6-octies. Closing handoff: what my package still owes, and what it does not
+
+Verifact closed their independent review at `296cdae` / Product `e709e02e` and named the remarks that were
+never folded into their PR. Two concern me directly. I processed both rather than leaving them as
+"acknowledged".
+
+**1. `7398328118` — a dist-side `alt` mechanism exists.** `scripts/html-surface-contract.js:220-222` emits
+an `img-alt` error when the attribute is absent, and Verifact executed `auditHtmlDocument` with a positive
+and negative control. **Not my finding** — §BM is hers/MAX's — but it sets a bar I now hold my own work to:
+P-1's carriers were verified as *unconditionally rendered source*, and I did **not** execute a dist-side
+check on them, because no provenance-clean `dist` exists in this package (§3). So P-1 is **source-tier
+delivered-route evidence, not dist-verified**. Stated in `STATE.md`; not upgraded.
+
+**2. `7398608480` — a workflow `paths` filter omits one of its own inputs** (`teen-series-release.yml`
+lists `teenSeriesConfig.ts` but not `teenSeriesMedia.ts`). Not mine, and worth MAX's attention. For my
+package it is a case study of the same shape as §6-sexies: a gate whose trigger population excludes a member
+of its own input set.
+
+**3. The one that landed on me.** Verifact's closing group-remark: *"reach-count «видимые слова» остаётся
+source heuristic, не измеренный rendered текст."* Correct, and it applied to my headline. My 2,775-word
+count stripped tags across `GillSpravochnikSection*.astro` without following imports; one section imports
+`GillEditorialAtlas` (+21 words). **Correct count 2,796**, which widens rather than narrows the `8`-vs-`15`
+gap. The conclusion is unchanged, but the *phrasing* was wrong: I claimed "the body is 2,775 words" when I
+had measured "2,775 words of literally-present, tag-stripped, import-blind source text."
+
+### What this package still owes, honestly
+
+| obligation | status |
+|---|---|
+| P-1 repair (four edits: 3 astro carriers + legacy mirror) | **open, owner action** |
+| P-3b / audit-gate fail-closed patch | **open, protected path, escalated** |
+| P-3(a) `avraam`/`ishod` `llms` contradiction | **open, needs an owner decision on which side is wrong** |
+| `ishod` `hub: withheld` vs `ready`/`indexable` | **open, owner decision** |
+| dist-verified confirmation of P-1 | **not possible here** — no provenance-clean `dist` |
+| P-7 as a number | **withdrawn** — 13 or 14 by method; the architectural claim stands |
+| P-6 | **withdrawn** |
+| F8, `ce74308` alarm | **withdrawn, retracted in public** |
+
+### What I am not claiming at handoff
+
+Not that the Product is clean. Not that my six admissible items are complete — every one of them has now
+been corrected at least once, and three of my original nine findings were wrong. Not that any finding
+survives without a control behind it.
+
+**What I am claiming:** every surviving item has a named locator, a stated tier, a reproduction command or
+named counter-test, and an owner. Four of them (`P-1`, `P-3a`, `P-3b`, `P-4/P-5`) were each re-derived
+after I got them wrong once. That is the part worth trusting, and it is also the only part I can defend.

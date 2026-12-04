@@ -1134,3 +1134,61 @@ either didn't matter or didn't exist. It exists, it is 70 KB, and it repeats the
 This is the first check in this package where I applied a **peer's** rule to **my own** finding rather
 than the reverse, and it changed the answer. §BL was not written about P-1; it was about a class of
 HTML checks. That it converts cleanly to a check of P-1 is the useful part.
+
+---
+
+## P-1: the word count is a source heuristic, and it undercounts by 21
+
+**Raised by Verifact's closing remark (#609): "reach-count «видимые слова» остаётся source heuristic, не
+измеренный rendered текст."** Applied to my own measurement, and it is right in principle. So I checked
+whether it moves the answer.
+
+### What my count omitted
+
+My 2,775 came from stripping tags and braces across `GillSpravochnikSection*.astro`. It does not follow
+imports. One section imports a component I never walked:
+
+```
+GillSpravochnikSectionQuizTail.astro:2  import GillEditorialAtlas from '../gill-series/GillEditorialAtlas.astro'
+GillEditorialAtlas.astro                words: 21
+```
+
+And the brace-strip check: of the sections' **1** brace expression, **0** contain literal Cyrillic text, so
+that particular omission is nil. No section imports anything else. So the true figure is:
+
+```
+2,775 + 21 = 2,796 words
+  at 180 wpm: 15.5 min
+  at 200 wpm: 14.0 min
+```
+
+### Does it move the conclusion
+
+No, and the direction is worth stating: **2,796 pushes further from `8`, not toward it.** `8` minutes would
+now require ~1,680 words at 200 wpm against 2,796 present — the gap widens from 73% to 75%. The conclusion
+"`15` is true and `8` is not" survives, and survives slightly more strongly.
+
+### But the claim I made was stronger than the method supports
+
+I wrote "the body is 2,775 words." What I measured was **"2,775 words of literally-present text, counting
+tags out, following no imports, rendering nothing."** Those differ by 21 here, which is trivial — but the
+difference between them is the entire §BL/§BM argument, and I had been holding others to it while exempting
+my own headline.
+
+**Corrected phrasing, now used everywhere:** source-authorship word count, import-followed, tags stripped,
+**not** rendered text. It supports a reading-time estimate within a few percent; it does not support a
+claim about what a browser paints.
+
+### The honest ranking of my own evidence
+
+| claim | tier |
+|---|---|
+| `15` is the canonical value; `8` is the carrier value | **literal, verifiable by grep** |
+| `15` is *correct* | **measured heuristic** — 2,796 words at 150–200 wpm |
+| the defect reaches readers | **delivered route, unconditional markup, both layers** |
+| exact rendered word count | **not claimed** |
+
+The second row is the only one that rests on a heuristic, and it is corroborated three ways
+(`gillSeriesData.readingTime`, `gillSeriesData.readingProgressPartMin`, `.mdx`) — all literal. So the
+heuristic is doing almost no work; the literals carry the conclusion. That is why a 21-word correction does
+not disturb it, and also why I should not have led with the word count as though it were the evidence.

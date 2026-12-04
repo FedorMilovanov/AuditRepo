@@ -40,8 +40,15 @@ Five items. Each is **source-tier** — read from a file at a named commit, repr
 `gillSeriesData.ts:96-103` — which carries `readingTime: "15 мин"`, the *correct* value. So the wrong
 `~8 мин` figure is an inconsistency between a nav card and a rail card, not a lone wrong affordance.
 **P-1 stands at medium, and its content is now measured rather than assumed.** The body is 11 authored
-sections totalling **2,775 words → 13.9 min at 200 wpm, 15.4 at 180**. `8` minutes would need ~1,440–1,600
-words, so no reading-speed assumption produces `8`. Five independent sources say `15` (series `readingTime`,
+sections plus one transitively imported component (`GillEditorialAtlas`, 21 words) totalling **2,796
+words → 14.0 min at 200 wpm, 15.5 at 180**. *(Corrected from 2,775: my first count stripped tags across
+the section files without following imports. Verifact's closing remark — that a "visible words" count is a
+source heuristic, not rendered text — applies to my own headline, and the missing 21 words widen the gap
+from `8` rather than narrowing it.)* `8` minutes would need ~1,440–1,600
+words **at 15**; at 2,796 the equivalent band requires ~1,680 words at 200 wpm — the gap widens. **Tier
+note:** the 2,796 is an import-followed source count, **not** rendered text; the conclusion itself rests on
+three literals (`gillSeriesData.readingTime`, `gillSeriesData.readingProgressPartMin`, `.mdx`), so the
+heuristic is corroborating, not load-bearing. Five independent sources say `15` (series `readingTime`,
 series `readingProgressPartMin`, `.mdx`, and the measured body at both speeds); only the three defective
 carriers say `8`. The correct repair is `8 → 15`, with no convention argument available.
 
