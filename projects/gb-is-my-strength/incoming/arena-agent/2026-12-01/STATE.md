@@ -88,6 +88,20 @@ repeats the defect**: `articles/dzhon-gill-spravochnik/index.html` (70,761 B) ca
 and `⏱ 8 мин`; the Part III mirror carries `~8 мин`. So no reading of either layer yields a clean page, and
 **the repair is four edits, not three** — closure criterion amended.
 
+**P-4 and P-5 re-verified at `6542c9b2` — both hold, one locator fixed.**
+
+- **P-4.** Two of three locators exact: `GillContextSectionSourcesAndSeriesTail.astro:83` («хранится в
+  Research, том 68») and `Baptizm3DStaticProjection.astro:35` («78 research-досье»). The third was
+  **wrong about the layer** — `#source-LAW-NN` exists only in built HTML (`sourceRegistry.ts:32` says so
+  explicitly) and appears nowhere in `src/`. Replaced with the source-tier locator:
+  `sourceRegistry.ts:137-142`, `id: 'LAW-12'`, `href: …drive.google.com/file/d/1Ve5XG16…`,
+  `destinationLabel: 'Редакционная копия расшифровки (публичный доступ не подтверждён)'`. The finding is
+  unchanged — a Drive anchor whose own label disclaims public access.
+- **P-5.** Both halves verified. Nagornaya: all five parts carry `data-editorial-slot="modified"` on a span
+  reading «Опубликовано:», with `article:published_time` = `2026-05-01T00:00+03:00` (= `2026-04-30T21:00Z`).
+  Baptist: four route components render `published>13 июня 2026` while healthy routes carry real per-article
+  dates (3, 5, 1 июня). The pairwise discriminator is sound; presence-only would pass all nine.
+
 **P-6 — WITHDRAWN (partial).** I claimed that applying §AY's 48 approvals would install 24 more
 machine dates. **The arithmetic reproduces; the inference is false.** Verifact's counterexample:
 `/articles/serdce-spravochnik/` FROM `2026-07-12T00:00:00+03:00` and TO `2026-07-11T21:00:00.000Z` are
