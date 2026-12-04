@@ -767,6 +767,23 @@ if have_product; then
     fi
 fi
 
+# 50. §BR: every page carries the headline four times — <title>, <h1>, og:title,
+#     twitter:title. The og/twitter pair are two literal strings in one head
+#     component, read by link previews and by X cards respectively. The contract that
+#     compares them (scripts/article-headline-contract.js) is correct and runs on
+#     everything (indexnow.yml, paths '**') but its ARTICLES list holds ONE entry.
+#     Measured: of 64 pages with both literals, 47 agree and 17 disagree (7 by brand
+#     suffix only, 10 in the text itself); of 63 pages with both descriptions, 22
+#     disagree. Same §BN form as gate 46 — a real mechanism applied selectively.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/headline-copied-for-preview-and-card-untested.py") >"$OUT" 2>&1; then
+        pass "headline-copied-for-preview-and-card-untested (64 titles: 47 agree / 17 differ; contract covers 1 page)"
+    else
+        fail "headline-copied-for-preview-and-card-untested (the split or the contract scope changed — re-measure)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

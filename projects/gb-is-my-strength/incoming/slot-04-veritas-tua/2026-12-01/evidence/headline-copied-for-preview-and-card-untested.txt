@@ -1,0 +1,52 @@
+TWO COPIES OF ONE HEADLINE
+  pages with literal og:title AND twitter:title : 64
+    identical                                   : 47
+    DISAGREE                                    : 17
+      same text, brand on one side only         : 7
+      the text itself differs                   : 10
+  pages with literal og:description AND twitter:description : 63
+    DISAGREE                                    : 22
+
+THE CONTRACT THAT WOULD CATCH IT
+  scripts/article-headline-contract.js compares og:title to twitter:title by name : True
+  its ARTICLES list holds                          : 1 entries (20-antisovetov-pastoru)
+  it runs from indexnow.yml on `paths: ['**']`     : True
+  => it asks its question of 1 page(s) out of 64 measured
+
+THE TEXT-LEVEL DISAGREEMENTS
+  /
+      og: Господь Бог — Сила Моя — Материалы для изучения Писания
+      tw: Господь Бог — Сила Моя
+  /articles/dzhon-gill-chast-1-chelovek/
+      og: Джон Гилл (1697–1771). Часть I: Человек — детство, призвание, семья
+      tw: Джон Гилл. Часть I: Человек
+  /articles/dzhon-gill-chast-2-uchenyi/
+      og: Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит
+      tw: Джон Гилл. Часть II: Учёный
+  /articles/dzhon-gill-chast-3-nasledie/
+      og: Джон Гилл (1697–1771). Часть IV: Наследие — полемика, память, наука
+      tw: Джон Гилл. Часть IV: Наследие
+  /articles/dzhon-gill-chast-4-ekzeget/
+      og: Джон Гилл (1697–1771). Часть III: Экзегет — экзегеза, полемика, отверж
+      tw: Джон Гилл. Часть III: Экзегет
+  /articles/dzhon-gill-istoricheskiy-kontekst/
+      og: Джон Гилл: исторический контекст — мир пуритан и баптистов XVIII века
+      tw: Джон Гилл: исторический контекст
+  /articles/dzhon-gill-spravochnik/
+      og: Джон Гилл: справочник — хронология, труды, источники
+      tw: Джон Гилл: справочник
+  /nagornaya/istochniki/
+      og: Источники Нагорной проповеди
+      tw: Источники серии | Нагорная проповедь | Господь Бог — Сила Моя
+  /nagornaya/nakhodki/
+      og: Находки Нагорной проповеди
+      tw: Верифицированные находки серии | Нагорная проповедь | Господь Бог
+  /nagornaya/seriya/
+      og: Нагорная проповедь: серия в 5 частях
+      tw: Нагорная проповедь — серия в 5 частях
+
+control A — the contract's ARTICLES list holds exactly one entry : OK (1)
+control B — it really compares og:title against twitter:title    : OK
+control C — it really runs, on everything (not an unrun script)  : OK
+control D — the title sets are both non-empty (a split)          : OK (47 / 17)
+control E — the description pairs are measured and also split    : OK (41 / 22)

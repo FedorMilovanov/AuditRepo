@@ -4174,3 +4174,68 @@ BQ7. REPRODUCE. evidence/publication-date-stated-twice-and-disagrees.txt;
 
 STATUS: verify-all.sh 51/51 PASS, 0 skipped — checks 27 §AU … 48 §BP, 49 §BQ.
 Product b3b054c31.
+
+§BR — THE HEADLINE EXISTS IN FOUR COPIES; og/twitter DISAGREE ON 17 PAGES
+========================================================================
+
+BR1. FOUR COPIES. Every delivered page carries the headline as <title>, <h1>,
+     <meta property="og:title">, <meta name="twitter:title">. The last two are
+     two literal strings in the same head component, read by link previews and
+     by X cards respectively — so a divergence tells two audiences different
+     things about one page.
+
+BR2. MEASURED (astro sources, transitive imports; literals only):
+       pages with literal og:title AND twitter:title : 64
+         identical                                   : 47
+         DISAGREE                                    : 17
+           same text, brand appended on one side only :  7
+           the text itself differs                    : 10
+       pages with literal og:description AND twitter:description : 63
+         DISAGREE                                                 : 22
+
+BR3. WHAT DIVERGES, beyond brand suffixes:
+       /nagornaya/istochniki/   og «Источники Нагорной проповеди»
+                                tw «Источники серии | Нагорная проповедь | Господь Бог — Сила Моя»
+       /nagornaya/nakhodki/     og «Находки Нагорной проповеди»
+                                tw «Верифицированные находки серии | Нагорная проповедь»
+       /articles/dzhon-gill-spravochnik/ og «Джон Гилл: справочник — хронология, труды, источники»
+                                         tw «Джон Гилл: справочник»
+
+BR4. THE CONTRACT EXISTS, IS CORRECT, AND ASKS ABOUT ONE PAGE.
+     scripts/article-headline-contract.js:
+       ogTitle: metaContent(source, 'property', 'og:title'),
+       twitterTitle: metaContent(source, 'name', 'twitter:title'),
+       for (const key of ['ogTitle','twitterTitle','articleHeadline','breadcrumbName'])
+         if (actual[key] !== config.canonicalHeadline) errors.push(...)
+     It is wired to .github/workflows/indexnow.yml with `paths: ['**']` — it runs
+     on every change. But `const ARTICLES = [...]` holds ONE entry:
+     '20-antisovetov-pastoru'. The workflow says «everything»; the script says
+     «one page». Both are true, and together they read as coverage.
+
+BR5. FORM 45 — §BN's form in another layer. §BN: alt lives in data for three
+     series, the contract exists for two. §BR: the headline contract exists, is
+     correct, runs on everything, and covers 1 of 64 measurable pages. Same
+     shape: a sound mechanism with a narrow scope that is not written where
+     people look for it — recorded in the script, invisible from the workflow.
+
+BR6. WHAT THIS IS NOT. Not a claim that all 17 divergences are errors: 7 are a
+     deliberate pattern (short card title, full preview title) and that is
+     legitimate. But even a deliberate pattern must be a decision rather than an
+     accumulation: nothing currently separates a planned shortening from an
+     accidental divergence, and they cannot be told apart without the
+     reconciliation that does not exist. Also not a claim that «Джон Гилл.
+     Часть III/IV» is wrong — h1 and page agree with each other and the slug;
+     the open question is the numbering order in series.json, which is narrower
+     and is not settled here.
+
+BR7. REPRODUCE. evidence/headline-copied-for-preview-and-card-untested.txt;
+     gate 50. Controls: A ARTICLES holds exactly one entry; B the contract
+     really compares og:title to twitter:title by name; C it really runs on
+     everything (paths '**'), so it is not a forgotten script; D the agreement
+     and disagreement sets are both non-empty (47/17); E description pairs are
+     measured separately and also split (41/22). Mutations: claim the contract
+     covers everything -> exit 1 (A); force og and twitter equal -> exit 1 (D);
+     claim the contract does not run -> exit 1 (C).
+
+STATUS: verify-all.sh 52/52 PASS, 0 skipped — checks 27 §AU … 49 §BQ, 50 §BR.
+Product b3b054c31.
