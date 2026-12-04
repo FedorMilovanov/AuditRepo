@@ -1,6 +1,6 @@
 # GB project context — legacy NEXT AGENT compatibility entrypoint
 
-This file is retained for older agents and links. It is **not** a global exact-authority mirror and must not be updated after every Product commit. For any fresh Arena session, copy the single AuditRepo [ARENA_CORE_PROMPT.md](../../references/ARENA_CORE_PROMPT.md) and fill MISSION ASSIGNMENT; use this file only as the GB project read-first map and scope context, never as a second standalone prompt.
+This file is retained for older agents and links. It is **not** a global exact-authority mirror and must not be updated after every Product commit. For a fresh Arena session, an ordinary owner assignment and current project rules suffice; apply the common principles in [ARENA_CORE_PROMPT.md](../../references/ARENA_CORE_PROMPT.md). Use this file as the GB project read-first map and scope context, not a second universal prompt.
 
 ## Read first
 
