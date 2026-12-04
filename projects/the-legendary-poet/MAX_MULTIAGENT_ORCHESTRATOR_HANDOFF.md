@@ -2,7 +2,7 @@
 
 Date: 2026-12-02 (W137 controlling override; historical body originally dated 2026-08-12)
 
-**Universal Arena launch rule (2026-12-03):** this is project-specific handoff/context, not a standalone MAX prompt. Start a fresh session with the single AuditRepo [ARENA_CORE_PROMPT.md](../../references/ARENA_CORE_PROMPT.md); use this file to populate MISSION ASSIGNMENT and preserve the current W137 authority. Do not copy the historical kickoff text as a separate prompt.
+**Universal Arena launch rule (2026-12-03):** this is project-specific handoff/context, not a standalone MAX prompt. For a fresh session, an ordinary owner assignment is sufficient; apply the common [ARENA_CORE_PROMPT.md](../../references/ARENA_CORE_PROMPT.md) principles and use this file as project context, preserving the current W137 authority. Do not copy the historical kickoff text as a separate prompt.
 
 ## CURRENT HANDOFF OVERRIDE — W137 / MAX SOLO
 
@@ -251,7 +251,7 @@ As soon as a worker reports, MAX reviews it, updates the conflict graph and assi
 
 ## 6. TLP-specific assignment contract
 
-If the owner authorizes delegation, each worker MISSION ASSIGNMENT (paired with the same universal core, never a separate prompt) must include:
+If the owner authorizes delegation, each worker assignment must convey the following substantive information, in ordinary language where sufficient:
 
 - Product repository and exact current base SHA.
 - Exact root ID(s) owned by the worker.
@@ -341,7 +341,7 @@ After reading current Product/AuditRepo state, MAX should output:
 1. a current dependency/conflict graph of all still-open roots;
 2. a prioritized repair order with rationale (integrity/security/data-loss first, then correctness/a11y/release, then P3 polish/performance);
 3. the exact first worker pool and why those branches are non-conflicting enough;
-4. bounded MISSION ASSIGNMENT blocks to pair with the same core, only when delegation is explicitly owner-authorized and not prohibited by the controlling W137 override;
+4. bounded worker assignments, only when delegation is explicitly owner-authorized and not prohibited by the controlling W137 override;
 5. an audit/merge scribe plan;
 6. a reporting/turnaround loop: when report A returns, what MAX checks and which next worker is launched;
 7. stop conditions for each root and the whole program.
@@ -352,7 +352,7 @@ MAX should think deeply before dispatching. The goal is not maximum simultaneous
 
 **Current authority:** W137 MAX SOLO override above controls the present assignment. It forbids parallel MAX instances, worker agents, duplicate implementations and speculative branches. Do not use the historical multiagent body below that override to launch workers.
 
-For a fresh owner-authorized Arena session, copy the single AuditRepo [ARENA_CORE_PROMPT.md](../../references/ARENA_CORE_PROMPT.md) and use this project-specific assignment context:
+For a fresh owner-authorized Arena session, apply the [ARENA_CORE_PROMPT.md](../../references/ARENA_CORE_PROMPT.md) principles and use this project-specific assignment context as needed; an ordinary instruction is sufficient:
 
 - **MISSION FUNCTION:** MAX.
 - **PROJECT / REPOSITORY:** FedorMilovanov/TheLegendaryPoet, with AuditRepo project authority under `projects/the-legendary-poet/`.
@@ -363,4 +363,4 @@ For a fresh owner-authorized Arena session, copy the single AuditRepo [ARENA_COR
 - **WRITE AUTHORITY:** one MAX/control-plane writer. Product changes only within current owner-authorized scope. No worker agents while W137 MAX SOLO remains controlling. No production/provider action without its separate authorization.
 - **ACCEPTANCE:** exact current Product/AuditRepo heads; active-root and dependency/conflict graph; prioritized next action; evidence-backed disposition; exact-head tests and browser QA; after any merge, verification on resulting main and production readback when release is authorized.
 
-If the owner later authorizes a worker pool, each worker receives the same universal core plus one unique bounded MISSION ASSIGNMENT; use section 6 only for TLP-specific acceptance additions.
+If the owner later authorizes a worker pool, each worker receives one unique bounded assignment under the same common principles; use section 6 only for TLP-specific acceptance additions.
