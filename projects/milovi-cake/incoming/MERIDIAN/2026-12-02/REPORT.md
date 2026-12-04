@@ -2,6 +2,8 @@
 
 Дата: 2026-12-02 UTC. Режим: Product read-only; этот intake не является MASTER и не претендует на полномасштабное закрытие аудита. Product Cake: `c02678ae8229ccae88116e71231e2d97c0748b7b`; School: `9a0b52e6bcfda5635694b83cf2ec88150b7901e6`; VCM: `8b6f94b1fdb91118e6a23c3b49ee2df2a67f9254`. AuditRepo base `5b59db0`. Проверки относятся к указанным снимкам и дате.
 
+- **Audited anchor:** Cake `c02678ae8229ccae88116e71231e2d97c0748b7b`; School `9a0b52e6bcfda5635694b83cf2ec88150b7901e6`; VCM `8b6f94b1fdb91118e6a23c3b49ee2df2a67f9254` (historical read-only observations, not current-head acceptance).
+
 ## Что сделано и границы
 
 - Прочитаны действующие регламенты AuditRepo, карты Cake/School, Cake MASTER, продуктовые инструкции Cake, конфигурации CI и выборочно operational state/identity VCM. Снята копия Product в `/tmp`; никаких Product-коммитов, публикаций или provider-запросов с карантинным VK-токеном. На временной копии Cake запускались `npm ci`, Pages build и локальный `scripts/audit.py`; они создают локальные игнорируемые артефакты и не меняют отслеживаемый исходник. Это не production deployment.
