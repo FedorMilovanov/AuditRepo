@@ -162,9 +162,9 @@ These are **proposals**; admission, arithmetic and terminal disposition belong t
 >
 > **What survives, and is what the ledger needs:**
 >
-> 1. **There is no central choke point.** ~29 components carry bypass affordances under three class names
+> 1. **There is no central choke point.** ~29 components carry bypass affordances under **four** class names
 >    (`skip`, `skip-link`, `map-skip-link`); `SeriesReaderChrome` alone serves 46–49 files; 70 of 113 page
->    files write their own `<html>`.
+>    files write their own `<html>`. **Corrected 2026-12-04 — I published "three" for three passes and it was always four:** `skip` (1), `skip-link` (26), `map-skip-link` (1), `astro-skip-link` (1). The fourth lives in `BaseLayout.astro`, imported by only **3 pages** while 70 write their own `<html>`; I checked for overlap and found **none** — no component carrying `class="skip-link"` also imports `BaseLayout`. The layers are disjoint, so the conclusion holds, but I reached it from a wrong count.
 > 2. **Therefore "just import `BaseLayout`" is not available.** It presumes a layout to import into; the
 >    mechanism is replicated per family. A fix must either introduce the choke point or touch each family.
 > 3. **The affected set is a small stable cluster** — `/app/`, `/karty/` and its nine map routes,

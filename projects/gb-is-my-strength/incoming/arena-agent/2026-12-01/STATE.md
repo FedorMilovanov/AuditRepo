@@ -11,7 +11,7 @@ corrections to §1 over fifteen commits until it reached **209**. Rewritten 2026
 six admissible items and the three things a reviewer most needs; the correction history lives in `REPORT.md`
 where it belongs. If this page grows past ~150 lines again, the same thing has happened.
 
-Last verified against Product `6542c9b2` (2026-12-04).
+Last verified against Product **`2baeeb80`** (2026-12-04).
 
 **Consistency sweep.** After ~15 piecemeal corrections I swept the package for stale copies of withdrawn
 claims, because a correction in one document does not propagate. Found and fixed: `proposals/ledger-wording.md`
@@ -35,7 +35,9 @@ empty set. **Five times now a re-check has been wrong while the published figure
 (`:48`/`:41`, the one-level glob, and now this). When a quick re-measure disagrees with a published
 number, the prior should be that the re-measure is wrong.
 
-**Delta discipline:** Product has moved **six** times during this review (`385a826a → 090b890f → e52ae5a4 → a82a656a → 65cea73f → e709e02e → 6542c9b2`). Each move was checked by naming the changed files *and* re-reading the affected values — never by inferring from the file list. None of the six touched a carrier, and the values were re-read at `6542c9b2` regardless. Locators are cited with their commit for this reason: the guard's skip line was `:48` at my original `385a826a` and `:41` from `e52ae5a4` onward.
+**Delta seven — `6542c9b2 → 2baeeb80`** (`fix(print): keep related cards and closing tails together (#2434)`): 1 commit, 7 files — `404.html`, `css/reader-preferences.css`, `js/reader-preferences-head.js`, `src/lib/asset-version.js`, `sw.js`, and the two print guards. **No carrier touched.** Re-verified at the new head rather than inferred: P-1 still `⏱ 8 мин` on `HeaderHero`; P-4's three locators all present; `check-map-publication-status.js:41` unchanged; 11 `route.json` / 10 built pages.
+
+**Delta discipline:** Product has moved **seven** times during this review (`385a826a → 090b890f → e52ae5a4 → a82a656a → 65cea73f → e709e02e → 6542c9b2`). Each move was checked by naming the changed files *and* re-reading the affected values — never by inferring from the file list. None of the six touched a carrier, and the values were re-read at `6542c9b2` regardless. Locators are cited with their commit for this reason: the guard's skip line was `:48` at my original `385a826a` and `:41` from `e52ae5a4` onward.
 
 ---
 
@@ -75,7 +77,18 @@ none by reading. The patch is three lines and I have not applied it — protecte
 | **F8** (`GBS-HEART-BOOK-DUAL-PROGRESS-DENOMINATOR`) | **The defect does not exist in the current build.** `HEART_BOOK_SEQUENCE` assigns `totalMin = 727` and a correct accumulating `doneMin` to all 24 pages. My table described a pre-fix tree. Independently confirmed by execution (Verifact) with a positive control. |
 | the `ce74308` alarm (third denominator `53`, "1 of 24 built") | **Category error.** Product is a strangler build; committed `articles/*/index.html` are legacy pages. Comparison was invalid. |
 | **P-6** (applying §AY's 48 approvals installs 24 machine dates) | **The arithmetic reproduces; the inference is false.** Of the 48 decisions, **23 are re-encodings of the instant already present** — `2026-07-12T00:00+03:00` and `2026-07-11T21:00Z` are one moment. Only 25 move the date and only 1 moves between round values. I classified `21:00:00Z` as "machine", counted pairs, and never checked whether the pair differed. **Residual is an open question, not a finding:** 24 values sit on Moscow midnight; whether that is a placeholder, a date-only normalisation, or editorial intent is undetermined here. |
-| **P-7 as a count** | **Withdrawn.** §BL reports 99 with / 14 without a bypass; two of my passes give 100 / 13 over the same 113 routes. One route differs and I could not identify it by inspection — two regex reachability passes disagreeing by one is not a measurement. Also withdrawn: my method does not render Astro, so conditional components (`SeriesReaderChrome` has 4 conditional users) cannot be resolved. **What stands is architectural, not numeric:** ~29 bypass-capable components under three class names, `SeriesReaderChrome` serving 46–49 files, 70 of 113 pages writing their own `<html>` — so §BK's "import `BaseLayout`" fix is unavailable. |
+| **P-7, correction four — the token census was wrong, and it undercuts my own point.** I have written
+three class names since the first pass. Grepping `src/` at `2baeeb80` returns **four** distinct tokens:
+`skip-link` (26), `skip` (1), `map-skip-link` (1), and `astro-skip-link` (1) — the last one inside
+`BaseLayout.astro` itself, carrying `data-map-skip-link` as a separate attribute.
+
+That correction cuts **against** P-7 rather than for it. The fourth token lives in the one layout §BK's
+"import `BaseLayout`" fix would target, and `BaseLayout` is imported by **only 3 pages** while **70** write
+their own `<html>`. I re-verified the suspicion and it failed: no component that carries `class="skip-link"`
+also imports `BaseLayout`. So the layers are disjoint, and the "no choke point" claim is unchanged — but the
+census I published as "three class names" is now four, and I reached the same conclusion from a wrong count.
+
+**P-7 as a count** | **Withdrawn.** §BL reports 99 with / 14 without a bypass; two of my passes give 100 / 13 over the same 113 routes. One route differs and I could not identify it by inspection — two regex reachability passes disagreeing by one is not a measurement. Also withdrawn: my method does not render Astro, so conditional components (`SeriesReaderChrome` has 4 conditional users) cannot be resolved. **What stands is architectural, not numeric:** ~29 bypass-capable components under three class names, `SeriesReaderChrome` serving 46–49 files, 70 of 113 pages writing their own `<html>` — so §BK's "import `BaseLayout`" fix is unavailable. |
 
 ## 3. What is written but not admissible
 
