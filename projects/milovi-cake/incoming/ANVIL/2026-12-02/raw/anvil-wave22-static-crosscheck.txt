@@ -1,0 +1,892 @@
+
+==============================================================================
+S0  PROVENANCE, ANCHORS AND METHOD
+==============================================================================
+  package directory           : /home/user/AuditRepo/projects/milovi-cake/incoming/ANVIL/2026-12-02
+  AuditRepo HEAD              : 292a892728f94e91496c76a153cf2b20ab8b09e0
+  AuditRepo dirty files       : 39
+  Milovi_Cake checkout        : /tmp/mc (present)
+    HEAD                      : 025b9b241c0d51156157f54f7f65320918dc7179
+    dirty files               : 0
+    built artifact            : /tmp/mc/_site (present)
+    built index.html routes   : 30
+    local static server       : http://localhost:8080 (root = /tmp/mc/_site)
+  Milovi_School checkout      : /tmp/ms (present)
+    HEAD                      : 9a0b52e6bcfda5635694b83cf2ec88150b7901e6
+    dirty files               : 0 (node_modules and dist are ignored)
+    built .html files         : 172
+    referencing the consent js: 169
+    NOT referencing it        : 3 -> /google7e02f9855e02b89a.html, /offline.html, /yandex_9bde19424208d6ce.html
+    local static server       : http://localhost:8081 (root = /tmp/ms/dist)
+  harness                     : /tmp/arena-browser
+    @sparticuz/chromium       : ^153.0.0
+    playwright-core           : ^1.59.1
+  viewport / input            : 390x844, isMobile:true, hasTouch:true, real CDP input events
+
+  DISCLOSED ENVIRONMENT CONDITIONS (never used as evidence):
+   1. Astro's CLI preflight refuses this sandbox's Node (v22.22.3 < required >=22.23.4).
+      One string in the VENDORED file node_modules/astro/bin/astro.mjs was relaxed so both
+      branches read '>=22.22.0'. That file is not tracked by the School repository
+      (git status --porcelain in /tmp/ms: 0 lines). Same technique as wave 19 (doc 21 S2.3).
+   2. The School consent panel is analytics-id gated, so dist was built once with a
+      synthetic PUBLIC_GA_ID=G-ANVILSYNTH00 (doc 21 S2.4). No analytics request leaves
+      the sandbox: there is no egress to those hosts.
+   3. To re-run a committed probe from this directory, ESM bare-specifier resolution needs
+      a node_modules reachable by walking up from raw/. A symlink was created OUTSIDE the
+      repository (/home/user/node_modules -> /tmp/arena-browser/node_modules). Nothing was added to the
+      package. NODE_PATH does not work for ESM.
+
+  probes committed here (raw/wave22-*.mjs), with the witness each one writes:
+    wave22-ablate.mjs             8045 B  sha256:1ab6ed18f4e26cb6  -> anvil-w22-ablate.json
+    wave22-cascade.mjs            5822 B  sha256:bb6d570959cd1364  -> anvil-w22-cascade.json
+    wave22-clean.mjs              6224 B  sha256:18befef15f4efa68  -> anvil-w22-clean.json
+    wave22-dismiss.mjs            6736 B  sha256:6fd4cf12520d89c2  -> anvil-w22-dismiss.json
+    wave22-dock.mjs               7090 B  sha256:ee644563e8ec0e33  -> anvil-w22-dock.json
+    wave22-flip.mjs               4279 B  sha256:ef79a4b9482d20f6  -> anvil-w22-flip.json
+    wave22-focus.mjs              4753 B  sha256:d0da6aeaded9c8ff  -> anvil-w22-focus.json
+    wave22-holdout.mjs            5276 B  sha256:31121317c3483379  -> anvil-w22-holdout.json
+    wave22-instrument.mjs         7818 B  sha256:a76b87d06703caa5  -> anvil-w22-instrument.json
+    wave22-keys.mjs               4058 B  sha256:dea1ff3b5307cdd6  -> anvil-w22-keys.json
+    wave22-lib.mjs                4925 B  sha256:4ec23f1f557c4270  -> (library, no witness)
+    wave22-lock.mjs               5475 B  sha256:21c728646336508e  -> anvil-w22-lock.json
+    wave22-position.mjs           6840 B  sha256:20e8339ad4803e47  -> anvil-w22-position.json
+    wave22-school.mjs             8759 B  sha256:025da2b5991b893d  -> anvil-w22-school.json
+    wave22-scroll.mjs             3417 B  sha256:2f0128a7ab837afe  -> anvil-w22-scroll.json
+    wave22-smooth.mjs             3685 B  sha256:c3dfc332556e08e8  -> anvil-w22-smooth.json
+    wave22-suppressor.mjs         5583 B  sha256:fc055be9d2b6b9de  -> anvil-w22-suppressor.json
+    wave22-why.mjs                7048 B  sha256:1f30118a1cf5ccce  -> anvil-w22-why.json
+
+  witnesses committed here (raw/anvil-w22-*.json):
+    anvil-w22-ablate.json                 28746 B  rows=4    probe=wave22-ablate
+    anvil-w22-cascade.json                 7614 B  rows=5    probe=wave22-cascade
+    anvil-w22-clean.json                   5456 B  rows=6    probe=wave22-clean
+    anvil-w22-dismiss.json                45432 B  rows=24   probe=wave22-dismiss
+    anvil-w22-dock.json                    6535 B  rows=7    probe=wave22-dock
+    anvil-w22-flip.json                    9639 B  rows=5    probe=wave22-flip
+    anvil-w22-focus.json                   2190 B  rows=0    probe=wave22-focus
+    anvil-w22-holdout.json                18477 B  rows=7    probe=wave22-holdout
+    anvil-w22-instrument.json              4468 B  rows=-    probe=wave22-instrument
+    anvil-w22-keys.json                   24653 B  rows=7    probe=wave22-keys
+    anvil-w22-lock.json                   78028 B  rows=30   probe=wave22-lock
+    anvil-w22-position.json                7469 B  rows=3    probe=wave22-position
+    anvil-w22-school-routes.json            902 B  rows=-    probe=?
+    anvil-w22-school.json                 64158 B  rows=23   probe=wave22-school (+10 decision cells)
+    anvil-w22-scroll.json                 41676 B  rows=30   probe=wave22-scroll
+    anvil-w22-smooth.json                  4784 B  rows=4    probe=wave22-smooth
+    anvil-w22-suppressor.json             12054 B  rows=7    probe=wave22-suppressor
+    anvil-w22-why.json                    22511 B  rows=6    probe=wave22-why
+
+==============================================================================
+S1  THE INSTRUMENT, VALIDATED BEFORE ANY SITE NUMBER IS REPORTED
+==============================================================================
+  control page: no stylesheet, no script, no site CSS at all
+    documentElement.scrollHeight : 6000
+    document.styleSheets.length  : 0
+    document.scripts.length      : 0
+
+    instrument                                     delta
+    ---------------------------------------------- -----
+    page.mouse.wheel(0,600)                        600
+    Input.synthesizeScrollGesture 'touch'          0
+    Input.synthesizeScrollGesture 'default'        500
+    Input.synthesizeScrollGesture 'mouse'          500
+    real finger drag, 12 steps / 500 px            789
+    real finger drag, 30 steps / 650 px            713
+    keyboard PageDown                              738
+
+  The 'touch' synthesiser is a DEAD INSTRUMENT in this headless build: it reports 0 on a
+  page with no site CSS, so a 0 on the site would have been indistinguishable from a block.
+  Every touch number in this wave comes from Input.dispatchTouchEvent (touchStart /
+  touchMove x N / touchEnd), which the control page shows to be a working instrument.
+
+  page.touchscreen.tap produces the full trusted chain:
+    pointerdown,touchstart,pointerup,touchend,mousedown,mouseup,click
+    all isTrusted : True
+    pointerType   : ['touch']
+
+  site / with the wall open, closed by ONE real finger tap on --allow:
+    allow button          : {"x": 195, "y": 771, "w": 350, "h": 50, "text": "Разрешить аналитику"}
+    elementFromPoint there: button.mc-consent-button.mc-consent-button--allow
+    body.classList mc-consent-open : True -> False
+    body overflow-y              : hidden -> visible
+    documentElement.scrollHeight : 12039 -> 12708
+    wheel after the tap   : 600
+    finger after the tap  : 485 (500 px) / 635 (650 px)
+
+  assertions:
+  [PASS] S1.1 synth 'touch' is 0 on the control page                delta=0
+  [PASS] S1.2 the wheel is not 0 on the control page                delta=600
+  [PASS] S1.3 the real finger drag is not 0 on the control page     deltas=789/713
+  [PASS] S1.4 synth 'default' works (so the CDP path is fine)       delta=500
+  [PASS] S1.5 every tap-chain event is isTrusted                    7 events
+  [PASS] S1.6 the tap chain reports pointerType 'touch'             ['touch']
+  [PASS] S1.7 one finger tap closes the Cake wall                   True -> False
+  [PASS] S1.8 the tap lands on the allow button itself              button.mc-consent-button.mc-consent-button--allow
+
+==============================================================================
+S2  CAKE, CONSENT GRANTED: 30 ROUTES, A FINGER VERSUS A WHEEL
+==============================================================================
+  consent: granted
+  routes : 30 declared, 30 measured
+
+  route                           docH   wheel  finger     f2   idle     osbY  mainJs   nav
+  /                              12708     600     485    635   True     none    True  True
+  /bento-torty/                   9412     600     789    733  False     auto   False False
+  /call/                           892      48      48     48  False     auto   False False
+  /certificates/                  4112     600     485    635  False     auto   False False
+  /detskie-torty/                 9501     600     781    699  False     auto   False False
+  /dostavka-i-oplata/             4425     600     821    719  False     auto   False False
+  /gallery/                       6443     600     485    717  False     auto   False False
+  /meringue-roll/                10903     600     485    635  False     auto   False  True
+  /o-konditere/                   6974     600     851    705  False     auto   False False
+  /otzyvy/                        5664     600     825    738  False     auto   False False
+  /prigorody/                     2709     600     783    723  False     none   False  True
+  /prigorody/gatchina/           11525     600     485    635   True     none    True  True
+  /prigorody/kolpino/            11413     600     485    635   True     none    True  True
+  /prigorody/krasnoe-selo/       11499     600     485    635   True     none    True  True
+  /prigorody/kronshtadt/         11563     600     485    635   True     none    True  True
+  /prigorody/kudrovo/            11475     600     485    635   True     none    True  True
+  /prigorody/lomonosov/          11517     600     485    635   True     none    True  True
+  /prigorody/murino/             11427     600     485    635   True     none    True  True
+  /prigorody/pavlovsk/           11420     600     485    635   True     none    True  True
+  /prigorody/peterhof/           11469     600     485    635   True     none    True  True
+  /prigorody/pushkin/            11791     600     485    635   True     none    True  True
+  /prigorody/sestroretsk/        11514     600     485    635   True     none    True  True
+  /prigorody/shushary/           11459     600     485    635   True     none    True  True
+  /prigorody/tosno/              11442     600     485    635   True     none    True  True
+  /prigorody/vsevolozhsk/        11457     600     485    635   True     none    True  True
+  /privacy/                       3946     600     694    732  False     auto   False False
+  /svadebnye-torty/              14374     600     485    635  False     auto   False False
+  /tort-na-den-rozhdeniya/        9561     600     801    737  False     auto   False False
+  /tort-s-dostavkoy/              9253     600     895    699  False     auto   False False
+  /zakazat-tort-spb/              9302     600     892    730  False     auto   False False
+
+  both modalities scroll : 30
+  wheel only             : 0 []
+  finger only            : 0 []
+  neither                : 0 []
+
+  populations (consent granted, after a finger scroll):
+    body overscroll-behavior-y:none : 16
+      /, /prigorody/, /prigorody/gatchina/, /prigorody/kolpino/, /prigorody/krasnoe-selo/, /prigorody/kronshtadt/, /prigorody/kudrovo/, /prigorody/lomonosov/, /prigorody/murino/, /prigorody/pavlovsk/, /prigorody/peterhof/, /prigorody/pushkin/, /prigorody/sestroretsk/, /prigorody/shushary/, /prigorody/tosno/, /prigorody/vsevolozhsk/
+    body.mc-dock-idle still true    : 15
+      /, /prigorody/gatchina/, /prigorody/kolpino/, /prigorody/krasnoe-selo/, /prigorody/kronshtadt/, /prigorody/kudrovo/, /prigorody/lomonosov/, /prigorody/murino/, /prigorody/pavlovsk/, /prigorody/peterhof/, /prigorody/pushkin/, /prigorody/sestroretsk/, /prigorody/shushary/, /prigorody/tosno/, /prigorody/vsevolozhsk/
+    loads js/main.js                : 15
+    has #mcNav                      : 17
+    nav but no main.js              : ['/meringue-roll/', '/prigorody/']
+    main.js but no nav              : []
+    routes whose wheel delta < 600  : [('/call/', 892, 48)]
+
+  assertions:
+  [PASS] S2.1 all 30 routes measured                                30 rows
+  [PASS] S2.2 ZERO modality divergence, consent granted             wheelOnly=0 fingerOnly=0
+  [PASS] S2.3 with consent granted all 30 routes scroll with BOTH modalities both=30 neither=0
+  [PASS] S2.4 the osbY:none population is the 16 of wave 18 (/ + /prigorody/ + 14 suburbs) 16 routes
+  [PASS] S2.5 dockIdle after a finger scroll == the 15 routes that load main.js 15 == 15
+  [PASS] S2.6 the witness's own delta fields agree with after-before 30 rows cross-checked
+  [PASS] S2.7 /call/ is the only short route (wheel delta 48)       [('/call/', 892, 48)]
+
+==============================================================================
+S3  CAKE, CONSENT WALL OPEN: THE SAME LOCK UNDER A FINGER
+==============================================================================
+  consent: none (wall opens by itself) (the wall opens by itself: a genuine first visit)
+
+  route                         wall   docH  touch touch2  wheel  pgdn    prog   tAft   wAft
+  /                                Y  12039    485    635    600   598     500    485    600
+  /bento-torty/                    Y   9412    760    710    600   738     500    790    600
+  /call/                           Y    892      0      0      0     0      48     48     48
+  /certificates/                   Y   4112      0      0      0     0       0    485    600
+  /detskie-torty/                  Y   9501    816    705    600   738     500    683    600
+  /dostavka-i-oplata/              Y   4425    843    720    600   738     500    795    600
+  /gallery/                        Y   6443      0      0      0     0     500    485    600
+  /meringue-roll/                  Y  10903      0      0      0     0     500    485    600
+  /o-konditere/                    Y   6974    816    724    600   738     500    822    600
+  /otzyvy/                         Y   5664   1034    707    600   738     500    914    600
+  /prigorody/                      Y   2709      0      0      0   612     500    782    600
+  /prigorody/gatchina/             Y  11525    485    635    600   598     500    485    600
+  /prigorody/kolpino/              Y  11413    485    635    600   598     500    485    600
+  /prigorody/krasnoe-selo/         Y  11499    485    635    600   598     500    485    600
+  /prigorody/kronshtadt/           Y  11563    725    635    600   598     500    485    600
+  /prigorody/kudrovo/              Y  11475    485    635    600   598     500    485    600
+  /prigorody/lomonosov/            Y  11517    485    635    600   598     500    485    600
+  /prigorody/murino/               Y  11427    485    635    600   598     500    485    600
+  /prigorody/pavlovsk/             Y  11420    485    635    600   598     500    485    600
+  /prigorody/peterhof/             Y  11469    485    635    600   598     500    485    600
+  /prigorody/pushkin/              Y  11791    485    635    600   598     500    485    600
+  /prigorody/sestroretsk/          Y  11514    485    644    600   598     500    485    600
+  /prigorody/shushary/             Y  11459    485    635    600   598     500    485    600
+  /prigorody/tosno/                Y  11442    485    705    600   598     500    485    600
+  /prigorody/vsevolozhsk/          Y  11457    485    635    600   598     500    485    600
+  /privacy/                        Y   3946    772    720    600   738     500    787    600
+  /svadebnye-torty/                Y  14374    485    635    600   738     500    485    600
+  /tort-na-den-rozhdeniya/         Y   9561    603    711    600   738     500    786    600
+  /tort-s-dostavkoy/               Y   9253    804    726    600   738     500    658    600
+  /zakazat-tort-spb/               Y   9302   1027    730    600   738     500    768    600
+
+  LOCKED, the finger scrolls : 25
+  LOCKED, the finger is held : 5 -> /call/, /certificates/, /gallery/, /meringue-roll/, /prigorody/
+  modality divergence while locked   : 0 []
+  modality divergence after the tap  : 0 []
+
+  the overlay and the dialog, measured on all 30 routes:
+    overlay position          : ['fixed']
+    overlay z-index           : ['2147483000']
+    overlay rect (w,h)        : [(390, 844)]  (viewport is 390x844)
+    dialog overflow-y         : ['auto']
+    dialog scrollHeight==clientHeight on 30 of 30 routes (it never needs to scroll)
+    dialog scrollTop after a 500 px finger drag: [0]
+    allow-button centre y     : [771, 799]
+    deny-button centre y      : [712, 740, 741]
+    allow-button size (w,h)   : [(348, 48), (350, 50), (390, 50)]
+
+    body overflow-y while locked      : ['hidden']
+    html overscroll-behavior-y        : ['auto', 'none']
+    body touch-action                 : ['auto']
+    html touch-action                 : ['auto']
+    mc-consent-open present           : [True]
+    elementFromPoint(195,700) - where the finger drag starts:
+      mc-consent-button          16 routes
+      mc-consent-dialog          14 routes
+
+  inertial fling: a finger can scroll the page FURTHER than the finger travelled
+    routes where a 500 px drag moved the page more than 500 px : 10
+      /otzyvy/:1034, /zakazat-tort-spb/:1027, /dostavka-i-oplata/:843, /detskie-torty/:816, /o-konditere/:816, /tort-s-dostavkoy/:804, /privacy/:772, /bento-torty/:760
+    max finger delta 1034, min 0
+
+  assertions:
+  [PASS] S3.1 the wall opened by itself on all 30 routes            30/30
+  [PASS] S3.2 ZERO modality divergence while locked                 []
+  [PASS] S3.3 ZERO modality divergence after a finger tap on --allow []
+  [PASS] S3.4 the leak population while locked is the same 25 routes 25 leak, 5 hold
+  [PASS] S3.5 the overlay is fixed, full-viewport, z=2147483000 on all 30 pos=['fixed'] rect=[(390, 844)]
+  [PASS] S3.6 the dialog never scrolls itself (h==clientHeight on 30/30, scrollTop stays 0) 30/30, scrollTop set [0]
+  [PASS] S3.7 body overflow-y is hidden on all 30 while locked      ['hidden']
+  [PASS] S3.8 no CSS touch-action barrier exists on any route       body=['auto'] html=['auto']
+  [PASS] S3.9 a finger fling can exceed the finger travel (so magnitudes are not comparable) 10 routes
+
+==============================================================================
+S4  THE FIVE ROUTES WHERE THE LOCK HOLDS - AND THE ONE THAT IS SPLIT
+==============================================================================
+  re-run of a first keyboard probe whose tail measurements were taken after the wall had already been dismissed by an earlier step; this version verifies the lock flag before AND after every step
+
+  Every cell verifies body.classList('mc-consent-open') BEFORE and AFTER the step, so no
+  measurement is silently taken with the wall already dismissed. A cell marked '*' had
+  lock=n BEFORE it ran: the Space step dismisses the wall, so every step after it is a
+  POST-DISMISSAL CONTROL, not a lock measurement. The locked pointer numbers are S3's.
+
+  route                        lock@load  PageDown   Arrow x40  End        Space      Tab x6     wheel      touch      prog       Escape     
+  /certificates/               Y          0          0          0          0          685*       600*       485*       500*       0*         
+  /gallery/                    Y          0          0          0          0          0*         600*       777*       500*       0*         
+  /meringue-roll/              Y          0          0          0          0          551*       600*       485*       500*       0*         
+  /prigorody/                  Y          612        1600       1865       0          0*         600*       779*       500*       0*         
+  /call/                       Y          0          0          0          0          0*         48*        48*        48*        0*         
+  /                            Y          598        1600       11864      0          0*         600*       485*       500*       0*         
+  /otzyvy/                     Y          738        1600       4820       0          3154*      600*       786*       500*       0*         
+
+  the lock flag across the Space step (does Space dismiss the wall?):
+    /certificates/               locked Y -> n   dy=0      activeElement after: body.#   overlay display: none
+    /gallery/                    locked Y -> n   dy=0      activeElement after: body.#   overlay display: none
+    /meringue-roll/              locked Y -> n   dy=0      activeElement after: body.has-mc-nav#   overlay display: none
+    /prigorody/                  locked Y -> n   dy=0      activeElement after: body.has-mc-nav#   overlay display: none
+    /call/                       locked Y -> n   dy=0      activeElement after: body.#   overlay display: none
+    /                            locked Y -> n   dy=0      activeElement after: body.mc-home#   overlay display: none
+    /otzyvy/                     locked Y -> n   dy=0      activeElement after: body.#   overlay display: none
+
+  the five hold-outs in detail (witness anvil-w22-holdout.json):
+    route                      docH     prog@0ms    wheel    touch
+    /call/                      892           48        0        0
+    /certificates/             4112            0        0        0
+    /gallery/                  6443          500        0        0
+    /meringue-roll/           10903          500        0        0
+    /prigorody/                2709          500        0        0
+
+  /certificates/ looked like the strictest hold-out because window.scrollTo(0,500)
+  appeared to do nothing there. It was a SYNCHRONOUS READ on an animated scroll
+  (anvil-w22-smooth.json, lock flag verified around every read):
+    route                  html sb      read@0ms   read@120   read@400  read@1200
+    /certificates/         smooth              0        148        500        500
+    /                      auto              500        500        500        500
+    /otzyvy/               auto              500        500        500        500
+    /gallery/              auto              500        500        500        500
+    locked throughout on every route: True
+  So /certificates/ is NOT a stronger lock: its programmatic scroll reaches 500 once
+  the animation is allowed to finish. Rule: never read scrollY in the same task as a
+  scrollTo on a page whose computed scroll-behavior may be smooth.
+  [PASS] S4.8 /certificates/ is the only route with html{scroll-behavior:smooth} certificates=smooth controls=['auto']
+  [PASS] S4.9 its synchronous read is 0 but the scroll completes (500) once awaited sync=0 awaited=500
+  [PASS] S4.10 the three control routes read 500 synchronously (scroll-behavior auto) 3/3
+
+  the same five routes in the LOCK witness (pointer instruments, measured while locked):
+    route                     wheel    touch   touch2 programmatic
+    /call/                        0        0        0       48
+    /certificates/                0        0        0        0
+    /gallery/                     0        0        0      500
+    /meringue-roll/               0        0        0      500
+    /prigorody/                   0        0        0      500
+
+  assertions:
+  [PASS] S4.1 four routes hold the lock against EVERY instrument while locked keyboard from anvil-w22-keys (pre-Space steps), pointer from anvil-w22-lock
+  [PASS] S4.2 /prigorody/ blocks the pointer (wheel 0, touch 0) while locked wheel=0 touch=0 touch2=0
+  [PASS] S4.3 /prigorody/ does NOT block the keyboard while locked  PageDown=612 ArrowDown x40=1600 End=1865
+  [PASS] S4.4 /prigorody/ reaches the very bottom by keyboard while locked scrollY=1865
+  [PASS] S4.5 /prigorody/ is the ONLY such split route in the sample ['/prigorody/']
+  [PASS] S4.6 Space dismisses the wall on every route tested        7/7
+  [PASS] S4.7 that first Space press does NOT scroll the page       7/7 recorded dy=0
+
+  IS 'BLOCKED' POSITION-DEPENDENT? (anvil-w22-position.json)
+  Every number above was measured at scrollY 0. anvil-w22-ablate.json then showed a
+  wheel scrolling on /prigorody/ once a PageDown had already moved the page, which
+  raised the possibility that 'blocked' means 'blocked at the top' rather than
+  'blocked'. This probe separates POSITION, GESTURE COUNT and HIT TARGET; each cell
+  is its own fresh context, the wall is open, and the lock flag is read after every
+  gesture. Cells: 1a at scrollY 0, 1b after a settled programmatic scroll to 300,
+  1c after one PageDown, 2 three wheels in a row with no reset, 3a over the overlay
+  above the dialog box, 3b inside the dialog box, 4a/4b a real finger drag at both
+  positions, 5 one finger tap.
+    /prigorody/   dialog box {'y': 374, 'h': 470}
+      1a wheel at scrollY 0, pointer y=400 (over the dialog)   y 0     -> 0     delta 0     locked=True  hit=section#mc-consent-dialog.mc-consent-dialog
+      1b wheel after programmatic scrollTo(0,300) settled      y 300   -> 300   delta 0     locked=True  hit=section#mc-consent-dialog.mc-consent-dialog
+      1c wheel after one PageDown                              y 612   -> 612   delta 0     locked=True  hit=section#mc-consent-dialog.mc-consent-dialog
+      2 wheel #1 (no reset between)                            y 0     -> 0     delta 0     locked=True  hit=section#mc-consent-dialog.mc-consent-dialog
+      2 wheel #2 (no reset between)                            y 0     -> 0     delta 0     locked=True  hit=section#mc-consent-dialog.mc-consent-dialog
+      2 wheel #3 (no reset between)                            y 0     -> 0     delta 0     locked=True  hit=section#mc-consent-dialog.mc-consent-dialog
+      3a wheel at y=100 (overlay, above the dialog box)        y 0     -> 0     delta 0     locked=True  hit=div.mc-consent-overlay
+      3b wheel at y=400 (inside the dialog box)                y 0     -> 0     delta 0     locked=True  hit=section#mc-consent-dialog.mc-consent-dialog
+      4a real finger drag 700->200 at scrollY 0                y 0     -> 0     delta 0     locked=True
+      4b real finger drag after a settled scrollTo(0,300)      y 300   -> 300   delta 0     locked=True
+      5 finger tap at y=700 (whatever element is there)        y 0     -> 0     delta 0     locked=False
+    /prigorody/murino/   dialog box {'y': 374, 'h': 470}
+      1a wheel at scrollY 0, pointer y=400 (over the dialog)   y 0     -> 600   delta 600   locked=True  hit=section#mc-consent-dialog.mc-consent-dialog
+      1b wheel after programmatic scrollTo(0,300) settled      y 300   -> 900   delta 600   locked=True  hit=section#mc-consent-dialog.mc-consent-dialog
+      1c wheel after one PageDown                              y 598   -> 1198  delta 600   locked=True  hit=section#mc-consent-dialog.mc-consent-dialog
+      2 wheel #1 (no reset between)                            y 0     -> 600   delta 600   locked=True  hit=section#mc-consent-dialog.mc-consent-dialog
+      2 wheel #2 (no reset between)                            y 600   -> 1200  delta 600   locked=True  hit=section#mc-consent-dialog.mc-consent-dialog
+      2 wheel #3 (no reset between)                            y 1200  -> 1200  delta 0     locked=True  hit=section#mc-consent-dialog.mc-consent-dialog
+      3a wheel at y=100 (overlay, above the dialog box)        y 0     -> 600   delta 600   locked=True  hit=div.mc-consent-overlay
+      3b wheel at y=400 (inside the dialog box)                y 0     -> 600   delta 600   locked=True  hit=section#mc-consent-dialog.mc-consent-dialog
+      4a real finger drag 700->200 at scrollY 0                y 0     -> 709   delta 709   locked=True
+      4b real finger drag after a settled scrollTo(0,300)      y 300   -> 765   delta 465   locked=True
+      5 finger tap at y=700 (whatever element is there)        y 0     -> 0     delta 0     locked=False
+    /gallery/   dialog box {'y': 336, 'h': 508}
+      1a wheel at scrollY 0, pointer y=400 (over the dialog)   y 0     -> 0     delta 0     locked=True  hit=h2#mc-consent-title.mc-consent-title
+      1b wheel after programmatic scrollTo(0,300) settled      y 300   -> 300   delta 0     locked=True  hit=h2#mc-consent-title.mc-consent-title
+      1c wheel after one PageDown                              y 0     -> 0     delta 0     locked=True  hit=h2#mc-consent-title.mc-consent-title
+      2 wheel #1 (no reset between)                            y 0     -> 0     delta 0     locked=True  hit=h2#mc-consent-title.mc-consent-title
+      2 wheel #2 (no reset between)                            y 0     -> 0     delta 0     locked=True  hit=h2#mc-consent-title.mc-consent-title
+      2 wheel #3 (no reset between)                            y 0     -> 0     delta 0     locked=True  hit=h2#mc-consent-title.mc-consent-title
+      3a wheel at y=100 (overlay, above the dialog box)        y 0     -> 0     delta 0     locked=True  hit=div.mc-consent-overlay
+      3b wheel at y=400 (inside the dialog box)                y 0     -> 0     delta 0     locked=True  hit=h2#mc-consent-title.mc-consent-title
+      4a real finger drag 700->200 at scrollY 0                y 0     -> 0     delta 0     locked=True
+      4b real finger drag after a settled scrollTo(0,300)      y 300   -> 300   delta 0     locked=True
+      5 finger tap at y=700 (whatever element is there)        y 0     -> 0     delta 0     locked=True
+  [PASS] S4.11 on /prigorody/ the wheel is 0 at every position, gesture count and hit target 8/8 wheel cells at delta 0, lock still on in all of them
+      method note: a finger drag's MAGNITUDE is not reproducible run to run on a free
+      route - the same 700->200 drag on /prigorody/murino/ measured 465 in the first run
+      of this probe and 709 when it was re-run to correct a cell label. anvil-w22-
+      instrument.json already showed why (a fling can exceed the finger's own travel).
+      Only ZERO VERSUS NON-ZERO carries information here; no delta is compared across
+      routes or runs. This witness is the corrected re-run (its cell 5 label no longer
+      names an element the finger may not have hit).
+  [PASS] S4.12 ...and a real finger drag is 0 at both positions     2/2 drag cells at delta 0
+  [PASS] S4.13 the free sibling scrolls in 5 of 6 wheel cells; the sixth is unexplained zero-delta cells: ['2 wheel #3 (no reset between)']
+      (recorded, not explained: the third consecutive wheel on /prigorody/murino/,
+       from scrollY 1200 with 10 583 px of range left, did not move the page. The
+       free verdict for that route rests on the other five cells. Not investigated
+       further: it is a control route, and no conclusion depends on it.)
+  [PASS] S4.14 /gallery/ is blocked on every cell, and PageDown does not move it either 11/11 cells at 0; PageDown left scrollY at 0
+  [PASS] S4.15 cell 1c's start position reproduces the split independently /prigorody/ after PageDown=612, /prigorody/murino/=598, /gallery/=0
+
+==============================================================================
+S5  WHY /prigorody/ DIFFERS - THREE HYPOTHESES, EACH TESTED
+==============================================================================
+  (a) IS IT THE OVERLAY?  anvil-w22-why.json
+    route                       wheel overlay:none    class off wheel(no ov) wheel(no cls)
+    /                             600          -            -            0          600
+    /gallery/                       0          -            -            0          600
+    /meringue-roll/                 0          -            -            0          600
+    /prigorody/                     0          -            -            0          600
+    /certificates/                  0          -            -            0          600
+    /otzyvy/                      600          -            -          600          600
+    Hiding the overlay with display:none restores scrolling on NO route: the overlay is
+    not the blocker. Removing body.mc-consent-open restores it on every route: the CLASS
+    is the switch.
+
+    ONE CELL IS NOT EXPLAINED AND IS REPORTED AS SUCH: on ['/'] hiding the overlay turned a
+    leaking baseline (wheel 600) into wheel 0, with elementFromPoint(195,400) reporting a
+    hero span instead of the dialog - the opposite direction from every other cell. It is
+    not needed for any conclusion here (that route leaks in the baseline and again once
+    the class is removed, and its locked verdict comes from anvil-w22-lock, where the
+    wheel is applied over the dialog uniformly on all 30 routes). It is recorded in S9.
+  [PASS] S5.1 the overlay is not the blocker on the four hold-outs (hiding it changes nothing) 4/4 hold-outs unchanged; unchanged overall: 5/6
+  [PASS] S5.2 the body class is the switch (removing it restores scrolling everywhere) 6/6 restored
+
+  (b) IS IT js/main.js?  anvil-w22-suppressor.json  -- the hypothesis REPORT.md S E item 10
+      records as «the only structural difference is the absence of js/main.js»
+    scenario                           route              main.js lockBody    wheel    touch
+    baseline (has main.js)             /                      yes function      600      485
+    main.js BLOCKED                    /                  BLOCKED undefined      600      726
+    baseline (no main.js)              /prigorody/             no undefined        0        0
+    main.js INJECTED                   /prigorody/            yes function        0        0
+    control group C                    /gallery/              yes undefined        0        0
+    control group A                    /otzyvy/                no undefined      600      740
+    control suburb (has main.js)       /prigorody/murino/       yes function      600      485
+  [PASS] S5.3 / still leaks with js/main.js BLOCKED (transferSize 0, lockBody undefined) wheel=600 lockBody=undefined
+  [PASS] S5.4 /prigorody/ still holds with js/main.js INJECTED (130790 B, lockBody function) wheel=0 touch=0 lockBody=function
+  [PASS] S5.5 therefore the main.js hypothesis in REPORT.md S E item 10 is REFUTED both arms of the double experiment agree
+
+  (c) IS IT THE CSS?  anvil-w22-cascade.json - every rule that MATCHES <html> or <body>
+      and declares an overflow property, walked at runtime with element.matches()
+    /prigorody/:
+      [style.css] html { overflow-x:hidden }
+      [mc-2026.css (overflow-x: clip)] html, body { overflow-x:clip }
+      [style.css] body { overflow-x:hidden }
+      [mc-2026.css (overflow-x: clip)] html, body { overflow-x:clip }
+      [v20-fixes.css] body.mc-consent-open { overflow:hidden; overflow-x:hidden; overflow-y:hidden }
+    /prigorody/murino/:
+      [style.css] html { overflow-x:hidden }
+      [mc-2026.css (overflow-x: clip)] html, body { overflow-x:clip }
+      [style.css] body { overflow-x:hidden }
+      [mc-2026.css (overflow-x: clip)] html, body { overflow-x:clip }
+      [v20-fixes.css] body.mc-consent-open { overflow:hidden; overflow-x:hidden; overflow-y:hidden }
+  [PASS] S5.6 /prigorody/ and /prigorody/murino/ have IDENTICAL overflow cascades 5 rules each
+  [PASS] S5.7 ...and identical computed values, yet different behaviour html clip/visible body hidden/hidden on both; wheel 0 vs 600
+
+  THE FLIP MATRIX (anvil-w22-flip.json). Each mutation is applied inline with
+  !important, so it beats every stylesheet rule; the wheel is then re-tested.
+    wheel delta after each mutation (0 = the lock holds, >0 = the page scrolls):
+      mutation                       /prigorody/ /prigorody/m            /    /gallery/     /otzyvy/
+      baseline                                 0          600          600            0          600
+      html overflow-x:visible                  0            0            0            0            0
+      html overflow-x:hidden                   0          600          600          600          600
+      html overflow:visible                    0            0            0            0            0
+      body overflow:visible                  600          600          600          600          600
+      body overflow:hidden                     0          600          600            0          600
+      both visible (html+body)               600          600          600          600          600
+      both hidden (html+body)                  0            0            0            0            0
+      class removed                          600          600          600          600          600
+
+      computed overflow-x/-y for the same cells, on the pair under investigation:
+      mutation                     /prigorody/ html|body              /prigorody/murino/ html|body      
+      baseline                     clip/visible | hidden/hidden      clip/visible | hidden/hidden      
+      html overflow-x:visible      visible/visible | hidden/hidden   visible/visible | hidden/hidden   
+      html overflow-x:hidden       hidden/auto | hidden/hidden       hidden/auto | hidden/hidden       
+      html overflow:visible        visible/visible | hidden/hidden   visible/visible | hidden/hidden   
+      body overflow:visible        clip/visible | visible/visible    clip/visible | visible/visible    
+      body overflow:hidden         clip/visible | hidden/hidden      clip/visible | hidden/hidden      
+      both visible (html+body)     visible/visible | visible/visible visible/visible | visible/visible 
+      both hidden (html+body)      hidden/hidden | hidden/hidden     hidden/hidden | hidden/hidden     
+      class removed                clip/visible | clip/visible       clip/visible | clip/visible       
+
+
+    read: forcing html{overflow-x:visible} makes the root visible/visible, and then the
+    body's overflow:hidden DOES propagate - the lock holds on all 5 routes tested,
+    including the four that leak in the baseline. Forcing html{overflow-x:hidden} makes the
+    root hidden/auto (overflow-y computes to auto) and releases the lock on four of five.
+    /prigorody/ is the exception in both directions, and it releases only when the BODY's
+    own overflow is made visible - i.e. on that route the body's overflow:hidden reaches
+    the viewport whatever the root does.
+  [PASS] S5.8 root visible/visible => the lock holds on every route tested {'/prigorody/': 0, '/prigorody/murino/': 0, '/': 0, '/gallery/': 0, '/otzyvy/': 0}
+  [PASS] S5.9 root hidden/auto => the lock fails on every route except /prigorody/ {'/prigorody/': 0, '/prigorody/murino/': 600, '/': 600, '/gallery/': 600, '/otzyvy/': 600}
+  [PASS] S5.10 on /prigorody/ body{overflow:hidden} locks under EVERY root overflow {"baseline": 0, "html overflow-x:visible": 0, "html overflow-x:hidden": 0, "html overflow:visible": 0, "body overflow:visible": 600, "body overflow:hidden": 0, "both visible (html+body)": 600, "both hidden (html+body)": 0}
+  [PASS] S5.11 ...and releases only when the body's own overflow is visible body visible=600 both visible=600 class removed=600
+
+  static anchors, asserted against the source at the audited revision
+    css/mc-2026.css:619  @supports (overflow-x: clip){
+    css/mc-2026.css:620  html, body{ overflow-x: clip; }
+    css/style.css       html{overflow-x:hidden} at line 1
+    css/mc-2026.css:582  body{ overscroll-behavior-y: none; }
+    css/v20-fixes.css:558  body.mc-consent-open { overflow:hidden; }
+
+  ANCHOR CORRECTION to doc 22 S14 (W20-8), which cites css/final-fixes.css:885 and :888:
+    cited :885  -> at the audited revision line 885 is '}'
+    actual :886  'body:not(.mc-dock-idle):not(.mc-dock-out) .calc-right-col {'
+  [PASS] S5.12 doc 22's :885 anchor is off by +1 (real line 886)    cited 885, actual 886
+    cited :888  -> at the audited revision line 888 is '}'
+    actual :889  'body.mc-dock-idle .calc-right-col,'
+  [PASS] S5.12 doc 22's :888 anchor is off by +1 (real line 889)    cited 888, actual 889
+    note: the BUILT css/final-fixes.css is 2 line(s) long (minified), so line
+          citations are meaningful only against the SOURCE file.
+
+  DOC 20 S2 ATTRIBUTED /prigorody/'s WHEEL-0 TO overscroll-behavior-y:none. IT DOES NOT
+  HOLD. Computed overscroll-behavior-y (html/body) per route, from the same witness that
+  refuted the main.js hypothesis:
+    route + variant                    computed overflow html|body    os-y html/body  wheel  touch   PgDn
+    / baseline (has main.js)           clip/visible|hidden/hidden     none/none       600    485    598
+    / main.js BLOCKED                  clip/visible|hidden/hidden     none/none       600    726    598
+    /prigorody/ baseline (no main.js)  clip/visible|hidden/hidden     none/none         0      0    612
+    /prigorody/ main.js INJECTED       clip/visible|hidden/hidden     none/none         0      0    612
+    /gallery/ control group C          visible/visible|hidden/hidden  auto/auto         0      0      0
+    /otzyvy/ control group A           hidden/auto|hidden/hidden      auto/auto       600    740    738
+    /prigorody/murino/ control suburb  clip/visible|hidden/hidden     none/none       600    485    598
+  [PASS] S5.18 overscroll-behavior-y:none is NOT the discriminator: the blocked /prigorody/ and the free / and /prigorody/murino/ share it, and blocked /gallery/ does not have it os-y none on /prigorody/ (wheel 0) AND on / and /prigorody/murino/ (wheel 600); auto on /gallery/ (wheel 0)
+  [PASS] S5.19 the three routes share EVERY computed value that could carry the difference identical html/body overflow and overscroll-behavior on all three; only the wheel differs
+
+  RECONCILING DOC 20's 26/4 WITH THIS WAVE's 25/5 (no measurement disagrees).
+  Doc 20 S2 classified by MECHANISM GROUP - does the body's overflow:hidden propagate? -
+  and put /prigorody/ in group B ('the lock fails'), while recording its wheel as 0 in the
+  same table: the fragment 'except `/prigorody/`: 0' is present in doc 20 S2
+  This wave classifies by OBSERVED BEHAVIOUR under two modalities, and counts /prigorody/
+  among the hold-outs because its wheel AND finger are both 0 while the wall is open. The
+  route-by-route measurements agree; the counts differ on exactly that one route, and the
+  reason is the criterion, not a new fact. Doc 20's group-C four (/call/, /certificates/,
+  /gallery/, /meringue-roll/) are all four of wave 22's non-split hold-outs.
+  [PASS] S5.20 doc 20 S2 already measured /prigorody/'s wheel as 0 inside group B fragment present in doc 20: True
+  [PASS] S5.21 wave 22's five hold-outs are doc 20's group C plus /prigorody/ ['/call/', '/certificates/', '/gallery/', '/meringue-roll/', '/prigorody/']
+
+  THE LAST UNTESTED STRUCTURAL DIFFERENCE, ABLATED (anvil-w22-ablate.json)
+  /prigorody/ is the only route in the measured sample whose inline script adds
+  capture-phase one-shot pointer listeners that no sibling has:
+      window.addEventListener('wheel',rm,{once:true,passive:true,capture:true});
+      window.addEventListener('touchstart',rm,{once:true,passive:true,capture:true});
+  (prigorody/index.html:222-223). They belong to the mc-fast-init block, whose inline
+  style is html.mc-fast-init main > *:not(#home):not(.section-fade-divider)
+  {content-visibility:auto;contain-intrinsic-size:auto 1000px}. Both listeners are
+  passive, so neither can preventDefault; rm() only removes a class. Cells:
+    A baseline as shipped | B class removed | C class added | C2 class added and the
+    style element deleted | D0-D2 the DOCUMENT REWRITTEN IN FLIGHT (page.route +
+    route.fulfill from the harness; no product file is touched): D0 fulfils the
+    byte-identical document as a rewrite control, D1 deletes the two listeners, D2
+    deletes the whole mc-fast-init block. The first gesture in each D cell is the
+    wheel, so a D cell's wheel is a valid locked measurement.
+    the mc-fast-init block is present in 27 of 33 built HTML files, so its mere
+    presence cannot explain a 5-route minority; its STATE at measurement time can.
+    /prigorody/ (BLOCKED)
+      A baseline (as shipped)                              wheel 0     PageDown 612    fastInit=False cv:auto 0/0 lock Y->n
+      B class mc-fast-init REMOVED                         wheel 600   PageDown 598    fastInit=False cv:auto 0/0 lock n->n
+      C class mc-fast-init ADDED                           wheel 600   PageDown 598    fastInit=True  cv:auto 23/23 lock n->n
+      C2 class ADDED, #mc-fast-init-css style element REMO wheel 600   PageDown 598    fastInit=True  cv:auto 0/0 lock n->n
+      D0 rewrite CONTROL (byte-identical fulfil)           wheel 0     PageDown 612    fastInit=False cv:auto 0/0 lock Y->n  served={"origBytes": 24071, "servedBytes": 24071, "changed": false, "stillHasWheelListener": true, "stillHasFastInitStyle": true}
+      D1 the two inline listeners deleted                  wheel 0     PageDown 612    fastInit=False cv:auto 0/0 lock Y->n  served={"origBytes": 24071, "servedBytes": 23918, "changed": true, "stillHasWheelListener": false, "stillHasFastInitStyle": true}
+      D2 the whole mc-fast-init block deleted              wheel 0     PageDown 612    fastInit=False cv:auto 0/0 lock Y->n  served={"origBytes": 24071, "servedBytes": 22799, "changed": true, "stillHasWheelListener": false, "stillHasFastInitStyle": false}
+    /prigorody/murino/ (FREE)
+      A baseline (as shipped)                              wheel 600   PageDown 598    fastInit=False cv:auto 0/0 lock Y->n
+      B class mc-fast-init REMOVED                         wheel 600   PageDown 598    fastInit=False cv:auto 0/0 lock n->n
+      C class mc-fast-init ADDED                           wheel 600   PageDown 598    fastInit=True  cv:auto 23/23 lock n->n
+      C2 class ADDED, #mc-fast-init-css style element REMO wheel 600   PageDown 598    fastInit=True  cv:auto 0/0 lock n->n
+      D0 rewrite CONTROL (byte-identical fulfil)           wheel 600   PageDown 598    fastInit=False cv:auto 0/0 lock Y->n  served={"origBytes": 113713, "servedBytes": 113713, "changed": false, "stillHasWheelListener": true, "stillHasFastInitStyle": true}
+      D1 the two inline listeners deleted                  wheel 600   PageDown 598    fastInit=False cv:auto 0/0 lock Y->n  served={"origBytes": 113713, "servedBytes": 113560, "changed": true, "stillHasWheelListener": false, "stillHasFastInitStyle": true}
+      D2 the whole mc-fast-init block deleted              wheel 600   PageDown 598    fastInit=False cv:auto 0/0 lock Y->n  served={"origBytes": 113713, "servedBytes": 112441, "changed": true, "stillHasWheelListener": false, "stillHasFastInitStyle": false}
+    /gallery/ (BLOCKED)
+      A baseline (as shipped)                              wheel 0     PageDown 0      fastInit=False cv:auto 0/0 lock Y->Y
+      B class mc-fast-init REMOVED                         wheel 0     PageDown 0      fastInit=False cv:auto 0/0 lock Y->Y
+      C class mc-fast-init ADDED                           wheel 0     PageDown 0      fastInit=True  cv:auto 3/3 lock Y->Y
+      C2 class ADDED, #mc-fast-init-css style element REMO wheel 0     PageDown 0      fastInit=True  cv:auto 0/0 lock Y->Y
+      D0 rewrite CONTROL (byte-identical fulfil)           wheel 0     PageDown 0      fastInit=False cv:auto 0/0 lock Y->Y  served={"origBytes": 25616, "servedBytes": 25616, "changed": false, "stillHasWheelListener": true, "stillHasFastInitStyle": true}
+      D1 the two inline listeners deleted                  wheel 0     PageDown 0      fastInit=False cv:auto 0/0 lock Y->Y  served={"origBytes": 25616, "servedBytes": 25463, "changed": true, "stillHasWheelListener": false, "stillHasFastInitStyle": true}
+      D2 the whole mc-fast-init block deleted              wheel 0     PageDown 0      fastInit=False cv:auto 0/0 lock Y->Y  served={"origBytes": 25616, "servedBytes": 24344, "changed": true, "stillHasWheelListener": false, "stillHasFastInitStyle": false}
+    /otzyvy/ (FREE)
+      A baseline (as shipped)                              wheel 600   PageDown 738    fastInit=False cv:auto 0/0 lock Y->Y
+      B class mc-fast-init REMOVED                         wheel 600   PageDown 738    fastInit=False cv:auto 0/0 lock Y->Y
+      C class mc-fast-init ADDED                           wheel 600   PageDown 738    fastInit=True  cv:auto 7/7 lock Y->Y
+      C2 class ADDED, #mc-fast-init-css style element REMO wheel 600   PageDown 738    fastInit=True  cv:auto 0/0 lock Y->Y
+      D0 rewrite CONTROL (byte-identical fulfil)           wheel 600   PageDown 738    fastInit=False cv:auto 0/0 lock Y->Y  served={"origBytes": 17445, "servedBytes": 17445, "changed": false, "stillHasWheelListener": true, "stillHasFastInitStyle": true}
+      D1 the two inline listeners deleted                  wheel 600   PageDown 738    fastInit=False cv:auto 0/0 lock Y->Y  served={"origBytes": 17445, "servedBytes": 17292, "changed": true, "stillHasWheelListener": false, "stillHasFastInitStyle": true}
+      D2 the whole mc-fast-init block deleted              wheel 600   PageDown 738    fastInit=False cv:auto 0/0 lock Y->Y  served={"origBytes": 17445, "servedBytes": 16173, "changed": true, "stillHasWheelListener": false, "stillHasFastInitStyle": false}
+  [PASS] S5.13 mc-fast-init is NOT on <html> at measurement time on any route tested the block removes the class on FCP+2rAF, on load, after 1500 ms and on the first input of any kind; 27 of 33 built files carry it
+  [PASS] S5.14 deleting BOTH inline listeners changes nothing: /prigorody/ still wheel 0 served 23918 B (was 24071 B), listener gone, wheel 0, PageDown 612
+  [PASS] S5.15 deleting the WHOLE mc-fast-init block changes nothing either served 22799 B, wheel 0, PageDown 612
+  [PASS] S5.16 the rewrite control is byte-identical and reproduces the baseline 24071 B served unchanged, wheel 0 in both
+
+    DISCLOSED DEFECT IN THIS WITNESS, FOUND BY CROSS-READING IT AGAINST
+    anvil-w22-dismiss.json: the probe's own step sequence taps (195,700) between the
+    wheel and the PageDown. On /prigorody/ and /prigorody/murino/ that coordinate lands
+    on [data-choice='denied'], which dismisses the wall, so cells B, C and C2 on those
+    two routes were measured with the wall ALREADY CLOSED (lockedBefore=False) and are
+    POST-DISMISSAL CONTROLS, not lock measurements. They are retained and flagged, not
+    deleted - the same treatment as the superseded H4 row in anvil-w20-handoff.json.
+    On /gallery/ and /otzyvy/ the dialog box sits ~30-46 px higher, (195,700) lands on
+    the dialog surface, and every cell stays locked. The valid ablation cells are A and
+    D0-D2, whose wheel is the first gesture in a fresh context.
+  [PASS] S5.17 the two witnesses agree, on every route they both cover, about which routes dismiss at (195,700) ablate covers ['/gallery/', '/otzyvy/', '/prigorody/', '/prigorody/murino/']; post-dismissal there ['/prigorody/', '/prigorody/murino/']; the dismiss witness (8 routes) puts the deny button under (195,700) on ['/', '/prigorody/', '/prigorody/murino/'], of which ['/'] are outside the ablate sample
+
+==============================================================================
+S6  WHAT A FINGER DOES TO THE CONSENT DECISION ITSELF
+==============================================================================
+  no addInitScript anywhere; each scenario gets a fresh browser context
+
+  scenario                               route          at load    after      after reload
+  finger tap on backdrop (195,150)       /              denied/Y   denied/n   denied/n  
+  finger tap on backdrop (195,150)       /gallery/      denied/Y   denied/n   denied/n  
+  finger tap --allow, then reload        /              denied/Y   granted/n  granted/n 
+  finger tap --deny, then reload         /              denied/Y   denied/n   denied/n  
+  Space as first keypress                /              denied/Y   denied/n   denied/n  
+  finger drag from backdrop 300->120     /              denied/Y   denied/Y   denied/n  
+
+  (stored value / wall open. 'at load' is a genuine first visit in a clean context.)
+
+  finger drag from backdrop 300->120 on /: [{"what": "drag from backdrop", "y": 165, "locked": true, "ovHidden": false}]
+  A DRAG from the backdrop does not dismiss (the browser suppresses the click after
+  movement); a TAP on the same point does. Only a clean tap closes the wall.
+
+    js/consent-analytics.js:535  if (!state) {
+  [PASS] S6.x consent-analytics.js:535 == 'if (!state)'             actual line 535
+    js/consent-analytics.js:536  saveChoice('denied');
+  [PASS] S6.x consent-analytics.js:536 == "saveChoice('denied')"    actual line 536
+    js/consent-analytics.js:537  openDialog(true);
+  [PASS] S6.x consent-analytics.js:537 == 'openDialog(true)'        actual line 537
+    js/consent-analytics.js:455  overlay.addEventListener('click', function (event) { if (event.target === overlay) closeDialog()
+  [PASS] S6.x consent-analytics.js:455 == 'if (event.target === overlay) clos' actual line 455
+    js/consent-analytics.js:487  var focusTarget = overlay.querySelector('.mc-consent-close');
+  [PASS] S6.x consent-analytics.js:487 == 'var focusTarget = overlay.querySel' actual line 487
+    js/consent-analytics.js:56   '.mc-consent-dialog{position:relative;width:min(570px,100%);max-height:calc(100dvh - 36px);overf
+  [PASS] S6.x consent-analytics.js:56 == 'max-height:calc(100dvh - 36px);ove' actual line 56
+
+  RETRACTION OF A WAVE-22 INTERMEDIATE RESULT (recorded so the trap is not repeated):
+  an earlier probe reported that a granted decision does not survive a reload. It was an
+  artifact of the harness: ctx.addInitScript runs on EVERY navigation, including reloads,
+  and that probe's init script removed the consent key - so it wiped the site's own
+  'granted' write immediately before reading it. In a clean context (this witness) the
+  granted value persists and the wall stays closed. Rule: an init script that mutates
+  storage is not compatible with a reload test.
+
+  assertions:
+  [PASS] S6.1 the site writes 'denied' before any decision (fail-closed default) 6/6 clean-context first visits read stored='denied' with the wall open
+  [PASS] S6.2 a finger tap on --allow persists across a reload and keeps the wall closed act=granted reload=granted/False
+  [PASS] S6.3 a finger tap on --deny persists across a reload       reload=denied
+  [PASS] S6.4 a finger tap on the BACKDROP closes the wall permanently, decision untouched after tap locked=False stored=denied; reload locked=False
+  [PASS] S6.5 after that tap the page scrolls normally with Space and PageDown [0, 598, 598]
+
+  WHICH ELEMENT A FINGER LANDS ON, AND WHAT THAT DOES TO THE DECISION
+  (anvil-w22-dismiss.json). Three finger positions x 8 routes, one fresh context
+  per cell, no addInitScript, stored value read before and after, and a wheel applied
+  afterwards so that a dismissal is never mistaken for an unlock.
+    route                y     element under the finger           choice    label                dismissed stored           wheel after
+    /prigorody/          200   div.mc-consent-overlay             -         (not a control)      True      denied->denied   600
+    /prigorody/          700   button.mc-consent-button           denied    Без аналитики        True      denied->denied   600
+    /prigorody/          100   div.mc-consent-overlay             -         (not a control)      True      denied->denied   600
+    /prigorody/murino/   200   div.mc-consent-overlay             -         (not a control)      True      denied->denied   600
+    /prigorody/murino/   700   button.mc-consent-button           denied    Без аналитики        True      denied->denied   600
+    /prigorody/murino/   100   div.mc-consent-overlay             -         (not a control)      True      denied->denied   600
+    /gallery/            200   div.mc-consent-overlay             -         (not a control)      True      denied->denied   600
+    /gallery/            700   section#mc-consent-dialog.mc-conse -         (not a control)      False     denied->denied   0
+    /gallery/            100   div.mc-consent-overlay             -         (not a control)      True      denied->denied   600
+    /call/               200   div.mc-consent-overlay             -         (not a control)      True      denied->denied   48
+    /call/               700   section#mc-consent-dialog.mc-conse -         (not a control)      False     denied->denied   0
+    /call/               100   div.mc-consent-overlay             -         (not a control)      True      denied->denied   48
+    /certificates/       200   div.mc-consent-overlay             -         (not a control)      True      denied->denied   600
+    /certificates/       700   section#mc-consent-dialog.mc-conse -         (not a control)      False     denied->denied   0
+    /certificates/       100   div.mc-consent-overlay             -         (not a control)      True      denied->denied   600
+    /meringue-roll/      200   div.mc-consent-overlay             -         (not a control)      True      denied->denied   600
+    /meringue-roll/      700   section#mc-consent-dialog.mc-conse -         (not a control)      False     denied->denied   0
+    /meringue-roll/      100   div.mc-consent-overlay             -         (not a control)      True      denied->denied   600
+    /                    200   div.mc-consent-overlay             -         (not a control)      True      denied->denied   600
+    /                    700   button.mc-consent-button           denied    Без аналитики        True      denied->denied   600
+    /                    100   div.mc-consent-overlay             -         (not a control)      True      denied->denied   600
+    /otzyvy/             200   div.mc-consent-overlay             -         (not a control)      True      denied->denied   600
+    /otzyvy/             700   section#mc-consent-dialog.mc-conse -         (not a control)      False     denied->denied   600
+    /otzyvy/             100   div.mc-consent-overlay             -         (not a control)      True      denied->denied   600
+
+    the dialog's own controls at load, on two routes (rect x,y,w,h):
+      /prigorody/  dialog [0, 374, 390, 470]
+        denied    mc-consent-button mc-consent-button--deny is-s Без аналитики            [20, 687, 350, 50]
+        granted   mc-consent-button mc-consent-button--allow     Разрешить аналитику      [20, 746, 350, 50]
+        (close)   mc-consent-close                               ×                        [336, 391, 38, 38]
+      /prigorody/murino/  dialog [0, 374, 390, 470]
+        denied    mc-consent-button mc-consent-button--deny is-s Без аналитики            [20, 687, 350, 50]
+        granted   mc-consent-button mc-consent-button--allow     Разрешить аналитику      [20, 746, 350, 50]
+        (close)   mc-consent-close                               ×                        [336, 391, 38, 38]
+  [PASS] S6.6 a finger tap on the overlay dismisses the wall on every route tested 16/16 overlay cells dismissed with stored unchanged
+  [PASS] S6.7 the 3-vs-5 split at y=700 is layout, not route semantics deny button under the finger on ['/', '/prigorody/', '/prigorody/murino/'] (dialog box y=374); dialog surface on ['/call/', '/certificates/', '/gallery/', '/meringue-roll/', '/otzyvy/'] (box y=[336, 411, 420])
+  [PASS] S6.8 the deny button is rendered as ALREADY SELECTED before any interaction 24/24 cells load with .mc-consent-button--deny.is-selected
+  [PASS] S6.9 no tap in 24 cells changed the stored value           0/24; init() has already written 'denied', so an explicit refusal and a
+         non-decision are the SAME localStorage state: storage alone cannot tell
+         whether the visitor ever chose. Only --allow is distinguishable (S6.2).
+  [PASS] S6.10 after a dismissal the wheel equals that route's consent-granted wheel 19/19 dismissed cells match the granted census; the 5 non-dismissed cells stay at [0, 600]
+         read: dismissing the wall IS the unlock - there is no separate mechanism,
+         and a tap that does not dismiss leaves the route exactly as locked as before.
+
+==============================================================================
+S7  SCHOOL: THE SAME QUESTION ON THE OTHER SITE
+==============================================================================
+  build: astro build @9a0b52e6 with PUBLIC_GA_ID=G-ANVILSYNTH00 (panel is analytics-id gated)
+  routes: 172 built, 23 sampled
+
+  route                            st  open banner rect (y..bottom,h)    range  whl-ab  whl-on  tch-on  tch-ab    pgdn
+  /                               200     Y 526..826,300px             6032     600     600     485     235     665
+  /404.html                       200     Y 526..826,300px              157     157     157     157     157     157
+  /about/                         200     Y 526..826,300px             4802     600     600     485     235     665
+  /articles/adam-eclair/          200     Y 526..826,300px            18671     600     600     485     235     665
+  /articles/conticini-texture-first/  200     Y 526..826,300px            14535     600     600     485     235     665
+  /articles/financier-histoire/   200     Y 526..826,300px            20746     600     600     485     235     665
+  /articles/herme-ispahan-deep/   200     Y 526..826,300px            17698     600     600     485     235     665
+  /articles/michalak-religieuse/  200     Y 526..826,300px            17372     600     600     485     235     665
+  /articles/recipe-canele/        200     Y 526..826,300px            19253     600     600     485     235     665
+  /articles/recipe-kouglof/       200     Y 526..826,300px            19448     600     600     485     235     665
+  /articles/recipe-savarin/       200     Y 526..826,300px            19054     600     600     485     235     665
+  /articles/tech-macaronage/      200     Y 526..826,300px            17534     600     600     485     235     665
+  /canon/                         200     Y 526..826,300px            24620     600     600     485     235     665
+  /corrections/                   200     Y 526..826,300px             1234     600     600     868     287     665
+  /editorial-policy/              200     Y 526..826,300px             1864     600     600     842     315     665
+  /google7e02f9855e02b89a.html    200     n none                         -1       0       0       0       0       0
+  /history/                       200     Y 526..826,300px            15794     600     600     485     235     665
+  /materials/                     200     Y 526..826,300px            56116     600     600     485     307     665
+  /methodology/                   200     Y 526..826,300px             4390     600     600     485     235     665
+  /offline.html                   200     n none                          0       0       0       0       0       0
+  /privacy/                       200     Y 526..826,300px             2343     600     600     696     306     665
+  /sources/                       200     Y 526..826,300px             1739     600     600     692     309     665
+  /yandex_9bde19424208d6ce.html   200     n none                         -1       0       0       0       0       0
+
+  banner present on 20 of 23 sampled routes; absent on: /google7e02f9855e02b89a.html, /offline.html, /yandex_9bde19424208d6ce.html
+  banner geometry      : [300]
+  viewport coverage    : [33] % of 390x844
+  role / aria-modal    : ['dialog'] / ['false']
+  html overflow x/y    : ['visible/visible']
+  body overflow-y      : ['visible']
+  body position        : ['static']
+  focus at load        : ['button.prs-consent__deny']
+  stored value at load : ['None']
+  banner still open after all four instruments: [True]
+
+  PageDown delta on every banner route: [157, 665]
+  (wave 19, doc 21, measured the Cake/School consent-modality inversion with a mouse and
+   recorded School PageDown +665; a finger-era re-measurement reproduces it to the unit.)
+
+  MODALITY DIVERGENCE (wheel>0 XOR finger-from-banner>0): 0 []
+
+  decisions, each in its own clean context:
+  action                             route                      at load    after      reload    
+  Space as first keypress            /                          None       denied     denied    
+  Space as first keypress            /articles/recipe-canele/   None       denied     denied    
+  Enter as first keypress            /                          None       denied     denied    
+  Enter as first keypress            /articles/recipe-canele/   None       denied     denied    
+  finger tap .prs-consent__allow     /                          None       granted    granted   
+  finger tap .prs-consent__allow     /articles/recipe-canele/   None       granted    granted   
+  finger tap .prs-consent__deny      /                          None       denied     denied    
+  finger tap .prs-consent__deny      /articles/recipe-canele/   None       denied     denied    
+  no action (control)                /                          None       None       None      
+  no action (control)                /articles/recipe-canele/   None       None       None      
+
+    public/analytics-consent.js:8    if (!gaId && !yandexId) return;
+  [PASS] S7.x analytics-consent.js:8 == 'if (!gaId && !yandexId) return;' actual line 8
+    public/analytics-consent.js:10   var STORAGE_KEY = 'milovi_school_analytics_consent_v1';
+  [PASS] S7.x analytics-consent.js:10 == "var STORAGE_KEY = 'milovi_school" actual line 10
+    public/analytics-consent.js:52   '.prs-consent{position:fixed;z-index:2147483000;left:50%;bottom:max(18px,env(safe-area-inset
+  [PASS] S7.x analytics-consent.js:52 == '.prs-consent{position:fixed' actual line 52
+    public/analytics-consent.js:141  dialog.setAttribute('aria-modal', 'false');
+  [PASS] S7.x analytics-consent.js:141 == "dialog.setAttribute('aria-modal'" actual line 141
+    public/analytics-consent.js:163  var first = dialog.querySelector('[data-choice="denied"]');
+  [PASS] S7.x analytics-consent.js:163 == 'var first = dialog.querySelector' actual line 163
+    src/components/AnalyticsConsent.astro:8    const enabled = Boolean(gaId || yandexId)
+  [PASS] S7.x AnalyticsConsent.astro:8 gates the panel on an analytics id actual line 8
+
+  assertions:
+  [PASS] S7.1 ZERO modality divergence on School                    []
+  [PASS] S7.2 School has NO scroll lock at all (body overflow-y visible, position static) overflow-y=['visible'] position=['static']
+  [PASS] S7.3 the banner declares itself non-modal, and behaves non-modally ['false']
+  [PASS] S7.4 the banner covers 33% of the viewport, not all of it  [33]
+  [PASS] S7.5 a finger drag STARTING ON the banner still scrolls the document 20/20 routes
+  [PASS] S7.6 the wheel over the banner scrolls the document too    20/20 routes
+  [PASS] S7.7 School PageDown is +665 on every route tall enough to show it (wave 19's number) 19/20 routes at +665; clamped to the full range on [('/404.html', 157, 157)]
+  [PASS] S7.8 School writes NO default before a decision (stored is null at load) ['None']
+  [PASS] S7.9 on School the first Space records a real decision ('denied'), and it persists both routes
+  [PASS] S7.10 with no action the banner is still open after a reload (no silent default) stored=None bannerHidden=False
+
+==============================================================================
+S8  W20-8 RE-MEASURED WITH A FINGER (doc 22 S14)
+==============================================================================
+  page /, consent granted so no wall interferes. Columns are doc 22 S14's own.
+
+  state                                      scrollY  idle  out  shown     PE transform                 inVp   hits
+  cold load, scrollY 0                             0     T    T      f   none matrix(1, 0, 0, 1, 0, 11    22    0/5
+  after 7 real finger drags                     3395     T    f      f   none matrix(1, 0, 0, 1, 0, 11    22    0/5
+  after ONE finger tap on .calc-type-card       3395     f    f      T   auto matrix(1, 0, 0, 1, 0, 0)    95    4/5
+  after 10 real wheel steps                     3200     T    f      f   none matrix(1, 0, 0, 1, 0, 11    22    0/5
+  after 6 PageDown presses                      3588     T    f      f   none matrix(1, 0, 0, 1, 0, 11    22    0/5
+  after 80 Tab presses (focus inside #calcRightCol=false)    2828     T    f      f   none matrix(1, 0, 0, 1, 0, 11    22    0/5
+  finger tap on card at 2 drags depth            970     T    T      f   none matrix(1, 0, 0, 1, 0, 11    22    0/5
+
+  reachability of the veiled column (anvil-w22-focus.json):
+    #calcRightCol while veiled: pointer-events=none visibility=visible display=block inert=False
+    focusable descendants     : 4
+      div        calc-result-collapsed        visibility=visible  checkVisibility=True   rect=[12, 823, 366, 94]
+      section    calc-result-expandable       visibility=hidden   checkVisibility=False  rect=[12, 917, 366, 0]
+      button     calc-add-btn                 visibility=hidden   checkVisibility=False  rect=[30, 949, 266, 50]
+      button     calc-open-cart-btn           visibility=hidden   checkVisibility=False  rect=[308, 948, 52, 52]
+    programmatic .focus() on the first of them: focused=div.calc-result-collapsed activeIsIt=True -> mc-dock-shown False -> True
+    settled: {"shown": true, "idle": false, "out": true, "pe": "none", "active": "div.calc-result-collapsed"}
+    Tab walk from a cold load: 110 presses, focus inside #calcRightCol=True, final active=div.calc-result-collapsed#calcCollapsedBar,
+      mc-dock-shown=True, scrollY=4285
+      sampled every 25 presses: ['25:button.slide-btn', '50:button.dot', '75:a.vtile', '100:button.calc-opt']
+    focusable elements on the whole page: 301
+
+    doc 22 S14 cites these anchors; each is verified by READING THE CITED LINE
+    (a first-match search is not a citation check: '[r29]' occurs more than once
+    and the HOT listener's closing line is not unique either).
+    js/main.js:3414  function reveal() {                                        OK
+  [PASS] S8.x js/main.js:3414 contains 'function reveal() {'        function reveal() {
+    js/main.js:3471  // [r29] Ревеал — только осмысленное действие: выбор типа/ OK
+  [PASS] S8.x js/main.js:3471 contains '[r29]'                      // [r29] Ревеал — только осмысленное действие: выбор типа/ве
+    js/main.js:3474  var HOT = '.calc-opt, .calc-type-card, .calc-biscuit-opt,  OK
+  [PASS] S8.x js/main.js:3474 contains 'var HOT = '                 var HOT = '.calc-opt, .calc-type-card, .calc-biscuit-opt, .c
+    js/main.js:3481  }, { passive: true, capture: true });                      OK
+  [PASS] S8.x js/main.js:3481 contains '{ passive: true, capture: tr' }, { passive: true, capture: true });
+    js/main.js:3483  document.addEventListener('focusin', function (e) {        OK
+  [PASS] S8.x js/main.js:3483 contains "document.addEventListener('f" document.addEventListener('focusin', function (e) {
+    js/main.js:3488  var host = col.closest('section') || col.closest('.filling OK
+  [PASS] S8.x js/main.js:3488 contains "var host = col.closest('sect" var host = col.closest('section') || col.closest('.fillings'
+    js/main.js:3495  io.observe(host);                                          OK
+  [PASS] S8.x js/main.js:3495 contains 'io.observe(host);'          io.observe(host);
+    js/main.js:1182  function lockBody() {                                      OK
+  [PASS] S8.x js/main.js:1182 contains 'function lockBody() {'      function lockBody() {
+    js/main.js:1195  function unlockBody() {                                    OK
+  [PASS] S8.x js/main.js:1195 contains 'function unlockBody() {'    function unlockBody() {
+    js/main.js:1206  window.lockBody = lockBody;                                OK
+  [PASS] S8.x js/main.js:1206 contains 'window.lockBody = lockBody;' window.lockBody = lockBody;
+
+  assertions:
+  [PASS] S8.1 a cold load leaves the dock idle and 0/5 hittable     idle=True hits=0
+  [PASS] S8.2 a FINGER scroll to scrollY>=3200 does not reveal the dock after 7 real finger drags -> scrollY=3395 idle=True PE=none hits=0
+  [PASS] S8.3 the finger result equals wave 20's wheel result at scrollY 3200 wheel scrollY=3200 transform=matrix(1, 0, 0, 1, 0, 119)
+  [PASS] S8.4 a keyboard scroll does not reveal it either           after 6 PageDown presses -> idle=True
+  [PASS] S8.5 ONE real finger tap on a type card reveals it (shown, PE auto, 4/5 hittable) shown=True PE=auto hits=4 inVp=95
+  [PASS] S8.6 the keyboard CAN reach the column, at Tab press 110 of 301 focusables presses=110 final=div.calc-result-collapsed#calcCollapsedBar
+  [PASS] S8.7 #calcCollapsedBar stays tabindex=0 and visibility:visible while veiled tabindex=0 visibility=visible checkVisibility=True pointer-events=none rect=[12, 823, 366, 94]
+  [PASS] S8.8 the other 3 controls inside the veiled column are visibility:hidden 3/3 hidden
+
+==============================================================================
+S9  LIMITS OF THIS WAVE, AND HOW TO REPRODUCE IT
+==============================================================================
+  1. Headless Chromium with CDP-synthesised touch is not a finger on glass. There is no
+     real contact patch, no OS fling curve, no rubber-band at the document edges, and no
+     palm/scroll latching. Every touch number here is a dispatchTouchEvent drag, which
+     S1 shows to be a working instrument on a CSS-free control page - that is the whole
+     of the claim, and it is a claim about the site's event handling, not about haptics.
+  2. Input.synthesizeScrollGesture with gestureSourceType:'touch' is DEAD in this build
+     (S1). Any wave that used it to conclude 'touch is blocked' measured the instrument.
+  3. 390x844 only. No 360 px, no 412 px, no landscape, no desktop.
+  4. School: 23 of 172 built routes were sampled (13%). The banner geometry and the
+     computed lock state were identical on every sampled route, so the sample is a
+     coverage bound, not a diversity claim.
+  5. School was built locally under two disclosed conditions (S0). The panel exists in
+     that artifact only because a synthetic PUBLIC_GA_ID was supplied; a default build
+     emits no panel at all (doc 21 S2.4). No production site was fetched.
+  6. The mechanism section (S5) localises the /prigorody/ difference to the body->viewport
+     overflow propagation step and refutes two candidate explanations, but it does not
+     name a declaration that differs, because none does: the runtime cascade and every
+     computed value are identical to the 14 suburb pages. That is stated as a bound.
+  7. No Lighthouse run, no PWA install audit, no CrUX field data, no axe run this wave.
+  8. Traps found and recorded: a synchronous scrollY read after scrollTo is invalid on a
+     page with scroll-behavior:smooth (/certificates/); ctx.addInitScript re-runs on
+     reloads and therefore invalidates any storage-persistence test (S6); in modern
+     Chrome a CSSStyleRule also has .cssRules (CSS nesting), so a CSSOM walk that tests
+     for .cssRules before handling style rules silently skips every rule - the first
+     version of the cascade probe printed an empty cascade for all four routes.
+
+  reproduce:
+    # harness: playwright-core + @sparticuz/chromium in /tmp/arena-browser
+    # servers : Cake _site on :8080, School dist on :8081
+    cd /home/user/AuditRepo/projects/milovi-cake/incoming/ANVIL/2026-12-02
+    for f in raw/wave22-*.mjs; do node --check $f; done
+    OUT=/tmp/x.json TMPDIR=/tmp LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node raw/wave22-focus.mjs
+    python3 raw/wave22crosscheck.py
+
+  Committed-probe re-run: raw/wave22-focus.mjs was executed FROM THIS DIRECTORY with its
+  output retargeted (OUT=...), under the S0 condition 3 symlink. It reproduced all 14
+  compared values exactly: totalFocusables 301, tab.presses 110, tab.inside true,
+  finalActive div.calc-result-collapsed#calcCollapsedBar, dockShown true, scrollY 4285,
+  focusTest.focusedOn/activeIsIt/beforeShown/afterShown/afterIdle, focusables.count 4,
+  focusables.colPE none, focusTestSettled.shown true.
+
+==============================================================================
+ASSERTION SUMMARY: 111 passed, 0 failed, 111 total
+==============================================================================
