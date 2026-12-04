@@ -3851,3 +3851,68 @@ BL8. REPRODUCE. evidence/delivered-layer-is-not-the-file.txt; gate 44.
 STATUS: verify-all.sh 46/46 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
 30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD, 37 §BE, 38 §BF, 39 §BG,
 40 §BH, 41 §BI, 42 §BJ, 43 §BK, 44 §BL. Product b3b054c31, 0 tracked changes.
+
+§BM — THE RULES RUN ON 52 OF 113 ROUTES, AND THE ONE UNIVERSAL RULE READS THE CSP
+================================================================================
+
+BM1. THE FOLLOW-UP TO §BL. §BL established that the root HTML is a shadow and the
+     Astro route is what ships. §BM asks how much the product actually checks.
+
+BM2. WHERE A ROUTE DROPS OUT. scripts/lib/audit-pro-source-corpus.js:91 —
+       if (!storage.exists) { if (entry.status === 'production-dist') distOnly.push(...); continue; }
+     so the route never enters sourcePages, and all 140 guard functions in
+     audit-pro.js iterate sourcePages. A route without a shadow is not «checked
+     more weakly»; it is not in the loop of any rule.
+
+BM3. HOW MANY. Of 113 astro routes, 52 still have a shadow (covered by the 140
+     guards) and 61 have none: 44 /articles/…, 9 /hard-texts/…, /journal/,
+     /journal/dossiers/g3/, /journal/dossiers/g3/history/, /otstupniki/,
+     /podrostok-za-kadrom/, /updates/, /izbrannoe/, /app/. Not stubs: median
+     visible text 806 words, max 6 723, zero pages under 100 words.
+
+BM4. HOW THE GAP IS PRESENTED. audit-pro.js:182 prints it as reassurance:
+     «Production HTML corpus: 114 routes = 52 committed source shadows + 61
+     dist-only routes delegated to mandatory production contracts.» Literally
+     true — and this arm measures to whom.
+
+BM5. TO WHOM. dist-publication-audit.js names 17 files explicitly (11 article
+     slugs + 6 surface rows). Routes left unnamed: 96 of 113. Exactly one of its
+     rules walks every HTML in dist — checkCspCoverage — and it checks the
+     Content-Security-Policy meta tag and form-action 'self'. Nothing else.
+
+BM6. WHAT THAT MEANS FOR DEFECTS. alt is checked nowhere on the dist side
+     (grep dist-publication-audit.js, dist-smoke-audit.js: 0 hits for `alt=`).
+     So on the 96 unnamed routes no rule checks alt at all: the shadow does not
+     cover them (§BM2), the dist contract does not name them (§BM5).
+
+BM7. WHY THIS IS ITS OWN DEFECT. §BL said the rules read the wrong file. §BM says
+     it precisely: they read a SMALLER corpus, and the narrowing landed in the
+     same commit as the reassuring sentence. `distOnly` is not a second pass, it
+     is a `continue`. The variable name promises handling, the `continue` cancels
+     it, and R.note reports it as delegation. Three signals say «covered»; none
+     is a check.
+
+BM8. FORM 40. §BD checked a list instead of the thing; §BE compared output to
+     input; §BF tested a name; §BG did not read what it served; §BH asserted a
+     falsehood about itself; §BI kept a rule whose condition went false; §BJ read
+     the policed value as proof; §BK showed the shell does not inherit; §BL: the
+     instrument and the subject drifted apart silently; §BM: the narrowing of
+     scope was written as coverage.
+
+BM9. WHAT THIS IS NOT. Not «the 61 routes are unchecked»: JSON-LD
+     (dist-jsonld-audit, schema-rich-results-audit --root dist), smoke,
+     contract-compare and browser contracts do touch them. The defect is narrow:
+     the tree-wide per-page HTML rules — alt, viewport, canonical identity, h1,
+     lang — do not see them, and the report says they do.
+
+BM10. REPRODUCE. evidence/rules-run-on-half-the-routes.txt; gate 45.
+     Controls: A 61+52=113; B the `continue` exists and there are ≥100 guards;
+     C ≤20 named, exactly one universal rule and it is CSP, no alt on dist;
+     D the 52 are covered, so this is a split and not a void; E the 61 delivered
+     sources are measurable and non-empty. Mutations: remove the `continue` ->
+     exit 1 (B, D); claim the dist gate checks alt -> exit 1 (C); zero the
+     delivered side -> exit 1 (E).
+
+STATUS: verify-all.sh 47/47 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
+30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD, 37 §BE, 38 §BF, 39 §BG,
+40 §BH, 41 §BI, 42 §BJ, 43 §BK, 44 §BL, 45 §BM. Product b3b054c31, 0 changes.

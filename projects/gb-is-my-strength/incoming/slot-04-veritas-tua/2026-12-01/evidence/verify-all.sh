@@ -683,6 +683,22 @@ if have_product; then
     fi
 fi
 
+# 45. §BM: the follow-up to §BL. scripts/lib/audit-pro-source-corpus.js:91 pushes a
+#     registered route without a root shadow into `distOnly` and `continue`s, so it
+#     never enters sourcePages — and all 140 per-page guards in audit-pro.js iterate
+#     sourcePages. 52 of 113 astro routes still have a shadow; 61 have none. The
+#     "mandatory production contracts" that receive them is dist-publication-audit.js,
+#     which names 17 files explicitly and whose ONE rule over every dist HTML checks
+#     the CSP meta tag. alt is checked nowhere on the dist side.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/rules-run-on-half-the-routes.py") >"$OUT" 2>&1; then
+        pass "rules-run-on-half-the-routes (52 of 113 shadowed; 61 skipped by 140 guards; dist gate names 17)"
+    else
+        fail "rules-run-on-half-the-routes (the corpus split changed — re-read before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then
