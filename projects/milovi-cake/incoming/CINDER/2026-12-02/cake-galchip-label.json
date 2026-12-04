@@ -115,5 +115,37 @@
       "outline": "solid"
     },
     "conclusion": "The chip is revealed by keyboard focus and is reachable; it is not an invisible-focusable defect. The only verified issue is the visible-label / accessible-name mismatch."
+  },
+  "severityCrossCheck": {
+    "addedAt": "2026-12-02, after running the same word-level check that forced a severity retraction in the School package",
+    "whyChecked": "In School the equivalent finding had to be softened because the visible word was still inside the name ('поиск' inside 'Открыть поиск'). The same test applied here gives the opposite answer, and that asymmetry matters for how the two findings are prioritised.",
+    "wordLevel": [
+      {
+        "instance": "1 — vstrip chip",
+        "visible": "Вся галерея",
+        "name": "Открыть галерею работ",
+        "wholeVisibleInName": false,
+        "anyVisibleWordInName": false,
+        "note": "'вся' absent; 'галерею' is a different inflection of 'галерея'"
+      },
+      {
+        "instance": "2 — viewer, <769 px",
+        "visible": "Вся галерея",
+        "name": "Открыть всю галерею",
+        "wholeVisibleInName": false,
+        "anyVisibleWordInName": false,
+        "note": "'всю' not 'вся', 'галерею' not 'галерея'"
+      },
+      {
+        "instance": "3 — viewer, ≥769 px",
+        "visible": "Вся галерея работ",
+        "name": "Перейти во всю галерею работ",
+        "wholeVisibleInName": false,
+        "anyVisibleWordInName": "partial — 'работ' matches",
+        "note": "'вся'→'всю', 'галерея'→'галерею'"
+      }
+    ],
+    "verdict": "Unlike School, these are NOT mere decoration mismatches. No inflected form of the visible label appears in the name, so a user saying 'Вся галерея' does not match any of the three. The impact sentence already in the package ('a speech-input user saying the visible label cannot activate the link by name') is therefore accurate for Cake, and it should not be softened for symmetry with School.",
+    "asymmetryWorthRecording": "The same WCAG criterion produces two different severities in this ecosystem: School fails containment on decoration and word form, Cake fails it with the visible words genuinely absent. A single class-level fix still covers both, but a reader comparing the two packages should see why one is described as technical and the other as functional."
   }
 }

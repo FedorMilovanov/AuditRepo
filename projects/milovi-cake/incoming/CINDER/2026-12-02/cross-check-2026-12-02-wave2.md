@@ -48,7 +48,7 @@ Scope and severity, stated narrowly:
 - **Every pointer type** for instance 1: visible at rest under a coarse pointer, 0→1 on hover/focus under a fine pointer. Instances 2–3 exist only while a viewer is open.
 - Instance 1 is 134×37 px, so this is **not** a target-size issue and does not repeat the School 2.5.8 class.
 - Instance 1 is **revealed by keyboard focus** correctly (opacity 0 → 1, solid outline), so it is not a hidden-focusable defect. Instances 2–3 are inside a modal dialog that manages its own focus.
-- Impact: a speech-input user saying the visible label cannot activate the link by name. Not a reading blocker, not a conversion blocker.
+- Impact: a speech-input user saying the visible label cannot activate the link by name. Not a reading blocker, not a conversion blocker. This is checked at word level rather than asserted: «Вся галерея» against «Открыть галерею работ» shares neither 'вся' (the name has 'всю' in instances 2–3, nothing in instance 1) nor 'галерея' (the name has the inflected 'галерею'), so the visible words are genuinely absent rather than merely reordered. **The School package had to soften the same finding** because there 'поиск' *is* inside 'Открыть поиск'; Cake is the opposite case and keeps the functional wording. Same criterion, two different severities — recorded in `severityCrossCheck` in `cake-galchip-label.json`.
 
 Minimal class-level fix — one pattern, not three patches: let the visible text be the accessible name (drop the `aria-label`), or front-load it, e.g. «Вся галерея — открыть все работы», «Вся галерея — открыть», «Вся галерея работ — перейти». Then add the static guard belt below so the fourth instance cannot appear silently.
 
