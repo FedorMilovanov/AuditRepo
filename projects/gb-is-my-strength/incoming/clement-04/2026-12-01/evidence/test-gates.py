@@ -176,7 +176,20 @@ def mut_corrections_missing(dest):
 
 
 def mut_corrections_future_revision(dest):
-    edit(dest / 'CORRECTIONS.md', '| 72 | `recount-lang.py`', '| 99 | `recount-lang.py`')
+    import re as _re
+    report = (dest / 'REPORT.md').read_text(encoding='utf-8')
+    m = _re.search(r'\| ревизия \| \*\*(\d+)\*\*', report)
+    future = (int(m.group(1)) if m else 0) + 1
+    path = dest / 'CORRECTIONS.md'
+    lines = path.read_text(encoding='utf-8').splitlines(True)
+    for i, line in enumerate(lines):
+        cells = [c.strip() for c in line.strip().strip('|').split('|')]
+        if len(cells) >= 3 and cells[2].isdigit():
+            parts = line.split('|')
+            parts[3] = f' {future} '
+            lines[i] = '|'.join(parts)
+            break
+    path.write_text(''.join(lines), encoding='utf-8')
 
 
 
