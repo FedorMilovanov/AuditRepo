@@ -670,6 +670,23 @@ def check_handoff_matches_evidence(errors):
         if unknown:
             fail(f'claim-basis.json uses undeclared basis kinds for {unknown}', errors)
 
+    opl_path = HERE / 'own-promise-ledger.json'
+    if not opl_path.is_file():
+        fail('own-promise-ledger.json: missing, so "the owner can just strike the promise" is '
+             'an opinion, not a quote with a line number', errors)
+    else:
+        opl = json.loads(opl_path.read_text(encoding='utf-8'))
+        promised = sorted(i for i, b in
+                          ((r['id'], r.get('basis')) for r in cb.get('rows') or [])
+                          if b == 'собственное обещание продукта')
+        covered = sorted(i for p_ in opl.get('promises') or [] for i in p_.get('rows') or [])
+        if promised != covered:
+            fail(f'own-promise-ledger.json covers {covered}, claim-basis calls {promised} '
+                 f'the product\'s own promises', errors)
+        for p_ in opl.get('promises') or []:
+            if not p_.get('file') or not p_.get('lines') or not p_.get('quoted'):
+                fail(f"own-promise-ledger.json row {p_.get('rows')} has no file/lines/quote", errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None

@@ -344,6 +344,14 @@ def mut_claim_basis_gap(dest):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
+
+def mut_promise_uncovered(dest):
+    path = dest / 'evidence' / 'own-promise-ledger.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['promises'] = [p_ for p_ in data['promises'] if 'C4-07' not in p_['rows']]
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -380,6 +388,7 @@ CASES = [
     ('предложение ссылается на «ту же строку»', mut_proposal_target, 'not a row in MASTER'),
     ('разброс времени чтения расходится с цензом', mut_rt_spread, 'the census measured'),
     ('классификация оснований потеряла строку', mut_claim_basis_gap, 'does not classify'),
+    ('реестр обещаний не покрывает обещанную строку', mut_promise_uncovered, 'the product\'s own promises'),
     ('MASTER отсутствует', mut_master_missing, 'MASTER_BUG_MATRIX.md'),
     ('файл предложения отсутствует', mut_proposal_missing, 'master-row-text.md'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),
