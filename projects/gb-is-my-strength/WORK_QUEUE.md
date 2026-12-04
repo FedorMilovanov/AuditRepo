@@ -395,3 +395,12 @@ Read in order, §AU–§AZ describe a single system rather than six findings. Ga
 - **Independent second result:** all **205** `-NNNw.webp` files really are `NNN` px wide. The convention is exact; what is wrong is the hand-typed number in the tag.
 - **What this is not.** The images render correctly; CSS saves them. There is no CLS problem. The defect is that the check cannot tell truth from fiction.
 - Fix (owner's decision): make G57 read the target file's header and compare when the pair is declared — or, if CSS owns geometry everywhere by design, drop the attribute contract and stop implying a check that does not exist. Either way do not leave a rule named «CLS prevention» whose predicate is «two numbers are present».
+### Y. Withdrawn: 15 «search-policy violations» are stale shadows (§BP)
+
+- **What looked broken.** `data/route-search-policy.json` declares `pagefindPolicy: include` for **104** of 113 routes; the contract (`scripts/lib/search-index-policy-contract.js:80-82`) requires `data-pagefind-body`. On the committed shadows **15 of 44** measurable include-routes lack it, all 15 also in `sitemap.xml` — discoverable but unsearchable.
+- **Why it is not a defect.** All 15 are `owner: astro`. Judged by the Astro source with transitive import traversal, **15 of 15 carry `data-pagefind-body`**. The shadow is older than its source — §BM's «shadow newer than source ≠ drift», reversed.
+- **Second false premise, withdrawn.** I assumed the contract was orphaned. It is not: it runs from `.github/workflows/search-manifest-policy.yml` with `--strict` on `src/pages/**` and `src/content/**`. Run against a dist-like tree of the shadows it exits 1 with 75 problems, including the exact error line.
+- **Form 43 — not about the product.** I reproduced §BM's form (narrowing as coverage) on my own material, taking a stale shadow for the delivered layer after establishing that distinction in §BL. Published as a **withdrawal**, not as a product defect.
+- **What remains true.** The 15 shadows are stale — grepping the repo shows routes that look unsearchable while the shipped pages are searchable. That is the two-copies artefact from §BL/§BM, not a search-policy defect.
+- **Gate 48 asserts both halves**, so the false version cannot return and the true one cannot be overstated: refresh the shadows → fail and re-measure; a real source violation → fail too.
+- Fix (owner's decision): refresh or retire the 15 root shadows so one copy remains; until then every audit must state which layer it read.

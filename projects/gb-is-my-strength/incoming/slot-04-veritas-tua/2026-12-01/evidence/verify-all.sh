@@ -732,6 +732,24 @@ if have_product; then
     fi
 fi
 
+# 48. §BP — A FINDING I WITHDREW, held so it cannot be re-derived. On the committed
+#     shadows 15 routes declared pagefindPolicy=include lack data-pagefind-body, which
+#     is exactly what scripts/lib/search-index-policy-contract.js:80-82 forbids. Read
+#     that way it is a defect. It is not one: all 15 are astro-owned, all 15 sources
+#     carry the attribute, and the contract does run (search-manifest-policy.yml,
+#     --strict, on src/pages/**). The shadows are older than their sources — the same
+#     class as §BM's «shadow newer than source != drift», in the other direction.
+#     This arm asserts the finding AND the refutation, so the false version cannot
+#     come back and the true one cannot be overstated either.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/apparent-search-violations-are-stale-shadows.py") >"$OUT" 2>&1; then
+        pass "apparent-search-violations-are-stale-shadows (15 on shadows, 15/15 fixed in source, contract runs)"
+    else
+        fail "apparent-search-violations-are-stale-shadows (either the shadows changed or a real violation appeared — re-measure before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

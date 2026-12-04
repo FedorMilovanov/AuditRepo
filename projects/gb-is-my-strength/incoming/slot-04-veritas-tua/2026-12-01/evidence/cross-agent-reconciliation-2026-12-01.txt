@@ -4045,3 +4045,67 @@ BO8. REPRODUCE. evidence/declared-size-never-compared-to-file.txt; gate 47.
 
 STATUS: verify-all.sh 49/49 PASS, 0 skipped — checks 27 §AU … 45 §BM, 46 §BN,
 47 §BO. Product b3b054c31.
+
+§BP — A FINDING I WITHDREW: 15 «SEARCH VIOLATIONS» ARE STALE SHADOWS
+====================================================================
+
+BP1. WHAT WAS MEASURED. data/route-search-policy.json is the product's own
+     declaration: 113 routes, pagefindPolicy=include for 104, exclude for 9.
+     The contract that reads it, scripts/lib/search-index-policy-contract.js:80-82:
+       if (policy.pagefindPolicy === 'include') {
+         if (observed.dist.pagefindBodyCount < 1) {
+           problems.push(`${route}: pagefindPolicy=include but dist has no data-pagefind-body`);
+     On the COMMITTED SHADOWS, 44 include-routes are measurable and 15 lack
+     data-pagefind-body. All 15 sit in sitemap.xml — declared discoverable and
+     indexable while invisible to site search. That reads as a defect.
+
+BP2. WHY IT IS NOT ONE. §BL established the Astro sources are the delivered
+     layer; the root .html files are stale shadows for the 52 routes. All 15 are
+     owner=astro. Judged by source with transitive import traversal: 15 of 15
+     carry data-pagefind-body —
+       /articles/                     src/pages/articles/index.astro
+       /baptisty-rossii/              BaptyRossiiBookLanding.astro
+       /baptisty-rossii/<11 slugs>/   …Body.astro each
+       /karty/avraam/, /karty/ishod/  AvraamMap.astro, IshodMap.astro
+       /konfessii/                    src/pages/confessii/index.astro
+     The declaration holds where it ships. The shadow is older than its source —
+     §BM's «shadow newer than source != drift», in the other direction.
+
+BP3. SECOND FALSE PREMISE, ALSO WITHDRAWN. I assumed the contract was orphaned.
+     It is not: search-index-policy-inventory.js runs from
+     .github/workflows/search-manifest-policy.yml with --strict on src/pages/**,
+     src/content/** and data/route-search-policy.json. Run here against a
+     dist-like tree assembled from the shadows it exits 1 with 75 problems,
+     including the verbatim «pagefindPolicy=include but dist has no
+     data-pagefind-body». The machinery works.
+
+BP4. FORM 43 — AND IT IS NOT ABOUT THE PRODUCT. Earlier forms describe how an
+     instrument drifts from its subject. This one is about the auditor: I
+     reproduced §BM's form (narrowing presented as coverage) on my own material
+     by taking a stale shadow for the delivered layer, having established that
+     very distinction in §BL. Because §BP is about the audit rather than the
+     product, it is published as a WITHDRAWAL, not as a product defect.
+
+BP5. WHAT REMAINS TRUE. The 15 shadows are stale: they disagree with the Astro
+     sources they mirror, so grepping the repo shows routes that look
+     unsearchable while the shipped pages are searchable. That is the two-copies
+     artefact already recorded in §BL and §BM. It is not a search-policy defect
+     and must not be reported as one.
+
+BP6. WHY A GATE FOR A WITHDRAWAL. So the retraction is as checkable as the
+     finding was. Gate 48 asserts BOTH halves: that the shadow-side finding
+     exists (15) and that the sources dissolve it (15/15), and that the contract
+     really runs. Refresh the shadows -> the gate fails and demands re-measure.
+     A real violation appears in a source -> it fails too.
+
+BP7. REPRODUCE. evidence/apparent-search-violations-are-stale-shadows.txt;
+     gate 48. Controls: A the shadow-side finding is exactly 15; B all 15 fixed
+     in source; C the source scanner is not blind (sees it on 104 routes);
+     D the contract runs with --strict on src/pages/**; E the withdrawal is not
+     vacuous (a finding existed). Mutations: call the contract orphaned (my
+     first false premise) -> exit 1 (D); say the sources lack the attribute
+     (reinstate the defect) -> exit 1 (C); say no finding existed (vacuous
+     withdrawal) -> exit 1 (A, B, E).
+
+STATUS: verify-all.sh 50/50 PASS, 0 skipped — checks 27 §AU … 46 §BN, 47 §BO,
+48 §BP. Product b3b054c31.
