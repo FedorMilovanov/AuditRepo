@@ -1,6 +1,15 @@
 # STATE.md — the current position of this package, in one page
 
-**Supersedes the layering.** `REPORT.md`, `SELF_AUDIT.md` and `RECONCILIATION.md` now carry six successive correction banners, because this package was wrong about its own headline and was repaired in public over one session. Reading them in order reconstructs the current state, but it takes 1,178 lines to do it. **This page is the answer; those pages are the audit trail.**
+**This page is the answer; `REPORT.md` / `SELF_AUDIT.md` / `RECONCILIATION.md` are the audit trail.**
+
+Those three carry the successive correction banners, because this package was wrong about its own headline
+and was repaired in public. The trail is worth keeping — but a reviewer should not have to reconstruct
+current state from it.
+
+**This file drifted once already.** I created it at 66 lines to be the short answer, then appended
+corrections to §1 over fifteen commits until it reached **209**. Rewritten 2026-12-04 to 123: §1 states the
+six admissible items and the three things a reviewer most needs; the correction history lives in `REPORT.md`
+where it belongs. If this page grows past ~150 lines again, the same thing has happened.
 
 Last verified against Product `6542c9b2` (2026-12-04).
 
@@ -26,126 +35,38 @@ empty set. **Five times now a re-check has been wrong while the published figure
 (`:48`/`:41`, the one-level glob, and now this). When a quick re-measure disagrees with a published
 number, the prior should be that the re-measure is wrong.
 
-**Delta discipline:** Product has moved four times during this review (`385a826a → 090b890f → e52ae5a4 → a82a656a`). Each move was checked by naming the changed files *and* re-reading the affected values, never by inferring from the file list. The last delta was a single file — `src/components/journal/journalEditorial.css`, +3 lines of print-header spacing — and touched no carrier; the values below were still re-read at the new head. Line numbers are re-anchored on each move: the guard's skip line is `:41` at both `e52ae5a4` and `a82a656a`, and was `:48` at my original `385a826a`, which is why it is now cited with the commit attached.
+**Delta discipline:** Product has moved **six** times during this review (`385a826a → 090b890f → e52ae5a4 → a82a656a → 65cea73f → e709e02e → 6542c9b2`). Each move was checked by naming the changed files *and* re-reading the affected values — never by inferring from the file list. None of the six touched a carrier, and the values were re-read at `6542c9b2` regardless. Locators are cited with their commit for this reason: the guard's skip line was `:48` at my original `385a826a` and `:41` from `e52ae5a4` onward.
 
 ---
 
 ## 1. What is admissible right now
 
-Five items. Each is **source-tier** — read from a file at a named commit, reproducible by anyone with the repository and no build.
+Six items. Each has a locator, a tier, and has been checked at Product `6542c9b2`.
 
-| id | claim | evidence tier | locator |
+| id | finding | tier | locator |
 |---|---|---|---|
-| **P-1** | `/articles/dzhon-gill-spravochnik/` has **three `8`-minute carriers that are arithmetically wrong**; `15` is the true value | source, **direction measured** | `GillSpravochnikHeaderHero.astro:20`, `GillSpravochnikPageHead.astro:98`, `GillPart3ArticleBody.astro:649`; truth = 2,775 body words ≈ 13.9–15.4 min, plus `gillSeriesData.ts` `readingTime 15` **and** `readingProgressPartMin 15`, plus `.mdx:25` |
-| **P-3(a)** | `publication.llms` is **enforced but never written**, and the artifact **contradicts** it: `avraam` and `ishod` declare `llms: false` yet both are in `llms.txt`, `sitemap.xml` and the search manifest | source **+ mutation control + artifact** | enforcement `validate-map-routes.js:148,157`; `llms.txt` (hand-maintained, `Updated: 2026-10-24`); `karty/{avraam,ishod}/route.json` |
+| **P-1** | `/articles/dzhon-gill-spravochnik/` has **three `8`-minute carriers that are arithmetically wrong**; `15` is true | source, delivered route | `GillSpravochnikHeaderHero.astro:20`, `GillSpravochnikPageHead.astro:98`, `GillPart3ArticleBody.astro:649` |
+| **P-3(a)** | `publication.llms` is **enforced, never written, and contradicted by the artifact** | source **+ mutation control** | enforcement `validate-map-routes.js:148,157`; `llms.txt` lists `avraam`+`ishod`, both `llms:false` |
 | **P-3(b)** | both accepted `--dist` flags resolve to the repo root, not `dist` | source **+ executed** (MAX) | `check-map-publication-status.js:14,20` |
-| **P-3b** | the map guard `continue`s past any map missing `index.html`; on an empty or incomplete tree it reports `✅` having examined nothing | source **+ executed**, corrected | `check-map-publication-status.js:41` |
-| **P-4 / P-5** | provenance-scope extension; dateline closure test | source | see `proposals/ledger-wording.md` |
+| **P-3b** | the map guard `continue`s past maps with no `index.html`; a checkout without built pages reports `✅` | source **+ executed**, control pair | `check-map-publication-status.js:41` |
+| **P-4** | three policy surfaces carry Research/Drive references outside the repaired component families | source | `GillContextSectionSourcesAndSeriesTail.astro:83`; `Baptizm3DStaticProjection.astro:35`; `sourceRegistry.ts:137-142` (LAW-12) |
+| **P-5** | the dateline slot contradicts the visible word on Nagornaya; four Baptist routes still collapse the date | source | `data-editorial-slot="modified"` + «Опубликовано:» ×5 parts; 4 route components `published>13 июня 2026` |
 
-**P-1 severity: MEDIUM** — demoted from medium-high. My escalation rested on the claim that the
-`~8 мин` card is the *only* inbound link to the справочник. **That is false.** Part III renders
-`SeriesReaderChrome → GillSeriesRail`, whose `partsAfter` includes the spravochnik card driven by
-`gillSeriesData.ts:96-103` — which carries `readingTime: "15 мин"`, the *correct* value. So the wrong
-`~8 мин` figure is an inconsistency between a nav card and a rail card, not a lone wrong affordance.
-**P-1 stands at medium, and its content is now measured rather than assumed.** The body is 11 authored
-sections plus one transitively imported component (`GillEditorialAtlas`, 21 words) totalling **2,796
-words → 14.0 min at 200 wpm, 15.5 at 180**. *(Corrected from 2,775: my first count stripped tags across
-the section files without following imports. Verifact's closing remark — that a "visible words" count is a
-source heuristic, not rendered text — applies to my own headline, and the missing 21 words widen the gap
-from `8` rather than narrowing it.)* `8` minutes would need ~1,440–1,600
-words **at 15**; at 2,796 the equivalent band requires ~1,680 words at 200 wpm — the gap widens. **Tier
-note:** the 2,796 is an import-followed source count, **not** rendered text; the conclusion itself rests on
-three literals (`gillSeriesData.readingTime`, `gillSeriesData.readingProgressPartMin`, `.mdx`), so the
-heuristic is corroborating, not load-bearing. Five independent sources say `15` (series `readingTime`,
-series `readingProgressPartMin`, `.mdx`, and the measured body at both speeds); only the three defective
-carriers say `8`. The correct repair is `8 → 15`, with no convention argument available.
+### The three things a reviewer most needs
 
-**P-3(a) — CORRECTED TWICE, and the second correction is the important one.** I have made four claims
-about `publication.llms` in this package:
+**1. P-1 is arithmetically settled, not a matter of convention.** The body is 2,796 source words
+(≈14.0 min @200 wpm, 15.5 @180). Five independent sources say `15`: `gillSeriesData.readingTime`,
+`gillSeriesData.readingProgressPartMin`, the `.mdx`, and the measured body at both speeds. Only the three
+carriers say `8`. **Repair is four edits**, not three — the undelivered legacy mirror
+(`articles/dzhon-gill-spravochnik/index.html`, 70,761 B) repeats `8` too.
 
-| claim | verdict |
-|---|---|
-| "no producer and no consumer" | **false** — `validate-map-routes.js:148,157` enforces it (mutation control: `llms: true` on a placeholder fails validation) |
-| "enforced but not projected" | **false** — `llms.txt` lists `avraam` and `ishod`, both of which declare `llms: false` |
-| "constant `false` on 11/11, including 2 `ready`" | **true**, and it is the fact that matters |
+**2. P-3(a)'s remaining gap is one predicate.** The field is enforced for draft/placeholder and never
+written; nothing requires `ready ⇒ llms === true`, which is why `avraam` and `ishod` can sit in `llms.txt`
+while declaring `llms: false`. That is a one-line assertion, not a redesign.
 
-`llms.txt` is hand-maintained (`Updated: 2026-10-24`), so nothing *generates* it from routes — I checked
-that, stopped, and reported "not projected" as though it settled what the artifact *contains*. It does
-not. **`avraam` and `ishod` are in `llms.txt`, `sitemap.xml` and the search manifest while declaring
-`llms: false`.** The declared policy is unenforced for exactly the two routes that are ready.
-
-**Related, also corrected (from peer §BH):** `karty/ishod/route.json` is `hub: withheld` with
-`status: ready, indexable: true, sitemap: true`, and renders `robots: index, follow`
-(`IshodPageHead.astro:25`) while `KartyHoldingPage.astro:24` throws for anything not `withheld`. Of the 10
-`withheld` routes, **9 are fully self-consistent; `ishod` is the single exception.** Both readings cannot
-be true and no one has decided which is wrong.
-
-**P-1 delivery check — §BL's rule applied to my own headline, and the answer favours P-1.**
-`migration/page-ownership.json` lists `/articles/dzhon-gill-spravochnik/` as **`owner: astro`,
-`status: production-dist`**, so it is delivered, not a shadow. The carriers are unconditional top-level
-markup (`GillSpravochnikMainShell:12` → `HeaderHero:20`, brace depth 0). And the **undelivered legacy mirror
-repeats the defect**: `articles/dzhon-gill-spravochnik/index.html` (70,761 B) carries both `readingTime: 8`
-and `⏱ 8 мин`; the Part III mirror carries `~8 мин`. So no reading of either layer yields a clean page, and
-**the repair is four edits, not three** — closure criterion amended.
-
-**P-4 and P-5 re-verified at `6542c9b2` — both hold, one locator fixed.**
-
-- **P-4.** Two of three locators exact: `GillContextSectionSourcesAndSeriesTail.astro:83` («хранится в
-  Research, том 68») and `Baptizm3DStaticProjection.astro:35` («78 research-досье»). The third was
-  **wrong about the layer** — `#source-LAW-NN` exists only in built HTML (`sourceRegistry.ts:32` says so
-  explicitly) and appears nowhere in `src/`. Replaced with the source-tier locator:
-  `sourceRegistry.ts:137-142`, `id: 'LAW-12'`, `href: …drive.google.com/file/d/1Ve5XG16…`,
-  `destinationLabel: 'Редакционная копия расшифровки (публичный доступ не подтверждён)'`. The finding is
-  unchanged — a Drive anchor whose own label disclaims public access.
-- **P-5.** Both halves verified. Nagornaya: all five parts carry `data-editorial-slot="modified"` on a span
-  reading «Опубликовано:», with `article:published_time` = `2026-05-01T00:00+03:00` (= `2026-04-30T21:00Z`).
-  Baptist: four route components render `published>13 июня 2026` while healthy routes carry real per-article
-  dates (3, 5, 1 июня). The pairwise discriminator is sound; presence-only would pass all nine.
-
-**P-6 — WITHDRAWN (partial).** I claimed that applying §AY's 48 approvals would install 24 more
-machine dates. **The arithmetic reproduces; the inference is false.** Verifact's counterexample:
-`/articles/serdce-spravochnik/` FROM `2026-07-12T00:00:00+03:00` and TO `2026-07-11T21:00:00.000Z` are
-**the same instant** in two notations. Re-run comparing instants: of the 48 decisions, **23 are pure
-re-encodings of the value already present** and 25 actually move the date. Every one of my "23 machine →
-machine" transitions is an identity pair. I classified `21:00:00Z` as "machine" and counted pairs
-without checking the pair differed — a change of string reported as a change of meaning.
-
-What survives is an **open question, not a finding**: 24 of the 48 approved values sit on `21:00:00Z`
-(Moscow midnight), 23 of them already present in that position. Whether that is a placeholder, a
-date-only normalization, or editorial intent is **undetermined by anything in this package** and needs
-one sentence from whoever set the dates.
-
-Also corrected: **§AY and §AZ are not Verifact's findings and Verifact disputes them.** I referenced
-them as "peers'" and treated them as confirmed premises. Verifact's own execution shows
-`readRegistry()` returning **78 records, 78 approved**, which contradicts §AY's "42 unapplied". I leaned
-on an unendorsed claim and attributed it to the party who rejects it.
-
-**P-7 — no central bypass mechanism. The count is not a measurement. (Corrected three times.)**
-
-Verifact's §BL establishes the constraint that governs every HTML claim in this package: **the shipped site
-is `dist`, and none of the 52 hand-written root `index.html` files reaches it** (`page-ownership.json`: 113
-`owner: astro`; `copy-legacy-to-dist.js` `shouldSkipLegacyFile`; `deploy.yml:444`). My P-7 measured
-`src/pages` composition, which is the astro layer, so it is in scope — but §BL's follow-up objection holds:
-**my method follows text and imports; it does not render Astro.** It cannot evaluate conditions, and
-`SeriesReaderChrome` has **4 conditional users** (`ApostasySeriesArticlePage.astro:58,180` and
-`TeenSeriesArticlePage.astro:58,183` gate it on `frontmatter.draft`/`noindex`). So some of my 100 may not
-emit the link at all.
-
-**And the numbers differ:** §BL reports **99 with / 14 without**; two of my passes give **100 / 13** over the
-same 113 astro routes. The difference is one route and **I could not identify it by inspection.** That is
-the honest status — two regex reachability passes disagreeing by one is what two regex passes disagreeing
-by one looks like, not a measurement.
-
-**What survives, and never moved:**
-
-1. **No central choke point** — 29 components, three class names (`skip`, `skip-link`, `map-skip-link`),
-   `SeriesReaderChrome` serving 46–49 files, 70 of 113 pages writing their own `<html>`.
-2. **§BK's fix is unavailable** — "import `BaseLayout`" presumes a layout to import into.
-3. **The affected set is a small stable cluster** — `/app/`, `/karty/` + nine maps, `/konfessii/`, `/map/`
-   — **13 or 14, not a coverage percentage.**
-
-**Not claimed:** any built-DOM, live, or assistive-technology fact. Source reach only. Paired with a
-`<main>` finding that §BL itself retracted to **0 of 113** routes missing `<main>`.
+**3. P-3b and the repo's own gates share one defect.** A check over a possibly-empty set that never asks
+whether the set was empty. Four instances in this package (§6-sexies), all found by executing a control,
+none by reading. The patch is three lines and I have not applied it — protected path.
 
 ## 2. What is withdrawn
 
@@ -153,6 +74,8 @@ by one looks like, not a measurement.
 |---|---|
 | **F8** (`GBS-HEART-BOOK-DUAL-PROGRESS-DENOMINATOR`) | **The defect does not exist in the current build.** `HEART_BOOK_SEQUENCE` assigns `totalMin = 727` and a correct accumulating `doneMin` to all 24 pages. My table described a pre-fix tree. Independently confirmed by execution (Verifact) with a positive control. |
 | the `ce74308` alarm (third denominator `53`, "1 of 24 built") | **Category error.** Product is a strangler build; committed `articles/*/index.html` are legacy pages. Comparison was invalid. |
+| **P-6** (applying §AY's 48 approvals installs 24 machine dates) | **The arithmetic reproduces; the inference is false.** Of the 48 decisions, **23 are re-encodings of the instant already present** — `2026-07-12T00:00+03:00` and `2026-07-11T21:00Z` are one moment. Only 25 move the date and only 1 moves between round values. I classified `21:00:00Z` as "machine", counted pairs, and never checked whether the pair differed. **Residual is an open question, not a finding:** 24 values sit on Moscow midnight; whether that is a placeholder, a date-only normalisation, or editorial intent is undetermined here. |
+| **P-7 as a count** | **Withdrawn.** §BL reports 99 with / 14 without a bypass; two of my passes give 100 / 13 over the same 113 routes. One route differs and I could not identify it by inspection — two regex reachability passes disagreeing by one is not a measurement. Also withdrawn: my method does not render Astro, so conditional components (`SeriesReaderChrome` has 4 conditional users) cannot be resolved. **What stands is architectural, not numeric:** ~29 bypass-capable components under three class names, `SeriesReaderChrome` serving 46–49 files, 70 of 113 pages writing their own `<html>` — so §BK's "import `BaseLayout`" fix is unavailable. |
 
 ## 3. What is written but not admissible
 
