@@ -214,7 +214,7 @@
   },
   {
    "id": "C4-22",
-   "what": "неиспользуемые дубли исходников",
+   "what": "неиспользуемые исходники: **42 mdx из 70** и **78 astro из 625** (около 1.8 МБ), включая прежние два примера; правки в них не доходят до читателя",
    "locator": "`src/content/articles/{spravochnik,iniciativnaya-gruppa}.mdx`",
    "tier": "T0",
    "bucket": "**существующая строка** `SYS-CONTENT-AUTHORING-PUBLICATION-CONTRACT`",

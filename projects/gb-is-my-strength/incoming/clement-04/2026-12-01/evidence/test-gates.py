@@ -296,6 +296,14 @@ def mut_witness_denominator(dest):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
+
+def mut_dead_sources(dest):
+    path = dest / 'evidence' / 'dead-sources.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['dead_mdx_count'] = 2
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -326,6 +334,7 @@ CASES = [
     ('широкая сеть на маркеры сузилась', mut_widening_narrow, 'barely wider'),
     ('дрейф задел цитируемый файл, а отпечатки молчат', mut_file_fingerprint_quiet, 'cited files were hit'),
     ('чекпойнт считает свидетелей по другому знаменателю', mut_witness_denominator, 'different'),
+    ('мёртвых исходников снова «два»', mut_dead_sources, 'real dead-source counts'),
     ('MASTER отсутствует', mut_master_missing, 'MASTER_BUG_MATRIX.md'),
     ('файл предложения отсутствует', mut_proposal_missing, 'master-row-text.md'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),

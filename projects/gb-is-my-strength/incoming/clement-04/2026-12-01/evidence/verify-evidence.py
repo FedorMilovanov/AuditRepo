@@ -560,6 +560,27 @@ def check_handoff_matches_evidence(errors):
                 fail(f'{name}: witness_files_changed is {cp.get("witness_files_changed")}, '
                      f'recounting the intersection gives {len(hit)} ({hit})', errors)
 
+    ds_path = HERE / 'dead-sources.json'
+    if not ds_path.is_file():
+        fail('dead-sources.json: missing, so unused sources are back to being "two files '
+             'I happened to notice"', errors)
+    else:
+        ds = json.loads(ds_path.read_text(encoding='utf-8'))
+        if ds.get('dynamic_routes'):
+            fail(f"dead-sources.json was measured on a tree with dynamic routes "
+                 f"{ds['dynamic_routes'][:2]}, where 'no import' does not mean 'not rendered'",
+                 errors)
+        row = next((x for x in json.loads((HERE / 'admission-table.json')
+                                          .read_text(encoding='utf-8'))['rows']
+                    if x['id'] == 'C4-22'), None)
+        if row is None:
+            fail('admission table has no C4-22 row', errors)
+        elif not (has_number(row.get('what', ''), ds.get('dead_mdx_count'))
+                  and has_number(row.get('what', ''), ds.get('dead_components_count'))):
+            fail(f"C4-22 row does not state the real dead-source counts "
+                 f"({ds.get('dead_mdx_count')} mdx, {ds.get('dead_components_count')} astro)",
+                 errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None
