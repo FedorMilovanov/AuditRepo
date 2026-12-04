@@ -4419,3 +4419,61 @@ BU8. REPRODUCE. evidence/manifest-modified-time-disagrees-with-page.txt; gate 53
 
 STATUS: verify-all.sh 55/55 PASS, 0 skipped — checks 27 §AU … 52 §BT, 53 §BU.
 Product b3b054c31.
+
+§BV — ELEVEN LINKS NAME A PART NUMBER THAT THEIR URL CONTRADICTS
+================================================================
+
+BV1. FROM THE §BR TAIL. §BR recorded, unresolved and unmeasured, that Gill's
+     /articles/dzhon-gill-chast-3-nasledie/ carries «Часть IV» and
+     /articles/dzhon-gill-chast-4-ekzeget/ carries «Часть III». §BV measures it.
+
+BV2. A TRANSPOSED SLUG IS NOT A DEFECT BY ITSELF — a URL may be historical. The
+     defect is that THE PRODUCT CONTRADICTS ITSELF:
+       anchors printing «Часть N» beside a dzhon-gill-chast-N link : 22
+         label matches the slug                                   : 11
+         label CONTRADICTS the slug                               : 11
+     and all 11 are the same swap: «Часть III» -> …-chast-4-ekzeget (slug 4) and
+     «Часть IV» -> …-chast-3-nasledie (slug 3). No other contradiction exists.
+
+BV3. THE PRODUCT SIDES WITH THE LABEL. data/series.json: n=4 -> chast-4-ekzeget
+     titled «Часть III. Экзегет»; n=5 -> chast-3-nasledie titled «Часть IV.
+     Наследие». Both h1s agree (III and IV). So n, the title, the h1 and the
+     visible label all say III — the slug is the only dissenter.
+
+BV4. THE READING ORDER IS SPLIT TOO:
+       …chast-4-ekzeget -> …chast-3-nasledie : data/series.json, gillSeriesData.ts,
+         BiografiiRecentSection.astro, src/data/site.ts
+       …chast-3-nasledie -> …chast-4-ekzeget : mobileChromeRegistry.ts,
+         data/search-manifest.json
+     A reader arriving from search gets one order; one browsing on a phone gets
+     the other.
+
+BV5. WHY NOTHING CATCHES IT. No rule compares an href to the number printed inside
+     it. No rule compares part order across the files that carry it. The h1 and
+     the slug were never required to agree, so no contract can be violated — there
+     is none.
+
+BV6. FORM 49 — agreement nobody is obliged to keep. §BQ a date in two copies; §BS a
+     slot name against its value; §BT declaration against what a person sees; §BU
+     one fact in four places with no owner; §BV two names of one object (URL and
+     number) that agree in 11 cases of 22 BY ACCIDENT, because agreement is not
+     required. The defect is not that 11 disagree but that 11 agree with no
+     mechanism — the next edit breaks either set.
+
+BV7. WHAT THIS IS NOT. Not a claim the slug should be renamed: that breaks 11
+     external links and the history. Not a claim «Часть III» is right and the slug
+     wrong — the slug may be the correct one and the numbering shifted. The defect
+     is the ABSENCE OF A CHOICE WRITTEN DOWN ONCE, and of a rule that holds it.
+
+BV8. REPRODUCE. evidence/gill-part-number-contradicts-its-url.txt; gate 54.
+     Controls: A labelled anchors are numerous (22) and most agree — a split, not
+     «the product never numbers parts»; B every contradiction is the same two-part
+     swap, not random drift; C series.json sides with the label, so this is
+     «product vs slug», not «several links are wrong»; D both reading orders
+     really live in product files and no file holds both; E each page's h1 agrees
+     with the label, so the reader is told III on a page whose URL says 4.
+     Mutations: claim all labels agree -> exit 1 (A); claim the contradictions are
+     random -> exit 1 (B); claim one reading order -> exit 1 (D).
+
+STATUS: verify-all.sh 56/56 PASS, 0 skipped — checks 27 §AU … 53 §BU, 54 §BV.
+Product b3b054c31.

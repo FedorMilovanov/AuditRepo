@@ -56,6 +56,7 @@ RESULT: all runnable checks passed, 0 skipped
 | **слот «обновлено» несёт дату публикации на 5 страницах /nagornaya/** | `REPORT.md` §BS → `python3 evidence/updated-slot-carries-publication-date.py` (гейт 51) |
 | **один URL — два имени крошки; 17 страниц объявляют след, которого нет** | `REPORT.md` §BT → `python3 evidence/breadcrumb-one-url-two-names.py` (гейт 52) |
 | **четыре места говорят «когда обновлено»; расходятся на 24 из 48** | `REPORT.md` §BU → `python3 evidence/manifest-modified-time-disagrees-with-page.py` (гейт 53) |
+| **11 ссылок называют номер части, которому противоречит их URL** | `REPORT.md` §BV → `python3 evidence/gill-part-number-contradicts-its-url.py` (гейт 54) |
 | что именно предложено по каждому пункту | `D-1-D-11-master-disposition.md` |
 | главную находку (25 стихов) | `REPORT.md` §D-1, затем `evidence/red-team-fixtures.txt` |
 | воспроизвести числа | `evidence/surface-glyph-scan.py` + прогон из корня Product |

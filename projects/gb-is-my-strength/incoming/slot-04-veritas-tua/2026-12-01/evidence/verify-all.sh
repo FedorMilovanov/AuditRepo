@@ -838,6 +838,25 @@ if have_product; then
     fi
 fi
 
+# 54. §BV: the Gill series has two parts whose URL slug and stated number are
+#     transposed — /dzhon-gill-chast-4-ekzeget/ carries «Часть III» and
+#     /dzhon-gill-chast-3-nasledie/ carries «Часть IV». A historical URL alone is
+#     not a defect; the defect is that the product disagrees with itself: of 22
+#     anchors that print «Часть N» beside a slug link, 11 name the other number,
+#     and every one is that same swap. series.json n, the title, the h1 and the
+#     visible label all say III for ekzeget — only the slug says 4. The reading
+#     order also differs between product files (series.json/gillSeriesData/
+#     BiografiiRecent/src-data-site vs mobileChromeRegistry/search-manifest).
+#     No rule compares an href to the number printed inside it.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/gill-part-number-contradicts-its-url.py") >"$OUT" 2>&1; then
+        pass "gill-part-number-contradicts-its-url (11 of 22 labels name the other part; both reading orders live in the product)"
+    else
+        fail "gill-part-number-contradicts-its-url (the numbering split changed — re-measure before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then
