@@ -857,6 +857,24 @@ if have_product; then
     fi
 fi
 
+# 55. §BW: every one of the seven teen pages prints two positions on one line —
+#     «Подросток за кадром · <mark> · Шаг N из 7». The step count is right (7),
+#     but the mark splits: pages 1–3 say «Часть I/II/III» (reads as a series of
+#     three, with no IV–VII to look for) and pages 4–7 say «Раздел A/B/C/D» (reads
+#     as a different document, not step 4 of the same series). The split is LOCKED:
+#     scripts/teen-series-release-contract.mjs fails if A–D stop being 'label', so
+#     making them IV–VII breaks the build. That same contract asserts «Шаг N из 7»
+#     everywhere and forbids the legacy «Часть N из 3» — it guards the count and
+#     forbids one stale wording while holding the label that contradicts the count.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/teen-series-two-numbering-systems.py") >"$OUT" 2>&1; then
+        pass "teen-series-two-numbering-systems (7 pages: 3 roman «Часть», 4 label «Раздел», both beside «Шаг N из 7»)"
+    else
+        fail "teen-series-two-numbering-systems (the mark split changed — re-measure before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

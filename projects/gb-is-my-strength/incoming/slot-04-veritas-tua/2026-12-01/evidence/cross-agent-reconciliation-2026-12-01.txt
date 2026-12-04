@@ -4477,3 +4477,62 @@ BV8. REPRODUCE. evidence/gill-part-number-contradicts-its-url.txt; gate 54.
 
 STATUS: verify-all.sh 56/56 PASS, 0 skipped — checks 27 §AU … 53 §BU, 54 §BV.
 Product b3b054c31.
+
+§BW — SEVEN PAGES PRINT TWO NUMBERINGS ON ONE LINE; THE CONTRACT LOCKS THE SPLIT
+===============================================================================
+
+BW1. WHAT THE READER GETS. All seven teen pages render one line:
+       <p class="section-label">Подросток за кадром · {partLabel} · {coreStep}</p>
+     coreStep = «Шаг N из 7» everywhere. partLabel comes from the item's mark:
+       pages 1–3  mark.kind 'roman' -> «Часть I» «Часть II» «Часть III»
+       pages 4–7  mark.kind 'label' -> «Раздел A» «Раздел B» «Раздел C» «Раздел D»
+     Live strings: «Подросток за кадром · Часть II · Шаг 2 из 7» and
+                   «Подросток за кадром · Раздел B · Шаг 5 из 7».
+
+BW2. WHY IT IS A DEFECT, NOT A CONVENTION. A reader on page 3 is told «Часть III»
+     and has no IV–VII to look for. A reader on page 4 is told «Раздел A» after
+     three «Часть» pages, which reads as a DIFFERENT DOCUMENT, not step 4 of the
+     same series. One line states two incompatible things: «there are three parts»
+     and «there are seven steps».
+
+BW3. WHY THE SPLIT HOLDS. scripts/teen-series-release-contract.mjs:
+       if (['A','B','C','D'].includes(mark)
+           && !config.includes(`mark: { kind: 'label', value: '${mark}' }`))
+         fail(`${slug}: ${mark} must remain core label`);
+     Turning A–D into IV–VII BREAKS THE BUILD. The same contract asserts «Шаг N из
+     7» on every page and forbids the legacy «Часть N из 3» — it guards the count
+     and forbids one stale wording while holding the label that contradicts the
+     count.
+
+BW4. THE DECISION IS WRITTEN AS A DECISION. teenSeriesConfig.ts comments: «Лендинг
+     уже обещает "Шаг N из 7"; рельс и мобильная шапка обязаны показывать ту же
+     позицию, а не "Часть 3 из 3" и голые буквы A–D. Марки I–III/A–D сохраняются
+     без перенумерации.» Keeping the marks is deliberate. The defect is not that
+     choice — it is that the mark is printed BESIDE the step and NOTHING says
+     «Часть I–III is not a series of three». The reader has no access to the
+     comment.
+
+BW5. FORM 50 — position and its name disagree on one line. §BQ a date in two
+     copies; §BS a slot name against its value; §BT declaration against what a
+     person sees; §BU a fact with no owner; §BV agreement with no mechanism; §BW
+     POSITION AND ITS DESIGNATION standing side by side and not matching — «Шаг 4
+     из 7» and «Раздел A» describe one place in a series two incompatible ways, and
+     both are printed.
+
+BW6. WHAT THIS IS NOT. Not a claim A–D is wrong: the letters may mark a different
+     block (practical part after three introductory ones). Not a claim «Шаг N из 7»
+     is surplus — it is the consistent part. The defect is the COEXISTENCE of two
+     systems with no word linking them. And it is not an oversight: a test holds it.
+
+BW7. REPRODUCE. evidence/teen-series-two-numbering-systems.txt; gate 55. Controls:
+     A both mark kinds really occur and split 3/4 — a split, not a stray item;
+     B both positions stand on the same line, so the second number is real;
+     C the split is locked by the release contract specifically on A–D; D the label
+     comes from the mark and the step from a count — two independent numberings;
+     E landing and article pages agree on the step count, so the defect is not the
+     count but the label beside it. Mutations: claim one numbering system -> exit 1
+     (A); claim the split is not enforced -> exit 1 (C); claim the counts disagree
+     -> exit 1 (E).
+
+STATUS: verify-all.sh 57/57 PASS, 0 skipped — checks 27 §AU … 54 §BV, 55 §BW.
+Product b3b054c31.
