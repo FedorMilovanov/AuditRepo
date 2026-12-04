@@ -602,6 +602,40 @@ def check_handoff_matches_evidence(errors):
                 fail(f'{name} measures files that no page renders: {hit} — the numbers then '
                      f'describe text no reader sees', errors)
 
+    prop_md = INTAKE / 'proposals' / 'master-row-text.md'
+    master_path = INTAKE.parents[2] / 'verified' / 'MASTER_BUG_MATRIX.md'
+    if prop_md.is_file():
+        prop_text = prop_md.read_text(encoding='utf-8')
+        for i, ln in enumerate(prop_text.splitlines(), 1):
+            if ln.startswith('| C4-') and '…' in ln:
+                fail(f'master-row-text.md:{i}: locator or quote is abbreviated with an '
+                     f'ellipsis, so MASTER cannot resolve it: {ln[:90]}', errors)
+        actions = {}
+        prop_json = INTAKE / 'proposals' / 'master-rows.json'
+        if prop_json.is_file():
+            data = json.loads(prop_json.read_text(encoding='utf-8'))
+            actions = {r['id']: r.get('action') for r in (data.get('rows') or data)}
+        if master_path.is_file():
+            master = master_path.read_text(encoding='utf-8')
+            for ln in prop_text.splitlines():
+                if not ln.startswith('| C4-'):
+                    continue
+                cells = [c.strip() for c in ln.strip('|').split('|')]
+                if len(cells) < 2:
+                    continue
+                target = cells[1].strip('`')
+                if not target or target in {'—', '-'}:
+                    continue
+                if actions.get(cells[0]) == 'new':
+                    # для новой строки вторая колонка — предлагаемое имя, а не цель
+                    continue
+                if '-' not in target and target.isupper():
+                    # HOLD / PARKED / RETRACTED — состояние строки, а не цель в MASTER
+                    continue
+                if target not in master:
+                    fail(f'master-row-text.md: row {cells[0]} extends `{target}`, which is '
+                         f'not a row in MASTER', errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None

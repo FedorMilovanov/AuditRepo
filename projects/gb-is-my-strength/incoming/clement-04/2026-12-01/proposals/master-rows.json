@@ -19,7 +19,7 @@
     {
       "id": "C4-09",
       "action": "extend",
-      "target_row": "та же строка",
+      "target_row": "GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK",
       "text": "Архивные состояния редакции («черновик», «на проверке») в читаемом тексте",
       "locator": "`BaptistyRossiiIniciativnayaGruppaBody.astro:7,41,58`",
       "closure": "архивных состояний нет"
@@ -27,7 +27,7 @@
     {
       "id": "C4-14",
       "action": "extend",
-      "target_row": "та же строка",
+      "target_row": "GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK",
       "text": "Фраза о происхождении текста обещает проверку, которая не прогонялась",
       "locator": "`KakMenyaetsyaBody.astro`",
       "closure": "фраза совпадает с фактически выполненным"
@@ -35,17 +35,17 @@
     {
       "id": "C4-21",
       "action": "extend",
-      "target_row": "та же строка",
+      "target_row": "GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK",
       "text": "Внутренний аудиторский регистр («ARENA AUDIT-2 Rev.4») в читаемом тексте",
-      "locator": "`vzroslaya-doch…mdx:1201`",
+      "locator": "`src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx:1201`",
       "closure": "регистра нет в рендере"
     },
     {
       "id": "C4-23",
       "action": "extend",
-      "target_row": "та же строка",
-      "text": "Редакторская помета «далее следует проверить…» в публикации",
-      "locator": "`vzroslaya-doch…mdx:180`",
+      "target_row": "GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK",
+      "text": "Редакторская помета «далее следует проверить» в публикации",
+      "locator": "`src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx:180`",
       "closure": "пометы нет"
     },
     {
@@ -140,7 +140,7 @@
       "id": "C4-18",
       "action": "new",
       "proposed_id": "GBS-SENTENCE-TRUNCATED-OTO",
-      "text": "Предложение обрывается на «продолжает Движение о том…»",
+      "text": "Предложение обрывается без точки: «продолжает Движение о том, как сердце выходит наружу, начатое в «Сердце и язык»» — и сразу следующий блок",
       "locator": "`SerdceTeloBody.astro:29`",
       "closure": "предложение завершено"
     },
@@ -148,7 +148,7 @@
       "id": "C4-20",
       "action": "new",
       "proposed_id": "GBS-CSBI-SIGNATURE-VS-DRAFTING",
-      "text": "«составленный и подписанный … (Дж. МакАртур …)»: подпись подтверждена, участие в составлении — нет",
+      "text": "«составленный и подписанный» рядом с «(Дж. МакАртур)»: подпись подтверждена, участие в составлении — нет",
       "locator": "`NagornayaChast4MainShell.astro:120`",
       "closure": "глаголы разделены"
     }

@@ -13,10 +13,10 @@
 | # | существующая строка | предлагаемый текст-продолжение | локатор | критерий |
 |---|---|---|---|---|
 | C4-01 | `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` | Рабочий список редакции виден в читаемом тексте справочника (маркеры редакционного регистра) | `BaptistyRossiiSpravochnikBody.astro:8,48,49` | маркеров нет в рендере |
-| C4-09 | та же строка | Архивные состояния редакции («черновик», «на проверке») в читаемом тексте | `BaptistyRossiiIniciativnayaGruppaBody.astro:7,41,58` | архивных состояний нет |
-| C4-14 | та же строка | Фраза о происхождении текста обещает проверку, которая не прогонялась | `KakMenyaetsyaBody.astro` | фраза совпадает с фактически выполненным |
-| C4-21 | та же строка | Внутренний аудиторский регистр («ARENA AUDIT-2 Rev.4») в читаемом тексте | `vzroslaya-doch…mdx:1201` | регистра нет в рендере |
-| C4-23 | та же строка | Редакторская помета «далее следует проверить…» в публикации | `vzroslaya-doch…mdx:180` | пометы нет |
+| C4-09 | `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` | Архивные состояния редакции («черновик», «на проверке») в читаемом тексте | `BaptistyRossiiIniciativnayaGruppaBody.astro:7,41,58` | архивных состояний нет |
+| C4-14 | `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` | Фраза о происхождении текста обещает проверку, которая не прогонялась | `KakMenyaetsyaBody.astro` | фраза совпадает с фактически выполненным |
+| C4-21 | `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` | Внутренний аудиторский регистр («ARENA AUDIT-2 Rev.4») в читаемом тексте | `src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx:1201` | регистра нет в рендере |
+| C4-23 | `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` | Редакторская помета «далее следует проверить» в публикации | `src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx:180` | пометы нет |
 | C4-08 | `SYS-PUBLICATION-LANGUAGE-OF-PARTS-CONTRACT` | Греческие и еврейские фрагменты без `lang` — новый носитель той же строки (ценз по всем 16 маршрутам группы 4: 213 прогонов, 147 без метки; непомеченные есть на 7 маршрутах) | `ChtoBibliyaBody.astro` и др. | каждый греческий фрагмент несёт `lang="grc"` |
 | C4-12 | `SYS-PUBLICATION-MIXED-SCRIPT-SURFACE-COVERAGE` | Разрешённый корпус как носитель: 23 смешанных токена (точный дубль-свидетель Veritas Tua, 23/23) | `data/bible/public-domain-russyn.json` | один скрипт на токен в рендере |
 | C4-22 | `SYS-CONTENT-AUTHORING-PUBLICATION-CONTRACT` | Неиспользуемые дубли исходников рядом с живыми | `src/content/articles/{spravochnik,iniciativnaya-gruppa}.mdx` | дубли удалены либо объявлены единственным источником |
@@ -33,8 +33,8 @@
 | C4-13 | `GBS-PAGEFIND-AUTHOR-WITHOUT-ROLE` | Автор в поисковой карточке без роли — 12 файлов (2 шаблона, 3 страницы, 6 компонентов, страница об авторе) | `src/pages/articles/lot-i-sodom/index.astro:27`, `layouts/ArticleLayout.astro:198` | роль есть либо поле удалено |
 | C4-16 | `GBS-READING-TIME-CARRIER-DIVERGENCE` (имя предложено параллельно: при допущении слить с Gill-кандидатом, второй строки не заводить) (имя предложено #610/#613, в MASTER отсутствует) | «~8 мин» в карточке против 15 мин в серийных данных и в арифметике прогресса | `GillPart3ArticleBody.astro:649` | одно каноническое значение на маршрут |
 | C4-17 | `GBS-CHALMERS-DATE-CONFLICT` | «ок. 1855» при дате смерти 1847 | `SkrytyeIdolyBody.astro:119` | дата по внешнему локатору либо помета снята |
-| C4-18 | `GBS-SENTENCE-TRUNCATED-OTO` | Предложение обрывается на «продолжает Движение о том…» | `SerdceTeloBody.astro:29` | предложение завершено |
-| C4-20 | `GBS-CSBI-SIGNATURE-VS-DRAFTING` | «составленный и подписанный … (Дж. МакАртур …)»: подпись подтверждена, участие в составлении — нет | `NagornayaChast4MainShell.astro:120` | глаголы разделены |
+| C4-18 | `GBS-SENTENCE-TRUNCATED-OTO` | Предложение обрывается без точки: «продолжает Движение о том, как сердце выходит наружу, начатое в «Сердце и язык»» — и сразу следующий блок | `SerdceTeloBody.astro:29` | предложение завершено |
+| C4-20 | `GBS-CSBI-SIGNATURE-VS-DRAFTING` | «составленный и подписанный» рядом с «(Дж. МакАртур)»: подпись подтверждена, участие в составлении — нет | `NagornayaChast4MainShell.astro:120` | глаголы разделены |
 
 ## C. Не требует строки (6)
 

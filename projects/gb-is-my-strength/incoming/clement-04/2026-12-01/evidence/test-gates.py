@@ -312,6 +312,21 @@ def mut_census_dead_file(dest):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
+
+def mut_proposal_ellipsis(dest):
+    path = dest / 'proposals' / 'master-row-text.md'
+    text = path.read_text(encoding='utf-8')
+    path.write_text(text.replace('`SerdceTeloBody.astro:29`', '`SerdceTelo…astro:29`', 1),
+                    encoding='utf-8')
+
+
+def mut_proposal_target(dest):
+    path = dest / 'proposals' / 'master-row-text.md'
+    text = path.read_text(encoding='utf-8')
+    path.write_text(text.replace('| C4-09 | `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` |',
+                                 '| C4-09 | та же строка |', 1), encoding='utf-8')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -344,6 +359,8 @@ CASES = [
     ('чекпойнт считает свидетелей по другому знаменателю', mut_witness_denominator, 'different'),
     ('мёртвых исходников снова «два»', mut_dead_sources, 'real dead-source counts'),
     ('ценз считает мёртвый файл, не объявив его', mut_census_dead_file, 'no reader sees'),
+    ('предложение в MASTER сокращено многоточием', mut_proposal_ellipsis, 'abbreviated'),
+    ('предложение ссылается на «ту же строку»', mut_proposal_target, 'not a row in MASTER'),
     ('MASTER отсутствует', mut_master_missing, 'MASTER_BUG_MATRIX.md'),
     ('файл предложения отсутствует', mut_proposal_missing, 'master-row-text.md'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),
