@@ -1068,3 +1068,69 @@ Three corrections on one finding is a bad record, and the temptation is to withd
 architectural claim in (1)–(3) is what a reviewer needs, and it has never moved. What moved is my
 confidence that I could turn it into a number. I could not, and §BL is the finding that explains why:
 **the delivered layer is not the file, and I have been counting files.**
+
+---
+
+## P-1: delivery check — the defect is in the delivered layer, and the shadow agrees
+
+**§BL's rule applied to my own headline.** §BL (§609, `cfba3f7a`) establishes that `dist` is what ships
+and that none of the 52 hand-written root `index.html` files is delivered. So every HTML claim must state
+which layer it measured. Applied to P-1:
+
+### The route is delivered
+
+```
+/articles/dzhon-gill-spravochnik/  { owner: astro, source: src/pages/.../index.astro, status: production-dist }
+/articles/dzhon-gill-chast-3-nasledie/  { owner: astro, ..., status: production-dist }
+```
+
+`owner: astro` means the output is generated from `src/pages` and is not overwritten by the legacy copy
+(`copy-legacy-to-dist.js` `shouldSkipLegacyFile`), and `status: production-dist` means the route is
+permitted in production. **P-1 is an astro-owned, delivered route.** It is not a shadow-only finding.
+
+### The carriers render unconditionally
+
+```
+GillSpravochnikMainShell.astro:11  <main id="main-content">
+GillSpravochnikMainShell.astro:12    <GillSpravochnikHeaderHero />
+GillSpravochnikHeaderHero.astro:20  <p class="reveal article-byline">… <span>⏱ 8 мин</span></p>
+```
+
+Brace depth before line 20 is **0** — the byline is top-level markup, not inside an expression. The
+Part III card at `GillPart3ArticleBody.astro:649` is likewise plain `<a>` markup with no `{? :}` around it.
+**There is no condition under which these carriers are skipped**, which is the exact failure mode §BL's
+follow-up warned could corrupt a reachability count. It does not apply here.
+
+### The shadow carries the same wrong value — this strengthens the finding
+
+```
+articles/dzhon-gill-spravochnik/index.html (legacy, 70,761 bytes)
+  readingTime: 8
+  ⏱ 8 мин
+articles/dzhon-gill-chast-3-nasledie/index.html (legacy)
+  ~8 мин
+```
+
+I expected the legacy copy to be either clean or irrelevant. **It is neither: it carries the identical
+defect.** So P-1 is not an artifact of reading the wrong layer in either direction — the wrong value exists
+in the astro component, in the JSON-LD of the astro page head, in the Part III nav card, **and** in the
+undelivered legacy mirror. A repair that touched only the astro source would leave the shadow disagreeing
+with it, and the two would drift further.
+
+That is worth naming as a closure criterion change: P-1's repair is **four** edits, not three, if the
+legacy mirror is to stay coherent with the delivered page.
+
+### What this costs and what it buys
+
+It buys the strongest form of the claim. Before §BL I could say "the source says 8 and the body counts to
+15." Now I can say: the route is delivered, the carriers are unconditional top-level markup, and the
+undelivered mirror agrees with the defect — so no reading of either layer produces a clean page.
+
+It costs a revision to my own closure criterion, which had listed three carriers and assumed the shadow
+either didn't matter or didn't exist. It exists, it is 70 KB, and it repeats the error.
+
+### Method note
+
+This is the first check in this package where I applied a **peer's** rule to **my own** finding rather
+than the reverse, and it changed the answer. §BL was not written about P-1; it was about a class of
+HTML checks. That it converts cleanly to a check of P-1 is the useful part.

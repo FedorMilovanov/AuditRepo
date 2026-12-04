@@ -65,6 +65,14 @@ not. **`avraam` and `ishod` are in `llms.txt`, `sitemap.xml` and the search mani
 `withheld` routes, **9 are fully self-consistent; `ishod` is the single exception.** Both readings cannot
 be true and no one has decided which is wrong.
 
+**P-1 delivery check — §BL's rule applied to my own headline, and the answer favours P-1.**
+`migration/page-ownership.json` lists `/articles/dzhon-gill-spravochnik/` as **`owner: astro`,
+`status: production-dist`**, so it is delivered, not a shadow. The carriers are unconditional top-level
+markup (`GillSpravochnikMainShell:12` → `HeaderHero:20`, brace depth 0). And the **undelivered legacy mirror
+repeats the defect**: `articles/dzhon-gill-spravochnik/index.html` (70,761 B) carries both `readingTime: 8`
+and `⏱ 8 мин`; the Part III mirror carries `~8 мин`. So no reading of either layer yields a clean page, and
+**the repair is four edits, not three** — closure criterion amended.
+
 **P-6 — WITHDRAWN (partial).** I claimed that applying §AY's 48 approvals would install 24 more
 machine dates. **The arithmetic reproduces; the inference is false.** Verifact's counterexample:
 `/articles/serdce-spravochnik/` FROM `2026-07-12T00:00:00+03:00` and TO `2026-07-11T21:00:00.000Z` are
