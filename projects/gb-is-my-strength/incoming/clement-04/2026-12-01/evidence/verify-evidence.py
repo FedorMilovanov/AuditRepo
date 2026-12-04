@@ -654,6 +654,22 @@ def check_handoff_matches_evidence(errors):
             fail(f"reading-time-derivation.json quotes spread {rtd.get('measured', {}).get('spread')}, "
                  f"the census measured {rt.get('spread')}", errors)
 
+    cb_path = HERE / 'claim-basis.json'
+    if not cb_path.is_file():
+        fail('claim-basis.json: missing, so nothing says which rows rest on the product\'s own '
+             'promise and which on an outside norm', errors)
+    else:
+        cb = json.loads(cb_path.read_text(encoding='utf-8'))
+        table_ids = [x['id'] for x in json.loads(
+            (HERE / 'admission-table.json').read_text(encoding='utf-8'))['rows']]
+        got = {r['id']: r.get('basis') for r in cb.get('rows') or []}
+        missing = [i for i in table_ids if i not in got]
+        if missing:
+            fail(f'claim-basis.json does not classify rows {missing}', errors)
+        unknown = [i for i, b in got.items() if b not in (cb.get('basis_kinds') or [])]
+        if unknown:
+            fail(f'claim-basis.json uses undeclared basis kinds for {unknown}', errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None

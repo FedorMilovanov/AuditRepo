@@ -336,6 +336,14 @@ def mut_rt_spread(dest):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
+
+def mut_claim_basis_gap(dest):
+    path = dest / 'evidence' / 'claim-basis.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['rows'] = data['rows'][1:]
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -371,6 +379,7 @@ CASES = [
     ('предложение в MASTER сокращено многоточием', mut_proposal_ellipsis, 'abbreviated'),
     ('предложение ссылается на «ту же строку»', mut_proposal_target, 'not a row in MASTER'),
     ('разброс времени чтения расходится с цензом', mut_rt_spread, 'the census measured'),
+    ('классификация оснований потеряла строку', mut_claim_basis_gap, 'does not classify'),
     ('MASTER отсутствует', mut_master_missing, 'MASTER_BUG_MATRIX.md'),
     ('файл предложения отсутствует', mut_proposal_missing, 'master-row-text.md'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),
