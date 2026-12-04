@@ -10,6 +10,10 @@
 - Environment: read-only clone `/tmp/school-src`; isolated Node **22.23.4** (repo `engines: node >=22.23.4`, system Node was 22.22.3, so an isolated runtime was required); npm 10.9.8; `python3` 3.11.2 with Pillow 13.0.0 + BeautifulSoup 4.15.0 installed to a side path exactly as CI's `pip install --user pillow beautifulsoup4` step does; Chromium **153.0.8010.0** via Playwright; Lighthouse **12.6.1**.
 - Product repository was **not modified**. No branch, commit, issue or PR was created there.
 
+## Read this first if you are re-reading an earlier draft
+
+Seven claims in this package and in the Cake package were corrected, retracted or narrowed during the wave. They are indexed in one place — **`ERRATA.md`** in this directory — with what was claimed, what is true, and where the correction lives. No finding was withdrawn; what changed is the evidentiary basis, the severity wording, and one diagnostic cause.
+
 ## Reproducibility note (added after the workspace reset)
 
 All working paths below (`/tmp/school-src`, `/tmp/school-sec`, `/tmp/school-fix`) were **ephemeral**. The sandbox `/tmp` was cleared after this wave finished; those directories no longer exist. Nothing in this package depends on them surviving:
