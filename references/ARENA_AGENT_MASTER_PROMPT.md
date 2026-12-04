@@ -216,7 +216,7 @@ UNVERIFIED GAPS:     <…>
 
 ## 12. How the universal core uses this guide
 
-This file is **reference material, not a copy-ready prompt**. Every Arena session uses the one unchanged [ARENA_CORE_PROMPT.md](ARENA_CORE_PROMPT.md) plus its MISSION ASSIGNMENT. For a substantial environment-dependent task, MAX reads only the relevant sections here and adds only task-specific details to the assignment: the capability actually needed, the permitted execution surface, a task-relevant smoke test, material resource/security/network constraints and evidence limits. Never paste this guide, a generic environment clause or the former copy-ready block into every mission.
+This file is **reference material, not a copy-ready prompt**. Arena sessions follow the common principles in [ARENA_CORE_PROMPT.md](ARENA_CORE_PROMPT.md); an ordinary task assignment is sufficient. For a substantial environment-dependent task, the responsible agent reads only the relevant sections here and records task-specific details as needed: the capability actually needed, the permitted execution surface, a task-relevant smoke test, material resource/security/network constraints and evidence limits. Never paste this guide, a generic environment clause or the former copy-ready block into every mission.
 
 For repository-writing work, bind the task to its owner, repository, ref and allowed paths using [ARENA_GIT_WORKFLOW.md](ARENA_GIT_WORKFLOW.md#5-hygiene-rules-that-arena-sandboxes-make-mandatory). For read-only audits, apply §9 isolation before running unfamiliar potentially mutating scripts. For Gmail or other connectors, follow the core's targeted-read and separate external-write rules (§§8, 10).
 
