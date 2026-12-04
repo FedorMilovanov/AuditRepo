@@ -69,6 +69,7 @@ below infers commercial results.
 | `NOTES-WAVE2.md` | raw wave-2 measurements, harness flags, and the do-not-reuse list |
 | `22-date-input-ru-390.png` | wave 20: cart form at 390 — the date field prints `mm/dd/yyyy` above the hint «дд.мм.гггг» |
 | `23-desktop-no-poster-1440.png` | wave 21: homepage at 1440 — the mobile-only hero poster is downloaded (38 041 B) and decoded while `display:none` and 0×0 |
+| `24-catalog-attr-truncation-1440.png` | wave 22: the «Пирожное "Павлова"» card at 1440 — visually flawless, while its `alt`/`aria-label` truncate at the first quote |
 
 ## Post-anchor recheck — Product moved once while this wave was written
 
