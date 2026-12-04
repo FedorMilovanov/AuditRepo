@@ -60,8 +60,11 @@ def main() -> int:
         return 2
     rows = scan(root)
     without = [r for r in rows if not r['has_role']]
+    dead_layouts = sorted(r['file'] for r in rows
+                          if r['kind'] == 'layout' and not r.get('imported_by'))
     payload = {
         'product_ref': ref,
+        'dead_layouts': dead_layouts,
         'files_with_author_meta': len(rows),
         'occurrences': sum(r['occurrences'] for r in rows),
         'files_without_role': len(without),

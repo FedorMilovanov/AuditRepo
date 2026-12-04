@@ -235,8 +235,8 @@ def mut_coverage_blind(dest):
 def mut_fingerprint_changed(dest):
     path = dest / 'evidence' / 'line-fingerprints.json'
     data = json.loads(path.read_text(encoding='utf-8'))
-    # Отчёт заявляет одно изменившееся место; мутация делает вид, что не изменилось ничего.
-    data['changed_since_previous'] = []
+    # Мутация добавляет изменившееся место, о котором отчёт молчит.
+    data['changed_since_previous'] = [{'id': 'C4-01', 'file': 'x.astro', 'line': 47}]
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 

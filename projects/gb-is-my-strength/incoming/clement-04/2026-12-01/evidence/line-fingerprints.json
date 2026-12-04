@@ -1,6 +1,6 @@
 {
- "product_main": "e709e02",
- "previous_ref": "65cea73f",
+ "product_main": "6542c9b2",
+ "previous_ref": "e709e02",
  "rows": [
   {
    "id": "C4-01",
@@ -716,12 +716,6 @@
   }
  ],
  "cited_lines": 62,
- "changed_since_previous": [
-  {
-   "id": "NEG-g3-cover-caption#jsonl",
-   "file": "src/components/journal/G3Dossier.astro",
-   "line": 216
-  }
- ],
+ "changed_since_previous": [],
  "method": "sha1 обрезанной строки; сравнивается с предыдущим снимком"
 }

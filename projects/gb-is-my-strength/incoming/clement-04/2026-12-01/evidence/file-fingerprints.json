@@ -1,6 +1,6 @@
 {
- "product_ref": "e709e02",
- "previous_ref": "65cea73f",
+ "product_ref": "6542c9b2",
+ "previous_ref": "e709e02",
  "files": [
   {
    "file": "src/components/about/AboutArticle.astro",
@@ -684,8 +684,8 @@
   },
   {
    "file": "src/pages/biografii/index.astro",
-   "sha1": "7e9c45586f77",
-   "bytes": 6991
+   "sha1": "8824e894de76",
+   "bytes": 7286
   },
   {
    "file": "src/pages/hard-texts/index.astro",
@@ -973,7 +973,7 @@
   "validate_audit_repo.py"
  ],
  "changed_since_previous": [
-  "src/components/journal/G3Dossier.astro"
+  "src/pages/biografii/index.astro"
  ],
  "method": "sha1 содержимого каждого файла, который цитирует пакет"
 }

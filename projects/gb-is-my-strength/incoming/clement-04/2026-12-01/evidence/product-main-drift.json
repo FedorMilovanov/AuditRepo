@@ -363,5 +363,50 @@
   "witness_set": 192,
   "checkpoints_recomputed": "все чекпойнты пересчитаны по одному множеству: 0,0,0,0,0,1",
   "legacy": "прежние числа (23/26) считались по более узкому множеству — только `file` из JSONL находок"
+ },
+ "checkpoint_2026_12_02_g": {
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "product_main": "6542c9b2",
+  "method": "GitHub compare API e709e02...6542c9b2: 1 коммит, 2 файла (оба изменённые)",
+  "commits": 1,
+  "tree": {
+   "anchor_blobs": 3930,
+   "current_blobs": 3933,
+   "changed": 2,
+   "added": 0,
+   "removed": 0
+  },
+  "witness_files": 192,
+  "witness_files_changed": 1,
+  "witness_changed_paths": [
+   "src/pages/biografii/index.astro"
+  ],
+  "changed_paths": [
+   "scripts/biografii-visual-parity-audit.js",
+   "src/pages/biografii/index.astro"
+  ],
+  "note": "изменённый файл входит в множество свидетелей, но ни одна цитата по строкам на него не опирается: строковые отпечатки изменились на 0",
+  "locator_recheck": {
+   "ref": "6542c9b2",
+   "rows": "24/24",
+   "refs": 27,
+   "failures": 0
+  },
+  "language_census": {
+   "ref": "6542c9b2",
+   "runs": 213,
+   "untagged": 147
+  },
+  "author_meta_census": {
+   "ref": "6542c9b2",
+   "files": 43,
+   "without_role": 12
+  },
+  "patch_applies": {
+   "ref": "6542c9b2",
+   "result": "clean"
+  },
+  "conclusion": "седьмой чекпойнт: изменён цитируемый файл, но ни одно утверждение не опирается на его строки; все цензы повторены без изменений",
+  "sequence": 7
  }
 }

@@ -1,5 +1,8 @@
 {
- "product_ref": "e709e02",
+ "product_ref": "6542c9b2",
+ "dead_layouts": [
+  "src/layouts/SeriesArticleLayout.astro"
+ ],
  "files_with_author_meta": 43,
  "occurrences": 43,
  "files_without_role": 12,
@@ -455,9 +458,5 @@
    ]
   }
  ],
- "method": "атрибут, а не литерал имени: шаблоны с переменной тоже считаются",
- "dead_layouts": [
-  "src/layouts/SeriesArticleLayout.astro"
- ],
- "live_surfaces_note": "из 12 файлов без роли один шаблон мёртв (SeriesArticleLayout.astro не импортируется ни одной страницей), один — страница об авторе; читаемые поверхности дают 10 файлов, причём ArticleLayout.astro тиражирует мета-тег на 2 маршрута"
+ "method": "атрибут, а не литерал имени: шаблоны с переменной тоже считаются"
 }
