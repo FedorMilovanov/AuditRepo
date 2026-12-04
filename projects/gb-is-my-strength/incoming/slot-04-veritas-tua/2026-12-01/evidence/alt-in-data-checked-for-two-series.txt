@@ -1,0 +1,39 @@
+THREE SERIES KEEP ALT AS DATA
+  apostasy-series    apostasySeriesMedia.ts     alt records=6
+  teen-double-life   teenSeriesMedia.ts         alt records=8
+  genesis-6          genesis6SeriesData.ts      alt records=6
+
+WHO CHECKS THAT DATA
+  genesis-6          contract=genesis6-research-provenance-contract.mjs
+      mentions alt=True  asserts on alt=True
+      fail(`${articleKey} rendered cover alt differs from approved manifest`
+      wired to workflow=True
+  teen-double-life   contract=teen-series-release-contract.mjs
+      mentions alt=True  asserts on alt=True
+      fail(`${slug}: media authority alt is missing`
+      wired to workflow=True
+  apostasy-series    contract=<none>  workflow=<none>
+
+THE SERIES WITH NO CONTRACT
+  published parts                                 : 5
+      otstuplenie-chto-govorit-bibliya
+      otstupniki-biblii-iuda-saul-ierovoam-dimas
+      petr-i-iuda-padenie-ili-otstuplenie
+      otreklis-ot-hrista-istoriya-cerkvi
+      kogda-chelovek-uhodit-ot-very
+  registered routes                               : 5/5
+  owner: astro (delivered)                        : 5
+  files naming the apostasy media module          : 2 (outside src/: 0)
+      src/components/article-pilots/_shared/series/apostasySeriesConfig.ts
+      src/components/article-pilots/_shared/series/apostasySeriesMedia.ts
+
+WHY A SOURCE-SIDE RULE CANNOT SEE IT EITHER
+  G74 matches alt only when quoted                : True
+  its regex on `alt={media.alt}`    -> match    : False
+  its regex on `alt="Рука сеятеля"`  -> match    : True
+
+control A — the media modules really carry alt records : OK ({'apostasy-series': 6, 'teen-double-life': 8, 'genesis-6': 6})
+control B — exactly two have a contract, and it asserts on alt : OK (['genesis-6', 'teen-double-life'] / asserting ['genesis-6', 'teen-double-life'])
+control C — apostasy is unnamed by every script and workflow : OK (2 sources, all under src/)
+control D — G74 cannot match `alt={…}` but does match a literal : OK
+control E — the apostasy parts are registered, delivered routes : OK (5/5)

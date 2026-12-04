@@ -699,6 +699,23 @@ if have_product; then
     fi
 fi
 
+# 46. §BN: three series keep image alt in a data module — apostasySeriesMedia (6),
+#     teenSeriesMedia (8), genesis6SeriesData (6) — and their <img> tags carry
+#     `alt={media.alt}` / `alt={item.coverAlt}` / `alt={cover.alt}`. Two of the three
+#     have a contract that reads that alt and asserts on it (teen-series-release,
+#     genesis6-research-provenance), both wired to workflows. apostasy-series has
+#     none: no script and no workflow outside src/ names its media module. G74 in
+#     audit-pro.js matches alt only when quoted, so `alt={…}` never matches it —
+#     a source-side rule could not see these values even if it reached the file.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/alt-in-data-checked-for-two-series.py") >"$OUT" 2>&1; then
+        pass "alt-in-data-checked-for-two-series (genesis-6 + teen checked; apostasy has no contract; G74 blind to alt={})"
+    else
+        fail "alt-in-data-checked-for-two-series (the data-alt coverage changed — re-read before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

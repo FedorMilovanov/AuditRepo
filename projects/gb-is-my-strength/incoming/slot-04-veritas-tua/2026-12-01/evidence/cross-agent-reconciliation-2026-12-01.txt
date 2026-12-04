@@ -3916,3 +3916,63 @@ BM10. REPRODUCE. evidence/rules-run-on-half-the-routes.txt; gate 45.
 STATUS: verify-all.sh 47/47 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
 30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD, 37 §BE, 38 §BF, 39 §BG,
 40 §BH, 41 §BI, 42 §BJ, 43 §BK, 44 §BL, 45 §BM. Product b3b054c31, 0 changes.
+
+§BN — THREE SERIES KEEP ALT AS DATA; TWO HAVE A CONTRACT, THE THIRD HAS NONE
+============================================================================
+
+BN1. WHERE ALT LIVES AFTER §BL AND §BM. §BL: measure the delivered layer. §BM:
+     audit-pro's 140 guards cannot reach 61 routes. This arm checks the
+     alternative path — rules that read the DATA rather than the rendered tag.
+
+BN2. THREE SERIES STORE ALT AS DATA. apostasySeriesMedia.ts 6 records,
+     teenSeriesMedia.ts 8, genesis6SeriesData.ts 6 — 20 total, 0 empty. Their
+     <img> tags carry alt={media.alt}, alt={item.coverAlt}, alt={cover.alt},
+     alt={entry.coverAlt}, alt={meta.alt}, alt={APOSTASY_SERIES_MEDIA.series.alt},
+     alt={TEEN_SERIES_MEDIA.series.alt} — 7 distinct forms on the delivered tree.
+     The data is correct: 5 apostasy pages have 5 different images and 5 different
+     descriptions (only one shares the series alt, and legitimately — same image).
+
+BN3. TWO CONTRACTS READ IT AND FAIL ON DRIFT.
+       genesis6-research-provenance-contract.mjs:
+         if (item.coverAlt !== asset.alt) fail(`… rendered cover alt differs from approved manifest`);
+       teen-series-release-contract.mjs:
+         if (!expectedMediaAlt) fail(`${slug}: media authority alt is missing`);
+     Both are wired to workflows (genesis6-research-provenance.yml,
+     teen-series-release.yml).
+
+BN4. THE THIRD HAS NOTHING. apostasy-series: 5 published parts, 6 alt records, all
+     5 routes registered and delivered (owner: astro). Outside src/, NO file names
+     its media module — no script, no workflow; workflows matching «apostasy»: 0.
+     Verified by walking scripts/, .github/workflows/ and src/; the only two
+     mentions sit inside src/, i.e. the consuming code itself.
+
+BN5. THE SOURCE RULE CANNOT SEE IT EITHER — AN INDEPENDENT CAUSE. G74 matches alt
+     only when quoted: /\balt\s*=\s*["']([^"']*)["']/i. Proven on two strings:
+     `alt={media.alt}` does NOT match, `alt="Рука сеятеля"` does. Even with a
+     complete corpus (§BM), the rule would not read these values: they are data
+     references, not tag literals. This is not a consequence of §BM and is why
+     it is a separate defect.
+
+BN6. FORM 41. §BD list instead of thing; §BE output vs input; §BF name instead of
+     thing; §BG did not read what it served; §BH falsehood about itself; §BI rule
+     whose condition went false; §BJ policed value as proof; §BK shell does not
+     inherit; §BL instrument and subject drifted apart; §BM narrowing written as
+     coverage; §BN: the mechanism exists and is applied selectively, and the
+     selection is recorded nowhere. There is no rule «every series with data-alt
+     has a contract»; there are three cases, two of which happened to match.
+
+BN7. WHAT THIS IS NOT. Not a claim that apostasy's alt is wrong — it is correct
+     (6 records, 0 empty, 5 distinct descriptions for 5 distinct images). The
+     defect is coverage. Also not a claim that genesis-6 and teen are fully
+     covered: their contracts compare alt to a manifest, not to the image.
+
+BN8. REPRODUCE. evidence/alt-in-data-checked-for-two-series.txt; gate 46.
+     Controls: A the modules really carry 20 records; B exactly two contracts and
+     both assert on alt; C nothing outside src/ names apostasy's media; D G74 does
+     not match `alt={…}` and does match a literal; E 5 of 5 parts are registered
+     astro routes. Mutations: claim apostasy has a contract -> exit 1 (B, C);
+     claim G74 sees `alt={…}` -> exit 1 (D); zero the alt records -> exit 1 (A).
+
+STATUS: verify-all.sh 48/48 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
+30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD, 37 §BE, 38 §BF, 39 §BG,
+40 §BH, 41 §BI, 42 §BJ, 43 §BK, 44 §BL, 45 §BM, 46 §BN. Product b3b054c31.
