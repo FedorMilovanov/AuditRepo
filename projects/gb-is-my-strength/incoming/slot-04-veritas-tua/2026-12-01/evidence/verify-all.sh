@@ -784,6 +784,23 @@ if have_product; then
     fi
 fi
 
+# 51. §BS: the byline renders two editorial slots so dates can be projected. The slot
+#     named `modified` must carry dateModified. On 13 routes that render it, 5 carry
+#     dateModified (labelled «Обновлено»), 5 carry datePublished (labelled
+#     «Опубликовано») — the whole /nagornaya/ series — and 3 do not resolve here.
+#     So a reader is shown the publication date under the word "Published" inside a
+#     slot the machine files as "modified", and the page's real dateModified
+#     (2026-06-22) appears nowhere. The correct shape already exists in the product;
+#     nothing compares a slot's name to the date it carries.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/updated-slot-carries-publication-date.py") >"$OUT" 2>&1; then
+        pass "updated-slot-carries-publication-date (13 slots: 5 modified, 5 published mislabelled, 3 unresolved)"
+    else
+        fail "updated-slot-carries-publication-date (the slot split changed — re-measure before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

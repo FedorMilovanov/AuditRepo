@@ -4239,3 +4239,64 @@ BR7. REPRODUCE. evidence/headline-copied-for-preview-and-card-untested.txt;
 
 STATUS: verify-all.sh 52/52 PASS, 0 skipped — checks 27 §AU … 49 §BQ, 50 §BR.
 Product b3b054c31.
+
+§BS — THE «UPDATED» SLOT CARRIES THE PUBLICATION DATE ON FIVE PAGES
+==================================================================
+
+BS1. THE MARKUP. The byline renders two editorial slots so dates can be
+     projected: data-editorial-slot="published" and data-editorial-slot=
+     "modified". The second is the contract's name for «when last updated».
+     JSON-LD declares both dates separately: datePublished and dateModified.
+
+BS2. MEASURED (astro sources, transitive imports). 13 routes render a
+     data-editorial-slot="modified" block:
+       carries dateModified, labelled «Обновлено»      : 5
+       carries datePublished, labelled «Опубликовано»  : 5   <-- mislabelled
+       no date resolved (parser limit, not a defect)   : 3
+
+BS3. THE FIVE ARE THE WHOLE /nagornaya/ SERIES:
+       /nagornaya/chast-1/ … chast-5/
+         JSON-LD datePublished=2026-05-01, dateModified=2026-06-22
+         slot=modified renders 2026-05-01 and labels it «Опубликовано»
+     A reader sees the publication date under the word "Published" inside a slot
+     the machine files as "modified"; the page's real dateModified (2026-06-22)
+     appears nowhere on the page.
+
+BS4. THE CORRECT SHAPE ALREADY EXISTS. Five baptisty pages carry dateModified in
+     that slot and label it «Обновлено». So this is not «the product cannot» —
+     one series does it differently.
+
+BS5. WHY NOTHING CATCHES IT. The editorial metadata contract asserts a slot
+     exists and is well-formed. It does not assert that the slot named `modified`
+     holds a different date than `published`, and does not compare the visible
+     word to the slot name. Checked from source (control F), not memory.
+
+BS6. FORM 46 — §BQ continued on the other half of the pair. §BQ: the publication
+     date exists in two copies and they disagree. §BS: the slot's NAME and the
+     date it CARRIES are also two copies of a fact, and on five pages they
+     contradict each other. The difference: §BQ is two numbers disagreeing; §BS
+     is a name and a value disagreeing — the slot is called «updated», the value
+     is «published», and the word beside it was chosen from the value rather than
+     the name, so the reader sees a coherent picture that the machine-readable
+     one does not match.
+
+BS7. WHAT THIS IS NOT. Not a claim the dates are wrong: 2026-05-01 really is the
+     nagornaya publication date and 2026-06-22 really is the last edit. The defect
+     is the LAYOUT ACROSS SLOTS: one pair of numbers distributed two ways in two
+     series, with nothing requiring uniformity. Nor are the 3 unresolved ones a
+     defect — that is my parser's limit, counted separately so it does not inflate
+     the number.
+
+BS8. REPRODUCE. evidence/updated-slot-carries-publication-date.txt; gate 51.
+     Controls: A the slot is named modified and carries a date; B the correct
+     shape exists in the product (5 pages), so this is a split and not a
+     product-wide impossibility; C the mislabelled set is exactly the five
+     /nagornaya/ parts; D they really print «Опубликовано» there; E JSON-LD
+     declares two DIFFERENT dates on them, so the slot value is provably the
+     published one; F no contract matches the visible word to the slot name.
+     Mutations: claim the slot everywhere carries the right date -> exit 1 (A, C);
+     claim the correct shape does not exist -> exit 1 (B); claim a contract
+     matches word to slot -> exit 1 (F).
+
+STATUS: verify-all.sh 53/53 PASS, 0 skipped — checks 27 §AU … 50 §BR, 51 §BS.
+Product b3b054c31.
