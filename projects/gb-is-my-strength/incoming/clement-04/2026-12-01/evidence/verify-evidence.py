@@ -639,6 +639,21 @@ def check_handoff_matches_evidence(errors):
                     fail(f'master-row-text.md: row {cells[0]} extends `{target}`, which is '
                          f'not a row in MASTER', errors)
 
+    rtd_path = HERE / 'reading-time-derivation.json'
+    if not rtd_path.is_file():
+        fail('reading-time-derivation.json: missing, so C4-07 is back to "HOLD, no standard" '
+             'without anyone checking whether a standard is claimed', errors)
+    else:
+        rtd = json.loads(rtd_path.read_text(encoding='utf-8'))
+        claim = rtd.get('claim_in_product') or {}
+        if not claim.get('file') or not claim.get('line'):
+            fail('reading-time-derivation.json does not say where the derivation claim lives',
+                 errors)
+        rt = json.loads((HERE / 'reading-time-census.json').read_text(encoding='utf-8'))
+        if rtd.get('measured', {}).get('spread') != rt.get('spread'):
+            fail(f"reading-time-derivation.json quotes spread {rtd.get('measured', {}).get('spread')}, "
+                 f"the census measured {rt.get('spread')}", errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None
