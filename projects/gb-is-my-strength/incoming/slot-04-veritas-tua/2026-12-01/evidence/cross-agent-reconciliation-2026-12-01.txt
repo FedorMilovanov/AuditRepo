@@ -4109,3 +4109,68 @@ BP7. REPRODUCE. evidence/apparent-search-violations-are-stale-shadows.txt;
 
 STATUS: verify-all.sh 50/50 PASS, 0 skipped — checks 27 §AU … 46 §BN, 47 §BO,
 48 §BP. Product b3b054c31.
+
+§BQ — THE PAGE PUBLISHES ITS PUBLICATION DATE TWICE, AND THE COPIES DISAGREE
+==========================================================================
+
+BQ1. WHO STATES IT. Two independent components write the date on the delivered
+     layer, neither knowing about the other:
+       head (…PageHead.astro) -> JSON-LD "datePublished": "2016-09-01T00:00:00+03:00"
+       body (…Body.astro)     -> visible <time datetime="2026-04-13"
+                                 data-editorial-slot="published">13 апреля 2026</time>
+
+BQ2. MEASURED on the astro sources with transitive import traversal (§BL layer):
+       routes carrying BOTH markers : 16
+       the two agree                : 10
+       the two DISAGREE             : 6
+     /articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/
+         JSON-LD 2016-09-01 (HermenevtikaPageHead.astro)
+         visible 2026-04-13 (HermenevtikaBody.astro)      — ten years apart
+     /baptisty-rossii/iniciativnaya-gruppa/   2026-06-08 vs 2026-06-13
+     /baptisty-rossii/podpolnaya-pechat/      2026-06-09 vs 2026-06-13
+     /baptisty-rossii/sovetskaya-noch/        2026-06-06 vs 2026-06-13
+     /baptisty-rossii/spravochnik/            2026-06-10 vs 2026-06-14
+     /baptisty-rossii/vsehib-1944/            2026-06-07 vs 2026-06-13
+
+BQ3. WHO IS TOLD WHAT. A crawler is told the article appeared in September
+     2016; a reader on the same page is told 13 April 2026. datePublished feeds
+     the result snippet, and for a 2026 article 2016 is a claim of ten-year
+     age. The .mdx frontmatter of the same article also says publishedAt:
+     2016-09-01 — a third copy that the two components do not read (§BM/§BP).
+     So the error is inherited, not random: frontmatter holds one value, the
+     body holds another, and the head copies the first.
+
+BQ4. WHY NOTHING CATCHES IT. The only editorial-date assertions —
+     editorial-metadata-registry-preservation-test.js — check the PROJECTION of
+     frontmatter onto four metadata surfaces, against a SYNTHETIC FIXTURE
+     (projectedHtml). They never read a real page's JSON-LD together with that
+     page's real byline. Gate 49 asserts this from the source (control D), not
+     from memory.
+
+BQ5. FORM 44. §BN: the mechanism exists and is applied selectively. §BO: the
+     predicate answers a different question than the title. §BQ: two copies of
+     one fact are maintained independently and no check brings them together.
+     Not «the data went stale» and not «the template is wrong» — there is no
+     place where the two copies meet. The product can verify each surface on
+     its own and cannot verify that they agree.
+
+BQ6. WHAT THIS IS NOT. Not a claim that either date is «wrong»: which one is
+     the true publication date is the owner's call. Not a claim that all six
+     are one kind of error — hermenevtika is off by ten years (an inherited
+     publishedAt of 2016 against a 2026 body), baptisty by days (batch date vs
+     material date). The single defect is that the copies are never reconciled.
+
+BQ7. REPRODUCE. evidence/publication-date-stated-twice-and-disagrees.txt;
+     gate 49. Controls: A the comparison set is real (16); B it is a split —
+     agreements AND disagreements — and if a change makes them all agree the
+     gate fails and demands re-measurement; C every mismatch is read from two
+     DIFFERENT files; D no product gate performs this comparison (read from
+     source); E the dates are genuinely different, not timezone renderings of
+     one instant. Mutations: claim a product gate compares them -> exit 1 (D);
+     make every date equal -> exit 1 (B); substitute the first date's file for
+     the second date's file -> exit 1 (C). The «all agree» mutation PASSED on
+     the first attempt; control B was strengthened to catch it, and that is
+     recorded rather than hidden.
+
+STATUS: verify-all.sh 51/51 PASS, 0 skipped — checks 27 §AU … 48 §BP, 49 §BQ.
+Product b3b054c31.

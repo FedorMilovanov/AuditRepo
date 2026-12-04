@@ -1,0 +1,34 @@
+A PAGE PUBLISHES ITS OWN PUBLICATION DATE TWICE
+  delivered routes carrying BOTH a JSON-LD datePublished and a visible data-editorial-slot=published marker : 16
+    the two agree                        : 10
+    the two DISAGREE                     : 6
+
+THE DISAGREEMENTS
+  /articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/
+      JSON-LD  2016-09-01  ← src/components/article-pilots/hermenevtika/HermenevtikaPageHead.astro  (10 years apart)
+      visible  2026-04-13  ← src/components/article-pilots/hermenevtika/HermenevtikaBody.astro
+  /baptisty-rossii/iniciativnaya-gruppa/
+      JSON-LD  2026-06-08  ← src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaPageHead.astro
+      visible  2026-06-13  ← src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaBody.astro
+  /baptisty-rossii/podpolnaya-pechat/
+      JSON-LD  2026-06-09  ← src/components/baptisty-rossii/BaptistyRossiiPodpolnayaPechatPageHead.astro
+      visible  2026-06-13  ← src/components/baptisty-rossii/BaptistyRossiiPodpolnayaPechatBody.astro
+  /baptisty-rossii/sovetskaya-noch/
+      JSON-LD  2026-06-06  ← src/components/baptisty-rossii/BaptistyRossiiSovetskayaNochPageHead.astro
+      visible  2026-06-13  ← src/components/baptisty-rossii/BaptistyRossiiSovetskayaNochBody.astro
+  /baptisty-rossii/spravochnik/
+      JSON-LD  2026-06-10  ← src/components/baptisty-rossii/BaptistyRossiiSpravochnikPageHead.astro
+      visible  2026-06-14  ← src/components/baptisty-rossii/BaptistyRossiiSpravochnikBody.astro
+  /baptisty-rossii/vsehib-1944/
+      JSON-LD  2026-06-07  ← src/components/baptisty-rossii/BaptistyRossiiVsehib1944PageHead.astro
+      visible  2026-06-13  ← src/components/baptisty-rossii/BaptistyRossiiVsehib1944Body.astro
+
+WHY NOTHING CATCHES IT
+  editorial-metadata-registry-preservation-test.js compares a real page's JSON-LD to its real byline : False
+  it asserts against fixtures instead : True
+
+control A — the comparison set is real, not a sweep of one : OK (16)
+control B — this is a split (agreements AND disagreements present) : OK (10 agree / 6 disagree)
+control C — every mismatch comes from two DIFFERENT files : OK
+control D — no product gate performs this comparison      : OK
+control E — the dates are genuinely different, not tz renderings : OK

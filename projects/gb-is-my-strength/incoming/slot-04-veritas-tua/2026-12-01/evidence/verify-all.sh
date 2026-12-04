@@ -750,6 +750,23 @@ if have_product; then
     fi
 fi
 
+# 49. §BQ: each article states its publication date twice, from two components that
+#     do not know about each other — the head writes it into JSON-LD datePublished,
+#     the body writes it into the visible byline as
+#     <time datetime=… data-editorial-slot="published">. Nothing compares them: the
+#     editorial-metadata assertions check a synthetic fixture's projection, never a
+#     real page's JSON-LD against its real byline. On the delivered astro sources 16
+#     routes carry both markers, 10 agree and 6 disagree — one by ten years (JSON-LD
+#     2016-09-01, byline 2026-04-13), five by 1-4 days.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/publication-date-stated-twice-and-disagrees.py") >"$OUT" 2>&1; then
+        pass "publication-date-stated-twice-and-disagrees (16 carry both; 10 agree; 6 disagree, one by 10 years)"
+    else
+        fail "publication-date-stated-twice-and-disagrees (the split changed — re-measure before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

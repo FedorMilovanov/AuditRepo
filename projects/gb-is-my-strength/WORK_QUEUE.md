@@ -404,3 +404,13 @@ Read in order, §AU–§AZ describe a single system rather than six findings. Ga
 - **What remains true.** The 15 shadows are stale — grepping the repo shows routes that look unsearchable while the shipped pages are searchable. That is the two-copies artefact from §BL/§BM, not a search-policy defect.
 - **Gate 48 asserts both halves**, so the false version cannot return and the true one cannot be overstated: refresh the shadows → fail and re-measure; a real source violation → fail too.
 - Fix (owner's decision): refresh or retire the 15 root shadows so one copy remains; until then every audit must state which layer it read.
+### Z. The page publishes its publication date twice, and the copies disagree (§BQ)
+
+- **Two writers, no reconciliation.** On the delivered layer the date is written by `…PageHead.astro` into JSON-LD `datePublished` and by `…Body.astro` into the visible byline `<time datetime=… data-editorial-slot="published">`. Neither component knows about the other.
+- **Measured** on the astro sources with transitive import traversal: **16** routes carry both markers, **10** agree, **6** disagree.
+- **The six.** `/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/` — JSON-LD `2016-09-01` vs byline `2026-04-13`, **ten years apart**. `/baptisty-rossii/{iniciativnaya-gruppa, podpolnaya-pechat, sovetskaya-noch, spravochnik, vsehib-1944}/` — off by 4–7 days.
+- **Who is told what.** A crawler is told the article appeared in September 2016; the reader is told 13 April 2026. `datePublished` feeds the snippet; for a 2026 article that is a claim of ten-year age. The `.mdx` frontmatter of the same article says `publishedAt: 2016-09-01` too — a third copy that neither component reads.
+- **Why nothing catches it.** The only editorial-date assertions check the projection of frontmatter onto four metadata surfaces **against a synthetic fixture**; they never read a real page's JSON-LD together with its real byline.
+- **Form 44:** two copies of one fact maintained independently, with no place where they meet. The product can verify each surface alone and cannot verify that they agree.
+- **What this is not.** Not a claim that either date is wrong — which one is the true publication date is the owner's call. Hermenevtika looks like an inherited `publishedAt` of 2016 against a 2026 body; baptisty look like batch-vs-material dates. The defect is that nobody reconciles.
+- Fix (owner's decision): derive both surfaces from one field so a second copy cannot exist, or add the reconciliation as a gate. Until then, decide for hermenevtika whether the article is 2016 or 2026 — the two surfaces currently disagree by a decade in public.

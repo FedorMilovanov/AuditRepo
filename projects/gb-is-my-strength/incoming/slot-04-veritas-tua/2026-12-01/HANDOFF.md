@@ -51,6 +51,7 @@ RESULT: all runnable checks passed, 0 skipped
 | **у трёх серий alt живёт в данных, контракт есть у двух** | `REPORT.md` §BN → `python3 evidence/alt-in-data-checked-for-two-series.py` (гейт 46) |
 | **гейт CLS спрашивает, есть ли размер, но не правда ли он (77 из 128 расходятся, 0 нарушений)** | `REPORT.md` §BO → `python3 evidence/declared-size-never-compared-to-file.py` (гейт 47) |
 | **15 «нарушений поиска» — отозваны: устаревшие тени, в источнике 15/15 исправно** | `REPORT.md` §BP → `python3 evidence/apparent-search-violations-are-stale-shadows.py` (гейт 48) |
+| **страница публикует дату выхода дважды, копии расходятся (6 из 16, одна — на 10 лет)** | `REPORT.md` §BQ → `python3 evidence/publication-date-stated-twice-and-disagrees.py` (гейт 49) |
 | что именно предложено по каждому пункту | `D-1-D-11-master-disposition.md` |
 | главную находку (25 стихов) | `REPORT.md` §D-1, затем `evidence/red-team-fixtures.txt` |
 | воспроизвести числа | `evidence/surface-glyph-scan.py` + прогон из корня Product |
