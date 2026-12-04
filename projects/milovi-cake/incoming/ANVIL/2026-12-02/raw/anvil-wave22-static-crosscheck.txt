@@ -3,8 +3,13 @@
 S0  PROVENANCE, ANCHORS AND METHOD
 ==============================================================================
   package directory           : /home/user/AuditRepo/projects/milovi-cake/incoming/ANVIL/2026-12-02
-  AuditRepo HEAD              : dab3eff8803c02806654b54bf619fa65cf990041
-  AuditRepo dirty files       : 3
+  AuditRepo HEAD              : 328ec6197e9bffea65f268a11f00a8efaaeeea15
+  AuditRepo dirty files       : 4
+      ^ the two fields above are GENERATION-TIME and are the ONLY non-deterministic ones.
+        The HEAD recorded is necessarily the commit BEFORE the one that carries this artifact
+        (a file cannot contain the hash of its own commit), and the dirty count includes this
+        generator's own output while it is being written. Neither is an evidence anchor; the
+        evidence anchors are the two Product repositories below.
   Milovi_Cake checkout        : /tmp/mc (present)
     HEAD                      : 025b9b241c0d51156157f54f7f65320918dc7179
     dirty files               : 0

@@ -156,8 +156,14 @@ for name in ["instrument", "scroll", "lock", "holdout", "why", "keys", "clean",
 head("S0  PROVENANCE, ANCHORS AND METHOD")
 # =========================================================================
 p("  package directory           : %s" % PKG)
-p("  AuditRepo HEAD              : %s" % git_head(os.path.join(PKG, "..", "..", "..", "..", "..")))
-p("  AuditRepo dirty files       : %d" % git_dirty(os.path.join(PKG, "..", "..", "..", "..", "..")))
+AUDITREPO = os.path.join(PKG, "..", "..", "..", "..", "..")
+p("  AuditRepo HEAD              : %s" % git_head(AUDITREPO))
+p("  AuditRepo dirty files       : %d" % git_dirty(AUDITREPO))
+p("      ^ the two fields above are GENERATION-TIME and are the ONLY non-deterministic ones.")
+p("        The HEAD recorded is necessarily the commit BEFORE the one that carries this artifact")
+p("        (a file cannot contain the hash of its own commit), and the dirty count includes this")
+p("        generator's own output while it is being written. Neither is an evidence anchor; the")
+p("        evidence anchors are the two Product repositories below.")
 p("  Milovi_Cake checkout        : %s (%s)" % (MC, "present" if exists(MC) else "ABSENT"))
 if exists(MC):
     p("    HEAD                      : %s" % git_head(MC))
