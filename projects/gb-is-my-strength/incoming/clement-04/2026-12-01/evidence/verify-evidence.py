@@ -687,6 +687,34 @@ def check_handoff_matches_evidence(errors):
             if not p_.get('file') or not p_.get('lines') or not p_.get('quoted'):
                 fail(f"own-promise-ledger.json row {p_.get('rows')} has no file/lines/quote", errors)
 
+    lss_path = HERE / 'lang-script-split.json'
+    if not lss_path.is_file():
+        fail('lang-script-split.json: missing, so C4-08 is again "147 somewhere" instead of '
+             '"138 in two files"', errors)
+    else:
+        lss = json.loads(lss_path.read_text(encoding='utf-8'))
+        census16 = json.loads((HERE / 'lang-of-parts-census-16.json').read_text(encoding='utf-8'))
+        tot = lss.get('totals') or {}
+        if tot.get('untagged') != census16.get('total_untagged'):
+            fail(f"lang-script-split.json totals {tot.get('untagged')} untagged, "
+                 f"the census measured {census16.get('total_untagged')}", errors)
+        if (tot.get('untagged_greek', 0) + tot.get('untagged_hebrew', 0)) != tot.get('untagged'):
+            fail('lang-script-split.json greek+hebrew does not add up to its own untagged total',
+                 errors)
+        if lss.get('disagreements_with_census'):
+            fail(f"lang-script-split.json disagrees with the census: "
+                 f"{lss['disagreements_with_census']}", errors)
+
+    repro = (HERE / 'reproduce.py').read_text(encoding='utf-8')
+    call_at = repro.find('if check_clone_is_complete(root, ref):')
+    loop_at = repro.find('for args, note in steps')
+    if call_at < 0:
+        fail('reproduce.py lost its completeness check: on a sparse clone the censuses will '
+             'quietly count fewer files and the difference will look like product drift', errors)
+    elif loop_at >= 0 and call_at > loop_at:
+        fail('reproduce.py checks clone completeness after the censuses, which is too late',
+             errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None

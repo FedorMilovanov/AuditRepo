@@ -9,11 +9,42 @@
 
 Код возврата — код последней упавшей команды, иначе 0.
 """
+import json
 import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+
+def check_clone_is_complete(root, ref):
+    """Отказ, если клон неполный.
+
+    Переписи ходят по всему дереву: ценз мёртвых исходников, отпечатки, покрытие. На
+    разряженном клоне (sparse checkout) они не падают — они молча считают меньше файлов,
+    и разница выглядит как дрейф продукта. Именно так однажды вышло «свидетелей 189
+    вместо 192»: три файла просто не были выкачаны.
+    """
+    drift = json.loads((HERE / 'product-main-drift.json').read_text(encoding='utf-8'))
+    expected = None
+    for key, cp in drift.items():
+        if not key.startswith('checkpoint') or not isinstance(cp, dict):
+            continue
+        if cp.get('product_main') == ref:
+            expected = (cp.get('tree') or {}).get('current_blobs')
+    if not expected:
+        return 0
+    out = subprocess.run(['git', '-C', str(root), 'ls-files'], capture_output=True, text=True)
+    if out.returncode:
+        print(f'   не смог перечислить файлы клона: {out.stderr.strip()[:120]}')
+        return 1
+    actual = len([l for l in out.stdout.splitlines() if l.strip()])
+    if actual != expected:
+        print(f'   ОТКАЗ: в клоне {actual} файлов, у продукта на {ref} — {expected}.')
+        print('   Неполный клон (sparse) уменьшает знаменатели, и разница выглядит как дрейф.')
+        return 1
+    print(f'   клон полный: {actual} файлов, как у продукта на {ref}')
+    return 0
 
 
 def run(args, note):
@@ -38,6 +69,7 @@ def main() -> int:
         (['locator-sweep.py'], 'locator всех строк приёмки'),
         (['route-coverage.py'], 'покрытие 16 маршрутов'),
         (['recount-lang-16.py'], 'ценз языка частей'),
+        (['lang-script-split.py'], 'разбивка неразмеченного по письменности'),
         (['recount-author-meta.py'], 'ценз роли автора'),
         (['dead-sources.py'], 'мёртвые исходники'),
         (['file-fingerprints.py'], 'отпечатки цитируемых файлов'),
@@ -45,6 +77,9 @@ def main() -> int:
         (['verify-evidence.py'], 'самопроверка пакета'),
     ]
     failed = []
+    if check_clone_is_complete(root, ref):
+        print('\n=== ИТОГ: клон неполный, переписи не запускались')
+        return 1
     for args, note in steps:
         if not (HERE / args[0]).is_file():
             print(f'=== {note}: файла {args[0]} нет')

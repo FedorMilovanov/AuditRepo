@@ -365,6 +365,22 @@ def mut_promise_uncovered(dest):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
+
+def mut_lang_split_total(dest):
+    path = dest / 'evidence' / 'lang-script-split.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['totals']['untagged'] = data['totals']['untagged_greek']
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+
+def mut_reproduce_no_guard(dest):
+    path = dest / 'evidence' / 'reproduce.py'
+    text = path.read_text(encoding='utf-8')
+    text = text.replace('if check_clone_is_complete(root, ref):', 'if False:', 1)
+    path.write_text(text, encoding='utf-8')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -402,6 +418,8 @@ CASES = [
     ('разброс времени чтения расходится с цензом', mut_rt_spread, 'the census measured'),
     ('классификация оснований потеряла строку', mut_claim_basis_gap, 'does not classify'),
     ('реестр обещаний не покрывает обещанную строку', mut_promise_uncovered, 'the product\'s own promises'),
+    ('разбивка языковых прогонов расходится с цензом', mut_lang_split_total, 'the census measured'),
+    ('из воспроизведения убрана проверка полноты клона', mut_reproduce_no_guard, 'completeness check'),
     ('MASTER отсутствует', mut_master_missing, 'MASTER_BUG_MATRIX.md'),
     ('файл предложения отсутствует', mut_proposal_missing, 'master-row-text.md'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),
