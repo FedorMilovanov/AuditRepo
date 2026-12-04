@@ -32,11 +32,19 @@ def scan(root):
         if not hits:
             continue
         rel = str(p.relative_to(root))
+        stem = p.stem
+        importers = 0
+        if kind := ('layout' if '/layouts/' in rel else None):
+            for q in (root / 'src').rglob('*.astro'):
+                if q != p and f'{stem}' in q.read_text(encoding='utf-8', errors='replace') \
+                        and f'layouts/{stem}' in q.read_text(encoding='utf-8', errors='replace'):
+                    importers += 1
         kind = ('layout' if '/layouts/' in rel else
                 'page' if '/pages/' in rel else 'component')
         rows.append({
             'file': rel,
             'kind': kind,
+            'imported_by': importers if kind == 'layout' else None,
             'occurrences': len(hits),
             'has_role': all(ROLE.search(h) for h in hits),
             'values': [h.strip()[:60] for h in hits],

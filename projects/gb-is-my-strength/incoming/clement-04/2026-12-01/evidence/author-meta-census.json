@@ -27,6 +27,7 @@
   {
    "file": "src/components/about/AboutArticle.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": false,
    "values": [
@@ -36,6 +37,7 @@
   {
    "file": "src/components/article-pilots/antisovetov/AntisovetovBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -45,6 +47,7 @@
   {
    "file": "src/components/article-pilots/apostasy-series/ApostasySeriesArticlePage.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": false,
    "values": [
@@ -54,6 +57,7 @@
   {
    "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -63,6 +67,7 @@
   {
    "file": "src/components/article-pilots/diotrophes/DiotrophesDraft.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -72,6 +77,7 @@
   {
    "file": "src/components/article-pilots/genesis6/Genesis6ArticlePage.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": false,
    "values": [
@@ -81,6 +87,7 @@
   {
    "file": "src/components/article-pilots/hermenevtika/HermenevtikaBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": false,
    "values": [
@@ -90,6 +97,7 @@
   {
    "file": "src/components/article-pilots/kak-hranit/KakHranitBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -99,6 +107,7 @@
   {
    "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -108,6 +117,7 @@
   {
    "file": "src/components/article-pilots/kod-da-vinchi/KodDaVinchiPagefindMeta.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": false,
    "values": [
@@ -117,6 +127,7 @@
   {
    "file": "src/components/article-pilots/krajne/KrajneBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -126,6 +137,7 @@
   {
    "file": "src/components/article-pilots/myslennaya/MyslennayaBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -135,6 +147,7 @@
   {
    "file": "src/components/article-pilots/ne-v-odinochku/NeVOdinochkuBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -144,6 +157,7 @@
   {
    "file": "src/components/article-pilots/novoe-serdce/NovoeSerdceBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -153,6 +167,7 @@
   {
    "file": "src/components/article-pilots/osvobozhdennoe/OsvobozhdennoeBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -162,6 +177,7 @@
   {
    "file": "src/components/article-pilots/pastor-series/PastorSeriesArticlePage.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": false,
    "values": [
@@ -171,6 +187,7 @@
   {
    "file": "src/components/article-pilots/religioznoe/ReligioznoeBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -180,6 +197,7 @@
   {
    "file": "src/components/article-pilots/rimlyanam7/Rimlyanam7Body.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -189,6 +207,7 @@
   {
    "file": "src/components/article-pilots/serdce-hrista/SerdceHristaBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -198,6 +217,7 @@
   {
    "file": "src/components/article-pilots/serdce-iduh/SerdceIDuhBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -207,6 +227,7 @@
   {
    "file": "src/components/article-pilots/serdce-iskushenie/SerdceIskushenieBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -216,6 +237,7 @@
   {
    "file": "src/components/article-pilots/serdce-skorb/SerdceSkorbBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -225,6 +247,7 @@
   {
    "file": "src/components/article-pilots/serdce-sokrovishche/SerdceSokrovishcheBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -234,6 +257,7 @@
   {
    "file": "src/components/article-pilots/serdce-spravochnik/SerdceSpravochnikBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -243,6 +267,7 @@
   {
    "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -252,6 +277,7 @@
   {
    "file": "src/components/article-pilots/serdce-yazyk/SerdceYazykBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -261,6 +287,7 @@
   {
    "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -270,6 +297,7 @@
   {
    "file": "src/components/article-pilots/sovest/SovestBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -279,6 +307,7 @@
   {
    "file": "src/components/article-pilots/starye-dorozhki/StaryeDorozhkiBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -288,6 +317,7 @@
   {
    "file": "src/components/article-pilots/strah-bozhij/StrahBozhijBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -297,6 +327,7 @@
   {
    "file": "src/components/article-pilots/svoboda-vo-hriste/SvobodaVoHristeBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -306,6 +337,7 @@
   {
    "file": "src/components/article-pilots/teen-series/TeenSeriesArticlePage.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": false,
    "values": [
@@ -315,6 +347,7 @@
   {
    "file": "src/components/article-pilots/tma-na-serdce/TmaNaSerdceBody.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -324,6 +357,7 @@
   {
    "file": "src/components/nagornaya/chast-1/NagornayaChast1MainShell.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -333,6 +367,7 @@
   {
    "file": "src/components/nagornaya/chast-2/NagornayaChast2MainShell.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -342,6 +377,7 @@
   {
    "file": "src/components/nagornaya/chast-3/NagornayaChast3MainShell.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -351,6 +387,7 @@
   {
    "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -360,6 +397,7 @@
   {
    "file": "src/components/nagornaya/chast-5/NagornayaChast5MainShell.astro",
    "kind": "component",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": true,
    "values": [
@@ -369,6 +407,7 @@
   {
    "file": "src/layouts/ArticleLayout.astro",
    "kind": "layout",
+   "imported_by": 2,
    "occurrences": 1,
    "has_role": false,
    "values": [
@@ -378,6 +417,7 @@
   {
    "file": "src/layouts/SeriesArticleLayout.astro",
    "kind": "layout",
+   "imported_by": 0,
    "occurrences": 1,
    "has_role": false,
    "values": [
@@ -387,6 +427,7 @@
   {
    "file": "src/pages/articles/lot-i-sodom/index.astro",
    "kind": "page",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": false,
    "values": [
@@ -396,6 +437,7 @@
   {
    "file": "src/pages/otstupniki/index.astro",
    "kind": "page",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": false,
    "values": [
@@ -405,6 +447,7 @@
   {
    "file": "src/pages/podrostok-za-kadrom/index.astro",
    "kind": "page",
+   "imported_by": null,
    "occurrences": 1,
    "has_role": false,
    "values": [
@@ -412,5 +455,9 @@
    ]
   }
  ],
- "method": "атрибут, а не литерал имени: шаблоны с переменной тоже считаются"
+ "method": "атрибут, а не литерал имени: шаблоны с переменной тоже считаются",
+ "dead_layouts": [
+  "src/layouts/SeriesArticleLayout.astro"
+ ],
+ "live_surfaces_note": "из 12 файлов без роли один шаблон мёртв (SeriesArticleLayout.astro не импортируется ни одной страницей), один — страница об авторе; читаемые поверхности дают 10 файлов, причём ArticleLayout.astro тиражирует мета-тег на 2 маршрута"
 }

@@ -477,6 +477,9 @@ def check_handoff_matches_evidence(errors):
         am = json.loads(am_path.read_text(encoding='utf-8'))
         rows_tbl = json.loads((HERE / 'admission-table.json').read_text(encoding='utf-8'))['rows']
         row = next((x for x in rows_tbl if x['id'] == 'C4-13'), None)
+        if am.get('dead_layouts') is None:
+            fail('author-meta-census.json: no `dead_layouts` field, so a template that no '
+                 'page imports is counted as a surface the reader sees', errors)
         if row is None:
             fail('admission table has no C4-13 row', errors)
         else:
