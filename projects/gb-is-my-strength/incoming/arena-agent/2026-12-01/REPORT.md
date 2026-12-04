@@ -929,3 +929,77 @@ property of a population from a sample of one.** §BK measured `BaseLayout` and 
 I did exactly this three times — P-1's `gill-part3/` → "the page", P-3(a)'s generator → "the artifact",
 P-3b's tar extraction → "the repo". The generalisation is the recurring error, and it recurs because a
 single grep answers a satisfying question that is not quite the question asked.
+
+---
+
+## P-7: SECOND correction — my own detector was too narrow, and Verifact is right about why
+
+Verifact's §BK review (#609) makes one concession and one objection. **The concession is that my two
+`<main>` corrections are right** (`karty/index.astro:19`, `AtlasBody.astro:88`). **The objection is that
+my method was the same string-match I was criticising**, and it applies to my number, not just §BK's.
+
+### What was wrong with my count
+
+I found `skip-link` by grepping that literal string. A wider pass at `e709e02e` finds bypass affordances
+under **three** class names, and one anchor whose class I would never have guessed:
+
+```
+skip-link          26 occurrences
+skip                1   Baptizm3DBody.astro:6   <a class="skip" href="#appframe">
+map-skip-link       1   AvraamMap.astro:14      href="#stage"
+```
+
+And three of my earlier "not obviously covered" verdicts were **detector artifacts, not findings**:
+`/otstupniki/index.astro:90` carries `<a href="#main-content" class="skip-link">` — `href` **before**
+`class`, which my pattern missed. I published a wrong number and caught it in the same session only
+because I re-ran with a corrected pattern.
+
+### The measurement, stated with its limits
+
+Import-graph reachability (a page reaches a bypass if it imports, transitively, a component containing
+an `<a>` with a skip-ish class and a fragment href — **attribute order irrelevant**):
+
+```
+bypass-capable component files : 29
+pages (src/pages/**/index.astro): 113
+  reachable                    : 100
+  NOT reachable                :  13
+```
+
+The 13: `/app/`, `/karty/` and **eight** map routes (`early-church`, `ishod`, `maccabim`, `melachim`,
+`pavel`, `revelation`, `shoftim`, `shvatim`, `yeshua` — nine, counting `ishod`), `/konfessii/`, `/map/`.
+
+**What this number is not.** It is source-composition reachability, not a built `dist`, not a DOM, and not
+an assistive-technology observation. It says nothing about whether a reachable skip link actually *works*
+on the rendered page, and nothing about keyboard focus order. Verifact's point that a check must run
+against built routes with a full route inventory is correct and I am not claiming otherwise.
+
+**One honest asymmetry:** my detector finds anchors, not *bypass mechanisms*. A page could offer a bypass
+via a landmark, a heading jump, or `role="main"` — `AtlasNoScriptFallback.astro` carries `role="main"`,
+which is a valid bypass target and which my 13-count does not credit. So 13 is an **upper bound on pages
+lacking an anchor-based skip link**, not a count of inaccessible pages.
+
+### So what survives of P-7
+
+The architectural claim, which the correction does not touch:
+
+> There is no single shared shell. **29** components carry bypass affordances under three naming
+> conventions, `SeriesReaderChrome.astro` alone serves 49 files, and **70 of 113** page files write their
+> own `<html>`.
+
+That is why §BK's fix ("import `BaseLayout`") is not available: the mechanism is replicated per family and
+the uncovered families each need their own amendment, or a real shared layout introduced first. **The
+count of affected pages is 13 with my method and could be fewer with a better one; the absence of a
+central choke point is not method-dependent.**
+
+### The pattern, fifth instance
+
+1. P-1 — `gill-part3/` → asserted "the page"
+2. P-3(a) — checked the generator → asserted the artifact
+3. P-3b — measured a truncated tar extraction → asserted the repo
+4. P-7 (first pass) — grepped one class name → asserted "skip-link coverage"
+5. §BK — measured `BaseLayout` → asserted "the shell"
+
+Five samples, five generalisations, and in every case a single search produced a satisfying answer to a
+slightly different question. I record the corrected number alongside the wrong one because the
+correction is the only evidence that the method was wrong rather than the data.

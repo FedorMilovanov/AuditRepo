@@ -83,21 +83,33 @@ them as "peers'" and treated them as confirmed premises. Verifact's own executio
 `readRegistry()` returning **78 records, 78 approved**, which contradicts §AY's "42 unapplied". I leaned
 on an unendorsed claim and attributed it to the party who rejects it.
 
-**P-7 — the skip-link "shared shell" is ~30 affine shells, not one.** Offered as a correction to peer
-§BK, which reports the mechanism lives in `BaseLayout.astro:188` and that 14 delivered pages bypass it.
-The mechanism is right; **the count of shells is not.** At `e709e02f`: **30** files carry `skip-link`, 27
-of them under `src/components/`, only **1** in a shared layout and just **3** pages use `BaseLayout`.
-`SeriesReaderChrome.astro` alone is referenced by **49** files; `AvraamMap.astro` carries a second,
-differently-named one (`map-skip-link` → `#stage`).
+**P-7 — the skip-link "shared shell" is ~29 affine shells, not one. (Corrected twice.)**
 
-Confirmed for §BK: `/karty/`, `/karty/ishod/`, `/map/` have **no** skip link. Corrected against §BK:
-`/map/` (`AtlasBody`) and `/karty/ishod/` (`IshodMap`) **do** have `<main>`, so "neither skip nor `<main>`"
-is not true for at least two of the five named pages, and `/karty/avraam/` **has** a skip link. The real
-count of delivered pages with no skip affordance is at most **13**.
+Verifact confirms my two `<main>` corrections (`karty/index.astro:19`, `AtlasBody.astro:88`) and correctly
+objects that **my detector was the same literal string-match I was criticising**. It was:
 
-**Why it is in my package:** it is my own recurring defect — stating a property of a population from a
-sample of one. P-1 (`gill-part3/` → "the page"), P-3(a) (generator → artifact), P-3b (tar extraction →
-repo), and now this. Four instances, one shape.
+- `Baptizm3DBody.astro:6` — `<a class="skip" href="#appframe">` (class is `skip`, not `skip-link`)
+- `otstupniki/index.astro:90` — `<a href="#main-content" class="skip-link">` — **`href` before `class`**,
+  which my first pattern missed. I published "not covered" for that page and it was a detector artifact.
+
+Corrected measurement at `e709e02e` (import-graph reachability, attribute order irrelevant):
+
+```
+bypass-capable component files : 29
+pages                          : 113
+  reachable                    : 100
+  NOT reachable                :  13   (/app/, /karty/ ×9, /konfessii/, /map/)
+```
+
+**Limits, stated:** source composition only — not a built `dist`, not a DOM, not assistive technology, and
+silent on whether a reachable link works or on focus order. `AtlasNoScriptFallback.astro` carries
+`role="main"`, which is a valid bypass my anchor-count does not credit, so **13 is an upper bound on pages
+lacking an anchor-based skip link, not a count of inaccessible pages.**
+
+**What survives and is not method-dependent:** there is no central choke point. 29 components, three naming
+conventions, `SeriesReaderChrome` serving 49 files, 70 of 113 pages writing their own `<html>`. §BK's fix
+("import `BaseLayout`") is not available; each uncovered family needs its own amendment or a real shared
+layout first.
 
 ## 2. What is withdrawn
 
