@@ -64,5 +64,29 @@
   "observation": "3 of the 7 pages plus the materials listing use the surname alone, while / uses the full Николя Пасьелло.",
   "consequence": "A reader searching the full name meets it in one form, in its only incorrect version, on /."
  },
- "fix_direction": "Derive MARQUEE_CHEFS from categories.ts (which already holds name+id for every chef) instead of hand-maintaining a parallel array, and put title only on the non-aria-hidden track."
+ "fix_direction": "Derive MARQUEE_CHEFS from categories.ts (which already holds name+id for every chef) instead of hand-maintaining a parallel array, and put title only on the non-aria-hidden track.",
+ "live_recheck_2026_12_04": {
+  "why": "Four peer waves have run over both products and none adjudicated MS-06. Re-checked at the current live School main rather than leaving it as a single-witness row from 2026-12-02.",
+  "anchor_still_live": "api.github.com Milovi_School commits/main -> 9a0b52e6bcfd, committed 2026-11-28, message 'fix(indexnow): recover baseline after interrupted deployment'. Identical to the audited anchor: no drift in six days.",
+  "source_census": "grep -rn over src/ for both spellings: Пасьелло -> exactly 1 hit, src/components/Hero.tsx:47. Пачелло -> 54 hits. So the defect is one line, and the file that contains it contains nothing else of the kind.",
+  "built_output": "the wrong spelling reaches the artifact: 2 files contain it (dist/index.html and dist/_astro/HomeApp.Cthyz7d0.js), and 4 raw occurrences in dist/index.html = 2 marquee tracks x (button text + title attribute).",
+  "runtime_census_at_1440x900_on_the_BUILT_home_page": {
+   "buttons_matching_either_spelling": 3,
+   "rendered_visible": 3,
+   "distinct_texts": [
+    "Николя Пасьелло",
+    "NP / Николя Пачелло (4)"
+   ],
+   "distinct_titles": [
+    "Перейти к материалам — Николя Пасьелло",
+    null
+   ],
+   "rects": "two marquee buttons at y=890 with width 150 and height 15 (off the 1440 viewport horizontally, x=1882 and x=4126 - a scrolling track), one category card at y=3721 measuring 232x24",
+   "reading": "the wrong spelling appears twice in the marquee (once per track: one focusable, one aria-hidden with tabindex -1) and BOTH carry the title attribute; the correct spelling appears once on a category card further down the page. So a visitor to / meets the incorrect name in visible text and in a title, while the only correct instance on the page is below the fold."
+  },
+  "what_this_confirms": "my published visible_counts for / (wrong 2, right 1) and the 87-vs-2 aggregate both reproduce. Nothing in the row changes.",
+  "what_it_adds": "the two sub-facts hold under live re-measurement: the aria-hidden track still passes the title (so the misspelling is available twice in the accessible-name space), and the marquee is the only place on / where the surname appears at all before the category card.",
+  "note_for_whoever_fixes_it": "the fix is one line in one file (derive the marquee array from categories.ts, or correct the literal), and after it the two sub-facts disappear with it - title should go on the non-aria-hidden track only.",
+  "independent_verification": "still none - four peer waves, zero adjudication of MS-06. This is a second measurement by the same witness, not a second witness."
+ }
 }
