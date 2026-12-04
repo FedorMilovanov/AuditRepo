@@ -1,0 +1,142 @@
+{
+ "meta": {
+  "probe": "wave24-ablate.mjs",
+  "base": "http://localhost:8080",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "generated": "2026-12-04T02:30:56.066Z",
+  "settleMs": 2500
+ },
+ "cells": [
+  {
+   "id": "A-disable-mc2026-on-/",
+   "route": "/",
+   "mutatedSheets": 1,
+   "before": {
+    "dialog": {
+     "top": 374,
+     "bottom": 844,
+     "h": 470
+    },
+    "padding": [
+     "48px",
+     "48px"
+    ],
+    "tag": "SECTION",
+    "deny": {
+     "top": 687,
+     "bottom": 737,
+     "h": 50
+    },
+    "denyLabel": "Без аналитики",
+    "hit700": "BUTTON.mc-consent-button",
+    "consentOpen": true,
+    "animsPage": 28,
+    "animsInDialog": 0,
+    "dialogTransitionProps": "transform, opacity"
+   },
+   "after": {
+    "dialog": {
+     "top": 420,
+     "bottom": 844,
+     "h": 424
+    },
+    "padding": [
+     "30px",
+     "20px"
+    ],
+    "tag": "SECTION",
+    "deny": {
+     "top": 715,
+     "bottom": 765,
+     "h": 50
+    },
+    "denyLabel": "Без аналитики",
+    "hit700": "SECTION.mc-consent-dialog",
+    "consentOpen": true,
+    "animsPage": 45,
+    "animsInDialog": 0,
+    "dialogTransitionProps": "transform, opacity"
+   },
+   "tapAfterMutation": {
+    "consentOpenBefore": true,
+    "consentOpenAfter": true,
+    "dismissed": false
+   },
+   "error": null,
+   "assert": {
+    "mutationTookEffect": true,
+    "boxShrankTo424": true,
+    "paddingBackToBase": true,
+    "denyMovedDown": true,
+    "tapNoLongerDismisses": true,
+    "noAnimationInsideDialog": true,
+    "hitFlippedFromButtonToSection": true
+   }
+  },
+  {
+   "id": "B-inject-section-rule-on-/bento-torty/",
+   "route": "/bento-torty/",
+   "injected": 1,
+   "before": {
+    "dialog": {
+     "top": 411,
+     "bottom": 844,
+     "h": 433
+    },
+    "padding": [
+     "30px",
+     "20px"
+    ],
+    "tag": "SECTION",
+    "deny": {
+     "top": 717,
+     "bottom": 765,
+     "h": 48
+    },
+    "denyLabel": "Без аналитики",
+    "hit700": "SECTION.mc-consent-dialog",
+    "consentOpen": true,
+    "animsPage": 0,
+    "animsInDialog": 0,
+    "dialogTransitionProps": "transform, opacity"
+   },
+   "after": {
+    "dialog": {
+     "top": 365,
+     "bottom": 844,
+     "h": 479
+    },
+    "padding": [
+     "48px",
+     "48px"
+    ],
+    "tag": "SECTION",
+    "deny": {
+     "top": 689,
+     "bottom": 737,
+     "h": 48
+    },
+    "denyLabel": "Без аналитики",
+    "hit700": "BUTTON.mc-consent-button",
+    "consentOpen": true,
+    "animsPage": 0,
+    "animsInDialog": 0,
+    "dialogTransitionProps": "transform, opacity"
+   },
+   "error": null,
+   "assert": {
+    "injectionPresent": true,
+    "paddingBecame48": true,
+    "boxGrew": true,
+    "denyMovedUp": true,
+    "elementIsSection": true,
+    "noAnimationInsideDialog": true,
+    "hitFlippedFromSectionToButton": true,
+    "grewByExactly46": true
+   }
+  }
+ ]
+}
