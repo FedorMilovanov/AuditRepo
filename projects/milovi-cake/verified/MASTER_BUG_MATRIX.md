@@ -6,19 +6,21 @@
 
 | Field | Value |
 |---|---:|
-| Active work units | **2** |
-| Direct current defects | **1** |
+| Active work units | **3** |
+| Direct current defects | **2** |
 | Verified necessary improvements | **0** |
 | Narrowed residuals | **1** |
 | System verification lanes | **0** |
 | Owner decisions | **0** |
 | Closed/stale/duplicate/absorbed rows in MASTER | **0** |
 
-## CURRENT DEFECTS — 1
+## CURRENT DEFECTS — 2
 
 | ID | Current problem | Boundary | Evidence |
 |---|---|---|---|
-| `MC-CATALOG-ATTR-ESCAPE-001` | Product `Пирожное "Павлова"` is interpolated unescaped into catalog `alt` and prev/next `aria-label` attributes: on `/` and all 14 suburb routes, three image alts and two arrow names truncate, and five stray `Павлова""` attributes appear per route. Visible `h3` stays correct. | Keep the repair in Product `js/main.js` attribute construction (`renderCatalog()` / `switchBentoTab()`): escape attribute values or build DOM safely, preserve visible copy/cart/Telegram/images, and add an attribute-integrity regression guard. Static first-party data means accessibility/DOM integrity, not demonstrated XSS. Product PR `#200` is merged as current `main@025b9b2` and did not repair the sink; exact current-head DOM and CDP AX probes reproduce the defect. | [`verification 2026-12-02`](../verification/2026-12-02-sable-current-head/REPORT.md), [`intake`](../incoming/SABLE/2026-12-02/REPORT.md) |
+| `MC-CATALOG-ATTR-ESCAPE-001` | Product `Пирожное "Павлова"` is interpolated unescaped into catalog `alt` and prev/next `aria-label` attributes: on `/` and all 14 suburb routes, three image alts and two arrow names truncate, and five stray `Павлова""` attributes appear per route. Visible `h3` stays correct. | Keep the repair in Product `js/main.js` attribute construction (`renderCatalog()` is the currently manifest sink; `switchBentoTab()` is a latent sibling sink with the current quote-free `Макси Бенто` variant): escape attribute values or build DOM safely, preserve visible copy/cart/Telegram/images, and add an attribute-integrity regression guard. Static first-party data means accessibility/DOM integrity, not demonstrated XSS. Product PR `#200` is merged as current `main@025b9b2` and did not repair the sink; exact current-head DOM and CDP AX probes reproduce the defect. | [`verification 2026-12-02`](../verification/2026-12-02-sable-current-head/REPORT.md), [`intake`](../incoming/SABLE/2026-12-02/REPORT.md) |
+
+| `MC-CART-CAPACITY-AUTHORITY-001` | Calculator `CAKE_CONFIGS` caps biscuit at 10 kg and 3D at 15 kg, while `cartQuantityMax()` allows 20 kg for weight-based products; the `maxiVariant` 5 kg arm does not apply to the sole piece-based maxi product. PROBIT and ANVIL independently exercised the cart through 20 kg and handoff; LATTICE and MAX SOLO corroborated the source. | Reconcile the business cap across calculator, catalogue, persisted cart, quantity controls and handoff under one product/configuration authority; do not silently select a new business limit or discard existing orders. Cover kg and piece families. Verify actual user flow, boundary values and existing over-cap entries. | [Merged synthesis, addenda 1–2](../verification/2026-12-03-lattice-wave-synthesis/REPORT.md); [current Product source at 209ca4b7](https://github.com/FedorMilovanov/Milovi_Cake/blob/209ca4b7f2663ad3bed0322a53629d1471f06380/js/main.js#L349), [cart cap](https://github.com/FedorMilovanov/Milovi_Cake/blob/209ca4b7f2663ad3bed0322a53629d1471f06380/js/main.js#L671) |
 
 ## VERIFIED NECESSARY IMPROVEMENTS — 0
 
@@ -42,6 +44,8 @@
 |---|---|
 
 ## Current disposition
+
+2026-12-04 MAX SOLO: exact Product `209ca4b7f2663ad3bed0322a53629d1471f06380` source confirms both current catalogue attribute interpolation and the calculator/cart capacity divergence. [PROBIT W22](https://github.com/FedorMilovanov/AuditRepo/pull/651) independently reports the same 45/30/75/15 catalogue census and bounds the second sink as latent; MAX source inspection corroborates the mechanism, not a new browser run. Capacity is admitted from merged LATTICE synthesis addenda 1–2 and current source; no new Product mutation, runtime or live certification. The mobile performance residual remains open.
 
 The 2026-12-02 SABLE current-head pass at Product `025b9b241c0d51156157f54f7f65320918dc7179` (merged PR `#200`) admits one bounded direct defect, `MC-CATALOG-ATTR-ESCAPE-001`. Evidence is clean-checkout local rendered DOM and independent CDP accessibility-tree names on `/` and all 14 suburb catalogs plus exact source (45 truncated image alts/names, 30 truncated arrow names, 75 malformed attributes, 15 correct headings). Exact-current Pages deployment `8234699753` and CI live-release/transport-smoke succeeded for `025b9b2`; SABLE's direct production fetch failed, so production rendered DOM remains unobserved. The owner reports TBT improvement from PR `#200` but explicitly keeps `#100` open for LCP/field-p75 acceptance; SABLE's raw A/B artifact remains unread after three download failures.
 
