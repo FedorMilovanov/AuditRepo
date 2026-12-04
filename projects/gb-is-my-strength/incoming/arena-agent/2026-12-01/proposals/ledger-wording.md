@@ -135,8 +135,45 @@ These are **proposals**; admission, arithmetic and terminal disposition belong t
 
 ## P-6 — observations for the work queue (no row proposed)
 
+> **READ THIS FIRST — the finding this section is named for is WITHDRAWN (2026-12-04).** P-6's claim was
+> that applying §AY's 48 approvals installs 24 machine dates. **23 of the 48 decisions are re-encodings of
+> the instant already present** — `2026-07-12T00:00:00+03:00` and `2026-07-11T21:00:00.000Z` are one moment.
+> My "machine → machine" transitions were identity pairs: only 25 move the date, only 1 moves between two
+> round values. Retracted with it: the "safe subset of 24", and the claim that P-1's approved target is clean
+> because it is event-shaped. **Residual is an open question, not a finding** — 24 values sit on Moscow
+> midnight, and whether that is a placeholder, a date-only normalisation, or editorial intent is undetermined.
+>
+> **The five observations below are untouched by that withdrawal** and remain a queue. The banner is here
+> because this file previously published them under a heading with no marker, and because a correction in one
+> document does not propagate — the exact failure the 2026-12-04 sweep was run to fix.
+
 > 1. `scripts/diotrophes-wave12-release-contract.mjs:159,189` asserts `data-gbs2-total-min="102"` and `readingProgressTotalMin: 102`; neither literal exists in current source (`15`, `35`). The gate is path-filtered in `.github/workflows/diotrophes-wave12-release.yml`, so a stale assertion survives indefinitely.
 > 2. `scripts/gill-reading-time-canonical-audit.js` stale-literal denylist still lists `'Экзегеза и Троица · 8 мин'`, which is not the live form; the live form `⏱ 8 мин` is what the audit cannot see.
 > 3. `scripts/check-map-publication-status.js` accepts two statuses; `draft` (`karty/nachalo`) matches **neither** branch (`:44` `status === 'temporary-placeholder'`, `:63` `else if (status === 'ready')`) and therefore receives **no checks at all** — it does not fall through to `ready` semantics (corrected 2026-12-02T00:50Z).
 > 4. `llms.txt` lists 19 of 56 article routes with no dangling entries — a curated index, not a projection.
 > 5. Sitemap `lastmod` ≠ JSON-LD `dateModified` on 4 routes, all within one day. *(Corrected 2026-12-02T00:45Z: this line previously said "existing `GBS-SITEMAP-LASTMOD-UNOWNED` surface". **No such MASTER row exists** — 0 matches in `verified/MASTER_BUG_MATRIX.md`. The name came from a peer summary and I repeated it without checking the matrix.)*
+
+---
+
+## P-7 — a constraint on how the §BL bypass cluster gets fixed (no row proposed)
+
+> **Not a finding, and not a count.** Added 2026-12-04: this section was missing entirely, even though P-7
+> is the item that most changes what a fixer can do. Three corrections were needed to get here.
+>
+> **What survives, and is what the ledger needs:**
+>
+> 1. **There is no central choke point.** ~29 components carry bypass affordances under three class names
+>    (`skip`, `skip-link`, `map-skip-link`); `SeriesReaderChrome` alone serves 46–49 files; 70 of 113 page
+>    files write their own `<html>`.
+> 2. **Therefore "just import `BaseLayout`" is not available.** It presumes a layout to import into; the
+>    mechanism is replicated per family. A fix must either introduce the choke point or touch each family.
+> 3. **The affected set is a small stable cluster** — `/app/`, `/karty/` and its nine map routes,
+>    `/konfessii/`, `/map/` — **13 or 14 depending on method**. Never 100/113.
+>
+> **What was wrong three times, so do not re-publish it as a number:** §BL reports **99 with / 14 without**
+> over the same 113 routes; two of my own passes give **100 / 13**. One route differs and **I could not
+> identify it by inspection**. Also unresolvable by my method: conditional components — `SeriesReaderChrome`
+> has **4 conditional users** among 46–49 (Apostasy `:58,:180`; Teen `:58,:183`) — and my passes do not
+> render Astro.
+>
+> Not claimed at any point: any built-DOM, live-browser, or assistive-technology fact.
