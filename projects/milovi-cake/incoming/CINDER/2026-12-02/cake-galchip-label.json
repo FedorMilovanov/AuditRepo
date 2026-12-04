@@ -147,5 +147,21 @@
     ],
     "verdict": "Unlike School, these are NOT mere decoration mismatches. No inflected form of the visible label appears in the name, so a user saying 'Вся галерея' does not match any of the three. The impact sentence already in the package ('a speech-input user saying the visible label cannot activate the link by name') is therefore accurate for Cake, and it should not be softened for symmetry with School.",
     "asymmetryWorthRecording": "The same WCAG criterion produces two different severities in this ecosystem: School fails containment on decoration and word form, Cake fails it with the visible words genuinely absent. A single class-level fix still covers both, but a reader comparing the two packages should see why one is described as technical and the other as functional."
+  },
+  "fixViability": {
+    "addedAt": "2026-12-02, on reading the three builders in js/mc-2026.js at 025b9b24",
+    "question": "The package recommends 'drop the aria-label and let the visible text be the name'. Does that actually work at each of the three call sites?",
+    "evidence": {
+      "instance1_chip": "js/mc-2026.js:1102-1109 builds `a.vstrip-galchip` with innerHTML '<span>Вся галерея</span>' + ARROW_SVG, then sets aria-label. ARROW_SVG is defined at :321 with aria-hidden='true'.",
+      "instance2_viewer_mobile": "js/mc-2026.js:818 builds `a.vview-gallery` with aria-label 'Открыть всю галерею' and content '<span>Вся галерея</span>' + ARROW_SVG.",
+      "instance3_viewer_desktop": "js/mc-2026.js:463 builds the same link with aria-label 'Перейти во всю галерею работ' and content GALLERY_SVG + '<span>Вся галерея работ</span>' + ARROW_SVG; GALLERY_SVG carries aria-hidden='true' at :697."
+    },
+    "answer": {
+      "instances1and2": "YES — dropping the aria-label yields the name 'Вся галерея'. Both decorative SVGs are aria-hidden, so they contribute nothing. This is the clean fix and it is two deletions.",
+      "instance3": "NO, not cleanly — this builder inserts GALLERY_SVG (an icon) before the text. With no aria-label the name becomes the visible text, which is still correct for SC 2.5.3, but the icon is semantically lost. That is acceptable here (it is decorative, aria-hidden already), so the deletion still works; the point is that the reviewer should expect the name to become exactly 'Вся галерея работ' and not something icon-derived.",
+      "alternative": "Front-loading instead of deleting — «Вся галерея — открыть все работы» — also satisfies containment and preserves the verb, at the cost of a longer spoken name. Both are valid; the package already lists both."
+    },
+    "whatWouldHaveBrokenTheAdvice": "If the arrow SVG were NOT aria-hidden, dropping the aria-label would have produced a name polluted by icon text and the advice would have been wrong. I checked: all three SVG constants used by these builders are aria-hidden='true' (:321, :697).",
+    "residualRisk": "The advice is verified for these three call sites only. A future fourth instance that embeds a non-hidden icon or additional visible text would need the same check before applying the pattern."
   }
 }

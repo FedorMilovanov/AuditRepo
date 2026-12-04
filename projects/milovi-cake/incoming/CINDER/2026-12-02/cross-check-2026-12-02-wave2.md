@@ -52,6 +52,8 @@ Scope and severity, stated narrowly:
 
 Minimal class-level fix — one pattern, not three patches: let the visible text be the accessible name (drop the `aria-label`), or front-load it, e.g. «Вся галерея — открыть все работы», «Вся галерея — открыть», «Вся галерея работ — перейти». Then add the static guard belt below so the fourth instance cannot appear silently.
 
+I checked that the deletion actually works at all three builders rather than assuming it. It does, and the reason is specific: every SVG constant these links embed is `aria-hidden="true"` (`ARROW_SVG` at `js/mc-2026.js:321`, `GALLERY_SVG` at `:697`), so removing the `aria-label` yields exactly the visible string as the name — «Вся галерея» at `:1102` and `:818`, «Вся галерея работ» at `:463`. Had the arrow been exposed, the deletion would have produced an icon-polluted name and this advice would have been wrong. Verified for these three call sites only; a future instance with a non-hidden icon needs the same check first. Recorded in `fixViability` in `cake-galchip-label.json`.
+
 ## Correction to CINDER's own earlier Cake method (important for evidence hygiene)
 
 The earlier Cake package (`projects/milovi-cake/incoming/CINDER/2026-12-02/axe-final-report.json`) did **not** include `label-content-name-mismatch`: that rule is tagged `experimental`, so `axe.run` skips it unless explicitly selected, and the earlier matrix used the default rule set. The rule's own tags never included `wcag21aa`, so even the School-style tag list would have missed it.
