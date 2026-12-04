@@ -539,6 +539,24 @@ def check_handoff_matches_evidence(errors):
                 fail(f'newest checkpoint says {hit} cited files were hit by the drift, the '
                      f'fingerprints say {len(ff.get("changed_since_previous") or [])}', errors)
 
+    ff2_path = HERE / 'file-fingerprints.json'
+    drift2_path = HERE / 'product-main-drift.json'
+    if ff2_path.is_file() and drift2_path.is_file():
+        ff2 = json.loads(ff2_path.read_text(encoding='utf-8'))
+        witness = {f['file'] for f in ff2.get('files', [])}
+        drift2 = json.loads(drift2_path.read_text(encoding='utf-8'))
+        for name, cp in sorted(drift2.items()):
+            if not name.startswith('checkpoint_') or not isinstance(cp, dict):
+                continue
+            hit = [p for p in (cp.get('changed_paths') or []) if p in witness]
+            if cp.get('witness_files') != len(witness):
+                fail(f'{name}: witness_files is {cp.get("witness_files")}, the witness set '
+                     f'has {len(witness)} files — the checkpoints count against different '
+                     f'denominators', errors)
+            if cp.get('witness_files_changed') != len(hit):
+                fail(f'{name}: witness_files_changed is {cp.get("witness_files_changed")}, '
+                     f'recounting the intersection gives {len(hit)} ({hit})', errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None

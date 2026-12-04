@@ -23,11 +23,6 @@
    "bytes": 17959
   },
   {
-   "file": "src/components/articles/ArticlesPageChrome.astro",
-   "sha1": "10aa0b14c8bb",
-   "bytes": 13472
-  },
-  {
    "file": "src/components/baptisty-rossii/BaptistyRossiiBody.astro",
    "sha1": "ead6073d9192",
    "bytes": 22286
@@ -108,11 +103,6 @@
    "bytes": 36256
   },
   {
-   "file": "src/components/home/HomePageChrome.astro",
-   "sha1": "87072db23593",
-   "bytes": 23992
-  },
-  {
    "file": "src/components/journal/JournalLanding.astro",
    "sha1": "c455f8decf6e",
    "bytes": 6557
@@ -181,26 +171,6 @@
    "file": "src/components/nagornaya/chast-4/NagornayaChast4PageChrome.astro",
    "sha1": "0cf968a1abe6",
    "bytes": 17757
-  },
-  {
-   "file": "src/components/nagornaya/chast-4/NagornayaChast4PageFooter.astro",
-   "sha1": "b9d2ac8c3c18",
-   "bytes": 444
-  },
-  {
-   "file": "src/components/nagornaya/chast-4/NagornayaChast4PageHead.astro",
-   "sha1": "1f9d7c1e9f91",
-   "bytes": 33320
-  },
-  {
-   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionI.astro",
-   "sha1": "ea7731fc575b",
-   "bytes": 14551
-  },
-  {
-   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionII.astro",
-   "sha1": "bb7735625fb4",
-   "bytes": 6684
   },
   {
    "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionSummary.astro",
@@ -928,11 +898,6 @@
    "bytes": 32350
   },
   {
-   "file": "src/components/journal/journalEditorial.css",
-   "sha1": "d101f5b94b6e",
-   "bytes": 37458
-  },
-  {
    "file": "src/components/article-pilots/lot/lotQuiz.ts",
    "sha1": "17a0034a7753",
    "bytes": 9680
@@ -951,11 +916,6 @@
    "file": "src/content/articles/nesovershennyy-chelovek-v-nesovershennoy-cerkvi.mdx",
    "sha1": "9844ea1beee6",
    "bytes": 35111
-  },
-  {
-   "file": "src/components/journal/newsLanding.css",
-   "sha1": "5611861da7fb",
-   "bytes": 8708
   },
   {
    "file": "src/content/articles/otreklis-ot-hrista-istoriya-cerkvi.mdx",
@@ -1003,20 +963,13 @@
    "bytes": 98231
   }
  ],
- "cited_files": 200,
+ "cited_files": 192,
  "missing": [
   "Body.astro",
   "PASS2_PROBE.json",
   "PASS4_CONTRACT_PROBE.json",
   "PASS7_SELF_REVIEW_PROBE.json",
   "SCRIPTURE_SEARCH_PROBE.json",
-  "home-design-audit-pro.mjs",
-  "journal-editorial-browser.mjs",
-  "journal-print-pdf-test.py",
-  "journal-print-pdf.py",
-  "journal-print-semantic-pagination.py",
-  "print-pagination-contract.mjs",
-  "site.css",
   "validate_audit_repo.py"
  ],
  "changed_since_previous": [

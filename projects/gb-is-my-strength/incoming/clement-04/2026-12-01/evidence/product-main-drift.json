@@ -77,7 +77,7 @@
    "added": 2,
    "removed": 0
   },
-  "witness_files": 23,
+  "witness_files": 192,
   "witness_files_changed": 0,
   "changed_paths": [
    ".github/workflows/deploy-candidate-contract.yml",
@@ -103,7 +103,9 @@
    "scripts/live-mobile-print-pdf-scope.sh"
   ],
   "conclusion": "every witness file is byte-identical at the audit anchor and at current product main; locators and line numbers stay valid without re-anchoring, and re-anchoring is a bookkeeping statement, not a re-measurement",
-  "sequence": 1
+  "sequence": 1,
+  "witness_files_legacy": 23,
+  "witness_changed_paths": []
  },
  "checkpoint_2026_12_02_b": {
   "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
@@ -152,9 +154,11 @@
    "added": 2,
    "removed": 0
   },
-  "witness_files": 26,
+  "witness_files": 192,
   "witness_files_changed": 0,
-  "sequence": 2
+  "sequence": 2,
+  "witness_files_legacy": 26,
+  "witness_changed_paths": []
  },
  "checkpoint_2026_12_02_c": {
   "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
@@ -168,7 +172,7 @@
    "added": 2,
    "removed": 0
   },
-  "witness_files": 26,
+  "witness_files": 192,
   "witness_files_changed": 0,
   "changed_paths": [
    ".github/workflows/deploy-candidate-contract.yml",
@@ -203,7 +207,9 @@
    "failures": 0
   },
   "conclusion": "main продвинулся ещё на один коммит (workflow tts-reader-polish); ни один свидетель не изменился, перелокализация 31/31 на новом коммите",
-  "sequence": 3
+  "sequence": 3,
+  "witness_files_legacy": 26,
+  "witness_changed_paths": []
  },
  "checkpoint_2026_12_02_d": {
   "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
@@ -217,7 +223,7 @@
    "added": 2,
    "removed": 0
   },
-  "witness_files": 26,
+  "witness_files": 192,
   "witness_files_changed": 0,
   "changed_paths": [
    ".github/workflows/deploy-candidate-contract.yml",
@@ -255,7 +261,9 @@
   },
   "newest_change": "src/components/journal/journalEditorial.css",
   "conclusion": "десятый коммит снова вне моих свидетелей; перелокализация на новом коммите даёт тот же набор файл:строка",
-  "sequence": 4
+  "sequence": 4,
+  "witness_files_legacy": 26,
+  "witness_changed_paths": []
  },
  "checkpoint_2026_12_02_e": {
   "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
@@ -269,7 +277,7 @@
    "added": 1,
    "removed": 0
   },
-  "witness_files": 26,
+  "witness_files": 192,
   "witness_files_changed": 0,
   "changed_paths": [
    ".github/workflows/journal-g3-history-publication-qa.yml",
@@ -289,7 +297,9 @@
   },
   "newest_change": "scripts/journal-print-semantic-pagination.py",
   "conclusion": "коммит снова вне моих свидетелей: правка журнальной вёрстки и печатной пагинации; маркеров редакции по-прежнему 15 (13 в мёртвом дубле, 2 в живом файле), патч применяется чисто",
-  "sequence": 5
+  "sequence": 5,
+  "witness_files_legacy": 26,
+  "witness_changed_paths": []
  },
  "checkpoint_2026_12_02_f": {
   "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
@@ -303,7 +313,7 @@
    "added": 0,
    "removed": 0
   },
-  "witness_files": 200,
+  "witness_files": 192,
   "witness_files_changed": 1,
   "witness_changed_paths": [
    "src/components/journal/G3Dossier.astro"
@@ -344,6 +354,14 @@
    "result": "clean"
   },
   "conclusion": "первый чекпойнт, где свидетель действительно задет: изменён файл цитаты, номер строки переехал, утверждение выдержало",
-  "sequence": 6
+  "sequence": 6,
+  "witness_files_legacy": 200
+ },
+ "witness_metric": {
+  "note": "метрика «свидетелей» унифицирована в ревизии 90: свидетель — файл, который цитирует доказательство (таблица приёмки, JSONL находок, цензы, отпечатки строк), но не примечание о дрейфе",
+  "why": "первая версия file-fingerprints.py считала свидетелями все файлы, упомянутые где угодно в пакете, включая сам раздел о дрейфе, который называет изменённые файлы по построению. По такой метрике дрейф «попадал в свидетеля» сам собой: у чекпойнтов 1–5 набегало 2–4 попадания, которых в доказательстве нет",
+  "witness_set": 192,
+  "checkpoints_recomputed": "все чекпойнты пересчитаны по одному множеству: 0,0,0,0,0,1",
+  "legacy": "прежние числа (23/26) считались по более узкому множеству — только `file` из JSONL находок"
  }
 }

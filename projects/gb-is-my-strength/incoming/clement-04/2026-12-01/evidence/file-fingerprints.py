@@ -25,10 +25,25 @@ OWN = {p.name for p in HERE.iterdir() if p.is_file()} | {
     p.name for p in (HERE.parent / 'proposals').iterdir() if p.is_file()}
 
 
+# Файлы, которые цитирует **доказательство**, а не примечание о дрейфе.
+# `product-main-drift.json` и отчёты называют изменённые файлы по построению: если
+# включить их в свидетели, каждый дрейф «попадает в свидетеля» сам собой, и метрика
+# перестаёт что-либо значить. Первая версия этого скрипта так и сделала.
+WITNESS_SOURCES = {
+    'admission-table.json', 'scripture-and-copy-findings.jsonl', 'row-line-verification.json',
+    'row-locator-verification.json', 'citation-recheck.json', 'lang-of-parts-census.json',
+    'lang-of-parts-census-16.json', 'reading-time-census.json', 'author-meta-census.json',
+    'claim-markers.json', 'marker-widening.json', 'duplicate-sources.json',
+    'gate-softness.json', 'peer-reconciliation.json', 'locator-recheck.json',
+    'reproducibility.json', 'article-like-census-and-groups.json',
+    'russyn-corpus-mixed-script.json', 'patch-applies.json', 'line-fingerprints.json',
+}
+
+
 def cited_names():
     names = set()
     for path in list(HERE.glob('*.json')) + list(HERE.glob('*.jsonl')):
-        if path.name in {'file-fingerprints.json', 'line-fingerprints.json'}:
+        if path.name not in WITNESS_SOURCES:
             continue
         text = path.read_text(encoding='utf-8', errors='replace')
         for m in NAME.findall(text):
