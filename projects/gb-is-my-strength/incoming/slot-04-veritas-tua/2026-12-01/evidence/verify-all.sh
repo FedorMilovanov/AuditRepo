@@ -716,6 +716,22 @@ if have_product; then
     fi
 fi
 
+# 47. §BO: audit-pro's G57 (imageDimensionsCLSGuard) tests only whether width and
+#     height are PRESENT — `if (hasW && hasH) continue` — and never opens the file
+#     the img points at. On the 52 delivered astro pages 128 <img> carry both
+#     attributes and resolve to a local file: 51 state the real pixel size, 77 do
+#     not, across 16 routes, and G57 reports zero offenders either way. All 77 sit
+#     in a box whose CSS owns the geometry, so no visible shift follows today —
+#     the arm counts that state separately instead of inflating it.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/declared-size-never-compared-to-file.py") >"$OUT" 2>&1; then
+        pass "declared-size-never-compared-to-file (51 truthful / 77 unrenderable / 0 naked; G57 sees neither)"
+    else
+        fail "declared-size-never-compared-to-file (the presence-vs-truth split changed — re-read before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

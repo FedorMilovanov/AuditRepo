@@ -3976,3 +3976,72 @@ BN8. REPRODUCE. evidence/alt-in-data-checked-for-two-series.txt; gate 46.
 STATUS: verify-all.sh 48/48 PASS, 0 skipped — checks 27 §AU, 28 §AV, 29 §AW,
 30 §AX, 31 §AY, 32 §AZ, 33 §BA, 34 §BB, 35 §BC, 36 §BD, 37 §BE, 38 §BF, 39 §BG,
 40 §BH, 41 §BI, 42 §BJ, 43 §BK, 44 §BL, 45 §BM, 46 §BN. Product b3b054c31.
+
+§BO — THE GATE ASKS WHETHER A SIZE IS PRESENT, NEVER WHETHER IT IS TRUE
+=======================================================================
+
+BO1. THE RULE. scripts/audit-pro.js:2741 imageDimensionsCLSGuard. Title
+     promises «explicit width AND height (CLS prevention)». The whole check:
+       const hasW = /\bwidth\s*=/.test(attrs);
+       const hasH = /\bheight\s*=/.test(attrs);
+       if (hasW && hasH) continue;
+     The file the img points at is never opened (no naturalWidth / imageSize /
+     source-asset read anywhere in the rule body). «Explicit» is satisfied by
+     any two integers.
+
+BO2. MEASURED on the delivered astro pages (the 52 with shadows, same set §BM
+     covers):
+       <img> with width+height resolving to a local file : 128
+       declared size == real pixels                       :  51  (40%)
+       declared size != real pixels                       :  77  (60%), 16 routes
+       G57 offenders among the 51 truthful                :   0
+       G57 offenders among the 77 untruthful              :   0
+     One verdict for two incompatible sets.
+
+BO3. LARGEST DISAGREEMENT. hermenevtika-preview.webp declared 400x136 (2.94:1),
+     file is 400x400 (1:1) — aspect off 194%. ieremia-cover.jpg 400x136 vs
+     1360x768 (66%). og-dzhon-gill-* 600x315 vs 600x316/315/337/338.
+
+BO4. THE HONEST LIMIT — MEASURED, NOT ASSUMED. All 77 sit inside a container
+     whose CSS owns the geometry (.h-article-thumb, .related-articles__img-wrap
+     {height:136px}, .gbs2-hero, .article-img img{height:auto},
+     .h-featured-img-wrap img{height:100%;object-fit:cover}). No visible shift
+     follows today: the declared pair acts as a pre-CSS aspect-ratio hint and
+     CSS overrides it. Three states, counted separately:
+       truthful     51 — the size is right
+       unrenderable 77 — the size is wrong but CSS owns the box, no shift
+       naked         0 — the size is wrong and nothing fixes the box
+     Naked = 0, measured, not assumed: control D requires it to be zero
+     explicitly and fails the gate the moment one appears.
+
+BO5. FORM 42. G57 belongs to the family of §BI (legacyIsAuthoritative —
+     condition gone false) and §BJ (policed value as proof) but has its own
+     shape: the predicate answers a different question than the title claims.
+     Title: «precise dimensions prevent layout shift». Predicate: «two numbers
+     are present in the tag». The whole check lives in that gap. Not a weakened
+     rule — a rule about another property, wearing the name of the needed one.
+
+BO6. SECOND INDEPENDENT RESULT OF THE SAME ARM — the asset convention is sound.
+     All 205 files with a -NNNw.webp suffix really are exactly NNN pixels wide.
+     So the mismatches cannot be blamed on lying suffixes: the source of truth
+     (the filename) is exact, and what is wrong is the number typed into the tag
+     by hand. Checked as control A — if the convention breaks, the gate fails.
+
+BO7. WHAT THIS IS NOT. Not a claim the 77 images are broken or that a user sees
+     distortion — they render correctly, CSS saves them. Not a claim that a CLS
+     problem exists. The defect is in the CHECK: it cannot tell truth from
+     fiction and reports success either way. And not a complaint about the
+     -NNNw convention — it is measured as exact.
+
+BO8. REPRODUCE. evidence/declared-size-never-compared-to-file.txt; gate 47.
+     Reads pixels from WebP (VP8/VP8X/VP8L), PNG (IHDR), JPEG (SOF) headers with
+     no dependencies; resolves src relative to the route (browser semantics —
+     my first, naive parser erred here: it expected a leading '/' and missed all
+     13 relative paths). Controls: A 205/205 -NNNw names true; B G57's predicate
+     quoted from the product, file never opened; C both sets non-empty (51/77);
+     D «naked» measured and 0; E measured files reachable and carrying those
+     pixels. Mutations: claim G57 opens the file -> exit 1 (B); claim every size
+     is truthful -> exit 1 (C); break the name convention -> exit 1 (A).
+
+STATUS: verify-all.sh 49/49 PASS, 0 skipped — checks 27 §AU … 45 §BM, 46 §BN,
+47 §BO. Product b3b054c31.
