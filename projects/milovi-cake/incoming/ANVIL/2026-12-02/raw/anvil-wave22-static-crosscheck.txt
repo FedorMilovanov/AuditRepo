@@ -3,8 +3,8 @@
 S0  PROVENANCE, ANCHORS AND METHOD
 ==============================================================================
   package directory           : /home/user/AuditRepo/projects/milovi-cake/incoming/ANVIL/2026-12-02
-  AuditRepo HEAD              : 292a892728f94e91496c76a153cf2b20ab8b09e0
-  AuditRepo dirty files       : 39
+  AuditRepo HEAD              : dab3eff8803c02806654b54bf619fa65cf990041
+  AuditRepo dirty files       : 3
   Milovi_Cake checkout        : /tmp/mc (present)
     HEAD                      : 025b9b241c0d51156157f54f7f65320918dc7179
     dirty files               : 0
@@ -54,6 +54,7 @@ S0  PROVENANCE, ANCHORS AND METHOD
     wave22-scroll.mjs             3417 B  sha256:2f0128a7ab837afe  -> anvil-w22-scroll.json
     wave22-smooth.mjs             3685 B  sha256:c3dfc332556e08e8  -> anvil-w22-smooth.json
     wave22-suppressor.mjs         5583 B  sha256:fc055be9d2b6b9de  -> anvil-w22-suppressor.json
+    wave22-theme.mjs              7292 B  sha256:6c0aa5f7d60fa9ac  -> anvil-w22-theme.json
     wave22-why.mjs                7048 B  sha256:1f30118a1cf5ccce  -> anvil-w22-why.json
 
   witnesses committed here (raw/anvil-w22-*.json):
@@ -74,6 +75,7 @@ S0  PROVENANCE, ANCHORS AND METHOD
     anvil-w22-scroll.json                 41676 B  rows=30   probe=wave22-scroll
     anvil-w22-smooth.json                  4784 B  rows=4    probe=wave22-smooth
     anvil-w22-suppressor.json             12054 B  rows=7    probe=wave22-suppressor
+    anvil-w22-theme.json                  15789 B  rows=2    probe=wave22-theme
     anvil-w22-why.json                    22511 B  rows=6    probe=wave22-why
 
 ==============================================================================
@@ -599,6 +601,49 @@ S5  WHY /prigorody/ DIFFERS - THREE HYPOTHESES, EACH TESTED
     D0-D2, whose wheel is the first gesture in a fresh context.
   [PASS] S5.17 the two witnesses agree, on every route they both cover, about which routes dismiss at (195,700) ablate covers ['/gallery/', '/otzyvy/', '/prigorody/', '/prigorody/murino/']; post-dismissal there ['/prigorody/', '/prigorody/murino/']; the dismiss witness (8 routes) puts the deny button under (195,700) on ['/', '/prigorody/', '/prigorody/murino/'], of which ['/'] are outside the ablate sample
 
+  THE LAST MARKUP DIFFERENCE BETWEEN THE SPLIT PAIR, ABLATED IN BOTH DIRECTIONS
+  (anvil-w22-theme.json). Reading SOURCE for a different reason - PROBIT wave 16b's
+  theme-source candidate - exposed a difference an earlier witness had already recorded at
+  runtime without anyone noticing what it was:
+      prigorody/index.html:2   <html lang="ru" style="background:#f5f0e8;color-scheme:light">
+  /prigorody/ hard-codes an inline style attribute ON THE ROOT ELEMENT; /prigorody/murino/
+  and / carry none, which is exactly the htmlInline difference in anvil-w22-suppressor.json
+  and anvil-w22-ablate.json. Two independent routes test it: R cells mutate the attribute at
+  runtime (remove / background only / color-scheme only / both), W cells serve a rewritten
+  document (attribute deleted from the markup, or added to the sibling's) with a
+  byte-identical rewrite control. The wheel is always the FIRST gesture in a fresh context,
+  because a tap near the dialog can dismiss the wall and silently invalidate later cells -
+  the defect that damaged anvil-w22-ablate.json. Each cell also records the computed
+  color-scheme, so a mutation that failed to apply cannot pass as an ablation.
+    cell                                        wheel   finger PageDown   lock computed cs    root inline style
+    /prigorody/
+      R0 as shipped                                 0        0     612   Y->Y light          "background:#f5f0e8;color-scheme:light
+      R1 root style attribute REMOVED               0        0     612   Y->Y light dark     ""
+      R2 background only                            0        0     612   Y->Y light dark     "background:#f5f0e8"
+      R3 color-scheme only                          0        0     612   Y->Y light          "color-scheme:light"
+      R4 both (as /prigorody/ ships)                0        0     612   Y->Y light          "background:#f5f0e8;color-scheme:light
+      W0 rewrite CONTROL (byte-identical)           0        0     612   Y->Y light          "background:#f5f0e8;color-scheme:light  served {"origBytes": 24071, "servedBytes": 24071, "changed": false, "rootStyleInServed": "background:#f5f0e8;color-scheme:light"}
+      W1 root style attribute DELETED from the      0        0     612   Y->Y light dark     ""  served {"origBytes": 24071, "servedBytes": 24025, "changed": true, "rootStyleInServed": "(none)"}
+      W2 root style attribute ADDED to the mar      0        0     612   Y->Y light          "background:#f5f0e8;color-scheme:light  served {"origBytes": 24071, "servedBytes": 24071, "changed": false, "rootStyleInServed": "background:#f5f0e8;color-scheme:light"}
+    /prigorody/murino/
+      R0 as shipped                               600 non-zero     598   Y->Y light dark     ""
+      R1 root style attribute REMOVED             600 non-zero     598   Y->Y light dark     ""
+      R2 background only                          600 non-zero     598   Y->Y light dark     "background:#f5f0e8"
+      R3 color-scheme only                        600 non-zero     598   Y->Y light          "color-scheme:light"
+      R4 both (as /prigorody/ ships)              600 non-zero     598   Y->Y light          "background:#f5f0e8;color-scheme:light
+      W0 rewrite CONTROL (byte-identical)         600 non-zero     598   Y->Y light dark     ""  served {"origBytes": 113713, "servedBytes": 113713, "changed": false, "rootStyleInServed": "(none)"}
+      W1 root style attribute DELETED from the    600 non-zero     598   Y->Y light dark     ""  served {"origBytes": 113713, "servedBytes": 113713, "changed": false, "rootStyleInServed": "(none)"}
+      W2 root style attribute ADDED to the mar    600 non-zero     598   Y->Y light          "background:#f5f0e8;color-scheme:light  served {"origBytes": 113713, "servedBytes": 113759, "changed": true, "rootStyleInServed": "background:#f5f0e8;color-scheme:light"}
+  [PASS] S5.22 removing the root inline style from /prigorody/ changes nothing, at runtime AND in the served markup htmlInline empty in both, wheel 0 / finger 0 / PageDown 612 unchanged; markup rewrite served 24025 B vs 24071 B
+  [PASS] S5.23 giving the free sibling that exact attribute changes nothing either the mutation DID apply (computed color-scheme light dark -> light) and the wheel stayed 600
+  [PASS] S5.24 neither declaration alone is the cause, and both rewrite controls are inert 3 cells on the blocked route at wheel 0, 3 on the free route at 600, both W0 controls byte-identical
+    read: the root inline style attribute is NOT the discriminator. With this the audit-level
+    candidate list is exhausted - js/main.js, the overlay, computed overflow, the runtime rule
+    set, overscroll-behavior-y, the inline capture-phase listeners, the mc-fast-init block and
+    the root inline style are all excluded, each with the mutation's effect verified in the
+    same cell. What remains measured is the bound in S5.8-S5.11; attributing it further needs
+    a product-side markup bisect of the five hold-outs, which is not ANVIL's to run.
+
 ==============================================================================
 S6  WHAT A FINGER DOES TO THE CONSENT DECISION ITSELF
 ==============================================================================
@@ -888,5 +933,5 @@ S9  LIMITS OF THIS WAVE, AND HOW TO REPRODUCE IT
   focusables.colPE none, focusTestSettled.shown true.
 
 ==============================================================================
-ASSERTION SUMMARY: 111 passed, 0 failed, 111 total
+ASSERTION SUMMARY: 114 passed, 0 failed, 114 total
 ==============================================================================

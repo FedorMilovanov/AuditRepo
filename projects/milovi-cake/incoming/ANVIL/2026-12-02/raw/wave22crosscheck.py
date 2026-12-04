@@ -149,7 +149,7 @@ def d(x):
 W = {}
 for name in ["instrument", "scroll", "lock", "holdout", "why", "keys", "clean",
              "suppressor", "cascade", "flip", "school", "dock", "focus", "smooth",
-             "position", "ablate", "dismiss"]:
+             "position", "ablate", "dismiss", "theme"]:
     W[name] = load("anvil-w22-%s.json" % name)
 
 # =========================================================================
@@ -1017,6 +1017,73 @@ if ab:
              "deny button under (195,700) on %s, of which %s are outside the ablate sample" % (
                  sorted(abl_routes), sorted({pp for pp, _ in bad}), sorted(dis_denied),
                  sorted(dis_denied - abl_routes)))
+
+th = W.get("theme")
+if th:
+    p()
+    p("  THE LAST MARKUP DIFFERENCE BETWEEN THE SPLIT PAIR, ABLATED IN BOTH DIRECTIONS")
+    p("  (anvil-w22-theme.json). Reading SOURCE for a different reason - PROBIT wave 16b's")
+    p("  theme-source candidate - exposed a difference an earlier witness had already recorded at")
+    p("  runtime without anyone noticing what it was:")
+    p("      prigorody/index.html:2   <html lang=\"ru\" style=\"background:#f5f0e8;color-scheme:light\">")
+    p("  /prigorody/ hard-codes an inline style attribute ON THE ROOT ELEMENT; /prigorody/murino/")
+    p("  and / carry none, which is exactly the htmlInline difference in anvil-w22-suppressor.json")
+    p("  and anvil-w22-ablate.json. Two independent routes test it: R cells mutate the attribute at")
+    p("  runtime (remove / background only / color-scheme only / both), W cells serve a rewritten")
+    p("  document (attribute deleted from the markup, or added to the sibling's) with a")
+    p("  byte-identical rewrite control. The wheel is always the FIRST gesture in a fresh context,")
+    p("  because a tap near the dialog can dismiss the wall and silently invalidate later cells -")
+    p("  the defect that damaged anvil-w22-ablate.json. Each cell also records the computed")
+    p("  color-scheme, so a mutation that failed to apply cannot pass as an ablation.")
+    p("    %-42s %6s %8s %7s %6s %-14s %s" % (
+        "cell", "wheel", "finger", "PageDown", "lock", "computed cs", "root inline style"))
+    for r in th["rows"]:
+        p("    %s" % r["path"])
+        for c in r["cells"]:
+            b = c.get("before") or {}
+            p("      %-40s %6s %8s %7s %6s %-14s %s%s%s" % (
+                c["label"][:40], c.get("wheel"),
+                "non-zero" if c.get("fingerNonZero") else "0", c.get("pageDown"),
+                ("%s->%s" % ("Y" if c.get("lockedBefore") else "n",
+                             "Y" if c.get("lockedAfter") else "n")),
+                b.get("htmlCs"), json.dumps(b.get("htmlInline"))[:38],
+                ("  served " + json.dumps(c["served"])) if c.get("served") else "",
+                ("  ERR " + c["error"]) if c.get("error") else ""))
+    pg = next(r for r in th["rows"] if r["path"] == "/prigorody/")
+    mu = next(r for r in th["rows"] if r["path"] == "/prigorody/murino/")
+    asrt("S5.22 removing the root inline style from /prigorody/ changes nothing, at runtime AND "
+         "in the served markup",
+         all(c["wheel"] == 0 and c["fingerNonZero"] is False and c["pageDown"] == 612
+             for c in pg["cells"] if c["label"].startswith(("R1", "W1")))
+         and {(c.get("before") or {}).get("htmlInline")
+              for c in pg["cells"] if c["label"].startswith(("R1", "W1"))} == {""},
+         "htmlInline empty in both, wheel 0 / finger 0 / PageDown 612 unchanged; "
+         "markup rewrite served %s B vs %s B" % (
+             next(c["served"]["servedBytes"] for c in pg["cells"] if c["label"].startswith("W1")),
+             next(c["served"]["origBytes"] for c in pg["cells"] if c["label"].startswith("W1"))))
+    asrt("S5.23 giving the free sibling that exact attribute changes nothing either",
+         all(c["wheel"] == 600 and c["fingerNonZero"] is True and c["pageDown"] == 598
+             for c in mu["cells"] if c["label"].startswith("R4") or c["label"].startswith("W2"))
+         and next((c.get("before") or {}).get("htmlCs") for c in mu["cells"]
+                  if c["label"].startswith("R4")) == "light"
+         and next((c.get("before") or {}).get("htmlCs") for c in mu["cells"]
+                  if c["label"].startswith("R0")) == "light dark",
+         "the mutation DID apply (computed color-scheme light dark -> light) and the wheel stayed 600")
+    asrt("S5.24 neither declaration alone is the cause, and both rewrite controls are inert",
+         all(c["wheel"] == 0 for c in pg["cells"] if c["label"].startswith(("R2", "R3", "W0")))
+         and all(c["wheel"] == 600 for c in mu["cells"] if c["label"].startswith(("R2", "R3", "W0")))
+         and all(c["served"]["changed"] is False for c in
+                 [x for r in th["rows"] for x in r["cells"] if x["label"].startswith("W0")]),
+         "%d cells on the blocked route at wheel 0, %d on the free route at 600, both W0 controls "
+         "byte-identical" % (
+             sum(1 for c in pg["cells"] if c["label"].startswith(("R2", "R3", "W0"))),
+             sum(1 for c in mu["cells"] if c["label"].startswith(("R2", "R3", "W0")))))
+    p("    read: the root inline style attribute is NOT the discriminator. With this the audit-level")
+    p("    candidate list is exhausted - js/main.js, the overlay, computed overflow, the runtime rule")
+    p("    set, overscroll-behavior-y, the inline capture-phase listeners, the mc-fast-init block and")
+    p("    the root inline style are all excluded, each with the mutation's effect verified in the")
+    p("    same cell. What remains measured is the bound in S5.8-S5.11; attributing it further needs")
+    p("    a product-side markup bisect of the five hold-outs, which is not ANVIL's to run.")
 
 # =========================================================================
 head("S6  WHAT A FINGER DOES TO THE CONSENT DECISION ITSELF")

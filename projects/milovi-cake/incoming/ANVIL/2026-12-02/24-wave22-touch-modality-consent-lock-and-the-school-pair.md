@@ -10,13 +10,13 @@
   (30 `index.html` routes) and served by a local static server on `:8080`.
 - School anchor measured: `9a0b52e6bcfda5635694b83cf2ec88150b7901e6` (`FedorMilovanov/Milovi_School`,
   `main`), checkout clean, `dist/` built (172 `.html`, 169 pages) and served on `:8081`.
-- Machine-readable cross-check: `raw/anvil-wave22-static-crosscheck.txt` (**892 lines**, S0–S9). Every
+- Machine-readable cross-check: `raw/anvil-wave22-static-crosscheck.txt` (**937 lines**, S0–S9). Every
   figure quoted below is computed at run time by `raw/wave22crosscheck.py` from the two checkouts, the two
   built artifacts, the wave-22 witnesses **and ANVIL's own doc `20`**, which it re-reads at run time so the
-  reconciliation in §5.4 cannot drift from the text it corrects — **111 assertions, 111 passed, 0 failed**,
+  reconciliation in §5.4 cannot drift from the text it corrects — **114 assertions, 114 passed, 0 failed**,
   and the artifact is byte-identical on a second run.
-- Witnesses added this wave: **18 JSONs** (17 witnesses + the School route sample) and **18 probe files**
-  (the shared `raw/wave22-lib.mjs` plus 17 probes). `raw/` is now 194 files.
+- Witnesses added this wave: **19 JSONs** (18 witnesses + the School route sample) and **19 probe files**
+  (the shared `raw/wave22-lib.mjs` plus 18 probes). `raw/` is now 196 files.
 - Tooling: Chromium via `playwright-core` `^153.0.0`-era `@sparticuz/chromium` `^153.0.0` and
   `playwright-core` `^1.59.1` (versions read from the harness's own `package.json`), mobile emulation
   `390×844`, `isMobile + hasTouch`, and **real CDP input events** (`Input.dispatchTouchEvent`,
@@ -40,7 +40,7 @@ measures the same questions with a finger, on both sites, and then follows whate
 | 2 | «Touch scrolling was not measured (headless wheel and keyboard only … finger and wheel may diverge)» | ANVIL `comments/comment-on-CALIPER-MC-06-scroll-lock.md` §9 | **closed, and the divergence it feared does not exist** — 25 routes leak under both modalities, 5 hold under both, 0 route separates | §4 |
 | 3 | «Touch modality was never measured on either site» | ANVIL `comments/comment-on-CALIPER-MS-03-modality-inversion-paired.md` §6 | **closed on both sites** — see rows 1–2 and §9 | §9, §10 |
 | 4 | CALIPER MC-06: the Cake consent lock fails | CALIPER `MC-06` | **confirmed and sharpened**: it fails on **25 of 30** routes under wheel *and* finger *and* (on 4 of the 5) the keyboard; it holds on **5**; the blocker is `body.mc-consent-open{overflow:hidden}` and nothing else; **dismissing the wall *is* the unlock** — there is no second mechanism | §4, §5, §7 |
-| 5 | ANVIL doc `20` §10 / REPORT §E item 10: «the only structural difference is the absence of `js/main.js`» | ANVIL's own | **REFUTED twice over** — injecting `main.js` into `/prigorody/` leaves it 0/0/612, and route-aborting `main.js` on `/` leaves it 600/726/598; the last remaining structural candidate (`prigorody/index.html:222-223` inline listeners and their `mc-fast-init` block) is now **ablated and is not the cause either** | §6 |
+| 5 | ANVIL doc `20` §10 / REPORT §E item 10: «the only structural difference is the absence of `js/main.js`» | ANVIL's own | **REFUTED, and the candidate list is now exhausted** — injecting `main.js` into `/prigorody/` leaves it 0/0/612 and route-aborting it on `/` leaves it 600/726/598; the route's unique inline listeners and their `mc-fast-init` block were **ablated in flight** with no change (§6.1); and so was the last markup difference between the pair, the root element's hard-coded `style="background:#f5f0e8;color-scheme:light"`, tested in both directions by runtime mutation *and* by rewriting the served document (§6.2) | §6 |
 | 6 | ANVIL wave 20: focus never enters `#calcRightCol` while the dock is veiled (80 Tab presses) | ANVIL's own, via doc `22` §14 | **WITHDRAWN — false negative caused by the probe's own cap.** The page has **301** focusables; the walk reaches the veiled column at press **#110**. A cap smaller than the population measures the cap, not the page | §8 |
 | 7 | W20-8: «scrolling never opens the dock-reveal gate» | ANVIL doc `22` §14 | **holds, and now holds for a finger too** — 7 real finger drags to `scrollY 3395` leave it veiled with 0/5 hit-test points, identical to 10 wheel steps and 6 PageDowns; **one** finger tap on `.calc-type-card` opens it (`shown=true`, `pointer-events:auto`, 4/5 hits) | §8 |
 | 8 | Doc `22` §14's CSS anchors `css/final-fixes.css:885` and `:888` | ANVIL's own | **both wrong at the audited revision** — those two lines are closing braces; the reveal rule is `:886-887` and the hiding block is `:889-892`. The BUILT file is one minified line, so line citations are meaningful only against SOURCE | §8, §11 |
@@ -290,7 +290,9 @@ computed `scroll-behavior` may be smooth** — and note that `window.scrollY` an
 
 ---
 
-## 6. The last untested structural difference, ablated
+## 6. The last two untested structural differences, ablated
+
+### 6.1 The inline capture-phase listeners and their `mc-fast-init` block
 
 With computed CSS, the rule set and `js/main.js` all excluded, one structural difference remained:
 `/prigorody/` is the only route in the measured sample whose inline script adds capture-phase one-shot
@@ -332,7 +334,48 @@ overlay, not computed overflow, not the runtime rule set, not the inline listene
 class. What remains measured and true is the boundary itself (§5.3): on `/prigorody/` the body's
 `overflow:hidden` reaches the viewport whatever the root does, and on the four others it does not.
 
-### 6.1 A disclosed defect in that witness, found by cross-reading two witnesses
+### 6.2 The last markup difference: the root element's inline `style` attribute
+
+Reading SOURCE for an unrelated reason — adjudicating PROBIT's new theme-source candidate (§12) — exposed a
+difference between the split pair that two earlier witnesses had already recorded at runtime without anyone
+noticing what it was:
+
+```html
+<html lang="ru" style="background:#f5f0e8;color-scheme:light">   <!-- prigorody/index.html:2 -->
+```
+
+`/prigorody/` hard-codes an inline style attribute **on the root element**; `/prigorody/murino/` and `/`
+carry none. That is exactly the `htmlInline` difference visible in `anvil-w22-suppressor.json`
+(`"background: rgb(245, 240, 232); color-scheme: light;"` versus `""`).
+
+`raw/wave22-theme.mjs` tests it in both directions and by two independent routes — runtime mutation, and
+rewriting the served document — with the wheel always the **first** gesture in a fresh context (because a tap
+near the dialog can dismiss the wall and silently invalidate every later cell: the defect that damaged
+`anvil-w22-ablate.json`, §6.3), and with the computed `color-scheme` recorded in the same cell so a mutation
+that failed to apply cannot pass as an ablation:
+
+| cell | `/prigorody/` wheel / finger / PageDown | its computed `color-scheme` | `/prigorody/murino/` wheel / finger / PageDown | its computed `color-scheme` |
+|---|---|---|---|---|
+| R0 as shipped | **0 / 0 / 612** | `light` | 600 / non-zero / 598 | `light dark` |
+| R1 root `style` attribute **removed** | **0 / 0 / 612** | `light dark` | 600 / non-zero / 598 | `light dark` |
+| R2 `background` only | **0 / 0 / 612** | `light dark` | 600 / non-zero / 598 | `light dark` |
+| R3 `color-scheme` only | **0 / 0 / 612** | `light` | 600 / non-zero / 598 | `light` |
+| R4 both (as `/prigorody/` ships) | **0 / 0 / 612** | `light` | 600 / non-zero / 598 | `light` |
+| W0 rewrite **control** (byte-identical) | **0 / 0 / 612** | `light` | 600 / non-zero / 598 | `light dark` |
+| W1 attribute **deleted from the markup** (24 071 → 24 025 B) | **0 / 0 / 612** | `light dark` | nothing to delete (113 713 B, unchanged) | `light dark` |
+| W2 attribute **added to the sibling's markup** (113 713 → 113 759 B) | already present, unchanged | `light` | 600 / non-zero / 598 | `light` |
+
+**Not the discriminator.** Removing it from the blocked route changes nothing, at runtime and in the served
+markup; adding it to the free sibling changes nothing either, and the mutation demonstrably applied (its
+computed `color-scheme` flips `light dark → light`). Neither declaration alone matters.
+
+With this, the audit-level candidate list is **exhausted**: `js/main.js`, the overlay, computed overflow, the
+runtime CSSOM rule set, `overscroll-behavior-y`, the inline capture-phase listeners, the `mc-fast-init`
+block and the root inline style attribute are each excluded, with the mutation's effect verified in the same
+cell every time. What remains is the bound of §5.3, and attributing the split further needs a product-side
+markup bisect of the five hold-outs — which is not ANVIL's to run.
+
+### 6.3 A disclosed defect in that witness, found by cross-reading two witnesses
 
 The ablation probe's own step sequence taps `(195,700)` between the wheel and the PageDown. On
 `/prigorody/` and `/prigorody/murino/` that coordinate lands on `[data-choice="denied"]`, **which
@@ -510,9 +553,9 @@ rendering the default as `is-selected`; on School: nothing in this wave's scope.
 
 ## 11. Cross-check artifact map
 
-`raw/anvil-wave22-static-crosscheck.txt` (892 lines) is generated by `raw/wave22crosscheck.py`, which reads
+`raw/anvil-wave22-static-crosscheck.txt` (937 lines) is generated by `raw/wave22crosscheck.py`, which reads
 the two checkouts, the two built artifacts, the witnesses and ANVIL's own doc `20` at run time.
-**111 assertions, 111 passed.**
+**114 assertions, 114 passed.**
 
 | section | content |
 |---|---|
@@ -521,7 +564,7 @@ the two checkouts, the two built artifacts, the witnesses and ANVIL's own doc `2
 | S2 | Cake, consent granted: 30 routes, finger versus wheel, the `dockIdle` set |
 | S3 | Cake, wall open: 25/5, divergence 0, the 30-route invariants, `scrollTo` behaviour |
 | S4 | the five hold-outs and the split route; the keyboard chronology; the smooth-scroll artifact; **position/gesture-count/hit-target** separation |
-| S5 | why `/prigorody/` differs: `main.js` refuted, the rule census, the flip matrix, the withdrawn `overscroll-behavior` attribution and the doc-`20` reconciliation, the **ablation**, both witness defects disclosed, and the static anchors (incl. the two doc-22 corrections) |
+| S5 | why `/prigorody/` differs: `main.js` refuted, the rule census, the flip matrix, the withdrawn `overscroll-behavior` attribution and the doc-`20` reconciliation, **two ablations** (the inline listeners + `mc-fast-init`; the root inline `style` attribute in both directions), both witness defects disclosed, and the static anchors (incl. the two doc-22 corrections) — S5.1–S5.24 |
 | S6 | what a finger does to the consent decision: fail-closed default, `is-selected`, backdrop dismissal, the layout-only 3-vs-5 split, dismissal *is* the unlock |
 | S7 | School: route census, banner geometry, `aria-modal`, the no-lock finding, divergence 0, the 10 decision cells |
 | S8 | W20-8 re-measured by finger, the 301-focusable walk, the `#calcCollapsedBar` asymmetry, anchor verification |
@@ -534,11 +577,74 @@ re-run). Re-run a probe: `cd` to the package directory and
 
 ---
 
-## 12. What this wave does not prove
+## 12. Peer intake that landed while this wave was in flight
+
+PR `#647` merged into `origin/main` during wave 22 (base `292a8927` → `c6103921`): **PROBIT waves 16–19**
+(`WAVE16-guest-model.md`, `WAVE16b-theme-sources.md`, `WAVE17-verification.md`, `WAVE18-owner-gates.md`,
+`WAVE19-offline-navigation.md`, five censuses, two screenshots) and **LATTICE synthesis addendum 4**. ANVIL
+merged it before committing and scanned all five PROBIT files for overlap. Dispositions:
+
+1. **WAVE19 §1 is an independent second witness for ANVIL's W21-5.** Offline, any uncached route returns
+   HTTP 200 with the *home document* under the requested URL. ANVIL measured it with
+   `context.setOffline(true)` across six navigations including two routes that do not exist (doc `23`);
+   PROBIT measured it on a localhost secure context on 2 of 2 uncached routes, names the same line (the fetch
+   handler's `caches.match('/')` fallback) and proposes the same fix shape (a dedicated `OFFLINE_URL` added
+   to `PRECACHE`). LATTICE addendum 3 registered W21-5/W21-6 as candidates «pending the matrix writer»; the
+   substitution defect now has **two independent witnesses**, which is the admission shape LATTICE itself used
+   for `guest-model` in addendum 4. ANVIL recommends admission and contests nothing in the peer's version.
+2. **WAVE19 §0's runtime cache name belongs to the stale anchor.** It reports
+   `milovi-cake-v2026.11.16-r192 → 24 entries` at anchor `025b9b24`; ANVIL's runtime census at that same
+   anchor (`anvil-w21-swcache.json`) records
+   `milovi-cake-v2026.11.16-r195-jshe5da0d5c4539-csh6f7f642d2515`, 24 entries, 1 147 815 B. `r192` is
+   `c02678ae`'s value and the `-jsh…-csh…` suffix is appended by the build (`transformSw`) — the same slip
+   ANVIL corrected in PROBIT's wave 13 §3 and LATTICE addendum 3 item 2 recorded. The entry **count** agrees,
+   and neither of WAVE19's two defects depends on the name.
+3. **WAVE19 §2's «`PRECACHE` holds 24 entries and only 5 images» is confirmed** against ANVIL's independent
+   runtime census — the same five and no others: `/img/head_mobile.avif`, `/img/head_desktop.avif`,
+   `/img/head_mobile.webp`, `/img/head_desktop.webp`, `/favicon.svg`. Its fix recommendation #2 (precache
+   `hero-poster-cake.webp`) is also the fix ANVIL's W21-4 reached from a different measurement (239 146 B,
+   20.8 % of the store is hero art a mobile viewport never requests, while the mobile LCP poster is absent
+   from `PRECACHE`). Two lanes, one fix.
+4. **WAVE16b's theme-source candidate acquires an incidental runtime witness here.** Its head-bootstrap half —
+   `data-theme` from `localStorage['mc_theme']` with a hard `else 'light'` (`index.html:10-12`), against
+   `theme-color` metas that follow the OS media query (`index.html:42-43`) — is visible in the SOURCE ANVIL
+   read for §6.2, and ANVIL's ablation witness records the runtime consequence on `/prigorody/`: computed
+   `color-scheme: light` where the sibling computes `light dark`, plus the root's inline `background`. This
+   does **not** adjudicate the row — ANVIL measured neither the four OS × storage combinations nor the
+   toggle's label and `aria-pressed` — but LATTICE addendum 4 item 2 registers it as single-witness, and this
+   is a second lane observing the same uncoordinated signals. §6.2 also bounds what that inline style does
+   *not* do: it is not the consent-lock discriminator.
+5. **WAVE18 corroborates ANVIL's wave-1 gate runs at a shared anchor.** ANVIL executed `scripts/audit.py`
+   and `release_contract.py` in wave 1 (§A2's counter-mutation fails both, logs in `raw/`) but never ran the
+   product's contract suite. PROBIT ran the full gate set at the same anchor `025b9b24` and reports
+   `audit.py` **PASSED** (0 errors, 12 warnings, 45 passed checks) and `run_contract_tests.py` **113 tests
+   OK**, with 11 further contracts green. ANVIL did not re-run any of them and files no claim about them; the
+   value is that two lanes now report the product's own gates green at one anchor, so neither lane's defect
+   set can be dismissed as an artifact of a broken checkout. PROBIT's reconciliation of its own 844 043 B /
+   10 files against its wave 1's 962 172 B / 12 files is PROBIT's to make.
+6. **WAVE16 and WAVE17 touch no ANVIL claim.** The guest-rate divergence (200 g/guest at
+   `js/main.js:2543`/`:2577` versus «170 г на гостя» on the wedding page) is a different constant family from
+   ANVIL's W20-1/W20-2 (the calculator's 10 кг ceiling, the cart's `maxQty`); ANVIL measured neither rate.
+   WAVE17 is negative evidence plus five self-caught false positives.
+7. **A method rule now has four independent witnesses.** LATTICE addendum 4 item 3 quotes PROBIT's FP-1 as the
+   instructive one for all lanes: «a setup that cannot hold the state it measures (a `display:none` opener)
+   yields clean, repeatable, wrong evidence — probe-validity checks belong before behaviour claims». PROBIT's
+   own WAVE19 §2 discards a first offline pass that reported `imgsBroken: 0` because it ran before the page
+   had settled. **Wave 22 hit the same class three times and disclosed all three**: a Tab walk capped below
+   the population (§8.1), a force-cell guard that never fired so three cells labelled «force» forced nothing
+   (§6.3), and a probe whose own tap dismissed the wall it was measuring (§6.3). The rule ANVIL now applies
+   mechanically is the one that would have caught all three: **every mutating cell must assert, inside the
+   same cell, that the mutation changed a computed value or a flag** — which is why §6.2's table carries a
+   computed `color-scheme` column, why §5.3's flip matrix records computed overflow per cell, and why every
+   lock cell in this wave records the lock flag before *and* after.
+
+## 13. What this wave does not prove
 
 1. **The 25/5 split has no attributed mechanism.** §5–§6 exclude `js/main.js`, the overlay, computed
-   overflow, the runtime CSSOM rule set, `overscroll-behavior-y` and the route's inline capture-phase
-   listeners together with their `mc-fast-init` class.
+   overflow, the runtime CSSOM rule set, `overscroll-behavior-y`, the route's inline capture-phase
+   listeners together with their `mc-fast-init` class, and the root element's hard-coded inline `style`
+   attribute — so the candidate list ANVIL can reach without editing product files is exhausted, not
+   merely shorter.
    What is *measured* is the boundary: on `/prigorody/` the body's `overflow:hidden` reaches the viewport
    under every root overflow, and on four routes it does not. Root cause remains open at audit level; a
    product-side bisect of the five routes' markup would be the next instrument, and it is not ANVIL's to
