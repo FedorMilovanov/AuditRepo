@@ -11,7 +11,16 @@ These are **proposals**; admission, arithmetic and terminal disposition belong t
 >
 > The guard walks `gill-spravochnik/**` (`filesUnder`, `:41-53`) but its denylist stores the **prefixed** literal `'Экзегеза и Троица · 8 мин'`, so the bare `⏱ 8 мин` byline is not covered; `SITE_CONFIG.page.readingTime` is never asserted; `gill-part3/` is outside the scan; and there is no rendered-DOM assertion. Coverage gap, not blindness.
 >
-> **Sharpened 2026-12-02T18:10Z — the `~8 мин` card is the only way in.** At Product `090b890f`, every inbound link to `/articles/dzhon-gill-spravochnik/` from the Part III page goes through a single `gbs2-next-card` in `GillPart3ArticleBody.astro:649`, whose eyebrow reads *«Дальше по серии · 6 из 6 · ~8 мин»*. There is no other reference to the справочник anywhere in `gill-part3/`. So the wrong figure sits on the **only affordance** that takes a reader to the page — it is not a second-order inconsistency in a footer, it is the link text that decides whether the page gets opened. That raises severity from *medium* to **medium-high** and gives the repair an obvious target.
+> **WITHDRAWN 2026-12-04 — the "only way in" premise was false, and severity returns to *medium*.** The
+> card at `GillPart3ArticleBody.astro:649` is **one** inbound affordance, not the only one: the page also
+> renders `GillSeriesRail` (via `GillPart3PageChrome:8 → SeriesReaderChrome:42`), whose `partsAfter` contains
+> the spravochnik card from `gillSeriesData.ts:96-103`, showing **`15 мин` — the correct value**. My grep was
+> scoped to `gill-part3/` and I generalised it to the page. **What survives is stronger than the severity
+> argument:** the body is 2,796 source words (≈14.0 min @200 wpm, 15.5 @180), and five independent sources
+> say `15` — `gillSeriesData.readingTime`, `gillSeriesData.readingProgressPartMin`, the `.mdx`, and the
+> measured body at both speeds. The three carriers publishing `8` are **arithmetically wrong**, not a
+> competing convention. Repair: `8 → 15` on three astro carriers **and the legacy mirror** (which repeats
+> `8`), four edits in total.
 >
 > **Carriers re-verified by direct read at `090b890f`** (my earlier count was three; the full set on the справочник itself is four, plus this inbound card):
 >
@@ -45,7 +54,20 @@ These are **proposals**; admission, arithmetic and terminal disposition belong t
 
 > **Defect (medium) — the field is dead, and the guard that would check it reads the wrong tree.** Two independent statements, both verified at Product `385a826a` (blob `d73e310a` for the guard).
 >
-> **(a) `publication.llms` has no producer and no consumer.** The value is `false` on **11/11** maps, including `avraam` and `ishod` — the only two `status: "ready"` maps and the only two present in `dist/llms.txt`. `llms.txt` is a **hand-authored static file at the repo root** with no generator, so the flag is not a stale projection of it; nothing in the pipeline can make the two agree. `validate-map-routes.js:134-160` enforces the flag's *quarter* (booleans, and `false` for non-ready statuses) but **never requires `ready ⇒ llms === true`**, and `check-map-publication-status.js` validates the quartet only in its `temporary-placeholder` branch (`:44`). So a `ready` map claiming `llms=false` while being listed is checked nowhere.
+> **(a) `publication.llms` is enforced, never written, and the artifact contradicts it.** *(Corrected
+> 2026-12-04 — the original wording "no producer and no consumer" was **false**, and this very file already
+> named the enforcement two clauses later.)* `scripts/validate-map-routes.js:148,157` — wired to
+> `npm run maps:validate` (`package.json:59`) — requires `publication.llms === false` on every draft and
+> placeholder route; mutation control: setting `karty/nachalo` to `temporary-placeholder, llms: true` fails
+> validation with `temporary-placeholder requires publication.llms=false`. So the field **is** consumed.
+> What is true: it is **never written** (`false` on 11/11, including the two `status: "ready"` maps, where
+> the validator requires only `indexable`/`sitemap`/`pagefind`), `llms.txt` is a **hand-authored static file
+> at the repo root** with no generator, and the artifact **contradicts** the flag — `/karty/avraam/` and
+> `/karty/ishod/` are both listed in `llms.txt`, `sitemap.xml` and the search manifest while declaring
+> `llms: false`. The gap that remains is the one the original draft identified correctly:
+> `validate-map-routes.js:134-160` **never requires `ready ⇒ llms === true`**, and
+> `check-map-publication-status.js` validates the quartet only in its `temporary-placeholder` branch (`:44`).
+> A `ready` map claiming `llms=false` while being listed is checked nowhere.
 >
 > **(b) Both accepted `--dist` flags select nothing — the guard always reads the repo root.** `check-map-publication-status.js:14` computes `CHECK_ROOT` and then only *prints* it (`:13`); `:20` sets `ROOT = path.resolve(__dirname, '..')` and every `read`/`exists`/listing resolves against that. So `--dist` and `--root dist` lie about the selected tree. Demonstrated by mutation, not by reading: with a **broken root and a healthy dist**, `--dist` returns **exit 1 (FAIL)**, the reverse of what selecting `dist` would produce — a negative control that proves a wrong-tree read rather than a merely missing assertion. *(Witness: MAX, executable mutation run on the exact blob, Windows/Node v22.23.1; I verified the mechanism independently in the source at `385a826a` and reproduced the line numbers.)*
 >
@@ -62,7 +84,14 @@ These are **proposals**; admission, arithmetic and terminal disposition belong t
 
 > **Observation, medium. Source-tier + executed, no build required.**
 >
-> `check-map-publication-status.js:41` — `if (!exists(routeRel) || !exists(htmlRel)) continue;` — silently skips any map whose built page is absent. In the **committed repository at `090b890f`, all 11 `karty/*/` directories contain `route.json` and none contains `index.html`** (the pages are generated into `dist/`). So against the repo as checked in, the guard reads zero maps and prints **`✅ Map publication statuses are consistent`** with **exit 0**.
+> `check-map-publication-status.js:41` — `if (!exists(routeRel) || !exists(htmlRel)) continue;` — silently
+> skips any map whose built page is absent, so a tree with no built pages is reported consistent.
+> *(Corrected 2026-12-04: "all 11 contain `route.json` and none contains `index.html`" was **my own
+> extraction artifact**, not the repo. At Product `6542c9b2` there are 11 `route.json` and **10**
+> `index.html`; the guard examines **10 of 11**, skipping only `karty/nachalo`. My `tar` wildcard
+> `*/karty/*/route.json` never extracted the `index.html` files, and I measured my incomplete copy.)* The
+> defect stands in its real form: a checkout without built pages passes as `✅ consistent` with exit 0,
+> because the guard asserts no minimum examined count.
 >
 > **Executed, with a control:**
 >

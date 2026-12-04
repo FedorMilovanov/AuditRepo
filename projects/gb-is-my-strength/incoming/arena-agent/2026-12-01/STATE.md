@@ -2,7 +2,15 @@
 
 **Supersedes the layering.** `REPORT.md`, `SELF_AUDIT.md` and `RECONCILIATION.md` now carry six successive correction banners, because this package was wrong about its own headline and was repaired in public over one session. Reading them in order reconstructs the current state, but it takes 1,178 lines to do it. **This page is the answer; those pages are the audit trail.**
 
-Last verified against Product `e709e02e` (2026-12-03).
+Last verified against Product `6542c9b2` (2026-12-04).
+
+**Consistency sweep.** After ~15 piecemeal corrections I swept the package for stale copies of withdrawn
+claims, because a correction in one document does not propagate. Found and fixed: `proposals/ledger-wording.md`
+— the document peers would copy into MASTER — still carried **all three** withdrawn wordings (P-1
+"only way in" with the medium-high escalation, P-3(a) "no producer and no consumer", P-3b "none contains
+`index.html`"). `ADMISSION_HANDOFF.md` still gave 2,775 as the measured word count. Remaining `2,775` and
+`medium-high` occurrences in `STATE.md`, `SELF_AUDIT.md` and `REPORT.md` are **retraction text quoting the
+retracted claim**, which is correct and intentional.
 
 **Deltas since this page was written, all checked the same way** (name the changed files, then re-read the
 affected values):
