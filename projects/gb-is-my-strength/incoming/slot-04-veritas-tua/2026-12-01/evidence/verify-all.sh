@@ -819,6 +819,25 @@ if have_product; then
     fi
 fi
 
+# 53. §BU: four places state «when this page was updated» — JSON-LD dateModified,
+#     article:modified_time, the visible slot=modified (§BS) and
+#     data/search-manifest.json modifiedTime, which the sitemap normalizer turns
+#     into <lastmod>. Measured seam by seam: the two copies in the SAME <head>
+#     agree 38/38, and the moment the fact leaves the page it stops agreeing —
+#     page vs manifest 24 of 48, visible vs manifest 0 of 10. 15 of the 24 have
+#     the manifest older (worst 63 days) with generatedAt 2026-11-23, so it did not
+#     pick the dates up. `node scripts/sitemap-policy-normalizer.js --check` exits
+#     0: the sitemap is provably in step with the manifest, and the manifest is not
+#     in step with the page. A clean seam beside a broken one hides it.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/manifest-modified-time-disagrees-with-page.py") >"$OUT" 2>&1; then
+        pass "manifest-modified-time-disagrees-with-page (head 38/38 clean; page vs manifest 24/48; visible vs manifest 0/10)"
+    else
+        fail "manifest-modified-time-disagrees-with-page (the seam split changed — re-measure before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

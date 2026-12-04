@@ -55,6 +55,7 @@ RESULT: all runnable checks passed, 0 skipped
 | **заголовок в четырёх копиях: og и twitter расходятся на 17 страницах, контракт покрывает 1** | `REPORT.md` §BR → `python3 evidence/headline-copied-for-preview-and-card-untested.py` (гейт 50) |
 | **слот «обновлено» несёт дату публикации на 5 страницах /nagornaya/** | `REPORT.md` §BS → `python3 evidence/updated-slot-carries-publication-date.py` (гейт 51) |
 | **один URL — два имени крошки; 17 страниц объявляют след, которого нет** | `REPORT.md` §BT → `python3 evidence/breadcrumb-one-url-two-names.py` (гейт 52) |
+| **четыре места говорят «когда обновлено»; расходятся на 24 из 48** | `REPORT.md` §BU → `python3 evidence/manifest-modified-time-disagrees-with-page.py` (гейт 53) |
 | что именно предложено по каждому пункту | `D-1-D-11-master-disposition.md` |
 | главную находку (25 стихов) | `REPORT.md` §D-1, затем `evidence/red-team-fixtures.txt` |
 | воспроизвести числа | `evidence/surface-glyph-scan.py` + прогон из корня Product |

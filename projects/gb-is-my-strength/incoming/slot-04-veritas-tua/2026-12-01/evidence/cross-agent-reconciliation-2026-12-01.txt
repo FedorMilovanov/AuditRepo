@@ -4359,3 +4359,63 @@ BT8. REPRODUCE. evidence/breadcrumb-one-url-two-names.txt; gate 52. Controls:
 
 STATUS: verify-all.sh 54/54 PASS, 0 skipped — checks 27 §AU … 51 §BS, 52 §BT.
 Product b3b054c31.
+
+§BU — FOUR PLACES STATE «WHEN THIS WAS UPDATED»; THEY DISAGREE ON 24 OF 48
+=========================================================================
+
+BU1. FOUR COPIES. 1) JSON-LD dateModified, hand-written per *PageHead.astro (48
+     routes). 2) <meta property="article:modified_time">, hand-written in the same
+     head (39). 3) data-editorial-slot="modified", the date the reader sees (§BS,
+     10). 4) data/search-manifest.json modifiedTime (105 items), from which
+     scripts/sitemap-policy-normalizer.js builds <lastmod>.
+
+BU2. THE SEAMS, measured separately because each fails differently:
+       1 ↔ 2  two copies in the SAME <head> : 38 comparable, 38 agree
+       1 ↔ 4  page vs manifest             : 48 comparable, 24 agree, 24 DISAGREE
+       3 ↔ 4  visible date vs manifest     : 10 comparable,  0 agree, 10 DISAGREE
+     Two copies written side by side in one file are always in step. The moment
+     the fact leaves the page it stops agreeing.
+
+BU3. DIRECTION. Of the 24, 15 have the manifest OLDER than the page (median 31
+     days, worst 63) and 9 newer. The manifest's generatedAt is
+     2026-11-23T21:01:57Z — the pages already carried their later dateModified at
+     that moment. The manifest was generated and did not pick these dates up; it
+     did not fall behind afterwards.
+
+BU4. WHY IT MATTERS. <lastmod> is the only statement to a crawler about freshness.
+     The normalizer declares it canonical and PASSES (--check exit 0), so the
+     sitemap is provably in step with the manifest while the manifest is not in
+     step with the page. A clean seam beside a broken one hides the broken one —
+     anyone who checks the sitemap gets green.
+
+BU5. FORM 48 — a fact with no owner. §BQ was a date in two copies; §BS a slot name
+     against its value; §BT declaration against what a person sees; §BU is ONE date
+     in FOUR places, each behaving as the source. The earlier forms showed a
+     contradiction; this one shows why it persists: the fact has no single owner,
+     so a check of any one seam passes.
+
+BU6. MEASURED AND EXCLUDED, so the number is not inflated. (a) sitemap lastmod vs
+     manifest modifiedTime first looked like 67 mismatches, but that is a TIMEZONE
+     artefact — 2026-04-17T21:00:00Z is 2026-04-18 in Moscow; normalised, 103 of
+     104 are identical instants and 1 differs. (b) 48 pages use only 7 distinct
+     dateModified values and 14 share 2026-07-12, but those 14 are one series (the
+     «сердце» articles) and a series-wide edit date is legitimate. Neither is a
+     defect.
+
+BU7. WHAT THIS IS NOT. Not a claim that the page holds the true date: the manifest
+     may be right and the pages may carry batch-stamped dates (10 files share
+     2026-07-09). The defect is not the choice but the ABSENCE OF A SINGLE SOURCE —
+     four places, four hands, none declared authoritative.
+
+BU8. REPRODUCE. evidence/manifest-modified-time-disagrees-with-page.txt; gate 53.
+     Controls: A the two head copies really agree (38/38) — the honest seam is real,
+     not assumed; B page-vs-manifest is a split, not a global impossibility (24 of
+     48 agree); C the disagreement is directional and large (15 older, worst 63
+     days), not rounding; D the manifest post-dates every page date it disagrees
+     with (generatedAt 2026-11-23); E the normalizer really passes, so the clean
+     sitemap seam cannot explain the disagreement away. Mutations: claim the head
+     copies disagree -> exit 1 (A); claim nothing agrees -> exit 1 (B); claim the
+     sitemap seam is broken -> exit 1 (E).
+
+STATUS: verify-all.sh 55/55 PASS, 0 skipped — checks 27 §AU … 52 §BT, 53 §BU.
+Product b3b054c31.
