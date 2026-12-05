@@ -898,6 +898,40 @@ def check_row_locators_resolvable(table_rows, errors):
                      f'opened is a line number nobody checked', errors)
 
 
+CORRECTION_CLASSES = ('числа', 'поиск и локаторы', 'документы и патчи',
+                      'гейты и мутации', 'среда')
+
+
+def check_gates_index(errors):
+    """The gate index must describe the code that is actually running.
+
+    Sixteen check functions produce 141 possible failures; nobody reads 1100 lines to learn
+    that. `evidence/GATES.md` is generated from this file, and a generated index that is not
+    re-checked rots into reassurance: it keeps listing a gate that was deleted and stays silent
+    about a new one.
+    """
+    import ast as _ast
+    source = (HERE / 'verify-evidence.py').read_text(encoding='utf-8')
+    functions = [n.name for n in _ast.parse(source).body
+                 if isinstance(n, _ast.FunctionDef) and n.name.startswith('check_')]
+    index_path = HERE / 'gates-index.json'
+    if not index_path.is_file():
+        fail('gates-index.json: missing, so GATES.md is a document nobody regenerates', errors)
+        return
+    index = json.loads(index_path.read_text(encoding='utf-8'))
+    if index.get('gates') != len(functions):
+        fail(f"gates-index.json lists {index.get('gates')} gates, the file defines "
+             f"{len(functions)} — the index is stale", errors)
+    md_path = HERE / 'GATES.md'
+    if not md_path.is_file():
+        fail('GATES.md: missing, so the gate set has no readable index', errors)
+        return
+    md = md_path.read_text(encoding='utf-8')
+    missing = [f for f in functions if f'`{f}`' not in md]
+    if missing:
+        fail(f'GATES.md does not describe {missing}', errors)
+
+
 def check_corrections_log(report_text, errors):
     """The self-correction log must exist and stay behind the current revision.
 
@@ -925,6 +959,11 @@ def check_corrections_log(report_text, errors):
             if int(cells[2]) > limit:
                 fail(f'CORRECTIONS.md: entry claims revision {cells[2]}, '
                      f'report is at {limit}', errors)
+            klass = cells[-1].strip() if len(cells) >= 6 else ''
+            if klass not in CORRECTION_CLASSES:
+                fail(f'CORRECTIONS.md: entry {cells[0]} has no class (got {klass!r}); without '
+                     f'classes the log is one undifferentiated stream and nobody reads it',
+                     errors)
 
 
 def check_report_section_order(report_text, errors):
@@ -1068,6 +1107,7 @@ def main() -> int:
     check_proposal_coverage(table_rows, errors)
     check_report_locators_match_table(report_text, table_rows, errors)
     check_matrix_citations(table_rows, errors)
+    check_gates_index(errors)
 
     for row in table_rows:
         if not str(row.get('closure', '')).strip():

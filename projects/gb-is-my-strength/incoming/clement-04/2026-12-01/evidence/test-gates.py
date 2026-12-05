@@ -451,6 +451,14 @@ def mut_line_drift_wiped(dest):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
+
+def mut_gates_index_stale(dest):
+    path = dest / 'evidence' / 'gates-index.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['gates'] = 3
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -496,6 +504,7 @@ CASES = [
     ('патч помет правит больше строк, чем обещает', mut_patch_overreach, 'lines changed'),
     ('выборка подтвердила достижимый файл', mut_spotcheck_reachable, 'found reachable'),
     ('запись дрейфа по строкам обнулена', mut_line_drift_wiped, 'cited lines changed'),
+    ('указатель гейтов отстал от кода', mut_gates_index_stale, 'the index is stale'),
     ('MASTER отсутствует', mut_master_missing, 'MASTER_BUG_MATRIX.md'),
     ('файл предложения отсутствует', mut_proposal_missing, 'master-row-text.md'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),

@@ -74,6 +74,7 @@ def main() -> int:
         (['lang-attribute-usage.py'], 'какие значения lang приняты в проекте'),
         (['url-layer-cost.py'], 'цена выравнивания нумерации Gill'),
         (['reader-notes-patch.py'], 'патч внутренних помет ложится и снимает обе'),
+        (['list-gates.py'], 'указатель гейтов (GATES.md) собран из кода'),
         (['recount-author-meta.py'], 'ценз роли автора'),
         (['dead-sources.py'], 'мёртвые исходники'),
         (['dead-source-spotcheck.py'], 'выборочная проверка мёртвых исходников руками'),

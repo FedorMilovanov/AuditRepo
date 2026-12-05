@@ -9,6 +9,8 @@ python3 evidence/verify-evidence.py     # самопроверка пакета
 python3 evidence/test-gates.py          # доказательство, что каждая проверка умеет падать
 ```
 
+**Если у вас две минуты:** §15 «Итог и закрытие» (что сдаётся и что решаете вы) → §12.1 (24 строки с критерием закрытия) → `CORRECTIONS.md` (48 случаев, где я был неправ). Этого достаточно, чтобы решить, читать ли остальное.
+
 Ожидаемый результат — `EVIDENCE SELF-CHECK: PASS`. Падает, если: цитата в отчёте не совпадает с записью-свидетелем, сумма строк не сходится, у строки допуска нет критерия закрытия или владельца, §12.1 разошёлся с JSON хотя бы на символ, jsonl заявляет «false positive» у суженной строки, json предложения отстал от своего markdown, разделы идут не по порядку, или решение не покрывает какую-то строку допуска.
 
 ## Смотря под какую цель
@@ -24,6 +26,7 @@ python3 evidence/test-gates.py          # доказательство, что �
 <!-- drift: ref 4d7e4ee2 blobs 3935 changed 7 added 1 witnesses 0/192 -->
 | **Проверять числа** | `evidence/recount-*.py`, `locator-sweep.py`, `route-coverage.py`, `line-fingerprints.py`, `branch-position.py`, `recount-author-meta.py`, `file-fingerprints.py`, `dead-sources.py`, `reproduce.py` | **пять** переписи идут прямо по клону продукта на `65cea73f` (§14.7): язык 213/66/147 — теперь по всем 16 маршрутам (§14.20), смешанные письма, время чтения, «как у всех», locator 27/27 (§14.19); сводка покрытия: 16 маршрутов, слепых зон 0 (`evidence/route-coverage.json`); отпечатки 29 цитируемых строк — изменилось 0 (`evidence/line-fingerprints.json`); маркеры 8 у 5 строк без номеров — все на месте (`evidence/claim-markers.json`); положение ветки измерено (`evidence/branch-position.json`); роль автора: 43 файла, без роли **12** (`evidence/author-meta-census.json`); широкая сеть на маркеры: 18 шаблонов, новых нет (`evidence/marker-widening.json`); отпечатки 192 цитируемых файла — дрейф задел **1** (`evidence/file-fingerprints.json`); мёртвых исходников 120 из 695 (`evidence/dead-sources.json`); всё вместе — `python3 evidence/reproduce.py <клон> <коммит>`; на чём держится каждая строка — `evidence/claim-basis.json`, а где именно написано обещание — `evidence/own-promise-ledger.json`; где лежат неразмеченные языковые прогоны — `evidence/lang-script-split.json`, и во что обойдётся правка — `evidence/lang-fix-cost.json`, каким значением размечать — `evidence/lang-attribute-usage.json` (скрипты — `lang-greek-shape.py`, `lang-attribute-usage.py`) |
 | **Проверять номера строк** | `evidence/locator-recheck.json`, `evidence/row-locator-verification.json` | 31 дословный свидетель перелокализован заново **на `090b890f`**: 31 из 31, провалов 0, номер строки не сместился ни у одного; два locator вне этого корпуса (`C4-06`, `C4-15`) проверены отдельно (§14.8), все числовые locator перечитаны в живом клоне (`evidence/row-line-verification.json`, §14.9) |
+| **Понять, что проверяет самопроверка** | `evidence/GATES.md` | индекс 17 гейтов и 145 сообщений, собран из кода скриптом `evidence/list-gates.py`; сверка с кодом — `evidence/gates-index.json`; падает, если отстал |
 | **Проверять мою надёжность** | `CORRECTIONS.md` | **47** случаев, когда утверждение пакета было неверным; 37 из них — про упаковку собственного вывода и заменено: что, в какой ревизии, чем проверено |
 | **Править промты песочницы** | `SANDBOX_NOTES.md`, `patches/sandbox-docs.patch` | шесть наблюдений с ценой; патч в `references/*` проверен `git apply --check`, но не применён (общий слой) |
 | **Брать правку кода** | `patches/` | `git apply --check` чисто на продукте `dba5733`; `reader-notes.patch` снимает две пометы; маркеров **16** в четырёх файлах → **0**, причём **13** остаются в мёртвом дубле `spravochnik.mdx` (C4-22, решает владелец) |
@@ -53,7 +56,7 @@ python3 evidence/test-gates.py          # доказательство, что �
 | поле | значение |
 |---|---|
 | HEAD ветки | `c22fb50` + ревизия 109 (см. журнал ревизий в `REPORT.md`) |
-| файлов в пакете | **70**, все внутри каталога агента |
+| файлов в пакете | **73**, все внутри каталога агента |
 | проверяемый продукт | **`4d7e4ee2`** (9-й чекпойнт дрейфа) |
 | ahead / behind `main` | **120 / 260** (GitHub compare `main...ветка`, `evidence/branch-position.json`) |
 | локальные гейты | self-check **PASS**, `test-gates` **48/48**, validate **PASS**, structure **PASS** |
