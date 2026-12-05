@@ -53,11 +53,19 @@ for m in re.finditer(r":(?:is|where)\(([^)]*)\)", css):
     for c in re.findall(r"\.([a-z][a-z0-9-]{3,})", m.group(1)):
         in_is.add(c)
 
+# §CN11: `c not in markup` is a bare substring test, and Python's \b treats
+# the hyphen as a boundary — so `.work-title` looked alive because
+# `.work-title-original` exists. A class name ends at anything that cannot
+# continue a css identifier; a hyphen CAN, so it must not terminate the match.
+def alive(name):
+    return re.search(r"(?<![a-z0-9_-])" + re.escape(name) + r"(?![a-z0-9_-])",
+                     markup) is not None
+
 orphans = sorted(c for c in classes
-                 if c not in markup and not TAILWIND.match(c)
+                 if not alive(c) and not TAILWIND.match(c)
                  and c not in in_is)
 members = sorted(c for c in classes
-                 if c not in markup and not TAILWIND.match(c) and c in in_is)
+                 if not alive(c) and not TAILWIND.match(c) and c in in_is)
 
 print("classes declared in css/*.css        : %d" % len(classes))
 print("of those, absent from every source    : %d" % len(orphans))
@@ -104,7 +112,7 @@ print("control C — a known-live class is not orphaned   : %s (.%s)" % ("OK" if
 # silently stopped finding orphans would report "0 of 1416", sail through
 # control B (0 < 708) and control C, and pass. A gate that prints a number but
 # never compares it is not a gate. --expect is honoured; bare runs use the pin.
-EXPECTED = 149
+EXPECTED = 162
 want = EXPECTED
 for i, a in enumerate(sys.argv):
     if a == "--expect" and i + 1 < len(sys.argv):
