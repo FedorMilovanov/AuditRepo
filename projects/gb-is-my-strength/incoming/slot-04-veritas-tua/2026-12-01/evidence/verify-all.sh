@@ -9,22 +9,25 @@
 #   FAIL   — disagrees; the whole run exits non-zero
 #
 # READ WHAT "AGREED" MEANS BEFORE READING A GREEN RUN AS "PRODUCT IS FINE".
-# It does not mean that, and for 22 of the checks it means the opposite. Most of
-# the findings in this package are DEFECTS THAT ARE STILL PRESENT: the script
-# measures one, prints what it measured, and asserts that the controls hold —
-# the element exists, the surface is a reading surface, the guard accepts the
-# bad value. Its exit is `sys.exit(0 if ok else 1)` where `ok` is the AND of
-# those controls. So:
+# It does not mean that. In 23 of these checks the exit is
+# `sys.exit(0 if ok else 1)` where `ok` is the AND of hand-written controls,
+# and those controls are of TWO kinds: some assert the defect is still there
+# («the only guard ACCEPTS 0»), others assert the measurement is still valid
+# («the two head copies always agree»). Measured across the 23: 24 controls
+# assert the defect, 87 assert the measurement. So:
 #
-#   PASS here  = the defect was re-measured and is still exactly as published
-#   FAIL here  = the defect CHANGED (fixed, or moved, or the controls broke)
+#   PASS here  = the finding reproduces AND the controls behind it still hold
+#   FAIL here  = something moved: the defect was fixed, or the measurement broke
 #
-# That is deliberate: a gate that went green when someone fixed the defect would
-# stop being a witness and become a rubber stamp. It also means this run is NOT
-# a statement that the Product is healthy. A reviewer who reads «68 passed» as
-# «the site is fine» has read it backwards. Measured this session: changing
-# data-gbs2-part-min="0" to 22 in the landing turns §CA's check red, exit 1 —
-# fixing the defect is what makes it red.
+# Both directions are proved, not assumed. Fixing §CA (part-min 0 -> 22) or
+# §CG (point G103 at AUDIT_HISTORY.md) turns its check red; so does corrupting
+# a measurement without touching the defect (article:modified_time 2026 -> 2020
+# reddens manifest-modified-time). A reviewer who reads «68 passed» as «the
+# site is fine» has read it backwards; a reviewer who reads it as «the findings
+# were re-measured» has read it right.
+#
+# That is deliberate: a gate that went green the moment someone fixed the defect
+# would stop being a witness and become a rubber stamp.
 #
 # It is not a gate on the repository. It is a gate on THIS PACKAGE's claims.
 #
