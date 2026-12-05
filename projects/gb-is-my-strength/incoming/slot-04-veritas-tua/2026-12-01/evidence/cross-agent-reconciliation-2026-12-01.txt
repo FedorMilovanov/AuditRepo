@@ -4801,3 +4801,74 @@ CA9. AN ERROR IN MY OWN MEASUREMENT, FIXED BEFORE PUBLICATION. Control E failed 
 
 STATUS: verify-all.sh 61/61 PASS, 0 skipped — checks 27 §AU … 58 §BZ, 59 §CA.
 Product b3b054c31.
+
+§CB — THE A11Y REPORT IS COMPUTED FROM A HAND-COPIED TABLE, NOT THE WRITER
+=========================================================================
+
+CB1. THE GOVERNED QUANTITY. src/runtime/reader-controls-a11y.js,
+     bindSurfaceRelations(), is the SINGLE WRITER of three attributes for overlay
+     triggers:
+       setAttr(trigger, 'aria-controls', targetId);
+       setAttr(trigger, 'aria-expanded', open ? 'true' : 'false');
+       if (record.popup) setAttr(trigger, 'aria-haspopup', record.popup);
+     These are exactly what a screen reader reports as «button, collapsed, controls X».
+
+CB2. THE CHECK RE-TYPES THE TABLE. scripts/reader-controls-a11y-browser-contract.mjs
+     re-declares the same relations per route:
+       mobileSurfaces: [ { id:'part-toc', trigger:'#mobPartTocBtn',
+                           target:'#partTocOverlay', popup:'dialog' }, ... ]
+     and NEVER references the registry (the string 'reader-controls-a11y.js' does not
+     appear in the contract). It then asserts in a real browser that each trigger it
+     typed announces the target it typed. It can only confirm its own copy.
+
+CB3. THE DRIFT, MEASURED. Runtime registry 6 pairs, contract 7. FOUR of the nine
+     exist on one side only:
+       runtime only : #hMobileMenuBtn -> #hMobileNav
+                      #mobTocBtn      -> #seriesTocOverlay
+       contract only: #mobSettingsBtn -> #gillSettingsOverlay
+                      .mobile-top-bar [data-gill-marginalia-open] -> #partTocOverlay
+
+CB4. ONE RUNTIME ROW IS DEAD. No element with id="mobTocBtn" exists anywhere in src/;
+     the other five registry rows all resolve to real markup. The contract cannot see
+     the dead row (it does not read that table) nor its own two phantom rows (it does
+     not compare against the writer).
+
+CB5. WHY IT IS A DEFECT, AND WHY IT IS NOT INFLATED. Today every attribute a reader
+     actually receives is correct: #mobSettingsBtn carries
+     aria-controls="gillSettingsOverlay" in its own markup
+     (ReaderMobileSettingsButton.astro:18), matching the contract's row, and the other
+     five registry rows resolve. NO LIVE USER-VISIBLE ERROR is claimed. The defect is
+     that the report says «verified» about a table it copied: the two sides are free
+     to diverge — and already have, in both directions, with neither test noticing.
+
+CB6. FORM 55 — an observer that does not look at the writer. §BQ a date in two copies;
+     §BS a slot name against its value; §BT declaration against what a person sees;
+     §BU a fact with no owner; §BV agreement with no mechanism; §BW position against
+     its name; §BX literal against computation; §BY a promise with no carrier; §BZ a
+     guard narrower than its data; §CA a surface with zero in its response
+     denominator; §CB AN OBSERVER THAT DOES NOT LOOK AT THE WRITER. §BZ guarded the
+     wrong SPAN; §CB guards the wrong OBJECT — wider by route, narrower by source, and
+     therefore not connected to reality at all.
+
+CB7. WHAT THIS IS NOT. Not a claim the contract is useless — it does verify overlay
+     behaviour in a browser, which has value. Not a claim the registry is right and the
+     contract wrong: the dead row is in the REGISTRY, the two phantom rows in the
+     CONTRACT — both sides are wrong in their own way. The defect is the absent
+     cross-check.
+
+CB8. REPRODUCE. evidence/a11y-report-from-hand-copied-table.txt; gate 60. Controls:
+     A the registry really is the single writer (attributes are produced by code, not
+     typed in markup, for these triggers); B the contract really does not read it;
+     C the tables really differ and by how much; D the #mobTocBtn row really is dead;
+     E today's visible attributes are still correct — without this the finding would
+     inflate into a live defect. Mutations: claim the contract reads the writer ->
+     exit 1 (B); claim the tables agree -> exit 1 (C); claim a live visible error ->
+     exit 1 (E).
+
+CB9. AN ERROR IN MY OWN MEASUREMENT, FIXED BEFORE PUBLICATION. Control D first looked
+     for 'mobTocBtn' inside rows stored with a leading '#', and failed on a true
+     finding. Fixed the match — otherwise I would have reported «no dead row» exactly
+     where one exists.
+
+STATUS: verify-all.sh 62/62 PASS, 0 skipped — checks 27 §AU … 59 §CA, 60 §CB.
+Product b3b054c31.

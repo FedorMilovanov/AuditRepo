@@ -948,6 +948,24 @@ if have_product; then
     fi
 fi
 
+# 60. §CB: reader-controls-a11y.js is the SINGLE WRITER of aria-controls /
+#     aria-expanded / aria-haspopup for overlay triggers — that is the table a screen
+#     reader reports from. reader-controls-a11y-browser-contract.mjs re-declares the
+#     same relations by hand and never reads the registry, so it can only confirm its
+#     own copy. Measured drift: runtime 6 pairs, contract 7, and FOUR of the nine exist
+#     on one side only — including a DEAD runtime row (#mobTocBtn renders nowhere in
+#     src/) that the contract cannot see because it does not read that table.
+#     No live user-visible error is claimed: #mobSettingsBtn carries the right
+#     aria-controls in its own markup today, and the registry's other five rows resolve.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/a11y-report-from-hand-copied-table.py") >"$OUT" 2>&1; then
+        pass "a11y-report-from-hand-copied-table (6 runtime vs 7 hand-typed relations, 4 one-sided, 1 dead row)"
+    else
+        fail "a11y-report-from-hand-copied-table (the two tables changed — re-measure)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

@@ -513,3 +513,14 @@ Read in order, §AU–§AZ describe a single system rather than six findings. Ga
 - **Form 54** — a widget obliged to respond that structurally cannot. §BQ…§BZ were about two numbers disagreeing; this is a function whose argument is pinned to zero: it returns a constant and can return nothing else.
 - **An error in my own measurement, fixed before publication.** Control E failed three times to locate the guard regex because of triple escaping in the heredoc (the file holds a literal `\d`). Replaced with plain substring checks.
 - Fix (owner's decision): either give the landing the real part length (the overview text is a section of the series, so it has one), or omit `#gbs2Pct`/`#gbs2Ring` from `BookLanding` so no ring is promised where no progress exists.
+### AK. The a11y report is computed from a hand-copied table, not the writer (§CB)
+
+- **The governed quantity.** `src/runtime/reader-controls-a11y.js` `bindSurfaceRelations()` is the **single writer** of `aria-controls`/`aria-expanded`/`aria-haspopup` for overlay triggers — what a screen reader announces.
+- **The check re-types it.** `scripts/reader-controls-a11y-browser-contract.mjs` re-declares the same relations per route and **never references the registry**. It can only confirm its own copy.
+- **Drift measured.** Registry 6 pairs, contract 7; **4 of 9 exist on one side only.** Runtime-only: `#hMobileMenuBtn→#hMobileNav`, `#mobTocBtn→#seriesTocOverlay`. Contract-only: `#mobSettingsBtn→#gillSettingsOverlay`, `.mobile-top-bar [data-gill-marginalia-open]→#partTocOverlay`.
+- **One runtime row is dead:** no `id="mobTocBtn"` exists anywhere in `src/`; the other five rows resolve.
+- **No live user-visible error is claimed.** `#mobSettingsBtn` carries the right `aria-controls` in its own markup today, and five registry rows resolve. The defect is that the report says "verified" about a table it copied — both sides already diverged without either test seeing it.
+- **Form 55** — an observer that does not look at the writer. §BZ guarded the wrong *span*; this guards the wrong *object*: wider by route, narrower by source, therefore unconnected to reality.
+- **Neither side is simply wrong:** the dead row is the registry's, the two phantom rows are the contract's.
+- **An error in my own measurement, fixed before publication.** Control D searched for `mobTocBtn` inside rows stored with a leading `#` and failed on a true finding.
+- Fix (owner's decision): have the contract read the registry's exported relations (single source), and delete the dead `#mobTocBtn` row or restore the button.
