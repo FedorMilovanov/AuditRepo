@@ -671,3 +671,11 @@ Emerged from the §CI census, and nearly got filed as «the other nine are junk 
 - **Their metadata is honoured on every axis.** `status: temporary-placeholder`, `indexable: false`, `sitemap: false`, `llms: false`, `pagefind: false`, `hub: withheld` — and measured: none of the eight appears in the root `sitemap.xml` (104 URLs) or in `llms.txt`. That is the rare case in this package where an intention is written once (`publication` in `route.json`) and *enforced by execution* rather than by comment.
 - **Not claimed:** that «temporary» for eleven weeks is a fault. `temporary-placeholder` is what the metadata says; nobody claims otherwise.
 - **Why recorded at all.** A negative result tells the next pass where not to look, and shows the page census was actually run. Without it the next agent repeats the scan and gets the same eight names.
+
+### BB. Checked the worst reading of §CJ: no content was lost (§CJ8)
+
+- **Why.** §CJ reported a 22 286-byte component that nothing renders. It did not say whether its text went with it — and «dead scaffold» versus «dropped content» is the difference between housekeeping and an incident. I should not have left that undistinguished while calling the file dead.
+- **Measured.** The «text» of `BaptistyRossiiBody.astro` is **3 387 characters** out of 22 286 bytes, and it is navigation: skip-link, breadcrumbs, series header. Exactly one block is content — `<h2 id="parts">Части серии</h2>` with the list of **9 parts**.
+- **That list is alive.** It comes from `baptistFlatSeriesConfig.ts` (10 routes: 9 parts + `spravochnik`), and the landing renders the same set through `BAPTIST_SERIES.items`. Same nine parts, one generated from data, one baked into markup.
+- **Verdict.** Body is an older way of drawing what the config now draws — the §CI pattern again. Nothing was lost.
+- **§CJ stands, with a sharper wording:** the file's *content* is duplicated by the config; its *authority* (the workflow trigger) is duplicated by nothing.
