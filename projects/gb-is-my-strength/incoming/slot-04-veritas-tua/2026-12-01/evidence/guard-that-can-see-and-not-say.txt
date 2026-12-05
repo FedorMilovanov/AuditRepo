@@ -1,0 +1,34 @@
+THE CHANNELS
+  R.err   -> this.errors    : errors
+  R.warn  -> this.warnings  : warnings
+  R.ok    -> this.passed    : passed
+  R.note  -> this.info      : info
+  verdict : process.exit(R.errors.length ? 1 : 0)  found=True
+
+THE GUARD (audit-pro.js:3770)
+  compares og:image with fetchpriority=high : True
+  calls it makes                            : ['err', 'note', 'ok']
+  on a mismatch it calls R.note             : True
+
+THE DIVERGENCE TODAY
+  components emitting og:image      : 45
+  of those with an LCP-high image   : 25
+  disagreeing                       : 6
+      src/components/article-pilots/antisovetov/AntisovetovPageHead.astro
+        og=og-20-antisovetov-pastoru  lcp=['mirror']
+      src/components/article-pilots/gill-part1/GillPart1PageHead.astro
+        og=og-dzhon-gill-chast-1-chelovek  lcp=['gill-study-portrait']
+      src/components/article-pilots/gill-spravochnik/GillSpravochnikPageHead.astro
+        og=og-dzhon-gill-spravochnik  lcp=['gill-five-volumes-shelf']
+      src/components/article-pilots/hermenevtika/HermenevtikaPageHead.astro
+        og=og-hermenevtika-hristotsentrichnaya-otsenka  lcp=['hermenevtika-preview']
+      src/components/article-pilots/kod-da-vinchi/KodDaVinchiPageHead.astro
+        og=og-kod-da-vinchi  lcp=['hero-kod-da-vinchi']
+      src/components/article-pilots/krajne/KrajnePageHead.astro
+        og=og-krajne-isporcheno  lcp=['ieremia-judea-fall']
+
+control A — note is inert, err is load-bearing : OK
+control B — the guard compares and calls R.note : OK
+control C — a divergence exists today : OK (6)
+control D — the same script has a failing channel : OK
+control E — the guard's wording is advisory, not a rule : OK

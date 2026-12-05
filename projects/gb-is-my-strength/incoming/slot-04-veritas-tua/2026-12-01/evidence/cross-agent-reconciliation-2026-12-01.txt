@@ -5044,3 +5044,69 @@ CE7. TWO ERRORS IN MY OWN MEASUREMENT, FIXED BEFORE PUBLICATION. The first layer
      body component. Re-measured where it actually lives.
 
 STATUS: verify-all.sh 65/65 PASS, 0 skipped. Product b3b054c31.
+
+§CF — THE ONE GUARD THAT COMPARES og:image WITH LCP SPEAKS INTO A CHANNEL THAT
+      CANNOT FAIL THE RUN
+===============================================================================
+
+CF1. THE GUARD. audit-pro.js:3770 ogImageHeroAlignmentGuard compares, per built page,
+     the basename of og:image against the basenames of images carrying
+     fetchpriority="high" (the LCP candidates). On a mismatch it calls
+       R.note(`og:image differs from LCP-priority image …`)
+
+CF2. THE CHANNEL. R.note is defined at :136
+       note(msg) { this.info.push(msg); }
+     and the verdict is at :4792
+       process.exit(R.errors.length ? 1 : 0);
+     `info` is never consulted. A divergence found by this guard CANNOT fail a run. The
+     same file owns R.err (:133 -> this.errors), which does decide the exit code — so
+     this is a choice inside one runner, not a limitation of the runner.
+
+CF3. THE DIVERGENCE EXISTS TODAY. Replicating the guard's own comparison over the
+     components that emit og:image: 45 emit one, 25 of those also carry
+     fetchpriority="high", and 6 of those 25 disagree:
+       AntisovetovPageHead      og-20-antisovetov-pastoru            / mirror
+       GillPart1PageHead        og-dzhon-gill-chast-1-chelovek        / gill-study-portrait
+       GillSpravochnikPageHead  og-dzhon-gill-spravochnik             / gill-five-volumes-shelf
+       HermenevtikaPageHead     og-hermenevtika-hristotsentrichnaya-  / hermenevtika-preview
+       KodDaVinchiPageHead      og-kod-da-vinchi                      / hero-kod-da-vinchi
+       KrajnePageHead           og-krajne-isporcheno                  / ieremia-judea-fall
+
+CF4. WHY IT IS A DEFECT, AND WHY IT IS NOT INFLATED. An og image differing from the LCP
+     image is not an error by itself — a page may use a portrait for the social card
+     and a different hero for the page, and the guard's own wording says «consider
+     aligning», i.e. a suggestion, not a rule. The defect is NOT «6 pages are wrong».
+     It is that the check was written, wired to a real divergence, and connected to a
+     channel where its finding is inert — so no one can tell whether the six are
+     decisions or drift.
+
+CF5. FORM 59 — an observer that sees and cannot say. §CB was an observer that never
+     looks at the writer; §CF looks, sees, and cannot speak. The nearest predecessor is
+     §CD (a rule in one instance); here the rule exists, covers every page, works
+     correctly — and still means nothing, because it talks into `info`. The difference
+     between «not checked» and «checked into a channel no one hears»: the second is
+     worse, because the report prints «consistent across pages» on success and prints
+     nothing at all on failure.
+
+CF6. WHAT THIS IS NOT. Not a claim the six should be changed — all six may be deliberate
+     (portrait for the card, landscape for the hero is normal practice). Not a claim
+     R.note is useless — humans read notes. The defect is that the ONE mechanism able
+     to notice is structurally unable to say so.
+
+CF7. REPRODUCE. evidence/guard-that-can-see-and-not-say.txt; gate 64. Controls: A R.note
+     really writes to `info` and the exit code really is a function of `errors` alone;
+     B the guard really compares the two image sets and really calls R.note on a
+     mismatch; C a divergence really exists today (6 of 25 comparable); D the same file
+     has a channel that DOES fail; E the guard's wording is advisory («consider»), so
+     the finding is «the divergence was never triaged», not «6 pages are broken».
+     Mutations: claim R.note is load-bearing (A); claim the guard is dead code (B);
+     claim nothing diverges (C).
+
+CF8. AN ERROR IN MY OWN MEASUREMENT, FIXED BEFORE PUBLICATION. The first replication ran
+     on PAGE files and found 45 checked with zero offenders — because og tags and
+     LCP images render from components, not pages. Rewritten on components, and six
+     appeared at once. This is the THIRD time this session that I measured the wrong
+     owner (§CB «naming ≠ checking», §CE direct imports instead of the graph): one
+     mistake in three costumes.
+
+STATUS: verify-all.sh 66/66 PASS, 0 skipped. Product b3b054c31.

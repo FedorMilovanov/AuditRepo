@@ -552,3 +552,12 @@ Read in order, §AU–§AZ describe a single system rather than six findings. Ga
 - **Form 58** — a capability living in one instance. §CD was a rule applied to one file; §CE is an implementation living in one component. §CC–§CE share a denominator: the system does not distinguish «done» from «done everywhere».
 - **Two errors in my own measurement, fixed before publication.** First pass measured skip-link on each page's *direct* imports and reported 90 pages without one — false, because `GillPart1PageChrome` mounts `SeriesReaderChrome`, which has it; rewritten as a transitive walk of the import graph (19). Second: control B demanded `<main>` from `MapPageShell`, which supplies only `<html>`/`<body>`.
 - Fix (owner's decision): move the skip link into the shared map body (`KartyHoldingPage`/`MapPageShell`) so all eleven routes get it from one place.
+### AO. The one guard that compares og:image with LCP speaks into a channel that cannot fail (§CF)
+
+- **The guard.** `audit-pro.js:3770` `ogImageHeroAlignmentGuard` compares each page's `og:image` basename against its `fetchpriority="high"` (LCP) images.
+- **The channel.** On mismatch it calls `R.note`, defined at `:136` as `note(msg) { this.info.push(msg); }`. The verdict is `:4792 process.exit(R.errors.length ? 1 : 0)` — **`info` is never consulted**. The same file owns `R.err` → `errors`, so this is a choice inside one runner, not a limitation.
+- **The divergence exists:** 45 components emit `og:image`, 25 also carry an LCP-high image, and **6 of those 25 disagree** — Antisovetov, GillPart1, GillSpravochnik, Hermenevtika, KodDaVinchi, Krajne.
+- **Not claimed:** that the six are wrong. A portrait for the card and a landscape hero is normal, and the guard says «consider aligning». The defect is that the divergence **was never triaged and cannot be**: the report prints «consistent across pages» on success and nothing at all on failure.
+- **Form 59** — an observer that sees and cannot say. §CB never looked at the writer; §CF looks, sees, and has no voice.
+- **An error in my own measurement, fixed before publication.** The first replication ran on *page* files and found zero offenders; og tags and LCP images render from components. Third instance this session of measuring the wrong owner (§CB naming, §CE direct imports).
+- Fix (owner's decision): either wire the guard to `R.warn` if the divergence is a real policy, or delete the six-way comparison and state the policy as «og and hero may differ» — a check nobody can hear is worse than no check.

@@ -66,6 +66,7 @@ RESULT: all runnable checks passed, 0 skipped
 | **лендинг книги говорит «четыре главы» трижды и перечисляет три (глава I без пункта)** | `REPORT.md` §CC → `python3 evidence/four-chapter-claim-lists-three.py` (гейт 61) |
 | **«картинку надо описать» действует на 1 странице из 51; 11 голов baptisty без alt** | `REPORT.md` §CD → `python3 evidence/og-image-alt-required-on-404-only.py` (гейт 62) |
 | **одна карта предлагает пропустить навигацию, девять — нет** | `REPORT.md` §CE → `python3 evidence/one-map-skips-nine-do-not.py` (гейт 63) |
+| **страж og↔LCP говорит в канал `info`, который не может провалить прогон** | `REPORT.md` §CF → `python3 evidence/guard-that-can-see-and-not-say.py` (гейт 64) |
 
 **Сдача сессии: `DELIVERY.md`** — пять форм, четыре исправленные ошибки собственных измерений, что проверено и признано чистым, семь незапущенных хвостов.
 

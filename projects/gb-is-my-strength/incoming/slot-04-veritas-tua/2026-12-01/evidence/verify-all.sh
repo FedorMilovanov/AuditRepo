@@ -1012,6 +1012,23 @@ if have_product; then
     fi
 fi
 
+# 64. §CF: audit-pro.js:3770 ogImageHeroAlignmentGuard compares every page's og:image
+#     with its fetchpriority="high" (LCP) image, finds 6 disagreements today, and
+#     reports them through R.note — which lands in `info`. The script's verdict is
+#     :4792 process.exit(R.errors.length ? 1 : 0), and `info` is never consulted. The
+#     same file owns R.err, which does decide the exit code, so this is a choice inside
+#     one runner, not a limitation of it. The guard's own wording says «consider
+#     aligning», so the defect is NOT «6 pages are wrong» — it is that the divergence
+#     was never triaged and cannot be.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/guard-that-can-see-and-not-say.py") >"$OUT" 2>&1; then
+        pass "guard-that-can-see-and-not-say (og vs LCP: 6 of 25 differ; reported via R.note, which cannot fail)"
+    else
+        fail "guard-that-can-see-and-not-say (the note/err wiring or the divergences changed — re-measure)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then
