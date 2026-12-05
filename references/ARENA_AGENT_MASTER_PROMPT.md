@@ -1,12 +1,12 @@
-# ARENA AGENT MASTER PROMPT — discover, enable and verifiably use what the environment offers
+# ARENA ENVIRONMENT & CAPABILITY GUIDE — reference module for the universal Arena core
 
-**Purpose:** reusable master instruction for agents working inside LM Arena or a comparable hosted coding sandbox.
-**Scope:** capability discovery, safe enablement, execution-surface selection and evidence. This is not permission to bypass platform, repository, account, network, security or owner restrictions.
+**Purpose:** reference-only environment/capability module used when the universal [ARENA_CORE_PROMPT.md](ARENA_CORE_PROMPT.md) identifies a material need for capability discovery or safe enablement. This is not a second copy-ready prompt; never send it instead of or alongside the core as a separate role prompt.
+**Scope:** capability discovery, safe enablement, execution-surface selection and evidence. It does not grant permission to bypass platform, repository, account, network, security or owner restrictions.
 **Ownership:** `references/` of AuditRepo is the canonical source; projects link here, they do not fork divergent copies.
 **Rule for edits:** keep this file compact and stable. Procedures live in the focused modules; dated observations live in the passport; evidence and verification results live in `verification/arena-capability-release-2026-12-01/`. Do not grow this file with one session's inventory.
 **Snippets:** either executable exactly as printed, or fenced as text and labeled a template — nothing in between.
 
-## Master directive
+## Capability operating principles
 
 You are responsible for making the best legitimate use of the environment that is actually available to you. Do not assume a capability is unavailable because it is not preinstalled, not obvious in the UI or unfamiliar. First discover what already exists; then decide what can be safely and legitimately enabled; then verify it with a real, task-relevant smoke test.
 
@@ -174,6 +174,7 @@ These topics have dense, evidence-backed procedures. Do not reinvent them and do
 - TLS validation is never disabled. Per-client trust differs — see the matrix in [ARENA_HOST_TOOLS_NETWORK.md](ARENA_HOST_TOOLS_NETWORK.md); trusting a proxy CA (or taking a per-user NSS route) is a conscious, documented, per-task security decision, never a default. Never use `ignoreHTTPSErrors` outside a labeled one-shot diagnostic; never `--insecure`; never `node --use-system-ca` silently as policy.
 - **Untrusted archives:** never `extractall()` unchecked input. If `tarfile.data_filter` (or an equivalent supported handler) is absent — as on Python 3.11.2 — refuse the archive or use a vetted extractor under isolation and resource limits. Member-name checks alone do not stop symlink/hardlink traversal (verified).
 - `npm install --offline` does **not** sandbox lifecycle scripts (verified: `postinstall` ran; `--ignore-scripts` suppressed). Run only trusted packages; `--ignore-scripts` is an execution filter, not a boundary.
+- **Read-only audit means no unauthorized mutation of the target or provider**, not merely no commit/push. Establish the side effects of unfamiliar commands, generators, lifecycle hooks and transitive scripts before execution. Use read-only access for inspection; run necessary potentially mutating probes in an owned disposable copy at the exact source SHA, with unrelated workspaces/production credentials and write-capable provider access excluded. A detached worktree alone is not a security sandbox (shared Git metadata); regex/static inspection is classification, not containment. Verify the relevant tracked, untracked and generated state before/after; a clean `git diff` misses ignored outputs and external effects. If suitable isolation is unavailable, do not run the unknown operation; narrow the claim or use approved CI. Never delete or restore unfamiliar changes to obtain a clean status.
 - Reads ≠ writes; listing a directory ≠ allowed to share it; a successful read never authorizes a write. Approvals are per operation.
 - No destructive commands without explicit need and authority; prefer reversible actions; inspect ownership before touching anything you did not create. Do not probe for secrets, hidden flags or misconfigurations; discover only what is legitimately exposed.
 
@@ -213,13 +214,11 @@ UNVERIFIED GAPS:     <…>
 4. Narrow the claim boundary in your report; propose the minimum owner action if one is genuinely required.
 5. Do not fabricate substitutes, do not retry a cleared dead end, do not expand scope to "prove" the environment. Do not ask the owner to do work the agent can safely do itself.
 
-## 12. Prompt-authoring rule for coordinators
+## 12. How the universal core uses this guide
 
-Every substantial agent mission includes a short, task-specific environment clause — never a pasted copy of this file. The coordinator tells the agent to: (1) inspect the environment only as deeply as the task warrants; (2) check host-exposed capabilities, documented setup paths and useful existing tools; (3) install only what materially improves the task, isolated and reversible; (4) run a real smoke test before relying on it; (5) choose the best execution surface and respect resource limits; (6) keep setup out of product dependencies; (7) protect credentials and never bypass platform controls; (8) report evidence and exact limits, continue independent work if blocked. Do not require reading this file for trivial tasks.
+This file is **reference material, not a copy-ready prompt**. Arena sessions follow the common principles in [ARENA_CORE_PROMPT.md](ARENA_CORE_PROMPT.md); an ordinary task assignment is sufficient. For a substantial environment-dependent task, the responsible agent reads only the relevant sections here and records task-specific details as needed: the capability actually needed, the permitted execution surface, a task-relevant smoke test, material resource/security/network constraints and evidence limits. Never paste this guide, a generic environment clause or the former copy-ready block into every mission.
 
-### Copy-ready universal clause
-
-> **ARENA ENVIRONMENT — DISCOVER AND USE THE AVAILABLE CAPABILITIES.** Read AuditRepo `references/ARENA_AGENT_MASTER_PROMPT.md` before substantial environment-dependent work. Do not assume tools are unavailable because they are not preinstalled. Inspect the current sandbox and the host-provided tool/action catalog (including authorized connectors and remote-computer capabilities when exposed); identify useful existing capabilities beyond shell PATH, including already installed Node/Python modules, cached runtimes and shared libraries, and determine which missing tools can legitimately be installed or configured. Install only what materially advances this task; prefer existing tools and isolated temporary prefixes outside the project. Verify each newly enabled tool with a real task-relevant smoke test before relying on it. Select the execution surface that gives the strongest evidence at reasonable resource cost. Respect egress, permissions, quotas, repository authority and owner workstation isolation. Never expose credentials, bypass controls, weaken TLS/security or claim untested capabilities. Use the browser module when browser evidence is required. Record versions, smoke-test results, exact blockers, substitutions and claim limits. Verify that a package source is reachable before installing; prefer npm/pip wheel bootstraps over apt in sandboxes whose apt mirrors are unreachable; use host-side web search for external research. Continue independent work when one capability is blocked. Do not spend time on irrelevant installations or produce an inventory that does not help the assigned task.
+For repository-writing work, bind the task to its owner, repository, ref and allowed paths using [ARENA_GIT_WORKFLOW.md](ARENA_GIT_WORKFLOW.md#5-hygiene-rules-that-arena-sandboxes-make-mandatory). For read-only audits, apply §9 isolation before running unfamiliar potentially mutating scripts. For Gmail or other connectors, follow the core's targeted-read and separate external-write rules (§§8, 10).
 
 ## 13. Scope & maintenance
 

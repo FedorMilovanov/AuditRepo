@@ -1,0 +1,624 @@
+{
+ "anchor": "025b9b2 local _site",
+ "question": "CALIPER MC-06: is the consent scroll lock really broken, what mechanism causes it, and does the fix already exist in the codebase?",
+ "runs": [
+  {
+   "route": "/svadebnye-torty/",
+   "ruleAttribution": [],
+   "linksV20Fixes": false,
+   "injectedFallbackStyle": true,
+   "baseline": {
+    "scrollY": 0,
+    "docElScrollTop": 0,
+    "bodyScrollTop": 0,
+    "scrollingElement": "HTML",
+    "seScrollHeight": 14374,
+    "seClientHeight": 844,
+    "docHeight": 14374,
+    "bodyRectH": 14374,
+    "htmlOvX": "hidden",
+    "htmlOvY": "auto",
+    "bodyOvX": "hidden",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "bodyTop": "",
+    "bodyClass": "mc-consent-open",
+    "htmlClass": "",
+    "lockCount": null,
+    "dialogScrollTop": 0,
+    "dialogScrollable": {
+     "sh": 431,
+     "ch": 431,
+     "ov": "auto"
+    },
+    "overlayOpen": {
+     "hidden": false,
+     "isOpen": true,
+     "pe": "auto",
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+     }
+    }
+   },
+   "dialogRect": {
+    "x": 0,
+    "y": 411,
+    "w": 390,
+    "h": 433,
+    "cx": 195,
+    "cy": 628
+   },
+   "wheel": [
+    {
+     "label": "inside dialog",
+     "x": 195,
+     "y": 628,
+     "dy": 500,
+     "scrollYBefore": 0,
+     "scrollYAfter": 500,
+     "delta": 500,
+     "dialogScrollTopBefore": 0,
+     "dialogScrollTopAfter": 0,
+     "dialogDelta": 0,
+     "events": [
+      {
+       "phase": "capture",
+       "target": "#mc-consent-description",
+       "dy": 500,
+       "dp": false,
+       "dpAfter": false,
+       "passive": true
+      }
+     ]
+    },
+    {
+     "label": "over overlay, top-left (outside dialog)",
+     "x": 18,
+     "y": 18,
+     "dy": 500,
+     "scrollYBefore": 500,
+     "scrollYAfter": 1000,
+     "delta": 500,
+     "dialogScrollTopBefore": 0,
+     "dialogScrollTopAfter": 0,
+     "dialogDelta": 0,
+     "events": [
+      {
+       "phase": "capture",
+       "target": "div.mc-consent-overlay.is-open",
+       "dy": 500,
+       "dp": false,
+       "dpAfter": false,
+       "passive": true
+      }
+     ]
+    },
+    {
+     "label": "over overlay, bottom edge",
+     "x": 18,
+     "y": 832,
+     "dy": 500,
+     "scrollYBefore": 1000,
+     "scrollYAfter": 1500,
+     "delta": 500,
+     "dialogScrollTopBefore": 0,
+     "dialogScrollTopAfter": 0,
+     "dialogDelta": 0,
+     "events": [
+      {
+       "phase": "capture",
+       "target": "#mc-consent-dialog",
+       "dy": 500,
+       "dp": false,
+       "dpAfter": false,
+       "passive": true
+      }
+     ]
+    }
+   ],
+   "keyboard": [
+    {
+     "label": "PageDown, focus=body",
+     "key": "PageDown",
+     "times": 1,
+     "activeElement": "body.mc-consent-open",
+     "scrollYBefore": 1500,
+     "scrollYAfter": 2238,
+     "delta": 738
+    },
+    {
+     "label": "ArrowDown x3",
+     "key": "ArrowDown",
+     "times": 3,
+     "activeElement": "body.mc-consent-open",
+     "scrollYBefore": 2238,
+     "scrollYAfter": 2358,
+     "delta": 120
+    },
+    {
+     "label": "Space",
+     "key": "Space",
+     "times": 1,
+     "activeElement": "body.mc-consent-open",
+     "scrollYBefore": 2358,
+     "scrollYAfter": 3096,
+     "delta": 738
+    }
+   ],
+   "programmatic": {
+    "before": 3096,
+    "afterScrollTo500": 500,
+    "afterScrollBy238": 738,
+    "afterDocElScrollTop900": 900
+   },
+   "cfA_removeBodyClass": {
+    "bodyOvY": "auto",
+    "scrollY": 0
+   },
+   "cfA_wheel": {
+    "label": "after removing body.mc-consent-open",
+    "x": 18,
+    "y": 832,
+    "dy": 500,
+    "scrollYBefore": 0,
+    "scrollYAfter": 500,
+    "delta": 500,
+    "dialogScrollTopBefore": 0,
+    "dialogScrollTopAfter": 0,
+    "dialogDelta": 0,
+    "events": [
+     {
+      "phase": "capture",
+      "target": "#mc-consent-dialog",
+      "dy": 500,
+      "dp": false,
+      "dpAfter": false,
+      "passive": true
+     }
+    ]
+   },
+   "cfB_htmlOverflowHidden": {
+    "scrollYBefore": 400,
+    "scrollYImmediatelyAfter": 400,
+    "collapsed": false,
+    "docHeight": 14374
+   },
+   "cfB_wheel": {
+    "label": "with html{overflow:hidden} inline",
+    "x": 18,
+    "y": 832,
+    "dy": 500,
+    "scrollYBefore": 400,
+    "scrollYAfter": 400,
+    "delta": 0,
+    "dialogScrollTopBefore": 0,
+    "dialogScrollTopAfter": 0,
+    "dialogDelta": 0,
+    "events": [
+     {
+      "phase": "capture",
+      "target": "#mc-consent-dialog",
+      "dy": 500,
+      "dp": false,
+      "dpAfter": false,
+      "passive": true
+     }
+    ]
+   },
+   "cfB_afterRestore": {
+    "scrollY": 400
+   },
+   "cfC_lockBodyExists": false,
+   "cfD_htmlClass": {
+    "scrollYBefore": 500,
+    "scrollYAfter": 500,
+    "collapsed": false,
+    "htmlOvY": "hidden"
+   },
+   "cfD_wheel": {
+    "label": "with html.mc-consent-open rule",
+    "x": 18,
+    "y": 832,
+    "dy": 500,
+    "scrollYBefore": 500,
+    "scrollYAfter": 500,
+    "delta": 0,
+    "dialogScrollTopBefore": 0,
+    "dialogScrollTopAfter": 0,
+    "dialogDelta": 0,
+    "events": [
+     {
+      "phase": "capture",
+      "target": "#mc-consent-dialog",
+      "dy": 500,
+      "dp": false,
+      "dpAfter": false,
+      "passive": true
+     }
+    ]
+   },
+   "afterEscape": {
+    "scrollY": 600,
+    "yBeforeClose": 600,
+    "bodyClass": "",
+    "overlayHidden": true
+   },
+   "afterEscapeWheel": {
+    "label": "after Escape (dialog closed)",
+    "x": 18,
+    "y": 832,
+    "dy": 500,
+    "scrollYBefore": 600,
+    "scrollYAfter": 1100,
+    "delta": 500,
+    "dialogScrollTopBefore": 0,
+    "dialogScrollTopAfter": 0,
+    "dialogDelta": 0,
+    "events": [
+     {
+      "phase": "capture",
+      "target": "div.wed-hero-details",
+      "dy": 500,
+      "dp": false,
+      "dpAfter": false,
+      "passive": true
+     }
+    ]
+   },
+   "coverage": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlay": {
+     "w": 0,
+     "h": 0,
+     "areaPct": 0
+    },
+    "dialog": {
+     "w": 0,
+     "h": 0,
+     "areaPct": 0,
+     "visiblePctOfViewportH": 0
+    },
+    "elementFromPointCenterColumn": {
+     "y10": "div.wed-hero-details",
+     "y40": "div.wed-hero-details",
+     "y90": "img"
+    },
+    "ariaModal": "true",
+    "role": "dialog"
+   }
+  },
+  {
+   "route": "/",
+   "ruleAttribution": [],
+   "linksV20Fixes": true,
+   "injectedFallbackStyle": false,
+   "baseline": {
+    "scrollY": 0,
+    "docElScrollTop": 0,
+    "bodyScrollTop": 0,
+    "scrollingElement": "HTML",
+    "seScrollHeight": 12039,
+    "seClientHeight": 844,
+    "docHeight": 12039,
+    "bodyRectH": 12039,
+    "htmlOvX": "clip",
+    "htmlOvY": "visible",
+    "bodyOvX": "hidden",
+    "bodyOvY": "hidden",
+    "bodyPos": "static",
+    "bodyTop": "",
+    "bodyClass": "mc-home mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready mc-consent-open mc-dock-out",
+    "htmlClass": "mc-mobile-app",
+    "lockCount": null,
+    "dialogScrollTop": 0,
+    "dialogScrollable": {
+     "sh": 469,
+     "ch": 469,
+     "ov": "auto"
+    },
+    "overlayOpen": {
+     "hidden": false,
+     "isOpen": true,
+     "pe": "auto",
+     "r": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+     }
+    }
+   },
+   "dialogRect": {
+    "x": 0,
+    "y": 374,
+    "w": 390,
+    "h": 470,
+    "cx": 195,
+    "cy": 609
+   },
+   "wheel": [
+    {
+     "label": "inside dialog",
+     "x": 195,
+     "y": 609,
+     "dy": 500,
+     "scrollYBefore": 0,
+     "scrollYAfter": 500,
+     "delta": 500,
+     "dialogScrollTopBefore": 0,
+     "dialogScrollTopAfter": 0,
+     "dialogDelta": 0,
+     "events": [
+      {
+       "phase": "capture",
+       "target": "#mc-consent-dialog",
+       "dy": 500,
+       "dp": false,
+       "dpAfter": false,
+       "passive": true
+      }
+     ]
+    },
+    {
+     "label": "over overlay, top-left (outside dialog)",
+     "x": 18,
+     "y": 18,
+     "dy": 500,
+     "scrollYBefore": 500,
+     "scrollYAfter": 1000,
+     "delta": 500,
+     "dialogScrollTopBefore": 0,
+     "dialogScrollTopAfter": 0,
+     "dialogDelta": 0,
+     "events": [
+      {
+       "phase": "capture",
+       "target": "div.mc-consent-overlay.is-open",
+       "dy": 500,
+       "dp": false,
+       "dpAfter": false,
+       "passive": true
+      }
+     ]
+    },
+    {
+     "label": "over overlay, bottom edge",
+     "x": 18,
+     "y": 832,
+     "dy": 500,
+     "scrollYBefore": 1000,
+     "scrollYAfter": 1500,
+     "delta": 500,
+     "dialogScrollTopBefore": 0,
+     "dialogScrollTopAfter": 0,
+     "dialogDelta": 0,
+     "events": [
+      {
+       "phase": "capture",
+       "target": "#mc-consent-dialog",
+       "dy": 500,
+       "dp": false,
+       "dpAfter": false,
+       "passive": true
+      }
+     ]
+    }
+   ],
+   "keyboard": [
+    {
+     "label": "PageDown, focus=body",
+     "key": "PageDown",
+     "times": 1,
+     "activeElement": "body.mc-home",
+     "scrollYBefore": 1500,
+     "scrollYAfter": 2098,
+     "delta": 598
+    },
+    {
+     "label": "ArrowDown x3",
+     "key": "ArrowDown",
+     "times": 3,
+     "activeElement": "body.mc-home",
+     "scrollYBefore": 2098,
+     "scrollYAfter": 2218,
+     "delta": 120
+    },
+    {
+     "label": "Space",
+     "key": "Space",
+     "times": 1,
+     "activeElement": "body.mc-home",
+     "scrollYBefore": 2218,
+     "scrollYAfter": 2816,
+     "delta": 598
+    }
+   ],
+   "programmatic": {
+    "before": 2816,
+    "afterScrollTo500": 500,
+    "afterScrollBy238": 738,
+    "afterDocElScrollTop900": 900
+   },
+   "cfA_removeBodyClass": {
+    "bodyOvY": "visible",
+    "scrollY": 0
+   },
+   "cfA_wheel": {
+    "label": "after removing body.mc-consent-open",
+    "x": 18,
+    "y": 832,
+    "dy": 500,
+    "scrollYBefore": 0,
+    "scrollYAfter": 500,
+    "delta": 500,
+    "dialogScrollTopBefore": 0,
+    "dialogScrollTopAfter": 0,
+    "dialogDelta": 0,
+    "events": [
+     {
+      "phase": "capture",
+      "target": "#mc-consent-dialog",
+      "dy": 500,
+      "dp": false,
+      "dpAfter": false,
+      "passive": true
+     }
+    ]
+   },
+   "cfB_htmlOverflowHidden": {
+    "scrollYBefore": 400,
+    "scrollYImmediatelyAfter": 400,
+    "collapsed": false,
+    "docHeight": 12708
+   },
+   "cfB_wheel": {
+    "label": "with html{overflow:hidden} inline",
+    "x": 18,
+    "y": 832,
+    "dy": 500,
+    "scrollYBefore": 400,
+    "scrollYAfter": 400,
+    "delta": 0,
+    "dialogScrollTopBefore": 0,
+    "dialogScrollTopAfter": 0,
+    "dialogDelta": 0,
+    "events": [
+     {
+      "phase": "capture",
+      "target": "#mc-consent-dialog",
+      "dy": 500,
+      "dp": false,
+      "dpAfter": false,
+      "passive": true
+     }
+    ]
+   },
+   "cfB_afterRestore": {
+    "scrollY": 400
+   },
+   "cfC_lockBodyExists": true,
+   "cfC_afterLock": {
+    "scrollY": 0,
+    "bodyPos": "fixed",
+    "bodyTop": "-738px",
+    "lockCount": "1",
+    "docHeight": 844
+   },
+   "cfC_wheel": {
+    "label": "with lockBody() active",
+    "x": 18,
+    "y": 832,
+    "dy": 500,
+    "scrollYBefore": 0,
+    "scrollYAfter": 0,
+    "delta": 0,
+    "dialogScrollTopBefore": 0,
+    "dialogScrollTopAfter": 0,
+    "dialogDelta": 0,
+    "events": [
+     {
+      "phase": "capture",
+      "target": "#mc-consent-dialog",
+      "dy": 500,
+      "dp": false,
+      "dpAfter": false,
+      "passive": true
+     }
+    ]
+   },
+   "cfC_afterUnlock": {
+    "scrollY": 738,
+    "bodyPos": "static",
+    "lockCount": "0"
+   },
+   "cfC_positionRestored": true,
+   "cfC_preLockScrollY": 738,
+   "cfD_htmlClass": {
+    "scrollYBefore": 500,
+    "scrollYAfter": 500,
+    "collapsed": false,
+    "htmlOvY": "hidden"
+   },
+   "cfD_wheel": {
+    "label": "with html.mc-consent-open rule",
+    "x": 18,
+    "y": 832,
+    "dy": 500,
+    "scrollYBefore": 500,
+    "scrollYAfter": 500,
+    "delta": 0,
+    "dialogScrollTopBefore": 0,
+    "dialogScrollTopAfter": 0,
+    "dialogDelta": 0,
+    "events": [
+     {
+      "phase": "capture",
+      "target": "#mc-consent-dialog",
+      "dy": 500,
+      "dp": false,
+      "dpAfter": false,
+      "passive": true
+     }
+    ]
+   },
+   "afterEscape": {
+    "scrollY": 600,
+    "yBeforeClose": 600,
+    "bodyClass": "mc-home mc-dock-idle has-mc-nav mc-nav-ready mc-dock-out",
+    "overlayHidden": true
+   },
+   "afterEscapeWheel": {
+    "label": "after Escape (dialog closed)",
+    "x": 18,
+    "y": 832,
+    "dy": 500,
+    "scrollYBefore": 600,
+    "scrollYAfter": 1100,
+    "delta": 500,
+    "dialogScrollTopBefore": 0,
+    "dialogScrollTopAfter": 0,
+    "dialogDelta": 0,
+    "events": [
+     {
+      "phase": "capture",
+      "target": "#about",
+      "dy": 500,
+      "dp": false,
+      "dpAfter": false,
+      "passive": true
+     }
+    ]
+   },
+   "coverage": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "overlay": {
+     "w": 0,
+     "h": 0,
+     "areaPct": 0
+    },
+    "dialog": {
+     "w": 0,
+     "h": 0,
+     "areaPct": 0,
+     "visiblePctOfViewportH": 0
+    },
+    "elementFromPointCenterColumn": {
+     "y10": "img",
+     "y40": "div.about-text-col",
+     "y90": "h3"
+    },
+    "ariaModal": "true",
+    "role": "dialog"
+   }
+  }
+ ]
+}

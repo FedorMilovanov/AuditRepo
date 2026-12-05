@@ -1,0 +1,68 @@
+{
+  "anchor": "c02678ae8229ccae88116e71231e2d97c0748b7b",
+  "runtime": {
+    "390x844": {
+      "stored_before_choice": "denied",
+      "status": "Аналитика отключена",
+      "body_overflow": "hidden",
+      "dialog": {
+        "x": 0,
+        "y": 411.15625,
+        "width": 390,
+        "height": 432.84375
+      },
+      "h1_click_blocked": true
+    },
+    "1440x844": {
+      "stored_before_choice": "denied",
+      "status": "Аналитика отключена",
+      "body_overflow": "hidden",
+      "dialog": {
+        "x": 435,
+        "y": 240.515625,
+        "width": 570,
+        "height": 362.96875
+      },
+      "h1_click_blocked": true
+    }
+  },
+  "asset_census": {
+    "source_unversioned": 30,
+    "source_versioned": 1,
+    "built_unversioned": 0,
+    "built_jsh_hash": "1584dd76c682",
+    "built_pages": 31
+  },
+  "mutation_replay": {
+    "target": "prigorody/gatchina/index.html",
+    "sed": "s#consent-analytics.js?v=20261128r01#consent-analytics.js?v=20269999r98#",
+    "result": "no-op because source Gatchina has versionless URL",
+    "audit_exit": 0,
+    "release_contract_exit": 0,
+    "meaning": "exit 0 after no-op does not prove the advertised test"
+  },
+  "landing_faq": [
+    {
+      "text": "За сколько времени заказывать свадебный торт?",
+      "mobile": [
+        342,
+        72
+      ],
+      "desktop": [
+        880,
+        44
+      ]
+    },
+    {
+      "text": "Доставляете торт к ресторану?",
+      "mobile": [
+        342,
+        44
+      ],
+      "desktop": [
+        880,
+        44
+      ]
+    }
+  ]
+}

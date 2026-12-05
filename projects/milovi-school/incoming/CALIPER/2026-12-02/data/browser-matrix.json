@@ -1,0 +1,876 @@
+{
+ "anchor": "9a0b52e6bcfda5635694b83cf2ec88150b7901e6",
+ "base": "http://127.0.0.1:8090",
+ "measured": "2026-12-02",
+ "environment": "Chromium 153.0.8010.0 via @sparticuz/chromium + playwright 1.64.1; Google Fonts substituted with local @fontsource Cormorant Garamond subsets so real type metrics are used (the sandbox cannot reach fonts.googleapis.com)",
+ "F1_heroCtaVsDock": {
+  "375x667": [
+   {
+    "label": "Открыть архив",
+    "rect": [
+     16,
+     573,
+     168,
+     51
+    ],
+    "dockTop": 584,
+    "coveredPct": 79,
+    "centreTapLandsOn": "dock/other"
+   },
+   {
+    "label": "Milovi Cake →",
+    "rect": [
+     16,
+     639,
+     168,
+     51
+    ],
+    "dockTop": 584,
+    "coveredPct": 15,
+    "centreTapLandsOn": "self"
+   }
+  ],
+  "360x740": [
+   {
+    "label": "Открыть архив",
+    "rect": [
+     16,
+     573,
+     168,
+     51
+    ],
+    "dockTop": 657,
+    "coveredPct": 0,
+    "centreTapLandsOn": "self"
+   },
+   {
+    "label": "Milovi Cake →",
+    "rect": [
+     16,
+     639,
+     168,
+     51
+    ],
+    "dockTop": 657,
+    "coveredPct": 66,
+    "centreTapLandsOn": "dock/other"
+   }
+  ],
+  "390x844": [
+   {
+    "label": "Открыть архив",
+    "rect": [
+     16,
+     721,
+     168,
+     51
+    ],
+    "dockTop": 761,
+    "coveredPct": 22,
+    "centreTapLandsOn": "self"
+   },
+   {
+    "label": "Milovi Cake →",
+    "rect": [
+     200,
+     721,
+     168,
+     51
+    ],
+    "dockTop": 761,
+    "coveredPct": 22,
+    "centreTapLandsOn": "self"
+   }
+  ],
+  "414x896": [
+   {
+    "label": "Открыть архив",
+    "rect": [
+     16,
+     767,
+     168,
+     51
+    ],
+    "dockTop": 813,
+    "coveredPct": 10,
+    "centreTapLandsOn": "self"
+   },
+   {
+    "label": "Milovi Cake →",
+    "rect": [
+     200,
+     767,
+     168,
+     51
+    ],
+    "dockTop": 813,
+    "coveredPct": 10,
+    "centreTapLandsOn": "self"
+   }
+  ],
+  "430x932": [
+   {
+    "label": "Открыть архив",
+    "rect": [
+     16,
+     799,
+     168,
+     51
+    ],
+    "dockTop": 849,
+    "coveredPct": 1,
+    "centreTapLandsOn": "self"
+   },
+   {
+    "label": "Milovi Cake →",
+    "rect": [
+     200,
+     799,
+     168,
+     51
+    ],
+    "dockTop": 849,
+    "coveredPct": 1,
+    "centreTapLandsOn": "self"
+   }
+  ]
+ },
+ "F2_cards": {
+  "320x800": {
+   "first": {
+    "catH": 1545,
+    "docH": 6627,
+    "archiveDocTop": 3469,
+    "cards": [
+     170,
+     170,
+     342,
+     342
+    ]
+   },
+   "settled": {
+    "catH": 1200,
+    "docH": 6282,
+    "archiveDocTop": 3124,
+    "cards": [
+     {
+      "name": "Шефы & Мастера",
+      "h": 170,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 0
+     },
+     {
+      "name": "Техники",
+      "h": 170,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 0
+     },
+     {
+      "name": "Рецепты",
+      "h": 170,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 0
+     },
+     {
+      "name": "Сладкие цифры Франции",
+      "h": 170,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 0
+     }
+    ]
+   }
+  },
+  "360x740": {
+   "first": {
+    "catH": 1566,
+    "docH": 6318,
+    "archiveDocTop": 3428,
+    "cards": [
+     195,
+     195,
+     342,
+     342
+    ]
+   },
+   "settled": {
+    "catH": 1271,
+    "docH": 6023,
+    "archiveDocTop": 3133,
+    "cards": [
+     {
+      "name": "Шефы & Мастера",
+      "h": 195,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 50
+     },
+     {
+      "name": "Техники",
+      "h": 195,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 50
+     },
+     {
+      "name": "Рецепты",
+      "h": 195,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 50
+     },
+     {
+      "name": "Сладкие цифры Франции",
+      "h": 195,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 0
+     }
+    ]
+   }
+  },
+  "375x667": {
+   "first": {
+    "catH": 1723,
+    "docH": 6475,
+    "archiveDocTop": 3585,
+    "cards": [
+     204,
+     342,
+     342,
+     342
+    ]
+   },
+   "settled": {
+    "catH": 1309,
+    "docH": 6061,
+    "archiveDocTop": 3171,
+    "cards": [
+     {
+      "name": "Шефы & Мастера",
+      "h": 204,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 81
+     },
+     {
+      "name": "Техники",
+      "h": 204,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 81
+     },
+     {
+      "name": "Рецепты",
+      "h": 204,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 81
+     },
+     {
+      "name": "Сладкие цифры Франции",
+      "h": 204,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 40
+     }
+    ]
+   }
+  },
+  "390x844": {
+   "first": {
+    "catH": 1475,
+    "docH": 6269,
+    "archiveDocTop": 3419,
+    "cards": [
+     213,
+     213,
+     213,
+     342
+    ]
+   },
+   "settled": {
+    "catH": 1346,
+    "docH": 6140,
+    "archiveDocTop": 3290,
+    "cards": [
+     {
+      "name": "Шефы & Мастера",
+      "h": 213,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Техники",
+      "h": 213,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Рецепты",
+      "h": 213,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Сладкие цифры Франции",
+      "h": 213,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 56
+     }
+    ]
+   }
+  },
+  "414x896": {
+   "first": {
+    "catH": 1520,
+    "docH": 6311,
+    "archiveDocTop": 3509,
+    "cards": [
+     228,
+     228,
+     228,
+     342
+    ]
+   },
+   "settled": {
+    "catH": 1406,
+    "docH": 6197,
+    "archiveDocTop": 3396,
+    "cards": [
+     {
+      "name": "Шефы & Мастера",
+      "h": 228,
+      "badgeVisiblePct": 100,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Техники",
+      "h": 228,
+      "badgeVisiblePct": 18,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Рецепты",
+      "h": 228,
+      "badgeVisiblePct": 100,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Сладкие цифры Франции",
+      "h": 228,
+      "badgeVisiblePct": 18,
+      "nameVisiblePct": 100
+     }
+    ]
+   }
+  },
+  "430x932": {
+   "first": {
+    "catH": 1550,
+    "docH": 6301,
+    "archiveDocTop": 3571,
+    "cards": [
+     238,
+     238,
+     238,
+     342
+    ]
+   },
+   "settled": {
+    "catH": 1446,
+    "docH": 6197,
+    "archiveDocTop": 3467,
+    "cards": [
+     {
+      "name": "Шефы & Мастера",
+      "h": 238,
+      "badgeVisiblePct": 100,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Техники",
+      "h": 238,
+      "badgeVisiblePct": 58,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Рецепты",
+      "h": 238,
+      "badgeVisiblePct": 100,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Сладкие цифры Франции",
+      "h": 238,
+      "badgeVisiblePct": 58,
+      "nameVisiblePct": 100
+     }
+    ]
+   }
+  },
+  "640x800": {
+   "first": {
+    "catH": 843,
+    "docH": 5008,
+    "archiveDocTop": 2634,
+    "cards": [
+     185,
+     185,
+     185,
+     185
+    ]
+   },
+   "settled": {
+    "catH": 843,
+    "docH": 5008,
+    "archiveDocTop": 2634,
+    "cards": [
+     {
+      "name": "Шефы & Мастера",
+      "h": 185,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 17
+     },
+     {
+      "name": "Техники",
+      "h": 185,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 17
+     },
+     {
+      "name": "Рецепты",
+      "h": 185,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 17
+     },
+     {
+      "name": "Сладкие цифры Франции",
+      "h": 185,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 0
+     }
+    ]
+   }
+  },
+  "768x1024": {
+   "first": {
+    "catH": 827,
+    "docH": 5378,
+    "archiveDocTop": 2800,
+    "cards": [
+     225,
+     225,
+     225,
+     225
+    ]
+   },
+   "settled": {
+    "catH": 827,
+    "docH": 5378,
+    "archiveDocTop": 2800,
+    "cards": [
+     {
+      "name": "Шефы & Мастера",
+      "h": 225,
+      "badgeVisiblePct": 93,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Техники",
+      "h": 225,
+      "badgeVisiblePct": 3,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Рецепты",
+      "h": 225,
+      "badgeVisiblePct": 93,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Сладкие цифры Франции",
+      "h": 225,
+      "badgeVisiblePct": 0,
+      "nameVisiblePct": 74
+     }
+    ]
+   }
+  },
+  "1024x768": {
+   "first": {
+    "catH": 987,
+    "docH": 4990,
+    "archiveDocTop": 2601,
+    "cards": [
+     300,
+     300,
+     300,
+     300
+    ]
+   },
+   "settled": {
+    "catH": 987,
+    "docH": 4990,
+    "archiveDocTop": 2601,
+    "cards": [
+     {
+      "name": "Шефы & Мастера",
+      "h": 300,
+      "badgeVisiblePct": 100,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Техники",
+      "h": 300,
+      "badgeVisiblePct": 100,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Рецепты",
+      "h": 300,
+      "badgeVisiblePct": 100,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Сладкие цифры Франции",
+      "h": 300,
+      "badgeVisiblePct": 100,
+      "nameVisiblePct": 100
+     }
+    ]
+   }
+  },
+  "1440x900": {
+   "first": {
+    "catH": 1168,
+    "docH": 5101,
+    "archiveDocTop": 2995,
+    "cards": [
+     380,
+     380,
+     380,
+     380
+    ]
+   },
+   "settled": {
+    "catH": 1168,
+    "docH": 5101,
+    "archiveDocTop": 2995,
+    "cards": [
+     {
+      "name": "Шефы & Мастера",
+      "h": 380,
+      "badgeVisiblePct": 100,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Техники",
+      "h": 380,
+      "badgeVisiblePct": 100,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Рецепты",
+      "h": 380,
+      "badgeVisiblePct": 100,
+      "nameVisiblePct": 100
+     },
+     {
+      "name": "Сладкие цифры Франции",
+      "h": 380,
+      "badgeVisiblePct": 100,
+      "nameVisiblePct": 100
+     }
+    ]
+   }
+  }
+ },
+ "F3_anchor": {
+  "as-shipped #archive": {
+   "targetDocTop": 3428,
+   "docH": 6318,
+   "landedScrollY": 3344,
+   "targetTopInViewport": -211,
+   "headingTopInViewport": -67,
+   "headerBottom": 85,
+   "docHAfter": 6023
+  },
+  "as-shipped #about": {
+   "targetDocTop": 5070,
+   "docH": 6318,
+   "landedScrollY": 4986,
+   "targetTopInViewport": -211,
+   "headingTopInViewport": -112,
+   "headerBottom": 85,
+   "docHAfter": 6023
+  },
+  "content-visibility-disabled #archive": {
+   "targetDocTop": 3133,
+   "docH": 6023,
+   "landedScrollY": 3049,
+   "targetTopInViewport": 84,
+   "headingTopInViewport": 228,
+   "headerBottom": 85,
+   "docHAfter": 6023
+  },
+  "content-visibility-disabled #about": {
+   "targetDocTop": 4775,
+   "docH": 6023,
+   "landedScrollY": 4691,
+   "targetTopInViewport": 84,
+   "headingTopInViewport": 183,
+   "headerBottom": 85,
+   "docHAfter": 6023
+  }
+ },
+ "F4_articleFocusObscured": {
+  "360x640": {
+   "bar": {
+    "top": 574,
+    "height": 67
+   },
+   "controls": [
+    {
+     "label": "В закладки",
+     "focusVisible": true,
+     "visiblePct": 0,
+     "obscuredBy": "BUTTON.haptic-btn group flex flex"
+    },
+    {
+     "label": "Ссылка",
+     "focusVisible": true,
+     "visiblePct": 0,
+     "obscuredBy": "BUTTON.haptic-btn group flex flex"
+    },
+    {
+     "label": "Поделиться",
+     "focusVisible": true,
+     "visiblePct": 0,
+     "obscuredBy": "BUTTON.haptic-btn group flex flex"
+    }
+   ]
+  },
+  "375x667": {
+   "bar": {
+    "top": 601,
+    "height": 67
+   },
+   "controls": [
+    {
+     "label": "В закладки",
+     "focusVisible": true,
+     "visiblePct": 0,
+     "obscuredBy": "BUTTON.haptic-btn group flex flex"
+    },
+    {
+     "label": "Ссылка",
+     "focusVisible": true,
+     "visiblePct": 0,
+     "obscuredBy": "BUTTON.haptic-btn group flex flex"
+    },
+    {
+     "label": "Поделиться",
+     "focusVisible": true,
+     "visiblePct": 0,
+     "obscuredBy": "BUTTON.haptic-btn group flex flex"
+    }
+   ]
+  },
+  "390x844": {
+   "bar": {
+    "top": 778,
+    "height": 67
+   },
+   "controls": [
+    {
+     "label": "В закладки",
+     "focusVisible": true,
+     "visiblePct": 100,
+     "obscuredBy": null
+    },
+    {
+     "label": "Ссылка",
+     "focusVisible": true,
+     "visiblePct": 100,
+     "obscuredBy": null
+    },
+    {
+     "label": "Поделиться",
+     "focusVisible": true,
+     "visiblePct": 100,
+     "obscuredBy": null
+    }
+   ]
+  }
+ },
+ "F5_h1_font_dependency": {
+  "320": {
+   "webfont": {
+    "fontUsed": "\"Cormorant Garamond\"",
+    "inkSpanPx": 226,
+    "clippedPx": 0
+   },
+   "webfont-blocked": {
+    "fontUsed": "\"Cormorant Garamond\"",
+    "inkSpanPx": 358,
+    "clippedPx": 54
+   }
+  },
+  "360": {
+   "webfont": {
+    "fontUsed": "\"Cormorant Garamond\"",
+    "inkSpanPx": 226,
+    "clippedPx": 0
+   },
+   "webfont-blocked": {
+    "fontUsed": "\"Cormorant Garamond\"",
+    "inkSpanPx": 358,
+    "clippedPx": 14
+   }
+  },
+  "375": {
+   "webfont": {
+    "fontUsed": "\"Cormorant Garamond\"",
+    "inkSpanPx": 226,
+    "clippedPx": 0
+   },
+   "webfont-blocked": {
+    "fontUsed": "\"Cormorant Garamond\"",
+    "inkSpanPx": 358,
+    "clippedPx": 0
+   }
+  },
+  "390": {
+   "webfont": {
+    "fontUsed": "\"Cormorant Garamond\"",
+    "inkSpanPx": 226,
+    "clippedPx": 0
+   },
+   "webfont-blocked": {
+    "fontUsed": "\"Cormorant Garamond\"",
+    "inkSpanPx": 358,
+    "clippedPx": 0
+   }
+  }
+ },
+ "F6_consent": {
+  "390x844 firstVisit": {
+   "dialogRect": [
+    14,
+    526,
+    362,
+    300
+   ],
+   "role": "dialog",
+   "ariaModal": "false",
+   "hasEscapeHandler": false,
+   "bottomNavOverlap": {
+    "w": 358,
+    "h": 64
+   },
+   "storedChoiceAfterOpen": null,
+   "documentScrollLocked": false,
+   "closeButtonPresent": false
+  },
+  "390x844 afterChoice": {
+   "settingsRect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "collisions": [
+    {
+     "controlLabel": "Наверх",
+     "rect": [
+      342,
+      712,
+      44,
+      44
+     ],
+     "overlappedPx": {
+      "w": 0,
+      "h": 0
+     },
+     "centreTapLandsOn": "svg"
+    }
+   ]
+  },
+  "375x667 firstVisit": {
+   "dialogRect": [
+    14,
+    343,
+    347,
+    306
+   ],
+   "role": "dialog",
+   "ariaModal": "false",
+   "hasEscapeHandler": false,
+   "bottomNavOverlap": {
+    "w": 343,
+    "h": 64
+   },
+   "storedChoiceAfterOpen": null,
+   "documentScrollLocked": false,
+   "closeButtonPresent": false
+  },
+  "375x667 afterChoice": {
+   "settingsRect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "collisions": [
+    {
+     "controlLabel": "Наверх",
+     "rect": [
+      327,
+      535,
+      44,
+      44
+     ],
+     "overlappedPx": {
+      "w": 0,
+      "h": 0
+     },
+     "centreTapLandsOn": "svg"
+    }
+   ]
+  },
+  "1440x900 firstVisit": {
+   "dialogRect": [
+    340,
+    674,
+    760,
+    208
+   ],
+   "role": "dialog",
+   "ariaModal": "false",
+   "hasEscapeHandler": false,
+   "bottomNavOverlap": {
+    "w": 0,
+    "h": 0
+   },
+   "storedChoiceAfterOpen": null,
+   "documentScrollLocked": false,
+   "closeButtonPresent": false
+  },
+  "1440x900 afterChoice": {
+   "settingsRect": [
+    1259,
+    848,
+    167,
+    38
+   ],
+   "collisions": [
+    {
+     "controlLabel": "Наверх",
+     "rect": [
+      1376,
+      828,
+      48,
+      48
+     ],
+     "overlappedPx": {
+      "w": 48,
+      "h": 28
+     },
+     "centreTapLandsOn": "consent-settings"
+    }
+   ]
+  }
+ }
+}

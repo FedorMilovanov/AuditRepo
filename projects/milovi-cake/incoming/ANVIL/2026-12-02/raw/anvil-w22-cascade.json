@@ -1,0 +1,327 @@
+{
+ "probe": "wave22-cascade",
+ "base": "http://localhost:8080",
+ "vp": "390x844",
+ "rows": [
+  {
+   "path": "/prigorody/",
+   "label": "baseline",
+   "snap": {
+    "htmlOx": "clip",
+    "htmlOy": "visible",
+    "bodyOx": "hidden",
+    "bodyOy": "hidden",
+    "htmlClipMargin": "0px",
+    "bodyClipMargin": "0px",
+    "htmlDisplay": "block",
+    "bodyDisplay": "block",
+    "seOverflow": "clip/visible",
+    "seIsHtml": true,
+    "docH": 2709,
+    "y": 0,
+    "locked": true
+   },
+   "cascade": {
+    "html": [
+     {
+      "sheet": "style.css",
+      "ctx": "",
+      "sel": "html",
+      "decl": "overflow-x:hidden",
+      "css": "overflow-x: hidden;"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "ctx": "(overflow-x: clip)",
+      "sel": "html, body",
+      "decl": "overflow-x:clip",
+      "css": "overflow-x: clip;"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "ctx": "(max-width: 768px)",
+      "sel": "html",
+      "decl": "overscroll-behavior-y:none",
+      "css": "overscroll-behavior-y: none;"
+     }
+    ],
+    "body": [
+     {
+      "sheet": "style.css",
+      "ctx": "",
+      "sel": "body",
+      "decl": "overflow-x:hidden",
+      "css": "font-family: Jost, sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden;"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "ctx": "",
+      "sel": "body",
+      "decl": "overscroll-behavior-y:none",
+      "css": "overscroll-behavior-y: none;"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "ctx": "(overflow-x: clip)",
+      "sel": "html, body",
+      "decl": "overflow-x:clip",
+      "css": "overflow-x: clip;"
+     },
+     {
+      "sheet": "v20-fixes.css",
+      "ctx": "",
+      "sel": "body.mc-consent-open",
+      "decl": "overflow:hidden; overflow-x:hidden; overflow-y:hidden",
+      "css": "overflow: hidden;"
+     }
+    ]
+   },
+   "wheel0": 0
+  },
+  {
+   "path": "/prigorody/murino/",
+   "label": "baseline",
+   "snap": {
+    "htmlOx": "clip",
+    "htmlOy": "visible",
+    "bodyOx": "hidden",
+    "bodyOy": "hidden",
+    "htmlClipMargin": "0px",
+    "bodyClipMargin": "0px",
+    "htmlDisplay": "block",
+    "bodyDisplay": "block",
+    "seOverflow": "clip/visible",
+    "seIsHtml": true,
+    "docH": 11427,
+    "y": 0,
+    "locked": true
+   },
+   "cascade": {
+    "html": [
+     {
+      "sheet": "style.css",
+      "ctx": "",
+      "sel": "html",
+      "decl": "overflow-x:hidden",
+      "css": "overflow-x: hidden;"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "ctx": "(overflow-x: clip)",
+      "sel": "html, body",
+      "decl": "overflow-x:clip",
+      "css": "overflow-x: clip;"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "ctx": "(max-width: 768px)",
+      "sel": "html",
+      "decl": "overscroll-behavior-y:none",
+      "css": "overscroll-behavior-y: none;"
+     }
+    ],
+    "body": [
+     {
+      "sheet": "style.css",
+      "ctx": "",
+      "sel": "body",
+      "decl": "overflow-x:hidden",
+      "css": "font-family: Jost, sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden;"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "ctx": "",
+      "sel": "body",
+      "decl": "overscroll-behavior-y:none",
+      "css": "overscroll-behavior-y: none;"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "ctx": "(overflow-x: clip)",
+      "sel": "html, body",
+      "decl": "overflow-x:clip",
+      "css": "overflow-x: clip;"
+     },
+     {
+      "sheet": "v20-fixes.css",
+      "ctx": "",
+      "sel": "body.mc-consent-open",
+      "decl": "overflow:hidden; overflow-x:hidden; overflow-y:hidden",
+      "css": "overflow: hidden;"
+     }
+    ]
+   },
+   "wheel0": 600
+  },
+  {
+   "path": "/prigorody/murino/",
+   "label": "force html overflow-x:visible",
+   "snap": {
+    "htmlOx": "clip",
+    "htmlOy": "visible",
+    "bodyOx": "hidden",
+    "bodyOy": "hidden",
+    "htmlClipMargin": "0px",
+    "bodyClipMargin": "0px",
+    "htmlDisplay": "block",
+    "bodyDisplay": "block",
+    "seOverflow": "clip/visible",
+    "seIsHtml": true,
+    "docH": 11427,
+    "y": 0,
+    "locked": true
+   },
+   "cascade": {
+    "html": [
+     {
+      "sheet": "style.css",
+      "ctx": "",
+      "sel": "html",
+      "decl": "overflow-x:hidden",
+      "css": "overflow-x: hidden;"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "ctx": "(overflow-x: clip)",
+      "sel": "html, body",
+      "decl": "overflow-x:clip",
+      "css": "overflow-x: clip;"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "ctx": "(max-width: 768px)",
+      "sel": "html",
+      "decl": "overscroll-behavior-y:none",
+      "css": "overscroll-behavior-y: none;"
+     }
+    ],
+    "body": [
+     {
+      "sheet": "style.css",
+      "ctx": "",
+      "sel": "body",
+      "decl": "overflow-x:hidden",
+      "css": "font-family: Jost, sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden;"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "ctx": "",
+      "sel": "body",
+      "decl": "overscroll-behavior-y:none",
+      "css": "overscroll-behavior-y: none;"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "ctx": "(overflow-x: clip)",
+      "sel": "html, body",
+      "decl": "overflow-x:clip",
+      "css": "overflow-x: clip;"
+     },
+     {
+      "sheet": "v20-fixes.css",
+      "ctx": "",
+      "sel": "body.mc-consent-open",
+      "decl": "overflow:hidden; overflow-x:hidden; overflow-y:hidden",
+      "css": "overflow: hidden;"
+     }
+    ]
+   },
+   "wheel0": 600
+  },
+  {
+   "path": "/prigorody/",
+   "label": "force html overflow-x:hidden",
+   "snap": {
+    "htmlOx": "clip",
+    "htmlOy": "visible",
+    "bodyOx": "hidden",
+    "bodyOy": "hidden",
+    "htmlClipMargin": "0px",
+    "bodyClipMargin": "0px",
+    "htmlDisplay": "block",
+    "bodyDisplay": "block",
+    "seOverflow": "clip/visible",
+    "seIsHtml": true,
+    "docH": 2709,
+    "y": 0,
+    "locked": true
+   },
+   "cascade": {
+    "html": [
+     {
+      "sheet": "style.css",
+      "ctx": "",
+      "sel": "html",
+      "decl": "overflow-x:hidden",
+      "css": "overflow-x: hidden;"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "ctx": "(overflow-x: clip)",
+      "sel": "html, body",
+      "decl": "overflow-x:clip",
+      "css": "overflow-x: clip;"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "ctx": "(max-width: 768px)",
+      "sel": "html",
+      "decl": "overscroll-behavior-y:none",
+      "css": "overscroll-behavior-y: none;"
+     }
+    ],
+    "body": [
+     {
+      "sheet": "style.css",
+      "ctx": "",
+      "sel": "body",
+      "decl": "overflow-x:hidden",
+      "css": "font-family: Jost, sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden;"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "ctx": "",
+      "sel": "body",
+      "decl": "overscroll-behavior-y:none",
+      "css": "overscroll-behavior-y: none;"
+     },
+     {
+      "sheet": "mc-2026.css",
+      "ctx": "(overflow-x: clip)",
+      "sel": "html, body",
+      "decl": "overflow-x:clip",
+      "css": "overflow-x: clip;"
+     },
+     {
+      "sheet": "v20-fixes.css",
+      "ctx": "",
+      "sel": "body.mc-consent-open",
+      "decl": "overflow:hidden; overflow-x:hidden; overflow-y:hidden",
+      "css": "overflow: hidden;"
+     }
+    ]
+   },
+   "wheel0": 0
+  },
+  {
+   "path": "/prigorody/",
+   "label": "force html overflow-x:clip",
+   "snap": {
+    "htmlOx": "clip",
+    "htmlOy": "visible",
+    "bodyOx": "hidden",
+    "bodyOy": "hidden",
+    "htmlClipMargin": "0px",
+    "bodyClipMargin": "0px",
+    "htmlDisplay": "block",
+    "bodyDisplay": "block",
+    "seOverflow": "clip/visible",
+    "seIsHtml": true,
+    "docH": 2709,
+    "y": 0,
+    "locked": true
+   },
+   "wheel0": 0
+  }
+ ]
+}

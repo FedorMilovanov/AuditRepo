@@ -1,0 +1,146 @@
+{
+ "anchor": "025b9b2",
+ "part7": "ANVIL fix variant: keep the body class (nav rule depends on it) and ALSO put it on <html> with html.mc-consent-open{overflow:hidden}",
+ "runs": [
+  {
+   "route": "/svadebnye-torty/",
+   "shipped": {
+    "htmlOv": "hidden/auto",
+    "wheel": 500,
+    "pageDown": 738,
+    "scrollBy": 500
+   },
+   "variant": {
+    "scrollYImmediately": 620,
+    "htmlOv": "hidden/hidden",
+    "docHeight": 14374,
+    "bodyPos": "static",
+    "y0": 620,
+    "wheel": 0,
+    "pageDown": 0,
+    "scrollBy": 500,
+    "scrollToWorks": 620,
+    "nav": "no nav",
+    "afterRemove": {
+     "scrollY": 620,
+     "docHeight": 14374
+    },
+    "positionPreserved": true
+   }
+  },
+  {
+   "route": "/",
+   "shipped": {
+    "htmlOv": "clip/visible",
+    "wheel": 500,
+    "pageDown": 598,
+    "scrollBy": 500
+   },
+   "variant": {
+    "scrollYImmediately": 620,
+    "htmlOv": "hidden/hidden",
+    "docHeight": 12708,
+    "bodyPos": "static",
+    "y0": 620,
+    "wheel": 0,
+    "pageDown": 0,
+    "scrollBy": 500,
+    "scrollToWorks": 620,
+    "nav": {
+     "transform": "matrix(1, 0, 0, 1, 0, 88)",
+     "pe": "none",
+     "inViewport": false,
+     "bodyHasClass": true
+    },
+    "afterRemove": {
+     "scrollY": 620,
+     "docHeight": 12708
+    },
+    "positionPreserved": true
+   }
+  },
+  {
+   "route": "/prigorody/",
+   "shipped": {
+    "htmlOv": "clip/visible",
+    "wheel": 0,
+    "pageDown": 612,
+    "scrollBy": 500
+   },
+   "variant": {
+    "scrollYImmediately": 620,
+    "htmlOv": "hidden/hidden",
+    "docHeight": 2709,
+    "bodyPos": "static",
+    "y0": 620,
+    "wheel": 0,
+    "pageDown": 0,
+    "scrollBy": 500,
+    "scrollToWorks": 620,
+    "nav": {
+     "transform": "matrix(1, 0, 0, 1, 0, 88)",
+     "pe": "none",
+     "inViewport": false,
+     "bodyHasClass": true
+    },
+    "afterRemove": {
+     "scrollY": 620,
+     "docHeight": 2709
+    },
+    "positionPreserved": true
+   }
+  },
+  {
+   "route": "/gallery/",
+   "shipped": {
+    "htmlOv": "visible/visible",
+    "wheel": 0,
+    "pageDown": 0,
+    "scrollBy": 500
+   },
+   "variant": {
+    "scrollYImmediately": 620,
+    "htmlOv": "hidden/hidden",
+    "docHeight": 6443,
+    "bodyPos": "static",
+    "y0": 620,
+    "wheel": 0,
+    "pageDown": 0,
+    "scrollBy": 500,
+    "scrollToWorks": 620,
+    "nav": "no nav",
+    "afterRemove": {
+     "scrollY": 620,
+     "docHeight": 6443
+    },
+    "positionPreserved": true
+   }
+  },
+  {
+   "route": "/bento-torty/",
+   "shipped": {
+    "htmlOv": "hidden/auto",
+    "wheel": 500,
+    "pageDown": 738,
+    "scrollBy": 500
+   },
+   "variant": {
+    "scrollYImmediately": 620,
+    "htmlOv": "hidden/hidden",
+    "docHeight": 9412,
+    "bodyPos": "static",
+    "y0": 620,
+    "wheel": 0,
+    "pageDown": 0,
+    "scrollBy": 500,
+    "scrollToWorks": 620,
+    "nav": "no nav",
+    "afterRemove": {
+     "scrollY": 620,
+     "docHeight": 9412
+    },
+    "positionPreserved": true
+   }
+  }
+ ]
+}

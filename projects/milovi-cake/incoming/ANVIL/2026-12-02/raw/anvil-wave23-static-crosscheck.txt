@@ -1,0 +1,212 @@
+
+==============================================================================
+S0  PROVENANCE, ANCHORS AND METHOD
+==============================================================================
+  package directory           : /home/user/AuditRepo/projects/milovi-cake/incoming/ANVIL/2026-12-02
+  AuditRepo HEAD              : c7044b3143e7412d3c132054153a794861c3f189
+  AuditRepo dirty files       : 9
+      ^ the two fields above are GENERATION-TIME and are the ONLY non-deterministic ones.
+        A file cannot contain the hash of its own commit, and the dirty count includes this
+        generator's own output while it is being written. Neither is an evidence anchor; the
+        evidence anchor is the Cake checkout below.
+  Cake checkout               : /tmp/mc (present)
+    HEAD                      : 025b9b241c0d51156157f54f7f65320918dc7179
+    dirty files               : 0
+    built artifact            : /tmp/mc/_site (present)
+  server                      : http://localhost:8080 (local static server, ANVIL-run)
+  peer intake adjudicated     : /home/user/AuditRepo/projects/milovi-cake/incoming/probit/2026-12-02
+  viewport / input            : 390x844, isMobile + hasTouch, real CDP touch; Playwright
+                                colorScheme emulation for the OS axis; NO mc_theme init script
+                                in probe 3, so a stored value there can only come from a click
+  witness theme                 : anvil-w23-theme.json  (44547 B, sha256[:16]=0cd7e079367e45ad)
+  witness rootbg                : anvil-w23-rootbg.json  (33622 B, sha256[:16]=995aebff10fc1128)
+  witness toggle                : anvil-w23-toggle.json  (11539 B, sha256[:16]=262ef09a68d58e32)
+  probe   theme                 : wave23-theme.mjs  (12855 B, sha256[:16]=7362165487c73469, node --check run by ANVIL)
+  probe   rootbg                : wave23-rootbg.mjs  (6053 B, sha256[:16]=8eb8666a698a56d8, node --check run by ANVIL)
+  probe   toggle                : wave23-toggle.mjs  (6940 B, sha256[:16]=b0db4250030378cd, node --check run by ANVIL)
+  reused witness (wave 20)    : anvil-w20-capacity.json (sha256[:16]=525ec03a0f0249be)
+  disclosed environment       : headless Chromium on Linux is not a finger on glass; the
+                                browser-chrome half of theme-color is asserted from the DOM and
+                                the CSS cascade, never from a photographed device bar.
+  wave-22 lib caveat          : wave22-lib.mjs seeded mc_theme="light" into EVERY context, so
+                                wave 22 never observed a dark render. Wave 23 uses its own
+                                context factories and treats the key as a variable.
+
+==============================================================================
+S1  STATIC CENSUS OF THE BUILT ARTIFACT (33 files)
+==============================================================================
+  built html files            : 33
+  [ok]   the built artifact has exactly 33 .html files -- 33
+  [ok]   SOURCE has 34 .html files (the 34th is the unbuilt template) -- 34
+  [ok]   the 34th SOURCE file is prigorody/_template.html
+  [ok]   the template is NOT in the built artifact
+  [ok]   31 of 33 built files carry the mc_theme head bootstrap -- 31
+  [ok]   the 2 files without it are the search-engine verification stubs -- /google7e02f9855e02b89a.html, /yandex_9bde19424208d6ce.html
+  [ok]   every bootstrapped file has exactly 2 theme-color metas and BOTH are media-scoped
+  [ok]   31 files, 2 media-scoped metas each -- 31
+  [ok]   the 2 stubs have no theme-color meta at all
+  [ok]   NO file anywhere has a media-LESS theme-color meta (the selector main.js:32 targets)
+  [ok]   exactly one built file carries an inline style on <html> -- /prigorody/
+  [ok]   prigorody/index.html:2 is that exact root tag
+  [ok]   prigorody/_template.html:2 is a bare root tag: the attribute is a hub-page-only edit
+  [ok]   #anti-fouc appears on exactly 4 routes -- /call/, /certificates/, /meringue-roll/, /prigorody/
+  [ok]   3 of the 4 #anti-fouc blocks reach #1a1108 via html[data-theme=dark] -- /call/, /certificates/, /prigorody/
+  [ok]   the 4th is INVERTED: /meringue-roll/ defaults html to #1a1108 and overrides light -- /meringue-roll/
+  [ok]   so all 4 anti-fouc routes do land on #1a1108 in dark, by two hand-maintained rule shapes
+  [ok]   #critical-css appears on exactly 1 route (the homepage) -- /
+  [ok]   #themeToggleBtn markup is on 16 built files -- 16
+  [ok]   .lp-theme-toggle markup is on 12 built files -- 12
+  [ok]   [data-theme-set] options are on 15 built files -- 15
+  [ok]   js/main.js loads on exactly 15 routes (/ plus the 14 suburbs), NOT on /prigorody/ -- 15
+  [ok]   /gallery/ loads /js/gallery/main.js - a different file that defines no theme engine
+  [ok]   /prigorody/ has the head toggle and NO mobile-menu theme options
+  [ok]   /prigorody/'s only theme control is a button whose sync function never loads
+
+==============================================================================
+S2  STATIC ANCHORS: FIVE THEME SIGNALS AND TWO GUEST MODELS
+==============================================================================
+  [ok]   js/main.js:15 reads mc_theme -- var saved       = (function(){ try { return localStorage.get
+  [ok]   js/main.js:17 is the hard light default (no OS consultation) -- var theme       = saved === 'dark' ? 'dark' : 'light';
+  [ok]   js/main.js never consults prefers-color-scheme (PROBIT WAVE16b section 1 confirmed)
+  [ok]   js/main.js:31 rewrites the head label FROM STATE (label is not static markup) -- if (headBtn) headBtn.setAttribute('aria-label', dark ? 'Включить светл
+  [ok]   js/main.js:32 looks for a media-LESS theme-color meta (S1: zero exist) -- var meta = document.querySelector('meta[name="theme-color"]:not([media
+  [ok]   js/main.js:33 would write #16100a / #f5f0e8 - a fourth and fifth chrome colour -- if (meta) meta.setAttribute('content', dark ? '#16100a' : '#f5f0e8');
+  [ok]   main.js exports toggleTheme/setTheme/syncThemeControls to window
+  [ok]   js/main.js:2543 is the calculator's 200 g/guest chip -- if (guestsPopupEl) { const n = Math.round(weight / 0.2); guestsPopupEl
+  [ok]   js/main.js:2577 repeats it in the summary chip -- else { const w = _calcWeight; const wStr = w % 1 === 0 ? w + ' кг' : w
+  [ok]   PROBIT WAVE16's cited lines :2528/:2562 do NOT hold the formula (off by 15)
+  [ok]   svadebnye-torty/index.html:1478 is the 170 g/guest formula
+  [ok]   the wedding page publishes its rate in prose (line 1112)
+  [ok]   index.html:42 the light media-scoped meta, verbatim
+  [ok]   index.html:43 the dark media-scoped meta, verbatim
+  [ok]   index.html:477-479 the head toggle ships a neutral label and an inline onclick
+  [ok]   index.html:592/596 the mobile-menu pair ships aria-pressed in markup
+  [ok]   prigorody/index.html:19 defines its OWN toggleTheme
+  [ok]   prigorody/index.html never calls syncThemeControls
+  [ok]   the product's own spec asserts the head label for the LIGHT state (spec line 319),
+        corroborating main.js:31: that string cannot appear on a dark render
+  [ok]   the two formulas at 50 guests: calculator 10 kg, wedding 8.5 kg
+  [ok]   the two money figures: 8.5 kg x 3000 = 25 500, 10 kg x 2800 = 28 000
+
+==============================================================================
+S3  PART A: THE OS x STORED MATRIX, 24 CELLS (ANVIL's second witness for WAVE16b section 2)
+==============================================================================
+  [ok]   24 matrix cells recorded -- 24
+  [ok]   3 of the 4 realistic combinations cross the page/chrome seam -- 3
+  [ok]   WAVE16b row 1 reproduced: light OS, nothing stored -> cream page + gold chrome
+  [ok]   WAVE16b row 2 reproduced: dark OS, nothing stored -> cream page
+  [ok]   WAVE16b row 3 reproduced: stored dark -> near-black page rgb(14,9,5)
+  [ok]   WAVE16b row 4 reproduced: OS dark + stored light -> cream page, dark chrome
+  [ok]   the metas never move under any page state: nothing scripted rewrites them
+  [ok]   on all 4 routes a dark-mode phone with nothing stored gets data-theme=light
+  [ok]   /: head label follows state (light OS, stored (absent)) -- Включить тёмную тему
+  [ok]   /: aria-pressed on the menu pair follows state (stored (absent))
+  [ok]   /: head label follows state (light OS, stored light) -- Включить тёмную тему
+  [ok]   /: aria-pressed on the menu pair follows state (stored light)
+  [ok]   /: head label follows state (light OS, stored dark) -- Включить светлую тему
+  [ok]   /: aria-pressed on the menu pair follows state (stored dark)
+  [ok]   /prigorody/murino/: head label follows state (light OS, stored (absent)) -- Включить тёмную тему
+  [ok]   /prigorody/murino/: aria-pressed on the menu pair follows state (stored (absent))
+  [ok]   /prigorody/murino/: head label follows state (light OS, stored light) -- Включить тёмную тему
+  [ok]   /prigorody/murino/: aria-pressed on the menu pair follows state (stored light)
+  [ok]   /prigorody/murino/: head label follows state (light OS, stored dark) -- Включить светлую тему
+  [ok]   /prigorody/murino/: aria-pressed on the menu pair follows state (stored dark)
+  [ok]   /prigorody/: label static, no menu pair, no sync function (stored (absent))
+  [ok]   /prigorody/: label static, no menu pair, no sync function (stored light)
+  [ok]   /prigorody/: label static, no menu pair, no sync function (stored dark)
+  [ok]   /certificates/: only .lp-theme-toggle exists and its label never changes
+  [ok]   no route ever has a media-less theme-color meta at runtime
+
+==============================================================================
+S4  W23-1: /prigorody/ RENDERS DARK MODE HALF-APPLIED (cream canvas, light UA scheme)
+==============================================================================
+  [ok]   /prigorody/ stored=dark (light OS): data-theme dark, root CREAM, color-scheme light, body dark
+  [ok]   /prigorody/ stored=dark (dark OS): data-theme dark, root CREAM, color-scheme light, body dark
+  [ok]   sibling /prigorody/murino/ stored=dark: all three dark (control inside the same family)
+  [ok]   rootbg probe, as shipped: cream root + light color-scheme in dark mode
+  [ok]   after removing the inline attribute (2.5 s settle): root #1a1108 + dark color-scheme -- rgb(26, 17, 8)
+  [ok]   no animation still running at the settled read (the first run's rgb(42,34,25) was a
+        transition in flight; background-color transitions, color-scheme does not)
+  [ok]   --cream resolves to the dark override on /prigorody/ in both states: the variables are fine
+  [ok]   the page's own #anti-fouc DOES contain html[data-theme=dark]{background:#1a1108}: the
+        inline attribute is what outranks it (inline style beats any non-!important selector)
+  [ok]   three different dark canvas colours across four route families -- ['rgb(14, 9, 5)', 'rgb(245, 240, 232)', 'rgb(26, 17, 8)']
+  [ok]   29 routes (var(--cream) = #0e0905 from v20-dark-and-fixes.css) -> rgb(14,9,5)
+  [ok]   the 4 #anti-fouc routes -> rgb(26,17,8): their hard-coded #1a1108 outranks var(--cream)
+  [ok]   and /prigorody/ alone -> cream
+  [ok]   reachable by ONE real tap: theme and storage flip, the canvas does not
+  [ok]   and it survives reload: the half-applied dark render is the stored state
+  [ok]   the /prigorody/ dark render was screenshotted (shots/w23-dark-prigorody-consent-wall-390.png)
+        shots/w23-dark-prigorody-consent-wall-390.png shows WHY the seam is invisible in a
+        static viewport: body paints the whole viewport dark, so the cream canvas only shows
+        in the mobile overscroll area and in UA-drawn surfaces; the route ships 0 native form
+        controls, so color-scheme:light bites where the user sees the bounce, not a widget.
+
+==============================================================================
+S5  W23-2: THE SHIPPED CHROME-SYNC IS DEAD CODE (main.js:32-33)
+==============================================================================
+  [ok]   as shipped, querySelector('meta[name="theme-color"]:not([media])') matches nothing
+  [ok]   syncThemeControls itself is loaded and callable
+  [ok]   inject the one media-less meta it looks for, call the product's own function: #16100a
+  [ok]   setTheme('light') through the same code path: #f5f0e8
+  [ok]   the two shipped metas never change: the media query cannot see data-theme
+  [ok]   the sync's colours match NEITHER shipped meta: 4 chrome colours in one codebase
+  [ok]   in the same cell the label and aria-pressed prove the sync's other half is alive
+
+==============================================================================
+S6  WAVE 22's OWN TWO PROBE DEFECTS, DISCLOSED WITH THEIR DATA, AND THE FIXED JOURNEYS
+==============================================================================
+  [ok]   defect 1 data: on / the head toggle's rect is 0x0, so the tap went to (0,0)/the overlay
+  [ok]   defect 2 data: with an mc_theme init script present, reload re-erased the stored value,
+        so probe 1's 'does not persist' readings were ANVIL's harness, not the product
+  [ok]   at 390 px the head toggle is 0x0 and checkVisibility() is false
+  [ok]   at 1440 px it is 32x32 and visible: the label PROBIT quoted is a DESKTOP control's
+  [ok]   /, burger path, real tap on the menu's dark option: theme flips AND the label is honest
+  [ok]   /, same step: aria-pressed correct on both menu options
+  [ok]   /, reload with NO init script: the choice persists (probe 1's defect 2 corrected)
+  [ok]   /certificates/: the .lp-theme-toggle works and persists
+  [ok]   /prigorody/: the same journey leaves the label unchanged in both states
+  [ok]   zero page errors across all three corrected journeys (toggleTheme is defined on /prigorody/)
+
+==============================================================================
+S7  WAVE16 (guest model): CONFIRMED MECHANICALLY, TWO LINE CITES CORRECTED
+==============================================================================
+  [ok]   PROBIT WAVE16 cites :2528 and :2562 - S2 shows the formula is at :2543 and :2577
+  [ok]   PROBIT quotes the calculator formula verbatim and correctly
+  [ok]   PROBIT quotes the wedding formula verbatim and correctly
+  note: the witness stores no-break spaces inside money strings; normalised for matching
+  [ok]   ANVIL's wave-20 witness independently recorded the calculator's 28 000 ₽
+  [ok]   ...and the calculator's OWN published rate label: от 2 800 ₽/кг
+  [ok]   the wedding page publishes 3 000 ₽/кг (line 1112)
+  [ok]   the wedding page publishes NO 2 800 rate: two per-kg rates ship side by side
+
+==============================================================================
+S8  CROSS-READING PROBIT's OWN TEXT (the adjudication cannot drift from it)
+==============================================================================
+  [ok]   WAVE16b's headline count is the one ANVIL reproduced in S3
+  [ok]   its two seam verdicts are the two ANVIL confirmed cell by cell
+  [ok]   section 3 quotes the light-mode label as if it were on a dark render (S6 refutes)
+  [ok]   section 3 asserts no aria-pressed; S3/S6 show the menu pair maintains it on 15 routes
+  [ok]   section 4's fix snippet reuses the EXACT dead selector that ships in main.js:32 -
+        as written the fix's chrome sync would silently match nothing, like the code it fixes
+  [ok]   its fix's OS-consultation half is the one genuinely missing line
+  [ok]   PROBIT's School wave 4 (PR #648) is present and is about TRUSTED_DOMAINS, a School-lane
+        gate: it touches no ANVIL claim and no ANVIL path; noted here, adjudicated nowhere
+
+==============================================================================
+S9  BOUNDARIES AND DISCLOSURES
+==============================================================================
+  1. headless Chromium on Linux: the chrome half of theme-color is asserted from the DOM
+     and the cascade; no physical browser bar was photographed. Same boundary as PROBIT's.
+  2. probe 1 (wave23-theme.mjs) Part B carried two self-inflicted defects, disclosed above
+     with the data that shows them (0x0 rect; init script erasing on reload). Superseded by
+     probe 3 (wave23-toggle.mjs), which keeps no mc_theme init script at all.
+  3. probe 2's first run read the root background 200 ms after the ablation and got
+     rgb(42,34,25), a background-color transition in flight; the shipped probe settles
+     2.5 s and records that no animation is still running at the read.
+  4. consent left unset on every matrix cell: the real first visit. Taps at (195,100) dismiss
+     the wall (wave 22: 8/8 routes) so the toggle journeys reach real controls.
+  5. wave 22's shared lib seeded mc_theme=light everywhere, so nothing wave 22 said about the
+     consent lock is affected by theme; but wave 22 never saw a dark render, and says so.
+
+  assertions: 117 passed, 0 failed, 117 total

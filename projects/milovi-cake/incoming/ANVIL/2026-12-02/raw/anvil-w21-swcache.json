@@ -1,0 +1,634 @@
+{
+ "probe": "wave21-sw",
+ "base": "http://localhost:8080",
+ "started": "2026-12-03T21:03:12.766Z",
+ "loadRequests": 20,
+ "sw": {
+  "supported": true,
+  "registered": true,
+  "scope": "http://localhost:8080/",
+  "installing": null,
+  "waiting": null,
+  "active": {
+   "state": "activated",
+   "scriptURL": "http://localhost:8080/sw.js"
+  },
+  "controller": "http://localhost:8080/sw.js"
+ },
+ "activationWaitMs": 2500,
+ "caches": {
+  "keys": [
+   "milovi-cake-v2026.11.16-r195-jshe5da0d5c4539-csh6f7f642d2515"
+  ],
+  "stores": {
+   "milovi-cake-v2026.11.16-r195-jshe5da0d5c4539-csh6f7f642d2515": {
+    "count": 24,
+    "bytes": 1147815,
+    "rows": [
+     {
+      "url": "http://localhost:8080/",
+      "status": 200,
+      "type": "text/html",
+      "bytes": 152649
+     },
+     {
+      "url": "http://localhost:8080/css/style.css?v=20261120r34&csh=c1af046f4112",
+      "status": 200,
+      "type": "text/css",
+      "bytes": 198671
+     },
+     {
+      "url": "http://localhost:8080/css/fonts.css?v=20261102r01&csh=2d50fb03700a",
+      "status": 200,
+      "type": "text/css",
+      "bytes": 4848
+     },
+     {
+      "url": "http://localhost:8080/css/fonts-italic.css?v=20261102r01&csh=95f3915037bf",
+      "status": 200,
+      "type": "text/css",
+      "bytes": 2311
+     },
+     {
+      "url": "http://localhost:8080/css/mc-2026.css?v=20261120r47&csh=f81f4771110d",
+      "status": 200,
+      "type": "text/css",
+      "bytes": 42716
+     },
+     {
+      "url": "http://localhost:8080/css/premium-overrides.css?v=20261116r40&csh=9f59f8260cf0",
+      "status": 200,
+      "type": "text/css",
+      "bytes": 54469
+     },
+     {
+      "url": "http://localhost:8080/css/v20-dark-and-fixes.css?v=20261120r28&csh=2ddf06410c20",
+      "status": 200,
+      "type": "text/css",
+      "bytes": 40754
+     },
+     {
+      "url": "http://localhost:8080/css/v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+      "status": 200,
+      "type": "text/css",
+      "bytes": 26695
+     },
+     {
+      "url": "http://localhost:8080/css/final-fixes.css?v=20261128r04&csh=b51c701885fc",
+      "status": 200,
+      "type": "text/css",
+      "bytes": 50852
+     },
+     {
+      "url": "http://localhost:8080/css/gallery/gallery-2026.css?v=20261127r02&csh=f907f331ba25",
+      "status": 200,
+      "type": "text/css",
+      "bytes": 34964
+     },
+     {
+      "url": "http://localhost:8080/js/main.js?v=20261202r03&jsh=82a70b5732c6",
+      "status": 200,
+      "type": "text/javascript",
+      "bytes": 130490
+     },
+     {
+      "url": "http://localhost:8080/js/nav.js?v=20261116r27&jsh=31c94c2b4c6e",
+      "status": 200,
+      "type": "text/javascript",
+      "bytes": 25545
+     },
+     {
+      "url": "http://localhost:8080/js/mc-2026.js?v=20261116r45&jsh=c6505ef46311",
+      "status": 200,
+      "type": "text/javascript",
+      "bytes": 28332
+     },
+     {
+      "url": "http://localhost:8080/js/v20-faq-fix.js?v=20260728r27&jsh=97ae196c8723",
+      "status": 200,
+      "type": "text/javascript",
+      "bytes": 6284
+     },
+     {
+      "url": "http://localhost:8080/js/gallery/main.js?v=20261128r01",
+      "status": 200,
+      "type": "text/javascript",
+      "bytes": 43216
+     },
+     {
+      "url": "http://localhost:8080/js/gallery/data.js?v=20261120r03",
+      "status": 200,
+      "type": "text/javascript",
+      "bytes": 15467
+     },
+     {
+      "url": "http://localhost:8080/img/head_mobile.avif",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": 33462
+     },
+     {
+      "url": "http://localhost:8080/js/consent-analytics.js?v=20261128r01&jsh=1584dd76c682",
+      "status": 200,
+      "type": "text/javascript",
+      "bytes": 18144
+     },
+     {
+      "url": "http://localhost:8080/img/head_desktop.avif",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": 62554
+     },
+     {
+      "url": "http://localhost:8080/img/head_mobile.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 38558
+     },
+     {
+      "url": "http://localhost:8080/img/head_desktop.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 104572
+     },
+     {
+      "url": "http://localhost:8080/manifest.json",
+      "status": 200,
+      "type": "application/json",
+      "bytes": 2010
+     },
+     {
+      "url": "http://localhost:8080/favicon.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": 562
+     },
+     {
+      "url": "http://localhost:8080/gallery/",
+      "status": 200,
+      "type": "text/html",
+      "bytes": 29690
+     }
+    ]
+   }
+  }
+ },
+ "pageRequested": [
+  {
+   "url": "/css/fonts.css?v=20261102r01&csh=2d50fb03700a",
+   "status": 200,
+   "bytes": 4848,
+   "type": "text/css"
+  },
+  {
+   "url": "/css/style.css?v=20261120r34&csh=c1af046f4112",
+   "status": 200,
+   "bytes": 198671,
+   "type": "text/css"
+  },
+  {
+   "url": "/css/mc-2026.css?v=20261120r47&csh=f81f4771110d",
+   "status": 200,
+   "bytes": 42716,
+   "type": "text/css"
+  },
+  {
+   "url": "/css/premium-overrides.css?v=20261116r40&csh=9f59f8260cf0",
+   "status": 200,
+   "bytes": 54469,
+   "type": "text/css"
+  },
+  {
+   "url": "/css/v20-dark-and-fixes.css?v=20261120r28&csh=2ddf06410c20",
+   "status": 200,
+   "bytes": 40754,
+   "type": "text/css"
+  },
+  {
+   "url": "/css/v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+   "status": 200,
+   "bytes": 26695,
+   "type": "text/css"
+  },
+  {
+   "url": "/css/final-fixes.css?v=20261128r04&csh=b51c701885fc",
+   "status": 200,
+   "bytes": 50852,
+   "type": "text/css"
+  },
+  {
+   "url": "/img/hero-poster-cake.webp?v=20261116r22",
+   "status": 200,
+   "bytes": 58894,
+   "type": "image/webp"
+  },
+  {
+   "url": "/fonts/cormorant-garamond-cyrillic-wght-normal.woff2",
+   "status": 200,
+   "bytes": 19380,
+   "type": "font/woff2"
+  },
+  {
+   "url": "/fonts/jost-cyrillic-wght-normal.woff2",
+   "status": 200,
+   "bytes": 9848,
+   "type": "font/woff2"
+  },
+  {
+   "url": "/",
+   "status": 200,
+   "bytes": 152649,
+   "type": "text/html"
+  },
+  {
+   "url": "/fonts/jost-latin-wght-normal.woff2",
+   "status": 200,
+   "bytes": 25016,
+   "type": "font/woff2"
+  },
+  {
+   "url": "/fonts/cormorant-garamond-latin-wght-normal.woff2",
+   "status": 200,
+   "bytes": 31428,
+   "type": "font/woff2"
+  },
+  {
+   "url": "/img/viktoria-480.avif",
+   "status": 200,
+   "bytes": 20012,
+   "type": "image/avif"
+  },
+  {
+   "url": "/js/nav.js?v=20261116r27&jsh=31c94c2b4c6e",
+   "status": 200,
+   "bytes": 25545,
+   "type": "text/javascript"
+  },
+  {
+   "url": "/js/v20-faq-fix.js?v=20260728r27&jsh=97ae196c8723",
+   "status": 200,
+   "bytes": 6284,
+   "type": "text/javascript"
+  },
+  {
+   "url": "/js/mc-2026.js?v=20261116r45&jsh=c6505ef46311",
+   "status": 200,
+   "bytes": 28332,
+   "type": "text/javascript"
+  },
+  {
+   "url": "/js/consent-analytics.js?v=20261128r01&jsh=1584dd76c682",
+   "status": 200,
+   "bytes": 18144,
+   "type": "text/javascript"
+  },
+  {
+   "url": "/js/main.js?v=20261202r03&jsh=82a70b5732c6",
+   "status": 200,
+   "bytes": 130490,
+   "type": "text/javascript"
+  },
+  {
+   "url": "/css/fonts-italic.css?v=20261102r01&csh=95f3915037bf",
+   "status": 200,
+   "bytes": 2311,
+   "type": "text/css"
+  },
+  {
+   "url": "/fonts/cormorant-garamond-latin-wght-italic.woff2",
+   "status": 200,
+   "bytes": 33168,
+   "type": "font/woff2"
+  },
+  {
+   "url": "/fonts/cormorant-garamond-cyrillic-wght-italic.woff2",
+   "status": 200,
+   "bytes": 19692,
+   "type": "font/woff2"
+  }
+ ],
+ "matchPageRequests": [
+  {
+   "url": "/css/fonts.css?v=20261102r01&csh=2d50fb03700a",
+   "bytes": 4848,
+   "type": "text/css",
+   "exact": 4848,
+   "ignoreSearch": 4848
+  },
+  {
+   "url": "/css/style.css?v=20261120r34&csh=c1af046f4112",
+   "bytes": 198671,
+   "type": "text/css",
+   "exact": 198671,
+   "ignoreSearch": 198671
+  },
+  {
+   "url": "/css/mc-2026.css?v=20261120r47&csh=f81f4771110d",
+   "bytes": 42716,
+   "type": "text/css",
+   "exact": 42716,
+   "ignoreSearch": 42716
+  },
+  {
+   "url": "/css/premium-overrides.css?v=20261116r40&csh=9f59f8260cf0",
+   "bytes": 54469,
+   "type": "text/css",
+   "exact": 54469,
+   "ignoreSearch": 54469
+  },
+  {
+   "url": "/css/v20-dark-and-fixes.css?v=20261120r28&csh=2ddf06410c20",
+   "bytes": 40754,
+   "type": "text/css",
+   "exact": 40754,
+   "ignoreSearch": 40754
+  },
+  {
+   "url": "/css/v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+   "bytes": 26695,
+   "type": "text/css",
+   "exact": 26695,
+   "ignoreSearch": 26695
+  },
+  {
+   "url": "/css/final-fixes.css?v=20261128r04&csh=b51c701885fc",
+   "bytes": 50852,
+   "type": "text/css",
+   "exact": 50852,
+   "ignoreSearch": 50852
+  },
+  {
+   "url": "/img/hero-poster-cake.webp?v=20261116r22",
+   "bytes": 58894,
+   "type": "image/webp",
+   "exact": null,
+   "ignoreSearch": null
+  },
+  {
+   "url": "/fonts/cormorant-garamond-cyrillic-wght-normal.woff2",
+   "bytes": 19380,
+   "type": "font/woff2",
+   "exact": null,
+   "ignoreSearch": null
+  },
+  {
+   "url": "/fonts/jost-cyrillic-wght-normal.woff2",
+   "bytes": 9848,
+   "type": "font/woff2",
+   "exact": null,
+   "ignoreSearch": null
+  },
+  {
+   "url": "/",
+   "bytes": 152649,
+   "type": "text/html",
+   "exact": 152649,
+   "ignoreSearch": 152649
+  },
+  {
+   "url": "/fonts/jost-latin-wght-normal.woff2",
+   "bytes": 25016,
+   "type": "font/woff2",
+   "exact": null,
+   "ignoreSearch": null
+  },
+  {
+   "url": "/fonts/cormorant-garamond-latin-wght-normal.woff2",
+   "bytes": 31428,
+   "type": "font/woff2",
+   "exact": null,
+   "ignoreSearch": null
+  },
+  {
+   "url": "/img/viktoria-480.avif",
+   "bytes": 20012,
+   "type": "image/avif",
+   "exact": null,
+   "ignoreSearch": null
+  },
+  {
+   "url": "/js/nav.js?v=20261116r27&jsh=31c94c2b4c6e",
+   "bytes": 25545,
+   "type": "text/javascript",
+   "exact": 25545,
+   "ignoreSearch": 25545
+  },
+  {
+   "url": "/js/v20-faq-fix.js?v=20260728r27&jsh=97ae196c8723",
+   "bytes": 6284,
+   "type": "text/javascript",
+   "exact": 6284,
+   "ignoreSearch": 6284
+  },
+  {
+   "url": "/js/mc-2026.js?v=20261116r45&jsh=c6505ef46311",
+   "bytes": 28332,
+   "type": "text/javascript",
+   "exact": 28332,
+   "ignoreSearch": 28332
+  },
+  {
+   "url": "/js/consent-analytics.js?v=20261128r01&jsh=1584dd76c682",
+   "bytes": 18144,
+   "type": "text/javascript",
+   "exact": 18144,
+   "ignoreSearch": 18144
+  },
+  {
+   "url": "/js/main.js?v=20261202r03&jsh=82a70b5732c6",
+   "bytes": 130490,
+   "type": "text/javascript",
+   "exact": 130490,
+   "ignoreSearch": 130490
+  },
+  {
+   "url": "/css/fonts-italic.css?v=20261102r01&csh=95f3915037bf",
+   "bytes": 2311,
+   "type": "text/css",
+   "exact": 2311,
+   "ignoreSearch": 2311
+  },
+  {
+   "url": "/fonts/cormorant-garamond-latin-wght-italic.woff2",
+   "bytes": 33168,
+   "type": "font/woff2",
+   "exact": null,
+   "ignoreSearch": null
+  },
+  {
+   "url": "/fonts/cormorant-garamond-cyrillic-wght-italic.woff2",
+   "bytes": 19692,
+   "type": "font/woff2",
+   "exact": null,
+   "ignoreSearch": null
+  }
+ ],
+ "servedSw": {
+  "cacheName": "milovi-cake-v2026.11.16-r195-jshe5da0d5c4539-csh6f7f642d2515"
+ },
+ "precache": [
+  "/",
+  "/css/style.css?v=20261120r34&csh=c1af046f4112",
+  "/css/fonts.css?v=20261102r01&csh=2d50fb03700a",
+  "/css/fonts-italic.css?v=20261102r01&csh=95f3915037bf",
+  "/css/mc-2026.css?v=20261120r47&csh=f81f4771110d",
+  "/css/premium-overrides.css?v=20261116r40&csh=9f59f8260cf0",
+  "/css/v20-dark-and-fixes.css?v=20261120r28&csh=2ddf06410c20",
+  "/css/v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+  "/css/final-fixes.css?v=20261128r04&csh=b51c701885fc",
+  "/css/gallery/gallery-2026.css?v=20261127r02&csh=f907f331ba25",
+  "/js/main.js?v=20261202r03&jsh=82a70b5732c6",
+  "/js/nav.js?v=20261116r27&jsh=31c94c2b4c6e",
+  "/js/mc-2026.js?v=20261116r45&jsh=c6505ef46311",
+  "/js/v20-faq-fix.js?v=20260728r27&jsh=97ae196c8723",
+  "/js/gallery/main.js?v=20261128r01",
+  "/js/gallery/data.js?v=20261120r03",
+  "/js/consent-analytics.js?v=20261128r01&jsh=1584dd76c682",
+  "/img/head_mobile.avif",
+  "/img/head_desktop.avif",
+  "/img/head_mobile.webp",
+  "/img/head_desktop.webp",
+  "/manifest.json",
+  "/favicon.svg",
+  "/gallery/"
+ ],
+ "matchPrecache": [
+  {
+   "entry": "/",
+   "exact": 152649,
+   "ignoreSearch": 152649
+  },
+  {
+   "entry": "/css/style.css?v=20261120r34&csh=c1af046f4112",
+   "exact": 198671,
+   "ignoreSearch": 198671
+  },
+  {
+   "entry": "/css/fonts.css?v=20261102r01&csh=2d50fb03700a",
+   "exact": 4848,
+   "ignoreSearch": 4848
+  },
+  {
+   "entry": "/css/fonts-italic.css?v=20261102r01&csh=95f3915037bf",
+   "exact": 2311,
+   "ignoreSearch": 2311
+  },
+  {
+   "entry": "/css/mc-2026.css?v=20261120r47&csh=f81f4771110d",
+   "exact": 42716,
+   "ignoreSearch": 42716
+  },
+  {
+   "entry": "/css/premium-overrides.css?v=20261116r40&csh=9f59f8260cf0",
+   "exact": 54469,
+   "ignoreSearch": 54469
+  },
+  {
+   "entry": "/css/v20-dark-and-fixes.css?v=20261120r28&csh=2ddf06410c20",
+   "exact": 40754,
+   "ignoreSearch": 40754
+  },
+  {
+   "entry": "/css/v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+   "exact": 26695,
+   "ignoreSearch": 26695
+  },
+  {
+   "entry": "/css/final-fixes.css?v=20261128r04&csh=b51c701885fc",
+   "exact": 50852,
+   "ignoreSearch": 50852
+  },
+  {
+   "entry": "/css/gallery/gallery-2026.css?v=20261127r02&csh=f907f331ba25",
+   "exact": 34964,
+   "ignoreSearch": 34964
+  },
+  {
+   "entry": "/js/main.js?v=20261202r03&jsh=82a70b5732c6",
+   "exact": 130490,
+   "ignoreSearch": 130490
+  },
+  {
+   "entry": "/js/nav.js?v=20261116r27&jsh=31c94c2b4c6e",
+   "exact": 25545,
+   "ignoreSearch": 25545
+  },
+  {
+   "entry": "/js/mc-2026.js?v=20261116r45&jsh=c6505ef46311",
+   "exact": 28332,
+   "ignoreSearch": 28332
+  },
+  {
+   "entry": "/js/v20-faq-fix.js?v=20260728r27&jsh=97ae196c8723",
+   "exact": 6284,
+   "ignoreSearch": 6284
+  },
+  {
+   "entry": "/js/gallery/main.js?v=20261128r01",
+   "exact": 43216,
+   "ignoreSearch": 43216
+  },
+  {
+   "entry": "/js/gallery/data.js?v=20261120r03",
+   "exact": 15467,
+   "ignoreSearch": 15467
+  },
+  {
+   "entry": "/js/consent-analytics.js?v=20261128r01&jsh=1584dd76c682",
+   "exact": 18144,
+   "ignoreSearch": 18144
+  },
+  {
+   "entry": "/img/head_mobile.avif",
+   "exact": 33462,
+   "ignoreSearch": 33462
+  },
+  {
+   "entry": "/img/head_desktop.avif",
+   "exact": 62554,
+   "ignoreSearch": 62554
+  },
+  {
+   "entry": "/img/head_mobile.webp",
+   "exact": 38558,
+   "ignoreSearch": 38558
+  },
+  {
+   "entry": "/img/head_desktop.webp",
+   "exact": 104572,
+   "ignoreSearch": 104572
+  },
+  {
+   "entry": "/manifest.json",
+   "exact": 2010,
+   "ignoreSearch": 2010
+  },
+  {
+   "entry": "/favicon.svg",
+   "exact": 562,
+   "ignoreSearch": 562
+  },
+  {
+   "entry": "/gallery/",
+   "exact": 29690,
+   "ignoreSearch": 29690
+  }
+ ],
+ "swlogs": [],
+ "swAfterReload": {
+  "supported": true,
+  "registered": true,
+  "scope": "http://localhost:8080/",
+  "installing": null,
+  "waiting": null,
+  "active": {
+   "state": "activated",
+   "scriptURL": "http://localhost:8080/sw.js"
+  },
+  "controller": "http://localhost:8080/sw.js"
+ },
+ "cachesAfterReload": [
+  "milovi-cake-v2026.11.16-r195-jshe5da0d5c4539-csh6f7f642d2515"
+ ],
+ "finished": "2026-12-03T21:03:18.263Z"
+}
