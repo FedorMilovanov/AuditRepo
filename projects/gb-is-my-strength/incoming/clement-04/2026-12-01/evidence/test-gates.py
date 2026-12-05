@@ -389,6 +389,16 @@ def mut_lang_fix_lost(dest):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
+
+def mut_lang_advice_off_convention(dest):
+    path = dest / 'evidence' / 'admission-table.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    for row in data['rows']:
+        if row['id'] == 'C4-08':
+            row['closure'] = 'каждый греческий фрагмент несёт lang="grc"'
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -429,6 +439,7 @@ CASES = [
     ('разбивка языковых прогонов расходится с цензом', mut_lang_split_total, 'the census measured'),
     ('из воспроизведения убрана проверка полноты клона', mut_reproduce_no_guard, 'completeness check'),
     ('цена правки потеряла прогоны вне элементов', mut_lang_fix_lost, 'no home'),
+    ('совет по lang расходится с конвенцией проекта', mut_lang_advice_off_convention, 'grc'),
     ('MASTER отсутствует', mut_master_missing, 'MASTER_BUG_MATRIX.md'),
     ('файл предложения отсутствует', mut_proposal_missing, 'master-row-text.md'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),

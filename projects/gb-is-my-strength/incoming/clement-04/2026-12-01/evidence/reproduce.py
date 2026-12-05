@@ -71,6 +71,7 @@ def main() -> int:
         (['recount-lang-16.py'], 'ценз языка частей'),
         (['lang-script-split.py'], 'разбивка неразмеченного по письменности'),
         (['lang-fix-cost.py'], 'цена правки: атрибуты против обёрток'),
+        (['lang-attribute-usage.py'], 'какие значения lang приняты в проекте'),
         (['recount-author-meta.py'], 'ценз роли автора'),
         (['dead-sources.py'], 'мёртвые исходники'),
         (['file-fingerprints.py'], 'отпечатки цитируемых файлов'),

@@ -738,6 +738,28 @@ def check_handoff_matches_evidence(errors):
             fail(f"lang-fix-cost.json disagrees with the census: {lfc['mismatches_with_census']}",
                  errors)
 
+    lau_path = HERE / 'lang-attribute-usage.json'
+    if not lau_path.is_file():
+        fail('lang-attribute-usage.json: missing, so the lang advice can drift away from the '
+             'value the project actually uses', errors)
+    else:
+        lau = json.loads(lau_path.read_text(encoding='utf-8'))
+        counts = lau.get('counts') or {}
+        convention = lau.get('greek_convention')
+        if counts.get(convention, 0) < max(counts.get('el', 0), counts.get('grc', 0)):
+            fail(f'lang-attribute-usage.json calls {convention} the Greek convention, but the '
+                 f'counts say otherwise: {counts}', errors)
+        table = json.loads((HERE / 'admission-table.json').read_text(encoding='utf-8'))
+        for row in table['rows']:
+            if row['id'] != 'C4-08':
+                continue
+            mentioned = set(re.findall(r'lang="([A-Za-z-]+)"', json.dumps(row, ensure_ascii=False)))
+            if mentioned and convention not in mentioned:
+                fail(f'C4-08 tells the owner to use {sorted(mentioned)}, while the project '
+                     f'uses lang="{convention}" in {counts.get(convention)} places', errors)
+            if 'grc' in mentioned and convention != 'grc':
+                fail('C4-08 recommends lang="grc" but the project has no grc at all', errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None
