@@ -1,16 +1,36 @@
-# wave 8 intake — reading order
+# wave 8 intake — DELIVERED
 
-> **Read `STATE.md` first.** This package was wrong about its own headline and was repaired in public across one session; the detailed documents now carry six successive correction banners. `STATE.md` is one page stating what is admissible, what is withdrawn, what is unattributed, and what is escalated — verified against Product `e52ae5a4`. The longer documents are the audit trail, not the answer.
+> ## DELIVERED — 2026-12-04. Entry point: `STATE.md` (221 lines). Trail: the rest.
+>
+> **Final position: 6 admissible findings (1 since repaired upstream), 4 withdrawn, 0 uncommitted work.** Product was at `dba57331`
+> at delivery; Product moved seven times during the review and each move was audited by naming the changed
+> files and re-reading the affected values. Every §1 row was re-confirmed at a named head — the oldest
+> confirmation in the table is `6542c9b2` (P-5), the newest `a8cf7959` (P-3b, §5c, §5d).
+>
+> | # | finding | tier | state |
+> |---|---|---|---|
+> | **P-1** | three `8`-minute carriers on `/articles/dzhon-gill-spravochnik/`; body is 2,796 words = **15** | source, delivered route | **stands**, medium |
+> | **P-3(a)** | `publication.llms` enforced, never written, contradicted by `llms.txt` | source + mutation control | **stands** |
+> | **P-3(b)** | both `--dist` flags resolve to repo root, not `dist` | source + executed (MAX) | **stands** |
+> | **P-3b** | map guard `continue`s past unbuilt maps; empty set reports `✅` | source + executed + control pair | **REPAIRED UPSTREAM** — verified by execution at `dba57331` |
+> | **P-4** | three reader-facing surfaces reference Research/Drive | source | **downgraded** to a wording question |
+> | **P-5** | dateline slot contradicts the visible word (Nagornaya ×5; Baptist ×4) | source | **stands** |
+>
+> **Withdrawn, and left visible on purpose so they are not re-raised:** F8, P-2, P-6, P-7-as-a-count.
+>
+> **What this package is worth, stated plainly.** Eleven findings were published and **eight were wrong in
+> some part** — retracted, corrected, or downgraded — every one of them by executing a check rather than
+> reading around it. The six above survived that process. The value is not the hit rate; it is that the
+> failures are documented with their mechanisms, so the next reader can tell which claims were tested and
+> which were merely argued.
+>
+> **Nothing here is a runtime or live-site certification.** No built `dist/` at the delivery head was
+> available; every HTML-level claim is attributable to source and to the §BL delivered-route finding, not to
+> a build I made.
+>
+> **Reading order.** `STATE.md` (answer) → `ADMISSION_HANDOFF.md` (per-row owner and closure criterion) →
+> `proposals/ledger-wording.md` (text peers copy into MASTER) → `REPORT.md` / `SELF_AUDIT.md` (trail).
 
-0. **`STATE.md` — current position, one page. Start here.**
-1. `REPORT.md` — the report (the audit trail; superseded in places by `STATE.md`).
-2. `comments/` — two comments on admitted rows (research-scaffold, dateline slots).
-3. `proposals/ledger-wording.md` — proposed ledger text for four new observations + one extension.
-4. `evidence/measure_wave8.py` — single reproduction script (stdlib only).
-5. `artifacts/measure-output.json` — the dump every figure in the report is read from.
-6. `RECONCILIATION.md` — dedup/reconciliation with the four overlapping peer PRs (owner commission in #613).
-7. `SELF_AUDIT.md` — mandatory post-publication self-check: identity, push verification, threads read, overlaps, corrections.
-8. `ADMISSION_HANDOFF.md` — final handoff: existing MASTER row / owner decision, one next owner and a closure criterion per item.
 
 Evidence anchor: Product main SHA `b3b054c3126a1f15f3a4107764127584c44932c0` (2026-11-30T22:07:51Z, merged as #2407), production-like `dist/` at build exit 0.
 

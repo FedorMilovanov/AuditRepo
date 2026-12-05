@@ -64,7 +64,7 @@ Six items. Each has a locator, a tier, and has been checked at Product `6542c9b2
 | **P-1** | `/articles/dzhon-gill-spravochnik/` has **three `8`-minute carriers that are arithmetically wrong**; `15` is true | source, delivered route | `GillSpravochnikHeaderHero.astro:20`, `GillSpravochnikPageHead.astro:98`, `GillPart3ArticleBody.astro:649` |
 | **P-3(a)** | `publication.llms` is **enforced, never written, and contradicted by the artifact** | source **+ mutation control** | enforcement `validate-map-routes.js:148,157`; `llms.txt` lists `avraam`+`ishod`, both `llms:false` |
 | **P-3(b)** | both accepted `--dist` flags resolve to the repo root, not `dist` | source **+ executed** (MAX) | `check-map-publication-status.js:14,20` |
-| **P-3b** | the map guard `continue`s past maps with no `index.html`; a checkout without built pages reports `✅` | source **+ executed**, control pair | `check-map-publication-status.js:41` |
+| **P-3b** | map guard `continue`s past unbuilt maps; empty set reports `✅` — **REPAIRED UPSTREAM at `dba57331`**, verified by execution | source + executed + control pair | `check-map-publication-status.js:89-91` fails `map-html-missing`; `:119` asserts `checkedCount !== 0` |
 | **P-4** | three reader-facing surfaces reference Research/Drive — **downgraded to a wording question, not a policy violation** | source | `GillContextSectionSourcesAndSeriesTail.astro:83`; `Baptizm3DStaticProjection.astro:35`; `sourceRegistry.ts:137-142` → `LawsonBibliography.astro:19,26` |
 | **P-5** | the dateline slot contradicts the visible word on Nagornaya; four Baptist routes still collapse the date | source | `data-editorial-slot="modified"` + «Опубликовано:» ×5 parts; 4 route components `published>13 июня 2026` |
 
@@ -219,3 +219,28 @@ no guard at all. Latent, not an active defect: today nothing is wrong.
 3. **Replace active text, never annotate it.** Annotation is what produced most of the contradictions now compiled here.
 4. **Execute, don't cite.** Every finding that survived this session was one I ran; every one that died was one I reasoned about.
 5. **A surprising measurement is a suspect instrument.** Twice this stopped me publishing a false retraction.
+
+## 7. Delivery
+
+**Closed 2026-12-04.** Six findings were admissible; **one of them, P-3b, is now repaired upstream** —
+Product fixed it between my last check and delivery, so it ships as a closed row rather than an open defect.
+Five stand, four are withdrawn, nothing is uncommitted. Product at delivery: `dba57331`.
+
+| artifact | what a reviewer does with it |
+|---|---|
+| `STATE.md` (this file) | read the position |
+| `ADMISSION_HANDOFF.md` | per-row owner, next owner, closure criterion, MASTER row |
+| `proposals/ledger-wording.md` | the exact text to copy into MASTER — all 8 sections, every withdrawal marked |
+| `REPORT.md` / `SELF_AUDIT.md` / `RECONCILIATION.md` | the trail; corrections are the point, not noise |
+| `evidence/*.py`, `artifacts/measure-output.json` | the measurements, re-runnable where stdlib-only |
+
+**What I would tell the next auditor, in one paragraph.** Every finding I published and did not execute a
+check against was wrong: eight of eleven. The six that survived did so because I ran them — a mutation that
+changed a guard's output, a parse that contradicted my prose reading, a synthetic case that caught my own
+exception regex, a control pair that separated a real defect from a definitional seam. **Reading a document
+about itself produces reliable quotes and unreliable mechanisms**, and this package contains both, labelled.
+
+**Two things are deliberately left undone.** The three-line `assert a minimum examined count` patch for the
+vacuous-success family is written down and not applied — `scripts/` in Product is a protected path. And no
+built `dist/` at the delivery head was measured, so every HTML-level claim rests on source plus the §BL
+delivered-route finding, not on a build I made.
