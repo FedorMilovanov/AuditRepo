@@ -18,6 +18,10 @@
 >
 > **Withdrawn, and left visible on purpose so they are not re-raised:** F8, P-2, P-6, P-7-as-a-count.
 >
+> **Two findings closed by upstream repair during the review, both by the mechanism the package proposed:**
+> P-3b (map guard now asserts `checkedCount !== 0`, verified by mutation) and §5c (browser adjudicator now
+> classifies each diagnostic, verified by re-running all seven synthetic cases — 0 fail-open remain).
+>
 > **What this package is worth, stated plainly.** Eleven findings were published and **eight were wrong in
 > some part** — retracted, corrected, or downgraded — every one of them by executing a check rather than
 > reading around it. The six above survived that process. The value is not the hit rate; it is that the

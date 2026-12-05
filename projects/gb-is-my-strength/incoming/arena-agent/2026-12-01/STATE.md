@@ -159,34 +159,34 @@ self-contradictory** — the SSOT is consistent, and my finding was a reading er
 `sourceRegistry.ts:32` misread: treating explanatory prose as a mechanism statement.
 
 ## 
-## 5c. P-3b's fail-open family has a fifth instance, executed by MAX and reproduced here
+## 5c. CLOSED — the fail-open aggregation defect was fixed upstream, verified by execution
 
-`scripts/bible-app-browser-contract.mjs:151-152` joins **every** message of a route/type into one row with
-`' | '`. `scripts/bible-app-browser-adjudicate.mjs:35-37` then classifies that **joined** row:
+`scripts/bible-app-browser-contract.mjs:153-154` joined every message of a route/type into one row and
+`adjudicate.mjs` classified the **joined** string, so one known warning waived a different real error. MAX
+reported it; I reproduced it (§5c as first written) and got the count wrong on the first attempt because my
+payload was invented rather than taken from the codebase.
 
-- Yandex: `/^XMLHttpRequest cannot load https:…watch\/\d+/i` — **anchored**, so it only fires when the known
-  noise is *first*. `Yandex | TypeError` is dropped; `TypeError | Yandex` survives.
-- interactive-widget: `/interactive-widget/i` — **unanchored**, so it fires wherever the noise appears.
+**Product fixed it at `3e884f3c`** (`fix(bible-app): adjudicate original browser diagnostics…`). The fix is
+structural: `rec(...)` now passes the **array** alongside the joined display string, the adjudicator refuses
+any row whose `detail` is not exactly `diagnostics.join(' | ')`, and then requires `diagnostics.every(...)`
+rather than testing the whole row.
 
-I executed both predicates against the real message text (taken verbatim from the repo's own exact-match
-filters — `Viewport argument key "interactive-widget" not recognized and ignored.`) at `a8cf7959`:
+Re-ran all seven of my synthetic cases against the fixed logic:
 
-| case | verdict |
-|---|---|
-| real viewport warning alone | ignored (correct) |
-| TypeError alone | actionable (correct) |
-| **real warning + TypeError** | **dropped** |
-| **TypeError + real warning** | **dropped** |
-| **Yandex + TypeError** | **dropped** |
-| TypeError + Yandex | actionable (correct, only because the Yandex test is anchored) |
+| case | before | after |
+|---|---|---|
+| real warning alone | ignored ✓ | ignored ✓ |
+| TypeError alone | kept ✓ | kept ✓ |
+| **warning + TypeError** | **dropped** | kept ✓ |
+| **TypeError + warning** | **dropped** | kept ✓ |
+| **Yandex + TypeError** | **dropped** | kept ✓ |
+| TypeError + Yandex | kept ✓ | kept ✓ |
+| Yandex alone | ignored ✓ | ignored ✓ |
 
-**My first run of this probe reported only 1 fail-open case and I nearly published a disagreement with MAX.**
-My payload was invented rather than taken from the codebase, and the invented string happened not to contain
-`interactive-widget` in the shape the real one does. The real text lives in the repo's exact-match filters, not
-in the adjudicator — *the payload has to come from the system, not from my idea of the system.*
+**0 fail-open cases remain; both legitimate suppressions still suppress.** This is the second finding in this
+package closed by upstream repair during the review — P-3b was the first — and both were closed by exactly
+the mechanism the package proposed: *classify each item, never the aggregate; assert a minimum examined count.*
 
-**Same defect as P-3b, one layer over:** a check whose scope is wider than the thing it means to exempt.
-Not evidence of a live app failure, and not a reason to reopen the repaired #2423 popup behaviour.
 
 ## 5d. §BZ confirmed by mutation: the Baptist progress guard is downstream of its data
 
