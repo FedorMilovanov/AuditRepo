@@ -1,0 +1,58 @@
+{
+ "anchor": "Milovi_Cake@025b9b24 (live)",
+ "census": {
+  "pages": 30,
+  "imgTags": 236,
+  "missingAltAttribute": 0,
+  "emptyAlt": 9
+ },
+ "emptyAltBreakdown": [
+  {
+   "page": "/meringue-roll/",
+   "count": 6,
+   "examples": [
+    "meringue_roll_bg.webp",
+    "meringue_rolls_cut.webp",
+    "meringue_box_nobg.webp",
+    "meringue_feature_handwork.webp",
+    "meringue_roll_4.webp"
+   ],
+   "ariaHiddenAll": true,
+   "classification": "decorative - correct"
+  },
+  {
+   "page": "/gallery/",
+   "count": 1,
+   "src": "/img/gallery/gallery-01.webp",
+   "classification": "DEFECT: the only image in the static document, with no alt text and no aria-hidden"
+  },
+  {
+   "page": "/",
+   "count": 1,
+   "src": "hero-poster-cake.jpg",
+   "classification": "borderline: empty alt with a neighbouring comment describing the visual; no aria-hidden"
+  },
+  {
+   "page": "/svadebnye-torty/",
+   "count": 1,
+   "classification": "decorative"
+  }
+ ],
+ "galleryFinding": {
+  "title": "The single server-rendered gallery card has no accessible name; the copy it represents is the card title",
+  "markup": "<button aria-label=\"Шоколадный торт с фигурками животных. Открыть в 3D-галерее\"><picture><img class=\"card-media\" alt=\"\" ...></picture><span class=\"card-overlay\"><span class=\"card-title\">Шоколадный торт с фигурками животных</span></span></button>",
+  "why": "This image was added deliberately as the parser-visible LCP element with its own CSS fast-path and is the one thing a visitor without JS sees (cf. CINNABAR-MC-NOJS-GALLERY-001). Its neighbour already writes the exact alt text, so the omission is an oversight rather than a policy.",
+  "notClaimed": "The button still has an aria-label, so the interactive element is not nameless. This is about the image node, not the control."
+ },
+ "countersFinding": {
+  "title": "Server-rendered counters announce '0 фото / 0 видео' for a gallery of 44 items",
+  "markup": "<span class=\"gx-counter-item\" id=\"photoCount\">0 фото</span> ... <span class=\"gx-counter-item\" id=\"videoCount\">0 видео</span> in a div with aria-live=\"polite\"",
+  "counts": {
+   "catalogItems": 44,
+   "videosInCatalog": 16
+  },
+  "why": "Wave 9 measured 16 images requested at hydration against a declared 0; the visible text says the gallery is empty until JS runs, which is the same moment the author has declared to be 'no JS' territory in the markup comment above the grid.",
+  "boundary": "CINNABAR-MC-NOJS-GALLERY-001 covers the no-JS content collapse; this records the specific text, and that it sits in a polite live region."
+ },
+ "notReRaised": "ANVIL 05 (Pavlova attribute escape) and the wave-1 duplicates are not touched here; 0 images lack an alt attribute on all 30 pages, which refutes a broader 'alt text missing' claim."
+}

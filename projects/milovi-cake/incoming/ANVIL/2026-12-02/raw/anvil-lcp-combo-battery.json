@@ -1,0 +1,42 @@
+[
+ {
+  "label": "Z1 hero z-index auto",
+  "imgCand": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ },
+ {
+  "label": "Z2 hero+bg z auto",
+  "imgCand": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ },
+ {
+  "label": "Z3 both overflow visible",
+  "imgCand": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ },
+ {
+  "label": "Z4 combo z+overflow+contain",
+  "imgCand": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ },
+ {
+  "label": "Z5 hero isolation+transform reset",
+  "imgCand": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ }
+]

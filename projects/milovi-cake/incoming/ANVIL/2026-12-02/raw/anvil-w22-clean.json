@@ -1,0 +1,284 @@
+{
+ "probe": "wave22-clean",
+ "base": "http://localhost:8080",
+ "key": "milovi_analytics_consent_v1",
+ "vp": "390x844",
+ "note": "no addInitScript anywhere; each scenario gets a fresh browser context",
+ "rows": [
+  {
+   "name": "finger tap on backdrop (195,150)",
+   "path": "/",
+   "load": {
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "locked": true,
+    "y": 0,
+    "docH": 12039,
+    "ovHidden": false,
+    "ovIsOpen": true,
+    "active": "button.mc-consent-close",
+    "bodyOy": "hidden"
+   },
+   "steps": [
+    {
+     "what": "tap backdrop",
+     "y": 0,
+     "locked": false,
+     "stored": "denied",
+     "ovHidden": true,
+     "active": "body.mc-home"
+    },
+    {
+     "what": "then Space",
+     "y": 598,
+     "locked": false,
+     "stored": "denied",
+     "ovHidden": true,
+     "active": "body.mc-home"
+    },
+    {
+     "what": "then PageDown",
+     "y": 598,
+     "locked": false,
+     "stored": "denied",
+     "ovHidden": true,
+     "active": "body.mc-home"
+    }
+   ],
+   "reload": {
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "locked": false,
+    "y": 598,
+    "docH": 12708,
+    "ovHidden": true,
+    "ovIsOpen": false,
+    "active": "body.mc-home",
+    "bodyOy": "visible"
+   }
+  },
+  {
+   "name": "finger tap on backdrop (195,150)",
+   "path": "/gallery/",
+   "load": {
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "locked": true,
+    "y": 0,
+    "docH": 6443,
+    "ovHidden": false,
+    "ovIsOpen": true,
+    "active": "button.mc-consent-close",
+    "bodyOy": "hidden"
+   },
+   "steps": [
+    {
+     "what": "tap backdrop",
+     "y": 0,
+     "locked": false,
+     "stored": "denied",
+     "ovHidden": true,
+     "active": "body."
+    },
+    {
+     "what": "then PageDown",
+     "y": 738,
+     "locked": false,
+     "stored": "denied",
+     "ovHidden": true,
+     "active": "body."
+    }
+   ],
+   "reload": {
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "locked": false,
+    "y": 738,
+    "docH": 6443,
+    "ovHidden": true,
+    "ovIsOpen": false,
+    "active": "body.",
+    "bodyOy": "auto"
+   }
+  },
+  {
+   "name": "finger tap --allow, then reload",
+   "path": "/",
+   "load": {
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "locked": true,
+    "y": 0,
+    "docH": 12039,
+    "ovHidden": false,
+    "ovIsOpen": true,
+    "active": "button.mc-consent-close",
+    "bodyOy": "hidden"
+   },
+   "steps": [
+    {
+     "what": "tap allow",
+     "y": 0,
+     "locked": false,
+     "stored": "granted",
+     "ovHidden": true,
+     "active": "body.mc-home",
+     "extra": "195,771"
+    }
+   ],
+   "reload": {
+    "stored": "granted",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "locked": false,
+    "y": 0,
+    "docH": 12039,
+    "ovHidden": true,
+    "ovIsOpen": false,
+    "active": "body.mc-home",
+    "bodyOy": "visible"
+   }
+  },
+  {
+   "name": "finger tap --deny, then reload",
+   "path": "/",
+   "load": {
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "locked": true,
+    "y": 0,
+    "docH": 12039,
+    "ovHidden": false,
+    "ovIsOpen": true,
+    "active": "button.mc-consent-close",
+    "bodyOy": "hidden"
+   },
+   "steps": [
+    {
+     "what": "tap deny",
+     "y": 0,
+     "locked": false,
+     "stored": "denied",
+     "ovHidden": true,
+     "active": "body.mc-home",
+     "extra": "195,712"
+    }
+   ],
+   "reload": {
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "locked": false,
+    "y": 0,
+    "docH": 12039,
+    "ovHidden": true,
+    "ovIsOpen": false,
+    "active": "body.mc-home",
+    "bodyOy": "visible"
+   }
+  },
+  {
+   "name": "Space as first keypress",
+   "path": "/",
+   "load": {
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "locked": true,
+    "y": 0,
+    "docH": 12039,
+    "ovHidden": false,
+    "ovIsOpen": true,
+    "active": "button.mc-consent-close",
+    "bodyOy": "hidden"
+   },
+   "steps": [
+    {
+     "what": "Space",
+     "y": 0,
+     "locked": false,
+     "stored": "denied",
+     "ovHidden": true,
+     "active": "body.mc-home"
+    },
+    {
+     "what": "Space again (wall closed)",
+     "y": 598,
+     "locked": false,
+     "stored": "denied",
+     "ovHidden": true,
+     "active": "body.mc-home"
+    }
+   ],
+   "reload": {
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "locked": false,
+    "y": 598,
+    "docH": 12708,
+    "ovHidden": true,
+    "ovIsOpen": false,
+    "active": "body.mc-home",
+    "bodyOy": "visible"
+   }
+  },
+  {
+   "name": "finger drag from backdrop 300->120",
+   "path": "/",
+   "load": {
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "locked": true,
+    "y": 0,
+    "docH": 12039,
+    "ovHidden": false,
+    "ovIsOpen": true,
+    "active": "button.mc-consent-close",
+    "bodyOy": "hidden"
+   },
+   "steps": [
+    {
+     "what": "drag from backdrop",
+     "y": 165,
+     "locked": true,
+     "stored": "denied",
+     "ovHidden": false,
+     "active": "button.mc-consent-close",
+     "extra": "yBefore=0"
+    }
+   ],
+   "reload": {
+    "stored": "denied",
+    "keys": [
+     "milovi_analytics_consent_v1"
+    ],
+    "locked": false,
+    "y": 165,
+    "docH": 12039,
+    "ovHidden": true,
+    "ovIsOpen": false,
+    "active": "body.mc-home",
+    "bodyOy": "visible"
+   }
+  }
+ ]
+}
