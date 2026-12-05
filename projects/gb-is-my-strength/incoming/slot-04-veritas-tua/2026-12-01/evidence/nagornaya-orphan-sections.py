@@ -80,7 +80,16 @@ ctrl_d = os.path.exists(page) and "NagornayaChast4MainShell" in open(page, encod
 print("control D — the page imports the shell, not a section  : %s"
       % ("OK" if ctrl_d else "BROKEN"))
 
-ok = ctrl_a and ctrl_b and ctrl_c and ctrl_d
+# control E: the counts are pinned, not just printed. Control C only guards the
+# degenerate zero (a size threshold), so 63 sections drifting to 60 while the
+# byte total holds would pass every control above. Found in §CN9.
+PINNED_SECTIONS = 63
+PINNED_VERBATIM = 62
+ctrl_e = total_secs == PINNED_SECTIONS and total_same == PINNED_VERBATIM
+print("control E — the counts equal the pinned values       : %s (%d/%d sections, %d/%d verbatim)"
+      % ("OK" if ctrl_e else "DRIFTED", total_secs, PINNED_SECTIONS, total_same, PINNED_VERBATIM))
+
+ok = ctrl_a and ctrl_b and ctrl_c and ctrl_d and ctrl_e
 print("\nVERDICT: %d unreachable section components, %d bytes; %d of %d carry the shell's own text"
       % (total_secs, total_size, total_same, total_secs))
 sys.exit(0 if ok else 1)
