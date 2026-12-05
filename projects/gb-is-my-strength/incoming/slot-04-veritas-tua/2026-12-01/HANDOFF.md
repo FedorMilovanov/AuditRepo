@@ -15,19 +15,35 @@
 sh evidence/verify-all.sh
 ```
 
-Печатает `PASS` / `SKIP` / `FAIL` по каждому утверждению пакета и **точную
-команду** для того, что запустить не удалось. С восстановленным Product:
+Печатает `PASS` / `NOT_RUN` / `FAIL` по каждому утверждению пакета. С восстановленным Product:
 
 ```
-PASS  id-attachment-check        13 привязок разрешаются
+PASS  id-attachment-check        N привязок разрешаются
 PASS  id-attachment-regression   мутант отвергнут
 PASS  gate-population            4 формы, разбиение = 272 записи
 PASS  surface-glyph-scan         23 токена, 25 стихов, контроли чисты
-PASS  glyphguard.py              штатное правило запускается
-RESULT: all runnable checks passed, 0 skipped
+RESULT: 68 passed, 0 failed, 0 skipped, 0 not run
+        every check this package claims ran and agreed
 ```
 
-`SKIP` — не провал и не успех. Это «не запускалось здесь», с причиной.
+**Прочтите это до того, как обрадуетесь.** `PASS` здесь значит **не** «продукт в порядке».
+Двадцать две проверки устроены так, что `ok` истинно, когда **дефект воспроизводится**, и
+завершаются `sys.exit(0 if ok else 1)`. Поэтому `PASS` = *дефект перемерен и совпадает с
+опубликованным*, `FAIL` = *дефект изменился* (починили, сдвинули, сломались контроли).
+Измерено: `data-gbs2-part-min="0"` → `"22"` в лендинге красит §CA в красный, exit 1.
+Зелёный прогон — отчёт о состоянии продукта, а не справка о его здоровье (`REPORT.md` §CH14).
+
+`NOT_RUN` — не провал и не успех. Это «не запускалось здесь», с причиной и счётом, и вердикт
+прямо говорит, что эти утверждения остаются **неподтверждёнными**. `SKIP` из скрипта убран
+совсем (§CH11): мягкий ярлык на невыполненной проверке — тот же дефект, только тише.
+
+Без Product на диске тот же прогон честно печатает:
+
+```
+RESULT: 8 passed, 0 failed, 0 skipped, 52 not run
+        52 check(s) could not run on this host — the package's
+        claims about them are UNVERIFIED here, not confirmed
+```
 
 ---
 
