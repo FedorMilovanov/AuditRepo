@@ -36,7 +36,20 @@ not_run() { printf '  NOT_RUN  %s\n        -> %s\n' "$1" "$2"; NOT_RUN=$((NOT_RU
 
 # Product root: honour PRODUCT_ROOT, else the conventional sibling checkout.
 PROD=${PRODUCT_ROOT:-/home/user/gbs}
-have_product() { [ -f "$PROD/data/bible/public-domain-russyn.json" ]; }
+
+# Three states, not two. A directory that exists but lacks the anchor file is
+# NOT the same as no directory: the first means «you pointed me at something
+# that is not a usable Product», the second «there is nothing here». Reporting
+# both as «needs Product at <path>» sends a reviewer to look for a Product that
+# is already sitting at that path. Measured this session on a copy with the
+# anchor removed: the old message said «needs Product at /tmp/gbs_broken».
+product_state() {
+    if [ ! -d "$PROD" ]; then printf 'absent'; return; fi
+    if [ ! -f "$PROD/data/bible/public-domain-russyn.json" ]; then printf 'incomplete'; return; fi
+    printf 'ok'
+}
+PROD_STATE=$(product_state)
+have_product() { [ "$PROD_STATE" = ok ]; }
 
 # A Product-dependent block opens with `need_product "<what it checks>"`. When
 # Product is absent the label is COUNTED as not run — so the total is arithmetic
@@ -47,7 +60,10 @@ need_product() {
     if have_product; then
         return 0
     fi
-    not_run "$1" "needs Product at $PROD"
+    case "$PROD_STATE" in
+        incomplete) not_run "$1" "NOT a Product: $PROD exists but lacks data/bible/public-domain-russyn.json" ;;
+        *)          not_run "$1" "needs Product at $PROD (nothing there)" ;;
+    esac
     return 1
 }
 
@@ -1129,6 +1145,12 @@ printf 'RESULT: %s passed, %s failed, %s skipped, %s not run\n' \
 if [ "$NOT_RUN" -gt 0 ]; then
     echo "        $NOT_RUN check(s) could not run on this host — the package's"
     echo "        claims about them are UNVERIFIED here, not confirmed"
+    if [ "$PROD_STATE" = incomplete ]; then
+        echo "        NOTE: $PROD exists but is not a usable Product (anchor file missing)."
+        echo "        These checks were skipped because the path is wrong, not because"
+        echo "        the host lacks the Product — fix PRODUCT_ROOT and re-run before"
+        echo "        treating this as an environment limitation."
+    fi
 else
     echo "        every check this package claims ran and agreed"
 fi

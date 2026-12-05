@@ -601,3 +601,13 @@ Same class as AQ, opposite direction, found by arithmetic after AQ was fixed.
 - **Fixed.** Three `skip` calls in two blocks folded into `need_product` blocks, one per check, matching the other 49. **`skip` no longer appears anywhere in the script.**
 - **Measured after.** Without Product: **8 passed, 0 failed, 0 skipped, 52 not run**. With Product: **68 passed**, and `grep '^  PASS'` is byte-identical to the run before the change — the label in the unreachable mode changed, the behaviour did not.
 - **Why it is filed:** the report's own verdict line is a claim about what was verified. A softer label on an unrun check is the same defect as a missing one, one notch quieter.
+
+### AT. The gate said «needs Product here» about a path where the Product was (§CH12)
+
+Third fix to the same gate in one session, same class as AS: the message did not match the measurement.
+
+- **The defect.** `have_product()` is a single test — does the anchor file exist — so two different situations collapse into one sentence. Measured on a copy of Product with `data/bible/public-domain-russyn.json` deleted: `NOT_RUN recount-support-rows -> needs Product at /tmp/gbs_broken`. The Product is at exactly that path; one file is missing. A reviewer following that sentence looks for a Product that is already there.
+- **The worse half.** Such a run landed in the verdict «could not run on this host», i.e. «the sandbox cannot do this». The sandbox could. `PRODUCT_ROOT` could not.
+- **Fixed.** `product_state()` returns `absent` / `incomplete` / `ok`. `absent` → `needs Product at <path> (nothing there)`. `incomplete` → `NOT a Product: <path> exists but lacks …`, plus a NOTE in the verdict saying the path is wrong rather than the host limited. `ok` → unchanged, 0 NOT_RUN.
+- **Measured.** 68/0/0/0 · 8/0/0/52 + NOTE · 8/0/0/52 without NOTE.
+- **Why it is filed:** the whole point of counting `NOT_RUN` (AQ) is that a reader can tell verified from unverified. That only works if the stated reason is the real one.
