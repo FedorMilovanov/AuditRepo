@@ -663,3 +663,11 @@ Emerged from the §CI census, and nearly got filed as «the other nine are junk 
 - **The control that keeps the census honest.** `BaptistyRossiiBody` sits beside live siblings; control C requires that `BaptistyRossiiBookLanding` *is* imported, otherwise «zero imports» would mean my walk is blind to that directory rather than that the file is dead. This is the exact error that produced 66 false orphans earlier (§CI4).
 - **Not claimed:** that either file should be deleted. `PremiumControlAnchor` belongs to a family with its own lane documents; `BaptistyRossiiBody` may be the source `BaptistyRossiiBookLanding` was extracted from, the same «extracted from» relation as nagornaya. Owner decision.
 - **Gate 68** (`guards-on-orphan-files.py`). Mutation: drop the file from the workflow `paths` → control B BROKEN, exit 1.
+
+### BA. Eight /karty/ routes with no inbound link — checked, deliberate (§CK)
+
+- **What the scan found.** Across 113 pages, eight URLs have no inbound reference anywhere in `src/` or the sitemap: `/karty/{early-church,maccabim,melachim,pavel,revelation,shoftim,shvatim,yeshua}/`.
+- **Why it is not a defect.** Each renders through `KartyHoldingPage`, which **throws** unless `route.publication.hub === 'withheld'`. Unlinked is the condition, enforced in code — the page cannot be built as an ordinary route.
+- **Their metadata is honoured on every axis.** `status: temporary-placeholder`, `indexable: false`, `sitemap: false`, `llms: false`, `pagefind: false`, `hub: withheld` — and measured: none of the eight appears in the root `sitemap.xml` (104 URLs) or in `llms.txt`. That is the rare case in this package where an intention is written once (`publication` in `route.json`) and *enforced by execution* rather than by comment.
+- **Not claimed:** that «temporary» for eleven weeks is a fault. `temporary-placeholder` is what the metadata says; nobody claims otherwise.
+- **Why recorded at all.** A negative result tells the next pass where not to look, and shows the page census was actually run. Without it the next agent repeats the scan and gets the same eight names.
