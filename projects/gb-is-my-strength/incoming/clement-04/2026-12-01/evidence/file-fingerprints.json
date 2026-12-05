@@ -1,6 +1,6 @@
 {
- "product_ref": "dba5733",
- "previous_ref": "dba5733",
+ "product_ref": "4d7e4ee2",
+ "previous_ref": "4d7e4ee2",
  "files": [
   {
    "file": "src/components/about/AboutArticle.astro",
@@ -973,13 +973,7 @@
   "validate_audit_repo.py"
  ],
  "changed_since_previous": [],
- "changed_vs_previous_ref": [
-  "src/components/nagornaya/chast-1/NagornayaChast1MainShell.astro",
-  "src/components/nagornaya/chast-2/NagornayaChast2MainShell.astro",
-  "src/components/nagornaya/chast-3/NagornayaChast3MainShell.astro",
-  "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
-  "src/components/nagornaya/chast-5/NagornayaChast5MainShell.astro"
- ],
- "previous_ref_of_drift": "6542c9b2",
+ "changed_vs_previous_ref": [],
+ "previous_ref_of_drift": "dba5733",
  "method": "sha1 содержимого каждого файла, который цитирует пакет"
 }

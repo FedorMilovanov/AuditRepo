@@ -298,6 +298,21 @@ def mut_widening_narrow(dest):
 
 
 def mut_file_fingerprint_quiet(dest):
+    """Дрейф задел цитируемый файл, а отпечатки об этом молчат.
+
+    Сценарий задаётся на обеих сторонах: чекпойнт утверждает, что свидетель изменён, а
+    отпечатки пусты. Обнулять только отпечатки недостаточно — если чекпойнт тоже говорит
+    «0», стороны согласны, и гейту нечего ловить (мутация становится декоративной).
+    """
+    cp_path = dest / 'evidence' / 'product-main-drift.json'
+    cp_data = json.loads(cp_path.read_text(encoding='utf-8'))
+    cps = [v for k, v in cp_data.items()
+           if k.startswith('checkpoint_') and isinstance(v, dict)]
+    latest = max(cps, key=lambda c: c.get('sequence', 0))
+    latest['witness_files_changed'] = 1
+    latest['witness_changed_paths'] = ['src/pages/biografii/index.astro']
+    cp_path.write_text(json.dumps(cp_data, ensure_ascii=False, indent=1), encoding='utf-8')
+
     path = dest / 'evidence' / 'file-fingerprints.json'
     data = json.loads(path.read_text(encoding='utf-8'))
     data['changed_since_previous'] = []

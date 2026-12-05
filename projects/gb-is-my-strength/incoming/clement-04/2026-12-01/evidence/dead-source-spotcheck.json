@@ -1,5 +1,5 @@
 {
- "product_main": "dba5733",
+ "product_main": "4d7e4ee2",
  "method": "независимая выборка из dead-sources.json: ищутся импорты и упоминания по имени во всех исходниках src",
  "sample_size": 5,
  "rows": [

@@ -21,7 +21,7 @@ python3 evidence/test-gates.py          # доказательство, что �
 | **Спорить с охватом** | §13 | гейт читает 58 из 102 датированных пакетов, мягок на всех прочитанных; считается числом |
 | **Понимать, что изменилось в Product** | §15 | дрейф по blob-sha: на `e1c9b4ef` — 3932 пути, 24 изменённых и 2 новых файла, **0 из 26 моих свидетелей** |
 
-<!-- drift: ref dba5733 blobs 3934 changed 34 added 1 witnesses 5/192 -->
+<!-- drift: ref 4d7e4ee2 blobs 3935 changed 7 added 1 witnesses 0/192 -->
 | **Проверять числа** | `evidence/recount-*.py`, `locator-sweep.py`, `route-coverage.py`, `line-fingerprints.py`, `branch-position.py`, `recount-author-meta.py`, `file-fingerprints.py`, `dead-sources.py`, `reproduce.py` | **пять** переписи идут прямо по клону продукта на `65cea73f` (§14.7): язык 213/66/147 — теперь по всем 16 маршрутам (§14.20), смешанные письма, время чтения, «как у всех», locator 27/27 (§14.19); сводка покрытия: 16 маршрутов, слепых зон 0 (`evidence/route-coverage.json`); отпечатки 29 цитируемых строк — изменилось 0 (`evidence/line-fingerprints.json`); маркеры 8 у 5 строк без номеров — все на месте (`evidence/claim-markers.json`); положение ветки измерено (`evidence/branch-position.json`); роль автора: 43 файла, без роли **12** (`evidence/author-meta-census.json`); широкая сеть на маркеры: 18 шаблонов, новых нет (`evidence/marker-widening.json`); отпечатки 192 цитируемых файла — дрейф задел **1** (`evidence/file-fingerprints.json`); мёртвых исходников 120 из 695 (`evidence/dead-sources.json`); всё вместе — `python3 evidence/reproduce.py <клон> <коммит>`; на чём держится каждая строка — `evidence/claim-basis.json`, а где именно написано обещание — `evidence/own-promise-ledger.json`; где лежат неразмеченные языковые прогоны — `evidence/lang-script-split.json`, и во что обойдётся правка — `evidence/lang-fix-cost.json`, каким значением размечать — `evidence/lang-attribute-usage.json` (скрипты — `lang-greek-shape.py`, `lang-attribute-usage.py`) |
 | **Проверять номера строк** | `evidence/locator-recheck.json`, `evidence/row-locator-verification.json` | 31 дословный свидетель перелокализован заново **на `090b890f`**: 31 из 31, провалов 0, номер строки не сместился ни у одного; два locator вне этого корпуса (`C4-06`, `C4-15`) проверены отдельно (§14.8), все числовые locator перечитаны в живом клоне (`evidence/row-line-verification.json`, §14.9) |
 | **Проверять мою надёжность** | `CORRECTIONS.md` | **47** случаев, когда утверждение пакета было неверным; 37 из них — про упаковку собственного вывода и заменено: что, в какой ревизии, чем проверено |
@@ -54,10 +54,10 @@ python3 evidence/test-gates.py          # доказательство, что �
 |---|---|
 | HEAD ветки | `c22fb50` + ревизия 109 (см. журнал ревизий в `REPORT.md`) |
 | файлов в пакете | **70**, все внутри каталога агента |
-| проверяемый продукт | **`dba5733`** (8-й чекпойнт дрейфа) |
+| проверяемый продукт | **`4d7e4ee2`** (9-й чекпойнт дрейфа) |
 | ahead / behind `main` | **120 / 260** (GitHub compare `main...ветка`, `evidence/branch-position.json`) |
 | локальные гейты | self-check **PASS**, `test-gates` **48/48**, validate **PASS**, structure **PASS** |
 | CI | на `c22fb50` оба прогона **success** |
-| воспроизведение | `python3 evidence/reproduce.py <клон> dba5733` → «всё воспроизведено» |
+| воспроизведение | `python3 evidence/reproduce.py <клон> 4d7e4ee2` → «всё воспроизведено» |
 
 Число ahead/behind меняется с каждым коммитом — перемерять `evidence/branch-position.py`, а не цитировать по памяти. Локальный `git rev-list` в неполном клоне врёт: он даёт 139/8 там, где GitHub считает 120/260.

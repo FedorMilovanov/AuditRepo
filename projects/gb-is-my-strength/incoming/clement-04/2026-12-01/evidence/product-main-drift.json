@@ -472,5 +472,35 @@
   "anchor_tree": "13d41215bc7b64fab143c9a24a08c514c5ffc01b",
   "current_tree": "dfb697310c6a21583533928d9be93b52ea144219",
   "sequence": 8
+ },
+ "checkpoint_2026_12_02_i": {
+  "sequence": 9,
+  "anchor": "dba5733111508faff9224d4709253ee17d67a1c9",
+  "anchor_tree": "dfb697310c6a21583533928d9be93b52ea144219",
+  "current_tree": "e0b504425ea30f2d6f5efd3ea186f313364623c3",
+  "product_main": "4d7e4ee2",
+  "method": "GitHub compare API dba5733...4d7e4ee2: 5 коммитов, 8 файлов (7 изменённых, 1 добавленный)",
+  "commits": 5,
+  "tree": {
+   "anchor_blobs": 3934,
+   "current_blobs": 3935,
+   "changed": 7,
+   "added": 1,
+   "removed": 0
+  },
+  "witness_files": 192,
+  "witness_files_changed": 0,
+  "witness_changed_paths": [],
+  "changed_paths": [
+   "AGENTS-REFERENCE.md",
+   "data/genealogy/v2/edge-annotations.json",
+   "data/genealogy/v2/edges.json",
+   "data/genealogy/v2/publishable/meta.json",
+   "data/genealogy/v2/publishable/relations.json",
+   "scripts/bible-app-browser-adjudicate.mjs",
+   "scripts/bible-app-browser-contract.mjs"
+  ],
+  "note": "дрейф не задел ни одного свидетеля и ни одной цитируемой строки: 8 файлов — генeалогия, AGENTS-REFERENCE.md и два браузерных контракта",
+  "remeasured": "переписи на 4d7e4ee2: locator 24/24, язык 147/213, автор 43/12, мёртвые 42/70 и 78/625, цена URL 366/122, патч помет ложится, выборка мёртвых 5/5"
  }
 }
