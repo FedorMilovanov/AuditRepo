@@ -133,7 +133,12 @@ Deep branch forensic is periodic/manual and should not be used as a substitute f
 - old historical claims were not silently altered;
 - Product HEAD/deploy facts were not copied unnecessarily;
 - validators pass;
-- the documentation transaction is not larger than the decision it records.
+- the documentation transaction is not larger than the decision it records;
+- a Product delta was audited by naming the changed files **and re-reading the affected values**, not by
+  inferring from a file list — a delta that touches a cited owner must be re-checked, not assumed inert;
+- after a sandbox reset, `HEAD` is confirmed to be the branch **head** rather than its base before any
+  `reset --hard`: files carried over from a later snapshot then appear modified, and resetting them
+  destroys committed work rather than cleaning debris.
 
 ---
 

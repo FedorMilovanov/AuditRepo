@@ -23,6 +23,8 @@ The MASTER is read before `WORK_QUEUE.md`. Optional work must not displace verif
 
 A historical/raw/suspected row is not repair authority. A Product repair requires a current confirmed problem with a bounded semantic owner.
 
+`scripts/` in Product carries the gates that decide what counts as verified, so an AuditRepo auditor does not commit to it. A repair there is **proposed** with the exact diff and the mutation that should fail before it; the Product owner applies it. This applies to any file whose purpose is to decide pass/fail, not only `scripts/`.
+
 ## AuditRepo update rule
 
 Update AuditRepo only when classification, evidence, selected priority, system understanding, owner decision or closure materially changes.
