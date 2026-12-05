@@ -1,0 +1,25 @@
+THE ROUTE AND ITS NUMBERS
+  src/pages/baptisty-rossii/index.astro
+    done-min=0  part-min=0  total-min=229
+
+  src/components/baptisty-rossii/BaptistyRossiiBookLanding.astro
+    renders #gbs2Pct  : True
+    renders #gbs2Ring : True
+
+  controller multiplies pct by partMin : True
+
+  seriesPc over pct = 0..100 : min=0 max=0 distinct=[0]
+
+IS IT A READING SURFACE?
+  data-pagefind-body in the landing body : True
+  <article> in the landing component     : 1
+
+  part pages with a part-min : 10   values [17, 18, 20, 21, 23, 24, 25, 26, 27, 28]
+
+  guard regex for part-min : accepts any digits, including 0
+
+control A — the element is rendered on this route : OK
+control B — a zero part provably collapses the expression : OK ([0])
+control C — the route is a reading surface, not a cover : OK
+control D — the part pages beside it carry non-zero parts : OK (10)
+control E — the only guard accepts "0" : OK

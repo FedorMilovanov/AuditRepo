@@ -930,6 +930,24 @@ if have_product; then
     fi
 fi
 
+# 59. §CA: /baptisty-rossii/ renders <b id="gbs2Pct">0%</b> and <div id="gbs2Ring">
+#     while its <body> says part-min="0". The controller computes
+#     seriesPc = round(((done + pct*part/100) / total) * 100), so a zero part makes
+#     the whole expression 0 at every scroll position: the ring is present, looks
+#     live and cannot move, on a route that carries data-pagefind-body and an
+#     <article>. Every part page beside it carries part-min 17..28 and moves — which
+#     is what teaches the reader the widget tracks them. G57 in audit-pro.js only
+#     asserts the attributes are PRESENT and "0" matches \d+, so the only check that
+#     touches these values passes.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/landing-progress-pinned-to-zero.py") >"$OUT" 2>&1; then
+        pass "landing-progress-pinned-to-zero (part-min=0 on a reading route: seriesPc=0 for pct 0..100)"
+    else
+        fail "landing-progress-pinned-to-zero (the landing's progress wiring changed — re-measure)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

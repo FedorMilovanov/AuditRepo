@@ -4737,3 +4737,67 @@ BZ9. AN ERROR IN MY OWN MEASUREMENT, FIXED BEFORE PUBLICATION. The first version
 
 STATUS: verify-all.sh 60/60 PASS, 0 skipped — checks 27 §AU … 57 §BY, 58 §BZ.
 Product b3b054c31.
+
+§CA — THE /baptisty-rossii/ LANDING RENDERS A PROGRESS RING THAT CANNOT MOVE
+==========================================================================
+
+CA1. THE ELEMENT. BaptistyRossiiBookLanding.astro:89 renders <b id="gbs2Pct">0%</b>,
+     and #gbs2Ring beside it. floating-cluster-controller.js updates them from three
+     <body> attributes:
+       seriesPc = Math.round(((doneMin + (pct*partMin/100)) / totalMin) * 100)
+       pctSidebar.textContent = seriesPc + '%'
+
+CA2. THE VALUES ON THAT ROUTE. src/pages/baptisty-rossii/index.astro:
+       data-gbs2-done-min="0"  data-gbs2-part-min="0"  data-gbs2-total-min="229"
+     Substituting: round(((0 + pct*0/100) / 229) * 100) = 0 for EVERY pct 0..100.
+     Computed across the whole range: distinct values = [0]. The ring and the number
+     are frozen at 0% at any scroll position.
+
+CA3. IT IS NOT A COVER. The route carries data-pagefind-body, one <article> and 18
+     paragraphs — a reading surface, not a menu. The indicator promises to track
+     reading exactly there.
+
+CA4. WHY IT IS A DEFECT, NOT A CHOICE. A landing may legitimately read 0% («not
+     started») — but the honest implementation then DOES NOT RENDER THE RING. The
+     product does the opposite: it renders the ring and the number and feeds them a
+     zero-length part. The widget is present, looks live, and can never respond.
+     Nine part pages beside it carry part-min 17..28 and do move — which is what
+     teaches the reader the widget tracks them.
+
+CA5. WHY NOTHING CATCHES IT. G57 in audit-pro.js asserts only PRESENCE:
+       if (!/data-gbs2-done-min="\d+"/.test(html) || !/data-gbs2-part-min="\d+"/...
+     "0" matches \d+, so it passes. No rule divides by anything and no rule asks
+     whether a page rendering #gbs2Pct carries a non-zero part.
+
+CA6. FORM 54 — a widget obliged to respond that structurally cannot. §BQ a date in
+     two copies; §BS a slot name against its value; §BT declaration against what a
+     person sees; §BU a fact with no owner; §BV agreement with no mechanism; §BW
+     position against its name; §BX literal against computation; §BY a promise with
+     no carrier; §BZ a guard narrower than its data; §CA A SURFACE PROMISING A
+     RESPONSE WITH ZERO IN THE RESPONSE'S DENOMINATOR. Every earlier form was about
+     two numbers disagreeing; this one is about a function whose argument is pinned
+     to zero — it returns a constant and can return nothing else.
+
+CA7. WHAT THIS IS NOT. Not a claim 0% is the wrong value for a landing («not
+     started» is legitimate). Not a claim the controller is bad — it is correct and
+     yields 0..8% and beyond on the parts. The defect is the COMBINATION: the
+     element is rendered while the input it depends on is zero by construction.
+
+CA8. REPRODUCE. evidence/landing-progress-pinned-to-zero.txt; gate 59. Controls:
+     A the element really renders on this route, so the frozen value is visible;
+     B the controller really multiplies pct by partMin, so a zero part provably
+     collapses the expression — arithmetic, not inference; C the route really is a
+     reading surface, so 0% is not the honest reading of a cover; D the part pages
+     really carry non-zero parts, so the series does teach the widget tracks; E the
+     only check accepts "0" (a digit match). Mutations: claim the element is absent
+     -> exit 1 (A); claim the route is a cover -> exit 1 (C); claim the guard rejects
+     0 -> exit 1 (E).
+
+CA9. AN ERROR IN MY OWN MEASUREMENT, FIXED BEFORE PUBLICATION. Control E failed three
+     times to find the regex in audit-pro.js because of triple escaping inside the
+     heredoc: the file holds a literal \d and my \\\\d never matched. Replaced with
+     plain substring checks ('data-gbs2-part-min="' and '/\\d+/'), after which the
+     control tests the fact rather than my representation of it.
+
+STATUS: verify-all.sh 61/61 PASS, 0 skipped — checks 27 §AU … 58 §BZ, 59 §CA.
+Product b3b054c31.

@@ -503,3 +503,13 @@ Read in order, §AU–§AZ describe a single system rather than six findings. Ga
 - **Form 53** — a guard narrower than its data. §BV was agreement nobody requires; here a check *exists*, looks convincing, and covers 1/30. **The presence of a guard makes the absence of coverage invisible.**
 - **An error in my own measurement, fixed before publication.** The first control D counted a slug being *named* in the audit as coverage — and failed, because all ten names appear in `STALE_*` lists. Naming is not checking; the criterion became «asserts a progress attribute on a part route».
 - Fix (owner's decision): render the three attributes from `baptistFlatSeriesConfig` in the ten pages (so only one source exists), or extend the audit to recompute the running sum per part and compare it to every page's attributes.
+### AJ. The /baptisty-rossii/ landing renders a progress ring that cannot move (§CA)
+
+- **The element.** `BaptistyRossiiBookLanding.astro:89` renders `<b id="gbs2Pct">0%</b>` plus `#gbs2Ring`. `floating-cluster-controller.js` updates them from `seriesPc = round(((done + pct·part/100) / total) · 100)`.
+- **The values on that route.** `done-min="0" part-min="0" total-min="229"` — so `seriesPc = 0` for **every** `pct` in 0..100. Computed across the range: `distinct = [0]`.
+- **It is not a cover.** The route carries `data-pagefind-body`, one `<article>` and 18 paragraphs.
+- **Why a defect.** A landing may honestly read 0% ("not started") — but then it should not render the ring. It renders the ring *and* the number and feeds them a zero-length part: present, looks live, can never respond. Nine part pages beside it carry `part-min` 17…28 and do move, which teaches the reader the widget tracks them.
+- **Why nothing catches it.** G57 in `audit-pro.js` asserts only presence (`data-gbs2-part-min="\d+"`); `"0"` matches. No rule divides by anything or asks whether a page rendering `#gbs2Pct` carries a non-zero part.
+- **Form 54** — a widget obliged to respond that structurally cannot. §BQ…§BZ were about two numbers disagreeing; this is a function whose argument is pinned to zero: it returns a constant and can return nothing else.
+- **An error in my own measurement, fixed before publication.** Control E failed three times to locate the guard regex because of triple escaping in the heredoc (the file holds a literal `\d`). Replaced with plain substring checks.
+- Fix (owner's decision): either give the landing the real part length (the overview text is a section of the series, so it has one), or omit `#gbs2Pct`/`#gbs2Ring` from `BookLanding` so no ring is promised where no progress exists.
