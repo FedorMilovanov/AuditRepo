@@ -4536,3 +4536,65 @@ BW7. REPRODUCE. evidence/teen-series-two-numbering-systems.txt; gate 55. Control
 
 STATUS: verify-all.sh 57/57 PASS, 0 skipped — checks 27 §AU … 54 §BV, 55 §BW.
 Product b3b054c31.
+
+§BX — THE GENESIS 6 HUB STATES ITS SIZE TWICE ON ONE SCREEN; THE NUMBERS DISAGREE
+================================================================================
+
+BX1. THREE STATEMENTS ABOUT SIZE ON ONE PAGE:
+       kicker  «Исследовательская серия · девять частей и два экскурса»
+               — a hand-typed literal
+       counter «{GENESIS6_SERIES_ITEMS.length} опубликованных разборов» -> 6
+               — computed from the array
+       counter «{GENESIS6_TOTAL_MIN} минут чтения» — from the same 6
+     The page states its size twice from one screen and both cannot be true.
+
+BX2. WHAT THE DATA ACTUALLY IS (measured by tier, not by names):
+       tier 'part'      -> «Часть VI/VII/VIII/IX»     : 4
+       tier 'satellite' -> «Экскурс VI-A/VI-B»        : 2
+       total items                                    : 6
+     So «частей» in the kicker is wrong twice: there are FOUR parts, not nine;
+     excursions are two, which matches. «Девять и два» does not describe this
+     series at all. A reader who trusts the kicker looks for five parts that do
+     not exist.
+
+BX3. THE FOURTH COPY. data/series.json holds genesis-6 as 6 entries with
+     n = 6, "6A", "6B", 7, 8, 9 — MIXED int and str in one field; the page data
+     uses roman VI/VI-A/VI-B/VII/VIII/IX; the MDX titles use neither. Four
+     representations of one numbering, none reconciled.
+
+BX4. WHY NOTHING CATCHES IT. No contract reads the kicker string (grep «девять»
+     over scripts/*genesis6* is empty). The counters are COMPUTED and therefore
+     always self-consistent — beside a literal that contradicts them they look
+     like the authority.
+
+BX5. FORM 51 — prose against computation on one screen. §BQ a date in two copies;
+     §BS a slot name against its value; §BT declaration against what a person
+     sees; §BU a fact with no owner; §BV agreement with no mechanism; §BW position
+     against its name; §BX LITERAL AGAINST COMPUTATION. The difference from §BW:
+     there both sides were hand-written and so equal; here one side is computed
+     and thus provably right, while the other is a literal nobody recomputes. The
+     defect is visible without any external source — the page contradicts itself
+     inside one block.
+
+BX6. WHAT THIS IS NOT. Not a claim «девять частей» is a typo: nine may be the
+     series PLAN (six published, three ahead), in which case the kicker speaks of
+     intent and the counter of publication. But a third counter already renders
+     «{planned.length} следующих частей без фиктивных ссылок», so the plan is
+     already its own line — and the kicker disagrees with that too. Nor a claim
+     that starting at part VI is wrong: this may be a fragment of a larger corpus.
+
+BX7. REPRODUCE. evidence/genesis6-hub-count-contradicts-its-counter.txt; gate 56.
+     Controls: A the counter really is computed from the array, so it is the
+     trustworthy side; B the kicker is a literal naming a different total (9 vs 6);
+     C the item data really splits part/satellite, so «частей» is measured not
+     assumed; D no ninth item exists in the data; E series.json carries the same
+     six under a third numbering, so this is a fourth unreconciled copy. Mutations:
+     claim the numbers agree -> exit 1 (B); claim there is no part/satellite split
+     -> exit 1 (C); claim the counter is a literal -> exit 1 (A).
+
+BX8. CHECKED AND NOT A DEFECT. The product's only inLanguage: "en" (against 126
+     "ru") sits on translationOfWork — the English original by Chou that the page
+     translates. Correct, and unrelated to the page's own language.
+
+STATUS: verify-all.sh 58/58 PASS, 0 skipped — checks 27 §AU … 55 §BW, 56 §BX.
+Product b3b054c31.

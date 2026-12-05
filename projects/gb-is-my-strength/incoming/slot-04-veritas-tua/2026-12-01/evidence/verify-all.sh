@@ -875,6 +875,25 @@ if have_product; then
     fi
 fi
 
+# 56. §BX: the Genesis 6 hub states its own size twice on one screen and the two
+#     disagree. Kicker (hand-typed literal): «девять частей и два экскурса».
+#     Counters (computed from the array): «{GENESIS6_SERIES_ITEMS.length}
+#     опубликованных разборов» -> 6. Measured from the item data: 4 items are
+#     tier 'part' («Часть VI/VII/VIII/IX») and 2 are tier 'satellite'
+#     («Экскурс VI-A/VI-B») — so not nine parts. A fourth copy of the same fact
+#     sits in data/series.json as n = 6, "6A", "6B", 7, 8, 9 (mixed int/str in one
+#     field). No contract reads the kicker string, and the computed counters are
+#     always self-consistent, which makes them look like the authority beside a
+#     literal that contradicts them.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/genesis6-hub-count-contradicts-its-counter.py") >"$OUT" 2>&1; then
+        pass "genesis6-hub-count-contradicts-its-counter (kicker 9 parts vs computed 6; 4 parts + 2 excursions)"
+    else
+        fail "genesis6-hub-count-contradicts-its-counter (the kicker/counter split changed — re-measure before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then
