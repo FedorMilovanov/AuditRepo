@@ -1123,6 +1123,22 @@ else
     grep '^  FAIL' "$OUT" | sed 's/^/        /'
 fi
 
+# 67. §CI: 63 section components under src/components/nagornaya carry the SAME text
+#     as their MainShell and nothing imports them — 321 008 bytes that no build
+#     reaches. Asserted only: zero imports, and the text really is the shell's own
+#     (so they are not a second, reachable version). Whether they should be deleted
+#     is the owner's call, not this gate's. Needs Product.
+if need_product "nagornaya-orphan-sections"; then
+    if (cd "$PROD" && python3 "$HERE/nagornaya-orphan-sections.py") >"$OUT" 2>&1; then
+        n=$(sed -n 's/^TOTAL: \([0-9]*\) section files.*/\1/p' "$OUT" | head -1)
+        b=$(sed -n 's/.*carry their shell.*//p; s/^\([0-9]*\) bytes$/\1/p' "$OUT" | head -1)
+        pass "nagornaya-orphan-sections (${n:-?} section files, 0 imported, text is the shell's own)"
+    else
+        fail "nagornaya-orphan-sections (a section became reachable, or its text split from the shell)"
+        tail -8 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 # 4. My corrected scanner, run against the audited anchor.
