@@ -6,20 +6,19 @@
 
 | Field | Value |
 |---|---:|
-| Active work units | **5** |
-| Direct current defects | **2** |
+| Active work units | **4** |
+| Direct current defects | **1** |
 | Verified necessary improvements | **0** |
 | Narrowed residuals | **1** |
 | System verification lanes | **2** |
 | Owner decisions | **0** |
 | Closed/stale/duplicate/absorbed rows in MASTER | **0** |
 
-## CURRENT DEFECTS — 2
+## CURRENT DEFECTS — 1
 
 | ID | Current problem | Boundary | Evidence |
 |---|---|---|---|
 | `MC-CART-CAPACITY-AUTHORITY-001` | Calculator `CAKE_CONFIGS` caps biscuit at 10 kg and 3D at 15 kg, while `cartQuantityMax()` allows 20 kg for weight-based products; the `maxiVariant` 5 kg arm does not apply to the sole piece-based maxi product. PROBIT and ANVIL independently exercised the cart through 20 kg and handoff; LATTICE and MAX SOLO corroborated the source. | Reconcile the business cap across calculator, catalogue, persisted cart, quantity controls and handoff under one product/configuration authority; do not silently select a new business limit or discard existing orders. Cover kg and piece families. Verify actual user flow, boundary values and existing over-cap entries. | [Merged synthesis, addenda 1–2](../verification/2026-12-03-lattice-wave-synthesis/REPORT.md); [current Product source at 209ca4b7](https://github.com/FedorMilovanov/Milovi_Cake/blob/209ca4b7f2663ad3bed0322a53629d1471f06380/js/main.js#L349), [cart cap](https://github.com/FedorMilovanov/Milovi_Cake/blob/209ca4b7f2663ad3bed0322a53629d1471f06380/js/main.js#L671) |
-| `MC-SUBURB-STORY-CONTRAST-001` | All 14 dark suburb stories inherit neither of the mobile-menu-scoped ink variables; fallback colors `#2a1d14` and `#5b4636` on `#0e0905` produced 1.21:1 and 2.23:1, three failing text nodes per route (42 total). CINNABAR/LATTICE/ANVIL evidence is corroborated by current source at `bc72c68d`. | Give story text theme-aware semantic ink ownership, preserve both themes and unique copy. Verify settled computed contrast in both themes across all 14 routes; keep separate from theme switching because the token-scope failure is distinct. | [CINNABAR report](../incoming/cinnabar/2026-12-02/REPORT.md), [merged synthesis](../verification/2026-12-03-lattice-wave-synthesis/REPORT.md), [current CSS](https://github.com/FedorMilovanov/Milovi_Cake/blob/bc72c68d2b922c4f601f0b73936beea9d9200b1b/css/mc-2026.css#L2020) |
 
 ## VERIFIED NECESSARY IMPROVEMENTS — 0
 
@@ -45,6 +44,8 @@
 |---|---|
 
 ## Current disposition
+
+2026-12-05 MAX SOLO: Product #209 merged and released as `f991a29f5b24219a41f145097f9930d8525e586d`. Retired `MC-SUBURB-STORY-CONTRAST-001` after exact current source and resulting release CI readback: theme-aware ink tokens, all 14 suburb routes in both themes in Chromium desktop, two representative routes in mobile; all three story paragraphs per route pass 4.5:1. Full candidate 889 browser tests PASS, 33 HTML artifact audit, live exact SHA and 46 smoke checks OK. See [closure ledger](CLOSURE_LEDGER.md#2026-12-05--suburb-story-contrast). CI-mediated browser evidence plus verified published identity, not a new independent live DOM run. Remaining theme-state authority is distinct; do not retire it.
 
 2026-12-05 MAX SOLO: Product #207 and #208 are merged and released together at `8f18a7999a90dcbdf39f7001ec6de9772b7c1a53`. Retired two repaired direct roots from MASTER after inspecting exact resulting-source, target browser tests, exact release candidate QA (889 passed) and live SHA/transport verification (46 checks, 0 warnings). Catalog names and offline navigation identity are now historical closures; see [closure ledger](CLOSURE_LEDGER.md#2026-12-05--catalog-attributes-and-offline-navigation-identity). This is CI-mediated browser evidence on the resulting release source plus live release identity, not an independent browser run against production by MAX. Contrast #209 remains an unmerged candidate; capacity, theme, progressive enhancement and performance remain active.
 
