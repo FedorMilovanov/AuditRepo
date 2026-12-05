@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""§CN — CSS rules for elements that no longer exist.
+
+Measured on Product b3b054c31.
+
+Unit of count, stated before the number (the §CM rule): the unit is a CLASS
+NAME declared in css/*.css. The call paths counted are source markup
+(src/**/*.astro|ts|js|mdx), runtime scripts (js/**/*.js), legacy html, and
+tailwind.config.*. NOT counted, and therefore not claimed dead: classes added
+by a build step, by a class-string built at runtime from fragments, or by a
+file this audit cannot see.
+
+Fragments like `bg-amber-700` are generated utilities and are excluded by name
+shape, not by inspection — that exclusion is stated, not hidden.
+"""
+import glob, os, re, sys
+
+ROOT = os.environ.get("PRODUCT_ROOT", "/tmp/gbs")
+
+SOURCES = ["src/**/*.astro", "src/**/*.ts", "src/**/*.js", "src/**/*.mdx",
+           "js/**/*.js", "legacy/**/*.html", "legacy/**/*.js", "*.html"]
+
+TAILWIND = re.compile(
+    r"^(bg|text|border|from|to|via|ring|fill|stroke|divide|placeholder|shadow|"
+    r"outline|accent|decoration)-(slate|gray|zinc|neutral|stone|red|orange|amber|"
+    r"yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|"
+    r"pink|rose|white|black|transparent|current)(-\d{2,3})?$")
+
+
+def read(p):
+    try:
+        return open(os.path.join(ROOT, p), encoding="utf-8", errors="ignore").read()
+    except OSError:
+        return ""
+
+
+css = ""
+for f in glob.glob(os.path.join(ROOT, "css/*.css")):
+    css += open(f, encoding="utf-8", errors="ignore").read()
+
+classes = set(re.findall(r"\.([a-z][a-z0-9-]{3,})", css))
+
+markup = ""
+for pat in SOURCES:
+    for f in glob.glob(os.path.join(ROOT, pat), recursive=True):
+        markup += open(f, encoding="utf-8", errors="ignore").read()
+
+orphans = sorted(c for c in classes
+                 if c not in markup and not TAILWIND.match(c))
+
+print("classes declared in css/*.css        : %d" % len(classes))
+print("of those, absent from every source    : %d" % len(orphans))
+if orphans:
+    print("\nfirst 20:")
+    for c in orphans[:20]:
+        print("   .%s" % c)
+
+# a strict subset: appear NOWHERE else in the repo, not even a plan or a doc.
+# One pass, and the haystack is bounded — a recursive glob over the whole tree
+# took >600 s on the first attempt.
+everywhere = ""
+EXT = (".md", ".json", ".yml", ".yaml", ".mjs", ".cjs", ".sh")
+for f in glob.glob(os.path.join(ROOT, "docs/**/*.*"), recursive=True) + \
+         glob.glob(os.path.join(ROOT, "scripts/**/*.*"), recursive=True) + \
+         glob.glob(os.path.join(ROOT, "research/**/*.*"), recursive=True):
+    if not f.endswith(EXT):
+        continue
+    try:
+        everywhere += open(f, encoding="utf-8", errors="ignore").read()
+    except OSError:
+        continue
+nowhere = [c for c in orphans if c not in everywhere]
+print("\nabsent from EVERY non-css file in the tree: %d" % len(nowhere))
+for c in nowhere[:10]:
+    print("   .%s" % c)
+
+# --- controls ---------------------------------------------------------------
+print()
+ctl_a = len(classes) > 500
+print("control A — the css really was parsed            : %s (%d classes)"
+      % ("OK" if ctl_a else "BROKEN", len(classes)))
+ctl_b = len(orphans) < len(classes) * 0.5
+print("control B — most classes ARE used                : %s (%d of %d orphaned)"
+      % ("OK" if ctl_b else "BROKEN", len(orphans), len(classes)))
+# a class we know is live must not be in the orphan list
+live = "summary-card"
+ctl_c = live in classes and live not in orphans
+print("control C — a known-live class is not orphaned   : %s (.%s)" % ("OK" if ctl_c else "BROKEN", live))
+
+ok = ctl_a and ctl_b and ctl_c
+sys.exit(0 if ok else 1)

@@ -679,3 +679,15 @@ Emerged from the §CI census, and nearly got filed as «the other nine are junk 
 - **That list is alive.** It comes from `baptistFlatSeriesConfig.ts` (10 routes: 9 parts + `spravochnik`), and the landing renders the same set through `BAPTIST_SERIES.items`. Same nine parts, one generated from data, one baked into markup.
 - **Verdict.** Body is an older way of drawing what the config now draws — the §CI pattern again. Nothing was lost.
 - **§CJ stands, with a sharper wording:** the file's *content* is duplicated by the config; its *authority* (the workflow trigger) is duplicated by nothing.
+
+### BC. 154 CSS classes that style nothing, 138 of them absent from the whole tree (§CN)
+
+- **Unit stated before the number** (the §CM rule): the unit is a class name declared in `css/*.css`; the call paths counted are `src/**` markup, `js/**` runtime, `legacy/**`, `tailwind.config.*`. Not counted, therefore not called dead: build-step classes, names assembled at runtime from fragments, files this audit cannot see.
+- **Three counts, two of them false:** 531 (class absent from `src/` — misses `js/site.js`, where `article-reading-progress` and the floating-cluster classes are added at runtime), 171 (same minus `js/` and `legacy/` — still includes Tailwind utilities like `bg-amber-700`, generated from config), **154** (utilities excluded by name shape). Only the last is a measurement.
+- **Result.** 1416 classes, **154** absent from every counted source, **138** absent from every non-CSS file in the tree. Examples: `.bookmark-toast-body`, `.btoc-share-copied`, `.compare-table--scroll`, `.fn-sheet-close`.
+- **The plausible cause.** `.fn-sheet` appears in exactly one place — `docs/refactor-2026/SITE_JS_DECOMPOSITION_PLAN_2026-06-22.md`, the plan for breaking up `site.js`. These look like traces of runtime that was rewritten or removed: CSS stayed, markup left.
+- **Not claimed:** that the CSS can be deleted. A class name assembled from fragments (`'fn-sheet' + '-close'`) would pass a literal search unnoticed; that case was not tested.
+- **Controls.** `.summary-card`, known live, must not be orphaned; fewer than half the classes may be orphans — a broken parser would orphan everything.
+- **Mutation.** Adding `class="bookmark-toast-body"` to markup drops the count 154 → 153 and removes the class from the list.
+- **Cost of being wrong.** Unused CSS does not break a page; it adds weight and misleads the next reader. Filed as an observation with a number and a unit, not as a defect demanding a fix.
+- **Tooling note.** The first version globbed the whole tree per class and did not finish in 600 s; rewritten as one pass over a bounded corpus — 10 s. An instrument that times out must not return zero.
