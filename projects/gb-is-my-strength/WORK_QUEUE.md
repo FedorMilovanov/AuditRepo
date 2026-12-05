@@ -635,3 +635,9 @@ The most serious of this session's own defects: not a check that failed to see, 
 - **Fixed.** Re-captured from the current script: 74 lines, 68 PASS, verdict `every check this package claims ran and agreed`.
 - **The general shape, which the package already names once and reproduced anyway:** a saved output is a claim about a moment, and it ages silently. Every `.py` here is checked against its own measurement; no check compared a saved `.txt` against what its script prints now.
 - **Why no check was added this pass.** It needs a decision the owner has not made: which `.txt` files are obliged to stay fresh. 24 of them have no paired `.py` — some are manual dumps, some are transcripts of commands that no longer exist. Filed as an open question rather than closed by guesswork.
+
+### AX. Two cheap instrument checks that had never been run (§CH16)
+
+- **Every check can return non-zero.** A script whose only exit is 0 is a print, not a check. Scanned every `.py` invoked by the gate: all have `SystemExit` / `sys.exit` / `raise`. The first pass produced a false hit on `cache-bust-blind-page.py` because my grep did not know the `raise SystemExit(0 if ok else 1)` form — worth recording, since it is the same failure mode the package audits.
+- **Nobody refuses to work inside a green run.** Several scripts can exit 2 with `REFUSED` when their parser finds nothing, which is better than printing zero. One `REFUSED` appeared in the run; it is a *demonstrated outcome* inside `copy-fidelity` («partial->REFUSED 2»), not a script declining.
+- **Cost of the real thing, measured rather than guessed.** One full gate run is 34 s, so a mutation per check is roughly 40 min of machine time plus preparing 68 product-copy edits. Not blocked, just not this pass.
