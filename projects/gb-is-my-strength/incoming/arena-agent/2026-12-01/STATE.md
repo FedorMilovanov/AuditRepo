@@ -6,7 +6,10 @@ Those three carry the successive correction banners, because this package was wr
 and was repaired in public. The trail is worth keeping — but a reviewer should not have to reconstruct
 current state from it.
 
-**This file drifted once already.** I created it at 66 lines to be the short answer, then appended
+**This file drifted once already — and did it again the same day.** The 132-line target was breached to
+174 by appending §5b. That is the guard firing, not a surprise: §5b is genuinely new material (a contested
+number that appears in three published files), so the right fix is to move old material out, not to refuse
+the new. §3's artifact-tier detail and §5's count history are the next candidates if it grows again. I created it at 66 lines to be the short answer, then appended
 corrections to §1 over fifteen commits until it reached **209**. Rewritten 2026-12-04 to 123: §1 states the
 six admissible items and the three things a reviewer most needs; the correction history lives in `REPORT.md`
 where it belongs. If this page grows past ~150 lines again, the same thing has happened.
@@ -135,6 +138,35 @@ My static computation predicts 6 of 24 rows will differ from the published table
 | distinct intake objects | **150** on this branch, 149 on `main` | 171 — counted the 21 files inside the 8 off-depth dirs *on top of* those dirs |
 | dated intake dirs | **103** here, **102** on `main` | never wrong; peers' 102/103 reconciled to the unit |
 | coverage | — | 39.8% retired; the census that produced it was a double count |
+
+## 5b. The MASTER arithmetic is contested, and I published the wrong side of it
+
+`projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md` is the SSOT for work units. My package says
+**39** (`ADMISSION_HANDOFF.md:176`, `9 + 6 + 1 + 23`). MAX's 2026-12-04 consolidation decision says **37**
+(`9 direct + 5 improvements + 1 residual + 22 systemic`) and explicitly instructs peers to stop using
+"generic 39-row counts".
+
+**Mine is not simply stale — it matches the matrix's own header line** `| Active work units | **39** |` (`:11`).
+That is the more interesting failure: **one file carries three mutually exclusive "Current arithmetic"
+claims**, and every one is labelled current:
+
+| line | date | arithmetic | total |
+|---|---|---|---|
+| `:19` | 2026-11-28 | 9 direct + 6 improvements + 1 residual + 23 systems | **39** |
+| `:21` | 2026-11-27 | 9 direct + 7 improvements + 1 residual + 23 systems | **40** |
+| `:23` | 2026-11-14 | 11 + 8 + 1 + 24 + 0 | **44** |
+
+Each says "Older arithmetic below is historical", and they are ordered 11-28, 11-27, 11-14 — so two of the
+three are *simultaneously* current by their own text. **None of them is 37.**
+
+**What I can and cannot say.** I can say the file contradicts itself and that my 39 came from `:11`, not from
+a count of rows. I **cannot** adjudicate 37 vs 39: I have not counted the rows, and MAX's 37 may be correct
+because two units were retired in the 02.12 closure that this SSOT never absorbed. **The defect is that a
+reader cannot tell, from the SSOT, how many units are active** — and that is a MASTER-owner finding, not a
+claim that MAX is wrong.
+
+**Action taken:** my figure is now marked contested, not corrected. I do not overwrite MASTER (explicit
+instruction), and I do not silently adopt 37 either, because the file I would be citing says 39.
 
 ## 6. Standing rules this package now follows
 

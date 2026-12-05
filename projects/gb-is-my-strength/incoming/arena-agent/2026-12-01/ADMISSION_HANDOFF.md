@@ -173,7 +173,7 @@ Keyword proximity is not ownership. That is the whole point of the three refusal
 
 | quantity | value |
 |---|---|
-| Active MASTER work units | **39** (9 + 6 + 1 + 23) |
+| Active MASTER work units | **39** (9 + 6 + 1 + 23) — **CONTESTED, 2026-12-04.** Taken from `MASTER_BUG_MATRIX.md:11`, not from a row count. MAX's consolidation decision of the same date states **37** (`9 direct + 5 improvements + 1 residual + 22 systemic`). The SSOT itself carries three different "Current arithmetic" claims (`:19`=39, `:21`=40, `:23`=44), none dated later than 2026-11-28. I do not overwrite MASTER and I do not silently adopt 37 — the defect is that the SSOT cannot answer the question, which is why no downstream count from it should be treated as measured. |
 | New rows I propose | **3** (A+B one row; C one; F one) |
 | Existing rows I ask to widen | **1** (`GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`) |
 | Owner decisions I surface | **3** (D2–D4) — D1 was withdrawn 2026-12-01T23:15Z: the heart-book denominator is settled by `docs/HEART-BOOK-SOURCE-TRUTH-CONTRACT.md`, not by an owner. The ids are **not** renumbered, because D2–D4 are referenced by number elsewhere in this package and in the PR thread. |
