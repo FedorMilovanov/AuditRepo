@@ -1139,6 +1139,22 @@ if need_product "nagornaya-orphan-sections"; then
     fi
 fi
 
+# 68. §CJ: two files are watched by machinery and rendered by nothing — a CI
+#     workflow fires when BaptistyRossiiBody.astro changes (it cannot alter a
+#     page, 0 imports), and a regression guard passes by confirming that
+#     PremiumControlAnchor.astro still exists with its data attribute. A guard
+#     whose pass is satisfied by a dead file is the §CG form one level out.
+if need_product "guards-on-orphan-files"; then
+    if (cd "$PROD" && python3 "$HERE/guards-on-orphan-files.py") >"$OUT" 2>&1; then
+        n=$(sed -n 's/^TOTAL ORPHANS: \([0-9]*\).*/\1/p' "$OUT" | head -1)
+        w=$(sed -n 's/.*WATCHED BY A GUARD OR TRIGGER: \([0-9]*\).*/\1/p' "$OUT" | head -1)
+        pass "guards-on-orphan-files (${n:-?} unrendered components; ${w:-?} still watched by a guard or trigger)"
+    else
+        fail "guards-on-orphan-files (an orphan became reachable, or its watcher stopped naming it)"
+        tail -8 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 # 4. My corrected scanner, run against the audited anchor.

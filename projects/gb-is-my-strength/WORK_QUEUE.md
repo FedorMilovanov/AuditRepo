@@ -650,3 +650,16 @@ The most serious of this session's own defects: not a check that failed to see, 
 - **Not claimed:** that they should be deleted. The shell's own header says its markup was «extracted from the approved legacy main so Playwright/pixelmatch can verify exact parity», so the sections may be the extraction source, a staging artifact, or a fallback for a build path this audit cannot see. Owner decision.
 - **Gate 67** (`nagornaya-orphan-sections.py`), four controls: zero imports, text belongs to the shell, volume >300 KB, the page imports the shell not a section. Mutation (add one section import) → control A BROKEN, exit 1.
 - **How the first scan lied.** Walking all 509 components for "does the file name appear anywhere" produced **72** hits; 66 were false because imports go through the `@/components/…` alias and my search looked for relative paths. The right question is «is there an import that resolves to this file», not «is the name mentioned». 72 → 63.
+
+### AZ. A guard and a CI trigger watching files nothing renders (§CJ)
+
+Emerged from the §CI census, and nearly got filed as «the other nine are junk too».
+
+- **Two cases, both measured on b3b054c31:**
+  - `baptisty-rossii/BaptistyRossiiBody.astro` (22 286 b) — **0 imports in `src/`**, yet listed in `.github/workflows/vosk-loader-failure-state.yml` `paths:` for **both** triggers (lines 15 and 31). CI fires on a change that cannot alter any page.
+  - `ui/premium-controls/PremiumControlAnchor.astro` (985 b) — **0 imports**, yet `scripts/owner-ui-regression-guard.js:120` asserts it exists and carries `data-pc-anchor`. The guard is green precisely because a dead file stays dead and keeps its attribute.
+- **Why it is a finding and not clutter.** An unused file is debris. These are debris with authority: a workflow trigger with no consequence, and a regression guard whose pass is satisfied by nothing happening. That is the §CG form one level out — a check that cannot fail for a reason connected to what ships.
+- **The list is right for two of three.** The same workflow also names `BaptistyRossiiBookLanding.astro` and `BaptistyRossiiSpravochnikBody.astro`, both of which *are* imported once. So the trigger list is correct on two entries and wrong on the third.
+- **The control that keeps the census honest.** `BaptistyRossiiBody` sits beside live siblings; control C requires that `BaptistyRossiiBookLanding` *is* imported, otherwise «zero imports» would mean my walk is blind to that directory rather than that the file is dead. This is the exact error that produced 66 false orphans earlier (§CI4).
+- **Not claimed:** that either file should be deleted. `PremiumControlAnchor` belongs to a family with its own lane documents; `BaptistyRossiiBody` may be the source `BaptistyRossiiBookLanding` was extracted from, the same «extracted from» relation as nagornaya. Owner decision.
+- **Gate 68** (`guards-on-orphan-files.py`). Mutation: drop the file from the workflow `paths` → control B BROKEN, exit 1.
