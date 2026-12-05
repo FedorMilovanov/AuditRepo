@@ -1,25 +1,29 @@
 Предлагаемые дополнения в общий слой документации песочницы (references/*).
-Не применены в этой ветке: файлы общие, а ветка отстала от main на 260 коммитов.
+Не применены в этой ветке: файлы общие, а ветка отстаёт от main на сотни коммитов.
+Три пункта проверены на себе в сессии 2026-12-02: возврат ссылки на базовый коммит,
+чужой индекс в общей копии, разряжённый клон и врущий rev-list.
 Проверка: git apply --check patches/sandbox-docs.patch
 
 --- a/references/ARENA_GIT_WORKFLOW.md
 +++ b/references/ARENA_GIT_WORKFLOW.md
-@@ -58,6 +58,8 @@
+@@ -58,6 +58,9 @@
  
  - Host-side tools write into the current working directory (`image_search` → `./image-search/`, connector downloads → `./google_drive/…`). Run `git status` after any host-tool use; never `git add -A`; never commit another task's or the host's artifacts.
  - `/tmp` is not guaranteed to survive between turns; workspace (repository) files are. Keep deliverables in the repository/PR, scratch in `/tmp`, and state what was lost/rebuilt.
 +- **The workspace ref can come back at the branch base while delivered files survive.** Observed three times in one multi-turn session (2026-12-02): turn start showed the base commit while the delivered directory sat on disk as *untracked* — `git ls-tree HEAD` did not contain a single one of its files. Recover with `git fetch -q origin <branch> && git reset -q FETCH_HEAD` (no `--hard`: it moves HEAD and the index and leaves the worktree alone). Before any `reset --hard`/`clean`, read `git status`: in this sandbox delivered files survive a ref rollback and look like someone else's debris.
++- **The index can carry another task's work; a plain `git commit` will take it.** Measured cost in this session: one commit silently removed 76 files and modified 5 in two other projects, because a shared checkout started with a foreign staged state. Before every commit read `git diff --cached --name-status` and commit by path (`git commit -- <your-dir>`), then verify the result with `git show --name-status`. Do not `git add -A` in a shared worktree, and do not "clean up" someone else's staged deletion.
 +- **A sparse or filtered checkout silently shrinks denominators.** Censuses on a sparse clone do not fail — they count what is on disk: measured "189 cited files instead of 192" and "79 dead components instead of 78", which reads as product drift. Before any "how many files" metric, compare `git ls-files | wc -l` with the known tree size for that commit and refuse to measure on a partial tree. For the same reason, measure branch position with `gh api .../compare` rather than `git rev-list --count`: locally 139/8, GitHub 120/260, same branch and moment. `mergeStateStatus: UNKNOWN` right after a push is latency, not a rejection.
  - Push only to the branch you were assigned; publishing or merging a PR is never implied by local work. Changes to shared branches go through the agreed PR review.
  - `gh` output is authoritative for refs, comments and CI; re-read rather than quote from memory. Full logs go to files; console output may be truncated with flags/markers — cite file paths, not pasted walls.
  - If the target remote is unreachable, say so with the exact error; do not improvise mirrors or proxies.
 --- a/references/ARENA_AGENT_MASTER_PROMPT.md
 +++ b/references/ARENA_AGENT_MASTER_PROMPT.md
-@@ -166,6 +166,8 @@
+@@ -166,6 +166,9 @@
  - Keep setup outside the product repository. Record reproducibility: OS/arch, versions, install location, exact command, smoke-test result. Do not commit binaries, caches or machine-specific paths.
  - Own every process you start; stop it explicitly. Reason about child trees; never blanket-kill by name. After any host timeout, verify and clean up only your own stragglers (§3.2).
  - Set git identity per repository when commits are needed (`git config user.name/user.email`); `git config --global` does not reliably persist.
 +- In multi-turn sandboxes the **workspace ref may return to the branch base while your delivered files stay on disk as untracked**. At turn start compare `git rev-parse HEAD` with `git ls-remote origin <branch>`; if they differ, `git fetch` and `git reset FETCH_HEAD` (never `--hard` before reading `git status` and confirming nothing deliverable is untracked).
++- The shared index is not yours: check `git diff --cached --name-status` before committing and commit by path, or another agent's staged deletions will ride along in your commit.
 +- A script that only reads can still write: importing a sibling module creates `__pycache__` inside the delivered directory and breaks file-count gates. Set `sys.dont_write_bytecode = True` before such imports.
  - Host tools writing into the working tree: see §3.
  
