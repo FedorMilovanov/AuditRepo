@@ -64,6 +64,8 @@ RESULT: all runnable checks passed, 0 skipped
 | **лендинг /baptisty-rossii/ рендерит кольцо прогресса, которое не может двигаться** | `REPORT.md` §CA → `python3 evidence/landing-progress-pinned-to-zero.py` (гейт 59) |
 | **отчёт о доступности считается по рукописной копии таблицы, а не по писателю** | `REPORT.md` §CB → `python3 evidence/a11y-report-from-hand-copied-table.py` (гейт 60) |
 | **лендинг книги говорит «четыре главы» трижды и перечисляет три (глава I без пункта)** | `REPORT.md` §CC → `python3 evidence/four-chapter-claim-lists-three.py` (гейт 61) |
+| **«картинку надо описать» действует на 1 странице из 51; 11 голов baptisty без alt** | `REPORT.md` §CD → `python3 evidence/og-image-alt-required-on-404-only.py` (гейт 62) |
+| **одна карта предлагает пропустить навигацию, девять — нет** | `REPORT.md` §CE → `python3 evidence/one-map-skips-nine-do-not.py` (гейт 63) |
 
 **Сдача сессии: `DELIVERY.md`** — пять форм, четыре исправленные ошибки собственных измерений, что проверено и признано чистым, семь незапущенных хвостов.
 

@@ -534,3 +534,21 @@ Read in order, §AU–§AZ describe a single system rather than six findings. Ga
 - **Not claimed:** that «4 главы» is wrong (9 articles + reference do fit a four-chapter design; `publishedLabel` matches the config), or that the sequence is broken (II→III→IV is contiguous, step 1). It is a **missing head**, not a broken row.
 - **An error in my own measurement, fixed before publication.** Control D first asserted "the guard has no chapter rule" and failed — `4 глав` *is* present. It had not distinguished the count from the enumeration; narrowing made the finding stronger, not weaker.
 - Fix (owner's decision): give chapter I its own `<li><strong>Глава I.</strong>…</li>`, or derive both the count and the list from the same chapter data so they cannot part.
+### AM. «Describe the image» is enforced on one page out of fifty-one (§CD)
+
+- **The omission.** 51 components emit `property="og:image"`; 38 also emit `og:image:alt`; 13 do not — and **11 of those 13 are the whole baptisty-rossii family** (landing + ten parts).
+- **It is not a convention question.** The og property sets differ by **exactly one property**: `['og:image:alt']` in the reference, `[]` the other way. The family emits width, height and MIME type and stops at the one property that says what the picture *is*.
+- **The rule exists — on one page.** `audit-pro.js:486` (`singletonMetaProps`) flags **duplicates**; `:4369` (G111) **requires** the alt, but only inside the `404.html` guard. `seo-audit.js` checks width/height/type and never any image alt.
+- **Why it matters.** alt is the only place a social card can say what the image shows to someone who cannot see it; the eleven pages are a historical series whose cards use archival photographs.
+- **Form 57** — a rule applied to one instance. §CC guarded the aggregate and was blind to the elements; §CD guards the element and is blind to the aggregate.
+- **Two errors in my own measurement, fixed before publication.** First counted og:image in *page* files (found 5 — the tags render from components). Second compared property sets with a regex demanding `property=` before `content=`, and got empty sets: two reference files write the attributes in the opposite order.
+- Fix (owner's decision): add `og:image:alt` to the eleven baptisty heads (the archival photographs have describable content), and move the G111 requirement out of the 404-only guard into the general social-meta contract.
+
+### AN. One map offers to skip navigation, nine do not (§CE)
+
+- **The measurement.** Of 113 routes, 19 render no skip link anywhere in their mount tree — and **11 of the 19 are the map family**. Exactly one map route is not among them: `/karty/avraam/`, where `AvraamMap.astro:14` carries `<a class="map-skip-link" href="#stage">` **inside itself**. Split **1 : 10**.
+- **Why that one.** Every map route already has a `<main>` (from shared body components). The difference is not structure: `AvraamMap` grew a private copy of what the shell should own.
+- **No page is broken** — the landmark is announced by `<main>`. What is wrong is the claim "the map family supports keyboard skip": true of 1 of 11, and nothing states which.
+- **Form 58** — a capability living in one instance. §CD was a rule applied to one file; §CE is an implementation living in one component. §CC–§CE share a denominator: the system does not distinguish «done» from «done everywhere».
+- **Two errors in my own measurement, fixed before publication.** First pass measured skip-link on each page's *direct* imports and reported 90 pages without one — false, because `GillPart1PageChrome` mounts `SeriesReaderChrome`, which has it; rewritten as a transitive walk of the import graph (19). Second: control B demanded `<main>` from `MapPageShell`, which supplies only `<html>`/`<body>`.
+- Fix (owner's decision): move the skip link into the shared map body (`KartyHoldingPage`/`MapPageShell`) so all eleven routes get it from one place.

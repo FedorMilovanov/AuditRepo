@@ -4940,3 +4940,107 @@ CC8. AN ERROR IN MY OWN MEASUREMENT, FIXED BEFORE PUBLICATION. Control D first
 
 STATUS: verify-all.sh 63/63 PASS, 0 skipped — checks 27 §AU … 60 §CB, 61 §CC.
 Product b3b054c31.
+
+§CD — «DESCRIBE THE IMAGE» IS ENFORCED ON ONE PAGE OUT OF FIFTY-ONE
+=================================================================
+
+CD1. THE OMISSION. 51 components emit property="og:image"; 38 also emit og:image:alt;
+     13 do not — and 11 of those 13 are the WHOLE baptisty-rossii family (landing +
+     ten parts). The other two are karty/KartyPageHead and karty/KartyHoldingPage.
+
+CD2. IT IS NOT A CONVENTION QUESTION. Comparing the og property sets of a head that has
+     the alt against the baptisty head, the difference is EXACTLY one property:
+       in reference only : ['og:image:alt']
+       in baptisty only  : []
+     The family emits og:image, :width, :height, :type, og:locale and stops at the one
+     property that says what the picture IS.
+
+CD3. THE RULE EXISTS — ON ONE PAGE. audit-pro.js mentions og:image:alt three times:
+       :486  singletonMetaProps — flags DUPLICATES of the property, never its absence.
+       :4369 G111 «404 social/canonical hygiene» — REQUIRES it, but `html` there is the
+             contents of 404.html and nothing else.
+     seo-audit.js checks og:image width/height/type and never mentions any image alt.
+     So the product has a working «describe the image» rule applied to the single page
+     no one reads.
+
+CD4. WHY IT IS A DEFECT. alt is the only place a social card can say what the image
+     shows to someone who cannot see it, and the eleven pages are a ten-part historical
+     series whose cards use archival photographs — exactly the images whose content is
+     not inferable from the title.
+
+CD5. FORM 57 — a rule applied to one instance. §CC guarded the aggregate and was blind
+     to the elements; §CD guards the ELEMENT and is blind to the aggregate: the rule is
+     verified against 404.html and never applied to the 50 pages carrying the same
+     properties.
+
+CD6. WHAT THIS IS NOT. Not a claim that the 38 heads are «right» and the 13 «wrong» by
+     design (karty is a separate question). Not a claim the baptisty cards render
+     broken — they are valid and the image shows. The defect is the absent DESCRIPTION
+     where the product's own convention provides one.
+
+CD7. REPRODUCE. evidence/og-image-alt-required-on-404-only.txt; gate 62. Controls:
+     A the alt is the only differing property; B the omission is one family (11), not
+     scattered; C the majority carry it (38 vs 13), so convention exists; D the rule
+     requires it only inside the 404.html block and the other mention is a duplicate
+     check; E the images are archival photographs, not logos. Mutations: claim no
+     difference (A); claim the rule is site-wide (D); claim the images are decorative
+     (E).
+
+CD8. TWO ERRORS IN MY OWN MEASUREMENT, FIXED BEFORE PUBLICATION. The first count looked
+     for og:image in PAGE files and found 5 — the tags render from components, not
+     pages. The second compared property sets with a regex demanding property= BEFORE
+     content= and got empty sets: two reference files write the attributes in the
+     opposite order. Rewritten to parse the whole tag; only then did the difference
+     appear, and it was exactly one attribute.
+
+STATUS: verify-all.sh 65/65 PASS, 0 skipped. Product b3b054c31.
+
+§CE — ONE MAP OFFERS TO SKIP NAVIGATION, NINE DO NOT
+==================================================
+
+CE1. THE MEASUREMENT. Of 113 page routes, 19 render no skip link anywhere in their
+     mount tree, and ELEVEN of the nineteen are the map family: /karty/,
+     /karty/early-church/, /karty/ishod/, /karty/maccabim/, /karty/melachim/,
+     /karty/pavel/, /karty/revelation/, /karty/shoftim/, /karty/shvatim/,
+     /karty/yeshua/, /map/. Exactly one map route is NOT in that list:
+       /karty/avraam/ — AvraamMap.astro:14 carries
+       <a class="map-skip-link" data-map-skip-link href="#stage">Перейти к интерактивной карте</a>
+     The family is split 1 : 10.
+
+CE2. WHY THAT ONE. Every map route already has a <main> landmark — the shared shells
+     provide it (KartyHoldingPage:88, IshodMap:17, AvraamMap:43). The difference is not
+     structure: AvraamMap carries the skip link INSIDE ITSELF, as a per-page copy of a
+     shell contract. That is how a family acquires one member with a feature and nine
+     without — not by a decision, but by one component growing a private copy of what
+     the shell should own.
+
+CE3. WHY IT IS A DEFECT, AND WHY IT IS NOT INFLATED. No page is broken: /karty/ishod/
+     is reachable, and a screen-reader user is not trapped — the landmark is announced
+     by <main> itself. What is wrong is the CLAIM «the map family supports keyboard
+     skip»: true of 1 of 11, and nothing states which.
+
+CE4. FORM 58 — a capability living in one instance. §CD was a rule applied to one file;
+     §CE is an IMPLEMENTATION living in one component. There, a check never reached 50
+     pages; here, functionality never reached 10. Common denominator of §CC–§CE: the
+     system does not distinguish «done» from «done everywhere».
+
+CE5. WHAT THIS IS NOT. Not a claim the maps are inaccessible. Not a claim avraam's link
+     is wrong — it resolves and #stage exists. The defect is the ASYMMETRY, which has
+     neither an owner nor a check.
+
+CE6. REPRODUCE. evidence/one-map-skips-nine-do-not.txt; gate 63. Controls: A the split
+     is real (1:11), measured THROUGH THE IMPORT GRAPH rather than by grepping page
+     files; B the nine really have a <main> to skip to; C the one carries the link in
+     its own component, not the shared shell; D measured on all routes (113 pages,
+     19 without, 11 maps); E no page is unreachable, so this is consistency, not
+     «broken accessibility». Mutations: claim all maps have it (A); claim it is in the
+     shell (C); claim a page is unreachable (E).
+
+CE7. TWO ERRORS IN MY OWN MEASUREMENT, FIXED BEFORE PUBLICATION. The first layer-by-layer
+     pass measured skip-link on each page's DIRECT imports and reported 90 pages without
+     one — false: GillPart1PageChrome mounts SeriesReaderChrome, which has it. Rewritten
+     as a TRANSITIVE walk of the import graph — 19. Second: control B demanded <main>
+     from MapPageShell, which supplies only <html>/<body>; the landmark comes from the
+     body component. Re-measured where it actually lives.
+
+STATUS: verify-all.sh 65/65 PASS, 0 skipped. Product b3b054c31.

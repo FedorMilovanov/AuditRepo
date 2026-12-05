@@ -982,6 +982,36 @@ if have_product; then
     fi
 fi
 
+# 62. §CD: 51 components emit og:image, 38 also emit og:image:alt, 13 do not — and 11
+#     of those 13 are the whole baptisty-rossii family (landing + ten parts). The og
+#     property sets differ by EXACTLY one property: og:image:alt. The product HAS a rule
+#     requiring it, and applies it to one page: audit-pro.js:4369, inside the 404.html
+#     guard. The other mention of the property (:486, singletonMetaProps) only flags
+#     DUPLICATES. seo-audit.js checks width/height/type and never any image alt.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/og-image-alt-required-on-404-only.py") >"$OUT" 2>&1; then
+        pass "og-image-alt-required-on-404-only (11 baptisty heads omit the only differing property; rule applies to 404.html)"
+    else
+        fail "og-image-alt-required-on-404-only (the og property sets changed — re-measure)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
+# 63. §CE: of 113 routes, 19 render no skip link anywhere in their mount tree — and 11
+#     of those are the map family. Exactly one map page is not among them: /karty/avraam/,
+#     where AvraamMap.astro:14 carries <a class="map-skip-link" href="#stage"> inside
+#     itself. Every other map gets its <main> from a shared body component
+#     (KartyHoldingPage:88) that never grew the link. So «the map family supports
+#     keyboard skip» is true of 1 of 11, and nothing states which.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/one-map-skips-nine-do-not.py") >"$OUT" 2>&1; then
+        pass "one-map-skips-nine-do-not (1 of 11 map routes has a skip link; the other 10 share a shell that lacks one)"
+    else
+        fail "one-map-skips-nine-do-not (the skip-link distribution changed — re-measure)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then
