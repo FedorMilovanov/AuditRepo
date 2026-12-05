@@ -1,0 +1,78 @@
+{
+  "contrast": {
+    "light/gatchina": 0,
+    "light/kolpino": 0,
+    "light/krasnoe-selo": 0,
+    "light/kronshtadt": 0,
+    "light/kudrovo": 0,
+    "light/lomonosov": 0,
+    "light/murino": 0,
+    "light/pavlovsk": 0,
+    "light/peterhof": 0,
+    "light/pushkin": 0,
+    "light/sestroretsk": 0,
+    "light/shushary": 0,
+    "light/tosno": 0,
+    "light/vsevolozhsk": 0,
+    "dark/gatchina": 3,
+    "dark/kolpino": 3,
+    "dark/krasnoe-selo": 3,
+    "dark/kronshtadt": 3,
+    "dark/kudrovo": 3,
+    "dark/lomonosov": 3,
+    "dark/murino": 3,
+    "dark/pavlovsk": 3,
+    "dark/peterhof": 3,
+    "dark/pushkin": 3,
+    "dark/sestroretsk": 3,
+    "dark/shushary": 3,
+    "dark/tosno": 3,
+    "dark/vsevolozhsk": 3
+  },
+  "landmarks": {
+    "light/certificates/": 0,
+    "light/meringue-roll/": 3,
+    "light/call/": 2,
+    "light/404.html": 4,
+    "light/svadebnye-torty/": 0,
+    "dark/certificates/": 0,
+    "dark/meringue-roll/": 0,
+    "dark/call/": 0,
+    "dark/404.html": 1,
+    "dark/svadebnye-torty/": 0
+  },
+  "nojs": {
+    "/": {
+      "hidden": 4,
+      "staticCards": 0,
+      "certCards": 0,
+      "certVisible": 0
+    },
+    "/prigorody/gatchina/": {
+      "hidden": 4,
+      "staticCards": 0,
+      "certCards": 0,
+      "certVisible": 0
+    },
+    "/certificates/": {
+      "hidden": 5,
+      "staticCards": 0,
+      "certCards": 5,
+      "certVisible": 0
+    },
+    "/gallery/": {
+      "hidden": 0,
+      "photos": "0 фото",
+      "videos": "0 видео",
+      "staticCards": 1,
+      "certCards": 0,
+      "certVisible": 0
+    },
+    "/meringue-roll/": {
+      "hidden": 0,
+      "staticCards": 0,
+      "certCards": 0,
+      "certVisible": 0
+    }
+  }
+}

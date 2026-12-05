@@ -1,0 +1,32 @@
+{
+ "anchor": "Milovi_Cake@025b9b24 (live)",
+ "question": "Does the static gallery markup duplicate its committed responsive-image layer?",
+ "staticMarkup": {
+  "imgTagsInHtml": 1,
+  "img": "<img class=\"card-media\" alt=\"\" width=\"667\" height=\"1000\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\" src=\"/img/gallery/gallery-01.webp\">",
+  "preloadImage": "<link rel=\"preload\" as=\"image\" type=\"image/avif\" href=\"/img/gallery/gallery-01.avif\" fetchpriority=\"high\">",
+  "note": "Two distinct files are fetched at high priority for the same visual position: webp 32 KB and avif 21 KB."
+ },
+ "runtimeLayer": {
+  "file": "js/gallery/main.js",
+  "wrapInPictureWithAvif": "wraps WebP cards in <picture> with an AVIF <source> (lines 52-76), so the runtime path serves ONE format per browser via content negotiation",
+  "alreadyBuilt": {
+   "webp": 73,
+   "avif": 65,
+   "phoneCardAvif": 6,
+   "hdAvif": "per-item -hd.avif"
+  },
+  "conclusion": "The asset inventory for a correct responsive hero already exists in the repo; the static HTML is the only part that has not caught up."
+ },
+ "measuredCost": {
+  "galleryMobile390": {
+   "bytesKB": 798,
+   "imgReqs": 16,
+   "imgKB": 706,
+   "fontsKB": 31,
+   "lcpMs": 1056
+  },
+  "note": "Media is 88% of the /gallery/ payload on a 390 px viewport."
+ },
+ "gap": "There is no srcset/sizes on the static hero and no preload for the HD variant anywhere in the HTML; the <picture> upgrade that does exist is applied by JavaScript after first paint."
+}

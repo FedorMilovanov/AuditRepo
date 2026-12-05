@@ -1,0 +1,71 @@
+[
+ {
+  "label": "T1 plain img top of body",
+  "err": null,
+  "imgCand": [
+   [
+    400000,
+    "t:8080/img/head_desktop.avif"
+   ]
+  ],
+  "tags": [
+   "HEADER",
+   "IMG"
+  ]
+ },
+ {
+  "label": "T2 img inside existing .hero-photo-bg",
+  "err": null,
+  "imgCand": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ },
+ {
+  "label": "T3 img inside .hero, outside photo-bg",
+  "err": null,
+  "imgCand": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ },
+ {
+  "label": "T4 clone of original img at top of body",
+  "err": null,
+  "imgCand": [
+   [
+    400000,
+    "t:8080/img/head_desktop.webp"
+   ]
+  ],
+  "tags": [
+   "HEADER",
+   "IMG"
+  ]
+ },
+ {
+  "label": "T5 original img moved to top of body",
+  "err": null,
+  "imgCand": [
+   [
+    400000,
+    "t:8080/img/head_desktop.webp"
+   ]
+  ],
+  "tags": [
+   "HEADER",
+   "IMG"
+  ]
+ },
+ {
+  "label": "T6 original in place, container styles stripped",
+  "err": null,
+  "imgCand": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ }
+]

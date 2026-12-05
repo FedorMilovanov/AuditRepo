@@ -1,0 +1,5958 @@
+{
+ "meta": {
+  "probe": "wave24-reopen.mjs",
+  "base": "http://localhost:8080",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  },
+  "generated": "2026-12-04T02:41:59.181Z",
+  "states": {
+   "returning": "consent pre-written (granted) so the wall stays closed",
+   "firstVisit": "consent untouched, wall open"
+  },
+  "candidateRule": "outside the overlay AND (aria-controls=mc-consent-dialog | data-consent-open | class mc-consent-trigger | visible text matching /настройк|конфиденциальн|cookie|куки|аналитик|согласие|privacy/i)"
+ },
+ "rows": [
+  {
+   "route": "/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       9712,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       10380,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       9712,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       10380,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       586,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/bento-torty/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      9355,
+      176,
+      23
+     ],
+     "display": "inline-block",
+     "minHeight": "0px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       9355,
+       176,
+       23
+      ],
+      "display": "inline-block",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      9355,
+      176,
+      23
+     ],
+     "display": "inline-block",
+     "minHeight": "0px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       21,
+       606,
+       188,
+       20
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       9355,
+       176,
+       23
+      ],
+      "display": "inline-block",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   }
+  },
+  {
+   "route": "/call/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       129,
+       592,
+       213,
+       41
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/certificates/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none",
+     "minHeight": "24px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "24px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "display": "none",
+     "minHeight": "24px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       614,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "24px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/detskie-torty/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      9444,
+      176,
+      23
+     ],
+     "display": "inline-block",
+     "minHeight": "0px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       9444,
+       176,
+       23
+      ],
+      "display": "inline-block",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      9444,
+      176,
+      23
+     ],
+     "display": "inline-block",
+     "minHeight": "0px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       21,
+       606,
+       188,
+       20
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       9444,
+       176,
+       23
+      ],
+      "display": "inline-block",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   }
+  },
+  {
+   "route": "/dostavka-i-oplata/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      4368,
+      176,
+      23
+     ],
+     "display": "inline-block",
+     "minHeight": "0px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       4368,
+       176,
+       23
+      ],
+      "display": "inline-block",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      4368,
+      176,
+      23
+     ],
+     "display": "inline-block",
+     "minHeight": "0px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       21,
+       606,
+       188,
+       20
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       4368,
+       176,
+       23
+      ],
+      "display": "inline-block",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   }
+  },
+  {
+   "route": "/gallery/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      90,
+      6353,
+      210,
+      24
+     ],
+     "display": "inline-block",
+     "minHeight": "24px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       90,
+       6353,
+       210,
+       24
+      ],
+      "display": "inline-block",
+      "minHeight": "24px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      90,
+      6353,
+      210,
+      24
+     ],
+     "display": "inline-block",
+     "minHeight": "24px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       21,
+       585,
+       187,
+       40
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       90,
+       6353,
+       210,
+       24
+      ],
+      "display": "inline-block",
+      "minHeight": "24px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   }
+  },
+  {
+   "route": "/meringue-roll/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       614,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/o-konditere/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      6917,
+      176,
+      23
+     ],
+     "display": "inline-block",
+     "minHeight": "0px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       6917,
+       176,
+       23
+      ],
+      "display": "inline-block",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      6917,
+      176,
+      23
+     ],
+     "display": "inline-block",
+     "minHeight": "0px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       21,
+       606,
+       188,
+       20
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       6917,
+       176,
+       23
+      ],
+      "display": "inline-block",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   }
+  },
+  {
+   "route": "/otzyvy/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      5607,
+      176,
+      23
+     ],
+     "display": "inline-block",
+     "minHeight": "0px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       5607,
+       176,
+       23
+      ],
+      "display": "inline-block",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      5607,
+      176,
+      23
+     ],
+     "display": "inline-block",
+     "minHeight": "0px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       21,
+       606,
+       188,
+       20
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       5607,
+       176,
+       23
+      ],
+      "display": "inline-block",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   }
+  },
+  {
+   "route": "/prigorody/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       586,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/prigorody/gatchina/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7662,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8330,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7662,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8330,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       586,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/prigorody/kolpino/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7525,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8193,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7525,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8193,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       586,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/prigorody/krasnoe-selo/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7611,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8279,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7611,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8279,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       586,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/prigorody/kronshtadt/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7725,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8393,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7725,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8393,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       586,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/prigorody/kudrovo/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7637,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8306,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7637,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8306,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       586,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/prigorody/lomonosov/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7654,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8322,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7654,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8322,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       586,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/prigorody/murino/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7666,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8334,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7666,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8334,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       586,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/prigorody/pavlovsk/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7557,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8225,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7557,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8225,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       586,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/prigorody/peterhof/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7581,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8249,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7581,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8249,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       586,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/prigorody/pushkin/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7752,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8420,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7752,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8420,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       586,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/prigorody/sestroretsk/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7626,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8294,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7626,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8294,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       586,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/prigorody/shushary/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7596,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8264,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7596,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8264,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       586,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/prigorody/tosno/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7579,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8247,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7579,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8247,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       586,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/prigorody/vsevolozhsk/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7569,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8237,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": true,
+    "mcSheet": true,
+    "isMobileApp": true,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "обработку персональных данных",
+      "rect": [
+       37,
+       7569,
+       269,
+       39
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       37,
+       8237,
+       244,
+       36
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "обработкой персональных данных",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     },
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "visible": false,
+      "inFooter": true
+     },
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       20,
+       586,
+       185,
+       19
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "A",
+      "text": "Политика конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "none",
+      "minHeight": "0px",
+      "hiddenAttr": true,
+      "ariaHidden": "true",
+      "tabindex": "-1",
+      "byAttr": false,
+      "visible": false,
+      "cls": "mc-footer-policy-link"
+     },
+     {
+      "tag": "BUTTON",
+      "text": "",
+      "rect": [
+       26,
+       1337,
+       339,
+       67
+      ],
+      "display": "flex",
+      "minHeight": "62px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": false,
+      "cls": "mc-row mc-row-privacy"
+     }
+    ],
+    "visibleCandidates": 0
+   }
+  },
+  {
+   "route": "/privacy/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Открыть настройки аналитики",
+      "rect": [
+       45,
+       2805,
+       300,
+       70
+      ],
+      "display": "inline-flex",
+      "minHeight": "48px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": false,
+      "visible": true,
+      "cls": "btn btn-primary"
+     }
+    ],
+    "visibleCandidates": 1
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": null,
+    "triggerVisible": false,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       21,
+       585,
+       187,
+       40
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Открыть настройки аналитики",
+      "rect": [
+       45,
+       2805,
+       300,
+       70
+      ],
+      "display": "inline-flex",
+      "minHeight": "48px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": false,
+      "visible": true,
+      "cls": "btn btn-primary"
+     }
+    ],
+    "visibleCandidates": 1
+   }
+  },
+  {
+   "route": "/svadebnye-torty/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      14296,
+      176,
+      44
+     ],
+     "display": "inline-flex",
+     "minHeight": "44px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       14296,
+       176,
+       44
+      ],
+      "display": "inline-flex",
+      "minHeight": "44px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      14296,
+      176,
+      44
+     ],
+     "display": "inline-flex",
+     "minHeight": "44px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       21,
+       606,
+       188,
+       20
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       14296,
+       176,
+       44
+      ],
+      "display": "inline-flex",
+      "minHeight": "44px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   }
+  },
+  {
+   "route": "/tort-na-den-rozhdeniya/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      9504,
+      176,
+      23
+     ],
+     "display": "inline-block",
+     "minHeight": "0px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       9504,
+       176,
+       23
+      ],
+      "display": "inline-block",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      9504,
+      176,
+      23
+     ],
+     "display": "inline-block",
+     "minHeight": "0px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       21,
+       606,
+       188,
+       20
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       9504,
+       176,
+       23
+      ],
+      "display": "inline-block",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   }
+  },
+  {
+   "route": "/tort-s-dostavkoy/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      9196,
+      176,
+      23
+     ],
+     "display": "inline-block",
+     "minHeight": "0px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       9196,
+       176,
+       23
+      ],
+      "display": "inline-block",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      9196,
+      176,
+      23
+     ],
+     "display": "inline-block",
+     "minHeight": "0px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       21,
+       606,
+       188,
+       20
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       9196,
+       176,
+       23
+      ],
+      "display": "inline-block",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   }
+  },
+  {
+   "route": "/zakazat-tort-spb/",
+   "returning": {
+    "wallOpen": false,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      9245,
+      176,
+      23
+     ],
+     "display": "inline-block",
+     "minHeight": "0px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": false,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       9245,
+       176,
+       23
+      ],
+      "display": "inline-block",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   },
+   "firstVisit": {
+    "wallOpen": true,
+    "dialogPresent": true,
+    "mobileMq": true,
+    "mcNav": false,
+    "mcSheet": false,
+    "isMobileApp": false,
+    "trigger": {
+     "tag": "BUTTON",
+     "text": "Настройки конфиденциальности",
+     "rect": [
+      24,
+      9245,
+      176,
+      23
+     ],
+     "display": "inline-block",
+     "minHeight": "0px",
+     "hiddenAttr": false,
+     "ariaHidden": null,
+     "tabindex": null
+    },
+    "triggerVisible": true,
+    "policyLinks": [
+     {
+      "tag": "A",
+      "text": "политике конфиденциальности",
+      "rect": [
+       21,
+       606,
+       188,
+       20
+      ],
+      "display": "inline",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "visible": true,
+      "inFooter": false
+     }
+    ],
+    "candidates": [
+     {
+      "tag": "BUTTON",
+      "text": "Настройки конфиденциальности",
+      "rect": [
+       24,
+       9245,
+       176,
+       23
+      ],
+      "display": "inline-block",
+      "minHeight": "0px",
+      "hiddenAttr": false,
+      "ariaHidden": null,
+      "tabindex": null,
+      "byAttr": true,
+      "visible": true,
+      "cls": "mc-consent-trigger"
+     }
+    ],
+    "visibleCandidates": 1
+   }
+  }
+ ]
+}

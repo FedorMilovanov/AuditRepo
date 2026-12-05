@@ -1,0 +1,892 @@
+{
+  "light/": [],
+  "light/prigorody/gatchina/": [],
+  "light/certificates/": [
+    {
+      "rule": "landmark-one-main",
+      "target": [
+        "html"
+      ],
+      "summary": "Fix all of the following:\n  Document does not have a main landmark"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".hero"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".trust-section:nth-child(5)"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".timeline-section"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".trust-section:nth-child(7)"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    }
+  ],
+  "light/gallery/": [],
+  "light/meringue-roll/": [
+    {
+      "rule": "landmark-one-main",
+      "target": [
+        "html"
+      ],
+      "summary": "Fix all of the following:\n  Document does not have a main landmark"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".hero-photo"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".hero-eyebrow"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        "h1"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        "#heroDesc"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".hero-price-block"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".hero-tags"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".hero-cta-group"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        "#composition"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".style-band:nth-child(7) > .style-band-content"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split:nth-child(8) > .split-photo"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .sec-label.reveal"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .sec-title"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .sec-body.rd2.wave-text"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(1)"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(2) > .ingredient-name"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(2) > .ingredient-desc"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(3) > .ingredient-name"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(3) > .ingredient-desc"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(4) > .ingredient-name"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(4) > .ingredient-desc"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".box-float-mobile-wrap"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".features-header"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".card-heart > h3"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".card-heart > .feature-text.wave-text"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".card-box > h3"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".card-box > .feature-text.wave-text"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".heart-particle:nth-child(1)"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".heart-particle:nth-child(2)"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".heart-particle:nth-child(3)"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".heart-particle:nth-child(4)"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".heart-particle:nth-child(5)"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".card-taste > h3"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".card-taste > .feature-text.wave-text"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".card-clock > h3"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".card-clock > .feature-text.wave-text"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".style-band:nth-child(10) > .style-band-content"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        "#reviews"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        "#order"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".delivery-inner > .sec-title"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".dc.reveal:nth-child(1) > .dc-title"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".dc.reveal:nth-child(1) > .dc-text.wave-text"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".dc.rd1.reveal > .dc-title"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".dc.rd1.reveal > .dc-text.wave-text"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".dc.rd2.reveal > .dc-title"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".dc.rd2.reveal > .dc-text.wave-text"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    }
+  ],
+  "light/svadebnye-torty/": [
+    {
+      "rule": "landmark-complementary-is-top-level",
+      "target": [
+        "aside"
+      ],
+      "summary": "Fix any of the following:\n  The complementary landmark is contained in another landmark."
+    }
+  ],
+  "light/bento-torty/": [],
+  "light/o-konditere/": [],
+  "light/otzyvy/": [],
+  "light/dostavka-i-oplata/": [],
+  "light/privacy/": [],
+  "light/call/": [
+    {
+      "rule": "landmark-one-main",
+      "target": [
+        "html"
+      ],
+      "summary": "Fix all of the following:\n  Document does not have a main landmark"
+    },
+    {
+      "rule": "region",
+      "target": [
+        "h1"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".phone-link"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".back"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    }
+  ],
+  "light/404.html": [
+    {
+      "rule": "landmark-one-main",
+      "target": [
+        "html"
+      ],
+      "summary": "Fix all of the following:\n  Document does not have a main landmark"
+    },
+    {
+      "rule": "region",
+      "target": [
+        "h1"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        "body > p"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".actions"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".brand"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    }
+  ],
+  "dark/": [],
+  "dark/prigorody/gatchina/": [],
+  "dark/certificates/": [
+    {
+      "rule": "landmark-one-main",
+      "target": [
+        "html"
+      ],
+      "summary": "Fix all of the following:\n  Document does not have a main landmark"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".hero"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".trust-section:nth-child(5)"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".timeline-section"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".trust-section:nth-child(7)"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    }
+  ],
+  "dark/gallery/": [],
+  "dark/meringue-roll/": [
+    {
+      "rule": "landmark-one-main",
+      "target": [
+        "html"
+      ],
+      "summary": "Fix all of the following:\n  Document does not have a main landmark"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".hero-photo"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".hero-eyebrow"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        "h1"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        "#heroDesc"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".hero-price-block"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".hero-tags"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".hero-cta-group"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        "#composition"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".style-band:nth-child(7) > .style-band-content"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split:nth-child(8) > .split-photo"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .sec-label.reveal"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .sec-title"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .sec-body.rd2.wave-text"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(1)"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(2) > .ingredient-name"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(2) > .ingredient-desc"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(3) > .ingredient-name"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(3) > .ingredient-desc"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(4) > .ingredient-name"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".split-text--light > .ingredients.rd3.reveal > .ingredient:nth-child(4) > .ingredient-desc"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".box-float-mobile-wrap"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".features-header"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".card-heart > h3"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".card-heart > .feature-text.wave-text"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".card-box > h3"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".card-box > .feature-text.wave-text"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".heart-particle:nth-child(1)"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".heart-particle:nth-child(2)"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".heart-particle:nth-child(3)"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".heart-particle:nth-child(4)"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".heart-particle:nth-child(5)"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".card-taste > h3"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".card-taste > .feature-text.wave-text"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".card-clock > h3"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".card-clock > .feature-text.wave-text"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".style-band:nth-child(10) > .style-band-content"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        "#reviews"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        "#order"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".delivery-inner > .sec-title"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".dc.reveal:nth-child(1) > .dc-title"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".dc.reveal:nth-child(1) > .dc-text.wave-text"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".dc.rd1.reveal > .dc-title"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".dc.rd1.reveal > .dc-text.wave-text"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".dc.rd2.reveal > .dc-title"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".dc.rd2.reveal > .dc-text.wave-text"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    }
+  ],
+  "dark/svadebnye-torty/": [
+    {
+      "rule": "landmark-complementary-is-top-level",
+      "target": [
+        "aside"
+      ],
+      "summary": "Fix any of the following:\n  The complementary landmark is contained in another landmark."
+    }
+  ],
+  "dark/bento-torty/": [],
+  "dark/o-konditere/": [],
+  "dark/otzyvy/": [],
+  "dark/dostavka-i-oplata/": [],
+  "dark/privacy/": [],
+  "dark/call/": [
+    {
+      "rule": "landmark-one-main",
+      "target": [
+        "html"
+      ],
+      "summary": "Fix all of the following:\n  Document does not have a main landmark"
+    },
+    {
+      "rule": "region",
+      "target": [
+        "h1"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".phone-link"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".back"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    }
+  ],
+  "dark/404.html": [
+    {
+      "rule": "landmark-one-main",
+      "target": [
+        "html"
+      ],
+      "summary": "Fix all of the following:\n  Document does not have a main landmark"
+    },
+    {
+      "rule": "region",
+      "target": [
+        "h1"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        "body > p"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".actions"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    },
+    {
+      "rule": "region",
+      "target": [
+        ".brand"
+      ],
+      "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+    }
+  ]
+}

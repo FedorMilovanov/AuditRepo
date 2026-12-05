@@ -1,0 +1,248 @@
+{
+  "schema": "saffron-gallery-responsive-reserve-ab/v1",
+  "classification": "experimental mechanism evidence; not a shipped fix; not a Product mutation",
+  "product": {
+    "repo": "FedorMilovanov/Milovi_Cake",
+    "commit": "025b9b241c0d51156157f54f7f65320918dc7179",
+    "remote_main_at_packaging": "025b9b241c0d51156157f54f7f65320918dc7179",
+    "artifact_index_sha256": "a532cece9651fbdcbeb4c1239c437c3fde442ddba2b3b1fc780b6db1c8732af0",
+    "gallery_js_sha256": "91359361b78fcfc07838b68ba881ed67426b5466a214e370f1904f9d6d94f9cd",
+    "gallery_css_sha256": "f907f331ba25cdbc1615fad4e1ce2cf3fd818bd228625948066438c4654fb93b"
+  },
+  "variants": {
+    "rejected_v1_incomplete_breakpoints": {
+      "index_sha256": "ede76575cc97522fc2f3d71dabd79fd4209c4cd830d39eac921f05c3deb82eda",
+      "rules": "160px default; 118px 401-500; 76px >=501",
+      "reason": "transitions occur at 303/411/545px; default also wrong below 303px"
+    },
+    "corrected_v2_exact_sample_reserve": {
+      "index_sha256": "3fcd1f3da70e0950926eac9a3e7c08e47bcc9b99f03054281915f7b26caee94d",
+      "rules": "202px default; 160px 303-410; 118px 411-544; 76px >=545",
+      "scope": "exact local geometry at sampled Chromium/font state; not universal"
+    },
+    "rejected_ssr_filters": {
+      "index_sha256": "32a25a96aea183ccc555d2d2f317ab637fbc534dadbc6a081ea609adc9d0a1a3",
+      "reason": "zero CLS but 4,336 bytes inline HTML, worse Speed Index/TBT; controls inert when module fails"
+    }
+  },
+  "actual_filter_geometry_280_900": [
+    {
+      "widths": "280-302",
+      "height_px": 202,
+      "rows": 6
+    },
+    {
+      "widths": "303-410",
+      "height_px": 160,
+      "rows_at_390": 5
+    },
+    {
+      "widths": "411-544",
+      "height_px": 118,
+      "rows": 4
+    },
+    {
+      "widths": "545-900",
+      "height_px": 76,
+      "rows": 3
+    }
+  ],
+  "ci_profile": {
+    "width": 412,
+    "height": 915,
+    "dpr": 1.75,
+    "lighthouse": "12.6.1",
+    "chromium": "153.0.8010.0",
+    "throttling": "Product run-lh-ci replica: simulate, 4x CPU, mobile emulation",
+    "baseline_runs": [
+      {
+        "cls": 0.06881791354761611,
+        "lcp_ms": 1641.7894999999999,
+        "fcp_ms": 1170.99125,
+        "si_ms": 1307.983841261857,
+        "tbt_ms": 157,
+        "performance": 0.97
+      },
+      {
+        "cls": 0.06881791354761611,
+        "lcp_ms": 1502.082,
+        "fcp_ms": 1052.082,
+        "si_ms": 1052.082,
+        "tbt_ms": 9.000000000000114,
+        "performance": 0.99
+      },
+      {
+        "cls": 0.06881791354761611,
+        "lcp_ms": 1580.384,
+        "fcp_ms": 1192.8200000000002,
+        "si_ms": 1192.8200000000002,
+        "tbt_ms": 117.50000000000011,
+        "performance": 0.98
+      }
+    ],
+    "v2_runs": [
+      {
+        "file": "ci-profile-run1.summary.json",
+        "lhr_file": "ci-profile-lhr-run1.json",
+        "cls": 0,
+        "lcp_ms": 1506.286,
+        "fcp_ms": 1208.92875,
+        "si_ms": 1488.8789715000007,
+        "tbt_ms": 474.5,
+        "performance": 0.88
+      },
+      {
+        "file": "ci-profile-run2.summary.json",
+        "lhr_file": "ci-profile-lhr-run2.json",
+        "cls": 0,
+        "lcp_ms": 1506.3059999999998,
+        "fcp_ms": 1261.9412499999999,
+        "si_ms": 1408.2510095101543,
+        "tbt_ms": 135.5,
+        "performance": 0.99
+      },
+      {
+        "file": "ci-profile-run3.summary.json",
+        "lhr_file": "ci-profile-lhr-run3.json",
+        "cls": 0,
+        "lcp_ms": 1505.188,
+        "fcp_ms": 1187.2425,
+        "si_ms": 1227.8800596307822,
+        "tbt_ms": 240.3515,
+        "performance": 0.95
+      }
+    ]
+  },
+  "font_and_browser_boundaries": {
+    "baseline_font_warm_file": "baseline-font-warm.json",
+    "rejected_v1_font_cold_file": "rejected-v1-font-cold.json",
+    "rejected_v1_font_warm_file": "rejected-v1-font-warm.json",
+    "ssr_font_cold_file": "ssr-font-cold.json",
+    "corrected_v2_font_cold_file": "corrected-v2-font-cold.json",
+    "v2_cold_delayed_fonts_widths": [
+      280,
+      320,
+      340,
+      360,
+      375,
+      390,
+      400,
+      401,
+      412,
+      430,
+      480,
+      500,
+      501,
+      600,
+      767,
+      768,
+      1024,
+      1440
+    ],
+    "v2_cold_delayed_fonts_direct_layout_shift_sum": 0,
+    "v2_font_size_override_390px": {
+      "standard_px": [
+        16,
+        20,
+        24,
+        32
+      ],
+      "cls": 0,
+      "filter_height_px": 160
+    },
+    "failure_matrix_390px": {
+      "baseline": {
+        "normal": "9 filters / 160px; JS off or module failed: 0 filters / 0px; fonts failed: normal"
+      },
+      "reserve_v2": {
+        "normal": "9 filters / 160px",
+        "js_disabled_or_module_failed": "blank 160px reserved band; static LCP card remains",
+        "font_failed": "9 filters / 160px"
+      },
+      "ssr": {
+        "normal": "9 filters / 160px",
+        "js_disabled_or_module_failed": "9 visible but inert filters; static LCP card remains",
+        "font_failed": "9 filters / 160px"
+      }
+    }
+  },
+  "evidence_files": {
+    "baseline-font-warm.json": {
+      "sha256": "d0ca9d81869c32091605077fecf88bffe4b4b5e2d7e5ac85a9ee0841851ed8f3",
+      "bytes": 4840
+    },
+    "ci-profile-lhr-run1.json": {
+      "sha256": "a6bf57dcb65fbdecf8df42e22785e41fa2cf68a93f058d2ccaa40c91e57b5eaa",
+      "bytes": 626747
+    },
+    "ci-profile-lhr-run2.json": {
+      "sha256": "dce91d0e06e9666389cd02ede16b0bdab73c4690f4f1c751e65cd2b301f748a5",
+      "bytes": 625874
+    },
+    "ci-profile-lhr-run3.json": {
+      "sha256": "a037567981cefecd81e3444c390dd330625e6deb4c052b076c6b994b7412e856",
+      "bytes": 628872
+    },
+    "ci-profile-run1.summary.json": {
+      "sha256": "1c88afb219742bdd26c1e9320083b579ee5aea00552c7a0b33a608b0bd97d161",
+      "bytes": 349
+    },
+    "ci-profile-run2.summary.json": {
+      "sha256": "04e04963b741e6fdb7c63e8ee9bda9a94b22dbca286de04b3dc28acfe36769d5",
+      "bytes": 367
+    },
+    "ci-profile-run3.summary.json": {
+      "sha256": "61b15d491b6e7cc0861c45c9e6ccb42daf7185d86fb651e377d7a9581b590719",
+      "bytes": 351
+    },
+    "corrected-v2-font-cold.json": {
+      "sha256": "3cbef80a41a8e47635cb45b7ce32100f473538a09efd862afed90f08f28df00f",
+      "bytes": 4531
+    },
+    "failure-matrix.json": {
+      "sha256": "6334d0f26a7c1e2ccf504d674da7749faf2595e471289a39e4c2763e625e62cd",
+      "bytes": 6274
+    },
+    "mismatch-v2.log": {
+      "sha256": "06afc44b64b9332f1d3ff5cab33c617e76cc85bc48fff38cafb77f96aef0737f",
+      "bytes": 1272
+    },
+    "rejected-v1-font-cold.json": {
+      "sha256": "ad04a72d81f7729f9b79bc52cf817f8286e006b32a2cfdae3b35056a5ec956a4",
+      "bytes": 4530
+    },
+    "rejected-v1-font-warm.json": {
+      "sha256": "17d79f8044d00dbcadf5c334380c6abcf0f0e2cf09a124f2ba3a55f77c12c370",
+      "bytes": 4530
+    },
+    "rejected-v1-transitions.log": {
+      "sha256": "f0ce6573c1c9a66bf447ed92ebb968f9d4c523552afc9e64daa8091504c9164d",
+      "bytes": 3099
+    },
+    "rejected-v1-width-sweep.json": {
+      "sha256": "595351ca001b782bfd08a054a1f3934499d0c61efeeceb585a98975cf930a6e5",
+      "bytes": 70926
+    },
+    "ssr-font-cold.json": {
+      "sha256": "7bb2868881b96af73906cbba7804381d2cab466a2452a30d5252a69e908b4af4",
+      "bytes": 4500
+    },
+    "text-scale-v2-only.json": {
+      "sha256": "d5090f03706efee78237b9fdf7d27e7b24614c6617aa5afd074e1b34e67669c9",
+      "bytes": 510
+    },
+    "width-sweep-v2.json": {
+      "sha256": "26b7363388df8d62c7a607843e0258fe429aa79a0a893ae6286f55a2f62e92d8",
+      "bytes": 70970
+    }
+  },
+  "limitations": [
+    "Local exact-commit Pages artifact only; no production or CrUX claim.",
+    "Synthetic headless Chromium and simulated mobile throttling; not field CLS.",
+    "No WebKit/Firefox matrix in this addendum.",
+    "Width sweep covers 280-900px at DPR2 and a separate spot set to 1440px; do not extrapolate to all widths/locales/user styles.",
+    "Hard-coded reserves drift when labels/fonts/breakpoints change; JS/module failure leaves a blank band.",
+    "SSR controls become inert without the module; SSR had worse Speed Index and TBT in 3/3 local runs.",
+    "Pixels were not reviewed."
+  ]
+}
