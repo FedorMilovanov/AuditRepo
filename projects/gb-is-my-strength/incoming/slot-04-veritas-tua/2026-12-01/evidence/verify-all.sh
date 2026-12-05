@@ -1155,6 +1155,22 @@ if need_product "guards-on-orphan-files"; then
     fi
 fi
 
+# 69. §CN: 154 of 1416 css classes match no markup — 138 appear in no non-css
+#     file in the tree at all. Unit and call paths are stated in the script
+#     before the number (§CM). Not a defect: unused css does not break a page.
+#     This gate exists so the number cannot drift unnoticed, and so the next
+#     reader gets the list instead of re-deriving it. Needs Product.
+if need_product "orphan-css-classes"; then
+    if (cd "$PROD" && python3 "$HERE/orphan-css-classes.py") >"$OUT" 2>&1; then
+        n=$(sed -n 's/^of those, absent from every source *: \([0-9]*\)/\1/p' "$OUT" | head -1)
+        t=$(sed -n 's/^classes declared in css\/\*.css *: \([0-9]*\)/\1/p' "$OUT" | head -1)
+        pass "orphan-css-classes (${n:-?} of ${t:-?} css classes match no markup; controls hold)"
+    else
+        fail "orphan-css-classes (the css or the markup changed shape — re-read before quoting)"
+        tail -8 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 # 4. My corrected scanner, run against the audited anchor.

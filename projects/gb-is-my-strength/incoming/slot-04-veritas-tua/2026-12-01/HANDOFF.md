@@ -22,7 +22,7 @@ PASS  id-attachment-check        N привязок разрешаются
 PASS  id-attachment-regression   мутант отвергнут
 PASS  gate-population            4 формы, разбиение = 272 записи
 PASS  surface-glyph-scan         23 токена, 25 стихов, контроли чисты
-RESULT: 70 passed, 0 failed, 0 skipped, 0 not run
+RESULT: 71 passed, 0 failed, 0 skipped, 0 not run
         every check this package claims ran and agreed
 ```
 
@@ -43,7 +43,7 @@ RESULT: 70 passed, 0 failed, 0 skipped, 0 not run
 Без Product на диске тот же прогон честно печатает:
 
 ```
-RESULT: 8 passed, 0 failed, 0 skipped, 54 not run
+RESULT: 8 passed, 0 failed, 0 skipped, 55 not run
         52 check(s) could not run on this host — the package's
         claims about them are UNVERIFIED here, not confirmed
 ```
