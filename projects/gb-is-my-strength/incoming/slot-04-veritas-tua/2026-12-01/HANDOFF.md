@@ -22,12 +22,12 @@ PASS  id-attachment-check        N привязок разрешаются
 PASS  id-attachment-regression   мутант отвергнут
 PASS  gate-population            4 формы, разбиение = 272 записи
 PASS  surface-glyph-scan         23 токена, 25 стихов, контроли чисты
-RESULT: 68 passed, 0 failed, 0 skipped, 0 not run
+RESULT: 70 passed, 0 failed, 0 skipped, 0 not run
         every check this package claims ran and agreed
 ```
 
 **Прочтите это до того, как обрадуетесь.** `PASS` здесь значит **не** «продукт в порядке».
-В 23 проверках `ok` — это конъюнкция рукописных контролей двух родов: одни утверждают, что
+В 25 проверках `ok` — это конъюнкция рукописных контролей двух родов: одни утверждают, что
 **дефект ещё на месте** («страж принимает 0»), другие — что **замер ещё валиден** («две головы
 всегда согласны»). Из 111 подписанных контролей 24 про дефект, 87 про замер. Поэтому
 `PASS` = *находка воспроизводится и контроли целы*, `FAIL` = *дефект починили или замер
@@ -43,7 +43,7 @@ RESULT: 68 passed, 0 failed, 0 skipped, 0 not run
 Без Product на диске тот же прогон честно печатает:
 
 ```
-RESULT: 8 passed, 0 failed, 0 skipped, 52 not run
+RESULT: 8 passed, 0 failed, 0 skipped, 54 not run
         52 check(s) could not run on this host — the package's
         claims about them are UNVERIFIED here, not confirmed
 ```

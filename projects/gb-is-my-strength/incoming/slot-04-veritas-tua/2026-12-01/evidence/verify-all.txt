@@ -66,9 +66,11 @@
   PASS  guard-that-can-see-and-not-say (og vs LCP: 6 of 25 differ; reported via R.note, which cannot fail)
   PASS  changelog-guard-reads-the-wrong-file (AGENTS-r rows: 0 in AGENTS.md, 95 in AUDIT_HISTORY.md; counts 160 R.ok( strings)
   PASS  parser-self-test (10 of 10 assumptions hold: §BZ triple grouping, §CB name!=check, §CE transitive graph, §CF attribute order)
+  PASS  nagornaya-orphan-sections (63 section files, 0 imported, text is the shell's own)
+  PASS  guards-on-orphan-files (72 unrendered components; 2 still watched by a guard or trigger)
 == Checks that need Product on disk ==
   PASS  surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
   PASS  glyphguard.py (shipped rule reproduces 23/2/25 — exit code, not a print)
 
-RESULT: 68 passed, 0 failed, 0 skipped, 0 not run
+RESULT: 70 passed, 0 failed, 0 skipped, 0 not run
         every check this package claims ran and agreed
