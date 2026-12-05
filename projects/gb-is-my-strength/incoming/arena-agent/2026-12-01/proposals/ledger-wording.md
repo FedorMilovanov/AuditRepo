@@ -111,11 +111,35 @@ These are **proposals**; admission, arithmetic and terminal disposition belong t
 
 ## P-4 — scope extension to an open row (not a new id)
 
-> **Extend `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK` (source-scope half).** Two merged repairs hold inside their stated scopes — `LAW-nn` is now **0** text nodes on Lawson (57 `id=`, 604 `href=`), and `_app/index.html` contains **0** occurrences of the Baptist sentence — but three surfaces remain outside both component families: `GillContextSectionSourcesAndSeriesTail.astro:83` («хранится в Research, том 68»); `Baptizm3DStaticProjection.astro:35` («78 research-досье» ×3 on `nowebgl-fallback`, `baptizm-print-projection` [via `@media print`], and `noscript-fallback` [also `data-pagefind-body`]); and one **visible** Drive anchor whose own label says «публичный доступ не подтверждён» (8 further Drive references are correctly hidden inside popovers).
-
-> **Locator corrected 2026-12-04 — `li#source-LAW-12` was wrong about the layer.** The element id `#source-LAW-NN` is documented in `sourceRegistry.ts:32` as existing **in the built HTML only** ("в собранном HTML"), generated from the registry; it does not appear in any `src/` or legacy file, and a grep of the whole tree returns nothing. The verifiable source locators are `src/components/article-pilots/lawson/sourceRegistry.ts:137-142` — `id: 'LAW-12'`, `href: 'https://drive.google.com/file/d/1Ve5XG16VYBGWfo0B1SNvXnlG3rbZTA4g/view?usp=drivesdk'`, `destinationLabel: 'Редакционная копия расшифровки (публичный доступ не подтверждён)'`. **The finding is unchanged and now has a source-tier locator:** a Drive `href` whose own destination label says public access is unconfirmed, rendered by whatever markup consumes the registry. The other two P-4 locators verified exactly at Product `6542c9b2` — `GillContextSectionSourcesAndSeriesTail.astro:83` («хранится в Research, том 68») and `Baptizm3DStaticProjection.astro:35` («78 research-досье»). Policy basis: `docs/EDITORIAL-SOURCE-POLICY.md` §7 L198-205. Research repo is public (`private:false`), so this is editorial-surface policy, not confidentiality. Five visible public GitHub-Research links on the Lawson route are **not** claimed as violations pending the owner's reading of "публичный locator".
+> **DOWNGRADED 2026-12-04 — the policy clause does not say what I implied.** I framed P-4 as three surfaces
+> carrying Research/Drive references "outside the repaired component families", resting on
+> `docs/EDITORIAL-SOURCE-POLICY.md` §7. The operative clause is `:207-210`:
 >
-> Evidence: `incoming/arena-agent/2026-12-01/comments/comment-on-GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK.md`.
+> > В reader-facing статье **не публикуются внутренние пути** Research/Drive, **OCR filenames**, служебные
+> > TODO/HOLD notes и локальные workflow подробности… читателю даётся нормальная библиографическая атрибуция
+> > и, **где возможно, публичный locator**.
+>
+> Tested against that text, the three surfaces do not all fail it:
+>
+> | surface | what is printed | verdict |
+> |---|---|---|
+> | `GillContextSectionSourcesAndSeriesTail.astro:83` | «хранится в Research, том 68» | a **volume reference**, not an internal path — no filename, no directory. Borderline at most. |
+> | `Baptizm3DStaticProjection.astro:35` | «Источниковая база: 78 research-досье» | a **count**, not a locator. Does not fail. |
+> | `sourceRegistry.ts:137-142` → `LawsonBibliography.astro:26` | `drive.google.com/file/…` + «публичный доступ не подтверждён» | the policy **asks** for a public locator where possible; this is one, and it discloses the hold honestly. |
+>
+> **So P-4 is downgraded from a policy violation to a wording question**: is «Research, том 68» the kind of
+> internal nomenclature the clause means to keep out of reader-facing copy? That is an editorial judgement for
+> the Product owner, not a defect I can demonstrate.
+>
+> **What survives as fact:** all three surfaces exist, are reader-facing, and reference Research/Drive.
+> What does not survive: my implication that the policy forbids them.
+>
+> **Locator note — corrected twice.** I first cited `li#source-LAW-12`, then "corrected" it by claiming the id
+> exists only in built HTML. **That correction was wrong.** `LawsonBibliography.astro:19` renders
+> `<li id={\`source-${source.id}\`}>` — a template literal, so the literal never appears in a text grep while
+> the element *is* source-tier and *is* emitted (`…samoobman-i-publichnyy-golos.mdx:1032`). `sourceRegistry.ts:32`
+> explains why the ids must stay stable; it does not say they are created at build time. **All three original
+> locators were correct.**
 
 ## P-5 — comment on a live system lane (no status change)
 

@@ -65,7 +65,7 @@ Six items. Each has a locator, a tier, and has been checked at Product `6542c9b2
 | **P-3(a)** | `publication.llms` is **enforced, never written, and contradicted by the artifact** | source **+ mutation control** | enforcement `validate-map-routes.js:148,157`; `llms.txt` lists `avraam`+`ishod`, both `llms:false` |
 | **P-3(b)** | both accepted `--dist` flags resolve to the repo root, not `dist` | source **+ executed** (MAX) | `check-map-publication-status.js:14,20` |
 | **P-3b** | the map guard `continue`s past maps with no `index.html`; a checkout without built pages reports `✅` | source **+ executed**, control pair | `check-map-publication-status.js:41` |
-| **P-4** | three policy surfaces carry Research/Drive references outside the repaired component families | source | `GillContextSectionSourcesAndSeriesTail.astro:83`; `Baptizm3DStaticProjection.astro:35`; `sourceRegistry.ts:137-142` (LAW-12) |
+| **P-4** | three reader-facing surfaces reference Research/Drive — **downgraded to a wording question, not a policy violation** | source | `GillContextSectionSourcesAndSeriesTail.astro:83`; `Baptizm3DStaticProjection.astro:35`; `sourceRegistry.ts:137-142` → `LawsonBibliography.astro:19,26` |
 | **P-5** | the dateline slot contradicts the visible word on Nagornaya; four Baptist routes still collapse the date | source | `data-editorial-slot="modified"` + «Опубликовано:» ×5 parts; 4 route components `published>13 июня 2026` |
 
 ### The three things a reviewer most needs
