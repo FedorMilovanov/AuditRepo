@@ -95,8 +95,18 @@ members = sorted(c for c in classes
 print("stylesheet files read                  : %d (+ %d inline <style> blocks)"
       % (css_files, inline_files))
 print("classes declared across those sources : %d" % len(classes))
-print("of those, absent from every source    : %d" % len(orphans))
-print("members of an :is()/:where() list     : %d (not standalone rules)" % len(members))
+# §CN27/§CN29: a class can also be produced by the BUILD, not by source markup
+# or runtime js. project-relations-to-dist.mjs walks dist/, rewrites every html
+# file and injects .gb-relations-panel* — three of the "deletable" rules. The
+# scan must account for it or it hands the owner a working class to delete.
+build_generated = set()
+_gen = os.path.join(ROOT, "scripts/project-relations-to-dist.mjs")
+if os.path.exists(_gen):
+    for m in re.finditer(r'class=\\?["\']([a-zA-Z][a-zA-Z0-9_ -]*)\\?["\']',
+                         open(_gen, encoding="utf-8", errors="ignore").read()):
+        build_generated.update(m.group(1).split())
+build_hit = sorted(set(orphans) & build_generated)
+
 
 # §CN20: "256 orphans" is not "256 deletable rules". A name can sit alone as its
 # own selector (delete the block) or as one member of a live group (delete the
@@ -124,6 +134,22 @@ for block in re.finditer(r"([^{}]*)\{[^{}]*\}", css_only):
         else:
             in_group.add(name)
 in_group -= standalone
+
+# §CN27/§CN29: a class can be produced by the BUILD. project-relations-to-dist.mjs
+# walks dist/, rewrites every html file and injects .gb-relations-panel* — so
+# fourteen of these "orphans" are live. Subtract, then assert the subtraction.
+build_hit = sorted((standalone | in_group) & build_generated)
+standalone -= build_generated
+in_group -= build_generated
+orphans = [c for c in orphans if c not in build_generated]
+ctl_g = len((standalone | in_group | set(orphans)) & build_generated) == 0
+print("control G — build-generated classes are subtracted: %s (%d generated, %d removed)"
+      % ("OK" if ctl_g else "BROKEN", len(build_generated), len(build_hit)))
+if build_hit:
+    print("        subtracted: %s" % ", ".join("." + c for c in build_hit[:6]))
+print("of those, absent from every source    : %d" % len(orphans))
+print("members of an :is()/:where() list     : %d (not standalone rules)" % len(members))
+
 print("  of which standalone selectors       : %d (deletable block)"
       % len(standalone))
 if "--list-standalone" in sys.argv:
@@ -147,6 +173,7 @@ js_built = {b for b in js_built if re.match(r"^[a-z][a-z0-9-]{3,}$", b)}
 ctl_f = len(standalone) + len(in_group) <= len(orphans)
 print("control F — the split covers the list          : %s (%d + %d <= %d)"
       % ("OK" if ctl_f else "BROKEN", len(standalone), len(in_group), len(orphans)))
+
 ctl_e = not (set(orphans) & js_built)
 print("control E — no runtime-built class is called an orphan: %s (%d js-built, %d overlap)"
       % ("OK" if ctl_e else "BROKEN", len(js_built), len(set(orphans) & js_built)))
@@ -196,7 +223,7 @@ print("control C — a known-live class is not orphaned   : %s (.%s)" % ("OK" if
 # silently stopped finding orphans would report "0 of 1416", sail through
 # control B (0 < 708) and control C, and pass. A gate that prints a number but
 # never compares it is not a gate. --expect is honoured; bare runs use the pin.
-EXPECTED = 256
+EXPECTED = 242
 want = EXPECTED
 for i, a in enumerate(sys.argv):
     if a == "--expect" and i + 1 < len(sys.argv):
@@ -205,5 +232,5 @@ ctl_d = len(orphans) == want
 print("control D — the count equals the pinned value    : %s (%d, pinned %d)"
       % ("OK" if ctl_d else "DRIFTED", len(orphans), want))
 
-ok = ctl_a and ctl_b and ctl_c and ctl_d and ctl_e and ctl_f
+ok = ctl_a and ctl_b and ctl_c and ctl_d and ctl_e and ctl_f and ctl_g
 sys.exit(0 if ok else 1)
