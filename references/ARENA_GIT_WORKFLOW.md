@@ -52,7 +52,15 @@ gh pr diff <n>                                        # full diff, read-only
 gh api "repos/<owner>/<repo>/contents/<path>?ref=<branch>" -H 'Accept: application/vnd.github.raw'   # file at ref
 ```
 
-These are the canonical read-only ways into a PR under review; they require no checkout, no branch switching and leave no state behind (used throughout the #602 review rounds). `git show FETCH_HEAD:<path>` works only while `FETCH_HEAD` is fresh — a stale `FETCH_HEAD` can silently point at an old fetch; prefer re-fetching or the contents API, and never trust `FETCH_HEAD` blindly.
+These are the canonical read-only ways into a PR under review; they require no checkout, no branch switching and leave no state behind (used throughout the #602 review rounds).
+
+**Writing a PR body fails through `gh pr edit`.** On this host it exits with the Projects-classic GraphQL deprecation, so editing a PR description has to go through the REST API. The following is a **template** — substitute the real number and file:
+
+```text
+gh api -X PATCH repos/<owner>/<repo>/pulls/<n> -f body=@body.md
+```
+
+Observed 2026-10-01 on this repository; `gh pr view <n> --json body` is the read-back that confirms the write landed. `git show FETCH_HEAD:<path>` works only while `FETCH_HEAD` is fresh — a stale `FETCH_HEAD` can silently point at an old fetch; prefer re-fetching or the contents API, and never trust `FETCH_HEAD` blindly.
 
 ## 5. Hygiene rules that Arena sandboxes make mandatory
 
