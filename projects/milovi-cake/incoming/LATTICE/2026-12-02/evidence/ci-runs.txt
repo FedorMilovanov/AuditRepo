@@ -1,4 +1,0 @@
-AuditRepo PR #629 validate run 46948477392 job 143703106404: completed failure 2026-12-02T19:30:29Z, failing step "Validate repository rules"; job log download EOF in this sandbox (reason not read, not inferred).
-Milovi_Cake live Lighthouse run 46946665083 job 143696803795: completed success 2026-12-02T19:20:11Z; homepage live LCP warning 2508.912 ms (<=2500).
-Milovi_Cake artifact run 46946664838 job 143696801815: success; artifact 15642342843 lighthouse-results 6632357 bytes expires 2027-03-02T19:02:51Z; download attempt into /tmp/cinnabar/lh-artifact4 failed signed-blob EOF, no LHR read.
-Post-cleanup local rerun: rm of the five untracked probe JS files, then `python3 scripts/audit.py` at 025b9b2 -> exit 0 (report audit/audit-2026-12-02_1955.md, ignored path). The earlier exit 1 was workspace hygiene only.

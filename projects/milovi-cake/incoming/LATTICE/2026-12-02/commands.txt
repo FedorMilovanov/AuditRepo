@@ -1,9 +1,0 @@
-# LATTICE milovi-cake pass, 2026-12-02 (exact anchor 025b9b241c0d51156157f54f7f65320918dc7179)
-gh run view 46946665083 -R FedorMilovanov/Milovi_Cake   # live Lighthouse: success; homepage LCP warn 2508.912
-gh run view 46946664838 -R FedorMilovanov/Milovi_Cake   # artifact Lighthouse: success (annotations n=3)
-gh run download 46946664838 -R FedorMilovanov/Milovi_Cake -n lighthouse-results -D /tmp/cinnabar/lh-artifact4  # EXIT 1 signed-blob EOF, no LHR read
-gh run view 46948477392 -R FedorMilovanov/AuditRepo     # CINNABAR #629 validate: failure at "Validate repository rules" (log EOF)
-cd /tmp/cinnabar/mc && python3 scripts/audit.py         # exit 1 only for untracked local probe JS (removed after evidence capture)
-cd /tmp/cinnabar/mc && npx playwright test tests/zz-motion-matrix.spec.js --config=playwright.local.config.js  # 12 passed (changed diagnostic)
-cd /tmp/cinnabar/mc && npx playwright test tests/zz-peer-probes.spec.js --config=playwright.local.config.js    # 28 passed, 2 failed (wedding-route null-node probe bug, see REPORT)
-rm /tmp/cinnabar/mc/playwright.local.config.js /tmp/cinnabar/mc/tests/zz-*.spec.js  # cleanup before clean-audit claim

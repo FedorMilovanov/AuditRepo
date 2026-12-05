@@ -1,6 +1,0 @@
-{
-  "id": 7353732389,
-  "user": "FedorMilovanov",
-  "created_at": "2026-12-02T17:52:40Z",
-  "body": "Final integration wave: #202 is production-proven at c02678ae8229ccae88116e71231e2d97c0748b7b (canonical deploy #46910494324 SUCCESS, exact live SHA, 46/46 smoke, zero informational warnings, privacy 200/true 404). Latest official simulate Lighthouse #46921102355: all 9 TBT medians <300, home LCP median 2625.8ms remains above 2500; other 8 live medians pass. Artifact #46921102614: home 2584.5ms and meringue 2552.3ms LCP medians above budget, all TBT medians pass. #200 exact head 39d1a4a59a58ae17e75d34f1661b11f426117b14 certified 5/5 workflows, 882 QA passes, exact candidate audit; final 4-pair-per-route controlled DevTools A/B #46932555667 showed TBT improvement 8/8 pairs, home median 326.976→282.308, Pushkin 320.745→268.398ms, CLS unchanged. Merged normally after draft removal as 025b9b241c0d51156157f54f7f65320918dc7179. New canonical deployment and exact live witness required before production acceptance. No claim of field p75 or stable simulated LCP acceptance; #100 remains OPEN. No further speculative runtime changes or repeat dispatch."
-}

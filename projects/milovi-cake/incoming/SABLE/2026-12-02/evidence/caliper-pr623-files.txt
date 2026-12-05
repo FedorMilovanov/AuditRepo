@@ -1,4 +1,0 @@
-projects/milovi-cake/incoming/CALIPER/2026-12-02/PR_BODY.md
-projects/milovi-cake/incoming/CALIPER/2026-12-02/README.md
-projects/milovi-cake/incoming/CALIPER/2026-12-02/REPORT.md
-projects/milovi-cake/incoming/CALIPER/2026-12-02/data/asset-revision-consent-only.json
