@@ -1,0 +1,78 @@
+{
+  "wave": 22,
+  "product": "milovi-cake",
+  "anchor": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "measured": "2026-12-03",
+  "viewport": "390x844 DPR2, /tmp/mc on :8081 (gzip)",
+  "method": "playwright colourScheme emulation + localStorage seed; theme-color read from the <meta> whose media query actually matches",
+
+  "headline": "Three theme sources disagree. data-theme comes from localStorage or a hard 'light' default; theme-color comes from the OS. They cross in 3 of 4 combinations.",
+
+  "three_sources": {
+    "data_theme": {
+      "written_by": "<head> inline script, present on 32 of 34 html files",
+      "logic": "var t = localStorage.getItem('mc_theme'); if (t) set data-theme=t; else set data-theme='light'",
+      "reads_os_preference": false,
+      "note": "the else branch is a hard default — no matchMedia call, no prefers-color-scheme anywhere in the branch"
+    },
+    "theme_color_meta": {
+      "count": 2,
+      "values": [
+        { "content": "#c9934a", "media": "(prefers-color-scheme: light)" },
+        { "content": "#3d2b1f", "media": "(prefers-color-scheme: dark)" }
+      ],
+      "reads_os_preference": true,
+      "reads_data_theme": false,
+      "note": "a media query cannot see a product's own theme attribute; there is no scripted override anywhere"
+    },
+    "toggle_button": {
+      "aria_label": "\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0442\u0451\u043c\u043d\u0443\u044e \u0442\u0435\u043c\u0443",
+      "aria_pressed": null,
+      "note": "the label is static in markup, so it still says '\u0432\u043a\u043b\u044e\u0447\u0438\u0442\u044c' (turn on) while the page is already dark — checked on the dark render itself"
+    }
+  },
+
+  "measured_matrix": [
+    { "os": "light", "stored": null,    "data_theme": "light", "body_bg": "rgb(245, 240, 232)", "theme_color": "#c9934a", "verdict": "consistent" },
+    { "os": "dark",  "stored": null,    "data_theme": "light", "body_bg": "rgb(245, 240, 232)", "theme_color": "#3d2b1f", "verdict": "SEAM: light page, dark chrome" },
+    { "os": "light", "stored": "dark",  "data_theme": "dark",  "body_bg": "rgb(14, 9, 5)",      "theme_color": "#c9934a", "verdict": "SEAM: dark page, light chrome" },
+    { "os": "dark",  "stored": "light", "data_theme": "light", "body_bg": "rgb(245, 240, 232)", "theme_color": "#3d2b1f", "verdict": "SEAM: light page, dark chrome" }
+  ],
+
+  "seam_count": "3 of 4",
+
+  "refuted_while_probing": [
+    "No-JS homepage: 4 skeleton cards are correctly hidden and a 6-item <ul> fallback is shown inside #catalogGrid; 0 broken images of 13. The r34 no-JS catalogue work is real.",
+    "Contrast: 0 failures on every element whose background could be resolved (light / 179 checked, dark / 147, /meringue-roll/ 236). My first pass reported 27 and 2 failures — all were elements painted by background-image gradients that my script mistook for the body colour.",
+    "Delivery-price drift: all 14 suburb pages match the delivery page exactly (0 drift).",
+    "3000 ₽/kg is not a third price table (5 pages + JSON-LD agree).",
+    "Calculator keyboard: type cards respond to Enter and Space.",
+    "1855 internal hrefs / 30 pages: 0 dead targets, 0 dead same-page fragments."
+  ],
+
+  "not_reported": [
+    {
+      "candidate": "cart total excludes delivery and the order text never mentions delivery cost",
+      "why_dropped": "the site never promises a threshold or an included delivery price anywhere; the order text already hedges with '\u0426\u0435\u043d\u0430 \u043f\u0440\u0435\u0434\u0432\u0430\u0440\u0438\u0442\u0435\u043b\u044c\u043d\u0430\u044f'. This is a recommendation, not a defect, and I did not dress it as one."
+    },
+    {
+      "candidate": "contrast failures in the dock and contact block",
+      "why_dropped": "false positive from gradient-painted elements; see refuted_while_probing"
+    },
+    {
+      "candidate": "/dostavka-i-oplata/ prints both 10:00-20:00 and 10:00-21:00",
+      "why_dropped": "already reported in wave 1; not re-reported"
+    }
+  ],
+
+  "contrast_census": {
+    "light_home":   { "checked": 179, "unmeasurable": 90,  "fails": 0 },
+    "dark_home":    { "checked": 147, "unmeasurable": 123, "fails": 0 },
+    "light_about":  { "checked": 4,   "unmeasurable": 60,  "fails": 0 },
+    "dark_about":   { "checked": 4,   "unmeasurable": 60,  "fails": 0 },
+    "dark_meringue":{ "checked": 236, "unmeasurable": 44,  "fails": 0 },
+    "boundary": "unmeasurable = an ancestor paints a background-image (gradient) between the text and any solid colour, so WCAG 1.4.3 cannot be computed from computed styles alone. Not counted as a pass."
+  },
+
+  "evidence": ["16-dark-page-light-chrome-390.png"]
+}
