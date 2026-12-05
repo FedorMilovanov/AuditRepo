@@ -76,6 +76,7 @@ def main() -> int:
         (['reader-notes-patch.py'], 'патч внутренних помет ложится и снимает обе'),
         (['recount-author-meta.py'], 'ценз роли автора'),
         (['dead-sources.py'], 'мёртвые исходники'),
+        (['dead-source-spotcheck.py'], 'выборочная проверка мёртвых исходников руками'),
         (['file-fingerprints.py'], 'отпечатки цитируемых файлов'),
         (['line-fingerprints.py'], 'отпечатки цитируемых строк'),
         (['verify-evidence.py'], 'самопроверка пакета'),

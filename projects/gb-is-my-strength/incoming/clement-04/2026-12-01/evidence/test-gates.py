@@ -415,6 +415,15 @@ def mut_patch_overreach(dest):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
+
+def mut_spotcheck_reachable(dest):
+    path = dest / 'evidence' / 'dead-source-spotcheck.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['failed'] = data.pop('failures')
+    data['failures'] = ['src/components/home/HomeAboutSection.astro']
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -458,6 +467,7 @@ CASES = [
     ('совет по lang расходится с конвенцией проекта', mut_lang_advice_off_convention, 'grc'),
     ('итог цены URL разошёлся со своими же строками', mut_url_cost_totals, 'add up to'),
     ('патч помет правит больше строк, чем обещает', mut_patch_overreach, 'lines changed'),
+    ('выборка подтвердила достижимый файл', mut_spotcheck_reachable, 'found reachable'),
     ('MASTER отсутствует', mut_master_missing, 'MASTER_BUG_MATRIX.md'),
     ('файл предложения отсутствует', mut_proposal_missing, 'master-row-text.md'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),

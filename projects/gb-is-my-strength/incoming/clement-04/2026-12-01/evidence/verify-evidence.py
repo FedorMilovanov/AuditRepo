@@ -796,6 +796,23 @@ def check_handoff_matches_evidence(errors):
         if not (HERE.parent / 'patches' / 'reader-notes.patch').is_file():
             fail('patches/reader-notes.patch is referenced but missing', errors)
 
+    dss_path = HERE / 'dead-source-spotcheck.json'
+    if not dss_path.is_file():
+        fail('dead-source-spotcheck.json: missing, so "120 dead sources" is only a script '
+             'output and nobody checked it by hand', errors)
+    else:
+        dss = json.loads(dss_path.read_text(encoding='utf-8'))
+        ds = json.loads((HERE / 'dead-sources.json').read_text(encoding='utf-8'))
+        known = {d['file'] for d in (ds.get('dead_components') or [])}
+        outside = [r['file'] for r in dss.get('rows') or [] if r['file'] not in known]
+        if outside:
+            fail(f'dead-source-spotcheck.json checks files that are not on the dead list: '
+                 f'{outside}', errors)
+        if dss.get('failures'):
+            fail(f"dead-source-spotcheck.json found reachable files: {dss['failures']}", errors)
+        if len(dss.get('rows') or []) < 5:
+            fail('dead-source-spotcheck.json checks fewer than five files', errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None
