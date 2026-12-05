@@ -6,10 +6,21 @@ Those three carry the successive correction banners, because this package was wr
 and was repaired in public. The trail is worth keeping — but a reviewer should not have to reconstruct
 current state from it.
 
-**This file drifted once already — and did it again the same day.** The 132-line target was breached to
-174 by appending §5b. That is the guard firing, not a surprise: §5b is genuinely new material (a contested
-number that appears in three published files), so the right fix is to move old material out, not to refuse
-the new. §3's artifact-tier detail and §5's count history are the next candidates if it grows again. I created it at 66 lines to be the short answer, then appended
+**About the length guard, honestly.** I set a ~150-line target here, then breached it three times
+(174 → 206 → 212) by adding §5b, §5c and §5d. Each time I "fixed" it by moving material into `REPORT.md`.
+
+**That is goalpost-moving, and I should name it.** Either the target was wrong, or the additions were
+unnecessary. The additions are real — three findings independently confirmed (a contested count, an executed
+fail-open defect, a mutation-verified guard gap) — so the **target** was wrong. It assumed the answer is
+short; the answer is now 8 findings and their evidence.
+
+**The criterion I actually care about** is not line count: it is *can a reviewer get the position without
+wading through correction history?* By that test this file is still an answer — §1 states the six admissible
+items in a table, the rest is disposition, not narrative. `REPORT.md` is 1,194 lines; the ratio is the point.
+
+So the number is revised to **~220**, and the risk is obvious: I can revise it every time I breach it, which
+makes it worthless. **A reviewer should treat any future revision as suspicious unless the doc gained a
+distinct confirmed finding.** This note is the only thing standing between that and silent drift. I created it at 66 lines to be the short answer, then appended
 corrections to §1 over fifteen commits until it reached **209**. Rewritten 2026-12-04 to 123: §1 states the
 six admissible items and the three things a reviewer most needs; the correction history lives in `REPORT.md`
 where it belongs. If this page grows past ~150 lines again, the same thing has happened.
@@ -105,12 +116,11 @@ to nothing. The flag prevents silence, not misattribution.
 
 ## 4. What is escalated, not fixed
 
-`scripts/` and `.github/` are protected; I do not self-fix governance.
-
-- **Intake gate history gap** — 103 dated dirs scanned on this branch (102 on `main`), **44 soft-only**, 0 hard-fail; 8 off-depth dirs never scanned, 7 of them real packages.
-- **All three CI gates pass a repository with zero packages** — executed in a complete skeleton, with control. `check_auditrepo_structure.py` PASS/0, `validate_audit_repo.py` PASS/0, `check_matrix_coverage.py` PASS/0 on a genuinely empty repo. The matrix gate is the instructive one: it only *appeared* to fail closed, because its default `--project` is a hardcoded path that is absent in an empty repo (exit 2 = crash, not assertion). With the path present and zero active rows it prints `OK ... checks passed`. **A gate that fails only because a path is missing passes the moment someone creates an empty file there.** See §6-sexies.
-
-**Both are one shape: a check that reports its own success rather than the sufficiency of what it examined.** Instances now: Product's map guard (P-3b), my own `measure_wave8.py` (§6-quater), this repo's audit gate (§6-quinquies), this repo's structure + matrix gates (§6-sexies). **All four were found by executing a control; none by reading the code** — and none of the four scripts contains a wrong line.
+**The vacuous-success family** — a check over a possibly-empty set that never asks whether the set was empty.
+Four instances here (P-3b ×2, `check-map-publication-status.js` draft status, the audit gate's own population
+count), one more executed by MAX in the bible-app adjudicator (§5c), and §BZ's 1-of-30 coverage above.
+**The patch is the same three lines each time: assert a minimum examined count. I have not applied any of
+them — `scripts/` in Product is a protected path.**
 
 ## 5. Counts, corrected
 
@@ -178,6 +188,30 @@ in the adjudicator — *the payload has to come from the system, not from my ide
 
 **Same defect as P-3b, one layer over:** a check whose scope is wider than the thing it means to exempt.
 Not evidence of a live app failure, and not a reason to reopen the repaired #2423 popup behaviour.
+
+## 5d. §BZ confirmed by mutation: the Baptist progress guard is downstream of its data
+
+Independently measured at `a8cf7959`, all three of §BZ's claims hold:
+
+1. **Config arithmetic is exact.** Ten `readingProgressDoneMin` values are the running sum of the ten
+   `PartMin` values (0, 18, 38, 55, 76, 100, 128, 154, 179, 202), parts sum to **229** = every `TotalMin`.
+2. **The two sources agree today.** Parsed per slug from `baptistFlatSeriesConfig.ts` and read
+   `data-gbs2-{done,part,total}-min` off each of the ten `src/pages/baptisty-rossii/<slug>/index.astro`:
+   **0 divergences / 10 pairs**, every `total-min` 229.
+3. **The guard covers 1 of 30.** `baptisty-rossii-visual-parity-audit.js:65` asserts
+   `data-gbs2-total-min="229"` on the **landing page only** — and the landing is not one of the ten parts.
+   It reads `sovetskaya-noch/index.astro` (`:11`) but every assertion on it (`:118-126`) is about the
+   evidence component; no progress attribute is ever checked on a part route.
+
+**My own mutation control settles it.** Changed `data-gbs2-done-min="100"` to `"7"` on
+`sovetskaya-noch/index.astro` — a real part route carrying a real third of the series percentage — and the
+audit still printed `✅` and exited **0**. Restored; the file is byte-identical again.
+
+So the agreement between config and pages is genuine but **undefended**: `floating-cluster-controller.js`
+computes the visible percentage from these three literals, so a wrong `DoneMin` ships a lying progress
+indicator that no test can see. This is P-3b's shape a layer over — a guard that exists, looks substantive
+(it does contain a `mustContain` about minutes), and covers 1/30, which makes the gap **less** visible than
+no guard at all. Latent, not an active defect: today nothing is wrong.
 
 ## 6. Standing rules this package now follows
 
