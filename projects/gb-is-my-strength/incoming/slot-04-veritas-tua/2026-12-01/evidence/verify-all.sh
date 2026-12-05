@@ -911,6 +911,25 @@ if have_product; then
     fi
 fi
 
+# 58. §BZ: floating-cluster-controller.js turns three <body> attributes into the
+#     series percentage the reader sees. In the russian-baptism series those 30
+#     values live in TWO places — baptistFlatSeriesConfig.ts (arithmetic perfect,
+#     10/10, sum 229 = TotalMin) and, hand-typed, in each of the ten part pages.
+#     The guard, baptisty-rossii-visual-parity-audit.js, pins exactly one of the
+#     thirty: mustContain('route explicit total minutes', page,
+#     'data-gbs2-total-min="229"') — on the LANDING, which is not one of the parts.
+#     It never reads done-min or part-min and never asserts a progress attribute on
+#     any part route. The two sources agree today, so this is a LATENT split, not a
+#     live error: the point is that nothing keeps them agreeing.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/progress-attrs-hand-typed-and-one-of-thirty-guarded.py") >"$OUT" 2>&1; then
+        pass "progress-attrs-hand-typed-and-one-of-thirty-guarded (30 values, 2 sources, guard pins 1; sources agree today)"
+    else
+        fail "progress-attrs-hand-typed-and-one-of-thirty-guarded (the split or the guard scope changed — re-measure)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

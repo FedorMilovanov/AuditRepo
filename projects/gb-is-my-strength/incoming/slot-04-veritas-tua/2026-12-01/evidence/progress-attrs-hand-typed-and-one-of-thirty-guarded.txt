@@ -1,0 +1,31 @@
+THE CONSUMER
+  floating-cluster-controller.js reads all three attributes : True
+  and computes seriesPc from them                          : True
+
+THE CONFIG (baptistFlatSeriesConfig.ts)
+  parts                         : 10
+  cumulative offsets correct    : 10 of 10
+  sum of parts vs TotalMin      : 229 vs 229
+
+THE PAGES
+  part routes carrying their own three literals : 10
+  values : 30
+
+THE GUARD (baptisty-rossii-visual-parity-audit.js)
+  pins data-gbs2-total-min="229" : True
+  ever reads data-gbs2-done-min  : False
+  ever reads data-gbs2-part-min  : False
+  reads any of the 10 part routes' astro : ['sovetskaya-noch']
+  compares a page attribute to the config : True
+
+THE TWO SOURCES TODAY
+  config (done, part) pairs : 10
+  page   (done, part) pairs : 10
+  they agree : True
+
+control A — the controller computes the percentage from the three : OK
+control B — the config arithmetic is correct today : OK (10/10, 229==229)
+control C — the pages carry their own literals (two sources) : OK (10)
+  asserts a progress attribute on a part route : False
+control D — the guard covers 1 of 30 values and 0 of the 10 part routes : OK
+control E — the two sources agree today, so the finding is latent : OK

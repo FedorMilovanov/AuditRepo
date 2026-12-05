@@ -60,6 +60,7 @@ RESULT: all runnable checks passed, 0 skipped
 | **серия teen печатает две нумерации на одной строке; контракт закрепляет раскол** | `REPORT.md` §BW → `python3 evidence/teen-series-two-numbering-systems.py` (гейт 55) |
 | **хаб Бытия 6: «девять частей» в прозе против счётчика 6; реально 4 части + 2 экскурса** | `REPORT.md` §BX → `python3 evidence/genesis6-hub-count-contradicts-its-counter.py` (гейт 56) |
 | **«120+ источников» на 20 поверхностях; страница перечисляет 9, реестр хранит 3** | `REPORT.md` §BY → `python3 evidence/nagornaya-120-sources-claim-vs-listed.py` (гейт 57) |
+| **30 чисел прогресса набраны руками в 10 страницах; страж проверяет 1 из 30** | `REPORT.md` §BZ → `python3 evidence/progress-attrs-hand-typed-and-one-of-thirty-guarded.py` (гейт 58) |
 | что именно предложено по каждому пункту | `D-1-D-11-master-disposition.md` |
 | главную находку (25 стихов) | `REPORT.md` §D-1, затем `evidence/red-team-fixtures.txt` |
 | воспроизвести числа | `evidence/surface-glyph-scan.py` + прогон из корня Product |

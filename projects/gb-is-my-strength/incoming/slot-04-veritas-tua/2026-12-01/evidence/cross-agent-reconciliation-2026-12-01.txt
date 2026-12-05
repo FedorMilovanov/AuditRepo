@@ -4667,3 +4667,73 @@ BY10. CHECKED AND CLEAN. TOTAL_MIN literals: apostasySeriesConfig 79 vs sum 79,
 
 STATUS: verify-all.sh 59/59 PASS, 0 skipped — checks 27 §AU … 56 §BX, 57 §BY.
 Product b3b054c31.
+
+§BZ — 30 PROGRESS VALUES TYPED BY HAND IN 10 PAGES; THE GUARD PINS 1 OF 30
+==========================================================================
+
+BZ1. WHAT IS COMPUTED FROM THEM. floating-cluster-controller.js:
+       doneMin  = body.attr('data-gbs2-done-min')
+       partMin  = body.attr('data-gbs2-part-min')
+       totalMin = body.attr('data-gbs2-total-min')
+       seriesPc = Math.round(((doneMin + (pct*partMin/100)) / totalMin) * 100)
+     The percentage the reader sees is a function of three literals on <body>. A
+     wrong doneMin on any page shows a wrong place in the series.
+
+BZ2. WHERE THEY LIVE. baptistFlatSeriesConfig.ts holds all thirty and its
+     arithmetic is PERFECT: all ten DoneMin equal the running sum, and the ten
+     parts sum to 229 = TotalMin. Same for the pastor core (146 + 11 = 157 =
+     CORE_TOTAL_MIN). 19 blocks checked, 0 discrepancies.
+
+BZ3. BUT THE PAGES DO NOT READ THOSE FIELDS FROM IT. Each of the ten
+     src/pages/baptisty-rossii/<slug>/index.astro carries its own triple, e.g.
+     data-gbs2-done-min="38" data-gbs2-part-min="17" data-gbs2-total-min="229".
+     Thirty values in the config, thirty in the pages, independent.
+
+BZ4. WHAT THE GUARD CHECKS. baptisty-rossii-visual-parity-audit.js:
+       mustContain('route explicit total minutes', page,
+                   'data-gbs2-total-min="229"');
+     `page` is the LANDING only. The audit never reads done-min or part-min, never
+     asserts a progress attribute on any of the ten part routes (it reads
+     sovetskaya-noch only for its evidence component, lines 121-123), and never
+     compares a page attribute to the config. Of 30 values driving a visible
+     percentage it pins ONE, on a page that is not one of the ten parts.
+
+BZ5. WHY IT IS A DEFECT, AND WHY IT IS NOT INFLATED. Today both sources AGREE —
+     checked, 10 of 10 (done, part) pairs match. So there is NO LIVE ERROR and none
+     is claimed. The defect is that the agreement is held by nothing: a wrong
+     doneMin on any page ships a bar that lies, and no test in the product can see
+     it.
+
+BZ6. FORM 53 — a quantity guarded in one place out of thirty. §BQ a date in two
+     copies; §BS a slot name against its value; §BT declaration against what a
+     person sees; §BU a fact with no owner; §BV agreement with no mechanism; §BW
+     position against its name; §BX literal against computation; §BY a promise with
+     no carrier; §BZ A GUARD NARROWER THAN ITS DATA. The difference from §BV: there
+     nobody required agreement; here a check EXISTS, looks convincing (it has a
+     mustContain about minutes) and covers 1/30. The presence of a guard makes the
+     absence of a guard invisible.
+
+BZ7. WHAT THIS IS NOT. Not a claim the audit is bad — it checks what its title
+     says (landing visual parity). Not a claim the page literals are wrong — the
+     config was never meant to render these fields and a page may carry its own.
+     The defect is the ABSENCE OF A CROSS-CHECK between the two sources, not their
+     existence.
+
+BZ8. REPRODUCE. evidence/progress-attrs-hand-typed-and-one-of-thirty-guarded.txt;
+     gate 58. Controls: A the controller really computes the percentage from those
+     three attributes; B the config's arithmetic is correct today, so this is not a
+     data bug dressed as a mechanism bug; C the pages really carry their own
+     literals, i.e. two sources; D the guard really covers one value and no
+     attribute on a part route; E the two sources agree today, so the finding is
+     stated as latent. Mutations: claim the attributes are decorative -> exit 1 (A);
+     claim the guard covers the parts -> exit 1 (D); claim the sources have already
+     drifted -> exit 1 (E).
+
+BZ9. AN ERROR IN MY OWN MEASUREMENT, FIXED BEFORE PUBLICATION. The first version of
+     control D treated a slug being NAMED in the audit as coverage — and failed,
+     because all ten names appear in the STALE_* lists. Naming is not checking: the
+     criterion was narrowed to «the audit asserts a progress attribute on a part
+     route», and only then did the picture become correct.
+
+STATUS: verify-all.sh 60/60 PASS, 0 skipped — checks 27 §AU … 57 §BY, 58 §BZ.
+Product b3b054c31.
