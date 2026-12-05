@@ -524,3 +524,13 @@ Read in order, §AU–§AZ describe a single system rather than six findings. Ga
 - **Neither side is simply wrong:** the dead row is the registry's, the two phantom rows are the contract's.
 - **An error in my own measurement, fixed before publication.** Control D searched for `mobTocBtn` inside rows stored with a leading `#` and failed on a true finding.
 - Fix (owner's decision): have the contract read the registry's exported relations (single source), and delete the dead `#mobTocBtn` row or restore the button.
+### AL. The book landing says «four chapters» three times and lists three (§CC)
+
+- **The claim, three times.** `BaptistyRossiiBookLanding.astro:91` `4 главы · {totalMinutes} мин` (literal 4 beside computed minutes), `:213` «четыре смысловые главы», `:252` «Текущие четыре главы».
+- **The enumeration.** Under «Какие узлы уже обеспечены материалом» (`:254`) the list runs **II, III, IV**. Whole-file counts: `Глава I.` **0**, `Глава II.` 1, `Глава III.` 1, `Глава IV.` 1.
+- **Chapter I is named only in prose** at `:213`, never as a list item — so the section promising "what material exists" silently omits the first quarter of the book.
+- **Why nothing catches it.** The guard *does* pin the count — `mustContain('public config defines published hierarchy', bookConfig, "publishedLabel: '4 главы · 9 статей + справочник'")` — but names no chapter heading (`"Глава"` does not occur in the audit). **The number is watched; the list is not.** The presence of a count check makes the absence of a list check invisible.
+- **Form 56** — a guarded number beside an unguarded enumeration. §BZ guarded one third of its data; §CB the wrong object; §CC guards the *aggregate* and is blind to the *elements*.
+- **Not claimed:** that «4 главы» is wrong (9 articles + reference do fit a four-chapter design; `publishedLabel` matches the config), or that the sequence is broken (II→III→IV is contiguous, step 1). It is a **missing head**, not a broken row.
+- **An error in my own measurement, fixed before publication.** Control D first asserted "the guard has no chapter rule" and failed — `4 глав` *is* present. It had not distinguished the count from the enumeration; narrowing made the finding stronger, not weaker.
+- Fix (owner's decision): give chapter I its own `<li><strong>Глава I.</strong>…</li>`, or derive both the count and the list from the same chapter data so they cannot part.

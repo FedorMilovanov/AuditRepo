@@ -966,6 +966,22 @@ if have_product; then
     fi
 fi
 
+# 61. §CC: the book landing says the corpus is FOUR chapters — three times — and on
+#     :91 the literal 4 sits beside a COMPUTED {totalMinutes}, so the minutes are
+#     derived and the chapter count is typed. Under «Какие узлы уже обеспечены
+#     материалом» the list runs II, III, IV: 'Глава I.' occurs 0 times in the file.
+#     The guard pins the COUNT (mustContain publishedLabel '4 главы · 9 статей +
+#     справочник') but names no chapter heading, so the number is watched and the
+#     list that should carry four heads is not.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/four-chapter-claim-lists-three.py") >"$OUT" 2>&1; then
+        pass "four-chapter-claim-lists-three (4 главы stated 3x; list runs II/III/IV; count guarded, list not)"
+    else
+        fail "four-chapter-claim-lists-three (the chapter enumeration changed — re-measure)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

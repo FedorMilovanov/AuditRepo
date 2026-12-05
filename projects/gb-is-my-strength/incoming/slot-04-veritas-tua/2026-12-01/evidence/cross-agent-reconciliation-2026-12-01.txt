@@ -4872,3 +4872,71 @@ CB9. AN ERROR IN MY OWN MEASUREMENT, FIXED BEFORE PUBLICATION. Control D first l
 
 STATUS: verify-all.sh 62/62 PASS, 0 skipped — checks 27 §AU … 59 §CA, 60 §CB.
 Product b3b054c31.
+
+§CC — THE BOOK LANDING SAYS «FOUR CHAPTERS» THREE TIMES AND LISTS THREE
+=====================================================================
+
+CC1. THE CLAIM. BaptistyRossiiBookLanding.astro states four chapters three times:
+       :91   <span id="gbs2Meta">4 главы · {totalMinutes} мин</span>
+       :213  «Нынешние статьи собраны в четыре смысловые главы: возникновение братства…»
+       :252  «Текущие четыре главы остаются публичным каркасом.»
+     Note :91 — the literal 4 sits flush against a COMPUTED {totalMinutes}. The
+     minutes are derived from data; the chapter count is typed.
+
+CC2. THE ENUMERATION. Under «Какие узлы уже обеспечены материалом» (:254):
+       <li><strong>Глава II.</strong>  Петербургское пробуждение
+       <li><strong>Глава III.</strong> Создание образа «сектанта-врага»
+       <li><strong>Глава IV.</strong>  «Положение» и «Инструктивное письмо» 1960 года
+     Three items, starting at II. Whole-file counts settle it: 'Глава I.' 0,
+     'Глава II.' 1, 'Глава III.' 1, 'Глава IV.' 1. Chapter I is named only in the
+     prose at :213 and never gets a list item.
+
+CC3. WHY IT IS A DEFECT. Not because 3 < 4 — but because the list's heading is a
+     promise about coverage, and the coverage it describes silently omits the first
+     quarter of the book. A shifted enumeration: the same failure class as a numbered
+     list that lost its first item in an edit, where nothing downstream breaks
+     because every remaining label is self-consistent.
+
+CC4. WHY NOTHING CATCHES IT. baptisty-rossii-visual-parity-audit.js DOES pin the
+     count:
+       mustContain('public config defines published hierarchy', bookConfig,
+                   "publishedLabel: '4 главы · 9 статей + справочник'");
+     but names no chapter heading at all ('Глава' does not occur in the audit). The
+     NUMBER is watched; the list that should carry four heads is not. This is more
+     precise — and worse — than having no rule: the presence of a count check makes
+     the absence of a list check invisible.
+
+CC5. FORM 56 — a guarded number beside an unguarded enumeration. §BQ a date in two
+     copies; §BS a slot name against its value; §BT declaration against what a person
+     sees; §BU a fact with no owner; §BV agreement with no mechanism; §BW position
+     against its name; §BX literal against computation; §BY a promise with no carrier;
+     §BZ a guard narrower than its data; §CA a surface with zero in its response
+     denominator; §CB an observer that does not look at the writer; §CC A GUARD THAT
+     COUNTS BUT DOES NOT ENUMERATE. §BZ guarded one third of its data; §CB guarded the
+     wrong object; §CC guards the AGGREGATE and is blind to the ELEMENTS the aggregate
+     promises.
+
+CC6. WHAT THIS IS NOT. Not a claim «4 главы» is wrong: nine articles plus a reference
+     really do fit a four-chapter design, and publishedLabel matches the config (10
+     parts, 9 articles + reference). Not a claim the sequence is broken: II→III→IV is
+     contiguous, step 1 throughout. The defect is a MISSING HEAD, not a broken row.
+
+CC7. REPRODUCE. evidence/four-chapter-claim-lists-three.txt; gate 61. Controls:
+     A the four-chapter claim really is made repeatedly, so a missing item is a
+     contradiction rather than a stylistic omission; B the list really exists and is
+     keyed by «Глава N.», so the enumeration is machine-readable and its start point
+     is a fact; C chapter I really has no heading anywhere in the file; D the guard
+     really pins the count and names no heading; E the surviving sequence is
+     contiguous — without this the finding would inflate into a broken row.
+     Mutations: claim chapter I is described -> exit 1 (C); claim the list starts at I
+     -> exit 1 (B); claim the sequence has a hole -> exit 1 (E).
+
+CC8. AN ERROR IN MY OWN MEASUREMENT, FIXED BEFORE PUBLICATION. Control D first
+     asserted «the guard has no chapter rule» and failed: the substring '4 глав' IS
+     present. The check was too coarse — it did not distinguish the COUNT from the
+     ENUMERATION. Narrowed to «the guard pins the count and names no heading», which
+     is both correct and a stronger finding: the rule exists, it is just not about
+     this.
+
+STATUS: verify-all.sh 63/63 PASS, 0 skipped — checks 27 §AU … 60 §CB, 61 §CC.
+Product b3b054c31.

@@ -63,6 +63,7 @@ RESULT: all runnable checks passed, 0 skipped
 | **30 чисел прогресса набраны руками в 10 страницах; страж проверяет 1 из 30** | `REPORT.md` §BZ → `python3 evidence/progress-attrs-hand-typed-and-one-of-thirty-guarded.py` (гейт 58) |
 | **лендинг /baptisty-rossii/ рендерит кольцо прогресса, которое не может двигаться** | `REPORT.md` §CA → `python3 evidence/landing-progress-pinned-to-zero.py` (гейт 59) |
 | **отчёт о доступности считается по рукописной копии таблицы, а не по писателю** | `REPORT.md` §CB → `python3 evidence/a11y-report-from-hand-copied-table.py` (гейт 60) |
+| **лендинг книги говорит «четыре главы» трижды и перечисляет три (глава I без пункта)** | `REPORT.md` §CC → `python3 evidence/four-chapter-claim-lists-three.py` (гейт 61) |
 | что именно предложено по каждому пункту | `D-1-D-11-master-disposition.md` |
 | главную находку (25 стихов) | `REPORT.md` §D-1, затем `evidence/red-team-fixtures.txt` |
 | воспроизвести числа | `evidence/surface-glyph-scan.py` + прогон из корня Product |
