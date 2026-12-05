@@ -24,8 +24,8 @@ python3 evidence/test-gates.py          # доказательство, что �
 <!-- drift: ref dba5733 blobs 3934 changed 34 added 1 witnesses 5/192 -->
 | **Проверять числа** | `evidence/recount-*.py`, `locator-sweep.py`, `route-coverage.py`, `line-fingerprints.py`, `branch-position.py`, `recount-author-meta.py`, `file-fingerprints.py`, `dead-sources.py`, `reproduce.py` | **пять** переписи идут прямо по клону продукта на `65cea73f` (§14.7): язык 213/66/147 — теперь по всем 16 маршрутам (§14.20), смешанные письма, время чтения, «как у всех», locator 27/27 (§14.19); сводка покрытия: 16 маршрутов, слепых зон 0 (`evidence/route-coverage.json`); отпечатки 29 цитируемых строк — изменилось 0 (`evidence/line-fingerprints.json`); маркеры 8 у 5 строк без номеров — все на месте (`evidence/claim-markers.json`); положение ветки измерено (`evidence/branch-position.json`); роль автора: 43 файла, без роли **12** (`evidence/author-meta-census.json`); широкая сеть на маркеры: 18 шаблонов, новых нет (`evidence/marker-widening.json`); отпечатки 192 цитируемых файла — дрейф задел **1** (`evidence/file-fingerprints.json`); мёртвых исходников 120 из 695 (`evidence/dead-sources.json`); всё вместе — `python3 evidence/reproduce.py <клон> <коммит>`; на чём держится каждая строка — `evidence/claim-basis.json`, а где именно написано обещание — `evidence/own-promise-ledger.json`; где лежат неразмеченные языковые прогоны — `evidence/lang-script-split.json`, и во что обойдётся правка — `evidence/lang-fix-cost.json`, каким значением размечать — `evidence/lang-attribute-usage.json` (скрипты — `lang-greek-shape.py`, `lang-attribute-usage.py`) |
 | **Проверять номера строк** | `evidence/locator-recheck.json`, `evidence/row-locator-verification.json` | 31 дословный свидетель перелокализован заново **на `090b890f`**: 31 из 31, провалов 0, номер строки не сместился ни у одного; два locator вне этого корпуса (`C4-06`, `C4-15`) проверены отдельно (§14.8), все числовые locator перечитаны в живом клоне (`evidence/row-line-verification.json`, §14.9) |
-| **Проверять мою надёжность** | `CORRECTIONS.md` | 20 случаев, когда утверждение пакета было неверным и заменено: что, в какой ревизии, чем проверено |
-| **Брать правку кода** | `patches/` | `git apply --check` чисто на продукте `65cea73f`; маркеров **16** в четырёх файлах → **0**, причём **13** остаются в мёртвом дубле `spravochnik.mdx` (C4-22, решает владелец) |
+| **Проверять мою надёжность** | `CORRECTIONS.md` | **47** случаев, когда утверждение пакета было неверным; 37 из них — про упаковку собственного вывода и заменено: что, в какой ревизии, чем проверено |
+| **Брать правку кода** | `patches/` | `git apply --check` чисто на продукте `dba5733`; `reader-notes.patch` снимает две пометы; маркеров **16** в четырёх файлах → **0**, причём **13** остаются в мёртвом дубле `spravochnik.mdx` (C4-22, решает владелец) |
 
 ## Чего я не утверждаю
 
@@ -47,14 +47,16 @@ python3 evidence/test-gates.py          # доказательство, что �
 
 §5 — проза, её сверяю я. Отчёт и `evidence/` связаны гейтами, прозаические формулировки — нет. Это записано в §14 и не спрятано.
 
-## Состояние на 2026-12-02 (ревизия 50)
+## Состояние на сдаче (ревизия 109)
 
 | поле | значение |
 |---|---|
-| HEAD ветки | см. последнюю строку журнала ревизий в `REPORT.md`; здесь число не дублируется, чтобы не устаревать |
-| файлов в пакете | **68**, все внутри каталога агента; `/compare` против `main` показывает те же 68, потому что пакет целиком новый |
-| ahead / behind `main` | 98 / **185** (измерено на `7f5148af`, `evidence/branch-position.json`) |
-| локальные гейты | self-check **PASS**, validate **PASS**, structure **PASS**, admission **PASS** |
-| CI | на `0ccd8b9` оба прогона **success**; на `5ffe67c` прогоны **созданы и стоят в очереди** (раннеры заняты). Предыдущие коммиты отменялись собственной серией пушей через `concurrency: cancel-in-progress` — это не провал и не отсутствие событий |
+| HEAD ветки | `c22fb50` + ревизия 109 (см. журнал ревизий в `REPORT.md`) |
+| файлов в пакете | **68**, все внутри каталога агента |
+| проверяемый продукт | **`dba5733`** (8-й чекпойнт дрейфа) |
+| ahead / behind `main` | **120 / 260** (GitHub compare `main...ветка`, `evidence/branch-position.json`) |
+| локальные гейты | self-check **PASS**, `test-gates` **48/48**, validate **PASS**, structure **PASS** |
+| CI | на `c22fb50` оба прогона **success** |
+| воспроизведение | `python3 evidence/reproduce.py <клон> dba5733` → «всё воспроизведено» |
 
-Последняя строка важна для приёмки: `mergeStateStatus` PR = `BLOCKED` именно потому, что на текущем head нет прогонов. Пока Actions не создаст их, «зелёный CI» на HEAD утверждать нельзя — можно утверждать только локальные гейты и зелёный прогон на `0ccd8b9`.
+Число ahead/behind меняется с каждым коммитом — перемерять `evidence/branch-position.py`, а не цитировать по памяти. Локальный `git rev-list` в неполном клоне врёт: он даёт 139/8 там, где GitHub считает 120/260.
