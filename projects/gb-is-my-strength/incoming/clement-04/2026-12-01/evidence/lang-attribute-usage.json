@@ -1,0 +1,21 @@
+{
+ "product_main": "4d7e4ee2",
+ "method": "поиск `lang=\"…\"` по исходникам src (astro, mdx, ts, js)",
+ "counts": {
+  "el": 513,
+  "en": 195,
+  "he": 184,
+  "ru": 103,
+  "la": 13,
+  "x-default": 3,
+  "ru-RU": 1
+ },
+ "per_extension": {
+  "astro": 697,
+  "mdx": 312,
+  "js": 3
+ },
+ "greek_convention": "el",
+ "grc_present": false,
+ "consequence": "разметка C4-08 должна идти значением, которое уже принято в проекте (513 раз «el», 0 раз «grc»); иначе правка вводит вторую конвенцию вместо одной"
+}

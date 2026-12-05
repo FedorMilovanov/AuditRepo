@@ -1,0 +1,77 @@
+{
+  "anchor": "385a826ad7e4379192801be6ca06a8468453583f",
+  "method": "runs of Greek (U+0370-03FF, U+1F00-1FFF) or Hebrew (U+0590-05FF) letters, tagged = run sits inside an element carrying lang=\"…\" as computed by this script",
+  "total_runs": 213,
+  "total_tagged": 66,
+  "total_untagged": 147,
+  "routes": [
+    {
+      "route": "/articles/chto-bibliya-nazyvaet-serdcem/",
+      "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+      "runs": 12,
+      "tagged": 12,
+      "untagged": 0
+    },
+    {
+      "route": "/articles/dzhon-gill-chast-4-ekzeget/",
+      "file": "src/components/article-pilots/gill-part4/GillPart4ArticleBody.astro",
+      "runs": 5,
+      "tagged": 2,
+      "untagged": 3
+    },
+    {
+      "route": "/articles/kak-menyaetsya-serdce/",
+      "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+      "runs": 4,
+      "tagged": 4,
+      "untagged": 0
+    },
+    {
+      "route": "/articles/sem-tipov-razlichenie-uchiteley/",
+      "file": "src/content/articles/sem-tipov-razlichenie-uchiteley.mdx",
+      "runs": 3,
+      "tagged": 0,
+      "untagged": 3
+    },
+    {
+      "route": "/articles/serdce-i-telo/",
+      "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+      "runs": 24,
+      "tagged": 23,
+      "untagged": 1
+    },
+    {
+      "route": "/articles/skrytye-idoly-serdca/",
+      "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
+      "runs": 22,
+      "tagged": 21,
+      "untagged": 1
+    },
+    {
+      "route": "/articles/strah-bozhij-rabskij-ili-synovnij/",
+      "file": "src/components/article-pilots/strah-bozhij/StrahBozhijBody.astro",
+      "runs": 2,
+      "tagged": 1,
+      "untagged": 1
+    },
+    {
+      "route": "/hard-texts/duhi-v-temnice-noi-kreshchenie-pobeda/",
+      "file": "src/content/articles/duhi-v-temnice-noi-kreshchenie-pobeda.mdx",
+      "runs": 112,
+      "tagged": 0,
+      "untagged": 112
+    },
+    {
+      "route": "/nagornaya/chast-4/",
+      "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+      "runs": 29,
+      "tagged": 3,
+      "untagged": 26
+    }
+  ],
+  "previous_reading": {
+    "total_runs": 223,
+    "total_untagged": 156,
+    "note": "Two counting rules, both stated: this file now carries the shipped-script rule (213 runs / 147 untagged). The earlier reading (223 / 156) split runs on punctuation and counted single-letter runs; the local differences are listed in REPORT §11.6. Revision 42 makes the script the single source and keeps the older reading here for continuity — it is not an error, it is a different rule, and the report now cites the script figure in the row."
+  }
+}

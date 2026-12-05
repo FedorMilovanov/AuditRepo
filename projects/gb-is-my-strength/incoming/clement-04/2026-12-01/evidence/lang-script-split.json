@@ -1,0 +1,182 @@
+{
+ "product_main": "4d7e4ee2",
+ "method": "то же правило, что в recount-lang-16.py; считается по письменности и по файлу",
+ "rule": "прогон — непрерывная последовательность греческих или еврейских букв (>= 2); размечен — внутри lang=\"...\"",
+ "rows": [
+  {
+   "route": "/hard-texts/duhi-v-temnice-noi-kreshchenie-pobeda/",
+   "file": "src/content/articles/duhi-v-temnice-noi-kreshchenie-pobeda.mdx",
+   "source_kind": "mdx",
+   "untagged_total": 112,
+   "untagged_greek": 112,
+   "untagged_hebrew": 0,
+   "samples": [
+    "ἔπαθεν",
+    "ἀπέθανεν",
+    "ἐν"
+   ]
+  },
+  {
+   "route": "/nagornaya/chast-4/",
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "source_kind": "astro",
+   "untagged_total": 26,
+   "untagged_greek": 26,
+   "untagged_hebrew": 0,
+   "samples": [
+    "κεραία",
+    "Θεόπνευστος",
+    "θεόπνευστος"
+   ]
+  },
+  {
+   "route": "/articles/dzhon-gill-chast-4-ekzeget/",
+   "file": "src/components/article-pilots/gill-part4/GillPart4ArticleBody.astro",
+   "source_kind": "astro",
+   "untagged_total": 3,
+   "untagged_greek": 3,
+   "untagged_hebrew": 0,
+   "samples": [
+    "εἰς",
+    "ἡμᾶς",
+    "κόσμος"
+   ]
+  },
+  {
+   "route": "/articles/sem-tipov-razlichenie-uchiteley/",
+   "file": "src/content/articles/sem-tipov-razlichenie-uchiteley.mdx",
+   "source_kind": "mdx",
+   "untagged_total": 3,
+   "untagged_greek": 3,
+   "untagged_hebrew": 0,
+   "samples": [
+    "μετασχηματίζονται",
+    "μετασχημα",
+    "ίζονται"
+   ]
+  },
+  {
+   "route": "/articles/serdce-i-telo/",
+   "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+   "source_kind": "astro",
+   "untagged_total": 1,
+   "untagged_greek": 1,
+   "untagged_hebrew": 0,
+   "samples": [
+    "λογικός"
+   ]
+  },
+  {
+   "route": "/articles/skrytye-idoly-serdca/",
+   "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
+   "source_kind": "astro",
+   "untagged_total": 1,
+   "untagged_greek": 1,
+   "untagged_hebrew": 0,
+   "samples": [
+    "πλεονεξία"
+   ]
+  },
+  {
+   "route": "/articles/strah-bozhij-rabskij-ili-synovnij/",
+   "file": "src/components/article-pilots/strah-bozhij/StrahBozhijBody.astro",
+   "source_kind": "astro",
+   "untagged_total": 1,
+   "untagged_greek": 0,
+   "untagged_hebrew": 1,
+   "samples": [
+    "יִרְאָה"
+   ]
+  },
+  {
+   "route": "/articles/chto-bibliya-nazyvaet-serdcem/",
+   "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+   "source_kind": "astro",
+   "untagged_total": 0,
+   "untagged_greek": 0,
+   "untagged_hebrew": 0,
+   "samples": []
+  },
+  {
+   "route": "/articles/kak-menyaetsya-serdce/",
+   "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+   "source_kind": "astro",
+   "untagged_total": 0,
+   "untagged_greek": 0,
+   "untagged_hebrew": 0,
+   "samples": []
+  },
+  {
+   "route": "/articles/lot-i-sodom/",
+   "file": "src/components/article-pilots/lot/LotArticleBody.astro",
+   "source_kind": "astro",
+   "untagged_total": 0,
+   "untagged_greek": 0,
+   "untagged_hebrew": 0,
+   "samples": []
+  },
+  {
+   "route": "/articles/otreklis-ot-hrista-istoriya-cerkvi/",
+   "file": "src/content/articles/otreklis-ot-hrista-istoriya-cerkvi.mdx",
+   "source_kind": "mdx",
+   "untagged_total": 0,
+   "untagged_greek": 0,
+   "untagged_hebrew": 0,
+   "samples": []
+  },
+  {
+   "route": "/articles/podrostok-za-kadrom-dvoynaya-zhizn/",
+   "file": "src/content/articles/podrostok-za-kadrom-dvoynaya-zhizn.mdx",
+   "source_kind": "mdx",
+   "untagged_total": 0,
+   "untagged_greek": 0,
+   "untagged_hebrew": 0,
+   "samples": []
+  },
+  {
+   "route": "/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti/",
+   "file": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+   "source_kind": "mdx",
+   "untagged_total": 0,
+   "untagged_greek": 0,
+   "untagged_hebrew": 0,
+   "samples": []
+  },
+  {
+   "route": "/baptisty-rossii/iniciativnaya-gruppa/",
+   "file": "src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaBody.astro",
+   "source_kind": "astro",
+   "untagged_total": 0,
+   "untagged_greek": 0,
+   "untagged_hebrew": 0,
+   "samples": []
+  },
+  {
+   "route": "/baptisty-rossii/spravochnik/",
+   "file": "src/components/baptisty-rossii/BaptistyRossiiSpravochnikBody.astro",
+   "source_kind": "astro",
+   "untagged_total": 0,
+   "untagged_greek": 0,
+   "untagged_hebrew": 0,
+   "samples": []
+  },
+  {
+   "route": "/journal/dossiers/g3/",
+   "file": "src/components/journal/G3Dossier.astro",
+   "source_kind": "astro",
+   "untagged_total": 0,
+   "untagged_greek": 0,
+   "untagged_hebrew": 0,
+   "samples": []
+  }
+ ],
+ "totals": {
+  "untagged": 147,
+  "untagged_greek": 146,
+  "untagged_hebrew": 1,
+  "routes_with_untagged": 7,
+  "top_two_share": "138 из 147 (94%)"
+ },
+ "disagreements_with_census": [],
+ "what_this_changes": "находка не рассыпана по 16 маршрутам: два файла держат 138 из 147. Правка начинается с них, а не с «переписать 147 греческих фрагментов»"
+}
