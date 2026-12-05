@@ -1,5 +1,7 @@
 # PROBIT — Milovi Cake intake index, 2026-12-02
 
+> **MAX integration boundary (2026-12-05):** W20–22 are historical witnesses, not three current defects. W20 confirms a native date-widget/hint contradiction in one renderer only; `buildMessage()` consumes ISO YYYY-MM-DD values and compares ISO Moscow dates. Day-first JS and wrong-date delivery are not established; missing element-specific `lang` is not a defect when document language is inherited. W21: current source at `f991a29f` retains unconditional eager poster delivery; historical network bytes are not a fresh measurement, and media on the two `<source>` elements alone can still fetch JPEG fallback. Preserve mobile LCP and verify actual requests. W22 catalog integrity and W19 offline route identity were repaired by Product #207/#208 and retired in [current closure ledger](../../verified/CLOSURE_LEDGER.md) after exact release QA. Theme, capacity and progressive enhancement are already tracked by [MASTER](../../verified/MASTER_BUG_MATRIX.md); guest-model semantics require owner context, not a unilateral numeric change. Lab LCP passing is not field or strict repeated-budget closure. Original evidence and index rows are retained below.
+
 Anchor `Milovi_Cake@025b9b24` (= live `release.json`) unless a file states otherwise. One row per
 artefact, in the order the waves ran. Everything here is evidence; **nothing here is a MASTER row** —
 `verified/MASTER_BUG_MATRIX.md` and `WORK_QUEUE.md` were not edited by this agent.

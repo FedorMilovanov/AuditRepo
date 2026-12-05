@@ -1,0 +1,266 @@
+{
+ "probe": "wave22-smooth",
+ "base": "http://localhost:8080",
+ "vp": "390x844",
+ "note": "consent wall open (clean context, no addInitScript); lock flag verified around every read",
+ "rows": [
+  {
+   "path": "/certificates/",
+   "reads": [
+    {
+     "waitMs": 0,
+     "before": 0,
+     "synchronousRead": 0,
+     "afterWait": 0,
+     "lockedAfter": true,
+     "htmlSb": "smooth"
+    },
+    {
+     "waitMs": 120,
+     "before": 0,
+     "synchronousRead": 0,
+     "afterWait": 148,
+     "lockedAfter": true,
+     "htmlSb": "smooth"
+    },
+    {
+     "waitMs": 400,
+     "before": 0,
+     "synchronousRead": 0,
+     "afterWait": 500,
+     "lockedAfter": true,
+     "htmlSb": "smooth"
+    },
+    {
+     "waitMs": 1200,
+     "before": 0,
+     "synchronousRead": 0,
+     "afterWait": 500,
+     "lockedAfter": true,
+     "htmlSb": "smooth"
+    }
+   ],
+   "before": {
+    "sb": "smooth",
+    "oy": "visible",
+    "ox": "visible",
+    "bodyOy": "hidden",
+    "locked": true,
+    "y": 0,
+    "docH": 4112,
+    "reduced": false
+   },
+   "after": {
+    "sb": "smooth",
+    "oy": "visible",
+    "ox": "visible",
+    "bodyOy": "hidden",
+    "locked": true,
+    "y": 0,
+    "docH": 4112,
+    "reduced": false
+   }
+  },
+  {
+   "path": "/",
+   "reads": [
+    {
+     "waitMs": 0,
+     "before": 0,
+     "synchronousRead": 500,
+     "afterWait": 500,
+     "lockedAfter": true,
+     "htmlSb": "auto"
+    },
+    {
+     "waitMs": 120,
+     "before": 0,
+     "synchronousRead": 500,
+     "afterWait": 500,
+     "lockedAfter": true,
+     "htmlSb": "auto"
+    },
+    {
+     "waitMs": 400,
+     "before": 0,
+     "synchronousRead": 500,
+     "afterWait": 500,
+     "lockedAfter": true,
+     "htmlSb": "auto"
+    },
+    {
+     "waitMs": 1200,
+     "before": 0,
+     "synchronousRead": 500,
+     "afterWait": 500,
+     "lockedAfter": true,
+     "htmlSb": "auto"
+    }
+   ],
+   "before": {
+    "sb": "auto",
+    "oy": "visible",
+    "ox": "clip",
+    "bodyOy": "hidden",
+    "locked": true,
+    "y": 0,
+    "docH": 12039,
+    "reduced": false
+   },
+   "after": {
+    "sb": "auto",
+    "oy": "visible",
+    "ox": "clip",
+    "bodyOy": "hidden",
+    "locked": true,
+    "y": 0,
+    "docH": 12708,
+    "reduced": false
+   }
+  },
+  {
+   "path": "/otzyvy/",
+   "reads": [
+    {
+     "waitMs": 0,
+     "before": 0,
+     "synchronousRead": 500,
+     "afterWait": 500,
+     "lockedAfter": true,
+     "htmlSb": "auto"
+    },
+    {
+     "waitMs": 120,
+     "before": 0,
+     "synchronousRead": 500,
+     "afterWait": 500,
+     "lockedAfter": true,
+     "htmlSb": "auto"
+    },
+    {
+     "waitMs": 400,
+     "before": 0,
+     "synchronousRead": 500,
+     "afterWait": 500,
+     "lockedAfter": true,
+     "htmlSb": "auto"
+    },
+    {
+     "waitMs": 1200,
+     "before": 0,
+     "synchronousRead": 500,
+     "afterWait": 500,
+     "lockedAfter": true,
+     "htmlSb": "auto"
+    }
+   ],
+   "before": {
+    "sb": "auto",
+    "oy": "auto",
+    "ox": "hidden",
+    "bodyOy": "hidden",
+    "locked": true,
+    "y": 0,
+    "docH": 5664,
+    "reduced": false
+   },
+   "after": {
+    "sb": "auto",
+    "oy": "auto",
+    "ox": "hidden",
+    "bodyOy": "hidden",
+    "locked": true,
+    "y": 0,
+    "docH": 5664,
+    "reduced": false
+   }
+  },
+  {
+   "path": "/gallery/",
+   "reads": [
+    {
+     "waitMs": 0,
+     "before": 0,
+     "synchronousRead": 500,
+     "afterWait": 500,
+     "lockedAfter": true,
+     "htmlSb": "auto"
+    },
+    {
+     "waitMs": 120,
+     "before": 0,
+     "synchronousRead": 500,
+     "afterWait": 500,
+     "lockedAfter": true,
+     "htmlSb": "auto"
+    },
+    {
+     "waitMs": 400,
+     "before": 0,
+     "synchronousRead": 500,
+     "afterWait": 500,
+     "lockedAfter": true,
+     "htmlSb": "auto"
+    },
+    {
+     "waitMs": 1200,
+     "before": 0,
+     "synchronousRead": 500,
+     "afterWait": 500,
+     "lockedAfter": true,
+     "htmlSb": "auto"
+    }
+   ],
+   "before": {
+    "sb": "auto",
+    "oy": "visible",
+    "ox": "visible",
+    "bodyOy": "hidden",
+    "locked": true,
+    "y": 0,
+    "docH": 6443,
+    "reduced": false
+   },
+   "after": {
+    "sb": "auto",
+    "oy": "visible",
+    "ox": "visible",
+    "bodyOy": "hidden",
+    "locked": true,
+    "y": 0,
+    "docH": 6443,
+    "reduced": false
+   }
+  }
+ ],
+ "summary": [
+  {
+   "path": "/certificates/",
+   "htmlScrollBehavior": "smooth",
+   "syncReadAt0ms": 0,
+   "after1200ms": 500,
+   "lockedThroughout": true
+  },
+  {
+   "path": "/",
+   "htmlScrollBehavior": "auto",
+   "syncReadAt0ms": 500,
+   "after1200ms": 500,
+   "lockedThroughout": true
+  },
+  {
+   "path": "/otzyvy/",
+   "htmlScrollBehavior": "auto",
+   "syncReadAt0ms": 500,
+   "after1200ms": 500,
+   "lockedThroughout": true
+  },
+  {
+   "path": "/gallery/",
+   "htmlScrollBehavior": "auto",
+   "syncReadAt0ms": 500,
+   "after1200ms": 500,
+   "lockedThroughout": true
+  }
+ ]
+}

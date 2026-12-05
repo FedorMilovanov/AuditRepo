@@ -1,0 +1,1206 @@
+{
+ "probe": "wave22-ablate",
+ "base": "http://localhost:8080",
+ "vp": "390x844",
+ "note": "consent wall open (fresh context, no addInitScript); every cell verifies the lock flag; document rewrites are served from the harness via page.route+fulfill, no product file touched",
+ "rows": [
+  {
+   "path": "/prigorody/",
+   "expect": "BLOCKED",
+   "cells": [
+    {
+     "label": "A baseline (as shipped)",
+     "stateBefore": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 4,
+      "mainKidsCVauto": 0,
+      "htmlInline": "background:#f5f0e8;color-scheme:light",
+      "bodyInline": "background:var(--cream,#f5f0e8)",
+      "docH": 2709,
+      "locked": true
+     },
+     "wheelDelta": 0,
+     "touchTapDelta": 0,
+     "pageDownDelta": 612,
+     "stateAfter": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 4,
+      "mainKidsCVauto": 0,
+      "htmlInline": "background:#f5f0e8;color-scheme:light",
+      "bodyInline": "background:var(--cream,#f5f0e8)",
+      "docH": 2709,
+      "locked": false
+     },
+     "lockedBefore": true,
+     "lockedAfter": false,
+     "tapBefore": 0
+    },
+    {
+     "label": "B class mc-fast-init REMOVED",
+     "stateBefore": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 4,
+      "mainKidsCVauto": 0,
+      "htmlInline": "background:#f5f0e8;color-scheme:light",
+      "bodyInline": "background:var(--cream,#f5f0e8)",
+      "docH": 2709,
+      "locked": false
+     },
+     "wheelDelta": 600,
+     "touchTapDelta": 0,
+     "pageDownDelta": 598,
+     "stateAfter": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 36,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 11514,
+      "locked": false
+     },
+     "lockedBefore": false,
+     "lockedAfter": false,
+     "tapBefore": 0
+    },
+    {
+     "label": "C class mc-fast-init ADDED",
+     "stateBefore": {
+      "htmlClass": "mc-mobile-app mc-fast-init",
+      "fastInit": true,
+      "fastInitStyleEl": true,
+      "mainKids": 36,
+      "mainKidsCVauto": 23,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 14926,
+      "locked": false
+     },
+     "wheelDelta": 600,
+     "touchTapDelta": 0,
+     "pageDownDelta": 598,
+     "stateAfter": {
+      "htmlClass": "mc-mobile-app mc-fast-init",
+      "fastInit": true,
+      "fastInitStyleEl": true,
+      "mainKids": 36,
+      "mainKidsCVauto": 23,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 15318,
+      "locked": false
+     },
+     "lockedBefore": false,
+     "lockedAfter": false,
+     "tapBefore": 0
+    },
+    {
+     "label": "C2 class ADDED, #mc-fast-init-css style element REMOVED",
+     "stateBefore": {
+      "htmlClass": "mc-mobile-app mc-fast-init",
+      "fastInit": true,
+      "fastInitStyleEl": false,
+      "mainKids": 36,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 11514,
+      "locked": false
+     },
+     "wheelDelta": 600,
+     "touchTapDelta": 0,
+     "pageDownDelta": 598,
+     "stateAfter": {
+      "htmlClass": "mc-mobile-app mc-fast-init",
+      "fastInit": true,
+      "fastInitStyleEl": false,
+      "mainKids": 36,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 11514,
+      "locked": false
+     },
+     "lockedBefore": false,
+     "lockedAfter": false,
+     "tapBefore": 0
+    },
+    {
+     "label": "D0 rewrite CONTROL (byte-identical fulfil)",
+     "stateBefore": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 4,
+      "mainKidsCVauto": 0,
+      "htmlInline": "background:#f5f0e8;color-scheme:light",
+      "bodyInline": "background:var(--cream,#f5f0e8)",
+      "docH": 2709,
+      "locked": true
+     },
+     "wheelDelta": 0,
+     "touchTapDelta": 0,
+     "pageDownDelta": 612,
+     "stateAfter": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 4,
+      "mainKidsCVauto": 0,
+      "htmlInline": "background:#f5f0e8;color-scheme:light",
+      "bodyInline": "background:var(--cream,#f5f0e8)",
+      "docH": 2709,
+      "locked": false
+     },
+     "lockedBefore": true,
+     "lockedAfter": false,
+     "tapBefore": 0,
+     "served": {
+      "origBytes": 24071,
+      "servedBytes": 24071,
+      "changed": false,
+      "stillHasWheelListener": true,
+      "stillHasFastInitStyle": true
+     }
+    },
+    {
+     "label": "D1 the two inline listeners deleted",
+     "stateBefore": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 4,
+      "mainKidsCVauto": 0,
+      "htmlInline": "background:#f5f0e8;color-scheme:light",
+      "bodyInline": "background:var(--cream,#f5f0e8)",
+      "docH": 2709,
+      "locked": true
+     },
+     "wheelDelta": 0,
+     "touchTapDelta": 0,
+     "pageDownDelta": 612,
+     "stateAfter": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 4,
+      "mainKidsCVauto": 0,
+      "htmlInline": "background:#f5f0e8;color-scheme:light",
+      "bodyInline": "background:var(--cream,#f5f0e8)",
+      "docH": 2709,
+      "locked": false
+     },
+     "lockedBefore": true,
+     "lockedAfter": false,
+     "tapBefore": 0,
+     "served": {
+      "origBytes": 24071,
+      "servedBytes": 23918,
+      "changed": true,
+      "stillHasWheelListener": false,
+      "stillHasFastInitStyle": true
+     }
+    },
+    {
+     "label": "D2 the whole mc-fast-init block deleted",
+     "stateBefore": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": false,
+      "mainKids": 4,
+      "mainKidsCVauto": 0,
+      "htmlInline": "background:#f5f0e8;color-scheme:light",
+      "bodyInline": "background:var(--cream,#f5f0e8)",
+      "docH": 2709,
+      "locked": true
+     },
+     "wheelDelta": 0,
+     "touchTapDelta": 0,
+     "pageDownDelta": 612,
+     "stateAfter": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": false,
+      "mainKids": 4,
+      "mainKidsCVauto": 0,
+      "htmlInline": "background:#f5f0e8;color-scheme:light",
+      "bodyInline": "background:var(--cream,#f5f0e8)",
+      "docH": 2709,
+      "locked": false
+     },
+     "lockedBefore": true,
+     "lockedAfter": false,
+     "tapBefore": 0,
+     "served": {
+      "origBytes": 24071,
+      "servedBytes": 22799,
+      "changed": true,
+      "stillHasWheelListener": false,
+      "stillHasFastInitStyle": false
+     }
+    }
+   ]
+  },
+  {
+   "path": "/prigorody/murino/",
+   "expect": "FREE",
+   "cells": [
+    {
+     "label": "A baseline (as shipped)",
+     "stateBefore": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 36,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 11427,
+      "locked": true
+     },
+     "wheelDelta": 600,
+     "touchTapDelta": 0,
+     "pageDownDelta": 598,
+     "stateAfter": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 36,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 11427,
+      "locked": false
+     },
+     "lockedBefore": true,
+     "lockedAfter": false,
+     "tapBefore": 0
+    },
+    {
+     "label": "B class mc-fast-init REMOVED",
+     "stateBefore": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 36,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 11427,
+      "locked": false
+     },
+     "wheelDelta": 600,
+     "touchTapDelta": 0,
+     "pageDownDelta": 598,
+     "stateAfter": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 36,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 11427,
+      "locked": false
+     },
+     "lockedBefore": false,
+     "lockedAfter": false,
+     "tapBefore": 0
+    },
+    {
+     "label": "C class mc-fast-init ADDED",
+     "stateBefore": {
+      "htmlClass": "mc-mobile-app mc-fast-init",
+      "fastInit": true,
+      "fastInitStyleEl": true,
+      "mainKids": 36,
+      "mainKidsCVauto": 23,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 14875,
+      "locked": false
+     },
+     "wheelDelta": 600,
+     "touchTapDelta": 0,
+     "pageDownDelta": 598,
+     "stateAfter": {
+      "htmlClass": "mc-mobile-app mc-fast-init",
+      "fastInit": true,
+      "fastInitStyleEl": true,
+      "mainKids": 36,
+      "mainKidsCVauto": 23,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 15266,
+      "locked": false
+     },
+     "lockedBefore": false,
+     "lockedAfter": false,
+     "tapBefore": 0
+    },
+    {
+     "label": "C2 class ADDED, #mc-fast-init-css style element REMOVED",
+     "stateBefore": {
+      "htmlClass": "mc-mobile-app mc-fast-init",
+      "fastInit": true,
+      "fastInitStyleEl": false,
+      "mainKids": 36,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 11427,
+      "locked": false
+     },
+     "wheelDelta": 600,
+     "touchTapDelta": 0,
+     "pageDownDelta": 598,
+     "stateAfter": {
+      "htmlClass": "mc-mobile-app mc-fast-init",
+      "fastInit": true,
+      "fastInitStyleEl": false,
+      "mainKids": 36,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 11427,
+      "locked": false
+     },
+     "lockedBefore": false,
+     "lockedAfter": false,
+     "tapBefore": 0
+    },
+    {
+     "label": "D0 rewrite CONTROL (byte-identical fulfil)",
+     "stateBefore": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 36,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 11427,
+      "locked": true
+     },
+     "wheelDelta": 600,
+     "touchTapDelta": 0,
+     "pageDownDelta": 598,
+     "stateAfter": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 36,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 11427,
+      "locked": false
+     },
+     "lockedBefore": true,
+     "lockedAfter": false,
+     "tapBefore": 0,
+     "served": {
+      "origBytes": 113713,
+      "servedBytes": 113713,
+      "changed": false,
+      "stillHasWheelListener": true,
+      "stillHasFastInitStyle": true
+     }
+    },
+    {
+     "label": "D1 the two inline listeners deleted",
+     "stateBefore": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 36,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 11427,
+      "locked": true
+     },
+     "wheelDelta": 600,
+     "touchTapDelta": 0,
+     "pageDownDelta": 598,
+     "stateAfter": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 36,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 11427,
+      "locked": false
+     },
+     "lockedBefore": true,
+     "lockedAfter": false,
+     "tapBefore": 0,
+     "served": {
+      "origBytes": 113713,
+      "servedBytes": 113560,
+      "changed": true,
+      "stillHasWheelListener": false,
+      "stillHasFastInitStyle": true
+     }
+    },
+    {
+     "label": "D2 the whole mc-fast-init block deleted",
+     "stateBefore": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": false,
+      "mainKids": 36,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 11427,
+      "locked": true
+     },
+     "wheelDelta": 600,
+     "touchTapDelta": 0,
+     "pageDownDelta": 598,
+     "stateAfter": {
+      "htmlClass": "mc-mobile-app",
+      "fastInit": false,
+      "fastInitStyleEl": false,
+      "mainKids": 36,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "--mc-dock-h: 95px;",
+      "docH": 11427,
+      "locked": false
+     },
+     "lockedBefore": true,
+     "lockedAfter": false,
+     "tapBefore": 0,
+     "served": {
+      "origBytes": 113713,
+      "servedBytes": 112441,
+      "changed": true,
+      "stillHasWheelListener": false,
+      "stillHasFastInitStyle": false
+     }
+    }
+   ]
+  },
+  {
+   "path": "/gallery/",
+   "expect": "BLOCKED",
+   "cells": [
+    {
+     "label": "A baseline (as shipped)",
+     "stateBefore": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 3,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 6443,
+      "locked": true
+     },
+     "wheelDelta": 0,
+     "touchTapDelta": 0,
+     "pageDownDelta": 0,
+     "stateAfter": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 3,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 6443,
+      "locked": true
+     },
+     "lockedBefore": true,
+     "lockedAfter": true,
+     "tapBefore": 0
+    },
+    {
+     "label": "B class mc-fast-init REMOVED",
+     "stateBefore": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 3,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 6443,
+      "locked": true
+     },
+     "wheelDelta": 0,
+     "touchTapDelta": 0,
+     "pageDownDelta": 0,
+     "stateAfter": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 3,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 6443,
+      "locked": true
+     },
+     "lockedBefore": true,
+     "lockedAfter": true,
+     "tapBefore": 0
+    },
+    {
+     "label": "C class mc-fast-init ADDED",
+     "stateBefore": {
+      "htmlClass": "mc-fast-init",
+      "fastInit": true,
+      "fastInitStyleEl": true,
+      "mainKids": 3,
+      "mainKidsCVauto": 3,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 6443,
+      "locked": true
+     },
+     "wheelDelta": 0,
+     "touchTapDelta": 0,
+     "pageDownDelta": 0,
+     "stateAfter": {
+      "htmlClass": "mc-fast-init",
+      "fastInit": true,
+      "fastInitStyleEl": true,
+      "mainKids": 3,
+      "mainKidsCVauto": 3,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 6443,
+      "locked": true
+     },
+     "lockedBefore": true,
+     "lockedAfter": true,
+     "tapBefore": 0
+    },
+    {
+     "label": "C2 class ADDED, #mc-fast-init-css style element REMOVED",
+     "stateBefore": {
+      "htmlClass": "mc-fast-init",
+      "fastInit": true,
+      "fastInitStyleEl": false,
+      "mainKids": 3,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 6443,
+      "locked": true
+     },
+     "wheelDelta": 0,
+     "touchTapDelta": 0,
+     "pageDownDelta": 0,
+     "stateAfter": {
+      "htmlClass": "mc-fast-init",
+      "fastInit": true,
+      "fastInitStyleEl": false,
+      "mainKids": 3,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 6443,
+      "locked": true
+     },
+     "lockedBefore": true,
+     "lockedAfter": true,
+     "tapBefore": 0
+    },
+    {
+     "label": "D0 rewrite CONTROL (byte-identical fulfil)",
+     "stateBefore": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 3,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 6443,
+      "locked": true
+     },
+     "wheelDelta": 0,
+     "touchTapDelta": 0,
+     "pageDownDelta": 0,
+     "stateAfter": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 3,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 6443,
+      "locked": true
+     },
+     "lockedBefore": true,
+     "lockedAfter": true,
+     "tapBefore": 0,
+     "served": {
+      "origBytes": 25616,
+      "servedBytes": 25616,
+      "changed": false,
+      "stillHasWheelListener": true,
+      "stillHasFastInitStyle": true
+     }
+    },
+    {
+     "label": "D1 the two inline listeners deleted",
+     "stateBefore": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 3,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 6443,
+      "locked": true
+     },
+     "wheelDelta": 0,
+     "touchTapDelta": 0,
+     "pageDownDelta": 0,
+     "stateAfter": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 3,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 6443,
+      "locked": true
+     },
+     "lockedBefore": true,
+     "lockedAfter": true,
+     "tapBefore": 0,
+     "served": {
+      "origBytes": 25616,
+      "servedBytes": 25463,
+      "changed": true,
+      "stillHasWheelListener": false,
+      "stillHasFastInitStyle": true
+     }
+    },
+    {
+     "label": "D2 the whole mc-fast-init block deleted",
+     "stateBefore": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": false,
+      "mainKids": 3,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 6443,
+      "locked": true
+     },
+     "wheelDelta": 0,
+     "touchTapDelta": 0,
+     "pageDownDelta": 0,
+     "stateAfter": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": false,
+      "mainKids": 3,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 6443,
+      "locked": true
+     },
+     "lockedBefore": true,
+     "lockedAfter": true,
+     "tapBefore": 0,
+     "served": {
+      "origBytes": 25616,
+      "servedBytes": 24344,
+      "changed": true,
+      "stillHasWheelListener": false,
+      "stillHasFastInitStyle": false
+     }
+    }
+   ]
+  },
+  {
+   "path": "/otzyvy/",
+   "expect": "FREE",
+   "cells": [
+    {
+     "label": "A baseline (as shipped)",
+     "stateBefore": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 7,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 5664,
+      "locked": true
+     },
+     "wheelDelta": 600,
+     "touchTapDelta": 0,
+     "pageDownDelta": 738,
+     "stateAfter": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 7,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 5664,
+      "locked": true
+     },
+     "lockedBefore": true,
+     "lockedAfter": true,
+     "tapBefore": 0
+    },
+    {
+     "label": "B class mc-fast-init REMOVED",
+     "stateBefore": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 7,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 5664,
+      "locked": true
+     },
+     "wheelDelta": 600,
+     "touchTapDelta": 0,
+     "pageDownDelta": 738,
+     "stateAfter": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 7,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 5664,
+      "locked": true
+     },
+     "lockedBefore": true,
+     "lockedAfter": true,
+     "tapBefore": 0
+    },
+    {
+     "label": "C class mc-fast-init ADDED",
+     "stateBefore": {
+      "htmlClass": "mc-fast-init",
+      "fastInit": true,
+      "fastInitStyleEl": true,
+      "mainKids": 7,
+      "mainKidsCVauto": 7,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 8237,
+      "locked": true
+     },
+     "wheelDelta": 600,
+     "touchTapDelta": 0,
+     "pageDownDelta": 738,
+     "stateAfter": {
+      "htmlClass": "mc-fast-init",
+      "fastInit": true,
+      "fastInitStyleEl": true,
+      "mainKids": 7,
+      "mainKidsCVauto": 7,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 8237,
+      "locked": true
+     },
+     "lockedBefore": true,
+     "lockedAfter": true,
+     "tapBefore": 0
+    },
+    {
+     "label": "C2 class ADDED, #mc-fast-init-css style element REMOVED",
+     "stateBefore": {
+      "htmlClass": "mc-fast-init",
+      "fastInit": true,
+      "fastInitStyleEl": false,
+      "mainKids": 7,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 5664,
+      "locked": true
+     },
+     "wheelDelta": 600,
+     "touchTapDelta": 0,
+     "pageDownDelta": 738,
+     "stateAfter": {
+      "htmlClass": "mc-fast-init",
+      "fastInit": true,
+      "fastInitStyleEl": false,
+      "mainKids": 7,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 5664,
+      "locked": true
+     },
+     "lockedBefore": true,
+     "lockedAfter": true,
+     "tapBefore": 0
+    },
+    {
+     "label": "D0 rewrite CONTROL (byte-identical fulfil)",
+     "stateBefore": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 7,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 5664,
+      "locked": true
+     },
+     "wheelDelta": 600,
+     "touchTapDelta": 0,
+     "pageDownDelta": 738,
+     "stateAfter": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 7,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 5664,
+      "locked": true
+     },
+     "lockedBefore": true,
+     "lockedAfter": true,
+     "tapBefore": 0,
+     "served": {
+      "origBytes": 17445,
+      "servedBytes": 17445,
+      "changed": false,
+      "stillHasWheelListener": true,
+      "stillHasFastInitStyle": true
+     }
+    },
+    {
+     "label": "D1 the two inline listeners deleted",
+     "stateBefore": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 7,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 5664,
+      "locked": true
+     },
+     "wheelDelta": 600,
+     "touchTapDelta": 0,
+     "pageDownDelta": 738,
+     "stateAfter": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": true,
+      "mainKids": 7,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 5664,
+      "locked": true
+     },
+     "lockedBefore": true,
+     "lockedAfter": true,
+     "tapBefore": 0,
+     "served": {
+      "origBytes": 17445,
+      "servedBytes": 17292,
+      "changed": true,
+      "stillHasWheelListener": false,
+      "stillHasFastInitStyle": true
+     }
+    },
+    {
+     "label": "D2 the whole mc-fast-init block deleted",
+     "stateBefore": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": false,
+      "mainKids": 7,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 5664,
+      "locked": true
+     },
+     "wheelDelta": 600,
+     "touchTapDelta": 0,
+     "pageDownDelta": 738,
+     "stateAfter": {
+      "htmlClass": "",
+      "fastInit": false,
+      "fastInitStyleEl": false,
+      "mainKids": 7,
+      "mainKidsCVauto": 0,
+      "htmlInline": "",
+      "bodyInline": "",
+      "docH": 5664,
+      "locked": true
+     },
+     "lockedBefore": true,
+     "lockedAfter": true,
+     "tapBefore": 0,
+     "served": {
+      "origBytes": 17445,
+      "servedBytes": 16173,
+      "changed": true,
+      "stillHasWheelListener": false,
+      "stillHasFastInitStyle": false
+     }
+    }
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "path": "/prigorody/",
+   "expect": "BLOCKED",
+   "cells": [
+    {
+     "label": "A baseline (as shipped)",
+     "wheel": 0,
+     "pageDown": 612,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    },
+    {
+     "label": "B class mc-fast-init REMOVED",
+     "wheel": 600,
+     "pageDown": 598,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    },
+    {
+     "label": "C class mc-fast-init ADDED",
+     "wheel": 600,
+     "pageDown": 598,
+     "fastInitAtMeasure": true,
+     "cvAuto": 23
+    },
+    {
+     "label": "C2 class ADDED, #mc-fast-init-css style element REMOVED",
+     "wheel": 600,
+     "pageDown": 598,
+     "fastInitAtMeasure": true,
+     "cvAuto": 0
+    },
+    {
+     "label": "D0 rewrite CONTROL (byte-identical fulfil)",
+     "wheel": 0,
+     "pageDown": 612,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    },
+    {
+     "label": "D1 the two inline listeners deleted",
+     "wheel": 0,
+     "pageDown": 612,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    },
+    {
+     "label": "D2 the whole mc-fast-init block deleted",
+     "wheel": 0,
+     "pageDown": 612,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    }
+   ]
+  },
+  {
+   "path": "/prigorody/murino/",
+   "expect": "FREE",
+   "cells": [
+    {
+     "label": "A baseline (as shipped)",
+     "wheel": 600,
+     "pageDown": 598,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    },
+    {
+     "label": "B class mc-fast-init REMOVED",
+     "wheel": 600,
+     "pageDown": 598,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    },
+    {
+     "label": "C class mc-fast-init ADDED",
+     "wheel": 600,
+     "pageDown": 598,
+     "fastInitAtMeasure": true,
+     "cvAuto": 23
+    },
+    {
+     "label": "C2 class ADDED, #mc-fast-init-css style element REMOVED",
+     "wheel": 600,
+     "pageDown": 598,
+     "fastInitAtMeasure": true,
+     "cvAuto": 0
+    },
+    {
+     "label": "D0 rewrite CONTROL (byte-identical fulfil)",
+     "wheel": 600,
+     "pageDown": 598,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    },
+    {
+     "label": "D1 the two inline listeners deleted",
+     "wheel": 600,
+     "pageDown": 598,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    },
+    {
+     "label": "D2 the whole mc-fast-init block deleted",
+     "wheel": 600,
+     "pageDown": 598,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    }
+   ]
+  },
+  {
+   "path": "/gallery/",
+   "expect": "BLOCKED",
+   "cells": [
+    {
+     "label": "A baseline (as shipped)",
+     "wheel": 0,
+     "pageDown": 0,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    },
+    {
+     "label": "B class mc-fast-init REMOVED",
+     "wheel": 0,
+     "pageDown": 0,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    },
+    {
+     "label": "C class mc-fast-init ADDED",
+     "wheel": 0,
+     "pageDown": 0,
+     "fastInitAtMeasure": true,
+     "cvAuto": 3
+    },
+    {
+     "label": "C2 class ADDED, #mc-fast-init-css style element REMOVED",
+     "wheel": 0,
+     "pageDown": 0,
+     "fastInitAtMeasure": true,
+     "cvAuto": 0
+    },
+    {
+     "label": "D0 rewrite CONTROL (byte-identical fulfil)",
+     "wheel": 0,
+     "pageDown": 0,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    },
+    {
+     "label": "D1 the two inline listeners deleted",
+     "wheel": 0,
+     "pageDown": 0,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    },
+    {
+     "label": "D2 the whole mc-fast-init block deleted",
+     "wheel": 0,
+     "pageDown": 0,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    }
+   ]
+  },
+  {
+   "path": "/otzyvy/",
+   "expect": "FREE",
+   "cells": [
+    {
+     "label": "A baseline (as shipped)",
+     "wheel": 600,
+     "pageDown": 738,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    },
+    {
+     "label": "B class mc-fast-init REMOVED",
+     "wheel": 600,
+     "pageDown": 738,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    },
+    {
+     "label": "C class mc-fast-init ADDED",
+     "wheel": 600,
+     "pageDown": 738,
+     "fastInitAtMeasure": true,
+     "cvAuto": 7
+    },
+    {
+     "label": "C2 class ADDED, #mc-fast-init-css style element REMOVED",
+     "wheel": 600,
+     "pageDown": 738,
+     "fastInitAtMeasure": true,
+     "cvAuto": 0
+    },
+    {
+     "label": "D0 rewrite CONTROL (byte-identical fulfil)",
+     "wheel": 600,
+     "pageDown": 738,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    },
+    {
+     "label": "D1 the two inline listeners deleted",
+     "wheel": 600,
+     "pageDown": 738,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    },
+    {
+     "label": "D2 the whole mc-fast-init block deleted",
+     "wheel": 600,
+     "pageDown": 738,
+     "fastInitAtMeasure": false,
+     "cvAuto": 0
+    }
+   ]
+  }
+ ]
+}
