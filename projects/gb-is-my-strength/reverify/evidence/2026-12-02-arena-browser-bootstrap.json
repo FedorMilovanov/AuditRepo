@@ -1,0 +1,19 @@
+{
+ "jobTmpdir": "/tmp/arena-browser-job.fzCC2v",
+ "smoke": {
+  "ok": true,
+  "browserVersion": "153.0.8010.0",
+  "expectedVersion": "153.0.8010.0",
+  "title": "Arena smoke",
+  "text": "Arena browser ready"
+ },
+ "packages": {
+  "@sparticuz/chromium": "153.0.0",
+  "playwright": "1.64.1"
+ },
+ "os": "Debian GNU/Linux 12 (bookworm) x86_64",
+ "node": "v22.22.3",
+ "ldLibraryPath": "/tmp/arena-browser/libs/lib",
+ "protocol": "references/ARENA_BROWSER_READINESS.md \u00a73 (pinned fallback)",
+ "resourceClass": "MEDIUM (LOCAL_EXECUTION_RESOURCE_PROTOCOL \u00a72: short isolated probes)"
+}
