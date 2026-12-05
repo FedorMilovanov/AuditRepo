@@ -1,0 +1,98 @@
+{
+ "product_main": "6542c9b2",
+ "finding": "C4-15: адрес `chast-4-ekzeget` показывает «Часть III», адрес `chast-3-nasledie` показывает «Часть IV»",
+ "per_slug": {
+  "dzhon-gill-chast-3-nasledie": {
+   "files": 67,
+   "occurrences": 192,
+   "by_dir": {
+    "articles": 32,
+    "data": 80,
+    "scripts": 30,
+    "src": 50
+   },
+   "heaviest": [
+    {
+     "file": "data/scripture-search-index.json",
+     "times": 21
+    },
+    {
+     "file": "data/links-graph.json",
+     "times": 15
+    },
+    {
+     "file": "articles/dzhon-gill-chast-3-nasledie/index.html",
+     "times": 12
+    },
+    {
+     "file": "src/components/article-pilots/gill-part3/GillPart3PageHead.astro",
+     "times": 12
+    },
+    {
+     "file": "data/term-links.json",
+     "times": 9
+    }
+   ]
+  },
+  "dzhon-gill-chast-4-ekzeget": {
+   "files": 55,
+   "occurrences": 174,
+   "by_dir": {
+    "articles": 21,
+    "data": 83,
+    "scripts": 25,
+    "src": 45
+   },
+   "heaviest": [
+    {
+     "file": "data/scripture-search-index.json",
+     "times": 45
+    },
+    {
+     "file": "data/links-graph.json",
+     "times": 15
+    },
+    {
+     "file": "articles/dzhon-gill-chast-4-ekzeget/index.html",
+     "times": 12
+    },
+    {
+     "file": "src/components/article-pilots/gill-part4/GillPart4PageHead.astro",
+     "times": 12
+    },
+    {
+     "file": "src/components/article-pilots/gill-series/gillLearningData.ts",
+     "times": 8
+    }
+   ]
+  }
+ },
+ "totals": {
+  "files": 122,
+  "occurrences": 366
+ },
+ "redirect_mechanism": {
+  "files": {
+   "public/_redirects": false,
+   "_redirects": false,
+   "netlify.toml": false,
+   "vercel.json": false,
+   "static/_redirects": false,
+   "public/netlify.toml": false
+  },
+  "astro_config_has_redirects": false
+ },
+ "scanned_dirs": [
+  "src",
+  "data",
+  "public",
+  "scripts",
+  "articles"
+ ],
+ "options": {
+  "fix_labels_only": "если поменять только подписи частей — адреса остаются, внешние ссылки не рвутся, но адрес и заголовок расходятся дальше",
+  "fix_slugs": "если переименовать адреса — 366 вхождений в 122 файлах плюс редиректы; внешние ссылки без редиректа отдают 404",
+  "leave_parked": "если оставить как есть — это то, что уже записано в WORK_QUEUE:153"
+ },
+ "note": "внешние ссылки (поиск, закладки, чужие сайты) этим скриптом не измеряются — их число знает только владелец"
+}

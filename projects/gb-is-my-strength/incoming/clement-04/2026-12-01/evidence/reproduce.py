@@ -72,6 +72,7 @@ def main() -> int:
         (['lang-script-split.py'], 'разбивка неразмеченного по письменности'),
         (['lang-fix-cost.py'], 'цена правки: атрибуты против обёрток'),
         (['lang-attribute-usage.py'], 'какие значения lang приняты в проекте'),
+        (['url-layer-cost.py'], 'цена выравнивания нумерации Gill'),
         (['recount-author-meta.py'], 'ценз роли автора'),
         (['dead-sources.py'], 'мёртвые исходники'),
         (['file-fingerprints.py'], 'отпечатки цитируемых файлов'),

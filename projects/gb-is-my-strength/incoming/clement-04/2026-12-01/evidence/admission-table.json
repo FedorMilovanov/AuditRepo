@@ -150,7 +150,8 @@
    "bucket": "**дубль / parked** `GILL-SLUG-NUMBERING-LEGACY` — это пункт `WORK_QUEUE.md:153`, **не строка MASTER**",
    "peer": "Slot3/Group3 #610 (`G3-04`) — то же решение",
    "next_owner": "никому (parked)",
-   "closure": "решение владельца по редиректам/слою URL принято в WORK_QUEUE; строка не переносится в MASTER"
+   "closure": "решение владельца по редиректам/слою URL принято в WORK_QUEUE; строка не переносится в MASTER",
+   "cost_measured": "366 вхождений адресов в 122 файлах; механизма редиректов в проекте нет (`evidence/url-layer-cost.json`)"
   },
   {
    "id": "C4-16",

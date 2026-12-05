@@ -760,6 +760,24 @@ def check_handoff_matches_evidence(errors):
             if 'grc' in mentioned and convention != 'grc':
                 fail('C4-08 recommends lang="grc" but the project has no grc at all', errors)
 
+    ulc_path = HERE / 'url-layer-cost.json'
+    if not ulc_path.is_file():
+        fail('url-layer-cost.json: missing, so the parked C4-15 decision has no price attached',
+             errors)
+    else:
+        ulc = json.loads(ulc_path.read_text(encoding='utf-8'))
+        tot = ulc.get('totals') or {}
+        recomputed = sum((v_ or {}).get('occurrences', 0)
+                         for v_ in (ulc.get('per_slug') or {}).values())
+        if recomputed != tot.get('occurrences'):
+            fail(f"url-layer-cost.json totals say {tot.get('occurrences')} occurrences, "
+                 f"its own per-slug rows add up to {recomputed}", errors)
+        files_sum = sum(len({h['file'] for h in (v_ or {}).get('heaviest', [])})
+                        for v_ in (ulc.get('per_slug') or {}).values())
+        if files_sum > tot.get('files', 0):
+            fail('url-layer-cost.json: more files in the heaviest lists than in the total',
+                 errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None
