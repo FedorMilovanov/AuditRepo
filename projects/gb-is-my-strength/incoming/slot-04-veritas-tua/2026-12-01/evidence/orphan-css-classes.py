@@ -70,6 +70,22 @@ members = sorted(c for c in classes
 print("classes declared in css/*.css        : %d" % len(classes))
 print("of those, absent from every source    : %d" % len(orphans))
 print("members of an :is()/:where() list     : %d (not standalone rules)" % len(members))
+# §CN15: the seventh path — classes built by runtime JS. Checked across all
+# orphans and it moved nothing, because a class JS assigns is always a string
+# literal in the source, which the substring scan already sees. Printed as a
+# control so the claim stays visible rather than living only in the report.
+js_built = set()
+for pat in ("src/**/*.js", "js/**/*.js", "js/**/*.mjs"):
+    for f in glob.glob(pat, recursive=True):
+        t = open(f, encoding="utf-8", errors="ignore").read()
+        for m in re.finditer(r"className\s*=\s*['\"`]([^'\"`]*)['\"`]", t):
+            js_built.update(m.group(1).split())
+        for m in re.finditer(r"classList\.(?:add|remove|toggle)\(([^)]{0,200})\)", t):
+            js_built.update(re.findall(r"['\"`]([a-z0-9_-]+)['\"`]", m.group(1)))
+js_built = {b for b in js_built if re.match(r"^[a-z][a-z0-9-]{3,}$", b)}
+ctl_e = not (set(orphans) & js_built)
+print("control E — no runtime-built class is called an orphan: %s (%d js-built, %d overlap)"
+      % ("OK" if ctl_e else "BROKEN", len(js_built), len(set(orphans) & js_built)))
 if orphans:
     print("\nfirst 20:")
     for c in orphans[:20]:
@@ -121,5 +137,5 @@ ctl_d = len(orphans) == want
 print("control D — the count equals the pinned value    : %s (%d, pinned %d)"
       % ("OK" if ctl_d else "DRIFTED", len(orphans), want))
 
-ok = ctl_a and ctl_b and ctl_c and ctl_d
+ok = ctl_a and ctl_b and ctl_c and ctl_d and ctl_e
 sys.exit(0 if ok else 1)
