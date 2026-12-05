@@ -17,7 +17,12 @@ import glob, os, re, sys
 
 ROOT = os.environ.get("PRODUCT_ROOT", "/tmp/gbs")
 
-SOURCES = ["src/**/*.astro", "src/**/*.ts", "src/**/*.js", "src/**/*.mdx",
+# §CN19: .tsx was missing, and the product has React islands — GenealogyTree,
+# PersonNode and three more. Four of the largest "dead" rules turned out to be
+# styled and used in .tsx. Scan every source extension the product actually
+# ships, or the count is a count of what the scanner happens to know about.
+SOURCES = ["src/**/*.astro", "src/**/*.ts", "src/**/*.tsx",
+           "src/**/*.js", "src/**/*.jsx", "src/**/*.mdx",
            "js/**/*.js", "legacy/**/*.html", "legacy/**/*.js", "*.html"]
 
 TAILWIND = re.compile(
@@ -154,7 +159,7 @@ print("control C — a known-live class is not orphaned   : %s (.%s)" % ("OK" if
 # silently stopped finding orphans would report "0 of 1416", sail through
 # control B (0 < 708) and control C, and pass. A gate that prints a number but
 # never compares it is not a gate. --expect is honoured; bare runs use the pin.
-EXPECTED = 317
+EXPECTED = 256
 want = EXPECTED
 for i, a in enumerate(sys.argv):
     if a == "--expect" and i + 1 < len(sys.argv):
