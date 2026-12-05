@@ -6,21 +6,19 @@
 
 | Field | Value |
 |---|---:|
-| Active work units | **7** |
-| Direct current defects | **4** |
+| Active work units | **5** |
+| Direct current defects | **2** |
 | Verified necessary improvements | **0** |
 | Narrowed residuals | **1** |
 | System verification lanes | **2** |
 | Owner decisions | **0** |
 | Closed/stale/duplicate/absorbed rows in MASTER | **0** |
 
-## CURRENT DEFECTS — 4
+## CURRENT DEFECTS — 2
 
 | ID | Current problem | Boundary | Evidence |
 |---|---|---|---|
-| `MC-CATALOG-ATTR-ESCAPE-001` | Product `Пирожное "Павлова"` is interpolated unescaped into catalog `alt` and prev/next `aria-label` attributes: on `/` and all 14 suburb routes, three image alts and two arrow names truncate, and five stray `Павлова""` attributes appear per route. Visible `h3` stays correct. | Keep the repair in Product `js/main.js` attribute construction (`renderCatalog()` is the currently manifest sink; `switchBentoTab()` is a latent sibling sink with the current quote-free `Макси Бенто` variant): escape attribute values or build DOM safely, preserve visible copy/cart/Telegram/images, and add an attribute-integrity regression guard. Static first-party data means accessibility/DOM integrity, not demonstrated XSS. Product PR `#200` is merged as current `main@025b9b2` and did not repair the sink; exact current-head DOM and CDP AX probes reproduce the defect. | [`verification 2026-12-02`](../verification/2026-12-02-sable-current-head/REPORT.md), [`intake`](../incoming/SABLE/2026-12-02/REPORT.md) |
 | `MC-CART-CAPACITY-AUTHORITY-001` | Calculator `CAKE_CONFIGS` caps biscuit at 10 kg and 3D at 15 kg, while `cartQuantityMax()` allows 20 kg for weight-based products; the `maxiVariant` 5 kg arm does not apply to the sole piece-based maxi product. PROBIT and ANVIL independently exercised the cart through 20 kg and handoff; LATTICE and MAX SOLO corroborated the source. | Reconcile the business cap across calculator, catalogue, persisted cart, quantity controls and handoff under one product/configuration authority; do not silently select a new business limit or discard existing orders. Cover kg and piece families. Verify actual user flow, boundary values and existing over-cap entries. | [Merged synthesis, addenda 1–2](../verification/2026-12-03-lattice-wave-synthesis/REPORT.md); [current Product source at 209ca4b7](https://github.com/FedorMilovanov/Milovi_Cake/blob/209ca4b7f2663ad3bed0322a53629d1471f06380/js/main.js#L349), [cart cap](https://github.com/FedorMilovanov/Milovi_Cake/blob/209ca4b7f2663ad3bed0322a53629d1471f06380/js/main.js#L671) |
-| `MC-OFFLINE-NAVIGATION-IDENTITY-001` | On a network failure for an uncached HTML navigation, service worker `sw.js:104–112` returns the cached homepage regardless of requested URL. ANVIL W21-5 and PROBIT W19 independently reproduced this on built artifacts; MAX source check at `209ca4b7` confirms the same fallback, with no SW/build-script changes since `025b9b2`. | Preserve cached route identity; return an explicit offline/unavailable response for uncached routes instead of a different document under the requested URL. Verify known cached, uncached valid and nonexistent URLs in a real controlled offline browser; preserve online error handling and reconnection. | [Merged synthesis addenda 3 and 5](../verification/2026-12-03-lattice-wave-synthesis/REPORT.md); [Product fallback](https://github.com/FedorMilovanov/Milovi_Cake/blob/209ca4b7f2663ad3bed0322a53629d1471f06380/sw.js#L104) |
 | `MC-SUBURB-STORY-CONTRAST-001` | All 14 dark suburb stories inherit neither of the mobile-menu-scoped ink variables; fallback colors `#2a1d14` and `#5b4636` on `#0e0905` produced 1.21:1 and 2.23:1, three failing text nodes per route (42 total). CINNABAR/LATTICE/ANVIL evidence is corroborated by current source at `bc72c68d`. | Give story text theme-aware semantic ink ownership, preserve both themes and unique copy. Verify settled computed contrast in both themes across all 14 routes; keep separate from theme switching because the token-scope failure is distinct. | [CINNABAR report](../incoming/cinnabar/2026-12-02/REPORT.md), [merged synthesis](../verification/2026-12-03-lattice-wave-synthesis/REPORT.md), [current CSS](https://github.com/FedorMilovanov/Milovi_Cake/blob/bc72c68d2b922c4f601f0b73936beea9d9200b1b/css/mc-2026.css#L2020) |
 
 ## VERIFIED NECESSARY IMPROVEMENTS — 0
@@ -47,6 +45,8 @@
 |---|---|
 
 ## Current disposition
+
+2026-12-05 MAX SOLO: Product #207 and #208 are merged and released together at `8f18a7999a90dcbdf39f7001ec6de9772b7c1a53`. Retired two repaired direct roots from MASTER after inspecting exact resulting-source, target browser tests, exact release candidate QA (889 passed) and live SHA/transport verification (46 checks, 0 warnings). Catalog names and offline navigation identity are now historical closures; see [closure ledger](CLOSURE_LEDGER.md#2026-12-05--catalog-attributes-and-offline-navigation-identity). This is CI-mediated browser evidence on the resulting release source plus live release identity, not an independent browser run against production by MAX. Contrast #209 remains an unmerged candidate; capacity, theme, progressive enhancement and performance remain active.
 
 2026-12-04 W15: Product `bc72c68d2b922c4f601f0b73936beea9d9200b1b` advances from `209ca4b7` only by merged meringue performance work; no changed certificate/gallery/story CSS owners. Current source was fetched directly; independent browser results are the merged CINNABAR/LATTICE/ANVIL witnesses, not a new MAX browser run. Admitted one local contrast defect and one progressive-enhancement content work package with separate acceptance boundaries. No new Product mutation; existing theme and offline findings remain separate.
 
