@@ -95,32 +95,13 @@ census I published as "three class names" is now four, and I reached the same co
 
 ## 3. What is written but not admissible
 
-Every **artifact-tier** number: the 24-row progress table, coverage percentages, `sitemap` `lastmod` set, hub counter, `ishod` link graph.
+Every **artifact-tier** number: the 24-row progress table, coverage percentages, `sitemap` `lastmod` set,
+hub counter, `ishod` link graph. **Not false — unattributed:** they came from a `dist/` whose commit I cannot
+name. `REPORT.md` carries the full account and the `--sha` counterexample.
 
-**Not false — unattributed.** They came from a `dist/` whose commit I cannot name.
-
-**Correction (Verifact, reproduced by me):** I wrote that `--sha` means "this cannot recur silently."
-It does not. `--sha` requires that *an* anchor be supplied; it never checks the anchor is real. Executed
-counterexample: `measure_wave8.py /tmp/fakedist --sha 000…000` **accepts** the all-zeros SHA and proceeds
-to measure a tree belonging to nothing. The flag prevents *silence*, not *misattribution*. A wrong-but-
-present SHA passes exactly as easily as the empty argument it now rejects.
-
-The honest statement is narrower: the script cannot be run without naming a commit, so an unattributed
-number can no longer be produced **by accident**. Pinning a wrong commit deliberately or carelessly
-remains possible, and nothing in the script would catch it.
-
-**Correction, P-3b, same reviewer:** "examines zero maps" was false for the committed tree. At
-`a82a656a`: 11 `karty/*/route.json`, **10** `karty/*/index.html` — the guard inspects **10 of 11**,
-skipping only `karty/nachalo`. My "0" came from a `tar` wildcard (`*/karty/*/route.json`) that never
-extracted the `index.html` files, so I measured my own incomplete copy and reported it as the repo.
-The defect (a tree with no built pages passes, exit 0) is real; the *observation* was an artifact.
-
-**Resolution in one command**, for anyone with Node ≥22.23.4:
-```
-npm run strangler:build:production-like
-python3 …/measure_wave8.py dist --sha <sha-you-built>
-```
-My static computation predicts 6 of 24 rows will differ from the published table — all six core pages.
+The one sentence that matters: **`--sha` requires that *an* anchor be supplied; it never checks the anchor is
+real.** `measure_wave8.py /tmp/fakedist --sha 000…000` accepts the all-zeros SHA and measures a tree belonging
+to nothing. The flag prevents silence, not misattribution.
 
 ## 4. What is escalated, not fixed
 
@@ -133,11 +114,12 @@ My static computation predicts 6 of 24 rows will differ from the published table
 
 ## 5. Counts, corrected
 
-| figure | correct value | what was wrong before |
+| quantity | correct | how I got it wrong |
 |---|---|---|
-| distinct intake objects | **150** on this branch, 149 on `main` | 171 — counted the 21 files inside the 8 off-depth dirs *on top of* those dirs |
-| dated intake dirs | **103** here, **102** on `main` | never wrong; peers' 102/103 reconciled to the unit |
-| coverage | — | 39.8% retired; the census that produced it was a double count |
+| distinct intake objects | **150** here, 149 on `main` | 171 — counted the 21 files inside the off-depth dirs *on top of* those dirs |
+| dated intake dirs | **103** here, **102** on `main` | never wrong; peers' 102/103 reconciled as a tree difference |
+| coverage | **31.3%** | 39.8% retired — the census that produced it was a double count |
+| P-1 body words | **2,796** | 2,775 — a source heuristic that skipped one followed import (+21) |
 
 ## 5b. The MASTER arithmetic is contested, and I published the wrong side of it
 
@@ -167,6 +149,35 @@ claim that MAX is wrong.
 
 **Action taken:** my figure is now marked contested, not corrected. I do not overwrite MASTER (explicit
 instruction), and I do not silently adopt 37 either, because the file I would be citing says 39.
+
+## 5c. P-3b's fail-open family has a fifth instance, executed by MAX and reproduced here
+
+`scripts/bible-app-browser-contract.mjs:151-152` joins **every** message of a route/type into one row with
+`' | '`. `scripts/bible-app-browser-adjudicate.mjs:35-37` then classifies that **joined** row:
+
+- Yandex: `/^XMLHttpRequest cannot load https:…watch\/\d+/i` — **anchored**, so it only fires when the known
+  noise is *first*. `Yandex | TypeError` is dropped; `TypeError | Yandex` survives.
+- interactive-widget: `/interactive-widget/i` — **unanchored**, so it fires wherever the noise appears.
+
+I executed both predicates against the real message text (taken verbatim from the repo's own exact-match
+filters — `Viewport argument key "interactive-widget" not recognized and ignored.`) at `a8cf7959`:
+
+| case | verdict |
+|---|---|
+| real viewport warning alone | ignored (correct) |
+| TypeError alone | actionable (correct) |
+| **real warning + TypeError** | **dropped** |
+| **TypeError + real warning** | **dropped** |
+| **Yandex + TypeError** | **dropped** |
+| TypeError + Yandex | actionable (correct, only because the Yandex test is anchored) |
+
+**My first run of this probe reported only 1 fail-open case and I nearly published a disagreement with MAX.**
+My payload was invented rather than taken from the codebase, and the invented string happened not to contain
+`interactive-widget` in the shape the real one does. The real text lives in the repo's exact-match filters, not
+in the adjudicator — *the payload has to come from the system, not from my idea of the system.*
+
+**Same defect as P-3b, one layer over:** a check whose scope is wider than the thing it means to exempt.
+Not evidence of a live app failure, and not a reason to reopen the repaired #2423 popup behaviour.
 
 ## 6. Standing rules this package now follows
 
