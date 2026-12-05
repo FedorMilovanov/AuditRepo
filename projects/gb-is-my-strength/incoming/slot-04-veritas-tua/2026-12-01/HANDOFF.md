@@ -64,6 +64,9 @@ RESULT: all runnable checks passed, 0 skipped
 | **лендинг /baptisty-rossii/ рендерит кольцо прогресса, которое не может двигаться** | `REPORT.md` §CA → `python3 evidence/landing-progress-pinned-to-zero.py` (гейт 59) |
 | **отчёт о доступности считается по рукописной копии таблицы, а не по писателю** | `REPORT.md` §CB → `python3 evidence/a11y-report-from-hand-copied-table.py` (гейт 60) |
 | **лендинг книги говорит «четыре главы» трижды и перечисляет три (глава I без пункта)** | `REPORT.md` §CC → `python3 evidence/four-chapter-claim-lists-three.py` (гейт 61) |
+
+**Сдача сессии: `DELIVERY.md`** — пять форм, четыре исправленные ошибки собственных измерений, что проверено и признано чистым, семь незапущенных хвостов.
+
 | что именно предложено по каждому пункту | `D-1-D-11-master-disposition.md` |
 | главную находку (25 стихов) | `REPORT.md` §D-1, затем `evidence/red-team-fixtures.txt` |
 | воспроизвести числа | `evidence/surface-glyph-scan.py` + прогон из корня Product |
