@@ -8,18 +8,37 @@
 #   SKIP   — needs Product, which is not present (and says the exact command)
 #   FAIL   — disagrees; the whole run exits non-zero
 #
+# READ WHAT "AGREED" MEANS BEFORE READING A GREEN RUN AS "PRODUCT IS FINE".
+# It does not mean that, and for 22 of the checks it means the opposite. Most of
+# the findings in this package are DEFECTS THAT ARE STILL PRESENT: the script
+# measures one, prints what it measured, and asserts that the controls hold —
+# the element exists, the surface is a reading surface, the guard accepts the
+# bad value. Its exit is `sys.exit(0 if ok else 1)` where `ok` is the AND of
+# those controls. So:
+#
+#   PASS here  = the defect was re-measured and is still exactly as published
+#   FAIL here  = the defect CHANGED (fixed, or moved, or the controls broke)
+#
+# That is deliberate: a gate that went green when someone fixed the defect would
+# stop being a witness and become a rubber stamp. It also means this run is NOT
+# a statement that the Product is healthy. A reviewer who reads «68 passed» as
+# «the site is fine» has read it backwards. Measured this session: changing
+# data-gbs2-part-min="0" to 22 in the landing turns §CA's check red, exit 1 —
+# fixing the defect is what makes it red.
+#
 # It is not a gate on the repository. It is a gate on THIS PACKAGE's claims.
 #
 # FAIL-CLOSED, added 2026-12-02. This script used to be fail-open: Product checks
 # sat inside `if have_product; then … fi` with no else, so on a host without
 # Product they vanished silently while the last line still said «all runnable
-# checks passed». Measured before the fix: 7 PASS, no mention of 52 missing.
+# checks passed». Measured before the fix: 7 PASS, no mention of the 49 blocks
+# that had silently not run.
 # That is the §CG defect this package is about — a check that cannot see, under a
 # report that says «checked». It was my own instrument.
 #
 #   NOT_RUN — counted, named in the verdict, and never described as passed.
 # Confirmed after the fix: without Product the same host reports
-# «8 passed, 0 failed, 3 skipped, 49 not run» and says the claims are UNVERIFIED.
+# «8 passed, 0 failed, 0 skipped, 52 not run» and says the claims are UNVERIFIED.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=$(mktemp)
