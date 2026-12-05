@@ -131,35 +131,34 @@ them — `scripts/` in Product is a protected path.**
 | coverage | **31.3%** | 39.8% retired — the census that produced it was a double count |
 | P-1 body words | **2,796** | 2,775 — a source heuristic that skipped one followed import (+21) |
 
-## 5b. The MASTER arithmetic is contested, and I published the wrong side of it
+## 5b. RETRACTED: the MASTER arithmetic is not contested — I misread historical notes
 
-`projects/gb-is-my-strength/verified/MASTER_BUG_MATRIX.md` is the SSOT for work units. My package says
-**39** (`ADMISSION_HANDOFF.md:176`, `9 + 6 + 1 + 23`). MAX's 2026-12-04 consolidation decision says **37**
-(`9 direct + 5 improvements + 1 residual + 22 systemic`) and explicitly instructs peers to stop using
-"generic 39-row counts".
+**Withdrawn 2026-12-04, one turn after publishing it.** I claimed the SSOT carried three mutually exclusive
+"Current arithmetic" claims (`:19`=39, `:21`=40, `:23`=44) and that a reader could not learn the active count.
+That was wrong, and I could have known by running the repo's own check instead of reading prose.
 
-**Mine is not simply stale — it matches the matrix's own header line** `| Active work units | **39** |` (`:11`).
-That is the more interesting failure: **one file carries three mutually exclusive "Current arithmetic"
-claims**, and every one is labelled current:
+**Measured, not read:**
 
-| line | date | arithmetic | total |
-|---|---|---|---|
-| `:19` | 2026-11-28 | 9 direct + 6 improvements + 1 residual + 23 systems | **39** |
-| `:21` | 2026-11-27 | 9 direct + 7 improvements + 1 residual + 23 systems | **40** |
-| `:23` | 2026-11-14 | 11 + 8 + 1 + 24 + 0 | **44** |
+```
+parse_matrix(MASTER_BUG_MATRIX.md)  ->  39 open rows, 0 closed
+  CURRENT DEFECTS 9 | NECESSARY IMPROVEMENTS 6 | NARROWED RESIDUALS 1 | SYSTEM LANES 23
+matrix_integrity_problems(matrix, rows)  ->  0 problems
+```
 
-Each says "Older arithmetic below is historical", and they are ordered 11-28, 11-27, 11-14 — so two of the
-three are *simultaneously* current by their own text. **None of them is 37.**
+`matrix_coverage_lib.py:283-308` already computes `expected_state` from the **parsed rows** and emits
+`STATE-COUNT-MISMATCH` whenever the header disagrees. It reports nothing. So the header's 39 is *derived and
+verified*, not hand-typed — exactly the property I claimed was missing, already implemented, and passing.
 
-**What I can and cannot say.** I can say the file contradicts itself and that my 39 came from `:11`, not from
-a count of rows. I **cannot** adjudicate 37 vs 39: I have not counted the rows, and MAX's 37 may be correct
-because two units were retired in the 02.12 closure that this SSOT never absorbed. **The defect is that a
-reader cannot tell, from the SSOT, how many units are active** — and that is a MASTER-owner finding, not a
-claim that MAX is wrong.
+The `:19`/`:21`/`:23` sentences are **historical notes** keyed by date, which `section_declared_count`
+reads from section headings rather than from that prose. Reading them as three live claims was my error.
 
-**Action taken:** my figure is now marked contested, not corrected. I do not overwrite MASTER (explicit
-instruction), and I do not silently adopt 37 either, because the file I would be citing says 39.
+**What remains true:** MAX's consolidation decision states 37 and instructs peers to stop using 39. The
+matrix at `f7d8b98` contains 39 open rows and validates. Either Product-side closures have not reached this
+AuditRepo copy, or the count differs by definition. **I am not adopting 37 and no longer calling the SSOT
+self-contradictory** — the SSOT is consistent, and my finding was a reading error of the same family as the
+`sourceRegistry.ts:32` misread: treating explanatory prose as a mechanism statement.
 
+## 
 ## 5c. P-3b's fail-open family has a fifth instance, executed by MAX and reproduced here
 
 `scripts/bible-app-browser-contract.mjs:151-152` joins **every** message of a route/type into one row with
