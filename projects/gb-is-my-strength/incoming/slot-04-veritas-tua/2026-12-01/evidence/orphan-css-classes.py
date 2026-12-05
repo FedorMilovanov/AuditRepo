@@ -45,11 +45,23 @@ for pat in SOURCES:
     for f in glob.glob(os.path.join(ROOT, pat), recursive=True):
         markup += open(f, encoding="utf-8", errors="ignore").read()
 
+# A class named inside :is(...) / :where(...) is a MEMBER of a conditional
+# selector list, not a standalone rule. Counting it as its own orphan was the
+# §CN8 defect: five of the original 154 were members, not rules.
+in_is = set()
+for m in re.finditer(r":(?:is|where)\(([^)]*)\)", css):
+    for c in re.findall(r"\.([a-z][a-z0-9-]{3,})", m.group(1)):
+        in_is.add(c)
+
 orphans = sorted(c for c in classes
-                 if c not in markup and not TAILWIND.match(c))
+                 if c not in markup and not TAILWIND.match(c)
+                 and c not in in_is)
+members = sorted(c for c in classes
+                 if c not in markup and not TAILWIND.match(c) and c in in_is)
 
 print("classes declared in css/*.css        : %d" % len(classes))
 print("of those, absent from every source    : %d" % len(orphans))
+print("members of an :is()/:where() list     : %d (not standalone rules)" % len(members))
 if orphans:
     print("\nfirst 20:")
     for c in orphans[:20]:
@@ -87,5 +99,19 @@ live = "summary-card"
 ctl_c = live in classes and live not in orphans
 print("control C — a known-live class is not orphaned   : %s (.%s)" % ("OK" if ctl_c else "BROKEN", live))
 
-ok = ctl_a and ctl_b and ctl_c
+# --- the number is pinned ---------------------------------------------------
+# Without this the gate only checked the SHAPE of the result: a detector that
+# silently stopped finding orphans would report "0 of 1416", sail through
+# control B (0 < 708) and control C, and pass. A gate that prints a number but
+# never compares it is not a gate. --expect is honoured; bare runs use the pin.
+EXPECTED = 149
+want = EXPECTED
+for i, a in enumerate(sys.argv):
+    if a == "--expect" and i + 1 < len(sys.argv):
+        want = int(sys.argv[i + 1])
+ctl_d = len(orphans) == want
+print("control D — the count equals the pinned value    : %s (%d, pinned %d)"
+      % ("OK" if ctl_d else "DRIFTED", len(orphans), want))
+
+ok = ctl_a and ctl_b and ctl_c and ctl_d
 sys.exit(0 if ok else 1)

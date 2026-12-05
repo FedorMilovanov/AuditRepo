@@ -68,7 +68,7 @@
   PASS  parser-self-test (10 of 10 assumptions hold: §BZ triple grouping, §CB name!=check, §CE transitive graph, §CF attribute order)
   PASS  nagornaya-orphan-sections (63 section files, 0 imported, text is the shell's own)
   PASS  guards-on-orphan-files (72 unrendered components; 2 still watched by a guard or trigger)
-  PASS  orphan-css-classes (154 of 1416 css classes match no markup; controls hold)
+  PASS  orphan-css-classes (149 of 1416 css classes match no markup; controls hold)
 == Checks that need Product on disk ==
   PASS  surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)
   PASS  glyphguard.py (shipped rule reproduces 23/2/25 — exit code, not a print)
