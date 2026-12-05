@@ -97,6 +97,40 @@ print("stylesheet files read                  : %d (+ %d inline <style> blocks)"
 print("classes declared across those sources : %d" % len(classes))
 print("of those, absent from every source    : %d" % len(orphans))
 print("members of an :is()/:where() list     : %d (not standalone rules)" % len(members))
+
+# §CN20: "256 orphans" is not "256 deletable rules". A name can sit alone as its
+# own selector (delete the block) or as one member of a live group (delete the
+# name only). This split lived in throwaway analysis until §CN24; a number a
+# reader will act on belongs in the gate, not in a transcript.
+css_only = ""
+for pat in CSS_SOURCES:
+    for f in glob.glob(os.path.join(ROOT, pat), recursive=True):
+        css_only += open(f, encoding="utf-8", errors="ignore").read() + "\n"
+for f in glob.glob(os.path.join(ROOT, "src/**/*.astro"), recursive=True):
+    t = open(f, encoding="utf-8", errors="ignore").read()
+    for m in re.finditer(r"<style[^>]*>(.*?)</style>", t, re.S):
+        css_only += m.group(1) + "\n"
+
+standalone, in_group = set(), set()
+for block in re.finditer(r"([^{}]*)\{[^{}]*\}", css_only):
+    sel = block.group(1).split("{")[-1].split(";")[-1].split("}")[-1].strip()
+    if not sel or sel.startswith("@"):
+        continue
+    for name in re.findall(r"\.([a-zA-Z][a-zA-Z0-9_-]{2,})", sel):
+        if name not in orphans:
+            continue
+        if re.fullmatch(r"\." + re.escape(name) + r"((:{1,2}[a-z-]+(\([^)]*\))*)*)", sel):
+            standalone.add(name)
+        else:
+            in_group.add(name)
+in_group -= standalone
+print("  of which standalone selectors       : %d (deletable block)"
+      % len(standalone))
+if "--list-standalone" in sys.argv:
+    for c in sorted(standalone):
+        print("SOLO .%s" % c)
+print("  of which inside a live group        : %d (name only, not the block)"
+      % len(in_group))
 # §CN15: the seventh path — classes built by runtime JS. Checked across all
 # orphans and it moved nothing, because a class JS assigns is always a string
 # literal in the source, which the substring scan already sees. Printed as a
@@ -110,6 +144,9 @@ for pat in ("src/**/*.js", "js/**/*.js", "js/**/*.mjs"):
         for m in re.finditer(r"classList\.(?:add|remove|toggle)\(([^)]{0,200})\)", t):
             js_built.update(re.findall(r"['\"`]([a-z0-9_-]+)['\"`]", m.group(1)))
 js_built = {b for b in js_built if re.match(r"^[a-z][a-z0-9-]{3,}$", b)}
+ctl_f = len(standalone) + len(in_group) <= len(orphans)
+print("control F — the split covers the list          : %s (%d + %d <= %d)"
+      % ("OK" if ctl_f else "BROKEN", len(standalone), len(in_group), len(orphans)))
 ctl_e = not (set(orphans) & js_built)
 print("control E — no runtime-built class is called an orphan: %s (%d js-built, %d overlap)"
       % ("OK" if ctl_e else "BROKEN", len(js_built), len(set(orphans) & js_built)))
@@ -168,5 +205,5 @@ ctl_d = len(orphans) == want
 print("control D — the count equals the pinned value    : %s (%d, pinned %d)"
       % ("OK" if ctl_d else "DRIFTED", len(orphans), want))
 
-ok = ctl_a and ctl_b and ctl_c and ctl_d and ctl_e
+ok = ctl_a and ctl_b and ctl_c and ctl_d and ctl_e and ctl_f
 sys.exit(0 if ok else 1)
