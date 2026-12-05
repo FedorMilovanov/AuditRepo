@@ -34,11 +34,31 @@ def read(p):
         return ""
 
 
+# §CN16: reading only css/*.css meant the gate saw 1715 of 2943 classes —
+# 58% of the product's styles. The other sources are real: src/styles/ holds
+# per-article sheets, src/runtime/ holds component sheets, and 97 .astro
+# components carry their own <style> block. A count computed over a partial
+# input is not a smaller true answer, it is a different question.
+CSS_SOURCES = ["css/*.css", "src/styles/*.css", "src/runtime/*.css",
+               "src/components/**/*.css"]
 css = ""
-for f in glob.glob(os.path.join(ROOT, "css/*.css")):
-    css += open(f, encoding="utf-8", errors="ignore").read()
+css_files = 0
+for pat in CSS_SOURCES:
+    for f in glob.glob(os.path.join(ROOT, pat), recursive=True):
+        css += open(f, encoding="utf-8", errors="ignore").read() + "\n"
+        css_files += 1
+inline_files = 0
+for f in glob.glob(os.path.join(ROOT, "src/**/*.astro"), recursive=True):
+    t = open(f, encoding="utf-8", errors="ignore").read()
+    for m in re.finditer(r"<style[^>]*>(.*?)</style>", t, re.S):
+        css += m.group(1) + "\n"
+        inline_files += 1
 
-classes = set(re.findall(r"\.([a-z][a-z0-9-]{3,})", css))
+# §CN16b: the old pattern [a-z][a-z0-9-]{3,} cannot match a BEM suffix at all
+# — the double underscore and the -- modifier are outside its alphabet. That
+# dropped 633 classes, every one of them written the way this product writes
+# css. A pattern that excludes the house style does not undercount by a little.
+classes = set(re.findall(r"\.([a-zA-Z][a-zA-Z0-9_-]{2,})", css))
 
 markup = ""
 for pat in SOURCES:
@@ -67,7 +87,9 @@ orphans = sorted(c for c in classes
 members = sorted(c for c in classes
                  if not alive(c) and not TAILWIND.match(c) and c in in_is)
 
-print("classes declared in css/*.css        : %d" % len(classes))
+print("stylesheet files read                  : %d (+ %d inline <style> blocks)"
+      % (css_files, inline_files))
+print("classes declared across those sources : %d" % len(classes))
 print("of those, absent from every source    : %d" % len(orphans))
 print("members of an :is()/:where() list     : %d (not standalone rules)" % len(members))
 # §CN15: the seventh path — classes built by runtime JS. Checked across all
@@ -107,6 +129,10 @@ for f in glob.glob(os.path.join(ROOT, "docs/**/*.*"), recursive=True) + \
         continue
 nowhere = [c for c in orphans if c not in everywhere]
 print("\nabsent from EVERY non-css file in the tree: %d" % len(nowhere))
+if "--list" in sys.argv:
+    print("\n-- full orphan list --")
+    for c in orphans:
+        print("   .%s" % c)
 for c in nowhere[:10]:
     print("   .%s" % c)
 
@@ -128,7 +154,7 @@ print("control C — a known-live class is not orphaned   : %s (.%s)" % ("OK" if
 # silently stopped finding orphans would report "0 of 1416", sail through
 # control B (0 < 708) and control C, and pass. A gate that prints a number but
 # never compares it is not a gate. --expect is honoured; bare runs use the pin.
-EXPECTED = 162
+EXPECTED = 317
 want = EXPECTED
 for i, a in enumerate(sys.argv):
     if a == "--expect" and i + 1 < len(sys.argv):

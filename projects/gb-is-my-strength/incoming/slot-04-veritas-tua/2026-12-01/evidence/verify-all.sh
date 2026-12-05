@@ -1163,7 +1163,7 @@ fi
 if need_product "orphan-css-classes"; then
     if (cd "$PROD" && python3 "$HERE/orphan-css-classes.py") >"$OUT" 2>&1; then
         n=$(sed -n 's/^of those, absent from every source *: \([0-9]*\)/\1/p' "$OUT" | head -1)
-        t=$(sed -n 's/^classes declared in css\/\*.css *: \([0-9]*\)/\1/p' "$OUT" | head -1)
+        t=$(sed -n 's/^classes declared across those sources *: \([0-9]*\)/\1/p' "$OUT" | head -1)
         pass "orphan-css-classes (${n:-?} of ${t:-?} css classes match no markup; controls hold)"
     else
         fail "orphan-css-classes (the css or the markup changed shape — re-read before quoting)"
