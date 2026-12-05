@@ -590,3 +590,14 @@ Not a Product defect and not a finding: a housekeeping gap in this repository's 
 - **The absent one:** `gh pr edit` fails on the Projects-classic GraphQL deprecation, and the working path is `gh api -X PATCH repos/<owner>/<repo>/pulls/<n> -f body=@file`. Verified absent by grep: it appeared in the archived handoff and nowhere in `references/`, `AGENTS.md` or the root docs.
 - **Closed by** adding it to `references/ARENA_GIT_WORKFLOW.md` §4, next to the `gh pr view` / `gh pr diff` / contents-API commands, as a template with the read-back that confirms the write.
 - **Why it is filed at all:** the rest of that handoff's lessons were already promoted, so this is the last one, and «already in canon» is a claim that needed checking rather than assuming.
+
+### AS. Three checks called themselves optional (§CH11)
+
+Same class as AQ, opposite direction, found by arithmetic after AQ was fixed.
+
+- **The defect.** §CH made Product-dependent checks say `NOT_RUN` instead of vanishing. Three of them — `recount-support-rows --check-baseline`, `surface-glyph-scan`, `glyphguard.py` — were written in the older `if ! have_product; then skip … else … fi` style, so on a host without Product they printed **SKIP**: «optional, deliberately passed over». They are not optional; they cannot run. `SKIP` and `NOT_RUN` are different claims and only one of them is true here.
+- **How it surfaced.** Arithmetic, not inspection — and the arithmetic itself was wrong twice before it was right. Correct method: count **unique label names**, not occurrences of `pass "`. There are **68**, and all 68 fire with Product on disk. The literal count is 71 because three names (`atomic-citation-mutation`, `gate-census --run`, `content-baseline-absence`) carry two mutually exclusive branches each inside one block. So no check was lost; the measured anomaly was only the 3 SKIPs standing where NOT_RUN belonged.
+- **An error in my own count, corrected before publication.** The first draft of this entry said 68 = 52 + 16 independent and explained the gap as multi-`pass()` blocks. Both figures came from a regex scan I never cross-checked against the run's own output — the same defect §CH charges the gate with. Verified instead by stack-walking `if/fi` and diffing against `grep '^  PASS'`.
+- **Fixed.** Three `skip` calls in two blocks folded into `need_product` blocks, one per check, matching the other 49. **`skip` no longer appears anywhere in the script.**
+- **Measured after.** Without Product: **8 passed, 0 failed, 0 skipped, 52 not run**. With Product: **68 passed**, and `grep '^  PASS'` is byte-identical to the run before the change — the label in the unreachable mode changed, the behaviour did not.
+- **Why it is filed:** the report's own verdict line is a claim about what was verified. A softer label on an unrun check is the same defect as a missing one, one notch quieter.

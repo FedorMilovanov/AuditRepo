@@ -118,10 +118,7 @@ echo "== Supporting rows, re-run (§AI) =="
 #    enshrine a defect and go green while the tree rotted. The baseline file is
 #    GENERATED (§AC) and this check fails in BOTH directions: a row that starts
 #    reproducing and a row that stops. Needs Product (the numbers are about it).
-if ! have_product; then
-    skip "recount-support-rows --check-baseline (29 rows, 8 recorded as unreproducible)" \
-         "cd $PROD && python3 $HERE/recount-support-rows.py --check-baseline"
-else
+if need_product "recount-support-rows"; then
     if (cd "$PROD" && python3 "$HERE/recount-support-rows.py" --check-baseline >"$OUT" 2>&1); then
         # The PASS label names the MEASURE (§AE), read from the gate's output.
         n=$(sed -n 's/^\([0-9]*\) rows measured against a \([0-9]*\)-row baseline/\1/p' "$OUT" | head -1)
@@ -1090,15 +1087,10 @@ fi
 
 echo "== Checks that need Product on disk =="
 
-if ! have_product; then
-    skip "surface-glyph-scan (23 tokens / 2 chars / 25 verses)" \
-         "PRODUCT_ROOT=$PROD python3 $HERE/surface-glyph-scan.py"
-    skip "glyphguard.py (shipped rule, 23 tokens)" \
-         "run from Product root; see evidence/glyphguard-output.txt"
-else
-    # 4. My corrected scanner, run against the audited anchor.
-    #    The claim comparison lives in surface-claims.sh, not inline: it must
-    #    itself be testable, and surface-claims-regression.sh proves it fails.
+# 4. My corrected scanner, run against the audited anchor.
+#    The claim comparison lives in surface-claims.sh, not inline: it must
+#    itself be testable, and surface-claims-regression.sh proves it fails.
+if need_product "surface-glyph-scan"; then
     if (cd "$PROD" && python3 "$HERE/surface-glyph-scan.py" >"$OUT" 2>&1); then
         if sh "$HERE/surface-claims.sh" "$OUT" >"$OUT.claims" 2>&1; then
             pass "surface-glyph-scan (23 tokens, 25 verses, surface 0, controls clean)"
@@ -1108,17 +1100,18 @@ else
     else
         fail "surface-glyph-scan (exit non-zero: controls tripped)"; tail -5 "$OUT" | sed 's/^/        /'
     fi
+fi
 
-    # 5. The shipped product rule, for comparison.
-    # glyphguard.py had NO exit code until §AE: it printed 23/2/25 and returned
-    # 0 for every corpus, so this branch answered «did it run», never «did it
-    # agree». It asserts now.
+# 5. The shipped product rule, for comparison.
+# glyphguard.py had NO exit code until §AE: it printed 23/2/25 and returned
+# 0 for every corpus, so this branch answered «did it run», never «did it
+# agree». It asserts now.
+if need_product "glyphguard.py"; then
     if (cd "$PROD" && python3 "$HERE/glyphguard.py" >"$OUT" 2>&1); then
         pass "glyphguard.py (shipped rule reproduces 23/2/25 — exit code, not a print)"
     else
         fail "glyphguard.py (exit non-zero: shipped rule disagrees with 23/2/25)"
         tail -5 "$OUT" | sed 's/^/        /'
-
     fi
 fi
 
