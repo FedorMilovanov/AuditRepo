@@ -1029,6 +1029,23 @@ if have_product; then
     fi
 fi
 
+# 65. §CG: audit-pro.js:4239 G103 «AGENTS-r-rXX changelog row consistency» reads
+#     AGENTS.md and looks for **AGENTS-rNN** rows with a «NN passed» claim. Those rows
+#     live in AUDIT_HISTORY.md — 95 of them, r140..r243 — and AGENTS.md contains zero,
+#     so the regex never matches, the guard takes its early return, and it has never
+#     compared anything. Its own comment promises «INFO only, no fail», but it is also
+#     no READ: §CF could see and not say; §CG cannot see. Even against the right file
+#     the number would be wrong: it counts occurrences of 'R.ok(' (160) rather than
+#     results, and 51 of those sit in loops.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/changelog-guard-reads-the-wrong-file.py") >"$OUT" 2>&1; then
+        pass "changelog-guard-reads-the-wrong-file (AGENTS-r rows: 0 in AGENTS.md, 95 in AUDIT_HISTORY.md; counts 160 R.ok( strings)"
+    else
+        fail "changelog-guard-reads-the-wrong-file (the guard's file or the changelog moved — re-measure)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

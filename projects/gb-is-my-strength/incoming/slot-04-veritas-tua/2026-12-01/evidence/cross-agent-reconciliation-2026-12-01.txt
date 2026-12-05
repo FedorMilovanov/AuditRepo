@@ -5110,3 +5110,55 @@ CF8. AN ERROR IN MY OWN MEASUREMENT, FIXED BEFORE PUBLICATION. The first replica
      mistake in three costumes.
 
 STATUS: verify-all.sh 66/66 PASS, 0 skipped. Product b3b054c31.
+
+§CG — THE CHANGELOG-vs-CODE CHECK READS A FILE THAT NEVER HELD THE CHANGELOG
+=========================================================================
+
+CG1. THE GUARD. audit-pro.js:4239, G103 «AGENTS-r-rXX changelog row consistency»:
+       const md = fs.readFileSync(path.join(ROOT, 'AGENTS.md'), 'utf8');
+       const claimM = md.match(/\*\*AGENTS-r(\d+)\*\*[\s\S]{0,3000}?(?:Total active
+                       guards:|Итог:)[^|]{0,200}?(\d+)\s*passed/);
+       if (!claimM) { R.note('AGENTS.md: latest row has no machine-readable
+                              "NN passed" claim'); return; }
+       const okCount = (src.match(/R\.ok\(/g) || []).length;
+
+CG2. THE FILE. **AGENTS-rNN** rows live in AUDIT_HISTORY.md — 95 of them, r140..r243.
+     AGENTS.md is «operational contract», 8 148 bytes, and holds ZERO such rows. So
+     claimM is always null, the guard always takes its early return, and its only
+     output is a note that says «no machine-readable claim», on every run, forever.
+
+CG3. THE DATA IT WANTS EXISTS ONE FILE AWAY. Running the same regex over
+     AUDIT_HISTORY.md MATCHES: r212 = 164 passed. The guard is written correctly and
+     looks in the wrong place; one path would have made it work.
+
+CG4. EVEN AGAINST THE RIGHT FILE THE NUMBER WOULD BE WRONG. The guard counts textual
+     occurrences of 'R.ok(' in audit-pro.js: 160. But 51 of those sit in template
+     literals inside loops, where one occurrence reports once per item, so the runner's
+     real R.passed count differs by an order of magnitude. Counting occurrences is not
+     counting results — the same confusion as a grep that takes a mention for a check
+     (§CB).
+
+CG5. WHY IT IS A DEFECT, AND WHY IT IS NOT INFLATED. Nobody is misled today: the guard
+     says nothing and fails nothing, printing the same note on every run. THAT is the
+     defect — consistency between changelog and code was declared checkable, is invoked
+     on every build, and has never once compared anything.
+
+CG6. FORM 60 — a check that cannot see. §CF saw and could not say; §CG does not see and
+     is silent, while looking like a check of exactly what it never reads. §CF was the
+     channel, §CG the addressee. Together they describe the complete failure: an
+     observer may look in the wrong place (§CB), look and stay silent (§CF), or not
+     look at all (§CG) — and in all three the report says «checked».
+
+CG7. WHAT THIS IS NOT. Not a claim the changelog disagrees with the code: I did NOT
+     measure that, because the check that should measure it does not run. Not a claim
+     that r212's 164 «passed» is false. The defect is that NOTHING pairs the two, and
+     verify-all.sh cannot see it.
+
+CG8. REPRODUCE. evidence/changelog-guard-reads-the-wrong-file.txt; gate 65. Controls:
+     A the guard reads AGENTS.md, not AUDIT_HISTORY.md; B AGENTS.md holds zero
+     AGENTS-r rows; C AUDIT_HISTORY.md holds 95; D the counted quantity is occurrences
+     (160) not results, 51 of them looped; E the misread is wired to R.note, which
+     cannot fail. Mutations: claim the right file is read (A); claim the rows are in
+     AGENTS.md (B); claim occurrences equal results (D).
+
+STATUS: verify-all.sh 67/67 PASS, 0 skipped. Product b3b054c31.

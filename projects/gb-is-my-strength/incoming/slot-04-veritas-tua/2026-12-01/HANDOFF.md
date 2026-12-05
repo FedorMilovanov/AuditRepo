@@ -67,6 +67,7 @@ RESULT: all runnable checks passed, 0 skipped
 | **«картинку надо описать» действует на 1 странице из 51; 11 голов baptisty без alt** | `REPORT.md` §CD → `python3 evidence/og-image-alt-required-on-404-only.py` (гейт 62) |
 | **одна карта предлагает пропустить навигацию, девять — нет** | `REPORT.md` §CE → `python3 evidence/one-map-skips-nine-do-not.py` (гейт 63) |
 | **страж og↔LCP говорит в канал `info`, который не может провалить прогон** | `REPORT.md` §CF → `python3 evidence/guard-that-can-see-and-not-say.py` (гейт 64) |
+| **проверка changelog↔код читает `AGENTS.md`, где строк `AGENTS-r` ноль** | `REPORT.md` §CG → `python3 evidence/changelog-guard-reads-the-wrong-file.py` (гейт 65) |
 
 **Сдача сессии: `DELIVERY.md`** — пять форм, четыре исправленные ошибки собственных измерений, что проверено и признано чистым, семь незапущенных хвостов.
 

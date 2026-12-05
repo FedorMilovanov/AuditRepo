@@ -561,3 +561,12 @@ Read in order, §AU–§AZ describe a single system rather than six findings. Ga
 - **Form 59** — an observer that sees and cannot say. §CB never looked at the writer; §CF looks, sees, and has no voice.
 - **An error in my own measurement, fixed before publication.** The first replication ran on *page* files and found zero offenders; og tags and LCP images render from components. Third instance this session of measuring the wrong owner (§CB naming, §CE direct imports).
 - Fix (owner's decision): either wire the guard to `R.warn` if the divergence is a real policy, or delete the six-way comparison and state the policy as «og and hero may differ» — a check nobody can hear is worse than no check.
+### AP. The changelog-vs-code check reads a file that never held the changelog (§CG)
+
+- **The guard.** `audit-pro.js:4239` G103 reads `AGENTS.md` and looks for `**AGENTS-rNN**` rows carrying a «NN passed» claim.
+- **The file.** Those rows live in `AUDIT_HISTORY.md` — **95 of them, r140..r243**. `AGENTS.md` (8 148 bytes, «operational contract») contains **zero**. So the regex never matches, the guard always takes its early `return`, and its only output is the same note every run.
+- **The data exists one file away.** Running the same regex over `AUDIT_HISTORY.md` **matches**: r212 = 164 passed. One path would have made it work.
+- **Even then the number would be wrong:** it counts occurrences of `R.ok(` (160), and **51** sit in template literals inside loops where one occurrence reports once per item.
+- **Form 60** — a check that cannot see. §CF saw and could not say; §CG does not see and is silent while looking like a check of exactly what it never reads. §CB looked in the wrong place, §CF had no voice, §CG has no sight — and in all three the report says «checked».
+- **Not claimed:** that the changelog actually disagrees with the code — I could not measure it, because the check that should does not run.
+- Fix (owner's decision): point the guard at `AUDIT_HISTORY.md`, compare against `R.passed.length` at runtime instead of counting `R.ok(` strings, and decide whether drift is a warning or an error — today it is neither.

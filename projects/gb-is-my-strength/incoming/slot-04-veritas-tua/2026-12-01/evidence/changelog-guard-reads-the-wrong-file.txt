@@ -1,0 +1,23 @@
+THE GUARD (audit-pro.js:4239)
+  reads 'AGENTS.md'            : True
+  reads 'AUDIT_HISTORY.md'     : False
+
+WHERE THE ROWS LIVE
+  AGENTS.md        : 8148 bytes, 0 AGENTS-r rows
+  AUDIT_HISTORY.md : 164846 bytes, 95 AGENTS-r rows (r140..r243)
+
+  claim regex matches AGENTS.md        : False
+  claim regex matches AUDIT_HISTORY.md : True  (r212 = 164)
+
+THE QUANTITY THE GUARD COUNTS
+  occurrences of 'R.ok(' in audit-pro.js : 160
+    of which with a template literal     : 51  (one per item at runtime)
+
+  the missing-claim branch calls R.note  : True
+  the drift branch calls R.note          : True
+
+control A — the guard reads AGENTS.md, not the changelog : OK
+control B — AGENTS.md has no AGENTS-r rows : OK (0)
+control C — the rows exist one file away : OK (95)
+control D — counted quantity is occurrences, not results : OK (160 vs 51 looped)
+control E — the misread is wired to an inert channel : OK
