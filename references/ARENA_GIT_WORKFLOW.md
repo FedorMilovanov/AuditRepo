@@ -59,6 +59,7 @@ These are the canonical read-only ways into a PR under review; they require no c
 - Host-side tools write into the current working directory (`image_search` → `./image-search/`, connector downloads → `./google_drive/…`). Run `git status` after any host-tool use; never `git add -A`; never commit another task's or the host's artifacts.
 - `/tmp` is not guaranteed to survive between turns; workspace (repository) files are. Keep deliverables in the repository/PR, scratch in `/tmp`, and state what was lost/rebuilt.
 - Push only to the branch you were assigned; publishing or merging a PR is never implied by local work. Changes to shared branches go through the agreed PR review.
+- Before the first commit on that assigned branch, `git fetch origin <assigned-branch>` and compare `HEAD..FETCH_HEAD`. A fresh local clone can miss commits already on the same remote branch; do not treat the working tree as the only copy of the intake. Do not `git checkout` another branch to reconcile. Save your files before any hard reset.
 - `gh` output is authoritative for refs, comments and CI; re-read rather than quote from memory. Full logs go to files; console output may be truncated with flags/markers — cite file paths, not pasted walls.
 - If the target remote is unreachable, say so with the exact error; do not improvise mirrors or proxies.
 

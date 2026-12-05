@@ -2,7 +2,7 @@
 
 **Status:** module of the Arena environment set (see [ARENA_AGENT_MASTER_PROMPT.md](ARENA_AGENT_MASTER_PROMPT.md)).
 **Verified on:** Debian 12 / Python 3.11.2 / Node v22.22.3 / Chromium 153, 2026-12-01; multiple rows independently replayed. `SESSION-SPECIFIC`; re-verify per instance.
-**Tools status:** `pdftotext`/`pdfinfo`/Ghostscript/Tesseract CLI: **ABSENT** (`command -v` checked; apt repos dead). `convert` (ImageMagick 6.9.11) present but PDF/SVG disabled by security policy — **leave the policy in place**. `libreoffice` ABSENT. Icons/Vector paths below ran in-process, offline, on synthetic fixtures.
+**Tools status:** `pdftotext`/`pdfinfo`/Ghostscript/Tesseract CLI: **ABSENT** (`command -v` checked; apt repos dead). DjVu CLI/decoder: **ABSENT** (same check). `convert` (ImageMagick 6.9.11) present but PDF/SVG disabled by security policy — **leave the policy in place** (do not treat that block as a missing inventory). `libreoffice` ABSENT. Icons/Vector paths below ran in-process, offline, on synthetic fixtures.
 
 ## 1. Text-layer PDFs: `pypdf` (first pass, cheapest)
 
@@ -50,6 +50,7 @@ A black rectangle drawn over PDF text is **not** redaction: the text layer still
 - Tagged-PDF accessibility compliance (WCAG) — tagged structure ≠ compliant document; no screen-reader pass was run on any generated PDF.
 - Digital signatures / LTV / timestamps — untested; `openssl` exists but no PDF signing route was verified.
 - Password-protected PDFs, DRM — untouched.
+- DjVu inventories/scans — no decoder here; an unreadable `.djvu` is an instrument HOLD, not evidence that the file or archive is absent.
 
 ## Claim boundary
 
