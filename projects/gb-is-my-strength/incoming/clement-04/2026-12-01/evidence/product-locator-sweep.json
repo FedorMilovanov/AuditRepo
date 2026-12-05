@@ -1,5 +1,5 @@
 {
- "product_main": "6542c9b2",
+ "product_main": "dba5733",
  "rows": 24,
  "rows_ok": 24,
  "files_checked": 27,
@@ -202,7 +202,7 @@
   },
   {
    "id": "C4-11",
-   "locator": "`NagornayaChast4MainShell.astro:35`",
+   "locator": "`NagornayaChast4MainShell.astro:35` — **исправлено продуктом** на `dba5733` (слот `modified` → `published`); остаются `BaptistyRossiiDvaSezda1884Body`, `GoneniyaISovest`, `NochNaKure`, `PeterburgskayaLiniya`, `YuzhnayaShtunda`, `HermenevtikaBody`, `KodDaVinchiArticleHeaderHero`, `KrajneBody`",
    "checks": [
     {
      "file": "NagornayaChast4MainShell.astro",

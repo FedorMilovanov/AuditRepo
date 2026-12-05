@@ -104,8 +104,8 @@
   },
   {
    "id": "C4-11",
-   "what": "«Опубликовано» в слоте modified",
-   "locator": "`NagornayaChast4MainShell.astro:35`",
+   "what": "«Опубликовано» стоит в слоте `data-editorial-slot=\"modified\"`: дата публикации объявлена датой изменения. Одна строка исправлена продуктом, восемь живых файлов держат то же",
+   "locator": "`NagornayaChast4MainShell.astro:35` — **исправлено продуктом** на `dba5733` (слот `modified` → `published`); остаются `BaptistyRossiiDvaSezda1884Body`, `GoneniyaISovest`, `NochNaKure`, `PeterburgskayaLiniya`, `YuzhnayaShtunda`, `HermenevtikaBody`, `KodDaVinchiArticleHeaderHero`, `KrajneBody`",
    "tier": "T1",
    "bucket": "**дубль** `SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS`",
    "peer": "#613 (dateline lane)",

@@ -419,7 +419,11 @@ def check_handoff_matches_evidence(errors):
             if want and fp.get('product_main') and not want.startswith(fp['product_main']):
                 fail(f'line-fingerprints.json is for {fp["product_main"]}, but the newest '
                      f'drift checkpoint is {want[:8]}', errors)
-        changed = fp.get('changed_since_previous') or []
+        if fp.get('product_main') and 'previous_ref_of_drift' not in fp:
+            fail('line-fingerprints.json has no previous_ref_of_drift: a re-run on the same '
+                 'ref would wipe the drift result it is supposed to carry', errors)
+        changed = (fp.get('changed_vs_previous_ref')
+                   if fp.get('previous_ref_of_drift') else fp.get('changed_since_previous')) or []
         report_text = (INTAKE / 'REPORT.md').read_text(encoding='utf-8')
         m = re.search(r'<!--\s*lines-changed:\s*(\d+)\s*-->', report_text)
         if m is None:

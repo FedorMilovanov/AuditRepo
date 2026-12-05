@@ -1,6 +1,6 @@
 {
- "product_main": "6542c9b2",
- "previous_ref": "6542c9b2",
+ "product_main": "dba5733",
+ "previous_ref": "dba5733",
  "rows": [
   {
    "id": "C4-01",
@@ -125,8 +125,8 @@
     {
      "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
      "line": 35,
-     "sha1": "2461f509db3d",
-     "text": "<p class=\"article-updated text-stone-400 text-xs mt-1 font-mono\" data-editorial-slot=\"modified\">Опубликовано: <time date"
+     "sha1": "554c41af0152",
+     "text": "<p class=\"article-updated text-stone-400 text-xs mt-1 font-mono\" data-editorial-slot=\"published\">Опубликовано: <time dat"
     }
    ]
   },
@@ -466,8 +466,8 @@
     {
      "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
      "line": 35,
-     "sha1": "2461f509db3d",
-     "text": "<p class=\"article-updated text-stone-400 text-xs mt-1 font-mono\" data-editorial-slot=\"modified\">Опубликовано: <time date"
+     "sha1": "554c41af0152",
+     "text": "<p class=\"article-updated text-stone-400 text-xs mt-1 font-mono\" data-editorial-slot=\"published\">Опубликовано: <time dat"
     }
    ]
   },
@@ -717,5 +717,18 @@
  ],
  "cited_lines": 62,
  "changed_since_previous": [],
- "method": "sha1 обрезанной строки; сравнивается с предыдущим снимком"
+ "changed_vs_previous_ref": [
+  {
+   "id": "C4-11",
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "line": 35
+  },
+  {
+   "id": "C4-12#jsonl",
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "line": 35
+  }
+ ],
+ "previous_ref_of_drift": "6542c9b2",
+ "method": "sha1 обрезанной строки; changed_since_previous — с прошлым запуском, changed_vs_previous_ref — с предыдущим чекпойнтом, переживает перепрогоны"
 }

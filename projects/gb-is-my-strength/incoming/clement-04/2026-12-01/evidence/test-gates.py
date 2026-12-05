@@ -248,8 +248,11 @@ def mut_coverage_blind(dest):
 def mut_fingerprint_changed(dest):
     path = dest / 'evidence' / 'line-fingerprints.json'
     data = json.loads(path.read_text(encoding='utf-8'))
-    # Мутация добавляет изменившееся место, о котором отчёт молчит.
-    data['changed_since_previous'] = [{'id': 'C4-01', 'file': 'x.astro', 'line': 47}]
+    # Мутация добавляет изменившееся место, о котором отчёт молчит. Правится тот носитель,
+    # который гейт действительно читает: вынесенная запись о дрейфе, а не сравнение с
+    # прошлым запуском (его легко обнулить, и мутация станет декоративной).
+    carried = data.get('changed_vs_previous_ref') or []
+    data['changed_vs_previous_ref'] = carried + [{'id': 'C4-01', 'file': 'x.astro', 'line': 47}]
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
@@ -424,6 +427,15 @@ def mut_spotcheck_reachable(dest):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
 
 
+
+def mut_line_drift_wiped(dest):
+    path = dest / 'evidence' / 'line-fingerprints.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['previous_ref_of_drift'] = data['product_main']
+    data['changed_vs_previous_ref'] = []
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -468,6 +480,7 @@ CASES = [
     ('итог цены URL разошёлся со своими же строками', mut_url_cost_totals, 'add up to'),
     ('патч помет правит больше строк, чем обещает', mut_patch_overreach, 'lines changed'),
     ('выборка подтвердила достижимый файл', mut_spotcheck_reachable, 'found reachable'),
+    ('запись дрейфа по строкам обнулена', mut_line_drift_wiped, 'cited lines changed'),
     ('MASTER отсутствует', mut_master_missing, 'MASTER_BUG_MATRIX.md'),
     ('файл предложения отсутствует', mut_proposal_missing, 'master-row-text.md'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),

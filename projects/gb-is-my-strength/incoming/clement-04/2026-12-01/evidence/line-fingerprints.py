@@ -78,13 +78,26 @@ def main() -> int:
     else:
         prev_ref = None
 
+    # Результат дрейфа нельзя хранить в поле, которое обнуляется при перепрогоне на том
+    # же коммите: сравнение «с прошлым запуском» на нём всегда даёт ноль. Поэтому то, что
+    # сделал дрейф от предыдущего чекпойнта, живёт отдельно и переживает повторные прогоны.
+    carried_ref, carried_changed = prev_ref, changed
+    old_payload = {}
+    if prev.is_file():
+        old_payload = json.loads(prev.read_text(encoding='utf-8'))
+    if old_payload.get('previous_ref_of_drift'):
+        carried_ref = old_payload['previous_ref_of_drift']
+        carried_changed = old_payload.get('changed_vs_previous_ref') or carried_changed
     payload = {
         'product_main': commit,
         'previous_ref': prev_ref,
         'rows': out,
         'cited_lines': cited,
         'changed_since_previous': changed,
-        'method': 'sha1 обрезанной строки; сравнивается с предыдущим снимком',
+        'changed_vs_previous_ref': carried_changed,
+        'previous_ref_of_drift': carried_ref,
+        'method': 'sha1 обрезанной строки; changed_since_previous — с прошлым запуском, '
+                  'changed_vs_previous_ref — с предыдущим чекпойнтом, переживает перепрогоны',
     }
     prev.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'отпечатки @ {commit}: строк {cited}, изменилось с {prev_ref}: {len(changed)}')

@@ -1,6 +1,6 @@
 {
- "product_ref": "6542c9b2",
- "previous_ref": "6542c9b2",
+ "product_ref": "dba5733",
+ "previous_ref": "dba5733",
  "files": [
   {
    "file": "src/components/about/AboutArticle.astro",
@@ -149,23 +149,23 @@
   },
   {
    "file": "src/components/nagornaya/chast-1/NagornayaChast1MainShell.astro",
-   "sha1": "079194579b9a",
-   "bytes": 91443
+   "sha1": "2097adf00158",
+   "bytes": 91444
   },
   {
    "file": "src/components/nagornaya/chast-2/NagornayaChast2MainShell.astro",
-   "sha1": "eca08fe28725",
-   "bytes": 63672
+   "sha1": "e2c4c505b234",
+   "bytes": 63673
   },
   {
    "file": "src/components/nagornaya/chast-3/NagornayaChast3MainShell.astro",
-   "sha1": "c6dbf465fb4e",
-   "bytes": 74992
+   "sha1": "986bc8b3b0ba",
+   "bytes": 74993
   },
   {
    "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
-   "sha1": "480afabb53d0",
-   "bytes": 111256
+   "sha1": "dba63c10648b",
+   "bytes": 111257
   },
   {
    "file": "src/components/nagornaya/chast-4/NagornayaChast4PageChrome.astro",
@@ -179,8 +179,8 @@
   },
   {
    "file": "src/components/nagornaya/chast-5/NagornayaChast5MainShell.astro",
-   "sha1": "7dafba8445a7",
-   "bytes": 102310
+   "sha1": "dd3f7ea6b0c1",
+   "bytes": 102311
   },
   {
    "file": "src/components/article-pilots/ne-v-odinochku/NeVOdinochkuBody.astro",
@@ -974,8 +974,12 @@
  ],
  "changed_since_previous": [],
  "changed_vs_previous_ref": [
-  "src/pages/biografii/index.astro"
+  "src/components/nagornaya/chast-1/NagornayaChast1MainShell.astro",
+  "src/components/nagornaya/chast-2/NagornayaChast2MainShell.astro",
+  "src/components/nagornaya/chast-3/NagornayaChast3MainShell.astro",
+  "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+  "src/components/nagornaya/chast-5/NagornayaChast5MainShell.astro"
  ],
- "previous_ref_of_drift": "e709e02",
+ "previous_ref_of_drift": "6542c9b2",
  "method": "sha1 содержимого каждого файла, который цитирует пакет"
 }
