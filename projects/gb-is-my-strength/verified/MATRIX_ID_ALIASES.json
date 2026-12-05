@@ -1,6 +1,10 @@
 {
   "version": 1,
   "aliases": {
+    "SYS-BIBLE-APP-BROWSER-DIAGNOSTIC-ADJUDICATION": {
+      "status": "retired",
+      "reason": "2026-12-05: Product #2439 exact-head seven workflows PASS; per-message diagnostic arrays, 15/15 controls in each engine, resulting main 3e884f3 exact two-file blob match. See verified/CLOSURE_LEDGER.md."
+    },
     "AGENTS-r321": {
       "status": "informational",
       "reason": "Opaque AGENTS revision self-reference; reverify explicitly says it is not an active bug."
