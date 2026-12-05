@@ -611,3 +611,10 @@ Third fix to the same gate in one session, same class as AS: the message did not
 - **Fixed.** `product_state()` returns `absent` / `incomplete` / `ok`. `absent` → `needs Product at <path> (nothing there)`. `incomplete` → `NOT a Product: <path> exists but lacks …`, plus a NOTE in the verdict saying the path is wrong rather than the host limited. `ok` → unchanged, 0 NOT_RUN.
 - **Measured.** 68/0/0/0 · 8/0/0/52 + NOTE · 8/0/0/52 without NOTE.
 - **Why it is filed:** the whole point of counting `NOT_RUN` (AQ) is that a reader can tell verified from unverified. That only works if the stated reason is the real one.
+
+### AU. Mutation check: can this gate fail at all (§CH13)
+
+- **Why.** A green run of 68 checks is a claim about 68 checks. It is worth nothing until at least one of them is shown able to go red.
+- **Three mutations, three classes, each on a product copy.** Byte appended to `css/command-palette.css` → `stale-asset-revisions` red, `cache-bust.js exit=1`. `Часть I` → `Часть IX` in `data/series.json` → `gill-slug-numeral-divergence` red. Unsafe `echo hi | tee` without `pipefail` added to a workflow → `workflow-pipefail-swallow` red. All three: **67 passed, 1 failed, exit 1**, with a reason in the label.
+- **A mutation of mine that was wrong, not a gate defect.** The first M2 edited an `<h1>`; the gate stayed green because `gill-slug-numeral-divergence.py` takes the numeral from `series.json` `title` and reads `h1` only for display. I had written it up as «did not catch» before reading what the script reads. The corrected mutation reddens immediately.
+- **What remains unproven.** That all 68 can fail. Some findings in this package invert the polarity — they are green *because* the defect exists (§CA, §CB, §CG) and redden when it is fixed. A full mutation set over 52 blocks is separate work, not part of this delivery.
