@@ -9,20 +9,47 @@
 #   FAIL   — disagrees; the whole run exits non-zero
 #
 # It is not a gate on the repository. It is a gate on THIS PACKAGE's claims.
+#
+# FAIL-CLOSED, added 2026-12-02. This script used to be fail-open: Product checks
+# sat inside `if have_product; then … fi` with no else, so on a host without
+# Product they vanished silently while the last line still said «all runnable
+# checks passed». Measured before the fix: 7 PASS, no mention of 52 missing.
+# That is the §CG defect this package is about — a check that cannot see, under a
+# report that says «checked». It was my own instrument.
+#
+#   NOT_RUN — counted, named in the verdict, and never described as passed.
+# Confirmed after the fix: without Product the same host reports
+# «8 passed, 0 failed, 3 skipped, 49 not run» and says the claims are UNVERIFIED.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=$(mktemp)
 trap 'rm -f "$OUT"' EXIT
 FAILED=0
 SKIPPED=0
+PASSED=0
+NOT_RUN=0
 
-pass() { printf '  PASS  %s\n' "$1"; }
-skip() { printf '  SKIP  %s\n        -> %s\n' "$1" "$2"; SKIPPED=$((SKIPPED+1)); }
-fail() { printf '  FAIL  %s\n' "$1"; FAILED=$((FAILED+1)); }
+pass()    { printf '  PASS  %s\n' "$1"; PASSED=$((PASSED+1)); }
+skip()    { printf '  SKIP  %s\n        -> %s\n' "$1" "$2"; SKIPPED=$((SKIPPED+1)); }
+fail()    { printf '  FAIL  %s\n' "$1"; FAILED=$((FAILED+1)); }
+not_run() { printf '  NOT_RUN  %s\n        -> %s\n' "$1" "$2"; NOT_RUN=$((NOT_RUN+1)); }
 
 # Product root: honour PRODUCT_ROOT, else the conventional sibling checkout.
 PROD=${PRODUCT_ROOT:-/home/user/gbs}
 have_product() { [ -f "$PROD/data/bible/public-domain-russyn.json" ]; }
+
+# A Product-dependent block opens with `need_product "<what it checks>"`. When
+# Product is absent the label is COUNTED as not run — so the total is arithmetic
+# a reviewer can check, not a silence they have to notice. One label per block,
+# even when the block runs several scripts: the label names the CLAIM, and the
+# FAIL/PASS lines inside say which script disagreed.
+need_product() {
+    if have_product; then
+        return 0
+    fi
+    not_run "$1" "needs Product at $PROD"
+    return 1
+}
 
 echo "== Product-independent checks =="
 
@@ -264,7 +291,7 @@ fi
 #     reproduction has its own artefact (workflow-pipefail-swallow.txt) and its
 #     own command, and this check names that command rather than pretending the
 #     cheap version covers it (§AE).
-if have_product; then
+if need_product "workflow-pipefail-swallow.py"; then
     if (cd "$PROD" && python3 "$HERE/workflow-pipefail-swallow.py" --census) >"$OUT" 2>&1; then
         npipes=$(sed -n 's/.*blocks piping into tee\/cat\/grep\/\.\.\.   : \([0-9][0-9]*\).*/\1/p' "$OUT" | head -1)
         nunsafe=$(sed -n 's/.*of those WITHOUT pipefail             : \([0-9][0-9]*\).*/\1/p' "$OUT" | head -1)
@@ -283,7 +310,7 @@ fi
 #     that was removed. The notice it suppresses names the script CI must run
 #     (`verify-font-assets.mjs`), and neither of these two workflows runs it.
 #     Needs Product; about five seconds (it runs the real step in a temp tree).
-if have_product; then
+if need_product "workflow-dead-command-swallow.py"; then
     if (cd "$PROD" && python3 "$HERE/workflow-dead-command-swallow.py") >"$OUT" 2>&1; then
         nsteps=$(grep -c "^      node scripts/" "$OUT" | head -1)
         pass "workflow-dead-command-swallow ($nsteps steps green over a command that always exits 2; replacement verified absent)"
@@ -301,7 +328,7 @@ fi
 #     gone. The same arm finds a SECOND defect in the same file: /\\bмін\\b/ uses
 #     \b on a Cyrillic word, and \b is ASCII-only in JavaScript, so one of its
 #     two ERROR rules cannot ever fire.
-if have_product; then
+if need_product "mdx-audit-empty-corpus.py"; then
     if (cd "$PROD" && python3 "$HERE/mdx-audit-empty-corpus.py") >"$OUT" 2>&1; then
         pass "mdx-audit-empty-corpus (0 files -> «passed»/exit 0; /\\bмін\\b/ rule dead, literal rule alive and exit 1)"
     else
@@ -317,7 +344,7 @@ fi
 #     Also checks each rule against the example printed in its own description:
 #     mixed-word-glue does not match «труженикаnister», the example its own desc
 #     gives, because the rule demands an UPPERCASE Latin letter after Cyrillic.
-if have_product; then
+if need_product "mdx-audit-strict-gap.py"; then
     if (cd "$PROD" && python3 "$HERE/mdx-audit-strict-gap.py") >"$OUT" 2>&1; then
         pass "mdx-audit-strict-gap (7 of 9 rules warning-only without --strict; 2 error rules, 1 dead; 1 rule misses its own example)"
     else
@@ -331,7 +358,7 @@ fi
 #     --strict-title is given, and that flag appears in ZERO invocations across
 #     package.json and all 86 workflows. Two article titles have already changed;
 #     without the flag they are ℹ️ warnings under a ✅ line and the chain exits 0.
-if have_product; then
+if need_product "unrequested-strict-flags.py"; then
     if (cd "$PROD" && python3 "$HERE/unrequested-strict-flags.py") >"$OUT" 2>&1; then
         pass "unrequested-strict-flags (--strict-title: 0 invocations; 2 titles changed; plain exit 0, strict exit 1)"
     else
@@ -346,7 +373,7 @@ fi
 #     the same breakage in 404.html exits 1. 51 of 52 reference-only copies
 #     disagree with src/lib/asset-version.js by 95% while the step prints
 #     "Asset revisions are synchronized".
-if have_product; then
+if need_product "cache-bust-protected-set.py"; then
     if (cd "$PROD" && python3 "$HERE/cache-bust-protected-set.py") >"$OUT" 2>&1; then
         pass "cache-bust-protected-set (inspected: 4 of 57; baselined pages protected: 43/43)"
     else
@@ -372,7 +399,7 @@ fi
 #     segment does not: two of the four workflows:check scripts are reachable
 #     only through dist-dry-run.yml, whose sole trigger is workflow_dispatch.
 #     Both are real contracts — the arm proves each fails on a real violation.
-if have_product; then
+if need_product "ci-check-not-in-ci.py"; then
     if (cd "$PROD" && python3 "$HERE/ci-check-not-in-ci.py") >"$OUT" 2>&1; then
         pass "ci-check-not-in-ci (2 of 4 workflows:check scripts never run automatically; both proven able to fail)"
     else
@@ -388,7 +415,7 @@ fi
 #     as does removing the .mso-backdrop selector, as does expressing a forbidden
 #     `force: true` through a variable. Removal of the text entirely does fail it
 #     — so it detects deletion, not substitution.
-if have_product; then
+if need_product "source-text-contract-census.py"; then
     if (cd "$PROD" && python3 "$HERE/source-text-contract-census.py") >"$OUT" 2>&1; then
         pass "source-text-contract-census (2 of 48 chain scripts assert on source text; both controls hold)"
     else
@@ -408,7 +435,7 @@ fi
 #     no file, so 60 of the 104 URLs in sitemap.xml (58% of the site) are outside
 #     the guard's reach entirely. Two of the three files added since the baseline
 #     was written are build templates, not pages.
-if have_product; then
+if need_product "baseline-corpus-blindspot.py"; then
     if (cd "$PROD" && python3 "$HERE/baseline-corpus-blindspot.py") >"$OUT" 2>&1; then
         pass "baseline-corpus-blindspot (gate corpus 46; 60/104 sitemap URLs Astro-only and unreachable)"
     else
@@ -421,7 +448,7 @@ fi
 #     and scripts/gill-series-data-consistency-audit.js encodes the contradiction
 #     as canonical reading order — it PASSES. check-public-content-baseline.js also
 #     passes, because H1 changes are «ℹ️ Non-blocking».
-if have_product; then
+if need_product "gill-slug-numeral-divergence.py"; then
     if (cd "$PROD" && python3 "$HERE/gill-slug-numeral-divergence.py") >"$OUT" 2>&1; then
         pass "gill-slug-numeral-divergence (chast-4 = «Часть III», chast-3 = «Часть IV»; gate encodes and passes)"
     else
@@ -436,7 +463,7 @@ fi
 #     links-graph, search-manifest and all six pages agree with each other.
 #     The correct fix already exists — 20f1d8b73 (2026-11-13, 71 -> 23) — on
 #     remotes/origin/arena/4786e4e2-gb-is-my-strength, not an ancestor of main.
-if have_product; then
+if need_product "abandoned-reading-time-fix.py"; then
     if (cd "$PROD" && python3 "$HERE/abandoned-reading-time-fix.py") >"$OUT" 2>&1; then
         pass "abandoned-reading-time-fix (part III 71 min vs 4186 words; gate exit 0; fix 20f1d8b73 unmerged)"
     else
@@ -450,7 +477,7 @@ fi
 #     (180 wpm, round up, reader-visible text only) in five scripts that exist
 #     nowhere in main. Applying that policy's own functions to the pages main
 #     serves finds five series parts off by more than 20%, one by 173%.
-if have_product; then
+if need_product "unmerged-reading-time-policy.py"; then
     if (cd "$PROD" && python3 "$HERE/unmerged-reading-time-policy.py") >"$OUT" 2>&1; then
         pass "unmerged-reading-time-policy (5 of 9 parts off >20%; policy scripts absent from main)"
     else
@@ -465,7 +492,7 @@ fi
 #     AND wordCount in one SITE_CONFIG object; 9 page heads declare both, 8 agree
 #     and 1 contradicts itself by 3.09x. The finding survives the switch to the
 #     delivered page, and the §AV table was measuring a non-delivered artefact.
-if have_product; then
+if need_product "delivered-page-truth.py"; then
     if (cd "$PROD" && python3 "$HERE/delivered-page-truth.py") >"$OUT" 2>&1; then
         pass "delivered-page-truth (§AU survives on delivered page: 3.09x; §AV measured non-delivered files)"
     else
@@ -479,7 +506,7 @@ fi
 #     match their own prose (0.97–1.01); chast-4 claims 8094 against 5223 words
 #     actually delivered (1.55x), and the number is not reachable from any part
 #     of the page. Carried verbatim out of the legacy document in 975e6be43.
-if have_product; then
+if need_product "published-wordcount-truth.py"; then
     if (cd "$PROD" && python3 "$HERE/published-wordcount-truth.py") >"$OUT" 2>&1; then
         pass "published-wordcount-truth (4 of 5 JSON-LD word counts honest; chast-4 1.55x; 35 orphan sections)"
     else
@@ -494,7 +521,7 @@ fi
 #     not contain, and applyReviewDecisions() throws on the first of them, so the
 #     42 perfectly applicable ones never run. The check that would report the
 #     split needs a dist/ build; the one that runs without one prints ✅.
-if have_product; then
+if need_product "editorial-decisions-unapplied.py"; then
     if (cd "$PROD" && python3 "$HERE/editorial-decisions-unapplied.py") >"$OUT" 2>&1; then
         pass "editorial-decisions-unapplied (48 approved decisions; 6 orphan the apply step; registry 1 approved / 42 inconsistent)"
     else
@@ -508,7 +535,7 @@ fi
 #     timestamp of a service commit — 9 of them a github-actions bot run whose
 #     own clock it wrote back into the article. 34 pages carry human dates, so
 #     the criterion measures provenance rather than asserting it.
-if have_product; then
+if need_product "editorial-dates-are-build-times.py"; then
     if (cd "$PROD" && python3 "$HERE/editorial-dates-are-build-times.py") >"$OUT" 2>&1; then
         pass "editorial-dates-are-build-times (14 of 48 pages dated by a machine instant; 34 human)"
     else
@@ -521,7 +548,7 @@ fi
 #     chain — every arrow is a check. If a link stops being true the arm names
 #     it and fails, because a narrative whose links are not executable is the
 #     exact defect this series has been documenting for six waves.
-if have_product; then
+if need_product "reading-time-chain.py"; then
     if (cd "$PROD" && python3 "$HERE/reading-time-chain.py") >"$OUT" 2>&1; then
         pass "reading-time-chain (9 links AU->AZ all hold; every wave represented)"
     else
@@ -536,7 +563,7 @@ fi
 #     preserved protected HTML artifacts: 53」 and then ✅ synchronized. The one
 #     unprotected file (404.html) is fully current, which proves the rewrite
 #     works and the protection is what freezes the stale set.
-if have_product; then
+if need_product "stale-asset-revisions.py"; then
     if (cd "$PROD" && python3 "$HERE/stale-asset-revisions.py") >"$OUT" 2>&1; then
         pass "stale-asset-revisions (22 of 34 references stale; protected files frozen; 404.html current)"
     else
@@ -550,7 +577,7 @@ fi
 #     (1597 -> 9 min) backs the page. The search UI shows the wrong one. The page
 #     head has said 8 since the native port (6a2430d54, 2026-06-23) — one carrier
 #     was corrected and four were left behind.
-if have_product; then
+if need_product "five-carriers-one-number.py"; then
     if (cd "$PROD" && python3 "$HERE/five-carriers-one-number.py") >"$OUT" 2>&1; then
         pass "five-carriers-one-number (4 carriers say 15, page says 8, page arithmetic agrees)"
     else
@@ -563,7 +590,7 @@ fi
 #     site advertises 104. 49 sitemap pages are not in it, and 18 of those belong
 #     to whole series the file never names. The guard that exists (G88) checks
 #     only what IS listed. This checks what is missing.
-if have_product; then
+if need_product "llms-txt-completeness.py"; then
     if (cd "$PROD" && python3 "$HERE/llms-txt-completeness.py") >"$OUT" 2>&1; then
         pass "llms-txt-completeness (49 of 104 pages absent; 18 belong to 3 unlisted series)"
     else
@@ -576,7 +603,7 @@ fi
 #     the manifest says something different from the page's own JSON-LD on 16 of
 #     26 measurable items. `rss-feed-normalizer.js --check` is green because it
 #     compares the feed to its own two inputs, never to the pages it describes.
-if have_product; then
+if need_product "rss-dates-two-sources.py"; then
     if (cd "$PROD" && python3 "$HERE/rss-dates-two-sources.py") >"$OUT" 2>&1; then
         pass "rss-dates-two-sources (feed==manifest, 16 of 26 pages disagree with both)"
     else
@@ -590,7 +617,7 @@ fi
 #     to be on the page. G78 (audit-pro.js:3388) tests for the string
 #     "BreadcrumbList" inside two path regexes, so it passes what it can see and
 #     never looks at the other 27 routes carrying breadcrumbs.
-if have_product; then
+if need_product "breadcrumbs-markup-not-path.py"; then
     if (cd "$PROD" && python3 "$HERE/breadcrumbs-markup-not-path.py") >"$OUT" 2>&1; then
         pass "breadcrumbs-markup-not-path (42 markup trails, 19 with no visible path)"
     else
@@ -603,7 +630,7 @@ fi
 #     reader the page does not exist, the link is stale and the address may be
 #     wrong. The page exists; the reader is offline. The offline browser test
 #     asserts the fixture's own h1 and never reads the real page's wording.
-if have_product; then
+if need_product "offline-says-not-found.py"; then
     if (cd "$PROD" && python3 "$HERE/offline-says-not-found.py") >"$OUT" 2>&1; then
         pass "offline-says-not-found (fallback works, says «не найдена» x2, «offline» x0)"
     else
@@ -616,7 +643,7 @@ fi
 #     policy; nothing executes it. /karty/ishod/route.json says hub=withheld AND
 #     indexable:true, sitemap:true — and the site is wholly public. Two routes
 #     declare llms:false while llms.txt lists them.
-if have_product; then
+if need_product "route-json-self-contradiction.py"; then
     if (cd "$PROD" && python3 "$HERE/route-json-self-contradiction.py") >"$OUT" 2>&1; then
         pass "route-json-self-contradiction (2 contradicted; ishod is withheld and public)"
     else
@@ -629,7 +656,7 @@ fi
 #     title with the page's h1, and its readTime with the page's printed times.
 #     Both are guarded by legacyIsAuthoritative(profile) — and 0 of 104 routes
 #     qualify, so the rule runs for nobody while the file exits 0.
-if have_product; then
+if need_product "gate-reaches-zero-pages.py"; then
     if (cd "$PROD" && python3 "$HERE/gate-reaches-zero-pages.py") >"$OUT" 2>&1; then
         pass "gate-reaches-zero-pages (guard satisfied by 0 of 104; 5 genuine drifts behind it)"
     else
@@ -643,7 +670,7 @@ fi
 #     WCAG requires the author to say so with aria-hidden/role. 20 content images
 #     carry an empty alt with no such marker, 10 of them on delivered pages, and
 #     the neighbouring caption already holds the text the alt should contain.
-if have_product; then
+if need_product "alt-empty-is-not-decorative.py"; then
     if (cd "$PROD" && python3 "$HERE/alt-empty-is-not-decorative.py") >"$OUT" 2>&1; then
         pass "alt-empty-is-not-decorative (0 missing alt; 20 content images empty, 0 marked decorative)"
     else
@@ -657,7 +684,7 @@ fi
 #     /map/, /karty/*, /konfessii/* — never render it: 14 delivered pages have no
 #     skip link, 5 of them no <main> to skip to. The one contract that asserts it
 #     computes over /articles/ alone; audit-pro.js never mentions skip-link.
-if have_product; then
+if need_product "skip-link-one-layout-only.py"; then
     if (cd "$PROD" && python3 "$HERE/skip-link-one-layout-only.py") >"$OUT" 2>&1; then
         pass "skip-link-one-layout-only (38 work, 14 delivered pages omit it, 5 have no <main>)"
     else
@@ -674,7 +701,7 @@ fi
 #     "root legacy HTML are reference representations". Measured on the layer that
 #     ships instead: §BJ's 20 empty-alt images are 0 (10 of them were never
 #     delivered), and §BK's "5 pages with no <main>" is 0 (all 14 have <main>).
-if have_product; then
+if need_product "delivered-layer-is-not-the-file.py"; then
     if (cd "$PROD" && python3 "$HERE/delivered-layer-is-not-the-file.py") >"$OUT" 2>&1; then
         pass "delivered-layer-is-not-the-file (113 astro routes; 52 shadows ship none; §BJ 20->0, §BK 5->0)"
     else
@@ -690,7 +717,7 @@ fi
 #     "mandatory production contracts" that receive them is dist-publication-audit.js,
 #     which names 17 files explicitly and whose ONE rule over every dist HTML checks
 #     the CSP meta tag. alt is checked nowhere on the dist side.
-if have_product; then
+if need_product "rules-run-on-half-the-routes.py"; then
     if (cd "$PROD" && python3 "$HERE/rules-run-on-half-the-routes.py") >"$OUT" 2>&1; then
         pass "rules-run-on-half-the-routes (52 of 113 shadowed; 61 skipped by 140 guards; dist gate names 17)"
     else
@@ -707,7 +734,7 @@ fi
 #     none: no script and no workflow outside src/ names its media module. G74 in
 #     audit-pro.js matches alt only when quoted, so `alt={…}` never matches it —
 #     a source-side rule could not see these values even if it reached the file.
-if have_product; then
+if need_product "alt-in-data-checked-for-two-series.py"; then
     if (cd "$PROD" && python3 "$HERE/alt-in-data-checked-for-two-series.py") >"$OUT" 2>&1; then
         pass "alt-in-data-checked-for-two-series (genesis-6 + teen checked; apostasy has no contract; G74 blind to alt={})"
     else
@@ -723,7 +750,7 @@ fi
 #     not, across 16 routes, and G57 reports zero offenders either way. All 77 sit
 #     in a box whose CSS owns the geometry, so no visible shift follows today —
 #     the arm counts that state separately instead of inflating it.
-if have_product; then
+if need_product "declared-size-never-compared-to-file.py"; then
     if (cd "$PROD" && python3 "$HERE/declared-size-never-compared-to-file.py") >"$OUT" 2>&1; then
         pass "declared-size-never-compared-to-file (51 truthful / 77 unrenderable / 0 naked; G57 sees neither)"
     else
@@ -741,7 +768,7 @@ fi
 #     class as §BM's «shadow newer than source != drift», in the other direction.
 #     This arm asserts the finding AND the refutation, so the false version cannot
 #     come back and the true one cannot be overstated either.
-if have_product; then
+if need_product "apparent-search-violations-are-stale-shadows.py"; then
     if (cd "$PROD" && python3 "$HERE/apparent-search-violations-are-stale-shadows.py") >"$OUT" 2>&1; then
         pass "apparent-search-violations-are-stale-shadows (15 on shadows, 15/15 fixed in source, contract runs)"
     else
@@ -758,7 +785,7 @@ fi
 #     real page's JSON-LD against its real byline. On the delivered astro sources 16
 #     routes carry both markers, 10 agree and 6 disagree — one by ten years (JSON-LD
 #     2016-09-01, byline 2026-04-13), five by 1-4 days.
-if have_product; then
+if need_product "publication-date-stated-twice-and-disagrees.py"; then
     if (cd "$PROD" && python3 "$HERE/publication-date-stated-twice-and-disagrees.py") >"$OUT" 2>&1; then
         pass "publication-date-stated-twice-and-disagrees (16 carry both; 10 agree; 6 disagree, one by 10 years)"
     else
@@ -775,7 +802,7 @@ fi
 #     Measured: of 64 pages with both literals, 47 agree and 17 disagree (7 by brand
 #     suffix only, 10 in the text itself); of 63 pages with both descriptions, 22
 #     disagree. Same §BN form as gate 46 — a real mechanism applied selectively.
-if have_product; then
+if need_product "headline-copied-for-preview-and-card-untested.py"; then
     if (cd "$PROD" && python3 "$HERE/headline-copied-for-preview-and-card-untested.py") >"$OUT" 2>&1; then
         pass "headline-copied-for-preview-and-card-untested (64 titles: 47 agree / 17 differ; contract covers 1 page)"
     else
@@ -792,7 +819,7 @@ fi
 #     slot the machine files as "modified", and the page's real dateModified
 #     (2026-06-22) appears nowhere. The correct shape already exists in the product;
 #     nothing compares a slot's name to the date it carries.
-if have_product; then
+if need_product "updated-slot-carries-publication-date.py"; then
     if (cd "$PROD" && python3 "$HERE/updated-slot-carries-publication-date.py") >"$OUT" 2>&1; then
         pass "updated-slot-carries-publication-date (13 slots: 5 modified, 5 published mislabelled, 3 unresolved)"
     else
@@ -810,7 +837,7 @@ fi
 #     for /articles/ is «Публикации» in 23 files and «Статьи» in 3 — one URL, two names.
 #     Also: the visible trail has no single identifying mark (81 use aria-label,
 #     1 uses a bare class), so any detector that knows one form misses the other.
-if have_product; then
+if need_product "breadcrumb-one-url-two-names.py"; then
     if (cd "$PROD" && python3 "$HERE/breadcrumb-one-url-two-names.py") >"$OUT" 2>&1; then
         pass "breadcrumb-one-url-two-names (1 URL 2 names; 97 declared / 82 shown / 17 machine-only; 11 pairs, 9 disagree)"
     else
@@ -829,7 +856,7 @@ fi
 #     pick the dates up. `node scripts/sitemap-policy-normalizer.js --check` exits
 #     0: the sitemap is provably in step with the manifest, and the manifest is not
 #     in step with the page. A clean seam beside a broken one hides it.
-if have_product; then
+if need_product "manifest-modified-time-disagrees-with-page.py"; then
     if (cd "$PROD" && python3 "$HERE/manifest-modified-time-disagrees-with-page.py") >"$OUT" 2>&1; then
         pass "manifest-modified-time-disagrees-with-page (head 38/38 clean; page vs manifest 24/48; visible vs manifest 0/10)"
     else
@@ -848,7 +875,7 @@ fi
 #     order also differs between product files (series.json/gillSeriesData/
 #     BiografiiRecent/src-data-site vs mobileChromeRegistry/search-manifest).
 #     No rule compares an href to the number printed inside it.
-if have_product; then
+if need_product "gill-part-number-contradicts-its-url.py"; then
     if (cd "$PROD" && python3 "$HERE/gill-part-number-contradicts-its-url.py") >"$OUT" 2>&1; then
         pass "gill-part-number-contradicts-its-url (11 of 22 labels name the other part; both reading orders live in the product)"
     else
@@ -866,7 +893,7 @@ fi
 #     making them IV–VII breaks the build. That same contract asserts «Шаг N из 7»
 #     everywhere and forbids the legacy «Часть N из 3» — it guards the count and
 #     forbids one stale wording while holding the label that contradicts the count.
-if have_product; then
+if need_product "teen-series-two-numbering-systems.py"; then
     if (cd "$PROD" && python3 "$HERE/teen-series-two-numbering-systems.py") >"$OUT" 2>&1; then
         pass "teen-series-two-numbering-systems (7 pages: 3 roman «Часть», 4 label «Раздел», both beside «Шаг N из 7»)"
     else
@@ -885,7 +912,7 @@ fi
 #     field). No contract reads the kicker string, and the computed counters are
 #     always self-consistent, which makes them look like the authority beside a
 #     literal that contradicts them.
-if have_product; then
+if need_product "genesis6-hub-count-contradicts-its-counter.py"; then
     if (cd "$PROD" && python3 "$HERE/genesis6-hub-count-contradicts-its-counter.py") >"$OUT" 2>&1; then
         pass "genesis6-hub-count-contradicts-its-counter (kicker 9 parts vs computed 6; 4 parts + 2 excursions)"
     else
@@ -902,7 +929,7 @@ fi
 #     So one fact carries three numbers and the reader sees the largest. Nothing
 #     reads the string: no contract greps for «источников», and the page and the
 #     registry are never compared.
-if have_product; then
+if need_product "nagornaya-120-sources-claim-vs-listed.py"; then
     if (cd "$PROD" && python3 "$HERE/nagornaya-120-sources-claim-vs-listed.py") >"$OUT" 2>&1; then
         pass "nagornaya-120-sources-claim-vs-listed (prose 120+, page lists 9, registry holds 3)"
     else
@@ -921,7 +948,7 @@ fi
 #     It never reads done-min or part-min and never asserts a progress attribute on
 #     any part route. The two sources agree today, so this is a LATENT split, not a
 #     live error: the point is that nothing keeps them agreeing.
-if have_product; then
+if need_product "progress-attrs-hand-typed-and-one-of-thirty-guarded.py"; then
     if (cd "$PROD" && python3 "$HERE/progress-attrs-hand-typed-and-one-of-thirty-guarded.py") >"$OUT" 2>&1; then
         pass "progress-attrs-hand-typed-and-one-of-thirty-guarded (30 values, 2 sources, guard pins 1; sources agree today)"
     else
@@ -939,7 +966,7 @@ fi
 #     is what teaches the reader the widget tracks them. G57 in audit-pro.js only
 #     asserts the attributes are PRESENT and "0" matches \d+, so the only check that
 #     touches these values passes.
-if have_product; then
+if need_product "landing-progress-pinned-to-zero.py"; then
     if (cd "$PROD" && python3 "$HERE/landing-progress-pinned-to-zero.py") >"$OUT" 2>&1; then
         pass "landing-progress-pinned-to-zero (part-min=0 on a reading route: seriesPc=0 for pct 0..100)"
     else
@@ -957,7 +984,7 @@ fi
 #     src/) that the contract cannot see because it does not read that table.
 #     No live user-visible error is claimed: #mobSettingsBtn carries the right
 #     aria-controls in its own markup today, and the registry's other five rows resolve.
-if have_product; then
+if need_product "a11y-report-from-hand-copied-table.py"; then
     if (cd "$PROD" && python3 "$HERE/a11y-report-from-hand-copied-table.py") >"$OUT" 2>&1; then
         pass "a11y-report-from-hand-copied-table (6 runtime vs 7 hand-typed relations, 4 one-sided, 1 dead row)"
     else
@@ -973,7 +1000,7 @@ fi
 #     The guard pins the COUNT (mustContain publishedLabel '4 главы · 9 статей +
 #     справочник') but names no chapter heading, so the number is watched and the
 #     list that should carry four heads is not.
-if have_product; then
+if need_product "four-chapter-claim-lists-three.py"; then
     if (cd "$PROD" && python3 "$HERE/four-chapter-claim-lists-three.py") >"$OUT" 2>&1; then
         pass "four-chapter-claim-lists-three (4 главы stated 3x; list runs II/III/IV; count guarded, list not)"
     else
@@ -988,7 +1015,7 @@ fi
 #     requiring it, and applies it to one page: audit-pro.js:4369, inside the 404.html
 #     guard. The other mention of the property (:486, singletonMetaProps) only flags
 #     DUPLICATES. seo-audit.js checks width/height/type and never any image alt.
-if have_product; then
+if need_product "og-image-alt-required-on-404-only.py"; then
     if (cd "$PROD" && python3 "$HERE/og-image-alt-required-on-404-only.py") >"$OUT" 2>&1; then
         pass "og-image-alt-required-on-404-only (11 baptisty heads omit the only differing property; rule applies to 404.html)"
     else
@@ -1003,7 +1030,7 @@ fi
 #     itself. Every other map gets its <main> from a shared body component
 #     (KartyHoldingPage:88) that never grew the link. So «the map family supports
 #     keyboard skip» is true of 1 of 11, and nothing states which.
-if have_product; then
+if need_product "one-map-skips-nine-do-not.py"; then
     if (cd "$PROD" && python3 "$HERE/one-map-skips-nine-do-not.py") >"$OUT" 2>&1; then
         pass "one-map-skips-nine-do-not (1 of 11 map routes has a skip link; the other 10 share a shell that lacks one)"
     else
@@ -1020,7 +1047,7 @@ fi
 #     one runner, not a limitation of it. The guard's own wording says «consider
 #     aligning», so the defect is NOT «6 pages are wrong» — it is that the divergence
 #     was never triaged and cannot be.
-if have_product; then
+if need_product "guard-that-can-see-and-not-say.py"; then
     if (cd "$PROD" && python3 "$HERE/guard-that-can-see-and-not-say.py") >"$OUT" 2>&1; then
         pass "guard-that-can-see-and-not-say (og vs LCP: 6 of 25 differ; reported via R.note, which cannot fail)"
     else
@@ -1037,13 +1064,28 @@ fi
 #     no READ: §CF could see and not say; §CG cannot see. Even against the right file
 #     the number would be wrong: it counts occurrences of 'R.ok(' (160) rather than
 #     results, and 51 of those sit in loops.
-if have_product; then
+if need_product "changelog-guard-reads-the-wrong-file.py"; then
     if (cd "$PROD" && python3 "$HERE/changelog-guard-reads-the-wrong-file.py") >"$OUT" 2>&1; then
         pass "changelog-guard-reads-the-wrong-file (AGENTS-r rows: 0 in AGENTS.md, 95 in AUDIT_HISTORY.md; counts 160 R.ok( strings)"
     else
         fail "changelog-guard-reads-the-wrong-file (the guard's file or the changelog moved — re-measure)"
         tail -14 "$OUT" | sed 's/^/        /'
     fi
+fi
+
+# 66. §CH: this package's findings rest on four parsers, and every one answered
+#     WRONGLY at least once before it was fixed — a shifted field group (§BZ), a
+#     named slug counted as coverage (§CB), direct imports instead of the transitive
+#     graph (§CE, 90 wrong pages instead of 19), og:image counted in page files that
+#     render it from components (§CF). A wrong answer that still exits 0 is worse
+#     than a crash. This pins each parser to a fixture whose right answer is known by
+#     construction. Needs no Product.
+if python3 "$HERE/parser-self-test.py" >"$OUT" 2>&1; then
+    n=$(grep -c '^  ok' "$OUT")
+    pass "parser-self-test ($n of $n assumptions hold: §BZ triple grouping, §CB name!=check, §CE transitive graph, §CF attribute order)"
+else
+    fail "parser-self-test (a parser changed shape — every finding built on it must be re-measured)"
+    grep '^  FAIL' "$OUT" | sed 's/^/        /'
 fi
 
 echo "== Checks that need Product on disk =="
@@ -1081,9 +1123,20 @@ else
 fi
 
 echo
+# One decider: the sentence and the exit code are produced together, so the
+# report can never be more optimistic than the run.
 if [ "$FAILED" -gt 0 ]; then
-    echo "RESULT: $FAILED FAILED, $SKIPPED skipped"
+    printf 'RESULT: %s passed, %s failed, %s skipped, %s not run\n' \
+        "$PASSED" "$FAILED" "$SKIPPED" "$NOT_RUN"
+    echo "        failing checks disagree with the published result"
     exit 1
 fi
-echo "RESULT: all runnable checks passed, $SKIPPED skipped (see above for why)"
+printf 'RESULT: %s passed, %s failed, %s skipped, %s not run\n' \
+    "$PASSED" "$FAILED" "$SKIPPED" "$NOT_RUN"
+if [ "$NOT_RUN" -gt 0 ]; then
+    echo "        $NOT_RUN check(s) could not run on this host — the package's"
+    echo "        claims about them are UNVERIFIED here, not confirmed"
+else
+    echo "        every check this package claims ran and agreed"
+fi
 exit 0

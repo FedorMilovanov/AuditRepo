@@ -570,3 +570,13 @@ Read in order, §AU–§AZ describe a single system rather than six findings. Ga
 - **Form 60** — a check that cannot see. §CF saw and could not say; §CG does not see and is silent while looking like a check of exactly what it never reads. §CB looked in the wrong place, §CF had no voice, §CG has no sight — and in all three the report says «checked».
 - **Not claimed:** that the changelog actually disagrees with the code — I could not measure it, because the check that should does not run.
 - Fix (owner's decision): point the guard at `AUDIT_HISTORY.md`, compare against `R.passed.length` at runtime instead of counting `R.ok(` strings, and decide whether drift is a warning or an error — today it is neither.
+### AQ. Own-instrument defects: a fail-open gate and parsers without fixtures (§CH)
+
+Not a Product defect — these were in this package's own tooling.
+
+- **The gate was fail-open.** 49 Product-dependent checks sat inside `if have_product; then … fi` **with no else**. On a host without Product they vanished silently while the last line still said «all runnable checks passed» — measured at **7 PASS with no mention of 49**. That is the §CG form (a check that cannot see, under a report that says «checked»), built by me the same day I named it.
+- **Fixed by counting, not by printing SKIP 49 times.** `need_product "<label>"` emits one `NOT_RUN` and increments a counter; the verdict is the single place that produces both the sentence and the exit code. Without Product: `8 passed, 0 failed, 3 skipped, 49 not run` + «claims … UNVERIFIED here, not confirmed». With Product: `68 passed, …, 0 not run`. The NOT_RUN count equals the number of Product-dependent checks — arithmetic a reviewer can check.
+- **Four findings rested on parsers with no fixture:** §BZ (triple grouping), §CB (selector→target pairs), §CE (transitive import graph), §CF (image basename normalisation). Each answered **wrongly and silently** during the session — 10 false MISMATCHes, a control failing on a true finding, 90 pages instead of 19, zero offenders instead of six.
+- **Fixed by `parser-self-test.py`** — 10 assertions on fixtures whose right answer is known by construction, including the *opposite* result where that is the point of the finding (§CE: direct imports miss the skip link, transitive finds it). Gate 66. Its first run was 9/10 and caught an error in my own fixture.
+- Mutations: shift the fields, count a name as a check, swap transitive for direct, demand attribute order — all four exit 1.
+- **Why this belongs in the queue:** a reviewer who trusts a green run needs the green run to mean something. Both defects made the report more optimistic than the run, which is the exact failure class this slot is about.
