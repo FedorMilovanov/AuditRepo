@@ -580,3 +580,13 @@ Not a Product defect — these were in this package's own tooling.
 - **Fixed by `parser-self-test.py`** — 10 assertions on fixtures whose right answer is known by construction, including the *opposite* result where that is the point of the finding (§CE: direct imports miss the skip link, transitive finds it). Gate 66. Its first run was 9/10 and caught an error in my own fixture.
 - Mutations: shift the fields, count a name as a check, swap transitive for direct, demand attribute order — all four exit 1.
 - **Why this belongs in the queue:** a reviewer who trusts a green run needs the green run to mean something. Both defects made the report more optimistic than the run, which is the exact failure class this slot is about.
+
+### AR. Environment lessons that were only in an archived handoff (closed)
+
+Not a Product defect and not a finding: a housekeeping gap in this repository's own canon, closed 2026-12-01.
+
+- **What was wrong.** `incoming/arena-incompleteness-auditor/2026-10-01/NEXT_SESSION_PROMPT.md` holds a section of measured sandbox lessons. Nothing in the canon links to it, so a session starting from `README.md` / `AGENTS.md` would not find them and would pay for the same retries.
+- **Checked one by one before writing anything** — the browser recipe (`@sparticuz/chromium` + NSPR/NSS + `LD_LIBRARY_PATH`), the egress map (`raw.githubusercontent.com` blocked, live host `000`), the `/tmp`-is-ephemeral rule and the width-sweep boundary were **already** in `references/ARENA_BROWSER_READINESS.md`, `references/ARENA_HOST_TOOLS_NETWORK.md` and `references/ARENA_GIT_WORKFLOW.md` §5. Only one lesson was genuinely absent.
+- **The absent one:** `gh pr edit` fails on the Projects-classic GraphQL deprecation, and the working path is `gh api -X PATCH repos/<owner>/<repo>/pulls/<n> -f body=@file`. Verified absent by grep: it appeared in the archived handoff and nowhere in `references/`, `AGENTS.md` or the root docs.
+- **Closed by** adding it to `references/ARENA_GIT_WORKFLOW.md` §4, next to the `gh pr view` / `gh pr diff` / contents-API commands, as a template with the read-back that confirms the write.
+- **Why it is filed at all:** the rest of that handoff's lessons were already promoted, so this is the last one, and «already in canon» is a claim that needed checking rather than assuming.
