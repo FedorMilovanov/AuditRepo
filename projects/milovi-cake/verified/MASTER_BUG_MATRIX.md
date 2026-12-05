@@ -6,11 +6,11 @@
 
 | Field | Value |
 |---|---:|
-| Active work units | **4** |
+| Active work units | **3** |
 | Direct current defects | **1** |
 | Verified necessary improvements | **0** |
 | Narrowed residuals | **1** |
-| System verification lanes | **2** |
+| System verification lanes | **1** |
 | Owner decisions | **0** |
 | Closed/stale/duplicate/absorbed rows in MASTER | **0** |
 
@@ -31,12 +31,11 @@
 |---|---|---|---|
 | `MC-MOBILE-PERF-BUDGET-001` | Owner issue `Milovi_Cake#100` remains open: CI `Lighthouse` and `Lighthouse artifact` pass on `main@8c67865d`, but non-blocking warnings remain for `largest-contentful-paint > 2500 ms` on `/` (`3157.17 ms`) and `/meringue-roll/` (`2868.61 ms`), `/` artifact `n=3` hits `LCP 2327/2520 ms` and max `TBT 1574 ms` (median `72 ms`), and field CrUX p75 is unproven. | Trace and reduce cold mobile main-thread Layout/hero paint delay on `/` and `/meringue-roll/` until `LCP <= 2500 ms` and `TBT <= 300 ms` pass across runs without threshold relaxation, `content-visibility:auto`, or protected UI/SEO regressions. | [`reverify 8c67865`](../reverify/CURRENT_HEAD_REVERIFY_2026-11-21_8c67865.md) |
 
-## SYSTEM VERIFICATION LANES — 2
+## SYSTEM VERIFICATION LANES — 1
 
 | ID | Verified work package | Next boundary |
 |---|---|---|
 | `SYS-MC-THEME-STATE-AUTHORITY` | Rendered theme, OS-selected `theme-color` metadata and route-specific root styles disagree. Shared `syncThemeControls()` targets nonexistent media-less meta on current pages; `/prigorody/` inline light root overrides its dark CSS. PROBIT W16b and ANVIL W23 independently measured the state seam; ANVIL's settled ablation and current source establish the root-style manifestation. The shared main.js toggle-label claim was refuted and is excluded. | Resolve theme once under existing owner-selected default policy; project resolved state to root canvas, color-scheme, browser chrome and applicable controls across route families; keep stored choice, no-flash and reload behavior. Do not prescribe OS-first unless owner changes default. Verify OS × stored choice × real toggles/reload and built HTML; no dead meta selector or isolated route override. [ANVIL W23](../incoming/ANVIL/2026-12-02/25-wave23-five-theme-signals-and-the-adjudication-of-probit-waves-16-16b-17.md), [synthesis addendum 6](../verification/2026-12-03-lattice-wave-synthesis/REPORT.md), [current shared JS](https://github.com/FedorMilovanov/Milovi_Cake/blob/209ca4b7f2663ad3bed0322a53629d1471f06380/js/main.js#L13), [hub source](https://github.com/FedorMilovanov/Milovi_Cake/blob/209ca4b7f2663ad3bed0322a53629d1471f06380/prigorody/index.html#L2). |
-| `SYS-MC-PROGRESSIVE-ENHANCEMENT-CONTENT` | Two distinct implementations lack a truthful baseline: `/certificates/` defaults all five cards to opacity zero until JS adds `.visible`; `/gallery/` supplies one static card and zero photo/video counters despite 28 photo and 16 video records. CINNABAR no-JS runtime and LATTICE corroboration; current source at `bc72c68d` confirms both mechanisms. | Keep meaningful certificate content visible by default; enhancement may animate and open lightboxes. Supply truthful gallery counts and usable baseline inventory or explicit limited-mode fallback from existing data authority; preserve LCP card and normal JS behavior. Independently verify disabled/failed JS and normal interaction on both routes. No claim of search ranking, complete gallery blankness, or offline cache failure; offline route identity remains separate. [CINNABAR](../incoming/cinnabar/2026-12-02/REPORT.md), [synthesis](../verification/2026-12-03-lattice-wave-synthesis/REPORT.md), [certificate CSS](https://github.com/FedorMilovanov/Milovi_Cake/blob/bc72c68d2b922c4f601f0b73936beea9d9200b1b/certificates/index.html#L661), [gallery markup](https://github.com/FedorMilovanov/Milovi_Cake/blob/bc72c68d2b922c4f601f0b73936beea9d9200b1b/gallery/index.html#L257). |
 
 ## OWNER DECISIONS — 0
 
@@ -44,6 +43,8 @@
 |---|---|
 
 ## Current disposition
+
+2026-12-05 MAX SOLO: Product #210/#211 are merged and published together as `a6971addc50690d1371c65a9d32e26a08b2d08a1`. Retired `SYS-MC-PROGRESSIVE-ENHANCEMENT-CONTENT` after exact current source/test readback and resulting-main Chromium desktop/mobile acceptance: all five certificate cards visible without JS with native image links, normal modal keyboard/focus behavior; gallery direct inventory 28 photos/16 videos matches data owner in no-JS/main-module/data-module failure, truthful counters and normal hydrated grid. Full candidate 891 tests PASS, 33 HTML artifact audit, exact live SHA and 46 smoke checks OK. See [closure ledger](CLOSURE_LEDGER.md#2026-12-05--gallery-and-certificates-progressive-enhancement). CI-mediated browser evidence and verified deployment identity; no new independent live DOM run. Remaining capacity, mobile performance and theme-state authority are separate.
 
 2026-12-05 MAX SOLO: Product #209 merged and released as `f991a29f5b24219a41f145097f9930d8525e586d`. Retired `MC-SUBURB-STORY-CONTRAST-001` after exact current source and resulting release CI readback: theme-aware ink tokens, all 14 suburb routes in both themes in Chromium desktop, two representative routes in mobile; all three story paragraphs per route pass 4.5:1. Full candidate 889 browser tests PASS, 33 HTML artifact audit, live exact SHA and 46 smoke checks OK. See [closure ledger](CLOSURE_LEDGER.md#2026-12-05--suburb-story-contrast). CI-mediated browser evidence plus verified published identity, not a new independent live DOM run. Remaining theme-state authority is distinct; do not retire it.
 
