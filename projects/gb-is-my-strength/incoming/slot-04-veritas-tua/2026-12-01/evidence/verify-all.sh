@@ -894,6 +894,23 @@ if have_product; then
     fi
 fi
 
+# 57. §BY: the Nagornaya series tells the reader «120+ источников» on 20 surfaces
+#     (hub, all five parts, the sources page, the findings page, the hub head). The
+#     page whose job is to list them, /nagornaya/istochniki/ («Источники серии»),
+#     enumerates 9 distinct external works; data/nagornaya/source-registry.json —
+#     scope «nagornaya», lastReviewed 2026-07-22 — holds 3 sources and 6 claims.
+#     So one fact carries three numbers and the reader sees the largest. Nothing
+#     reads the string: no contract greps for «источников», and the page and the
+#     registry are never compared.
+if have_product; then
+    if (cd "$PROD" && python3 "$HERE/nagornaya-120-sources-claim-vs-listed.py") >"$OUT" 2>&1; then
+        pass "nagornaya-120-sources-claim-vs-listed (prose 120+, page lists 9, registry holds 3)"
+    else
+        fail "nagornaya-120-sources-claim-vs-listed (the claim/list split changed — re-measure before quoting)"
+        tail -12 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo "== Checks that need Product on disk =="
 
 if ! have_product; then

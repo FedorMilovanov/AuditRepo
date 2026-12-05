@@ -59,6 +59,7 @@ RESULT: all runnable checks passed, 0 skipped
 | **11 ссылок называют номер части, которому противоречит их URL** | `REPORT.md` §BV → `python3 evidence/gill-part-number-contradicts-its-url.py` (гейт 54) |
 | **серия teen печатает две нумерации на одной строке; контракт закрепляет раскол** | `REPORT.md` §BW → `python3 evidence/teen-series-two-numbering-systems.py` (гейт 55) |
 | **хаб Бытия 6: «девять частей» в прозе против счётчика 6; реально 4 части + 2 экскурса** | `REPORT.md` §BX → `python3 evidence/genesis6-hub-count-contradicts-its-counter.py` (гейт 56) |
+| **«120+ источников» на 20 поверхностях; страница перечисляет 9, реестр хранит 3** | `REPORT.md` §BY → `python3 evidence/nagornaya-120-sources-claim-vs-listed.py` (гейт 57) |
 | что именно предложено по каждому пункту | `D-1-D-11-master-disposition.md` |
 | главную находку (25 стихов) | `REPORT.md` §D-1, затем `evidence/red-team-fixtures.txt` |
 | воспроизвести числа | `evidence/surface-glyph-scan.py` + прогон из корня Product |

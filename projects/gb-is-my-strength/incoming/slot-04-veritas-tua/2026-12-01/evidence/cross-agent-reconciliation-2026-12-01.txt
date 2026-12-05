@@ -4598,3 +4598,72 @@ BX8. CHECKED AND NOT A DEFECT. The product's only inLanguage: "en" (against 126
 
 STATUS: verify-all.sh 58/58 PASS, 0 skipped — checks 27 §AU … 55 §BW, 56 §BX.
 Product b3b054c31.
+
+§BY — «120+ ИСТОЧНИКОВ» ON 20 SURFACES; THE PAGE LISTS 9, THE REGISTRY HOLDS 3
+=============================================================================
+
+BY1. WHAT THE READER IS TOLD. «120+ источников» is not decoration: it renders on
+     the series hub, on each of the five parts, on the sources page itself, on the
+     findings page and in the hub's <head>. Measured: 20 occurrences in 10 files,
+     all nagornaya.
+
+BY2. WHAT BACKS IT:
+       /nagornaya/istochniki/ («Источники серии»)  :  9 distinct external works
+       data/nagornaya/source-registry.json        :  3 sources, 6 claims
+         (scope «nagornaya», lastReviewed 2026-07-22)
+     The nine: two TMSJ PDFs (Tyndale), Spurgeon's The Beatitudes (CCEL), four GTY
+     sermons (2222, 42-84, 42-90, 2197), two Ligonier guides. Seven section
+     headings, no <table>.
+
+BY3. THE NUMBER 120 EXISTS NOWHERE AS DATA — not in the registry (3), not in the
+     page's links (9). Only as a string typed 20 times.
+
+BY4. WHY IT IS A DEFECT, NOT HYPERBOLE. A count is a checkable claim, and the
+     product ALREADY keeps a registry whose declared job is to hold exactly this:
+     sources and the claims they support. Registry 3. Page 9. Prose 120+. Three
+     numbers for one fact, and the reader sees the largest.
+
+BY5. WHY NOTHING CATCHES IT. Nothing reads the string — no contract greps for
+     «источников» — and the page and the registry are never compared. The registry
+     is maintained (lastReviewed 2026-07-22) and is still not the source of the
+     number that renders.
+
+BY6. FORM 52 — a promise nothing can fulfil. §BQ a date in two copies; §BS a slot
+     name against its value; §BT declaration against what a person sees; §BU a fact
+     with no owner; §BV agreement with no mechanism; §BW position against its name;
+     §BX literal against computation; §BY CLAIM OF COMPLETENESS AGAINST WHAT IS
+     ACTUALLY LISTED. The difference from §BX: there both sides sat on one page and
+     diverged; here the page and the registry AGREE with each other — 9 and 3 are
+     different things but both small — and diverge only from prose that lives in a
+     third place.
+
+BY7. WHAT THIS IS NOT. Not a claim «120+» is false: the series may rest on 120
+     works of which 9 reach the page — but then the number is UNSUPPORTED IN THE
+     PRODUCT and neither a reader nor a build can check it. Not a claim a 3-source
+     registry is bad: it may cover only the load-bearing claims. The defect is that
+     THE PROMISED NUMBER HAS NO CARRIER, while a store sits beside it that does not
+     contain it.
+
+BY8. REPRODUCE. evidence/nagornaya-120-sources-claim-vs-listed.txt; gate 57.
+     Controls: A the string is widespread (20 in 10 files) — a property of the
+     series, not a stray line; B the measured page really is the bibliography (its
+     h1 is «Источники серии»); C it enumerates single works, not category links;
+     D a structured registry for this series already exists, so a place for the
+     true number exists; E the gap is not rounding (9 and 3 both far below 120).
+     Mutations: claim the string is single -> exit 1 (A); claim the page covers 120+
+     -> exit 1 (E); claim no registry exists -> exit 1 (D).
+
+BY9. TWO ERRORS FOUND IN MY OWN MEASUREMENT BEFORE PUBLICATION. (a) The first run
+     counted t.me/fedormilovanov as a source — the author's channel, not a
+     bibliography entry; excluded. (b) The figure «148» came from the unpublished
+     draft DiotrophesDraft.astro, which is not a route (page-ownership does not
+     contain it); the measurement is now scoped to nagornaya files and the draft is
+     printed on its own line. Both fixed before any number reached the report.
+
+BY10. CHECKED AND CLEAN. TOTAL_MIN literals: apostasySeriesConfig 79 vs sum 79,
+     teenSeriesConfig 264 vs sum 264; series.json agrees with the configs for all
+     six series that have both. The mechanism is brittle (a literal with no
+     recomputation) but the VALUES ARE CORRECT TODAY — not reported as a defect.
+
+STATUS: verify-all.sh 59/59 PASS, 0 skipped — checks 27 §AU … 56 §BX, 57 §BY.
+Product b3b054c31.

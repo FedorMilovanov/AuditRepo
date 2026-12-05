@@ -1,0 +1,35 @@
+THE CLAIM «N+ источников» — SCOPE: nagornaya files only
+  «120+» — 20 occurrences in 10 files
+  nagornaya occurrences : 20
+  (excluded: 2 occurrence(s) outside the series, e.g. src/components/article-pilots/diotrophes/DiotrophesDraft.astro reads «148» — an unpublished draft, not a route)
+
+THE PAGE THAT CARRIES THE BIBLIOGRAPHY
+  its h1 says          : «Источники серии»
+  distinct external works listed : 9
+      https://ccel.org/ccel/spurgeon/sermons55/sermons55.xxxi.html
+      https://learn.ligonier.org/guides/the-sermon-on-the-mount
+      https://learn.ligonier.org/sermons/build-rock
+      https://tyndale.tms.edu/wp-content/uploads/2021/09/tmsj13b.pdf
+      https://tyndale.tms.edu/wp-content/uploads/2021/09/tmsj24f.pdf
+      https://www.gty.org/library/sermons-library/2197/happiness-is
+      https://www.gty.org/library/sermons-library/2222/the-spiritual-credibility-gap
+      https://www.gty.org/library/sermons-library/42-84/the-character-of-a-true-chri
+      https://www.gty.org/library/sermons-library/42-90/the-ultimate-religious-decis
+  <table> elements     : 0
+
+THE STRUCTURED REGISTRY (data/nagornaya/source-registry.json)
+  scope        : nagornaya
+  lastReviewed : 2026-07-22
+  sources      : 3
+  claims       : 6
+
+ONE FACT, THREE NUMBERS
+  prose says      : 120+
+  page lists      : 9
+  registry holds  : 3
+
+control A — the claim is widespread, a property of the series : OK (20 occurrences, 10 files)
+control B — that page is the bibliography surface : OK
+control C — it enumerates single works, not category links : OK (9)
+control D — a structured registry for this series already exists : OK
+control E — the gap cannot be a rounding : OK (120 vs 9 / 3)
