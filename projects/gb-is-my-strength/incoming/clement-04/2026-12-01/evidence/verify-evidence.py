@@ -778,6 +778,24 @@ def check_handoff_matches_evidence(errors):
             fail('url-layer-cost.json: more files in the heaviest lists than in the total',
                  errors)
 
+    rnp_path = HERE / 'reader-notes-patch.json'
+    if not rnp_path.is_file():
+        fail('reader-notes-patch.json: missing, so patches/reader-notes.patch ships unchecked',
+             errors)
+    else:
+        rnp = json.loads(rnp_path.read_text(encoding='utf-8'))
+        if not rnp.get('applies_clean'):
+            fail('reader-notes-patch.json: the patch does not apply to the recorded ref',
+                 errors)
+        if rnp.get('strings_still_present'):
+            fail(f"reader-notes-patch.json: strings still in the text after the patch: "
+                 f"{rnp['strings_still_present']}", errors)
+        if rnp.get('lines_changed') != 2 or not rnp.get('same_line_count'):
+            fail(f"reader-notes-patch.json says {rnp.get('lines_changed')} lines changed; the "
+                 f"patch promises exactly two and must not change the line count", errors)
+        if not (HERE.parent / 'patches' / 'reader-notes.patch').is_file():
+            fail('patches/reader-notes.patch is referenced but missing', errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None
