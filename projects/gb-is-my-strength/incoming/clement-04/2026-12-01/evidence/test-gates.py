@@ -381,6 +381,14 @@ def mut_reproduce_no_guard(dest):
     path.write_text(text, encoding='utf-8')
 
 
+
+def mut_lang_fix_lost(dest):
+    path = dest / 'evidence' / 'lang-fix-cost.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    data['totals']['runs_outside_any_element'] = 0
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 CASES = [
     ('HANDOFF цитирует устаревший дрейф', mut_handoff_drift, 'HANDOFF.md'),
     ('HANDOFF называет неверный размер пакета', mut_handoff_package_size, 'HANDOFF.md'),
@@ -420,6 +428,7 @@ CASES = [
     ('реестр обещаний не покрывает обещанную строку', mut_promise_uncovered, 'the product\'s own promises'),
     ('разбивка языковых прогонов расходится с цензом', mut_lang_split_total, 'the census measured'),
     ('из воспроизведения убрана проверка полноты клона', mut_reproduce_no_guard, 'completeness check'),
+    ('цена правки потеряла прогоны вне элементов', mut_lang_fix_lost, 'no home'),
     ('MASTER отсутствует', mut_master_missing, 'MASTER_BUG_MATRIX.md'),
     ('файл предложения отсутствует', mut_proposal_missing, 'master-row-text.md'),
     ('журнал исправлений отсутствует', mut_corrections_missing, 'CORRECTIONS.md'),

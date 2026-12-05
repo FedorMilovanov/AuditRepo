@@ -70,6 +70,7 @@ def main() -> int:
         (['route-coverage.py'], 'покрытие 16 маршрутов'),
         (['recount-lang-16.py'], 'ценз языка частей'),
         (['lang-script-split.py'], 'разбивка неразмеченного по письменности'),
+        (['lang-fix-cost.py'], 'цена правки: атрибуты против обёрток'),
         (['recount-author-meta.py'], 'ценз роли автора'),
         (['dead-sources.py'], 'мёртвые исходники'),
         (['file-fingerprints.py'], 'отпечатки цитируемых файлов'),

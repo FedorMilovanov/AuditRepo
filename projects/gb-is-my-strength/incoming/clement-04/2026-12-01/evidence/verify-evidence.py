@@ -715,6 +715,29 @@ def check_handoff_matches_evidence(errors):
         fail('reproduce.py checks clone completeness after the censuses, which is too late',
              errors)
 
+    lfc_path = HERE / 'lang-fix-cost.json'
+    if not lfc_path.is_file():
+        fail('lang-fix-cost.json: missing, so the price of C4-08 is again quoted as "147 edits"',
+             errors)
+    else:
+        lfc = json.loads(lfc_path.read_text(encoding='utf-8'))
+        census16 = json.loads((HERE / 'lang-of-parts-census-16.json').read_text(encoding='utf-8'))
+        tot = lfc.get('totals') or {}
+        two = lfc.get('two_kinds_of_fix') or {}
+        if tot.get('untagged_runs') != census16.get('total_untagged'):
+            fail(f"lang-fix-cost.json counts {tot.get('untagged_runs')} runs, the census "
+                 f"measured {census16.get('total_untagged')}", errors)
+        if (tot.get('runs_inside_elements', 0) + tot.get('runs_outside_any_element', 0)) \
+                != tot.get('untagged_runs'):
+            fail('lang-fix-cost.json: runs inside and outside elements do not add up to the '
+                 'runs — some run has no home', errors)
+        if two.get('attribute_insertions', 0) > tot.get('runs_inside_elements', 0):
+            fail('lang-fix-cost.json: more attribute insertions than runs inside elements',
+                 errors)
+        if lfc.get('mismatches_with_census'):
+            fail(f"lang-fix-cost.json disagrees with the census: {lfc['mismatches_with_census']}",
+                 errors)
+
     files_in_package = sorted(p for p in INTAKE.rglob('*') if p.is_file()
                               and '__pycache__' not in p.parts)
     stated = None
