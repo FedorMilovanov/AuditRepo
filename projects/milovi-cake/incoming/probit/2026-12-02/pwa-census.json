@@ -1,0 +1,88 @@
+{
+ "anchor": "Milovi_Cake@025b9b24 (live)",
+ "scope": "manifest.json, sw.js PRECACHE, icon/screenshot asset identity",
+ "manifest": {
+  "fields": [
+   "background_color",
+   "categories",
+   "description",
+   "display",
+   "icons",
+   "id",
+   "lang",
+   "name",
+   "orientation",
+   "scope",
+   "screenshots",
+   "short_name",
+   "shortcuts",
+   "start_url",
+   "theme_color"
+  ],
+  "icons": [
+   {
+    "src": "/icon-192.png",
+    "declared": "192x192",
+    "actual": "192x192",
+    "purpose": "any"
+   },
+   {
+    "src": "/icon-384.png",
+    "declared": "384x384",
+    "actual": "384x384",
+    "purpose": "any"
+   },
+   {
+    "src": "/icon-512.png",
+    "declared": "512x512",
+    "actual": "512x512",
+    "purpose": "any"
+   },
+   {
+    "src": "/icon-maskable.png",
+    "declared": "512x512",
+    "actual": "512x512",
+    "purpose": "maskable"
+   }
+  ],
+  "screenshots": [
+   {
+    "src": "/img/head.webp",
+    "declared": "1440x960",
+    "actual": "1440x960 VP8",
+    "form_factor": "wide"
+   },
+   {
+    "src": "/img/head_mobile.webp",
+    "declared": "768x512",
+    "actual": "768x512 VP8",
+    "form_factor": "narrow"
+   }
+  ],
+  "shortcuts": [
+   {
+    "name": "Заказать торт",
+    "url": "/#catalog",
+    "target": "exists (fragment into /)"
+   },
+   {
+    "name": "Позвонить",
+    "url": "/call/",
+    "target": "exists, but that page is noindex,nofollow and unreachable from the site (wave 17)"
+   }
+  ]
+ },
+ "verdict": "PASS - every declared icon and screenshot dimension matches the bytes on disk; both shortcut targets resolve",
+ "sw": {
+  "cacheName": "milovi-cake-v2026.11.16-r192",
+  "precacheEntries": 24,
+  "versionedAssets": 16,
+  "versionMismatches": 0,
+  "staleCacheName": {
+   "name": "milovi-cake-v2026.11.16-r192",
+   "note": "the cache namespace still carries the r192 build label while every asset it precaches is stamped 20261120-20261128; harmless (the name is just a key), but it is the one string in the PWA layer that no longer describes the release"
+  },
+  "interestingDetail": "the precache list contains /js/main.js?v=20261128r02 and /js/gallery/data.js?v=20261120r03, which no HTML page requests with that exact URL (the pages use relative js/main.js?v=... and the gallery imports data.js from JS). That is correct for a service worker - it warms the cache by absolute URL - and is recorded so the apparent '2 mismatches' is not mistaken for a defect."
+ },
+ "notCovered": "no offline run and no install-audit (Lighthouse PWA) in this wave; the claim is limited to asset identity and precache/version agreement"
+}

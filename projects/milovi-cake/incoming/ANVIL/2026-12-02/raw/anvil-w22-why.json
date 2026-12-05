@@ -1,0 +1,1267 @@
+{
+ "probe": "wave22-why",
+ "base": "http://localhost:8080",
+ "rows": [
+  {
+   "path": "/",
+   "wall": true,
+   "css": {
+    "dialog": {
+     "oy": "auto",
+     "osbY": "auto",
+     "ta": "auto",
+     "pe": "auto",
+     "pos": "relative",
+     "z": "auto",
+     "h": "470.172px",
+     "mh": "826px",
+     "sb": "auto",
+     "sh": 469,
+     "ch": 469
+    },
+    "overlay": {
+     "oy": "visible",
+     "osbY": "auto",
+     "ta": "auto",
+     "pe": "auto",
+     "pos": "fixed",
+     "z": "2147483000",
+     "h": "844px",
+     "mh": "none",
+     "sb": "auto",
+     "sh": 844,
+     "ch": 844
+    },
+    "allow": {
+     "oy": "visible",
+     "osbY": "auto",
+     "ta": "manipulation",
+     "pe": "auto",
+     "pos": "static",
+     "z": "auto",
+     "h": "50px",
+     "mh": "none",
+     "sb": "auto",
+     "sh": 48,
+     "ch": 48
+    },
+    "html": {
+     "oy": "visible",
+     "osbY": "none",
+     "ta": "auto",
+     "sb": "auto",
+     "pos": "static"
+    },
+    "body": {
+     "oy": "hidden",
+     "osbY": "none",
+     "ta": "auto",
+     "sb": "auto",
+     "pos": "static",
+     "h": "12039.3px",
+     "cls": "mc-home mc-dock-idle has-mc-nav mc-nav-veiled mc-nav-ready mc-consent-open mc-dock-out"
+    },
+    "dialogInOverlay": true,
+    "dialogParent": "div#.mc-consent-overlay"
+   },
+   "geo": {
+    "dialog": [
+     0,
+     374,
+     390,
+     470
+    ],
+    "overlay": [
+     0,
+     0,
+     390,
+     844
+    ],
+    "at": [
+     "100:div.mc-consent-overlay",
+     "300:div.mc-consent-overlay",
+     "400:section.mc-consent-dialog",
+     "700:button.mc-consent-button",
+     "830:section.mc-consent-dialog"
+    ]
+   },
+   "wheel400": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 600,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "win=0,vv=0",
+     "html#.mc-mobile-app=600,win=600,vv=0",
+     "html#.mc-mobile-app=600,win=600,vv=0"
+    ]
+   },
+   "wheel100": {
+    "pt": [
+     195,
+     100
+    ],
+    "before": 0,
+    "after": 600,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "html#.mc-mobile-app=600,win=600,vv=0",
+     "html#.mc-mobile-app=600,win=600,vv=0",
+     "html#.mc-mobile-app=600,win=600,vv=0",
+     "html#.mc-mobile-app=600,win=600,vv=0"
+    ]
+   },
+   "wheel830": {
+    "pt": [
+     195,
+     830
+    ],
+    "before": 0,
+    "after": 600,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "html#.mc-mobile-app=600,win=600,vv=0",
+     "html#.mc-mobile-app=600,win=600,vv=0",
+     "html#.mc-mobile-app=600,win=600,vv=0",
+     "html#.mc-mobile-app=600,win=600,vv=0"
+    ]
+   },
+   "touch700": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 485,
+    "hit": "button#.mc-consent-button",
+    "track": [
+     "html#.mc-mobile-app=485,win=485,vv=0",
+     "html#.mc-mobile-app=485,win=485,vv=0",
+     "html#.mc-mobile-app=485,win=485,vv=0",
+     "html#.mc-mobile-app=485,win=485,vv=0"
+    ]
+   },
+   "touch300": {
+    "pt": [
+     195,
+     300,
+     120
+    ],
+    "before": 0,
+    "after": 165,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "html#.mc-mobile-app=165,win=165,vv=0",
+     "html#.mc-mobile-app=165,win=165,vv=0",
+     "html#.mc-mobile-app=165,win=165,vv=0",
+     "html#.mc-mobile-app=165,win=165,vv=0"
+    ]
+   },
+   "hiddenOverlay": true,
+   "wheel400_nov": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "span#.",
+    "track": [
+     "win=0,vv=0",
+     "win=0,vv=0",
+     "win=0,vv=0",
+     "win=0,vv=0"
+    ]
+   },
+   "touch700_nov": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "span#.btn-hero-label",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "removeClass": "visible",
+   "wheel400_noclass": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 600,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "html#.mc-mobile-app=600,win=600,vv=0",
+     "html#.mc-mobile-app=600,win=600,vv=0",
+     "html#.mc-mobile-app=600,win=600,vv=0",
+     "html#.mc-mobile-app=600,win=600,vv=0"
+    ]
+   },
+   "touch700_noclass": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 485,
+    "hit": "button#.mc-consent-button",
+    "track": [
+     "html#.mc-mobile-app=485,win=485,vv=0",
+     "html#.mc-mobile-app=485,win=485,vv=0",
+     "html#.mc-mobile-app=485,win=485,vv=0",
+     "html#.mc-mobile-app=485,win=485,vv=0"
+    ]
+   }
+  },
+  {
+   "path": "/gallery/",
+   "wall": true,
+   "css": {
+    "dialog": {
+     "oy": "auto",
+     "osbY": "auto",
+     "ta": "auto",
+     "pe": "auto",
+     "pos": "relative",
+     "z": "auto",
+     "h": "507.953px",
+     "mh": "808px",
+     "sb": "auto",
+     "sh": 506,
+     "ch": 506
+    },
+    "overlay": {
+     "oy": "visible",
+     "osbY": "auto",
+     "ta": "auto",
+     "pe": "auto",
+     "pos": "fixed",
+     "z": "2147483000",
+     "h": "844px",
+     "mh": "none",
+     "sb": "auto",
+     "sh": 844,
+     "ch": 844
+    },
+    "allow": {
+     "oy": "visible",
+     "osbY": "auto",
+     "ta": "auto",
+     "pe": "auto",
+     "pos": "static",
+     "z": "auto",
+     "h": "48px",
+     "mh": "none",
+     "sb": "auto",
+     "sh": 46,
+     "ch": 46
+    },
+    "html": {
+     "oy": "visible",
+     "osbY": "auto",
+     "ta": "auto",
+     "sb": "auto",
+     "pos": "static"
+    },
+    "body": {
+     "oy": "hidden",
+     "osbY": "auto",
+     "ta": "auto",
+     "sb": "auto",
+     "pos": "static",
+     "h": "6443.47px",
+     "cls": "mc-consent-open"
+    },
+    "dialogInOverlay": true,
+    "dialogParent": "div#.mc-consent-overlay"
+   },
+   "geo": {
+    "dialog": [
+     0,
+     336,
+     390,
+     508
+    ],
+    "overlay": [
+     0,
+     0,
+     390,
+     844
+    ],
+    "at": [
+     "100:div.mc-consent-overlay",
+     "300:div.mc-consent-overlay",
+     "400:h2.mc-consent-title",
+     "700:section.mc-consent-dialog",
+     "830:section.mc-consent-dialog"
+    ]
+   },
+   "wheel400": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "h2#mc-consent-title.mc-consent-title",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "wheel100": {
+    "pt": [
+     195,
+     100
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "wheel830": {
+    "pt": [
+     195,
+     830
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "touch700": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "touch300": {
+    "pt": [
+     195,
+     300,
+     120
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "hiddenOverlay": true,
+   "wheel400_nov": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "svg#.[object",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "touch700_nov": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "img#.card-media",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "removeClass": "auto",
+   "wheel400_noclass": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 600,
+    "hit": "h2#mc-consent-title.mc-consent-title",
+    "track": [
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0"
+    ]
+   },
+   "touch700_noclass": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 485,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "html#.=485,win=485,vv=0",
+     "html#.=485,win=485,vv=0",
+     "html#.=485,win=485,vv=0",
+     "html#.=485,win=485,vv=0"
+    ]
+   }
+  },
+  {
+   "path": "/meringue-roll/",
+   "wall": true,
+   "css": {
+    "dialog": {
+     "oy": "auto",
+     "osbY": "auto",
+     "ta": "auto",
+     "pe": "auto",
+     "pos": "relative",
+     "z": "auto",
+     "h": "424.172px",
+     "mh": "826px",
+     "sb": "auto",
+     "sh": 423,
+     "ch": 423
+    },
+    "overlay": {
+     "oy": "visible",
+     "osbY": "auto",
+     "ta": "auto",
+     "pe": "auto",
+     "pos": "fixed",
+     "z": "2147483000",
+     "h": "844px",
+     "mh": "none",
+     "sb": "auto",
+     "sh": 844,
+     "ch": 844
+    },
+    "allow": {
+     "oy": "visible",
+     "osbY": "auto",
+     "ta": "manipulation",
+     "pe": "auto",
+     "pos": "static",
+     "z": "auto",
+     "h": "50px",
+     "mh": "none",
+     "sb": "auto",
+     "sh": 48,
+     "ch": 48
+    },
+    "html": {
+     "oy": "visible",
+     "osbY": "auto",
+     "ta": "auto",
+     "sb": "auto",
+     "pos": "static"
+    },
+    "body": {
+     "oy": "hidden",
+     "osbY": "auto",
+     "ta": "auto",
+     "sb": "auto",
+     "pos": "static",
+     "h": "10903.2px",
+     "cls": "has-mc-nav mc-nav-veiled mc-consent-open"
+    },
+    "dialogInOverlay": true,
+    "dialogParent": "div#.mc-consent-overlay"
+   },
+   "geo": {
+    "dialog": [
+     0,
+     420,
+     390,
+     424
+    ],
+    "overlay": [
+     0,
+     0,
+     390,
+     844
+    ],
+    "at": [
+     "100:div.mc-consent-overlay",
+     "300:div.mc-consent-overlay",
+     "400:div.mc-consent-overlay",
+     "700:section.mc-consent-dialog",
+     "830:section.mc-consent-dialog"
+    ]
+   },
+   "wheel400": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "wheel100": {
+    "pt": [
+     195,
+     100
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "wheel830": {
+    "pt": [
+     195,
+     830
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "touch700": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "touch300": {
+    "pt": [
+     195,
+     300,
+     120
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "hiddenOverlay": true,
+   "wheel400_nov": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "div#.hero-content",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "touch700_nov": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "div#.hero-content",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "removeClass": "auto",
+   "wheel400_noclass": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 600,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "html#.mc-mobile-app=600,win=600,vv=0",
+     "html#.mc-mobile-app=600,win=600,vv=0",
+     "html#.mc-mobile-app=600,win=600,vv=0",
+     "html#.mc-mobile-app=600,win=600,vv=0"
+    ]
+   },
+   "touch700_noclass": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 485,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "html#.mc-mobile-app=485,win=485,vv=0",
+     "html#.mc-mobile-app=485,win=485,vv=0",
+     "html#.mc-mobile-app=485,win=485,vv=0",
+     "html#.mc-mobile-app=485,win=485,vv=0"
+    ]
+   }
+  },
+  {
+   "path": "/prigorody/",
+   "wall": true,
+   "css": {
+    "dialog": {
+     "oy": "auto",
+     "osbY": "auto",
+     "ta": "auto",
+     "pe": "auto",
+     "pos": "relative",
+     "z": "auto",
+     "h": "470.172px",
+     "mh": "826px",
+     "sb": "auto",
+     "sh": 469,
+     "ch": 469
+    },
+    "overlay": {
+     "oy": "visible",
+     "osbY": "auto",
+     "ta": "auto",
+     "pe": "auto",
+     "pos": "fixed",
+     "z": "2147483000",
+     "h": "844px",
+     "mh": "none",
+     "sb": "auto",
+     "sh": 844,
+     "ch": 844
+    },
+    "allow": {
+     "oy": "visible",
+     "osbY": "auto",
+     "ta": "manipulation",
+     "pe": "auto",
+     "pos": "static",
+     "z": "auto",
+     "h": "50px",
+     "mh": "none",
+     "sb": "auto",
+     "sh": 48,
+     "ch": 48
+    },
+    "html": {
+     "oy": "visible",
+     "osbY": "none",
+     "ta": "auto",
+     "sb": "auto",
+     "pos": "static"
+    },
+    "body": {
+     "oy": "hidden",
+     "osbY": "none",
+     "ta": "auto",
+     "sb": "auto",
+     "pos": "static",
+     "h": "2708.97px",
+     "cls": "has-mc-nav mc-nav-veiled mc-nav-ready mc-consent-open"
+    },
+    "dialogInOverlay": true,
+    "dialogParent": "div#.mc-consent-overlay"
+   },
+   "geo": {
+    "dialog": [
+     0,
+     374,
+     390,
+     470
+    ],
+    "overlay": [
+     0,
+     0,
+     390,
+     844
+    ],
+    "at": [
+     "100:div.mc-consent-overlay",
+     "300:div.mc-consent-overlay",
+     "400:section.mc-consent-dialog",
+     "700:button.mc-consent-button",
+     "830:section.mc-consent-dialog"
+    ]
+   },
+   "wheel400": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "wheel100": {
+    "pt": [
+     195,
+     100
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "wheel830": {
+    "pt": [
+     195,
+     830
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "touch700": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "button#.mc-consent-button",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "touch300": {
+    "pt": [
+     195,
+     300,
+     120
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "hiddenOverlay": true,
+   "wheel400_nov": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "div#.hub-hero",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "touch700_nov": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "div#.hub-grid",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "removeClass": "visible",
+   "wheel400_noclass": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 600,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "html#.mc-mobile-app=600,win=600,vv=0",
+     "html#.mc-mobile-app=600,win=600,vv=0",
+     "html#.mc-mobile-app=600,win=600,vv=0",
+     "html#.mc-mobile-app=600,win=600,vv=0"
+    ]
+   },
+   "touch700_noclass": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 788,
+    "hit": "button#.mc-consent-button",
+    "track": [
+     "html#.mc-mobile-app=788,win=788,vv=0",
+     "html#.mc-mobile-app=788,win=788,vv=0",
+     "html#.mc-mobile-app=788,win=788,vv=0",
+     "html#.mc-mobile-app=788,win=788,vv=0"
+    ]
+   }
+  },
+  {
+   "path": "/certificates/",
+   "wall": true,
+   "css": {
+    "dialog": {
+     "oy": "auto",
+     "osbY": "auto",
+     "ta": "auto",
+     "pe": "auto",
+     "pos": "relative",
+     "z": "auto",
+     "h": "424.172px",
+     "mh": "826px",
+     "sb": "auto",
+     "sh": 423,
+     "ch": 423
+    },
+    "overlay": {
+     "oy": "visible",
+     "osbY": "auto",
+     "ta": "auto",
+     "pe": "auto",
+     "pos": "fixed",
+     "z": "2147483000",
+     "h": "844px",
+     "mh": "none",
+     "sb": "auto",
+     "sh": 844,
+     "ch": 844
+    },
+    "allow": {
+     "oy": "visible",
+     "osbY": "auto",
+     "ta": "auto",
+     "pe": "auto",
+     "pos": "static",
+     "z": "auto",
+     "h": "50px",
+     "mh": "none",
+     "sb": "auto",
+     "sh": 48,
+     "ch": 48
+    },
+    "html": {
+     "oy": "visible",
+     "osbY": "auto",
+     "ta": "auto",
+     "sb": "smooth",
+     "pos": "static"
+    },
+    "body": {
+     "oy": "hidden",
+     "osbY": "auto",
+     "ta": "auto",
+     "sb": "auto",
+     "pos": "static",
+     "h": "4111.52px",
+     "cls": "mc-consent-open"
+    },
+    "dialogInOverlay": true,
+    "dialogParent": "div#.mc-consent-overlay"
+   },
+   "geo": {
+    "dialog": [
+     0,
+     420,
+     390,
+     424
+    ],
+    "overlay": [
+     0,
+     0,
+     390,
+     844
+    ],
+    "at": [
+     "100:div.mc-consent-overlay",
+     "300:div.mc-consent-overlay",
+     "400:div.mc-consent-overlay",
+     "700:section.mc-consent-dialog",
+     "830:section.mc-consent-dialog"
+    ]
+   },
+   "wheel400": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "wheel100": {
+    "pt": [
+     195,
+     100
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "wheel830": {
+    "pt": [
+     195,
+     830
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "touch700": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "touch300": {
+    "pt": [
+     195,
+     300,
+     120
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "hiddenOverlay": true,
+   "wheel400_nov": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "section#.hero",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "touch700_nov": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 0,
+    "hit": "button#.cert-card__open",
+    "track": [
+     "win=0,vv=0"
+    ]
+   },
+   "removeClass": "auto",
+   "wheel400_noclass": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 600,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0"
+    ]
+   },
+   "touch700_noclass": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 485,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "html#.=485,win=485,vv=0",
+     "html#.=485,win=485,vv=0",
+     "html#.=485,win=485,vv=0",
+     "html#.=485,win=485,vv=0"
+    ]
+   }
+  },
+  {
+   "path": "/otzyvy/",
+   "wall": true,
+   "css": {
+    "dialog": {
+     "oy": "auto",
+     "osbY": "auto",
+     "ta": "auto",
+     "pe": "auto",
+     "pos": "relative",
+     "z": "auto",
+     "h": "432.844px",
+     "mh": "808px",
+     "sb": "auto",
+     "sh": 431,
+     "ch": 431
+    },
+    "overlay": {
+     "oy": "visible",
+     "osbY": "auto",
+     "ta": "auto",
+     "pe": "auto",
+     "pos": "fixed",
+     "z": "2147483000",
+     "h": "844px",
+     "mh": "none",
+     "sb": "auto",
+     "sh": 844,
+     "ch": 844
+    },
+    "allow": {
+     "oy": "visible",
+     "osbY": "auto",
+     "ta": "manipulation",
+     "pe": "auto",
+     "pos": "static",
+     "z": "auto",
+     "h": "48px",
+     "mh": "none",
+     "sb": "auto",
+     "sh": 46,
+     "ch": 46
+    },
+    "html": {
+     "oy": "auto",
+     "osbY": "auto",
+     "ta": "auto",
+     "sb": "auto",
+     "pos": "static"
+    },
+    "body": {
+     "oy": "hidden",
+     "osbY": "auto",
+     "ta": "auto",
+     "sb": "auto",
+     "pos": "static",
+     "h": "5664.47px",
+     "cls": "mc-consent-open"
+    },
+    "dialogInOverlay": true,
+    "dialogParent": "div#.mc-consent-overlay"
+   },
+   "geo": {
+    "dialog": [
+     0,
+     411,
+     390,
+     433
+    ],
+    "overlay": [
+     0,
+     0,
+     390,
+     844
+    ],
+    "at": [
+     "100:div.mc-consent-overlay",
+     "300:div.mc-consent-overlay",
+     "400:div.mc-consent-overlay",
+     "700:section.mc-consent-dialog",
+     "830:section.mc-consent-dialog"
+    ]
+   },
+   "wheel400": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 600,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "win=0,vv=0",
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0"
+    ]
+   },
+   "wheel100": {
+    "pt": [
+     195,
+     100
+    ],
+    "before": 0,
+    "after": 600,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0"
+    ]
+   },
+   "wheel830": {
+    "pt": [
+     195,
+     830
+    ],
+    "before": 0,
+    "after": 600,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0"
+    ]
+   },
+   "touch700": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 743,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "html#.=743,win=743,vv=0",
+     "html#.=743,win=743,vv=0",
+     "html#.=743,win=743,vv=0",
+     "html#.=743,win=743,vv=0"
+    ]
+   },
+   "touch300": {
+    "pt": [
+     195,
+     300,
+     120
+    ],
+    "before": 0,
+    "after": 207,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "html#.=207,win=207,vv=0",
+     "html#.=207,win=207,vv=0",
+     "html#.=207,win=207,vv=0",
+     "html#.=207,win=207,vv=0"
+    ]
+   },
+   "hiddenOverlay": true,
+   "wheel400_nov": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 600,
+    "hit": "div#.info-visual",
+    "track": [
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0"
+    ]
+   },
+   "touch700_nov": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 757,
+    "hit": "p#.",
+    "track": [
+     "html#.=757,win=757,vv=0",
+     "html#.=757,win=757,vv=0",
+     "html#.=757,win=757,vv=0",
+     "html#.=757,win=757,vv=0"
+    ]
+   },
+   "removeClass": "auto",
+   "wheel400_noclass": {
+    "pt": [
+     195,
+     400
+    ],
+    "before": 0,
+    "after": 600,
+    "hit": "div#.mc-consent-overlay",
+    "track": [
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0",
+     "html#.=600,win=600,vv=0"
+    ]
+   },
+   "touch700_noclass": {
+    "pt": [
+     195,
+     700,
+     200
+    ],
+    "before": 0,
+    "after": 797,
+    "hit": "section#mc-consent-dialog.mc-consent-dialog",
+    "track": [
+     "html#.=797,win=797,vv=0",
+     "html#.=797,win=797,vv=0",
+     "html#.=797,win=797,vv=0",
+     "html#.=797,win=797,vv=0"
+    ]
+   }
+  }
+ ]
+}

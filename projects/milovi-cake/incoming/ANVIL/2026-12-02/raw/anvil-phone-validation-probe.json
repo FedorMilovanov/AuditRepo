@@ -1,0 +1,82 @@
+{
+ "anchor": "025b9b2 local _site",
+ "route": "/",
+ "callSite": "#fphone (homepage, main.js:1146)",
+ "consent": {
+  "open": false
+ },
+ "results": [
+  {
+   "input": "8911903888",
+   "digits": 10,
+   "verdict": "REJECTED(toast)",
+   "toast": "Введите корректный номер телефона",
+   "forwarded": "",
+   "recoveryPanel": false
+  },
+  {
+   "input": "9119038886",
+   "digits": 10,
+   "verdict": "REJECTED(toast)",
+   "toast": "Введите корректный номер телефона",
+   "forwarded": "",
+   "recoveryPanel": false
+  },
+  {
+   "input": "00000000000",
+   "digits": 11,
+   "verdict": "ACCEPTED+FORWARDED",
+   "toast": "Введите корректный номер телефона",
+   "forwarded": "Телефон: 00000000000",
+   "recoveryPanel": false
+  },
+  {
+   "input": "11111111111",
+   "digits": 11,
+   "verdict": "ACCEPTED+FORWARDED",
+   "toast": "Введите корректный номер телефона",
+   "forwarded": "Телефон: 11111111111",
+   "recoveryPanel": false
+  },
+  {
+   "input": "12345678901",
+   "digits": 11,
+   "verdict": "ACCEPTED+FORWARDED",
+   "toast": "Введите корректный номер телефона",
+   "forwarded": "Телефон: 12345678901",
+   "recoveryPanel": false
+  },
+  {
+   "input": "891190388861",
+   "digits": 12,
+   "verdict": "ACCEPTED+FORWARDED",
+   "toast": "Введите корректный номер телефона",
+   "forwarded": "Телефон: 891190388861",
+   "recoveryPanel": false
+  },
+  {
+   "input": "+1 415 555 0100",
+   "digits": 11,
+   "verdict": "ACCEPTED+FORWARDED",
+   "toast": "Введите корректный номер телефона",
+   "forwarded": "Телефон: +1 415 555 0100",
+   "recoveryPanel": false
+  },
+  {
+   "input": "+7 911 555 44 33",
+   "digits": 11,
+   "verdict": "ACCEPTED+FORWARDED",
+   "toast": "Введите корректный номер телефона",
+   "forwarded": "Телефон: +7 911 555 44 33",
+   "recoveryPanel": false
+  },
+  {
+   "input": "8 (911) 903-88-86",
+   "digits": 11,
+   "verdict": "ACCEPTED+FORWARDED",
+   "toast": "Введите корректный номер телефона",
+   "forwarded": "Телефон: 8 (911) 903-88-86",
+   "recoveryPanel": false
+  }
+ ]
+}

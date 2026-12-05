@@ -96,10 +96,11 @@ See [`PROJECT_REGISTRY.md`](PROJECT_REGISTRY.md). For `gb-is-my-strength`, start
 
 ## Arena environment readiness
 
-Reusable instructions for Arena-based multi-agent work and sandbox capability setup live in `references/`:
+Reusable instructions for Arena-based work and sandbox capability setup live in `references/`:
 
-- [Arena Collaborative Workflow (ACD)](references/ARENA_COLLABORATIVE_WORKFLOW.md) — MAX coordination, roles, bounded missions, review, freeze and integration.
-- [Arena Agent Master Prompt](references/ARENA_AGENT_MASTER_PROMPT.md) — capability discovery, safe installation, resource-aware execution, persistence and evidence; the single primary instruction.
+- [Arena Core Prompt](references/ARENA_CORE_PROMPT.md) — the **only copy-ready universal prompt** for MAX, executors and reviewers; fill only MISSION ASSIGNMENT. Includes 9.0+ role-fit screening and FULL MODE.
+- [Arena Collaborative Workflow (ACD)](references/ARENA_COLLABORATIVE_WORKFLOW.md) — MAX-only coordination and selection runbook; not a second prompt.
+- [Arena Environment & Capability Guide](references/ARENA_AGENT_MASTER_PROMPT.md) — reference-only capability discovery, safe installation, resource-aware execution, persistence and evidence; not a prompt.
 - [Arena Capability Matrix](references/CAPABILITY_MATRIX.md) — capability × status × detection × verified use × limits × evidence × recheck, with dated session-specific standing caveats.
 - [Arena Host Tools, Network & TLS](references/ARENA_HOST_TOOLS_NETWORK.md) — host read surface vs sandbox egress, per-client TLS through the proxy, connector authorization pattern, background processes, persistence boundary.
 - [Arena Documents, PDF & OCR](references/ARENA_DOCUMENTS_PDF_OCR.md) — text-layer limits, local-`langPath` OCR pipeline, tagged PDF checks, overlay-is-not-redaction, pandoc-wasm DOCX.

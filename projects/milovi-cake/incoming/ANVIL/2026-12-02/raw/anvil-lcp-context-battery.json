@@ -1,0 +1,35 @@
+[
+ {
+  "label": "X1 remove everything after .hero",
+  "err": null,
+  "imgCand": [],
+  "tags": [
+   "text"
+  ]
+ },
+ {
+  "label": "X2 remove .hero-content only",
+  "err": null,
+  "imgCand": [],
+  "tags": [
+   "HEADER"
+  ]
+ },
+ {
+  "label": "X3 remove hero orbs",
+  "err": null,
+  "imgCand": [],
+  "tags": [
+   "HEADER",
+   "H1"
+  ]
+ },
+ {
+  "label": "X4 remove header+dock+progress",
+  "err": null,
+  "imgCand": [],
+  "tags": [
+   "H1"
+  ]
+ }
+]

@@ -1,0 +1,94 @@
+{
+  "wave": 23,
+  "product": "milovi-cake",
+  "anchor": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "measured": "2026-12-03",
+  "viewport": "390x844 DPR2, /tmp/mc on :8081 (gzip)",
+  "headline": "A verification wave: five surfaces that are genuinely well built, and three of my own false positives caught before publication",
+
+  "verdict": "no new defect",
+
+  "verified_clean": [
+    {
+      "surface": "reduced motion",
+      "evidence": "document.getAnimations() with reducedMotion:'reduce' vs 'no-preference'",
+      "measured": {
+        "no_preference_home_390": { "animations": 31, "infinite": ["vstripMarquee"] },
+        "no_preference_home_1440": { "animations": 29, "infinite": ["shimmerBtn", "vstripMarquee", "calcPriceGlow"] },
+        "no_preference_gallery_390": { "animations": 66, "infinite": ["sealSpin", "cardSkelSweep", "cardSkelGlow"] },
+        "reduce_home_390": { "animations": 5, "infinite": [] },
+        "reduce_home_1440": { "animations": 5, "infinite": [] },
+        "reduce_gallery_390": { "animations": 1, "infinite": [] }
+      },
+      "verdict": "every indefinite animation is stopped; 31->5 and 66->1. ~10 separate prefers-reduced-motion call sites in JS are real."
+    },
+    {
+      "surface": "social preview cards",
+      "evidence": "decoded image headers vs declared og:image:width/height, all 30 pages",
+      "measured": { "pages_with_og_image": 30, "file_missing": 0, "dimension_mismatch": 0, "twitter_image_differs": 0, "actual": "1200x630 on every page" },
+      "verdict": "clean"
+    },
+    {
+      "surface": "cart drawer dialog semantics + focus management",
+      "evidence": "real pointer click on the dock cart button at its centre, 390x844",
+      "measured": {
+        "closed": { "inert": true, "aria-hidden": "true" },
+        "open": { "role": "dialog", "aria-modal": "true", "aria-labelledby": "cartDrawerTitle", "inert": false, "aria-hidden": "false", "focus_moves_to": ".cart-close", "body_overflow": "hidden" },
+        "tab_14_presses": "14 of 14 stayed inside #cartDrawer (real focus trap)",
+        "escape": { "closes": true, "focus_returns_to_trigger": true }
+      },
+      "verdict": "clean — and it refutes my own earlier reading, see false_positives"
+    },
+    {
+      "surface": "delivery prices across suburb pages",
+      "measured": "14 of 14 match the delivery page exactly (Shushary 600 ... Kronshtadt 1500)",
+      "verdict": "0 drift"
+    },
+    {
+      "surface": "internal links and fragments",
+      "measured": "1855 internal hrefs over 30 pages, 0 dead targets, 355 fragment links, 0 dead same-page fragments",
+      "verdict": "clean"
+    }
+  ],
+
+  "false_positives_caught": [
+    {
+      "id": "FP-1",
+      "claim_i_nearly_published": "closing the cart never returns focus to the trigger (3 of 3 close paths left focus on BODY)",
+      "why_it_was_wrong": "I focused #cartBtn, which wave 3 already measured as 0x0 on mobile (display:none). A hidden element cannot hold focus, so openCart._lastFocused was never set, and _cartReturnFocus correctly fell back and blurred.",
+      "retest": "real pointer click on the dock 'Корзина' button (71x48, inert:false, focused:true) -> open moves focus to .cart-close -> Escape -> focusIsDock:true",
+      "outcome": "refuted; the r32 focus-trap and r40 nav-sync work is correct"
+    },
+    {
+      "id": "FP-2",
+      "claim_i_nearly_published": "the cart overlay has no role=dialog and no aria-modal",
+      "why_it_was_wrong": "I probed #cartOverlay, which is only the click-to-dismiss backdrop. The panel is a separate sibling, #cartDrawer, which carries role=dialog aria-modal=true aria-labelledby=cartDrawerTitle, plus inert + aria-hidden while closed.",
+      "outcome": "refuted"
+    },
+    {
+      "id": "FP-3",
+      "claim_i_nearly_published": "the order form is broken for keyboard users because the submit button has aria-hidden and tabindex=-1",
+      "why_it_was_wrong": "that is the deliberate, correct double-submit guard: the visible anchor (#btnWA) is the accessible control and calls buildWA(event), which preventDefaults and anchors the popup to the user's gesture. The hidden submit exists for iOS keyboard 'Go'.",
+      "outcome": "refuted"
+    },
+    {
+      "id": "FP-4",
+      "claim_i_nearly_published": "27 light-theme and 2 dark-theme contrast failures",
+      "why_it_was_wrong": "my script fell through to the body colour for elements painted by a background-image gradient, producing fg/bg pairs that never touch each other on screen",
+      "outcome": "refuted by a paint-aware re-run: 0 failures on 179/147/236 resolvable elements; 90-123 per page remain unmeasurable and are not counted as passes"
+    },
+    {
+      "id": "FP-5",
+      "claim_i_nearly_published": "no-JS visitors see a wall of skeleton cards",
+      "why_it_was_wrong": "html.no-js rules hide all 4 .skeleton-card placeholders and render a real 6-item <ul> catalogue inside #catalogGrid",
+      "outcome": "refuted; the r34 no-JS catalogue work is real"
+    }
+  ],
+
+  "boundaries": [
+    "No new defect this wave. That is the finding, and it is stated as such rather than padded.",
+    "Live re-read attempted again (curl to milovicake.ru, release.json, french.milovicake.ru): all three returned 000/no connection. The standing 'no live re-read' boundary still holds.",
+    "Focus tests used emulated touch + real pointer clicks at element centres; iOS/Android browser chrome differences are not observable from here.",
+    "Contrast: gradient-painted text remains genuinely unmeasurable from computed styles; I did not substitute an estimate for a measurement."
+  ]
+}

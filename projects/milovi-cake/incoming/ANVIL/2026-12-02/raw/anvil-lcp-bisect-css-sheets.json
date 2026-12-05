@@ -1,0 +1,68 @@
+[
+ {
+  "label": "G-no-style.css",
+  "hasImgCandidate": true,
+  "lcpTags": [
+   "IMG:1189440"
+  ],
+  "img": {
+   "op": "1",
+   "vis": "visible",
+   "disp": "block",
+   "nw": 1440
+  }
+ },
+ {
+  "label": "H-no-final-fixes.css",
+  "hasImgCandidate": true,
+  "lcpTags": [
+   "IMG:632000"
+  ],
+  "img": {
+   "op": "1",
+   "vis": "visible",
+   "disp": "block",
+   "nw": 1440
+  }
+ },
+ {
+  "label": "I-no-fix-layers",
+  "hasImgCandidate": true,
+  "lcpTags": [
+   "IMG:726493"
+  ],
+  "img": {
+   "op": "1",
+   "vis": "visible",
+   "disp": "block",
+   "nw": 1440
+  }
+ },
+ {
+  "label": "J-no-mc2026-premium",
+  "hasImgCandidate": true,
+  "lcpTags": [
+   "IMG:963360"
+  ],
+  "img": {
+   "op": "1",
+   "vis": "visible",
+   "disp": "block",
+   "nw": 1440
+  }
+ },
+ {
+  "label": "K-no-dark-v20fixes",
+  "hasImgCandidate": false,
+  "lcpTags": [
+   "HEADER:7440",
+   "H1:38760"
+  ],
+  "img": {
+   "op": "1",
+   "vis": "visible",
+   "disp": "block",
+   "nw": 1440
+  }
+ }
+]
