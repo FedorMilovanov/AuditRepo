@@ -65,8 +65,8 @@ RESULT: 8 passed, 0 failed, 0 skipped, 55 not run
 | **в офлайне читателю говорят «страница не найдена»** | `REPORT.md` §BG → `python3 evidence/offline-says-not-found.py` (гейт 39) |
 | **карта объявляет себя снятой и при этом индексируется** | `REPORT.md` §BH → `python3 evidence/route-json-self-contradiction.py` (гейт 40) |
 | **правило есть, а выполняется на нуле страниц** | `REPORT.md` §BI → `python3 evidence/gate-reaches-zero-pages.py` (гейт 41) |
-| **пустой `alt` объявлен декоративным без проверки** | `REPORT.md` §BJ → `python3 evidence/alt-empty-is-not-decorative.py` (гейт 42) |
-| **пропуск к содержимому есть в одной оболочке из двух** | `REPORT.md` §BK → `python3 evidence/skip-link-one-layout-only.py` (гейт 43) |
+| **пустой `alt` объявлен декоративным без проверки** — ⚠️ **пересчитано в §BL**: десять «доставляемых» пустых `alt` доставляемыми не были, в источнике 0 | `REPORT.md` §BJ → §BL → `python3 evidence/alt-empty-is-not-decorative.py` (гейт 42) |
+| **пропуск к содержимому есть в одной оболочке из двух** — ⚠️ **уточнено в §BL**: на доставляемом слое отсутствует у **14** страниц, а не у одной оболочки | `REPORT.md` §BK → §BL → `python3 evidence/skip-link-one-layout-only.py` (гейт 43) |
 | **все HTML-проверки читают копию, которую читатель не получает** | `REPORT.md` §BL → `python3 evidence/delivered-layer-is-not-the-file.py` (гейт 44) |
 | **правила выполняются на 52 маршрутах из 113, а отчёт называет это делегированием** | `REPORT.md` §BM → `python3 evidence/rules-run-on-half-the-routes.py` (гейт 45) |
 | **у трёх серий alt живёт в данных, контракт есть у двух** | `REPORT.md` §BN → `python3 evidence/alt-in-data-checked-for-two-series.py` (гейт 46) |
