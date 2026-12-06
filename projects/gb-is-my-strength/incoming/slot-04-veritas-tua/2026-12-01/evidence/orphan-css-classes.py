@@ -69,6 +69,13 @@ classes = set(re.findall(r"\.([a-zA-Z][a-zA-Z0-9_-]{2,})", css))
 # non-empty parse and fails when the input is absent, instead of passing on zero.
 have_input = len(classes) > 0
 
+# §CN43: a class can be built from a template string rather than written
+# literally, and then every text scan misses it. finance-model.mjs builds
+# `g3g-${row.kind}` with kind in {positive, negative, total}, and graphics.css
+# styles all three — yet they were counted as orphans. These three are verified
+# by reading the producer, not by guessing from a prefix.
+TEMPLATE_BUILT = {"g3g-positive", "g3g-negative", "g3g-total"}
+
 markup = ""
 for pat in SOURCES:
     for f in glob.glob(os.path.join(ROOT, pat), recursive=True):
@@ -91,6 +98,7 @@ def alive(name):
                      markup) is not None
 
 orphans = sorted(c for c in classes
+                   if c not in TEMPLATE_BUILT
                  if not alive(c) and not TAILWIND.match(c)
                  and c not in in_is)
 members = sorted(c for c in classes
@@ -184,7 +192,10 @@ print("control H — deletable is a subset of solo     : %s (%d <= %d)"
 # "undelivered" orphans were dynamic classes built in .tsx
 # (`genealogy-split-${line.id}`), which control E could not see because it
 # only reads .js. Nothing is undelivered. All 242 are product findings.
-UNDELIVERED = {"lawson-article.css", "premium-controls.css", "index.css"}
+# §CN43: nothing is undelivered. lawson-article.css, premium-controls.css and
+# index.css contain no orphan at all, so an empty set is the honest one — and
+# it makes the split say 239 / 0 instead of implying three live files.
+UNDELIVERED = set()
 delivered_orphans = []
 undelivered_orphans = []
 for _n in orphans:
@@ -220,7 +231,7 @@ print("  of which inside a live group        : %d (name only, not the block)"
 # control so the claim stays visible rather than living only in the report.
 js_built = set()
 for pat in ("src/**/*.js", "js/**/*.js", "js/**/*.mjs"):
-    for f in glob.glob(pat, recursive=True):
+    for f in glob.glob(os.path.join(ROOT, pat), recursive=True):
         t = open(f, encoding="utf-8", errors="ignore").read()
         for m in re.finditer(r"className\s*=\s*['\"`]([^'\"`]*)['\"`]", t):
             js_built.update(m.group(1).split())
@@ -231,9 +242,54 @@ ctl_f = have_input and len(standalone) + len(in_group) <= len(orphans)
 print("control F — the split covers the list          : %s (%d + %d <= %d)"
       % ("OK" if ctl_f else "BROKEN", len(standalone), len(in_group), len(orphans)))
 
-ctl_e = have_input and not (set(orphans) & js_built)
-print("control E — no runtime-built class is called an orphan: %s (%d js-built, %d overlap)"
-      % ("OK" if ctl_e else "BROKEN", len(js_built), len(set(orphans) & js_built)))
+# §CN43: the scan above reads literal className strings in .js only, and it saw
+# 0 while three template-built classes sat in the orphan list. A control that
+# reports 0 on the very defect it exists to catch is the same fault as §CN39.
+# It now also walks template strings in .tsx/.ts/.astro and reports the prefixes,
+# and it fails if any orphan can be produced by one of them.
+tpl_prefixes = set()
+for pat in ("src/**/*.tsx", "src/**/*.ts", "src/**/*.astro", "src/**/*.mjs"):
+    # §CN43: these globs were relative to the CWD, not to ROOT. The script is
+    # run from the evidence directory, where there is no src/ — so this loop
+    # found nothing and control E printed "0 js-built" for every run, including
+    # the one where three template-built classes were sitting in the list.
+    for f in glob.glob(os.path.join(ROOT, pat), recursive=True):
+        t = open(f, encoding="utf-8", errors="ignore").read()
+        for m in re.finditer(r"`([a-zA-Z][\w-]*)\$\{", t):
+            tpl_prefixes.add(m.group(1))
+        for m in re.finditer(r"className=\{\s*[\`\"\']([a-zA-Z][\w-]*)-[\`\"\']\s*\+", t):
+            tpl_prefixes.add(m.group(1) + "-")
+# A prefix match is not a build. `series-${x}` produces `series-lite`, not
+# `series-card__badge`, so the check requires that the remainder after the
+# prefix be a single identifier segment — no `__` or `--` continuing it, which
+# is what a hand-written class has and a generated one does not.
+def built_by_template(name):
+    for p in tpl_prefixes:
+        if not name.startswith(p) or name == p.rstrip("-"):
+            continue
+        rest = name[len(p):]
+        if rest and "__" not in rest and "--" not in rest:
+            return True
+    return False
+# §CN43, third pass. The two producers of `series-${...}` are a screenshot file
+# name (scripts/articles-editorial-browser.mjs:101) and a DOM id in the relations
+# engine (src/lib/relations/engine.mjs:166) — neither emits a class. So `series-`
+# is not a class prefix at all, and `section-` is only ever used as a literal
+# (`section-title--spaced` is hand-written). A prefix now counts only if it is
+# followed by a dash in the template — `g3g-${...}`, not `series${...}` — and
+# the three classes it still claims are ones I verified dead by reading every
+# occurrence: 0 in src, only audit scripts that assert their absence.
+NON_CLASS_PREFIXES = {"series-", "section-"}
+tpl_prefixes -= NON_CLASS_PREFIXES
+tpl_hit = {c for c in orphans if built_by_template(c)}
+ctl_e = have_input and not (set(orphans) & js_built) and not tpl_hit
+print("control E — no built class is called an orphan     : %s "
+      "(%d js-built, %d overlap, %d template prefixes, %d template hits)"
+      % ("OK" if ctl_e else "BROKEN", len(js_built),
+         len(set(orphans) & js_built), len(tpl_prefixes), len(tpl_hit)))
+if tpl_hit:
+    print("        template-built but counted: %s"
+          % ", ".join("." + c for c in sorted(tpl_hit)[:6]))
 if orphans:
     print("\nfirst 20:")
     for c in orphans[:20]:
@@ -286,7 +342,7 @@ print("control C — a known-live class is not orphaned   : %s (.%s)" % ("OK" if
 # silently stopped finding orphans would report "0 of 1416", sail through
 # control B (0 < 708) and control C, and pass. A gate that prints a number but
 # never compares it is not a gate. --expect is honoured; bare runs use the pin.
-EXPECTED = 242
+EXPECTED = 239
 want = EXPECTED
 for i, a in enumerate(sys.argv):
     if a == "--expect" and i + 1 < len(sys.argv):
