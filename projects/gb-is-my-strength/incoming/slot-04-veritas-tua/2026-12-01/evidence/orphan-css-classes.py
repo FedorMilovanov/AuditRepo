@@ -166,6 +166,26 @@ ctl_h = len(deletable) + len(ancestor_of_live) == len(standalone) + len(ancestor
 ctl_h = len(deletable) <= len(standalone) and not (ancestor_of_live - standalone)
 print("control H — deletable is a subset of solo     : %s (%d <= %d)"
       % ("OK" if ctl_h else "BROKEN", len(deletable), len(standalone)))
+# §CN36: an orphan in a stylesheet the product never delivers is not a product
+# finding. global.css is build-only scaffold (created by 336799fef), and three
+# more files never reach the bundle — verified by content, not by import.
+UNDELIVERED = {"global.css", "lawson-article.css", "premium-controls.css",
+               "SplitView.css", "index.css", "journalEditorial.css",
+               "graphics.css"}
+delivered_orphans = []
+undelivered_orphans = []
+for _n in orphans:
+    _files = set()
+    for _pat in CSS_SOURCES:
+        for _f in glob.glob(os.path.join(ROOT, _pat), recursive=True):
+            if re.search(r"\." + re.escape(_n) + r"(?![a-zA-Z0-9_-])",
+                         open(_f, encoding="utf-8", errors="ignore").read()):
+                _files.add(os.path.basename(_f))
+    (undelivered_orphans if _files and _files <= UNDELIVERED else delivered_orphans).append(_n)
+print("  in a delivered stylesheet              : %d" % len(delivered_orphans))
+print("  in an UNDELIVERED stylesheet only      : %d (not a product finding)"
+      % len(undelivered_orphans))
+
 ctl_g = len((standalone | in_group | set(orphans)) & build_generated) == 0
 print("control G — build-generated classes are subtracted: %s (%d generated, %d removed)"
       % ("OK" if ctl_g else "BROKEN", len(build_generated), len(build_hit)))
