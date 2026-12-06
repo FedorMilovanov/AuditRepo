@@ -64,6 +64,10 @@ for f in glob.glob(os.path.join(ROOT, "src/**/*.astro"), recursive=True):
 # dropped 633 classes, every one of them written the way this product writes
 # css. A pattern that excludes the house style does not undercount by a little.
 classes = set(re.findall(r"\.([a-zA-Z][a-zA-Z0-9_-]{2,})", css))
+# §CN39: E, F, G and H were all trivially true on an empty product (0 <= 0).
+# A control that cannot fail is not a control. Each of them now requires a
+# non-empty parse and fails when the input is absent, instead of passing on zero.
+have_input = len(classes) > 0
 
 markup = ""
 for pat in SOURCES:
@@ -163,7 +167,8 @@ print("  of which ancestors of a live rule      : %d (keep the block)"
       % len(ancestor_of_live))
 print("  SAFE TO DELETE                         : %d" % len(deletable))
 ctl_h = len(deletable) + len(ancestor_of_live) == len(standalone) + len(ancestor_of_live & standalone)
-ctl_h = len(deletable) <= len(standalone) and not (ancestor_of_live - standalone)
+ctl_h = (have_input and len(standalone) > 0
+         and len(deletable) <= len(standalone) and not (ancestor_of_live - standalone))
 print("control H — deletable is a subset of solo     : %s (%d <= %d)"
       % ("OK" if ctl_h else "BROKEN", len(deletable), len(standalone)))
 # §CN36: an orphan in a stylesheet the product never delivers is not a product
@@ -186,7 +191,7 @@ print("  in a delivered stylesheet              : %d" % len(delivered_orphans))
 print("  in an UNDELIVERED stylesheet only      : %d (not a product finding)"
       % len(undelivered_orphans))
 
-ctl_g = len((standalone | in_group | set(orphans)) & build_generated) == 0
+ctl_g = have_input and len((standalone | in_group | set(orphans)) & build_generated) == 0
 print("control G — build-generated classes are subtracted: %s (%d generated, %d removed)"
       % ("OK" if ctl_g else "BROKEN", len(build_generated), len(build_hit)))
 if build_hit:
@@ -214,11 +219,11 @@ for pat in ("src/**/*.js", "js/**/*.js", "js/**/*.mjs"):
         for m in re.finditer(r"classList\.(?:add|remove|toggle)\(([^)]{0,200})\)", t):
             js_built.update(re.findall(r"['\"`]([a-z0-9_-]+)['\"`]", m.group(1)))
 js_built = {b for b in js_built if re.match(r"^[a-z][a-z0-9-]{3,}$", b)}
-ctl_f = len(standalone) + len(in_group) <= len(orphans)
+ctl_f = have_input and len(standalone) + len(in_group) <= len(orphans)
 print("control F — the split covers the list          : %s (%d + %d <= %d)"
       % ("OK" if ctl_f else "BROKEN", len(standalone), len(in_group), len(orphans)))
 
-ctl_e = not (set(orphans) & js_built)
+ctl_e = have_input and not (set(orphans) & js_built)
 print("control E — no runtime-built class is called an orphan: %s (%d js-built, %d overlap)"
       % ("OK" if ctl_e else "BROKEN", len(js_built), len(set(orphans) & js_built)))
 if orphans:
@@ -252,6 +257,12 @@ for c in nowhere[:10]:
 # --- controls ---------------------------------------------------------------
 print()
 ctl_a = len(classes) > 500
+if not classes:
+    print("\nFATAL: no stylesheet yielded a single class.")
+    print("      PRODUCT_ROOT=%s" % os.environ.get("PRODUCT_ROOT", "/tmp/gbs"))
+    print("      Nothing below this line means anything — E to H cannot fail")
+    print("      on an empty input, which is exactly why they no longer pass.")
+
 print("control A — the css really was parsed            : %s (%d classes)"
       % ("OK" if ctl_a else "BROKEN", len(classes)))
 ctl_b = len(orphans) < len(classes) * 0.5
