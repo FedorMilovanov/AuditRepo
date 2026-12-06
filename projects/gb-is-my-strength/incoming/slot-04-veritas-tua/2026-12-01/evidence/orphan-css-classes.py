@@ -174,9 +174,17 @@ print("control H — deletable is a subset of solo     : %s (%d <= %d)"
 # §CN36: an orphan in a stylesheet the product never delivers is not a product
 # finding. global.css is build-only scaffold (created by 336799fef), and three
 # more files never reach the bundle — verified by content, not by import.
-UNDELIVERED = {"global.css", "lawson-article.css", "premium-controls.css",
-               "SplitView.css", "index.css", "journalEditorial.css",
-               "graphics.css"}
+# §CN41: this set was wrong. It was built by scanning the 85 HTML files
+# committed to git, but 52 of those are covered by an Astro route and are
+# skipped by copy-legacy-to-dist.js — the reader never receives them.
+# global.css, journalEditorial.css and graphics.css are imported by live
+# components and DO reach the bundle. Only these four are unreferenced.
+# ...and SplitView.css is delivered too: GenealogyTree.tsx imports SplitView,
+# which imports the stylesheet, lazily under showSplit. So the last two
+# "undelivered" orphans were dynamic classes built in .tsx
+# (`genealogy-split-${line.id}`), which control E could not see because it
+# only reads .js. Nothing is undelivered. All 242 are product findings.
+UNDELIVERED = {"lawson-article.css", "premium-controls.css", "index.css"}
 delivered_orphans = []
 undelivered_orphans = []
 for _n in orphans:
