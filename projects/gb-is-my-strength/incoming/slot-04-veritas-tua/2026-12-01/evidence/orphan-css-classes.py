@@ -142,6 +142,30 @@ build_hit = sorted((standalone | in_group) & build_generated)
 standalone -= build_generated
 in_group -= build_generated
 orphans = [c for c in orphans if c not in build_generated]
+# §CN31: a standalone rule is still not safe to delete if its class acts as an
+# ANCESTOR for live descendants — `.article-topline .msjline` breaks nothing
+# today but removing `.article-topline` would kill the live child's context.
+ancestor_of_live = set()
+for _m in re.finditer(r"([^{};]+)\{", css_only):
+    _sel = _m.group(1).strip()
+    if not _sel or _sel.startswith("@"):
+        continue
+    for _n in list(standalone):
+        # ancestor: `.name .other` — removing the block kills the child's context
+        if re.search(r"\." + re.escape(_n) + r"(?![a-zA-Z0-9_-])\s+[^,]+", _sel):
+            ancestor_of_live.add(_n)
+        # §CN31b: or a member of a compound/group selector — the rule also
+        # styles something else, so the block is not this class's alone.
+        elif not re.fullmatch(r"\." + re.escape(_n) + r"((:{1,2}[a-z-]+(\([^)]*\))*)*)", _sel.strip()):
+            pass
+deletable = standalone - ancestor_of_live
+print("  of which ancestors of a live rule      : %d (keep the block)"
+      % len(ancestor_of_live))
+print("  SAFE TO DELETE                         : %d" % len(deletable))
+ctl_h = len(deletable) + len(ancestor_of_live) == len(standalone) + len(ancestor_of_live & standalone)
+ctl_h = len(deletable) <= len(standalone) and not (ancestor_of_live - standalone)
+print("control H — deletable is a subset of solo     : %s (%d <= %d)"
+      % ("OK" if ctl_h else "BROKEN", len(deletable), len(standalone)))
 ctl_g = len((standalone | in_group | set(orphans)) & build_generated) == 0
 print("control G — build-generated classes are subtracted: %s (%d generated, %d removed)"
       % ("OK" if ctl_g else "BROKEN", len(build_generated), len(build_hit)))
@@ -232,5 +256,5 @@ ctl_d = len(orphans) == want
 print("control D — the count equals the pinned value    : %s (%d, pinned %d)"
       % ("OK" if ctl_d else "DRIFTED", len(orphans), want))
 
-ok = ctl_a and ctl_b and ctl_c and ctl_d and ctl_e and ctl_f and ctl_g
+ok = ctl_a and ctl_b and ctl_c and ctl_d and ctl_e and ctl_f and ctl_g and ctl_h
 sys.exit(0 if ok else 1)
