@@ -1800,6 +1800,57 @@ Two article titles changed — the site suffix «| Господь Бог» repla
 **§AQ6. Nineteenth form.** §Y comparison · §Z call form · §AA independent denominator · §AB status reaches the reader · §AC generated statements · §AD emptiness must fail · §AE a PASS names its measure · §AF no exit code, no check · §AG numbers nobody can re-run are quotations · §AH an instruction that cannot be followed is not documentation · §AI a gate that checks one edge certifies half · §AJ a check nothing invokes is a comment with an exit code · §AK a gate must not manufacture its own reference point · §AL an experiment must prove the tree it runs on · §AM a verdict the shell discards is not a verdict · §AN a green light wired to nothing · §AO a gate with nothing to examine must fail · §AP a rule that cannot change an exit code is a sentence in a log. **§AQ: a mode that exists but is never requested is a policy nobody has decided — and it is worse than no mode at all, because the baseline records the field it no longer protects. Five flags; one is asked for; and the one that is missing has two real titles behind it.**
 
 
+## §AR … §CG — пятьдесят находок: итог
+
+**50 разделов, 2438 строк. Итог здесь; подробности ниже.** Это основная линия аудита продукта, и она об одном.
+
+### Одна причина у большинства находок
+
+Не «50 разных дефектов». Одна форма, повторённая: **проверка, чей результат нельзя использовать как доказательство**.
+
+| Как именно | Примеры |
+|---|---|
+| проверяет не тот файл, что видит читатель | **§AW**, **§BL** — корневой HTML это тень, доставляется Astro-маршрут |
+| проверяет наличие, а не значение | **§BO** — «есть ли размер», никогда «правда ли он» |
+| правило написано, но не выполняется | **§BI**, **§BM** (52 маршрута из 113), **§CD** (1 страница из 51) |
+| страж проверяет то, что уже неверно | **§BZ** (одно из тридцати), **§CA** (индикатор, который не может двигаться) |
+| счётчику верят на слово | **§BJ**, **§CB**, **§AS** (два скрипта проверяют написание кода, не код) |
+| **вердикт гейта теряется по дороге** | **§AM** — `node x.js \| tee log` возвращает код `tee`, а не проверки; **§AN** — шаг, который не может провалиться, потому что команда падает всегда; **§CF** — вывод идёт в канал, который не может провалить прогон; **§CG** — проверка читает файл, где нужных данных никогда не было |
+
+### Что из этого — про продукт, а что про инструмент
+
+**Про продукт** (видно читателю, требует правки):
+
+- **§BD** — `llms.txt` публикует 56 адресов из 104, 18 пропущенных — **целые серии**;
+- **§BE** — RSS объявляет 82 статьи, у **16 из 26** измеримых дата не та;
+- **§BF** — 19 страниц публикуют хлебные крошки, которых на странице нет;
+- **§BG** — в офлайне читателю говорят, что страницы не существует;
+- **§BS/§BQ/§BT/§BU** — даты: слот «обновлено» несёт дату публикации на пяти страницах, страница публикует дату выхода дважды и копии расходятся, четыре места расходятся на 24 из 48;
+- **§BY** — серия обещает «120+ источников» на 20 поверхностях, страница перечисляет 9;
+- **§CC** — лендинг книги говорит «четыре главы» трижды и перечисляет три.
+
+**Про инструмент** (читателю не видно, но искажает выводы): §AM, §AN, §AO, §AP, §AS, §AR-E, §BL, §BM, §CB, §CF, §CG.
+
+### Две находки, которые я снял сам
+
+- **§BP** — 15 «нарушений поиска» оказались устаревшими тенями. Находки нет;
+- **§BL3** — десять «доставляемых» пустых `alt` из §BJ доставляемыми не были.
+
+**Это важнее любой находки:** отозванное утверждение не попадает в продукт как претензия.
+
+### И то, из-за чего стоит перечитать §CN41
+
+**§BL уже установил:** корневой HTML — не то, что получает читатель. §BM назван «продолжение §BL, а не повторение».
+
+**И после этого я в §CN33–§CN36 построил разбивку «доставляется / не поставляется» ровно по 85 корневым HTML.** §CN41 пришлось отзывать. **Это не новый урок — это рецидив уже названного.**
+
+Тот же класс, что §CN38→§CN43: правило существует, я его знаю, и всё равно применяю старый метод, потому что он привычнее.
+
+### Как проверить
+
+`sh evidence/verify-all.sh` с `PRODUCT_ROOT` — **71 passed, 0 failed, 0 skipped, 0 not run**. Каждая линия воспроизводится своим скриптом в `evidence/`; гейты 33…68.
+
+---
 ## §AR — The step that checks asset revisions inspects four files, and none of them is a page
 
 §AQ ended on a flag nobody passes. This wave asked the neighbouring question, one link earlier in the chain: `cache-bust` is the **first** command of `ci:check`, it is the only step that *writes*, and its name is the whole promise — the published output says `✅ Asset revisions are synchronized; repository was not modified`. Synchronized with what, across what?
