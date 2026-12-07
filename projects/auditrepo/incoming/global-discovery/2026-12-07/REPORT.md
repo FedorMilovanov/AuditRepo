@@ -168,3 +168,78 @@ Open research lanes also include #621 rights/custody selective integration (no w
 Closed/unmerged sampling: VCM #974/#975 explicitly superseded (contradictory 1619 popup proposals; follow latest owner decision); #1177 read-only YouTube Posts API pilot preparation archived, not implemented. Further forensic candidates #1180 (publication reconciliation), #1049 (three pending quote corrections), #797 (delayed Charnock readback), #639/#645/#628 (VK writer/backoff), #643 (Windows CLI Unicode). Verify successors/current source before revival. MP3 Bot sampled 25 closed/unmerged PRs, largely dependency churn; #362 and #272 formatting-only and #190 diagnostic transport are not evidence of forgotten user features. All four open MP3 issues already recorded in prior waves.
 
 No new Product Issues, agent dispatch, branch deletion, external provider writes or publication. This wave records existing tasks and negative dispositions, not a new control plane. Before update, previous AuditRepo exact head `ef11ff22fe9087fe361182370f83f4a4cf253ce3` Validate passed; Preflight still in progress at last observed check. New report head requires normal CI.
+
+
+## 9. Wave 7 — four Product sites: closure archaeology and residuals (2026-12-07)
+
+Evidence anchor: GitHub search, PR metadata, final review comments, changed-path lists and source-blob reads, 2026-12-07. Search windows: 25 closed/unmerged PR hits each in TLP, DMR and GB, 24 in Cake (99 total; overlaps earlier waves; not 99 newly discovered defects). Open issues: TLP 4, DMR 8, Cake 3, GB 15 (30 returned). No browser/live/source reproduction of all claims in this wave.
+
+### Legendary Poet — exact #595 residual changed-path census
+
+Donor [#595](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/595) head `14293782e053958e541bd15948ea9fa6130aea19`, compare main `05a9deedc25eaf404e23c8c22a90a8197b2fb2fd`, merge base `9b6d7ff382b9cf0bf87effe64e7360295a847e70`: 15 ahead, 37 behind, 105 changed paths. Historical [W135](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/595#issuecomment-7351761377) reported 71 paths after subtraction of then-current focused lanes. Fresh exact changed-path list overlap (not semantic equivalence):
+
+| Related PR | Head | Overlap with donor |
+|---|---|---:|
+| #650 | 93fe854d | 7 |
+| #653 | 9ec4ec93 | 15 |
+| #657 | 5a15dff1 | 2 |
+| #633 | 92b23a3e | 7 |
+| #628 | c8e8fd4e | 4 |
+| #659 | 3f1f3464 | 2 |
+| #615 (merged) | 3fb55dd3 | 0 |
+| #666 | 74efce70 | 21 |
+
+Union overlap 39; 66 donor paths outside that union. This does NOT prove 66 unique changes absent from main, nor that overlaps are fully absorbed. Four exact old paths returned 404 on main while donor blobs were present: src/utils/sharedPassage.ts (7b62faef), readingBookmark.ts (001bbad0), scrollHistory.ts (14b68cf4), dialogFocusReturn.ts (8cad7ead). src/components/essay/anchor.ts differs (main blob 2fcf578c, donor 1461d9cc). Verify renamed/replaced behavior, not filename presence alone. Preserve donor; no whole merge or blind extraction.
+
+Residual list for later per-path classification, grouped without creating new ownership:
+- docs: APP_SHELL_RUNTIME.md, ESSAY_ENGINE.md, MEDIA_OVERLAY_RUNTIME.md.
+- qa: analytics-route.spec.mjs, cold-search.cases.mjs, command-index.cases.mjs, command-navigation.spec.mjs, hover-stability.spec.mjs, hover-surfaces.spec.mjs, rating-urlstate.spec.mjs, reader-dialog-return.spec.mjs, reader-history.spec.mjs, reader-navigation.mjs, reading-position.mjs, route-recovery.mjs, route-recovery.spec.mjs, shared-passage.spec.mjs.
+- scripts: qa-github-failure-reporter.mjs, tests/manual-browser-build-step.test.mjs, tests/qa-github-failure-reporter.test.mjs, validate-citations.ts, validate-command-search.ts, validate-essay-browser-data.ts, validate-hover-stability.ts, validate-interaction-runtime.ts, validate-workflow-consolidation.mjs.
+- src/components: AnalyticsConsent.tsx, ErrorBoundary.tsx, Header.tsx, KineticText.tsx, MagneticButton.tsx, MobileDock.tsx, PoetCard.tsx, ReaderLayoutPending.tsx, TiltCard.tsx, command/CommandResult.tsx, command/commandItems.ts, command/commandPaletteChrome.css, command/commandTrigger.ts, essay/EssayCard.tsx, essay/InlineCitations.tsx, essay/LightboxFigure.tsx, essay/anchor.ts, music/MusicArchiveBrowser.tsx, music/TrackAnnouncementCard.tsx, music/TrackReleaseCard.tsx, ui/Link.tsx.
+- src/hooks: useAnchoredPanel.ts, useDialogSurface.ts, useSeo.ts.
+- src: hover-stability.css, pages/NotFoundPage.tsx, routes/discoveryHead.ts, styles/essay-media.css, styles/poet-reading-index.css, styles/route-recovery.css.
+- src/utils: accessibilityIsolation.ts, browserNavigation.ts, dialogFocusReturn.ts, overlayRuntime.ts, passageStamp.ts, pendingRouteScroll.ts, popover.ts, readingBookmark.ts, scrollHistory.ts, sharedPassage.ts.
+
+TLP negative dispositions from closing comments (historical witnesses, not fresh runtime tests):
+- [#598](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/598#issuecomment-7068753341) and [#604](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/604#issuecomment-7068780911): key source blobs 4/4 each match W92 #613, resulting main ad8d50cd. Blok and Simonov preserved; old shared generated files must not overwrite integrated versions.
+- [#611](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/611#issuecomment-7068709806): W88 technical wave absorbed by W92.
+- [#565](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/565#issuecomment-7133895914): exact suno/AGENT.md blob preserved via #614.
+- [#593](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/593#issuecomment-7135950659): exact successor #615 retains documents and URL sets. #615 now confirmed merged by PR metadata, no publication claim.
+- [#667](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/667#issuecomment-7360180429): duplicate of #666; #666 remains open.
+- [#658](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/658#issuecomment-7328095417): optional direct-play hero CTA consciously deferred; failed generated discovery fingerprint and iPhone JS/CSS size budgets. Not a current defect, reconsider only if owner chooses budget-neutral feature.
+- #643 withdrawn in favor of existing generation documentation/owner; no new evidence on integration here.
+
+Existing TLP issues: [#630](https://github.com/FedorMilovanov/TheLegendaryPoet/issues/630) SEO global poem pages/search visibility, FREE FIRST; [#343](https://github.com/FedorMilovanov/TheLegendaryPoet/issues/343) iPhone immersive-player close failure (recheck existing Safari lane); [#674](https://github.com/FedorMilovanov/TheLegendaryPoet/issues/674) Blok/Mayakovsky primary witnesses and accurate worldview references; [#642](https://github.com/FedorMilovanov/TheLegendaryPoet/issues/642) Fet/New Year research/music/collection, existing partial releases #644/#649, no parallel catalog.
+
+### DeepMovieReview — source/engineering and owner-selected UI lanes
+
+- #137 CodeQL database permissions: [final postmerge receipt](https://github.com/FedorMilovanov/DeepMovieReview/pull/137#issuecomment-6618483728) reports #138/#139 delivered, exact-main CodeQL SUCCESS with database upload enabled, no 403. Do not reopen this stale donor. #131 → #132 → #133 successor chain recorded; historic native-iOS failures remain failures.
+- [#161](https://github.com/FedorMilovanov/DeepMovieReview/issues/161): telescopic depth L0–L3; measured article evidence-link jump 62–96 screens, giant appended evidence panel. Existing audit/spec in VERNIER branch; future reader acceptance must verify inline access, accessibility, scroll/focus and evidence integrity; not merely hide a long table.
+- [#154](https://github.com/FedorMilovanov/DeepMovieReview/issues/154): reusable cinematic motion covers; source asset not yet delivered per issue. Existing asset pipeline, static poster LCP, motion eligibility, reduced motion and resource budgets; no invented asset receipt.
+- [#152](https://github.com/FedorMilovanov/DeepMovieReview/issues/152): Truman Show integrated article; existing #153, previously captured.
+- [#168](https://github.com/FedorMilovanov/DeepMovieReview/issues/168): font self-host/preload experiment reduced Chromium CLS (reported 0.031 to 0) but broke WebKit; preserve rollback, no promotion of single-browser win.
+- [#169](https://github.com/FedorMilovanov/DeepMovieReview/issues/169): Gitleaks false-positive reported for asset checksum field in historical .capture JSON; ensure actual secret classification, scoped exclusion only where proven, preserve history scan. No secret values reproduced here.
+- [#166](https://github.com/FedorMilovanov/DeepMovieReview/issues/166): native iOS XCUITest timeout, separate simulator boot from gesture evidence; no blind timeout increase.
+- [#167](https://github.com/FedorMilovanov/DeepMovieReview/issues/167): cold deep-link error ~450–740px, font swap/layout timing mechanism reported, 4/5 local failures. Verify actual post-font layout and exact target; no blanket scroll jumps.
+- [#165](https://github.com/FedorMilovanov/DeepMovieReview/issues/165): historical WebKit contrast capture alpha 254 vs 255 failure, not a WCAG verdict. Recheck existing OCTANT/integration owner and latest resulting main; no reduced contrast threshold.
+
+### Milovi Cake — finite closure, avoid rerunning disproven experiments
+
+- [#198 rejection](https://github.com/FedorMilovanov/Milovi_Cake/pull/198#issuecomment-7334758009): all five workflows passed but paired Lighthouse evidence failed to establish benefit. Home LCP median 2306.695 → 2302.420 ms; Pushkin 2143.792 → 2148.362 ms. TBT medians increased 45.4% and 34.1% respectively. Separate VMs and n=3 limit causal inference, but no basis to accept. #199 preserves independent non-runtime fix.
+- [#151 rejection](https://github.com/FedorMilovanov/Milovi_Cake/pull/151#issuecomment-6719786092): same-runner 16 LHR, home LCP −7.5ms; Gatchina bimodal with 3/4 >2500ms for both. Hero render delay remains; do not repeat offscreen review deferral as proven solution.
+- #169 desktop premium layout and #171 accessibility fixes absorbed (closure [#169](https://github.com/FedorMilovanov/Milovi_Cake/pull/169#issuecomment-7013535366), [#171](https://github.com/FedorMilovanov/Milovi_Cake/pull/171#issuecomment-6984900307)); preserve current protected UI.
+- [#100](https://github.com/FedorMilovanov/Milovi_Cake/issues/100): 7 Dec terminal execution plan explicitly STOP repeated read-only waves on unchanged evidence. Follow one authorized writer, already-evidenced diagnostic corrections, one bounded current-release DevTools batch; actual mobile LCP/TBT gates with no regressions. No additional performance framework.
+- [#84](https://github.com/FedorMilovanov/Milovi_Cake/issues/84): wedding landing assessment window mature 12 Nov; blocked by GSC data access, not need to wait longer; use lawful existing free data route/manual export, no paid purchase without owner authorization.
+- [#145](https://github.com/FedorMilovanov/Milovi_Cake/issues/145): GSC Product rich-result eligibility and availability warnings, no proof of deindexing or current affected URL list. Verify actual GSC and truthful markup; never invent stock/offers/ratings.
+
+### GB — preserve publication-held work and avoid stale donor integrations
+
+- [#2300](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2300#issuecomment-7256007218): complete 43-minute article «Рабство свободы», 10 placed illustrations from 35 selected, media evidence and source files preserved in closed donor; explicit publication HOLD, draft/noindex. Future editorial acceptance first. Independent sitemap-policy idea must be evaluated separately, not bundled to bypass publication gate.
+- [#2368](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2368#issuecomment-7256008114): family 3+4 cycles replaced by more complete main implementation; old five contracts target obsolete architecture. Do not copy stale tests as mandatory.
+- [#2371](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2371#issuecomment-7256011895) Diotrophes, [#2388](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2388#issuecomment-7256000506) Lawson/family editorial donors: closure reports more complete current content; no wholesale revival.
+- [#2394](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2394#issuecomment-7256005335): hub work extracted into #2401 (18 files); preserved karty, biographies, hard-texts, Nagornaya, apostasy, confession hierarchy; deliberately obsolete GillLearningSheet not restored. Verify resulting current source before calling new work needed.
+- #2474 closed with delivery discussion but historical Shared Files Guard collision #2466 and earlier false-pass witnesses; recheck current owner and exact version/matrix/geometry contracts before salvage; no gate bypass.
+
+GB open-issue routing (existing owners, not new assignments): #2349 first cold-font PDF missing conclusion, #2290 owner visual STOP-SHIP Grok rail/library (owner screenshot approval), #2468 native Mobile Library marker/underline/quote fidelity, #2301 single public substantive-update history (no duplicate publication), #2470 mobile header no-init fallback, #2478 TTS route eligibility vs pagehide cancellation, #2483 release attempt provenance before Pages promotion (not active outage), #2484 exact Metrika transport isolation (not proven app defect), #2487 six actual Journal/G3 PDF page theme differences, #2479 G03 residual genealogy exact parent sets and Luke references, #2489 hosted LOT feedback failure (production cause unproven), #2476 authored ARIA label loss on overflow removal. #1812/#1753 rights constraints and #2310 lab HOLD already recorded. Recheck canonical MASTER and active owners rather than copy these volatile issue facts into another matrix.
+
+No Product writes, new Product Issues, agent dispatch, ref deletion, publication or external provider actions. Previous AuditRepo head 3e45ae2f passed both Validate and Preflight (runs 47834847341/47834847345). This new evidence update requires its own normal CI.
