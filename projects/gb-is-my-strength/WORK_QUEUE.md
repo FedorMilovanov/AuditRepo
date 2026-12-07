@@ -813,3 +813,7 @@ Emerged from the §CI census, and nearly got filed as «the other nine are junk 
 ### §CN59 — §CI подтверждён независимо; шесть секций держат регрессионный тест
 
 63 файла, 0 импортов, проза не потеряна (ни одно слово секции не отсутствует в MainShell). **Но `nagornaya-epistemic-ui-regression-test.js` читает 6 секций** и требует те же блоки, что в MainShell — проверено исполнением: удаление роняет тест с `ENOENT`. `guards-on-orphan-files.py` этого не видит (ищет пути в конфиге, а не в теле теста) → новый `evidence/ci-sections-held-by-test.py`. Сборка недоступна: Node 22.22.3 < 22.23.4. Коммит `e2c0d1b`.
+
+### §CN60 — §BD подтверждён; 23 одобренные статьи отсутствуют в llms.txt
+
+8 серий / 54 части, 31 в llms, 23 отсутствуют (18 — три серии целиком: genesis-6, teen-double-life, apostasy-series), все 23 в sitemap. Поправка: 56 — вхождения при 55 уникальных (`/biografii/` дважды). Главное: по всем `editorial-metadata-review-decisions` одобрено 48 маршрутов, **23 из них не в llms.txt**. `dzhon-gill-chast-4-ekzeget` не названа нигде. Скрипт `evidence/llms-txt-owner-approved-missing.py`. Коммит `097b29d`.
