@@ -2,7 +2,7 @@
 
 - Agent: global-discovery; report type: lifecycle/history audit and intake.
 - Scope: все репозитории владельца, выборочная повторная проверка конкретных задач; Product READ-ONLY. Цель владельца: найти и не потерять работы для будущего подключения исполнителей, без массового запуска агентов.
-- Anchor: датированный снимок GitHub issue/PR metadata от 2026-12-07 и переданный владельцем отчёт предыдущих волн 2–3. Это не exact-HEAD source/browser/security certification. В колонке «Статус» явно различены наблюдения текущей сессии и исторические claims.
+- Evidence anchor: датированный снимок GitHub issue/PR metadata от 2026-12-07 и переданный владельцем отчёт предыдущих волн 2–3. Это не exact-HEAD source/browser/security certification. В колонке «Статус» явно различены наблюдения текущей сессии и исторические claims.
 - Authority: [operating model](../../../../../AUDITREPO_OPERATING_MODEL.md), [concurrent edit protocol](../../../../../CONCURRENT_EDIT_PROTOCOL.md), [project registry](../../../../../PROJECT_REGISTRY.md). Этот файл — raw intake, не второй MASTER, не разрешение на Product mutation, публикацию или очистку веток. Приоритеты предварительные, проверяются перед назначением. Canonical Product owners/PR сохраняются.
 
 ## 1. Охват
@@ -76,3 +76,51 @@ Previous audit identified GB #1812 (future TMSJ rights), #1753 (Bible rights reg
 ## Limits
 
 Metadata recheck of 19 supplied anchors, 20 closed/unmerged search results across two projects, 18 repository names and 14 open AuditRepo PR path lists. Bible Bot #190 merge verified through PR metadata; production and resulting-main CI not verified. No full branch inventory, local artifact inspection, source diff equivalence, security exploitability recheck, browser, rights or live publication verification. No Product writes, agent launches, new Product issues or deployments. All historical numerical claims and statuses without current metadata are candidates, not current fact.
+
+
+## 7. Wave 5 — lesser-covered repositories and orphan-ref sampling (2026-12-07)
+
+Evidence anchor: GitHub compare snapshots, exact base commits Vosk `9a021926a44a0e3818962a0c544024b197083290`, Sermon MP3 `43ffe5b1c7d0a0a6d5295f54edfacdd3c4e82652`, portfolio `788b14c96cb6d2a61641c8d29946d14f94675677`; issue/PR searches on six repositories. Branch queries returned one page each, not a fully paginated inventory.
+
+### Verified source residual: Vosk model provenance
+
+Read [current LICENSING.md at exact base](https://github.com/FedorMilovanov/gb-vosk-tts/blob/9a021926a44a0e3818962a0c544024b197083290/LICENSING.md) and both older documentation branches. The main already contains the substance of the two historical provenance reports, including publisher MD5, size, GitHub/HF provider digests and a newer offline streaming verifier `tools/verify_model_release.py`. Do not remerge old licensing text: it would risk losing newer evidence. The documented outstanding gate remains model provenance PARTIAL / quantized model redistribution HOLD; no current byte/rights clearance asserted.
+
+Future single bounded lane: locate existing four archive copies, use existing verifier rather than download redundant assets; establish official bytes and notices, recover exact quantization provenance, independently verify hosting attribution and rights. A successful integrity verifier alone explicitly does not clear rights. No heavy downloads/inference in discovery.
+
+| Vosk ref compared to main | Ahead / behind | Disposition |
+|---|---:|---|
+| agent/local-execution-resources-20261124 | 1 / 1 | Relevant resource rules are already present in current AGENTS.md; compare remaining exact text before retirement. |
+| agent/resource-smart-execution-20261124 | 3 / 0 | Newer LIGHT/MEDIUM resource clarification; existing open [#9](https://github.com/FedorMilovanov/gb-vosk-tts/pull/9) is the owner, not a forgotten lane. |
+| docs/model-upstream-checksum-20261104 | 2 / 3 | LICENSING.md evidence substantively absorbed in main; verify exact remaining text before ref retirement. |
+| docs/vosk-model-provenance-evidence-20261104 | 1 / 4 | LICENSING.md evidence substantively absorbed in main; same closure boundary. |
+| security/gitleaks-baseline | 0 / 9 | No unique commits in compare; candidate for controlled retirement after reference/ownership checks. |
+
+### Sermon MP3 Bot — exact owner and rejected implementation
+
+[Issue #3](https://github.com/FedorMilovanov/sermon_MP3_bot/issues/3) OPEN: confirms historical session-revocation follow-up from merged #1. This supersedes the unidentified owner in section 2. Owner/authorized operator must verify revocation or expiry via official account tools; do not expose credentials or assume file removal revokes sessions. No credential material inspected.
+
+[PR #2](https://github.com/FedorMilovanov/sermon_MP3_bot/pull/2) explicitly closed unmerged as wrong runtime, superseded by [mp3telegrambot #478](https://github.com/FedorMilovanov/mp3telegrambot/pull/478). Branch feat/lordchrist-1525-popup-callbacks is +6/-0 with four changed paths, but is NOT a valid reason to revive the wrong runtime. Confirm successor actual delivery before retirement; agent/remove-tracked-cookies is identical to main (+0/-0). No branch deletion.
+
+### Portfolio — media refs require delivery/retention evidence
+
+Open [#7](https://github.com/FedorMilovanov/FedorMilovanov.github.io/pull/7) is the existing bilingual cinema portfolio lane; preserve it and verify browser acceptance. Four other refs compare as divergent, each with one media file and one ahead commit. Git ancestry alone does not establish whether the same media bytes already exist on main or whether a provider still requires them.
+
+| Ref | Ahead / behind | Next check |
+|---|---:|---|
+| chore/instagram-canary-media-642 | 1 / 9 | Determine if canary delivery/retention completed. |
+| media/instagram-hooligan-20260912 | 1 / 8 | Match asset identity and actual publication/retention. |
+| media/legendary-poet-blok-scythians-v1-e898bdab | 1 / 1 | Match publication and attribution evidence; coordinate VCM #778 only where exact target matches. |
+| media/milovi-ig-20261114-exact | 1 / 2 | Match exact Milovi media and provider receipt. |
+
+No media read/download, no public exposure change. Do not copy these assets to main automatically or delete refs until owner disposition.
+
+### Baptist and other repositories
+
+Baptist currently returned seven open PRs (#3, #6–9, #11–12), all dependency updates; old closed/unmerged #4 and #5 have newer candidates in the same dependency classes (#12 and #11). Avoid reactivating stale Dependabot batches. Verify applicability and existing project constraints; not every major bump is necessary. Baptist2 branch search returned main only; issue and PR searches returned no open work. PromptRepo returned no branches or open issues/PRs; this is a search boundary, not a proof of empty repository or completed product. Portfolio, Vosk, Baptist, Baptist2 and PromptRepo returned no open issues in this bounded search. Only Sermon MP3 returned an open issue (#3).
+
+Wave 5 scope: six repositories, 11 branch comparisons across three, source read of Vosk main/older branches, three closed/unmerged PR hits across six (Baptist #4/#5 and Sermon #2). No new Product tasks or ref changes. No full coverage claim.
+
+### Intake admission correction
+
+Original AuditRepo Validate run [47831902175](https://github.com/FedorMilovanov/AuditRepo/actions/runs/47831902175) failed only at repository rule validation because the header used `Anchor:` instead of accepted `Evidence anchor:`. Workflow Preflight [47831902239](https://github.com/FedorMilovanov/AuditRepo/actions/runs/47831902239) passed. Correct the existing report header, not validator rules or CI gates. Recheck exact revised head before any merge.
