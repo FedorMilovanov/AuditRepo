@@ -817,3 +817,7 @@ Emerged from the §CI census, and nearly got filed as «the other nine are junk 
 ### §CN60 — §BD подтверждён; 23 одобренные статьи отсутствуют в llms.txt
 
 8 серий / 54 части, 31 в llms, 23 отсутствуют (18 — три серии целиком: genesis-6, teen-double-life, apostasy-series), все 23 в sitemap. Поправка: 56 — вхождения при 55 уникальных (`/biografii/` дважды). Главное: по всем `editorial-metadata-review-decisions` одобрено 48 маршрутов, **23 из них не в llms.txt**. `dzhon-gill-chast-4-ekzeget` не названа нигде. Скрипт `evidence/llms-txt-owner-approved-missing.py`. Коммит `097b29d`.
+
+### §CN61 — §BE подтверждён: не дельта, а схлопывание дат
+
+Десять статей «Баптистов России» имеют на страницах разные даты (1–10 июня), в фиде все — `17 Jun 2026`. Причина: фид читает `observations.searchPublishedAt`, а не `editorialPublishedAt`; **43 записи имеют оба поля, все 43 расходятся**. Одну дату в фиде делят 17 маршрутов, другую 11, третью 10; **14 текстов несут по 6 дат**. Единственная `approved` запись (`owner-reviewed-editorial-decision`) тоже расходится. `inconsistent-needs-review` — 42 из 43: помечены и оставлены. Скрипт `evidence/one-text-seven-dates.py` (173 даты, мутация 173→172). Коммит `4ee459e`.
