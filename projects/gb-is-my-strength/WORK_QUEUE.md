@@ -829,3 +829,7 @@ Emerged from the §CI census, and nearly got filed as «the other nine are junk 
 ### §CN63 — §CC подтверждён: глава I с тремя статьями не описана
 
 Данные (`baptistSeriesConfig.ts`): 4 главы, 9 статей, глава I «Рождение братства» — **3 статьи, самая полная**. Статичный список «Какие узлы уже обеспечены материалом» называет II, III, IV → покрывает **6 статей из 9**. Ни один заголовок из данных литералом в `.astro` не встречается — все приходят из `chapter.title`, поэтому §CC видел «I — ноль» и не видел, что так у всех четырёх. Скрипт `evidence/book-chapters-data-vs-prose.py` (мутация 3→4, 6→9). Коммит `2abb6a4`.
+
+### §CN64 — §CE: не 1:10, а 1:1 — восемь «карт» это заглушки
+
+Восемь из десяти `/karty/<name>/` рендерят `KartyHoldingPage` (`data-content-status="temporary-placeholder"`, «Карта временно снята с витрины»). Живых карт **две**: `avraam` (skip-link есть) и `ishod` (**нет ни одного** при наличии `<main class="map-document">`). Раскол настоящий, но 1:1. Плюс: собранный `karty/*/index.html` от 27 июля при исходниках от сентября — проверять доступность по нему нельзя. Скрипт `evidence/maps-live-versus-placeholder.py`. Коммит `0ea99c1`.
