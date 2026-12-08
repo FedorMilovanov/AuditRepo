@@ -857,3 +857,7 @@ Emerged from the §CI census, and nearly got filed as «the other nine are junk 
 ### §CN70 — патчи стопкой: 0004 конфликтует с 0003, остальное сочетается
 
 `0001+0002+0003+0004` → `patch does not apply` в `css/floating-cluster.css`; `0001+0002+0004+0005` → **77 файлов, −2878 строк**. Совместно проверено: epistemic-тест зелёный, сироты **239→161**, `SAFE TO DELETE` 68→26, `ishod skip-link=True`, одобренные вне llms **0**, §CI **0**. Дефект 65: «самодостаточен» ≠ «сочетается» — проверил бесполезное свойство. Раскладка: 0004 включает 0003; есть `ALL-4-COMBINED.patch`. Коммит `b8d05bb`.
+
+### §CN71 — §BH подтверждён: три поля publication не читает никто
+
+`avraam` и `ishod`: `llms: false` при `status: ready`, но `llms.txt` их публикует (строки 79–80). `ishod`: `hub: withheld` при `ready`, хотя `KartyHoldingPage` для таких бросает исключение. Сверх §BH: `publication.indexable|sitemap|llms` — **0 читателей** в дереве, читается только `pagefind`; `sitemap.xml`/`llms.txt` закоммичены руками. Валидатор `validate-map-routes.js` для `ready` требует три поля из четырёх — `llms` в списке нет, поэтому `✅ 11 route file(s)`. Патча нет: неизвестно, что правда; сначала дополнить валидатор. Коммит `9cd72cb`.
