@@ -1,0 +1,45 @@
+A. THE CHAIN
+   OFFLINE_FALLBACK      : /404.html
+   served on failure     : True
+
+B. WHAT THE PAGE THE READER GETS ACTUALLY SAYS
+   says «Страница не найдена» : True
+   names the offline cause    : 0 occurrences
+   consults navigator.onLine  : 0 occurrences
+   -> the four exits it offers all need the network it is missing
+
+C. CAPACITY
+   CONTENT_CACHE_LIMIT : 30
+     nagornaya          5
+     russian-baptism    10
+     hard-texts         6
+     genesis-6          6
+     pastor-series      9
+     TOTAL              36
+   largest single series: 10
+   total exceeds limit  : 36 > 30 -> True
+   one series exceeds it: 10 > 30 -> False  (§BG's sentence, false)
+
+D. EVICTION
+   trimCache present    : True
+   evicts least-recent  : True
+   -> reading forward through 36 parts evicts the chapters behind you
+
+E. THE TEST
+   serves an inline fixture with h1 A07_OFFLINE_FALLBACK : True
+   asserts the h1 equals that string                     : True
+   routes the path /404.html                             : True
+   ...and answers it with the inline fixture             : True
+   only other use is «is it precached»                   : True
+
+control A — the worker names 404.html as the fallback and serves it : OK
+control B — the page says «not found» and never names the offline cause : OK
+control C — capacity is 36 against 30, but no single series exceeds it : OK
+control D — eviction is LRU, so a long series evicts its own beginning : OK
+control E — the test requests /404.html and answers with its own fixture, then asserts that fixture : OK
+
+VERDICT: §BG holds on every count that decides the finding — the worker
+         serves 404.html, that page says «not found», it never names offline,
+         and the test validates a fixture instead. Its capacity sentence
+         overstates (largest series 10, limit 30) while its conclusion
+         stands on the total: 36 parts, least-recent eviction, 30 slots.
