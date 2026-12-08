@@ -1,0 +1,40 @@
+{
+ "product_ref": "6542c9b2",
+ "claim_in_product": {
+  "file": "docs/BAPTISTY-ROSSII-BOOK-AUTHORITY-V2.md",
+  "line": 197,
+  "quoted": "reading time вычислен из фактического опубликованного текста, а не назначен вручную как редакционный target",
+  "meaning": "документ утверждает, что время чтения выводится из текста, а не назначается"
+ },
+ "what_repo_enforces": [
+  {
+   "file": "scripts/gill-reading-time-canonical-audit.js",
+   "checks": "совпадение значений между mdx frontmatter, HTML, data/series.json, search-manifest и links graph",
+   "does_not_check": "не проверяет вывод из текста и не содержит делителя"
+  },
+  {
+   "file": "scripts/check-data-consistency.js",
+   "checks": "алиасы readTime/readingTime и совпадение носителей",
+   "does_not_check": "то же"
+  }
+ ],
+ "divisor_in_repo": "не найден: ни в docs/, ни в scripts/, ни в конфигурации",
+ "measured": {
+  "routes": 16,
+  "spread": 3.87,
+  "min": {
+   "route": "/articles/dzhon-gill-chast-4-ekzeget/",
+   "wpm": 60.1,
+   "claimed_minutes": 71,
+   "words": 4269
+  },
+  "max": {
+   "route": "/journal/dossiers/g3/",
+   "wpm": 232.5,
+   "claimed_minutes": 11,
+   "words": 2558
+  }
+ },
+ "verdict": "утверждение в docs не воспроизводится: при едином делителе подразумеваемая скорость должна быть близка к константе, а она расходится в 3.87 раза (60.1 против 232.5 слова в минуту). Значит либо делитель не один, либо часть чисел назначена вручную — и то и другое противоречит строке 197",
+ "why_this_closes_hold": "прежде я держал C4-07 как HOLD из-за отсутствия стандарта. Теперь видно, что стандарт заявлен — и заявлен неверно; это уже дефект заявления, а не отсутствие нормы"
+}

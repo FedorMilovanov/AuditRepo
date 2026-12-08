@@ -1,0 +1,529 @@
+{
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "source": "data/route-search-policy.json contentKind in {article, series-article, translation}",
+  "total_article_like": 82,
+  "group4_indices": [
+    3,
+    8,
+    13,
+    18,
+    23,
+    28,
+    33,
+    38,
+    43,
+    48,
+    53,
+    58,
+    63,
+    68,
+    73,
+    78
+  ],
+  "routes": [
+    {
+      "index": 0,
+      "url": "/articles/20-antisovetov-pastoru/",
+      "contentKind": "series-article",
+      "group": 1
+    },
+    {
+      "index": 1,
+      "url": "/articles/anatomiya-padeniya-pyat-stadiy/",
+      "contentKind": "series-article",
+      "group": 2
+    },
+    {
+      "index": 2,
+      "url": "/articles/cerkovnaya-disciplina-vlast-granicy-zashchita/",
+      "contentKind": "series-article",
+      "group": 3
+    },
+    {
+      "index": 3,
+      "url": "/articles/chto-bibliya-nazyvaet-serdcem/",
+      "contentKind": "series-article",
+      "group": 4
+    },
+    {
+      "index": 4,
+      "url": "/articles/diotrefy-nashego-vremeni/",
+      "contentKind": "series-article",
+      "group": 5
+    },
+    {
+      "index": 5,
+      "url": "/articles/dzhon-gill-chast-1-chelovek/",
+      "contentKind": "series-article",
+      "group": 1
+    },
+    {
+      "index": 6,
+      "url": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "contentKind": "series-article",
+      "group": 2
+    },
+    {
+      "index": 7,
+      "url": "/articles/dzhon-gill-chast-3-nasledie/",
+      "contentKind": "series-article",
+      "group": 3
+    },
+    {
+      "index": 8,
+      "url": "/articles/dzhon-gill-chast-4-ekzeget/",
+      "contentKind": "series-article",
+      "group": 4
+    },
+    {
+      "index": 9,
+      "url": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+      "contentKind": "series-article",
+      "group": 5
+    },
+    {
+      "index": 10,
+      "url": "/articles/dzhon-gill-spravochnik/",
+      "contentKind": "series-article",
+      "group": 1
+    },
+    {
+      "index": 11,
+      "url": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/",
+      "contentKind": "translation",
+      "group": 2
+    },
+    {
+      "index": 12,
+      "url": "/articles/kak-hranit-serdce/",
+      "contentKind": "series-article",
+      "group": 3
+    },
+    {
+      "index": 13,
+      "url": "/articles/kak-menyaetsya-serdce/",
+      "contentKind": "series-article",
+      "group": 4
+    },
+    {
+      "index": 14,
+      "url": "/articles/kod-da-vinchi/",
+      "contentKind": "article",
+      "group": 5
+    },
+    {
+      "index": 15,
+      "url": "/articles/kogda-chelovek-uhodit-ot-very/",
+      "contentKind": "series-article",
+      "group": 1
+    },
+    {
+      "index": 16,
+      "url": "/articles/kogda-uhodit-kogda-ostavatsya/",
+      "contentKind": "series-article",
+      "group": 2
+    },
+    {
+      "index": 17,
+      "url": "/articles/krajne-li-isporcheno-serdce/",
+      "contentKind": "series-article",
+      "group": 3
+    },
+    {
+      "index": 18,
+      "url": "/articles/lot-i-sodom/",
+      "contentKind": "article",
+      "group": 4
+    },
+    {
+      "index": 19,
+      "url": "/articles/myslennaya-zhizn-serdca/",
+      "contentKind": "series-article",
+      "group": 5
+    },
+    {
+      "index": 20,
+      "url": "/articles/nesovershennyy-chelovek-v-nesovershennoy-cerkvi/",
+      "contentKind": "series-article",
+      "group": 1
+    },
+    {
+      "index": 21,
+      "url": "/articles/novoe-serdce/",
+      "contentKind": "series-article",
+      "group": 2
+    },
+    {
+      "index": 22,
+      "url": "/articles/osvobozhdennoe-serdce/",
+      "contentKind": "series-article",
+      "group": 3
+    },
+    {
+      "index": 23,
+      "url": "/articles/otreklis-ot-hrista-istoriya-cerkvi/",
+      "contentKind": "series-article",
+      "group": 4
+    },
+    {
+      "index": 24,
+      "url": "/articles/otstuplenie-chto-govorit-bibliya/",
+      "contentKind": "series-article",
+      "group": 5
+    },
+    {
+      "index": 25,
+      "url": "/articles/otstupniki-biblii-iuda-saul-ierovoam-dimas/",
+      "contentKind": "series-article",
+      "group": 1
+    },
+    {
+      "index": 26,
+      "url": "/articles/petr-i-iuda-padenie-ili-otstuplenie/",
+      "contentKind": "series-article",
+      "group": 2
+    },
+    {
+      "index": 27,
+      "url": "/articles/podrostok-za-kadrom-chto-delat-tserkvi/",
+      "contentKind": "series-article",
+      "group": 3
+    },
+    {
+      "index": 28,
+      "url": "/articles/podrostok-za-kadrom-dvoynaya-zhizn/",
+      "contentKind": "series-article",
+      "group": 4
+    },
+    {
+      "index": 29,
+      "url": "/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/",
+      "contentKind": "series-article",
+      "group": 5
+    },
+    {
+      "index": 30,
+      "url": "/articles/priznaki-zdorovoy-cerkvi/",
+      "contentKind": "series-article",
+      "group": 1
+    },
+    {
+      "index": 31,
+      "url": "/articles/religioznoe-serdce/",
+      "contentKind": "series-article",
+      "group": 2
+    },
+    {
+      "index": 32,
+      "url": "/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/",
+      "contentKind": "series-article",
+      "group": 3
+    },
+    {
+      "index": 33,
+      "url": "/articles/sem-tipov-razlichenie-uchiteley/",
+      "contentKind": "series-article",
+      "group": 4
+    },
+    {
+      "index": 34,
+      "url": "/articles/serdce-hrista-k-nemoshchnym/",
+      "contentKind": "series-article",
+      "group": 5
+    },
+    {
+      "index": 35,
+      "url": "/articles/serdce-i-duh/",
+      "contentKind": "series-article",
+      "group": 1
+    },
+    {
+      "index": 36,
+      "url": "/articles/serdce-i-iskushenie/",
+      "contentKind": "series-article",
+      "group": 2
+    },
+    {
+      "index": 37,
+      "url": "/articles/serdce-i-sokrovishche/",
+      "contentKind": "series-article",
+      "group": 3
+    },
+    {
+      "index": 38,
+      "url": "/articles/serdce-i-telo/",
+      "contentKind": "series-article",
+      "group": 4
+    },
+    {
+      "index": 39,
+      "url": "/articles/serdce-i-yazyk/",
+      "contentKind": "series-article",
+      "group": 5
+    },
+    {
+      "index": 40,
+      "url": "/articles/serdce-ne-v-odinochku/",
+      "contentKind": "series-article",
+      "group": 1
+    },
+    {
+      "index": 41,
+      "url": "/articles/serdce-pod-skorbyu/",
+      "contentKind": "series-article",
+      "group": 2
+    },
+    {
+      "index": 42,
+      "url": "/articles/serdce-spravochnik/",
+      "contentKind": "series-article",
+      "group": 3
+    },
+    {
+      "index": 43,
+      "url": "/articles/skrytye-idoly-serdca/",
+      "contentKind": "series-article",
+      "group": 4
+    },
+    {
+      "index": 44,
+      "url": "/articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya/",
+      "contentKind": "series-article",
+      "group": 5
+    },
+    {
+      "index": 45,
+      "url": "/articles/sovest-vnutrenniy-sud/",
+      "contentKind": "series-article",
+      "group": 1
+    },
+    {
+      "index": 46,
+      "url": "/articles/starye-dorozhki-serdca/",
+      "contentKind": "series-article",
+      "group": 2
+    },
+    {
+      "index": 47,
+      "url": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+      "contentKind": "article",
+      "group": 3
+    },
+    {
+      "index": 48,
+      "url": "/articles/strah-bozhij-rabskij-ili-synovnij/",
+      "contentKind": "series-article",
+      "group": 4
+    },
+    {
+      "index": 49,
+      "url": "/articles/svoboda-vo-hriste/",
+      "contentKind": "series-article",
+      "group": 5
+    },
+    {
+      "index": 50,
+      "url": "/articles/teksty-pisaniya-kotorymi-manipuliruyut/",
+      "contentKind": "series-article",
+      "group": 1
+    },
+    {
+      "index": 51,
+      "url": "/articles/tma-na-serdce/",
+      "contentKind": "series-article",
+      "group": 2
+    },
+    {
+      "index": 52,
+      "url": "/articles/vernye-i-neizvestnye-zdorovoe-pastyrstvo/",
+      "contentKind": "series-article",
+      "group": 3
+    },
+    {
+      "index": 53,
+      "url": "/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti/",
+      "contentKind": "series-article",
+      "group": 4
+    },
+    {
+      "index": 54,
+      "url": "/articles/vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya/",
+      "contentKind": "series-article",
+      "group": 5
+    },
+    {
+      "index": 55,
+      "url": "/articles/vzroslyy-rebenok-ushel-kontakt-pokayanie-vozvrashchenie/",
+      "contentKind": "series-article",
+      "group": 1
+    },
+    {
+      "index": 56,
+      "url": "/baptisty-rossii/dva-sezda-1884/",
+      "contentKind": "series-article",
+      "group": 2
+    },
+    {
+      "index": 57,
+      "url": "/baptisty-rossii/goneniya-i-sovest/",
+      "contentKind": "series-article",
+      "group": 3
+    },
+    {
+      "index": 58,
+      "url": "/baptisty-rossii/iniciativnaya-gruppa/",
+      "contentKind": "series-article",
+      "group": 4
+    },
+    {
+      "index": 59,
+      "url": "/baptisty-rossii/noch-na-kure/",
+      "contentKind": "series-article",
+      "group": 5
+    },
+    {
+      "index": 60,
+      "url": "/baptisty-rossii/peterburgskaya-liniya/",
+      "contentKind": "series-article",
+      "group": 1
+    },
+    {
+      "index": 61,
+      "url": "/baptisty-rossii/podpolnaya-pechat/",
+      "contentKind": "series-article",
+      "group": 2
+    },
+    {
+      "index": 62,
+      "url": "/baptisty-rossii/sovetskaya-noch/",
+      "contentKind": "series-article",
+      "group": 3
+    },
+    {
+      "index": 63,
+      "url": "/baptisty-rossii/spravochnik/",
+      "contentKind": "series-article",
+      "group": 4
+    },
+    {
+      "index": 64,
+      "url": "/baptisty-rossii/vsehib-1944/",
+      "contentKind": "series-article",
+      "group": 5
+    },
+    {
+      "index": 65,
+      "url": "/baptisty-rossii/yuzhnaya-shtunda/",
+      "contentKind": "series-article",
+      "group": 1
+    },
+    {
+      "index": 66,
+      "url": "/hard-texts/angely-pod-mrakom-iuda-6-7-2-petra-2/",
+      "contentKind": "series-article",
+      "group": 2
+    },
+    {
+      "index": 67,
+      "url": "/hard-texts/blagovestie-mertvym-1-petra-4-5-6/",
+      "contentKind": "series-article",
+      "group": 3
+    },
+    {
+      "index": 68,
+      "url": "/hard-texts/duhi-v-temnice-noi-kreshchenie-pobeda/",
+      "contentKind": "series-article",
+      "group": 4
+    },
+    {
+      "index": 69,
+      "url": "/hard-texts/enoh-prorochestvoval-iuda-14-15-4q204/",
+      "contentKind": "series-article",
+      "group": 5
+    },
+    {
+      "index": 70,
+      "url": "/hard-texts/kniga-enoha-kotoroy-ne-bylo-kak-raznye-proizvedeniya-stali-korpusom/",
+      "contentKind": "series-article",
+      "group": 1
+    },
+    {
+      "index": 71,
+      "url": "/hard-texts/mozhno-li-doveryat-1-enohu-kanonicheskiy-audit/",
+      "contentKind": "series-article",
+      "group": 2
+    },
+    {
+      "index": 72,
+      "url": "/hard-texts/otstuplenie-ot-very-iuda-evreyam-6/",
+      "contentKind": "article",
+      "group": 3
+    },
+    {
+      "index": 73,
+      "url": "/journal/dossiers/g3/",
+      "contentKind": "article",
+      "group": 4
+    },
+    {
+      "index": 74,
+      "url": "/journal/dossiers/g3/history/",
+      "contentKind": "article",
+      "group": 5
+    },
+    {
+      "index": 75,
+      "url": "/nagornaya/chast-1/",
+      "contentKind": "series-article",
+      "group": 1
+    },
+    {
+      "index": 76,
+      "url": "/nagornaya/chast-2/",
+      "contentKind": "series-article",
+      "group": 2
+    },
+    {
+      "index": 77,
+      "url": "/nagornaya/chast-3/",
+      "contentKind": "series-article",
+      "group": 3
+    },
+    {
+      "index": 78,
+      "url": "/nagornaya/chast-4/",
+      "contentKind": "series-article",
+      "group": 4
+    },
+    {
+      "index": 79,
+      "url": "/nagornaya/chast-5/",
+      "contentKind": "series-article",
+      "group": 5
+    },
+    {
+      "index": 80,
+      "url": "/nagornaya/istochniki/",
+      "contentKind": "series-article",
+      "group": 1
+    },
+    {
+      "index": 81,
+      "url": "/nagornaya/nakhodki/",
+      "contentKind": "series-article",
+      "group": 2
+    }
+  ],
+  "content_kind_counts": {
+    "article": 6,
+    "series-article": 75,
+    "translation": 1
+  },
+  "counting_rule": "contentKind from data/route-search-policy.json (blob 750f5470…, identical at anchor b3b054c3 and main 385a826a); group N = routes sorted by URL with index % 5 == N-1",
+  "script": "evidence/recount-article-like.py",
+  "reverified": {
+    "date": "2026-12-02",
+    "policy_blob_ref": "090b890f59",
+    "result": "113 routes, 82 article-like, kinds 6/75/1, slot 4, group 4 identical to the stored list"
+  }
+}

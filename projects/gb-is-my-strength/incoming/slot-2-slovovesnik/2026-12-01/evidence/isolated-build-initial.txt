@@ -1,0 +1,261 @@
+
+> gb-is-my-strength@1.6.3 strangler:build:production-like
+> npm run astro:build && node scripts/copy-legacy-to-dist.js --omit-build-only && node scripts/astro-cache-bust-postbuild.js && node scripts/pastor-series-heading-id-hygiene.js && node scripts/heading-name-hygiene.js && node scripts/pastor-series-guards-dist.js
+
+
+> gb-is-my-strength@1.6.3 astro:build
+> npm run dist:clean && npm run astro:check && node scripts/astro-cli.mjs build
+
+
+> gb-is-my-strength@1.6.3 dist:clean
+> node -e "require('fs').rmSync('dist',{recursive:true,force:true})"
+
+
+> gb-is-my-strength@1.6.3 astro:check
+> npm run astro:7:satteri:contract && node scripts/astro-cli.mjs check
+
+
+> gb-is-my-strength@1.6.3 astro:7:satteri:contract
+> node scripts/astro7-satteri-contract.mjs
+
+ASTRO 7 SATTERI CONTRACT: PASS (Astro 7.4.12, MDX 8.1.6, native Satteri 0.4.10; Node 22.23.4; no Unified override)
+17:20:32 [content] Syncing content
+17:20:32 [content] Synced content
+17:20:32 [types] Generated 1.10s
+17:20:32 [check] Getting diagnostics for Astro files in /tmp/slot2-isolated/product...
+src/components/konfessii/russkij-baptizm/Baptizm3DBody.astro:100:9 - warning astro(4000): This script will be treated as if it has the `is:inline` directive because it contains an attribute. Therefore, features that require processing (e.g. using TypeScript or npm packages in the script) are unavailable.
+
+See docs for more details: https://docs.astro.build/en/guides/client-side-scripts/#script-processing.
+
+Add the `is:inline` directive explicitly to silence this hint.
+
+100 <script type="text/javascript">
+            ~~~~
+
+src/components/reader-platform/ReaderPreferencesHead.astro:158:12 - warning ts(80006): This may be converted to an async function.
+
+158   function open(source, opener) {
+               ~~~~
+
+src/components/rodosloviye/RodosloviyeBody.astro:315:11 - warning astro(4000): This script will be treated as if it has the `is:inline` directive because it contains an attribute. Therefore, features that require processing (e.g. using TypeScript or npm packages in the script) are unavailable.
+
+See docs for more details: https://docs.astro.build/en/guides/client-side-scripts/#script-processing.
+
+Add the `is:inline` directive explicitly to silence this hint.
+
+315   <script src={assetUrl('js/sw-register.js')} defer></script>
+              ~~~
+src/components/rodosloviye/RodosloviyeBody.astro:313:11 - warning astro(4000): This script will be treated as if it has the `is:inline` directive because it contains an attribute. Therefore, features that require processing (e.g. using TypeScript or npm packages in the script) are unavailable.
+
+See docs for more details: https://docs.astro.build/en/guides/client-side-scripts/#script-processing.
+
+Add the `is:inline` directive explicitly to silence this hint.
+
+313   <script src={assetUrl('js/site.js')} defer></script>
+              ~~~
+src/components/rodosloviye/RodosloviyeBody.astro:312:11 - warning astro(4000): This script will be treated as if it has the `is:inline` directive because it contains an attribute. Therefore, features that require processing (e.g. using TypeScript or npm packages in the script) are unavailable.
+
+See docs for more details: https://docs.astro.build/en/guides/client-side-scripts/#script-processing.
+
+Add the `is:inline` directive explicitly to silence this hint.
+
+312   <script src={assetUrl('js/site-utils.js')} defer></script>
+              ~~~
+
+src/components/ui/floating-cluster/SingleArticleCluster.astro:44:11 - warning ts(6196): 'Props' is declared but never used.
+
+44 interface Props {
+             ~~~~~
+
+Result (689 files):
+- 0 errors
+- 0 warnings
+- 6 hints
+
+17:22:20 [content] Syncing content
+17:22:20 [content] Synced content
+17:22:20 [types] Generated 873ms
+17:22:20 [build] output: "static"
+17:22:20 [build] mode: "static"
+17:22:20 [build] directory: /tmp/slot2-isolated/product/dist/
+17:22:20 [build] Collecting build info...
+17:22:20 [build] ✓ Completed in 964ms.
+17:22:20 [build] Building static entrypoints...
+17:22:21 [WARN] [vite]
+../images/og-karty-1200x630.webp referenced in ../images/og-karty-1200x630.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+[Shiki] The language "greek" doesn't exist, falling back to "plaintext".
+17:22:24 [vite] ✓ built in 4.00s
+17:22:24 [vite] ✓ built in 335ms
+17:22:25 [build] Rearranging server assets...
+
+ generating static routes
+17:22:25   ├─ /about/index.html (+19ms)
+17:22:25   ├─ /app/index.html (+4ms)
+17:22:25   ├─ /articles/20-antisovetov-pastoru/index.html (+269ms)
+17:22:25   ├─ /articles/anatomiya-padeniya-pyat-stadiy/index.html (+37ms)
+17:22:25   ├─ /articles/cerkovnaya-disciplina-vlast-granicy-zashchita/index.html (+19ms)
+17:22:25   ├─ /articles/chto-bibliya-nazyvaet-serdcem/index.html (+88ms)
+17:22:25   ├─ /articles/diotrefy-nashego-vremeni/index.html (+20ms)
+17:22:25   ├─ /articles/dzhon-gill-chast-1-chelovek/index.html (+19ms)
+17:22:25   ├─ /articles/dzhon-gill-chast-2-uchenyi/index.html (+22ms)
+17:22:25   ├─ /articles/dzhon-gill-chast-3-nasledie/index.html (+17ms)
+17:22:25   ├─ /articles/dzhon-gill-chast-4-ekzeget/index.html (+16ms)
+17:22:25   ├─ /articles/dzhon-gill-istoricheskiy-kontekst/index.html (+8ms)
+17:22:25   ├─ /articles/dzhon-gill-spravochnik/index.html (+11ms)
+17:22:25   ├─ /articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/index.html (+120ms)
+17:22:25   ├─ /articles/kak-hranit-serdce/index.html (+19ms)
+17:22:25   ├─ /articles/kak-menyaetsya-serdce/index.html (+8ms)
+17:22:25   ├─ /articles/kod-da-vinchi/index.html (+33ms)
+17:22:25   ├─ /articles/kogda-chelovek-uhodit-ot-very/index.html (+36ms)
+17:22:25   ├─ /articles/kogda-uhodit-kogda-ostavatsya/index.html (+16ms)
+17:22:25   ├─ /articles/krajne-li-isporcheno-serdce/index.html (+41ms)
+17:22:25   ├─ /articles/lot-i-sodom/index.html (+50ms)
+17:22:26   ├─ /articles/myslennaya-zhizn-serdca/index.html (+19ms)
+17:22:26   ├─ /articles/nesovershennyy-chelovek-v-nesovershennoy-cerkvi/index.html (+14ms)
+17:22:26   ├─ /articles/novoe-serdce/index.html (+23ms)
+17:22:26   ├─ /articles/osvobozhdennoe-serdce/index.html (+12ms)
+17:22:26   ├─ /articles/otreklis-ot-hrista-istoriya-cerkvi/index.html (+10ms)
+17:22:26   ├─ /articles/otstuplenie-chto-govorit-bibliya/index.html (+42ms)
+17:22:26   ├─ /articles/otstupniki-biblii-iuda-saul-ierovoam-dimas/index.html (+34ms)
+17:22:26   ├─ /articles/petr-i-iuda-padenie-ili-otstuplenie/index.html (+17ms)
+17:22:26   ├─ /articles/podrostok-za-kadrom-chto-delat-tserkvi/index.html (+25ms)
+17:22:26   ├─ /articles/podrostok-za-kadrom-dvoynaya-zhizn/index.html (+36ms)
+17:22:26   ├─ /articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/index.html (+31ms)
+17:22:26   ├─ /articles/priznaki-zdorovoy-cerkvi/index.html (+12ms)
+17:22:26   ├─ /articles/religioznoe-serdce/index.html (+16ms)
+17:22:26   ├─ /articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/index.html (+16ms)
+17:22:26   ├─ /articles/sem-tipov-razlichenie-uchiteley/index.html (+25ms)
+17:22:26   ├─ /articles/serdce-hrista-k-nemoshchnym/index.html (+33ms)
+17:22:26   ├─ /articles/serdce-i-duh/index.html (+11ms)
+17:22:26   ├─ /articles/serdce-i-iskushenie/index.html (+10ms)
+17:22:26   ├─ /articles/serdce-i-sokrovishche/index.html (+12ms)
+17:22:26   ├─ /articles/serdce-i-telo/index.html (+10ms)
+17:22:26   ├─ /articles/serdce-i-yazyk/index.html (+14ms)
+17:22:26   ├─ /articles/serdce-ne-v-odinochku/index.html (+9ms)
+17:22:26   ├─ /articles/serdce-pod-skorbyu/index.html (+19ms)
+17:22:26   ├─ /articles/serdce-spravochnik/index.html (+74ms)
+17:22:26   ├─ /articles/skrytye-idoly-serdca/index.html (+15ms)
+17:22:26   ├─ /articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya/index.html (+29ms)
+17:22:26   ├─ /articles/sovest-vnutrenniy-sud/index.html (+14ms)
+17:22:26   ├─ /articles/starye-dorozhki-serdca/index.html (+11ms)
+17:22:26   ├─ /articles/steven-lawson-samoobman-i-publichnyy-golos/index.html (+130ms)
+17:22:26   ├─ /articles/strah-bozhij-rabskij-ili-synovnij/index.html (+32ms)
+17:22:26   ├─ /articles/svoboda-vo-hriste/index.html (+37ms)
+17:22:26   ├─ /articles/teksty-pisaniya-kotorymi-manipuliruyut/index.html (+30ms)
+17:22:26   ├─ /articles/tma-na-serdce/index.html (+27ms)
+17:22:26   ├─ /articles/vernye-i-neizvestnye-zdorovoe-pastyrstvo/index.html (+14ms)
+17:22:26   ├─ /articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti/index.html (+26ms)
+17:22:26   ├─ /articles/vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya/index.html (+18ms)
+17:22:26   ├─ /articles/vzroslyy-rebenok-ushel-kontakt-pokayanie-vozvrashchenie/index.html (+26ms)
+17:22:26   ├─ /articles/index.html (+9ms)
+17:22:26   ├─ /baptisty-rossii/dva-sezda-1884/index.html (+8ms)
+17:22:26   ├─ /baptisty-rossii/goneniya-i-sovest/index.html (+6ms)
+17:22:26   ├─ /baptisty-rossii/iniciativnaya-gruppa/index.html (+6ms)
+17:22:26   ├─ /baptisty-rossii/noch-na-kure/index.html (+5ms)
+17:22:26   ├─ /baptisty-rossii/peterburgskaya-liniya/index.html (+6ms)
+17:22:26   ├─ /baptisty-rossii/podpolnaya-pechat/index.html (+7ms)
+17:22:26   ├─ /baptisty-rossii/sovetskaya-noch/index.html (+6ms)
+17:22:26   ├─ /baptisty-rossii/spravochnik/index.html (+7ms)
+17:22:27   ├─ /baptisty-rossii/vsehib-1944/index.html (+6ms)
+17:22:27   ├─ /baptisty-rossii/yuzhnaya-shtunda/index.html (+6ms)
+17:22:27   ├─ /baptisty-rossii/index.html (+5ms)
+17:22:27   ├─ /biografii/index.html (+3ms)
+17:22:27   ├─ /data/relations.compiled.json (+10ms)
+17:22:27   ├─ /hard-texts/angely-pod-mrakom-iuda-6-7-2-petra-2/index.html (+19ms)
+17:22:27   ├─ /hard-texts/blagovestie-mertvym-1-petra-4-5-6/index.html (+16ms)
+17:22:27   ├─ /hard-texts/duhi-v-temnice-noi-kreshchenie-pobeda/index.html (+13ms)
+17:22:27   ├─ /hard-texts/enoh-prorochestvoval-iuda-14-15-4q204/index.html (+9ms)
+17:22:27   ├─ /hard-texts/genesis-6/index.html (+3ms)
+17:22:27   ├─ /hard-texts/kniga-enoha-kotoroy-ne-bylo-kak-raznye-proizvedeniya-stali-korpusom/index.html (+19ms)
+17:22:27   ├─ /hard-texts/mozhno-li-doveryat-1-enohu-kanonicheskiy-audit/index.html (+27ms)
+17:22:27   ├─ /hard-texts/otstuplenie-ot-very-iuda-evreyam-6/index.html (+84ms)
+17:22:27   ├─ /hard-texts/index.html (+4ms)
+17:22:27   ├─ /izbrannoe/index.html (+2ms)
+17:22:27   ├─ /journal/dossiers/g3/history/index.html (+14ms)
+17:22:27   ├─ /journal/dossiers/g3/index.html (+9ms)
+17:22:27   ├─ /journal/index.html (+6ms)
+17:22:27   ├─ /js/atlas-runtime.js (+2ms)
+17:22:27   ├─ /karty/avraam/index.html (+8ms)
+17:22:27   ├─ /karty/early-church/index.html (+3ms)
+17:22:27   ├─ /karty/ishod/index.html (+8ms)
+17:22:27   ├─ /karty/maccabim/index.html (+2ms)
+17:22:27   ├─ /karty/melachim/index.html (+3ms)
+17:22:27   ├─ /karty/pavel/index.html (+2ms)
+17:22:27   ├─ /karty/revelation/index.html (+2ms)
+17:22:27   ├─ /karty/shoftim/index.html (+3ms)
+17:22:27   ├─ /karty/shvatim/index.html (+3ms)
+17:22:27   ├─ /karty/yeshua/index.html (+2ms)
+17:22:27   ├─ /karty/index.html (+10ms)
+17:22:27   ├─ /konfessii/russkij-baptizm/index.html (+3ms)
+17:22:27   ├─ /konfessii/index.html (+3ms)
+17:22:27   ├─ /map/index.html (+4ms)
+17:22:27   ├─ /nagornaya/chast-1/index.html (+44ms)
+17:22:27   ├─ /nagornaya/chast-2/index.html (+14ms)
+17:22:27   ├─ /nagornaya/chast-3/index.html (+17ms)
+17:22:27   ├─ /nagornaya/chast-4/index.html (+18ms)
+17:22:27   ├─ /nagornaya/chast-5/index.html (+21ms)
+17:22:27   ├─ /nagornaya/istochniki/index.html (+4ms)
+17:22:27   ├─ /nagornaya/nakhodki/index.html (+4ms)
+17:22:27   ├─ /nagornaya/seriya/index.html (+3ms)
+17:22:27   ├─ /nagornaya/index.html (+3ms)
+17:22:27   ├─ /otstupniki/index.html (+2ms)
+17:22:27   ├─ /pastor-series/index.html (+3ms)
+17:22:27   ├─ /podrostok-za-kadrom/index.html (+3ms)
+17:22:27   ├─ /rodosloviye/index.html (+24ms)
+17:22:27   ├─ /updates/index.html (+4ms)
+17:22:27   ├─ /index.html (+10ms)
+17:22:27 ✓ Completed in 2.40s.
+
+17:22:27 [build] ✓ Completed in 7.03s.
+17:22:27 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+17:22:28 [gb-reader-desktop] Published 73 Reader heads and 13 verified assets
+17:22:28 [build] 113 page(s) built in 9.23s
+17:22:28 [build] Complete!
+   Copy operation manifest: reports/dist-copy-manifest.json
+✅ copy-legacy-to-dist: copied 1083 files (76815 KB)
+   Astro-owned legacy pages skipped: /articles/20-antisovetov-pastoru/, /articles/dzhon-gill-chast-1-chelovek/, /articles/dzhon-gill-chast-2-uchenyi/, /articles/dzhon-gill-chast-3-nasledie/, /articles/dzhon-gill-chast-4-ekzeget/, /articles/dzhon-gill-istoricheskiy-kontekst/, /articles/dzhon-gill-spravochnik/, /articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/, /articles/, /articles/kod-da-vinchi/, /articles/krajne-li-isporcheno-serdce/, /articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/, /about/, /baptisty-rossii/dva-sezda-1884/, /baptisty-rossii/goneniya-i-sovest/, /baptisty-rossii/, /baptisty-rossii/iniciativnaya-gruppa/, /baptisty-rossii/noch-na-kure/, /baptisty-rossii/peterburgskaya-liniya/, /baptisty-rossii/podpolnaya-pechat/, /baptisty-rossii/sovetskaya-noch/, /baptisty-rossii/spravochnik/, /baptisty-rossii/vsehib-1944/, /baptisty-rossii/yuzhnaya-shtunda/, /biografii/, /hard-texts/, /karty/avraam/, /karty/early-church/, /karty/, /karty/ishod/, /karty/maccabim/, /karty/melachim/, /karty/pavel/, /karty/revelation/, /karty/shoftim/, /karty/shvatim/, /karty/yeshua/, /konfessii/, /konfessii/russkij-baptizm/, /map/, /nagornaya/chast-1/, /nagornaya/chast-2/, /nagornaya/chast-3/, /nagornaya/chast-4/, /nagornaya/chast-5/, /nagornaya/, /nagornaya/istochniki/, /nagornaya/nakhodki/, /nagornaya/seriya/, /pastor-series/
+   Internal source directories not published: data/bible
+   Partial Astro sitemap files removed: sitemap-0.xml, sitemap-index.xml
+relation projection: 16 panels, 0 legacy blocks removed, runtime fetch eliminated
+note projection: 184 notes across 5 routes; interaction owner=article-inline-tooltip
+fatal: not a git repository (or any of the parent directories): .git
+❌ technical build instant unavailable; set GB_BUILD_INSTANT
+/tmp/slot2-isolated/product/scripts/astro-cache-bust-postbuild.js:192
+if (editorialProjector.status !== 0) throw new Error(`Editorial metadata projector failed with exit code ${editorialProjector.status}`);
+                                     ^
+
+Error: Editorial metadata projector failed with exit code 1
+    at Object.<anonymous> (/tmp/slot2-isolated/product/scripts/astro-cache-bust-postbuild.js:192:44)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.4

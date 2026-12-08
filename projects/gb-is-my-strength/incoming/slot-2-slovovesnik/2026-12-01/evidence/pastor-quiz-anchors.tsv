@@ -1,0 +1,17 @@
+pageId	questionId	target	count	correct_index_in_range
+anatomiya	q1	metod	1	true
+anatomiya	q2	lichnoe-sistemnoe	1	true
+anatomiya	q3	stadiya-1	1	true
+anatomiya	q4	stadiya-2	1	true
+anatomiya	q5	stadiya-3	1	true
+anatomiya	q6	stadiya-4	1	true
+anatomiya	q7	stadiya-5	1	true
+anatomiya	q8	dvustoronnee	1	true
+kogda-uhodit	q1	dve-kanavy	1	true
+kogda-uhodit	q2	snachala	1	true
+kogda-uhodit	q3	kogda-molchat	1	true
+kogda-uhodit	q4	kogda-govorit	1	true
+kogda-uhodit	q5	komu-govorit	1	true
+kogda-uhodit	q6	korah-nafan	1	true
+kogda-uhodit	q7	kak-uyti	1	true
+kogda-uhodit	q8	esli-net-alternativy	1	true
