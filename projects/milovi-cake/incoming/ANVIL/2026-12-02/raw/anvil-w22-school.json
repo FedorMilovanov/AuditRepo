@@ -1,0 +1,3236 @@
+{
+ "probe": "wave22-school",
+ "base": "http://localhost:8081",
+ "vp": "390x844",
+ "key": "milovi_school_analytics_consent_v1",
+ "totalRoutes": 172,
+ "sampled": 23,
+ "build": "astro build @9a0b52e6 with PUBLIC_GA_ID=G-ANVILSYNTH00 (panel is analytics-id gated)",
+ "note": "clean contexts, no addInitScript: genuine first visit",
+ "started": "2026-12-03T23:46:09.449Z",
+ "rows": [
+  {
+   "path": "/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [
+     "quote-seed",
+     "theme"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 6876,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.relative",
+     "400:span.luxury-letter",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 6032,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 485
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 235
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=485 touch(above)=235 pageDown=665 range=6032"
+  },
+  {
+   "path": "/404.html",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 1001,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:p.font-mono",
+     "400:main.flex",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 157,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 157
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 157
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 157
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 157
+   },
+   "pageDown": {
+    "delta": 157
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=157 wheel(onBanner)=157 touch(fromBanner)=157 touch(above)=157 pageDown=157 range=157"
+  },
+  {
+   "path": "/about/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [
+     "theme"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 5646,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:article.mx-auto",
+     "400:p.mt-6",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 4802,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 485
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 235
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=485 touch(above)=235 pageDown=665 range=4802"
+  },
+  {
+   "path": "/articles/adam-eclair/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [
+     "theme",
+     "article-last-read:adam-eclair"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 19515,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:button.back-btn",
+     "400:h1.font-serif",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 18671,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 485
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 235
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=485 touch(above)=235 pageDown=665 range=18671"
+  },
+  {
+   "path": "/articles/conticini-texture-first/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [
+     "theme",
+     "article-last-read:conticini-texture-first"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 15379,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:button.back-btn",
+     "400:h1.font-serif",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 14535,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 485
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 235
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=485 touch(above)=235 pageDown=665 range=14535"
+  },
+  {
+   "path": "/articles/financier-histoire/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [
+     "theme",
+     "article-last-read:financier-histoire"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 21590,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:button.back-btn",
+     "400:h1.font-serif",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 20746,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 485
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 235
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=485 touch(above)=235 pageDown=665 range=20746"
+  },
+  {
+   "path": "/articles/herme-ispahan-deep/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [
+     "article-last-read:herme-ispahan-deep",
+     "theme"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 18542,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 17698,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 485
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 235
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=485 touch(above)=235 pageDown=665 range=17698"
+  },
+  {
+   "path": "/articles/michalak-religieuse/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [
+     "article-last-read:michalak-religieuse",
+     "theme"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 18216,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 17372,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 485
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 235
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=485 touch(above)=235 pageDown=665 range=17372"
+  },
+  {
+   "path": "/articles/recipe-canele/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [
+     "theme",
+     "article-last-read:recipe-canele"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 20097,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 19253,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 485
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 235
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=485 touch(above)=235 pageDown=665 range=19253"
+  },
+  {
+   "path": "/articles/recipe-kouglof/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [
+     "theme",
+     "article-last-read:recipe-kouglof"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 20292,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:button.back-btn",
+     "400:h1.font-serif",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 19448,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 485
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 235
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=485 touch(above)=235 pageDown=665 range=19448"
+  },
+  {
+   "path": "/articles/recipe-savarin/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [
+     "article-last-read:recipe-savarin",
+     "theme"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 19898,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:button.back-btn",
+     "400:h1.font-serif",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 19054,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 485
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 235
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=485 touch(above)=235 pageDown=665 range=19054"
+  },
+  {
+   "path": "/articles/tech-macaronage/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [
+     "article-last-read:tech-macaronage",
+     "theme"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 18378,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:button.back-btn",
+     "400:h1.font-serif",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 17534,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 485
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 235
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=485 touch(above)=235 pageDown=665 range=17534"
+  },
+  {
+   "path": "/canon/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [
+     "theme"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 25464,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:section.canon-hero",
+     "400:span.luxury-letter",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 24620,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 485
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 235
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=485 touch(above)=235 pageDown=665 range=24620"
+  },
+  {
+   "path": "/corrections/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 2078,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:h1.[overflow-wrap:anywhere]",
+     "400:header.mt-8",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 1234,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 868
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 287
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=868 touch(above)=287 pageDown=665 range=1234"
+  },
+  {
+   "path": "/editorial-policy/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 2708,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:h1.[overflow-wrap:anywhere]",
+     "400:p.mt-5",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 1864,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 842
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 315
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=842 touch(above)=315 pageDown=665 range=1864"
+  },
+  {
+   "path": "/google7e02f9855e02b89a.html",
+   "status": 200,
+   "open": false,
+   "load": {
+    "stored": null,
+    "keys": [],
+    "banner": null,
+    "bannerHidden": null,
+    "bannerRole": null,
+    "bannerAriaModal": null,
+    "bannerOverflow": null,
+    "bannerTouchAction": null,
+    "bannerSH": null,
+    "bannerCH": null,
+    "settingsBtn": null,
+    "coveragePct": null,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 2120,
+    "innerH": 2121,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:body.",
+     "400:body.",
+     "600:body.",
+     "700:body.",
+     "800:body."
+    ]
+   },
+   "scrollRange": -1,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 0
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 0
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 0
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 0
+   },
+   "pageDown": {
+    "delta": 0
+   },
+   "stillOpen": false,
+   "verdict": "wheel(above)=0 wheel(onBanner)=0 touch(fromBanner)=0 touch(above)=0 pageDown=0 range=-1"
+  },
+  {
+   "path": "/history/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [
+     "theme"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 16638,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.mx-auto",
+     "400:header.mt-14",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 15794,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 485
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 235
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=485 touch(above)=235 pageDown=665 range=15794"
+  },
+  {
+   "path": "/materials/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 56960,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:main.bg-[var(--bg-deep)]",
+     "400:p.max-w-xl",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 56116,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 485
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 307
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=485 touch(above)=307 pageDown=665 range=56116"
+  },
+  {
+   "path": "/methodology/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [
+     "theme"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 5234,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:article.mx-auto",
+     "400:header.mt-10",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 4390,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 485
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 235
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=485 touch(above)=235 pageDown=665 range=4390"
+  },
+  {
+   "path": "/offline.html",
+   "status": 200,
+   "open": false,
+   "load": {
+    "stored": null,
+    "keys": [],
+    "banner": null,
+    "bannerHidden": null,
+    "bannerRole": null,
+    "bannerAriaModal": null,
+    "bannerOverflow": null,
+    "bannerTouchAction": null,
+    "bannerSH": null,
+    "bannerCH": null,
+    "settingsBtn": null,
+    "coveragePct": null,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 844,
+    "innerH": 844,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:body.",
+     "400:p.",
+     "600:body.",
+     "700:body.",
+     "800:body."
+    ]
+   },
+   "scrollRange": 0,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 0
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 0
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 0
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 0
+   },
+   "pageDown": {
+    "delta": 0
+   },
+   "stillOpen": false,
+   "verdict": "wheel(above)=0 wheel(onBanner)=0 touch(fromBanner)=0 touch(above)=0 pageDown=0 range=0"
+  },
+  {
+   "path": "/privacy/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 3187,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:h1.[overflow-wrap:anywhere]",
+     "400:p.mt-5",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 2343,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 696
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 306
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=696 touch(above)=306 pageDown=665 range=2343"
+  },
+  {
+   "path": "/sources/",
+   "status": 200,
+   "open": true,
+   "load": {
+    "stored": null,
+    "keys": [],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 2583,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:h1.[overflow-wrap:anywhere]",
+     "400:header.mt-8",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "scrollRange": 1739,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 600
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 600
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 692
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 309
+   },
+   "pageDown": {
+    "delta": 665
+   },
+   "stillOpen": true,
+   "verdict": "wheel(above)=600 wheel(onBanner)=600 touch(fromBanner)=692 touch(above)=309 pageDown=665 range=1739"
+  },
+  {
+   "path": "/yandex_9bde19424208d6ce.html",
+   "status": 200,
+   "open": false,
+   "load": {
+    "stored": null,
+    "keys": [],
+    "banner": null,
+    "bannerHidden": null,
+    "bannerRole": null,
+    "bannerAriaModal": null,
+    "bannerOverflow": null,
+    "bannerTouchAction": null,
+    "bannerSH": null,
+    "bannerCH": null,
+    "settingsBtn": null,
+    "coveragePct": null,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 2120,
+    "innerH": 2121,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:body.",
+     "400:body.",
+     "600:body.",
+     "700:body.",
+     "800:body."
+    ]
+   },
+   "scrollRange": -1,
+   "wheel_above": {
+    "pt": [
+     195,
+     200
+    ],
+    "delta": 0
+   },
+   "wheel_onBanner": {
+    "pt": [
+     195,
+     700
+    ],
+    "delta": 0
+   },
+   "touch_fromBanner": {
+    "from": 750,
+    "to": 250,
+    "fingerPx": 500,
+    "delta": 0
+   },
+   "touch_aboveBanner": {
+    "from": 400,
+    "to": 150,
+    "fingerPx": 250,
+    "delta": 0
+   },
+   "pageDown": {
+    "delta": 0
+   },
+   "stillOpen": false,
+   "verdict": "wheel(above)=0 wheel(onBanner)=0 touch(fromBanner)=0 touch(above)=0 pageDown=0 range=-1"
+  }
+ ],
+ "finished": "2026-12-03T23:50:19.413Z",
+ "decisions": [
+  {
+   "label": "Space as first keypress",
+   "kind": "space",
+   "path": "/",
+   "atLoad": {
+    "stored": null,
+    "keys": [
+     "quote-seed",
+     "theme"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 6876,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.relative",
+     "400:span.luxury-letter",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "after": {
+    "stored": "denied",
+    "keys": [
+     "quote-seed",
+     "theme",
+     "milovi_school_analytics_consent_v1"
+    ],
+    "banner": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "bannerHidden": true,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 0,
+    "bannerCH": 0,
+    "settingsBtn": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "coveragePct": 0,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 6876,
+    "innerH": 844,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:div.relative",
+     "400:span.luxury-letter",
+     "600:p.text-lg",
+     "700:div.max-w-4xl",
+     "800:span.relative"
+    ]
+   },
+   "afterReload": {
+    "stored": "denied",
+    "keys": [
+     "quote-seed",
+     "theme",
+     "milovi_school_analytics_consent_v1"
+    ],
+    "banner": null,
+    "bannerHidden": null,
+    "bannerRole": null,
+    "bannerAriaModal": null,
+    "bannerOverflow": null,
+    "bannerTouchAction": null,
+    "bannerSH": null,
+    "bannerCH": null,
+    "settingsBtn": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "coveragePct": null,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 6876,
+    "innerH": 844,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:div.relative",
+     "400:span.luxury-letter",
+     "600:p.text-lg",
+     "700:div.max-w-4xl",
+     "800:span.relative"
+    ]
+   }
+  },
+  {
+   "label": "Space as first keypress",
+   "kind": "space",
+   "path": "/articles/recipe-canele/",
+   "atLoad": {
+    "stored": null,
+    "keys": [
+     "theme",
+     "article-last-read:recipe-canele"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 20097,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "after": {
+    "stored": "denied",
+    "keys": [
+     "theme",
+     "milovi_school_analytics_consent_v1",
+     "article-last-read:recipe-canele"
+    ],
+    "banner": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "bannerHidden": true,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 0,
+    "bannerCH": 0,
+    "settingsBtn": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "coveragePct": 0,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 20097,
+    "innerH": 844,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h1.font-serif",
+     "700:p.text-xl",
+     "800:button.haptic-btn"
+    ]
+   },
+   "afterReload": {
+    "stored": "denied",
+    "keys": [
+     "theme",
+     "milovi_school_analytics_consent_v1",
+     "article-last-read:recipe-canele"
+    ],
+    "banner": null,
+    "bannerHidden": null,
+    "bannerRole": null,
+    "bannerAriaModal": null,
+    "bannerOverflow": null,
+    "bannerTouchAction": null,
+    "bannerSH": null,
+    "bannerCH": null,
+    "settingsBtn": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "coveragePct": null,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 20097,
+    "innerH": 844,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h1.font-serif",
+     "700:p.text-xl",
+     "800:button.haptic-btn"
+    ]
+   }
+  },
+  {
+   "label": "Enter as first keypress",
+   "kind": "enter",
+   "path": "/",
+   "atLoad": {
+    "stored": null,
+    "keys": [
+     "quote-seed",
+     "theme"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 6876,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.relative",
+     "400:span.luxury-letter",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "after": {
+    "stored": "denied",
+    "keys": [
+     "quote-seed",
+     "theme",
+     "milovi_school_analytics_consent_v1"
+    ],
+    "banner": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "bannerHidden": true,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 0,
+    "bannerCH": 0,
+    "settingsBtn": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "coveragePct": 0,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 6876,
+    "innerH": 844,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:div.relative",
+     "400:span.luxury-letter",
+     "600:p.text-lg",
+     "700:div.max-w-4xl",
+     "800:span.relative"
+    ]
+   },
+   "afterReload": {
+    "stored": "denied",
+    "keys": [
+     "quote-seed",
+     "theme",
+     "milovi_school_analytics_consent_v1"
+    ],
+    "banner": null,
+    "bannerHidden": null,
+    "bannerRole": null,
+    "bannerAriaModal": null,
+    "bannerOverflow": null,
+    "bannerTouchAction": null,
+    "bannerSH": null,
+    "bannerCH": null,
+    "settingsBtn": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "coveragePct": null,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 6876,
+    "innerH": 844,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:div.relative",
+     "400:span.luxury-letter",
+     "600:p.text-lg",
+     "700:div.max-w-4xl",
+     "800:span.relative"
+    ]
+   }
+  },
+  {
+   "label": "Enter as first keypress",
+   "kind": "enter",
+   "path": "/articles/recipe-canele/",
+   "atLoad": {
+    "stored": null,
+    "keys": [
+     "theme",
+     "article-last-read:recipe-canele"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 20097,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "after": {
+    "stored": "denied",
+    "keys": [
+     "theme",
+     "milovi_school_analytics_consent_v1",
+     "article-last-read:recipe-canele"
+    ],
+    "banner": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "bannerHidden": true,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 0,
+    "bannerCH": 0,
+    "settingsBtn": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "coveragePct": 0,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 20097,
+    "innerH": 844,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h1.font-serif",
+     "700:p.text-xl",
+     "800:button.haptic-btn"
+    ]
+   },
+   "afterReload": {
+    "stored": "denied",
+    "keys": [
+     "theme",
+     "milovi_school_analytics_consent_v1",
+     "article-last-read:recipe-canele"
+    ],
+    "banner": null,
+    "bannerHidden": null,
+    "bannerRole": null,
+    "bannerAriaModal": null,
+    "bannerOverflow": null,
+    "bannerTouchAction": null,
+    "bannerSH": null,
+    "bannerCH": null,
+    "settingsBtn": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "coveragePct": null,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 20097,
+    "innerH": 844,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h1.font-serif",
+     "700:p.text-xl",
+     "800:button.haptic-btn"
+    ]
+   }
+  },
+  {
+   "label": "finger tap .prs-consent__allow",
+   "kind": "allow",
+   "path": "/",
+   "atLoad": {
+    "stored": null,
+    "keys": [
+     "quote-seed",
+     "theme"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 6876,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.relative",
+     "400:span.luxury-letter",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "btn": [
+    279,
+    786,
+    158,
+    44
+   ],
+   "after": {
+    "stored": "granted",
+    "keys": [
+     "quote-seed",
+     "theme",
+     "milovi_school_analytics_consent_v1"
+    ],
+    "banner": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "bannerHidden": true,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 0,
+    "bannerCH": 0,
+    "settingsBtn": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "coveragePct": 0,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 6876,
+    "innerH": 844,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:div.relative",
+     "400:span.luxury-letter",
+     "600:p.text-lg",
+     "700:div.max-w-4xl",
+     "800:span.relative"
+    ]
+   },
+   "afterReload": {
+    "stored": "granted",
+    "keys": [
+     "quote-seed",
+     "theme",
+     "milovi_school_analytics_consent_v1"
+    ],
+    "banner": null,
+    "bannerHidden": null,
+    "bannerRole": null,
+    "bannerAriaModal": null,
+    "bannerOverflow": null,
+    "bannerTouchAction": null,
+    "bannerSH": null,
+    "bannerCH": null,
+    "settingsBtn": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "coveragePct": null,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 6876,
+    "innerH": 844,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:div.relative",
+     "400:span.luxury-letter",
+     "600:p.text-lg",
+     "700:div.max-w-4xl",
+     "800:span.relative"
+    ]
+   }
+  },
+  {
+   "label": "finger tap .prs-consent__allow",
+   "kind": "allow",
+   "path": "/articles/recipe-canele/",
+   "atLoad": {
+    "stored": null,
+    "keys": [
+     "theme",
+     "article-last-read:recipe-canele"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 20097,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "btn": [
+    279,
+    786,
+    158,
+    44
+   ],
+   "after": {
+    "stored": "granted",
+    "keys": [
+     "theme",
+     "milovi_school_analytics_consent_v1",
+     "article-last-read:recipe-canele"
+    ],
+    "banner": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "bannerHidden": true,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 0,
+    "bannerCH": 0,
+    "settingsBtn": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "coveragePct": 0,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 20097,
+    "innerH": 844,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h1.font-serif",
+     "700:p.text-xl",
+     "800:button.haptic-btn"
+    ]
+   },
+   "afterReload": {
+    "stored": "granted",
+    "keys": [
+     "theme",
+     "milovi_school_analytics_consent_v1",
+     "article-last-read:recipe-canele"
+    ],
+    "banner": null,
+    "bannerHidden": null,
+    "bannerRole": null,
+    "bannerAriaModal": null,
+    "bannerOverflow": null,
+    "bannerTouchAction": null,
+    "bannerSH": null,
+    "bannerCH": null,
+    "settingsBtn": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "coveragePct": null,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 20097,
+    "innerH": 844,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h1.font-serif",
+     "700:p.text-xl",
+     "800:button.haptic-btn"
+    ]
+   }
+  },
+  {
+   "label": "finger tap .prs-consent__deny",
+   "kind": "deny",
+   "path": "/",
+   "atLoad": {
+    "stored": null,
+    "keys": [
+     "quote-seed",
+     "theme"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 6876,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.relative",
+     "400:span.luxury-letter",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "btn": [
+    111,
+    786,
+    158,
+    44
+   ],
+   "after": {
+    "stored": "denied",
+    "keys": [
+     "quote-seed",
+     "theme",
+     "milovi_school_analytics_consent_v1"
+    ],
+    "banner": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "bannerHidden": true,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 0,
+    "bannerCH": 0,
+    "settingsBtn": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "coveragePct": 0,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 6876,
+    "innerH": 844,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:div.relative",
+     "400:span.luxury-letter",
+     "600:p.text-lg",
+     "700:div.max-w-4xl",
+     "800:span.relative"
+    ]
+   },
+   "afterReload": {
+    "stored": "denied",
+    "keys": [
+     "quote-seed",
+     "theme",
+     "milovi_school_analytics_consent_v1"
+    ],
+    "banner": null,
+    "bannerHidden": null,
+    "bannerRole": null,
+    "bannerAriaModal": null,
+    "bannerOverflow": null,
+    "bannerTouchAction": null,
+    "bannerSH": null,
+    "bannerCH": null,
+    "settingsBtn": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "coveragePct": null,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 6876,
+    "innerH": 844,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:div.relative",
+     "400:span.luxury-letter",
+     "600:p.text-lg",
+     "700:div.max-w-4xl",
+     "800:span.relative"
+    ]
+   }
+  },
+  {
+   "label": "finger tap .prs-consent__deny",
+   "kind": "deny",
+   "path": "/articles/recipe-canele/",
+   "atLoad": {
+    "stored": null,
+    "keys": [
+     "theme",
+     "article-last-read:recipe-canele"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 20097,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "btn": [
+    111,
+    786,
+    158,
+    44
+   ],
+   "after": {
+    "stored": "denied",
+    "keys": [
+     "theme",
+     "milovi_school_analytics_consent_v1",
+     "article-last-read:recipe-canele"
+    ],
+    "banner": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "bannerHidden": true,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 0,
+    "bannerCH": 0,
+    "settingsBtn": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "coveragePct": 0,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 20097,
+    "innerH": 844,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h1.font-serif",
+     "700:p.text-xl",
+     "800:button.haptic-btn"
+    ]
+   },
+   "afterReload": {
+    "stored": "denied",
+    "keys": [
+     "theme",
+     "milovi_school_analytics_consent_v1",
+     "article-last-read:recipe-canele"
+    ],
+    "banner": null,
+    "bannerHidden": null,
+    "bannerRole": null,
+    "bannerAriaModal": null,
+    "bannerOverflow": null,
+    "bannerTouchAction": null,
+    "bannerSH": null,
+    "bannerCH": null,
+    "settingsBtn": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0,
+     "bottom": 0
+    },
+    "coveragePct": null,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 20097,
+    "innerH": 844,
+    "y": 0,
+    "active": "body.",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h1.font-serif",
+     "700:p.text-xl",
+     "800:button.haptic-btn"
+    ]
+   }
+  },
+  {
+   "label": "no action (control)",
+   "kind": "none",
+   "path": "/",
+   "atLoad": {
+    "stored": null,
+    "keys": [
+     "quote-seed",
+     "theme"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 6876,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.relative",
+     "400:span.luxury-letter",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "after": {
+    "stored": null,
+    "keys": [
+     "quote-seed",
+     "theme"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 6876,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.relative",
+     "400:span.luxury-letter",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "afterReload": {
+    "stored": null,
+    "keys": [
+     "quote-seed",
+     "theme"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 6876,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.relative",
+     "400:span.luxury-letter",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   }
+  },
+  {
+   "label": "no action (control)",
+   "kind": "none",
+   "path": "/articles/recipe-canele/",
+   "atLoad": {
+    "stored": null,
+    "keys": [
+     "theme",
+     "article-last-read:recipe-canele"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 20097,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "after": {
+    "stored": null,
+    "keys": [
+     "theme",
+     "article-last-read:recipe-canele"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 20097,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   },
+   "afterReload": {
+    "stored": null,
+    "keys": [
+     "theme",
+     "article-last-read:recipe-canele"
+    ],
+    "banner": {
+     "x": 14,
+     "y": 526,
+     "w": 362,
+     "h": 300,
+     "bottom": 826
+    },
+    "bannerHidden": false,
+    "bannerRole": "dialog",
+    "bannerAriaModal": "false",
+    "bannerOverflow": "visible",
+    "bannerTouchAction": "auto",
+    "bannerSH": 298,
+    "bannerCH": 298,
+    "settingsBtn": null,
+    "coveragePct": 33,
+    "htmlOx": "visible",
+    "htmlOy": "visible",
+    "bodyOx": "visible",
+    "bodyOy": "visible",
+    "htmlOs": "auto",
+    "bodyOs": "auto",
+    "bodyTouchAction": "auto",
+    "bodyPos": "static",
+    "bodyClass": "",
+    "docH": 20097,
+    "innerH": 844,
+    "y": 0,
+    "active": "button.prs-consent__deny",
+    "at": [
+     "150:div.mx-auto",
+     "400:h1.font-serif",
+     "600:h2.",
+     "700:p.",
+     "800:div.prs-consent__actions"
+    ]
+   }
+  }
+ ],
+ "divergence": []
+}

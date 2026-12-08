@@ -2,7 +2,7 @@
 
 AuditRepo is a **multi-agent evidence, verification and work-selection workspace**.
 
-Canonical rules: [`AUDITREPO_OPERATING_MODEL.md`](AUDITREPO_OPERATING_MODEL.md).
+Canonical rules: [`AUDITREPO_OPERATING_MODEL.md`](AUDITREPO_OPERATING_MODEL.md), including ENGINEERING FIRST, PROACTIVE EXECUTION, QUALITY FIRST, TEAM FIRST and MAX leadership. This file is a contribution guide, not a second operating model. An active contributor follows the shared mission and assigned ownership, proactively verifies useful work, helps close substantiated findings and hands off evidence through existing owners/PRs; no new branch or report is needed for read-only peer review. A completed personal package is not an excuse for passive status repetition while authorized useful work remains. For a coordinated team, the designated MAX and canonical integrator govern shared priorities and integration; independent evidence may challenge any decision.
 
 ## Core flow
 
@@ -118,4 +118,4 @@ When work becomes current, authority still lives in the project MASTER. Link it 
 
 ## Minimum useful contribution
 
-A contribution should do at least one of these: add strong evidence, disprove noise, establish a necessary improvement, collapse duplicates into a root, improve prioritization, close verified work, or make the active working surface simpler.
+A contribution should do at least one of these: add strong evidence, disprove noise, substantiate acceptance of a colleague's result, help reproduce or repair a confirmed defect, establish a necessary improvement, collapse duplicates into a root, improve prioritization, close verified work, or make the active working surface simpler. Close the review loop in the existing evidence/PR when possible; do not generate a separate intake file for every comment.

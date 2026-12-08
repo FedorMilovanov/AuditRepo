@@ -1,0 +1,138 @@
+# SYSTEM CI/CD — research source preservation
+
+Companion to [HANDOFF.md](HANDOFF.md), dated 2026-12-07. Preserves all distinct external URL strings from both chat research registries, not a byte-for-byte copy of the original Markdown or full search logs. Most relevant sources opened; others screened. The second pass comprised 50 thematic queries. Do not equate URL count with independently read publications. Reverify mutable documentation and source availability. Two Spotify links differ only by 9/09; both preserved for provenance.
+
+Original chat artifacts:
+- astra-ci-audit-research-2026-12-07.md, 16575 bytes, SHA256 f4510caabde991efedf72c90bf1bf792161028753befc409d71ff249b601e0e2, 72 external URLs.
+- astra-ci-audit-research-III-2026-12-07.md, 16509 bytes, SHA256 dda28c93c4d479dcacc2c6e3541213ec4f49091d0f2b41cdfd0f0be7b95b0864, 44 external URLs + 15 historical Product links, 50 search queries. 7 exact external URL overlaps. 109 distinct external URL strings, not 109 distinct documents.
+- Initial named full report gb-ci-audit-2026-12-07.md referenced in the pasted chat was not independently located in Git; primary independent report is preserved at [AuditRepo #675 exact commit](https://github.com/FedorMilovanov/AuditRepo/blob/fac8b340c41c8948a10fe4419fe6c49f15a835fb/projects/gb-is-my-strength/incoming/astra-ci/2026-12-07/REPORT.md). Detailed research conclusions, repros and next work in HANDOFF and #675. No claim every historical chat attachment is committed.
+
+## Historical Product anchors from ULTRA III
+
+- https://github.com/FedorMilovanov/gb-is-my-strength/pull/2490
+- https://github.com/FedorMilovanov/gb-is-my-strength/commit/bce90037dea14fe9352e9f4016b8ad3cfe5d833b
+- https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/47844344568
+- https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/47844344568/job/146730856827
+- https://github.com/FedorMilovanov/gb-is-my-strength/pull/2485
+- https://github.com/FedorMilovanov/gb-is-my-strength/pull/2451
+- https://github.com/FedorMilovanov/gb-is-my-strength/pull/2464
+- https://github.com/FedorMilovanov/gb-is-my-strength/pull/2419
+- https://github.com/FedorMilovanov/gb-is-my-strength/pull/2482
+- https://github.com/FedorMilovanov/gb-is-my-strength/blob/bce90037dea14fe9352e9f4016b8ad3cfe5d833b/.github/workflows/deploy-candidate-contract.yml#L70-L98
+- https://github.com/FedorMilovanov/gb-is-my-strength/blob/bce90037dea14fe9352e9f4016b8ad3cfe5d833b/.github/workflows/deploy.yml#L83-L124
+- https://github.com/FedorMilovanov/gb-is-my-strength/blob/bce90037dea14fe9352e9f4016b8ad3cfe5d833b/scripts/bible-app-browser-contract.mjs#L209-L229
+- https://github.com/FedorMilovanov/gb-is-my-strength/blob/bce90037dea14fe9352e9f4016b8ad3cfe5d833b/.github/workflows/bible-app-browser-contract.yml#L3-L20
+- https://github.com/FedorMilovanov/gb-is-my-strength/blob/bce90037dea14fe9352e9f4016b8ad3cfe5d833b/src/pages/app/index.astro#L1-L4
+- https://github.com/FedorMilovanov/gb-is-my-strength/blob/bce90037dea14fe9352e9f4016b8ad3cfe5d833b/src/components/article-pilots/genesis6/Genesis6ArticlePage.astro#L1-L10
+
+## External catalogue
+
+- https://docs.github.com/en/actions/get-started/understand-github-actions
+- https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+- https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows
+- https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+- https://docs.github.com/en/actions/how-tos/troubleshoot-workflows
+- https://docs.github.com/en/enterprise-cloud@latest/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks
+- https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
+- https://docs.github.com/en/actions/reference/security/secure-use
+- https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target
+- https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+- https://docs.github.com/en/actions/tutorials/store-and-share-data
+- https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations
+- https://docs.github.com/en/actions/reference/limits
+- https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+- https://docs.github.com/en/actions/concepts/about-actions-policies
+- https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution
+- https://docs.github.com/en/actions/concepts/security/artifact-attestations
+- https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations
+- https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/increase-security-rating
+- https://slsa.dev/spec/v1.2/verifying-artifacts
+- https://playwright.dev/docs/best-practices
+- https://playwright.dev/docs/test-projects
+- https://playwright.dev/docs/test-sharding
+- https://playwright.dev/docs/trace-viewer-intro
+- https://playwright.dev/docs/test-snapshots
+- https://playwright.dev/docs/test-retries
+- https://playwright.dev/docs/browser-contexts
+- https://playwright.dev/docs/network
+- https://playwright.dev/docs/api/class-testoptions
+- https://playwright.dev/docs/test-configuration
+- https://playwright.dev/docs/service-workers
+- https://playwright.dev/docs/test-parallel
+- https://playwright.dev/docs/test-cli
+- https://playwright.dev/docs/accessibility-testing
+- https://docs.astro.build/en/guides/testing/
+- https://testing.googleblog.com/2017/04/where-do-our-flaky-tests-come-from.html
+- https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html
+- https://testing.googleblog.com/2018/11/testing-on-toilet-exercise-service-call.html
+- https://testing.googleblog.com/2020/12/test-flakiness-one-of-main-challenges.html
+- https://research.google/pubs/state-of-mutation-testing-at-google/
+- https://engineering.fb.com/2018/11/21/developer-tools/predictive-test-selection/
+- https://engineering.fb.com/2020/12/10/developer-tools/probabilistic-flakiness/
+- https://engineering.atspotify.com/2026/9/ai-changed-how-spotify-builds-what-we-learned-and-fixed-about-quality-at-higher-velocity
+- https://engineering.atspotify.com/2019/11/test-flakiness-methods-for-identifying-and-dealing-with-flaky-tests
+- https://learn.microsoft.com/en-us/azure/well-architected/design-guides/testing
+- https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/testing
+- https://martinfowler.com/articles/practical-test-pyramid.html
+- https://martinfowler.com/bliki/DeploymentPipeline.html
+- https://www.martinfowler.com/articles/continuousIntegration.html
+- https://sre.google/sre-book/testing-reliability/
+- https://sre.google/sre-book/embracing-risk/
+- https://sre.google/workbook/canarying-releases/
+- https://netflixtechblog.com/automated-canary-analysis-at-netflix-with-kayenta-3260bc7acc69
+- https://web.dev/articles/vitals
+- https://web.dev/articles/vitals-measurement-getting-started
+- https://web.dev/articles/user-centric-performance-metrics
+- https://web.dev/articles/defining-core-web-vitals-thresholds
+- https://web.dev/articles/performance-budgets-101
+- https://web.dev/articles/lab-and-field-data-differences
+- https://web.dev/articles/debug-performance-in-the-field
+- https://www.w3.org/TR/wcag/
+- https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/
+- https://www.w3.org/WAI/WCAG22/Understanding/reflow
+- https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum
+- https://developer.mozilla.org/en-US/docs/Web/API/Window/pageshow_event
+- https://developer.mozilla.org/en-US/docs/Web/API/Window/pagehide_event
+- https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/optimizing-pr-creation-version-updates
+- https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
+- https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/controlling-dependencies-updated
+- https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates
+- https://github.com/rhysd/actionlint
+- https://github.com/zizmorcore/zizmor
+- https://developer.chrome.com/docs/devtools/request-conditions
+- https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers
+- https://developer.mozilla.org/en-US/docs/Web/API/Window/storage_event
+- https://docs.github.com/en/actions/concepts/billing-and-usage
+- https://docs.github.com/en/actions/concepts/security/script-injections
+- https://docs.github.com/en/actions/concepts/workflows-and-actions/concurrency
+- https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs
+- https://docs.github.com/en/actions/how-tos/monitor-workflows/view-job-execution-time
+- https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows
+- https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow
+- https://docs.github.com/en/actions/reference/workflows-and-actions/expressions
+- https://docs.github.com/en/actions/reference/workflows-and-actions/variables
+- https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation
+- https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue
+- https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+- https://docs.github.com/en/rest/checks/runs
+- https://docs.github.com/en/rest/checks/suites
+- https://engineering.atspotify.com/2026/09/ai-changed-how-spotify-builds-what-we-learned-and-fixed-about-quality-at-higher-velocity
+- https://git-scm.com/docs/diff-options
+- https://git-scm.com/docs/git-diff
+- https://martinfowler.com/articles/nonDeterminism.html
+- https://nodejs.org/api/child_process.html
+- https://playwright.dev/docs/actionability
+- https://playwright.dev/docs/api/class-browsercontext
+- https://playwright.dev/docs/api/class-page
+- https://playwright.dev/docs/api/class-request
+- https://playwright.dev/docs/clock
+- https://playwright.dev/docs/emulation
+- https://playwright.dev/docs/test-assertions
+- https://playwright.dev/docs/test-webserver
+- https://playwright.dev/docs/trace-viewer
+- https://testing.googleblog.com/2013/08/testing-on-toilet-test-behavior-not.html
+- https://web.dev/articles/bfcache
+- https://www.gnu.org/software/grep/manual/
+- https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+- https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements
+- https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum

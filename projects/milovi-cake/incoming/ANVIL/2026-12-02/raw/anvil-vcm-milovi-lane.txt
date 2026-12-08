@@ -1,0 +1,85 @@
+=== ANVIL wave-9 evidence: VCM milovi-lane bounded source pass ===
+Repo: FedorMilovanov/video-channel-manager @ 9ee7f50 (origin HEAD at pass time, 2026-12-02;
+shallow clone depth 30; PROBIT wave-4 anchor was 8b6f94b = 3 commits behind).
+Multi-project repo (milovi, lordchrist, lord-god, Black Man, Instagram); ONLY milovi-scoped
+files inspected. Read-only pass; nothing executed; no provider calls.
+
+--- V1: milovi module inventory (grep -ril milovi src/, head) ---
+src/video_channel_manager/cli/app.py
+src/video_channel_manager/cli/instagram.py
+src/video_channel_manager/cli/milovi.py
+src/video_channel_manager/cli/vk.py
+src/video_channel_manager/editorial/_project_profiles.py
+src/video_channel_manager/editorial/milovi_instagram_transfer_preview.py
+src/video_channel_manager/milovi_crosspost_handoff.py
+src/video_channel_manager/milovi_telegram_due_dispatch.py
+src/video_channel_manager/milovi_telegram_feed.py
+src/video_channel_manager/milovi_telegram_video_artifacts.py
+src/video_channel_manager/milovi_telegram_video_proof.py
+src/video_channel_manager/platforms/vk/lock.py
+src/video_channel_manager/platforms/vk/clips_ui_inventory.py
+src/video_channel_manager/platforms/vk/milovi_daily_postponed_wall.py
+src/video_channel_manager/platforms/vk/milovi_final_review_queue.py
+(+ more; VK platform dir also: catalog.py, catalog_policy.py, catalog_scope.py,
+ catalog_upgrade.py, client.py, clips_audit.py, wall.py, wall_safety.py, store.py ...)
+
+milovi_daily_postponed_wall.py header constants:
+  DAILY_SCHEDULE_SCHEMA = "video-manager.milovi-issue-323-daily-wall-schedule"
+  DEFAULT_TIMEZONE = "Europe/Moscow"; DEFAULT_WALL_HOUR = 19; DEFAULT_WALL_MINUTE = 0
+  imports MILOVI_COMMUNITY_ID / MILOVI_OWNER_ID / MILOVI_SOURCE_ALLOWLIST (milovi_immediate_wall),
+  ROLL_OUT_IDS (milovi_rollout_sources), VkWallWriter + VkWallSurface (wall_safety)
+  runtime guard at import: ROLL_OUT_IDS set must equal MILOVI_SOURCE_ALLOWLIST
+
+--- V2: milovi CI workflows (8) and triggers ---
+milovi-reconcile-provider-outcome.yml   workflow_dispatch (input: exact source_run_id)
+milovi-telegram-feed-publisher.yml      (canonical mutation workflow per meta-gate below)
+milovi-telegram-feed-quality.yml        push/PR — META-GATE
+milovi-telegram-muted15-due-20261108.yml
+milovi-telegram-school-reading-due-20261117.yml
+milovi-telegram-target-discovery.yml
+milovi-telegram-video-artifacts.yml
+milovi-telegram-video-source-probe.yml
+Workflows with schedule: across the whole repo: lordchrist-* (4) + secret-scan.yml (weekly
+Mon 04:00 gitleaks full-history). NO milovi workflow has schedule/cron — and
+milovi-telegram-feed-quality.yml ENFORCES that (lines ~95-140):
+  - retired milovi workflow names must not exist;
+  - exactly ONE *milovi*.yml may contain the send-once mutation marker (== canonical publisher);
+  - canonical must contain: concurrency group "milovi-cake-telegram-publisher",
+    cancel-in-progress:false, queue:max, state/milovi-cake-telegram, require-execution-authorized,
+    prepare BEFORE send-once, step order send -> archive exact provider outcome -> apply state,
+    actions/upload-artifact SHA-pinned (40-hex) with release >= 7.0.1,
+    artifact name milovi-provider-outcome-${run_id}-${run_attempt}, if-no-files-found: error,
+    and: assert "schedule:" not in text; assert "cron:" not in text;
+  - recovery workflow: workflow_dispatch only + prove/fetch outcome-artifact commands.
+=> A recurring autonomous milovi publisher is structurally excluded and CI-enforced.
+
+--- V3: security minimums (milovi/VK lane) ---
+platforms/vk/client.py:129 "Read-only VK API 5.199 client using a locally stored user access
+token"; token via VkTokenStore.load_token_for_provider; expiry check with actionable message
+("Import a fresh user token with 'video' and 'groups' permissions"); VkCredentialFloodControl;
+log redaction secrets=(token.access_token,) at :259.
+platforms/vk/store.py: VkTokenStore.save_token -> _write_json_atomic(..., secret=True) ->
+os.chmod(temp_path, 0o600) then os.chmod(path, 0o600) — atomic write + 0600 on secret files.
+Hardcoded-token grep: pattern "vk1.a." across src/ data/ docs/ (*.py/*.json/*.md, excluding
+test/fixture/example/mask/placeholder): ZERO hits at anchor.
+.github/workflows/secret-scan.yml: gitleaks, push/PR (diff) + weekly cron full history
+("secret committed then removed next commit" covered), permissions: contents: read,
+actions SHA-pinned (checkout@3d3c42e5... # v7.0.1).
+
+--- V4: recent milovi hardening ---
+e60bc2a fix(milovi): prevent fresh muted video IDs from skipping editorial clearance (#1183)
+  — editorial gates now apply outside the frozen muted15 ID list; tests added
+  ("prove editorial checks apply outside frozen ID list"). Predecessor #1182 = muted15
+  editorial gate + executor digest refresh.
+
+--- V5: Drive linkage ---
+Drive artifact [2] (76.6 MB 4K master zip, md5 227ee2c56128feaf2a295b28e4bac94a,
+raw/anvil-drive-artifact-inventory.txt) is consistent with VCM's documented local-media-archive +
+SHA-256 fingerprint pipeline (README invariants 8-9); media pipeline internals NOT inspected
+(bounded pass).
+
+--- Boundaries ---
+Shallow clone (depth 30): full-history secret audit not performed by ANVIL — secret-scan CI
+covers history and its run conclusions were not read (no CI-log access). VK/Telegram live state
+unreachable from sandbox. No claim about provider-side content; all findings are source/CI-config
+level at the exact anchor.

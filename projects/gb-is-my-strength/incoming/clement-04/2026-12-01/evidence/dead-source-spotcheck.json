@@ -1,0 +1,49 @@
+{
+ "product_main": "4d7e4ee2",
+ "method": "независимая выборка из dead-sources.json: ищутся импорты и упоминания по имени во всех исходниках src",
+ "sample_size": 5,
+ "rows": [
+  {
+   "file": "src/components/article-pilots/_shared/HeartLeatherRibbon.astro",
+   "stem": "HeartLeatherRibbon",
+   "importers": [],
+   "plain_mentions": [],
+   "reached_from_a_route": false,
+   "verdict": "мёртв подтверждён"
+  },
+  {
+   "file": "src/components/nagornaya/chast-1/NagornayaChast1SectionSummary.astro",
+   "stem": "NagornayaChast1SectionSummary",
+   "importers": [],
+   "plain_mentions": [],
+   "reached_from_a_route": false,
+   "verdict": "мёртв подтверждён"
+  },
+  {
+   "file": "src/components/nagornaya/chast-2/NagornayaChast2SectionVII.astro",
+   "stem": "NagornayaChast2SectionVII",
+   "importers": [],
+   "plain_mentions": [],
+   "reached_from_a_route": false,
+   "verdict": "мёртв подтверждён"
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionI.astro",
+   "stem": "NagornayaChast4SectionI",
+   "importers": [],
+   "plain_mentions": [],
+   "reached_from_a_route": false,
+   "verdict": "мёртв подтверждён"
+  },
+  {
+   "file": "src/components/nagornaya/chast-5/NagornayaChast5SectionI.astro",
+   "stem": "NagornayaChast5SectionI",
+   "importers": [],
+   "plain_mentions": [],
+   "reached_from_a_route": false,
+   "verdict": "мёртв подтверждён"
+  }
+ ],
+ "failures": [],
+ "note": "если импорт найден, файл не мёртв; упоминания без импорта мёртвость не отменяют, но показывают, где о файле помнят. Имя ищется с границами: «SectionI» — префикс «SectionII», подстрочный поиск врёт"
+}

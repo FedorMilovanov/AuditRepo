@@ -1,0 +1,2767 @@
+{
+  "generated": "2026-12-03T03:00:10.760Z",
+  "axeVersion": "4.14.1",
+  "base": "http://localhost:8080",
+  "cities": [
+    "gatchina",
+    "kolpino",
+    "krasnoe-selo",
+    "kronshtadt",
+    "kudrovo",
+    "lomonosov",
+    "murino",
+    "pavlovsk",
+    "peterhof",
+    "pushkin",
+    "sestroretsk",
+    "shushary",
+    "tosno",
+    "vsevolozhsk"
+  ],
+  "runs": [
+    {
+      "theme": "dark",
+      "city": "gatchina",
+      "route": "/prigorody/gatchina/",
+      "violationNodes": 3,
+      "storyViolations": 3,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 143,
+      "violations": [
+        {
+          "target": ".city-story__lead",
+          "inStory": true,
+          "data": {
+            "fgColor": "#2a1d14",
+            "bgColor": "#0e0905",
+            "contrastRatio": 1.21,
+            "fontSize": "13.7pt (18.24px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(2)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(3)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        }
+      ],
+      "story": {
+        "themeAttr": "dark",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(14, 9, 5)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#f0e4d0"
+      }
+    },
+    {
+      "theme": "dark",
+      "city": "kolpino",
+      "route": "/prigorody/kolpino/",
+      "violationNodes": 3,
+      "storyViolations": 3,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 143,
+      "violations": [
+        {
+          "target": ".city-story__lead",
+          "inStory": true,
+          "data": {
+            "fgColor": "#2a1d14",
+            "bgColor": "#0e0905",
+            "contrastRatio": 1.21,
+            "fontSize": "13.7pt (18.24px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(2)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(3)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        }
+      ],
+      "story": {
+        "themeAttr": "dark",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(14, 9, 5)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#f0e4d0"
+      }
+    },
+    {
+      "theme": "dark",
+      "city": "krasnoe-selo",
+      "route": "/prigorody/krasnoe-selo/",
+      "violationNodes": 3,
+      "storyViolations": 3,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 143,
+      "violations": [
+        {
+          "target": ".city-story__lead",
+          "inStory": true,
+          "data": {
+            "fgColor": "#2a1d14",
+            "bgColor": "#0e0905",
+            "contrastRatio": 1.21,
+            "fontSize": "13.7pt (18.24px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(2)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(3)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        }
+      ],
+      "story": {
+        "themeAttr": "dark",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(14, 9, 5)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#f0e4d0"
+      }
+    },
+    {
+      "theme": "dark",
+      "city": "kronshtadt",
+      "route": "/prigorody/kronshtadt/",
+      "violationNodes": 3,
+      "storyViolations": 3,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 142,
+      "violations": [
+        {
+          "target": ".city-story__lead",
+          "inStory": true,
+          "data": {
+            "fgColor": "#2a1d14",
+            "bgColor": "#0e0905",
+            "contrastRatio": 1.21,
+            "fontSize": "13.7pt (18.24px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(2)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(3)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        }
+      ],
+      "story": {
+        "themeAttr": "dark",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(14, 9, 5)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#f0e4d0"
+      }
+    },
+    {
+      "theme": "dark",
+      "city": "kudrovo",
+      "route": "/prigorody/kudrovo/",
+      "violationNodes": 3,
+      "storyViolations": 3,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 141,
+      "violations": [
+        {
+          "target": ".city-story__lead",
+          "inStory": true,
+          "data": {
+            "fgColor": "#2a1d14",
+            "bgColor": "#0e0905",
+            "contrastRatio": 1.21,
+            "fontSize": "13.7pt (18.24px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(2)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(3)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        }
+      ],
+      "story": {
+        "themeAttr": "dark",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(14, 9, 5)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#f0e4d0"
+      }
+    },
+    {
+      "theme": "dark",
+      "city": "lomonosov",
+      "route": "/prigorody/lomonosov/",
+      "violationNodes": 3,
+      "storyViolations": 3,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 141,
+      "violations": [
+        {
+          "target": ".city-story__lead",
+          "inStory": true,
+          "data": {
+            "fgColor": "#2a1d14",
+            "bgColor": "#0e0905",
+            "contrastRatio": 1.21,
+            "fontSize": "13.7pt (18.24px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(2)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(3)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        }
+      ],
+      "story": {
+        "themeAttr": "dark",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(14, 9, 5)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#f0e4d0"
+      }
+    },
+    {
+      "theme": "dark",
+      "city": "murino",
+      "route": "/prigorody/murino/",
+      "violationNodes": 3,
+      "storyViolations": 3,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 139,
+      "violations": [
+        {
+          "target": ".city-story__lead",
+          "inStory": true,
+          "data": {
+            "fgColor": "#2a1d14",
+            "bgColor": "#0e0905",
+            "contrastRatio": 1.21,
+            "fontSize": "13.7pt (18.24px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(2)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(3)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        }
+      ],
+      "story": {
+        "themeAttr": "dark",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(14, 9, 5)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#f0e4d0"
+      }
+    },
+    {
+      "theme": "dark",
+      "city": "pavlovsk",
+      "route": "/prigorody/pavlovsk/",
+      "violationNodes": 3,
+      "storyViolations": 3,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 141,
+      "violations": [
+        {
+          "target": ".city-story__lead",
+          "inStory": true,
+          "data": {
+            "fgColor": "#2a1d14",
+            "bgColor": "#0e0905",
+            "contrastRatio": 1.21,
+            "fontSize": "13.7pt (18.24px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(2)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(3)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        }
+      ],
+      "story": {
+        "themeAttr": "dark",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(14, 9, 5)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#f0e4d0"
+      }
+    },
+    {
+      "theme": "dark",
+      "city": "peterhof",
+      "route": "/prigorody/peterhof/",
+      "violationNodes": 3,
+      "storyViolations": 3,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 141,
+      "violations": [
+        {
+          "target": ".city-story__lead",
+          "inStory": true,
+          "data": {
+            "fgColor": "#2a1d14",
+            "bgColor": "#0e0905",
+            "contrastRatio": 1.21,
+            "fontSize": "13.7pt (18.24px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(2)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(3)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        }
+      ],
+      "story": {
+        "themeAttr": "dark",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(14, 9, 5)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#f0e4d0"
+      }
+    },
+    {
+      "theme": "dark",
+      "city": "pushkin",
+      "route": "/prigorody/pushkin/",
+      "violationNodes": 3,
+      "storyViolations": 3,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 143,
+      "violations": [
+        {
+          "target": ".city-story__lead",
+          "inStory": true,
+          "data": {
+            "fgColor": "#2a1d14",
+            "bgColor": "#0e0905",
+            "contrastRatio": 1.21,
+            "fontSize": "13.7pt (18.24px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(2)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(3)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        }
+      ],
+      "story": {
+        "themeAttr": "dark",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(14, 9, 5)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#f0e4d0"
+      }
+    },
+    {
+      "theme": "dark",
+      "city": "sestroretsk",
+      "route": "/prigorody/sestroretsk/",
+      "violationNodes": 3,
+      "storyViolations": 3,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 141,
+      "violations": [
+        {
+          "target": ".city-story__lead",
+          "inStory": true,
+          "data": {
+            "fgColor": "#2a1d14",
+            "bgColor": "#0e0905",
+            "contrastRatio": 1.21,
+            "fontSize": "13.7pt (18.24px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(2)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(3)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        }
+      ],
+      "story": {
+        "themeAttr": "dark",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(14, 9, 5)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#f0e4d0"
+      }
+    },
+    {
+      "theme": "dark",
+      "city": "shushary",
+      "route": "/prigorody/shushary/",
+      "violationNodes": 3,
+      "storyViolations": 3,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 141,
+      "violations": [
+        {
+          "target": ".city-story__lead",
+          "inStory": true,
+          "data": {
+            "fgColor": "#2a1d14",
+            "bgColor": "#0e0905",
+            "contrastRatio": 1.21,
+            "fontSize": "13.7pt (18.24px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(2)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(3)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        }
+      ],
+      "story": {
+        "themeAttr": "dark",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(14, 9, 5)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#f0e4d0"
+      }
+    },
+    {
+      "theme": "dark",
+      "city": "tosno",
+      "route": "/prigorody/tosno/",
+      "violationNodes": 3,
+      "storyViolations": 3,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 141,
+      "violations": [
+        {
+          "target": ".city-story__lead",
+          "inStory": true,
+          "data": {
+            "fgColor": "#2a1d14",
+            "bgColor": "#0e0905",
+            "contrastRatio": 1.21,
+            "fontSize": "13.7pt (18.24px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(2)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(3)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        }
+      ],
+      "story": {
+        "themeAttr": "dark",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(14, 9, 5)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#f0e4d0"
+      }
+    },
+    {
+      "theme": "dark",
+      "city": "vsevolozhsk",
+      "route": "/prigorody/vsevolozhsk/",
+      "violationNodes": 3,
+      "storyViolations": 3,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 141,
+      "violations": [
+        {
+          "target": ".city-story__lead",
+          "inStory": true,
+          "data": {
+            "fgColor": "#2a1d14",
+            "bgColor": "#0e0905",
+            "contrastRatio": 1.21,
+            "fontSize": "13.7pt (18.24px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(2)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        },
+        {
+          "target": ".city-story__text > p:nth-child(3)",
+          "inStory": true,
+          "data": {
+            "fgColor": "#5b4636",
+            "bgColor": "#0e0905",
+            "contrastRatio": 2.23,
+            "fontSize": "12.0pt (16px)",
+            "fontWeight": "normal",
+            "messageKey": null,
+            "expectedContrastRatio": "4.5:1"
+          }
+        }
+      ],
+      "story": {
+        "themeAttr": "dark",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(14, 9, 5)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(14, 9, 5)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#f0e4d0"
+      }
+    },
+    {
+      "theme": "light",
+      "city": "gatchina",
+      "route": "/prigorody/gatchina/",
+      "violationNodes": 0,
+      "storyViolations": 0,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 123,
+      "violations": [],
+      "story": {
+        "themeAttr": "light",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(245, 240, 232)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#3d2b1f"
+      }
+    },
+    {
+      "theme": "light",
+      "city": "kolpino",
+      "route": "/prigorody/kolpino/",
+      "violationNodes": 0,
+      "storyViolations": 0,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 123,
+      "violations": [],
+      "story": {
+        "themeAttr": "light",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(245, 240, 232)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#3d2b1f"
+      }
+    },
+    {
+      "theme": "light",
+      "city": "krasnoe-selo",
+      "route": "/prigorody/krasnoe-selo/",
+      "violationNodes": 0,
+      "storyViolations": 0,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 123,
+      "violations": [],
+      "story": {
+        "themeAttr": "light",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(245, 240, 232)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#3d2b1f"
+      }
+    },
+    {
+      "theme": "light",
+      "city": "kronshtadt",
+      "route": "/prigorody/kronshtadt/",
+      "violationNodes": 0,
+      "storyViolations": 0,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 124,
+      "violations": [],
+      "story": {
+        "themeAttr": "light",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(245, 240, 232)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#3d2b1f"
+      }
+    },
+    {
+      "theme": "light",
+      "city": "kudrovo",
+      "route": "/prigorody/kudrovo/",
+      "violationNodes": 0,
+      "storyViolations": 0,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 123,
+      "violations": [],
+      "story": {
+        "themeAttr": "light",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(245, 240, 232)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#3d2b1f"
+      }
+    },
+    {
+      "theme": "light",
+      "city": "lomonosov",
+      "route": "/prigorody/lomonosov/",
+      "violationNodes": 0,
+      "storyViolations": 0,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 123,
+      "violations": [],
+      "story": {
+        "themeAttr": "light",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(245, 240, 232)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#3d2b1f"
+      }
+    },
+    {
+      "theme": "light",
+      "city": "murino",
+      "route": "/prigorody/murino/",
+      "violationNodes": 0,
+      "storyViolations": 0,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 123,
+      "violations": [],
+      "story": {
+        "themeAttr": "light",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(245, 240, 232)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#3d2b1f"
+      }
+    },
+    {
+      "theme": "light",
+      "city": "pavlovsk",
+      "route": "/prigorody/pavlovsk/",
+      "violationNodes": 0,
+      "storyViolations": 0,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 123,
+      "violations": [],
+      "story": {
+        "themeAttr": "light",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(245, 240, 232)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#3d2b1f"
+      }
+    },
+    {
+      "theme": "light",
+      "city": "peterhof",
+      "route": "/prigorody/peterhof/",
+      "violationNodes": 0,
+      "storyViolations": 0,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 123,
+      "violations": [],
+      "story": {
+        "themeAttr": "light",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(245, 240, 232)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#3d2b1f"
+      }
+    },
+    {
+      "theme": "light",
+      "city": "pushkin",
+      "route": "/prigorody/pushkin/",
+      "violationNodes": 0,
+      "storyViolations": 0,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 123,
+      "violations": [],
+      "story": {
+        "themeAttr": "light",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(245, 240, 232)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#3d2b1f"
+      }
+    },
+    {
+      "theme": "light",
+      "city": "sestroretsk",
+      "route": "/prigorody/sestroretsk/",
+      "violationNodes": 0,
+      "storyViolations": 0,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 123,
+      "violations": [],
+      "story": {
+        "themeAttr": "light",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(245, 240, 232)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#3d2b1f"
+      }
+    },
+    {
+      "theme": "light",
+      "city": "shushary",
+      "route": "/prigorody/shushary/",
+      "violationNodes": 0,
+      "storyViolations": 0,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 123,
+      "violations": [],
+      "story": {
+        "themeAttr": "light",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(245, 240, 232)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#3d2b1f"
+      }
+    },
+    {
+      "theme": "light",
+      "city": "tosno",
+      "route": "/prigorody/tosno/",
+      "violationNodes": 0,
+      "storyViolations": 0,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 123,
+      "violations": [],
+      "story": {
+        "themeAttr": "light",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(245, 240, 232)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#3d2b1f"
+      }
+    },
+    {
+      "theme": "light",
+      "city": "vsevolozhsk",
+      "route": "/prigorody/vsevolozhsk/",
+      "violationNodes": 0,
+      "storyViolations": 0,
+      "nonStoryViolations": 0,
+      "incompleteNodes": 123,
+      "violations": [],
+      "story": {
+        "themeAttr": "light",
+        "hasStoryBlock": true,
+        "leadCount": 1,
+        "paraCount": 3,
+        "lead": {
+          "color": "rgb(42, 29, 20)",
+          "opacity": "1",
+          "fontSize": "18.24px",
+          "visible": true,
+          "cls": "city-story__lead",
+          "mmInk": null,
+          "mmInkSoft": null
+        },
+        "leadBg": {
+          "from": "BODY.prigorody-page",
+          "bg": "rgb(245, 240, 232)"
+        },
+        "paras": [
+          {
+            "info": {
+              "color": "rgb(42, 29, 20)",
+              "opacity": "1",
+              "fontSize": "18.24px",
+              "visible": true,
+              "cls": "city-story__lead",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          },
+          {
+            "info": {
+              "color": "rgb(91, 70, 54)",
+              "opacity": "1",
+              "fontSize": "16px",
+              "visible": true,
+              "cls": "",
+              "mmInk": null,
+              "mmInkSoft": null
+            },
+            "bg": {
+              "from": "BODY.prigorody-page",
+              "bg": "rgb(245, 240, 232)"
+            }
+          }
+        ],
+        "mobileMenuPresent": true,
+        "mmInkOnMobileMenu": "#3d2b1f"
+      }
+    }
+  ]
+}

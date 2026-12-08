@@ -1,0 +1,473 @@
+{
+ "probe": "wave20-handoff-extra",
+ "anchor": "025b9b24",
+ "viewport": "390x844",
+ "method": "real wheel + real mouse clicks + real keyboard only; window.open intercepted; leadHandoff wrapped; dataLayer tail dumped to name the analytics event",
+ "scenarios": {
+  "h5_compactTier": {
+   "consent": "granted",
+   "commentLen": 340,
+   "products": [
+    "biscuit",
+    "cake3d",
+    "bento"
+   ],
+   "consentAtLoad": {
+    "stored": "granted",
+    "api": [
+     "open",
+     "close",
+     "getChoice",
+     "grant",
+     "deny",
+     "goal",
+     "leadHandoff",
+     "__hooked"
+    ],
+    "state": null,
+    "dialogVisible": {
+     "vis": "hidden",
+     "op": "0",
+     "h": 0
+    }
+   },
+   "dataLayerAtLoad": [
+    "{\"0\":\"consent\",\"1\":\"default\",\"2\":{\"analytics_storage\":\"granted\",\"ad_storage\":\"denied\",\"ad_user_data\":\"denied\",\"ad_personalization\":\"denied\"}}",
+    "{\"0\":\"js\",\"1\":\"2026-12-03T14:29:50.509Z\"}",
+    "{\"0\":\"config\",\"1\":\"G-94ZZ5B8YNY\",\"2\":{\"transport_type\":\"beacon\",\"allow_google_signals\":false,\"allow_ad_personalization_signals\":false}}"
+   ],
+   "wheel": {
+    "steps": 10,
+    "ok": true
+   },
+   "cardbiscuit": {
+    "sel": "#calcType .calc-opt[data-type=\"biscuit\"]",
+    "note": "select biscuit + reveal the dock",
+    "found": true,
+    "rect": [
+     60,
+     547,
+     131,
+     116.4
+    ],
+    "scanned": 25,
+    "hittable": 25,
+    "point": {
+     "x": 82,
+     "y": 567,
+     "self": true,
+     "top": "DIV.calc-opt calc-type"
+    },
+    "blockers": [],
+    "clicked": true,
+    "how": "in-view",
+    "clicks": 1,
+    "trusted": true,
+    "targets": [
+     "DIV.calc-opt calc-type-card se"
+    ]
+   },
+   "barbiscuit": {
+    "sel": "#calcCollapsedBar",
+    "note": "toggleCalcPanel()",
+    "found": true,
+    "rect": [
+     12,
+     707,
+     366,
+     94
+    ],
+    "scanned": 25,
+    "hittable": 20,
+    "point": {
+     "x": 73,
+     "y": 722,
+     "self": true,
+     "top": "calcCollapsedBar"
+    },
+    "blockers": [
+     "A.mc-btn",
+     "A.mc-btn mc-active",
+     "BUTTON.mc-btn mc-btn--ord",
+     "mcMoreBtn"
+    ],
+    "clicked": true,
+    "how": "skipped-fixed",
+    "clicks": 1,
+    "trusted": true,
+    "targets": [
+     "calcCollapsedBar"
+    ]
+   },
+   "addbiscuit": {
+    "sel": ".calc-add-btn",
+    "note": "add biscuit to the cart",
+    "found": true,
+    "rect": [
+     30,
+     707,
+     266,
+     50
+    ],
+    "scanned": 25,
+    "hittable": 25,
+    "point": {
+     "x": 74,
+     "y": 715,
+     "self": true,
+     "top": "BUTTON.calc-add-btn"
+    },
+    "blockers": [],
+    "clicked": true,
+    "how": "skipped-fixed",
+    "clicks": 1,
+    "trusted": true,
+    "targets": [
+     "BUTTON.calc-add-btn"
+    ]
+   },
+   "badgebiscuit": {
+    "badge": "1",
+    "weight": "2 кг",
+    "qty": "1 шт",
+    "result": "5 600 ₽"
+   },
+   "cardcake3d": {
+    "sel": "#calcType .calc-opt[data-type=\"cake3d\"]",
+    "note": "select cake3d",
+    "found": true,
+    "rect": [
+     199,
+     122,
+     131,
+     116.4
+    ],
+    "scanned": 25,
+    "hittable": 0,
+    "point": null,
+    "blockers": [
+     "calcPanelBackdrop"
+    ],
+    "clicked": false,
+    "how": "real-wheel"
+   },
+   "barcake3d": {
+    "sel": "#calcCollapsedBar",
+    "note": "toggleCalcPanel()",
+    "found": true,
+    "rect": [
+     12,
+     455,
+     366,
+     94
+    ],
+    "scanned": 25,
+    "hittable": 25,
+    "point": {
+     "x": 73,
+     "y": 471,
+     "self": true,
+     "top": "calcCollapsedBar"
+    },
+    "blockers": [],
+    "clicked": true,
+    "how": "in-view",
+    "clicks": 1,
+    "trusted": true,
+    "targets": [
+     "calcCollapsedBar"
+    ]
+   },
+   "addcake3d": {
+    "sel": ".calc-add-btn",
+    "note": "add cake3d to the cart",
+    "found": true,
+    "rect": [
+     30,
+     830,
+     266,
+     50
+    ],
+    "scanned": 5,
+    "hittable": 0,
+    "point": null,
+    "blockers": [
+     "fillDescPanel"
+    ],
+    "clicked": false,
+    "how": "skipped-fixed"
+   },
+   "badgecake3d": {
+    "badge": "1",
+    "weight": "2 кг",
+    "qty": "1 шт",
+    "result": "5 600 ₽"
+   },
+   "cardbento": {
+    "sel": "#calcType .calc-opt[data-type=\"bento\"]",
+    "note": "select bento",
+    "found": true,
+    "rect": [
+     199,
+     122,
+     131,
+     116.4
+    ],
+    "scanned": 25,
+    "hittable": 25,
+    "point": {
+     "x": 221,
+     "y": 142,
+     "self": true,
+     "top": "DIV.calc-opt calc-type"
+    },
+    "blockers": [],
+    "clicked": true,
+    "how": "real-wheel",
+    "clicks": 1,
+    "trusted": true,
+    "targets": [
+     "DIV.calc-opt calc-type-card"
+    ]
+   },
+   "barbento": {
+    "sel": "#calcCollapsedBar",
+    "note": "toggleCalcPanel()",
+    "found": true,
+    "rect": [
+     12,
+     704,
+     366,
+     94
+    ],
+    "scanned": 25,
+    "hittable": 20,
+    "point": {
+     "x": 73,
+     "y": 720,
+     "self": true,
+     "top": "calcCollapsedBar"
+    },
+    "blockers": [
+     "A.mc-btn",
+     "A.mc-btn mc-active",
+     "BUTTON.mc-btn mc-btn--ord",
+     "mcMoreBtn"
+    ],
+    "clicked": true,
+    "how": "skipped-fixed",
+    "clicks": 1,
+    "trusted": true,
+    "targets": [
+     "calcCollapsedBar"
+    ]
+   },
+   "addbento": {
+    "sel": ".calc-add-btn",
+    "note": "add bento to the cart",
+    "found": true,
+    "rect": [
+     30,
+     707,
+     266,
+     50
+    ],
+    "scanned": 25,
+    "hittable": 25,
+    "point": {
+     "x": 74,
+     "y": 715,
+     "self": true,
+     "top": "BUTTON.calc-add-btn"
+    },
+    "blockers": [],
+    "clicked": true,
+    "how": "skipped-fixed",
+    "clicks": 1,
+    "trusted": true,
+    "targets": [
+     "BUTTON.calc-add-btn"
+    ]
+   },
+   "badgebento": {
+    "badge": "2",
+    "weight": "2 кг",
+    "qty": "1 шт",
+    "result": "~ 1 600 ₽"
+   },
+   "clickDockCart": {
+    "sel": "#mcNav .mc-btn--order",
+    "note": "open the cart from the dock",
+    "found": true,
+    "rect": [
+     159,
+     782,
+     71.2,
+     48
+    ],
+    "scanned": 25,
+    "hittable": 25,
+    "point": {
+     "x": 171,
+     "y": 790,
+     "self": true,
+     "top": "BUTTON.mc-btn mc-btn--ord"
+    },
+    "blockers": [],
+    "clicked": true,
+    "how": "skipped-fixed",
+    "clicks": 1,
+    "trusted": true,
+    "targets": [
+     "BUTTON.mc-btn mc-btn--order"
+    ]
+   },
+   "drawer": {
+    "itemCount": 2,
+    "lines": [
+     {
+      "name": "Бисквитный торт",
+      "qty": "2 кг",
+      "line": "5 600 ₽"
+     },
+     {
+      "name": "Бенто торт",
+      "qty": "1 шт.",
+      "line": "1 600 ₽"
+     }
+    ],
+    "total": "7 200 ₽"
+   },
+   "clickCheckout": {
+    "sel": "#cartStep1Footer button",
+    "note": "goToFormStep()",
+    "found": true,
+    "rect": [
+     20,
+     749,
+     350,
+     50
+    ],
+    "scanned": 25,
+    "hittable": 25,
+    "point": {
+     "x": 79,
+     "y": 757,
+     "self": true,
+     "top": "BUTTON."
+    },
+    "blockers": [],
+    "clicked": true,
+    "how": "skipped-fixed",
+    "clicks": 1,
+    "trusted": true,
+    "targets": [
+     "BUTTON."
+    ]
+   },
+   "fields": {
+    "name": 12,
+    "phone": 12,
+    "date": "2026-12-20",
+    "comment": 340
+   },
+   "btnWAGeo": {
+    "found": true,
+    "rect": [
+     20,
+     591,
+     350,
+     54
+    ],
+    "scanned": 25,
+    "hittable": 25,
+    "point": {
+     "x": 78,
+     "y": 600,
+     "self": true,
+     "top": "btnWA"
+    },
+    "blockers": []
+   },
+   "dataLayerBeforeClick": [
+    "{\"0\":\"js\",\"1\":\"2026-12-03T14:29:50.509Z\"}",
+    "{\"0\":\"config\",\"1\":\"G-94ZZ5B8YNY\",\"2\":{\"transport_type\":\"beacon\",\"allow_google_signals\":false,\"allow_ad_personalization_signals\":false}}",
+    "{\"0\":\"event\",\"1\":\"web_vital_lcp\",\"2\":{\"lcp_ms\":156,\"lcp_page\":\"home\",\"lcp_element\":\"other\",\"lcp_consent\":\"previously_granted\",\"lcp_release\":\"unverified\",\"lcp_viewport\":\"n"
+   ],
+   "clickWA": {
+    "sel": "#btnWA",
+    "note": "the visible footer WhatsApp button",
+    "found": true,
+    "rect": [
+     20,
+     591,
+     350,
+     54
+    ],
+    "scanned": 25,
+    "hittable": 25,
+    "point": {
+     "x": 78,
+     "y": 600,
+     "self": true,
+     "top": "btnWA"
+    },
+    "blockers": [],
+    "clicked": true,
+    "how": "in-view",
+    "clicks": 1,
+    "trusted": true,
+    "targets": [
+     "btnWA"
+    ]
+   },
+   "afterWA": {
+    "opened": [
+     {
+      "len": 4049,
+      "mode": "success",
+      "host": "https://wa.me/79119038886",
+      "textLen": 793,
+      "textHead": "Привет! Хочу сделать заказ 🎂\n\n• Бисквитный торт — 2 кг (от 2 800 ₽/кг)\n  десерт: базовый ",
+      "trimmed": false
+     }
+    ],
+    "leads": [
+     {
+      "channel": "whatsapp",
+      "source": "cart",
+      "consent": "granted",
+      "dataLayer": 5
+     }
+    ],
+    "toasts": [],
+    "dataLayer": 6,
+    "steps": [
+     "cart-step done",
+     "cart-step done",
+     "cart-step active"
+    ],
+    "drawerOpen": true,
+    "panel": false,
+    "panelText": null,
+    "panelInView": false,
+    "recoveryLen": null,
+    "recoveryHead": null,
+    "bareLink": null,
+    "bareLinkHasQuery": null,
+    "toastNow": "",
+    "consent": "granted",
+    "cartQty": "2 кг"
+   },
+   "dataLayerAfterWA": [
+    "{\"0\":\"event\",\"1\":\"web_vital_lcp\",\"2\":{\"lcp_ms\":156,\"lcp_page\":\"home\",\"lcp_element\":\"other\",\"lcp_consent\":\"previously_granted\",\"lcp_release\":\"unverified\",\"lcp_viewport\":\"n",
+    "{\"0\":\"event\",\"1\":\"lp_wa_click\",\"2\":{\"path\":\"/\",\"lead_channel\":\"whatsapp\"}}",
+    "{\"0\":\"event\",\"1\":\"generate_lead\",\"2\":{\"path\":\"/\",\"lead_channel\":\"whatsapp\",\"lead_source\":\"cart\"}}"
+   ],
+   "clipboard": {
+    "len": 0,
+    "head": ""
+   }
+  }
+ }
+}

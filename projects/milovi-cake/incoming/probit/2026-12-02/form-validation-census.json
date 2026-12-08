@@ -1,0 +1,39 @@
+{
+ "anchor": "Milovi_Cake@025b9b24 (live)",
+ "surface": "homepage lead form (#fname/#fphone/#fcomment -> WhatsApp) and the cart step-2 form (#cname/#cphone/#cdate/#ccomment)",
+ "check": "phone.replace(/\\D/g,'').length < 11  (main.js:1146 homepage, main.js:839 cart)",
+ "runtimeProbe": {
+  "method": "Chromium 158 via playwright-core, gzip mirror :8081, 390x844; window.open stubbed to capture the wa.me URL",
+  "accepted": [
+   "89119038886 (11)",
+   "79119038886 (11)",
+   "891190388861 (12)",
+   "12345678901 (11)",
+   "00000000000 (11)",
+   "11111111111 (11)",
+   "+7 911 903 88 86 (11)",
+   "+7 (911) 903-88-86 (11)",
+   "+7-911-903-88-86 (11)",
+   "8 (911) 903-88-86 (11)",
+   "8 911 903 88 86 (11)",
+   "+79119038886 (11)",
+   "+1 415 555 0100 (11)"
+  ],
+  "rejected": [
+   "8911903888 (10)",
+   "9119038886 (10)",
+   "911 903 88 86 (10)",
+   "12345 (5)",
+   "11 (2)",
+   "abc (0)",
+   ""
+  ]
+ },
+ "consequence": "The only rule is 'at least 11 digits'. A mobile number typed without the trunk prefix (10 digits, the most common way to write it) is refused with the message 'Введите корректный номер телефона' — i.e. a correct number is called incorrect — while impossible numbers pass.",
+ "notClaimed": [
+  "No order is lost: the fallback handoff renders the full text with a copy button when the wa.me URL is too long.",
+  "The form has no server side, so an invalid number is not a billing or data-integrity risk; nothing is stored.",
+  "Not the same as CINNABAR-MC-HANDOFF-LONG-001 (that is about long-message handoff behaviour, not validation)."
+ ],
+ "suggestedFix": "Accept 10-11 digits (normalise to 7XXXXXXXXXX), reject repeated-digit and non-RU country codes only where the business actually cannot serve them, and move the rule to one shared validator instead of two copies."
+}

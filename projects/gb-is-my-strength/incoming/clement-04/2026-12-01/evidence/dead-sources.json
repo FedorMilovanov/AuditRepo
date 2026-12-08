@@ -1,0 +1,495 @@
+{
+ "product_ref": "4d7e4ee2",
+ "mdx_total": 70,
+ "astro_total": 625,
+ "dead_mdx": [
+  {
+   "file": "src/content/articles/chto-bibliya-nazyvaet-serdcem.mdx",
+   "bytes": 44511
+  },
+  {
+   "file": "src/content/articles/dva-sezda-1884.mdx",
+   "bytes": 14314
+  },
+  {
+   "file": "src/content/articles/dzhon-gill-chast-1-chelovek.mdx",
+   "bytes": 1218
+  },
+  {
+   "file": "src/content/articles/dzhon-gill-chast-2-uchenyi.mdx",
+   "bytes": 1222
+  },
+  {
+   "file": "src/content/articles/dzhon-gill-chast-3-nasledie.mdx",
+   "bytes": 1234
+  },
+  {
+   "file": "src/content/articles/dzhon-gill-chast-4-ekzeget.mdx",
+   "bytes": 1340
+  },
+  {
+   "file": "src/content/articles/dzhon-gill-istoricheskiy-kontekst.mdx",
+   "bytes": 1324
+  },
+  {
+   "file": "src/content/articles/dzhon-gill-spravochnik.mdx",
+   "bytes": 1180
+  },
+  {
+   "file": "src/content/articles/goneniya-i-sovest.mdx",
+   "bytes": 28672
+  },
+  {
+   "file": "src/content/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki.mdx",
+   "bytes": 136415
+  },
+  {
+   "file": "src/content/articles/iniciativnaya-gruppa.mdx",
+   "bytes": 32350
+  },
+  {
+   "file": "src/content/articles/kak-hranit-serdce.mdx",
+   "bytes": 25632
+  },
+  {
+   "file": "src/content/articles/kak-menyaetsya-serdce.mdx",
+   "bytes": 27981
+  },
+  {
+   "file": "src/content/articles/kod-da-vinchi.mdx",
+   "bytes": 87797
+  },
+  {
+   "file": "src/content/articles/krajne-li-isporcheno-serdce.mdx",
+   "bytes": 124158
+  },
+  {
+   "file": "src/content/articles/myslennaya-zhizn-serdca.mdx",
+   "bytes": 31137
+  },
+  {
+   "file": "src/content/articles/noch-na-kure.mdx",
+   "bytes": 16707
+  },
+  {
+   "file": "src/content/articles/novoe-serdce.mdx",
+   "bytes": 38663
+  },
+  {
+   "file": "src/content/articles/osvobozhdennoe-serdce.mdx",
+   "bytes": 23104
+  },
+  {
+   "file": "src/content/articles/peterburgskaya-liniya.mdx",
+   "bytes": 26772
+  },
+  {
+   "file": "src/content/articles/podpolnaya-pechat.mdx",
+   "bytes": 30148
+  },
+  {
+   "file": "src/content/articles/religioznoe-serdce.mdx",
+   "bytes": 23690
+  },
+  {
+   "file": "src/content/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy.mdx",
+   "bytes": 53145
+  },
+  {
+   "file": "src/content/articles/serdce-hrista-k-nemoshchnym.mdx",
+   "bytes": 70601
+  },
+  {
+   "file": "src/content/articles/serdce-i-duh.mdx",
+   "bytes": 51272
+  },
+  {
+   "file": "src/content/articles/serdce-i-iskushenie.mdx",
+   "bytes": 29054
+  },
+  {
+   "file": "src/content/articles/serdce-i-sokrovishche.mdx",
+   "bytes": 24602
+  },
+  {
+   "file": "src/content/articles/serdce-i-telo.mdx",
+   "bytes": 26376
+  },
+  {
+   "file": "src/content/articles/serdce-i-yazyk.mdx",
+   "bytes": 29838
+  },
+  {
+   "file": "src/content/articles/serdce-ne-v-odinochku.mdx",
+   "bytes": 26316
+  },
+  {
+   "file": "src/content/articles/serdce-pod-skorbyu.mdx",
+   "bytes": 26857
+  },
+  {
+   "file": "src/content/articles/serdce-spravochnik.mdx",
+   "bytes": 26442
+  },
+  {
+   "file": "src/content/articles/skrytye-idoly-serdca.mdx",
+   "bytes": 30043
+  },
+  {
+   "file": "src/content/articles/sovest-vnutrenniy-sud.mdx",
+   "bytes": 37249
+  },
+  {
+   "file": "src/content/articles/sovetskaya-noch.mdx",
+   "bytes": 27937
+  },
+  {
+   "file": "src/content/articles/spravochnik.mdx",
+   "bytes": 35903
+  },
+  {
+   "file": "src/content/articles/starye-dorozhki-serdca.mdx",
+   "bytes": 35043
+  },
+  {
+   "file": "src/content/articles/strah-bozhij-rabskij-ili-synovnij.mdx",
+   "bytes": 21556
+  },
+  {
+   "file": "src/content/articles/svoboda-vo-hriste.mdx",
+   "bytes": 23150
+  },
+  {
+   "file": "src/content/articles/tma-na-serdce.mdx",
+   "bytes": 30773
+  },
+  {
+   "file": "src/content/articles/vsehib-1944.mdx",
+   "bytes": 25196
+  },
+  {
+   "file": "src/content/articles/yuzhnaya-shtunda.mdx",
+   "bytes": 12883
+  }
+ ],
+ "dead_mdx_count": 42,
+ "dead_components": [
+  {
+   "file": "src/components/article-pilots/_shared/HeartLeatherRibbon.astro",
+   "bytes": 4618
+  },
+  {
+   "file": "src/components/baptisty-rossii/BaptistyRossiiBody.astro",
+   "bytes": 22286
+  },
+  {
+   "file": "src/components/home/HomeAboutSection.astro",
+   "bytes": 1242
+  },
+  {
+   "file": "src/components/home/HomeAccuracyBlock.astro",
+   "bytes": 2027
+  },
+  {
+   "file": "src/components/home/HomeFooter.astro",
+   "bytes": 256
+  },
+  {
+   "file": "src/components/home/HomeHeroSection.astro",
+   "bytes": 5364
+  },
+  {
+   "file": "src/components/home/HomeQuoteSection.astro",
+   "bytes": 3061
+  },
+  {
+   "file": "src/components/journal/JournalDataFigure.astro",
+   "bytes": 975
+  },
+  {
+   "file": "src/components/journal/editorial/JournalDocumentExhibit.astro",
+   "bytes": 7660
+  },
+  {
+   "file": "src/components/nagornaya/chast-1/NagornayaChast1SectionI.astro",
+   "bytes": 13431
+  },
+  {
+   "file": "src/components/nagornaya/chast-1/NagornayaChast1SectionII.astro",
+   "bytes": 8553
+  },
+  {
+   "file": "src/components/nagornaya/chast-1/NagornayaChast1SectionIII.astro",
+   "bytes": 4020
+  },
+  {
+   "file": "src/components/nagornaya/chast-1/NagornayaChast1SectionIV.astro",
+   "bytes": 8913
+  },
+  {
+   "file": "src/components/nagornaya/chast-1/NagornayaChast1SectionIX.astro",
+   "bytes": 4250
+  },
+  {
+   "file": "src/components/nagornaya/chast-1/NagornayaChast1SectionQuiz.astro",
+   "bytes": 446
+  },
+  {
+   "file": "src/components/nagornaya/chast-1/NagornayaChast1SectionSummary.astro",
+   "bytes": 6600
+  },
+  {
+   "file": "src/components/nagornaya/chast-1/NagornayaChast1SectionV.astro",
+   "bytes": 3591
+  },
+  {
+   "file": "src/components/nagornaya/chast-1/NagornayaChast1SectionVI.astro",
+   "bytes": 7989
+  },
+  {
+   "file": "src/components/nagornaya/chast-1/NagornayaChast1SectionVII.astro",
+   "bytes": 8846
+  },
+  {
+   "file": "src/components/nagornaya/chast-1/NagornayaChast1SectionVIII.astro",
+   "bytes": 4112
+  },
+  {
+   "file": "src/components/nagornaya/chast-1/NagornayaChast1SectionX.astro",
+   "bytes": 18358
+  },
+  {
+   "file": "src/components/nagornaya/chast-2/NagornayaChast2SectionI.astro",
+   "bytes": 6911
+  },
+  {
+   "file": "src/components/nagornaya/chast-2/NagornayaChast2SectionII.astro",
+   "bytes": 6243
+  },
+  {
+   "file": "src/components/nagornaya/chast-2/NagornayaChast2SectionIII.astro",
+   "bytes": 6935
+  },
+  {
+   "file": "src/components/nagornaya/chast-2/NagornayaChast2SectionIV.astro",
+   "bytes": 4352
+  },
+  {
+   "file": "src/components/nagornaya/chast-2/NagornayaChast2SectionIX.astro",
+   "bytes": 4280
+  },
+  {
+   "file": "src/components/nagornaya/chast-2/NagornayaChast2SectionQuiz.astro",
+   "bytes": 462
+  },
+  {
+   "file": "src/components/nagornaya/chast-2/NagornayaChast2SectionSummary.astro",
+   "bytes": 6932
+  },
+  {
+   "file": "src/components/nagornaya/chast-2/NagornayaChast2SectionV.astro",
+   "bytes": 5368
+  },
+  {
+   "file": "src/components/nagornaya/chast-2/NagornayaChast2SectionVI.astro",
+   "bytes": 4380
+  },
+  {
+   "file": "src/components/nagornaya/chast-2/NagornayaChast2SectionVII.astro",
+   "bytes": 2383
+  },
+  {
+   "file": "src/components/nagornaya/chast-2/NagornayaChast2SectionVIII.astro",
+   "bytes": 4423
+  },
+  {
+   "file": "src/components/nagornaya/chast-2/NagornayaChast2SectionX.astro",
+   "bytes": 8961
+  },
+  {
+   "file": "src/components/nagornaya/chast-3/NagornayaChast3SectionI.astro",
+   "bytes": 5480
+  },
+  {
+   "file": "src/components/nagornaya/chast-3/NagornayaChast3SectionII.astro",
+   "bytes": 14444
+  },
+  {
+   "file": "src/components/nagornaya/chast-3/NagornayaChast3SectionIII.astro",
+   "bytes": 4618
+  },
+  {
+   "file": "src/components/nagornaya/chast-3/NagornayaChast3SectionIV.astro",
+   "bytes": 2680
+  },
+  {
+   "file": "src/components/nagornaya/chast-3/NagornayaChast3SectionIX.astro",
+   "bytes": 2432
+  },
+  {
+   "file": "src/components/nagornaya/chast-3/NagornayaChast3SectionQuiz.astro",
+   "bytes": 462
+  },
+  {
+   "file": "src/components/nagornaya/chast-3/NagornayaChast3SectionSummary.astro",
+   "bytes": 7087
+  },
+  {
+   "file": "src/components/nagornaya/chast-3/NagornayaChast3SectionV.astro",
+   "bytes": 2649
+  },
+  {
+   "file": "src/components/nagornaya/chast-3/NagornayaChast3SectionVI.astro",
+   "bytes": 4765
+  },
+  {
+   "file": "src/components/nagornaya/chast-3/NagornayaChast3SectionVII.astro",
+   "bytes": 4350
+  },
+  {
+   "file": "src/components/nagornaya/chast-3/NagornayaChast3SectionVIII.astro",
+   "bytes": 4615
+  },
+  {
+   "file": "src/components/nagornaya/chast-3/NagornayaChast3SectionX.astro",
+   "bytes": 19379
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionI.astro",
+   "bytes": 14551
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionII.astro",
+   "bytes": 6684
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionIII.astro",
+   "bytes": 12399
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionIV.astro",
+   "bytes": 6674
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionIX.astro",
+   "bytes": 5536
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionQuiz.astro",
+   "bytes": 462
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionSummary.astro",
+   "bytes": 5946
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionV.astro",
+   "bytes": 8395
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionVI.astro",
+   "bytes": 6086
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionVII.astro",
+   "bytes": 4390
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionVIII.astro",
+   "bytes": 11931
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionX.astro",
+   "bytes": 12006
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionXI.astro",
+   "bytes": 4489
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionXII.astro",
+   "bytes": 4649
+  },
+  {
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionXIII.astro",
+   "bytes": 6211
+  },
+  {
+   "file": "src/components/nagornaya/chast-5/NagornayaChast5SectionI.astro",
+   "bytes": 6595
+  },
+  {
+   "file": "src/components/nagornaya/chast-5/NagornayaChast5SectionII.astro",
+   "bytes": 8530
+  },
+  {
+   "file": "src/components/nagornaya/chast-5/NagornayaChast5SectionIII.astro",
+   "bytes": 13977
+  },
+  {
+   "file": "src/components/nagornaya/chast-5/NagornayaChast5SectionIV.astro",
+   "bytes": 8082
+  },
+  {
+   "file": "src/components/nagornaya/chast-5/NagornayaChast5SectionIX.astro",
+   "bytes": 3964
+  },
+  {
+   "file": "src/components/nagornaya/chast-5/NagornayaChast5SectionQuiz.astro",
+   "bytes": 462
+  },
+  {
+   "file": "src/components/nagornaya/chast-5/NagornayaChast5SectionSummary.astro",
+   "bytes": 6420
+  },
+  {
+   "file": "src/components/nagornaya/chast-5/NagornayaChast5SectionV.astro",
+   "bytes": 6137
+  },
+  {
+   "file": "src/components/nagornaya/chast-5/NagornayaChast5SectionVI.astro",
+   "bytes": 6517
+  },
+  {
+   "file": "src/components/nagornaya/chast-5/NagornayaChast5SectionVII.astro",
+   "bytes": 10601
+  },
+  {
+   "file": "src/components/nagornaya/chast-5/NagornayaChast5SectionVIII.astro",
+   "bytes": 4040
+  },
+  {
+   "file": "src/components/nagornaya/chast-5/NagornayaChast5SectionX.astro",
+   "bytes": 24986
+  },
+  {
+   "file": "src/components/nagornaya/seriya/NagornayaSeriyaMainShell.astro",
+   "bytes": 15077
+  },
+  {
+   "file": "src/components/nagornaya/seriya/NagornayaSeriyaPageChrome.astro",
+   "bytes": 3162
+  },
+  {
+   "file": "src/components/nagornaya/seriya/NagornayaSeriyaPageFooter.astro",
+   "bytes": 1683
+  },
+  {
+   "file": "src/components/ui/floating-cluster/ClusterButton.astro",
+   "bytes": 730
+  },
+  {
+   "file": "src/components/ui/premium-controls/PremiumControlAnchor.astro",
+   "bytes": 985
+  },
+  {
+   "file": "src/layouts/SeriesArticleLayout.astro",
+   "bytes": 14282
+  }
+ ],
+ "dead_components_count": 78,
+ "dead_bytes": 1881633,
+ "dynamic_routes": [],
+ "rule": "нет динамических маршрутов; getCollection не рендерит контент; компонент жив, только если достижим от src/pages по импортам",
+ "risk": "правки в мёртвом исходнике не доходят до читателя: именно так 13 маркеров C4-01 остались в `spravochnik.mdx`, который никто не читает"
+}

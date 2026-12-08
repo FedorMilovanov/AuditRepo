@@ -1,0 +1,345 @@
+{
+ "baseUrl": "http://127.0.0.1:8765",
+ "routeSet": "legacy",
+ "startedAt": "2026-12-02T14:38:04.352Z",
+ "nagornaya": [
+  {
+   "route": "/nagornaya/index.html",
+   "http": 200,
+   "menuBtn": true,
+   "title": "Нагорная проповедь — серия из 5 статей | Господь Бог",
+   "bodyClass": "nagornaya-page bg-stone-100 text-stone-900 antialiased has-bottom-bar",
+   "normal": {
+    "w": 36,
+    "h": 30,
+    "darkPixels": 902,
+    "barBg": "rgb(255, 255, 255)",
+    "border": "0px rgb(229, 231, 235)",
+    "visible": true
+   },
+   "forced": {
+    "w": 38,
+    "h": 32,
+    "darkPixels": 232,
+    "barBg": "rgb(0, 0, 0)",
+    "border": "1px rgb(0, 0, 0)"
+   },
+   "focus": {
+    "active": "menuBtn",
+    "focusVisible": true,
+    "outline": "solid 2px rgba(5, 0, 73, 0.8)"
+   },
+   "open": {
+    "expandedBefore": "false",
+    "menuBefore": "none/visible/0",
+    "expandedAfter": "true",
+    "menuAfter": "block/visible/390",
+    "menuDarkPixels": null,
+    "menuPixels": {
+     "w": 390,
+     "h": 700,
+     "darkPixels": 3467
+    },
+    "expandedClosed": "false"
+   },
+   "verdict": "AFFORDANCE-VISIBLE-IN-FORCED-COLORS"
+  },
+  {
+   "route": "/nagornaya/chast-1/index.html",
+   "http": 200,
+   "menuBtn": true,
+   "title": "Два текста, один Иисус — Нагорная проповедь I | Господь Бог — Сила Моя",
+   "bodyClass": "nagornaya-page bg-stone-100 text-stone-900 antialiased has-bottom-bar gb-cluster-single-active",
+   "normal": {
+    "w": 36,
+    "h": 30,
+    "darkPixels": 902,
+    "barBg": "rgb(255, 255, 255)",
+    "border": "0px rgb(229, 231, 235)",
+    "visible": true
+   },
+   "forced": {
+    "w": 38,
+    "h": 32,
+    "darkPixels": 232,
+    "barBg": "rgb(0, 0, 0)",
+    "border": "1px rgb(0, 0, 0)"
+   },
+   "focus": {
+    "active": "menuBtn",
+    "focusVisible": true,
+    "outline": "solid 2px rgba(5, 0, 73, 0.8)"
+   },
+   "open": {
+    "expandedBefore": "false",
+    "menuBefore": "none/visible/0",
+    "expandedAfter": "true",
+    "menuAfter": "block/visible/390",
+    "menuDarkPixels": null,
+    "menuPixels": {
+     "w": 390,
+     "h": 700,
+     "darkPixels": 3614
+    },
+    "expandedClosed": "false"
+   },
+   "verdict": "AFFORDANCE-VISIBLE-IN-FORCED-COLORS"
+  },
+  {
+   "route": "/nagornaya/chast-2/index.html",
+   "http": 200,
+   "menuBtn": true,
+   "title": "Синоптическая проблема — Нагорная проповедь II | Господь Бог — Сила Моя",
+   "bodyClass": "nagornaya-page bg-stone-100 text-stone-900 antialiased has-bottom-bar gb-cluster-single-active",
+   "normal": {
+    "w": 36,
+    "h": 30,
+    "darkPixels": 902,
+    "barBg": "rgb(255, 255, 255)",
+    "border": "0px rgb(229, 231, 235)",
+    "visible": true
+   },
+   "forced": {
+    "w": 38,
+    "h": 32,
+    "darkPixels": 232,
+    "barBg": "rgb(0, 0, 0)",
+    "border": "1px rgb(0, 0, 0)"
+   },
+   "focus": {
+    "active": "menuBtn",
+    "focusVisible": true,
+    "outline": "solid 2px rgba(5, 0, 73, 0.8)"
+   },
+   "open": {
+    "expandedBefore": "false",
+    "menuBefore": "none/visible/0",
+    "expandedAfter": "true",
+    "menuAfter": "block/visible/390",
+    "menuDarkPixels": null,
+    "menuPixels": {
+     "w": 390,
+     "h": 700,
+     "darkPixels": 3614
+    },
+    "expandedClosed": "false"
+   },
+   "verdict": "AFFORDANCE-VISIBLE-IN-FORCED-COLORS"
+  },
+  {
+   "route": "/nagornaya/chast-3/index.html",
+   "http": 200,
+   "menuBtn": true,
+   "title": "Кому адресована Нагорная проповедь? Часть III | Господь Бог — Сила Моя",
+   "bodyClass": "nagornaya-page bg-stone-100 text-stone-900 antialiased has-bottom-bar gb-cluster-single-active",
+   "normal": {
+    "w": 36,
+    "h": 30,
+    "darkPixels": 902,
+    "barBg": "rgb(255, 255, 255)",
+    "border": "0px rgb(229, 231, 235)",
+    "visible": true
+   },
+   "forced": {
+    "w": 38,
+    "h": 32,
+    "darkPixels": 232,
+    "barBg": "rgb(0, 0, 0)",
+    "border": "1px rgb(0, 0, 0)"
+   },
+   "focus": {
+    "active": "menuBtn",
+    "focusVisible": true,
+    "outline": "solid 2px rgba(5, 0, 73, 0.8)"
+   },
+   "open": {
+    "expandedBefore": "false",
+    "menuBefore": "none/visible/0",
+    "expandedAfter": "true",
+    "menuAfter": "block/visible/390",
+    "menuDarkPixels": null,
+    "menuPixels": {
+     "w": 390,
+     "h": 700,
+     "darkPixels": 3614
+    },
+    "expandedClosed": "false"
+   },
+   "verdict": "AFFORDANCE-VISIBLE-IN-FORCED-COLORS"
+  },
+  {
+   "route": "/nagornaya/chast-4/index.html",
+   "http": 200,
+   "menuBtn": true,
+   "title": "Можно ли доверять Евангелиям? Часть IV | Господь Бог — Сила Моя",
+   "bodyClass": "nagornaya-page bg-stone-100 text-stone-900 antialiased has-bottom-bar gb-cluster-single-active",
+   "normal": {
+    "w": 36,
+    "h": 30,
+    "darkPixels": 902,
+    "barBg": "rgb(255, 255, 255)",
+    "border": "0px rgb(229, 231, 235)",
+    "visible": true
+   },
+   "forced": {
+    "w": 38,
+    "h": 32,
+    "darkPixels": 232,
+    "barBg": "rgb(0, 0, 0)",
+    "border": "1px rgb(0, 0, 0)"
+   },
+   "focus": {
+    "active": "menuBtn",
+    "focusVisible": true,
+    "outline": "solid 2px rgba(5, 0, 73, 0.8)"
+   },
+   "open": {
+    "expandedBefore": "false",
+    "menuBefore": "none/visible/0",
+    "expandedAfter": "true",
+    "menuAfter": "block/visible/390",
+    "menuDarkPixels": null,
+    "menuPixels": {
+     "w": 390,
+     "h": 700,
+     "darkPixels": 3614
+    },
+    "expandedClosed": "false"
+   },
+   "verdict": "AFFORDANCE-VISIBLE-IN-FORCED-COLORS"
+  },
+  {
+   "route": "/nagornaya/chast-5/index.html",
+   "http": 200,
+   "menuBtn": true,
+   "title": "Закон и Евангелие — Нагорная проповедь V | Господь Бог — Сила Моя",
+   "bodyClass": "nagornaya-page bg-stone-100 text-stone-900 antialiased has-bottom-bar gb-cluster-single-active",
+   "normal": {
+    "w": 36,
+    "h": 30,
+    "darkPixels": 902,
+    "barBg": "rgb(255, 255, 255)",
+    "border": "0px rgb(229, 231, 235)",
+    "visible": true
+   },
+   "forced": {
+    "w": 38,
+    "h": 32,
+    "darkPixels": 232,
+    "barBg": "rgb(0, 0, 0)",
+    "border": "1px rgb(0, 0, 0)"
+   },
+   "focus": {
+    "active": "menuBtn",
+    "focusVisible": true,
+    "outline": "solid 2px rgba(5, 0, 73, 0.8)"
+   },
+   "open": {
+    "expandedBefore": "false",
+    "menuBefore": "none/visible/0",
+    "expandedAfter": "true",
+    "menuAfter": "block/visible/390",
+    "menuDarkPixels": null,
+    "menuPixels": {
+     "w": 390,
+     "h": 700,
+     "darkPixels": 3614
+    },
+    "expandedClosed": "false"
+   },
+   "verdict": "AFFORDANCE-VISIBLE-IN-FORCED-COLORS"
+  },
+  {
+   "route": "/nagornaya/istochniki/index.html",
+   "http": 200,
+   "menuBtn": true,
+   "title": "Источники Нагорной проповеди | Господь Бог — Сила Моя",
+   "bodyClass": "nagornaya-page bg-stone-100 text-stone-900 antialiased has-bottom-bar",
+   "normal": {
+    "w": 36,
+    "h": 30,
+    "darkPixels": 902,
+    "barBg": "rgb(255, 255, 255)",
+    "border": "0px rgb(229, 231, 235)",
+    "visible": true
+   },
+   "forced": {
+    "w": 38,
+    "h": 32,
+    "darkPixels": 232,
+    "barBg": "rgb(0, 0, 0)",
+    "border": "1px rgb(0, 0, 0)"
+   },
+   "focus": {
+    "active": "menuBtn",
+    "focusVisible": true,
+    "outline": "solid 2px rgba(5, 0, 73, 0.8)"
+   },
+   "open": {
+    "expandedBefore": "false",
+    "menuBefore": "none/visible/0",
+    "expandedAfter": "true",
+    "menuAfter": "block/visible/390",
+    "menuDarkPixels": null,
+    "menuPixels": {
+     "w": 390,
+     "h": 700,
+     "darkPixels": 3268
+    },
+    "expandedClosed": "false"
+   },
+   "verdict": "AFFORDANCE-VISIBLE-IN-FORCED-COLORS"
+  },
+  {
+   "route": "/nagornaya/nakhodki/index.html",
+   "http": 200,
+   "menuBtn": true,
+   "title": "Находки Нагорной проповеди | Господь Бог — Сила Моя",
+   "bodyClass": "nagornaya-page bg-stone-100 text-stone-900 antialiased has-bottom-bar",
+   "normal": {
+    "w": 36,
+    "h": 30,
+    "darkPixels": 902,
+    "barBg": "rgb(255, 255, 255)",
+    "border": "0px rgb(229, 231, 235)",
+    "visible": true
+   },
+   "forced": {
+    "w": 38,
+    "h": 32,
+    "darkPixels": 232,
+    "barBg": "rgb(0, 0, 0)",
+    "border": "1px rgb(0, 0, 0)"
+   },
+   "focus": {
+    "active": "menuBtn",
+    "focusVisible": true,
+    "outline": "solid 2px rgba(5, 0, 73, 0.8)"
+   },
+   "open": {
+    "expandedBefore": "false",
+    "menuBefore": "none/visible/0",
+    "expandedAfter": "true",
+    "menuAfter": "block/visible/390",
+    "menuDarkPixels": null,
+    "menuPixels": {
+     "w": 390,
+     "h": 700,
+     "darkPixels": 3269
+    },
+    "expandedClosed": "false"
+   },
+   "verdict": "AFFORDANCE-VISIBLE-IN-FORCED-COLORS"
+  },
+  {
+   "route": "/nagornaya/seriya/index.html",
+   "http": 200,
+   "menuBtn": false,
+   "title": "Нагорная проповедь: серия в 5 частях | Господь Бог — Сила Моя",
+   "bodyClass": "nagornaya-page nagornaya-series-page"
+  }
+ ],
+ "faq": null,
+ "strategicMap": null,
+ "finishedAt": "2026-12-02T14:38:18.281Z"
+}

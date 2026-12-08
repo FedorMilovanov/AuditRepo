@@ -1,0 +1,315 @@
+{
+ "recorded_at": "2026-12-02",
+ "product_ref": "090b890f59",
+ "source_repo": "FedorMilovanov/gb-is-my-strength",
+ "method": "для каждой строки допуска с числовым locator: файл найден в живом клоне продукта на 090b890f, указанные строки прочитаны и сверены с утверждением строки",
+ "why": "locator строки — самое слабое место: номер строки копируется руками и не перечитывается. Один номер (C4-01) оказался неверным.",
+ "rows": [
+  {
+   "id": "C4-01",
+   "file": "src/components/baptisty-rossii/BaptistyRossiiSpravochnikBody.astro",
+   "lines": [
+    8,
+    48,
+    49
+   ],
+   "verdict": "строки 47, 48, 49 несут маркеры «для карты» и «держать на карте»; прежняя ссылка на строку 8 была неверной — там hero, маркеров нет",
+   "at_090b890f": [
+    {
+     "line": 8,
+     "text": "<main id=\"main-content\"><figure class=\"gbs2-hero\" id=\"gbs2Hero\" data-n=\"10\"><img src=\"../../images/baptisty-rossii/archi"
+    },
+    {
+     "line": 48,
+     "text": "<p>Ниже — не биографический словарь, а редакционный список персон. Отметка «в серии» означает, что человек уже не просто"
+    },
+    {
+     "line": 49,
+     "text": "<ul><li><strong>Никита Исаевич Воронин</strong> — в серии; для карты. Ключевой узел Тифлиса: молоканская среда, беседы о"
+    }
+   ]
+  },
+  {
+   "id": "C4-03",
+   "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+   "lines": [
+    63,
+    69
+   ],
+   "verdict": "строки несут разбираемые цитаты о сердце (63 — «источник отравлен», 69 — «Бол…»)",
+   "at_090b890f": [
+    {
+     "line": 63,
+     "text": "<p>И этот источник у падшего человека отравлен. Проблема человека — не только в недостатке знания или в дурных обстоятел"
+    },
+    {
+     "line": 69,
+     "text": "<p>Наконец, новое сердце не отменяет бдительности, а впервые делает её возможной и нужной. «Больше всего хранимого храни"
+    }
+   ]
+  },
+  {
+   "id": "C4-03",
+   "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
+   "lines": [
+    33
+   ],
+   "verdict": "строка 33 — «возлюби Господа Бога твоего в…» (Мк 12:30)",
+   "at_090b890f": [
+    {
+     "line": 33,
+     "text": "<p>Первая и наибольшая заповедь обращена не к рукам, а к сердцу: «возлюби Господа Бога твоего всем сердцем твоим, и всею"
+    }
+   ]
+  },
+  {
+   "id": "C4-03",
+   "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+   "lines": [
+    45
+   ],
+   "verdict": "строка 45 — «Не знаете ли, что тело ваше…» (1 Кор 6:19-20)",
+   "at_090b890f": [
+    {
+     "line": 45,
+     "text": "<p>Отсюда апостол делает вывод, который многие смягчают до неузнаваемости: «Не знаете ли, что тела ваши суть храм живуще"
+    }
+   ]
+  },
+  {
+   "id": "C4-04",
+   "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+   "lines": [
+    55
+   ],
+   "verdict": "строка 55 — блок цитаты о законе",
+   "at_090b890f": [
+    {
+     "line": 55,
+     "text": "<div class=\"quote-box\">Закон не даёт силы против греха, не сообщает духовной свободы и не предлагает побуждений, способн"
+    }
+   ]
+  },
+  {
+   "id": "C4-05",
+   "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+   "lines": [
+    122
+   ],
+   "verdict": "строка 122 — «Прямые цитаты (верифицированы по первоисточнику, Level A)»",
+   "at_090b890f": [
+    {
+     "line": 122,
+     "text": "<p><strong>Прямые цитаты (верифицированы по первоисточнику, Level A):</strong> John Owen, <em>A Treatise of the Dominion"
+    }
+   ]
+  },
+  {
+   "id": "C4-09",
+   "file": "src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaBody.astro",
+   "lines": [
+    7,
+    41,
+    58
+   ],
+   "verdict": "строки 7, 41, 58 несут «факсимиле», «архив», «байт», «экземпляр» — именно то, о чём строка; четырёх маркеров-заглушек в этом файле нет вовсе",
+   "at_090b890f": [
+    {
+     "line": 7,
+     "text": "<main id=\"main-content\"><figure class=\"gbs2-hero\" id=\"gbs2Hero\" data-n=\"8\"><img src=\"../../images/baptisty-rossii/archiv"
+    },
+    {
+     "line": 41,
+     "text": "<h2 id=\"orgkomitet\">От Инициативной группы к Оргкомитету</h2><p>25 февраля 1962 года по итогам расширенного совещания Ин"
+    },
+    {
+     "line": 58,
+     "text": "<h2 id=\"awakening-or-split\">Пробуждение или раскол?</h2><p>Сторона Совета Церквей будет говорить: это движение возрожден"
+    }
+   ]
+  },
+  {
+   "id": "C4-11",
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "lines": [
+    35
+   ],
+   "verdict": "строка 35 — data-editorial-slot=\"modified\" (служебная метка в разметке)",
+   "at_090b890f": [
+    {
+     "line": 35,
+     "text": "<p class=\"article-updated text-stone-400 text-xs mt-1 font-mono\" data-editorial-slot=\"modified\">Опубликовано: <time date"
+    }
+   ]
+  },
+  {
+   "id": "C4-16",
+   "file": "src/components/article-pilots/gill-part3/GillPart3ArticleBody.astro",
+   "lines": [
+    649
+   ],
+   "verdict": "строка 649 — <nav aria-label=\"Соседние части серии\"> навигация по частям",
+   "at_090b890f": [
+    {
+     "line": 649,
+     "text": "<div aria-hidden=\"true\" class=\"gbs2-vignette\"></div><nav aria-label=\"Соседние части серии\" class=\"gbs2-next\"><a class=\"g"
+    }
+   ]
+  },
+  {
+   "id": "C4-17",
+   "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
+   "lines": [
+    119
+   ],
+   "verdict": "строка 119 — «Первоисточники:» и список работ",
+   "at_090b890f": [
+    {
+     "line": 119,
+     "text": "<p><strong>Первоисточники:</strong> Августин, <em>Исповедь</em> I.1 («не знает покоя сердце наше»); Жан Кальвин, <em>Нас"
+    }
+   ]
+  },
+  {
+   "id": "C4-18",
+   "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+   "lines": [
+    29
+   ],
+   "verdict": "строка 29 — ссылка на предыдущую статью цикла",
+   "at_090b890f": [
+    {
+     "line": 29,
+     "text": "<p>Эта статья продолжает Движение о том, как сердце выходит наружу, начатое в <a href=\"../serdce-i-yazyk/\">«Сердце и язы"
+    }
+   ]
+  },
+  {
+   "id": "C4-19",
+   "file": "src/components/article-pilots/lot/lotQuiz.ts",
+   "lines": [
+    14,
+    34,
+    54,
+    74,
+    94,
+    114,
+    134,
+    154
+   ],
+   "verdict": "строки 14…154 — answer: 0,1,2,2,1,1,1,1; распределение 1/5/2/0 совпадает с записанным",
+   "at_090b890f": [
+    {
+     "line": 14,
+     "text": "answer: 0,"
+    },
+    {
+     "line": 34,
+     "text": "answer: 1,"
+    },
+    {
+     "line": 54,
+     "text": "answer: 2,"
+    },
+    {
+     "line": 74,
+     "text": "answer: 2,"
+    },
+    {
+     "line": 94,
+     "text": "answer: 1,"
+    },
+    {
+     "line": 114,
+     "text": "answer: 1,"
+    },
+    {
+     "line": 134,
+     "text": "answer: 1,"
+    },
+    {
+     "line": 154,
+     "text": "answer: 1,"
+    }
+   ]
+  },
+  {
+   "id": "C4-20",
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "lines": [
+    120
+   ],
+   "verdict": "строка 120 — абзац о Чикагском заявлении",
+   "at_090b890f": [
+    {
+     "line": 120,
+     "text": "<p class=\"text-stone-700 text-[16px] leading-relaxed mb-5 text-justify\">Чикагское заявление — документ, составленный и п"
+    }
+   ]
+  },
+  {
+   "id": "C4-03e",
+   "file": "src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro",
+   "lines": [
+    67
+   ],
+   "verdict": "строка 67 — «Раз сердце — весь внутренний человек…»",
+   "at_090b890f": [
+    {
+     "line": 67,
+     "text": "<p>Раз сердце — весь внутренний человек, то и вера живёт не в одном рассудке, а в сердце. «Сердцем веруют к праведности»"
+    }
+   ]
+  },
+  {
+   "id": "C4-13",
+   "file": "src/pages/articles/lot-i-sodom/index.astro",
+   "lines": [
+    27
+   ],
+   "verdict": "строка 27 — <span data-pagefind-meta=\"author\" hidden>Фёдор Милованов</span> без роли; область расширена до 8 файлов (см. row-locator-verification.json)",
+   "at_e52ae5a4": [
+    {
+     "line": 27,
+     "text": "<span data-pagefind-meta=\"author\" hidden>Фёдор Милованов</span>"
+    }
+   ]
+  },
+  {
+   "id": "C4-21",
+   "file": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+   "lines": [
+    1201
+   ],
+   "verdict": "строка 1201 — запись библиографии Stennett, в конце строки стоит служебный маркер «ARENA AUDIT-2 Rev.4» (проверено grep -n на a82a656a)",
+   "at_a82a656a": [
+    {
+     "line": 1201,
+     "text": "…печатные стр. 161–162, … ARENA AUDIT-2 Rev.4"
+    }
+   ]
+  },
+  {
+   "id": "C4-23",
+   "file": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+   "lines": [
+    180
+   ],
+   "verdict": "строка 180 — абзац о Ревекке, в конце строки служебная пометка «далее следует проверить по 1689 и Гиллу» (проверено grep -n на a82a656a)",
+   "at_a82a656a": [
+    {
+     "line": 180,
+     "text": "…Она отвечает: «Пойду» (Быт. 24:58). … далее следует проверить по 1689 и Гиллу"
+    }
+   ]
+  }
+ ],
+ "repo_side": [
+  {
+   "id": "C4-15",
+   "file": "projects/gb-is-my-strength/WORK_QUEUE.md",
+   "line": 153,
+   "verdict": "строка 153 — GILL-SLUG-NUMBERING-LEGACY об инверсии номеров частей в URL"
+  }
+ ]
+}

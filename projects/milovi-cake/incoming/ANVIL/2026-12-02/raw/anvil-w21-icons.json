@@ -1,0 +1,782 @@
+{
+ "probe": "wave21-icons",
+ "base": "http://localhost:8080",
+ "started": "2026-12-03T21:06:40.972Z",
+ "sw": {
+  "supported": true,
+  "registered": true,
+  "scope": "http://localhost:8080/",
+  "installing": null,
+  "waiting": null,
+  "active": {
+   "state": "activated",
+   "scriptURL": "http://localhost:8080/sw.js"
+  },
+  "controller": "http://localhost:8080/sw.js"
+ },
+ "scroll": {
+  "docHeight": 12039,
+  "steps": [
+   0,
+   500,
+   1000,
+   1500,
+   2000,
+   2500,
+   3000,
+   3500,
+   4000,
+   4500,
+   5000,
+   5500,
+   6000,
+   6500,
+   7000,
+   7500,
+   8000,
+   8500,
+   9000,
+   9500,
+   10000,
+   10500,
+   11000,
+   11500,
+   12000
+  ]
+ },
+ "requestsAfterScroll": [
+  {
+   "url": "/css/fonts.css?v=20261102r01&csh=2d50fb03700a",
+   "status": 200,
+   "bytes": 4848
+  },
+  {
+   "url": "/",
+   "status": 200,
+   "bytes": 152649
+  },
+  {
+   "url": "/css/mc-2026.css?v=20261120r47&csh=f81f4771110d",
+   "status": 200,
+   "bytes": 42716
+  },
+  {
+   "url": "/css/style.css?v=20261120r34&csh=c1af046f4112",
+   "status": 200,
+   "bytes": 198671
+  },
+  {
+   "url": "/css/premium-overrides.css?v=20261116r40&csh=9f59f8260cf0",
+   "status": 200,
+   "bytes": 54469
+  },
+  {
+   "url": "/css/v20-dark-and-fixes.css?v=20261120r28&csh=2ddf06410c20",
+   "status": 200,
+   "bytes": 40754
+  },
+  {
+   "url": "/fonts/cormorant-garamond-cyrillic-wght-normal.woff2",
+   "status": 200,
+   "bytes": 19380
+  },
+  {
+   "url": "/css/v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+   "status": 200,
+   "bytes": 26695
+  },
+  {
+   "url": "/css/final-fixes.css?v=20261128r04&csh=b51c701885fc",
+   "status": 200,
+   "bytes": 50852
+  },
+  {
+   "url": "/fonts/jost-cyrillic-wght-normal.woff2",
+   "status": 200,
+   "bytes": 9848
+  },
+  {
+   "url": "/img/hero-poster-cake.webp?v=20261116r22",
+   "status": 200,
+   "bytes": 58894
+  },
+  {
+   "url": "/js/main.js?v=20261202r03&jsh=82a70b5732c6",
+   "status": 200,
+   "bytes": 130490
+  },
+  {
+   "url": "/fonts/jost-latin-wght-normal.woff2",
+   "status": 200,
+   "bytes": 25016
+  },
+  {
+   "url": "/fonts/cormorant-garamond-latin-wght-normal.woff2",
+   "status": 200,
+   "bytes": 31428
+  },
+  {
+   "url": "/img/viktoria-480.avif",
+   "status": 200,
+   "bytes": 20012
+  },
+  {
+   "url": "/js/nav.js?v=20261116r27&jsh=31c94c2b4c6e",
+   "status": 200,
+   "bytes": 25545
+  },
+  {
+   "url": "/js/mc-2026.js?v=20261116r45&jsh=c6505ef46311",
+   "status": 200,
+   "bytes": 28332
+  },
+  {
+   "url": "/js/v20-faq-fix.js?v=20260728r27&jsh=97ae196c8723",
+   "status": 200,
+   "bytes": 6284
+  },
+  {
+   "url": "/js/consent-analytics.js?v=20261128r01&jsh=1584dd76c682",
+   "status": 200,
+   "bytes": 18144
+  },
+  {
+   "url": "/css/fonts-italic.css?v=20261102r01&csh=95f3915037bf",
+   "status": 200,
+   "bytes": 2311
+  },
+  {
+   "url": "/fonts/cormorant-garamond-latin-wght-italic.woff2",
+   "status": 200,
+   "bytes": 33168
+  },
+  {
+   "url": "/fonts/cormorant-garamond-cyrillic-wght-italic.woff2",
+   "status": 200,
+   "bytes": 19692
+  },
+  {
+   "url": "/img/cake_biscuit_0.webp",
+   "status": 200,
+   "bytes": 70246
+  },
+  {
+   "url": "/img/bento_1.webp",
+   "status": 200,
+   "bytes": 69394
+  },
+  {
+   "url": "/img/cake_3d.webp",
+   "status": 200,
+   "bytes": 58242
+  },
+  {
+   "url": "/img/meringue_roll.webp",
+   "status": 200,
+   "bytes": 91978
+  },
+  {
+   "url": "/img/pavlova.webp",
+   "status": 200,
+   "bytes": 74064
+  },
+  {
+   "url": "/img/cupcakes.webp",
+   "status": 200,
+   "bytes": 84356
+  },
+  {
+   "url": "/img/review_1-thumb.webp",
+   "status": 200,
+   "bytes": 10278
+  },
+  {
+   "url": "/img/review_2-thumb.webp",
+   "status": 200,
+   "bytes": 13874
+  },
+  {
+   "url": "/img/review_3-thumb.webp",
+   "status": 200,
+   "bytes": 11930
+  },
+  {
+   "url": "/img/review_4-thumb.webp",
+   "status": 200,
+   "bytes": 11016
+  },
+  {
+   "url": "/img/review_5-thumb.webp",
+   "status": 200,
+   "bytes": 12512
+  },
+  {
+   "url": "/img/review_6-thumb.webp",
+   "status": 200,
+   "bytes": 9540
+  },
+  {
+   "url": "/img/review_7-thumb.webp",
+   "status": 200,
+   "bytes": 10678
+  },
+  {
+   "url": "/img/review_8-thumb.webp",
+   "status": 200,
+   "bytes": 9436
+  },
+  {
+   "url": "/img/gallery/video-01-knigi-poster.webp",
+   "status": 200,
+   "bytes": 27028
+  },
+  {
+   "url": "/img/gallery/video-02-spb-cakes-poster.webp",
+   "status": 200,
+   "bytes": 23046
+  },
+  {
+   "url": "/img/gallery/video-03-bday-poster.webp",
+   "status": 200,
+   "bytes": 17788
+  },
+  {
+   "url": "/img/gallery/video-04-eclair-poster.webp",
+   "status": 200,
+   "bytes": 24938
+  }
+ ],
+ "cacheHitsAfterScroll": [
+  {
+   "url": "/css/fonts.css?v=20261102r01&csh=2d50fb03700a",
+   "bytes": 4848,
+   "type": "css?v=",
+   "exact": 4848,
+   "ignoreSearch": 4848
+  },
+  {
+   "url": "/",
+   "bytes": 152649,
+   "type": "/",
+   "exact": 152649,
+   "ignoreSearch": 152649
+  },
+  {
+   "url": "/css/mc-2026.css?v=20261120r47&csh=f81f4771110d",
+   "bytes": 42716,
+   "type": "css?v=",
+   "exact": 42716,
+   "ignoreSearch": 42716
+  },
+  {
+   "url": "/css/style.css?v=20261120r34&csh=c1af046f4112",
+   "bytes": 198671,
+   "type": "css?v=",
+   "exact": 198671,
+   "ignoreSearch": 198671
+  },
+  {
+   "url": "/css/premium-overrides.css?v=20261116r40&csh=9f59f8260cf0",
+   "bytes": 54469,
+   "type": "css?v=",
+   "exact": 54469,
+   "ignoreSearch": 54469
+  },
+  {
+   "url": "/css/v20-dark-and-fixes.css?v=20261120r28&csh=2ddf06410c20",
+   "bytes": 40754,
+   "type": "css?v=",
+   "exact": 40754,
+   "ignoreSearch": 40754
+  },
+  {
+   "url": "/fonts/cormorant-garamond-cyrillic-wght-normal.woff2",
+   "bytes": 19380,
+   "type": "woff2",
+   "exact": null,
+   "ignoreSearch": null
+  },
+  {
+   "url": "/css/v20-fixes.css?v=20261128r03&csh=83fe91ad6fda",
+   "bytes": 26695,
+   "type": "css?v=",
+   "exact": 26695,
+   "ignoreSearch": 26695
+  },
+  {
+   "url": "/css/final-fixes.css?v=20261128r04&csh=b51c701885fc",
+   "bytes": 50852,
+   "type": "css?v=",
+   "exact": 50852,
+   "ignoreSearch": 50852
+  },
+  {
+   "url": "/fonts/jost-cyrillic-wght-normal.woff2",
+   "bytes": 9848,
+   "type": "woff2",
+   "exact": null,
+   "ignoreSearch": null
+  },
+  {
+   "url": "/img/hero-poster-cake.webp?v=20261116r22",
+   "bytes": 58894,
+   "type": "webp?v",
+   "exact": null,
+   "ignoreSearch": null
+  },
+  {
+   "url": "/js/main.js?v=20261202r03&jsh=82a70b5732c6",
+   "bytes": 130490,
+   "type": "js?v=2",
+   "exact": 130490,
+   "ignoreSearch": 130490
+  },
+  {
+   "url": "/fonts/jost-latin-wght-normal.woff2",
+   "bytes": 25016,
+   "type": "woff2",
+   "exact": null,
+   "ignoreSearch": null
+  },
+  {
+   "url": "/fonts/cormorant-garamond-latin-wght-normal.woff2",
+   "bytes": 31428,
+   "type": "woff2",
+   "exact": null,
+   "ignoreSearch": null
+  },
+  {
+   "url": "/img/viktoria-480.avif",
+   "bytes": 20012,
+   "type": "avif",
+   "exact": null,
+   "ignoreSearch": null
+  },
+  {
+   "url": "/js/nav.js?v=20261116r27&jsh=31c94c2b4c6e",
+   "bytes": 25545,
+   "type": "js?v=2",
+   "exact": 25545,
+   "ignoreSearch": 25545
+  },
+  {
+   "url": "/js/mc-2026.js?v=20261116r45&jsh=c6505ef46311",
+   "bytes": 28332,
+   "type": "js?v=2",
+   "exact": 28332,
+   "ignoreSearch": 28332
+  },
+  {
+   "url": "/js/v20-faq-fix.js?v=20260728r27&jsh=97ae196c8723",
+   "bytes": 6284,
+   "type": "js?v=2",
+   "exact": 6284,
+   "ignoreSearch": 6284
+  },
+  {
+   "url": "/js/consent-analytics.js?v=20261128r01&jsh=1584dd76c682",
+   "bytes": 18144,
+   "type": "js?v=2",
+   "exact": 18144,
+   "ignoreSearch": 18144
+  },
+  {
+   "url": "/css/fonts-italic.css?v=20261102r01&csh=95f3915037bf",
+   "bytes": 2311,
+   "type": "css?v=",
+   "exact": 2311,
+   "ignoreSearch": 2311
+  },
+  {
+   "url": "/fonts/cormorant-garamond-latin-wght-italic.woff2",
+   "bytes": 33168,
+   "type": "woff2",
+   "exact": null,
+   "ignoreSearch": null
+  },
+  {
+   "url": "/fonts/cormorant-garamond-cyrillic-wght-italic.woff2",
+   "bytes": 19692,
+   "type": "woff2",
+   "exact": null,
+   "ignoreSearch": null
+  },
+  {
+   "url": "/img/cake_biscuit_0.webp",
+   "bytes": 70246,
+   "type": "webp",
+   "exact": 70246,
+   "ignoreSearch": 70246
+  },
+  {
+   "url": "/img/bento_1.webp",
+   "bytes": 69394,
+   "type": "webp",
+   "exact": 69394,
+   "ignoreSearch": 69394
+  },
+  {
+   "url": "/img/cake_3d.webp",
+   "bytes": 58242,
+   "type": "webp",
+   "exact": 58242,
+   "ignoreSearch": 58242
+  },
+  {
+   "url": "/img/meringue_roll.webp",
+   "bytes": 91978,
+   "type": "webp",
+   "exact": 91978,
+   "ignoreSearch": 91978
+  },
+  {
+   "url": "/img/pavlova.webp",
+   "bytes": 74064,
+   "type": "webp",
+   "exact": 74064,
+   "ignoreSearch": 74064
+  },
+  {
+   "url": "/img/cupcakes.webp",
+   "bytes": 84356,
+   "type": "webp",
+   "exact": 84356,
+   "ignoreSearch": 84356
+  },
+  {
+   "url": "/img/review_1-thumb.webp",
+   "bytes": 10278,
+   "type": "webp",
+   "exact": 10278,
+   "ignoreSearch": 10278
+  },
+  {
+   "url": "/img/review_2-thumb.webp",
+   "bytes": 13874,
+   "type": "webp",
+   "exact": 13874,
+   "ignoreSearch": 13874
+  },
+  {
+   "url": "/img/review_3-thumb.webp",
+   "bytes": 11930,
+   "type": "webp",
+   "exact": 11930,
+   "ignoreSearch": 11930
+  },
+  {
+   "url": "/img/review_4-thumb.webp",
+   "bytes": 11016,
+   "type": "webp",
+   "exact": 11016,
+   "ignoreSearch": 11016
+  },
+  {
+   "url": "/img/review_5-thumb.webp",
+   "bytes": 12512,
+   "type": "webp",
+   "exact": 12512,
+   "ignoreSearch": 12512
+  },
+  {
+   "url": "/img/review_6-thumb.webp",
+   "bytes": 9540,
+   "type": "webp",
+   "exact": 9540,
+   "ignoreSearch": 9540
+  },
+  {
+   "url": "/img/review_7-thumb.webp",
+   "bytes": 10678,
+   "type": "webp",
+   "exact": 10678,
+   "ignoreSearch": 10678
+  },
+  {
+   "url": "/img/review_8-thumb.webp",
+   "bytes": 9436,
+   "type": "webp",
+   "exact": 9436,
+   "ignoreSearch": 9436
+  },
+  {
+   "url": "/img/gallery/video-01-knigi-poster.webp",
+   "bytes": 27028,
+   "type": "webp",
+   "exact": 27028,
+   "ignoreSearch": 27028
+  },
+  {
+   "url": "/img/gallery/video-02-spb-cakes-poster.webp",
+   "bytes": 23046,
+   "type": "webp",
+   "exact": 23046,
+   "ignoreSearch": 23046
+  },
+  {
+   "url": "/img/gallery/video-03-bday-poster.webp",
+   "bytes": 17788,
+   "type": "webp",
+   "exact": 17788,
+   "ignoreSearch": 17788
+  },
+  {
+   "url": "/img/gallery/video-04-eclair-poster.webp",
+   "bytes": 24938,
+   "type": "webp",
+   "exact": 24938,
+   "ignoreSearch": 24938
+  }
+ ],
+ "assets": [
+  {
+   "path": "/icon-192.png",
+   "bytes": 25767,
+   "sha256": "85e1ecaccf2ca39d",
+   "w": 192,
+   "h": 192,
+   "opaquePx": 36864,
+   "opaquePct": 100,
+   "bbox": {
+    "minX": 0,
+    "maxX": 191,
+    "minY": 0,
+    "maxY": 191,
+    "w": 192,
+    "h": 192
+   },
+   "bboxWithinInner80pct": false,
+   "safeZonePx": 19,
+   "cornerAlpha": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "edgeMidAlpha": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "path": "/icon-384.png",
+   "bytes": 81445,
+   "sha256": "828a2f189d7af200",
+   "w": 384,
+   "h": 384,
+   "opaquePx": 147456,
+   "opaquePct": 100,
+   "bbox": {
+    "minX": 0,
+    "maxX": 383,
+    "minY": 0,
+    "maxY": 383,
+    "w": 384,
+    "h": 384
+   },
+   "bboxWithinInner80pct": false,
+   "safeZonePx": 38,
+   "cornerAlpha": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "edgeMidAlpha": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "path": "/icon-512.png",
+   "bytes": 132336,
+   "sha256": "e58cacf6d9868663",
+   "w": 512,
+   "h": 512,
+   "opaquePx": 262144,
+   "opaquePct": 100,
+   "bbox": {
+    "minX": 0,
+    "maxX": 511,
+    "minY": 0,
+    "maxY": 511,
+    "w": 512,
+    "h": 512
+   },
+   "bboxWithinInner80pct": false,
+   "safeZonePx": 51,
+   "cornerAlpha": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "edgeMidAlpha": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "path": "/icon-maskable.png",
+   "bytes": 132336,
+   "sha256": "e58cacf6d9868663",
+   "w": 512,
+   "h": 512,
+   "opaquePx": 262144,
+   "opaquePct": 100,
+   "bbox": {
+    "minX": 0,
+    "maxX": 511,
+    "minY": 0,
+    "maxY": 511,
+    "w": 512,
+    "h": 512
+   },
+   "bboxWithinInner80pct": false,
+   "safeZonePx": 51,
+   "cornerAlpha": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "edgeMidAlpha": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "path": "/icon-apple.png",
+   "bytes": 23481,
+   "sha256": "31680019b8b59f5a",
+   "w": 180,
+   "h": 180,
+   "opaquePx": 32400,
+   "opaquePct": 100,
+   "bbox": {
+    "minX": 0,
+    "maxX": 179,
+    "minY": 0,
+    "maxY": 179,
+    "w": 180,
+    "h": 180
+   },
+   "bboxWithinInner80pct": false,
+   "safeZonePx": 18,
+   "cornerAlpha": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "edgeMidAlpha": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "path": "/img/head.webp",
+   "bytes": 104572,
+   "sha256": "404b1f3e447a4218",
+   "w": 1440,
+   "h": 960,
+   "opaquePx": 1382400,
+   "opaquePct": 100,
+   "bbox": {
+    "minX": 0,
+    "maxX": 1439,
+    "minY": 0,
+    "maxY": 959,
+    "w": 1440,
+    "h": 960
+   },
+   "bboxWithinInner80pct": false,
+   "safeZonePx": 144,
+   "cornerAlpha": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "edgeMidAlpha": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "path": "/img/head_desktop.webp",
+   "bytes": 104572,
+   "sha256": "404b1f3e447a4218",
+   "w": 1440,
+   "h": 960,
+   "opaquePx": 1382400,
+   "opaquePct": 100,
+   "bbox": {
+    "minX": 0,
+    "maxX": 1439,
+    "minY": 0,
+    "maxY": 959,
+    "w": 1440,
+    "h": 960
+   },
+   "bboxWithinInner80pct": false,
+   "safeZonePx": 144,
+   "cornerAlpha": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "edgeMidAlpha": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "path": "/img/head_mobile.webp",
+   "bytes": 38558,
+   "sha256": "c86d4be6539358f8",
+   "w": 768,
+   "h": 512,
+   "opaquePx": 393216,
+   "opaquePct": 100,
+   "bbox": {
+    "minX": 0,
+    "maxX": 767,
+    "minY": 0,
+    "maxY": 511,
+    "w": 768,
+    "h": 512
+   },
+   "bboxWithinInner80pct": false,
+   "safeZonePx": 77,
+   "cornerAlpha": [
+    255,
+    255,
+    255,
+    255
+   ],
+   "edgeMidAlpha": [
+    255,
+    255,
+    255,
+    255
+   ]
+  }
+ ],
+ "finished": "2026-12-03T21:06:55.105Z"
+}

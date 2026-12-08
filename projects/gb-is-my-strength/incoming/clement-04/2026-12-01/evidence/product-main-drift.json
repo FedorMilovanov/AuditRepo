@@ -1,0 +1,506 @@
+{
+ "recorded_by": "clement-04",
+ "recorded_at": "2026-12-01",
+ "why": "Product main moved after this audit was anchored. The audit anchor names what was measured and does not move; the drift is recorded separately so a reader arriving later sees both the measured state and the current one.",
+ "source_repo": "FedorMilovanov/gb-is-my-strength",
+ "compare": {
+  "method": "GET /repos/FedorMilovanov/gb-is-my-strength/compare/{anchor}...main",
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "current_main": "c2170148a5…",
+  "status": "ahead",
+  "ahead_by": 2,
+  "behind_by": 0,
+  "changed_files": [
+   ".github/workflows/search-cold-bootstrap.yml",
+   "404.html",
+   "css/site.css",
+   "js/reader-preferences-head.js",
+   "scripts/print-pagination-contract.mjs",
+   "src/components/articles/ArticlesPageChrome.astro",
+   "src/lib/asset-version.js",
+   "sw.js"
+  ],
+  "history": [
+   {
+    "main": "b85ad8d204a2721d4e41c0a1faa88a7d4d55a347",
+    "ahead_by": 1,
+    "files": 7,
+    "overlap": 0
+   },
+   {
+    "main": "c2170148a5",
+    "ahead_by": 2,
+    "files": 8,
+    "overlap": 0
+   }
+  ]
+ },
+ "witness_intersection": {
+  "method": "witness paths only: jsonl file fields, admission-table locators, §5 locators; the §15 drift section itself is excluded because it names the changed files by construction",
+  "cited_paths": 88,
+  "overlapping_files": [],
+  "overlap_count": 0,
+  "notes": [
+   "ArticlesPageChrome.astro is cited in the repo only through cache-busting asset-version wiring; the commit touches exactly that wiring, not the article chrome semantics this audit reads.",
+   "No finding in this package reads css/site.css, sw.js, 404.html, js/reader-preferences-head.js or scripts/print-pagination-contract.mjs."
+  ],
+  "trap": "a naive full-text match returns 7/8 hits that are the drift paragraph quoting the changed file list; the comparison must use witnesses, not the report body"
+ },
+ "consequence": {
+  "findings_affected": 0,
+  "anchor_moved": false,
+  "reverification_rule": "If product main moves again, repeat the compare and the intersection check; a non-empty intersection requires re-anchoring the affected findings only, not a new full scan."
+ },
+ "remeasured": {
+  "date": "2026-12-02",
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "main": "385a826ad7e4379192801be6ca06a8468453583f",
+  "tree_blobs": {
+   "anchor": 3930,
+   "main": 3930,
+   "changed": 15,
+   "removed": 0,
+   "added": 0
+  },
+  "witness_scope_files_identical": 384,
+  "witness_overlap": 0,
+  "method": "recursive tree API, blob sha compared path by path; witness scope = article-pilots, nagornaya, src/data, russyn corpus, lotQuiz, gillSeriesData"
+ },
+ "checkpoint_2026_12_02": {
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "product_main": "090b890f59",
+  "method": "recursive tree API, blob sha compared path by path against the audit anchor",
+  "tree": {
+   "anchor_blobs": 3930,
+   "current_blobs": 3932,
+   "changed": 17,
+   "added": 2,
+   "removed": 0
+  },
+  "witness_files": 192,
+  "witness_files_changed": 0,
+  "changed_paths": [
+   ".github/workflows/deploy-candidate-contract.yml",
+   ".github/workflows/deploy.yml",
+   ".github/workflows/journal-g3-history-publication-qa.yml",
+   ".github/workflows/live-mobile-print-pdf-witness.yml",
+   ".github/workflows/search-cold-bootstrap.yml",
+   "404.html",
+   "AUDIT_HISTORY.md",
+   "css/site.css",
+   "js/reader-preferences-head.js",
+   "scripts/journal-editorial-browser.mjs",
+   "scripts/lib/journal-print-pdf.py",
+   "scripts/print-pagination-contract.mjs",
+   "scripts/visual-parity-home-refutations-box-model-browser-test.js",
+   "src/components/articles/ArticlesPageChrome.astro",
+   "src/components/journal/newsLanding.css",
+   "src/lib/asset-version.js",
+   "sw.js"
+  ],
+  "added_paths": [
+   "scripts/lib/journal-print-pdf-test.py",
+   "scripts/live-mobile-print-pdf-scope.sh"
+  ],
+  "conclusion": "every witness file is byte-identical at the audit anchor and at current product main; locators and line numbers stay valid without re-anchoring, and re-anchoring is a bookkeeping statement, not a re-measurement",
+  "sequence": 1,
+  "witness_files_legacy": 23,
+  "witness_changed_paths": []
+ },
+ "checkpoint_2026_12_02_b": {
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "product_main": "e1c9b4ef",
+  "method": "GitHub compare API b3b054c3...e1c9b4e (24 файла, 8 коммитов), пересечение с 26 файлами-свидетелями",
+  "commits": 8,
+  "changed_files": 24,
+  "changed_witnesses": 0,
+  "changed_paths": [
+   ".github/workflows/deploy-candidate-contract.yml",
+   ".github/workflows/deploy.yml",
+   ".github/workflows/interactive-audit.yml",
+   ".github/workflows/journal-g3-history-publication-qa.yml",
+   ".github/workflows/live-mobile-print-pdf-witness.yml",
+   ".github/workflows/search-cold-bootstrap.yml",
+   "404.html",
+   "AUDIT_HISTORY.md",
+   "css/site.css",
+   "js/reader-preferences-head.js",
+   "scripts/home-design-audit-pro.mjs",
+   "scripts/home-progressive-enhancement-browser-test.js",
+   "scripts/interactive-audit-runner.js",
+   "scripts/journal-editorial-browser.mjs",
+   "scripts/lib/journal-print-pdf-test.py",
+   "scripts/lib/journal-print-pdf.py",
+   "scripts/live-mobile-print-pdf-scope.sh",
+   "scripts/print-pagination-contract.mjs",
+   "scripts/visual-parity-home-refutations-box-model-browser-test.js",
+   "src/components/articles/ArticlesPageChrome.astro",
+   "src/components/home/HomePageChrome.astro",
+   "src/components/journal/newsLanding.css",
+   "src/lib/asset-version.js",
+   "sw.js"
+  ],
+  "locator_recheck": {
+   "ref": "e1c9b4ef",
+   "relocated": "31/31",
+   "failures": 0,
+   "same_file_line_set": true
+  },
+  "conclusion": "ещё 8 коммитов и 24 файла в product main; ни один свидетель не изменился, перелокализация на новом коммите даёт те же 31 файл и те же строки",
+  "tree": {
+   "anchor_blobs": 3930,
+   "current_blobs": 3932,
+   "changed": 24,
+   "added": 2,
+   "removed": 0
+  },
+  "witness_files": 192,
+  "witness_files_changed": 0,
+  "sequence": 2,
+  "witness_files_legacy": 26,
+  "witness_changed_paths": []
+ },
+ "checkpoint_2026_12_02_c": {
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "product_main": "e52ae5a4",
+  "method": "GitHub compare API b3b054c3...e52ae5a4: 9 коммитов, 25 файлов (23 изменённых, 2 добавленных); пересечение с 26 файлами-свидетелями пусто",
+  "commits": 9,
+  "tree": {
+   "anchor_blobs": 3930,
+   "current_blobs": 3932,
+   "changed": 25,
+   "added": 2,
+   "removed": 0
+  },
+  "witness_files": 192,
+  "witness_files_changed": 0,
+  "changed_paths": [
+   ".github/workflows/deploy-candidate-contract.yml",
+   ".github/workflows/deploy.yml",
+   ".github/workflows/interactive-audit.yml",
+   ".github/workflows/journal-g3-history-publication-qa.yml",
+   ".github/workflows/live-mobile-print-pdf-witness.yml",
+   ".github/workflows/search-cold-bootstrap.yml",
+   ".github/workflows/tts-reader-polish.yml",
+   "404.html",
+   "AUDIT_HISTORY.md",
+   "css/site.css",
+   "js/reader-preferences-head.js",
+   "scripts/home-design-audit-pro.mjs",
+   "scripts/home-progressive-enhancement-browser-test.js",
+   "scripts/interactive-audit-runner.js",
+   "scripts/journal-editorial-browser.mjs",
+   "scripts/lib/journal-print-pdf-test.py",
+   "scripts/lib/journal-print-pdf.py",
+   "scripts/live-mobile-print-pdf-scope.sh",
+   "scripts/print-pagination-contract.mjs",
+   "scripts/visual-parity-home-refutations-box-model-browser-test.js",
+   "src/components/articles/ArticlesPageChrome.astro",
+   "src/components/home/HomePageChrome.astro",
+   "src/components/journal/newsLanding.css",
+   "src/lib/asset-version.js",
+   "sw.js"
+  ],
+  "locator_recheck": {
+   "ref": "e52ae5a4",
+   "relocated": "31/31",
+   "failures": 0
+  },
+  "conclusion": "main продвинулся ещё на один коммит (workflow tts-reader-polish); ни один свидетель не изменился, перелокализация 31/31 на новом коммите",
+  "sequence": 3,
+  "witness_files_legacy": 26,
+  "witness_changed_paths": []
+ },
+ "checkpoint_2026_12_02_d": {
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "product_main": "a82a656a",
+  "method": "GitHub compare API b3b054c3...a82a656a: 10 коммитов, 26 файлов (24 изменённых, 2 добавленных); пересечение с 26 файлами-свидетелями пусто",
+  "commits": 10,
+  "tree": {
+   "anchor_blobs": 3930,
+   "current_blobs": 3932,
+   "changed": 26,
+   "added": 2,
+   "removed": 0
+  },
+  "witness_files": 192,
+  "witness_files_changed": 0,
+  "changed_paths": [
+   ".github/workflows/deploy-candidate-contract.yml",
+   ".github/workflows/deploy.yml",
+   ".github/workflows/interactive-audit.yml",
+   ".github/workflows/journal-g3-history-publication-qa.yml",
+   ".github/workflows/live-mobile-print-pdf-witness.yml",
+   ".github/workflows/search-cold-bootstrap.yml",
+   ".github/workflows/tts-reader-polish.yml",
+   "404.html",
+   "AUDIT_HISTORY.md",
+   "css/site.css",
+   "js/reader-preferences-head.js",
+   "scripts/home-design-audit-pro.mjs",
+   "scripts/home-progressive-enhancement-browser-test.js",
+   "scripts/interactive-audit-runner.js",
+   "scripts/journal-editorial-browser.mjs",
+   "scripts/lib/journal-print-pdf-test.py",
+   "scripts/lib/journal-print-pdf.py",
+   "scripts/live-mobile-print-pdf-scope.sh",
+   "scripts/print-pagination-contract.mjs",
+   "scripts/visual-parity-home-refutations-box-model-browser-test.js",
+   "src/components/articles/ArticlesPageChrome.astro",
+   "src/components/home/HomePageChrome.astro",
+   "src/components/journal/journalEditorial.css",
+   "src/components/journal/newsLanding.css",
+   "src/lib/asset-version.js",
+   "sw.js"
+  ],
+  "locator_recheck": {
+   "ref": "a82a656a",
+   "relocated": "31/31",
+   "failures": 0,
+   "same_file_line_set": true
+  },
+  "newest_change": "src/components/journal/journalEditorial.css",
+  "conclusion": "десятый коммит снова вне моих свидетелей; перелокализация на новом коммите даёт тот же набор файл:строка",
+  "sequence": 4,
+  "witness_files_legacy": 26,
+  "witness_changed_paths": []
+ },
+ "checkpoint_2026_12_02_e": {
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "product_main": "65cea73f",
+  "method": "GitHub compare API a82a656a...65cea73f: 1 коммит, 3 файла (2 изменённых, 1 добавленный); пересечение с 26 файлами-свидетелями пусто",
+  "commits": 1,
+  "tree": {
+   "anchor_blobs": 3930,
+   "current_blobs": 3933,
+   "changed": 3,
+   "added": 1,
+   "removed": 0
+  },
+  "witness_files": 192,
+  "witness_files_changed": 0,
+  "changed_paths": [
+   ".github/workflows/journal-g3-history-publication-qa.yml",
+   "scripts/journal-print-semantic-pagination.py",
+   "src/components/journal/journalEditorial.css"
+  ],
+  "locator_recheck": {
+   "ref": "65cea73f",
+   "rows": "24/24",
+   "refs": 27,
+   "failures": 0,
+   "note": "прогон locator-sweep.py по всему дереву; набор файл:строка тот же"
+  },
+  "patch_applies": {
+   "ref": "65cea73f",
+   "result": "clean"
+  },
+  "newest_change": "scripts/journal-print-semantic-pagination.py",
+  "conclusion": "коммит снова вне моих свидетелей: правка журнальной вёрстки и печатной пагинации; маркеров редакции по-прежнему 15 (13 в мёртвом дубле, 2 в живом файле), патч применяется чисто",
+  "sequence": 5,
+  "witness_files_legacy": 26,
+  "witness_changed_paths": []
+ },
+ "checkpoint_2026_12_02_f": {
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "product_main": "e709e02",
+  "method": "GitHub compare API 65cea73f...e709e02: 1 коммит, 8 файлов (все изменённые, добавленных нет); из них 1 — цитируемый пакетом",
+  "commits": 1,
+  "tree": {
+   "anchor_blobs": 3930,
+   "current_blobs": 3933,
+   "changed": 8,
+   "added": 0,
+   "removed": 0
+  },
+  "witness_files": 192,
+  "witness_files_changed": 1,
+  "witness_changed_paths": [
+   "src/components/journal/G3Dossier.astro"
+  ],
+  "changed_paths": [
+   "scripts/journal-editorial-browser.mjs",
+   "scripts/lib/journal-print-pdf-test.py",
+   "scripts/lib/journal-print-pdf.py",
+   "src/components/journal/G3Dossier.astro",
+   "src/components/journal/JournalArticleHeader.astro",
+   "src/components/journal/editorial/NewsStoryCard.astro",
+   "src/components/journal/g3-graphics/G3HistoricalPanorama.astro",
+   "src/components/journal/g3-visual/G3AnnualFinance.astro"
+  ],
+  "first_real_witness_hit": {
+   "why": "впервые дрейф задел файл, который пакет цитирует: G3Dossier.astro",
+   "consequence": "строка находки NEG-g3-cover-caption уехала с 214 на 216; подпись «G3 Ministries {cover.caption}» осталась дословно, вывод не изменился",
+   "found_by": "file-fingerprints.py и расширенные line-fingerprints.py (jsonl-строки), а не глазами"
+  },
+  "locator_recheck": {
+   "ref": "e709e02",
+   "rows": "24/24",
+   "refs": 27,
+   "failures": 0
+  },
+  "language_census": {
+   "ref": "e709e02",
+   "runs": 213,
+   "untagged": 147
+  },
+  "author_meta_census": {
+   "ref": "e709e02",
+   "files": 43,
+   "without_role": 12
+  },
+  "patch_applies": {
+   "ref": "e709e02",
+   "result": "clean"
+  },
+  "conclusion": "первый чекпойнт, где свидетель действительно задет: изменён файл цитаты, номер строки переехал, утверждение выдержало",
+  "sequence": 6,
+  "witness_files_legacy": 200
+ },
+ "witness_metric": {
+  "note": "метрика «свидетелей» унифицирована в ревизии 90: свидетель — файл, который цитирует доказательство (таблица приёмки, JSONL находок, цензы, отпечатки строк), но не примечание о дрейфе",
+  "why": "первая версия file-fingerprints.py считала свидетелями все файлы, упомянутые где угодно в пакете, включая сам раздел о дрейфе, который называет изменённые файлы по построению. По такой метрике дрейф «попадал в свидетеля» сам собой: у чекпойнтов 1–5 набегало 2–4 попадания, которых в доказательстве нет",
+  "witness_set": 192,
+  "checkpoints_recomputed": "все чекпойнты пересчитаны по одному множеству: 0,0,0,0,0,1",
+  "legacy": "прежние числа (23/26) считались по более узкому множеству — только `file` из JSONL находок"
+ },
+ "checkpoint_2026_12_02_g": {
+  "anchor": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "product_main": "6542c9b2",
+  "method": "GitHub compare API e709e02...6542c9b2: 1 коммит, 2 файла (оба изменённые)",
+  "commits": 1,
+  "tree": {
+   "anchor_blobs": 3930,
+   "current_blobs": 3933,
+   "changed": 2,
+   "added": 0,
+   "removed": 0
+  },
+  "witness_files": 192,
+  "witness_files_changed": 1,
+  "witness_changed_paths": [
+   "src/pages/biografii/index.astro"
+  ],
+  "changed_paths": [
+   "scripts/biografii-visual-parity-audit.js",
+   "src/pages/biografii/index.astro"
+  ],
+  "note": "изменённый файл входит в множество свидетелей, но ни одна цитата по строкам на него не опирается: строковые отпечатки изменились на 0",
+  "locator_recheck": {
+   "ref": "6542c9b2",
+   "rows": "24/24",
+   "refs": 27,
+   "failures": 0
+  },
+  "language_census": {
+   "ref": "6542c9b2",
+   "runs": 213,
+   "untagged": 147
+  },
+  "author_meta_census": {
+   "ref": "6542c9b2",
+   "files": 43,
+   "without_role": 12
+  },
+  "patch_applies": {
+   "ref": "6542c9b2",
+   "result": "clean"
+  },
+  "conclusion": "седьмой чекпойнт: изменён цитируемый файл, но ни одно утверждение не опирается на его строки; все цензы повторены без изменений",
+  "sequence": 7
+ },
+ "checkpoint_2026_12_02_h": {
+  "anchor": "6542c9b28b9b42f4dfb98ee81a2685633de9a77b",
+  "product_main": "dba5733",
+  "method": "GitHub compare API 6542c9b2...dba5733: 37 коммитов, 35 файлов (34 изменённых, 1 добавленный)",
+  "commits": 37,
+  "tree": {
+   "anchor_blobs": 3933,
+   "current_blobs": 3934,
+   "changed": 34,
+   "added": 1,
+   "removed": 0
+  },
+  "witness_files": 192,
+  "witness_files_changed": 5,
+  "witness_changed_paths": [
+   "src/components/nagornaya/chast-1/NagornayaChast1MainShell.astro",
+   "src/components/nagornaya/chast-2/NagornayaChast2MainShell.astro",
+   "src/components/nagornaya/chast-3/NagornayaChast3MainShell.astro",
+   "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "src/components/nagornaya/chast-5/NagornayaChast5MainShell.astro"
+  ],
+  "changed_paths": [
+   ".github/workflows/interactive-audit.yml",
+   ".github/workflows/konfessii-3d-repro.yml",
+   "404.html",
+   "_build-tools/konfessii-baptizm/reconciled-app/index.html",
+   "_build-tools/konfessii-baptizm/reconciled-app/package-lock.json",
+   "_build-tools/konfessii-baptizm/reconciled-app/scripts/normalize-built-html.mjs",
+   "css/reader-preferences.css",
+   "data/legacy-reference-ledger/manifest.json",
+   "data/legacy-reference-ledger/references-1.json",
+   "data/legacy-reference-ledger/references-2.json",
+   "data/legacy-reference-ledger/references-3.json",
+   "data/legacy-reference-ledger/references-4.json",
+   "js/reader-preferences-head.js",
+   "konfessii/russkij-baptizm/_app/index.html",
+   "scripts/bible-app-browser-adjudicate.mjs",
+   "scripts/bible-app-browser-contract.mjs",
+   "scripts/check-map-publication-status-test.cjs",
+   "scripts/check-map-publication-status.js",
+   "scripts/check-print-geometry-contract.js",
+   "scripts/dist-publication-audit.js",
+   "scripts/editorial-metadata-registry-preservation-test.js",
+   "scripts/konfessii-3d-source-repro-contract.cjs",
+   "scripts/lib/editorial-metadata-v3.js",
+   "scripts/npm-security-contract-test.mjs",
+   "scripts/npm-security-contract.mjs",
+   "scripts/print-pagination-contract.mjs",
+   "scripts/series-quiz-source-handoff-browser-contract.mjs",
+   "src/components/article-pilots/gill-series/gillLearningData.ts",
+   "src/components/nagornaya/chast-1/NagornayaChast1MainShell.astro",
+   "src/components/nagornaya/chast-2/NagornayaChast2MainShell.astro",
+   "src/components/nagornaya/chast-3/NagornayaChast3MainShell.astro",
+   "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "src/components/nagornaya/chast-5/NagornayaChast5MainShell.astro",
+   "src/lib/asset-version.js",
+   "sw.js"
+  ],
+  "note": "дрейф задел цитируемые строки: 2 из 62. Одна из них — та самая строка C4-11: продукт сам исправил слот `modified` → `published` в `NagornayaChast4MainShell.astro:35`. Находка этим не закрыта целиком: ещё 8 живых компонентов держат «Опубликовано» в слоте `modified` (5 из 13 оставшихся — мёртвые SectionSummary)",
+  "remeasured": "переписи на dba5733: locator 24/24, язык 147/213, автор 43/12, мёртвые 42/70 и 78/625, отпечатки: 5 файлов из 192, 2 строки из 62",
+  "anchor_tree": "13d41215bc7b64fab143c9a24a08c514c5ffc01b",
+  "current_tree": "dfb697310c6a21583533928d9be93b52ea144219",
+  "sequence": 8
+ },
+ "checkpoint_2026_12_02_i": {
+  "sequence": 9,
+  "anchor": "dba5733111508faff9224d4709253ee17d67a1c9",
+  "anchor_tree": "dfb697310c6a21583533928d9be93b52ea144219",
+  "current_tree": "e0b504425ea30f2d6f5efd3ea186f313364623c3",
+  "product_main": "4d7e4ee2",
+  "method": "GitHub compare API dba5733...4d7e4ee2: 5 коммитов, 8 файлов (7 изменённых, 1 добавленный)",
+  "commits": 5,
+  "tree": {
+   "anchor_blobs": 3934,
+   "current_blobs": 3935,
+   "changed": 7,
+   "added": 1,
+   "removed": 0
+  },
+  "witness_files": 192,
+  "witness_files_changed": 0,
+  "witness_changed_paths": [],
+  "changed_paths": [
+   "AGENTS-REFERENCE.md",
+   "data/genealogy/v2/edge-annotations.json",
+   "data/genealogy/v2/edges.json",
+   "data/genealogy/v2/publishable/meta.json",
+   "data/genealogy/v2/publishable/relations.json",
+   "scripts/bible-app-browser-adjudicate.mjs",
+   "scripts/bible-app-browser-contract.mjs"
+  ],
+  "note": "дрейф не задел ни одного свидетеля и ни одной цитируемой строки: 8 файлов — генeалогия, AGENTS-REFERENCE.md и два браузерных контракта",
+  "remeasured": "переписи на 4d7e4ee2: locator 24/24, язык 147/213, автор 43/12, мёртвые 42/70 и 78/625, цена URL 366/122, патч помет ложится, выборка мёртвых 5/5"
+ }
+}
