@@ -1,0 +1,352 @@
+[
+ {
+  "route": "/articles/cerkovnaya-disciplina-vlast-granicy-zashchita/",
+  "claim": "Шесть уровн",
+  "n": 6,
+  "ords_found": 2,
+  "ok": false
+ },
+ {
+  "route": "/articles/cerkovnaya-disciplina-vlast-granicy-zashchita/",
+  "claim": "четыре шаг",
+  "n": 4,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/cerkovnaya-disciplina-vlast-granicy-zashchita/",
+  "claim": "Восемь признак",
+  "n": 8,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/cerkovnaya-disciplina-vlast-granicy-zashchita/",
+  "claim": "Десять признак",
+  "n": 10,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/chto-bibliya-nazyvaet-serdcem/",
+  "claim": "три ошибк",
+  "n": 3,
+  "ords_found": 3,
+  "ok": true
+ },
+ {
+  "route": "/articles/dzhon-gill-chast-3-nasledie/",
+  "claim": "четыре вопрос",
+  "n": 4,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/dzhon-gill-chast-4-ekzeget/",
+  "claim": "пять шаг",
+  "n": 5,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+  "claim": "три способ",
+  "n": 3,
+  "ords_found": 3,
+  "ok": true
+ },
+ {
+  "route": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+  "claim": "два вопрос",
+  "n": 2,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+  "claim": "три уровн",
+  "n": 3,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/kak-menyaetsya-serdce/",
+  "claim": "три ошибк",
+  "n": 3,
+  "ords_found": 3,
+  "ok": true
+ },
+ {
+  "route": "/articles/kogda-uhodit-kogda-ostavatsya/",
+  "claim": "семь вопрос",
+  "n": 7,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/kogda-uhodit-kogda-ostavatsya/",
+  "claim": "Двенадцать вопрос",
+  "n": 12,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/krajne-li-isporcheno-serdce/",
+  "claim": "три уровн",
+  "n": 3,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/krajne-li-isporcheno-serdce/",
+  "claim": "две ошибк",
+  "n": 2,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/lot-i-sodom/",
+  "claim": "Восемь вопрос",
+  "n": 8,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/novoe-serdce/",
+  "claim": "Четыре ошибк",
+  "n": 4,
+  "ords_found": 4,
+  "ok": true
+ },
+ {
+  "route": "/articles/osvobozhdennoe-serdce/",
+  "claim": "три ошибк",
+  "n": 3,
+  "ords_found": 3,
+  "ok": true
+ },
+ {
+  "route": "/articles/otstupniki-biblii-iuda-saul-ierovoam-dimas/",
+  "claim": "Две ошибк",
+  "n": 2,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/",
+  "claim": "шесть вопрос",
+  "n": 6,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/",
+  "claim": "два правил",
+  "n": 2,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/",
+  "claim": "четыре вопрос",
+  "n": 4,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/",
+  "claim": "четыре уровн",
+  "n": 4,
+  "ords_found": 1,
+  "ok": false
+ },
+ {
+  "route": "/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/",
+  "claim": "два способ",
+  "n": 2,
+  "ords_found": 2,
+  "ok": true
+ },
+ {
+  "route": "/articles/serdce-i-duh/",
+  "claim": "четыре ошибк",
+  "n": 4,
+  "ords_found": 4,
+  "ok": true
+ },
+ {
+  "route": "/articles/serdce-i-iskushenie/",
+  "claim": "три ошибк",
+  "n": 3,
+  "ords_found": 3,
+  "ok": true
+ },
+ {
+  "route": "/articles/serdce-spravochnik/",
+  "claim": "Четыре вопрос",
+  "n": 4,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya/",
+  "claim": "пять вопрос",
+  "n": 5,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya/",
+  "claim": "Семь вопрос",
+  "n": 7,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/sovest-vnutrenniy-sud/",
+  "claim": "три ошибк",
+  "n": 3,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+  "claim": "Шесть причин",
+  "n": 6,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+  "claim": "восемь признак",
+  "n": 8,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+  "claim": "два вопрос",
+  "n": 2,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+  "claim": "четыре причин",
+  "n": 4,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+  "claim": "три позици",
+  "n": 3,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/steven-lawson-samoobman-i-publichnyy-golos/",
+  "claim": "восемь позици",
+  "n": 8,
+  "ords_found": 1,
+  "ok": false
+ },
+ {
+  "route": "/articles/strah-bozhij-rabskij-ili-synovnij/",
+  "claim": "три ошибк",
+  "n": 3,
+  "ords_found": 3,
+  "ok": true
+ },
+ {
+  "route": "/articles/svoboda-vo-hriste/",
+  "claim": "три ошибк",
+  "n": 3,
+  "ords_found": 3,
+  "ok": true
+ },
+ {
+  "route": "/articles/tma-na-serdce/",
+  "claim": "три ошибк",
+  "n": 3,
+  "ords_found": 3,
+  "ok": true
+ },
+ {
+  "route": "/articles/vernye-i-neizvestnye-zdorovoe-pastyrstvo/",
+  "claim": "Двенадцать вопрос",
+  "n": 12,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/articles/vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya/",
+  "claim": "четыре уровн",
+  "n": 4,
+  "ords_found": 2,
+  "ok": false
+ },
+ {
+  "route": "/baptisty-rossii/dva-sezda-1884/",
+  "claim": "Две модел",
+  "n": 2,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/baptisty-rossii/goneniya-i-sovest/",
+  "claim": "две позици",
+  "n": 2,
+  "ords_found": 1,
+  "ok": false
+ },
+ {
+  "route": "/baptisty-rossii/goneniya-i-sovest/",
+  "claim": "Пять модел",
+  "n": 5,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/baptisty-rossii/noch-na-kure/",
+  "claim": "две модел",
+  "n": 2,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/baptisty-rossii/sovetskaya-noch/",
+  "claim": "Четыре шаг",
+  "n": 4,
+  "ords_found": 2,
+  "ok": false
+ },
+ {
+  "route": "/baptisty-rossii/vsehib-1944/",
+  "claim": "четыре уровн",
+  "n": 4,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/baptisty-rossii/vsehib-1944/",
+  "claim": "два уровн",
+  "n": 2,
+  "ords_found": 0,
+  "ok": null
+ },
+ {
+  "route": "/hard-texts/enoh-prorochestvoval-iuda-14-15-4q204/",
+  "claim": "два уровн",
+  "n": 2,
+  "ords_found": 1,
+  "ok": false
+ },
+ {
+  "route": "/hard-texts/kniga-enoha-kotoroy-ne-bylo-kak-raznye-proizvedeniya-stali-korpusom/",
+  "claim": "Три уровн",
+  "n": 3,
+  "ords_found": 0,
+  "ok": null
+ }
+]

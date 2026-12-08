@@ -1,0 +1,95 @@
+{
+ "product_main": "4d7e4ee2",
+ "method": "неразмеченные прогоны группируются по экземпляру открывающего тега; это и есть число вставок lang=\"grc\"",
+ "rows": [
+  {
+   "route": "/hard-texts/duhi-v-temnice-noi-kreshchenie-pobeda/",
+   "file": "src/content/articles/duhi-v-temnice-noi-kreshchenie-pobeda.mdx",
+   "source_kind": "mdx",
+   "untagged_runs": 112,
+   "elements_to_tag": 0,
+   "runs_outside_any_element": 112,
+   "busiest_elements": []
+  },
+  {
+   "route": "/nagornaya/chast-4/",
+   "file": "src/components/nagornaya/chast-4/NagornayaChast4MainShell.astro",
+   "source_kind": "astro",
+   "untagged_runs": 26,
+   "elements_to_tag": 6,
+   "runs_outside_any_element": 16,
+   "busiest_elements": [
+    3,
+    3,
+    1
+   ]
+  },
+  {
+   "route": "/articles/dzhon-gill-chast-4-ekzeget/",
+   "file": "src/components/article-pilots/gill-part4/GillPart4ArticleBody.astro",
+   "source_kind": "astro",
+   "untagged_runs": 3,
+   "elements_to_tag": 1,
+   "runs_outside_any_element": 1,
+   "busiest_elements": [
+    2
+   ]
+  },
+  {
+   "route": "/articles/sem-tipov-razlichenie-uchiteley/",
+   "file": "src/content/articles/sem-tipov-razlichenie-uchiteley.mdx",
+   "source_kind": "mdx",
+   "untagged_runs": 3,
+   "elements_to_tag": 0,
+   "runs_outside_any_element": 3,
+   "busiest_elements": []
+  },
+  {
+   "route": "/articles/serdce-i-telo/",
+   "file": "src/components/article-pilots/serdce-telo/SerdceTeloBody.astro",
+   "source_kind": "astro",
+   "untagged_runs": 1,
+   "elements_to_tag": 1,
+   "runs_outside_any_element": 0,
+   "busiest_elements": [
+    1
+   ]
+  },
+  {
+   "route": "/articles/skrytye-idoly-serdca/",
+   "file": "src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro",
+   "source_kind": "astro",
+   "untagged_runs": 1,
+   "elements_to_tag": 1,
+   "runs_outside_any_element": 0,
+   "busiest_elements": [
+    1
+   ]
+  },
+  {
+   "route": "/articles/strah-bozhij-rabskij-ili-synovnij/",
+   "file": "src/components/article-pilots/strah-bozhij/StrahBozhijBody.astro",
+   "source_kind": "astro",
+   "untagged_runs": 1,
+   "elements_to_tag": 1,
+   "runs_outside_any_element": 0,
+   "busiest_elements": [
+    1
+   ]
+  }
+ ],
+ "totals": {
+  "untagged_runs": 147,
+  "elements_to_tag": 10,
+  "runs_per_edit": 14.7,
+  "runs_outside_any_element": 132,
+  "runs_inside_elements": 15
+ },
+ "two_kinds_of_fix": {
+  "attribute_insertions": 10,
+  "inline_wrappers_needed": 132,
+  "why": "в astro прогон лежит внутри тега — нужен атрибут; в mdx прогон лежит в обычном тексте — атрибута нет, нужен span. Это разные правки и разная стоимость"
+ },
+ "what_this_changes": "правка не равна «147 правок»: в nagornaya это 6 атрибутов, в mdx — 132 обёртки, потому что там размечать нечего",
+ "mismatches_with_census": []
+}
