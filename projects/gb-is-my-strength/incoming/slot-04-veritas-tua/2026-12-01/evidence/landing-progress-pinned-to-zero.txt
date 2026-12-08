@@ -1,25 +1,34 @@
-THE ROUTE AND ITS NUMBERS
-  src/pages/baptisty-rossii/index.astro
-    done-min=0  part-min=0  total-min=229
+A. THE WIDGET IS ON THE ROUTE
+   #gbs2Pct rendered : True
+   #gbs2Ring rendered: True
+   controller writes : ['#gbs2Pct', '#gbs2Ring']
 
-  src/components/baptisty-rossii/BaptistyRossiiBookLanding.astro
-    renders #gbs2Pct  : True
-    renders #gbs2Ring : True
+B. THE FORMULA, AND WHAT A ZERO PART DOES TO IT
+   formula found verbatim : True
+   landing attrs          : done=0 part=0 total=229
+   outputs over pct 0..100: [0]
+   comparison part (55/21/229): 10 distinct values
 
-  controller multiplies pct by partMin : True
+C. THE ROUTE IS A READING SURFACE
+   data-pagefind-body : True
+   <article> tags     : 1
+   <p> tags           : 17
 
-  seriesPc over pct = 0..100 : min=0 max=0 distinct=[0]
+D. THE PART PAGES, WHICH TEACH THE READER THE WIDGET TRACKS THEM
+   parts with part-min : 10
+   values              : [17, 24, 25, 18, 21, 23, 28, 27, 26, 20]
 
-IS IT A READING SURFACE?
-  data-pagefind-body in the landing body : True
-  <article> in the landing component     : 1
+E. THE ONLY CHECK
+   G57 line found        : True
+   product line          : if (!/data-gbs2-done-min="\d+"/.test(html) || !/data-gbs2-part-min="\d+"/.test(html) || !/data-gbs2-total-min=
+   G57 tests /\d+/ only, and "0" is a digit match — a zero part passes
 
-  part pages with a part-min : 10   values [17, 18, 20, 21, 23, 24, 25, 26, 27, 28]
+control A — the ring and the number both render on this route : OK
+control B — pct*partMin with partMin=0 collapses to a constant: [0] : OK
+control C — reading surface: pagefind-body=True, article=1, paragraphs=17 : OK
+control D — all 10 part pages carry a non-zero part and 10 distinct outputs : OK
+control E — the only gate matches digits, and "0" is a digit : OK
 
-  guard regex for part-min : accepts any digits, including 0
-
-control A — the element is rendered on this route : OK
-control B — a zero part provably collapses the expression : OK ([0])
-control C — the route is a reading surface, not a cover : OK
-control D — the part pages beside it carry non-zero parts : OK (10)
-control E — the only guard accepts "0" : OK
+VERDICT: the landing renders a progress ring fed partMin=0, so the percentage
+         is 0 for every scroll position. Sibling part pages yield 10
+         distinct values from the same formula. The gate accepts "0".
