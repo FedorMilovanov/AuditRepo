@@ -42,7 +42,32 @@ for pat in SOURCES:
         markup += io.open(f, encoding="utf-8", errors="ignore").read()
         files_read += 1
 
+# §CN67: "absent from the sources" is not "dead". A class can be injected by the
+# BUILD, which writes it into the HTML after the sources are compiled - the orphan
+# gate already knows this (§CN27/§CN29) and subtracts build_generated. The first
+# version of this script did not, and proposed deleting 52 rules of the relations
+# panel that check-engine-contracts.js asserts must exist.
+build_generated = set()
+_gen = os.path.join(ROOT, "scripts", "project-relations-to-dist.mjs")
+if os.path.exists(_gen):
+    for m in re.finditer(r'class=([\"\'])([a-zA-Z][a-zA-Z0-9_ -]*)\1',
+                         io.open(_gen, encoding="utf-8", errors="ignore").read()):
+        build_generated.update(m.group(2).split())
+# every build script that writes a class attribute into html
+for _f in glob.glob(os.path.join(ROOT, "scripts", "*.mjs")) + glob.glob(os.path.join(ROOT, "scripts", "*.js")):
+    try:
+        _t = io.open(_f, encoding="utf-8", errors="ignore").read()
+    except Exception:
+        continue
+    if "class=" not in _t:
+        continue
+    for m in re.finditer(r'class=([\"\'])([a-zA-Z][a-zA-Z0-9_ -]*)\1', _t):
+        build_generated.update(m.group(2).split())
+print("build-generated classes: %d" % len(build_generated))
+
 def alive(name):
+    if name in build_generated:
+        return True
     return re.search(r"(?<![a-z0-9_-])" + re.escape(name) + r"(?![a-z0-9_-])",
                      markup) is not None
 
