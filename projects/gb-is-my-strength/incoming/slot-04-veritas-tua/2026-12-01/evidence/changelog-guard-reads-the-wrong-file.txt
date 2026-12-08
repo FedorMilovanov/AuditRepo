@@ -1,23 +1,36 @@
-THE GUARD (audit-pro.js:4239)
-  reads 'AGENTS.md'            : True
-  reads 'AUDIT_HISTORY.md'     : False
+A. WHICH FILE THE GUARD READS
+   body located            : True  (1242 chars)
+   reads AGENTS.md         : True
+   reads AUDIT_HISTORY.md  : False
 
-WHERE THE ROWS LIVE
-  AGENTS.md        : 8148 bytes, 0 AGENTS-r rows
-  AUDIT_HISTORY.md : 164846 bytes, 95 AGENTS-r rows (r140..r243)
+B. AGENTS.md — THE FILE IT READS
+   `AGENTS-r` rows         : 0
+   the guard's own regex   : null  -> early return, every run
 
-  claim regex matches AGENTS.md        : False
-  claim regex matches AUDIT_HISTORY.md : True  (r212 = 164)
+C. AUDIT_HISTORY.md — WHERE THE DATA IS
+   `**AGENTS-rNN**` rows   : 95
+   the same regex matches  : r212 = «164 passed»
 
-THE QUANTITY THE GUARD COUNTS
-  occurrences of 'R.ok(' in audit-pro.js : 160
-    of which with a template literal     : 51  (one per item at runtime)
+D. WHAT THE GUARD WOULD COUNT
+   counts textual R.ok(    : True
+   R.ok( occurrences       : 160
+   R.err( occurrences      : 168
+   R.ok( inside loop bodies: 117
+   occurrences are a static property of the source; R.passed at runtime
+   grows once per iteration — the two are not the same quantity
 
-  the missing-claim branch calls R.note  : True
-  the drift branch calls R.note          : True
+E. HOW THE GUARD REPORTS
+   R.note (cannot fail)    : True
+   R.err  (would fail)     : False
 
-control A — the guard reads AGENTS.md, not the changelog : OK
-control B — AGENTS.md has no AGENTS-r rows : OK (0)
-control C — the rows exist one file away : OK (95)
-control D — counted quantity is occurrences, not results : OK (160 vs 51 looped)
-control E — the misread is wired to an inert channel : OK
+control A — the guard reads AGENTS.md and never AUDIT_HISTORY.md : OK
+control B — AGENTS.md has zero changelog rows, so the regex cannot match : OK
+control C — the data exists next door (95 rows) and the same regex matches : OK
+control D — it counts occurrences (160), not results (claim says 164) : OK
+control E — it reports through R.note, which cannot fail a run : OK
+
+VERDICT: the guard that declares changelog/code consistency reads AGENTS.md
+         (0 changelog rows) instead of AUDIT_HISTORY.md (95). Its regex
+         cannot match, so it has never compared anything; had the path been right
+         it would have counted source occurrences, not results; and it reports
+         through a channel that cannot fail.
