@@ -1,34 +1,36 @@
-THE CHANNELS
-  R.err   -> this.errors    : errors
-  R.warn  -> this.warnings  : warnings
-  R.ok    -> this.passed    : passed
-  R.note  -> this.info      : info
-  verdict : process.exit(R.errors.length ? 1 : 0)  found=True
+A. THE CHANNELS INSIDE ONE RUNNER
+   note() -> info      : True
+   warn() -> warnings  : True
+   err()  -> errors    : True
+   verdict             : exit(R.errors.length ? 1 : 0) -> True
+   call sites          : {'R.note': 17, 'R.warn': 61, 'R.err': 168}
+   findings that cannot fail a run : 78
 
-THE GUARD (audit-pro.js:3770)
-  compares og:image with fetchpriority=high : True
-  calls it makes                            : ['err', 'note', 'ok']
-  on a mismatch it calls R.note             : True
+B. G90, THE GUARD ITSELF
+   compares og:image with LCP candidates : True
+   collects offenders                    : True
+   reports via R.note                    : True
+   reports via R.err (would fail)        : False
+   wording is advisory                   : True
 
-THE DIVERGENCE TODAY
-  components emitting og:image      : 45
-  of those with an LCP-high image   : 25
-  disagreeing                       : 6
-      src/components/article-pilots/antisovetov/AntisovetovPageHead.astro
-        og=og-20-antisovetov-pastoru  lcp=['mirror']
-      src/components/article-pilots/gill-part1/GillPart1PageHead.astro
-        og=og-dzhon-gill-chast-1-chelovek  lcp=['gill-study-portrait']
-      src/components/article-pilots/gill-spravochnik/GillSpravochnikPageHead.astro
-        og=og-dzhon-gill-spravochnik  lcp=['gill-five-volumes-shelf']
-      src/components/article-pilots/hermenevtika/HermenevtikaPageHead.astro
-        og=og-hermenevtika-hristotsentrichnaya-otsenka  lcp=['hermenevtika-preview']
-      src/components/article-pilots/kod-da-vinchi/KodDaVinchiPageHead.astro
-        og=og-kod-da-vinchi  lcp=['hero-kod-da-vinchi']
-      src/components/article-pilots/krajne/KrajnePageHead.astro
-        og=og-krajne-isporcheno  lcp=['ieremia-judea-fall']
+C. THE MISMATCH TODAY (components; dist is not built on this anchor)
+   components carrying og:image : 51
+   with an LCP signal           : 25
+   aligned                      : 19
+   MISMATCH                     : 6
+     AntisovetovPageHead.astro            og=og-20-antisovetov-pastoru                    lcp=['mirror']
+     GillPart1PageHead.astro              og=og-dzhon-gill-chast-1-chelovek               lcp=['gill-study-portrait']
+     GillSpravochnikPageHead.astro        og=og-dzhon-gill-spravochnik                    lcp=['gill-five-volumes-shelf']
+     HermenevtikaPageHead.astro           og=og-hermenevtika-hristotsentrichnaya-otsenk   lcp=['hermenevtika-preview']
+     KodDaVinchiPageHead.astro            og=og-kod-da-vinchi                             lcp=['hero-kod-da-vinchi']
+     KrajnePageHead.astro                 og=og-krajne-isporcheno                         lcp=['ieremia-judea-fall']
 
-control A — note is inert, err is load-bearing : OK
-control B — the guard compares and calls R.note : OK
-control C — a divergence exists today : OK (6)
-control D — the same script has a failing channel : OK
-control E — the guard's wording is advisory, not a rule : OK
+control A — R.note writes to info and the verdict reads only errors : OK
+control B — G90 compares two sets, collects offenders and reports them through R.note : OK
+control C — the mismatch exists today (6 components), so the channel is used : OK
+control D — the same object owns R.err -> errors, so this is a choice, not a limit : OK
+control E — the guard's own wording is «consider aligning», i.e. advice : OK
+
+VERDICT: 6 og/LCP disagreements are reported through a channel the
+         verdict never reads. 17 note- and 61-warn call sites
+         share that channel. Nobody can tell 6 decisions from 6 drifts.

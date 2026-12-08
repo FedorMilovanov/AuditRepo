@@ -1,138 +1,140 @@
 #!/usr/bin/env python3
-"""§CF — the one guard that compares a page's og:image with its LCP image reports
-through a channel that cannot fail.
+"""§CN82 — the only check that compares an og:image with the page's LCP candidate
+writes its finding into a channel the verdict never reads.
 
-THE GUARD. scripts/audit-pro.js:3770 ogImageHeroAlignmentGuard compares, for every
-built page, the basename of og:image against the basenames of images carrying
-fetchpriority="high" (the LCP candidates). When they differ it calls
+§CF1-2: audit-pro.js G90 `ogImageHeroAlignmentGuard` builds a list of pages whose
+og:image name is not among the fetchpriority="high" images, and then calls
+    R.note(`og:image differs from LCP-priority image (consider aligning …)`);
+R.note is defined as  note(msg) { this.info.push(msg); }  and the verdict is
+    process.exit(R.errors.length ? 1 : 0);
+so `info` is never read. The same object owns R.err -> this.errors. It is a choice,
+not a limitation of the runner.
 
-    R.note(`og:image differs from LCP-priority image …`)
+RE-MEASURED ON THE ANCHOR. §CF mentioned "G57"; the guard is G90 (its own header
+comment says "G90. Heroes use the same image for OG-meta and on-page hero"). The
+counts inside the same runner:
+    R.note(...)  17 calls
+    R.warn(...)  61 calls
+    R.err(...)  168 calls
+The verdict reads only `errors`. So 78 findings across 17 + 61 sites are structurally
+unable to fail a run — this is not one guard with one blind channel, it is a
+two-tier reporting system whose lower tier has no effect on the exit code.
 
-and R.note is defined at :136 as
-
-    note(msg) { this.info.push(msg); }
-
-while the script's verdict is
-
-    :4792  process.exit(R.errors.length ? 1 : 0);
-
-So a divergence from this guard can NEVER fail a run: it lands in `info`, and `info`
-is not consulted. Compare R.err (:133 -> this.errors), which does decide the exit code.
-
-THE OFFENDERS. Replicating the guard's own comparison over the components that emit
-og:image: 45 emit one, 25 also carry a fetchpriority="high" image, and 6 of those 25
-disagree:
-
-    AntisovetovPageHead      og=og-20-antisovetov-pastoru   lcp=mirror
-    GillPart1PageHead        og=og-dzhon-gill-chast-1       lcp=gill-study-portrait
-    GillSpravochnikPageHead  og=og-dzhon-gill-spravochnik   lcp=gill-five-volumes-shelf
-    HermenevtikaPageHead     og=og-hermenevtika-…           lcp=hermenevtika-preview
-    KodDaVinchiPageHead      og=og-kod-da-vinchi            lcp=hero-kod-da-vinchi
-    KrajnePageHead           og=og-krajne-isporcheno        lcp=ieremia-judea-fall
-
-WHY IT IS A DEFECT, AND WHY IT IS NOT INFLATED. An og image that differs from the LCP
-image is not an error by itself — a page may legitimately use a portrait for a social
-card and a different hero for the page. The audit's own text says «consider aligning»,
-which is a suggestion, not a rule. The defect is therefore NOT «6 pages are wrong».
-It is that a check was written, wired to find a real divergence, and connected to a
-channel where its finding is inert — so no one can tell whether the six are decisions
-or drift. §CB was an observer that never looks at the writer; this is an observer that
-looks, sees, and cannot say.
-
-Controls are chosen so the arm can fail:
-  A  R.note really writes to `info`, and the exit code really is a function of
-     `errors` alone — otherwise the channel would be load-bearing and there is no
-     finding
-  B  the guard really compares the two image sets and really calls R.note on a
-     mismatch — it is not dead code
-  C  a divergence really exists today (6 of 25 comparable pages), so the channel is
-     not merely unused
-  D  the same file has a channel that DOES fail (R.err -> errors) — so this is a
-     choice within one script, not a limitation of the runner
-  E  the guard's own wording is advisory («consider»), so the finding is «the
-     divergence was never triaged», not «6 pages are broken»
+CONTROLS
+  A  R.note writes to `info`, and the exit code is a function of `errors` only
+  B  G90 really compares two sets and really calls R.note on a mismatch (not dead code)
+  C  the mismatch exists today, so the channel is not merely unused
+  D  the same object has a channel that DOES fail (R.err -> errors)
+  E  the guard's own wording is advisory ("consider"), so the finding is
+     «a disagreement nobody ever decided on», not «6 broken pages»
 """
-import os, re, sys, glob
+import os
+import re
+import sys
 
 ROOT = os.environ.get("PRODUCT_ROOT", "/tmp/gbs")
+AUDIT = os.path.join(ROOT, "scripts/audit-pro.js")
 
+src = open(AUDIT, encoding="utf-8").read()
 
-def read(p):
-    try:
-        return open(os.path.join(ROOT, p), encoding="utf-8", errors="ignore").read()
-    except OSError:
-        return ""
+# ---- A: the channels
+note_def = re.search(r"note\(msg\)\s*\{\s*this\.info\.push\(msg\);\s*\}", src)
+err_def = re.search(r"err\(msg\)\s*\{\s*this\.errors\.push\(msg\);\s*\}", src)
+warn_def = re.search(r"warn\(msg\)\s*\{\s*this\.warnings\.push\(msg\);\s*\}", src)
+verdict = re.search(r"process\.exit\(R\.errors\.length\s*\?\s*1\s*:\s*0\)", src)
 
+counts = {
+    "R.note": len(re.findall(r"R\.note\(", src)),
+    "R.warn": len(re.findall(r"R\.warn\(", src)),
+    "R.err": len(re.findall(r"R\.err\(", src)),
+}
 
-apat = read("scripts/audit-pro.js")
+# ---- B: G90 body
+g90_start = src.find("G90. Heroes use the same image")
+g90 = src[g90_start:src.find("ROUND 11", g90_start)] if g90_start >= 0 else ""
+has_lcp = 'fetchpriority' in g90 and 'lcpCandidates' in g90
+has_offenders = 'offenders.push' in g90
+calls_note = 'R.note(' in g90
+calls_err = 'R.err(' in g90
+advisory = 'consider aligning' in g90
 
-print("THE CHANNELS")
-ch = {}
-for name in ["err", "warn", "ok", "note"]:
-    m = re.search(name + r"\(msg\)\s*\{\s*this\.(\w+)\.push\(msg\)", apat)
-    ch[name] = m.group(1) if m else "?"
-    print(f"  R.{name:<5} -> this.{ch.get(name, '?'):<9} : {ch.get(name, '?')}")
-exit_line = re.search(r"process\.exit\(R\.errors\.length \? 1 : 0\)", apat)
-print(f"  verdict : process.exit(R.errors.length ? 1 : 0)  found={bool(exit_line)}")
+# ---- C: the mismatch today, measured on COMPONENTS (dist is not built)
+comps = []
+for base, _, files in os.walk(os.path.join(ROOT, "src")):
+    for f in files:
+        if not f.endswith(".astro"):
+            continue
+        p = os.path.join(base, f)
+        t = open(p, encoding="utf-8", errors="ignore").read()
+        if "og:image" not in t:
+            continue
+        comps.append((os.path.relpath(p, ROOT), t))
 
-i = apat.find("function ogImageHeroAlignmentGuard")
-blk = apat[i:i + 3000] if i >= 0 else ""
-calls = re.findall(r"R\.(note|err|warn|ok)\(", blk)
-print(f"\nTHE GUARD (audit-pro.js:{apat[:i].count(chr(10)) + 1 if i >= 0 else '?'})")
-print(f"  compares og:image with fetchpriority=high : "
-      f"{'og:image' in blk and 'fetchpriority' in blk}")
-print(f"  calls it makes                            : {sorted(set(calls))}")
-print(f"  on a mismatch it calls R.note             : {'note' in calls}")
-
-# replicate the comparison on source components
-HIGH = 'fetchpriority="high"'
-
-
-def strip(u):
-    return re.sub(r"\.(webp|jpe?g|png)$", "", re.sub(r"-\d+w\.", ".", os.path.basename(u)))
-
-
-comp_files = glob.glob(os.path.join(ROOT, "src/**/*.astro"), recursive=True)
-emitting = comparable = 0
-offenders = []
-for f in comp_files:
-    t = read(os.path.relpath(f, ROOT))
-    og = re.search(r'property="og:image"[^>]*content="([^"]+)"', t) or \
-         re.search(r'content="([^"]+)"[^>]*property="og:image"', t)
-    if not og:
+ALIGNED, MISMATCH, NO_SIGNAL = [], [], []
+for path, t in comps:
+    og = re.search(r'og:image["\']?\s+content=["\']([^"\']+)', t) or \
+         re.search(r'content=["\']([^"\']+)["\'][^>]*og:image', t) or \
+         re.search(r'og:image[^\n]{0,120}?(/images/[^\s"\'`)]+)', t)
+    high = re.findall(r'([^\s"\'`)]+\.(?:webp|jpe?g|png))["\'][^>]{0,200}?fetchpriority=["\']high', t)
+    high2 = re.findall(r'fetchpriority=["\']high["\'][^>]{0,200}?([^\s"\'`)]+\.(?:webp|jpe?g|png))', t)
+    high = sorted(set(high + high2))
+    if not og or not high:
+        NO_SIGNAL.append(path)
         continue
-    emitting += 1
-    if HIGH not in t:
-        continue
-    comparable += 1
-    ogN = strip(og.group(1))
-    lcp = [strip(m) for m in re.findall(r'(?:href|src)="([^"]+\.(?:webp|jpe?g|png))"[^>]*' + HIGH, t)]
-    lcp += [strip(m) for m in re.findall(HIGH + r'[^>]*(?:href|src)="([^"]+\.(?:webp|jpe?g|png))"', t)]
-    if lcp and ogN not in lcp:
-        offenders.append((os.path.relpath(f, ROOT), ogN, sorted(set(lcp))[:2]))
+    name = og.group(1).split("/")[-1]
+    name = re.sub(r"-\d+w\.", ".", name)
+    name = re.sub(r"\.(webp|jpe?g|png)$", "", name)
+    hnames = {re.sub(r"\.(webp|jpe?g|png)$", "", re.sub(r"-\d+w\.", ".", h.split("/")[-1])) for h in high}
+    (ALIGNED if name in hnames else MISMATCH).append((path, name, sorted(hnames)))
 
-print(f"\nTHE DIVERGENCE TODAY")
-print(f"  components emitting og:image      : {emitting}")
-print(f"  of those with an LCP-high image   : {comparable}")
-print(f"  disagreeing                       : {len(offenders)}")
-for r, o, l in offenders:
-    print(f"      {r}")
-    print(f"        og={o}  lcp={l}")
-
-advisory = "consider aligning" in blk
-
-# ---- controls --------------------------------------------------------------
+print("A. THE CHANNELS INSIDE ONE RUNNER")
+print(f"   note() -> info      : {bool(note_def)}")
+print(f"   warn() -> warnings  : {bool(warn_def)}")
+print(f"   err()  -> errors    : {bool(err_def)}")
+print(f"   verdict             : exit(R.errors.length ? 1 : 0) -> {bool(verdict)}")
+print(f"   call sites          : {counts}")
+print(f"   findings that cannot fail a run : {counts['R.note'] + counts['R.warn']}")
 print()
-ctrl_a = ch.get("note") == "info" and ch.get("err") == "errors" and bool(exit_line)
-print(f"control A — note is inert, err is load-bearing : {'OK' if ctrl_a else 'BROKEN'}")
-ctrl_b = "og:image" in blk and "fetchpriority" in blk and "note" in calls
-print(f"control B — the guard compares and calls R.note : {'OK' if ctrl_b else 'BROKEN'}")
-ctrl_c = len(offenders) >= 1
-print(f"control C — a divergence exists today : {'OK' if ctrl_c else 'BROKEN'} ({len(offenders)})")
-ctrl_d = ch.get("err") == "errors" and "R.err(" in apat
-print(f"control D — the same script has a failing channel : {'OK' if ctrl_d else 'BROKEN'}")
-ctrl_e = advisory
-print(f"control E — the guard's wording is advisory, not a rule : {'OK' if ctrl_e else 'BROKEN'}")
+print("B. G90, THE GUARD ITSELF")
+print(f"   compares og:image with LCP candidates : {has_lcp}")
+print(f"   collects offenders                    : {has_offenders}")
+print(f"   reports via R.note                    : {calls_note}")
+print(f"   reports via R.err (would fail)        : {calls_err}")
+print(f"   wording is advisory                   : {advisory}")
+print()
+print("C. THE MISMATCH TODAY (components; dist is not built on this anchor)")
+print(f"   components carrying og:image : {len(comps)}")
+print(f"   with an LCP signal           : {len(ALIGNED) + len(MISMATCH)}")
+print(f"   aligned                      : {len(ALIGNED)}")
+print(f"   MISMATCH                     : {len(MISMATCH)}")
+for path, name, hn in MISMATCH:
+    print(f"     {os.path.basename(path):36s} og={name[:42]:44s} lcp={hn[:2]}")
+print()
 
-ok = ctrl_a and ctrl_b and ctrl_c and ctrl_d and ctrl_e
-sys.exit(0 if ok else 1)
+ok = True
+
+
+def control(name, cond, detail):
+    global ok
+    print(f"control {name} — {detail} : {'OK' if cond else 'FAIL'}")
+    if not cond:
+        ok = False
+
+
+control("A", bool(note_def) and bool(verdict) and "info" in (note_def.group(0) if note_def else ""),
+        "R.note writes to info and the verdict reads only errors")
+control("B", has_lcp and has_offenders and calls_note,
+        "G90 compares two sets, collects offenders and reports them through R.note")
+control("C", len(MISMATCH) > 0,
+        f"the mismatch exists today ({len(MISMATCH)} components), so the channel is used")
+control("D", bool(err_def) and "errors" in (err_def.group(0) if err_def else ""),
+        "the same object owns R.err -> errors, so this is a choice, not a limit")
+control("E", advisory, "the guard's own wording is «consider aligning», i.e. advice")
+
+print()
+if not ok:
+    raise SystemExit(1)
+print(f"VERDICT: {len(MISMATCH)} og/LCP disagreements are reported through a channel the")
+print(f"         verdict never reads. {counts['R.note']} note- and {counts['R.warn']}-warn call sites")
+print(f"         share that channel. Nobody can tell {len(MISMATCH)} decisions from {len(MISMATCH)} drifts.")
+sys.exit(0)
