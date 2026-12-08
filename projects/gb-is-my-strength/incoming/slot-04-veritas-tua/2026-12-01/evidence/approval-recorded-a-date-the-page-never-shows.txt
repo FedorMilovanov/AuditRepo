@@ -1,0 +1,77 @@
+THE FILE VERSUS WHAT THE PRODUCT READS
+  records in data/editorial-metadata.json      : 43
+      approved                        : 1
+      inconsistent-needs-review       : 42
+  review-decision ledgers                     : 9
+  changes carried by those ledgers             : 48
+  records after merging (+ supplements)        : 78
+  statuses as readRegistry() returns them      : {'approved': 78}
+
+THE TWO MEANINGS OF «approved», both live in one value
+  /articles/20-antisovetov-pastoru/
+      from: reviewStatus='inconsistent-needs-review'  editorialModifiedAt='2026-06-12T15:14:46+03:00'
+      to  : reviewStatus='approved'  editorialModifiedAt='2026-08-04T23:29:43.000Z'
+
+THE APPROVED VALUE AGAINST THE PAGE IT DESCRIBES
+  comparable routes                            : 48
+  registry date == page date                   : 24
+  registry date != page date                   : 24
+
+    /articles/20-antisovetov-pastoru/                    page 2026-07-09  registry 2026-08-05  search 2026-05-21
+    /articles/dzhon-gill-chast-1-chelovek/               page 2026-07-09  registry 2026-07-24  search 2026-06-09
+    /articles/dzhon-gill-chast-2-uchenyi/                page 2026-07-09  registry 2026-08-01  search 2026-06-09
+    /articles/dzhon-gill-chast-3-nasledie/               page 2026-07-09  registry 2026-07-24  search 2026-06-09
+    /articles/dzhon-gill-chast-4-ekzeget/                page 2026-07-09  registry 2026-07-24  search 2026-07-08  <-- search agrees with page
+    /articles/dzhon-gill-istoricheskiy-kontekst/         page 2026-07-09  registry 2026-08-01  search 2026-06-09
+    /articles/dzhon-gill-spravochnik/                    page 2026-07-09  registry 2026-08-01  search 2026-06-09
+    /articles/hermenevticheskaya-otsenka-hristotsentri   page 2026-07-09  registry 2026-09-06  search 2026-05-21
+    /articles/kod-da-vinchi/                             page 2026-07-09  registry 2026-07-05  search 2026-05-21
+    /articles/krajne-li-isporcheno-serdce/               page 2026-07-09  registry 2026-07-05  search 2026-06-03
+    /baptisty-rossii/dva-sezda-1884/                     page 2026-06-13  registry 2026-08-22  search 2026-06-18
+    /baptisty-rossii/goneniya-i-sovest/                  page 2026-06-13  registry 2026-08-22  search 2026-06-18
+    /baptisty-rossii/iniciativnaya-gruppa/               page 2026-06-13  registry 2026-07-11  search 2026-06-18
+    /baptisty-rossii/noch-na-kure/                       page 2026-06-13  registry 2026-08-22  search 2026-06-18
+    /baptisty-rossii/podpolnaya-pechat/                  page 2026-06-13  registry 2026-08-08  search 2026-06-18
+    /baptisty-rossii/sovetskaya-noch/                    page 2026-06-13  registry 2026-08-25  search 2026-06-18
+    /baptisty-rossii/spravochnik/                        page 2026-06-13  registry 2026-08-20  search 2026-06-18
+    /baptisty-rossii/vsehib-1944/                        page 2026-06-13  registry 2026-07-11  search 2026-06-18
+    /baptisty-rossii/yuzhnaya-shtunda/                   page 2026-06-13  registry 2026-08-22  search 2026-06-18
+    /nagornaya/chast-1/                                  page 2026-06-22  registry 2026-07-23  search 2026-05-21
+    /nagornaya/chast-2/                                  page 2026-06-22  registry 2026-07-23  search 2026-05-21
+    /nagornaya/chast-3/                                  page 2026-06-22  registry 2026-07-05  search 2026-05-21
+    /nagornaya/chast-4/                                  page 2026-06-22  registry 2026-07-23  search 2026-05-21
+    /nagornaya/chast-5/                                  page 2026-06-22  registry 2026-07-22  search 2026-05-21
+
+
+WHY THIS IS NOT §BU
+    page != manifest  : 24
+    page != registry  : 24   (23 in common, 1 registry-only, 1 manifest-only)
+  Same unit on both sides (UTC+3 calendar day), same route population.
+  CONCLUSION, stated plainly: the two sets are almost the SAME set.
+  So the registry does not disagree with the page in some new way --
+  the registry already carries the disagreement forward. What is new is
+  that the registry is the copy declared authoritative, is marked
+  `approved` on every record, and is the copy that would overwrite the
+  page. §BU found the symptom on the manifest; this finds the same date
+  in the place that is supposed to settle it.
+
+  searchModifiedAt != page                     : 24
+  sitemapLastmod   != page                     : 37
+
+WHAT THE PROJECTION WOULD DO
+  projectRegistryToDist() writes editorialModifiedAt into JSON-LD,
+  article:modified_time, the visible dateline, dist/data/search-manifest.json
+  and sitemap <lastmod>, at once, from this one field.
+  applyReviewDecisions() asserts only that each change ENDS in approved:
+    if (change.to.reviewStatus !== 'approved') throw
+  It never asserts that the approved value equals the page it describes.
+
+control A — file holds 42 inconsistent, merged holds 0 (42 -> 0) : OK
+control B — 43 in file + 35 supplements = 78; 48 ledger decisions rewrite dates inside those; merged 78 : OK
+control C — every ledger change ends in approved, so the word covers both a review and a move : OK
+control D — disagreement survives calendar-date comparison in UTC+3 (not a timezone artefact) : OK
+control E — page dates are read from the .astro source, not from the registry they are compared to : OK
+
+VERDICT: the registry is declared the single source of this date, is filled with
+         «approved» by machinery that never compares it to the page, and disagrees
+         with the page on 24 of 48 routes.
