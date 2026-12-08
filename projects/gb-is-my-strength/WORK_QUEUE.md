@@ -1156,3 +1156,30 @@ Emerged from the §CI census, and nearly got filed as «the other nine are junk 
 **Воспроизведение.** `evidence/offline-fallback-tells-the-reader-the-page-does-not-exist.py` → `.txt`, exit 0, контроли A–E. **Мутация:** заменить заголовок в `404.html` на офлайн-текст → B `FAIL`, exit 1; восстановлено.
 
 **Патча нет:** выбор между отдельной офлайн-страницей и ветвлением по `navigator.onLine` меняет текст для человека — решение владельца. Второе — поднять лимит выше 36 или кэшировать серию целиком при входе.
+
+---
+
+## §CN89 — §BQ: замер точен, «ничто не ловит» — слишком строго
+
+**Замер воспроизведён до цифры** (граф импортов 113 astro-маршрутов, якорь `b3b054c31`): обе метки несут **16** маршрутов, согласны **10**, расходятся **6** — те же шесть.
+
+| маршрут | JSON-LD | видимый | разрыв |
+|---|---|---|---|
+| `/articles/hermenevticheskaya-otsenka-…/` | 2016-09-01 | 2026-04-13 | **+9.6 г** |
+| `/baptisty-rossii/iniciativnaya-gruppa/` | 2026-06-08 | 2026-06-13 | +5 д |
+| `/baptisty-rossii/podpolnaya-pechat/` | 2026-06-09 | 2026-06-13 | +4 д |
+| `/baptisty-rossii/sovetskaya-noch/` | 2026-06-06 | 2026-06-13 | +7 д |
+| `/baptisty-rossii/spravochnik/` | 2026-06-10 | 2026-06-14 | +4 д |
+| `/baptisty-rossii/vsehib-1944/` | 2026-06-07 | 2026-06-13 | +6 д |
+
+**§BQ5 опровергнут по строгости.** Сверка **есть** и написана правильно: `editorial-metadata.js:174` `visiblePublishedAt: visible.publishedAt`; `jsonLdPublishedAt: normalizeInstant(article?.datePublished)`; `inconsistent = new Set(publishedValues).size > 1`; классификатор знает календарную гранулярность (`COARSE_CALENDAR_FIELDS`).
+
+**Почему не сравнивала эти шесть — две преграды:** (1) `observeRoute()` бросает «dist file missing», `dist/` в дереве нет; (2) `editorial-metadata-v3.yml:100` требует **одновременно** `reports/editorial-metadata-frozen.json` и `dist/` — снимка в дереве нет.
+
+**Настоящая находка острее:** место встречи двух копий существует только после сборки и только при снимке, который не коммитили.
+
+**Шестьдесят восьмой дефект:** «проверка объявлена» принималось за «проверка достижима».
+
+**Воспроизведение.** `evidence/publication-date-in-two-components-with-no-meeting-place.py` → `.txt` (43 строки), exit 0, контроли A–E. **Мутация:** дата герменевтики → `2016-09-01` → A `FAIL` (5), exit 1; восстановлено.
+
+**Владельцу:** либо коммитить замороженный снимок и запускать сверку на изменения `src/**`, либо научить сверку читать `.astro`-исходники (разбор `headImports` в ней уже есть) — второе дешевле и ловит расхождение при правке.
