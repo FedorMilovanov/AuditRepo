@@ -6,11 +6,11 @@
 
 | Field | Value |
 |---|---:|
-| Active work units | **4** |
+| Active work units | **2** |
 | Direct current defects | **1** |
 | Verified necessary improvements | **0** |
 | Narrowed residuals | **1** |
-| System verification lanes | **2** |
+| System verification lanes | **0** |
 | Owner decisions | **0** |
 | Closed/stale/duplicate/absorbed rows in MASTER | **0** |
 
@@ -29,14 +29,12 @@
 
 | ID | Current residual | Next boundary | Evidence |
 |---|---|---|---|
-| `MC-MOBILE-PERF-BUDGET-001` | [#100](https://github.com/FedorMilovanov/Milovi_Cake/issues/100) remains OPEN. Both Lighthouse matrices on current release `1dd8e672` pass workflow gates; LCP median 8/9 routes within 2500 ms (home live 2519.3 / artifact 2514.3 ms). Gatchina live median/max 2463.8/3605.0 ms; home max TBT live/artifact 1306/925.5 ms; TBT medians 9/9 within budget. Field CrUX p75 unproven. | Restore exact W525 strict LHR/trace pairing, integrate D2a release witness; one bounded DevTools batch home/Gatchina/order, 3 repeats each, no blocklist. Controlled A/B only for evidenced cause; otherwise record residual and stop speculative runtime edits. Preserve accepted P100 guard and budgets; no new speculative hiding. | [live](https://github.com/FedorMilovanov/Milovi_Cake/actions/runs/47675859706), [artifact](https://github.com/FedorMilovanov/Milovi_Cake/actions/runs/47675859607), [#100 terminal plan](https://github.com/FedorMilovanov/Milovi_Cake/issues/100), [reconciliation](../verification/2026-12-07-max-technical-reconciliation/REPORT.md) |
+| `MC-MOBILE-PERF-BUDGET-001` | [#100](https://github.com/FedorMilovanov/Milovi_Cake/issues/100) remains OPEN. Release `1fc60630`: live/artifact LCP medians meet 2500 ms on 7/9 and 8/9 routes respectively. Live home 2268.4 ms, Gatchina 3078.3 ms, meringue 2514.0 ms; artifact home 2512.5 ms, Gatchina 2295.2 ms, meringue 2401.9 ms. TBT maxima all 9/9 routes ≤300 ms in both environments. Lab only; field CrUX p75 and a causal runtime fix unproven. | W525 original patch unavailable; reconstructed strict LHR/trace analyzer passed 60/60 real pairs and rejected 60/60 mismatches; all four original archives backed up on owner E:. Integrate verified diagnostic patch in single existing writer scope with mandatory QA, then one bounded current-release DevTools batch home/Gatchina/order, 3 repeats each, no blocklist. Controlled A/B only for evidenced cause; otherwise record residual and stop speculative runtime edits. Preserve P100 and budgets. | [live](https://github.com/FedorMilovanov/Milovi_Cake/actions/runs/48005370821), [artifact](https://github.com/FedorMilovanov/Milovi_Cake/actions/runs/48005370746), [W525 replay](https://github.com/FedorMilovanov/Milovi_Cake/issues/100#issuecomment-7507177092), [backup](https://github.com/FedorMilovanov/Milovi_Cake/issues/100#issuecomment-7508117905), [#100 terminal plan](https://github.com/FedorMilovanov/Milovi_Cake/issues/100) |
 
-## SYSTEM VERIFICATION LANES — 2
+## SYSTEM VERIFICATION LANES — 0
 
 | ID | Verified work package | Next boundary |
 |---|---|---|
-| `SYS-MC-RELEASE-EVIDENCE-INTEGRITY` | Exact-current QA/release evidence has proven false-green seams: inverted grep misses forbidden assets, raw substring 404 metadata checks, retries can hide flakes, source-only browser QA misses transformed Pages runtime, visual proof can mutate its own head, IndexNow failure conflates proven publication with notification. Duplicate full PR QA and unsafe branch deletion belong to the same control-plane repair package, not independent user-visible bugs. | Integrate B1/B2/B3/C1/C2/C3a/C3b in the single #218 lane; preserve all seven required contexts, exact merge build, genuine negative controls, actual Pages browser matrix and visual review. Strict base settings unproven; no protection relaxation or unverified deletion. [Current evidence and candidate boundaries](../verification/2026-12-07-max-technical-reconciliation/REPORT.md); [implementation tracker](https://github.com/FedorMilovanov/Milovi_Cake/issues/218). |
-| `SYS-MC-SW-CACHE-LIFECYCLE` | Current SW activation deletes foreign caches, lookup crosses cache namespaces, background writes lack lifetime binding, quota rejection and Range precedence reproduced in isolated handler controls (original 3/17, candidate 17/17). No production incident claimed. | Integrate D1; preserve exact route/query, 503, atomic update, existing offline and native media. Real source and Pages browser acceptance mandatory; no performance gain claimed. [Exact SW](https://github.com/FedorMilovanov/Milovi_Cake/blob/1dd8e6720cf0dfba8d0c2c2b8331e9ec69b49264/sw.js), [D1](https://github.com/FedorMilovanov/Milovi_Cake/issues/218#issuecomment-7493740067), [reconciliation](../verification/2026-12-07-max-technical-reconciliation/REPORT.md). |
 
 ## OWNER DECISIONS — 0
 
@@ -44,6 +42,8 @@
 |---|---|
 
 ## Current disposition
+
+2026-12-08 MAX SOLO E26: retired `SYS-MC-RELEASE-EVIDENCE-INTEGRITY` and `SYS-MC-SW-CACHE-LIFECYCLE` on merged Product #219, exact published release `1fc606301efdef8bf2c7f3de2033a58232a74a5d`; 7/7 required PR contexts, resulting release 939 source browser tests passed (65 conditional skips), 30/30 exact Pages cases, 46 live smoke checks without informational warnings, exact live SHA independently confirmed, IndexNow delivery accepted separately. [Independent ASTRO acceptance](https://github.com/FedorMilovanov/Milovi_Cake/issues/218#issuecomment-7509606656). See [closure ledger](CLOSURE_LEDGER.md#2026-12-08--release-evidence-and-sw-cache-lifecycle). Active 4→2; cart owner policy and #100 performance remain distinct. No independent live browser session, owner UI sign-off, real-device or field p75 claim.
 
 2026-12-07 MAX SOLO: retired theme-state authority on merged #212 and exact current release CI; see [closure ledger](CLOSURE_LEDGER.md#2026-12-07--theme-state-authority). Admitted two distinct verified technical roots and bounded cart identity within the existing commercial lane. Current count 3→4 is one real closure plus two new necessary system roots, not product completion. See [verification package](../verification/2026-12-07-max-technical-reconciliation/REPORT.md). All ten Product candidates remain unmerged; no new production claim.
 
