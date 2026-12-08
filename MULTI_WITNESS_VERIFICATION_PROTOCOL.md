@@ -110,6 +110,31 @@ Use specific labels as applicable: `verified-source`, `verified-build`, `verifie
 
 Do not write only `verified` without saying what was witnessed and what decision it supports. Bind artifact/runtime evidence to the exact source/build identity (or clearly mark it unattributed), command/input, relevant environment and measured output. A gate's own PASS is not a witness for an unmeasured condition: for disputed/high-risk validation, use a distinguishing negative control when feasible (e.g. missing reference/input must not silently regenerate its own baseline and pass). Separate source/module execution from actual build and live evidence.
 
+## Instrument witness (what produced the evidence)
+
+W1–W6 classify **what** is being claimed. They do not classify **what produced the claim**, and a witness is
+only as trustworthy as its instrument. A source witness obtained by a defective search is not a weaker
+source witness; it is not a source witness at all.
+
+```text
+confidence(W1..W6) <= confidence(instrument that produced it)
+```
+
+The bar below is met by execution, not by a sentence of assurance. Each rule was established by observing a
+false conclusion that survived review until the instrument was re-run.
+
+| The instrument says | Before believing it, do this | Failure it prevents |
+|---|---|---|
+| “the string is absent” | re-run with the narrowest pattern (`grep -n`, `grep -c`, fixed string) | `.{40}` around a match returns empty on a short line; absence of a hit is a statement about the pattern |
+| “the element is absent from source” | search the **prefix** or template, not the rendered value | `<li id={\`source-${id}\`}>` never contains the literal `source-<id>` |
+| “the predicate behaves as expected” | take the test payload **from the system** (existing filters, fixtures, expected strings) | an invented payload tests the inventor; a real finding can look false |
+| “the aggregate is safe” | evaluate each member separately, then both orderings of a mixed row | an anchored and an unanchored predicate on a joined string disagree by position only |
+| “the count proves coverage” | assert a minimum examined count; run a mutation that should fail | a guard over 1 of 30 items, or over an empty set, passes identically to a complete one |
+| “the printed number contradicts what I derived” | establish which side is **derived** and which is **asserted** | a derived count recomputed from the data is the more reliable side; prose that merely describes it is the weaker one |
+
+This is not a general call for suspicion. It is a **one-step rule**: when a measurement does not match
+expectation, the next action is a check of the instrument, not a publication of the discrepancy.
+
 ## Anti-patterns
 
 - requiring three agents for every normal task;
@@ -119,7 +144,10 @@ Do not write only `verified` without saying what was witnessed and what decision
 - requiring live deployment for a source-only claim;
 - reopening legacy because Product HEAD moved;
 - preserving every old symptom row after a system root is known;
-- turning every regression check into a global blocking mega-suite.
+- turning every regression check into a global blocking mega-suite;
+- treating a failed search as proof of absence;
+- treating a literal search as a mechanism census;
+- testing a claim about a system with a payload invented rather than taken from it.
 
 ## Final rule
 
