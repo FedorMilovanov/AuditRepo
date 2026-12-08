@@ -1,35 +1,43 @@
-THE CLAIM «N+ источников» — SCOPE: nagornaya files only
-  «120+» — 20 occurrences in 10 files
-  nagornaya occurrences : 20
-  (excluded: 2 occurrence(s) outside the series, e.g. src/components/article-pilots/diotrophes/DiotrophesDraft.astro reads «148» — an unpublished draft, not a route)
+THE CLAIM, COUNTED WHERE IT LIVES
+  «120+ источников» : 21 occurrences in 11 files
+    1  src/components/home/HomeSections/Publications.astro
+    2  src/components/nagornaya/chast-1/NagornayaChast1PageChrome.astro
+    2  src/components/nagornaya/chast-2/NagornayaChast2PageChrome.astro
+    2  src/components/nagornaya/chast-3/NagornayaChast3PageChrome.astro
+    2  src/components/nagornaya/chast-4/NagornayaChast4PageChrome.astro
+    2  src/components/nagornaya/chast-5/NagornayaChast5PageChrome.astro
+    1  src/components/nagornaya/index/NagornayaIndexMain.astro
+    2  src/components/nagornaya/index/NagornayaIndexPageChrome.astro
+    3  src/components/nagornaya/index/NagornayaIndexPageHead.astro
+    2  src/components/nagornaya/istochniki/NagornayaIstochnikiPageChrome.astro
+    2  src/components/nagornaya/nakhodki/NagornayaNakhodkiPageChrome.astro
 
-THE PAGE THAT CARRIES THE BIBLIOGRAPHY
-  its h1 says          : «Источники серии»
-  distinct external works listed : 9
-      https://ccel.org/ccel/spurgeon/sermons55/sermons55.xxxi.html
-      https://learn.ligonier.org/guides/the-sermon-on-the-mount
-      https://learn.ligonier.org/sermons/build-rock
-      https://tyndale.tms.edu/wp-content/uploads/2021/09/tmsj13b.pdf
-      https://tyndale.tms.edu/wp-content/uploads/2021/09/tmsj24f.pdf
-      https://www.gty.org/library/sermons-library/2197/happiness-is
-      https://www.gty.org/library/sermons-library/2222/the-spiritual-credibility-gap
-      https://www.gty.org/library/sermons-library/42-84/the-character-of-a-true-chri
-      https://www.gty.org/library/sermons-library/42-90/the-ultimate-religious-decis
-  <table> elements     : 0
+THE PAGE THAT SHOULD SUPPORT IT
+  h1                : «Источники серии»
+  sections          : 10
+  external works    : 9
+  distinct domains  : ['ccel.org', 'learn.ligonier.org', 'tyndale.tms.edu', 'www.gty.org']
+  <table> elements  : 0
 
-THE STRUCTURED REGISTRY (data/nagornaya/source-registry.json)
+THE REGISTRY THAT EXISTS FOR THIS
   scope        : nagornaya
   lastReviewed : 2026-07-22
   sources      : 3
   claims       : 6
 
-ONE FACT, THREE NUMBERS
-  prose says      : 120+
-  page lists      : 9
-  registry holds  : 3
+THE CONTRACT THAT HOLDS BOTH SIDES
+  reads the registry  : True
+  reads the page src  : True
+  counts sources      : False
+  mentions 120        : False
 
-control A — the claim is widespread, a property of the series : OK (20 occurrences, 10 files)
-control B — that page is the bibliography surface : OK
-control C — it enumerates single works, not category links : OK (9)
-control D — a structured registry for this series already exists : OK
-control E — the gap cannot be a rounding : OK (120 vs 9 / 3)
+control A — the claim is a property of the series (21 occurrences, 11 files) : OK
+control B — the page is a bibliography, not a category index : OK
+control C — it lists individual works (9 urls on 4 domains) : OK
+control D — a structured registry for this series exists : OK
+control E — neither 3 nor 9 is near 120 : OK
+control F — the integrity contract reads both sides and asserts nothing about the count : OK
+
+VERDICT: «120+ источников» appears 21 times in 11 files, including the home
+         page. The bibliography lists 9 works; the registry holds
+         3. The contract that reads both never counts.

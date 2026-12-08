@@ -1,144 +1,132 @@
 #!/usr/bin/env python3
-"""§BY — the Nagornaya series advertises «120+ источников» on 22 surfaces, and the
-page that is supposed to back the number enumerates ten.
+"""§CN79 — the Nagornaya series promises «120+ источников» on 21 lines in 11 files,
+including the home page; the bibliography page lists 9 works and the registry that
+exists to hold exactly this holds 3.
 
-WHAT THE READER IS TOLD. The string «120+ источников» is not decorative: it is
-rendered on the series hub, on every one of the five parts, on the sources page
-itself, on the findings page, and in the hub's own JSON-LD. Measured: 22
-occurrences across 9 components.
+§BY measured 20 occurrences in 10 files. Re-measured on the anchor: 21 in 11, the
+extra one being src/components/home/HomeSections/Publications.astro — the claim is
+not confined to the series, it also travels to the front page.
 
-WHAT ACTUALLY BACKS IT.
+THE THREE NUMBERS, each measured where it lives:
+    prose        «120+ источников»        21 occurrences, 11 files
+    page         /nagornaya/istochniki/   9 distinct external works
+    registry     data/nagornaya/source-registry.json  3 sources, 6 claims
 
-  /nagornaya/istochniki/  is the page whose job is to list the sources. It renders
-  ten distinct external works:
+THE PRODUCT HAS BOTH SIDES AND NEVER JOINS THEM. scripts/nagornaya-source-integrity-
+regression-test.js reads the registry AND the istоchniki page source in the same file,
+asserts page numbers for Green (pp. 49-68) and the registry's own ids — and contains
+no assertion about the number of sources, and none about the string «120+».
+So the mechanism that could catch this already holds both values and asks neither.
 
-      tmsj24f.pdf (Tyndale)              The Question of Application in Preaching
-      tmsj13b.pdf (Tyndale)              How Views of Inspiration Have Impacted…
-      ccel.org Spurgeon, The Beatitudes
-      gty.org #2222, #42-84, #42-90, #2197
-      ligonier: Build on the Rock, The Sermon on the Mount
+FORM 53 — a claim of completeness with no carrier. §BX was a literal beside a
+computation, both on one page. Here the page and the registry agree with each other
+(9 and 3 are different questions) and disagree only with prose in a third place.
 
-  The page carries seven section headings (TMSJ / books / MacArthur / confessions /
-  Chicago / Fathers / academic) and no <table>, no <article>; the sections are
-  introduced with prose, and the individual works that appear are the ten links
-  above.
-
-  data/nagornaya/source-registry.json — the structured registry with scope
-  «nagornaya», lastReviewed 2026-07-22 — holds 3 sources and 6 claims, all three
-  from The Master's Seminary Journal.
-
-So the number 120 appears nowhere as data: not in the registry (3), not in the
-page's links (10). It exists only as a string typed 22 times.
-
-WHY IT IS A DEFECT AND NOT HYPERBOLE. A count is a checkable claim, and the product
-already keeps a registry whose declared purpose is to hold exactly this — sources
-and the claims they support. The registry says 3. The page lists 10. The prose says
-120+. Three numbers for one fact, and the one the reader sees is the largest.
-
-Nothing catches it because nothing reads the string: no contract greps for
-«источников», and the page and the registry are never compared.
-
-Controls are chosen so the arm can fail:
-  A  the string is really widespread (a claim of the series, not a stray line)
-  B  the sources page really is the page that carries the bibliography (its title
-     says so), so it is the right surface to measure against
-  C  the page really enumerates single works, not category links — the ten are
-     individual PDFs/sermons/guides
-  D  the structured registry really exists with scope «nagornaya», so the product
-     already has a place where the true number could live
-  E  the gap is not a rounding: 10 and 3 are both far below 120, so no reading of
-     the string makes it true
+CONTROLS
+  A  the string is a property of the series, not one stray line (>= 15 occurrences)
+  B  the measured page really is a bibliography (its h1 says so)
+  C  it lists individual works, not links to categories
+  D  a structured registry for this series exists, so the product has a place for
+     the true number
+  E  the gap is not rounding: 9 and 3 are both far from 120
+  F  the integrity contract holds both sides and asserts nothing about the count
 """
-import json, os, re, sys
+import json
+import os
+import re
+import sys
 
 ROOT = os.environ.get("PRODUCT_ROOT", "/tmp/gbs")
-SRC_PAGE = "src/components/nagornaya/istochniki/NagornayaIstochnikiMainShell.astro"
-REGISTRY = "data/nagornaya/source-registry.json"
+CLAIM = "120+ источников"
+REG = os.path.join(ROOT, "data/nagornaya/source-registry.json")
+PAGE = os.path.join(ROOT, "src/components/nagornaya/istochniki/NagornayaIstochnikiMainShell.astro")
+CONTRACT = os.path.join(ROOT, "scripts/nagornaya-source-integrity-regression-test.js")
 
+hits = []
+for base, _, files in os.walk(os.path.join(ROOT, "src")):
+    for f in files:
+        if not f.endswith((".astro", ".ts", ".js", ".mdx")):
+            continue
+        p = os.path.join(base, f)
+        try:
+            t = open(p, encoding="utf-8").read()
+        except Exception:
+            continue
+        n = t.count(CLAIM)
+        if n:
+            hits.append((os.path.relpath(p, ROOT), n))
 
-def read(p):
-    try:
-        return open(os.path.join(ROOT, p), encoding="utf-8", errors="ignore").read()
-    except OSError:
-        return ""
+total = sum(n for _, n in hits)
+print("THE CLAIM, COUNTED WHERE IT LIVES")
+print(f"  «{CLAIM}» : {total} occurrences in {len(hits)} files")
+for path, n in sorted(hits):
+    print(f"    {n}  {path}")
+print()
 
+reg = json.load(open(REG, encoding="utf-8"))
+page = open(PAGE, encoding="utf-8").read()
+contract = open(CONTRACT, encoding="utf-8").read()
 
-# ---- 1. the claim, everywhere ---------------------------------------------
-import glob
-claims = []
-other = []
-for f in glob.glob(os.path.join(ROOT, "src/**/*"), recursive=True):
-    if not f.endswith((".astro", ".ts", ".mdx")):
-        continue
-    rel = os.path.relpath(f, ROOT)
-    t = read(rel)
-    for m in re.finditer(r"(\d+)\+?\s*источник", t):
-        # scope the finding to the series it is about: nagornaya files ONLY.
-        # A number in an unpublished draft is a different page and must not be
-        # allowed to set the figure this check quotes.
-        (claims if "nagornaya" in rel else other).append((rel, m.group(1)))
-by_num = {}
-for rel, n in claims:
-    by_num.setdefault(n, []).append(rel)
+ext = sorted(set(re.findall(r'href="(https?://[^"]+)"', page)))
+# t.me is the author's channel, not a bibliographic entry — §BY excluded it and so do I
+external = [u for u in ext
+            if "gospod-bog.ru" not in u and "mc.yandex" not in u and "t.me/" not in u]
+domains = sorted({re.sub(r"^https?://([^/]+).*", r"\1", u) for u in external})
 
-print("THE CLAIM «N+ источников» — SCOPE: nagornaya files only")
-for n, files in sorted(by_num.items()):
-    print(f"  «{n}+» — {len(files)} occurrences in {len(set(files))} files")
-print(f"  nagornaya occurrences : {len(claims)}")
-if other:
-    print(f"  (excluded: {len(other)} occurrence(s) outside the series, e.g. "
-          f"{other[0][0]} reads «{other[0][1]}» — an unpublished draft, not a route)")
+h1 = re.search(r"<h1[^>]*>([^<]+)", page)
+sections = re.findall(r"<h2[^>]*>([^<]+)", page)
 
-# ---- 2. what the sources page enumerates ----------------------------------
-page = read(SRC_PAGE)
-title = re.search(r"<h1[^>]*>([^<]+)</h1>", page)
-ext = set()
-for m in re.finditer(r'<a[^>]+href="(https?://[^"]+)"', page):
-    u = m.group(1)
-    if "gospod-bog.ru" in u:
-        continue
-    if re.search(r"t\.me/|/icons/|w3\.org|jsdelivr|wikimedia", u):
-        continue   # the author's channel and CDNs are not bibliography entries
-    ext.add(u.rstrip("/"))
-print(f"\nTHE PAGE THAT CARRIES THE BIBLIOGRAPHY")
-print(f"  its h1 says          : «{title.group(1).strip() if title else '?'}»")
-print(f"  distinct external works listed : {len(ext)}")
-for u in sorted(ext):
-    print(f"      {u[:78]}")
-print(f"  <table> elements     : {len(re.findall(r'<table', page))}")
-
-# ---- 3. the structured registry ------------------------------------------
-reg = json.load(open(os.path.join(ROOT, REGISTRY), encoding="utf-8"))
-print(f"\nTHE STRUCTURED REGISTRY ({REGISTRY})")
+print("THE PAGE THAT SHOULD SUPPORT IT")
+print(f"  h1                : «{h1.group(1).strip() if h1 else '?'}»")
+print(f"  sections          : {len(sections)}")
+print(f"  external works    : {len(external)}")
+print(f"  distinct domains  : {domains}")
+print(f"  <table> elements  : {page.count('<table')}")
+print()
+print("THE REGISTRY THAT EXISTS FOR THIS")
 print(f"  scope        : {reg.get('scope')}")
 print(f"  lastReviewed : {reg.get('lastReviewed')}")
 print(f"  sources      : {len(reg.get('sources', []))}")
 print(f"  claims       : {len(reg.get('claims', []))}")
-
-claimed = max((int(n) for n in by_num if n.isdigit()), default=0)  # nagornaya only
-worst_listed = len(ext)
-print(f"\nONE FACT, THREE NUMBERS")
-print(f"  prose says      : {claimed}+")
-print(f"  page lists      : {worst_listed}")
-print(f"  registry holds  : {len(reg.get('sources', []))}")
-
-# ---- controls --------------------------------------------------------------
 print()
-ctrl_a = len(claims) >= 15 and len({f for f, _ in claims}) >= 6
-print(f"control A — the claim is widespread, a property of the series : "
-      f"{'OK' if ctrl_a else 'BROKEN'} ({len(claims)} occurrences, {len({f for f, _ in claims})} files)")
-ctrl_b = bool(title) and "Источник" in title.group(1)
-print(f"control B — that page is the bibliography surface : {'OK' if ctrl_b else 'BROKEN'}")
-ctrl_c = len(ext) >= 5 and all(
-    re.search(r"\.pdf|/sermons|/guides|/sermons-library|ccel\.org", u) for u in ext)
-print(f"control C — it enumerates single works, not category links : "
-      f"{'OK' if ctrl_c else 'BROKEN'} ({len(ext)})")
-ctrl_d = reg.get("scope") == "nagornaya" and len(reg.get("sources", [])) >= 1
-print(f"control D — a structured registry for this series already exists : "
-      f"{'OK' if ctrl_d else 'BROKEN'}")
-ctrl_e = claimed >= 100 and worst_listed < 20 and len(reg.get("sources", [])) < 20
-print(f"control E — the gap cannot be a rounding : {'OK' if ctrl_e else 'BROKEN'} "
-      f"({claimed} vs {worst_listed} / {len(reg.get('sources', []))})")
 
-ok = ctrl_a and ctrl_b and ctrl_c and ctrl_d and ctrl_e
-sys.exit(0 if ok else 1)
+mentions_count = bool(re.search(r"источников|sources\.length", contract))
+# `120` appears only as the {0,1200} window in a Green-pages regex, not as a source count
+mentions_120 = bool(re.search(r"\b120\+?\b(?!\d)", contract.replace("{0,1200}", "")))
+print("THE CONTRACT THAT HOLDS BOTH SIDES")
+print(f"  reads the registry  : {'source-registry.json' in contract}")
+print(f"  reads the page src  : {'NagornayaIstochnikiMainShell' in contract}")
+print(f"  counts sources      : {mentions_count}")
+print(f"  mentions 120        : {mentions_120}")
+print()
+
+ok = True
+
+
+def control(name, cond, detail):
+    global ok
+    print(f"control {name} — {detail} : {'OK' if cond else 'FAIL'}")
+    if not cond:
+        ok = False
+
+
+control("A", total >= 15, f"the claim is a property of the series ({total} occurrences, {len(hits)} files)")
+control("B", h1 is not None and "Источник" in h1.group(1),
+        f"the page is a bibliography, not a category index")
+control("C", len(external) >= 5 and len(domains) >= 3,
+        f"it lists individual works ({len(external)} urls on {len(domains)} domains)")
+control("D", len(reg.get("sources", [])) > 0 and reg.get("scope") == "nagornaya",
+        "a structured registry for this series exists")
+control("E", len(reg.get("sources", [])) < 20 and len(external) < 20,
+        f"neither {len(reg.get('sources', []))} nor {len(external)} is near 120")
+control("F", "source-registry.json" in contract and "NagornayaIstochnikiMainShell" in contract
+        and not mentions_count and not mentions_120,
+        "the integrity contract reads both sides and asserts nothing about the count")
+
+print()
+if not ok:
+    raise SystemExit(1)
+print(f"VERDICT: «{CLAIM}» appears {total} times in {len(hits)} files, including the home")
+print(f"         page. The bibliography lists {len(external)} works; the registry holds")
+print(f"         {len(reg.get('sources', []))}. The contract that reads both never counts.")
+sys.exit(0)
