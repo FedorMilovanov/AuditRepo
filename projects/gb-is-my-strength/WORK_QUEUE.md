@@ -853,3 +853,7 @@ Emerged from the §CI census, and nearly got filed as «the other nine are junk 
 ### §CN69 — §CI закрыт: патч 0005, 63 секции удалены, тест сведён к MainShell
 
 Все шесть маркеров (`matthew-luke-observation-matrix`, `ipsissima-vox-models`, `sermon-identity-models`, `Авторские статьи в TMSJ`, `part4-green-model`, `part4-thomas-model`) уже в MainShell — секции были вторым экземпляром. `0005`: 64 файла, −2246 строк; пары `['p1main','p1section']` → `['p1main','p1main']`, ни одно утверждение не потеряно. Прогон: тест зелёный, §CI 63→0, held 6→0, ссылок 0. Дефект 64: «удалить проверку» и «удалить дубликат объекта» в диффе одинаковы. Пять патчей готовы. Коммит `e7c50f7`.
+
+### §CN70 — патчи стопкой: 0004 конфликтует с 0003, остальное сочетается
+
+`0001+0002+0003+0004` → `patch does not apply` в `css/floating-cluster.css`; `0001+0002+0004+0005` → **77 файлов, −2878 строк**. Совместно проверено: epistemic-тест зелёный, сироты **239→161**, `SAFE TO DELETE` 68→26, `ishod skip-link=True`, одобренные вне llms **0**, §CI **0**. Дефект 65: «самодостаточен» ≠ «сочетается» — проверил бесполезное свойство. Раскладка: 0004 включает 0003; есть `ALL-4-COMBINED.patch`. Коммит `b8d05bb`.
