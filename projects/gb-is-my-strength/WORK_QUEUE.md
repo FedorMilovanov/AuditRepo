@@ -1253,3 +1253,21 @@ Emerged from the §CI census, and nearly got filed as «the other nine are junk 
 **Три ловушки, поймавшие меня:** широкое окно `слаг→метка` перескакивало в следующий объект (два несуществующих дефекта); критерий B требовал ≥10 совпадений из неочищенной выборки; `read()` не существовала — контроль E падал `NameError`, а не провалом проверки, и оба давали `exit 1`.
 
 **Владельцу:** выбрать арбитра (слаг или номер), вывести из него подпись/`n`/порядок; правило «номер в подписи = номер в `href`»; распространить аудит `:294` на `mobileChromeRegistry.ts` и `search-manifest.json`.
+
+---
+
+## §CN93 — §BW подтверждён; раскол требуется контрактом, а не накопился
+
+**Семь меток** (`teenSeriesConfig.ts`): `teen-double-life` I, `teen-parents-after-disclosure` II, `teen-church-response` III, затем `adult-child-left-home` A, `-home-money` B, `-authority` C, `-daughter-marriage` D. `coreSequence: { stepLabel: 'Шаг' }` → «Шаг N из 7» на всех.
+
+**Строка §BW воспроизведена.** `TeenSeriesArticlePage.astro:69` `partLabel = kind==='roman' ? 'Часть X' : 'Раздел X'`; `:196` `<p class="section-label">Подросток за кадром · {partLabel} · {coreStep.text}</p>`.
+
+**§BW слишком мягок.** Не «контракт закрепил задним числом», а **требует** с двух сторон: `teen-series-foundation-contract.mjs:164-166` — `['I','II','III'].includes(displayMark) ? roman : label`; `teen-series-release-contract.mjs:232` — `fail('${mark} must remain core label')`.
+
+**Меняет лекарство:** любой ответ («Раздел» или «Часть IV–VII») ломает гейт, который проходит сегодня. Правку надо начинать с контрактов, иначе CI откатит её с сообщением о неверной вещи.
+
+**Семьдесят второй дефект:** «контракт закрепляет» принималось за «контракт не заметил». Форма §CN84 наоборот: там зелёный guard = «никто не удалил», здесь = «никто не исправил».
+
+**Воспроизведение.** `evidence/one-line-two-numberings-both-frozen-by-contracts.py` → `.txt`, exit 0, контроли A–F. **Мутация:** label `B` → roman `V` → A `FAIL`, exit 1; восстановлено.
+
+**Владельцу:** записать решение в оба контракта, потом менять разметку. Если нумерации остаются разными, строку надо развести: «Шаг 5 из 7» — про серию, «Раздел B» — про блок, и печатать их через « · » как равные есть дефект.
