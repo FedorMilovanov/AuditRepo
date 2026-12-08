@@ -7,7 +7,7 @@
 ## 1. Three network realities (keep them separate)
 
 1. **Sandbox shell egress** — whitelisted: `registry.npmjs.org`, `pypi.org`, `files.pythonhosted.org`, `github.com`, `api.github.com`, `codeload.github.com` (all 200/301 re-verified 2026-12-01). `nodejs.org`, `deb.debian.org`, `raw.githubusercontent.com`, Playwright browser CDN: fail fast with HTTP 000 (30–60 ms), DNS may still resolve. **Blocked hosts fail fast, not by timeout.** Record the exact curl error (`rc=35` vs timeout) when classifying.
-2. **Host read surface** (`web_search` / `fetch_page` / `image_search`) — may reach hosts the sandbox cannot (github.com raw README, MDN, official docs). Read-only documentation use; never evidence of sandbox reachability or application integration; per the task's rules of use.
+2. **Host read surface** (`web_search` / `fetch_page` / `image_search`) — may reach hosts the sandbox cannot (github.com raw README, MDN, official docs). Read-only documentation use; never evidence of sandbox reachability or application integration; per the task's rules of use. Text-only retrieval does not establish a visual folio or original page; HTTP errors, empty metadata and search/index gaps describe the observed surface, not the archival object's absence.
 3. **Browser (Chromium inside sandbox)** — reachable origins depend on the same egress whitelist; `github.com` HTTPS through the proxy fails certificate verification by default (see TLS matrix below).
 
 `apt` present but unusable: every configured repo fails fast; passwordless sudo does not change that. Node/Python package bootstraps (npm/PyPI wheels) are the supported OS-level dependency path in this image (master §4–5).
