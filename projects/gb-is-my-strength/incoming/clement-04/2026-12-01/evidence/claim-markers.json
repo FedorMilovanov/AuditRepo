@@ -1,0 +1,132 @@
+{
+ "product_main": "65cea73f",
+ "method": "маркер ищется в файле из locator строки; для строк, которые измеряются скриптом, маркера нет и это сказано явно",
+ "rows": [
+  {
+   "id": "C4-02",
+   "claim": "«Level A» — сквозной шаблон, определён не в методологическом тексте, а в двух статьях",
+   "markers": [
+    {
+     "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+     "contains": "Level A",
+     "count": 1
+    },
+    {
+     "file": "src/components/article-pilots/strah-bozhij/StrahBozhijBody.astro",
+     "contains": "Level A",
+     "count": 1
+    }
+   ],
+   "verdict": "оба файла по-прежнему несут «Level A»; публичного определения шкалы в src нет — все 4 вхождения лежат в этих двух статьях и их mdx-дублях"
+  },
+  {
+   "id": "C4-06",
+   "claim": "Уитби: «Дэниел…» в теле против «Даниэл…» в шапке",
+   "markers": [
+    {
+     "file": "src/components/article-pilots/gill-part4/GillPart4ArticleBody.astro",
+     "contains": "Дэниел",
+     "count": 3
+    },
+    {
+     "file": "src/components/article-pilots/gill-part4/GillPart4HeaderHero.astro",
+     "contains": "Даниэл",
+     "count": 1
+    }
+   ],
+   "verdict": "расхождение на месте: тело даёт «Дэниел…», шапка «Даниэл…»"
+  },
+  {
+   "id": "C4-07",
+   "claim": "разброс wpm ×3,87",
+   "markers": [],
+   "evidence": {
+    "file": "evidence/reading-time-census.json",
+    "spread": 3.87
+   },
+   "verdict": "строки нет в продукте: это сводка по 16 маршрутам, HOLD по решению владельца о стандарте wpm"
+  },
+  {
+   "id": "C4-08",
+   "claim": "греческий и еврейский без lang",
+   "markers": [],
+   "evidence": {
+    "file": "evidence/lang-of-parts-census-16.json",
+    "untagged": 147,
+    "runs": 213
+   },
+   "verdict": "измеряется скриптом на всех 16 маршрутах, а не маркером в файле"
+  },
+  {
+   "id": "C4-10",
+   "claim": "оглавление в блоке «Коротко»",
+   "markers": [
+    {
+     "file": "src/components/nagornaya/chast-4/NagornayaChast4SectionSummary.astro",
+     "contains": "Коротко",
+     "count": 1
+    }
+   ],
+   "verdict": "блок «Коротко» на месте"
+  },
+  {
+   "id": "C4-12",
+   "claim": "23 смешанных токена в PD-корпусе",
+   "markers": [],
+   "evidence": {
+    "file": "evidence/russyn-corpus-mixed-script.json",
+    "mixed": 23
+   },
+   "verdict": "измеряется скриптом по корпусу; корпус — один файл, маркер не нужен"
+  },
+  {
+   "id": "C4-14",
+   "claim": "фраза «сверена поисковым прогоном…»",
+   "markers": [
+    {
+     "file": "src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro",
+     "contains": "поисковым прогоном",
+     "count": 1
+    }
+   ],
+   "verdict": "фраза о происхождении на месте"
+  },
+  {
+   "id": "C4-15",
+   "claim": "перевёрнутая нумерация Gill III/IV",
+   "markers": [],
+   "evidence": {
+    "file": "projects/gb-is-my-strength/WORK_QUEUE.md",
+    "note": "решение владельца, строки в продукте нет"
+   },
+   "verdict": "строка про решение, а не про файл продукта"
+  },
+  {
+   "id": "C4-22",
+   "claim": "мёртвые дубли исходников",
+   "markers": [
+    {
+     "file": "src/content/articles/spravochnik.mdx",
+     "contains": "<h2",
+     "count": 11
+    },
+    {
+     "file": "src/content/articles/iniciativnaya-gruppa.mdx",
+     "contains": "<h2",
+     "count": 14
+    }
+   ],
+   "imports": 0,
+   "verdict": "оба mdx на месте и по-прежнему не импортируются ни одной страницей (0 вхождений в импортах src)"
+  }
+ ],
+ "markers_checked": 8,
+ "rows_with_marker": 5,
+ "rows_without_marker": [
+  "C4-07",
+  "C4-08",
+  "C4-12",
+  "C4-15"
+ ],
+ "all_found": true
+}

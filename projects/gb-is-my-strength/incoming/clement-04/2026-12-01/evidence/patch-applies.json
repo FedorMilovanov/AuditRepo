@@ -1,0 +1,54 @@
+{
+ "product_main": "385a826ad7e4379192801be6ca06a8468453583f",
+ "patch": "patches/scaffolding-leaks-C4-21-C4-01-C4-09-C4-23.patch",
+ "method": "fetched the three touched files at product main via contents API, then `git apply --check` and a real `git apply` in a copy; marker counts before/after taken from those trees",
+ "apply_check": "clean (exit 0)",
+ "files": [
+  {
+   "path": "src/components/baptisty-rossii/BaptistyRossiiSpravochnikBody.astro",
+   "role": "заголовок и список: 13 маркеров"
+  },
+  {
+   "path": "src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaBody.astro",
+   "role": "C4-09: «факсимиле», «архивные байты», «экземпляр» — маркеров нет"
+  },
+  {
+   "path": "src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx",
+   "role": "2 маркера в библиографии и абзаце о Ревекке"
+  },
+  {
+   "path": "src/components/article-pilots/_shared/series/baptistFlatSeriesConfig.ts",
+   "role": "подпись оглавления «кого держать на карте» — обязана меняться вместе с заголовком"
+  }
+ ],
+ "markers": {
+  "для карты": {
+   "before": 12,
+   "after": 0
+  },
+  "ARENA AUDIT-2": {
+   "before": 1,
+   "after": 0
+  },
+  "далее следует проверить": {
+   "before": 1,
+   "after": 0
+  },
+  "держать на карте": {
+   "before": 1,
+   "after": 0
+  }
+ },
+ "note": "patch still applies to the current product main, 15-file drift after the audit anchor does not touch these files",
+ "rechecked_2026_12_02": {
+  "product_main": "a82a656a",
+  "method": "клон продукта на этом коммите, применение патча, подсчёт маркеров до и после",
+  "apply_check": "clean (exit 0)",
+  "markers": {
+   "всего до": 16,
+   "после": 0,
+   "в мёртвом дубле остаётся": 13
+  },
+  "note": "патч вырос на четвёртый файл: подпись оглавления в baptistFlatSeriesConfig.ts цитировала заголовок, который патч переписывает. Без этой правки патч создавал новый рассинхрон — ровно тот класс, который аудит и ищет. 13 маркеров в spravochnik.mdx остаются: это мёртвый дубль (C4-22), его судьба — решение владельца"
+ }
+}
