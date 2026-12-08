@@ -1,6 +1,6 @@
 # Arena Capability Release — 2026-12-01 archive
 
-**Status:** release archive. Not mandatory reading. The normative instruction is [`references/ARENA_AGENT_MASTER_PROMPT.md`](../../references/ARENA_AGENT_MASTER_PROMPT.md); the claims index is [`references/CAPABILITY_MATRIX.md`](../../references/CAPABILITY_MATRIX.md). This directory holds the evidence and the release-pass provenance behind them.
+**Status:** release archive. Not mandatory reading. The sole copy-ready universal instruction is [`references/ARENA_CORE_PROMPT.md`](../../references/ARENA_CORE_PROMPT.md); [`references/ARENA_AGENT_MASTER_PROMPT.md`](../../references/ARENA_AGENT_MASTER_PROMPT.md) is a reference-only capability guide. The claims index is [`references/CAPABILITY_MATRIX.md`](../../references/CAPABILITY_MATRIX.md). This directory holds the evidence and the release-pass provenance behind them.
 
 ## What is here
 
