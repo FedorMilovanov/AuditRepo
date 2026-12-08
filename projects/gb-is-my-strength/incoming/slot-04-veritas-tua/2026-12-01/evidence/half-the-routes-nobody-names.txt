@@ -1,0 +1,37 @@
+A. the split, built by scripts/lib/audit-pro-source-corpus.js itself
+   source shadows : 52
+   dist-only      : 61
+   production     : 113
+
+B. readers of `.distOnly` in the tree: 4
+   scripts/audit-pro-source-corpus-test.js:79
+   scripts/audit-pro-source-corpus-test.js:111
+   scripts/audit-pro-source-corpus-test.js:136
+   scripts/audit-pro.js:182
+
+C. scripts/dist-publication-audit.js
+   `alt=` occurrences      : 0
+   check functions         : 12
+   only universal one      : checkCspCoverage iterates htmlFiles()
+
+D. the counter-example: /articles/lot-i-sodom/ is dist-only
+   lot contract asserts on img alt : True
+   reachable from a workflow       : True
+   that workflow has a cron        : True
+   => §BM6's 'alt is not checked on the dist side anywhere' is too strong
+
+E. dist-only routes and who names them
+   workflows that invoke node scripts : 86
+   distinct scripts invoked           : 305
+   dist-only named by some of them    : 30
+   named by none                      : 31
+   median words of the never-named    : 1648
+   largest                            : 5031 (/articles/serdce-hrista-k-nemoshchnym/)
+
+VERDICT
+  §BM's mechanism is exact: 61 routes fall out of the 140-rule corpus at
+  `continue`, and `distOnly` is read by nothing but a test and a note.
+  §BM6's 'checked nowhere on the dist side' is wrong by one route: the Lot
+  contract asserts img alt on a dist-only route, weekly and on main.
+  The quantity that holds is 31 of 61 — pages with no workflow-invoked
+  script naming them at all, median 1648 words each.
