@@ -1118,3 +1118,23 @@ Emerged from the §CI census, and nearly got filed as «the other nine are junk 
 **Мутация:** один байт в `css/site.css` → A `FAIL` (44/45), B `FAIL` (4/5), exit 1; после восстановления `md5=a0716ec7`, дерево чисто.
 
 **Патча нет:** правка теней — вопрос их судьбы, а не версий.
+
+---
+
+## §CN87 — §BC: носители подтверждены, механизм стража опровергнут
+
+**Пять носителей одного числа** (`/articles/dzhon-gill-spravochnik/`, якорь `b3b054c31`): `PageHead` — **8** (+`wordCount: 1597`); рейл `gillSeriesData.ts` — «15 мин»; `data/series.json` — 15; `data/search-manifest.json` — 15; MDX-фронтматтер — 15. **Один против четырёх.**
+
+**Арифметика страницы за страницей:** `1597/180 = 8.87 → 9 мин`. До 8 — одна минута, до 15 — шесть.
+
+**§BC5 опровергнут.** `check-data-consistency.js` **сравнивает** носители: `read-time-drift`, `search-manifest-read-time-drift`, `search-js-fallback-read-time-drift`, `related-card-read-time-drift`, `assertEqual`, `canonicalForRoute`. Это не проверка непустоты.
+
+**Что он делает:** `canonicalForRoute` при `!legacyIsAuthoritative(profile)` возвращает `fallback` — значение манифеста — **не открывая страницу**. Профиль Гилла: `legacyStatus: reference-only`, `migrationMode: strict-native`, `classification: non-authoritative`, `explicit: true`. Сравнение идёт манифест сам с собой. `assertEqual` вдобавок молчит при одном конечном значении. `dist/` отсутствует — HTML-ветке читать нечего.
+
+**Шестьдесят шестая форма:** страж сравнивает свой выход со своим входом. Отличие от §BE/§CG: сравнение здесь **есть** и написано верно; его обходит одна строка выше, по объявленному статусу маршрута.
+
+**Воспроизведение.** `evidence/five-carriers-of-one-number-and-the-guard-that-reads-neither.py` → `.txt`, exit 0, контроли A–F. **Мутация:** рейл `15→8` → A `FAIL`, exit 1; восстановлено.
+
+**Две ловушки, поймавшие меня:** `loadRouteProfile()` возвращает `{file, profile}`, а не профиль (первый проб читал `undefined`); `series.json` хранит ссылку как `slug`, не `href` (нашлось 4 носителя вместо 5 — поймал контроль A).
+
+**Владельцу:** сколько из 113 маршрутов имеют `reference-only` и тем самым выключены из проверки — не измерено, за измеренное не выдаю. И какой носитель `readingTime` канонический.
