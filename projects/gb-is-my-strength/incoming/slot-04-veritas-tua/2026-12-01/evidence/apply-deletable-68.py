@@ -108,9 +108,18 @@ for name, allowed in sorted(targets.items()):
         cls = classes_of(sel)
         if not cls:
             continue
-        if cls <= allowed:
+        # §CN67: a selector is removable when EVERY comma part is dead - and a
+        # part is dead when every class in it is on the list, however it is
+        # COMPOSED. `.live .dead` never matches, because no element carries
+        # `.dead`, so the whole rule goes. §CN66 v1 kept these as "mixed" out of
+        # caution and under-delivered by 18 rules.
+        parts = [p.strip() for p in sel.split(",") if p.strip()]
+        def part_dead(part):
+            names = re.findall(r"\.([A-Za-z0-9_-]+)", part)
+            return bool(names) and all(n in allowed for n in names)
+        if parts and all(part_dead(p) for p in parts):
             cuts.append((s, e, sel, body_len))
-        elif cls & allowed:
+        elif any(part_dead(p) for p in parts):
             kept_back += 1
     removed_bytes = sum(c[3] for c in cuts)
     total_removed += removed_bytes
