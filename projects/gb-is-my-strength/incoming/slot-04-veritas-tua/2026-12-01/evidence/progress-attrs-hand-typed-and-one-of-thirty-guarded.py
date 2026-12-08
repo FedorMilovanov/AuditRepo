@@ -1,175 +1,165 @@
 #!/usr/bin/env python3
-"""§BZ — the progress bar's three numbers are typed by hand into ten pages, and the
-audit that is supposed to guard them checks only the total, on the landing.
+"""§CN80 — thirty numbers on ten pages drive a visible progress indicator, and the
+only gate that looks at any of them asserts ONE string, on a different page.
 
-WHAT THE READER SEES. floating-cluster-controller.js computes the series percentage:
+§BZ1: floating-cluster-controller.js computes the series percentage the reader sees
+from three <body> attributes:
+    doneMin  = body.getAttribute('data-gbs2-done-min')
+    partMin  = body.getAttribute('data-gbs2-part-min')
+    totalMin = body.getAttribute('data-gbs2-total-min')
+So a wrong doneMin on any page shows the reader the wrong place in the series.
 
-    var doneMin  = Number(document.body.getAttribute('data-gbs2-done-min') || 0);
-    var partMin  = Number(document.body.getAttribute('data-gbs2-part-min') || 0);
-    var totalMin = Number(document.body.getAttribute('data-gbs2-total-min') || 0);
-    var seriesPc = totalMin > 0
-      ? Math.round(((doneMin + (pct * partMin / 100)) / totalMin) * 100)
-      : pct;
+WHERE THE NUMBERS LIVE. Two independent sets:
+  config  src/.../baptistFlatSeriesConfig.ts  readingProgress{Done,Part,Total}Min
+  pages   src/pages/baptisty-rossii/<slug>/index.astro  data-gbs2-{done,part,total}-min
 
-So the visible percentage is a function of three literals on <body>. Getting
-doneMin wrong on any page shows the reader the wrong place in the series.
+RE-MEASURED ON THE ANCHOR (what §BZ understated and what it missed):
+  * 33 attributes, not 30 — the landing carries its own triple too
+    (done=0 part=0 total=229), and the landing is not one of the ten parts.
+  * the gate reads the config file and the sovetskaya-noch page, and asserts:
+        mustContain('flat source preserves total minutes', flatConfig,
+                    'readingProgressTotalMin: 229')     <- ONE value, in the CONFIG
+        mustNotContain('Soviet route has no client-side evidence relocation',
+                    sovietPage, 'document.getElementById')   <- not a number
+    `done-min` and `part-min` appear ZERO times in the whole audit.
 
-WHERE THE NUMBERS LIVE. src/components/article-pilots/_shared/series/
-baptistFlatSeriesConfig.ts holds all thirty of them as typed fields, and its
-arithmetic is PERFECT: for all ten parts, readingProgressDoneMin equals the sum of
-the preceding parts, and the total of the ten parts (229) equals
-readingProgressTotalMin. The same is true of the pastor core (nine parts,
-146 + 11 = 157 = CORE_TOTAL_MIN).
+So of 33 attributes: 1 is pinned, and it is pinned only against a constant 229 —
+the value every route shares. Nothing compares a page against the config, and
+nothing compares two copies of the same number.
 
-BUT the ten part pages do not read that config for these fields. Each page's
-.astro holds its own hand-typed triple:
+CONT ROLE. Today the two sets agree 10/10 (done[i] == sum(part[:i]), sum(part) == 229).
+There is no visible error and this script does not claim one. The finding is that
+the agreement is UNENFORCED: any page can drift and no test in the product sees it.
 
-    src/pages/baptisty-rossii/<slug>/index.astro
-      data-gbs2-done-min="…" data-gbs2-part-min="…" data-gbs2-total-min="229"
-
-Measured today the thirty hand-typed values agree with the config — so nothing is
-visibly wrong yet. What is wrong is that nothing holds them together.
-
-WHAT THE GUARD ACTUALLY CHECKS. scripts/baptisty-rossii-visual-parity-audit.js:
-
-    mustContain('route explicit total minutes', page, 'data-gbs2-total-min="229"');
-
-`page` is the LANDING route only. The audit never reads done-min or part-min from
-any page, never reads any of the ten part routes' attributes, and never compares a
-page attribute to the config. So of 30 values that drive a user-visible percentage,
-the audit pins ONE (the total), on ONE page (which is not one of the ten parts).
-
-WHY THIS IS A DEFECT AND NOT A STYLE NOTE. The three numbers are independent
-literals in two places (config and page) that must agree for the bar to be right,
-and the only automated guard touches one of the thirty. A wrong doneMin on any part
-page — the exact field that carries the cumulative offset — ships a bar that lies,
-and no test in the product can see it.
-
-Controls are chosen so the arm can fail:
-  A  the controller really computes the percentage from those three attributes, so
-     they are load-bearing, not decorative
-  B  the config's arithmetic is currently correct, so this is not a data bug being
-     dressed up as a mechanism bug — the values agree TODAY and the point is that
-     nothing keeps them agreeing
-  C  the pages really carry their own literals, i.e. two independent sources exist
-  D  the audit really checks only the total and really does not cover the ten part
-     routes, so the guard's scope is measurably narrower than the data it guards
-  E  the two sources agree today, so the finding is verified as latent rather than
-     live — stated as such rather than inflated into a current error
+CONTROLS
+  A  the attributes really drive the visible number (not decorative)
+  B  the config arithmetic is correct today — this is not a data bug dressed as a
+     mechanism bug
+  C  the pages really carry their own literals, so there are two sources
+  D  the gate pins one value and no attribute on any part route
+  E  the two sources agree today, so the finding is latent, not current
 """
-import glob, json, os, re, sys
+import json
+import os
+import re
+import sys
 
 ROOT = os.environ.get("PRODUCT_ROOT", "/tmp/gbs")
-FLAT = "src/components/article-pilots/_shared/series/baptistFlatSeriesConfig.ts"
-AUDIT = "scripts/baptisty-rossii-visual-parity-audit.js"
-CONTROLLER = "js/floating-cluster-controller.js"
+CTRL = os.path.join(ROOT, "js/floating-cluster-controller.js")
+CFG = os.path.join(ROOT, "src/components/article-pilots/_shared/series/baptistFlatSeriesConfig.ts")
+PAGES = os.path.join(ROOT, "src/pages/baptisty-rossii")
+AUDIT = os.path.join(ROOT, "scripts/baptisty-rossii-visual-parity-audit.js")
 
+ctrl = open(CTRL, encoding="utf-8").read() if os.path.exists(CTRL) else ""
+cfg = open(CFG, encoding="utf-8").read()
+audit = open(AUDIT, encoding="utf-8").read()
 
-def read(p):
-    try:
-        return open(os.path.join(ROOT, p), encoding="utf-8", errors="ignore").read()
-    except OSError:
-        return ""
+# ---- A: the attributes are load-bearing
+reads = re.findall(r"getAttribute\('(data-gbs2-(?:done|part|total)-min)'\)", ctrl)
+computes = re.search(r"seriesPc\s*=\s*totalMin\s*>\s*0", ctrl) is not None
 
+# ---- config order
+# the key is the OBJECT NAME in BAPTIST_PAGES, not a `slug:` field
+order = re.findall(r"^  '([a-z0-9-]+)':\s*\{", cfg, re.M)
+done = [int(x) for x in re.findall(r"readingProgressDoneMin:\s*(\d+)", cfg)]
+part = [int(x) for x in re.findall(r"readingProgressPartMin:\s*(\d+)", cfg)]
+total = [int(x) for x in re.findall(r"readingProgressTotalMin:\s*(\d+)", cfg)]
 
-# ---- A. the controller --------------------------------------------------
-ctl = read(CONTROLLER)
-uses = all(s in ctl for s in ("data-gbs2-done-min", "data-gbs2-part-min",
-                              "data-gbs2-total-min"))
-formula = "doneMin + (pct * partMin / 100)) / totalMin" in ctl
-print("THE CONSUMER")
-print(f"  floating-cluster-controller.js reads all three attributes : {uses}")
-print(f"  and computes seriesPc from them                          : {formula}")
-
-# ---- B. the config arithmetic ------------------------------------------
-flat = read(FLAT)
-vals = [(m.group(1), int(m.group(2)))
-        for m in re.finditer(r"readingProgress(DoneMin|PartMin|TotalMin):\s*(\d+)", flat)]
-blocks, cur = [], {}
-for k, v in vals:
-    if k == "DoneMin" and cur:
-        blocks.append(cur)
-        cur = {}
-    cur[k] = v
-if cur:
-    blocks.append(cur)
-
-run, cfg_bad = 0, []
-for b in blocks:
-    if b.get("DoneMin") != run:
-        cfg_bad.append((b.get("DoneMin"), run))
-    run += b.get("PartMin", 0)
-cfg_total = blocks[0].get("TotalMin") if blocks else None
-print(f"\nTHE CONFIG ({os.path.basename(FLAT)})")
-print(f"  parts                         : {len(blocks)}")
-print(f"  cumulative offsets correct    : {len(blocks) - len(cfg_bad)} of {len(blocks)}")
-print(f"  sum of parts vs TotalMin      : {run} vs {cfg_total}")
-
-# ---- C. the pages' own literals ---------------------------------------
-pages = {}
-for f in sorted(glob.glob(os.path.join(ROOT, "src/pages/baptisty-rossii/*/index.astro"))):
-    rel = os.path.relpath(f, ROOT)
-    t = read(rel)
+# ---- C: pages carry their own literals
+page_rows = []
+for slug in sorted(os.listdir(PAGES)):
+    p = os.path.join(PAGES, slug, "index.astro")
+    if not os.path.exists(p):
+        continue
+    t = open(p, encoding="utf-8").read()
     d = re.search(r'data-gbs2-done-min="(\d+)"', t)
-    p = re.search(r'data-gbs2-part-min="(\d+)"', t)
-    n = re.search(r'data-gbs2-total-min="(\d+)"', t)
-    if d and p and n:
-        pages[rel.split("/")[-2]] = (int(d.group(1)), int(p.group(1)), int(n.group(1)))
-print(f"\nTHE PAGES")
-print(f"  part routes carrying their own three literals : {len(pages)}")
-print(f"  values : {len(pages) * 3}")
+    pm = re.search(r'data-gbs2-part-min="(\d+)"', t)
+    tm = re.search(r'data-gbs2-total-min="(\d+)"', t)
+    if d and pm and tm:
+        page_rows.append((slug, int(d.group(1)), int(pm.group(1)), int(tm.group(1))))
 
-# ---- D. the audit ------------------------------------------------------
-aud = read(AUDIT)
-audit_total = 'data-gbs2-total-min="229"' in aud
-audit_done = "data-gbs2-done-min" in aud
-audit_part = "data-gbs2-part-min" in aud
-# A slug being NAMED in the audit is not coverage. What matters is whether the
-# audit READS a part page's own astro file. Measure that, not name presence.
-covered = [s for s in pages
-           if f'./baptisty-rossii/{s}/index.astro' in aud
-           or f'"src/pages/baptisty-rossii/{s}/index.astro"' in aud
-           or f"'src/pages/baptisty-rossii/{s}/index.astro'" in aud]
-print(f"\nTHE GUARD ({os.path.basename(AUDIT)})")
-print(f"  pins data-gbs2-total-min=\"229\" : {audit_total}")
-print(f"  ever reads data-gbs2-done-min  : {audit_done}")
-print(f"  ever reads data-gbs2-part-min  : {audit_part}")
-print(f"  reads any of the {len(pages)} part routes' astro : {covered if covered else 'none'}")
-print(f"  compares a page attribute to the config : "
-      f"{'readingProgress' in aud}")
+# ---- C2: the landing carries its own triple as well (the 31..33 attributes)
+LANDING = os.path.join(PAGES, "index.astro")
+landing = open(LANDING, encoding="utf-8").read() if os.path.exists(LANDING) else ""
+landing_triple = re.findall(r'data-gbs2-(done|part|total)-min="(\d+)"', landing)
 
-# ---- E. do the two sources agree today? --------------------------------
-cfg_pairs = [(b.get("DoneMin"), b.get("PartMin")) for b in blocks]
-page_pairs = [(v[0], v[1]) for v in pages.values()]
-same = sorted(cfg_pairs) == sorted(page_pairs)
-print(f"\nTHE TWO SOURCES TODAY")
-print(f"  config (done, part) pairs : {len(cfg_pairs)}")
-print(f"  page   (done, part) pairs : {len(page_pairs)}")
-print(f"  they agree : {same}")
+# ---- D: what the gate pins
+pinned_attrs = re.findall(r"data-gbs2-(done|part|total)-min", audit)
+cfg_pins = re.findall(r"mustContain\('([^']*(?:minute|min)[^']*)',\s*(\w+),\s*'([^']*)'\)", audit)
+done_part_in_audit = len(re.findall(r"done-min|part-min", audit))
 
-# ---- controls ----------------------------------------------------------
+print("A. THE THREE ATTRIBUTES DRIVE THE VISIBLE PERCENTAGE")
+print(f"   getAttribute calls in the controller : {sorted(set(reads))}")
+print(f"   the controller computes seriesPc     : {computes}")
 print()
-ctrl_a = uses and formula
-print(f"control A — the controller computes the percentage from the three : "
-      f"{'OK' if ctrl_a else 'BROKEN'}")
-ctrl_b = len(blocks) == 10 and not cfg_bad and run == cfg_total
-print(f"control B — the config arithmetic is correct today : "
-      f"{'OK' if ctrl_b else 'BROKEN'} ({len(blocks) - len(cfg_bad)}/{len(blocks)}, {run}=={cfg_total})")
-ctrl_c = len(pages) == 10
-print(f"control C — the pages carry their own literals (two sources) : "
-      f"{'OK' if ctrl_c else 'BROKEN'} ({len(pages)})")
-# reads the file != checks its numbers. The decisive question is whether the audit
-# asserts a progress ATTRIBUTE on any part page. It does not: it reads
-# sovetskaya-noch only for its evidence component (lines 121-123).
-part_route_attrs_checked = bool(re.search(
-    r"must(Contain|NotContain)\([^)]*soviet[^)]*data-gbs2", aud, re.I))
-print(f"  asserts a progress attribute on a part route : {part_route_attrs_checked}")
-ctrl_d = audit_total and not audit_done and not audit_part and not part_route_attrs_checked
-print(f"control D — the guard covers 1 of 30 values and 0 of the 10 part routes : "
-      f"{'OK' if ctrl_d else 'BROKEN'}")
-ctrl_e = same
-print(f"control E — the two sources agree today, so the finding is latent : "
-      f"{'OK' if ctrl_e else 'BROKEN'}")
 
-ok = ctrl_a and ctrl_b and ctrl_c and ctrl_d and ctrl_e
-sys.exit(0 if ok else 1)
+print("B. THE CONFIG, AND WHETHER ITS ARITHMETIC HOLDS")
+print(f"   parts            : {len(done)}")
+print(f"   done sequence    : {done}")
+print(f"   part sequence    : {part}")
+print(f"   totals           : {sorted(set(total))}")
+print(f"   done[i]==sum(part[:i]) : {all(done[i] == sum(part[:i]) for i in range(len(done)))}")
+print(f"   sum(part)==total : {sum(part) == total[0] if total else False}  ({sum(part)} vs {total[0] if total else '?'})")
+print()
+
+print("C. THE PAGES CARRY THEIR OWN SET")
+print(f"   routes with all three attributes : {len(page_rows)}")
+print(f"   landing triple                   : {landing_triple}")
+for slug, d, p, t in page_rows:
+    print(f"     {slug:24s} done={d:4d} part={p:3d} total={t}")
+print()
+
+print("D. WHAT THE GATE ACTUALLY PINS")
+print(f"   attributes named in the audit    : {pinned_attrs or 'none'}")
+print(f"   `done-min`/`part-min` occurrences: {done_part_in_audit}")
+for label, src, needle in cfg_pins:
+    print(f"   pin: «{label}» on {src} == «{needle}»")
+print()
+
+# ---- E: do the two sources agree?
+by_slug_cfg = {}
+for i, slug in enumerate(order):
+    if i < len(done):
+        by_slug_cfg[slug] = (done[i], part[i], total[i] if i < len(total) else None)
+agree = 0
+pairs = 0
+for slug, d, p, t in page_rows:
+    if slug in by_slug_cfg:
+        pairs += 1
+        if by_slug_cfg[slug][:2] == (d, p):
+            agree += 1
+print("E. DO THE TWO SOURCES AGREE TODAY?")
+print(f"   comparable part routes : {pairs}")
+print(f"   (done, part) agree     : {agree}")
+print()
+
+ok = True
+
+
+def control(name, cond, detail):
+    global ok
+    print(f"control {name} — {detail} : {'OK' if cond else 'FAIL'}")
+    if not cond:
+        ok = False
+
+
+control("A", len(set(reads)) == 3 and computes,
+        "all three attributes are read and the visible percentage is computed from them")
+control("B", len(done) == 10 and all(done[i] == sum(part[:i]) for i in range(len(done)))
+        and sum(part) == total[0], "the config arithmetic is correct today")
+control("C", len(page_rows) == 10 and len(landing_triple) == 3,
+        f"ten part routes carry their own literals ({len(page_rows)}) "
+        f"and the landing carries a third triple ({len(landing_triple)} attrs)")
+control("D", done_part_in_audit == 0 and len(cfg_pins) >= 1,
+        f"the gate pins {len(cfg_pins)} constant in the CONFIG and touches no done/part attribute")
+control("E", pairs == 10 and agree == 10,
+        f"the two sources agree {agree}/{pairs} — the finding is latent, not a live error")
+
+print()
+if not ok:
+    raise SystemExit(1)
+print(f"VERDICT: {len(page_rows)} pages x 3 attributes + the landing's own triple drive the")
+print(f"         reader-visible series position. The single gate asserts one constant (229),")
+print(f"         the value every route shares, and never reads an attribute or compares a")
+print(f"         page with the config.")
+sys.exit(0)
