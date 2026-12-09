@@ -1416,6 +1416,19 @@ else
     tail -14 "$OUT" | sed 's/^/        /'
 fi
 
+# Gate 90 reads the ONE part of this package that describes another tree. §1a
+# says what the live product looks like; the product moves, and nothing re-read
+# the sentence. Two trees are needed, so it declines rather than guessing.
+if [ ! -d "${LIVE_ROOT:-/tmp/gbsmain}" ]; then
+    not_run "gate 90 drift-claims-match-the-live-measurement" \
+            "needs LIVE_ROOT (a clone of the product's main) — set it and re-run"
+elif LIVE_ROOT="${LIVE_ROOT:-/tmp/gbsmain}" python3 "$HERE/drift-claims-match-the-live-measurement.py" >"$OUT" 2>&1; then
+    pass "gate 90 drift-claims-match-the-live-measurement (the commit count, the class drift and the input shape all agree)"
+else
+    fail "gate 90 drift-claims-match-the-live-measurement — a claim about the live tree has rotted (§CN104)"
+    tail -14 "$OUT" | sed 's/^/        /'
+fi
+
 echo
 # One decider: the sentence and the exit code are produced together, so the
 # report can never be more optimistic than the run.
