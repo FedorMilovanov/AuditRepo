@@ -1,0 +1,1218 @@
+{
+  "generatedAt": "2026-12-02T23:06:49.492Z",
+  "note": "Naive class-guard prototype run on Cake 025b9b24 (15 routes desktop + homepage mobile). 65/21 triggers, of which only 2/1 are text (the vstrip chip and, on desktop, the Milovi School header link); the rest are symbol-only controls whose visible text is <<>>arrow glyphs<<>> and the numeric cart badge, which no user speaks. Demonstrates why the guard must compare only textual visible labels.",
+  "cake": {
+    "routesChecked": 15,
+    "controlsWithVisibleText": 884,
+    "failures": [
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "header-cart-btn",
+        "visibleText": "0",
+        "ariaLabel": "Корзина",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 34,
+          "h": 30
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Бисквитный торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Бисквитный торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Бенто торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Бенто торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — 3D Торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — 3D Торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Меренговый рулет",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Меренговый рулет",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Пирожное ",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Пирожное ",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Капкейки",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Капкейки",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "a",
+        "cls": "vstrip-galchip",
+        "visibleText": "вся галерея",
+        "ariaLabel": "Открыть галерею работ",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 135,
+          "h": 36
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "calc-stepper-btn",
+        "visibleText": "−",
+        "ariaLabel": "Уменьшить вес",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 48,
+          "h": 48
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "calc-stepper-btn",
+        "visibleText": "+",
+        "ariaLabel": "Увеличить вес",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 48,
+          "h": 48
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "calc-stepper-btn",
+        "visibleText": "−",
+        "ariaLabel": "Уменьшить",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "calc-stepper-btn",
+        "visibleText": "+",
+        "ariaLabel": "Увеличить",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "calc-open-cart-btn",
+        "visibleText": "0",
+        "ariaLabel": "Открыть корзину",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 52,
+          "h": 52
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "rev-arrow",
+        "visibleText": "←",
+        "ariaLabel": "Назад",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 40,
+          "h": 40
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "rev-arrow",
+        "visibleText": "→",
+        "ariaLabel": "Вперёд",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 40,
+          "h": 40
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "mc-consent-close",
+        "visibleText": "×",
+        "ariaLabel": "Закрыть настройки конфиденциальности",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 38,
+          "h": 38
+        }
+      },
+      {
+        "route": "/meringue-roll/",
+        "tag": "button",
+        "cls": "lb-x",
+        "visibleText": "✕",
+        "ariaLabel": "Закрыть",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "route": "/certificates/",
+        "tag": "button",
+        "cls": "lb-close",
+        "visibleText": "✕",
+        "ariaLabel": "Закрыть",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "route": "/svadebnye-torty/",
+        "tag": "a",
+        "cls": "wed-school-project-link",
+        "visibleText": "milovi school pâtisserie russe",
+        "ariaLabel": "Milovi School — Pâtisserie Russe, образовательная библиотека (откроется в новой ",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 157,
+          "h": 53
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "header-cart-btn",
+        "visibleText": "0",
+        "ariaLabel": "Корзина",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 34,
+          "h": 30
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Бисквитный торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Бисквитный торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Бенто торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Бенто торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — 3D Торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — 3D Торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Меренговый рулет",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Меренговый рулет",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Пирожное ",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Пирожное ",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Капкейки",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Капкейки",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "calc-stepper-btn",
+        "visibleText": "−",
+        "ariaLabel": "Уменьшить вес",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 48,
+          "h": 48
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "calc-stepper-btn",
+        "visibleText": "+",
+        "ariaLabel": "Увеличить вес",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 48,
+          "h": 48
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "calc-stepper-btn",
+        "visibleText": "−",
+        "ariaLabel": "Уменьшить",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "calc-stepper-btn",
+        "visibleText": "+",
+        "ariaLabel": "Увеличить",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "calc-open-cart-btn",
+        "visibleText": "0",
+        "ariaLabel": "Открыть корзину",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 52,
+          "h": 52
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "rev-arrow",
+        "visibleText": "←",
+        "ariaLabel": "Назад",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 40,
+          "h": 40
+        }
+      },
+      {
+        "route": "/prigorody/murino/",
+        "tag": "button",
+        "cls": "rev-arrow",
+        "visibleText": "→",
+        "ariaLabel": "Вперёд",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 40,
+          "h": 40
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "header-cart-btn",
+        "visibleText": "0",
+        "ariaLabel": "Корзина",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 34,
+          "h": 30
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Бисквитный торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Бисквитный торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Бенто торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Бенто торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — 3D Торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — 3D Торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Меренговый рулет",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Меренговый рулет",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Пирожное ",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Пирожное ",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Капкейки",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Капкейки",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "calc-stepper-btn",
+        "visibleText": "−",
+        "ariaLabel": "Уменьшить вес",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 48,
+          "h": 48
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "calc-stepper-btn",
+        "visibleText": "+",
+        "ariaLabel": "Увеличить вес",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 48,
+          "h": 48
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "calc-stepper-btn",
+        "visibleText": "−",
+        "ariaLabel": "Уменьшить",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "calc-stepper-btn",
+        "visibleText": "+",
+        "ariaLabel": "Увеличить",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "calc-open-cart-btn",
+        "visibleText": "0",
+        "ariaLabel": "Открыть корзину",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 52,
+          "h": 52
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "rev-arrow",
+        "visibleText": "←",
+        "ariaLabel": "Назад",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 40,
+          "h": 40
+        }
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "tag": "button",
+        "cls": "rev-arrow",
+        "visibleText": "→",
+        "ariaLabel": "Вперёд",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 40,
+          "h": 40
+        }
+      }
+    ],
+    "perRoute": [
+      {
+        "route": "/",
+        "checked": 209,
+        "failures": 22
+      },
+      {
+        "route": "/meringue-roll/",
+        "checked": 55,
+        "failures": 1
+      },
+      {
+        "route": "/certificates/",
+        "checked": 24,
+        "failures": 1
+      },
+      {
+        "route": "/gallery/",
+        "checked": 76,
+        "failures": 0
+      },
+      {
+        "route": "/o-konditere/",
+        "checked": 35,
+        "failures": 0
+      },
+      {
+        "route": "/bento-torty/",
+        "checked": 28,
+        "failures": 0
+      },
+      {
+        "route": "/zakazat-tort-spb/",
+        "checked": 28,
+        "failures": 0
+      },
+      {
+        "route": "/svadebnye-torty/",
+        "checked": 45,
+        "failures": 1
+      },
+      {
+        "route": "/tort-na-den-rozhdeniya/",
+        "checked": 28,
+        "failures": 0
+      },
+      {
+        "route": "/tort-s-dostavkoy/",
+        "checked": 28,
+        "failures": 0
+      },
+      {
+        "route": "/prigorody/murino/",
+        "checked": 152,
+        "failures": 20
+      },
+      {
+        "route": "/prigorody/gatchina/",
+        "checked": 154,
+        "failures": 20
+      },
+      {
+        "route": "/call/",
+        "checked": 2,
+        "failures": 0
+      },
+      {
+        "route": "/privacy/",
+        "checked": 10,
+        "failures": 0
+      },
+      {
+        "route": "/404.html",
+        "checked": 10,
+        "failures": 0
+      }
+    ]
+  },
+  "cakeMobileHome": {
+    "routesChecked": 1,
+    "controlsWithVisibleText": 187,
+    "failures": [
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "header-cart-btn",
+        "visibleText": "0",
+        "ariaLabel": "Корзина",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Бисквитный торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Бисквитный торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Бенто торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Бенто торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — 3D Торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — 3D Торт",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Меренговый рулет",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Меренговый рулет",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Пирожное ",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Пирожное ",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-prev",
+        "visibleText": "‹",
+        "ariaLabel": "Предыдущее фото — Капкейки",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "slide-btn slide-next",
+        "visibleText": "›",
+        "ariaLabel": "Следующее фото — Капкейки",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "route": "/",
+        "tag": "a",
+        "cls": "vstrip-galchip",
+        "visibleText": "вся галерея",
+        "ariaLabel": "Открыть галерею работ",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 134,
+          "h": 37
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "calc-stepper-btn",
+        "visibleText": "−",
+        "ariaLabel": "Уменьшить вес",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 48,
+          "h": 48
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "calc-stepper-btn",
+        "visibleText": "+",
+        "ariaLabel": "Увеличить вес",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 48,
+          "h": 48
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "calc-stepper-btn",
+        "visibleText": "−",
+        "ariaLabel": "Уменьшить",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "calc-stepper-btn",
+        "visibleText": "+",
+        "ariaLabel": "Увеличить",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "rev-arrow",
+        "visibleText": "←",
+        "ariaLabel": "Назад",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 48,
+          "h": 48
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "rev-arrow",
+        "visibleText": "→",
+        "ariaLabel": "Вперёд",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 48,
+          "h": 48
+        }
+      },
+      {
+        "route": "/",
+        "tag": "button",
+        "cls": "mc-consent-close",
+        "visibleText": "×",
+        "ariaLabel": "Закрыть настройки конфиденциальности",
+        "hasExplicitAriaLabel": true,
+        "visibleInName": false,
+        "rect": {
+          "w": 38,
+          "h": 38
+        }
+      }
+    ],
+    "perRoute": [
+      {
+        "route": "/",
+        "checked": 187,
+        "failures": 21
+      }
+    ]
+  }
+}
