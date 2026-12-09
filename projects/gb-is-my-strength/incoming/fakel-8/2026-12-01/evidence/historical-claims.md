@@ -28,7 +28,7 @@ Other contemporary/catalogue accounts give six arrested, seven arrested, or four
 
 ## H-LAW-41 — historical reporting
 
-Product anchor carried the narrower March 2025 Roys Report timing claim as if student status was established at the start; October reporting quoted Johnson more cautiously about part of the period. Both remain attributed secondary reports. **HOLD:** exact onset, identity and personal details, institutional knowledge, power relationship and legal assessment. No new investigation or publication claim here.
+At the historical Product anchor, the registry classifies the 17 March 2025 Roys Report item as near-primary and attributes the more specific timing claim to that report. The October 2024 Roys Report item quotes narrower wording about student status during part of the period. The original reviewer could not directly read the underlying released email in that pass. Preserve the distinction between an attributed report and independently established chronology; the comparison does not establish an exact start date or causal relation to student status. **HOLD:** exact onset, identity and personal details, institutional knowledge, power relationship and legal assessment. No new investigation or publication claim here.
 
 ## H-KR-2008 — 1976 report and 1977 printing estimate
 
