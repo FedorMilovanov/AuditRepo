@@ -1,0 +1,23 @@
+evidence/ .py files: 106   documents read: DELETABLE-68.md, DELIVERY.md, HANDOFF.md, REPORT.md, verify-all.sh
+
+A. files named by nothing: 0
+
+B. §2b still tells its story: yes; files it names: 7
+
+OK: every .py in evidence/ is named by the script or by a document, and §2b still records the check it claims to have run.
+
+--- mutation, run 2026-12-01 ---
+REPORT.md restored after each run.
+
+1. replace the name apply-dead-selector-rules with «отдельный инструмент»  -> exit 1
+       A: 1 file in evidence/ is named by nothing: apply-dead-selector-rules.py
+2. restore                                                                  -> exit 0
+
+Two errors in this gate, found by running it, both its own subject:
+  - it first matched only the full filename with .py, and the documents name
+    tools by STEM («карты ведут `maps-live-versus-placeholder`»). It reported a
+    file as orphaned while REPORT.md quoted it by name — a check that could not
+    see what it was checking.
+  - control B required the verb «удалён/оставлены» to follow every name, but
+    §2b's second bullet names TWO files at once, so it counted 1 of 3. It did
+    not credit what it was counting.
