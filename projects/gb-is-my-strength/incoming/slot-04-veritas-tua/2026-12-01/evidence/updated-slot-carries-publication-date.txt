@@ -1,0 +1,37 @@
+THE SLOT NAMED "modified"
+  routes rendering a data-editorial-slot=modified block : 13
+    its date is the dateModified date                   : 5
+    its date is the datePublished date (mislabelled)     : 5
+    no date resolved (parser limit, not a defect)        : 3
+
+THE MISLABELLED ONES
+  /nagornaya/chast-1/
+      JSON-LD datePublished=2026-05-01  dateModified=2026-06-22
+      slot=modified renders 2026-05-01 and labels it «Опубликовано»
+  /nagornaya/chast-2/
+      JSON-LD datePublished=2026-05-01  dateModified=2026-06-22
+      slot=modified renders 2026-05-01 and labels it «Опубликовано»
+  /nagornaya/chast-3/
+      JSON-LD datePublished=2026-05-01  dateModified=2026-06-22
+      slot=modified renders 2026-05-01 and labels it «Опубликовано»
+  /nagornaya/chast-4/
+      JSON-LD datePublished=2026-05-01  dateModified=2026-06-22
+      slot=modified renders 2026-05-01 and labels it «Опубликовано»
+  /nagornaya/chast-5/
+      JSON-LD datePublished=2026-05-01  dateModified=2026-06-22
+      slot=modified renders 2026-05-01 and labels it «Опубликовано»
+
+THE CORRECT SHAPE, WHICH THE PRODUCT ALREADY USES ELSEWHERE
+  /baptisty-rossii/dva-sezda-1884/             carries 2026-06-13 and labels it «Обновлено»
+  /baptisty-rossii/goneniya-i-sovest/          carries 2026-06-13 and labels it «Обновлено»
+  /baptisty-rossii/noch-na-kure/               carries 2026-06-13 and labels it «Обновлено»
+  /baptisty-rossii/peterburgskaya-liniya/      carries 2026-08-20 and labels it «Обновлено»
+  /baptisty-rossii/yuzhnaya-shtunda/           carries 2026-06-13 and labels it «Обновлено»
+
+  an editorial contract that matches the visible word : False
+control A — the slot is named modified and carries a date : OK
+control B — the correct shape exists in the product (a split) : OK (5)
+control C — the mislabelled set is exactly the nagornaya parts : OK (5)
+control D — those pages really print «Опубликовано» there : OK
+control E — JSON-LD declares two DIFFERENT dates on them : OK
+control F — no contract matches the visible word to the slot : OK

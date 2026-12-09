@@ -1,0 +1,12 @@
+  ok    §BZ triples grouped, not shifted: [(0, 18, 229), (18, 20, 229)]
+  ok    §BZ done is done (not TotalMin in the done slot): [0, 18]
+  ok    §CB both slugs are merely NAMED in the audit: ['noch-na-kure', 'sovetskaya-noch']
+  ok    §CB but the audit asserts an attribute on a PART route: False
+  ok    §CB trigger/target read as pairs: [('#a', '#x'), ('#b', '#y')]
+  ok    §CE direct import of PageBody sees no skip-link: False
+  ok    §CE transitive reaches the skip-link in Chrome: True
+  ok    §CF attribute order does not matter (A): '/images/a.webp'
+  ok    §CF attribute order does not matter (B): '/images/b.webp'
+  ok    §CF -600w variant collapses to the base image: 'x'
+
+PARSER SELF-TEST: 10 of 10 assumptions hold — the instrument still reads its input the way the published findings say

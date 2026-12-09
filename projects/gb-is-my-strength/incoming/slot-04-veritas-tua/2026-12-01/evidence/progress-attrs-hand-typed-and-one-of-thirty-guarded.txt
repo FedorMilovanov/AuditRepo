@@ -1,0 +1,46 @@
+A. THE THREE ATTRIBUTES DRIVE THE VISIBLE PERCENTAGE
+   getAttribute calls in the controller : ['data-gbs2-done-min', 'data-gbs2-part-min', 'data-gbs2-total-min']
+   the controller computes seriesPc     : True
+
+B. THE CONFIG, AND WHETHER ITS ARITHMETIC HOLDS
+   parts            : 10
+   done sequence    : [0, 18, 38, 55, 76, 100, 128, 154, 179, 202]
+   part sequence    : [18, 20, 17, 21, 24, 28, 26, 25, 23, 27]
+   totals           : [229]
+   done[i]==sum(part[:i]) : True
+   sum(part)==total : True  (229 vs 229)
+
+C. THE PAGES CARRY THEIR OWN SET
+   routes with all three attributes : 10
+   landing triple                   : [('done', '0'), ('part', '0'), ('total', '229')]
+     dva-sezda-1884           done=  38 part= 17 total=229
+     goneniya-i-sovest        done=  76 part= 24 total=229
+     iniciativnaya-gruppa     done= 154 part= 25 total=229
+     noch-na-kure             done=   0 part= 18 total=229
+     peterburgskaya-liniya    done=  55 part= 21 total=229
+     podpolnaya-pechat        done= 179 part= 23 total=229
+     sovetskaya-noch          done= 100 part= 28 total=229
+     spravochnik              done= 202 part= 27 total=229
+     vsehib-1944              done= 128 part= 26 total=229
+     yuzhnaya-shtunda         done=  18 part= 20 total=229
+
+D. WHAT THE GATE ACTUALLY PINS
+   attributes named in the audit    : ['total']
+   `done-min`/`part-min` occurrences: 0
+   pin: «route explicit total minutes» on page == «data-gbs2-total-min="229"»
+   pin: «flat source preserves total minutes» on flatConfig == «readingProgressTotalMin: 229»
+
+E. DO THE TWO SOURCES AGREE TODAY?
+   comparable part routes : 10
+   (done, part) agree     : 10
+
+control A — all three attributes are read and the visible percentage is computed from them : OK
+control B — the config arithmetic is correct today : OK
+control C — ten part routes carry their own literals (10) and the landing carries a third triple (3 attrs) : OK
+control D — the gate pins 2 constant in the CONFIG and touches no done/part attribute : OK
+control E — the two sources agree 10/10 — the finding is latent, not a live error : OK
+
+VERDICT: 10 pages x 3 attributes + the landing's own triple drive the
+         reader-visible series position. The single gate asserts one constant (229),
+         the value every route shares, and never reads an attribute or compares a
+         page with the config.

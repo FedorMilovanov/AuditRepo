@@ -1,0 +1,26 @@
+A. two definitions of 'decorative' in scripts/audit-pro.js
+   G57 (line ~2741): alt="" AND (aria-hidden=true | role=presentation)
+        clause present            : True
+   G74 (line ~3266): if (!alt) continue  -> alt="" alone
+        clause present            : True
+
+B. the population both rules iterate (audit-pro's htmlPages)
+   shadow files                      : 52
+   <img>                             : 421
+   alt=""                            : 41
+     carrying G57's marker           : 0
+     without any marker             : 41
+
+C. G74 executed on three fixed inputs
+   bare   alt=""              -> offenders 0   (silent)
+   marked alt=""+aria-hidden  -> offenders 0   (silent)
+   alt="photo.jpg"            -> offenders 1   (fires)
+
+D. G57's clause is live: an image carrying the marker is classified decorative,
+   an image with only alt="" is not — so the stricter rule exists and works.
+   It simply never applies, because 0 of 41 empty-alt images carry it.
+
+VERDICT: audit-pro.js contains the correct definition of a decorative image
+         (G57), and the only rule that inspects alt quality (G74) uses a
+         weaker one. 41 contentful alt="" images are accepted by G74
+         and would be refused by the definition the same file already wrote.

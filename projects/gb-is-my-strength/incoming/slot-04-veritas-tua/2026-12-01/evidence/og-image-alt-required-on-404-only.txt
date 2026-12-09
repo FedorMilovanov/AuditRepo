@@ -1,0 +1,37 @@
+SOCIAL CARDS ACROSS THE PRODUCT
+  components emitting og:image   : 51
+    also emitting og:image:alt   : 38
+    WITHOUT og:image:alt         : 13
+
+  of those, baptisty-rossii heads: 11
+      src/components/baptisty-rossii/BaptistyRossiiDvaSezda1884PageHead.astro
+      src/components/baptisty-rossii/BaptistyRossiiGoneniyaISovestPageHead.astro
+      src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaPageHead.astro
+      src/components/baptisty-rossii/BaptistyRossiiNochNaKurePageHead.astro
+      src/components/baptisty-rossii/BaptistyRossiiPageHead.astro
+      src/components/baptisty-rossii/BaptistyRossiiPeterburgskayaLiniyaPageHead.astro
+      src/components/baptisty-rossii/BaptistyRossiiPodpolnayaPechatPageHead.astro
+      src/components/baptisty-rossii/BaptistyRossiiSovetskayaNochPageHead.astro
+      src/components/baptisty-rossii/BaptistyRossiiSpravochnikPageHead.astro
+      src/components/baptisty-rossii/BaptistyRossiiVsehib1944PageHead.astro
+      src/components/baptisty-rossii/BaptistyRossiiYuzhnayaShtundaPageHead.astro
+  other heads without the alt    : ['src/components/karty/KartyHoldingPage.astro', 'src/components/karty/KartyPageHead.astro']
+
+OG PROPERTY SETS (order-tolerant)
+  reference head : ['og:description', 'og:image', 'og:image:alt', 'og:image:height', 'og:image:type', 'og:image:width', 'og:locale', 'og:title', 'og:type', 'og:url']
+  baptisty head  : ['og:description', 'og:image', 'og:image:height', 'og:image:type', 'og:image:width', 'og:locale', 'og:title', 'og:type', 'og:url']
+  in reference only : ['og:image:alt']
+  in baptisty only  : []
+
+THE RULE IN audit-pro.js — 3 mention(s)
+  :486 is a DUPLICATE check (singletonMetaProps)     : True
+  the REQUIREMENT sits inside the 404.html guard      : True
+  seo-audit.js mentions any image alt                 : False
+
+LANDING HEAD IMAGE            : ['archival-landing', 'archival-landing', 'archival-landing', 'archival-landing']
+
+control A — the alt is the only omitted property : OK (diff ['og:image:alt'])
+control B — the omission is one family : OK (11)
+control C — the convention exists elsewhere : OK (38 vs 13)
+control D — the rule requires the alt only for 404.html : OK
+control E — the images are archival photographs : OK (['archival-landing', 'archival-landing', 'archival-landing', 'archival-landing'])

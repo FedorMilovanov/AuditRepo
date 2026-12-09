@@ -1,0 +1,49 @@
+WHAT THE GATE SEES (incoming/<agent>/<date>):
+  visited ......................  103
+    strict PASS ...............   59
+    soft-only gap .............   44
+
+WHAT THE GATE NEVER SEES (depth 1):
+  dated, NO REPORT/README .....    1  <- would hard-fail if visited
+      /home/user/AuditRepo/projects/the-legendary-poet/incoming/2026-11-26
+  dated, package-shaped .......    0
+  undated, package-shaped .....    7
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/reader-controls-current-head-audit-2026-08-05
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/search-deep-audit-2026-08-04
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/tts-deep-current-head-audit-2026-08-04
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/tts-delivery-architecture-verification-2026-07-08
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/tts-quality-audit-2026-07-07
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/tts-quality-audit-2026-07-08-arena-agent-cleanup
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/vosk-tts-integration-2026-07-06
+  undated, support material ...   86  (not packages)
+
+FOURTH FORM — files under a name-dated panel the walk never opens:
+  documents ....................   36
+    strict .....................    1
+    soft-only ..................   31
+    HARD FAIL (no anchor) ......    4
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/reader-controls-current-head-audit-2026-08-05/CLASSIFICATION.md
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/search-deep-audit-2026-08-04/PASS7_SELF_REVIEW_PROBE.json
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/search-deep-audit-2026-08-04/SCRIPTURE_SEARCH_PROBE.json
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/tts-quality-audit-2026-07-07/REPORT.md
+
+THIRD FORM — loose documents directly in incoming/ (no rule describes them):
+  README.md (project index) ....    7
+  intake documents .............   32
+    strict .....................   18
+    soft-only ..................    4
+    HARD FAIL (no anchor) ......   10  <- would fail even softly
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/2026-07-17-ar-idx-js-02-theme-multiwriter.md
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/2026-07-17-atlas-noscript-aria.md
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/2026-07-17-d19-antisovetov-title.md
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/2026-07-17-d19-arena-verification.md
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/2026-07-17-d2-css-layer-breadth-residual.md
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/2026-07-17-deep-p1-gbs2-audit.md
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/2026-07-17-full-arena-audit.md
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/2026-07-17-gbs2-wiring.md
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/2026-07-17-missing-button-type.md
+      /home/user/AuditRepo/projects/gb-is-my-strength/incoming/2026-07-17-search-lazy-drift.md
+
+TOTAL ENTRIES ACCOUNTED: 272
+
+SELF-CHECK: partition sums to all directories; strict+gap == visited; soft covers every gap entry. OK

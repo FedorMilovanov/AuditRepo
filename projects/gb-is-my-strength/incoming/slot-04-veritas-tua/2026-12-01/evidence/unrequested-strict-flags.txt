@@ -1,0 +1,35 @@
+== ARM A: which flags exist but are never passed? ==
+   ci:check leaf commands                       : 52
+   implement a stricter mode                    : 6
+   invoked WITH a strict flag                   : 1
+   invoked WITHOUT one                          : 5
+      node scripts/article-qa.js
+      node scripts/check-mdx-html-parity.js
+      node scripts/compare-url-contract.js
+      node scripts/gill-claim-surface-audit.js
+      node scripts/mdx-structure-audit.js
+
+   «--strict-title» occurrences in package.json + all workflows: 0
+
+== ARM B: four of the five change nothing today ==
+   article-qa.js                      plain exit 0 | --strict exit 0 | warnings today 0
+   mdx-structure-audit.js             plain exit 0 | --strict exit 0 | warnings today 0
+
+== ARM C: the fifth is not theoretical ==
+   without --strict-title : exit 0
+      ✅ URL contract compare OK: 43 baseline pages, 44 current public pages, 1 new URL(s)
+      ℹ️ Warnings (3):
+      - title changed: https://gospod-bog.ru/articles/20-antisovetov-pastoru/ — "20 антисоветов, как пастору разруши
+   with --strict-title    : exit 1
+      ❌ URL contract compare failed (2 error(s))
+      - title changed: https://gospod-bog.ru/articles/20-antisovetov-pastoru/ — "20 антисоветов,
+   titles that changed    : 2
+      https://gospod-bog.ru/articles/20-antisovetov-pastoru/
+      https://gospod-bog.ru/articles/kod-da-vinchi/
+
+VERDICT: --strict-title is implemented, documented in the usage text,
+  and passed by nothing. Two article titles already changed; without the
+  flag they are ℹ️ warnings under a ✅ line, and the chain exits 0.
+  The other four flags are inert today — which is the reason nobody
+  noticed this one: «the flag exists» and «the flag is used» are the
+  same sentence to everyone who is not counting.

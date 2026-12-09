@@ -1,0 +1,34 @@
+THE CLAIM
+  literal «4 главы · {totalMinutes} мин»            : True
+  «четыре главы» family in prose                     : 3
+  chapter count derived from data ({...} глав)      : 0
+  -> the count is TYPED; the minutes beside it are COMPUTED
+
+THE ENUMERATION
+  section found : True
+  items         : ['II', 'III', 'IV']
+
+OCCURRENCES OF EACH CHAPTER HEADING IN THE WHOLE FILE
+  Глава I.    0
+  Глава II.   1
+  Глава III.  1
+  Глава IV.   1
+  Глава V.    0
+
+IS CHAPTER I DESCRIBED ANYWHERE ELSE?
+  any «Глава I.» heading : False
+
+THE GUARD
+  mentions «Глава»       : False
+  mentions the count     : True
+  any chapter rule       : True
+
+IS THE REMAINING SEQUENCE INTACT?
+  chapters with a heading: ['II', 'III', 'IV']
+  steps between them     : [1, 1]  -> contiguous: True
+
+control A — the four-chapter claim is made repeatedly : OK
+control B — the list exists, starts at II : OK (['II', 'III', 'IV'])
+control C — chapter I has no heading anywhere : OK
+control D — the guard pins the COUNT but not the ENUMERATION : OK (count True, chapter headings False)
+control E — the surviving sequence is contiguous : OK

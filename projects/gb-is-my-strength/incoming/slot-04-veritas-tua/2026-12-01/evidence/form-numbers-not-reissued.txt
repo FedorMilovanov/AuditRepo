@@ -1,0 +1,57 @@
+REPORT.md   defect records: 31   form records: 15
+DELIVERY.md publishes forms: 52->§BY, 53->§BZ, 54->§CA, 55->§CB, 56->§CC, 57->§CD, 58->§CE, 59->§CF, 60->§CG
+
+A. defect counter — numbers issued twice: 1
+   defect 65   [6666, 7307]
+   reads backwards at: ['line 7307 (65 after 66)']
+
+B. form counter — numbers issued twice: 0
+   form numbers in use: 40..66, 15 of them
+   declared in REPORT.md: [40, 41, 42, 43, 44, 51, 52, 53, 54, 55, 61, 62, 63, 64, 66]
+   form numbers DELIVERY already published and REPORT issues again: none
+
+C. records from 65 up that name a parent form and still took a new number:
+   defect 65  line 7307   «та же, что»
+   defect 68  line 7406   «доведённая до конца»
+   defect 69  line 7449   «повторённая»
+   defect 72  line 7571   «обращённая»
+   defect 73  line 7606   «повторённая»
+   defect 74  line 7645   «в другом слое»
+   defect 75  line 7696   «доведённая до числа»
+   total: 7 of 12
+
+VERDICT: §CN97 holds — the count is inconsistent in 3 place(s).
+   - A: defect number(s) [65] issued twice
+   - A: the defect count reads backwards at 1 line(s)
+   - C: 7 records name a parent form and claim a new number
+
+   This is NOT a claim that the records are wrong, and NOT a
+   renumbering. These numbers are already published in #609 and in
+   WORK_QUEUE.md; renumbering now would break those receipts.
+   The owner decides whether 65..75 are eleven discoveries or one
+   shape counted eleven times.
+--- mutation, run 2026-12-01 ---
+Exit 0 means the finding reproduces — this package's convention: PASS is
+«находка воспроизводится», not «продукт в порядке».
+
+1. renumber the fourteen inline records to 67..80 (past the heading chain's 66)
+   and strip every parent claim  ->  exit 1
+       A. numbers issued twice: 0        reads backwards at: nowhere
+       B. form numbers issued twice: 0
+       C. records naming a parent: 1 of 11
+       FAIL — the finding is gone.
+2. restore the document          ->  exit 0
+       A. defect 65 issued twice: [6666, 7307]; reads backwards at line 7307
+       B. clean
+       C. 7 of 12 records name a parent and claim a new number
+       VERDICT: §CN97 holds — inconsistent in 3 places.
+
+Two defects in this gate were found by that mutation, and both are the shape the
+gate is about:
+  - it first merged the two counters and reported a false collision between
+    «Сороковой дефект» (5975) and «Сороковая форма» (6824) - two records in two
+    different series;
+  - it first could not parse «Семидесятый» (one word, and spelled «Семидесят-»,
+    not «Семьдесят-»), so §CN91.6 vanished and the defect count looked clean
+    while #70 had been re-issued. A record a check cannot parse cannot collide -
+    §CG, one layer down, in the instrument rather than the product.

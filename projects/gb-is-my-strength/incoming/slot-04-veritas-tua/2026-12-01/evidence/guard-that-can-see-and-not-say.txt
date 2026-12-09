@@ -1,0 +1,36 @@
+A. THE CHANNELS INSIDE ONE RUNNER
+   note() -> info      : True
+   warn() -> warnings  : True
+   err()  -> errors    : True
+   verdict             : exit(R.errors.length ? 1 : 0) -> True
+   call sites          : {'R.note': 17, 'R.warn': 61, 'R.err': 168}
+   findings that cannot fail a run : 78
+
+B. G90, THE GUARD ITSELF
+   compares og:image with LCP candidates : True
+   collects offenders                    : True
+   reports via R.note                    : True
+   reports via R.err (would fail)        : False
+   wording is advisory                   : True
+
+C. THE MISMATCH TODAY (components; dist is not built on this anchor)
+   components carrying og:image : 51
+   with an LCP signal           : 25
+   aligned                      : 19
+   MISMATCH                     : 6
+     AntisovetovPageHead.astro            og=og-20-antisovetov-pastoru                    lcp=['mirror']
+     GillPart1PageHead.astro              og=og-dzhon-gill-chast-1-chelovek               lcp=['gill-study-portrait']
+     GillSpravochnikPageHead.astro        og=og-dzhon-gill-spravochnik                    lcp=['gill-five-volumes-shelf']
+     HermenevtikaPageHead.astro           og=og-hermenevtika-hristotsentrichnaya-otsenk   lcp=['hermenevtika-preview']
+     KodDaVinchiPageHead.astro            og=og-kod-da-vinchi                             lcp=['hero-kod-da-vinchi']
+     KrajnePageHead.astro                 og=og-krajne-isporcheno                         lcp=['ieremia-judea-fall']
+
+control A — R.note writes to info and the verdict reads only errors : OK
+control B — G90 compares two sets, collects offenders and reports them through R.note : OK
+control C — the mismatch exists today (6 components), so the channel is used : OK
+control D — the same object owns R.err -> errors, so this is a choice, not a limit : OK
+control E — the guard's own wording is «consider aligning», i.e. advice : OK
+
+VERDICT: 6 og/LCP disagreements are reported through a channel the
+         verdict never reads. 17 note- and 61-warn call sites
+         share that channel. Nobody can tell 6 decisions from 6 drifts.
