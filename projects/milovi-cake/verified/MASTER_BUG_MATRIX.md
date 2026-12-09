@@ -6,10 +6,10 @@
 
 | Field | Value |
 |---|---:|
-| Active work units | **2** |
+| Active work units | **1** |
 | Direct current defects | **1** |
 | Verified necessary improvements | **0** |
-| Narrowed residuals | **1** |
+| Narrowed residuals | **0** |
 | System verification lanes | **0** |
 | Owner decisions | **0** |
 | Closed/stale/duplicate/absorbed rows in MASTER | **0** |
@@ -18,18 +18,17 @@
 
 | ID | Current problem | Boundary | Evidence |
 |---|---|---|---|
-| `MC-CART-CAPACITY-AUTHORITY-001` | Calculator 10 kg biscuit / 15 kg 3D versus cart 20 kg; addCartQty does not enforce the same commercial limit. Also reserve empty fill/decor slots before a known biscuit: A1 synthetic identity controls reproduce collisions; normal UI frequency is unproven. | One commercial integrity lane: owner confirms capacity semantics and authorizes protected cart-key repair under AGENTS §3.7. Preserve prices, quantities, explicit fields, legacy ambiguous orders and bulk piece products. Prove real restore/merge/edit/handoff and boundaries; never invent biscuit or commercial cap. | [Original multi-witness synthesis](../verification/2026-12-03-lattice-wave-synthesis/REPORT.md); [current source](https://github.com/FedorMilovanov/Milovi_Cake/blob/1dd8e6720cf0dfba8d0c2c2b8331e9ec69b49264/js/main.js); [A1 candidate](https://github.com/FedorMilovanov/Milovi_Cake/issues/218#issuecomment-7491280863); [reconciliation](../verification/2026-12-07-max-technical-reconciliation/REPORT.md) |
+| `MC-CART-CAPACITY-AUTHORITY-001` | Known bento biscuit with missing intermediate fill/decor slots can generate an ambiguous key. The 10/15 kg single-calculator range and 20-unit stepper range are not proven commercial ceilings; existing checkout contracts intentionally preserve compatible 21-bento merges and 12 kg repeated calculations. | [Product #222](https://github.com/FedorMilovanov/Milovi_Cake/pull/222) corrects identity, preserves compatible quantity and bulk semantics, and clarifies the stepper scope. Retire only after mandatory exact-head QA, integration and release readback. Preserve prices, explicit fields, legacy orders and bulk products. No invented biscuit or commercial cap. | [Original synthesis](../verification/2026-12-03-lattice-wave-synthesis/REPORT.md); [candidate](https://github.com/FedorMilovanov/Milovi_Cake/pull/222); [primary QA](https://github.com/FedorMilovanov/Milovi_Cake/actions/runs/48321458044) |
 
 ## VERIFIED NECESSARY IMPROVEMENTS — 0
 
 | ID | Needed implementation | Why |
 |---|---|---|
 
-## NARROWED RESIDUALS — 1
+## NARROWED RESIDUALS — 0
 
 | ID | Current residual | Next boundary | Evidence |
 |---|---|---|---|
-| `MC-MOBILE-PERF-BUDGET-001` | [#100](https://github.com/FedorMilovanov/Milovi_Cake/issues/100) remains OPEN. Release `1fc60630`: live/artifact LCP medians meet 2500 ms on 7/9 and 8/9 routes respectively. Live home 2268.4 ms, Gatchina 3078.3 ms, meringue 2514.0 ms; artifact home 2512.5 ms, Gatchina 2295.2 ms, meringue 2401.9 ms. TBT maxima all 9/9 routes ≤300 ms in both environments. Lab only; field CrUX p75 and a causal runtime fix unproven. | W525 original patch unavailable; reconstructed strict LHR/trace analyzer passed 60/60 real pairs and rejected 60/60 mismatches; all four original archives backed up on owner E:. Integrate verified diagnostic patch in single existing writer scope with mandatory QA, then one bounded current-release DevTools batch home/Gatchina/order, 3 repeats each, no blocklist. Controlled A/B only for evidenced cause; otherwise record residual and stop speculative runtime edits. Preserve P100 and budgets. | [live](https://github.com/FedorMilovanov/Milovi_Cake/actions/runs/48005370821), [artifact](https://github.com/FedorMilovanov/Milovi_Cake/actions/runs/48005370746), [W525 replay](https://github.com/FedorMilovanov/Milovi_Cake/issues/100#issuecomment-7507177092), [backup](https://github.com/FedorMilovanov/Milovi_Cake/issues/100#issuecomment-7508117905), [#100 terminal plan](https://github.com/FedorMilovanov/Milovi_Cake/issues/100) |
 
 ## SYSTEM VERIFICATION LANES — 0
 
@@ -42,6 +41,8 @@
 |---|---|
 
 ## Current disposition
+
+2026-12-09 MAX SOLO: retired `MC-MOBILE-PERF-BUDGET-001` from mandatory work after [Product #100](https://github.com/FedorMilovanov/Milovi_Cake/issues/100) closed completed and the bounded terminal DevTools batch found no repeatable specific LCP runtime cause. This is a scope/evidence disposition, not a claim that every laboratory budget or field p75 passes. See [closure ledger](CLOSURE_LEDGER.md#2026-12-09--terminal-performance-disposition). Active 2→1. Cart identity remains active until #222 is integrated and published; its existing compatible order acceptance is preserved. No new speculative performance campaign.
 
 2026-12-08 MAX SOLO E26: retired `SYS-MC-RELEASE-EVIDENCE-INTEGRITY` and `SYS-MC-SW-CACHE-LIFECYCLE` on merged Product #219, exact published release `1fc606301efdef8bf2c7f3de2033a58232a74a5d`; 7/7 required PR contexts, resulting release 939 source browser tests passed (65 conditional skips), 30/30 exact Pages cases, 46 live smoke checks without informational warnings, exact live SHA independently confirmed, IndexNow delivery accepted separately. [Independent ASTRO acceptance](https://github.com/FedorMilovanov/Milovi_Cake/issues/218#issuecomment-7509606656). See [closure ledger](CLOSURE_LEDGER.md#2026-12-08--release-evidence-and-sw-cache-lifecycle). Active 4→2; cart owner policy and #100 performance remain distinct. No independent live browser session, owner UI sign-off, real-device or field p75 claim.
 
