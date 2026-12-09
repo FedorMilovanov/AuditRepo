@@ -5,7 +5,7 @@ Exact source `arena/3eef4934-auditrepo` at `f5efa2449fc937f9d0f471ab6b36c2d940e5
 Original paths, Git blob SHA, size and mode:
 - `projects/milovi-school/incoming/CINDER/2026-12-02/ERRATA.md` → `ERRATA.md` — `12d0dc68010b859eef6d7f0f912667c5f24cb748`, 5700 bytes, `100644`
 - `projects/milovi-school/incoming/CINDER/2026-12-02/IDENTITY.md` → `IDENTITY.md` — `a8bc5d911af6439b7c89c4d466e60912aa87aedd`, 1216 bytes, `100644`
-- `projects/milovi-school/incoming/CINDER/2026-12-02/README.md` → `README.md` — `f06a9840a198a539809c70bc02c3c8002207fdbc`, 22498 bytes, `100644`
+- `projects/milovi-school/incoming/CINDER/2026-12-02/README.md` → `ORIGINAL_README.md` — `f06a9840a198a539809c70bc02c3c8002207fdbc`, 22498 bytes, `100644`
 - `projects/milovi-school/incoming/CINDER/2026-12-02/REPORT.md` → `REPORT.md` — `9b24c8a9930664b49a959f2fae2b46c43fa8ef4f`, 19847 bytes, `100644`
 - `projects/milovi-school/incoming/CINDER/2026-12-02/product-head.txt` → `product-head.txt` — `d244a33ec9122d45dc42f41f78a874b68707f2d3`, 57 bytes, `100644`
 - `projects/milovi-school/incoming/CINDER/2026-12-02/school-axe-full.json` → `school-axe-full.json` — `e17f2cb6dba60e0bc532f90be533a83cf88c4158`, 44424 bytes, `100644`
@@ -27,3 +27,5 @@ Original paths, Git blob SHA, size and mode:
 - `projects/milovi-school/incoming/CINDER/2026-12-02/shots/school-article-reading-controls-1440.png` → `shots/school-article-reading-controls-1440.png` — `c44e2d3128e74c2d09068068c8e520db8d36dfb5`, 4431 bytes, `100644`
 - `projects/milovi-school/incoming/CINDER/2026-12-02/verify_package.sh` → `verify_package.sh` — `9ff775676cf6a02045263eeb0414963d76b7f9b6`, 2762 bytes, `100755`
 - `projects/milovi-school/verified/SYSTEM_THEMES.md` → `HISTORICAL_SYSTEM_THEMES.md` — `1f34311b4e16af3335cb3c0484e878318a401679`, 2813 bytes, `100644`
+
+Admission note: README.md is a new canonical identity wrapper; ORIGINAL_README.md retains the exact donor blob. The audited Product SHA is unchanged.
