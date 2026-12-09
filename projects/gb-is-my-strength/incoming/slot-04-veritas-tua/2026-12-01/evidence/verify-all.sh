@@ -1357,6 +1357,15 @@ if need_product "book-chapters-data-vs-prose.py"; then
     fi
 fi
 
+# Gate 86 reads the PACKAGE, not the Product: it is the rule §2b states about
+# evidence/ itself, so it runs with or without PRODUCT_ROOT.
+if python3 "$HERE/every-name-has-an-incoming-reference.py" >"$OUT" 2>&1; then
+    pass "gate 86 every-name-has-an-incoming-reference (no file in evidence/ is named by nothing; §2b still records its check)"
+else
+    fail "gate 86 every-name-has-an-incoming-reference — a witness or tool is named nowhere (§CN100)"
+    tail -14 "$OUT" | sed 's/^/        /'
+fi
+
 echo
 # One decider: the sentence and the exit code are produced together, so the
 # report can never be more optimistic than the run.
