@@ -70,11 +70,10 @@ def load_changed_paths():
             f'AUDITREPO VALIDATION: FAIL\n'
             f'- invalid AUDITREPO_CHANGED_PATHS_FILE: {source}: {exc}'
         ) from exc
-    return {
-        line.strip().replace('\\', '/')
-        for line in contents.splitlines()
-        if line.strip()
-    }
+    # capture_changed_paths emits literal Git paths, already slash-delimited
+    # on every platform. A backslash can be a real filename character on POSIX.
+    # Do not normalize these names into a different intake identity.
+    return {line for line in contents.split('\n') if line}
 
 
 def intake_was_changed(date_dir, changed_paths):
