@@ -6,19 +6,18 @@
 
 | Field | Value |
 |---|---:|
-| Active work units | **1** |
-| Direct current defects | **1** |
+| Active work units | **0** |
+| Direct current defects | **0** |
 | Verified necessary improvements | **0** |
 | Narrowed residuals | **0** |
 | System verification lanes | **0** |
 | Owner decisions | **0** |
 | Closed/stale/duplicate/absorbed rows in MASTER | **0** |
 
-## CURRENT DEFECTS — 1
+## CURRENT DEFECTS — 0
 
 | ID | Current problem | Boundary | Evidence |
 |---|---|---|---|
-| `MC-CART-CAPACITY-AUTHORITY-001` | Known bento biscuit with missing intermediate fill/decor slots can generate an ambiguous key. The 10/15 kg single-calculator range and 20-unit stepper range are not proven commercial ceilings; existing checkout contracts intentionally preserve compatible 21-bento merges and 12 kg repeated calculations. | [Product #222](https://github.com/FedorMilovanov/Milovi_Cake/pull/222) corrects identity, preserves compatible quantity and bulk semantics, and clarifies the stepper scope. Retire only after mandatory exact-head QA, integration and release readback. Preserve prices, explicit fields, legacy orders and bulk products. No invented biscuit or commercial cap. | [Original synthesis](../verification/2026-12-03-lattice-wave-synthesis/REPORT.md); [candidate](https://github.com/FedorMilovanov/Milovi_Cake/pull/222); [primary QA](https://github.com/FedorMilovanov/Milovi_Cake/actions/runs/48321458044) |
 
 ## VERIFIED NECESSARY IMPROVEMENTS — 0
 
@@ -41,6 +40,8 @@
 |---|---|
 
 ## Current disposition
+
+2026-12-09 MAX SOLO: retired `MC-CART-CAPACITY-AUTHORITY-001` on merged and published [Product #222](https://github.com/FedorMilovanov/Milovi_Cake/pull/222), exact resulting release `1f885befe465603755ac9c5a827a2ace046234c9`. All four candidate workflows SUCCESS; resulting-main 945 browser cases PASS, 30/30 Pages artifact cases and 46 production smoke checks with 0 informational warnings; exact LIVE SHA verified. Active 1→0. See [closure ledger](CLOSURE_LEDGER.md#2026-12-09--cart-identity-and-final-root-contracts). No mandatory verified technical work remains in this MASTER; distinct corporate development and SEO observation remain outside it. This is bounded technical acceptance, not proof of universal absence of defects, physical-device acceptance or field performance budgets.
 
 2026-12-09 MAX SOLO: retired `MC-MOBILE-PERF-BUDGET-001` from mandatory work after [Product #100](https://github.com/FedorMilovanov/Milovi_Cake/issues/100) closed completed and the bounded terminal DevTools batch found no repeatable specific LCP runtime cause. This is a scope/evidence disposition, not a claim that every laboratory budget or field p75 passes. See [closure ledger](CLOSURE_LEDGER.md#2026-12-09--terminal-performance-disposition). Active 2→1. Cart identity remains active until #222 is integrated and published; its existing compatible order acceptance is preserved. No new speculative performance campaign.
 

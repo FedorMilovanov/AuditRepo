@@ -12,6 +12,10 @@
     "MC-MOBILE-PERF-BUDGET-001": {
       "status": "retired",
       "reason": "2026-12-09 terminal investigation completed (Milovi_Cake #100); no repeatable specific LCP runtime cause supported. See CLOSURE_LEDGER.md, terminal performance disposition. Measured residual is not a mandatory active work unit; strict lab budgets and field p75 remain unproven."
+    },
+    "MC-CART-CAPACITY-AUTHORITY-001": {
+      "status": "retired",
+      "reason": "2026-12-09 Product #222 merged and released as 1f885befe465603755ac9c5a827a2ace046234c9; exact-head and resulting-main browser QA, Pages artifact and live release smoke PASS. See CLOSURE_LEDGER.md, cart identity and final root contracts."
     }
   }
 }
