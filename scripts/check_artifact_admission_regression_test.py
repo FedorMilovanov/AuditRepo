@@ -5,7 +5,9 @@ from pathlib import Path
 import tempfile
 import subprocess
 
-from check_artifact_admission import artifact_admission_errors, capture_changed_paths, read_changed_paths
+from check_artifact_admission import (
+    artifact_admission_errors, capture_changed_paths, git_index_modes, read_changed_paths,
+)
 
 with tempfile.TemporaryDirectory(prefix='auditrepo-artifacts-') as temp:
     root = Path(temp)
@@ -227,5 +229,45 @@ with tempfile.TemporaryDirectory(prefix='auditrepo-git-paths-') as temp:
             assert 'line separator' in str(error)
         else:
             raise AssertionError('unrepresentable Git path silently accepted')
+
+# With core.symlinks=false a Git symlink materializes as a regular text file.
+# The index type, not the checkout representation, owns the admission decision.
+with tempfile.TemporaryDirectory(prefix='auditrepo-git-artifact-modes-') as temp:
+    root = Path(temp)
+
+    def git(*args):
+        return subprocess.check_output(['git', '-c', 'user.name=fixture',
+                                        '-c', 'user.email=fixture@example.invalid',
+                                        *args], cwd=root)
+
+    git('init', '-q')
+    git('config', 'core.symlinks', 'false')
+    # Write actual Git symlink entries without needing OS symlink privileges.
+    oid = subprocess.check_output(['git', 'hash-object', '-w', '--stdin'],
+                                  input=b'payload.bin', cwd=root).decode().strip()
+    for name in ('image.png', 'normal.zip.artifact.json'):
+        git('update-index', '--add', '--cacheinfo', f'120000,{oid},{name}')
+    (root / 'normal.zip').write_bytes(b'archive fixture')
+    git('add', 'normal.zip')
+    git('checkout-index', '-a', '-f')
+    git('commit', '-qm', 'nonregular artifact entries')
+    modes = git_index_modes(root)
+    assert modes['image.png'] == modes['normal.zip.artifact.json'] == '120000'
+    assert (root / 'image.png').is_file() and not (root / 'image.png').is_symlink()
+    assert any('artifact Git mode 120000' in error for error in
+               artifact_admission_errors(root, ['image.png'], list(modes), tracked_modes=modes))
+    assert any('artifact sidecar Git mode 120000' in error for error in
+               artifact_admission_errors(root, ['normal.zip.artifact.json'], list(modes), tracked_modes=modes))
+    # A Gitlink is not a retained archive, even with no checked-out submodule.
+    commit = git('rev-parse', 'HEAD').decode().strip()
+    git('update-index', '--add', '--cacheinfo', f'160000,{commit},external.zip')
+    modes = git_index_modes(root)
+    assert any('artifact Git mode 160000' in error for error in
+               artifact_admission_errors(root, ['external.zip'], list(modes), tracked_modes=modes))
+    assert artifact_admission_errors(root, [], list(modes), tracked_modes=modes) == []
+    git('rm', '--cached', 'image.png')
+    (root / 'image.png').unlink()
+    modes = git_index_modes(root)
+    assert artifact_admission_errors(root, ['image.png'], list(modes), tracked_modes=modes) == []
 
 print('AUDITREPO ARTIFACT ADMISSION REGRESSION: PASS')
