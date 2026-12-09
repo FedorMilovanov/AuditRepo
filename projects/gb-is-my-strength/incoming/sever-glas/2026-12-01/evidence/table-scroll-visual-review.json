@@ -1,0 +1,432 @@
+{
+  "auditedAt": "2026-12-01T17:37:36.791Z",
+  "productHead": "b3b054c3126a1f15f3a4107764127584c44932c0",
+  "productDist": "/tmp/gb-is-my-strength/dist",
+  "sourceTableReport": "table-source-output-check.json",
+  "browser": {
+    "playwright": "1.64.1",
+    "chromiumPackage": "153.0.0",
+    "chromium": "153.0.8010.0"
+  },
+  "method": "Eight targeted table/scrollport screenshots on local dist. Screen captures at the rendered viewport/element, not full-page or live-site screenshots. External requests blocked.",
+  "results": [
+    {
+      "id": "gill-part2-table0-390-light",
+      "route": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "tableIndex": 0,
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "mobile": true,
+      "responseStatus": 200,
+      "screenshot": "screenshots/table-scroll-review/gill-part2-table0-390-light.png",
+      "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headers": [
+        "ИСТОЧНИК",
+        "СОДЕРЖАНИЕ",
+        "ИСПОЛЬЗОВАНИЕ ГИЛЛОМ"
+      ],
+      "caption": null,
+      "ariaLabel": null,
+      "table": {
+        "rect": {
+          "x": 39.6,
+          "y": 33.5,
+          "width": 310.8,
+          "height": 769.5,
+          "right": 350.4
+        },
+        "overflowX": "auto",
+        "clientWidth": 309,
+        "scrollWidth": 466,
+        "tabIndex": null
+      },
+      "scrollingAncestor": null,
+      "screenshotTarget": "table element",
+      "screenshotRect": {
+        "x": 39.6,
+        "y": 33.5,
+        "width": 310.8,
+        "height": 769.5,
+        "right": 350.4
+      }
+    },
+    {
+      "id": "gill-part2-table0-1440-light",
+      "route": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "tableIndex": 0,
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "mobile": false,
+      "responseStatus": 200,
+      "screenshot": "screenshots/table-scroll-review/gill-part2-table0-1440-light.png",
+      "title": "Джон Гилл (1697–1771). Часть II: Учёный — экзегеза, система, иврит",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "headers": [
+        "ИСТОЧНИК",
+        "СОДЕРЖАНИЕ",
+        "ИСПОЛЬЗОВАНИЕ ГИЛЛОМ"
+      ],
+      "caption": null,
+      "ariaLabel": null,
+      "table": {
+        "rect": {
+          "x": 365.8,
+          "y": 206.6,
+          "width": 734,
+          "height": 487.3,
+          "right": 1099.8
+        },
+        "overflowX": "auto",
+        "clientWidth": 732,
+        "scrollWidth": 732,
+        "tabIndex": null
+      },
+      "scrollingAncestor": null,
+      "screenshotTarget": "table element",
+      "screenshotRect": {
+        "x": 365.8,
+        "y": 206.6,
+        "width": 734,
+        "height": 487.3,
+        "right": 1099.8
+      }
+    },
+    {
+      "id": "gill-part3-table0-390-light",
+      "route": "/articles/dzhon-gill-chast-3-nasledie/",
+      "tableIndex": 0,
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "mobile": true,
+      "responseStatus": 200,
+      "screenshot": "screenshots/table-scroll-review/gill-part3-table0-390-light.png",
+      "title": "Джон Гилл (1697–1771). Часть IV: Наследие — полемика, память, наука",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headers": [
+        "ИССЛЕДОВАТЕЛЬ",
+        "ПОЗИЦИЯ",
+        "СУТЬ АРГУМЕНТА"
+      ],
+      "caption": null,
+      "ariaLabel": null,
+      "table": {
+        "rect": {
+          "x": 39.6,
+          "y": -55095.9,
+          "width": 310.8,
+          "height": 2042,
+          "right": 350.4
+        },
+        "overflowX": "auto",
+        "clientWidth": 309,
+        "scrollWidth": 485,
+        "tabIndex": null
+      },
+      "scrollingAncestor": null,
+      "screenshotTarget": "table element",
+      "screenshotRect": {
+        "x": 39.6,
+        "y": -55095.9,
+        "width": 310.8,
+        "height": 2042,
+        "right": 350.4
+      }
+    },
+    {
+      "id": "gill-guide-table4-390-light",
+      "route": "/articles/dzhon-gill-spravochnik/",
+      "tableIndex": 4,
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "mobile": true,
+      "responseStatus": 200,
+      "screenshot": "screenshots/table-scroll-review/gill-guide-table4-390-light.png",
+      "title": "Джон Гилл: справочник — хронология, труды, источники",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headers": [
+        "ТЕМА",
+        "ОПАСНОСТЬ УПРОЩЕНИЯ",
+        "КАК ЧИТАТЬ ТОЧНЕЕ"
+      ],
+      "caption": null,
+      "ariaLabel": null,
+      "table": {
+        "rect": {
+          "x": 39.6,
+          "y": -15310.5,
+          "width": 310.8,
+          "height": 3988.2,
+          "right": 350.4
+        },
+        "overflowX": "auto",
+        "clientWidth": 309,
+        "scrollWidth": 501,
+        "tabIndex": null
+      },
+      "scrollingAncestor": null,
+      "screenshotTarget": "table element",
+      "screenshotRect": {
+        "x": 39.6,
+        "y": -15310.5,
+        "width": 310.8,
+        "height": 3988.2,
+        "right": 350.4
+      }
+    },
+    {
+      "id": "gill-guide-table4-390-dark",
+      "route": "/articles/dzhon-gill-spravochnik/",
+      "tableIndex": 4,
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "mobile": true,
+      "responseStatus": 200,
+      "screenshot": "screenshots/table-scroll-review/gill-guide-table4-390-dark.png",
+      "title": "Джон Гилл: справочник — хронология, труды, источники",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headers": [
+        "ТЕМА",
+        "ОПАСНОСТЬ УПРОЩЕНИЯ",
+        "КАК ЧИТАТЬ ТОЧНЕЕ"
+      ],
+      "caption": null,
+      "ariaLabel": null,
+      "table": {
+        "rect": {
+          "x": 39.6,
+          "y": -15310.5,
+          "width": 310.8,
+          "height": 3988.2,
+          "right": 350.4
+        },
+        "overflowX": "auto",
+        "clientWidth": 309,
+        "scrollWidth": 501,
+        "tabIndex": null
+      },
+      "scrollingAncestor": null,
+      "screenshotTarget": "table element",
+      "screenshotRect": {
+        "x": 39.6,
+        "y": -15310.5,
+        "width": 310.8,
+        "height": 3988.2,
+        "right": 350.4
+      }
+    },
+    {
+      "id": "heart-table0-390-light",
+      "route": "/articles/myslennaya-zhizn-serdca/",
+      "tableIndex": 0,
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "mobile": true,
+      "responseStatus": 200,
+      "screenshot": "screenshots/table-scroll-review/heart-table0-390-light.png",
+      "title": "Мысленная жизнь сердца: поток мыслей и библейская медитация | Господь Бог — Сила Моя",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headers": [
+        "ПРИЗНАК",
+        "ЗДОРОВАЯ МЕДИТАЦИЯ",
+        "НЕЗДОРОВОЕ САМОКОПАНИЕ"
+      ],
+      "caption": null,
+      "ariaLabel": null,
+      "table": {
+        "rect": {
+          "x": 39.6,
+          "y": 144,
+          "width": 310.8,
+          "height": 548.4,
+          "right": 350.4
+        },
+        "overflowX": "auto",
+        "clientWidth": 309,
+        "scrollWidth": 339,
+        "tabIndex": null
+      },
+      "scrollingAncestor": null,
+      "screenshotTarget": "table element",
+      "screenshotRect": {
+        "x": 39.6,
+        "y": 144,
+        "width": 310.8,
+        "height": 548.4,
+        "right": 350.4
+      }
+    },
+    {
+      "id": "nagornaya-ch1-wrapper0-390-light",
+      "route": "/nagornaya/chast-1/",
+      "tableIndex": 0,
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "mobile": true,
+      "capture": "scroll-ancestor",
+      "responseStatus": 200,
+      "screenshot": "screenshots/table-scroll-review/nagornaya-ch1-wrapper0-390-light.png",
+      "title": "Два текста, один Иисус — Нагорная проповедь I | Господь Бог — Сила Моя",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headers": [
+        "Параметр",
+        "Матфей",
+        "Лука"
+      ],
+      "caption": null,
+      "ariaLabel": null,
+      "table": {
+        "rect": {
+          "x": 15,
+          "y": 18.9,
+          "width": 384,
+          "height": 806,
+          "right": 399
+        },
+        "overflowX": "hidden",
+        "clientWidth": 384,
+        "scrollWidth": 384,
+        "tabIndex": null
+      },
+      "scrollingAncestor": {
+        "tag": "div",
+        "classes": [
+          "overflow-x-auto"
+        ],
+        "role": null,
+        "tabIndex": null,
+        "ariaLabel": null,
+        "overflowX": "auto",
+        "clientWidth": 358,
+        "scrollWidth": 384,
+        "rect": {
+          "x": 16,
+          "y": 18.9,
+          "width": 358,
+          "height": 806,
+          "right": 374
+        }
+      },
+      "screenshotTarget": "nearest horizontally-overflowing ancestor",
+      "screenshotRect": {
+        "x": 16,
+        "y": 18.9,
+        "width": 358,
+        "height": 806,
+        "right": 374
+      }
+    },
+    {
+      "id": "nagornaya-ch4-wrapper0-390-light",
+      "route": "/nagornaya/chast-4/",
+      "tableIndex": 0,
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "mobile": true,
+      "capture": "scroll-ancestor",
+      "responseStatus": 200,
+      "screenshot": "screenshots/table-scroll-review/nagornaya-ch4-wrapper0-390-light.png",
+      "title": "Можно ли доверять Евангелиям? Часть IV | Господь Бог — Сила Моя",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "headers": [
+        "Евангелист",
+        "Человеческий фактор (инструмент)",
+        "Божественный фактор (результат надзора)"
+      ],
+      "caption": null,
+      "ariaLabel": null,
+      "table": {
+        "rect": {
+          "x": 42,
+          "y": 103.3,
+          "width": 384,
+          "height": 636.5,
+          "right": 426
+        },
+        "overflowX": "visible",
+        "clientWidth": 384,
+        "scrollWidth": 384,
+        "tabIndex": null
+      },
+      "scrollingAncestor": {
+        "tag": "div",
+        "classes": [
+          "overflow-x-auto",
+          "my-6",
+          "shadow-sm",
+          "border",
+          "border-stone-200",
+          "rounded-xl"
+        ],
+        "role": null,
+        "tabIndex": null,
+        "ariaLabel": null,
+        "overflowX": "auto",
+        "clientWidth": 306,
+        "scrollWidth": 384,
+        "rect": {
+          "x": 41,
+          "y": 102.3,
+          "width": 308,
+          "height": 638.5,
+          "right": 349
+        }
+      },
+      "screenshotTarget": "nearest horizontally-overflowing ancestor",
+      "screenshotRect": {
+        "x": 41,
+        "y": 102.3,
+        "width": 308,
+        "height": 638.5,
+        "right": 349
+      }
+    }
+  ],
+  "summary": {
+    "cases": 8,
+    "status200": 8,
+    "rootFailures": 0
+  },
+  "externalAttempts": {
+    "mc.yandex.ru": 8
+  },
+  "pageErrors": [],
+  "localHttpErrors": [],
+  "localRequestFailures": [],
+  "limits": [
+    "Sampled visual inspection only; not a 39-table screenshot pass.",
+    "No live deployment, Safari, physical device, screen reader, or contrast-ratio review."
+  ]
+}
