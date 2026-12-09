@@ -1,0 +1,110 @@
+{
+ "home": {
+  "h3": "Пирожное \"Павлова\"",
+  "imgs": [
+   {
+    "alt": "Пирожное ",
+    "attrs": [
+     "src",
+     "alt",
+     "Павлова\"\"",
+     "width",
+     "height",
+     "loading",
+     "decoding",
+     "onerror",
+     "data-mc-fixed"
+    ]
+   },
+   {
+    "alt": "Пирожное ",
+    "attrs": [
+     "data-src",
+     "alt",
+     "Павлова\"\"",
+     "width",
+     "height",
+     "loading",
+     "decoding",
+     "onerror",
+     "data-mc-fixed"
+    ]
+   },
+   {
+    "alt": "Пирожное ",
+    "attrs": [
+     "data-src",
+     "alt",
+     "Павлова\"\"",
+     "width",
+     "height",
+     "loading",
+     "decoding",
+     "onerror",
+     "data-mc-fixed"
+    ]
+   }
+  ],
+  "btns": [
+   {
+    "label": "Предыдущее фото — Пирожное ",
+    "attrs": [
+     "type",
+     "class",
+     "onclick",
+     "aria-label",
+     "Павлова\"\""
+    ]
+   },
+   {
+    "label": "Следующее фото — Пирожное ",
+    "attrs": [
+     "type",
+     "class",
+     "onclick",
+     "aria-label",
+     "Павлова\"\""
+    ]
+   },
+   {
+    "label": "Фото 1 из 3",
+    "attrs": [
+     "type",
+     "class",
+     "onclick",
+     "aria-label",
+     "aria-current"
+    ]
+   },
+   {
+    "label": "Фото 2 из 3",
+    "attrs": [
+     "type",
+     "class",
+     "onclick",
+     "aria-label"
+    ]
+   },
+   {
+    "label": "Фото 3 из 3",
+    "attrs": [
+     "type",
+     "class",
+     "onclick",
+     "aria-label"
+    ]
+   },
+   {
+    "label": null,
+    "attrs": [
+     "type",
+     "class",
+     "onclick"
+    ]
+   }
+  ]
+ },
+ "suburb": {
+  "pavlovaAlts": []
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "peer": "CALIPER PR #623 CALIPER-MC-05",
+ "route": "/meringue-roll/",
+ "viewport": "390x844 @2x",
+ "target": "SUMMARY 'Сколько хранится меренговый рулет?'",
+ "measured": {
+  "text": "Сколько хранится меренговый рулет?",
+  "rect": {
+   "w": 312,
+   "h": 22,
+   "x": 39,
+   "y": 8399.140625
+  },
+  "contentRect": {
+   "w": 282,
+   "h": 22
+  },
+  "fontSize": "18px",
+  "lineHeight": "normal",
+  "padding": "0px",
+  "display": "flex"
+ },
+ "disposition": "CONFIRMED measurement (312x22 CSS px), but peer itself establishes WCAG 2.5.8 spacing exception and no conformance failure. CINDER does not admit a new BUG row; optional tap-target polish only. Do not inflate."
+}

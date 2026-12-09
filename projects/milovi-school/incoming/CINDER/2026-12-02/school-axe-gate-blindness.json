@@ -1,0 +1,207 @@
+{
+  "generatedAt": "2026-12-02T20:35:01.558Z",
+  "question": "Why did the product pipeline not catch target-size / duplicate contentinfo / Label-in-Name?",
+  "method": "Same AxeBuilder call as scripts/audit_ui_interactions.mjs:504 against the same static dist server CI uses; one dimension relaxed per row.",
+  "findings": [
+    {
+      "variant": "harness-as-shipped (mobile 390, wcag2a/2aa/21aa, article)",
+      "config": {
+        "width": 390,
+        "height": 844,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21aa"
+        ],
+        "path": "/articles/recipe-kouglof/"
+      },
+      "violations": []
+    },
+    {
+      "variant": "harness + wcag22aa tags (mobile 390, article)",
+      "config": {
+        "width": 390,
+        "height": 844,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21aa",
+          "wcag22aa"
+        ],
+        "path": "/articles/recipe-kouglof/"
+      },
+      "violations": []
+    },
+    {
+      "variant": "harness + desktop 1440 (wcag2a/2aa/21aa, article)",
+      "config": {
+        "width": 1440,
+        "height": 900,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21aa"
+        ],
+        "path": "/articles/recipe-kouglof/"
+      },
+      "violations": []
+    },
+    {
+      "variant": "harness tags + desktop 1440 + wcag22aa (article)",
+      "config": {
+        "width": 1440,
+        "height": 900,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21aa",
+          "wcag22aa"
+        ],
+        "path": "/articles/recipe-kouglof/"
+      },
+      "violations": [
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "nodes": 2,
+          "sample": [
+            ".block.tracking-\\[0\\.2em\\].hover\\:text-amber-800:nth-child(4)"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "harness tags on /canon/ (mobile 390)",
+      "config": {
+        "width": 390,
+        "height": 844,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21aa"
+        ],
+        "path": "/canon/"
+      },
+      "violations": []
+    },
+    {
+      "variant": "harness tags + wcag21a on /canon/ (mobile 390)",
+      "config": {
+        "width": 390,
+        "height": 844,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21aa",
+          "wcag21a"
+        ],
+        "path": "/canon/"
+      },
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 17,
+          "sample": [
+            "a[href$=\"recipe-saint-honore/\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "harness tags (wcag2a/2aa/21aa) on article (mobile 390)",
+      "config": {
+        "width": 390,
+        "height": 844,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21aa"
+        ],
+        "path": "/articles/recipe-kouglof/"
+      },
+      "violations": []
+    },
+    {
+      "variant": "harness tags + best-practice on article (mobile 390)",
+      "config": {
+        "width": 390,
+        "height": 844,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21aa",
+          "best-practice"
+        ],
+        "path": "/articles/recipe-kouglof/"
+      },
+      "violations": [
+        {
+          "id": "landmark-no-duplicate-contentinfo",
+          "impact": "moderate",
+          "nodes": 1,
+          "sample": [
+            "#about"
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "nodes": 2,
+          "sample": [
+            "#about"
+          ]
+        },
+        {
+          "id": "landmark-complementary-is-top-level",
+          "impact": "moderate",
+          "nodes": 1,
+          "sample": [
+            ".my-10"
+          ]
+        }
+      ]
+    }
+  ],
+  "harnessFacts": {
+    "axeGateLocation": "scripts/audit_ui_interactions.mjs:496-519",
+    "skippedWithoutEnvVar": "yes — prints \"axe not requested\" and still exits 0",
+    "ciSetsEnvVar": "no — grep UI_AUDIT_AXE_MODULE .github/ = 0 matches",
+    "axeDependencyDeclared": "no — not in dependencies or devDependencies",
+    "tagsUsed": "wcag2a, wcag2aa, wcag21aa only (excludes wcag22aa => 2.5.8 Target Size, and all best-practice landmark rules)",
+    "viewportUsed": "390x844 only (reading rail is hidden lg:block, so desktop-only target-size cannot appear)",
+    "auditScopes": "article page + search dialog + menu only; /canon/ is never audited",
+    "observedChecksWithoutEnvVar": 38,
+    "observedChecksWithEnvVar": 40,
+    "result": "exit 0 in both cases"
+  },
+  "matrix": {
+    "target-size (2.5.8 AA)": "needs wcag22aa tag AND viewport >=1024 (harness has neither)",
+    "landmark-* (best-practice)": "needs best-practice tag (harness never enables it)",
+    "label-content-name-mismatch (2.5.3 A)": "needs wcag21a tag AND a /canon/ page for the 17 Canon nodes (harness audits article+search+menu only). NOTE: this row describes the Canon nodes only — for the two sitewide instances the tag is necessary but NOT sufficient; see sourceVerification.correction"
+  },
+  "silentSkipReachableInCI": {
+    "fact": "scripts/audit_ui_interactions.mjs reads UI_AUDIT_AXE_MODULE, and the workflow at .github/workflows/deep-polish-audit.yml:162-167 sets only BASE_URL and UI_AUDIT_FULL.",
+    "consequence": "Anyone who edits the workflow to add UI_AUDIT_AXE_MODULE (the documented way to enable the gate) can also change the env block — a PR could add UI_AUDIT_AXE_MODULE= and the run stays green with 38 checks and \"axe not requested\". The gate is opt-in by environment, not by declaration, so enabling it is not protected by CODEOWNERS review of scripts/.",
+    "observed": "with the variable set: 40 checks, exit 0; without it: 38 checks, exit 0. Both green while 3 violation classes exist.",
+    "riskClass": "audit-harness / false-green, not a reader-facing defect"
+  },
+  "sourceVerification": {
+    "addedAt": "2026-12-02, re-read against the exact-head source after the equivalent check on Cake",
+    "whatWasVerified": "Every harness fact in this file was re-checked against `scripts/audit_ui_interactions.mjs` and `src/components/ArticleView.tsx` at 9a0b52e6, fetched by blob from the GitHub API. Line numbers, tags, viewport and the exit-0 skip branch are confirmed.",
+    "correction": {
+      "whatTheEarlierTextImplied": "That the 2.5.3 instances escaped because the pass audits 'article page + search dialog + menu only; /canon/ is never audited'.",
+      "whatTheSourceShows": "Two separate facts, and they are not the same kind of gap.",
+      "factOne_tagGapIsReal": "The pass enables wcag2a/wcag2aa/wcag21aa (line 504). `label-content-name-mismatch` carries wcag21a, which is not implied by wcag21aa, so the rule is not enabled at all when the block runs.",
+      "factTwo_butTheTagGapIsNotTheWholeStory": "In the 9-route x 2-viewport diagnostic run CINDER performed with the rule explicitly enabled (wcag21a in the tag list), `label-content-name-mismatch` produced ZERO nodes across ALL 18 cells. Attempts to reproduce the two high-frequency instances inside that harness therefore fail for a reason the tag gap does not explain.",
+      "whyTheArticleRouteCannotShowTheSearchButton": "The search button's visible text is responsive: the span with 'Поиск' is hidden below 640 px and the kbd with the keycap is hidden below 1024 px (Header.tsx:106-107). The harness audited at 390x844 only, where the button has NO visible text, so there is no label to be mismatched.",
+      "whyTheArticleRouteCannotShowTheCopyLink": "The copy-link button sits inside an aside with 'hidden lg:block' (ArticleView.tsx:866), hidden below 1024 px; the mobile variant renders the text 'Копировать ссылку', which CONTAINS the accessible name rather than contradicting it.",
+      "soWhatWasTheEarlierStatement": "The rows in README.md reading '+ wcag21a on /canon/' were measured on /canon/ (where the 17 Canon nodes live), not on the audited article route. My sentence 'needs the tag AND a page the harness never visits' was imprecise: adding the tag alone yields nothing on the audited route, because both sitewide instances are absent or text-free at the audited 390 px viewport.",
+      "correctedMechanism": "Three gaps, not one: tag (rule never enabled in CI), viewport (two of the four instances cannot render their visible text at 390 px), and route (the 17 Canon nodes need /canon/, which is never visited). The viewport gap is the load-bearing one for the sitewide instances; the tag gap is what a one-line fix addresses but which alone would still find nothing.",
+      "whyThisMatters": "The remedy order changes. Enabling the tag without widening the viewport would produce a green run and a false sense of coverage — the exact failure mode this package criticises. The recommendation already asks for both; this note records that neither is optional."
+    },
+    "secondLayerChecked": "The desktop reading rail at ArticleView.tsx:866-877 carries the copy-link button inside `aside.hidden lg:block` and is hidden at 390x844, so the second sitewide instance (158 routes) could not appear in any run of this harness regardless of tags. That one is a true viewport gap and the earlier viewport fact covers it correctly.",
+    "ciReachability": "deep-polish-audit.yml:166-167 runs `node scripts/audit_ui_interactions.mjs` with UI_AUDIT_FULL='0' and sets BASE_URL only — it does NOT set UI_AUDIT_AXE_MODULE. So in CI the axe block takes the else branch and prints 'axe not requested'. Confirms the skip is reachable from CI, not just locally, and that no School workflow runs an axe pass at all (ci.yml runs check/lint/audit:*/build only).",
+    "conclusion": "The finding stands and is now stronger: the gate is green not because the defect is invisible to it by geography, but because the rule is not enabled and, separately, because the only desktop-width surface carrying the other instance is hidden at the sole viewport audited."
+  }
+}

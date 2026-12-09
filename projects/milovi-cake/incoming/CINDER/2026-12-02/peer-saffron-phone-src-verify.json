@@ -1,0 +1,400 @@
+{
+ "peer": "SAFFRON PR #626 SAFFRON-MC-GALLERY-PHONE-SRC-002",
+ "audited_sha": "c02678ae8229ccae88116e71231e2d97c0748b7b",
+ "matrix": [
+  {
+   "dpr": 1,
+   "media": true,
+   "reqs": [
+    "gallery-01.avif",
+    "video-01-knigi-poster.webp",
+    "gallery-02.avif",
+    "gallery-03.avif",
+    "gallery-04.avif",
+    "gallery-05-card.avif",
+    "gallery-06-card.avif",
+    "gallery-07.avif",
+    "gallery-08.avif",
+    "gallery-09-card.avif",
+    "gallery-10.avif",
+    "gallery-11.avif",
+    "gallery-12-card.avif",
+    "gallery-13.avif",
+    "gallery-14.avif",
+    "gallery-15.avif",
+    "gallery-16.avif",
+    "gallery-17.avif",
+    "gallery-18-card.avif",
+    "gallery-19.avif",
+    "gallery-22.avif",
+    "gallery-23.avif",
+    "video-02-spb-cakes-poster.webp",
+    "video-03-bday-poster.webp"
+   ],
+   "cards": [
+    {
+     "id": "p01",
+     "img": "gallery-01.avif",
+     "media": [
+      {
+       "media": "",
+       "srcset": "gallery-01.avif"
+      }
+     ]
+    },
+    {
+     "id": "v01",
+     "media": []
+    },
+    {
+     "id": "p02",
+     "img": "gallery-02.avif",
+     "media": [
+      {
+       "media": "",
+       "srcset": "gallery-02.avif"
+      }
+     ]
+    },
+    {
+     "id": "p03",
+     "img": "gallery-03.avif",
+     "media": [
+      {
+       "media": "",
+       "srcset": "gallery-03.avif"
+      }
+     ]
+    },
+    {
+     "id": "v02",
+     "media": []
+    },
+    {
+     "id": "p04",
+     "img": "gallery-04.avif",
+     "media": [
+      {
+       "media": "",
+       "srcset": "gallery-04.avif"
+      }
+     ]
+    },
+    {
+     "id": "p05",
+     "img": "gallery-05-card.avif",
+     "media": [
+      {
+       "media": "(max-width: 430px) and (max-resolution: 1.75dppx)",
+       "srcset": "gallery-05-card.avif"
+      },
+      {
+       "media": "",
+       "srcset": "gallery-05.avif"
+      }
+     ]
+    },
+    {
+     "id": "v03",
+     "media": []
+    }
+   ]
+  },
+  {
+   "dpr": 1.75,
+   "media": true,
+   "reqs": [
+    "gallery-01.avif",
+    "video-01-knigi-poster.webp",
+    "gallery-02.avif",
+    "gallery-03.avif",
+    "gallery-04.avif",
+    "gallery-05-card.avif",
+    "gallery-06-card.avif",
+    "gallery-07.avif",
+    "gallery-08.avif",
+    "gallery-09-card.avif",
+    "gallery-10.avif",
+    "gallery-11.avif",
+    "gallery-12-card.avif",
+    "gallery-13.avif",
+    "gallery-14.avif",
+    "gallery-15.avif",
+    "gallery-16.avif",
+    "gallery-17.avif",
+    "gallery-18-card.avif",
+    "gallery-19.avif",
+    "gallery-22.avif",
+    "gallery-23.avif",
+    "video-02-spb-cakes-poster.webp",
+    "video-03-bday-poster.webp"
+   ],
+   "cards": [
+    {
+     "id": "p01",
+     "img": "gallery-01.avif",
+     "media": [
+      {
+       "media": "",
+       "srcset": "gallery-01.avif"
+      }
+     ]
+    },
+    {
+     "id": "v01",
+     "media": []
+    },
+    {
+     "id": "p02",
+     "img": "gallery-02.avif",
+     "media": [
+      {
+       "media": "",
+       "srcset": "gallery-02.avif"
+      }
+     ]
+    },
+    {
+     "id": "p03",
+     "img": "gallery-03.avif",
+     "media": [
+      {
+       "media": "",
+       "srcset": "gallery-03.avif"
+      }
+     ]
+    },
+    {
+     "id": "v02",
+     "media": []
+    },
+    {
+     "id": "p04",
+     "img": "gallery-04.avif",
+     "media": [
+      {
+       "media": "",
+       "srcset": "gallery-04.avif"
+      }
+     ]
+    },
+    {
+     "id": "p05",
+     "img": "gallery-05-card.avif",
+     "media": [
+      {
+       "media": "(max-width: 430px) and (max-resolution: 1.75dppx)",
+       "srcset": "gallery-05-card.avif"
+      },
+      {
+       "media": "",
+       "srcset": "gallery-05.avif"
+      }
+     ]
+    },
+    {
+     "id": "v03",
+     "media": []
+    }
+   ]
+  },
+  {
+   "dpr": 2,
+   "media": false,
+   "reqs": [
+    "gallery-01.avif",
+    "video-01-knigi-poster.webp",
+    "gallery-02.avif",
+    "gallery-03.avif",
+    "gallery-04.avif",
+    "gallery-05.avif",
+    "gallery-06.avif",
+    "gallery-07.avif",
+    "gallery-08.avif",
+    "gallery-09.avif",
+    "gallery-10.avif",
+    "gallery-11.avif",
+    "gallery-12.avif",
+    "gallery-13.avif",
+    "gallery-14.avif",
+    "gallery-15.avif",
+    "gallery-16.avif",
+    "gallery-17.avif",
+    "gallery-18.avif",
+    "gallery-19.avif",
+    "gallery-22.avif",
+    "gallery-23.avif",
+    "video-02-spb-cakes-poster.webp",
+    "video-03-bday-poster.webp"
+   ],
+   "cards": [
+    {
+     "id": "p01",
+     "img": "gallery-01.avif",
+     "media": [
+      {
+       "media": "",
+       "srcset": "gallery-01.avif"
+      }
+     ]
+    },
+    {
+     "id": "v01",
+     "media": []
+    },
+    {
+     "id": "p02",
+     "img": "gallery-02.avif",
+     "media": [
+      {
+       "media": "",
+       "srcset": "gallery-02.avif"
+      }
+     ]
+    },
+    {
+     "id": "p03",
+     "img": "gallery-03.avif",
+     "media": [
+      {
+       "media": "",
+       "srcset": "gallery-03.avif"
+      }
+     ]
+    },
+    {
+     "id": "v02",
+     "media": []
+    },
+    {
+     "id": "p04",
+     "img": "gallery-04.avif",
+     "media": [
+      {
+       "media": "",
+       "srcset": "gallery-04.avif"
+      }
+     ]
+    },
+    {
+     "id": "p05",
+     "img": "gallery-05.avif",
+     "media": [
+      {
+       "media": "(max-width: 430px) and (max-resolution: 1.75dppx)",
+       "srcset": "gallery-05-card.avif"
+      },
+      {
+       "media": "",
+       "srcset": "gallery-05.avif"
+      }
+     ]
+    },
+    {
+     "id": "v03",
+     "media": []
+    }
+   ]
+  },
+  {
+   "dpr": 3,
+   "media": false,
+   "reqs": [
+    "gallery-01.avif",
+    "video-01-knigi-poster.webp",
+    "gallery-02.avif",
+    "gallery-03.avif",
+    "gallery-04.avif",
+    "gallery-05.avif",
+    "gallery-06.avif",
+    "gallery-07.avif",
+    "gallery-08.avif",
+    "gallery-09.avif",
+    "gallery-10.avif",
+    "gallery-11.avif",
+    "gallery-12.avif",
+    "gallery-13.avif",
+    "gallery-14.avif",
+    "gallery-15.avif",
+    "gallery-16.avif",
+    "gallery-17.avif",
+    "gallery-18.avif",
+    "gallery-19.avif",
+    "gallery-22.avif",
+    "gallery-23.avif",
+    "video-02-spb-cakes-poster.webp",
+    "video-03-bday-poster.webp"
+   ],
+   "cards": [
+    {
+     "id": "p01",
+     "img": "gallery-01.avif",
+     "media": [
+      {
+       "media": "",
+       "srcset": "gallery-01.avif"
+      }
+     ]
+    },
+    {
+     "id": "v01",
+     "media": []
+    },
+    {
+     "id": "p02",
+     "img": "gallery-02.avif",
+     "media": [
+      {
+       "media": "",
+       "srcset": "gallery-02.avif"
+      }
+     ]
+    },
+    {
+     "id": "p03",
+     "img": "gallery-03.avif",
+     "media": [
+      {
+       "media": "",
+       "srcset": "gallery-03.avif"
+      }
+     ]
+    },
+    {
+     "id": "v02",
+     "media": []
+    },
+    {
+     "id": "p04",
+     "img": "gallery-04.avif",
+     "media": [
+      {
+       "media": "",
+       "srcset": "gallery-04.avif"
+      }
+     ]
+    },
+    {
+     "id": "p05",
+     "img": "gallery-05.avif",
+     "media": [
+      {
+       "media": "(max-width: 430px) and (max-resolution: 1.75dppx)",
+       "srcset": "gallery-05-card.avif"
+      },
+      {
+       "media": "",
+       "srcset": "gallery-05.avif"
+      }
+     ]
+    },
+    {
+     "id": "v03",
+     "media": []
+    }
+   ]
+  }
+ ],
+ "source_note": "PHONE_CARD_IDS has five entries p05/p06/p09/p12/p18; six -card.avif files exist. gallery-27-card.avif exists on disk but p27 is not in PHONE_CARD_IDS, so it is not selected by this code path. Observed DPR 1/1.75 request five card variants; DPR 2/3 request none.",
+ "disposition": "Mechanism confirmed: DPR >=2 at 390px layout receives full AVIFs. Not a visual-quality verdict; whether to widen the DPR cap is a Product tradeoff."
+}

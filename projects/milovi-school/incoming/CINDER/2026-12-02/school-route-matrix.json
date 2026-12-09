@@ -1,0 +1,271 @@
+{
+  "generatedAt": "2026-12-02T19:59:40.452Z",
+  "base": "http://127.0.0.1:4321",
+  "note": "Exact head 9a0b52e6, local astro preview on the built dist. fonts.googleapis.com was the only failed request in every cell: sandbox has no egress to Google Fonts, so all measurements use fallback fonts. Decorative overflow counts include intentional marquee/sheen spans that are clipped by an ancestor; horizontalPageOverflow is the authoritative page-level check and was false in all 12 cells.",
+  "rows": [
+    {
+      "viewport": "mobile-390x844-dpr2",
+      "route": "/",
+      "kind": "home",
+      "httpStatus": 200,
+      "documentScrollWidthPx": 390,
+      "viewportWidthPx": 390,
+      "horizontalPageOverflow": false,
+      "decorativeOverflowingNodes": 123,
+      "h1Count": 1,
+      "htmlLang": "ru",
+      "imgCount": 7,
+      "brokenImages": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      ],
+      "non2xx": [],
+      "transferBytes": 574710
+    },
+    {
+      "viewport": "mobile-390x844-dpr2",
+      "route": "/canon/",
+      "kind": "canon",
+      "httpStatus": 200,
+      "documentScrollWidthPx": 390,
+      "viewportWidthPx": 390,
+      "horizontalPageOverflow": false,
+      "decorativeOverflowingNodes": 205,
+      "h1Count": 1,
+      "htmlLang": "ru",
+      "imgCount": 16,
+      "brokenImages": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      ],
+      "non2xx": [],
+      "transferBytes": 299378
+    },
+    {
+      "viewport": "mobile-390x844-dpr2",
+      "route": "/history/",
+      "kind": "history",
+      "httpStatus": 200,
+      "documentScrollWidthPx": 390,
+      "viewportWidthPx": 390,
+      "horizontalPageOverflow": false,
+      "decorativeOverflowingNodes": 0,
+      "h1Count": 1,
+      "htmlLang": "ru",
+      "imgCount": 21,
+      "brokenImages": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      ],
+      "non2xx": [],
+      "transferBytes": 539506
+    },
+    {
+      "viewport": "mobile-390x844-dpr2",
+      "route": "/articles/genin-tarte-au-citron-canon/",
+      "kind": "article",
+      "httpStatus": 200,
+      "documentScrollWidthPx": 390,
+      "viewportWidthPx": 390,
+      "horizontalPageOverflow": false,
+      "decorativeOverflowingNodes": 0,
+      "h1Count": 1,
+      "htmlLang": "ru",
+      "imgCount": 5,
+      "brokenImages": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      ],
+      "non2xx": [],
+      "transferBytes": 53854
+    },
+    {
+      "viewport": "mobile-390x844-dpr2",
+      "route": "/articles/recipe-mont-blanc/",
+      "kind": "recipe",
+      "httpStatus": 200,
+      "documentScrollWidthPx": 390,
+      "viewportWidthPx": 390,
+      "horizontalPageOverflow": false,
+      "decorativeOverflowingNodes": 0,
+      "h1Count": 1,
+      "htmlLang": "ru",
+      "imgCount": 6,
+      "brokenImages": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      ],
+      "non2xx": [],
+      "transferBytes": 254758
+    },
+    {
+      "viewport": "mobile-390x844-dpr2",
+      "route": "/about/",
+      "kind": "static",
+      "httpStatus": 200,
+      "documentScrollWidthPx": 390,
+      "viewportWidthPx": 390,
+      "horizontalPageOverflow": false,
+      "decorativeOverflowingNodes": 0,
+      "h1Count": 1,
+      "htmlLang": "ru",
+      "imgCount": 1,
+      "brokenImages": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      ],
+      "non2xx": [],
+      "transferBytes": 2700
+    },
+    {
+      "viewport": "desktop-1440x900-dpr1",
+      "route": "/",
+      "kind": "home",
+      "httpStatus": 200,
+      "documentScrollWidthPx": 1440,
+      "viewportWidthPx": 1440,
+      "horizontalPageOverflow": false,
+      "decorativeOverflowingNodes": 63,
+      "h1Count": 1,
+      "htmlLang": "ru",
+      "imgCount": 7,
+      "brokenImages": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      ],
+      "non2xx": [],
+      "transferBytes": 663258
+    },
+    {
+      "viewport": "desktop-1440x900-dpr1",
+      "route": "/canon/",
+      "kind": "canon",
+      "httpStatus": 200,
+      "documentScrollWidthPx": 1440,
+      "viewportWidthPx": 1440,
+      "horizontalPageOverflow": false,
+      "decorativeOverflowingNodes": 14,
+      "h1Count": 1,
+      "htmlLang": "ru",
+      "imgCount": 16,
+      "brokenImages": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      ],
+      "non2xx": [],
+      "transferBytes": 459982
+    },
+    {
+      "viewport": "desktop-1440x900-dpr1",
+      "route": "/history/",
+      "kind": "history",
+      "httpStatus": 200,
+      "documentScrollWidthPx": 1440,
+      "viewportWidthPx": 1440,
+      "horizontalPageOverflow": false,
+      "decorativeOverflowingNodes": 0,
+      "h1Count": 1,
+      "htmlLang": "ru",
+      "imgCount": 21,
+      "brokenImages": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      ],
+      "non2xx": [],
+      "transferBytes": 430384
+    },
+    {
+      "viewport": "desktop-1440x900-dpr1",
+      "route": "/articles/genin-tarte-au-citron-canon/",
+      "kind": "article",
+      "httpStatus": 200,
+      "documentScrollWidthPx": 1440,
+      "viewportWidthPx": 1440,
+      "horizontalPageOverflow": false,
+      "decorativeOverflowingNodes": 0,
+      "h1Count": 1,
+      "htmlLang": "ru",
+      "imgCount": 5,
+      "brokenImages": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      ],
+      "non2xx": [],
+      "transferBytes": 53854
+    },
+    {
+      "viewport": "desktop-1440x900-dpr1",
+      "route": "/articles/recipe-mont-blanc/",
+      "kind": "recipe",
+      "httpStatus": 200,
+      "documentScrollWidthPx": 1440,
+      "viewportWidthPx": 1440,
+      "horizontalPageOverflow": false,
+      "decorativeOverflowingNodes": 0,
+      "h1Count": 1,
+      "htmlLang": "ru",
+      "imgCount": 6,
+      "brokenImages": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      ],
+      "non2xx": [],
+      "transferBytes": 254758
+    },
+    {
+      "viewport": "desktop-1440x900-dpr1",
+      "route": "/about/",
+      "kind": "static",
+      "httpStatus": 200,
+      "documentScrollWidthPx": 1440,
+      "viewportWidthPx": 1440,
+      "horizontalPageOverflow": false,
+      "decorativeOverflowingNodes": 0,
+      "h1Count": 1,
+      "htmlLang": "ru",
+      "imgCount": 1,
+      "brokenImages": [],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      ],
+      "non2xx": [],
+      "transferBytes": 2700
+    }
+  ]
+}
