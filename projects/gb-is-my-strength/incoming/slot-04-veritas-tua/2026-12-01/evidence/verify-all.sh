@@ -89,6 +89,22 @@ need_product() {
     return 1
 }
 
+# Gate 88 needs the WITHOUT-product verdict of this script. The child cannot ask
+# for it (that would recurse), so the TOP-LEVEL run measures it once here and
+# hands it down. The guard is a condition, not a comment: without it, `sh "$0"`
+# re-enters this block and the two scripts call each other forever (measured:
+# 9,873 processes before it was killed). Inside the child, gate 88 is skipped.
+# AM_I_MEASURING is the only marker, and it is set for the child by name on the
+# command line — never exported by the parent for itself. Measured, the hard way:
+# a parent that exported a marker and also tested it made gate 88 skip on every
+# run, and the harness printed 89 PASS against a headline of 90 without a word.
+if [ -z "${VERIFY_ALL_MEASURING:-}" ]; then
+    export VERIFY_ALL_NO_PROD=$(PRODUCT_ROOT= VERIFY_ALL_MEASURING=1 sh "$0" 2>/dev/null | grep -m1 '^RESULT: ')
+else
+    # CHILD: this run exists to produce one verdict, so it reports and does not ask.
+    export VERIFY_ALL_NO_PROD=""
+fi
+
 echo "== Product-independent checks =="
 
 # 1. id attachment: every id resolves to a MASTER row or is labelled foreign.
@@ -1369,10 +1385,25 @@ fi
 # Gate 87 reads the PACKAGE: it checks that §2e's own standard was applied to the
 # gates this session added, and that the record states what it does not cover.
 if python3 "$HERE/new-gates-shown-to-fall.py" >"$OUT" 2>&1; then
-    pass "gate 87 new-gates-shown-to-fall (3 of 17 proven to fall, one per class; 14 stated as uncovered)"
+    pass "gate 87 new-gates-shown-to-fall (the mutated gates fall, the record states what it does not cover)"
 else
     fail "gate 87 new-gates-shown-to-fall — the mutation record and the script disagree (§CN101)"
     tail -14 "$OUT" | sed 's/^/        /'
+fi
+
+# Gate 88 reads a RECIPE. A stale headline is argued with; a stale recipe is
+# followed, so the commands and the quoted verdicts are checked, not just §10.
+# GATE88_NO_PRODUCT is set by gate 88 itself, in the child it starts to measure
+# the without-product state: in that child this very block must not run again.
+# Gate 88 runs in BOTH states of this script. The child run must include it, or
+# the verdict handed back measures a smaller package than the one a reviewer runs.
+# Recursion is prevented inside gate 88, not by skipping it here: the copy in the
+# child cannot start another child, because VERIFY_ALL_MEASURING is inherited.
+if python3 "$HERE/how-to-reproduce-matches-the-script.py" >"$OUT" 2>&1; then
+    pass "gate 88 how-to-reproduce-matches-the-script (every named script exists, every count equals the run)"
+else
+    fail "gate 88 how-to-reproduce-matches-the-script — the recipe would not reproduce this package (§CN102)"
+    tail -16 "$OUT" | sed 's/^/        /'
 fi
 
 echo

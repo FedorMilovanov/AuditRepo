@@ -1,0 +1,49 @@
+gate 88 — how-to-reproduce-matches-the-script
+run 2026-12-01, PRODUCT_ROOT=/tmp/gbs
+
+A. scripts a recipe sends the reader to
+   fenced blocks read: 7   distinct scripts named: 4
+   all present
+
+B. every current count against that headline
+   anchor: DELIVERY.md:10 says 90 PASS (gate 82 proves this one against the run)
+   quoted with the product: 1, of which agree: 1
+   measured without product: 13 passed, 0 failed, 69 not run (of 82)
+                  1 quoted no-product block(s), all say 13/0/69
+
+C. the documents' count of REPORT.md sections
+   REPORT.md §-headed sections: 178 (last: §CN102)
+   DELIVERY.md:246 count agrees
+
+OK: the recipe a reviewer follows reproduces the numbers this package
+    publishes — every script it names exists, and every count it quotes
+    is the same number gate 82 proved against the run.
+
+exit=0
+--- mutation, run 2026-12-01 ---
+Each is one edit to DELIVERY.md, restored after the run; the file comes back
+byte-identical (cmp silent).
+
+1. section 6 says «все 63 проверки»          -> exit 1
+       - B: DELIVERY.md:227 promises 63 checks, the run has 90
+2. section 7 says «§AR…§CC, 59 разделов»     -> exit 1
+       - C: DELIVERY.md:246 says §AR…§CC, 59 sections; REPORT.md has 178
+   (this mutation also makes the measured no-product run drop from 13 passed
+    to 11, because the gate it measures is reading a false document — the
+    noise IS the finding, not a flake)
+3. section 6 aims at a script that is not there -> exit 1
+       - A: DELIVERY.md:233 names landing-progress-pinned-to-zeroo.py, which does not exist
+4. restore                                    -> exit 0
+
+Four errors in this gate, each found by running it, not by reading it:
+  - the first version called verify-all.sh from inside verify-all.sh and
+    RECURSED: 9,873 processes before it was killed.
+  - the parent exported a marker and also tested it, so gate 88 skipped on
+    every run. The harness printed 89 PASS against a headline of 90 and said
+    nothing: the gate was registered, ran nowhere, and was invisible.
+  - the child run skipped gate 88 while producing the number it reports, so
+    the verdict it handed back measured a SMALLER package (12 passed) than a
+    reviewer gets (13 passed).
+  - the gate read its own copy's failure as a failure of the documents, which
+    is a cycle: it could never pass. The measured copy now contributes counts,
+    never its own verdict.
