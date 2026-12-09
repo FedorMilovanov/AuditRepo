@@ -1320,6 +1320,16 @@ else
     tail -14 "$OUT" | sed 's/^/        /'
 fi
 
+# Gate 82, like gate 81, reads the PACKAGE and not the Product, so it runs with
+# or without PRODUCT_ROOT. The sentence a reader checks first — "how many checks
+# does this claim, and does it run them" — must be derived from the script.
+if python3 "$HERE/delivery-summary-matches-script.py" >"$OUT" 2>&1; then
+    pass "gate 82 delivery-summary-matches-script (the PASS count, the gate range and the .py/.txt split all agree with the package)"
+else
+    fail "gate 82 delivery-summary-matches-script — the summary and the script disagree (§CN98)"
+    tail -14 "$OUT" | sed 's/^/        /'
+fi
+
 echo
 # One decider: the sentence and the exit code are produced together, so the
 # report can never be more optimistic than the run.
