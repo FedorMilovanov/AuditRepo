@@ -1366,6 +1366,15 @@ else
     tail -14 "$OUT" | sed 's/^/        /'
 fi
 
+# Gate 87 reads the PACKAGE: it checks that §2e's own standard was applied to the
+# gates this session added, and that the record states what it does not cover.
+if python3 "$HERE/new-gates-shown-to-fall.py" >"$OUT" 2>&1; then
+    pass "gate 87 new-gates-shown-to-fall (3 of 17 proven to fall, one per class; 14 stated as uncovered)"
+else
+    fail "gate 87 new-gates-shown-to-fall — the mutation record and the script disagree (§CN101)"
+    tail -14 "$OUT" | sed 's/^/        /'
+fi
+
 echo
 # One decider: the sentence and the exit code are produced together, so the
 # report can never be more optimistic than the run.
