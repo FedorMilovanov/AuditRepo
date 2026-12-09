@@ -6,19 +6,18 @@
 
 | Field | Value |
 |---|---|
-| Active work units | **1** |
-| Direct current defects | **1** |
+| Active work units | **0** |
+| Direct current defects | **0** |
 | Verified necessary improvements | **0** |
 | Narrowed residuals | **0** |
 | System verification lanes | **0** |
 | Owner decisions | **0** |
 | Closed/stale/duplicate/absorbed rows in MASTER | **0** |
 
-## CURRENT DEFECTS — 1
+## CURRENT DEFECTS — 0
 
 | ID | Current problem | Boundary |
 |---|---|---|
-| VCM-CATALOG-IDENTITY | verified-source 760f7c42. Эвристика совпадения названия превращается в конкретный ID для размещения. | Владелец каталога #774. Проверить два исполнения с одинаковым названием и подтверждённую пару с изменённым названием. [Опыт и приёмка](../verification/2026-12-08-publication-reliability.md) |
 
 ## VERIFIED NECESSARY IMPROVEMENTS — 0
 
