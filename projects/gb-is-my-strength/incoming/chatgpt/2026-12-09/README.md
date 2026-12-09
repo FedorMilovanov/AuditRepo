@@ -18,6 +18,7 @@
 - [W30: overlay composition](VISUAL_LOOP_W30_OVERLAY_COMPOSITION.md)
 - [W31: evidence integrity and MAX handoff](VISUAL_LOOP_W31_EVIDENCE_INTEGRITY_AND_HANDOFF.md)
 - [W32–W35: delivery and first G09 candidate review](VISUAL_LOOP_W32_W35_CANDIDATE_REVIEW.md)
+- [W36: G09 spatial membership and first L1 slice](VISUAL_LOOP_W36_SPATIAL_MEMBERSHIP.md)
 - [Retained isolated W26–W27 probes](evidence/visual-loop-w26-w27-probes.py)
 
 ## Witness boundary
