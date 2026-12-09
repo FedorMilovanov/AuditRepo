@@ -1,0 +1,26 @@
+THE TWO MARK SCHEMES IN ONE SEVEN-PART SERIES
+  items                       : 7
+  kind 'roman' (I, II, III)   : 3  ['I', 'II', 'III']
+  kind 'label' (A, B, C, D)   : 4  ['A', 'B', 'C', 'D']
+
+  partLabel built from the mark : True
+  the reader's line             : Подросток за кадром · {partLabel}{coreStep ? ` · ${coreStep.text}` : ''}
+  landing renders «Шаг index+1 из N» : True
+  release contract locks A–D as 'label' : True
+  release contract asserts «Шаг N из 7» on every page : True
+  release contract forbids the legacy «Часть N из 3»  : True
+
+WHAT A READER ACTUALLY SEES
+  step 1: «Подросток за кадром · Часть I · Шаг 1 из 7»
+  step 2: «Подросток за кадром · Часть II · Шаг 2 из 7»
+  step 3: «Подросток за кадром · Часть III · Шаг 3 из 7»
+  step 4: «Подросток за кадром · Раздел A · Шаг 4 из 7»
+  step 5: «Подросток за кадром · Раздел B · Шаг 5 из 7»
+  step 6: «Подросток за кадром · Раздел C · Шаг 6 из 7»
+  step 7: «Подросток за кадром · Раздел D · Шаг 7 из 7»
+
+control A — both kinds occur and split 3/4 : OK (3/4)
+control B — both positions stand on the same line : OK
+control C — the split is locked by the release contract : OK
+control D — the label comes from the mark, the step from a count : OK
+control E — landing and article pages agree on the step count : OK

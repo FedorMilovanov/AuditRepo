@@ -1,0 +1,36 @@
+OFFLINE_FALLBACK          : /404.html
+  in PRECACHE_ASSETS      : True
+  exists in the tree      : True
+  copied to dist as-is    : True
+  used where              : sw.js:18 (constant), [289] (served)
+
+WHAT AN OFFLINE READER IS TOLD
+  «404 — Страница не найдена · Господь Бог — Сила Моя Перейти к содержимому 404 Страница не найдена Возможно, ссылка устарела, материал был перемещён или адрес введён с ошибкой. Если вы пришли по старой внешней ссылке, попробуйте пер…»
+
+  claims the fallback makes:
+    2  «не найдена» (the page does not exist)
+    1  «ссылка устарела» (your link is stale)
+    1  «материал перемещён» (it was moved)
+    1  «адрес введён с ошибкой» (you typed it wrong)
+  mentions being offline : 0
+  detects navigator.onLine: False
+  script that could branch on connectivity: False
+
+WHO REACHES THE FALLBACK
+  CONTENT_CACHE_LIMIT     : 30 routes kept for offline reading
+  the book series alone   : nagornaya 5 + russian-baptism 10 + hard-texts 6 + genesis-6 6 + pastor 9 = 36
+  -> a reader who works through one 10-part series is already past the
+     bound; every chapter opened after that evicts one opened before.
+
+THE OFFLINE TEST
+  fixture for /404.html: True
+  asserts it is precached: True
+  asserts the fixture's h1, not the page: True
+  reads the real page's wording        : False
+  -> it verifies the fallback is delivered with status 200 and never reads
+     a word of it. The wording is the deliverable; the test checks the pipe.
+
+control A — the fallback exists, is precached and is served : OK
+control B — the page calls it «not found» and never «offline» : OK («не найдена» x2, offline x0)
+control C — the cache bound is smaller than one series    : OK (30 < 36)
+control D — the offline test never reads the fallback text : OK (asserts fixture h1=True, reads real wording=False)

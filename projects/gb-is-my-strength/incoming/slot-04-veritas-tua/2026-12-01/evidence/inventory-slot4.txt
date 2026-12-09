@@ -1,0 +1,22 @@
+#   route                                                     owner   status            manifest policy source
+#3  /articles/chto-bibliya-nazyvaet-serdcem/                  astro   production-dist   yes      yes    src/pages/articles/chto-bibliya-nazyvaet-serdcem/index.astro
+#8  /articles/dzhon-gill-chast-4-ekzeget/                     astro   production-dist   yes      yes    src/pages/articles/dzhon-gill-chast-4-ekzeget/index.astro
+#13 /articles/kak-menyaetsya-serdce/                          astro   production-dist   yes      yes    src/pages/articles/kak-menyaetsya-serdce/index.astro
+#18 /articles/lot-i-sodom/                                    astro   production-dist   yes      yes    src/pages/articles/lot-i-sodom/index.astro
+#23 /articles/otreklis-ot-hrista-istoriya-cerkvi/             astro   production-dist   yes      yes    src/pages/articles/otreklis-ot-hrista-istoriya-cerkvi/index.astro
+#28 /articles/podrostok-za-kadrom-chto-delat-tserkvi/         astro   production-dist   yes      yes    src/pages/articles/podrostok-za-kadrom-chto-delat-tserkvi/index.astro
+#33 /articles/sem-tipov-razlichenie-uchiteley/                astro   production-dist   yes      yes    src/pages/articles/sem-tipov-razlichenie-uchiteley/index.astro
+#38 /articles/serdce-i-telo/                                  astro   production-dist   yes      yes    src/pages/articles/serdce-i-telo/index.astro
+#43 /articles/skrytye-idoly-serdca/                           astro   production-dist   yes      yes    src/pages/articles/skrytye-idoly-serdca/index.astro
+#48 /articles/strah-bozhij-rabskij-ili-synovnij/              astro   production-dist   yes      yes    src/pages/articles/strah-bozhij-rabskij-ili-synovnij/index.astro
+#53 /articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vl  astro   production-dist   yes      yes    src/pages/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti/index.astro
+#58 /baptisty-rossii/iniciativnaya-gruppa/                    astro   production-dist   yes      yes    src/pages/baptisty-rossii/iniciativnaya-gruppa/index.astro
+#63 /baptisty-rossii/spravochnik/                             astro   production-dist   yes      yes    src/pages/baptisty-rossii/spravochnik/index.astro
+#68 /hard-texts/duhi-v-temnice-noi-kreshchenie-pobeda/        astro   production-dist   yes      yes    src/pages/hard-texts/duhi-v-temnice-noi-kreshchenie-pobeda/index.astro
+#73 /journal/dossiers/g3/                                     astro   production-dist   yes      yes    src/pages/journal/dossiers/g3/index.astro
+#78 /nagornaya/chast-4/                                       astro   production-dist   yes      yes    src/pages/nagornaya/chast-4/index.astro
+
+Total astro-owned routes in ownership file: 113
+Total routes in ownership file: 114
+Total in search manifest: 105
+Total in route-search-policy: 113

@@ -1,0 +1,26 @@
+== PARSER CONTROL (synthetic workflow, §AA) ==
+   control: 1 command(s) classified as unconditionally failing -> PARSER OK
+
+== ARM A: how many steps swallow a verdict that is always red ==
+   dist-dry-run.yml:32  step 'Download fonts (if not in repo)'
+      node scripts/download-fonts.js || echo "Fonts download skipped"   (bare exit 2)
+   visual-parity.yml:102  step 'Download fonts (if not in repo)'
+      node scripts/download-fonts.js || echo "Fonts download skipped"   (bare exit 2)
+   for scale: 9 `|| true` / `|| :` sites, almost all teardown (kill, rm)
+   the distinguishing mark is not the operator but the TARGET: a cleanup
+   command may fail; a retired command ALWAYS fails, so its swallow is not
+   defensive, it is the whole behaviour.
+
+== ARM B: run the real step, exactly as the workflow writes it ==
+   dist-dry-run.yml       step as written -> exit 0 | «skipped» printed: True
+                          bare command    -> exit 2 | the notice names verify-font-assets: True
+   visual-parity.yml      step as written -> exit 0 | «skipped» printed: True
+                          bare command    -> exit 2 | the notice names verify-font-assets: True
+
+== ARM C: does the workflow that swallows it run what the notice names? ==
+   workflows that run scripts/verify-font-assets.mjs: deploy-candidate-contract.yml, deploy.yml, shared-files-guard.yml
+   swallowed in dist-dry-run.yml, visual-parity.yml but absent from dist-dry-run.yml, visual-parity.yml
+
+VERDICT: two workflows run a command that has been disabled, silence its
+  exit 2 with `|| echo`, report «skipped» on every run — and run neither
+  the replacement the command's own notice names nor any font check.

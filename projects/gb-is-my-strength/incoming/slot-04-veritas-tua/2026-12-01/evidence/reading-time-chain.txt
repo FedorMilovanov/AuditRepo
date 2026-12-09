@@ -1,0 +1,15 @@
+  LINK  AU  declared reading time is wrong                   71 declared vs 23 from its own wordCount (3.09x)
+  LINK  AU  the canonical audit never divides by 180         no word-count arithmetic in the audit source
+  LINK  AU  the repair commit exists but is not an ancestor  20f1d8b73 present in the object store, not reachable from HEAD
+  LINK  AW  the measured route is astro-owned, so never copied owner=astro status=production-dist
+  LINK  AW  readingTime and wordCount share one object literal both parsed from the same SITE_CONFIG in the page head
+  LINK  AV  the policy that measures this exists only off main 5 of 5 policy files absent from origin/main
+  LINK  AX  a published JSON-LD wordCount overstates the page 8094 published vs 5223 assembled (1.55x)
+  LINK  AY  approved decisions exist and are not reflected   48 decisions on file, 1 approved in the registry
+  LINK  AZ  pages dated by an exact commit instant           14 of 48 (29%), rest carry curated dates
+
+links asserted : 9
+links unbroken : 9
+control A — every wave AU..AZ is represented : OK (9 links covering ['AU', 'AV', 'AW', 'AX', 'AY', 'AZ'])
+control B — the AZ criterion still discriminates : OK
+control C — no link is a placeholder : OK

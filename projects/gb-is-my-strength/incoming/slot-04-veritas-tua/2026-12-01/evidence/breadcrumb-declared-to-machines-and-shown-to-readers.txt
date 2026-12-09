@@ -1,0 +1,60 @@
+A. THE POPULATION
+   declare BreadcrumbList : 97
+   show visible trail     : 82
+   both                   : 80
+
+B. DECLARE AND NEVER SHOW
+   count: 17
+     /articles/
+     /articles/steven-lawson-samoobman-i-publichnyy-golos/
+     /hard-texts/otstuplenie-ot-very-iuda-evreyam-6/
+     /journal/
+     /journal/dossiers/g3/
+     /journal/dossiers/g3/history/
+     /karty/
+     /karty/avraam/
+     /karty/ishod/
+     /konfessii/
+     /konfessii/russkij-baptizm/
+     /map/
+     /nagornaya/chast-1/
+     /nagornaya/chast-2/
+     /nagornaya/chast-3/
+     /nagornaya/chast-4/
+     /nagornaya/chast-5/
+
+C. SHOW AND NEVER DECLARE
+   count: 2
+     /hard-texts/genesis-6/
+     /updates/
+
+D. ONE URL, TWO NAMES
+   crumb «Публикации» in PageHeads : 23
+   crumb «Статьи» in PageHeads     : 3
+   «Статьи» in ArticlesPageChrome  : 1  (this is /articles/ naming itself, not a sibling claim)
+
+E. STATIC DECLARED vs SHOWN
+   /about/ declared : О проекте
+   /about/ shown    : Об авторе
+   /articles/ declared «Статьи» / shown «Все статьи» (ArticlesPageChrome)
+   /biografii/ declared «Биографии служителей» / shown «Биографии»
+
+F. THE PARENT STEP, NOT THE LEAF
+   hermenevtika shows   : ['Главная', 'Публикации', 'Оценка христоцентричной герменевтики']
+   hermenevtika declares: «Статьи»  -> parent step differs
+   kod-da-vinchi shows  : ['', '', '']
+   kod-da-vinchi declares: «Статьи» -> parent step differs
+
+control A — 97 declare, 82 show, 80 both (97/82/80) : OK
+control B — seventeen declare and never show (17) : OK
+control C — two show and never declare (2) : OK
+control D — «Публикации» 23 vs «Статьи» 3 among siblings : OK
+control E — /about/ declares «О проекте» and shows «Об авторе» : OK
+control F — both declare «Статьи» while showing another parent : OK
+
+VERDICT: §BT holds on every count — 97/82/80, the same seventeen routes,
+         the same two, and «Публикации» 23 against «Статьи» 3. Its reading
+         of hermenevtika and kod-da-vinchi is the sharper one: the
+         disagreement is about which section a page belongs to, and the
+         page's own name is identical in both surfaces. A terminal-crumb
+         comparison misses it — mine did.

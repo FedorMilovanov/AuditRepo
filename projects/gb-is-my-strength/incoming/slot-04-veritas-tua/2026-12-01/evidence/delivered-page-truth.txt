@@ -1,0 +1,50 @@
+tracked HTML files                                  : 85
+  owner=astro / status=production-dist  (not copied) : 52
+  actually reach dist                                : 33
+
+pages §AU and §AV measured, and whether that file is delivered:
+  articles/dzhon-gill-chast-4-ekzeget/index.html           delivered=NO
+  articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/index.html delivered=NO
+  articles/krajne-li-isporcheno-serdce/index.html          delivered=NO
+  articles/dzhon-gill-spravochnik/index.html               delivered=NO
+  articles/20-antisovetov-pastoru/index.html               delivered=NO
+
+delivered page                                 rt wordCount  mb/180  ratio    own
+dzhon-gill-chast-1-chelovek                    32      5615      27   1.19   1.00
+dzhon-gill-chast-2-uchenyi                     39      6784      41   0.95   1.03
+dzhon-gill-chast-3-nasledie                    54      9365      54   1.00   1.02
+dzhon-gill-chast-4-ekzeget                     71      4060      23   3.09   3.09
+dzhon-gill-spravochnik                          8      1597      16   0.50   0.89
+rimlyanam-7-veruyushchiy-ili-neveruyushchiy    45         —      22   2.05      —
+krajne-li-isporcheno-serdce                    41      8162      53   0.77   0.89
+20-antisovetov-pastoru                         67     13321      84   0.80   0.89
+
+the ekzeget SITE_CONFIG object, ten lines apart:
+  readingTime: 71   wordCount: 4060
+  wordCount/180 = 22.6 -> 23 minutes; declared 71 (3.09x)
+
+self-check over the whole tree: 9 page heads declare both numbers
+  self-consistent (within 20%) : 8
+  self-contradicting           : 1
+    src/components/article-pilots/gill-part4/GillPart4PageHead.astro
+      readingTime=71 wordCount=4060 -> 23 мин (3.09x)
+
+spravochnik declared twice, both delivered on the same page:
+  own SITE_CONFIG readingTime : 8
+  series.json / rail card     : 15
+  measured / 180              : 16
+
+pages declaring BOTH numbers (7):
+  dzhon-gill-chast-1-chelovek                  rt= 32  wc= 5615 -> 32 мин   1.00x
+  dzhon-gill-chast-2-uchenyi                   rt= 39  wc= 6784 -> 38 мин   1.03x
+  dzhon-gill-chast-3-nasledie                  rt= 54  wc= 9365 -> 53 мин   1.02x
+  dzhon-gill-spravochnik                       rt=  8  wc= 1597 ->  9 мин   0.89x
+  krajne-li-isporcheno-serdce                  rt= 41  wc= 8162 -> 46 мин   0.89x
+  20-antisovetov-pastoru                       rt= 67  wc=13321 -> 75 мин   0.89x
+  dzhon-gill-chast-4-ekzeget                   rt= 71  wc= 4060 -> 23 мин   3.09x  <-- self-contradicting
+
+control A — both agreeing and disagreeing pages present : OK (2 agree, 6 disagree)
+control B — spravochnik carries two different numbers    : OK (8 vs 15)
+control D — self-check finds both kinds                 : OK (6 consistent, 1 contradicting)
+control C — the ekzeget finding survives the switch to delivered pages: OK (3.09x, 3982 words)
+control E — tree-wide self-check is discriminating  : OK (1 of 9)

@@ -1,0 +1,78 @@
+§AS — EVIDENCE TRANSCRIPT
+
+Product b3b054c31, corpus 759c5380ced6c54c, read-only. Every mutation runs in a
+throwaway `git archive HEAD` copy.
+
+────────────────────────────────────────────────────────────────────────────
+ARM A — census of the chain
+  script: source-text-contract-census.py    exit 0
+
+  chain leaf commands                    : 51
+    distinct script files                : 48
+    source-text contracts (read+match)   : 2  ['ci-browser-print-stability-contract-test.mjs',
+                                               'node-toolchain-pin-contract-test.mjs']
+    runtime/browser tests                : 3
+    everything else (exit-code logic)    : 43
+
+  control A — ci-browser-print-stability-contract-test.mjs classified as source-text : True
+  control B — public-surface-cross-browser-matrix.mjs NOT classified                 : True
+
+  46 of 48 chain scripts assert on behaviour or on data. Two assert on the
+  spelling of source code — and they are the two §AR-E already found to be
+  reachable only through a manual workflow. The two findings are adjacent, not
+  identical: §AR-E is «nobody runs it», this is «what it checks is text».
+
+────────────────────────────────────────────────────────────────────────────
+ARM B — three ways to satisfy a source-text contract with the behaviour gone
+  script: source-text-contract-blindspots.py    exit 0
+
+  clean tree                              : contract exit 0
+  reload anchor: code removed, kept in //  : contract exit 0  <-- PASSES WITH BEHAVIOUR GONE
+  .mso-backdrop: selector removed, in //   : contract exit 0  <-- PASSES WITH SELECTOR GONE
+  force-click via a variable               : contract exit 0  <-- PASSES, the doesNotMatch literal never appears
+  CONTROL — anchor deleted outright        : contract exit 1  (fails on real removal: harness works)
+
+  The three bypasses are not exotic. Each is what a careful edit looks like:
+  you replace the call, you note what you replaced, you parameterize a flag.
+  The contract sees the note and the parameter name, not the call.
+
+  churn vs guard:
+    scripts/print-pagination-contract.mjs           31 commits · 1 also touched the contract
+    scripts/public-surface-cross-browser-matrix.mjs   5 commits · 1 also touched the contract
+
+  The subject moved 31 times; its guard moved once.
+
+────────────────────────────────────────────────────────────────────────────
+ARM C — measured and NOT characterised
+  The anti-spawn rule inside node-toolchain-pin-contract-test.mjs
+  (directNpmSpawn / npmCmdLiteral) is the same class, and I attempted to show
+  it bypassed by a variable. I could not get a stable reading: four layers of
+  quoting (Python heredoc -> JS template -> double-escaped regex) produced
+  results that contradicted each other across runs, and the one extraction that
+  did run reported a hit on the contract file itself rather than on the probe.
+  Recording as NOT CHARACTERISED rather than reporting a number I cannot
+  re-run — §AG. What IS established: the file is in the census's source-text
+  pair, and its own anti-spawn scan is a regex over source text like the rest.
+
+  Also measured: that contract currently exits 1 on this machine for an
+  unrelated reason — local npm 10.9.8 vs pinned 10.9.9
+  («npm helper must execute the pinned npm version»). It is green where the
+  pinned toolchain exists, i.e. in CI and on a prepared host; the failure here
+  is a property of my sandbox, not a repository defect, and is not counted.
+
+────────────────────────────────────────────────────────────────────────────
+WHAT THIS IS AND IS NOT
+
+  IS: two of 48 chain contracts cannot tell code from comment, and a comment
+  that quotes the old call keeps them green. §AR-E established that these same
+  two never run automatically. Together: a guard that is never pulled, and
+  would not hold if it were.
+
+  IS NOT: a claim that either contract is wrong today. Both are green, every
+  anchor they assert is present in the current tree, and §AS verified that
+  separately. The claim is about what a green result from them means: it means
+  the strings were seen, not that the behaviour exists.
+
+  The repair is small and local — strip comments before matching, or assert on
+  the parsed AST, or (better) run the thing. Which of those is right is a
+  design decision for the owner, not a defect to patch silently.

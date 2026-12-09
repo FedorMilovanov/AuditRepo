@@ -1,0 +1,46 @@
+llms.txt: 56 occurrences, 55 unique addresses
+   DUPLICATE x2  /biografii
+
+series parts: 54, in llms: 31, missing: 23
+   apostasy-series   missing 5 of 5
+   dzhon-gill        missing 1 of 6
+   genesis-6         missing 6 of 6
+   hard-texts        missing 4 of 6
+   teen-double-life  missing 7 of 7
+   whole series absent: 3 (apostasy-series, genesis-6, teen-double-life)
+
+missing parts absent from sitemap too: 0
+
+owner-approved routes: 48
+   absent from llms.txt : 23
+   absent from sitemap  : 0
+      articles/chto-bibliya-nazyvaet-serdcem
+      articles/dzhon-gill-chast-4-ekzeget
+      articles/kak-hranit-serdce
+      articles/kak-menyaetsya-serdce
+      articles/myslennaya-zhizn-serdca
+      articles/novoe-serdce
+      articles/osvobozhdennoe-serdce
+      articles/religioznoe-serdce
+      articles/serdce-hrista-k-nemoshchnym
+      articles/serdce-i-duh
+      articles/serdce-i-iskushenie
+      articles/serdce-i-sokrovishche
+      articles/serdce-i-telo
+      articles/serdce-i-yazyk
+      articles/serdce-ne-v-odinochku
+      articles/serdce-pod-skorbyu
+      articles/serdce-spravochnik
+      articles/skrytye-idoly-serdca
+      articles/sovest-vnutrenniy-sud
+      articles/starye-dorozhki-serdca
+      articles/strah-bozhij-rabskij-ili-synovnij
+      articles/svoboda-vo-hriste
+      articles/tma-na-serdce
+
+control A - duplicate counted, not conflated with addresses : OK (56/55)
+control B - whole series absent, not a stray page          : OK (3)
+control C - every missing part is in the sitemap           : OK
+control D - approved articles outside the AI index exist   : OK (23)
+
+VERDICT: 23 approved articles are published but invisible to the AI-search channel

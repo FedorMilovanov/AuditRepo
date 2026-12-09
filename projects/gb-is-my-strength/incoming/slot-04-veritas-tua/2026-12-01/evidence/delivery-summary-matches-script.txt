@@ -1,0 +1,14 @@
+DELIVERY.md:10  claim: `verify-all.sh`: **84 PASS** с продуктом (гейты 27…82), **9 PASS / 66 NOT_RUN** без него.
+
+A. gate count
+   claimed: 84 PASS   range in text: 27..82 (56 gates)
+   script:  71 distinct check names, 87 pass sites, highest numbered gate 82
+   4 name(s) reported from several branches: atomic-citation-mutation x2, gate-census x3, content-baseline-absence x2, gate x13
+   3 name(s) with exclusive branches (atomic-citation-mutation, gate-census, content-baseline-absence) -> 84 expected PASS
+
+B. evidence inventory
+   on disk: 105 .py, 72 with a .txt, 33 without
+   claimed: 105 .py, 33 without
+
+OK: the opening claim matches the script and the evidence directory —
+    84 PASS, gates 27..82, 105 .py of which 72 carry a .txt.

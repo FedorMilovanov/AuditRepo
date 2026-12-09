@@ -1,0 +1,13 @@
+RANGE PROJECTION PROOF — class B corruption survives every covering range
+resolver: src/lib/public-synodal-reference.mjs (the one the site ships)
+
+1 Коринфянам 4:21      served=true   verses=1     latin=1
+1 Коринфянам 11:29     served=true   verses=1     latin=1
+1 Коринфянам 1–6       served=true   verses=124   latin=2
+1 Коринфянам 4–11      served=true   verses=201   latin=3
+1 Коринфянам 1–16      served=true   verses=437   latin=3
+1 Коринфянам 1         served=true   verses=31    latin=0
+
+Conclusion: a data-ref pointing at ANY multi-verse range that covers
+1CO 4:21 or 1CO 11:29 delivers Latin letters to the reader, even though
+the author never targeted a corrupted verse.

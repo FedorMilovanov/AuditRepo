@@ -1,0 +1,53 @@
+A. LITERAL PAIRS, SAME RESTRICTION §BR USED
+   astro routes        : 113
+   both literals       : 57
+   agree               : 46
+   disagree            : 11
+   §BR reported        : 64 both / 47 agree / 17 disagree
+   -> same family, different row counts; §BR's finding is not contradicted
+
+B. THE POPULATION §BR DID NOT COUNT
+   og:title literal / expression      : 64 / 8
+   twitter:title literal / expression : 65 / 7
+   -> a literal-only sweep cannot see the expression half
+
+C. COMPONENTS TAKING BOTH SURFACES FROM A VARIABLE
+   src/components/article-pilots/lot/LotPageHead.astro        og=title        tw=title        same
+   src/components/baptisty-rossii/BaptistyRossiiPageHead.astro og=metaTitle    tw=metaTitle    same
+   src/components/journal/JournalDocumentHead.astro           og=title        tw=title        same
+   src/components/karty/KartyHoldingPage.astro                og=ogTitle      tw=ogTitle      same
+   src/components/pastor-series/PastorSeriesPageHead.astro    og=title        tw=title        same
+   src/components/seo/Seo.astro                               og=ogTitle      tw=ogTitle      same
+   src/pages/app/index.astro                                  og=title        tw=title        same
+   -> 7 derive both from one variable, 0 do not
+
+D. THE EXCEPTION, WHICH PROVES THE POINT
+   Diotrophes og from a variable : True
+   Diotrophes twitter from text  : True
+   -> one page, one surface follows the title and the other does not
+
+E. THE COMPONENT THAT ALREADY SOLVES IT
+   ogTitle defaults to title      : True
+   og:title from ogTitle          : True
+   twitter:title from ogTitle     : True
+   imported by                    : 7 files
+   -> one field, two surfaces; the hand-written tags are the detour
+
+F. THE CONTRACT
+   script exists and compares     : True
+   ARTICLES entries               : 1
+
+control A — literal-only sweep is in §BR's family (57 both, 11 disagree) : OK
+control B — expression tags exist on both surfaces (8 og, 7 twitter) : OK
+control C — every component using variables takes both surfaces from one (7 same, 0 different) : OK
+control D — Diotrophes mixes: variable on og, text on twitter : OK
+control E — Seo.astro derives both tags from one field and defaults it to title : OK
+control F — the contract is correct and covers 1 article : OK
+
+VERDICT: §BR's 17 disagreements are real, and its population is the
+         literals. Beyond them sit 8 og and 7 twitter tags built from
+         variables — and in 7 of those components both surfaces come from ONE
+         variable, so they cannot drift. Seo.astro already does exactly
+         that for every page that imports it. The defect is not that the
+         product cannot keep one headline; it is that the components that
+         do it by hand outnumber the ones that do not.
