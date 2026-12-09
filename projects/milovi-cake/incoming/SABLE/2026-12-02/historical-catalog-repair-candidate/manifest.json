@@ -1,0 +1,14 @@
+{
+  "schema": "sable-unlanded-repair-candidate-v1",
+  "capturedAt": "2026-12-02T21:56:01.504225+00:00",
+  "productBase": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "boundary": "Unlanded working candidate; no Product commit/deploy or finding closure",
+  "files": {
+    "README.md": "a730011863b3bf53ab74358d95298f6dbf80588ffb3bb04b9f4d080e2c40a5c0",
+    "baseline-failure.txt": "fb7a9252454a59e3c10ee39ee8bb16868276c7e289024e58d02ee0af047e3a28",
+    "candidate.patch": "60626f614b6e2babf72b6afa22465908d8aa440e44941b5ff9fa991308ec3cbb",
+    "experiment-results.json": "55cfbe712042b1fa7c93573a7394a4c4d273871f0db5251862977285c45b6e5b",
+    "regression-results.json": "d42bea5d1b2604640610bdb0b0f97edf4d4d9a67e016f2194547491acb176a45",
+    "regression.mjs": "fa25093fe34d9623ff6ecc118f0e208a68f7308a9657d240bbab19de81b9328d"
+  }
+}
