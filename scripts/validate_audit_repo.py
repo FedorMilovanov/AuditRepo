@@ -58,11 +58,21 @@ def load_changed_paths():
     if not CHANGED_PATHS_FILE:
         return set()
     source = Path(CHANGED_PATHS_FILE)
-    if not source.is_file():
-        return set()
+    # An explicitly supplied but unavailable scope is not an empty diff.
+    # Preserve the no-manifest legacy mode, but never silently downgrade an
+    # attempted changed-intake admission to the legacy rules.
+    try:
+        if not source.is_file():
+            raise OSError('not a regular file')
+        contents = source.read_text(encoding='utf-8')
+    except (OSError, UnicodeError) as exc:
+        raise SystemExit(
+            f'AUDITREPO VALIDATION: FAIL\n'
+            f'- invalid AUDITREPO_CHANGED_PATHS_FILE: {source}: {exc}'
+        ) from exc
     return {
         line.strip().replace('\\', '/')
-        for line in source.read_text(encoding='utf-8', errors='ignore').splitlines()
+        for line in contents.splitlines()
         if line.strip()
     }
 
