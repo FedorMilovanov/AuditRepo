@@ -185,6 +185,38 @@ def main() -> int:
                 'invalid manifest failure was not specific', invalid_scope,
             )
 
+        # Git path names are literal, not Windows-style paths to normalize.
+        # A POSIX agent directory may contain a literal backslash; changed
+        # evidence in that directory must not inherit historical admission.
+        if os.name != 'nt':
+            odd_intake = intake.parent.parent / r'agent\legacy' / '2026-07-25'
+            write(
+                odd_intake / 'README.md',
+                '# Report intake\n- Agent: literal-path-fixture\n'
+                '- Source repo: https://example.invalid/project\n',
+            )
+            write(
+                odd_intake / 'REPORT.md',
+                '# Agent Audit Report\n### LITERAL-PATH-FIXTURE\n'
+                '- Evidence: real observation fixture\n',
+            )
+            legacy_literal = run_validator(root, strict=False)
+            require(legacy_literal.returncode == 0, 'historical literal-path fixture failed', legacy_literal)
+            write(manifest, (odd_intake / 'REPORT.md').relative_to(root).as_posix() + '\n')
+            changed_literal = run_validator(root, strict=False, changed_paths=manifest)
+            require(changed_literal.returncode == 1, 'changed literal path downgraded to legacy mode', changed_literal)
+            require(
+                'no explicit labelled evidence anchor' in changed_literal.stdout,
+                'literal path failure did not identify missing anchor', changed_literal,
+            )
+            write(
+                odd_intake / 'README.md',
+                '# Report intake\n- Agent: literal-path-fixture\n'
+                '- Source commit: 9fcfb6c27d4b1b0d9189e3ee9a83c433bd4c3d95\n',
+            )
+            valid_literal = run_validator(root, strict=False, changed_paths=manifest)
+            require(valid_literal.returncode == 0, 'valid literal-path intake rejected', valid_literal)
+
         # Explicit security/attribution docs are admissible, without making
         # all new root Markdown files admissible.
         for public_doc in ('SECURITY.md', 'OWNER.md', 'CASE_STUDY.md'):
