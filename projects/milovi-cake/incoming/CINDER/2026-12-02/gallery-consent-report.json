@@ -1,0 +1,106 @@
+{
+ "online_consent": {
+  "overlay": {
+   "cls": "mc-consent-overlay is-open",
+   "text": "×\n\nКОНФИДЕНЦИАЛЬНОСТЬ\n\nНастройки аналитики\n\nСайт полностью работает без аналитики. Google Analytics и Яндекс.Метрика подключаются только после разрешения и помогают понять, какие разделы удобны и как "
+  },
+  "buttons": [
+   {
+    "txt": "×",
+    "cls": "mc-consent-close"
+   },
+   {
+    "txt": "Без аналитики",
+    "cls": "mc-consent-button mc-consent-button--deny is-selected"
+   },
+   {
+    "txt": "Разрешить аналитику",
+    "cls": "mc-consent-button mc-consent-button--allow"
+   }
+  ]
+ },
+ "online_afterConsent": {
+  "overlayGone": true,
+  "body": "",
+  "swiper": "undefined"
+ },
+ "online_cardClick": "OK",
+ "online_afterCard": {
+  "dialogs": [],
+  "anyVisibleModal": 0,
+  "body": "",
+  "hash": "#p01",
+  "swiper": "undefined"
+ },
+ "online_errors": [],
+ "jsdelivr_blocked_consent": {
+  "overlay": {
+   "cls": "mc-consent-overlay is-open",
+   "text": "×\n\nКОНФИДЕНЦИАЛЬНОСТЬ\n\nНастройки аналитики\n\nСайт полностью работает без аналитики. Google Analytics и Яндекс.Метрика подключаются только после разрешения и помогают понять, какие разделы удобны и как "
+  },
+  "buttons": [
+   {
+    "txt": "×",
+    "cls": "mc-consent-close"
+   },
+   {
+    "txt": "Без аналитики",
+    "cls": "mc-consent-button mc-consent-button--deny is-selected"
+   },
+   {
+    "txt": "Разрешить аналитику",
+    "cls": "mc-consent-button mc-consent-button--allow"
+   }
+  ]
+ },
+ "jsdelivr_blocked_afterConsent": {
+  "overlayGone": true,
+  "body": "",
+  "swiper": "undefined"
+ },
+ "jsdelivr_blocked_cardClick": "OK",
+ "jsdelivr_blocked_afterCard": {
+  "dialogs": [],
+  "anyVisibleModal": 0,
+  "body": "",
+  "hash": "#p01",
+  "swiper": "undefined"
+ },
+ "jsdelivr_blocked_errors": [],
+ "overflow": {
+  "bodyOverflowX": "hidden",
+  "htmlOverflowX": "clip",
+  "trackParentChain": [
+   {
+    "tag": "DIV",
+    "cls": "vstrip",
+    "overflowX": "hidden",
+    "overflowY": "hidden"
+   },
+   {
+    "tag": "SECTION",
+    "cls": "vstrip-section",
+    "overflowX": "visible",
+    "overflowY": "visible"
+   },
+   {
+    "tag": "MAIN",
+    "cls": "",
+    "overflowX": "visible",
+    "overflowY": "visible"
+   },
+   {
+    "tag": "BODY",
+    "cls": "mc-home mc-consent-open mc-dock-out",
+    "overflowX": "hidden",
+    "overflowY": "hidden"
+   },
+   {
+    "tag": "HTML",
+    "cls": "",
+    "overflowX": "clip",
+    "overflowY": "visible"
+   }
+  ]
+ }
+}

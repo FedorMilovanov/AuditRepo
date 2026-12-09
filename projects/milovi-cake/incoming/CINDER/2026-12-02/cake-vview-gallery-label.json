@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-12-02T21:24:52.160Z",
+  "cases": [
+    {
+      "mode": "mobile-390",
+      "clicked": {
+        "ok": true,
+        "tiles": 32
+      },
+      "state": {
+        "vview": true,
+        "closeExists": true,
+        "links": [
+          {
+            "ariaLabel": "Открыть всю галерею",
+            "visible": "Вся галерея",
+            "inName": false
+          }
+        ]
+      },
+      "ax": {
+        "role": "link",
+        "name": "Открыть всю галерею"
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "nodes": 1,
+          "targets": [
+            [
+              ".vview-gallery"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "desktop-1440",
+      "clicked": {
+        "ok": true,
+        "tiles": 32
+      },
+      "state": {
+        "vview": true,
+        "closeExists": true,
+        "links": [
+          {
+            "ariaLabel": "Перейти во всю галерею работ",
+            "visible": "Вся галерея работ",
+            "inName": false
+          }
+        ]
+      },
+      "ax": {
+        "role": "link",
+        "name": "Перейти во всю галерею работ"
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "nodes": 1,
+          "targets": [
+            [
+              ".vview-gallery"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "finding": "The runtime video viewer contains a \"Вся галерея\"/\"Вся галерея работ\" link whose visible text is not contained in its aria-label (js/mc-2026.js:463 desktop, :818 mobile)."
+}

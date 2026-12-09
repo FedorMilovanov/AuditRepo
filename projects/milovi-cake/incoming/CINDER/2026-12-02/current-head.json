@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-02",
+  "auditAnchor": "c02678ae8229ccae88116e71231e2d97c0748b7b",
+  "liveReleaseAtFinalCheck": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "productMainAtFinalCheck": "025b9b241c0d51156157f54f7f65320918dc7179",
+  "commitsAfterAnchor": [
+    "025b9b241c0d51156157f54f7f65320918dc7179 fix(perf): eliminate redundant scroll and dock layout work"
+  ],
+  "changedFiles": [
+    "index.html",
+    "js/main.js",
+    "prigorody/_template.html",
+    "prigorody/gatchina/index.html",
+    "prigorody/kolpino/index.html",
+    "prigorody/krasnoe-selo/index.html",
+    "prigorody/kronshtadt/index.html",
+    "prigorody/kudrovo/index.html",
+    "prigorody/lomonosov/index.html",
+    "prigorody/murino/index.html",
+    "prigorody/pavlovsk/index.html",
+    "prigorody/peterhof/index.html",
+    "prigorody/pushkin/index.html",
+    "prigorody/sestroretsk/index.html",
+    "prigorody/shushary/index.html",
+    "prigorody/tosno/index.html",
+    "prigorody/vsevolozhsk/index.html",
+    "sw.js",
+    "tests/back-to-top.spec.js",
+    "tests/cart-accessibility.spec.js"
+  ],
+  "relevantUnchangedFiles": [
+    "css/mc-2026.css",
+    "prigorody/_cities.csv",
+    "gallery/index.html",
+    "js/gallery/main.js",
+    "css/gallery/gallery-2026.css"
+  ],
+  "verification": {
+    "liveRelease": "host fetch of https://milovicake.ru/release.json returned 025b9b241c0d51156157f54f7f65320918dc7179",
+    "suburbDarkStyles": "peer-suburb-current-head-styles.json: all 14 pages retain lead rgb(42, 29, 20), body rgb(91, 70, 54) on body rgb(14, 9, 5)",
+    "pavlova": "peer-pavlova-current-head-verify.json: homepage alt and aria-label truncation persists",
+    "galleryCls": "peer-saffron-current-head-cls.json (4/6 direct runs 0.09412901661503445; hadRecentInput=true) and peer-saffron-current-head-lighthouse.json (2/3 runs 0.06881791354761611)"
+  },
+  "claimBoundary": "The original report scope remains anchored to c02678ae; this file documents a bounded current-head recheck only. No Product mutation, provider write or publication."
+}

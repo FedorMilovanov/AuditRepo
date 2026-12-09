@@ -1,0 +1,52 @@
+{
+ "light": {
+  "theme": "light",
+  "els": {
+   ".city-story__lead": {
+    "color": "rgb(42, 29, 20)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "font": "18.24px / 32.4672px Jost, sans-serif"
+   },
+   ".city-story__text > p:nth-child(2)": {
+    "color": "rgb(91, 70, 54)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "font": "16px / 28.48px Jost, sans-serif"
+   },
+   "h1": {
+    "color": "rgba(245, 225, 175, 0.78)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "font": "38px / 41.04px \"Cormorant Garamond\", serif"
+   },
+   ".hero-title--geo": {
+    "color": "rgba(245, 225, 175, 0.78)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "font": "38px / 41.04px \"Cormorant Garamond\", serif"
+   }
+  }
+ },
+ "dark": {
+  "theme": "dark",
+  "els": {
+   ".city-story__lead": {
+    "color": "rgb(42, 29, 20)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "font": "18.24px / 32.4672px Jost, sans-serif"
+   },
+   ".city-story__text > p:nth-child(2)": {
+    "color": "rgb(91, 70, 54)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "font": "16px / 28.48px Jost, sans-serif"
+   },
+   "h1": {
+    "color": "rgba(245, 225, 175, 0.78)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "font": "38px / 41.04px \"Cormorant Garamond\", serif"
+   },
+   ".hero-title--geo": {
+    "color": "rgba(245, 225, 175, 0.78)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "font": "38px / 41.04px \"Cormorant Garamond\", serif"
+   }
+  }
+ }
+}
