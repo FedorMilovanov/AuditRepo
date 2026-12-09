@@ -1201,6 +1201,125 @@ if need_product "glyphguard.py"; then
     fi
 fi
 
+# ----------------------------------------------------------------
+# Gates 70-80, added 2026-12-09 (§CN86-§CN96). These scripts already
+# existed with .txt transcripts but were never registered here — which
+# broke this package's own convention: a script WITH a transcript is a
+# witness, not a one-off analysis tool, and a witness that no run reaches
+# is the very defect the package is about. Each block below names the
+# CLAIM, so a reviewer counts claims, not scripts.
+# ----------------------------------------------------------------
+
+if need_product "stale-revisions-live-only-in-the-shadows.py"; then
+    if (cd "$PROD" && python3 "$HERE/stale-revisions-live-only-in-the-shadows.py") >"$OUT" 2>&1; then
+        pass "gate 70 stale-revisions-live-only-in-the-shadows (45/45 declared revisions current; 5/5 literal; the stale ones are in the shadows)"
+    else
+        fail "gate 70 stale-revisions-live-only-in-the-shadows changed — re-read before quoting (§BB)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
+if need_product "five-carriers-of-one-number-and-the-guard-that-reads-neither.py"; then
+    if (cd "$PROD" && python3 "$HERE/five-carriers-of-one-number-and-the-guard-that-reads-neither.py") >"$OUT" 2>&1; then
+        pass "gate 71 five-carriers-of-one-number (8 vs 15 x4; the reconciliation is bypassed by route status, not absent)"
+    else
+        fail "gate 71 five-carriers-of-one-number changed — re-read before quoting (§BC)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
+if need_product "offline-fallback-tells-the-reader-the-page-does-not-exist.py"; then
+    if (cd "$PROD" && python3 "$HERE/offline-fallback-tells-the-reader-the-page-does-not-exist.py") >"$OUT" 2>&1; then
+        pass "gate 72 offline-fallback (404.html says «not found»; the test answers /404.html with its own fixture)"
+    else
+        fail "gate 72 offline-fallback changed — re-read before quoting (§BG)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
+if need_product "publication-date-in-two-components-with-no-meeting-place.py"; then
+    if (cd "$PROD" && python3 "$HERE/publication-date-in-two-components-with-no-meeting-place.py") >"$OUT" 2>&1; then
+        pass "gate 73 publication-date (16 routes carry both, 10 agree, 6 disagree; the meeting place needs a build)"
+    else
+        fail "gate 73 publication-date changed — re-read before quoting (§BQ)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
+if need_product "headline-in-two-surfaces-and-the-component-nobody-uses.py"; then
+    if (cd "$PROD" && python3 "$HERE/headline-in-two-surfaces-and-the-component-nobody-uses.py") >"$OUT" 2>&1; then
+        pass "gate 74 headline-two-surfaces (literal pairs disagree; Seo.astro already derives both from one field)"
+    else
+        fail "gate 74 headline-two-surfaces changed — re-read before quoting (§BR)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
+if need_product "breadcrumb-declared-to-machines-and-shown-to-readers.py"; then
+    if (cd "$PROD" && python3 "$HERE/breadcrumb-declared-to-machines-and-shown-to-readers.py") >"$OUT" 2>&1; then
+        pass "gate 75 breadcrumb-declared-vs-shown (97 declare, 82 show, 17 declare a trail they never show)"
+    else
+        fail "gate 75 breadcrumb-declared-vs-shown changed — re-read before quoting (§BT)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
+if need_product "eleven-anchors-name-the-number-their-url-denies.py"; then
+    if (cd "$PROD" && python3 "$HERE/eleven-anchors-name-the-number-their-url-denies.py") >"$OUT" 2>&1; then
+        pass "gate 76 anchors-print-wrong-part-number (every mismatch is one transposition; a guard freezes the 4-then-3 order)"
+    else
+        fail "gate 76 anchors-print-wrong-part-number changed — re-read before quoting (§BV)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
+if need_product "one-line-two-numberings-both-frozen-by-contracts.py"; then
+    if (cd "$PROD" && python3 "$HERE/one-line-two-numberings-both-frozen-by-contracts.py") >"$OUT" 2>&1; then
+        pass "gate 77 teen-two-numberings («Шаг N из 7» beside Часть/Раздел; two contracts require the split)"
+    else
+        fail "gate 77 teen-two-numberings changed — re-read before quoting (§BW)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
+if need_product "one-date-four-carriers-each-behaving-as-the-source.py"; then
+    if (cd "$PROD" && python3 "$HERE/one-date-four-carriers-each-behaving-as-the-source.py") >"$OUT" 2>&1; then
+        pass "gate 78 one-date-four-carriers (38/38 inside the head; 24 of 48 against the manifest; it lags)"
+    else
+        fail "gate 78 one-date-four-carriers changed — re-read before quoting (§BU)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
+if need_product "the-slot-named-modified-carries-the-publication-date.py"; then
+    if (cd "$PROD" && python3 "$HERE/the-slot-named-modified-carries-the-publication-date.py") >"$OUT" 2>&1; then
+        pass "gate 79 modified-slot-carries-published (5 of 5 Nagornaya parts; «Опубликовано» under a slot named modified)"
+    else
+        fail "gate 79 modified-slot-carries-published changed — re-read before quoting (§BS)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
+if need_product "six-waves-one-question-nobody-asks.py"; then
+    if (cd "$PROD" && python3 "$HERE/six-waves-one-question-nobody-asks.py") >"$OUT" 2>&1; then
+        pass "gate 80 six-waves-one-question (no script divides words by a rate; G-6 compares five copies and never recomputes)"
+    else
+        fail "gate 80 six-waves-one-question changed — re-read before quoting (§BA)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
+# Gate 81 reads the PACKAGE, not the Product: it is a check on this report's own
+# bookkeeping, so it must run even when PRODUCT_ROOT is wrong. need_product is
+# deliberately not used — an unparsed or absent product has no bearing on whether
+# the document issued a number twice.
+if python3 "$HERE/form-numbers-not-reissued.py" >"$OUT" 2>&1; then
+    pass "gate 81 form-numbers-not-reissued (each counter issues every number once; no parent-named record claims a new number)"
+else
+    fail "gate 81 form-numbers-not-reissued — the count is now consistent, so §CN97 no longer holds: re-read it before quoting (§CN97)"
+    tail -14 "$OUT" | sed 's/^/        /'
+fi
+
 echo
 # One decider: the sentence and the exit code are produced together, so the
 # report can never be more optimistic than the run.

@@ -143,7 +143,15 @@ def render():
         status = '(no marker)'
         if table_at:
             for cell in [c.strip() for c in lines[ln - 1].strip().strip('|').split('|')]:
-                if cell in {'OPEN', 'CLOSED', 'FIXED', 'HOLD', 'NARROWED', 'WITHDRAWN'}:
+                # The matrix's status vocabulary grew on main after this
+                # package's anchor (b3b054c31). VERIFIED_CLOSED and RESOLVED are
+                # real tokens there; a gate that knows only the old set reports
+                # «(no marker)» for a row that HAS one — a check that cannot see,
+                # which is §CG's defect in the document layer a second time.
+                # Widened, not loosened: the cell must still be one of these
+                # exact tokens, so a missing or invented status is still caught.
+                if cell in {'OPEN', 'CLOSED', 'FIXED', 'HOLD', 'NARROWED',
+                            'WITHDRAWN', 'VERIFIED_CLOSED', 'RESOLVED'}:
                     status = cell
                     break
         rows.append((ident, str(ln), status, how))
