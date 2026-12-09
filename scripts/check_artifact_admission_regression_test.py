@@ -101,6 +101,44 @@ with tempfile.TemporaryDirectory(prefix='auditrepo-artifacts-') as temp:
     errors = artifact_admission_errors(root, ['evidence/bad name.webp'], ['evidence/bad name.webp'])
     assert any('must not contain whitespace' in error for error in errors)
 
+# Git symlinks are locators, not retained artifact bytes or sidecar identity.
+with tempfile.TemporaryDirectory(prefix='auditrepo-artifact-links-') as temp:
+    root = Path(temp)
+    import os
+    if os.name != 'nt':
+        dangling = root / 'missing.zip'
+        dangling.symlink_to('absent.bin')
+        payload = root / 'payload.bin'
+        payload.write_bytes(b'fixture payload')
+        linked = root / 'linked.png'
+        linked.symlink_to(payload.name)
+        archive = root / 'normal.zip'
+        archive.write_bytes(b'unique archive bytes')
+        manifest = root / 'identity.json'
+        manifest.write_text(json.dumps({
+            'schemaVersion': 1, 'path': archive.name,
+            'sha256': hashlib.sha256(archive.read_bytes()).hexdigest(),
+            'sizeBytes': archive.stat().st_size,
+            'purpose': 'fixture', 'provenance': 'fixture', 'retention': 'fixture',
+        }), encoding='utf-8')
+        sidecar = root / 'normal.zip.artifact.json'
+        sidecar.symlink_to(manifest.name)
+        tracked = [p.name for p in root.iterdir()]
+        for rel in (dangling.name, linked.name):
+            assert any('artifact must not be a symbolic link' in error for error in
+                       artifact_admission_errors(root, [rel], tracked))
+        for changed in ([archive.name, sidecar.name], [sidecar.name]):
+            assert any('artifact sidecar must not be a symbolic link' in error for error in
+                       artifact_admission_errors(root, changed, tracked))
+        # Unchanged historical symlinks and their deletion remain out of scope.
+        assert artifact_admission_errors(root, [], tracked) == []
+        dangling.unlink()
+        assert artifact_admission_errors(root, [dangling.name], tracked) == []
+        # Replacing a linked sidecar by its real bytes restores admission.
+        sidecar.unlink()
+        sidecar.write_bytes(manifest.read_bytes())
+        assert artifact_admission_errors(root, [archive.name, sidecar.name], tracked) == []
+
 # Exercise the exact Git capture used by the workflow, not a synthetic list.
 with tempfile.TemporaryDirectory(prefix='auditrepo-git-paths-') as temp:
     root = Path(temp)
