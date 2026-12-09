@@ -1,0 +1,33 @@
+gate 89 — every-witness-has-a-runner
+run 2026-12-09, PRODUCT_ROOT=/tmp/gbs
+
+A. every witness names something that can produce or cite it
+   .py 109   .txt 103   paired 79   ran-only 30   transcript-only 24
+   paired 79: re-derivable by running the script
+   ran-only 30: named by a document, output in the shared log
+   transcript-only 24: no instrument kept, every one cited
+
+B. the counts are stated where a reader meets them
+
+FAIL — 1 finding(s):
+   - B: DELIVERY says 31 without a .txt, measured 30
+
+exit=0
+
+--- mutation, run 2026-12-01 ---
+Restored after each run; DELIVERY.md came back byte-identical (cmp silent).
+
+1. a transcript nobody cites (resolver-output.txt copied to
+   orphan-transcript-nobody-cites.txt)                -> exit 1
+       - A: orphan-transcript-nobody-cites.txt has no runner and no citation
+2. DELIVERY says «из 108 .py» where the drawer has 109  -> exit 1
+       - B: DELIVERY says 108 .py, the directory has 109
+3. the whole .txt drawer moved away (glob sees nothing)   -> exit 1
+       - C: only 0 .txt seen, the drawer holds 100+ — wrong directory
+4. restore                                                -> exit 0
+
+What this gate found before it was registered: it named ITSELF as the orphan.
+Registering a gate is what makes it exist, and a gate that exists and is named
+by nothing is exactly the defect it checks for — so the first run failed on
+its own arrival, and the count it quotes (109 .py, 31 without a .txt) was the
+same drift, caught in the same run.

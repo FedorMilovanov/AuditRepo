@@ -1,0 +1,43 @@
+A. ROUTES CARRYING BOTH MARKERS
+   astro routes           : 113
+   both markers           : 16
+   agree                  : 10
+   DISAGREE               : 6
+
+B. THE SIX
+   /articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/ json=2016-09-01 visible=2026-04-13  (+9.6y)
+   /baptisty-rossii/iniciativnaya-gruppa/                         json=2026-06-08 visible=2026-06-13  (+0.0y)
+   /baptisty-rossii/podpolnaya-pechat/                            json=2026-06-09 visible=2026-06-13  (+0.0y)
+   /baptisty-rossii/sovetskaya-noch/                              json=2026-06-06 visible=2026-06-13  (+0.0y)
+   /baptisty-rossii/spravochnik/                                  json=2026-06-10 visible=2026-06-14  (+0.0y)
+   /baptisty-rossii/vsehib-1944/                                  json=2026-06-07 visible=2026-06-13  (+0.0y)
+
+C. A RECONCILIATION EXISTS AND READS BOTH SURFACES
+   reads visible byline   : True
+   reads JSON-LD          : True
+   compares the two sets  : True
+   classifier names it    : True
+   knows day-granularity  : True
+
+D. IT CANNOT RUN FROM THE TREE
+   dist/ present          : False
+   observeRoute throws    : True
+   -> from a checkout the reconciliation aborts on the first route
+
+E. THE CI ENTRY POINT DEMANDS MORE
+   gate checks freeze+dist: True
+   frozen snapshot in tree: False
+   -> the step that would feed the comparison refuses to start
+
+control A — 16 routes carry both markers, 10 agree, 6 disagree (16/10/6) : OK
+control B — the six are the six §BQ named, hermenevtika ten years wide : OK
+control C — a reconciliation exists, reads both surfaces, and knows day granularity : OK
+control D — it cannot run from the tree: no dist/, and observeRoute throws : OK
+control E — CI additionally requires a frozen snapshot that is not in the tree : OK
+
+VERDICT: §BQ's measurement is exact — 16/10/6, the same six routes, ten
+         years in the worst case. Its mechanism claim is too strong: the
+         reconciliation is written and it is right. It is unreachable — it
+         needs a build, and its CI entry point needs a snapshot that was
+         never committed. The six disagreements survive because the only
+         place the two copies could meet is a place nobody runs.

@@ -1,0 +1,41 @@
+A. THE SEVEN MARKS, IN ORDER
+   total marks in file: 7
+     roman I
+     roman II
+     roman III
+     label A
+     label B
+     label C
+     label D
+
+B. THE STEP LABEL
+   stepLabel                : Шаг
+   coreStepMeta builds text : Шаг N из 7
+
+C. THE RENDER LINE
+   Подросток за кадром · {partLabel}{coreStep ? ` · ${coreStep.text}` : ''}
+
+D. partLabel DERIVATION
+   item.mark.kind === 'roman' ? `Часть ${markText}` : `Раздел ${markText}`
+
+E. THE FOUNDATION CONTRACT REQUIRES THE SPLIT
+   branches on I/II/III       : True
+   then roman / else label    : True
+
+F. THE RELEASE CONTRACT FREEZES IT
+   checks A-D are label       : True
+   failure text «must remain» : True
+
+control A — three roman then four label (['I', 'II', 'III'] then ['A', 'B', 'C', 'D']) : OK
+control B — coreStep reads «Шаг N из N» on every page : OK
+control C — the line joins title, partLabel and coreStep with « · » : OK
+control D — partLabel is «Часть» for roman and «Раздел» for label : OK
+control E — the foundation contract requires roman then label : OK
+control F — the release contract says A-D «must remain core label» : OK
+
+VERDICT: §BW holds — one line, two numberings, «Шаг N из 7» beside both.
+         But it is not an accumulation the contract failed to catch: the
+         split is REQUIRED by teen-series-foundation-contract.mjs and
+         frozen by teen-series-release-contract.mjs «must remain core
+         label». Either answer to «Часть IV–VII or Раздел» breaks a gate
+         that passes today, so the contracts must move first.

@@ -1,0 +1,108 @@
+ANVIL — cross-check of PROBIT wave-11 form-validation finding (#631, commit 18f1452)
+Target: PROBIT `WAVE7-form-validation.md` + `form-validation-census.json` (branch
+      arena/a5f1de8b-auditrepo); claim: «the phone rule rejects the right number and accepts the
+      impossible one», rule = `phone.replace(/\D/g,'').length < 11` at `main.js:1146` (homepage)
+      and `main.js:839` (cart).
+ANVIL anchor: Milovi_Cake `025b9b2` (= live release.json), local `_site` build, http.server :8080,
+      Chromium 153 headless shell, 390x844 mobile context, `window.open` stubbed to capture the
+      composed `wa.me` URL, analytics/WhatsApp hosts route-aborted.
+Verdict: finding CONFIRMED at source and at runtime, exact line numbers, exact toast text, exact
+      acceptance/rejection asymmetry. ONE correction: the rule is NOT untested — four test sites
+      exercise it, on both call sites. ONE addition: PROBIT's proposed normalisation would change
+      behaviour for exactly one existing test input at two fill sites (migration cost).
+
+=== 1. SOURCE CENSUS (js/main.js @ 025b9b2) ===
+grep -n 'replace(/\\D/g' js/main.js
+  838:  const phoneDigits = phone.replace(/\D/g, '');
+  1145: const phoneDigits = phone.replace(/\D/g, '');
+The guard lines that follow (PROBIT cited :839 and :1146 -> EXACT):
+  839:  if (phoneDigits.length < 11) { showToast('Введите корректный номер телефона'); if (cphoneEl) cphoneEl.focus(); return null; }
+  1146: if (phoneDigits.length < 11) { showToast('Введите корректный номер телефона'); phoneEl.focus(); return; }
+Call sites and triggers:
+  homepage  sendFormWA()            js/main.js:1138-1153, exported at :3369 (window.sendFormWA),
+            triggered by index.html:1241 <form onsubmit="event.preventDefault(); sendFormWA();" novalidate>
+  cart      buildMessage(compact)   js/main.js:827+, guard at :839
+Both compose the same destination: `https://wa.me/79119038886` + '?text=' + encodeURIComponent(...)
+  (homepage :1147-1150; retry/fallback path `showContactHandoffRecovery` when url.length > 4096
+   or the popup is blocked -> this is the long-message fallback PROBIT refers to).
+
+=== 2. FIELD ATTRIBUTES — PROBIT CONFIRMED ===
+index.html:1243  <input type="tel" id="fphone" class="ym-disable-keys" placeholder=" " required autocomplete="tel" inputmode="tel" />
+index.html:1531  <input type="tel" id="cphone" class="ym-disable-keys" placeholder=" " required autocomplete="tel" inputmode="tel" />
+Built artifact identical (_site/index.html, both inputs). So: `required` present, but NO `pattern`,
+NO `maxlength`, NO `minlength` — nothing in the markup reveals the 11-digit rule, and the form is
+`novalidate`, so the browser's own validation never runs either. The JS toast is the only gate.
+
+=== 3. RUNTIME PROBE (verbatim; raw/anvil-phone-validation-probe.json, probe raw/phoneprobe.mjs) ===
+Route `/`, homepage call site (#fphone -> sendFormWA -> main.js:1146), consent overlay dismissed
+before the run (`consent.open = false`), fresh `window.__opened` array per input:
+
+  input                 digits  verdict                forwarded «Телефон:» line
+  8911903888               10   REJECTED(toast)        —
+  9119038886               10   REJECTED(toast)        —
+  00000000000              11   ACCEPTED+FORWARDED     Телефон: 00000000000
+  11111111111              11   ACCEPTED+FORWARDED     Телефон: 11111111111
+  12345678901              11   ACCEPTED+FORWARDED     Телефон: 12345678901
+  891190388861             12   ACCEPTED+FORWARDED     Телефон: 891190388861
+  +1 415 555 0100          11   ACCEPTED+FORWARDED     Телефон: +1 415 555 0100
+  +7 911 555 44 33         11   ACCEPTED+FORWARDED     Телефон: +7 911 555 44 33
+  8 (911) 903-88-86        11   ACCEPTED+FORWARDED     Телефон: 8 (911) 903-88-86
+
+Toast text on rejection, verbatim: «Введите корректный номер телефона».
+PROBE ARTIFACT NOTE (so the JSON is not misread): the `toast` field reports `#toast`.textContent,
+which PERSISTS after the toast is hidden; the probe clears the `show` class between inputs, so on
+ACCEPTED rows the field still displays the previous rejection string. The authoritative columns are
+`verdict` (from `window.__opened` + the `show` class read in the same iteration) and `forwarded`.
+Results: PROBIT's table reproduces row for row, including the two 10-digit rejections, the three
+impossible 11-digit acceptances, the 12-digit acceptance and the silent `+1` forwarding.
+
+=== 4. CORRECTION — THE RULE *IS* TESTED (4 sites, both call sites) ===
+PROBIT: «the rule exists as two identical copies with no test». Measured census of tests/:
+  tests/cart-accessibility.spec.js:1356-1370  'Enter with an incomplete phone keeps step 2, shows
+      the toast and records nothing' -> fills #cphone '123', presses Enter, asserts #toast.show with
+      EXACTLY 'Введите корректный номер телефона', #cphone focused, #step2 active / #step3 not,
+      window.__opened == [], generate_lead goals == [], cart preserved in localStorage
+  tests/cart-accessibility.spec.js:1329-1354  positive control: #cphone '+7 911 555 44 33' + Enter
+      -> exactly one wa.me/79119038886?text= handoff, message contains name/phone/comment/total,
+      one generate_lead {lead_channel: whatsapp, lead_source: cart}, no purchase/order_sent
+  tests/lead-handoff.spec.js:51-70            homepage call site, routes '/' and '/prigorody/pushkin/':
+      empty submit -> no leads; #fphone '123' -> no leads, window.__opened == []; then
+      '+7 911 555 44 33' -> popup-blocked path records nothing, allowed path records exactly one
+      generate_lead {lead_source: contact_form}, and asserts PII is not in the goal params
+  tests/landing-smoke.spec.js:2653-2670       #fphone '+7 000 000 00 00' -> asserts the
+      #contactHandoffRecovery panel is visible/focused with the full message text, the wa.me link
+      href, ym-disable-* classes, and zero generate_lead events (the popup-blocked fallback path)
+  tests/cart-pricing.spec.js:369              #cphone '+7 000 000 00 00'
+So: rejection IS asserted (with a 3-digit input) on BOTH call sites, and acceptance is asserted on
+both. What no test covers is (a) the 10-digit boundary — the actual user-facing failure, (b) the
+acceptance of impossible 11-digit input as a *problem* (one test actively relies on it, see §5),
+(c) any non-Russian country code. PROBIT's remedy «export one validator used by both call sites with
+three tests» is still the right shape; the premise «no test» is not.
+
+=== 5. ADDITION — MIGRATION COST OF PROBIT'S PROPOSED FIX, MEASURED ===
+All 16 phone fill sites in tests/ use exactly 4 distinct inputs. Applying PROBIT's proposed rule
+(strip \D -> drop leading 8/7 -> require exactly 10 -> reject all-same-digit) to each:
+  '+7 911 555 44 33'   today ACCEPT -> proposed ACCEPT          (8 fill sites)
+  '+7 999 123-45-67'   today ACCEPT -> proposed ACCEPT          (4 fill sites)
+  '123'                today REJECT -> proposed REJECT(len)     (2 fill sites)
+  '+7 000 000 00 00'   today ACCEPT -> proposed REJECT(same-digit)   <== BEHAVIOUR CHANGE
+                       (2 fill sites: tests/cart-pricing.spec.js:369 #cphone,
+                        tests/landing-smoke.spec.js:2656 #fphone)
+So the fix breaks exactly two existing test sites, and one of them
+(landing-smoke.spec.js:2653-2670) is the assertion set for the long-message/popup-blocked recovery
+panel — i.e. the suite currently uses an impossible number as its canonical "valid" input for the
+recovery-path test. A Product fix must re-point those two sites (e.g. to '+7 911 555 44 33') in the
+same change, or the recovery-path coverage disappears with the failing test. This is a concrete,
+bounded cost the owner can schedule; ANVIL records it because PROBIT's fix list does not mention it.
+
+=== 6. BOUNDARIES ===
+- Runtime probe: one environment (local `_site` at 025b9b2, plain http.server, no network
+  throttling, consent pre-denied, `window.open` stubbed, wa.me/analytics hosts aborted). No real
+  WhatsApp message was sent; nothing left the sandbox.
+- Only the homepage call site was exercised at runtime; the cart call site is verified at source
+  (identical rule, guard at :839) and by the existing Playwright assertions quoted in §4. ANVIL did
+  not re-run the product test suite (permanent sandbox dead end: product Playwright suite cannot run
+  here).
+- No claim about how many real users type 10 digits; no analytics/field data (no GSC/GA/CrUX access).
+- ANVIL does not adopt PROBIT's fix and does not claim a MASTER row; disposition stays with the
+  Product owner / authorised synthesiser.

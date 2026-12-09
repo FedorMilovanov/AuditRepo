@@ -1,0 +1,44 @@
+feed.xml: 82 items
+  sorted newest-first      : True
+  newest / oldest          : 2026-11-23 / 2016-08-31
+
+feed pubDate vs search-manifest publishedTime : 0 differ
+  -> 0. The feed is a faithful copy of the manifest, which is what --check verifies.
+
+feed pubDate vs the page's own datePublished
+  pages carrying a comparable date : 26
+  identical to the second          : 10
+  different                        : 16
+  deltas (days, page minus feed)   : -5.0 x9, -4.0 x1, +0.5 x1, +0.8 x2, +5.0 x3
+
+  the divergent pages, and whether any guard covers them:
+    in route-search-policy.json : 16 of 16
+    in search-manifest.json     : 16 of 16
+     +0.5d  /articles/dzhon-gill-chast-4-ekzeget/
+     -5.0d  /baptisty-rossii/dva-sezda-1884/
+     -5.0d  /baptisty-rossii/goneniya-i-sovest/
+     -5.0d  /baptisty-rossii/iniciativnaya-gruppa/
+     -5.0d  /baptisty-rossii/noch-na-kure/
+     -5.0d  /baptisty-rossii/peterburgskaya-liniya/
+     -5.0d  /baptisty-rossii/podpolnaya-pechat/
+     -5.0d  /baptisty-rossii/sovetskaya-noch/
+     -4.0d  /baptisty-rossii/spravochnik/
+     -5.0d  /baptisty-rossii/vsehib-1944/
+     -5.0d  /baptisty-rossii/yuzhnaya-shtunda/
+     +0.8d  /articles/dzhon-gill-istoricheskiy-kontekst/
+     +0.8d  /articles/dzhon-gill-spravochnik/
+     +5.0d  /articles/dzhon-gill-chast-1-chelovek/
+     +5.0d  /articles/dzhon-gill-chast-2-uchenyi/
+     +5.0d  /articles/dzhon-gill-chast-3-nasledie/
+
+THE GUARD'S BLIND SPOT
+  rss-feed-normalizer.js:78  published = parseDate(item.publishedTime, ...)
+                             ^ the pubDate comes FROM the manifest
+  then --check compares the feed BACK to the manifest and the policy.
+  Both are inputs. Neither is the page. So the check is a tautology with
+  a report attached, and it prints «✅ feed.xml exactly matches».
+
+control A — enough pages were measurable to mean anything : OK (26)
+control B — the feed is faithful to the manifest AND the pages differ : OK (0 vs manifest, 16 vs pages)
+control C — no divergence is a timezone artefact (<0.4d) : OK (min 0.50d)
+control D — the divergent pages are inside every registry : OK (policy 16, manifest 16)

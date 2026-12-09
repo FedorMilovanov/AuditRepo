@@ -1,6 +1,10 @@
 {
   "version": 1,
   "aliases": {
+    "SYS-BIBLE-APP-BROWSER-DIAGNOSTIC-ADJUDICATION": {
+      "status": "retired",
+      "reason": "2026-12-05: Product #2439 exact-head seven workflows PASS; per-message diagnostic arrays, 15/15 controls in each engine, resulting main 3e884f3 exact two-file blob match. See verified/CLOSURE_LEDGER.md."
+    },
     "AGENTS-r321": {
       "status": "informational",
       "reason": "Opaque AGENTS revision self-reference; reverify explicitly says it is not an active bug."
@@ -370,6 +374,22 @@
     "GBS-HEADER-MOBILE-CONTROLS-CLIPPED-OUTSIDE-VIEWPORT": {
       "status": "retired",
       "reason": "2026-10-28: fixed-current with the named injected-header host; native 320/390/768/1280 geometry has zero overlap and full viewport containment. See reverify/2026-10-28-reader-control-outcome-cluster-resulting-main.md."
+    },
+    "SYS-TTS-ORT-PATH-CONTRACT-FALSE-RED": {
+      "status": "retired",
+      "reason": "2026-12-02: fixed-current Product #2429 merged e52ae5a4, exact shell negative controls and hosted TTS workflow green. See verified/CLOSURE_LEDGER.md."
+    },
+    "GBS-GILL-HISTORY-PRINT-TRAILING-BLANK-PAGE": {
+      "status": "retired",
+      "reason": "2026-12-04: 8/8 live A4 profiles at Product 2baeeb80 have nonblank terminal sheet with 157 words, SDG and 7.13% nonwhite raster; existing raster guard retained. See verified/CLOSURE_LEDGER.md."
+    },
+    "GBS-LOT-PRINT-DIAGRAM-MICROTEXT": {
+      "status": "retired",
+      "reason": "2026-12-04: original sub-6pt label improvement addressed by #2399 integrated through #2401; live 8/8 A4 PDFs, 56/56 labels, estimated 7.33pt from Poppler at zoom 3, no label overlap or off-page bounds. See verified/CLOSURE_LEDGER.md."
+    },
+    "SYS-FAQ-COLLAPSED-FOCUS-EXPOSURE": {
+      "status": "retired",
+      "reason": "2026-12-02: 16/16 installed-Chrome profiles on live 090b (42/42 readable no-JS answers, 42/42 initially inert JS answers, Enter/focus 8/8); exact 090b-to-deployed-e1c9 compare contains no FAQ route/runtime changes. No 64/64 theme/motion claim. See verified/CLOSURE_LEDGER.md."
     }
   },
   "ignoredTokens": []

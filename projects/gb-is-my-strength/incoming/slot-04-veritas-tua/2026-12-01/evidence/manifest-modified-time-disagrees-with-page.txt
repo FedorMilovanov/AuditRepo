@@ -1,0 +1,27 @@
+FOUR COPIES OF «WHEN THIS WAS UPDATED»
+  1 JSON-LD dateModified                 : 48 routes
+  2 article:modified_time                : 39 routes
+  3 visible slot=modified                : 10 routes
+  4 search-manifest modifiedTime         : 105 routes
+
+THE SEAMS
+  1 vs 2  head vs head       :  38 comparable,  38 agree
+  1 vs 4  page vs manifest   :  48 comparable,  24 agree,  24 DISAGREE
+  3 vs 4  visible vs manifest:  10 comparable,   0 agree,  10 DISAGREE
+
+DIRECTION: manifest older than the page on 15, newer on 9
+  generatedAt of the manifest : 2026-11-23T21:01:57Z
+  worst lag (manifest behind the page):
+    /baptisty-rossii/peterburgskaya-liniya/                    manifest 2026-06-18  page 2026-08-20  (63 d)
+    /articles/20-antisovetov-pastoru/                          manifest 2026-05-21  page 2026-07-09  (49 d)
+    /articles/hermenevticheskaya-otsenka-hristotsentrichnoy-   manifest 2026-05-21  page 2026-07-09  (49 d)
+    /articles/kod-da-vinchi/                                   manifest 2026-05-21  page 2026-07-09  (49 d)
+    /articles/krajne-li-isporcheno-serdce/                     manifest 2026-06-04  page 2026-07-09  (35 d)
+
+  sitemap normalizer --check : PASSES (exit 0)
+
+control A — the two head copies always agree (honest seam is real) : OK (38/38)
+control B — page vs manifest is a split, not a global impossibility : OK (24/48)
+control C — disagreement is directional and large, not rounding : OK (15 older, worst 63 d)
+control D — the manifest post-dates every page date it disagrees with : OK (2026-11-23T21:01:57Z)
+control E — the sitemap seam really is clean, so it cannot explain this : OK

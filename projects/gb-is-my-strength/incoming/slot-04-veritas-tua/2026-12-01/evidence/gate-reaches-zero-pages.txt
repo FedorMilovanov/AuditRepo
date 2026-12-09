@@ -1,0 +1,44 @@
+THE RULE AND ITS GUARD
+  guard present in source            : True
+  guarded comparisons                : search-title-h1-drift, search-manifest-read-time-drift
+  gate condition                     : legacyIsAuthoritative(profile) === 'authoritative'
+
+  routes classified authoritative    : 0
+  routes NOT authoritative           : 104
+  routes with no profile             : 0
+  -> the two comparisons run on 0 route(s)
+
+IF THE RULE WERE POINTED AT THE PAGES THAT EXIST
+  pages with a comparable h1 and title : 42
+  would fail                            : 10
+    of which a multi-column <h1>        : 5 (layout, not drift)
+    genuine title/h1 divergence         : 5
+
+  of the genuine five, the manifest title equals the page's og:title
+  in 5 of 5 — measured below — so the search index, the social card and
+  the page heading disagree three ways, not two:
+    /articles/kod-da-vinchi/
+      <h1>     : «Код да Винчи»: блестящий триллер или историческая подмена?
+      manifest : «Код да Винчи»: мифы о Марии Магдалине и Никее
+      og:title : «Код да Винчи»: мифы о Марии Магдалине и Никее
+    /nagornaya/chast-2/
+      <h1>     : Как это записывалось
+      manifest : Нагорная проповедь II: синоптическая проблема и богодухновенность
+      og:title : Нагорная проповедь II: синоптическая проблема и богодухновенность
+    /nagornaya/chast-3/
+      <h1>     : Кому это сказано?
+      manifest : Нагорная проповедь: кому она адресована — Церкви или Израилю?
+      og:title : Нагорная проповедь: кому она адресована — Церкви или Израилю?
+    /nagornaya/istochniki/
+      <h1>     : Источники серии
+      manifest : Источники Нагорной проповеди
+      og:title : Источники Нагорной проповеди
+    /nagornaya/nakhodki/
+      <h1>     : Верифицированные находки
+      manifest : Находки Нагорной проповеди
+      og:title : Находки Нагорной проповеди
+
+control A — the guarded rule exists where it is claimed : OK
+control B — the guard is satisfied by nobody, and the file is large : OK (0 of 104)
+control C — the skipped comparison would have something to say, and the structural ones are separated : OK (5 genuine + 5 structural of 42)
+control D — the script prints success while skipping them : OK

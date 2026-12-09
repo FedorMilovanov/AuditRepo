@@ -1,0 +1,42 @@
+CASE 1 — /hard-texts/genesis-6/ states its size four times
+  kicker (literal)                     : «Исследовательская серия · девять частей и два экскурса»
+  counter GENESIS6_SERIES_ITEMS.length : 6
+  counter planned.length               : 5
+  counter GENESIS6_TOTAL_MIN           : present
+
+  items in the array : 6   (parts 4, satellites 2)
+  roman labels       : ['VI', 'VI', 'VI-A', 'VI-B', 'VII', 'VIII', 'IX']
+  tier split         : 4 parts + 2 satellites
+
+  kicker vs data
+    parts claimed : девять   actual: 4
+    excursions    : два   actual: 2
+
+  fourth copy — data/series.json
+    parts      : 6
+    n values   : [6, '6A', '6B', 7, 8, 9]
+    types      : ['int', 'str']
+
+CASE 2 — /baptisty-rossii/ states its size three ways
+  rail     : «9 частей + справочник · живая исследовательская серия»
+  counter  : «обзор · 10 материалов»
+  cards    : Часть 1 .. Часть 10  (10 cards)
+  card 10  : «Справочник»
+  prose    : «Все десять частей»
+
+control A — the array the counter reads holds exactly 6 items : OK
+control B — tier split is 4 parts + 2 satellites : OK
+control C — the kicker names a number no computed counter reproduces : OK
+control D — 6 published + 5 planned = 11, still not «девять» : OK
+control E — series.json mixes types in `n`: [6, '6A', '6B', 7, 8, 9] : OK
+  rail claims 9 частей + справочник
+  reference book is card 10 of 10: True
+
+control F — arithmetic measured: rail=9 частей + справочник, cards=10, reference is a card=True -> consistent=False : OK
+  ^ INCONSISTENT: the rail counts the reference book twice.
+
+VERDICT case 1: the page says «девять частей» and, in the same block, that
+                6 разборов are published and 5 more are planned;
+                the data holds 4 parts and 2 excursions.
+VERDICT case 2: the rail counts the reference book twice — «9 частей + справочник»
+                beside card 10, which is that reference book.

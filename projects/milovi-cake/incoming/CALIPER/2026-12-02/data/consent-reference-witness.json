@@ -1,0 +1,64 @@
+{
+ "schemaVersion": 1,
+ "anchor": "c02678a6 (Milovi_Cake, the SHA live milovicake.ru/release.json reported on 2026-12-02)",
+ "measured": "2026-12-02",
+ "purpose": "Re-verification of CALIPER-MC-04 by explicit enumeration rather than grep totals, plus one live check. The published row was directionally right and quantitatively wrong, and one of its supporting details is refuted.",
+ "enumerated": {
+  "html_files_total": 34,
+  "files_with_consent_reference": 32,
+  "versioned_refs": 1,
+  "unversioned_refs": 31,
+  "note": "34 files include the two search-engine verification stubs (google…html, yandex…html), which carry no scripts at all. So 32 of 32 script-bearing pages load the loader, and 31 of those 32 load it unversioned."
+ },
+ "page_by_page": {
+  "versioned": ["index.html — src=\"/js/consent-analytics.js?v=20261128r01\""],
+  "unversioned": [
+   "404.html", "bento-torty/index.html", "call/index.html", "certificates/index.html",
+   "detskie-torty/index.html", "dostavka-i-oplata/index.html", "gallery/index.html",
+   "meringue-roll/index.html", "o-konditere/index.html", "otzyvy/index.html",
+   "prigorody/_template.html", "prigorody/gatchina/index.html", "prigorody/index.html",
+   "prigorody/kolpino/index.html", "prigorody/krasnoe-selo/index.html", "prigorody/kronshtadt/index.html",
+   "prigorody/kudrovo/index.html", "prigorody/lomonosov/index.html", "prigorody/murino/index.html",
+   "prigorody/pavlovsk/index.html", "prigorody/peterhof/index.html", "prigorody/pushkin/index.html",
+   "prigorody/sestroretsk/index.html", "prigorody/shushary/index.html", "prigorody/tosno/index.html",
+   "prigorody/vsevolozhsk/index.html", "privacy/index.html", "svadebnye-torty/index.html",
+   "tort-na-den-rozhdeniya/index.html", "tort-s-dostavkoy/index.html", "zakazat-tort-spb/index.html"
+  ]
+ },
+
+ "corrections_to_the_published_row": {
+  "was_said": "30/30 pages carry the unversioned tag, and the home page references the same file twice with two URLs.",
+  "measured": {
+   "count": "31 unversioned refs across 31 pages + 1 versioned ref on index.html = 32 pages. Not 30/30.",
+   "double_reference_on_index": "FALSE. index.html contains exactly one consent reference (grep -c 'src=\"/js/consent-analytics.js\"' index.html -> 0; the only src is the ?v=20261128r01 form). The published claim that / references the same file twice is refuted."
+  },
+  "why_this_strengthens_the_finding": "The published version implied a stale tag ALOONGSIDE a correct one on the homepage, i.e. a partial migration. The reality is a clean split: exactly one page was migrated, and 31 were not — including the 404 page, which is what a visitor sees when they land on a dead URL."
+ },
+
+ "the_sharpened_conflict": {
+  "claim": "The codebase's own canonicalisation utilities treat the UNVERSIONED tag as correct, and 31 pages follow that convention — while the row's recommended fix is the opposite.",
+  "evidence": {
+   "scripts/analytics_contract.py:20": "LOADER_TAG = '<script defer src=\"/js/consent-analytics.js\"></script>'  — the unversioned form is the constant used to INJECT the loader",
+   "scripts/analytics_contract.py:187": "text = re.sub(r'</body>', f'  {LOADER_TAG}\\n</body>', ...) — injection writes the unversioned tag",
+   "scripts/release_contract.py:118": "tolerates a versionless consent reference explicitly (`if asset == 'js/consent-analytics.js' and not actual: continue`)",
+   "sw.js:29": "PRECACHE includes '/js/consent-analytics.js?v=20261128r01' — the versioned form",
+   "sw.js:80": "the runtime branch matches url.pathname === '/js/consent-analytics.js' — pathname only, so it catches both forms"
+  },
+  "consequence": "Three artefacts disagree about one file: the contract script says unversioned, the service worker precaches versioned, and one page ships versioned while 31 ship unversioned. The proposed fix ('make it versioned everywhere') cannot be applied without first changing analytics_contract.py, or the contract tooling will re-inject the unversioned tag. The published row did flag that the two contracts must be reconciled in one change — that is the row's strongest sentence and it is confirmed."
+ },
+
+ "live_check": {
+  "url": "https://milovicake.ru/js/consent-analytics.js",
+  "method": "host-side fetch_page (the sandbox has no direct egress to this host)",
+  "result": "Returns the CURRENT loader: consent key milovi_analytics_consent_v1, GA id G-94ZZ5B8YNY, Metrika id 106945185, the gtag consent-default block, the LCP observer, and the label 'Настройки конфиденциальности'.",
+  "interpretation": "So the unversioned URL is NOT serving a stale artefact today. The runtime consequence is benign, exactly as the published row said — this check confirms rather than contradicts it.",
+  "limit": "fetch_page cannot show response headers from a caching intermediary, so this does not prove every edge/cache would behave the same. What it does refute is the stronger worry that the unversioned URL is already pinned to an old build."
+ },
+
+ "verdict": {
+  "row_stands": true,
+  "class": "SYSTEM ROOT on the verification layer — unchanged",
+  "still_benign_at_runtime": true,
+  "what_changed": "The count is 31 pages, not 30/30; the 'referenced twice on /' detail is refuted; and the conflict is now located precisely in three artefacts that must be reconciled before the stated fix can be applied at all."
+ }
+}

@@ -1,0 +1,46 @@
+page heads publishing wordCount inside JSON-LD : 5
+  nagornaya/chast-1/NagornayaChast1PageHead.astro            3177
+  nagornaya/chast-2/NagornayaChast2PageHead.astro            2114
+  nagornaya/chast-3/NagornayaChast3PageHead.astro            2413
+  nagornaya/chast-4/NagornayaChast4PageHead.astro            8094
+  nagornaya/chast-5/NagornayaChast5PageHead.astro            5052
+
+page                                                      jsonld  delivered  ratio
+nagornaya/chast-4/NagornayaChast4PageHead.astro             8094       5223   1.55  <--
+nagornaya/chast-2/NagornayaChast2PageHead.astro             2114       2094   1.01
+nagornaya/chast-1/NagornayaChast1PageHead.astro             3177       3220   0.99
+nagornaya/chast-3/NagornayaChast3PageHead.astro             2413       2462   0.98
+nagornaya/chast-5/NagornayaChast5PageHead.astro             5052       5224   0.97
+
+the over-claiming page, in detail:
+  JSON-LD wordCount          : 8094
+  section components (body)  : 5223
+  MainShell (chrome + intro) : 5275
+  sum of all components      : 10498
+  ratio to delivered prose   : 1.55x
+  the published number is not reachable from any part of the page
+
+  readingTime declared       : 25
+  its own prose / 180        : 30 мин  (0.83x — within tolerance, in the opposite direction)
+
+  introduced by: 975e6be43 2026-06-23 [LANE lane/visual-fix-nagornaya-native-2026-06-23] refactor(nagornaya): 100% native — all 9 routes visual diff 0.000%
+  in that commit's diff the line is a pure addition (+), and the legacy
+  document it replaced carried the same number — carried in, not measured.
+
+control A — both kinds present                 : OK (4 agree, 1 disagree)
+control B — not every page is wrong            : OK (1 of 5)
+control C — the finding is the one we are for   : OK (chast-4 at 1.55x)
+
+section components that no file imports (per Nagornaya part):
+  chast-1: 12 section files, 7 imported by nothing — SectionIII, SectionIV, SectionIX, SectionQuiz, SectionSummary, SectionVIII, SectionX
+  chast-2: 12 section files, 7 imported by nothing — SectionIII, SectionIV, SectionIX, SectionQuiz, SectionSummary, SectionVIII, SectionX
+  chast-3: 12 section files, 7 imported by nothing — SectionIII, SectionIV, SectionIX, SectionQuiz, SectionSummary, SectionVIII, SectionX
+  chast-4: 15 section files, 7 imported by nothing — SectionIII, SectionIV, SectionIX, SectionQuiz, SectionSummary, SectionVIII, SectionXIII
+  chast-5: 12 section files, 7 imported by nothing — SectionIII, SectionIV, SectionIX, SectionQuiz, SectionSummary, SectionVIII, SectionX
+
+  every part orphans exactly seven      : YES
+  names common to all five parts        : 6 of 7
+  chast-4 unique to it                  : ['SectionXIII']
+  the other four share                  : ['SectionIII', 'SectionIV', 'SectionIX'] …
+  total orphaned section components     : 35
+control D — orphan pattern is systematic, not one stray file : OK

@@ -1,0 +1,31 @@
+== PARSER CONTROL (synthetic workflow, §AA) ==
+   control workflow: 3 blocks, 3 piping, 1 unsafe -> PARSER OK
+
+== ARM A: how far the pipe problem reaches ==
+   run: blocks parsed                    : 747
+   blocks piping into tee/cat/grep/...   : 94
+   of those WITHOUT pipefail             : 1
+      tts-reader-polish.yml            line 87   shell=None
+
+   for scale, the same scan over ALL 86 workflow files:
+   → 93 of 94 piped blocks carry pipefail and are therefore honest.
+
+== ARM B/C: run the real block against a deliberately broken worker ==
+   copy verified: 3930 tracked files present, 3921 copied files byte-identical
+   preconditions on the faithful copy: stress exit 0, ort exit 0
+   after the mutation           : stress exit 0, ort exit 1
+   A (the block as written, no pipefail): exit 0 | ORT failure text present: True
+      last line: Node.js v22.22.3
+   C (same tree, pipefail added)        : exit 1 | ORT failure text present: True
+      last line: Node.js v22.22.3
+
+   A alone: the ORT contract is red and the step still exits 0.
+   C alone: the same tree with pipefail exits 1 — and because the mutation
+     left the stress contract green, the failing line is the ORT contract.
+
+VERDICT: the step reports SUCCESS while a contract inside it reports FAILURE.
+  The shell returns the status of tee. pipefail is the missing control,
+  and the Product's own comment in the ORT contract already says so.
+
+CENSUS MATCHES: expected [('tts-reader-polish.yml', 87)] / 94 pipes, measured [('tts-reader-polish.yml', 87)] / 94.
+

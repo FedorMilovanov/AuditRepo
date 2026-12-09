@@ -1,0 +1,38 @@
+MAP ROUTES AND WHAT EACH route.json DECLARES
+slug           hub       idx    sm     llms   pf     | inSm  llms   man   noindex
+------------------------------------------------------------------------------------------------
+avraam         featured  True   True   False  True   | True  True   True  False  
+early-church   withheld  False  False  False  False  | False False  False True   
+ishod          withheld  True   True   False  True   | True  True   True  False  
+maccabim       withheld  False  False  False  False  | False False  False True   
+melachim       withheld  False  False  False  False  | False False  False True   
+nachalo        withheld  False  False  False  False  | False False  False None   
+pavel          withheld  False  False  False  False  | False False  False True   
+revelation     withheld  False  False  False  False  | False False  False True   
+shoftim        withheld  False  False  False  False  | False False  False True   
+shvatim        withheld  False  False  False  False  | False False  False True   
+yeshua         withheld  False  False  False  False  | False False  False True   
+
+DECLARATIONS CONTRADICTED BY THE TREE: 2
+  avraam         llms       route.json says False  the site does True
+  ishod          llms       route.json says False  the site does True
+
+THE SELF-CONTRADICTING ONE
+  /karty/ishod/route.json publication: {"status": "ready", "indexable": true, "sitemap": true, "llms": false, "pagefind": true, "hub": "withheld"}
+  hub=withheld, yet: indexable=True, in sitemap=True, in llms.txt=True, in search manifest=True, page carries noindex=False
+  «withheld» is the key the shared template reads:
+    KartyHoldingPage.astro throws unless publication.hub === 'withheld'
+    and hard-codes <meta name="robots" content="noindex, follow">
+  ishod does not use that template — it renders a full, indexable map.
+
+WHO READS publication.*
+  scripts that mention it: check-data-consistency.js, build-indexnow-urls.js,
+  atlas-gate.js, atlas-inventory.js, and the visual-parity audits.
+  check-data-consistency.js parses route.json and exits 0 — it compares
+  readTime against readingTime and series titles against series titles;
+  it never asks a route.json whether its own flags are true of the site.
+
+control A — the contradiction set is exactly the measured two : OK (2)
+control B — ishod is withheld and wholly public at once: OK
+control C — the other withheld routes agree with their flag : OK (8 of 8 withheld-with-page routes are noindex)
+control D — the policy registry sides with indexable, not with withheld : OK (indexPolicy=index)

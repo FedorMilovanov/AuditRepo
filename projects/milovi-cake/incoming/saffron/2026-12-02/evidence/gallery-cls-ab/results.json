@@ -1,0 +1,213 @@
+{
+  "cdn-blocked": {
+    "console": [
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED"
+    ],
+    "errors": [],
+    "requests": [],
+    "cards": 44,
+    "lightbox": {
+      "root": true,
+      "slides": 44,
+      "active": 1,
+      "activeVisible": {
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "w": 319.796875,
+        "h": 502
+      },
+      "inactiveVisible": {
+        "display": "none",
+        "w": 0,
+        "h": 0
+      },
+      "bodyPosition": "fixed",
+      "title": "Шоколадный торт с фигурками животных",
+      "imgLoaded": {
+        "complete": true,
+        "nw": 1024,
+        "src": "http://127.0.0.1:8080/img/gallery/gallery-01-hd.avif"
+      },
+      "focus": "lbClose",
+      "swiper": false,
+      "stateSwiper": false
+    },
+    "afterNext": {
+      "active": "02 / 44",
+      "idx": 1,
+      "title": "Видео: 3D-торт «Книги»"
+    },
+    "afterKeyLeft": {
+      "active": "01 / 44",
+      "idx": 0
+    },
+    "afterEscape": {
+      "root": false,
+      "bodyPosition": "",
+      "scrollY": 0,
+      "focus": "BUTTON.card col-span-2 row-span-2 is-loaded"
+    },
+    "finalErrors": []
+  },
+  "css-blocked-js-late": {
+    "console": [
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+    ],
+    "errors": [],
+    "requests": [],
+    "cards": 44,
+    "lightbox": {
+      "root": true,
+      "slides": 44,
+      "active": 1,
+      "activeVisible": {
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "w": 319.796875,
+        "h": 502
+      },
+      "inactiveVisible": {
+        "display": "none",
+        "w": 0,
+        "h": 0
+      },
+      "bodyPosition": "fixed",
+      "title": "Шоколадный торт с фигурками животных",
+      "imgLoaded": {
+        "complete": true,
+        "nw": 1024,
+        "src": "http://127.0.0.1:8080/img/gallery/gallery-01-hd.avif"
+      },
+      "focus": "lbClose",
+      "swiper": false,
+      "stateSwiper": false
+    },
+    "afterNext": {
+      "active": "02 / 44",
+      "idx": 1,
+      "title": "Видео: 3D-торт «Книги»"
+    },
+    "afterKeyLeft": {
+      "active": "01 / 44",
+      "idx": 0
+    },
+    "afterEscape": {
+      "root": false,
+      "bodyPosition": "",
+      "scrollY": 0,
+      "focus": "BUTTON.card col-span-2 row-span-2 is-loaded"
+    },
+    "finalErrors": []
+  },
+  "js-blocked-css-ok": {
+    "console": [
+      "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED"
+    ],
+    "errors": [],
+    "requests": [],
+    "cards": 44,
+    "lightbox": {
+      "root": true,
+      "slides": 44,
+      "active": 1,
+      "activeVisible": {
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "w": 319.796875,
+        "h": 502
+      },
+      "inactiveVisible": {
+        "display": "none",
+        "w": 0,
+        "h": 0
+      },
+      "bodyPosition": "fixed",
+      "title": "Шоколадный торт с фигурками животных",
+      "imgLoaded": {
+        "complete": true,
+        "nw": 1024,
+        "src": "http://127.0.0.1:8080/img/gallery/gallery-01-hd.avif"
+      },
+      "focus": "lbClose",
+      "swiper": false,
+      "stateSwiper": false
+    },
+    "afterNext": {
+      "active": "02 / 44",
+      "idx": 1,
+      "title": "Видео: 3D-торт «Книги»"
+    },
+    "afterKeyLeft": {
+      "active": "01 / 44",
+      "idx": 0
+    },
+    "afterEscape": {
+      "root": false,
+      "bodyPosition": "",
+      "scrollY": 0,
+      "focus": "BUTTON.card col-span-2 row-span-2 is-loaded"
+    },
+    "finalErrors": []
+  },
+  "all-ok": {
+    "console": [
+      "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+      "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+      "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+    ],
+    "errors": [],
+    "requests": [],
+    "cards": 44,
+    "lightbox": {
+      "root": true,
+      "slides": 44,
+      "active": 1,
+      "activeVisible": {
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "w": 319.796875,
+        "h": 502
+      },
+      "inactiveVisible": {
+        "display": "none",
+        "w": 0,
+        "h": 0
+      },
+      "bodyPosition": "fixed",
+      "title": "Шоколадный торт с фигурками животных",
+      "imgLoaded": {
+        "complete": true,
+        "nw": 1024,
+        "src": "http://127.0.0.1:8080/img/gallery/gallery-01-hd.avif"
+      },
+      "focus": "lbClose",
+      "swiper": false,
+      "stateSwiper": false
+    },
+    "afterNext": {
+      "active": "02 / 44",
+      "idx": 1,
+      "title": "Видео: 3D-торт «Книги»"
+    },
+    "afterKeyLeft": {
+      "active": "01 / 44",
+      "idx": 0
+    },
+    "afterEscape": {
+      "root": false,
+      "bodyPosition": "",
+      "scrollY": 0,
+      "focus": "BUTTON.card col-span-2 row-span-2 is-loaded"
+    },
+    "finalErrors": []
+  }
+}

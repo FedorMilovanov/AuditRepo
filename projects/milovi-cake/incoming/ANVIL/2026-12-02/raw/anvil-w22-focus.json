@@ -1,0 +1,122 @@
+{
+ "probe": "wave22-focus",
+ "base": "http://localhost:8080",
+ "vp": "390x844",
+ "page": "/",
+ "rows": [],
+ "focusables": {
+  "count": 4,
+  "items": [
+   {
+    "tag": "div",
+    "cls": "calc-result-collapsed",
+    "id": "calcCollapsedBar",
+    "tabindex": "0",
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": "1",
+    "pe": "none",
+    "inert": false,
+    "rect": [
+     12,
+     823,
+     366,
+     94
+    ],
+    "checkVisibility": true,
+    "inViewport": true
+   },
+   {
+    "tag": "section",
+    "cls": "calc-result-expandable",
+    "id": "calcExpandable",
+    "tabindex": "0",
+    "display": "block",
+    "visibility": "hidden",
+    "opacity": "1",
+    "pe": "none",
+    "inert": false,
+    "rect": [
+     12,
+     917,
+     366,
+     0
+    ],
+    "checkVisibility": false,
+    "inViewport": false
+   },
+   {
+    "tag": "button",
+    "cls": "calc-add-btn",
+    "id": "",
+    "tabindex": null,
+    "display": "flex",
+    "visibility": "hidden",
+    "opacity": "1",
+    "pe": "none",
+    "inert": false,
+    "rect": [
+     30,
+     949,
+     266,
+     50
+    ],
+    "checkVisibility": false,
+    "inViewport": false
+   },
+   {
+    "tag": "button",
+    "cls": "calc-open-cart-btn",
+    "id": "calcOpenCartBtn",
+    "tabindex": null,
+    "display": "flex",
+    "visibility": "hidden",
+    "opacity": "1",
+    "pe": "none",
+    "inert": false,
+    "rect": [
+     308,
+     948,
+     52,
+     52
+    ],
+    "checkVisibility": false,
+    "inViewport": false
+   }
+  ],
+  "colInert": false,
+  "colAriaHidden": null,
+  "colPE": "none",
+  "colVis": "visible",
+  "colDisplay": "block"
+ },
+ "focusTest": {
+  "focusedOn": "div.calc-result-collapsed",
+  "activeIsIt": true,
+  "beforeShown": false,
+  "afterShown": true,
+  "afterIdle": false,
+  "afterPE": "none"
+ },
+ "focusTestSettled": {
+  "shown": true,
+  "idle": false,
+  "out": true,
+  "pe": "none",
+  "active": "div.calc-result-collapsed"
+ },
+ "tab": {
+  "presses": 110,
+  "inside": true,
+  "sample": [
+   "25:button.slide-btn",
+   "50:button.dot",
+   "75:a.vtile",
+   "100:button.calc-opt"
+  ],
+  "finalActive": "div.calc-result-collapsed#calcCollapsedBar",
+  "dockShown": true,
+  "scrollY": 4285
+ },
+ "totalFocusables": 301
+}
