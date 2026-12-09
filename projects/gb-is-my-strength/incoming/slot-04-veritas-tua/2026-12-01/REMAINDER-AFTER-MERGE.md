@@ -19,21 +19,30 @@ are not**, and neither are the four gates or their witnesses. The delivered
 DELIVERY says `89 PASS (gates 27…87)`; this branch says `93 PASS (27…91)` with one
 failure kept deliberately red.
 
-## 2. Why I cannot publish this branch as it stands
+## 2. CORRECTED — merging this branch destroys nothing
 
-`git diff --name-status origin/main..HEAD` reports **126 deletions** that are
-not mine:
+**An earlier version of this section said merging would delete 126 files of
+`arena-slot5-supermax`. That was wrong and the blocker did not exist.**
+
+`git diff --name-status origin/main..HEAD` does print 126 `D` lines, but a
+two-dot diff reports *what this branch lacks relative to main*, not *what a merge
+would remove*. Checked properly with `git merge-tree --write-tree HEAD origin/main`
+(no working tree, no branch created):
 
 ```
-D  projects/gb-is-my-strength/incoming/arena-slot5-supermax/2026-12-01/…
+exit 1 — one conflict:
+  projects/gb-is-my-strength/WORK_QUEUE.md
+merge result contains all 9 files under incoming/arena-slot5-supermax/2026-12-01/
 ```
 
-That package entered `main` through **PR #710**
-(`fc97dff`, integration/auditrepo-slot5-historical-20261209) *after* this branch
-had forked. My commits never deleted it — `git log --diff-filter=D 087f5319..HEAD`
-is empty — the directory simply never existed in this history. Merging this
-branch as-is would delete another agent's work. That is the blocker, and it is
-mine to prevent, not another writer's to discover.
+One content conflict, in the one file both sides append to by design, and every
+file of the other package survives. Option 1 below — rebase onto current main —
+was always available.
+
+The rest of this section is kept because the *reason* the numbers looked alarming
+is worth recording: `git log --diff-filter=D 087f5319..HEAD` really is empty, the
+directory really never existed in this history, and the two-dot diff really does
+look exactly like a deletion. It is the interpretation that was wrong.
 
 ## 3. What is actually owed
 
