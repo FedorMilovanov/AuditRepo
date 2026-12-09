@@ -1,16 +1,16 @@
 # Север-Глас — W61 historical intake
 
-Exact source `arena/d56864b7-auditrepo` at `7479446de282df2c046843d444449ee492f8d2f5` (2026-12-01). All 25 text files screened for common secrets/private locators, 36 unique PNGs viewed for obvious non-public data (whole-page previews are scaled, not full-resolution pixel or accessibility certification). Original files are retained unchanged; historical full-page captures have blank/truncated regions and cannot certify a complete render. 61 original blobs are admitted here, two identical duplicate paths are resolved to existing canonical owners below, and two artifacts remain in the untouched donor. This is dated historical evidence only, not current Product acceptance, new MASTER rows or authority to implement changes. The screening is bounded, not exhaustive privacy, security or rights certification.
+Exact source `arena/d56864b7-auditrepo` at `7479446de282df2c046843d444449ee492f8d2f5` (2026-12-01). All 25 text files screened for common secrets/private locators, 37 unique PNGs viewed for obvious non-public data (whole-page previews are scaled, not full-resolution pixel or accessibility certification). Original files are retained unchanged; historical full-page captures have blank/truncated regions and cannot certify a complete render. 63 original blobs are admitted here, and two identical duplicate paths are resolved to existing canonical owners below. No originals remain excluded from this intake. This is dated historical evidence only, not current Product acceptance, new MASTER rows or authority to implement changes. The screening is bounded, not exhaustive privacy, security or rights certification.
 
 ## Byte-identical duplicate paths (no second binary copy)
 - `evidence/screenshots/gill-context-dark-390x844-table-2.png` → [evidence/screenshots-dark/gill-context-dark-390x844-table-2.png](evidence/screenshots-dark/gill-context-dark-390x844-table-2.png), blob `a83ebf12f06fd1d60733a6e2b71e78d505697d11`, 268262 bytes.
 - `evidence/screenshots/nagornaya-chast-1-dark-390x844-table-1.png` → [evidence/screenshots-dark/nagornaya-chast-1-dark-390x844-table-1.png](evidence/screenshots-dark/nagornaya-chast-1-dark-390x844-table-1.png), blob `34c6b34f0672edafd71025d6a2b104bbb0ba226f`, 177930 bytes.
 
-## Not admitted yet — original source ref retained
-- `evidence/gill-context-print-a4.pdf` — blob `a3c5dbb660c2410041a4d78e6b6fc56d6f97006a`, 8071298 bytes, SHA-256 `99a1380aaadc6c25a7ffdcbbd6786ad08edf52f49862c80c457d6c219360187b`. Historical text counterpart screened; binary header and raw metadata checked, but page rendering unavailable.
-- `evidence/screenshots/gill-whole-page/gill-context-light-1440x900-whole-page.png` — blob `693396a2964ca2c48e05c7a6e6a941a6f2cedfbe`, 4162180 bytes, SHA-256 `970420e920297f6d86bd34e463fe76600cda98a9622a103f642ff468557f361b`. Binary fetched and hashed; visual display failed at tool transport size.
-
-Do not delete the source ref while either artifact is not canonically preserved. The exact donor tree contains the original paths and all unchanged files. The five admitted artifacts above 2 MiB have adjacent SHA-256 manifests.
+## W27 — previously deferred artifacts admitted (2026-12-09)
+- Both exact donor objects were downloaded without mutation, and their SHA-256 and byte lengths matched the prior index.
+- PDF: Poppler rendered all 29 A4 pages; all pages reviewed in reduced grayscale contact sheets. Extracted text (55,908 characters, 29 page breaks) screened for six common credential/private-locator patterns with zero matches; metadata indicates no encryption or JavaScript. No claim of exhaustive privacy, rights or current print-quality certification.
+- PNG: 1440 × 29502 pixels, decoded and six vertical sections viewed at reduced resolution. Pixel histogram confirmed the blank tail from y=17000 (approximately 42% of total height); the historical capture does not establish a complete page render. No claim of full-resolution privacy or current Product acceptance.
+- Both originals preserved byte-for-byte; seven admitted artifacts above 2 MiB now have adjacent SHA-256 manifests. Source ref retention and cleanup remain subject to exact merged-main verification.
 
 ## Original admitted blobs
 - `REPORT.md` — `4590c83d79237164548cc44f10256bdf556ee630`, 11719 bytes, `100644`
@@ -74,3 +74,5 @@ Do not delete the source ref while either artifact is not canonically preserved.
 - `evidence/table-source-output-manual-check.json` — `08df1749ee5c92394e9c093c3447b6da4c7237fa`, 35548 bytes, `100644`
 - `evidence/table-source-output-manual-check.mjs` — `0bef134eb12addb9a243b0eae0545878837af1e4`, 23306 bytes, `100644`
 - `evidence/w61-followup-review.md` — `7966db19656b40340565703250f46760486f9513`, 7614 bytes, `100644`
+- `evidence/gill-context-print-a4.pdf` — `a3c5dbb660c2410041a4d78e6b6fc56d6f97006a`, 8071298 bytes, `100644`
+- `evidence/screenshots/gill-whole-page/gill-context-light-1440x900-whole-page.png` — `693396a2964ca2c48e05c7a6e6a941a6f2cedfbe`, 4162180 bytes, `100644`
