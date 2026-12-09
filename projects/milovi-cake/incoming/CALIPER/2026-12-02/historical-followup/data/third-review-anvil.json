@@ -1,0 +1,36 @@
+{
+ "what_this_is": "Third independent review of these rows, after cinnabar. ANVIL wave 18 (projects/milovi-cake/incoming/ANVIL/2026-12-02/) reviewed MC-02, MC-03, MC-04 and MC-06 at anchor 025b9b24. Recorded here because it both confirms my measurements and corrects my scope, attribution, census and test-census sentences.",
+ "reproduced_to_the_unit": {
+  "status": "confirmed - all numbers reproduce on ANVIL's side",
+  "MC-06": "wheel +500, PageDown +738, scrollBy +500, html hidden/auto, body overflow-y hidden, scrollingElement HTML, doc height 14374. Plus: Space +738 (a third input modality I never tested), and every wheel event is cancelable:false with no wheel/touchmove handler in consent-analytics.js - so no script could have blocked it. That closes my 'propagation rule, not a script bug' argument from the other side.",
+  "MC-03": "my fourteen per-city counts reproduce exactly (4/7/4/4/7/4/7/4/4/4/4/4/7/4)."
+ },
+ "my_errors_that_ANVIL_found": {
+  "1_scope": "MC-06 is 26 of 30 built navigable pages, not 'every page that loads the loader'. The lock HOLDS on 4 pages (/call/, /certificates/, /gallery/, /meringue-roll/) - the only built pages linking neither style.css nor mc-2026.css, so html computes visible/visible and my rule lets the lock work. It holds by accident of their stylesheet set.",
+  "2_attribution": "On the page in my own reproduction steps (/svadebnye-torty/) the rule does NOT come from css/v20-fixes.css:558. That page does not link v20-fixes.css at all; ensureUiAssets() (:47) returns early when the link is present and otherwise injects style#milovi-consent-fallback (:60), which contains body.mc-consent-open{overflow:hidden}. Patching v20-fixes.css:558 alone would leave 11 of 30 pages unchanged, including my own repro page. VERIFIED MYSELF (CSSOM attribution at 025b9b2: /svadebnye-torty/ -> owner 'milovi-consent-fallback'; /prigorody/gatchina/ -> owner 'v20-fixes.css').",
+  "3_second_suppressor": "'Do not remove html{overflow-x:hidden}' is right but incomplete. There are two suppressors: css/style.css:1 html{overflow-x:hidden} (26 pages, computed hidden) and css/mc-2026.css:620 html,body{overflow-x:clip} inside @supports (16 pages, computed clip; later in link order, equal specificity, neither !important, so clip wins). On the 16 group-B pages removing my named declaration changes NOTHING. VERIFIED MYSELF: /prigorody/gatchina/ computes html overflowX 'clip', not 'hidden'.",
+  "4_census_sentence": "I wrote that '30 was never one of the measured numbers'. It is: 30 = built, navigable, loader-bearing pages - the only set a browser census can iterate. The populations are 34 source html, 32 source loader-bearing, 33 built html, 31 built loader-bearing, 30 built navigable, 29 sitemap entries. 32 and 30 differ by exactly 404.html (built, not navigable) and prigorody/_template.html (source, never built - build_pages_artifact.py:62 PRIGORODY_SOURCE_ONLY). Static claims belong to 32; rendered claims belong to 30. VERIFIED MYSELF: 34 / 32 / 404.html carries the loader / _template.html is in PRIGORODY_SOURCE_ONLY.",
+  "5_test_census": "'all 24 spec files' is right for tests/*.spec.js but recursively there are 26 plus 23 test_*.py contracts. And the suite DOES own the pattern in three specs for other components (cart-accessibility.spec.js:356 toBeCloseTo(scrollBefore,0), :1114, video-posters.spec.js:921) - so the consent gap is a coverage omission, not a missing technique. My conclusion stands; the stronger form is theirs.",
+  "6_the_class_is_not_dead": "It has a second, working consumer: v20-fixes.css:606-607 hides the nav on 17 pages. So my withdrawn html.mc-consent-open proposal was doubly wrong - inert as a lock AND it would break nav hiding if the class moved off body.",
+  "7_a_fix_already_exists": "js/main.js:1182-1204 already implements exactly the fix I proposed (refcounted, locks documentElement, restores with scrollTo). But main.js loads on 16/30 pages, so window.lockBody is undefined on 14 - including my repro page."
+ },
+ "disagreements_between_the_two_reviewers_that_I_can_settle_myself": {
+  "MC-04_cinnabar_rejected_ANVIL_upheld": {
+   "cinnabar": "rejected_as_current_defect - the build versions all 31 references to ?jsh=..., artifact HTML and sw agree, minify --verify passes.",
+   "ANVIL": "the versioning claim is right (31/31 built loader refs carry ?jsh=1584dd76c682, on / it is ?v=20261128r01&jsh=...) but sw.js precaches SOURCE-form URLs, none of its three caches.match() sites passes ignoreSearch, so 14 of 200 asset URLs match only by pathname = 665075 B double-downloaded inside the first-visit window. So 'benign at runtime' is false.",
+   "what_I_can_verify_myself": "I cannot run the minifier here (no node_modules). What I CAN add is the mechanism neither of them named, and it points the same way as ANVIL: transformSw (:137) only rewrites precache URLs that ALREADY carry a query string, and addContentVersion (:52-62) APPENDS a second param rather than replacing the first - so the built sw.js still contains ?v=20261128r01&jsh=... . The shipped sw.js already contains a duplicate: '/js/consent-analytics.js?v=20261128r01' AND a bare '/js/consent-analytics.js'. The bare one is INVISIBLE to the guard regex, which requires a query string, so occurrences[name] counts 1 and the 'exactly one precache entry' guarantee passes while two entries exist.",
+   "net": "MC-04 stays WITHDRAWN as I classified it - the invariant is enforced in the artifact - and cinnabar is right about the versioning. But ANVIL is right that the row's 'benign at runtime' half is unproven, and the duplicate-entry defect I just described is a separate, narrower issue neither reviewer reported. I am not re-opening MC-04; I am noting that my withdrawal was correct for the reason I gave and that a different defect sits underneath it."
+  }
+ },
+ "what_none_of_us_has_done": {
+  "touch_scrolling": "not measured by anyone (headless wheel and keyboard only); touch-action computes to auto on html and the 16 group-B pages carry overscroll-behavior-y:none, so finger and wheel may diverge there.",
+  "MC-05": "not adjudicated by ANVIL.",
+  "school_aria_modal_inversion": "out of ANVIL's reach. On the Cake side #mc-consent-dialog carries role=dialog and aria-modal=true on 30/30 pages."
+ },
+ "evidence_ledger_after_three_reviews": {
+  "proven_defect": "13 rows. MC-06's mechanism and numbers are now triple-confirmed; its scope is 26/30, not 'all'.",
+  "experimentally_verified_fix": "MC-03 (60 replacements -> 0), MC-06 - but ANVIL's variant (d) is better than mine: keep the class on body, mirror it onto html, add html.mc-consent-open{overflow:hidden} in BOTH delivery paths. It needs no scroll restore and works on all four configurations. Mine (b) works but jumps the page to the top.",
+  "independent_verification": "NOW SUBSTANTIAL: cinnabar plus ANVIL, two independent packages, both at 025b9b24. MC-01 corroborated; MC-02 mechanism corroborated with corrected numbers; MC-03 confirmed to the unit; MC-04 disputed between them and settled only in part; MC-06 triple-confirmed with scope corrected.",
+  "actually_deployed_fix": "still nothing."
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "what_this_is": "ANVIL's wave-19 comment to CINNABAR (comment-on-CINNABAR-six-rows-and-the-orphan-shell-cause.md section 7) identifies one adoption split in the Cake build that four independently filed rows sit on top of - two of them mine (MC-05, MC-06). Verified here because it changes the recommended shape of the repair: not per-row patches but one shell contract.",
+ "the_split": {
+  "pages_loading_neither_style_css_nor_mc_2026_css": 5,
+  "list": [
+   "/404.html",
+   "/call/",
+   "/certificates/",
+   "/gallery/",
+   "/meringue-roll/"
+  ],
+  "pages_with_no_main": 4,
+  "no_main_list": [
+   "/404.html",
+   "/call/",
+   "/certificates/",
+   "/gallery/ has one",
+   "/meringue-roll/"
+  ],
+  "tap_min_resolution": {
+   "declared_at": "css/mc-2026.css:35",
+   "resolves_on": 16,
+   "undefined_on": 15,
+   "note": "the 16 are exactly the pages that load mc-2026.css; /meringue-roll/ is one of the 15"
+  }
+ },
+ "verified_by_me": "YES: a glob over every .html except _site, the two verification stubs and _template, resolving each href to a basename, gives exactly 5 pages linking neither sheet - 404.html, call/, certificates/, gallery/, meringue-roll/. And exactly 16 pages link mc-2026.css. My first pass used 'grep -c style\\.css|mc-2026\\.css' which returned 3 for /meringue-roll/ on substring matches inside other URLs; the basename resolution is the correct method and I am recording the false reading rather than hiding it.",
+ "why_my_two_rows_sit_on_it": {
+  "MC-06": "the only navigable pages where the consent scroll lock actually HOLDS are in this set - they link neither sheet, so html computes visible/visible and body{overflow:hidden} propagates. That is ANVIL's group C from wave 18, and it is the same five pages minus 404.",
+  "MC-05": "the FAQ row with no minimum height is on /meringue-roll/, one of these pages, and --tap-min - the token that would supply the minimum - is declared in a sheet that page never loads. So the row's own suggested fix (mine) pointed at a file not on the route.",
+  "plus_two_rows_that_are_not_mine": "CINNABAR's landmark row (4 of the 5 routes) and its light-contrast row (all three light-theme owners; /call/ is its only fully resolved contrast run)."
+ },
+ "what_this_changes_for_the_owner": "One shell contract - bring the five pages onto the shared shell, or extract the invariants (main, theme tokens, tap-target floor, lock delivery) into something every page loads - closes four independently filed rows and prevents the next one. Per-row patches to the cited sheets would leave the pages on this split untouched, which is exactly the error both my fix directions made.",
+ "the_boundary_ANVIL_states_and_I_repeat": "This is a correlation computed from sheet links, <main> presence and token resolution - not proof of a single authoring decision. /gallery/ shows the set is not perfectly closed: an orphan shell that nonetheless has a <main>.",
+ "a_method_note_that_applies_to_my_own_earlier_work": "ANVIL dissolved 29 phantom WCAG 2.5.8 candidates on this site because closed overlays keep their layout (.lightbox display:flex opacity:0, .mobile-menu visibility:hidden at full height). A rect-only target census reports violations that no user can reach. The predicate is hittability, not geometry - the same discipline that made my own 'grep the sheets' reading wrong above.",
+ "independent_verification": "ANVIL's numbers, my independent recomputation of the sheet census; the four-row correlation is ANVIL's argument, verified structurally but not proven as one authoring decision."
+}
