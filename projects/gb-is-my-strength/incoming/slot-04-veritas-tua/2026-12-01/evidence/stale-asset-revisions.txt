@@ -1,0 +1,53 @@
+asset references examined (file exists) : 34
+references whose ?v= != md5(file)[:8]   : 22
+assets referenced but absent from tree  : 0
+
+asset                                    page says  file is   
+css/command-palette.css                  c174cedb   3b88813f  
+css/floating-cluster.css                 d26d83c2   7e3c5bdf  
+css/home.css                             a4c21e0e   4a2fa9a3  
+css/mobile-hotfix.css                    a6a3187a   9cfd6aee  
+css/nagornaya-mobile-toc.css             30051b58   623e0845  
+css/reader-preferences.css               2b0b76ce   7fcac21b  
+css/site.css                             e3f745d1   a0716ec7  
+fonts/fonts.css                          864cc57a   14332eea  
+js/bookmark-engine.js                    fba4e559   e7d193e0  
+js/enhancements.js                       cbbdb283   07ee6d29  
+js/floating-cluster-controller.js        7b33c8e6   bd9587e5  
+js/glossary.js                           535493ed   8c2537f0  
+js/highlights.js                         25484760   e0a64b68  
+js/nagornaya-bar-extras.js               3c7e0bdd   0d09c638  
+js/nagornaya-mobile-toc.js               649d9217   b4714592  
+js/reader-preferences-head.js            2db7a79e   41ac60a6  
+js/reader-preferences.js                 63b588b5   f7880f37  
+js/search.js                             78e5fd29   56b2882d  
+js/site-utils.js                         30ed46cf   1d1c72c3  
+js/site.js                               8009e039   a505847b  
+js/sw-register.js                        3fbabcf1   921dd6a2  
+nagornaya/tw.min.css                     2670414e   bee34e73  
+
+sources of a revision:
+  src/lib/asset-version.js entries        : 43
+  of those, equal to md5(file)[:8]        : 43
+  assets declared in BOTH places          : 23
+  where declaration and page DIFFER       : 11
+  -> asset-version.js matches the bytes; the shipped pages do not.
+
+per-file: 1 file(s) fully current, 0 fully stale, 20 mixed
+  articles/20-antisovetov-pastoru/index.html             stale=18 current=1
+  articles/dzhon-gill-chast-1-chelovek/index.html        stale=18 current=1
+  articles/dzhon-gill-chast-2-uchenyi/index.html         stale=18 current=1
+  articles/dzhon-gill-chast-3-nasledie/index.html        stale=18 current=1
+  the fully-current file is 404.html — it is not in the protected set, which is why it gets rewritten.
+
+tracked HTML that is astro-owned (never delivered): 19
+
+node scripts/cache-bust.js  exit=0
+  last line: ✅ Asset revisions are synchronized; repository was not modified.
+  and earlier in the same output:
+    ✔ code-owned revision literals: 54
+    ↪ preserved protected HTML artifacts: 53
+
+control A — both stale and current references present : OK (22 stale, 12 current)
+control B — the two declarations actually disagree    : OK (11 of 23)
+control C — protected pages stale, unprotected page current : OK (19 astro-owned pages stale, 1 unprotected file fully current)

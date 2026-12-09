@@ -1,0 +1,67 @@
+CORPUS GATE BLINDNESS — executed, not inferred
+anchor: Product b3b054c3126a1f15f3a4107764127584c44932c0  (read-only clone, /tmp working copy)
+method: edit a throwaway copy, run the REAL gates, record exit codes.
+
+TEST 1 — repair all class-A homoglyphs, then run the gates
+  repaired words: 23   (all in class A: Latin letter inside a Cyrillic word)
+  diff: 1 file changed, 1 insertion(+), 1 deletion(-)   <- the JSON is a single line
+  size: 6362270 -> 6362293 bytes (+23, exactly one byte per replacement)
+
+  public-synodal-regression.mjs                      PASS  EXIT=0
+  build-scripture-occurrence-index.mjs --check       PASS  EXIT=0
+  scripture-occurrence-index-contract.mjs            PASS  EXIT=0
+  data/scripture-search-index.json                   UNCHANGED (git status clean)
+  read-only property of the check                    HOLDS (no other modified paths)
+
+TEST 2 — introduce NEW corruption in the most-quoted verse, then run the same gates
+  JHN 3:16  «Ибо так возлюбил Бог мир…»  ->  «Ибо так возлюбиo Бог мир…»   (Latin o)
+  public-synodal-regression.mjs                      PASS  EXIT=0
+  build-scripture-occurrence-index.mjs --check       PASS  EXIT=0
+  => a single substituted letter in the most-quoted verse of the edition ships green.
+
+WHY — the gates check metadata, not text
+  public-synodal-regression.mjs:10-12
+      assert.equal(corpus._meta.books, 66)
+      assert.equal(corpus._meta.verses, 31169)
+      assert.equal(corpus._meta.zipSHA256, 'acd200046b4a...')
+    The digest is of the INPUT ZIP (build script line 27 re-hashes the source and
+    compares to SOURCE_SHA256). It is never a digest of the generated `books`.
+  _meta keys: translation, source, sourceUrl, downloadUrl, zipSHA256, rights,
+              rightsState, publicationState, books, verses, bookIds
+    -> no content digest field of any kind. Nothing can detect an edited verse.
+
+CI BOTTOM LINE — verified by enumeration
+  public-synodal-regression.mjs appears in:
+      package.json "scripts":     0 occurrences
+      .github/workflows/*.yml:    0 occurrences
+    The regression test is an orphan: not wired to any npm script, not run by CI.
+  .github/workflows/scripture-occurrence-index-contract.yml DOES trigger on
+  "data/bible/**" and DOES run on CI — but it validates the reference index and
+  dist anchors, never the verse text.
+
+THE GATE THAT WOULD HAVE CAUGHT IT — exists, works, just isn't pointed here
+  scripts/lib/mixed-script-tokens.js : a token is a violation iff it contains
+  both \p{Script=Cyrillic} and \p{Script=Latin}. Run on real damaged strings:
+
+      "лицoм к лицу"        CAUGHT  ["лицoм"]
+      "kоторого"            CAUGHT  ["kоторого"]
+      "узнаeм"              CAUGHT  ["узнаeм"]
+      "возлюбиo Бог мир"    CAUGHT  ["возлюбиo"]     <- corruption from TEST 2
+      "Eто"                 CAUGHT  ["Eто"]
+      "c жезлом"            MISSED  []               <- class B
+
+  So all 23 class-A verses would be caught IF the corpus were scanned. The rule
+  is correct; the corpus is simply not in the scanned set. article-qa.js applies
+  it to rendered HTML (mixedScriptHtml), i.e. only after the build, and never to
+  data/bible/.
+
+  Class B (a lone Latin letter standing between Cyrillic words) is missed even
+  after wiring, because the rule demands two scripts inside ONE token. That is
+  the exact case MASTER row 206 already asks to cover with
+  "negative fixtures for one Latin homoglyph".
+
+CONSEQUENCE FOR THE OWNER
+  Two separate actions, different cost:
+    (a) wire mixedScriptTokens over the corpus        -> closes class A entirely
+    (b) add the single-letter fixture class           -> closes class B
+  Mass find-replace without either is invisible to the gates proven above.

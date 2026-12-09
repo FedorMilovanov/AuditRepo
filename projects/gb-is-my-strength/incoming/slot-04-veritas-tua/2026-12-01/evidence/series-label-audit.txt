@@ -1,0 +1,31 @@
+Series labels — does «N из M» / «Часть N» agree with how the page describes its own series?
+source: data/series.json + the self-description string on each series landing page
+
+nagornaya           5 элементов в series.json   справочник внутри: нет
+dzhon-gill          6 элементов в series.json   справочник внутри: ДА
+pastor-series       9 элементов в series.json   справочник внутри: нет
+hard-texts          6 элементов в series.json   справочник внутри: ДА
+russian-baptism    10 элементов в series.json   справочник внутри: ДА
+genesis-6           6 элементов в series.json   справочник внутри: нет
+teen-double-life    7 элементов в series.json   справочник внутри: нет
+apostasy-series     5 элементов в series.json   справочник внутри: нет
+
+--- russian-baptism: counts as the pages themselves state them ---
+  series.json parts: 10 (9 narrative + 1 spravochnik)
+  narrative parts labelled «Часть N из 9»: 9  (1..9, one each) — verified over all files
+  spravochnik page badge:  «Серия «Баптисты России» · Справочник серии»  (NOT «Часть 10 из 10»)
+  series rail self-description: «9 частей + справочник · живая исследовательская серия»
+  rail counter:                «обзор · 10 материалов»
+
+  => «9» and «10» refer to different things and the reader is told which.
+  => the draft claim «Часть 8 из 9 при десяти частях» compared array length with a
+     narrative label. Withdrawn: not a defect.
+
+--- dzhon-gill: the one series where numbering IS inconsistent ---
+  1. dzhon-gill-istoricheskiy-kontekst      Исторический контекст
+  2. dzhon-gill-chast-1-chelovek            Часть I. Человек
+  3. dzhon-gill-chast-2-uchenyi             Часть II. Учёный
+  4. dzhon-gill-chast-4-ekzeget             Часть III. Экзегет
+  5. dzhon-gill-chast-3-nasledie            Часть IV. Наследие
+  6. dzhon-gill-spravochnik                 Справочник по Гиллу
+  reading order broken at positions 4 and 5 (see gill-series-crossing.txt)

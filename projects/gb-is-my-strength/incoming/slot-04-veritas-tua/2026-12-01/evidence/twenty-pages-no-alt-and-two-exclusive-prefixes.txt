@@ -1,0 +1,33 @@
+A. components (.astro), the unit §CD used
+   og:image            : 51
+   og:image:alt        : 38
+   og:image w/o alt    : 13
+   by family           : {'baptisty-rossii': 11, 'karty': 2}
+
+B. delivered astro routes (owner: astro + transitive imports)
+   routes              : 113
+   render og:image     : 113
+   render og:image:alt : 93
+   og:image w/o alt    : 20
+
+C. audit-pro.js G111
+   reads exactly 404.html : True
+
+D. scripts/lib/seo-route-contract.js — a second rule of the same shape
+   prefix constant        : /journal/
+   alt required only then : True
+   routes it covers       : 3 -> ['/journal/', '/journal/dossiers/g3/', '/journal/dossiers/g3/history/']
+   so four of 113 routes carry an alt requirement: 3 journal + 404.html
+
+E. the 20 routes without alt, by whether their image is theirs alone
+   unique image  : 11  (baptisty-rossii)
+   shared image  : 9  (karty)
+   shared value  : ['https://gospod-bog.ru/images/og-karty-1200x630.webp']
+
+VERDICT
+  §CD's defect is real and reproduced, but its unit is components: 13 files.
+  In pages it is 20 of 113. The rule §CD found is not the only one —
+  seo-route-contract requires the same attribute for /journal/ and nothing
+  else, so the product holds the requirement in two places, each for one
+  prefix. 11 of the 20 carry an image that belongs to that page alone;
+  for those the missing description is the whole point of the attribute.

@@ -1,0 +1,47 @@
+THE CRUMB THAT STANDS FOR /articles/
+  «Публикации» -> https://gospod-bog.ru/articles/   declared in 23 files
+  «Статьи» -> https://gospod-bog.ru/articles/   declared in 3 files
+  distinct names for that one URL : 2  ['Публикации', 'Статьи']
+
+DECLARED vs SHOWN
+  routes declaring a BreadcrumbList              : 97
+  routes rendering a visible trail               : 82
+  both copies present                            : 80
+  declared, no visible trail (machine-only)      : 17
+  visible trail, nothing declared                : 2   ['/hard-texts/genesis-6/', '/updates/']
+  statically comparable pairs                    : 11
+    the two copies disagree                      : 9
+      /about/
+        declared : ['Главная', 'О проекте']
+        shown    : ['Главная', 'Об авторе']
+      /articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/
+        declared : ['Главная', 'Статьи', 'Оценка христоцентричной герменевтики']
+        shown    : ['Главная', 'Публикации', 'Оценка христоцентричной герменевтики']
+      /articles/kod-da-vinchi/
+        declared : ['Главная', 'Статьи', '«Код да Винчи»: мифы о Марии Магдалине и Никее']
+        shown    : ['Главная', 'Разбор заблуждений', '«Код да Винчи»: мифы о Марии Магдалине и Никее']
+      /articles/lot-i-sodom/
+        declared : []
+        shown    : ['Главная', 'Статьи', 'Лот']
+      /hard-texts/
+        declared : []
+        shown    : ['Главная', 'Тайны человеческого сердца']
+      /nagornaya/seriya/
+        declared : ['Господь Бог — Сила Моя', 'Нагорная проповедь', 'Нагорная проповедь — серия в 5 частях']
+        shown    : ['← Главная']
+      /otstupniki/
+        declared : []
+        shown    : ['← Главная']
+      /pastor-series/
+        declared : []
+        shown    : ['Главная', 'Тёмная сторона кафедры']
+      /podrostok-za-kadrom/
+        declared : []
+        shown    : ['← Главная']
+  machine-only examples: /articles/, /articles/steven-lawson-samoobman-i-publichnyy-golos/, /hard-texts/otstuplenie-ot-very-iuda-evreyam-6/, /journal/, /journal/dossiers/g3/, /journal/dossiers/g3/history/, /karty/, /karty/avraam/
+
+control A — one URL, two names, both present : OK
+control B — both names genuinely in use (a split) : OK
+control C — the counts are 23 and 3 : OK (23/3)
+control D — declared-without-visible is exactly 17 : OK (17)
+control E — a statically comparable pair exists and disagrees : OK (11 pairs, 9 disagree)
