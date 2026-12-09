@@ -1330,6 +1330,33 @@ else
     tail -14 "$OUT" | sed 's/^/        /'
 fi
 
+if need_product "crumb-path-must-be-rendered.py"; then
+    if (cd "$PROD" && python3 "$HERE/crumb-path-must-be-rendered.py") >"$OUT" 2>&1; then
+        pass "gate 83 crumb-path-must-be-rendered (the parent crumb is a link the page renders (6 of 42 do not))"
+    else
+        fail "gate 83 crumb-path-must-be-rendered changed — re-read before quoting (§CN62 / §BF)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
+if need_product "llms-txt-owner-approved-missing.py"; then
+    if (cd "$PROD" && python3 "$HERE/llms-txt-owner-approved-missing.py") >"$OUT" 2>&1; then
+        pass "gate 84 llms-txt-owner-approved-missing (23 owner-approved articles are absent from llms.txt)"
+    else
+        fail "gate 84 llms-txt-owner-approved-missing changed — re-read before quoting (§CN60 / §BD)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
+if need_product "book-chapters-data-vs-prose.py"; then
+    if (cd "$PROD" && python3 "$HERE/book-chapters-data-vs-prose.py") >"$OUT" 2>&1; then
+        pass "gate 85 book-chapters-data-vs-prose (the page says four chapters and its literal list names three)"
+    else
+        fail "gate 85 book-chapters-data-vs-prose changed — re-read before quoting (§CN63 / §CC)"
+        tail -14 "$OUT" | sed 's/^/        /'
+    fi
+fi
+
 echo
 # One decider: the sentence and the exit code are produced together, so the
 # report can never be more optimistic than the run.
