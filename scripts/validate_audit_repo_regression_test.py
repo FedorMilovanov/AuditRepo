@@ -66,10 +66,16 @@ def build_fixture(root: Path) -> Path:
     return intake
 
 
-def run_validator(root: Path) -> subprocess.CompletedProcess[str]:
+def run_validator(
+    root: Path, *, strict: bool = True, changed_paths: Path | None = None,
+) -> subprocess.CompletedProcess[str]:
     env = os.environ.copy()
     env['AUDITREPO_ROOT'] = str(root)
-    env['AUDITREPO_STRICT_REPORT_CONTENT'] = '1'
+    env['AUDITREPO_STRICT_REPORT_CONTENT'] = '1' if strict else '0'
+    # Fixtures must not inherit the enclosing CI run's actual changed paths.
+    env.pop('AUDITREPO_CHANGED_PATHS_FILE', None)
+    if changed_paths is not None:
+        env['AUDITREPO_CHANGED_PATHS_FILE'] = str(changed_paths)
     return subprocess.run(
         [sys.executable, str(VALIDATOR)],
         text=True,
@@ -158,6 +164,26 @@ def main() -> int:
         valid = run_validator(root)
         require(valid.returncode == 0, 'real observation failed validator', valid)
         require('AUDITREPO VALIDATION: PASS' in valid.stdout, 'PASS marker missing', valid)
+
+        # Explicitly selected changed-path admission must not downgrade to
+        # historical compatibility on a missing or malformed manifest.
+        manifest = root / 'scripts' / 'fixture-changed-paths.txt'
+        write(manifest, (intake / 'REPORT.md').relative_to(root).as_posix() + '\n')
+        selected = run_validator(root, strict=False, changed_paths=manifest)
+        require(selected.returncode == 0, 'valid changed-path manifest failed', selected)
+        write(manifest)
+        empty_scope = run_validator(root, strict=False, changed_paths=manifest)
+        require(empty_scope.returncode == 0, 'valid empty changed-path manifest failed', empty_scope)
+        legacy_scope = run_validator(root, strict=False)
+        require(legacy_scope.returncode == 0, 'absent manifest setting broke legacy mode', legacy_scope)
+        manifest.write_bytes(b'projects/fixture/\xff\n')
+        for bad_scope in (root / 'scripts' / 'missing-manifest.txt', root / 'scripts', manifest):
+            invalid_scope = run_validator(root, strict=False, changed_paths=bad_scope)
+            require(invalid_scope.returncode == 1, 'invalid manifest unexpectedly passed', invalid_scope)
+            require(
+                'invalid AUDITREPO_CHANGED_PATHS_FILE' in invalid_scope.stderr,
+                'invalid manifest failure was not specific', invalid_scope,
+            )
 
         # Explicit security/attribution docs are admissible, without making
         # all new root Markdown files admissible.
