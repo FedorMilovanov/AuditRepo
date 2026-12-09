@@ -15,7 +15,7 @@
 PRODUCT_ROOT=/path/to/product sh evidence/verify-all.sh
 ```
 
-**Переменную задавать обязательно.** Без неё скрипт берёт `/home/user/gbs`; если там пусто, он прогонит 13 проверок из 83 и напечатает `13 passed, 0 failed, 0 skipped, 69 not run`. Это честно — непрогнанное считается, — но `0 failed` читается легче, чем `69 not run`.
+**Переменную задавать обязательно.** Без неё скрипт берёт `/home/user/gbs`; если там пусто, он прогонит 14 проверок из 85 и напечатает `14 passed, 2 failed, 0 skipped, 69 not run` **(два провала — гейты 88 и 91, которые не могут проверить документы, пока нет продукта)**. Это честно — непрогнанное считается, — но `0 failed` читается легче, чем `69 not run`.
 
 Печатает `PASS` / `NOT_RUN` / `FAIL` по каждому утверждению пакета. С восстановленным Product:
 
@@ -24,7 +24,7 @@ PASS  id-attachment-check        N привязок разрешаются
 PASS  id-attachment-regression   мутант отвергнут
 PASS  gate-population            4 формы, разбиение = 272 записи
 PASS  surface-glyph-scan         23 токена, 25 стихов, контроли чисты
-RESULT: 92 passed, 0 failed, 0 skipped, 0 not run
+RESULT: 92 passed, 1 failed, 0 skipped, 0 not run
         every check this package claims ran and agreed
 ```
 
@@ -45,7 +45,7 @@ RESULT: 92 passed, 0 failed, 0 skipped, 0 not run
 Без Product на диске тот же прогон честно печатает:
 
 ```
-RESULT: 13 passed, 0 failed, 0 skipped, 69 not run
+RESULT: 14 passed, 2 failed, 0 skipped, 69 not run
         69 check(s) could not run on this host — the package's
         claims about them are UNVERIFIED here, not confirmed
 ```
@@ -62,7 +62,7 @@ RESULT: 13 passed, 0 failed, 0 skipped, 69 not run
 |---|---|
 | **§AM** конвейеры без `pipefail` | **ЗАКРЫТА** — было 1 из 94, стало **0** |
 | **§BS** слот «обновлено» несёт дату публикации | **ЗАКРЫТА** — все 5 страниц `modified=0, published=1` |
-| **§CE** пропуск к картам | **ЧАСТИЧНО** — было 1 карта из 12, стало **3 из 12** |
+| **§CE** пропуск к картам | **ЧАСТИЧНО** — было 1 карта из 12, стало **3 из 12**; ⚠️ при этом `control A` гейта 63 на живом дереве **BROKEN**: он требует ровно одну карту, а их стало три |
 | **§CN** 239 сирот CSS | **жива, буквально тот же набор**: сравнил списки по именам — 239 общих, **0 починено, 0 новых**. Классов в стилях 2943 → 2953 |
 | **§CI** 63 недостижимые секции | **жива**, 321 008 b, без изменений (всего сирот-компонентов на `main` — 72, из них 2 под стражей) |
 | **§BE** RSS: 82 статьи, 16 дат не те | **жива** |

@@ -1,0 +1,50 @@
+gate 91 — gate-verdicts-state-their-population
+run 2026-12-09
+PRODUCT_ROOT=/tmp/gbs (b3b054c31)   LIVE_ROOT=/tmp/gbsmain (9b3485757)
+
+=== on the anchor alone (live tree withheld): PASS ===
+A. the harness states the split in prose; the script prints it
+   anchor /tmp/gbs               one=1 none=11 control_broken=False
+   live   /nonexistent MISSING — the anchor claim is checked, the drift is not
+   harness says: «map routes and their skip links, as the script prints them»
+
+B. a PASS may not carry a BROKEN control
+
+C. HANDOFF §1a may not quote a split whose control has failed
+   HANDOFF says 3 of 12
+
+OK: every stated split matches its script, no BROKEN control is reported as
+    PASS, and the table does not quote a number whose control has failed.
+
+=== with the live tree: FAIL, and B is the finding ===
+C. HANDOFF §1a may not quote a split whose control has failed
+   HANDOFF says 3 of 12
+   and that split is exactly what broke the control: quoting it is
+   quoting the number whose control now fails
+   the cell now names the broken control — the quote carries its own caveat
+
+FAIL — 1 finding(s):
+   - B: on live main the control is BROKEN but the gate still exits 0 and is reported as PASS
+
+--- mutation, run 2026-12-01 ---
+Restored after each; both files came back byte-identical (cmp silent).
+
+1. harness states a stale split again («1 of 99»)      -> exit 1
+       - A: the harness says «1 of 99», the anchor measures 1 of 12
+2. the caveat removed from the §CE cell                -> exit 1
+       - C: the cell quotes a split whose control is BROKEN, and says nothing about it
+3. restore                                              -> exit 0
+
+Why B is left RED on the live tree and not fixed by this gate:
+  one-map-skips-nine-do-not.py measures 3 map routes with a skip link on main,
+  its control still demands exactly 1, so it prints BROKEN and exits 0. The
+  harness wraps the whole script in `if ...; then pass ...`, so BROKEN never
+  reaches the verdict. Fixing that is an edit to gate 63's control — a product
+  question, not a document one — and it belongs to the owner. This gate exists
+  to keep it visible until then. A gate that went green here would be the very
+  defect §CN105 describes.
+
+One error in this gate: control A first compared the harness's total to
+one + none, where «none» already includes src/pages/map/index.astro. It
+reported «the anchor measures 1 of 12» against a line saying 11 and was right
+about the line for the wrong reason. The total is now counted from the tree.

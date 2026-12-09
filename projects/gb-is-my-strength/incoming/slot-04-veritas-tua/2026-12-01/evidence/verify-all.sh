@@ -1083,7 +1083,7 @@ fi
 #     keyboard skip» is true of 1 of 11, and nothing states which.
 if need_product "one-map-skips-nine-do-not.py"; then
     if (cd "$PROD" && python3 "$HERE/one-map-skips-nine-do-not.py") >"$OUT" 2>&1; then
-        pass "one-map-skips-nine-do-not (1 of 11 map routes has a skip link; the other 10 share a shell that lacks one)"
+        pass "one-map-skips-nine-do-not (map routes and their skip links, as the script prints them)"
     else
         fail "one-map-skips-nine-do-not (the skip-link distribution changed — re-measure)"
         tail -14 "$OUT" | sed 's/^/        /'
@@ -1427,6 +1427,19 @@ elif LIVE_ROOT="${LIVE_ROOT:-/tmp/gbsmain}" python3 "$HERE/drift-claims-match-th
 else
     fail "gate 90 drift-claims-match-the-live-measurement — a claim about the live tree has rotted (§CN104)"
     tail -14 "$OUT" | sed 's/^/        /'
+fi
+
+# Gate 91 reads gates that state a number in TWO places: the script prints the
+# split, and the harness wraps it in prose. On live main one of them went BROKEN
+# and every layer above it stayed green.
+if [ ! -d "${LIVE_ROOT:-/tmp/gbsmain}" ]; then
+    not_run "gate 91 gate-verdicts-state-their-population" \
+            "needs LIVE_ROOT (a clone of the product's main) — set it and re-run"
+elif LIVE_ROOT="${LIVE_ROOT:-/tmp/gbsmain}" python3 "$HERE/gate-verdicts-state-their-population.py" >"$OUT" 2>&1; then
+    pass "gate 91 gate-verdicts-state-their-population (stated splits match their scripts; no BROKEN control called PASS)"
+else
+    fail "gate 91 gate-verdicts-state-their-population — a split is stated in two places and they disagree (§CN105)"
+    tail -16 "$OUT" | sed 's/^/        /'
 fi
 
 echo
