@@ -33,6 +33,15 @@ LIVE = os.environ.get("LIVE_ROOT", "/tmp/gbsmain")
 ANCHOR_COMMIT = "b3b054c31"
 
 findings = []
+unmeasured = []
+
+
+def have_product(root):
+    """The two product trees are clones in /tmp and DO NOT SURVIVE a sandbox
+    rebuild. A missing tree must be reported as unmeasured, never as a zero or
+    as «0 map routes», and never as a traceback: this script's whole job is to
+    distinguish a claim that is false from one that was not checked."""
+    return os.path.isdir(os.path.join(root, "src", "pages"))
 
 
 def sh(*args, cwd=None):
@@ -73,11 +82,17 @@ if not m:
     print("   claim not found — it may have been corrected")
 else:
     said = int(m.group(1))
-    real = sh("git", "-C", LIVE, "rev-list", "--count", "%s..HEAD" % ANCHOR_COMMIT).strip()
-    real = int(real) if real.isdigit() else None
-    print("   HANDOFF says %d+   measured %s" % (said, real))
-    if real and real > said * 2:
-        findings.append("1: HANDOFF says «%d+ commits», measured %d" % (said, real))
+    if not have_product(LIVE):
+        print("   HANDOFF says %d+   UNMEASURED: no live clone at %s" % (said, LIVE))
+        unmeasured.append("1: «%d+ commits» — the live clone is absent (re-clone and re-run)" % said)
+    else:
+        real = sh("git", "-C", LIVE, "rev-list", "--count", "%s..HEAD" % ANCHOR_COMMIT).strip()
+        real = int(real) if real.isdigit() else None
+        print("   HANDOFF says %d+   measured %s" % (said, real))
+        if real is None:
+            unmeasured.append("1: anchor %s is not in the live clone" % ANCHOR_COMMIT)
+        elif real > said * 2:
+            findings.append("1: HANDOFF says «%d+ commits», measured %d" % (said, real))
 
 print("\n2. «classes 2943 → N»")
 m = re.search(r"Классов в стилях\s*(\d+)\s*→\s*(\d+)", hand)
@@ -113,14 +128,19 @@ if not m:
 else:
     said_one, said_total = int(m.group(1)), int(m.group(2))
     routes = 0
-    for base, _, files in os.walk(os.path.join(ANCHOR, "src/pages")):
+    if not have_product(ANCHOR):
+        print("   harness says %d of %d   UNMEASURED: no anchor clone at %s" % (said_one, said_total, ANCHOR))
+        unmeasured.append("3: the map-route count — the anchor clone is absent")
+        routes = None
+    for base, _, files in (os.walk(os.path.join(ANCHOR, "src/pages")) if routes is not None else []):
         for f in files:
             if f.endswith(".astro"):
                 rel = os.path.relpath(os.path.join(base, f), ANCHOR)
                 if rel.startswith("src/pages/karty/") or rel == "src/pages/map/index.astro":
                     routes += 1
-    print("   harness says %d of %d   tree has %d map routes" % (said_one, said_total, routes))
-    if said_total != routes:
+    if routes is not None:
+        print("   harness says %d of %d   tree has %d map routes" % (said_one, said_total, routes))
+    if routes is not None and said_total != routes:
         findings.append("3: harness says %d map routes, the tree has %d" % (said_total, routes))
 
 print("\n4. on the anchor, does the delivered package's own gate pass or fail?")
@@ -143,20 +163,26 @@ else:
                           capture_output=True, text=True)
         return r.stdout, r.returncode
 
-    a_out, a_rc = run_gate(ANCHOR)
-    print("   anchor: control %s  exit=%d" % ("BROKEN" if "BROKEN" in a_out else "OK", a_rc))
+    if not have_product(ANCHOR):
+        print("   UNMEASURED: no anchor clone at %s, so the shipped gate cannot be run" % ANCHOR)
+        unmeasured.append("4: gate 63 on its anchor — the clone is absent")
+        a_out, a_rc = "", None
+    else:
+        a_out, a_rc = run_gate(ANCHOR)
+    if a_rc is not None:
+        print("   anchor: control %s  exit=%d" % ("BROKEN" if "BROKEN" in a_out else "OK", a_rc))
     # The package is delivered against the anchor, so this is the honest test:
     # on the anchor the gate must agree with itself — a control it calls BROKEN
     # and a success status cannot both be true.
-    if "BROKEN" in a_out and a_rc == 0:
+    if a_rc is not None and "BROKEN" in a_out and a_rc == 0:
         findings.append("4: on the anchor, gate 63 reports a BROKEN control and exits 0 — "
                         "the harness would turn it into a green line")
 
-    if os.path.isdir(os.path.join(LIVE, "src/pages/karty")):
+    if have_product(ANCHOR) and os.path.isdir(os.path.join(LIVE, "src/pages/karty")):
         l_out, l_rc = run_gate(LIVE)
         print("   live:   control %s  exit=%d" % ("BROKEN" if "BROKEN" in l_out else "OK", l_rc))
         print("           (a finding, not a failure: the package's anchor is %s, and the" % ANCHOR_COMMIT)
-        print("            product moved 293 commits past it — §CN105 on my branch)")
+        print("            product moved 296 commits past it — §CN105 on my branch)")
         if "BROKEN" in l_out:
             # NOT a finding about the package. The gate is correct on its own
             # anchor; the product moved past it. Recording this as a package
@@ -168,6 +194,11 @@ else:
             print("           itself on its anchor, and the product moved past it.")
 
 print()
+if unmeasured:
+    print("NOT MEASURED — %d claim(s) could not be checked here:" % len(unmeasured))
+    for u in unmeasured:
+        print("   ? " + u)
+    print()
 if findings:
     print("FAIL — %d claim(s) in the DELIVERED package are false today:" % len(findings))
     for f in findings:
@@ -177,5 +208,8 @@ if findings:
     print("from the tree it audits, which is what the undeployed §CN102/§CN104/§CN105")
     print("found and fixed on the branch.")
     sys.exit(1)
+if unmeasured:
+    print("INCOMPLETE: every claim that could be measured agrees, %d could not be." % len(unmeasured))
+    sys.exit(3)
 print("OK: the delivered package's live-tree claims still match the trees.")
 sys.exit(0)

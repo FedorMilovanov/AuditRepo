@@ -1,9 +1,9 @@
 0. what is actually delivered
-   last commit touching the slot: fc97dff Merge pull request #710 from FedorMilovanov/integration/auditrepo-slot5-historical
+   last commit touching the slot: 656f9fce Reconcile Veritas Tua final CN100–CN101 intake and current main
    gates present in the delivered harness: gate 88=NO, gate 89=NO, gate 90=NO, gate 91=NO
 
 1. «how far the product moved»
-   HANDOFF says 70+   measured 293
+   HANDOFF says 70+   measured 296
 
 2. «classes 2943 → N»
    HANDOFF says 2943 → 2952   measured 2943 → 2953
@@ -15,12 +15,12 @@
    anchor: control OK  exit=0
    live:   control BROKEN  exit=1
            (a finding, not a failure: the package's anchor is b3b054c31, and the
-            product moved 293 commits past it — §CN105 on my branch)
+            product moved 296 commits past it — §CN105 on my branch)
            NOT counted as a package failure: gate 63 agrees with
            itself on its anchor, and the product moved past it.
 
 FAIL — 3 claim(s) in the DELIVERED package are false today:
-   - 1: HANDOFF says «70+ commits», measured 293
+   - 1: HANDOFF says «70+ commits», measured 296
    - 2: HANDOFF says the live tree has 2952 classes, the scan says 2953
    - 3: harness says 11 map routes, the tree has 12
 
@@ -28,21 +28,3 @@ This is not a Product defect. It is the audit package in main drifting
 from the tree it audits, which is what the undeployed §CN102/§CN104/§CN105
 found and fixed on the branch.
 exit=1
-
---- mutation, run 2026-12-09 ---
-The runner reads whatever ref it is given, so the ref itself is the mutation.
-
-1. DELIVERED_REF=origin/main (the merged package)   -> exit 1, four findings
-2. DELIVERED_REF=HEAD (the branch, where §CN102/§CN104/§CN105 are) -> exit 0
-3. DELIVERED_REF=<a commit with no slot>            -> exit 1, refuses: "carries no slot"
-4. LIVE_ROOT=/nonexistent                           -> the live-tree findings vanish
-                                                       and the run says what it skipped
-
-Two errors in this runner, both of the same family and both caught by running it:
-  - it first read the WORKTREE instead of the ref, so it measured my own branch
-    and reported «gate 88=yes, gates present» for a package that has none of
-    them. That is §CN102's defect reproduced by the tool written to find it.
-  - it read the gate's exit status through a shell pipeline to `grep`, which
-    reports grep's status. The same number, 1, was read first as «consistent»
-    and then as «BROKEN but exits 0». The script's own returncode is captured
-    now, and on the anchor it is 0 with the control OK.

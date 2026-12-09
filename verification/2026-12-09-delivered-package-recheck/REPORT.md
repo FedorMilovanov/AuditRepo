@@ -18,7 +18,7 @@ Run: `python3 check-delivered.py` → **exit 1**, four findings. Reproduction in
 
 | # | the delivered package says | measured |
 |---|---|---|
-| 1 | HANDOFF §1a: the product moved **«70+ commits»** | **293** (`b3b054c31..9b3485757`) |
+| 1 | HANDOFF §1a: the product moved **«70+ commits»** | **296** (`b3b054c31..2ea621d38`, re-measured after the sandbox rebuild) |
 | 2 | HANDOFF §1a: classes **2943 → 2952** | **2943 → 2953** |
 | 3 | harness prose: **«1 of 11 map routes»** | **12** map routes — `maps_without` already includes `src/pages/map/index.astro` |
 | 4 | gate 63 control A `(1 : 9)` | on live main the third map has the link; **control prints BROKEN**, gate exits 1, harness reports `fail` |
@@ -52,6 +52,15 @@ sections must land. That is the owner's call, listed with three options in
 `REMAINDER-AFTER-MERGE.md` on the branch. This report only establishes the
 measurement, so the decision has a number under it.
 
+## A third outcome, added after a mistake
+
+`check-delivered.py` used to crash when a product clone was missing, and to
+print `0 map routes` for an absent anchor — a zero that reads like a
+measurement. Both product clones were destroyed when the sandbox was rebuilt
+(see `SANDBOX-WIPE-2026-12-09.md`), which exposed it. Absent inputs are now
+`exit 3 / NOT MEASURED`, naming each uncheckable claim. A claim that is false
+and a claim that was not checked must not share a code path.
+
 ## Files
 
 - `check-delivered.py` — reads `DELIVERED_REF` (default `origin/main`) through
@@ -60,3 +69,6 @@ measurement, so the decision has a number under it.
 - `measured-classes.txt` — the two class counts, with the tree each belongs to.
 - `gate63-as-delivered.py` — a copy of the delivered gate, written out at run
   time so the comparison runs the shipped code rather than mine.
+- `SANDBOX-WIPE-2026-12-09.md` — the sandbox was rebuilt mid-session and the
+  shallow clone it left behind mimicked a destroyed history. How that was
+  caught, and the ordering rule it produces.
