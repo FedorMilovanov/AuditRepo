@@ -35,6 +35,8 @@ def sha256(path: Path) -> str:
 
 def manifest_errors(root: Path, relative: str, size: int, digest: str) -> list[str]:
     sidecar = root / f'{relative}.artifact.json'
+    if sidecar.is_symlink():
+        return [f'{relative}: artifact sidecar must not be a symbolic link']
     if not sidecar.is_file():
         return [f'{relative}: requires sidecar {relative}.artifact.json']
     try:
@@ -57,17 +59,33 @@ def manifest_errors(root: Path, relative: str, size: int, digest: str) -> list[s
 
 
 def artifact_admission_errors(root: Path, changed: list[str], tracked: list[str]) -> list[str]:
-    changed_artifacts = [p for p in changed if Path(p).suffix.lower() in ARTIFACT_EXTENSIONS and (root / p).is_file()]
+    # Git stores a symbolic link's target string, not the referenced bytes.
+    # Reject links before is_file()/hashing, including dangling links.
+    errors: list[str] = []
+    sidecar_suffix = '.artifact.json'
+    candidates = {
+        p for p in changed if Path(p).suffix.lower() in ARTIFACT_EXTENSIONS
+    } | {
+        p[:-len(sidecar_suffix)] for p in changed if p.endswith(sidecar_suffix)
+        and Path(p[:-len(sidecar_suffix)]).suffix.lower() in ARTIFACT_EXTENSIONS
+    }
+    linked = {p for p in candidates if (root / p).is_symlink()}
+    errors.extend(f'{p}: artifact must not be a symbolic link' for p in sorted(linked))
+    for relative in sorted(candidates - linked):
+        if (root / relative).is_file() and (root / f'{relative}{sidecar_suffix}').is_symlink():
+            errors.append(f'{relative}: artifact sidecar must not be a symbolic link')
+    changed_artifacts = [
+        p for p in changed if Path(p).suffix.lower() in ARTIFACT_EXTENSIONS
+        and p not in linked and (root / p).is_file()
+    ]
     # A sidecar is part of the evidence identity. Editing or removing only
     # the sidecar must still validate its surviving artifact. Unchanged
     # historical artifacts otherwise remain outside the prospective gate.
-    sidecar_suffix = '.artifact.json'
     sidecar_artifacts = sorted({
         p[:-len(sidecar_suffix)] for p in changed if p.endswith(sidecar_suffix)
         and (root / p[:-len(sidecar_suffix)]).is_file()
         and Path(p[:-len(sidecar_suffix)]).suffix.lower() in ARTIFACT_EXTENSIONS
-    } - set(changed_artifacts))
-    errors: list[str] = []
+    } - set(changed_artifacts) - linked)
     for relative in sidecar_artifacts:
         path = root / relative
         size = path.stat().st_size
@@ -79,7 +97,7 @@ def artifact_admission_errors(root: Path, changed: list[str], tracked: list[str]
     hashes: dict[tuple[int, str], list[str]] = {}
     for relative in tracked:
         path = root / relative
-        if Path(relative).suffix.lower() not in ARTIFACT_EXTENSIONS or not path.is_file():
+        if Path(relative).suffix.lower() not in ARTIFACT_EXTENSIONS or path.is_symlink() or not path.is_file():
             continue
         size = path.stat().st_size
         digest = sha256(path)
