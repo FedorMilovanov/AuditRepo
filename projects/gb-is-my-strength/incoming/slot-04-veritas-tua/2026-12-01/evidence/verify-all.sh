@@ -1406,7 +1406,7 @@ else
     tail -16 "$OUT" | sed 's/^/        /'
 fi
 
-# Gate 89 reads the drawer, not the script: 102 .txt beside 109 .py, and §CN100
+# Gate 89 reads the drawer, not the script: 103 .txt beside 109 .py, and §CN100
 # only ever counted the .py half. A transcript with no instrument kept is a
 # witness nobody can re-derive, so it must at least be cited.
 if python3 "$HERE/every-witness-has-a-runner.py" >"$OUT" 2>&1; then

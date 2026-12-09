@@ -7,7 +7,7 @@ HEAD `0010b30`, всё запушено, рабочее дерево чисто�
 
 Девять находок (§BZ, §CA, §CB, §CC, §CD, §CE, §CF, §CG), дефекты собственного
 инструмента (§CH) и все хвосты закрыты.
-`verify-all.sh`: **91 PASS** с продуктом (гейты 27…89), **9 PASS / 66 NOT_RUN** без него.
+`verify-all.sh`: **91 PASS** с продуктом (гейты 27…89), **14 PASS / 69 NOT_RUN** без него.
 
 > **Что здесь значит «PASS».** Не «продукт в порядке». В 25 проверках `ok` — конъюнкция
 > рукописных контролей двух родов: одни утверждают, что **дефект ещё на месте**
@@ -245,7 +245,7 @@ PRODUCT_ROOT=/tmp/gbs python3 four-chapter-claim-lists-three.py
 - `e6a736f` + §CG, запушено, `origin == HEAD` (0/0), 0 dirty.
 - `scripts/validate_audit_repo.py` → **PASS**.
 - Продукт `b3b054c31`, 0 tracked changes — аудит ничего не менял в продукте.
-- Документы: `REPORT.md` (§Y…§CN103, 179 разделов), `WORK_QUEUE.md` (§AI…§AL, §CN…§CN101),
+- Документы: `REPORT.md` (§Y…§CN103, 179 разделов), `WORK_QUEUE.md` (§AI…§AL, §CN…§CN103),
   `HANDOFF.md`, `evidence/cross-agent-reconciliation-2026-12-01.txt`.
 - #609: комментарии 7364195770 … §CC → 7430947643.
 
