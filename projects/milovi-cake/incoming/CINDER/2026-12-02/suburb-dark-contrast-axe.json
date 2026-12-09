@@ -1,0 +1,54 @@
+{
+ "mobile360": [
+  {
+   "id": "color-contrast",
+   "nodes": 3,
+   "details": [
+    {
+     "target": [
+      ".city-story__lead"
+     ],
+     "msg": "Element has insufficient color contrast of 1.21 (foreground color: #2a1d14, background color: #0e0905, font size: 13.7pt (18.24px), font weight: normal). Expected contrast ratio of 4.5:1"
+    },
+    {
+     "target": [
+      ".city-story__text > p:nth-child(2)"
+     ],
+     "msg": "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+    },
+    {
+     "target": [
+      ".city-story__text > p:nth-child(3)"
+     ],
+     "msg": "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+    }
+   ]
+  }
+ ],
+ "desktop": [
+  {
+   "id": "color-contrast",
+   "nodes": 3,
+   "details": [
+    {
+     "target": [
+      ".city-story__lead"
+     ],
+     "msg": "Element has insufficient color contrast of 1.21 (foreground color: #2a1d14, background color: #0e0905, font size: 14.8pt (19.6992px), font weight: normal). Expected contrast ratio of 4.5:1"
+    },
+    {
+     "target": [
+      ".city-story__text > p:nth-child(2)"
+     ],
+     "msg": "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 13.0pt (17.28px), font weight: normal). Expected contrast ratio of 4.5:1"
+    },
+    {
+     "target": [
+      ".city-story__text > p:nth-child(3)"
+     ],
+     "msg": "Element has insufficient color contrast of 2.23 (foreground color: #5b4636, background color: #0e0905, font size: 13.0pt (17.28px), font weight: normal). Expected contrast ratio of 4.5:1"
+    }
+   ]
+  }
+ ]
+}

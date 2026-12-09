@@ -1,0 +1,206 @@
+{
+ "m360_scrollBefore": {
+  "sw": 360,
+  "cw": 360,
+  "sx": 0
+ },
+ "m360_scrollAfter": {
+  "sx": 0,
+  "sw": 360,
+  "cw": 360
+ },
+ "m360_focus": [
+  {
+   "tag": "A",
+   "cls": "skip-link",
+   "txt": "Перейти к содержимому",
+   "vis": true,
+   "rect": "{\"x\":8,\"y\":8,\"width\":205,\"height\":44,\"top\":8,\"right\":213,\"bottom\":52,\"left\":8}"
+  },
+  {
+   "tag": "A",
+   "cls": "header-logo",
+   "txt": "MILOVI CAKE\nЧАСТНЫЙ КОНДИТЕР · СПБ",
+   "vis": true,
+   "rect": "{\"x\":24,\"y\":17,\"width\":175.890625,\"height\":38,\"top\":17,\"right\":199.890625,\"bottom\":55,\"left\":24}"
+  },
+  {
+   "tag": "BUTTON",
+   "cls": "burger-btn",
+   "txt": "Меню",
+   "vis": true,
+   "rect": "{\"x\":292,\"y\":14,\"width\":44,\"height\":44,\"top\":14,\"right\":336,\"bottom\":58,\"left\":292}"
+  },
+  {
+   "tag": "A",
+   "cls": "btn-primary btn-primary--hero ripple-wrap",
+   "txt": "ЗАКАЗАТЬ",
+   "vis": true,
+   "rect": "{\"x\":42,\"y\":646.421875,\"width\":276,\"height\":60,\"top\":646.421875,\"right\":318,\"bottom\":706.421875,\"left\":42}"
+  },
+  {
+   "tag": "A",
+   "cls": "btn-hero-messenger btn-hero-wa btn-hero-ring",
+   "txt": "Написать в WhatsApp",
+   "vis": true,
+   "rect": "{\"x\":111,\"y\":574.421875,\"width\":38,\"height\":40,\"top\":574.421875,\"right\":149,\"bottom\":614.421875,\"left\":111}"
+  },
+  {
+   "tag": "A",
+   "cls": "btn-hero-messenger btn-hero-tg btn-hero-ring",
+   "txt": "Написать в Telegram",
+   "vis": true,
+   "rect": "{\"x\":161,\"y\":574.421875,\"width\":38,\"height\":40,\"top\":574.421875,\"right\":199,\"bottom\":614.421875,\"left\":161}"
+  },
+  {
+   "tag": "A",
+   "cls": "btn-hero-messenger btn-hero-max btn-hero-ring",
+   "txt": "Написать в MAX",
+   "vis": true,
+   "rect": "{\"x\":211,\"y\":574.421875,\"width\":38,\"height\":40,\"top\":574.421875,\"right\":249,\"bottom\":614.421875,\"left\":211}"
+  },
+  {
+   "tag": "A",
+   "cls": "hero-trust-badge",
+   "txt": "4.8",
+   "vis": true,
+   "rect": "{\"x\":42,\"y\":533.421875,\"width\":84.34375,\"height\":19,\"top\":533.421875,\"right\":126.34375,\"bottom\":552.421875,\"left\":42}"
+  },
+  {
+   "tag": "A",
+   "cls": "hero-trust-badge",
+   "txt": "4.7",
+   "vis": true,
+   "rect": "{\"x\":136.34375,\"y\":533.421875,\"width\":98.34375,\"height\":19,\"top\":533.421875,\"right\":234.6875,\"bottom\":552.421875,\"left\":136.34375}"
+  },
+  {
+   "tag": "BUTTON",
+   "cls": "catalog-nav-item",
+   "txt": "Бисквит\n2 800 ₽/кг",
+   "vis": true,
+   "rect": "{\"x\":46.59375,\"y\":380.828125,\"width\":142.9375,\"height\":34.375,\"top\":380.828125,\"right\":189.53125,\"bottom\":415.203125,\"left\":46.59375}"
+  },
+  {
+   "tag": "BUTTON",
+   "cls": "catalog-nav-item",
+   "txt": "Бенто\n1 600 ₽",
+   "vis": true,
+   "rect": "{\"x\":197.53125,\"y\":380.828125,\"width\":115.875,\"height\":34.375,\"top\":380.828125,\"right\":313.40625,\"bottom\":415.203125,\"left\":197.53125}"
+  },
+  {
+   "tag": "BUTTON",
+   "cls": "catalog-nav-item",
+   "txt": "3D Торт\n5 000 ₽/кг",
+   "vis": true,
+   "rect": "{\"x\":47.59375,\"y\":423.203125,\"width\":143.9375,\"height\":34.375,\"top\":423.203125,\"right\":191.53125,\"bottom\":457.578125,\"left\":47.59375}"
+  }
+ ],
+ "burgerCount": 1,
+ "menuOpen": {
+  "cls": "mobile-menu open",
+  "ariaHidden": null,
+  "display": "flex",
+  "vis": 360
+ },
+ "focusAfterOpen": "<button type=\"button\" class=\"mobile-menu-close\" onclick=\"closeMobileMenu()\" aria-label=\"Закрыть меню\">\n      <svg width=",
+ "menuAfterEsc": {
+  "cls": "mobile-menu",
+  "active": "burgerBtn"
+ },
+ "d1440_scrollBefore": {
+  "sw": 1440,
+  "cw": 1440,
+  "sx": 0
+ },
+ "d1440_scrollAfter": {
+  "sx": 0,
+  "sw": 1440,
+  "cw": 1440
+ },
+ "d1440_focus": [
+  {
+   "tag": "A",
+   "cls": "skip-link",
+   "txt": "Перейти к содержимому",
+   "vis": true,
+   "rect": "{\"x\":8,\"y\":8,\"width\":205,\"height\":44,\"top\":8,\"right\":213,\"bottom\":52,\"left\":8}"
+  },
+  {
+   "tag": "A",
+   "cls": "header-logo",
+   "txt": "MILOVI CAKE\nЧАСТНЫЙ КОНДИТЕР · СПБ",
+   "vis": true,
+   "rect": "{\"x\":60,\"y\":17,\"width\":175.890625,\"height\":38,\"top\":17,\"right\":235.890625,\"bottom\":55,\"left\":60}"
+  },
+  {
+   "tag": "A",
+   "cls": "header-trust-badge",
+   "txt": "✦\nСертификаты обучения",
+   "vis": true,
+   "rect": "{\"x\":322.390625,\"y\":23,\"width\":153.203125,\"height\":26,\"top\":23,\"right\":475.59375,\"bottom\":49,\"left\":322.390625}"
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "txt": "О НАС",
+   "vis": true,
+   "rect": "{\"x\":568.078125,\"y\":26,\"width\":47.8125,\"height\":20,\"top\":26,\"right\":615.890625,\"bottom\":46,\"left\":568.078125}"
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "txt": "КАТАЛОГ",
+   "vis": true,
+   "rect": "{\"x\":647.890625,\"y\":26,\"width\":63.921875,\"height\":20,\"top\":26,\"right\":711.8125,\"bottom\":46,\"left\":647.890625}"
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "txt": "ГАЛЕРЕЯ",
+   "vis": true,
+   "rect": "{\"x\":743.8125,\"y\":26,\"width\":57.921875,\"height\":20,\"top\":26,\"right\":801.734375,\"bottom\":46,\"left\":743.8125}"
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "txt": "НАЧИНКИ",
+   "vis": true,
+   "rect": "{\"x\":833.734375,\"y\":26,\"width\":68.921875,\"height\":20,\"top\":26,\"right\":902.65625,\"bottom\":46,\"left\":833.734375}"
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "txt": "ОТЗЫВЫ",
+   "vis": true,
+   "rect": "{\"x\":934.65625,\"y\":26,\"width\":59.375,\"height\":20,\"top\":26,\"right\":994.03125,\"bottom\":46,\"left\":934.65625}"
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "txt": "КОНТАКТЫ",
+   "vis": true,
+   "rect": "{\"x\":1026.03125,\"y\":26,\"width\":75.484375,\"height\":20,\"top\":26,\"right\":1101.515625,\"bottom\":46,\"left\":1026.03125}"
+  },
+  {
+   "tag": "A",
+   "cls": "header-order ripple-wrap",
+   "txt": "ЗАКАЗАТЬ",
+   "vis": true,
+   "rect": "{\"x\":1133.515625,\"y\":17,\"width\":112.484375,\"height\":38,\"top\":17,\"right\":1246,\"bottom\":55,\"left\":1133.515625}"
+  },
+  {
+   "tag": "BUTTON",
+   "cls": "theme-toggle",
+   "txt": "Включить тёмную тему",
+   "vis": true,
+   "rect": "{\"x\":1278,\"y\":20,\"width\":32,\"height\":32,\"top\":20,\"right\":1310,\"bottom\":52,\"left\":1278}"
+  },
+  {
+   "tag": "BUTTON",
+   "cls": "header-cart-btn",
+   "txt": "Корзина",
+   "vis": true,
+   "rect": "{\"x\":1346,\"y\":21,\"width\":34,\"height\":30,\"top\":21,\"right\":1380,\"bottom\":51,\"left\":1346}"
+  }
+ ]
+}

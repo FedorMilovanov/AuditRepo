@@ -1,0 +1,360 @@
+{
+  "generatedAt": "2026-12-02T20:09:51.037Z",
+  "route": "/",
+  "viewport": "1440x900",
+  "runs": 12,
+  "runsWithViolations": 11,
+  "detail": [
+    {
+      "i": 0,
+      "theme": "light",
+      "nodes": [
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".section-kicker-aa"
+          ],
+          "html": "<span class=\"section-kicker-aa mb-3 block font-mono text-[9px] uppercase tracking-[0.44em]\">Четыре направления</span>",
+          "msg": "Element has insufficient color contrast of 2.64 (foreground color: #a69267, background color: #f4efe6, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".max-w-md"
+          ],
+          "html": "<p class=\"max-w-md font-serif text-base italic leading-[1.82] text-[var(--ink-50)]\">Четыре главных раздела — шефы, техники, рецепты и аналитика кондитерского ми",
+          "msg": "Element has insufficient color contrast of 2.44 (foreground color: #9e9a94, background color: #f4efe6, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ],
+      "animatedishElements": 34
+    },
+    {
+      "i": 0,
+      "theme": "dark",
+      "nodes": [
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".section-kicker-aa"
+          ],
+          "html": "<span class=\"section-kicker-aa mb-3 block font-mono text-[9px] uppercase tracking-[0.44em]\">Четыре направления</span>",
+          "msg": "Element has insufficient color contrast of 3.31 (foreground color: #77673e, background color: #161412, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".max-w-md"
+          ],
+          "html": "<p class=\"max-w-md font-serif text-base italic leading-[1.82] text-[var(--ink-50)]\">Четыре главных раздела — шефы, техники, рецепты и аналитика кондитерского ми",
+          "msg": "Element has insufficient color contrast of 2.51 (foreground color: #595651, background color: #161412, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ],
+      "animatedishElements": 34
+    },
+    {
+      "i": 1,
+      "theme": "light",
+      "nodes": [
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".section-kicker-aa"
+          ],
+          "html": "<span class=\"section-kicker-aa mb-3 block font-mono text-[9px] uppercase tracking-[0.44em]\">Четыре направления</span>",
+          "msg": "Element has insufficient color contrast of 2.64 (foreground color: #a69267, background color: #f4efe6, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".max-w-md"
+          ],
+          "html": "<p class=\"max-w-md font-serif text-base italic leading-[1.82] text-[var(--ink-50)]\">Четыре главных раздела — шефы, техники, рецепты и аналитика кондитерского ми",
+          "msg": "Element has insufficient color contrast of 2.44 (foreground color: #9e9a94, background color: #f4efe6, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ],
+      "animatedishElements": 34
+    },
+    {
+      "i": 1,
+      "theme": "dark",
+      "nodes": [
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".section-kicker-aa"
+          ],
+          "html": "<span class=\"section-kicker-aa mb-3 block font-mono text-[9px] uppercase tracking-[0.44em]\">Четыре направления</span>",
+          "msg": "Element has insufficient color contrast of 1.97 (foreground color: #51462c, background color: #161412, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".max-w-md"
+          ],
+          "html": "<p class=\"max-w-md font-serif text-base italic leading-[1.82] text-[var(--ink-50)]\">Четыре главных раздела — шефы, техники, рецепты и аналитика кондитерского ми",
+          "msg": "Element has insufficient color contrast of 1.67 (foreground color: #3f3c38, background color: #161412, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ],
+      "animatedishElements": 34
+    },
+    {
+      "i": 2,
+      "theme": "light",
+      "nodes": [
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".section-kicker-aa"
+          ],
+          "html": "<span class=\"section-kicker-aa mb-3 block font-mono text-[9px] uppercase tracking-[0.44em]\">Четыре направления</span>",
+          "msg": "Element has insufficient color contrast of 2.89 (foreground color: #a08b5c, background color: #f4efe6, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".max-w-md"
+          ],
+          "html": "<p class=\"max-w-md font-serif text-base italic leading-[1.82] text-[var(--ink-50)]\">Четыре главных раздела — шефы, техники, рецепты и аналитика кондитерского ми",
+          "msg": "Element has insufficient color contrast of 2.66 (foreground color: #97938d, background color: #f4efe6, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ],
+      "animatedishElements": 34
+    },
+    {
+      "i": 2,
+      "theme": "dark",
+      "nodes": [
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".section-kicker-aa"
+          ],
+          "html": "<span class=\"section-kicker-aa mb-3 block font-mono text-[9px] uppercase tracking-[0.44em]\">Четыре направления</span>",
+          "msg": "Element has insufficient color contrast of 1.97 (foreground color: #51462c, background color: #161412, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".max-w-md"
+          ],
+          "html": "<p class=\"max-w-md font-serif text-base italic leading-[1.82] text-[var(--ink-50)]\">Четыре главных раздела — шефы, техники, рецепты и аналитика кондитерского ми",
+          "msg": "Element has insufficient color contrast of 1.66 (foreground color: #3e3c38, background color: #161412, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ],
+      "animatedishElements": 34
+    },
+    {
+      "i": 3,
+      "theme": "light",
+      "nodes": [
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".section-kicker-aa"
+          ],
+          "html": "<span class=\"section-kicker-aa mb-3 block font-mono text-[9px] uppercase tracking-[0.44em]\">Четыре направления</span>",
+          "msg": "Element has insufficient color contrast of 3.16 (foreground color: #9a8453, background color: #f4efe6, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".max-w-md"
+          ],
+          "html": "<p class=\"max-w-md font-serif text-base italic leading-[1.82] text-[var(--ink-50)]\">Четыре главных раздела — шефы, техники, рецепты и аналитика кондитерского ми",
+          "msg": "Element has insufficient color contrast of 2.88 (foreground color: #908d87, background color: #f4efe6, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ],
+      "animatedishElements": 34
+    },
+    {
+      "i": 4,
+      "theme": "light",
+      "nodes": [
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".section-kicker-aa"
+          ],
+          "html": "<span class=\"section-kicker-aa mb-3 block font-mono text-[9px] uppercase tracking-[0.44em]\">Четыре направления</span>",
+          "msg": "Element has insufficient color contrast of 1.55 (foreground color: #cdc1a7, background color: #f4efe6, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".max-w-md"
+          ],
+          "html": "<p class=\"max-w-md font-serif text-base italic leading-[1.82] text-[var(--ink-50)]\">Четыре главных раздела — шефы, техники, рецепты и аналитика кондитерского ми",
+          "msg": "Element has insufficient color contrast of 1.5 (foreground color: #c9c5bd, background color: #f4efe6, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ],
+      "animatedishElements": 34
+    },
+    {
+      "i": 4,
+      "theme": "dark",
+      "nodes": [
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".max-w-md"
+          ],
+          "html": "<p class=\"max-w-md font-serif text-base italic leading-[1.82] text-[var(--ink-50)]\">Четыре главных раздела — шефы, техники, рецепты и аналитика кондитерского ми",
+          "msg": "Element has insufficient color contrast of 3.78 (foreground color: #75716b, background color: #161412, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ],
+      "animatedishElements": 34
+    },
+    {
+      "i": 5,
+      "theme": "light",
+      "nodes": [
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".section-kicker-aa"
+          ],
+          "html": "<span class=\"section-kicker-aa mb-3 block font-mono text-[9px] uppercase tracking-[0.44em]\">Четыре направления</span>",
+          "msg": "Element has insufficient color contrast of 2.64 (foreground color: #a69267, background color: #f4efe6, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".max-w-md"
+          ],
+          "html": "<p class=\"max-w-md font-serif text-base italic leading-[1.82] text-[var(--ink-50)]\">Четыре главных раздела — шефы, техники, рецепты и аналитика кондитерского ми",
+          "msg": "Element has insufficient color contrast of 2.44 (foreground color: #9e9a94, background color: #f4efe6, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ],
+      "animatedishElements": 34
+    },
+    {
+      "i": 5,
+      "theme": "dark",
+      "nodes": [
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".section-kicker-aa"
+          ],
+          "html": "<span class=\"section-kicker-aa mb-3 block font-mono text-[9px] uppercase tracking-[0.44em]\">Четыре направления</span>",
+          "msg": "Element has insufficient color contrast of 1.36 (foreground color: #342e20, background color: #161412, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "rule": "color-contrast",
+          "target": [
+            ".max-w-md"
+          ],
+          "html": "<p class=\"max-w-md font-serif text-base italic leading-[1.82] text-[var(--ink-50)]\">Четыре главных раздела — шефы, техники, рецепты и аналитика кондитерского ми",
+          "msg": "Element has insufficient color contrast of 1.25 (foreground color: #2b2826, background color: #161412, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ],
+      "animatedishElements": 34
+    }
+  ],
+  "all": [
+    {
+      "i": 0,
+      "theme": "light",
+      "count": 2,
+      "rules": [
+        "color-contrast",
+        "color-contrast"
+      ]
+    },
+    {
+      "i": 0,
+      "theme": "dark",
+      "count": 2,
+      "rules": [
+        "color-contrast",
+        "color-contrast"
+      ]
+    },
+    {
+      "i": 1,
+      "theme": "light",
+      "count": 2,
+      "rules": [
+        "color-contrast",
+        "color-contrast"
+      ]
+    },
+    {
+      "i": 1,
+      "theme": "dark",
+      "count": 2,
+      "rules": [
+        "color-contrast",
+        "color-contrast"
+      ]
+    },
+    {
+      "i": 2,
+      "theme": "light",
+      "count": 2,
+      "rules": [
+        "color-contrast",
+        "color-contrast"
+      ]
+    },
+    {
+      "i": 2,
+      "theme": "dark",
+      "count": 2,
+      "rules": [
+        "color-contrast",
+        "color-contrast"
+      ]
+    },
+    {
+      "i": 3,
+      "theme": "light",
+      "count": 2,
+      "rules": [
+        "color-contrast",
+        "color-contrast"
+      ]
+    },
+    {
+      "i": 3,
+      "theme": "dark",
+      "count": 0,
+      "rules": []
+    },
+    {
+      "i": 4,
+      "theme": "light",
+      "count": 2,
+      "rules": [
+        "color-contrast",
+        "color-contrast"
+      ]
+    },
+    {
+      "i": 4,
+      "theme": "dark",
+      "count": 1,
+      "rules": [
+        "color-contrast"
+      ]
+    },
+    {
+      "i": 5,
+      "theme": "light",
+      "count": 2,
+      "rules": [
+        "color-contrast",
+        "color-contrast"
+      ]
+    },
+    {
+      "i": 5,
+      "theme": "dark",
+      "count": 2,
+      "rules": [
+        "color-contrast",
+        "color-contrast"
+      ]
+    }
+  ]
+}
