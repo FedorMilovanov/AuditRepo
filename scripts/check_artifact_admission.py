@@ -58,7 +58,29 @@ def manifest_errors(root: Path, relative: str, size: int, digest: str) -> list[s
     return errors
 
 
-def artifact_admission_errors(root: Path, changed: list[str], tracked: list[str]) -> list[str]:
+REGULAR_GIT_MODES = {'100644', '100755'}
+
+
+def git_index_modes(root: Path) -> dict[str, str]:
+    """Read literal tracked paths and modes, not checkout-dependent file types."""
+    raw = subprocess.check_output(['git', 'ls-files', '--stage', '-z'], cwd=root)
+    modes: dict[str, str] = {}
+    for entry in raw.split(b'\0'):
+        if not entry:
+            continue
+        metadata, name = entry.split(b'\t', 1)
+        mode, _object, stage = metadata.decode('ascii').split()
+        relative = name.decode('utf-8')
+        if stage != '0' or relative in modes:
+            raise ValueError(f'unmerged or ambiguous index entry: {relative}')
+        modes[relative] = mode
+    return modes
+
+
+def artifact_admission_errors(
+    root: Path, changed: list[str], tracked: list[str],
+    *, tracked_modes: dict[str, str] | None = None,
+) -> list[str]:
     # Git stores a symbolic link's target string, not the referenced bytes.
     # Reject links before is_file()/hashing, including dangling links.
     errors: list[str] = []
@@ -69,9 +91,21 @@ def artifact_admission_errors(root: Path, changed: list[str], tracked: list[str]
         p[:-len(sidecar_suffix)] for p in changed if p.endswith(sidecar_suffix)
         and Path(p[:-len(sidecar_suffix)]).suffix.lower() in ARTIFACT_EXTENSIONS
     }
+    modes = tracked_modes or {}
+    invalid_modes = {
+        p for p in candidates if p in modes and modes[p] not in REGULAR_GIT_MODES
+    }
+    errors.extend(f'{p}: artifact Git mode {modes[p]} is not a regular blob'
+                  for p in sorted(invalid_modes))
     linked = {p for p in candidates if (root / p).is_symlink()}
     errors.extend(f'{p}: artifact must not be a symbolic link' for p in sorted(linked))
+    linked |= invalid_modes
     for relative in sorted(candidates - linked):
+        sidecar = relative + sidecar_suffix
+        if ((root / relative).is_file() or relative in modes) and (
+            sidecar in modes and modes[sidecar] not in REGULAR_GIT_MODES
+        ):
+            errors.append(f'{relative}: artifact sidecar Git mode {modes[sidecar]} is not a regular blob')
         if (root / relative).is_file() and (root / f'{relative}{sidecar_suffix}').is_symlink():
             errors.append(f'{relative}: artifact sidecar must not be a symbolic link')
     changed_artifacts = [
@@ -97,7 +131,9 @@ def artifact_admission_errors(root: Path, changed: list[str], tracked: list[str]
     hashes: dict[tuple[int, str], list[str]] = {}
     for relative in tracked:
         path = root / relative
-        if Path(relative).suffix.lower() not in ARTIFACT_EXTENSIONS or path.is_symlink() or not path.is_file():
+        if (Path(relative).suffix.lower() not in ARTIFACT_EXTENSIONS
+                or relative in modes and modes[relative] not in REGULAR_GIT_MODES
+                or path.is_symlink() or not path.is_file()):
             continue
         size = path.stat().st_size
         digest = sha256(path)
@@ -178,8 +214,12 @@ def main() -> int:
             return 1
         return 0
     changed = read_changed_paths(args.changed_paths)
-    tracked = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')
-    errors = artifact_admission_errors(ROOT, changed, [item for item in tracked if item])
+    try:
+        modes = git_index_modes(ROOT)
+    except (OSError, UnicodeError, ValueError, subprocess.CalledProcessError) as error:
+        print(f'AUDITREPO ARTIFACT ADMISSION: FAIL: {error}', file=sys.stderr)
+        return 1
+    errors = artifact_admission_errors(ROOT, changed, list(modes), tracked_modes=modes)
     if errors:
         print('AUDITREPO ARTIFACT ADMISSION: FAIL')
         for error in errors:
