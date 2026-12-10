@@ -14,7 +14,8 @@ Source commit: cfb7ff60f796b066618474b1385512efdbe4d34b (AuditRepo base; Product
 - `evidence/vt-probe*.json` + `evidence/vt-probes/*.mjs` — VT-пробы (API, HTML-морф, SVG-граница, дубликаты, reduced-motion, прерывание) + скрипты.
 - `evidence/vt-html-anchor-mid.png` / `vt-svg-g-mid.png` — визуальные свидетельства (HTML-морф vs root-crossfade).
 - `evidence/mating_unit_fixture.py` + `_report.json` + `.svg` — фикстур юнита Иакова (8/8 PASS) + SVG-рендер.
+- `evidence/nav-probe*.json` + `evidence/vt-nav-fixtures/` — H-VT-NAV: прод-паттерн ссылочного fade без `@view-transition` = no-op; правило обязательно в обоих документах (REPORT §3.7).
 
-**Границы:** Product/Research не изменялись; браузерная волна выполнена на изолированном Chromium 153 (`/tmp/arena-browser`, по ARENA_BROWSER_READINESS) — Firefox/WebKit NOT_TESTED, живые роуты Product не открывались, H-VT-NAV не проверялась; MASTER_BUG_MATRIX не изменён.
+**Границы:** Product/Research не изменялись; браузерная волна выполнена на изолированном Chromium 153 (`/tmp/arena-browser`, по ARENA_BROWSER_READINESS) — Firefox/WebKit NOT_TESTED, живые роуты Product не открывались (H-VT-NAV — локальные фикстуры); MASTER_BUG_MATRIX не изменён.
 
-**Как воспроизвести:** `python3 evidence/recompute_claims.py` и `python3 evidence/mating_unit_fixture.py <out.svg> <out.json>` (нужен `gh` с доступом к FedorMilovanov/gb-is-my-strength, чтение); VT-пробы — `evidence/vt-probes/*.mjs` на стеке из ARENA_BROWSER_READINESS §3.
+**Как воспроизвести:** `python3 evidence/recompute_claims.py` и `python3 evidence/mating_unit_fixture.py <out.svg> <out.json>` (нужен `gh` с доступом к FedorMilovanov/gb-is-my-strength, чтение); VT-пробы — `evidence/vt-probes/*.mjs` на стеке из ARENA_BROWSER_READINESS §3 (nav-пробы: `python3 -m http.server 8931` в `vt-nav-fixtures/`).

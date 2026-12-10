@@ -1,0 +1,30 @@
+{
+  "engine": "chromium",
+  "version": "153.0.8010.0",
+  "cases": {
+    "E_source_rule_only": {
+      "url": "http://127.0.0.1:8931/page2plain.html",
+      "done": true,
+      "snaps": [
+        {
+          "tag": "sync",
+          "avt": true,
+          "anims": []
+        },
+        {
+          "tag": "raf1",
+          "avt": false,
+          "anims": []
+        },
+        {
+          "tag": "t100",
+          "avt": false,
+          "anims": []
+        }
+      ],
+      "errs": [
+        "InvalidStateError: Transition was aborted because of invalid state. ViewTransition opt-in disabled"
+      ]
+    }
+  }
+}
