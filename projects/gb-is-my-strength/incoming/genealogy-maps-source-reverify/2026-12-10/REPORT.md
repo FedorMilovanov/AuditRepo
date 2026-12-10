@@ -189,6 +189,16 @@ GitHub job-step API на всех трёх exact heads показывает па
 
 Это **подтверждает только статический data/geometry contract** опубликованного JSON specimen #738. Не подтверждает его браузерную трансформацию камеры, реальный in-place interaction, визуальную читаемость, accessibility, perf или release acceptance; этих прогонов я не запускал.
 
+### P3. #738 L0 JSON: карточки, admitted-проекции и «веера» сверены с Product
+
+На точном актуальном #738 head `c330e5a666a9e81d2679d0c27d68cd15f1e3a5a5` независимо сравнил `evidence/scene-l0.json` (blob `8a428e3d82641709a00f37ece2d44aa9f313fa7d`) с Product `layout-l0.json` (blob `ab042205784cc9f732c243e65fc50501e948798e`), `groups.json` (`4c03c44e2ed98632874ef01190cfb542c91bbd93`) и publishable persons/relations на `850a1ca…`. Сцену прочитал как JSON и Python-пересчётом сопоставил источник по ID, а не по имени.
+
+- **24/24 карточки** совпадают с Product build-layout по ID, типу, label и координатам/размерам: 10 spine anchors и 14 `mega` clusters (`cluster--<id>` в Product layout). Никакая новая геометрия L0 или изменение Product layout этим specimen не вводится.
+- Пересчёт `admitted(group) = groups[group].members ∩ publishable person IDs` даёт **355 membership pairs**. Во всех 14 scene clusters совпадают точные ID-множества, `corpus` raw count, `admitted` intersection count, `empty` flag и badge. `fanCurves` содержит ровно эти 355 уникальных `(cluster, member)` пар — ни пропуска, ни лишней пары; конечные координаты каждой кривой совпадают с координатами её member с точностью сериализации до 0.1 единицы (максимальный остаток по оси 0.0498).
+- Отдельный `proposed-women-figures` содержит ровно 8 женщин-источников publishable mother relations, которые отсутствуют в union draft-clusters; все 8 ID и русские подписи сверены с persons source. В JSON группа помечена **`proposed`** и требует решения редакции/владельца: это не часть Product `groups.json`, не certified cluster и не новое родство.
+
+Вывод ограничен **статической согласованностью данных и карточной геометрии** #738 с Product snapshot. Проверка не исполняла SVG-кривые в браузере и не удостоверяет hit-testing по fan, доступность, визуальное качество, производительность или принятие предложенной группы.
+
 ### G1. Mapbox label placement: механизм подтверждён source, не Product acceptance
 
 Проверены только GitHub-hosted источники:
