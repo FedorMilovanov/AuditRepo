@@ -6,6 +6,7 @@
 - Date: 2026-12-10
 - AuditRepo base: `cfb7ff60f796b066618474b1385512efdbe4d34b` (main)
 - Product anchor (read-only): `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`
+- Evidence anchor: FedorMilovanov/gb-is-my-strength @ 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5 (read-only Product main snapshot pinned for this intake).
 - Environment: Arena sandbox; Node v22.22.3; blobless sparse clone of Product in /tmp (read-only);
   `raw.githubusercontent.com` unreachable (documented HOLD in evidence).
 

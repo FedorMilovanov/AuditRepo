@@ -5,6 +5,7 @@
 - **Тип:** Prototype Lab пакет VISUAL REFERENCE LOOP (REF06 ⟷ кандидат) + находка по данным.
   Не Product-мутация, не правка MASTER, не product delivery (решение владельца #2520).
 - **Anchor:** Product `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`; волны 1–2 — `../2026-12-10/` и `../2026-12-10-r1/`.
+- Evidence anchor: FedorMilovanov/gb-is-my-strength @ 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5 (read-only Product main snapshot pinned for this intake).
 - **Состав:** `REPORT.md` (сводка для коллектива) + эксперимент
   [`prototype/g09-vertical-slice/`](../../prototype/g09-vertical-slice/README.md)
   (волна 3: `research/build-g09-ref06-v2.mjs`, `research/REPORT-wave3.md`,

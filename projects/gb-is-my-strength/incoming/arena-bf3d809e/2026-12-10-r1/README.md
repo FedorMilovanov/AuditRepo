@@ -4,8 +4,8 @@
 - **Агент:** arena-bf3d809e · **Дата:** 2026-12-10 (вторая волна, тот же день)
 - **Тип:** cross-verification пакетов коллег + воспроизводимый Prototype Lab эксперимент
   (вертикальный срез G09: L0 веера + L1 Иаков in-place). Не Product-мутация, не правка MASTER.
-- **Anchor:** Product `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`; AuditRepo main движется
-  (волну 1 см. `../2026-12-10/`).
+- **Anchor:** Product `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`; AuditRepo main движется (волну 1 см. `../2026-12-10/`).
+- Evidence anchor: FedorMilovanov/gb-is-my-strength @ 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5 (read-only Product main snapshot pinned for this intake).
 - **Состав:** `REPORT.md` (сверка с #736/#737/#739, итоги) + ссылка на эксперимент
   [`prototype/g09-vertical-slice/`](../../prototype/g09-vertical-slice/README.md)
   (README, provenance, research/REPORT.md, evidence/scene-*.json, specimen-*.svg, metrics.json).
