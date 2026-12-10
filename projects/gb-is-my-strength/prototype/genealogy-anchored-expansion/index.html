@@ -808,23 +808,32 @@ async function runMeasurements(){
     for (const entry of CHAIN_SEQUENCES.filter(e => e.key !== 'chain')){
       selectSon('judah--gen-29-35'); await wait(40);
       showChain(instantPath); await wait(120);
+      // peer review fix: sample the anchor BEFORE the column switch so the claim
+      // covers switch drift itself, not only the run open/close cycle
+      const preSwitch = grab(judahCard);
       switchChain(entry.key, instantPath); await wait(140);
-      const a0 = grab(judahCard);
+      const afterSwitch = grab(judahCard);
       const ri = CH.runs.reduce((m, r, i) => r.inner.length > CH.runs[m].inner.length ? i : m, 0);
       toggleRun(ri); await wait(60);                                // expand the longest run
       const innerRows = (runNodes[ri].listG.getAttribute('display') !== 'none')
         ? runNodes[ri].listG.querySelectorAll('text.run-inner-row').length : 0;
       toggleRun(ri); await wait(60);                                // collapse again
-      const a1 = grab(judahCard);
+      const afterCycle = grab(judahCard);
+      const dSwitch = disp(preSwitch.screen, afterSwitch.screen);
+      const dCycle  = disp(afterSwitch.screen, afterCycle.screen);
       results.checks.columns[entry.key] = {
         title: CH.title, persons: CH.totalPersons, glyphs: CH.runs.length,
-        anchorDriftPx: +disp(a0.screen, a1.screen).toFixed(3),
+        switchDriftPx: +dSwitch.toFixed(3),
+        runCycleDriftPx: +dCycle.toFixed(3),
+        anchorDriftPx: +Math.max(dSwitch, dCycle).toFixed(3),
         glyphsShown: runNodes.filter(r => r.grp.style.display !== 'none').length,
-        innerRowsShown: innerRows
+        innerRowsShown: innerRows,
+        innerRowsExpected: CH.runs[ri].inner.length
       };
       results.checks.columns[entry.key].PASS =
-        results.checks.columns[entry.key].anchorDriftPx <= 1 &&
-        results.checks.columns[entry.key].glyphsShown === CH.runs.length;
+        dSwitch <= 1 && dCycle <= 1 &&
+        results.checks.columns[entry.key].glyphsShown === CH.runs.length &&
+        innerRows === CH.runs[ri].inner.length;                     // explicit expected-rows assertion
       hideChain(instantPath); await wait(80);
       results.checks.PASS = results.checks.PASS && results.checks.columns[entry.key].PASS;
     }

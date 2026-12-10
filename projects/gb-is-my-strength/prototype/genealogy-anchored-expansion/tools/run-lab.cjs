@@ -7,7 +7,7 @@ const OUT = '/home/user/AuditRepo/projects/gb-is-my-strength/prototype/genealogy
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({
-    executablePath: '/tmp/chromium',
+    executablePath: process.env.CHROMIUM_PATH || '/tmp/chromium',   // see references/ARENA_BROWSER_READINESS.md
     args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--force-color-profile=srgb']
   });
   const errors = [];
