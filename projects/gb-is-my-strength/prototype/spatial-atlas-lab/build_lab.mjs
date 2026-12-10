@@ -933,20 +933,46 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
   }
 
   function renderGospels() {
-    const rows = Math.max(DATA.matthew.length, DATA.luke.length);
-    const totalH = 140 + rows * 44;
-    baseVb = [-480, -60, 960, Math.min(totalH, 1200)];
-    let out = \`<text x="0" y="-18" text-anchor="middle" font-size="24" font-weight="bold" fill="var(--ink)">Две родословные Христа: Мф 1 и Лк 3</text>
-      <text x="0" y="6" text-anchor="middle" font-size="12.5" fill="var(--gold)" font-style="italic">Текстовые последовательности без принудительного склеивания омонимов (Салафииль/Зоровавель)</text>
-      <text x="-210" y="42" text-anchor="middle" font-size="15" font-weight="bold" fill="var(--mt)">Матфей 1 (\${DATA.matthew.length} шагов · вниз)</text>
-      <text x="210" y="42" text-anchor="middle" font-size="15" font-weight="bold" fill="var(--lk)">Лука 3 (\${DATA.luke.length} шагов · вверх)</text>\`;
-    const limit = Math.min(rows, 22);
-    for (let i = 0; i < limit; i++) {
-      const y = 64 + i * 44;
-      const m = DATA.matthew[i], l = DATA.luke[i];
-      if (m) out += cardSvg({ x: -320, y, w: 220, h: 36, title: m.name, sub: m.ref, pid: m.personId || '', stroke: 'var(--mt)' });
-      if (l) out += cardSvg({ x: 100, y, w: 220, h: 36, title: l.name, sub: l.ref, pid: l.personId || '', stroke: 'var(--lk)' });
-    }
+    baseVb = [-520, -70, 1040, 845];
+    const mt = DATA.matthew;
+    const lkAsc = [...DATA.luke].reverse(); // Adam (top) -> Jesus (bottom)
+    const lkSharedIdx = new Map();
+    lkAsc.forEach((o, i) => { if (o.personId) lkSharedIdx.set(o.personId, i); });
+    const sharedSet = new Set(mt.filter(m => m.personId && lkSharedIdx.has(m.personId)).map(m => m.personId));
+
+    // Structured comparative milestones (TimeNet alignment over Matthew 42 vs Luke 76)
+    const rows = [
+      { mLabel: '— (до Авраама не приводится)', mId: '', lLabel: 'Адам → … → Фарра (20 шагов · Быт 5/11)', lId: 'adam--gen-2-19', bridge: 'luke-only' },
+      { mLabel: '1. Авраам → Исаак → Иаков → Иуда', mId: 'abraham--gen-11-26', lLabel: 'Авраам → Исаак → Иаков → Иуда', lId: 'abraham--gen-11-26', bridge: 'shared', tag: '14 общих якорей' },
+      { mLabel: 'Фарес → … → Вооз → Овид → Иессей', mId: 'perez--gen-38-29', lLabel: 'Фарес → … → Вооз → Овид → Иессей', lId: 'perez--gen-38-29', bridge: 'shared' },
+      { mLabel: '14. Давид (царь)', mId: 'david--rut-4-17', lLabel: 'Давид (царь)', lId: 'david--rut-4-17', bridge: 'shared', hero: true },
+      { mLabel: '15. Соломон → цари Иудеи (14 имён)', mId: 'solomon--2sa-5-14', lLabel: 'Нафан → потомки вне трона (20 имён)', lId: 'nathan--2sa-5-14', bridge: 'fork', tag: 'ветвление от Давида' },
+      { mLabel: 'Иехония → Салафииль → Зоровавель (Мф)', mId: 'shealtiel--1ch-3-17', lLabel: 'Нирий → Салафииль → Зоровавель (Лк)', lId: '', bridge: 'homonym', tag: 'не склеено (омонимы)' },
+      { mLabel: 'Авиуд → … → Елеазар → Матфан (9 имён)', mId: 'matthan--mat-1-15', lLabel: 'Риса → … → Мелхий → Матфат (17 имён)', lId: '', bridge: 'fork' },
+      { mLabel: '40. Иаков (отец Иосифа)', mId: 'jacob--mat-1-15', lLabel: 'Илий (no-publishable-relation)', lId: 'heli--luk-3-23', bridge: 'cain', tag: 'текстовая развилка (Лк 3:23)' },
+      { mLabel: '41. Иосиф (legal-parent)', mId: 'joseph--mat-1-16', lLabel: 'Иосиф («как думали»)', lId: 'joseph--mat-1-16', bridge: 'shared' },
+      { mLabel: '42. Иисус Христос (Мессия)', mId: 'jesus--isa-7-14', lLabel: 'Иисус Христос', lId: 'jesus--isa-7-14', bridge: 'shared', hero: true },
+    ];
+    let out = \`<text x="0" y="-28" text-anchor="middle" font-size="24" font-weight="bold" fill="var(--ink)">Синхронизация Мф 1 (\${mt.length}) и Лк 3 (\${lkAsc.length})</text>
+      <text x="0" y="-4" text-anchor="middle" font-size="12.5" fill="var(--gold)" font-style="italic">\${sharedSet.size} общих ID (Авраам…Давид, Иосиф, Иисус) · 2 текстовые развилки без автосклейки (Илий, Каинан Лк 3:36)</text>
+      <text x="-270" y="32" text-anchor="middle" font-size="15" font-weight="bold" fill="var(--mt)">Матфей 1:1–17 (\${mt.length} шагов)</text>
+      <text x="270" y="32" text-anchor="middle" font-size="15" font-weight="bold" fill="var(--lk)">Лука 3:23–38 (\${lkAsc.length} шагов)</text>\`;
+    rows.forEach((rw, idx) => {
+      const y = 52 + idx * 60;
+      if (rw.bridge === 'shared') {
+        out += \`<path d="M-110,\${y+24} C-40,\${y+24} 40,\${y+24} 110,\${y+24}" fill="none" stroke="var(--gold)" stroke-width="\${rw.hero?3:2}" opacity=".85"/>\`;
+      } else if (rw.bridge === 'cain' || rw.bridge === 'homonym') {
+        out += \`<path d="M-110,\${y+24} C-40,\${y+24} 40,\${y+24} 110,\${y+24}" fill="none" stroke="var(--cain)" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8"/>\`;
+      }
+      if (rw.tag) {
+        out += \`<rect x="-94" y="\${y+12}" width="188" height="22" rx="11" fill="var(--card2)" stroke="\${rw.bridge==='shared'?'var(--gold)':'var(--cain)'}" stroke-width="1"/>
+          <text x="0" y="\${y+26.5}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="\${rw.bridge==='shared'?'var(--gold)':'var(--cain)'}">\${escHtml(rw.tag)}</text>\`;
+      }
+      out += cardSvg({ x: -430, y, w: 320, h: 46, title: rw.mLabel, sub: rw.mId ? 'Матфей 1' : '', pid: rw.mId, stroke: 'var(--mt)', hero: rw.hero });
+      out += cardSvg({ x: 110, y, w: 320, h: 46, title: rw.lLabel, sub: rw.lId ? 'Лука 3' : 'без ID в Мф', pid: rw.lId, stroke: rw.bridge==='cain' ? 'var(--cain)' : 'var(--lk)', hero: rw.hero, unadmitted: rw.bridge==='cain' });
+    });
+    out += \`<rect x="-430" y="655" width="860" height="30" rx="10" fill="var(--card2)" stroke="var(--cain)" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="0" y="674" text-anchor="middle" font-size="11.5" fill="var(--cain)">Текстовые утверждения без пары в publishable (2/116): Лк 3:23 (Иосиф ↔ Илий) и Лк 3:36 (Сала ↔ Каинан LXX)</text>\`;
     return out;
   }
 

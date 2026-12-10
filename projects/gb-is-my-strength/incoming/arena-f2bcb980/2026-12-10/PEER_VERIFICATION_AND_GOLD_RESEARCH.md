@@ -145,6 +145,32 @@ Addressing `#738` §1's finding that decorative 13-dot `pointer-events:none` clu
 - Collapsed non-empty clusters show proportional dot arcs (`0` dots for empty `Измаильтяне`, `1` for `Исав / Едом`, up to `8` for populated clusters) + interactive `[Веер +N]` toggles.
 - Expanding `Семья Авраама (REF09)` + `Дом Давида` in Chromium `153.0.8010.0` renders **`16` clickable member pills** (`236` total SVG marks `<= 1500`) with **`spineMaxShiftPx: 0`** (`0 px` displacement across all `9` spine cards — strict mental-map preservation per Elmqvist & Fekete `2010` §3.5.1–3.5.4).
 
+---
+
+## 7. Fleet-Wide Audit (`11/11` Print Sheets, `openbible-mapping.json`, `review-decisions.json`, and `2/116` Unmatched Gospel Assertions)
+
+Reproducible verification via [`evidence/audit_sheets_openbible_and_gospels.mjs`](./evidence/audit_sheets_openbible_and_gospels.mjs) ([`evidence/sheets-openbible-gospels-audit.json`](./evidence/sheets-openbible-gospels-audit.json)):
+
+### 7.1 `11/11` Pre-Built Print Sheets (`audit/atlas-preview/sheet-*.html`)
+
+- **Fleet footprint:** `11` HTML sheets totaling **`1,598,016 B`** (`752,658 B` embedded `<svg>`).
+- **100% (`11 / 11`) raster-filter exposure (`SA-ARCH-07`):** **Every single sheet** embeds **`4` `<filter>` definitions (`1` `feTurbulence` + `2` `feGaussianBlur`)**. All `8` Levant sheets (`avraam`, `early-church`, `ishod`, `maccabim`, `melachim`, `shoftim`, `shvatim`, `yeshua`) apply `filter="url(...)"` **`12` times** each (`103` `<use>` symbols); the `3` Mediterranean/Urheimat sheets (`nachalo`, `pavel`, `revelation`) apply it `1` time each (`4` `<use>` symbols). Thus the `25.24×` PDF raster-bloat reduction measured in §3.3 applies across the entire `11`-sheet export surface.
+
+### 7.2 OpenBible Enrichment, Draft Places & Review Decisions (`data/atlas/`)
+
+- **`places-draft.json`:** `133` occurrences → **`115` canonical places** (`13` cross-map); OpenBible enrichment covers `115/115` (`0` unmapped): **`48` `matchedAuto` + `49` `matchedCurated` (`openbible-mapping.json`) + `18` `noMatchDocumented`**, yielding **`97` lat/lon coordinates** and **`92` Wikidata QIDs**.
+- **`review-decisions.json`:** `13` `confirmedMerges`, `2` `mergeInto`, `1` `splits`, `33` `typeOverrides`, `5` `parentOverrides`, `11` `idRenames`, `4` `curatedConfirm`, `6` `manualGeo`, `2` `dossierConfirmed`.
+- **`karty/ishod/pihahiroth-authority.json`:** Enforces `renderSinglePoint: false` over the `3` uncertainty corridors (`PH-CAND-NORTH`, `PH-CAND-BALLAH`, `PH-CAND-BITTER`).
+
+### 7.3 Gospel Alignment (`Matthew 1` vs `Luke 3`) & Exact Anatomy of the `2 / 116` Unmatched Assertions
+
+- **Shared canonical anchors:** `Matthew 1` (`42` steps) and `Luke 3` (`76` steps) share **`16` canonical `personId`s** (`Abraham → … → David` `14` steps + `joseph--mat-1-16` + `jesus--isa-7-14`), while deliberately preserving homonym separation for `Shealtiel`/`Zerubbabel`.
+- **Exact `2 / 116` assertions with `relationCrosswalk.status === "no-publishable-relation"`:**
+  1. `luke:luke-3-23-2->luke-3-23-3`: **`joseph--mat-1-16 -> heli--luk-3-23`** (Luke 3:23 legal/levirate father vs Matthew 1:16 `jacob--mat-1-15`).
+  2. `luke:luke-3-35-5->luke-3-36-1`: **`shelah--gen-10-24 -> cainan--luk-3-36`** (Luke 3:36 / LXX secondary Cainan vs MT Gen 10:24).
+- **Prototype Lab verification (`10-genealogy-gospels-desktop.png`):** Updated `renderGospels()` into a chronological TimeNet-style comparative alignment view (`88` SVG marks `<= 1500`) linking the `16` shared IDs and explicitly surfacing the `2` non-collapsed textual forks (`Илий`, `Каинан LXX`).
+
+
 
 
 

@@ -103,6 +103,7 @@ try {
   const callsAfterReduced = await page.evaluate(() => window.__vtProbe.calls);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const gospelsMarks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
+  await page.screenshot({ path: path.join(EVIDENCE_DIR, '10-genealogy-gospels-desktop.png') });
 
   // Search & open L2 Dual-Tree
   await page.fill('#search-input', 'Авраам');
