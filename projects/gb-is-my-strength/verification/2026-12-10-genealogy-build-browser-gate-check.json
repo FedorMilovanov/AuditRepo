@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "project": "gb-is-my-strength",
+  "productAnchor": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+  "sourceBlobs": {
+    "package.json": {
+      "expected": "b6eb6c2733d88b1416ec7e1003763942108d04df",
+      "actual": "b6eb6c2733d88b1416ec7e1003763942108d04df",
+      "status": "PASS"
+    },
+    "scripts/astro7-satteri-contract.mjs": {
+      "expected": "5f49cdeb14ab39b4153f7ffd015d3d931b783a06",
+      "actual": "5f49cdeb14ab39b4153f7ffd015d3d931b783a06",
+      "status": "PASS"
+    },
+    "scripts/genealogy-browser-contract.mjs": {
+      "expected": "bffbca61af51b6dfa58964752692dcd27d7dcb16",
+      "actual": "bffbca61af51b6dfa58964752692dcd27d7dcb16",
+      "status": "PASS"
+    }
+  },
+  "build": {
+    "status": "PASS",
+    "node": "v22.23.4",
+    "command": "npm run astro:build",
+    "stdoutSha256": "ae9b773234e1d7d21b8ba9d16f57d18bd8203c41e4c8b6d14853f71c943c7d56",
+    "stderrSha256": "21a832d7d93a7bd0fd2ba91c042d781a37e1b677060bdcebaa2858fe3661019a",
+    "stdoutTail": [
+      "<time>   ├─ /nagornaya/chast-5/index.html (+<ms>) ",
+      "<time>   ├─ /nagornaya/istochniki/index.html (+<ms>) ",
+      "<time>   ├─ /nagornaya/nakhodki/index.html (+<ms>) ",
+      "<time>   ├─ /nagornaya/seriya/index.html (+<ms>) ",
+      "<time>   ├─ /nagornaya/index.html (+<ms>) ",
+      "<time>   ├─ /otstupniki/index.html (+<ms>) ",
+      "<time>   ├─ /pastor-series/index.html (+<ms>) ",
+      "<time>   ├─ /podrostok-za-kadrom/index.html (+<ms>) ",
+      "<time>   ├─ /rodosloviye/index.html (+<ms>) ",
+      "<time>   ├─ /updates/index.html (+<ms>) ",
+      "<time>   ├─ /index.html (+<ms>) ",
+      "<time> ✓ Completed in <duration>.",
+      "",
+      "<time> [build] ✓ Completed in <duration>.",
+      "<time> [@astrojs/sitemap] `sitemap-index.xml` created at `dist`",
+      "<time> [gb-reader-desktop] Published 73 Reader heads and 13 verified assets",
+      "<time> [build] 113 page(s) built in <duration>",
+      "<time> [build] Complete!"
+    ],
+    "stderrTail": [
+      "[Shiki] The language \"greek\" doesn't exist, falling back to \"plaintext\".",
+      "[Shiki] The language \"greek\" doesn't exist, falling back to \"plaintext\".",
+      "[Shiki] The language \"greek\" doesn't exist, falling back to \"plaintext\".",
+      "[Shiki] The language \"greek\" doesn't exist, falling back to \"plaintext\".",
+      "[Shiki] The language \"greek\" doesn't exist, falling back to \"plaintext\".",
+      "[Shiki] The language \"greek\" doesn't exist, falling back to \"plaintext\".",
+      "[Shiki] The language \"greek\" doesn't exist, falling back to \"plaintext\".",
+      "[Shiki] The language \"greek\" doesn't exist, falling back to \"plaintext\"."
+    ],
+    "distFileCount": 280,
+    "genealogyRouteBytes": 332593,
+    "genealogyRouteSha256": "f81b8ac76efd4007f402b76bf86dbfc5d25757e149cd508b92d8f06c685fb7b2"
+  },
+  "browser": {
+    "status": "BLOCKED_BROWSER_BINARY",
+    "browsers": [
+      "chromium"
+    ],
+    "viewports": [
+      "390x844"
+    ],
+    "exitCode": 1,
+    "stdoutTail": [
+      "::error title=Genealogy browser contract::browserType.launch: Executable doesn't exist at /home/user/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell | ╔════════════════════════════════════════════════════════════╗ | ║ Looks like Playwright was just installed or updated.       ║ | ║ Please run the following command to download new browsers: ║ | ║                                                            ║ | ║     npx playwright install                                 ║ | ║                                                            ║ | ║ <3 Playwright Team                                         ║ | ╚════════════════════════════════════════════════════════════╝"
+    ],
+    "stderrTail": [
+      "(node:<pid>) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/gb-product-current/src/components/genealogy/gospelSequences.ts is not specified and it doesn't parse as CommonJS.",
+      "Reparsing as ES module because module syntax was detected. This incurs a performance overhead.",
+      "To eliminate this warning, add \"type\": \"module\" to /tmp/gb-product-current/package.json.",
+      "(Use `node --trace-warnings ...` to show where the warning was created)",
+      "browserType.launch: Executable doesn't exist at /home/user/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell",
+      "╔════════════════════════════════════════════════════════════╗",
+      "║ Looks like Playwright was just installed or updated.       ║",
+      "║ Please run the following command to download new browsers: ║",
+      "║                                                            ║",
+      "║     npx playwright install                                 ║",
+      "║                                                            ║",
+      "║ <3 Playwright Team                                         ║",
+      "╚════════════════════════════════════════════════════════════╝",
+      "    at main (/tmp/gb-product-current/scripts/genealogy-browser-contract.mjs:1810:51) {",
+      "  log: [],",
+      "  name: 'Error'",
+      "}"
+    ]
+  },
+  "boundary": {
+    "staticBuild": "verified",
+    "browserRendering": "not-run",
+    "runtimeStaticParity": "unproven",
+    "accessibility": "unproven",
+    "mobile": "unproven",
+    "ownerAcceptance": "unproven",
+    "releaseApproval": "unproven",
+    "masterAdmission": "not-requested"
+  }
+}
