@@ -33,6 +33,8 @@
 | `evidence/10` | Admission funnel, the three fail-closed gates, and the correction to my own wave-1 claim |
 | `evidence/11` | End-to-end admission test on the real generator: 2 negative controls, 1 positive control, measured geometry |
 | `evidence/12` | Cluster coverage per cluster, empty-badge causality, and why the July L0 artwork does not depend on admission |
+| `WAVE5.md` | Fifth wave: reference 09's cluster-glyph idiom rendered, plus the negative control that shows two group boxes orphaned on shipped data |
+| `evidence/13` | The 11 cut mother edges, ref09's five idioms, iteration defects, and the witness status of the render (fixture, not browser) |
 
 Reproduction is deterministic: the harness reads only `data/genealogy/v2/publishable/{persons,relations}.json` at the anchor above and re-implements the shipped `layout.ts` parameters. See `artifacts/README.md`.
 

@@ -233,3 +233,66 @@ bbox by more than the measured 5-person case (≤1 %) without a positional claim
 **Blocked on owner confirmation** that a cluster glyph may display names that are not
 individually positioned on the tree — this is a product-semantic decision, not mine.
 
+---
+
+## 8. `GBS-GENEALOGY-MOTHER-FIELD-V1` — cheap curation fix, suggested P1
+### (unblocks reference 09's grouping key; see `WAVE5.md` §2, `evidence/13` §3)
+
+**Current problem.** Reference 09 groups the twelve tribes by **mother**:
+«Сыны Лии» 6, «Сыны Рахили» 2, «Сыны Валлы» 2, «Сыны Зелфы» 2. In raw
+`data/genealogy/v2/edges.json` all twelve `role=mother` edges exist. In the curated
+`data/genealogy/genealogy.json`, **11 of the 12 tribes have `mother: null`** (only
+Judah carries `mother: leah`); 147 of 154 persons have `father`, 11 have `mother`.
+The layout therefore groups tribes by father (Jacob) and the reference's primary
+grouping key is absent from the only corpus the runtime may read.
+
+**Why it is cheap.** Those eleven are already-certified persons. Filling their `mother`
+field adds **zero new persons** and no new raw records; it carries an existing raw fact
+into the curated skeleton, which then produces `curated-v1-explicit-field` parent edges
+through the existing generator (`evidence/11` §3 shows the mechanism already works for
+the five admitted persons).
+
+**Proposed action.** Populate `mother` for the eleven tribes from the raw edges; do not
+invent mothers for persons whose raw record has none; keep `publishableAdapter`'s
+mother-materialisation rule unchanged.
+
+**Acceptance.** (1) Generator + audit exit 0; persons unchanged at 154 (this unit adds
+no persons). (2) All twelve tribes carry a resolvable mother edge; the four sibling
+groups are derivable from certified data alone. (3) Generation rows do not increase
+(mother edges change X-order, not rank). (4) Relation-evidence obligations for the 11
+new edges are recorded as pending, not silently reviewed.
+
+**Evidence.** `evidence/13` §3. **Owner decision:** none needed beyond editorial sign-off
+on the mother attributions, which are direct scripture (Быт 29–30; 35:22–26; 46:15–25).
+
+---
+
+## 9. `SYS-GENEALOGY-THREE-SCENE-PRIMITIVES` — architectural, suggested P2
+### (person card / telescoped run glyph / cluster glyph; see `WAVE5.md` §6, `evidence/13`)
+
+**Current problem.** The runtime has exactly one scene primitive: the person card.
+Reference 09 uses **three** on a single screen — person card, **cluster glyph with a
+name fan**, and the «другие связи» dotted relation class. Wave 2 established the
+telescoped run glyph for lineage runs; wave 5 renders the cluster glyph and proves it
+composes at desktop width. Without the third primitive, non-genealogical sets (the
+twelve tribes, the apostles, the Lord's relatives) can only be handled by widening
+admission — measured in `evidence/11` §5 to cost +37 % bbox and −29 % card size for
+zero placeable content.
+
+**Proposed action.** Formalise three primitives in the scene model, each with an
+explicit layout role: `person-card` (topological node), `run-glyph` (telescoped
+lineage segment), `cluster-glyph` (non-topological set with a real name fan). Add a
+first-class `other-relations` edge kind that renders as the reference's dotted labelled
+line and is **excluded from dagre topology** (never a silent skip — `publishableAdapter`
+already aborts on unclassified kinds, keep that property).
+
+**Acceptance.** (1) A cluster glyph never claims a member is positioned on the tree.
+(2) Non-topological edges never affect rank assignment; adding one changes no node's
+generation row. (3) The reference-09 family scene is reproducible from certified data
+via the three primitives (the wave-5 fixture is the target). (4) No person is drawn
+both as a pill and as a card in the same view.
+
+**Evidence.** `WAVE5.md` §§3–6, `evidence/13`; renders
+`artifacts/renders/scene-ref09-candidate.png` and
+`…-negative-control-shipped.png` (fixture-level only — HOLD for browser witness).
+

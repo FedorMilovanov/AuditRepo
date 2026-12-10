@@ -39,3 +39,14 @@ cd gb-is-my-strength/docs/design-references/selected/01_genealogy_references/
 # the L1 radial raster
 node <this package>/artifacts/../render.mjs genealogy-l1-tribes-12.svg out.png 1400
 ```
+
+### Wave 5 (2026-12-10)
+
+| file | what it is | retention justification |
+|---|---|---|
+| `scene-ref09-candidate.png` | Concept fixture: reference-09 family scene rebuilt with three scene primitives over certified data + the wave-4 admission (159). Contains a right rail and legend row. | The only artifact in the package that shows the proposed *composition* rather than a measurement. Kept per `#740` as new, unreproducible-by-script content; the generator script is co-located (`artifacts/scene-v2.mjs`) so it can be re-derived at any time. |
+| `scene-ref09-negative-control-shipped.png` | Same code, same layout, shipped 154-person corpus only. «Сыны Валлы» / «Сыны Зелфы» have no parent connector. | The proof of the defect. A control is not a duplicate: it differs from the candidate in exactly one input and shows the two orphaned group boxes. Keep both or neither. |
+
+Both are fixture-level: standalone SVG, hand-authored positions, rasterised with
+`@resvg/resvg-js` and system fonts. They are **not** browser witnesses of the shipped
+runtime and must not be cited as such (`WAVE5.md` §5, `evidence/13` §7).
