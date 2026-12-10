@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "path": "projects/gb-is-my-strength/incoming/sever-glas/2026-12-01/evidence/screenshots/gill-whole-page/gill-context-dark-1440x900-whole-page.png",
+  "sha256": "ad08c085cc08733aa9a926f8a26842c724796c081df6015ddd183dfdc85d4f01",
+  "sizeBytes": 2477662,
+  "purpose": "Historical W61 table layout and Gill reader audit evidence, not current visual certification",
+  "provenance": "Original exact AuditRepo donor 7479446de282df2c046843d444449ee492f8d2f5 at projects/gb-is-my-strength/incoming/sever-glas/2026-12-01/evidence/screenshots/gill-whole-page/gill-context-dark-1440x900-whole-page.png; Product audit anchor b3b054c3126a1f15f3a4107764127584c44932c0.",
+  "retention": "Preserve non-reproducible historical measurement/capture and cross-agent review trace, with immutable byte identity."
+}
