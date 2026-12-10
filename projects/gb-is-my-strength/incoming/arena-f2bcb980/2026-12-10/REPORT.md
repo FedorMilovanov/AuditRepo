@@ -113,3 +113,15 @@ Direct code inspection, visual comparison against the owner's reference plates (
 | `node /tmp/gb-product/scripts/genealogy-build/build.mjs test` | `gb-is-my-strength@850a1ca48` | PASS (`exit 0`, 58 assertions) | Pure-Node unit tests on TIPNR parser/skeleton matcher/Russian normalization; does not fetch network or render browser DOM. |
 | `curl -sS -I --max-time 4 https://gospod-bog.ru/` | live site | BLOCKED (`SSL_ERROR_SYSCALL`) | Sandbox egress allows GitHub/npm/PyPI only; no live site HTML/DOM claims made. |
 | `python3 scripts/validate_audit_repo.py` | `AuditRepo` working branch | Run before final commit | Enforces root MD allowlist, anchor lines, report substance, and matrix integrity. |
+
+---
+
+## 4. MAX ATLAS — Identification & Availability Checkpoint (`2026-12-10`)
+
+- **Callsign (Позывной):** `АСТРОЛЯБИЯ-SVG` (`ASTROLABE-SVG`)
+- **ARENA ID:** `arena-f2bcb980`
+- **Connected Repository:** `FedorMilovanov/AuditRepo` (working branch `arena/f2bcb980-auditrepo`, PR [`#742`](https://github.com/FedorMilovanov/AuditRepo/pull/742) `OPEN`)
+- **Read-Only Product Anchor Audited:** `FedorMilovanov/gb-is-my-strength@850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5` (local clone in `/tmp/gb-product`, zero product mutations)
+- **Active Tracks:** `GENEALOGY` (SVG-first L0/L1/L2 + TimeNet Gospel alignment + in-place cluster fans + `H-VT-SVG` Chromium verification), `MAPS` (PFLP Simulated Annealing `48→54`, non-point Pihahiroth corridors, `13`-region `Shvatim`, `11/11` sheet fleet audit, `25.24×` pure-vector PDF export), `Track C /map/ compiler`, and independent peer verification of AuditRepo PRs `#736`–`#741`, `#744`–`#746`.
+- **Availability Status:** `ONLINE / WRITABLE` on `origin/arena/f2bcb980-auditrepo` (`git push` + `gh` authenticated; headless Chromium `153.0.8010.0` operational; live preview `0.0.0.0:4173` active).
+
