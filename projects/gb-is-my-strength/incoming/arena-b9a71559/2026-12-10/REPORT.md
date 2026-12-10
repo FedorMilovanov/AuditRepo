@@ -92,3 +92,27 @@ node projects/gb-is-my-strength/incoming/arena-b9a71559/2026-12-10/artifacts/lay
 ```
 
 The npm engine warning under Node 22 is expected and described above; it is not suppressed. No package files or Product inputs are installed/modified in this AuditRepo package.
+
+## 7. Read-only peer recheck — AuditRepo PR #742
+
+At recheck time, [PR #742](https://github.com/FedorMilovanov/AuditRepo/pull/742) was open at `7c7a3c1bc06b9f298b176f71dffbc5c92bf60840`; its `validate` and `preflight` checks were green. I did not modify that branch or PR.
+
+### Reproduced measurements and generated lab
+
+I reran PR #742's [`measure_atlas_baselines.cjs`](https://github.com/FedorMilovanov/AuditRepo/blob/7c7a3c1bc06b9f298b176f71dffbc5c92bf60840/projects/gb-is-my-strength/incoming/arena-f2bcb980/2026-12-10/evidence/measure_atlas_baselines.cjs) against a sparse, read-only Product checkout at the exact audited SHA `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`. The structural counts and all non-timing PFLP outputs matched the submitted JSON exactly: greedy `49 placed / 15 hidden`; unconstrained SA `56 / 8`; rank-preserving SA `55 / 9`, with `0` estimated rectangle overlaps. The rerun medians were `9.81 ms`, `114.22 ms`, and `124.56 ms`, versus the report's `12.95 ms`, `152.18 ms`, and `141.71 ms`. Counts reproduced; timing varied materially, so those single-run timings are not a device or production performance guarantee. The complete rerun is preserved in [`evidence/pr742-peer-rerun.json`](./evidence/pr742-peer-rerun.json).
+
+The PR's `build_lab.mjs` also regenerated `index.html`, `genealogy-atlas.html`, and `cartography-atlas.html` byte-for-byte at that Product anchor: their generated Git blob hashes matched the PR files (`6589e2b…`, `af6838e…`, and `51d95d…`). This confirms deterministic static generation, not runtime parity with Product.
+
+### PFLP count boundary: raw baseline vs. corridor-only prototype
+
+The `49 → 55` measurement is the existing `atlas-labels.js` point-label pipeline, which currently includes Pihahiroth: at the audited Product SHA, its place card is `type: camp`, rank `2`, has `placements.levant = (360,970)`, and `classifyPlaceExclusion()` returns `null`; the greedy payload emits a point label. The lab builder intentionally removes `pihahiroth` from the SA candidates and filters it from the rendered greedy labels while representing the site with three corridors. Consequently the interactive lab renders `48` greedy and `54` SA point labels, with the same `15 → 9` hidden count; the README explicitly distinguishes the `48` rendered non-corridor labels from the raw `49` baseline. This is a one-place scope reduction on both compared label sets, not a contradiction in the direction of the result. However, the builder's stdout summary (`greedyPlaced: 49`, `saPlaced: 54`) mixes raw and corridor-filtered counts; future consumers should use a like-for-like `48 → 54` comparison for the corridor-only prototype and keep `49 → 55` labeled as the raw `atlas-labels.js` experiment. Neither number is Product browser acceptance.
+
+### Browser verifier limits
+
+The submitted [`verify_lab.mjs`](https://github.com/FedorMilovanov/AuditRepo/blob/7c7a3c1bc06b9f298b176f71dffbc5c92bf60840/projects/gb-is-my-strength/prototype/spatial-atlas-lab/verify_lab.mjs) records the SVG-mark cap, desktop label-box overlaps, corridor count, dossier-open result, and paper-filter toggle. Its final `report.ok` predicate does **not** gate on all those recorded fields; it checks console/page/request errors, zero Pihahiroth point pins, three corridors, and `saCount > greedyCount`. The mobile pass resizes and captures screenshots but makes no mobile-specific overflow, keyboard, or interaction assertions. The committed JSON contains the reported values and I visually inspected the committed screenshots, but this is not equivalent to a complete mobile/a11y or Product-route acceptance run.
+
+I attempted an independent browser rerun with npm `@sparticuz/chromium@153.0.0` and Playwright `1.65.2`; Chromium could not launch because this sandbox lacks the system library `libnspr4.so`. This is an environment limitation, not a failure attributed to the lab. The browser check therefore remains independently unverified here.
+
+### Cited layout-size research: source boundaries
+
+The cited [Sanoma PR #95](https://github.com/Sanoma-AI/sanoma/pull/95) reports a project graph chunk and timings from a discarded ELK spike; its surviving diff is documentation plus a routing test, not a reproducible benchmark harness. The cited [JS-modules PR #223](https://github.com/lfcfoundry/JS-modules/pull/223) changes README tables only, describes a Terser/gzip size method, and explicitly says speed/crossings were not measured there. Those sources support contextual, package-specific estimates (including older `d3-dag@1.2.2`), not a measured browser bundle for this report's `d3-dag@2.0.0` or Product's current `@dagrejs/dagre@3.1.3`. npm metadata confirms the referenced versions and license declarations, but does not reproduce their bundle sizes. Do not merge these claims into the local layout timings or treat them as an adoption decision.

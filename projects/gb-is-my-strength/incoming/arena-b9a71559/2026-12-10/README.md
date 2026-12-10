@@ -17,6 +17,7 @@
 - `artifacts/layout-benchmark.mjs` — portable harness; requires an exact Product checkout and a separate temporary dependency prefix.
 - `artifacts/package.json` / `package-lock.json` — pinned benchmark dependencies and npm integrity records.
 - `evidence/run-01.json`, `run-02.json` — two fresh-process measurements, including raw per-sample timing arrays and deterministic layout hashes.
+- `evidence/pr742-peer-rerun.json` — read-only rerun of PR #742's source census and PFLP measurement script against the same exact Product anchor, preserving that run's timing and result metrics.
 
 No Product JSON or binary reference images are copied into this package. The harness verifies SHA-256 for the four source files before measuring.
 
