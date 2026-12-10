@@ -1,0 +1,111 @@
+{
+  "recordedOnUtcDate": "2026-12-10",
+  "purpose": "Independent, read-only rerun of the latest PR #742 Track C relation-compiler and Shvatim route audit at the Product anchor.",
+  "source": {
+    "repository": "FedorMilovanov/AuditRepo",
+    "pullRequest": 742,
+    "state": "OPEN",
+    "headSha": "70a02c2c9655fef9ee9e6c2a83f9d1dbc92c7e18",
+    "productRepository": "FedorMilovanov/gb-is-my-strength",
+    "productAnchorSha": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+    "productCheckoutReadOnly": true,
+    "pr742ModifiedByThisRun": false,
+    "auditScript": {
+      "path": "projects/gb-is-my-strength/incoming/arena-f2bcb980/2026-12-10/evidence/verify_track_c_and_shvatim.mjs",
+      "gitBlobSha": "7e45e4477b54ca55c02c6c067278a56d351bbbe2",
+      "sha256": "0da0fdc3211135b1abc623e7705103b405c72ee93572463cc879123bdeaf8606"
+    },
+    "submittedAudit": {
+      "path": "projects/gb-is-my-strength/incoming/arena-f2bcb980/2026-12-10/evidence/track-c-and-shvatim-audit.json",
+      "gitBlobSha": "788f9ae0025f0d7b6cc76e55f28529262ae9800f",
+      "sha256": "d07423e98dadd4c525f4f3fce698893d527a57ad38af0be940dc42c1fb56916f"
+    },
+    "currentHeadChecks": {
+      "validate": "PASS",
+      "preflight": "PASS"
+    }
+  },
+  "comparisonToSubmitted": {
+    "trackCStableFieldsMatch": true,
+    "shvatimRouteFieldsMatch": true,
+    "compileMs": {
+      "submitted": 12.69,
+      "rerun": 10.28,
+      "timingIsReproducibilityClaim": false
+    }
+  },
+  "rerunSummary": {
+    "trackC": {
+      "schemaVersion": 1,
+      "engineVersion": "1.2.0",
+      "nodeCount": 61,
+      "edgeCount": 85,
+      "nodeSources": {
+        "graph": 21,
+        "series-registry": 40
+      },
+      "atlasKinds": {
+        "series": 46,
+        "cluster": 9,
+        "structure": 10,
+        "bridge": 20
+      },
+      "semanticKinds": {
+        "series-next": 46,
+        "historical-context": 1,
+        "methodological-context": 9,
+        "expands": 3,
+        "recommended-next": 5,
+        "same-topic": 3,
+        "part-of": 10,
+        "contrasts": 2,
+        "related": 6
+      },
+      "origins": {
+        "series-registry": 46,
+        "catalog": 27,
+        "legacy-import": 12
+      },
+      "groupCount": 8,
+      "articlePanelCount": 24,
+      "orphanCount": 0,
+      "errorCount": 0,
+      "mapOfEdges": 0,
+      "kartyNodes": [
+        {
+          "id": "karty",
+          "url": "/karty/",
+          "group": "landing"
+        },
+        {
+          "id": "karty-avraam",
+          "url": "/karty/avraam/",
+          "group": "karty"
+        }
+      ],
+      "totalKartyRoutesInRepo": 11,
+      "unwiredKartySlugsCount": 10
+    },
+    "shvatimRouteAudit": {
+      "byteSize": 66843,
+      "publicationStatus": "temporary-placeholder",
+      "regionCount": 13,
+      "placeCount": 18,
+      "stageCount": 3,
+      "manassehSplitIds": [
+        "manasseh_w",
+        "manasseh_e"
+      ],
+      "naphtaliRegionLabel": "Наффтали",
+      "naphtaliPlaceName": "Неффалим"
+    }
+  },
+  "interpretation": {
+    "compilerBoundary": "Observed compiler counts at the fixed Product anchor; not an authorization to change /map/ or connect additional route ownership.",
+    "kartyWiring": "Two karty nodes are present in 11 route directories; the audit reports 10 route slugs without matching karty node IDs and zero map-of semantic edges.",
+    "shvatimStatus": "The route is marked temporary-placeholder; counts and spelling differences are source observations, not publication acceptance.",
+    "timing": "The one compileMs sample varied from the submitted value and is not treated as a performance measurement."
+  },
+  "rerunOutputPath": "pr742-track-c-shvatim-rerun-output.json",
+  "rerunOutputSha256": "1aabb6fca666b6eab2e78f19c89a48cdbfa138751d25042ba8ef8e7a0d4f4d83"
+}

@@ -17,7 +17,7 @@ const sha256 = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex'
 
 assert.equal(manifest.source.pullRequest, 742);
 assert.equal(manifest.source.state, 'OPEN');
-assert.equal(manifest.source.headSha, 'a29b9ab77e718745dd3e61b79bd216c108d28c34');
+assert.equal(manifest.source.headSha, '70a02c2c9655fef9ee9e6c2a83f9d1dbc92c7e18');
 assert.equal(manifest.source.productAnchorSha, '850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5');
 assert.equal(manifest.source.productCheckoutReadOnly, true);
 assert.equal(manifest.source.pr742ModifiedByThisRun, false);
@@ -74,13 +74,17 @@ const actualAssertions = {
     uncertaintyCorridors: cartography.corridorCount,
     corridorDossierOpened: cartography.dossierOpenedOnCorridorClick,
     paperFxToggleHidesFilter: cartography.paperFxToggleHidesFilter,
+    shvatimTerritoryRegions: cartography.shvatimRegionCount,
+    shvatimCrossLinkPresent: cartography.shvatimCrossLinkPresent === true,
   },
   mobileScreenshotsCaptured: ['04-genealogy-dualtree-mobile.png', '07-carto-mobile.png'].every((name) =>
     manifest.screenshots.some((entry) => entry.path.endsWith(name))),
+  shvatimScreenshotCaptured: manifest.screenshots.some((entry) => entry.path.endsWith('08-carto-shvatim-desktop.png')),
   mobileSpecificAssertionsPerformed: false,
 };
 assert.deepEqual(actualAssertions, manifest.verification.independentAssertions, 'strict assertions vs saved verifier report');
 
+assert.equal(manifest.screenshots.length, 9, 'smoke plus eight latest-head page screenshots');
 for (const entry of manifest.screenshots) {
   const imagePath = path.resolve(EVIDENCE_DIR, entry.path);
   const bytes = fs.readFileSync(imagePath);
@@ -96,5 +100,5 @@ assert.equal(
   'smoke screenshot manifest link',
 );
 
-console.log('PASS: saved PR #742 Chromium report, independent assertions, and 8 screenshot hashes/dimensions verified.');
-console.log(`PR #742 head ${manifest.source.headSha}; Chromium ${report.browserVersion}; SA labels ${cartography.saCount} vs greedy ${cartography.greedyCount}; mobile-specific assertions: NOT PERFORMED.`);
+console.log('PASS: saved PR #742 Chromium report, independent assertions, and 9 screenshot hashes/dimensions verified.');
+console.log(`PR #742 head ${manifest.source.headSha}; Chromium ${report.browserVersion}; SA labels ${cartography.saCount} vs greedy ${cartography.greedyCount}; Shvatim regions ${cartography.shvatimRegionCount}, cross-link ${cartography.shvatimCrossLinkPresent}; mobile-specific assertions: NOT PERFORMED.`);
