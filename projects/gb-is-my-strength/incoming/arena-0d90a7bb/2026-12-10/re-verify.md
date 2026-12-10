@@ -1,51 +1,47 @@
-# Self re-verification (micro / meso / macro / original)
+# Self re-verification — wave 2
 
-Before publishing I attacked my own four load-bearing claims. Results:
+## 1. My wave-1 thesis was too coarse, and the correction is recorded
+Wave 1 proposed telescoping every maximal unary chain. Rendering the phone composition exposed
+that the longest "run" is the Luke 3 name list, not a narrative chain (40 rows, 6 with substantive
+editorial text). Wave 2 §3 measures it: **48 % of telescoped rows are name-list material.** The
+correction is typed glyph classes. I record this as a correction to my own work, not as a new idea
+presented clean.
 
-## 1. "The corpus needs 75 rows" — VERIFIED, and it is the crux
-Longest path over the 170 paternal edges = 75 generations; every engine in the sweep returns
-74–75 rows. Negative control inside the sweep: `dagre/longest-path` returns 75 rows while
-displacing **75 of 154 persons off their own generation**, and ELK's variants displace 10.
-So "fewer rows" is only reachable by breaking generation fidelity — which a biblical genealogy
-cannot do. This also means my row figures are not a Dagre artefact.
+## 2. The typing experiment answered the opposite of what I expected
+I expected typed runs to shrink the bbox. They did not: **0.80 → 0.85 aspect, 26 px → 26 px card.**
+30 rows are saved *inside* the sequence glyph but the sequence's 4-column block is wide, so the
+global bbox grows 2 % in width and 0.6 % in height. I report the null result as the finding: the
+value of typing is legibility and textual-vs-biological honesty, not area. Anyone who adopts run
+typing expecting a smaller canvas will be disappointed, and the report says so before the plan is
+built on it.
 
-## 2. "A renderer/engine change cannot fix it" — VERIFIED, with its exact boundary
-Eight configurations, height change 0 %, card size change 0 px (`elk/mrtree` +2 px).
-Boundary stated honestly: this falsifies *composition* improvement from engine choice. It does
-**not** argue against an own SVG-first engine — an own engine is precisely what lets us change
-the *scene model* (§5). It also does not falsify renderer work for interaction, accessibility,
-nested SVG or print.
+## 3. Two prototype renders were wrong and were fixed before citation
+- `mobile-390.png` v1: the run glyph overflowed its own card and the viewport bottom. Fixed
+  (glyph sized to actual rows, clipped, honest continuation marker) and the fixed image cited.
+- `candidate-v2.png` v1: the sequence glyph box was positioned from its first member's coordinate
+  instead of the dagre-assigned glyph centre, so it floated off the graph. Fixed by carrying
+  `centre[]` from `g.node()`; re-rendered and re-inspected.
+Both bugs were mine, both were caught by looking at the image rather than by reading the log, which
+is exactly why the render step exists.
 
-## 3. "Couple containers do not fix composition" — VERIFIED
-I expected this to help and it did not (75 rows → 75 rows). Recording it as a negative result
-required resisting the flattering reading of my own experiment; the spouse-adjacency win is
-real but is a separate, smaller claim.
+## 4. Peer claims: what I verified myself vs accepted
+Verified independently: July `layout-l0.json` shape (10 spine / 14 clusters, bbox 1360×1388);
+`layout-l0.mjs` determinism by inspection; matriarch exclusion from all clusters; absence of
+Hagar/Ishmael/Bilhah/Zilpah/Dinah from `publishable/persons.json`; absence of any certified
+maternal relation for Dan/Naphtali/Gad/Asher. Accepted as peer evidence (not re-run, marked):
+`build-atlas.mjs` rc=0 at `850a1ca48` (needs the TIPNR cache/network that the peer itself records
+as HOLD); `#739`'s external benchmark figures (read from their citations, not re-measured).
 
-## 4. "The shipped initial view is 2–3 % of the corpus" — PARTIALLY VERIFIED, gap named
-My arithmetic gives 5/5 anchors visible; the live route string says «Показано 3 из 154». The
-divergence is in the label-collision pass (`projectGenealogy` / `boxesOverlap`), whose exact
-box/scale/gap inputs I cannot execute without the deployed bundle (no browser available — see
-REPORT §8). **Both readings agree the view shows < 4 % of published persons.** No precise
-count is asserted as a visual claim; a W4 browser witness is required.
+## 5. What I dispute, and why it matters
+- `#739` §G3 cites ~8–10k-element SVG limits. After telescoping our L0 is ~75 units and ~50 edges —
+  two orders below. The cited thresholds are true but not binding here, and could push the program
+  toward Canvas for a reason that does not exist at L0.
+- `#738`'s "build on the existing JSON L0 geometry" is right *about the July geometry* and must not
+  be read as accepting the current runtime geometry, which uses the same words for a 75-row ribbon.
+- `#737`'s "honest badge" formula does not survive empty-admitted clusters: a badge over a door
+  with no room behind it is still a promise.
 
-## 5. Numbers re-derived from the raw evidence file
-I recomputed every figure in the report directly from `evidence/*.txt` rather than from my
-notes. One figure was **wrong in my first draft and is now fixed**: I had written "53 rows with
-exactly 1 node / 73 near-singleton rows"; the measured distribution is 31 rows with 1 node and
-**65 of 75 rows with ≤2 nodes** (2:34, 1:31, 3:6, 4:2, 16:1, 13:1). The corrected figure is
-still the intended point — 87 % of rows carry at most two persons.
-
-## 6. Historical claim checkpoint
-`layout-l0.json` bbox 1 360 × 1 388 / 24 nodes (10 spine + 14 mega) was read from the committed
-JSON, and `genealogy-l0-preview.svg` was rasterised and **looked at**, not inferred. The
-"zero runtime consumers" claim is a `grep` over `src/` at the anchor plus the explicit runtime
-boundary regex; it is a source claim, not a browser claim.
-
-## 7. What I deliberately did **not** claim
-- No visual acceptance of anything, including my own candidate.
-- No MASTER arithmetic change, no matrix edit, no new matrix.
-- No claim that the July corpus counts (`+764 имён`) are correct or publishable.
-- No performance claim from a browser; all timings are Node 22 in this sandbox.
-- No MAPS finding — I inspected `karty/_engine/map-engine.js` (4 041 lines, live viewBox camera,
-  minimap, declutter) and found no comparable geometric root to report. Reporting nothing there
-  is the honest result, not an omission.
+## 6. Not claimed
+No visual acceptance, no browser witness, no MASTER edit, no new matrix, no Product mutation.
+Mobile numbers are computed capacities (W2), not device measurements — the acceptance criteria in
+§8 name the browser profiles that must produce the W4 evidence.

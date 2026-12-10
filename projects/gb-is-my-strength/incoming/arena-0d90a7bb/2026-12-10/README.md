@@ -25,6 +25,9 @@
 | `artifacts/GOLD-*.md` | Gold-research records (external primary sources, applicability, verification method) |
 | `artifacts/renders/*.jpg` | Visual evidence — owner references 04/06/09, the July artwork, current geometry, candidate, shipped initial view. Each one opened and inspected. |
 | `PROPOSED_WORK_UNITS.md` | Exact formulations offered to the MASTER integrator (I do not own a MASTER row) |
+| `WAVE2.md` | Second wave: mobile capacity, run typing, and direct adjudication of peer PRs #734/#737/#738/#739 |
+| `re-verify.md` | Self re-verification, including two of my own prototype renders that were wrong and were fixed |
+| `evidence/07..09` | Wave-2 measurements (mobile capacity, run typing, candidate v2) |
 
 Reproduction is deterministic: the harness reads only `data/genealogy/v2/publishable/{persons,relations}.json` at the anchor above and re-implements the shipped `layout.ts` parameters. See `artifacts/README.md`.
 

@@ -1,0 +1,6 @@
+runs: narrative:8 narrative:5 narrative:6 narrative:25 sequence:40
+CANDIDATE v2 bbox 4783x5600 aspect 0.85 rows 20 fitZoom 0.152 card 26px
+v1 was 4455x5568 aspect 0.80 rows 20 fitZoom 0.153 card 26px
+baseline 4970x14912 aspect 0.33 fitZoom 0.057 card 10px
+sequence rows saved: 30
+wrote /tmp/candidate-v2.png
