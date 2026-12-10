@@ -125,3 +125,7 @@ W29 screened the 32 exact-guarded historical replies of at least 160 characters 
 The only public-content correction candidate is reply `UgxPNsPVT-P6T8G2uex4AaABAg.AdZfSM9sD5gAdvyuQIq2fH`. If the owner approves, replace “пять лет” with: “Маяковский пережил Есенина чуть более чем на четыре года — 4 года, 3 месяца и 17 дней.” Until then, no provider write is made.
 
 **W31 archive audit: closed with one owner-approved wording correction pending.**
+
+## 7. Durable evidence
+
+The complete row-level source and verification material is preserved in [`2026-12-10-tlp-comment-archive-w31/evidence/README.md`](2026-12-10-tlp-comment-archive-w31/evidence/README.md) and the immutable [`W31 evidence bundle`](2026-12-10-tlp-comment-archive-w31/evidence/w31-evidence-bundle.zip). The bundle includes the 342-row source snapshot, all 235 exact guarded plan/receipt pairs, the 107 residual API readbacks, content-screen outputs, and a per-file SHA-256 manifest. Bundle SHA-256: `fb2f0d17d5ce68e488af43f95f6ea114685c1af7f28d624ba526758dcf4fee65`. No provider writes were made.
