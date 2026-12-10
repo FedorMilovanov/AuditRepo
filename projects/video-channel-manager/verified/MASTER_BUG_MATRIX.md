@@ -44,5 +44,5 @@
 
 | ID | Missing decision |
 |---|---|
-| VCM-WINDOWS-IDENTITY | Confirm the intended Desktop Commander identity for external Quote/Quiz dispatcher installation. The previously used OldPoet identity is offline; an alternate session was online but was not used for writes. |
+| VCM-WINDOWS-IDENTITY | Confirm the intended Desktop Commander identity for external Quote/Quiz dispatcher installation. The previously used Desktop Commander identity is offline; an alternate session was online but was not used for writes. |
 | VCM-QUOTE-SPACING-MIGRATION | PR #1216 proposes a pending-only 9-card spacing migration while preserving 21 published entries. The PR body claims owner authorization, but no independently verifiable source was found. Confirm the exact migration before merge or protected-ledger mutation. |
