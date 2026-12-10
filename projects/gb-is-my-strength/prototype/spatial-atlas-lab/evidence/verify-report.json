@@ -4,12 +4,13 @@
     {
       "surface": "genealogy-desktop",
       "l0Marks": 72,
-      "tribesMarks": 94,
+      "tribesMarks": 96,
       "familyMarks": 53,
       "gospelsMarks": 136,
       "dualMarks": 23,
       "allUnder1500Cap": true,
       "srTableRows": 80,
+      "genealogyToCartoLinkPresent": true,
       "vtSvgProbeAtTribes": {
         "supported": true,
         "calls": 1,
@@ -33,7 +34,8 @@
         "readyOk": 3,
         "skippedOrErr": 0,
         "svgComputedNames": []
-      }
+      },
+      "mobileNoHorizontalOverflow": true
     },
     {
       "surface": "cartography-desktop",
@@ -46,6 +48,17 @@
       "shvatimCrossLinkPresent": true,
       "dossierOpenedOnCorridorClick": true,
       "paperFxToggleHidesFilter": true
+    },
+    {
+      "surface": "mobile-and-deeplink",
+      "genealogyMobileNoOverflow": true,
+      "cartoMobileNoOverflow": true,
+      "cartoMobileRouteSwitched": true,
+      "deepLinkRoundTrip": {
+        "title": "12 Колен Израиля",
+        "dossierOpen": true,
+        "dossierH2": "Иуда"
+      }
     }
   ],
   "consoleErrors": [],

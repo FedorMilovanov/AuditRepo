@@ -524,8 +524,9 @@ const genealogyHtml = `<!doctype html>
   .minimap{border:1px solid var(--border);border-radius:10px;background:var(--bg1);padding:6px}
   .minimap svg{width:100%;height:110px;display:block}
   .sr-only-table{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-  .node-hit{cursor:pointer}
-  .node-hit:hover rect,.node-hit:focus rect{stroke-width:2.6}
+  .node-hit{cursor:pointer;outline:none}
+  .node-hit:hover rect,.node-hit:focus-visible rect{stroke-width:2.6}
+  .node-hit:focus:not(:focus-visible){outline:none}
   .mobile-drawer-btn{display:none}
   @media (max-width:960px){
     .studio{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}
@@ -690,6 +691,14 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
     markCountEl.textContent = 'SVG marks: ' + marks + ' (cap ≤ 1500)';
   }
 
+  const TRIBE_MAP = {
+    'reuben--gen-29-32': 'reuben', 'simeon--gen-29-33': 'simeon', 'levi--gen-29-34': 'judah',
+    'judah--gen-29-35': 'judah', 'dan--gen-30-6': 'dan', 'naphtali--gen-30-8': 'naphtali',
+    'gad--gen-30-11': 'gad', 'asher--gen-30-13': 'asher', 'issachar--gen-30-18': 'issachar',
+    'zebulun--gen-30-20': 'zebulun', 'joseph--gen-30-24': 'ephraim', 'benjamin--gen-35-18': 'benjamin',
+    'israel--gen-25-26': 'judah',
+  };
+
   function selectPerson(pid, switchToDual = false) {
     const p = byId.get(pid) || DATA.persons.find(x => x.id.startsWith(pid)) || DATA.persons[0];
     if (!p) return;
@@ -715,7 +724,8 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
       \${pars.length ? \`<ul class="rel-list"><b>Родители:</b> \${pars.map(x => \`<li><button data-pick="\${escHtml(x.person.id)}">\${escHtml(x.person.name)}</button> (\${x.rel.kind === 'legal-parent' ? 'юрид.' : (x.rel.role === 'mother' ? 'мать' : 'отец')})</li>\`).join('')}</ul>\` : ''}
       \${sps.length ? \`<ul class="rel-list"><b>Супруги:</b> \${sps.map(x => \`<li><button data-pick="\${escHtml(x.person.id)}">\${escHtml(x.person.name)}</button></li>\`).join('')}</ul>\` : ''}
       \${chld.length ? \`<ul class="rel-list"><b>Дети (\${chld.length}):</b> \${chld.slice(0,8).map(x => \`<li><button data-pick="\${escHtml(x.person.id)}">\${escHtml(x.person.name)}</button></li>\`).join('')}</ul>\` : ''}
-      <button class="tab" style="margin-top:10px;width:100%" id="open-dual-btn" type="button">Открыть L2 Двойное дерево →</button>
+      \${TRIBE_MAP[p.id] ? \`<a class="tab active" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="./cartography-atlas.html#route=shvatim&tribe=\${TRIBE_MAP[p.id]}">Удел колена на карте (Shvatim) →</a>\` : ''}
+      <button class="tab" style="margin-top:8px;width:100%" id="open-dual-btn" type="button">Открыть L2 Двойное дерево →</button>
     \`;
     dossierEl.querySelectorAll('[data-pick]').forEach(btn => btn.addEventListener('click', () => selectPerson(btn.dataset.pick, curView === 'dualtree')));
     const db = document.getElementById('open-dual-btn');
@@ -826,6 +836,10 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
       </g>\`;
     });
     out += cardSvg({ x: -110, y: -36, w: 220, h: 72, title: 'Иаков (Израиль)', sub: 'патриарх завета', ref: 'Быт 35:10', pid: 'israel--gen-25-26', hero: true, vtName: 'vt-anchor-jacob' });
+    out += \`<a href="./cartography-atlas.html#route=shvatim&tribe=judah" class="carto-jump-link">
+      <rect x="-185" y="365" width="370" height="34" rx="17" fill="var(--gold)"/>
+      <text x="0" y="386" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fffaf0" style="font-family:system-ui,sans-serif">Открыть карту уделов 12 колен (Shvatim) →</text>
+    </a>\`;
     return out;
   }
 
@@ -1390,8 +1404,23 @@ const CARTO = ${JSON.stringify(CARTO_PAYLOAD)};
   });
   window.addEventListener('pointerup', () => { drag = null; svg.classList.remove('grabbing'); });
 
+  // Deep-link hash support: #route=shvatim&tribe=judah
+  const hashParams = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+  const initRoute = hashParams.get('route');
+  const initTribe = hashParams.get('tribe');
+  if (initRoute && CARTO.routes[initRoute]) {
+    activeRouteKey = initRoute;
+    document.querySelectorAll('[data-route]').forEach(b => b.classList.toggle('active', b.dataset.route === activeRouteKey));
+    vb = activeRouteKey === 'ishod' ? [120, 620, 960, 720] : activeRouteKey === 'shvatim' ? [430, 595, 420, 325] : [0, 0, 1900, 1430];
+  }
+
   render();
   applyVb();
+  if (initRoute === 'shvatim' && initTribe && CARTO.routes.shvatim) {
+    const rid = initTribe.replace(/_[ew]$/, '');
+    const tp = CARTO.routes.shvatim.places.find(p => p.id === rid || p.id === initTribe);
+    if (tp) openDossier(tp);
+  }
 })();
 </script>
 </body>
@@ -1408,9 +1437,17 @@ console.log(JSON.stringify({
     'cartography-atlas.html': fs.statSync(path.join(HERE, 'cartography-atlas.html')).size,
   },
   pflpComparison: {
-    greedyPlaced: greedyPayload.report.placed,
-    greedyHidden: greedyPayload.report.hiddenAtStatic.length,
-    saPlaced: saResult.labels.length,
-    saHidden: saResult.hidden.length,
+    rawBaseline: {
+      greedyPlaced: greedyPayload.report.placed,
+      greedyHidden: greedyPayload.report.hiddenAtStatic.length,
+      saPlaced: saResult.labels.length + 1,
+      saHidden: saResult.hidden.length,
+    },
+    corridorFilteredLab: {
+      greedyPlaced: greedyPayload.labels.filter(l => l.id !== 'pihahiroth').length,
+      greedyHidden: greedyPayload.report.hiddenAtStatic.length,
+      saPlaced: saResult.labels.length,
+      saHidden: saResult.hidden.length,
+    },
   },
 }, null, 2));

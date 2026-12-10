@@ -64,6 +64,9 @@ try {
   await page.waitForTimeout(380);
   const vtAfterTribes = await page.evaluate(() => JSON.parse(JSON.stringify(window.__vtProbe || null)));
   const tribesMarks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
+  await page.click('#scene-root [data-pid="judah--gen-29-35"]');
+  await page.waitForTimeout(80);
+  const genealogyToCartoLink = await page.locator('#person-dossier a[href*="cartography-atlas.html#route=shvatim&tribe=judah"]').count();
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '02-genealogy-tribes-desktop.png') });
 
   await page.click('[data-view="family"]');
@@ -88,20 +91,27 @@ try {
   const dualMarks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
   const vtProbeFinal = await page.evaluate(() => window.__vtProbe || null);
 
-  report.checks.push({
-    surface: 'genealogy-desktop',
-    l0Marks, tribesMarks, familyMarks, gospelsMarks, dualMarks,
-    allUnder1500Cap: Math.max(l0Marks, tribesMarks, familyMarks, gospelsMarks, dualMarks) <= 1500,
-    srTableRows: await page.locator('#sr-table-body tr').count(),
-    vtSvgProbeAtTribes: vtAfterTribes,
-    vtReducedMotionBypassed: callsAfterReduced === callsBeforeReduced,
-    vtProbeFinal,
-  });
+  const allUnder1500Cap = Math.max(l0Marks, tribesMarks, familyMarks, gospelsMarks, dualMarks) <= 1500;
+  const srTableRows = await page.locator('#sr-table-body tr').count();
+  const vtReducedMotionBypassed = callsAfterReduced === callsBeforeReduced;
 
   // Mobile Genealogy check
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(150);
+  const genealogyMobileNoOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '04-genealogy-dualtree-mobile.png') });
+
+  report.checks.push({
+    surface: 'genealogy-desktop',
+    l0Marks, tribesMarks, familyMarks, gospelsMarks, dualMarks,
+    allUnder1500Cap,
+    srTableRows,
+    genealogyToCartoLinkPresent: genealogyToCartoLink === 1,
+    vtSvgProbeAtTribes: vtAfterTribes,
+    vtReducedMotionBypassed,
+    vtProbeFinal,
+    mobileNoHorizontalOverflow: genealogyMobileNoOverflow,
+  });
   await page.close();
 
   // 2. Desktop Cartography checks
@@ -171,23 +181,63 @@ try {
     paperFxToggleHidesFilter: fxHidden,
   });
 
+  // Test bidirectional deep-link: cartography-atlas.html#route=shvatim&tribe=judah
+  const dpage = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  attachListeners(dpage);
+  await dpage.goto(`${baseUrl}/cartography-atlas.html#route=shvatim&tribe=judah`, { waitUntil: 'networkidle' });
+  await dpage.waitForTimeout(120);
+  const deepLinkOpenedJudah = await dpage.evaluate(() => ({
+    title: document.getElementById('map-title')?.textContent,
+    dossierOpen: document.getElementById('dossier-drawer')?.classList.contains('open'),
+    dossierH2: document.querySelector('#dossier-body h2')?.textContent,
+  }));
+  await dpage.close();
+
   // Mobile Cartography
   await cpage.click('#dossier-close');
   await cpage.click('[data-route="avraam"]');
   await cpage.setViewportSize({ width: 390, height: 844 });
   await cpage.waitForTimeout(150);
+  const cartoMobileNoOverflow = await cpage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   await cpage.screenshot({ path: path.join(EVIDENCE_DIR, '07-carto-mobile.png') });
+  await cpage.click('[data-route="shvatim"]');
+  await cpage.waitForTimeout(100);
+  const cartoMobileRouteSwitched = await cpage.evaluate(() => document.getElementById('map-title')?.textContent === '12 Колен Израиля');
   await cpage.close();
+
+  report.checks.push({
+    surface: 'mobile-and-deeplink',
+    genealogyMobileNoOverflow,
+    cartoMobileNoOverflow,
+    cartoMobileRouteSwitched,
+    deepLinkRoundTrip: deepLinkOpenedJudah,
+  });
 
   report.ok =
     report.consoleErrors.length === 0 &&
     report.pageErrors.length === 0 &&
     report.failedRequests.length === 0 &&
+    allUnder1500Cap &&
+    srTableRows === 80 &&
+    genealogyToCartoLink === 1 &&
+    vtAfterTribes?.readyOk === 1 &&
+    vtAfterTribes?.skippedOrErr === 0 &&
+    vtReducedMotionBypassed &&
+    vtProbeFinal?.readyOk === 3 &&
+    vtProbeFinal?.skippedOrErr === 0 &&
+    saOverlaps === 0 &&
     pihahirothPointCount === 0 &&
     corridorCount === 3 &&
+    dossierOpen === 1 &&
+    fxHidden === true &&
     shvatimRegionCount === 13 &&
     shvatimCrossLink === 1 &&
-    saCount > greedyCount;
+    saCount > greedyCount &&
+    genealogyMobileNoOverflow &&
+    cartoMobileNoOverflow &&
+    cartoMobileRouteSwitched &&
+    deepLinkOpenedJudah.dossierOpen === true &&
+    deepLinkOpenedJudah.dossierH2 === 'Иуда';
 
   fs.writeFileSync(path.join(EVIDENCE_DIR, 'verify-report.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report, null, 2));

@@ -941,8 +941,23 @@ const CARTO = {"greedyLabels":[{"id":"antioch","text":"Антиохия Сири
   });
   window.addEventListener('pointerup', () => { drag = null; svg.classList.remove('grabbing'); });
 
+  // Deep-link hash support: #route=shvatim&tribe=judah
+  const hashParams = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+  const initRoute = hashParams.get('route');
+  const initTribe = hashParams.get('tribe');
+  if (initRoute && CARTO.routes[initRoute]) {
+    activeRouteKey = initRoute;
+    document.querySelectorAll('[data-route]').forEach(b => b.classList.toggle('active', b.dataset.route === activeRouteKey));
+    vb = activeRouteKey === 'ishod' ? [120, 620, 960, 720] : activeRouteKey === 'shvatim' ? [430, 595, 420, 325] : [0, 0, 1900, 1430];
+  }
+
   render();
   applyVb();
+  if (initRoute === 'shvatim' && initTribe && CARTO.routes.shvatim) {
+    const rid = initTribe.replace(/_[ew]$/, '');
+    const tp = CARTO.routes.shvatim.places.find(p => p.id === rid || p.id === initTribe);
+    if (tp) openDossier(tp);
+  }
 })();
 </script>
 </body>

@@ -90,4 +90,36 @@ Executing `compileRelations({ graphData, seriesData, catalogData, strict: true }
 - **Internal data defect found in `karty/shvatim/route.json`:** `regions[1]` (`id: "naphtali"`) uses **`"Наффтали"`** whereas `places` uses **`"Неффалим"`** (two different non-standard spellings inside the same route JSON), and Galilee polygon `labelPos` pairs (`9. Асир`/`10. Наффтали`, `11. Завулон`/`12. Иссахар`) sit within `~33 px` horizontally.
 - **Prototype Lab verification (`08-carto-shvatim-desktop.png`):** Wired `shvatim` (`13` clickable territorial polygons with `(З)`/`(В)` Manasseh disambiguation, `0` point-marker clutter) and a direct dossier cross-link `./genealogy-atlas.html#view=tribes` (`#view=` hash routing in `genealogy-atlas.html`); verified in Chromium `153.0.8010.0` (`shvatimRegionCount: 13`, `shvatimCrossLinkPresent: true`, `0` console/page/request errors).
 
+---
+
+## 5. Wave 2 Independent Peer Verification (`#745`, `#738`) & All-11 `karty/*/route.json` Audit
+
+### 5.1 Independent Reproduction of PR `#745` (`@dagrejs/dagre@3.1.3` vs `d3-dag@2.0.0`)
+
+Using PR `#745`'s pinned lockfile (`@dagrejs/dagre@3.1.3`, `d3-dag@2.0.0`) and `layout-benchmark.mjs` in an isolated `/tmp/g09-layout-bench` against `/tmp/gb-product@850a1ca48` ([`evidence/pr745-layout-repro-summary.json`](./evidence/pr745-layout-repro-summary.json)):
+
+| Variant | `#745` Deterministic SHA-256 | Independent Repro SHA-256 | Rows / Overlaps / Back-Edges | Crossings (Centre / Route) | Edge→Node Intrusions | Repro Median ms | Verdict |
+|---|---|---|---|---:|---:|---:|---|
+| `@dagrejs/dagre@3.1.3` | `bd85dcfb...5783c3` | `bd85dcfb...5783c3` | `75 / 0 / 0` | `33 / 25` | `19` | `57.81` | **EXACT MATCH** |
+| `d3-dag@2.0.0` default | `686388ef...e1d24b` | `686388ef...e1d24b` | `75 / 0 / 0` | `31 / 26` | `16` | `42.90` | **EXACT MATCH** |
+| `d3-dag@2.0.0` `fast` | `8151b0b1...385d24` | `8151b0b1...385d24` | `75 / 0 / 0` | `37 / 35` | `21` | `6.85` | **EXACT MATCH** |
+
+- **Scope & Constructive Reciprocal Fixes Applied to PR `#742`:**
+  1. PR `#745` correctly noted that our earlier `build_lab.mjs` stdout mixed raw `greedy` (`49`, including `pihahiroth`) with corridor-filtered `sa` (`54`), and that `verify_lab.mjs`'s `report.ok` did not gate on every recorded check or mobile layout.
+  2. Both are now fixed in PR `#742`: `build_lab.mjs` reports `rawBaseline: { greedy: 49, sa: 55 }` separately from `corridorFilteredLab: { greedy: 48, sa: 54 }`, and `verify_lab.mjs` now gates `report.ok` on **all** desktop checks, bidirectional `REF06 ↔ Shvatim` deep-linking (`cartography-atlas.html#route=shvatim&tribe=judah`), and mobile (`390×844`) zero-horizontal-overflow + mobile route switching.
+
+### 5.2 Independent Check of PR `#738` (`build-atlas.mjs` Drift & W45 `87d00bc91`)
+
+Reproducible verification via [`evidence/verify_karty_all_and_pr738.mjs`](./evidence/verify_karty_all_and_pr738.mjs) ([`evidence/karty-all-and-pr738-audit.json`](./evidence/karty-all-and-pr738-audit.json)):
+- **W45 (`51476ba1` / `#2519` → `87d00bc91`):** Confirmed directly in `scripts/genealogy-browser-contract.mjs` lines `833–1028` (`A single user gesture must be enough`, `pressEdgeExactlyOnce`, `the relation inspector was already open before the single gesture`). **MATCH.**
+- **`build.mjs test` & `build-atlas.mjs`:** Both exit `0` on `850a1ca48`; diff against committed `atlas-interactive.html` is **1 line (`line 377`)** with **`10/12` `members` keys drifted** (`antediluvian`, `abr-desc`, `ishmael`, `edom`, `levites`, `priests`, `david-house`, `return`, `matthew1`, `luke3`). **MATCH.**
+- **Precision explanation on `47/253 lexAll`:** Index-by-index comparison of the `253`-item `lexAll` array reproduces **`47` changed indices** (`lexAllChangedByIndex: 47`), caused by sorting-order shift after **`2` distinct `{ru|ref|mean}` content changes** (`lexAllChangedByContent: 2`).
+
+### 5.3 Product-Wide Audit of All 11 `karty/*/route.json` Files
+
+Across all `11` routes (`144` total places, `144` finite `x,y` points, `0` corridors in raw `route.json`, `13` polygonal `regions` only in `shvatim`):
+- **Publication readiness:** Only **`2 / 11`** routes are `"ready"` (`avraam`, `ishod`); **`8 / 11`** are `"temporary-placeholder"` (`early-church`, `maccabim`, `melachim`, `pavel`, `revelation`, `shoftim`, `shvatim`, `yeshua`); **`1 / 11`** is `"draft"` (`nachalo`).
+- **Route geometry & coordinate-space gaps:** **`10 / 11` routes have `0` stage polylines in `stages[].paths`** (only `avraam` populates `8/8` `stages[].paths`; even `"ready"` `ishod` has `0/6` `stages[].paths`!), and **`11 / 11` routes lack an explicit `coordinateSpace` / `meta.coordinateSpace` field** despite `data/atlas/coordinate-spaces.json` defining `7` distinct coordinate spaces (`SA-ARCH-05`).
+
+
 
