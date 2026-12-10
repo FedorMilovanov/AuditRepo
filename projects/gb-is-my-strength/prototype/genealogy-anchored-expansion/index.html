@@ -124,6 +124,11 @@
   <button id="btnChainBack" disabled>← к L1</button>
   <button id="btnMeasure">Замеры → JSON</button>
   <button id="btnMobile">Мобильная геометрия: выкл</button>
+  <div id="chainSwitcher" style="display:none;gap:6px">
+    <button data-seq="chain">Мф · цепь Иуды</button>
+    <button data-seq="seqMf">Мф 1:17 · 3×14</button>
+    <button data-seq="seqLk">Лк 3 · якоря</button>
+  </div>
   <div id="status">L0 · обзорный масштаб</div>
 </div>
 <div id="passfail"></div>
@@ -403,22 +408,35 @@ function resetSonDesktop(s, grp){
   grp._mother.classList.remove('on');
 }
 
-/* ================= L2 chain: telescoped run glyphs (Мф 1 sequence) =================
+/* ================= L2 chain: telescoped run glyphs =================
+ * THREE run types demonstrated (see INTERACTION-CONTRACT H5/H6):
+ *  - graph rule (in1/out1 intermediates)         — D.chain   (Мф, Иуда → Иисус, 39→7)
+ *  - declared text structure (Мф 1:17: 3×14)     — D.seqMf   (42→3)
+ *  - spine-anchor rule (Лк 3, чтение по хребту)  — D.seqLk   (76→9)
  * Sequence links are TEXTUAL (curated gospel order), not biological parent edges —
- * styled as gold dashed with a «Мф» tag (evidence-layer separation, #737 F4 rule).
- * Rule of runs (#736): maximal subchains whose intermediates have in-degree=1 & out-degree=1
- * in the parent graph; 39 persons -> 7 run glyphs (31 names carried inside glyphs). */
-const CH = D.chain;
+ * styled as gold dashed with a source tag (evidence-layer separation, #737 F4 rule). */
+let CH = D.chain;                 // active sequence
 let runNodes = [], chainOpen = false, chainAnchorScreen = null, openRunIdx = -1;
 const JUDAH = D.sons.find(s => s.order === 4);
+const CHAIN_SEQUENCES = [
+  { key:'chain', label:'Мф · цепь Иуды (граф-раны)', seq:() => D.chain },
+  { key:'seqMf', label:'Мф 1:17 · 3×14 (текст)',     seq:() => D.seqMf },
+  { key:'seqLk', label:'Лк 3 · якоря хребта',        seq:() => D.seqLk },
+];
 
-function buildChain(){
+function buildChainFor(seq){
   const g = $('layerChain');
+  while (g.firstChild) g.removeChild(g.firstChild);
+  runNodes = []; openRunIdx = -1;
+  CH = seq;
   const baseX = JUDAH.wx - 210, baseY = JUDAH.wy + 110;   // column below Judah's card
   let y = baseY;
   // sequence link: Judah card -> first glyph (textual layer)
   el('path', { class:'chain-link', d:`M ${JUDAH.wx} ${JUDAH.wy + 24} Q ${JUDAH.wx + 60} ${baseY - 26} ${baseX + 150} ${y - 8}` }, g);
-  const tag = el('text', { class:'chain-tag', x:baseX + 150, y:y - 14 }, g); tag.textContent = 'Мф 1 — порядок текста, не биологическое родство';
+  const tag = el('text', { class:'chain-tag', x:baseX + 150, y:y - 14 }, g);
+  tag.textContent = `${seq.sourceRef} — порядок текста, не биологическое родство`;
+  const ruleTag = el('text', { class:'chain-tag', x:baseX + 150, y:y - 28 }, g);
+  ruleTag.textContent = seq.ruleShort || 'правило: интермедиаты графа in=1/out=1';
   CH.runs.forEach((run, idx) => {
     const hasInner = run.inner.length > 0;
     const w = hasInner ? 420 : 320, h = 52;
@@ -427,6 +445,7 @@ function buildChain(){
     grp.style.display = 'none';
     const card = el('rect', { class:'run-card', x:baseX, y, width:w, height:h, rx:9 }, grp);
     grp._card = card; grp._baseY = y; grp._w = w;
+    if (run.note){ const ttl = document.createElementNS(SVGNS, 'title'); ttl.textContent = run.note; card.appendChild(ttl); }
     const t1 = el('text', { class:'run-end', x:baseX + 14, y:y + 22 }, grp);
     t1.textContent = run.start.name;
     const r1 = el('text', { class:'run-ref', x:baseX + 14, y:y + 38 }, grp);
@@ -502,7 +521,8 @@ function showChain(instant){
   state.mode = 'chain'; chainOpen = true;
   $('btnExpand').disabled = true; $('btnCollapse').disabled = true;
   $('btnChainBack').disabled = false;
-  $('status').textContent = 'L2 · мессианская цепь Мф 1 — телескопические раны · клик по рану — раскрыть';
+  $('chainSwitcher').style.display = 'flex';
+  $('status').textContent = 'L2 · ' + CH.title + ' — телескопические раны · клик по рану — раскрыть';
   // anchor = Judah's CURRENT card point (desktop radial or mobile ladder) — must not move
   const ax = state.mobile ? (JUDAH._mx ?? JUDAH.wx) : JUDAH.wx;
   const ay = state.mobile ? (JUDAH._my ?? JUDAH.wy) : JUDAH.wy;
@@ -530,6 +550,7 @@ function hideChain(instant){
   for (const { grp } of sonNodes) grp.classList.remove('lod-dim');
   openRunIdx = -1; shiftRunStack(-1, 0);
   chainOpen = false;
+  $('chainSwitcher').style.display = 'none';
   // restore the L1 camera exactly (Judah anchor was taken from it)
   const ax = state.mobile ? (JUDAH._mx ?? JUDAH.wx) : JUDAH.wx;
   const ay = state.mobile ? (JUDAH._my ?? JUDAH.wy) : JUDAH.wy;
@@ -543,6 +564,22 @@ function hideChain(instant){
   $('btnChainBack').disabled = true;
   $('status').textContent = 'L1 · 12 сыновей · Иаков закреплён (anchored) · esc/«Свернуть» — возврат';
   drawLabels();
+}
+
+function switchChain(key, instant){
+  const entry = CHAIN_SEQUENCES.find(e => e.key === key); if (!entry || !chainOpen) return;
+  const instantAll = instant || reduceMotion();
+  for (const r of runNodes){ r.card.classList.remove('shown', 'open'); r.grp.style.display = 'none'; }
+  buildChainFor(entry.seq());
+  const ax = state.mobile ? (JUDAH._mx ?? JUDAH.wx) : JUDAH.wx;
+  const ay = state.mobile ? (JUDAH._my ?? JUDAH.wy) : JUDAH.wy;
+  $('layerChain').setAttribute('transform', `translate(${ax - JUDAH.wx} ${ay - JUDAH.wy})`);
+  const dt = instantAll ? 0 : 160;
+  setTimeout(() => {
+    for (const r of runNodes){ r.grp.style.display = ''; requestAnimationFrame(() => r.card.classList.add('shown')); }
+    $('status').textContent = 'L2 · ' + CH.title + ' — телескопические раны · клик по рану — раскрыть';
+    drawLabels();
+  }, dt);
 }
 
 /* ================= label layer with GridIndex (G4 model) ================= */
@@ -728,6 +765,7 @@ async function runMeasurements(){
     const judahCard = document.querySelector('[data-id="judah--gen-29-35"] .son-card');
     const beforeChain = grab(judahCard);
     showChain(instantPath); await wait(140);
+    switchChain('chain', instantPath); await wait(140);   // H5 measures the wave-4 graph-rule chain
     const afterChain = grab(judahCard);
     results.checks.chain = {
       compression: { persons:CH.totalPersons, glyphs:CH.runs.length },
@@ -756,6 +794,26 @@ async function runMeasurements(){
       results.checks.chain.runExpand.glyphsAboveDriftPx <= 1 &&
       results.checks.chain.runExpand.selectedGlyphDriftPx <= 1;
     results.checks.PASS = results.checks.PASS && results.checks.chain.PASS;
+    // ================= H6: textual run types (Мф 1:17 declared / Лк 3 spine-anchors) =================
+    results.checks.columns = {};
+    for (const entry of CHAIN_SEQUENCES.filter(e => e.key !== 'chain')){
+      selectSon('judah--gen-29-35'); await wait(40);
+      showChain(instantPath); await wait(120);
+      switchChain(entry.key, instantPath); await wait(140);
+      const a0 = grab(judahCard);
+      toggleRun(0); await wait(60); toggleRun(0); await wait(60);   // run cycle must not move the anchor
+      const a1 = grab(judahCard);
+      results.checks.columns[entry.key] = {
+        title: CH.title, persons: CH.totalPersons, glyphs: CH.runs.length,
+        anchorDriftPx: +disp(a0.screen, a1.screen).toFixed(3),
+        glyphsShown: runNodes.filter(r => r.grp.style.display !== 'none').length
+      };
+      results.checks.columns[entry.key].PASS =
+        results.checks.columns[entry.key].anchorDriftPx <= 1 &&
+        results.checks.columns[entry.key].glyphsShown === CH.runs.length;
+      hideChain(instantPath); await wait(80);
+      results.checks.PASS = results.checks.PASS && results.checks.columns[entry.key].PASS;
+    }
   }
   world.classList.remove('instant');
   return results;
@@ -766,6 +824,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 $('btnExpand').onclick = () => expand();
 $('btnCollapse').onclick = () => collapse();
 $('btnChainBack').onclick = () => hideChain();
+for (const b of $('chainSwitcher').querySelectorAll('button'))
+  b.onclick = () => switchChain(b.getAttribute('data-seq'));
 $('btnMobile').onclick = () => {
   state.mobile = !state.mobile;
   $('btnMobile').textContent = 'Мобильная геометрия: ' + (state.mobile ? 'вкл' : 'выкл');
@@ -809,7 +869,7 @@ window.addEventListener('resize', () => { measureViewport(); applyCamera(); });
 
 /* ================= init ================= */
 measureViewport();
-buildEras(); buildEdges(); buildClusters(); buildSpine(); buildSons(); buildChain();
+buildEras(); buildEdges(); buildClusters(); buildSpine(); buildSons(); buildChainFor(D.chain);
 world.classList.add('instant');                    // no animation on first camera apply
 applyCamera();
 requestAnimationFrame(() => requestAnimationFrame(() => world.classList.remove('instant')));

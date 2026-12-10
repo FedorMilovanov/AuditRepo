@@ -41,6 +41,18 @@ const OUT = '/home/user/AuditRepo/projects/gb-is-my-strength/prototype/genealogy
   await page.waitForTimeout(400);
   await page.screenshot({ path: OUT + '/06-l2-run-expanded-solomon-joseph.png' });
   await page.keyboard.press('Escape');             // collapse run
+
+  // 3c) textual run types: Мф 1:17 declared 3x14 and Лк 3 spine-anchors columns
+  await page.click('#chainSwitcher button[data-seq="seqMf"]');
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: OUT + '/07-l2-seq-matthew-3x14.png' });
+  await page.click('#chainSwitcher button[data-seq="seqLk"]');
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: OUT + '/08-l2-seq-luke-spine-anchors.png' });
+  await page.click('[data-run="8"]');              // Давид → Иосиф (×42)
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: OUT + '/09-l2-luke-run-david-joseph.png' });
+  await page.keyboard.press('Escape');             // collapse run
   await page.keyboard.press('Escape');             // back to L1
   await page.waitForTimeout(500);
 
