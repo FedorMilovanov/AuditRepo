@@ -1,0 +1,74 @@
+{
+  "engine": "chromium",
+  "version": "153.0.8010.0",
+  "tests": {
+    "T1_T2_T3_named_svg_morph": {
+      "apiPresent": true,
+      "mid": {
+        "ready": true,
+        "before": 50,
+        "after": 400,
+        "anims": [],
+        "groupTransform": "none"
+      },
+      "screenshot": "/tmp/arena-browser/vt-mid-transition.png",
+      "consoleErrors": [],
+      "svgNameCaptured": false,
+      "groupTxMid": null,
+      "interpolated": false,
+      "transformRaw": "none",
+      "anchorMoved": true
+    },
+    "T4_duplicate_name": {
+      "anims": [],
+      "dupGroupAnimCount": 0,
+      "consoleErrors": [],
+      "pairSkipped": true
+    },
+    "T5a_reduced_motion_platform_default": {
+      "anims": [
+        {
+          "name": "-ua-view-transition-group-anim-root",
+          "pseudo": "::view-transition-group(root)"
+        },
+        {
+          "name": "-ua-view-transition-fade-in",
+          "pseudo": "::view-transition-new(root)"
+        },
+        {
+          "name": "-ua-mix-blend-mode-plus-lighter",
+          "pseudo": "::view-transition-new(root)"
+        },
+        {
+          "name": "-ua-view-transition-fade-out",
+          "pseudo": "::view-transition-old(root)"
+        },
+        {
+          "name": "-ua-mix-blend-mode-plus-lighter",
+          "pseudo": "::view-transition-old(root)"
+        }
+      ],
+      "mq": true,
+      "vtAnims": 5,
+      "platformDisabled": false
+    },
+    "T5b_reduced_motion_product_guard": {
+      "anims": [
+        {
+          "name": "-ua-view-transition-group-anim-root",
+          "pseudo": "::view-transition-group(root)"
+        }
+      ],
+      "rootOldNewAnims": 0,
+      "namedGroupAnims": 0,
+      "namedStillAnimatingUnderProductGuard": false
+    },
+    "T6_interruption_cancellation": {
+      "t1ready": true,
+      "t1status": "finished",
+      "t1err": null,
+      "t2status": "finished",
+      "firstCanceledBySecond": false
+    }
+  }
+}

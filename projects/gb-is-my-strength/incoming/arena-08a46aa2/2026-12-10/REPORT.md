@@ -5,7 +5,7 @@
 **Якоря (все проверки выполнены от них):** AuditRepo base `cfb7ff6`; Product main `850a1ca4` (сравнение до `refs/heads/main`, ahead 1 от merge-коммита `87d00bc9`); PR Product #2519 (merge `87d00bc9`, head `7165601`, W45 `51476ba1`); PR AuditRepo #734 (документ `SPATIAL_ATLAS_STRATEGY`, anchor Product `87d00bc9`).
 **Проверки координатора:** ни одно утверждение координатора G09 в PR #734 не опровергнуто (§1); два кандидата Gold Research приведены с первоисточниками (§3, §4).
 
-**Границы покрытия (честно):** браузер в песочнице недоступен — рантайм-проб (Playwright) не выполнялся; все утверждения о View Transitions API — из документации/исходников, рантайм-проверка задана, но не выполнена (§3.5). Прочитаны: OPERATING_MODEL, CONCURRENT_EDIT_PROTOCOL, MULTI_WITNESS, LOCAL_EXECUTION, VISUAL_LOOP, GIT_WORKFLOW, PROTOTYPE_LAB, DOC_MAP, WORK_QUEUE, MASTER_BUG_MATRIX, PROGRAM_CLOSURE_MATRIX, ARENA_CORE_PROMPT, ARENA_COLLABORATIVE_WORKFLOW; ARENA_AGENT_MASTER_PROMPT и ARENA_BROWSER_READINESS — выборочно (браузерные задачи не выбирались). Археологическая волна: W40–W44, W45, июльские атлас-скрипты, референсы 04/06/09 — просмотрены оригиналы референсов.
+**Границы покрытия (честно):** браузерная волна ВЫПОЛНЕНА по ARENA_BROWSER_READINESS: изолированный стек `/tmp/arena-browser` (Chromium 153.0.8010.0, playwright 1.64.1, smoke PASS с версионной ассерцией) — VT-пробы §3.6 выполнены на Chromium; **Firefox/WebKit NOT_TESTED** (ENVIRONMENT_LIMITATION: стек даёт Chromium-only), живые маршруты Product не открывались (нет клона Product; пробы — синтетические фикстуры), H-VT-NAV (кросс-документная навигация) не проверялась. Прочитаны: OPERATING_MODEL, CONCURRENT_EDIT_PROTOCOL, MULTI_WITNESS, LOCAL_EXECUTION, VISUAL_LOOP, GIT_WORKFLOW, PROTOTYPE_LAB, DOC_MAP, WORK_QUEUE, MASTER_BUG_MATRIX, PROGRAM_CLOSURE_MATRIX, ARENA_CORE_PROMPT, ARENA_COLLABORATIVE_WORKFLOW, ARENA_BROWSER_READINESS (полностью, по волне браузера); ARENA_AGENT_MASTER_PROMPT — выборочно. Археологическая волна: W40–W44, W45, июльские атлас-скрипты, референсы 04/06/09 — просмотрены оригиналы референсов.
 
 ---
 
@@ -85,7 +85,42 @@
 
 **Метод верификации (следующая волна, bounded):** один Playwright-проб на 3 движках: два SVG-состояния с именованными `<g>`-якорями → assert `typeof document.startViewTransition === 'function'`, завершение перехода, интерполяция `getBoundingClientRect` якоря, отсутствие skipped при уникальности, корректный путь при `reduced-motion`. Затем — интеграция в кандидата E0 под правилом «один кандидат — один switch, никогда два camera-слоя» (SPATIAL_ATLAS_STRATEGY).
 
-**Статус находки:** платформенный факт — **доказан** (официальная документация + базовые движки); применимость к SVG-якорям — **гипотеза до пробы** (H-VT-SVG); H-VT-NAV (см. §5) — отдельная гипотеза.
+**Статус находки:** платформенный факт — **доказан** (официальная документация + базовые движки); применимость к SVG-якорям — проверена рантаймом в §3.6; H-VT-NAV (см. §5) — отдельная гипотеза.
+
+### 3.6 Рантайм-проба VT API (Chromium 153.0.8010.0, 2026-12-10) — выполнена
+
+```text
+BROWSER_REQUIRED: YES          BROWSER_SETUP: INSTALLED (pinned fallback, /tmp/arena-browser)
+OS / ARCH: Debian 12 (bookworm) / x86_64
+PLAYWRIGHT_PACKAGE: playwright 1.64.1   SPARTICUZ_CHROMIUM: @sparticuz/chromium@153.0.0
+CHROMIUM_VERSION: 153.0.8010.0   LD_LIBRARY_PATH_USED: /tmp/arena-browser/libs/lib
+EXECUTABLE_RESOLVED: YES        SMOKE_TEST: PASS (версия + assertions + screenshot)
+TARGET: синтетические VT-фикстуры (setContent); живые маршруты Product — NOT_TESTED
+VIEWPORTS: 800×400, 760×300     INTERACTIONS: startViewTransition + смена состояний
+CONSOLE: поймана ровно одна ошибка — duplicate view-transition-name (ожидаемо, D8); сети — нет
+SCREENSHOTS: evidence/vt-html-anchor-mid.png, evidence/vt-svg-g-mid.png
+STUBS: нет   NOT_TESTED: Firefox, WebKit, live-роуты, кросс-документная навигация (H-VT-NAV)
+CLAIM BOUNDARY: только Chromium 153; результаты — session-level, не cross-browser claim
+```
+
+**Результаты (все JSON: `evidence/vt-probe*.json`, скрипты: `evidence/vt-probes/`):**
+
+| Тест | Результат | Смысл для G09 |
+|---|---|---|
+| T1 API | `startViewTransition` присутствует | ✓ |
+| T2/T3 HTML-якорь | именованная пара создаётся; на t=300ms/1s `group(vt-html)` transform = `matrix(...,143.97,...)` — **интерполяция между 0→300 доказана**; снимок mid: `vt-html-anchor-mid.png` (бокс в середине пути x≈216) | морф HTML-боксов работает |
+| T2/T3 SVG `<g>` | CSS применяется (computed `viewTransitionName='vt-svg'`), но пары НЕТ: `group(vt-svg)` отсутствует, `getComputedStyle(::view-transition-group(vt-svg))='none'`, ошибок консоли нет; снимок `vt-svg-g-mid.png` — **два состояния через root-crossfade** (старое призраком + новое), без морфа | **именованный морф SVG-внутренностей невозможен** |
+| D6 граница захвата | `<svg>` root — пара СОЗДАЁТСЯ; `<rect>`/`<g>` — нет; HTML внутри `<foreignObject>` — СОЗДАЁТСЯ | захват требует rendered principal box |
+| D4/MDN дубликат | два HTML-элемента с одним именем → **весь переход skipped**: `ready` REJECT, 0 пар, console error `Unexpected duplicate view-transition-name: vt-dup` | уникальность имён — жёсткое требование (не «пропуск пары», а пропуск всего перехода) |
+| T5a reduced-motion | платформа **НЕ отключает** VT-анимации под `prefers-reduced-motion` (5 root-анимаций активны) | обязателен явный guard |
+| T5b guard как в site.css | guard `old/new(root){animation:none}` убирает fade, но **`group(root)` анимация остаётся** | если VT расширяется — guard надо дополнять `::view-transition-group(*)` и пр. |
+| T6/D7 прерывание | новый `startViewTransition` немедленно завершает текущий переход (t1 settled ≈ t0, observed: resolve), новый идёт штатно (ready 16ms, полный цикл) | **платформенная отмена работает — ручная cancellation-логика tweenVp не нужна** (наблюдаемый режим — resolve, не AbortError) |
+
+**Коррекция pre-registered рисков §3.5:** (1) SVG-якоря — риск реализован: см. границу выше; (2) дубликат имени — хуже, чем предполагалось: skipped **весь** переход; (3) reduced-motion — платформа сама не гасит, product-guard неполон для именованных элементов; (6) прерывание — подтверждено.
+
+**Литературная корреляция (не authority, но согласуется):** Stack Overflow 2024 (ответ Bramus): SVG — «Embedded Content», захват снимает SVG целиком, не глядя внутрь; [MDN view-transition-name (2026-11-10)](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/view-transition-name) — «requires a rendered principal box for participation», duplicate → ready rejects + skip; [csswg-drafts #14728 (2026-11-05)](https://github.com/w3c/csswg-drafts/issues/14728) — активное уточнение спеки про scoped-псевдо на SVG root/foreignObject (следить: граница может эволюционировать).
+
+**Следствие для архитектуры G09 (вывод волны):** морф «anchor-continuous» через VT API достижим для **HTML-боксов** (карточки-оверлеи, foreignObject-якоря) и для `<svg>` root как целого; **для SVG-внутренностей (`<g>`, текста, путей) VT не даёт per-anchor морфа** — остаётся FLIP по контракту §2.3 (июльский план) либо гибрид: FLIP для SVG-сцены + VT для HTML-оболочки/переходов между представлениями + платформенная отмена. Это не отмена кандидата §3, а уточнение его области применения — решение (FLIP vs VT-гидрид vs HTML-оверлеи-якоря) принимать по E0-пробе на реальной композиции, с обязательным учётом owner-требования «SVG-first, не переносить DOM».
 
 ## 4. GOLD-2 — модель «mating unit» для раскладки родословных (кандидат против чистого Dagre)
 
@@ -116,7 +151,17 @@
 - ref06 vs ref09 — **два разных режима** (radial vs боксы-браки); реализовывать как две композиции над общей семантикой юнитов, не смешивать.
 - **Тест-фикстура (bounded):** publishable-семья Иакова → assert: (a) каждый ребёнок висит ровно на одном юните; (b) отсутствие пересечений в поддереве юнита; (c) стабильность порядка между запусками; (d) материнские группы == relations.json; (e) негатив: отсутствующая мать рендерится как «мать не записана», не изобретается.
 
-**Статус:** модель — **доказана литературой** (первые два источника — peer-reviewed); пригодность на наших данных — **подтверждена премисами** (§4.2); реализуемость в kandidat E1/E2 — **гипотеза до фикстурного прогона** (H-MU-FIXTURE).
+**Фикстурный прогон ВЫПОЛНЕН (H-MU-FIXTURE → подтверждена):** `evidence/mating_unit_fixture.py` строит юнит Иакова из publishable-данных и геометрию в стиле ref09 (боксы-матери, sibship-бар, падения к детям). Результат — **8/8 checks PASS** (`evidence/mating_unit_fixture_report.json`, SVG: `evidence/mating_unit_fixture.svg`):
+
+- (a) каждый ребёнок висит ровно на одном юните (все 12 — от Иакова);
+- (b) пересечений боксов нет; вертикальный порядок unit < sibship < группа < дети;
+- (c) детерминизм: два прогона → байт-идентичная geometry-JSON;
+- (d) материнские группы == relations.json: Лия ×6, Рахиль ×2, «мать не записана» ×4 (Дан, Неффалим, Гад, Асир);
+- (e) негативный тест: группа «мать не записана» присутствует ровно для 4 безматеринских детей, число материнских падений == число детей с записанной матерью (ничего не выдумано); legal-parent ребро (Иосиф→Иисус) не попадает в биологические падения юнита.
+
+**Побочный результат (ценность для G01/G02):** порядок детей внутри каждой группы по `firstRef.ru` («Быт 29:32»…) воспроизводит **библейский порядок рождения** без ручной сортировки (Лия: Рувим→Завулон; Рахиль: Иосиф→Вениамин; наложницы: Дан→Неффалим→Гад→Асир). Между группами — записанные матери в порядке первого текста, безматеринская группа **последней** (документированное детерминированное правило композиции; глобальное переплетение рождения с групповыми боксами невозможно — композиционное ограничение ref09, не дефект данных).
+
+**Статус:** модель — **доказана литературой** (первые два источника — peer-reviewed); пригодность на наших данных — **подтверждена премисами** (§4.2) и **фикстурным прогоном 8/8**; масштаб на полный корпус (143 admitted, кластеры L0) и радиальный режим ref06 — следующая ступень (не проверялось).
 
 ## 5. Доказано / Опровергнуто / Гипотезы
 
@@ -127,16 +172,18 @@
 - Базовая (July) content-bbox `layout-l0.json` = **1280×1308** (мои вычисления по nodes extent) — совпадает с цифрой RISMER в #734; арифметика «1020×1150 ≈ −30% area» корректна (1 173 000 / 1 674 240 = 0.7006).
 - View Transitions same-document — Baseline во всех трёх движках (официальная документация); корневые VT-стили и `startViewTransition` уже в Product main (исходники).
 - Продукт уже использует VT на корне (site.css + enhancements.js).
+- **Рантайм-проба Chromium 153 (§3.6):** VT-морф HTML-боксов работает (интерполяция доказана трансформом и снимком); SVG-внутренности (`<g>`, `<rect>`) **не захватываются** (граница — rendered principal box; `<svg>` root и foreignObject-HTML захватываются); дубликат имени → skipped **весь** переход + ready reject + console error; платформа не гасит VT под reduced-motion, а product-guard оставляет `group(root)` активным; прерывание новым переходом работает без ручной отмены.
+- **Фикстур H-MU (§4.4):** 8/8 PASS на семье Иакова; порядок по firstRef воспроизводит библейский порядок рождения.
 
-**Опровергнуто / исправлено в моём мышлении:** «ref пропал безвозвратно» — опровергнуто (§2); археологическая волна не теряет данные.
+**Опровергнуто / исправлено в моём мышлении:** «ref пропал безвозвратно» — опровергнуто (§2); археологическая волна не теряет данные; **H-VT-SVG (первоначальная формулировка «VT-морф работает на SVG-якорях») — ОПРОВЕРГНУТА для Chromium** (§3.6): возможен морф только HTML-боксов и svg-root; для SVG-сцены остаётся FLIP/гибрид.
 
 **Гипотезы (не выдавать за факт):**
-- **H-VT-SVG:** `view-transition-name` работает на SVG `<g>` во всех трёх движках — требует пробы.
 - **H-VT-NAV:** VT-fade на навигации ссылок (`startViewTransition(()=>location.href=…)`) без `@view-transition { navigation: auto }` в site.css может не давать кросс-документной анимации (at-rule не найден в site.css) — требует браузерной пробы; **не заявлять как дефект без пробы**, MASTER_BUG_MATRIX не трогаю.
-- **H-MU-FIXTURE:** mating-unit раскладка даёт стабильный/читаемый результат на publishable-семье Иакова — требует фикстурного прогона.
+- **H-VT-CROSS:** граница захвата SVG может отличаться в Firefox/WebKit и может эволюционировать со спекой (csswg #14728) — проверить при браузерном гейте кандидата.
+- **H-MU-SCALE:** mating-unit раскладка остаётся стабильной на полном admitted-масштабе (143 персоны / кластеры L0) и в радиальном режиме ref06 — не проверялось (фактура: только семья Иакова).
 - Fit-фактор .744 из #734: воспроизводится как (1000−2×~72px)/1150 ≈ 0.744 — согласуется с полями ~72px, но точная формула в документе не зафиксирована (OPEN, мелочь).
 
-**Что не удалось / не делалось:** браузерный рантайм (нет браузера в среде); верификация новой геометрии RISMER 1020×1150 (кандидат не на main — недоступен для независимого замера); полное чтение ARENA_AGENT_MASTER_PROMPT/ARENA_BROWSER_READINESS (выборочно, по применимости).
+**Что не удалось / не делалось:** Firefox/WebKit-пробы (ENVIRONMENT_LIMITATION — Chromium-only стек); живые маршруты Product (нет клона в песочнице); H-VT-NAV; верификация новой геометрии RISMER 1020×1150 (кандидат не на main — недоступен для независимого замера); полное чтение ARENA_AGENT_MASTER_PROMPT (выборочно, по применимости).
 
 ## 6. Классификация археологии (KEEP/ADAPT/RECOVER/REFERENCE/EXPERIMENTAL/REJECT/RETIRE)
 
@@ -155,7 +202,7 @@
 
 ## 7. Влияние на план/архитектуру
 
-1. **E0 (диаграммная система/бренд):** учитывать VT-API как механизм семантического перехода с самого начала (а не «потом FLIP») — один кандидат, один switch (правило #734).
+1. **E0 (диаграммная система/бренд):** VT-API — кандидат на механизм семантического перехода, но область уточнена пробой §3.6: per-anchor морф возможен только для HTML-боксов (или foreignObject-якорей / svg-root как целого); для SVG-сцены остаётся FLIP (контракт §2.3) либо гибрид FLIP+VT. Решение — по E0-пробе на реальной композиции; один кандидат, один switch (правило #734).
 2. **E1/E2 (движок):** кандидат раскладки L1 — mating-unit поверх Dagre-базы; критерии фикстуры §4.4; G01/G02-допуски включаются без переписывания вёрстки.
 3. **Данные (G01/G02):** находка §1 «4 сына без матери» — прямо в acceptance L1: честный рендер незаписанной матери, никаких ложных рёбер (совпадает с требованием #2520).
 4. **MASTER_BUG_MATRIX:** новых строк не предлагаю — подтверждённых дефектов не выявлено; H-VT-NAV при подтверждении пробой — кандидат через proposal (ownership G9-навигации).
@@ -176,5 +223,8 @@
 | `evidence/recompute-output.txt` | вывод: 15/15 MATCH + extras (матери Иакова, folded-дорога) |
 | `evidence/archive-readback.txt` | ls-remote PR-ref, metadata PR #2519, compare W45↔head, ownership-проверка моего ref |
 | `evidence/blob-identity.txt` | blob-SHA 9 файлов × 3 рефа (IDENTICAL) + post-merge main advance |
+| `evidence/vt-probe*.json` + `evidence/vt-probes/*.mjs` | VT-пробы T1–T6, D1–D8: результаты JSON и воспроизводимые скрипты (Chromium 153) |
+| `evidence/vt-html-anchor-mid.png`, `evidence/vt-svg-g-mid.png` | визуальные свидетельства: HTML-морф в середине пути vs root-crossfade для SVG `<g>` |
+| `evidence/mating_unit_fixture.py` + `_report.json` + `.svg` | фикстур H-MU: 8/8 PASS, геометрия юнита Иакова (ref09-стиль) + SVG-рендер |
 
-**Статус:** пакет → commit → push в `arena/08a46aa2-auditrepo` → PR в AuditRepo main (открыт для CI/evidence; не self-merge, не main напрямую). Продукт (Product) не изменялся; `MASTER_BUG_MATRIX` не изменён; прототип-лаборатория не требуется (прогонов кода не было — только чтение данных и веб-исследование).
+**Статус:** пакет → commit → push в `arena/08a46aa2-auditrepo` → PR в AuditRepo main (открыт для CI/evidence; не self-merge, не main напрямую). Браузерная волна выполнена (Chromium-only, /tmp-стек). Продукт (Product) не изменялся; `MASTER_BUG_MATRIX` не изменён; эксперименты — в рамках пакета (Prototype Lab: `prototype/` не плодим, сырые наблюдения в incoming по правилу PROTOTYPE_LAB §Raw observations).

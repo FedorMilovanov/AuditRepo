@@ -7,11 +7,14 @@ Source commit: cfb7ff60f796b066618474b1385512efdbe4d34b (AuditRepo base; Product
 **Миссия:** FULL context load AuditRepo + G09-исследование (Gold Research), археология архивного блокера, независимая перепроверка данных координатора. Доставка — только AuditRepo, ветка `arena/08a46aa2-auditrepo`.
 
 **Состав:**
-- `REPORT.md` — основной пакет: §1 перепроверка 15 claim'ов G09-координатора (все MATCH), §2 сужение архивного блокера W45 (архив восстановим, остался ownership-ACK), §3 Gold-1 View Transitions API для семантического перехода, §4 Gold-2 mating-unit раскладка родословных, §5–§9 доказательства/гипотезы/классификация/влияние/поставка.
+- `REPORT.md` — основной пакет: §1 перепроверка 15 claim'ов G09-координатора (все MATCH), §2 сужение архивного блокера W45 (архив восстановим, остался ownership-ACK), §3 Gold-1 View Transitions API + §3.6 рантайм-проба Chromium 153 (граница захвата SVG подтверждена), §4 Gold-2 mating-unit раскладка + §4.4 фикстур 8/8 PASS, §5–§9 доказательства/гипотезы/классификация/влияние/поставка.
 - `evidence/recompute_claims.py` + `evidence/recompute-output.txt` — воспроизводимый пересчёт claim'ов от сырых файлов Product main (15/15 MATCH).
 - `evidence/archive-readback.txt` — ls-remote `refs/pull/2519/head`, metadata PR #2519, compare W45↔PR-head, ownership-проверка своего ref.
 - `evidence/blob-identity.txt` — blob-SHA 9 файлов PR #2519 в head/merge/main (IDENTICAL) + post-merge diff main.
+- `evidence/vt-probe*.json` + `evidence/vt-probes/*.mjs` — VT-пробы (API, HTML-морф, SVG-граница, дубликаты, reduced-motion, прерывание) + скрипты.
+- `evidence/vt-html-anchor-mid.png` / `vt-svg-g-mid.png` — визуальные свидетельства (HTML-морф vs root-crossfade).
+- `evidence/mating_unit_fixture.py` + `_report.json` + `.svg` — фикстур юнита Иакова (8/8 PASS) + SVG-рендер.
 
-**Границы:** Product/Research не изменялись; браузерных прогонов не было (среда без браузера) — VT-утверждения документационные, рантайм-пробы заданы в REPORT §3.5; MASTER_BUG_MATRIX не изменён.
+**Границы:** Product/Research не изменялись; браузерная волна выполнена на изолированном Chromium 153 (`/tmp/arena-browser`, по ARENA_BROWSER_READINESS) — Firefox/WebKit NOT_TESTED, живые роуты Product не открывались, H-VT-NAV не проверялась; MASTER_BUG_MATRIX не изменён.
 
-**Как воспроизвести:** `python3 evidence/recompute_claims.py` (нужен `gh` с доступом к FedorMilovanov/gb-is-my-strength, чтение).
+**Как воспроизвести:** `python3 evidence/recompute_claims.py` и `python3 evidence/mating_unit_fixture.py <out.svg> <out.json>` (нужен `gh` с доступом к FedorMilovanov/gb-is-my-strength, чтение); VT-пробы — `evidence/vt-probes/*.mjs` на стеке из ARENA_BROWSER_READINESS §3.

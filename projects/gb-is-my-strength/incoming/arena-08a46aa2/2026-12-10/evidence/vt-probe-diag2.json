@@ -1,0 +1,37 @@
+{
+  "engine": "chromium",
+  "version": "153.0.8010.0",
+  "diag": {
+    "D6_capture_boundary": {
+      "computed": {
+        "svgRoot": "vt-svgroot",
+        "rect": "vt-rect",
+        "foDiv": "vt-fo"
+      },
+      "groups": [
+        "::view-transition-group(vt-fo)",
+        "::view-transition-group(root)",
+        "::view-transition-group(vt-svgroot)",
+        "::view-transition-group(vt-swap)"
+      ]
+    },
+    "D7_interrupt_semantics": {
+      "order": [
+        [
+          "t1finished",
+          0
+        ],
+        [
+          "t2ready",
+          15.899999999906868
+        ],
+        [
+          "t2finished",
+          2046.8999999999069
+        ]
+      ],
+      "t1readyAt": 2093.3000000002794
+    },
+    "consoleErrors": []
+  }
+}
