@@ -111,7 +111,11 @@ Corrections recorded in #997:
 - A manual exact-slot dispatch after the 360-minute freshness window is a no-op, not next-day recovery.
 - Workflow-run volume and the nominal 20-job plan limit do not prove active runner saturation.
 
-## 9. Safety and next work
+## Raw evidence archive
+
+Original Arena reports, measurement artifacts and tests are preserved under [the W02 incoming evidence index](../incoming/arena-w02/2026-12-10/README.md). These are raw snapshots; the corrections and accepted conclusions are in this verification report.
+
+## 10. Safety and next work
 
 No Telegram, YouTube, VK, Instagram or Rutube provider send was initiated. No protected state branch was mutated. No expired slot was backfilled. No ambiguous provider outcome was retried.
 
