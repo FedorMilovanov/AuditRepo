@@ -20,8 +20,8 @@
 - `evidence/pr742-peer-rerun.json` — read-only rerun of PR #742's source census and PFLP measurement script against the same exact Product anchor, preserving that run's timing and result metrics.
 - `evidence/npm-layout-artifact-sizes.json` — Terser/gzip recheck of the cited npm package artifacts, with version and non-comparability caveats.
 
-No Product JSON or binary reference images are copied into this package. The harness verifies SHA-256 for the four source files before measuring.
+No Product input JSON or binary reference assets are copied into this package; the PNGs under `evidence/pr742-chromium/` are newly captured by the documented PR #742 lab recheck. The harness verifies SHA-256 for the four source files before measuring.
 
 ## Status
 
-**EXPERIMENTAL only.** d3-dag preserves the same 75 distinct rank rows; it does not fix the scene-composition issue. No visual/browser/device comparison was performed. Do not treat the benchmark as a renderer recommendation, an FPS claim, or evidence that pending relation claims are correct.
+**EXPERIMENTAL only.** d3-dag preserves the same 75 distinct rank rows; it does not fix the scene-composition issue. No visual/browser/device comparison of the G09 layout-engine candidates was performed. A separate current-head Chromium recheck of PR #742's prototype is documented in `REPORT.md` §7 and `evidence/pr742-chromium-rerun.json`; it is not G09 engine evidence or Product acceptance. Do not treat the benchmark as a renderer recommendation, an FPS claim, or evidence that pending relation claims are correct.

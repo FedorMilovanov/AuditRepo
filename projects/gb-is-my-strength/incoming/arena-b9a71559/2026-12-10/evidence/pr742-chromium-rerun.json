@@ -1,0 +1,179 @@
+{
+  "recordedOnUtcDate": "2026-12-10",
+  "purpose": "Read-only independent Chromium recheck of AuditRepo PR #742 at its current head; this does not change Product, PR #742, or the G09 layout-library disposition.",
+  "source": {
+    "repository": "FedorMilovanov/AuditRepo",
+    "pullRequest": 742,
+    "state": "OPEN",
+    "branch": "arena/f2bcb980-auditrepo",
+    "baseBranch": "main",
+    "headSha": "6a97e7f1d767201a8350bffcee8b1479de97ef04",
+    "productRepository": "FedorMilovanov/gb-is-my-strength",
+    "productAnchorSha": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+    "productCheckoutReadOnly": true,
+    "pr742ModifiedByThisRun": false,
+    "comparisonToPriorPeerMeasurement": {
+      "priorHeadSha": "7c7a3c1bc06b9f298b176f71dffbc5c92bf60840",
+      "currentHeadOneCommitAhead": true,
+      "measurementScriptUnchangedBetweenHeads": true,
+      "browserVerifierAndPrototypeRefreshedAtCurrentHead": true
+    },
+    "currentHeadChecks": {
+      "validate": {
+        "result": "PASS",
+        "completedAtUtc": "2026-12-10T12:43:20Z"
+      },
+      "preflight": {
+        "result": "PASS",
+        "completedAtUtc": "2026-12-10T12:43:40Z"
+      }
+    },
+    "regeneratedHtmlMatchedCurrentHeadGitBlobs": {
+      "index.html": "6589e2b03ae4a7cacbbedace51c240cf3898ab6f",
+      "genealogy-atlas.html": "ca1db9775b8e2d6f87fba7a5a34fc3a25b22b8f4",
+      "cartography-atlas.html": "51d95d3466aad6b7a962d27b7f3e6054095a1e54"
+    }
+  },
+  "environment": {
+    "os": "Debian GNU/Linux 12 (bookworm)",
+    "architecture": "x86_64",
+    "nodeVersion": "v22.22.3",
+    "npmVersion": "10.9.8",
+    "playwrightPackage": "playwright",
+    "playwrightVersion": "1.64.1",
+    "chromiumPackage": "@sparticuz/chromium",
+    "chromiumPackageVersion": "153.0.0",
+    "browserVersion": "153.0.8010.0",
+    "bootstrap": {
+      "archive": "@sparticuz/chromium/bin/al2023.tar.br",
+      "extractedTo": "/tmp/arena-browser/libs",
+      "ldLibraryPathPrefix": "/tmp/arena-browser/libs/lib",
+      "freshJobOwnedTmpdirExportedBeforeExecutablePath": true,
+      "systemWideLibrariesInstalled": false,
+      "extraSecurityFlagsOrLdPreload": false
+    },
+    "smokeTest": {
+      "result": "PASS",
+      "expectedBrowserVersion": "153.0.8010.0",
+      "observedBrowserVersion": "153.0.8010.0",
+      "title": "Arena smoke",
+      "pageText": "Arena browser ready",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "screenshot": "pr742-chromium/smoke.png",
+      "screenshotSha256": "263dfdea6851cd3e8e105985123f139c98e0ed9c20dddb0b8dc083cea499cdf6",
+      "browserClosedCleanly": true
+    }
+  },
+  "verification": {
+    "verifierPathAtPrHead": "projects/gb-is-my-strength/prototype/spatial-atlas-lab/verify_lab.mjs",
+    "verifierSha256": "c44cc85f1d1181c842e352b682b05cd3a3a00f3b2dee9ae56798d12babb38fa1",
+    "builderSha256": "0bcce46ac2683296812ab963bbdb75e5c3c589b5ad624ccac98d678e2dc964d7",
+    "rawReportPath": "pr742-chromium/verify-report.json",
+    "rawReportSha256": "4ade17ecee8210064620f3822e9b4e27393432d835a4323b7bc3b24300526c01",
+    "independentAssertions": {
+      "browserVersionMatchesExpected": true,
+      "verifierReportOk": true,
+      "consolePageAndFailedRequestArraysEmpty": true,
+      "allGenealogyViewsAtOrBelow1500SvgMarks": true,
+      "genealogyMarks": {
+        "l0": 72,
+        "tribes": 94,
+        "family": 53,
+        "gospels": 136,
+        "dualTree": 23,
+        "cap": 1500
+      },
+      "svgViewTransition": {
+        "supported": true,
+        "tribesCallCount": 1,
+        "tribesReadyCount": 1,
+        "tribesSkippedOrErrors": 0,
+        "jacobAnchor": "vt-anchor-jacob",
+        "judahAnchor": "vt-anchor-judah",
+        "reducedMotionBypassed": true,
+        "finalCallCount": 3,
+        "finalReadyCount": 3,
+        "finalSkippedOrErrors": 0
+      },
+      "cartography": {
+        "renderedSaLabels": 54,
+        "renderedGreedyLabels": 48,
+        "saScreenLabelOverlaps": 0,
+        "pihahirothPointPins": 0,
+        "uncertaintyCorridors": 3,
+        "corridorDossierOpened": true,
+        "paperFxToggleHidesFilter": true
+      },
+      "mobileScreenshotsCaptured": true,
+      "mobileSpecificAssertionsPerformed": false
+    }
+  },
+  "screenshots": [
+    {
+      "path": "pr742-chromium/smoke.png",
+      "sha256": "263dfdea6851cd3e8e105985123f139c98e0ed9c20dddb0b8dc083cea499cdf6",
+      "width": 1280,
+      "height": 800,
+      "purpose": "Bootstrap smoke page"
+    },
+    {
+      "path": "pr742-chromium/01-genealogy-l0-desktop.png",
+      "sha256": "d64c0fdc6610c58ed65e52ddb901e507c9d9f36ee8e7ea34697595287bab109a",
+      "width": 1440,
+      "height": 900,
+      "purpose": "Genealogy L0 desktop"
+    },
+    {
+      "path": "pr742-chromium/02-genealogy-tribes-desktop.png",
+      "sha256": "0197144ee5a3b87bcd5476056efc750a9be3c1f614ed59eefc99b373b109741d",
+      "width": 1440,
+      "height": 900,
+      "purpose": "Genealogy tribes view after SVG view transition"
+    },
+    {
+      "path": "pr742-chromium/03-genealogy-family-desktop.png",
+      "sha256": "27575f749ad977cee762ae9507d6b963e463f7994c7f8673b532e78a5df00a12",
+      "width": 1440,
+      "height": 900,
+      "purpose": "Genealogy family view after SVG view transition"
+    },
+    {
+      "path": "pr742-chromium/04-genealogy-dualtree-mobile.png",
+      "sha256": "d438f912a43ddacf36f8b4f302f42ad58ff2bd9e160ab11ed3f85088dff84b63",
+      "width": 390,
+      "height": 844,
+      "purpose": "Genealogy mobile screenshot only; no mobile-specific assertions"
+    },
+    {
+      "path": "pr742-chromium/05-carto-avraam-sa-desktop.png",
+      "sha256": "a0870712b77d924d29531fb081d013f32d8c1d3fd53b3863db6eb625b72b40bf",
+      "width": 1440,
+      "height": 900,
+      "purpose": "Cartography Abraham route with SA labels"
+    },
+    {
+      "path": "pr742-chromium/06-carto-ishod-corridors-desktop.png",
+      "sha256": "04394a8c813fb17f9dd6e4d9916dc51e7a497fd74a9ec8eb8338f0a58e2812a8",
+      "width": 1440,
+      "height": 900,
+      "purpose": "Cartography Exodus route and Pihahiroth uncertainty corridors"
+    },
+    {
+      "path": "pr742-chromium/07-carto-mobile.png",
+      "sha256": "54f2ded7836db1206d055082565160492df1d54749c1944581ecefc63003b07e",
+      "width": 390,
+      "height": 844,
+      "purpose": "Cartography mobile screenshot only; no mobile-specific assertions"
+    }
+  ],
+  "limitations": [
+    "The earlier Playwright 1.65.2 launch attempt omitted the documented Debian 12 native-library extraction and is superseded; it is not evidence that the browser was blocked.",
+    "PR #742's final report.ok predicate does not gate all recorded fields; the measurements listed under independentAssertions were checked separately against the raw report.",
+    "Mobile viewports were resized and screenshots captured, but the verifier has no mobile-specific overflow, keyboard, accessibility, or interaction assertions.",
+    "Firefox, WebKit/Safari, physical devices, touch behavior, and GPU rendering were not tested.",
+    "This tests the isolated PR #742 prototype lab at the current PR head, not the live Product route, Product browser acceptance, owner visual acceptance, or the G09 Dagre/d3-dag comparison."
+  ]
+}
