@@ -43,6 +43,7 @@
 | `evidence/16` | Exhaustive state-machine test, morph travel/crossing measurements, and the aspect-0.000 endpoint |
 | `WAVE9.md` | Ninth wave: mobile cadence for a lineage column on 390 px — four models measured, and the discovery that the owner has no mobile genealogy reference |
 | `evidence/17` | Per-generation pixel budget, tap-target constraint, narrow-drawing numbers, and four render-iteration defects |
+| `CHECKPOINT-MAX-ATLAS.md` | Identification + full inventory checkpoint for the MAX ATLAS review: remote read-back, PR list, honest grading of retracted/refined claims, self-assessment with evidence, recommended role |
 | `WAVE10.md` | Tenth wave: MapEngine audited — my "genealogy inherited these pathologies" hypothesis is falsified; the legitimate transfer is mechanics only; genealogy ships no no-script fallback |
 | `evidence/18` | MapEngine constants, level/zoom comparison table, rank-free and exclusive-grouping negative controls, and the mobile map reference cross-check |
 
