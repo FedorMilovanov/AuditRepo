@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-10  
 **Project:** `FedorMilovanov/video-channel-manager`  
-**Status (W38 update):** `archive provenance closed; authorized correction verified; reply-update engineering certified; raw evidence retained locally`  
+**Status (W39 update):** `archive provenance closed; authorized correction verified; reply-update engineering certified; raw evidence retained locally; bounded live delta reviewed`  
 **Signal class:** historical / factual verification, with a subsequently fixed reply-update verification defect (see W33–W37 below).
 
 ## 1. Archive baseline
@@ -142,3 +142,28 @@ The original W31 ZIP SHA-256 is `fb2f0d17d5ce68e488af43f95f6ea114685c1af7f28d624
 **Historical exposure remains:** removal from the current public tree does not remove older Git commits, forks, caches, or copies. No history rewrite is authorized or attempted. A broader purge, if required, is a separate owner-coordinated decision.
 
 The 14 detailed research records and original retirement journal were not included in the W31 ZIP; those remain separate local VCM evidence. This report does not imply fresh verification of every item or current full-channel completeness.
+
+## 8. W39 — bounded live delta and editorial dispositions
+
+Read-only official API at 2026-12-10 11:17:19 UTC on certified VCM main `eb0a89892226c8568afdf9a552c0d9cfe9e856b9`. Compared the complete default visible top-level inventory with the W25 snapshot (2026-12-09 17:18 UTC), 11 pages in each case.
+
+| Metric | Result |
+|---|---:|
+| Previous top-level threads | 1064 |
+| Current top-level threads | 1071 |
+| New / missing threads | 7 / 0 |
+| Existing threads with a changed reply count | 1 |
+| New or changed thread contexts fully read | 8 |
+| New owner replies in these contexts | 0 |
+
+All seven new threads were viewer-authored and had no replies: two praise/thanks, one suggestion to continue performing classic and folk works, one negative aesthetic reaction, two political comments, and one literary quotation. The changed older thread contained the original owner reply and a new positive viewer acknowledgment. No mandatory factual correction or new publication was identified; routine responses, if desired, are separate editorial work. The bounded comparison cannot detect all count-neutral reply changes in otherwise unchanged threads; it is not proof of exhaustive current reply coverage.
+
+Three exact owner replies were independently read again:
+
+- W33 date correction: the live digest still equals `11ea725f29a417c5205047dddbeb3a17d7078ef3c01b044088e50ac9d7d9ff35`; no drift.
+- Pushkin / Isaiah and Ezekiel: the unattributed archived reply is unchanged. The actual wording refers to a seraph in Isaiah and generically to angels near God in Ezekiel; it does not explicitly identify Ezekiel's cherubim as seraphim. The distinction is a useful editorial precision note, not a proven factual defect requiring an edit. Preserve the existing reply.
+- Suno / Cover: the unattributed archived reply is unchanged. It expresses a personal creative experience but also overgeneralizes feature limitations, copyright flags and the causal relation to litigation. The documented evidence does not establish those blanket claims. A narrower clarification could be useful, but the reply is personal in tone and not proven agent-authored; no public mutation is authorized by the audit alone. Leave it unchanged unless the owner explicitly requests a correction of this exact reply.
+
+Local evidence: `tlp-viewer-w38-live-delta-20261210T111719Z.json`, SHA-256 `d692c10fb13cb4933498a241196b4a1ee91b518c051550890525349dd5385485`. No provider writes. Raw texts and viewer identities are not copied into new public evidence. Temporary isolated runtime removed; public UI rendering of W33 has not been separately established.
+
+The scoped engineering and archived-content audit has no outstanding authorized correction or code defect. The remaining discretionary choices are the Suno clarification, routine replies to new viewers, and whether to pursue historical Git exposure removal separately.
