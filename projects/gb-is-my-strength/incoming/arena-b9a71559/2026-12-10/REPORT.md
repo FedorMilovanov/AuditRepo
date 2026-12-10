@@ -121,12 +121,25 @@ The real smoke test passed with `browser.version() === "153.0.8010.0"`, title `A
 | SVG transitions | Supported; first tested transition `1` call / `1` ready / `0` skipped or errors. Jacob and Judah `<g>` anchors computed as `vt-anchor-jacob` and `vt-anchor-judah`; reduced-motion bypass observed; final probe `3 / 3 / 0`. |
 | Cartography desktop (`1440×900`) | SA `54` point labels vs greedy `48`; `0` pairwise screen-space label-box intersections in the tested SA frame; `0` Pihahiroth point pins; `3` uncertainty corridors; corridor click opened the dossier; `.paper-fx` toggle hid the filter. |
 | Browser diagnostics | `0` console errors, `0` page errors, and `0` failed requests. |
-| Latest PR #742 print/PDF and multi-zoom changes | Not exercised by this `verify_lab.mjs` run; no PDF was generated or inspected and the new multi-zoom benchmark path was not run. |
+| Latest PR #742 print/PDF and multi-zoom changes | Not covered by `verify_lab.mjs`; separately rechecked using the current-head benchmark and pypdf object scan described below. |
 | Mobile captures (`390×844`) | Genealogy and cartography screenshots captured only; **no mobile-specific assertions** were made by the verifier. |
 
 The raw verifier report, SHA-256-identified screenshots, setup metadata, exact current head, and separately gated assertion values are preserved in [`evidence/pr742-chromium-rerun.json`](./evidence/pr742-chromium-rerun.json) and [`evidence/pr742-chromium/`](./evidence/pr742-chromium/). `node artifacts/assert-pr742-chromium-rerun.mjs` checks the saved report, assertion values, screenshot hashes and dimensions; it does not launch a browser.
 
-**Limits:** this is Chromium-only verification of PR #742's isolated prototype lab, not the live Product route, Product/owner visual acceptance, or the G09 Dagre/d3-dag comparison. Firefox, WebKit/Safari, physical devices, touch behavior, GPU rendering, mobile-specific layout/interaction, and accessibility were not tested.
+### PDF, multi-zoom and Maps benchmark rerun
+
+I separately ran PR #742's [`bench_carto_pdf_and_multizoom.mjs`](https://github.com/FedorMilovanov/AuditRepo/blob/a29b9ab77e718745dd3e61b79bd216c108d28c34/projects/gb-is-my-strength/incoming/arena-f2bcb980/2026-12-10/evidence/bench_carto_pdf_and_multizoom.mjs) from the exact latest PR head against the same read-only Product anchor, with the documented Chromium setup. All `mapsArchCheck` fields and the reported zoom-tier counts matched the submitted JSON exactly. The 77 active non-corridor place-label candidate calculation (without Jerusalem-cluster suppression) returned `37/77` at 1×, `54/77` at 2×, and `77/77` at 4×. This is the benchmark's zoom-scaled candidate-count calculation, **not** a test of user-driven browser zoom or three actual viewport states.
+
+| PDF mode | Submitted bytes | Peer rerun bytes | Delta | Helper `/Image` count | pypdf global `/Image` objects | pypdf `/SMask` entries |
+|---|---:|---:|---:|---:|---:|---:|
+| Paper-FX on | 23,466,943 | 23,466,958 | +15 | 16 | 16 | 15 |
+| Vector mode, filters off | 929,654 | 929,540 | -114 | 0 | 0 | 8 |
+
+The helper's ratio changed from `25.24×` submitted to `25.25×` in this rerun. A second capture generated for parser inspection had different byte lengths again (`23,467,082` and `929,649`), but the same pypdf object counts. I do not treat the PDF byte length as deterministic, and I did not establish the cause of this small variation. The independent `pypdf 7.3.1` scan resolved the PDF cross-reference objects and found `16 → 0` `/Subtype /Image` objects, with zero object-read errors. Vector mode still contains `8` `/SMask` transparency-mask entries, so the supported claim is zero image objects—not zero mask resources. No pixel-level PDF-to-screen comparison was performed.
+
+The submitted benchmark helper and raw rerun output, full submitted-vs-rerun values, pypdf observations, and PDF SHA-256 values are in [`evidence/pr742-pdf-multizoom-rerun.json`](./evidence/pr742-pdf-multizoom-rerun.json) and [`evidence/pr742-pdf-multizoom-rerun-output.json`](./evidence/pr742-pdf-multizoom-rerun-output.json). The two generated PDF binaries (about 24 MB combined) were kept under `/tmp` and not committed. `node artifacts/assert-pr742-pdf-multizoom-rerun.mjs` verifies the saved comparison and hash manifest; it does not launch Chromium or parse PDFs.
+
+**Limits:** this is Chromium-only verification of PR #742's isolated prototype lab and benchmark helpers, not the live Product route, Product/owner visual acceptance, or the G09 Dagre/d3-dag comparison. Firefox, WebKit/Safari, physical devices, touch behavior, GPU rendering, mobile-specific layout/interaction, accessibility, interactive multi-zoom behavior, and PDF visual fidelity were not tested.
 
 ### Cited layout-size research: source boundaries
 

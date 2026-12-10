@@ -8,7 +8,7 @@
 - Date: `2026-12-10`.
 - Audited anchor (Product): `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`.
 - **Branch/session:** `arena/b9a71559-auditrepo`, based on AuditRepo `cfb7ff60f796b066618474b1385512efdbe4d34b`.
-- **Type:** bounded, reproducible layout-engine comparison. Product and Research were read-only. No Product implementation, MASTER/WORK_QUEUE edit, visual acceptance, or migration decision is included.
+- **Type:** bounded, reproducible layout-engine comparison. Product and Research were read-only. No Product implementation, MASTER/WORK_QUEUE edit, Product-route/owner visual acceptance, G09 candidate visual comparison, or migration decision is included.
 - **Purpose:** add an independent `d3-dag@2.0.0` comparison to the already-open Dagre/ELK experiment in AuditRepo #736. This package is evidence, not a new G09 writer assignment.
 
 ## Contents
@@ -18,10 +18,14 @@
 - `artifacts/package.json` / `package-lock.json` — pinned benchmark dependencies and npm integrity records.
 - `evidence/run-01.json`, `run-02.json` — two fresh-process measurements, including raw per-sample timing arrays and deterministic layout hashes.
 - `evidence/pr742-peer-rerun.json` — read-only rerun of PR #742's source census and PFLP measurement script against the same exact Product anchor, preserving that run's timing and result metrics.
+- `evidence/pr742-chromium-rerun.json` and `evidence/pr742-chromium/` — current-head PR #742 Chromium recheck: pinned browser/bootstrap metadata, raw verifier report, strict assertion results, and SHA-256-identified smoke/desktop/mobile screenshots.
+- `artifacts/assert-pr742-chromium-rerun.mjs` — dependency-free integrity and assertion checker for the saved browser report/screenshots; it does not launch Chromium.
+- `evidence/pr742-pdf-multizoom-rerun.json` and `evidence/pr742-pdf-multizoom-rerun-output.json` — read-only rerun of PR #742's PDF/multi-zoom/Maps benchmark, with submitted-vs-rerun byte deltas and an independent pypdf object scan; large PDF binaries are not committed.
+- `artifacts/assert-pr742-pdf-multizoom-rerun.mjs` — dependency-free check of the saved rerun counts, deltas, and object-scan evidence; it does not generate or parse PDFs.
 - `evidence/npm-layout-artifact-sizes.json` — Terser/gzip recheck of the cited npm package artifacts, with version and non-comparability caveats.
 
 No Product input JSON or binary reference assets are copied into this package; the PNGs under `evidence/pr742-chromium/` are newly captured by the documented PR #742 lab recheck. The harness verifies SHA-256 for the four source files before measuring.
 
 ## Status
 
-**EXPERIMENTAL only.** d3-dag preserves the same 75 distinct rank rows; it does not fix the scene-composition issue. No visual/browser/device comparison of the G09 layout-engine candidates was performed. A separate current-head Chromium recheck of PR #742's prototype is documented in `REPORT.md` §7 and `evidence/pr742-chromium-rerun.json`; it is not G09 engine evidence or Product acceptance. Do not treat the benchmark as a renderer recommendation, an FPS claim, or evidence that pending relation claims are correct.
+**EXPERIMENTAL only.** d3-dag preserves the same 75 distinct rank rows; it does not fix the scene-composition issue. No visual/browser/device comparison of the G09 layout-engine candidates was performed. Separate current-head Chromium and PDF/multi-zoom peer rechecks of PR #742 are documented in `REPORT.md` §7 and the `pr742-*-rerun` evidence files; they are not G09 engine evidence or Product acceptance. Do not treat the benchmark as a renderer recommendation, an FPS claim, or evidence that pending relation claims are correct.
