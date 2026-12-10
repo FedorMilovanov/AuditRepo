@@ -1,0 +1,1 @@
+FAIL l0-fancurve[negative-case]: injected dropped pair detected
