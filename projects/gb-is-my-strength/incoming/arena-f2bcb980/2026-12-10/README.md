@@ -1,0 +1,22 @@
+# AuditRepo Intake — `arena-f2bcb980` (`2026-12-10`)
+
+## Meta
+- Project: `gb-is-my-strength`
+- Agent: `arena-f2bcb980`
+- Branch: `arena/f2bcb980-auditrepo`
+- Date: `2026-12-10`
+Audited anchor: `gb-is-my-strength` `main` `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`
+AuditRepo base: `2055b6bcf824547896bff55b2b16b699d9b92793` (`main`)
+- Mode: Read-only independent deep technical audit, visual/historical archaeology, external Gold Research synthesis, empirical baseline measurement, and Quality-First spatial atlas architecture design.
+- No product mutations: `gb-is-my-strength`, `Research`, and canonical `AuditRepo` verified files (`MASTER_BUG_MATRIX.md`, root docs) were not modified.
+
+## Contents
+
+1. [`REPORT.md`](./REPORT.md) — Intake contract report with audited anchors, structured findings (`SA-ARCH-01`..`SA-ARCH-07`), cross-references to open PRs/issues (`gb#2445`, `gb#2448`, `gb#2454`, `gb#2460`, `gb#2461`, `gb#2462`, `gb#2466`, `gb#2520`, `AuditRepo#734`), and strict verification boundaries.
+2. [`SPATIAL_ATLAS_ARCHITECTURE_AND_BENCHMARKS.md`](./SPATIAL_ATLAS_ARCHITECTURE_AND_BENCHMARKS.md) — Deep architectural blueprint & Gold Research synthesis covering:
+   - Visual reference canon (`REF04`, `REF06`, `REF09`, desktop/tablet cartography `01`/`02`/`13`/`15`, site map `01`),
+   - Track A: `GenealogyEngine` SVG-first L0/L1/L2 architecture vs current `@xyflow/react` + Dagre runtime and July 2026 `scripts/genealogy-build/` prototypes,
+   - Track B: `MapEngine` v0.60 vs `sheet-engine.js` + `atlas-labels.js` convergence, coordinate-family honesty, PFLP Simulated Annealing upgrade, uncertainty fields, and vector-safe PDF export,
+   - Track C: Deterministic `/map/` relation compiler (`src/lib/relations/engine.mjs`) boundary.
+3. [`evidence/measure_atlas_baselines.cjs`](./evidence/measure_atlas_baselines.cjs) — Reproducible read-only Node.js script measuring `gb-is-my-strength` genealogy topology, SVG/HTML footprints, all 11 map routes, and greedy vs Simulated Annealing PFLP label placement.
+4. [`evidence/atlas-baseline-measurements.json`](./evidence/atlas-baseline-measurements.json) — Exact JSON output measured against `gb-is-my-strength@850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5` (`Node v22.22.3`).
