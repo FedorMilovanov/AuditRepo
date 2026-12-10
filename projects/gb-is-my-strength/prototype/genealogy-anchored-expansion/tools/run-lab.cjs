@@ -49,11 +49,24 @@ const OUT = '/home/user/AuditRepo/projects/gb-is-my-strength/prototype/genealogy
   await page.click('#chainSwitcher button[data-seq="seqLk"]');
   await page.waitForTimeout(500);
   await page.screenshot({ path: OUT + '/08-l2-seq-luke-spine-anchors.png' });
-  await page.click('[data-run="8"]');              // Давид → Иосиф (×42)
+  // tall viewport so flagship expansions fit the frame (evidence only, no measures here)
+  await page.setViewportSize({ width: 1440, height: 1560 });
+  await page.waitForTimeout(300);
+  await page.click('[data-run="7"]');              // Давид → Иосиф (×42, inner 40)
   await page.waitForTimeout(400);
   await page.screenshot({ path: OUT + '/09-l2-luke-run-david-joseph.png' });
   await page.keyboard.press('Escape');             // collapse run
+
+  // 3d) full-graph runs (154 persons, 5 runs, #736 rule reproduction)
+  await page.click('#chainSwitcher button[data-seq="seqFull"]');
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: OUT + '/10-full-graph-5-runs.png' });
+  await page.click('[data-run="0"]');              // Маттафа → Мария (×40, inner 38)
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: OUT + '/11-full-graph-run-mattatha-mary.png' });
+  await page.keyboard.press('Escape');             // collapse run
   await page.keyboard.press('Escape');             // back to L1
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.waitForTimeout(500);
 
   // 4) measurements (instant path == prefers-reduced-motion path)
