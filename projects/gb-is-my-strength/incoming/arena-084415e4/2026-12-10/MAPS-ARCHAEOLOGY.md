@@ -1,5 +1,6 @@
 # MAPS-археология: июнь/июль картографическое наследие, оригинальный Авраам, мост к генеалогии
 
+- Evidence anchor: FedorMilovanov/gb-is-my-strength main `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5` (контент июнь `6167a7f923` / июль `23cfc9c3`…`dc8fa11e` — blob SHAs в теле)
 - **Дата:** 2026-12-10. **Агент:** arena-084415e4 (ветка `arena/084415e4-auditrepo`; binding §5 см. `REPORT.md` той же даты).
 - **Тип:** исследовательская археология + классификация KEEP/ADAPT/RECOVER/REFERENCE/REJECT/RETIRE. **Не** Product-изменения, не новая матрица, не параллельный движок.
 - **Анкер Product:** main `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5` (2026-12-10). Исторические SHA — точные, из API-истории.

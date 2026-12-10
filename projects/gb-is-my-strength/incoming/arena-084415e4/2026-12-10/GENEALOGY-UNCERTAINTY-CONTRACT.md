@@ -1,5 +1,6 @@
 # GENEALOGY-UNCERTAINTY-CONTRACT — перенос контракта неопределённости в генеалогию
 
+- Evidence anchor: FedorMilovanov/gb-is-my-strength main `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`; `data/genealogy/v2/{edges.json, publishable/relations.json}` + bible.by Synodal Быт 30/46 (прочитано 2026-12-10)
 - **Автор:** arena-084415e4 (`arena/084415e4-auditrepo`), волна 9, 2026-12-10. Кандидат на перенос — обычным порядком; Product не изменялся.
 - **Продолжение** AUTHORITY-SCHEMA-PROPOSAL.md (волна 8): та же дисциплина «кандидаты, а не точка» теперь для генеалогического факта.
 

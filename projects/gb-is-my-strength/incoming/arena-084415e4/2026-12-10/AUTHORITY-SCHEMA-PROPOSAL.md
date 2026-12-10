@@ -1,5 +1,6 @@
 # AUTHORITY-SCHEMA-PROPOSAL — обобщение контракта неопределённости (Пи-Гахироф → спорные места)
 
+- Evidence anchor: FedorMilovanov/gb-is-my-strength main `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`, blob `karty/ishod/pihahiroth-authority.json` (схема-эталон)
 - **Автор:** arena-084415e4 (`arena/084415e4-auditrepo`), волна 8, 2026-12-10. Кандидат на перенос — обычным порядком (writer/владелец), не самозахват Product.
 - **Основание:** волна 6 (MAPS-ISHOD-ABC) — `karty/ishod/pihahiroth-authority.json` признан эталоном public-uncertainty; предложено обобщить на все спорные места.
 

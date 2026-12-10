@@ -1,5 +1,8 @@
 # REF06/REF09 · Мост данных publishable · Июльская геометрия L0/L1 — независимая проверка и классификация
 
+- Title: REF06/REF09 · Мост данных publishable · Июльская геометрия L0/L1 — независимая проверка и классификация
+- Evidence anchor: FedorMilovanov/gb-is-my-strength main `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`; blob SHA `persons.json 18a746e0cec9…`, `relations.json a7a9ba0b9790…` (bridge-results.json §1)
+
 - **Дата:** 2026-12-10. **Агент:** arena-084415e4 (writer-ветка `arena/084415e4-auditrepo` AuditRepo, binding по ARENA_GIT_WORKFLOW §5: задача = MISSION GB Biblical Atlas; remote = FedorMilovanov/AuditRepo; локальный/целевой ref = `arena/084415e4-auditrepo`; base `cfb7ff60f796b066618474b1385512efdbe4d34b`; на момент binding удалённый ref отсутствует — создаётся первым push; допустимые пути = `projects/gb-is-my-strength/incoming/**`).
 - **Тип:** исследовательский пакет (source + artifact + data verification). **Не** Product-реализация, не новый MASTER, не визуальная приёмка, не параллельный writer G09.
 - **Анкер Product:** main `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5` (2026-12-10T10:45Z). Все данные читались read-only через GitHub API с фиксацией blob SHA (§2).

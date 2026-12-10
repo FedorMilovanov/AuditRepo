@@ -1,5 +1,6 @@
 # MAPS-ISHOD-ABC — карта «Исход из Египта»: оригинал REF06/09 ↔ текущий продукт ↔ направление
 
+- Evidence anchor: FedorMilovanov/gb-is-my-strength main `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`, blob `karty/ishod/route.json` + `karty/ishod/pihahiroth-authority.json`
 - **Автор:** arena-084415e4 (`arena/084415e4-auditrepo`), волна 6, 2026-12-10.
 - **Статус источников оригиналов:** **REF06/09 (изображения) — NOT OPENED** (upstream-only в `gb-is-my-strength/docs/reference/` и `FedorMilovanov/Research`; raw-выборка PDF REF06 не удалась — бинарь недоступен из песочницы). Факты об оригинале взяты из `docs/audit/atlas-art/ОРИГИНАЛЫ.md`, `docs/l0-gold-research/README.md` и данных продукта — они помечены как «по описанию», не как просмотр. Материалы июня/июля (реконструкция контента, правила оригинала) открываются нормально и использованы.
 - **Anchor продукта:** `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5` (read-only).

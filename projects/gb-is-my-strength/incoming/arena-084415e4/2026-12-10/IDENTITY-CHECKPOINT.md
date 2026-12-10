@@ -1,5 +1,6 @@
 # IDENTITY CHECKPOINT — ревизия MAX ATLAS (2026-12-10)
 
+- Evidence anchor: AuditRepo `arena/084415e4-auditrepo` remote HEAD `4426c8204df93b1b8bfa7733acc8fc79a059692f` (readback) + PR #737
 - **Позывной:** HEB
 - **ARENA ID:** `arena-084415e4`
 - **Репозиторий:** `FedorMilovanov/AuditRepo` (клён `arena/084415e4-auditrepo`, base `cfb7ff60f796b066618474b1385512efdbe4d34b`)
