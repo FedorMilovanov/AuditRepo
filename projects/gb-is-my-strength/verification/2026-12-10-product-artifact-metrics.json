@@ -1,0 +1,89 @@
+{
+  "project": "gb-is-my-strength",
+  "productAnchor": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+  "artifacts": {
+    "genealogyLayout": {
+      "path": "data/genealogy/v2/build/layout-l0.json",
+      "blob": "ab042205784cc9f732c243e65fc50501e948798e",
+      "nodes": 24,
+      "edges": 23,
+      "nodeKinds": {
+        "spine": 10,
+        "mega": 14
+      },
+      "eraBands": 6,
+      "bbox": {
+        "x": -550,
+        "y": -40,
+        "w": 1360,
+        "h": 1388
+      }
+    },
+    "genealogyPreview": {
+      "path": "data/genealogy/v2/build/genealogy-l0-preview.svg",
+      "blob": "3e7e5676e4385d459294d50b5b418249aa232b9c",
+      "spineLabels": [
+        "Адам",
+        "Ной",
+        "Сим",
+        "Авраам",
+        "Исаак",
+        "Иаков",
+        "Иуда",
+        "Давид",
+        "Соломон",
+        "Иисус Христос"
+      ],
+      "megaCount": 14,
+      "megaCounters": [
+        "+25",
+        "+63",
+        "+764",
+        "+19",
+        "+17",
+        "+12",
+        "+266",
+        "+61",
+        "+173",
+        "+583",
+        "+42",
+        "+76",
+        "+4",
+        "+14"
+      ]
+    },
+    "staticSheetEngine": {
+      "path": "scripts/lib/sheet-engine.js",
+      "blob": "854af38e9b3f378a2b4b98b56d6885a49496e881",
+      "regionsConsumer": true,
+      "regionSourceLines": [
+        779,
+        781,
+        816
+      ]
+    },
+    "shvatimRoute": {
+      "path": "karty/shvatim/route.json",
+      "blob": "1004791e190085e5b998f4906368d49fe8f018",
+      "regionCount": 13
+    },
+    "shvatimPreview": {
+      "path": "images/atlas-export/shvatim-preview.png",
+      "blob": "f90c0c2ccf9a8f9d9faffcc2a7ed2dd9422607ca",
+      "bytes": 1411920,
+      "visualInspection": "opened-read-only"
+    },
+    "avraamPreview": {
+      "path": "images/atlas-export/avraam-preview.png",
+      "blob": "ab0bb5e251a198459645cd68189d0c6b47253a16",
+      "bytes": 1742502,
+      "visualInspection": "opened-read-only"
+    }
+  },
+  "boundary": {
+    "staticArtifacts": "verified",
+    "interactiveRuntimeParity": "unproven",
+    "ownerVisualAcceptance": "unproven",
+    "masterAdmission": "not-requested"
+  }
+}
