@@ -1,0 +1,8 @@
+paternal edges: 158
+branch points (>=2 children): 17
+leaves: 37
+runs found: 5 persons telescoped: 84 run lengths: 40,25,8,6,5
+reduced units: 75 edges: 79 rows: 20
+CANDIDATE: 4455x5568 aspect 0.80  fitted zoom 0.153  node 26px
+BASELINE was 4970x14912 aspect 0.33 fitted zoom 0.057 node 10px
+rendered /tmp/candidate.png 4563 x 5636

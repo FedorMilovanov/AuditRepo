@@ -1,0 +1,35 @@
+# Intake — gb-is-my-strength — arena-0d90a7bb — 2026-12-10
+
+- Project: gb-is-my-strength
+- Agent: `arena-0d90a7bb` (Arena session, branch `arena/0d90a7bb-auditrepo`)
+- Date: 2026-12-10
+- Role claimed: independent researcher/engineer on the **GB Biblical Atlas** mission (GENEALOGY + MAPS)
+- Source repo (read-only for this agent): `FedorMilovanov/gb-is-my-strength`
+- Source commit: `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5` (Product `main`, committed 2026-12-10T13:45:05+03:00; = live GitHub Pages deployment `850a1ca4`, created 2026-12-10T11:24:47Z)
+- AuditRepo anchor at intake start: `2055b6bcf824547896bff55b2b16b699d9b92793` (= `main` HEAD, 2026-12-10)
+- Mode: independent first-pass research, then targeted re-verification. No Product mutation. No competing prototype directory.
+- Scope deliberately narrow: **the geometric/layout root of the genealogy atlas**, plus one scope-relevant MAPS check. Not a sitewide audit.
+
+## What this package contains
+
+| File | Purpose |
+|---|---|
+| `REPORT.md` | Findings, evidence, dispositions, proposed work units, next directions |
+| `evidence/01-baseline-geometry.txt` | Current runtime layout measured on the real publishable corpus |
+| `evidence/02-engine-sweep-and-negative-control.txt` | 8 engine/config variants: the "just change the library" hypothesis, falsified |
+| `evidence/03-run-telescoping-experiment.txt` | The candidate structural fix, measured |
+| `evidence/04-couple-vertex-negative-control.txt` | A popular but here-ineffective restructuring, measured |
+| `evidence/05-client-layout-capacity.txt` | Client-side layout cost as the certified corpus grows |
+| `evidence/06-initial-view-reproduction.txt` | Reproduction of the shipped initial view geometry |
+| `artifacts/*.mjs` | Reproducible measurement harness (Node + dagre + elkjs; no Product code copied) |
+| `artifacts/GOLD-*.md` | Gold-research records (external primary sources, applicability, verification method) |
+| `artifacts/renders/*.jpg` | Visual evidence — owner references 04/06/09, the July artwork, current geometry, candidate, shipped initial view. Each one opened and inspected. |
+| `PROPOSED_WORK_UNITS.md` | Exact formulations offered to the MASTER integrator (I do not own a MASTER row) |
+
+Reproduction is deterministic: the harness reads only `data/genealogy/v2/publishable/{persons,relations}.json` at the anchor above and re-implements the shipped `layout.ts` parameters. See `artifacts/README.md`.
+
+## Evidence-anchor note (validator contract)
+
+Audited anchor: `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`
+Live snapshot: GitHub Pages deployment `850a1ca4` (`2026-12-10T11:24:47Z`), route `https://gospod-bog.ru/rodosloviye/`
+Artifact identity: `evidence/01..06` generated 2026-12-10 from that anchor; `artifacts/` scripts are the generators.

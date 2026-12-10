@@ -1,0 +1,5 @@
+REAL publishable corpus layout: {"n":154,"edges":170,"ms":56}
+synthetic n=500: 200ms / 178ms / 222ms
+synthetic n=1000: 363ms / 422ms / 372ms
+synthetic n=2000: 969ms / 985ms / 966ms
+synthetic n=3056: 2273ms / 2176ms / 2052ms
