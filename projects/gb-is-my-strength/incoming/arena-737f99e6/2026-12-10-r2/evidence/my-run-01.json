@@ -1,0 +1,739 @@
+{
+  "benchmark": {
+    "timestampUTC": "2026-12-10T12:54:12.736Z",
+    "node": "v22.22.3",
+    "os": "linux x64",
+    "productAnchor": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+    "productFileSHA256": {
+      "persons": "573cca27f2ffce3f7f6c42561c6f6afcd68b2941a066cad4d38823753ed08022",
+      "relations": "544901b8afc6709ba0e872a5124b6bf8d6d9688f65e40b6cb0c91aecfaf8e8e2",
+      "adapter": "0d41cd7165f7e8261d7753fbd7743ab9014acbca7cbfe87ff2c1f0b070b3f93e",
+      "layout": "9f4b85049da779a706d70f07d6fab7a093c875ae6a64505c52f7754429f2a19d"
+    },
+    "packages": {
+      "dagre": "3.1.3",
+      "d3Dag": "2.0.0"
+    },
+    "input": {
+      "persons": 154,
+      "parentEdges": 170,
+      "relationCounts": {
+        "total": 181,
+        "parent": 170,
+        "spouse": 10,
+        "legalParent": 1
+      },
+      "topologyCycleNodes": 0,
+      "nodeSize": {
+        "width": 172,
+        "height": 112
+      },
+      "graphOptions": {
+        "rankdir": "TB",
+        "ranksep": 88,
+        "nodesep": 56,
+        "marginx": 80,
+        "marginy": 100
+      },
+      "order": "publishable persons JSON order; edges in Product layout.ts resolved-parent order; full graph before filters"
+    },
+    "measurement": {
+      "samples": 31,
+      "warmups": 4,
+      "timing": "graph construction excluded; only dagre.layout() wall time measured; each sample constructs a fresh graph; candidate order rotates round-robin to reduce fixed-order bias",
+      "metrics": "node AABB overlaps; edge crossings from polyline route points (edge pairs sharing graph endpoints excluded); center-to-center edge length; route length; non-incident edge/node box intrusions; bounds from node boxes only"
+    }
+  },
+  "results": [
+    {
+      "label": "dagre-3.1.3-current-options",
+      "runtimeMs": {
+        "samples": 31,
+        "median": 62.678702999999814,
+        "p90": 84.36443400000007,
+        "min": 50.10554299999967,
+        "max": 108.2878340000002
+      },
+      "runtimeSamplesMs": [
+        57.00789499999996,
+        66.17018299999995,
+        64.46685500000012,
+        55.56942500000014,
+        51.73793300000011,
+        95.29398399999991,
+        108.2878340000002,
+        60.33604100000002,
+        62.678702999999814,
+        65.58415100000002,
+        73.47646999999961,
+        53.65446100000008,
+        77.69671599999992,
+        69.5408480000001,
+        54.614260999999715,
+        61.32207000000017,
+        63.58332199999995,
+        57.087845000000016,
+        67.91444600000023,
+        57.63122299999986,
+        84.36443400000007,
+        79.35160999999971,
+        64.86491999999998,
+        50.569910000000164,
+        52.254509000000326,
+        74.17318700000033,
+        58.92934299999979,
+        61.40435499999967,
+        50.12914799999999,
+        50.10554299999967,
+        96.7874839999995
+      ],
+      "deterministic": true,
+      "layoutSha256": "bd85dcfb62992cacd5b4765156215cd99f6aee8cb723f7477ddf1f173a5783c3",
+      "bounds": {
+        "x": 80,
+        "y": 100,
+        "width": 5074,
+        "height": 14912
+      },
+      "overlap": {
+        "pairs": 0,
+        "maxPenetrationX": 0,
+        "maxPenetrationY": 0
+      },
+      "edgeCrossings": {
+        "edgePairsWithCrossings": 25,
+        "properCrossingPoints": 25,
+        "maxCrossingsBetweenOneEdgePair": 1
+      },
+      "centerLineCrossings": {
+        "edgePairsWithCrossings": 33,
+        "properCrossingPoints": 33,
+        "maxCrossingsBetweenOneEdgePair": 1
+      },
+      "centerLineLength": {
+        "totalLength": 66772.28304015176,
+        "averagePerEdge": 392.77813553030444,
+        "min": 200,
+        "max": 2837.0583356709467
+      },
+      "edgeNodeIntrusions": {
+        "edgeNodePairs": 19,
+        "samples": [
+          [
+            "eve",
+            "cain",
+            "abel"
+          ],
+          [
+            "arphaxad",
+            "cainan_2",
+            "elam"
+          ],
+          [
+            "jacob",
+            "judah",
+            "reuben"
+          ],
+          [
+            "tamar",
+            "perez",
+            "kohath"
+          ],
+          [
+            "jacob",
+            "reuben",
+            "simeon"
+          ],
+          [
+            "jacob",
+            "simeon",
+            "levi"
+          ],
+          [
+            "leah",
+            "simeon",
+            "reuben"
+          ],
+          [
+            "jacob",
+            "levi",
+            "issachar"
+          ],
+          [
+            "leah",
+            "levi",
+            "simeon"
+          ],
+          [
+            "leah",
+            "issachar",
+            "levi"
+          ],
+          [
+            "leah",
+            "zebulun",
+            "issachar"
+          ],
+          [
+            "levi",
+            "kohath",
+            "perez"
+          ]
+        ]
+      },
+      "routedEdgeLength": {
+        "totalLength": 48325.66508425658,
+        "averagePerEdge": 284.26861814268574,
+        "segments": 344,
+        "diagonalSegments": 115,
+        "orthogonalSegmentShare": 0.6656976744186047,
+        "missingRoutes": 0
+      },
+      "structure": {
+        "uniqueNodeCenterY": 75,
+        "backwardOrSameRankEdges": 0,
+        "layers": [
+          156,
+          356,
+          556,
+          756,
+          956,
+          1156,
+          1356,
+          1556,
+          1756,
+          1956,
+          2156,
+          2356,
+          2556,
+          2756,
+          2956,
+          3156,
+          3356,
+          3556,
+          3756,
+          3956,
+          4156,
+          4356,
+          4556,
+          4756,
+          4956,
+          5156,
+          5356,
+          5556,
+          5756,
+          5956,
+          6156,
+          6356,
+          6556,
+          6756,
+          6956,
+          7156,
+          7356,
+          7556,
+          7756,
+          7956,
+          8156,
+          8356,
+          8556,
+          8756,
+          8956,
+          9156,
+          9356,
+          9556,
+          9756,
+          9956,
+          10156,
+          10356,
+          10556,
+          10756,
+          10956,
+          11156,
+          11356,
+          11556,
+          11756,
+          11956,
+          12156,
+          12356,
+          12556,
+          12756,
+          12956,
+          13156,
+          13356,
+          13556,
+          13756,
+          13956,
+          14156,
+          14356,
+          14556,
+          14756,
+          14956
+        ]
+      },
+      "graphMetadata": {
+        "graphWidth": 5234,
+        "graphHeight": 15112
+      }
+    },
+    {
+      "label": "d3-dag-2.0.0-compatible-default",
+      "runtimeMs": {
+        "samples": 31,
+        "median": 43.998927000000094,
+        "p90": 66.8159770000002,
+        "min": 38.173747000000276,
+        "max": 80.03058599999986
+      },
+      "runtimeSamplesMs": [
+        43.91754700000013,
+        41.450354999999945,
+        54.495316999999886,
+        40.113147000000026,
+        41.34966099999997,
+        53.65918899999997,
+        47.86065600000006,
+        39.15308499999992,
+        72.89913199999978,
+        41.33504600000015,
+        38.173747000000276,
+        43.19052999999985,
+        61.00996599999962,
+        41.16536999999971,
+        44.701982000000044,
+        73.17762799999991,
+        54.92124599999988,
+        46.43307800000002,
+        49.07945500000005,
+        43.998927000000094,
+        80.03058599999986,
+        42.33180399999992,
+        43.29239400000006,
+        39.49557099999993,
+        44.67439000000013,
+        66.8159770000002,
+        40.991784000000735,
+        39.827917999999954,
+        39.864614000000074,
+        49.9521790000008,
+        64.8003490000001
+      ],
+      "deterministic": true,
+      "layoutSha256": "686388efacb730cbf08d989058f5a4d7ad95d370da6c630481c600944be1d24b",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 5644,
+        "height": 14912
+      },
+      "overlap": {
+        "pairs": 0,
+        "maxPenetrationX": 0,
+        "maxPenetrationY": 0
+      },
+      "edgeCrossings": {
+        "edgePairsWithCrossings": 26,
+        "properCrossingPoints": 26,
+        "maxCrossingsBetweenOneEdgePair": 1
+      },
+      "centerLineCrossings": {
+        "edgePairsWithCrossings": 31,
+        "properCrossingPoints": 31,
+        "maxCrossingsBetweenOneEdgePair": 1
+      },
+      "centerLineLength": {
+        "totalLength": 51145.48246018248,
+        "averagePerEdge": 300.855779177544,
+        "min": 200,
+        "max": 1382.5425852392395
+      },
+      "edgeNodeIntrusions": {
+        "edgeNodePairs": 16,
+        "samples": [
+          [
+            "jacob",
+            "judah",
+            "reuben"
+          ],
+          [
+            "jacob",
+            "judah",
+            "simeon"
+          ],
+          [
+            "jacob",
+            "judah",
+            "esau"
+          ],
+          [
+            "leah",
+            "judah",
+            "reuben"
+          ],
+          [
+            "japheth",
+            "gomer",
+            "magog"
+          ],
+          [
+            "japheth",
+            "tiras",
+            "meshech"
+          ],
+          [
+            "jacob",
+            "reuben",
+            "simeon"
+          ],
+          [
+            "jacob",
+            "reuben",
+            "esau"
+          ],
+          [
+            "jacob",
+            "simeon",
+            "levi"
+          ],
+          [
+            "jacob",
+            "simeon",
+            "esau"
+          ],
+          [
+            "jacob",
+            "levi",
+            "issachar"
+          ],
+          [
+            "jacob",
+            "levi",
+            "esau"
+          ]
+        ]
+      },
+      "routedEdgeLength": {
+        "totalLength": 28628.030314660282,
+        "averagePerEdge": 168.40017832153106,
+        "segments": 172,
+        "diagonalSegments": 65,
+        "orthogonalSegmentShare": 0.622093023255814,
+        "missingRoutes": 0
+      },
+      "structure": {
+        "uniqueNodeCenterY": 75,
+        "backwardOrSameRankEdges": 0,
+        "layers": [
+          56,
+          256,
+          456,
+          656,
+          856,
+          1056,
+          1256,
+          1456,
+          1656,
+          1856,
+          2056,
+          2256,
+          2456,
+          2656,
+          2856,
+          3056,
+          3256,
+          3456,
+          3656,
+          3856,
+          4056,
+          4256,
+          4456,
+          4656,
+          4856,
+          5056,
+          5256,
+          5456,
+          5656,
+          5856,
+          6056,
+          6256,
+          6456,
+          6656,
+          6856,
+          7056,
+          7256,
+          7456,
+          7656,
+          7856,
+          8056,
+          8256,
+          8456,
+          8656,
+          8856,
+          9056,
+          9256,
+          9456,
+          9656,
+          9856,
+          10056,
+          10256,
+          10456,
+          10656,
+          10856,
+          11056,
+          11256,
+          11456,
+          11656,
+          11856,
+          12056,
+          12256,
+          12456,
+          12656,
+          12856,
+          13056,
+          13256,
+          13456,
+          13656,
+          13856,
+          14056,
+          14256,
+          14456,
+          14656,
+          14856
+        ]
+      },
+      "graphMetadata": {
+        "graphWidth": 5644,
+        "graphHeight": 14912
+      }
+    },
+    {
+      "label": "d3-dag-2.0.0-compatible-fast",
+      "runtimeMs": {
+        "samples": 31,
+        "median": 6.511871000000156,
+        "p90": 15.343163000000004,
+        "min": 4.6337329999996655,
+        "max": 43.13230500000009
+      },
+      "runtimeSamplesMs": [
+        16.715221000000156,
+        15.343163000000004,
+        8.130889000000025,
+        7.498412000000144,
+        19.130807000000004,
+        7.328938000000107,
+        5.7036390000000665,
+        6.962411999999858,
+        6.197225000000117,
+        7.486664999999903,
+        6.862281999999595,
+        5.539397000000008,
+        5.449884999999995,
+        12.12783300000001,
+        5.600725000000239,
+        5.925094000000172,
+        5.150335000000268,
+        6.83386100000007,
+        6.511871000000156,
+        5.952964000000065,
+        5.632657999999992,
+        10.43995700000005,
+        6.970032000000174,
+        4.966866000000209,
+        43.13230500000009,
+        4.966343000000052,
+        9.913830000000416,
+        4.6337329999996655,
+        5.971725999999762,
+        4.707610999999815,
+        5.730340999999498
+      ],
+      "deterministic": true,
+      "layoutSha256": "8151b0b1b935a2f8d77f7025e2d88ac7c62cf9ab75640c638554987d91385d24",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 3969.40234375,
+        "height": 14912
+      },
+      "overlap": {
+        "pairs": 0,
+        "maxPenetrationX": 0,
+        "maxPenetrationY": 0
+      },
+      "edgeCrossings": {
+        "edgePairsWithCrossings": 35,
+        "properCrossingPoints": 35,
+        "maxCrossingsBetweenOneEdgePair": 1
+      },
+      "centerLineCrossings": {
+        "edgePairsWithCrossings": 37,
+        "properCrossingPoints": 37,
+        "maxCrossingsBetweenOneEdgePair": 1
+      },
+      "centerLineLength": {
+        "totalLength": 53657.36840288688,
+        "averagePerEdge": 315.63157884051105,
+        "min": 200,
+        "max": 1429.1828308917522
+      },
+      "edgeNodeIntrusions": {
+        "edgeNodePairs": 21,
+        "samples": [
+          [
+            "leah",
+            "judah",
+            "reuben"
+          ],
+          [
+            "leah",
+            "judah",
+            "esau"
+          ],
+          [
+            "judah",
+            "perez",
+            "reuben"
+          ],
+          [
+            "tamar",
+            "perez",
+            "benjamin"
+          ],
+          [
+            "japheth",
+            "gomer",
+            "magog"
+          ],
+          [
+            "japheth",
+            "tiras",
+            "meshech"
+          ],
+          [
+            "leah",
+            "levi",
+            "esau"
+          ],
+          [
+            "jacob",
+            "issachar",
+            "simeon"
+          ],
+          [
+            "jacob",
+            "zebulun",
+            "issachar"
+          ],
+          [
+            "jacob",
+            "zebulun",
+            "esau"
+          ],
+          [
+            "jacob",
+            "dan",
+            "naphtali"
+          ],
+          [
+            "jacob",
+            "dan",
+            "gad"
+          ]
+        ]
+      },
+      "routedEdgeLength": {
+        "totalLength": 30940.701930445317,
+        "averagePerEdge": 182.00412900261952,
+        "segments": 172,
+        "diagonalSegments": 74,
+        "orthogonalSegmentShare": 0.5697674418604651,
+        "missingRoutes": 0
+      },
+      "structure": {
+        "uniqueNodeCenterY": 75,
+        "backwardOrSameRankEdges": 0,
+        "layers": [
+          56,
+          256,
+          456,
+          656,
+          856,
+          1056,
+          1256,
+          1456,
+          1656,
+          1856,
+          2056,
+          2256,
+          2456,
+          2656,
+          2856,
+          3056,
+          3256,
+          3456,
+          3656,
+          3856,
+          4056,
+          4256,
+          4456,
+          4656,
+          4856,
+          5056,
+          5256,
+          5456,
+          5656,
+          5856,
+          6056,
+          6256,
+          6456,
+          6656,
+          6856,
+          7056,
+          7256,
+          7456,
+          7656,
+          7856,
+          8056,
+          8256,
+          8456,
+          8656,
+          8856,
+          9056,
+          9256,
+          9456,
+          9656,
+          9856,
+          10056,
+          10256,
+          10456,
+          10656,
+          10856,
+          11056,
+          11256,
+          11456,
+          11656,
+          11856,
+          12056,
+          12256,
+          12456,
+          12656,
+          12856,
+          13056,
+          13256,
+          13456,
+          13656,
+          13856,
+          14056,
+          14256,
+          14456,
+          14656,
+          14856
+        ]
+      },
+      "graphMetadata": {
+        "graphWidth": 3969.40234375,
+        "graphHeight": 14912
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+ "verdict": "all non-timing fields identical across 4 processes; timings machine-variant",
+ "variants": {
+  "dagre-3.1.3-current-options": {
+   "nonTimingIdentical": true,
+   "runs": {
+    "my1": {
+     "layoutSha256": "bd85dcfb62992cacd5b4765156215cd99f6aee8cb723f7477ddf1f173a5783c3",
+     "bounds": {
+      "x": 80,
+      "y": 100,
+      "width": 5074,
+      "height": 14912
+     },
+     "rows": 75,
+     "backward": 0,
+     "overlapPairs": 0,
+     "centreCrossings": 33,
+     "routeCrossings": 25,
+     "intrusions": 19,
+     "centreLen": 66772.3,
+     "routedLen": 48325.7,
+     "segments": 344,
+     "medianMs": 62.68,
+     "p90Ms": 84.36
+    },
+    "my2": {
+     "layoutSha256": "bd85dcfb62992cacd5b4765156215cd99f6aee8cb723f7477ddf1f173a5783c3",
+     "bounds": {
+      "x": 80,
+      "y": 100,
+      "width": 5074,
+      "height": 14912
+     },
+     "rows": 75,
+     "backward": 0,
+     "overlapPairs": 0,
+     "centreCrossings": 33,
+     "routeCrossings": 25,
+     "intrusions": 19,
+     "centreLen": 66772.3,
+     "routedLen": 48325.7,
+     "segments": 344,
+     "medianMs": 62.33,
+     "p90Ms": 79.02
+    },
+    "their1": {
+     "layoutSha256": "bd85dcfb62992cacd5b4765156215cd99f6aee8cb723f7477ddf1f173a5783c3",
+     "bounds": {
+      "x": 80,
+      "y": 100,
+      "width": 5074,
+      "height": 14912
+     },
+     "rows": 75,
+     "backward": 0,
+     "overlapPairs": 0,
+     "centreCrossings": 33,
+     "routeCrossings": 25,
+     "intrusions": 19,
+     "centreLen": 66772.3,
+     "routedLen": 48325.7,
+     "segments": 344,
+     "medianMs": 55.38,
+     "p90Ms": 74.92
+    },
+    "their2": {
+     "layoutSha256": "bd85dcfb62992cacd5b4765156215cd99f6aee8cb723f7477ddf1f173a5783c3",
+     "bounds": {
+      "x": 80,
+      "y": 100,
+      "width": 5074,
+      "height": 14912
+     },
+     "rows": 75,
+     "backward": 0,
+     "overlapPairs": 0,
+     "centreCrossings": 33,
+     "routeCrossings": 25,
+     "intrusions": 19,
+     "centreLen": 66772.3,
+     "routedLen": 48325.7,
+     "segments": 344,
+     "medianMs": 46.29,
+     "p90Ms": 63.32
+    }
+   }
+  },
+  "d3-dag-2.0.0-compatible-default": {
+   "nonTimingIdentical": true,
+   "runs": {
+    "my1": {
+     "layoutSha256": "686388efacb730cbf08d989058f5a4d7ad95d370da6c630481c600944be1d24b",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 5644,
+      "height": 14912
+     },
+     "rows": 75,
+     "backward": 0,
+     "overlapPairs": 0,
+     "centreCrossings": 31,
+     "routeCrossings": 26,
+     "intrusions": 16,
+     "centreLen": 51145.5,
+     "routedLen": 28628.0,
+     "segments": 172,
+     "medianMs": 44.0,
+     "p90Ms": 66.82
+    },
+    "my2": {
+     "layoutSha256": "686388efacb730cbf08d989058f5a4d7ad95d370da6c630481c600944be1d24b",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 5644,
+      "height": 14912
+     },
+     "rows": 75,
+     "backward": 0,
+     "overlapPairs": 0,
+     "centreCrossings": 31,
+     "routeCrossings": 26,
+     "intrusions": 16,
+     "centreLen": 51145.5,
+     "routedLen": 28628.0,
+     "segments": 172,
+     "medianMs": 45.24,
+     "p90Ms": 79.84
+    },
+    "their1": {
+     "layoutSha256": "686388efacb730cbf08d989058f5a4d7ad95d370da6c630481c600944be1d24b",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 5644,
+      "height": 14912
+     },
+     "rows": 75,
+     "backward": 0,
+     "overlapPairs": 0,
+     "centreCrossings": 31,
+     "routeCrossings": 26,
+     "intrusions": 16,
+     "centreLen": 51145.5,
+     "routedLen": 28628.0,
+     "segments": 172,
+     "medianMs": 39.21,
+     "p90Ms": 64.86
+    },
+    "their2": {
+     "layoutSha256": "686388efacb730cbf08d989058f5a4d7ad95d370da6c630481c600944be1d24b",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 5644,
+      "height": 14912
+     },
+     "rows": 75,
+     "backward": 0,
+     "overlapPairs": 0,
+     "centreCrossings": 31,
+     "routeCrossings": 26,
+     "intrusions": 16,
+     "centreLen": 51145.5,
+     "routedLen": 28628.0,
+     "segments": 172,
+     "medianMs": 33.95,
+     "p90Ms": 47.09
+    }
+   }
+  },
+  "d3-dag-2.0.0-compatible-fast": {
+   "nonTimingIdentical": true,
+   "runs": {
+    "my1": {
+     "layoutSha256": "8151b0b1b935a2f8d77f7025e2d88ac7c62cf9ab75640c638554987d91385d24",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 3969.40234375,
+      "height": 14912
+     },
+     "rows": 75,
+     "backward": 0,
+     "overlapPairs": 0,
+     "centreCrossings": 37,
+     "routeCrossings": 35,
+     "intrusions": 21,
+     "centreLen": 53657.4,
+     "routedLen": 30940.7,
+     "segments": 172,
+     "medianMs": 6.51,
+     "p90Ms": 15.34
+    },
+    "my2": {
+     "layoutSha256": "8151b0b1b935a2f8d77f7025e2d88ac7c62cf9ab75640c638554987d91385d24",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 3969.40234375,
+      "height": 14912
+     },
+     "rows": 75,
+     "backward": 0,
+     "overlapPairs": 0,
+     "centreCrossings": 37,
+     "routeCrossings": 35,
+     "intrusions": 21,
+     "centreLen": 53657.4,
+     "routedLen": 30940.7,
+     "segments": 172,
+     "medianMs": 7.0,
+     "p90Ms": 10.4
+    },
+    "their1": {
+     "layoutSha256": "8151b0b1b935a2f8d77f7025e2d88ac7c62cf9ab75640c638554987d91385d24",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 3969.40234375,
+      "height": 14912
+     },
+     "rows": 75,
+     "backward": 0,
+     "overlapPairs": 0,
+     "centreCrossings": 37,
+     "routeCrossings": 35,
+     "intrusions": 21,
+     "centreLen": 53657.4,
+     "routedLen": 30940.7,
+     "segments": 172,
+     "medianMs": 5.14,
+     "p90Ms": 8.53
+    },
+    "their2": {
+     "layoutSha256": "8151b0b1b935a2f8d77f7025e2d88ac7c62cf9ab75640c638554987d91385d24",
+     "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 3969.40234375,
+      "height": 14912
+     },
+     "rows": 75,
+     "backward": 0,
+     "overlapPairs": 0,
+     "centreCrossings": 37,
+     "routeCrossings": 35,
+     "intrusions": 21,
+     "centreLen": 53657.4,
+     "routedLen": 30940.7,
+     "segments": 172,
+     "medianMs": 5.63,
+     "p90Ms": 8.89
+    }
+   }
+  }
+ },
+ "versionAB": {
+  "dagre314_sha": "bd85dcfb62992cacd5b4765156215cd99f6aee8cb723f7477ddf1f173a5783c3",
+  "dagre313_sha": "bd85dcfb62992cacd5b4765156215cd99f6aee8cb723f7477ddf1f173a5783c3",
+  "identical": true
+ },
+ "pflpRerun": {
+  "greedy": [
+   49,
+   15
+  ],
+  "saUnconstrained": [
+   56,
+   8
+  ],
+  "saRankPreserving": [
+   55,
+   9
+  ],
+  "rectOverlaps": 0
+ }
+}
