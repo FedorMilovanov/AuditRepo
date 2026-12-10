@@ -1,0 +1,249 @@
+{
+  "productAnchor": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+  "method": "Product publishable adapter + source-port of layout.ts and semanticGraph.ts; not browser evidence.",
+  "layout": {
+    "persons": 154,
+    "parentEdges": 170,
+    "goldenPath": 75,
+    "dagreGraph": {
+      "rankdir": "TB",
+      "ranksep": 88,
+      "nodesep": 56,
+      "marginx": 80,
+      "marginy": 100,
+      "width": 5234,
+      "height": 15112
+    },
+    "nodeContentBounds": {
+      "width": 5074,
+      "height": 14912
+    }
+  },
+  "anchorIDs": [
+    "abram",
+    "adam",
+    "david",
+    "jesus",
+    "noah"
+  ],
+  "fits": [
+    {
+      "viewport": "1440x1000",
+      "zoom": 0.06324324324324325,
+      "level": 0,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    },
+    {
+      "viewport": "1300x850",
+      "zoom": 0.05310810810810811,
+      "level": 0,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    },
+    {
+      "viewport": "1280x720",
+      "zoom": 0.04432432432432432,
+      "level": 0,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    },
+    {
+      "viewport": "320x430",
+      "zoom": 0.02472972972972973,
+      "level": 0,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    },
+    {
+      "viewport": "390x550",
+      "zoom": 0.032837837837837835,
+      "level": 0,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    },
+    {
+      "viewport": "1440x700",
+      "zoom": 0.04297297297297297,
+      "level": 0,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    }
+  ],
+  "curve": [
+    {
+      "zoom": 0.05,
+      "level": 0,
+      "visibleCount": 5,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    },
+    {
+      "zoom": 0.0531,
+      "level": 0,
+      "visibleCount": 5,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    },
+    {
+      "zoom": 0.1,
+      "level": 0,
+      "visibleCount": 5,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    },
+    {
+      "zoom": 0.2,
+      "level": 0,
+      "visibleCount": 5,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    },
+    {
+      "zoom": 0.26,
+      "level": 0,
+      "visibleCount": 5,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    },
+    {
+      "zoom": 0.29,
+      "level": 0,
+      "visibleCount": 5,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    },
+    {
+      "zoom": 0.3,
+      "level": 1,
+      "visibleCount": 93,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    },
+    {
+      "zoom": 0.4,
+      "level": 1,
+      "visibleCount": 98,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    },
+    {
+      "zoom": 0.5,
+      "level": 1,
+      "visibleCount": 101,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    },
+    {
+      "zoom": 0.6,
+      "level": 1,
+      "visibleCount": 102,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    },
+    {
+      "zoom": 0.69,
+      "level": 1,
+      "visibleCount": 141,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    },
+    {
+      "zoom": 0.7,
+      "level": 2,
+      "visibleCount": 154,
+      "visibleAnchors": [
+        "adam",
+        "noah",
+        "abram",
+        "david",
+        "jesus"
+      ]
+    }
+  ]
+}
