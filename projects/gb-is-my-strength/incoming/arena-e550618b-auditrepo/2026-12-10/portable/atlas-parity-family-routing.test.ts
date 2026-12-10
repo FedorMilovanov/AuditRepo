@@ -42,6 +42,17 @@ const sourceDiff = compareProjectionParity(
 );
 equal(sourceDiff.rows[0].status, 'source-diff', 'source provenance difference');
 
+const independentlyNormalized = compareProjectionParity(
+  [feature()],
+  [feature({
+    projection: 'print',
+    viewBox: { x: 100, y: 50, width: 500, height: 250 },
+    points: [{ x: 150, y: 100 }, { x: 350, y: 175 }],
+  })],
+  0.001,
+);
+equal(independentlyNormalized.rows[0].status, 'match', 'independent viewBox normalization');
+
 const drift = compareProjectionParity(
   [feature()],
   [feature({ projection: 'print', points: [{ x: 100, y: 100 }, { x: 700, y: 250 }] })],
@@ -104,4 +115,4 @@ assert(svg.includes('data-routing-only="true"'), 'SVG should mark family units a
 assert(svg.includes('data-relation-source="r-a-c,r-b-c"'), 'SVG should retain source relation receipts');
 assert(!svg.includes('r-legal'), 'non-parent relations must not become rendered edges');
 
-console.log('atlas-parity-family-routing.test.ts: 8 assertions passed');
+console.log('atlas-parity-family-routing.test.ts: 9 assertions passed');

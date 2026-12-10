@@ -113,12 +113,17 @@ function normalizePoint(point: Point, viewBox: ViewBox): Point {
   };
 }
 
-function maxPointError(left: readonly Point[], right: readonly Point[], viewBox: ViewBox): number | null {
+function maxPointError(
+  left: readonly Point[],
+  leftViewBox: ViewBox,
+  right: readonly Point[],
+  rightViewBox: ViewBox,
+): number | null {
   if (left.length !== right.length) return null;
   let max = 0;
   for (let index = 0; index < left.length; index += 1) {
-    const a = normalizePoint(left[index], viewBox);
-    const b = normalizePoint(right[index], viewBox);
+    const a = normalizePoint(left[index], leftViewBox);
+    const b = normalizePoint(right[index], rightViewBox);
     max = Math.max(max, Math.hypot(a.x - b.x, a.y - b.y));
   }
   return Number(max.toFixed(9));
@@ -201,7 +206,7 @@ export function compareProjectionParity(
         note: `Point counts differ: ${a.points.length} versus ${b.points.length}`,
       };
     }
-    const error = maxPointError(a.points, b.points, a.viewBox);
+    const error = maxPointError(a.points, a.viewBox, b.points, b.viewBox);
     const geometryMatch = error !== null && error <= tolerance;
     const sourceMatch = a.source === b.source;
     return {
