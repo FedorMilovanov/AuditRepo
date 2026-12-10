@@ -6,12 +6,12 @@
 
 | Field | Value |
 |---|---:|
-| Active work units | **0** |
+| Active work units | **2** |
 | Direct current defects | **0** |
 | Verified necessary improvements | **0** |
 | Narrowed residuals | **0** |
-| System verification lanes | **0** |
-| Owner decisions | **0** |
+| System verification lanes | **1** |
+| Owner decisions | **1** |
 | Closed/stale/duplicate/absorbed rows in MASTER | **0** |
 
 ## CURRENT DEFECTS — 0
@@ -29,17 +29,29 @@
 | ID | Current residual | Next boundary | Evidence |
 |---|---|---|---|
 
-## SYSTEM VERIFICATION LANES — 0
+## SYSTEM VERIFICATION LANES — 1
 
 | ID | Verified work package | Next boundary |
 |---|---|---|
+| MC-ANALYTICS-ORIGIN-001 | Restrict GA4/Метрика provider initialization, LCP and public lead-goal transport to the exact canonical production origin. Product #223; candidate PR #226, current exact HEAD `b3cf56a1`. Menu Visual Proof PASS; Browser compatibility 1 PASS / 5 queued; Repository Hygiene and Cake Sanity queued. Main/live release 1ad83fbc51c8553628f254e48fcbaa77247c222c had no origin guard. | Certify exact PR HEAD through all required CI/Pages/browser gates, merge and deploy; verify consented production beacons and subsequent natural provider receipt. Do not treat intercepted fixtures as real visits. Evidence: `verification/2026-12-10-sites-analytics-waves/REPORT.md`. |
 
-## OWNER DECISIONS — 0
+## OWNER DECISIONS — 1
 
 | ID | Missing decision |
 |---|---|
+| MC-GSC-PRODUCT-SEMANTICS-001 | Decide whether to retain Product markup on mixed landing pages despite indexed rich-result errors or limit Product markup to dedicated product surfaces and use CollectionPage/ItemList links on mixed pages. Historical Search Appearance shows 25 Product-snippet clicks / 631 impressions in 90 days (21/482 from meringue; 3/73 wedding), while the latest indexed inspection is post-crawl Dec 9 and Search Analytics is final only through Dec 9 but returns no Dec 9 rows. Wait for finalized post-crawl rows before removing markup. Preserve the dedicated surfaces and do not invent total prices, reviews, ratings, stock, shipping details or return policy. Product #145; evidence: `verification/2026-12-10-sites-analytics-waves/REPORT.md`. |
 
 ## Current disposition
+
+2026-12-10 W26/W42: production remains `1ad83fbc51c8553628f254e48fcbaa77247c222c`. Product #223 PR #226 is OPEN at exact HEAD `b3cf56a1a92fd64a6a43df0d2120f0e445cc43ab`: Menu Visual Proof SUCCESS; Cake Sanity full QA IN PROGRESS; Browser Compatibility has one WebKit pass, one Firefox job in progress and four jobs queued; Repository Hygiene guard remains queued. W39 fixed the dependent audit lifecycle (`if: always()` → `if: !cancelled()`); the current Cake Sanity run is exercising it, but exact Pages candidate audit and remaining browser checks are not yet complete. No full certificate, merge or deployment. Corporate PR #227 remains Draft at `cdeb13f8cc6420a0aab5ad0d20b48672425f5cb3`. W14 per-button text-boundary coverage and W18 worst-case sheen contrast assertions are present; static cross-check clears 4.5:1 in both themes. W12 keyboard-focus animation assertion remains a test-evidence gap. The old run `48478794709` has QA cancelled but dependent audit job `148932235556` still queued; new-head Cake Sanity `48483285071` is pending with zero jobs. This old run must be cancelled before #227's new run can start; no concurrency bypass. After #226 merges, rebase #227 and reconcile 20 shared tests / 42 Pages-artifact cases. Keep #223 open until exact live release identity, production smoke and natural hostname-segmented provider receipt exist.
+
+Local Sites Analytics W26/W42: full unittest discovery **52/52 PASS** across six modules; all five project readers PASS; `daily_run.py --check` reports `scheduled_ok=true`, with report/anomaly generation timestamps aligned. The collector run completed exit 0 at 2026-12-10 04:55:30 UTC. The actual unattended `SitesAnalytics-Daily` task then ran at **09:00:01 +03:00** (06:00:01 UTC), Task Scheduler result **0**, next run 2026-12-11 09:00 +03:00. `last-run.json` confirms `status=ok`, `exit_code=0`, fresh report through 2026-12-06, schema v2 and anomaly file present. This now proves the scheduled execution; the earlier 06:46 invocation was manual. The latest local archive `research-20261210T045619Z.zip` contains 131 manifest-listed files (49 report JSON, 74 Python); all 131 per-file SHA-256 values match, no manifest paths are missing, and ZIP CRC reports no corrupt entry. The ZIP has 132 entries including the root manifest. SHA-256: `435c1890b6f1f1dfd2318b9fc8a1d5a7d0ad281d1f74fb0ca4bfba2c01e13988`. No OAuth token or client-secret file is present; the migration helper is source code only. Same-device only; not off-device disaster recovery.
+
+The YouTube `creatorContentType` breakdown explains the channel-wide average-duration shift primarily by a change in Shorts/VOD mix; VOD average duration moved only about 4%. The daily detector emits `creatorContentType_mix` as `investigate`, not a quality defect, when the Shorts view-share shift reaches its threshold. Raw private traffic totals are intentionally not copied here.
+
+GSC Product evidence remains unchanged: all eight inspected URLs are indexed/fetched with matching canonicals; six mixed pages have rich-result errors on 14 variable/minimum-order Product nodes, while two dedicated surfaces pass. Do not remove mixed-page markup until finalized post-crawl evidence exists. Yandex Maps counter 92195831 returned HTTP 200 in both comparison windows with `sampled=false`. The currently authorized GA4 account exposes only Milovi Cake and The Legendary Poet properties; missing School/GB GA4 fields are unavailable, not zero.
+
+2026-12-10 W24: local Sites Analytics daily-report calendar corrected after proving the checker changed its expected date at midnight although the Windows task starts at 09:00 local with a 10-minute execution limit. Before 09:10, the previous report remains current unless the new run has already attempted; failed early attempts are not hidden. Full local Sites Analytics unittest discovery passed 48/48 tests across six test modules, including the seven calendar regressions; all five project readers and current health check also passed. Local-only operational scripts were backed up; no Product source files changed. See the same W25 report.
 
 2026-12-09 MAX SOLO: retired `MC-CART-CAPACITY-AUTHORITY-001` on merged and published [Product #222](https://github.com/FedorMilovanov/Milovi_Cake/pull/222), exact resulting release `1f885befe465603755ac9c5a827a2ace046234c9`. All four candidate workflows SUCCESS; resulting-main 945 browser cases PASS, 30/30 Pages artifact cases and 46 production smoke checks with 0 informational warnings; exact LIVE SHA verified. Active 1→0. See [closure ledger](CLOSURE_LEDGER.md#2026-12-09--cart-identity-and-final-root-contracts). No mandatory verified technical work remains in this MASTER; distinct corporate development and SEO observation remain outside it. This is bounded technical acceptance, not proof of universal absence of defects, physical-device acceptance or field performance budgets.
 
@@ -65,7 +77,7 @@ The 2026-09-12 suburb sitemap-freshness root and `MC-WEBKIT-RESILIENCE-001` (clo
 
 `MC-LIGHTHOUSE-TBT-DIVERGENCE-001` is reconciled into `MC-MOBILE-PERF-BUDGET-001` (`Milovi_Cake#100`): CI `Lighthouse` workflows are green, while strict owner mobile LCP/TBT budgets remain unproven in cold runs and field CrUX.
 
-Product issue `#82` closed `completed` on `2026-11-05`. Measurement/GSC wait-for-signal items `#84` and `#145` remain in `../WORK_QUEUE.md`, not MASTER defects.
+Product issue `#82` closed `completed` on `2026-11-05`. Product #84 closed after the settled-window evaluation on 2026-12-09; see CLOSURE_LEDGER.md. Product #145 moved from optional queue to the single current owner-decision row after official URL Inspection evidence on 2026-12-10.
 
 ## Terminal rule
 
