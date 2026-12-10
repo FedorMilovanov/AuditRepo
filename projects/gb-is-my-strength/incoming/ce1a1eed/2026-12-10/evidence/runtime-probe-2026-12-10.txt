@@ -8,8 +8,9 @@ RECEIPT — runtime B-side probe (живой запуск Product), 2026-12-10.
 - Локальный dev-сервер Astro на http://localhost:4321 (curl /rodosloviye/ → 200).
 - Съёмка: puppeteer-core + @sparticuz/chromium (headless shell), viewport
   1440×1000, ожидание селектора +4 с (document.fonts.ready + rAF-проход
-  declutter). Скрипты: /tmp/shots/{shoot,probe2,probe3,probe4}.mjs — секретов
-  не содержат (grep token/password/secret/authorization — пусто).
+  declutter). Скрипты сохранены в пакете: evidence/scripts/{shoot,probe2,probe3,probe4}.mjs
+  + package.json (пины @sparticuz/chromium ^158.0.1, puppeteer-core ^26.1.0);
+  секретов не содержат (grep token/password/secret/apiKey — пусто).
 - Продукт не изменялся; файлы пакета — только результаты прогона.
 
 СТРАНИЦЫ (runtime-probe.json, runtime-probe2.json):
