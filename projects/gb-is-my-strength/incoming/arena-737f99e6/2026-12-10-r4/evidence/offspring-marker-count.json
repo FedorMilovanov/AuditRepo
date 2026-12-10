@@ -1,0 +1,23 @@
+{
+ "source": "STEPBible TIPNR @ b86d26cd via api.github.com (sha256 verified 1a3b7d7d…)",
+ "parser": "Product scripts/genealogy-build/lib/tipnr-parser.mjs (parseTipnr+resolveRelations)",
+ "resolvedOffspringQ": 43,
+ "mirrorMisses": 0,
+ "markerLost": 11,
+ "markerKept": 32,
+ "lostList": [
+  "Alphaeus@Mat.10.3~>Matthew@Mat.9.9",
+  "Eber@Gen.10.21~>Joktan@Gen.10.25",
+  "Hodiah@1Ch.4.19~>Maacathites@2Sa.23.34",
+  "Mered@1Ch.4.17~>Shammai@1Ch.4.17",
+  "Mered@1Ch.4.17~>Ishbah@1Ch.4.17",
+  "Rahab@Jos.2.1~>Boaz@Rut.2.1",
+  "Salome@Mat.20.20~>James@Mat.4.21",
+  "Salome@Mat.20.20~>John@Mat.4.21",
+  "wife_of_Heli@Luk.1.5~>Salome@Mat.20.20",
+  "a_wife_of_Hezron@1Ch.2.9~>Jerahmeel@1Sa.27.10",
+  "a_wife_of_Hezron@1Ch.2.9~>Caleb@1Ch.2.9"
+ ],
+ "claim": "Research#667 HO-V2-07 / PR#742 SA-ARCH-01: build.mjs:221-232 loses exactly 11 offspring(?) markers",
+ "exactMatch": true
+}
