@@ -7,7 +7,7 @@
 ## Executive disposition
 
 - Milovi Cake #84 is closed after the fixed-window Search Console evaluation; the supplementary free Yandex export completed but was sparse.
-- Milovi Cake #223 remains one active Product system-verification lane. PR #226 is open; the latest recorded head is 6f669c5a17f600d304eb48dec3c2240232356937. No merge or production repair is claimed.
+- Milovi Cake #223 remains one active Product system-verification lane. PR #226 is open; the latest recorded head is 7e655efe458792c12754fa11f5b36569c9e44a69. No merge or production repair is claimed.
 - Milovi Cake #145 is now an owner decision backed by eight official Google URL Inspection results. All eight URLs are indexed and canonicalized correctly; six have Product rich-result errors on 14 variable/minimum-order Product nodes. Do not fabricate prices, reviews, ratings, stock, shipping or returns.
 - A local Sites Analytics calendar defect was corrected and verified with seven focused tests, all five project readers and the current health check. The Yandex Maps counter 92195831 now returns HTTP 200, unsampled, in both comparison windows; the earlier HTTP 400 is no longer reproduced. These are local operational reports, not a Product repository commit.
 - GB #2517 remains assigned by scope to the canonical SYSTEM MAX/analytics owner. Source revalidation found no implementation PR; no competing writer was created.
@@ -29,8 +29,8 @@ Existing [Product PR #226](https://github.com/FedorMilovanov/Milovi_Cake/pull/22
 
 - Isolated predecessor candidate: 14/14 origin/consent cases passed across seven origin variants. This is not a full Product release certificate.
 - The initial integrated candidate 5593346a had Repository Hygiene, Menu Visual Proof and Browser Compatibility success; Cake Sanity failed only because tests/analytics-origin.spec.js was not yet registered in DEV_TOOLING_JS.
-- The current head 6f669c5a adds exactly one dev-tooling allowlist entry in scripts/audit.py; the production ALLOWED_JS runtime list is unchanged.
-- At the recorded snapshot, Repository Hygiene passed; Menu Visual Proof and Cake Sanity were running; Browser Compatibility was queued.
+- The 6f669c5a head added exactly one dev-tooling allowlist entry in scripts/audit.py; the production ALLOWED_JS runtime list is unchanged. The writer then advanced the same PR to 7e655efe, adding a source scan across published runtime JavaScript, a Pages-artifact scan of published JavaScript except the single consent loader, corporate private-field replay masks and a nonproduction LCP/no-provider browser case.
+- The 6f669c5a run's Repository Hygiene and Menu Visual Proof succeeded; its unfinished Cake Sanity and Browser Compatibility jobs were cancelled when the branch advanced. All four workflows for exact head 7e655efe were queued/pending at the recorded snapshot. No final QA certificate.
 
 **Not complete:** full exact-head npm run qa, Pages artifact audit, all browser checks, merge, deployment, exact live SHA and later natural provider receipt. Keep #223 open until those witnesses exist.
 
