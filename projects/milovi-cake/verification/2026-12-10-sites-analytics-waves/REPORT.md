@@ -1,7 +1,7 @@
 # Sites Analytics W21–W26 — current cross-project verification
 
-**Date:** 2026-12-10  
-**Evidence class:** read-only API/source inspection plus one bounded local operational fix  
+**Date:** 2026-12-10
+**Evidence class:** read-only API/source inspection plus one bounded local operational fix
 **Canonical anchors:** Milovi Cake main/live 1ad83fbc51c8553628f254e48fcbaa77247c222c; GB main 5502cfdcfd73f3bc1a2d21d02a46d8ab0a77c8f4; TLP main 94c8d4fdce61ad9954e7cff2fccc32d0faf94f5f.
 
 ## Executive disposition
