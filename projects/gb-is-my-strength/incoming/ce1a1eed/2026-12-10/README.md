@@ -22,7 +22,8 @@
 | [`evidence/claims-crosscheck-2026-12-10.txt`](evidence/claims-crosscheck-2026-12-10.txt) | Независимая перепроверка утверждений AuditRepo PR #734 |
 | [`evidence/map-label-audit-2026-12-10.txt`](evidence/map-label-audit-2026-12-10.txt) | Волна 2: запуск собственного `atlas-label-audit.js` Product на 11 маршрутах main — 43 marker-пары, label↔label=0, `--gate` exit 1 и не в CI |
 | [`evidence/visual-ab-2026-12-10.txt`](evidence/visual-ab-2026-12-10.txt) | Волна 2: VISUAL A/B — REF04/06/09 ↔ статические артефакты main (метод, SHAs, наблюдения, границы; C-side не создавался) |
-| [`evidence/runtime-probe-2026-12-10.txt`](evidence/runtime-probe-2026-12-10.txt) + [`evidence/img/`](evidence/img/) | Волна 3: живой Product (клон @850a1ca4, headless-браузер): bbox рендера = бенчмарк до пикселя, деклаттер в бою, yeshua — официальный visual-audit hold, 8 скриншотов 1440×1000 |
+| [`evidence/runtime-probe-2026-12-10.txt`](evidence/runtime-probe-2026-12-10.txt) + [`evidence/img/`](evidence/img/) | Волна 3: живой Product (клон @850a1ca4, headless-браузер): bbox рендера = бенчмарк до пикселя, деклаттер в бою, yeshua — официальный visual-audit hold, скриншоты 1440×1000 |
+| [`evidence/visual-loop-lab742-2026-12-10.txt`](evidence/visual-loop-lab742-2026-12-10.txt) + [`evidence/scripts/vl-check.mjs`](evidence/scripts/vl-check.mjs) | Волна 4: независимый Visual Loop browser-check лаборатории #742 (head `2697fe44`):0 ошибок, PFLP↔PFLP пересечений=0 (их claim подтверждён), новые находки F1–F3 |
 
 **Короткий итог:** на текущем допущенном масштабе (154 персоны) ELK не даёт
 доказанного выигрыша качества Dagre и стоит ×27.6 в бандле → замена сейчас не
