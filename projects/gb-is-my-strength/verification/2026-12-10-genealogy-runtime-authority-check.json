@@ -1,0 +1,175 @@
+{
+  "status": "PASS",
+  "project": "gb-is-my-strength",
+  "productAnchor": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+  "blobChecks": {
+    "src/pages/rodosloviye/index.astro": {
+      "expected": "f62a2af15cab271be514b715fd557596b6414a4b",
+      "actual": "f62a2af15cab271be514b715fd557596b6414a4b",
+      "status": "PASS"
+    },
+    "src/components/genealogy/GenealogyTree.tsx": {
+      "expected": "11917bcdc4ef62d1ef6cef5e95f163a84b1ce84f",
+      "actual": "11917bcdc4ef62d1ef6cef5e95f163a84b1ce84f",
+      "status": "PASS"
+    },
+    "src/components/genealogy/layout.ts": {
+      "expected": "0e268f6b7475adb5fa0863dfdb8e00295b035052",
+      "actual": "0e268f6b7475adb5fa0863dfdb8e00295b035052",
+      "status": "PASS"
+    },
+    "src/components/genealogy/semanticGraph.ts": {
+      "expected": "e43ef415ea536c95a667e6d34710e37ca056b1cd",
+      "actual": "e43ef415ea536c95a667e6d34710e37ca056b1cd",
+      "status": "PASS"
+    },
+    "src/components/genealogy/publishableAdapter.mjs": {
+      "expected": "8c526e86892d7b946b3480aecca01f2d4b75ca9c",
+      "actual": "8c526e86892d7b946b3480aecca01f2d4b75ca9c",
+      "status": "PASS"
+    },
+    "scripts/genealogy-build/build.mjs": {
+      "expected": "2351a2e73d320d9c60d78304cc9814b21c4f73f4",
+      "actual": "2351a2e73d320d9c60d78304cc9814b21c4f73f4",
+      "status": "PASS"
+    },
+    "scripts/genealogy-build/lib/layout-l0.mjs": {
+      "expected": "ad05c212f3c4c53bb7246182c080e23016f9cd7a",
+      "actual": "ad05c212f3c4c53bb7246182c080e23016f9cd7a",
+      "status": "PASS"
+    },
+    "data/genealogy/v2/meta.json": {
+      "expected": "cde4e0ca3b5fef70db11e5eb14d4c5d1358035ca",
+      "actual": "cde4e0ca3b5fef70db11e5eb14d4c5d1358035ca",
+      "status": "PASS"
+    },
+    "data/genealogy/v2/publishable/meta.json": {
+      "expected": "21e354f8a7d34254640f543a665c706edd1f285e",
+      "actual": "21e354f8a7d34254640f543a665c706edd1f285e",
+      "status": "PASS"
+    },
+    "data/genealogy/v2/publishable/persons.json": {
+      "expected": "18a746e0cec96f8f0d0f5468fc6fd23532900a65",
+      "actual": "18a746e0cec96f8f0d0f5468fc6fd23532900a65",
+      "status": "PASS"
+    },
+    "data/genealogy/v2/publishable/relations.json": {
+      "expected": "a7a9ba0b9790b679508275c541bc1c95c7fb0fb9",
+      "actual": "a7a9ba0b9790b679508275c541bc1c95c7fb0fb9",
+      "status": "PASS"
+    },
+    "data/genealogy/v2/build/layout-l0.json": {
+      "expected": "ab042205784cc9f732c243e65fc50501e948798e",
+      "actual": "ab042205784cc9f732c243e65fc50501e948798e",
+      "status": "PASS"
+    },
+    "data/genealogy/v2/build/genealogy-l0-preview.svg": {
+      "expected": "3e7e5676e4385d459294d50b5b418249aa232b9c",
+      "actual": "3e7e5676e4385d459294d50b5b418249aa232b9c",
+      "status": "PASS"
+    }
+  },
+  "runtimeAuthority": {
+    "route": "src/pages/rodosloviye/index.astro",
+    "data": "data/genealogy/v2/publishable/{persons,relations,textual-assertions}.json",
+    "renderer": "src/components/genealogy/GenealogyTree.tsx via @xyflow/react",
+    "layout": "src/components/genealogy/layout.ts via @dagrejs/dagre",
+    "staticBuild": "scripts/genealogy-build/build.mjs -> data/genealogy/v2/build/*",
+    "staticArtifactMountedByCurrentRoute": false
+  },
+  "counts": {
+    "raw": {
+      "persons": 3056,
+      "edges": 2053,
+      "parentEdges": 1908,
+      "ancestorEdges": 1,
+      "spouseEdges": 144,
+      "isolatedPersons": 982,
+      "ruNamed": 3056,
+      "ruCoveragePct": 100,
+      "skeletonMerged": 154,
+      "clusters": 14,
+      "nations": 76,
+      "mirrorMisses": 0
+    },
+    "rawRuReviewQueue": 2814,
+    "publishable": {
+      "persons": 154,
+      "relations": 181,
+      "parentRelations": 170,
+      "spouseRelations": 10,
+      "legalParentRelations": 1,
+      "relationEvidenceReviewed": 75,
+      "relationEvidencePending": 106,
+      "directScriptureRelations": 74,
+      "gospelSequences": 2,
+      "gospelOccurrences": 118,
+      "textualAssertions": 116,
+      "textualAssertionsMatchedRelations": 114,
+      "textualAssertionsWithoutRelations": 2,
+      "textualAssertionsReviewedCrosswalks": 55
+    },
+    "staticL0": {
+      "nodes": 24,
+      "edges": 23,
+      "nodeKinds": {
+        "spine": 10,
+        "mega": 14
+      },
+      "eraBands": 6,
+      "bbox": {
+        "x": -550,
+        "y": -40,
+        "w": 1360,
+        "h": 1388
+      }
+    }
+  },
+  "runtimeScopeStaticArtifactReferences": [],
+  "assertions": [
+    {
+      "id": "route-uses-publishable-reactflow",
+      "status": "PASS",
+      "lines": [
+        12,
+        19,
+        66
+      ],
+      "evidence": "The /rodosloviye/ page passes adapted publishable persons/relations into the React island."
+    },
+    {
+      "id": "runtime-layout-is-dagre",
+      "status": "PASS",
+      "lines": [
+        12,
+        128,
+        105,
+        7,
+        61
+      ],
+      "evidence": "The live source computes the person-centric Dagre layout inside the React runtime path."
+    },
+    {
+      "id": "static-build-is-separate",
+      "status": "PASS",
+      "lines": [
+        341,
+        491,
+        60
+      ],
+      "evidence": "The build pipeline emits a compact L0 layout from outPersons/raw build data; runtime sources do not mount that artifact."
+    },
+    {
+      "id": "raw-and-publishable-sets-differ",
+      "status": "PASS",
+      "evidence": "Raw v2 is 3056 persons/2053 edges and phase1-draft; runtime publishable input is 154 persons/181 relations."
+    }
+  ],
+  "boundary": {
+    "sourceAuthoritySplit": "verified",
+    "runtimeStaticParity": "unproven",
+    "browserWitness": "not-run",
+    "ownerAcceptance": "unproven",
+    "masterAdmission": "not-requested"
+  }
+}
