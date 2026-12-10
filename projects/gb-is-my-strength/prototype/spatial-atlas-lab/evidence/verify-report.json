@@ -1,0 +1,29 @@
+{
+  "browserVersion": "153.0.8010.0",
+  "checks": [
+    {
+      "surface": "genealogy-desktop",
+      "l0Marks": 72,
+      "tribesMarks": 94,
+      "familyMarks": 51,
+      "gospelsMarks": 136,
+      "dualMarks": 23,
+      "allUnder1500Cap": true,
+      "srTableRows": 80
+    },
+    {
+      "surface": "cartography-desktop",
+      "saCount": 54,
+      "greedyCount": 48,
+      "renderedScreenLabelOverlapsAtSa": 0,
+      "pihahirothPointCount": 0,
+      "corridorCount": 3,
+      "dossierOpenedOnCorridorClick": true,
+      "paperFxToggleHidesFilter": true
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "ok": true
+}

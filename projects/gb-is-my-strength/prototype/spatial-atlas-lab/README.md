@@ -1,0 +1,18 @@
+# Spatial Atlas Lab — SVG-First Prototype & PFLP Convergence (`2026-12-10`)
+
+- **Role:** Independent AuditRepo Prototype Lab (`projects/gb-is-my-strength/prototype/spatial-atlas-lab/`) validating the Quality-First SVG-first architecture specified in [`../../incoming/arena-f2bcb980/2026-12-10/SPATIAL_ATLAS_ARCHITECTURE_AND_BENCHMARKS.md`](../../incoming/arena-f2bcb980/2026-12-10/SPATIAL_ATLAS_ARCHITECTURE_AND_BENCHMARKS.md).
+- **Owner / Author:** `arena-f2bcb980` (`arena/f2bcb980-auditrepo`)
+- **Source Product Anchor:** `FedorMilovanov/gb-is-my-strength` `main` `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`
+- **Status:** Lab reference prototype + real-browser Chromium `153.0.8010.0` witness (`NOT` live Product production code; `gb-is-my-strength` untouched).
+
+## Lab Deliverables
+
+1. [`index.html`](./index.html) — Lab portal comparing current baselines vs SVG-first targets.
+2. [`genealogy-atlas.html`](./genealogy-atlas.html) — Single-`<svg>` interactive Genealogy Atlas implementing:
+   - **L0 Panorama (`REF04`):** Central golden Messianic spine, 12 cluster scrolls from `v2/build/layout-l0.json`, dotted fan-outs, era chapters, minimap, zoom/pan, search, parchment/night themes, and paired semantic HTML/SR table (`Sharif et al. 2021`).
+   - **L1 12 колен (`REF06`):** Radial wheel around Jacob with birth-order medallions `1..12`, 4 maternal dots (`Лия`, `Рахиль`, `Валла`, `Зелфа`), Levitical & Messianic callouts.
+   - **L1 Семья Авраама (`REF09`):** Structured multi-generational family grid (`Авраам ↔ Сарра`, `Агарь → Измаил`, `Хеттура → …`, `Исаак ↔ Ревекка`, `Иаков + 4 матери` grouped chips + `Дина`).
+   - **L1 Матфей 1 / Лука 3 + L2 Двойное дерево (`A(x) ∪ D(y)`):** Dual-column Gospel sequences (`42` Mt / `76` Lk occurrences) and interactive L2 Dual-Tree neighborhood explorer over all `154` `v2/publishable` persons & `181` relations.
+3. [`cartography-atlas.html`](./cartography-atlas.html) — Parchment Cartography Atlas converging `base-geo.svg` (`1900×1430`), `sheet-engine` museum styling, `avraam` (`22` places, `8` stages) & `ishod` (`11` places, `6` stages) routes, live **Greedy (`48` non-corridor points, `49` raw baseline) vs Rank-Preserving Simulated Annealing (`54` non-corridor points, `-40%` hidden `15 → 9`)** PFLP label toggle, fail-closed Pihahiroth 3-corridor uncertainty overlay (`renderSinglePoint: false`), and `.paper-fx` vector-PDF filter toggle.
+4. [`build_lab.mjs`](./build_lab.mjs) — Deterministic zero-dependency Node builder generating the lab pages directly from `/tmp/gb-product` (read-only).
+5. [`verify_lab.mjs`](./verify_lab.mjs) — Headless Chromium `153.0.8010.0` desktop (`1440×900`) & mobile (`390×844`) interaction + DOM + overlap + visual screenshot verifier.
