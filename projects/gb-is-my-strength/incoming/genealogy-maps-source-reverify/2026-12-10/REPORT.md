@@ -241,4 +241,6 @@ PDF живёт на внешнем host вне доступного здесь �
 
 ## Ограничения доказательства
 
+P5 дополнен только в source-review отчёте; ветка PR #738 не изменялась. Commit `410d466db2cdbd964397eefe88166f4c5d9df379` доставлен в открытый PR #746; remote report blob `ba21bfaf38c4c33ff58165567a7cd691e6c34764`, SHA-256 `b36da5f69fbd4ddd94240b1eac055ec8b1a1a5e2def4f0e6b8255824a72d77d1`. Для нового head hosted `validate` run `48604681164` и `preflight` run `48604680989` завершились успешно.
+
 Это source/data reverify, а не Product acceptance. Не открывались production browser session, страницы локальной сборки, G09/MapEngine interactions или экспортированные артефакты; не проверялись реальная точность scale, accessibility, print/PDF, performance, визуальное соответствие refs или release witness для `850a1ca`. Не создавался Product code или Product PR; использовались только текущая Arena-ветка и AuditRepo PR #746, без альтернативной ветки или новой матрицы.
