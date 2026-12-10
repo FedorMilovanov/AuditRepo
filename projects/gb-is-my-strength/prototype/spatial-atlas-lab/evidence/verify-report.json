@@ -5,11 +5,35 @@
       "surface": "genealogy-desktop",
       "l0Marks": 72,
       "tribesMarks": 94,
-      "familyMarks": 51,
+      "familyMarks": 53,
       "gospelsMarks": 136,
       "dualMarks": 23,
       "allUnder1500Cap": true,
-      "srTableRows": 80
+      "srTableRows": 80,
+      "vtSvgProbeAtTribes": {
+        "supported": true,
+        "calls": 1,
+        "readyOk": 1,
+        "skippedOrErr": 0,
+        "svgComputedNames": [
+          {
+            "pid": "judah--gen-29-35",
+            "computed": "vt-anchor-judah"
+          },
+          {
+            "pid": "israel--gen-25-26",
+            "computed": "vt-anchor-jacob"
+          }
+        ]
+      },
+      "vtReducedMotionBypassed": true,
+      "vtProbeFinal": {
+        "supported": true,
+        "calls": 3,
+        "readyOk": 3,
+        "skippedOrErr": 0,
+        "svgComputedNames": []
+      }
     },
     {
       "surface": "cartography-desktop",

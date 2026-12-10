@@ -61,31 +61,41 @@ try {
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '01-genealogy-l0-desktop.png') });
 
   await page.click('[data-view="tribes"]');
-  await page.waitForTimeout(150);
+  await page.waitForTimeout(380);
+  const vtAfterTribes = await page.evaluate(() => JSON.parse(JSON.stringify(window.__vtProbe || null)));
   const tribesMarks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '02-genealogy-tribes-desktop.png') });
 
   await page.click('[data-view="family"]');
-  await page.waitForTimeout(150);
+  await page.waitForTimeout(380);
   const familyMarks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '03-genealogy-family-desktop.png') });
 
+  // Verify prefers-reduced-motion bypasses startViewTransition cleanly
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const callsBeforeReduced = await page.evaluate(() => window.__vtProbe.calls);
   await page.click('[data-view="gospels"]');
   await page.waitForTimeout(120);
+  const callsAfterReduced = await page.evaluate(() => window.__vtProbe.calls);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   const gospelsMarks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
 
   // Search & open L2 Dual-Tree
   await page.fill('#search-input', 'Авраам');
   await page.waitForTimeout(100);
   await page.click('#search-res [data-sr]');
-  await page.waitForTimeout(150);
+  await page.waitForTimeout(380);
   const dualMarks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
+  const vtProbeFinal = await page.evaluate(() => window.__vtProbe || null);
 
   report.checks.push({
     surface: 'genealogy-desktop',
     l0Marks, tribesMarks, familyMarks, gospelsMarks, dualMarks,
     allUnder1500Cap: Math.max(l0Marks, tribesMarks, familyMarks, gospelsMarks, dualMarks) <= 1500,
     srTableRows: await page.locator('#sr-table-body tr').count(),
+    vtSvgProbeAtTribes: vtAfterTribes,
+    vtReducedMotionBypassed: callsAfterReduced === callsBeforeReduced,
+    vtProbeFinal,
   });
 
   // Mobile Genealogy check

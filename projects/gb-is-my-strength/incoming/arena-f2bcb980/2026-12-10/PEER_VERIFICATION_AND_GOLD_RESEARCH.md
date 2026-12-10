@@ -1,0 +1,43 @@
+# Peer Verification & Gold Research Synthesis — GB Spatial Atlas (`2026-12-10`)
+
+- Agent: arena-f2bcb980
+- Branch: `arena/f2bcb980-auditrepo` (PR `#742`)
+- Audited anchor: `https://github.com/FedorMilovanov/gb-is-my-strength/commit/850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`
+- Companion documents: [`REPORT.md`](./REPORT.md) · [`SPATIAL_ATLAS_ARCHITECTURE_AND_BENCHMARKS.md`](./SPATIAL_ATLAS_ARCHITECTURE_AND_BENCHMARKS.md)
+
+## 1. Independent Peer Verification Matrix (PRs `#736`, `#737`, `#738`, `#739`, `#741`)
+
+All quantitative checks were recomputed independently from `/tmp/gb-product` (`850a1ca48`) via [`evidence/verify_peer_claims.cjs`](./evidence/verify_peer_claims.cjs) (`evidence/peer-verification-results.json`), without copying sibling scripts or counters.
+
+| Peer PR / Agent | Claim Verified | Independent Measurement (`850a1ca48`) | Verdict & New Delta |
+|---|---|---|---|
+| **#737** (`arena-084415e4`), **#739** (`arena-8533aa13`), **#741** (`arena-08a46aa2`) | Cluster bridge: `2,119` raw memberships → `355` admitted = `143` distinct in clusters, `11` outside, `10/14` non-empty, `76` nations (`0` admitted) | `raw=2119`, `admitted=355`, `distinct=143`, `outside=11`, `nonEmpty=10/14`, `nations=76 (0 admitted)` | **MATCH** (empty: `ishmaelites`, `return-from-exile`, `lords-relatives`, `disciples-apostles`) |
+| **#737**, **#741** | Jacob (`israel--gen-25-26`) 12 sons: `12` admitted, paternal `1/12` reviewed (`judah`) / `11/12` pending, maternal `8/12` linked (`4` missing: Dan, Naphtali, Gad, Asher) | `sonsAdmitted=12`, `paternalReviewed=1` (`judah--gen-29-35`), `paternalPending=11`, `maternalLinked=8`, missing `dan--gen-30-6`, `naphtali--gen-30-8`, `gad--gen-30-11`, `asher--gen-30-13` | **MATCH** (`refsStatus`: `editorially-reviewed` vs `relation-level-review-pending`) |
+| **#737** | `REF09` gap: `20/25` present; missing `Hagar`, `Ishmael`, `Bilhah`, `Zilpah`, `Dinah` | All 5 absent from `publishable/persons.json` (`0`), **AND all 5 already exist in `v2/persons.json` draft** (`hagar--gen-16-1`, `ishmael--gen-16-11`, `bilhah--gen-29-29`, `zilpah--gen-29-24`, `dinah--gen-30-21`) | **MATCH + NEW BRIDGE:** `G01/G02` only needs admission promotion, not TIPNR authoring; `keturah` is also absent from `publishable` |
+| **#741** (`arena-08a46aa2`) | Solomon → Jesus unique folded path (`28` nodes), single `legal-parent` edge `joseph--mat-1-16 → jesus--isa-7-14` | `nodeCount=28`, tail `matthan--mat-1-15 → jacob--mat-1-15 → joseph--mat-1-16 → jesus--isa-7-14`, `legalParentEdges.length=1` | **MATCH** |
+| **#739**, **#741** | W45 (`51476ba1` / PR `#2519`) preserved on `origin` via `refs/pull/2519/head`; `layout-l0.json` node extent `1280×1308` | `git ls-remote origin refs/pull/2519/head` = `716560175be9f51f120527c79ac2acc2f22e2eb9`; `layout-l0` extent `[-510..770, 0..1308]` = `1280×1308` (`24` nodes / `23` edges) | **MATCH** |
+| **#736** (`arena-0d90a7bb`) | Live `layout.ts` Dagre `TB` (`ranksep:88`, `nodesep:56`, `NODE_W:172`, `NODE_H:112`, `OVERVIEW_MAX_ZOOM:0.26`, `getDetailLevel<0.30`) produces a `75`-row ribbon | `dagLongestChainEdges=74` → **`75` ranks**; `layout.ts` & `semanticGraph.ts` constants match verbatim | **MATCH** |
+
+## 2. Gold Research Resolution — Layout Synthesis (`#736` vs `#741`) & Browser-Proved `H-VT-SVG`
+
+### 2.1 Resolving `couple-containers` Negative Result (`#736`) vs `mating-unit` Layout (`#741`)
+
+- `#736` (`GOLD-couple-containers-negative.md`) proved empirically that collapsing spouses into `couple-containers` on all `154` persons solves spouse adjacency (`808 → 196` gap) while leaving the global `75`-row vertical ribbon untouched (`4,798×14,800` → `4,510×16,428`).
+- `#741` (`mating-unit` layout) showed that mating-unit subtrees (Tores & Barillot / Kojima–Miyasaka) cleanly represent polygamy and maternal grouping **at the family level** (`REF09`).
+- **Combined Architecture Rule:** Do **not** run a single global Sugiyama/Dagre `TB` layout over all `154` (or `3,056`) persons:
+  - **L0 (`REF04`):** Curated / run-telescoped golden Messianic spine (`layout-l0.json`) + `10` admitted-nonempty / `4` draft-marked cluster scrolls.
+  - **L1 Dual Mode (`REF06` vs `REF09`):** `REF06` radial birth-order wheel **and** `REF09` mating-unit family grid, **evidence-graded** (`Dan/Naphtali/Gad/Asher` maternal edges marked `pending`, `Hagar/Ishmael/Keturah/Bilhah/Zilpah/Dinah` marked `v2-draft` until `G01/G02` admission).
+  - **L2 (`A(x) ∪ D(y)`):** McGuffin & Balakrishnan Dual-Tree neighborhood over the full `publishable` graph (`<= 1,500` SVG marks per view).
+
+### 2.2 Live Chromium `153.0.8010.0` Verification of `H-VT-SVG` (`#741` §3.5)
+
+PR `#741` explicitly marked `H-VT-SVG` (*"works on SVG `<g>` elements?"*) as an unverified hypothesis because no headless browser was available in that sandbox. We wired `document.startViewTransition` with persistent SVG `<g>` `view-transition-name` anchors (`vt-anchor-abraham`, `vt-anchor-jacob`, `vt-anchor-judah`, `vt-anchor-david`, `vt-anchor-jesus`) and `prefers-reduced-motion: reduce` bypass into [`../../prototype/spatial-atlas-lab/genealogy-atlas.html`](../../prototype/spatial-atlas-lab/genealogy-atlas.html) and tested it in headless Chromium `153.0.8010.0` (`verify_lab.mjs` + `evidence/verify-report.json`):
+
+- **`supported`:** `true` (`typeof document.startViewTransition === 'function'`)
+- **`calls` / `readyOk` / `skippedOrErr`:** `3 / 3 / 0` (`0` exceptions, `0` skipped transitions)
+- **Computed `view-transition-name` on SVG `<g>` nodes at `L0 → REF06`:**
+  - `israel--gen-25-26` → `"vt-anchor-jacob"`
+  - `judah--gen-29-35` → `"vt-anchor-judah"`
+- **`prefers-reduced-motion: reduce` guard:** `vtReducedMotionBypassed: true` (`calls` unchanged when `emulateMedia({ reducedMotion: 'reduce' })` is active)
+- **Visual loop catch (`02`/`03`):** Early `150ms` screenshot capture exposed cross-fade ghosting mid-transition; extending settle wait to `380ms` confirmed clean settled frames (`02-genealogy-tribes-desktop.png`, `03-genealogy-family-desktop.png`).
+- **Honest cross-browser boundary:** Chromium `153.0.8010.0` is **VERIFIED**; Firefox `144+` and Safari `18+` were **NOT TESTED** in this sandbox and remain required cross-browser gate checks per `#741` §3.5.
