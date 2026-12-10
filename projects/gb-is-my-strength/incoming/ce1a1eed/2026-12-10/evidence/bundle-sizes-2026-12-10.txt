@@ -1,0 +1,26 @@
+RECEIPT — runtime weight and licences of the two layout engines, 2026-12-10
+Method: npm install in an isolated scratch dir (registry.npmjs.org), stat + gzip -9.
+
+Installed versions (bench/package.json pins these):
+  @dagrejs/dagre  3.1.4   (Product declares ^3.1.3 in devDependencies)
+  elkjs           0.12.2
+
+Raw / gzipped (-9) weight of the file a browser would have to fetch:
+  node_modules/@dagrejs/dagre/dist/dagre.min.js   raw=  49,377  gzip9= 17,251
+  node_modules/elkjs/lib/elk.bundled.js           raw=1,649,276  gzip9=478,786
+  node_modules/elkjs/lib/elk-worker.min.js        raw=1,634,903  gzip9=473,797
+
+=> ELK main bundle is 27.6x the gzipped weight of Dagre (478,786 / 17,251).
+   elk-worker.min.js is the alternative entry if layout runs in a Web Worker.
+
+Licences (GitHub API .license.spdx_id, read 2026-12-10):
+  dagrejs/dagre        MIT      5,881 stars, pushed 2026-11-24
+  kieler/elkjs         NOASSERTION (EPL-2.0 project; SPDX not asserted by GitHub)
+                         2,951 stars, pushed 2026-12-09 — verify licence text
+                         before Product adoption (Product policy: rights review)
+  enggiqbal/mlgd       none     (ZMLT reference code,7 stars) => code NOT
+                         adoptable without a licence; algorithm described in the
+                         paper is citable as prior art
+  AtelierCartographie/label-placer  ISC,0 stars, pushed 2026-11-02 => very new,
+                         no adoption signal: REFERENCE candidate only
+  solgenomics/d3-pedigree-tree     MIT,20 stars, last pushed 2018-03-07

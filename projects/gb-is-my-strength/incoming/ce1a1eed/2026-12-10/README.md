@@ -1,0 +1,31 @@
+# incoming/ce1a1eed — GB BIBLICAL ATLAS (GENEALOGY + MAPS)
+
+## Agent identity
+
+**Агент:** ce1a1eed (Arena Agent, ветка `arena/ce1a1eed-auditrepo`)
+**Проект:** GB BIBLICAL ATLAS — GENEALOGY + MAPS
+**Дата:** 2026-12-10
+**Тип:** независимый исследовательский интейк (research evidence pass, не visual acceptance)
+
+Независимый исследовательский пакет агента сессии Arena `arena/ce1a1eed-auditrepo`.
+Запись только в AuditRepo; Product/Research не изменялись; MASTER/WORK_QUEUE не
+редактировались (предложения лежат внутри REPORT §5 и ждут интегратора).
+
+## 2026-12-10 — layout-engine evidence + gold research
+
+| Файл | Содержание |
+|---|---|
+| [`REPORT.md`](REPORT.md) | **Основной пакет:** доказанные/опровергнутые выводы (§1), воспроизводимый бенчмарк Dagre vs ELK на реальных данных (§2), gold-находки G1–G4 с первоисточниками и границами (§3), археология KEEP/ADAPT/… (§4), предложения для общих каналов (§5), границы покрытия (§6) |
+| [`bench/`](bench/) | Харнесс: `bench.mjs` (3 фикстуры × 2 движка × 5 порядков входа + self-test инструмента), `order-sweep.mjs`, пины зависимостей, `results/*.json` — первичный артефакт |
+| [`evidence/product-state-2026-12-10.txt`](evidence/product-state-2026-12-10.txt) | Readback: Product main, blob SHA, состояние PR #2519 / ветки G09 / W45-SHA, открытые лейны |
+| [`evidence/bundle-sizes-2026-12-10.txt`](evidence/bundle-sizes-2026-12-10.txt) | Вес (raw/gzip) и лицензии Dagre/ELK/label-placer/d3-pedigree-tree/mlgd |
+| [`evidence/claims-crosscheck-2026-12-10.txt`](evidence/claims-crosscheck-2026-12-10.txt) | Независимая перепроверка утверждений AuditRepo PR #734 |
+
+**Короткий итог:** на текущем допущенном масштабе (154 персоны) ELK не даёт
+доказанного выигрыша качества Dagre и стоит ×27.6 в бандле → замена сейчас не
+обоснована (отрицательный результат); на масштабе ~2k персон ELK лучше по
+всем метрикам → обоснован только build-time/precomputed. Оба движка
+чувствительны к порядку входных данных — для будущего GenealogyEngine нужен
+контракт канонического порядка. Архивный блокер G09 сужен до решения о
+назначении writer: PR #2519 merged `87d00bc9`, ветка удалена, W45-объекты
+достижимы по SHA и их родословная верифицирована.
