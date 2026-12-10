@@ -18,6 +18,6 @@ This file is not a second bug matrix. Closed work is removed; only settled-data 
 
 ## Post-deploy recrawl/indexing follow-up
 
-- Latest verified [Deploy](https://github.com/FedorMilovanov/Milovi_Cake/actions/runs/48396934575) on `main@1ad83fbc51c8553628f254e48fcbaa77247c222c` succeeded; live `release.json` independently matched the exact SHA. Production smoke passed **48/48** required/informational checks with **0 warnings**; production release smoke confirmed privacy HTTP 200 and a true 404.
+- Latest verified [Deploy](https://github.com/FedorMilovanov/Milovi_Cake/actions/runs/48490388342) on `main@80e847de1f4d393f0ee5dae42512e369f14c5144` (PR #228) succeeded. The exact live `release.json` independently matched that SHA; the exact Pages artifact audit and live-release smoke passed; production smoke reported **48 required/informational checks OK, 0 warnings**, privacy HTTP 200 and a true 404. This is the deployed #228 main release, **not** the still-open #226 analytics-origin guard.
 - Earlier [IndexNow](https://github.com/FedorMilovanov/Milovi_Cake/actions/runs/48005370872) delivery of 29 URLs received HTTP 200/200/202; this is a delivery receipt for the earlier release, not proof of indexing or current-release recrawl.
 - **Next check:** once GSC provider access is restored, verify URL Inspection / sitemap download state after recrawl without rewriting healthy indexable pages prematurely.
