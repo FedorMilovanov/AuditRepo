@@ -4,7 +4,7 @@
 **Owner of current source truth:** `FedorMilovanov/TheLegendaryPoet`.  
 **Historical matrix:** `../archive/superseded/MASTER_BUG_MATRIX_2026-08-05.md`.  
 **Consolidation evidence:** `../verification/2026-08-07-matrix-consolidation/REPORT.md`.  
-**Latest current Product verification (2026-12-02):** [W121 production-confirmed Memory Places / floating picker overlap](../reverify/REVERIFY_c097f62_2026-12-02_memory-places-picker-overlap.md) — one active P2, evidenced on both Lermontov and Yesenin production screenshots; remediation in Product #659 is not yet certified or deployed.  
+**Latest targeted Product reverify (2026-12-10):** [current-main global integration reverify](../reverify/REVERIFY_94c8d4fd_2026-12-10_global-integration-audit.md) — Product main `94c8d4fd`; #659 is merged and post-deploy screenshots are read back, but production picker-open/return proof remains incomplete; a new release-certification input-coverage root is active under Product #685. This is a targeted reverify, not whole-project completion.  
 **Latest terminal human-backed community security proof (2026-11-05):** [production signed-session adversarial PASS](../reverify/REVERIFY_39227d2_2026-11-05_community-live-human-proof-closure.md) — two distinct human-backed signed actor sessions, exact-row D1 cleanup and terminal P1 retirement; historical pre-proof currency is retained at `../reverify/REVERIFY_1a9f1b3_2026-10-29_comm-owner-currency.md`.
 **Closure history:** `CLOSURE_LEDGER.md`.  
 **Historical integrity audit:** `../verification/2026-09-06-ssot-matrix-integrity-audit/REPORT.md`.
@@ -33,11 +33,12 @@ Most recently retired from here: `TLP-COMMAND-COMBOBOX-SEMANTICS` and `TLP-MOBIL
 | ID | Status | Current evidence | Required terminal outcome |
 |---|---|---|---|
 
-## 🟡 P2 — ОТКРЫТО (1)
+## 🟡 P2 — ОТКРЫТО (2)
 
 | ID | Status | Current evidence | Required terminal outcome |
 |---|---|---|---|
-| `TLP-POEM-PICKER-OVERLAP-001` | ACTIVE · Product #659 | Post-#654 production smoke at `main@cbcedf33` confirms 16/16 Museum authors and 30/30 images healthy; live Lermontov/Yesenin screenshots showed the closed picker on Memory Places, with Lermontov prose visibly obscured. Current Product main `05a9deed` advances by three commits in Suno/clip tooling and merge certification, not picker source. Draft #659 exact head `3f1f3464`: 9 successful workflows, Manual Browser QA cancelled, Merge Certification failed, deployment request skipped. Browser job log: Chromium/Android 663 passed; iPhone Safari poets-status 43 passed, 9 skipped, 1 flaky (Pushkin textual note `32/32`, first-attempt timeout at spec line 1013; retry passed). This is an unresolved certification blocker, not evidence that the picker caused the Pushkin failure. [W132 production evidence](../reverify/REVERIFY_cbcedf33_2026-12-02_post-deploy-museum-smoke.md); [exact-head browser job](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/46950507090/job/143792555026), [certification](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/46950507375). | Product owner should isolate the existing iPhone Safari textual-note failure, retain assertions and all required browser profiles, and certify exact final head without treating flaky as PASS. Require resulting-main Pages and fresh Lermontov/Yesenin production screenshots proving no overlap, picker return in biography, and open/focused menu operability. No new Product defect ID based on flaky result alone. |
+| `TLP-POEM-PICKER-OVERLAP-001` | ACTIVE · Product #659 MERGED | Product #659 merged as `94c8d4fd` after 11/11 applicable workflows succeeded, full Manual Browser QA 5/5, strict exact-head waiter, Brand and Hall web-runtime evidence. Post-deploy artifact `16341617683` was independently read back: exact tested/resulting source SHA `94c8d4fd`, Lermontov and Yesenin production captures, 16/16 real exhibits, 30/30 image decode, zero runtime errors. Captures show the exhibit/photo/caption and start of prose, with the picker closed and no visible overlap. They do **not** show the picker open/focused or its return-to-biography interaction on production; those interactions have exact-main hosted-preview coverage, not a live production witness. [Post-deploy readback](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/659#issuecomment-7574999999); [production artifact](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/48417991042/artifacts/16341617683). | Retain until a fresh production witness opens the picker on both Lermontov and Yesenin, proves no prose overlap, keyboard/touch focus and successful return to biography. Keep hosted-preview assertions; do not infer production interaction from a closed-picker screenshot. |
+| `TLP-CI-BUILD-INPUT-COVERAGE-001` | ACTIVE · Product #685 (Draft) | On exact Product main `94c8d4fd`, the real `classifyChangedFiles` function returned `required=false` for 28 of 31 unique inputs in the canonical production build/SEO/paint and browser-acceptance npm command graphs. Misses include `scripts/gen-sitemap.mjs`, image-integrity/build-output validators, `scripts/prerender-og.mjs`, `scripts/gen-essay-search-index.ts`, `scripts/gen-feed.mjs`, browser acceptance validators, `scripts/validate-project-contracts.mjs` and `.github/workflows/ci.yml`. Candidate #685 exact head `dceeb004` adds graph-derived path ownership and mutation guards; same 31 inputs classify with zero uncovered owners, future build-script mutation fails both lanes, future browser-gate mutation fails Browser QA, and four docs-only negative controls remain false. Static source-level evidence only; native validator/CLI integration and hosted exact-head checks remain pending. [Product #685](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/685). | Merge only after native `npm run validate:merge-certification`, CI `verify`, strict `merge-certification`, exact-head Browser QA and painted-contrast checks all succeed. Then rerun the actual classifier and mutation controls on resulting main; retain docs-only negative controls. Never weaken required jobs or classify from workflow-level success alone. |
 
 ## 🟢 P3 — ОТКРЫТО (0)
 
@@ -57,11 +58,11 @@ Most recently retired from here: `TLP-COMMAND-COMBOBOX-SEMANTICS` and `TLP-MOBIL
 | Закрыто (fixed) | 0 |
 | **P0 открыто** | **0** |
 | P1 открыто | 0 |
-| P2 открыто | 1 |
+| P2 открыто | 2 |
 | P3 открыто | 0 |
 | Рефакторинг | 0 |
 | AuditRepo | 0 |
-| **Всего открыто (матрица)** | **1** |
+| **Всего открыто (матрица)** | **2** |
 
 Current architecture selection: **none**. Historical Hall #369 remains terminally closed. Product #465/#466 is now a separately completed bounded production-web transaction; documentary rights, human offline approval and full-museum scale-out remain outside the active engineering matrix unless a new verified software root is established.
 
