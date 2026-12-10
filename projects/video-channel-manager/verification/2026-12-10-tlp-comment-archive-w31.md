@@ -17,7 +17,7 @@ The local VCM evidence snapshot `data/reports/tlp-viewer-provenance-20261209T041
 | owner-confirmed personal | 2 |
 | **Total** | **342** |
 
-The 235 exact-guarded records have frozen plans and receipts. The remaining 107 were not assumed to be owner-authored merely because they appeared in the archive; they were separately reconciled against the live YouTube API.
+The 235 exact-guarded records have frozen plans and receipts. W31 re-read and validated every local pair: **235/235 verified, zero missing or mismatched**. The check matched the receipt status, exact reply ID, parent/video/channel, plan digest, operation text, and text SHA-256. Local evidence: `data/reports/tlp-viewer-exact-guarded-plan-receipt-audit-w31-20261210.json`. The remaining 107 were not assumed to be owner-authored merely because they appeared in the archive; they were separately reconciled against the live YouTube API.
 
 ## 2. W30 — engineering and uncertain operation closed
 
@@ -112,7 +112,7 @@ W29 screened the 32 exact-guarded historical replies of at least 160 characters 
 
 ## 6. Closure state
 
-- **Provenance:** CLOSED — all 342 archive rows accounted for; 235 exact guarded plan/receipt records and 107 exact live API readbacks.
+- **Provenance:** CLOSED — all 342 archive rows accounted for; 235/235 local plan/receipt pairs validated and 107/107 exact live API readbacks.
 - **Residual author/ID uncertainty:** CLOSED — 107/107 exact IDs, 107/107 owner authors, 107/107 parent readbacks.
 - **Text reconciliation:** CLOSED — 104 exact text matches; three documented live text changes, all with exact IDs.
 - **Content screen:** CLOSED for the scoped historical archive — existing research records, W29’s 32 long-item screen, W31’s 71 short exact-guarded screen, and W31’s 107-row residual screen cover the archive. Personal, subjective, visual and creative-process items remain explicitly classified as such.
