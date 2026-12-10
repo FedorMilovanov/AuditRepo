@@ -37,7 +37,7 @@ import sys
 SKIP = {'.git', 'node_modules'}
 
 
-def inventory(root, only=None):
+def inventory(root, only=None, exclude=()):
     """Digest of relative path + size for every file, sorted.
 
     Size, not content hash: the question is «is this the same tree shape», and
@@ -55,7 +55,7 @@ def inventory(root, only=None):
     if not os.path.isdir(root):
         return rows
     for base, dirs, files in os.walk(root):
-        dirs[:] = sorted(d for d in dirs if d not in SKIP)
+        dirs[:] = sorted(d for d in dirs if d not in SKIP and d not in exclude)
         rel_base = os.path.relpath(base, root)
         if only is not None:
             top = rel_base.split(os.sep)[0]
@@ -80,6 +80,14 @@ def inventory(root, only=None):
             # manifest is written INSIDE the scratch copy — which is how this
             # checker first reported itself as an unfaithful tree.
             if name in ('.copy-fidelity-partial', '.fidelity.json'):
+                continue
+            # SKIP is applied to DIRECTORIES above; a `.git` that is a FILE —
+            # which is what a git worktree has instead of a directory — slipped
+            # into `files` and was counted. prepare() skips `.git` unconditionally,
+            # so the copy always had exactly one fewer row and every fidelity
+            # check said DIFFERS. Found 2026-12-09 by counting both sides and
+            # diffing the path sets: ['..git'] was the whole difference.
+            if name in SKIP:
                 continue
             path = os.path.join(base, name)
             if os.path.islink(path):

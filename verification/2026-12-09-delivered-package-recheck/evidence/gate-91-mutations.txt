@@ -1,0 +1,5 @@
+--- gate 91, measured 2026-12-09 on live HEAD 5502cfdcf (298 commits past anchor b3b054c31) ---
+baseline (anchor + live main):   exit 1  finding B: split is 3 one / 9 none, control A still demands 1
+M1 live tree absent:             exit 1  «the drift cannot be measured — re-run, this is not a pass»
+M2 anchor is a bare directory:   exit 1  «anchor MISSING — cannot measure» (was: one=0 none=0 printed as a measurement)
+M3 live := anchor:               exit 1  finding C only — B goes quiet, proving B is about the live tree

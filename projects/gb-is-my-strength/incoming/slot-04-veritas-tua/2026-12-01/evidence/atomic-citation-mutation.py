@@ -50,6 +50,11 @@ def assert_faithful(product, scratch):
     here = os.path.dirname(os.path.abspath(__file__))
     fidelity = os.path.join(here, 'copy-fidelity.py')
     man = os.path.join(scratch, '.fidelity.json')
+    # 2026-12-09: this check used to fail on EVERY run, and not because the copy
+    # was bad. The manifest counted a `.git` that is a FILE (this product tree is
+    # a git worktree) while prepare() skips `.git` unconditionally, so the copy
+    # was always one row short and both gates reported "not faithful". Fixed in
+    # copy-fidelity.py, where the real defect was.
     with open(man, 'w', encoding='utf-8') as fh:
         subprocess.run([sys.executable, fidelity, '--manifest', product],
                        stdout=fh, check=True)

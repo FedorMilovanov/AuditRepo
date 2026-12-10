@@ -45,18 +45,28 @@ findings = []
 
 
 def run(product):
+    """Return (combined output, the gate's OWN exit status).
+
+    The exit status is returned rather than discarded because this gate asserts
+    things about it. An earlier version read only the text and then claimed
+    «the gate still exits 0» — a statement about a number it never looked at.
+    The gate in fact exits 1, so that finding was false, and it was false in the
+    direction that makes the package look worse, which is the harder kind to
+    catch.
+    """
     env = dict(os.environ, PRODUCT_ROOT=product)
     r = subprocess.run([sys.executable, os.path.join(HERE, GATE)], env=env,
                        capture_output=True, text=True, cwd=product)
-    return r.stdout + r.stderr
+    return r.stdout + r.stderr, r.returncode
 
 
-def split_of(out):
+def split_of(out, rc):
+    """Counts and the BROKEN flag, plus the gate's exit status that produced them."""
     m1 = re.search(r"map routes rendering one\s*:\s*(\d+)", out)
     m2 = re.search(r"map routes rendering none\s*:\s*(\d+)", out)
     broken = "BROKEN" in out
     return (int(m1.group(1)) if m1 else None,
-            int(m2.group(1)) if m2 else None, broken)
+            int(m2.group(1)) if m2 else None, broken, rc)
 
 
 def map_total(product):
@@ -78,20 +88,29 @@ def map_total(product):
     return n
 
 
+def has_tree(product):
+    """A directory is not a product tree. An empty PRODUCT_ROOT used to yield
+    one=0 none=0 printed as a measurement; the split is only meaningful when
+    src/pages exists."""
+    return os.path.isdir(os.path.join(product, "src", "pages"))
+
+
 print("A. the harness states the split in prose; the script prints it")
-if not os.path.isdir(ANCHOR):
+if not has_tree(ANCHOR):
     print("   anchor %s MISSING — cannot measure" % ANCHOR)
     findings.append("A: anchor tree absent, nothing measured")
-    a = (None, None, None)
+    a = (None, None, None, None)
 else:
-    a = split_of(run(ANCHOR))
-    print("   anchor %-22s one=%s none=%s control_broken=%s" % (ANCHOR, *a))
+    a = split_of(*run(ANCHOR))
+    print("   anchor %-22s one=%s none=%s control_broken=%s exit=%s" % (ANCHOR, *a))
 
-if os.path.isdir(LIVE):
-    l = split_of(run(LIVE))
-    print("   live   %-22s one=%s none=%s control_broken=%s" % (LIVE, *l))
+if has_tree(LIVE):
+    l = split_of(*run(LIVE))
+    print("   live   %-22s one=%s none=%s control_broken=%s exit=%s" % (LIVE, *l))
 else:
-    l = (None, None, None)
+    l = (None, None, None, None)
+    findings.append("A: the live tree is absent, so the drift cannot be measured — "
+                    "re-run with LIVE_ROOT (this is not a pass)")
     print("   live   %s MISSING — the anchor claim is checked, the drift is not" % LIVE)
 
 harness = open(os.path.join(HERE, "verify-all.sh"), encoding="utf-8").read()
@@ -116,12 +135,22 @@ print("\nB. a PASS may not carry a BROKEN control")
 if a[2]:
     findings.append("B: on the anchor the control is BROKEN — the witness cannot be trusted there")
 if l[2] and l[0] is not None:
-    print("   live main: the gate prints a BROKEN control, and the harness wraps the")
-    print("   whole script in `if ...; then pass ...` — the word BROKEN never reaches")
-    print("   the verdict. That is the defect: %d map routes render a skip link, the" % l[0])
-    print("   control still demands exactly 1, and the count printed beside it is")
-    print("   built from the OTHER set (%d), so the line reads as if the control passed." % l[1])
-    findings.append("B: on live main the control is BROKEN but the gate still exits 0 and is reported as PASS")
+    print("   live main: gate exit=%d, control=%s" % (l[3], "BROKEN" if l[2] else "OK"))
+    print("   %d map routes render a skip link and the control still demands exactly 1," % l[0])
+    print("   so control A is BROKEN on live main. The count printed beside it is built")
+    print("   from the OTHER set (%d), so the line reads as if the control passed." % l[1])
+    if l[3] == 0:
+        findings.append("B: on live main the control is BROKEN and the gate exits 0, "
+                        "so the harness reports PASS")
+    else:
+        # The gate refuses; the harness's `if ...; then pass` never fires on it.
+        # The defect is then the pending control, not the plumbing.
+        print("   the gate exits %d, so the harness reports fail — the plumbing is" % l[3])
+        print("   honest here. What remains is that the control still demands")
+        print("   exactly one map route while three render a link: an owner decision.")
+        findings.append("B: on live main the split is %d one / %d none and control A still "
+                        "demands 1 — the gate fails honestly, the assertion is obsolete"
+                        % (l[0], l[1]))
 
 print("\nC. HANDOFF §1a may not quote a split whose control has failed")
 hand = open(os.path.join(ROOT, "HANDOFF.md"), encoding="utf-8").read()

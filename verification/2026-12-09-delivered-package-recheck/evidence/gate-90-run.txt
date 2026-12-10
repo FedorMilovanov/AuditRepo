@@ -1,0 +1,15 @@
+A. the scan's own numbers for the two trees
+   anchor HEAD b3b054c31  {'files': 41, 'inline': 102, 'classes': 2943}
+   live   HEAD 5502cfdcf  {'files': 41, 'inline': 114, 'classes': 2953}
+   source: anchor=cache, live=cache
+
+B. how far the product moved
+   HANDOFF says 293+   measured 298
+
+C. the same subject, read twice
+   HANDOFF: 2943 → 2953       scan: 2943 → 2953
+
+D. the quoted input shape
+   HANDOFF: 41 files + 102 blocks   anchor scan: 41 + 102
+
+OK: every claim about the live tree is the number that tree gives today.
