@@ -33,7 +33,7 @@
 
 | ID | Verified work package | Next boundary |
 |---|---|---|
-| MC-ANALYTICS-ORIGIN-001 | Restrict GA4/Метрика provider initialization, LCP and public lead-goal transport to the exact canonical production origin. Product #223; candidate PR #226. Main/live release 1ad83fbc51c8553628f254e48fcbaa77247c222c had no origin guard. | Certify exact PR HEAD through all required CI/Pages/browser gates, merge and deploy; verify consented production beacons and subsequent natural provider receipt. Do not treat intercepted fixtures as real visits. Evidence: `verification/2026-12-10-sites-analytics-waves/REPORT.md`. |
+| MC-ANALYTICS-ORIGIN-001 | Restrict GA4/Метрика provider initialization, LCP and public lead-goal transport to the exact canonical production origin. Product #223; candidate PR #226, current exact HEAD `b3cf56a1`. Menu Visual Proof PASS; Browser compatibility 1 PASS / 5 queued; Repository Hygiene and Cake Sanity queued. Main/live release 1ad83fbc51c8553628f254e48fcbaa77247c222c had no origin guard. | Certify exact PR HEAD through all required CI/Pages/browser gates, merge and deploy; verify consented production beacons and subsequent natural provider receipt. Do not treat intercepted fixtures as real visits. Evidence: `verification/2026-12-10-sites-analytics-waves/REPORT.md`. |
 
 ## OWNER DECISIONS — 1
 
