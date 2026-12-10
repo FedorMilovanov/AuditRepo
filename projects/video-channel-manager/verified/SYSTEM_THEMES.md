@@ -8,7 +8,7 @@ Use `active-work` only while an exact canonical row exists in `MASTER_BUG_MATRIX
 - **Manifestations:** delayed or absent GitHub schedule runs; fallback cron fan-out; exact-main CI wait; writer-lock occupancy; a workflow success that may not prove a provider receipt; backlog counts without slot coverage.
 - **Shared mechanism:** scheduling, admission, writer execution, provider delivery, durable receipt and public readback are separate stages. A single `created_at`, a green Actions run or a ledger count cannot prove the whole chain.
 - **Class-level outcome:** preserve exact slot identity, one writer, immutable release approval, freshness windows, durable receipt and independent public readback. Use external clocks only after provider-free validation; reduce fallback crons only after shadow evidence.
-- **Evidence boundary:** recent Quote v6 slots 7/7 and Quiz S04 slots 4/4 delivered. The nominal 20-job runner-cap explanation is not proven by current VCM data.
+- **Evidence boundary:** recent Quote v6 slots 7/7 and Quiz S04 slots 4/4 delivered. A cross-repo snapshot found 16 active jobs outside VCM, including six TheLegendaryPoet long-polling certification jobs. The exact account plan/cap remains unverified.
 - **Recheck trigger:** new missed slot, changed cron/dispatcher, changed admission/writer boundary, or new receipt/public-readback mismatch.
 
 ## SEND-AUTHORIZATION-VS-OBSERVATION — active-work
