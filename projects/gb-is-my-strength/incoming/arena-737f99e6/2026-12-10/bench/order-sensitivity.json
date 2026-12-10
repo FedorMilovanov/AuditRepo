@@ -1,0 +1,18 @@
+{
+  "fixture": "raw-main-component",
+  "nodes": 1002,
+  "edges": 1148,
+  "dagre": {
+    "persons_order": 2266,
+    "persons_order_rerun": 2266,
+    "bfs_order": 1699,
+    "deterministic_same_order": true
+  },
+  "elk": {
+    "persons_order": 1524,
+    "persons_order_rerun": 1524,
+    "bfs_order": 1524,
+    "deterministic_same_order": true
+  },
+  "note": "Node insertion order is the only variable; both engines deterministic for fixed order. Dagre output quality depends on input order; ELK identical across the two orders tested."
+}
