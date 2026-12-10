@@ -1,6 +1,6 @@
 {
-  "measuredAt": "2026-12-10T13:10:46.875Z",
-  "repoPath": "/tmp/gb-atlas-research/product-sparse-audit742",
+  "measuredAt": "2026-12-10T17:36:55.269Z",
+  "repoPath": "/tmp/gb-product",
   "trackC": {
     "schemaVersion": 1,
     "engineVersion": "1.2.0",
@@ -19,7 +19,7 @@
       "recommended-next",
       "related"
     ],
-    "compileMs": 10.28,
+    "compileMs": 10.75,
     "nodeCount": 61,
     "edgeCount": 85,
     "nodeSources": {

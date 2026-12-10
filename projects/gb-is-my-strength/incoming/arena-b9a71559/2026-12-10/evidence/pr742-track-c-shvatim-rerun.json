@@ -1,11 +1,11 @@
 {
   "recordedOnUtcDate": "2026-12-10",
-  "purpose": "Independent, read-only rerun of the latest PR #742 Track C relation-compiler and Shvatim route audit at the Product anchor.",
+  "purpose": "Independent, read-only rerun of PR #742 latest-head Track C relation-compiler and Shvatim source audit at the fixed Product anchor.",
   "source": {
     "repository": "FedorMilovanov/AuditRepo",
     "pullRequest": 742,
     "state": "OPEN",
-    "headSha": "70a02c2c9655fef9ee9e6c2a83f9d1dbc92c7e18",
+    "headSha": "70cc80e464c41ecf95ce7672936bba0f412ef1ee",
     "productRepository": "FedorMilovanov/gb-is-my-strength",
     "productAnchorSha": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
     "productCheckoutReadOnly": true,
@@ -21,16 +21,25 @@
       "sha256": "d07423e98dadd4c525f4f3fce698893d527a57ad38af0be940dc42c1fb56916f"
     },
     "currentHeadChecks": {
-      "validate": "PASS",
-      "preflight": "PASS"
-    }
+      "preflight": {
+        "result": "PASS",
+        "completedAtUtc": "2026-12-10T17:30:13Z"
+      },
+      "validate": {
+        "result": "PASS",
+        "completedAtUtc": "2026-12-10T17:30:28Z"
+      }
+    },
+    "commitsSincePreviousRerun": [
+      "70cc80e464c41ecf95ce7672936bba0f412ef1ee"
+    ]
   },
   "comparisonToSubmitted": {
     "trackCStableFieldsMatch": true,
     "shvatimRouteFieldsMatch": true,
     "compileMs": {
       "submitted": 12.69,
-      "rerun": 10.28,
+      "rerun": 10.75,
       "timingIsReproducibilityClaim": false
     }
   },
@@ -84,7 +93,8 @@
         }
       ],
       "totalKartyRoutesInRepo": 11,
-      "unwiredKartySlugsCount": 10
+      "unwiredKartySlugsCount": 10,
+      "compileMsObserved": 10.75
     },
     "shvatimRouteAudit": {
       "byteSize": 66843,
@@ -97,15 +107,134 @@
         "manasseh_e"
       ],
       "naphtaliRegionLabel": "Наффтали",
-      "naphtaliPlaceName": "Неффалим"
+      "naphtaliPlaceName": "Неффалим",
+      "regionBadges": [
+        {
+          "id": "asher",
+          "badge": 9,
+          "name": "Асир",
+          "labelPos": [
+            607,
+            676
+          ]
+        },
+        {
+          "id": "naphtali",
+          "badge": 10,
+          "name": "Наффтали",
+          "labelPos": [
+            640,
+            682
+          ]
+        },
+        {
+          "id": "zebulun",
+          "badge": 11,
+          "name": "Завулон",
+          "labelPos": [
+            610,
+            724
+          ]
+        },
+        {
+          "id": "issachar",
+          "badge": 12,
+          "name": "Иссахар",
+          "labelPos": [
+            645,
+            728
+          ]
+        },
+        {
+          "id": "manasseh_w",
+          "badge": 4,
+          "name": "Манассия",
+          "labelPos": [
+            612,
+            760
+          ]
+        },
+        {
+          "id": "ephraim",
+          "badge": 3,
+          "name": "Ефрем",
+          "labelPos": [
+            606,
+            787
+          ]
+        },
+        {
+          "id": "dan",
+          "badge": 5,
+          "name": "Дан",
+          "labelPos": [
+            580,
+            813
+          ]
+        },
+        {
+          "id": "benjamin",
+          "badge": 2,
+          "name": "Вениамин",
+          "labelPos": [
+            620,
+            810
+          ]
+        },
+        {
+          "id": "judah",
+          "badge": 1,
+          "name": "Иуда",
+          "labelPos": [
+            596,
+            848
+          ]
+        },
+        {
+          "id": "simeon",
+          "badge": 6,
+          "name": "Симеон",
+          "labelPos": [
+            548,
+            874
+          ]
+        },
+        {
+          "id": "manasseh_e",
+          "badge": 4,
+          "name": "Манассия",
+          "labelPos": [
+            688,
+            690
+          ]
+        },
+        {
+          "id": "gad",
+          "badge": 7,
+          "name": "Гад",
+          "labelPos": [
+            684,
+            762
+          ]
+        },
+        {
+          "id": "reuben",
+          "badge": 8,
+          "name": "Рувим",
+          "labelPos": [
+            683,
+            836
+          ]
+        }
+      ]
     }
   },
   "interpretation": {
     "compilerBoundary": "Observed compiler counts at the fixed Product anchor; not an authorization to change /map/ or connect additional route ownership.",
     "kartyWiring": "Two karty nodes are present in 11 route directories; the audit reports 10 route slugs without matching karty node IDs and zero map-of semantic edges.",
     "shvatimStatus": "The route is marked temporary-placeholder; counts and spelling differences are source observations, not publication acceptance.",
-    "timing": "The one compileMs sample varied from the submitted value and is not treated as a performance measurement."
+    "timing": "The single observed compiler time was 10.75 ms versus submitted 12.69 ms; this is not a repeatability or performance measurement."
   },
   "rerunOutputPath": "pr742-track-c-shvatim-rerun-output.json",
-  "rerunOutputSha256": "1aabb6fca666b6eab2e78f19c89a48cdbfa138751d25042ba8ef8e7a0d4f4d83"
+  "rerunOutputSha256": "e532b7d55af69de546f33a52d2171e5c1c9b2ee9456d18944e0144e228a45917"
 }

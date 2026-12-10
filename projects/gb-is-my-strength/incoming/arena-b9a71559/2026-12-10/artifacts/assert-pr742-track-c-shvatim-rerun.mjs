@@ -16,10 +16,12 @@ const sha256 = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex'
 
 assert.equal(manifest.source.pullRequest, 742);
 assert.equal(manifest.source.state, 'OPEN');
-assert.equal(manifest.source.headSha, '70a02c2c9655fef9ee9e6c2a83f9d1dbc92c7e18');
+assert.equal(manifest.source.headSha, '70cc80e464c41ecf95ce7672936bba0f412ef1ee');
 assert.equal(manifest.source.productAnchorSha, '850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5');
 assert.equal(manifest.source.productCheckoutReadOnly, true);
 assert.equal(manifest.source.pr742ModifiedByThisRun, false);
+assert.equal(manifest.source.currentHeadChecks.preflight.result, 'PASS');
+assert.equal(manifest.source.currentHeadChecks.validate.result, 'PASS');
 assert.equal(manifest.comparisonToSubmitted.trackCStableFieldsMatch, true);
 assert.equal(manifest.comparisonToSubmitted.shvatimRouteFieldsMatch, true);
 assert.equal(manifest.comparisonToSubmitted.compileMs.timingIsReproducibilityClaim, false);
@@ -47,7 +49,9 @@ assert.deepEqual(track.kartyNodes, [
   { id: 'karty-avraam', url: '/karty/avraam/', group: 'karty' },
 ]);
 assert.equal(track.compileMs, manifest.comparisonToSubmitted.compileMs.rerun);
+assert.equal(manifest.rerunSummary.trackC.compileMsObserved, track.compileMs);
 
+assert.equal(shvatim.byteSize, 66843);
 assert.equal(shvatim.publicationStatus, 'temporary-placeholder');
 assert.equal(shvatim.regionCount, 13);
 assert.equal(shvatim.placeCount, 18);
@@ -56,6 +60,6 @@ assert.deepEqual(shvatim.manassehSplitIds, ['manasseh_w', 'manasseh_e']);
 assert.equal(shvatim.naphtaliRegionLabel, 'Наффтали');
 assert.equal(shvatim.naphtaliPlaceName, 'Неффалим');
 
-console.log('PASS: saved PR #742 Track C and Shvatim rerun evidence verified.');
+console.log('PASS: saved current-head PR #742 Track C and Shvatim rerun evidence verified.');
 console.log(`Compiler: ${track.nodeCount} nodes / ${track.edgeCount} edges, ${track.mapOfEdges} map-of edges, ${track.unwiredKartySlugsCount}/${track.totalKartyRoutesInRepo} routes unlinked; Shvatim ${shvatim.regionCount} regions, publication status ${shvatim.publicationStatus}.`);
-console.log('Compile timing is a single observed sample, not a performance claim.');
+console.log(`Compile sample ${track.compileMs} ms is not a repeatability or performance claim.`);

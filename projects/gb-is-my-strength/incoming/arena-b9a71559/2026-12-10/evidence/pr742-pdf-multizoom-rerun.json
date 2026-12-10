@@ -1,25 +1,35 @@
 {
   "recordedOnUtcDate": "2026-12-10",
-  "purpose": "Read-only peer rerun of PR #742 latest-head PDF/multi-zoom/Maps benchmark and independent pypdf object scan of a separately captured PDF pair.",
+  "purpose": "Read-only rerun at current PR #742 head 70cc80e, with independent pypdf scan of a separately captured current-head PDF pair.",
   "source": {
     "repository": "FedorMilovanov/AuditRepo",
     "pullRequest": 742,
     "state": "OPEN",
-    "headSha": "70a02c2c9655fef9ee9e6c2a83f9d1dbc92c7e18",
+    "headSha": "70cc80e464c41ecf95ce7672936bba0f412ef1ee",
     "productRepository": "FedorMilovanov/gb-is-my-strength",
     "productAnchorSha": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
     "productCheckoutReadOnly": true,
     "pr742ModifiedByThisRun": false,
     "comparisonToPreviousRerun": {
-      "previousRerunHeadSha": "a29b9ab77e718745dd3e61b79bd216c108d28c34",
+      "previousRerunHeadSha": "cb9a88012d70a5d3e17e73ded8734f3fb5be900b",
+      "commitsSincePreviousRerun": [
+        "70cc80e464c41ecf95ce7672936bba0f412ef1ee"
+      ],
       "benchmarkScriptChangedSincePreviousRerun": false,
-      "submittedBenchmarkJsonChangedSincePreviousRerun": true,
-      "prototypeBuilderAndGeneratedLabPagesChangedSincePreviousRerun": true,
+      "submittedBenchmarkJsonChangedSincePreviousRerun": false,
+      "prototypeBuilderAndGenealogyPageChangedSincePreviousRerun": true,
+      "cartographyPageChangedSincePreviousRerun": false,
       "browserVerifierChangedSincePreviousRerun": true
     },
     "currentHeadChecks": {
-      "validate": "PASS",
-      "preflight": "PASS"
+      "preflight": {
+        "result": "PASS",
+        "completedAtUtc": "2026-12-10T17:30:13Z"
+      },
+      "validate": {
+        "result": "PASS",
+        "completedAtUtc": "2026-12-10T17:30:28Z"
+      }
     },
     "benchmarkScript": {
       "path": "projects/gb-is-my-strength/incoming/arena-f2bcb980/2026-12-10/evidence/bench_carto_pdf_and_multizoom.mjs",
@@ -30,7 +40,14 @@
       "path": "projects/gb-is-my-strength/incoming/arena-f2bcb980/2026-12-10/evidence/cartography-pdf-multizoom-benchmark.json",
       "gitBlobSha": "a9b0ed744341979a0f263671b006af0831c423b5",
       "sha256": "c89a3b2196ecf20445617cc94a18693da65b7b756644915e0fca8044af18dd86"
-    }
+    },
+    "regeneratedHtmlMatchedCurrentHeadGitBlobs": {
+      "index.html": "6589e2b03ae4a7cacbbedace51c240cf3898ab6f",
+      "genealogy-atlas.html": "c71fd9fc2ca2d859fcddace293ff445c518f483c",
+      "cartography-atlas.html": "c25761618844e6dcda6ff9a374186fe0c3e23243"
+    },
+    "builderGitBlobSha": "2825dbd56683c2e4fb9f9e5288c5e769755882e6",
+    "productCheckoutCleanAtEnd": true
   },
   "environment": {
     "os": "Debian GNU/Linux 12 (bookworm)",
@@ -53,13 +70,13 @@
     "pdfByteSizesExactlyMatch": false,
     "paperFxOnBytes": {
       "submitted": 23467047,
-      "rerun": 23467022,
-      "deltaBytes": -25
+      "rerun": 23466929,
+      "deltaBytes": -118
     },
     "vectorModeNoFiltersBytes": {
       "submitted": 929655,
-      "rerun": 929454,
-      "deltaBytes": -201
+      "rerun": 929319,
+      "deltaBytes": -336
     },
     "sizeReductionRatio": {
       "submitted": 25.24,
@@ -80,24 +97,23 @@
   "independentPdfObjectAudit": {
     "pypdfVersion": "7.3.1",
     "tool": "pypdf 7.3.1",
-    "method": "Parsed a second Chromium-generated PDF pair and resolved all cross-reference entries; counted /Subtype /Image objects and /SMask entries.",
+    "method": "Parsed a separate current-head Chromium PDF pair and resolved every cross-reference generation/object entry; counted /Subtype /Image dictionaries and /SMask entries.",
     "browserVersion": "153.0.8010.0",
     "browserStateBeforeVectorExport": {
       "noPaperFxClass": true,
-      "paperFxDisplay": "none",
-      "svgFilterRuleActive": true
+      "paperFxDisplay": "none"
     },
     "paperFxOn": {
-      "bytes": 23466988,
-      "sha256": "92650a547d70f29ccc2e11b68752c71d452775b1ec8e175f99308e36e08f8a25",
+      "bytes": 23467000,
+      "sha256": "bb1970b9251134d109910429323d02c5abea9a4c5988d94600dce05c5494e4d2",
       "pages": 1,
       "globalImageObjects": 16,
       "smaskEntries": 15,
       "objectReadErrors": 0
     },
     "vectorModeNoFilters": {
-      "bytes": 929472,
-      "sha256": "3faaf7bc4adcd542ca73586add41eb4ae97b2bb62005f208dade0974928284dd",
+      "bytes": 929524,
+      "sha256": "4f0164627dd3cb48def245467e3fabe472c841d529356e622807dd3b2cebbb2f",
       "pages": 1,
       "globalImageObjects": 0,
       "smaskEntries": 8,
@@ -106,16 +122,16 @@
     "pdfBinariesCommitted": false
   },
   "interpretation": {
-    "multiZoomScope": "The script computes candidate counts using its zoom-scaled label-size function (37/77, 54/77, 77/77); this is not a browser interaction test at three actual zoom levels.",
-    "pdfScope": "Chromium page.pdf() produced one-page PDFs; the helper and independent pypdf cross-reference scan both find 16 global image objects with Paper-FX and zero without it.",
+    "multiZoomScope": "The current script computes candidate counts using its zoom-scaled label-size function (37/77, 54/77, 77/77) on 77 active non-corridor place candidates without Jerusalem-cluster suppression; this is not a browser interaction test at three actual zoom levels.",
+    "pdfScope": "Current-head Chromium page.pdf() produced one-page PDFs; the helper and independent pypdf xref scan both find 16 global image objects with Paper-FX and zero without it.",
     "maskCaveat": "Vector mode still has 8 /SMask entries, representing transparency-mask resources; the evidence supports zero /Image objects, not zero mask resources.",
-    "byteStability": "Repeated PDF byte lengths vary slightly across submitted, peer-rerun, and parser-capture outputs. Observed deltas are recorded; their cause was not isolated, so exact byte sizes are not claimed deterministic.",
+    "byteStability": "Submitted PDF lengths, latest-head helper rerun lengths, and separate pypdf-capture lengths differ slightly; observed bytes/hashes are recorded, but exact byte lengths are not deterministic and their cause was not isolated.",
     "visualFidelity": "No pixel/visual comparison of PDF output against the screen rendering was performed."
   },
   "limitations": [
-    "The PR #742 submitted helper writes summary counts from PDF buffers but does not preserve the PDF binaries; a separate local capture was parsed with pypdf and its about 24 MB combined PDFs were not committed.",
+    "The submitted helper stores summary counts from in-memory PDF buffers; the separate parser-capture PDFs (about 24 MB combined) were held under /tmp and not committed.",
     "The 1x/2x/4x PFLP values are script-level calculations, not verification of interactive browser zoom behavior.",
-    "PDF object counts and bytes are not Product route-bundle or G09 Dagre/d3-dag measurements.",
+    "PDF object counts and byte sizes are not Product route-bundle or G09 Dagre/d3-dag measurements.",
     "Product and PR #742 remain read-only; no Product or peer-branch files were changed."
   ],
   "submittedOutput": {
@@ -171,5 +187,5 @@
     }
   },
   "rerunOutputPath": "pr742-pdf-multizoom-rerun-output.json",
-  "rerunOutputSha256": "ab139fbff9c969d075e7113908ba7e221e49511c6251d1824b4c8f9d7fc5e57e"
+  "rerunOutputSha256": "c3d33e43bd4dd08c943280e8700c26b3296d98b13e038c7cf195c60f861a2343"
 }
