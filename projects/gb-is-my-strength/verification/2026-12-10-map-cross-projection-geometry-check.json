@@ -1,0 +1,198 @@
+{
+  "status": "PASS",
+  "project": "gb-is-my-strength",
+  "productAnchor": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+  "blobChecks": {
+    "karty/_engine/map-engine.js": {
+      "expected": "213fe2b7d521e0b8df3ed5d3f4c8933be69b3a19",
+      "actual": "213fe2b7d521e0b8df3ed5d3f4c8933be69b3a19",
+      "status": "PASS"
+    },
+    "scripts/lib/sheet-engine.js": {
+      "expected": "854af38e9b3f378a2b4b98b56d6885a49496e881",
+      "actual": "854af38e9b3f378a2b4b98b56d6885a49496e881",
+      "status": "PASS"
+    },
+    "karty/avraam/route.json": {
+      "expected": "87c94acfbb75a525dd1d5e9c805978df08dfb4c8",
+      "actual": "87c94acfbb75a525dd1d5e9c805978df08dfb4c8",
+      "status": "PASS"
+    },
+    "karty/ishod/route.json": {
+      "expected": "d0b54d28b5ccd36e6db2c3db3ba399ed17d70b03",
+      "actual": "d0b54d28b5ccd36e6db2c3db3ba399ed17d70b03",
+      "status": "PASS"
+    },
+    "karty/shvatim/route.json": {
+      "expected": "1004791e190085e5b998f4906368d49fece8f018",
+      "actual": "1004791e190085e5b998f4906368d49fece8f018",
+      "status": "PASS"
+    }
+  },
+  "geometryConsumers": {
+    "interactive": {
+      "stageAuthoredPaths": true,
+      "generatedFallback": true,
+      "sourceMarker": "data-route-source"
+    },
+    "staticSheet": {
+      "stageAuthoredPaths": false,
+      "routeStops": "ordered places with stage, excluding region/cand/lot/noRoute/asRegion",
+      "controlPoints": "route_via",
+      "curve": "Catmull-Rom",
+      "sourceMarker": null
+    }
+  },
+  "rows": [
+    {
+      "slug": "avraam",
+      "authoredPathCount": 15,
+      "authoredPathStages": 8,
+      "routeViaCount": 4,
+      "staticSheetRouteStops": 12,
+      "staticSheetExcludedPlaceCount": 10,
+      "regions": 0,
+      "placeCount": 22
+    },
+    {
+      "slug": "early-church",
+      "authoredPathCount": 0,
+      "authoredPathStages": 0,
+      "routeViaCount": 0,
+      "staticSheetRouteStops": 11,
+      "staticSheetExcludedPlaceCount": 0,
+      "regions": 0,
+      "placeCount": 11
+    },
+    {
+      "slug": "ishod",
+      "authoredPathCount": 0,
+      "authoredPathStages": 0,
+      "routeViaCount": 0,
+      "staticSheetRouteStops": 11,
+      "staticSheetExcludedPlaceCount": 0,
+      "regions": 0,
+      "placeCount": 11
+    },
+    {
+      "slug": "maccabim",
+      "authoredPathCount": 0,
+      "authoredPathStages": 0,
+      "routeViaCount": 0,
+      "staticSheetRouteStops": 12,
+      "staticSheetExcludedPlaceCount": 0,
+      "regions": 0,
+      "placeCount": 12
+    },
+    {
+      "slug": "melachim",
+      "authoredPathCount": 0,
+      "authoredPathStages": 0,
+      "routeViaCount": 0,
+      "staticSheetRouteStops": 17,
+      "staticSheetExcludedPlaceCount": 0,
+      "regions": 0,
+      "placeCount": 17
+    },
+    {
+      "slug": "nachalo",
+      "authoredPathCount": 0,
+      "authoredPathStages": 0,
+      "routeViaCount": 0,
+      "staticSheetRouteStops": 5,
+      "staticSheetExcludedPlaceCount": 4,
+      "regions": 0,
+      "placeCount": 9
+    },
+    {
+      "slug": "pavel",
+      "authoredPathCount": 0,
+      "authoredPathStages": 0,
+      "routeViaCount": 0,
+      "staticSheetRouteStops": 10,
+      "staticSheetExcludedPlaceCount": 0,
+      "regions": 0,
+      "placeCount": 10
+    },
+    {
+      "slug": "revelation",
+      "authoredPathCount": 0,
+      "authoredPathStages": 0,
+      "routeViaCount": 0,
+      "staticSheetRouteStops": 7,
+      "staticSheetExcludedPlaceCount": 0,
+      "regions": 0,
+      "placeCount": 7
+    },
+    {
+      "slug": "shoftim",
+      "authoredPathCount": 0,
+      "authoredPathStages": 0,
+      "routeViaCount": 0,
+      "staticSheetRouteStops": 10,
+      "staticSheetExcludedPlaceCount": 2,
+      "regions": 0,
+      "placeCount": 12
+    },
+    {
+      "slug": "shvatim",
+      "authoredPathCount": 0,
+      "authoredPathStages": 0,
+      "routeViaCount": 0,
+      "staticSheetRouteStops": 0,
+      "staticSheetExcludedPlaceCount": 18,
+      "regions": 13,
+      "placeCount": 18
+    },
+    {
+      "slug": "yeshua",
+      "authoredPathCount": 0,
+      "authoredPathStages": 0,
+      "routeViaCount": 0,
+      "staticSheetRouteStops": 15,
+      "staticSheetExcludedPlaceCount": 0,
+      "regions": 0,
+      "placeCount": 15
+    }
+  ],
+  "assertions": [
+    {
+      "id": "interactive-consumes-stage-authored-paths",
+      "status": "PASS",
+      "lines": [
+        2343,
+        2344,
+        2353
+      ],
+      "evidence": "Interactive MapEngine has a stage-level authored geometry path with an explicit source marker."
+    },
+    {
+      "id": "static-sheet-does-not-consume-stage-authored-paths",
+      "status": "PASS",
+      "lines": [
+        519,
+        531
+      ],
+      "evidence": "Static sheet builds one route path from ordered place stops and route_via control points; stage.paths is absent from the source."
+    },
+    {
+      "id": "avraam-geometry-source-diverges",
+      "status": "PASS",
+      "lines": [],
+      "evidence": "Avraam has 15 authored stage paths across 8 stages, while the static sheet projection uses 12 place stops plus 4 route_via entries."
+    },
+    {
+      "id": "territorial-sheet-route-is-empty",
+      "status": "PASS",
+      "lines": [],
+      "evidence": "Shvatim has 13 regions and zero static sheet journey stops; its territorial geometry is separate from the journey-path projection."
+    }
+  ],
+  "boundary": {
+    "geometrySourceDivergence": "verified",
+    "interactiveStaticParity": "unproven",
+    "browserWitness": "not-run",
+    "ownerAcceptance": "unproven",
+    "masterAdmission": "not-requested"
+  }
+}
