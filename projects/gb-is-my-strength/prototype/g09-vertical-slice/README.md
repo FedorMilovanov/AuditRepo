@@ -75,3 +75,20 @@ Gap-таблица и находка по данным (поколение де�
 браузерной проверки) — `research/REPORT-wave4.md`. Состояния:
 `evidence/slice-states-{l0,l1,l2}.svg`. Браузерная анимация VT — HOLD (нет
 headless-браузера в среде); заявлена только проверенная логика.
+
+## Волна 5 — REF09 и evidence-bounded grouping (кандидат, НЕ product delivery)
+
+Оригинал `reference/ref09-original.webp` (Product blob `9ae4e0fd…`, SHA-256 —
+`provenance/SOURCES.md`) открыт как изображение. Триптих
+`evidence/comparison-ref09.svg` сопоставляет REF09 / pre-change радиальный L1
+(волна 4) / новый кандидат. Сильный отрицательный результат #739/#737 соблюдён:
+только Лия (6) и Рахиль (2) получают mother-группы из reviewed relation edges;
+Дан/Неффалим/Гад/Асир остаются в статусе «Без записи о матери». Строки layout
+«Валла»/«Зелфа» не превращаются в сущности/связи/группы. Дина (Быт 30:21) —
+маркер пробела, не фиктивный узел. Генератор и инварианты —
+`research/build-g09-ref09.mjs`; specimen, gaps и метрики —
+`evidence/{specimen-l1-ref09.svg,comparison-ref09-gaps.txt,metrics-v5.json}`.
+GOLD G-8 (derived view ≠ relation graph), gap delta и disposition —
+`research/REPORT-wave5.md`. Product-инкремент владельца, browser witness и его
+вердикт не выполнены: 7-шаговый Visual Reference Loop остаётся HOLD, эта
+лабораторная работа не подменяет Product-итерацию.
