@@ -38,7 +38,7 @@
 
 | ID | Severity | Verified work package | Next boundary |
 |---|---|---|---|
-| VCM-SCHEDULE-DELIVERY | P2 | Verify the full chain for the active Quote v6 and Quiz S04 lanes: nominal slot → workflow run → admission → single writer → provider receipt → public readback. Recent due slots were delivered (7/7 and 4/4), but GitHub schedule lag is substantial and no external Quote/Quiz dispatcher is installed. | Preserve exact cohorts and denominators. Do not claim 20-runner saturation without active job intervals or an explicit runner reason. Obtain owner authorization for the intended Windows identity before installation. |
+| VCM-SCHEDULE-DELIVERY | P2 | Verify the full chain for the active Quote v6 and Quiz S04 lanes: nominal slot → workflow run → admission → single writer → provider receipt → public readback. Recent due slots were delivered (7/7 and 4/4), but GitHub schedule lag is substantial and no external Quote/Quiz dispatcher is installed. | Preserve exact cohorts and denominators. Cross-repo load is proven (16 active jobs outside VCM, including six long-polling TheLegendaryPoet certification jobs); the exact account cap is unverified. Obtain owner authorization for the intended Windows identity before installation. |
 
 ## OWNER DECISIONS — 2
 
