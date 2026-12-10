@@ -9,7 +9,7 @@
 - Milovi Cake #84 is closed after the fixed-window Search Console evaluation; the supplementary free Yandex export completed but was sparse.
 - Milovi Cake #223 remains one active Product system-verification lane. PR #226 is open; the latest recorded head is 6f669c5a17f600d304eb48dec3c2240232356937. No merge or production repair is claimed.
 - Milovi Cake #145 is now an owner decision backed by eight official Google URL Inspection results. All eight URLs are indexed and canonicalized correctly; six have Product rich-result errors on 14 variable/minimum-order Product nodes. Do not fabricate prices, reviews, ratings, stock, shipping or returns.
-- A local Sites Analytics calendar defect was corrected and verified with seven focused tests, all five project readers and the current health check. This change is local operational tooling, not a Product repository commit.
+- A local Sites Analytics calendar defect was corrected and verified with seven focused tests, all five project readers and the current health check. The Yandex Maps counter 92195831 now returns HTTP 200, unsampled, in both comparison windows; the earlier HTTP 400 is no longer reproduced. These are local operational reports, not a Product repository commit.
 - GB #2517 remains assigned by scope to the canonical SYSTEM MAX/analytics owner. Source revalidation found no implementation PR; no competing writer was created.
 - TLP #633/#653 are not safe to merge from this analytics lane. Their source branches diverge materially from current main and their old CI evidence does not certify current main.
 
@@ -74,7 +74,7 @@ Installed a shared calendar selector in local %LOCALAPPDATA%\\SitesAnalytics:
 - at/after 09:10, today's report is required;
 - collection's explicit --end and historical mode remain intact.
 
-Seven focused calendar regression tests passed (midnight, deadline, early attempt/failure, missing/corrupt state and year boundary). All five project readers (cake, school, poet, gb, youtube) passed; daily_run.py --check passed against the current fresh report. Original local source files are backed up under backups/schedule-calendar-20261210T034918Z. Full repository-wide unittest discovery was not certified; a previous long process lost its output record. No Product source files were changed.
+Seven focused calendar regression tests passed (midnight, deadline, early attempt/failure, missing/corrupt state and year boundary). All five project readers (cake, school, poet, gb, youtube) passed; daily_run.py --check passed against the current fresh report. Original local source files are backed up under backups/schedule-calendar-20261210T034918Z. Full repository-wide unittest discovery was not certified; a previous long process lost its output record. No Product source files were changed. The same fresh combined Yandex report shows Metrika counter 92195831 (Maps) returned HTTP 200 for both current and previous windows with sampled=false; the previously observed HTTP 400 is resolved. No private counter totals are copied here.
 
 ## 5. GB — #2517 remains with canonical SYSTEM owner
 
