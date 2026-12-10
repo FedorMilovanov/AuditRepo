@@ -1,0 +1,299 @@
+{
+  "status": "PASS",
+  "project": "gb-is-my-strength",
+  "productAnchor": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+  "blobChecks": {
+    "scripts/genealogy-build/build.mjs": {
+      "expected": "2351a2e73d320d9c60d78304cc9814b21c4f73f4",
+      "actual": "2351a2e73d320d9c60d78304cc9814b21c4f73f4",
+      "status": "PASS"
+    },
+    "scripts/genealogy-build/lib/layout-l0.mjs": {
+      "expected": "ad05c212f3c4c53bb7246182c080e23016f9cd7a",
+      "actual": "ad05c212f3c4c53bb7246182c080e23016f9cd7a",
+      "status": "PASS"
+    },
+    "scripts/genealogy-build/lib/layout-l1.mjs": {
+      "expected": "5997701143d362b25ad2db66c936d17530fef0ce",
+      "actual": "5997701143d362b25ad2db66c936d17530fef0ce",
+      "status": "PASS"
+    },
+    "scripts/genealogy-build/lib/layout-l1-lineages.mjs": {
+      "expected": "96ea4efc0916c127f067a2cb1f4d68560c759c92",
+      "actual": "96ea4efc0916c127f067a2cb1f4d68560c759c92",
+      "status": "PASS"
+    },
+    "scripts/genealogy-build/lib/layout-l1-nations.mjs": {
+      "expected": "46967c2594b8121c84992202ddd5480005f5a444",
+      "actual": "46967c2594b8121c84992202ddd5480005f5a444",
+      "status": "PASS"
+    },
+    "scripts/genealogy-build/lib/clusters.mjs": {
+      "expected": "6c4ed17b256d114e5164b699ac6a0e0870bfa0cb",
+      "actual": "6c4ed17b256d114e5164b699ac6a0e0870bfa0cb",
+      "status": "PASS"
+    },
+    "src/pages/rodosloviye/index.astro": {
+      "expected": "f62a2af15cab271be514b715fd557596b6414a4b",
+      "actual": "f62a2af15cab271be514b715fd557596b6414a4b",
+      "status": "PASS"
+    },
+    "src/components/genealogy/GenealogyTree.tsx": {
+      "expected": "11917bcdc4ef62d1ef6cef5e95f163a84b1ce84f",
+      "actual": "11917bcdc4ef62d1ef6cef5e95f163a84b1ce84f",
+      "status": "PASS"
+    },
+    "src/components/genealogy/layout.ts": {
+      "expected": "0e268f6b7475adb5fa0863dfdb8e00295b035052",
+      "actual": "0e268f6b7475adb5fa0863dfdb8e00295b035052",
+      "status": "PASS"
+    },
+    "src/components/genealogy/publishableAdapter.mjs": {
+      "expected": "8c526e86892d7b946b3480aecca01f2d4b75ca9c",
+      "actual": "8c526e86892d7b946b3480aecca01f2d4b75ca9c",
+      "status": "PASS"
+    },
+    "data/genealogy/v2/meta.json": {
+      "expected": "cde4e0ca3b5fef70db11e5eb14d4c5d1358035ca",
+      "actual": "cde4e0ca3b5fef70db11e5eb14d4c5d1358035ca",
+      "status": "PASS"
+    },
+    "data/genealogy/v2/publishable/meta.json": {
+      "expected": "21e354f8a7d34254640f543a665c706edd1f285e",
+      "actual": "21e354f8a7d34254640f543a665c706edd1f285e",
+      "status": "PASS"
+    },
+    "data/genealogy/v2/build/layout-l0.json": {
+      "expected": "ab042205784cc9f732c243e65fc50501e948798e",
+      "actual": "ab042205784cc9f732c243e65fc50501e948798e",
+      "status": "PASS"
+    },
+    "data/genealogy/v2/build/layout-l1-tribes-12.json": {
+      "expected": "8207513b9b24cfd62ec1be8a5e82a93758f632b8",
+      "actual": "8207513b9b24cfd62ec1be8a5e82a93758f632b8",
+      "status": "PASS"
+    },
+    "data/genealogy/v2/build/layout-l1-matthew-luke.json": {
+      "expected": "87b866246d4f9b59ec49d6bcc963b6d54df83a41",
+      "actual": "87b866246d4f9b59ec49d6bcc963b6d54df83a41",
+      "status": "PASS"
+    },
+    "data/genealogy/v2/build/layout-l1-nations.json": {
+      "expected": "a0811d7b520b341238905519e07b136eef74e76e",
+      "actual": "a0811d7b520b341238905519e07b136eef74e76e",
+      "status": "PASS"
+    }
+  },
+  "authority": {
+    "staticBuildInput": "raw TIPNR/v1 merged outPersons",
+    "staticBuildStatus": "phase1-draft — НЕ подключать в рантайм до exit-критериев Phase 1",
+    "runtimeInput": "data/genealogy/v2/publishable/{persons,relations,textual-assertions}.json",
+    "runtimeRenderer": "GenealogyTree.tsx -> @xyflow/react",
+    "runtimeLayout": "layout.ts -> @dagrejs/dagre",
+    "staticArtifactsMountedByCurrentRoute": false,
+    "runtimeFamilyUnitNodes": false
+  },
+  "l0": {
+    "status": "phase1-draft: L0 build-time layout (детерминированный, компактный обзор). Вход движка Phase 3.",
+    "nodes": 24,
+    "nodeKinds": {
+      "spine": 10,
+      "mega": 14
+    },
+    "edges": 23,
+    "edgeKinds": {
+      "golden": 9,
+      "cluster-link": 14
+    },
+    "eraBands": 6,
+    "bbox": {
+      "x": -550,
+      "y": -40,
+      "w": 1360,
+      "h": 1388
+    }
+  },
+  "l1": {
+    "tribes12": {
+      "status": "phase1-draft: L1 развёртка кластера «12 колен» (радиально). Вход движка Phase 3.",
+      "centerKey": "Israel@Gen.25.26",
+      "sons": 12,
+      "motherGroups": {
+        "Лия": 6,
+        "Валла": 2,
+        "Зелфа": 2,
+        "Рахиль": 2
+      },
+      "messianicHighlights": 1,
+      "priestlyHighlights": 1,
+      "sourceNature": "hard-coded canonical order and mother labels over build-time persons"
+    },
+    "matthewLuke": {
+      "status": "phase1-draft: L1 колоночная развёртка «Матфей 1 / Лука 3». Вход движка Phase 3.",
+      "nodes": 19,
+      "notes": 4,
+      "duplicateOccurrenceNames": {
+        "…": 3,
+        "Салафиил": 2,
+        "Зоровавель": 2,
+        "Иосиф": 2
+      },
+      "sourceNature": "curated representative text rows; not automatic parent-graph harmonization"
+    },
+    "nations": {
+      "branches": [
+        "japheth",
+        "ham",
+        "shem"
+      ],
+      "rows": 71,
+      "properNations": 70,
+      "sourceNature": "table-of-nations data-driven branch tree"
+    }
+  },
+  "familyUnitRouting": {
+    "status": "PASS",
+    "publishableParentBearingChildren": 148,
+    "publishableFamilyUnits": 112,
+    "publishableTwoParentUnits": 10,
+    "jacobFixture": [
+      {
+        "parentIds": [
+          "jacob"
+        ],
+        "childIds": [
+          "asher",
+          "dan",
+          "gad",
+          "naphtali"
+        ]
+      },
+      {
+        "parentIds": [
+          "jacob",
+          "leah"
+        ],
+        "childIds": [
+          "issachar",
+          "judah",
+          "levi",
+          "reuben",
+          "simeon",
+          "zebulun"
+        ]
+      },
+      {
+        "parentIds": [
+          "jacob",
+          "rachel"
+        ],
+        "childIds": [
+          "benjamin",
+          "joseph"
+        ]
+      }
+    ],
+    "staticTribesMotherLabelsAbsentFromCurrentAdmittedRelations": [
+      {
+        "son": "dan--gen-30-6",
+        "staticMother": "bilhah",
+        "currentMothers": []
+      },
+      {
+        "son": "naphtali--gen-30-8",
+        "staticMother": "bilhah",
+        "currentMothers": []
+      },
+      {
+        "son": "gad--gen-30-11",
+        "staticMother": "zilpah",
+        "currentMothers": []
+      },
+      {
+        "son": "asher--gen-30-13",
+        "staticMother": "zilpah",
+        "currentMothers": []
+      }
+    ],
+    "interpretation": "routing-only family units; no biological/legal relation inferred beyond publishable edges"
+  },
+  "sourceAssertions": [
+    {
+      "id": "build-emits-l0-and-three-l1-artifacts",
+      "status": "PASS",
+      "lines": [
+        341,
+        350,
+        491,
+        495,
+        498,
+        501
+      ],
+      "evidence": "The build orchestrator feeds the raw-build outPersons collection into L0/L1 builders and writes the four static layout artifacts."
+    },
+    {
+      "id": "l0-is-deterministic-build-time-geometry",
+      "status": "PASS",
+      "lines": [
+        17,
+        25,
+        60
+      ],
+      "evidence": "L0 declares fixed spine/cluster placement and a pure builder; no Math.random() call is present."
+    },
+    {
+      "id": "l1-tribes-is-authored-fixture-not-relation-lowering",
+      "status": "PASS",
+      "lines": [
+        13,
+        34,
+        47
+      ],
+      "evidence": "The tribes L1 builder uses a hard-coded canonical order and mother labels; it does not accept or lower a relation/family-unit collection."
+    },
+    {
+      "id": "l1-lineages-is-editorial-sequence",
+      "status": "PASS",
+      "lines": [
+        15,
+        40
+      ],
+      "evidence": "Matthew/Luke L1 is a curated representative row sequence, not generic parent-graph traversal."
+    },
+    {
+      "id": "runtime-route-uses-publishable-adapter",
+      "status": "PASS",
+      "lines": [
+        19,
+        25,
+        66
+      ],
+      "evidence": "The current /rodosloviye/ route mounts the React island from the publishable persons/relations projection."
+    },
+    {
+      "id": "runtime-layout-is-person-centric-dagre",
+      "status": "PASS",
+      "lines": [
+        7,
+        50,
+        57
+      ],
+      "evidence": "Current runtime layout creates person nodes and direct parent-to-person edges in Dagre."
+    },
+    {
+      "id": "runtime-does-not-mount-static-l0-l1-or-family-units",
+      "status": "PASS",
+      "lines": [],
+      "evidence": "The current route/runtime scope contains no static build artifact reference and no FamilyUnit node/lowering implementation."
+    }
+  ],
+  "boundary": {
+    "sourceBuildAuthority": "verified",
+    "familyUnitLoweringFixture": "verified as routing-only evidence",
+    "staticL0L1RuntimeMount": "absent at exact anchor",
+    "browserWitness": "not-run",
+    "runtimeStaticParity": "unproven",
+    "ownerAcceptance": "unproven",
+    "masterAdmission": "not-requested"
+  }
+}
