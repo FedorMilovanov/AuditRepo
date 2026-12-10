@@ -11,7 +11,7 @@ incoming     = raw observations/evidence
 working      = temporary synthesis
 verification = package/current checks
 reverify     = significant applicability checks
-MASTER       = only verified necessary work still needing action
+MASTER       = advisory notebook of known work; verify applicability before action
 legacy       = retired searchable reference, never backlog
 ```
 
@@ -54,7 +54,7 @@ Use independent evidence angles proportionate to risk: source, artifact, browser
 A solved or obsolete row may be removed during any convenient cleanup; stale rows do not block delivery.
 
 ```text
-verify → work → verify result → remove from MASTER → legacy if useful
+verify → work → verify result; optional cleanup later → legacy if useful
 ```
 
 When a voluntary consolidation wave is useful:
@@ -70,7 +70,7 @@ Do not create or maintain a second active matrix.
 
 Before Product mutation:
 
-1. choose a current MASTER work unit;
+1. choose authorized useful work from Product, owner direction, MASTER, WORK_QUEUE or research; no prior MASTER entry required;
 2. read relevant evidence/legacy only as context;
 3. inspect current Product HEAD/open PRs/branches;
 4. identify owner and shared/protected files;
@@ -106,7 +106,7 @@ When work becomes current, check actual Product evidence and ownership; MASTER i
 
 ## Do not
 
-- keep closed rows in MASTER for history;
+- treat stale or closed rows as authoritative current Product facts;
 - preserve one symptom per row when one current root explains the class;
 - call every improvement a bug;
 - put unverified wish-list work into MASTER;

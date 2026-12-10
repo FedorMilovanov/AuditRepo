@@ -212,7 +212,7 @@ AuditRepo не обязан переписывать глобальный Produc
 5. один контракт реализован несколькими владельцами;
 6. один общий owner дешевле и надёжнее набора костылей.
 
-После объединения старые symptom rows убираются из MASTER; текущая `SYS-*` строка хранит краткий список absorbed historical IDs и конкретный next check.
+При удобной уборке старые symptom rows можно объединить в `SYS-*` с кратким списком absorbed historical IDs и конкретным next check; исправление не ждёт такой уборки.
 
 ---
 
@@ -306,21 +306,22 @@ MASTER не обязан обновляться после каждого Produc
 - current surface проверена;
 - mechanism понятен;
 - fix слит;
-- regression witness есть;
-- строка удалена из MASTER.
+- regression witness есть.
+
+Обновление или удаление записи MASTER — отдельная необязательная уборка, не критерий закрытия Product finding.
 
 ### Системный finding
 
 - доказан общий mechanism;
 - реализован общий owner/process/contract;
 - репрезентативные manifestations проверены;
-- class-level guard есть;
-- absorbed symptom rows удалены из MASTER;
-- если независимого остатка нет — `SYS-*` строка тоже удаляется.
+- class-level guard есть.
+
+При удобной уборке MASTER можно убрать absorbed symptom rows и `SYS-*` без независимого остатка. Это не условие технического closure.
 
 ### Owner decision
 
-После решения владельца строка либо превращается в конкретную repair lane, либо удаляется как accepted/parked/not-planned.
+После решения владельца работа может начаться в конкретной repair lane либо быть прекращена как accepted/parked/not-planned. Строку можно обновить позднее.
 
 ---
 
