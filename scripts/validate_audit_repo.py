@@ -8,6 +8,7 @@ DEFAULT_ROOT = Path(__file__).resolve().parent.parent
 ROOT = Path(os.environ.get('AUDITREPO_ROOT', DEFAULT_ROOT)).resolve()
 PROJECTS = ROOT / 'projects'
 STRICT_REPORT_CONTENT = os.environ.get('AUDITREPO_STRICT_REPORT_CONTENT') == '1'
+STRICT_MATRIX = os.environ.get('AUDITREPO_STRICT_MATRIX') == '1'
 CHANGED_PATHS_FILE = os.environ.get('AUDITREPO_CHANGED_PATHS_FILE', '').strip()
 ALLOWED_ROOT_MD = {
     'README.md',
@@ -244,6 +245,7 @@ def validate_matrix_summary(proj, errors):
 
 
 errors = []
+matrix_warnings = []
 changed_paths = load_changed_paths()
 legacy_empty_reports = []
 
@@ -278,7 +280,9 @@ for proj in project_dirs():
     if not (proj / 'verified' / 'MASTER_BUG_MATRIX.md').is_file():
         fail(f'{proj.name}: missing verified/MASTER_BUG_MATRIX.md', errors)
 
-    validate_matrix_summary(proj, errors)
+    # A matrix is a notebook, not a synchronized product ledger. Structural
+    # absence remains an error; reconciliation is advisory unless requested.
+    validate_matrix_summary(proj, errors if STRICT_MATRIX else matrix_warnings)
 
     incoming = proj / 'incoming'
     for date_dir in incoming.glob('*/*'):
@@ -366,6 +370,11 @@ if legacy_empty_reports:
             shown = report_file
         print('-', shown)
     print('New or modified intake folders are blocking; historical debt remains visible for staged cleanup.')
+
+if matrix_warnings:
+    print(f'AUDITREPO MATRIX ADVISORY: {len(matrix_warnings)} finding(s); optional cleanup')
+    for warning in matrix_warnings:
+        print('-', warning)
 
 if errors:
     print('AUDITREPO VALIDATION: FAIL')

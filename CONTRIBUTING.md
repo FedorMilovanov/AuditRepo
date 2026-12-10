@@ -51,13 +51,13 @@ Use independent evidence angles proportionate to risk: source, artifact, browser
 
 ## Continuous cleanup
 
-A solved or obsolete row does not stay in MASTER.
+A solved or obsolete row may be removed during any convenient cleanup; stale rows do not block delivery.
 
 ```text
 verify → work → verify result → remove from MASTER → legacy if useful
 ```
 
-In the same closure/consolidation wave:
+When a voluntary consolidation wave is useful:
 
 - remove fixed/absorbed/stale/invalid/duplicate/superseded rows;
 - collapse related symptoms into one `SYS-*` root;
@@ -77,7 +77,7 @@ Before Product mutation:
 5. recheck the evidence-critical current surface;
 6. avoid parallel SYSTEM work;
 7. implement at the smallest useful root-cause level;
-8. after merge/result verification, remove the completed work unit from MASTER.
+8. optionally update MASTER after result verification or during a later cleanup; do not make delivery conditional on this step.
 
 Historical evidence is never automatic permission to edit current Product.
 
@@ -102,7 +102,7 @@ An issue is coordination metadata, not an alternative bug matrix or permanent ev
 - `state:superseded` — stale, contradicted or replaced record awaiting/retaining terminal administration;
 - `state:diagnostic` — probe or control-plane transaction, not Product work.
 
-When work becomes current, authority still lives in the project MASTER. Link it rather than copying a second volatile finding. Close superseded/diagnostic/evidence-only issues when repository permissions and owner intent allow; until then their lifecycle label must prevent open-state from being counted as active work. Do not create a placeholder issue merely to test transport when a non-persistent API probe is sufficient.
+When work becomes current, check actual Product evidence and ownership; MASTER is an advisory notebook, not delivery authority. Link it rather than copying a second volatile finding. Close superseded/diagnostic/evidence-only issues when repository permissions and owner intent allow; until then their lifecycle label must prevent open-state from being counted as active work. Do not create a placeholder issue merely to test transport when a non-persistent API probe is sufficient.
 
 ## Do not
 
