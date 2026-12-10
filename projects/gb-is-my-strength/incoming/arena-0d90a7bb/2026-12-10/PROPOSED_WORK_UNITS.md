@@ -547,3 +547,62 @@ reference, because none exists.
 desktop genealogy idiom (my proposal) or inherit the mobile *map* idiom from references
 03/01 — the repository cannot answer this, only the owner can.
 
+---
+
+## 18. `GBS-GENEALOGY-NO-SCRIPT-FALLBACK` — accessibility gap, suggested P1
+### (found by auditing MapEngine; see `WAVE10.md` §4, `evidence/18` §4)
+
+**Current problem.** `/map/` ships a real no-script fallback
+(`AtlasNoScriptFallback.astro`, 14 noscript blocks) plus a recovery surface. The
+genealogy route ships **neither**: grepping `src/components/rodosloviye/` and
+`src/pages/rodosloviye/` for `noscript` returns nothing. `/rodosloviye/` renders its
+tree client-side, so a reader without JS — or when hydration fails — gets static hero
+anchors and **no list of the 154 certified persons**, while the site promises «все
+детали».
+
+**Proposed action.** Adopt the MapEngine pattern rather than inventing one: a
+server-rendered, accessible list of the certified persons (name, era, role, reference,
+one relation line) inside `<noscript>`, plus an explicit recovery surface for failed
+hydration. Content comes from `publishable/` only, so no raw-corpus data leaks into the
+page.
+
+**Acceptance.** (1) With JS disabled the route lists all 154 certified persons with
+names and at least one navigable relation each. (2) The list is reachable by keyboard
+and by screen reader, and is not `display:none`. (3) Hydration failure shows the same
+content rather than an empty canvas. (4) No raw-corpus person appears. (5) The page
+still passes the existing genealogy contracts.
+
+**Evidence.** `evidence/18` §4. **Owner decision:** none needed; this is a strict
+capability addition and does not change the visual direction.
+
+---
+
+## 19. `SYS-GENEALOGY-ADOPT-MAP-LEVEL-MECHANICS` — cross-engine, suggested P2
+### (the only legitimate transfer; see `WAVE10.md` §§2-4, `evidence/18` §§1-3)
+
+**Current problem.** Genealogy defines "overview" as the fitted initial view and gates
+levels on absolute zoom cuts (`0.30` / `0.70`) under a cap (`0.26`) that makes level 1
+unreachable. MapEngine does the same job with three cheap properties genealogy lacks:
+a level defined as the **ratio** `profile.w / view.w` with thresholds `1.35` / `2.45`;
+a zoom limit expressed as a **multiple of content width** (1.375× world); and a
+per-breakpoint **topology** swap rather than fitting one world into every viewport.
+
+**Proposed action.** Lift these three *mechanics* — not the layout. Genealogy keeps its
+own scene grammar (person card / run glyph / cluster glyph, waves 5-6) and its own
+dagre-based positions; only the level/zoom arithmetic is shared. Document the shared
+rule once so both engines can be checked against it.
+
+**Acceptance.** (1) Levels are defined by a scale ratio, and all three are reachable by
+camera input in both directions. (2) The zoom limit is expressed relative to content,
+so it survives corpus growth. (3) Mobile swaps topology, not a shared fit. (4) A guard
+asserts the genealogy level function is monotone in zoom and that level 0 is reachable
+only via the composition (wave 7 §13). (5) No map layout code is imported into
+genealogy and no genealogy code into maps.
+
+**Explicitly rejected alternatives** (measured, `evidence/18` §2-3): the radial layout
+is rank-free and would place 9 generations equidistant; the exclusive `atlasGroup`
+partition cannot express genealogy's overlapping cluster cover (121 of 143 persons in
+≥2 clusters). Neither may be transplanted.
+
+**Evidence.** `evidence/18` §§1-3, `WAVE10.md` §§2-4.
+
