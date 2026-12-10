@@ -183,7 +183,7 @@ GitHub job-step API на всех трёх exact heads показывает па
 
 ### P2. #738 L1 JSON: статическая геометрия и evidence labels сверены с Product
 
-Сравнил `scene-l1.json` на exact #738 head `4435fb019df4fee1e6ce7da4b4c91c1d61f23908` с текущим Product `layout-l1-tribes-12.json` и publishable relations на `850a1ca…`. Peer package's `originals/layout-l1-tribes-12.json` имеет blob `8207513b9b24cfd62ec1be8a5e82a93758f632b8`, совпадающий с Product blob в source inventory выше. Самостоятельный Python comparator проверил идентификаторы, порядок, стихи, размеры и координаты с явной нормализацией translation: candidate anchor `(0, 636)`, узлы `x=layout.cx`, `y=layout.cy+636`. Результат: **12/12 stable IDs, max coordinate delta 0.0, 0 размеров/order/ref mismatch**.
+Сравнил #738 `scene-l1.json` blob `82bf9698a090d786f19ed9cb327dbcb474ee6733` (он присутствует в inspected snapshot `4435fb019df4fee1e6ce7da4b4c91c1d61f23908` и не менялся на последующих heads `c330e5a…` и `2b2cfb4…`) с Product `layout-l1-tribes-12.json` и publishable relations на `850a1ca…`. Peer package's `originals/layout-l1-tribes-12.json` имеет blob `8207513b9b24cfd62ec1be8a5e82a93758f632b8`, совпадающий с Product blob в source inventory выше. Самостоятельный Python comparator проверил идентификаторы, порядок, стихи, размеры и координаты с явной нормализацией translation: candidate anchor `(0, 636)`, узлы `x=layout.cx`, `y=layout.cy+636`. Результат: **12/12 stable IDs, max coordinate delta 0.0, 0 размеров/order/ref mismatch**.
 
 Независимо пересчитал status fields candidate scene из Product relations: 12/12 Jacob→son parent edges совпали; один отец (Иуда) `editorially-reviewed`, 11 `relation-level-review-pending`; материнский слой — 8 `editorially-reviewed`, 4 `not-certified`, без новых Product relation edges. Отдельные `motherLabels` действительно отдают Валлу/Зелфу слою `scripture-text` / `italic-unlinked` с примечанием «не ребро графа», тогда как Лия/Рахиль отмечены `certified-relation`.
 
@@ -191,13 +191,21 @@ GitHub job-step API на всех трёх exact heads показывает па
 
 ### P3. #738 L0 JSON: карточки, admitted-проекции и «веера» сверены с Product
 
-На точном актуальном #738 head `c330e5a666a9e81d2679d0c27d68cd15f1e3a5a5` независимо сравнил `evidence/scene-l0.json` (blob `8a428e3d82641709a00f37ece2d44aa9f313fa7d`) с Product `layout-l0.json` (blob `ab042205784cc9f732c243e65fc50501e948798e`), `groups.json` (`4c03c44e2ed98632874ef01190cfb542c91bbd93`) и publishable persons/relations на `850a1ca…`. Сцену прочитал как JSON и Python-пересчётом сопоставил источник по ID, а не по имени.
+На #738 snapshot `c330e5a666a9e81d2679d0c27d68cd15f1e3a5a5` независимо сравнил `evidence/scene-l0.json` (blob `8a428e3d82641709a00f37ece2d44aa9f313fa7d`) с Product `layout-l0.json` (blob `ab042205784cc9f732c243e65fc50501e948798e`), `groups.json` (`4c03c44e2ed98632874ef01190cfb542c91bbd93`) и publishable persons/relations на `850a1ca…`. Проверил через API, что этот L0 blob, L1 blob и GOLD bibliography blob остались теми же на более позднем и latest на момент проверки #738 head `2b2cfb411a63081ffdd45c8a0510dd6630f22cb8`. Сцену прочитал как JSON и Python-пересчётом сопоставил источник по ID, а не по имени.
 
 - **24/24 карточки** совпадают с Product build-layout по ID, типу, label и координатам/размерам: 10 spine anchors и 14 `mega` clusters (`cluster--<id>` в Product layout). Никакая новая геометрия L0 или изменение Product layout этим specimen не вводится.
 - Пересчёт `admitted(group) = groups[group].members ∩ publishable person IDs` даёт **355 membership pairs**. Во всех 14 scene clusters совпадают точные ID-множества, `corpus` raw count, `admitted` intersection count, `empty` flag и badge. `fanCurves` содержит ровно эти 355 уникальных `(cluster, member)` пар — ни пропуска, ни лишней пары; конечные координаты каждой кривой совпадают с координатами её member с точностью сериализации до 0.1 единицы (максимальный остаток по оси 0.0498).
 - Отдельный `proposed-women-figures` содержит ровно 8 женщин-источников publishable mother relations, которые отсутствуют в union draft-clusters; все 8 ID и русские подписи сверены с persons source. В JSON группа помечена **`proposed`** и требует решения редакции/владельца: это не часть Product `groups.json`, не certified cluster и не новое родство.
 
 Вывод ограничен **статической согласованностью данных и карточной геометрии** #738 с Product snapshot. Проверка не исполняла SVG-кривые в браузере и не удостоверяет hit-testing по fan, доступность, визуальное качество, производительность или принятие предложенной группы.
+
+### P4. TimeNets: подтверждены библиографические данные; обнаружено несовпадение byline
+
+Сверил цитату из #738 с first-party каталогом UW Interactive Data Lab на exact GitHub commit `76539633f3aa04e2e11bf1e5131a47778c73358b`: [`static/papers/timenets.json`](https://github.com/uwdata/uwdata.github.io/blob/76539633f3aa04e2e11bf1e5131a47778c73358b/static/papers/timenets.json), blob `4e497bbdd78c0d5a77e6edfde48f926a98799e9c`. Он идентифицирует *Tracing Genealogical Data with TimeNets*, AVI 2010, pp. 241–248, DOI `10.1145/1842993.1843035`, byline **Nam Wook Kim, Stuart K. Card, Jeffrey Heer** и указывает внешний PDF URL. Отдельно сверил вторичную GitHub-копию BibTeX-записей, README которой описывает сбор из ACM Digital Library: [`avi-2010.bib`](https://github.com/boudinfl/acm-cr/blob/0e65d68f5caae0eb902f4a3881575fd37fdb53e8/data/acm-dl/avi/avi-2010.bib#L582-L597), blob `b6be7ccf7c6135722593e980f54881aa0a23bb0a`; она совпадает по title, DOI, venue, страницам и авторам. Это лишь вторичное подтверждение библиографии, не publisher-hosted PDF.
+
+В [#738 `gold-research-sources-2026-12-10.md`](https://github.com/FedorMilovanov/AuditRepo/blob/c330e5a666a9e81d2679d0c27d68cd15f1e3a5a5/projects/gb-is-my-strength/incoming/arena-bf3d809e/2026-12-10/artifacts/gold-research-sources-2026-12-10.md) (file blob `2ac5ab3d6ea80fb3b8ae75fc4034c3f51a97d0cd`, unchanged at latest checked #738 head `2b2cfb4…`) эта же title/PDF citation приписана **Brehmer, Lee, Haber, Karr, Bach, Munzner**. Это bibliographic mismatch с first-party lab catalogue и сверенным BibTeX mirror; в этом отчёте правильный byline указан выше. Это не доказывает, откуда были взяты проценты или p-values из peer note, и не опровергает их само по себе.
+
+PDF живёт на внешнем host вне доступного здесь перечня; я его не загружал. Поэтому sample/task counts, timings, p-values и выводы исследования остаются **непроверенными в этой сессии / peer-reported**. Метаданные подтверждены; empirical findings и перенос на Product — нет. #738 не менял.
 
 ### G1. Mapbox label placement: механизм подтверждён source, не Product acceptance
 
@@ -218,7 +226,7 @@ GitHub job-step API на всех трёх exact heads показывает па
 
 ### Непроверенные GOLD claims остаются HOLD
 
-В этой сессии не загружались PDF/arXiv/внешние DOI sources из #736–#739, включая narrow-drawing paper, TimeNets/graph-layout performance literature и Scientific Reports retraction note. Их цитаты и численные выводы остаются peer-reported для этой перепроверки; я не выдаю их за независимо подтверждённые первоисточники. GitHub-hosted Mapbox/QGIS material выше проверен отдельно и не переносит acceptance на Product.
+Первичные PDF/arXiv/внешние DOI sources из #736–#739 в этой сессии не загружались. Узкое исключение: для TimeNets отдельно проверены только библиографические метаданные через first-party UW IDL GitHub record и ACM bibliography mirror (P4); PDF, авторские таблицы/числа и эмпирические результаты не проверены. Поэтому narrow-drawing paper, TimeNets empirical claims, graph-layout/performance literature и Scientific Reports retraction note остаются `HOLD` / peer-reported, а найденная ошибка byline не используется для вывода о самих результатах. GitHub-hosted Mapbox/QGIS material выше проверен отдельно и не переносит acceptance на Product.
 
 ## Ограничения доказательства
 
