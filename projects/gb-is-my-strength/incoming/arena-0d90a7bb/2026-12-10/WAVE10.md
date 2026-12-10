@@ -38,7 +38,7 @@ assuming.
 | property | MapEngine | GenealogyEngine |
 |---|---|---|
 | "overview" direction | reached by zooming **out**; limit = **1.375×** world width | the fitted **initial** view; `OVERVIEW_MAX_ZOOM 0.26` < level-1 threshold 0.30 |
-| level count reachable | **3** (`scale < 1.35 / 2.45`) | effectively **1** (level 0 only, waves 1/7) |
+| level count reachable | **3** (`scale < 1.35 / 2.45`) | **3** — `MAX_ZOOM 3` and `getDetailLevel` 0.30/0.70 bands are both reachable *by zooming*; the defect is that the **initial fit lands at L0** (`zoom 0.048–0.0531 < 0.30`) and that L0 is capped at `OVERVIEW_MAX_ZOOM 0.26` |
 | level definition | ratio of world to view width | absolute zoom cut |
 | mobile | media query swaps **layout topology** (radial → 2-column grid) | one world fitted into both; 27 rows at 390 px |
 | anchors/centres | all group centres inside the world (8/8, 12/12) | anchors discarded by a collision box scaled `1/zoom` |
@@ -130,3 +130,22 @@ that states which of the 17 proposed units are ready, which are blocked on an ow
 decision, and which were disproved, so the MASTER integrator does not have to read nine
 wave documents to find out. That is the deliverable the package is missing, and it is
 the one that makes the research usable.
+
+## 9. Correction (owner note, 2026-12-10) — retracted claim
+
+The MAX ATLAS review corrected a sentence I had carried from wave 7 into §2 of this
+wave: I wrote that genealogy's reachable level count is "effectively 1". **That is wrong
+and I withdraw it.** At the pinned Product source `GenealogyTree` permits zoom up to
+`MAX_ZOOM = 3`, so a user can zoom past 0.30 and 0.70 and reach levels 1 and 2; the
+level structure is reachable. What is defective is narrower and still exact:
+
+- the **initial fit** lands at `zoom ≈ 0.048–0.0531`, below the 0.30 L0/L1 threshold, so
+  the first thing a user sees is L0;
+- L0 is then capped by `OVERVIEW_MAX_ZOOM = 0.26`, which sits **below** that same 0.30
+  threshold, so the "Обзор" state cannot be scrolled out of L0 without the user acting.
+
+So the defect is **the fit and the cap disagree with the level bands**, not a missing
+level. §2's comparison column above is corrected accordingly, and the claim is not used
+anywhere else in this package as a *reachability* difference. `WAVE7.md`'s "cliff" framing
+(5 persons at 0.05 → 72 at 0.30) is unaffected: it describes what the camera shows, not
+what the zoom permits.

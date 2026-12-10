@@ -46,6 +46,9 @@
 | `CHECKPOINT-MAX-ATLAS.md` | Identification + full inventory checkpoint for the MAX ATLAS review: remote read-back, PR list, honest grading of retracted/refined claims, self-assessment with evidence, recommended role |
 | `WAVE10.md` | Tenth wave: MapEngine audited — my "genealogy inherited these pathologies" hypothesis is falsified; the legitimate transfer is mechanics only; genealogy ships no no-script fallback |
 | `evidence/18` | MapEngine constants, level/zoom comparison table, rank-free and exclusive-grouping negative controls, and the mobile map reference cross-check |
+| `WAVE11.md` | Eleventh wave: the measurements become a module — `scene-layout.mjs`, 21 passing assertions, the corrected level algebra, and one of my own claims falsified by its own negative control |
+| `artifacts/scene-layout/` | Pure, typed, dependency-free layout functions (L0/L1, camera, SVG). No DOM, no engine, deterministic |
+| `evidence/19` | Full run of that module over the certified corpus plus five deliberately broken inputs |
 
 Reproduction is deterministic: the harness reads only `data/genealogy/v2/publishable/{persons,relations}.json` at the anchor above and re-implements the shipped `layout.ts` parameters. See `artifacts/README.md`.
 

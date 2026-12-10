@@ -1,0 +1,152 @@
+# WAVE 11 — the measurements become functions: `scene-layout.mjs`
+
+Owner assignment: *«преврати доказанные geometry findings в чистые типизированные scene-layout
+функции L0/L1 … input canonical IDs/statuses, output positions/bounds/paths with no DOM or
+engine dependency»*, plus the correction that initial-fit ≠ reachable zoom.
+
+Both are done. This wave is a module, not a report; the report exists only to say what the
+module proves and what it refuses to claim.
+
+## 1. What shipped
+
+`artifacts/scene-layout/`
+
+| file | what it is |
+|---|---|
+| `scene-layout.mjs` | 620 lines, zero imports, zero dependencies. Eight exported functions. |
+| `scene-layout.d.ts` | hand-kept declarations; `Person`, `Scene`, `Layout`, `Element`, `Box` |
+| `scene-layout.test.mjs` | **21 assertions**, `node:test`, no install step. All pass. |
+| `run-scene-layout.mjs` | runs the module on the certified corpus + five broken inputs, writes `evidence/19` |
+
+Exported surface:
+
+```
+buildScene(persons, relations, clusters, anchors) -> Scene     validated, ranked
+levelFor(zoom) -> 0|1|2                                        the three bands
+fitToLevel(world, viewport, {level}) -> {zoom,x,y,level}       cap derived from the band
+topologyFor(viewport) -> 'wide'|'column'                       breakpoint, not a constant
+rankColumns(scene) -> positions/bounds/rows/aspect             layering
+layoutLineage(scene, ids) -> compacted column                  a lineage's own frame
+layoutOverview(scene) -> Layout                                 L0 composition
+layoutGroup(scene, {focus,spine}) -> pos/path/bounds            L1 expansion
+visibleAt / cameraCurve                                        visibility as a property
+layoutToSvg(layout) -> string                                  renderer-optional output
+```
+
+No DOM, no React, no xyflow, no engine, no clock, no randomness, no file reads. Verified by a
+test that greps the source for `Date.now|Math.random|performance.now` and by two builds
+producing identical boxes.
+
+## 2. Run it
+
+```bash
+git clone --filter=blob:none --depth 50 https://github.com/FedorMilovanov/gb-is-my-strength.git gb
+node --test  artifacts/scene-layout/scene-layout.test.mjs   gb     # 21 pass
+node         artifacts/scene-layout/run-scene-layout.mjs    gb .   # writes evidence/19 + SVG
+```
+
+## 3. What it measured on the certified corpus
+
+Identical to waves 1–10 where it overlaps, which is the point — the numbers are now
+reproducible from a function instead of from a wave document.
+
+```
+persons 154 · relations 181 (parent 170 · legal-parent 1 · spouse 10)
+rows 75 · roots 6 · max rank 74 · world 840 × 6512 u · aspect 0.129
+clusters 14 · navigation-eligible 10 · coverage 92.9 % (11 of 154 outside every cluster)
+empty: ishmaelites, return-from-exile, lords-relatives, disciples-apostles
+Matthew lineage: 42 members, bbox 0 × 3608, aspect 0.000
+L0: 27 elements (anchor 9 · run 4 · cluster 5 · orphan 9), claims 154/154 exactly once
+```
+
+Cluster resolution per cluster, declared → certified:
+
+```
+antediluvian-patriarchs 25→14   nations-of-noah 63→25   abraham-descendants 764→102
+ishmaelites 19→0   esau-edom 17→1   tribes-12 12→12   levites 266→10   priests 61→3
+house-of-david 173→70   return-from-exile 583→0   matthew-1 42→42   luke-3 76→76
+lords-relatives 4→0   disciples-apostles 14→0
+```
+
+## 4. Three defects the module found in itself (kept, not polished away)
+
+A module that only confirms prior waves is a very expensive transcription. These three came
+out of looking at its own output:
+
+1. **The overview wasted 80 % of the canvas.** First geometry put every element on
+   `x = 0…n` packed left. Legible as a document, not as a map. Fixed with a spine column and
+   clusters fanned to the right; the render is now one tall spine with straight edges.
+2. **Five unrelated women read as the origin of the dynasty.** Вирсавия, Ева, Раав, Руфь,
+   Фамарь have no admitted parents, so longest-path rank gives them generation 0 — the same
+   row as Adam. Fixed *without touching `rank`*: a separate `displayRank` lets a parentless
+   spouse adopt their partner's generation, to a fixpoint. `rank` stays untouched, so the
+   75-row proof cannot move, and a test asserts exactly that.
+3. **A cluster door promised more than the room holds.** «12 колен Израиля» drawn with 10
+   members would navigate to 12. The glyph now carries `navigationCount` and `shownCount`,
+   and the label states both when they differ (`Левиты 1/10`).
+
+## 5. One claim of mine that the module falsified
+
+I expected the shipped collision rule (`width = 144 × 1/zoom`) to make visibility
+**non-monotone**. Transcription says otherwise: the box grows as zoom falls, so a zoom-out
+*removes* candidates — monotone in the same direction as the rule I wrote.
+
+**I withdraw the "non-monotone" characterisation of the shipped projection.** What the
+transcription does show is a cliff at each band edge (0.26 → 0.3: 6 → 38; 0.69 → 0.7:
+75 → 154) and that at the fitted overview zoom almost nothing survives the collision box. The
+defect is the **fit**, not the ordering. `WAVE10.md` §9 carries the neighbouring retraction
+(reachable level count); both are the same mistake in the same direction — attributing a
+symptom to the mechanism I happened to be looking at.
+
+Model caveat, stated because it bounds §5: these counts come from a source transcription, not
+from a running browser. Wave 7 measured the real curve (0.05→5, 0.26→27, 0.30→72, 0.70→154);
+the shape agrees, the numbers do not, because this model has no dagre positions and no xyflow
+transform. The module is a *specification of intent*, not a witness of the shipped render.
+
+## 6. The corrected level contract
+
+The owner's note is implemented as arithmetic rather than prose:
+
+```js
+fitToLevel(world, viewport, {level: 0}) // zoom clamped into [MIN, 0.30)
+fitToLevel(world, viewport, {level: 1}) // [0.30, 0.70)
+fitToLevel(world, viewport, {level: 2}) // [0.70, MAX]
+// postcondition, asserted in the test suite: result.level === requested level
+```
+
+At 1600×1000 the certified world fits at **0.1437** for L0 (a genuine fit, `clamped: 'fit'`),
+and the L1/L2 fits are band-clamped at exactly 0.30 / 0.70. So the cap no longer contradicts
+the band: it is *derived* from it. `OVERVIEW_MAX_ZOOM = 0.26` is retained as a **parameter**
+for reproducing shipped behaviour, and a test asserts the inequality `0.26 < 0.30` with the
+comment *"this inequality IS the wave-7 defect; if it ever becomes false, the defect is gone"*.
+
+## 7. What this module deliberately does not do
+
+- **No aesthetics.** It places boxes and text; it does not claim beauty, hierarchy or polish.
+  The renders show composition, not a design.
+- **No browser behaviour.** No pan/zoom handlers, no gestures, no animation easing. #739
+  consumes `path` and `bounds`; #742 consumes `Layout`.
+- **No product writes.** Input is the pinned Product data, read-only.
+- **No new registry.** One module, one test file, one evidence file. No matrix.
+- **No numbers frozen as a contract.** The fixtures used are the current 154/181, the Jacob
+  12/12 case, the 4 empty clusters and the 11 outside — all passed in at call time, none
+  hard-coded into the module.
+
+## 8. Handoff
+
+- **#742 renderer** consumes `Layout` (`elements[].box`, `kind`, `ids`, `label`) and
+  `layoutToSvg` as the reference raster.
+- **#739 motion** consumes `layoutGroup().path` (ordered canonical ids, ranks increasing) and
+  `fitToLevel` for the camera; both are pure, so a transition can be tested without a browser.
+- **TACTILE #2520**: exact SHA, paths and the test command are in the PR comment on this
+  commit, not "in this repo somewhere".
+- **Browser witness still absent.** If `ce1a1eed` or ASTROLABE can run Playwright, the one
+  thing worth measuring is whether `fitGenealogyView`'s real output matches `fitToLevel(world,
+  viewport, {level:0})` — that single comparison closes the transcription caveat in §5.
+
+## 9. Renders
+
+- `renders/scene-layout-l0.png` / `.svg` — the 27-element composition over 154 certified persons.
+- `renders/scene-layout-lineage-column.png` / `.svg` — the Matthew lineage, aspect 0.000.
+
+Both are generated by `layoutToSvg`, rasterised with resvg at 1100 px / 300 px.
