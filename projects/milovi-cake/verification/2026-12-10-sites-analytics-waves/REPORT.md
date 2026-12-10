@@ -78,26 +78,34 @@ Installed a shared calendar selector in local %LOCALAPPDATA%\\SitesAnalytics:
 
 Full local Sites Analytics unittest discovery passed **48/48 tests across six test modules**, including the seven calendar regression cases (midnight, deadline, early attempt/failure, missing/corrupt state and year boundary). All five project readers (cake, school, poet, gb, youtube) passed; daily_run.py --check passed against the current fresh report. Original local source files are backed up under backups/schedule-calendar-20261210T034918Z. This is the complete local SitesAnalytics suite, not a full Product-repository QA run. No Product source files were changed. The same fresh combined Yandex report shows Metrika counter 92195831 (Maps) returned HTTP 200 for both current and previous windows with sampled=false; the previously observed HTTP 400 is resolved. No private counter totals are copied here. The Google Analytics Admin API accountSummaries inventory exposes only two GA4 properties in the currently authorized Google account: Milovi Cake and The Legendary Poet. The collector queries only those two. Search Console data is present for School and GB, but their GA4 fields are unavailable—not zero. To include their GA4 metrics, authorize the Google account that owns those properties or explicitly confirm that no GA4 properties exist; no property was created and no access permissions were changed. YouTube Analytics data is present.
 
-## 5. GB — #2517 remains with canonical SYSTEM owner
+## 5. GB — #2517 remains an unassigned owner-decision handoff
 
-Read-only main revalidation at 5502cfdcfd73f3bc1a2d21d02a46d8ab0a77c8f4 found:
+Fresh read-only revalidation at current main **5502cfdcfd73f3bc1a2d21d02a46d8ab0a77c8f4** confirms no main movement since W25 (zero ahead/behind from the recorded SHA). Issue [#2517](https://github.com/FedorMilovanov/gb-is-my-strength/issues/2517) remains **open with no GitHub assignee**; its body explicitly reserves implementation for the existing SYSTEM MAX / canonical analytics owner. The open-PR inventory contains no analytics implementation PR. Source facts remain:
 - src/layouts/BaseLayout.astro still contains legacy Metrika 108353327 inside includeLegacyRuntime, including its noscript image;
 - src/components/karty/_shared/MapPageShell.astro remains a standalone shell with no analytics mount;
-- /karty/index.astro and /karty/avraam/index.astro are independent native documents without a Metrika mount;
-- no open analytics implementation PR was present in the open-PR inventory.
+- /karty/index.astro and /karty/avraam/index.astro are independent native documents without a Metrika mount.
 
-This confirms the known route/layout gap in source. It does not settle the intended counter policy or prove a fresh production beacon/receipt. #2484 is a separate transport-only smoke issue and explicitly prohibits product analytics edits. No competing branch or Product source change was created. Canonical SYSTEM MAX must confirm counter and consent/Webvisor policy and own one coordinated implementation.
+This confirms the known route/layout gap in source. It does not settle the intended counter policy or prove a fresh production beacon/receipt. #2484 remains a separate transport-only smoke issue and explicitly prohibits product analytics edits. No competing branch or Product source change was created. The canonical owner still needs to confirm counter identity, consent/Webvisor policy and then own one coordinated implementation plus exact route-matrix and natural receipt proof.
 
-## 6. The Legendary Poet — #633/#653 are not merge-ready
+## 6. The Legendary Poet — Fet-first integration still held, but the visual root-cause candidate has materially improved
 
-Current TLP main is 94c8d4fdce61ad9954e7cff2fccc32d0faf94f5f.
+Current TLP main remains **94c8d4fdce61ad9954e7cff2fccc32d0faf94f5f**.
 
-- PR #633 head 92b23a3e still contains the author static-body implementation absent from current main (scripts/prerender-og.mjs and scripts/validate-seo-output.mjs differ; scripts/lib/poet-static-document.tsx is absent from main). The needed first-response correction is therefore not yet integrated.
-- #633 is materially divergent: relative to current main, main has 16 commits not in #633 and #633 has 42 commits not in main. mergeable=false.
-- Its last exact-head CI failed build output validation at 293.1 KiB versus a 293.0 KiB budget (100 bytes over); merge certification also failed because exact-head browser QA failed and the Hall offline workflow was cancelled.
-- PR #653 head ca6d2cd5 previously had all 18 workflows green, but current main has 3 commits not in that candidate and the candidate is 77 commits behind current main. Old green checks cannot certify a new merge.
+**PR #653 — current Fet release candidate**
+- Current exact HEAD: **d42ab64f793a9f765d9b1e52118a845351972487**, based on current main (86 commits ahead / 0 behind; GitHub mergeable=true), but the PR remains **Draft**.
+- This head removes the persistent full-screen `.noise-bg` element from the static `index.html`, removes its CSS rules and deletes `public/shell-grain.png`. The updated `qa/shell-noise-singleton.spec.mjs` asserts that no noise overlay exists before boot, after hydration or after SPA navigation.
+- The new iPhone-WebKit music paint gate keeps original cold-load and after-scroll/reload screenshots and checks: zero nonopaque pixels across the screenshot, no uniform historical overlay rectangle, historical tile grayStd below 10, and actual painted ink in both the prefix and suffix of the “Музыкальные публикации” heading. It also checks that the noise DOM node is absent. This is a materially stronger root-cause intervention than the prior raster substitution.
+- Exact-head workflow snapshot: **4 success, 13 queued, 1 skipped** (Pages deployment skipped because Draft). Successful: Hall greybox tooling, Content Model Contract, Articles Catalog Acceptance and Simonov publication source gate. The remaining browser, build, merge-certification, route and brand gates are not yet green. No visual acceptance or production release is claimed.
+- The latest 12-commit delta from the prior ca6d2cd5 candidate also adds extensive WebKit/poet-status evidence and removes the shell-grain asset. The previous ca6d2cd5 visual HOLD is not automatically transferred as a failure, but neither is it closed until the new exact-head screenshots and gates pass.
 
-No rebase, merge or parallel TLP content branch was attempted in this analytics lane. One canonical TLP owner must reconcile the static-body change with current main and active publication branches, then run fresh exact-head checks and live first-response verification.
+**PR #633 — canonical SEO / author static-body lane**
+- Current HEAD **92b23a3e92e1f8ab781f0c126010975bd7bf8f12**, base still points to stale main SHA **9dae181af435900dfae770ddecf5edc67282364e**. Against current main it is **42 commits ahead / 16 behind**, 46 changed paths, and GitHub reports mergeable=false. It remains Draft.
+- The author first-response implementation is already present in this PR branch: `scripts/prerender-og.mjs` calls `renderAuthorStaticBody`; `scripts/lib/poet-static-document.tsx` emits the rights-safe author body; `scripts/validate-seo-output.mjs` asserts static H1, biography, poem-title index and original memory-photo assets, while prohibiting unapproved full poem bodies. This is not yet integrated into main.
+- The PR description is stale/contradictory: it still describes metadata-only author bodies and lists an obsolete #653 head/main snapshot. Reconcile that description after the Fet release lane settles; do not treat its old candidate `d8247bcb` as the current HEAD.
+- Exact #633 HEAD checks: CI failed the CSS budget at **300,174 bytes vs 300,000** (174 bytes over); all five Manual Browser QA jobs failed at their production-build step for the same budget, not at their browser assertions. Merge certification consequently failed on the browser and Hall offline waiters; the Hall offline job was cancelled. Other source/content/route/brand gates passed. No timeout or budget relaxation is justified.
+- Current changed-path overlap between #633 and #653 is **five files**: `index.html`, `package.json`, `public/discovery-manifest.json`, `public/sitemap.xml`, and `src/pages/PoetDetailPage.tsx`. Recompute after #653 merges; preserve the W10 115-ID registry and Fet release artifacts. The #633 body’s previous four-path overlap list is stale.
+
+No rebase, merge, production deployment or IndexNow POST was attempted in this analytics lane. Preserve the owner-selected Fet-first order: complete #653 exact-head visual/CI acceptance and its authorized release sequence first; then reconcile the existing #633 branch onto the resulting main, regenerate sitemap/manifest/feed through native generators, refresh the IndexNow seed from the verified post-deploy checkpoint, and rerun full exact-head certification.
 
 ## 7. Cost, privacy and limits
 
