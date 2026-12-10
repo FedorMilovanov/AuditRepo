@@ -20,6 +20,8 @@
 | [`evidence/product-state-2026-12-10.txt`](evidence/product-state-2026-12-10.txt) | Readback: Product main, blob SHA, состояние PR #2519 / ветки G09 / W45-SHA, открытые лейны |
 | [`evidence/bundle-sizes-2026-12-10.txt`](evidence/bundle-sizes-2026-12-10.txt) | Вес (raw/gzip) и лицензии Dagre/ELK/label-placer/d3-pedigree-tree/mlgd |
 | [`evidence/claims-crosscheck-2026-12-10.txt`](evidence/claims-crosscheck-2026-12-10.txt) | Независимая перепроверка утверждений AuditRepo PR #734 |
+| [`evidence/map-label-audit-2026-12-10.txt`](evidence/map-label-audit-2026-12-10.txt) | Волна 2: запуск собственного `atlas-label-audit.js` Product на 11 маршрутах main — 43 marker-пары, label↔label=0, `--gate` exit 1 и не в CI |
+| [`evidence/visual-ab-2026-12-10.txt`](evidence/visual-ab-2026-12-10.txt) | Волна 2: VISUAL A/B — REF04/06/09 ↔ статические артефакты main (метод, SHAs, наблюдения, границы; C-side не создавался) |
 
 **Короткий итог:** на текущем допущенном масштабе (154 персоны) ELK не даёт
 доказанного выигрыша качества Dagre и стоит ×27.6 в бандле → замена сейчас не
@@ -29,3 +31,8 @@
 контракт канонического порядка. Архивный блокер G09 сужен до решения о
 назначении writer: PR #2519 merged `87d00bc9`, ветка удалена, W45-объекты
 достижимы по SHA и их родословная верифицирована.
+
+**Волна 2:** собственный офлайн-аудит Product на 11 маршрутах main дал 43
+marker-пары (label↔label = 0), `--gate` падает и не в CI; VISUAL A/B сопоставил
+референсы 04/06/09 со статическими артефактами main (радиальный веер ref06
+уже достигаем статикой; runtime-скриншот — отдельная волна).
