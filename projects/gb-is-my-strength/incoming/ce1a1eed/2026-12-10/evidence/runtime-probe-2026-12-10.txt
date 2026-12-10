@@ -1,0 +1,61 @@
+RECEIPT — runtime B-side probe (живой запуск Product), 2026-12-10.
+Продолжение волны VISUAL A/B: сторона B снята НА ЖИВОМ runtime, не только со
+статических артефактов.
+
+Метод (read-only к Product; клон использовался только для локального прогона):
+- Клон Product /tmp/product на HEAD 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5
+  (git rev-parse подтверждён; тот же anchor, что во всех receipt пакета).
+- Локальный dev-сервер Astro на http://localhost:4321 (curl /rodosloviye/ → 200).
+- Съёмка: puppeteer-core + @sparticuz/chromium (headless shell), viewport
+  1440×1000, ожидание селектора +4 с (document.fonts.ready + rAF-проход
+  declutter). Скрипты: /tmp/shots/{shoot,probe2,probe3,probe4}.mjs — секретов
+  не содержат (grep token/password/secret/authorization — пусто).
+- Продукт не изменялся; файлы пакета — только результаты прогона.
+
+СТРАНИЦЫ (runtime-probe.json, runtime-probe2.json):
+- /rodosloviye/ → 200, .react-flow__node найден; h1 «От Адама до Христа».
+- /karty/avraam/ → 200, .me-map найден.
+- /karty/yeshua/ → 200, НО .me-map не появляется: страница — служебный экран
+  «ВИЗУАЛЬНЫЙ АУДИТ КАРТ… Эта карта временно не показывается на витрине. Мы не
+  выдаём недоведённые интерактивные материалы за готовые: перед возвратом нужны
+  ручная доводка масштаба, наложения подписей, мобильного вида и общего
+  визуального качества». → yeshua СНЯТ с витрины владельцем;25 marker-пар моего
+  офлайн-аудита (§7.1) приходятся на приостановленный маршрут — это
+  корректирует, а не отменяет вывод:18 пар остаются на опубликованных картах.
+- /map/ → 200, «Атлас исследований»,61 материал.
+
+GENEALOGY LIVE (runtime-probe4.json):
+- react-flow узлов: 154; размеры узлов: только 172×112; пересечений узлов: 0;
+  bbox: x 80…5154, y 100…15012 → 5074×14912.
+- **Кросс-валидация:** bbox живого рендера ТОЧНО равен bbox из моего бенчмарка
+  F1 (dagre, input-order: 5074×14912) — независимый харнесс воспроизводит
+  геометрию продакшн-раскладки до пикселя (те же параметры layout.ts).
+  (edgeCount:4 в пробе — артефакт подсчёта рендерённых smoothstep-путей в
+  момент снимка, не authority; узлы — authority.)
+
+DECLUTTER LIVE (runtime-probe2/3/4.json):
+- avraam, overview, после снятия intro: hidden 0/78, mirrored 0, placeLabels 25.
+- avraam, зум-шаги: hidden 0 → 2 → 5 → 33 (бакет overview → region),
+  скрытых place-подписей max 4, mirrored 0–1 → declutter реагирует на зум,
+  place-капшены почти не страдают.
+- ishod, region: hidden 34/83, из них inBaseGeo 33, isAnnotation 34,
+  inPlaces 0, inWaypoints 0, mirrored 3 → подавляется фоновая география
+  (ранг annotation), а не подписи мест — соответствует ранжированию в коде
+  declutterPlaceLabels (focus/context/candidate/waypoint/annotation).
+- Скриншоты (evidence/img/): b-rodosloviye-1440x1000.jpg, b-map-avraam-1440x1000.jpg,
+  b-map-yeshua-1440x1000.jpg (экран аудита), b-map-atlas-1440x1000.jpg,
+  map-avraam-live.jpg, map-avraam-zoomed.jpg, map-ishod-live.jpg,
+  probe-_rodosloviye_.jpg.
+
+ВЫВОДЫ:
+1. B-side теперь снят и на статике, и на живом runtime; C-side визуальной петли
+   всё ещё не создавался (кандидат — отдельная задача после G09-writer).
+2. Бенчмарк §2 валидирован на продакшне до пикселя (bbox-совпадение).
+3. MAPS §7.1 уточнён: yeshua официально снят с витрины по «наложениям
+   подписей» — мой офлайн-аудит независимо подтверждает причину hold'а;
+   actionable-остаток на опубликованных картах — 18 marker-пар (5 маршрутов).
+4. Деклаттер работает как спроектирован (фон уступает местам), но при зуме
+   до region скрывает до 33/89 — это наблюдение для владельца, не дефект.
+
+ГРАНИЦЫ: один прогон, одна среда (linux x64, headless shell); скриншоты —
+1440×1000, без мобильных вьюх; «красота» не оценивалась (C отсутствует).

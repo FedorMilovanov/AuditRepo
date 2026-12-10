@@ -22,6 +22,7 @@
 | [`evidence/claims-crosscheck-2026-12-10.txt`](evidence/claims-crosscheck-2026-12-10.txt) | Независимая перепроверка утверждений AuditRepo PR #734 |
 | [`evidence/map-label-audit-2026-12-10.txt`](evidence/map-label-audit-2026-12-10.txt) | Волна 2: запуск собственного `atlas-label-audit.js` Product на 11 маршрутах main — 43 marker-пары, label↔label=0, `--gate` exit 1 и не в CI |
 | [`evidence/visual-ab-2026-12-10.txt`](evidence/visual-ab-2026-12-10.txt) | Волна 2: VISUAL A/B — REF04/06/09 ↔ статические артефакты main (метод, SHAs, наблюдения, границы; C-side не создавался) |
+| [`evidence/runtime-probe-2026-12-10.txt`](evidence/runtime-probe-2026-12-10.txt) + [`evidence/img/`](evidence/img/) | Волна 3: живой Product (клон @850a1ca4, headless-браузер): bbox рендера = бенчмарк до пикселя, деклаттер в бою, yeshua — официальный visual-audit hold, 8 скриншотов 1440×1000 |
 
 **Короткий итог:** на текущем допущенном масштабе (154 персоны) ELK не даёт
 доказанного выигрыша качества Dagre и стоит ×27.6 в бандле → замена сейчас не
@@ -35,4 +36,9 @@
 **Волна 2:** собственный офлайн-аудит Product на 11 маршрутах main дал 43
 marker-пары (label↔label = 0), `--gate` падает и не в CI; VISUAL A/B сопоставил
 референсы 04/06/09 со статическими артефактами main (радиальный веер ref06
-уже достигаем статикой; runtime-скриншот — отдельная волна).
+уже достигаем статикой).
+
+**Волна 3:** живой Product снят headless-браузером: bbox рендера /rodosloviye/
+совпал с бенчмарком до пикселя (5074×14912), деклаттер проверен в бою
+(фон уступает местам), yeshua подтверждён как официальный visual-audit hold;
+8 скриншотов в `evidence/img/`.
