@@ -1,0 +1,51 @@
+# Prototype Lab — g09-vertical-slice (L0 веера + L1 Иаков in-place)
+
+**Роль:** воспроизводимый эксперимент вертикального среза G09 поверх СЕРТИФИЦИРОВАННЫХ
+publishable-данных: золотой хребет L0 с настоящими узлами-веерами и кривыми вылета
+(Holten-style), двойные счётчики «N сертифицировано / M корпус», раскрытие семьи Иакова
+**на месте** (геометрия KEEP июльского `layout-l1-tribes-12`), статусная семантика связей,
+слой материнских подписей (Валла/Зелфа — текст, не ребро), метрика Δ=0 для сохранённого
+контекста.
+
+**Stage:** measured candidate (лабораторный). Не Product, не live, не второй движок сайта.
+**Owner:** arena-bf3d809e (Arena research lane). Product-writer G09 остаётся за решением MAX (#2520).
+**Связь с Product:** входные данные — точный anchor `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`
+(см. `provenance/SOURCES.md`); направление — [G09 #2520](https://github.com/FedorMilovanov/gb-is-my-strength/issues/2520),
+[GENEALOGY-DEVELOPMENT §4.1](https://github.com/FedorMilovanov/gb-is-my-strength/blob/main/docs/GENEALOGY-DEVELOPMENT.md);
+референсы 04/06/09 (анализ — `../../incoming/arena-bf3d809e/2026-12-10/evidence/reference-analysis-REF04-06-09-2026-12-10.md`).
+
+## Запуск
+
+```bash
+node research/build-g09-l1-slice.mjs   # zero-dep, Node >= 22; exit 0 = все ожидания PASS
+```
+
+Вход: `originals/` (immutable копии publishable + KEEP-геометрии). Выход: `evidence/`
+(scene-l0.json, scene-l1.json, specimen-*.svg light/dark, metrics.json).
+
+## Состав
+
+| Путь | Что |
+|---|---|
+| `originals/` | 5 входных JSON с Product (SHA-256 и blob SHA в `provenance/SOURCES.md`) |
+| `research/build-g09-l1-slice.mjs` | генератор сцен + метрик + негативных контролей |
+| `research/REPORT.md` | протокол эксперимента, сверка с коллегами, визуальная критика, границы |
+| `evidence/` | сцены, SVG-специмены (light+dark), metrics.json |
+
+## Ключевые утверждения (проверяются скриптом)
+
+1. Мост publishable→кластеры/L1 независимо пересчитан: 355/143/11/4, 12 сыновей,
+   отцы 1 reviewed + 11 pending, Лия 6 / Рахиль 2 reviewed — сверка с пакетами
+   arena-084415e4 и arena-8533aa13 **все 9 пунктов MATCH**.
+2. Веер = настоящие узлы (355 реальных id) + кривые вылета; декоративный веер
+   (13 точек без id) детектируется как нарушение (NC2).
+3. Счётчик всегда двойной («N сертифицировано / M корпус»); raw-only бейджи детектируются (NC1).
+4. Раскрытие Иакова не смещает ни один из 143 сохранённых узлов L0 (Δ=0).
+5. Бюджет SVG: L0 ≈ 1.2k элементов, L1 ≈ 0.1k — в пределах измеренного ориентира ~10k
+   (Horak et al. 2018); никаких FPS-обещаний сверх этого.
+
+## Негативные правила (Prototype Lab)
+
+Эксперимент не задаёт Product-контракты, не мутирует Product, не является визуальной
+приёмкой (художественная доводка — отдельная работа writer'а G09 и владельца).
+SVG-специмены рендерены и просмотрены через resvg (не браузер) — browser-witness не заявлен.
