@@ -9,7 +9,7 @@
 
 1. [`index.html`](./index.html) — Lab portal comparing current baselines vs SVG-first targets.
 2. [`genealogy-atlas.html`](./genealogy-atlas.html) — Single-`<svg>` interactive Genealogy Atlas implementing:
-   - **L0 Panorama (`REF04`):** Central golden Messianic spine, 12 cluster scrolls from `v2/build/layout-l0.json`, dotted fan-outs, era chapters, minimap, zoom/pan, search, parchment/night themes, and paired semantic HTML/SR table (`Sharif et al. 2021`).
+   - **L0 Panorama (`REF04`):** Central golden Messianic spine, 10 cluster scrolls from `v2/build/layout-l0.json` + **real in-place expandable `[Веер +N]` fan-outs** (`Elmqvist & Fekete 2010` drill-down/roll-up over `groups.json ∩ publishable/persons.json` with `0 px` spine shift), era chapters, minimap, zoom/pan, search, parchment/night themes, and paired semantic HTML/SR table (`Sharif et al. 2021`).
    - **L1 12 колен (`REF06`):** Radial wheel around Jacob with birth-order medallions `1..12`, evidence-graded maternal dots (`Лия`, `Рахиль` vs `pending`), Levitical & Messianic callouts, and bidirectional deep-links into Cartography `Shvatim` (`./cartography-atlas.html#route=shvatim&tribe=<id>`).
    - **L1 Семья Авраама (`REF09`):** Structured multi-generational family grid (`Авраам ↔ Сарра`, `Агарь → Измаил`, `Хеттура → …`, `Исаак ↔ Ревекка`, `Иаков + 4 матери` grouped chips + `Дина`) with `v2-draft` markers for unadmitted figures.
    - **L1 Матфей 1 / Лука 3 + L2 Двойное дерево (`A(x) ∪ D(y)`):** Dual-column Gospel sequences (`42` Mt / `76` Lk occurrences) and interactive L2 Dual-Tree neighborhood explorer over all `154` `v2/publishable` persons & `181` relations.

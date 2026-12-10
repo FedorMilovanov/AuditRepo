@@ -60,6 +60,27 @@ try {
   const l0Marks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '01-genealogy-l0-desktop.png') });
 
+  // Verify L0 in-place cluster fan-out (Elmqvist & Fekete 2010 unbalanced drill-down) & mental-map preservation
+  const spineBoxesBefore = await page.evaluate(() => [...document.querySelectorAll('.l0-spine-card')].map(el => {
+    const r = el.getBoundingClientRect();
+    return { id: el.dataset.spineId, x: Math.round(r.left * 10) / 10, y: Math.round(r.top * 10) / 10 };
+  }));
+  await page.click('[data-fan-toggle="abraham-descendants"]');
+  await page.click('[data-fan-toggle="house-of-david"]');
+  await page.waitForTimeout(100);
+  const fanMembersCount = await page.locator('#scene-root .fan-member').count();
+  const l0FanMarks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
+  const spineBoxesAfter = await page.evaluate(() => [...document.querySelectorAll('.l0-spine-card')].map(el => {
+    const r = el.getBoundingClientRect();
+    return { id: el.dataset.spineId, x: Math.round(r.left * 10) / 10, y: Math.round(r.top * 10) / 10 };
+  }));
+  const spineMaxShiftPx = spineBoxesBefore.reduce((mx, b, i) => Math.max(mx, Math.abs(b.x - spineBoxesAfter[i].x), Math.abs(b.y - spineBoxesAfter[i].y)), 0);
+  await page.click('#scene-root .fan-member');
+  await page.waitForTimeout(80);
+  await page.screenshot({ path: path.join(EVIDENCE_DIR, '09-genealogy-l0-fan-desktop.png') });
+  await page.click('[data-fan-toggle="abraham-descendants"]');
+  await page.click('[data-fan-toggle="house-of-david"]');
+
   await page.click('[data-view="tribes"]');
   await page.waitForTimeout(380);
   const vtAfterTribes = await page.evaluate(() => JSON.parse(JSON.stringify(window.__vtProbe || null)));
@@ -91,7 +112,7 @@ try {
   const dualMarks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
   const vtProbeFinal = await page.evaluate(() => window.__vtProbe || null);
 
-  const allUnder1500Cap = Math.max(l0Marks, tribesMarks, familyMarks, gospelsMarks, dualMarks) <= 1500;
+  const allUnder1500Cap = Math.max(l0Marks, l0FanMarks, tribesMarks, familyMarks, gospelsMarks, dualMarks) <= 1500;
   const srTableRows = await page.locator('#sr-table-body tr').count();
   const vtReducedMotionBypassed = callsAfterReduced === callsBeforeReduced;
 
@@ -103,7 +124,7 @@ try {
 
   report.checks.push({
     surface: 'genealogy-desktop',
-    l0Marks, tribesMarks, familyMarks, gospelsMarks, dualMarks,
+    l0Marks, l0FanMarks, fanMembersCount, spineMaxShiftPx, tribesMarks, familyMarks, gospelsMarks, dualMarks,
     allUnder1500Cap,
     srTableRows,
     genealogyToCartoLinkPresent: genealogyToCartoLink === 1,
@@ -218,6 +239,8 @@ try {
     report.pageErrors.length === 0 &&
     report.failedRequests.length === 0 &&
     allUnder1500Cap &&
+    fanMembersCount >= 16 &&
+    spineMaxShiftPx === 0 &&
     srTableRows === 80 &&
     genealogyToCartoLink === 1 &&
     vtAfterTribes?.readyOk === 1 &&

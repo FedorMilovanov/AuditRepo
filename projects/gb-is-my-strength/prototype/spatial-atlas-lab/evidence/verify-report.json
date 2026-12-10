@@ -3,7 +3,10 @@
   "checks": [
     {
       "surface": "genealogy-desktop",
-      "l0Marks": 72,
+      "l0Marks": 220,
+      "l0FanMarks": 236,
+      "fanMembersCount": 16,
+      "spineMaxShiftPx": 0,
       "tribesMarks": 96,
       "familyMarks": 53,
       "gospelsMarks": 136,

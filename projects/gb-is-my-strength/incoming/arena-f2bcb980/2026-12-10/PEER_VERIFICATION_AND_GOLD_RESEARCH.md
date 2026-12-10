@@ -121,5 +121,30 @@ Across all `11` routes (`144` total places, `144` finite `x,y` points, `0` corri
 - **Publication readiness:** Only **`2 / 11`** routes are `"ready"` (`avraam`, `ishod`); **`8 / 11`** are `"temporary-placeholder"` (`early-church`, `maccabim`, `melachim`, `pavel`, `revelation`, `shoftim`, `shvatim`, `yeshua`); **`1 / 11`** is `"draft"` (`nachalo`).
 - **Route geometry & coordinate-space gaps:** **`10 / 11` routes have `0` stage polylines in `stages[].paths`** (only `avraam` populates `8/8` `stages[].paths`; even `"ready"` `ishod` has `0/6` `stages[].paths`!), and **`11 / 11` routes lack an explicit `coordinateSpace` / `meta.coordinateSpace` field** despite `data/atlas/coordinate-spaces.json` defining `7` distinct coordinate spaces (`SA-ARCH-05`).
 
+---
+
+## 6. Wave 3 Independent Peer Verification (`#746`, `#744`) & In-Place `L0` Cluster Fan-Out (`Elmqvist & Fekete 2010`)
+
+Reproducible verification via [`evidence/verify_pr746_and_pr744.mjs`](./evidence/verify_pr746_and_pr744.mjs) ([`evidence/pr746-and-pr744-verification.json`](./evidence/pr746-and-pr744-verification.json)):
+
+### 6.1 Independent Check of PR `#746` (`28` Blob SHAs & Publishable Invariants)
+
+- **Exact 28 Product blob SHAs across `87d00bc91` and `850a1ca48`:** `28 / 28` match expected SHAs and `28 / 28` are byte-identical across both commits (`all28MatchExpected: true`, `all28UnchangedBetween87dAnd850: true`). **MATCH.**
+- **`id` / `v1Id` bijection:** `154` unique `id`, `154` unique `v1Id`, **`0`** cases where `id === v1Id`. **MATCH.**
+- **Evidence & adapter boundary:** `181` relations (`170` parent, `10` spouse, `1` legal-parent) = `75` `editorially-reviewed` / `106` pending; `74` `directScripture`; **`158`** `parent` edges carry `authority: "curated-v1-explicit-field"` (**`105`** pending); **`116`** textual assertions (`114` matched relations, `2` unmatched, `55` reviewed crosswalks). **MATCH.**
+- **Outside-cluster & maternal coverage:** `11` admitted persons sit outside all `14` `groups.json` clusters (`bathsheba`, `bethuel`, `canaan`, `eve`, `laban`, `leah`, `rachel`, `rahab`, `rebekah`, `ruth`, `tamar`), including **`8 / 11`** source mothers (`3 / 11` inside clusters); all **`23`** `mother` parent edges in `publishable` are `editorially-reviewed`. **MATCH.**
+
+### 6.2 Independent Check of PR `#744` (`atlas-labels.js` Partition & `MapEngine` Version Drift)
+
+- **`data/atlas/generated/labels-levant.json` partition (`123` cards):** `49` placed (`far: 15`, `mid: 11`, `close: 23`, `detail: 0`), `demoted: ["jericho: far→mid"]`, `leaders: 16`, `clustered: 14`, `hiddenAtStatic: 15`, `unresolved: []`, `excludedCount: 45` (`noLevant: 21`, `hasParent: 6`, `region: 18`). **EXACT MATCH.**
+- **Documentation version drift:** `karty/_engine/map-engine.js` header declares **`v0.60`** while `docs/ATLAS-CONTRACT-2026-07-10.md` still references **`v0.52`**. **MATCH.**
+
+### 6.3 Gold Research Prototype Proof: In-Place `L0` Cluster Fan-Outs (`Elmqvist & Fekete 2010` / `#738` §1)
+
+Addressing `#738` §1's finding that decorative 13-dot `pointer-events:none` cluster fans fail `REF04`, `genealogy-atlas.html` now implements real data-driven **in-place drill-down / roll-up fan-outs** (`groups.json ∩ publishable/persons.json`) in `L0` (`09-genealogy-l0-fan-desktop.png`):
+- Collapsed non-empty clusters show proportional dot arcs (`0` dots for empty `Измаильтяне`, `1` for `Исав / Едом`, up to `8` for populated clusters) + interactive `[Веер +N]` toggles.
+- Expanding `Семья Авраама (REF09)` + `Дом Давида` in Chromium `153.0.8010.0` renders **`16` clickable member pills** (`236` total SVG marks `<= 1500`) with **`spineMaxShiftPx: 0`** (`0 px` displacement across all `9` spine cards — strict mental-map preservation per Elmqvist & Fekete `2010` §3.5.1–3.5.4).
+
+
 
 

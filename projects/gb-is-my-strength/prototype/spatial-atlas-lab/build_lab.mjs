@@ -31,6 +31,7 @@ const gospelSeq = readJson('data/genealogy/v2/publishable/gospel-sequences.json'
 const layoutL0 = readJson('data/genealogy/v2/build/layout-l0.json');
 const v2Meta = readJson('data/genealogy/v2/meta.json');
 const etymologyRaw = readJson('data/genealogy/v2/name-etymology.json');
+const groupsJson = readJson('data/genealogy/v2/groups.json');
 
 const etyMap = {};
 for (const e of etymologyRaw.entries || []) {
@@ -75,6 +76,21 @@ for (const n of layoutL0.nodes || []) {
   if (n.id?.startsWith('cluster--')) clusterCounts[n.id.slice(9)] = n.count ?? null;
 }
 
+const pubById = new Map(personsCompact.map((p) => [p.id, p]));
+const clusterFans = {};
+for (const c of groupsJson.clusters || []) {
+  const admitted = [];
+  const seen = new Set();
+  for (const mid of c.members || []) {
+    if (!seen.has(mid) && pubById.has(mid)) {
+      seen.add(mid);
+      const pm = pubById.get(mid);
+      admitted.push({ id: pm.id, name: pm.name });
+    }
+  }
+  clusterFans[c.id] = { admittedCount: admitted.length, sample: admitted.slice(0, 8) };
+}
+
 const mtOcc = (gospelSeq.sequences || []).find((s) => s.id === 'matthew')?.occurrences || [];
 const lkOcc = (gospelSeq.sequences || []).find((s) => s.id === 'luke')?.occurrences || [];
 
@@ -88,6 +104,7 @@ const GENEALOGY_PAYLOAD = {
     lkOccurrences: lkOcc.length,
   },
   clusterCounts,
+  clusterFans,
   persons: personsCompact,
   relations: relationsCompact,
   matthew: mtOcc.map((o, idx) => ({ step: idx + 1, name: o.name || o.sourceForm || o.personId, ref: o.ref || '', personId: o.personId || v1ToId[o.sourcePersonId] || o.sourcePersonId })),
@@ -674,7 +691,8 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
 
   let curView = 'l0';
   let focusPersonId = 'david--rut-4-17';
-  let baseVb = [-720, -90, 1440, 1560];
+  const openFans = new Set();
+  let baseVb = [-820, -90, 1640, 1560];
   let vb = baseVb.slice();
 
   function escHtml(s){ return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
@@ -750,7 +768,7 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
   }
 
   function renderL0() {
-    baseVb = [-720, -90, 1440, 1560];
+    baseVb = [-820, -90, 1640, 1560];
     const spine = [
       { id: 'adam--gen-2-19', y: 40, name: 'Адам', sub: 'образ Божий', ref: 'Быт 2:19' },
       { id: 'noah--gen-5-29', y: 190, name: 'Ной', sub: 'потоп и завет', ref: 'Быт 6–9' },
@@ -763,36 +781,72 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
       { id: 'jesus--isa-7-14', y: 1270, name: 'Иисус Христос', sub: 'Мессия, Сын Давидов', ref: 'Мф 1:1', hero: true, w: 260, vtName: 'vt-anchor-jesus' },
     ];
     const cc = DATA.clusterCounts;
+    const cf = DATA.clusterFans || {};
     const clusters = [
-      { x: -490, y: 20, title: 'Допотопные патриархи', sub: \`→ \${cc['antediluvian-patriarchs'] ?? 25} имён (raw)\`, ay: 40, col: 'var(--accent)', jump: 'dualtree', pid: 'enoch--gen-5-18' },
-      { x: 490, y: 140, title: 'Народы от Ноя (Быт 10)', sub: '→ 70 / 76 народов (raw)', ay: 190, col: 'var(--lk)', jump: 'dualtree', pid: 'noah--gen-5-29' },
-      { x: -490, y: 340, title: 'Семья Авраама (REF09)', sub: \`→ \${cc['abraham-descendants'] ?? 764} в v2 · 102 pub\`, ay: 360, col: 'var(--gold)', jump: 'family' },
-      { x: 490, y: 330, title: 'Измаильтяне', sub: '→ 19 в v2 · 0 в publishable', ay: 360, col: '#c08a3e', jump: '', disabled: true },
-      { x: 490, y: 500, title: 'Исав / Едом', sub: \`→ \${cc['esau-edom'] ?? 17} в v2 · 1 в pub\`, ay: 510, col: 'var(--cain)', jump: 'family' },
-      { x: -490, y: 650, title: '12 колен Израиля (REF06)', sub: 'Радиальное колесо →', ay: 670, col: 'var(--accent)', jump: 'tribes' },
-      { x: 490, y: 690, title: 'Левиты и священники', sub: \`→ \${cc['levites'] ?? 266} в v2 · 10 pub\`, ay: 670, col: 'var(--priest)', jump: 'tribes' },
-      { x: 490, y: 950, title: 'Дом Давида', sub: \`→ \${cc['house-of-david'] ?? 173} в v2 · 70 pub\`, ay: 970, col: 'var(--priest)', jump: 'dualtree', pid: 'david--rut-4-17' },
-      { x: -490, y: 1090, title: 'Евангелие от Матфея 1', sub: \`\${DATA.counts.mtOccurrences} шага · царская линия\`, ay: 1110, col: 'var(--mt)', jump: 'gospels' },
-      { x: 490, y: 1140, title: 'Евангелие от Луки 3', sub: \`\${DATA.counts.lkOccurrences} шагов · до Адама\`, ay: 1270, col: 'var(--lk)', jump: 'gospels' },
+      { key: 'antediluvian-patriarchs', x: -490, y: 20, title: 'Допотопные патриархи', sub: \`→ \${cc['antediluvian-patriarchs'] ?? 25} в v2 · \${cf['antediluvian-patriarchs']?.admittedCount ?? 14} pub\`, ay: 40, col: 'var(--accent)', jump: 'dualtree', pid: 'enoch--gen-5-18' },
+      { key: 'nations-of-noah', x: 490, y: 140, title: 'Народы от Ноя (Быт 10)', sub: \`→ \${cc['nations-of-noah'] ?? 63} в v2 · \${cf['nations-of-noah']?.admittedCount ?? 25} pub\`, ay: 190, col: 'var(--lk)', jump: 'dualtree', pid: 'noah--gen-5-29' },
+      { key: 'abraham-descendants', x: -490, y: 340, title: 'Семья Авраама (REF09)', sub: \`→ \${cc['abraham-descendants'] ?? 764} в v2 · \${cf['abraham-descendants']?.admittedCount ?? 102} pub\`, ay: 360, col: 'var(--gold)', jump: 'family' },
+      { key: 'ishmaelites', x: 490, y: 330, title: 'Измаильтяне', sub: '→ 19 в v2 · 0 в publishable', ay: 360, col: '#c08a3e', jump: '', disabled: true },
+      { key: 'esau-edom', x: 490, y: 500, title: 'Исав / Едом', sub: \`→ \${cc['esau-edom'] ?? 17} в v2 · \${cf['esau-edom']?.admittedCount ?? 1} pub\`, ay: 510, col: 'var(--cain)', jump: 'family' },
+      { key: 'tribes-12', x: -490, y: 650, title: '12 колен Израиля (REF06)', sub: 'Радиальное колесо →', ay: 670, col: 'var(--accent)', jump: 'tribes' },
+      { key: 'levites', x: 490, y: 690, title: 'Левиты и священники', sub: \`→ \${cc['levites'] ?? 266} в v2 · \${cf['levites']?.admittedCount ?? 10} pub\`, ay: 670, col: 'var(--priest)', jump: 'tribes' },
+      { key: 'house-of-david', x: 490, y: 950, title: 'Дом Давида', sub: \`→ \${cc['house-of-david'] ?? 173} в v2 · \${cf['house-of-david']?.admittedCount ?? 70} pub\`, ay: 970, col: 'var(--priest)', jump: 'dualtree', pid: 'david--rut-4-17' },
+      { key: 'matthew-1', x: -490, y: 1090, title: 'Евангелие от Матфея 1', sub: \`\${DATA.counts.mtOccurrences} шага · царская линия\`, ay: 1110, col: 'var(--mt)', jump: 'gospels' },
+      { key: 'luke-3', x: 490, y: 1140, title: 'Евангелие от Луки 3', sub: \`\${DATA.counts.lkOccurrences} шагов · до Адама\`, ay: 1270, col: 'var(--lk)', jump: 'gospels' },
     ];
     let out = \`<text x="0" y="-36" text-anchor="middle" font-size="28" font-weight="bold" fill="var(--ink)">Библейский атлас родословий</text>
-      <text x="0" y="-12" text-anchor="middle" font-size="13.5" fill="var(--gold)" font-style="italic">Макро-панорама L0 (REF04) · нажмите на хребет или кластер для погружения</text>
+      <text x="0" y="-12" text-anchor="middle" font-size="13.5" fill="var(--gold)" font-style="italic">Макро-панорама L0 (REF04) · [Веер] раскрывает реальных персон кластера на месте без сдвига хребта</text>
       <line x1="0" y1="60" x2="0" y2="1270" stroke="url(#gSpine)" stroke-width="5" stroke-linecap="round"/>\`;
     for (const c of clusters) {
       const sx = c.x < 0 ? c.x + 125 : c.x - 125;
+      const outerX = c.x < 0 ? c.x - 125 : c.x + 125;
+      const dir = c.x < 0 ? -1 : 1;
       const mx = sx * 0.5;
       const dash = c.disabled ? ' stroke-dasharray="5 3"' : '';
       const cls = c.disabled ? '' : ' class="node-hit" tabindex="0" role="button"';
+      const fanInfo = cf[c.key] || { admittedCount: 0, sample: [] };
+      const isExpanded = openFans.has(c.key) && fanInfo.sample.length > 0;
       out += \`<path d="M0,\${c.ay} C\${mx},\${c.ay} \${mx},\${c.y+28} \${sx},\${c.y+28}" fill="none" stroke="\${c.col}" stroke-width="2" stroke-dasharray="5 5" opacity="\${c.disabled ? '.45' : '.75'}"/>\`;
+      // Real data-driven fan indicator dots (when collapsed) or expanded clickable member pills (Elmqvist & Fekete 2010 unbalanced drill-down)
+      if (fanInfo.sample.length > 0 && !isExpanded) {
+        const nDots = fanInfo.sample.length;
+        for (let di = 0; di < nDots; di++) {
+          const ang = ((di / Math.max(1, nDots - 1)) - 0.5) * 1.15;
+          const dx = outerX + dir * Math.cos(ang) * 26;
+          const dy = c.y + 28 + Math.sin(ang) * 24;
+          out += \`<line x1="\${outerX}" y1="\${c.y+28}" x2="\${dx.toFixed(1)}" y2="\${dy.toFixed(1)}" stroke="\${c.col}" stroke-width="1" opacity=".45"/>
+            <circle cx="\${dx.toFixed(1)}" cy="\${dy.toFixed(1)}" r="3.1" fill="\${c.col}" opacity=".78"/>\`;
+        }
+      } else if (isExpanded) {
+        const nPills = fanInfo.sample.length;
+        fanInfo.sample.forEach((m, mi) => {
+          const t = nPills === 1 ? 0 : (mi / (nPills - 1)) - 0.5;
+          const px = outerX + dir * (115 + Math.cos(t * 1.2) * 25);
+          const py = c.y + 28 + t * Math.min(180, nPills * 23);
+          const pillX = dir < 0 ? px - 92 : px;
+          out += \`<path d="M\${outerX},\${c.y+28} C\${outerX + dir*55},\${c.y+28} \${px - dir*40},\${py.toFixed(1)} \${px.toFixed(1)},\${py.toFixed(1)}" fill="none" stroke="\${c.col}" stroke-width="1.4" opacity=".75"/>
+            <g class="node-hit fan-member" data-fan-member="\${escHtml(c.key)}" data-pid="\${escHtml(m.id)}" tabindex="0" role="button" aria-label="\${escHtml(m.name)}">
+              <rect x="\${pillX.toFixed(1)}" y="\${(py-10).toFixed(1)}" width="92" height="20" rx="10" fill="var(--card)" stroke="\${c.col}" stroke-width="1.2"/>
+              <text x="\${(pillX+46).toFixed(1)}" y="\${(py+3.5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="bold" fill="var(--ink)">\${escHtml(m.name.slice(0,13))}</text>
+            </g>\`;
+        });
+      }
       out += \`<g\${cls} data-jump="\${c.jump}" data-pid="\${escHtml(c.pid || '')}">
         <rect x="\${c.x - 125}" y="\${c.y}" width="250" height="56" rx="12" fill="var(--card)" stroke="\${c.col}" stroke-width="1.6"\${dash} filter="url(#cardDrop)"/>
         <text x="\${c.x}" y="\${c.y + 24}" text-anchor="middle" font-size="13.5" font-weight="bold" fill="var(--ink)">\${escHtml(c.title)}</text>
         <text x="\${c.x}" y="\${c.y + 43}" text-anchor="middle" font-size="11" fill="\${c.disabled ? 'var(--cain)' : 'var(--gold)'}" font-style="italic">\${escHtml(c.sub)}</text>
       </g>\`;
+      if (fanInfo.sample.length > 0) {
+        const bx = c.x < 0 ? c.x - 118 : c.x + 56;
+        out += \`<g class="node-hit fan-toggle" data-fan-toggle="\${escHtml(c.key)}" tabindex="0" role="button" aria-expanded="\${isExpanded}">
+          <rect x="\${bx}" y="\${c.y - 12}" width="66" height="19" rx="9.5" fill="\${isExpanded ? 'var(--gold)' : 'var(--card2)'}" stroke="\${c.col}" stroke-width="1.2"/>
+          <text x="\${bx + 33}" y="\${c.y + 1}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="\${isExpanded ? '#fffaf0' : 'var(--ink)'}">\${isExpanded ? 'Свернуть' : 'Веер +' + fanInfo.admittedCount}</text>
+        </g>\`;
+      }
     }
     for (const s of spine) {
       const w = s.w || 210, h = s.hero ? 70 : 56;
-      out += cardSvg({ x: -w/2, y: s.y - h/2, w, h, title: s.name, sub: s.sub, ref: s.ref, pid: s.id, hero: s.hero, vtName: s.vtName || '' });
+      out += \`<g class="l0-spine-card" data-spine-id="\${s.id}">\${cardSvg({ x: -w/2, y: s.y - h/2, w, h, title: s.name, sub: s.sub, ref: s.ref, pid: s.id, hero: s.hero, vtName: s.vtName || '' })}</g>\`;
     }
     return out;
   }
@@ -944,6 +998,13 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
 
     root.querySelectorAll('.node-hit').forEach(el => {
       const act = () => {
+        if (el.dataset.fanToggle) {
+          const fk = el.dataset.fanToggle;
+          if (openFans.has(fk)) openFans.delete(fk);
+          else openFans.add(fk);
+          render();
+          return;
+        }
         if (el.dataset.jump && el.dataset.jump !== curView) {
           if (el.dataset.pid) selectPerson(el.dataset.pid, false);
           switchView(el.dataset.jump);
