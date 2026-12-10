@@ -19,6 +19,7 @@
  * pre-change + candidate), comparison-ref09-gaps.txt, metrics-v5.json. Zero-dep.
  */
 import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -30,6 +31,9 @@ const j = async f => JSON.parse(await readFile(path.join(ORIG, f), 'utf8'));
 const persons = await j('persons.json');
 const relations = await j('relations.json');
 const L1 = await j('layout-l1-tribes-12.json');
+const REF09_EXPECTED_SHA256 = '444872cb633dd8574f764893cd36bdc92e47a77bc2e971cc58e0258d770494a1';
+const ref09Bytes = await readFile(path.join(ROOT, 'reference/ref09-original.webp'));
+const ref09Sha256 = createHash('sha256').update(ref09Bytes).digest('hex');
 const byId = new Map(persons.map(p => [p.id, p]));
 const JACOB = L1.center.id;
 const LEAH = 'leah--gen-29-16';
@@ -70,11 +74,12 @@ const spouseStatus = id => spouse.get(id) ?? 'missing';
 const jacob = byId.get(JACOB);
 const leah = byId.get(LEAH);
 const rachel = byId.get(RACHEL);
-const isDinahAbsent = !persons.some(p => /dinah/i.test(p.id) || p.names?.ru === 'Дина');
+const isDinahAbsent = !persons.some(p => /dinah/i.test(p.id) || p.names?.ru === 'Дина' || Object.values(p.names ?? {}).some(n => /dinah/i.test(String(n))));
 const reviewedMotherCount = L1.sons.filter(s => motherByChild.get(s.id)?.status === 'editorially-reviewed').length;
 const unrecordedMotherSons = L1.sons.filter(s => !motherByChild.has(s.id));
 const unrecordedMotherCount = unrecordedMotherSons.length;
 const labelOnlySons = L1.sons.filter(s => ['Валла', 'Зелфа'].includes(s.mother));
+const hasServantPersonRecord = persons.some(p => /bilhah|zilpah/i.test(p.id) || Object.values(p.names ?? {}).some(n => /^(Валла|Вилпа|Вилфа|Зелфа|Зилпа|Зилфа|Bilhah|Zilpah)$/i.test(String(n))));
 
 // Two certified groups derive from explicit relation edges. The final status bucket
 // is NOT a mother group: it is built from the absence of a relation, not layout text.
@@ -263,9 +268,10 @@ await writeFile(path.join(OUT, 'comparison-ref09-gaps.txt'), gaps);
 const groupCounts = Object.fromEntries(groupDefs.map(g => [g.key, g.sons.length]));
 const metrics = {
   wave: 5,
-  reference: { file: 'reference/ref09-original.webp', bytes: 100518, sha256: '444872cb633dd8574f764893cd36bdc92e47a77bc2e971cc58e0258d770494a1' },
+  reference: { file: 'reference/ref09-original.webp', bytes: ref09Bytes.byteLength, sha256: ref09Sha256 },
   visualReferenceLoop: ['owner-intent/ref09-original', 'pre-change/evidence/slice-states-l1.svg', 'candidate/evidence/specimen-l1-ref09.svg'],
   groupsByEvidence: groupCounts,
+  layoutTextMotherLabels: { Vallah: labelOnlySons.filter(s => s.mother === 'Валла').length, Zilpah: labelOnlySons.filter(s => s.mother === 'Зелфа').length },
   reviewedMotherEdgesFor12Sons: reviewedMotherCount,
   unrecordedMotherEdgesFor12Sons: unrecordedMotherCount,
   reviewedSpouseEdges: [LEAH, RACHEL].filter(id => spouseStatus(id) === 'editorially-reviewed').length,
@@ -284,7 +290,9 @@ if (groupCounts.leah !== 6 || groupCounts.rachel !== 2 || groupCounts['no-mother
 if (groupDefs[2].sons.some(s => motherByChild.has(s.id))) failures.push('unrecorded-bucket-has-mother-edge');
 if (reviewedMotherCount !== 8 || unrecordedMotherCount !== 4) failures.push(`mother-edge-counts=${reviewedMotherCount}/${unrecordedMotherCount}`);
 if (spouseStatus(LEAH) !== 'editorially-reviewed' || spouseStatus(RACHEL) !== 'editorially-reviewed') failures.push('spouse-edges');
-if (persons.some(p => p.id.toLowerCase().includes('bilhah') || p.id.toLowerCase().includes('zilpah'))) failures.push('unexpected-servant-person-record');
+if (labelOnlySons.length !== 4) failures.push(`layout-text-label-count=${labelOnlySons.length}`);
+if (hasServantPersonRecord) failures.push('unexpected-servant-person-record');
+if (ref09Sha256 !== REF09_EXPECTED_SHA256 || ref09Bytes.byteLength !== 100518) failures.push('ref09-identity');
 if (relations.some(r => r.kind === 'parent' && r.role === 'mother' && ['dan--gen-30-6', 'naphtali--gen-30-8', 'gad--gen-30-11', 'asher--gen-30-13'].includes(r.to))) failures.push('unexpected-servant-mother-edge');
 if (groupDefs.some(g => /Валл|Зелф|Вилп|Зилп/.test(g.title))) failures.push('text-only-mother-label-became-group');
 if (!isDinahAbsent) failures.push('dinah-presence-check');

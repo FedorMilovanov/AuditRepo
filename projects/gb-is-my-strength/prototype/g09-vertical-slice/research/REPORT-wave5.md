@@ -76,7 +76,7 @@ Gap delta: 8/12 детей теперь визуально сгруппиров�
 
 **Риски/пределы.** Отсутствие ребра — пробел текущего curated subset, не утверждение о библейском факте; статус bucket может визуально восприниматься как семейная группа, потому он пунктирный, называется «Без записи о матери» и сопровождается пояснением. Строки «Валла/Зелфа» зависят от перевода/варианта имён и не дают стабильных IDs; refs в макете не равны evidence-квалификации. Не следует менять data contract или admission-политику этим макетом.
 
-**Метод проверки.** Build assertions: 12 real IDs; `motherByChild` counts 8 reviewed + 4 absent; spouse edges 2 reviewed; отрицательные assert'ы против новых person/edge records и против заголовка группы по строке layout; динамический SVG budget; внешний contract test wave 4 (9/9). Полное включение требует нового source-qualified person/relation data + независимого reviewer'а и Product/browser-witness.
+**Метод проверки.** Build assertions: reference WebP SHA-256 пересчитывается и проверяется (100 518 B, ожидаемый digest); 12 real IDs; `motherByChild` counts 8 reviewed + 4 absent; source-label counts Валла 2 / Зелфа 2 записываются, но не становятся group; spouse edges 2 reviewed; отрицательные assert'ы против новых person/edge records и против заголовка группы по строке layout; динамический SVG budget; внешний contract test wave 4 (9/9). Полное включение требует нового source-qualified person/relation data + независимого reviewer'а и Product/browser-witness.
 
 **Ожидаемый прирост качества.** На текущем subset — 8/12 детей читаются по удостоверенным матерям, четыре честно остаются неатрибутированными; не появляется ни одной вымышленной персоны/связи. Приоритет — доверие к данным, а не визуальное совпадение с декоративной спецификацией REF09.
 

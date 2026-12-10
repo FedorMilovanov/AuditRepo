@@ -15,6 +15,10 @@
   "rachel": 2,
   "no-mother-edge": 4
  },
+ "layoutTextMotherLabels": {
+  "Vallah": 2,
+  "Zilpah": 2
+ },
  "reviewedMotherEdgesFor12Sons": 8,
  "unrecordedMotherEdgesFor12Sons": 4,
  "reviewedSpouseEdges": 2,
