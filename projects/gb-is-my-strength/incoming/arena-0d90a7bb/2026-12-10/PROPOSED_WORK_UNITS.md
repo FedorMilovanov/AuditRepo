@@ -451,3 +451,62 @@ row). (5) Reduced-motion path reaches the same end state without animating.
 must exist before a two-stage morph can be designed) and on an owner decision that the
 overview is an authored composition rather than a fit of the tree.
 
+---
+
+## 15. `SYS-GENEALOGY-SCENE-STATE-OWNER` — architectural, suggested P2
+### (supersedes the state half of §14; see `WAVE8.md` §§1-2, `evidence/16` §§1-2)
+
+**Current problem.** Interaction in `GenealogyTree.tsx` is grown from three implicit
+owners: `focusPerson`, a `lastFrame` ref that decides whether to re-fit, and
+ReactFlow's own instance camera. Wave 7 measured the consequence — visible content and
+the anchor set depend on **canvas size**, not on data — and wave 6 measured that L0 must
+be a composed scene, not a fit of the tree. Two implicit owners cannot serve three
+scenes.
+
+**Proposed action.** One explicit state owner: `{ scene ∈ {L0, GLYPH, PERSON}, glyph,
+person, history[] }`, pure transitions, `openGlyph` only from L0, `openPerson` only for
+a member of the open glyph, `back` popping history. Camera framing follows the scene
+(composition = fitted once; lineage = panned, never fitted — §16). The current
+`focusPerson`/`lastFrame` split is replaced, not wrapped: no adapter preserving the old
+behaviour.
+
+**Acceptance.** (1) Full round trip L0 → glyph → person → glyph → L0 restores the exact
+prior state for **every** member of **every** glyph (75/75 measured on the current
+composition). (2) Illegal transitions are rejected, not silently ignored. (3) The back
+control is not rendered when `history.length === 0`; `back()` at root is a no-op, not a
+crash. (4) One layout source of truth; scenes do not re-layout. (5) Reduced-motion
+reaches identical states without animating.
+
+**Evidence.** `evidence/16` §§1-2, artifact `morph-state-machine.mjs`.
+**Blocked on** §13 (the level-1 band must exist) and on an owner decision that L0 is an
+authored composition.
+
+---
+
+## 16. `GBS-GENEALOGY-LINEAGE-IS-A-COLUMN-NOT-A-CANVAS` — framing defect, suggested P1
+### (explains the fitted-camera pathology; see `WAVE8.md` §4, `evidence/16` §4)
+
+**Current problem.** A single lineage has **zero horizontal extent**. Measured: the 12
+Matthew-line members occupy a bbox of **0 × 4600 (aspect 0.000)**. Every node is on the
+same x because a father→son chain has no lateral spread. `fitGenealogyView` then divides
+by `max(1, maxX - minX)`, so it computes a zoom from the *height* alone and applies the
+`OVERVIEW_MAX_ZOOM` cap on top — which is exactly how the shipped view arrives at zooms
+like 0.04–0.05 with 7–8 px cards (waves 1, 7). "Fit the lineage in the viewport" is an
+undefined operation applied to a one-dimensional object.
+
+**Proposed action.** Treat a lineage scene as a **column to be panned at a legible
+zoom**, not a canvas to be fitted: choose the zoom from the card size and the column's
+width, and scroll/animate along y. Reserve fitting for the composed L0, which is
+genuinely two-dimensional (wave 6 aspect ~1.8). Reference 09 does exactly this — Matthew
+and Luke are narrow columns beside the wide family scene.
+
+**Acceptance.** (1) Opening a lineage column yields a zoom where a person card is
+readable (≥ 40 px tall at 390 px width and at 1440 px), never a fit of a 0-wide bbox.
+(2) Vertical position along the column is a stable, restorable state (returning lands on
+the same generation). (3) L0 remains a fitted composition; no fitting is applied to
+columns. (4) No person is ever rendered below 8 px while a lineage is open.
+
+**Evidence.** `evidence/16` §4; `WAVE8.md` §4. This **reframes** the wave-1 experiment
+`artifacts/fit-over-anchors.mjs` and the §2 fix: the correct operation for L1 is pan,
+not a better fit.
+

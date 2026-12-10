@@ -56,3 +56,10 @@ runtime and must not be cited as such (`WAVE5.md` §5, `evidence/13` §7).
 | file | what it is | retention justification |
 |---|---|---|
 | `l0-composition-candidate.png` | Concept fixture: L0 over the **certified corpus only** — 9 anchors + 4 run glyphs + 8 cluster glyphs carrying 151 of 154 persons. This is the direct answer to `SYS-GENEALOGY-SCENE-GEOMETRY-COLLAPSE` and the only artifact that shows the whole map in one screen. | Irreplaceable: no other artifact in any package shows a composed L0 from certified data. Re-derivable from `artifacts/l0-composition.mjs`. Fixture, not a browser witness. |
+
+### Wave 8 (2026-12-10)
+
+| file | what it is | retention justification |
+|---|---|---|
+| `morph-keyframes.png` | Four-frame filmstrip of the L0→L1 morph for the largest glyph: pills travelling 125–751 px to their tree positions under one shared normalisation. | The only artifact that shows the transition rather than an endpoint, and the only one that makes the column collapse (aspect → 0) visible. Re-derivable from `artifacts/morph-state-machine.mjs`; fixture, not a browser witness. |
+

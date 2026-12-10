@@ -1,0 +1,94 @@
+# 16 — The transition: exhaustive state machine + morph geometry keyframes
+# arena-0d90a7bb, 2026-12-10. Product anchor 850a1ca.
+# Artifact: artifacts/morph-state-machine.mjs  Render: renders/morph-keyframes.png
+
+## 1. Why a state machine and not another picture
+
+Wave 7 measured that the composition and the tree cannot share one coordinate space
+(bbox 5024x14860 at centroids) and that the transition is anisotropic (x 4.5x,
+y 23.6x). Both conclusions push the risk from drawing to STATE. So the first thing
+built here is not a render but an explicit owner: one state object, one scene
+enum, an explicit history stack — no implicit camera refs.
+
+  SCENES = { L0, GLYPH, PERSON }
+  state  = { scene, glyph, person, history[] }
+  openGlyph(s,g)  legal only from L0, g must exist
+  openPerson(s,p) legal only from GLYPH, p must be a member of s.glyph
+  back(s)         pops history
+
+## 2. Exhaustive reversibility over the real composition
+
+  node morph-state-machine.mjs <clone> <out>
+
+  glyphs in the composition ........... 8
+  members tested (open person + back) . 75
+  reversibility failures .............. 0
+    - back(person) restores {scene:GLYPH, glyph, person:null} exactly
+    - back(glyph)  restores {scene:L0, glyph:null, person:null} exactly
+    - history depth returns to 0 (no leak)
+
+  Illegal transitions must throw rather than silently pass:
+    openPerson from L0 .............. throws ("openPerson only from GLYPH")
+    openGlyph while in GLYPH ........ throws ("openGlyph only from L0")
+    openPerson not in glyph ......... throws ("person __nope__ not in glyph esau-edom")
+    back from L0 .................... no-op (returns L0 unchanged)
+
+  Design decision on the last one: at the root there is nothing to go back to, so
+  `back()` is a no-op at L0 rather than a throw. The invariant that matters is on the
+  UI: the "back" control must not be rendered when history.length === 0. Making it a
+  throw would turn a hidden-button bug into a crash; making it a no-op keeps the state
+  model total and forces the guard into the render, where it belongs.
+
+## 3. Morph geometry
+
+  Glyph tested: "Родословие по Матфею", the largest (27 members), 12 shown.
+  Start = pill positions inside the glyph box. End = the same persons' dagre tree
+  positions. Both spaces normalised by ONE shared transform, so the frames are a
+  genuine position interpolation and not a per-frame rescale (a per-frame rescale
+  would fake a nice picture and prove nothing).
+
+  travel per node ....... min 125 px, median 548 px, max 751 px (640x420 panel)
+  easing ................ monotone, no overshoot (checked at 2 % steps)
+  straight-line path crossings ....... 2 of 66 pairs (3 %)
+
+  2 crossings in 66 is not zero, but it is small enough that a straight-line morph
+  is defensible as a first implementation; the crossings are between nodes whose
+  start pills are adjacent columns and whose tree rows are far apart. If it reads
+  badly in a browser, the fix is a curved path (arc-length parametrised), not a new
+  engine.
+
+## 4. The finding the render produced: the endpoint is a 1-D object
+
+  The 12 Matthew-line members occupy bbox 0 x 4600 — aspect 0.000.
+
+  Every one of the 12 is on the SAME x coordinate, because a pure father-son chain has
+  no horizontal spread. So the tree endpoint of this glyph is literally a vertical
+  string of beads.
+
+  That is not a defect of the morph; it is the true shape of a lineage, and it is
+  exactly why reference 09 draws Matthew and Luke as narrow vertical COLUMNS beside the
+  wide family scene. Two consequences:
+
+    a) L1 for a lineage is a column, and "fit this in the viewport" is the wrong
+       operation — a column is panned along, not fitted. Fitting a 0-wide object is
+       undefined and is part of why the shipped camera lands on nonsense zooms.
+    b) The composition at L0 is a grid of glyphs; the morph target is a column. Those
+       are compatible, and the transition is a widening of one glyph into one column,
+       not a global re-layout.
+
+## 5. What this wave proves and does not prove
+
+  PROVEN (mechanically, no browser needed):
+    - the 3-scene state model is reversible for every glyph and every member;
+    - illegal transitions are rejected, not ignored;
+    - a one-layer position morph covers 125-751 px of travel with monotone easing and
+      3 % path crossings, under one shared normalisation;
+    - the morph endpoint for a lineage is a column (aspect 0.000), which explains the
+      fitted-camera pathology and matches the reference's own idiom.
+
+  NOT PROVEN:
+    - that it reads well at 60 fps, that the ghost layer is legible, that the back
+      transition feels like returning (needs a browser witness, still blocked);
+    - that 12 shown of 27 is the right cap — the glyph shows "+15", and whether that
+      is acceptable is a product decision;
+    - mobile: the filmstrip is desktop geometry only.
