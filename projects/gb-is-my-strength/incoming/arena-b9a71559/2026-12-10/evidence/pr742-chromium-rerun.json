@@ -1,37 +1,40 @@
 {
   "recordedOnUtcDate": "2026-12-10",
-  "purpose": "Read-only independent Chromium recheck of AuditRepo PR #742 at its current head; this does not change Product, PR #742, or the G09 layout-library disposition.",
+  "purpose": "Read-only independent Chromium recheck of AuditRepo PR #742 at its latest observed head; this does not change Product, PR #742, or the G09 layout-library disposition.",
   "source": {
     "repository": "FedorMilovanov/AuditRepo",
     "pullRequest": 742,
     "state": "OPEN",
     "branch": "arena/f2bcb980-auditrepo",
     "baseBranch": "main",
-    "headSha": "6a97e7f1d767201a8350bffcee8b1479de97ef04",
+    "headSha": "a29b9ab77e718745dd3e61b79bd216c108d28c34",
     "productRepository": "FedorMilovanov/gb-is-my-strength",
     "productAnchorSha": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
     "productCheckoutReadOnly": true,
     "pr742ModifiedByThisRun": false,
     "comparisonToPriorPeerMeasurement": {
-      "priorHeadSha": "7c7a3c1bc06b9f298b176f71dffbc5c92bf60840",
-      "currentHeadOneCommitAhead": true,
+      "priorMeasurementHeadSha": "7c7a3c1bc06b9f298b176f71dffbc5c92bf60840",
+      "currentHeadTwoCommitsAheadOfPriorMeasurement": true,
       "measurementScriptUnchangedBetweenHeads": true,
-      "browserVerifierAndPrototypeRefreshedAtCurrentHead": true
+      "previousChromiumRunHeadSha": "6a97e7f1d767201a8350bffcee8b1479de97ef04",
+      "currentHeadAdvancedOneCommitSincePreviousChromiumRun": true,
+      "browserVerifierUnchangedSincePreviousChromiumRun": true,
+      "currentHeadChangedBuilderAndGeneratedLabPages": true
     },
     "currentHeadChecks": {
-      "validate": {
-        "result": "PASS",
-        "completedAtUtc": "2026-12-10T12:43:20Z"
-      },
       "preflight": {
         "result": "PASS",
-        "completedAtUtc": "2026-12-10T12:43:40Z"
+        "completedAtUtc": "2026-12-10T12:57:12Z"
+      },
+      "validate": {
+        "result": "PASS",
+        "completedAtUtc": "2026-12-10T12:57:19Z"
       }
     },
     "regeneratedHtmlMatchedCurrentHeadGitBlobs": {
       "index.html": "6589e2b03ae4a7cacbbedace51c240cf3898ab6f",
-      "genealogy-atlas.html": "ca1db9775b8e2d6f87fba7a5a34fc3a25b22b8f4",
-      "cartography-atlas.html": "51d95d3466aad6b7a962d27b7f3e6054095a1e54"
+      "genealogy-atlas.html": "857987c4e2c9bcef1899d78c522c32deb851a2b3",
+      "cartography-atlas.html": "18cd6bc90dc120ad51a619228603fc9f6e881b53"
     }
   },
   "environment": {
@@ -70,7 +73,7 @@
   "verification": {
     "verifierPathAtPrHead": "projects/gb-is-my-strength/prototype/spatial-atlas-lab/verify_lab.mjs",
     "verifierSha256": "c44cc85f1d1181c842e352b682b05cd3a3a00f3b2dee9ae56798d12babb38fa1",
-    "builderSha256": "0bcce46ac2683296812ab963bbdb75e5c3c589b5ad624ccac98d678e2dc964d7",
+    "builderSha256": "c5e44da839ad5dedcda0ed5356cdcb4a7f44a04363014d0f549e7d17a94307df",
     "rawReportPath": "pr742-chromium/verify-report.json",
     "rawReportSha256": "4ade17ecee8210064620f3822e9b4e27393432d835a4323b7bc3b24300526c01",
     "independentAssertions": {
@@ -121,10 +124,10 @@
     },
     {
       "path": "pr742-chromium/01-genealogy-l0-desktop.png",
-      "sha256": "d64c0fdc6610c58ed65e52ddb901e507c9d9f36ee8e7ea34697595287bab109a",
+      "sha256": "b2eed0e1454b391ff508c39d94f8fad4c46e250919dbfccf5738ea1473a1723a",
       "width": 1440,
       "height": 900,
-      "purpose": "Genealogy L0 desktop"
+      "purpose": "Genealogy L0 desktop at the latest PR head"
     },
     {
       "path": "pr742-chromium/02-genealogy-tribes-desktop.png",
@@ -149,21 +152,21 @@
     },
     {
       "path": "pr742-chromium/05-carto-avraam-sa-desktop.png",
-      "sha256": "a0870712b77d924d29531fb081d013f32d8c1d3fd53b3863db6eb625b72b40bf",
+      "sha256": "a872902c619c678d2b53c362d03a853b640326d33f6fc70639976ca7cf9bc0d5",
       "width": 1440,
       "height": 900,
-      "purpose": "Cartography Abraham route with SA labels"
+      "purpose": "Cartography Abraham route with SA labels at the latest PR head"
     },
     {
       "path": "pr742-chromium/06-carto-ishod-corridors-desktop.png",
-      "sha256": "04394a8c813fb17f9dd6e4d9916dc51e7a497fd74a9ec8eb8338f0a58e2812a8",
+      "sha256": "ac1e3bf401b930f22f29a5cd6a89ec6f7b9585b12bb25ef598e168557ff14ba7",
       "width": 1440,
       "height": 900,
-      "purpose": "Cartography Exodus route and Pihahiroth uncertainty corridors"
+      "purpose": "Cartography Exodus route and Pihahiroth uncertainty corridors at the latest PR head"
     },
     {
       "path": "pr742-chromium/07-carto-mobile.png",
-      "sha256": "54f2ded7836db1206d055082565160492df1d54749c1944581ecefc63003b07e",
+      "sha256": "c7cde25145b10031a667266eca01550d0bbe6348312d50129a98186ea86f8928",
       "width": 390,
       "height": 844,
       "purpose": "Cartography mobile screenshot only; no mobile-specific assertions"
@@ -173,7 +176,8 @@
     "The earlier Playwright 1.65.2 launch attempt omitted the documented Debian 12 native-library extraction and is superseded; it is not evidence that the browser was blocked.",
     "PR #742's final report.ok predicate does not gate all recorded fields; the measurements listed under independentAssertions were checked separately against the raw report.",
     "Mobile viewports were resized and screenshots captured, but the verifier has no mobile-specific overflow, keyboard, accessibility, or interaction assertions.",
+    "PR #742's latest commit adds print/PDF and multi-zoom work; this verifier run does not itself generate or inspect a PDF or exercise the new multi-zoom benchmark path.",
     "Firefox, WebKit/Safari, physical devices, touch behavior, and GPU rendering were not tested.",
-    "This tests the isolated PR #742 prototype lab at the current PR head, not the live Product route, Product browser acceptance, owner visual acceptance, or the G09 Dagre/d3-dag comparison."
+    "This tests the isolated PR #742 prototype lab at the latest observed PR head, not the live Product route, Product browser acceptance, owner visual acceptance, or the G09 Dagre/d3-dag comparison."
   ]
 }

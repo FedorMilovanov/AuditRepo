@@ -17,7 +17,7 @@ const sha256 = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex'
 
 assert.equal(manifest.source.pullRequest, 742);
 assert.equal(manifest.source.state, 'OPEN');
-assert.equal(manifest.source.headSha, '6a97e7f1d767201a8350bffcee8b1479de97ef04');
+assert.equal(manifest.source.headSha, 'a29b9ab77e718745dd3e61b79bd216c108d28c34');
 assert.equal(manifest.source.productAnchorSha, '850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5');
 assert.equal(manifest.source.productCheckoutReadOnly, true);
 assert.equal(manifest.source.pr742ModifiedByThisRun, false);
