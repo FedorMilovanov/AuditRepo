@@ -1,0 +1,185 @@
+{
+  "status": "PASS",
+  "project": "gb-is-my-strength",
+  "productAnchor": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+  "suite": "non-browser map contract and regression checks",
+  "blobChecks": {
+    "scripts/validate-map-routes.js": {
+      "expected": "dea4fc582a9fbebaf913357430a4e38ab84342ab",
+      "actual": "dea4fc582a9fbebaf913357430a4e38ab84342ab",
+      "status": "PASS"
+    },
+    "scripts/map-engine-p0-regression-test.js": {
+      "expected": "6843f717af753757ba1d0a670a3e6e1946803b39",
+      "actual": "6843f717af753757ba1d0a670a3e6e1946803b39",
+      "status": "PASS"
+    },
+    "scripts/map-layers-theme-regression-test.js": {
+      "expected": "67c4d9dc92d4798e72c7e91970fd8a5c9bb9495c",
+      "actual": "67c4d9dc92d4798e72c7e91970fd8a5c9bb9495c",
+      "status": "PASS"
+    },
+    "scripts/map-initial-state-regression-test.js": {
+      "expected": "7cf5926cc6a3d1b4b5bc849adfe89870660d7f43",
+      "actual": "7cf5926cc6a3d1b4b5bc849adfe89870660d7f43",
+      "status": "PASS"
+    },
+    "scripts/map-init-source-contract-test.js": {
+      "expected": "463c079afc595ca8594c2ac177adb94ccb4cabc2",
+      "actual": "463c079afc595ca8594c2ac177adb94ccb4cabc2",
+      "status": "PASS"
+    },
+    "scripts/check-map-publication-status.js": {
+      "expected": "fecabda8b31d7180042e3a5dcbba8f672bea3c2e",
+      "actual": "fecabda8b31d7180042e3a5dcbba8f672bea3c2e",
+      "status": "PASS"
+    },
+    "scripts/avraam-map-audit.js": {
+      "expected": "82a99203025ce059866728348d4bf8c1bf058a64",
+      "actual": "82a99203025ce059866728348d4bf8c1bf058a64",
+      "status": "PASS"
+    }
+  },
+  "results": [
+    {
+      "script": "scripts/validate-map-routes.js",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "5405a22c72bc603debcae49298664a14dbedc7004a58181ec3c7bb0d8ec7f7b4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": [
+        "✅ karty/melachim/route.json: 17 places · 6 stages · 7 stories",
+        "✅ karty/nachalo/route.json: 9 places · 5 stages · 0 stories",
+        "✅ karty/pavel/route.json: 10 places · 3 stages · 4 stories",
+        "✅ karty/revelation/route.json: 7 places · 1 stages · 5 stories",
+        "✅ karty/shoftim/route.json: 12 places · 6 stages · 6 stories",
+        "✅ karty/shvatim/route.json: 18 places · 3 stages · 5 stories",
+        "✅ karty/yeshua/route.json: 15 places · 5 stages · 5 stories",
+        "✅ protected map name fixture clean (3 pair(s), 46 live map copy file(s))",
+        "✅ karty hub uses governed audit inventory: 1 published, 9 audit-pending",
+        "✅ karty hub has no disabled/soon cards for live maps",
+        "",
+        "✅ Map route validation passed: 11 route file(s)"
+      ],
+      "stderrTail": [
+        ""
+      ]
+    },
+    {
+      "script": "scripts/map-engine-p0-regression-test.js",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "765547d8b6dbd3ef05f9e84e53b52934608d5dd819c19d218a95be92c6c7c714",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": [
+        "✅ Verified waypoint labels are screen-space readable anchors",
+        "✅ Map notifications use one persistent polite live region",
+        "✅ Ready route data does not show an artificial blocking loading overlay by default",
+        "✅ Screen-space anchors use SVG meet scale and reapply after canvas resize",
+        "✅ Shared MapEngine bootstrap owns route fetch, resources, options and ready state",
+        "✅ Shared runtime boundary delegates boot and owns missing-engine failure UI",
+        "✅ Live route components use the shared bootstrap instead of route-local engine lifecycles",
+        "✅ Route code never monkey-patches shared MapEngine methods",
+        "✅ Shared label declutter uses a generic route annotation contract",
+        "✅ Map pages share one document shell and one search/application rail",
+        "",
+        "✅ map-engine regression guard passed"
+      ],
+      "stderrTail": [
+        ""
+      ]
+    },
+    {
+      "script": "scripts/map-layers-theme-regression-test.js",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "b67c65580ea4f2cd45750e52ba05cfcf03cc15ad4005f8d741fd3d371f4bfcf5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": [
+        "✅ map layer membership/theme/runtime/authored-route/projection/geometry/story-id regression guard passed (11 routes)"
+      ],
+      "stderrTail": [
+        ""
+      ]
+    },
+    {
+      "script": "scripts/map-initial-state-regression-test.js",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "6415e6f3a1b648fc73d73f1e9fd8b84c0b33c5673fc9710b300f1fd14b4fbac0",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": [
+        "✅ map initial-state/deep-link/Avraam heading lifecycle regression guard passed"
+      ],
+      "stderrTail": [
+        ""
+      ]
+    },
+    {
+      "script": "scripts/map-init-source-contract-test.js",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "c7db605defc4e91020afad55124c2d9adedb1e09038411be679bd3e5159dbe38",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": [
+        "✅ Map init source contract regression: legacy direct init remains fail-closed; live routes delegate to shared fail-visible bootstrap"
+      ],
+      "stderrTail": [
+        ""
+      ]
+    },
+    {
+      "script": "scripts/check-map-publication-status.js",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "bfdee73e93eda4d1a6fc287a7ecf2e9064e5e5fe5ea8e585f71afec074d29a11",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": [
+        "[map-publication-status] mode: root, root=.",
+        "",
+        "GB MAP PUBLICATION STATUS AUDIT",
+        "routes=11 checked=10 withheld=1 (nachalo)",
+        "✅ Map publication statuses are consistent"
+      ],
+      "stderrTail": [
+        ""
+      ]
+    },
+    {
+      "script": "scripts/avraam-map-audit.js",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "ae91876ae03f97183d16228b5f4b27791486956723045e71eec3047e688ef241",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": [
+        "✅ shared recovery controls are at least 44px",
+        "✅ MapEngine shared-bootstrap release preserves canonical version contract — 0.60.0",
+        "✅ MapEngine Hebrew tokens use a Hebrew-capable isolated RTL font stack",
+        "✅ MapEngine normalizes rendered Hebrew token language and direction",
+        "✅ MapEngine Hebrew title boundaries declare lang and dir",
+        "✅ MapEngine keeps Russian Hebrew-tab explanations LTR",
+        "✅ MapEngine exposes destroy() method",
+        "✅ MapEngine tracks listeners via _on() helper",
+        "✅ MapEngine has _cleanupAll() that removes listeners",
+        "✅ document.pointermove/pointerup use _on() (no raw addEventListener)",
+        "",
+        "Avraam map audit: 56/56 passed"
+      ],
+      "stderrTail": [
+        ""
+      ]
+    }
+  ],
+  "browserChecks": {
+    "status": "not-run",
+    "reason": "This checker intentionally covers source/data contracts only; browser witness remains a separate gate."
+  },
+  "boundary": {
+    "sourceContracts": "verified",
+    "routeValidation": "verified",
+    "browserRendering": "unproven",
+    "interactiveStaticParity": "unproven",
+    "ownerAcceptance": "unproven",
+    "masterAdmission": "not-requested"
+  }
+}
