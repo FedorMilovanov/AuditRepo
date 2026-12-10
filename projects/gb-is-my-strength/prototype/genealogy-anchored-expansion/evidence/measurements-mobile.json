@@ -1,0 +1,22 @@
+{
+  "harness": "genealogy-anchored-expansion/1",
+  "ts": "2026-12-10T12:10:46.215Z",
+  "viewport": {
+    "w": 390,
+    "h": 800
+  },
+  "mobile": true,
+  "reducedMotion": false,
+  "checks": {
+    "anchorScreenDisplacementPx": 0,
+    "maxNonAnchorWorldDriftPx": 0,
+    "sonsShown": 12,
+    "labels": {
+      "placed": 0,
+      "hidden": 0,
+      "overlaps": 0
+    },
+    "restoreDisplacementPx": 0,
+    "PASS": true
+  }
+}

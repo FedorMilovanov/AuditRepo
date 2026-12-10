@@ -1,0 +1,75 @@
+// Visual-loop runner for genealogy-anchored-expansion lab (evidence capture).
+const { chromium } = require('playwright-core');
+const fs = require('fs');
+const LAB = 'file:///home/user/AuditRepo/projects/gb-is-my-strength/prototype/genealogy-anchored-expansion/index.html';
+const OUT = '/home/user/AuditRepo/projects/gb-is-my-strength/prototype/genealogy-anchored-expansion/evidence';
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const browser = await chromium.launch({
+    executablePath: '/tmp/chromium',
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--force-color-profile=srgb']
+  });
+  const errors = [];
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  const page = await ctx.newPage();
+  page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+
+  await page.goto(LAB);
+  await page.waitForFunction(() => window.__LAB_READY__ === true);
+  await page.waitForTimeout(300);
+
+  // 1) L0 overview
+  await page.screenshot({ path: OUT + '/01-l0-overview-desktop-1440x1000.png' });
+
+  // 2) L1 anchored expansion (full transition)
+  await page.click('#btnExpand');
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: OUT + '/02-l1-anchored-expansion-desktop.png' });
+
+  // 3) L2 detail chip — Judah (messianic)
+  await page.click('[data-id="judah--gen-29-35"] .son-card');
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: OUT + '/03-l2-detail-chip-judah.png' });
+  await page.keyboard.press('Escape');
+
+  // 4) measurements (instant path == prefers-reduced-motion path)
+  await page.keyboard.press('Escape');           // collapse to L0
+  await page.waitForTimeout(600);
+  await page.click('#btnMeasure');
+  await page.waitForFunction(() => window.__LAB_RESULTS__ !== undefined, { timeout: 8000 });
+  const results = await page.evaluate(() => window.__LAB_RESULTS__);
+  fs.writeFileSync(OUT + '/measurements-desktop.json', JSON.stringify(results, null, 2));
+
+  // 5) reduced-motion context run
+  const ctxR = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+  const pageR = await ctxR.newPage();
+  await pageR.goto(LAB);
+  await pageR.waitForFunction(() => window.__LAB_READY__ === true);
+  await pageR.click('#btnMeasure');
+  await pageR.waitForFunction(() => window.__LAB_RESULTS__ !== undefined, { timeout: 8000 });
+  const resultsR = await pageR.evaluate(() => window.__LAB_RESULTS__);
+  fs.writeFileSync(OUT + '/measurements-reduced-motion.json', JSON.stringify(resultsR, null, 2));
+
+  // 6) mobile composition 390x844
+  const ctxM = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const pageM = await ctxM.newPage();
+  await pageM.goto(LAB);
+  await pageM.waitForFunction(() => window.__LAB_READY__ === true);
+  await pageM.click('#btnMobile');               // force mobile geometry on
+  await pageM.click('#btnExpand');
+  await pageM.waitForTimeout(900);
+  await pageM.screenshot({ path: OUT + '/04-l1-mobile-ladder-390x844.png' });
+  await pageM.click('#btnMeasure');
+  await pageM.waitForFunction(() => window.__LAB_RESULTS__ !== undefined, { timeout: 8000 });
+  const resultsM = await pageM.evaluate(() => window.__LAB_RESULTS__);
+  fs.writeFileSync(OUT + '/measurements-mobile.json', JSON.stringify(resultsM, null, 2));
+
+  fs.writeFileSync(OUT + '/runner-errors.json', JSON.stringify(errors, null, 2));
+  console.log('desktop:', JSON.stringify(results.checks));
+  console.log('reduced:', JSON.stringify(resultsR.checks));
+  console.log('mobile :', JSON.stringify(resultsM.checks));
+  console.log('errors :', errors.length);
+  await browser.close();
+})().catch(e => { console.error('RUNNER-ERR', e); process.exit(1); });
