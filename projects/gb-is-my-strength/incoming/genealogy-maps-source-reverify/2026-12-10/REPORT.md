@@ -171,6 +171,37 @@ GitHub job-step API на всех трёх exact heads показывает па
 
 Сравнения Dagre/ELK, telescoping/compression, mobile capacity и Prototype Lab render/interaction claims в этой сессии **не воспроизводились**. Они не становятся принятым Product renderer, production-performance result, browser witness или owner visual acceptance оттого, что записаны в открытом AuditRepo PR. Следующий G09 шаг остаётся у уже назначаемого единственного writer после owner/MAX ownership ACK; этот отчёт не создаёт новый engine/task и не меняет MASTER.
 
+## После подтверждённой доставки: GOLD/source recheck и независимая peer-перепроверка
+
+Первоначальный пакет опубликован с текущей Arena-ветки и уже существующего для этого подхода PR — [AuditRepo #746](https://github.com/FedorMilovanov/AuditRepo/pull/746), initial head `5a368c2c9465cdacc2a9bcf584ad8f15a021c4e6`, base `ea9e815…`. Перед публикацией remote ref и PR отсутствовали; `origin`, текущий checkout и Arena ID `0f6c1b22` совпали с этой сессией. Remote branch API/`ls-remote`, Git blob SHA и скачанный через Contents API файл совпали с локальным. На initial head hosted `preflight` и `validate` прошли. Эта перепроверка — продолжение того же PR #746, не второй PR.
+
+### P1. W45: landed tree подтверждён; это не эквивалент полного commit-архива
+
+Независимый GitHub API readback [Product PR #2519](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2519): closed/merged; его бывший head — `716560175be9f51f120527c79ac2acc2f22e2eb9`, squash merge — `87d00bc91a6a06e649b95b2e4ac3500c2779c48d`. Оба commit object указывают на **одинаковый tree `dd22f7237bfb5021b69d3a3f3d4e505c6f182f71`**. API compare [W45 `51476ba…` → former head](https://github.com/FedorMilovanov/gb-is-my-strength/compare/51476ba113334aace87885ecb4151bde58c2bd3f...716560175be9f51f120527c79ac2acc2f22e2eb9) даёт `ahead_by=249`, `behind_by=0`, merge base `51476ba…`; current Product main `850a1ca…` является потомком `87d00bc…` на один commit.
+
+Это независимо подтверждает узкое утверждение #738/#739: **содержимое финального дерева W45 попало в Product squash tree без tree diff**. Это не доказывает сохранность всех 249 промежуточных commits, не проверяет отдельно заявленные владельцем bundle SHA/offline restore и не доказывает долговечную доступность бывшего PR ref. Поэтому «tree landed» подтверждено; «полная commit-история архивирована» остаётся отдельным claim.
+
+### G1. Mapbox label placement: механизм подтверждён source, не Product acceptance
+
+Проверены только GitHub-hosted источники:
+
+- Архивированная [Mapbox GL Native wiki, Collision Detection](https://github.com/mapbox/mapbox-gl-native/wiki/Collision-Detection) сама датирует архитектурное описание концом 2017 года. В нём прямо описаны viewport-coordinate `GridIndex`, проход символов по priority, глобальная синхронизация `CrossTileSymbolIndex`, стабильность и fade при camera changes, а также жёсткий бюджет кадра.
+- Исторический [Mapbox GL JS PR #5150](https://github.com/mapbox/mapbox-gl-js/pull/5150) merged 2017-10-18: viewport/global placement, foreground collision checks, fade по времени после collision и возможность делить placement на кадры. Это исходный engineering record, не текущая perf-метрика для другого приложения.
+- В актуальном на момент чтения [Mapbox GL JS `v8.json` at `c4cb605…`](https://github.com/mapbox/mapbox-gl-js/blob/c4cb605090382d40a0f3eb204f49cb950577c25c/src/style-spec/reference/v8.json) (blob `0eacc2482dcf0b2a0fb82a4d69859330e413ae22`) определён `text-variable-anchor`: ordered candidates проверяются прежде, чем перейти к следующей подписи. Спецификация также указывает known issue при совместном использовании с `appearances`.
+
+Вердикт: `REFERENCE` для принципов экранного declutter, приоритетов и стабильности labels; не evidence о численной производительности, не выбор Mapbox runtime и не готовый перенос в GENEALOGY. Географический продукт остаётся на одном `MapEngine`; генеалогические координаты не выводятся из screen-space placement.
+
+### G2. Hachure tools: подтверждены как художественные/offline references, не authority картографии
+
+- [`adamold/qgis-hachures@6374cde…`](https://github.com/adamold/qgis-hachures/tree/6374cde1f22647a2b0192f89245a2432d540e08b) описывает DEM-вход, hachure/relief guides и временный polygon layer; GitHub API классифицирует лицензию `GPL-3.0`, README — `GPL-3.0-or-later`.
+- [`iwojima-dev/Raisz_relief_QGIS@91a1ae7…`](https://github.com/iwojima-dev/Raisz_relief_QGIS/tree/91a1ae796161bca62e5ddb37121a8b930dba69e8) указывает QGIS 3.40+, SVG/PDF vector export и прямо называет результат «picture, not a georeferenced raster»; API указывает `GPL-3.0`.
+
+Это подтверждает наличие отдельных QGIS build/art workflows, но не их визуальное качество на наших Product refs, не точность координат/масштаба и не совместимость их кода/выходных материалов с Product. Классификация здесь — `REFERENCE/HOLD` для возможного будущего **offline art-layer** исследования; ничего не копировалось, лицензия/generated-output вопросы не разрешались, и эти плагины не являются вторым runtime или источником географии.
+
+### Непроверенные GOLD claims остаются HOLD
+
+В этой сессии не загружались PDF/arXiv/внешние DOI sources из #736–#739, включая narrow-drawing paper, TimeNets/graph-layout performance literature и Scientific Reports retraction note. Их цитаты и численные выводы остаются peer-reported для этой перепроверки; я не выдаю их за независимо подтверждённые первоисточники. GitHub-hosted Mapbox/QGIS material выше проверен отдельно и не переносит acceptance на Product.
+
 ## Ограничения доказательства
 
-Это source/data reverify, а не product acceptance. Не открывались production browser session, страницы локальной сборки, G09/MapEngine interactions или экспортированные артефакты; не проверялись реальная точность scale, accessibility, print/PDF, performance, визуальное соответствие refs или release witness для `850a1ca`. Не создавался Product code, Product PR, новая ветка или отдельная матрица AuditRepo.
+Это source/data reverify, а не Product acceptance. Не открывались production browser session, страницы локальной сборки, G09/MapEngine interactions или экспортированные артефакты; не проверялись реальная точность scale, accessibility, print/PDF, performance, визуальное соответствие refs или release witness для `850a1ca`. Не создавался Product code или Product PR; использовались только текущая Arena-ветка и AuditRepo PR #746, без альтернативной ветки или новой матрицы.
