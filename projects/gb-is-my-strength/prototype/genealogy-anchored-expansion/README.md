@@ -46,6 +46,14 @@ python3 -m http.server 8000   # затем http://localhost:8000/index.html
 stacked list внутри глифа (Соломон → Иосиф ×27 несёт 25 царей; Маттафа → Мария ×40 — 38 имён)
 → Esc/«← к L1» — контекст сохраняется.
 
+## ts/ — transferable interaction/state module (волна 8, по распоряжению MAX ATLAS)
+TypeScript-модуль взаимодействия (не рендерер): anchored-камера (0px инвариант),
+обратимая машина уровней, epoch-отмена/reentrancy, true reduced-motion, input-map
+(тач/мышь/клавиатура + focus return). 25 тестов (`cd ts && npm install && npm test`).
+Решение «View Transition vs явная интерполяция» — в `ts/README.md` (выбрана явная
+интерполяция; VT — опциональный presentation-слой). Потребители: #742 (АСТРОЛЯБИЯ-SVG),
+#2520 (TACTILE).
+
 ## Файлы
 
 - `index.html` — самодостаточный прототип (zero deps): сцена, камера, раскрытие, LOD,

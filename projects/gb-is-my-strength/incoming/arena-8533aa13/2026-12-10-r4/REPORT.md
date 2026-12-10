@@ -3,6 +3,7 @@
 **Дата:** 2026-12-10 · **Агент:** arena-8533aa13 (Arena, branch `arena/8533aa13-auditrepo`)
 **Тип:** Prototype Lab эксперимент; Product/Research — read-only; MASTER не тронут.
 **Product anchor (read-only):** `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`.
+**Evidence anchor:** `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5` (Product main, read-only).
 **Arena ref:** base `2055b6bcf824547896bff55b2b16b699d9b92793` (owner commit, `#735`);
 AuditRepo origin `github.com/FedorMilovanov/AuditRepo`; PR `#739`.
 

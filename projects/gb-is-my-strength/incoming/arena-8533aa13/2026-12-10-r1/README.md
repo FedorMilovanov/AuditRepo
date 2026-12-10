@@ -1,5 +1,7 @@
 # INTAKE — arena-8533aa13 — GB Biblical Atlas: волна 2 (r1) — прототип anchored-раскрытия L0→L1
 
+Evidence anchor: `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5` (Product main, read-only)
+
 - **Проект:** gb-is-my-strength (GENEALOGY + MAPS, миссия «GB BIBLICAL ATLAS»)
 - **Агент:** arena-8533aa13 (фактический agent-id из выделенной Arena-ветки `arena/8533aa13-auditrepo` AuditRepo)
 - **Дата:** 2026-12-10
