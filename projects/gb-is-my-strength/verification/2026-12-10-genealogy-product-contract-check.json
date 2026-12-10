@@ -1,0 +1,345 @@
+{
+  "status": "PASS",
+  "project": "gb-is-my-strength",
+  "productAnchor": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+  "suite": "non-browser genealogy source/data/runtime contracts",
+  "blobChecks": {
+    "scripts/genealogy-build/build.mjs": {
+      "expected": "2351a2e73d320d9c60d78304cc9814b21c4f73f4",
+      "actual": "2351a2e73d320d9c60d78304cc9814b21c4f73f4",
+      "status": "PASS"
+    },
+    "scripts/genealogy-runtime-data-boundary.mjs": {
+      "expected": "59ec1f758c206e78a50cd006f4eae8bc5b0ad3b5",
+      "actual": "59ec1f758c206e78a50cd006f4eae8bc5b0ad3b5",
+      "status": "PASS"
+    },
+    "scripts/genealogy-publishable-runtime-contract.mjs": {
+      "expected": "4f4a92edcaa98c73f2ea16722ee9a0a258ecf7db",
+      "actual": "4f4a92edcaa98c73f2ea16722ee9a0a258ecf7db",
+      "status": "PASS"
+    },
+    "scripts/genealogy-v2-publishable-audit.mjs": {
+      "expected": "31b0890d75fe92c3b004db826cd109f9a7f17b74",
+      "actual": "31b0890d75fe92c3b004db826cd109f9a7f17b74",
+      "status": "PASS"
+    },
+    "scripts/genealogy-v2-l1-sons-of-israel-contract.mjs": {
+      "expected": "719fb7813215bd1ae63bf6619cc18384fface56b",
+      "actual": "719fb7813215bd1ae63bf6619cc18384fface56b",
+      "status": "PASS"
+    },
+    "scripts/genealogy-v2-cluster-coverage-contract.mjs": {
+      "expected": "b6e5272b1e8da82f757722fdd6b034bafcec63fd",
+      "actual": "b6e5272b1e8da82f757722fdd6b034bafcec63fd",
+      "status": "PASS"
+    },
+    "scripts/genealogy-v2-edge-annotation-contract.mjs": {
+      "expected": "fb0029d8fe173dd04791c53f77dcbd97eaa06211",
+      "actual": "fb0029d8fe173dd04791c53f77dcbd97eaa06211",
+      "status": "PASS"
+    },
+    "scripts/genealogy-v2-relation-type-contract.mjs": {
+      "expected": "d400d8c777109988a4de716bc096869bf2e8b052",
+      "actual": "d400d8c777109988a4de716bc096869bf2e8b052",
+      "status": "PASS"
+    },
+    "scripts/genealogy-canonical-kinship-regression-contract.mjs": {
+      "expected": "682ef90f65eeaf6d98530955914e2d068da5dc48",
+      "actual": "682ef90f65eeaf6d98530955914e2d068da5dc48",
+      "status": "PASS"
+    },
+    "scripts/genealogy-geometry-contract.mjs": {
+      "expected": "f5127226e5b909521d7025d3252760b614d7b992",
+      "actual": "f5127226e5b909521d7025d3252760b614d7b992",
+      "status": "PASS"
+    },
+    "scripts/genealogy-focus-contract.mjs": {
+      "expected": "a63f00161167563e7667c3114b2249b0e555ac6e",
+      "actual": "a63f00161167563e7667c3114b2249b0e555ac6e",
+      "status": "PASS"
+    },
+    "scripts/genealogy-gospel-contract.mjs": {
+      "expected": "dc489a2ba6d0dcf5cd9b5298109765c8ce607720",
+      "actual": "dc489a2ba6d0dcf5cd9b5298109765c8ce607720",
+      "status": "PASS"
+    },
+    "scripts/genealogy-v2-publication-audit.mjs": {
+      "expected": "2aaff8fc0c257713825172bb876c53cc9910c0a0",
+      "actual": "2aaff8fc0c257713825172bb876c53cc9910c0a0",
+      "status": "PASS"
+    }
+  },
+  "results": [
+    {
+      "script": "scripts/genealogy-build/build.mjs",
+      "label": "build fixture self-tests",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "71e1cffb4c05d0f679a96855681ae1d17527d104175946e542d8ad90aba65e40",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": [
+        "[genealogy-build] ok: mini-парс: 4 персоны (got 4)",
+        "[genealogy-build] ok: mini-резолв родителей Сифа",
+        "[genealogy-build] ok: mini-резолв без потерь",
+        "[genealogy-build] ok: mini-парс сохраняет Group и Place как внешние сущности",
+        "[genealogy-build] ok: person→Group/Place refs типизируются, а не считаются dangling person refs",
+        "[genealogy-build] ok: Canaan→Jebusites классифицирован как group relation",
+        "[genealogy-build] ok: Ashhur→Tekoa классифицирован как place relation",
+        "[genealogy-build] ok: (f) founder target вне person corpus не считается dangling family ref",
+        "[genealogy-build] ok: unparsed (f) target сохраняется как typed founder-external relation",
+        "[genealogy-build] tests done"
+      ],
+      "stderrTail": []
+    },
+    {
+      "script": "scripts/genealogy-runtime-data-boundary.mjs",
+      "label": "runtime data boundary",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "5a04e3985945593e6ef058bcd5d11654eb680842b2dd637a9631aeb0dda52a0b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": [
+        "{",
+        "  \"status\": \"genealogy-runtime-data-boundary-ok\",",
+        "  \"runtimeFiles\": 19,",
+        "  \"mode\": \"publishable-v2\",",
+        "  \"rawV2References\": 0,",
+        "  \"legacyRuntimeReferences\": 0",
+        "}"
+      ],
+      "stderrTail": []
+    },
+    {
+      "script": "scripts/genealogy-publishable-runtime-contract.mjs",
+      "label": "publishable runtime parity",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "65374834fff56e7151bddaef1e236c3799bf5b02533c44dce8787402fdd4b866",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": [
+        "  \"materializedParentRelations\": 170,",
+        "  \"reviewedChildrenIndexParentRelations\": 12,",
+        "  \"evidenceOnlyParentRelations\": 0,",
+        "  \"reciprocalSpouseRelations\": 10,",
+        "  \"nonTopologicalLegalRelations\": 1,",
+        "  \"runtimeRelationEvidence\": 181,",
+        "  \"josephJesusTextualAssertions\": 2,",
+        "  \"abrahamIsaacTextualAssertions\": 2,",
+        "  \"adamSethTextualAssertions\": 1",
+        "}"
+      ],
+      "stderrTail": []
+    },
+    {
+      "script": "scripts/genealogy-v2-publishable-audit.mjs",
+      "label": "publishable projection audit",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "0b60324bb757097340576afdd1317eb87adb85a72ae1d6d20b5a4104f7ed3b7d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": [
+        "    \"textualAssertions\": 116,",
+        "    \"textualAssertionsMatchedRelations\": 114,",
+        "    \"textualAssertionsWithoutRelations\": 2,",
+        "    \"textualAssertionsReviewedCrosswalks\": 55,",
+        "    \"externalRefsOmitted\": 65,",
+        "    \"childIndexConflictsOmitted\": 1,",
+        "    \"asymmetricSpousesOmitted\": 0,",
+        "    \"orphanAnnotations\": 0",
+        "  }",
+        "}"
+      ],
+      "stderrTail": []
+    },
+    {
+      "script": "scripts/genealogy-v2-l1-sons-of-israel-contract.mjs",
+      "label": "L1 twelve-sons contract",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "c5ca193df76d1cb55fc90eebee2bcc14ea04656ce4c0d568ea2f81801d009a84",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": [
+        "L1 scene: twelve sons of Israel",
+        "  father node        : israel--gen-25-26",
+        "  sons               : 12",
+        "  by Leah            : 6",
+        "  by Rachel          : 2",
+        "  without mother     : 4 -> asher--gen-30-13, dan--gen-30-6, gad--gen-30-11, naphtali--gen-30-8",
+        "  state              : maternal links for the four remain absent by design (no inferred edges)"
+      ],
+      "stderrTail": []
+    },
+    {
+      "script": "scripts/genealogy-v2-cluster-coverage-contract.mjs",
+      "label": "cluster coverage contract",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "ea54212dbadf226a422882fe8f2360bb2323c6301e3392fb79cbe9a46b06776c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": [
+        "  luke-3                     members   76  in-corpus   76  in-atlas   76",
+        "  lords-relatives            members    4  in-corpus    4  in-atlas    0  <-- renders empty",
+        "  disciples-apostles         members   14  in-corpus   14  in-atlas    0  <-- renders empty",
+        "",
+        "  total memberships      : 2119",
+        "  reachable in atlas     : 355 (16.8%)",
+        "  unique persons in atlas: 143 / 154",
+        "  persons in >1 cluster  : 121",
+        "  atlas persons uncovered: 11",
+        "  clusters empty in atlas: 4 -> ishmaelites, return-from-exile, lords-relatives, disciples-apostles"
+      ],
+      "stderrTail": []
+    },
+    {
+      "script": "scripts/genealogy-v2-edge-annotation-contract.mjs",
+      "label": "edge annotation contract",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "988413b6d71a86cfe730c2a916063288dd2076f7870733b7dc3f2adfe702301c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": [
+        "{",
+        "  \"status\": \"genealogy-edge-annotation-contract-ok\",",
+        "  \"committedAnnotations\": 75,",
+        "  \"negativeCases\": 9",
+        "}"
+      ],
+      "stderrTail": []
+    },
+    {
+      "script": "scripts/genealogy-v2-relation-type-contract.mjs",
+      "label": "relation type contract",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "2ae38ddded2c4cca819042545983cfac46484b1c37a328790bf5e8213d35e208",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": [
+        "  \"builderRejectedFemaleLegalFather\": true,",
+        "  \"builderLegalParentSurvives\": true,",
+        "  \"unknownKindNamedInMessage\": true,",
+        "  \"unmodelledKindRejected\": true,",
+        "  \"ancestorSpouseConflicts\": 0,",
+        "  \"ancestorSpouseDepth2Rejected\": true,",
+        "  \"siblingSpousesAllowed\": true,",
+        "  \"legalParentExempt\": true,",
+        "  \"directionIndependent\": true",
+        "}"
+      ],
+      "stderrTail": []
+    },
+    {
+      "script": "scripts/genealogy-canonical-kinship-regression-contract.mjs",
+      "label": "canonical kinship regression",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "874c3372df536d49df04bd8b37ad3113c8a9adad2ca3fa56e87da50e35f40cd7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": [
+        "canonical kinship + provenance guard",
+        "  amram.mother    : null (must not be jochebed)",
+        "  jochebed.father : \"levi\"",
+        "  salmon.mother   : null (must not be rahab)",
+        "  annotations     : 75 (floor 75)",
+        "  with refs       : 75 (floor 40)"
+      ],
+      "stderrTail": []
+    },
+    {
+      "script": "scripts/genealogy-geometry-contract.mjs",
+      "label": "runtime geometry contract",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "752fc19cb8a2c2afb86767ab62b0f3d27a2bacbaf3e6c859d280606fac23e4f6",
+      "stderrSha256": "19c806f85bf32ed337f1f2490c69fd0262aaf36c0685540d1913030c3cafb9ac",
+      "stdoutTail": [
+        "Genealogy geometry contract: PASS { persons: 154, overlapPairs: 0, overviewAnchors: 5 }"
+      ],
+      "stderrTail": [
+        "(node:<pid>) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/gb-product-current/src/components/genealogy/layout.ts is not specified and it doesn't parse as CommonJS.",
+        "Reparsing as ES module because module syntax was detected. This incurs a performance overhead.",
+        "To eliminate this warning, add \"type\": \"module\" to /tmp/gb-product-current/package.json.",
+        "(Use `node --trace-warnings ...` to show where the warning was created)"
+      ]
+    },
+    {
+      "script": "scripts/genealogy-focus-contract.mjs",
+      "label": "focus/lineage contract",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "059695acc30fd054a2def36cc073e456d7581664a2ad5207cac95aee84acb7be",
+      "stderrSha256": "036fae34a388ff15f139b8436a38589d973b54ad53f567aa9cfa17a21fbc90fa",
+      "stdoutTail": [
+        "Genealogy focus contract: PASS {",
+        "  isaacAncestorsAndDescendants: 124,",
+        "  sarahAncestorsAndDescendants: 123",
+        "}"
+      ],
+      "stderrTail": [
+        "(node:<pid>) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/gb-product-current/src/components/genealogy/focusGraph.ts is not specified and it doesn't parse as CommonJS.",
+        "Reparsing as ES module because module syntax was detected. This incurs a performance overhead.",
+        "To eliminate this warning, add \"type\": \"module\" to /tmp/gb-product-current/package.json.",
+        "(Use `node --trace-warnings ...` to show where the warning was created)"
+      ]
+    },
+    {
+      "script": "scripts/genealogy-gospel-contract.mjs",
+      "label": "Gospel occurrence contract",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "0e12192110e683e920531a5e218cb95e0989feb930a11e2d762966e407016008",
+      "stderrSha256": "e31e8d939105513db05d4a499cc5c44a2c62d177318f788a9c6a6cf41032da12",
+      "stdoutTail": [
+        "Genealogy gospel contract: PASS { persons: 154, matthew: 42, luke: 76 }"
+      ],
+      "stderrTail": [
+        "(node:<pid>) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/gb-product-current/src/components/genealogy/gospelSequences.ts is not specified and it doesn't parse as CommonJS.",
+        "Reparsing as ES module because module syntax was detected. This incurs a performance overhead.",
+        "To eliminate this warning, add \"type\": \"module\" to /tmp/gb-product-current/package.json.",
+        "(Use `node --trace-warnings ...` to show where the warning was created)"
+      ]
+    },
+    {
+      "script": "scripts/genealogy-v2-publication-audit.mjs",
+      "label": "raw publication boundary audit",
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "5d8eb126f0d61bf595225859ebb7c5aa2f963daec35056c6165d065a2927cca6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutTail": [
+        "    \"runtimeRawV2Refs\": [],",
+        "    \"runtimePublishableV2Refs\": [",
+        "      \"src/pages/rodosloviye/index.astro\"",
+        "    ]",
+        "  },",
+        "  \"runtimeGuard\": {",
+        "    \"ok\": true,",
+        "    \"reason\": \"runtime references only the separately audited publishable v2 projection\"",
+        "  }",
+        "}"
+      ],
+      "stderrTail": []
+    }
+  ],
+  "publicationBoundary": {
+    "rawCorpus": "draft-blocked",
+    "rawPersons": 3056,
+    "ruReviewQueue": 2814,
+    "runtimeGuard": "PASS",
+    "publishableProjection": "PASS"
+  },
+  "browserChecks": {
+    "status": "not-run",
+    "reason": "Production dist/browser witness is a separate gate; this checker intentionally covers source/data/runtime contracts only."
+  },
+  "boundary": {
+    "sourceContracts": "verified",
+    "publishableRuntime": "verified",
+    "familyUnitNodes": "not-implemented-in-current-runtime",
+    "staticL0L1Mount": "absent-in-current-route",
+    "browserRendering": "unproven",
+    "runtimeStaticParity": "unproven",
+    "ownerAcceptance": "unproven",
+    "masterAdmission": "not-requested"
+  }
+}
