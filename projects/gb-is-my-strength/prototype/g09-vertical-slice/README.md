@@ -62,3 +62,16 @@ SVG-специмены рендерены и просмотрены через r
 `evidence/metrics-v2.json`. Оригинал эталона: `reference/ref06-original.webp`.
 Gap-таблица и находка по данным (поколение детей 12 сыновей почти отсутствует):
 `research/REPORT-wave3.md`.
+
+## Волна 4 — интерактивный контракт + View Transitions (кандидат, НЕ product delivery)
+
+`app/slice-state.mjs` + `app/slice-render.mjs` (чистые модули, zero-dep) →
+`app/g09-slice.html` (самодостаточный интерактивный срез: L0 → Иаков → Иуда → возврат
+Δ=0, механика View Transitions API с fallback). Контрактные тесты
+`research/test-slice-contract.mjs` → 9/9 PASS (`evidence/slice-contract-test.json`):
+Δ=0 (23 узла), возврат идентичен исходному, честные статусы (4 «мать не записана»),
+355 реальных membership'ов, уникальность view-transition-name, негативный контроль
+метрики. Gold G-7 (View Transitions API, первичные источники, риски, чек-лист
+браузерной проверки) — `research/REPORT-wave4.md`. Состояния:
+`evidence/slice-states-{l0,l1,l2}.svg`. Браузерная анимация VT — HOLD (нет
+headless-браузера в среде); заявлена только проверенная логика.
