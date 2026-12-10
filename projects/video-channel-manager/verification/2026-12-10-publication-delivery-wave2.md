@@ -89,7 +89,7 @@ A read-only Task Scheduler snapshot found:
 - tasks #10–#12 were disabled and had never run;
 - no Quote v6 or Quiz S04 external tasks were installed.
 
-The intended OldPoet Desktop Commander identity was offline; another connected desktop session was online under a different profile. No task, file or credential was changed through that alternate session. Installation of Quote/Quiz external dispatch remains an owner-account decision.
+The previously used Desktop Commander identity was offline; an alternate connected session was online under a different profile. No task, file or credential was changed through that alternate session. Installation of Quote/Quiz external dispatch remains an owner-account decision.
 
 ## 7. PR and activation boundaries
 
