@@ -116,12 +116,12 @@ W29 screened the 32 exact-guarded historical replies of at least 160 characters 
 - **Residual author/ID uncertainty:** CLOSED — 107/107 exact IDs, 107/107 owner authors, 107/107 parent readbacks.
 - **Text reconciliation:** CLOSED — 104 exact text matches; three documented live text changes, all with exact IDs.
 - **Content screen:** CLOSED for the scoped historical archive — existing research records, W29’s 32 long-item screen, W31’s 71 short exact-guarded screen, and W31’s 107-row residual screen cover the archive. Personal, subjective, visual and creative-process items remain explicitly classified as such.
-- **Owner correction candidate:** one imprecise “five years” interval statement; exact interval is 4 years, 3 months, 17 days. No public edit was made without approval.
+- **Owner correction candidate:** reply ID `UgxPNsPVT-P6T8G2uex4AaABAg.AdZfSM9sD5gAdvyuQIq2fH` in video [`ZArgxRj7Vro`](https://www.youtube.com/watch?v=ZArgxRj7Vro), published 2026-12-02 20:59:46 UTC, was re-read through the YouTube API: exact parent verified, exact reply ID found, owner author, text unchanged. It says “five years”; the exact interval is 4 years, 3 months, 17 days. No public edit was made without approval.
 - **No missing reply IDs, no non-owner authors, no duplicate publication, no new provider writes, and no Product code change.**
 - **No MASTER update:** this is a historical archive-quality correction, not a current Product defect.
 
 ### Final remaining action
 
-The only public-content correction candidate is the “five years” wording in the Mayakovsky/Esenin comparison. If the owner approves, update that single reply to “чуть более четырёх лет” or “4 года и почти 4 месяца”. Until then, the audit is provenance-closed and content-screened, with this one explicitly recorded precision discrepancy.
+The only public-content correction candidate is reply `UgxPNsPVT-P6T8G2uex4AaABAg.AdZfSM9sD5gAdvyuQIq2fH`. If the owner approves, replace “пять лет” with: “Маяковский пережил Есенина чуть более чем на четыре года — 4 года, 3 месяца и 17 дней.” Until then, no provider write is made.
 
 **W31 archive audit: closed with one owner-approved wording correction pending.**
