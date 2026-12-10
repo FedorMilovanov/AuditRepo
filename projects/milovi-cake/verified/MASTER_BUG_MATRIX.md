@@ -39,7 +39,7 @@
 
 | ID | Missing decision |
 |---|---|
-| MC-GSC-PRODUCT-SEMANTICS-001 | Decide whether Product rich-result markup should be limited to the two dedicated product surfaces (three bento variants and one meringue roll). Remove Product nodes and seven duplicate Offer nodes from mixed home/category landing pages, using factual CollectionPage/ItemList links where useful; preserve visible prices and links. Do not invent total prices, reviews, ratings, stock, shipping details or return policy. Do not invent total prices, reviews, ratings, stock, shipping details or return policy. Product #145; current Google indexed URL Inspection evidence is in the 2026-12-10 verification report. |
+| MC-GSC-PRODUCT-SEMANTICS-001 | Decide whether to retain Product markup on mixed landing pages despite indexed rich-result errors or limit Product markup to dedicated product surfaces and use CollectionPage/ItemList links on mixed pages. Historical Search Appearance shows 25 Product-snippet clicks / 631 impressions in 90 days (21/482 from meringue; 3/73 wedding), while the latest indexed inspection is post-crawl Dec 9 and Search Analytics data is final only through Dec 8. Wait for post-crawl finalized data before removing markup. Preserve the dedicated surfaces and do not invent total prices, reviews, ratings, stock, shipping details or return policy. Do not invent total prices, reviews, ratings, stock, shipping details or return policy. Product #145; current Google indexed URL Inspection evidence is in the 2026-12-10 verification report. |
 
 ## Current disposition
 
