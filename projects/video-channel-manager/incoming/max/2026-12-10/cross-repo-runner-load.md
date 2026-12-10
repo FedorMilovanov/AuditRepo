@@ -55,3 +55,12 @@ VCM had four queued workflow runs across PR #1221 and #1222 and no in-progress r
 - **Strongly consistent:** cross-repository activity materially contributes to VCM's runner wait. If the account uses a 20-concurrent-job cap, 16 active jobs leaves only four slots, consistent with the VCM queued runs.
 - **Not proven:** the connected GitHub account's actual plan/concurrency cap, or that the cap was exactly saturated at this instant. No billing-plan evidence or explicit runner-queue reason was available.
 - **Scope:** this is a VCM diagnostic only. No changes were made to TheLegendaryPoet, GB, Milovi Cake or DeepMovieReview. A separate owner-authorized audit is needed before changing their workflows.
+
+## Second observation
+
+A follow-up read-only query of TheLegendaryPoet at approximately 06:35 UTC found 8 in-progress runs and **9 active jobs** (down from 11):
+- Five remaining jobs were explicit long-polling certification jobs.
+- Four were actual brand/browser work.
+- One earlier Hall offline-exhibit run had completed.
+
+If the previously observed GB (3), Milovi Cake (1) and DeepMovieReview (1) jobs remained active, the cross-repo total at this second observation was approximately 14 jobs. This confirms the load is transient and falling, while the long-polling jobs remain material runner consumers.
