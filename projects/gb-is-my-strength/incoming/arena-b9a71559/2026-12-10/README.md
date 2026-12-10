@@ -1,0 +1,25 @@
+# G09 layout-library comparison — 2026-12-10
+
+## Identity
+
+- Project: `gb-is-my-strength`.
+- Source repository: `FedorMilovanov/gb-is-my-strength`.
+- Agent: `arena/b9a71559-auditrepo`.
+- Date: `2026-12-10`.
+- Audited anchor (Product): `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`.
+- **Branch/session:** `arena/b9a71559-auditrepo`, based on AuditRepo `cfb7ff60f796b066618474b1385512efdbe4d34b`.
+- **Type:** bounded, reproducible layout-engine comparison. Product and Research were read-only. No Product implementation, MASTER/WORK_QUEUE edit, visual acceptance, or migration decision is included.
+- **Purpose:** add an independent `d3-dag@2.0.0` comparison to the already-open Dagre/ELK experiment in AuditRepo #736. This package is evidence, not a new G09 writer assignment.
+
+## Contents
+
+- `REPORT.md` — scope, method, result, limits, and relationship to current G09 evidence.
+- `artifacts/layout-benchmark.mjs` — portable harness; requires an exact Product checkout and a separate temporary dependency prefix.
+- `artifacts/package.json` / `package-lock.json` — pinned benchmark dependencies and npm integrity records.
+- `evidence/run-01.json`, `run-02.json` — two fresh-process measurements, including raw per-sample timing arrays and deterministic layout hashes.
+
+No Product JSON or binary reference images are copied into this package. The harness verifies SHA-256 for the four source files before measuring.
+
+## Status
+
+**EXPERIMENTAL only.** d3-dag preserves the same 75 distinct rank rows; it does not fix the scene-composition issue. No visual/browser/device comparison was performed. Do not treat the benchmark as a renderer recommendation, an FPS claim, or evidence that pending relation claims are correct.
