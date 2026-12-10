@@ -6,12 +6,12 @@
 
 | Field | Value |
 |---|---:|
-| Active work units | **0** |
+| Active work units | **2** |
 | Direct current defects | **0** |
 | Verified necessary improvements | **0** |
 | Narrowed residuals | **0** |
-| System verification lanes | **0** |
-| Owner decisions | **0** |
+| System verification lanes | **1** |
+| Owner decisions | **1** |
 | Closed/stale/duplicate/absorbed rows in MASTER | **0** |
 
 ## CURRENT DEFECTS — 0
@@ -29,17 +29,23 @@
 | ID | Current residual | Next boundary | Evidence |
 |---|---|---|---|
 
-## SYSTEM VERIFICATION LANES — 0
+## SYSTEM VERIFICATION LANES — 1
 
 | ID | Verified work package | Next boundary |
 |---|---|---|
+| MC-ANALYTICS-ORIGIN-001 | Restrict GA4/Метрика provider initialization, LCP and public lead-goal transport to the exact canonical production origin. Product #223; candidate PR #226. Main/live release 1ad83fbc51c8553628f254e48fcbaa77247c222c had no origin guard. | Certify exact PR HEAD through all required CI/Pages/browser gates, merge and deploy; verify consented production beacons and subsequent natural provider receipt. Do not treat intercepted fixtures as real visits. |
 
-## OWNER DECISIONS — 0
+## OWNER DECISIONS — 1
 
 | ID | Missing decision |
 |---|---|
+| MC-GSC-PRODUCT-SEMANTICS-001 | Decide whether 14 variable-price/minimum-order custom cake nodes should remain Product data with no Product rich-result eligibility or be represented as custom-order Service/no Product nodes. Preserve 11 genuine fixed-price offers. Do not invent total prices, reviews, ratings, stock, shipping details or return policy. Product #145; current Google indexed URL Inspection evidence is in the 2026-12-10 verification report. |
 
 ## Current disposition
+
+2026-12-10 W25: re-admitted one active analytics-origin verification lane (MC-ANALYTICS-ORIGIN-001) and one structured-data semantics owner decision (MC-GSC-PRODUCT-SEMANTICS-001). Current production release is exact 1ad83fbc51c8553628f254e48fcbaa77247c222c. Product #223 candidate PR #226 is open at 6f669c5a17f600d304eb48dec3c2240232356937; Repository Hygiene passed, Menu Visual Proof and Cake Sanity were running, Browser Compatibility was queued at the recorded snapshot. The previous exact-head Cake Sanity failure was only the new Playwright file missing from DEV_TOOLING_JS; one-line allowlist correction is on the current head. No merge/deploy or final QA claim. GSC URL Inspection inspected eight indexed pages: all eight index/fetch/canonical checks pass; six Product rich-results verdicts fail on 14 variable/minimum-order Product nodes lacking offers/reviews/ratings; two pages pass. Eleven honest priced offers still have optional merchant-field warnings. No stock, reviews, ratings, shipping or returns were fabricated. Detailed evidence: ../verification/2026-12-10-sites-analytics-waves/REPORT.md.
+
+2026-12-10 W24: local Sites Analytics daily-report calendar corrected after proving the checker changed its expected date at midnight although the Windows task starts at 09:00 local with a 10-minute execution limit. Before 09:10, the previous report remains current unless the new run has already attempted; failed early attempts are not hidden. Seven focused calendar tests, all five project readers and current health check passed. Local-only operational scripts were backed up; no Product source files changed. See the same W25 report.
 
 2026-12-09 MAX SOLO: retired `MC-CART-CAPACITY-AUTHORITY-001` on merged and published [Product #222](https://github.com/FedorMilovanov/Milovi_Cake/pull/222), exact resulting release `1f885befe465603755ac9c5a827a2ace046234c9`. All four candidate workflows SUCCESS; resulting-main 945 browser cases PASS, 30/30 Pages artifact cases and 46 production smoke checks with 0 informational warnings; exact LIVE SHA verified. Active 1→0. See [closure ledger](CLOSURE_LEDGER.md#2026-12-09--cart-identity-and-final-root-contracts). No mandatory verified technical work remains in this MASTER; distinct corporate development and SEO observation remain outside it. This is bounded technical acceptance, not proof of universal absence of defects, physical-device acceptance or field performance budgets.
 
@@ -65,7 +71,7 @@ The 2026-09-12 suburb sitemap-freshness root and `MC-WEBKIT-RESILIENCE-001` (clo
 
 `MC-LIGHTHOUSE-TBT-DIVERGENCE-001` is reconciled into `MC-MOBILE-PERF-BUDGET-001` (`Milovi_Cake#100`): CI `Lighthouse` workflows are green, while strict owner mobile LCP/TBT budgets remain unproven in cold runs and field CrUX.
 
-Product issue `#82` closed `completed` on `2026-11-05`. Measurement/GSC wait-for-signal items `#84` and `#145` remain in `../WORK_QUEUE.md`, not MASTER defects.
+Product issue `#82` closed `completed` on `2026-11-05`. Product #84 closed after the settled-window evaluation on 2026-12-09; see CLOSURE_LEDGER.md. Product #145 moved from optional queue to the single current owner-decision row after official URL Inspection evidence on 2026-12-10.
 
 ## Terminal rule
 

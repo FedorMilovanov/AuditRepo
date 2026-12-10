@@ -3,24 +3,19 @@
 - Source repo: `FedorMilovanov/Milovi_Cake`
 - Production URL: https://milovicake.ru
 - Main branch: `main`
-- AuditRepo status: `active / 1 direct defect + 1 narrowed residual (Milovi_Cake#100)`
+- AuditRepo status: `active / 1 system verification lane + 1 owner decision (Milovi_Cake#223, #145)`
 
 Current Product/CI/deploy truth remains in the source repository. AuditRepo records exact-anchor evidence and current necessary work; it does not mirror every Product commit.
 
-## Current audit position
+## Current audit position — 2026-12-10
 
-Current-head reconciliation on `2026-12-02` is anchored to `FedorMilovanov/Milovi_Cake@025b9b241c0d51156157f54f7f65320918dc7179` (`main` after merged Product PR `#200`), with predecessor `c02678ae8229ccae88116e71231e2d97c0748b7b` preserved for exact comparison:
+Current source and deployed production anchor: **FedorMilovanov/Milovi_Cake@1ad83fbc51c8553628f254e48fcbaa77247c222c**; public release.json independently returned the same SHA.
 
-- `MC-CATALOG-ATTR-ESCAPE-001` is a direct current Product accessibility/DOM-integrity defect: on `/` and all 14 suburb catalog pages, the quoted `Пирожное "Павлова"` name truncates three image alts and two carousel-button labels and creates five stray attributes per route. Exact source ownership is `js/main.js`. At merged head `025b9b2`, clean-checkout Chromium DOM and independent CDP accessibility-tree probes reproduced 45 truncated image alts/names, 30 truncated arrow names, 75 malformed attributes and 15 correct visible headings. Product PR `#200` is merged and did not repair the sink. Current-head Pages deployment `8234699753` and CI live-release/transport-smoke succeeded for exact `025b9b2`; SABLE's direct production fetch failed and production rendered DOM remains unobserved.
-- `MC-MOBILE-PERF-BUDGET-001` remains one narrowed residual (`Milovi_Cake#100`). A/B `46932555667` completed `success`; the owner reports TBT improvement but explicitly retains open LCP/field-p75 boundaries. SABLE could not download/read the raw artifact in three attempts, so no independent performance closure is claimed.
-- KESTREL PR `#622` Telegram duality is intentional and regression-tested (direct chat for contact, channel for presence); its categorical VK absence claims are narrowed by current VCM CLI/modules/runbooks and historical accepted writes. ARGENT PR `#621` is closed/withdrawn and is not current peer verification.
-- CALIPER PR `#623` is an open separate intake. SABLE corroborates only its pre-choice consent-state mechanism and keeps its candidates independent; no CALIPER row or counter is imported.
-
-Earlier `2026-11-21` reconciliation at `8c67865d37e79f2772558f90c231f3aa2d604fc5` (PR `#182`):
-
-- `MC-WEBKIT-RESILIENCE-001` is **closed** (PR `#107` merged; PR `#181` eliminated WebKit harness overload; PR `#182` passed all 4 WebKit and 2 Firefox jobs).
-- `MC-LIGHTHOUSE-TBT-DIVERGENCE-001` is reconciled into `MC-MOBILE-PERF-BUDGET-001` (`Milovi_Cake#100`): CI `Lighthouse` and `Lighthouse artifact` now pass (`8` consecutive `success` runs), while non-blocking live LCP warnings (`/` and `/meringue-roll/`) and `/` artifact max TBT tails keep `#100` open under owner policy.
-- `Milovi_Cake#82` closed `completed` (`2026-11-05`). Wait-for-signal/GSC items `Milovi_Cake#84` and `Milovi_Cake#145` are parked in `WORK_QUEUE.md`.
+- **Milovi_Cake#223 — one active system verification lane.** Main's consent-aware loader had no exact-origin restriction. Existing Product PR [#226](https://github.com/FedorMilovanov/Milovi_Cake/pull/226) adds the canonical HTTPS origin gate and intercepted multi-origin tests. Current head at this report is **6f669c5a17f600d304eb48dec3c2240232356937**. Repository Hygiene passed; the remaining exact-head CI/browser gates were not yet complete. Do not merge or claim production repair until full QA, Pages artifact, live release identity and natural provider receipt are verified.
+- **Milovi_Cake#145 — one owner decision.** Official Google URL Inspection API returned indexed-version results for eight pages. All eight are indexed/fetched with matching canonical; six pages have Product rich-results FAIL caused by 14 variable/minimum-order Product nodes without offers/reviews/ratings, while Bento and Meringue dedicated surfaces pass. Eleven genuine fixed-price offers remain with optional merchant-field warnings. No stock, review, shipping or return policy may be invented. Decide whether custom-order nodes remain non-rich-result Product data or become Service/no Product markup.
+- **Milovi_Cake#84 is closed** after the fixed settled-window evaluation; the evidence did not establish a durable causal copy effect. The supplementary Yandex export was sparse and was not used as a complete traffic census.
+- **Milovi_Cake#100 is closed** as a bounded investigation disposition on 2026-12-09; this does not assert universal field p75 or every laboratory budget passed.
+- The previous 2026-12-02 current-head report is retained as historical evidence, not a current backlog mirror. See the W25 report and closure ledger.
 
 ## Navigation
 
@@ -30,7 +25,8 @@ Earlier `2026-11-21` reconciliation at `8c67865d37e79f2772558f90c231f3aa2d604fc5
 - `WORK_QUEUE.md` — non-defect follow-ups and measurement-first work.
 - `reverify/CURRENT_HEAD_REVERIFY_2026-12-02_025b9b2.md` — latest current-HEAD reconciliation (`025b9b2`, merged PR `#200`).
 - `reverify/CURRENT_HEAD_REVERIFY_2026-12-02_c02678a.md` — preserved same-day predecessor reconciliation.
-- `verification/2026-12-02-sable-current-head/REPORT.md` — current defect admission and residual-preservation evidence.
+- `verification/2026-12-10-sites-analytics-waves/REPORT.md` — current Sites Analytics, Google rich-results, local calendar and cross-project handoff evidence.
+- `verification/2026-12-02-sable-current-head/REPORT.md` — historical defect admission and residual-preservation evidence.
 - `incoming/SABLE/2026-12-02/` — raw SABLE intake, probes, overlap comments and claim boundaries; `evidence/current-025b9b2/` holds the exact merged-head runtime/source recheck.
 - `reverify/CURRENT_HEAD_REVERIFY_2026-11-21_8c67865.md` — prior `8c67865d` verification.
 - `reverify/REVERIFY_76675a2_2026-10-29_current-owners.md` — prior `76675a2` verification record.
