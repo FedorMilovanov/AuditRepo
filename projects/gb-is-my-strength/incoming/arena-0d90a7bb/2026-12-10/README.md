@@ -41,6 +41,8 @@
 | `evidence/15` | The zoom/visibility curve, the anchor-loss mechanism, the shared-space negative result, and the 4 % fill measurement |
 | `WAVE8.md` | Eighth wave: the transition built and tested — 75/75 reversibility, morph keyframes, and the discovery that a lineage is a 0-wide column, not a canvas |
 | `evidence/16` | Exhaustive state-machine test, morph travel/crossing measurements, and the aspect-0.000 endpoint |
+| `WAVE9.md` | Ninth wave: mobile cadence for a lineage column on 390 px — four models measured, and the discovery that the owner has no mobile genealogy reference |
+| `evidence/17` | Per-generation pixel budget, tap-target constraint, narrow-drawing numbers, and four render-iteration defects |
 
 Reproduction is deterministic: the harness reads only `data/genealogy/v2/publishable/{persons,relations}.json` at the anchor above and re-implements the shipped `layout.ts` parameters. See `artifacts/README.md`.
 

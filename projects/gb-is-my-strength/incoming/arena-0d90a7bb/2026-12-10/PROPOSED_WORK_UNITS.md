@@ -510,3 +510,40 @@ columns. (4) No person is ever rendered below 8 px while a lineage is open.
 `artifacts/fit-over-anchors.mjs` and the §2 fix: the correct operation for L1 is pan,
 not a better fit.
 
+---
+
+## 17. `GBS-GENEALOGY-MOBILE-COLUMN-CADENCE` — mobile composition, suggested P1
+### (measurement + honest reference gap; see `WAVE9.md`, `evidence/17`)
+
+**Current problem.** On 390 × 844 a fitted column gives **8.7 px per generation,
+~7.2 px cards, ~1.2 px text** — the same pathology wave 1 measured on the shipped site
+(zoom 0.0413, 7.1 × 4.6 px cards). And the owner's reference set contains **no mobile
+genealogy composition at all**: all three mobile references in
+`docs/design-references/reference_manifest.csv` are maps.
+
+**Measured alternatives** (real corpus, 75 generations):
+
+| model | result |
+|---|---|
+| fit whole column | reject: 8.7 px/row |
+| **pan along at legible zoom** | card 300×82 + 14 gap → 6 generations/screen, 82 px tap target, 13 screens |
+| telescoped runs | 58 name-list rows → 3 glyphs → 20 rows, 4 screens |
+| narrow drawing (arXiv:2607.06029) | 19–36 px chords at usable c → below tap-target width |
+
+**Proposed action.** Mobile L1 = pan-along column at a legible zoom (never a fit), with
+telescoped runs applied when a name-list run is present. Peeking next card as the
+scroll affordance. Do not adopt the bucket/narrow-drawing model without an owner
+decision — it is space-efficient but its elements are narrower than a tap target.
+
+**Acceptance.** (1) At 390 × 844 a person card is ≥ 80 px tall and body text ≥ 10 px;
+no element is both interactive and narrower than 44 px. (2) Vertical position along the
+column is restorable (returning lands on the same generation). (3) Applying telescoped
+runs reduces the screen count without changing which persons exist. (4) Landscape
+844 × 390 is measured, not assumed. (5) The UI does not claim to match an owner mobile
+reference, because none exists.
+
+**Evidence.** `evidence/17`, render `artifacts/renders/mobile-column-candidate.png`.
+**Owner decision required:** whether a mobile genealogy composition should follow the
+desktop genealogy idiom (my proposal) or inherit the mobile *map* idiom from references
+03/01 — the repository cannot answer this, only the owner can.
+

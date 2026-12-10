@@ -63,3 +63,9 @@ runtime and must not be cited as such (`WAVE5.md` §5, `evidence/13` §7).
 |---|---|---|
 | `morph-keyframes.png` | Four-frame filmstrip of the L0→L1 morph for the largest glyph: pills travelling 125–751 px to their tree positions under one shared normalisation. | The only artifact that shows the transition rather than an endpoint, and the only one that makes the column collapse (aspect → 0) visible. Re-derivable from `artifacts/morph-state-machine.mjs`; fixture, not a browser witness. |
 
+### Wave 9 (2026-12-10)
+
+| file | what it is | retention justification |
+|---|---|---|
+| `mobile-column-candidate.png` | 390×844 render of the recommended mobile L1: pan-along generation column, 6 generations + 1 peeking card, 82 px tap targets, 13 screens for 75 generations. | The only mobile artifact in the package that is a *composition* rather than a capacity measurement, and the only one showing the tap-target argument. **Extrapolation, not a reference match** — the owner has no mobile genealogy reference. Fixture; re-derivable from `artifacts/mobile-column.mjs`. |
+
