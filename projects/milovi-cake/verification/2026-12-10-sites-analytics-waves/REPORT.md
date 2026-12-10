@@ -1,0 +1,102 @@
+# Sites Analytics W21–W25 — current cross-project verification
+
+**Date:** 2026-12-10  
+**Evidence class:** read-only API/source inspection plus one bounded local operational fix  
+**Canonical anchors:** Milovi Cake main/live 1ad83fbc51c8553628f254e48fcbaa77247c222c; GB main 5502cfdcfd73f3bc1a2d21d02a46d8ab0a77c8f4; TLP main 94c8d4fdce61ad9954e7cff2fccc32d0faf94f5f.
+
+## Executive disposition
+
+- Milovi Cake #84 is closed after the fixed-window Search Console evaluation; the supplementary free Yandex export completed but was sparse.
+- Milovi Cake #223 remains one active Product system-verification lane. PR #226 is open; the latest recorded head is 6f669c5a17f600d304eb48dec3c2240232356937. No merge or production repair is claimed.
+- Milovi Cake #145 is now an owner decision backed by eight official Google URL Inspection results. All eight URLs are indexed and canonicalized correctly; six have Product rich-result errors on 14 variable/minimum-order Product nodes. Do not fabricate prices, reviews, ratings, stock, shipping or returns.
+- A local Sites Analytics calendar defect was corrected and verified with seven focused tests, all five project readers and the current health check. This change is local operational tooling, not a Product repository commit.
+- GB #2517 remains assigned by scope to the canonical SYSTEM MAX/analytics owner. Source revalidation found no implementation PR; no competing writer was created.
+- TLP #633/#653 are not safe to merge from this analytics lane. Their source branches diverge materially from current main and their old CI evidence does not certify current main.
+
+## 1. Milovi Cake #84 — historical SEO evaluation closed
+
+Product issue [#84](https://github.com/FedorMilovanov/Milovi_Cake/issues/84) was closed completed after official Search Console API evidence compared the settled Oct 12–25 and Oct 27–Nov 9 windows, exact page-filtered totals, property controls, devices and matched queries.
+
+The immediate post-edit window improved, but a short Nov 2–5 spike dominated and the later rolling window deteriorated. This does not establish a durable causal copy/ranking effect. Keep the existing page copy, visible pricing, canonical and provenance unchanged; no keyword stuffing, automatic rewrite or rollback.
+
+The free Yandex Webmaster export also completed without resubmission. Its original gzip, manifest and SHA-256 remain local under %LOCALAPPDATA%\\SitesAnalytics\\reports. Returned query/region rows are sparse; they are not complete page totals and absent dates must not be imputed as zero. No private traffic totals are reproduced here.
+
+## 2. Milovi Cake #223 — provider transport origin boundary
+
+Production release.json returned 1ad83fbc51c8553628f254e48fcbaa77247c222c, equal to current main. The exact main loader did not restrict analytics transport to the canonical production origin.
+
+Existing [Product PR #226](https://github.com/FedorMilovanov/Milovi_Cake/pull/226) adds an exact https://milovicake.ru origin guard to provider initialization, LCP completion and public goal emission; it keeps consent state and UI intact. Tests use intercepted provider requests and local source bytes served behind a canonical-origin fixture; no real visits are generated.
+
+- Isolated predecessor candidate: 14/14 origin/consent cases passed across seven origin variants. This is not a full Product release certificate.
+- The initial integrated candidate 5593346a had Repository Hygiene, Menu Visual Proof and Browser Compatibility success; Cake Sanity failed only because tests/analytics-origin.spec.js was not yet registered in DEV_TOOLING_JS.
+- The current head 6f669c5a adds exactly one dev-tooling allowlist entry in scripts/audit.py; the production ALLOWED_JS runtime list is unchanged.
+- At the recorded snapshot, Repository Hygiene passed; Menu Visual Proof and Cake Sanity were running; Browser Compatibility was queued.
+
+**Not complete:** full exact-head npm run qa, Pages artifact audit, all browser checks, merge, deployment, exact live SHA and later natural provider receipt. Keep #223 open until those witnesses exist.
+
+## 3. Milovi Cake #145 — official Google indexed rich-results evidence
+
+The Google OAuth token is valid with the existing read-only Search Console scope. Eight one-shot URL Inspection API calls succeeded for the current domain property. Production release identity was independently checked against release.json.
+
+| URL | Index verdict | Page fetch | Rich-results verdict |
+|---|---|---|---|
+| / | PASS | SUCCESSFUL | FAIL |
+| /bento-torty/ | PASS | SUCCESSFUL | PASS |
+| /meringue-roll/ | PASS | SUCCESSFUL | PASS |
+| /svadebnye-torty/ | PASS | SUCCESSFUL | FAIL |
+| /tort-na-den-rozhdeniya/ | PASS | SUCCESSFUL | FAIL |
+| /zakazat-tort-spb/ | PASS | SUCCESSFUL | FAIL |
+| /detskie-torty/ | PASS | SUCCESSFUL | FAIL |
+| /tort-s-dostavkoy/ | PASS | SUCCESSFUL | FAIL |
+
+All eight had robots allowed, indexing allowed and Google canonical equal to the declared canonical. Last indexed crawls ranged from 2026-11-15 to 2026-12-09.
+
+The 14 Product objects without offers, review or aggregateRating produce Google rich-results ERRORs: home 4, wedding 3, birthday 2, order-spb 2, children 2, delivery 1. These are variable-price or minimum-order custom items. The 11 genuine fixed-price Product/Offer entities remain free of those errors, but carry optional warnings for missing availability, shipping details and return policy; some also lack review/rating.
+
+**Safe next decision:** keep the 11 genuine fixed-price offers. Decide whether the 14 bespoke custom-order nodes should remain Product data without rich-result eligibility or be represented as Service/no Product nodes. Do not add a per-kilogram or per-piece rate as a fixed total price, fabricate ratings/reviews, claim InStock, or invent shipping/return policy. This is a rich-results eligibility issue, not an indexing failure.
+
+Google documents that URL Inspection exposes richResultsResult and item-level issues, and that the API reports the indexed version rather than testing a live URL:
+- https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect
+- https://developers.google.com/webmaster-tools/v1/urlInspection.index/UrlInspectionResult
+
+The compact private response is stored locally as cake-gsc-rich-results-w25.json; raw account responses are not uploaded to AuditRepo.
+
+## 4. Sites Analytics daily report — local calendar root cause fixed
+
+The Windows task SitesAnalytics-Daily starts at 09:00 local time and has ExecutionTimeLimit=PT10M. The prior daily_run.py --check and read_project_report.py default changed the expected report date at midnight, before the scheduled collection was due.
+
+Installed a shared calendar selector in local %LOCALAPPDATA%\\SitesAnalytics:
+- before 09:10, yesterday's scheduled report remains current unless today's run has already attempted;
+- an early failed attempt is not hidden;
+- at/after 09:10, today's report is required;
+- collection's explicit --end and historical mode remain intact.
+
+Seven focused calendar regression tests passed (midnight, deadline, early attempt/failure, missing/corrupt state and year boundary). All five project readers (cake, school, poet, gb, youtube) passed; daily_run.py --check passed against the current fresh report. Original local source files are backed up under backups/schedule-calendar-20261210T034918Z. Full repository-wide unittest discovery was not certified; a previous long process lost its output record. No Product source files were changed.
+
+## 5. GB — #2517 remains with canonical SYSTEM owner
+
+Read-only main revalidation at 5502cfdcfd73f3bc1a2d21d02a46d8ab0a77c8f4 found:
+- src/layouts/BaseLayout.astro still contains legacy Metrika 108353327 inside includeLegacyRuntime, including its noscript image;
+- src/components/karty/_shared/MapPageShell.astro remains a standalone shell with no analytics mount;
+- /karty/index.astro and /karty/avraam/index.astro are independent native documents without a Metrika mount;
+- no open analytics implementation PR was present in the open-PR inventory.
+
+This confirms the known route/layout gap in source. It does not settle the intended counter policy or prove a fresh production beacon/receipt. #2484 is a separate transport-only smoke issue and explicitly prohibits product analytics edits. No competing branch or Product source change was created. Canonical SYSTEM MAX must confirm counter and consent/Webvisor policy and own one coordinated implementation.
+
+## 6. The Legendary Poet — #633/#653 are not merge-ready
+
+Current TLP main is 94c8d4fdce61ad9954e7cff2fccc32d0faf94f5f.
+
+- PR #633 head 92b23a3e still contains the author static-body implementation absent from current main (scripts/prerender-og.mjs and scripts/validate-seo-output.mjs differ; scripts/lib/poet-static-document.tsx is absent from main). The needed first-response correction is therefore not yet integrated.
+- #633 is materially divergent: relative to current main, main has 16 commits not in #633 and #633 has 42 commits not in main. mergeable=false.
+- Its last exact-head CI failed build output validation at 293.1 KiB versus a 293.0 KiB budget (100 bytes over); merge certification also failed because exact-head browser QA failed and the Hall offline workflow was cancelled.
+- PR #653 head ca6d2cd5 previously had all 18 workflows green, but current main has 3 commits not in that candidate and the candidate is 77 commits behind current main. Old green checks cannot certify a new merge.
+
+No rebase, merge or parallel TLP content branch was attempted in this analytics lane. One canonical TLP owner must reconcile the static-body change with current main and active publication branches, then run fresh exact-head checks and live first-response verification.
+
+## 7. Cost, privacy and limits
+
+- Google and Yandex checks used existing owner-authorized read-only APIs; no paid services or quota top-ups.
+- No fake provider visits were generated; test transports were intercepted.
+- No private traffic totals, queries, credentials or OAuth token files are included.
+- Current main, PR heads, CI and production release remain owned by their source repositories; this report is an evidence summary, not a mirror of their volatile state.
