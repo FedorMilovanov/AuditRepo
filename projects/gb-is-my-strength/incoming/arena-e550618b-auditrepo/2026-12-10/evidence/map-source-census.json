@@ -1,0 +1,262 @@
+{
+  "source": "Product main @ 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+  "routeCount": 11,
+  "byArchetype": {
+    "route": 6,
+    "political": 2,
+    "overview": 1,
+    "thematic": 1,
+    "territorial": 1
+  },
+  "engineHasRouteRegionsRead": false,
+  "rows": [
+    {
+      "slug": "avraam",
+      "archetype": "route",
+      "publication": "ready",
+      "hub": "featured",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "interpretations"
+      ],
+      "places": 22,
+      "stages": 8,
+      "stagedPlaces": 19,
+      "authoredPaths": 15,
+      "routeFallbackStages": 0,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 1
+    },
+    {
+      "slug": "early-church",
+      "archetype": "route",
+      "publication": "temporary-placeholder",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations"
+      ],
+      "places": 11,
+      "stages": 4,
+      "stagedPlaces": 11,
+      "authoredPaths": 0,
+      "routeFallbackStages": 4,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "ishod",
+      "archetype": "route",
+      "publication": "ready",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations",
+        "uncertainty"
+      ],
+      "places": 11,
+      "stages": 6,
+      "stagedPlaces": 11,
+      "authoredPaths": 0,
+      "routeFallbackStages": 4,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "maccabim",
+      "archetype": "political",
+      "publication": "temporary-placeholder",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations"
+      ],
+      "places": 12,
+      "stages": 5,
+      "stagedPlaces": 12,
+      "authoredPaths": 0,
+      "routeFallbackStages": 4,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "melachim",
+      "archetype": "political",
+      "publication": "temporary-placeholder",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations"
+      ],
+      "places": 17,
+      "stages": 6,
+      "stagedPlaces": 17,
+      "authoredPaths": 0,
+      "routeFallbackStages": 4,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "nachalo",
+      "archetype": "overview",
+      "publication": "draft",
+      "hub": "withheld",
+      "capabilities": [
+        "stages"
+      ],
+      "places": 9,
+      "stages": 5,
+      "stagedPlaces": 8,
+      "authoredPaths": 0,
+      "routeFallbackStages": 1,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "pavel",
+      "archetype": "route",
+      "publication": "temporary-placeholder",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations"
+      ],
+      "places": 10,
+      "stages": 3,
+      "stagedPlaces": 10,
+      "authoredPaths": 0,
+      "routeFallbackStages": 3,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "revelation",
+      "archetype": "thematic",
+      "publication": "temporary-placeholder",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations"
+      ],
+      "places": 7,
+      "stages": 1,
+      "stagedPlaces": 7,
+      "authoredPaths": 0,
+      "routeFallbackStages": 1,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "shoftim",
+      "archetype": "route",
+      "publication": "temporary-placeholder",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations"
+      ],
+      "places": 12,
+      "stages": 6,
+      "stagedPlaces": 12,
+      "authoredPaths": 0,
+      "routeFallbackStages": 1,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "shvatim",
+      "archetype": "territorial",
+      "publication": "temporary-placeholder",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations"
+      ],
+      "places": 18,
+      "stages": 3,
+      "stagedPlaces": 18,
+      "authoredPaths": 0,
+      "routeFallbackStages": 3,
+      "regions": 13,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "yeshua",
+      "archetype": "route",
+      "publication": "temporary-placeholder",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations"
+      ],
+      "places": 15,
+      "stages": 5,
+      "stagedPlaces": 15,
+      "authoredPaths": 0,
+      "routeFallbackStages": 5,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    }
+  ]
+}
