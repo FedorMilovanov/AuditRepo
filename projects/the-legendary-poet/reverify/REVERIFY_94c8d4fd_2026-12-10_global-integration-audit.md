@@ -72,6 +72,24 @@ Evidence: [Product #686](https://github.com/FedorMilovanov/TheLegendaryPoet/pull
 
 Product #684 had eight successful workflow runs but was not mergeable because strict repository protection required current-base `verify` and `merge-certification` statuses. The PR base was stale at `0c846d11`; the branch was rebased to exact main `94c8d4fd` as `608acf21ca8b2b3e261017f99d3000b9753943d3`. New exact-head checks were queued. No protection bypass was attempted.
 
+## 6. Fet-first release — strict native WebKit paint repair composed
+
+After the initial reverify, the single Fet-first Product release lane #653 was synchronized to exact main `94c8d4fd` and composed with the #657 WebKit diagnostic donor. Current exact candidate: `d42ab64f793a9f765d9b1e52118a845351972487`.
+
+The combined candidate:
+- removes the fixed full-screen `.noise-bg` element from `index.html`;
+- removes its fixed-position/opacity CSS and light-theme blend override;
+- does not carry the replacement raster asset `public/shell-grain.png`;
+- adds strict zero-overlay assertions before boot, after hydration and after SPA navigation;
+- retains the mobile WebKit cold/reload test with unchanged grayStd <10, opaque viewport and label prefix/suffix assertions;
+- carries the calibrated native X11 diagnostic and the explicit `.page-wipe` completion witness.
+
+The rationale is causal, not aesthetic guesswork: the earlier A/B intervention that removed the fixed overlay before first paint removed the tile; the later raster-only candidate did not. The current #657 diagnostic head showed grayStd 69.57 against <10, zero prefix ink, and the same missing prefix in native X11 capture before/after Playwright screenshot. This is a Linux headed-WebKit witness, not physical iOS proof.
+
+The #653 candidate is now zero commits behind main and its new exact-head CI/Browser QA/Brand/publication set was queued at the time of this update. No result is inferred. The strict gate must pass on this exact combined head before the visual repair is accepted. #657 remains a diagnostic donor and must not be merged separately. Reader #650 remains the next integration lane; its six shared paths must be reconciled after the Fet-first merge, with the discovery manifest regenerated once on the final composed tree.
+
+Evidence: [Product #653](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/653), [diagnostic donor #657](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/657).
+  
 ## Disposition
 
 - Keep `TLP-POEM-PICKER-OVERLAP-001` active until production picker-open/focus/return evidence exists.
