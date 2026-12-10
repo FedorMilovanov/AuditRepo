@@ -296,3 +296,87 @@ both as a pill and as a card in the same view.
 `artifacts/renders/scene-ref09-candidate.png` and
 `…-negative-control-shipped.png` (fixture-level only — HOLD for browser witness).
 
+---
+
+## 10. `GBS-GENEALOGY-CLUSTER-PLACEMENT-ORDER` — determinism rule, suggested P1
+### (blocks any cluster-glyph L0; see `WAVE6.md` §3, `evidence/14` §3)
+
+**Current problem.** `data/genealogy/v2/groups.json` clusters are an **overlapping
+cover, not a partition**: of 143 certified persons that appear in any cluster, **121
+appear in at least two, 83 in exactly three, 4 in four** (355 membership slots for 143
+persons). `abraham-descendants` contains 102 of the 154 certified persons; `luke-3` 76;
+`house-of-david` 70; `matthew-1` 42. Any L0 that draws cluster glyphs must therefore
+decide, declaratively, **which glyph claims a person**, or the same name is drawn in
+several glyphs at once — measured in `evidence/14` §6, iteration v1.
+
+**Proposed action.** Declare a placement order in the data (not in the renderer):
+clusters sorted by specificity (fewest certified members first) claim persons
+exclusively; a person already claimed by an anchor, a run, or a more specific cluster
+is excluded from a later glyph. Badge numbers continue to state **membership**, never
+"additional visible persons". Store the resulting assignment so L0 is reproducible
+byte-for-byte.
+
+**Acceptance.** (1) No certified person appears in two L0 glyphs. (2) Two runs of the
+build produce identical glyph membership. (3) Coverage is reported as
+`covered / certified` with the unaccounted names listed, never rounded up. (4) Sorting
+by specificity yields 143/154 covered, 9 of 14 clusters non-empty — the measured
+reference point (`evidence/14` §3).
+
+**Evidence.** `evidence/14` §§2-3, `WAVE6.md` §3.
+**Owner decision:** the ordering rule itself (specificity-first is my proposal; any
+declared order is acceptable, an undeclared one is not).
+
+---
+
+## 11. `GBS-GENEALOGY-DUAL-LINEAGE-AT-DAVID` — product/editorial defect, suggested P1
+### (see `WAVE6.md` §4, `evidence/14` §5)
+
+**Current problem.** `data/genealogy/v2/spine.json` traces David → **Nathan**
+(`Nathan@2Sa.5.14`) → Mattatha — the Luke line. `Solomon@2Sa.5.14` is **not on the
+spine**, yet `solomon--2sa-5-14` is certified with `lineage: messianic-matthew` and is
+a member of both `house-of-david` and `matthew-1`. So the product carries both
+lineages, and a build script silently resolves the contradiction in favour of Luke,
+recording `confidence: disputed` where no reader can see it. Reference 09 answers this
+visually with two parallel columns that visibly converge.
+
+**Proposed action.** Do not pick a winner in a build file. Render both lines at L0
+(Matthew/legal through Solomon, Luke/biological through Nathan) converging at David and
+again at Jesus, with the editorial position stated in words rather than hidden in
+metadata. Keep `spine.json`'s `disputed` marking and surface it in the UI.
+
+**Acceptance.** (1) Both `Solomon@2Sa.5.14` and `Nathan@2Sa.5.14` are reachable and
+visible from David at L0. (2) The UI states which line is legal and which is
+biological, and that the harmonisation is an editorial position (Мф 1:16, Лк 3:23–38).
+(3) No change to the certified person set — this needs **no new data**.
+
+**Evidence.** `evidence/14` §5.
+**Owner decision:** required — this is a theological/editorial presentation choice.
+
+---
+
+## 12. `SYS-GENEALOGY-L0-BUILD-TIME-COMPOSITION` — SYSTEM, suggested P1 (supersedes §1's scope)
+### (see `WAVE6.md` §§2, 7, `evidence/14` §§2, 7)
+
+**Current problem.** `SYS-GENEALOGY-SCENE-GEOMETRY-COLLAPSE` (§1 above) named the
+geometry but not the remedy's shape. Wave 6 shows the L0 composition concretely:
+**9 anchors + 4 run glyphs + 8 cluster glyphs = 21 logical elements carry 151 of 154
+certified persons (98.1 %)** — one screen, aspect ~1.8 — where the runtime produces 75
+rows, aspect 0.34, and shows 3 of 154. Separately, `GenealogyTree.tsx` lays out the
+whole corpus client-side in a `useMemo` (55 ms at 154 persons, **2.38 s at 3056**).
+
+**Proposed action.** Render L0 at build time as a stored composition (the same discipline
+`scripts/genealogy-build/lib/layout-l0.mjs` already prescribes: «layout считается на
+билде … в рантайме движок только позиционирует»), from **certified data only**, using
+the three primitives. The runtime positions and morphs; it does not compute L0.
+Keep `scripts/genealogy-runtime-data-boundary.mjs` intact — no raw-corpus access.
+
+**Acceptance.** (1) L0 is 21±5 elements and covers ≥95 % of certified persons, with the
+unaccounted list printed by the build. (2) No client-side whole-corpus layout in the
+initial render path. (3) Expanding any glyph reaches the persons it claims. (4) The
+existing 154-person detail views, search, focus and inspector are unchanged.
+(5) A committed guard fails if L0 coverage regresses or an element claims a person
+twice.
+
+**Evidence.** `WAVE6.md` §§2, 6, 7; `evidence/14`; render
+`artifacts/renders/l0-composition-candidate.png` (fixture — HOLD for browser witness).
+

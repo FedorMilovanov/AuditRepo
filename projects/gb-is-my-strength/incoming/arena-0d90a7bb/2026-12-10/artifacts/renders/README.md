@@ -50,3 +50,9 @@ node <this package>/artifacts/../render.mjs genealogy-l1-tribes-12.svg out.png 1
 Both are fixture-level: standalone SVG, hand-authored positions, rasterised with
 `@resvg/resvg-js` and system fonts. They are **not** browser witnesses of the shipped
 runtime and must not be cited as such (`WAVE5.md` §5, `evidence/13` §7).
+
+### Wave 6 (2026-12-10)
+
+| file | what it is | retention justification |
+|---|---|---|
+| `l0-composition-candidate.png` | Concept fixture: L0 over the **certified corpus only** — 9 anchors + 4 run glyphs + 8 cluster glyphs carrying 151 of 154 persons. This is the direct answer to `SYS-GENEALOGY-SCENE-GEOMETRY-COLLAPSE` and the only artifact that shows the whole map in one screen. | Irreplaceable: no other artifact in any package shows a composed L0 from certified data. Re-derivable from `artifacts/l0-composition.mjs`. Fixture, not a browser witness. |
