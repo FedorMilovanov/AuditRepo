@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "path": "projects/video-channel-manager/verification/2026-12-10-tlp-comment-archive-w31/evidence/w31-evidence-bundle.zip",
+  "sha256": "fb2f0d17d5ce68e488af43f95f6ea114685c1af7f28d624ba526758dcf4fee65",
+  "sizeBytes": 653539,
+  "purpose": "Preserve the complete W31 source snapshot, 235 exact guarded plan/receipt pairs, and 107 residual YouTube Data API readback records.",
+  "provenance": "Read-only copy from FedorMilovanov/video-channel-manager data/reports on 2026-12-10. The 342-row source snapshot SHA-256 is f120f0fc107734717af6598897a8f504b45d275167f2627f4052194fd10799cb. The archive includes a per-file MANIFEST.json and 476 source evidence files; credential-key scan found no matches.",
+  "retention": "Retain permanently with the W31 verification report. Do not overwrite; corrections or additions require a new versioned evidence bundle and reviewed PR."
+}
