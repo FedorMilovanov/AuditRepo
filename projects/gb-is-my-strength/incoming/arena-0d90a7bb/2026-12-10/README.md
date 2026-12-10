@@ -29,6 +29,10 @@
 | `re-verify.md` | Self re-verification, including two of my own prototype renders that were wrong and were fixed |
 | `WAVE3.md` | Cross-cutting: the shallow-clone branch-reset trap (near-miss false data-loss report), evidence curation under `#740`, and two self-corrections |
 | `evidence/07..09` | Wave-2 measurements (mobile capacity, run typing, candidate v2) |
+| `WAVE4.md` | Fourth wave: the ref09 "missing persons" gap is a projection exclusion, not missing data; admission is a naming task, and it is free |
+| `evidence/10` | Admission funnel, the three fail-closed gates, and the correction to my own wave-1 claim |
+| `evidence/11` | End-to-end admission test on the real generator: 2 negative controls, 1 positive control, measured geometry |
+| `evidence/12` | Cluster coverage per cluster, empty-badge causality, and why the July L0 artwork does not depend on admission |
 
 Reproduction is deterministic: the harness reads only `data/genealogy/v2/publishable/{persons,relations}.json` at the anchor above and re-implements the shipped `layout.ts` parameters. See `artifacts/README.md`.
 

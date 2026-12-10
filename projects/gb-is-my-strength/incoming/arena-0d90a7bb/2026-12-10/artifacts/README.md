@@ -40,3 +40,20 @@ generator (not `Math.random` for the reported structure) to probe layout cost at
 Dagre and ELK are deterministic for a fixed input and option set; the only
 nondeterminism in the set is `capacity.mjs`'s synthetic shape, which is why it prints
 three runs per size rather than one number.
+
+## Wave 4 addition
+
+`admission-gap.mjs` replays the shipped `publishableAdapter.mjs` materialisation rules
+plus the `layout.ts` constants (rankdir TB, ranksep 88, nodesep 56, 172×112) and
+**validates itself first**: on the shipped `publishable/` it must print
+`persons 154, parentEdges 170, rows 75, bbox 5074x14912`. If that line drifts, the
+scenario numbers below it are meaningless.
+
+```bash
+node admission-gap.mjs /path/to/product-clone                       # baseline only
+node admission-gap.mjs /path/to/product-clone /path/to/scenario-publishable
+```
+
+`admission_gap.py` is the inert-data companion (no dagre, no Product code): it
+tabulates the tier funnel, the five ref09 raw records with their name sources, the
+name-quality trap, and cluster coverage. It reads the raw v2 corpus and nothing else.

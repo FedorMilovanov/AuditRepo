@@ -45,3 +45,47 @@ as HOLD); `#739`'s external benchmark figures (read from their citations, not re
 No visual acceptance, no browser witness, no MASTER edit, no new matrix, no Product mutation.
 Mobile numbers are computed capacities (W2), not device measurements — the acceptance criteria in
 §8 name the browser profiles that must produce the W4 evidence.
+
+---
+
+## Wave 4 self-checks (2026-12-10)
+
+**S1. Correction of my own wave-1 claim, not of a peer's.** Wave 1 called Hagar,
+Ishmael, Bilhah, Zilpah and Dinah "ABSENT from publishable" without distinguishing
+*absent from raw* from *excluded by projection*. They are present in raw v2
+(`persons.json`, 3056 records) and excluded by gate 1 (`skeleton.v1Id`). The
+misleading framing is corrected in `WAVE4.md` §1 and `evidence/10` §4.
+
+**S2. My harness was structurally wrong for one class of measurement.** Earlier
+scripts fed dagre `father` edges only. The shipped `src/components/genealogy/layout.ts`
+feeds **both** parents (`resolveParents` → father + mother, with a comment explaining
+that matriarchs would otherwise float). A father-only graph is not a lower bound, it
+is a different graph. `artifacts/admission-gap.mjs` now replays the adapter and the
+shipped constants and reproduces the shipped anchor (154 / 170 parent edges / 75 rows
+/ 5074×14912) before any scenario runs. The wave-1 baseline figure (5074×14912, 75
+rows) happens to be correct, but any father-only *comparative* number is approximate.
+Nothing in `PROPOSED_WORK_UNITS.md` items 1-5 depends on a father-only comparison.
+
+**S3. A peer claim I partially retract (mine, not theirs).** I previously echoed that
+matriarchs sit "outside all clusters / missing". Measured: all 11 `role=matriarch`
+persons are in the certified corpus (11/11) and connected in the layout graph. The
+real gap is absence from the cluster vocabulary and the missing «Женские фигуры»
+surface. `evidence/12` §4.
+
+**S4. Positive control on the real generator, not on a simulation.** The 159-person
+result is produced by the project's own `build-publishable-projection.mjs` and
+`genealogy-v2-publishable-audit.mjs` on a scratch clone, not by a reimplementation.
+The two intermediate negative controls (build aborts at `154/159`, then at
+`requires Russian review: hagar`) are the evidence that the gates, not my code, are
+what make admission a naming task.
+
+**S5. What I did NOT do.** No Product/Research write; no MASTER edit; no new engine;
+no projection broadening; no force-push; no merge. All work landed on
+`arena/0d90a7bb-auditrepo`.
+
+**S6. Residual uncertainty stated rather than hidden.** (a) Editorial sign-off on the
+five Russian forms is not mine to give. (b) Whether the two admitted *mother* edges
+materialise under the runtime's mother rule (`publishableAdapter.mjs`, stricter than
+`curated-v1-explicit-field`) needs Product confirmation; my scenario used the
+materialised set and they came in. (c) A browser witness remains blocked (no Playwright
+Chromium egress), so no claim here rests on a rendered screenshot.

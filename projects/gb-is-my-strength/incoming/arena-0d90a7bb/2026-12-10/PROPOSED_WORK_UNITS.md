@@ -138,3 +138,98 @@ to raw data. Keep as reference, not as an authority.
 the fitted desktop canvas. Novel prior art worth evaluating: bucket/chord "narrow drawings"
 (arXiv:2607.06029). See `artifacts/GOLD-narrow-graph-drawings.md`. Not yet proven necessary —
 hence Work Queue, not MASTER.
+
+---
+
+## 6. `GBS-GENEALOGY-REF09-FAMILY-ADMISSION` — direct defect, suggested P1
+### (supersedes the "missing data" framing of wave 1; see `WAVE4.md`, `evidence/10`, `11`)
+
+**Current problem.** The owner's reference 09 renders the family scene around Abraham
+and Jacob including **Hagar, Ishmael, Bilhah, Zilpah and Dinah**. The live
+`/rodosloviye/` certified corpus does not contain them, so the scene can only ever be
+reproduced at **20/25**. Verified cause: all five exist in raw v2 `persons.json`, none
+carries `skeleton.v1Id`, and
+`scripts/genealogy-build/lib/publishable-projection.mjs:139` admits only records that
+do. The certified tier is the curated **v1 list itself** (gate 2 asserts 154/154
+completeness), so this is a curation boundary, not a data-pipeline defect.
+
+**Why it is a naming task, not a data task.** Running the real build on a scratch
+clone with identity attached but names unsigned gives
+`Error: Curated identity still requires Russian review: hagar`
+(`evidence/11` §2). Gate 3 refuses to publish until an editor signs the Russian form.
+Two of the five would otherwise ship machine transliterations at confidence **0.3**:
+`Вила` (Synodal **Валла**, Bilhah) and `Зилпа` (Synodal **Зелфа**, Zilpah); Ishmael
+adds `Исмаил`/`Ишмаел` against `Измаил`. Proposed signed forms:
+**Агарь, Измаил, Валла, Зелфа, Дина**.
+
+**Measured cost (validated harness `artifacts/admission-gap.mjs`, reproduces the
+shipped 154/170/75 rows/5074×14912 before any scenario).**
+
+| corpus | persons | parent edges | rows | bbox | fit zoom | card |
+|---|---|---|---|---|---|---|
+| shipped | 154 | 170 | 75 | 5074×14912 | 0.2657 | 45.7 px |
+| +5 signed | 159 | 178 | 75 | **5064**×14912 | 0.2662 | 45.8 px |
+
+Zero rows added, width −10 units. Pipeline cost: +11 relations, pending relation
+evidence 106 → 117. Full positive control passes:
+`build-publishable-projection.mjs` → 159 persons, `genealogy-v2-publishable-audit.mjs`
+→ `publishable-projection-ok`.
+
+**Proposed action.** Add five entries to the curated v1 list with Synodal names and
+`father`/`mother`/`spouse`/`children` fields; attach `skeleton.v1Id` to the five raw
+records idempotently in the generator (not by hand); keep gates 1-3 unchanged.
+Do **not** widen the projection — `evidence/11` §5 shows why.
+
+**Acceptance.** (1) `build-publishable-projection.mjs` and
+`genealogy-v2-publishable-audit.mjs` exit 0 at 159 persons on a clean checkout.
+(2) The five render with Synodal Russian names, no `translit` name reaches the UI.
+(3) The ref09 scene is reproducible at 25/25 persons with the same edge semantics
+(`⚭` for the three spouse pairs, children fanning from the couple). (4) Generation
+rows stay at 75; no person moves off their generation band. (5) Existing 154-person
+detail views, search, focus and inspector behaviour unchanged.
+
+**Evidence.** `WAVE4.md` §§1-4, `evidence/10`, `evidence/11`.
+**Owner decision required.** Editorial sign-off on the five Russian forms, and
+confirmation that the two admitted mother edges (`hagar→ishmael`, `leah→dinah`) are
+intended to materialise under the runtime's mother rule in `publishableAdapter.mjs`.
+
+---
+
+## 7. `GBS-GENEALOGY-CLUSTER-GLYPH-NOT-DAG-NODE` — direct defect, suggested P2
+### (causal explanation for peer #737 F3's empty-badge finding; see `evidence/12`)
+
+**Current problem.** Four of fourteen clusters in `data/genealogy/v2/groups.json`
+have **zero** admitted members while carrying a `count` badge:
+`return-from-exile` 583, `ishmaelites` 19, `disciples-apostles` 14,
+`lords-relatives` 4 (three more have 1-3: `esau-edom` 1, `priests` 3, `levites` 10).
+The obvious remedy — admit the members — is measurably wrong. 90 cluster members
+already have `ru.review === false`; `disciples-apostles` and `lords-relatives` are
+14/14 and 4/4 cleared with `source=override confidence=1` and hand-written Russian
+names. But in the raw family graph only 4 of 14 apostles and 4 of 4 relatives are
+reachable, and admitting the 18 through the gates alone (no relations) measures:
+
+```
++18 edgeless: 75 rows, 6948×14912 (was 5074), aspect 0.466,
+              isolated 18, fit zoom 0.1896, card 32.5 px (was 45.7)
+```
+
+**+37 % bbox, −29 % fitted card, zero placeable content.** Grouping membership is a
+claim about a set; the layout needs a claim about position. Conflating them is the
+defect.
+
+**Proposed action.** Render clusters with non-topological membership as the
+reference-09 **cluster glyph with a real name fan** (names listed, sized by `count`,
+anchored per the static `L0_CLUSTER_PLACEMENT` table), not as DAG nodes. Keep the
+badge number honest: a badge must state what is *shown*, and a cluster whose members
+are not individually positionable must not claim to be a subset of the drawn tree.
+
+**Acceptance.** (1) No cluster badge counts an unadmitted member as if it were on the
+map. (2) The four zero-coverage clusters either render as glyph+fan or are absent —
+never as an empty card with a large number. (3) Admitting a person never inflates the
+bbox by more than the measured 5-person case (≤1 %) without a positional claim.
+(4) Generation rows unchanged.
+
+**Evidence.** `evidence/12` §§1-2, `evidence/11` §5.
+**Blocked on owner confirmation** that a cluster glyph may display names that are not
+individually positioned on the tree — this is a product-semantic decision, not mine.
+
