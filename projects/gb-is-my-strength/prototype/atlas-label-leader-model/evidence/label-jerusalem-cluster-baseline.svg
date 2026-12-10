@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="602 763.0 275.3299999999999 86.0" width="1101.3199999999997" height="344.0">
+<rect x="602" y="763.0" width="275.3299999999999" height="86.0" fill="#fbf7ec"/>
+<text x="605" y="773.0" font-family="Georgia,serif" font-size="4" fill="#4a3520">baseline (l/r + one shift) — jerusalem-cluster — overlaps: 28</text>
+<circle cx="623" cy="800" r="1.2" fill="#8a3520"/>
+<rect x="631.0" y="793.0" width="96.6" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="679.3" y="801.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Иерусалим</text>
+<circle cx="623" cy="800" r="1.2" fill="#8a3520"/>
+<rect x="631.0" y="805.0" width="171.7" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="716.8" y="813.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Иерусалим · Храм</text>
+<circle cx="623" cy="800" r="1.2" fill="#8a3520"/>
+<rect x="631.0" y="805.0" width="203.9" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="732.9" y="813.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Иерусалим · Горница</text>
+<circle cx="623" cy="800" r="1.2" fill="#8a3520"/>
+<rect x="631.0" y="805.0" width="193.1" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="727.6" y="813.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Шалем · гора Мория</text>
+<circle cx="624" cy="800" r="1.2" fill="#8a3520"/>
+<rect x="632.0" y="805.0" width="182.4" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="723.2" y="813.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Притвор Соломонов</text>
+<circle cx="624" cy="800" r="1.2" fill="#8a3520"/>
+<rect x="632.0" y="805.0" width="225.3" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="744.7" y="813.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Храм · Красные ворота</text>
+<circle cx="622" cy="799" r="1.2" fill="#8a3520"/>
+<rect x="630.0" y="804.0" width="75.1" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="667.6" y="812.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Голгофа</text>
+<circle cx="626" cy="798" r="1.2" fill="#8a3520"/>
+<rect x="634.0" y="803.0" width="107.3" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="687.6" y="811.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Гефсимания</text>
+</svg>

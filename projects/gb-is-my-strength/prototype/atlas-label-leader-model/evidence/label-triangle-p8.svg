@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="526.62 747.0 175.93500000000006 97.0" width="703.7400000000002" height="388.0">
+<rect x="526.62" y="747.0" width="175.93500000000006" height="97.0" fill="#fbf7ec"/>
+<text x="529.62" y="757.0" font-family="Georgia,serif" font-size="4" fill="#4a3520">P-8 (8 anchors + leaders) — triangle — overlaps: 0</text>
+<circle cx="627" cy="784" r="1.2" fill="#8a3520"/>
+<rect x="635.0" y="777.0" width="32.2" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="651.1" y="785.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Гай</text>
+<circle cx="619" cy="792" r="1.2" fill="#8a3520"/>
+<rect x="546.6" y="785.0" width="64.4" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="578.8" y="793.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Гаваон</text>
+<circle cx="645" cy="789" r="1.2" fill="#8a3520"/>
+<line x1="645" y1="789" x2="645.0" y2="807.0" stroke="#8a6a3f" stroke-width="0.35"/>
+<rect x="607.4" y="800.0" width="75.1" height="14.0" fill="#ffffff" fill-opacity="0.85" stroke="#6b4b2a" stroke-width="0.25"/>
+<text x="645.0" y="808.2" text-anchor="middle" font-family="Georgia,serif" font-size="3.2" fill="#2f2313">Иерихон</text>
+</svg>
