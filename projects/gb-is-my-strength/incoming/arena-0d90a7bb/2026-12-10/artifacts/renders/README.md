@@ -1,21 +1,41 @@
-# Visual evidence
+# Visual evidence — retention per CLEANUP_RETENTION_POLICY §"Evidence storage"
 
-All images were generated or rendered on 2026-12-10 and each one was **opened and looked at**
-before being cited (never classified from a filename or a foreign description).
+Updated 2026-12-10 (wave 3) after `#740` tightened the evidence-storage rule. The rule states
+bulk primary evidence stays in an authorized store, that byte-identical copies of already-tracked
+artifacts must not be added (link the owner instead), and that a primary artifact is committed only
+when materially necessary for reproduction or a required visual/engineering witness.
 
-| File | What it is | Provenance |
-|---|---|---|
-| `ref-04_bibleyskiy-atlas-rodosloviy.jpg` | owner reference 04, the main L0 interface reference | Product `850a1ca4` → `docs/design-references/selected/01_genealogy_references/` |
-| `ref-04_fan_zoom.jpg` | 3× crop of ref 04 showing the «веер точек» compressed-group mechanic | same file, cropped |
-| `ref-06_genealogiya-12-kolen-izrailevyh.jpg` | owner reference 06, radial 12-tribes expansion (L1) | same directory |
-| `ref-09_genealogiya-semi-avraama.jpg` | owner reference 09, family card composition, spouse `⚭` adjacency, place/date rows | same directory |
-| `july-layout-l0-rendered.jpg` | `data/genealogy/v2/build/genealogy-l0-preview.svg` rasterised by me | Product `850a1ca4`, resvg 2.6.2 |
-| `july-layout-l1-tribes12-rendered.jpg` | `genealogy-l1-tribes-12.svg` rasterised by me | same |
-| `current-dagre-geometry.jpg` | the shipped Dagre layout re-rendered from measured coordinates (172×112 cards) | `artifacts/render-current.mjs` |
-| `candidate-telescoped-runs.jpg` | the run-telescoping prototype | `artifacts/candidate-runs.mjs` |
-| `shipped-initial-view-reproduced.jpg` | `fitGenealogyView` + `projectGenealogy` arithmetic applied to the real anchored layout | `artifacts/fit-over-anchors.mjs` |
+## RETAINED IN GIT (unique, irreproducible, or required witness)
 
-The owner reference images are **copied only to make this report reviewable offline**; the
-canonical copies live in Product `docs/design-references/` and that directory remains the
-authority. If the owner prefers no duplication, delete `ref-*.jpg` — the report's claims cite
-the Product paths.
+| File | Why it must be in Git |
+|---|---|
+| `july-layout-l0-rendered.jpg` | Raster of Product's committed `genealogy-l0-preview.svg` (July build artifact with **zero runtime consumers**). The SVG can be deleted by anyone with no guard (§ work-queue item `GBS-GENEALOGY-JULY-ARTWORK-UNGUARDED`); this raster is the recoverable witness of the intended composition. |
+| `current-dagre-geometry.jpg` | Raster of the shipped Dagre layout re-drawn from measured coordinates — the visual form of the central finding. Regenerable from `render-current.mjs` **only while the anchor corpus is fetchable**; the visual witness is the point. |
+| `shipped-initial-view-reproduced.jpg` | The reproduced initial view (zoom 0.041–0.053, 2–5 of 154 persons). Regenerable, but it is the primary visual witness for the initial-view claim. |
+| `candidate-telescoped-runs.jpg` | My own prototype output (wave 1 §5). Not a Product artifact, not reproducible from anything else. |
+| `candidate-v2-typed-runs.png` | My own prototype output (wave 2 §3, typed runs). Unique. |
+| `mobile-390.png`, `mobile-landscape.png` | My own prototype renders — the only visual form of the mobile-capacity claim, which no other agent has produced. Unique. |
+
+Total retained: **8 images, 380 KB**. All under the 2 MiB sidecar threshold; none is an archive.
+
+## REMOVED FROM GIT (wave 3, per the new rule)
+
+| Removed | Replacement |
+|---|---|
+| `ref-04_bibleyskiy-atlas-rodosloviy.jpg`, `ref-04_fan_zoom.jpg`, `ref-06_genealogiya-12-kolen-izrailevyh.jpg`, `ref-09_genealogiya-semi-avraama.jpg` | **Byte-for-byte copies of Product-tracked owner references.** The owner lives at `docs/design-references/selected/01_genealogy_references/` in `FedorMilovanov/gb-is-my-strength` at anchor `850a1ca4` — that is the canonical, rights-appropriate surface, and duplicating the owner's own artwork into AuditRepo is exactly the "do not add a byte-identical copy of an already tracked artifact; link the existing owner" clause. Every claim in this package cites the Product path, and I recorded that I opened each image as an image, not that a copy lives here. |
+| `july-layout-l1-tribes12-rendered.jpg` | Derivative of Product's committed `genealogy-l1-tribes-12.svg`, and its claims (radius 338, 30° steps, birth order, per-node `ref`) are already fully documented as text in peer `#737` §F4 and in my own §2 with the JSON's own numbers. The composition claim does not depend on the raster once `july-layout-l0-rendered.jpg` is retained. |
+
+Removal is **prospective** and does not claim those comparisons were wrong: they were performed on
+the originals and the findings stand. Product remains the owner of its artwork.
+
+## How to reproduce what was removed
+
+```bash
+# owner references (rights-appropriate surface)
+git clone --filter=blob:none https://github.com/FedorMilovanov/gb-is-my-strength.git
+cd gb-is-my-strength/docs/design-references/selected/01_genealogy_references/
+# open 04_*, 06_*, 09_*.webp as images
+
+# the L1 radial raster
+node <this package>/artifacts/../render.mjs genealogy-l1-tribes-12.svg out.png 1400
+```

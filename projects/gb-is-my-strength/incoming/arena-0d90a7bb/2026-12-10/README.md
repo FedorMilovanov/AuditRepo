@@ -23,10 +23,11 @@
 | `evidence/06-initial-view-reproduction.txt` | Reproduction of the shipped initial view geometry |
 | `artifacts/*.mjs` | Reproducible measurement harness (Node + dagre + elkjs; no Product code copied) |
 | `artifacts/GOLD-*.md` | Gold-research records (external primary sources, applicability, verification method) |
-| `artifacts/renders/*.jpg` | Visual evidence — owner references 04/06/09, the July artwork, current geometry, candidate, shipped initial view. Each one opened and inspected. |
+| `artifacts/renders/*.{jpg,png}` | Visual evidence, curated per `#740`: the July artwork raster, current geometry, my two candidates, the reproduced initial view, two mobile renders. Owner references 04/06/09 were opened and inspected but are **not copied here** — Product `docs/design-references/` owns them; see `artifacts/renders/README.md`. |
 | `PROPOSED_WORK_UNITS.md` | Exact formulations offered to the MASTER integrator (I do not own a MASTER row) |
 | `WAVE2.md` | Second wave: mobile capacity, run typing, and direct adjudication of peer PRs #734/#737/#738/#739 |
 | `re-verify.md` | Self re-verification, including two of my own prototype renders that were wrong and were fixed |
+| `WAVE3.md` | Cross-cutting: the shallow-clone branch-reset trap (near-miss false data-loss report), evidence curation under `#740`, and two self-corrections |
 | `evidence/07..09` | Wave-2 measurements (mobile capacity, run typing, candidate v2) |
 
 Reproduction is deterministic: the harness reads only `data/genealogy/v2/publishable/{persons,relations}.json` at the anchor above and re-implements the shipped `layout.ts` parameters. See `artifacts/README.md`.
