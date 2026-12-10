@@ -12,12 +12,13 @@ This file is not a second bug matrix. Closed work is removed; only settled-data 
 
 ## Analytics-origin post-deploy verification
 
-- Product issue: `Milovi_Cake#223` (`open`); implementation remains in the single active [PR #226](https://github.com/FedorMilovanov/Milovi_Cake/pull/226). This queue entry is only the future measurement step, not a second implementation lane.
-- After #226 is merged and deployed, verify the exact live `release.json` SHA and production smoke first. Then wait for a settled GA4 window and inspect the `hostName` dimension for new `localhost`, `127.0.0.1` or preview-host traffic.
+- Product issue: `Milovi_Cake#223` (`open`); [PR #226](https://github.com/FedorMilovanov/Milovi_Cake/pull/226) merged at `2776f50efacc4658cf21fc144bf7c20c1c6cc60b`, candidate 4/4 PASS. [Deploy 48507145750](https://github.com/FedorMilovanov/Milovi_Cake/actions/runs/48507145750) is running; live release proof is not yet established. This is post-merge measurement work, not a second implementation lane.
+- Before any fresh #227 browser QA, integrate #226's canonical-origin runtime guard and localhost test-harness provider interception. Cancelled pre-integration runs are not certification; do not retry an unsafe old head.
+- After the merged #226 is deployed, verify the exact live `release.json` SHA and production smoke first. Then wait for a settled GA4 window and inspect the `hostName` dimension for new `localhost`, `127.0.0.1` or preview-host traffic.
 - Historical test-host sessions must not be deleted or mistaken for new post-fix traffic. Do not close #223 on merge, mocked tests or release identity alone; require the natural post-deploy host-segmented observation.
 
 ## Post-deploy recrawl/indexing follow-up
 
-- Latest verified [Deploy](https://github.com/FedorMilovanov/Milovi_Cake/actions/runs/48396934575) on `main@1ad83fbc51c8553628f254e48fcbaa77247c222c` succeeded; live `release.json` independently matched the exact SHA. Production smoke passed **48/48** required/informational checks with **0 warnings**; production release smoke confirmed privacy HTTP 200 and a true 404.
+- Latest verified [Deploy](https://github.com/FedorMilovanov/Milovi_Cake/actions/runs/48490388342) on `main@80e847de1f4d393f0ee5dae42512e369f14c5144` (PR #228) succeeded. The exact live `release.json` independently matched that SHA; the exact Pages artifact audit and live-release smoke passed; production smoke reported **48 required/informational checks OK, 0 warnings**, privacy HTTP 200 and a true 404. This is the deployed #228 main release, **not** the still-open #226 analytics-origin guard.
 - Earlier [IndexNow](https://github.com/FedorMilovanov/Milovi_Cake/actions/runs/48005370872) delivery of 29 URLs received HTTP 200/200/202; this is a delivery receipt for the earlier release, not proof of indexing or current-release recrawl.
 - **Next check:** once GSC provider access is restored, verify URL Inspection / sitemap download state after recrawl without rewriting healthy indexable pages prematurely.
