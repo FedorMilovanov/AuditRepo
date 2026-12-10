@@ -41,6 +41,8 @@
   .stage-chip{flex:none;min-height:38px;padding:6px 11px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer;font:600 12px/1.2 system-ui,sans-serif;text-align:left}
   .stage-chip.active{border-color:var(--gold);background:rgba(156,117,36,.15)}
   body.no-paper-fx .paper-fx{display:none}
+  body.no-paper-fx svg [filter]{filter:none !important}
+  @media print{.topbar,.hud-stats,.stage-ribbon,.dossier-drawer{display:none !important}.layout{display:block;height:auto}svg#map-svg{width:1900px;height:1430px}}
   @media (max-width:640px){
     .topbar{padding:8px 10px;gap:6px}
     .brand h1{font-size:15px}

@@ -41,3 +41,33 @@ PR `#741` explicitly marked `H-VT-SVG` (*"works on SVG `<g>` elements?"*) as an 
 - **`prefers-reduced-motion: reduce` guard:** `vtReducedMotionBypassed: true` (`calls` unchanged when `emulateMedia({ reducedMotion: 'reduce' })` is active)
 - **Visual loop catch (`02`/`03`):** Early `150ms` screenshot capture exposed cross-fade ghosting mid-transition; extending settle wait to `380ms` confirmed clean settled frames (`02-genealogy-tribes-desktop.png`, `03-genealogy-family-desktop.png`).
 - **Honest cross-browser boundary:** Chromium `153.0.8010.0` is **VERIFIED**; Firefox `144+` and Safari `18+` were **NOT TESTED** in this sandbox and remain required cross-browser gate checks per `#741` §3.5.
+
+---
+
+## 3. Cartography Peer Verification (`#737` `MAPS-ARCHAEOLOGY.md`) & Pure-Vector PDF + Multi-Zoom Benchmarks
+
+Reproducible verification via [`evidence/bench_carto_pdf_and_multizoom.mjs`](./evidence/bench_carto_pdf_and_multizoom.mjs) ([`evidence/cartography-pdf-multizoom-benchmark.json`](./evidence/cartography-pdf-multizoom-benchmark.json)):
+
+### 3.1 Independent Check of `#737` `MAPS-ARCHAEOLOGY.md`
+
+- **Exact byte matches (`850a1ca48`):** `scripts/lib/sheet-engine.js` = `97,403 B`, `audit/atlas-preview/sheet-avraam.html` = `259,957 B` (UTF-8), `karty/_engine/base-geo.svg` = `52,435 B`, `data/atlas/base/base-geo-mediterranean.svg` = `10,397 B`, `base-geo-urheimat.svg` = `7,276 B`, `karty/avraam/avraam-app.js` = `247,987 B`, `karty/shvatim/route.json` = `13` tribe regions (Manasseh East/West split).
+- **Precision delta on `sheet-avraam.html` embedded `<svg>`:** `98,277 B` (UTF-8), `254 <path>`, `146 <text>`, `103 <use>`, `6 <symbol>`, `127 <g>` (vs `91,532 B` / `148 <text>` reported in `#737`).
+
+### 3.2 Multi-Zoom PFLP Unlock Curve (`data/atlas/places/*`)
+
+Measuring screen-constant typography across zoom tiers over all `77` non-corridor active Levant places (without Jerusalem-cluster suppression):
+- **`1×` (`far`):** `37 / 77` placed (`48%`)
+- **`2×` (`mid`):** `54 / 77` placed (`70%`)
+- **`4×` (`close/detail`):** **`77 / 77` placed (`100%`)**
+
+### 3.3 Chromium `153.0.8010.0` `page.pdf()` Vector vs Rasterized SVG Filter Proof (`SA-ARCH-07`)
+
+Testing real Chromium `page.pdf({ width: '1900px', height: '1430px', preferCSSPageSize: true })` on [`../../prototype/spatial-atlas-lab/cartography-atlas.html`](../../prototype/spatial-atlas-lab/cartography-atlas.html):
+
+| Export Mode | PDF Size | `/Subtype /Image` XObjects | Reduction |
+|---|---:|---:|---:|
+| **Paper-FX ON** (`.paper-fx` `feTurbulence` + `#soft` SVG blur filters) | `23,466,943 B` (`22.4 MB`) | `16` | baseline |
+| **Vector Mode** (`body.no-paper-fx .paper-fx { display: none }` + `svg [filter] { filter: none !important }` + `@media print`) | **`929,654 B` (`908 KB`)** | **`0` (100% pure vector)** | **`25.24×` smaller (`-96.0%`)** |
+
+This confirms `#SA-ARCH-07` empirically: hiding `.paper-fx` and stripping SVG blur filters in print CSS eliminates all `16` rasterized `/Image` XObjects and reduces exported sheet PDF size by **`25.24×`** without changing a single path or label coordinate.
+

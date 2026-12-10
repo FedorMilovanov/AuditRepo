@@ -736,7 +736,7 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
       { x: -490, y: 20, title: 'Допотопные патриархи', sub: \`→ \${cc['antediluvian-patriarchs'] ?? 25} имён (raw)\`, ay: 40, col: 'var(--accent)', jump: 'dualtree', pid: 'enoch--gen-5-18' },
       { x: 490, y: 140, title: 'Народы от Ноя (Быт 10)', sub: '→ 70 / 76 народов (raw)', ay: 190, col: 'var(--lk)', jump: 'dualtree', pid: 'noah--gen-5-29' },
       { x: -490, y: 340, title: 'Семья Авраама (REF09)', sub: \`→ \${cc['abraham-descendants'] ?? 764} в v2 · 102 pub\`, ay: 360, col: 'var(--gold)', jump: 'family' },
-      { x: 490, y: 330, title: 'Измаильтяне', sub: '→ 19 в v2 · 0 в publishable', ay: 360, col: '#c08a3e', jump: 'family' },
+      { x: 490, y: 330, title: 'Измаильтяне', sub: '→ 19 в v2 · 0 в publishable', ay: 360, col: '#c08a3e', jump: '', disabled: true },
       { x: 490, y: 500, title: 'Исав / Едом', sub: \`→ \${cc['esau-edom'] ?? 17} в v2 · 1 в pub\`, ay: 510, col: 'var(--cain)', jump: 'family' },
       { x: -490, y: 650, title: '12 колен Израиля (REF06)', sub: 'Радиальное колесо →', ay: 670, col: 'var(--accent)', jump: 'tribes' },
       { x: 490, y: 690, title: 'Левиты и священники', sub: \`→ \${cc['levites'] ?? 266} в v2 · 10 pub\`, ay: 670, col: 'var(--priest)', jump: 'tribes' },
@@ -750,11 +750,13 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
     for (const c of clusters) {
       const sx = c.x < 0 ? c.x + 125 : c.x - 125;
       const mx = sx * 0.5;
-      out += \`<path d="M0,\${c.ay} C\${mx},\${c.ay} \${mx},\${c.y+28} \${sx},\${c.y+28}" fill="none" stroke="\${c.col}" stroke-width="2" stroke-dasharray="5 5" opacity=".75"/>\`;
-      out += \`<g class="node-hit" data-jump="\${c.jump}" data-pid="\${escHtml(c.pid || '')}" tabindex="0" role="button">
-        <rect x="\${c.x - 125}" y="\${c.y}" width="250" height="56" rx="12" fill="var(--card)" stroke="\${c.col}" stroke-width="1.6" filter="url(#cardDrop)"/>
+      const dash = c.disabled ? ' stroke-dasharray="5 3"' : '';
+      const cls = c.disabled ? '' : ' class="node-hit" tabindex="0" role="button"';
+      out += \`<path d="M0,\${c.ay} C\${mx},\${c.ay} \${mx},\${c.y+28} \${sx},\${c.y+28}" fill="none" stroke="\${c.col}" stroke-width="2" stroke-dasharray="5 5" opacity="\${c.disabled ? '.45' : '.75'}"/>\`;
+      out += \`<g\${cls} data-jump="\${c.jump}" data-pid="\${escHtml(c.pid || '')}">
+        <rect x="\${c.x - 125}" y="\${c.y}" width="250" height="56" rx="12" fill="var(--card)" stroke="\${c.col}" stroke-width="1.6"\${dash} filter="url(#cardDrop)"/>
         <text x="\${c.x}" y="\${c.y + 24}" text-anchor="middle" font-size="13.5" font-weight="bold" fill="var(--ink)">\${escHtml(c.title)}</text>
-        <text x="\${c.x}" y="\${c.y + 43}" text-anchor="middle" font-size="11" fill="var(--gold)" font-style="italic">\${escHtml(c.sub)}</text>
+        <text x="\${c.x}" y="\${c.y + 43}" text-anchor="middle" font-size="11" fill="\${c.disabled ? 'var(--cain)' : 'var(--gold)'}" font-style="italic">\${escHtml(c.sub)}</text>
       </g>\`;
     }
     for (const s of spine) {
@@ -1056,6 +1058,8 @@ const cartoHtml = `<!doctype html>
   .stage-chip{flex:none;min-height:38px;padding:6px 11px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer;font:600 12px/1.2 system-ui,sans-serif;text-align:left}
   .stage-chip.active{border-color:var(--gold);background:rgba(156,117,36,.15)}
   body.no-paper-fx .paper-fx{display:none}
+  body.no-paper-fx svg [filter]{filter:none !important}
+  @media print{.topbar,.hud-stats,.stage-ribbon,.dossier-drawer{display:none !important}.layout{display:block;height:auto}svg#map-svg{width:1900px;height:1430px}}
   @media (max-width:640px){
     .topbar{padding:8px 10px;gap:6px}
     .brand h1{font-size:15px}
