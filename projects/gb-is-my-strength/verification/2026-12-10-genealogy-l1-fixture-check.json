@@ -1,0 +1,280 @@
+{
+  "source": {
+    "personsBlob": "18a746e0cec96f8f0d0f5468fc6fd23532900a65",
+    "relationsBlob": "a7a9ba0b9790b679508275c541bc1c95c7fb0fb9",
+    "persons": 154,
+    "relationKinds": {
+      "legal-parent": 1,
+      "parent": 170,
+      "spouse": 10
+    },
+    "parentEndpoints": 148,
+    "familyUnits": 112,
+    "twoParentUnits": 10,
+    "loweredFamilyGraph": {
+      "personNodes": 154,
+      "familyUnitNodes": 112,
+      "nodes": 266,
+      "edges": 270,
+      "distinctParentToUnitEdges": 122,
+      "unitToChildEdges": 148
+    }
+  },
+  "jacob12Fixture": {
+    "root": "jacob",
+    "children": [
+      {
+        "id": "asher",
+        "nameRu": "Асир",
+        "parents": [
+          [
+            "jacob",
+            "father"
+          ]
+        ]
+      },
+      {
+        "id": "benjamin",
+        "nameRu": "Вениамин",
+        "parents": [
+          [
+            "jacob",
+            "father"
+          ],
+          [
+            "rachel",
+            "mother"
+          ]
+        ]
+      },
+      {
+        "id": "dan",
+        "nameRu": "Дан",
+        "parents": [
+          [
+            "jacob",
+            "father"
+          ]
+        ]
+      },
+      {
+        "id": "gad",
+        "nameRu": "Гад",
+        "parents": [
+          [
+            "jacob",
+            "father"
+          ]
+        ]
+      },
+      {
+        "id": "issachar",
+        "nameRu": "Иссахар",
+        "parents": [
+          [
+            "jacob",
+            "father"
+          ],
+          [
+            "leah",
+            "mother"
+          ]
+        ]
+      },
+      {
+        "id": "joseph",
+        "nameRu": "Иосиф",
+        "parents": [
+          [
+            "jacob",
+            "father"
+          ],
+          [
+            "rachel",
+            "mother"
+          ]
+        ]
+      },
+      {
+        "id": "judah",
+        "nameRu": "Иуда",
+        "parents": [
+          [
+            "jacob",
+            "father"
+          ],
+          [
+            "leah",
+            "mother"
+          ]
+        ]
+      },
+      {
+        "id": "levi",
+        "nameRu": "Левий",
+        "parents": [
+          [
+            "jacob",
+            "father"
+          ],
+          [
+            "leah",
+            "mother"
+          ]
+        ]
+      },
+      {
+        "id": "naphtali",
+        "nameRu": "Неффалим",
+        "parents": [
+          [
+            "jacob",
+            "father"
+          ]
+        ]
+      },
+      {
+        "id": "reuben",
+        "nameRu": "Рувим",
+        "parents": [
+          [
+            "jacob",
+            "father"
+          ],
+          [
+            "leah",
+            "mother"
+          ]
+        ]
+      },
+      {
+        "id": "simeon",
+        "nameRu": "Симеон",
+        "parents": [
+          [
+            "jacob",
+            "father"
+          ],
+          [
+            "leah",
+            "mother"
+          ]
+        ]
+      },
+      {
+        "id": "zebulun",
+        "nameRu": "Завулон",
+        "parents": [
+          [
+            "jacob",
+            "father"
+          ],
+          [
+            "leah",
+            "mother"
+          ]
+        ]
+      }
+    ],
+    "familyUnits": [
+      {
+        "parentIds": [
+          "jacob"
+        ],
+        "childIds": [
+          "asher",
+          "dan",
+          "gad",
+          "naphtali"
+        ],
+        "inputCount": 1,
+        "outputCount": 4
+      },
+      {
+        "parentIds": [
+          "jacob",
+          "leah"
+        ],
+        "childIds": [
+          "issachar",
+          "judah",
+          "levi",
+          "reuben",
+          "simeon",
+          "zebulun"
+        ],
+        "inputCount": 2,
+        "outputCount": 6
+      },
+      {
+        "parentIds": [
+          "jacob",
+          "rachel"
+        ],
+        "childIds": [
+          "benjamin",
+          "joseph"
+        ],
+        "inputCount": 2,
+        "outputCount": 2
+      }
+    ]
+  },
+  "abrahamReferenceBoundary": {
+    "referenceIdentityIdsChecked": [
+      "abram",
+      "sarah",
+      "hagar",
+      "isaac",
+      "ishmael",
+      "rebekah",
+      "jacob",
+      "esau",
+      "leah",
+      "rachel",
+      "dinah",
+      "bilhah",
+      "zilpah"
+    ],
+    "admittedCurrentSubset": [
+      "abram",
+      "esau",
+      "isaac",
+      "jacob",
+      "leah",
+      "rachel",
+      "rebekah",
+      "sarah"
+    ],
+    "missingFromCurrentClosedSubset": [
+      "bilhah",
+      "dinah",
+      "hagar",
+      "ishmael",
+      "zilpah"
+    ],
+    "admittedDirectChildrenOfAbram": [
+      [
+        "isaac",
+        [
+          [
+            "abram",
+            "father"
+          ],
+          [
+            "sarah",
+            "mother"
+          ]
+        ]
+      ]
+    ],
+    "admittedSpousePair": [
+      [
+        "abram",
+        "sarah"
+      ]
+    ],
+    "interpretation": "Visual REF09 is a design reference; missing identities are not admitted by the current publishable subset and must not be fabricated by layout."
+  },
+  "status": "PASS for source/topology boundary; visual L1 acceptance remains UNPROVEN"
+}
