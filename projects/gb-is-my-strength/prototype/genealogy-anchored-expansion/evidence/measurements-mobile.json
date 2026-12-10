@@ -1,6 +1,6 @@
 {
   "harness": "genealogy-anchored-expansion/1",
-  "ts": "2026-12-10T12:10:46.215Z",
+  "ts": "2026-12-10T12:54:17.991Z",
   "viewport": {
     "w": 390,
     "h": 800
@@ -17,6 +17,21 @@
       "overlaps": 0
     },
     "restoreDisplacementPx": 0,
-    "PASS": true
+    "PASS": true,
+    "chain": {
+      "compression": {
+        "persons": 39,
+        "glyphs": 7
+      },
+      "anchorScreenDisplacementPx": 0,
+      "glyphsShown": 7,
+      "runExpand": {
+        "glyphsAboveDriftPx": 0,
+        "selectedGlyphDriftPx": 0,
+        "innerRowsShown": 5
+      },
+      "restoreDisplacementPx": 0,
+      "PASS": true
+    }
   }
 }

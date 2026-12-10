@@ -32,7 +32,17 @@ const OUT = '/home/user/AuditRepo/projects/gb-is-my-strength/prototype/genealogy
   await page.click('[data-id="judah--gen-29-35"] .son-card');
   await page.waitForTimeout(250);
   await page.screenshot({ path: OUT + '/03-l2-detail-chip-judah.png' });
-  await page.keyboard.press('Escape');
+
+  // 3b) L2 telescoped run chain (Мф 1) + run expansion
+  await page.click('#chipChain');
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: OUT + '/05-l2-telescoped-runs-chain.png' });
+  await page.click('[data-run="5"]');              // Соломон → Иосиф (×27)
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: OUT + '/06-l2-run-expanded-solomon-joseph.png' });
+  await page.keyboard.press('Escape');             // collapse run
+  await page.keyboard.press('Escape');             // back to L1
+  await page.waitForTimeout(500);
 
   // 4) measurements (instant path == prefers-reduced-motion path)
   await page.keyboard.press('Escape');           // collapse to L0
