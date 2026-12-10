@@ -560,9 +560,16 @@ const DATA = {"counts":{"pubPersons":154,"pubRelations":181,"fullPersons":3056,"
   }
   searchInput.addEventListener('input', e => renderSearch(e.target.value));
 
+  const hashMatch = (window.location.hash || '').match(/view=(l0|tribes|family|gospels|dualtree)/);
+  if (hashMatch) curView = hashMatch[1];
+  document.querySelectorAll('.tab').forEach(t => {
+    const on = t.dataset.view === curView;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
   render();
   renderSearch('');
-  selectPerson('david--rut-4-17', false);
+  selectPerson(curView === 'tribes' ? 'israel--gen-25-26' : 'david--rut-4-17', false);
 })();
 </script>
 </body>

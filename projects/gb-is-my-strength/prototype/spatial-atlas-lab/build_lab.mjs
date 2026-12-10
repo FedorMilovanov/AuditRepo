@@ -103,6 +103,7 @@ const baseGeoInner = baseGeoSvg
 
 const avraamRoute = readJson('karty/avraam/route.json');
 const ishodRoute = readJson('karty/ishod/route.json');
+const shvatimRoute = readJson('karty/shvatim/route.json');
 const pihahirothAuth = readJson('karty/ishod/pihahiroth-authority.json');
 
 // Compute BOTH Greedy baseline and Rank-Preserving SA PFLP on real data/atlas/places/*
@@ -368,6 +369,26 @@ const CARTO_PAYLOAD = {
       }),
       corridors: pihahirothAuth.corridors || [],
       pihahirothDisclaimer: pihahirothAuth.readerLabel,
+    },
+    shvatim: {
+      title: shvatimRoute.meta?.title || '12 Колен Израиля',
+      subtitle: shvatimRoute.meta?.subtitle || 'Наследие колен · Иисус Навин 13–21',
+      regions: (shvatimRoute.regions || []).map((r) => ({
+        id: r.id,
+        name: r.name === 'Наффтали' ? 'Неффалим' : r.name,
+        badge: r.badge,
+        d: r.d,
+        labelPos: r.labelPos,
+      })),
+      places: (shvatimRoute.places || []).map((p) => stripPlace(p, true)),
+      stages: (shvatimRoute.stages || []).map((s, idx) => ({
+        n: idx + 1,
+        title: s.title || s.t,
+        age: s.age || null,
+        km: s.r || null,
+        paths: [],
+        desc: s.desc || s.d || null,
+      })),
     },
   },
 };
@@ -1004,9 +1025,16 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
   }
   searchInput.addEventListener('input', e => renderSearch(e.target.value));
 
+  const hashMatch = (window.location.hash || '').match(/view=(l0|tribes|family|gospels|dualtree)/);
+  if (hashMatch) curView = hashMatch[1];
+  document.querySelectorAll('.tab').forEach(t => {
+    const on = t.dataset.view === curView;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
   render();
   renderSearch('');
-  selectPerson('david--rut-4-17', false);
+  selectPerson(curView === 'tribes' ? 'israel--gen-25-26' : 'david--rut-4-17', false);
 })();
 </script>
 </body>
@@ -1049,6 +1077,9 @@ const cartoHtml = `<!doctype html>
   .leader-line{stroke:#8b6c2c;stroke-width:1.1;stroke-dasharray:2 2;pointer-events:none}
   .corridor-path{fill-opacity:.22;stroke-width:2.4;stroke-dasharray:8 5;cursor:pointer;vector-effect:non-scaling-stroke}
   .corridor-path:hover{fill-opacity:.38}
+  .tribe-region{outline:none}
+  .tribe-region:focus-visible path{stroke:#5b2b10;stroke-width:2.4}
+  .tribe-region:hover path{fill-opacity:.52}
   .hud-stats{position:absolute;left:12px;top:12px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font:600 12px/1.35 system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.12);max-width:340px}
   .dossier-drawer{position:absolute;right:12px;top:12px;bottom:12px;width:min(340px,calc(100% - 24px));background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;overflow-y:auto;box-shadow:0 12px 32px rgba(0,0,0,.22);display:none;z-index:8}
   .dossier-drawer.open{display:block}
@@ -1078,6 +1109,7 @@ const cartoHtml = `<!doctype html>
     <div class="controls">
       <button class="btn active" data-route="avraam" type="button">Авраам (22 места)</button>
       <button class="btn" data-route="ishod" type="button">Исход (коридоры Пи-Гахирофа)</button>
+      <button class="btn" data-route="shvatim" type="button">Уделы колен (13)</button>
       <button class="btn" id="pflp-btn" type="button" aria-pressed="true">PFLP: SA Rank-Preserving (${saResult.labels.length})</button>
       <button class="btn" id="fx-btn" type="button" aria-pressed="true">Paper-FX: ВКЛ</button>
       <button class="btn" id="theme-btn" type="button">Ночь / Паргамент</button>
@@ -1124,6 +1156,7 @@ const cartoHtml = `<!doctype html>
       </defs>
       <g id="base-geo-layer">${baseGeoInner}</g>
       <rect class="paper-fx" x="0" y="0" width="1900" height="1430" filter="url(#paperTex)" pointer-events="none"/>
+      <g id="regions-layer"></g>
       <g id="route-layer"></g>
       <g id="corridor-layer"></g>
       <g id="labels-layer"></g>
@@ -1151,6 +1184,7 @@ const cartoHtml = `<!doctype html>
 const CARTO = ${JSON.stringify(CARTO_PAYLOAD)};
 (function(){
   const svg = document.getElementById('map-svg');
+  const regionsLayer = document.getElementById('regions-layer');
   const routeLayer = document.getElementById('route-layer');
   const corridorLayer = document.getElementById('corridor-layer');
   const labelsLayer = document.getElementById('labels-layer');
@@ -1174,6 +1208,7 @@ const CARTO = ${JSON.stringify(CARTO_PAYLOAD)};
   function openDossier(place, corridor) {
     if (!place) return;
     const cNote = corridor ? \`<div style="margin:8px 0;padding:8px 10px;border-radius:9px;border:1px solid var(--gold);background:rgba(156,117,36,.1);font:600 12.5px/1.35 system-ui,sans-serif"><b>Коридор:</b> \${escHtml(corridor.label)}<br><span style="color:var(--soft)">Статус: \${escHtml(corridor.status)} · Уверенность: \${escHtml(corridor.confidence)}</span></div>\` : '';
+    const crossLink = activeRouteKey === 'shvatim' ? \`<a class="btn" style="display:inline-flex;align-items:center;margin-top:10px;text-decoration:none;background:var(--gold);color:#fffaf0" href="./genealogy-atlas.html#view=tribes">Открыть колено в Атласе родословий (REF06) →</a>\` : '';
     dossierBody.innerHTML = \`
       <h2>\${escHtml(place.name)}</h2>
       \${place.he ? \`<div style="color:var(--gold);font-size:17px" dir="rtl" lang="he">\${escHtml(place.he)}</div>\` : ''}
@@ -1182,6 +1217,7 @@ const CARTO = ${JSON.stringify(CARTO_PAYLOAD)};
       \${place.ep1 ? \`<p style="margin:6px 0;font-size:12.5px;color:var(--soft)"><b>Стих:</b> \${escHtml(place.ep1)}</p>\` : ''}
       \${place.story ? \`<div style="margin:10px 0;font-size:13.5px">\${place.story}</div>\` : ''}
       \${place.arch ? \`<div style="margin:10px 0;font-size:13px;color:var(--soft)"><b>Археология:</b> \${place.arch}</div>\` : ''}
+      \${crossLink}
     \`;
     drawer.classList.add('open');
   }
@@ -1190,6 +1226,26 @@ const CARTO = ${JSON.stringify(CARTO_PAYLOAD)};
   function render() {
     const route = CARTO.routes[activeRouteKey];
     document.getElementById('map-title').textContent = route.title;
+
+    // 0. Territorial regions (Shvatim 13 polygons)
+    const TRIBE_PALETTE = ['#7f9c6d','#c2934b','#6894a6','#a7758a','#8ea05f','#b67d57','#6c8ea8','#9d8651','#7a9d82','#be8c63','#8278a4','#6f9b91','#a56e62'];
+    regionsLayer.innerHTML = '';
+    if (activeRouteKey === 'shvatim' && route.regions) {
+      regionsLayer.innerHTML = route.regions.map((reg, idx) => {
+        const col = TRIBE_PALETTE[idx % TRIBE_PALETTE.length];
+        const sideSuffix = reg.id.endsWith('_w') ? ' (З)' : reg.id.endsWith('_e') ? ' (В)' : '';
+        return \`<g class="tribe-region" data-region-id="\${escHtml(reg.id)}" style="cursor:pointer" tabindex="0" role="button" aria-label="\${escHtml(reg.name + sideSuffix)}">
+          <path d="\${escHtml(reg.d)}" fill="\${col}" fill-opacity=".34" stroke="\${col}" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+          <text x="\${reg.labelPos[0]}" y="\${reg.labelPos[1]}" text-anchor="middle" class="lbl-text" style="font-size:5.8px">\${reg.badge}. \${escHtml(reg.name + sideSuffix)}</text>
+        </g>\`;
+      }).join('');
+      regionsLayer.querySelectorAll('.tribe-region').forEach(el => {
+        const rid = el.dataset.regionId.replace(/_[ew]$/, '');
+        const act = () => openDossier(route.places.find(p => p.id === rid || p.id === el.dataset.regionId) || { name: el.getAttribute('aria-label'), kick: 'Удел колена · Нав 13–21' });
+        el.addEventListener('click', act);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+      });
+    }
 
     // 1. Routes (stages[].paths)
     routeLayer.innerHTML = route.stages.flatMap(s => (s.paths || []).map(pp => {
@@ -1223,8 +1279,8 @@ const CARTO = ${JSON.stringify(CARTO_PAYLOAD)};
       });
     }
 
-    // 3. PFLP labels (Greedy 49 vs SA 55)
-    const activeLabels = useSa ? CARTO.saLabels : CARTO.greedyLabels;
+    // 3. PFLP labels (hidden on Shvatim territorial view so region labels remain crisp)
+    const activeLabels = activeRouteKey === 'shvatim' ? [] : (useSa ? CARTO.saLabels : CARTO.greedyLabels);
     const hiddenLabels = useSa ? CARTO.saHidden : CARTO.greedyHidden;
     labelsLayer.innerHTML = activeLabels.map(l => {
       const ldr = l.leader ? \`<line class="leader-line" x1="\${l.leader.fromX}" y1="\${l.leader.fromY}" x2="\${l.leader.toX}" y2="\${l.leader.toY}"/>\` : '';
@@ -1232,7 +1288,7 @@ const CARTO = ${JSON.stringify(CARTO_PAYLOAD)};
     }).join('');
 
     // 4. Route markers (STRICT finite-point guard: non-point Pihahiroth never gets a point!)
-    markersLayer.innerHTML = route.places.filter(p => Number.isFinite(p.x) && Number.isFinite(p.y)).map(p => \`
+    markersLayer.innerHTML = (activeRouteKey === 'shvatim' ? [] : route.places).filter(p => Number.isFinite(p.x) && Number.isFinite(p.y)).map(p => \`
       <g class="place-marker" data-place-id="\${escHtml(p.id)}" transform="translate(\${p.x},\${p.y})" style="cursor:pointer" tabindex="0" role="button" aria-label="\${escHtml(p.name)}">
         <circle r="7.5" fill="#fffaf0" stroke="#8b421f" stroke-width="2.4"/>
         <circle r="2.8" fill="#8b421f"/>
@@ -1255,7 +1311,14 @@ const CARTO = ${JSON.stringify(CARTO_PAYLOAD)};
       btn.addEventListener('click', () => {
         ribbon.querySelectorAll('.stage-chip').forEach(c => c.classList.remove('active'));
         btn.classList.add('active');
-        const st = route.stages[Number(btn.dataset.stageIdx)];
+        const stIdx = Number(btn.dataset.stageIdx);
+        if (activeRouteKey === 'shvatim') {
+          const zBoxes = [[520,620,230,175],[500,765,240,170],[595,660,210,220]];
+          vb = zBoxes[stIdx] || [430, 595, 420, 325];
+          applyVb();
+          return;
+        }
+        const st = route.stages[stIdx];
         const dStr = st?.paths?.[0]?.d;
         const m = dStr?.match(/M\\s*([\\d.]+)[,\\s]+([\\d.]+)/);
         if (m) {
@@ -1266,16 +1329,16 @@ const CARTO = ${JSON.stringify(CARTO_PAYLOAD)};
       });
     });
 
-    hudStats.innerHTML = \`
-      <div><b>PFLP (\${useSa ? 'SA Rank-Preserving' : 'Greedy'}):</b> \${activeLabels.length} подписей на карте · <b>\${hiddenLabels.length}</b> скрыто до зума</div>
-      \${activeRouteKey === 'ishod' ? '<div style="color:var(--gold);margin-top:3px">Пи-Гахироф: 3 коридора неопределённости (0 точечных пинов)</div>' : ''}
-    \`;
+    hudStats.innerHTML = activeRouteKey === 'shvatim'
+      ? \`<div><b>Уделы колен (REF06 ↔ Shvatim):</b> 13 территориальных полигонов (Манассия З/В) · Нажмите на удел для досье</div>\`
+      : \`<div><b>PFLP (\${useSa ? 'SA Rank-Preserving' : 'Greedy'}):</b> \${activeLabels.length} подписей на карте · <b>\${hiddenLabels.length}</b> скрыто до зума</div>
+      \${activeRouteKey === 'ishod' ? '<div style="color:var(--gold);margin-top:3px">Пи-Гахироф: 3 коридора неопределённости (0 точечных пинов)</div>' : ''}\`;
   }
 
   document.querySelectorAll('[data-route]').forEach(btn => btn.addEventListener('click', () => {
     activeRouteKey = btn.dataset.route;
     document.querySelectorAll('[data-route]').forEach(b => b.classList.toggle('active', b === btn));
-    vb = activeRouteKey === 'ishod' ? [120, 620, 960, 720] : [0, 0, 1900, 1430];
+    vb = activeRouteKey === 'ishod' ? [120, 620, 960, 720] : activeRouteKey === 'shvatim' ? [430, 595, 420, 325] : [0, 0, 1900, 1430];
     applyVb();
     drawer.classList.remove('open');
     render();

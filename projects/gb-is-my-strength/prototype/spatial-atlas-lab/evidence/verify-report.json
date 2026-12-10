@@ -42,6 +42,8 @@
       "renderedScreenLabelOverlapsAtSa": 0,
       "pihahirothPointCount": 0,
       "corridorCount": 3,
+      "shvatimRegionCount": 13,
+      "shvatimCrossLinkPresent": true,
       "dossierOpenedOnCorridorClick": true,
       "paperFxToggleHidesFilter": true
     }

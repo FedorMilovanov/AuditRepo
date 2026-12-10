@@ -71,3 +71,23 @@ Testing real Chromium `page.pdf({ width: '1900px', height: '1430px', preferCSSPa
 
 This confirms `#SA-ARCH-07` empirically: hiding `.paper-fx` and stripping SVG blur filters in print CSS eliminates all `16` rasterized `/Image` XObjects and reduces exported sheet PDF size by **`25.24×`** without changing a single path or label coordinate.
 
+---
+
+## 4. Track C (`/map/` Relation Compiler) & `karty/shvatim` Cross-Atlas Bridge (`REF06 ↔ Shvatim`)
+
+Reproducible verification via [`evidence/verify_track_c_and_shvatim.mjs`](./evidence/verify_track_c_and_shvatim.mjs) ([`evidence/track-c-and-shvatim-audit.json`](./evidence/track-c-and-shvatim-audit.json)):
+
+### 4.1 Deterministic `/map/` Compiler Audit (`src/lib/relations/engine.mjs` v1.2.0)
+
+Executing `compileRelations({ graphData, seriesData, catalogData, strict: true })` directly against `/tmp/gb-product` (`850a1ca48`) yields:
+
+- **Compile performance & integrity:** `12.69 ms`, `schemaVersion: 1`, `61` nodes (`21` from `links-graph.json`, `40` from `series.json`), `85` edges (`46` `series`, `9` `cluster`, `10` `structure`, `20` `bridge`), `8` groups, `24` article panels, **`0` orphans**, **`0` errors**.
+- **Critical Spatial-Atlas Isolation Gap:** `RELATION_TYPES` explicitly defines **`map-of`** (*«Карта событий» / «События показаны на карте»*, `articlePriority: 62`), yet `compiled` currently contains **`0` `map-of` edges**, **`0` `genealogy` nodes**, and only **`karty` + `karty-avraam`** (`1` out of `11` `karty/*/route.json` routes wired; `10` routes including `ishod`, `shvatim`, `yeshua`, `pavel` remain completely disconnected from `/map/`).
+
+### 4.2 `karty/shvatim/route.json` & Prototype Lab `REF06 ↔ Shvatim` Wiring
+
+- **Exact product payload audit:** `66,843 B`, `publication.status: "temporary-placeholder"`, `13` polygonal `regions` (Manasseh split into `manasseh_w` and `manasseh_e`, both carrying `badge: 4, name: "Манассия"`), `18` `places`, `3` `stages`.
+- **Internal data defect found in `karty/shvatim/route.json`:** `regions[1]` (`id: "naphtali"`) uses **`"Наффтали"`** whereas `places` uses **`"Неффалим"`** (two different non-standard spellings inside the same route JSON), and Galilee polygon `labelPos` pairs (`9. Асир`/`10. Наффтали`, `11. Завулон`/`12. Иссахар`) sit within `~33 px` horizontally.
+- **Prototype Lab verification (`08-carto-shvatim-desktop.png`):** Wired `shvatim` (`13` clickable territorial polygons with `(З)`/`(В)` Manasseh disambiguation, `0` point-marker clutter) and a direct dossier cross-link `./genealogy-atlas.html#view=tribes` (`#view=` hash routing in `genealogy-atlas.html`); verified in Chromium `153.0.8010.0` (`shvatimRegionCount: 13`, `shvatimCrossLinkPresent: true`, `0` console/page/request errors).
+
+

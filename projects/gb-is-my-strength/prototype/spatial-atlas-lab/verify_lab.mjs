@@ -144,6 +144,16 @@ try {
   const dossierOpen = await cpage.locator('#dossier-drawer.open').count();
   await cpage.screenshot({ path: path.join(EVIDENCE_DIR, '06-carto-ishod-corridors-desktop.png') });
 
+  // Test Shvatim (13 tribal allotment regions + REF06 cross-link)
+  await cpage.click('#dossier-close');
+  await cpage.click('[data-route="shvatim"]');
+  await cpage.waitForTimeout(150);
+  const shvatimRegionCount = await cpage.locator('#regions-layer .tribe-region').count();
+  await cpage.click('#regions-layer [data-region-id="judah"]');
+  await cpage.waitForTimeout(120);
+  const shvatimCrossLink = await cpage.locator('#dossier-body a[href*="genealogy-atlas.html#view=tribes"]').count();
+  await cpage.screenshot({ path: path.join(EVIDENCE_DIR, '08-carto-shvatim-desktop.png') });
+
   // Test paper-fx toggle
   await cpage.click('#fx-btn');
   const fxHidden = await cpage.evaluate(() => getComputedStyle(document.querySelector('.paper-fx')).display === 'none');
@@ -155,6 +165,8 @@ try {
     renderedScreenLabelOverlapsAtSa: saOverlaps,
     pihahirothPointCount,
     corridorCount,
+    shvatimRegionCount,
+    shvatimCrossLinkPresent: shvatimCrossLink === 1,
     dossierOpenedOnCorridorClick: dossierOpen === 1,
     paperFxToggleHidesFilter: fxHidden,
   });
@@ -173,6 +185,8 @@ try {
     report.failedRequests.length === 0 &&
     pihahirothPointCount === 0 &&
     corridorCount === 3 &&
+    shvatimRegionCount === 13 &&
+    shvatimCrossLink === 1 &&
     saCount > greedyCount;
 
   fs.writeFileSync(path.join(EVIDENCE_DIR, 'verify-report.json'), JSON.stringify(report, null, 2) + '\n');

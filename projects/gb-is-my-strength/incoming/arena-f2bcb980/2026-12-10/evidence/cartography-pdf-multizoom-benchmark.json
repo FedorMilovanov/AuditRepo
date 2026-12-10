@@ -36,13 +36,13 @@
   ],
   "pdfComparison": {
     "paperFxOn": {
-      "bytes": 23466943,
+      "bytes": 23467047,
       "imageXObjects": 16,
       "smaskCount": 15,
       "flateStreams": 247
     },
     "vectorModeNoFilters": {
-      "bytes": 929654,
+      "bytes": 929655,
       "imageXObjects": 0,
       "smaskCount": 8,
       "flateStreams": 236
