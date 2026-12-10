@@ -1,0 +1,419 @@
+{
+  "status": "PASS",
+  "project": "gb-is-my-strength",
+  "productAnchor": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+  "blobChecks": {
+    "karty/_engine/map-engine.js": {
+      "expected": "213fe2b7d521e0b8df3ed5d3f4c8933be69b3a19",
+      "actual": "213fe2b7d521e0b8df3ed5d3f4c8933be69b3a19",
+      "status": "PASS"
+    },
+    "karty/_shared/route.schema.json": {
+      "expected": "d6b6887fe7f66aba8535cfe5e53d005c0b8fcc08",
+      "actual": "d6b6887fe7f66aba8535cfe5e53d005c0b8fcc08",
+      "status": "PASS"
+    },
+    "scripts/lib/sheet-engine.js": {
+      "expected": "854af38e9b3f378a2b4b98b56d6885a49496e881",
+      "actual": "854af38e9b3f378a2b4b98b56d6885a49496e881",
+      "status": "PASS"
+    },
+    "karty/avraam/route.json": {
+      "expected": "87c94acfbb75a525dd1d5e9c805978df08dfb4c8",
+      "actual": "87c94acfbb75a525dd1d5e9c805978df08dfb4c8",
+      "status": "PASS"
+    },
+    "karty/early-church/route.json": {
+      "expected": "d4c14d828798fe8a2a20b474fea031ac6b6b9598",
+      "actual": "d4c14d828798fe8a2a20b474fea031ac6b6b9598",
+      "status": "PASS"
+    },
+    "karty/ishod/route.json": {
+      "expected": "d0b54d28b5ccd36e6db2c3db3ba399ed17d70b03",
+      "actual": "d0b54d28b5ccd36e6db2c3db3ba399ed17d70b03",
+      "status": "PASS"
+    },
+    "karty/maccabim/route.json": {
+      "expected": "452f2313ad5052ee40bde692dcbaad4c67cee530",
+      "actual": "452f2313ad5052ee40bde692dcbaad4c67cee530",
+      "status": "PASS"
+    },
+    "karty/melachim/route.json": {
+      "expected": "ce910507a777f2e0d2d937e0e1939b46a75a2ff2",
+      "actual": "ce910507a777f2e0d2d937e0e1939b46a75a2ff2",
+      "status": "PASS"
+    },
+    "karty/nachalo/route.json": {
+      "expected": "7f85ef572cc92b57091c279f524bf801f4eaa3b1",
+      "actual": "7f85ef572cc92b57091c279f524bf801f4eaa3b1",
+      "status": "PASS"
+    },
+    "karty/pavel/route.json": {
+      "expected": "468497c8462019fbcf63acaa4a77f8e8f474a5de",
+      "actual": "468497c8462019fbcf63acaa4a77f8e8f474a5de",
+      "status": "PASS"
+    },
+    "karty/revelation/route.json": {
+      "expected": "6e271aa5b6389fa1e2e27f4942a0f7a2ffc8261a",
+      "actual": "6e271aa5b6389fa1e2e27f4942a0f7a2ffc8261a",
+      "status": "PASS"
+    },
+    "karty/shoftim/route.json": {
+      "expected": "277afb3598a9bd3537220320f554b26422bd728c",
+      "actual": "277afb3598a9bd3537220320f554b26422bd728c",
+      "status": "PASS"
+    },
+    "karty/shvatim/route.json": {
+      "expected": "1004791e190085e5b998f4906368d49fece8f018",
+      "actual": "1004791e190085e5b998f4906368d49fece8f018",
+      "status": "PASS"
+    },
+    "karty/yeshua/route.json": {
+      "expected": "abbed9f16db64f91c2cd6bcee6e5a38c85b3d8ec",
+      "actual": "abbed9f16db64f91c2cd6bcee6e5a38c85b3d8ec",
+      "status": "PASS"
+    },
+    "images/atlas-export/avraam-preview.png": {
+      "expected": "ab0bb5e251a198459645cd68189d0c6b47253a16",
+      "actual": "ab0bb5e251a198459645cd68189d0c6b47253a16",
+      "status": "PASS"
+    },
+    "images/atlas-export/shvatim-preview.png": {
+      "expected": "f90c0c2ccf9a8f9d9faffcc2a7ed2dd9422607ca",
+      "actual": "f90c0c2ccf9a8f9d9faffcc2a7ed2dd9422607ca",
+      "status": "PASS"
+    }
+  },
+  "projectionAuthority": {
+    "interactive": {
+      "engine": "karty/_engine/map-engine.js",
+      "regionsConsumer": false,
+      "authoredPathPrecedence": true,
+      "generatedFallbackSourceMarker": true
+    },
+    "staticSheet": {
+      "engine": "scripts/lib/sheet-engine.js",
+      "regionsConsumer": true,
+      "stableRegionFeatureId": "data-rid"
+    },
+    "routeSchema": {
+      "additionalProperties": true,
+      "declaresRegionsProperty": false
+    }
+  },
+  "routeCount": 11,
+  "byArchetype": {
+    "route": 6,
+    "political": 2,
+    "overview": 1,
+    "thematic": 1,
+    "territorial": 1
+  },
+  "rows": [
+    {
+      "slug": "avraam",
+      "archetype": "route",
+      "publication": "ready",
+      "hub": "featured",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "interpretations"
+      ],
+      "places": 22,
+      "stages": 8,
+      "stagedPlaces": 19,
+      "authoredPaths": 15,
+      "routeFallbackStages": 0,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 1
+    },
+    {
+      "slug": "early-church",
+      "archetype": "route",
+      "publication": "temporary-placeholder",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations"
+      ],
+      "places": 11,
+      "stages": 4,
+      "stagedPlaces": 11,
+      "authoredPaths": 0,
+      "routeFallbackStages": 4,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "ishod",
+      "archetype": "route",
+      "publication": "ready",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations",
+        "uncertainty"
+      ],
+      "places": 11,
+      "stages": 6,
+      "stagedPlaces": 11,
+      "authoredPaths": 0,
+      "routeFallbackStages": 4,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "maccabim",
+      "archetype": "political",
+      "publication": "temporary-placeholder",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations"
+      ],
+      "places": 12,
+      "stages": 5,
+      "stagedPlaces": 12,
+      "authoredPaths": 0,
+      "routeFallbackStages": 4,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "melachim",
+      "archetype": "political",
+      "publication": "temporary-placeholder",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations"
+      ],
+      "places": 17,
+      "stages": 6,
+      "stagedPlaces": 17,
+      "authoredPaths": 0,
+      "routeFallbackStages": 4,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "nachalo",
+      "archetype": "overview",
+      "publication": "draft",
+      "hub": "withheld",
+      "capabilities": [
+        "stages"
+      ],
+      "places": 9,
+      "stages": 5,
+      "stagedPlaces": 8,
+      "authoredPaths": 0,
+      "routeFallbackStages": 1,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "pavel",
+      "archetype": "route",
+      "publication": "temporary-placeholder",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations"
+      ],
+      "places": 10,
+      "stages": 3,
+      "stagedPlaces": 10,
+      "authoredPaths": 0,
+      "routeFallbackStages": 3,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "revelation",
+      "archetype": "thematic",
+      "publication": "temporary-placeholder",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations"
+      ],
+      "places": 7,
+      "stages": 1,
+      "stagedPlaces": 7,
+      "authoredPaths": 0,
+      "routeFallbackStages": 1,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "shoftim",
+      "archetype": "route",
+      "publication": "temporary-placeholder",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations"
+      ],
+      "places": 12,
+      "stages": 6,
+      "stagedPlaces": 12,
+      "authoredPaths": 0,
+      "routeFallbackStages": 1,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "shvatim",
+      "archetype": "territorial",
+      "publication": "temporary-placeholder",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations"
+      ],
+      "places": 18,
+      "stages": 3,
+      "stagedPlaces": 18,
+      "authoredPaths": 0,
+      "routeFallbackStages": 3,
+      "regions": 13,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    },
+    {
+      "slug": "yeshua",
+      "archetype": "route",
+      "publication": "temporary-placeholder",
+      "hub": "withheld",
+      "capabilities": [
+        "stages",
+        "stories",
+        "layers",
+        "timeline",
+        "signature",
+        "interpretations"
+      ],
+      "places": 15,
+      "stages": 5,
+      "stagedPlaces": 15,
+      "authoredPaths": 0,
+      "routeFallbackStages": 5,
+      "regions": 0,
+      "validateOk": true,
+      "validateErrors": 0,
+      "validateWarnings": 0
+    }
+  ],
+  "assertions": [
+    {
+      "id": "authored-geometry-precedence",
+      "status": "PASS",
+      "lines": [
+        2342,
+        2343,
+        2353
+      ],
+      "evidence": "Valid authored stage paths are normalized and marked authored before generated fallback is considered."
+    },
+    {
+      "id": "generated-fallback-is-ordered-place-polyline",
+      "status": "PASS",
+      "lines": [
+        2453,
+        2455,
+        2415
+      ],
+      "evidence": "When a stage has no authored paths and at least two staged places, the engine emits an ordered place polyline and marks its source."
+    },
+    {
+      "id": "interactive-region-consumer-absent",
+      "status": "PASS",
+      "lines": [],
+      "evidence": "The exact interactive MapEngine source has no route.regions read path."
+    },
+    {
+      "id": "static-region-consumer-present",
+      "status": "PASS",
+      "lines": [
+        781,
+        780,
+        816
+      ],
+      "evidence": "The static sheet-engine consumes region paths, styles, labels and stable data-rid feature IDs."
+    },
+    {
+      "id": "route-schema-extension-boundary",
+      "status": "PASS",
+      "lines": [],
+      "evidence": "route.schema.json keeps additionalProperties=true and does not declare regions as a core property."
+    },
+    {
+      "id": "exact-route-census",
+      "status": "PASS",
+      "lines": [],
+      "evidence": "11 routes validate with zero errors; Avraam has 15 authored paths, while the other 10 have zero authored paths and at least one generated fallback stage."
+    }
+  ],
+  "boundary": {
+    "sourceProjectionSplit": "verified",
+    "interactiveStaticParity": "unproven",
+    "browserWitness": "not-run",
+    "ownerAcceptance": "unproven",
+    "masterAdmission": "not-requested"
+  }
+}
