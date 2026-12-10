@@ -1,0 +1,63 @@
+{
+  "module": "g09-portable-ts",
+  "generated": "2026-12-10T23:55:53.747Z",
+  "runtime": "node v22.22.3 (--experimental-strip-types)",
+  "checks": {
+    "M1_S1_every_child_attaches_once": true,
+    "M1_S2_deterministic": true,
+    "M1_S3_legal_never_biological": true,
+    "M1_S4_groups_disjoint": true,
+    "M1_S5_group_mother_matches_edges": true,
+    "M1_S6_no_invented_wives": true,
+    "M2_units_with_wives_exactly_3": true,
+    "M2_multi_parent_children_attach_via_father": true,
+    "M2_motherless_explicit_group": true,
+    "M2_jesus_attached_via_mother_not_legal_father": true,
+    "M2_no_false_adjacency": true,
+    "M3_a_one_unit_per_child": true,
+    "M3_b_no_child_box_overlap": true,
+    "M3_b_vertical_ordering": true,
+    "M3_d_membership_matches_relations": true,
+    "M3_e_unrecorded_group_explicit": true,
+    "M3_e_no_invented_mother_edges": true,
+    "M3_c_layout_deterministic": true,
+    "M4_refkey_order": true,
+    "M5_reference_reports_all_pass": true,
+    "V1_claim_ok_then_duplicate_rejected": true,
+    "V2_capture_boundary": true,
+    "V3_reduced_motion_injectable": true,
+    "V4_atrule_matrix_on_real_fixtures": true,
+    "V5_detect_headless_safe": true
+  },
+  "details": {
+    "jacob_groups": [
+      {
+        "mother": "leviah--gen-29-33",
+        "n": 6
+      },
+      {
+        "mother": "rachel--gen-30-22",
+        "n": 2
+      },
+      {
+        "mother": null,
+        "n": 4
+      }
+    ],
+    "atrule": {
+      "page1": {
+        "participates": false,
+        "reason": "at-rule-missing"
+      },
+      "page1b3": {
+        "participates": true,
+        "reason": "at-rule-present"
+      },
+      "page1e": {
+        "participates": true,
+        "reason": "at-rule-present"
+      }
+    }
+  },
+  "all_pass": true
+}
