@@ -49,3 +49,16 @@ node research/build-g09-l1-slice.mjs   # zero-dep, Node >= 22; exit 0 = все �
 Эксперимент не задаёт Product-контракты, не мутирует Product, не является визуальной
 приёмкой (художественная доводка — отдельная работа writer'а G09 и владельца).
 SVG-специмены рендерены и просмотрены через resvg (не браузер) — browser-witness не заявлен.
+
+## Волна 3 — VISUAL REFERENCE LOOP (кандидат, НЕ product delivery)
+
+Решение владельца 2026-12-10 (issue #2520): цикл «референс → gap → инкремент →
+сопоставимые кадры → gap delta»; лабораторные прототипы — материал для писателя G09,
+не продукт. `research/build-g09-ref06-v2.mjs` → `evidence/specimen-l1-v2.svg`
+(эмблемы RECOVER icons.mjs, медальон, панели Священническая/Мессианская, честные
+статусы матерей), `evidence/specimen-l2-person.svg` (карточка Иуды + evidence),
+`evidence/specimen-minimap-flow.svg` (путь L0→L1→L2→возврат Δ=0, мини-карта реального
+графа), `evidence/comparison-ref06.svg` (REF06 ⟷ кандидат в одном кадре),
+`evidence/metrics-v2.json`. Оригинал эталона: `reference/ref06-original.webp`.
+Gap-таблица и находка по данным (поколение детей 12 сыновей почти отсутствует):
+`research/REPORT-wave3.md`.
