@@ -380,3 +380,74 @@ twice.
 **Evidence.** `WAVE6.md` §§2, 6, 7; `evidence/14`; render
 `artifacts/renders/l0-composition-candidate.png` (fixture — HOLD for browser witness).
 
+---
+
+## 13. `GBS-GENEALOGY-VISIBLE-CONTENT-MONOTONE` — direct defect, suggested P1
+### (sharpens §2 with a measured curve; see `WAVE7.md` §§1-2, `evidence/15` §§1-3)
+
+**Current problem.** Two independent mechanisms make visible content depend on canvas
+size instead of on the data:
+
+1. `OVERVIEW_MAX_ZOOM = 0.26` sits **below** the level-1 threshold of 0.30
+   (`semanticGraph.ts:7-8`), so a fitted overview can never be level 1. Measured curve:
+   **5 persons** visible for every zoom 0.05–0.29, then a cliff to **72 (46.8 %)** at
+   0.30, up to 102 (66.2 %) at 0.69, then all 154 at 0.70. The band in which a reader
+   sees ancestors and collapsed descendants exists in the code and cannot be entered.
+2. At level 0 the collision pass uses a box of `144 / zoom` world units (≈2 713 units
+   at zoom 0.053, ~16× the 172-unit card). The more the view is zoomed out, the larger
+   the "collision", so anchors are discarded by geometry rather than by rank. This is
+   how the live page ends up showing **Serug, Rahab and Elmadam** in place of Noah,
+   Abraham and David, and how it reports «Показано 3 из 154».
+
+**Proposed action.** Decouple "overview" from a numeric cut (wave-1 §2), and make the
+level-1 band reachable: the cap must not be below the threshold it is supposed to
+serve. Replace the inverse-zoom collision box at level 0 with a budget on **rank**
+(the authored anchor set is 10, not "however many survive"), and let the collision pass
+choose *labels*, never *anchors*.
+
+**Acceptance.** (1) `getDetailLevel(fitZoom(realBbox))` equals the level the L0
+composition was authored for — asserted on real corpus data. (2) Visible person count
+is **monotone non-decreasing** in zoom; a test walks the zoom range and fails on any
+decrease. (3) The set of persons visible at level 0 is the authored anchor set and is
+independent of canvas size; a test renders at 1440×1000, 1300×850 and 390×700 and
+asserts identical membership. (4) The «Показано N из 154» label always equals the
+rendered count.
+
+**Evidence.** `evidence/15` §§1-3, `WAVE7.md` §§1-2. This also **closes wave 1's open
+witness gap**: the 3-vs-5 discrepancy is the same collision pass at different canvas
+sizes, not a missing browser witness for the count itself.
+
+---
+
+## 14. `SYS-GENEALOGY-TWO-SPACE-MORPH-TRANSITION` — architectural, suggested P2
+### (the negative result first; see `WAVE7.md` §§3-6, `evidence/15` §§4-6)
+
+**Current problem.** Wave 6's L0 composition cannot be pinned inside the tree's
+coordinate space. Measured: pinning all 21 elements at their members' centroids yields
+**zero overlaps and 151/154 coverage, but bbox 5024 × 14860, aspect 0.338** — the
+tree's own bbox, because a glyph that must contain its members at their tree positions
+*is* the tree. And the transition between the two is anisotropic: **x 4.5×, y 23.6×,
+ratio 5.3 : 1**, which no rigid camera transform can express.
+
+Separately, the fitted tree view is **4.0 % fill** (154 cards in 74.7 M u² of bbox,
+96 % empty), so no styling can make it readable.
+
+**Proposed action.** Accept two coordinate spaces, one engine, one animating layer:
+L0 authored composition (21 elements); on selection, the glyph's pills **interpolate
+to their tree positions** while the rest fade to ghosts — a keyframed position morph,
+not a `setViewport` scene swap. Make the level-1 band reachable (§13) so the morph has
+an intermediate state, and keep a single scene-state owner instead of growing the
+current `focusPerson` + `lastFrame` pair.
+
+**Acceptance.** (1) L0 → glyph → person → back returns to the same composition and the
+same focus, verified as a state transition (not a screenshot). (2) Exactly one layout
+source of truth; the morph interpolates positions, it does not re-layout. (3) No new
+engine and no second renderer: the same node/edge model animates in both spaces.
+(4) Generation fidelity holds at the end of every transition (each person on their own
+row). (5) Reduced-motion path reaches the same end state without animating.
+
+**Evidence.** `WAVE7.md` §§3-6, `evidence/15` §§4-6; render
+`artifacts/renders/l0-composition-candidate.png`. **Blocked on** §13 (the level-1 band
+must exist before a two-stage morph can be designed) and on an owner decision that the
+overview is an authored composition rather than a fit of the tree.
+
