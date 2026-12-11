@@ -1,0 +1,34 @@
+{
+ "wave": 5,
+ "reference": {
+  "file": "reference/ref09-original.webp",
+  "bytes": 100518,
+  "sha256": "444872cb633dd8574f764893cd36bdc92e47a77bc2e971cc58e0258d770494a1"
+ },
+ "visualReferenceLoop": [
+  "owner-intent/ref09-original",
+  "pre-change/evidence/slice-states-l1.svg",
+  "candidate/evidence/specimen-l1-ref09.svg"
+ ],
+ "groupsByEvidence": {
+  "leah": 6,
+  "rachel": 2,
+  "no-mother-edge": 4
+ },
+ "layoutTextMotherLabels": {
+  "Vallah": 2,
+  "Zilpah": 2
+ },
+ "reviewedMotherEdgesFor12Sons": 8,
+ "unrecordedMotherEdgesFor12Sons": 4,
+ "reviewedSpouseEdges": 2,
+ "layoutTextOnlyLabelsNotUsedForGrouping": true,
+ "inventedPersonCards": 0,
+ "inventedMotherEdges": 0,
+ "dinahPersonAbsent": true,
+ "nodeBudget": {
+  "specimen": 117,
+  "comparison": 244,
+  "limit": 10000
+ }
+}
