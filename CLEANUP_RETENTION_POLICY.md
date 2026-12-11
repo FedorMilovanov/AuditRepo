@@ -32,7 +32,7 @@ Significant current applicability checks. Use when a historical claim needs to b
 
 ### `repairs/`
 
-Owner-selected implementation plans and repair summaries for selected repair lanes. Implementation code lives in the Product repository; raw evidence stays in `incoming/`.
+Owner-selected implementation plans and repair summaries for selected repair lanes. Implementation code lives in the Product repository; curated evidence stays in `incoming/`, while bulk originals follow the evidence-storage rule below.
 
 ### `verified/`
 
@@ -74,9 +74,17 @@ Speculative refactoring, unmeasured performance ideas and taste-only polish do n
 
 ## Evidence retention
 
-Raw evidence is retained even when the conclusion is later rejected. High-value verification/reverify material is retained. Retirement notes should be compact but should give enough information to recover why a row left MASTER.
+Raw evidence is retained even when the conclusion is later rejected. Retention does not require committing the raw bytes to Git. High-value verification/reverify material is retained. Retirement notes should be compact but should give enough information to recover why a row left MASTER.
 
 Do not delete old legacy merely to make the repository visually smaller. The size target applies to the **active working surface**, not to the ability to investigate history.
+
+### Evidence storage — minimum necessary in Git
+
+This rule applies to all agents and project repositories participating in AuditRepo work. Keep bulk primary evidence (ZIP archives, API exports, dumps, full transcripts, raw logs, repeated captures and execution journals) in the authorized canonical local or private evidence store by default, not in GitHub. Do not copy entire datasets merely to prove that an audit occurred. In Git retain the compact finding, relevant exact anchors, necessary redacted excerpts, verification outcome, and a recoverable evidence reference with integrity information when material. Keep the original in its authorized retention location.
+
+Commit a selected primary artifact only when it is materially necessary for independent reproduction, comparison, or a required engineering/visual witness and a compact representation or authorized existing reference is inadequate. The existing artifact admission contract still applies. A sidecar, small byte size, or passing CI is not evidence that publication is necessary or permitted. Review confidentiality, rights and intended audience before admission; sensitive material must stay in authorized non-public storage, and public evidence must meet [SECURITY.md](SECURITY.md). Do not upload secrets, personal datasets or unnecessary operator metadata to public Git. Required visual/source evidence is not waived; store or share it on an appropriate authorized surface.
+
+No new registry, per-file approval ritual, or blanket cleanup of historical evidence is required. Preserve unique originals and existing ownership. Moving a tracked artifact out of the current tree requires a verified retained copy and an accurate evidence reference. Removing a file from current Git does not erase historical exposure; rewriting shared history or deleting other agents' evidence requires separate coordinated authorization.
 
 ### Artifact admission
 
