@@ -81,3 +81,38 @@ D. Скриншоты (evidence/img/tactile/, все md5-уникальны):
 mobile только светлая тема; L2-детальный уровень и тур не прогонялись.
 Не связано с #742: те же метрики применены к их лаборатории отдельно
 (visual-loop-lab742-2026-12-10.txt).
+
+== ADDENDUM (same day, after TACTILE advanced head) ==
+#2536 head moved d30dafa2 → b4ebe32779812a866abbe5952c00bc80559d4278
+(3 commits: 834e3bf00 browser-contract selector fix; 8916ded67 mobile tribes
+column gap + mother-label bounds; b4ebe3277 concise canonical birth refs).
+Re-ran BOTH harnesses against b4ebe32 (fresh worktree checkout, dev :4322
+restarted, same method incl. scroll-to-atlas):
+
+FIXED (verified independently):
+- F-C4 box: mobile «4. Иуда»×«10. Завулон» 1531 px² → **0** (l1-tribes-mobile
+  overlaps 2 → 1; only the shared header BUTTON pair remains).
+- F-C4 text: desktop L1 tribes text-pairs 47+12 → **0** (u3: leaves 117,
+  hits 37, overlaps 0) — matches A03 RISMER's #5 («Мессианская линия» ~103 px²)
+  being addressed by the callout y+10 / width368 reposition.
+- F-C5 text: L1 family text-pairs 150 → **0** (u4: leaves 97, hits 32).
+- Family box suspects 35 → 33 (path/⚭ geometry unchanged — still needs the
+  visual triage noted above).
+
+UNCHANGED (residual findings, still open against b4ebe32):
+- F-C1: L0 desktop box overlaps **7** (6× «Иисус Христос» + header pair;
+  Соломон×Иисус 5253 px²) and mobile **6** (same pairs, header 874 px²) —
+  byte-identical pair list to d30dafa2.
+- F-C2: header BUTTON×BUTTON «Классический граф»×«Переключить тему» 666 px²
+  (desktop) / «Поиск»×«Переключить тему» 874 px² (mobile) — header untouched.
+- F-C3: mobile L0 «Поиск по сайту…»×H1 «От Адама до Иисуса Христа» 2979 px² —
+  page chrome untouched.
+- L1 family box suspects 33 (path×path / ⚭×⚭ — hit-generous, not convicted).
+
+RE-CONFIRMED POSITIVES on b4ebe32: all runs status 200, **0 console/page
+errors, 0 horizontal overflow**; nav «раскрыть (12)»→hits 37, «(102)»→hits 32;
+classic baseline rf 154 / overlaps 0; leaves L0 106 desktop, 59 mobile,
+117 tribes, 97 family (same as d30dafa2).
+Raw: /tmp/vl/boxes-b4ebe32.txt, u1–u5.json, shots u1–u5.jpg (this sandbox;
+numbers above are what matters — screenshot eyeball still blocked by the
+session viewer glitch noted in the main receipt).
