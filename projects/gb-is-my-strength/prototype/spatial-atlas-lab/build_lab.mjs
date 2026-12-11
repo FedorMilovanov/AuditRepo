@@ -557,7 +557,9 @@ const genealogyHtml = `<!doctype html>
   @media (max-width:960px){
     .studio{grid-template-columns:1fr;grid-template-rows:auto auto auto;height:auto;min-height:100vh;overflow:visible}
     .left-rail{display:none}
-    .canvas-wrap{height:52vh;min-height:340px}
+    .canvas-wrap{height:54vh;min-height:360px;display:flex;flex-direction:column}
+    svg#atlas-svg{flex:1;min-height:0}
+    .hud-bottom{position:static;border-radius:0;border-left:none;border-right:none;border-bottom:none;box-shadow:none;justify-content:space-between;padding:6px 12px}
     .right-rail{border-left:none;border-top:1px solid var(--border);max-height:none;overflow:visible;padding:10px}
     .minimap{display:none}
   }
