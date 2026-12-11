@@ -43,6 +43,22 @@ VT остаётся опциональным presentation-слоем для elem
 морфинг path-data не нужен — он подключается за тем же интерфейсом токенов, план
 пробы из #741 остаётся валидным для него.
 
+## VT presentation-слой: обязательные guard'ы (`src/vt.ts`)
+
+Guard-примитивы воплощены по runtime-пробам CONTOUR-08 (Chromium 153.0.8010.0,
+T1–T6 + матрица A/B3/D/E; их portable `vt-safety.ts`, ветка `arena/08a46aa2`) и
+покрыты тестами (Y4–Y6/Y8 их compat-сьюта воспроизведены 8/8):
+
+| Guard | Суть (probe) |
+|---|---|
+| `prefersReducedMotion` + `effectiveReduced` | VT-платформа НЕ гасит анимации под prefers-reduced-motion (T5a/T5b) → `reduced = policy.reduced \|\| vtGate` обязателен для ОБОИХ driver'ов |
+| `createNameRegistry` | дубликат `view-transition-name` → ВЕСЬ переход пропускается, ready() reject (T4) — дубликаты выявляются до transition |
+| `isCapturableBox` | снимается только rendered CSS box: HTML ✓, svg-root ✓, `<g>/<rect>` ✗ (T1–T3) → для SVG-морфов только явный driver |
+| `INTERRUPTION_RULE` | новый VT сам улаживает старый (T6) — ручной cancel не нужен; один token guard обслуживает оба driver'а |
+| `hasCrossDocAtRule` | `@view-transition { navigation: auto }` обязателен в ОБОИХ документах (матрица A/B3/D/E) |
+
+`vtPresentationAllowed({...})` — объединённое решение с явными причинами отказа.
+
 ## Сборка и тесты
 
 ```bash

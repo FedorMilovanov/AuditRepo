@@ -7,3 +7,4 @@ export * from './machine.js';
 export * from './anchored.js';
 export * from './input.js';
 export * from './staged.js';
+export * from './vt.js';
