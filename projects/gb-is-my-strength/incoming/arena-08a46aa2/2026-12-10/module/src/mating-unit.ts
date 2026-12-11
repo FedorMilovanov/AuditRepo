@@ -417,3 +417,151 @@ export function checkUnitRowGeometry(
 
   return checks;
 }
+
+// ---------------------------------------------------------------------------
+// H-MU-RADIAL: radial medallion per owner ref06 ("12 колен Израилевых",
+// docs/design-references/selected/01_genealogy_references/
+// 06_genealogiya-12-kolen-izrailevyh.webp, spec GENEALOGY-INTERFACE-SPEC-
+// 2026-07-11 §L1: кластер раскрывается радиально «12 колен»).
+// Faithful core: central medallion, children as spokes clockwise from top in
+// scripture (firstRef) order with 1..n badges, group accents as OUTER BRACKETS
+// (no false maternal edges: brackets are annotations, not relations).
+// Out of scope: ref06 side callouts (priesthood/messianic lines), chrome.
+// ---------------------------------------------------------------------------
+
+export interface RadialChild {
+  id: string;
+  angle: number;        // radians, -PI/2 = top, clockwise
+  ix: number; iy: number;   // icon center
+  bx: number; by: number;   // badge center
+  tx: number; ty: number;   // label anchor
+  anchor: "start" | "middle" | "end";
+  number: number;       // 1..n scripture order
+}
+export interface RadialGroupArc {
+  mother: string | null;
+  a0: number; a1: number;    // angular span (radians)
+  color: string;
+  dashed: boolean;
+  label: string;
+}
+export interface RadialLayout {
+  cx: number; cy: number;
+  rMedallion: number; rIcon: number; rSpoke: number; rBadge: number; rArc: number;
+  children: RadialChild[];
+  arcs: RadialGroupArc[];
+  width: number; height: number;
+}
+
+const GROUP_PALETTE = ["#7a9e7e", "#8a6db0", "#c9a227"]; // Лия / Рахиль / accent (deterministic)
+
+export function layoutRadialUnit(
+  unitKey: string,
+  model: UnitModel,
+  nameOf: (id: string) => string,
+  childFirstRef: (id: string) => string = () => "",
+  opts: { cx?: number; cy?: number; rMedallion?: number; rIcon?: number; rSpoke?: number } = {},
+): RadialLayout {
+  const cx = opts.cx ?? 460, cy = opts.cy ?? 430;
+  const rMed = opts.rMedallion ?? 96, rIcon = opts.rIcon ?? 30;
+  const rSpoke = opts.rSpoke ?? 250, rBadge = 13, rArc = rSpoke + rIcon + 34;
+
+  const byMom = model.groups[unitKey] ?? {};
+  // flat child list in scripture order (ref06: badges = firstRef order)
+  const all: string[] = [];
+  for (const kids of Object.values(byMom)) all.push(...kids);
+  const ordered = [...all].sort((a, b) => {
+    const ka = refKey(childFirstRef(a)), kb = refKey(childFirstRef(b));
+    return ka[0] - kb[0] || ka[1] - kb[1] || ka[2] - kb[2] || a.localeCompare(b);
+  });
+  const n = ordered.length;
+  const step = (2 * Math.PI) / n;
+  const ang = (k: number) => -Math.PI / 2 + k * step; // clockwise from top
+
+  const children: RadialChild[] = ordered.map((id, k) => {
+    const a = ang(k);
+    const ix = cx + rSpoke * Math.cos(a), iy = cy + rSpoke * Math.sin(a);
+    const lr = rSpoke + rIcon + 12;
+    const tx = cx + lr * Math.cos(a), ty = cy + lr * Math.sin(a) + 5;
+    const c = Math.cos(a);
+    const anchor = c > 0.35 ? "start" : c < -0.35 ? "end" : "middle";
+    const br = rSpoke + rIcon + 34;
+    return {
+      id, angle: a, ix, iy,
+      bx: cx + br * Math.cos(a), by: cy + br * Math.sin(a),
+      tx, ty, anchor, number: k + 1,
+    };
+  });
+
+  // group arcs outside badges: angular span per recorded mother + explicit
+  // motherless arc (dashed) — annotation brackets, never relations
+  const motherKeys = Object.keys(byMom).filter((k) => k !== "null").sort();
+  const arcs: RadialGroupArc[] = [];
+  let palette = 0;
+  for (const mk of motherKeys) {
+    const idxs = ordered.map((id, k) => (byMom[mk as unknown as null]?.includes(id) ? k : -1)).filter((k) => k >= 0);
+    if (!idxs.length) continue;
+    const a0 = ang(Math.min(...idxs)) - step * 0.42;
+    const a1 = ang(Math.max(...idxs)) + step * 0.42;
+    arcs.push({ mother: mk, a0, a1, color: GROUP_PALETTE[palette++ % GROUP_PALETTE.length], dashed: false, label: nameOf(mk) });
+  }
+  const nullKids = (byMom as Record<string, string[] | undefined>)["null"] ?? [];
+  if (nullKids.length) {
+    const idxs = ordered.map((id, k) => (nullKids.includes(id) ? k : -1)).filter((k) => k >= 0);
+    const a0 = ang(Math.min(...idxs)) - step * 0.42;
+    const a1 = ang(Math.max(...idxs)) + step * 0.42;
+    arcs.push({ mother: null, a0, a1, color: "#a0453a", dashed: true, label: "мать не записана" });
+  }
+
+  const pad = 60;
+  const width = 2 * (rArc + 130) + pad;
+  const height = 2 * (rArc + 60) + pad;
+  return { cx, cy, rMedallion: rMed, rIcon, rSpoke, rBadge, rArc, children, arcs, width, height };
+}
+
+/** Deterministic SVG render of the radial medallion (no DOM, no fonts). */
+export function renderRadialSvg(l: RadialLayout, nameOf: (id: string) => string, unitName: string): string {
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const out: string[] = [];
+  out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${l.width}" height="${l.height}" viewBox="0 0 ${l.width} ${l.height}" font-family="Georgia,serif">`);
+  out.push(`<rect width="${l.width}" height="${l.height}" fill="#faf6ee"/>`);
+  const ox = l.width / 2 - l.cx, oy = l.height / 2 - l.cy; // center canvas
+  out.push(`<g transform="translate(${ox},${oy})">`);
+  // spokes (biological father descent — the only edges)
+  for (const c of l.children) {
+    const a = c.angle;
+    const sx = l.cx + l.rMedallion * Math.cos(a), sy = l.cy + l.rMedallion * Math.sin(a);
+    const ex = l.cx + (l.rSpoke - l.rIcon) * Math.cos(a), ey = l.cy + (l.rSpoke - l.rIcon) * Math.sin(a);
+    const mx = (sx + ex) / 2 + 8 * -Math.sin(a), my = (sy + ey) / 2 + 8 * Math.cos(a); // subtle clockwise bow
+    out.push(`<path d="M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="#b9ad93" stroke-width="1.6"/>`);
+  }
+  // medallion double ring + name
+  out.push(`<circle cx="${l.cx}" cy="${l.cy}" r="${l.rMedallion}" fill="#f3ead8" stroke="#c9a227" stroke-width="3"/>`);
+  out.push(`<circle cx="${l.cx}" cy="${l.cy}" r="${l.rMedallion - 9}" fill="none" stroke="#c9a227" stroke-width="1.2" opacity="0.7"/>`);
+  out.push(`<text x="${l.cx}" y="${l.cy - 4}" text-anchor="middle" font-size="19" fill="#3d3226">${esc(unitName)}</text>`);
+  out.push(`<text x="${l.cx}" y="${l.cy + 18}" text-anchor="middle" font-size="11" fill="#7b7161">потомки</text>`);
+  // group arcs (annotation brackets — NOT relations)
+  const arcPath = (a0: number, a1: number, r: number) => {
+    const x0 = l.cx + r * Math.cos(a0), y0 = l.cy + r * Math.sin(a0);
+    const x1 = l.cx + r * Math.cos(a1), y1 = l.cy + r * Math.sin(a1);
+    const large = a1 - a0 > Math.PI ? 1 : 0;
+    return `M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${r} ${r} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+  };
+  for (const g of l.arcs) {
+    out.push(`<path d="${arcPath(g.a0, g.a1, l.rArc)}" fill="none" stroke="${g.color}" stroke-width="4" stroke-linecap="round"${g.dashed ? ' stroke-dasharray="6 7"' : ""}/>`);
+    const am = (g.a0 + g.a1) / 2;
+    const lx = l.cx + (l.rArc + 26) * Math.cos(am), ly = l.cy + (l.rArc + 26) * Math.sin(am);
+    out.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="13" fill="${g.color}">${esc(g.label)}</text>`);
+  }
+  // children: icon circle, initial glyph, badge, label (ref06: number = scripture order)
+  for (const c of l.children) {
+    const name = nameOf(c.id);
+    out.push(`<circle cx="${c.ix.toFixed(1)}" cy="${c.iy.toFixed(1)}" r="${l.rIcon}" fill="#fffdf8" stroke="#8f8574" stroke-width="1.6"/>`);
+    out.push(`<text x="${c.ix.toFixed(1)}" y="${(c.iy + 6).toFixed(1)}" text-anchor="middle" font-size="17" fill="#5d5344">${esc(name.slice(0, 1))}</text>`);
+    out.push(`<circle cx="${c.bx.toFixed(1)}" cy="${c.by.toFixed(1)}" r="${l.rBadge}" fill="#fffdf8" stroke="#c9a227" stroke-width="1.4"/>`);
+    out.push(`<text x="${c.bx.toFixed(1)}" y="${(c.by + 4).toFixed(1)}" text-anchor="middle" font-size="12" fill="#8a6d2b">${c.number}</text>`);
+    out.push(`<text x="${c.tx.toFixed(1)}" y="${c.ty.toFixed(1)}" text-anchor="${c.anchor}" font-size="15" fill="#3d3226">${esc(name)}</text>`);
+  }
+  out.push(`</g></svg>`);
+  return out.join("\n");
+}
