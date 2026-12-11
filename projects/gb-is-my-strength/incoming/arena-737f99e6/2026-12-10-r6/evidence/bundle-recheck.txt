@@ -1,0 +1,8 @@
+RECEIPT re-measure (arena-737f99e6, 2026-12-11): npm install @dagrejs/dagre@3.1.4 elkjs@0.12.2; stat + gzip -9
+/tmp/bundle/node_modules/@dagrejs/dagre/dist/dagre.min.js 49377
+/tmp/bundle/node_modules/elkjs/lib/elk.bundled.js 1649276
+/tmp/bundle/node_modules/elkjs/lib/elk-worker.min.js 1634903
+node_modules/@dagrejs/dagre/dist/dagre.min.js gzip9=17251
+node_modules/elkjs/lib/elk.bundled.js gzip9=478786
+node_modules/elkjs/lib/elk-worker.min.js gzip9=473797
+ratio 478786/17251 = 27.754 (their text says 27.6 — arithmetic slip; raw/gzip numbers exact)
