@@ -1,0 +1,147 @@
+/**
+ * motion-compat.test.mjs — motion compatibility tests для передачи ЯКОРЬ (#739).
+ *
+ * Контракт между явной интерполяцией (базовый driver, ts/src/motion.ts ЯКОРЬ,
+ * pinned SHA 6064760f152da72db9942494d8fe42f92a94bd15) и VT presentation-слоем
+ * (vt-safety.ts, выводы GOLD-1: Chromium 153.0.8010.0).
+ *
+ * Run:
+ *   YAKOR_TS_DIR=/path/to/genealogy-anchored-expansion/ts \
+ *   node --experimental-strip-types test/motion-compat.test.mjs
+ *
+ * YAKOR_TS_DIR должен указывать на собранную пакет ЯКОРЬ (npm install && npm test
+ * кладёт JS в dist/). Без него — честный SKIP с инструкцией fetch.
+ * Output: ../evidence/motion-compat-report.json
+ */
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const PKG = join(HERE, "..");
+const EVID = join(PKG, "..", "evidence");
+const YAKOR_SHA = "6064760f152da72db9942494d8fe42f92a94bd15";
+
+function fileURLToPath(u) { return new URL(u).pathname; }
+
+const { createNameRegistry, isCapturableBox, prefersReducedMotion, INTERRUPTION_RULE, hasCrossDocAtRule } =
+  await import(join(HERE, "..", "src", "vt-safety.ts"));
+
+const checks = {};
+const details = {};
+let yakor = null;
+let yakorSkipped = null;
+
+const YAKOR_TS_DIR = process.env.YAKOR_TS_DIR || "/tmp/peer/yakor/ts";
+const distEntry = join(YAKOR_TS_DIR, "dist", "src", "motion.js");
+
+if (existsSync(distEntry)) {
+  yakor = await import(pathToFileURL(distEntry).href);
+} else {
+  yakorSkipped =
+    `motion.ts ЯКОРЬ не собран: нет ${distEntry}. ` +
+    `Fetch: gh api repos/FedorMilovanov/AuditRepo/git/trees/arena/8533aa13-auditrepo?recursive=1 → ` +
+    `projects/.../genealogy-anchored-expansion/ts (ref=${YAKOR_SHA}), затем cd ts && npm install && npm test.`;
+}
+
+if (yakor) {
+  const { TransitionScheduler, TRUE_REDUCED, policy, startCameraTransition, easeInOutCubic } = yakor;
+
+  // Y1: экспортный контракт базового driver'а
+  checks.Y1_yakor_api_present =
+    typeof TransitionScheduler === "function" &&
+    typeof TRUE_REDUCED === "object" && TRUE_REDUCED.reduced === true &&
+    typeof policy === "function" && typeof startCameraTransition === "function" &&
+    typeof easeInOutCubic === "function";
+
+  // Y2: true reduced-motion = ровно один точный кадр (0 шагов интерполяции)
+  const pRed = policy({ reduced: true });
+  const sched = new TransitionScheduler();
+  const lerpZ = (a, b, t) => ({ z: a.z + (b.z - a.z) * t });
+  const trRed = sched.start({ z: 0 }, { z: 1 }, lerpZ, pRed);
+  checks.Y2_true_reduced_single_frame =
+    pRed === TRUE_REDUCED && pRed.frames === 1 && pRed.durationMs === 0 &&
+    trRed.reduced === true && trRed.frames.length === 1 &&
+    Math.abs(trRed.frames[0].z - 1) < 1e-12;
+
+  // Y3: epoch-токены — ghost-free reentrancy (быстрый expand/collapse/expand)
+  const t1 = sched.start({ z: 0 }, { z: 1 }, (a, b, t) => ({ z: a.z + (b.z - a.z) * t }));
+  const t2 = sched.start({ z: 1 }, { z: 0 }, (a, b, t) => ({ z: a.z + (b.z - a.z) * t }));
+  const staleOk = !sched.isLive(t1.token) && sched.isLive(t2.token);
+  sched.cancelAll();
+  checks.Y3_epoch_ghost_free = staleOk && !sched.isLive(t2.token) && t2.token > t1.token;
+
+  // Y4: reduced-motion — платформа VT НЕ гасит автоматически (probe T5a/T5b),
+  // поэтому выбор driver'а обязан консультировать гейт: reduced = policy.reduced || vtGate
+  const vtGateDefault = prefersReducedMotion();            // Node: false — гейт не спит
+  const vtGateForced = prefersReducedMotion(() => true);   // ОС: reduce → true
+  checks.Y4_reduction_gate_required =
+    vtGateDefault === false && vtGateForced === true &&
+    (pRed.reduced || vtGateForced) === true &&
+    (policy().reduced || vtGateDefault) === false;
+
+  // Y5: VT как presentation-слой требует обоих guard'ов vt-safety:
+  //   (а) duplicate-name registry (дубликат → ВЕСЬ переход пропускается, probe T4)
+  //   (б) anchor только с rendered CSS box (probe T1–T3: svg-root ✓, <g>/<rect> ✗)
+  const reg = createNameRegistry();
+  const anchorOk =
+    isCapturableBox({ tagName: "DIV", namespaceURI: "http://www.w3.org/1999/xhtml" }) &&
+    isCapturableBox({ tagName: "svg", namespaceURI: "http://www.w3.org/2000/svg" }) &&
+    !isCapturableBox({ tagName: "g", namespaceURI: "http://www.w3.org/2000/svg" });
+  checks.Y5_vt_presentation_guards =
+    reg.claim("gb-node").ok === true &&
+    reg.claim("gb-node").ok === false && reg.claim("gb-node").reason === "duplicate" &&
+    anchorOk;
+
+  // Y6: прерывание совместимо в обе стороны: VT сам улаживает старый переход
+  // (probe T6 — ручной cancel не нужен), явный driver держит тот же token guard
+  // (cancelAll/isLive) → один guard может обслуживать оба driver'а.
+  checks.Y6_interruption_dual_driver =
+    typeof INTERRUPTION_RULE === "string" && INTERRUPTION_RULE.includes("settles") &&
+    typeof sched.cancelAll === "function" && typeof sched.isLive === "function";
+
+  // Y7: решение зафиксировано в README ЯКОРЬ (таблица VT vs explicit interpolation)
+  const readme = join(YAKOR_TS_DIR, "README.md");
+  if (existsSync(readme)) {
+    const txt = readFileSync(readme, "utf8");
+    checks.Y7_decision_table_recorded =
+      /View Transition/i.test(txt) && /explicit interpolation|явн/i.test(txt);
+    details.decision_table_present = true;
+  } else {
+    checks.Y7_decision_table_recorded = false;
+    details.decision_table_present = false;
+  }
+} else {
+  for (const k of ["Y1_yakor_api_present", "Y2_true_reduced_single_frame", "Y3_epoch_ghost_free",
+    "Y4_reduction_gate_required", "Y5_vt_presentation_guards", "Y6_interruption_dual_driver",
+    "Y7_decision_table_recorded"]) checks[k] = false;
+}
+
+// Y8: cross-doc at-rule остаётся обязательным для VT presentation на навигации
+// (матрица A/B3/D/E: правило в ОБОИХ документах; страница1 — no-op)
+checks.Y8_atrule_still_required =
+  hasCrossDocAtRule("@view-transition { navigation: auto }") === true &&
+  hasCrossDocAtRule("/* product css has none */") === false;
+
+const allPass = Object.values(checks).every(Boolean);
+const report = {
+  module: "g09-motion-compat",
+  purpose: "motion compatibility tests → ЯКОРЬ PR #739 (мандат MAX ATLAS)",
+  yakor_pinned_sha: YAKOR_SHA,
+  yakor_source_dir: YAKOR_TS_DIR,
+  yakor_skipped: yakorSkipped,
+  runtime: `node ${process.version} (--experimental-strip-types)`,
+  generated: new Date().toISOString(),
+  checks, details, all_pass: allPass,
+  pass_count: Object.values(checks).filter(Boolean).length,
+  total_count: Object.keys(checks).length,
+};
+mkdirSync(EVID, { recursive: true });
+writeFileSync(join(EVID, "motion-compat-report.json"), JSON.stringify(report, null, 2));
+console.log(JSON.stringify({
+  all_pass: allPass,
+  pass: `${report.pass_count}/${report.total_count}`,
+  skipped_reason: yakorSkipped,
+  failed: Object.entries(checks).filter(([, v]) => !v).map(([k]) => k),
+}, null, 2));
+process.exit(allPass ? 0 : 1);

@@ -38,3 +38,9 @@ node --experimental-strip-types test/module.test.mjs   # exit 0 = PASS
   длинноцепочечную композицию) показывают, что движок-кандидат не решает проблему семантики —
   юниты этого модуля — готовый вход для любого из них (композиция «layout model is root»).
 - Второй state owner не внедряется (модуль — без состояния, чистые функции).
+
+## Motion-compat suite (handoff → ЯКОРЬ, PR #739)
+
+`test/motion-compat.test.mjs` — контракт «явная интерполяция ↔ VT presentation-слой»:
+**8/8 PASS** против пакета ЯКОРЬ pinned `6064760` (`YAKOR_TS_DIR=... node --experimental-strip-types test/motion-compat.test.mjs`,
+нужен собранный `dist/` их пакета: `cd ts && npm install && npm test`). Отчёт → `../evidence/motion-compat-report.json`.
