@@ -21,7 +21,7 @@ const run = async (label, vp, clickText, dark) => {
     if (t) window.scrollTo(0, Math.max(0, t.getBoundingClientRect().top + window.scrollY - 8));
   });
   await new Promise(r => setTimeout(r, 2500));
-  if (dark) { await page.evaluate(() => { document.documentElement.classList.add('dark'); document.documentElement.setAttribute('data-theme','dark'); }); await new Promise(r => setTimeout(r, 800)); }
+  if (dark) { for (let i=0;i<4;i++){ const ok = await page.evaluate(() => { if (document.documentElement.classList.contains('dark')) return true; const btn=[...document.querySelectorAll('button')].find(x=>(x.getAttribute('aria-label')||'').includes('Переключить тему')||(x.textContent||'').includes('Ночь')); if(btn){btn.click();} return false; }); await new Promise(r=>setTimeout(r,900)); if (ok || await page.evaluate(()=>document.documentElement.classList.contains('dark'))) break; } }
   if (clickText) {
     await page.evaluate(txt => {
       const g = [...document.querySelectorAll('g[data-g09-cluster-node], [data-spatial-hit]')].find(n => (n.getAttribute('aria-label')||'').includes(txt));

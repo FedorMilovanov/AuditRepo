@@ -57,12 +57,18 @@ try {
   await new Promise(r => setTimeout(r, 2500));
 
   if (dark) {
-    await page.evaluate(() => {
-      try { localStorage.setItem('theme', 'dark'); } catch (_) {}
-      document.documentElement.classList.add('dark');
-      document.documentElement.setAttribute('data-theme', 'dark');
-    });
-    await new Promise(r => setTimeout(r, 1000));
+    for (let i = 0; i < 4; i++) {
+      const done = await page.evaluate(() => {
+        if (document.documentElement.classList.contains('dark')) return true;
+        const b = [...document.querySelectorAll('button')].find(x => (x.getAttribute('aria-label') || '').includes('Переключить тему') || (x.textContent || '').includes('Ночь'));
+        if (b) { b.click(); return false; }
+        return false;
+      });
+      await new Promise(r => setTimeout(r, 900));
+      if (done) break;
+      const ok = await page.evaluate(() => document.documentElement.classList.contains('dark'));
+      if (ok) break;
+    }
   }
   if (clickText) {
     out.clicked = await page.evaluate((txt) => {
@@ -78,11 +84,19 @@ try {
     }, clickText);
     await new Promise(r => setTimeout(r, 4000));
     if (dark) {
-      await page.evaluate(() => {
-        document.documentElement.classList.add('dark');
-        document.documentElement.setAttribute('data-theme', 'dark');
+    for (let i = 0; i < 4; i++) {
+      const done = await page.evaluate(() => {
+        if (document.documentElement.classList.contains('dark')) return true;
+        const b = [...document.querySelectorAll('button')].find(x => (x.getAttribute('aria-label') || '').includes('Переключить тему') || (x.textContent || '').includes('Ночь'));
+        if (b) { b.click(); return false; }
+        return false;
       });
+      await new Promise(r => setTimeout(r, 900));
+      if (done) break;
+      const ok = await page.evaluate(() => document.documentElement.classList.contains('dark'));
+      if (ok) break;
     }
+  }
   }
 
   // Screenshot BEFORE metrics (metrics are cheap and re-runnable).
