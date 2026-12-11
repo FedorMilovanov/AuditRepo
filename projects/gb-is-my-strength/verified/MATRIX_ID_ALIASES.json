@@ -1,6 +1,14 @@
 {
   "version": 1,
   "aliases": {
+    "GBS-GLOSSARY-CONCEPT-IDENTITY-CONSOLIDATION": {
+      "status": "retired",
+      "reason": "2026-12-11: Product #2521 concept identity repair, current live Chrome mobile 390x844 native Analytics/Concepts panel on Krajne and Gill Context shows canonical titles and retained inflected sentence surfaces. See verified/CLOSURE_LEDGER.md."
+    },
+    "GBS-GENEALOGY-PATRIARCH-CHRONOLOGY-SHIFT": {
+      "status": "retired",
+      "reason": "2026-12-11: Product #2515 canonical MT chronology repair, live Chrome 1440x900 native graph/search/detail acceptance four persons 4/4. See verified/CLOSURE_LEDGER.md."
+    },
     "SYS-FAQ-STRUCTURED-DATA-ANSWER-PARITY": {
       "status": "retired",
       "reason": "2026-12-11: Product #2451 integrated cross-owner static FAQ text parity and omission controls; current 027a0d5b metadata job 149990332345 proves 21/21 across all four authored owners. See verified/CLOSURE_LEDGER.md."
