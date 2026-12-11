@@ -37,16 +37,30 @@ const relations = [
   ...rach.map((c) => ({ kind: "parent", from: W[1], to: c, role: "mother" })),
 ];
 const model = buildMatingUnits(persons, relations);
-const nameOf = (id) => {
-  const n = { [JK]: "ИАКОВ (ИЗРАИЛЬ)", [W[0]]: "Лия", [W[1]]: "Рахиль" };
-  return n[id] ?? id.split("--")[0].replace(/^./, (m) => m.toUpperCase());
-};
 // scripture refs embedded in ids for this subset (Быт …)
 const firstRef = (id) => {
   const m = /--([a-z]+)-(\d+)-(\d+)$/.exec(id);
   const book = { gen: "Быт" }[m[1]] ?? "Быт";
   return `${book} ${m[2]}:${m[3]}`;
 };
+
+// RU names из эталонного отчёта фикстуры (visual-check fix: без латинских инициалов)
+const ruMap = { [JK]: "ИАКОВ (ИЗРАИЛЬ)", [W[0]]: "Лия", [W[1]]: "Рахиль" };
+{
+  const fx = fixtures.jacob_family; // группы уже в порядке Писания
+  const myGroups = { "Лия": lia, "Рахиль": rach, null: none };
+  for (const gr of fx.groups) {
+    const mine = myGroups[gr.mother] ?? myGroups[gr.mother === "Лия" ? "Лия" : gr.mother];
+    const target = gr.mother === "Лия" ? lia : gr.mother === "Рахиль" ? rach : none;
+    const sorted = [...target].sort((a, b) => {
+      const ka = refKey(firstRef(a)), kb = refKey(firstRef(b));
+      return ka[0]-kb[0] || ka[1]-kb[1] || ka[2]-kb[2] || a.localeCompare(b);
+    });
+    gr.children.forEach((ru, i) => { ruMap[sorted[i]] = ru; });
+  }
+}
+const nameOf = (id) => ruMap[id] ?? id.split("--")[0];
+
 
 const checks = {};
 const details = {};
@@ -80,11 +94,29 @@ details.min_icon_distance = +minDist.toFixed(1);
 checks.R3_no_icon_overlap = minDist > 2 * L1.rIcon + 8;
 
 // R4: дуги групп = модели (Лия6, Рахиль2, motherless4 dashed «мать не записана»)
+// R4 (после visual-fix): дуги — сегменты, точно размечают детей по матерям:
+// каждый ребёнок покрыт ровно одной дугой его матери (нет поглощения чужих),
+// motherless — пунктир с подписью; непрерывные группы — один сегмент
+const idxOf = Object.fromEntries(L1.children.map((c) => [c.id, c.number - 1]));
+const motherOf = (id) => (lia.includes(id) ? W[0] : rach.includes(id) ? W[1] : null);
+let coverageOK = true;
+for (const c of L1.children) {
+  const covering = L1.arcs.filter((a) => {
+    const k = idxOf[c.id];
+    const a0 = a.a0, a1 = a.a1;
+    const ang = L1.children[c.number - 1].angle;
+    return ang >= a0 && ang <= a1;
+  });
+  if (covering.length !== 1 || covering[0].mother !== motherOf(c.id)) coverageOK = false;
+}
 const recArcs = L1.arcs.filter((a) => a.mother !== null);
 const nullArcs = L1.arcs.filter((a) => a.mother === null);
+const liaSegs = recArcs.filter((a) => a.mother === W[0]);
 checks.R4_group_arcs_match_model =
-  recArcs.length === 2 && nullArcs.length === 1 &&
-  nullArcs[0].dashed === true && nullArcs[0].label === "мать не записана" &&
+  coverageOK &&
+  liaSegs.length === 2 &&                       // Лия не-contiguous -> ровно2 сегмента
+  recArcs.filter((a) => a.mother === W[1]).length === 1 &&
+  nullArcs.length === 1 && nullArcs.every((a) => a.dashed && a.label === "мать не записана") &&
   L1.arcs.every((a) => a.a1 > a.a0);
 details.arcs = L1.arcs.map((a) => ({ mother: a.mother, dashed: a.dashed, label: a.label }));
 

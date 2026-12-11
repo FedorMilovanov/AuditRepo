@@ -437,6 +437,7 @@ export interface RadialChild {
   tx: number; ty: number;   // label anchor
   anchor: "start" | "middle" | "end";
   number: number;       // 1..n scripture order
+  ref?: string;         // scripture ref under the name (ref06 style)
 }
 export interface RadialGroupArc {
   mother: string | null;
@@ -489,28 +490,58 @@ export function layoutRadialUnit(
     return {
       id, angle: a, ix, iy,
       bx: cx + br * Math.cos(a), by: cy + br * Math.sin(a),
-      tx, ty, anchor, number: k + 1,
+      tx, ty, anchor, number: k + 1, ref: childFirstRef(id),
     };
   });
 
-  // group arcs outside badges: angular span per recorded mother + explicit
-  // motherless arc (dashed) — annotation brackets, never relations
-  const motherKeys = Object.keys(byMom).filter((k) => k !== "null").sort();
+  // group arcs outside badges: CONTIGUOUS angular runs per mother (visual-check
+  // fix: a min..max span of a scattered group swallows foreign children — e.g.
+  // Лия {1,2,3,4,9,10} must render as two segments, not one 270° sweep) +
+  // explicit motherless arc (dashed) — annotation brackets, never relations.
+  const runsOf = (idxs: number[]): Array<[number, number]> => {
+    if (!idxs.length) return [];
+    const sorted = [...idxs].sort((a, b) => a - b);
+    const runs: Array<[number, number]> = [];
+    let start = sorted[0], prev = sorted[0];
+    for (const k of sorted.slice(1)) {
+      if (k === prev + 1) { prev = k; continue; }
+      runs.push([start, prev]); start = k; prev = k;
+    }
+    runs.push([start, prev]);
+    // wrap-merge: segment touching n-1 and segment touching 0 are one arc
+    if (runs.length > 1 && runs[0][0] === 0 && runs[runs.length - 1][1] === n - 1) {
+      const last = runs.pop()!;
+      runs[0] = [last[0], runs[0][1]]; // will re-sort below via ang math
+      runs.sort((a, b) => a[0] - b[0]);
+    }
+    return runs;
+  };
+  const idxsOf = (kids: string[]) =>
+    ordered.map((id, k) => (kids.includes(id) ? k : -1)).filter((k) => k >= 0);
   const arcs: RadialGroupArc[] = [];
   let palette = 0;
+  const motherKeys = Object.keys(byMom).filter((k) => k !== "null").sort();
   for (const mk of motherKeys) {
-    const idxs = ordered.map((id, k) => (byMom[mk as unknown as null]?.includes(id) ? k : -1)).filter((k) => k >= 0);
-    if (!idxs.length) continue;
-    const a0 = ang(Math.min(...idxs)) - step * 0.42;
-    const a1 = ang(Math.max(...idxs)) + step * 0.42;
-    arcs.push({ mother: mk, a0, a1, color: GROUP_PALETTE[palette++ % GROUP_PALETTE.length], dashed: false, label: nameOf(mk) });
+    const color = GROUP_PALETTE[palette++ % GROUP_PALETTE.length];
+    const runs = runsOf(idxsOf(byMom[mk as unknown as null] ?? []));
+    runs.forEach(([k0, k1], i) => {
+      arcs.push({
+        mother: mk,
+        a0: ang(k0) - step * 0.42, a1: ang(k1) + step * 0.42,
+        color, dashed: false, label: i === 0 ? nameOf(mk) : "",
+      });
+    });
   }
   const nullKids = (byMom as Record<string, string[] | undefined>)["null"] ?? [];
   if (nullKids.length) {
-    const idxs = ordered.map((id, k) => (nullKids.includes(id) ? k : -1)).filter((k) => k >= 0);
-    const a0 = ang(Math.min(...idxs)) - step * 0.42;
-    const a1 = ang(Math.max(...idxs)) + step * 0.42;
-    arcs.push({ mother: null, a0, a1, color: "#a0453a", dashed: true, label: "мать не записана" });
+    const runs = runsOf(idxsOf(nullKids));
+    runs.forEach(([k0, k1], i) => {
+      arcs.push({
+        mother: null,
+        a0: ang(k0) - step * 0.42, a1: ang(k1) + step * 0.42,
+        color: "#a0453a", dashed: true, label: i === 0 ? "мать не записана" : "",
+      });
+    });
   }
 
   const pad = 60;
@@ -549,9 +580,11 @@ export function renderRadialSvg(l: RadialLayout, nameOf: (id: string) => string,
   };
   for (const g of l.arcs) {
     out.push(`<path d="${arcPath(g.a0, g.a1, l.rArc)}" fill="none" stroke="${g.color}" stroke-width="4" stroke-linecap="round"${g.dashed ? ' stroke-dasharray="6 7"' : ""}/>`);
-    const am = (g.a0 + g.a1) / 2;
-    const lx = l.cx + (l.rArc + 26) * Math.cos(am), ly = l.cy + (l.rArc + 26) * Math.sin(am);
-    out.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="13" fill="${g.color}">${esc(g.label)}</text>`);
+    if (g.label) {
+      const am = (g.a0 + g.a1) / 2;
+      const lx = l.cx + (l.rArc + 26) * Math.cos(am), ly = l.cy + (l.rArc + 26) * Math.sin(am);
+      out.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="13" fill="${g.color}">${esc(g.label)}</text>`);
+    }
   }
   // children: icon circle, initial glyph, badge, label (ref06: number = scripture order)
   for (const c of l.children) {
@@ -561,6 +594,7 @@ export function renderRadialSvg(l: RadialLayout, nameOf: (id: string) => string,
     out.push(`<circle cx="${c.bx.toFixed(1)}" cy="${c.by.toFixed(1)}" r="${l.rBadge}" fill="#fffdf8" stroke="#c9a227" stroke-width="1.4"/>`);
     out.push(`<text x="${c.bx.toFixed(1)}" y="${(c.by + 4).toFixed(1)}" text-anchor="middle" font-size="12" fill="#8a6d2b">${c.number}</text>`);
     out.push(`<text x="${c.tx.toFixed(1)}" y="${c.ty.toFixed(1)}" text-anchor="${c.anchor}" font-size="15" fill="#3d3226">${esc(name)}</text>`);
+    if (c.ref) out.push(`<text x="${c.tx.toFixed(1)}" y="${(c.ty + 16).toFixed(1)}" text-anchor="${c.anchor}" font-size="11" fill="#8b8172">(${esc(c.ref)})</text>`);
   }
   out.push(`</g></svg>`);
   return out.join("\n");
