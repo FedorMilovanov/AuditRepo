@@ -26,7 +26,8 @@ Product anchor used throughout: `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`
 - Source/data contracts Product зелёные на exact anchor.
 - Static build с Node `22.23.4` прошёл: Astro check `0 errors`, 113 static pages, `/rodosloviye/` emitted.
 - Browser gate заблокирован отсутствующим Playwright Chromium binary; browser witness не получен.
-- Visual L1 acceptance, interactive/static parity, mobile, accessibility, performance, owner acceptance и release readiness **не подтверждены**.
+- Portable parity/routing helper has nine passing pure-Node assertions; this is a code-level fixture and does not establish Product interactive/static parity.
+- Visual L1 acceptance, Product interactive/static parity, mobile, accessibility, performance, owner acceptance и release readiness **не подтверждены**.
 
 ## 3. Ветки и GitHub-доступность
 
@@ -40,8 +41,13 @@ Product anchor used throughout: `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`
 
 ### Последний содержательный коммит
 
-`bde5ba51bafd021d8ad68660eed41cf3fe9e2ed0`
-`verify(gb): capture genealogy build and browser gate`
+`5d42405b101287446eba88c024eba406ac21b0a9`
+`fix(gb): normalize each parity viewBox`
+
+После build/browser gate были доставлены два узких portable handoff-коммита:
+
+- `1c5a3a435e42f38a56ddb2e77b4f7f3a245280da` — pure TypeScript parity/family-routing fixture;
+- `5d42405b101287446eba88c024eba406ac21b0a9` — независимая нормализация каждого projection viewBox и девять deterministic assertions.
 
 Предыдущая последовательность содержательных коммитов этой ветки:
 
@@ -98,6 +104,19 @@ Base branch context: [#735](https://github.com/FedorMilovanov/AuditRepo/pull/735
 6. Genealogy L0/L1 composition checker: L0 10 spine + 14 mega nodes; L1 12 tribes plus Matthew/Luke and Nations fixtures; current runtime has no FamilyUnit nodes.
 7. Product genealogy contract suite runner: 13 source/data/runtime contracts pass; raw corpus remains `draft-blocked`.
 8. Build/browser gate check: exact Node `22.23.4` static build passes; browser gate is blocked solely by missing Playwright binary.
+9. Portable parity/family-routing handoff: `compareProjectionParity` independently normalizes interactive/print viewBoxes without cross-family reprojection; `buildFamilyRoutingGraph` admits only explicit `parent` relations and retains spouse/legal-parent evidence outside topology; nine Node assertions pass. It is pure TypeScript with no DOM, engine, layout, Product or browser dependency.
+
+Exact handoff paths:
+
+- `projects/gb-is-my-strength/incoming/arena-e550618b-auditrepo/2026-12-10/portable/atlas-parity-family-routing.ts`;
+- `projects/gb-is-my-strength/incoming/arena-e550618b-auditrepo/2026-12-10/portable/atlas-parity-family-routing.test.ts`;
+- `projects/gb-is-my-strength/incoming/arena-e550618b-auditrepo/2026-12-10/portable/README.md`.
+
+Reproduction command:
+
+```sh
+node --experimental-strip-types projects/gb-is-my-strength/incoming/arena-e550618b-auditrepo/2026-12-10/portable/atlas-parity-family-routing.test.ts
+```
 
 ### Незакоммиченные / незапушенные
 
@@ -106,16 +125,16 @@ Base branch context: [#735](https://github.com/FedorMilovanov/AuditRepo/pull/735
 ### Локальные или transient материалы
 
 - Current branch contains no uncommitted prototype, screenshot or browser capture.
-- The only session-owned incoming evidence is six tracked files: README, REPORT, two MAPS probes and two genealogy/MAPS machine outputs.
+- Session-owned incoming evidence includes the initial README/REPORT, MAPS probes, genealogy/MAPS machine outputs, and the portable parity/family-routing fixture documented above.
 - The family-unit Dagre/ELK run was deliberately transient; its JSONL result and source are committed, but ELK/npm scratch directories, Product checkout, Node runtime and build logs are not persistent workspace deliverables and are currently absent.
 - Existing `projects/gb-is-my-strength/prototype/` and older verification packages are repository history from other workstreams; they are not attributed to this session without a commit/file-level link.
 
 ### Что не внедрено
 
-- No Product implementation.
+- No Product implementation or Product integration of the portable helper.
 - No second genealogy renderer.
 - No `FamilyUnit` runtime node implementation.
-- No second geographic engine or MapEngine replacement.
+- No second geographic engine or MapEngine replacement; the SVG function is a serialization probe only.
 - No owner visual acceptance or release decision.
 
 ### Что потеряло актуальность или сужено
@@ -148,8 +167,8 @@ Base branch context: [#735](https://github.com/FedorMilovanov/AuditRepo/pull/735
 
 ## 6. Три наиболее сильные разработки
 
-1. **MAPS cross-projection authority.** Коммиты `921d7fa` + `989d350` + `86433a5`: доказано, что interactive MapEngine и static sheet-engine имеют разные geometry authorities; Avraam — 15 authored stage paths versus static 12 stops + 4 `route_via`; Shvatim — 13 static regions and no static journey stops.
-2. **GENEALOGY family-unit and L0/L1 authority.** Коммиты `24b94f0`, `a8bb496`, `5c6bc27`: exact publishable topology, 112 routing-only units, Jacob fixture, absent-mother honesty, raw build L0/L1 versus current person-centric runtime. Это сильная архитектурная граница, не визуальная реализация.
+1. **MAPS cross-projection authority and parity handoff.** Коммиты `921d7fa` + `989d350` + `86433a5` + `1c5a3a4` + `5d42405`: доказано, что interactive MapEngine и static sheet-engine имеют разные geometry authorities; Avraam — 15 authored stage paths versus static 12 stops + 4 `route_via`; Shvatim — 13 static regions and no static journey stops. Portable helper adds measured ID/source/viewBox parity without claiming reprojection or Product integration.
+2. **GENEALOGY family-unit and L0/L1 authority.** Коммиты `24b94f0`, `a8bb496`, `5c6bc27` + portable routing fixture: exact publishable topology, 112 routing-only units, Jacob fixture, absent-mother honesty, raw build L0/L1 versus current person-centric runtime. Это сильная архитектурная граница, не визуальная реализация.
 3. **Reproducible Product gate chain.** Коммиты `e39835c`, `26aecc7`, `bde5ba5`: 13 genealogy contracts pass; Node requirement recovered with exact `22.23.4`; static Product build passes; browser failure narrowed to missing Playwright binary. Это не release acceptance, но сильный fail-closed integration record.
 
 ## 7. Оптимальная роль
@@ -185,6 +204,8 @@ Base branch context: [#735](https://github.com/FedorMilovanov/AuditRepo/pull/735
 
 ### Наиболее ценный следующий результат
 
+Portable coordinate/parity and family-routing handoff уже доставлен в commit `5d42405b101287446eba88c024eba406ac21b0a9`; Product integration остаётся владельческой обязанностью.
+
 После установки approved Playwright browser binary — один existing-contract browser witness:
 
 1. `/rodosloviye/` desktop/mobile/reduced-motion;
@@ -205,8 +226,8 @@ These are peer resources, not this agent's own work and not automatic Product au
 ## 8. Availability and checkpoint
 
 - **Remote branch:** [arena/e550618b-auditrepo](https://github.com/FedorMilovanov/AuditRepo/tree/arena/e550618b-auditrepo)
-- **Remote HEAD:** `bde5ba51bafd021d8ad68660eed41cf3fe9e2ed0`
-- **Commit link:** [bde5ba5](https://github.com/FedorMilovanov/AuditRepo/commit/bde5ba51bafd021d8ad68660eed41cf3fe9e2ed0)
+- **Remote HEAD:** `5d42405b101287446eba88c024eba406ac21b0a9`
+- **Commit link:** [5d42405](https://github.com/FedorMilovanov/AuditRepo/commit/5d42405b101287446eba88c024eba406ac21b0a9)
 - **Push/readback:** `git push origin arena/e550618b-auditrepo` completed; `git ls-remote` returned the same SHA.
 - **Status:** active and available for bounded verification/integration work.
 - **Blockers:** Playwright browser binary absent; owner/browser acceptance pending; Product writes out of scope; overlapping open PRs require MAX ATLAS coordination.
