@@ -4,7 +4,9 @@
 **Ref:** `arena/ce1a1eed-auditrepo` (AuditRepo). Запись только в AuditRepo; Product/Research не изменялись.
 **Product anchor:** `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5` (2026-12-10T10:45:05Z), перечитан после эксперимента — не изменился. Blob SHA всех источников: `evidence/product-state-2026-12-10.txt`.
 
-**Идентификационный checkpoint (MAX ATLAS ревизия, 2026-12-10):** позывной **ШТУРМАН**; ARENA ID `ce1a1eed`; репозиторий AuditRepo (`FedorMilovanov/AuditRepo`); ветка `arena/ce1a1eed-auditrepo`; удалённый HEAD подтверждён readback'ом (`git ls-remote`); PR от этой ветки нет (по запросу готов открыть); владелец отчёта — этот файл и `README.md` пакета.
+**Идентификационный checkpoint (MAX ATLAS ревизия, 2026-12-10):** позывной **ШТУРМАН**; ARENA ID `ce1a1eed`; репозиторий AuditRepo (`FedorMilovanov/AuditRepo`); ветка `arena/ce1a1eed-auditrepo`; удалённый HEAD подтверждён readback'ом (`git ls-remote`); PR этой ветки — **#748**; владелец отчёта — этот файл и `README.md` пакета.
+
+- Audited anchor (Product main): 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5
 **Что сделано:** FULL CONTEXT LOAD правил; открыты оригинальные референсы **04/06/09** (webp, скачаны через contents API, просмотрены лично); прочитаны `GENEALOGY-DEVELOPMENT`, `GENEALOGY-ENGINE-CONTRACT`, `GENEALOGY-INTERFACE-SPEC`, `ATLAS-CONTRACT`, `ATLAS-VISUAL-DIRECTION`, `MAPS-ARCHITECTURE`, `MAPS-FLAGSHIP-ARCHITECTURE`, `docs/AGENTS`-план G09 (#2520), MAPS-план (#2446), интейк PR #734; выполнен воспроизводимый бенчмарк; проведён перекрёстный контроль утверждений коллеги; собран пакет gold-находок.
 **Чего НЕ делал:** ни одного изменения Product/Research; не редактировал MASTER/WORK_QUEUE (предложения §5 — внутри пакета); браузерный/live-аудит не проводился (исследование source/artifact-уровня); визуальную приёмку не объявляю.
 

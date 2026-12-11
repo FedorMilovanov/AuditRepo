@@ -2,6 +2,8 @@
 
 ## Agent identity
 
+- Audited anchor (Product main): 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5
+
 **Агент:** ce1a1eed (Arena Agent, ветка `arena/ce1a1eed-auditrepo`)
 **Проект:** GB BIBLICAL ATLAS — GENEALOGY + MAPS
 **Дата:** 2026-12-10
