@@ -123,7 +123,11 @@ assert.equal(fatherRev, 1, 'Exactly 1 father relation reviewed among Jacob sons 
 assert.equal(fatherPend, 11, 'Exactly 11 father relations pending among Jacob sons');
 assert.equal(motherAdm, 8, '8 mothers admitted independently (Leah + Rachel)');
 
-// 6. Pure deterministic SVG output in light & dark modes across all 5 views + REF09 Rachel guard
+// 6. Pure deterministic SVG output in light & dark modes across all 5 views + REF09 Rachel guard + L0 legal-parent final segment
+const l0Check = buildGenealogyScene(sceneData, { view: 'l0', mode: 'light' }, getSceneThemeTokens('light'));
+const l0LegalSeg = l0Check.edges.find((e) => e.kind === 'legal-parent');
+assert.ok(l0LegalSeg && l0LegalSeg.dashed && l0LegalSeg.role === 'legal', 'L0 final Solomon->Jesus segment must carry explicit legal-parent distinction');
+
 const familyCheck = buildGenealogyScene(sceneData, { view: 'family', mode: 'light' }, getSceneThemeTokens('light'));
 const motherGroupTitles = familyCheck.nodes.filter((n) => n.kind === 'group-box').map((n) => n.title);
 assert.equal(motherGroupTitles.includes('Лия') && motherGroupTitles.includes('Рахиль'), true, 'REF09 maternal boxes must resolve Leah & Rachel (never fallback to Adam)');

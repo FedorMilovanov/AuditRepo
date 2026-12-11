@@ -86,12 +86,44 @@ export function buildL0OverviewScene(
     { pubId: 'jesus--isa-7-14', y: 1255, sub: 'Мессия, Сын Давидов', crest: 'cross', hero: true, w: 280, vt: 'vt-anchor-jesus' },
   ];
 
-  // Spine vertical golden rail
+  // Spine thematic route segments (0..7 messianic summary segments; final Solomon->Jesus link explicitly distinguishes legal-parent via Joseph)
+  const legalRel = data.relations.find((r) => r.kind === 'legal-parent' || r.evidence.legal);
+  const spineResolved = spineSpec.map((sp) => ({ ...sp, person: resolvePerson(data, sp.pubId) }));
+
   decorations.push({
     kind: 'spine-rail',
-    markup: `<line x1="0" y1="42" x2="0" y2="1255" stroke="${tokens.goldSoft}" stroke-width="11" stroke-linecap="round" opacity="0.65"/>
-      <line x1="0" y1="42" x2="0" y2="1255" stroke="url(#gSpine)" stroke-width="4.5" stroke-linecap="round"/>`,
+    markup: `<line x1="0" y1="42" x2="0" y2="1112" stroke="${tokens.goldSoft}" stroke-width="11" stroke-linecap="round" opacity="0.58"/>`,
   });
+
+  for (let i = 0; i < spineResolved.length - 1; i++) {
+    const cur = spineResolved[i];
+    const nxt = spineResolved[i + 1];
+    const y1 = cur.y + (cur.hero ? 38 : 31);
+    const y2 = nxt.y - (nxt.hero ? 38 : 31);
+    const isFinalLegal = i === spineResolved.length - 2;
+    const midY = (y1 + y2) / 2;
+    edges.push({
+      id: `spine-seg:${cur.person.id}->${nxt.person.id}`,
+      kind: isFinalLegal ? 'legal-parent' : 'golden-spine',
+      fromId: `spine:${cur.person.id}`,
+      toId: `spine:${nxt.person.id}`,
+      path: isFinalLegal ? `M0,${y1} L0,${(midY - 10).toFixed(1)} M0,${(midY + 10).toFixed(1)} L0,${y2}` : `M0,${y1} L0,${y2}`,
+      stroke: isFinalLegal ? tokens.cain : tokens.gold,
+      strokeWidth: isFinalLegal ? 2.6 : 4.2,
+      dashed: isFinalLegal,
+      opacity: isFinalLegal ? 0.92 : 0.88,
+      relationId: isFinalLegal ? legalRel?.id : undefined,
+      evidenceStatus: isFinalLegal ? (legalRel?.evidence.refsStatus ?? 'editorially-reviewed') : 'editorially-reviewed',
+      role: isFinalLegal ? 'legal' : undefined,
+    });
+    if (isFinalLegal) {
+      decorations.push({
+        kind: 'legend-pill',
+        markup: `<rect x="-108" y="${(midY - 10).toFixed(1)}" width="216" height="20" rx="10" fill="${tokens.bgCardAlt}" stroke="${tokens.cain}" stroke-width="1.15"/>
+          <text x="0" y="${(midY + 3.5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${tokens.cain}">по закону · Иосиф → Иисус (Мф 1:16)</text>`,
+      });
+    }
+  }
 
   // Side thematic clusters anchored along the spine (matching REF04 cadence)
   const clusterSpecs: Array<{

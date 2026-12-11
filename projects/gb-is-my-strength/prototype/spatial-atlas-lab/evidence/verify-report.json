@@ -3,9 +3,9 @@
   "checks": [
     {
       "surface": "genealogy-desktop",
-      "l0Marks": 382,
+      "l0Marks": 392,
       "minimapPopulated": 102,
-      "l0FanMarks": 462,
+      "l0FanMarks": 472,
       "fanMembersBeforeMore": 31,
       "fanMoreCount": 2,
       "fanMembersAfterMore": 51,
