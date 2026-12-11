@@ -311,9 +311,12 @@ function sonEdgePath(s){
   return `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`;
 }
 
+let expandTimer = null, expandEpoch = 0;      // H2: staged interruption/reentrancy guard
 function expand(instant){
   if (state.mode !== 'l0' || state.animating) return;
   state.animating = true;
+  const myEpoch = ++expandEpoch;
+  window.__STAGES__ = [];
   const instantAll = instant || reduceMotion();
   world.classList.toggle('instant', instantAll);
   state.mode = 'expanding';
@@ -323,6 +326,7 @@ function expand(instant){
   const tribesGrp = document.querySelector('[data-cluster="tribes-12"]');
   const fan = tribesGrp && tribesGrp.querySelector('g[aria-hidden]');
   if (fan) fan.style.opacity = '0';
+  window.__STAGES__.push('deletion');
   // Phase 2 (movement): camera zooms keeping Jacob's screen anchor fixed (world layout untouched)
   const [sx, sy] = toScreen(JW.cx, JW.cy);          // anchor's current screen point — must not move
   const targetK = state.mobile ? 0.9 : 1.12;
@@ -330,14 +334,18 @@ function expand(instant){
   cam.x = JW.cx - (sx - vpW/2) / cam.k;
   cam.y = JW.cy - (sy - vpH/2) / cam.k;
   applyCamera();
+  window.__STAGES__.push('movement');
   // LOD de-emphasis of non-participating world (opacity only — zero displacement)
   for (const id of ['layerEras','layerEdges','layerClusters']) $(id).classList.add('lod-dim');
   for (const g of document.querySelectorAll('.spine-group'))
     if (g.getAttribute('data-key') !== JACOB_KEY) g.classList.add('lod-dim');
   for (const g of document.querySelectorAll('.cluster-group')) g.classList.add('lod-dim');
   // Phase 3 (addition): son cards + edges fade in
-  const dt = instantAll ? 0 : 240;
-  setTimeout(() => {
+  const dt = instantAll ? 0 : (window.__STAGED_DT__ || 240);   // __STAGED_DT__ widens the demo window
+  clearTimeout(expandTimer);
+  expandTimer = setTimeout(() => {
+    if (myEpoch !== expandEpoch) return;      // interrupted — stale phase must not apply
+    window.__STAGES__.push('addition');
     for (const { data, grp, card } of sonNodes){
       grp.style.display = '';
       if (state.mobile) layoutSonMobile(data, grp);
@@ -371,6 +379,16 @@ function collapse(instant){
     $('status').textContent = 'L0 · обзорный масштаб';
     drawLabels();
   }, instantAll ? 0 : 240);
+}
+/* H2 interruption: ESC during the staged window cancels the pending addition and
+   restores the pre-expand L0 state exactly (restore contract, not drift-to-L1). */
+function interruptExpand(){
+  if (state.mode !== 'expanding') return false;
+  expandEpoch++; clearTimeout(expandTimer);
+  if (window.__STAGES__) window.__STAGES__.push('interrupted');
+  state.mode = 'l1';                 // collapse() body restores L0 camera/LOD/fan
+  collapse(true);
+  return true;
 }
 
 /* ================= mobile composition ================= */
@@ -528,6 +546,7 @@ function showChain(instant){
   world.classList.toggle('instant', instantAll);
   closeChip();
   state.mode = 'chain'; chainOpen = true;
+  $('layerChain').style.display = '';            // header texts + glyphs + link live here
   $('btnExpand').disabled = true; $('btnCollapse').disabled = true;
   $('btnChainBack').disabled = false;
   $('chainSwitcher').style.display = 'flex';
@@ -559,6 +578,7 @@ function hideChain(instant){
   for (const { grp } of sonNodes) grp.classList.remove('lod-dim');
   openRunIdx = -1; shiftRunStack(-1, 0);
   chainOpen = false;
+  $('layerChain').style.display = 'none';        // hide header/tag texts too (leak fix)
   $('chainSwitcher').style.display = 'none';
   // restore the L1 camera exactly (Judah anchor was taken from it)
   const ax = state.mobile ? (JUDAH._mx ?? JUDAH.wx) : JUDAH.wx;
@@ -837,6 +857,42 @@ async function runMeasurements(){
       hideChain(instantPath); await wait(80);
       results.checks.PASS = results.checks.PASS && results.checks.columns[entry.key].PASS;
     }
+    // ================= H2: staged expansion + mid-flight interrupt =================
+    results.checks.staged = {};
+    if (state.mode !== 'l0'){ collapse(instantPath); await wait(120); }
+    {
+      const s0 = grab(jacSpine);
+      expand(false); await wait(80);            // deletion+movement applied, addition pending
+      const interrupted = interruptExpand(); await wait(120);
+      const s1 = grab(jacSpine);
+      const sonsHidden = sonNodes.every(n => n.grp.style.display === 'none');
+      results.checks.staged.interrupt = {
+        attempted: interrupted, modeAfter: state.mode, sonsHidden,
+        restoreDriftPx: +disp(s0.screen, s1.screen).toFixed(3),   // cancel = restore pre-expand exactly
+        stages: [...(window.__STAGES__ || [])]
+      };
+      results.checks.staged.interrupt.PASS = results.reducedMotion
+        ? (interrupted === false)               // reduced: single-step, nothing mid-flight to interrupt
+        : (interrupted === true && state.mode === 'l0' && sonsHidden &&
+           results.checks.staged.interrupt.restoreDriftPx <= 1 &&
+           results.checks.staged.interrupt.stages.includes('interrupted') &&
+           !results.checks.staged.interrupt.stages.includes('addition'));
+      const s2 = grab(jacSpine);
+      expand(false); await wait(700);           // full staged run
+      const s3 = grab(jacSpine);
+      results.checks.staged.phases = {
+        stages: [...(window.__STAGES__ || [])], modeAfter: state.mode,
+        anchorDriftPx: +disp(s2.screen, s3.screen).toFixed(3)
+      };
+      results.checks.staged.phases.PASS =
+        state.mode === 'l1' &&
+        results.checks.staged.phases.stages.join('>') === 'deletion>movement>addition' &&
+        results.checks.staged.phases.anchorDriftPx <= 1;
+      collapse(instantPath); await wait(120);
+      results.checks.staged.PASS =
+        results.checks.staged.interrupt.PASS && results.checks.staged.phases.PASS;
+      results.checks.PASS = results.checks.PASS && results.checks.staged.PASS;
+    }
   }
   world.classList.remove('instant');
   return results;
@@ -883,7 +939,8 @@ $('btnMeasure').onclick = async () => {
 };
 window.addEventListener('keydown', ev => {
   if (ev.key === 'Escape'){
-    if (state.mode === 'detail'){ closeChip(); state.mode = 'l1'; }
+    if (state.mode === 'expanding'){ interruptExpand(); }
+    else if (state.mode === 'detail'){ closeChip(); state.mode = 'l1'; }
     else if (state.mode === 'chain'){ if (openRunIdx >= 0){ toggleRun(openRunIdx); } else hideChain(); }
     else if (state.mode === 'l1') collapse();
   }
@@ -893,6 +950,7 @@ window.addEventListener('resize', () => { measureViewport(); applyCamera(); });
 /* ================= init ================= */
 measureViewport();
 buildEras(); buildEdges(); buildClusters(); buildSpine(); buildSons(); buildChainFor(D.chain);
+$('layerChain').style.display = 'none';       // chain layer only visible while chainOpen
 world.classList.add('instant');                    // no animation on first camera apply
 applyCamera();
 requestAnimationFrame(() => requestAnimationFrame(() => world.classList.remove('instant')));

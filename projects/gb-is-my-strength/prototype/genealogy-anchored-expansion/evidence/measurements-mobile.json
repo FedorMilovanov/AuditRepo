@@ -1,6 +1,6 @@
 {
   "harness": "genealogy-anchored-expansion/1",
-  "ts": "2026-12-10T22:38:43.184Z",
+  "ts": "2026-12-11T11:26:04.546Z",
   "viewport": {
     "w": 390,
     "h": 800
@@ -70,6 +70,31 @@
         "innerRowsExpected": 38,
         "PASS": true
       }
+    },
+    "staged": {
+      "interrupt": {
+        "attempted": true,
+        "modeAfter": "l0",
+        "sonsHidden": true,
+        "restoreDriftPx": 0,
+        "stages": [
+          "deletion",
+          "movement",
+          "interrupted"
+        ],
+        "PASS": true
+      },
+      "phases": {
+        "stages": [
+          "deletion",
+          "movement",
+          "addition"
+        ],
+        "modeAfter": "l1",
+        "anchorDriftPx": 0,
+        "PASS": true
+      },
+      "PASS": true
     }
   }
 }

@@ -69,6 +69,18 @@ const OUT = '/home/user/AuditRepo/projects/gb-is-my-strength/prototype/genealogy
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.waitForTimeout(500);
 
+  // 3e) H2 staged expansion: mid-flight frame + interrupt-restore
+  await page.keyboard.press('Escape');           // L1 -> L0 first
+  await page.waitForTimeout(400);
+  await page.evaluate(() => { window.__STAGED_DT__ = 1200; });  // widen window so Playwright can capture mid-flight
+  await page.click('#btnExpand');
+  await page.waitForTimeout(250);                // deletion+movement applied, addition still pending
+  await page.screenshot({ path: OUT + '/12-staged-mid-flight.png' });
+  await page.keyboard.press('Escape');           // interrupt mid-flight -> restore L0
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: OUT + '/13-staged-interrupted-restored-l0.png' });
+  await page.evaluate(() => { delete window.__STAGED_DT__; });
+
   // 4) measurements (instant path == prefers-reduced-motion path)
   await page.keyboard.press('Escape');           // collapse to L0
   await page.waitForTimeout(600);
