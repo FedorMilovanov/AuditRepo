@@ -10,7 +10,7 @@ Raw / gzipped (-9) weight of the file a browser would have to fetch:
   node_modules/elkjs/lib/elk.bundled.js           raw=1,649,276  gzip9=478,786
   node_modules/elkjs/lib/elk-worker.min.js        raw=1,634,903  gzip9=473,797
 
-=> ELK main bundle is 27.6x the gzipped weight of Dagre (478,786 / 17,251).
+=> ELK main bundle is 27.75x the gzipped weight of Dagre (478,786 / 17,251).
    elk-worker.min.js is the alternative entry if layout runs in a Web Worker.
 
 Licences (GitHub API .license.spdx_id, read 2026-12-10):
