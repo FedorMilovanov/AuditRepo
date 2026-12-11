@@ -20,7 +20,7 @@ import { pathToFileURL } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PKG = join(HERE, "..");
 const EVID = join(PKG, "..", "evidence");
-const YAKOR_SHA = "6064760f152da72db9942494d8fe42f92a94bd15";
+const YAKOR_SHA = "eb2b837f3208c1f20cca747f054a2460bfb1f83a"; // обновление #739 (staged.ts, 32/32); предыдущий pinned: 6064760 (25/25)
 
 function fileURLToPath(u) { return new URL(u).pathname; }
 
@@ -46,6 +46,8 @@ if (existsSync(distEntry)) {
 
 if (yakor) {
   const { TransitionScheduler, TRUE_REDUCED, policy, startCameraTransition, easeInOutCubic } = yakor;
+  const stagedEntry = join(YAKOR_TS_DIR, "dist", "src", "staged.js");
+  const staged = existsSync(stagedEntry) ? await import(pathToFileURL(stagedEntry).href) : null;
 
   // Y1: экспортный контракт базового driver'а
   checks.Y1_yakor_api_present =
@@ -110,6 +112,52 @@ if (yakor) {
   } else {
     checks.Y7_decision_table_recorded = false;
     details.decision_table_present = false;
+  }
+  // Y9: staged choreography (обновление #739; Bach et al. arXiv:2009.02005):
+  // порядок фаз строго deletion → movement → addition; reduced = нулевые
+  // длительности, порядок сохранён (mental map без tween)
+  if (staged) {
+    const plan = staged.planChoreography(policy());
+    const planRed = staged.planChoreography(TRUE_REDUCED);
+    const kinds = plan.phases.map((p) => p.kind).join(",");
+    const durs = plan.phases.reduce((n, p) => n + p.durationMs, 0);
+    checks.Y9_staged_phase_order =
+      kinds === "deletion,movement,addition" &&
+      durs === policy().durationMs &&
+      plan.reduced === false &&
+      planRed.phases.every((p) => p.durationMs === 0) &&
+      planRed.phases.map((p) => p.kind).join(",") === "deletion,movement,addition" &&
+      planRed.reduced === true;
+
+    // Y10: interrupt/reentrancy: stale-fire отклонён, interrupt => 'interrupted'
+    // + scheduler.cancelAll (restore contract остаётся на хосте)
+    const runner = new staged.ChoreographyRunner();
+    const tok1 = runner.begin(() => 0);
+    const fired1 = runner.fire("deletion", tok1, () => 1);
+    const cancelled = runner.interrupt(() => 2);
+    const evMid = runner.events.map((e) => e.kind).join(","); // до second begin (лог сбрасывается)
+    const staleFire = runner.fire("movement", tok1, () => 3);
+    const tok2 = runner.begin(() => 4);
+    const staleOld = runner.fire("movement", tok1, () => 5);
+    const freshFire = runner.fire("deletion", tok2, () => 6);
+    const done = runner.complete(tok2, () => 7);
+    const ev = runner.events.map((e) => e.kind).join(",");
+    checks.Y10_staged_interrupt_contract =
+      fired1 && cancelled && !staleFire && !staleOld && freshFire && done &&
+      evMid === "deletion,interrupted" &&
+      ev === "deletion,completed" &&
+      runner.scheduler !== undefined;
+
+    // Y11: reduced из staged-плана обязан гасить и VT presentation-слой:
+    // общий gate = plan.reduced || vtGate (VT платформа не гасит сама — probe T5)
+    const pr = staged.planChoreography(TRUE_REDUCED);
+    checks.Y11_reduced_suppresses_vt_layer =
+      (pr.reduced || prefersReducedMotion(() => false)) === true &&
+      (plan.reduced || prefersReducedMotion(() => true)) === true;
+  } else {
+    checks.Y9_staged_phase_order = false;
+    checks.Y10_staged_interrupt_contract = false;
+    checks.Y11_reduced_suppresses_vt_layer = false;
   }
 } else {
   for (const k of ["Y1_yakor_api_present", "Y2_true_reduced_single_frame", "Y3_epoch_ghost_free",

@@ -42,5 +42,8 @@ node --experimental-strip-types test/module.test.mjs   # exit 0 = PASS
 ## Motion-compat suite (handoff → ЯКОРЬ, PR #739)
 
 `test/motion-compat.test.mjs` — контракт «явная интерполяция ↔ VT presentation-слой»:
-**8/8 PASS** против пакета ЯКОРЬ pinned `6064760` (`YAKOR_TS_DIR=... node --experimental-strip-types test/motion-compat.test.mjs`,
-нужен собранный `dist/` их пакета: `cd ts && npm install && npm test`). Отчёт → `../evidence/motion-compat-report.json`.
+**11/11 PASS** против пакета ЯКОРЬ pinned **`eb2b837f`** (staged.ts, их сьют 32/32 воспроизведён;
+ранее 8/8 на `6064760`, 25/25). Запуск: `YAKOR_TS_DIR=... node --experimental-strip-types
+test/motion-compat.test.mjs` (нужен собранный `dist/`: `cd ts && npm install && npm test`).
+Чеки Y1–Y8 (базовый контракт) + Y9–Y11 (staged: порядок фаз, interrupt/reentrancy,
+reduced гасит VT-слой). Отчёт → `../evidence/motion-compat-report.json`.
