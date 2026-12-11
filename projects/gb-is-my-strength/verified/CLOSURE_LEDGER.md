@@ -925,3 +925,12 @@ The old finding asserts an offscreen `.dossier-nav` after a `#finance` jump and 
 - Regression witness: the existing Product print-pagination contract checks atomic marker co-location/splitting, not different-target URI-rectangle intersections. A permanent actual-PDF annotation-geometry gate remains required.
 - Live evidence: no new candidate live/native-route acceptance claimed. Normal evidence is an exact-current-main CI artifact; the oversized failure is the separately retained synthetic production-page augmentation.
 - Detailed evidence: [W278 reverify](../reverify/2026-12-05-pdf-linked-card-w278.md).
+
+## 2026-12-11 — GB SYSTEM: Speakable authority source closure
+
+- Scope: `SYS-READER-PROJECTION-SPEAKABLE-AUTHORITY-OVERWRITE` only.
+- Result: closed-by-fix, `FIXED-CURRENT` at Product `a4de36d9a6de68cc9164edd9d20207e0944e661a`. All other dispositions unchanged. Actual active-row arithmetic 39 → 38; systems 25 → 24.
+- Product evidence: [#2516](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2516), merged `be3a0a8b9fde9d370e3343a49f463ecb0ef90b5c`. Identical relevant Git blobs at merge and current anchor: `src/runtime/reader-projection.js` = `49f0038877b2d1f1ce02ade32b085f6cadca6be7`, `scripts/reader-projection-browser-contract.mjs` = `f5c68f76c0138e19f934a47bf3333ac070b2f29e`.
+- Regression witness: exact PR HEAD `83ed5bb694f59685864109ca7abda4d072258893` 12/12 workflow success, resulting main 11/11 workflow success; [Reader Projection resulting-main workflow](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/48422416376). Existing browser contract enforces per-selector nonempty matching, global/API target-set equality in both directions, out-of-root negative controls and no-runtime positive control. Workflow metadata reverified; no fresh local browser or live crawler assertion.
+- Historical evidence: `../reverify/2026-10-28-publication-projection-cluster-resulting-main.md`; original active-row text retained in Git history.
+- Live evidence: not claimed in this source-only retirement; no Product mutation.
