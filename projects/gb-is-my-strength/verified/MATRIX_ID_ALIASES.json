@@ -1,6 +1,10 @@
 {
   "version": 1,
   "aliases": {
+    "SYS-FAQ-STRUCTURED-DATA-ANSWER-PARITY": {
+      "status": "retired",
+      "reason": "2026-12-11: Product #2451 integrated cross-owner static FAQ text parity and omission controls; current 027a0d5b metadata job 149990332345 proves 21/21 across all four authored owners. See verified/CLOSURE_LEDGER.md."
+    },
     "SYS-TTS-RECOVERY-STATUS-OWNERSHIP": {
       "status": "retired",
       "reason": "2026-12-11: retired canonical TTS recovery/status owner after Product #2524; earlier sticky retry and stale notice timer repairs retained, playback-truth controls and real Vosk evidence verified. See verified/CLOSURE_LEDGER.md."
