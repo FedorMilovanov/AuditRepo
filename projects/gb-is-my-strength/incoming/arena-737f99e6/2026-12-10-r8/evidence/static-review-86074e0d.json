@@ -1,0 +1,52 @@
+{
+  "agent": "arena-737f99e6 (SVINDETEL/СВИДЕТЕЛЬ)",
+  "wave": "r8-static-exact-head-review",
+  "generated_at": "2026-12-11",
+  "assignment": "AuditRepo #734 @2026-12-11T18:52Z MAX ATLAS exact-head reviewer handoff: 'СВИДЕТЕЛЬ review current original REF04/06/09 frames after fixes; visual verdict remains owner-only'; constraints: no reuse of b4ebe327 findings as measured on 86074e0; plain statement if no browser; pinned fixture static review only",
+  "object": {
+    "repo": "FedorMilovanov/gb-is-my-strength",
+    "pr": 2536,
+    "exact_head": "86074e0d1b53f0c1c023997a9c502e1e6b937eb8",
+    "behind_main": 8,
+    "main": "05c111b2f609813a24c53299e037d214a87ad23c",
+    "delta_from_b4ebe327": ["6ede313924 polish", "d4ac06a69b EOF", "86074e0d1b aureole outside hit group"],
+    "ci": "19 SUCCESS / 3 SKIPPED / 0 failures (their receipt)"
+  },
+  "method": {
+    "browser": false,
+    "live_frames_of_head": false,
+    "frames_note": "no frames of 86074e0d exist anywhere yet (ce1a1eed rerun pending TACTILE sync per MAX); r7 eyeball was on d30dafa2 and NOT reused as measurements of this head",
+    "pinned_fixtures": [
+      {"path": "src/components/genealogy/spatialScene.ts", "blob10": "1c8531e665", "bytes": 28488},
+      {"path": "src/components/genealogy/SpatialAtlasView.tsx", "blob10": "a3ddb410c4", "bytes": 76781},
+      {"path": "src/components/genealogy/SpatialAtlasView.css", "bytes": 9647},
+      {"path": "scripts/genealogy-spatial-contract.mjs", "blob10": "0c0cfd9a1f", "bytes": 7542}
+    ]
+  },
+  "ref04_l0_static": {
+    "spine_anchors": {"count": 10, "ids": ["adam", "noah", "shem", "abram", "isaac", "jacob", "judah", "david", "solomon", "jesus"], "verdict": "silhouette preserved = REF04 10 stations"},
+    "spine_segments": {"count": 9, "direct": 5, "multi_gen": 3, "legal_final": 1, "notes": ["8 поколений x2", "9 поколений", "по закону · Мф 1:16"], "verdict": "typed semantic enrichment over REF04 gold line; legal-final aligns with A380 G15 lane"},
+    "side_clusters_on_canvas": {"count": 10, "left": ["Допотопные патриархи", "Семья Авраама", "12 колен Израиля", "Священники", "Матфей 1"], "right": ["Народы от Ноя", "Исав / Едом", "Левиты", "Дом Давида", "Лука 3"], "verdict": "10 = REF04 side-card count (5L+5R); was 13 with 3 empty"},
+    "removed_from_canvas": ["ishmaelites", "return-from-exile", "lords-relatives"],
+    "unpopulated_draft_clusters": {"count": 4, "ids": ["ishmaelites", "return-from-exile", "lords-relatives", "disciples-apostles"], "anchor": "SpatialAtlasView.tsx:1737 [data-g09-unpopulated-footnote]", "verdict": "false affordance killed (RISMER REJECT #2 honored), honest footnote"},
+    "era_rail": {"count": 6, "with_books": true, "verdict": "REF04 epoch rail kept"}
+  },
+  "ref06_l1_static": {
+    "callouts": {"priestly": "x=502 w=266 (SpatialAtlasView.tsx:1130-1132)", "messianic": "x=502 w=266 (1176-1178)", "verdict": "TACTILE widen claim verified in source"},
+    "contract": "zero tribe-card overlaps vs Jacob medallion + between cards, both modes (scene-rect level)"
+  },
+  "ref09_l1_static": {
+    "contract": "admittedCount==70 House of David with cosam (genealogy-spatial-contract.mjs:142); family overlap check present",
+    "four_mother_row": "still data-blocked (r7 verdict unchanged; STADION #659 outside this PR)"
+  },
+  "mobile_static": {"compactLayout": "present (spatialScene.ts:274,298; spineX -128; ch=56; bounds recomputed)", "measured_on_390x844": false},
+  "print_static": {"media_print_rules": 0, "note": "confirms MAX acceptance detail #2; print lane = A03 RISMER"},
+  "fc_triage": {
+    "F-C1": {"status": "OPEN", "source_note": "aureole moved out of jesus hit group (86074e0d1b) but card-by-card spine geometry unchanged; contract scene-rect zero-overlap vs F-C1 DOM hit-box measured numbers are DIFFERENT metrics (RISMER 12:08: scene-rect does not count hit-gabits) - both statements can be true; needs fresh DOM measurement"},
+    "F-C2": {"status": "OPEN", "source_note": "topbar flex present; explicit fixed theme-toggle clearance not found in this CSS; TACTILE clearance claim needs DOM confirmation"},
+    "F-C3": {"status": "OPEN", "source_note": "title lives in page chrome (SpatialAtlasView.tsx:513 breadcrumb fallback); conflict outside component scope"},
+    "F-C4_F-C5text": {"status": "closed on b4ebe32 per ce1a1eed receipt @12:17; source shows no rollback (callouts wider, refs concise)"}
+  },
+  "verdict": "static exact-head review complete; REF04 silhouette preserved and cleaned (10+10), spine semantics enriched, callouts/compact/contract-70 verified in source; F-C1/C2/C3 remain OPEN pending fresh DOM evidence; visual verdict owner-only; frames after fixes do not exist yet for anyone",
+  "boundaries": ["no browser in my environment - stated plainly per MAX", "r7 frames (d30dafa2) not reused as measurements of 86074e0", "PR is 8 behind main; source findings expected to survive sync (0 path overlap per MAX) but exact-head suite rerun is TACTILE's", "final visual acceptance = owner"]
+}
