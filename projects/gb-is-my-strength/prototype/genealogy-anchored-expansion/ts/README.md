@@ -59,6 +59,17 @@ T1–T6 + матрица A/B3/D/E; их portable `vt-safety.ts`, ветка `are
 
 `vtPresentationAllowed({...})` — объединённое решение с явными причинами отказа.
 
+## Touch-жесты (`src/touch.ts`)
+
+Двупалый пинч (`pinchStep`): зум относительно движущейся середины пальцев +
+пань так, что мировая точка под `mid(prev)` оказывается точно под `mid(next)` —
+тот же инвариант, что и у cursor-true zoom (замерено тестами: 0px). Зум зажат
+minK..maxK; компенсация пани использует ПРИМЕНЁННЫЙ k — инвариант держится и на
+клампе. Стейт-машина `beginGesture/moveGesture/endGesture` с epoch-токенами:
+stale-move отклоняется (аналог stale-fire в ChoreographyRunner). Жесты — direct
+manipulation 1:1 с пальцем: интерполяции нет, гейт reduced-motion неприменим
+(`GESTURE_REDUCED_RULE`).
+
 ## Сборка и тесты
 
 ```bash
