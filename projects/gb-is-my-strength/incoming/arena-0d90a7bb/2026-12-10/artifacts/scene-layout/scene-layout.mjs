@@ -786,6 +786,284 @@ export function layoutGroup(scene, opts) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// 6b. Relation-pair edges — one edge per PAIR, never one per half-edge
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Edge geometry for a laid-out set of people.
+ *
+ * The certified data stores two rows for a conjugal relation (`a->b` and `b->a`)
+ * and, for 12 mothers, a `parent` row whose authority is the children index rather
+ * than an explicit curated field. Drawing rows produces a doubled stroke and a
+ * doubled arrow head; counting rows double-counts conjugal pairs (10 spouse rows =
+ * 5 pairs, wave 3 §2). This function therefore:
+ *
+ *  - **deduplicates spouse rows** into one undirected pair. Checked, not assumed: at
+ *    the pinned source all 10 published spouse relations are already single rows
+ *    (raw `edges.json` has 144 rows, all distinct), so on today's data this merges 0.
+ *    The guard stays because the raw graph *can* carry reciprocals and a doubled
+ *    stroke is invisible in an assertion but obvious in a render; the count is
+ *    returned instead of trusted;
+ *  - keeps `legal-parent` distinct from `parent` — Joseph is Jesus' legal father and
+ *    must not become a biological one by sharing a colour with father edges;
+ *  - marks children-index mothers as `evidenceOnly` unless the caller passes an
+ *    editorial confirmation for that specific relation, so the renderer can draw
+ *    them dashed instead of pretending they are certified parentage;
+ *  - returns paths as quadratic beziers, because two parallel straight lines
+ *    between a mother and a father are indistinguishable at any zoom;
+ *  - **counts relation pairs, not rows.** 181 rows = 170 parent pairs + 1 legal-parent
+ *    pair + 10 spouse pairs: zero duplicates, so 181 is the honest pair count. An
+ *    earlier version of this docstring argued the opposite from wave 3's "10 spouse
+ *    rows = 5 pairs"; the data says otherwise and the docstring was wrong.
+ *
+ * Layout frame: pass the **display** positions (rankColumns' `positions` carry the
+ * true rank; `displayPositions` carries `displayRank`). Drawing the display frame
+ * against true-rank geometry produces exactly the false long chords that wave 2
+ * measured — a mother placed beside her husband will be drawn 23 rows from her son.
+ *
+ * @param {{people:Person[], relations:CanonicalRelation[]}} scene
+ * @param {Record<string,{x:number,y:number}>} positions  world centres
+ * @param {{confirmedRelationKeys?:string[], curve?:number, nodeRadius?:number}} [opts]
+ * @returns {{edges:Object[], byKind:Record<string,number>, mergedSpouseRows:number, evidenceOnly:number}}
+ */
+export function layoutEdges(scene, positions, opts = {}) {
+  const byId = new Map(scene.people.map((p) => [p.id, p]));
+  const curve = opts.curve ?? 0.18;
+  const r = opts.nodeRadius ?? GLYPH.H / 2;
+  const confirmed = new Set(opts.confirmedRelationKeys ?? []);
+
+  const seenSpouse = new Map();
+  const edges = [];
+  let mergedSpouseRows = 0;
+  let evidenceOnly = 0;
+
+  const anchorFor = (id) => {
+    const pos = positions[id];
+    if (!pos) fail('E_EDGE_POSITION', `no position for ${id}`);
+    if (!isFiniteNumber(pos.x) || !isFiniteNumber(pos.y)) fail('E_EDGE_POSITION', id);
+    return pos;
+  };
+
+  for (const rel of scene.relations) {
+    if (!byId.has(rel.from) || !byId.has(rel.to)) fail('E_RELATION_TO', `${rel.from}->${rel.to}`);
+
+    let a = rel.from;
+    let b = rel.to;
+    if (rel.kind === 'spouse') {
+      // Undirected pair, canonical order, so a->b and b->a collapse to one edge.
+      const pairKey = [a, b].sort().join('|');
+      if (seenSpouse.has(pairKey)) {
+        mergedSpouseRows++;
+        continue;
+      }
+      seenSpouse.set(pairKey, true);
+      const sorted = [a, b].sort();
+      a = sorted[0];
+      b = sorted[1];
+    }
+
+    const from = anchorFor(a);
+    const to = anchorFor(b);
+    const key = `${rel.kind}:${rel.from}->${rel.to}:${rel.role ?? ''}`;
+    const isEvidenceOnly = rel.kind === 'parent' && rel.role === 'mother' &&
+      rel.authority === 'curated-v1-children-index' && !confirmed.has(key);
+    if (isEvidenceOnly) evidenceOnly++;
+
+    // Shorten both ends by the glyph radius so a stroke does not enter a label box.
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len;
+    const uy = dy / len;
+    const x1 = from.x + ux * r;
+    const y1 = from.y + uy * r;
+    const x2 = to.x - ux * r;
+    const y2 = to.y - uy * r;
+    // Control point offset perpendicular to the chord: parallel relations separate.
+    const mx = (x1 + x2) / 2 - uy * len * curve * (rel.kind === 'spouse' ? 1 : 0.4);
+    const my = (y1 + y2) / 2 + ux * len * curve * (rel.kind === 'spouse' ? 1 : 0.4);
+
+    edges.push({
+      id: `${rel.kind}:${a}->${b}`,
+      kind: rel.kind,
+      role: rel.role ?? null,
+      from: a,
+      to: b,
+      evidenceOnly: isEvidenceOnly,
+      length: len,
+      path: {
+        x1, y1, cx: mx, cy: my, x2, y2,
+        d: `M ${x1.toFixed(2)} ${y1.toFixed(2)} Q ${mx.toFixed(2)} ${my.toFixed(2)} ${x2.toFixed(2)} ${y2.toFixed(2)}`,
+      },
+    });
+  }
+
+  const byKind = edges.reduce((acc, e) => (acc[e.kind] = (acc[e.kind] ?? 0) + 1, acc), {});
+  for (const e of edges) {
+    if (!isFiniteNumber(e.length) || e.length <= 0) fail('E_EDGE_DEGENERATE', e.id);
+  }
+  return { edges, byKind, mergedSpouseRows, evidenceOnly };
+}
+
+/**
+ * Positions in the DISPLAY frame: same ranks as `rankColumns`, but parentless
+ * spouses use `displayRank`. Edge rendering must use this, not the true-rank frame.
+ * @param {Scene} scene
+ * @param {{ranksep?:number,nodesep?:number}} [opts]
+ * @returns {{positions:Record<string,{x:number,y:number}>, bounds:Box}}
+ */
+export function displayPositions(scene, opts = {}) {
+  const ranksep = opts.ranksep ?? RANKSEP;
+  const nodesep = opts.nodesep ?? NODESEP;
+  const usedRanks = [...new Set(scene.people.map((p) => p.displayRank ?? p.rank))].sort((a, b) => a - b);
+  const rowOf = new Map(usedRanks.map((r, i) => [r, i]));
+  /** @type {Map<number, Person[]>} */
+  const rows = new Map();
+  for (const p of scene.people) {
+    const r = rowOf.get(p.displayRank ?? p.rank);
+    if (!rows.has(r)) rows.set(r, []);
+    rows.get(r).push(p);
+  }
+  const positions = {};
+  let maxWidth = 0;
+  for (const [r, row] of rows) {
+    row.sort((a, b) => a.id.localeCompare(b.id));
+    maxWidth = Math.max(maxWidth, (row.length - 1) * nodesep);
+    row.forEach((p, i) => { positions[p.id] = { x: i * nodesep, y: r * ranksep }; });
+  }
+  return {
+    positions,
+    bounds: { x: 0, y: 0, width: maxWidth, height: Math.max(0, usedRanks.length - 1) * ranksep },
+  };
+}
+
+/**
+ * How far each relation has to travel, measured in display rows. This is the
+ * number that decides whether a chord is a readout of the data's honesty or a
+ * defect of the drawing: a mother on her husband's row whose son is 23 rows down
+ * produces a long line no layout can avoid — the long line is the *point*.
+ *
+ * @param {Scene} scene
+ * @param {Record<string,{x:number,y:number}>} positions  display-frame positions
+ * @param {{minRows?:number}} [opts]
+ * @returns {{rows:number, spans:Object[], counts:Record<string,number>}}
+ */
+export function rowSpans(scene, positions, opts = {}) {
+  const minRows = opts.minRows ?? 1;
+  const byId = new Map(scene.people.map((p) => [p.id, p]));
+  const spans = [];
+  for (const rel of scene.relations) {
+    const a = byId.get(rel.from);
+    const b = byId.get(rel.to);
+    if (!a || !b) continue;
+    const pa = positions[rel.from];
+    const pb = positions[rel.to];
+    if (!pa || !pb) continue;
+    const rowsApart = Math.abs(pa.y - pb.y) / RANKSEP;
+    if (rowsApart < minRows) continue;
+    spans.push({
+      kind: rel.kind,
+      role: rel.role ?? null,
+      from: rel.from,
+      to: rel.to,
+      rowsApart,
+      evidenceOnly: rel.authority === 'curated-v1-children-index',
+      length: Math.hypot(pb.x - pa.x, pb.y - pa.y),
+    });
+  }
+  spans.sort((a, b) => b.rowsApart - a.rowsApart || b.length - a.length);
+  const counts = spans.reduce((acc, s) => {
+    const k = `${s.kind}/${s.role ?? '-'}`;
+    acc[k] = (acc[k] ?? 0) + 1;
+    return acc;
+  }, {});
+  return { rows: spans.length, spans, counts };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 6c. Mobile cadence — a column is panned, never scaled
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Geometry for a lineage column on a phone.
+ *
+ * Wave 9 measured four models on 390×844 and rejected scaling the whole world
+ * (8.7 px per generation — unreadable). The surviving model is a *card that pans*:
+ * one generation per card slot, a rail, header and footer furniture, and a tap
+ * target that clears 44 px. Those numbers live here as parameters with their
+ * derivation, so a renderer needs no wave document to reproduce them.
+ *
+ * @param {{people:Person[]}} scene
+ * @param {{viewport:{width:number,height:number}, memberIds?:string[], generationsPerScreen?:number}} opts
+ * @returns {Object}
+ */
+export function mobileColumn(scene, opts) {
+  const viewport = opts.viewport ?? { width: 390, height: 844 };
+  if (topologyFor(viewport) !== 'column') fail('E_TOPOLOGY', `mobileColumn needs a column viewport, got ${viewport.width}px`);
+  const RAIL = 30;
+  const PAD = 18;
+  const HEADER = 104;
+  const FOOTER = 54;
+  const CARD_H = 82;
+  const CARD_GAP = 14;
+  const TAP_MIN = 44;
+
+  const members = (opts.memberIds ?? scene.people.map((p) => p.id))
+    .map((id) => scene.people.find((p) => p.id === id))
+    .filter(Boolean)
+    .sort((a, b) => a.rank - b.rank || a.id.localeCompare(b.id));
+  if (!members.length) fail('E_FOCUS_EMPTY', 'mobileColumn needs members');
+
+  const cardW = viewport.width - RAIL - PAD * 2;
+  const usableH = viewport.height - HEADER - FOOTER;
+  const stride = CARD_H + CARD_GAP;
+  const perScreen = Math.max(1, Math.floor(usableH / stride));
+  const screens = Math.ceil(members.length / perScreen);
+
+  // The tap target is the card, and it must clear the 44 px minimum with room for
+  // the rank label, otherwise the design is a 6-of-9 target the wave-9 §2 flagged.
+  const tapTarget = Math.min(CARD_H, stride);
+  if (tapTarget < TAP_MIN) fail('E_TAP_TARGET', `${tapTarget}px < ${TAP_MIN}px`);
+
+  const cards = members.map((p, i) => ({
+    id: p.id,
+    ru: p.ru,
+    rank: p.rank,
+    displayRank: p.displayRank ?? p.rank,
+    index: i,
+    screen: Math.floor(i / perScreen),
+    box: {
+      x: RAIL + PAD,
+      y: HEADER + (i % perScreen) * stride,
+      width: cardW,
+      height: CARD_H,
+    },
+  }));
+
+  // Generations absent from the visited span: a column that silently closes the gap
+  // between rank 3 and rank 40 is lying about distance.
+  const span = new Set(members.map((p) => p.displayRank));
+  const gaps = [];
+  const lo = Math.min(...span);
+  const hi = Math.max(...span);
+  for (let r = lo; r <= hi; r++) if (!span.has(r)) gaps.push(r);
+
+  return {
+    viewport,
+    furniture: { RAIL, PAD, HEADER, FOOTER },
+    card: { width: cardW, height: CARD_H, gap: CARD_GAP, tapTarget },
+    stride,
+    perScreen,
+    screens,
+    cards,
+    gaps: { ranks: gaps, count: gaps.length },
+    // Pan, not scale: the world is exactly as tall as the content needs.
+    world: { width: viewport.width, height: HEADER + members.length * stride + FOOTER },
+    scaleNote: `one generation = ${stride} px on screen; zoom is not used to fit ${members.length} generations`,
+  };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // 7. SVG serialisation — the only output format, so a renderer is optional
 // ─────────────────────────────────────────────────────────────────────────────
 

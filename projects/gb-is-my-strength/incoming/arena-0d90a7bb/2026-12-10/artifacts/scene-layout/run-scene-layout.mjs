@@ -12,8 +12,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   buildScene, levelFor, fitToLevel, topologyFor, rankColumns, layoutOverview,
-  layoutLineage, layoutGroup, layoutToSvg, cameraCurve, visibleAt,
-  SceneInvariantError, LEVEL_BANDS, OVERVIEW_MAX_ZOOM, NODE, GLYPH,
+  layoutLineage, layoutGroup, layoutToSvg, cameraCurve, visibleAt, layoutEdges,
+  mobileColumn, displayPositions, rowSpans, SceneInvariantError, LEVEL_BANDS,
+  OVERVIEW_MAX_ZOOM, NODE, GLYPH,
 } from './scene-layout.mjs';
 
 const P = process.argv[2] || '/tmp/gb4';
@@ -238,6 +239,49 @@ for (const [label, fn] of cases) {
   }
 }
 
+// ── 8b. Relation-pair edges ─────────────────────────────────────────────────
+hr('8b. layoutEdges — pairs, not half-edges');
+// Edges live in the DISPLAY frame, not the true-rank frame: a mother placed beside
+// her husband must be drawn from that row, or the line to her son is 23 rows long
+// and the picture blames the layout for the data's distance.
+const disp = displayPositions(scene);
+const edgeSet = layoutEdges(scene, disp.positions);
+say(`rows in           ${scene.relations.length}`);
+say(`edges out         ${edgeSet.edges.length}  (${Object.entries(edgeSet.byKind).map(([k, v]) => `${k} ${v}`).join(' · ')})`);
+say(`spouse rows merged ${edgeSet.mergedSpouseRows}   <-- at the pinned source all 10 published spouse`);
+say(`                       relations are already single rows, so 0 is the correct answer here;
+                       wave 3's "10 spouse rows = 5 pairs" was wrong about this data`);
+say(`evidence-only     ${edgeSet.evidenceOnly} mother edges (authority = children index, drawn dashed)`);
+const lens = edgeSet.edges.map((e) => e.length).sort((a, b) => a - b);
+say(`edge length       min ${lens[0].toFixed(0)} · median ${lens[Math.floor(lens.length / 2)].toFixed(0)} · max ${lens[lens.length - 1].toFixed(0)} u`);
+const degenerate = edgeSet.edges.filter((e) => !Number.isFinite(e.length) || e.length <= 0);
+say(`degenerate edges  ${degenerate.length}   (self-relations are rejected in buildScene)`);
+const spans = rowSpans(scene, disp.positions, { minRows: 1.5 });
+say('');
+say(`relations crossing >= 1.5 display rows: ${spans.rows} of ${edgeSet.edges.length}`);
+say(`  ${Object.entries(spans.counts).map(([k, v]) => `${k} ${v}`).join(' · ')}`);
+say("  these are NOT layout defects: a mother drawn on her husband's row whose son is");
+say('  23 rows below must produce a long line. The line is the honest readout.');
+for (const sp of spans.spans.slice(0, 4)) {
+  const f = scene.people.find((p) => p.id === sp.from);
+  const t = scene.people.find((p) => p.id === sp.to);
+  say(`    ${sp.rowsApart.toFixed(0).padStart(2)} rows · ${sp.kind}${sp.role ? '/' + sp.role : ''}${sp.evidenceOnly ? ' (evidence-only)' : ''} · ${f.ru} -> ${t.ru}`);
+}
+
+// ── 8c. Mobile cadence ──────────────────────────────────────────────────────
+hr('8c. mobileColumn — a phone pans the column, it does not scale it');
+const mobile = mobileColumn(scene, { memberIds: matthew.memberIds, viewport: { width: 390, height: 844 } });
+say(`viewport          ${mobile.viewport.width} x ${mobile.viewport.height}`);
+say(`furniture         rail ${mobile.furniture.RAIL} · pad ${mobile.furniture.PAD} · header ${mobile.furniture.HEADER} · footer ${mobile.furniture.FOOTER}`);
+say(`card              ${mobile.card.width} x ${mobile.card.height}, gap ${mobile.card.gap}, stride ${mobile.stride}`);
+say(`tap target        ${mobile.card.tapTarget} px  (>= 44 px minimum: ${mobile.card.tapTarget >= 44 ? 'yes' : 'NO'})`);
+say(`generations       ${mobile.cards.length} over ${mobile.screens} screens, ${mobile.perScreen} per screen`);
+say(`gaps reported     ${mobile.gaps.count} absent generations inside the span (a column must not close distance silently)`);
+say(`${mobile.scaleNote}`);
+const wholeWorld = fitToLevel({ x: 0, y: 0, width: 390, height: mobile.world.height }, mobile.viewport, { level: 2 });
+say(`for comparison, fitting the whole ${mobile.world.height} px column: zoom ${wholeWorld.zoom.toFixed(3)} -> ${(mobile.stride * wholeWorld.zoom).toFixed(1)} px per generation`);
+say(`  (wave 9 measured 8.7 px/row for a fit-whole column: unreadable, hence pan)`);
+
 // ── 9. Renders ──────────────────────────────────────────────────────────────
 hr('9. Renders (SVG, standalone — no DOM, no font loading)');
 const renderDir = path.join(OUT, 'renders');
@@ -257,6 +301,90 @@ columnLayout.bounds = { ...columnLayout.bounds, width: 390, height: Math.max(col
 fs.writeFileSync(path.join(renderDir, 'scene-layout-lineage-column.svg'),
   layoutToSvg(columnLayout, { title: `Matthew lineage — ${lin.members.length} generations, aspect 0.000` }));
 say(`renders/scene-layout-lineage-column.svg ${columnLayout.bounds.width.toFixed(0)} x ${columnLayout.bounds.height.toFixed(0)}`);
+
+// Edges render: L1 world with every admitted relation drawn as one curve.
+const svgEdges = (() => {
+  const cols2 = displayPositions(scene);
+  const es = layoutEdges(scene, cols2.positions);
+  const pad = 40;
+  const width = Math.round(cols2.bounds.width + pad * 2);
+  const height = Math.round(cols2.bounds.height + pad * 2);
+  const colour = { parent: '#4d7ea8', spouse: '#d4af37', 'legal-parent': '#a86bb0', ancestor: '#6b5b95' };
+  const parts = [`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`,
+    `<rect width="100%" height="100%" fill="#0f1113"/>`,
+    `<text x="${pad}" y="26" fill="#e8e6e1" font-family="Georgia,serif" font-size="16">${es.edges.length} relation pairs over 154 persons — parent, spouse, one legal-parent</text>`];
+  for (const e of es.edges) {
+    parts.push(`<path d="${e.path.d}" transform="translate(${pad} ${pad + 12})" fill="none" stroke="${colour[e.kind] ?? '#888'}" stroke-opacity="${e.evidenceOnly ? 0.35 : 0.5}" stroke-width="1.2"${e.evidenceOnly ? ' stroke-dasharray="4 4"' : ''}/>`);
+  }
+  for (const p of scene.people) {
+    const c = cols2.positions[p.id];
+    parts.push(`<circle cx="${(c.x + pad).toFixed(1)}" cy="${(c.y + pad + 12).toFixed(1)}" r="3" fill="#e8e6e1" fill-opacity="0.8"/>`);
+  }
+  parts.push('</svg>');
+  return parts.join('\n');
+})();
+fs.writeFileSync(path.join(renderDir, 'scene-layout-edges.svg'), svgEdges);
+
+// The full graph at 920 x 6592 is a witness to the anisotropy, not something a
+// reader can inspect. This second render crops to the first 26 generations so the
+// edge geometry can actually be judged: marriages as long chords, dashed mothers.
+const svgEdgesCrop = (() => {
+  const cols3 = displayPositions(scene);
+  const es = layoutEdges(scene, cols3.positions);
+  const MAXRANK = 25;
+  const pad = 30;
+  const rowsH = (MAXRANK + 1) * 88 + 120;
+  const width = Math.round(cols3.bounds.width + pad * 2);
+  const height = Math.min(rowsH, Math.round(cols3.bounds.height + pad * 2));
+  const colour = { parent: '#4d7ea8', spouse: '#d4af37', 'legal-parent': '#a86bb0', ancestor: '#6b5b95' };
+  const rankOf = new Map(scene.people.map((p) => [p.id, p.displayRank ?? p.rank]));
+  const visible = scene.people.filter((p) => (p.displayRank ?? p.rank) <= MAXRANK);
+  const visIds = new Set(visible.map((p) => p.id));
+  const parts = [`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`,
+    `<rect width="100%" height="100%" fill="#0f1113"/>`,
+    `<text x="${pad}" y="26" fill="#e8e6e1" font-family="Georgia,serif" font-size="15">Generations 0–${MAXRANK} · ${es.edges.filter((e) => visIds.has(e.from) && visIds.has(e.to)).length} relation pairs · solid parent, gold spouse, dashed = children-index mother</text>`];
+  for (const e of es.edges) {
+    if (!visIds.has(e.from) || !visIds.has(e.to)) continue;
+    parts.push(`<path d="${e.path.d}" transform="translate(${pad} 52)" fill="none" stroke="${colour[e.kind] ?? '#888'}" stroke-opacity="${e.evidenceOnly ? 0.45 : 0.65}" stroke-width="1.6"${e.evidenceOnly ? ' stroke-dasharray="5 5"' : ''}/>`);
+  }
+  for (const p of visible) {
+    const c = cols3.positions[p.id];
+    const r = Math.max(...scene.relations.filter((x) => x.from === p.id || x.to === p.id).map(() => 1)) * 0;
+    void r; void rankOf;
+    parts.push(`<circle cx="${(c.x + pad).toFixed(1)}" cy="${(c.y + 52).toFixed(1)}" r="5" fill="#e8e6e1" fill-opacity="0.9"/>`);
+  }
+  parts.push('</svg>');
+  return parts.join('\n');
+})();
+fs.writeFileSync(path.join(renderDir, 'scene-layout-edges-crop.svg'), svgEdgesCrop);
+say(`renders/scene-layout-edges-crop.svg     (generations 0-25, readable scale)`);
+say(`renders/scene-layout-edges.svg          ${Math.round(rankColumns(scene).bounds.width + 80)} x ${Math.round(rankColumns(scene).bounds.height + 80)}`);
+
+// Mobile column render: what a phone actually shows.
+const svgMobile = (() => {
+  const { width, height } = mobile.viewport;
+  const parts = [`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`,
+    `<rect width="100%" height="100%" fill="#0f1113"/>`,
+    `<text x="${mobile.furniture.PAD}" y="52" fill="#e8e6e1" font-family="Georgia,serif" font-size="17">Родословие · Мф 1</text>`,
+    `<text x="${mobile.furniture.PAD}" y="78" fill="#9a958c" font-family="Georgia,serif" font-size="13">${mobile.cards.length} поколений · ${mobile.screens} экранов</text>`,
+    `<rect x="0" y="${mobile.furniture.HEADER - 12}" width="${mobile.furniture.RAIL}" height="${height - mobile.furniture.HEADER - mobile.furniture.FOOTER}" fill="#1d2126"/>`];
+  for (const card of mobile.cards.filter((c) => c.screen === 0)) {
+    parts.push(`<rect x="${card.box.x}" y="${card.box.y}" width="${card.box.width}" height="${card.box.height}" rx="10" fill="#3b4048" stroke="#e8e6e1" stroke-opacity="0.2"/>`);
+    parts.push(`<text x="${card.box.x + 14}" y="${card.box.y + 32}" fill="#e8e6e1" font-family="Georgia,serif" font-size="15">${card.ru}</text>`);
+    parts.push(`<text x="${card.box.x + 14}" y="${card.box.y + 58}" fill="#9a958c" font-family="Georgia,serif" font-size="12">поколение ${card.displayRank}</text>`);
+    parts.push(`<circle cx="${mobile.furniture.RAIL / 2}" cy="${card.box.y + card.box.height / 2}" r="4" fill="#d4af37"/>`);
+  }
+  // rail connecting the dots
+  const shown = mobile.cards.filter((c) => c.screen === 0);
+  if (shown.length > 1) {
+    parts.push(`<line x1="${mobile.furniture.RAIL / 2}" y1="${shown[0].box.y + shown[0].box.height / 2}" x2="${mobile.furniture.RAIL / 2}" y2="${shown[shown.length - 1].box.y + shown[shown.length - 1].box.height / 2}" stroke="#d4af37" stroke-opacity="0.5" stroke-width="1.5"/>`);
+  }
+  parts.push(`<text x="${mobile.furniture.PAD}" y="${height - 24}" fill="#9a958c" font-family="Georgia,serif" font-size="12">свайп вверх · ${mobile.perScreen} в экране · тап ${mobile.card.tapTarget} px</text>`);
+  parts.push('</svg>');
+  return parts.join('\n');
+})();
+fs.writeFileSync(path.join(renderDir, 'scene-layout-mobile-column.svg'), svgMobile);
+say(`renders/scene-layout-mobile-column.svg  ${mobile.viewport.width} x ${mobile.viewport.height}`);
 
 const l0At390 = layoutOverview(scene, { anchorOrder: anchorIds, viewport: { width: 390, height: 844 } });
 say(`topology at 390 px: ${l0At390.topology} · at 1600 px: ${l0.topology}`);

@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   buildScene, levelFor, fitToLevel, topologyFor, rankColumns, layoutOverview,
-  layoutLineage, layoutGroup, cameraCurve, layoutToSvg, visibleAt,
+  layoutLineage, layoutGroup, cameraCurve, layoutToSvg, visibleAt, layoutEdges, mobileColumn, displayPositions, rowSpans,
   SceneInvariantError, LEVEL_BANDS, OVERVIEW_MAX_ZOOM, GLYPH,
 } from './scene-layout.mjs';
 
@@ -225,4 +225,101 @@ test('SVG output is well formed and contains every element', () => {
   assert.ok(svg.startsWith('<svg'));
   assert.ok(svg.trimEnd().endsWith('</svg>'));
   assert.equal((svg.match(/<rect x=/g) ?? []).length, l0.elements.length);
+});
+
+test('edges are pair-shaped and never degenerate', () => {
+  const cols = rankColumns(scene);
+  const { edges, mergedSpouseRows } = layoutEdges(scene, cols.positions);
+  assert.equal(edges.length, 181);
+  assert.equal(mergedSpouseRows, 0, 'at the pinned source every spouse relation is already a single row');
+  for (const e of edges) {
+    assert.ok(Number.isFinite(e.length) && e.length > 0, `${e.id} has length ${e.length}`);
+    assert.ok(e.path.d.startsWith('M ') && e.path.d.includes(' Q '), `${e.id} is not a curve`);
+    assert.notEqual(e.from, e.to);
+  }
+});
+
+test('reciprocal spouse rows collapse to one edge', () => {
+  const sceneMini = buildScene({
+    persons: [{ id: 'a', ru: 'А' }, { id: 'b', ru: 'Б' }],
+    relations: [
+      { kind: 'spouse', from: 'a', to: 'b' },
+      { kind: 'spouse', from: 'b', to: 'a' },
+    ],
+  });
+  const { edges, mergedSpouseRows } = layoutEdges(sceneMini, { a: { x: 0, y: 0 }, b: { x: 100, y: 0 } });
+  assert.equal(edges.length, 1);
+  assert.equal(mergedSpouseRows, 1);
+});
+
+test('legal parentage is never drawn as ordinary parentage', () => {
+  const cols = rankColumns(scene);
+  const { edges } = layoutEdges(scene, cols.positions);
+  const legal = edges.filter((e) => e.kind === 'legal-parent');
+  assert.equal(legal.length, 1);
+  assert.equal(legal[0].to, 'jesus--isa-7-14');
+  // Jesus does have exactly one ordinary parent edge — from Mary, explicit field.
+  // What he must NOT have is a father that arrived by re-reading the legal row.
+  const parents = edges.filter((e) => e.kind === 'parent' && e.to === 'jesus--isa-7-14');
+  assert.equal(parents.length, 1);
+  assert.equal(parents[0].role, 'mother');
+  assert.equal(edges.filter((e) => e.kind === 'parent' && e.to === 'jesus--isa-7-14' && e.role === 'father').length, 0,
+    'Jesus must not gain a biological father from the legal row');
+});
+
+test('children-index mothers are evidence-only until confirmed', () => {
+  const cols = rankColumns(scene);
+  const plain = layoutEdges(scene, cols.positions);
+  assert.equal(plain.evidenceOnly, 12);
+  const confirmed = layoutEdges(scene, cols.positions, {
+    confirmedRelationKeys: scene.relations
+      .filter((r) => r.role === 'mother')
+      .map((r) => `${r.kind}:${r.from}->${r.to}:${r.role ?? ''}`),
+  });
+  assert.equal(confirmed.evidenceOnly, 0, 'explicit confirmation must clear the evidence-only flag');
+});
+
+test('edges refuse to draw to a person with no position', () => {
+  const cols = rankColumns(scene);
+  const broken = { ...cols.positions };
+  delete broken[scene.people[0].id];
+  assert.throws(() => layoutEdges(scene, broken), SceneInvariantError);
+});
+
+test('mobile column pans: tap target, cadence and reported gaps', () => {
+  const matthew = scene.clusters.find((c) => c.id === 'matthew-1');
+  const mc = mobileColumn(scene, { memberIds: matthew.memberIds, viewport: { width: 390, height: 844 } });
+  assert.equal(mc.cards.length, 42);
+  assert.ok(mc.card.tapTarget >= 44, `tap target ${mc.card.tapTarget} under the 44 px minimum`);
+  assert.equal(mc.perScreen * mc.stride <= 844 - 104 - 54, true);
+  assert.equal(mc.screens, Math.ceil(42 / mc.perScreen));
+  assert.ok(mc.gaps.count > 0, 'the Matthew lineage skips generations; the column must report it');
+  assert.equal(mc.world.height, 104 + 42 * mc.stride + 54);
+});
+
+test('mobile column refuses a wide viewport', () => {
+  assert.throws(() => mobileColumn(scene, { viewport: { width: 1600, height: 1000 } }), SceneInvariantError);
+});
+
+test('display frame puts parentless spouses on their partner row without moving rank', () => {
+  const trueFrame = rankColumns(scene);
+  const disp = displayPositions(scene);
+  const bathsheba = scene.people.find((p) => p.key === 'Bathsheba@2Sa.11.3');
+  const david = scene.people.find((p) => p.key === 'David@Rut.4.17');
+  assert.notEqual(trueFrame.positions[bathsheba.id].y, trueFrame.positions[david.id].y,
+    'in the true-rank frame she is at generation 0, 32 rows above him');
+  assert.equal(disp.positions[bathsheba.id].y, disp.positions[david.id].y);
+  assert.equal(scene.stats.rowCount, 75, 'rank must remain untouched');
+});
+
+test('row spans separate data distance from drawing distance', () => {
+  const disp = displayPositions(scene);
+  const spans = rowSpans(scene, disp.positions, { minRows: 1.5 });
+  assert.equal(spans.rows, 16);
+  const top = spans.spans[0];
+  assert.ok(top.rowsApart > 20, `the longest span should be Tamar->Perez, got ${top.rowsApart} rows`);
+  // Every surviving long span is a mother drawn beside her husband, one legal row,
+  // or one spouse pair. There must be no long *father* edge to blame on geometry.
+  assert.equal(spans.counts['parent/father'] ?? 0, 0);
+  assert.equal(spans.counts['parent/mother'], 14);
 });

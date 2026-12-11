@@ -187,6 +187,62 @@ export function cameraCurve(
   violation: { at: number; from: number; to: number } | null;
 };
 
+export interface LayoutEdge {
+  id: string;
+  kind: CanonicalRelation['kind'];
+  role: CanonicalRelation['role'] | null;
+  from: string;
+  to: string;
+  evidenceOnly: boolean;
+  length: number;
+  path: { x1: number; y1: number; cx: number; cy: number; x2: number; y2: number; d: string };
+}
+
+export function displayPositions(
+  scene: Scene,
+  opts?: { ranksep?: number; nodesep?: number },
+): { positions: Record<string, { x: number; y: number }>; bounds: Box };
+
+export interface RowSpan {
+  kind: CanonicalRelation['kind'];
+  role: CanonicalRelation['role'] | null;
+  from: string;
+  to: string;
+  rowsApart: number;
+  evidenceOnly: boolean;
+  length: number;
+}
+
+export function rowSpans(
+  scene: Scene,
+  positions: Record<string, { x: number; y: number }>,
+  opts?: { minRows?: number },
+): { rows: number; spans: RowSpan[]; counts: Record<string, number> };
+
+export function layoutEdges(
+  scene: Scene,
+  positions: Record<string, { x: number; y: number }>,
+  opts?: { confirmedRelationKeys?: string[]; curve?: number; nodeRadius?: number },
+): { edges: LayoutEdge[]; byKind: Record<string, number>; mergedSpouseRows: number; evidenceOnly: number };
+
+export interface MobileColumn {
+  viewport: { width: number; height: number };
+  furniture: { RAIL: number; PAD: number; HEADER: number; FOOTER: number };
+  card: { width: number; height: number; gap: number; tapTarget: number };
+  stride: number;
+  perScreen: number;
+  screens: number;
+  cards: { id: string; ru: string; rank: number; displayRank: number; index: number; screen: number; box: Box }[];
+  gaps: { ranks: number[]; count: number };
+  world: { width: number; height: number };
+  scaleNote: string;
+}
+
+export function mobileColumn(
+  scene: Scene,
+  opts: { viewport?: { width: number; height: number }; memberIds?: string[]; generationsPerScreen?: number },
+): MobileColumn;
+
 export function layoutToSvg(
   layout: Layout,
   opts?: { width?: number; height?: number; padding?: number; title?: string; palette?: Record<string, string> },
