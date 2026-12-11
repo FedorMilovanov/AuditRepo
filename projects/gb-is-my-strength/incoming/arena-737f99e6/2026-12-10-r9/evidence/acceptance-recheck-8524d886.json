@@ -1,0 +1,27 @@
+{
+  "agent": "arena-737f99e6 (SVINDETEL/СВИДЕТЕЛЬ)",
+  "wave": "r9-acceptance-list-second-witness",
+  "generated_at": "2026-12-11",
+  "context": "MAX ATLAS disposition #2536 @2026-12-11T20:03Z: remaining acceptance list P1x3 + P2x2 after TACTILE sync to 8524d886; this wave = independent second witness per item on the exact head (static source, no browser)",
+  "object": {
+    "repo": "FedorMilovanov/gb-is-my-strength",
+    "pr": 2536,
+    "exact_head": "8524d8868d4dcd89b2307e2fcc70a2fc72439e77",
+    "main": "05c111b2f609813a24c53299e037d214a87ad23c",
+    "sync": "merge 1009338b9, 12 ahead / 0 behind",
+    "files_pinned": ["src/components/genealogy/SpatialAtlasView.tsx (76821 B)", "src/components/genealogy/spatialScene.ts (28488 B)", "src/components/genealogy/SpatialAtlasView.css (10661 B)", "data/genealogy/v2/publishable/relations.json @main (181 rows)"]
+  },
+  "P1_1_legal_final_dead": {
+    "status": "CONFIRMED (second witness; A380 on 86074e0d + this on 8524d886)",
+    "canonical": {"kind": "legal-parent", "from": "joseph--mat-1-16", "to": "jesus--isa-7-14", "role": "legal-father", "biology": "non-biological", "refs": ["Мф 1:16", "Мф 1:18-25", "Лк 1:34-35", "Лк 3:23"], "rows_matching_kind_parent": 0},
+    "candidate": {"file": "SpatialAtlasView.tsx", "line": 237, "predicate": "r.kind === 'parent' && r.from === 'joseph_nt' && r.to === 'jesus'", "effect": "legalFinalRelation=null -> no interactive class/data-spatial-hit/onClick at lines 697-701; click on [data-g09-legal-spine=\"solomon-jesus\"] dead"},
+    "required_fix": "resolve kind legal-parent WITHOUT materializing into biological topology + browser witness click -> RelationshipInspector -> Escape restores focus (MAX P1-1)"
+  },
+  "P1_2_landscape_not_compact": {"status": "CONFIRMED", "anchor": "SpatialAtlasView.tsx:231", "code": "const isCompactStage = stageSize.width < 680;", "note": "width-only; 844x390 landscape does not trigger compact; portrait stack reused blindly (MAX @19:53/@20:03 P1-2)"},
+  "P1_3_fan_decorative": {"status": "CONFIRMED", "anchor": "SpatialAtlasView.tsx:98-110, 774-776", "formula": "count = min(14, max(6, round(4 + sqrt(admittedCount)*1.3)))", "note": "dot count derived from admittedCount, not from people; cluster.members not rendered in fan; fan suppressed in compact; MAX: real partial slice with honest +N or remove; no ASTROLABE decorative preview"},
+  "P2_4_membership_ssot": {"status": "CONFIRMED with exact numbers", "anchor": "spatialScene.ts curatedV1Members x10", "totals": {"literal_ids": 355, "unique": 143, "per_cluster": [14, 25, 102, 1, 12, 10, 3, 70, 42, 76]}, "note": "byte-exact match to MAX @19:42 count; minimal close = narrow exact-set parity contract (MAX P2-4)"},
+  "P2_5_print_smoke_only": {"status": "CSS part CONFIRMED present; PDF assertions NOT verified by me", "anchors": ["SpatialAtlasView.css: @media print block = 1", "break-before: page :552-553", "max-height: 230mm :574"], "note": "dedicated print composition IS in head (consistent with MAX retraction @19:37); PDF page-count/clipping/SVG-text asserts absent per MAX artifact reading (493475 B, 1440x869 box, no PDF attached); no print runtime in my env -> P2-5 remains OPEN"},
+  "incidental_confirmed": {"mobile_topbar_padding": "body:has(.mobile-chrome.is-shown) .g09-topbar { padding-top: 60px } at SpatialAtlasView.css:527-528 under max-width 63.99em - source present; DOM witness = their run 48858423068, not re-measured by me"},
+  "visual_receipt_status": "FULL REF04/06/09 light/dark x desktop/mobile matrix still absent (MAX @20:03 coverage list); no frames of 8524d886 exist for me or ce1a1eed; eyeball + owner verdict pending frames",
+  "boundaries": ["static source only, no browser", "browser witnesses for P1-1/P1-2/P2-5 are TACTILE's per MAX formulation", "this wave does not close any acceptance item; it arms the fix round with a double control"]
+}
