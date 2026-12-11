@@ -39,7 +39,7 @@ PR `#741` explicitly marked `H-VT-SVG` (*"works on SVG `<g>` elements?"*) as an 
   - `israel--gen-25-26` → `"vt-anchor-jacob"`
   - `judah--gen-29-35` → `"vt-anchor-judah"`
 - **`prefers-reduced-motion: reduce` guard:** `vtReducedMotionBypassed: true` (`calls` unchanged when `emulateMedia({ reducedMotion: 'reduce' })` is active)
-- **Visual loop catch (`02`/`03`):** Early `150ms` screenshot capture exposed cross-fade ghosting mid-transition; extending settle wait to `380ms` confirmed clean settled frames (`02-genealogy-tribes-desktop.png`, `03-genealogy-family-desktop.png`).
+- **Visual loop catch (`02`/`family`):** Early `150ms` screenshot capture exposed cross-fade ghosting mid-transition; extending settle wait to `380ms` confirmed clean settled frames (`02-genealogy-tribes-desktop.png`, `after/family-1440x1000-light.png`).
 - **Honest cross-browser boundary:** Chromium `153.0.8010.0` is **VERIFIED**; Firefox `144+` and Safari `18+` were **NOT TESTED** in this sandbox and remain required cross-browser gate checks per `#741` §3.5.
 
 ---

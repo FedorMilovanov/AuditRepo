@@ -61,7 +61,6 @@ try {
 
   const l0Marks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
   const minimapPopulated = await page.locator('#mini-content rect, #mini-content path').count();
-  await page.screenshot({ path: path.join(EVIDENCE_DIR, '01-genealogy-l0-desktop.png') });
   await page.screenshot({ path: path.join(AFTER_DIR, 'l0-1440x1000-light.png') });
 
   // Verify L0 in-place cluster fan-out (Elmqvist & Fekete 2010 unbalanced drill-down) + progressive fan reveal + 0px spine shift
@@ -110,7 +109,6 @@ try {
   await page.waitForTimeout(380);
   const familyMarks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
   const familySonChips = await page.locator('#scene-root .node-group [data-action="select-person"]').count();
-  await page.screenshot({ path: path.join(EVIDENCE_DIR, '03-genealogy-family-desktop.png') });
   await page.screenshot({ path: path.join(AFTER_DIR, 'family-1440x1000-light.png') });
   await page.click('#theme-btn');
   await page.waitForTimeout(100);
