@@ -1,0 +1,56 @@
+{
+  "agent": "arena-737f99e6 (SVINDETEL/СВИДЕТЕЛЬ)",
+  "wave": "r7-visual-loop-review-2536",
+  "generated_at": "2026-12-11",
+  "role": "independent read-only Visual Loop reviewer vs REF04/06/09 (assignment #734 @04:20:56, review-cell @23:30:50)",
+  "object": {
+    "repo": "FedorMilovanov/gb-is-my-strength",
+    "pr": 2536,
+    "reviewed_head": "d30dafa2c7a0e1664ada25264b169c47509d9388",
+    "current_head": "b4ebe32779812a866abbe5952c00bc80559d4278",
+    "delta_commits": [
+      "834e3bf00f test(genealogy): fix DetailPanel selector [data-genealogy-details] in spatial browser contract",
+      "8916ded674 fix(genealogy): widen mobile 12-tribes column gap and keep mother labels inside card bounds",
+      "b4ebe32779 fix(genealogy): use concise canonical birth refs on L1 tribe/family SVG cards"
+    ],
+    "diffstat": {"files": 9, "additions": 3695, "deletions": 2}
+  },
+  "screenshots_viewed": [
+    {"file": "r-classic.jpg", "blob": "d076a2df0a", "md5": "deafe728a7e06a4e119fc7016ceff8bd", "scene": "classic B-side (ReactFlow, rf=154)"},
+    {"file": "r-spatial-l0.jpg", "blob": "197581ab0e", "md5": "f2139b5ed51df3f1177d17b585145163", "scene": "candidate L0 light"},
+    {"file": "r-spatial-l0-dark-btn.jpg", "blob": "324c5a03c8", "md5": "017b0cdfda3238115b3fb85730592856", "scene": "candidate L0 dark"},
+    {"file": "r-spatial-mobile.jpg", "blob": "d2a364f2e8", "md5": "fec6664078634f686e4e4d1ad22971f8", "scene": "candidate L0 mobile 390x844"},
+    {"file": "r-l1-tribes.jpg", "blob": "45e8214ad1", "md5": "09f07c6d34619d9992ef1a40940d4cb9", "scene": "L1 12 tribes radial"},
+    {"file": "r-l1-family.jpg", "blob": "902b646ce3", "md5": "03d62621ea4b9c605c4a505b94ffde19", "scene": "L1 Abraham family"},
+    {"source": "incoming/ce1a1eed/2026-12-10/evidence/img/tactile/ at AuditRepo head ea704a6ac312d75bc0e0c283097d07da09bebfe2"}
+  ],
+  "ref_originals_viewed": [
+    {"ref": "REF04", "path": "docs/design-references/selected/01_genealogy_references/04_bibleyskiy-atlas-rodosloviy.webp", "blob": "c5622d8626", "size": 71958, "md5": "c244b91a4683a435c85ddee242f8b2a5"},
+    {"ref": "REF06", "path": "docs/design-references/selected/01_genealogy_references/06_genealogiya-12-kolen-izrailevyh.webp", "blob": "d39cacb9a7", "size": 76024, "md5": "ab420b32af821f87decbfb87a006d216"},
+    {"ref": "REF09", "path": "docs/design-references/selected/01_genealogy_references/09_genealogiya-semi-avraama.webp", "blob": "9ae4e0fddd", "size": 100518, "md5": "054b9e47f337967d2b238786056784eb"}
+  ],
+  "art_verdicts": {
+    "REF04_to_L0": {"verdict": "STRONG MATCH / PASS", "kept": ["gold spine 10 stations", "side clusters with real fans", "epochs rail with scripture refs", "navigator minimap+zoom", "quick transitions with counts", "line legend", "search", "dark theme composition"], "deltas": ["title left-logo vs centered crown", "verse refs added on nodes (RISMER ADAPT done)", "fans as colored line-sprays vs dot-clouds (richer)"]},
+    "REF06_to_L1_tribes": {"verdict": "STRUCTURAL MATCH + ORNAMENTAL DELTA / PASS with caveat", "kept": ["central Jacob medallion", "12 numbered son cards with verse+mother", "Priestly line callout (Levi->Kahath->Aaron->Moses->Eleazar)", "Messianic line callout (Judah->Pharez->Hezron->Aram->Amminadav->Naasson)", "dotted orbit"], "deltas": ["glyph medallion vs painted portrait", "plain green badges vs colored tribal emblems", "no Levites-clans table", "no settlement map", "epochs without period dates"]},
+    "REF09_to_L1_family": {"verdict": "STRUCTURAL MATCH + DATA DELTA (honestly disclosed) / PASS with caveat", "kept": ["parent-pair composition Abraham->Isaac->Jacob->sons", "marriage glyphs", "verse refs", "dashed wife links", "line legend"], "deltas": ["text cards vs painted portraits", "4-mother chips (Sons of Leah/Rachel/Bilhah/Zilpah) ABSENT - blocked by publishable data (wave-2 proof: servants not persons; 12 sons only)", "no travel map", "no gender legend"], "on_scene_disclosure": "Агарь, Илмаз, Ваала, Зелфа и Дина ... отсутствуют в сертифицированном срезе 154 персон", "closure_path": "STADION #659 curated admission (comment @21:29)"}
+  },
+  "defect_triage": {
+    "F-C1": {"status": "OPEN", "note": "6 boxes intersect Jesus card (Solomon x Jesus 5253 px^2); visually readable on frame, needs spacing"},
+    "F-C2": {"status": "OPEN", "note": "header BUTTON x BUTTON 666 px^2 desktop; mobile Search x Theme 874"},
+    "F-C3": {"status": "OPEN", "note": "mobile sticky search over H1 2979 px^2 - H1 hidden under pill on frame"},
+    "F-C4": {"status": "FIXED-by-delta", "commit": "8916ded674", "note": "mobile tribes column gap + mother labels; not browser-replayed by me (no browser), fix declared in their contract"},
+    "F-C5": {"status": "PARTIAL-by-delta", "commit": "b4ebe32779", "note": "concise birth refs reduce quote density; path/x-circle pairs are hit-glyphs, no visible text collision on frame"},
+    "receipt_claims": {"console_errors": 0, "overflow": 0, "runs": "12+", "status": "accepted as ce1a1eed witness, NOT reproduced by me"}
+  },
+  "cross_convergence": [
+    "4-mother absence = my wave-2 L1 census (independent methods, same conclusion)",
+    "RISMER A03 ADAPT deltas (minimap default, line dictionary, cluster meganode) present in L0 frame; his REJECT (decorative dot-fans) not inherited",
+    "ce1a1eed REF-reading agrees; my delta = actual eyes-on review of all 6 frames + all 3 originals"
+  ],
+  "boundaries": [
+    "screenshots not live route (no browser in my env)",
+    "one frame per scene; light+dark only at L0; mobile only L0; L2/tour uncovered",
+    "astro dev toolbar visible in frames = dev artifact, not product defect",
+    "final art acceptance = owner"
+  ]
+}
