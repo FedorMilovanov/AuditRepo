@@ -2,17 +2,22 @@ import {
   buildFamilyRoutingGraph,
   compareProjectionParity,
   renderFamilyRoutingSvg,
+  resolveDeclaredRelation,
   type ProjectionFeature,
 } from './atlas-parity-family-routing.ts';
 
+let assertionCount = 0;
+
 function assert(condition: unknown, message: string): asserts condition {
+  assertionCount += 1;
   if (!condition) throw new Error(message);
 }
 
 function equal(actual: unknown, expected: unknown, label: string): void {
+  assertionCount += 1;
   const a = JSON.stringify(actual);
   const e = JSON.stringify(expected);
-  assert(a === e, `${label}: expected ${e}, received ${a}`);
+  if (a !== e) throw new Error(`${label}: expected ${e}, received ${a}`);
 }
 
 const viewBox = { x: 0, y: 0, width: 1000, height: 500 };
@@ -52,6 +57,24 @@ const independentlyNormalized = compareProjectionParity(
   0.001,
 );
 equal(independentlyNormalized.rows[0].status, 'match', 'independent viewBox normalization');
+
+const relationAuthority = [
+  { id: 'r-joseph-jesus', kind: 'legal-parent' as const, from: 'joseph_nt', to: 'jesus' },
+];
+const legalMatch = resolveDeclaredRelation(relationAuthority, {
+  from: 'joseph_nt',
+  to: 'jesus',
+  kind: 'legal-parent',
+});
+equal(legalMatch.status, 'match', 'legal relation kind match');
+equal(legalMatch.relationId, 'r-joseph-jesus', 'legal relation identity');
+const widenedBiological = resolveDeclaredRelation(relationAuthority, {
+  from: 'joseph_nt',
+  to: 'jesus',
+  kind: 'parent',
+});
+equal(widenedBiological.status, 'wrong-kind', 'biological widening is rejected');
+equal(widenedBiological.actualKinds, ['legal-parent'], 'wrong-kind receipt');
 
 const drift = compareProjectionParity(
   [feature()],
@@ -115,4 +138,4 @@ assert(svg.includes('data-routing-only="true"'), 'SVG should mark family units a
 assert(svg.includes('data-relation-source="r-a-c,r-b-c"'), 'SVG should retain source relation receipts');
 assert(!svg.includes('r-legal'), 'non-parent relations must not become rendered edges');
 
-console.log('atlas-parity-family-routing.test.ts: 9 assertions passed');
+console.log(`atlas-parity-family-routing.test.ts: ${assertionCount} assertions passed`);

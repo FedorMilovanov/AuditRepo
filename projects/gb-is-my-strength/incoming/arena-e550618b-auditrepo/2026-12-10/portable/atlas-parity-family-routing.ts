@@ -55,6 +55,22 @@ export type RoutingRelation = {
   role?: 'father' | 'mother' | null;
 };
 
+export type DeclaredRelation = {
+  from: string;
+  to: string;
+  kind: RoutingRelationKind;
+};
+
+export type RelationResolutionStatus = 'match' | 'missing' | 'wrong-kind' | 'ambiguous';
+
+export type RelationResolution = {
+  status: RelationResolutionStatus;
+  relationId: string | null;
+  candidateIds: string[];
+  actualKinds: RoutingRelationKind[];
+  note: string;
+};
+
 export type RoutingUnit = {
   id: string;
   kind: 'family-unit';
@@ -229,6 +245,59 @@ export function compareProjectionParity(
     ] as ParityStatus[]).map(status => [status, rows.filter(row => row.status === status).length]),
   ) as Record<ParityStatus, number>;
   return { tolerance, rows, summary };
+}
+
+/**
+ * Resolve a declared interactive edge against the relation authority without
+ * silently widening `legal-parent` or `spouse` into biological `parent`.
+ * Multiple exact matches are ambiguous and must be resolved by the caller.
+ */
+export function resolveDeclaredRelation(
+  relations: readonly RoutingRelation[],
+  declaration: DeclaredRelation,
+): RelationResolution {
+  assert(declaration.from.length > 0 && declaration.to.length > 0, 'Declared relation endpoints must be non-empty');
+  const pair = relations
+    .filter(relation => relation.from === declaration.from && relation.to === declaration.to)
+    .sort((left, right) => compareText(left.id, right.id));
+  const candidateIds = pair.map(relation => relation.id);
+  const exact = pair.filter(relation => relation.kind === declaration.kind);
+  const actualKinds = [...new Set(pair.map(relation => relation.kind))].sort(compareText);
+
+  if (exact.length === 1) {
+    return {
+      status: 'match',
+      relationId: exact[0].id,
+      candidateIds,
+      actualKinds,
+      note: 'Declared relation kind matches exactly one source relation',
+    };
+  }
+  if (exact.length > 1) {
+    return {
+      status: 'ambiguous',
+      relationId: null,
+      candidateIds,
+      actualKinds,
+      note: 'More than one source relation matches the declared kind',
+    };
+  }
+  if (pair.length === 0) {
+    return {
+      status: 'missing',
+      relationId: null,
+      candidateIds,
+      actualKinds,
+      note: 'No source relation exists for the declared endpoints',
+    };
+  }
+  return {
+    status: 'wrong-kind',
+    relationId: null,
+    candidateIds,
+    actualKinds,
+    note: `Source relation kind differs from declared ${declaration.kind}`,
+  };
 }
 
 function routingUnitId(parentIds: readonly string[]): string {
