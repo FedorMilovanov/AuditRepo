@@ -1,6 +1,14 @@
 {
   "version": 1,
   "aliases": {
+    "SYS-TTS-RECOVERY-STATUS-OWNERSHIP": {
+      "status": "retired",
+      "reason": "2026-12-11: retired canonical TTS recovery/status owner after Product #2524; earlier sticky retry and stale notice timer repairs retained, playback-truth controls and real Vosk evidence verified. See verified/CLOSURE_LEDGER.md."
+    },
+    "SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS": {
+      "status": "retired",
+      "reason": "2026-12-11: retired canonical editorial slot owner after Product #2437 (Nagornaya) and #2522 (Baptist labels); fresh live four-page HTML verification 4/4. See verified/CLOSURE_LEDGER.md."
+    },
     "SYS-BIBLE-APP-BROWSER-DIAGNOSTIC-ADJUDICATION": {
       "status": "retired",
       "reason": "2026-12-05: Product #2439 exact-head seven workflows PASS; per-message diagnostic arrays, 15/15 controls in each engine, resulting main 3e884f3 exact two-file blob match. See verified/CLOSURE_LEDGER.md."
@@ -323,29 +331,24 @@
       "reason": "2026-10-23: the production-pinned icon/manifest/feed defect and repeated hardcoded revision fan-out share the copied Astro head-resource projection owner. Exact #2184 normalized diff found 71/90 revision-only files. See reverify/2026-10-23-systemic-head-asset-projection.md."
     },
     "GBS-TTS-WORKER-DEPENDENCY-RETRY-STICKY-FAILURE": {
-      "status": "alias",
-      "canonical": "SYS-TTS-RECOVERY-STATUS-OWNERSHIP",
-      "reason": "2026-10-23: current worker retry, fallback truth and notice timer failures share the enhanced/system voice attempt-status-generation lifecycle owner. See reverify/2026-10-23-systemic-tts-recovery-status-ownership.md."
+      "status": "retired",
+      "reason": "Historical alias of retired SYS-TTS-RECOVERY-STATUS-OWNERSHIP. Original mapping: 2026-10-23: current worker retry, fallback truth and notice timer failures share the enhanced/system voice attempt-status-generation lifecycle owner. See reverify/2026-10-23-systemic-tts-recovery-status-ownership.md. 2026-12-11: retired canonical TTS recovery/status owner after Product #2524; earlier sticky retry and stale notice timer repairs retained, playback-truth controls and real Vosk evidence verified. See verified/CLOSURE_LEDGER.md."
     },
     "GBS-TTS-FALLBACK-STATUS-FALSE-SUCCESS": {
-      "status": "alias",
-      "canonical": "SYS-TTS-RECOVERY-STATUS-OWNERSHIP",
-      "reason": "2026-10-23: current worker retry, fallback truth and notice timer failures share the enhanced/system voice attempt-status-generation lifecycle owner. See reverify/2026-10-23-systemic-tts-recovery-status-ownership.md."
+      "status": "retired",
+      "reason": "Historical alias of retired SYS-TTS-RECOVERY-STATUS-OWNERSHIP. Original mapping: 2026-10-23: current worker retry, fallback truth and notice timer failures share the enhanced/system voice attempt-status-generation lifecycle owner. See reverify/2026-10-23-systemic-tts-recovery-status-ownership.md. 2026-12-11: retired canonical TTS recovery/status owner after Product #2524; earlier sticky retry and stale notice timer repairs retained, playback-truth controls and real Vosk evidence verified. See verified/CLOSURE_LEDGER.md."
     },
     "GBS-TTS-NOTICE-STALE-REMOVAL-TIMER": {
-      "status": "alias",
-      "canonical": "SYS-TTS-RECOVERY-STATUS-OWNERSHIP",
-      "reason": "2026-10-23: current worker retry, fallback truth and notice timer failures share the enhanced/system voice attempt-status-generation lifecycle owner. See reverify/2026-10-23-systemic-tts-recovery-status-ownership.md."
+      "status": "retired",
+      "reason": "Historical alias of retired SYS-TTS-RECOVERY-STATUS-OWNERSHIP. Original mapping: 2026-10-23: current worker retry, fallback truth and notice timer failures share the enhanced/system voice attempt-status-generation lifecycle owner. See reverify/2026-10-23-systemic-tts-recovery-status-ownership.md. 2026-12-11: retired canonical TTS recovery/status owner after Product #2524; earlier sticky retry and stale notice timer repairs retained, playback-truth controls and real Vosk evidence verified. See verified/CLOSURE_LEDGER.md."
     },
     "GBS-BAPTISTS-BYLINE-PUBLICATION-DATE-DIVERGENCE": {
-      "status": "alias",
-      "canonical": "SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS",
-      "reason": "2026-10-23: Baptists publication-label drift and Nagornaya published-slot/modified-instant drift are opposite manifestations of class/position-based visible dateline projection without explicit event/label authority. See reverify/2026-10-23-systemic-editorial-dateline-slot-semantics.md."
+      "status": "retired",
+      "reason": "Historical alias of retired SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS. Original mapping: 2026-10-23: Baptists publication-label drift and Nagornaya published-slot/modified-instant drift are opposite manifestations of class/position-based visible dateline projection without explicit event/label authority. See reverify/2026-10-23-systemic-editorial-dateline-slot-semantics.md. 2026-12-11: retired canonical editorial slot owner after Product #2437 (Nagornaya) and #2522 (Baptist labels); fresh live four-page HTML verification 4/4. See verified/CLOSURE_LEDGER.md."
     },
     "GBS-NAGORNAYA-PUBLISHED-DATELINE-CARRIES-MODIFIED-INSTANT": {
-      "status": "alias",
-      "canonical": "SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS",
-      "reason": "2026-10-23: Baptists publication-label drift and Nagornaya published-slot/modified-instant drift are opposite manifestations of class/position-based visible dateline projection without explicit event/label authority. See reverify/2026-10-23-systemic-editorial-dateline-slot-semantics.md."
+      "status": "retired",
+      "reason": "Historical alias of retired SYS-EDITORIAL-DATELINE-SLOT-SEMANTICS. Original mapping: 2026-10-23: Baptists publication-label drift and Nagornaya published-slot/modified-instant drift are opposite manifestations of class/position-based visible dateline projection without explicit event/label authority. See reverify/2026-10-23-systemic-editorial-dateline-slot-semantics.md. 2026-12-11: retired canonical editorial slot owner after Product #2437 (Nagornaya) and #2522 (Baptist labels); fresh live four-page HTML verification 4/4. See verified/CLOSURE_LEDGER.md."
     },
     "GBS-PASTOR-SERIES-DISCOVERY-DRIFT": {
       "status": "alias",
