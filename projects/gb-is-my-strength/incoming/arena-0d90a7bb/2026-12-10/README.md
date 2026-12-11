@@ -49,6 +49,8 @@
 | `WAVE11.md` | Eleventh wave: the measurements become a module — `scene-layout.mjs`, 21 passing assertions, the corrected level algebra, and one of my own claims falsified by its own negative control |
 | `artifacts/scene-layout/` | Pure, typed, dependency-free layout functions (L0/L1, camera, SVG). No DOM, no engine, deterministic |
 | `evidence/19` | Full run of that module over the certified corpus plus five deliberately broken inputs |
+| `WAVE12.md` | Twelfth wave: the shipped dagre layout replayed outside the browser — bbox, rows, binding axis, and three of my own numbers retracted |
+| `evidence/20-dagre-replay.txt` | Real dagre coordinates, row widths, which axis binds the fit, and per-person agreement with my pure model |
 
 Reproduction is deterministic: the harness reads only `data/genealogy/v2/publishable/{persons,relations}.json` at the anchor above and re-implements the shipped `layout.ts` parameters. See `artifacts/README.md`.
 

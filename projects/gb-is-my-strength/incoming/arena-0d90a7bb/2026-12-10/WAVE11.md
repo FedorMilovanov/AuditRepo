@@ -81,6 +81,12 @@ out of looking at its own output:
    row as Adam. Fixed *without touching `rank`*: a separate `displayRank` lets a parentless
    spouse adopt their partner's generation, to a fixpoint. `rank` stays untouched, so the
    75-row proof cannot move, and a test asserts exactly that.
+
+   > **Superseded by WAVE12 §2.** This was a defect of *my model*, not of the product. The
+   > dagre replay shows the shipped layout already places all four at their true generations
+   > (Вирсавия at 32, Руфь 29, Раав 28, Фамарь 22). The rule stays because the module must be
+   > correct on its own terms; it must not be reported as a product bug and must not become a
+   > work unit.
 3. **A cluster door promised more than the room holds.** «12 колен Израиля» drawn with 10
    members would navigate to 12. The glyph now carries `navigationCount` and `shownCount`,
    and the label states both when they differ (`Левиты 1/10`).
