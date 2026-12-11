@@ -6,8 +6,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import { createRequire, stripTypeScriptTypes } from 'node:module';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -24,91 +24,92 @@ const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(PRODUCT_ROOT, rel
 const readText = (rel) => fs.readFileSync(path.join(PRODUCT_ROOT, rel), 'utf8');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// ── 1. Load real Genealogy data (publishable-v2 + l0 + core etymologies) ──────
+// ── 1. Load real Genealogy data via canonical GB publishableAdapter.mjs ───────
+const adapterMod = await import(
+  pathToFileURL(path.join(PRODUCT_ROOT, 'src/components/genealogy/publishableAdapter.mjs')).href
+);
 const pubPersons = readJson('data/genealogy/v2/publishable/persons.json');
 const pubRelations = readJson('data/genealogy/v2/publishable/relations.json');
+const textualAssertions = readJson('data/genealogy/v2/publishable/textual-assertions.json');
 const gospelSeq = readJson('data/genealogy/v2/publishable/gospel-sequences.json');
 const layoutL0 = readJson('data/genealogy/v2/build/layout-l0.json');
+const layoutTribes12 = readJson('data/genealogy/v2/build/layout-l1-tribes-12.json');
 const v2Meta = readJson('data/genealogy/v2/meta.json');
 const etymologyRaw = readJson('data/genealogy/v2/name-etymology.json');
 const groupsJson = readJson('data/genealogy/v2/groups.json');
 
-const etyMap = {};
-for (const e of etymologyRaw.entries || []) {
-  if (e.key && !etyMap[e.key]) {
-    etyMap[e.key] = { heb: e.heb || null, tr: e.translit || null, mean: e.meaningRu || null, note: e.note || null };
-  }
-}
-
-const v1ToId = {};
-const personsCompact = (Array.isArray(pubPersons) ? pubPersons : pubPersons.persons || []).map((p) => {
-  const e = etyMap[p.key] || {};
-  if (p.v1Id && !v1ToId[p.v1Id]) v1ToId[p.v1Id] = p.id;
-  return {
-    id: p.id,
-    key: p.key,
-    name: p.names?.ru || p.names?.en || p.id,
-    en: p.names?.en || p.id,
-    gender: p.gender,
-    era: p.era || null,
-    role: p.role || null,
-    ref: p.ref || p.firstRef?.ru || null,
-    lineage: Array.isArray(p.lineage) ? p.lineage : (p.lineage ? [p.lineage] : []),
-    heb: p.names?.he || e.heb || null,
-    greek: p.names?.greek || null,
-    tr: e.tr || null,
-    mean: e.mean || null,
-    sig: typeof p.significance === 'string' ? p.significance : (p.significance?.ru || null),
-  };
+const adaptedPersons = adapterMod.adaptPublishableGenealogy({ persons: pubPersons, relations: pubRelations });
+const adaptedRelations = adapterMod.adaptPublishableRelationEvidence({
+  persons: pubPersons,
+  relations: pubRelations,
+  textualAssertions,
 });
-
-const relationsCompact = (Array.isArray(pubRelations) ? pubRelations : pubRelations.relations || []).map((r) => ({
-  kind: r.kind,
-  from: r.from,
-  to: r.to,
-  role: r.role || null,
-  status: r.evidence?.refsStatus || 'pending',
-  refs: (r.refs || []).slice(0, 3),
-}));
-
-const clusterCounts = {};
-for (const n of layoutL0.nodes || []) {
-  if (n.id?.startsWith('cluster--')) clusterCounts[n.id.slice(9)] = n.count ?? null;
-}
-
-const pubById = new Map(personsCompact.map((p) => [p.id, p]));
-const clusterFans = {};
-for (const c of groupsJson.clusters || []) {
-  const admitted = [];
-  const seen = new Set();
-  for (const mid of c.members || []) {
-    if (!seen.has(mid) && pubById.has(mid)) {
-      seen.add(mid);
-      const pm = pubById.get(mid);
-      admitted.push({ id: pm.id, name: pm.name });
-    }
-  }
-  clusterFans[c.id] = { admittedCount: admitted.length, sample: admitted.slice(0, 8) };
-}
 
 const mtOcc = (gospelSeq.sequences || []).find((s) => s.id === 'matthew')?.occurrences || [];
 const lkOcc = (gospelSeq.sequences || []).find((s) => s.id === 'luke')?.occurrences || [];
 
-const GENEALOGY_PAYLOAD = {
-  counts: {
-    pubPersons: personsCompact.length,
-    pubRelations: relationsCompact.length,
-    fullPersons: v2Meta.counts?.persons ?? 3056,
-    fullEdges: v2Meta.counts?.edges ?? 2053,
-    mtOccurrences: mtOcc.length,
-    lkOccurrences: lkOcc.length,
-  },
-  clusterCounts,
-  clusterFans,
-  persons: personsCompact,
-  relations: relationsCompact,
-  matthew: mtOcc.map((o, idx) => ({ step: idx + 1, name: o.name || o.sourceForm || o.personId, ref: o.ref || '', personId: o.personId || v1ToId[o.sourcePersonId] || o.sourcePersonId })),
-  luke: lkOcc.map((o, idx) => ({ step: idx + 1, name: o.name || o.sourceForm || o.personId, ref: o.ref || '', personId: o.personId || v1ToId[o.sourcePersonId] || o.sourcePersonId })),
+const RAW_SCENE_INPUT = {
+  adaptedPersons,
+  adaptedRelations,
+  publishablePersons: pubPersons.map((p) => ({
+    id: p.id,
+    v1Id: p.v1Id,
+    key: p.key,
+    names: p.names,
+    ref: p.ref ?? p.firstRef?.ru ?? null,
+    era: p.era ?? null,
+    role: p.role ?? null,
+    lineage: p.lineage,
+    significance: p.significance ?? null,
+  })),
+  etymologyEntries: (etymologyRaw.entries || []).map((e) => ({
+    key: e.key,
+    heb: e.heb || null,
+    translit: e.translit || null,
+    meaningRu: e.meaningRu || null,
+  })),
+  groupsClusters: groupsJson.clusters || [],
+  layoutL0,
+  layoutTribes12,
+  matthewOccurrences: mtOcc.map((o, idx) => ({
+    step: idx + 1,
+    name: o.name || o.sourceForm || o.personId,
+    ref: o.ref || '',
+    personId: o.personId ?? null,
+    sourcePersonId: o.sourcePersonId ?? null,
+  })),
+  lukeOccurrences: lkOcc.map((o, idx) => ({
+    step: idx + 1,
+    name: o.name || o.sourceForm || o.personId,
+    ref: o.ref || '',
+    personId: o.personId ?? null,
+    sourcePersonId: o.sourcePersonId ?? null,
+  })),
+  fullPersonsCount: v2Meta.counts?.persons ?? 3056,
+  fullEdgesCount: v2Meta.counts?.edges ?? 2053,
+};
+
+function compileRenderCoreBrowserBundle() {
+  const files = ['themeTokens.ts', 'sceneAdapter.ts', 'sceneBuilder.ts', 'svgRenderer.ts'];
+  const chunks = files.map((fname) => {
+    const rawTs = fs.readFileSync(path.join(HERE, 'render-core', fname), 'utf8');
+    let js = stripTypeScriptTypes(rawTs, { mode: 'strip' });
+    js = js
+      .replace(/^\s*import\s+[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, '')
+      .replace(/\bexport\s+(?=(?:const|let|var|function|async\s+function)\b)/g, '');
+    return `// ── ${fname} ──\n${js}`;
+  });
+  return `const RenderCore = (() => {\n${chunks.join('\n')}\nreturn {\n  LIGHT_THEME_TOKENS, DARK_THEME_TOKENS, getSceneThemeTokens, renderCrestGlyph,\n  buildPublishableToV1Map, resolveBoundaryPersonId, normalizePublishableSceneData, getClusterFanSlice, getIndependentParentalEvidence,\n  buildL0OverviewScene, buildTribes12Scene, buildFamilySpecimenScene, buildGospelsSyncScene, buildDualTreeScene, buildGenealogyScene, buildMinimapContent,\n  renderSceneDefs, renderSceneEdge, renderSceneNode, renderSceneBodyMarkup, renderFullSvgDocument\n};\n})();`;
+}
+const RENDER_CORE_BUNDLE = compileRenderCoreBrowserBundle();
+
+const GENEALOGY_COUNTS = {
+  pubPersons: adaptedPersons.length,
+  pubRelations: adaptedRelations.length,
+  fullPersons: v2Meta.counts?.persons ?? 3056,
+  fullEdges: v2Meta.counts?.edges ?? 2053,
+  mtOccurrences: mtOcc.length,
+  lkOccurrences: lkOcc.length,
 };
 
 // ── 2. Load real Cartography data (base-geo.svg + routes + PFLP greedy vs SA) ──
@@ -410,6 +411,8 @@ const CARTO_PAYLOAD = {
   },
 };
 
+const corridorGreedyCount = greedyPayload.labels.filter((l) => l.id !== 'pihahiroth').length;
+
 // ── 3. Write index.html ───────────────────────────────────────────────────────
 const indexHtml = `<!doctype html>
 <html lang="ru">
@@ -443,27 +446,27 @@ const indexHtml = `<!doctype html>
 <body>
 <div class="wrap">
   <header>
-    <div class="kicker">AuditRepo Prototype Lab · arena-f2bcb980 · Product SHA 850a1ca48</div>
-    <h1>Пространственный Атлас: SVG-first + PFLP Convergence</h1>
-    <p class="sub">Лабораторные прототипы, собранные напрямую из канонических данных <code>gb-is-my-strength</code> (<code>v2/publishable/*</code>, <code>karty/avraam</code>, <code>karty/ishod</code>, <code>data/atlas/places/*</code>) без внешних CDN-зависимостей.</p>
+    <div class="kicker">AuditRepo Prototype Lab · arena-f2bcb980 · Product SHA 43fc2d9af / 850a1ca48</div>
+    <h1>Пространственный Атлас: SVG-first RenderCore + PFLP Convergence</h1>
+    <p class="sub">Лабораторные прототипы и переносимое TS/SVG-ядро (<code>render-core/</code>), собранные напрямую из канонических данных <code>gb-is-my-strength</code> (<code>publishableAdapter.mjs</code>, <code>v2/publishable/*</code>, <code>karty/*</code>) без внешних CDN-зависимостей.</p>
   </header>
 
   <main class="grid">
     <section class="card">
-      <h2>1. Атлас родословий (SVG-First)</h2>
-      <p>Единый <code>&lt;svg&gt;</code> сценограф с архетипами <b>REF04</b> (панорама с золотым хребтом), <b>REF06</b> (радиальные 12 колен), <b>REF09</b> (семейная сетка Авраама), сравнением <b>Мф 1 / Лк 3</b> и <b>L2 Двойным деревом</b> для всех ${GENEALOGY_PAYLOAD.counts.pubPersons} персон + парной HTML-таблицей для скринридеров.</p>
+      <h2>1. Атлас родословий (SVG-First RenderCore)</h2>
+      <p>Единый <code>&lt;svg&gt;</code> сценограф на переносимом TS-ядре <code>render-core/</code>: <b>REF04</b> (золотой хребет + прогрессивные веера), <b>REF06</b> (радиальные 12 колен с раздельной доказательностью отца и матери), <b>REF09</b> (семья Авраама, все 12 сыновей кликабельны), TimeNet <b>Мф 1 / Лк 3</b> и <b>L2 Двойное дерево</b> без усечения.</p>
       <div class="metrics">
-        <div class="metric"><b>${GENEALOGY_PAYLOAD.counts.pubPersons} / ${GENEALOGY_PAYLOAD.counts.pubRelations}</b><span>персон / связей (publishable)</span></div>
-        <div class="metric"><b>${GENEALOGY_PAYLOAD.counts.mtOccurrences} / ${GENEALOGY_PAYLOAD.counts.lkOccurrences}</b><span>шагов Мф 1 / Лк 3</span></div>
+        <div class="metric"><b>${GENEALOGY_COUNTS.pubPersons} / ${GENEALOGY_COUNTS.pubRelations}</b><span>персон / связей (publishable)</span></div>
+        <div class="metric"><b>${GENEALOGY_COUNTS.mtOccurrences} / ${GENEALOGY_COUNTS.lkOccurrences}</b><span>шагов Мф 1 / Лк 3</span></div>
       </div>
       <a class="btn" href="./genealogy-atlas.html">Открыть Атлас родословий →</a>
     </section>
 
     <section class="card">
       <h2>2. Библейские карты (Parchment + SA PFLP)</h2>
-      <p>Музейный пергаментный рендер поверх <code>base-geo.svg</code> (1900×1430), живой переключатель <b>Greedy vs Simulated Annealing PFLP</b>, маршруты Авраама и Исхода, 3 коридора Пи-Гахирофа без ложной точки и режим векторной PDF-печати (<code>.paper-fx</code>).</p>
+      <p>Музейный пергаментный рендер поверх <code>base-geo.svg</code> (1900×1430), живой переключатель <b>Greedy vs Simulated Annealing PFLP</b>, маршруты Авраама, Исхода и 12 колен (<code>Shvatim</code>), 3 коридора Пи-Гахирофа и режим векторной PDF-печати (<code>.paper-fx</code>).</p>
       <div class="metrics">
-        <div class="metric"><b>${greedyPayload.report.placed} → ${saResult.labels.length}</b><span>подписей размещено (+${saResult.labels.length - greedyPayload.report.placed})</span></div>
+        <div class="metric"><b>${corridorGreedyCount} → ${saResult.labels.length}</b><span>corridor-filtered в Lab (+${saResult.labels.length - corridorGreedyCount}; raw: ${greedyPayload.report.placed}→${saResult.labels.length + 1})</span></div>
         <div class="metric"><b>${greedyPayload.report.hiddenAtStatic.length} → ${saResult.hidden.length}</b><span>скрыто до зума (−40%)</span></div>
       </div>
       <a class="btn" href="./cartography-atlas.html">Открыть Картографический Атлас →</a>
@@ -471,7 +474,7 @@ const indexHtml = `<!doctype html>
   </main>
 
   <aside class="note">
-    <b>Граница лаборатории:</b> это исследовательский стенд в <code>AuditRepo</code>, не код сайта <code>gospod-bog.ru</code>. Подробнее — в <code>incoming/arena-f2bcb980/2026-12-10/SPATIAL_ATLAS_ARCHITECTURE_AND_BENCHMARKS.md</code>.
+    <b>Граница лаборатории:</b> это исследовательский стенд и переносимый <code>render-core/</code> в <code>AuditRepo</code>, не прямой PR в <code>gb-is-my-strength</code>. Подробнее — в <code>render-core/index.ts</code> и <code>SPATIAL_ATLAS_ARCHITECTURE_AND_BENCHMARKS.md</code>.
   </aside>
 </div>
 </body>
@@ -479,77 +482,84 @@ const indexHtml = `<!doctype html>
 `;
 fs.writeFileSync(path.join(HERE, 'index.html'), indexHtml);
 
-// ── 4. Write genealogy-atlas.html ─────────────────────────────────────────────
+// ── 4. Write genealogy-atlas.html (powered by render-core/ + canonical adapter) ──
 const genealogyHtml = `<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Библейский атлас родословий — SVG-First Prototype (REF04/06/09)</title>
+<title>Библейский атлас родословий — SVG-First RenderCore (REF04/06/09)</title>
 <style>
   :root{
-    --bg0:#f8f0dc;--bg1:#efe0be;--panel:#fbf5e6;--card:#fffaf0;--card2:#f3e5c5;
-    --ink:#241b11;--soft:#5e4c36;--faint:#8a775b;--gold:#9c7524;--gold2:#d4af5a;
-    --border:rgba(140,104,36,.26);--shadow:0 8px 24px rgba(45,30,10,.1);
-    --mt:#6b5b95;--lk:#386b82;--priest:#7c589c;--cain:#9f4a3c;--accent:#2e6b48;
+    --bg0:#f1e7cf;--bg1:#fbf6e9;--panel:#f6eedb;--card:#fffcf4;--card2:#f4ead2;
+    --ink:#241b12;--soft:#5e4c38;--faint:#86735b;--gold:#9c7221;--gold2:#d4a64a;
+    --border:#d8c59e;--shadow:0 8px 24px rgba(54,38,16,.12);
+    --mt:#3d588f;--lk:#276c7a;--priest:#4f4a86;--cain:#9e4736;--accent:#2c6b4f;
   }
   body.theme-dark{
-    --bg0:#0c111b;--bg1:#121926;--panel:#131b29;--card:#1a2333;--card2:#212c40;
-    --ink:#f3ead5;--soft:#cbbd9f;--faint:#8f8572;--gold:#e2be69;--gold2:#f4d98e;
-    --border:rgba(226,190,105,.24);--shadow:0 10px 28px rgba(0,0,0,.45);
-    --mt:#a594d6;--lk:#6fb2cf;--priest:#ba97dc;--cain:#e07b6c;--accent:#6cc18e;
+    --bg0:#14110d;--bg1:#1d1812;--panel:#191510;--card:#241e16;--card2:#2d251b;
+    --ink:#f3ead8;--soft:#cbbda4;--faint:#998971;--gold:#ddb45c;--gold2:#f0cc79;
+    --border:#473b29;--shadow:0 10px 28px rgba(0,0,0,.45);
+    --mt:#81a4ea;--lk:#67b8c7;--priest:#9992dc;--cain:#e07b67;--accent:#63b58e;
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:var(--bg0);color:var(--ink);font:14px/1.45 Georgia,"Times New Roman",serif}
-  .studio{display:grid;grid-template-columns:250px minmax(0,1fr) 290px;grid-template-rows:auto minmax(0,1fr);height:100vh;overflow:hidden}
-  .topbar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--border);z-index:10}
-  .brand{display:flex;align-items:center;gap:12px}
-  .brand a{color:var(--gold);text-decoration:none;font:700 12px/1 system-ui,sans-serif;padding:6px 10px;border:1px solid var(--border);border-radius:8px}
-  .brand h1{margin:0;font-size:18px;letter-spacing:.01em}
-  .tabs{display:flex;flex-wrap:wrap;gap:6px}
-  .tab{min-height:36px;padding:6px 12px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer;font:600 12.5px/1.2 system-ui,-apple-system,sans-serif}
+  .studio{display:grid;grid-template-columns:224px minmax(0,1fr) 276px;grid-template-rows:auto minmax(0,1fr);height:100vh;overflow:hidden}
+  .topbar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:7px 14px;background:var(--panel);border-bottom:1px solid var(--border);z-index:10}
+  .brand{display:flex;align-items:center;gap:8px}
+  .brand a{color:var(--gold);text-decoration:none;font:700 11.5px/1 system-ui,sans-serif;padding:5px 8px;border:1px solid var(--border);border-radius:8px}
+  .brand h1{margin:0;font-size:16px;letter-spacing:.01em;white-space:nowrap}
+  .tabs{display:flex;flex-wrap:wrap;gap:4px}
+  .tab{min-height:32px;padding:4px 9px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer;font:600 11.5px/1.2 system-ui,-apple-system,sans-serif;white-space:nowrap}
   .tab.active{background:var(--gold);color:#fffaf0;border-color:var(--gold)}
   body.theme-dark .tab.active{color:#15110a}
-  .actions{display:flex;align-items:center;gap:8px}
-  .icon-btn{min-height:36px;padding:6px 11px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer;font:600 12px/1.2 system-ui,sans-serif}
-  .left-rail,.right-rail{background:var(--panel);overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+  .actions{display:flex;align-items:center;gap:5px}
+  .icon-btn{min-height:32px;padding:4px 9px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer;font:600 11.5px/1.2 system-ui,sans-serif;white-space:nowrap}
+  .left-rail,.right-rail{background:var(--panel);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
   .left-rail{border-right:1px solid var(--border)}
   .right-rail{border-left:1px solid var(--border)}
-  .sec-title{font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
-  .era-btn{width:100%;text-align:left;padding:9px 11px;margin-bottom:6px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer;font:13px/1.3 Georgia,serif;display:flex;justify-content:space-between;align-items:center}
+  .sec-title{font:700 10.5px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+  .era-btn{width:100%;text-align:left;padding:8px 10px;margin-bottom:5px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer;font:12.5px/1.3 Georgia,serif;display:flex;justify-content:space-between;align-items:center;gap:6px}
   .era-btn:hover,.era-btn.active{border-color:var(--gold);background:var(--card2)}
-  .era-btn span{font:600 11px/1 system-ui,sans-serif;color:var(--faint)}
-  .canvas-wrap{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,var(--bg0),var(--bg1))}
+  .era-btn span{font:600 10.5px/1 system-ui,sans-serif;color:var(--faint);white-space:nowrap}
+  .canvas-wrap{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 42%,var(--bg1),var(--bg0))}
   svg#atlas-svg{width:100%;height:100%;display:block;cursor:grab;touch-action:none;user-select:none}
   svg#atlas-svg.grabbing{cursor:grabbing}
-  .hud-bottom{position:absolute;left:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:6px 10px;box-shadow:var(--shadow);font:600 12px/1.2 system-ui,sans-serif}
-  .hud-bottom button{min-width:30px;min-height:30px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer;font:700 14px/1 system-ui,sans-serif}
-  .search-box{width:100%;min-height:38px;padding:7px 10px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--ink);font:13.5px/1.3 system-ui,sans-serif}
-  .search-res{display:flex;flex-direction:column;gap:4px;max-height:170px;overflow-y:auto}
-  .sr-item{text-align:left;padding:6px 9px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;font:13px/1.3 Georgia,serif}
+  .hud-bottom{position:absolute;right:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:5px 9px;box-shadow:var(--shadow);font:600 11.5px/1.2 system-ui,sans-serif}
+  .hud-bottom button{min-width:28px;min-height:28px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer;font:700 14px/1 system-ui,sans-serif}
+  .search-row{display:flex;gap:5px;align-items:center}
+  .search-box{flex:1;min-width:0;min-height:36px;padding:6px 10px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--ink);font:13px/1.3 system-ui,sans-serif}
+  .outside-btn{min-height:36px;padding:0 9px;border-radius:9px;border:1px solid var(--border);background:var(--card2);color:var(--gold);cursor:pointer;font:700 11px/1.1 system-ui,sans-serif;white-space:nowrap}
+  .outside-btn.active{background:var(--gold);color:#fffaf0;border-color:var(--gold)}
+  .search-res{display:flex;flex-direction:column;gap:3px;max-height:148px;overflow-y:auto;margin-top:6px;padding-right:2px}
+  .sr-item{text-align:left;padding:5px 8px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;font:12.5px/1.25 Georgia,serif}
   .sr-item:hover{background:var(--card2);border-color:var(--border)}
-  .sr-item small{display:block;font:11px/1.2 system-ui,sans-serif;color:var(--faint)}
-  .dossier{border:1px solid var(--border);background:var(--card);border-radius:12px;padding:12px}
-  .dossier h3{margin:0 0 4px;font-size:17px}
-  .he{font-size:17px;color:var(--gold);direction:rtl;display:inline-block}
-  .badge{display:inline-block;padding:2px 7px;border-radius:999px;font:700 10.5px/1.2 system-ui,sans-serif;background:rgba(156,117,36,.14);color:var(--gold);margin-right:4px}
-  .rel-list{margin:8px 0 0;padding-left:16px;font:12.5px/1.45 system-ui,sans-serif;color:var(--soft)}
-  .rel-list button{background:none;border:none;padding:0;color:var(--gold);cursor:pointer;font:inherit;text-decoration:underline}
-  .legend{font:12px/1.45 system-ui,sans-serif;color:var(--soft);display:flex;flex-direction:column;gap:5px}
-  .leg-row{display:flex;align-items:center;gap:8px}
-  .leg-dot{width:12px;height:12px;border-radius:50%;flex:none}
-  .minimap{border:1px solid var(--border);border-radius:10px;background:var(--bg1);padding:6px}
-  .minimap svg{width:100%;height:110px;display:block}
+  .sr-item small{display:block;font:10.5px/1.2 system-ui,sans-serif;color:var(--faint)}
+  .dossier{border:1px solid var(--border);background:var(--card);border-radius:11px;padding:10px 11px}
+  .dossier h3{margin:0 0 3px;font-size:16.5px}
+  .he{font-size:16px;color:var(--gold);direction:rtl;display:inline-block;margin-right:6px}
+  .badge{display:inline-block;padding:2px 7px;border-radius:999px;font:700 10px/1.2 system-ui,sans-serif;background:rgba(156,114,33,.14);color:var(--gold);margin:0 4px 3px 0}
+  .badge.rev{background:rgba(44,107,79,.15);color:var(--accent)}
+  .badge.pend{background:rgba(158,71,54,.14);color:var(--cain)}
+  .rel-list{margin:7px 0 0;padding-left:15px;font:12px/1.45 system-ui,sans-serif;color:var(--soft)}
+  .rel-list li{margin-bottom:4px}
+  .rel-list button{background:none;border:none;padding:0;color:var(--gold);cursor:pointer;font:inherit;text-decoration:underline;font-weight:600}
+  .rel-meta{display:block;font-size:10.5px;color:var(--faint)}
+  .legend{font:11.5px/1.4 system-ui,sans-serif;color:var(--soft);display:flex;flex-direction:column;gap:4px}
+  .leg-row{display:flex;align-items:center;gap:7px}
+  .leg-dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .minimap{border:1px solid var(--border);border-radius:10px;background:var(--bg0);padding:5px}
+  .minimap svg{width:100%;height:102px;display:block}
   .sr-only-table{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
   .node-hit{cursor:pointer;outline:none}
   .node-hit:hover rect,.node-hit:focus-visible rect{stroke-width:2.6}
   .node-hit:focus:not(:focus-visible){outline:none}
-  .mobile-drawer-btn{display:none}
   @media (max-width:960px){
-    .studio{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}
+    .studio{grid-template-columns:1fr;grid-template-rows:auto auto auto;height:auto;min-height:100vh;overflow:visible}
     .left-rail{display:none}
-    .right-rail{border-left:none;border-top:1px solid var(--border);max-height:36vh}
-    .mobile-drawer-btn{display:inline-flex}
+    .canvas-wrap{height:52vh;min-height:340px}
+    .right-rail{border-left:none;border-top:1px solid var(--border);max-height:none;overflow:visible;padding:10px}
+    .minimap{display:none}
   }
 </style>
 </head>
@@ -568,7 +578,7 @@ const genealogyHtml = `<!doctype html>
       <button class="tab" data-view="dualtree" role="tab" aria-selected="false">L2 Двойное дерево</button>
     </nav>
     <div class="actions">
-      <button class="icon-btn" id="theme-btn" type="button">Ночь / Паргамент</button>
+      <button class="icon-btn" id="theme-btn" type="button">Ночь / Пергамент</button>
       <button class="icon-btn" id="reset-btn" type="button">⌂ Сброс</button>
     </div>
   </header>
@@ -580,42 +590,30 @@ const genealogyHtml = `<!doctype html>
       <button class="era-btn" data-focus="noah" data-view-jump="l0">II. Ной и 70 народов <span>Быт 6–11</span></button>
       <button class="era-btn" data-focus="abraham" data-view-jump="family">III. Семья Авраама <span>Быт 12–35</span></button>
       <button class="era-btn" data-focus="jacob" data-view-jump="tribes">IV. 12 колен Израиля <span>Быт 29–49</span></button>
-      <button class="era-btn" data-focus="david" data-view-jump="l0">V. Царство и дом Давида <span>Руф 4 · 2Цар</span></button>
+      <button class="era-btn" data-focus="david" data-view-jump="l0">V. Дом Давида <span>Руф 4 · 2Цар</span></button>
       <button class="era-btn" data-focus="jesus" data-view-jump="gospels">VI. Евангельские линии <span>Мф 1 · Лк 3</span></button>
     </div>
     <div class="dossier">
-      <p class="sec-title">О проекте (честные счётчики)</p>
-      <div style="font:12.5px/1.45 system-ui,sans-serif;color:var(--soft)">
-        <div>• Сертифицированный срез: <b>${GENEALOGY_PAYLOAD.counts.pubPersons}</b> персон / <b>${GENEALOGY_PAYLOAD.counts.pubRelations}</b> связей.</div>
-        <div>• Полный корпус TIPNR v2 (draft): <b>${GENEALOGY_PAYLOAD.counts.fullPersons}</b> персон / <b>${GENEALOGY_PAYLOAD.counts.fullEdges}</b> рёбер.</div>
-        <div>• Евангельские последовательности: Мф 1 (<b>${GENEALOGY_PAYLOAD.counts.mtOccurrences}</b>) · Лк 3 (<b>${GENEALOGY_PAYLOAD.counts.lkOccurrences}</b>).</div>
+      <p class="sec-title">Срез publishable</p>
+      <div style="font:12px/1.42 system-ui,sans-serif;color:var(--soft)">
+        <div>• В слое: <b>${GENEALOGY_COUNTS.pubPersons}</b> персон / <b>${GENEALOGY_COUNTS.pubRelations}</b> связей.</div>
+        <div>• Полный v2 (draft): <b>${GENEALOGY_COUNTS.fullPersons}</b> персон / <b>${GENEALOGY_COUNTS.fullEdges}</b> рёбер.</div>
+        <div>• Мф 1 (<b>${GENEALOGY_COUNTS.mtOccurrences}</b>) · Лк 3 (<b>${GENEALOGY_COUNTS.lkOccurrences}</b>).</div>
       </div>
     </div>
     <div class="legend">
       <p class="sec-title">Легенда связей</p>
       <div class="leg-row"><span class="leg-dot" style="background:var(--gold)"></span> Мессианский хребет</div>
-      <div class="leg-row"><span class="leg-dot" style="background:var(--mt)"></span> Линия Матфея 1 (царская / юрид.)</div>
-      <div class="leg-row"><span class="leg-dot" style="background:var(--lk)"></span> Линия Луки 3 (до Адама)</div>
-      <div class="leg-row"><span class="leg-dot" style="background:var(--accent)"></span> Колена / завет</div>
-      <div class="leg-row"><span class="leg-dot" style="background:var(--cain)"></span> Спорная / текстовая вилка</div>
+      <div class="leg-row"><span class="leg-dot" style="background:var(--mt)"></span> Линия Матфея 1</div>
+      <div class="leg-row"><span class="leg-dot" style="background:var(--lk)"></span> Линия Луки 3</div>
+      <div class="leg-row"><span class="leg-dot" style="background:var(--accent)"></span> Колена / завет (reviewed)</div>
+      <div class="leg-row"><span class="leg-dot" style="background:var(--cain)"></span> Pending / v2-draft / юрид.</div>
     </div>
   </aside>
 
   <main class="canvas-wrap">
-    <svg id="atlas-svg" viewBox="-720 -90 1440 1560" role="img" aria-label="Интерактивный атлас библейских родословий">
-      <defs>
-        <linearGradient id="gSpine" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#c9a24b"/><stop offset="50%" stop-color="#e7c675"/><stop offset="100%" stop-color="#9e7622"/>
-        </linearGradient>
-        <radialGradient id="christGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fff5cc" stop-opacity=".85"/>
-          <stop offset="50%" stop-color="#e3be66" stop-opacity=".35"/>
-          <stop offset="100%" stop-color="#e3be66" stop-opacity="0"/>
-        </radialGradient>
-        <filter id="cardDrop" x="-10%" y="-10%" width="120%" height="125%">
-          <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#302008" flood-opacity=".14"/>
-        </filter>
-      </defs>
+    <svg id="atlas-svg" viewBox="-790 -108 1580 1545" role="img" aria-label="Интерактивный атлас библейских родословий">
+      <g id="scene-defs"></g>
       <g id="scene-root"></g>
     </svg>
     <div class="hud-bottom" aria-label="Управление масштабом">
@@ -628,71 +626,62 @@ const genealogyHtml = `<!doctype html>
 
   <aside class="right-rail" aria-label="Поиск, мини-карта и карточка персоны">
     <div>
-      <p class="sec-title">Поиск по 154 персонам</p>
-      <input class="search-box" id="search-input" type="search" placeholder="Имя (Авраам, Давид, Фамарь…)" aria-label="Поиск персоны">
+      <p class="sec-title">Поиск по ${GENEALOGY_COUNTS.pubPersons} персонам</p>
+      <div class="search-row">
+        <input class="search-box" id="search-input" type="search" placeholder="Имя (Иаков, Фамарь…)" aria-label="Поиск персоны">
+        <button class="outside-btn" id="outside-filter-btn" type="button" title="Показать 11 персон вне 14 кластеров">Вне (11)</button>
+      </div>
       <div class="search-res" id="search-res"></div>
     </div>
     <div class="minimap" aria-hidden="true">
-      <svg id="mini-svg" viewBox="-720 -90 1440 1560">
-        <rect x="-720" y="-90" width="1440" height="1560" fill="none" stroke="var(--border)" stroke-width="8"/>
-        <line x1="0" y1="0" x2="0" y2="1280" stroke="var(--gold)" stroke-width="14"/>
-        <rect id="mini-vp" x="-700" y="-80" width="1400" height="1500" fill="rgba(156,117,36,.15)" stroke="var(--gold)" stroke-width="10"/>
+      <svg id="mini-svg" viewBox="-790 -108 1580 1545">
+        <g id="mini-content"></g>
+        <rect id="mini-vp" x="-790" y="-108" width="1580" height="1545" fill="rgba(156,114,33,.16)" stroke="var(--gold)" stroke-width="16"/>
       </svg>
     </div>
     <div class="dossier" id="person-dossier" aria-live="polite">
       <p class="sec-title">Карточка персоны</p>
       <h3>Выберите узел на схеме</h3>
-      <p style="margin:4px 0 0;color:var(--soft);font-size:13px">Нажмите на любую карточку (или выберите из поиска), чтобы увидеть иврит/греческий оригинал, стихи Писания и открыть L2 Двойное дерево предков и потомков.</p>
     </div>
   </aside>
 </div>
 
 <!-- Paired Semantic HTML Table for Screen Readers & Accessibility (Sharif et al. 2021) -->
 <section class="sr-only-table" aria-label="Текстовая таблица родословий">
-  <h2>Персоны сертифицированного слоя (${GENEALOGY_PAYLOAD.counts.pubPersons})</h2>
+  <h2>Персоны сертифицированного слоя (${GENEALOGY_COUNTS.pubPersons})</h2>
   <table><thead><tr><th>Имя</th><th>Ссылка</th><th>Роль</th></tr></thead>
   <tbody id="sr-table-body"></tbody></table>
 </section>
 
 <script>
-const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
+const RAW_SCENE_INPUT = ${JSON.stringify(RAW_SCENE_INPUT)};
+${RENDER_CORE_BUNDLE}
 (function(){
+  const DATA = RenderCore.normalizePublishableSceneData(RAW_SCENE_INPUT);
   const svg = document.getElementById('atlas-svg');
+  const defsGroup = document.getElementById('scene-defs');
   const root = document.getElementById('scene-root');
+  const miniSvg = document.getElementById('mini-svg');
+  const miniContent = document.getElementById('mini-content');
   const miniVp = document.getElementById('mini-vp');
   const zoomPct = document.getElementById('zoom-pct');
   const markCountEl = document.getElementById('mark-count');
   const dossierEl = document.getElementById('person-dossier');
   const searchInput = document.getElementById('search-input');
   const searchRes = document.getElementById('search-res');
+  const outsideBtn = document.getElementById('outside-filter-btn');
 
-  const byId = new Map(DATA.persons.map(p => [p.id, p]));
-  const parentsOf = new Map();
-  const childrenOf = new Map();
-  const spousesOf = new Map();
-  for (const r of DATA.relations) {
-    if (r.kind === 'parent' || r.kind === 'legal-parent') {
-      if (!parentsOf.has(r.to)) parentsOf.set(r.to, []);
-      parentsOf.get(r.to).push(r);
-      if (!childrenOf.has(r.from)) childrenOf.set(r.from, []);
-      childrenOf.get(r.from).push(r);
-    } else if (r.kind === 'spouse') {
-      if (!spousesOf.has(r.from)) spousesOf.set(r.from, []);
-      if (!spousesOf.has(r.to)) spousesOf.set(r.to, []);
-      spousesOf.get(r.from).push(r);
-      spousesOf.get(r.to).push(r);
-    }
-  }
-
-  // Populate SR table
   document.getElementById('sr-table-body').innerHTML = DATA.persons.slice(0, 80).map(p =>
-    \`<tr><td>\${p.name}</td><td>\${p.ref || ''}</td><td>\${p.role || ''}</td></tr>\`
+    \`<tr><td>\${p.name.ru}</td><td>\${p.ref || ''}</td><td>\${p.role || ''}</td></tr>\`
   ).join('');
 
   let curView = 'l0';
-  let focusPersonId = 'david--rut-4-17';
+  let focusPersonId = 'david';
+  let themeMode = 'light';
+  let outsideOnly = false;
   const openFans = new Set();
-  let baseVb = [-820, -90, 1640, 1560];
+  const fanLimits = {};
+  let baseVb = [-790, -108, 1580, 1545];
   let vb = baseVb.slice();
 
   function escHtml(s){ return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
@@ -710,38 +699,50 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
   }
 
   const TRIBE_MAP = {
-    'reuben--gen-29-32': 'reuben', 'simeon--gen-29-33': 'simeon', 'levi--gen-29-34': 'judah',
-    'judah--gen-29-35': 'judah', 'dan--gen-30-6': 'dan', 'naphtali--gen-30-8': 'naphtali',
-    'gad--gen-30-11': 'gad', 'asher--gen-30-13': 'asher', 'issachar--gen-30-18': 'issachar',
-    'zebulun--gen-30-20': 'zebulun', 'joseph--gen-30-24': 'ephraim', 'benjamin--gen-35-18': 'benjamin',
-    'israel--gen-25-26': 'judah',
+    'reuben': 'reuben', 'simeon': 'simeon', 'levi': 'judah', 'judah': 'judah',
+    'dan': 'dan', 'naphtali': 'naphtali', 'gad': 'gad', 'asher': 'asher',
+    'issachar': 'issachar', 'zebulun': 'zebulun', 'joseph': 'ephraim', 'benjamin': 'benjamin',
+    'jacob': 'judah',
   };
 
+  function renderRelEvidenceBadge(rel) {
+    const status = rel.evidence?.refsStatus || 'pending';
+    const isRev = status === 'editorially-reviewed';
+    const refs = (rel.evidence?.refs || []).slice(0, 3);
+    const kindLabel = rel.kind === 'legal-parent' ? 'legal-parent' : (rel.role || rel.kind);
+    const taCount = (rel.textualAssertions || []).length;
+    return \`<span class="badge \${isRev ? 'rev' : 'pend'}">\${escHtml(kindLabel)} · \${isRev ? 'reviewed' : 'pending'}</span>\` +
+      \`<span class="rel-meta">\${escHtml(rel.authority)}\${refs.length ? ' · refs: ' + escHtml(refs.join(', ')) : ''}\${taCount ? ' · текстовых соп.: ' + taCount : ''}</span>\`;
+  }
+
   function selectPerson(pid, switchToDual = false) {
-    const p = byId.get(pid) || DATA.persons.find(x => x.id.startsWith(pid)) || DATA.persons[0];
+    const resolved = RenderCore.resolveBoundaryPersonId(pid, DATA.publishableToV1Id, DATA.personById);
+    const p = (resolved && DATA.personById.get(resolved)) || DATA.persons[0];
     if (!p) return;
     focusPersonId = p.id;
-    const pars = (parentsOf.get(p.id) || []).map(r => ({ rel: r, person: byId.get(r.from) })).filter(x => x.person);
-    const chld = (childrenOf.get(p.id) || []).map(r => ({ rel: r, person: byId.get(r.to) })).filter(x => x.person);
-    const sps = (spousesOf.get(p.id) || []).map(r => {
+    const pars = (DATA.parentsByChild.get(p.id) || []).map(r => ({ rel: r, person: DATA.personById.get(r.from) })).filter(x => x.person);
+    const chld = (DATA.childrenByParent.get(p.id) || []).map(r => ({ rel: r, person: DATA.personById.get(r.to) })).filter(x => x.person);
+    const sps = (DATA.spousesByPerson.get(p.id) || []).map(r => {
       const oid = r.from === p.id ? r.to : r.from;
-      return { rel: r, person: byId.get(oid) };
+      return { rel: r, person: DATA.personById.get(oid) };
     }).filter(x => x.person);
+    const isOutside = DATA.outsideClusterIds.includes(p.id);
 
     dossierEl.innerHTML = \`
-      <p class="sec-title">Карточка персоны</p>
-      <h3>\${escHtml(p.name)}</h3>
-      \${p.heb ? \`<span class="he" lang="he">\${escHtml(p.heb)}</span>\` : ''}
-      \${p.greek ? \`<span style="color:var(--gold);font-size:15px">\${escHtml(p.greek)}</span>\` : ''}
-      <div style="margin:6px 0">
+      <p class="sec-title">Карточка персоны (\${escHtml(p.id)})</p>
+      <h3>\${escHtml(p.name.ru)}</h3>
+      \${p.name.he ? \`<span class="he" lang="he">\${escHtml(p.name.he)}</span>\` : ''}
+      \${p.name.greek ? \`<span style="color:var(--gold);font-size:14px">\${escHtml(p.name.greek)}</span>\` : ''}
+      <div style="margin:5px 0">
         \${p.ref ? \`<span class="badge">\${escHtml(p.ref)}</span>\` : ''}
         \${p.era ? \`<span class="badge">\${escHtml(p.era)}</span>\` : ''}
+        \${isOutside ? '<span class="badge pend">вне 14 кластеров</span>' : ''}
       </div>
-      \${p.mean ? \`<p style="margin:6px 0;font-size:13px"><b>Имя:</b> \${escHtml(p.mean)}</p>\` : ''}
-      \${p.sig ? \`<p style="margin:6px 0;font-size:12.5px;color:var(--soft)">\${escHtml(p.sig)}</p>\` : ''}
-      \${pars.length ? \`<ul class="rel-list"><b>Родители:</b> \${pars.map(x => \`<li><button data-pick="\${escHtml(x.person.id)}">\${escHtml(x.person.name)}</button> (\${x.rel.kind === 'legal-parent' ? 'юрид.' : (x.rel.role === 'mother' ? 'мать' : 'отец')})</li>\`).join('')}</ul>\` : ''}
-      \${sps.length ? \`<ul class="rel-list"><b>Супруги:</b> \${sps.map(x => \`<li><button data-pick="\${escHtml(x.person.id)}">\${escHtml(x.person.name)}</button></li>\`).join('')}</ul>\` : ''}
-      \${chld.length ? \`<ul class="rel-list"><b>Дети (\${chld.length}):</b> \${chld.slice(0,8).map(x => \`<li><button data-pick="\${escHtml(x.person.id)}">\${escHtml(x.person.name)}</button></li>\`).join('')}</ul>\` : ''}
+      \${p.meaningRu ? \`<p style="margin:5px 0;font-size:12.5px"><b>Имя:</b> \${escHtml(p.meaningRu)}</p>\` : ''}
+      \${p.significance ? \`<p style="margin:5px 0;font-size:12px;color:var(--soft)">\${escHtml(p.significance)}</p>\` : ''}
+      \${pars.length ? \`<ul class="rel-list"><b>Родители (\${pars.length}):</b> \${pars.map(x => \`<li><button data-pick="\${escHtml(x.person.id)}">\${escHtml(x.person.name.ru)}</button> \${renderRelEvidenceBadge(x.rel)}</li>\`).join('')}</ul>\` : ''}
+      \${sps.length ? \`<ul class="rel-list"><b>Супруги (\${sps.length}):</b> \${sps.map(x => \`<li><button data-pick="\${escHtml(x.person.id)}">\${escHtml(x.person.name.ru)}</button> \${renderRelEvidenceBadge(x.rel)}</li>\`).join('')}</ul>\` : ''}
+      \${chld.length ? \`<ul class="rel-list"><b>Дети (\${chld.length}, все):</b> \${chld.map(x => \`<li><button data-pick="\${escHtml(x.person.id)}">\${escHtml(x.person.name.ru)}</button> \${renderRelEvidenceBadge(x.rel)}</li>\`).join('')}</ul>\` : ''}
       \${TRIBE_MAP[p.id] ? \`<a class="tab active" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="./cartography-atlas.html#route=shvatim&tribe=\${TRIBE_MAP[p.id]}">Удел колена на карте (Shvatim) →</a>\` : ''}
       <button class="tab" style="margin-top:8px;width:100%" id="open-dual-btn" type="button">Открыть L2 Двойное дерево →</button>
     \`;
@@ -754,269 +755,18 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
     }
   }
 
-  function cardSvg({ x, y, w, h, title, sub, ref, pid, stroke = 'var(--gold)', hero = false, vtName = '', unadmitted = false }) {
-    const dash = unadmitted ? ' stroke-dasharray="5 3"' : '';
-    const vtStyle = vtName ? \` style="view-transition-name:\${vtName}"\` : '';
-    const subLine = unadmitted ? \`\${sub ? sub + ' · ' : ''}v2-draft\` : sub;
-    return \`<g class="node-hit" tabindex="0" role="button" data-pid="\${escHtml(pid || '')}"\${vtStyle} aria-label="\${escHtml(title)}">
-      \${hero ? \`<ellipse cx="\${x + w/2}" cy="\${y + h/2}" rx="\${w*0.8}" ry="\${h*1.3}" fill="url(#christGlow)"/>\` : ''}
-      <rect x="\${x}" y="\${y}" width="\${w}" height="\${h}" rx="\${hero?16:11}" fill="var(--card)" stroke="\${stroke}" stroke-width="\${hero?2.4:1.4}"\${dash} filter="url(#cardDrop)"/>
-      \${hero ? \`<rect x="\${x+4}" y="\${y+4}" width="\${w-8}" height="\${h-8}" rx="12" fill="none" stroke="var(--gold)" stroke-width="0.9"/>\` : ''}
-      <text x="\${x + w/2}" y="\${y + (subLine ? h*0.44 : h*0.56)}" text-anchor="middle" font-size="\${hero?18:14}" font-weight="bold" fill="var(--ink)">\${escHtml(title)}</text>
-      \${subLine ? \`<text x="\${x + w/2}" y="\${y + h*0.76}" text-anchor="middle" font-size="10.5" fill="\${unadmitted ? 'var(--cain)' : 'var(--soft)'}" font-style="italic">\${escHtml(subLine)}\${ref ? ' · ' + escHtml(ref) : ''}</text>\` : ''}
-    </g>\`;
-  }
-
-  function renderL0() {
-    baseVb = [-820, -90, 1640, 1560];
-    const spine = [
-      { id: 'adam--gen-2-19', y: 40, name: 'Адам', sub: 'образ Божий', ref: 'Быт 2:19' },
-      { id: 'noah--gen-5-29', y: 190, name: 'Ной', sub: 'потоп и завет', ref: 'Быт 6–9' },
-      { id: 'abraham--gen-11-26', y: 360, name: 'Авраам', sub: 'отец верующих', ref: 'Быт 12:1–4', vtName: 'vt-anchor-abraham' },
-      { id: 'isaac--gen-17-19', y: 510, name: 'Исаак', sub: 'сын обетования', ref: 'Быт 21:1–7' },
-      { id: 'israel--gen-25-26', y: 670, name: 'Иаков (Израиль)', sub: 'патриарх 12 колен', ref: 'Быт 35:10', w: 250, vtName: 'vt-anchor-jacob' },
-      { id: 'judah--gen-29-35', y: 820, name: 'Иуда', sub: 'царское колено', ref: 'Быт 49:10', vtName: 'vt-anchor-judah' },
-      { id: 'david--rut-4-17', y: 970, name: 'Давид', sub: 'царь Израиля', ref: '2Цар 7:16', vtName: 'vt-anchor-david' },
-      { id: 'solomon--2sa-5-14', y: 1110, name: 'Соломон', sub: 'строитель Храма', ref: '3Цар 6' },
-      { id: 'jesus--isa-7-14', y: 1270, name: 'Иисус Христос', sub: 'Мессия, Сын Давидов', ref: 'Мф 1:1', hero: true, w: 260, vtName: 'vt-anchor-jesus' },
-    ];
-    const cc = DATA.clusterCounts;
-    const cf = DATA.clusterFans || {};
-    const clusters = [
-      { key: 'antediluvian-patriarchs', x: -490, y: 20, title: 'Допотопные патриархи', sub: \`→ \${cc['antediluvian-patriarchs'] ?? 25} в v2 · \${cf['antediluvian-patriarchs']?.admittedCount ?? 14} pub\`, ay: 40, col: 'var(--accent)', jump: 'dualtree', pid: 'enoch--gen-5-18' },
-      { key: 'nations-of-noah', x: 490, y: 140, title: 'Народы от Ноя (Быт 10)', sub: \`→ \${cc['nations-of-noah'] ?? 63} в v2 · \${cf['nations-of-noah']?.admittedCount ?? 25} pub\`, ay: 190, col: 'var(--lk)', jump: 'dualtree', pid: 'noah--gen-5-29' },
-      { key: 'abraham-descendants', x: -490, y: 340, title: 'Семья Авраама (REF09)', sub: \`→ \${cc['abraham-descendants'] ?? 764} в v2 · \${cf['abraham-descendants']?.admittedCount ?? 102} pub\`, ay: 360, col: 'var(--gold)', jump: 'family' },
-      { key: 'ishmaelites', x: 490, y: 330, title: 'Измаильтяне', sub: '→ 19 в v2 · 0 в publishable', ay: 360, col: '#c08a3e', jump: '', disabled: true },
-      { key: 'esau-edom', x: 490, y: 500, title: 'Исав / Едом', sub: \`→ \${cc['esau-edom'] ?? 17} в v2 · \${cf['esau-edom']?.admittedCount ?? 1} pub\`, ay: 510, col: 'var(--cain)', jump: 'family' },
-      { key: 'tribes-12', x: -490, y: 650, title: '12 колен Израиля (REF06)', sub: 'Радиальное колесо →', ay: 670, col: 'var(--accent)', jump: 'tribes' },
-      { key: 'levites', x: 490, y: 690, title: 'Левиты и священники', sub: \`→ \${cc['levites'] ?? 266} в v2 · \${cf['levites']?.admittedCount ?? 10} pub\`, ay: 670, col: 'var(--priest)', jump: 'tribes' },
-      { key: 'house-of-david', x: 490, y: 950, title: 'Дом Давида', sub: \`→ \${cc['house-of-david'] ?? 173} в v2 · \${cf['house-of-david']?.admittedCount ?? 70} pub\`, ay: 970, col: 'var(--priest)', jump: 'dualtree', pid: 'david--rut-4-17' },
-      { key: 'matthew-1', x: -490, y: 1090, title: 'Евангелие от Матфея 1', sub: \`\${DATA.counts.mtOccurrences} шага · царская линия\`, ay: 1110, col: 'var(--mt)', jump: 'gospels' },
-      { key: 'luke-3', x: 490, y: 1140, title: 'Евангелие от Луки 3', sub: \`\${DATA.counts.lkOccurrences} шагов · до Адама\`, ay: 1270, col: 'var(--lk)', jump: 'gospels' },
-    ];
-    let out = \`<text x="0" y="-36" text-anchor="middle" font-size="28" font-weight="bold" fill="var(--ink)">Библейский атлас родословий</text>
-      <text x="0" y="-12" text-anchor="middle" font-size="13.5" fill="var(--gold)" font-style="italic">Макро-панорама L0 (REF04) · [Веер] раскрывает реальных персон кластера на месте без сдвига хребта</text>
-      <line x1="0" y1="60" x2="0" y2="1270" stroke="url(#gSpine)" stroke-width="5" stroke-linecap="round"/>\`;
-    for (const c of clusters) {
-      const sx = c.x < 0 ? c.x + 125 : c.x - 125;
-      const outerX = c.x < 0 ? c.x - 125 : c.x + 125;
-      const dir = c.x < 0 ? -1 : 1;
-      const mx = sx * 0.5;
-      const dash = c.disabled ? ' stroke-dasharray="5 3"' : '';
-      const cls = c.disabled ? '' : ' class="node-hit" tabindex="0" role="button"';
-      const fanInfo = cf[c.key] || { admittedCount: 0, sample: [] };
-      const isExpanded = openFans.has(c.key) && fanInfo.sample.length > 0;
-      out += \`<path d="M0,\${c.ay} C\${mx},\${c.ay} \${mx},\${c.y+28} \${sx},\${c.y+28}" fill="none" stroke="\${c.col}" stroke-width="2" stroke-dasharray="5 5" opacity="\${c.disabled ? '.45' : '.75'}"/>\`;
-      // Real data-driven fan indicator dots (when collapsed) or expanded clickable member pills (Elmqvist & Fekete 2010 unbalanced drill-down)
-      if (fanInfo.sample.length > 0 && !isExpanded) {
-        const nDots = fanInfo.sample.length;
-        for (let di = 0; di < nDots; di++) {
-          const ang = ((di / Math.max(1, nDots - 1)) - 0.5) * 1.15;
-          const dx = outerX + dir * Math.cos(ang) * 26;
-          const dy = c.y + 28 + Math.sin(ang) * 24;
-          out += \`<line x1="\${outerX}" y1="\${c.y+28}" x2="\${dx.toFixed(1)}" y2="\${dy.toFixed(1)}" stroke="\${c.col}" stroke-width="1" opacity=".45"/>
-            <circle cx="\${dx.toFixed(1)}" cy="\${dy.toFixed(1)}" r="3.1" fill="\${c.col}" opacity=".78"/>\`;
-        }
-      } else if (isExpanded) {
-        const nPills = fanInfo.sample.length;
-        fanInfo.sample.forEach((m, mi) => {
-          const t = nPills === 1 ? 0 : (mi / (nPills - 1)) - 0.5;
-          const px = outerX + dir * (115 + Math.cos(t * 1.2) * 25);
-          const py = c.y + 28 + t * Math.min(180, nPills * 23);
-          const pillX = dir < 0 ? px - 92 : px;
-          out += \`<path d="M\${outerX},\${c.y+28} C\${outerX + dir*55},\${c.y+28} \${px - dir*40},\${py.toFixed(1)} \${px.toFixed(1)},\${py.toFixed(1)}" fill="none" stroke="\${c.col}" stroke-width="1.4" opacity=".75"/>
-            <g class="node-hit fan-member" data-fan-member="\${escHtml(c.key)}" data-pid="\${escHtml(m.id)}" tabindex="0" role="button" aria-label="\${escHtml(m.name)}">
-              <rect x="\${pillX.toFixed(1)}" y="\${(py-10).toFixed(1)}" width="92" height="20" rx="10" fill="var(--card)" stroke="\${c.col}" stroke-width="1.2"/>
-              <text x="\${(pillX+46).toFixed(1)}" y="\${(py+3.5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="bold" fill="var(--ink)">\${escHtml(m.name.slice(0,13))}</text>
-            </g>\`;
-        });
-      }
-      out += \`<g\${cls} data-jump="\${c.jump}" data-pid="\${escHtml(c.pid || '')}">
-        <rect x="\${c.x - 125}" y="\${c.y}" width="250" height="56" rx="12" fill="var(--card)" stroke="\${c.col}" stroke-width="1.6"\${dash} filter="url(#cardDrop)"/>
-        <text x="\${c.x}" y="\${c.y + 24}" text-anchor="middle" font-size="13.5" font-weight="bold" fill="var(--ink)">\${escHtml(c.title)}</text>
-        <text x="\${c.x}" y="\${c.y + 43}" text-anchor="middle" font-size="11" fill="\${c.disabled ? 'var(--cain)' : 'var(--gold)'}" font-style="italic">\${escHtml(c.sub)}</text>
-      </g>\`;
-      if (fanInfo.sample.length > 0) {
-        const bx = c.x < 0 ? c.x - 118 : c.x + 56;
-        out += \`<g class="node-hit fan-toggle" data-fan-toggle="\${escHtml(c.key)}" tabindex="0" role="button" aria-expanded="\${isExpanded}">
-          <rect x="\${bx}" y="\${c.y - 12}" width="66" height="19" rx="9.5" fill="\${isExpanded ? 'var(--gold)' : 'var(--card2)'}" stroke="\${c.col}" stroke-width="1.2"/>
-          <text x="\${bx + 33}" y="\${c.y + 1}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="\${isExpanded ? '#fffaf0' : 'var(--ink)'}">\${isExpanded ? 'Свернуть' : 'Веер +' + fanInfo.admittedCount}</text>
-        </g>\`;
-      }
-    }
-    for (const s of spine) {
-      const w = s.w || 210, h = s.hero ? 70 : 56;
-      out += \`<g class="l0-spine-card" data-spine-id="\${s.id}">\${cardSvg({ x: -w/2, y: s.y - h/2, w, h, title: s.name, sub: s.sub, ref: s.ref, pid: s.id, hero: s.hero, vtName: s.vtName || '' })}</g>\`;
-    }
-    return out;
-  }
-
-  function renderTribes() {
-    baseVb = [-560, -440, 1120, 880];
-    const sons = [
-      { n: 1, name: 'Рувим', mom: 'Лия', col: '#7d8a4e', ref: 'Быт 29:32', pid: 'reuben--gen-29-32', momAdmitted: true },
-      { n: 2, name: 'Симеон', mom: 'Лия', col: '#7d8a4e', ref: 'Быт 29:33', pid: 'simeon--gen-29-33', momAdmitted: true },
-      { n: 3, name: 'Левий', mom: 'Лия', col: '#7d8a4e', ref: 'Быт 29:34', badge: 'священство', accent: 'var(--priest)', pid: 'levi--gen-29-34', momAdmitted: true },
-      { n: 4, name: 'Иуда', mom: 'Лия', col: '#7d8a4e', ref: 'Быт 29:35', badge: '→ Мессия (reviewed)', accent: 'var(--gold)', pid: 'judah--gen-29-35', momAdmitted: true, vtName: 'vt-anchor-judah' },
-      { n: 5, name: 'Дан', mom: 'pending', col: '#5f8fa0', ref: 'Быт 30:6', pid: 'dan--gen-30-6', momAdmitted: false },
-      { n: 6, name: 'Неффалим', mom: 'pending', col: '#5f8fa0', ref: 'Быт 30:8', pid: 'naphtali--gen-30-8', momAdmitted: false },
-      { n: 7, name: 'Гад', mom: 'pending', col: '#ab7a50', ref: 'Быт 30:11', pid: 'gad--gen-30-11', momAdmitted: false },
-      { n: 8, name: 'Асир', mom: 'pending', col: '#ab7a50', ref: 'Быт 30:13', pid: 'asher--gen-30-13', momAdmitted: false },
-      { n: 9, name: 'Иссахар', mom: 'Лия', col: '#7d8a4e', ref: 'Быт 30:18', pid: 'issachar--gen-30-18', momAdmitted: true },
-      { n: 10, name: 'Завулон', mom: 'Лия', col: '#7d8a4e', ref: 'Быт 30:20', pid: 'zebulun--gen-30-20', momAdmitted: true },
-      { n: 11, name: 'Иосиф', mom: 'Рахиль', col: '#9a6a8f', ref: 'Быт 30:24', pid: 'joseph--gen-30-24', momAdmitted: true },
-      { n: 12, name: 'Вениамин', mom: 'Рахиль', col: '#9a6a8f', ref: 'Быт 35:18', pid: 'benjamin--gen-35-18', momAdmitted: true },
-    ];
-    const R = 290;
-    let out = \`<text x="0" y="-385" text-anchor="middle" font-size="26" font-weight="bold" fill="var(--ink)">12 колен Израиля (REF06)</text>
-      <text x="0" y="-360" text-anchor="middle" font-size="13" fill="var(--gold)" font-style="italic">8/12 матерей в publishable (Лия, Рахиль) · у 4 сыновей наложниц связь помечена как pending</text>
-      <circle cx="0" cy="0" r="\${R}" fill="none" stroke="var(--gold)" stroke-width="1" stroke-dasharray="2 6" opacity=".45"/>\`;
-    sons.forEach((s, i) => {
-      const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 12;
-      const cx = Math.cos(ang) * R, cy = Math.sin(ang) * R;
-      const stroke = s.accent || 'var(--accent)';
-      const dash = s.momAdmitted ? '' : ' stroke-dasharray="4 3"';
-      out += \`<line x1="0" y1="0" x2="\${cx.toFixed(1)}" y2="\${cy.toFixed(1)}" stroke="\${stroke}" stroke-width="\${s.accent ? 2.6 : 1.5}"\${dash} opacity=".65"/>\`;
-      const x = cx - 72, y = cy - 28;
-      const vtAttr = s.vtName ? \` style="view-transition-name:\${s.vtName}"\` : '';
-      out += \`<g class="node-hit" data-pid="\${s.pid}"\${vtAttr} tabindex="0" role="button">
-        <rect x="\${x.toFixed(1)}" y="\${y.toFixed(1)}" width="144" height="56" rx="11" fill="var(--card)" stroke="\${stroke}" stroke-width="\${s.accent?2.2:1.3}"\${dash} filter="url(#cardDrop)"/>
-        <circle cx="\${(x+14).toFixed(1)}" cy="\${(y+14).toFixed(1)}" r="9.5" fill="\${stroke}"/>
-        <text x="\${(x+14).toFixed(1)}" y="\${(y+18).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">\${s.n}</text>
-        <text x="\${(cx+8).toFixed(1)}" y="\${(cy-2).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--ink)">\${s.name}</text>
-        <circle cx="\${(x+22).toFixed(1)}" cy="\${(cy+13).toFixed(1)}" r="3.5" fill="\${s.momAdmitted ? s.col : 'none'}" stroke="\${s.col}" stroke-width="1.3"/>
-        <text x="\${(x+30).toFixed(1)}" y="\${(cy+16.5).toFixed(1)}" font-size="9.5" fill="\${s.momAdmitted ? 'var(--soft)' : 'var(--cain)'}">\${s.mom} · \${s.ref}</text>
-        \${s.badge ? \`<text x="\${cx.toFixed(1)}" y="\${(y+70).toFixed(1)}" text-anchor="middle" font-size="11" font-style="italic" fill="\${stroke}">\${s.badge}</text>\` : ''}
-      </g>\`;
-    });
-    out += cardSvg({ x: -110, y: -36, w: 220, h: 72, title: 'Иаков (Израиль)', sub: 'патриарх завета', ref: 'Быт 35:10', pid: 'israel--gen-25-26', hero: true, vtName: 'vt-anchor-jacob' });
-    out += \`<a href="./cartography-atlas.html#route=shvatim&tribe=judah" class="carto-jump-link">
-      <rect x="-185" y="365" width="370" height="34" rx="17" fill="var(--gold)"/>
-      <text x="0" y="386" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fffaf0" style="font-family:system-ui,sans-serif">Открыть карту уделов 12 колен (Shvatim) →</text>
-    </a>\`;
-    return out;
-  }
-
-  function renderFamilyAbraham() {
-    baseVb = [-580, -70, 1160, 820];
-    let out = \`<text x="0" y="-28" text-anchor="middle" font-size="25" font-weight="bold" fill="var(--ink)">Семья Авраама (REF09 · честный срез)</text>
-      <text x="0" y="-5" text-anchor="middle" font-size="13" fill="var(--gold)" font-style="italic">Пунктиром обозначены фигуры и группы, ещё не допущенные в publishable (v2-draft)</text>\`;
-    // Connectors
-    out += \`<path d="M-90,78 L90,78 M0,78 L0,210" fill="none" stroke="var(--gold)" stroke-width="2" opacity=".7"/>
-      <path d="M-180,78 C-340,130 -340,170 -340,210 M180,78 C335,130 335,170 335,210" fill="none" stroke="var(--cain)" stroke-width="1.6" stroke-dasharray="5 4" opacity=".7"/>
-      <path d="M-90,238 L90,238 M0,238 L0,360" fill="none" stroke="var(--gold)" stroke-width="2" opacity=".7"/>
-      <path d="M0,360 L-220,360 M0,360 L220,360 M-220,388 L-220,475 M220,388 L220,475" fill="none" stroke="var(--accent)" stroke-width="1.8" opacity=".75"/>
-      <path d="M-70,388 L-70,475 M70,388 L70,475" fill="none" stroke="var(--cain)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/>\`;
-    out += cardSvg({ x: -240, y: 48, w: 170, h: 58, title: 'Авраам', sub: 'патриарх', ref: 'Быт 12', pid: 'abraham--gen-11-26', hero: true, vtName: 'vt-anchor-abraham' });
-    out += cardSvg({ x: 70, y: 48, w: 150, h: 58, title: 'Сарра', sub: 'жена завета', ref: 'Быт 17:15', pid: 'sarah--gen-11-29' });
-    out += cardSvg({ x: -435, y: 210, w: 185, h: 54, title: 'Агарь → Измаил', sub: '12 князей', ref: 'Быт 16', pid: '', stroke: '#c08a3e', unadmitted: true });
-    out += cardSvg({ x: 250, y: 210, w: 185, h: 54, title: 'Хеттура → сыновья', sub: 'Мадиам', ref: 'Быт 25:1', pid: '', stroke: '#8a775b', unadmitted: true });
-    out += cardSvg({ x: -225, y: 210, w: 160, h: 58, title: 'Исаак', sub: 'сын обетования', ref: 'Быт 21', pid: 'isaac--gen-17-19' });
-    out += cardSvg({ x: 45, y: 210, w: 155, h: 58, title: 'Ревекка', sub: 'жена Исаака', ref: 'Быт 24', pid: 'rebekah--gen-22-23' });
-    out += cardSvg({ x: -95, y: 330, w: 190, h: 58, title: 'Иаков (Израиль)', sub: '2 жены pub · 2 draft', ref: 'Быт 29–35', pid: 'israel--gen-25-26', hero: true, vtName: 'vt-anchor-jacob' });
-    const groups = [
-      { x: -330, w: 210, mom: 'Лия (publishable)', col: '#7d8a4e', draft: false, kids: ['Рувим','Симеон','Левий','Иуда','Иссахар','Завулон','Дина (v2-draft)'] },
-      { x: -105, w: 140, mom: 'Валла (v2-draft)', col: '#5f8fa0', draft: true, kids: ['Дан','Неффалим'] },
-      { x: 45, w: 140, mom: 'Зелфа (v2-draft)', col: '#ab7a50', draft: true, kids: ['Гад','Асир'] },
-      { x: 195, w: 165, mom: 'Рахиль (publishable)', col: '#9a6a8f', draft: false, kids: ['Иосиф','Вениамин'] },
-    ];
-    for (const g of groups) {
-      const dash = g.draft ? ' stroke-dasharray="5 3"' : '';
-      out += \`<rect x="\${g.x}" y="475" width="\${g.w}" height="\${42 + g.kids.length*24}" rx="12" fill="var(--card)" stroke="\${g.col}" stroke-width="1.8"\${dash} filter="url(#cardDrop)"/>
-        <text x="\${g.x + g.w/2}" y="500" text-anchor="middle" font-size="13" font-weight="bold" fill="\${g.col}">\${g.mom}</text>\`;
-      g.kids.forEach((k, idx) => {
-        const isDraftKid = k.includes('v2-draft');
-        out += \`<text x="\${g.x + g.w/2}" y="\${526 + idx*24}" text-anchor="middle" font-size="12" fill="\${isDraftKid ? 'var(--cain)' : 'var(--ink)'}">\${k}</text>\`;
-      });
-    }
-    return out;
-  }
-
-  function renderGospels() {
-    baseVb = [-520, -70, 1040, 845];
-    const mt = DATA.matthew;
-    const lkAsc = [...DATA.luke].reverse(); // Adam (top) -> Jesus (bottom)
-    const lkSharedIdx = new Map();
-    lkAsc.forEach((o, i) => { if (o.personId) lkSharedIdx.set(o.personId, i); });
-    const sharedSet = new Set(mt.filter(m => m.personId && lkSharedIdx.has(m.personId)).map(m => m.personId));
-
-    // Structured comparative milestones (TimeNet alignment over Matthew 42 vs Luke 76)
-    const rows = [
-      { mLabel: '— (до Авраама не приводится)', mId: '', lLabel: 'Адам → … → Фарра (20 шагов · Быт 5/11)', lId: 'adam--gen-2-19', bridge: 'luke-only' },
-      { mLabel: '1. Авраам → Исаак → Иаков → Иуда', mId: 'abraham--gen-11-26', lLabel: 'Авраам → Исаак → Иаков → Иуда', lId: 'abraham--gen-11-26', bridge: 'shared', tag: '14 общих якорей' },
-      { mLabel: 'Фарес → … → Вооз → Овид → Иессей', mId: 'perez--gen-38-29', lLabel: 'Фарес → … → Вооз → Овид → Иессей', lId: 'perez--gen-38-29', bridge: 'shared' },
-      { mLabel: '14. Давид (царь)', mId: 'david--rut-4-17', lLabel: 'Давид (царь)', lId: 'david--rut-4-17', bridge: 'shared', hero: true },
-      { mLabel: '15. Соломон → цари Иудеи (14 имён)', mId: 'solomon--2sa-5-14', lLabel: 'Нафан → потомки вне трона (20 имён)', lId: 'nathan--2sa-5-14', bridge: 'fork', tag: 'ветвление от Давида' },
-      { mLabel: 'Иехония → Салафииль → Зоровавель (Мф)', mId: 'shealtiel--1ch-3-17', lLabel: 'Нирий → Салафииль → Зоровавель (Лк)', lId: '', bridge: 'homonym', tag: 'не склеено (омонимы)' },
-      { mLabel: 'Авиуд → … → Елеазар → Матфан (9 имён)', mId: 'matthan--mat-1-15', lLabel: 'Риса → … → Мелхий → Матфат (17 имён)', lId: '', bridge: 'fork' },
-      { mLabel: '40. Иаков (отец Иосифа)', mId: 'jacob--mat-1-15', lLabel: 'Илий (no-publishable-relation)', lId: 'heli--luk-3-23', bridge: 'cain', tag: 'текстовая развилка (Лк 3:23)' },
-      { mLabel: '41. Иосиф (legal-parent)', mId: 'joseph--mat-1-16', lLabel: 'Иосиф («как думали»)', lId: 'joseph--mat-1-16', bridge: 'shared' },
-      { mLabel: '42. Иисус Христос (Мессия)', mId: 'jesus--isa-7-14', lLabel: 'Иисус Христос', lId: 'jesus--isa-7-14', bridge: 'shared', hero: true },
-    ];
-    let out = \`<text x="0" y="-28" text-anchor="middle" font-size="24" font-weight="bold" fill="var(--ink)">Синхронизация Мф 1 (\${mt.length}) и Лк 3 (\${lkAsc.length})</text>
-      <text x="0" y="-4" text-anchor="middle" font-size="12.5" fill="var(--gold)" font-style="italic">\${sharedSet.size} общих ID (Авраам…Давид, Иосиф, Иисус) · 2 текстовые развилки без автосклейки (Илий, Каинан Лк 3:36)</text>
-      <text x="-270" y="32" text-anchor="middle" font-size="15" font-weight="bold" fill="var(--mt)">Матфей 1:1–17 (\${mt.length} шагов)</text>
-      <text x="270" y="32" text-anchor="middle" font-size="15" font-weight="bold" fill="var(--lk)">Лука 3:23–38 (\${lkAsc.length} шагов)</text>\`;
-    rows.forEach((rw, idx) => {
-      const y = 52 + idx * 60;
-      if (rw.bridge === 'shared') {
-        out += \`<path d="M-110,\${y+24} C-40,\${y+24} 40,\${y+24} 110,\${y+24}" fill="none" stroke="var(--gold)" stroke-width="\${rw.hero?3:2}" opacity=".85"/>\`;
-      } else if (rw.bridge === 'cain' || rw.bridge === 'homonym') {
-        out += \`<path d="M-110,\${y+24} C-40,\${y+24} 40,\${y+24} 110,\${y+24}" fill="none" stroke="var(--cain)" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8"/>\`;
-      }
-      if (rw.tag) {
-        out += \`<rect x="-94" y="\${y+12}" width="188" height="22" rx="11" fill="var(--card2)" stroke="\${rw.bridge==='shared'?'var(--gold)':'var(--cain)'}" stroke-width="1"/>
-          <text x="0" y="\${y+26.5}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="\${rw.bridge==='shared'?'var(--gold)':'var(--cain)'}">\${escHtml(rw.tag)}</text>\`;
-      }
-      out += cardSvg({ x: -430, y, w: 320, h: 46, title: rw.mLabel, sub: rw.mId ? 'Матфей 1' : '', pid: rw.mId, stroke: 'var(--mt)', hero: rw.hero });
-      out += cardSvg({ x: 110, y, w: 320, h: 46, title: rw.lLabel, sub: rw.lId ? 'Лука 3' : 'без ID в Мф', pid: rw.lId, stroke: rw.bridge==='cain' ? 'var(--cain)' : 'var(--lk)', hero: rw.hero, unadmitted: rw.bridge==='cain' });
-    });
-    out += \`<rect x="-430" y="655" width="860" height="30" rx="10" fill="var(--card2)" stroke="var(--cain)" stroke-width="1" stroke-dasharray="4 3"/>
-      <text x="0" y="674" text-anchor="middle" font-size="11.5" fill="var(--cain)">Текстовые утверждения без пары в publishable (2/116): Лк 3:23 (Иосиф ↔ Илий) и Лк 3:36 (Сала ↔ Каинан LXX)</text>\`;
-    return out;
-  }
-
-  function renderDualTree() {
-    baseVb = [-540, -140, 1080, 760];
-    const center = byId.get(focusPersonId) || DATA.persons[0];
-    const pars = (parentsOf.get(center.id) || []).map(r => byId.get(r.from)).filter(Boolean);
-    const gpars = pars.flatMap(p => (parentsOf.get(p.id) || []).map(r => byId.get(r.from)).filter(Boolean)).slice(0, 6);
-    const chld = (childrenOf.get(center.id) || []).map(r => byId.get(r.to)).filter(Boolean).slice(0, 8);
-    const sps = (spousesOf.get(center.id) || []).map(r => byId.get(r.from === center.id ? r.to : r.from)).filter(Boolean);
-
-    let out = \`<text x="0" y="-96" text-anchor="middle" font-size="24" font-weight="bold" fill="var(--ink)">L2 Двойное дерево (McGuffin &amp; Balakrishnan 2005)</text>
-      <text x="0" y="-72" text-anchor="middle" font-size="12.5" fill="var(--gold)" font-style="italic">A(x) предки сверху · D(x) потомки снизу · выберите любой узел для смены фокуса</text>\`;
-
-    const placeRow = (arr, y, stroke) => {
-      const gap = Math.min(185, 960 / Math.max(1, arr.length));
-      const startX = -((arr.length - 1) * gap) / 2;
-      return arr.map((p, i) => ({ p, x: startX + i * gap, y, stroke }));
-    };
-    const gpNodes = placeRow(gpars, 20, 'var(--lk)');
-    const pNodes = placeRow(pars, 145, 'var(--gold)');
-    const cNodes = placeRow(chld, 405, 'var(--accent)');
-    for (const n of pNodes) out += \`<line x1="\${n.x}" y1="\${n.y+26}" x2="0" y2="275" stroke="var(--gold)" stroke-width="2" opacity=".7"/>\`;
-    for (const n of cNodes) out += \`<line x1="0" y1="315" x2="\${n.x}" y2="\${n.y}" stroke="var(--accent)" stroke-width="1.8" opacity=".7"/>\`;
-    for (const n of gpNodes) out += \`<line x1="\${n.x}" y1="\${n.y+24}" x2="0" y2="145" stroke="var(--lk)" stroke-width="1.3" stroke-dasharray="4 4" opacity=".55"/>\`;
-
-    for (const n of [...gpNodes, ...pNodes, ...cNodes]) {
-      out += cardSvg({ x: n.x - 76, y: n.y, w: 152, h: 48, title: n.p.name, sub: n.p.ref || '', pid: n.p.id, stroke: n.stroke });
-    }
-    sps.forEach((sp, i) => {
-      const sx = 170 + i * 165;
-      out += \`<line x1="115" y1="295" x2="\${sx}" y2="295" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 3"/>\`;
-      out += cardSvg({ x: sx, y: 270, w: 145, h: 50, title: sp.name, sub: 'супруг(а)', pid: sp.id, stroke: 'var(--cain)' });
-    });
-    out += cardSvg({ x: -115, y: 262, w: 230, h: 66, title: center.name, sub: center.ref || 'фокус', pid: center.id, hero: true });
-    return out;
-  }
-
   function render() {
-    if (curView === 'l0') root.innerHTML = renderL0();
-    else if (curView === 'tribes') root.innerHTML = renderTribes();
-    else if (curView === 'family') root.innerHTML = renderFamilyAbraham();
-    else if (curView === 'gospels') root.innerHTML = renderGospels();
-    else root.innerHTML = renderDualTree();
+    const tokens = RenderCore.getSceneThemeTokens(themeMode);
+    const scene = RenderCore.buildGenealogyScene(
+      DATA,
+      { view: curView, focusPersonId, expandedFans: openFans, fanLimits, mode: themeMode },
+      tokens,
+    );
+    baseVb = scene.viewBox.slice();
+    defsGroup.innerHTML = RenderCore.renderSceneDefs(tokens);
+    root.innerHTML = RenderCore.renderSceneBodyMarkup(scene, tokens);
+    miniSvg.setAttribute('viewBox', baseVb.join(' '));
+    miniContent.innerHTML = RenderCore.buildMinimapContent(scene, tokens);
 
     vb = baseVb.slice();
     applyVb();
@@ -1024,19 +774,28 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
 
     root.querySelectorAll('.node-hit').forEach(el => {
       const act = () => {
-        if (el.dataset.fanToggle) {
-          const fk = el.dataset.fanToggle;
-          if (openFans.has(fk)) openFans.delete(fk);
-          else openFans.add(fk);
+        const action = el.dataset.action;
+        const cid = el.dataset.clusterId;
+        const pid = el.dataset.personId;
+        const jump = el.dataset.jumpView;
+        if (action === 'toggle-fan' && cid) {
+          if (openFans.has(cid)) openFans.delete(cid);
+          else openFans.add(cid);
           render();
           return;
         }
-        if (el.dataset.jump && el.dataset.jump !== curView) {
-          if (el.dataset.pid) selectPerson(el.dataset.pid, false);
-          switchView(el.dataset.jump);
+        if (action === 'fan-more' && cid) {
+          const cur = fanLimits[cid] || 10;
+          fanLimits[cid] = cur === 10 ? 30 : 999;
+          render();
           return;
         }
-        if (el.dataset.pid) selectPerson(el.dataset.pid, curView === 'dualtree');
+        if (action === 'jump-view' && jump && jump !== curView) {
+          if (pid) selectPerson(pid, false);
+          switchView(jump);
+          return;
+        }
+        if (pid) selectPerson(pid, curView === 'dualtree');
       };
       el.addEventListener('click', act);
       el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
@@ -1055,7 +814,7 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
       });
       render();
       window.__vtProbe.svgComputedNames = [...root.querySelectorAll('[style*="view-transition-name"]')].map(el => ({
-        pid: el.dataset.pid || '',
+        pid: el.dataset.personId || '',
         computed: getComputedStyle(el).viewTransitionName,
       }));
     };
@@ -1077,10 +836,15 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
   document.querySelectorAll('.era-btn').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.era-btn').forEach(x => x.classList.remove('active'));
     b.classList.add('active');
+    if (b.dataset.focus) selectPerson(b.dataset.focus, false);
     switchView(b.dataset.viewJump || 'l0');
   }));
 
-  document.getElementById('theme-btn').addEventListener('click', () => document.body.classList.toggle('theme-dark'));
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    themeMode = themeMode === 'light' ? 'dark' : 'light';
+    document.body.classList.toggle('theme-dark', themeMode === 'dark');
+    render();
+  });
   document.getElementById('reset-btn').addEventListener('click', () => { vb = baseVb.slice(); applyVb(); });
   document.getElementById('zoom-in').addEventListener('click', () => zoomBy(0.8));
   document.getElementById('zoom-out').addEventListener('click', () => zoomBy(1.25));
@@ -1118,13 +882,21 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
 
   function renderSearch(q) {
     const needle = q.trim().toLowerCase();
+    let pool = outsideOnly ? DATA.outsideClusterIds.map(id => DATA.personById.get(id)).filter(Boolean) : DATA.persons;
     const hits = needle
-      ? DATA.persons.filter(p => p.name.toLowerCase().includes(needle) || (p.en || '').toLowerCase().includes(needle)).slice(0, 12)
-      : DATA.persons.filter(p => ['adam--gen-2-19','abraham--gen-11-26','israel--gen-25-26','david--rut-4-17','jesus--isa-7-14'].includes(p.id));
-    searchRes.innerHTML = hits.map(p => \`<button class="sr-item" type="button" data-sr="\${escHtml(p.id)}">\${escHtml(p.name)}<small>\${escHtml(p.ref || p.en)}</small></button>\`).join('');
+      ? pool.filter(p => p.name.ru.toLowerCase().includes(needle) || p.id.toLowerCase().includes(needle)).slice(0, 18)
+      : outsideOnly
+        ? pool
+        : ['adam','abraham','jacob','david','jesus'].map(id => DATA.personById.get(id)).filter(Boolean);
+    searchRes.innerHTML = hits.map(p => \`<button class="sr-item" type="button" data-sr="\${escHtml(p.id)}">\${escHtml(p.name.ru)}<small>\${escHtml(p.ref || p.id)}</small></button>\`).join('');
     searchRes.querySelectorAll('[data-sr]').forEach(btn => btn.addEventListener('click', () => selectPerson(btn.dataset.sr, true)));
   }
   searchInput.addEventListener('input', e => renderSearch(e.target.value));
+  outsideBtn.addEventListener('click', () => {
+    outsideOnly = !outsideOnly;
+    outsideBtn.classList.toggle('active', outsideOnly);
+    renderSearch(searchInput.value);
+  });
 
   const hashMatch = (window.location.hash || '').match(/view=(l0|tribes|family|gospels|dualtree)/);
   if (hashMatch) curView = hashMatch[1];
@@ -1135,7 +907,7 @@ const DATA = ${JSON.stringify(GENEALOGY_PAYLOAD)};
   });
   render();
   renderSearch('');
-  selectPerson(curView === 'tribes' ? 'israel--gen-25-26' : 'david--rut-4-17', false);
+  selectPerson(curView === 'tribes' ? 'jacob' : 'david', false);
 })();
 </script>
 </body>
@@ -1432,7 +1204,7 @@ const CARTO = ${JSON.stringify(CARTO_PAYLOAD)};
 
     hudStats.innerHTML = activeRouteKey === 'shvatim'
       ? \`<div><b>Уделы колен (REF06 ↔ Shvatim):</b> 13 территориальных полигонов (Манассия З/В) · Нажмите на удел для досье</div>\`
-      : \`<div><b>PFLP (\${useSa ? 'SA Rank-Preserving' : 'Greedy'}):</b> \${activeLabels.length} подписей на карте · <b>\${hiddenLabels.length}</b> скрыто до зума</div>
+      : \`<div><b>PFLP (\${useSa ? 'SA Rank-Preserving' : 'Greedy'}):</b> \${activeLabels.length} подписей на карте · <b>\${hiddenLabels.length}</b> скрыто (corridor: 48→54; raw PFLP: 49→55)</div>
       \${activeRouteKey === 'ishod' ? '<div style="color:var(--gold);margin-top:3px">Пи-Гахироф: 3 коридора неопределённости (0 точечных пинов)</div>' : ''}\`;
   }
 

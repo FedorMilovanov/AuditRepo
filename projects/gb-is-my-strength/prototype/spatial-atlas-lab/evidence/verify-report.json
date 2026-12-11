@@ -3,14 +3,23 @@
   "checks": [
     {
       "surface": "genealogy-desktop",
-      "l0Marks": 220,
-      "l0FanMarks": 236,
-      "fanMembersCount": 16,
+      "l0Marks": 382,
+      "minimapPopulated": 102,
+      "l0FanMarks": 462,
+      "fanMembersBeforeMore": 31,
+      "fanMoreCount": 2,
+      "fanMembersAfterMore": 51,
       "spineMaxShiftPx": 0,
-      "tribesMarks": 96,
-      "familyMarks": 53,
+      "tribesMarks": 110,
+      "tribesFatherReviewedSpokes": 1,
+      "tribesFatherPendingSpokes": 11,
+      "familyMarks": 144,
+      "familySonChips": 12,
       "gospelsMarks": 88,
-      "dualMarks": 23,
+      "dualMarks": 130,
+      "jacobDualChildNodes": 12,
+      "jacobDossierRefsVisible": true,
+      "outsideFilterCount": 11,
       "allUnder1500Cap": true,
       "srTableRows": 80,
       "genealogyToCartoLinkPresent": true,
@@ -21,11 +30,11 @@
         "skippedOrErr": 0,
         "svgComputedNames": [
           {
-            "pid": "judah--gen-29-35",
+            "pid": "judah",
             "computed": "vt-anchor-judah"
           },
           {
-            "pid": "israel--gen-25-26",
+            "pid": "jacob",
             "computed": "vt-anchor-jacob"
           }
         ]

@@ -882,7 +882,7 @@ const CARTO = {"greedyLabels":[{"id":"antioch","text":"Антиохия Сири
 
     hudStats.innerHTML = activeRouteKey === 'shvatim'
       ? `<div><b>Уделы колен (REF06 ↔ Shvatim):</b> 13 территориальных полигонов (Манассия З/В) · Нажмите на удел для досье</div>`
-      : `<div><b>PFLP (${useSa ? 'SA Rank-Preserving' : 'Greedy'}):</b> ${activeLabels.length} подписей на карте · <b>${hiddenLabels.length}</b> скрыто до зума</div>
+      : `<div><b>PFLP (${useSa ? 'SA Rank-Preserving' : 'Greedy'}):</b> ${activeLabels.length} подписей на карте · <b>${hiddenLabels.length}</b> скрыто (corridor: 48→54; raw PFLP: 49→55)</div>
       ${activeRouteKey === 'ishod' ? '<div style="color:var(--gold);margin-top:3px">Пи-Гахироф: 3 коридора неопределённости (0 точечных пинов)</div>' : ''}`;
   }
 

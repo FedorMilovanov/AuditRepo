@@ -30,15 +30,15 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="kicker">AuditRepo Prototype Lab · arena-f2bcb980 · Product SHA 850a1ca48</div>
-    <h1>Пространственный Атлас: SVG-first + PFLP Convergence</h1>
-    <p class="sub">Лабораторные прототипы, собранные напрямую из канонических данных <code>gb-is-my-strength</code> (<code>v2/publishable/*</code>, <code>karty/avraam</code>, <code>karty/ishod</code>, <code>data/atlas/places/*</code>) без внешних CDN-зависимостей.</p>
+    <div class="kicker">AuditRepo Prototype Lab · arena-f2bcb980 · Product SHA 43fc2d9af / 850a1ca48</div>
+    <h1>Пространственный Атлас: SVG-first RenderCore + PFLP Convergence</h1>
+    <p class="sub">Лабораторные прототипы и переносимое TS/SVG-ядро (<code>render-core/</code>), собранные напрямую из канонических данных <code>gb-is-my-strength</code> (<code>publishableAdapter.mjs</code>, <code>v2/publishable/*</code>, <code>karty/*</code>) без внешних CDN-зависимостей.</p>
   </header>
 
   <main class="grid">
     <section class="card">
-      <h2>1. Атлас родословий (SVG-First)</h2>
-      <p>Единый <code>&lt;svg&gt;</code> сценограф с архетипами <b>REF04</b> (панорама с золотым хребтом), <b>REF06</b> (радиальные 12 колен), <b>REF09</b> (семейная сетка Авраама), сравнением <b>Мф 1 / Лк 3</b> и <b>L2 Двойным деревом</b> для всех 154 персон + парной HTML-таблицей для скринридеров.</p>
+      <h2>1. Атлас родословий (SVG-First RenderCore)</h2>
+      <p>Единый <code>&lt;svg&gt;</code> сценограф на переносимом TS-ядре <code>render-core/</code>: <b>REF04</b> (золотой хребет + прогрессивные веера), <b>REF06</b> (радиальные 12 колен с раздельной доказательностью отца и матери), <b>REF09</b> (семья Авраама, все 12 сыновей кликабельны), TimeNet <b>Мф 1 / Лк 3</b> и <b>L2 Двойное дерево</b> без усечения.</p>
       <div class="metrics">
         <div class="metric"><b>154 / 181</b><span>персон / связей (publishable)</span></div>
         <div class="metric"><b>42 / 76</b><span>шагов Мф 1 / Лк 3</span></div>
@@ -48,9 +48,9 @@
 
     <section class="card">
       <h2>2. Библейские карты (Parchment + SA PFLP)</h2>
-      <p>Музейный пергаментный рендер поверх <code>base-geo.svg</code> (1900×1430), живой переключатель <b>Greedy vs Simulated Annealing PFLP</b>, маршруты Авраама и Исхода, 3 коридора Пи-Гахирофа без ложной точки и режим векторной PDF-печати (<code>.paper-fx</code>).</p>
+      <p>Музейный пергаментный рендер поверх <code>base-geo.svg</code> (1900×1430), живой переключатель <b>Greedy vs Simulated Annealing PFLP</b>, маршруты Авраама, Исхода и 12 колен (<code>Shvatim</code>), 3 коридора Пи-Гахирофа и режим векторной PDF-печати (<code>.paper-fx</code>).</p>
       <div class="metrics">
-        <div class="metric"><b>49 → 54</b><span>подписей размещено (+5)</span></div>
+        <div class="metric"><b>48 → 54</b><span>corridor-filtered в Lab (+6; raw: 49→55)</span></div>
         <div class="metric"><b>15 → 9</b><span>скрыто до зума (−40%)</span></div>
       </div>
       <a class="btn" href="./cartography-atlas.html">Открыть Картографический Атлас →</a>
@@ -58,7 +58,7 @@
   </main>
 
   <aside class="note">
-    <b>Граница лаборатории:</b> это исследовательский стенд в <code>AuditRepo</code>, не код сайта <code>gospod-bog.ru</code>. Подробнее — в <code>incoming/arena-f2bcb980/2026-12-10/SPATIAL_ATLAS_ARCHITECTURE_AND_BENCHMARKS.md</code>.
+    <b>Граница лаборатории:</b> это исследовательский стенд и переносимый <code>render-core/</code> в <code>AuditRepo</code>, не прямой PR в <code>gb-is-my-strength</code>. Подробнее — в <code>render-core/index.ts</code> и <code>SPATIAL_ATLAS_ARCHITECTURE_AND_BENCHMARKS.md</code>.
   </aside>
 </div>
 </body>

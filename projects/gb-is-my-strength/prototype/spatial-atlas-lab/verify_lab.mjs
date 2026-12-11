@@ -51,24 +51,32 @@ function attachListeners(page) {
 }
 
 try {
-  // 1. Desktop Genealogy checks
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  // 1. Desktop Genealogy checks (1440x1000 for exact before/after parity)
+  const AFTER_DIR = path.join(EVIDENCE_DIR, 'after');
+  fs.mkdirSync(AFTER_DIR, { recursive: true });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   attachListeners(page);
   await page.goto(`${baseUrl}/genealogy-atlas.html`, { waitUntil: 'networkidle' });
   await page.waitForSelector('#atlas-svg .node-hit');
 
   const l0Marks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
+  const minimapPopulated = await page.locator('#mini-content rect, #mini-content path').count();
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '01-genealogy-l0-desktop.png') });
+  await page.screenshot({ path: path.join(AFTER_DIR, 'l0-1440x1000-light.png') });
 
-  // Verify L0 in-place cluster fan-out (Elmqvist & Fekete 2010 unbalanced drill-down) & mental-map preservation
+  // Verify L0 in-place cluster fan-out (Elmqvist & Fekete 2010 unbalanced drill-down) + progressive fan reveal + 0px spine shift
   const spineBoxesBefore = await page.evaluate(() => [...document.querySelectorAll('.l0-spine-card')].map(el => {
     const r = el.getBoundingClientRect();
     return { id: el.dataset.spineId, x: Math.round(r.left * 10) / 10, y: Math.round(r.top * 10) / 10 };
   }));
-  await page.click('[data-fan-toggle="abraham-descendants"]');
-  await page.click('[data-fan-toggle="house-of-david"]');
+  await page.click('[data-action="toggle-fan"][data-cluster-id="abraham-descendants"]');
+  await page.click('[data-action="toggle-fan"][data-cluster-id="house-of-david"]');
   await page.waitForTimeout(100);
-  const fanMembersCount = await page.locator('#scene-root .fan-member').count();
+  const fanMembersBeforeMore = await page.locator('#scene-root .fan-member').count();
+  const fanMoreCount = await page.locator('#scene-root [data-action="fan-more"]').count();
+  await page.click('[data-node-id="fan-more:abraham-descendants"]');
+  await page.waitForTimeout(80);
+  const fanMembersAfterMore = await page.locator('#scene-root .fan-member').count();
   const l0FanMarks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
   const spineBoxesAfter = await page.evaluate(() => [...document.querySelectorAll('.l0-spine-card')].map(el => {
     const r = el.getBoundingClientRect();
@@ -78,14 +86,22 @@ try {
   await page.click('#scene-root .fan-member');
   await page.waitForTimeout(80);
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '09-genealogy-l0-fan-desktop.png') });
-  await page.click('[data-fan-toggle="abraham-descendants"]');
-  await page.click('[data-fan-toggle="house-of-david"]');
+  await page.click('[data-action="toggle-fan"][data-cluster-id="abraham-descendants"]');
+  await page.click('[data-action="toggle-fan"][data-cluster-id="house-of-david"]');
+
+  // Dark theme L0 capture (1440x1000)
+  await page.click('#theme-btn');
+  await page.waitForTimeout(100);
+  await page.screenshot({ path: path.join(AFTER_DIR, 'l0-1440x1000-dark.png') });
+  await page.click('#theme-btn');
 
   await page.click('[data-view="tribes"]');
   await page.waitForTimeout(380);
   const vtAfterTribes = await page.evaluate(() => JSON.parse(JSON.stringify(window.__vtProbe || null)));
   const tribesMarks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
-  await page.click('#scene-root [data-pid="judah--gen-29-35"]');
+  const tribesFatherReviewedSpokes = await page.locator('#scene-root [data-edge-kind="tribe-spoke"][data-evidence-status="editorially-reviewed"]').count();
+  const tribesFatherPendingSpokes = await page.locator('#scene-root [data-edge-kind="tribe-spoke"][data-evidence-status="relation-level-review-pending"]').count();
+  await page.click('#scene-root [data-person-id="judah"]');
   await page.waitForTimeout(80);
   const genealogyToCartoLink = await page.locator('#person-dossier a[href*="cartography-atlas.html#route=shvatim&tribe=judah"]').count();
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '02-genealogy-tribes-desktop.png') });
@@ -93,7 +109,13 @@ try {
   await page.click('[data-view="family"]');
   await page.waitForTimeout(380);
   const familyMarks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
+  const familySonChips = await page.locator('#scene-root .node-group [data-action="select-person"]').count();
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '03-genealogy-family-desktop.png') });
+  await page.screenshot({ path: path.join(AFTER_DIR, 'family-1440x1000-light.png') });
+  await page.click('#theme-btn');
+  await page.waitForTimeout(100);
+  await page.screenshot({ path: path.join(AFTER_DIR, 'family-1440x1000-dark.png') });
+  await page.click('#theme-btn');
 
   // Verify prefers-reduced-motion bypasses startViewTransition cleanly
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -105,27 +127,54 @@ try {
   const gospelsMarks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '10-genealogy-gospels-desktop.png') });
 
-  // Search & open L2 Dual-Tree
-  await page.fill('#search-input', 'Авраам');
+  // Search Jacob & verify ALL 12 children in L2 Dual-Tree + full evidence.refs in dossier
+  await page.fill('#search-input', 'Иаков');
   await page.waitForTimeout(100);
-  await page.click('#search-res [data-sr]');
+  await page.click('#search-res [data-sr="jacob"]');
   await page.waitForTimeout(380);
   const dualMarks = await page.locator('#scene-root rect, #scene-root path, #scene-root circle, #scene-root line, #scene-root text, #scene-root ellipse').count();
+  const jacobDualChildNodes = await page.locator('#scene-root [data-node-id^="l2-ch:"]').count();
+  const jacobDossierRefsVisible = await page.evaluate(() => (document.getElementById('person-dossier')?.textContent || '').includes('refs:'));
   const vtProbeFinal = await page.evaluate(() => window.__vtProbe || null);
+
+  // Verify 11 outside-cluster filter in search
+  await page.fill('#search-input', '');
+  await page.click('#outside-filter-btn');
+  await page.waitForTimeout(80);
+  const outsideFilterCount = await page.locator('#search-res [data-sr]').count();
+  await page.click('#outside-filter-btn');
 
   const allUnder1500Cap = Math.max(l0Marks, l0FanMarks, tribesMarks, familyMarks, gospelsMarks, dualMarks) <= 1500;
   const srTableRows = await page.locator('#sr-table-body tr').count();
   const vtReducedMotionBypassed = callsAfterReduced === callsBeforeReduced;
 
-  // Mobile Genealogy check
+  // Mobile Genealogy check (390x844 light & dark)
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(150);
   const genealogyMobileNoOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '04-genealogy-dualtree-mobile.png') });
+  await page.click('[data-view="l0"]');
+  await page.evaluate(() => { const rr = document.querySelector('.right-rail'); if (rr) rr.scrollTop = 0; });
+  await page.waitForTimeout(380);
+  await page.screenshot({ path: path.join(AFTER_DIR, 'l0-390x844-light.png') });
+  await page.click('#theme-btn');
+  await page.waitForTimeout(100);
+  await page.screenshot({ path: path.join(AFTER_DIR, 'l0-390x844-dark.png') });
+  await page.click('#theme-btn');
+  await page.click('[data-view="family"]');
+  await page.waitForTimeout(380);
+  await page.screenshot({ path: path.join(AFTER_DIR, 'family-390x844-light.png') });
+  await page.click('#theme-btn');
+  await page.waitForTimeout(100);
+  await page.screenshot({ path: path.join(AFTER_DIR, 'family-390x844-dark.png') });
+  await page.click('#theme-btn');
 
   report.checks.push({
     surface: 'genealogy-desktop',
-    l0Marks, l0FanMarks, fanMembersCount, spineMaxShiftPx, tribesMarks, familyMarks, gospelsMarks, dualMarks,
+    l0Marks, minimapPopulated, l0FanMarks, fanMembersBeforeMore, fanMoreCount, fanMembersAfterMore,
+    spineMaxShiftPx, tribesMarks, tribesFatherReviewedSpokes, tribesFatherPendingSpokes,
+    familyMarks, familySonChips, gospelsMarks, dualMarks, jacobDualChildNodes, jacobDossierRefsVisible,
+    outsideFilterCount,
     allUnder1500Cap,
     srTableRows,
     genealogyToCartoLinkPresent: genealogyToCartoLink === 1,
@@ -240,8 +289,17 @@ try {
     report.pageErrors.length === 0 &&
     report.failedRequests.length === 0 &&
     allUnder1500Cap &&
-    fanMembersCount >= 16 &&
+    minimapPopulated >= 5 &&
+    fanMembersBeforeMore >= 14 &&
+    fanMoreCount >= 1 &&
+    fanMembersAfterMore > fanMembersBeforeMore &&
     spineMaxShiftPx === 0 &&
+    tribesFatherReviewedSpokes === 1 &&
+    tribesFatherPendingSpokes === 11 &&
+    familySonChips === 12 &&
+    jacobDualChildNodes === 12 &&
+    jacobDossierRefsVisible === true &&
+    outsideFilterCount === 11 &&
     srTableRows === 80 &&
     genealogyToCartoLink === 1 &&
     vtAfterTribes?.readyOk === 1 &&
