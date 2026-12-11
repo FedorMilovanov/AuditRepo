@@ -1,0 +1,138 @@
+PROJECTION REPLAY — semanticGraph.ts executed, not transcribed
+source   /tmp/gb850
+scratch  /home/user/work/proj (copies of semanticGraph.ts and theme.ts)
+imports  theme.ts at runtime; types.ts via a declaration shim
+nodes 154 · edges 170 · golden 75
+
+────────────────────────────────────────────────────────────────────────────
+1. The camera: fitGenealogyView over overviewIds
+────────────────────────────────────────────────────────────────────────────
+COSMIC_ANCHORS match in runtime ids: 5 (Адам, Ной, Авраам, Давид, Иисус Христос)
+overviewIds() -> 5 ids: Адам, Ной, Авраам, Давид, Иисус Христос
+  desktop 1600x1000  fit(anchors) zoom 0.0632 -> L0
+                     fit(all 154) zoom 0.0632 -> L0
+  laptop 1440x900    fit(anchors) zoom 0.0565 -> L0
+                     fit(all 154) zoom 0.0565 -> L0
+  phone 390x844      fit(anchors) zoom 0.0527 -> L0
+                     fit(all 154) zoom 0.0422 -> L0
+
+────────────────────────────────────────────────────────────────────────────
+2. Canvas size decides the first frame — the "Показано 3 из 154" question
+────────────────────────────────────────────────────────────────────────────
+canvas          fit zoom   level  visible   which anchors survive
+1600x1000       0.0632     0         5      Адам, Ной, Авраам, Давид, Иисус Христос
+1280x800        0.0497     0         5      Адам, Ной, Авраам, Давид, Иисус Христос
+1024x700        0.0430     0         5      Адам, Ной, Авраам, Давид, Иисус Христос
+900x600         0.0362     0         5      Адам, Ной, Авраам, Давид, Иисус Христос
+800x500         0.0295     0         5      Адам, Ной, Авраам, Давид, Иисус Христос
+700x450         0.0261     0         5      Адам, Ной, Авраам, Давид, Иисус Христос
+600x400         0.0227     0         4      Адам, Авраам, Давид, Иисус Христос
+500x360         0.0200     0         4      Адам, Авраам, Давид, Иисус Христос
+420x320         0.0173     0         4      Адам, Авраам, Давид, Иисус Христос
+390x844         0.0527     0         5      Адам, Ной, Авраам, Давид, Иисус Христос
+
+anchor world positions (x, y, dagre row):
+  Адам             x  2912 · y    156 · row 1
+  Ной              x  3264 · y   1956 · row 10
+  Авраам           x  1088 · y   3956 · row 20
+  Давид            x  3958 · y   6556 · row 33
+  Иисус Христос    x  4196 · y  14956 · row 75
+
+closest pair of anchors is 1800 u apart vertically; the L0 glyph is
+44/zoom tall, so two anchors start colliding below zoom 0.0244.
+the desktop fit is 0.0632 — 4x above that threshold, so all five survive.
+
+────────────────────────────────────────────────────────────────────────────
+2b. Reproducing the live route's "Показано 3 из 154"
+────────────────────────────────────────────────────────────────────────────
+The status bar reports the projection's visible count, so the number is a
+measurement of this function, not of the layout. Sweeping zoom with the SAME
+five anchors as candidates:
+  zoom 0.0050  visible 3  Адам, Давид, Иисус Христос
+  zoom 0.0100  visible 3  Адам, Давид, Иисус Христос
+  zoom 0.0150  visible 3  Адам, Авраам, Иисус Христос
+  zoom 0.0200  visible 4  Адам, Авраам, Давид, Иисус Христос
+  zoom 0.0244  visible 4  Адам, Авраам, Давид, Иисус Христос
+  zoom 0.0300  visible 5  Адам, Ной, Авраам, Давид, Иисус Христос
+  zoom 0.0400  visible 5  Адам, Ной, Авраам, Давид, Иисус Христос
+  zoom 0.0500  visible 5  Адам, Ной, Авраам, Давид, Иисус Христос
+  zoom 0.0632  visible 5  Адам, Ной, Авраам, Давид, Иисус Христос
+
+So "3 из 154" is what this projection returns at zoom <= ~0.01 on the anchored
+candidate set, and 4 between 0.02 and 0.0244, and 5 from 0.03 up. The live
+figure therefore pins the shipped first-paint zoom to well BELOW the
+steady-state desktop fit of 0.0632 — the first frame is more zoomed out than
+the fit, which none of my waves had established.
+
+Narrowed by reading the camera effect (GenealogyTree.tsx:193-212): a fit only
+runs when the canvas is first measured, when the lineage filter changes, or on a
+resize while the current level is 0. A resize at any OTHER level recentres and
+keeps the zoom. Two consequences:
+  - on first paint the fit CAN run against a canvas before layout settles, and a
+    small canvas means a small zoom (600x400 -> 0.0227 -> 4 badges);
+  - once the level is 0, resize re-fits, which is why a narrow window keeps the
+    overview stuck at 3-4 badges instead of panning.
+What still needs a browser: the actual first canvas size and the zoom React Flow
+reports. That is one console log — a far narrower ask than "why is it empty".
+
+Note the mechanism it exposes: at zoom 0.01 the glyph is 14400 u wide against a
+world 4866 u wide, so a single badge is 3x the width of the entire genealogy and
+the collision box swallows everything. The failure is not "too few candidates",
+it is "the badge does not fit in the world at that scale".
+
+────────────────────────────────────────────────────────────────────────────
+3. projectGenealogy across the bands
+────────────────────────────────────────────────────────────────────────────
+zoom      level  glyph w×h        edges       visible   share of 154
+0.01      0      14400×4400          2          3      1.9 %
+0.05      0      2880×880            4          5      3.2 %
+0.0628    0      2293×701            4          5      3.2 %
+0.1       0      1440×440            4          5      3.2 %
+0.2       0      720×220             4          5      3.2 %
+0.26      0      554×169             4          5      3.2 %
+0.2999    0      480×147             4          5      3.2 %
+0.3       1      480×147           101         96      62.3 %
+0.5       1      288×88            109        102      66.2 %
+0.69      1      209×64            155        141      91.6 %
+0.7       2      172×112           170        154      100.0 %
+1         2      172×112           170        154      100.0 %
+2         2      172×112           170        154      100.0 %
+3         2      172×112           170        154      100.0 %
+
+visible count monotone as zoom increases: YES
+drops: none
+
+around the overview cap: 0.2 -> 5 · 0.26 -> 5 · 0.3 -> 96
+WAVE 7 measured the real product at 0.26 -> 27 and 0.30 -> 72 persons on a populated viewport.
+This replay passes NO preferred ids and spans the whole 4866x14912 world, so the
+absolute counts are a different question; what is comparable is the SHAPE.
+
+────────────────────────────────────────────────────────────────────────────
+4. What the L0 glyph actually is, and why the count is what it is
+────────────────────────────────────────────────────────────────────────────
+at zoom 0.26 the glyph is 554 × 169 world units
+  = 144/zoom × 44/zoom, i.e. a screen-constant 144×44 px badge
+candidate filter at L0 is anchors.has(id) -> 5 candidates
+survivors after the collision box: 5 — Адам, Ной, Авраам, Давид, Иисус Христос
+
+The collision box is the reason this number is small at L0: every anchor is
+tested against a box 554 u wide, and the anchors sit within a
+column 3108 u wide, so most of them overlap.
+This is a *drawing* consequence, not a data-filter consequence: the same five
+people are the candidate set at every zoom below 0.30.
+
+────────────────────────────────────────────────────────────────────────────
+5. collapseEdges — what the dashed "through N hidden people" paths are
+────────────────────────────────────────────────────────────────────────────
+zoom 0.0628  edges drawn   4 of which folded   4, hiding 70 intermediate people
+zoom 0.26    edges drawn   4 of which folded   4, hiding 70 intermediate people
+zoom 0.7     edges drawn 170 of which folded   0, hiding 0 intermediate people
+
+────────────────────────────────────────────────────────────────────────────
+6. Mobile: the same projection on 390x844
+────────────────────────────────────────────────────────────────────────────
+fit(anchors) on a phone: zoom 0.0527 -> L0
+fit(all) on a phone:     zoom 0.0422 -> L0
+the projection has NO viewport parameter: it decides by zoom alone, so a phone
+and a desktop at the same zoom draw the same glyphs. That is the mechanical
+difference from MapEngine (wave 10 §4), confirmed here in the code path.

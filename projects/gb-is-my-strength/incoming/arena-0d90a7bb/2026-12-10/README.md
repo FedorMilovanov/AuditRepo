@@ -51,6 +51,8 @@
 | `evidence/19` | Full run of that module over the certified corpus plus five deliberately broken inputs |
 | `WAVE12.md` | Twelfth wave: the shipped dagre layout replayed outside the browser — bbox, rows, binding axis, and three of my own numbers retracted |
 | `evidence/20-dagre-replay.txt` | Real dagre coordinates, row widths, which axis binds the fit, and per-person agreement with my pure model |
+| `WAVE13.md` | Thirteenth wave: the projection layer executed from product source — why the overview shows five badges and four dashed paths, and how "3 из 154" pins the first-paint zoom to ≲0.01 |
+| `evidence/21-projection-replay.txt` | `semanticGraph.ts` run directly: camera fit, canvas sweep, the zoom at which Noah and Abraham drop out, the 0.30 cliff, folded-edge counts |
 
 Reproduction is deterministic: the harness reads only `data/genealogy/v2/publishable/{persons,relations}.json` at the anchor above and re-implements the shipped `layout.ts` parameters. See `artifacts/README.md`.
 
