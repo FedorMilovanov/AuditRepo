@@ -1,0 +1,75 @@
+#duet{padding:0;width:min(1090px,96vw);max-height:94dvh;color:#173c3f;font:16px/1.35 pt-sans;background:#fff8e9;overscroll-behavior:contain}
+#duet header{display:flex;align-items:center;justify-content:space-between;padding:15px 24px;color:#ffdf9a;background:#102e3c}
+#duet header small{font-size:11px;letter-spacing:.18em}
+#duet h2{color:#fff3d4;font:700 36px/1 cormorant-garamond;margin:5px 0}
+#duet header button{font:26px pt-sans;color:#ffdf9a}
+.duetBody{display:grid;grid-template-columns:52% 48%}
+.terrain{position:relative;min-height:475px;background:#1a4350;overflow:hidden}
+.terrain svg{width:100%;height:100%;position:absolute;inset:0}
+.samples{min-width:0;padding:24px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choices label{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;gap:5px}
+.choices b{background:#8c361e;color:white;border-radius:50%;font:700 20px/32px alegreya;text-align:center}
+.choices label+label b{background:#07566a}
+.choices select{font:600 16px alegreya;color:#173c3f;background:#fffdf6;padding:0 2px;width:100%;min-width:0}
+.choices small{grid-column:1/-1;color:#76502d}
+.distance{font:700 40px/1.1 cormorant-garamond;margin-top:18px}
+#altitude{display:block;width:100%;height:115px;margin-top:14px;fill:#173c3f;font:14px pt-sans}
+#duet input,#cross input{appearance:none;display:block;width:100%;height:28px;background:linear-gradient(#50706d,#50706d) center/100% 2px no-repeat;cursor:pointer;margin:0;padding:0}
+#duet input::-webkit-slider-thumb,#cross input::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:#ffca66;border:3px solid #153744}
+#duet input::-moz-range-thumb,#cross input::-moz-range-thumb{box-sizing:border-box;width:20px;height:20px;border-radius:50%;background:#ffca66;border:3px solid #153744}
+#cross input{margin-left:33px;width:calc(100% - 33px)}
+#duet output{display:block;text-align:center;font-weight:bold}
+#duet p{font-size:14px;overflow-wrap:anywhere}
+#duet summary{color:#784126;border-top:1px solid #d5bd90}
+#twoSites{background:#ffe5b1;color:#3c2a15;white-space:nowrap;font:bold 15px pt-sans}
+@media(max-width:960px) and (min-height:501px){#compare #twoSites{grid-column:1;grid-row:3;min-height:32px}#leave{grid-row:1/4}}
+@media(max-height:500px){#twoSites{padding:2px;font-size:12px}#compare:not([hidden]){gap:4px;padding:4px}#compare div{width:40%}}
+@media(max-width:780px){.duetBody{display:block}.terrain{height:clamp(170px,33dvh,350px);min-height:0}.samples{padding:12px}.choices{gap:7px}.choices label{grid-template-columns:24px minmax(0,1fr)}.choices b{font:600 16px/24px alegreya}.choices select{font-size:14px}.choices small{font-size:12px}#duet h2{font-size:27px}#duet header{padding:8px 12px}.distance{margin-top:7px;font-size:30px}}
+#collection header{position:sticky;top:0;background:#fcf6e8;z-index:5;padding-block:5px;border-bottom:1px solid #dfcfab}
+#collection{scroll-padding-top:62px;padding-top:0}
+.scopeNote{background:#f1e7cd;padding:8px 14px;border-left:3px solid #b98635}
+@media(max-height:500px){#cross{padding:8px 14px;max-height:97dvh}#cross h2{font-size:19px;margin:0 0 4px}#cross h3{margin:3px 0;font-size:14px}#cross svg{height:106px}#cross output{padding:4px}#cross p{margin:5px 0}#cross [data-close]{min-height:30px}}
+@media(max-width:750px) and (min-height:720px){#journey:not([hidden]){display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px}#journey #frieze{display:block;grid-column:1/-1;justify-self:center;width:139px;grid-row:1}#journey #previous{grid-row:2}}
+#altitude{cursor:crosshair}#duet header{position:sticky;top:0;z-index:3}
+#destinations{box-sizing:border-box}
+#stage #destinations{margin:0}
+#precision{padding:7px 10px;background:#efe6d2;border-left:3px solid #977144}
+#precision[data-inside=true]{background:#ffe5bd;color:#70351a}
+@media(max-height:700px){
+ #duet header small{display:none}
+ #duet header{padding:3px 12px}
+ #duet h2{font-size:23px}
+ #duet .samples{padding:6px 10px}
+ #duet .distance{font-size:24px;margin-top:3px}
+ #altitude{height:92px;margin-top:3px;font-size:16px}
+ #duet .terrain{height:clamp(125px,28dvh,186px)}
+ #duet .samples>small{font-size:12px}
+}
+@media(min-width:504px) and (max-height:500px){
+ #duet{max-height:98dvh;max-width:98vw;width:98vw}
+ #duet .duetBody{display:grid;grid-template-columns:42% 58%}
+ #duet .terrain{position:sticky;top:50px;height:calc(98dvh - 54px);min-height:0}
+ #duet .choices small{display:none}
+ #duet .distance{font-size:22px}
+ #duet .choices{gap:4px}
+ #duet .choices label{grid-template-columns:22px minmax(0,1fr)}
+ #duet .choices b{font:600 16px/22px alegreya}
+ #duet select{font-size:14px;height:32px}
+ #duet .samples>small{display:block}
+ #duet .samples{padding:6px}
+ #altitude{height:83px}
+ #duet output{font-size:14px}
+}
+.fullChoice{display:none}
+@media(max-width:500px),(max-height:500px){
+ #duet .choices label{position:relative}
+ #duet .choices select{position:absolute;inset:0;height:100%;width:100%;opacity:0;cursor:pointer;z-index:1}
+ #duet .choices label:focus-within .fullChoice{outline:2px solid #166b84;outline-offset:1px}
+ #duet .choices .fullChoice{position:relative;display:flex;align-items:center;font:600 14px/1.05 alegreya;min-height:36px;border:1px solid #bca989;border-radius:4px;padding:2px 12px 2px 4px;overflow-wrap:anywhere;background:#fffdf6}
+ .fullChoice::after{content:"⌄";position:absolute;right:3px;top:calc(50% - 9px)}
+}
+@media(forced-colors:active){
+ #duet .choices .fullChoice{display:none}
+ #duet .choices select{position:static;opacity:1}
+}

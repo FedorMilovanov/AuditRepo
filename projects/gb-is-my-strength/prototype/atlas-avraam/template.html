@@ -1,0 +1,196 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Путь Авраама · Географический атлас</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:grid;grid-template-rows:auto minmax(320px,1fr) auto;font:15px Arial,sans-serif;background:#f8f5eb;color:#213e42}
+nav,footer{display:flex;align-items:center;gap:8px;padding:9px 16px;flex-wrap:wrap}strong{font: bold 24px Georgia,serif;margin-right:auto}button,select{cursor:pointer;min-height:44px;background:transparent;color:inherit;border:1px solid #aeb8af;padding:0 12px;border-radius:5px;font:inherit;max-width:100%}button[aria-pressed=true]{color:white;background:#235256}footer{font-size:13px;justify-content:space-between}#stage{min-height:0;background:#d6c6ab}
+#stage #me-base-geo{opacity:1!important;filter:none!important}#stage .me-canvas svg{filter:none}
+.geo{font-family:Georgia,serif;fill:#51402d;paint-order:stroke;stroke:#fbeacb99;stroke-width:3;pointer-events:none}
+.g1,.g8,.g9,.g10{fill:#174d60;font-style:italic}body[data-art=A] .g1{fill:#fff;stroke:#24536a}
+body[data-art=A] #graticule,body[data-art=B] #graticule{display:none}
+body[data-art=A] .geo{font-family:Arial,sans-serif;font-weight:600}
+body[data-art=C] .geo{font-style:italic;letter-spacing:.18em}
+body[data-art=C] #modern-hydrography{stroke:#416e71}
+body[data-art=B] #modern-hydrography{stroke:#267995;stroke-width:2}
+#stage .me-place-label-bg{fill:#fffae9!important;stroke:none!important}
+#stage .me-place-label{fill:#392719!important;font:bold 14px Georgia,serif}
+#stage .me-marker-dot{fill:#a8351a!important;stroke:#fff8df!important;filter:none!important}
+#stage :is([data-place-id=sodom],[data-place-id=zoar],[data-place-id=beersheba],[data-place-id=urfa],[data-place-id=hammam],[data-place-id=lahairoi],[data-place-id=salem]) .me-marker-dot{fill:#fff8df!important;stroke:#913822!important}
+#stage svg[data-zoom-bucket=overview] :is(.g11,.g12,.g13){display:none}
+#stage svg[data-zoom-bucket=detail] .geo{font-size:9px;letter-spacing:.8px}
+#stage svg[data-zoom-bucket=region] .geo{font-size:15px}
+#stage .me-scale,#stage .me-back{display:none}
+@media(max-width:850px){nav{padding:5px;gap:4px}strong{display:none}nav>*{font-size:13px;padding:0 6px;flex:1}nav select{min-width:42%}footer{font-size:12px;padding:6px}#stage .me-place-label{font-size:12px}}
+@media print{@page{size:A4 landscape;margin:7mm}body{height:190mm}nav>*:not(strong),#stage>*:not(.me-canvas){display:none!important}*{print-color-adjust:exact}}
+
+#stage .me-header>div:first-child,#stage .me-share-btn,#stage .me-legend{display:none!important}
+#stage .me-stories{margin-right:auto}
+#stage .me-story-chip,#stage .me-search{font-size:14px}
+#stage .me-layers__summary{color:var(--me-text);font-size:12px}
+#stage .me-search::placeholder{color:var(--me-muted)}
+#stage .me-place-label-bg{opacity:.92!important}
+#stage .me-place-label{opacity:1!important}
+#stage #me-base-geo .g7{font-size:16px}
+#stage [data-place-id=mari] .me-marker-dot,#stage [data-place-id=babylon] .me-marker-dot{fill:#294d60!important}
+#stage .me-scale{display:none!important}
+body[data-art=A] #stage .me-place-label{font-family:Arial,sans-serif}
+body[data-art=C] #stage .me-place-label{font-style:italic}
+body[data-art=C] #stage .me-marker-dot{stroke-width:2}
+@media(max-width:850px){nav{display:grid;grid-template-columns:repeat(6,1fr)}nav button{grid-column:span 2}nav select{grid-column:span 3;width:100%}#stage .me-story-chip{font-size:12px}#stage .me-stories{overflow-x:auto}#stage .me-search{margin-right:auto}#stage .me-place-label{font-size:13px}}
+
+dialog{border:none;border-radius:12px;background:#fcf8ee;color:#263e3e;width:min(590px,96vw);padding:24px;line-height:1.55}dialog::backdrop{background:#10232088}section{border-top:1px solid #cabc97;margin-top:20px}section button{margin:2px}h2,h3{font-family:Georgia,serif}h3{margin-bottom:4px}
+#stage .me-search{position:static;height:44px}
+#stage .me-stories{margin:0 auto 0 0}
+#stage .me-theme-btn{position:static}
+#stage .me-header{display:flex;align-items:center}
+#stage .me-stories .me-story-chip{flex:none;padding:7px 10px}
+#stage .me-header .me-stories{overflow-x:auto;max-width:100%}
+@media(max-width:850px){nav{grid-template-columns:repeat(4,1fr)}nav button{grid-column:span 1;padding:2px}nav select{grid-column:span 2}#stage .me-header{display:grid;grid-template-columns:1fr 44px}#stage .me-stories{grid-column:span 2;grid-row:2;width:100%}#stage .me-search{width:100%;max-width:none}#stage .me-story-chip{font-size:13px}#stage .me-header .me-stories{mask-image:none}}
+@media print{#stage .me-header,#stage .me-layers{display:none!important}}
+
+#stage[data-map-theme=light] :is(.me-content,.me-content *,.me-panel__meta span,.me-tab,.me-nav button,.me-panel__close,.me-layers__row *){color:#352f25!important}
+#stage[data-map-theme=light] :is(.me-content a,.me-tab--active){color:#005d60!important;text-decoration:underline}
+#stage .me-content{font-size:15px}#stage .me-tab{font-size:13px}
+#stage .me-header .me-stories{position:static}
+#stage .me-panel{overflow-y:auto}
+#stage .me-content{min-height:110px}
+@media(max-height:620px){#stage .me-panel__meta,#stage .me-panel__he{display:none}#stage .me-panel__head{padding:10px 16px}#stage .me-panel__name{font-size:18px}}
+@media(max-height:480px) and (orientation:landscape){
+body{grid-template-rows:auto minmax(0,1fr) auto}
+nav{display:flex;flex-wrap:nowrap;padding:2px}nav button,nav select{width:auto;min-width:0;flex:1}
+footer{padding:2px;font-size:10px;justify-content:center;gap:3px}
+#stage .me-header{display:flex;flex-wrap:nowrap}#stage .me-stories{max-width:60%!important}
+#stage .me-search{max-width:23%}#stage .me-theme-btn{flex-shrink:0}
+#stage .me-layers{bottom:6px}#stage .me-zoom{flex-direction:row;bottom:6px;left:8px;top:auto;transform:none;width:max-content}
+}
+summary{cursor:pointer;padding:12px 0;font-weight:bold}@media print{body{margin:0;height:188mm}nav{display:flex!important;height:13mm}nav strong{display:block!important;position:fixed;top:3mm;left:4mm;z-index:100;background:#fbf6e8;padding:6px 12px;border-radius:4px}nav strong::after{content:"    /    Бытие 11–25";font:16px Georgia}} #stage .me-content article{padding:10px 0;border-bottom:1px solid #977b5744}#stage .me-content article a{margin-left:14px}#stage .me-content article button{font:14px Arial}#stage #me-waypoints circle{fill:#147773;stroke:white;stroke-width:1.6}#stage #me-waypoints text{font-style:italic;fill:#155453!important}#stage .me-content article p{margin:4px 0 8px}dialog a{color:#145152}
+#reader,#overviewTitle{display:none}
+@media screen and (max-width:560px){
+ #stage[data-room="yes"] #reader{position:absolute;display:flex;align-items:center;gap:7px;left:8px;right:8px;bottom:72px;z-index:8;color:var(--me-text);background:var(--me-control-bg);border-radius:8px;padding:4px}
+ #reader button{padding:5px 9px;min-width:44px;font-size:18px}
+ #reader button:nth-child(2){flex:1;font-size:13px;border:0}
+ #stage[data-room="yes"] #overviewTitle{position:absolute;display:block;left:8px;right:8px;top:118px;color:#433823;text-align:center;font:23px Georgia,serif;pointer-events:none}
+ #stage[data-room="yes"] .me-layers{bottom:8px}
+ #stage[data-room="yes"] .me-layers--expanded{z-index:12}
+ #stage[data-room="yes"] .geo{display:none}
+}
+
+#journey:not([hidden]){display:flex;align-items:center;gap:6px;padding:5px 12px;color:#fffcf2;background:#214745}
+#journey div{flex:1;text-align:center;min-width:0}
+#journey small{display:block;color:#ffdd9f}
+#journey button{border:1px solid #ffffff50;min-width:44px}
+#journey #jump{border:0;min-height:26px;font:bold 17px Georgia,serif;text-decoration:underline;text-underline-offset:3px}
+#journey button:disabled{opacity:.35}
+body:has(#journey:not([hidden])){grid-template-rows:auto minmax(0,1fr) auto auto}
+body:has(#journey:not([hidden])) #reader{display:none!important}
+#stage [data-stop] .me-marker-dot{fill:#fff4ab!important;stroke:#9b2714!important;stroke-width:3;r:7px;filter:drop-shadow(0 0 3px #fff)!important}
+.start{display:block;background:#204d49;color:white;margin:10px 0}
+@media(max-width:560px){#journey:not([hidden]){gap:2px;padding:4px}#journey #jump{font-size:14px;padding:2px}body:has(#journey:not([hidden])) footer{display:none}}
+@media print{#journey{display:none!important}}
+
+#stage #modern-hydrography path{vector-effect:non-scaling-stroke;stroke-width:1.15px}
+#stage #modern-hydrography{stroke-opacity:.73}
+#sodomRange{display:none}
+#stage[data-travel=sodom] #sodomRange{display:inline}
+#stage[data-travel=sodom] [data-place-id=sodom] circle{opacity:0!important}
+#stage[data-travel] .me-toast{display:none}
+#stage[data-travel] .me-header .me-stories{display:none}
+#stage[data-travel] .me-header{display:flex;justify-content:space-between}
+#stage[data-travel] .me-search{width:min(190px,65%)}
+@media print{#stage #modern-hydrography path{stroke-width:.7px}}
+@@STYLE
+</style>
+<section id="recovery"><h2>Путь Авраама</h2><p>Если карта не открылась, проверьте, разрешён ли JavaScript в браузере.</p><ol>@@READING</ol><p>Указан порядок повествования. Точные дороги неизвестны.</p></section><nav><strong>Путь Авраама</strong>
+<select id="artwork" aria-label="Оформление"><option>A · Рельеф</option><option>B · Атлас</option><option>C · Гравюра</option><option >D · Лазурь</option><option>E · Медь</option><option>F · Кедр</option><option>G · Ночь</option><option selected>H · Графит</option></select>
+<button id="sequence">8 этапов</button><button id="profile">Профиль</button><select id="area" aria-label="Регион"><option>Вся карта</option><option>Месопотамия</option><option>Ханаан</option><option>Египет</option><option>Синай</option><option disabled>Регион</option></select><select id="sites" aria-label="Досье"><option value="">22 досье</option><option value="versions">Сравнить локализации…</option></select><button id="museum">Музей</button><button id="begin">Начать путь</button></nav>
+<aside id="rail"><div class="book">Б Ы Т И Е　 /　11 — 25</div><h1>Путь<br>Авраама</h1><p>От Ура Халдейского до земель Ханаана</p><div id="chapters"></div><button id="versions">Сравнить локализации</button><button id="finder" aria-label="Вернуться к общему виду"><svg viewBox="0 0 1900 1430"><image width="1900" height="1430" preserveAspectRatio="none"/><path fill="#041e2777" fill-rule="evenodd"/><rect fill="none" stroke="#fff9cd" stroke-width="18"/></svg></button><div class="railEnd"><div>Масштаб по широте центра</div><div id="ruler"><i></i><output></output></div></div></aside>
+<dialog aria-labelledby="episodesHeading"><button data-close type="button" style="float:right">Закрыть</button><h2 id="episodesHeading">Путь Авраама</h2><p>Бытие 11–25 · Порядок событий. Выберите «Показать на карте», чтобы пройти 19 событий. Положение древних дорог и некоторых мест остаётся спорным.</p><div id="steps"></div></dialog><main id="stage"></main><aside id="journey" hidden><button id="previous" aria-label="Назад по событиям">‹</button><div aria-live="polite"><small id="stepRef"></small><button id="jump"></button><span id="brief"></span></div><button id="next" aria-label="Следующее событие">›</button><button id="end" aria-label="Завершить обзор">×</button></aside><aside id="compare" hidden><div><select id="target" aria-label="Сравнить места"></select><select id="reading" aria-label="Выбрать локализацию"></select></div><button id="citation" aria-live="polite"></button><button aria-label="Закрыть сравнение" id="leave">×</button></aside><footer><span>Бытие 11–25  ·  <b style="color:#294d60">●</b> Контекст · <b style="color:#147773">●</b> Города у Евфрата · ○ Спорное место или кандидат  ·  Области без точек</span><span>Современный рельеф · Mapzen / USGS / NOAA · GSHHG / GMT</span></footer>
+<dialog id="cross" aria-labelledby="profileHeading"><button data-close type="button" style="float:right" aria-label="Закрыть профиль">×</button><h2 id="profileHeading">Профиль рельефа</h2>
+<div class="pair"><select id="from" aria-label="Начало"></select><button id="swap" aria-label="Поменять местами">⇄</button><select id="to" aria-label="Конец"></select></div>
+<h3></h3><svg role="img" aria-label="Профиль высот между выбранными ориентирами"></svg>
+<input type="range" min="0" max="256" value="128" aria-label="Положение на профиле"><output></output>
+<p>Расстояние рассчитано между ориентирами на эллипсоиде WGS84. Реальная дорога могла проходить иначе. Высоты современные, вертикальный масштаб увеличен. Голубые участки обозначают воду. Для спорных мест показана одна из версий.</p></dialog>
+<script>@@ENGINE</script>
+<script>
+const data=@@DATA,images=@@IMG,detail=@@LOCAL,base=@@SVG;
+const main=document.querySelector('main'),sites=document.querySelector('#sites'),area=document.querySelector('#area')
+const artwork=document.querySelector('#artwork');artwork.onchange=()=>{art(artwork.selectedIndex);map.refreshLabels()};let chosen=7
+function art(i){chosen=i;document.body.dataset.art='ABCDEFGH'[i];artwork.selectedIndex=i;document.querySelector('#relief')?.setAttribute('href',images[i]);document.querySelector('#detailDem')?.setAttribute('href',detail[i])}
+art(chosen)
+const dlg=document.querySelector('dialog')
+document.querySelector('#sequence').onclick=()=>dlg.showModal()
+for(const [i,s] of data.stages.entries()){
+ const block=document.createElement('section')
+ for(const [tag,txt] of [['h3',s.n+' · '+s.t],['b',s.r],['p',s.d]]){
+ const el=document.createElement(tag);el.textContent=txt;block.append(el)}
+ for(const p of data.places.filter(p=>p.stage===i)){
+ const btn=document.createElement('button');btn.textContent=p.name;btn.onclick=()=>{dlg.close();endJourney();leaveComparison();collection.revealLayers(p.id);area.selectedIndex=5;map.open(p.id)};block.append(btn)}
+ document.querySelector('#steps').append(block)}
+const sourceNote=document.createElement('details')
+sourceNote.innerHTML='<summary>Как читать карту</summary><p>Обзор и фрагмент Ханаана рассчитаны по современным высотам. Показаны места рассказа, а не траектория древней дороги. Синие и зелёные точки дают исторический контекст. Остановка у каждого из них не предполагается. Подпись области не указывает точного места.</p><p><a target="_blank" rel="noopener" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain Tiles · источники высот</a> · USGS, NASA, NOAA. Берега GSHHG, реки GMT. Проекция с основной параллелью 33° с. ш.</p>';dlg.append(sourceNote)
+const info=document.createElement("details");info.innerHTML="<summary>Города у Евфрата · источники</summary><p>Бытие 11:31 называет Ур и Харран. Три дополнительных памятника показывают географию региона. Остановки семьи Фарры в этих городах не установлены.</p>";for(const q of data.verified_waypoints){const a=document.createElement("a");a.textContent=q.source+" ↗";a.href=q.url;a.target="_blank";a.rel="noopener noreferrer";const p=document.createElement("p");p.append(a);info.append(p)}document.querySelector("#steps section").append(info)
+let context=document.createElement('h2');context.textContent='Исторический контекст';dlg.append(context)
+for(const q of data.backgroundReading){const d=document.createElement('details'),head=document.createElement('summary'),p=document.createElement('p');head.textContent=q.n+' · '+q.per;p.textContent=q.d;d.append(head,p);dlg.append(d)}
+if(main.clientWidth/main.clientHeight>1.92){
+ data.meta.viewport_init={cx:950,cy:735,w:Math.max(1900,1050*main.clientWidth/main.clientHeight)}
+ data.stories[0].viewport=[950,735,data.meta.viewport_init.w]
+}
+if(innerWidth<=560 && main.clientHeight<475)data.meta.mobile_viewport_init.cy=843
+const corpus=@@CORPUS
+const map=MapEngine.createMap(main,data,{archaeologyProjection:corpus.projection,fitWorldOnResize:true,showIntro:false,photoLoading:"on-demand",baseGeoUrl:URL.createObjectURL(new Blob([base],{type:'image/svg+xml'})),kmPerUnit:null,scaleStatus:'uncalibrated',coordinateSpace:{family:'ane-core-study'},minW:72,maxW:Math.max(2600,1430*main.clientWidth/main.clientHeight),padX:0,padY:0})
+map.applyMapTheme('light',false,false)
+const ready=new MutationObserver(()=>{if(document.querySelector('#relief')){ready.disconnect();art(chosen)}});ready.observe(main,{subtree:true,childList:true})
+for(const p of data.places)sites.add(new Option(p.name,p.id))
+sites.onchange=()=>{if(sites.value==="versions")compare("ur");else if(sites.value)map.open(sites.value);sites.selectedIndex=0}
+function closeDossier(){if(main.querySelector('.me-panel--open'))map.close()}
+area.onchange=()=>{endJourney();leaveComparison();if(main.dataset.activeStory!=='main')map.setStory('main');else closeDossier();let [x,y,w,h]=[[950,715,1900,1430],[1280,694,1050,900],[680,937,396,334],[349,1110,630,435],[525,1130,440,390]][area.selectedIndex];map.flyTo(x,y,Math.max(w,h*main.clientWidth/main.clientHeight),450)}
+if(innerWidth<=560)area.selectedIndex=2
+if(main.clientWidth/main.clientHeight>1.92 && !location.search)map.flyTo(950,715,Math.max(1900,1430*main.clientWidth/main.clientHeight),100)
+
+const reader=document.createElement('div'),heading=document.createElement('div')
+heading.id='overviewTitle';heading.textContent='Путь Авраама'
+reader.id='reader';reader.innerHTML='<button aria-label="Предыдущий этап">‹</button><button></button><button aria-label="Следующий этап">›</button>'
+main.append(reader,heading)
+let index=0
+function go(delta){
+ index=(index+delta+data.stages.length)%data.stages.length
+ const stage=data.stages[index]
+ reader.children[1].textContent=stage.n+' · '+stage.t+' · '+stage.r
+}
+go(0)
+reader.children[0].onclick=()=>go(-1)
+reader.children[2].onclick=()=>go(1)
+reader.children[1].onclick=()=>{dlg.showModal();document.querySelectorAll('#steps section')[index].scrollIntoView({block:'start'})}
+const camera=main.querySelector('.me-canvas svg')
+function room(){
+ const v=camera.viewBox.baseVal
+ const padTop=-v.y*main.clientHeight/v.height,padBottom=(v.y+v.height-1430)*main.clientHeight/v.height
+ const state=innerWidth<=560&&padTop>156&&padBottom>156?'yes':'no'
+ if(main.dataset.room!==state)main.dataset.room=state
+}
+new MutationObserver(room).observe(camera,{attributes:true,attributeFilter:['viewBox']})
+room()
+@@JOURNEY
+@@SHELL
+const profiles=@@PAIRS
+@@PROFILE
+@@MUSEUM
+@@LOOKUP
+let screenArt=null
+window.addEventListener('beforeprint',()=>{
+ if(screenArt===null)screenArt=chosen
+ art(5);ruler();main.append(document.querySelector('#ruler'))
+})
+window.addEventListener('afterprint',()=>{
+ if(screenArt!==null)art(screenArt)
+ screenArt=null;ruler();map.refreshLabels()
+})
+function confirmMap(){
+ if(main.querySelector('#relief')?.getAttribute('href')?.startsWith('data:image/')){
+  document.querySelector('#recovery')?.remove()
+  return true
+ }
+}
+if(!confirmMap()){
+ const initCheck=new MutationObserver(()=>{if(confirmMap())initCheck.disconnect()})
+ initCheck.observe(main,{subtree:true,childList:true,attributes:true,attributeFilter:['href']})
+}
+</script></html>
