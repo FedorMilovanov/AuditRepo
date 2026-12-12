@@ -29,6 +29,8 @@ for a,b,c in zip(m['records'],reg,r['places']):
  if c['id']=='sodom':c['name']='Содом · кандидат'
  if b.get('identifications'):
   c['dispute']=(c.get('dispute') or '')+'<h4>Локализации в реестре GB</h4>'+''.join('<p>'+q['label']+' · '+dict(consensus='согласованная',primary='основная версия',candidate='кандидат',alternative='альтернатива',minor='малораспространённая версия',rejected='отклонена').get(q['status'],q['status'])+(' · погрешность до %g км'%(q['accuracyMeters']/1000) if q.get('accuracyMeters') else '')+'</p>' for q in b['identifications'])
+ if a['type']!='region' and len(b.get('identifications',[]))>1:
+  c['readings']=[{k:q[k] for k in ('label','lat','lng','status','accuracyMeters','sources') if k in q} for q in b['identifications'] if q['status']!='rejected']
 r['backgroundReading']=[{k:x[k] for k in ('n','d','per')} for x in r['ctx']]
 for k in ['ctx','route_via','overlays','places_index','ctx_index','stages_index']:r.pop(k,None)
 r['ctx']=[]
@@ -40,7 +42,7 @@ r['meta'].pop('coord_system',None)
 from hydro import svg_water
 svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1430"><image />'+svg_water()+'</svg>' 
 def tile(name):
- return ['data:image/webp;base64,'+base64.b64encode(P(name+str(i)+'.webp').read_bytes()).decode() for i in range(5)]
+ return ['data:image/webp;base64,'+base64.b64encode(P(name+str(i)+'.webp').read_bytes()).decode() for i in range(6)]
 imgs=tile('all')
 local=tile('local')
 scale=m['projection']['unitsPerDegreeLatitude']
@@ -61,7 +63,8 @@ cx=(q['lng']-27)*1900/23;cy=(41.2-q['lat'])*scale
 rx=radius/111.32/math.cos(math.radians(q['lat']))*1900/23
 ry=radius/110.87*scale
 a+=f'<ellipse id="sodomRange" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#9e3f2422" stroke="#9e3f24" stroke-dasharray="4 3" stroke-width="1.8" vector-effect="non-scaling-stroke"><title>Ориентировочная погрешность локализации 25 км</title></ellipse>'
-svg=svg.replace('</svg>',f'<g id="graticule" stroke="#674a29" stroke-width="1" opacity=".21">{grid}</g>{a}</svg>')
+from lettering import lettering
+svg=svg.replace('</svg>',lettering()+f'<g id="graticule" stroke="#674a29" stroke-width="1" opacity=".21">{grid}</g>{a}</svg>')
 from study import enrich
 import subprocess
 enrich(r)
@@ -72,4 +75,4 @@ for file,key in [('engine.js','engine'),('route.json','candidate')]:
 eng=subprocess.run(['patch','--batch','--fuzz=0','-s','-o','-', 'engine.js','engine-study.patch'],capture_output=True,check=True).stdout.decode()
 P('pilot.js').write_text(eng)
 from profiles import sections
-P('Abraham.html').write_text(read('template.html').replace('@@PROFILE',read('profile.js')).replace('@@PAIRS',js(sections(r,reg))).replace('@@STYLE',read('atlas.css')).replace('@@SHELL',read('atlas.js')).replace('@@JOURNEY',read('journey.js')).replace('@@ENGINE',eng).replace('@@DATA',js(r)).replace('@@SVG',js(svg)).replace('@@IMG',js(imgs)).replace('@@LOCAL',js(local)))
+P('Abraham.html').write_text(read('template.html').replace('@@PROFILE',read('profile.js')).replace('@@PAIRS',js(sections(r,reg))).replace('@@STYLE',read('atlas.css')).replace('@@SHELL',read('atlas.js')+'\n'+read('versions.js')).replace('@@JOURNEY',read('journey.js')).replace('@@ENGINE',eng).replace('@@DATA',js(r)).replace('@@SVG',js(svg)).replace('@@IMG',js(imgs)).replace('@@LOCAL',js(local)))

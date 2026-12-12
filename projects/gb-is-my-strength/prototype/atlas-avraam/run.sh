@@ -3,7 +3,8 @@ python build.py
 python print.py
 pdftoppm -scale-to 900 -singlefile -png Abraham.pdf proof
 python interactions.py
-python qa.py &
+python compare.py
+python -u qa.py &
 qa=$!
 python scan.py &
 scan=$!

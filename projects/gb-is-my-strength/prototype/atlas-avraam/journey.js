@@ -29,6 +29,7 @@ function endJourney(){
  main.querySelectorAll('[data-stop]').forEach(n=>n.removeAttribute('data-stop'))
 }
 function travel(i){
+ leaveComparison();document.querySelector("#brief").textContent=notes[i];journey.style.setProperty("--done",100*(i+1)/sequence.length+"%")
  const [id,label,ref,chapter]=sequence[i]
  map.close();if(current<0){if(main.dataset.activeStory!=='main')map.setStory('main')}
  endJourney();current=i;journey.hidden=false;area.selectedIndex=i<2?1:id==="egypt"?3:2;main.dataset.travel=id
@@ -54,3 +55,24 @@ document.querySelectorAll('#steps section').forEach((el,k)=>{
 area.addEventListener('change',endJourney)
 sites.addEventListener('change',endJourney)
 main.addEventListener('click',e=>{if(e.target.closest('.me-story-chip,[data-zoom=reset]'))endJourney()})
+const notes=[
+ 'Фарра выводит семью из Ура. Цель пути уже названа — земля Ханаанская.',
+ 'Семья останавливается в Харране. Отсюда Аврам отправится в Ханаан.',
+ 'У дубравы Море Аврам получает обещание о земле и строит жертвенник.',
+ 'Шатёр стоит между двумя городами. Бет-Эль к западу, Гай к востоку.',
+ 'Аврам снимает шатёр и продолжает путь на юг.',
+ 'Голод приводит Аврама в Египет. Место его пребывания не названо.',
+ 'Из Египта Аврам вместе с Сарой и Лотом возвращается в Негев.',
+ 'Аврам возвращается туда, где прежде стоял его шатёр.',
+ 'После расставания с Лотом Аврам селится у дубравы Мамре.',
+ 'Узнав о пленении Лота, Аврам собирает своих людей и идёт в погоню.',
+ 'В рассказе Хова находится к северу от Дамаска. Её положение спорно.',
+ 'В знойный час Авраам сидит у входа в шатёр. Здесь начинается встреча с тремя путниками.',
+ 'Теперь повествование следует за Лотом. Вечером у ворот Содома он встречает двух ангелов.',
+ 'К восходу солнца Лот достигает Цоара.',
+ 'В рассказе появляется Авимелех, царь Герара.',
+ 'У колодца Авраам и Авимелех скрепляют клятвой свой договор.',
+ 'Земля Мория названа в тексте. Связь с Иерусалимом опирается на традицию.',
+ 'Авраам возвращается к слугам. Вместе они отправляются в Беэр-Шеву.',
+ 'После смерти Сарры Авраам приобретает поле и пещеру Махпела близ Мамре.'
+]

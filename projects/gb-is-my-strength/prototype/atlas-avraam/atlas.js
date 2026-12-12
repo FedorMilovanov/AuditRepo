@@ -17,6 +17,7 @@ new MutationObserver(reflect).observe(journey,{attributes:true,attributeFilter:[
 function ruler(){
  const m=camera.getScreenCTM(),v=camera.viewBox.baseVal
  if(!m||m.a<=0)return
+ camera.style.setProperty("--min-type",Math.min(16,11/m.a)+"px");camera.style.setProperty("--max-type",17/m.a+"px");camera.style.setProperty("--halo",2/m.a+"px")
  const latitude=41.2-(v.y+v.height/2)*23*Math.cos(33*Math.PI/180)/1900
  const phi=latitude*Math.PI/180
  const kmPerDegree=6378.137*Math.PI/180*Math.cos(phi)/Math.sqrt(1-0.0066943799901413165*Math.sin(phi)**2)
@@ -30,3 +31,18 @@ function ruler(){
 new MutationObserver(ruler).observe(camera,{attributes:true,attributeFilter:['viewBox']})
 new ResizeObserver(ruler).observe(main)
 ruler()
+// Locator uses the same projection, art and live camera as the main SVG.
+const finder=document.querySelector('#finder')
+function locate(){
+ const v=camera.viewBox.baseVal
+ const l=Math.max(0,v.x),t=Math.max(0,v.y),r=Math.min(1900,v.x+v.width),b=Math.min(1430,v.y+v.height)
+ const box=finder.querySelector('rect')
+ for(const [k,val] of Object.entries({x:l,y:t,width:r-l,height:b-t}))box.setAttribute(k,val)
+ finder.querySelector('path').setAttribute('d','M0 0H1900V1430H0Z M'+l+' '+t+'H'+r+'V'+b+'H'+l+'Z')
+ finder.hidden=r-l>1830&&b-t>1340
+}
+function locateArt(){finder.querySelector('image').setAttribute('href',images[chosen])}
+artwork.addEventListener('change',locateArt)
+finder.onclick=()=>{leaveComparison();endJourney();area.selectedIndex=0;area.onchange()}
+new MutationObserver(locate).observe(camera,{attributes:true,attributeFilter:['viewBox']})
+locateArt();locate()

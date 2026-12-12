@@ -99,10 +99,10 @@ body:has(#journey:not([hidden])) #reader{display:none!important}
 @@STYLE
 </style>
 <nav><strong>Путь Авраама</strong>
-<select id="artwork" aria-label="Оформление"><option>A · Рельеф</option><option>B · Атлас</option><option>C · Гравюра</option><option selected>D · Лазурь</option><option>E · Медь</option></select>
-<button id="sequence">8 этапов</button><button id="profile">Профиль</button><select id="area" aria-label="Регион"><option>Вся карта</option><option>Месопотамия</option><option>Ханаан</option><option>Египет</option><option>Синай</option></select><select id="sites" aria-label="Досье"><option value="">22 досье</option></select><button id="begin">Начать путь</button></nav>
-<aside id="rail"><div class="book">Б Ы Т И Е　 /　11 — 25</div><h1>Путь<br>Авраама</h1><p>От Ура Халдейского до земель Ханаана</p><div id="chapters"></div><div class="railEnd"><div>Масштаб по широте центра</div><div id="ruler"><i></i><output></output></div></div></aside>
-<dialog><form method="dialog"><button style="float:right">Закрыть</button></form><h2>Путь Авраама</h2><p>Бытие 11–25 · Порядок событий. Выберите «Показать на карте», чтобы пройти 19 событий. Положение древних дорог и некоторых мест остаётся спорным.</p><div id="steps"></div></dialog><main id="stage"></main><aside id="journey" hidden><button id="previous" aria-label="Назад по событиям">‹</button><div aria-live="polite"><small id="stepRef"></small><button id="jump"></button></div><button id="next" aria-label="Следующее событие">›</button><button id="end" aria-label="Завершить обзор">×</button></aside><footer><span>Бытие 11–25  ·  <b style="color:#294d60">●</b> Контекст · <b style="color:#147773">●</b> Города у Евфрата · ○ Спорное место или кандидат  ·  Области без точек</span><span>Современный рельеф · Mapzen / USGS / NOAA · GSHHG / GMT</span></footer>
+<select id="artwork" aria-label="Оформление"><option>A · Рельеф</option><option>B · Атлас</option><option>C · Гравюра</option><option >D · Лазурь</option><option>E · Медь</option><option selected>F · Кедр</option></select>
+<button id="sequence">8 этапов</button><button id="profile">Профиль</button><select id="area" aria-label="Регион"><option>Вся карта</option><option>Месопотамия</option><option>Ханаан</option><option>Египет</option><option>Синай</option><option disabled>Регион</option></select><select id="sites" aria-label="Досье"><option value="">22 досье</option><option value="versions">Сравнить локализации…</option></select><button id="begin">Начать путь</button></nav>
+<aside id="rail"><div class="book">Б Ы Т И Е　 /　11 — 25</div><h1>Путь<br>Авраама</h1><p>От Ура Халдейского до земель Ханаана</p><div id="chapters"></div><button id="versions">Сравнить локализации</button><button id="finder" aria-label="Вернуться к общему виду"><svg viewBox="0 0 1900 1430"><image width="1900" height="1430" preserveAspectRatio="none"/><path fill="#041e2777" fill-rule="evenodd"/><rect fill="none" stroke="#fff9cd" stroke-width="18"/></svg></button><div class="railEnd"><div>Масштаб по широте центра</div><div id="ruler"><i></i><output></output></div></div></aside>
+<dialog><form method="dialog"><button style="float:right">Закрыть</button></form><h2>Путь Авраама</h2><p>Бытие 11–25 · Порядок событий. Выберите «Показать на карте», чтобы пройти 19 событий. Положение древних дорог и некоторых мест остаётся спорным.</p><div id="steps"></div></dialog><main id="stage"></main><aside id="journey" hidden><button id="previous" aria-label="Назад по событиям">‹</button><div aria-live="polite"><small id="stepRef"></small><button id="jump"></button><span id="brief"></span></div><button id="next" aria-label="Следующее событие">›</button><button id="end" aria-label="Завершить обзор">×</button></aside><aside id="compare" hidden><div><select id="target" aria-label="Сравнить места"></select><select id="reading" aria-label="Выбрать локализацию"></select></div><button id="citation" aria-live="polite"></button><button aria-label="Закрыть сравнение" id="leave">×</button></aside><footer><span>Бытие 11–25  ·  <b style="color:#294d60">●</b> Контекст · <b style="color:#147773">●</b> Города у Евфрата · ○ Спорное место или кандидат  ·  Области без точек</span><span>Современный рельеф · Mapzen / USGS / NOAA · GSHHG / GMT</span></footer>
 <dialog id="cross"><form method="dialog"><button style="float:right" aria-label="Закрыть профиль">×</button></form><h2>Профиль рельефа</h2>
 <div class="pair"><select id="from" aria-label="Начало"></select><button id="swap" aria-label="Поменять местами">⇄</button><select id="to" aria-label="Конец"></select></div>
 <h3></h3><svg role="img" aria-label="Профиль высот между выбранными ориентирами"></svg>
@@ -112,8 +112,8 @@ body:has(#journey:not([hidden])) #reader{display:none!important}
 <script>
 const data=@@DATA,images=@@IMG,detail=@@LOCAL,base=@@SVG;
 const main=document.querySelector('main'),sites=document.querySelector('#sites'),area=document.querySelector('#area')
-const artwork=document.querySelector('#artwork');artwork.onchange=()=>art(artwork.selectedIndex);let chosen=3
-function art(i){chosen=i;document.body.dataset.art='ABCDE'[i];artwork.selectedIndex=i;document.querySelector('#relief')?.setAttribute('href',images[i]);document.querySelector('#detailDem')?.setAttribute('href',detail[i])}
+const artwork=document.querySelector('#artwork');artwork.onchange=()=>art(artwork.selectedIndex);let chosen=5
+function art(i){chosen=i;document.body.dataset.art='ABCDEF'[i];artwork.selectedIndex=i;document.querySelector('#relief')?.setAttribute('href',images[i]);document.querySelector('#detailDem')?.setAttribute('href',detail[i])}
 art(chosen)
 const dlg=document.querySelector('dialog')
 document.querySelector('#sequence').onclick=()=>dlg.showModal()
@@ -134,11 +134,11 @@ if(main.clientWidth/main.clientHeight>1.92){
  data.stories[0].viewport=[950,735,data.meta.viewport_init.w]
 }
 if(innerWidth<=560 && main.clientHeight<475)data.meta.mobile_viewport_init.cy=843
-const map=MapEngine.createMap(main,data,{showIntro:false,photoLoading:"on-demand",baseGeoUrl:URL.createObjectURL(new Blob([base],{type:'image/svg+xml'})),kmPerUnit:null,scaleStatus:'uncalibrated',coordinateSpace:{family:'ane-core-study'},minW:225,maxW:Math.max(2600,1180*main.clientWidth/main.clientHeight),padX:0,padY:0})
+const map=MapEngine.createMap(main,data,{showIntro:false,photoLoading:"on-demand",baseGeoUrl:URL.createObjectURL(new Blob([base],{type:'image/svg+xml'})),kmPerUnit:null,scaleStatus:'uncalibrated',coordinateSpace:{family:'ane-core-study'},minW:72,maxW:Math.max(2600,1180*main.clientWidth/main.clientHeight),padX:0,padY:0})
 map.applyMapTheme('light',false,false)
 const ready=new MutationObserver(()=>{if(document.querySelector('#relief')){ready.disconnect();art(chosen)}});ready.observe(main,{subtree:true,childList:true})
 for(const p of data.places)sites.add(new Option(p.name,p.id))
-sites.onchange=()=>{if(sites.value)map.open(sites.value);sites.selectedIndex=0}
+sites.onchange=()=>{if(sites.value==="versions")compare("ur");else if(sites.value)map.open(sites.value);sites.selectedIndex=0}
 area.onchange=()=>{map.close();map.setStory('main');let [x,y,w,h]=[[950,715,1900,1100],[1280,694,1050,900],[680,937,396,334],[349,1110,630,435],[525,1130,440,390]][area.selectedIndex];map.flyTo(x,y,Math.max(w,h*main.clientWidth/main.clientHeight),450)}
 if(innerWidth<=560)area.selectedIndex=2
 if(main.clientWidth/main.clientHeight>1.92 && !location.search)map.flyTo(950,715,Math.max(1900,1180*main.clientWidth/main.clientHeight),100)

@@ -5,3 +5,4 @@ pyproj==3.8.0
 shapely==2.2.0
 basemap-data-hires==2.0.0
 playwright==1.62.0
+pypdf==6.21.4

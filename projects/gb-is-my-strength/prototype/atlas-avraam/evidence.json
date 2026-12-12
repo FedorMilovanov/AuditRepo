@@ -1,0 +1,78 @@
+{
+  "candidate": "W05",
+  "baseline": "0b16cd05b5dc59597ecdc263d5f60e55f45a04f1",
+  "browser": "Chromium 141.0.7390.0",
+  "screens": [
+    "1440x1010",
+    "390x844",
+    "320x568",
+    "844x390"
+  ],
+  "checks": {
+    "compare.py": [
+      "1440 31 localizations OK",
+      "390 31 localizations OK",
+      "320 31 localizations OK",
+      "844 31 localizations OK"
+    ],
+    "qa.py": [
+      "errors [] final 0 -35.43402777777783 1900 1500.8680555555557",
+      "errors [] final 0 -965.7692307692307 1900 3361.5384615384614",
+      "errors [] final 0 -478.4375 1900 2386.875",
+      "errors [] final -505.1724137931035 165 2910.344827586207 1100"
+    ],
+    "measure.py": [
+      "1440 profile, reverse, keyboard, layout OK []",
+      "390 profile, reverse, keyboard, layout OK []",
+      "320 profile, reverse, keyboard, layout OK []",
+      "844 profile, reverse, keyboard, layout OK []"
+    ],
+    "pathcheck.py": [
+      "390 19 forward, back and exit OK",
+      "1440 19 forward, back and exit OK",
+      "320 19 forward, back and exit OK",
+      "844 19 forward, back and exit OK"
+    ],
+    "interactions.py": [
+      "Image handler with local fixture OK"
+    ],
+    "scan.py": [
+      "320 -1 [5, []]",
+      "320 1 [4, []]",
+      "320 2 [7, []]",
+      "320 0 [10, []]",
+      "390 -1 [8, []]",
+      "390 1 [5, []]",
+      "390 2 [8, []]",
+      "390 0 [12, []]",
+      "1440 -1 [12, []]",
+      "1440 1 [9, []]",
+      "1440 2 [8, []]",
+      "1440 0 [12, []]",
+      "844 -1 [12, []]",
+      "844 1 [10, []]",
+      "844 2 [7, []]",
+      "844 0 [12, []]"
+    ]
+  },
+  "sha256": {
+    "Abraham.html": "77c321d365cee5f66a2e90455a8a112f71caebd1337c165e39a82a31ec8d1b9b",
+    "Abraham.pdf": "cc85c88dd1585296559637d0bbab60dd6affda52fdea40507ee1685807774581",
+    "F.png": "149cd5d369ee6bf17e1d40340d0604cc8c8bb8b704040c39c13a459b3fc3fb15",
+    "mamre.png": "b4200eb41c5ad1a6b25df45ea58e46132704bf60fc8f05ca302bc7923e5fa297",
+    "sodom390.png": "c9b338b11dd470c3ac1bfbacdb76bd873517efef306eea86589c3cb67cc91b7b",
+    "event390-2.png": "6ed822d924156338b64467ee3572b1dfe7af8cdd2a22b711dec6d777a2922550",
+    "all5.webp": "bd9ea107f673084a2856f172238848fde7603de0470d12e40ab84f201aef4aa7",
+    "local5.webp": "e212ada2944dc034bb0e2c9cdc9cd9077624a005db61e344a3c7e27daaa9f3fd",
+    "engine.js": "13ffc34a8c2300a51736c64a9f4eb042a3d8f7d75ff6c16d28e5208a053e4b7d",
+    "registry.json": "b48950dbf5c3d08e6d8b6a7c4f616dabbd69302a10d7439649be2ad29a4b2d97",
+    "route.json": "b33e9a0c0610a21421e1b290cf097a83e40f88b987e3916319cc678f73dd39fa"
+  },
+  "limitations": [
+    "Chromium only",
+    "photo retry uses a fixture",
+    "modern terrain",
+    "no historic route inferred",
+    "standalone candidate only"
+  ]
+}

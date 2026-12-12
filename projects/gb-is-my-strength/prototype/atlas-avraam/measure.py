@@ -28,6 +28,9 @@ with sync_playwright() as pw:
    p.wait_for_timeout(420)
    assert p.evaluate("current===8 && document.querySelectorAll('#chapters [aria-current=true]').length===1")
    p.screenshot(path='mamre.png')
+   assert p.evaluate('finder.getBoundingClientRect().bottom<=innerHeight && finder.getBoundingClientRect().height>0')
+   p.click('#finder');assert p.locator('#journey').is_hidden()
+   p.locator('#chapters button').nth(3).click()
    p.click('#end')
    for i in [1,2,3,4,0]:
     p.select_option('#area',index=i);p.wait_for_timeout(220)
