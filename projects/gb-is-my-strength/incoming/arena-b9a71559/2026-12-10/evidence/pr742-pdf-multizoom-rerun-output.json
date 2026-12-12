@@ -1,0 +1,52 @@
+{
+  "browserVersion": "153.0.8010.0",
+  "mapsArchCheck": {
+    "sheet-engine.js_bytes": 97403,
+    "sheet-avraam.html_bytes": 259957,
+    "sheet-avraam_svg_bytes": 98277,
+    "sheet-avraam_svg_counts": {
+      "path": 254,
+      "text": 146,
+      "use": 103,
+      "symbol": 6,
+      "g": 127
+    },
+    "base-geo.svg_bytes": 52435,
+    "base-geo-mediterranean.svg_bytes": 10397,
+    "base-geo-urheimat.svg_bytes": 7276,
+    "avraam-app.js_bytes": 247987,
+    "shvatim_regions": 13
+  },
+  "multiZoomPflp": [
+    {
+      "zoom": 1,
+      "activePlaces": 77,
+      "placed": 37
+    },
+    {
+      "zoom": 2,
+      "activePlaces": 77,
+      "placed": 54
+    },
+    {
+      "zoom": 4,
+      "activePlaces": 77,
+      "placed": 77
+    }
+  ],
+  "pdfComparison": {
+    "paperFxOn": {
+      "bytes": 23466929,
+      "imageXObjects": 16,
+      "smaskCount": 15,
+      "flateStreams": 247
+    },
+    "vectorModeNoFilters": {
+      "bytes": 929319,
+      "imageXObjects": 0,
+      "smaskCount": 8,
+      "flateStreams": 236
+    },
+    "sizeReductionRatio": 25.25
+  }
+}
