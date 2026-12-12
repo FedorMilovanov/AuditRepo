@@ -57,3 +57,15 @@ node admission-gap.mjs /path/to/product-clone /path/to/scenario-publishable
 `admission_gap.py` is the inert-data companion (no dagre, no Product code): it
 tabulates the tier funnel, the five ref09 raw records with their name sources, the
 name-quality trap, and cluster coverage. It reads the raw v2 corpus and nothing else.
+
+`badge-budget.mjs` closes the last inference gap of the WITNESS-01 directive. It
+executes the shipped `semanticGraph.ts` and bisects the canvas: the visible L0
+count is a step function of canvas HEIGHT (5 at >= 426 px, 4 from 315 to 426,
+3 below 315 or at any zoom <= 0.0169) with a **floor of three** at every zoom
+down to 1e-5. Width is not a lever (zoom is 0.0430 at every width from 1920 to
+360 px at height 700). It also parses the page's CSS height budget and prints the
+one table that turns a single witness number into a verdict.
+
+```
+GB_SOURCE=/tmp/gb850 node artifacts/scene-layout/badge-budget.mjs
+```

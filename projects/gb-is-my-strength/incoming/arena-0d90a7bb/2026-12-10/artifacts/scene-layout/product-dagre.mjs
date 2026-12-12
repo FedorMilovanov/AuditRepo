@@ -11,7 +11,20 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 
-const require = createRequire('/home/user/work/');
+// Node has no package installer on the audit host, so the harness resolves dagre
+// from a directory given by GB_DEPS. Keep dependencies OUT of AuditRepo: repo-root
+// npm breaks the validator, and a node_modules dir here would be admitted as
+// artifact noise. Order: GB_DEPS, then the two scratch locations that past waves
+// used, so old commands keep working.
+const depRoots = [process.env.GB_DEPS, '/home/user/work/', '/tmp/audit-deps/'].filter(Boolean);
+const depRoot = depRoots.find((d) => fs.existsSync(path.join(d, 'node_modules', '@dagrejs', 'dagre')));
+if (!depRoot) {
+  throw new Error(`@dagrejs/dagre not found. Install it outside the repo and point at it:\n`
+    + `  mkdir -p /tmp/audit-deps && cd /tmp/audit-deps && npm init -y && npm i @dagrejs/dagre@3.1.5\n`
+    + `  GB_DEPS=/tmp/audit-deps node <script>\n`
+    + `looked in: ${depRoots.join(', ')}`);
+}
+const require = createRequire(path.join(depRoot, 'noop.js'));
 const dagre = require('@dagrejs/dagre');
 
 export async function runProductDagre(P) {
