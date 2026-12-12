@@ -1,4 +1,4 @@
-# VCM · Доставка и восстановление · ASTRO W01–W05
+# VCM · Доставка и восстановление · ASTRO W01–W06
 
 12 декабря 2026 года · [MASTER](../verified/MASTER_BUG_MATRIX.md) · [история изменений](../verified/CLOSURE_LEDGER.md) · [исходная волна 10 декабря](2026-12-10-publication-delivery-wave2.md) · [предыдущие расследования 8 декабря](2026-12-08-publication-reliability.md).
 
@@ -298,3 +298,50 @@ for state in ['pending','unknown','dispatching','failed','skipped','published']:
     item,reason=strict_next_item(r,led)
     print(state,skipped,item.publication_id if item else reason)
 ```
+
+## W06 · Что дошло до читателя и где теряется запись результата
+
+**Срез 12 декабря.** В [дереве workflow](https://github.com/FedorMilovanov/video-channel-manager/tree/2da4952af8a6bb0b88e62da7e2395ba49734f61f/.github/workflows) 47 YAML, по API workflows 46 active, вручную отключён lord-god-instagram-carousel-cloud-20261116. Только пять файлов с schedule. Два служебных (backlog и secret-scan), три публикационных (Quote V6, Quiz 04 и Charnock с отдельным LORDCHRIST_CHARNOCK_RECOVERY_ENABLED). Статус active не доказывает разрешение на отправку. В текущих legacy Lordchrist, Shorts4, Milovi feed, Svodka scheduled publisher, TLP illustrated quiz и VK postponed wave нет собственного cron. Проверять отдельно внешний dispatch и уже созданные отложенные записи провайдера. Самостоятельные часы YouTube и RUTUBE из этого набора не следуют. Не включать расписания массово.
+
+**Измерение.** GET actions/runs?event=schedule&per_page=100, от [47503084945](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/47503084945) (05.12 09:13:02 UTC) до [48932702870](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48932702870) (12.12 04:47:55 UTC). Границы выборки неполные. 48 V6, 30 Quiz, 11 Charnock, 7 backlog, 3 старого Lordchrist, 1 secret-scan. Исторический запуск [48485922343](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48485922343) не доказывает наличие cron в текущем legacy YAML. Для каждого завершённого V6 прочитаны jobs и заключения шагов.
+
+- 44 success. В 37 preflight успешен, запись intent и send пропущены (пример [48922971982](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48922971982)). В [строках 206–235](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/.github/workflows/lordchrist-quote-v6-publisher.yml#L206-L235) код 3 преобразуется в prepared=false и exit 0. Сюда могут входить повторные тики, закрытое окно и HOLD. По одним steps нельзя классифицировать все 37 и считать их пропущенными публикациями.
+- 7 дошли до send. [48823512751](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48823512751) → №1652, [48578502513](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48578502513) → №1651, [48303726355](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48303726355) → №1648, [48109124807](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48109124807) → №1647, [47792859385](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/47792859385) → №1645, [47629545519](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/47629545519) → №1643, [47520136328](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/47520136328) → №1642. У всех attempt 1. В [dispatches/v6](https://github.com/FedorMilovanov/video-channel-manager/tree/fcd63d8a6ebfb2bcae5510c7653f34b7d5e2cdb4/content/telegram/lordchrist/dispatches/v6) сопоставлены dispatch.json и outcome.json по publication_id, queue_digest, intent_id, run и attempt. 7 verified, 7 разных message_id, канал @lordchrist и соответствующие URL. Для оформления см. W03. Клиентский вид и отсутствие других копий на стороне Telegram требуют независимого наблюдения.
+- 3 failure ([48086167771](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48086167771), [48053388129](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48053388129), [47958505612](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/47958505612)) на первом Require verified current-main CI, send пропущен во всех трёх. Наличие готового материала в эти моменты не доказано. Ещё один queued на срезе. Для метрики своевременности сопоставлять уникальные разрешённые слоты с подтверждениями и временем, исключать резервные тики из знаменателя. В существующий summary выводить причину no-op, ближайшее допустимое окно и ссылку на результат без повторного согласования текста.
+
+### VCM-INTENT · Два разных обрыва после Telegram
+
+1. **Отказ архива.** [V6, строки 270–313](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/.github/workflows/lordchrist-quote-v6-publisher.yml#L270-L313). При наличии outcome обёртка возвращает 0 даже для неопределённого эффекта. Затем upload-artifact, затем commit/push. Оба условия проверяют только steps.send.outcome == 'success'. [GitHub применяет неявный success()](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions). Если upload завершится ошибкой, сохранение будет пропущено при уже возможном эффекте. Это вывод из семантики YAML, в трёх фактических отказах выше такой последовательности не было. Минимальное изменение по образцу legendary-poet-illustrated-quiz.yml — для persist явно !cancelled() && steps.send.outcome == 'success', проверить принадлежность локального результата текущему intent и сохранить как verified либо блокировку по его фактическому содержанию. Ошибка архива остаётся видимой. Не объявлять весь run успешным.
+2. **Архив есть, push не подтверждён.** В успешном [48823512751](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48823512751) есть artifact 16544277475, lordchrist-v6-outcome-48823512751-1, 415 байт по API. В YAML retention 30 дней. Содержимое сверено по защищённому outcome, ZIP отдельно не проверялся. Поиск v6-outcome, dispatches/v6 и quote-v6-publication-ledger по 47 YAML даёт только сам publisher. Его действия publish, skip-blocked и миграция. Quiz 04 имеет reconcile-outcome. [Существующий обработчик Lordchrist](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/src/video_channel_manager/telegram_lordchrist_outcome_artifact.py#L170-L203) принимает другой workflow и префикс. Уточнение W02 §3 — для V6 готовый путь через этот обработчик не работает. Сохранять проверку происхождения.
+
+**Воспроизведение.** Из корня Product указанной версии, Python без сети. Синтетически меняем conclusion на failure, оставляем заведомо неверный event для контрольной ветки. Выполнено. V6 отвергнут по пути, legacy проходит до проверки события. Это проверка маршрутизации, без имитации успешной проверки ZIP.
+
+```python
+from __future__ import annotations
+from pathlib import Path
+from types import SimpleNamespace
+import re
+s = Path("src/video_channel_manager/telegram_lordchrist_outcome_artifact.py").read_text().splitlines()
+exec("\n".join(s[22:23]+s[24:25]+s[138:150]+s[169:284]))
+rid = "48823512751"
+assert artifact_name(rid, "1") != f"lordchrist-v6-outcome-{rid}-1"
+for path, expected in [(".github/workflows/lordchrist-quote-v6-publisher.yml",
+                        "source run is not the Lordchrist provider workflow"),
+                       (SOURCE_WORKFLOW, "source Lordchrist run event differs")]:
+    try:
+        prove_lordchrist_provider_outcome_artifact(
+            run_payload=dict(path=path, head_branch="main", status="completed",
+                             conclusion="failure", run_attempt=1, event="schedule"),
+            jobs_payload={}, artifacts_payload={}, source_run_id=rid,
+            source_run_attempt="1", requested_publication_id="fixture",
+            dispatch=SimpleNamespace(dispatch_mode="manual"))
+    except ValueError as exc:
+        assert str(exc).startswith(expected), exc
+        print(exc)
+    else:
+        raise AssertionError(path)
+```
+
+**Реализация и приёмка для MAX.** Сначала перечитать удалённый ledger после неясного push. Совпадающий результат завершает восстановление без записи, несовпадение блокирует только этот intent. Если остался исходный intent, переиспользовать проверку артефакта с явно заданным профилем V6 и режимом сверки без send в текущем исполнителе. Проверять точный workflow, SHA, run/attempt, шаги, digest архива, адресата из dispatch, payload, очередь и идентичность результата. [Текущий outcome](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/scripts/lordchrist_quote_v6_publisher.py#L459-L496) не переносит published_at_utc из ledger. Для будущих результатов сохранить время с указанием источника, для старых не подставлять время восстановления. При нехватке доказательств, отмене, истечении архива или may_exist — адресная сверка у провайдера, никакого повторного POST. Обновлять только совпавшее состояние с проверкой версии и повторным чтением.
+
+На тестовом адаптере оборвать upload, push до записи, ответ после push, подменить attempt, повторить сверку дважды, запустить соседнее независимое направление. Ожидание — один исходный POST, ноль POST при восстановлении, одна конечная запись либо явный локальный HOLD, чужие изменения сохранены, сосед доставлен. Эти проверки исправления ещё предстоят. После них сверить реальный разрешённый выпуск по каналу, видимому тексту, выделениям и времени.
