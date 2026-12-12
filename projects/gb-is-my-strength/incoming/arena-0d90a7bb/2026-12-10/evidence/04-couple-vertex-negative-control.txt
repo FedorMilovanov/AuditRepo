@@ -1,0 +1,4 @@
+A person-vertex model: {"spanX":4798,"spanY":14800,"aspect":0.324,"rows":75} edgeLen {"median":200,"mean":361,"max":2971}
+B couple-vertex model: {"spanX":4510,"spanY":16428,"aspect":0.275,"rows":75} edgeLen {"median":222,"mean":372,"max":3330}
+area A: 71.0 M px^2   area B: 74.1 M px^2
+couple model spouses: same row 10/10 gap px 196,1956

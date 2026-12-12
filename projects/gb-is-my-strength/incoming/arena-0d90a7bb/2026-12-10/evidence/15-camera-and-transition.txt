@@ -1,0 +1,100 @@
+# 15 — The camera: visible-content curve, anchor loss, one-space negative result
+# arena-0d90a7bb, 2026-12-10. Product anchor 850a1ca.
+# Artifacts: artifacts/camera-curve.mjs, artifacts/shared-space.mjs
+# Both replay src/components/genealogy/semanticGraph.ts faithfully (see caveat §7).
+
+## 1. The constants, verbatim
+
+  src/components/genealogy/semanticGraph.ts:7-8
+    export const OVERVIEW_MAX_ZOOM = 0.26;
+    export const getDetailLevel = (zoom) => zoom < 0.3 ? 0 : zoom < 0.7 ? 1 : 2;
+
+  getDetailLevel(OVERVIEW_MAX_ZOOM) === 0   ->  a fitted overview is NEVER level 1.
+
+## 2. Visible persons vs zoom (node camera-curve.mjs)
+
+  zoom    level  visible  of 154
+  0.0500    0        5     3.2 %   (full-corpus fit at 1440x1000 = 0.0628)
+  0.0531    0        5     3.2 %   (as reproduced in wave 1)
+  0.1000    0        5     3.2 %
+  0.2000    0        5     3.2 %
+  0.2600    0        5     3.2 %   OVERVIEW_MAX_ZOOM (cap)
+  0.2900    0        5     3.2 %
+  0.3000    1       72    46.8 %   level-1 threshold
+  0.4000    1       77    50.0 %
+  0.5000    1       80    51.9 %
+  0.6000    1       81    52.6 %
+  0.6900    1      102    66.2 %
+  0.7000    2      154   100.0 %   level-2 threshold
+
+  5 persons, then a cliff to 72. The band where an ancestor context is visible and
+  descendants are collapsed (47-66 %) exists in the code and is unreachable: the cap
+  (0.26) is below its floor (0.30), and the corpus fit (0.0527-0.0628) is far below both.
+
+  Full-corpus fit requirement by viewport:
+    1440x1000: 0.0628   1300x850: 0.0527   1280x720: 0.0440
+  At 0.05 a 172-unit card renders at 8.6 px.
+
+## 3. The initial view does not contain the anchors it names
+
+  COSMIC_ANCHORS = {adam, noah, abram, david, jesus}   (all 5 exist; v1 id is 'abram')
+
+  Rendered initial view (replay of overviewIds + projectGenealogy):
+    adam--gen-2-19, serug--gen-11-20, rahab--jos-2-1, elmadam--luk-3-28, jesus--isa-7-14
+
+  Serug, Rahab and Elmadam instead of Noah, Abraham and David. Mechanism:
+    a) overviewIds returns the 5 anchors if ANY anchor is present (it is);
+    b) at level 0 the candidate filter is `anchors.has(id)` -> candidates ARE the 5;
+    c) a collision pass drops candidates whose boxes overlap, box = (144/zoom) world
+       units, i.e. ~2713 units at zoom 0.053 — about 16x the 172-unit card;
+    d) survivors are kept in priority-then-y order, so which anchor survives depends
+       on canvas size and corpus geometry, not on the anchor list.
+
+  The threshold scales with INVERSE zoom, so the more zoomed out, the larger the
+  "collision" and the more anchors are discarded.
+
+  This explains wave 1's open witness gap: my reproduction gave 5/5, the live page
+  reported «Показано 3 из 154». Both are this collision pass at different canvas
+  sizes. Neither is the anchor set. The live 3 is still not a browser witness — it is
+  the mechanism that is now identified; an exact count needs a browser.
+
+## 4. Negative result: the composition cannot be pinned inside the tree space
+
+  Each of wave 6's 21 elements pinned at the centroid of its members:
+    elements 21, covered 151/154, overlaps at centroids 0
+    bbox 5024 x 14860, aspect 0.338      <- the tree's own bbox
+
+  Member spread per element (world units):
+    matriarchs               8 members   spreadX 4714  spreadY 6400
+    nations-of-noah         16           3192          1600
+    run (Лк lineage)         9           2944          1600
+    tribes-12               10           2280             0
+    levites                  6           1512           600
+    antediluvian-patriarchs  4           1368          1800
+
+  A glyph that must contain its members at their tree positions IS the tree.
+  => one shared coordinate space does not produce a compact composition.
+     Verdict REJECT, recorded as a negative result (it was the obvious design).
+
+## 5. The failure is fill
+
+  tree world bbox area ......... 74.7 M u^2
+  area of 154 cards ............ 2.97 M u^2
+  fill ......................... 4.0 %
+  empty ........................ 96 %
+
+## 6. Transition geometry
+
+  L0 composition 1120 x 630 (aspect 1.78)  ->  L1 tree 5024 x 14860 (aspect 0.34)
+  required stretch: x 4.5x, y 23.6x  ->  anisotropy 5.3 : 1
+  A rigid camera transform cannot map one to the other; node positions must animate.
+
+## 7. Replay caveat (honesty)
+
+  camera-curve.mjs and shared-space.mjs re-implement semanticGraph.ts's projection
+  and collapse logic, plus layout.ts's dagre constants. The layout side is validated
+  (it reproduces 154 / 170 parent edges / 75 rows / 5074x14912 exactly, wave 4). The
+  projection side is a faithful transcription of lines 16-63 of semanticGraph.ts, but
+  it is MY transcription: the golden-path edge filter and ReactFlow's own measurement
+  are not simulated. The anchor-loss mechanism (§3) is a property of the collision
+  threshold arithmetic and does not depend on those details.

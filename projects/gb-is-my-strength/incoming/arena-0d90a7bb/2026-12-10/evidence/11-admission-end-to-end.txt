@@ -1,0 +1,121 @@
+# 11 — End-to-end admission test on the real generator (positive AND negative controls)
+# arena-0d90a7bb, 2026-12-10. Scratch copy of Product 850a1ca at /home/user/work/gen.
+
+Purpose: instead of arguing from the contract, RUN the contract. The project's own
+build scripts are the authority; a proposal that cannot survive them is a
+hypothesis, and a proposal that does survive them is an actionable work unit.
+
+## 0. Baseline reproduction (control 1)
+
+  node scripts/genealogy-build/build-publishable-projection.mjs
+  → persons 154, relations 181, parentRelations 170, spouseRelations 10,
+    legalParentRelations 1, relationEvidenceReviewed 75, relationEvidencePending 106,
+    directScriptureRelations 74, gospelSequences 2, textualAssertions 116
+
+  node scripts/genealogy-v2-publishable-audit.mjs
+  → {"status": "publishable-projection-ok", ...}   (exit 0)
+
+Absolute agreement with the wave-1 anchor. The pipeline is deterministic and the
+scratch clone is faithful.
+
+## 1. Negative control A — add to v1, do not touch raw (expect: hard fail)
+
+  add 5 persons (hagar, ishmael, bilhah, zilpah, dinah) to data/genealogy/genealogy.json
+  node scripts/genealogy-build/build-publishable-projection.mjs
+
+  Error: Curated identity mapping incomplete: 154/159
+      at invariant (publishable-projection.mjs:18:25)
+      at buildPublishableProjection (publishable-projection.mjs:145:3)
+
+GATE 2 fires. The build refuses to emit anything. Good property: an editor cannot
+half-add a person; the corpus is either consistent or the build stops.
+
+## 2. Negative control B — attach skeleton identity, leave the Russian name queued
+
+  attach skeleton.v1Id to the 5 raw records (sourceRef/gender/lineage/era/role…)
+  node scripts/genealogy-build/build-publishable-projection.mjs
+
+  Error: Curated identity still requires Russian review: hagar
+      at invariant (publishable-projection.mjs:18:25)
+      at buildPublishableProjection (publishable-projection.mjs:152:5)
+
+GATE 3 fires. This is the decisive proof that admission is a NAMING task before it
+is a data task: identity alone is not enough, an editor must sign the Russian form.
+
+## 3. Positive control — after editorial RU sign-off
+
+  set ru = {name: Агарь|Измаил|Валла|Зелфа|Дина, source:'override', confidence:1, review:false}
+  node scripts/genealogy-build/build-publishable-projection.mjs
+  → {"status":"curated-subset-release-candidate","counts":{"persons":159,
+     "relations":192,"parentRelations":178,"spouseRelations":13,
+     "legalParentRelations":1,"relationEvidencePending":117,...}}
+
+  node scripts/genealogy-v2-publishable-audit.mjs
+  → {"status":"publishable-projection-ok", ...}  (exit 0)
+
+The 11 new relations, all generated correctly by the existing machinery:
+  parent  abraham--gen-11-26 -> ishmael--gen-16-11   curated-v1-explicit-field
+  parent  hagar--gen-16-1    -> ishmael--gen-16-11   curated-v1-explicit-field
+  parent  leah--gen-29-16    -> dinah--gen-30-21     curated-v1-explicit-field
+  parent  israel--gen-25-26  -> dinah--gen-30-21     curated-v1-explicit-field
+  parent  bilhah--gen-29-29  -> dan--gen-30-6        curated-v1-children-index
+  parent  bilhah--gen-29-29  -> naphtali--gen-30-8   curated-v1-children-index
+  parent  zilpah--gen-29-24  -> gad--gen-30-11       curated-v1-children-index
+  parent  zilpah--gen-29-24  -> asher--gen-30-13     curated-v1-children-index
+  spouse  abraham--gen-11-26 <-> hagar--gen-16-1     curated-v1-reciprocal-spouse
+  spouse  israel--gen-25-26  <-> bilhah--gen-29-29   curated-v1-reciprocal-spouse
+  spouse  israel--gen-25-26  <-> zilpah--gen-29-24   curated-v1-reciprocal-spouse
+
+Note: pending relation-evidence rose 106 -> 117. Each admitted person imports its
+edge evidence obligations; there is no free lunch at the evidence layer either.
+
+## 4. Geometry cost of the correct admission (the finding that decides the L0 story)
+
+  node admission-gap.mjs <product-clone> <scenario-publishable-dir>
+  (replays publishableAdapter + layout.ts constants; validated by reproducing
+   154 persons / 170 parent edges / 75 rows / 5074x14912 on the shipped corpus)
+
+  BASELINE 154     : 75 rows, 5074x14912, aspect 0.34, fitZoom 0.2657, card 45.7 px
+  +5 ref09   (159) : 75 rows, 5064x14912, aspect 0.34, fitZoom 0.2662, card 45.8 px
+
+The width did not grow — it SHRANK by 10 units (dagre re-balances; the five insert
+into existing generation rows). Rows unchanged at 75, which is the generation-fidelity
+invariant. So:
+
+  admitting the five ref09 persons costs ~nothing in layout, and buys 20/25 -> 25/25
+  of the owner's own reference scene at zero geometric price.
+
+This is the strongest form of a work unit: a defect with a cheap, measured, fully
+tested fix. No scene-grammar redesign is a precondition for it.
+
+## 5. Negative control C — "just admit the reviewed ones" (the tempting shortcut)
+
+18 cluster members sit outside the projection with ru.review === false and BEAUTIFUL
+hand-written Russian names:
+  disciples-apostles (14): Андрей, Варфоломей, Иаков (Алфеев), Иаков (Зеведеев),
+    Иоанн, Иуда (Иаковлев), Иуда Искариот, Матфей, Павел, Пётр, Филипп,
+    Симон Кананит, Фома  — all source=override confidence=1
+  lords-relatives (4): Иаков/Иосия/Иуда/Симон (братья Господни) — all override 1
+
+They are the most review-ready population in the whole corpus. Feed them to layout
+with no relations (which is what admitting them through gates 1-3 alone would do,
+since the raw edge set links only 4 of 14 and 4 of 4 respectively through ancestry
+the certified graph does not carry):
+
+  node faithful.mjs   (scenario C)
+  +18 edgeless (172): 75 rows, 6948x14912, aspect 0.466, isolated 18
+                      fitZoom 0.1896, card 32.5 px
+
+Rows stay 75 — generation fidelity survives — but the 18 floating cards stretch the
+bbox from 5074 to 6948 (+37 %) and shrink the fitted card from 45.7 px to 32.5 px
+(-29 %), for content that connectivity cannot place. A user asking "who are the
+apostles" gets 14 cards scattered in a vertical field, not a scene.
+
+CONCLUSION: "ru.review === false" is an EDITORIAL gate. It is not an ADMISSION gate
+and it is not a LAYOUT gate. A cluster membership is a claim about a group; the
+layout needs a claim about position. These are different data. Conflating them is
+exactly the failure mode that produces either empty L0 badges or floating cards.
+
+Correct edge for this population: an explicitly non-topological rendering
+(a cluster glyph with a real name fan, which is precisely what reference 09 shows),
+not an attempt to splice apostles into a patrilineal DAG.

@@ -1,0 +1,137 @@
+DAGRE REPLAY — the shipped layout, outside the browser
+source /tmp/gb4
+constants from theme.ts: NODE_W 172 · NODE_H 112
+graph options from layout.ts: {"rankdir":"TB","ranksep":88,"nodesep":56,"marginx":80,"marginy":100,"width":5026,"height":15112}
+adapter: publishableAdapter.mjs (product code, not retyped)
+
+────────────────────────────────────────────────────────────────────────────
+1. Graph shape
+────────────────────────────────────────────────────────────────────────────
+nodes   154
+edges   170   (both parents per child, as layout.ts does)
+dagre ranks used   75
+rank list          0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102,104,106,108,110,112,114,116,118,120,122,124,126,128,130,132,134,136,138,140,142,144,146,148
+
+────────────────────────────────────────────────────────────────────────────
+2. World bbox — the number every wave has quoted
+────────────────────────────────────────────────────────────────────────────
+bbox   4866.0 × 14912.0 u
+aspect 0.3263
+previous claims: 5074 × 14912 (waves 1–3, from layout.ts constants + 75 rows)
+
+────────────────────────────────────────────────────────────────────────────
+3. Rows, not ranks — how many distinct y values the layout really uses
+────────────────────────────────────────────────────────────────────────────
+distinct y positions   75
+min y 156 · max y 14956
+y-gap  min 200 · median 200 · max 200
+row pitch = ranksep 88 + NODE_H 112 = 200; measured gap is exactly that,
+so there are no empty generation rows in the shipped layout — the 75 rows are dense, not sparse
+
+────────────────────────────────────────────────────────────────────────────
+4. Per-person separation — the "long spouse chord" question, measured on the real layout
+────────────────────────────────────────────────────────────────────────────
+relations resolved      181 of 181
+spouse pairs            10
+on the same dagre rank  9/10
+horizontal distance     min 228 · median 342 · max 1720 u
+  in card widths        median 2.0 · max 10.0
+wave 2/3 claim: 9/10 same row, median 808 u (4.7 cards), max 1844 u
+
+two-parent children     22
+parents' x-distance     min 228 · median 674 · max 2052 u
+  wave 2/3 claim: median 1250 u
+
+────────────────────────────────────────────────────────────────────────────
+5. Anisotropy — how much of the world is real estate
+────────────────────────────────────────────────────────────────────────────
+world area             7.256e+7 u²
+card area total        2.967e+6 u²
+fill                   4.09 %   (waves 1–3 claimed 4 %)
+median row height      200 u; NODE_H is 112 u
+
+────────────────────────────────────────────────────────────────────────────
+6. Where the golden path actually is
+────────────────────────────────────────────────────────────────────────────
+golden path length 75
+its x range        1088 … 4404 u
+  the path wanders 3316 u horizontally while descending 75 rows
+
+────────────────────────────────────────────────────────────────────────────
+7. Against my own pure model (scene-layout.rankColumns)
+────────────────────────────────────────────────────────────────────────────
+model rows 75 vs dagre rows 75   AGREE
+model bbox 840 × 6512 (aspect 0.129)
+dagre bbox 4866 × 14912 (aspect 0.326)
+  my model is 5.79x too NARROW and 0.44x too TALL
+  the height ratio is the row pitch: model 88 u, dagre 200 u
+per-person rank agreement: 144/154 identical after the /2 correction
+divergent: 10
+  Вирсавия: model 0 -> dagre 32 (+32)
+  Руфь: model 0 -> dagre 29 (+29)
+  Раав: model 0 -> dagre 28 (+28)
+  Фамарь: model 0 -> dagre 22 (+22)
+  Иохаведа: model 23 -> dagre 24 (+1)
+  Ревекка: model 19 -> dagre 20 (+1)
+  Вафуил: model 18 -> dagre 19 (+1)
+  Лия: model 20 -> dagre 21 (+1)
+  Рахиль: model 20 -> dagre 21 (+1)
+  Лаван: model 19 -> dagre 20 (+1)
+
+READ THE +1s AS LAYERING ORDER, THE +22..+32 AS THE CORE DIFFERENCES.
+The six +1 cases are mothers/relatives dagre places one rank below their
+partner (Jochebed, Rebekah, Leah, Rachel, Laban, Bethuel) — a tie-break, not a
+structural difference: both models are 75 rows deep and 144/154 people agree.
+
+The four large deltas are the ones that matter, and they are the SAME four
+people my displayRank rule moved by hand: Вирсавия (+32), Руфь (+29), Раав
+(+28), Фамарь (+22). dagre already places a parentless mother beside her
+husband and near her son; my longest-path layering put her at generation 0.
+
+So the displayRank patch in WAVE11 §4.2 SIMULATED SOMETHING THE SHIPPED
+LAYOUT ALREADY DOES. My model was wrong about these four, dagre was not, and
+the "five unrelated women read as the origin of the dynasty" defect does NOT
+exist in the shipped product. It existed only in my own function.
+anisotropy: model 7.8:1, dagre 3.1:1
+
+────────────────────────────────────────────────────────────────────────────
+8. Render of the shipped layout (dagre coordinates, not a model)
+────────────────────────────────────────────────────────────────────────────
+renders/dagre-replay-full.svg   4866 x 14952
+renders/dagre-replay-crop.svg   4866 x 2460
+
+────────────────────────────────────────────────────────────────────────────
+9. What actually binds the fitted camera — width or height?
+────────────────────────────────────────────────────────────────────────────
+row width  min 0 · median 248 · p90 1834 · max 3420 u
+rows wider than half the world: 2 of 75  -> r11 (16 people, 3420 u), r22 (13 people, 2736 u)
+rows narrower than 400 u: 61 of 75
+the spine is a ~248 u column; two rows make the world 19.6x wider than the median row
+
+viewport 1600x1000 with the shipped padding (192, 64):
+  horizontal fit  1408/4866 = 0.2894
+  vertical fit    936/14912 = 0.0628
+  binding axis    HEIGHT by 4.6x
+
+CONCLUSION, and it corrects the intuition the row-width numbers invite:
+  the overview is HEIGHT-bound at zoom 0.0628, which reproduces the
+  0.048-0.0531 that waves 1/7 measured. The 4866 u of width is ~20x more than
+  the median row needs, and it is IRRELEVANT to the initial zoom — narrowing
+  the two wide rows would not raise the fitted zoom at all.
+
+  What would: fewer rows. 75 rows x 200 u = 14912 u of height is the whole
+  constraint. Any fix that keeps one generation per row cannot leave L0, no
+  matter what it does to columns, widths or grouping — which is why the L0
+  glyph composition and the mobile pan-column are the right answers and a
+  cleverer dagre configuration is not.
+
+  the arithmetic of "a fix must collapse rows": reaching L1 needs zoom >= 0.30,
+  i.e. height <= 3120 u = 15.6 rows of 75. Compressing rows
+  by 4x (3728 u, 18 rows) still yields L0 at 0.2511. Width only becomes the
+  binding axis below ~3235 u of height (~16 rows) — at which point the
+  problem is solved anyway.
+
+  And once the cap is removed, the SCALE RATIO between the axes is what the
+  viewer sees: 4.6x more horizontal than vertical room at the fitted zoom, so
+  the whole thing reads as a thin thread in a wide dark field. That is the
+  "structurally empty overview" from the brief, now with a cause and a number.

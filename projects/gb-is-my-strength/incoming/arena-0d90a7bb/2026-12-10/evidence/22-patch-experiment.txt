@@ -1,0 +1,138 @@
+PATCH EXPERIMENT — the proposed fix, applied to product code and measured
+source /tmp/gb850 (pinned anchor)
+variants: pristine, P1, P2, P1+P2
+
+────────────────────────────────────────────────────────────────────────────
+1. The patches, verbatim
+────────────────────────────────────────────────────────────────────────────
+These are the only edits; everything else is the product file untouched.
+
+[P1] BADGE-IN-WORLD
+  --- before ---
+    const scale = level === 2 ? 1 : 1 / Math.max(MIN_ZOOM, zoom);
+    const width = level === 2 ? NODE_W : 144 * scale;
+    const height = level === 2 ? NODE_H : 44 * scale;
+  +++ after +++
+    const scale = level === 2 ? 1 : 1 / Math.max(MIN_ZOOM, zoom);
+    // P1: a badge may be narrower than the graph it summarises. At the shipped
+    // formula 144/zoom exceeds the world width below zoom 0.0296, so a single badge
+    // is wider than all 154 people and the collision box removes almost everything.
+    const MAX_BADGE_W = 840;
+    const width = level === 2 ? NODE_W : Math.min(144 * scale, MAX_BADGE_W);
+    const height = level === 2 ? NODE_H : Math.min(44 * scale, MAX_BADGE_W * (44 / 144));
+
+[P2] NO-STALE-FIT-CAP
+  --- before ---
+  export function fitGenealogyView(nodes: Node[], width: number, height: number, maxZoom = OVERVIEW_MAX_ZOOM): Viewport {
+  +++ after +++
+  export function fitGenealogyView(nodes: Node[], width: number, height: number, maxZoom = MAX_ZOOM): Viewport {
+
+────────────────────────────────────────────────────────────────────────────
+2. First paint at several canvas sizes — visible badges and level
+────────────────────────────────────────────────────────────────────────────
+canvas        variant    fit zoom  level  visible
+1600x1000     pristine   0.0632    0      5
+1600x1000     P1         0.0632    0      5
+1600x1000     P2         0.0632    0      5
+1600x1000     P1+P2      0.0632    0      5
+
+1280x800      pristine   0.0497    0      5
+1280x800      P1         0.0497    0      5
+1280x800      P2         0.0497    0      5
+1280x800      P1+P2      0.0497    0      5
+
+1024x700      pristine   0.0430    0      5
+1024x700      P1         0.0430    0      5
+1024x700      P2         0.0430    0      5
+1024x700      P1+P2      0.0430    0      5
+
+900x600       pristine   0.0362    0      5
+900x600       P1         0.0362    0      5
+900x600       P2         0.0362    0      5
+900x600       P1+P2      0.0362    0      5
+
+600x400       pristine   0.0227    0      4
+600x400       P1         0.0227    0      5
+600x400       P2         0.0227    0      4
+600x400       P1+P2      0.0227    0      5
+
+390x844       pristine   0.0527    0      5
+390x844       P1         0.0527    0      5
+390x844       P2         0.0527    0      5
+390x844       P1+P2      0.0527    0      5
+
+
+────────────────────────────────────────────────────────────────────────────
+3. The full curve — does the patch change the SHAPE or only the numbers?
+────────────────────────────────────────────────────────────────────────────
+zoom       pristine       P1       P2    P1+P2
+0.005            3        5        3        5
+0.01             3        5        3        5
+0.02             4        5        4        5
+0.03             5        5        5        5
+0.05             5        5        5        5
+0.0632           5        5        5        5
+0.1              5        5        5        5
+0.2              5        5        5        5
+0.26             5        5        5        5
+0.2999           5        5        5        5
+0.3             96       96       96       96
+0.5            102      102      102      102
+0.69           141      141      141      141
+0.7            154      154      154      154
+1              154      154      154      154
+
+────────────────────────────────────────────────────────────────────────────
+4. The specific symptom: at zoom 0.01, which anchors survive?
+────────────────────────────────────────────────────────────────────────────
+pristine   glyph  14400x 4400 u  visible  3  Адам, Давид, Иисус Христос
+P1         glyph    840x  257 u  visible  5  Адам, Ной, Авраам, Давид, Иисус Христос
+P2         glyph  14400x 4400 u  visible  3  Адам, Давид, Иисус Христос
+P1+P2      glyph    840x  257 u  visible  5  Адам, Ной, Авраам, Давид, Иисус Христос
+
+Under pristine the badge is 14400 u wide against a 4866 u world, so only three
+anchors survive and Ной/Авраам are dropped by vertical proximity. That is the
+reported symptom, reproduced from product code.
+
+────────────────────────────────────────────────────────────────────────────
+5. What the patch does NOT fix
+────────────────────────────────────────────────────────────────────────────
+The fit is height-bound (wave 12 §3): at every canvas size above the smallest,
+P2 alone changes nothing because the bbox already fits below the old cap.
+  1600x1000  pristine 0.0632 -> P2 0.0632  unchanged
+  1280x800   pristine 0.0497 -> P2 0.0497  unchanged
+  1024x700   pristine 0.0430 -> P2 0.0430  unchanged
+  900x600    pristine 0.0362 -> P2 0.0362  unchanged
+  600x400    pristine 0.0227 -> P2 0.0227  unchanged
+  390x844    pristine 0.0527 -> P2 0.0527  unchanged
+
+So P2 is a correctness fix (the cap no longer contradicts the band it sits in)
+but it does not raise the first frame. P1 is the one that changes what a user
+sees at the zoom the product actually opens at.
+
+────────────────────────────────────────────────────────────────────────────
+6. The structural question: P1 fixes the badges, nothing fixes the COUNT
+────────────────────────────────────────────────────────────────────────────
+P1 restores the five anchors at low zoom, so Ной and Авраам stop disappearing.
+It does not change how many things L0 draws, because the L0 candidate filter is
+`anchors.has(id)` — the projection is doing exactly what it was told. The count
+is a POLICY, and it lives in `projectGenealogy`, not in the geometry.
+
+anchor sets differ: product overviewIds 5 vs spine keys 9
+  the product's L0 filter is the hard-coded COSMIC_ANCHORS set, which is five
+  names (adam, noah, abram, david, jesus); the spine defines nine
+  holy-history anchors. So L0 shows five of the nine available by DESIGN, not by
+  bug. I am recording it as a policy observation, not as a defect: five badges is
+  what the code was written to draw.
+at the SAME camera (fit 0.0632, 1600x1000):
+  product policy   5 elements, 5 of 154 people represented
+  composition       27 elements, 154 of 154 people represented (100 %)
+  folded paths      4 dashed routes through hidden people
+  composition mix   anchor 9 · run 4 · cluster 5 · person 9
+
+This is the honest boundary of a patch experiment: P1 and P2 are one-line edits
+to a file I can execute, and both are measured above. Changing the L0 candidate
+policy is NOT a one-liner — it changes what the renderer draws and what the
+status bar counts, so it is a product decision, and I am not making it by
+editing. What I can show is the size of the gap: 5 badges vs 27 elements that
+claim every certified person exactly once, at the same zoom.
