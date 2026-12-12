@@ -174,3 +174,63 @@ LIMITS unchanged from main receipt: 1 run/cell; box metric = hit-generous
 (path/⚭ suspects need visual triage); eyeball of JPEGs still blocked by the
 session viewer glitch — every number above comes from live DOM/geometry;
 screenshots are md5-saved for the owner's eyes.
+
+== ADDENDUM 3 (2026-12-12 early) — P1 re-witness on fix head `f0ff9a908c4c914d6285832408eed6fbae0a1777` ==
+#2536 advanced 8524d886 → 653a0c279 (P1/P2 round) → d82ca96a0 → **f0ff9a908**
+(legal occlusion fix, ARIA role=group, landscape pan listeners, CI parity
+wiring). Worktree + dev :4322 restarted on f0ff9a90; same harness + two new
+probes (legal pointer, landscape drag).
+
+CLOSED (my own live witnesses, not accepted on word):
+- **P1-1 legal-final: CLOSED.** `[data-g09-legal-spine="solomon-jesus"]` has
+  `data-spatial-hit="true"`, `role="button"`, `tabindex="0"`, aria-label
+  «Юридическая связь Иосиф → Иисус (Мф 1:16): открыть основание», rect 82×40;
+  `document.elementFromPoint(center)` returns the segment (chain
+  text→g→g#legal#hit); **real mouse click opens RelationshipInspector
+  («Юридическая родительская связь»), Escape closes it.** Source predicate at
+  SpatialAtlasView.tsx:279 now `kind === 'legal-parent'` ✓.
+- **P1-2 short landscape 844×390: CLOSED on navigation+size.** 21 nodes, 5 in
+  initial viewport (horizontal timeline by design per MAX 21:17), **all in-view
+  ≥36 px (min 53)**, 0 errors, 0 overflow; **my drag on empty scene rect pans**:
+  transform translate x 42.5 → −197.5 (window pointermove/up listeners work).
+  Frame: evidence/img/tactile/w-landscape-844x390.jpg (md5 b0b237ccde7a).
+- **P1-3 fan leaves: feature CLOSED** — real ID-backed leaves, honest labels
+  «+12 · всего 14», «+100 · всего 102» etc. at 11.5 px font.
+- SVG ARIA: source renders `role="group"` + aria-roledescription (line 772) —
+  my probe selector did not match the node; source+MAX readback stand.
+
+FULL 12-CELL MATRIX on f0ff9a90 (all status 200, 0 errors, 0 overflow,
+dark htmlDark=true in all 6 dark cells, shots w-*.jpg md5-unique):
+- tribes desktop/mobile × light/dark: **0 text-overlaps** (leaves 119/66, hits 37/25) ✓
+- family desktop/mobile × light/dark: **0 text-overlaps** (99/50, hits 32) ✓
+- L0 mobile light/dark: **0** (leaves 28, hits 21) ✓
+- **L0 desktop light/dark: 4 text-overlaps — REGRESSION vs 8524d886 (0):**
+  «Лев от Иуды»×«Быт 29:35» 53 px², «Израиль»×«Быт 25:26» 51, «Мессия»×«Ис 7:14 · Мф 1» 45
+  (+1 more ≤45) — anchor card title×ref line collisions after the typed-spine
+  anchor redesign (leaves 106→135, hits 20→49).
+
+BOX MATRIX on f0ff9a90 (one pass, 0 err / 0 ovf everywhere):
+- **l0-desktop 19 (was 1 at 8524d886)** — besides the header pair: **18×
+  fan-leaf/«ещё N персон» box overlaps at 456 px² each** («Авель»×«Каин»,
+  «Каин»×«Допотопные патриархи: ещё 12 персон», «Авраам»×«Арам», …): the new
+  ID-backed leaves crowd each other at fit zoom. Needs leaf spacing pass.
+- **l1-tribes 6 (was 1)** — **NEW: zoom/fit controls × scene cards**:
+  «Отдалить»×«Лия Мать» 1436 px², «Приблизить»×«Лия Мать» 1436,
+  «Вместить»×«Лия Мать» 1338, «Мессианская»(чип)×edge-node 1000, «Все»×node 431
+  (BUTTON×BUTTON — the controls sit on top of scene hit targets = dead zones
+  for the covered card area).
+- **l1-family 12 (was 33, but composition changed)** — old path/⚭ suspects
+  GONE; NEW chrome×scene pairs: «Мессианская»×node 3488, «Каинова»×node 2999,
+  quick-nav «От Адама до Христа (L0)»×node 2842, «Прочие»×2797, «Нить»×2480,
+  «Отдалить/Приблизить»×«Иохаведа Мать» 1436.
+- l0-mobile 1, l1-tribes-mobile 1 — **F-C2 only** («Поиск»×«Переключить
+  тему» 874); desktop scenes: **F-C2 «Классический граф»×«Переключить тему»
+  666 — STILL OPEN** on f0ff9a90 (probe also saw theme button rect 0×0 at one
+  scroll position — hidden/re-shown chrome worth a look).
+
+OPEN LIST vs f0ff9a90 (my line): F-C2 header pair (666/874); NEW fan-leaf
+crowding (18×456 + 4 text); NEW control×scene dead zones (tribes/family);
+family path suspects now replaced by chrome×node pairs. P1 legal/landscape/
+fan-feature closed by my witnesses. Art/visual verdict still owner-only;
+eyeball of JPEGs still blocked by the session viewer glitch — numbers from
+live DOM; frames md5-saved (13 new: w-*.jpg + w-landscape-844x390.jpg).
