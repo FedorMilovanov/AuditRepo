@@ -127,7 +127,10 @@ dark-mode now drives THEIR «Переключить тему» button (verified 
 in all 6 dark cells — attr-only injection was never trustworthy).
 
 FULL MATRIX (vl-product, all status 200, 0 console/page errors, 0 overflow,
-0 text-leaf overlaps; shots evidence/img/tactile/v-*.jpg, all md5-unique):
+0 text-leaf overlaps; shots evidence/img/tactile/v-*.jpg — 12 frames, all
+md5-unique; the classic B-frame re-shot (v-cls.jpg) was byte-identical to
+r-classic.jpg and was removed as an exact duplicate under the artifact-
+admission gate, B = r-classic.jpg):
 | cell | scene | leaves | dark | text-overlaps |
 | REF04 L0 desktop light/dark | spatial | 106 / 106 | ok | 0 / 0 |
 | REF04 L0 mobile light/dark | spatial compact | 27 / 27 | ok | 0 / 0 |
