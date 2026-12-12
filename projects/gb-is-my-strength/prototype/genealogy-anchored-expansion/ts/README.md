@@ -1,0 +1,85 @@
+# @gb/genealogy-interaction — transferable interaction/state module
+
+Переносимый TypeScript-модуль взаимодействия для anchored-расширения родословий.
+**Не рендерер**: математика камеры, обратимая машина уровней, безопасная по
+отмене анимация, карта ввода. Работает в любом рендерере (SVG/Canvas/DOM) и в
+node-тестах без браузера.
+
+Контекст: прототип `genealogy-anchored-expansion` (волны 1–7, контракт H1–H7,
+измерено 0px в receipts). Модуль выносит измеренный контракт как переиспользуемый код.
+
+## Состав
+
+| Модуль | Ответственность |
+|---|---|
+| `src/camera.ts` | world↔screen, `cameraKeepingAnchor` (точно 0px), cursor-true zoom, pan |
+| `src/motion.ts` | явная интерполяция, `TransitionScheduler` (epoch-отмена/reentrancy), **true reduced-motion** (0 шагов, без твина) |
+| `src/machine.ts` | обратимая машина уровней L0↔L1↔detail↔chain, Escape-лестница, отмена при повторном входе |
+| `src/anchored.ts` | планы якорного зума, сохранение камеры при смене семьи/последовательности, мобильная лестница (измеренный контракт 2×6) |
+| `src/input.ts` | клавиатура/тач/мышь (общая математика), возврат фокуса |
+
+Инварианты (покрыты тестами): `worldToScreen(cameraKeepingAnchor(...)) == anchorScreen`
+(ровно, не «в пределах пикселя»); токен старого перехода всегда inert после нового
+`start()`/`cancelAll()`; reduced-motion = один кадр, финальная точка достигается точно.
+
+## Решение: CSS View Transition vs явная интерполяция
+
+Проверено вместе с находкой #741 (Gold-1: VT API same-document, Baseline 2025-10-14;
+корневые VT-стили в site.css, startViewTransition в enhancements.js) и gold-исследованием
+волны 1 (MDN/kirupa: VT Baseline Dec-2026; **не морфит path-data SVG без flubber**;
+reduced-motion не применяется автоматически).
+
+| Критерий | View Transition | Явная интерполяция (этот модуль) |
+|---|---|---|
+| Морфинг SVG-геометрии (рёбра раскрытия) | нет, нужен flubber | полный контроль |
+| Измеримый якорь 0px | не гарантирован | инвариант + тесты |
+| True reduced-motion | нет автоматически | `TRUE_REDUCED`, 0 шагов |
+| Отмена/reentrancy | `skipTransition()` + ручная логика | epoch-токены, ghost-free тест |
+| Тестируемость без браузера | нет | node --test |
+| Нативный element-identity морф | да (сильная сторона) | вручную |
+
+**Выбор: явная интерполяция — базовый driver** (сильнее по инвариантам и тестируемости).
+VT остаётся опциональным presentation-слоем для element-identity морфов там, где
+морфинг path-data не нужен — он подключается за тем же интерфейсом токенов, план
+пробы из #741 остаётся валидным для него.
+
+## VT presentation-слой: обязательные guard'ы (`src/vt.ts`)
+
+Guard-примитивы воплощены по runtime-пробам CONTOUR-08 (Chromium 153.0.8010.0,
+T1–T6 + матрица A/B3/D/E; их portable `vt-safety.ts`, ветка `arena/08a46aa2`) и
+покрыты тестами (Y4–Y6/Y8 их compat-сьюта воспроизведены 8/8):
+
+| Guard | Суть (probe) |
+|---|---|
+| `prefersReducedMotion` + `effectiveReduced` | VT-платформа НЕ гасит анимации под prefers-reduced-motion (T5a/T5b) → `reduced = policy.reduced \|\| vtGate` обязателен для ОБОИХ driver'ов |
+| `createNameRegistry` | дубликат `view-transition-name` → ВЕСЬ переход пропускается, ready() reject (T4) — дубликаты выявляются до transition |
+| `isCapturableBox` | снимается только rendered CSS box: HTML ✓, svg-root ✓, `<g>/<rect>` ✗ (T1–T3) → для SVG-морфов только явный driver |
+| `INTERRUPTION_RULE` | новый VT сам улаживает старый (T6) — ручной cancel не нужен; один token guard обслуживает оба driver'а |
+| `hasCrossDocAtRule` | `@view-transition { navigation: auto }` обязателен в ОБОИХ документах (матрица A/B3/D/E) |
+
+`vtPresentationAllowed({...})` — объединённое решение с явными причинами отказа.
+
+## Touch-жесты (`src/touch.ts`)
+
+Двупалый пинч (`pinchStep`): зум относительно движущейся середины пальцев +
+пань так, что мировая точка под `mid(prev)` оказывается точно под `mid(next)` —
+тот же инвариант, что и у cursor-true zoom (замерено тестами: 0px). Зум зажат
+minK..maxK; компенсация пани использует ПРИМЕНЁННЫЙ k — инвариант держится и на
+клампе. Стейт-машина `beginGesture/moveGesture/endGesture` с epoch-токенами:
+stale-move отклоняется (аналог stale-fire в ChoreographyRunner). Жесты — direct
+manipulation 1:1 с пальцем: интерполяции нет, гейт reduced-motion неприменим
+(`GESTURE_REDUCED_RULE`).
+
+## Сборка и тесты
+
+```bash
+cd ts && npm install && npm test    # tsc + node --test dist/test/
+```
+
+## Передача потребителям (pinned)
+
+- **АСТРОЛЯБИЯ-SVG** (AuditRepo PR #742): `ts/src/camera.ts` + `anchored.ts` —
+  якорная математика для L0→L1→L2 морфа; `machine.ts` — состояния.
+- **TACTILE** (Product #2520): `ts/src/input.ts` (тач = та же математика, pan/zoom/tap,
+  focus return) + `motion.ts` (true reduced-motion).
+- Pinned SHA: см. комментарий-передачу в PR #739 (commit ветки `arena/8533aa13-auditrepo`).

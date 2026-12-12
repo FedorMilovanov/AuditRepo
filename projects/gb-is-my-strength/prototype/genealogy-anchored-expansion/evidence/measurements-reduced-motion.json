@@ -1,0 +1,100 @@
+{
+  "harness": "genealogy-anchored-expansion/1",
+  "ts": "2026-12-12T05:31:30.461Z",
+  "viewport": {
+    "w": 1440,
+    "h": 956
+  },
+  "mobile": false,
+  "reducedMotion": true,
+  "checks": {
+    "anchorScreenDisplacementPx": 0,
+    "maxNonAnchorWorldDriftPx": 0,
+    "sonsShown": 12,
+    "labels": {
+      "placed": 12,
+      "hidden": 0,
+      "overlaps": 0
+    },
+    "restoreDisplacementPx": 0,
+    "PASS": true,
+    "chain": {
+      "compression": {
+        "persons": 39,
+        "glyphs": 7
+      },
+      "anchorScreenDisplacementPx": 0,
+      "glyphsShown": 7,
+      "runExpand": {
+        "glyphsAboveDriftPx": 0,
+        "selectedGlyphDriftPx": 0,
+        "innerRowsShown": 5
+      },
+      "restoreDisplacementPx": 0,
+      "PASS": true
+    },
+    "columns": {
+      "seqMf": {
+        "title": "Родословие по Матфею · структура Мф 1:17",
+        "persons": 42,
+        "glyphs": 3,
+        "switchDriftPx": 0,
+        "runCycleDriftPx": 0,
+        "anchorDriftPx": 0,
+        "glyphsShown": 3,
+        "innerRowsShown": 14,
+        "innerRowsExpected": 14,
+        "PASS": true
+      },
+      "seqLk": {
+        "title": "Родословие по Луке · якоря хребта",
+        "persons": 76,
+        "glyphs": 9,
+        "switchDriftPx": 0,
+        "runCycleDriftPx": 0,
+        "anchorDriftPx": 0,
+        "glyphsShown": 9,
+        "innerRowsShown": 40,
+        "innerRowsExpected": 40,
+        "PASS": true
+      },
+      "seqFull": {
+        "title": "Весь граф 154 · 5 ранов · 75 units",
+        "persons": 154,
+        "glyphs": 5,
+        "switchDriftPx": 0,
+        "runCycleDriftPx": 0,
+        "anchorDriftPx": 0,
+        "glyphsShown": 5,
+        "innerRowsShown": 38,
+        "innerRowsExpected": 38,
+        "PASS": true
+      }
+    },
+    "staged": {
+      "interrupt": {
+        "attempted": false,
+        "modeAfter": "l1",
+        "sonsHidden": false,
+        "restoreDriftPx": 0,
+        "stages": [
+          "deletion",
+          "movement",
+          "addition"
+        ],
+        "PASS": true
+      },
+      "phases": {
+        "stages": [
+          "deletion",
+          "movement",
+          "addition"
+        ],
+        "modeAfter": "l1",
+        "anchorDriftPx": 0,
+        "PASS": true
+      },
+      "PASS": true
+    }
+  }
+}

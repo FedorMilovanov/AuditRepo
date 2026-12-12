@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genealogy Anchored Expansion Lab — прототип G09 L0→L1</title>
+<style>
+  :root{
+    --paper:#f7f2e7; --paper2:#efe6d2; --ink:#2b2318; --ink-soft:#6b5f4b;
+    --gold:#b8860b; --gold-soft:#d9b45c; --line:#c9b891; --card:#fffdf7;
+    --blue:#3b5f7a; --red:#8b2e2e; --ok:#2e6b3f; --pending:#a3620b;
+    --serif:"DejaVu Serif",Georgia,"Times New Roman",serif;
+    --sans:"DejaVu Sans",Inter,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+  #topbar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;gap:10px;align-items:center;
+    padding:8px 14px;background:rgba(247,242,231,.94);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  #topbar h1{font:600 15px/1.2 var(--serif);margin:0 12px 0 0;letter-spacing:.2px}
+  #topbar h1 small{display:block;font:400 11px/1.3 var(--sans);color:var(--ink-soft)}
+  button{font:500 12.5px/1 var(--sans);padding:7px 12px;border:1px solid var(--line);border-radius:7px;
+    background:var(--card);color:var(--ink);cursor:pointer}
+  button:hover{border-color:var(--gold)}
+  button.primary{background:var(--gold);border-color:var(--gold);color:#fff}
+  button[disabled]{opacity:.45;cursor:default}
+  #status{font:400 11.5px/1.3 var(--sans);color:var(--ink-soft);margin-left:auto;text-align:right}
+  #stage{position:fixed;inset:44px 0 0 0}
+  #scene{width:100%;height:100%;display:block;touch-action:none}
+  /* ——— world groups ——— */
+  #world{transition:transform .42s cubic-bezier(.22,.61,.36,1)}
+  #world.instant{transition:none}
+  .era-band{fill:var(--paper2);opacity:.55}
+  .era-label{font:400 11px var(--sans);fill:var(--ink-soft);letter-spacing:.4px}
+  .edge-golden{stroke:var(--gold);stroke-width:2.4;fill:none}
+  .edge-dotted{stroke:var(--ink-soft);stroke-width:1.3;fill:none;stroke-dasharray:2 5;opacity:.75}
+  .edge-parent{stroke-width:1.8;fill:none}
+  .edge-parent.reviewed{stroke:var(--ok)}
+  .edge-parent.pending{stroke:var(--pending);stroke-dasharray:5 4;opacity:.85}
+  .spine-card{fill:var(--card);stroke:var(--gold);stroke-width:2}
+  .halo{fill:none;stroke:var(--gold-soft);stroke-width:1;opacity:.8}
+  .spine-name{font:600 17px var(--serif);fill:var(--ink);text-anchor:middle}
+  .spine-role{font:400 10.5px var(--sans);fill:var(--ink-soft);text-anchor:middle}
+  .cluster-card{fill:var(--card);stroke:var(--line);stroke-width:1.4;cursor:default}
+  .cluster-card.expandable{cursor:pointer}
+  .cluster-card.expandable:hover{stroke:var(--gold)}
+  .cluster-card.cert0{stroke-dasharray:4 3;opacity:.85}
+  .cluster-name{font:600 13px var(--serif);fill:var(--ink)}
+  .cluster-count{font:400 10px var(--sans);fill:var(--ink-soft)}
+  .cluster-count .adm{fill:var(--ok);font-weight:600}
+  .cluster-count .adm.zero{fill:var(--red)}
+  .fan-dot{fill:var(--gold-soft);opacity:.75}
+  .son-card{fill:var(--card);stroke:var(--line);stroke-width:1.4;opacity:0;transition:opacity .3s ease}
+  .son-card.shown{opacity:1}
+  .son-card.messianic{stroke:var(--gold);stroke-width:2}
+  .son-card.priestly{stroke:var(--blue);stroke-width:2}
+  .son-card.selected{outline:2px solid var(--gold)}
+  .son-order{font:600 11px var(--sans);fill:#fff}
+  .son-order-bg{fill:var(--ink-soft)}
+  .son-card.messianic .son-order-bg{fill:var(--gold)}
+  .son-card.priestly .son-order-bg{fill:var(--blue)}
+  .son-name{font:600 14px var(--serif);fill:var(--ink)}
+  .son-ref{font:400 10px var(--sans);fill:var(--ink-soft)}
+  .son-mother{font:italic 400 9.5px var(--serif);fill:var(--ink-soft);text-anchor:end;display:none}
+  .son-mother.on{display:block}
+  .ev-dot{stroke:none}
+  .ev-dot.reviewed{fill:var(--ok)}
+  .ev-dot.pending{fill:var(--pending)}
+  /* ——— L2 chain: telescoped run glyphs (textual sequence layer, Мф 1) ——— */
+  .chain-link{stroke:var(--gold);stroke-width:1.6;fill:none;stroke-dasharray:7 4;opacity:.9}
+  .chain-tag{font:400 9px var(--sans);fill:var(--gold)}
+  .run-card{fill:var(--card);stroke:var(--line);stroke-width:1.3;cursor:pointer;opacity:0;transition:opacity .3s ease}
+  .run-card.shown{opacity:1}
+  .run-card:hover{stroke:var(--gold)}
+  .run-card.open{stroke:var(--gold);stroke-width:2}
+  .run-end{font:600 13px var(--serif);fill:var(--ink)}
+  .run-ref{font:400 9.5px var(--sans);fill:var(--ink-soft)}
+  .run-arrow{font:400 12px var(--sans);fill:var(--gold)}
+  .run-badge{font:600 10px var(--sans);fill:#fff}
+  .run-badge-bg{fill:var(--ink-soft)}
+  .run-dots circle{fill:var(--gold-soft);opacity:.8}
+  .run-inner-row{font:400 11px var(--sans);fill:var(--ink)}
+  .run-inner-row .muted{fill:var(--ink-soft);font-size:9.5px}
+  .run-inner-bg{fill:var(--paper2);opacity:.85}
+  #labels{pointer-events:none}
+  .lbl{font:400 11px var(--sans);fill:var(--ink);paint-order:stroke;
+    stroke:rgba(247,242,231,.92);stroke-width:3.5px;stroke-linejoin:round;transition:opacity .18s}
+  .lbl.collided{opacity:0}
+  .lbl-mother{font:italic 400 10.5px var(--serif);fill:var(--ink-soft)}
+  /* ——— detail chip (L2) ——— */
+  #chip{position:fixed;top:58px;right:16px;width:264px;z-index:40;background:var(--card);
+    border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 10px 26px rgba(43,35,24,.14);
+    display:none}
+  #chip.open{display:block}
+  #chip h2{font:600 16px/1.25 var(--serif);margin:0 0 2px}
+  #chip .sub{font:400 11px var(--sans);color:var(--ink-soft);margin-bottom:10px}
+  #chip .row{font:400 12px/1.5 var(--sans);margin:5px 0}
+  #chip .row b{font-weight:600}
+  .badge{display:inline-block;border-radius:5px;padding:1px 7px;font:600 10.5px/1.6 var(--sans)}
+  .badge.ok{background:#e3efe3;color:var(--ok)}
+  .badge.pending{background:#f6ead6;color:var(--pending)}
+  .badge.none{background:#f0e2e2;color:var(--red)}
+  #chip .actions{margin-top:10px;display:flex;gap:8px}
+  /* ——— legend / minimap ——— */
+  #legend{position:fixed;left:14px;bottom:12px;z-index:30;background:rgba(255,253,247,.92);
+    border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:400 10.5px/1.7 var(--sans);color:var(--ink-soft)}
+  #legend .k{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+  #minimap{position:fixed;right:14px;bottom:12px;z-index:30;width:168px;height:110px;
+    background:rgba(255,253,247,.92);border:1px solid var(--line);border-radius:8px}
+  .mm-node{fill:var(--ink-soft)}
+  .mm-gold{fill:var(--gold)}
+  .mm-view{fill:rgba(184,134,11,.14);stroke:var(--gold);stroke-width:1.2}
+  /* L1 LOD: de-emphasize non-participating world layers (no position change) */
+  #layerEras,#layerEdges,#layerClusters,#layerSpine,.spine-group,.cluster-group{transition:opacity .42s ease}
+  .lod-dim{opacity:.18}
+  #passfail{position:fixed;top:52px;left:14px;z-index:35;font:600 12px var(--sans);
+    background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;display:none}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <h1>Anchored Expansion Lab <small>GenealogyEngine L0→L1 · эксперимент Prototype Lab · не Product</small></h1>
+  <button class="primary" id="btnExpand">Раскрыть семью Иакова</button>
+  <button id="btnCollapse" disabled>Свернуть</button>
+  <button id="btnChainBack" disabled>← к L1</button>
+  <button id="btnMeasure">Замеры → JSON</button>
+  <button id="btnMobile">Мобильная геометрия: выкл</button>
+  <div id="chainSwitcher" style="display:none;gap:6px">
+    <button data-seq="chain">Мф · цепь Иуды</button>
+    <button data-seq="seqMf">Мф 1:17 · 3×14</button>
+    <button data-seq="seqLk">Лк 3 · якоря</button>
+    <button data-seq="seqFull">Граф 154 · 5 ранов</button>
+  </div>
+  <div id="status">L0 · обзорный масштаб</div>
+</div>
+<div id="passfail"></div>
+<div id="stage"><svg id="scene" xmlns="http://www.w3.org/2000/svg">
+  <g id="world">
+    <g id="layerEras"></g>
+    <g id="layerEdges"></g>
+    <g id="layerClusters"></g>
+    <g id="layerSpine"></g>
+    <g id="layerSons"></g>
+    <g id="layerChain"></g>
+    <g id="layerLabels"></g>
+  </g>
+</svg></div>
+<div id="chip" role="dialog" aria-label="Детали персоны"></div>
+<div id="legend">
+  <span class="k" style="background:var(--gold)"></span>мессианская линия (хребет)<br>
+  <span class="k" style="background:var(--ok)"></span>связь reviewed &nbsp;·&nbsp;
+  <span class="k" style="background:var(--pending)"></span>связь pending review<br>
+  <span class="k" style="background:var(--line)"></span>кластер: <b>сырой TIPNR · сертифицировано</b>
+</div>
+<svg id="minimap" viewBox="0 0 168 110" aria-hidden="true"></svg>
+<script src="data.js"></script>
+<script>
+'use strict';
+const D = window.LAB_DATA;
+const SVGNS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+const svg = $('scene'), world = $('world');
+
+/* ================= camera ================= */
+const cam = { x: 130, y: 654, k: 0.62 };        // fits L0 bbox by default (desktop)
+const L0_CAM_DESKTOP = { x:130, y:654, k:0.62 };
+let L0_CAM = { ...L0_CAM_DESKTOP };              // mobile gets its own honest framing
+let vpW = 0, vpH = 0;
+function measureViewport(){ const r = $('stage').getBoundingClientRect(); vpW = r.width; vpH = r.height; }
+function toScreen(wx, wy){ return [ (wx - cam.x) * cam.k + vpW/2, (wy - cam.y) * cam.k + vpH/2 ]; }
+function toWorld(sx, sy){ return [ (sx - vpW/2)/cam.k + cam.x, (sy - vpH/2)/cam.k + cam.y ]; }
+function applyCamera(){ world.setAttribute('transform', `translate(${vpW/2} ${vpH/2}) scale(${cam.k}) translate(${-cam.x} ${-cam.y})`); drawLabels(); drawMinimap(); }
+
+/* ================= state ================= */
+const state = { mode: 'l0', mobile: false, selected: null, animating: false };
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= model nodes ================= */
+const spineNodes = D.l0.nodes.filter(n => n.kind === 'spine');
+const clusters   = D.l0.nodes.filter(n => n.kind !== 'spine');
+const JACOB_KEY  = 'Israel@Gen.25.26';
+/* L1 geometry is authored around its own origin; shift it onto Jacob's L0 world slot */
+const JACOB_L0 = D.l0.nodes.find(n => n.key === JACOB_KEY);
+const JW = { cx:JACOB_L0.x + JACOB_L0.w/2, cy:JACOB_L0.y + JACOB_L0.h/2 };
+const l1w = (lx, ly) => [lx + JW.cx, ly + JW.cy];
+const SPINE_LABELS = {
+  'Adam@Gen.2.19':'Адам','Noah@Gen.5.29':'Ной','Shem@Gen.5.32':'Сим',
+  'Abraham@Gen.11.26':'Авраам','Isaac@Gen.17.19':'Исаак','Israel@Gen.25.26':'Иаков (Израиль)',
+  'Judah@Gen.29.35':'Иуда','David@Rut.4.17':'Давид','Solomon@2Sa.5.14':'Соломон','Jesus@Isa.7.14':'Иисус Христос'
+};
+const SPINE_ROLES = {
+  'Adam@Gen.2.19':'прародитель','Noah@Gen.5.29':'потоп','Shem@Gen.5.32':'послепотопный',
+  'Abraham@Gen.11.26':'завет · АМ 2008','Isaac@Gen.17.19':'обетование · АМ 2108',
+  'Israel@Gen.25.26':'12 колен · АМ 2168','Judah@Gen.29.35':'колено Иуды',
+  'David@Rut.4.17':'дом Давида','Solomon@2Sa.5.14':'храм · возвращение','Jesus@Isa.7.14':'Мессия'
+};
+
+/* ================= build L0 scene ================= */
+function el(tag, attrs, parent){ const n = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+
+function buildEras(){
+  const g = $('layerEras');
+  const b = D.l0.bbox;
+  for (const band of D.l0.eraBands){
+    el('rect', { class:'era-band', x:b.x, y:band.y0, width:b.w, height:band.y1 - band.y0, rx:14 }, g);
+    const t = el('text', { class:'era-label', x:b.x + 12, y:band.y0 + 18 }, g);
+    t.textContent = band.label || '';
+  }
+}
+function buildEdges(){
+  const g = $('layerEdges');
+  const byId = {}; for (const n of D.l0.nodes) byId[n.id] = n;
+  for (const e of D.l0.edges){
+    const a = byId[e.from], b = byId[e.to]; if (!a || !b) continue;
+    const ax = a.x + a.w/2, ay = a.y + a.h/2, bx = b.x + b.w/2, by = b.y + b.h/2;
+    const mx = (ax + bx)/2 + (e.kind === 'golden' ? 0 : (bx > ax ? -34 : 34));
+    el('path', { class: e.kind === 'golden' ? 'edge-golden' : 'edge-dotted',
+      d:`M ${ax} ${ay} Q ${mx} ${(ay+by)/2} ${bx} ${by}` }, g);
+  }
+}
+function clusterBadges(cl){
+  const adm = D.clusterAdmitted[cl.clusterId] ?? 0;
+  return { adm, raw: cl.count };
+}
+function buildClusters(){
+  const g = $('layerClusters');
+  for (const cl of clusters){
+    const { adm, raw } = clusterBadges(cl);
+    const expandable = cl.clusterId === 'tribes-12';
+    const grp = el('g', { 'data-cluster':cl.clusterId, class:'cluster-group' }, g);
+    el('rect', { class:'cluster-card' + (expandable ? ' expandable' : '') + (adm === 0 ? ' cert0' : ''),
+      x:cl.x, y:cl.y, width:cl.w, height:cl.h, rx:11 }, grp);
+    const t1 = el('text', { class:'cluster-name', x:cl.x + 14, y:cl.y + 27 }, grp);
+    t1.textContent = cl.label;
+    const t2 = el('text', { class:'cluster-count', x:cl.x + 14, y:cl.y + 48 }, grp);
+    t2.textContent = `сырой TIPNR: ${raw} · сертифицировано: `;
+    const t3 = el('tspan', { class:'adm' + (adm === 0 ? ' zero' : '') }, t2);
+    t3.textContent = adm;
+    // fan ornament — composition reference only (pointer-events none, aria-hidden)
+    const side = cl.side === 'left' ? -1 : 1;
+    const fx = cl.x + (side < 0 ? 0 : cl.w), fy = cl.y + cl.h/2;
+    const fan = el('g', { 'aria-hidden':'true', style:'pointer-events:none' }, grp);
+    for (let i = 0; i < 13; i++){
+      const a = (-0.62 + i * 0.104) * (side < 0 ? 1 : -1);
+      const r = 42 + (i % 3) * 15;
+      el('circle', { class:'fan-dot', cx:fx + Math.sin(a) * r * side, cy:fy + Math.cos(a + Math.PI) * r * 0.62,
+        r:2.1 + (i % 2) * 0.8 }, fan);
+    }
+  }
+}
+function buildSpine(){
+  const g = $('layerSpine');
+  for (const n of spineNodes){
+    const grp = el('g', { 'data-key':n.key, class:'spine-group', tabindex:'0', role:'button',
+      'aria-label':SPINE_LABELS[n.key] || n.key }, g);
+    el('rect', { class:'spine-card', x:n.x, y:n.y, width:n.w, height:n.h, rx:12 }, grp);
+    el('rect', { class:'halo', x:n.x - 3, y:n.y - 3, width:n.w + 6, height:n.h + 6, rx:15 }, grp);
+    const t = el('text', { class:'spine-name', x:n.x + n.w/2, y:n.y + n.h/2 - 2 }, grp);
+    t.textContent = n.label || SPINE_LABELS[n.key] || n.key;
+    const r = el('text', { class:'spine-role', x:n.x + n.w/2, y:n.y + n.h/2 + 16 }, grp);
+    r.textContent = SPINE_ROLES[n.key] || n.refRu || '';
+    if (n.key === JACOB_KEY){
+      grp.style.cursor = 'pointer';
+      grp.addEventListener('click', () => expand());
+      grp.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); expand(); } });
+    }
+  }
+}
+
+/* ================= L1 expansion ================= */
+let sonNodes = [];
+function buildSons(){
+  const g = $('layerSons');
+  for (const s of D.sons){
+    s.wx = s.cx + JW.cx; s.wy = s.cy + JW.cy;      // L1-local → world
+    const grp = el('g', { class:'son-group', 'data-id':s.id, tabindex:'0', role:'button',
+      'aria-label':`${s.name}, ${s.ref}` }, g);
+    grp.style.display = 'none';
+    // parent edge: honest evidence styling (reviewed solid / pending dashed)
+    const ex = el('path', { class:'edge-parent ' + (s.fatherStatus === 'editorially-reviewed' ? 'reviewed' : 'pending') }, grp);
+    grp._edge = ex;
+    const card = el('rect', { class:'son-card' + (s.messianic ? ' messianic' : '') + (s.priestly ? ' priestly' : ''),
+      x:s.wx - s.w/2, y:s.wy - s.h/2, width:s.w, height:s.h, rx:10 }, grp);
+    grp._card = card;
+    const obg = el('circle', { class:'son-order-bg', cx:s.wx - s.w/2 + 15, cy:s.wy, r:9 }, grp);
+    const ot = el('text', { class:'son-order', x:s.wx - s.w/2 + 15, y:s.wy + 4, 'text-anchor':'middle' }, grp);
+    ot.textContent = s.order;
+    const nm = el('text', { class:'son-name', x:s.wx - s.w/2 + 32, y:s.wy - 2 }, grp);
+    nm.textContent = s.name;
+    const rf = el('text', { class:'son-ref', x:s.wx - s.w/2 + 32, y:s.wy + 15 }, grp);
+    rf.textContent = s.ref;
+    const dot = el('circle', { class:'ev-dot ' + (s.fatherStatus === 'editorially-reviewed' ? 'reviewed' : 'pending'),
+      cx:s.wx + s.w/2 - 12, cy:s.wy - s.h/2 + 12, r:4 }, grp);
+    dot.appendChild(document.createElementNS(SVGNS, 'title')).textContent =
+      s.fatherStatus === 'editorially-reviewed' ? 'связь с отцом: reviewed' : 'связь с отцом: pending review';
+    // mother = TEXT LAYER inside the card (mobile); outside declutter labels on desktop radial
+    const certified = (D.motherEvidence[s.mother] || 'not-admitted') === 'editorially-reviewed';
+    const mt = el('text', { class:'son-mother', x:s.wx + s.w/2 - 8, y:s.wy + s.h/2 - 6 }, grp);
+    mt.textContent = `м. ${s.mother}${certified ? '' : ' (текст)'}`;
+    grp._mother = mt;
+    grp.addEventListener('click', () => selectSon(s.id));
+    grp.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectSon(s.id); } });
+    sonNodes.push({ data:s, grp, card });
+  }
+}
+function sonEdgePath(s){
+  // curved parent edge from Jacob card edge to son card edge (world coords)
+  const x1 = JW.cx + Math.sign(s.wx - JW.cx || 1) * D.center.w/2, y1 = JW.cy;
+  const x2 = s.wx - Math.sign(s.wx - JW.cx || 1) * s.w/2 * 0.6, y2 = s.wy;
+  const mx = (x1 + x2)/2, my = (y1 + y2)/2 + (s.wy < JW.cy ? -20 : 20);
+  return `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`;
+}
+
+let expandTimer = null, expandEpoch = 0;      // H2: staged interruption/reentrancy guard
+function expand(instant){
+  if (state.mode !== 'l0' || state.animating) return;
+  state.animating = true;
+  const myEpoch = ++expandEpoch;
+  window.__STAGES__ = [];
+  const instantAll = instant || reduceMotion();
+  world.classList.toggle('instant', instantAll);
+  state.mode = 'expanding';
+  $('btnExpand').disabled = true;
+  $('status').textContent = 'L1 · раскрытие семьи Иакова (in-place, anchored)';
+  // Phase 1 (deletion): fan ornament of tribes-12 fades out
+  const tribesGrp = document.querySelector('[data-cluster="tribes-12"]');
+  const fan = tribesGrp && tribesGrp.querySelector('g[aria-hidden]');
+  if (fan) fan.style.opacity = '0';
+  window.__STAGES__.push('deletion');
+  // Phase 2 (movement): camera zooms keeping Jacob's screen anchor fixed (world layout untouched)
+  const [sx, sy] = toScreen(JW.cx, JW.cy);          // anchor's current screen point — must not move
+  const targetK = state.mobile ? 0.9 : 1.12;
+  cam.k = targetK;
+  cam.x = JW.cx - (sx - vpW/2) / cam.k;
+  cam.y = JW.cy - (sy - vpH/2) / cam.k;
+  applyCamera();
+  window.__STAGES__.push('movement');
+  // LOD de-emphasis of non-participating world (opacity only — zero displacement)
+  for (const id of ['layerEras','layerEdges','layerClusters']) $(id).classList.add('lod-dim');
+  for (const g of document.querySelectorAll('.spine-group'))
+    if (g.getAttribute('data-key') !== JACOB_KEY) g.classList.add('lod-dim');
+  for (const g of document.querySelectorAll('.cluster-group')) g.classList.add('lod-dim');
+  // Phase 3 (addition): son cards + edges fade in
+  const dt = instantAll ? 0 : (window.__STAGED_DT__ || 240);   // __STAGED_DT__ widens the demo window
+  clearTimeout(expandTimer);
+  expandTimer = setTimeout(() => {
+    if (myEpoch !== expandEpoch) return;      // interrupted — stale phase must not apply
+    window.__STAGES__.push('addition');
+    for (const { data, grp, card } of sonNodes){
+      grp.style.display = '';
+      if (state.mobile) layoutSonMobile(data, grp);
+      const ex = grp._edge;
+      ex.setAttribute('d', state.mobile ? sonEdgePathMobile(data) : sonEdgePath(data));
+      requestAnimationFrame(() => card.classList.add('shown'));
+    }
+    state.mode = 'l1'; state.animating = false;
+    $('btnCollapse').disabled = false;
+    $('status').textContent = 'L1 · 12 сыновей · Иаков закреплён (anchored) · esc/«Свернуть» — возврат';
+    drawLabels();
+  }, dt);
+}
+function collapse(instant){
+  if (state.mode !== 'l1' && state.mode !== 'detail') return;
+  const instantAll = instant || reduceMotion();
+  world.classList.toggle('instant', instantAll);
+  closeChip();
+  state.animating = true;
+  for (const { card, grp } of sonNodes){ card.classList.remove('shown'); grp.style.display = 'none'; }
+  const tribesGrp = document.querySelector('[data-cluster="tribes-12"]');
+  const fan = tribesGrp && tribesGrp.querySelector('g[aria-hidden]');
+  if (fan) fan.style.opacity = '';
+  for (const id of ['layerEras','layerEdges','layerClusters']) $(id).classList.remove('lod-dim');
+  for (const g of document.querySelectorAll('.spine-group, .cluster-group')) g.classList.remove('lod-dim');
+  cam.x = L0_CAM.x; cam.y = L0_CAM.y; cam.k = L0_CAM.k;   // restore exact L0 camera
+  applyCamera();
+  setTimeout(() => {
+    state.mode = 'l0'; state.animating = false;
+    $('btnExpand').disabled = false; $('btnCollapse').disabled = true;
+    $('status').textContent = 'L0 · обзорный масштаб';
+    drawLabels();
+  }, instantAll ? 0 : 240);
+}
+/* H2 interruption: ESC during the staged window cancels the pending addition and
+   restores the pre-expand L0 state exactly (restore contract, not drift-to-L1). */
+function interruptExpand(){
+  if (state.mode !== 'expanding') return false;
+  expandEpoch++; clearTimeout(expandTimer);
+  if (window.__STAGES__) window.__STAGES__.push('interrupted');
+  state.mode = 'l1';                 // collapse() body restores L0 camera/LOD/fan
+  collapse(true);
+  return true;
+}
+
+/* ================= mobile composition ================= */
+function layoutSonMobile(s, grp){
+  const col = (s.order - 1) % 2, row = Math.floor((s.order - 1) / 2);
+  const x = JW.cx - 100 + col * 200, y = JW.cy + 115 + row * 70;
+  s._mx = x; s._my = y;
+  const card = grp._card;
+  card.setAttribute('x', x - s.w/2); card.setAttribute('y', y - s.h/2);
+  const texts = grp.querySelectorAll('text');
+  grp.querySelector('.son-order-bg').setAttribute('cx', x - s.w/2 + 15);
+  grp.querySelector('.son-order-bg').setAttribute('cy', y);
+  texts[0].setAttribute('x', x - s.w/2 + 15); texts[0].setAttribute('y', y + 4);
+  texts[1].setAttribute('x', x - s.w/2 + 32); texts[1].setAttribute('y', y - 2);
+  texts[2].setAttribute('x', x - s.w/2 + 32); texts[2].setAttribute('y', y + 15);
+  grp.querySelector('.ev-dot').setAttribute('cx', x + s.w/2 - 12);
+  grp.querySelector('.ev-dot').setAttribute('cy', y - s.h/2 + 12);
+  grp._mother.setAttribute('x', x + s.w/2 - 8); grp._mother.setAttribute('y', y + s.h/2 - 6);
+  grp._mother.classList.add('on');
+}
+function sonEdgePathMobile(s){
+  return `M ${JW.cx} ${JW.cy + D.center.h/2} L ${JW.cx} ${s._my} L ${s._mx - s.w/2} ${s._my}`;
+}
+function resetSonDesktop(s, grp){
+  const card = grp._card;
+  card.setAttribute('x', s.wx - s.w/2); card.setAttribute('y', s.wy - s.h/2);
+  const texts = grp.querySelectorAll('text');
+  grp.querySelector('.son-order-bg').setAttribute('cx', s.wx - s.w/2 + 15);
+  grp.querySelector('.son-order-bg').setAttribute('cy', s.wy);
+  texts[0].setAttribute('x', s.wx - s.w/2 + 15); texts[0].setAttribute('y', s.wy + 4);
+  texts[1].setAttribute('x', s.wx - s.w/2 + 32); texts[1].setAttribute('y', s.wy - 2);
+  texts[2].setAttribute('x', s.wx - s.w/2 + 32); texts[2].setAttribute('y', s.wy + 15);
+  grp.querySelector('.ev-dot').setAttribute('cx', s.wx + s.w/2 - 12);
+  grp.querySelector('.ev-dot').setAttribute('cy', s.wy - s.h/2 + 12);
+  grp._mother.setAttribute('x', s.wx + s.w/2 - 8); grp._mother.setAttribute('y', s.wy + s.h/2 - 6);
+  grp._mother.classList.remove('on');
+}
+
+/* ================= L2 chain: telescoped run glyphs =================
+ * THREE run types demonstrated (see INTERACTION-CONTRACT H5/H6):
+ *  - graph rule (in1/out1 intermediates)         — D.chain   (Мф, Иуда → Иисус, 39→7)
+ *  - declared text structure (Мф 1:17: 3×14)     — D.seqMf   (42→3)
+ *  - spine-anchor rule (Лк 3, чтение по хребту)  — D.seqLk   (76→9)
+ * Sequence links are TEXTUAL (curated gospel order), not biological parent edges —
+ * styled as gold dashed with a source tag (evidence-layer separation, #737 F4 rule). */
+let CH = D.chain;                 // active sequence
+let runNodes = [], chainOpen = false, chainAnchorScreen = null, openRunIdx = -1;
+const JUDAH = D.sons.find(s => s.order === 4);
+const CHAIN_SEQUENCES = [
+  { key:'chain', label:'Мф · цепь Иуды (граф-раны)', seq:() => D.chain },
+  { key:'seqMf', label:'Мф 1:17 · 3×14 (текст)',     seq:() => D.seqMf },
+  { key:'seqLk', label:'Лк 3 · якоря хребта',        seq:() => D.seqLk },
+  { key:'seqFull', label:'Граф 154 · 5 ранов',         seq:() => D.seqFull },
+];
+
+function buildChainFor(seq){
+  const g = $('layerChain');
+  while (g.firstChild) g.removeChild(g.firstChild);
+  runNodes = []; openRunIdx = -1;
+  CH = seq;
+  const baseX = JUDAH.wx - 210, baseY = JUDAH.wy + 110;   // column below Judah's card
+  let y = baseY;
+  // sequence link: Judah card -> first glyph (textual layer). seqFull is a whole-graph
+  // decomposition — no Judah connector; the stats line replaces it.
+  if (!seq.noConnector)
+    el('path', { class:'chain-link', d:`M ${JUDAH.wx} ${JUDAH.wy + 24} Q ${JUDAH.wx + 60} ${baseY - 26} ${baseX + 150} ${y - 8}` }, g);
+  const tag = el('text', { class:'chain-tag', x:baseX + 150, y:y - 14 }, g);
+  tag.textContent = seq.noConnector ? seq.sourceRef
+    : `${seq.sourceRef} — порядок текста, не биологическое родство`;
+  const ruleTag = el('text', { class:'chain-tag', x:baseX + 150, y:y - 28 }, g);
+  ruleTag.textContent = seq.ruleShort || 'правило: интермедиаты графа in=1/out=1';
+  if (seq.noConnector){
+    const stats = el('text', { class:'chain-tag', x:baseX + 150, y:y - 42 }, g);
+    stats.textContent = seq.statsLine || '';
+  }
+  CH.runs.forEach((run, idx) => {
+    const hasInner = run.inner.length > 0;
+    const w = hasInner ? 420 : 320, h = 52;
+    const grp = el('g', { class:'run-group', 'data-run':idx, tabindex:'0', role:'button',
+      'aria-label':`${run.start.name} → ${run.end.name}, ${run.generations} поколений` }, g);
+    grp.style.display = 'none';
+    const card = el('rect', { class:'run-card', x:baseX, y, width:w, height:h, rx:9 }, grp);
+    grp._card = card; grp._baseY = y; grp._w = w;
+    if (run.note){ const ttl = document.createElementNS(SVGNS, 'title'); ttl.textContent = run.note; card.appendChild(ttl); }
+    const t1 = el('text', { class:'run-end', x:baseX + 14, y:y + 22 }, grp);
+    t1.textContent = run.start.name;
+    const r1 = el('text', { class:'run-ref', x:baseX + 14, y:y + 38 }, grp);
+    r1.textContent = run.start.ref;
+    const ar = el('text', { class:'run-arrow', x:baseX + 14 + run.start.name.length * 8 + 10, y:y + 24 }, grp);
+    ar.textContent = '→';
+    const t2 = el('text', { class:'run-end', x:baseX + 34 + (run.start.name.length + 1) * 8, y:y + 22 }, grp);
+    t2.textContent = run.end.name;
+    const r2 = el('text', { class:'run-ref', x:baseX + 34 + (run.start.name.length + 1) * 8, y:y + 38 }, grp);
+    r2.textContent = run.end.ref;
+    const bw = 62;
+    el('rect', { class:'run-badge-bg', x:baseX + w - bw - 12, y:y + 8, width:bw, height:18, rx:9 }, grp);
+    const bt = el('text', { class:'run-badge', x:baseX + w - bw/2 - 12, y:y + 21, 'text-anchor':'middle' }, grp);
+    bt.textContent = `×${run.generations}`;
+    if (hasInner){
+      const dots = el('g', { class:'run-dots' }, grp);
+      const n = Math.min(run.inner.length, 12);
+      for (let i = 0; i < n; i++)
+        el('circle', { cx:baseX + w - 16 - i * 11, cy:y + 38, r:2.6 }, dots);
+      if (run.inner.length > 12){
+        const more = el('text', { class:'run-ref', x:baseX + w - 16 - 12 * 11, y:y + 42, 'text-anchor':'end' }, grp);
+        more.textContent = '+' + (run.inner.length - 12);
+      }
+      grp.addEventListener('click', () => toggleRun(idx));
+      grp.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleRun(idx); } });
+    }
+    // inner list (stacked list inside the glyph) — created hidden
+    const listG = el('g', { class:'run-inner', display:'none' }, grp);
+    grp._list = listG;
+    const lh = run.inner.length * 18 + 10;
+    el('rect', { class:'run-inner-bg', x:baseX + 10, y:y + h, width:w - 20, height:lh, rx:8 }, listG);
+    run.inner.forEach((p, i) => {
+      const row = el('text', { class:'run-inner-row', x:baseX + 22, y:y + h + 16 + i * 18 }, listG);
+      row.textContent = p.name + '  ';
+      const sp = el('tspan', { class:'muted' }, row); sp.textContent = p.ref;
+    });
+    runNodes.push({ run, grp, card, y, h, w, listG, lh });
+    y += h + 22;
+  });
+  // final sequence link to Jesus already inside the last glyph; total height for measurements
+  CH._columnTop = baseY; CH._columnBottom = y;
+}
+function toggleRun(idx){
+  const r = runNodes[idx]; if (!r) return;
+  const opening = openRunIdx !== idx;
+  // close previous — restore exact stack (anchored contract)
+  for (const other of runNodes){
+    other.listG.setAttribute('display', 'none');
+    other.card.classList.remove('open');
+  }
+  if (opening){
+    r.listG.setAttribute('display', '');
+    r.card.classList.add('open');
+    openRunIdx = idx;
+    shiftRunStack(idx, r.lh);      // LOCAL displacement of glyphs below only
+  } else {
+    openRunIdx = -1;
+    shiftRunStack(-1, 0);
+  }
+}
+function shiftRunStack(openIdx, delta){
+  for (let i = 0; i < runNodes.length; i++){
+    const r = runNodes[i];
+    const dy = (openIdx >= 0 && i > openIdx) ? delta : 0;
+    r.grp.setAttribute('transform', dy ? `translate(0 ${dy})` : '');
+  }
+}
+function showChain(instant){
+  if (chainOpen || state.mode !== 'detail') return;
+  const instantAll = instant || reduceMotion();
+  world.classList.toggle('instant', instantAll);
+  closeChip();
+  state.mode = 'chain'; chainOpen = true;
+  $('layerChain').style.display = '';            // header texts + glyphs + link live here
+  $('btnExpand').disabled = true; $('btnCollapse').disabled = true;
+  $('btnChainBack').disabled = false;
+  $('chainSwitcher').style.display = 'flex';
+  $('status').textContent = 'L2 · ' + CH.title + ' — телескопические раны · клик по рану — раскрыть';
+  // anchor = Judah's CURRENT card point (desktop radial or mobile ladder) — must not move
+  const ax = state.mobile ? (JUDAH._mx ?? JUDAH.wx) : JUDAH.wx;
+  const ay = state.mobile ? (JUDAH._my ?? JUDAH.wy) : JUDAH.wy;
+  $('layerChain').setAttribute('transform', `translate(${ax - JUDAH.wx} ${ay - JUDAH.wy})`);
+  // LOD: the L1 ring steps back except the anchor (opacity only — zero displacement)
+  for (const { data, grp } of sonNodes)
+    if (data.id !== 'judah--gen-29-35') grp.classList.add('lod-dim');
+  chainAnchorScreen = toScreen(ax, ay);
+  const targetK = state.mobile ? 0.62 : 0.68;
+  cam.k = targetK;
+  cam.x = ax - (chainAnchorScreen[0] - vpW/2) / cam.k;
+  cam.y = ay - (chainAnchorScreen[1] - vpH/2) / cam.k;
+  applyCamera();
+  const dt = instantAll ? 0 : 220;
+  setTimeout(() => {
+    for (const r of runNodes){ r.grp.style.display = ''; requestAnimationFrame(() => r.card.classList.add('shown')); }
+    drawLabels();
+  }, dt);
+}
+function hideChain(instant){
+  if (!chainOpen) return;
+  const instantAll = instant || reduceMotion();
+  world.classList.toggle('instant', instantAll);
+  for (const r of runNodes){ r.card.classList.remove('shown', 'open'); r.grp.style.display = 'none'; r.listG.setAttribute('display', 'none'); }
+  for (const { grp } of sonNodes) grp.classList.remove('lod-dim');
+  openRunIdx = -1; shiftRunStack(-1, 0);
+  chainOpen = false;
+  $('layerChain').style.display = 'none';        // hide header/tag texts too (leak fix)
+  $('chainSwitcher').style.display = 'none';
+  // restore the L1 camera exactly (Judah anchor was taken from it)
+  const ax = state.mobile ? (JUDAH._mx ?? JUDAH.wx) : JUDAH.wx;
+  const ay = state.mobile ? (JUDAH._my ?? JUDAH.wy) : JUDAH.wy;
+  const [sx, sy] = chainAnchorScreen;
+  cam.k = state.mobile ? 0.9 : 1.12;
+  cam.x = ax - (sx - vpW/2) / cam.k;
+  cam.y = ay - (sy - vpH/2) / cam.k;
+  applyCamera();
+  state.mode = 'l1';
+  $('btnCollapse').disabled = false;
+  $('btnChainBack').disabled = true;
+  $('status').textContent = 'L1 · 12 сыновей · Иаков закреплён (anchored) · esc/«Свернуть» — возврат';
+  drawLabels();
+}
+
+function switchChain(key, instant){
+  const entry = CHAIN_SEQUENCES.find(e => e.key === key); if (!entry || !chainOpen) return;
+  const instantAll = instant || reduceMotion();
+  for (const r of runNodes){ r.card.classList.remove('shown', 'open'); r.grp.style.display = 'none'; }
+  buildChainFor(entry.seq());
+  const ax = state.mobile ? (JUDAH._mx ?? JUDAH.wx) : JUDAH.wx;
+  const ay = state.mobile ? (JUDAH._my ?? JUDAH.wy) : JUDAH.wy;
+  $('layerChain').setAttribute('transform', `translate(${ax - JUDAH.wx} ${ay - JUDAH.wy})`);
+  const dt = instantAll ? 0 : 160;
+  setTimeout(() => {
+    for (const r of runNodes){ r.grp.style.display = ''; requestAnimationFrame(() => r.card.classList.add('shown')); }
+    $('status').textContent = 'L2 · ' + CH.title + ' — телескопические раны · клик по рану — раскрыть';
+    drawLabels();
+  }, dt);
+}
+
+/* ================= label layer with GridIndex (G4 model) ================= */
+function GridIndex(cell){ this.cell = cell; this.grid = new Map(); }
+GridIndex.prototype._key = (x, y) => `${Math.floor(x / 32)}:${Math.floor(y / 32)}`;
+GridIndex.prototype.insert = function(box){
+  for (let x = box.x; x <= box.x + box.w; x += 16)
+    for (let y = box.y; y <= box.y + box.h; y += 16){
+      const k = this._key(x, y);
+      if (!this.grid.has(k)) this.grid.set(k, []);
+      this.grid.get(k).push(box);
+    }
+};
+GridIndex.prototype.hits = function(box){
+  for (let x = box.x; x <= box.x + box.w; x += 16)
+    for (let y = box.y; y <= box.y + box.h; y += 16){
+      const arr = this.grid.get(this._key(x, y));
+      if (arr) for (const b of arr)
+        if (box.x < b.x + b.w && b.x < box.x + box.w && box.y < b.y + b.h && b.y < box.y + box.h) return true;
+    }
+  return false;
+};
+const labelLayer = $('layerLabels');
+let labelNodes = [];
+function drawLabels(){
+  labelLayer.textContent = '';
+  labelNodes = [];
+  const index = new GridIndex(32);
+  const cands = [];
+  // Label layer carries TEXT-LAYER notes (mothers) — never graph edges (evidence protocol #737 F4).
+  // Declutter: GridIndex + variable anchors + priority; collided labels fade out.
+  if ((state.mode === 'l1' || state.mode === 'expanding' || state.mode === 'detail') && !state.mobile && !chainOpen){
+    for (const { data:s, grp } of sonNodes){
+      if (grp.style.display === 'none') continue;
+      const bx = state.mobile ? (s._mx ?? s.wx) : s.wx, by = state.mobile ? (s._my ?? s.wy) : s.wy;
+      const [sx, sy] = toScreen(bx, by);
+      const certified = (D.motherEvidence[s.mother] || 'not-admitted') === 'editorially-reviewed';
+      const text = `м. ${s.mother}${certified ? '' : ' (текст)'}`;
+      const prio = s.messianic ? 0 : (s.priestly ? 1 : (certified ? 2 : 3));
+      cands.push({ prio, text, cls:'lbl lbl-mother', sx, sy, w:text.length * 5.6 + 8, h:13 });
+    }
+  }
+  cands.sort((a, b) => a.prio - b.prio);
+  const placed = [];
+  let hidden = 0;
+  for (const c of cands){
+    // variable anchors: top → bottom → right → left of the anchor box
+    const positions = [
+      [c.sx - c.w/2, c.sy - c.h - 38], [c.sx - c.w/2, c.sy + 38],
+      [c.sx + 84, c.sy - c.h/2], [c.sx - 84 - c.w, c.sy - c.h/2]
+    ];
+    let ok = false;
+    for (const [px, py] of positions){
+      const box = { x:px, y:py, w:c.w, h:c.h };
+      if (px < 0 || py < 0 || px + c.w > vpW || py + c.h > vpH) continue;
+      if (index.hits(box)) continue;
+      index.insert(box);
+      const t = el('text', { class:c.cls, x:px, y:py + c.h - 3 }, labelLayer);
+      t.textContent = c.text;
+      placed.push(box);
+      ok = true;
+      break;
+    }
+    if (!ok) hidden++;
+  }
+  // labelOverlaps: count intersecting PLACED boxes (must be 0 — declutter invariant).
+  // labelsHidden is normal declutter behaviour (faded, not overlapping), not a failure.
+  let overlaps = 0;
+  for (let i = 0; i < placed.length; i++)
+    for (let j = i + 1; j < placed.length; j++){
+      const a = placed[i], b = placed[j];
+      if (a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) overlaps++;
+    }
+  drawLabels.lastStats = { placed:placed.length, hidden, overlaps };
+}
+
+/* ================= minimap ================= */
+function drawMinimap(){
+  const mm = $('minimap'); mm.textContent = '';
+  const b = D.l0.bbox, k = Math.min(160 / b.w, 100 / b.h);
+  const tx = 4 - b.x * k, ty = 5 - b.y * k;
+  for (const n of spineNodes)
+    el('circle', { class:'mm-gold', cx:tx + (n.x + n.w/2) * k, cy:ty + (n.y + n.h/2) * k, r:2 }, mm);
+  for (const n of clusters)
+    el('rect', { class:'mm-node', x:tx + n.x * k, y:ty + n.y * k, width:Math.max(2, n.w * k), height:Math.max(2, n.h * k) }, mm);
+  const [x0, y0] = toWorld(0, 0), [x1, y1] = toWorld(vpW, vpH);
+  el('rect', { class:'mm-view', x:tx + x0 * k, y:ty + y0 * k, width:(x1 - x0) * k, height:(y1 - y0) * k, rx:2 }, mm);
+}
+
+/* ================= L2 detail chip ================= */
+function selectSon(id){
+  const s = D.sons.find(x => x.id === id); if (!s) return;
+  state.selected = id; state.mode = 'detail';
+  for (const { data, grp } of sonNodes) grp._card.classList.toggle('selected', data.id === id);
+  const motherEv = D.motherEvidence[s.mother] || 'not-admitted';
+  const motherBadge = motherEv === 'editorially-reviewed'
+    ? '<span class="badge ok">связь reviewed</span>'
+    : '<span class="badge none">связь не сертифицирована · текст Быт 30:3–13</span>';
+  const fatherBadge = s.fatherStatus === 'editorially-reviewed'
+    ? '<span class="badge ok">reviewed</span>' : '<span class="badge pending">pending review</span>';
+  $('chip').innerHTML = `
+    <h2>${s.name}</h2>
+    <div class="sub">Сын Иакова · №${s.order} по рождению · ${s.ref}</div>
+    <div class="row"><b>Отец:</b> Иаков (Израиль) — ${fatherBadge}</div>
+    <div class="row"><b>Мать (текстовая пометка):</b> ${s.mother || '—'} ${motherBadge}</div>
+    ${s.messianic ? `<div class="row"><b>Мессианская линия:</b> ${D.messianicNote}</div>` : ''}
+    ${s.priestly ? `<div class="row"><b>Священство:</b> ${D.priestlyNote}</div>` : ''}
+    <div class="row" style="color:var(--ink-soft)">Связи показаны с честным статусом evidence;
+    материнские рёбра не рисуются, пока связь не сертифицирована в publishable-слое.</div>
+    <div class="actions">
+      <button id="chipBack">← к L1</button>
+      <button id="chipClose">свернуть</button>
+      ${s.order === 4 ? '<button id="chipChain" class="primary">Мессианская цепь →</button>' : ''}
+    </div>`;
+  $('chip').classList.add('open');
+  $('chipBack').onclick = () => { closeChip(); state.mode = 'l1'; };
+  $('chipClose').onclick = () => collapse();
+  if (s.order === 4) $('chipChain').onclick = () => showChain();
+}
+function closeChip(){
+  $('chip').classList.remove('open');
+  for (const { grp } of sonNodes) grp._card.classList.remove('selected');
+  state.selected = null;
+}
+
+/* ================= self-measuring harness ================= */
+function grab(group){
+  const r = group.getBoundingClientRect();
+  const sr = svg.getBoundingClientRect();          // window → SVG-local (stage offset)
+  const cx = r.x + r.width/2 - sr.x, cy = r.y + r.height/2 - sr.y;
+  return { screen:{ cx, cy }, world:toWorld(cx, cy) };   // world projected AT CAPTURE TIME
+}
+async function runMeasurements(){
+  // freeze CSS camera transitions; same code path as prefers-reduced-motion
+  world.classList.add('instant');
+  while (state.animating) await wait(40);
+  await wait(60);                                        // let any in-flight transition settle
+  const results = { harness:'genealogy-anchored-expansion/1', ts:new Date().toISOString(),
+    viewport:{ w:vpW, h:vpH }, mobile:state.mobile,
+    reducedMotion:window.matchMedia('(prefers-reduced-motion: reduce)').matches, checks:{} };
+  const instantPath = true;
+  // — baseline (L0)
+  if (state.mode !== 'l0'){ collapse(instantPath); await wait(80); }
+  const jacSpine = document.querySelector(`[data-key="${JACOB_KEY}"]`);
+  const before = { jacob:grab(jacSpine), others:{} };
+  for (const n of spineNodes.filter(n => n.key !== JACOB_KEY)){
+    const g = document.querySelector(`[data-key="${n.key}"]`);
+    before.others[n.key] = grab(g);
+  }
+  // — expand (instant) and capture
+  expand(instantPath); await wait(120);
+  const after = { jacob:grab(jacSpine), others:{} };
+  for (const n of spineNodes.filter(n => n.key !== JACOB_KEY)){
+    const g = document.querySelector(`[data-key="${n.key}"]`);
+    after.others[n.key] = grab(g);
+  }
+  const disp = (a, b) => Math.hypot(a.cx - b.cx, a.cy - b.cy);
+  results.checks.anchorScreenDisplacementPx = +disp(before.jacob.screen, after.jacob.screen).toFixed(3);
+  // world-layout immutability: camera may move nodes on screen; their WORLD positions must not change
+  let maxWorldDrift = 0;
+  for (const k in before.others)
+    maxWorldDrift = Math.max(maxWorldDrift,
+      Math.hypot(before.others[k].world[0] - after.others[k].world[0],
+                 before.others[k].world[1] - after.others[k].world[1]));
+  results.checks.maxNonAnchorWorldDriftPx = +maxWorldDrift.toFixed(3);
+  results.checks.sonsShown = sonNodes.filter(s => s.grp.style.display !== 'none').length;
+  results.checks.labels = drawLabels.lastStats ?? null;
+  // — restore check
+  collapse(instantPath); await wait(120);
+  const restored = grab(jacSpine);
+  results.checks.restoreDisplacementPx = +disp(before.jacob.screen, restored.screen).toFixed(3);
+  // — verdict (labelsHidden is declutter-by-design; overlaps must be 0)
+  results.checks.PASS =
+    results.checks.anchorScreenDisplacementPx <= 1 &&
+    results.checks.maxNonAnchorWorldDriftPx <= 1 &&
+    results.checks.restoreDisplacementPx <= 1 &&
+    results.checks.sonsShown === 12 &&
+    (results.checks.labels === null || results.checks.labels.overlaps === 0);
+  // ================= H5: telescoped run chain (L2) =================
+  if (window.LAB_DATA.chain){
+    expand(instantPath); await wait(120);          // back to L1
+    selectSon('judah--gen-29-35'); await wait(60);
+    const judahCard = document.querySelector('[data-id="judah--gen-29-35"] .son-card');
+    const beforeChain = grab(judahCard);
+    showChain(instantPath); await wait(140);
+    switchChain('chain', instantPath); await wait(140);   // H5 measures the wave-4 graph-rule chain
+    const afterChain = grab(judahCard);
+    results.checks.chain = {
+      compression: { persons:CH.totalPersons, glyphs:CH.runs.length },
+      anchorScreenDisplacementPx: +disp(beforeChain.screen, afterChain.screen).toFixed(3),
+      glyphsShown: runNodes.filter(r => r.grp.style.display !== 'none').length
+    };
+    // run expand: glyphs BELOW shift locally by lh; glyphs ABOVE and all L0/L1 world frozen.
+    // measure CARD rects (group bbox grows when the inner list opens — not a movement)
+    const firstWithInner = runNodes.findIndex(r => r.run.inner.length > 0);
+    const above0 = grab(runNodes[0].card), big0 = grab(runNodes[firstWithInner].card);
+    toggleRun(firstWithInner); await wait(80);
+    const above1 = grab(runNodes[0].card), big1 = grab(runNodes[firstWithInner].card);
+    results.checks.chain.runExpand = {
+      glyphsAboveDriftPx: +disp(above0.screen, above1.screen).toFixed(3),
+      selectedGlyphDriftPx: +disp(big0.screen, big1.screen).toFixed(3),
+      innerRowsShown: runNodes[firstWithInner].run.inner.length
+    };
+    toggleRun(firstWithInner); await wait(80);      // collapse run
+    hideChain(instantPath); await wait(140);        // back to L1
+    const restoredChain = grab(judahCard);
+    results.checks.chain.restoreDisplacementPx = +disp(beforeChain.screen, restoredChain.screen).toFixed(3);
+    results.checks.chain.PASS =
+      results.checks.chain.anchorScreenDisplacementPx <= 1 &&
+      results.checks.chain.restoreDisplacementPx <= 1 &&
+      results.checks.chain.glyphsShown === CH.runs.length &&
+      results.checks.chain.runExpand.glyphsAboveDriftPx <= 1 &&
+      results.checks.chain.runExpand.selectedGlyphDriftPx <= 1;
+    results.checks.PASS = results.checks.PASS && results.checks.chain.PASS;
+    // ================= H6: textual run types (Мф 1:17 declared / Лк 3 spine-anchors) =================
+    results.checks.columns = {};
+    for (const entry of CHAIN_SEQUENCES.filter(e => e.key !== 'chain')){
+      selectSon('judah--gen-29-35'); await wait(40);
+      showChain(instantPath); await wait(120);
+      // peer review fix: sample the anchor BEFORE the column switch so the claim
+      // covers switch drift itself, not only the run open/close cycle
+      const preSwitch = grab(judahCard);
+      switchChain(entry.key, instantPath); await wait(140);
+      const afterSwitch = grab(judahCard);
+      const ri = CH.runs.reduce((m, r, i) => r.inner.length > CH.runs[m].inner.length ? i : m, 0);
+      toggleRun(ri); await wait(60);                                // expand the longest run
+      const innerRows = (runNodes[ri].listG.getAttribute('display') !== 'none')
+        ? runNodes[ri].listG.querySelectorAll('text.run-inner-row').length : 0;
+      toggleRun(ri); await wait(60);                                // collapse again
+      const afterCycle = grab(judahCard);
+      const dSwitch = disp(preSwitch.screen, afterSwitch.screen);
+      const dCycle  = disp(afterSwitch.screen, afterCycle.screen);
+      results.checks.columns[entry.key] = {
+        title: CH.title, persons: CH.totalPersons, glyphs: CH.runs.length,
+        switchDriftPx: +dSwitch.toFixed(3),
+        runCycleDriftPx: +dCycle.toFixed(3),
+        anchorDriftPx: +Math.max(dSwitch, dCycle).toFixed(3),
+        glyphsShown: runNodes.filter(r => r.grp.style.display !== 'none').length,
+        innerRowsShown: innerRows,
+        innerRowsExpected: CH.runs[ri].inner.length
+      };
+      results.checks.columns[entry.key].PASS =
+        dSwitch <= 1 && dCycle <= 1 &&
+        results.checks.columns[entry.key].glyphsShown === CH.runs.length &&
+        innerRows === CH.runs[ri].inner.length;                     // explicit expected-rows assertion
+      hideChain(instantPath); await wait(80);
+      results.checks.PASS = results.checks.PASS && results.checks.columns[entry.key].PASS;
+    }
+    // ================= H2: staged expansion + mid-flight interrupt =================
+    results.checks.staged = {};
+    if (state.mode !== 'l0'){ collapse(instantPath); await wait(120); }
+    {
+      const s0 = grab(jacSpine);
+      expand(false); await wait(80);            // deletion+movement applied, addition pending
+      const interrupted = interruptExpand(); await wait(120);
+      const s1 = grab(jacSpine);
+      const sonsHidden = sonNodes.every(n => n.grp.style.display === 'none');
+      results.checks.staged.interrupt = {
+        attempted: interrupted, modeAfter: state.mode, sonsHidden,
+        restoreDriftPx: +disp(s0.screen, s1.screen).toFixed(3),   // cancel = restore pre-expand exactly
+        stages: [...(window.__STAGES__ || [])]
+      };
+      results.checks.staged.interrupt.PASS = results.reducedMotion
+        ? (interrupted === false)               // reduced: single-step, nothing mid-flight to interrupt
+        : (interrupted === true && state.mode === 'l0' && sonsHidden &&
+           results.checks.staged.interrupt.restoreDriftPx <= 1 &&
+           results.checks.staged.interrupt.stages.includes('interrupted') &&
+           !results.checks.staged.interrupt.stages.includes('addition'));
+      const s2 = grab(jacSpine);
+      expand(false); await wait(700);           // full staged run
+      const s3 = grab(jacSpine);
+      results.checks.staged.phases = {
+        stages: [...(window.__STAGES__ || [])], modeAfter: state.mode,
+        anchorDriftPx: +disp(s2.screen, s3.screen).toFixed(3)
+      };
+      results.checks.staged.phases.PASS =
+        state.mode === 'l1' &&
+        results.checks.staged.phases.stages.join('>') === 'deletion>movement>addition' &&
+        results.checks.staged.phases.anchorDriftPx <= 1;
+      collapse(instantPath); await wait(120);
+      results.checks.staged.PASS =
+        results.checks.staged.interrupt.PASS && results.checks.staged.phases.PASS;
+      results.checks.PASS = results.checks.PASS && results.checks.staged.PASS;
+    }
+  }
+  world.classList.remove('instant');
+  return results;
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+/* ================= controls ================= */
+$('btnExpand').onclick = () => expand();
+$('btnCollapse').onclick = () => collapse();
+$('btnChainBack').onclick = () => hideChain();
+for (const b of $('chainSwitcher').querySelectorAll('button'))
+  b.onclick = () => switchChain(b.getAttribute('data-seq'));
+$('btnMobile').onclick = () => {
+  state.mobile = !state.mobile;
+  $('btnMobile').textContent = 'Мобильная геометрия: ' + (state.mobile ? 'вкл' : 'выкл');
+  // explicit camera reframe (documented camera action, like pan/zoom) — after this the
+  // expand/collapse cycle keeps the anchor frozen from whatever the current framing is
+  if (state.mode !== 'l0'){ collapse(true); }
+  L0_CAM = state.mobile ? { x:JW.cx, y:581, k:0.55 } : { ...L0_CAM_DESKTOP };
+  cam.x = L0_CAM.x; cam.y = L0_CAM.y; cam.k = L0_CAM.k;
+  if (state.mode === 'l1' || state.mode === 'detail'){
+    for (const { data, grp } of sonNodes){
+      if (state.mobile) layoutSonMobile(data, grp); else resetSonDesktop(data, grp);
+      grp._edge.setAttribute('d', state.mobile ? sonEdgePathMobile(data) : sonEdgePath(data));
+    }
+    drawLabels();
+  }
+  applyCamera();
+};
+$('btnMeasure').onclick = async () => {
+  $('status').textContent = 'выполняю замеры…';
+  const r = await runMeasurements();
+  window.__LAB_RESULTS__ = r;
+  const pf = $('passfail');
+  pf.style.display = 'block';
+  pf.textContent = (r.checks.PASS ? 'PASS' : 'FAIL') +
+    ` · anchor Δ=${r.checks.anchorScreenDisplacementPx}px · world drift=${r.checks.maxNonAnchorWorldDriftPx}px` +
+    ` · restore Δ=${r.checks.restoreDisplacementPx}px · sons=${r.checks.sonsShown}` +
+    ` · labels placed/hidden/overlaps=${r.checks.labels ? r.checks.labels.placed + '/' + r.checks.labels.hidden + '/' + r.checks.labels.overlaps : '—'}` +
+    (r.checks.chain ? ` · chain ${r.checks.chain.compression.persons}→${r.checks.chain.compression.glyphs} glyphs PASS=${r.checks.chain.PASS}` : '');
+  pf.style.borderColor = r.checks.PASS ? 'var(--ok)' : 'var(--red)';
+  $('status').textContent = 'замеры записаны в window.__LAB_RESULTS__';
+  console.log('LAB_RESULTS', JSON.stringify(r, null, 2));
+};
+window.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape'){
+    if (state.mode === 'expanding'){ interruptExpand(); }
+    else if (state.mode === 'detail'){ closeChip(); state.mode = 'l1'; }
+    else if (state.mode === 'chain'){ if (openRunIdx >= 0){ toggleRun(openRunIdx); } else hideChain(); }
+    else if (state.mode === 'l1') collapse();
+  }
+});
+window.addEventListener('resize', () => { measureViewport(); applyCamera(); });
+
+/* ================= H8: pointer/touch input (math = ts/src/touch.ts) ================= */
+const pointers = new Map();
+let panLast = null, panMoved = false;
+let pinchEpoch = 0, pinchLast = null;
+const sceneEl = $('scene');
+function localPt(ev){ const r = sceneEl.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; }
+function pinchStepTo(nA, nB){
+  const p = pinchLast; if (!p) return;
+  const d0 = Math.hypot(p.b.x - p.a.x, p.b.y - p.a.y);
+  const d1 = Math.hypot(nB.x - nA.x, nB.y - nA.y);
+  const ratio = d0 > 0 ? d1 / d0 : 1;
+  const k = Math.min(64, Math.max(0.05, cam.k * ratio));          // clamp; pan uses APPLIED k
+  const m0 = { x: (p.a.x + p.b.x) / 2, y: (p.a.y + p.b.y) / 2 };
+  const m1 = { x: (nA.x + nB.x) / 2, y: (nA.y + nB.y) / 2 };
+  const [wx, wy] = toWorld(m0.x, m0.y);
+  cam.k = k;
+  cam.x = wx - (m1.x - vpW / 2) / cam.k;
+  cam.y = wy - (m1.y - vpH / 2) / cam.k;
+  pinchLast = { a: nA, b: nB };
+  applyCamera();
+}
+sceneEl.addEventListener('pointerdown', ev => {
+  const p = localPt(ev);
+  pointers.set(ev.pointerId, p);
+  if (pointers.size === 2){
+    const [a, b] = [...pointers.values()];
+    pinchEpoch++; pinchLast = { a, b }; panLast = null;
+  } else if (pointers.size === 1){
+    panLast = p; panMoved = false;
+  }
+});
+window.addEventListener('pointermove', ev => {
+  if (!pointers.has(ev.pointerId)) return;
+  const np = localPt(ev);
+  pointers.set(ev.pointerId, np);
+  if (pointers.size === 2 && pinchLast){
+    const [a, b] = [...pointers.values()];
+    pinchStepTo(a, b);
+  } else if (pointers.size === 1 && panLast){
+    const dx = np.x - panLast.x, dy = np.y - panLast.y;
+    if (panMoved || Math.abs(dx) > 2 || Math.abs(dy) > 2){   // threshold keeps clicks as clicks
+      panMoved = true;
+      cam.x -= dx / cam.k; cam.y -= dy / cam.k;
+      panLast = np;
+      applyCamera();
+    }
+  }
+});
+function endPointer(ev){
+  pointers.delete(ev.pointerId);
+  if (pointers.size < 2) pinchLast = null;
+  if (pointers.size === 0) panLast = null;
+}
+window.addEventListener('pointerup', endPointer);
+window.addEventListener('pointercancel', endPointer);
+sceneEl.addEventListener('wheel', ev => {
+  ev.preventDefault();
+  const p = localPt(ev);
+  const [wx, wy] = toWorld(p.x, p.y);
+  const factor = Math.exp(-ev.deltaY * 0.0015);
+  cam.k = Math.min(64, Math.max(0.05, cam.k * factor));
+  cam.x = wx - (p.x - vpW / 2) / cam.k;
+  cam.y = wy - (p.y - vpH / 2) / cam.k;
+  applyCamera();
+}, { passive: false });
+window.__INPUT_PROBE__ = {
+  getCam: () => ({ x: cam.x, y: cam.y, k: cam.k }),
+  toWorld: (cx, cy) => { const r = sceneEl.getBoundingClientRect(); return toWorld(cx - r.left, cy - r.top); },
+  gestureEpoch: () => pinchEpoch,
+};
+
+/* ================= init ================= */
+measureViewport();
+buildEras(); buildEdges(); buildClusters(); buildSpine(); buildSons(); buildChainFor(D.chain);
+$('layerChain').style.display = 'none';       // chain layer only visible while chainOpen
+world.classList.add('instant');                    // no animation on first camera apply
+applyCamera();
+requestAnimationFrame(() => requestAnimationFrame(() => world.classList.remove('instant')));
+window.__LAB_READY__ = true;
+</script>
+</body>
+</html>
