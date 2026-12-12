@@ -1,0 +1,60 @@
+{
+  "fixture": "jacob-family",
+  "persons": {
+    "husband": "Иаков",
+    "wives": [
+      "Лия",
+      "Рахиль"
+    ],
+    "children": 12
+  },
+  "groups": [
+    {
+      "mother": "Лия",
+      "label": "Лия",
+      "children": [
+        "Рувим",
+        "Симеон",
+        "Левий",
+        "Иуда",
+        "Иссахар",
+        "Завулон"
+      ]
+    },
+    {
+      "mother": "Рахиль",
+      "label": "Рахиль",
+      "children": [
+        "Иосиф",
+        "Вениамин"
+      ]
+    },
+    {
+      "mother": null,
+      "label": "мать не записана",
+      "children": [
+        "Дан",
+        "Неффалим",
+        "Гад",
+        "Асир"
+      ]
+    }
+  ],
+  "checks": {
+    "a_one_unit_per_child": true,
+    "b_no_child_box_overlap": true,
+    "b_vertical_ordering": true,
+    "d_membership_matches_relations": true,
+    "e_unrecorded_group_explicit": true,
+    "e_no_invented_mother_edges": true,
+    "legal_edges_excluded_from_biological": true,
+    "c_deterministic": true
+  },
+  "all_pass": true,
+  "legal_parent_edges": [
+    [
+      "Иосиф (Обручник)",
+      "Иисус Христос"
+    ]
+  ]
+}

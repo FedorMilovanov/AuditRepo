@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1438" height="272" viewBox="0 0 1438 272" font-family="Georgia,serif">
+<rect width="1438" height="272" fill="#fbf7ef"/>
+<path d="M 88 30 L 88 16 L 316 16 L 316 30" fill="none" stroke="#8a6db0" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M 250 52 L 268 52" fill="none" stroke="#8a6db0" stroke-width="2"/>
+<path d="M 316 74 L 316 118" fill="none" stroke="#444" stroke-width="2"/>
+<path d="M 363 118 L 1185 118" fill="none" stroke="#444" stroke-width="2"/>
+<path d="M 363 118 L 363 130" fill="none" stroke="#444" stroke-width="2"/>
+<path d="M 88 156 L 88 188" fill="none" stroke="#6d4b9a" stroke-width="2"/>
+<path d="M 198 156 L 198 188" fill="none" stroke="#6d4b9a" stroke-width="2"/>
+<path d="M 308 156 L 308 188" fill="none" stroke="#6d4b9a" stroke-width="2"/>
+<path d="M 418 156 L 418 188" fill="none" stroke="#6d4b9a" stroke-width="2"/>
+<path d="M 528 156 L 528 188" fill="none" stroke="#6d4b9a" stroke-width="2"/>
+<path d="M 638 156 L 638 188" fill="none" stroke="#6d4b9a" stroke-width="2"/>
+<path d="M 829 118 L 829 130" fill="none" stroke="#444" stroke-width="2"/>
+<path d="M 774 156 L 774 188" fill="none" stroke="#6d4b9a" stroke-width="2"/>
+<path d="M 884 156 L 884 188" fill="none" stroke="#6d4b9a" stroke-width="2"/>
+<path d="M 1185 118 L 1185 130" fill="none" stroke="#444" stroke-width="2"/>
+<path d="M 1020 156 L 1020 188" fill="none" stroke="#6d4b9a" stroke-width="2"/>
+<path d="M 1130 156 L 1130 188" fill="none" stroke="#6d4b9a" stroke-width="2"/>
+<path d="M 1240 156 L 1240 188" fill="none" stroke="#6d4b9a" stroke-width="2"/>
+<path d="M 1350 156 L 1350 188" fill="none" stroke="#6d4b9a" stroke-width="2"/>
+<rect x="40" y="30" width="96" height="44" rx="8" fill="#8a6db0" opacity="0.92"/>
+<text x="88" y="57" fill="#fff" text-anchor="middle" font-size="15">Лия</text>
+<rect x="154" y="30" width="96" height="44" rx="8" fill="#8a6db0" opacity="0.92"/>
+<text x="202" y="57" fill="#fff" text-anchor="middle" font-size="15">Рахиль</text>
+<rect x="268" y="30" width="96" height="44" rx="8" fill="#c9a227" opacity="0.92"/>
+<text x="316" y="57" fill="#fff" text-anchor="middle" font-size="15">ИАКОВ</text>
+<rect x="40" y="130" width="646" height="26" rx="6" fill="#6d4b9a" opacity="0.85"/>
+<text x="48" y="148" fill="#fff" font-size="14">leviah--gen-29-33 (6)</text>
+<rect x="726" y="130" width="206" height="26" rx="6" fill="#6d4b9a" opacity="0.85"/>
+<text x="734" y="148" fill="#fff" font-size="14">rachel--gen-30-22 (2)</text>
+<rect x="972" y="130" width="426" height="26" rx="6" fill="#a0453a" opacity="0.85"/>
+<text x="980" y="148" fill="#fff" font-size="14">мать не записана (4)</text>
+<rect x="40" y="188" width="96" height="44" rx="8" fill="#fff" stroke="#6d4b9a" stroke-width="1.5"/>
+<text x="88" y="215" text-anchor="middle" font-size="14">Рувим</text>
+<rect x="150" y="188" width="96" height="44" rx="8" fill="#fff" stroke="#6d4b9a" stroke-width="1.5"/>
+<text x="198" y="215" text-anchor="middle" font-size="14">Симеон</text>
+<rect x="260" y="188" width="96" height="44" rx="8" fill="#fff" stroke="#6d4b9a" stroke-width="1.5"/>
+<text x="308" y="215" text-anchor="middle" font-size="14">Левий</text>
+<rect x="370" y="188" width="96" height="44" rx="8" fill="#fff" stroke="#6d4b9a" stroke-width="1.5"/>
+<text x="418" y="215" text-anchor="middle" font-size="14">Иуда</text>
+<rect x="480" y="188" width="96" height="44" rx="8" fill="#fff" stroke="#6d4b9a" stroke-width="1.5"/>
+<text x="528" y="215" text-anchor="middle" font-size="14">Иссахар</text>
+<rect x="590" y="188" width="96" height="44" rx="8" fill="#fff" stroke="#6d4b9a" stroke-width="1.5"/>
+<text x="638" y="215" text-anchor="middle" font-size="14">Завулон</text>
+<rect x="726" y="188" width="96" height="44" rx="8" fill="#fff" stroke="#6d4b9a" stroke-width="1.5"/>
+<text x="774" y="215" text-anchor="middle" font-size="14">Иосиф</text>
+<rect x="836" y="188" width="96" height="44" rx="8" fill="#fff" stroke="#6d4b9a" stroke-width="1.5"/>
+<text x="884" y="215" text-anchor="middle" font-size="14">Вениамин</text>
+<rect x="972" y="188" width="96" height="44" rx="8" fill="#fff" stroke="#6d4b9a" stroke-width="1.5"/>
+<text x="1020" y="215" text-anchor="middle" font-size="14">Асир</text>
+<rect x="1082" y="188" width="96" height="44" rx="8" fill="#fff" stroke="#6d4b9a" stroke-width="1.5"/>
+<text x="1130" y="215" text-anchor="middle" font-size="14">Дан</text>
+<rect x="1192" y="188" width="96" height="44" rx="8" fill="#fff" stroke="#6d4b9a" stroke-width="1.5"/>
+<text x="1240" y="215" text-anchor="middle" font-size="14">Гад</text>
+<rect x="1302" y="188" width="96" height="44" rx="8" fill="#fff" stroke="#6d4b9a" stroke-width="1.5"/>
+<text x="1350" y="215" text-anchor="middle" font-size="14">Неффалим</text>
+</svg>

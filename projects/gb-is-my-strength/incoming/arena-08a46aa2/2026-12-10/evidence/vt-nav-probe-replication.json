@@ -1,0 +1,69 @@
+{
+  "engine": "chromium",
+  "version": "153.0.8010.0",
+  "base": "http://127.0.0.1:42553",
+  "cases": {
+    "product_pattern_no_atrule": {
+      "url": "http://127.0.0.1:42553/b",
+      "probe": [
+        {
+          "t": "inline",
+          "active": false,
+          "anims": []
+        },
+        {
+          "t": "dom",
+          "active": false,
+          "anims": []
+        },
+        {
+          "t": "load",
+          "active": false,
+          "anims": []
+        },
+        {
+          "t": "t100",
+          "active": false,
+          "anims": []
+        },
+        {
+          "t": "t300",
+          "active": false,
+          "anims": []
+        }
+      ],
+      "errors": []
+    },
+    "control_plain_nav_with_atrule": {
+      "url": "http://127.0.0.1:42553/b",
+      "probe": [
+        {
+          "t": "inline",
+          "active": true,
+          "anims": []
+        },
+        {
+          "t": "dom",
+          "active": true,
+          "anims": []
+        },
+        {
+          "t": "load",
+          "active": true,
+          "anims": []
+        },
+        {
+          "t": "t100",
+          "active": false,
+          "anims": []
+        },
+        {
+          "t": "t300",
+          "active": false,
+          "anims": []
+        }
+      ],
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "engine": "chromium",
+  "version": "153.0.8010.0",
+  "cases": {
+    "A_product_pattern_no_rule": {
+      "url": "http://127.0.0.1:8931/page2.html",
+      "landing": [
+        {
+          "tag": "sync",
+          "anims": []
+        },
+        {
+          "tag": "raf1",
+          "anims": []
+        },
+        {
+          "tag": "raf2",
+          "anims": []
+        },
+        {
+          "tag": "t100",
+          "anims": []
+        }
+      ],
+      "page1Probes": [
+        "PROBE ready-resolved"
+      ]
+    },
+    "B_with_view_transition_rule": {
+      "url": "http://127.0.0.1:8931/page2.html",
+      "landing": [
+        {
+          "tag": "sync",
+          "anims": []
+        },
+        {
+          "tag": "raf1",
+          "anims": []
+        },
+        {
+          "tag": "raf2",
+          "anims": []
+        },
+        {
+          "tag": "t100",
+          "anims": []
+        }
+      ],
+      "page1Probes": []
+    }
+  },
+  "verdict": {
+    "A_cross_document_animated": false,
+    "B_cross_document_animated": false
+  }
+}

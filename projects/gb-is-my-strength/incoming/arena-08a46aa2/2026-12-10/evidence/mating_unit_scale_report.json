@@ -1,0 +1,596 @@
+{
+  "checks": {
+    "S1_all_children_attached_once": true,
+    "S2_deterministic": true,
+    "S3_legal_not_biological": true,
+    "S4_groups_disjoint": true,
+    "S5_group_mother_matches_edges": true,
+    "S6_no_invented_wives": true
+  },
+  "all_pass": true,
+  "stats": {
+    "persons": 154,
+    "children_with_biological_parents": 148,
+    "units_total": 110,
+    "units_with_wives": 9,
+    "pseudo_units_father_only": 101,
+    "mother_only_units": 0,
+    "legal_edges": 1,
+    "motherless_children_father_only": 125,
+    "children_attached_via_mother": 1,
+    "groups_total": 112,
+    "max_children_in_unit": 12,
+    "attachment_distribution": {}
+  },
+  "units": {
+    "aaron--exo-4-14": {
+      "husband": "Аарон",
+      "wives": [],
+      "children": 1
+    },
+    "abijah--1ki-14-31": {
+      "husband": "Авия",
+      "wives": [],
+      "children": 1
+    },
+    "abiud--mat-1-13": {
+      "husband": "Авиуд (Мф)",
+      "wives": [],
+      "children": 1
+    },
+    "abraham--gen-11-26": {
+      "husband": "Авраам",
+      "wives": [
+        "Сарра"
+      ],
+      "children": 1
+    },
+    "achim--mat-1-14": {
+      "husband": "Ахим (Мф)",
+      "wives": [],
+      "children": 1
+    },
+    "adam--gen-2-19": {
+      "husband": "Адам",
+      "wives": [
+        "Ева"
+      ],
+      "children": 3
+    },
+    "addi--luk-3-28": {
+      "husband": "Аддин",
+      "wives": [],
+      "children": 1
+    },
+    "ahaz--2ki-15-38": {
+      "husband": "Ахаз",
+      "wives": [],
+      "children": 1
+    },
+    "amminadab--exo-6-23": {
+      "husband": "Аминадав",
+      "wives": [],
+      "children": 1
+    },
+    "amon--2ki-21-18": {
+      "husband": "Амон",
+      "wives": [],
+      "children": 1
+    },
+    "amos--luk-3-25": {
+      "husband": "Амос (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "amram--exo-6-18": {
+      "husband": "Амрам",
+      "wives": [
+        "Иохаведа"
+      ],
+      "children": 3
+    },
+    "arpachshad--gen-10-22": {
+      "husband": "Арфаксад",
+      "wives": [],
+      "children": 2
+    },
+    "asa--1ki-15-8": {
+      "husband": "Аса",
+      "wives": [],
+      "children": 1
+    },
+    "azor--mat-1-13": {
+      "husband": "Азор (Мф)",
+      "wives": [],
+      "children": 1
+    },
+    "bethuel--gen-22-22": {
+      "husband": "Вафуил",
+      "wives": [],
+      "children": 2
+    },
+    "boaz--rut-2-1": {
+      "husband": "Вооз",
+      "wives": [
+        "Руфь"
+      ],
+      "children": 1
+    },
+    "cosam--luk-3-28": {
+      "husband": "Косам",
+      "wives": [],
+      "children": 1
+    },
+    "cush--gen-10-6": {
+      "husband": "Хус",
+      "wives": [],
+      "children": 1
+    },
+    "david--rut-4-17": {
+      "husband": "Давид",
+      "wives": [
+        "Вирсавия"
+      ],
+      "children": 2
+    },
+    "eber--gen-10-21": {
+      "husband": "Евер",
+      "wives": [],
+      "children": 1
+    },
+    "eleazar--exo-6-23": {
+      "husband": "Елеазар",
+      "wives": [],
+      "children": 1
+    },
+    "eleazar--mat-1-15": {
+      "husband": "Елеазар (Мф)",
+      "wives": [],
+      "children": 1
+    },
+    "eliakim--luk-3-30": {
+      "husband": "Елиаким",
+      "wives": [],
+      "children": 1
+    },
+    "eliakim--mat-1-13": {
+      "husband": "Елиаким (Мф)",
+      "wives": [],
+      "children": 1
+    },
+    "eliezer--luk-3-29": {
+      "husband": "Елиезер (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "eliud--mat-1-14": {
+      "husband": "Елиуд (Мф)",
+      "wives": [],
+      "children": 1
+    },
+    "elmadam--luk-3-28": {
+      "husband": "Елмодам",
+      "wives": [],
+      "children": 1
+    },
+    "enoch--gen-5-18": {
+      "husband": "Енох",
+      "wives": [],
+      "children": 1
+    },
+    "enosh--gen-4-26": {
+      "husband": "Енос",
+      "wives": [],
+      "children": 1
+    },
+    "er--luk-3-28": {
+      "husband": "Ер (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "esli--luk-3-25": {
+      "husband": "Если (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "ham--gen-5-32": {
+      "husband": "Хам",
+      "wives": [],
+      "children": 4
+    },
+    "heli--luk-3-23": {
+      "husband": "Илий",
+      "wives": [],
+      "children": 1
+    },
+    "hezekiah--2ki-16-20": {
+      "husband": "Езекия",
+      "wives": [],
+      "children": 1
+    },
+    "hezron--gen-46-12": {
+      "husband": "Есром",
+      "wives": [],
+      "children": 1
+    },
+    "isaac--gen-17-19": {
+      "husband": "Исаак",
+      "wives": [
+        "Ревекка"
+      ],
+      "children": 2
+    },
+    "israel--gen-25-26": {
+      "husband": "Иаков",
+      "wives": [
+        "Лия",
+        "Рахиль"
+      ],
+      "children": 12
+    },
+    "jacob--mat-1-15": {
+      "husband": "Иаков (Мф)",
+      "wives": [],
+      "children": 1
+    },
+    "jannai--luk-3-24": {
+      "husband": "Ианнай (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "japheth--gen-5-32": {
+      "husband": "Иафет",
+      "wives": [],
+      "children": 7
+    },
+    "jared--gen-5-15": {
+      "husband": "Иаред",
+      "wives": [],
+      "children": 1
+    },
+    "jehoiachin--2ki-24-6": {
+      "husband": "Иехония",
+      "wives": [],
+      "children": 1
+    },
+    "jehoiakim--2ki-23-34": {
+      "husband": "Иоаким (Елиаким)",
+      "wives": [],
+      "children": 1
+    },
+    "jehoram--1ki-22-50": {
+      "husband": "Иорам",
+      "wives": [],
+      "children": 1
+    },
+    "jehoshaphat--1ki-15-24": {
+      "husband": "Иосафат",
+      "wives": [],
+      "children": 1
+    },
+    "jesse--rut-4-17": {
+      "husband": "Иессей",
+      "wives": [],
+      "children": 1
+    },
+    "joanan--luk-3-27": {
+      "husband": "Иоанан (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "joda--luk-3-26": {
+      "husband": "Иода (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "jonam--luk-3-30": {
+      "husband": "Ионан",
+      "wives": [],
+      "children": 1
+    },
+    "jorim--luk-3-29": {
+      "husband": "Иорим",
+      "wives": [],
+      "children": 1
+    },
+    "josech--luk-3-26": {
+      "husband": "Иосиев (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "joseph--luk-3-24": {
+      "husband": "Иосиф (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "joseph--luk-3-30": {
+      "husband": "Иосиф (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "joseph--mat-1-16": {
+      "husband": "Иосиф (Обручник)",
+      "wives": [
+        "Мария"
+      ],
+      "children": 1
+    },
+    "joshua--luk-3-29": {
+      "husband": "Иисус (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "josiah--1ki-13-2": {
+      "husband": "Иосия",
+      "wives": [],
+      "children": 1
+    },
+    "jotham--2ki-15-5": {
+      "husband": "Иоафам",
+      "wives": [],
+      "children": 1
+    },
+    "judah--gen-29-35": {
+      "husband": "Иуда",
+      "wives": [],
+      "children": 1
+    },
+    "judah--luk-3-30": {
+      "husband": "Иуда (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "kenan--gen-5-9": {
+      "husband": "Каинан",
+      "wives": [],
+      "children": 1
+    },
+    "kohath--gen-46-11": {
+      "husband": "Кааф",
+      "wives": [],
+      "children": 1
+    },
+    "laban--gen-24-29": {
+      "husband": "Лаван",
+      "wives": [],
+      "children": 2
+    },
+    "lamech--gen-5-25": {
+      "husband": "Ламех",
+      "wives": [],
+      "children": 1
+    },
+    "levi--gen-29-34": {
+      "husband": "Левий",
+      "wives": [],
+      "children": 2
+    },
+    "levi--luk-3-24": {
+      "husband": "Левий (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "levi--luk-3-29": {
+      "husband": "Левий (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "maath--luk-3-26": {
+      "husband": "Мааф (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "mahalalel--gen-5-12": {
+      "husband": "Малелеил",
+      "wives": [],
+      "children": 1
+    },
+    "manasseh--2ki-20-21": {
+      "husband": "Манассия",
+      "wives": [],
+      "children": 1
+    },
+    "mattatha--luk-3-31": {
+      "husband": "Маттафа",
+      "wives": [],
+      "children": 1
+    },
+    "mattathias--luk-3-25": {
+      "husband": "Маттафия (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "mattathias--luk-3-26": {
+      "husband": "Маттафия (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "matthan--mat-1-15": {
+      "husband": "Матфан (Мф)",
+      "wives": [],
+      "children": 1
+    },
+    "matthat--luk-3-24": {
+      "husband": "Матфат (Лк 3:24)",
+      "wives": [],
+      "children": 1
+    },
+    "matthat--luk-3-29": {
+      "husband": "Матфат",
+      "wives": [],
+      "children": 1
+    },
+    "melchi--luk-3-24": {
+      "husband": "Мелхий (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "melchi--luk-3-28": {
+      "husband": "Мелхий",
+      "wives": [],
+      "children": 1
+    },
+    "melea--luk-3-31": {
+      "husband": "Мелеа",
+      "wives": [],
+      "children": 1
+    },
+    "menna--luk-3-31": {
+      "husband": "Менна",
+      "wives": [],
+      "children": 1
+    },
+    "methuselah--gen-5-21": {
+      "husband": "Мафусал",
+      "wives": [],
+      "children": 1
+    },
+    "naggai--luk-3-25": {
+      "husband": "Наггесий (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "nahor--gen-11-22": {
+      "husband": "Нахор",
+      "wives": [],
+      "children": 2
+    },
+    "nahshon--exo-6-23": {
+      "husband": "Наасон",
+      "wives": [],
+      "children": 1
+    },
+    "nahum--luk-3-25": {
+      "husband": "Наум (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "nathan--2sa-5-14": {
+      "husband": "Нафан",
+      "wives": [],
+      "children": 1
+    },
+    "neri--luk-3-27": {
+      "husband": "Нири",
+      "wives": [],
+      "children": 1
+    },
+    "noah--gen-5-29": {
+      "husband": "Ной",
+      "wives": [],
+      "children": 3
+    },
+    "obed--rut-4-17": {
+      "husband": "Овид",
+      "wives": [],
+      "children": 1
+    },
+    "peleg--gen-10-25": {
+      "husband": "Фалек",
+      "wives": [],
+      "children": 1
+    },
+    "perez--gen-38-29": {
+      "husband": "Фарес",
+      "wives": [],
+      "children": 1
+    },
+    "ram--rut-4-19": {
+      "husband": "Арам",
+      "wives": [],
+      "children": 1
+    },
+    "rehoboam--1ki-11-43": {
+      "husband": "Ровоам",
+      "wives": [],
+      "children": 1
+    },
+    "reu--gen-11-18": {
+      "husband": "Рагав",
+      "wives": [],
+      "children": 1
+    },
+    "rhesa--luk-3-27": {
+      "husband": "Риса (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "salmon--rut-4-20": {
+      "husband": "Салмон",
+      "wives": [
+        "Раав"
+      ],
+      "children": 1
+    },
+    "semein--luk-3-26": {
+      "husband": "Семеин (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "serug--gen-11-20": {
+      "husband": "Серуг",
+      "wives": [],
+      "children": 1
+    },
+    "seth--gen-4-25": {
+      "husband": "Сиф",
+      "wives": [],
+      "children": 1
+    },
+    "shealtiel--1ch-3-17": {
+      "husband": "Салафиил",
+      "wives": [],
+      "children": 1
+    },
+    "shealtiel--luk-3-27": {
+      "husband": "Салафиил (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "shelah--gen-10-24": {
+      "husband": "Сала",
+      "wives": [],
+      "children": 1
+    },
+    "shem--gen-5-32": {
+      "husband": "Сим",
+      "wives": [],
+      "children": 5
+    },
+    "simeon--luk-3-30": {
+      "husband": "Симеон (Лк)",
+      "wives": [],
+      "children": 1
+    },
+    "solomon--2sa-5-14": {
+      "husband": "Соломон",
+      "wives": [],
+      "children": 1
+    },
+    "terah--gen-11-24": {
+      "husband": "Фарра",
+      "wives": [],
+      "children": 2
+    },
+    "uzziah--2ki-14-21": {
+      "husband": "Озия (Азария)",
+      "wives": [],
+      "children": 1
+    },
+    "zadok--mat-1-14": {
+      "husband": "Садок (Мф)",
+      "wives": [],
+      "children": 1
+    },
+    "zerubbabel--1ch-3-19": {
+      "husband": "Зоровавель",
+      "wives": [],
+      "children": 1
+    },
+    "zerubbabel--luk-3-27": {
+      "husband": "Зоровавель (Лк)",
+      "wives": [],
+      "children": 1
+    }
+  }
+}

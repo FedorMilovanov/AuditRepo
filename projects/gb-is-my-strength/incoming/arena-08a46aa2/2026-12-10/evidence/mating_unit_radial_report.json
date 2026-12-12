@@ -1,0 +1,45 @@
+{
+  "module": "g09-h-mu-radial",
+  "reference": "ref06 06_genealogiya-12-kolen-izrailevyh.webp (owner design-references)",
+  "spec": "GENEALOGY-INTERFACE-SPEC-2026-07-11.md §L1 радиальное раскрытие",
+  "generated": "2026-12-12T03:02:52.917Z",
+  "checks": {
+    "R1_twelve_children_unique_angles": true,
+    "R2_deterministic": true,
+    "R3_no_icon_overlap": true,
+    "R4_group_arcs_match_model": true,
+    "R5_spokes_one_per_child": true,
+    "R6_badge_order_is_scripture_order": true,
+    "R7_svg_shape_and_escape": true,
+    "R8_no_relations_emitted": true
+  },
+  "details": {
+    "min_icon_distance": 129.4,
+    "arcs": [
+      {
+        "mother": "leviah--gen-29-33",
+        "dashed": false,
+        "label": "Лия"
+      },
+      {
+        "mother": "leviah--gen-29-33",
+        "dashed": false,
+        "label": ""
+      },
+      {
+        "mother": "rachel--gen-30-22",
+        "dashed": false,
+        "label": "Рахиль"
+      },
+      {
+        "mother": null,
+        "dashed": true,
+        "label": "мать не записана"
+      }
+    ],
+    "scope_note": "ref06 side callouts + chrome out of scope; group brackets = annotations, zero new relations"
+  },
+  "all_pass": true,
+  "pass_count": 8,
+  "total_count": 8
+}

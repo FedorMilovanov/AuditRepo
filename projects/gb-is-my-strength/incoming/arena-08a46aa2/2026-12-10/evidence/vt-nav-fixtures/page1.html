@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><title>P1 product-pattern</title>
+<style>body{font:16px sans-serif;background:#eef}</style>
+<a id="lnk" href="page2.html">go to page2</a>
+<script>
+document.getElementById('lnk').addEventListener('click', function(e){
+  e.preventDefault();
+  try {
+    var t = document.startViewTransition(function(){ location.href='page2.html'; });
+    t.ready.then(function(){ console.log('PROBE ready-resolved'); }, function(err){ console.log('PROBE ready-rejected '+err.name); });
+    t.finished.then(function(){ console.log('PROBE finished-resolved'); }, function(err){ console.log('PROBE finished-rejected '+err.name); });
+  } catch(err) { console.log('PROBE throw '+err.message); }
+});
+</script>
