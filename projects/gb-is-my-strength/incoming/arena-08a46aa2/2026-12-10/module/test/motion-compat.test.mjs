@@ -20,7 +20,7 @@ import { pathToFileURL } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PKG = join(HERE, "..");
 const EVID = join(PKG, "..", "evidence");
-const YAKOR_SHA = "eb2b837f3208c1f20cca747f054a2460bfb1f83a"; // обновление #739 (staged.ts, 32/32); предыдущий pinned: 6064760 (25/25)
+const YAKOR_SHA = "34bcbb55d7445d2a7fcba672c1b3c49c0a3ecb8d"; // волна11 #739: touch.ts+vt.ts, 45/45; ранее eb2b837f (32/32), 6064760 (25/25)
 
 function fileURLToPath(u) { return new URL(u).pathname; }
 
@@ -158,6 +158,95 @@ if (yakor) {
     checks.Y9_staged_phase_order = false;
     checks.Y10_staged_interrupt_contract = false;
     checks.Y11_reduced_suppresses_vt_layer = false;
+  }
+  // Y12: touch.ts (волна11) — pinch-инвариант «мировая точка под серединой
+  // пальцев не двигается» (в т.ч. на клампе) + epoch-гард жестов + правило
+  // GESTURE_REDUCED_RULE (direct manipulation => reduced-гейт неприменим)
+  const touchEntry = join(YAKOR_TS_DIR, "dist", "src", "touch.js");
+  const camEntry = join(YAKOR_TS_DIR, "dist", "src", "camera.js");
+  if (existsSync(touchEntry) && existsSync(camEntry)) {
+    const touch = await import(pathToFileURL(touchEntry).href);
+    const camMod = await import(pathToFileURL(camEntry).href);
+    const v = { w: 1600, h: 1000 };
+    const prev = { a: { x: 600, y: 400 }, b: { x: 700, y: 400 } };
+    const next = { a: { x: 620, y: 410 }, b: { x: 760, y: 430 } };
+    const cam = { x: 100, y: 50, k: 1 };
+    const anchor = camMod.screenToWorld(cam, touch.mid(prev), v);
+    const cam2 = touch.pinchStep(cam, prev, next, v);
+    const after = camMod.screenToWorld(cam2, touch.mid(next), v);
+    const drift = Math.hypot(after.x - anchor.x, after.y - anchor.y);
+    const camMax = { x: 0, y: 0, k: 64 };
+    const anchorC = camMod.screenToWorld(camMax, touch.mid(prev), v);
+    const cam4 = touch.pinchStep(camMax, prev, next, v); // ratio>1 -> clamp 64
+    const after4 = camMod.screenToWorld(cam4, touch.mid(next), v);
+    const driftClamp = Math.hypot(after4.x - anchorC.x, after4.y - anchorC.y);
+    let st = touch.beginGesture({ epoch: 0, active: false, last: null }, prev);
+    const mv1 = touch.moveGesture(st, cam, next, st.epoch, v);
+    st = mv1.state;
+    const mvStale = touch.moveGesture(st, cam, next, st.epoch + 5, v);
+    st = touch.endGesture(st);
+    const mvInactive = touch.moveGesture(st, cam, next, st.epoch, v);
+    checks.Y12_touch_invariants =
+      drift < 1e-6 && driftClamp < 1e-6 && cam4.k === 64 &&
+      mv1.applied !== null &&
+      mvStale.applied === null && mvStale.reason === "stale" &&
+      mvInactive.applied === null && mvInactive.reason === "inactive" &&
+      touch.GESTURE_REDUCED_RULE.includes("direct manipulation") &&
+      touch.GESTURE_REDUCED_RULE.includes("reduced-motion gate not applicable");
+    details.y12 = { drift, driftClamp, clampK: cam4.k };
+  } else {
+    checks.Y12_touch_invariants = false;
+  }
+
+  // Y13: vt.ts (волна11) — их vtPresentationAllowed обязан отвечать матрицей
+  // моих guard'ов: unsupported/reduced/non-capturable/duplicate/no-at-rule => reject,
+  // всё зелёное => allow; effectiveReduced = policy||vtGate (Y4); парсер at-rule
+  // согласован с моим на реальных probe-страницах
+  const yvtEntry = join(YAKOR_TS_DIR, "dist", "src", "vt.js");
+  if (existsSync(yvtEntry)) {
+    const yvt = await import(pathToFileURL(yvtEntry).href);
+    const readPage = (f) => readFileSync(join(EVID, "vt-nav-fixtures", f), "utf8");
+    const p1 = readPage("page1.html"), p1b3 = readPage("page1b3.html"); // реальные probe-страницы
+    // свежий registry на каждый вызов (claim одноразовый — иначе маскирует причину)
+    const support = { startViewTransition: true, viewTransitionName: true };
+    const fresh = (over = {}) => ({
+      support, anchor: { tagName: "DIV", namespaceURI: "http://www.w3.org/1999/xhtml" },
+      name: "gb-anchor", registry: yvt.createNameRegistry(),
+      policyReduced: false, vtGate: false, ...over,
+    });
+    const okAll = yvt.vtPresentationAllowed(fresh());
+    const dupCheck = (() => { const r = yvt.createNameRegistry();
+      const a = yvt.vtPresentationAllowed({ ...fresh({ registry: r, name: "d1" }) });
+      const b = yvt.vtPresentationAllowed({ ...fresh({ registry: r, name: "d1" }) });
+      return a.ok === true && b.ok === false && b.reason === "duplicate"; })();
+    const red = yvt.vtPresentationAllowed(fresh({ policyReduced: true }));
+    const svgG = yvt.vtPresentationAllowed(fresh({ anchor: { tagName: "g", namespaceURI: "http://www.w3.org/2000/svg" } }));
+    const noRule = yvt.vtPresentationAllowed(fresh({ crossDocCss: p1 }));
+    const withRule = yvt.vtPresentationAllowed(fresh({ crossDocCss: p1b3 }));
+    const unsup = yvt.vtPresentationAllowed(fresh({ support: { startViewTransition: false, viewTransitionName: true } }));
+    // Y13a: матрица guard'ов (свежие registries)
+    checks.Y13a_vt_presentation_matrix =
+      okAll.ok === true &&
+      dupCheck &&
+      red.ok === false && red.reason === "reduced-motion" &&
+      svgG.ok === false && svgG.reason === "anchor-not-capturable" &&
+      noRule.ok === false && noRule.reason === "missing-cross-doc-at-rule" &&
+      unsup.ok === false && unsup.reason === "vt-unsupported" &&
+      yvt.effectiveReduced(true, false) === true &&
+      yvt.effectiveReduced(false, true) === true &&
+      yvt.effectiveReduced(false, false) === false;
+    // Y13b: согласие парсеров at-rule на РЕАЛЬНЫХ probe-страницах
+    // (форма `navigation: auto;` с ';' — рабочая B3-форма runtime-проб)
+    checks.Y13b_atrule_parser_agreement =
+      yvt.hasCrossDocAtRule(p1) === false && hasCrossDocAtRule(p1) === false &&
+      yvt.hasCrossDocAtRule(p1b3) === true && hasCrossDocAtRule(p1b3) === true;
+    details.y13 = {
+      okAll: okAll.ok, dupCheck, noRule: noRule.reason, withRule: withRule.ok,
+      yvt_p1b3: yvt.hasCrossDocAtRule(p1b3), mine_p1b3: hasCrossDocAtRule(p1b3),
+    };
+  } else {
+    checks.Y13a_vt_presentation_matrix = false;
+    checks.Y13b_atrule_parser_agreement = false;
   }
 } else {
   for (const k of ["Y1_yakor_api_present", "Y2_true_reduced_single_frame", "Y3_epoch_ghost_free",

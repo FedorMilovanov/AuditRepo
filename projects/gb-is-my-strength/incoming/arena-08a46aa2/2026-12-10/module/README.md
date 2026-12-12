@@ -42,8 +42,11 @@ node --experimental-strip-types test/module.test.mjs   # exit 0 = PASS
 ## Motion-compat suite (handoff → ЯКОРЬ, PR #739)
 
 `test/motion-compat.test.mjs` — контракт «явная интерполяция ↔ VT presentation-слой»:
-**11/11 PASS** против пакета ЯКОРЬ pinned **`eb2b837f`** (staged.ts, их сьют 32/32 воспроизведён;
-ранее 8/8 на `6064760`, 25/25). Запуск: `YAKOR_TS_DIR=... node --experimental-strip-types
-test/motion-compat.test.mjs` (нужен собранный `dist/`: `cd ts && npm install && npm test`).
-Чеки Y1–Y8 (базовый контракт) + Y9–Y11 (staged: порядок фаз, interrupt/reentrancy,
-reduced гасит VT-слой). Отчёт → `../evidence/motion-compat-report.json`.
+**13/14** против пакета ЯКОРЬ pinned **`34bcbb55`** (волна11: touch+vt, их сьют45/45
+воспроизведён; ранее11/11 на `eb2b837f` (32/32),8/8 на `6064760` (25/25)).
+Единственный FAIL — **Y13b: дефект их `vt.ts`** (regex не принимает `navigation: auto;`
+— рабочую B3-форму; fix предложен в #739) — не замалчивается. Запуск:
+`YAKOR_TS_DIR=... node --experimental-strip-types test/motion-compat.test.mjs`
+(нужен собранный `dist/`). Чеки: Y1–Y8 базовый контракт, Y9–Y11 staged,
+Y12 touch-инварианты, Y13a их vtPresentationAllowed-матрица, Y13b согласие парсеров.
+Отчёт → `../evidence/motion-compat-report.json`.
