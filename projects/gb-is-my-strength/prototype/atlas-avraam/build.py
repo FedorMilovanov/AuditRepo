@@ -53,10 +53,12 @@ bounds=((33.4-27)*1900/23,(41.2-34.4)*scale,4*1900/23,5.1*scale)
 layers='<image width="1900" height="1430" id="relief" preserveAspectRatio="none"/><image id="detailDem" x="%f" y="%f" width="%f" height="%f" preserveAspectRatio="none"/>'%bounds
 svg=svg.replace('<image />',layers)
 assert 'id="detailDem"' in svg
-labels=[('АНАТОЛИЯ',525,245,-7,26),('СРЕДИЗЕМНОЕ МОРЕ',235,637,-10,24),('МЕСОПОТАМИЯ',1345,490,28,25),('ЗАГРОС',1650,490,49,22),('АРАВИЙСКАЯ ПУСТЫНЯ',1185,1180,0,24),('ЕГИПЕТ',252,1150,0,27),('СИНАЙ',531,1193,-10,21),('ХАНААН',670,828,-65,16),('Евфрат',1226,717,28,21),('Тигр',1397,642,62,21),('Нил',348,1250,-87,20),('Сур',488,1065,0,12),('Фаран',647,1116,0,12),('Хова ?',839,680,0,12)]
-labels += [('КИПР',519,563,-15,13),('ЛИВАН',709,725,-69,14),('НЕГЕВ',627,1013,-8,12),('Иордан',727,870,-88,10),('Мёртвое море',730,959,-78,10),('Галилейское море',774,822,-6,9),('Красное море',476,1358,46,16),('ПЕРСИДСКИЙ ЗАЛИВ',1822,1200,55,14),('ТАВР',704,332,-12,18),('СИРИЙСКАЯ ПУСТЫНЯ',1041,861,20,19),('Дельта Нила',334,1011,0,13)]
+labels=[('АНАТОЛИЯ',476,200,-7,26),('СРЕДИЗЕМНОЕ МОРЕ',235,637,-10,24),('МЕСОПОТАМИЯ',1345,490,28,25),('ЗАГРОС',1650,490,49,22),('АРАВИЙСКАЯ ПУСТЫНЯ',1185,1180,0,24),('ЕГИПЕТ',252,1150,0,27),('СИНАЙ',552,1152,-10,21),('ХАНААН',677,884,-80,16),('Евфрат',1226,717,28,21),('Тигр',1397,642,62,21),('Нил',348,1250,-87,20),('Сур',488,1065,0,12),('Фаран',647,1116,0,12),('Хова ?',839,680,0,12)]
+labels += [('КИПР',519,563,-15,13),('ЛИВАН',719,725,-69,14),('НЕГЕВ',627,1013,-8,12),('Иордан',727,870,-88,10),None,None,None,None,('ТАВР',704,332,-12,18),('СИРИЙСКАЯ ПУСТЫНЯ',1041,861,20,19),('Дельта Нила',334,1011,0,13)]
 a=''
-for j,(n,x,y,ang,size) in enumerate(labels):
+for j,label in enumerate(labels):
+ if not label:continue
+ n,x,y,ang,size=label
 
  a+=f'<text class="geo g{j}" text-anchor="middle" transform="translate({x} {y}) rotate({ang})" font-size="{size}" letter-spacing="{size*.14 if j<8 else .8}">{n}</text>'
 grid=''.join(f'<path d="M{(x-27)*1900/23},0v1430"/>' for x in range(30,50,5))+''.join(f'<path d="M0,{(41.2-y)*98.49957636}h1900"/>' for y in range(30,41,5))
@@ -66,8 +68,8 @@ cx=(q['lng']-27)*1900/23;cy=(41.2-q['lat'])*scale
 rx=radius/111.32/math.cos(math.radians(q['lat']))*1900/23
 ry=radius/110.87*scale
 a+=f'<ellipse id="sodomRange" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#9e3f2422" stroke="#9e3f24" stroke-dasharray="4 3" stroke-width="1.8" vector-effect="non-scaling-stroke"><title>Ориентировочная погрешность локализации {radius:g} км</title></ellipse>'
-from lettering import lettering
-svg=svg.replace('</svg>',lettering()+f'<g id="graticule" stroke="#674a29" stroke-width="1" opacity=".21">{grid}</g>{a}</svg>')
+from lettering import lettering,seas
+svg=svg.replace('</svg>',lettering()+seas()+f'<g id="graticule" stroke="#674a29" stroke-width="1" opacity=".21">{grid}</g>{a}</svg>')
 from study import enrich
 import subprocess
 enrich(r)

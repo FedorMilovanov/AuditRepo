@@ -18,6 +18,15 @@ function ruler(){
  const m=camera.getScreenCTM(),v=camera.viewBox.baseVal
  if(!m||m.a<=0)return
  camera.style.setProperty("--min-type",Math.min(16,11/m.a)+"px");camera.style.setProperty("--max-type",17/m.a+"px");camera.style.setProperty("--halo",2/m.a+"px")
+ // Preserve the complete name and its halo inside the mapped water body.
+ for(const el of camera.querySelectorAll('.seaName')){
+  const px=m.a*Number(el.getAttribute('font-size'))
+  const mode=px<9?'none':'inline'
+  const original=el.dataset.origin||(el.dataset.origin=el.getAttribute('transform'))
+  const tr=original+' scale('+Math.min(1,21/px)+')'
+  if(el.getAttribute('transform')!==tr)el.setAttribute('transform',tr)
+  if(el.style.display!==mode)el.style.display=mode
+ }
  const latitude=41.2-(v.y+v.height/2)*23*Math.cos(33*Math.PI/180)/1900
  const phi=latitude*Math.PI/180
  const kmPerDegree=6378.137*Math.PI/180*Math.cos(phi)/Math.sqrt(1-0.0066943799901413165*Math.sin(phi)**2)

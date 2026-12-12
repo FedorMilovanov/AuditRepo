@@ -176,3 +176,18 @@ body:is([data-art=F],[data-art=G],[data-art=H]) #stage :is(.g8,.g9,.g17){display
  #stage .me-header .me-story-chip{font-size:13px;padding:6px}
  body footer{font-size:10px;padding:4px;gap:4px}
 }
+/* A dossier switches the museum to a single in-context miniature immediately. */
+#stage:has(.me-panel--open) #illuminations,#stage.no-etchings #illuminations{display:none}
+#stage #me-markers [data-place-id]:focus-visible{outline:none}
+#stage #me-markers [data-place-id]:focus-visible .me-marker-dot{stroke:#ffed9f!important;stroke-width:3px!important;filter:drop-shadow(0 0 1px #041827) drop-shadow(0 0 3px #ffd36d)!important}
+#stage #me-markers [data-place-id]:focus-visible .me-place-label{text-decoration:underline;text-underline-offset:3px}
+#stage .me-content .cameo{display:grid;grid-template-columns:66px minmax(0,1fr) 16px;align-items:center;text-align:left;gap:8px;width:100%;margin:0 0 12px;padding:5px 8px;border:1px solid #b59862;border-radius:7px;background:linear-gradient(112deg,#18374a,#11202c);font:600 17px/1.1 alegreya;cursor:pointer}
+#stage .me-content .cameo svg{display:block;width:100%;height:auto;max-height:48px}
+#stage .me-content .cameo span{color:#fff3dc!important}
+#stage .me-content .cameo small{display:block;font:11px/1.3 pt-sans;letter-spacing:.11em;color:#eac383!important;margin-bottom:3px}
+#stage .me-content .cameo b{font-size:23px;color:#eac383!important}
+#stage .me-content .cameo:focus-visible{outline:3px solid #478eb2;outline-offset:2px}
+@media(max-height:500px){#stage .me-content .cameo{grid-template-columns:45px 1fr 14px;padding:3px 8px;margin-bottom:6px;font-size:15px}}
+#stage .seaName{font-family:alegreya,serif;font-weight:600;letter-spacing:.04em;fill:#fff6db;stroke:#174c67;paint-order:stroke}
+body:is([data-art=G],[data-art=H]) #stage .seaName{fill:#daf4ff;stroke:#0a1c2a}
+#stage[data-room=yes] .seaName{display:none!important}

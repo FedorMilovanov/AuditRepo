@@ -95,3 +95,29 @@ def revise(r):
         places[key]['photos'][index].update(label=label,alt=alt)
     for n,code in enumerate(['997009157540605171','997009157540705171']):
         places['kadesh']['photos'][n].update(label='СИНАЙ · ЭКСПЕДИЦИЯ',alt='Археологическая экспедиция в район Кадеш-Барнеа. '+('Январь 1954 года. ' if n else '')+'Benno Rothenberg / Meitar Collection / National Library of Israel / The Pritzker Family National Photography Collection. '+code+', CC BY 4.0. Снимок не устанавливает локализацию Кадеша.')
+    # PikiWiki 127960/127961 depict Jerusalem's Damascus Gate (Sha'ar Shechem).
+    # Retain both source records in route.json, outside the Shechem photo gallery.
+    shechem=places['shechem']
+    shechem['photos']=[ph for ph in shechem['photos'] if not any('/'+k+'%' in ph['src'] for k in ('127960','127961'))]
+    assert not shechem['photos']
+    # Catalogue reconciliation from AuditRepo #759, 7648067333 and 7648107379.
+    credits=[
+      ('ur',0,'Зиккурат Ура, 20 сентября 2005 года.','Hardnfast · CC BY 3.0'),
+      ('bethel',0,'Раскопки в Бейтине, 1934 год. Отождествление города с Вефилем обсуждается.','G. Eric and Edith Matson Photograph Collection / Library of Congress · matpc.16401'),
+      ('bethel',1,'Вид с юга, около 1915 года. Диапозитив из серии Bethel.','Oregon State University Special Collections & Archives · P217:set 013 023'),
+      ('egypt',0,'Нил и его дельта, спутник Terra, 5 февраля 2003 года. Точное место остановки Аврама неизвестно.','Jacques Descloitres / MODIS Rapid Response Team / NASA'),
+      ('egypt',1,'Пирамиды Гизы и здание бывшего музея Солнечной ладьи, 2010 год.','kallerna · CC BY-SA 4.0'),
+      ('shur',2,'Нил, Синай и Мёртвое море с МКС, 20 марта 2013 года. Изображение ретушировано.','Expedition 35 Crew / NASA Johnson Space Center · ISS035-E-007148 · обработка Julian Herzog'),
+      ('dan',0,'Ворота из сырцового кирпича в Тель-Дане, 10 декабря 2019 года.','Lajoya02 · CC BY-SA 4.0'),
+      ('dan',1,'Река Дан в заповеднике Тель-Дан, 30 июня 2008 года.','Netanel h (netanel_h) · CC BY-SA 3.0'),
+      ('beersheba',0,'Раскопки Тель-Беэр-Шевы. Вид на юг, апрель 2007 года.','gugganij · CC BY-SA 2.5'),
+      ('beersheba',1,'Реконструкция израильского жертвенника с рогами. Снимок апреля 2007 года.','gugganij · CC BY-SA 2.5'),
+      ('harran',0,'Конические дома Харрана. Слайд 1997 года, оцифрован в мае 2018 года.','Dosseman · CC BY-SA 4.0'),
+      ('harran',1,'Харран. Второй вид из серии 1997 года, оцифрован в мае 2018 года.','Dosseman · CC BY-SA 4.0'),
+      ('harran',2,'Руины ворот Ракка в Харране, 2020 год.','Jona Lendering / Livius · CC0 1.0'),
+      ('urfa',0,'Водоём Балыклыгёль в Урфе, 29 марта 2015 года.','Hamdigumus · CC0 1.0'),
+      ('urfa',1,'Гёбекли-Тепе, 6 сентября 2011 года.','Teomancimit · CC BY-SA 3.0'),
+      ('hebron',0,'Внешний вид комплекса над пещерой Махпела, 23 марта 2007 года.','Eman · Public Domain')]
+    for key,n,caption,credit in credits:
+        places[key]['photos'][n].update(alt=caption,credit=credit)
+    assert sum(len(p.get('photos',[])) for p in places.values())==38

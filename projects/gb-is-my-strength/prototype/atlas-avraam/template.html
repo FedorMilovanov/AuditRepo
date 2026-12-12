@@ -122,7 +122,7 @@ for(const [i,s] of data.stages.entries()){
  for(const [tag,txt] of [['h3',s.n+' · '+s.t],['b',s.r],['p',s.d]]){
  const el=document.createElement(tag);el.textContent=txt;block.append(el)}
  for(const p of data.places.filter(p=>p.stage===i)){
- const btn=document.createElement('button');btn.textContent=p.name;btn.onclick=()=>{dlg.close();endJourney();leaveComparison();collection.setClean(false);collection.revealLayers(p.id);area.selectedIndex=5;map.open(p.id)};block.append(btn)}
+ const btn=document.createElement('button');btn.textContent=p.name;btn.onclick=()=>{dlg.close();endJourney();leaveComparison();collection.revealLayers(p.id);area.selectedIndex=5;map.open(p.id)};block.append(btn)}
  document.querySelector('#steps').append(block)}
 const sourceNote=document.createElement('details')
 sourceNote.innerHTML='<summary>Как читать карту</summary><p>Обзор и фрагмент Ханаана рассчитаны по современным высотам. Показаны места рассказа, а не траектория древней дороги. Синие и зелёные точки дают исторический контекст. Остановка у каждого из них не предполагается. Подпись области не указывает точного места.</p><p><a target="_blank" rel="noopener" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain Tiles · источники высот</a> · USGS, NASA, NOAA. Берега GSHHG, реки GMT. Проекция с основной параллелью 33° с. ш.</p>';dlg.append(sourceNote)

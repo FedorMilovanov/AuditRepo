@@ -1,0 +1,46 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import os
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'))
+ for w,h in [(739,666),(390,844),(1440,1010),(320,568)]:
+  p=b.new_page(viewport=dict(width=w,height=h))
+  p.set_default_timeout(4300)
+  errors=[]
+  p.on('pageerror',lambda e: errors.append(str(e)))
+  p.goto(Path('Abraham.html').resolve().as_uri())
+  p.wait_for_timeout(900)
+  p.select_option('#area',index=1);p.wait_for_timeout(1300)
+  dot=p.locator('#me-markers [data-place-id=mari] .me-marker-dot')
+  dot.click()
+  for ms in [50,550,850]:
+   p.wait_for_timeout(ms)
+   assert not p.is_visible('#illuminations') and p.is_visible('.cameo'),(w,ms)
+  p.screenshot(path=f'mari{w}.png')
+  p.click('.cameo')
+  assert 'Вода на стене' in p.inner_text('#galleryTitle')
+  p.keyboard.press('Escape');assert p.is_visible('.me-panel--open')
+  p.click('.me-panel__close');p.wait_for_timeout(800)
+  assert p.is_visible('#illuminations')
+  p.locator('#me-markers [data-place-id=mari]').focus()
+  p.keyboard.press('Enter');p.wait_for_timeout(800);p.keyboard.press('Escape');p.wait_for_timeout(600)
+  p.screenshot(path=f'focus{w}.png')
+  assert p.evaluate("document.activeElement.dataset.placeId==='mari' && getComputedStyle(document.activeElement).outlineStyle==='none'")
+  p.click('#museum');p.get_by_role('button',name='Миниатюры на карте').click();p.click('#dismiss')
+  assert not p.is_visible('#illuminations')
+  p.select_option('#sites','ur');p.wait_for_timeout(460)
+  assert not p.is_visible('.cameo')
+  p.keyboard.press('Escape');p.click('#museum');p.click('#filters button:first-child')
+  p.select_option('#sites','shechem');p.wait_for_timeout(600)
+  assert p.evaluate("main.classList.contains('bare')&&data.places.find(x=>x.id==='shechem').photos.length===0")
+  p.keyboard.press('Escape');p.wait_for_timeout(640)
+  assert not p.is_visible('#illuminations')
+  p.click('#museum')
+  assert p.evaluate("!main.classList.contains('bare') && main.classList.contains('no-etchings')")
+  p.click("#museum");p.click("#cabinet button:first-child");p.click("#reveal");p.wait_for_timeout(1050)
+  assert p.is_visible("#illuminations")
+  p.click("#restoreFrame");p.keyboard.press("Escape");p.wait_for_timeout(650)
+  assert not p.is_visible("#illuminations")
+  print(w,'dossier, focus, museum, clean',errors)
+  assert not errors
+  p.close()

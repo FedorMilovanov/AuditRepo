@@ -12,14 +12,14 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
  layer.id='illuminations';main.append(layer)
  const stroke=document.createElementNS('http://www.w3.org/2000/svg','svg')
  stroke.setAttribute('aria-hidden','true');layer.append(stroke)
- let clean=false,selected=null,frame,settle
+ let illustrations=true,clean=false,selected=null,frame,settle
  const restore=document.createElement('button')
  restore.id='restoreFrame';restore.textContent='‹ Прежний вид';restore.hidden=true
  main.append(restore)
  function remember(i){
   const {x,y,width,height}=camera.viewBox.baseVal
   const step=current,alt=tray.hidden?null:[target.value,reading.selectedIndex]
-  const layers=map.layers,groups=[...enabled]
+  const layers=map.layers,groups=[...enabled],wasIllustrated=illustrations
   const story=main.dataset.activeStory,region=area.selectedIndex,previous=selected
   const full=region===0&&story==="main"&&step<0&&!alt&&Math.abs(width-Math.max(1900,1430*main.clientWidth/main.clientHeight))<1
   restore.hidden=false
@@ -27,7 +27,7 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
    restore.hidden=true
    closeDossier()
    if(story&&story!==main.dataset.activeStory)map.setStory(story)
-   enabled.clear();groups.forEach(k=>enabled.add(k))
+   enabled.clear();groups.forEach(k=>enabled.add(k));setIllustrations(wasIllustrated)
    if(step>=0)travel(step)
    else if(alt){compare(alt[0]);reading.selectedIndex=alt[1];drawReading()}
    for(const [key,value] of Object.entries(layers))if(map.layers[key]!==value)map.setLayerEnabled(key,value,false)
@@ -86,6 +86,10 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
   if(!dialog.open)dialog.showModal()
   dialog.scrollTop=0;get('galleryTitle').focus({preventScroll:true})
  }
+ function setIllustrations(value){
+  illustrations=value
+  main.classList.toggle("no-etchings",!value)
+ }
  function setClean(value){
   if(value){endJourney();leaveComparison();closeDossier();restore.hidden=true;selected=null}
   clean=value;main.classList.toggle('bare',clean);document.body.classList.toggle('bare-mode',clean)
@@ -99,7 +103,7 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
  }
  function shelf(){
   get('shelf').hidden=true
-  pane.innerHTML='<h2 id="galleryTitle" tabindex="-1">Музей на карте</h2><p>Десять сюжетов разных эпох. Рисунки условны и показаны вне масштаба. Приблизьте карту, чтобы увидеть больше.</p><div id="filters"></div><button id="archiveLink">Архив исследований　·　40 источников →</button><div id="cabinet"></div>'
+  pane.innerHTML='<h2 id="galleryTitle" tabindex="-1">Музей на карте</h2><p>Десять сюжетов разных эпох. Рисунки условны и показаны вне масштаба. В досье города рисунок открывает музейный очерк. Выключите миниатюры, чтобы оставить города и подписи.</p><div id="filters"></div><button id="archiveLink">Архив исследований　·　40 источников →</button><div id="cabinet"></div>'
   get('archiveLink').onclick=()=>research()
   const filters=get('filters')
   function choice(name,on,change){
@@ -112,6 +116,10 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
    if(clean){enabled.clear();enabled.add(key)}
    else if(enabled.has(key))enabled.delete(key);else enabled.add(key)
    setClean(false)
+  })
+  choice('Миниатюры на карте',illustrations,()=>{
+   setIllustrations(!illustrations)
+   layout()
   })
   items.forEach((it,i)=>{
    const b=document.createElement('button')
@@ -132,7 +140,7 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
   get('forward').onclick=()=>inspect((i+1)%items.length)
   const marker=main.querySelector('#me-markers [data-place-id="'+it.id+'"]')
   if(marker?.dataset.meLayerHidden==='1')get('reveal').textContent='Включить слой и показать'
-  get('reveal').onclick=()=>{remember(i);dialog.close();selected=it.id;enabled.add(it.group);setClean(false);fly(index.get(it.id));revealLayers(it.id);schedule()}
+  get('reveal').onclick=()=>{remember(i);dialog.close();selected=it.id;setIllustrations(true);enabled.add(it.group);setClean(false);fly(index.get(it.id));revealLayers(it.id);schedule()}
   get('dossier').onclick=()=>{dialog.close();setClean(false);openPlace(it.id)}
   show()
  }
@@ -147,6 +155,17 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
   for(const k of required)if(off(k))map.setLayerEnabled(k,true,false)
   if(extra.length&&extra.every(off))map.setLayerEnabled(extra[0],true,false)
  }
+ // The dossier owns the selected illustration while the canvas is inert.
+ main.addEventListener('atlas:tab',({detail:{tab,id,content}})=>{
+  if(tab!=='story'||clean||!illustrations)return
+  const i=items.findIndex(it=>it.id===id&&enabled.has(it.group))
+  if(i<0)return
+  const it=items[i],button=document.createElement('button')
+  button.type='button';button.className='cameo'
+  button.innerHTML=it.svg+'<span><small>МУЗЕЙ　/　'+it.town+'</small>'+it.title+'</span><b aria-hidden="true">›</b>'
+  button.onclick=()=>inspect(i)
+  content.prepend(button)
+ })
  const preferred={ur:[-1,1],babylon:[1,-1],mari:[-1,1],harran:[1,-1],shechem:[-1,0],dan:[-1,-1],beersheba:[-1,1],hebron:[1,1],kadesh:[-1,-1],gerar:[-1,-1]}
  let anchor=null,stopTimer
  const sizeAt=(zoom,small)=>Math.min(small?86:135,Math.max(34,(small?61:76)*Math.sqrt(zoom)))
@@ -184,8 +203,8 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
   const occupied=[],avoid=(a,b)=>a.l<b.r+3&&b.l<a.r+3&&a.t<b.b+3&&b.t<a.b+3
   const crosses=(u,v)=>{const a=u[0],b=u[1],c=v[0],d=v[1];const side=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return side(a,b,c)*side(a,b,d)<0&&side(c,d,a)*side(c,d,b)<0}
   const entries=[],leaders=[]
-  if(!clean&&!main.querySelector('.me-panel--open')&&tray.hidden){
-   for(const el of main.querySelectorAll('.me-place-label,.me-marker-dot,#me-waypoints circle,#me-waypoints text,.geo,.script,#rose,.me-header,.me-zoom,.me-layers,#restoreFrame,#reader,#ruler')){
+  if(illustrations&&!clean&&!main.querySelector('.me-panel--open')&&tray.hidden){
+   for(const el of main.querySelectorAll('.me-place-label,.me-marker-dot,#me-waypoints circle,#me-waypoints text,.geo,.script,.seaName,#rose,.me-header,.me-zoom,.me-layers,#restoreFrame,#reader,#ruler')){
     if(!el.checkVisibility({opacityProperty:true,visibilityProperty:true})||el.closest('[data-me-layer-hidden="1"]')||(!el.matches('.me-marker-dot,#me-waypoints circle')&&el.closest('[data-label-declutter=hidden]')))continue
     const a=el.getBoundingClientRect()
     if(a.width&&a.height)occupied.push({pin:el.matches('.me-marker-dot')?el.closest('[data-place-id]')?.dataset.placeId:null,l:a.left-box.left,t:a.top-box.top,r:a.right-box.left,b:a.bottom-box.top})
@@ -261,9 +280,10 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
  main.addEventListener('click',e=>{if(!layer.contains(e.target)&&e.target!==restore){selected=null;schedule()}})
  main.addEventListener('click',e=>{if(e.target.closest('.me-story-chip,[data-zoom=reset],[data-place-id]'))restore.hidden=true})
  for(const el of [artwork,area,sites])el.addEventListener('change',schedule)
- for(const el of [get('begin'),get('chapters'),get('steps'),sites,get('versions')]){
-  el.addEventListener(el===sites?'change':'click',()=>{selected=null;if(clean)setClean(false);schedule()})
+ for(const el of [get('begin'),get('chapters'),get('versions')]){
+  el.addEventListener('click',()=>{selected=null;if(clean)setClean(false);schedule()})
  }
+ sites.addEventListener('input',()=>{selected=null;if(clean&&sites.value==='versions')setClean(false)})
  window.addEventListener('beforeprint',layout)
  schedule()
  return {setClean,schedule,inspect,revealLayers}

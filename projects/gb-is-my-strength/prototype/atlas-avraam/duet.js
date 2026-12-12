@@ -7,7 +7,7 @@
  sheet.id='duet';sheet.setAttribute('aria-labelledby','duetTitle')
  sheet.innerHTML=`<header><div><small>СОВРЕМЕННЫЙ РЕЛЬЕФ　 /　 СЕВЕР ↑</small><h2 id="duetTitle"></h2></div><button data-close type="button" aria-label="Закрыть сравнение версий">×</button></header>
  <div class="duetBody"><div class="terrain"><svg role="img" aria-label="Два ориентира и геодезическое сечение"><image width="1900" height="1430" preserveAspectRatio="none"/><image id="fine" preserveAspectRatio="none"/><g id="linework"></g></svg></div>
- <div class="samples"><div class="choices"><label><b>А</b><select aria-label="Первая версия"></select><small></small></label><label><b>Б</b><select aria-label="Вторая версия"></select><small></small></label></div>
+ <div class="samples"><div class="choices"><label><b>А</b><select aria-label="Первая версия"></select><span class="fullChoice" aria-hidden="true"></span><small></small></label><label><b>Б</b><select aria-label="Вторая версия"></select><span class="fullChoice" aria-hidden="true"></span><small></small></label></div>
  <div class="distance"></div><small>Между ориентирами по геодезической линии</small>
  <svg id="altitude" role="img" aria-label="Профиль высот между версиями"></svg>
  <input aria-label="Положение на сечении" type="range" min="0" max="256" value="128"><output></output>
@@ -31,7 +31,9 @@
    const rx=r*1900/23/111.32/Math.cos(q.lat*Math.PI/180),ry=r*98.499576/110.87
    x.push(X-rx,X+rx);y.push(Y-ry,Y+ry)
    const status=words[q.status]+(r?' · ±'+fmt(r)+' км':' · погрешность неизвестна')
-   ;[a,b][n].nextElementSibling.textContent=status
+   const control=[a,b][n]
+   control.nextElementSibling.textContent=displayReading(q)
+   control.parentElement.querySelector('small').textContent=status
    return {X,Y,rx,ry,q}
   })
   const radii=ends.map(({q})=>q.accuracyMeters/1000)

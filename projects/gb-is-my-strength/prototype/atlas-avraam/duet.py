@@ -34,6 +34,7 @@ with sync_playwright() as pw:
      for(let i=0;i<a.length;i++)for(let j=i+1;j<b.length;j++){
       a.selectedIndex=i;b.selectedIndex=j;b.onchange();markers(i,j);n++
       if(d.querySelector('#precision').dataset.inside==='true')inside++
+      for(const field of d.querySelectorAll(".fullChoice"))if(field.offsetWidth&&(field.scrollWidth>field.clientWidth+1||field.textContent!==field.previousElementSibling.selectedOptions[0].textContent))problems.push(["label",place.id,i,j])
       if(d.scrollWidth>d.clientWidth+1)problems.push('overflow')
       for(const v of [0,128,256]){
        r.value=v;r.oninput()

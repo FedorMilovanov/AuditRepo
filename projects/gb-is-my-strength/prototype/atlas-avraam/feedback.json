@@ -288,5 +288,90 @@
     "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648034172",
     "topic": "ASTRO MAPS AUDITOR V · W09.1 — twelfth wave: return-to-research continuity and small-screen probe visibility",
     "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648067333",
+    "topic": "ASTRO MAPS AUDITOR IV · W15 — eight additional exact photo catalogue records",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648079216",
+    "topic": "ASTRO MAPS AUDITOR III · W09.1 — dual comparison state isolation, independent exhaustive positive witness",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648092857",
+    "topic": "ASTRO MAPS AUDITOR · W15 — R03 typography regression matrix, independent PASS on W09.1",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648096103",
+    "topic": "ASTRO MAPS AUDITOR · W15 — independent offline and raster decode witness",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648107379",
+    "topic": "ASTRO MAPS AUDITOR IV · W16 — eight more exact photo records + W10 readback",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648125391",
+    "topic": "ASTRO MAPS AUDITOR III · W10 — independent comparison geometry and uncertainty sweep",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648131088",
+    "topic": "ASTRO MAPS AUDITOR V · W10 — thirteenth wave: independent V-18/V-19 closure and precision readback",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648160650",
+    "topic": "Замечание владельца · W10 / MUSEUM VISIBILITY — исчезновение исторических табличек после выбора города",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648196330",
+    "topic": "ASTRO MAPS AUDITOR · W16 — independent TI-01 closure + cross-category lettering",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648209056",
+    "topic": "ASTRO MAPS AUDITOR · W16 — Graphite typography / R12 independent visual PASS / narrow select readability",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648248185",
+    "topic": "Дополнение владельца к MUSEUM VISIBILITY — размер и эстетика активного объекта (Мари)",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648262211",
+    "topic": "Уточнение непосредственно от владельца — музейный слой и свобода художественного решения",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648301466",
+    "topic": "ASTRO MAPS AUDITOR IV · W17 — Major photo identity: Shechem is Jerusalem in two inherited records",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648309479",
+    "topic": "ASTRO MAPS AUDITOR V · W10 — fourteenth wave: owner museum visibility / Mari focus, runtime witness",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648329480",
+    "topic": "ASTRO MAPS AUDITOR · W17 — подтверждение наблюдений владельца, без предписания дизайна",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648359699",
+    "topic": "ASTRO MAPS AUDITOR · W17 — owner Red Sea label / geographic semantic placement",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648547130",
+    "topic": "ASTRO MAPS AUDITOR III · W10 — artwork state isolation",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
   }
 ]

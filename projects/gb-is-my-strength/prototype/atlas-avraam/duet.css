@@ -61,3 +61,15 @@
  #altitude{height:83px}
  #duet output{font-size:14px}
 }
+.fullChoice{display:none}
+@media(max-width:500px),(max-height:500px){
+ #duet .choices label{position:relative}
+ #duet .choices select{position:absolute;inset:0;height:100%;width:100%;opacity:0;cursor:pointer;z-index:1}
+ #duet .choices label:focus-within .fullChoice{outline:2px solid #166b84;outline-offset:1px}
+ #duet .choices .fullChoice{position:relative;display:flex;align-items:center;font:600 14px/1.05 alegreya;min-height:36px;border:1px solid #bca989;border-radius:4px;padding:2px 12px 2px 4px;overflow-wrap:anywhere;background:#fffdf6}
+ .fullChoice::after{content:"⌄";position:absolute;right:3px;top:calc(50% - 9px)}
+}
+@media(forced-colors:active){
+ #duet .choices .fullChoice{display:none}
+ #duet .choices select{position:static;opacity:1}
+}

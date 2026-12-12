@@ -221,7 +221,15 @@
            content.innerHTML = photos.map(ph=>`
              <div><img src="${esc(ph.thumb||ph.src)}" alt="${esc(ph.alt||ph.label||'')}" loading="lazy" class="me-clickable-photo" data-photo-index="0" data-src="${esc(ph.src||ph.thumb||'')}" data-label="${esc(ph.label||'')}" data-credit="${esc(ph.credit||'')}">
              <div class="me-photo-label">${esc(ph.label||'')} · ${esc(ph.credit||'')}</div></div>
-@@ -3470,8 +3462,10 @@
+@@ -3192,6 +3184,7 @@
+         token.setAttribute('dir','rtl');
+       });
+       _renderArchaeologyProjection(tab, place);
++      container.dispatchEvent(new CustomEvent('atlas:tab',{detail:{id:place.id,tab,content}}));
+     }
+ 
+     const ARCHAEOLOGY_LABELS = Object.freeze({
+@@ -3470,8 +3463,10 @@
        // Treat small positive values as zoom factors to avoid collapsed 1px viewBoxes.
        if (typeof w === 'number' && w > 0 && w <= 10) w = cfg.W0 / w;
        w = clamp(w || cfg.W0, activeMinViewWidth(), cfg.maxW);
@@ -233,7 +241,7 @@
        cancelAnimationFrame(rafId);
        const reduceMotion=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
        if(reduceMotion||duration<=0){
-@@ -3502,6 +3496,7 @@
+@@ -3502,6 +3497,7 @@
      }
      _on(canvas,'pointerdown',e=>{
        if(e.target.closest('button,a,.me-story-chip'))return;
@@ -241,7 +249,7 @@
        dragState={sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y,moved:false,pointerId:e.pointerId};
      });
      _on(canvas,'pointermove',e=>{
-@@ -3520,7 +3515,8 @@
+@@ -3520,7 +3516,8 @@
      });
      // Pinch-to-zoom on mobile
      let pinchDist0 = 0;
@@ -251,7 +259,7 @@
      canvas.addEventListener('touchstart', e => {
        if (e.touches.length === 2) {
          e.preventDefault();
-@@ -3528,7 +3524,9 @@
+@@ -3528,7 +3525,9 @@
            e.touches[0].clientX - e.touches[1].clientX,
            e.touches[0].clientY - e.touches[1].clientY
          );
@@ -261,7 +269,7 @@
          dragState = null; // Cancel any ongoing drag
        }
      }, { passive: false });
-@@ -3541,14 +3539,15 @@
+@@ -3541,14 +3540,15 @@
          );
          const scale = pinchDist0 / Math.max(1, dist);
          const nw = clamp(pinchView0.w * scale, activeMinViewWidth(), cfg.maxW);
@@ -282,7 +290,7 @@
      });
      // The captured pointer is always released when the gesture ends, so the next
      // tap is evaluated against the real element under the finger/cursor.
-@@ -3569,6 +3568,7 @@
+@@ -3569,6 +3569,7 @@
        close('outside');
      });
      canvas.addEventListener('wheel',e=>{
@@ -290,7 +298,7 @@
        e.preventDefault();
        const r=canvas.getBoundingClientRect();
        const sc=getViewScale(r,view);
-@@ -3974,6 +3974,7 @@
+@@ -3974,6 +3975,7 @@
  
      // ── Canonical query-based deep linking (legacy hash remains readable) ──
      function updateUrl() {
@@ -298,7 +306,7 @@
        const next=buildMapStateUrl(location,{story:activeStoryId,place:activePlaceId});
        const current=location.origin+location.pathname+location.search+location.hash;
        if(next!==current)history.replaceState(null,'',next);
-@@ -4156,6 +4157,7 @@
+@@ -4156,6 +4158,7 @@
      // ── Instance ──
      const instance={
        open,close,setStory,startTour,stopTour,flyTo,resetView,setLayerEnabled,applyMapTheme,
