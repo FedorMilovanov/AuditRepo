@@ -1,0 +1,147 @@
+[
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647080116",
+    "topic": "zoom sizing",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647104911",
+    "topic": "clean state and label changes",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647159083",
+    "topic": "stable placement and profile gaps",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647196837",
+    "topic": "review flags and Sodom retraction",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647202651",
+    "topic": "journey frieze",
+    "scope": "narrative margins on wide screens"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647221040",
+    "topic": "scale and labels",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647223141",
+    "topic": "return and layers",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647223865",
+    "topic": "narrative continuity",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647232576",
+    "topic": "print and fallback",
+    "scope": "partial, no integration into GB"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647244691",
+    "topic": "brief, native print, legend",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647265699",
+    "topic": "motion baseline",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647271249",
+    "topic": "Bethel and GB corpus",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647292021",
+    "topic": "flight anchor tracking",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647312842",
+    "topic": "keyboard focus and dialogs",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647314771",
+    "topic": "GB projection and legacy geometry",
+    "scope": "partial, old overlays not redrawn"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647346414",
+    "topic": "owner motion review",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647367160",
+    "topic": "same-story DOM reuse",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647373039",
+    "topic": "Mamre, precision and scope",
+    "scope": "partial, no alternate profiles or separate Hebron pin"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647382193",
+    "topic": "search and layer consistency",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647384353",
+    "topic": "reset and rotation",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647385452",
+    "topic": "journey search",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647425617",
+    "topic": "hover geometry",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647433428",
+    "topic": "pinch anchor",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647433956",
+    "topic": "HOREB references",
+    "scope": "reference for future art, not imported"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647447945",
+    "topic": "chapter detour",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647458426",
+    "topic": "layer contrast",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647485216",
+    "topic": "manual camera interruption",
+    "scope": "interrupt.py and pinch.py"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647487615",
+    "topic": "manual camera interruption",
+    "scope": "interrupt.py and pinch.py"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647489505",
+    "topic": "GB integration and chronology",
+    "scope": "Integration pending with MAX ATLAS. No chronology merger."
+  }
+]

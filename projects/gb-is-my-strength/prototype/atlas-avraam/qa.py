@@ -40,7 +40,7 @@ with sync_playwright() as pw:
   p.keyboard.press('Escape')
   for x in json.load(open('route.json'))['places']:
    p.select_option('#sites',x['id'])
-   assert p.locator('.me-panel--open .me-panel__name').inner_text()==('Содом · кандидат' if x['id']=='sodom' else x['name'])
+   assert p.locator('.me-panel--open .me-panel__name').inner_text()==('Содом · кандидат' if x['id']=='sodom' else 'Вефиль · кандидат' if x['id']=='bethel' else 'Мамре у Хеврона' if x['id']=='hebron' else x['name'])
    if x['id']=='ur' and width==390:
     p.wait_for_timeout(400);p.screenshot(path='ur.png')
    if width==1440:

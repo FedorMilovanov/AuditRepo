@@ -112,7 +112,7 @@ body:has(#compare:not([hidden])){grid-template-rows:auto minmax(0,1fr) auto auto
 body:has(#compare:not([hidden])) #reader{display:none!important}
 @media(min-width:1160px) and (min-height:730px){#compare{grid-column:2}}
 @media(max-width:960px){#compare:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:7px;padding:8px}#leave{grid-area:1/2/3/3}#compare select{width:50%;font:13px Arial}#compare #citation{font-size:13px}body:has(#compare:not([hidden])) footer{display:none}#brief{font-size:13px}}
-@media(max-height:500px){#brief{display:none}#compare:not([hidden]){display:flex}#compare div{width:55%}}
+@media(max-height:500px){#brief{display:block;font:13px/1.15 pt-sans}#compare:not([hidden]){display:flex}#compare div{width:55%}}
 @media print{#compare{display:none!important}}
 #finder{margin-top:16px;padding:0;overflow:hidden;border:1px solid #e1be8099;flex:none}
 #finder svg{display:block;width:100%;height:auto}
@@ -147,3 +147,15 @@ body:has(#compare:not([hidden])) #stage .me-search{width:min(190px,65%)}
 #compare #citation{text-align:left;padding:2px 0;min-height:44px;border:0}
 #citation::after{content:"  ·  Источник ↗";color:#ffdc91;text-decoration:underline}
 #evidence p{overflow-wrap:anywhere}
+#stage>#ruler{position:absolute;bottom:9px;left:12px;z-index:3;pointer-events:none;display:flex;align-items:center;gap:6px;color:#fff4d5;background:#0a2335da;border-radius:4px;padding:4px 7px;font:12px pt-sans;white-space:nowrap}
+#stage>#ruler i{box-sizing:border-box;height:6px;border:solid #ffe1a0;border-width:0 1px 2px;background:linear-gradient(to right,transparent 49%,#ffe1a0 49% 51%,transparent 51%)}
+@media(max-width:600px){#stage>#ruler{bottom:62px;left:6px}}
+@media(max-width:960px){#stage:has(#restoreFrame:not([hidden]))>#ruler{bottom:106px}}
+@media print{body #stage>#ruler{display:flex!important;bottom:4px}}
+#frieze{width:clamp(145px,19vw,250px);flex:none}
+@media(max-width:750px),(max-height:460px){#frieze{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ #frieze:is([data-scene=family],[data-scene=men],[data-scene=flock]) .stride{animation:walk .94s ease-in-out infinite alternate}
+ #frieze .stride:nth-child(odd){animation-delay:-.47s}
+ @keyframes walk{to{transform:translateY(-1.6px) rotate(2deg)}}
+}

@@ -42,7 +42,8 @@ function drawReading(){
  const km=q.accuracyMeters/1000
  const span=p.id==='ur'?510:p.id==='sodom'||p.id==='zoar'?190:105
  area.selectedIndex=5
- const caption=displayReading(q)+' · '+words[q.status]+(km?' · погрешность до '+km+' км':'')+' · '+q.lat.toFixed(3)+'° с. ш.  '+q.lng.toFixed(3)+'° в. д.'
+ const precision=km>=10?1:km>=1?2:km?3:1
+ const caption=displayReading(q)+' · '+words[q.status]+(km?' · погрешность до '+km+' км':'')+' · '+q.lat.toFixed(precision)+'° с. ш.  '+q.lng.toFixed(precision)+'° в. д.'
  citation.textContent=caption
  map.flyTo(x,y,Math.max(span,span*.65*main.clientWidth/main.clientHeight),480)
  overlay.replaceChildren()
@@ -69,7 +70,7 @@ function resizeLocator(){
 new MutationObserver(resizeLocator).observe(camera,{attributes:true,attributeFilter:['viewBox']})
 new ResizeObserver(resizeLocator).observe(main)
 function compare(id){
- endJourney();map.close()
+ endJourney();closeDossier()
  if(main.dataset.activeStory!=='main')map.setStory('main')
  tray.hidden=false
  target.value=id

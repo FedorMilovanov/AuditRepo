@@ -1,9 +1,9 @@
 #museum{color:#763c22;background:#f7ecd5;border:1px solid #c69a5d;font-weight:bold}
 #illuminations{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
 #illuminations>svg{width:100%;height:100%;position:absolute}
-#illuminations .etch{pointer-events:auto;position:absolute;min-width:0;min-height:0;border:0;padding:0;background:none;filter:drop-shadow(0 1px 1px #ffecbf) drop-shadow(0 2px 2px #51250e66);transition:transform .18s}
+#illuminations .etch{pointer-events:auto;position:absolute;min-width:0;min-height:0;border:0;padding:0;background:none;filter:drop-shadow(0 1px 1px #ffecbf) drop-shadow(0 2px 2px #51250e66);transition:filter .15s}
 .etch svg,#collection svg{width:100%;display:block;pointer-events:none}
-#illuminations .etch:is(:focus-visible,:hover){transform:scale(1.13);filter:drop-shadow(0 0 5px #fff3a7);z-index:1}
+#illuminations .etch:is(:focus-visible,:hover){filter:drop-shadow(0 0 5px #fff3a7);z-index:1}
 #stage.bare :is(#me-markers,#me-waypoints,#sodomRange,#me-paths,.me-header,.me-layers,#reader,#overviewTitle,#locators){visibility:hidden!important;pointer-events:none!important}
 #stage.bare #me-markers *{visibility:hidden!important;pointer-events:none!important}
 #stage.bare #illuminations{display:none}
@@ -104,3 +104,39 @@ body:is([data-art=F],[data-art=G]) #stage :is(.g8,.g9,.g17){display:none}
 #fieldNote small{color:#883c24}
 #fieldNote:hover{background:#fffaf0}
 #restoreFrame[hidden],#fieldNote[hidden]{display:none}
+#illuminations[data-moving] {pointer-events:none}
+#illuminations[data-moving] .etch {pointer-events:none}
+#illuminations .etch:focus-visible{outline:2px solid #ffc359;outline-offset:0}
+#recovery{position:fixed;inset:0;overflow:auto;z-index:5000;background:#f9f1dc;color:#142d34;padding:5vw;font:19px/1.6 Georgia}
+#recovery~nav,#recovery~#rail{visibility:hidden}
+@media screen{
+ body[data-art=G] footer b:first-child{color:#f5ae79!important}
+ body[data-art=G] #stage :is([data-place-id=mari],[data-place-id=babylon]):not([data-stop]) .me-marker-dot{fill:#f5ae79!important;stroke:#182937!important}
+ body[data-art=G] #stage #me-waypoints circle{fill:#94f5ed!important;stroke:#0b2433!important}
+ body[data-art=G] #journey:not([hidden]){background-color:#112338}
+}
+#collection #archiveLink{border:0;border-bottom:1px solid #d5bd90;color:#8a4023;margin:0 0 14px;padding:0}
+#archive{overflow-wrap:anywhere}
+#archive select{font:17px pt-sans;max-width:100%;margin-bottom:8px}
+#archive article{border-top:1px solid #dfcfab;padding:16px 0}
+#archive small{font:700 14px pt-sans;display:block;color:#863e20}
+#archive p{margin:5px 0}
+#archive summary{cursor:pointer;padding:9px 0;color:#14514b}
+#archive .source{margin:10px 0 17px}
+#archive a{color:#155465}
+#stage .map-arch-projection{margin-top:24px;padding-top:16px;border-top:1px solid #bd9a65;overflow-wrap:anywhere}
+#stage .map-arch-card{margin:18px 0;padding:12px;background:#a8905b14;border-left:3px solid #be9564}
+#stage .map-arch-card__statement{font:600 17px/1.35 alegreya;margin:7px 0}
+#stage .map-arch-card__limitations{font:15px/1.35 pt-sans;margin-bottom:8px}
+#stage .map-arch-source__meta{display:block;font:13px/1.4 pt-sans;margin-bottom:9px}
+#destinations{position:absolute;right:10px;z-index:12;overflow:auto;width:min(330px,94%);background:#fff8e9;color:#122c38;box-shadow:0 6px 25px #0e1e2d55;padding:9px 14px;border:1px solid #d6bd91;border-radius:6px;font:15px pt-sans}
+#destinations div{color:#884322;padding:6px}
+#destinations button{display:block;width:100%;text-align:left;border:0;border-top:1px solid #dccba6;font:600 17px alegreya}
+#destinations button:is(:hover,:focus-visible){background:#f5e1bc}
+/* Layer switches retain the 44px hit area in both panel themes. */
+#stage .me-layers__toggle:is([aria-pressed=true],[aria-pressed=false]){background:transparent;box-shadow:none}
+#stage .me-layers__toggle:before{content:'';position:absolute;inset:9px 0;border-radius:20px;background:#465665;border:1px solid #fff9eb}
+#stage .me-layers__toggle:after{background:white;box-shadow:0 1px 3px #14223188}
+#stage .me-layers__toggle[aria-pressed=true]:before{background:#006450}
+#stage .me-layers__toggle[aria-pressed=true]:after{content:'✓';font:700 14px/18px Arial;color:#005143!important}
+#stage[data-map-theme=dark] .me-layers__toggle:before{border-color:#e4cc9d}

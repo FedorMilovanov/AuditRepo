@@ -1,6 +1,93 @@
 --- a/karty/_engine/map-engine.js
 +++ b/karty/_engine/map-engine.js
-@@ -2277,6 +2277,8 @@
+@@ -1602,78 +1602,6 @@
+     if(hasCapability('stories'))header.appendChild(storiesBar);
+     // Search input
+ const searchInput=document.createElement('input');searchInput.className='me-search';searchInput.type='text';searchInput.placeholder='Поиск места…';searchInput.setAttribute('aria-label','Поиск места на карте');searchInput.setAttribute('role','searchbox');
+-let searchTimer = null;
+-_on(searchInput,'input',()=>{
+-  if (searchTimer) clearTimeout(searchTimer);
+-  searchTimer = setTimeout(() => {
+-    const q = searchInput.value.toLowerCase().trim();
+-    const allG = markersG.querySelectorAll('g[transform]');
+-    const visibleIds = new Set(visiblePlaces().map(p => p.id));
+-    if (!q) {
+-      allG.forEach(g => {
+-        const placeId = g.getAttribute('data-place-id');
+-        g.style.opacity = !placeId || visibleIds.has(placeId) ? '1' : '.15';
+-      });
+-      return;
+-    }
+-    let matchCount = 0;
+-    allG.forEach(g => {
+-      const placeId = g.getAttribute('data-place-id');
+-      if (placeId && !visibleIds.has(placeId)) {
+-        g.style.opacity = '0';
+-        return;
+-      }
+-      const text = g.querySelector('text');
+-      let match = false;
+-      if (text && text.textContent && text.textContent.toLowerCase().includes(q)) match = true;
+-      if (!match) {
+-        if (placeId) {
+-          const place = (route.places||[]).find(p => p.id === placeId);
+-          if (place) {
+-            const haystack = [place.story, place.bible, place.arch, place.kick, place.id1, place.id2].join(' ').toLowerCase();
+-            if (haystack.includes(q)) match = true;
+-          }
+-        }
+-      }
+-      g.style.opacity = match ? '1' : '.08';
+-      // Highlight matching text in label
+-      if (match && q.length >= 2) {
+-        const labelEl = g.querySelector('text');
+-        if (labelEl) {
+-          labelEl.setAttribute('fill', '#e8c879');
+-          labelEl.setAttribute('font-weight', '700');
+-          _tm(() => {
+-            const markerStillInStory = !placeId || visiblePlaces().some(p => p.id === placeId);
+-            labelEl.setAttribute('fill', markerStillInStory ? '#f4eedd' : '#555');
+-            labelEl.setAttribute('font-weight','');
+-          }, 3000);
+-        }
+-      }
+-      if (match) matchCount++;
+-      // Pulse the dot of matching marker
+-      const dot = g.querySelector('.me-marker-dot');
+-      if (dot && match) {
+-        dot.style.transition = 'r .15s cubic-bezier(.34,1.56,.64,1)';
+-        dot.setAttribute('r', '7');
+-        setTimeout(() => { if(dot) { dot.setAttribute('r','4.5'); dot.style.transition = 'r .2s ease, fill .2s ease, filter .2s ease'; } }, 400);
+-      }
+-    });
+-    // Show match count (was: at handler entry; crashed: q not in scope here)
+-    if (q) {
+-      const mc = markersG.querySelectorAll('g[transform]').length;
+-      let visibleCount = 0;
+-      markersG.querySelectorAll('g[transform]').forEach(g => {
+-        if (g.style.opacity !== '0.08' && g.style.opacity !== '.08') visibleCount++;
+-      });
+-      if (visibleCount === 0) {
+-        showToast('Ничего не найдено в активном сюжете', 1800);
+-      } else if (visibleCount < mc) {
+-        showToast('Найдено: ' + visibleCount, 1500);
+-      }
+-    }
+-    applyLayerVisibility();
+-  }, 200);
+-});
+ header.appendChild(searchInput);
+ container.appendChild(header);
+ 
+@@ -1873,6 +1801,7 @@
+       scaleResizeObserver = new ResizeObserver(() => {
+         const rect=canvas.getBoundingClientRect();
+         if(!(rect.width>1&&rect.height>1))return;
++        if(opts.fitWorldOnResize)cfg.maxW=Math.max(2600,cfg.H0*rect.width/rect.height);
+         const nextHeight=view.w*rect.height/rect.width;
+         if(Math.abs(nextHeight-view.h)>0.01){
+           // Keep the map centre and zoom on resize; an old animation target
+@@ -2277,6 +2206,8 @@
          }
        };
        const items=[];
@@ -9,7 +96,7 @@
        markersG.querySelectorAll('g[data-place-id] .me-place-label').forEach(label=>{
          const g=label.closest('g[data-place-id]');
          if(!g)return;
-@@ -2351,10 +2353,15 @@
+@@ -2351,10 +2282,15 @@
        placeable.forEach(item=>{item.area=boxOf(item).width*boxOf(item).height});
        placeable.sort((a,b)=>a.isActive-b.isActive||a.rank-b.rank||b.area-a.area);
        const accepted=[];
@@ -26,7 +113,7 @@
          let box=boxOf(item);
          if(fits(box)&&!collides(box)){
            accepted.push(box);
-@@ -2378,6 +2385,38 @@
+@@ -2378,6 +2314,38 @@
          // none), because a nameless focus marker breaks the story-hierarchy
          // contract of scripts/avraam-reference-baseline.mjs. The frame still takes
          // its slot so that a lower tier cannot paint over the anchor.
@@ -65,7 +152,7 @@
          if(item.rank===0||item.isActive===0){
            accepted.push(box);
            anchorKept+=1;
-@@ -2567,6 +2606,7 @@
+@@ -2567,6 +2535,7 @@
        });
        stagePaths.forEach((places,i)=>{
          const stage=route.stages?.[i]||{};
@@ -73,7 +160,7 @@
          const authored=normalizeAuthoredStagePaths(stage);
          const specs=authored.length
            ?authored
-@@ -2623,7 +2663,7 @@
+@@ -2623,7 +2592,7 @@
        });
        // Dashed connection lines between waypoints
        const wps = route.verified_waypoints||[];
@@ -82,7 +169,7 @@
          const wpD = wps.map((wp,j) => `${j===0?'M':'L'}${wp.x},${wp.y}`).join(' ');
          const wpLine = document.createElementNS('http://www.w3.org/2000/svg','path');
          wpLine.setAttribute('d', wpD);
-@@ -2800,7 +2840,7 @@
+@@ -2800,7 +2769,7 @@
          if(!hasRenderablePoint(place))return;
          const inStory=visIds.has(place.id);
          const isRoutePlace=Number.isInteger(place.stage);
@@ -91,7 +178,7 @@
          const storyRole=resolveStoryRole(place,inStory);
          const isFocusRole=storyRole==='focus'||storyRole==='overview';
          const isSecondaryRole=storyRole==='context'||storyRole==='candidate';
-@@ -3017,7 +3057,7 @@
+@@ -3017,7 +2986,7 @@
  
        // Head
        head.innerHTML=`
@@ -100,7 +187,7 @@
          <div class="me-panel__name">${esc(place.name)}</div>
          ${place.he?`<div class="me-panel__he" lang="he" dir="rtl">${esc(place.he)}</div>`:''}
          ${place.kick?`<div class="me-panel__kick">${esc(place.kick)}</div>`:''}
-@@ -3154,7 +3194,26 @@
+@@ -3154,7 +3123,26 @@
          }
        }else if(tab==='photos'&&place.photos){
          const photos = place.photos;
@@ -128,3 +215,80 @@
            content.innerHTML = photos.map(ph=>`
              <div><img src="${esc(ph.thumb||ph.src)}" alt="${esc(ph.alt||ph.label||'')}" loading="lazy" class="me-clickable-photo" data-photo-index="0" data-src="${esc(ph.src||ph.thumb||'')}" data-label="${esc(ph.label||'')}" data-credit="${esc(ph.credit||'')}">
              <div class="me-photo-label">${esc(ph.label||'')} · ${esc(ph.credit||'')}</div></div>
+@@ -3470,8 +3458,10 @@
+       // Treat small positive values as zoom factors to avoid collapsed 1px viewBoxes.
+       if (typeof w === 'number' && w > 0 && w <= 10) w = cfg.W0 / w;
+       w = clamp(w || cfg.W0, activeMinViewWidth(), cfg.maxW);
+-      const from={...view};
++      // Start both endpoints at the current aspect after a panel changes height.
++      const from=clampViewAround(view.x+view.w/2,view.y+view.h/2,view.w);
+       const to=clampViewAround(cx,cy,w);
++      view={...from};
+       cancelAnimationFrame(rafId);
+       const reduceMotion=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+       if(reduceMotion||duration<=0){
+@@ -3502,6 +3492,7 @@
+     }
+     _on(canvas,'pointerdown',e=>{
+       if(e.target.closest('button,a,.me-story-chip'))return;
++      cancelAnimationFrame(rafId);
+       dragState={sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y,moved:false,pointerId:e.pointerId};
+     });
+     _on(canvas,'pointermove',e=>{
+@@ -3520,7 +3511,8 @@
+     });
+     // Pinch-to-zoom on mobile
+     let pinchDist0 = 0;
+-    let pinchView0 = null;
++    let pinchView0 = null, pinchAnchor = null;
++    const midpoint=e=>[(e.touches[0].clientX+e.touches[1].clientX)/2,(e.touches[0].clientY+e.touches[1].clientY)/2];
+     canvas.addEventListener('touchstart', e => {
+       if (e.touches.length === 2) {
+         e.preventDefault();
+@@ -3528,7 +3520,9 @@
+           e.touches[0].clientX - e.touches[1].clientX,
+           e.touches[0].clientY - e.touches[1].clientY
+         );
++        cancelAnimationFrame(rafId);
+         pinchView0 = { ...view };
++        pinchAnchor=clientPointToView(canvas.getBoundingClientRect(),view,...midpoint(e));
+         dragState = null; // Cancel any ongoing drag
+       }
+     }, { passive: false });
+@@ -3541,14 +3535,15 @@
+         );
+         const scale = pinchDist0 / Math.max(1, dist);
+         const nw = clamp(pinchView0.w * scale, activeMinViewWidth(), cfg.maxW);
+-        const cx = pinchView0.x + pinchView0.w / 2;
+-        const cy = pinchView0.y + pinchView0.h / 2;
+-        view=clampViewAround(cx,cy,nw);
++        const r=canvas.getBoundingClientRect(),[mx,my]=midpoint(e);
++        const nh=viewHeightForWidth(nw);
++        view=clampViewAround(pinchAnchor.x+(.5-(mx-r.left)/r.width)*nw,
++                             pinchAnchor.y+(.5-(my-r.top)/r.height)*nh,nw);
+         applyViewBox();
+       }
+     }, { passive: false });
+-    canvas.addEventListener('touchend', e => {
+-      if (e.touches.length < 2) { pinchView0 = null; }
++    for(const ev of ['touchend','touchcancel'])_on(canvas,ev,e=>{
++      if(e.touches.length<2){pinchView0=null;pinchAnchor=null}
+     });
+     // The captured pointer is always released when the gesture ends, so the next
+     // tap is evaluated against the real element under the finger/cursor.
+@@ -3569,6 +3564,7 @@
+       close('outside');
+     });
+     canvas.addEventListener('wheel',e=>{
++      cancelAnimationFrame(rafId);
+       e.preventDefault();
+       const r=canvas.getBoundingClientRect();
+       const sc=getViewScale(r,view);
+@@ -4156,6 +4152,7 @@
+     // ── Instance ──
+     const instance={
+       open,close,setStory,startTour,stopTour,flyTo,resetView,setLayerEnabled,applyMapTheme,
++      refreshLabels:scheduleLabelDeclutter,
+       get routeData(){return route},
+       get archetype(){return routeArchetype},
+       get capabilities(){return [...routeCapabilities]},

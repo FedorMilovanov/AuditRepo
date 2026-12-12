@@ -12,6 +12,7 @@ assert len(m["records"])==22
 assert len(reg)==len(r['places'])==22
 for a,b,c in zip(m['records'],reg,r['places']):
  assert a['id']==c['id'] and a['placeId']==b['id']
+ c['reviewHold']=bool(b.get('needsReview') or 'review-hold:' in (b.get('notes') or ''))
  g=b.get('geo') or b['identifications'][0]
  x=(g['lng']-27)*1900/23;y=(41.2-g['lat'])*1900/23/math.cos(math.radians(33))
  assert abs(x-a['projected']['x'])<1e-6 and abs(y-a['projected']['y'])<1e-6
@@ -50,7 +51,7 @@ bounds=((33.4-27)*1900/23,(41.2-34.4)*scale,4*1900/23,5.1*scale)
 layers='<image width="1900" height="1430" id="relief" preserveAspectRatio="none"/><image id="detailDem" x="%f" y="%f" width="%f" height="%f" preserveAspectRatio="none"/>'%bounds
 svg=svg.replace('<image />',layers)
 assert 'id="detailDem"' in svg
-labels=[('АНАТОЛИЯ',525,245,-7,26),('СРЕДИЗЕМНОЕ МОРЕ',235,637,-10,24),('МЕСОПОТАМИЯ',1318,555,28,25),('ЗАГРОС',1650,490,49,22),('АРАВИЙСКАЯ ПУСТЫНЯ',1185,1180,0,24),('ЕГИПЕТ',252,1150,0,27),('СИНАЙ',531,1193,-10,21),('ХАНААН',670,828,-65,16),('Евфрат',1226,717,28,21),('Тигр',1397,642,62,21),('Нил',348,1250,-87,20),('Сур',488,1065,0,12),('Фаран',647,1116,0,12),('Хова ?',839,680,0,12)]
+labels=[('АНАТОЛИЯ',525,245,-7,26),('СРЕДИЗЕМНОЕ МОРЕ',235,637,-10,24),('МЕСОПОТАМИЯ',1345,490,28,25),('ЗАГРОС',1650,490,49,22),('АРАВИЙСКАЯ ПУСТЫНЯ',1185,1180,0,24),('ЕГИПЕТ',252,1150,0,27),('СИНАЙ',531,1193,-10,21),('ХАНААН',670,828,-65,16),('Евфрат',1226,717,28,21),('Тигр',1397,642,62,21),('Нил',348,1250,-87,20),('Сур',488,1065,0,12),('Фаран',647,1116,0,12),('Хова ?',839,680,0,12)]
 labels += [('КИПР',519,563,-15,13),('ЛИВАН',709,725,-69,14),('НЕГЕВ',627,1013,-8,12),('Иордан',727,870,-88,10),('Мёртвое море',730,959,-78,10),('Галилейское море',774,822,-6,9),('Красное море',476,1358,46,16),('ПЕРСИДСКИЙ ЗАЛИВ',1822,1200,55,14),('ТАВР',704,332,-12,18),('СИРИЙСКАЯ ПУСТЫНЯ',1041,861,20,19),('Дельта Нила',334,1011,0,13)]
 a=''
 for j,(n,x,y,ang,size) in enumerate(labels):
@@ -68,7 +69,7 @@ svg=svg.replace('</svg>',lettering()+f'<g id="graticule" stroke="#674a29" stroke
 from study import enrich
 import subprocess
 enrich(r)
-for file,key in [('engine.js','engine'),('route.json','candidate')]:
+for file,key in [('engine.js','engine'),('route.json','candidate'),('archaeology.json','archaeology'),('provenance.json','provenance'),('projection.mjs','projection')]:
     raw=P(file).read_bytes()
     if hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()!=json.loads(read('baseline.json'))[key]:
         raise ValueError('Unexpected GB input: '+file)
@@ -77,4 +78,4 @@ P('pilot.js').write_text(eng)
 from profiles import sections
 from museum import exhibits
 from typefaces import css
-P('Abraham.html').write_text(read('template.html').replace('@@PROFILE',read('profile.js')).replace('@@PAIRS',js(sections(r,reg))).replace('@@STYLE',css()+read('atlas.css')+read('museum.css')).replace('@@MUSEUM',read('museum.js').replace('@@ITEMS',js(exhibits(r)))).replace('@@SHELL',read('atlas.js')+'\n'+read('versions.js')).replace('@@JOURNEY',read('journey.js')).replace('@@ENGINE',eng).replace('@@DATA',js(r)).replace('@@SVG',js(svg)).replace('@@IMG',js(imgs)).replace('@@LOCAL',js(local)))
+P('Abraham.html').write_text(read('template.html').replace('@@READING',''.join('<li>'+s['t']+' · '+s['r']+'</li>' for s in r['stages'])).replace('@@LOOKUP',read('lookup.js')).replace('@@PROFILE',read('profile.js')).replace('@@PAIRS',js(sections(r,reg))).replace('@@STYLE',css()+read('atlas.css')+read('museum.css')).replace('@@MUSEUM',(read('library.js')+'\n'+read('museum.js')).replace('@@ITEMS',js(exhibits(r)))).replace('@@SHELL',read('atlas.js')+'\n'+read('versions.js')).replace('@@JOURNEY',read('journey.js')+'\n'+read('frieze.js')).replace('@@ENGINE',eng) .replace('@@CORPUS',js(json.loads(subprocess.check_output(['node','corpus.mjs'])))).replace('@@DATA',js(r)).replace('@@SVG',js(svg)).replace('@@IMG',js(imgs)).replace('@@LOCAL',js(local)))

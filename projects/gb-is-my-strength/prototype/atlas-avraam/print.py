@@ -48,30 +48,31 @@ with sync_playwright() as pw:
  from typefaces import css
  import json,html
  items=exhibits(p.evaluate('({places:data.places.map(({id,renderSinglePoint})=>({id,renderSinglePoint:renderSinglePoint!==false}))})'))
- out=['<meta charset="utf-8"><style>'+css()+"""
- @page{size:A4 landscape;margin:9mm}
+ style='<meta charset="utf-8"><style>'+css()+"""
+ @page{size:A4 portrait;margin:9mm}
  *{box-sizing:border-box;print-color-adjust:exact}
- body{margin:0;color:#243f39;background:#fff9ed;font:17px/1.26 alegreya}
+ body{margin:0;color:#243f39;background:#fff9ed;font:15px/1.26 alegreya}
  header{display:flex;align-items:baseline;gap:25px;border-bottom:1px solid #af8252;padding:8px 18px}
- h1{font:700 33px cormorant-garamond;margin:0}
- main{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;padding:0 15px}
- article{display:grid;grid-template-columns:111px auto;gap:15px;align-items:center;height:120px;border-bottom:.7px solid #dbceac}
+ h1{font:700 28px cormorant-garamond;margin:0}
+ main{display:grid;grid-template-columns:1fr;column-gap:20px;padding:0 15px}
+ article{display:grid;grid-template-columns:111px auto;gap:15px;align-items:center;height:190px;border-bottom:.7px solid #dbceac}
  svg{width:111px}
  small{color:#8f4323;font:700 12px pt-sans;letter-spacing:.025em}
  h2{margin:1px 0 2px;font:700 20px/1.02 alegreya}
- p{margin:0;font:14px/1.21 pt-sans}a{color:#285a61;font:13px pt-sans}
+ p{margin:0;font:14px/1.17 pt-sans}a{color:#285a61;font:13px pt-sans}
  footer{padding:10px 18px;color:#664736;font:13px pt-sans}
- </style><header><h1>Музей на карте</h1>Десять сюжетов · Археология и повествование</header><main>"""]
- for i,it in enumerate(items):
-  first=it['text'].split('. ')[0].rstrip('.')+'.'
-  desc={'babylon':'Вавилон — адресат золота. Архив таблички связывают с Сиппаром.', 'gerar':'Найден черепок со знаками. Целый сосуд показан условно.', 'hebron':'Шатёр и дерево передают библейский рассказ. Место шатра неизвестно.', 'kadesh':'Крепости железного века у источника относятся к разным слоям.'}.get(it['id'],first)
-  out.append(f"""<article>{it['svg']}<div><small>{i+1:02}　{it['town']}　·　{it['group']}</small><h2>{it['title']}</h2><p>{desc}</p><a href="{html.escape(it['url'])}">{it['ref']}　·　Источник ↗</a></div></article>""")
- out.append('</main><footer>Рисунки передают облик и мотивы в свободной интерпретации. Предметы относятся к разным эпохам. Ссылки открывают источники.</footer>')
- p=b.new_page(viewport=dict(width=1054,height=718))
- p.emulate_media(media='print')
- p.set_content(''.join(out))
- p.evaluate('document.fonts.ready')
- assert p.evaluate('[...document.querySelectorAll("article")].every(e=>e.scrollHeight<=e.clientHeight+2)')
- sheet()
+ </style><header><h1>Музей на карте</h1>Десять сюжетов · Археология и повествование</header><main>"""
+ for start in [0,5]:
+  out=[style]
+  for i,it in enumerate(items[start:start+5],start+1):
+   out.append(f"""<article>{it['svg']}<div><small>{i:02}　{it['town']}　·　{it['group']}</small><h2>{it['title']}</h2><p><b>{it['era']}</b> · {it['ref']}</p><p>{it['text']}</p><p style="color:#784122">{it['limit']}</p><a href="{html.escape(it['url'])}">{it['author']} ↗</a></div></article>""")
+  out.append('</main><footer>Авторские иллюстрации вне масштаба. Датировки относятся к памятникам и находкам.</footer>')
+  p=b.new_page(viewport=dict(width=725,height=1062))
+  p.emulate_media(media='print')
+  p.set_content(''.join(out))
+  p.evaluate('document.fonts.ready')
+  sizes=p.evaluate('[...document.querySelectorAll("article")].map(e=>[e.lastElementChild.offsetHeight,e.clientHeight])')
+  assert all(a<=b for a,b in sizes),sizes
+  sheet()
  writer.add_metadata({'/Title':'Путь Авраама · Карты и музей'})
  writer.write('Abraham.pdf')

@@ -20,15 +20,16 @@ def sections(route,registry):
         u,v=points[a],points[b]
         metres=geod.inv(*u,*v)[2]
         x,y=np.array([u,*geod.npts(*u,*v,255),v]).T
-        z=np.full_like(x,np.nan)
+        z=np.full_like(x,np.nan);covered=np.zeros_like(x,dtype=bool)
         for w,n,e,s,h,mask in layers:
             H,W=h.shape
             coords=[(n-y)*H/(n-s)-.5,(x-w)*W/(e-w)-.5]
             inside=(x>w)&(x<e)&(y>s)&(y<n)
-            valid=map_coordinates(mask,coords,order=0)>127
+            covered |= inside
+            valid=map_coordinates(mask,coords,order=0,mode="nearest")>127
             z[inside]=np.nan
             take=inside&valid
-            z[take]=map_coordinates(h,coords,order=1)[take]
-        result[a+'|'+b]=[round(metres/1000,3),[round(i) if np.isfinite(i) else None for i in z]]
+            z[take]=map_coordinates(h,coords,order=1,mode="nearest")[take]
+        result[a+'|'+b]=[round(metres/1000,3),[round(i) if np.isfinite(i) else None if known else "missing" for i,known in zip(z,covered)]]
     assert len(result)==153 and abs(result['ur|harran'][0]-924.79)<.02
     return result

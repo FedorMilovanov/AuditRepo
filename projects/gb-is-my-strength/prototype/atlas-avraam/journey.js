@@ -29,9 +29,11 @@ function endJourney(){
  main.querySelectorAll('[data-stop]').forEach(n=>n.removeAttribute('data-stop'))
 }
 function travel(i){
+ const activeControl=document.activeElement
  leaveComparison();document.querySelector("#brief").textContent=notes[i];journey.style.setProperty("--done",100*(i+1)/sequence.length+"%")
  const [id,label,ref,chapter]=sequence[i]
- map.close();if(current<0){if(main.dataset.activeStory!=='main')map.setStory('main')}
+ illustrate(i)
+ closeDossier();if(current<0){if(main.dataset.activeStory!=='main')map.setStory('main')}
  endJourney();current=i;journey.hidden=false;area.selectedIndex=i<2?1:id==="egypt"?3:2;main.dataset.travel=id
  collection.revealLayers(id)
  const place=data.places.find(p=>p.id===id)
@@ -41,13 +43,14 @@ function travel(i){
  if(!regions[id])main.querySelector('[data-place-id="'+id+'"]')?.setAttribute('data-stop','1')
  document.querySelector('#previous').disabled=i===0
  document.querySelector('#next').disabled=i===sequence.length-1
+ if(activeControl?.disabled&&journey.contains(activeControl))stepTitle.focus({preventScroll:true})
  stepTitle.textContent=label
  document.querySelector('#stepRef').textContent=(i+1)+' / '+sequence.length+'   ·   Быт '+ref
  document.querySelector('#jump').onclick=()=>{if(place)map.open(place.id);else{dlg.showModal();document.querySelectorAll('#steps section')[chapter].scrollIntoView()}}
 }
 document.querySelector('#previous').onclick=()=>travel(current-1)
 document.querySelector('#next').onclick=()=>travel(current+1)
-document.querySelector('#end').onclick=()=>{endJourney();area.selectedIndex=0;area.onchange()}
+document.querySelector('#end').onclick=()=>{endJourney();area.selectedIndex=0;area.onchange();document.querySelector('#begin').focus({preventScroll:true})}
 document.querySelectorAll('#steps section').forEach((el,k)=>{
  const btn=document.createElement('button');btn.className='start';btn.textContent='Показать на карте →'
  btn.onclick=()=>{dlg.close();travel(sequence.findIndex(s=>s[3]===k))}
@@ -60,7 +63,7 @@ const notes=[
  'Фарра выводит семью из Ура. Цель пути уже названа — земля Ханаанская.',
  'Семья останавливается в Харране. Отсюда Аврам отправится в Ханаан.',
  'У дубравы Море Аврам получает обещание о земле и строит жертвенник.',
- 'Шатёр стоит между двумя городами. Бет-Эль к западу, Гай к востоку.',
+ 'Точка обозначает возможное место Вефиля. Шатёр стоял восточнее, между Вефилем и Гаем. Точное место неизвестно.',
  'Аврам снимает шатёр и продолжает путь на юг.',
  'Голод приводит Аврама в Египет. Место его пребывания не названо.',
  'Из Египта Аврам вместе с Сарой и Лотом возвращается в Негев.',

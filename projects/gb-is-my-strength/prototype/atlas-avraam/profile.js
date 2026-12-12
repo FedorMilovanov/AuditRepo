@@ -19,6 +19,7 @@ function draw(){
  const x=i=>43+i*(w-48)/256,y=n=>158-(n-lo)/(hi-lo)*134
  let lines='',fill='',water=''
  for(let i=0;i<257;i++){
+   if(h[i]==="missing")continue
    if(h[i]===null){water+='<rect x="'+x(i)+'" y="24" width="'+((w-48)/256+.25)+'" height="134" fill="#cae3e7"/>';continue}
    const start=!Number.isFinite(h[i-1])
    const p=x(i).toFixed(2)+','+y(h[i]).toFixed(2)
@@ -33,7 +34,7 @@ function draw(){
  slider.oninput=()=>{
   const i=+slider.value
   trace.querySelector('#cursor').setAttribute('d','M'+x(i)+' 19V161')
-  const txt=fmt(km*i/256)+' км от начала · '+(h[i]===null?'водоём':'высота ≈ '+h[i]+' м')
+  const txt=fmt(km*i/256)+' км от начала · '+(h[i]==='missing'?'нет данных':h[i]===null?'водоём':'высота ≈ '+h[i]+' м')
   cross.querySelector('output').textContent=txt;slider.setAttribute('aria-valuetext',txt)
  }
  slider.oninput()

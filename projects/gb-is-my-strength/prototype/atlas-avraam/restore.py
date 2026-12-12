@@ -15,3 +15,6 @@ route=read('7fcea706fb9cd4f4a3c40bbefe1e408d173fb8e0','karty/avraam/route.json',
 Path('registry.json').write_text(json.dumps(places,ensure_ascii=False))
 Path('route.json').write_bytes(route)
 Path('engine.js').write_bytes(engine)
+Path('archaeology.json').write_bytes(read('b479ca84fcd4fa9b1b4450498a12a06ac2fc5866','karty/_data/archaeology-source-registry.json','archaeology'))
+Path('provenance.json').write_bytes(read('b479ca84fcd4fa9b1b4450498a12a06ac2fc5866','karty/_data/archaeology-source-provenance.json','provenance'))
+Path('projection.mjs').write_bytes(read('b479ca84fcd4fa9b1b4450498a12a06ac2fc5866','src/lib/karty/map-archaeology-projection.mjs','projection'))

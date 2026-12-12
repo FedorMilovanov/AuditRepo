@@ -18,12 +18,18 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
  main.append(restore)
  function remember(i){
   const {x,y,width,height}=camera.viewBox.baseVal
+  const step=current,alt=tray.hidden?null:[target.value,reading.selectedIndex]
+  const layers=map.layers,groups=[...enabled]
   const story=main.dataset.activeStory,region=area.selectedIndex,previous=selected
   restore.hidden=false
   restore.onclick=()=>{
    restore.hidden=true
-   map.close()
+   closeDossier()
    if(story&&story!==main.dataset.activeStory)map.setStory(story)
+   enabled.clear();groups.forEach(k=>enabled.add(k))
+   if(step>=0)travel(step)
+   else if(alt){compare(alt[0]);reading.selectedIndex=alt[1];drawReading()}
+   for(const [key,value] of Object.entries(layers))if(map.layers[key]!==value)map.setLayerEnabled(key,value,false)
    selected=previous;area.selectedIndex=region
    map.flyTo(x+width/2,y+height/2,width,0)
    inspect(i);get('reveal').focus();schedule()
@@ -79,13 +85,20 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
   dialog.scrollTop=0;get('galleryTitle').focus({preventScroll:true})
  }
  function setClean(value){
+  if(value){endJourney();leaveComparison();closeDossier();restore.hidden=true;selected=null}
   clean=value;main.classList.toggle('bare',clean);document.body.classList.toggle('bare-mode',clean)
   menu.textContent=clean?'Музей +':'Музей'
   layout()
  }
+ function research(id){
+  get('shelf').hidden=false
+  readingRoom(pane,id,key=>{dialog.close();restore.hidden=true;setClean(false);openPlace(key)})
+  show()
+ }
  function shelf(){
   get('shelf').hidden=true
-  pane.innerHTML='<h2 id="galleryTitle" tabindex="-1">Музей на карте</h2><p>Десять сюжетов разных эпох. Рисунки условны и показаны вне масштаба. Приблизьте карту, чтобы увидеть больше.</p><div id="filters"></div><div id="cabinet"></div>'
+  pane.innerHTML='<h2 id="galleryTitle" tabindex="-1">Музей на карте</h2><p>Десять сюжетов разных эпох. Рисунки условны и показаны вне масштаба. Приблизьте карту, чтобы увидеть больше.</p><div id="filters"></div><button id="archiveLink">Архив исследований　·　40 источников →</button><div id="cabinet"></div>'
+  get('archiveLink').onclick=()=>research()
   const filters=get('filters')
   function choice(name,on,change){
    const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',String(on))
@@ -109,6 +122,10 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
   const it=items[i]
   get('shelf').hidden=false
   pane.innerHTML='<div class="exhibit"><div class="plate">'+it.svg+'<small>Авторская иллюстрация · '+(i+1)+' / '+items.length+'</small></div><div><div class="rubric">'+it.group+'　/　'+it.town+'</div><h2 tabindex="-1" id="galleryTitle">'+it.title+'</h2><strong>'+it.era+'</strong><p>'+it.text+'</p><p class="limits">'+it.limit+'</p><p class="refs">'+it.ref+'<br><a target="_blank" rel="noopener noreferrer" href="'+it.url+'">'+it.author+' ↗</a></p></div></div><div class="museumActions"><button id="backward" aria-label="Предыдущий сюжет">‹</button><button id="reveal">На карте</button><button id="dossier">Досье</button><button id="forward" aria-label="Следующий сюжет">›</button></div>'
+  if(corpus.rows.some(s=>s.places.includes(it.id))){
+   const link=document.createElement('button');link.textContent='Исследования'
+   link.onclick=()=>research(it.id);get('forward').before(link)
+  }
   get('backward').onclick=()=>inspect((i+items.length-1)%items.length)
   get('forward').onclick=()=>inspect((i+1)%items.length)
   const marker=main.querySelector('#me-markers [data-place-id="'+it.id+'"]')
@@ -129,18 +146,47 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
   if(extra.length&&extra.every(off))map.setLayerEnabled(extra[0],true,false)
  }
  const preferred={ur:[-1,1],babylon:[1,-1],mari:[-1,1],harran:[1,-1],shechem:[-1,0],dan:[-1,-1],beersheba:[-1,1],hebron:[1,1],kadesh:[-1,-1],gerar:[-1,-1]}
+ let anchor=null,stopTimer
+ const sizeAt=(zoom,small)=>Math.min(small?86:135,Math.max(34,(small?61:76)*Math.sqrt(zoom)))
+ // Reproject the last solved frame during camera motion. Repack once at rest.
+ function track(){
+  if(!anchor||clean)return
+  const m=camera.getScreenCTM(),box=main.getBoundingClientRect()
+  if(!m?.a)return
+  layer.dataset.moving='1'
+  const k=m.a/anchor.a
+  const tx=m.e-box.left-k*anchor.e,ty=m.f-box.top-k*anchor.f
+  const ratio=sizeAt(m.a,box.width<600)/sizeAt(anchor.a,box.width<600)
+  for(const part of anchor.parts){
+   const {node,x,y,distance}=part
+   const scale=part.zoom=Math.min(ratio,(box.width<600?96:132)/distance)
+   node.style.transformOrigin='0 0'
+   node.style.transform='translate('+(tx+x*(k-scale)+(scale-1)*parseFloat(node.style.left))+'px,'+(ty+y*(k-scale)+(scale-1)*parseFloat(node.style.top))+'px) scale('+scale+')'
+  }
+  for(let i=0;i<anchor.parts.length;i++){
+   const {x,y,zoom:scale}=anchor.parts[i]
+   const transform='matrix('+[scale,0,0,scale,tx+x*(k-scale),ty+y*(k-scale)].join(' ')+')'
+   for(const j of [2*i,2*i+1])stroke.children[j]?.setAttribute('transform',transform)
+  }
+  note.style.visibility='hidden'
+  clearTimeout(stopTimer);stopTimer=setTimeout(()=>{delete layer.dataset.moving;layout()},110)
+ }
  function layout(){
+  if(layer.dataset.moving)return
+  stroke.style.visibility='';note.style.visibility=''
+
   const m=camera.getScreenCTM(),box=main.getBoundingClientRect()
   if(!m?.a)return
   const w=box.width,h=box.height,small=w<600,overview=m.a<.81
+  anchor={a:m.a,e:m.e-box.left,f:m.f-box.top,parts:[]}
   const occupied=[],avoid=(a,b)=>a.l<b.r+3&&b.l<a.r+3&&a.t<b.b+3&&b.t<a.b+3
   const crosses=(u,v)=>{const a=u[0],b=u[1],c=v[0],d=v[1];const side=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return side(a,b,c)*side(a,b,d)<0&&side(c,d,a)*side(c,d,b)<0}
   const entries=[],leaders=[]
   if(!clean&&!main.querySelector('.me-panel--open')&&tray.hidden){
-   for(const el of main.querySelectorAll('.me-place-label,.me-marker-dot,#me-waypoints circle,#me-waypoints text,.geo,.script,#rose,.me-header,.me-zoom,.me-layers,#restoreFrame,#reader')){
+   for(const el of main.querySelectorAll('.me-place-label,.me-marker-dot,#me-waypoints circle,#me-waypoints text,.geo,.script,#rose,.me-header,.me-zoom,.me-layers,#restoreFrame,#reader,#ruler')){
     if(!el.checkVisibility({opacityProperty:true,visibilityProperty:true})||el.closest('[data-me-layer-hidden="1"]')||(!el.matches('.me-marker-dot,#me-waypoints circle')&&el.closest('[data-label-declutter=hidden]')))continue
     const a=el.getBoundingClientRect()
-    if(a.width&&a.height)occupied.push({l:a.left-box.left,t:a.top-box.top,r:a.right-box.left,b:a.bottom-box.top})
+    if(a.width&&a.height)occupied.push({pin:el.matches('.me-marker-dot')?el.closest('[data-place-id]')?.dataset.placeId:null,l:a.left-box.left,t:a.top-box.top,r:a.right-box.left,b:a.bottom-box.top})
    }
    for(const [i,it] of items.entries()){
     if(!enabled.has(it.group))continue
@@ -165,8 +211,10 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
     }
    }
    if(focus)for(let k=0;k<24;k++)dirs.push([Math.cos(k*Math.PI/12)*1.75,Math.sin(k*Math.PI/12)*1.75])
+   const retained=glyphs[i].slotOffset
+   if(retained)dirs.unshift(retained)
    let found=false
-   for(const width of [Math.round((focus&&!small?148:small?66:overview?86:104)*(focus?1.18:1)),small?54:64]){
+   for(const width of [Math.round(sizeAt(m.a,small)*(focus?1.12:1)),Math.round(Math.min(small?54:64,sizeAt(m.a,small)*.85))]){
     const height=width*.70
     for(const [dx,dy] of dirs){
      const cx=x+dx*(width*.52+11),cy=y+dy*(height*.49+10)
@@ -176,11 +224,12 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
      if(leaders.some(s=>crosses(line,s)))continue
      const dist=Math.hypot(cx-x,cy-y)
      if(dist>(small?96:132))continue
-     const start=[x+(cx-x)*7/dist,y+(cy-y)*7/dist]
+     const start=[x+(cx-x)*9/dist,y+(cy-y)*9/dist]
      const leader=[start,[cx,cy]]
-     if(leaders.some(s=>intersects(s,a))||occupied.some(b=>intersects(leader,b)))continue
+     if(leaders.some(s=>intersects(s,a))||occupied.some(b=>b.pin!==it.id&&intersects(leader,b)))continue
      const b=glyphs[i]
      b.style.cssText='width:'+width+'px;height:'+height+'px;left:'+a.l+'px;top:'+a.t+'px'
+     b.slotOffset=[dx,dy];anchor.parts.push({node:b,x,y,distance:dist})
      b.classList.toggle('featured',focus);b.hidden=false
      visible.add(i);occupied.push(a);leaders.push(line)
      if(it.id===selected&&!restore.hidden)caption(i,a,w,h,occupied,leaders,avoid)
@@ -191,7 +240,7 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
   }
   glyphs.forEach((b,i)=>{if(!visible.has(i))b.hidden=true})
   stroke.innerHTML=leaders.map(([[x,y],[cx,cy]])=>{
-   const d=Math.hypot(cx-x,cy-y),seg='M'+(x+(cx-x)*7/d)+' '+(y+(cy-y)*7/d)+' L'+(x+(cx-x)*.67)+' '+(y+(cy-y)*.67)
+   const d=Math.hypot(cx-x,cy-y),seg='M'+(x+(cx-x)*9/d)+' '+(y+(cy-y)*9/d)+' L'+(x+(cx-x)*.67)+' '+(y+(cy-y)*.67)
    return '<path d="'+seg+'" stroke="#fff4d8" stroke-width="2.8"/><path d="'+seg+'" stroke="#713e28" stroke-width="1.15"/>'
   }).join('')
  }
@@ -200,13 +249,14 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
   clearTimeout(settle);settle=setTimeout(layout,240)
  }
  const obs=new MutationObserver(schedule)
- obs.observe(camera,{attributes:true,attributeFilter:['viewBox']})
+ new MutationObserver(track).observe(camera,{attributes:true,attributeFilter:['viewBox']})
  obs.observe(main.querySelector('.me-panel'),{attributes:true,attributeFilter:['class']})
  obs.observe(main.querySelector('.me-layers'),{subtree:true,attributes:true,attributeFilter:['aria-pressed','class']})
  obs.observe(tray,{attributes:true,attributeFilter:['hidden']})
  new ResizeObserver(schedule).observe(main)
  document.fonts.ready.then(schedule)
- main.addEventListener('click',e=>{if(!layer.contains(e.target)){selected=null;schedule()}})
+ main.addEventListener('click',e=>{if(!layer.contains(e.target)&&e.target!==restore){selected=null;schedule()}})
+ main.addEventListener('click',e=>{if(e.target.closest('.me-story-chip,[data-zoom=reset],[data-place-id]'))restore.hidden=true})
  for(const el of [artwork,area,sites])el.addEventListener('change',schedule)
  for(const el of [get('begin'),get('chapters'),get('steps'),sites,get('versions')]){
   el.addEventListener(el===sites?'change':'click',()=>{selected=null;if(clean)setClean(false);schedule()})
@@ -217,6 +267,6 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
 }
 const collection=mountCollection({main,camera,map,tray,area,sites,artwork,items:@@ITEMS,places:data.places,menu:document.querySelector('#museum'),
  openPlace:id=>{endJourney();leaveComparison();map.open(id)},
- fly:p=>{map.close();leaveComparison();endJourney();if(main.dataset.activeStory!=='main')map.setStory('main');area.selectedIndex=5;map.flyTo(p.x,p.y,Math.max(main.clientWidth<600?105:158,117*main.clientWidth/main.clientHeight),460)}
+ fly:p=>{closeDossier();leaveComparison();endJourney();if(main.dataset.activeStory!=='main')map.setStory('main');area.selectedIndex=5;map.flyTo(p.x,p.y,Math.max(main.clientWidth<600?105:158,117*main.clientWidth/main.clientHeight),460)}
 })
 

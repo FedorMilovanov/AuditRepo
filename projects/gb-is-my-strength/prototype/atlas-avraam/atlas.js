@@ -24,6 +24,9 @@ function ruler(){
  const pxPerKm=m.a*1900/23/kmPerDegree
  const km=[500,250,200,100,50,25,20,10,5,2,1].find(k=>pxPerKm*k<=122)||1
  const bar=document.querySelector('#ruler')
+ const parent=getComputedStyle(document.querySelector("#rail")).display==="none"?main:document.querySelector(".railEnd")
+ if(bar.parentElement!==parent)parent.append(bar)
+ bar.title="Масштаб по широте центра карты"
  bar.querySelector('i').style.width=km*pxPerKm+'px'
  bar.querySelector('output').textContent=km+' км'
  bar.dataset.latitude=latitude.toFixed(5)
