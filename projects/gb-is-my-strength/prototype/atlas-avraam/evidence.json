@@ -1,109 +1,62 @@
 {
-  "candidate": "W13",
-  "baseline": "8f69b956fa89784bd9d53b32c69100850c0006b7",
-  "browser": "Chromium 141.0.7390.0",
-  "sha256": {
-    "Abraham.html": "181883ff36d0b1539532d56633cbfd4393b3f01cd4e9a273c41c611adf021ec3",
-    "registry.json": "b48950dbf5c3d08e6d8b6a7c4f616dabbd69302a10d7439649be2ad29a4b2d97",
-    "terrain.lock.json": "ff2f35780806d6672a994058b2a443a9897a67e3b937b276d4cc2e555f6cae45",
-    "originals.json": "9dd54130277d5f7fd77cd7dff4f25724a3351202e5ae958505f200747eb2d3b7",
-    "cross1440.png": "9d61de873e34435515e9d03f94a7daf4b35468dde726dd34d4b058bbe1469483",
-    "cross739.png": "066fe82e492c9d4d36ee4e886f27c0bebe569d5841d0243ec6542beffa593e77",
-    "cross390.png": "2e38fbb629062afaf3754655dcc189520de18e1ea8c8542e9d0811bf6a90e88f",
-    "cross320.png": "a43ffc6005fea73f9ec3c008b721a3aca88f8b30b51a583d2da43dcda00538bd",
-    "cross568.png": "2ce26f9d15ec6c80a134f9126839e75887f34c5c42e9bebf5f2b7f8049fce964",
-    "page13.png": "744f7ba025a613c21f9bff6a59dfec006be69a18663d5eb2fec85dff00a58157",
-    "Folio.pdf": "91adaaff2fa55575a4df1348e9b8d25bea3d23d753d5ed74926a6b9b74a84098",
-    "word10-0.png": "d7b527b2e2595ce7ad3f4cce28dfaf5a28e3961de868d22e5890e435ede0675f",
-    "word6-0.png": "6eb05bceb1f59af2e76f3db519e48aaa41ab320e7b6539abe8c42238fad3e494",
-    "word6-1.png": "ef2c7b3339714ae4febc0bb00751d7c69ff65c0cff42855560e34b316215855b",
-    "word6-2.png": "9cc77c13de6abf84eb5a3e1cb946823d286517f783ab8aeec91b69e5f8941111",
-    "word7-0.png": "662744a47272e178e700c9c4afb9a1b527df18979265a466d9203b02691eac03",
-    "word7-1.png": "da350a7b463816c08fdc867a9b753bca9bd0a545b6d82d48a2fe63c1475be6c2",
-    "word7-2.png": "d78524cf120c0e5ab4450dcf14ece0f371c11ba99a78226772509e70c80a7632",
-    "word7-3.png": "75a2a0af07baa1a8f3918d3175dab39b4bdb21a890e724b8b18b0101e973f9e1",
-    "word8-0.png": "b9c5f3a553f6488367cdfae9be13e3008260987ce0da4b4e05a8b79e596fe140",
-    "word8-1.png": "d904d23a786a0a2e8dab847882cc5b06c0cb703d97658eb73bb933b8c90e95e6",
-    "word9-0.png": "2012fa2f2828ff111863a8d7c7b477cc938b2f9f088bf918f44587933f312701",
-    "word9-1.png": "d366d9bc5f686b758da67380eb58eb219b2016355dea686d6156f6f201faba61"
-  },
-  "description": "Targeted W13. 13 image records, full JPEG hashes in originals.json. No live GB change.",
-  "logs": {
-    "words": [
-      "1440 12 anchors + dossier round trip OK",
-      "390 12 anchors + dossier round trip OK",
-      "320 12 anchors + dossier round trip OK",
-      "739 12 anchors + dossier round trip OK",
-      "568 12 anchors + dossier round trip OK"
-    ],
-    "folio_print": [
-      "5 pages 5 links"
-    ],
-    "folio_check": [
-      "1440 1010 13 images, navigation, zoom, focus, museum, dossier OK",
-      "390 844 13 images, navigation, zoom, focus, museum, dossier OK",
-      "739 666 13 images, navigation, zoom, focus, museum, dossier OK",
-      "320 568 13 images, navigation, zoom, focus, museum, dossier OK",
-      "568 320 13 images, navigation, zoom, focus, museum, dossier OK"
-    ],
-    "album_entry": [
-      "babylon 2",
-      "bethel 2",
-      "damascus 1",
-      "dan 1",
-      "egypt 4",
-      "harran 2",
-      "hebron 4",
-      "mari 1",
-      "shechem 1",
-      "sodom 1",
-      "ur 2"
-    ],
-    "restore": [
-      "13 verified"
-    ],
-    "cabinet": [
-      "739 dossier, focus, museum, clean []",
-      "390 dossier, focus, museum, clean []",
-      "1440 dossier, focus, museum, clean []",
-      "320 dossier, focus, museum, clean []"
-    ],
-    "gallerycheck": [
-      "1440 ['ur', 'harran', 'mari', 'babylon', 'shechem', 'hebron', 'beersheba'] [1440, 1010]",
-      "390 ['shechem', 'kadesh'] [390, 844]",
-      "320 ['shechem', 'hebron'] [320, 568]",
-      "844 ['ur', 'harran', 'mari', 'babylon', 'kadesh', 'gerar'] [844, 390]",
-      "1024 ['ur', 'harran', 'mari', 'babylon', 'shechem', 'beersheba', 'kadesh'] [1024, 768]"
-    ],
-    "returncheck": [
-      "1440 Лестницы зиккурата delta 0 caption True",
-      "1440 Вода на стене дворца delta 6.103515625e-05 caption True",
-      "390 Лестницы зиккурата delta 0.0 caption True",
-      "390 Вода на стене дворца delta 0 caption True",
-      "320 Лестницы зиккурата delta 0.0 caption False",
-      "320 Вода на стене дворца delta 0 caption False",
-      "844 Лестницы зиккурата delta 0.0 caption False",
-      "844 Вода на стене дворца delta 6.103515625e-05 caption False"
-    ],
-    "corpuscheck": [
-      "1440 archive + notes OK []",
-      "390 archive + notes OK []",
-      "320 archive + notes OK []",
-      "844 archive + notes OK []"
-    ],
-    "rotation": [
-      "390 -953.6593059936909 0 3807.3186119873817 1430",
-      "320 -815.7391304347825 0 3531.478260869565 1430",
-      "844 0 -951.1538461538462 1900 3332.3076923076924"
-    ],
-    "lookupcheck": [
-      "390 search + reset OK",
-      "1440 search + reset OK"
-    ],
-    "resilience": [
-      "141.0.7390.0",
-      "390 overview, fieldNote, archive, cursor, chart OK",
-      "1440 overview, fieldNote, archive, cursor, chart OK"
+  "wave": "W14",
+  "edition": "W13",
+  "state": "release-candidate",
+  "gbPR": 2557,
+  "gbHead": "92038f9d4254bae4b71937dcef33f541f527b73e",
+  "gbTree": "b58205c6d5b75eae895cfd8c32d3aeacdbbeba4e",
+  "legacyGB": "d68ceb4afc6e2a8d88049b0953e0c0b4c895e049",
+  "sourceW13": "cf112e05c9540b740de8c0f9484746fd721fa773",
+  "sharedFilesGuard": {
+    "run": 48959234264,
+    "path": "src/components/karty/avraam/AvraamMap.astro",
+    "prior": [
+      2445,
+      2454
     ]
+  },
+  "local": {
+    "browser": "Chromium 141",
+    "astroPages": 113,
+    "assetsVerified": 33,
+    "routeSourceStrict": 114,
+    "avraamAudit": 56,
+    "staticProjectionWitness": 5,
+    "scriptureReferences": 1389,
+    "scriptureOccurrences": 3551,
+    "exportCompared": true,
+    "legacyNegativeControl": true,
+    "log": [
+      "1440 [] ['ready', 1152, 909, '/karty/avraam/atlas-w13/all7-ba4923a238a08af8.webp', [['atlas-528023bc76cd951c.css', 610527], ['atlas-60715ce58cb9f65c.js', 1310453], ['route-53e5d6073ec62146.json', 194353], ['base-b072eb98a7106298.svg', 333464], ['all7-ba4923a238a08af8.webp', 461944], ['all7-ba4923a238a08af8.webp', 461944], ['local7-64f07d153bce68fc.webp', 416874]]]",
+      "1440 museum / manuscript / Shechem / return / travel OK",
+      "390 [] ['ready', 390, 684, '/karty/avraam/atlas-w13/all7-ba4923a238a08af8.webp', [['atlas-528023bc76cd951c.css', 610527], ['atlas-60715ce58cb9f65c.js', 1310453], ['route-53e5d6073ec62146.json', 194353], ['base-b072eb98a7106298.svg', 333464], ['all7-ba4923a238a08af8.webp', 461944], ['all7-ba4923a238a08af8.webp', 461944], ['local7-64f07d153bce68fc.webp', 416874]]]",
+      "390 museum / manuscript / Shechem / return / travel OK",
+      "1024 [] ['ready', 1024, 673, '/karty/avraam/atlas-w13/all7-ba4923a238a08af8.webp', [['atlas-528023bc76cd951c.css', 610527], ['atlas-60715ce58cb9f65c.js', 1310453], ['route-53e5d6073ec62146.json', 194353], ['base-b072eb98a7106298.svg', 333464], ['all7-ba4923a238a08af8.webp', 461944], ['all7-ba4923a238a08af8.webp', 461944], ['local7-64f07d153bce68fc.webp', 416874]]]",
+      "1024 museum / manuscript / Shechem / return / travel OK",
+      "739 [] ['ready', 739, 591, '/karty/avraam/atlas-w13/all7-ba4923a238a08af8.webp', [['atlas-528023bc76cd951c.css', 610527], ['atlas-60715ce58cb9f65c.js', 1310453], ['route-53e5d6073ec62146.json', 194353], ['base-b072eb98a7106298.svg', 333464], ['all7-ba4923a238a08af8.webp', 461944], ['all7-ba4923a238a08af8.webp', 461944], ['local7-64f07d153bce68fc.webp', 416874]]]",
+      "739 museum / manuscript / Shechem / return / travel OK",
+      "844 [] ['ready', 844, 317, '/karty/avraam/atlas-w13/all7-ba4923a238a08af8.webp', [['atlas-528023bc76cd951c.css', 610527], ['atlas-60715ce58cb9f65c.js', 1310453], ['route-53e5d6073ec62146.json', 194353], ['base-b072eb98a7106298.svg', 333464], ['all7-ba4923a238a08af8.webp', 461944], ['all7-ba4923a238a08af8.webp', 461944], ['local7-64f07d153bce68fc.webp', 416874]]]",
+      "844 museum / manuscript / Shechem / return / travel OK",
+      "320 [] ['ready', 320, 408, '/karty/avraam/atlas-w13/all7-ba4923a238a08af8.webp', [['atlas-528023bc76cd951c.css', 610527], ['atlas-60715ce58cb9f65c.js', 1310453], ['route-53e5d6073ec62146.json', 194353], ['base-b072eb98a7106298.svg', 333464], ['all7-ba4923a238a08af8.webp', 461944], ['all7-ba4923a238a08af8.webp', 461944], ['local7-64f07d153bce68fc.webp', 416874]]]",
+      "320 museum / manuscript / Shechem / return / travel OK",
+      "nojs fallback OK",
+      "js fallback OK",
+      "svg fallback OK",
+      "json fallback OK"
+    ],
+    "links": [
+      "?place=ur 1 True http://127.0.0.1:8299/karty/avraam/?place=ur",
+      "#place=shechem 1 True http://127.0.0.1:8299/karty/avraam/?place=shechem",
+      "?place=egypt 1 True http://127.0.0.1:8299/karty/avraam/?place=egypt",
+      "?place=mari 1 True http://127.0.0.1:8299/karty/avraam/?place=mari"
+    ]
+  },
+  "screenshots": {
+    "gb1024.png": "b07d276482220df1ceddaa9ad2023e562b2f478c3bc0850272d64fd66edd8985",
+    "gb1440.png": "3ff63051f8b9af21a937d12e7e843ea6943dddb3dc6451c76b399d03c55a0b85",
+    "gb844.png": "2b97b13f8b1b550a771ab6478999469377603871823acab9db6f300391c48013",
+    "gb320.png": "a519a7e6ae4b7f7feafdf078675755f80029b6d5a6ac925ad14a0a3f2333ee5a",
+    "gb390.png": "4cea96c52ad20e8521597a0b4fb49351d8d0dab3b0814021ef79d16ffeb49340",
+    "gb739.png": "3da0c469e666c89d413c1860b7b29fcb22bca76d87ca9488ce9f316d3e64a9d1"
   }
 }
