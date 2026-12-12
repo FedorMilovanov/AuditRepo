@@ -14,6 +14,12 @@ placeable.sort((a,b)=>a.isActive-b.isActive||a.rank-b.rank||b.area-a.area);
 
 **This is not integrated into Product.** It is an independently tested reusable module staged in AuditRepo for the authorized Product owner to review and integrate. No GB Product files were changed.
 
+## Relationship to the #742 PFLP optimizer
+
+The latest owner audit in GB #2446 describes #742's simulated-annealing rank demotion as a finite penalty, not a hard invariant; its zero-overlap measure covers dynamic label rectangles rather than the complete rendered scene, and its current run is only one dataset/seed/sheet. This helper is intentionally **not** that optimizer and imports none of it. `compareLabelPriority` is a deterministic lexicographic comparator: `isActive`, then integer rank, then measured area. A very large lower-tier label cannot outrank a smaller higher-tier label because area is only a tie-break inside the same tier. The tests exercise the actual MapEngine item shape.
+
+Likewise, the current Avraam baseline's zero-overlap count is only the test's rendered-text/plate metric. It does not prove zero intersections against baked basemap typography, leader segments, markers, routes or uncertainty geometry. Keep that metric narrow; do not present it as whole-scene collision freedom or as visual approval. Product should not adopt or substitute an optimizer from this AuditRepo contribution.
+
 ## Pinned Product evidence
 
 Source snapshot: Product `main` at `43fc2d9af2229fcc2e4fcf87094b7977142d3179` (verified from GitHub during this turn).
