@@ -111,7 +111,8 @@
     "raw": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Leningrad_Codex_Folio_006b.jpg",
     "file": "plates/006b.webp",
     "sha256": "9a71727faa44a6b0a484555e21ec91cb1cf99c587fc90ebc1b4e49fb433de9e5",
-    "preview": "b0290e29d11b4cfbdbf9c91516e6db67a867c91d94bfefbc669bac84466bee74"
+    "preview": "99b4a8a590846a92a8f6aacdfd3576309472fecf62b590457887922069637f8e",
+    "native": true
   },
   {
     "places": [
@@ -130,7 +131,8 @@
     "raw": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Leningrad_Codex_Folio_007a.jpg",
     "file": "plates/007a.webp",
     "sha256": "cdccc9bcea95e17f5dcbb4d41fef03476ea839747ce8b8a55d69100b52d176a9",
-    "preview": "3ba32ded17ee4a3d232a09cba7f185c9c56ab5e8d6b43df8c725118f5d48c7ce"
+    "preview": "163879ce220fe3e70adbc4645c7fe5f14634acb837400c51cb55f65950ee45c8",
+    "native": true
   },
   {
     "places": [
@@ -148,7 +150,8 @@
     "raw": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Leningrad_Codex_Folio_007b.jpg",
     "file": "plates/007b.webp",
     "sha256": "b5ca819ca4fe70bb2a6756e6bac4cbc4d55c3e5100b21ae1da3b2f335b53a0cc",
-    "preview": "a4652f5bca648c957bbf644fe7c5ba83fefa27d8e6226bfaf39ae6d726c45362"
+    "preview": "999c818fde384141c0b643765cdae53b6b86ad3f5d98675165b3b399d2905ca3",
+    "native": true
   },
   {
     "places": [
@@ -165,7 +168,8 @@
     "raw": "https://upload.wikimedia.org/wikipedia/commons/5/57/Leningrad_Codex_Folio_008a.jpg",
     "file": "plates/008a.webp",
     "sha256": "52dd770f4f64301f63195f7d91c2c97e19d5b06f898cbedfb97f56a37b24c6a1",
-    "preview": "bd71e33be6be04c7d226cba4574cf5c097c0afbbf61902bd7d2682591206e275"
+    "preview": "291af01959caf029b2c5246edac33997cedcb2f34bdccad95dc3e6b010a83e7b",
+    "native": true
   },
   {
     "places": [
@@ -181,7 +185,8 @@
     "raw": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Leningrad_Codex_Folio_009b.jpg",
     "file": "plates/009b.webp",
     "sha256": "c3ed5221db847d48870d82dc4381d8dce15f10e029265f9103cd9f27c7431253",
-    "preview": "1b9fb18380bc3b71a3b5bbb14af66e0ea004f5d827656536caf3d9ee3bf58aba"
+    "preview": "55e60df47ee35fd74d00456c5155b8d0ad06bb05f82388e2a652fe462ec41465",
+    "native": true
   },
   {
     "places": [

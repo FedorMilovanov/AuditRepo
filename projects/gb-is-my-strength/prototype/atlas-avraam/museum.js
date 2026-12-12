@@ -6,7 +6,15 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
  dialog.innerHTML='<header><button id="shelf">‹ Все сюжеты</button><button id="dismiss" aria-label="Закрыть музей">×</button></header><div id="readingPane"></div>'
  document.body.append(dialog)
  const pane=get('readingPane')
- const photos=createAlbum()
+ let bookmark=null
+ const photos=createAlbum(index,images[7],(id,back)=>{
+  bookmark={id,back}
+  if(dialog.open)dialog.close()
+  restore.hidden=true
+  setClean(false)
+  revealLayers(id)
+  openPlace(id)
+ })
  const keys=[...new Set(items.map(x=>x.group))]
  const enabled=new Set(keys)
  const layer=document.createElement('div')
@@ -162,6 +170,12 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
  main.addEventListener('atlas:tab',({detail:{tab,id,content}})=>{
   if(tab!=='story'||clean)return
   photos(content,id)
+  if(bookmark?.id===id){
+   const link=document.createElement('button')
+   link.className='toFolio';link.textContent='‹ Вернуться к изображению'
+   link.onclick=bookmark.back
+   content.prepend(link)
+  }
   if(!illustrations)return
   const i=items.findIndex(it=>it.id===id&&enabled.has(it.group))
   if(i<0)return

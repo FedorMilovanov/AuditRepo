@@ -15,7 +15,7 @@
 #folio button{background:#142633;color:#f5dcad;border:1px solid #617079;border-radius:6px;font:24px/1 pt-sans;min-width:40px;height:40px;cursor:pointer;padding:0 7px}
 #folio button:disabled{opacity:.45}
 #folio button:hover,#folio button:focus-visible,#collection .photographs button:hover,#stage .photographs button:hover{outline:2px solid #ffd08c;outline-offset:-2px}
-#folio section{display:grid;min-height:0;grid-template-columns:minmax(0,1fr) clamp(285px,29vw,382px);border-block:1px solid #8d765b66}
+#folio>section{display:grid;min-height:0;grid-template-columns:minmax(0,1fr) clamp(285px,29vw,382px);border-block:1px solid #8d765b66}
 #lightTable{position:relative;min-height:0;min-width:0;background:radial-gradient(ellipse,#243540,#060e14 95%)}
 #glass{position:absolute;inset:15px 15px 60px;display:flex;overflow:auto;overscroll-behavior:contain;cursor:zoom-in;scrollbar-width:thin;scrollbar-color:#bb9465 #12212c}
 #glass.magnified{cursor:grab}
@@ -46,12 +46,29 @@
  #folio #lens{bottom:6px}
 }
 @media(max-width:670px) and (orientation:portrait){
- #folio section{grid-template-columns:100%;grid-template-rows:56% minmax(0,1fr)}
+ #folio>section{grid-template-columns:100%;grid-template-rows:56% minmax(0,1fr)}
 }
 @media print{#folio[open]{display:none}}
 #folio.viewOnly article,#folio.viewOnly #film{display:none}
-#folio.viewOnly section{grid-template-columns:100%;grid-template-rows:100%}
+#folio.viewOnly>section{grid-template-columns:100%;grid-template-rows:100%}
 #folio article strong,#folio article footer{display:block}
 #folio article footer{padding:7px 10px}
 #folio article{overscroll-behavior:contain}
 @media(max-width:355px){#folio header{letter-spacing:.04em;gap:5px}}
+#sheet{position:relative;display:block;margin:auto;flex:none;line-height:0}
+#sheet img{display:block}
+#wordMark{position:absolute;pointer-events:none;outline:2px solid #994415;border-radius:4px;box-shadow:0 0 0 3px #fff3c582,0 0 0 10000px #1a100b30;background:#ffc33826}
+#glass{overflow: auto;isolation:isolate}
+#sheet{overflow:hidden}
+#folio #passages{display:block;margin:16px 0;font:15px/1.35 pt-sans;color:#e3ebeb}
+#passages label{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#d4be99}
+#passages .words{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#folio .words button{font:15px pt-sans;padding:0 10px;height:36px}
+#folio .words [aria-pressed=true]{color:#1c2633;background:#eed1a1}
+#passages aside{display:block;margin:10px 0}
+#passages b{font:26px serif;color:#ffe4ae}
+#folio .folioMap{margin-top:12px;width:100%;height:auto;display:flex;align-items:center;text-align:left;gap:13px;padding:0 8px 0 0;font:600 19px/1.12 alegreya;overflow:hidden}
+#folio .folioMap svg{width:42%;max-width:125px;flex:none}
+#folio .folioMap small{display:block;color:#a6d9e7;font:14px pt-sans;letter-spacing:0;text-transform:none;margin-top:3px}
+#stage button.toFolio{background:#152b3c;color:#ffe6ad;font:16px pt-sans;border-radius:6px;border:1px solid #b59862;margin:4px 0 8px;padding:10px}
+@media(max-width:850px){#folio #passages{margin:8px 0}}

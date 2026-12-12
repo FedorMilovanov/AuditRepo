@@ -3,7 +3,8 @@ import base64, hashlib, json, subprocess, sys, urllib.request
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 def sha(data):return hashlib.sha256(data).hexdigest()
-def render(data):
+def render(data, manuscript=False):
+ if manuscript:return subprocess.check_output(['convert','-','-auto-orient','-strip','-quality','83','webp:-'],input=data)
  return subprocess.check_output(['convert','-','-auto-orient','-resize','2300x2300>','-strip','-quality','87','webp:-'],input=data)
 def thumbnail(data):
  return subprocess.check_output(['convert','-','-resize','220x220>','-strip','-quality','77','webp:-'],input=data)
@@ -13,7 +14,7 @@ def restore(row):
  else:
   with urllib.request.urlopen(row['raw'], timeout=90) as r:data=r.read()
  if sha(data)!=row['sha256']:raise ValueError(row['raw'])
- out=render(data)
+ out=render(data, row.get('native',False))
  if sha(out)!=row['preview']:raise ValueError('Encoder mismatch. Use packaged plates or pinned tools: '+row['file'])
  Path(row['file']).write_bytes(out)
 def plates():

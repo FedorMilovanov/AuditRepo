@@ -1,13 +1,13 @@
 // Standalone, stacked above either a place dossier or the museum.
-function createAlbum(){
+function createAlbum(places,terrain,openDossier){
  const rows=@@ORIGINALS
  const root=document.createElement('dialog')
  root.id='folio'
  root.setAttribute('aria-labelledby','folioName')
  root.innerHTML=`<header><span>GB ATLAS　 /　 <b>Собрание</b></span><output></output><button id="enlarge" aria-label="Скрыть подпись" aria-pressed="false">⤢</button><button aria-label="Закрыть просмотр">×</button></header>
- <section><div id="lightTable"><div id="glass" tabindex="0" aria-label="Изображение. Двойной щелчок для увеличения"><img draggable="false"></div>
+ <section><div id="lightTable"><div id="glass" tabindex="0" aria-label="Изображение. Двойной щелчок для увеличения"><span id="sheet"><img draggable="false"><i id="wordMark" hidden></i></span></div>
  <div id="lens"><button aria-label="Уменьшить">−</button><button aria-label="Вписать целиком">Целиком</button><button aria-label="Увеличить">+</button></div></div>
- <article tabindex="0" aria-live="polite"><small></small><h2 id="folioName"></h2><strong></strong><p></p><div></div><footer></footer>
+ <article tabindex="0" aria-live="polite"><small></small><h2 id="folioName"></h2><strong></strong><section id="passages"></section><p></p><div></div><footer></footer>
  <a target="_blank" rel="noopener noreferrer">Каталог ↗</a>　<a target="_blank" rel="noopener noreferrer">Оригинал ↗</a></article></section>
  <div id="film"><button aria-label="Назад">‹</button><div></div><button aria-label="Вперёд">›</button></div>`
  document.body.append(root)
@@ -24,7 +24,7 @@ function createAlbum(){
   glass.classList.toggle('magnified',!!z);less.disabled=!z;more.disabled=z===levels.length-1
   reset.textContent=z?k+'×':'Целиком'
  }
- less.onclick=()=>zoom(z-1);more.onclick=()=>zoom(z+1);reset.onclick=()=>zoom(0)
+ less.onclick=()=>zoom(z-1);more.onclick=()=>zoom(z+1);reset.onclick=()=>{zoom(0);margins.render(rows[current])}
  glass.ondblclick=e=>{const r=glass.getBoundingClientRect();zoom(z?0:2,e.clientX-r.left,e.clientY-r.top)}
  glass.onpointerdown=e=>{
   if(!z||e.pointerType==='touch'||e.button)return
@@ -32,13 +32,27 @@ function createAlbum(){
  }
  glass.onpointermove=e=>{if(drag)glass.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY)}
  glass.onlostpointercapture=()=>drag=null
- new ResizeObserver(()=>{if(root.open)zoom(z)}).observe(glass)
- function display(i){
+ new ResizeObserver(()=>{if(root.open){zoom(z);margins.center()}}).observe(glass)
+ const margins=mountMargins(root,places,terrain,center=>{
+  const k=levels.findIndex(level=>level*Math.min(glass.clientWidth,glass.clientHeight*img.naturalWidth/img.naturalHeight)>=1800)
+  zoom(k<0?levels.length-1:k)
+  center()
+ },(id,entry)=>{
+  const page=current
+  root.close()
+  openDossier(id,()=>display(page,entry))
+ })
+ function display(i,entry=null){
   current=(i+rows.length)%rows.length
   const item=rows[current]
   if(!root.open)root.showModal()
   q('output').textContent=String(current+1).padStart(2,'0')+'  /  '+rows.length
-  img.alt=item.title;img.onload=()=>zoom(0);img.src=item.src;zoom(0)
+  img.alt=item.title;img.onload=()=>{
+   if(!entry&&!q("#wordMark").hidden)return
+   zoom(0)
+   if(entry&&root.open&&rows[current]===item)margins.render(item,entry)
+  };img.src=item.src;zoom(0)
+  margins.render(item)
   q('small').textContent=item.place+'　/　'+item.kind
   root.setAttribute('aria-label',item.title);q('h2').textContent=item.title;q('strong').textContent=item.date;q('p').textContent=item.note
   q('article div').textContent=item.kind.includes('кодекс')?'Место связано с текстом. Рукопись создана значительно позже описанных событий.':item.kind.includes('Искусство')?'Художественное прочтение библейского сюжета.':'Исторический контекст. Связь предмета с Авраамом не установлена.'
