@@ -1,0 +1,101 @@
+{
+  "experiment": "genealogy-fanout-bundle",
+  "status": "EXPERIMENT (Prototype Lab; not Product)",
+  "mechanism": "Holten-lite shared-tangent bundle (IEEE TVCG 12(5) 2006, DOI 10.1109/TVCG.2006.147)",
+  "cases": {
+    "tribes-12": {
+      "admitted": 12,
+      "corpus": 12,
+      "metrics": {
+        "bundled": {
+          "bundle_tightness_near_source": 16.833,
+          "min_endpoint_separation": 34.755,
+          "min_separation_required": 26.0,
+          "pairwise_curve_crossings": 6,
+          "angular_gap_rms_dev": 0.2071,
+          "svg_elements": 27
+        },
+        "radial_control": {
+          "bundle_tightness_near_source": 0.0,
+          "min_endpoint_separation": 34.755,
+          "min_separation_required": 26.0,
+          "pairwise_curve_crossings": 0,
+          "angular_gap_rms_dev": 0.2071,
+          "svg_elements": 27
+        }
+      },
+      "svg": [
+        "evidence/fanout-tribes-12-bundled.svg",
+        "evidence/fanout-tribes-12-radial.svg"
+      ]
+    },
+    "abraham-descendants": {
+      "admitted": 102,
+      "corpus": 764,
+      "metrics": {
+        "bundled": {
+          "bundle_tightness_near_source": 31.871,
+          "min_endpoint_separation": 18.0,
+          "min_separation_required": 18.0,
+          "pairwise_curve_crossings": 432,
+          "angular_gap_rms_dev": 0.0426,
+          "svg_elements": 207
+        },
+        "radial_control": {
+          "bundle_tightness_near_source": 0.0,
+          "min_endpoint_separation": 18.0,
+          "min_separation_required": 18.0,
+          "pairwise_curve_crossings": 0,
+          "angular_gap_rms_dev": 0.0426,
+          "svg_elements": 207
+        }
+      },
+      "svg": [
+        "evidence/fanout-abraham-descendants-bundled.svg",
+        "evidence/fanout-abraham-descendants-radial.svg"
+      ]
+    },
+    "ishmaelites": {
+      "admitted": 0,
+      "corpus": 19,
+      "negative_control": "PASS — no curves, no dots",
+      "svg": "evidence/fanout-ishmaelites-bundled.svg"
+    },
+    "single-member-control": {
+      "admitted": 1,
+      "corpus": 1,
+      "negative_control": "PASS — 1 curve",
+      "metrics": {
+        "bundled": {
+          "bundle_tightness_near_source": 0.0,
+          "min_endpoint_separation": Infinity,
+          "min_separation_required": 26.0,
+          "pairwise_curve_crossings": 0,
+          "angular_gap_rms_dev": 0.0,
+          "svg_elements": 5
+        },
+        "radial_control": {
+          "bundle_tightness_near_source": 0.0,
+          "min_endpoint_separation": Infinity,
+          "min_separation_required": 26.0,
+          "pairwise_curve_crossings": 0,
+          "angular_gap_rms_dev": 0.0,
+          "svg_elements": 5
+        }
+      },
+      "svg": [
+        "evidence/fanout-single-member-control-bundled.svg",
+        "evidence/fanout-single-member-control-radial.svg"
+      ]
+    }
+  },
+  "determinism": {
+    "sha256": "d59602d7257ce4d54433921055c8196d1c7f679015dfd4630ff35ecb58e92641",
+    "control": "PASS — byte-identical reruns"
+  },
+  "budget_projection": {
+    "n_102_admitted": 207,
+    "n_355_all_admitted_occurrences": 713,
+    "note": "2 SVG elements per admitted member + 3 static; LOD budget (<=500 cards, engine contract) unaffected — fans replace hidden members, they do not add them"
+  }
+}

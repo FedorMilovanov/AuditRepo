@@ -1,0 +1,93 @@
+{
+  "experiment": "atlas-label-leader-model",
+  "status": "EXPERIMENT (Prototype Lab)",
+  "font": 18.5,
+  "char_width_estimate": 10.729999999999999,
+  "cases": {
+    "jerusalem-cluster": {
+      "labels": 8,
+      "baseline_overlaps": 28,
+      "p8_overlaps": 0,
+      "p8_leaders": 6,
+      "p8_anchors": [
+        "E",
+        "W",
+        "N",
+        "S",
+        "N",
+        "S",
+        "N",
+        "S"
+      ],
+      "p8_leader_lengths": [
+        0.0,
+        0.0,
+        18.0,
+        18.0,
+        44.0,
+        44.0,
+        60.0,
+        60.0
+      ],
+      "resolved": 28,
+      "far_zoom_cluster": {
+        "collapsed_labels": 8,
+        "badge": "⊕8",
+        "model": "parentCluster (P-8 п.3)"
+      }
+    },
+    "benjamin-ridge": {
+      "labels": 5,
+      "baseline_overlaps": 10,
+      "p8_overlaps": 0,
+      "p8_leaders": 3,
+      "p8_anchors": [
+        "E",
+        "W",
+        "NE",
+        "NW",
+        "N"
+      ],
+      "p8_leader_lengths": [
+        0.0,
+        0.0,
+        10.0,
+        10.0,
+        18.0
+      ],
+      "resolved": 10
+    },
+    "triangle": {
+      "labels": 3,
+      "baseline_overlaps": 1,
+      "p8_overlaps": 0,
+      "p8_leaders": 1,
+      "p8_anchors": [
+        "E",
+        "W",
+        "S"
+      ],
+      "p8_leader_lengths": [
+        0.0,
+        0.0,
+        18.0
+      ],
+      "resolved": 1
+    },
+    "sardis-chain": {
+      "labels": 2,
+      "baseline_overlaps": 0,
+      "p8_overlaps": 0,
+      "p8_leaders": 1,
+      "p8_anchors": [
+        "E",
+        "S"
+      ],
+      "p8_leader_lengths": [
+        0.0,
+        8.0
+      ],
+      "resolved": 0
+    }
+  }
+}
