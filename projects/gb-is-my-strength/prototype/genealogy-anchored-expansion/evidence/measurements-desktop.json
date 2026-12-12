@@ -1,6 +1,6 @@
 {
   "harness": "genealogy-anchored-expansion/1",
-  "ts": "2026-12-11T11:25:55.697Z",
+  "ts": "2026-12-12T05:31:25.909Z",
   "viewport": {
     "w": 1440,
     "h": 956
@@ -94,6 +94,14 @@
         "anchorDriftPx": 0,
         "PASS": true
       },
+      "PASS": true
+    },
+    "pinch": {
+      "attempted": true,
+      "zoomInKRatio": 1.799,
+      "symmetricAnchorDriftPx": 0,
+      "panCombinedAnchorDriftPx": 0,
+      "staleRejectedByEpoch": true,
       "PASS": true
     }
   }
