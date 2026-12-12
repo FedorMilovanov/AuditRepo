@@ -1,4 +1,4 @@
-# VCM · Доставка и восстановление · ASTRO W01–W08
+# VCM · Доставка и восстановление · ASTRO W01–W09
 
 12 декабря 2026 года · [MASTER](../verified/MASTER_BUG_MATRIX.md) · [история изменений](../verified/CLOSURE_LEDGER.md) · [исходная волна 10 декабря](2026-12-10-publication-delivery-wave2.md) · [предыдущие расследования 8 декабря](2026-12-08-publication-reliability.md).
 
@@ -479,3 +479,156 @@ for n,b in cases:
 **Instagram.** [Ноябрьские фото](https://github.com/FedorMilovanov/video-channel-manager/blob/535529ffa85e2949643b89a2aa55f45de1fa512c/docs/operations/lord-god-instagram-native-photo-scheduler.md) привязаны к конкретным датам и Windows. В [исполнителе](https://github.com/FedorMilovanov/video-channel-manager/blob/535529ffa85e2949643b89a2aa55f45de1fa512c/scripts/instagram/lord_god_quote_cloud_20261111.py) GitHub dispatch выполняет preflight, а локальный запуск вызывает media_publish и сверяет caption, тип, дату и permalink. Не возобновлять старые даты. Этот путь не доказывает текущую автономность.
 
 **YouTube и RUTUBE.** [План первой загрузки](https://github.com/FedorMilovanov/video-channel-manager/blob/535529ffa85e2949643b89a2aa55f45de1fa512c/src/video_channel_manager/youtube_upload_plan.py) предусматривает private. [YouTube API](https://developers.google.com/youtube/data/reference/rest/v3/videos#status.publishAt) допускает publishAt для private ранее не опубликованного видео. Прошедшее время чревато мгновенным выходом. При отдельном разрешении проверить на фиктивном адаптере будущий UTC, сохранение private и publishAt, после срока публичность того же video_id, канал, обложку, заголовок и описание. Не менять private-only без решения владельца. Для RUTUBE доказанного пути автономного исполнения из изученных workflow нет. Факт существования ручных загрузок сам по себе этот вопрос не решает.
+
+## W09 · Независимая повторная проверка четырёх кандидатов MAX
+
+12 декабря. MAIN 535529ffa85e2949643b89a2aa55f45de1fa512c, [координация](https://github.com/FedorMilovanov/video-channel-manager/issues/997#issuecomment-7645940418), [заключение P0](https://github.com/FedorMilovanov/video-channel-manager/pull/1239#issuecomment-7646085159), [передача по остальным кандидатам](https://github.com/FedorMilovanov/video-channel-manager/issues/997#issuecomment-7646163507). Прогоны в отдельных каталогах с файлами соответствующих SHA, Linux Python 3.12.16, pytest 9.2.0, PYTEST_DISABLE_PLUGIN_AUTOLOAD=1, `PYTHONPATH=src:.`. Тесты на заглушках и временных файлах. По каждому каталогу сверены hash-object с деревом GitHub. Hosted CI и слияние в эти результаты не входят. Сумма 491 — число пройденных тестов в четырёх разных деревьях. Совместимость объединённого MAIN ещё не доказана.
+
+### VCM-OUTCOME и VCM-INTENT
+
+[#1239 · e8ab52e2](https://github.com/FedorMilovanov/video-channel-manager/commit/e8ab52e2fcba7cf69fc8cc79c7c8f94e0780f121). 43/43 исходных файла и фикстуры совпали. Команда python -m pytest -q tests/test_telegram_multichannel_{cli,transport,video,audio,outcome,state}.py в bash, 177 passed. Внутри этого набора повторно запущены два случая audio с -k 'symlink or baseline_loader_rejects', оба прошли. Прежняя ошибка Windows 1314 не воспроизвелась на Linux. Не меняли права Windows.
+
+На этом кандидате замечания W08 о локальном файле и приведении message_id устранены. 12 случаев отсутствия, неверного размера и SHA для photo, illustrated poll, audio и video до создания клиента возвращают not_dispatched. Неопределённый ValueError после входа в адаптер сохраняет may_exist. В границах одной попытки возражений по этим изменениям нет. Статус P0 сверить после полного CI и интеграции.
+
+**Что ещё не гарантирует send-once.** В отличие от W05 взяты настоящие _prepared_runtime, _send_persisted_once, проверка намерения, загрузка ledger и фотоадаптер. Две чистые копии одного dispatching ledger, одно и то же намерение, фиксированное время в пределах действия проверки адресата. Тестовый HTTP обработчик имитирует принятие и немедленное аварийное завершение до записи результата. В A повтор отклонён по локальному claim. B с теми же байтами даёт второе обращение. В отдельном опыте B без файла даёт not_dispatched и после применения результата снова открывает pending при одном принятии в A. Новый локальный отказ описывает только процесс B.
+
+Это условное воспроизведение при повторной подаче старого намерения на уровне CLI. В штатном пути Quiz перед send-once есть prepare, защищённый push и проверка CI. Автоматический повтор такой подачи через workflow и реальный дубль не установлены. Для audio проверка удалённого claim отдельная. Не распространять результат фото на audio. Исполнителю INTENT доказать исключение второго потребления на каждом входе либо связать потребление с текущей защищённой записью через CAS. При повторном входе в незавершённое намерение — только сверка. Не добавлять второй ledger. Приёмка — обе вариации B дают суммарно один вызов, чужой отказ не снимает неопределённость A, первый доказанный локальный отказ остаётся восстанавливаемым.
+
+Запуск в отдельной временной копии e8ab52e2 с PYTHONPATH=src:tests:. Подмена post исключает сеть, время фиксировано на момент проверки тестового адресата.
+
+```python
+import os, tempfile, httpx
+from pathlib import Path
+from unittest.mock import patch
+from test_telegram_multichannel_cli import _prepared_runtime
+from video_channel_manager import telegram_multichannel_cli as c
+from video_channel_manager.telegram_multichannel_state import strict_next_item
+class Crash(BaseException): pass
+def accepted(*a, **kw):
+    hits.append(1)
+    raise Crash
+for restore in (False, True):
+    p,r,l,e = _prepared_runtime(media_kind="photo")
+    hits = []
+    real = c._send_exact_payload
+    def frozen(*args):
+        return real(*args, now=e.target.checked_at_utc)
+    with tempfile.TemporaryDirectory() as d, patch.dict(os.environ,{p.bot_token_env:"offline"}), patch.object(c,"_send_exact_payload",frozen), patch.object(httpx.Client,"post",accepted):
+        old = Path.cwd()
+        try:
+            os.environ.pop("MAX_PUBLICATION_LAG_MINUTES",None)
+            for name in ("A","B"):
+                wd=Path(d)/name
+                wd.mkdir()
+                c.save_ledger(wd/"ledger.json", l)
+            def run(name):
+                os.chdir(Path(d)/name)
+                return c._send_persisted_once(p,r,Path("ledger.json"),e,Path("out.json"))
+            (Path(d)/"A/reviewed.jpg").write_bytes(b"exact")
+            try: run("A")
+            except Crash: pass
+            assert len(hits)==1
+            try: run("A")
+            except ValueError as ex: assert "claimed" in str(ex)
+            else: raise AssertionError
+            assert len(hits)==1
+            if restore: (Path(d)/"B/reviewed.jpg").write_bytes(b"exact")
+            try: outcome=run("B")
+            except Crash:
+                assert restore and len(hits)==2
+                print("B with file",len(hits),"simulated accepts")
+            else:
+                ledger=c.load_ledger(Path("ledger.json"),r)
+                c.apply_provider_outcome(ledger,e,outcome)
+                c.save_ledger(Path("ledger.json"),ledger)
+                entry=c.load_ledger(Path("ledger.json"),r)
+                print("B missing",len(hits),outcome.provider_effect,strict_next_item(r,entry)[1])
+                assert not restore and strict_next_item(r,entry)[0].publication_id==e.publication_id
+        finally: os.chdir(old)
+```
+
+### VCM-SLOT-DEADMAN · Последовательная передача
+
+[#1238 · 7771c8c3](https://github.com/FedorMilovanov/video-channel-manager/commit/7771c8c3bb2a481558973f729517cd222b12be79). 34/34 файла подтверждены, tests/test_lordchrist_telegraph_backlog.py — 90 passed. SHA-256 scripts/lordchrist_telegraph_backlog.py совпадает с текущей записью scripts/wave-executors.json — 99b17aa72906a8b865f58bdbcca523d23261c3ddd4bd5c4c3539dad0812fec51. Переход 2da4952a → 535529ff не затронул 11 путей PR. Ветка отстаёт. MAX сначала координирует обновление, сертификацию и интеграцию #1238, затем берёт backlog, его тест и обновление digest от фактического MAIN. ASTRO на эти файлы не претендует. Сохранить историческую активацию и проверку уникальной записи retirement.
+
+На #1238 повтор W07 с защищённым fcd63d8a снова дал undated для двух pending. Проверка решения без редактирования Product — runtime v1 одинаков в #1238 и #1239, ниже использованы модули #1239 и локальная копия state/ из fcd63d8a. 8/8 границ верны, неправильный digest отклонён. Оба skipped от 1 и 11 декабря сохраняют причины. В промышленном отчёте выбирать версию по ledger, не фиксировать v1, и обрабатывать несовпадение только в своей секции.
+
+```python
+from datetime import datetime
+from pathlib import Path
+from video_channel_manager.telegram_multichannel_release import load_release
+from video_channel_manager.telegram_multichannel_state import load_ledger, verify_ledger_against_release
+from video_channel_manager.telegram_publication_freshness import publication_freshness
+p=Path("content/telegram/lordchrist/quiz")
+r=load_release(p/"lordchrist-quiz-series-04-runtime.json")
+l=load_ledger(Path("state")/p/"lordchrist-quiz-series-04-ledger.json",r)
+verify_ledger_against_release(l,r)
+assert r.release_id==l.release_id and r.digest==l.release_digest
+for item in r.items:
+    key=item.publication_id
+    entry=l.entries[key]
+    if entry.state=="skipped":
+        print(key,entry.last_error)
+    if entry.state!="pending": continue
+    for t,why in zip(("12:59:59","13:00:00","18:59:59","19:00:00"),("publication_not_due","publication_fresh","publication_fresh","publication_too_stale")):
+        d=publication_freshness(r,key,now=datetime.fromisoformat(f"{item.scheduled_at.date()}T{t}+03:00"),max_lag_minutes=360)
+        print(key,t,d.reason)
+        assert d.reason==why
+try: verify_ledger_against_release(l.model_copy(update={"release_digest":"sha256:"+"0"*64}),r)
+except ValueError: print("wrong digest rejected")
+else: raise AssertionError
+```
+
+### VCM-QUOTE-ADMISSION · Цена разделения
+
+[#1240 · 27c2ef4b](https://github.com/FedorMilovanov/video-channel-manager/commit/27c2ef4ba91f0fd3a89bd682dce74345f1532fde). 57/57 файлов сверены, tests/test_lordchrist_quote_v6_live_publisher.py — 57 passed. Исполнен Python-блок scheduled-admission из YAML на локальной копии защищённого состояния fcd63d8a, включая predecessor, research, retirement, successor и depth, без подмены guard_cross_track. Время подменено, проверка GitHub через gh и размещение на runner не моделировались. 11 декабря в 20:00 МСК закрытый слот дал false. 12 декабря до 10:00 false, в 10:00 и 20:59:59 true, в 21:00 исключение о закрытом окне. Слишком позднее исполнение не получает writer. При strict queue blocked выводится обычный лог. Выводить предупреждение с ID и причиной в текущий summary, отличать от штатного закрытия. Оба CI внутри writer получили нулевое ожидание, внешний admission сохраняет ожидание для допущенных. Условие !cancelled() для persist больше не зависит от успешного upload. Обрыв push и сверка V6 остаются открыты.
+
+**Обновление выборки W06.** Последний [48932702870](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48932702870) завершился ошибкой первого CI-шага, 04:47:55 → 05:39:59 UTC от создания до старта job, 52 мин 04 с. Итого 48 завершённых V6, 44 success, 4 отказа до send. Суммы по GET actions/runs/{id}/jobs, completed_at минус started_at, отдельно первый Require verified current-main CI. В 7 запусках с send — 212 с job и 5 с шага. В 37 успешных без send — 1311 и 406 с. В четырёх отказах — 1359 и 1263 с. Итого 2882 и 1674 с (58,1%). 18 запусков с началом job до 10:00 МСК суммарно заняли 1249 с, из них 810 с первого CI. Время шага включает саму проверку. Это наблюдение исходного исполнения, не чистая экономия или биллинг.
+
+Для MAX перенос ожидания оправдан для освобождения общего writer. Каждый допущенный тик получает ещё один запуск job с checkout, pip и возможной очередью. При дефиците runner это риск опоздания. На следующей сопоставимой выборке проверить суммарные секунды всех jobs, отдельно время writer, интервал завершения admission до старта writer, долю вовремя доставленных разрешённых слотов, реальные списания. Не увеличивать cron. При необходимости сокращать стоимость пустого admission без удаления финальной проверки.
+
+```python
+import os,yaml,tempfile
+from pathlib import Path
+from unittest.mock import patch
+from datetime import datetime
+from scripts import lordchrist_quote_v6_publisher as p
+y=yaml.safe_load(Path(".github/workflows/lordchrist-quote-v6-publisher.yml").read_text())
+s=next(x["run"] for x in y["jobs"]["scheduled-admission"]["steps"] if x.get("id")=="admission")
+src=s.split("<<'PY'\n",1)[1].split("\nPY",1)[0]
+for stamp in ["2026-12-11T20:00:00","2026-12-12T09:59:59","2026-12-12T10:00:00","2026-12-12T20:59:59","2026-12-12T21:00:00"]:
+    dt=datetime.fromisoformat(stamp+"+03:00")
+    with tempfile.TemporaryDirectory() as d,patch.object(p,"utc_now",lambda:dt),patch.dict(os.environ,GITHUB_OUTPUT=d+"/o",GITHUB_RUN_ATTEMPT="1"):
+        try:
+            exec(src,{})
+            print(stamp,Path(d+"/o").read_text().strip())
+        except ValueError as ex:print(stamp,"ValueError",ex)
+```
+
+### VCM-PRESENTATION · Анонсы Чарнока
+
+[#1241 · 38d59e29](https://github.com/FedorMilovanov/video-channel-manager/commit/38d59e2924600212d600cc7244c33d6e92e7b75e). 66 текстовых файлов и полученные из GitHub бинарные обложки сверены по blob. tests/test_lordchrist_charnock_{reschedule,single_scheduled_writer,windows_scheduler}.py — 167 passed. На семи реальных анонсах календаря V3 перестановка entities принята, все 76 одиночных удалений и 7 потерь пустой строки отвергнуты. Это проверка API-представления, клиентский вид и обложки после выхода не подтверждены.
+
+```python
+from pathlib import Path
+from video_channel_manager import lordchrist_charnock_reschedule as m
+root=Path.cwd()
+q=m.load_telegraph_queue(root/m.DEFAULT_QUEUE_PATH, root)
+count=0
+for s in m.load_recovery_calendar_v3(root):
+    item=m._find_item(q,s["publication_id"])
+    r=m.render_channel_post(item.channel_post,s["verified_telegraph_url"])
+    entities,quotes=exp=m._expected_announcement_entities(r)
+    actual=[x.model_dump(mode="json",exclude_none=True) for x in entities]+[dict(type=k,offset=o,length=n) for k,o,n in quotes]
+    def match(a,t=r.plain_text):return m._announcement_matches(r,exp,dict(text=t,entities=a))
+    assert match(actual[::-1])
+    for i in range(len(actual)):
+        assert not match(actual[:i]+actual[i+1:])
+        count+=1
+    assert "\n\n" in r.plain_text
+    assert not match(actual,r.plain_text.replace("\n\n","\n",1))
+    print(s["publication_id"],len(actual))
+print(count)
+```
+
+**Остаток.** В tests/test_lordchrist_charnock_reschedule.py взять test_one_verified_telegram_send_and_no_replay при duplicate_receipt=False, defect=None. Менять только ответ Transport.post_json для sendMessage, оставив исходный result. Два запуска с ok строкой "false" и с ok=True плюс error_code=429 прошли исходные утверждения sent и matched. Причина — проверка истинности sent.get("ok") в execute. Этот адаптер использует собственный post_json и не получает проверку _api_call из #1239. Не принимать противоречивое подтверждение за verified_by_api. Проверить ok is True, отсутствие error_code и точный тип chat.id. Сохранить полученный ID как основание для сверки при совпадении цели, не повторять POST, исключить продвижение по одному URL. Не добавлять ещё один сетевой допуск. Сохранить текущий запрет запуска и редакционные HOLD.
