@@ -1,4 +1,4 @@
-# VCM · Доставка и восстановление · ASTRO W01–W07
+# VCM · Доставка и восстановление · ASTRO W01–W08
 
 12 декабря 2026 года · [MASTER](../verified/MASTER_BUG_MATRIX.md) · [история изменений](../verified/CLOSURE_LEDGER.md) · [исходная волна 10 декабря](2026-12-10-publication-delivery-wave2.md) · [предыдущие расследования 8 декабря](2026-12-08-publication-reliability.md).
 
@@ -382,3 +382,100 @@ print([b._pending_window_status(s,date(2026,12,d)) for d in (12,13,14,15,16)])
 **Минимальный пакет MAX.** В существующем read-only отчёте сопоставить S04 с runtime по release_id и digest по образцу [select_series04_runtime](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/src/video_channel_manager/lordchrist_quiz.py), используя уже полученный git ref. Не копировать даты в ledger. Если активация отозвана или привязка неверна, вывести локальную причину и продолжить другие разделы. Для ближайшего слота переиспользовать publication_deadline и publication_freshness с точным временем. Отдельно вывести ID пропущенных, срок, last_error и наличие попытки без повторной отправки. Для V6 считать окно по местной дате, показывать отсутствие квитанции отдельно от отсутствия запуска. В [backlog workflow](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/.github/workflows/lordchrist-release-backlog.yml) сейчас contents:read. Если нужны данные Actions, достаточно actions:read, при недоступности диагностики оставить причину неизвестной. Выводить итог в существующий summary и первую строку notice. Не добавлять отдельный планировщик.
 
 **Критерии.** На этом срезе показать 13 и 15 декабря, 13:00 МСК, и два истёкших ID. Проверить 12:59:59, 13:00, 18:59:59, 19:00 МСК для одной даты. При отсутствии тиков несколько дней отобразить все пропуски на первом чтении. При unknown не предлагать перенос до сверки. Ошибка одной серии не гасит другие секции. Последующие backlog запуски [46795919788](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/46795919788) и [48898562448](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48898562448) созданы спустя 10 ч 33 мин и 7 ч 31 мин после соответствующих дедлайнов. Поэтому конкретный пропуск нужно показывать уже при skip-expired в текущем summary исполнителя. Backlog остаётся повторной сверкой. До появления нового запуска GitHub этот механизм не гарантирует немедленного уведомления.
+
+## W08 · Проверка исправления MAX и исполнение по площадкам
+
+На 12 декабря [MAIN 535529ff](https://github.com/FedorMilovanov/video-channel-manager/commit/535529ffa85e2949643b89a2aa55f45de1fa512c) включает [#1236](https://github.com/FedorMilovanov/video-channel-manager/pull/1236). [Запрос MAX](https://github.com/FedorMilovanov/video-channel-manager/issues/997#issuecomment-7645610276) и [ответ ASTRO](https://github.com/FedorMilovanov/video-channel-manager/issues/997#issuecomment-7645652942). Выводы W01–W07 привязаны к прежним срезам.
+
+### VCM-OUTCOME · Проверка кандидата #1239
+
+[da36bbfa](https://github.com/FedorMilovanov/video-channel-manager/pull/1239/commits/da36bbfaf002a4232fb11e0d2c85a43f2c134da4) против 535529ff. Изолированно выполнены функции из обеих версий с заменой допуска и провайдера тестовыми объектами. Это проверка конкретных переходов, без полного pytest или hosted CI.
+
+- После имитации принятого poll и ValueError MAIN вернул not_dispatched и снова pending. Кандидат даёт may_exist, retryable=False, unknown и блокирует повтор. При RuntimeError обе версии блокируют повтор. Шесть противоречивых ответов в кандидате дают may_exist. В контролях 400/403 сохраняют confirmed_absent без повтора, 429 сохраняет confirmed_absent с повтором и 75 секундами в исключении, 503 остаётся may_exist. Перенос интервала в очередь — отдельное VCM-RETRY.
+- Регрессия доступности. Настоящий send_photo_once читает отсутствующий файл до создания клиента. При нуле запросов MAIN даёт pending, кандидат unknown. Флаг provider_invoked означает вход в адаптер. Проверить локальный файл до возможного POST, типизировать доказанный локальный отказ. При первом запуске без предыдущего эффекта изолировать повреждённое вложение и возобновить по тому же ID после восстановления точных байтов. Не очищать неопределённый старый intent при рестарте. Проверить illustrated poll, audio, video, несовпадение размера и digest, исчезновение файла между проверками. После возможной передачи сохранять may_exist. Не откатывать общее исправление P0.
+- Обе версии принимают True как message_id 1 и 42.9 как 42. Это воспроизведение функции _message_id, не свидетельство реальных повреждённых ответов. Требовать положительный int без преобразования, иначе сверка без повтора. Проверить также формирование URL и выбор адресата при readback.
+
+Воспроизведение для da36bbfa из корня проверенного дерева без credentials и без файла missing-test-image.png. В 535529ff заменить окончания фрагментов 159 → 140 для telegram_transport и 412 → 406 для CLI. Все операции локальны. Проверки полного ledger после перезапуска остаются за интеграционными тестами.
+
+```python
+from __future__ import annotations
+from datetime import datetime, UTC
+from pathlib import Path
+from types import SimpleNamespace as N
+from typing import Any, Literal
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+from html.parser import HTMLParser
+import re, httpx, time
+
+def fragment(name, start, end):
+    lines = Path("src/video_channel_manager/" + name + ".py").read_text().splitlines()
+    exec(compile("\n".join(lines[start-1:end]), name, "exec"), globals())
+
+fragment("telegram_transport",31,159)
+fragment("telegram_multichannel_state",21,100)
+fragment("telegram_multichannel_state",607,617)
+fragment("telegram_multichannel_state",948,962)
+GenericSendReceipt = Any
+fragment("telegram_multichannel_outcome",16,104)
+fragment("telegram_multichannel_cli",291,412)
+require_execution_not_held = _require_runtime_profile = _require_release_target = lambda *a: None
+verify_persisted_intent = _token = _configured_max_publication_lag_minutes = lambda *a: None
+GenericMessagePayload, GenericPollPayload = str, int
+verify_dispatch_against_release = lambda *a: N(payload=1)
+calls = []
+def send_poll_once(*a, **kw):
+    calls.append("accepted")
+    raise err("synthetic after effect")
+for err in (ValueError, RuntimeError):
+    pid, sha = "example", "sha256:" + "a"*64
+    e = N(target=None, publication_id=pid, provider_payload_sha256=sha, intent_id="i"*16)
+    row = GenericLedgerEntry(publication_id=pid, provider_payload_sha256=sha)
+    row.intent_id, row.state, row.provider_effect = e.intent_id, "dispatching", "may_exist"
+    led = N(entries={pid:row})
+    out = _send_exact_payload(None,None,led,e)
+    print(err.__name__, calls[-1], out.provider_effect, out.retryable)
+    apply_provider_outcome(led,e,out)
+    print(strict_next_item(N(items=[e]),led)[1])
+DEFAULT_API_BASE = "https://invalid.invalid"
+fragment("telegram_multichannel_transport",742,752)
+fragment("telegram_multichannel_transport",1011,1098)
+fragment("telegram_multichannel_transport",686,693)
+GenericPhotoPayload = N
+_verified_target = _require_provider_write_authorized = lambda *a: None
+profile = N(project_key="test",digest=sha,channel_username="@test")
+photo = N(project_key="test",profile_sha256=sha,channel_username="@test",media_path="missing-test-image.png")
+verify_dispatch_against_release = lambda *a: N(payload=photo)
+row = GenericLedgerEntry(publication_id=pid, provider_payload_sha256=sha)
+row.intent_id,row.state,row.provider_effect=e.intent_id,"dispatching","may_exist"
+led = N(entries={pid:row})
+def blocked(*a, **kw):
+    raise AssertionError("unexpected network")
+saved=httpx.Client
+httpx.Client=blocked
+out=_send_exact_payload(profile,None,led,e)
+httpx.Client=saved
+apply_provider_outcome(led,e,out)
+print(out.error, out.provider_effect, out.retryable, row.state)
+for x in [True,42.9,"42",42]:
+    print(repr(x),_message_id({"message_id":x}))
+cases = [(200,dict(error_code=429,result={"message_id":42})),(200,{}),(200,dict(ok=False,error_code=429)),(403,dict(ok=False,error_code=429)),(429,dict(ok=False,error_code=429,result={})),(429,dict(ok=False,error_code="429"))]
+cases += [(n,dict(ok=False,error_code=n,parameters={"retry_after":75})) for n in [400,403,429,503]]
+for n,b in cases:
+    with httpx.Client(transport=httpx.MockTransport(lambda req:httpx.Response(n,json=b))) as client:
+        try: _api_call(client,api_base=DEFAULT_API_BASE,token="fixture",method="sendPoll",mutation=True,payload={})
+        except TelegramApiError as err: print(n,err.provider_effect,err.retryable,err.retry_after_seconds)
+```
+
+### VCM-SCHEDULE-DELIVERY · Где исполняются часы
+
+**VK, Господь Бог.** [Prepare 40205085799](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/40205085799) и [apply 40206447369](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/40206447369) 25 октября. Проверен ZIP 12603643949, sha256:da02918cc7d98889c003c5a96af150b36c4e42bfc864d61346b27aa06b13d6cb совпал с API. В result.json 31/31 succeeded, по одной попытке, retry_safe=false, 31 различных remote_id сообщества -60805374 от 12669 до 12699 и 31 различных publish_date с 28 октября по 9 декабря, 13:00 МСК по границам. Все 31 scheduled_community_key на postponed. У всех wall.getById unavailable, code 27. Передача будущих дат VK подтверждена журналом. Число реально вышедших и корректно оформленных по этому журналу неизвестно. Визуальный доступ к VK в облачном браузере ограничен. Исторический apply не повторять.
+
+[Действующий адаптер](https://github.com/FedorMilovanov/video-channel-manager/blob/535529ffa85e2949643b89a2aa55f45de1fa512c/src/video_channel_manager/wave_engine/vk_lord_god_wall_provider.py#L292-L314) сохраняет readback отдельно. Для MAX — вывести в уже существующем summary количество принятых, проверенных после срока, недоступных и несовпадающих записей. С доступным разрешённым чтением переиспользовать [reconcile_exact](https://github.com/FedorMilovanov/video-channel-manager/blob/535529ffa85e2949643b89a2aa55f45de1fa512c/src/video_channel_manager/wave_engine/vk_lord_god_wall_provider.py#L483-L506), для волны использовать один полный снимок на сообщество вместо 31 повтора. Сверить remote_id, owner, опубликованную поверхность, дату, полный текст, ссылки и вложения с согласованным планом. Совпадение в postponed оставлять запланированным. Неполный снимок, 27, лишняя копия или расхождение оформления не дают права на новый wall.post. Изолировать несовпадение по операции. Проверить случаи 1 опубликованная + 1 отложенная + 1 недоступная, ожидать ровно 1 подтверждённую доставку и 0 записей. Для Milovi [исторический перенос](https://github.com/FedorMilovanov/video-channel-manager/blob/535529ffa85e2949643b89a2aa55f45de1fa512c/docs/operations/milovi-history-vk-postponed-20261108.md) с #561 на #563 показывает важность проверки итогового ID.
+
+**Telegram.** В изученных sendMessage и sendPoll нет передачи провайдеру будущего времени. [Bot API](https://core.telegram.org/bots/api) не даёт основания подставлять schedule_date в эти вызовы. Quote и Quiz нуждаются в своевременном исполнении. [Резерв Quiz](https://github.com/FedorMilovanov/video-channel-manager/blob/535529ffa85e2949643b89a2aa55f45de1fa512c/docs/operations/lordchrist-quiz-backup-clock.md) использует Windows и тот же GitHub workflow. Он не спасает при полной недоступности Actions. Проверять передачу и доставку раздельно. Для Milovi feed, Svodka, Shorts4 и TLP illustrated quiz из W06 отсутствие собственного cron сохраняет вопрос об источнике dispatch. Автономный внешний запуск этих направлений не доказан.
+
+**VCM-PRESENTATION · Оформление 13 и 15 декабря.** В [ledger fcd63d8a](https://github.com/FedorMilovanov/video-channel-manager/blob/fcd63d8a6ebfb2bcae5510c7653f34b7d5e2cdb4/content/telegram/lordchrist/quiz/lordchrist-quiz-series-04-ledger.json) остаются pending faith-and-works и adam-christ. Выбран [V1](https://github.com/FedorMilovanov/video-channel-manager/blob/535529ffa85e2949643b89a2aa55f45de1fa512c/content/telegram/lordchrist/quiz/lordchrist-quiz-series-04-runtime.json), release_authorized=true. В обоих объяснениях отсутствует ссылка тренажёра. В [V2](https://github.com/FedorMilovanov/video-channel-manager/blob/535529ffa85e2949643b89a2aa55f45de1fa512c/content/telegram/lordchrist/quiz/lordchrist-quiz-series-04-v2-runtime.json) release_authorized=false. Проверены обе text_link по UTF-16, начало 155 и 179, длина 17, текст «Проверь себя ещё!», перед ним пробел, адрес https://t.me/milovanovaibot?startapp=v1_tg_quiz__home. В [резервном скрипте](https://github.com/FedorMilovanov/video-channel-manager/blob/535529ffa85e2949643b89a2aa55f45de1fa512c/scripts/Invoke-LordchristQuizBackupClock.ps1) v2AuthorizedDigest остаётся null. Слияние #1236 не активировало V2. Не менять принятый V1 на лету и не блокировать действующий выпуск. Если отдельно разрешён переход, проверить штатную активацию и совместимость резервного скрипта. После публикации проверить объяснение после ответа и переход по ссылке именно для выбранной версии.
+
+**Instagram.** [Ноябрьские фото](https://github.com/FedorMilovanov/video-channel-manager/blob/535529ffa85e2949643b89a2aa55f45de1fa512c/docs/operations/lord-god-instagram-native-photo-scheduler.md) привязаны к конкретным датам и Windows. В [исполнителе](https://github.com/FedorMilovanov/video-channel-manager/blob/535529ffa85e2949643b89a2aa55f45de1fa512c/scripts/instagram/lord_god_quote_cloud_20261111.py) GitHub dispatch выполняет preflight, а локальный запуск вызывает media_publish и сверяет caption, тип, дату и permalink. Не возобновлять старые даты. Этот путь не доказывает текущую автономность.
+
+**YouTube и RUTUBE.** [План первой загрузки](https://github.com/FedorMilovanov/video-channel-manager/blob/535529ffa85e2949643b89a2aa55f45de1fa512c/src/video_channel_manager/youtube_upload_plan.py) предусматривает private. [YouTube API](https://developers.google.com/youtube/data/reference/rest/v3/videos#status.publishAt) допускает publishAt для private ранее не опубликованного видео. Прошедшее время чревато мгновенным выходом. При отдельном разрешении проверить на фиктивном адаптере будущий UTC, сохранение private и publishAt, после срока публичность того же video_id, канал, обложку, заголовок и описание. Не менять private-only без решения владельца. Для RUTUBE доказанного пути автономного исполнения из изученных workflow нет. Факт существования ручных загрузок сам по себе этот вопрос не решает.
