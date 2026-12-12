@@ -32,7 +32,7 @@ Product snapshot 2da4952af8a6bb0b88e62da7e2395ba49734f61f. MAX integrates Produc
 |---|---|---|---|
 | VCM-EXECUTOR-CI | P1 | Устранить влияние постороннего CI на сертифицированный исполнитель при сохранении немедленного отзыва и совместимости. | [§4](../verification/2026-12-12-astro-delivery.md) |
 | VCM-ACCEPTANCE | P1 | Перенести исследование прав, источников, обложки и исторического согласования в подготовку. Изолировать смену даты и адресный HOLD, сохранить актуальное разрешение. | [W03](../verification/2026-12-12-astro-delivery.md) |
-| VCM-SLOT-DEADMAN | P1 | Выявлять недоставку после пропущенных запусков в существующем backlog. Разделить переносимый материал и истёкшее разрешение. | [§5](../verification/2026-12-12-astro-delivery.md) |
+| VCM-SLOT-DEADMAN | P1 | Backlog теряет даты 2/2 pending Quiz S04. Сопоставлять runtime и ledger, показать ID и причины обоих skipped, проверять окно до секунды. Разделить переносимый материал и истёкшее разрешение. | [§5 и W07](../verification/2026-12-12-astro-delivery.md) |
 
 ## SYSTEM VERIFICATION LANES — 1
 
