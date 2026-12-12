@@ -2,7 +2,7 @@
   "module": "g09-h-mu-radial",
   "reference": "ref06 06_genealogiya-12-kolen-izrailevyh.webp (owner design-references)",
   "spec": "GENEALOGY-INTERFACE-SPEC-2026-07-11.md §L1 радиальное раскрытие",
-  "generated": "2026-12-11T20:18:16.162Z",
+  "generated": "2026-12-12T03:02:52.917Z",
   "checks": {
     "R1_twelve_children_unique_angles": true,
     "R2_deterministic": true,
