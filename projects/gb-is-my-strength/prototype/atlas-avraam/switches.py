@@ -9,7 +9,7 @@ with sync_playwright() as pw:
   p.set_default_timeout(3900)
   p.wait_for_timeout(800)
   p.click('.me-layers__summary')
-  for i in [6,5]:
+  for i in [7,6,5]:
    p.select_option('#artwork',index=i)
    for theme in ['light','dark']:
     p.evaluate('t=>map.applyMapTheme(t)',theme);p.wait_for_timeout(300)

@@ -16,3 +16,12 @@ if __name__=='__main__':
         try:verified(json.dumps(records,ensure_ascii=False,separators=(',',':')).encode())
         except ValueError:print(key,'mutation rejected')
         else:raise AssertionError(key)
+
+def verify_terrain():
+    pins=json.loads(Path('terrain.lock.json').read_text())
+    expected={base+suffix for base in ('all','local') for suffix in ['.png','-mask.png']+[str(i)+'.webp' for i in range(8)]}
+    if set(pins)!=expected:
+        raise ValueError('Incomplete terrain manifest')
+    for file,digest in pins.items():
+        if hashlib.sha256(Path(file).read_bytes()).hexdigest()!=digest:
+            raise ValueError('Unexpected terrain input: '+file)

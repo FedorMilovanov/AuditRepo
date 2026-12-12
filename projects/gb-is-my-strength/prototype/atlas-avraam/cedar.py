@@ -30,7 +30,18 @@ def render(name,n,s,w,e,night=False):
  ocean+=np.exp(-d/8)[:,:,None]*[38,40,27]
  for a,k in [(1,52),(4,17),(8,9),(13,6)]:
   ocean+=k*np.exp(-((d-a)/.68)**2)[:,:,None]
- if night:
+ if night=='silver':
+  # Keep the lowlands quiet. Combine directional highlights and local convexity.
+  land=color(mid,[(-440,[36,57,65]),(0,[42,52,61]),(120,[47,55,64]),(500,[56,62,70]),(1150,[45,49,56]),(2200,[58,63,70]),(3200,[85,93,104]),(4400,[195,204,217])])
+  crest=np.tanh((small-broad)*900/dy/260)
+  gleam=np.maximum(0,light+.105*crest)
+  shadow=np.minimum(0,light+.06*crest)
+  land+=gleam[:,:,None]*[174,183,193]+shadow[:,:,None]*[44,45,46]
+  land+=np.maximum(0,crest)[:,:,None]*[17,20,24]
+  ocean=color(blur(np.maximum(0,-z),2),[(0,[23,47,62]),(180,[19,38,51]),(1000,[16,31,42]),(3500,[12,25,36])])
+  ocean+=np.exp(-d/11)[:,:,None]*[12,40,58]+np.exp(-d/2.1)[:,:,None]*[9,41,52]
+  land+=np.exp(-edt(m>=.5)*.8)[:,:,None]*[5,45,63]
+ elif night:
   land=color(blur(z,1.3),[(-440,[25,74,79]),(0,[30,85,89]),(90,[58,94,96]),(250,[82,86,94]),(570,[114,88,83]),(950,[102,77,75]),(1550,[124,88,74]),(2450,[163,120,87]),(3400,[214,174,113]),(4450,[250,224,174])])
   land+=np.maximum(light,0)[:,:,None]*[226,188,119]
   land+=np.minimum(light,0)[:,:,None]*[133,93,42]
@@ -44,9 +55,11 @@ def render(name,n,s,w,e,night=False):
   y,x=np.ogrid[:H,:W]
   f=np.clip(np.minimum(np.minimum(x,W-1-x),np.minimum(y,H-1-y))/125,0,1)
   im.putalpha(Image.fromarray(np.uint8(255*f*f*(3-2*f))))
- im.save(name+('6' if night else '5')+'.webp',quality=92,method=5)
+ im.save(name+('7' if night=='silver' else '6' if night else '5')+'.webp',quality=92,method=5)
 if __name__=='__main__':
  render('all',41.2,26.682171063302636,27,50)
  render('local',34.4,29.3,33.4,37.4)
  render('all',41.2,26.682171063302636,27,50,True)
  render('local',34.4,29.3,33.4,37.4,True)
+ render('all',41.2,26.682171063302636,27,50,'silver')
+ render('local',34.4,29.3,33.4,37.4,'silver')

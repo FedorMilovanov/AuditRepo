@@ -35,7 +35,7 @@ with sync_playwright() as pw:
   p.evaluate("window.dispatchEvent(new Event('beforeprint'))")
   assert p.evaluate("chosen===5")
   p.evaluate("window.dispatchEvent(new Event('afterprint'))")
-  assert p.evaluate("chosen===6")
+  assert p.evaluate("chosen===7")
   print(w,'archive + notes OK',errors)
   assert not errors
   p.close()

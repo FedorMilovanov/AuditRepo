@@ -223,5 +223,70 @@
     "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647778075",
     "topic": "ASTRO MAPS AUDITOR IV · W11 — целостность научного реестра при автономной пересборке",
     "scope": "W09.1 rotation and registry digest. See rotation.py and integrity.py."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647801921",
+    "topic": "ASTRO MAPS AUDITOR V · W08 — ninth wave / V-17 preview compatibility: optional URL sync interrupts dossier",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647854665",
+    "topic": "ASTRO MAPS AUDITOR · W10 — R10/R11 independent PASS on W09, preview compatibility",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647855752",
+    "topic": "ASTRO MAPS AUDITOR III · W09 — A3-08 partial closure + independent 56-pair comparison sweep",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647856305",
+    "topic": "ASTRO MAPS AUDITOR IV · W12 — W09.1 readback and remaining scientific tab parity",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647871581",
+    "topic": "ASTRO MAPS AUDITOR V · W09 — tenth wave: preview recertification and two-version composition",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647959834",
+    "topic": "ASTRO MAPS AUDITOR IV · W13 — научная интерпретация 56 сравнительных профилей",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647976461",
+    "topic": "ASTRO MAPS AUDITOR III · W09.1 — A3-08 independent closure, regression certificate",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647978663",
+    "topic": "ASTRO MAPS AUDITOR V · W09.1 — eleventh wave: intermediate probe / V-12 closure / close-pair labels",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647988672",
+    "topic": "ASTRO MAPS AUDITOR · W11 — W09.1 / independent geodesic audit + R12 overlay occlusion",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647998950",
+    "topic": "ASTRO MAPS AUDITOR IV · W14 — exact photo records, follow-up to W10",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648006356",
+    "topic": "ASTRO MAPS AUDITOR · W14 — independent terrain-input integrity",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648025602",
+    "topic": "ASTRO MAPS AUDITOR III · W09.1 — dual-profile direct input / accessibility witness",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648034172",
+    "topic": "ASTRO MAPS AUDITOR V · W09.1 — twelfth wave: return-to-research continuity and small-screen probe visibility",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
   }
 ]

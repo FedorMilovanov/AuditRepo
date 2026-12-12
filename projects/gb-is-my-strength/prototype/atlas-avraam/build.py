@@ -7,7 +7,8 @@ def read(p):return P(p).read_text()
 def js(x):return json.dumps(x,ensure_ascii=False).replace('</','<\\/')
 m=json.loads(read('control.json'))
 r=json.loads(read('route.json'))
-from integrity import verified
+from integrity import verified,verify_terrain
+verify_terrain()
 reg=verified(P('registry.json').read_bytes())
 assert len(m["records"])==22
 assert len(reg)==len(r['places'])==22
@@ -44,7 +45,7 @@ r['meta'].pop('coord_system',None)
 from hydro import svg_water
 svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1430"><image />'+svg_water()+'</svg>' 
 def tile(name):
- return ['data:image/webp;base64,'+base64.b64encode(P(name+str(i)+'.webp').read_bytes()).decode() for i in range(7)]
+ return ['data:image/webp;base64,'+base64.b64encode(P(name+str(i)+'.webp').read_bytes()).decode() for i in range(8)]
 imgs=tile('all')
 local=tile('local')
 scale=m['projection']['unitsPerDegreeLatitude']
@@ -64,7 +65,7 @@ radius=q['accuracyMeters']/1000
 cx=(q['lng']-27)*1900/23;cy=(41.2-q['lat'])*scale
 rx=radius/111.32/math.cos(math.radians(q['lat']))*1900/23
 ry=radius/110.87*scale
-a+=f'<ellipse id="sodomRange" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#9e3f2422" stroke="#9e3f24" stroke-dasharray="4 3" stroke-width="1.8" vector-effect="non-scaling-stroke"><title>Ориентировочная погрешность локализации 25 км</title></ellipse>'
+a+=f'<ellipse id="sodomRange" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#9e3f2422" stroke="#9e3f24" stroke-dasharray="4 3" stroke-width="1.8" vector-effect="non-scaling-stroke"><title>Ориентировочная погрешность локализации {radius:g} км</title></ellipse>'
 from lettering import lettering
 svg=svg.replace('</svg>',lettering()+f'<g id="graticule" stroke="#674a29" stroke-width="1" opacity=".21">{grid}</g>{a}</svg>')
 from study import enrich

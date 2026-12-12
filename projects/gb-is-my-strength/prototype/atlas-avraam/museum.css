@@ -67,7 +67,7 @@ body[data-art=E] .etch svg{filter:sepia(.4) saturate(1.28)}
 #collection .plate svg{max-height:245px}
 #collection .limits{font:16px/1.35 pt-sans;color:#584636}
 @media(max-width:480px){#cabinet small{font-size:12px}#collection .plate svg{max-height:113px}}
-body:is([data-art=F],[data-art=G]) #stage :is(.g8,.g9,.g17){display:none}
+body:is([data-art=F],[data-art=G],[data-art=H]) #stage :is(.g8,.g9,.g17){display:none}
 #stage .script.water{font:italic 500 clamp(var(--min-type,10px),20px,var(--max-type,21px)) alegreya;letter-spacing:.07em;fill:#0a4b67;stroke:#fff4d9;stroke-width:var(--halo,2px)}
 #stage svg[data-zoom-bucket=overview] .channel{display:none}
 #stage svg[data-zoom-bucket=detail] .script.channel{display:inline;font-size:clamp(var(--min-type,5px),8px,var(--max-type,10px))}
@@ -77,27 +77,27 @@ body:is([data-art=F],[data-art=G]) #stage :is(.g8,.g9,.g17){display:none}
 @media(max-width:440px){#restoreFrame{bottom:59px}}
 @media print{#restoreFrame{display:none}}
 @media screen{
- body[data-art=G] #rail{background:radial-gradient(ellipse at 68% 3%,#213e55,transparent 58%),linear-gradient(165deg,#112a40,#080f22)}
- body[data-art=G] :is(#rail h1,#rail .book,#versions){color:#ffdc95}
- body[data-art=G] #rail h1{position:relative}
- body[data-art=G] #rail h1:after{content:'';position:absolute;top:-23px;right:0;width:38%;height:78%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 75'%3E%3Cg fill='%23f8dca1'%3E%3Cpath d='M53 4l2 20 9-6-6 10 18 2-18 2 6 11-9-7-2 23-2-23-10 7 6-11-18-2 18-2-6-10 10 6Z'/%3E%3Cpath d='M16 28l1 7 6 1-6 1-1 7-1-7-6-1 6-1ZM80 42l1 6 6 1-6 1-1 6-1-6-6-1 6-1Z'/%3E%3Ccircle cx='24' cy='10' r='1.3'/%3E%3Ccircle cx='34' cy='55' r='1.6'/%3E%3Ccircle cx='73' cy='14' r='1.6'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
- body[data-art=G] :is(nav,footer){background:#112338;color:#fce7bc;border-color:#967951}
- body[data-art=G] nav :is(button,select){background:#172d45;border-color:#556473;color:#fbedce}
- body[data-art=G] nav #museum,body[data-art=G] nav :is(button,select):hover{background:#ffdf9f;color:#112338}
- body[data-art=G] footer b{color:#9edce4!important}
- body[data-art=G] #stage .me-place-label{fill:#fff1cb!important;stroke:#0e192c;stroke-width:3.9px}
- body[data-art=G] #stage :is(.geo,.script){fill:#ffde9e;stroke:#1a2133;stroke-opacity:.9}
- body[data-art=G] #stage :is(.script.marine,.script.water,.g8,.g9,.g10,.g17,.g18,.g19,.g22,.g24){fill:#c5f3ff;stroke:#09223a}
- body[data-art=G] #stage #modern-hydrography .artery{stroke:#7be1ef}
- body[data-art=G] #illuminations .etch{filter:drop-shadow(0 1px 1px #ffdb93) drop-shadow(0 3px 4px #041226)}
- body[data-art=G] #illuminations>svg path:nth-child(even){stroke:#ffc972}
- body[data-art=G] #illuminations>svg path:nth-child(odd){stroke:#132235}
+ body:is([data-art=G],[data-art=H]) #rail{background:radial-gradient(ellipse at 68% 3%,#213e55,transparent 58%),linear-gradient(165deg,#112a40,#080f22)}
+ body:is([data-art=G],[data-art=H]) :is(#rail h1,#rail .book,#versions){color:#ffdc95}
+ body:is([data-art=G],[data-art=H]) #rail h1{position:relative}
+ body:is([data-art=G],[data-art=H]) #rail h1:after{content:'';position:absolute;top:-23px;right:0;width:38%;height:78%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 75'%3E%3Cg fill='%23f8dca1'%3E%3Cpath d='M53 4l2 20 9-6-6 10 18 2-18 2 6 11-9-7-2 23-2-23-10 7 6-11-18-2 18-2-6-10 10 6Z'/%3E%3Cpath d='M16 28l1 7 6 1-6 1-1 7-1-7-6-1 6-1ZM80 42l1 6 6 1-6 1-1 6-1-6-6-1 6-1Z'/%3E%3Ccircle cx='24' cy='10' r='1.3'/%3E%3Ccircle cx='34' cy='55' r='1.6'/%3E%3Ccircle cx='73' cy='14' r='1.6'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
+ body:is([data-art=G],[data-art=H]) :is(nav,footer){background:#112338;color:#fce7bc;border-color:#967951}
+ body:is([data-art=G],[data-art=H]) nav :is(button,select){background:#172d45;border-color:#556473;color:#fbedce}
+ body:is([data-art=G],[data-art=H]) nav #museum,body:is([data-art=G],[data-art=H]) nav :is(button,select):hover{background:#ffdf9f;color:#112338}
+ body:is([data-art=G],[data-art=H]) footer b{color:#9edce4!important}
+ body:is([data-art=G],[data-art=H]) #stage .me-place-label{fill:#fff1cb!important;stroke:#0e192c;stroke-width:3.9px}
+ body:is([data-art=G],[data-art=H]) #stage :is(.geo,.script){fill:#ffde9e;stroke:#1a2133;stroke-opacity:.9}
+ body:is([data-art=G],[data-art=H]) #stage :is(.script.marine,.script.water,.g8,.g9,.g10,.g17,.g18,.g19,.g22,.g24){fill:#c5f3ff;stroke:#09223a}
+ body:is([data-art=G],[data-art=H]) #stage #modern-hydrography .artery{stroke:#7be1ef}
+ body:is([data-art=G],[data-art=H]) #illuminations .etch{filter:drop-shadow(0 1px 1px #ffdb93) drop-shadow(0 3px 4px #041226)}
+ body:is([data-art=G],[data-art=H]) #illuminations>svg path:nth-child(even){stroke:#ffc972}
+ body:is([data-art=G],[data-art=H]) #illuminations>svg path:nth-child(odd){stroke:#132235}
 }
 @media screen{
- body[data-art=G] #stage .me-canvas{background:#122438}
- body[data-art=G] #stage #me-waypoints text{fill:#94f5ed!important;stroke:#0b2433!important}
- body[data-art=G] #stage #modern-hydrography :is(.stream,.river){stroke:#a8e7f4}
- body[data-art=G] footer b:nth-child(2){color:#94f5ed!important}
+ body:is([data-art=G],[data-art=H]) #stage .me-canvas{background:#122438}
+ body:is([data-art=G],[data-art=H]) #stage #me-waypoints text{fill:#94f5ed!important;stroke:#0b2433!important}
+ body:is([data-art=G],[data-art=H]) #stage #modern-hydrography :is(.stream,.river){stroke:#a8e7f4}
+ body:is([data-art=G],[data-art=H]) footer b:nth-child(2){color:#94f5ed!important}
 }
 #fieldNote{position:absolute;pointer-events:auto;background:#fff2d6;color:#12283c;font:600 19px/1.12 alegreya;border:1px solid #d6af6b;text-align:center;padding:11px 9px;box-shadow:0 3px 12px #11203444}
 #fieldNote span,#fieldNote small{display:block;font:14px/1.25 pt-sans;margin-top:5px}
@@ -110,10 +110,10 @@ body:is([data-art=F],[data-art=G]) #stage :is(.g8,.g9,.g17){display:none}
 #recovery{position:fixed;inset:0;overflow:auto;z-index:5000;background:#f9f1dc;color:#142d34;padding:5vw;font:19px/1.6 Georgia}
 #recovery~nav,#recovery~#rail{visibility:hidden}
 @media screen{
- body[data-art=G] footer b:first-child{color:#f5ae79!important}
- body[data-art=G] #stage :is([data-place-id=mari],[data-place-id=babylon]):not([data-stop]) .me-marker-dot{fill:#f5ae79!important;stroke:#182937!important}
- body[data-art=G] #stage #me-waypoints circle{fill:#94f5ed!important;stroke:#0b2433!important}
- body[data-art=G] #journey:not([hidden]){background-color:#112338}
+ body:is([data-art=G],[data-art=H]) footer b:first-child{color:#f5ae79!important}
+ body:is([data-art=G],[data-art=H]) #stage :is([data-place-id=mari],[data-place-id=babylon]):not([data-stop]) .me-marker-dot{fill:#f5ae79!important;stroke:#182937!important}
+ body:is([data-art=G],[data-art=H]) #stage #me-waypoints circle{fill:#94f5ed!important;stroke:#0b2433!important}
+ body:is([data-art=G],[data-art=H]) #journey:not([hidden]){background-color:#112338}
 }
 #collection #archiveLink{border:0;border-bottom:1px solid #d5bd90;color:#8a4023;margin:0 0 14px;padding:0}
 #archive{overflow-wrap:anywhere}
@@ -140,3 +140,39 @@ body:is([data-art=F],[data-art=G]) #stage :is(.g8,.g9,.g17){display:none}
 #stage .me-layers__toggle[aria-pressed=true]:before{background:#006450}
 #stage .me-layers__toggle[aria-pressed=true]:after{content:'✓';font:700 14px/18px Arial;color:#005143!important}
 #stage[data-map-theme=dark] .me-layers__toggle:before{border-color:#e4cc9d}
+@media screen{
+ body[data-art=H] #rail{background:radial-gradient(ellipse at 38% 0%,#263947,transparent 58%),linear-gradient(155deg,#15212b,#0d1822)}
+ body[data-art=H] :is(#rail h1,#rail .book,#versions){color:#f7e3bb}
+ body[data-art=H] :is(nav,footer,#journey:not([hidden])){background:#121c24;color:#eef6fa;border-color:#536470}
+ body[data-art=H] nav :is(button,select){background:#202b34;color:#f1f5fa;border-color:#49535e}
+ body[data-art=H] nav :is(#museum,button:hover,select:hover){background:#85c9ee;color:#0f2231}
+ body[data-art=H] #stage .me-canvas{background:#141f2b}
+ body[data-art=H] #stage .me-place-label{fill:#fffefa!important;stroke:#0b141f;stroke-width:3.75px}
+ body[data-art=H] #stage :is(.geo,.script){fill:#eeeef1;stroke:#171f28;stroke-opacity:.97}
+ body[data-art=H] #stage :is(.script.marine,.script.water,.g8,.g9,.g10,.g17,.g18,.g19,.g22,.g24){fill:#dbf4ff;stroke:#091e2d}
+ body[data-art=H] #stage #modern-hydrography .artery{stroke:#71c5eb}
+ body[data-art=H] #stage #modern-hydrography :is(.stream,.river){stroke:#75b5d4}
+ body[data-art=H] #stage #me-waypoints :is(text,circle){fill:#91dffe!important;stroke:#0d1924!important}
+ body[data-art=H] #illuminations .etch{filter:drop-shadow(0 1px 1px #e6ba71aa) drop-shadow(0 3px 4px #030e19)}
+ body[data-art=H] #stage :is(.me-search,.me-story-chip:not(.me-story-chip--active),.me-zoom button,.me-layers summary){background:#e2e8ebea;color:#162636}
+ body[data-art=H] #stage .me-search::placeholder{color:#344553}
+}
+@media screen{
+ body[data-art=H] #stage .me-map-bg{opacity:0}
+ body[data-art=H] #stage #modern-hydrography .artery{stroke-width:1.04px}
+ body[data-art=H] #stage .script.land{letter-spacing:.18em}
+ body[data-art=H] #stage .script.marine{font-style:normal;letter-spacing:.095em}
+}
+@media screen and (min-width:708px) and (max-width:960px) and (min-height:481px){
+ body nav{display:flex;flex-flow:row nowrap;justify-content:space-between;gap:5px;padding:5px 7px}
+ body nav strong{display:none}
+ body nav :is(button,select){flex:0 0 auto;min-width:0;width:auto;font-size:13px;padding:0 6px}
+ body nav #artwork{width:98px}
+ body nav #sites{flex:1;min-width:0;max-width:190px}
+ body nav #area{width:112px}
+ #stage .me-header{display:flex;flex-flow:row nowrap;gap:6px;padding:10px}
+ #stage .me-header .me-stories{min-width:0;flex:1;width:auto}
+ #stage .me-header .me-search{width:152px;max-width:24%}
+ #stage .me-header .me-story-chip{font-size:13px;padding:6px}
+ body footer{font-size:10px;padding:4px;gap:4px}
+}

@@ -24,7 +24,7 @@ with sync_playwright() as pw:
   assert p.locator('.map-arch-projection .map-arch-card').count()>0
   p.evaluate('map.close()')
   p.select_option('#area',index=0);p.wait_for_timeout(640)
-  for i in range(7):
+  for i in range(8):
    p.select_option('#artwork',index=i);p.wait_for_timeout(350)
    problems=p.evaluate("""()=>{
     const bounds=s=>[...document.querySelectorAll(s)].filter(n=>n.checkVisibility({opacityProperty:true,visibilityProperty:true})&&!n.closest('[data-label-declutter=hidden],[data-me-layer-hidden="1"]')).map(n=>n.getBoundingClientRect()).filter(r=>r.width>0)
@@ -32,5 +32,5 @@ with sync_playwright() as pw:
     return [collides(bounds('[data-place-id=hebron] .me-place-label'),bounds('[data-place-id=bethel] .me-marker-dot')),collides(bounds('.g2'),bounds('.g9'))]
    }""")
    assert not any(problems),(w,i,problems)
-  print(w,'keyboard, GB projection, 7 styles OK')
+  print(w,'keyboard, GB projection, 8 styles OK')
   p.close()

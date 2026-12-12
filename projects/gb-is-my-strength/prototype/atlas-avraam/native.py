@@ -10,7 +10,7 @@ with sync_playwright() as pw:
  p.pdf(path='native.pdf',prefer_css_page_size=True,print_background=True)
  p.wait_for_timeout(200)
  print('native',p.evaluate('[observed,chosen]'))
- assert p.evaluate('observed[0]===5&&observed[1]&&chosen===6')
+ assert p.evaluate('observed[0]===5&&observed[1]&&chosen===7')
  assert 'км' in subprocess.check_output(['pdftotext','native.pdf','-']).decode()
  for w,h in [(390,844),(844,390),(1280,720),(320,568),(1024,768),(1440,1010)]:
   p.set_viewport_size(dict(width=w,height=h))

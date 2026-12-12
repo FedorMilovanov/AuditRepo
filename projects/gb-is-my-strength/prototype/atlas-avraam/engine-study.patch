@@ -113,10 +113,11 @@
          let box=boxOf(item);
          if(fits(box)&&!collides(box)){
            accepted.push(box);
-@@ -2378,6 +2314,38 @@
+@@ -2378,7 +2314,43 @@
          // none), because a nameless focus marker breaks the story-hierarchy
          // contract of scripts/avraam-reference-baseline.mjs. The frame still takes
          // its slot so that a lower tier cannot paint over the anchor.
+-        if(item.rank===0||item.isActive===0){
 +        if(item.g.hasAttribute('data-place-id')&&!item.leader){
 +          const pin=item.g.querySelector('.me-marker-dot').getBoundingClientRect();
 +          const x=pin.left+pin.width/2,y=pin.top+pin.height/2;
@@ -149,10 +150,15 @@
 +            if(found)continue;
 +          }
 +        }
-         if(item.rank===0||item.isActive===0){
++        // Preserve focus priority for visible anchors only. A cropped neighbour
++        // cannot own a caption once its pin has left the map.
++        const anchor=item.g.querySelector('.me-marker-dot')?.getBoundingClientRect();
++        const onSheet=anchor&&anchor.right>=rect.left&&anchor.left<=rect.right&&anchor.top<=rect.bottom&&anchor.bottom>=rect.top;
++        if(onSheet&&(item.rank===0||item.isActive===0)){
            accepted.push(box);
            anchorKept+=1;
-@@ -2567,6 +2535,7 @@
+           continue;
+@@ -2567,6 +2539,7 @@
        });
        stagePaths.forEach((places,i)=>{
          const stage=route.stages?.[i]||{};
@@ -160,7 +166,7 @@
          const authored=normalizeAuthoredStagePaths(stage);
          const specs=authored.length
            ?authored
-@@ -2623,7 +2592,7 @@
+@@ -2623,7 +2596,7 @@
        });
        // Dashed connection lines between waypoints
        const wps = route.verified_waypoints||[];
@@ -169,7 +175,7 @@
          const wpD = wps.map((wp,j) => `${j===0?'M':'L'}${wp.x},${wp.y}`).join(' ');
          const wpLine = document.createElementNS('http://www.w3.org/2000/svg','path');
          wpLine.setAttribute('d', wpD);
-@@ -2800,7 +2769,7 @@
+@@ -2800,7 +2773,7 @@
          if(!hasRenderablePoint(place))return;
          const inStory=visIds.has(place.id);
          const isRoutePlace=Number.isInteger(place.stage);
@@ -178,7 +184,7 @@
          const storyRole=resolveStoryRole(place,inStory);
          const isFocusRole=storyRole==='focus'||storyRole==='overview';
          const isSecondaryRole=storyRole==='context'||storyRole==='candidate';
-@@ -3017,7 +2986,7 @@
+@@ -3017,7 +2990,7 @@
  
        // Head
        head.innerHTML=`
@@ -187,7 +193,7 @@
          <div class="me-panel__name">${esc(place.name)}</div>
          ${place.he?`<div class="me-panel__he" lang="he" dir="rtl">${esc(place.he)}</div>`:''}
          ${place.kick?`<div class="me-panel__kick">${esc(place.kick)}</div>`:''}
-@@ -3154,7 +3123,26 @@
+@@ -3154,7 +3127,26 @@
          }
        }else if(tab==='photos'&&place.photos){
          const photos = place.photos;
@@ -215,7 +221,7 @@
            content.innerHTML = photos.map(ph=>`
              <div><img src="${esc(ph.thumb||ph.src)}" alt="${esc(ph.alt||ph.label||'')}" loading="lazy" class="me-clickable-photo" data-photo-index="0" data-src="${esc(ph.src||ph.thumb||'')}" data-label="${esc(ph.label||'')}" data-credit="${esc(ph.credit||'')}">
              <div class="me-photo-label">${esc(ph.label||'')} · ${esc(ph.credit||'')}</div></div>
-@@ -3470,8 +3458,10 @@
+@@ -3470,8 +3462,10 @@
        // Treat small positive values as zoom factors to avoid collapsed 1px viewBoxes.
        if (typeof w === 'number' && w > 0 && w <= 10) w = cfg.W0 / w;
        w = clamp(w || cfg.W0, activeMinViewWidth(), cfg.maxW);
@@ -227,7 +233,7 @@
        cancelAnimationFrame(rafId);
        const reduceMotion=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
        if(reduceMotion||duration<=0){
-@@ -3502,6 +3492,7 @@
+@@ -3502,6 +3496,7 @@
      }
      _on(canvas,'pointerdown',e=>{
        if(e.target.closest('button,a,.me-story-chip'))return;
@@ -235,7 +241,7 @@
        dragState={sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y,moved:false,pointerId:e.pointerId};
      });
      _on(canvas,'pointermove',e=>{
-@@ -3520,7 +3511,8 @@
+@@ -3520,7 +3515,8 @@
      });
      // Pinch-to-zoom on mobile
      let pinchDist0 = 0;
@@ -245,7 +251,7 @@
      canvas.addEventListener('touchstart', e => {
        if (e.touches.length === 2) {
          e.preventDefault();
-@@ -3528,7 +3520,9 @@
+@@ -3528,7 +3524,9 @@
            e.touches[0].clientX - e.touches[1].clientX,
            e.touches[0].clientY - e.touches[1].clientY
          );
@@ -255,7 +261,7 @@
          dragState = null; // Cancel any ongoing drag
        }
      }, { passive: false });
-@@ -3541,14 +3535,15 @@
+@@ -3541,14 +3539,15 @@
          );
          const scale = pinchDist0 / Math.max(1, dist);
          const nw = clamp(pinchView0.w * scale, activeMinViewWidth(), cfg.maxW);
@@ -276,7 +282,7 @@
      });
      // The captured pointer is always released when the gesture ends, so the next
      // tap is evaluated against the real element under the finger/cursor.
-@@ -3569,6 +3564,7 @@
+@@ -3569,6 +3568,7 @@
        close('outside');
      });
      canvas.addEventListener('wheel',e=>{
@@ -284,7 +290,7 @@
        e.preventDefault();
        const r=canvas.getBoundingClientRect();
        const sc=getViewScale(r,view);
-@@ -3974,6 +3970,7 @@
+@@ -3974,6 +3974,7 @@
  
      // ── Canonical query-based deep linking (legacy hash remains readable) ──
      function updateUrl() {
@@ -292,7 +298,7 @@
        const next=buildMapStateUrl(location,{story:activeStoryId,place:activePlaceId});
        const current=location.origin+location.pathname+location.search+location.hash;
        if(next!==current)history.replaceState(null,'',next);
-@@ -4156,6 +4153,7 @@
+@@ -4156,6 +4157,7 @@
      // ── Instance ──
      const instance={
        open,close,setStory,startTour,stopTour,flyTo,resetView,setLayerEnabled,applyMapTheme,
