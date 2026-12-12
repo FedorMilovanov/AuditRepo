@@ -138,6 +138,36 @@ Network reality (observed 2026-12-01, re-verify per session — the whitelist ro
 6. Use an authorized CI/remote surface if it is more reliable or resource-efficient.
 7. If genuinely blocked: capture the exact error, narrow the claim boundary, continue with independent work, escalate only the authorization that is genuinely required — never the agent's own work.
 
+### 5.1 Required Node runtime via a registry-shipped binary
+
+**Verified historical route, not a promise about the current sandbox.** On 2026-12-01 [SEXTANT / MOVIE cycle 19](https://github.com/FedorMilovanov/DeepMovieReview/issues/152#issuecomment-7317224298) used `node-linux-x64@24.22.3` from the npm registry (actual binary in the tarball, not a postinstall downloader), the existing npm 10.9.8 and isolated PATH. With `engine-strict=true` unchanged, `npm ci` and Next.js build/start succeeded on `4a09e96a5102…`; 135 Chromium route/mode runs returned HTTP 200. See the [matrix §7](CAPABILITY_MATRIX.md#7-packaging--installability-gates-before-believing-a-package-can-work).
+
+If the project requires a newer/different Node and the installed runtime is incompatible, read its pinned toolchain/engines first. On Linux x86_64, after checking ABI (§4), reuse a compatible existing binary or use this historical recipe with the **project-required exact version** (24.22.3 is an example, not a universal pin). Use the authorized npm registry, normal TLS validation, and an isolated fresh directory; do not install globally or edit project configuration.
+
+```bash
+# Example only: Linux x86_64, project accepts v24.22.3.
+# Run in a shell whose PATH will also be used for the project tests.
+(
+  set -eu
+  test "$(uname -s)-$(uname -m)" = Linux-x86_64
+  version=24.22.3
+  bootstrap="$(mktemp -d /tmp/arena-node.XXXXXXXX)"
+  cd "$bootstrap"
+  npm view "node-linux-x64@$version" dist.integrity
+  npm pack --ignore-scripts "node-linux-x64@$version"
+  tar -xzf "node-linux-x64-$version.tgz" package/bin/node
+  export PATH="$bootstrap/package/bin:$PATH"
+  test "$(node --version)" = "v$version"
+  command -v node
+  npm --version
+  # cd /path/to/authorized-isolated-project-tree
+  # npm ci && npm run build
+  # Run task-relevant tests/runtime smoke in this same PATH.
+)
+```
+
+Check the actual project version, lockfile, required package manager, architecture and availability of the exact trusted artifact before executing. For other platforms choose the compatible approved artifact; do not blindly use x64. If the bootstrap fails, retain the exact failure and use the next authorized route in §5 (e.g. CI or remote execution); do not change engines, disable engine-strict, weaken TLS, fabricate runtime evidence or spend a turn repeating the same dead end. A successful version check alone is not product acceptance. A missing nvm/fnm/volta/sudo or unreachable nodejs.org is not evidence that the required runtime is unavailable; the registry route must be tested when applicable. Reuse an already verified runtime rather than reinstalling unnecessarily.
+
 **WASM rule:** pass the module bytes explicitly (`wasmBinary`/`wasmModule`) or a same-origin local URL; a URL loader fails even when the binary ships inside the package.
 
 Never: change security flags or TLS verification to force progress (`--disable-web-security`, `ignoreHTTPSErrors`, `--insecure`), edit system trust stores, use `LD_PRELOAD`, silently mock externals and claim integration passed, install with `sudo`/system-wide without authority, or add project dependencies for a local need. A labeled diagnostic mock is acceptable only narrowly and never as integration evidence.
@@ -209,7 +239,7 @@ UNVERIFIED GAPS:     <…>
 ## 11. When a capability is unavailable
 
 1. Capture the exact error; classify the blocker (egress vs missing tool vs permissions vs outage vs unsupported).
-2. Check approved alternatives (registry wheels, isolated prefixes, CI, host read surfaces).
+2. Check the relevant existing capability recipe/evidence in [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) and attempt applicable approved alternatives (registry artifacts, isolated prefixes, CI, host read surfaces). A historical success is a candidate method, not proof it works now. Distinguish an actually failed attempt from an untested alternative; when not applicable, say why. No exhaustive ritual or owner intervention is required when one method works.
 3. Continue independent work that does not depend on it.
 4. Narrow the claim boundary in your report; propose the minimum owner action if one is genuinely required.
 5. Do not fabricate substitutes, do not retry a cleared dead end, do not expand scope to "prove" the environment. Do not ask the owner to do work the agent can safely do itself.

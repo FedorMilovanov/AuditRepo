@@ -1,3 +1,12 @@
+## Identity
+
+- Project: video-channel-manager
+- Agent: arena-w02
+- Date: 2026-12-10
+- Evidence anchor: 966403bd9f87349e3adab60a1ce076b6dbc004ec
+- Scope: Wave 2 archive index. 
+- [Verification and corrections](../../../verification/2026-12-10-publication-delivery-wave2.md) · [Current assessment](../../../verification/2026-12-12-astro-delivery.md)
+
 # VCM W02 raw evidence index — 10 December 2026
 
 This directory preserves the original Arena research artifacts. The files are raw evidence snapshots, not accepted conclusions and not merge instructions. The consolidated, corrected interpretation is in [the Wave 2 verification report](../../../verification/2026-12-10-publication-delivery-wave2.md).

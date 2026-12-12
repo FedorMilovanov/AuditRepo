@@ -1,0 +1,231 @@
+# VCM · Доставка и восстановление · ASTRO W01–W04
+
+12 декабря 2026 года · [MASTER](../verified/MASTER_BUG_MATRIX.md) · [история изменений](../verified/CLOSURE_LEDGER.md) · [исходная волна 10 декабря](2026-12-10-publication-delivery-wave2.md) · [предыдущие расследования 8 декабря](2026-12-08-publication-reliability.md).
+
+**Начало работы для MAX.** Сверить текущие SHA перед изменениями. Сначала VCM-OUTCOME, затем VCM-INTENT и VCM-RETRY. Параллельно можно исправить VCM-QUOTE-ADMISSION, VCM-PRESENTATION и VCM-SLOT-DEADMAN в согласованных файлах. По VCM-EXECUTOR-CI и VCM-ACCEPTANCE сначала сравнить решения без отправок. VCM-SCHEDULE-DELIVERY закрывать последним, по реальным подтверждениям. Отдельная очередь, новый сервер, второй ledger, обязательный Windows или дополнительный бюджет не предусмотрены. MAX интегрирует, ASTRO проверяет. Это аудит с экспериментами, без разрешения на выпуск и без утверждения о внедрении.
+
+**Решение владельца.** Подготовить → принять → поставить в очередь → доставить. На подготовке проверить источники, реальные права и авторство, факты, богословие, выбор обложки, редактуру и вид конечного материала. Сохранять историю. Принятая неизменная версия не проходит повторные правовые исследования, рецензирование или согласование каждого сообщения серии. Новый существенный дефект, смена содержания или отзыв ограничивают затронутый материал. Перед отправкой нужны наступившее разрешённое задание, верный проект и канал, неизменная доступная версия, технические полномочия, отсутствие отзыва, дубля и неясной прошлой попытки. После отправки сохранять точный результат. Не требовать формального поля вместо установления фактов и не выдавать выбор картинки за доказанное право. Успех измеряется своевременностью и тем, что видит читатель.
+
+## W01 · Производственный срез и первопричины
+
+[Код](https://github.com/FedorMilovanov/video-channel-manager/tree/2da4952af8a6bb0b88e62da7e2395ba49734f61f) · [LordChrist](https://github.com/FedorMilovanov/video-channel-manager/tree/fcd63d8a6ebfb2bcae5510c7653f34b7d5e2cdb4/content/telegram/lordchrist) · [Milovi](https://github.com/FedorMilovanov/video-channel-manager/tree/8a5bea9f44b69a44feae05f4b037fb381a2a941a/content/telegram/milovi-cake) · [Svodka](https://github.com/FedorMilovanov/video-channel-manager/tree/b7c060099036c2faf061209178c03d5b46c2edcf/content/telegram/svodka). Полный инвентарь на срезе — 47 YAML. Среди 604 полученных schedule runs отобраны уникальные id с created_at от 30 ноября 21:00 UTC включительно до 11 декабря 21:00 UTC исключительно. Доставка считается отдельно по published_at_utc, scheduled и verified.
+
+| 1–11 декабря МСК | Запуски | Success | Failure |
+|---|---:|---:|---:|
+| Quote V6 | 63 | 58 | 5 |
+| Quiz S04 | 42 | 37 | 5 |
+| Charnock | 14 | 0 | 14 |
+| Backlog / Poster / Secret Scan | 9 + 5 + 1 | 15 | 0 |
+
+Все 14 отказов Чарнока содержали disabled. Из остальных 9 отказов не получили proof точного SHA и [один](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/47008907839) отказался после смены MAIN. За этот период подтверждены 10 автоматических цитат и 4/6 наступивших квизов. 11 декабря [ранний запуск](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48704182948) в 06:13 МСК, следующий создан в 19:32, runner в 19:35, запись skipped в 19:36. Дедлайн 19:00. Текущий запуск мог успешно оформить пропуск. У Milovi в индексе 3 published / 20 pending, у Svodka Pilot 14 skipped, это состояния выпусков за весь период. Старые pending не означают разрешение публиковать.
+
+8 декабря изменение YouTube #1210, SHA c59d7d13. Установка Pester 5.7.1 для Windows 5.1 завершилась ошибкой source до тестов. CI успешно завершён со второй попытки в 18:42 МСК. В промежутке не прошли [48053388129](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48053388129), [48054385209](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48054385209), [48073126665](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48073126665), [48086167771](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48086167771), [48094086537](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48094086537). Это пять отказов допуска. В первом случае job цитат завершён в 14:56:28, job квиза создан в 14:56:29. Тогда группа была общей для всего workflow, теперь QUIZ имеет отдельный admission. Нет свидетельства одной общей блокировки всех платформ. У Milovi, Svodka, LordChrist, TLP, VK и Instagram разные группы, но общий спрос на runners и зависимости от CI. Windows #1233 вызывает GitHub dispatch. Проверка ACTIVE_DUE_RUN подавляет резерв при любом незавершённом запуске этого workflow после due, включая ожидание runner. Резерв не обеспечивает автономность при выключенном ПК.
+
+## W04 · Потребление GitHub Actions
+
+12 декабря около 08:17–08:19 МСК. Два последовательных чтения, не атомарный снимок. Первый проход по 18 доступным репозиториям через GET actions/runs?per_page=50, jobs первой страницы до 12 незавершённых runs в каждом. Всего 588 строк runs. Ниже только проекты с незавершёнными runs. Второй проход отдельно через status=in_progress&per_page=100 по всем 18, затем jobs и статус каждого job. Числа столбцов не складывать между проходами.
+
+| Проект | Queued, проход 1 | In progress, проход 1 | In progress, проход 2 |
+|---|---:|---:|---:|
+| Milovi_Cake | 8 | 0 | 0 |
+| gb-is-my-strength | 10 | 0 | 3 |
+| AuditRepo | 2 | 0 | 0 |
+| TheLegendaryPoet | 18 | 2 | 13 |
+| DeepMovieReview | 0 | 2 | 2 |
+| video-channel-manager | 30 | 0 | 0 |
+
+Первый проход дал 68 queued и 4 выполнявшихся, включая VCM 29 заданий PR и 1 scheduled. Из 29 заданий 24 приходятся на четыре матрицы CI по шесть заданий. [Анализ MAX по составу CI](https://github.com/FedorMilovanov/video-channel-manager/issues/997#issuecomment-7644820051). Второй проход выявил 18 выполнявшихся jobs, в том числе семь длительных ожиданий TLP за пределами короткого списка свежих запусков. Первая выборка недостаточна для оценки загрузки аккаунта.
+
+| VCM run | Событие | Queued jobs |
+|---|---|---:|
+| [48932702870](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48932702870) | schedule | 1 |
+| [48929060177](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48929060177) | PR #1200 | 6 |
+| [48929060162](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48929060162) | PR #1200 | 1 |
+| [48929060147](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48929060147) | PR #1200 | 1 |
+| [48928942266](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48928942266) | PR #1206 | 1 |
+| [48928942261](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48928942261) | PR #1206 | 6 |
+| [48928942132](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48928942132) | PR #1206 | 1 |
+| [48927586260](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48927586260) | PR #1189 | 1 |
+| [48927586216](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48927586216) | PR #1189 | 6 |
+| [48926277754](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48926277754) | PR #1238 | 6 |
+
+**Наблюдаемая стоимость ожидания.** На [примере TLP](https://github.com/FedorMilovanov/TheLegendaryPoet/blob/1a0b62763b9cb18cf57cbc42e54ad160f29f0a4d/.github/workflows/merge-certification.yml) два вида проверок ожидают чужие результаты на ubuntu-latest. Для семи всё ещё активных шагов взята общая консервативная отсечка 05:16 UTC. От каждого started_at до отсечки суммарно 25 570 секунд (7 ч 06 мин 10 с занятости, без учёта setup). Это не счёт за услуги и не гарантированный объём экономии.
+
+| Job | Начало шага UTC | Секунд до отсечки |
+|---|---|---:|
+| [150455409303](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/48919631572/job/150455409303) | 04:03:42 | 4338 |
+| [150455409365](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/48919631572/job/150455409365) | 04:12:04 | 3836 |
+| [150473311144](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/48920262930/job/150473311144) | 04:37:07 | 2333 |
+| [150473311163](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/48920262930/job/150473311163) | 04:38:23 | 2257 |
+| [150457567818](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/48919889846/job/150457567818) | 03:55:29 | 4831 |
+| [150457652352](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/48919022525/job/150457652352) | 04:27:44 | 2896 |
+| [150457652405](https://github.com/FedorMilovanov/TheLegendaryPoet/actions/runs/48919022525/job/150457652405) | 03:51:21 | 5079 |
+
+**Практическое решение.** Владелец TLP может заменить длинный опрос короткой агрегацией по факту окончания существующих QA с проверкой доверенного события, PR и точного SHA. При отсутствии доказательства не выставлять успех. Не запускать повторные браузерные тесты, не передавать секреты PR. В VCM сравнить один baseline coverage с обычными тестами совместимости на остальных Python, отдельно оценить зависимые от платформы проверки, оставить полный проход при неизвестном составе изменений и на релизе. Сначала режим сравнения со старым CI, проверить на зафиксированных ошибках, что дефекты не пропускаются. Сохранить имена обязательных проверок. Метрики — runner-секунды по step, ожидание job и доставка в разрешённый срок. Доступный тариф, доля конкуренции и причина каждого простоя не установлены. Ускорение runner не создаст пропущенный cron. Изменения в чужие проекты не внесены.
+
+## W02 · Порядок реализации и изолированные эксперименты
+
+**Порядок работ.** В первую очередь исключить ложное доказательство отсутствия отправки. До этого расширение автоповторов создаёт риск дублей. Параллельно можно сократить время блокировки и улучшить отчёт. Далее восстановление, отделение сертификации и эксплуатационная проверка. Нумерация ниже задаёт порядок исполнения внутри существующих направлений. Новая очередь задач не требуется.
+
+### 1. Безопасность результата отправки · P0
+
+Проверено изолированными вызовами фрагментов Python из указанного SHA, без сети. Синтетические ответы и адаптеры, без запуска целого workflow. Это демонстрация достижимых ветвей кода. Факт реального дубля в production не установлен.
+
+| Вход | Получено сейчас | Требуемый результат |
+|---|---|---|
+| Адаптер send_poll_once отметил приём и выбросил ValueError | not_dispatched, retryable=true → pending → strict_next_item снова выбирает запись | may_exist, повтор запрещён до сверки |
+| Тот же опыт с RuntimeError | may_exist, retryable=false | сохранить |
+| HTTP 200 с JSON без ok и с error_code=429 и result.message_id | confirmed_absent, retryable=true | противоречивый ответ → may_exist |
+| HTTP 200 с незнакомым объектом без ok | confirmed_absent, retryable=false | may_exist |
+| Явный отказ 429 с retry_after=75 или ConnectTimeout | V6 → failed, строгая очередь блокируется. Generic → pending, а backlog считает ambiguous | различать доказанное отсутствие эффекта, ожидание повтора и неопределённость |
+| ReadTimeout после начала передачи или HTTP 503 | may_exist, V6 unknown | сохранить запрет повтора |
+| Явный отказ 403 | failed | устранить доступ, не повторять по таймеру |
+
+**Где исправить.** [Общий транспорт](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/src/video_channel_manager/telegram_transport.py#L52-L140), [generic CLI](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/src/video_channel_manager/telegram_multichannel_cli.py#L328-L394), [применение результата](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/src/video_channel_manager/telegram_multichannel_outcome.py), [цитаты V6](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/scripts/lordchrist_quote_v6_publisher.py#L408-L497).
+
+- Убрать общий перехват ValueError как доказательство отсутствия отправки. Проверки до обращения к провайдеру отделить от вызова адаптера. После входа в отправку только явное доказательство отсутствия эффекта разрешает no-effect. Неизвестное исключение, несогласованные поля, ошибка разбора или проверки ответа оставляют may_exist. Проверять совместимость HTTP-статуса, ok, error_code и отсутствия противоречащего result. Проверить и другие вызовы общей функции.
+- В tests/test_telegram_multichannel_cli.py на валидной fixture с сохранённым intent подменить send_poll_once функцией, которая увеличивает счётчик принятых сообщений и бросает ValueError. Вызвать _send_exact_payload, apply_provider_outcome, перезагрузить ledger и вызвать strict_next_item. После исправления счётчик остаётся 1, запись не переизбирается. Повторить с RuntimeError и настоящим объектом httpx.Response через тестовый транспорт. Проверить также ошибку валидации до вызова со счётчиком 0.
+- Воспроизводимый пример для транспорта — mutation=True, HTTP 200, тело `{"error_code":429,"result":{"message_id":42}}`. Противоречивый ответ не должен разблокировать повтор. Ни один timer, restart или истечение срока не доказывают отсутствие эффекта.
+
+### 2. Сократить блокировку · VCM-QUOTE-ADMISSION и VCM-CHARNOCK-READBACK
+
+[Цитаты](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/.github/workflows/lordchrist-quote-v6-publisher.yml) и [Чарнок](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/.github/workflows/lordchrist-charnock-scheduled-reissue.yml) занимают общую группу на уровне workflow. 12 декабря [цитаты](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48922971982) ждали runner 33 мин 51 с, после чего выяснили, что ещё рано. В следующем наблюдении [Чарнок](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48923910607) имел queued job без runner с 06:38:56 МСК, а [цитаты](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48932702870) с 07:47:55 находились pending без job. Это согласуется с сериализацией. Само по себе не доказывает исчерпание тарифа. Время ожидания runner может превысить timeout-minutes исполняемого job.
+
+- Перенести concurrency с workflow на job, меняющий состояние. Взять [образец QUIZ](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/.github/workflows/lordchrist-quiz-series-04-poster.yml#L52-L145). Пустые, слишком ранние, уже доставленные и штатно выключенные задания завершать до захвата writer. Для простых флагов использовать job.if до выделения runner. Исключить ожидание CI под writer, включая повторную проверку V6 после intent. Сохранить queue: max и cancel-in-progress: false для мутаций.
+- У Чарнока сохранить независимую проверку уже существующей квитанции при запрете новых отправок. MAIN уже различает readback_only и require_approved=not readback_only. Проверить отдельно обе ветви с фиктивным receipt. Не открывать отправку и №13. 14/14 исторических ошибок disabled не означают 14 отказов провайдера.
+- В writer заново получить защищённую ветку, проверить актуальные разрешения, отзыв, лимит канала, digest, дедлайн и отсутствие конфликта. Сериализовать запись намерения, однократное действие и фиксацию исхода. Конфликт записи до отправки → перечитать и пересчитать. После отправки → восстановить исключительно результат. Сохранить запрет force-push.
+- Job-level concurrency всё ещё может ожидать runner уже внутри группы. Измерить это отдельно. Не обещать полного устранения задержки одной перестановкой YAML. Не дробить один общий writer по названиям материалов без доказательства безопасной записи и общих лимитов.
+
+### 3. Восстановление без повторной отправки
+
+[QUIZ](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/.github/workflows/lordchrist-quiz-series-04-poster.yml#L634-L714) и V6 сохраняют intent до последней проверки MAIN. Если она падает, шаг отправки пропущен и исход провайдера может отсутствовать.
+
+- Вынести длительные проверки до intent. При штатном отказе финальной проверки сформировать связанный с intent исход not_dispatched только если эта попытка доказуемо не вошла в отправку. Сверить ID, attempt, payload, актуальное состояние и отсутствие другого владельца. При аварийном завершении без доказательств — сверка, без автоматического сброса.
+- Для verified и сбоя push использовать уже сохранённый outcome и существующий reconcile-outcome без POST. Проверить устойчивость к недоступности архива и истечению 30 суток. Отсутствие артефакта не подтверждает отсутствие публикации.
+- Для доказанно временного no-effect после шага 1 сохранить код причины, разрешённое время следующей попытки и ограниченный счётчик в существующей истории попыток. Generic теряет retry_after_seconds при построении outcome, V6 игнорирует retryable. Предложение для пилота — максимум две дополнительные попытки при последующих разрешённых запусках, с учётом Retry-After, дедлайна и повторной проверки полномочий. Не спать под writer. Истёкшее разрешение не продлевать.
+- В [backlog](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/scripts/lordchrist_telegraph_backlog.py#L236-L320) различать валидный pending с not_dispatched/confirmed_absent и противоречивую запись. Сохранять строгость #1235 для pristine pending/impossible. Проверять доказательства попытки и отсутствие идентификаторов отправленного сообщения. Windows Test-Pristine не ослаблять. Он сознательно исключает повторные попытки.
+- Сохранить порядок зависимой серии. Для независимых материалов разрешать обход только при явно утверждённой политике, доказанной независимости и соблюдении лимитов канала. Не снимать межпоточный guard глобально. Для wave_engine проверить границы плана, так как terminal outcome останавливает последующие операции внутри одного плана. Не объединять независимые проекты в один атомарный пакет.
+
+### 4. Отделить production от несвязанных изменений · VCM-SCHEDULE-DELIVERY
+
+8 декабря [первая попытка CI](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48010191359/job/147293941389) упала на Install Pester 5.7.1. На этом SHA пять запусков Telegram не дождались допуска. [Пример](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48086167771). Это не пять доказанных пропусков. Фильтр [quality gate](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/src/video_channel_manager/telegram_github_quality_gate.py) проверяет текущий MAIN и исторически успешный run на этом SHA. Он сам по себе не является механизмом отзыва.
+
+1. Минимальный шаг — устранить повторное скачивание нестабильных зависимостей без контроля, проверять фиксированную версию и целостность Pester, ограниченно повторять только установку. Сохранить реальные тесты. Замерять отдельно очередь CI и длительность тестов.
+2. На одном направлении в режиме чтения сравнить действующий gate и решение по последней сертифицированной версии. Взять существующий реестр исполнителей, проверить полноту состава зависимостей, workflow, lock-файлы, actions и правила допуска. Не использовать произвольный последний зелёный коммит. Не доверять изменённому workflow при выдаче секретов.
+3. Разрешать старый SHA только при доказанной совместимости схем, релиза, текущих прав и неизменности доверенного механизма запуска. Сверять актуальные HOLD, отзыв, профиль, payload и target непосредственно перед отправкой. Если политика недоступна, остановить затронутое направление. При изменении критичного компонента без совместимого разрешённого исполнителя — отказ. Проверить, что отзыв блокирует и устаревшие queued runs. Отдельно проверить deployment workflow SHA и executor SHA в provenance.
+4. Переключение только после наблюдения решений без отправок и ревью MAX. Откат — вернуть строгий gate для новых попыток, не переписывать ledger и не воспроизводить старый intent.
+
+### 5. Закрыть потерянные слоты · VCM-SLOT-DEADMAN
+
+1–11 декабря МСК, по времени создания GitHub, 134 scheduled runs, 110 success, 24 failure. Из ошибок 14 disabled, 9 без актуального CI, 1 смена MAIN. По ledger отдельно 10 автоматических цитат и 4/6 наступивших квизов. Пропущены [1 декабря](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/46703843619) и [11 декабря](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48826094758). В обоих окнах 10:00–16:00 UTC в репозитории создано ноль scheduled runs. Всех событий 1 декабря было 57, 11 декабря — 0. На 11 декабря запуск создан в 19:32 МСК, затем успешно оформил skip. Увеличение timeout и исправление CI не вернут этот слот.
+
+- В существующем отчёте сопоставить ожидаемые разрешённые слоты с квитанциями по release, ID и времени. Для квизов брать даты из runtime, для цитат — из расписания и действующих разрешений. Использовать время последней успешной проверки и смотреть назад через пропущенные дни. Не полагаться на попадание самого отчёта в конкретную минуту.
+- Показывать последний прогресс, возраст, конкретную причину, допустимое действие и ссылку на run. Разделить отсутствие запуска, ожидание runner, ожидание writer, CI, HOLD, отказ до отправки, неизвестный исход, просрочку и подтверждение. Привязка cron к run без явных данных остаётся оценкой.
+- Датированные материалы по истечении — зафиксированный пропуск и решение редактора. Самостоятельные материалы — следующий разрешённый слот только при наличии такой политики. Серии — перенос с сохранением порядка только в рамках полномочий. Старые skipped не переписывать. При отсутствии Actions нет независимого немедленного сигнала, восстановление видимости возможно при первом следующем запуске. Windows-резерв остаётся опциональным и зависит от Actions.
+
+### 6. Приёмка для MAX и независимой проверки ASTRO
+
+Проверять на фиктивных адаптерах, двух направлениях A/B и копии состояния. Номера соответствуют заданию владельца. Это план полного прогона.
+
+| № | Сбой | Обязательное наблюдение |
+|---|---|---|
+| 1, 2 | Зависание A, долгая очередь runner | B с независимым состоянием завершается при наличии runner. Ожидание admission A не удерживает writer. Для общей ветки соблюдена сериализация, возраст виден |
+| 3, 7, 8 | Падение адаптера, 403, 429, ConnectTimeout, ReadTimeout, 503 | B работает. Пауза ограничена областью прав. Повтор только после доказанного отсутствия эффекта и допустимого срока |
+| 4, 5 | Красный посторонний PR, новый MAIN, отзыв версии | Несвязанный PR не лишает допуска. Совместимая версия работает. Отзыв и несовместимость запрещают отправку даже старому запуску |
+| 6, 10 | Одновременные слоты, два запуска одного ID, конфликт push | По одному подтверждённому эффекту на разрешённый ID. Нет потери чужой записи или превышения лимита |
+| 9 | Нет события до закрытия окна | Следующий запуск показывает пропуск. Запрещённого backfill нет |
+| 11, 12 | Ответ потерян после приёма, остановка до/после intent, после POST и до push | Число принятых сообщений не растёт при рестарте. При подтверждении восстановлена точная запись, иначе удерживается неопределённость |
+| 13 | Баг исправлен | Точечное возобновление после повторной проверки полномочий, без пересоздания очереди |
+| 14, 15 | ПК и агенты недоступны | Только штатное облачное расписание и разрешённые записи. Для production отдельно подтвердить источник, отсутствие ручного участия и публичный результат |
+| 16 | Квота исчерпана | Облачная работа прекращается, исходные задания сохранены. После восстановления весь интервал попадает в отчёт, повторов вслепую нет |
+| 17 | Отключено A | Новых отправок A нет, сверка старых квитанций доступна, B работает |
+
+**Эксплуатационное доказательство.** Сопоставлять одинаковые окна до и после. Для каждого направления показывать наступившие разрешённые слоты, доставленные вовремя, поздние, пропущенные, неизвестные и дубли. Отдельно основания исключений, provider receipt и независимая публичная проверка. Измерять p50/p95 задержек при достаточной выборке, минуты runner на доставку, количество пустых writer jobs. Для двух оставшихся дат S04 показывать абсолютные числа. Любой подтверждённый дубль, отправка при отзыве или потеря чужого состояния прекращает расширение пилота. Новые расходы не разрешены, фактический доступный лимит и влияние соседних репозиториев не подтверждены.
+
+## W03 · Результат для читателя и сокращение проверок
+
+**Граница доказательства.** Публичный виджет №1652 вернул HTTP 403 в доступном браузере. Визуальный результат в клиенте и видимость обложек не подтверждены. По [защищённым отправкам](https://github.com/FedorMilovanov/video-channel-manager/tree/fcd63d8a6ebfb2bcae5510c7653f34b7d5e2cdb4/content/telegram/lordchrist) и штатному рендереру:
+
+- №1635, 1638, 1640, 1642, 1643, 1645, 1647, 1648, 1651, 1652 — у 10/10 совпали текст, версия payload и целевой канал с сохранённой отправкой. В воспроизведённом HTML каждой один жирный фрагмент и два курсивных, включая автора. Перед автором в этих версиях один LF, перед хэштегами два. Историю не переписывать. У 7/7 следующих V6 уже два LF перед автором, сохранены выделения, не обнаружены двойные обычные пробелы, хвостовые пробелы перед LF или тройные LF.
+- Квизы №1639, 1641, 1646, 1649 — в 4/4 архивных outcome совпали канал, message_id, intent и digest соответствующего runtime. Это не проверка клиентского показа объяснения после голосования.
+
+**MOVE / REMOVE.** [V6 prepare и send](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/scripts/lordchrist_quote_v6_publisher.py#L373-L421) оба вызывают [semantic gate](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/scripts/lordchrist_quote_v6_semantic_gate.py#L82-L157). Все 18 записей активации используют owner publish-first. На семи оставшихся материалах два вызова штатной функции с локальными копиями ответов GitHub дали 28 обращений к адаптеру для двух уникальных URL — PR #1148 и комментария 7287596085. Это 4 GET на успешный путь одной цитаты. Вторая пара идёт уже после сохранённого intent. Вновь проверяются происхождение, rights_clearance и минимальная длина четырёх редакторских пояснений. Повторной независимой рецензии для этой группы нет. Доказана внешняя зависимость, частота фактических отказов из-за неё не установлена.
+
+Обрабатывать смысл, источник, права и исторический PR при принятии конкретной версии один раз. В существующей активации связать принятую версию с итоговым payload. Сейчас перед удалением сетевой проверки нужно явным образом сохранить возможность актуального отзыва. Не считать недоступность GitHub разрешением. Затем убрать повторное чтение исторического обсуждения из prepare/send. При изменении содержания переоткрывать только изменённый материал. Согласовать [локальные инструкции](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/content/telegram/lordchrist/AGENTS.md) и описание semantic gate с разделением подготовки и исполнения. Правила ручного копирования Android не переносить в API.
+
+**MERGE / SCOPE.** [Чарнок, календарь V3](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/content/telegram/lordchrist/telegraph-v1/charnock/charnock-recovery-calendar-v3-20261124.json) содержит семь release_approval=null. На 12 декабря прошли пять дат, среди них отдельный HOLD №13. Остаются №08 15 декабря и №10 18 декабря. №09 исключён. [Код](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/src/video_channel_manager/lordchrist_charnock_reschedule.py#L164-L285) привязывает исполнение к SHA всего календаря, включая approvals, а локальную идентичность слота формирует без release_approval. Изменение одного согласования меняет общий SHA. Проверка двух receipt в require_v3_release сводится к непустым строкам. Их отсутствие не доказывает отсутствия прав, а заполнение не заменяет содержательную приёмку. Действующий запрет запуска сохраняется.
+
+При подготовке связать принятое содержание, обложку и анонс с существующей версией материала. Отделить календарную дату от решения о содержании. Перенос в разрешённых границах меняет слот, сохраняя исходную идентичность материала и защиту от повторного выпуска. Удалять двойное требование доказательств только после сопоставления с фактически принятыми решениями. Не присваивать автоматически разрешение оставшимся статьям. Согласовать старый runbook 12:00 и актуальный V3 12:05–13:59. Оставить самостоятельную сверку уже отправленного, даже когда отправка выключена.
+
+**KEEP / SIMPLIFY.** [Проверка Чарнока](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/src/video_channel_manager/lordchrist_charnock_reschedule.py#L1058-L1098) проверяет ID, канал и ссылку. В изоляции штатные _PublicWidgetEvidence + _prove_new_public_post приняли виджет с единственной буквой X и верным URL вместо анонса. Неверный URL отклонён. Это пробел проверки, не доказательство порчи живой публикации. Использовать уже полученный result и принятый текст для сравнения текста и разметки, включая диапазон ссылки и её адрес. Переиспользовать действующую проверку выделений с учётом того, что formatting_entities_match обрабатывает лишь bold, italic и blockquote. Не добавлять ещё один сетевой барьер. Подтверждённый message_id сохранять даже при расхождении. Исправлять существующий пост в разрешённых границах, без второго POST публикации. Отдельно проверять фактическое превью/медиа там, где они требуются, по доступному readback. При недоступности виджета не считать вложение потерянным и не отправлять повторно.
+
+**Наблюдаемое ожидание.** [Чарнок](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48923910607) получил job в 06:38:56 МСК, runner в 07:58:27, завершился в 07:58:40 с disabled. [Цитаты](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48932702870) созданы 07:47:55, job появился 07:58:41. Сначала проверять режим до runner и общего writer. Это 10 мин 46 с до создания job цитат, без доказанной потери публикации — окно ещё не открылось.
+
+**Приёмка исполнителями.** Повторить один принятый материал при недоступном архивном PR и актуальном разрешении, перенос одного слота без повторной приёмки обложки, HOLD №13 рядом с независимым разрешённым материалом, отзыв после постановки, ответ с потерянным жирным/курсивом, обрезанным абзацем, перемещённой ссылкой или пропавшей подписью. Критерии — остальные разрешённые записи выходят, отзыв соблюдён, каждое принятое сообщение сохраняет свой ID, дефект оформления не создаёт дубля. В production отдельно показать реальный пост, время, канал и соответствие принятому виду, включая вложение.
+
+## Передача и оставшиеся исследования
+
+При проверке актуальности начинать с [#997](https://github.com/FedorMilovanov/video-channel-manager/issues/997), [#1009](https://github.com/FedorMilovanov/video-channel-manager/issues/1009), владельцев активных PR #1200, #1236 и #1238, свежего MAIN и состояния. Два отчёта включены в этот файл с уточнениями по дате. [Обсуждение W02](https://github.com/FedorMilovanov/AuditRepo/pull/729#issuecomment-7644864030) и [W03](https://github.com/FedorMilovanov/AuditRepo/pull/729#issuecomment-7645046534) оставлены для истории. Решения по закрытым строкам находятся в [журнале](../verified/CLOSURE_LEDGER.md). Не считать этот отчёт назначением второго интегратора.
+
+Для Milovi, Сводки, Shorts, VK, YouTube, Instagram и RUTUBE получить по одному разрешённому примеру каждого действующего пути, установить источник события, зависимость от локального устройства, общий ресурс, подтверждение результата и способ восстановления. В 47 YAML не найден отдельный издатель RUTUBE. У YouTube проверен шаблон однократной записи с повтором GET при локализации. Сквозная автономность этих направлений не доказана. Не переносить выводы Telegram автоматически.
+
+## Воспроизведение P0 без провайдера
+
+Python 3.12, pydantic 2 и httpx. Запускать только в проверенной копии VCM 2da4952af8a6bb0b88e62da7e2395ba49734f61f из корня. Номера строк относятся только к этому SHA. Код извлекает определения из локального исходника, адаптер и обязательные предусловия заменены тестовыми функциями. Никаких токенов, HTTP или записи реального состояния. Не запускать против произвольного дерева. Для исправленной версии перенести сценарий в штатные тесты из §1.
+
+```python
+from __future__ import annotations
+from datetime import datetime, UTC
+from pathlib import Path
+from types import SimpleNamespace as N
+from typing import Any, Literal
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+from html.parser import HTMLParser
+import re, httpx, time
+
+def fragment(name, start, end):
+    lines = Path("src/video_channel_manager/" + name + ".py").read_text().splitlines()
+    exec(compile("\n".join(lines[start-1:end]), name, "exec"), globals())
+
+fragment("telegram_transport",31,140)
+fragment("telegram_multichannel_state",21,100)
+fragment("telegram_multichannel_state",607,617)
+GenericSendReceipt = Any
+fragment("telegram_multichannel_outcome",16,104)
+fragment("telegram_multichannel_cli",291,406)
+require_execution_not_held = _require_runtime_profile = _require_release_target = lambda *a: None
+verify_persisted_intent = _token = _configured_max_publication_lag_minutes = lambda *a: None
+GenericMessagePayload, GenericPollPayload = str, int
+verify_dispatch_against_release = lambda *a: N(payload=1)
+calls = []
+def send_poll_once(*a, **kw):
+    calls.append("accepted")
+    raise err("synthetic after effect")
+for err in (ValueError, RuntimeError):
+    pid, sha = "example", "sha256:" + "a"*64
+    e = N(target=None, publication_id=pid, provider_payload_sha256=sha, intent_id="i"*16)
+    row = GenericLedgerEntry(publication_id=pid, provider_payload_sha256=sha)
+    row.intent_id, row.state, row.provider_effect = e.intent_id, "dispatching", "may_exist"
+    led = N(entries={pid:row})
+    out = _send_exact_payload(None,None,led,e)
+    print(err.__name__, calls[-1], out.provider_effect, out.retryable)
+    if out.retryable:
+        apply_provider_outcome(led,e,out)
+        print(row.state,strict_next_item(N(items=[e]),led)[1])
+class Fake:
+    def post(self,*a,**kw):
+        return httpx.Response(200,json={"error_code":429,"result":{"message_id":42}})
+try:
+    _api_call(Fake(),api_base="https://invalid.invalid",token="fixture",method="sendMessage",mutation=True,payload={})
+except TelegramApiError as e:
+    print("conflict",e.provider_effect,e.retryable)
+```
+
+Получено при контрольном прогоне 12 декабря
+
+```text
+ValueError accepted not_dispatched True
+pending next pending publication
+RuntimeError accepted may_exist False
+conflict confirmed_absent True
+```

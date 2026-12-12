@@ -1,5 +1,7 @@
 # VCM publication-delivery audit — Wave 2
 
+> Historical 10 December snapshot. [Current ASTRO verification, implementation and acceptance](2026-12-12-astro-delivery.md) · [Current MASTER](../verified/MASTER_BUG_MATRIX.md)
+
 **Date:** 2026-12-10  
 **Product repository:** [FedorMilovanov/video-channel-manager](https://github.com/FedorMilovanov/video-channel-manager)  
 **Canonical evidence surface:** [Issue #997](https://github.com/FedorMilovanov/video-channel-manager/issues/997)  

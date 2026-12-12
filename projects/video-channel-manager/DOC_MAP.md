@@ -1,5 +1,7 @@
 # DOC MAP — video-channel-manager
 
+**Start here** · [Current MASTER](verified/MASTER_BUG_MATRIX.md) · [ASTRO findings, evidence and acceptance](verification/2026-12-12-astro-delivery.md) · [Earlier delivery evidence](verification/2026-12-10-publication-delivery-wave2.md) · [Outcomes](verified/CLOSURE_LEDGER.md)
+
 | Fact | Owner |
 |---|---|
 | Current code, branches, CI, deploy | source repository `FedorMilovanov/video-channel-manager` |

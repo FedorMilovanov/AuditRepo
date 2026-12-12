@@ -1,0 +1,43 @@
+RECEIPT — independent cross-check of AuditRepo PR #734 (G09 COORDINATOR strategy
+intake, branch docs/gb-spatial-atlas-quality-first-20261210), 2026-12-10.
+Method: direct file reads at Product main 850a1ca4 + GitHub API. Read-only.
+
+Claims checked (SPATIAL_ATLAS_STRATEGY.md §3 and §5):
+
+1. "relations.json has27 authored entries"
+   data/relations.json => {schemaVersion, relations:[27]}
+   kinds: methodological-context9, recommended-next5, part-of4, expands3,
+          same-topic3, contrasts2, historical-context1
+   => CONFIRMED (27/27)
+
+2. "links-graph.json21 nodes /87 edges"
+   data/links-graph.json => nodes21, edges87
+   => CONFIRMED (21/87 exact)
+
+3. "Current MapEngine ~4042 lines at source anchor"
+   karty/_engine/blob 213fe2b7… => wc -l =4041 newlines (4042 lines if the last
+   line has no trailing newline). => CONFIRMED within rounding; the "~" is honest.
+
+4. "Historical W45 SHA51476ba1… was reachable via former branch head716560175…
+   before squash. … designated branch disappeared; retained-ref ancestry must be
+   independently verified or restored by authorized integrator."
+   => PARTLY SUPERSEDED by facts the intake did not carry:
+     - PR #2519 was MERGED at 2026-12-10T08:57:15Z by the owner as squash
+       87d00bc9 (the intake's own Product anchor), before the intake PR was
+       updated (10:09Z); the branch ref is now HTTP404 (normal post-squash).
+     - Both objects still resolve by exact SHA (evidence/product-state file),
+       and51476ba1 is an ancestor of716560175 (compare status=behind, ahead=0).
+     => The remaining blocker is OWNER DESIGNATION of the successor G09 writer /
+        working PR, not object loss or unverifiable ancestry. The ancestry half
+        of the blocker is now independently verified and can be closed by
+        SYSTEM MAX with this receipt; do NOT recreate the deleted branch.
+
+5. "ELK.js — candidate for complex L2 hierarchical layout, preferably
+   precomputed. Compare actual family fixtures against Dagre."
+   => PERFORMED in this package (bench/): real fixtures, five input orders per
+      engine, instrument self-test. Result contradicts an adoption at current
+      scale and supports a build-time/precomputed ELK only if/when the corpus
+      expands — see REPORT.md §2.
+
+Not checked (out of scope / not claimed): RISMER geometry comments, full
+113-route inventory, browser state of any route.
