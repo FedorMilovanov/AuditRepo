@@ -1,3 +1,4 @@
+from originals import plates
 from pathlib import Path as P
 import json,re,base64,io,math,hashlib
 import numpy as np
@@ -85,4 +86,4 @@ from profiles import sections
 from museum import exhibits
 from typefaces import css
 pairs,transects=sections(r,reg)
-P('Abraham.html').write_text(read('template.html').replace('@@READING',''.join('<li>'+s['t']+' · '+s['r']+'</li>' for s in r['stages'])).replace('@@LOOKUP',read('lookup.js')).replace('@@PROFILE',read('profile.js')+'\n'+read('duet.js').replace('@@TRANSECTS',js(transects))).replace('@@PAIRS',js(pairs)).replace('@@STYLE',css()+read('atlas.css')+read('museum.css')+read('duet.css')).replace('@@MUSEUM',(read('library.js')+'\n'+read('museum.js')).replace('@@ITEMS',js(exhibits(r)))).replace('@@SHELL',read('atlas.js')+'\n'+read('versions.js')).replace('@@JOURNEY',read('journey.js')+'\n'+read('frieze.js')).replace('@@ENGINE',eng) .replace('@@CORPUS',js(json.loads(subprocess.check_output(['node','corpus.mjs'])))).replace('@@DATA',js(r)).replace('@@SVG',js(svg)).replace('@@IMG',js(imgs)).replace('@@LOCAL',js(local)))
+P('Abraham.html').write_text(read('template.html').replace('@@READING',''.join('<li>'+s['t']+' · '+s['r']+'</li>' for s in r['stages'])).replace('@@LOOKUP',read('lookup.js')).replace('@@PROFILE',read('profile.js')+'\n'+read('duet.js').replace('@@TRANSECTS',js(transects))).replace('@@PAIRS',js(pairs)).replace('@@STYLE',css()+read('atlas.css')+read('museum.css')+read('duet.css')+read('folio.css')).replace('@@MUSEUM',(read('folio.js').replace('@@ORIGINALS',js(plates()))+'\n'+read('library.js')+'\n'+read('museum.js')).replace('@@ITEMS',js(exhibits(r)))).replace('@@SHELL',read('atlas.js')+'\n'+read('versions.js')).replace('@@JOURNEY',read('journey.js')+'\n'+read('frieze.js')).replace('@@ENGINE',eng) .replace('@@CORPUS',js(json.loads(subprocess.check_output(['node','corpus.mjs'])))).replace('@@DATA',js(r)).replace('@@SVG',js(svg)).replace('@@IMG',js(imgs)).replace('@@LOCAL',js(local)))

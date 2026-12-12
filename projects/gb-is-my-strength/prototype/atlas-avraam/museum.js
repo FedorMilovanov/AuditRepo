@@ -6,6 +6,7 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
  dialog.innerHTML='<header><button id="shelf">‹ Все сюжеты</button><button id="dismiss" aria-label="Закрыть музей">×</button></header><div id="readingPane"></div>'
  document.body.append(dialog)
  const pane=get('readingPane')
+ const photos=createAlbum()
  const keys=[...new Set(items.map(x=>x.group))]
  const enabled=new Set(keys)
  const layer=document.createElement('div')
@@ -104,6 +105,7 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
  function shelf(){
   get('shelf').hidden=true
   pane.innerHTML='<h2 id="galleryTitle" tabindex="-1">Музей на карте</h2><p>Десять сюжетов разных эпох. Рисунки условны и показаны вне масштаба. В досье города рисунок открывает музейный очерк. Выключите миниатюры, чтобы оставить города и подписи.</p><div id="filters"></div><button id="archiveLink">Архив исследований　·　40 источников →</button><div id="cabinet"></div>'
+  photos(pane)
   get('archiveLink').onclick=()=>research()
   const filters=get('filters')
   function choice(name,on,change){
@@ -136,6 +138,7 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
    const link=document.createElement('button');link.textContent='Исследования'
    link.onclick=()=>research(it.id);get('forward').before(link)
   }
+  photos(pane.querySelector('.plate'),it.id)
   get('backward').onclick=()=>inspect((i+items.length-1)%items.length)
   get('forward').onclick=()=>inspect((i+1)%items.length)
   const marker=main.querySelector('#me-markers [data-place-id="'+it.id+'"]')
@@ -157,7 +160,9 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
  }
  // The dossier owns the selected illustration while the canvas is inert.
  main.addEventListener('atlas:tab',({detail:{tab,id,content}})=>{
-  if(tab!=='story'||clean||!illustrations)return
+  if(tab!=='story'||clean)return
+  photos(content,id)
+  if(!illustrations)return
   const i=items.findIndex(it=>it.id===id&&enabled.has(it.group))
   if(i<0)return
   const it=items[i],button=document.createElement('button')
