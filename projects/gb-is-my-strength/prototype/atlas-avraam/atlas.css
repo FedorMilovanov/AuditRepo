@@ -1,0 +1,89 @@
+#rail{display:none}
+body{background:#f9f5e9;color:#203e40}
+nav button,nav select{border:1px solid #d5cbb7;border-radius:6px;background:#fffdf6;font-size:14px;color:#294043;padding:0 12px}
+#begin{background:#16474b;color:#fff9e8;border-color:#16474b}
+#begin:hover,#sequence:hover{background:#a44d30;color:white}
+#stage .me-header .me-story-chip{font:13px Arial,sans-serif}
+#stage .me-story-chip--active{background:#154347!important;color:#fff5e0!important;border-color:#164448!important}
+#stage .me-canvas{background:#e5ddcb}
+#stage .me-header .me-stories{gap:4px}
+#stage .me-place-label{font:600 15px Georgia,serif;letter-spacing:.01em}
+#stage .me-marker-dot{fill:#953919!important}
+#stage .me-place-label-bg{fill:#fff9e8!important;stroke:#e1cda8!important;stroke-width:.7;opacity:.94!important}
+#stage .me-place-label-leader{stroke:#5a3626}
+#stage #modern-hydrography path{stroke-width:.88px;stroke-opacity:.66}
+#stage #modern-hydrography .artery{stroke-width:1.75px;stroke-opacity:.92}
+#stage #modern-hydrography .stream{stroke-width:.65px;stroke-opacity:.48}
+#stage [data-zoom-bucket=overview] .stream{display:none}
+#stage .geo{font-family:Georgia,serif}
+#stage .geo:is(.g1,.g17,.g18,.g19,.g20,.g21){font-style:italic;fill:#12374e;stroke:#f3e8cd;stroke-width:1.7px}
+body:is([data-art=D],[data-art=E]) #stage .geo:is(.g1,.g20,.g21){fill:#fff7d9;stroke:#174961;stroke-width:2.9px}
+body[data-art=D] #graticule{display:none}
+body[data-art=E] #stage .me-place-label{font-style:italic;color:#4e2a12}
+#stage [data-zoom-bucket=overview] :is(.g14,.g15,.g16,.g17,.g18,.g19,.g24){display:none}
+#stage [data-zoom-bucket=region] :is(.g17,.g18,.g19){font-size:10px}
+#stage [data-zoom-bucket=detail] .geo{font-size:6.5px}
+#stage [data-zoom-bucket=detail] .geo:is(.g17,.g18,.g19){font-size:5.5px}
+#stage .me-layers__summary{font-family:Arial,sans-serif;font-size:11px}
+#stage .me-search{font:14px Arial,sans-serif}
+footer{padding:9px 14px;font-size:12px}
+#stage .me-toast{background:#194346;color:white}
+#stage .me-header .me-stories{scroll-padding-inline:10px}
+#stage .me-header .me-story-chip{border-radius:8px}
+#stage .me-zoom{box-shadow:0 2px 12px #4031121c;border-radius:20px}
+@media screen and (min-width:1160px) and (min-height:730px){
+ body{grid-template-columns:clamp(236px,20vw,300px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+ body:has(#journey:not([hidden])){grid-template-rows:auto minmax(0,1fr) auto auto}
+ nav,#stage,#journey{grid-column:2}
+ nav{padding:12px 16px;justify-content:flex-end;background:#f8f3e8;gap:10px}
+ nav strong{display:none}
+ nav #artwork{margin-right:auto}
+ #stage{grid-row:2}
+ #rail{display:flex;flex-direction:column;grid-column:1;grid-row:1/-2;background:#123d40;color:#f5edda;padding:clamp(20px,2.1vw,36px);overflow-y:auto}
+ #rail .book{color:#e1be80;font:600 11px Arial;letter-spacing:.12em}
+ #rail h1{font:normal clamp(38px,3.55vw,60px)/1.01 Georgia;margin:20px 0 12px;letter-spacing:-.03em}
+ #rail p{font:italic 16px/1.45 Georgia;margin:0 0 22px;color:#d0dcd2}
+ #chapters button{display:flex;align-items:center;text-align:left;width:100%;border:0;border-top:1px solid #ffffff25;border-radius:0;padding:clamp(9px,1.3vh,17px) 2px;font:16px Georgia;gap:8px}
+ #chapters button span:first-child{width:28px;color:#edc583;font:14px Georgia}
+ #chapters small{display:block;color:#b1ccbf;font:12px Arial;margin-top:5px}
+ #chapters button:hover,#chapters [aria-current=true]{background:#ffffff13;color:#ffdd99}
+ .railEnd{margin-top:auto;padding-top:20px;font:12px Arial;color:#bfcec6}
+ #ruler{height:30px;display:flex;gap:10px;align-items:center;color:#fff3d4}
+ #ruler i{border:solid #ebca8b;border-width:0 1px 2px;height:7px;background:linear-gradient(to right,transparent 49%,#ebca8b 49% 51%,transparent 51%)}
+ footer{grid-column:1/-1}
+ #stage .me-header{padding:12px}
+ #stage .me-header .me-stories{width:auto}
+}
+@media screen and (min-width:1160px) and (max-height:840px){
+ #rail{padding:18px 22px}#chapters button{padding:7px 2px}#rail h1{font-size:38px;margin:12px 0}#rail p{margin-bottom:12px}
+}
+@media(max-width:1159px){nav strong{font-size:20px}nav button,nav select{padding:0 6px;font-size:13px}}
+@media(max-width:960px){
+ nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:5px}
+ nav strong{display:none}
+ nav select,nav button{min-width:0;grid-column:span 2;font-size:13px;width:100%;padding:0 3px}
+ nav #area,nav #sites{grid-column:span 3;grid-row:2}
+ nav #begin{grid-row:1;grid-column:5/7}
+ #stage .me-place-label{font-size:13px}
+ footer{font-size:11px;padding:6px;gap:4px}
+}
+@media(max-height:480px) and (orientation:landscape){nav{display:flex}nav>*{flex:1}footer{font-size:10px;padding:3px}}
+@media print{#rail,#begin{display:none!important}}
+#cross{width:min(670px,96vw);padding:clamp(12px,3vw,26px)}
+#cross .pair{display:grid;grid-template-columns:1fr 44px 1fr;gap:6px}
+#cross select{width:100%;min-width:0;padding:4px}
+#cross svg{display:block;width:100%;height:199px}
+#cross h2{margin:5px 0 16px}
+#cross h3{margin:18px 0 5px}
+#cross input{width:100%;accent-color:#1a5554}
+#cross output{display:block;background:#e3eae2;padding:8px;font-size:14px}
+#cross p{font-size:13px}
+#stage #modern-hydrography .artery{stroke-width:1.55px}
+body:is([data-art=D],[data-art=E]) #stage .me-place-label-bg{fill:transparent!important;stroke:none!important}
+body:is([data-art=D],[data-art=E]) #stage .me-place-label{paint-order:stroke;stroke:#fff4d9;stroke-width:3.3px;stroke-linejoin:round;fill:#282319!important}
+body:is([data-art=D],[data-art=E]) #stage .geo:is(.g1,.g20,.g21){stroke-width:1.3px}
+#stage .geo:is(.g8,.g9,.g10,.g17,.g18,.g19){stroke:#fff3d4;stroke-width:2px;fill:#134b60}
+@media(min-width:961px) and (max-width:1159px){nav strong{display:none}}
+@media(max-width:960px){nav #area,nav #sites,nav #profile{grid-column:span 2;grid-row:2}}
+@media(max-width:560px){#stage [data-zoom-bucket=region] .geo:is(.g17,.g18,.g19){font-size:9px}#stage .geo.g7{font-size:11px}}
+@media print{#cross:not([open]){display:none}}

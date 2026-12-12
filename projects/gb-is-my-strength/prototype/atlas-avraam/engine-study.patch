@@ -1,0 +1,130 @@
+--- a/karty/_engine/map-engine.js
++++ b/karty/_engine/map-engine.js
+@@ -2277,6 +2277,8 @@
+         }
+       };
+       const items=[];
++      markersG.querySelectorAll('.study-callout').forEach(l=>l.remove());
++      markersG.querySelectorAll('.me-place-label,.me-place-label-bg').forEach(el=>el.removeAttribute('transform'));
+       markersG.querySelectorAll('g[data-place-id] .me-place-label').forEach(label=>{
+         const g=label.closest('g[data-place-id]');
+         if(!g)return;
+@@ -2351,10 +2353,15 @@
+       placeable.forEach(item=>{item.area=boxOf(item).width*boxOf(item).height});
+       placeable.sort((a,b)=>a.isActive-b.isActive||a.rank-b.rank||b.area-a.area);
+       const accepted=[];
++      const leaders=[];
++      function cross(a,b,c){return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x)}
++      function intersect(a,b,c,d){return cross(a,b,c)*cross(a,b,d)<0&&cross(c,d,a)*cross(c,d,b)<0}
++      const pins=[...container.querySelectorAll('#me-markers .me-marker-dot,#me-waypoints circle')].filter(el=>!el.closest('[data-me-layer-hidden="1"]')).map(el=>el.getBoundingClientRect()).filter(b=>b.width>0);
++      
+       let hidden=0;
+       let anchorKept=0;
+       for(const item of placeable){
+-        const collides=(box)=>accepted.some(o=>Math.min(o.right,box.right)-Math.max(o.left,box.left)>-GAP&&Math.min(o.bottom,box.bottom)-Math.max(o.top,box.top)>-GAP);
++        const collides=(box)=>pins.some(o=>box.right>o.left-1&&box.left<o.right+1&&box.bottom>o.top-1&&box.top<o.bottom+1)||accepted.some(o=>Math.min(o.right,box.right)-Math.max(o.left,box.left)>-GAP&&Math.min(o.bottom,box.bottom)-Math.max(o.top,box.top)>-GAP);
+         let box=boxOf(item);
+         if(fits(box)&&!collides(box)){
+           accepted.push(box);
+@@ -2378,6 +2385,38 @@
+         // none), because a nameless focus marker breaks the story-hierarchy
+         // contract of scripts/avraam-reference-baseline.mjs. The frame still takes
+         // its slot so that a lower tier cannot paint over the anchor.
++        if(item.g.hasAttribute('data-place-id')&&!item.leader){
++          const pin=item.g.querySelector('.me-marker-dot').getBoundingClientRect();
++          const x=pin.left+pin.width/2,y=pin.top+pin.height/2;
++          const matrix=item.g.getScreenCTM();
++          if(matrix&&x>=rect.left&&x<=rect.right&&y>=rect.top&&y<=rect.bottom){
++            let found=false;
++            for(const dy of [-20,20,-40,40,-60,60]){
++              for(const side of [1,-1]){
++                const left=side===1?x+14:x-14-box.width;
++                const top=y+dy-box.height/2;
++                const trial={left,top,right:left+box.width,bottom:top+box.height};
++                if(!fits(trial)||collides(trial))continue;
++                const origin={x,y},tip={x:x+14*side,y:y+dy};
++                if(leaders.some(([a,b])=>intersect(a,b,origin,tip)))continue;
++                leaders.push([origin,tip]);
++                const shift='translate('+((left-box.left)/matrix.a)+' '+((top-box.top)/matrix.d)+')';
++                item.label.setAttribute('transform',shift);
++                item.bg?.setAttribute('transform',shift);
++                const line=document.createElementNS('http://www.w3.org/2000/svg','line');
++                line.setAttribute('class','me-place-label-part study-callout');
++                line.setAttribute('x2',14*side/matrix.a);
++                line.setAttribute('y2',dy/matrix.d);
++                line.setAttribute('stroke','#614832');line.setAttribute('stroke-width','1.15');
++                line.setAttribute('pointer-events','none');
++                item.g.prepend(line);
++                accepted.push(trial);found=true;break;
++              }
++              if(found)break;
++            }
++            if(found)continue;
++          }
++        }
+         if(item.rank===0||item.isActive===0){
+           accepted.push(box);
+           anchorKept+=1;
+@@ -2567,6 +2606,7 @@
+       });
+       stagePaths.forEach((places,i)=>{
+         const stage=route.stages?.[i]||{};
++        if(stage.geometryPending===true)return;
+         const authored=normalizeAuthoredStagePaths(stage);
+         const specs=authored.length
+           ?authored
+@@ -2623,7 +2663,7 @@
+       });
+       // Dashed connection lines between waypoints
+       const wps = route.verified_waypoints||[];
+-      if (wps.length >= 2) {
++      if (route.meta.connectWaypoints!==false && wps.length >= 2) {
+         const wpD = wps.map((wp,j) => `${j===0?'M':'L'}${wp.x},${wp.y}`).join(' ');
+         const wpLine = document.createElementNS('http://www.w3.org/2000/svg','path');
+         wpLine.setAttribute('d', wpD);
+@@ -2800,7 +2840,7 @@
+         if(!hasRenderablePoint(place))return;
+         const inStory=visIds.has(place.id);
+         const isRoutePlace=Number.isInteger(place.stage);
+-        const markerInteractive=inStory&&isRoutePlace;
++        const markerInteractive=inStory&&(isRoutePlace||place.type==="ctx");
+         const storyRole=resolveStoryRole(place,inStory);
+         const isFocusRole=storyRole==='focus'||storyRole==='overview';
+         const isSecondaryRole=storyRole==='context'||storyRole==='candidate';
+@@ -3017,7 +3057,7 @@
+ 
+       // Head
+       head.innerHTML=`
+-        ${hasCapability('stages')?`<div class="me-panel__stage"><span class="me-panel__stage-dot" style="background:${getStageColor(place.stage)}"></span>Этап ${(place.stage||0)+1} · ${esc(place.id2||'')}</div>`:''}
++        ${hasCapability('stages')?`<div class="me-panel__stage"><span class="me-panel__stage-dot" style="background:${getStageColor(place.stage)}"></span>${stage?'Этап '+(place.stage+1):'Контекст'} · ${esc(place.id2||'')}</div>`:''}
+         <div class="me-panel__name">${esc(place.name)}</div>
+         ${place.he?`<div class="me-panel__he" lang="he" dir="rtl">${esc(place.he)}</div>`:''}
+         ${place.kick?`<div class="me-panel__kick">${esc(place.kick)}</div>`:''}
+@@ -3154,7 +3194,26 @@
+         }
+       }else if(tab==='photos'&&place.photos){
+         const photos = place.photos;
+-        if (photos.length <= 1) {
++        if(opts.photoLoading==='on-demand'){
++          content.replaceChildren();
++          for(const ph of photos){
++            const card=document.createElement('article');
++            const title=document.createElement('b'),credit=document.createElement('p'),a=document.createElement('a'),btn=document.createElement('button');
++            title.textContent=ph.alt||ph.label;
++            credit.textContent=ph.credit||'';
++            a.textContent='Оригинал ↗';a.href=_archSafeUrl(ph.src);a.target='_blank';a.rel='noopener noreferrer';
++            btn.textContent='Загрузить фото';
++            btn.onclick=()=>{
++              const im=document.createElement('img');im.alt=ph.alt||ph.label;im.referrerPolicy='no-referrer';
++              im.className='me-clickable-photo';im.dataset.src=a.href;im.dataset.label=ph.label||'';im.dataset.credit=ph.credit||'';
++              im.style.width='100%';btn.disabled=true;btn.textContent='Загрузка…';
++              im.onload=()=>{credit.textContent=ph.credit||'';btn.replaceWith(im)};
++              im.onerror=()=>{btn.textContent='Повторить загрузку';btn.disabled=false;credit.textContent=(ph.credit||'')+' · Фото недоступно. Проверьте ссылку на оригинал.'};
++              im.src=_archSafeUrl(ph.thumb||ph.src);
++            };
++            card.append(title,credit,btn,a);content.append(card);
++          }
++        }else if (photos.length <= 1) {
+           content.innerHTML = photos.map(ph=>`
+             <div><img src="${esc(ph.thumb||ph.src)}" alt="${esc(ph.alt||ph.label||'')}" loading="lazy" class="me-clickable-photo" data-photo-index="0" data-src="${esc(ph.src||ph.thumb||'')}" data-label="${esc(ph.label||'')}" data-credit="${esc(ph.credit||'')}">
+             <div class="me-photo-label">${esc(ph.label||'')} · ${esc(ph.credit||'')}</div></div>
