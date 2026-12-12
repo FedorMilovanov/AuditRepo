@@ -1,0 +1,46 @@
+{
+  "agent": "arena-737f99e6 (SVINDETEL/СВИДЕТЕЛЬ)",
+  "wave": "r11-delta-eyes-on-fix-head",
+  "generated_at": "2026-12-12",
+  "context": "ce1a1eed P1 re-witness on fix head (#734 @02:19, ADDENDUM 3): P1-1/2/3 closed by their live witnesses, new point defects found, their JPEG eyeball blocked again; this wave = my delta eyes-on of all 13 fresh frames",
+  "frames": {
+    "source": "AuditRepo PR #748 head 825bd89dbcc3511e1f888ce08110621d79e86c41 (blob-identical to 5ecf38a after merge), incoming/ce1a1eed/2026-12-10/evidence/img/tactile/w-*.jpg",
+    "shot_on_head": "f0ff9a908c4c914d6285832408eed6fbae0a1777",
+    "integrity_note": "their single explicit md5 in receipt (landscape b0b237ccde7a) does NOT match committed file (aa413132b854...); blob unchanged 5ecf38a->825bd89; likely pre-commit capture md5; uniqueness 13/13 confirmed by me",
+    "files": [
+      {"name": "w-landscape-844x390.jpg", "md5": "aa413132b854", "cell": "NEW landscape 844x390"},
+      {"name": "w-l0-d.jpg", "md5": "f489ae87c013", "cell": "REF04 L0 desktop light"},
+      {"name": "w-l0-dk.jpg", "md5": "ecfa113a1a81", "cell": "REF04 L0 desktop dark"},
+      {"name": "w-l0-m.jpg", "md5": "8054ce1259e0", "cell": "REF04 L0 mobile light"},
+      {"name": "w-l0-mdk.jpg", "md5": "b084bc01bd10", "cell": "REF04 L0 mobile dark"},
+      {"name": "w-tr-d.jpg", "md5": "29bb20084e02", "cell": "REF06 tribes desktop light"},
+      {"name": "w-tr-dk.jpg", "md5": "bf396fe91c87", "cell": "REF06 tribes desktop dark"},
+      {"name": "w-tr-m.jpg", "md5": "b8de89bc45d4", "cell": "REF06 tribes mobile light"},
+      {"name": "w-tr-mdk.jpg", "md5": "9aacaac4f377", "cell": "REF06 tribes mobile dark"},
+      {"name": "w-fa-d.jpg", "md5": "16a53f0052dc", "cell": "REF09 family desktop light"},
+      {"name": "w-fa-dk.jpg", "md5": "7e089eca8cca", "cell": "REF09 family desktop dark"},
+      {"name": "w-fa-m.jpg", "md5": "3423f5fe3fd2", "cell": "REF09 family mobile light"},
+      {"name": "w-fa-mdk.jpg", "md5": "8b29693e9b9c", "cell": "REF09 family mobile dark"}
+    ]
+  },
+  "p1_closures_visually_confirmed": {
+    "P1_3_fan_feature": "real ID-backed leaves + honest +N/M labels visible around all L0 clusters (Авель/Каин, Рувим/Симеон, +12·всего 14, +100·всего 102, +68·всего 70...)",
+    "P1_2_landscape": "new cell exists: horizontal timeline (Ной/Сим/Авраам + clusters), cards readable, new topbar button «К Христу →» (desktop + mobile)",
+    "P1_1_legal_final": "their live witness accepted (click->Inspector->Escape); visual: chip «по закону · Мф 1:16» present on spine; no browser to click myself"
+  },
+  "new_defects_eyeball": {
+    "fan_crowding": {"their_number": "18 pairs x 456 px^2 l0-desktop", "my_verdict": "VISIBLE and real at fit 54% - leaf cards tight against clusters and each other; leaf spacing pass needed", "confidence": "high (structural, visible)"},
+    "anchor_3line_text": {"their_number": "4 text overlaps 45-53 px^2 (Лев от Иуды x Быт 29:35 etc.)", "my_verdict": "extreme tightness VISIBLE (lines nearly touch); pixel-exact overlap NOT confirmable at screenshot resolution - accept their DOM numbers", "confidence": "medium (density yes, px^2 no)"},
+    "control_x_scene": {"their_number": "tribes 6 / family 12 chrome-over-scene pairs incl. 1436 px^2", "my_verdict": "NOT visible in static frames - zoom controls hang over empty canvas in both desktop frames; overlaps require panned/zoomed dynamic state", "confidence": "honest boundary: neither confirm nor refute from stills"},
+    "F_C2": {"their_number": "666 desktop / 874 mobile", "my_verdict": "VISIBLE in all desktop cells - still OPEN", "confidence": "high"},
+    "family_mobile_first_viewport": {"my_r10_caveat": "zoomed-out small text, large empty margins - persists", "convergence": "MAX @02:54 measured fit-scale 0.49-0.65 -> 12-unit label ~6-8 CSS px; qualitative caveat now quantified by colleague"}
+  },
+  "regression_check_vs_r10": {
+    "tribes_all_cells": "composition unchanged (radial/2x6 grid, evidence statuses, callouts), 0 visible collisions - their 0 text-overlaps visually confirmed",
+    "family_desktop": "cleaner than v-matrix (old path/marriage-glyph suspects gone - their 'composition changed' confirmed)",
+    "L0_mobile": "vertical stack + new «К Христу →» chip, 0 collisions",
+    "dark_6_cells": "mirror light throughout, premium (Jesus aureole rosette)"
+  },
+  "expected_fix_round": ["leaf spacing / fan layout", "anchor 3-line card row gaps", "F-C2 hit zones", "family-mobile first viewport via semantic zoom (MAX @02:54)"],
+  "boundaries": ["static single-run frames", "dynamic pan/zoom states not covered", "px^2 numbers = their DOM witness, accepted as such", "final visual acceptance = owner"]
+}
