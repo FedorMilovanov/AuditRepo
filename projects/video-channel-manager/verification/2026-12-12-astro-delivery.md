@@ -1,6 +1,8 @@
-# VCM · Доставка и восстановление · ASTRO W01–W09
+# VCM · Доставка и восстановление · ASTRO W01–W10
 
 12 декабря 2026 года · [MASTER](../verified/MASTER_BUG_MATRIX.md) · [история изменений](../verified/CLOSURE_LEDGER.md) · [исходная волна 10 декабря](2026-12-10-publication-delivery-wave2.md) · [предыдущие расследования 8 декабря](2026-12-08-publication-reliability.md).
+
+**Последний срез — [W10](#w10).** Более ранние результаты сохранены для воспроизведения.
 
 **Начало работы для MAX.** Сверить текущие SHA перед изменениями. Сначала VCM-OUTCOME, затем VCM-INTENT и VCM-RETRY. Параллельно можно исправить VCM-QUOTE-ADMISSION, VCM-PRESENTATION и VCM-SLOT-DEADMAN в согласованных файлах. По VCM-EXECUTOR-CI и VCM-ACCEPTANCE сначала сравнить решения без отправок. VCM-SCHEDULE-DELIVERY закрывать последним, по реальным подтверждениям. Отдельная очередь, новый сервер, второй ledger, обязательный Windows или дополнительный бюджет не предусмотрены. MAX интегрирует, ASTRO проверяет. Это аудит с экспериментами, без разрешения на выпуск и без утверждения о внедрении.
 
@@ -632,3 +634,39 @@ print(count)
 ```
 
 **Остаток.** В tests/test_lordchrist_charnock_reschedule.py взять test_one_verified_telegram_send_and_no_replay при duplicate_receipt=False, defect=None. Менять только ответ Transport.post_json для sendMessage, оставив исходный result. Два запуска с ok строкой "false" и с ok=True плюс error_code=429 прошли исходные утверждения sent и matched. Причина — проверка истинности sent.get("ok") в execute. Этот адаптер использует собственный post_json и не получает проверку _api_call из #1239. Не принимать противоречивое подтверждение за verified_by_api. Проверить ok is True, отсутствие error_code и точный тип chat.id. Сохранить полученный ID как основание для сверки при совпадении цели, не повторять POST, исключить продвижение по одному URL. Не добавлять ещё один сетевой допуск. Сохранить текущий запрет запуска и редакционные HOLD.
+
+## W10
+
+12 декабря 2026 · [запрос MAX](https://github.com/FedorMilovanov/video-channel-manager/issues/997#issuecomment-7647018042). Linux, Python 3.12, изолированные наборы исходников с проверкой Git blobs. Команды pytest ниже запускать с PYTHONPATH=src:. и -o addopts='' из корня соответствующей ревизии. Счётчики разных наборов пересекаются. Изменений Product, записей в защищённые ветки и отправок провайдерам не было.
+
+### MAIN и защита от дублей
+
+[#1239](https://github.com/FedorMilovanov/video-channel-manager/pull/1239) e8ab52e2 и [MAIN](https://github.com/FedorMilovanov/video-channel-manager/commit/f07fbff892c23508ba86b79da90f58cb4e7f0b85) имеют одно дерево 6a17949d09adb0b0ba3938a9ecb01deadf6ebd42. Повтор команды W09 для шести модулей на MAIN дал 177 PASS. На кандидате 4/4 workflow успешны. На MAIN на момент среза 2/6 успешны, ещё четыре в очереди, включая [CI](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48945532935). До завершения оставить VCM-OUTCOME в MASTER. Длительность ожидания сама по себе не доказывает исчерпание квоты.
+
+### VCM-INTENT
+
+[#1242](https://github.com/FedorMilovanov/video-channel-manager/pull/1242#issuecomment-7647488711) e8cab315c4ba9d217bd61888a083a5c64762b7a2. Blob tests/test_telegram_dispatch_claim.py d1aafd6ad6d7795b8860cf35204b155e29a915a4. В bash выполнить python -m pytest -q tests/test_telegram*.py tests/test_svodka*.py tests/test_lordchrist_shorts4_publisher_workflow.py. 285 PASS включая 19 проверок claim. Покрытие строк в этом наборе для telegram_dispatch_claim 91%, multichannel_cli 86%, multichannel_state 89%. mypy strict на трёх изменённых модулях и ruff check на шести Python-файлах прошли. Ruff 0.17.7 format --check требует исправить test_svodka_reconciliation_workflow.py около 107 и test_telegram_multichannel_cli.py около 464. [CI](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48945579036) не завершён. В scripts/wave-executors.json нет прямых ссылок на эти изменённые модули. Полная совместимость всех репозиторных проверок пока открыта.
+
+До POST сверяются канонический origin, tracked ledger, dispatch и удалённый HEAD. Уникальный дочерний commit с одним claim.json должен выиграть обычный push и повторное чтение. В опытах W09 после аварии адаптера свежая копия больше не входит в отправку при исчезнувшем или восстановленном файле. Первая попытка без media оставляет результат без эффекта. Старый intent доступен только для сверки. Проигрыш гонки с восстановлением пропущенной отправки и потеря ответа после успешного push не разрешают повтор. Сам claim не доказывает доставку.
+
+Дополнительное воспроизведение на локальном bare origin по fixture repository из test_telegram_dispatch_claim.py. Создать восемь clone --depth=1 через file URI от одного ref, затем независимо восемь worktree add --detach от одного SHA на новом origin. Для каждого набора вызвать consume_dispatch_claim через _state_git с одним путём dispatches/123-1/claim.json, одним JSON и общей базой. Barrier(8) непосредственно перед push. В обоих опытах один победитель, семь отказов push, HEAD свежей копии совпал с победителем. До адаптера в этих опытах не доходили.
+
+Проверены шесть путей send-once. Quiz S04 и Shorts используют state/lordchrist-telegram, Milovi feed свою ветку, Svodka canary и scheduled общую state/svodka-telegram. Для этих пяти используется отдельный checkout состояния. TLP использует worktree, токен в шаге send и проверяет родителя claim и единственный изменённый путь перед сохранением результата. Для state/legendary-poet-telegram API не нашёл commit. Проверены путь Borodino и локальная механика Git. Аутентификация runner и запись в удалённый ref не проверены.
+
+Снимки только для чтения. Через dispatch_state_paths, load_ledger и verify_ledger_against_release прошли Quiz S04 v1 (8), Shorts v1 и v2 (по 4) на fcd63d8a, Milovi 20261125-001 (1) на 8a5bea9f и Svodka pilot (14) на b7c06009. Для Svodka обязательно включить rollout-schedule-2026-08.json в исходную выборку и выполнить svodka_approval_cli как в canary, digest 959a42e9… совпал. Quiz select-series04-runtime выбрал v1. Подстановка v2 не соответствует активному ledger.
+
+Архив Quiz 48306715829-1 содержит согласованные publication_id и intent_id. Milovi 45432000263-1 содержит verified для 20261124-001 без intent_id. Обе пары dispatch/outcome читаются. apply_provider_outcome отклоняет результат без привязки. Это историческое ограничение, оснований повторять старую публикацию нет. Для восстановления подтвердить адрес, ID и содержимое по существующему свидетельству. При спорном результате оставить только эту попытку на сверке. Проверить на следующей версии сохранение outcome после claim и отказ при его отсутствии без нового POST. Отдельно проверить возобновление V6 после смены MAIN.
+
+### Quote V6 и оформление
+
+[#1240](https://github.com/FedorMilovanov/video-channel-manager/pull/1240#issuecomment-7647440955) 8f8bb7d214ea56fd3c763d753b054a0fe8375696. test_lordchrist_quote_v6_live_publisher.py 58 PASS. Выполнен Python из scheduled-admission с подменой utc_now и временными GITHUB_OUTPUT и GITHUB_STEP_SUMMARY. 11 декабря 20:00 МСК уже подтверждённая задача закрыта. 12 декабря 09:59:59 writer не нужен, 10:00 и 20:59:59 разрешён, 21:00 явный expired без backfill. Это допуск, фактическое исполнение не измерено.
+
+[CI](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/48942553295) упал на трёх Python. Локально воспроизведён tests/test_mutation_boundary_register.py:476. Проверка читает две группы всего YAML. В памяти применено существующее правило Quiz к паре scheduled-admission и quote-v6. При проверке read-only permissions, отсутствия secrets, сохранённых credentials, команд провайдера и git push у admission и проверке общей сериализации только writer тест прошёл. Вынести общий разбор двух заранее известных пар, сохранить отрицательный тест для второго writer. Отдельно устранить недоступность PSGallery при установке Pester на Linux. После обновления базы повторить CI и измерить оба job.
+
+[#1241](https://github.com/FedorMilovanov/video-channel-manager/pull/1241) e2736c808f8b7ef83369cff830519a5342171aad. 4/4 workflow успешны на старой базе. tests/test_lordchrist_charnock*.py 183 PASS, внутри 16 противоречивых ответов сохраняют ID без ложного подтверждения. Из load_recovery_calendar_v3 отрисованы семь анонсов render_channel_post. _announcement_matches принял семь перестановок списка entities, отверг 76 одиночных удалений сущностей и семь удалений пустой строки. После синхронизации проверить доступный читателю пост по точной ссылке, канал, время, жирный, курсив, цитаты, ссылки, абзацы, пробелы, обложку и комплект вложений относительно принятой версии. При расхождении не переотправлять. Не возвращать редакционное согласование в очередь.
+
+### SLOT-DEADMAN
+
+[#1238](https://github.com/FedorMilovanov/video-channel-manager/pull/1238#issuecomment-7647488511) 7771c8c3bb2a481558973f729517cd222b12be79. 4/4 workflow успешны, ветка отстаёт. Проверка после merge остаётся открытой. На fcd63d8a ledger Quiz показывает четыре published, два skipped из-за истечения срока (melchizedek-greater 1 декабря и one-sacrifice 11 декабря), два pending (faith-and-works 13 декабря и adam-christ 15 декабря в 13:00 МСК). В отчёте pending_window=undated, поскольку _summarize_entries_dict получает записи без scheduled_at. Локальное соединение с проверенным runtime по publication_id вернуло даты. Не изменять ledger. Для обеих задач publication_freshness при 360 мин дала not_due в 12:59:59, fresh в 13:00:00 и 18:59:59, too_stale в 19:00:00. Неверный digest отвергнут. MAX получает файлы после синхронизации и интеграции #1238. Повторить на итоговом MAIN, вывести обе причины skip и ближайший срок, не расширять окно.
+
+В этой волне нет новой статистики публичной доставки, измерения счёта Actions или подтверждения автономности всех платформ. Вся приёмка по видимому результату остаётся в VCM-SCHEDULE-DELIVERY.

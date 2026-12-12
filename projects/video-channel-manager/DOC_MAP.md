@@ -1,6 +1,6 @@
 # DOC MAP — video-channel-manager
 
-**Start here** · [Current MASTER](verified/MASTER_BUG_MATRIX.md) · [ASTRO W01–W09 findings, evidence and acceptance](verification/2026-12-12-astro-delivery.md) · [Earlier delivery evidence](verification/2026-12-10-publication-delivery-wave2.md) · [Outcomes](verified/CLOSURE_LEDGER.md)
+**Start here** · [Current MASTER](verified/MASTER_BUG_MATRIX.md) · [ASTRO W01–W10 findings, evidence and acceptance](verification/2026-12-12-astro-delivery.md) · [Earlier delivery evidence](verification/2026-12-10-publication-delivery-wave2.md) · [Outcomes](verified/CLOSURE_LEDGER.md)
 
 | Fact | Owner |
 |---|---|
