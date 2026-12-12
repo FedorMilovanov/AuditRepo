@@ -53,6 +53,8 @@
 | `evidence/20-dagre-replay.txt` | Real dagre coordinates, row widths, which axis binds the fit, and per-person agreement with my pure model |
 | `WAVE13.md` | Thirteenth wave: the projection layer executed from product source — why the overview shows five badges and four dashed paths, and how "3 из 154" pins the first-paint zoom to ≲0.01 |
 | `evidence/21-projection-replay.txt` | `semanticGraph.ts` run directly: camera fit, canvas sweep, the zoom at which Noah and Abraham drop out, the 0.30 cliff, folded-edge counts |
+| `WAVE14.md` | Fourteenth wave: two patches applied to the product source and measured — the badge-in-world fix restores Noah and Abraham; the fit-cap removal is inert |
+| `evidence/22-patch-experiment.txt` | The patches verbatim, pristine/P1/P2/P1+P2 across canvases and zooms, and the 5-vs-27 composition gap |
 
 Reproduction is deterministic: the harness reads only `data/genealogy/v2/publishable/{persons,relations}.json` at the anchor above and re-implements the shipped `layout.ts` parameters. See `artifacts/README.md`.
 
