@@ -1,0 +1,71 @@
+{
+  "genealogy": {
+    "nodeCount": 154,
+    "edgeCount": 4,
+    "uniqueSizes": [
+      "172x112"
+    ],
+    "overlaps": 0,
+    "overlapPairs": [],
+    "bbox": {
+      "x0": 80,
+      "y0": 100,
+      "x1": 5154,
+      "y1": 15012
+    },
+    "sampleIds": [
+      "adam",
+      "eve",
+      "cain",
+      "abel",
+      "seth"
+    ]
+  },
+  "avraamZoom": [
+    {
+      "step": "after-dismiss",
+      "declutterCount": "0",
+      "declutterTotal": "78",
+      "hidden": 0,
+      "hiddenPlaces": 0,
+      "mirrored": 0,
+      "zoomBucket": "overview"
+    },
+    {
+      "step": "zoom-in-1",
+      "declutterCount": "2",
+      "declutterTotal": "78",
+      "hidden": 2,
+      "hiddenPlaces": 0,
+      "mirrored": 1,
+      "zoomBucket": "overview"
+    },
+    {
+      "step": "zoom-in-2",
+      "declutterCount": "5",
+      "declutterTotal": "78",
+      "hidden": 5,
+      "hiddenPlaces": 1,
+      "mirrored": 0,
+      "zoomBucket": "overview"
+    },
+    {
+      "step": "zoom-in-3",
+      "declutterCount": "33",
+      "declutterTotal": "89",
+      "hidden": 33,
+      "hiddenPlaces": 4,
+      "mirrored": 1,
+      "zoomBucket": "region"
+    },
+    {
+      "step": "zoom-in-4",
+      "declutterCount": "33",
+      "declutterTotal": "89",
+      "hidden": 33,
+      "hiddenPlaces": 4,
+      "mirrored": 1,
+      "zoomBucket": "region"
+    }
+  ]
+}

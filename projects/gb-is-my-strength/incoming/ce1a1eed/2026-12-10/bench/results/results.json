@@ -1,0 +1,526 @@
+{
+  "meta": {
+    "generated_at": "2026-12-10T11:50:27.853Z",
+    "instrument_selftest": {
+      "pass": true,
+      "controls": {
+        "real_crossing_counted": {
+          "routed": 1,
+          "center": 1,
+          "expect": 1
+        },
+        "shared_endpoint_excluded": {
+          "routed": 0,
+          "center": 0,
+          "expect": 0
+        },
+        "touching_not_counted": {
+          "routed": 0,
+          "center": 0,
+          "expect": 0
+        }
+      }
+    },
+    "node": "v22.22.3",
+    "platform": "linux x64 cpus=2",
+    "node_size": [
+      172,
+      112
+    ],
+    "dagre_params": {
+      "rankdir": "TB",
+      "ranksep": 88,
+      "nodesep": 56,
+      "marginx": 80,
+      "marginy": 100
+    },
+    "elk_params": {
+      "algorithm": "layered",
+      "direction": "DOWN",
+      "spacing_nodeNodeBetweenLayers": 88,
+      "spacing_nodeNode": 56,
+      "padding": "[100,80,100,80]",
+      "edgeRouting": "ELK default (orthogonal)"
+    },
+    "metric_notes": [
+      "crossings_routed: proper segment intersections between routed polylines of edge pairs that share no endpoint; one routed crossing counted per edge pair.",
+      "crossings_center: same pairs, straight node-center to node-center lines (engine-independent approximation).",
+      "Dagre routes via its returned points (smoothstep); ELK via section startPoint/bendPoints/endPoint (orthogonal). Routed counts are therefore routing-scheme dependent; center counts are not.",
+      "bbox is the node bounding box (dagre graph width/height equals node extent incl. margins; here reported as node extent for both engines).",
+      "Both engines are input-order sensitive: quality is therefore reported across five input orders (input-order, reversed, three seeded shuffles); single-order numbers are shown only as the canonical input-order run."
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "F1-runtime-adapter-topology",
+      "nodes": 154,
+      "edges": 170,
+      "components": {
+        "total": 1,
+        "largest": 154,
+        "isolated": 0
+      },
+      "note": "exact output of adaptPublishableGenealogy() over 154 publishable persons / 181 relations; 170 publishable parent relations exist, 170 are materialized into runtime father/mother topology by PUBLISHABLE_RUNTIME_POLICY",
+      "engines": {
+        "dagre": {
+          "time": {
+            "runs": [
+              52.98,
+              55.74,
+              67.73,
+              73.84,
+              97
+            ],
+            "median_ms": 67.73
+          },
+          "bbox": {
+            "w": 5074,
+            "h": 14912,
+            "area": 75663488
+          },
+          "node_overlaps": 0,
+          "crossings_routed": 25,
+          "crossings_center": 33,
+          "routed_length": 48326,
+          "routed_segments": 344,
+          "deterministic_same_input": true,
+          "quality_across_orders": {
+            "crossings_routed": {
+              "values": [
+                25,
+                21,
+                34,
+                30,
+                25
+              ],
+              "min": 21,
+              "median": 25,
+              "max": 34
+            },
+            "crossings_center": {
+              "values": [
+                33,
+                28,
+                38,
+                37,
+                36
+              ],
+              "min": 28,
+              "median": 36,
+              "max": 38
+            },
+            "bbox_area": {
+              "values": [
+                75663488,
+                69310976,
+                53563904,
+                53563904,
+                57112960
+              ],
+              "min": 53563904,
+              "median": 57112960,
+              "max": 75663488
+            },
+            "per_order": [
+              "input-order=2811694442",
+              "reversed=2941241377",
+              "shuffle-7=2301771404",
+              "shuffle-42=1075151504",
+              "shuffle-1337=1368347775"
+            ]
+          }
+        },
+        "elk_layered": {
+          "time": {
+            "runs": [
+              130.69,
+              132.06,
+              134.26,
+              138.13,
+              145.91
+            ],
+            "median_ms": 134.26
+          },
+          "bbox": {
+            "w": 3685,
+            "h": 14954,
+            "area": 55099738
+          },
+          "node_overlaps": 0,
+          "crossings_routed": 37,
+          "crossings_center": 37,
+          "routed_length": 38706,
+          "routed_segments": 286,
+          "deterministic_same_input": true,
+          "quality_across_orders": {
+            "crossings_routed": {
+              "values": [
+                37,
+                30,
+                30,
+                37,
+                30
+              ],
+              "min": 30,
+              "median": 30,
+              "max": 37
+            },
+            "crossings_center": {
+              "values": [
+                37,
+                30,
+                30,
+                37,
+                30
+              ],
+              "min": 30,
+              "median": 30,
+              "max": 37
+            },
+            "bbox_area": {
+              "values": [
+                55099738,
+                75601597,
+                55171885,
+                66702728,
+                77866830
+              ],
+              "min": 55099738,
+              "median": 66702728,
+              "max": 77866830
+            },
+            "per_order": [
+              "input-order=395031836",
+              "reversed=1500455949",
+              "shuffle-7=2451191902",
+              "shuffle-42=1687133061",
+              "shuffle-1337=4167638175"
+            ]
+          }
+        }
+      },
+      "order_sensitivity": {
+        "method": "same graph, five input orders (input-order, reversed, three seeded shuffles of nodes+edges); engines receive identical graphs per order"
+      },
+      "verdict_routed_crossings_median": {
+        "dagre": 25,
+        "elk": 30,
+        "better": "dagre"
+      }
+    },
+    {
+      "id": "F2-abraham-cone-d3",
+      "nodes": 16,
+      "edges": 15,
+      "components": {
+        "total": 1,
+        "largest": 16,
+        "isolated": 0
+      },
+      "note": "v1Id root abram, depth-3 descendant cone over runtime father/mother topology",
+      "engines": {
+        "dagre": {
+          "time": {
+            "runs": [
+              3.47,
+              5.22,
+              5.4,
+              6.61,
+              10.61
+            ],
+            "median_ms": 5.4
+          },
+          "bbox": {
+            "w": 2680,
+            "h": 712,
+            "area": 1908160
+          },
+          "node_overlaps": 0,
+          "crossings_routed": 0,
+          "crossings_center": 0,
+          "routed_length": 8155,
+          "routed_segments": 30,
+          "deterministic_same_input": true,
+          "quality_across_orders": {
+            "crossings_routed": {
+              "values": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "crossings_center": {
+              "values": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "bbox_area": {
+              "values": [
+                1908160,
+                1908160,
+                1908160,
+                1908160,
+                1908160
+              ],
+              "min": 1908160,
+              "median": 1908160,
+              "max": 1908160
+            },
+            "per_order": [
+              "input-order=3875024443",
+              "reversed=4219415435",
+              "shuffle-7=1261633427",
+              "shuffle-42=1508121873",
+              "shuffle-1337=1913509449"
+            ]
+          }
+        },
+        "elk_layered": {
+          "time": {
+            "runs": [
+              10.85,
+              11.06,
+              13.35,
+              13.82,
+              15.41
+            ],
+            "median_ms": 13.35
+          },
+          "bbox": {
+            "w": 2680,
+            "h": 744,
+            "area": 1993920
+          },
+          "node_overlaps": 0,
+          "crossings_routed": 0,
+          "crossings_center": 0,
+          "routed_length": 16049,
+          "routed_segments": 39,
+          "deterministic_same_input": true,
+          "quality_across_orders": {
+            "crossings_routed": {
+              "values": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "crossings_center": {
+              "values": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "bbox_area": {
+              "values": [
+                1993920,
+                1993920,
+                1993920,
+                1993920,
+                1993920
+              ],
+              "min": 1993920,
+              "median": 1993920,
+              "max": 1993920
+            },
+            "per_order": [
+              "input-order=2911590726",
+              "reversed=2278358082",
+              "shuffle-7=2287273486",
+              "shuffle-42=352535118",
+              "shuffle-1337=1637197190"
+            ]
+          }
+        }
+      },
+      "order_sensitivity": {
+        "method": "same graph, five input orders (input-order, reversed, three seeded shuffles of nodes+edges); engines receive identical graphs per order"
+      },
+      "verdict_routed_crossings_median": {
+        "dagre": 0,
+        "elk": 0,
+        "better": "tie"
+      }
+    },
+    {
+      "id": "F3-raw-connected",
+      "nodes": 2051,
+      "edges": 1908,
+      "components": {
+        "total": 330,
+        "largest": 997,
+        "isolated": 0
+      },
+      "note": "raw corpus total 3056 persons; 1005 have no parent edge and are excluded (no topology to lay out)",
+      "engines": {
+        "dagre": {
+          "time": {
+            "runs": [
+              1890.85,
+              1946.63,
+              1973.89,
+              2048.58,
+              2242.26
+            ],
+            "median_ms": 1973.89
+          },
+          "bbox": {
+            "w": 106472,
+            "h": 15512,
+            "area": 1651593664
+          },
+          "node_overlaps": 0,
+          "crossings_routed": 3314,
+          "crossings_center": 3689,
+          "routed_length": 6124089,
+          "routed_segments": 3860,
+          "deterministic_same_input": true,
+          "quality_across_orders": {
+            "crossings_routed": {
+              "values": [
+                3314,
+                2192,
+                3987,
+                3018,
+                3756
+              ],
+              "min": 2192,
+              "median": 3314,
+              "max": 3987
+            },
+            "crossings_center": {
+              "values": [
+                3689,
+                2700,
+                4474,
+                3406,
+                4107
+              ],
+              "min": 2700,
+              "median": 3689,
+              "max": 4474
+            },
+            "bbox_area": {
+              "values": [
+                1651593664,
+                1701014896,
+                1739608752,
+                1647994880,
+                1872639664
+              ],
+              "min": 1647994880,
+              "median": 1701014896,
+              "max": 1872639664
+            },
+            "per_order": [
+              "input-order=3446753435",
+              "reversed=558992772",
+              "shuffle-7=218780171",
+              "shuffle-42=2839856150",
+              "shuffle-1337=3998948271"
+            ]
+          }
+        },
+        "elk_layered": {
+          "time": {
+            "runs": [
+              1268.52,
+              1325.79,
+              1368.34,
+              1430.41,
+              1476.75
+            ],
+            "median_ms": 1368.34
+          },
+          "bbox": {
+            "w": 41452,
+            "h": 21234,
+            "area": 880191768
+          },
+          "node_overlaps": 0,
+          "crossings_routed": 1549,
+          "crossings_center": 1563,
+          "routed_length": 1784537,
+          "routed_segments": 3820,
+          "deterministic_same_input": true,
+          "quality_across_orders": {
+            "crossings_routed": {
+              "values": [
+                1549,
+                1837,
+                1777,
+                2022,
+                2101
+              ],
+              "min": 1549,
+              "median": 1837,
+              "max": 2101
+            },
+            "crossings_center": {
+              "values": [
+                1563,
+                1841,
+                1791,
+                2015,
+                2142
+              ],
+              "min": 1563,
+              "median": 1841,
+              "max": 2142
+            },
+            "bbox_area": {
+              "values": [
+                880191768,
+                1225789481,
+                1114412647,
+                1193707725,
+                1293076866
+              ],
+              "min": 880191768,
+              "median": 1193707725,
+              "max": 1293076866
+            },
+            "per_order": [
+              "input-order=194075417",
+              "reversed=1175407368",
+              "shuffle-7=4250458781",
+              "shuffle-42=2336581358",
+              "shuffle-1337=3074689222"
+            ]
+          }
+        }
+      },
+      "order_sensitivity": {
+        "method": "same graph, five input orders (input-order, reversed, three seeded shuffles of nodes+edges); engines receive identical graphs per order"
+      },
+      "verdict_routed_crossings_median": {
+        "dagre": 3314,
+        "elk": 1837,
+        "better": "elk"
+      }
+    }
+  ]
+}
