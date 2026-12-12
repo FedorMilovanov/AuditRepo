@@ -234,3 +234,43 @@ family path suspects now replaced by chrome×node pairs. P1 legal/landscape/
 fan-feature closed by my witnesses. Art/visual verdict still owner-only;
 eyeball of JPEGs still blocked by the session viewer glitch — numbers from
 live DOM; frames md5-saved (13 new: w-*.jpg + w-landscape-844x390.jpg).
+
+== ADDENDUM 4 (2026-12-12 03:00) — W453 fix head `63c03fcd10475f20b7d857cf005c208b58b8e469` ==
+Commit: «resolve W453 visual loop overlaps, REF09 mobile layout, and F-C2
+theme chrome clearance». Worktree + dev :4322 on 63c03fcd.
+
+**F-C2: CLOSED** — explicit CSS reserves a top-right corridor for the shared
+floating theme/search cluster when spatial atlas is mounted
+(`body:has([data-g09-spatial]) #gbFloatingControls`, comment says "F-C2
+zero-overlap"): box matrix reports **0 overlaps in every non-family scene**
+(desktop 80 boxes, dark, mobile; tribes desktop 68 / mobile 23 → 0).
+
+**My fan-leaf crowding (18×456): CLOSED** — l0-desktop box overlaps 19 → **0**
+(boxes still 80 = the leaves remain interactive targets, now non-overlapping).
+
+**L0 anchor text regression (×4): CLOSED** — text-leaf overlaps 4 → **0**
+(leaves 106→154, hits 49; light AND dark).
+
+**Control×scene dead-zones (tribes 6 / family chrome pairs): CLOSED on tribes**
+(0/0 desktop+mobile). Family chrome pairs gone too — see residual below.
+
+**Still CLOSED from prior rounds (re-witnessed):** legal-final click+Escape
+(hit=true, role=button, elementFromPoint→segment, inspector «Юридическая
+родительская связь» opens, Escape closes; rect 84×40); landscape 844×390
+(5/5 in-view ≥36px, min 53; my empty-rect drag pans 42.3 → −197.7).
+
+**Full matrix on 63c03fcd (all 200 / 0 err / 0 ovf):** L0 d/dark 0 text
+(154 leaves), L0 mobile 0 (28), tribes d 0 (119), family d 0 (99), family
+mobile light/dark 0 (43 — REF09 mobile layout changed, leaves 50→43), dark
+htmlDark=true in both dark cells.
+
+**RESIDUAL (only remaining box class): l1-family 33 pairs — relation-edge hit
+bands**, e.g. «Основание связи: Иаков → Иосиф» × «Основание связи: Иаков →
+Вениамин» 26 095 px², «Супружеская связь: Иаков — Лия» × «…— Рахиль» 19 711,
+«Основание связи: Иаков → Иуда» × «Супружеская связь…» — wide edge-selection
+bands cross each other in the dense family graph (count unchanged 33 vs prior
+head, composition now labeled edge buttons instead of raw path/⚭). Impact:
+edge-click ambiguity at crossings (last-hit wins); needs either narrower
+bands, z-priority, or an honest "dense region — use inspector list" affordance.
+Frames: evidence/img/tactile/x-*.jpg (7, md5-unique) + w-landscape-844x390-63c03fcd.jpg.
+Limits unchanged: 1 run/cell; numbers from live DOM (viewer glitch persists).
