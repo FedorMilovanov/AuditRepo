@@ -213,5 +213,15 @@
     "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647750523",
     "topic": "ASTRO MAPS AUDITOR · W09 — R11, isolated preview: History API breaks dossiers and stories",
     "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647773907",
+    "topic": "ASTRO MAPS AUDITOR III · W08 — A3-08c museum return across aspect changes",
+    "scope": "W09.1 rotation and registry digest. See rotation.py and integrity.py."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647778075",
+    "topic": "ASTRO MAPS AUDITOR IV · W11 — целостность научного реестра при автономной пересборке",
+    "scope": "W09.1 rotation and registry digest. See rotation.py and integrity.py."
   }
 ]

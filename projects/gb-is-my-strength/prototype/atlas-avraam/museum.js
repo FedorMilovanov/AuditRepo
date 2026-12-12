@@ -21,6 +21,7 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
   const step=current,alt=tray.hidden?null:[target.value,reading.selectedIndex]
   const layers=map.layers,groups=[...enabled]
   const story=main.dataset.activeStory,region=area.selectedIndex,previous=selected
+  const full=region===0&&story==="main"&&step<0&&!alt&&Math.abs(width-Math.max(1900,1430*main.clientWidth/main.clientHeight))<1
   restore.hidden=false
   restore.onclick=()=>{
    restore.hidden=true
@@ -31,7 +32,8 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
    else if(alt){compare(alt[0]);reading.selectedIndex=alt[1];drawReading()}
    for(const [key,value] of Object.entries(layers))if(map.layers[key]!==value)map.setLayerEnabled(key,value,false)
    selected=previous;area.selectedIndex=region
-   map.flyTo(x+width/2,y+height/2,width,0)
+   if(full)map.flyTo(950,715,Math.max(1900,1430*main.clientWidth/main.clientHeight),0)
+   else map.flyTo(x+width/2,y+height/2,width,0)
    inspect(i);get('reveal').focus();schedule()
   }
  }

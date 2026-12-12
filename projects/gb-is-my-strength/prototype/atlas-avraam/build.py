@@ -7,7 +7,8 @@ def read(p):return P(p).read_text()
 def js(x):return json.dumps(x,ensure_ascii=False).replace('</','<\\/')
 m=json.loads(read('control.json'))
 r=json.loads(read('route.json'))
-reg=json.loads(read('registry.json'))
+from integrity import verified
+reg=verified(P('registry.json').read_bytes())
 assert len(m["records"])==22
 assert len(reg)==len(r['places'])==22
 for a,b,c in zip(m['records'],reg,r['places']):

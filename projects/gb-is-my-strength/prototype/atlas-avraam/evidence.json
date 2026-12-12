@@ -1,23 +1,43 @@
 {
-  "candidate": "W09",
-  "baseline": "847af3895710d223faa7f4410cca0c38e09c57f9",
+  "candidate": "W09.1",
+  "baseline": "d408d573a57ede918bf3332367fea4bcbd2f0e20",
   "browser": "Chromium 141.0.7390.0",
   "sha256": {
-    "Abraham.html": "0bc97306eec7315a534af3564980ed2cec97340559c0f20c1ff5b987a2cbecdd",
+    "Abraham.html": "81af4d844315a055a0b038fc0382f383e78d652b4025adda16cb498bfddd2f28",
     "Abraham.pdf": "9ccd18e665e760f5133fcfd83b4355a4a91df98cc7f18541a8cba808c7a24000",
     "duet1440.png": "911733937f074154f27fa7bdcfda16fe83c3e9c404426cc9556603faf5bdab39",
     "duet320.png": "2546947942e225f16c31a065ee92407bcb5712d9b3f9bd365f956b961e055ec2",
-    "duet390.png": "427ccee461cb62f076036ff88ceac86df3df79407ebdf017871e3b2aa74d9a20",
-    "duet568.png": "61b9064d52d3c9a5e4b7e2f6d253c2d64a095b63f4a155923c7f724e73872da7",
-    "duet844.png": "a49a2c3fda4c18f0287e3ccb3aeeab125fd529477b0d46a04aafdd9e9bda7bec",
+    "duet390.png": "1594a73ce45f7f902bfbd8f6c7f4c4af5d0dffbbfbaa1f6d72d0bddb07e025a8",
+    "duet568.png": "e0738da7f66ea07e24ff9f9bc7e2ffd5b51d11d3b4816c78585f5478f2d72f51",
+    "duet844.png": "9a74c4d16c19f788681c03941b84d7ec82b1971f86b31ab8c68dcfbd0e44664b",
     "sea1440.png": "282b8c9963b14f9361c2c834576919a9788fdc143a3c3098acf96efacb4522db",
     "sea320.png": "ccad2b86d0f239ca0a6e88b312cf0713fcf3c47ca959d315b250dd5f2a30d627",
     "sea390.png": "8f69a14f84b3d47f1244a889a27d076246cd171eaef84d2eead5c52eca98cc29",
     "sea568.png": "c8c4d58d01fad6845060d0596d8de4827913ecc1b6e7ba3b2a9519b015fb7edb",
-    "sea844.png": "3d481b25fc39482775bd2254ea00fb8b8300178a22ee373f62c3e3fc5abb5297"
+    "sea844.png": "fa234ffb340d1a6d123532f7c6d027a614ae9ec4c53244eccf0e3ad2afc897e5"
   },
-  "description": "Targeted final run. motion.py initially passed an empty string as a path by shell runner, opening directory. Retried without arguments with all assertions enabled. Four-page PDF verified separately.",
+  "description": "Rotation and integrity follow-up. Unchanged PDF from W09. See evidence-w09.json for preceding matrix.",
   "logs": {
+    "rotation": [
+      "390 -953.6593059936909 0 3807.3186119873817 1430",
+      "320 -815.7391304347825 0 3531.478260869565 1430",
+      "844 0 -951.1538461538462 1900 3332.3076923076924"
+    ],
+    "returncheck": [
+      "1440 Лестницы зиккурата delta 0 caption True",
+      "1440 Вода на стене дворца delta 6.103515625e-05 caption True",
+      "390 Лестницы зиккурата delta 0.0 caption True",
+      "390 Вода на стене дворца delta 0 caption True",
+      "320 Лестницы зиккурата delta 0.0 caption False",
+      "320 Вода на стене дворца delta 0 caption False",
+      "844 Лестницы зиккурата delta 0.0 caption False",
+      "844 Вода на стене дворца delta 6.103515625e-05 caption False"
+    ],
+    "resilience": [
+      "141.0.7390.0",
+      "390 overview, fieldNote, archive, cursor, chart OK",
+      "1440 overview, fieldNote, archive, cursor, chart OK"
+    ],
     "duet": [
       "1440 56 [] []",
       "390 56 [] []",
@@ -25,58 +45,10 @@
       "844 56 [] []",
       "568 56 [] []"
     ],
-    "compare": [
-      "1440 31 localizations OK",
-      "390 31 localizations OK",
-      "320 31 localizations OK",
-      "844 31 localizations OK"
-    ],
-    "measure": [
-      "1440 profile, reverse, keyboard, layout OK []",
-      "390 profile, reverse, keyboard, layout OK []",
-      "320 profile, reverse, keyboard, layout OK []",
-      "844 profile, reverse, keyboard, layout OK []"
-    ],
-    "corpuscheck": [
-      "1440 archive + notes OK []",
-      "390 archive + notes OK []",
-      "320 archive + notes OK []",
-      "844 archive + notes OK []"
-    ],
-    "lookupcheck": [
-      "390 search + reset OK",
-      "1440 search + reset OK"
-    ],
-    "gallerycheck": [
-      "1440 ['ur', 'harran', 'mari', 'babylon', 'shechem', 'hebron', 'beersheba'] [1440, 1010]",
-      "390 ['shechem', 'kadesh'] [390, 844]",
-      "320 ['shechem', 'hebron', 'gerar'] [320, 568]",
-      "844 ['ur', 'harran', 'mari', 'babylon', 'kadesh', 'gerar'] [844, 390]",
-      "1024 ['ur', 'harran', 'mari', 'babylon', 'shechem', 'beersheba', 'kadesh'] [1024, 768]"
-    ],
-    "motion": [
-      "1440 Shechem [130, 121, 113, 105, 98]",
-      "1440 0 frames changes jump [79, 19, 0]",
-      "1440 1 frames changes jump [74, 16, 0]",
-      "390 Shechem [61, 56, 53, 49, 46]",
-      "390 0 frames changes jump [69, 14, 0]",
-      "390 1 frames changes jump [63, 11, 0]"
-    ],
-    "resilience": [
-      "141.0.7390.0",
-      "390 overview, fieldNote, archive, cursor, chart OK",
-      "1440 overview, fieldNote, archive, cursor, chart OK"
-    ],
-    "embedded390": [
-      "[[54, 371, '', 'border-box'], [119.5, 363, '243.5px', 'border-box'], [71.5, 115.5, '', 'border-box']]",
-      "390 sandbox, dialogs, dossier OK rotation + manual zoom OK"
-    ],
-    "embedded320": [
-      "[[54, 284, '', 'border-box'], [115.5, 276, '160.5px', 'border-box'], [67.5, 111.5, '', 'border-box']]",
-      "320 sandbox, dialogs, dossier OK rotation + manual zoom OK"
-    ],
-    "embedded1440": [
-      "1440 sandbox, dialogs, dossier OK "
+    "integrity": [
+      "status mutation rejected",
+      "level mutation rejected",
+      "accuracyMeters mutation rejected"
     ]
   }
 }
