@@ -4,7 +4,7 @@
 - Agent: arena-w02
 - Date: 2026-12-10
 - Evidence anchor: 966403bd9f87349e3adab60a1ce076b6dbc004ec
-- Scope: Wave 2 archive index. 
+- Scope: Wave 2 archive index.
 - [Verification and corrections](../../../verification/2026-12-10-publication-delivery-wave2.md) · [Current assessment](../../../verification/2026-12-12-astro-delivery.md)
 
 # VCM W02 raw evidence index — 10 December 2026

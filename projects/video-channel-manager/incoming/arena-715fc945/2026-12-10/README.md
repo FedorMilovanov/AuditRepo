@@ -10,3 +10,5 @@
 - [publish-latency-root-cause-and-simplification.md](publish-latency-root-cause-and-simplification.md)
 - [schedule-lag-measurement-2026-12-10.json](schedule-lag-measurement-2026-12-10.json)
 - [sim.py](sim.py)
+
+Archived documents retain their original relative links. Use the local links above for scripts and measurements, and [the November analysis in VCM](https://github.com/FedorMilovanov/video-channel-manager/blob/2da4952af8a6bb0b88e62da7e2395ba49734f61f/docs/audits/2026-11-30-telegram-queue-stall-analysis.md) for the source report.

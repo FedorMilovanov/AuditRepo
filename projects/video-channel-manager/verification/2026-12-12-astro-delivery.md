@@ -1,4 +1,4 @@
-# VCM · Доставка и восстановление · ASTRO W01–W04
+# VCM · Доставка и восстановление · ASTRO W01–W05
 
 12 декабря 2026 года · [MASTER](../verified/MASTER_BUG_MATRIX.md) · [история изменений](../verified/CLOSURE_LEDGER.md) · [исходная волна 10 декабря](2026-12-10-publication-delivery-wave2.md) · [предыдущие расследования 8 декабря](2026-12-08-publication-reliability.md).
 
@@ -228,4 +228,73 @@ ValueError accepted not_dispatched True
 pending next pending publication
 RuntimeError accepted may_exist False
 conflict confirmed_absent True
+```
+
+## W05 · Изоляция, перезапуск и точные границы окна
+
+Два дополнительных опыта на том же SHA. Запускать блоки отдельно из корня VCM с Python 3.12. Из локального кода извлечены указанные определения. Входные разрешения и загрузка подтверждённого состояния заменены фикстурами, сеть не вызывается. Эти эксперименты не доказывают обход защиты workflow.
+
+### Повтор одного intent в чистой рабочей копии
+
+Для обычной публикации (не audio) _send_persisted_once использует локальные файлы claim и outcome. Два вызова на одном каталоге оставляют один принятый эффект. Третий вызов с тем же конвертом и моделируемым тем же допущенным состоянием в новом каталоге увеличивает счётчик до двух. Это граница гарантии самой функции. Штатный QUIZ дополнительно проверяет защищённый ledger, строгую последовательность и общий writer. Подтверждённого двойного POST в production нет. Для VCM-INTENT не добавлять автоматический повтор команды send-once с сохранённым конвертом. Рестарт должен сначала восстановить исход по неизменному ID. Если исход отсутствует и вызов мог произойти, нужна сверка. Автотест для MAX — две изолированные рабочие копии с настоящей тестовой Git-веткой, конфликт записи, завершение процесса сразу после принятия запроса и до сохранения результата. Убедиться, что после повторного запуска всего workflow счётчик провайдера остался 1.
+
+```python
+from __future__ import annotations
+from pathlib import Path
+from types import SimpleNamespace as N
+import ast, tempfile, hashlib, os
+src=Path('src/video_channel_manager/telegram_multichannel_cli.py')
+names={'_local_dispatch_paths','_write_atomic_outcome','_send_persisted_once'}
+for fn in ast.parse(src.read_text()).body:
+    if isinstance(fn,ast.FunctionDef) and fn.name in names:
+        exec(compile(ast.Module(body=[fn],type_ignores=[]),str(src),'exec'))
+require_execution_not_held = _require_runtime_profile = _require_release_target = lambda *a: None
+load_ledger = verify_persisted_intent = lambda *a: None
+GenericAudioPayload = str
+verify_dispatch_against_release = lambda *a: N(payload=1)
+env=N(intent_id="example-123456789",target=None,model_dump_json=lambda **kw:"{}")
+accepted=[]
+def _send_exact_payload(*a):
+    accepted.append(1)
+    return env
+with tempfile.TemporaryDirectory() as t:
+    for folder in ['first','first','clean-copy']:
+        p=Path(t)/folder
+        try:
+            _send_persisted_once(None,None,p/'ledger.json',env,p/'export.json')
+        except ValueError as exc:
+            print(str(exc))
+        print(folder,len(accepted))
+```
+
+### Граница свежести и область блокировки
+
+При слоте 11 декабря 13:00 МСК и лимите 360 минут за секунду до начала вернулось publication_not_due, в начале и на 21 599-й секунде publication_fresh, на 21 600-й publication_too_stale. На дате следующего элемента старый pending переходит в skipped, старые skipped и published уже пропускаются. Для unknown, dispatching и failed следующий элемент не выбирается. Это ограничение одной строгой серии. Для VCM-RETRY особенно важно различать failed с доказанным отсутствием эффекта и неизвестный исход. Приёмка — исправить временную ошибку без перевыпуска всей серии. Независимую серию проверять отдельным контрольным заданием. Не разрешать обход зависимого элемента одним лишь возрастом записи.
+
+```python
+from __future__ import annotations
+from datetime import datetime,UTC,timedelta
+from dataclasses import dataclass
+from zoneinfo import ZoneInfo
+from types import SimpleNamespace as N
+from pathlib import Path
+import ast
+DEFAULT_MAX_LAG_MINUTES=360
+for name in ['telegram_multichannel_state','telegram_publication_freshness']:
+    src=Path('src/video_channel_manager/'+name+'.py')
+    for fn in ast.parse(src.read_text()).body:
+        if isinstance(fn,(ast.ClassDef,ast.FunctionDef)) and fn.name in {
+            'publication_window','FreshnessDecision','publication_deadline','publication_freshness',
+            'strict_next_item','skip_expired_pending_by_freshness'}:
+            exec(compile(ast.Module(body=[fn],type_ignores=[]),str(src),'exec'))
+require_execution_not_held = verify_ledger_against_release = lambda *a: None
+start=datetime(2026,12,11,10,tzinfo=UTC)
+r=N(timezone="Europe/Moscow",items=[N(publication_id='a',scheduled_at=start),N(publication_id='b',scheduled_at=start+timedelta(days=2))])
+for delta in [-1,0,21599,21600]:
+    print(delta,publication_freshness(r,'a',now=start+timedelta(seconds=delta)).reason)
+for state in ['pending','unknown','dispatching','failed','skipped','published']:
+    led=N(entries={'a':N(state=state),'b':N(state='pending')})
+    skipped=skip_expired_pending_by_freshness(r,led,now=start+timedelta(days=2))
+    item,reason=strict_next_item(r,led)
+    print(state,skipped,item.publication_id if item else reason)
 ```
