@@ -79,9 +79,12 @@ export function effectiveReduced(policyReduced: boolean, vtGate: boolean): boole
  *  cancel; the explicit driver keeps the same token guard (cancelAll/isLive). */
 export const INTERRUPTION_RULE = 'a new view transition settles the previous one (probe T6); keep one token guard for both drivers';
 
-/** Y8 (cross-doc matrix): required in BOTH documents, page-1 alone is a no-op. */
+/** Y8 (cross-doc matrix): required in BOTH documents, page-1 alone is a no-op.
+ *  Regex-level check: tolerates `;`, newlines and comments inside the block
+ *  (real B3 fixture `@view-transition { navigation: auto; }` works in Chromium 153
+ *  runtime probes — defect reported by CONTOUR-08 suite Y13b, fixed here). */
 export function hasCrossDocAtRule(css: string): boolean {
-  return /@view-transition\s*\{\s*navigation:\s*auto\s*\}/.test(css);
+  return /@view-transition\s*\{[^}]*navigation\s*:\s*auto(?![\w-])[^}]*\}/.test(css);
 }
 
 export interface VTDecision { ok: boolean; reason?: string }

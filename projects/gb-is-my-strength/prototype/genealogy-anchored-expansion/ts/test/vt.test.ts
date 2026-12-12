@@ -43,6 +43,12 @@ test('Y8: cross-doc at-rule required in both documents', () => {
   assert.equal(hasCrossDocAtRule('@view-transition { navigation: auto }'), true);
   assert.equal(hasCrossDocAtRule('/* product css has none */'), false);
   assert.equal(hasCrossDocAtRule('@view-transition { navigation: none }'), false);
+  // real B3 fixture form (CONTOUR-08 Y13b): trailing `;`, newlines, comments
+  assert.equal(hasCrossDocAtRule('@view-transition { navigation: auto; }'), true);
+  assert.equal(hasCrossDocAtRule('@view-transition {\n  /* gate */\n  navigation: auto;\n}'), true);
+  // lookalike values must NOT match
+  assert.equal(hasCrossDocAtRule('@view-transition { navigation: autoflow }'), false);
+  assert.equal(hasCrossDocAtRule('@view-transition { navigation: auto-x }'), false);
 });
 
 test('combined gate: decision reasons are explicit', () => {
