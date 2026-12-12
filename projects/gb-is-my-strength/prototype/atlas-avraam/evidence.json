@@ -1,6 +1,6 @@
 {
-  "candidate": "W05",
-  "baseline": "0b16cd05b5dc59597ecdc263d5f60e55f45a04f1",
+  "candidate": "W06",
+  "baseline": "401df59f295539eb4f2e530d72651f056e91f9af",
   "browser": "Chromium 141.0.7390.0",
   "screens": [
     "1440x1010",
@@ -8,6 +8,7 @@
     "320x568",
     "844x390"
   ],
+  "galleryExtra": "1024x768",
   "checks": {
     "compare.py": [
       "1440 31 localizations OK",
@@ -16,10 +17,10 @@
       "844 31 localizations OK"
     ],
     "qa.py": [
-      "errors [] final 0 -35.43402777777783 1900 1500.8680555555557",
-      "errors [] final 0 -965.7692307692307 1900 3361.5384615384614",
-      "errors [] final 0 -478.4375 1900 2386.875",
-      "errors [] final -505.1724137931035 165 2910.344827586207 1100"
+      "errors [] final 0 -34.609375 1900 1499.21875",
+      "errors [] final 0 -951.1538461538462 1900 3332.3076923076924",
+      "errors [] final 0 -496.25 1900 2422.5",
+      "errors [] final -514.3533123028392 165 2928.7066246056784 1100"
     ],
     "measure.py": [
       "1440 profile, reverse, keyboard, layout OK []",
@@ -33,46 +34,104 @@
       "320 19 forward, back and exit OK",
       "844 19 forward, back and exit OK"
     ],
-    "interactions.py": [
-      "Image handler with local fixture OK"
-    ],
     "scan.py": [
       "320 -1 [5, []]",
-      "320 1 [4, []]",
-      "320 2 [7, []]",
-      "320 0 [10, []]",
-      "390 -1 [8, []]",
-      "390 1 [5, []]",
+      "320 1 [5, []]",
+      "320 2 [8, []]",
+      "320 0 [9, []]",
+      "390 -1 [9, []]",
+      "390 1 [6, []]",
       "390 2 [8, []]",
       "390 0 [12, []]",
-      "1440 -1 [12, []]",
+      "1440 -1 [11, []]",
       "1440 1 [9, []]",
       "1440 2 [8, []]",
-      "1440 0 [12, []]",
+      "1440 0 [11, []]",
       "844 -1 [12, []]",
-      "844 1 [10, []]",
+      "844 1 [11, []]",
       "844 2 [7, []]",
-      "844 0 [12, []]"
+      "844 0 [11, []]"
+    ],
+    "hotspots.py": [
+      "1440 ur True",
+      "1440 harran True",
+      "1440 mari True",
+      "1440 babylon True",
+      "1440 dan True",
+      "1440 shechem True",
+      "1440 hebron True",
+      "1440 beersheba True",
+      "1440 kadesh True",
+      "1440 gerar True",
+      "390 ur True",
+      "390 harran True",
+      "390 mari True",
+      "390 babylon True",
+      "390 dan True",
+      "390 shechem True",
+      "390 hebron True",
+      "390 beersheba True",
+      "390 kadesh True",
+      "390 gerar True",
+      "320 ur True",
+      "320 harran True",
+      "320 mari True",
+      "320 babylon True",
+      "320 dan True",
+      "320 shechem True",
+      "320 hebron True",
+      "320 beersheba True",
+      "320 kadesh True",
+      "320 gerar True",
+      "844 ur True",
+      "844 harran True",
+      "844 mari True",
+      "844 babylon True",
+      "844 dan True",
+      "844 shechem True",
+      "844 hebron True",
+      "844 beersheba True",
+      "844 kadesh True",
+      "844 gerar True"
+    ],
+    "gallerycheck.py": [
+      "1440 ['ur', 'harran', 'mari', 'babylon', 'shechem', 'beersheba', 'kadesh'] [1440, 1010]",
+      "390 ['shechem', 'kadesh'] [390, 844]",
+      "320 ['shechem', 'hebron'] [320, 568]",
+      "844 ['ur', 'harran', 'kadesh'] [844, 390]",
+      "1024 ['ur', 'harran', 'mari', 'babylon', 'shechem', 'beersheba', 'kadesh'] [1024, 768]"
     ]
   },
+  "printPages": 3,
+  "printSourceLinks": 10,
   "sha256": {
-    "Abraham.html": "77c321d365cee5f66a2e90455a8a112f71caebd1337c165e39a82a31ec8d1b9b",
-    "Abraham.pdf": "cc85c88dd1585296559637d0bbab60dd6affda52fdea40507ee1685807774581",
-    "F.png": "149cd5d369ee6bf17e1d40340d0604cc8c8bb8b704040c39c13a459b3fc3fb15",
-    "mamre.png": "b4200eb41c5ad1a6b25df45ea58e46132704bf60fc8f05ca302bc7923e5fa297",
-    "sodom390.png": "c9b338b11dd470c3ac1bfbacdb76bd873517efef306eea86589c3cb67cc91b7b",
-    "event390-2.png": "6ed822d924156338b64467ee3572b1dfe7af8cdd2a22b711dec6d777a2922550",
-    "all5.webp": "bd9ea107f673084a2856f172238848fde7603de0470d12e40ab84f201aef4aa7",
-    "local5.webp": "e212ada2944dc034bb0e2c9cdc9cd9077624a005db61e344a3c7e27daaa9f3fd",
+    "Abraham.html": "32f0bb5cb22c593398ffbe96aebaf31f60f17533e3c7628203b8bcdc62c36afc",
+    "Abraham.pdf": "83f90cad72f6b2c2699bec345b2f6e31e1c9fb6afe193e7be7b285fd6e2df59a",
+    "atlas1440.png": "f5fb48453d3ae590955e4360e5e2c1df350012d614c34bd8b0daf53d4828e8d9",
+    "atlas390.png": "d94d5c123168a0da20fb4b71b85eb39f6272b2450a411e72f130ff330aaa7119",
+    "gallery1440.png": "e97d8a5780f4f098b801eea329df48f682a8f34816f83fc21945af253685a898",
+    "case390.png": "a78a4ad3dc939c1935a5423471acf23169bb6f92ad49bc79d73d28419ce47992",
+    "type-proof.png": "67546f23cb03300e2b3c8929c96f0208445a05f3d3f800b997e0d0ae83e53e73",
     "engine.js": "13ffc34a8c2300a51736c64a9f4eb042a3d8f7d75ff6c16d28e5208a053e4b7d",
     "registry.json": "b48950dbf5c3d08e6d8b6a7c4f616dabbd69302a10d7439649be2ad29a4b2d97",
-    "route.json": "b33e9a0c0610a21421e1b290cf097a83e40f88b987e3916319cc678f73dd39fa"
+    "route.json": "b33e9a0c0610a21421e1b290cf097a83e40f88b987e3916319cc678f73dd39fa",
+    "illustrations/babylon.svg": "55f71f47c12e96545198aa711a1a5e430c93894e947ef8173a4c7389f2dbd708",
+    "illustrations/beersheba.svg": "6b75a4fa5663179d6788b897584acf113b9a9e7918cf2e881fb83669fc9fcc62",
+    "illustrations/dan.svg": "7c54e6c1207fcec1cd6979d1f07a0c5a7e85e88af5fd89d8cbd1fa4638cf3e06",
+    "illustrations/gerar.svg": "75c790c7912a347bd634679a0162288471ddfd1e8be85a33cb9645f05d7a4807",
+    "illustrations/harran.svg": "8c5dd644a674af5a5733372d2821e6d979451accf49d53460f6a8918567adf4f",
+    "illustrations/hebron.svg": "9624714712b2bd37d04f6c55338cb00c69222869325aedc19b8d402b90c2cc96",
+    "illustrations/kadesh.svg": "5c89bf3171f5066ccae34b0d48f597f05b540e4d217371f80b626e031699327f",
+    "illustrations/mari.svg": "093c3aeeef5569be4e32d6e74f23df4dacf78519f42916187af86218576636d6",
+    "illustrations/shechem.svg": "168161b37da860e13198bcc56341633d170d380a1a6af3931744fb6588f98793",
+    "illustrations/ur.svg": "dcb2fcf7a11732dfbc8b6f1d2cffc0ecbe78c0fdcae12bcd55471eccc3093250"
   },
   "limitations": [
     "Chromium only",
     "photo retry uses a fixture",
     "modern terrain",
     "no historic route inferred",
-    "standalone candidate only"
+    "standalone candidate only",
+    "illustrations are interpretations"
   ]
 }

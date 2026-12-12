@@ -1,0 +1,75 @@
+#museum{color:#763c22;background:#f7ecd5;border:1px solid #c69a5d;font-weight:bold}
+#illuminations{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+#illuminations>svg{width:100%;height:100%;position:absolute}
+#illuminations .etch{pointer-events:auto;position:absolute;min-width:0;min-height:0;border:0;padding:0;background:none;filter:drop-shadow(0 1px 1px #ffecbf) drop-shadow(0 2px 2px #51250e66);transition:transform .18s}
+.etch svg,#collection svg{width:100%;display:block;pointer-events:none}
+#illuminations .etch:is(:focus-visible,:hover){transform:scale(1.13);filter:drop-shadow(0 0 5px #fff3a7);z-index:1}
+#stage.bare :is(#me-markers,#me-waypoints,#sodomRange,#me-paths,.me-header,.me-layers,#reader,#overviewTitle,#locators){visibility:hidden!important;pointer-events:none!important}
+#stage.bare #me-markers *{visibility:hidden!important;pointer-events:none!important}
+#stage.bare #illuminations{display:none}
+#collection{width:min(865px,95vw);padding:17px 26px 26px;background:#fcf6e8;color:#253b34;border:1px solid #b9965a;font:17px/1.45 alegreya,Georgia,serif}
+#collection header,.museumActions,#filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#collection #dismiss{margin-left:auto;font-size:23px}
+#collection button{font:15px pt-sans,Arial;color:#193e37;border:1px solid #cabea6;background:transparent}
+#collection h2{font:700 clamp(32px,3vw,44px)/1.04 cormorant-garamond,serif;margin:10px 0 14px;outline:none}
+#collection button:is([aria-pressed=true],:hover),#collection #reveal{background:#15453e;color:#fff4d9}
+#cabinet{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+#collection #cabinet button{display:flex;align-items:center;gap:12px;padding:8px 10px;text-align:left;font:600 19px/1.15 alegreya,serif}
+#cabinet svg{width:29%;flex:none}
+#cabinet small,.rubric,#collection strong,.plate small{font:700 13px pt-sans,Arial;display:block;letter-spacing:.07em;color:#97522b;margin-bottom:4px}
+#cabinet button:hover small{color:#f3ca87}
+.exhibit{display:grid;grid-template-columns:40% 1fr;gap:27px;margin:12px 0}
+.plate{align-self:center;text-align:center;background:radial-gradient(ellipse,#f3e3bb,transparent 71%)}
+.plate small{margin-top:14px;font-weight:400}
+.limits{padding-left:12px;border-left:2px solid #b3894e}
+.refs{font:15px/1.5 pt-sans,Arial}
+.museumActions{justify-content:center}
+#collection a{overflow-wrap:anywhere}
+#stage .me-layers{max-height:calc(100% - 112px);overflow:auto}
+#rail h1,#overviewTitle{font-family:cormorant-garamond,serif;font-weight:700}
+#chapters button,#rail p,#stepRef+#jump,#brief{font-family:alegreya,serif}
+#rail #chapters button{font-weight:600;font-size:17px}
+nav button,nav select,footer,#chapters small{font-family:pt-sans,Arial}
+#stage .me-place-label,#stage #me-waypoints text{font-family:alegreya,serif!important;font-weight:700!important}
+#stage .me-place-label{font-size:16px}
+#stage .script,#stage .geo{font-family:cormorant-garamond,serif;font-weight:700;letter-spacing:.16em}
+#stage .script.marine,#stage .geo:is(.g8,.g9,.g10,.g17,.g18,.g19,.g20,.g21,.g24){font-family:alegreya,serif;font-style:italic;font-weight:500;letter-spacing:.065em}
+#stage .script.ridge{letter-spacing:.29em}
+#stage .script.land{fill:#573521;stroke:#ffecc399}
+body[data-art=D] #stage .me-place-label{font-family:lora,serif!important;font-weight:600!important;font-size:14px}
+body[data-art=D] #stage .geo{font-family:lora,serif}
+@media(max-width:960px) and (min-height:481px){
+ nav{grid-template-columns:repeat(12,minmax(0,1fr))}
+ nav #artwork,nav #sequence,nav #museum,nav #begin{grid-row:1;grid-column:span 3;padding:0 1px}
+ nav #profile,nav #sites,nav #area{grid-row:2;grid-column:span 4}
+ #stage .me-place-label{font-size:14px}
+}
+@media(max-width:600px){
+ #collection{padding:10px 14px 20px}
+ #collection header{position:sticky;top:-10px;background:#fcf6e8;z-index:1}
+ #cabinet{grid-template-columns:1fr}
+ .exhibit{display:block}
+ .plate svg{max-width:185px;margin:auto}
+ .plate small{margin:0 0 15px}
+ #collection button{padding:5px 8px;font-size:14px}
+ #filters{gap:4px}
+}
+@media(max-height:480px){nav #museum{min-width:60px}}
+@media print{body #stage #illuminations{display:block!important}#collection{display:none!important}}
+body.bare-mode footer span:first-child{font-size:0}
+body.bare-mode footer span:first-child::before{content:'География  ·  Для возврата нажмите «Музей +»';font:13px pt-sans}
+body.bare-mode #stage :is(.g11,.g12,.g13){display:none}
+#stage #illuminations .etch svg{overflow:visible}
+body[data-art=C] .etch svg{filter:sepia(1) saturate(.72) contrast(1.05)}
+body[data-art=E] .etch svg{filter:sepia(.4) saturate(1.28)}
+#stage .etch:focus-visible{outline:2px solid #16443b;border-radius:4px}
+#stage.bare #me-waypoints *{visibility:hidden!important}
+#collection .plate svg{max-height:245px}
+#collection .limits{font:16px/1.35 pt-sans;color:#584636}
+@media(max-width:480px){#cabinet small{font-size:12px}#collection .plate svg{max-height:113px}}
+body[data-art=F] #stage :is(.g8,.g9,.g17){display:none}
+#stage .script.water{font:italic 500 clamp(var(--min-type,10px),20px,var(--max-type,21px)) alegreya;letter-spacing:.07em;fill:#0a4b67;stroke:#fff4d9;stroke-width:var(--halo,2px)}
+#stage svg[data-zoom-bucket=overview] .channel{display:none}
+#stage svg[data-zoom-bucket=detail] .script.channel{display:inline;font-size:clamp(var(--min-type,5px),8px,var(--max-type,10px))}
+#stage svg[data-zoom-bucket=region] .script.channel{font-size:9px}
+@media(min-width:961px) and (max-width:1159px){nav{gap:5px}}

@@ -75,4 +75,6 @@ for file,key in [('engine.js','engine'),('route.json','candidate')]:
 eng=subprocess.run(['patch','--batch','--fuzz=0','-s','-o','-', 'engine.js','engine-study.patch'],capture_output=True,check=True).stdout.decode()
 P('pilot.js').write_text(eng)
 from profiles import sections
-P('Abraham.html').write_text(read('template.html').replace('@@PROFILE',read('profile.js')).replace('@@PAIRS',js(sections(r,reg))).replace('@@STYLE',read('atlas.css')).replace('@@SHELL',read('atlas.js')+'\n'+read('versions.js')).replace('@@JOURNEY',read('journey.js')).replace('@@ENGINE',eng).replace('@@DATA',js(r)).replace('@@SVG',js(svg)).replace('@@IMG',js(imgs)).replace('@@LOCAL',js(local)))
+from museum import exhibits
+from typefaces import css
+P('Abraham.html').write_text(read('template.html').replace('@@PROFILE',read('profile.js')).replace('@@PAIRS',js(sections(r,reg))).replace('@@STYLE',css()+read('atlas.css')+read('museum.css')).replace('@@MUSEUM',read('museum.js').replace('@@ITEMS',js(exhibits(r)))).replace('@@SHELL',read('atlas.js')+'\n'+read('versions.js')).replace('@@JOURNEY',read('journey.js')).replace('@@ENGINE',eng).replace('@@DATA',js(r)).replace('@@SVG',js(svg)).replace('@@IMG',js(imgs)).replace('@@LOCAL',js(local)))

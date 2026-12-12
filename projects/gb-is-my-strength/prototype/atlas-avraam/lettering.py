@@ -1,6 +1,10 @@
 """Label baselines in W10 projected units. These curves never represent travel."""
 def lettering():
     items=[
+    # Smoothed offsets beside GMT sections 1322–1374, 1267–1325, 4559–4621.
+    ('euphrates','Евфрат','M1176 709 Q1244 701 1272 750 T1347 795',21,'water'),
+    ('tigris','Тигр','M1390 589 C1410 638 1417 698 1463 742',21,'water'),
+    ('jordan','Иордан','M720 920 Q730 873 723 840',9,'water channel'),
     ('anatolia','АНАТОЛИЯ','M280 290 Q499 198 744 230',29,'land'),
     ('med','СРЕДИЗЕМНОЕ МОРЕ','M15 687 Q245 659 495 619',26,'marine'),
     ('mes','МЕСОПОТАМИЯ','M1060 407 Q1290 501 1510 685',26,'land'),

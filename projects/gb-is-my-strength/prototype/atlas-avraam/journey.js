@@ -33,6 +33,7 @@ function travel(i){
  const [id,label,ref,chapter]=sequence[i]
  map.close();if(current<0){if(main.dataset.activeStory!=='main')map.setStory('main')}
  endJourney();current=i;journey.hidden=false;area.selectedIndex=i<2?1:id==="egypt"?3:2;main.dataset.travel=id
+ collection.revealLayers(id)
  const place=data.places.find(p=>p.id===id)
  const [x,y,w]=regions[id]||[place.x,place.y,innerWidth<560?270:510]
  const ratio=main.clientWidth/main.clientHeight

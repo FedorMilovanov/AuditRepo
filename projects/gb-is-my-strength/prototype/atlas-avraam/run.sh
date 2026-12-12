@@ -1,16 +1,17 @@
 set -eu
 python build.py
+python specimen.py
 python print.py
-pdftoppm -scale-to 900 -singlefile -png Abraham.pdf proof
+pdftoppm -scale-to 900 -f 1 -l 1 -singlefile -png Abraham.pdf proof
 python interactions.py
-python compare.py
-python -u qa.py &
-qa=$!
-python scan.py &
-scan=$!
-python pathcheck.py &
-pathcheck=$!
-python measure.py
-wait "$qa"
-wait "$scan"
-wait "$pathcheck"
+for suite in 'qa gallerycheck hotspots' 'scan pathcheck measure compare'; do
+ pids=''
+ for test in $suite; do
+  python -u "$test.py" > "$test.log" 2>&1 &
+  pids="$pids $!"
+ done
+ failed=0
+ for pid in $pids; do wait "$pid" || failed=1; done
+ for test in $suite; do cat "$test.log"; done
+ test "$failed" = 0 || exit 1
+done
