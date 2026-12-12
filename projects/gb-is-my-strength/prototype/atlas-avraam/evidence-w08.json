@@ -1,0 +1,245 @@
+{
+  "candidate": "W08",
+  "baseline": "8a4cfaa849be42bd9bde422c23c8bb59a20d98ff",
+  "browser": "Chromium 141.0.7390.0",
+  "screens": [
+    "1440x1010",
+    "390x844",
+    "320x568",
+    "844x390"
+  ],
+  "galleryExtra": "1024x768",
+  "checks": {
+    "pinch.py": [
+      "390 pinch errors [2.0208271316027473e-05, 3.943516001670936e-05, 1.540724460555127e-05]",
+      "844 pinch errors [6.977140061325215e-05, 0.00010263723318842262, 4.250786482699231e-05]",
+      "1440 pinch errors [0, 6.648271999301706e-05, 6.591373402301886e-05]"
+    ],
+    "switches.py": [
+      "390 light 6 switch OK",
+      "390 dark 6 switch OK",
+      "390 light 5 switch OK",
+      "390 dark 5 switch OK",
+      "1440 light 6 switch OK",
+      "1440 dark 6 switch OK",
+      "1440 light 5 switch OK",
+      "1440 dark 5 switch OK"
+    ],
+    "interrupt.py": [
+      "390 wheel manual preserved 867.9647316152436 200.502093210132 633.1552687427686 1110.4569328719326",
+      "390 drag manual preserved 760.4039586281034 0 874.4174651750934 1533.5937081532406",
+      "1440 wheel manual preserved 807.5245088996826 480.45826526060813 684.8945804431856 540.4246298809512",
+      "1440 drag manual preserved 708.3412454413497 493.144615026387 851.7532791054072 672.0865717941103"
+    ],
+    "native.py": [
+      "390 rotated OK [61.125, 61.1289, 709.5, 74.125, 715.5]",
+      "844 rotated OK [66.140625, 66.1446, 347.5, 85.140625, 353.5]",
+      "1280 rotated OK [100.3125, 100.314, 663.5, 119.3125, 669.5]",
+      "320 rotated OK [100.3125, 100.314, 433.5, 113.3125, 439.5]",
+      "1024 rotated OK [80.25, 80.2513, 711.5, 99.25, 717.5]",
+      "1440 rotated OK [90.28125, 90.2827, 952.453125, 114.28125, 959.453125]"
+    ],
+    "lookupcheck.py": [
+      "390 search + reset OK",
+      "1440 search + reset OK"
+    ],
+    "motion.py": [
+      "1440 0 frames changes jump [69, 11, 0]",
+      "1440 1 frames changes jump [73, 15, 0]",
+      "390 0 frames changes jump [60, 14, 0]",
+      "390 1 frames changes jump [67, 17, 0]",
+      "1440 Shechem [130, 121, 113, 105, 98]",
+      "390 Shechem [61, 56, 53, 48.619476318359375, 46]"
+    ],
+    "flight.py": [
+      "1440 begin frames samples maxOffset [53, 88, 99.40436876102751]",
+      "1440 next frames samples maxOffset [64, 41, 124.69675418877586]",
+      "1440 rapid frames samples maxOffset [53, 241, 131.5997120494738]",
+      "390 begin frames samples maxOffset [69, 146, 82.37377124165286]",
+      "390 next frames samples maxOffset [56, 42, 65.81560833293173]",
+      "390 rapid frames samples maxOffset [46, 138, 62.01169612064433]"
+    ],
+    "transitions.py": [
+      "1440 keyboard, GB projection, 7 styles OK",
+      "390 keyboard, GB projection, 7 styles OK",
+      "568 keyboard, GB projection, 7 styles OK",
+      "844 keyboard, GB projection, 7 styles OK"
+    ],
+    "audit.py": [
+      "1440 scale [108.34375, 7, 928.265625, 935.265625, 108.356]",
+      "390 scale [75, 6, 709.5, 715.5, 75.0101]",
+      "320 scale [61.90625, 6, 433.5, 439.5, 61.9193]",
+      "844 scale [99.03125, 6, 347.5, 353.5, 99.0419]",
+      "1024 scale [120.390625, 6, 711.5, 717.5, 120.396]",
+      "1280 scale [97.625, 6, 663.5, 669.5, 97.636]"
+    ],
+    "corpuscheck.py": [
+      "1440 archive + notes OK []",
+      "390 archive + notes OK []",
+      "320 archive + notes OK []",
+      "844 archive + notes OK []"
+    ],
+    "leaders.py": [
+      "1440 -1 7 []",
+      "1440 1 4 []",
+      "1440 2 4 []",
+      "1440 0 7 []",
+      "390 -1 2 []",
+      "390 1 4 []",
+      "390 2 3 []",
+      "390 0 4 []",
+      "320 -1 3 []",
+      "320 1 3 []",
+      "320 2 1 []",
+      "320 0 4 []",
+      "844 -1 6 []",
+      "844 1 4 []",
+      "844 2 2 []",
+      "844 0 6 []"
+    ],
+    "returncheck.py": [
+      "1440 \u041b\u0435\u0441\u0442\u043d\u0438\u0446\u044b \u0437\u0438\u043a\u043a\u0443\u0440\u0430\u0442\u0430 delta 0 caption True",
+      "1440 \u0412\u043e\u0434\u0430 \u043d\u0430 \u0441\u0442\u0435\u043d\u0435 \u0434\u0432\u043e\u0440\u0446\u0430 delta 6.103515625e-05 caption True",
+      "390 \u041b\u0435\u0441\u0442\u043d\u0438\u0446\u044b \u0437\u0438\u043a\u043a\u0443\u0440\u0430\u0442\u0430 delta 0.0 caption True",
+      "390 \u0412\u043e\u0434\u0430 \u043d\u0430 \u0441\u0442\u0435\u043d\u0435 \u0434\u0432\u043e\u0440\u0446\u0430 delta 0 caption True",
+      "320 \u041b\u0435\u0441\u0442\u043d\u0438\u0446\u044b \u0437\u0438\u043a\u043a\u0443\u0440\u0430\u0442\u0430 delta 0.0 caption False",
+      "320 \u0412\u043e\u0434\u0430 \u043d\u0430 \u0441\u0442\u0435\u043d\u0435 \u0434\u0432\u043e\u0440\u0446\u0430 delta 0 caption False",
+      "844 \u041b\u0435\u0441\u0442\u043d\u0438\u0446\u044b \u0437\u0438\u043a\u043a\u0443\u0440\u0430\u0442\u0430 delta 1.5909638477751287e-06 caption False",
+      "844 \u0412\u043e\u0434\u0430 \u043d\u0430 \u0441\u0442\u0435\u043d\u0435 \u0434\u0432\u043e\u0440\u0446\u0430 delta 6.103515625e-05 caption False"
+    ],
+    "compare.py": [
+      "1440 31 localizations OK",
+      "390 31 localizations OK",
+      "320 31 localizations OK",
+      "844 31 localizations OK"
+    ],
+    "qa.py": [
+      "errors [] final 0 -34.609375 1900 1499.21875",
+      "errors [] final 0 -951.1538461538462 1900 3332.3076923076924",
+      "errors [] final 0 -496.25 1900 2422.5",
+      "errors [] final -953.6593059936909 0 3807.3186119873817 1430"
+    ],
+    "measure.py": [
+      "1440 profile, reverse, keyboard, layout OK []",
+      "390 profile, reverse, keyboard, layout OK []",
+      "320 profile, reverse, keyboard, layout OK []",
+      "844 profile, reverse, keyboard, layout OK []"
+    ],
+    "pathcheck.py": [
+      "390 19 forward, back and exit OK",
+      "1440 19 forward, back and exit OK",
+      "320 19 forward, back and exit OK",
+      "844 19 forward, back and exit OK"
+    ],
+    "scan.py": [
+      "320 -1 [5, []]",
+      "320 1 [5, []]",
+      "320 2 [8, []]",
+      "320 0 [9, []]",
+      "390 -1 [9, []]",
+      "390 1 [6, []]",
+      "390 2 [8, []]",
+      "390 0 [12, []]",
+      "1440 -1 [11, []]",
+      "1440 1 [9, []]",
+      "1440 2 [8, []]",
+      "1440 0 [11, []]",
+      "844 -1 [11, []]",
+      "844 1 [11, []]",
+      "844 2 [7, []]",
+      "844 0 [11, []]"
+    ],
+    "hotspots.py": [
+      "1440 ur True",
+      "1440 harran True",
+      "1440 mari True",
+      "1440 babylon True",
+      "1440 dan True",
+      "1440 shechem True",
+      "1440 hebron True",
+      "1440 beersheba True",
+      "1440 kadesh True",
+      "1440 gerar True",
+      "390 ur True",
+      "390 harran True",
+      "390 mari True",
+      "390 babylon True",
+      "390 dan True",
+      "390 shechem True",
+      "390 hebron True",
+      "390 beersheba True",
+      "390 kadesh True",
+      "390 gerar True",
+      "320 ur True",
+      "320 harran True",
+      "320 mari True",
+      "320 babylon True",
+      "320 dan True",
+      "320 shechem True",
+      "320 hebron True",
+      "320 beersheba True",
+      "320 kadesh True",
+      "320 gerar True",
+      "844 ur True",
+      "844 harran True",
+      "844 mari True",
+      "844 babylon True",
+      "844 dan True",
+      "844 shechem True",
+      "844 hebron True",
+      "844 beersheba True",
+      "844 kadesh True",
+      "844 gerar True"
+    ],
+    "gallerycheck.py": [
+      "1440 ['ur', 'harran', 'mari', 'babylon', 'shechem', 'hebron', 'beersheba'] [1440, 1010]",
+      "390 ['shechem', 'kadesh'] [390, 844]",
+      "320 ['shechem', 'hebron', 'gerar'] [320, 568]",
+      "844 ['ur', 'harran', 'mari', 'babylon', 'kadesh', 'gerar'] [844, 390]",
+      "1024 ['ur', 'harran', 'mari', 'babylon', 'shechem', 'beersheba', 'kadesh'] [1024, 768]"
+    ]
+  },
+  "tourSha256": "31e67c53c58e2c95705ae8806a5296c9440b211f10b377332161cb85b4a2c0c0",
+  "preFinalSuiteHtml": "897cf9cd6f96a00106a1d315c3b4854e256d587a1904a4cab08f219d45aa5933",
+  "finalDelta": "Layer contrast and ending narrative before area flyTo. Final motion, tour, lookup and related checks separate.",
+  "printPages": 4,
+  "printSourceLinks": 10,
+  "sha256": {
+    "Abraham.html": "2a5663f75d894183ffdef03e06701f50927d02d8e04b860226f69dabf0c49fd0",
+    "Abraham.pdf": "bb04b94c9e745b7a1a931c354ddcdf9715500fb024d7f01f4bb26c03d7cd5f32",
+    "atlas1440.png": "53a15888d05c61e79e654cbb43e76da7e036d53fafe85ffa7d7f43ae1fd0a5eb",
+    "atlas390.png": "76897d1ae53c1ff99802d09d5311c5b0268c1fa36e06b54c75a13b5cc115bc26",
+    "gallery1440.png": "743130620e1963da68befe23a4e1e58561521a44c49752447a53a89835394513",
+    "case390.png": "18ca9ae7efb7d7c1d1b641033d1faa71377aef2ecfd33b89ae2395a0d301ce28",
+    "caravan1440.png": "9645fec4a997b2fdf094a96760ac30e16e720b1df7ccf7024d9e3c15b547ffde",
+    "caravan390.png": "de62d94828dd436e65503ad87a4b48523001f54414268b2a2d92ee70829b0466",
+    "archive1440.png": "e7acd6d7108c16df7ccd9a3751be6c0a6e70bd25117d183dd347af608d1adab7",
+    "archive390.png": "f360eb02f7702c26245f008ce6fe622eb98eb4a5737e84a6a8645ca9ce9e00a9",
+    "ur1440.png": "40cd79371bdc778e5f5d603d40a345a519d3dbca07d387ffd7e15b9f019b3658",
+    "ur390.png": "25c9fd120737eb26502132c48b888d163defd1ea6a5bed32c3e9627091386f56",
+    "F.png": "5945518ede942b7a0190f87b057147b6cef7234b9fb2111cc168101029468888",
+    "G.png": "8c44760c6e7fa13027aa3e87da23e7d87653675d62b2c5f8a7e2fc0bb34fbee4",
+    "type-proof.png": "67546f23cb03300e2b3c8929c96f0208445a05f3d3f800b997e0d0ae83e53e73",
+    "engine.js": "13ffc34a8c2300a51736c64a9f4eb042a3d8f7d75ff6c16d28e5208a053e4b7d",
+    "registry.json": "b48950dbf5c3d08e6d8b6a7c4f616dabbd69302a10d7439649be2ad29a4b2d97",
+    "route.json": "b33e9a0c0610a21421e1b290cf097a83e40f88b987e3916319cc678f73dd39fa",
+    "illustrations/babylon.svg": "55f71f47c12e96545198aa711a1a5e430c93894e947ef8173a4c7389f2dbd708",
+    "illustrations/beersheba.svg": "6b75a4fa5663179d6788b897584acf113b9a9e7918cf2e881fb83669fc9fcc62",
+    "illustrations/dan.svg": "7c54e6c1207fcec1cd6979d1f07a0c5a7e85e88af5fd89d8cbd1fa4638cf3e06",
+    "illustrations/gerar.svg": "75c790c7912a347bd634679a0162288471ddfd1e8be85a33cb9645f05d7a4807",
+    "illustrations/harran.svg": "8c5dd644a674af5a5733372d2821e6d979451accf49d53460f6a8918567adf4f",
+    "illustrations/hebron.svg": "9624714712b2bd37d04f6c55338cb00c69222869325aedc19b8d402b90c2cc96",
+    "illustrations/kadesh.svg": "5c89bf3171f5066ccae34b0d48f597f05b540e4d217371f80b626e031699327f",
+    "illustrations/mari.svg": "093c3aeeef5569be4e32d6e74f23df4dacf78519f42916187af86218576636d6",
+    "illustrations/shechem.svg": "168161b37da860e13198bcc56341633d170d380a1a6af3931744fb6588f98793",
+    "illustrations/ur.svg": "dcb2fcf7a11732dfbc8b6f1d2cffc0ecbe78c0fdcae12bcd55471eccc3093250"
+  },
+  "limitations": [
+    "Chromium only",
+    "photo retry uses a fixture",
+    "modern terrain",
+    "no historic route inferred",
+    "standalone candidate only",
+    "illustrations are interpretations"
+  ]
+}

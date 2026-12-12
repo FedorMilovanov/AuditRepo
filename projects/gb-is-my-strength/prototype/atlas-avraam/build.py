@@ -69,6 +69,8 @@ svg=svg.replace('</svg>',lettering()+f'<g id="graticule" stroke="#674a29" stroke
 from study import enrich
 import subprocess
 enrich(r)
+from readings import revise
+revise(r)
 for file,key in [('engine.js','engine'),('route.json','candidate'),('archaeology.json','archaeology'),('provenance.json','provenance'),('projection.mjs','projection')]:
     raw=P(file).read_bytes()
     if hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()!=json.loads(read('baseline.json'))[key]:
@@ -78,4 +80,5 @@ P('pilot.js').write_text(eng)
 from profiles import sections
 from museum import exhibits
 from typefaces import css
-P('Abraham.html').write_text(read('template.html').replace('@@READING',''.join('<li>'+s['t']+' · '+s['r']+'</li>' for s in r['stages'])).replace('@@LOOKUP',read('lookup.js')).replace('@@PROFILE',read('profile.js')).replace('@@PAIRS',js(sections(r,reg))).replace('@@STYLE',css()+read('atlas.css')+read('museum.css')).replace('@@MUSEUM',(read('library.js')+'\n'+read('museum.js')).replace('@@ITEMS',js(exhibits(r)))).replace('@@SHELL',read('atlas.js')+'\n'+read('versions.js')).replace('@@JOURNEY',read('journey.js')+'\n'+read('frieze.js')).replace('@@ENGINE',eng) .replace('@@CORPUS',js(json.loads(subprocess.check_output(['node','corpus.mjs'])))).replace('@@DATA',js(r)).replace('@@SVG',js(svg)).replace('@@IMG',js(imgs)).replace('@@LOCAL',js(local)))
+pairs,transects=sections(r,reg)
+P('Abraham.html').write_text(read('template.html').replace('@@READING',''.join('<li>'+s['t']+' · '+s['r']+'</li>' for s in r['stages'])).replace('@@LOOKUP',read('lookup.js')).replace('@@PROFILE',read('profile.js')+'\n'+read('duet.js').replace('@@TRANSECTS',js(transects))).replace('@@PAIRS',js(pairs)).replace('@@STYLE',css()+read('atlas.css')+read('museum.css')+read('duet.css')).replace('@@MUSEUM',(read('library.js')+'\n'+read('museum.js')).replace('@@ITEMS',js(exhibits(r)))).replace('@@SHELL',read('atlas.js')+'\n'+read('versions.js')).replace('@@JOURNEY',read('journey.js')+'\n'+read('frieze.js')).replace('@@ENGINE',eng) .replace('@@CORPUS',js(json.loads(subprocess.check_output(['node','corpus.mjs'])))).replace('@@DATA',js(r)).replace('@@SVG',js(svg)).replace('@@IMG',js(imgs)).replace('@@LOCAL',js(local)))

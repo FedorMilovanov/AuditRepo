@@ -1,5 +1,5 @@
---- a/karty/_engine/map-engine.js
-+++ b/karty/_engine/map-engine.js
+--- engine.js
++++ pilot.js
 @@ -1602,78 +1602,6 @@
      if(hasCapability('stories'))header.appendChild(storiesBar);
      // Search input
@@ -284,7 +284,15 @@
        e.preventDefault();
        const r=canvas.getBoundingClientRect();
        const sc=getViewScale(r,view);
-@@ -4156,6 +4152,7 @@
+@@ -3974,6 +3970,7 @@
+ 
+     // ── Canonical query-based deep linking (legacy hash remains readable) ──
+     function updateUrl() {
++      if (location.protocol==='about:' || location.protocol==='data:' || (location.protocol!=='file:' && self.origin==='null')) return;
+       const next=buildMapStateUrl(location,{story:activeStoryId,place:activePlaceId});
+       const current=location.origin+location.pathname+location.search+location.hash;
+       if(next!==current)history.replaceState(null,'',next);
+@@ -4156,6 +4153,7 @@
      // ── Instance ──
      const instance={
        open,close,setStory,startTour,stopTour,flyTo,resetView,setLayerEnabled,applyMapTheme,

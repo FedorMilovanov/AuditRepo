@@ -22,16 +22,33 @@ function readingRoom(pane,id,openPlace){
   go.onclick=()=>openPlace(key)
   box.replaceChildren()
   add(box,'p','Материалы GB · '+'источников — '+rows.length+' · тезисов — '+claims.length+'. Ссылки открываются в браузере.')
+  if(!all){
+   const note=add(box,'div','')
+   note.className='scopeNote'
+   if(!claims.length)add(note,'p','Для этого места в архиве пока нет отдельного проверенного тезиса. Ссылки ниже отражают разные точки зрения.')
+   if(key==='sodom'||key==='hammam'){
+    add(note,'p','Местонахождение Содома обсуждается. Отзыв статьи о воздушном взрыве касается механизма разрушения. Он не определяет, где находился город.')
+    const related=add(note,'button',key==='sodom'?'Талл эль-Хаммам и отзыв статьи →':'Вернуться к Содому')
+    related.onclick=()=>{select.value=key==='sodom'?'hammam':'sodom';render();select.focus()}
+   }
+   if(key==='bethel')add(note,'p','Тезис об отождествлении Вефиля с Бейтином требует дополнительной проверки. Географические версии доступны для сравнения.')
+   const general=add(note,'details','')
+   add(general,'summary','Общая хронология атласа')
+   for(const c of corpus.claims.filter(c=>!c.places.length)){
+    add(general,'p',c.statement);add(general,'p',c.limitations)
+    for(const id of c.interpretationSources)source(general,corpus.rows.find(s=>s.id===id))
+   }
+  }
   function source(parent,s){
    const el=add(parent,'div','')
-   el.className='source'
+   el.className='source';el.dataset.source=s.id
    const status=s.evidenceUse==='negative'?'Уведомление об отзыве статьи':s.evidenceUse==='interpretation'?'Интерпретация':ranks[s.tier]
    add(el,'small',[status,s.organization,s.year].filter(Boolean).join(' · '))
    const link=add(el,'a',s.title+' ↗')
    link.href=s.url;link.target='_blank';link.rel='noopener noreferrer'
   }
   for(const c of claims){
-   const block=add(box,'article','')
+   const block=add(box,'article','');block.dataset.claim=c.claimId
    add(block,'small',states[c.status]);add(block,'p',c.statement);add(block,'p',c.limitations).className='limits'
    const refs=add(block,'details','')
    add(refs,'summary','Основания и интерпретации')

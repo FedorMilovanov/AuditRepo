@@ -14,13 +14,13 @@ function draw(){
  const valid=h.filter(Number.isFinite)
  const lo=Math.floor(Math.min(0,...valid)/100)*100
  const hi=Math.max(100,Math.ceil(Math.max(0,...valid)/100)*100)
- const w=Math.max(220,trace.clientWidth),height=199
+ const w=trace.clientWidth,height=199;trace.setAttribute('preserveAspectRatio','none')
  trace.setAttribute('viewBox','0 0 '+w+' 199')
- const x=i=>43+i*(w-48)/256,y=n=>158-(n-lo)/(hi-lo)*134
+ const x=i=>43+i*(w-53)/256,y=n=>158-(n-lo)/(hi-lo)*134
  let lines='',fill='',water=''
  for(let i=0;i<257;i++){
    if(h[i]==="missing")continue
-   if(h[i]===null){water+='<rect x="'+x(i)+'" y="24" width="'+((w-48)/256+.25)+'" height="134" fill="#cae3e7"/>';continue}
+   if(h[i]===null){water+='<rect x="'+x(i)+'" y="24" width="'+((w-53)/256+.25)+'" height="134" fill="#cae3e7"/>';continue}
    const start=!Number.isFinite(h[i-1])
    const p=x(i).toFixed(2)+','+y(h[i]).toFixed(2)
    lines+=(start?'M':'L')+p

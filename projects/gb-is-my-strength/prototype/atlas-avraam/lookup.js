@@ -31,10 +31,15 @@
    }
    results.append(b)
   }
+  results.hidden=false
+  positionResults()
+ }
+ function positionResults(){
   const r=input.getBoundingClientRect(),box=main.getBoundingClientRect()
   results.style.top=r.bottom-box.top+4+'px'
+  const offset=results.getBoundingClientRect().top-r.bottom-4
+  if(Math.abs(offset)>.25)results.style.top=r.bottom-box.top+4-offset+"px"
   results.style.maxHeight=Math.max(60,box.bottom-r.bottom-12)+'px'
-  results.hidden=false
  }
  input.addEventListener('input',lookup)
  for(const node of [input,results])node.addEventListener('keydown',e=>{
@@ -53,12 +58,15 @@
   document.querySelector('#restoreFrame').hidden=true
  })
  // Preserve a fitted overview only when the reader hasn't zoomed into a detail.
- let lastWidth=main.clientWidth
+ let lastWidth=main.clientWidth,lastHeight=main.clientHeight
  new ResizeObserver(()=>{
   const w=main.clientWidth
-  if(w===lastWidth)return
+  if(w===lastWidth&&lastHeight===main.clientHeight)return
+  if(!results.hidden)positionResults()
+  const previousFit=Math.max(1900,1430*lastWidth/lastHeight)
+  lastHeight=main.clientHeight
   lastWidth=w
-  if(area.selectedIndex===0&&current<0&&tray.hidden&&camera.viewBox.baseVal.width>=1899&&main.dataset.activeStory==='main'){
+  if(area.selectedIndex===0&&current<0&&tray.hidden&&Math.abs(camera.viewBox.baseVal.width-previousFit)<1&&main.dataset.activeStory==='main'){
    map.flyTo(950,715,Math.max(1900,1430*w/main.clientHeight),0)
   }
  }).observe(main)

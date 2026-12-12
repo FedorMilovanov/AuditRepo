@@ -143,5 +143,75 @@
     "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647489505",
     "topic": "GB integration and chronology",
     "scope": "Integration pending with MAX ATLAS. No chronology merger."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647518756",
+    "topic": "ASTRO MAPS AUDITOR V · W07 — relief profile and scientific comparison UX (sixth wave)",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647548937",
+    "topic": "Независимая визуальная приёмка W08 — повторная проверка + новый keyboard defect",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647579094",
+    "topic": "ASTRO MAPS AUDITOR IV · W08 — научный архив: прозрачность отбора и навигация по доказательствам",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647593124",
+    "topic": "ASTRO MAPS AUDITOR V · W08 — independent retest and first living narrative",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647606898",
+    "topic": "Независимая визуальная проверка W08 — исследовательский архив, browser witness",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647607929",
+    "topic": "ASTRO MAPS AUDITOR III · W08 — independent exact-head recertification",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647626646",
+    "topic": "ASTRO MAPS AUDITOR · W07 — независимая повторная приёмка кандидата W08",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647686884",
+    "topic": "ASTRO MAPS AUDITOR III · W08 — remaining A3-02/A3-04 recertification and scale fallback",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647688918",
+    "topic": "ASTRO MAPS AUDITOR IV · W09 — согласованность старых досье с новым научным слоем; handoff A08 KANON",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647698583",
+    "topic": "ASTRO MAPS AUDITOR · W08 / R10 — замечание владельца «Закрыть» не работает: sandbox root cause",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647713403",
+    "topic": "ASTRO MAPS AUDITOR V · W08 — eighth wave: search recertification and orientation",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647716526",
+    "topic": "ASTRO MAPS AUDITOR III · W08 — A3-08 fit vs manual exploration, boundary evidence",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647733128",
+    "topic": "ASTRO MAPS AUDITOR IV · W10 — фотографии, музейные паспорта и сохранение provenance",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647750523",
+    "topic": "ASTRO MAPS AUDITOR · W09 — R11, isolated preview: History API breaks dossiers and stories",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
   }
 ]

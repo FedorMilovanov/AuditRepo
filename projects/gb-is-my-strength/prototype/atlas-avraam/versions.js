@@ -24,7 +24,7 @@ const citation=document.querySelector('#citation')
 const evidence=document.createElement('dialog')
 evidence.id='evidence'
 evidence.setAttribute('aria-labelledby','source-title')
-evidence.innerHTML='<form method="dialog"><button style="float:right">Закрыть</button></form><h2 id="source-title"></h2><p></p><p></p><p>Малое кольцо отмечает ориентир из реестра GB. Внешний круг показывает указанную в реестре погрешность. Форма круга условна. Границы древнего поселения по нему определить нельзя.</p><p>Рельеф и береговые линии современные. Версии расположения древних мест требуют отдельной исторической проверки.</p>'
+evidence.innerHTML='<button data-close type="button" style="float:right">Закрыть</button><h2 id="source-title"></h2><p></p><p></p><p>Малое кольцо отмечает ориентир из реестра GB. Внешний круг показывает указанную в реестре погрешность. Форма круга условна. Границы древнего поселения по нему определить нельзя.</p><p>Рельеф и береговые линии современные. Версии расположения древних мест требуют отдельной исторической проверки.</p>'
 document.body.append(evidence)
 citation.onclick=()=>{
  const p=alternatives.find(p=>p.id===target.value)

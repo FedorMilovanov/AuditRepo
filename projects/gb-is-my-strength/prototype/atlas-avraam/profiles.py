@@ -16,8 +16,7 @@ def sections(route,registry):
         assert h.shape==land.shape
         layers.append((w,n,e,s,h,land))
     result={}
-    for a,b in combinations(points,2):
-        u,v=points[a],points[b]
+    def sample(u,v):
         metres=geod.inv(*u,*v)[2]
         x,y=np.array([u,*geod.npts(*u,*v,255),v]).T
         z=np.full_like(x,np.nan);covered=np.zeros_like(x,dtype=bool)
@@ -30,6 +29,15 @@ def sections(route,registry):
             z[inside]=np.nan
             take=inside&valid
             z[take]=map_coordinates(h,coords,order=1,mode="nearest")[take]
-        result[a+'|'+b]=[round(metres/1000,3),[round(i) if np.isfinite(i) else None if known else "missing" for i,known in zip(z,covered)]]
+        xy=[[round(float((lon-27)*1900/23),5),round(float((41.2-lat)*1900/23/np.cos(np.deg2rad(33))),5)] for lon,lat in zip(x,y)]
+        return [round(metres/1000,3),[round(i) if np.isfinite(i) else None if known else "missing" for i,known in zip(z,covered)],xy]
+    for a,b in combinations(points,2):
+        result[a+'|'+b]=sample(points[a],points[b])[:2]
+    transects={}
+    for place in route['places']:
+        readings=place.get('readings',[])
+        for a,b in combinations(range(len(readings)),2):
+            coords=[(readings[i]['lng'],readings[i]['lat']) for i in [a,b]]
+            transects[f"{place['id']}:{a}:{b}"]=sample(*coords)
     assert len(result)==153 and abs(result['ur|harran'][0]-924.79)<.02
-    return result
+    return result,transects

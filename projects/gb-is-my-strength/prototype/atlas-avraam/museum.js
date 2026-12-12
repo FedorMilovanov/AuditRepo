@@ -168,7 +168,7 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
    const transform='matrix('+[scale,0,0,scale,tx+x*(k-scale),ty+y*(k-scale)].join(' ')+')'
    for(const j of [2*i,2*i+1])stroke.children[j]?.setAttribute('transform',transform)
   }
-  note.style.visibility='hidden'
+  if(document.activeElement!==note)note.style.visibility='hidden'
   clearTimeout(stopTimer);stopTimer=setTimeout(()=>{delete layer.dataset.moving;layout()},110)
  }
  function layout(){
@@ -199,7 +199,7 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
    }
   }
   entries.sort((a,b)=>Number(b.focus)-Number(a.focus)||Number(b.it.id===selected)-Number(a.it.id===selected)||a.i-b.i)
-  note.hidden=true
+  let captionPlaced=false
   const visible=new Set()
   for(const {it,x,y,i,focus} of entries){
    if(visible.size>=(small?4:overview?7:8))break
@@ -232,12 +232,13 @@ function mountCollection({main,camera,items,places,openPlace,fly,menu,map,tray,a
      b.slotOffset=[dx,dy];anchor.parts.push({node:b,x,y,distance:dist})
      b.classList.toggle('featured',focus);b.hidden=false
      visible.add(i);occupied.push(a);leaders.push(line)
-     if(it.id===selected&&!restore.hidden)caption(i,a,w,h,occupied,leaders,avoid)
+     if(it.id===selected&&!restore.hidden){caption(i,a,w,h,occupied,leaders,avoid);captionPlaced=!note.hidden}
      found=true;break
     }
     if(found)break
    }
   }
+  if(!captionPlaced)note.hidden=true
   glyphs.forEach((b,i)=>{if(!visible.has(i))b.hidden=true})
   stroke.innerHTML=leaders.map(([[x,y],[cx,cy]])=>{
    const d=Math.hypot(cx-x,cy-y),seg='M'+(x+(cx-x)*9/d)+' '+(y+(cy-y)*9/d)+' L'+(x+(cx-x)*.67)+' '+(y+(cy-y)*.67)
