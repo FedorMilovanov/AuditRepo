@@ -1,0 +1,155 @@
+{
+  "test": "maps-p8-solver C-set",
+  "ts": "2026-12-12T03:01:05.280Z",
+  "cases": {
+    "jerusalem-cluster": {
+      "baseline": 28,
+      "p8": 0,
+      "leaders": 6,
+      "leaderLengths": [
+        18,
+        18,
+        44,
+        44,
+        60,
+        60
+      ],
+      "full": {
+        "overlaps": 0,
+        "rendered": 8,
+        "demoted": 0,
+        "leaders": 6
+      }
+    },
+    "benjamin-ridge": {
+      "baseline": 10,
+      "p8": 0,
+      "leaders": 3,
+      "leaderLengths": [
+        10,
+        10,
+        18
+      ],
+      "full": {
+        "overlaps": 0,
+        "rendered": 5,
+        "demoted": 0,
+        "leaders": 3
+      }
+    },
+    "triangle": {
+      "baseline": 1,
+      "p8": 0,
+      "leaders": 1,
+      "leaderLengths": [
+        18
+      ],
+      "full": {
+        "overlaps": 0,
+        "rendered": 3,
+        "demoted": 0,
+        "leaders": 3
+      }
+    },
+    "sardis-chain": {
+      "baseline": 0,
+      "p8": 0,
+      "leaders": 1,
+      "leaderLengths": [
+        8
+      ],
+      "full": {
+        "overlaps": 0,
+        "rendered": 2,
+        "demoted": 0,
+        "leaders": 0
+      }
+    },
+    "swarm-30": {
+      "demoted": 20,
+      "hidden": 20,
+      "attention": 0,
+      "rendered": 10,
+      "overlaps": 0
+    },
+    "cluster-badge": {
+      "badge": "⊕8",
+      "unpackOverlaps": 0,
+      "unpackLeaders": 6
+    }
+  },
+  "registry": {
+    "places": 144,
+    "baseline": 65,
+    "p8": 0,
+    "leaders": 23,
+    "maps": {
+      "avraam": {
+        "places": 22,
+        "baseline": 3,
+        "p8": 0,
+        "leaders": 1
+      },
+      "ishod": {
+        "places": 11,
+        "baseline": 0,
+        "p8": 0,
+        "leaders": 0
+      },
+      "pavel": {
+        "places": 10,
+        "baseline": 1,
+        "p8": 0,
+        "leaders": 0
+      },
+      "revelation": {
+        "places": 7,
+        "baseline": 2,
+        "p8": 0,
+        "leaders": 1
+      },
+      "melachim": {
+        "places": 17,
+        "baseline": 9,
+        "p8": 0,
+        "leaders": 2
+      },
+      "shvatim": {
+        "places": 18,
+        "baseline": 4,
+        "p8": 0,
+        "leaders": 2
+      },
+      "yeshua": {
+        "places": 15,
+        "baseline": 31,
+        "p8": 0,
+        "leaders": 8
+      },
+      "shoftim": {
+        "places": 12,
+        "baseline": 6,
+        "p8": 0,
+        "leaders": 3
+      },
+      "maccabim": {
+        "places": 12,
+        "baseline": 4,
+        "p8": 0,
+        "leaders": 2
+      },
+      "early-church": {
+        "places": 11,
+        "baseline": 4,
+        "p8": 0,
+        "leaders": 3
+      },
+      "nachalo": {
+        "places": 9,
+        "baseline": 1,
+        "p8": 0,
+        "leaders": 1
+      }
+    }
+  }
+}
