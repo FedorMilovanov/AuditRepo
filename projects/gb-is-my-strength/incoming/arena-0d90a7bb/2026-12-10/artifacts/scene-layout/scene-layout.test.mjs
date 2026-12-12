@@ -16,7 +16,20 @@ import {
   SceneInvariantError, LEVEL_BANDS, OVERVIEW_MAX_ZOOM, GLYPH,
 } from './scene-layout.mjs';
 
-const P = process.argv[2] || '/tmp/gb4';
+// Source path: `node --test file.mjs <dir>` does NOT forward <dir> to the test file
+// (argv[2] is consumed by the runner), so an env var is the reliable channel. The
+// WAVE11/WAVE13/WAVE14 handoff commands used the argv form and were wrong; this was
+// found by running the documented command and watching it fail.
+const P = process.env.GB_SOURCE
+  || (process.argv[2] && fs.existsSync(process.argv[2]) ? process.argv[2] : null)
+  || ['/tmp/gb850', '/tmp/gb4'].find((d) => fs.existsSync(d));
+if (!P || !fs.existsSync(path.join(P, 'data/genealogy/v2/publishable/persons.json'))) {
+  throw new Error(
+    'Certified source not found. Set GB_SOURCE to a checkout of '
+    + 'FedorMilovanov/gb-is-my-strength (pinned anchor 850a1ca): '
+    + 'GB_SOURCE=/tmp/gb850 node --test scene-layout.test.mjs',
+  );
+}
 const read = (p) => JSON.parse(fs.readFileSync(path.join(P, p), 'utf8'));
 const persons = read('data/genealogy/v2/publishable/persons.json');
 const relations = read('data/genealogy/v2/publishable/relations.json');

@@ -228,7 +228,13 @@ silently joins rank 3 to rank 40 misrepresents distance.
 
 ## 13. Test count
 
-**30 assertions, all passing** (`node --test artifacts/scene-layout/scene-layout.test.mjs gb`).
+**30 assertions, all passing** (`GB_SOURCE=/tmp/gb850 node --test
+artifacts/scene-layout/scene-layout.test.mjs`).
+
+> Command corrected in wave 14: `node --test <file> <dir>` does **not** forward `<dir>` to the
+> test file — the runner consumes argv[2], so `process.argv[2]` fell back to a stale default and
+> the suite failed with ENOENT. The suite now reads `GB_SOURCE` and auto-detects a checkout; the
+> command above was run and passes 30/30.
 Twelve are new in this append: pair-shaped edges, reciprocal collapse, legal-parent isolation,
 evidence-only confirmation, missing-position rejection, mobile cadence, tap target, gap
 reporting, display-frame placement, row spans.

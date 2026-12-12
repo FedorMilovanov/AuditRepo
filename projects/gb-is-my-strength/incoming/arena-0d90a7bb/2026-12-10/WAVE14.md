@@ -124,3 +124,28 @@ decision belongs to whoever owns the route.
   first canvas is larger than 800×500, the shipped badge never exceeds the world and the
   symptom has another cause. **One console log settles it.**
 - Rendering still unverified: no React, no xyflow, no visual check of the patched output.
+
+## 8. A defect in my own documentation, found by running it
+
+The reproduction command published in waves 11 and 13 was
+
+```bash
+node --test artifacts/scene-layout/scene-layout.test.mjs gb
+```
+
+Which does not work: `node --test <file> <dir>` **does not forward `<dir>`** to the test file —
+the runner consumes `argv[2]`, so `process.argv[2]` was `undefined`, the suite fell back to a
+stale default path, and it died with `ENOENT`. Every claim of "30 assertions, all passing" up to
+this point was true when I ran it with the path in `argv[2]` directly, and the *published*
+command was wrong.
+
+Fixed in two places: the suite now reads `GB_SOURCE` with auto-detection of a checkout, and the
+documented command is
+
+```bash
+GB_SOURCE=/tmp/gb850 node --test artifacts/scene-layout/scene-layout.test.mjs   # 30 pass
+```
+
+Run exactly as written, twice — with and without `GB_SOURCE` — both green. `WAVE11.md` carries
+the correction inline. This is the second time this audit's most repeated caveat ("verify the
+thing, not the description of the thing") caught me in my own output rather than in the product.
