@@ -28,11 +28,11 @@ with sync_playwright() as pw:
    p.keyboard.press('Escape')
    p.select_option('#area',index=2);p.wait_for_timeout(1200)
   print(width,p.evaluate('[document.body.scrollWidth,document.body.scrollHeight]'))
-  for i in [0,2,1,4,3,5]:
+  for i in [0,2,1,4,3,6,5]:
    p.select_option('#artwork',index=i);p.wait_for_timeout(240)
    assert p.evaluate("document.querySelector('#relief').getAttribute('href')===images[chosen]")
    if width==1440 or i==5:
-    name='ABCDEF'[i] if width==1440 else str(width)
+    name='ABCDEFG'[i] if width==1440 else str(width)
     p.screenshot(path=name+'.png')
     a=Image.open(name+'.png');a.thumbnail((730,540));a.save('sm'+name+'.png')
   p.locator('#sequence').click()

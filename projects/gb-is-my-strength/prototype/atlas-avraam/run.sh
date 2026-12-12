@@ -4,7 +4,7 @@ python specimen.py
 python print.py
 pdftoppm -scale-to 900 -f 1 -l 1 -singlefile -png Abraham.pdf proof
 python interactions.py
-for suite in 'qa gallerycheck hotspots' 'scan pathcheck measure compare'; do
+for suite in 'qa gallerycheck hotspots' 'scan pathcheck measure compare' 'returncheck leaders'; do
  pids=''
  for test in $suite; do
   python -u "$test.py" > "$test.log" 2>&1 &

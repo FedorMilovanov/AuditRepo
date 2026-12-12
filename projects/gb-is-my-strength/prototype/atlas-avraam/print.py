@@ -8,6 +8,7 @@ with sync_playwright() as pw:
  p=b.new_page(viewport=dict(width=1070,height=740),reduced_motion="reduce")
  p.emulate_media(media="print")
  p.goto(Path('Abraham.html').resolve().as_uri())
+ p.evaluate("art(5)")
  p.wait_for_function("document.querySelector('#detailDem')?.getAttribute('href')?.startsWith('data:image/webp')")
  p.evaluate('document.fonts.ready')
  p.evaluate("""async()=>{await Promise.all([images[chosen],detail[chosen]].map(src=>{let i=new Image();i.src=src;return i.decode()}))}""")

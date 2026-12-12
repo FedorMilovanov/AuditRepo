@@ -3,7 +3,7 @@ from relief import color
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter as blur,distance_transform_edt as edt
-def render(name,n,s,w,e):
+def render(name,n,s,w,e,night=False):
  z=np.asarray(Image.open(name+'.png'),dtype='f')-10000
  m=np.asarray(Image.open(name+'-mask.png'),dtype='f')/255
  H,W=z.shape
@@ -30,13 +30,23 @@ def render(name,n,s,w,e):
  ocean+=np.exp(-d/8)[:,:,None]*[38,40,27]
  for a,k in [(1,52),(4,17),(8,9),(13,6)]:
   ocean+=k*np.exp(-((d-a)/.68)**2)[:,:,None]
+ if night:
+  land=color(blur(z,1.3),[(-440,[25,74,79]),(0,[30,85,89]),(90,[58,94,96]),(250,[82,86,94]),(570,[114,88,83]),(950,[102,77,75]),(1550,[124,88,74]),(2450,[163,120,87]),(3400,[214,174,113]),(4450,[250,224,174])])
+  land+=np.maximum(light,0)[:,:,None]*[226,188,119]
+  land+=np.minimum(light,0)[:,:,None]*[133,93,42]
+  ocean=color(blur(np.maximum(0,-z),2),[(0,[19,81,104]),(150,[7,54,78]),(500,[8,36,59]),(2000,[7,22,44]),(4400,[5,14,32])])
+  ocean+=np.exp(-d/9)[:,:,None]*[12,36,45]
+  for a,k in [(1,92),(4,29),(8,18),(13,12)]:
+   ocean+=k*np.exp(-((d-a)/.68)**2)[:,:,None]*[1,.9,.51]
  rgb=land*m[:,:,None]+ocean*(1-m[:,:,None])
  im=Image.fromarray(np.uint8(np.clip(rgb,0,255)))
  if name=='local':
   y,x=np.ogrid[:H,:W]
   f=np.clip(np.minimum(np.minimum(x,W-1-x),np.minimum(y,H-1-y))/125,0,1)
   im.putalpha(Image.fromarray(np.uint8(255*f*f*(3-2*f))))
- im.save(name+'5.webp',quality=92,method=5)
+ im.save(name+('6' if night else '5')+'.webp',quality=92,method=5)
 if __name__=='__main__':
  render('all',41.2,26.682171063302636,27,50)
  render('local',34.4,29.3,33.4,37.4)
+ render('all',41.2,26.682171063302636,27,50,True)
+ render('local',34.4,29.3,33.4,37.4,True)

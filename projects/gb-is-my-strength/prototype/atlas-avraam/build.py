@@ -42,7 +42,7 @@ r['meta'].pop('coord_system',None)
 from hydro import svg_water
 svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1430"><image />'+svg_water()+'</svg>' 
 def tile(name):
- return ['data:image/webp;base64,'+base64.b64encode(P(name+str(i)+'.webp').read_bytes()).decode() for i in range(6)]
+ return ['data:image/webp;base64,'+base64.b64encode(P(name+str(i)+'.webp').read_bytes()).decode() for i in range(7)]
 imgs=tile('all')
 local=tile('local')
 scale=m['projection']['unitsPerDegreeLatitude']

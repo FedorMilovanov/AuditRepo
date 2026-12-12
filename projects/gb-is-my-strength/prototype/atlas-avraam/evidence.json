@@ -1,6 +1,6 @@
 {
-  "candidate": "W06",
-  "baseline": "401df59f295539eb4f2e530d72651f056e91f9af",
+  "candidate": "W07",
+  "baseline": "7cd7a710116e4f2244b1a9cb444fc6e03f07b164",
   "browser": "Chromium 141.0.7390.0",
   "screens": [
     "1440x1010",
@@ -10,6 +10,34 @@
   ],
   "galleryExtra": "1024x768",
   "checks": {
+    "leaders.py": [
+      "1440 -1 7 []",
+      "1440 1 4 []",
+      "1440 2 4 []",
+      "1440 0 7 []",
+      "390 -1 1 []",
+      "390 1 4 []",
+      "390 2 3 []",
+      "390 0 4 []",
+      "320 -1 2 []",
+      "320 1 1 []",
+      "320 2 1 []",
+      "320 0 0 []",
+      "844 -1 3 []",
+      "844 1 1 []",
+      "844 2 0 []",
+      "844 0 3 []"
+    ],
+    "returncheck.py": [
+      "1440 \u041b\u0435\u0441\u0442\u043d\u0438\u0446\u044b \u0437\u0438\u043a\u043a\u0443\u0440\u0430\u0442\u0430 delta 0 caption True",
+      "1440 \u0412\u043e\u0434\u0430 \u043d\u0430 \u0441\u0442\u0435\u043d\u0435 \u0434\u0432\u043e\u0440\u0446\u0430 delta 6.103515625e-05 caption True",
+      "390 \u041b\u0435\u0441\u0442\u043d\u0438\u0446\u044b \u0437\u0438\u043a\u043a\u0443\u0440\u0430\u0442\u0430 delta 0.0 caption True",
+      "390 \u0412\u043e\u0434\u0430 \u043d\u0430 \u0441\u0442\u0435\u043d\u0435 \u0434\u0432\u043e\u0440\u0446\u0430 delta 0 caption True",
+      "320 \u041b\u0435\u0441\u0442\u043d\u0438\u0446\u044b \u0437\u0438\u043a\u043a\u0443\u0440\u0430\u0442\u0430 delta 0.0 caption False",
+      "320 \u0412\u043e\u0434\u0430 \u043d\u0430 \u0441\u0442\u0435\u043d\u0435 \u0434\u0432\u043e\u0440\u0446\u0430 delta 0 caption False",
+      "844 \u041b\u0435\u0441\u0442\u043d\u0438\u0446\u044b \u0437\u0438\u043a\u043a\u0443\u0440\u0430\u0442\u0430 delta 1.52587890625e-05 caption False",
+      "844 \u0412\u043e\u0434\u0430 \u043d\u0430 \u0441\u0442\u0435\u043d\u0435 \u0434\u0432\u043e\u0440\u0446\u0430 delta 6.103515625e-05 caption False"
+    ],
     "compare.py": [
       "1440 31 localizations OK",
       "390 31 localizations OK",
@@ -96,21 +124,25 @@
     ],
     "gallerycheck.py": [
       "1440 ['ur', 'harran', 'mari', 'babylon', 'shechem', 'beersheba', 'kadesh'] [1440, 1010]",
-      "390 ['shechem', 'kadesh'] [390, 844]",
+      "390 ['shechem'] [390, 844]",
       "320 ['shechem', 'hebron'] [320, 568]",
-      "844 ['ur', 'harran', 'kadesh'] [844, 390]",
-      "1024 ['ur', 'harran', 'mari', 'babylon', 'shechem', 'beersheba', 'kadesh'] [1024, 768]"
+      "844 ['ur', 'harran', 'shechem'] [844, 390]",
+      "1024 ['ur', 'harran', 'mari', 'babylon', 'shechem', 'beersheba'] [1024, 768]"
     ]
   },
   "printPages": 3,
   "printSourceLinks": 10,
   "sha256": {
-    "Abraham.html": "32f0bb5cb22c593398ffbe96aebaf31f60f17533e3c7628203b8bcdc62c36afc",
-    "Abraham.pdf": "83f90cad72f6b2c2699bec345b2f6e31e1c9fb6afe193e7be7b285fd6e2df59a",
-    "atlas1440.png": "f5fb48453d3ae590955e4360e5e2c1df350012d614c34bd8b0daf53d4828e8d9",
-    "atlas390.png": "d94d5c123168a0da20fb4b71b85eb39f6272b2450a411e72f130ff330aaa7119",
-    "gallery1440.png": "e97d8a5780f4f098b801eea329df48f682a8f34816f83fc21945af253685a898",
-    "case390.png": "a78a4ad3dc939c1935a5423471acf23169bb6f92ad49bc79d73d28419ce47992",
+    "Abraham.html": "f951cdd184fb789988fe26bcc82ed210fe4bb5aae647cddf9980297d34862fdd",
+    "Abraham.pdf": "5f138a9124a7b2e436b8ab6f974629fecedddf2f549bffd265b688a64a34dd14",
+    "atlas1440.png": "cc4c3ce3b63c45950e5d9a0114b827326e07012f41fe2b1cc4386b432dd8a511",
+    "atlas390.png": "23c5106c68cca947faeaa828091791754d65f87675cfb4866bb889a419ef0d94",
+    "gallery1440.png": "e19586db95c124594615cd4ec715ffaa031bae7c15e956ad5beb3c3d1f586ad3",
+    "case390.png": "aa4b25e2f2fe4ba94e0abdaf5afe7877355c52992d1b75099f4e1f9d6d3ae021",
+    "ur1440.png": "94ac61fff4674ea11ea0212a6c8d7a0fab5b57ee780efd5dd982d7a708d650fb",
+    "ur390.png": "60f5de0adb47becac397399f6d5fa5c4ecbf8cc39dc6ff69967ce40bb5d85b85",
+    "F.png": "4ed91b067ffca18f9da11336aacfa03e17c70101bf0e2e704cdf6e9896d116fb",
+    "G.png": "bca89a592573a39ed6b0eedaa7114a159385f7eef6f51f8a4ef3711dcf976f33",
     "type-proof.png": "67546f23cb03300e2b3c8929c96f0208445a05f3d3f800b997e0d0ae83e53e73",
     "engine.js": "13ffc34a8c2300a51736c64a9f4eb042a3d8f7d75ff6c16d28e5208a053e4b7d",
     "registry.json": "b48950dbf5c3d08e6d8b6a7c4f616dabbd69302a10d7439649be2ad29a4b2d97",
