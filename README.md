@@ -30,7 +30,7 @@ It may contain more than defects. Verified necessary work includes:
 - narrowed residuals;
 - owner decisions that block real work.
 
-Solved, stale, duplicate, absorbed, invalid or superseded rows leave the active matrix continuously. Useful retirement context can remain in project `legacy/`, and full history remains in Git/evidence.
+Solved, stale, duplicate, absorbed, invalid or superseded rows can be removed whenever useful. Matrix freshness and complete reconciliation are not prerequisites for AuditRepo or Product PRs. Useful retirement context can remain in project `legacy/`, and full history remains in Git/evidence.
 
 `legacy/` is intentionally searchable if something regresses or a past decision must be examined, but it is never an active backlog.
 
@@ -82,7 +82,7 @@ AuditRepo/
 
 A wave may process 10, 50 or 200 old claims and reduce them to a few current work units. The goal is **not** to maximize the number of rows called verified. The goal is to identify what the project really needs now.
 
-If 30 symptoms are one root cause, keep one current `SYS-*` row. If a finding is solved or no longer applies, remove it from MASTER in the same wave. If an improvement is only optional, move it to Work Queue.
+If 30 symptoms are one root cause, keep one current `SYS-*` row. If a finding is solved or no longer applies, remove it during a convenient cleanup, independently of Product delivery. If an improvement is only optional, move it to Work Queue.
 
 ## What AuditRepo does not do
 

@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   matrix-evidence-coverage:
+    # Notebook reconciliation is on demand; scheduled Git-history forensics remain.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -127,5 +129,5 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-# Deep checks remain available and regular, but they no longer block every
-# ordinary documentation, intake or classification PR.
+# Matrix reconciliation is explicitly on demand, not a delivery prerequisite.
+# Scheduled repository-history forensic checks remain independent.
