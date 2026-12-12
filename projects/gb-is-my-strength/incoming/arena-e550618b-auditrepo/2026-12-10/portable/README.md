@@ -9,7 +9,7 @@ This is a dependency-free TypeScript fixture for the G09/MapEngine owner. It is 
   - `buildFamilyRoutingGraph(persons, relations)` lowers explicit `parent` relation sets to routing-only family units. `spouse` and `legal-parent` relations are retained as non-topological evidence and cannot create parent edges.
   - `resolveDeclaredRelation(relations, declaration)` resolves an interactive edge against the relation authority and returns `wrong-kind` instead of widening `legal-parent` or `spouse` into `parent`.
   - `renderFamilyRoutingSvg(graph, positions, viewBox)` is a small serialization probe only. The caller owns layout positions; it does not perform layout or become a second geographic renderer.
-- `atlas-parity-family-routing.test.ts` — seventeen deterministic assertions covering parity, independent viewBox normalization, declared relation-kind safety, drift, missing features, exact parent sets, excluded relation kinds, and SVG receipts.
+- `atlas-parity-family-routing.test.ts` — twenty deterministic assertions covering parity, independent viewBox normalization, declared relation-kind safety, drift, missing features, exact parent sets, excluded relation kinds, and SVG receipts.
 
 ## Run
 
@@ -22,7 +22,7 @@ node --experimental-strip-types projects/gb-is-my-strength/incoming/arena-e55061
 Expected output:
 
 ```text
-atlas-parity-family-routing.test.ts: 17 assertions passed
+atlas-parity-family-routing.test.ts: 20 assertions passed
 ```
 
 No DOM, browser, Astro, D3, ELK, Dagre, package manager, or Product runtime is required. The `--experimental-strip-types` flag is a Node 22 built-in TypeScript execution facility; the fixture deliberately avoids enums, namespaces, parameter properties, and other syntax that would require a full type transform.

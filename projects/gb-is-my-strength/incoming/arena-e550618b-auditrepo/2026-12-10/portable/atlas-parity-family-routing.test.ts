@@ -75,6 +75,18 @@ const widenedBiological = resolveDeclaredRelation(relationAuthority, {
 });
 equal(widenedBiological.status, 'wrong-kind', 'biological widening is rejected');
 equal(widenedBiological.actualKinds, ['legal-parent'], 'wrong-kind receipt');
+const ambiguous = resolveDeclaredRelation([
+  { id: 'r-parent-1', kind: 'parent' as const, from: 'a', to: 'c' },
+  { id: 'r-parent-2', kind: 'parent' as const, from: 'a', to: 'c' },
+], { from: 'a', to: 'c', kind: 'parent' });
+equal(ambiguous.status, 'ambiguous', 'duplicate exact relation is not silently selected');
+equal(ambiguous.candidateIds, ['r-parent-1', 'r-parent-2'], 'ambiguous relation receipt');
+const missing = resolveDeclaredRelation(relationAuthority, {
+  from: 'missing',
+  to: 'jesus',
+  kind: 'legal-parent',
+});
+equal(missing.status, 'missing', 'missing relation is explicit');
 
 const drift = compareProjectionParity(
   [feature()],

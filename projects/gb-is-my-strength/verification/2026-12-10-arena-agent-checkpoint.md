@@ -26,7 +26,7 @@ Product anchor used throughout: `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`
 - Source/data contracts Product зелёные на exact anchor.
 - Static build с Node `22.23.4` прошёл: Astro check `0 errors`, 113 static pages, `/rodosloviye/` emitted.
 - Browser gate заблокирован отсутствующим Playwright Chromium binary; browser witness не получен.
-- Portable parity/routing helper has seventeen passing pure-Node assertions, including declared relation-kind safety; this is a code-level fixture and does not establish Product interactive/static parity.
+- Portable parity/routing helper has twenty passing pure-Node assertions, including declared relation-kind safety; this is a code-level fixture and does not establish Product interactive/static parity.
 - Visual L1 acceptance, Product interactive/static parity, mobile, accessibility, performance, owner acceptance и release readiness **не подтверждены**.
 
 ## 3. Ветки и GitHub-доступность
@@ -105,7 +105,7 @@ Base branch context: [#735](https://github.com/FedorMilovanov/AuditRepo/pull/735
 6. Genealogy L0/L1 composition checker: L0 10 spine + 14 mega nodes; L1 12 tribes plus Matthew/Luke and Nations fixtures; current runtime has no FamilyUnit nodes.
 7. Product genealogy contract suite runner: 13 source/data/runtime contracts pass; raw corpus remains `draft-blocked`.
 8. Build/browser gate check: exact Node `22.23.4` static build passes; browser gate is blocked solely by missing Playwright binary.
-9. Portable parity/family-routing handoff: `compareProjectionParity` independently normalizes interactive/print viewBoxes without cross-family reprojection; `buildFamilyRoutingGraph` admits only explicit `parent` relations and retains spouse/legal-parent evidence outside topology; `resolveDeclaredRelation` rejects wrong-kind widening and ambiguous endpoint matches; seventeen Node assertions pass. It is pure TypeScript with no DOM, engine, layout, Product or browser dependency.
+9. Portable parity/family-routing handoff: `compareProjectionParity` independently normalizes interactive/print viewBoxes without cross-family reprojection; `buildFamilyRoutingGraph` admits only explicit `parent` relations and retains spouse/legal-parent evidence outside topology; `resolveDeclaredRelation` rejects wrong-kind widening and ambiguous endpoint matches; twenty Node assertions pass. It is pure TypeScript with no DOM, engine, layout, Product or browser dependency.
 
 Exact handoff paths:
 
