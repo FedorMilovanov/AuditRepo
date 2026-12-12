@@ -14,6 +14,7 @@ files={}
 def emit(name,data,ext):
  if isinstance(data,str):data=data.encode()
  filename=name+'-'+sha(data)[:16]+'.'+ext
+ if ext=='js': filename=sha(data)[:16]+'-map-engine.js'
  files[filename]=sha(data)
  output=assets/filename
  if not output.exists() or output.read_bytes()!=data:output.write_bytes(data)
@@ -86,6 +87,11 @@ js="""window.abrahamAtlasEdition={
 js=js.replace("};img.src=item.src;zoom(0)",'''};
   img.onerror=()=>{img.alt='Снимок не загрузился. Воспользуйтесь ссылкой «Оригинал» под описанием.'}
   img.src=item.src;zoom(0)''')
+# Reserve the full touch area in the placement solver, including on narrow screens.
+assert js.count('const height=width*.70')==1
+js=js.replace('const height=width*.70','const height=Math.max(44,width*.70)')
+assert js.count('for(const width of [Math.round(sizeAt(')==1
+js=js.replace('for(const width of [Math.round(sizeAt(', 'for(const candidateWidth of [Math.round(sizeAt(').replace('const height=Math.max(44,width*.70)', 'const width=Math.max(44,candidateWidth),height=Math.max(44,width*.70)')
 bundle=emit('atlas',re.sub(r'[ \t]+$','',engine+'\n;'+js,flags=re.M).rstrip()+'\n','js')
 # The native component already owns the indexed chapters and no-JS projection.
 # Never expose transient loading states or closed controls as verse destinations.
