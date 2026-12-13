@@ -118,6 +118,12 @@
 | WASM packages | VERIFIED_SESSION_SPECIFIC | pass `wasmBinary`/`wasmModule` explicitly | `espeak-ng` synthesis; pandoc-wasm DOCX | URL loaders fail even when binary ships; env is `wasm32-unknown-emscripten` | [#9082773](https://github.com/FedorMilovanov/AuditRepo/pull/602#issuecomment-7299082773) | per package |
 | `apt` as bootstrap path | BLOCKED | `apt-get update` | every configured repo fails fast (instant HTTP 000); sudo present, mirror dead | use npm/PyPI wheels or isolated prefixes | release-audit | per session |
 
+## 1a. Browser (original Playwright WebKit) — dated append 2026-12-13
+
+| Capability | Status | Detect | Verified use | Limits | Evidence | Re-verify |
+|---|---|---|---|---|---|---|
+| Original Playwright WebKit 2388 / 27.2 headless via `playwright@1.65.2` + portable Debian 12 runtime bundle | VERIFIED_SESSION_SPECIFIC | official ZIP SHA-256 `b4bd04ad…2c90ba`; `browser.version()` == `27.2`; UA `AppleWebKit/605.1.15 … Version/27.2 Safari/605.1.15`; 10-part acceptance | genuine WebKit launch, JS/DOM, 800×600 PNG, clean close + relaunch, 0 missing `ldd` deps, one unchanged existing browser contract | headless WPE only; software Mesa `surfaceless`; no GPU/device claim; archives session-local outside Git; custom `executablePath` launcher; `WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1`; CDN/apt blocked | [`verification/arena-webkit-original-2026-12-13/`](../verification/arena-webkit-original-2026-12-13/README.md) | per session; rerun `reinstall.sh` + `acceptance.cjs` |
+
 ## How to use / extend this matrix
 
 1. New session: nothing here is current by definition. Re-run the detection column for what the task needs; update only with dated notes.
