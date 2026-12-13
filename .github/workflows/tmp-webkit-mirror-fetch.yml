@@ -24,7 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           apt-get update
-          apt-get install -y --no-install-recommends ca-certificates curl python3
+          apt-get install -y --no-install-recommends ca-certificates curl python3 unzip
       - name: Set up Node 22
         uses: actions/setup-node@v4
         with:
@@ -34,13 +34,24 @@ jobs:
         run: |
           set -euo pipefail
           npx --yes playwright@1.65.2 install-deps webkit
-      - name: Build minimal portable Debian 12 runtime bundle
+      - name: Download pinned official WebKit archive for dependency closure
         shell: bash
         run: |
           set -euo pipefail
+          URL="https://cdn.playwright.dev/builds/webkit/2388/webkit-debian-12.zip"
+          EXPECTED="b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba"
           mkdir -p /tmp/pw
+          curl --fail --location --silent --show-error --retry 2 --max-time 300 \
+            --output /tmp/pw/webkit-debian-12.zip "$URL"
+          echo "$EXPECTED  /tmp/pw/webkit-debian-12.zip" | sha256sum --check --strict
+          unzip -tqq /tmp/pw/webkit-debian-12.zip
+          unzip -q /tmp/pw/webkit-debian-12.zip -d /tmp/pw/webkit
+      - name: Build portable Debian 12 runtime bundle with ldd closure
+        shell: bash
+        run: |
+          set -euo pipefail
           python3 - <<'PY'
-          import os
+          import os, shutil, subprocess
           needed = set('''libEGL.so.1
           libGLESv2.so.2
           libatk-1.0.so.0
@@ -88,6 +99,7 @@ jobs:
           libxkbcommon.so.0
           libxslt.so.1
           libGL.so.1
+          libGLX.so.0
           libGLdispatch.so.0
           libSvtAv1Enc.so.1
           libX11-xcb.so.1
@@ -98,14 +110,17 @@ jobs:
           libXinerama.so.1
           libXrandr.so.2
           libXrender.so.1
+          libabsl_synchronization.so.20220623
           libcairo-script-interpreter.so.2
           libcloudproviders.so.0
+          libdatrie.so.1
           libdbus-1.so.3
           libdw.so.1
           libevdev.so.2
           libfribidi.so.0
           libgav1.so.1
           libgraphite2.so.3
+          liblzo2.so.2
           liborc-0.4.so.0
           libpangoft2-1.0.so.0
           libpixman-1.so.0
@@ -116,25 +131,10 @@ jobs:
           libxcb-render.so.0
           libxcb-shm.so.0
           libyuv.so.0'''.split())
-          search_roots = ['/usr/lib/x86_64-linux-gnu', '/lib/x86_64-linux-gnu']
-          paths = set()
-          def add(p):
-              p = os.path.normpath(p)
-              if not os.path.exists(p): return
-              rel = p.lstrip('/')
-              paths.add(rel)
-              if os.path.islink(p):
-                  target = os.readlink(p)
-                  if os.path.isabs(target):
-                      add(target)
-                  else:
-                      add(os.path.join(os.path.dirname(p), target))
-          for root in search_roots:
-              if not os.path.isdir(root): continue
-              for dirpath, _, filenames in os.walk(root):
-                  for name in filenames:
-                      if name in needed:
-                          add(os.path.join(dirpath, name))
+          wk = '/tmp/pw/webkit'
+          sim_root = '/tmp/pw/sim-root'
+          final_root = '/tmp/pw/libs-root'
+          lib_roots = ['/usr/lib/x86_64-linux-gnu', '/lib/x86_64-linux-gnu']
           data_roots = [
               '/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0',
               '/usr/lib/x86_64-linux-gnu/gio/modules',
@@ -145,50 +145,152 @@ jobs:
               '/etc/fonts',
               '/usr/share/mime',
           ]
+          gst_dir = '/usr/lib/x86_64-linux-gnu/gstreamer-1.0'
+
+          def add_path(p, paths, seen):
+              p = os.path.normpath(p)
+              if not os.path.exists(p) or p in seen:
+                  return
+              seen.add(p)
+              paths.add(p.lstrip('/'))
+              if os.path.islink(p):
+                  target = os.readlink(p)
+                  if os.path.isabs(target):
+                      add_path(target, paths, seen)
+                  else:
+                      add_path(os.path.join(os.path.dirname(p), target), paths, seen)
+
+          def collect_paths(names):
+              paths, seen = set(), set()
+              for root in lib_roots:
+                  if not os.path.isdir(root):
+                      continue
+                  for dirpath, _, filenames in os.walk(root):
+                      for name in filenames:
+                          if name in names:
+                              add_path(os.path.join(dirpath, name), paths, seen)
+              return paths
+
+          def stage(names, root):
+              paths = collect_paths(names)
+              with open('/tmp/pw/filelist.txt', 'w') as f:
+                  for p in sorted(paths):
+                      f.write(p + '\n')
+              shutil.rmtree(root, ignore_errors=True)
+              os.makedirs(root)
+              subprocess.check_call(
+                  'cd / && tar -cf - -T /tmp/pw/filelist.txt 2>/dev/null | tar -xf - -C ' + root,
+                  shell=True)
+              d = root + '/usr/lib/x86_64-linux-gnu'
+              if os.path.exists(d + '/libx264.so.164') and not os.path.lexists(d + '/libx264.so'):
+                  os.symlink('libx264.so.164', d + '/libx264.so')
+
+          def elf_files():
+              result = []
+              for mode in ['gtk', 'wpe']:
+                  for dirpath, _, filenames in os.walk(os.path.join(wk, 'minibrowser-' + mode)):
+                      for name in filenames:
+                          p = os.path.join(dirpath, name)
+                          if os.path.islink(p) or not os.path.isfile(p):
+                              continue
+                          with open(p, 'rb') as f:
+                              if f.read(4) == b'\x7fELF':
+                                  result.append(p)
+              for root in [gst_dir, '/usr/lib/x86_64-linux-gnu/gio/modules',
+                           '/usr/lib/x86_64-linux-gnu/gtk-4.0',
+                           '/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0']:
+                  if not os.path.isdir(root):
+                      continue
+                  for dirpath, _, filenames in os.walk(root):
+                      for name in filenames:
+                          if not (name.endswith('.so') or '.so.' in name):
+                              continue
+                          p = os.path.join(dirpath, name)
+                          if os.path.getsize(p) >= 3_000_000:
+                              continue
+                          result.append(p)
+              for extra in ['/usr/lib/x86_64-linux-gnu/gstreamer1.0/gstreamer-1.0/gst-plugin-scanner',
+                            '/usr/libexec/gstreamer-1.0/gst-plugin-scanner']:
+                  if os.path.isfile(extra):
+                      result.append(extra)
+              return result
+
+          all_elfs = elf_files()
+          for iteration in range(12):
+              stage(needed, sim_root)
+              env = dict(os.environ)
+              env['LD_LIBRARY_PATH'] = ':'.join([
+                  sim_root + '/usr/lib/x86_64-linux-gnu',
+                  sim_root + '/lib/x86_64-linux-gnu',
+                  wk + '/minibrowser-gtk/lib', wk + '/minibrowser-gtk/sys/lib',
+                  wk + '/minibrowser-wpe/lib', wk + '/minibrowser-wpe/sys/lib',
+              ])
+              missing = set()
+              for p in all_elfs:
+                  try:
+                      out = subprocess.check_output(['ldd', p], text=True, env=env,
+                                                    stderr=subprocess.STDOUT)
+                  except subprocess.CalledProcessError as e:
+                      out = e.output
+                  for line in out.splitlines():
+                      if 'not found' in line and '=>' in line:
+                          missing.add(line.split('=>')[0].strip())
+              if not missing:
+                  print('ldd closure converged at iteration', iteration,
+                        'with', len(needed), 'sonames')
+                  break
+              print('iteration', iteration, 'adding', sorted(missing))
+              needed.update(missing)
+          else:
+              raise SystemExit('ldd closure did not converge')
+
+          paths = collect_paths(needed)
           for root in data_roots:
-              if not os.path.isdir(root): continue
+              if not os.path.isdir(root):
+                  continue
+              seen = set()
               for dirpath, _, filenames in os.walk(root):
                   for name in filenames:
-                      add(os.path.join(dirpath, name))
-          # Small GStreamer plugins; omit the large libav plugin.
-          gst = '/usr/lib/x86_64-linux-gnu/gstreamer-1.0'
-          if os.path.isdir(gst):
-              for dirpath, _, filenames in os.walk(gst):
+                      add_path(os.path.join(dirpath, name), paths, seen)
+          if os.path.isdir(gst_dir):
+              seen = set()
+              for dirpath, _, filenames in os.walk(gst_dir):
                   for name in filenames:
                       p = os.path.join(dirpath, name)
                       if name.endswith('.so') and os.path.getsize(p) < 3_000_000:
-                          add(p)
-          for extra in [
-              '/usr/bin/bwrap',
-              '/usr/bin/xdg-dbus-proxy',
-              '/usr/lib/x86_64-linux-gnu/gstreamer1.0/gstreamer-1.0/gst-plugin-scanner',
-          ]:
-              add(extra)
+                          add_path(p, paths, seen)
+          for extra in ['/usr/bin/bwrap', '/usr/bin/xdg-dbus-proxy',
+                        '/usr/lib/x86_64-linux-gnu/gstreamer1.0/gstreamer-1.0/gst-plugin-scanner']:
+              if os.path.exists(extra):
+                  add_path(extra, paths, set())
           with open('/tmp/pw/libs-filelist.txt', 'w') as f:
               for p in sorted(paths):
                   f.write(p + '\n')
-          print('files in bundle:', len(paths))
-          PY
-          mkdir -p /tmp/pw/libs-root
-          cd /
-          tar -cf - -T /tmp/pw/libs-filelist.txt 2>/dev/null | tar -xf - -C /tmp/pw/libs-root
-          python3 - <<'PY'
-          import os
-          root = '/tmp/pw/libs-root'
-          for dirpath, _, filenames in os.walk(root):
-              for name in filenames + [d for d in os.listdir(dirpath) if os.path.islink(os.path.join(dirpath,d))]:
+          print('final files:', len(paths))
+          shutil.rmtree(final_root, ignore_errors=True)
+          os.makedirs(final_root)
+          subprocess.check_call(
+              'cd / && tar -cf - -T /tmp/pw/libs-filelist.txt 2>/dev/null | tar -xf - -C ' + final_root,
+              shell=True)
+          # Rewrite absolute symlinks so the bundle is self-contained.
+          for dirpath, _, filenames in os.walk(final_root):
+              for name in list(filenames) + [d for d in os.listdir(dirpath)
+                                             if os.path.islink(os.path.join(dirpath, d))]:
                   p = os.path.join(dirpath, name)
-                  if not os.path.islink(p): continue
+                  if not os.path.islink(p):
+                      continue
                   target = os.readlink(p)
                   if os.path.isabs(target):
-                      newtarget = os.path.relpath(root + target, os.path.dirname(p))
+                      newtarget = os.path.relpath(final_root + target, os.path.dirname(p))
                       os.unlink(p)
                       os.symlink(newtarget, p)
+          d = final_root + '/usr/lib/x86_64-linux-gnu'
+          if os.path.exists(d + '/libx264.so.164') and not os.path.lexists(d + '/libx264.so'):
+              os.symlink('libx264.so.164', d + '/libx264.so')
+          subprocess.check_call(['tar', '-czf', '/tmp/pw/webkit-debian12-libs.tar.gz',
+                                 '-C', final_root, '.'])
+          print('bundle bytes', os.path.getsize('/tmp/pw/webkit-debian12-libs.tar.gz'))
           PY
-          cd /tmp/pw/libs-root
-          ln -sf libx264.so.164 usr/lib/x86_64-linux-gnu/libx264.so
-          tar -czf /tmp/pw/webkit-debian12-libs.tar.gz .
-          ls -lh /tmp/pw/webkit-debian12-libs.tar.gz
           sha256sum /tmp/pw/webkit-debian12-libs.tar.gz
       - name: Split and write manifest
         shell: bash
