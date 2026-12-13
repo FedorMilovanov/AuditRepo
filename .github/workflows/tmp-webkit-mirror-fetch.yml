@@ -14,39 +14,25 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Checkout target branch
-        uses: actions/checkout@v4
-        with:
-          ref: arena/c13e3c10-auditrepo
-          token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Set up Node 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install base tools
+      - name: Install git before checkout
         shell: bash
         run: |
           set -euo pipefail
           export DEBIAN_FRONTEND=noninteractive
           apt-get update
-          apt-get install -y --no-install-recommends \
-            ca-certificates curl git python3 unzip xz-utils tar gzip \
-            binutils nodejs npm libglib2.0-bin shared-mime-info \
-            fontconfig fonts-dejavu-core gsettings-desktop-schemas
-      - name: Install official Playwright WebKit OS dependencies
-        shell: bash
-        env:
-          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
-        run: |
-          set -euo pipefail
-          npx --yes playwright@1.65.2 install-deps webkit
+          apt-get install -y --no-install-recommends git ca-certificates curl unzip
+      - name: Checkout target branch
+        uses: actions/checkout@v4
+        with:
+          ref: arena/c13e3c10-auditrepo
+          token: ${{ secrets.GITHUB_TOKEN }}
       - name: Download and verify pinned official WebKit archive
         shell: bash
         run: |
           set -euo pipefail
           URL="https://cdn.playwright.dev/builds/webkit/2388/webkit-debian-12.zip"
           EXPECTED="b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba"
-          mkdir -p /tmp/pw
+          mkdir -p /tmp/pw/chunks
           curl --fail --location --silent --show-error --retry 2 --max-time 300 \
             --output /tmp/pw/webkit-debian-12.zip "$URL"
           echo "$EXPECTED  /tmp/pw/webkit-debian-12.zip" | sha256sum --check --strict
@@ -54,128 +40,27 @@ jobs:
           unzip -q /tmp/pw/webkit-debian-12.zip -d /tmp/pw/webkit
           ls -l /tmp/pw/webkit-debian-12.zip
           sha256sum /tmp/pw/webkit-debian-12.zip
-      - name: Build portable Debian 12 runtime bundle
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import os, subprocess, sys
-          roots = [
-            '/tmp/pw/webkit',
-            '/usr/lib/x86_64-linux-gnu/gstreamer-1.0',
-            '/usr/lib/x86_64-linux-gnu/gtk-3.0',
-            '/usr/lib/x86_64-linux-gnu/gio/modules',
-            '/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0',
-            '/usr/libexec/gstreamer-1.0',
-          ]
-          elfs = []
-          for root in roots:
-            if not os.path.isdir(root):
-              continue
-            for dirpath, _, filenames in os.walk(root):
-              for name in filenames:
-                p = os.path.join(dirpath, name)
-                if os.path.islink(p) or not os.path.isfile(p):
-                  continue
-                with open(p, 'rb') as f:
-                  if f.read(4) == b'\x7fELF':
-                    elfs.append(p)
-          extra = [
-            '/usr/lib/x86_64-linux-gnu/dri/swrast_dri.so',
-            '/usr/lib/x86_64-linux-gnu/libGLESv2.so.2',
-            '/usr/lib/x86_64-linux-gnu/libEGL.so.1',
-            '/usr/lib/x86_64-linux-gnu/libgbm.so.1',
-            '/usr/lib/x86_64-linux-gnu/libdrm.so.2',
-            '/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0',
-            '/usr/lib/x86_64-linux-gnu/libx264.so.164',
-            '/usr/lib/x86_64-linux-gnu/libavif.so.13',
-            '/usr/bin/bwrap',
-            '/usr/bin/xdg-dbus-proxy',
-          ]
-          paths = set()
-          for p in elfs:
-            try:
-              out = subprocess.check_output(['ldd', p], text=True, stderr=subprocess.DEVNULL)
-            except subprocess.CalledProcessError:
-              continue
-            for line in out.splitlines():
-              if '=>' in line:
-                target = line.split('=>', 1)[1].strip().split(' ')[0]
-                if target.startswith('/usr/lib/') or target.startswith('/lib/'):
-                  if os.path.exists(target):
-                    paths.add(target)
-          for p in elfs:
-            if p.startswith('/usr/') or p.startswith('/lib/'):
-              paths.add(p)
-          for p in extra:
-            if os.path.exists(p):
-              paths.add(p)
-          data_roots = [
-            '/usr/lib/x86_64-linux-gnu/gstreamer-1.0',
-            '/usr/lib/x86_64-linux-gnu/gtk-3.0',
-            '/usr/lib/x86_64-linux-gnu/gio/modules',
-            '/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0',
-            '/usr/libexec/gstreamer-1.0',
-            '/usr/share/glib-2.0/schemas',
-            '/usr/share/fonts',
-            '/etc/fonts',
-            '/usr/share/mime',
-            '/usr/share/icons/hicolor',
-          ]
-          for root in data_roots:
-            if not os.path.isdir(root):
-              continue
-            for dirpath, _, filenames in os.walk(root):
-              for name in filenames:
-                p = os.path.join(dirpath, name)
-                if os.path.isfile(p) or os.path.islink(p):
-                  paths.add(p)
-          with open('/tmp/pw/libs-filelist.txt', 'w') as f:
-            for p in sorted(paths):
-              f.write(p.lstrip('/') + '\n')
-          print('files in bundle:', len(paths))
-          PY
-          mkdir -p /tmp/pw/libs-root
-          cd /
-          tar --dereference -cf - -T /tmp/pw/libs-filelist.txt 2>/dev/null | tar -xf - -C /tmp/pw/libs-root
-          cd /tmp/pw/libs-root
-          tar -czf /tmp/pw/webkit-debian12-libs.tar.gz .
-          ls -lh /tmp/pw/webkit-debian12-libs.tar.gz
-          sha256sum /tmp/pw/webkit-debian12-libs.tar.gz
-      - name: Split archives and write manifest
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p /tmp/pw/chunks
-          rm -f /tmp/pw/chunks/*
           split -b 22000000 -d -a 3 /tmp/pw/webkit-debian-12.zip /tmp/pw/chunks/webkit.zip.part-
-          split -b 22000000 -d -a 3 /tmp/pw/webkit-debian12-libs.tar.gz /tmp/pw/chunks/libs.tar.gz.part-
           cd /tmp/pw/chunks
-          sha256sum * > /tmp/pw/chunks/SHA256SUMS
+          sha256sum * > SHA256SUMS
           {
             echo "playwright=1.65.2"
             echo "playwright-core=1.65.2"
             echo "webkit-revision=2388"
             echo "webkit-browser-version=27.2"
-            echo "webkit-archive-url=https://cdn.playwright.dev/builds/webkit/2388/webkit-debian-12.zip"
+            echo "webkit-archive-url=$URL"
             echo "webkit-archive-sha256=$(sha256sum /tmp/pw/webkit-debian-12.zip | cut -d' ' -f1)"
             echo "webkit-archive-bytes=$(stat -c%s /tmp/pw/webkit-debian-12.zip)"
-            echo "libs-archive-sha256=$(sha256sum /tmp/pw/webkit-debian12-libs.tar.gz | cut -d' ' -f1)"
-            echo "libs-archive-bytes=$(stat -c%s /tmp/pw/webkit-debian12-libs.tar.gz)"
             echo "os=debian12"
             echo "arch=x86_64"
             echo "glibc=$(ldd --version | head -1)"
-            echo "node=$(node --version)"
-            echo "npm=$(npm --version)"
             echo "generated-at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
             echo "chunks:"
             sha256sum *
-          } > /tmp/pw/chunks/MANIFEST.txt
-          cat /tmp/pw/chunks/MANIFEST.txt
+          } > MANIFEST.txt
+          cat MANIFEST.txt
       - name: Publish chunks to branch
         shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -186,5 +71,4 @@ jobs:
           cp /tmp/pw/chunks/* .webkit-mirror-tmp/
           git add -f .webkit-mirror-tmp
           git commit -m "Add verified WebKit mirror chunks [skip ci]"
-          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          git -c http.extraheader="AUTHORIZATION: basic $AUTH" push origin HEAD:arena/c13e3c10-auditrepo
+          git push origin HEAD:arena/c13e3c10-auditrepo
