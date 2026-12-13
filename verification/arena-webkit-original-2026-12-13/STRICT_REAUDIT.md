@@ -2,6 +2,7 @@
 
 **Date:** 2026-12-13 (UTC)  
 **Branch:** `arena/c13e3c10-auditrepo`  
+**Re-audit commit:** `81e2a53140f8d19b5c2ba38127d3612f38c83199`  
 **Exact project HEAD used for the browser contract:** `c2aee70995ffd48c8fa1a5a9f088a990810156f5`  
 **Final clean install:** `/home/user/arena-webkit-clean3` (outside Git; 747 MiB)  
 **Overall verdict:** **PARTIAL — 8 PASS, 1 PARTIAL, 1 PENDING.** Not a production or security certification.

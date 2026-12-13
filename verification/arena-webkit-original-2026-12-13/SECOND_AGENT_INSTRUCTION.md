@@ -9,7 +9,8 @@
 ```text
 Repository : FedorMilovanov/AuditRepo
 Branch     : arena/c13e3c10-auditrepo
-Commit     : <FINAL_COMMIT_SHA>   (the commit containing this instruction)
+Commit     : latest commit on arena/c13e3c10-auditrepo containing this instruction;
+             first-agent re-audit commit 81e2a53140f8d19b5c2ba38127d3612f38c83199
 Material   : api.github.com raw Contents API, immutable blobs in branch history
 Forbidden  : new GitHub Actions runs, cdn.playwright.dev, playwright install,
             apt/deb.debian.org, retained local archives as the final source,
@@ -34,7 +35,7 @@ If `api.github.com` raw Contents API or `registry.npmjs.org` is unavailable, sto
 ```bash
 git clone https://github.com/FedorMilovanov/AuditRepo.git
 cd AuditRepo
-git checkout <FINAL_COMMIT_SHA>
+git checkout arena/c13e3c10-auditrepo   # latest commit containing this instruction
 cd verification/arena-webkit-original-2026-12-13
 
 # Fresh material + fresh install directories; the driver deletes ONLY the target runtime.
