@@ -38,6 +38,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p /tmp/pw
           python3 - <<'PY'
           import os
           needed = set('''libEGL.so.1
