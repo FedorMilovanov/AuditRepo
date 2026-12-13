@@ -5,7 +5,7 @@ on:
     paths:
       - .github/workflows/tmp-webkit-mirror-fetch.yml
 jobs:
-  mirror:
+  libs:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'WEBKIT-MIRROR')
     runs-on: ubuntu-24.04
     container:
@@ -16,39 +16,163 @@ jobs:
     env:
       REPO: ${{ github.repository }}
       BRANCH: arena/c13e3c10-auditrepo
+      DEBIAN_FRONTEND: noninteractive
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
     steps:
       - name: Install base tools
         shell: bash
         run: |
           set -euo pipefail
-          export DEBIAN_FRONTEND=noninteractive
           apt-get update
-          apt-get install -y --no-install-recommends ca-certificates curl unzip python3
-      - name: Download and verify pinned official WebKit archive
+          apt-get install -y --no-install-recommends ca-certificates curl python3
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install official Playwright WebKit OS dependencies
         shell: bash
         run: |
           set -euo pipefail
-          URL="https://cdn.playwright.dev/builds/webkit/2388/webkit-debian-12.zip"
-          EXPECTED="b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba"
+          npx --yes playwright@1.65.2 install-deps webkit
+      - name: Build minimal portable Debian 12 runtime bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          needed = set('''libEGL.so.1
+          libGLESv2.so.2
+          libatk-1.0.so.0
+          libatk-bridge-2.0.so.0
+          libatspi.so.0
+          libavif.so.15
+          libcairo-gobject.so.2
+          libcairo.so.2
+          libdrm.so.2
+          libenchant-2.so.2
+          libepoxy.so.0
+          libevent-2.1.so.7
+          libgbm.so.1
+          libgdk_pixbuf-2.0.so.0
+          libgraphene-1.0.so.0
+          libgstallocators-1.0.so.0
+          libgstapp-1.0.so.0
+          libgstaudio-1.0.so.0
+          libgstbase-1.0.so.0
+          libgstcodecparsers-1.0.so.0
+          libgstfft-1.0.so.0
+          libgstgl-1.0.so.0
+          libgstpbutils-1.0.so.0
+          libgstreamer-1.0.so.0
+          libgsttag-1.0.so.0
+          libgstvideo-1.0.so.0
+          libgtk-4.so.1
+          libgudev-1.0.so.0
+          libharfbuzz-icu.so.0
+          libharfbuzz.so.0
+          libhyphen.so.0
+          libmanette-0.2.so.0
+          libnotify.so.4
+          libopus.so.0
+          libpango-1.0.so.0
+          libpangocairo-1.0.so.0
+          libproxy1v5.so.0
+          libsecret-1.so.0
+          libwayland-client.so.0
+          libwayland-egl.so.1
+          libwayland-server.so.0
+          libwoff2dec.so.1.0.2
+          libx264.so
+          libx264.so.164
+          libxkbcommon.so.0
+          libxslt.so.1'''.split())
+          search_roots = ['/usr/lib/x86_64-linux-gnu', '/lib/x86_64-linux-gnu']
+          paths = set()
+          def add(p):
+              p = os.path.normpath(p)
+              if not os.path.exists(p): return
+              rel = p.lstrip('/')
+              paths.add(rel)
+              if os.path.islink(p):
+                  target = os.readlink(p)
+                  if os.path.isabs(target):
+                      add(target)
+                  else:
+                      add(os.path.join(os.path.dirname(p), target))
+          for root in search_roots:
+              if not os.path.isdir(root): continue
+              for dirpath, _, filenames in os.walk(root):
+                  for name in filenames:
+                      if name in needed:
+                          add(os.path.join(dirpath, name))
+          data_roots = [
+              '/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0',
+              '/usr/lib/x86_64-linux-gnu/gio/modules',
+              '/usr/lib/x86_64-linux-gnu/gtk-4.0',
+              '/usr/libexec/gstreamer-1.0',
+              '/usr/share/glib-2.0/schemas',
+              '/usr/share/fonts/truetype/dejavu',
+              '/etc/fonts',
+              '/usr/share/mime',
+          ]
+          for root in data_roots:
+              if not os.path.isdir(root): continue
+              for dirpath, _, filenames in os.walk(root):
+                  for name in filenames:
+                      add(os.path.join(dirpath, name))
+          # Small GStreamer plugins; omit the large libav plugin.
+          gst = '/usr/lib/x86_64-linux-gnu/gstreamer-1.0'
+          if os.path.isdir(gst):
+              for dirpath, _, filenames in os.walk(gst):
+                  for name in filenames:
+                      p = os.path.join(dirpath, name)
+                      if name.endswith('.so') and os.path.getsize(p) < 3_000_000:
+                          add(p)
+          for extra in [
+              '/usr/bin/bwrap',
+              '/usr/bin/xdg-dbus-proxy',
+              '/usr/lib/x86_64-linux-gnu/gstreamer1.0/gstreamer-1.0/gst-plugin-scanner',
+          ]:
+              add(extra)
+          with open('/tmp/pw/libs-filelist.txt', 'w') as f:
+              for p in sorted(paths):
+                  f.write(p + '\n')
+          print('files in bundle:', len(paths))
+          PY
+          mkdir -p /tmp/pw/libs-root
+          cd /
+          tar -cf - -T /tmp/pw/libs-filelist.txt 2>/dev/null | tar -xf - -C /tmp/pw/libs-root
+          python3 - <<'PY'
+          import os
+          root = '/tmp/pw/libs-root'
+          for dirpath, _, filenames in os.walk(root):
+              for name in filenames + [d for d in os.listdir(dirpath) if os.path.islink(os.path.join(dirpath,d))]:
+                  p = os.path.join(dirpath, name)
+                  if not os.path.islink(p): continue
+                  target = os.readlink(p)
+                  if os.path.isabs(target):
+                      newtarget = os.path.relpath(root + target, os.path.dirname(p))
+                      os.unlink(p)
+                      os.symlink(newtarget, p)
+          PY
+          cd /tmp/pw/libs-root
+          tar -czf /tmp/pw/webkit-debian12-libs.tar.gz .
+          ls -lh /tmp/pw/webkit-debian12-libs.tar.gz
+          sha256sum /tmp/pw/webkit-debian12-libs.tar.gz
+      - name: Split and write manifest
+        shell: bash
+        run: |
+          set -euo pipefail
           mkdir -p /tmp/pw/chunks
-          curl --fail --location --silent --show-error --retry 2 --max-time 300 \
-            --output /tmp/pw/webkit-debian-12.zip "$URL"
-          echo "$EXPECTED  /tmp/pw/webkit-debian-12.zip" | sha256sum --check --strict
-          unzip -tqq /tmp/pw/webkit-debian-12.zip
-          unzip -q /tmp/pw/webkit-debian-12.zip -d /tmp/pw/webkit
-          ls -l /tmp/pw/webkit-debian-12.zip
-          sha256sum /tmp/pw/webkit-debian-12.zip
-          split -b 22000000 -d -a 3 /tmp/pw/webkit-debian-12.zip /tmp/pw/chunks/webkit.zip.part-
+          rm -f /tmp/pw/chunks/*
+          split -b 20000000 -d -a 3 /tmp/pw/webkit-debian12-libs.tar.gz /tmp/pw/chunks/libs.tar.gz.part-
           cd /tmp/pw/chunks
           sha256sum * > SHA256SUMS
           {
             echo "playwright=1.65.2"
-            echo "playwright-core=1.65.2"
             echo "webkit-revision=2388"
-            echo "webkit-browser-version=27.2"
-            echo "webkit-archive-url=$URL"
-            echo "webkit-archive-sha256=$(sha256sum /tmp/pw/webkit-debian-12.zip | cut -d' ' -f1)"
-            echo "webkit-archive-bytes=$(stat -c%s /tmp/pw/webkit-debian-12.zip)"
+            echo "libs-archive-sha256=$(sha256sum /tmp/pw/webkit-debian12-libs.tar.gz | cut -d' ' -f1)"
+            echo "libs-archive-bytes=$(stat -c%s /tmp/pw/webkit-debian12-libs.tar.gz)"
             echo "os=debian12"
             echo "arch=x86_64"
             echo "glibc=$(ldd --version | head -1)"
@@ -57,7 +181,7 @@ jobs:
             sha256sum *
           } > MANIFEST.txt
           cat MANIFEST.txt
-      - name: Publish chunks via Contents API
+      - name: Publish libs chunks via Contents API
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -65,44 +189,25 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           import base64, json, os, ssl, urllib.request, urllib.error
-          token = os.environ['GH_TOKEN']
-          repo = os.environ['REPO']
-          branch = os.environ['BRANCH']
-          chunk_dir = '/tmp/pw/chunks'
-          ctx = ssl.create_default_context()
-          headers_base = {
-              'Authorization': f'Bearer {token}',
-              'Accept': 'application/vnd.github+json',
-              'X-GitHub-Api-Version': '2022-11-28',
-              'User-Agent': 'arena-webkit-mirror',
-          }
+          token = os.environ['GH_TOKEN']; repo = os.environ['REPO']; branch = os.environ['BRANCH']
+          chunk_dir = '/tmp/pw/chunks'; ctx = ssl.create_default_context()
+          base = {'Authorization': f'Bearer {token}', 'Accept': 'application/vnd.github+json',
+                  'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'arena-webkit-libs'}
           for name in sorted(os.listdir(chunk_dir)):
               path = os.path.join(chunk_dir, name)
-              if not os.path.isfile(path):
-                  continue
-              with open(path, 'rb') as f:
-                  content = base64.b64encode(f.read()).decode('ascii')
-              api = f'https://api.github.com/repos/{repo}/contents/.webkit-mirror-tmp/{name}'
-              body = {
-                  'message': f'Add verified WebKit mirror chunk {name} [skip ci]',
-                  'content': content,
-                  'branch': branch,
-              }
-              # If the file already exists, include its blob SHA so the update succeeds.
+              if not os.path.isfile(path): continue
+              with open(path, 'rb') as f: content = base64.b64encode(f.read()).decode('ascii')
+              api = f'https://api.github.com/repos/{repo}/contents/.webkit-libs-tmp/{name}'
+              body = {'message': f'Add WebKit runtime libs chunk {name} [skip ci]',
+                      'content': content, 'branch': branch}
               try:
-                  req = urllib.request.Request(api + f'?ref={branch}', headers=headers_base, method='GET')
-                  with urllib.request.urlopen(req, context=ctx, timeout=60) as resp:
-                      existing = json.load(resp)
-                  if isinstance(existing, dict) and 'sha' in existing:
-                      body['sha'] = existing['sha']
+                  req = urllib.request.Request(api + f'?ref={branch}', headers=base, method='GET')
+                  with urllib.request.urlopen(req, context=ctx, timeout=60) as resp: existing = json.load(resp)
+                  if isinstance(existing, dict) and 'sha' in existing: body['sha'] = existing['sha']
               except urllib.error.HTTPError as e:
-                  if e.code != 404:
-                      raise
-              data = json.dumps(body).encode('utf-8')
-              headers = dict(headers_base)
-              headers['Content-Type'] = 'application/json'
-              req = urllib.request.Request(api, data=data, headers=headers, method='PUT')
-              with urllib.request.urlopen(req, context=ctx, timeout=180) as resp:
-                  result = json.load(resp)
+                  if e.code != 404: raise
+              headers = dict(base); headers['Content-Type'] = 'application/json'
+              req = urllib.request.Request(api, data=json.dumps(body).encode(), headers=headers, method='PUT')
+              with urllib.request.urlopen(req, context=ctx, timeout=180) as resp: result = json.load(resp)
               print('published', name, result.get('content', {}).get('sha', '?'))
           PY
