@@ -86,7 +86,36 @@ jobs:
           libx264.so
           libx264.so.164
           libxkbcommon.so.0
-          libxslt.so.1'''.split())
+          libxslt.so.1
+          libGL.so.1
+          libGLdispatch.so.0
+          libSvtAv1Enc.so.1
+          libX11-xcb.so.1
+          libXcursor.so.1
+          libXdamage.so.1
+          libXfixes.so.3
+          libXi.so.6
+          libXinerama.so.1
+          libXrandr.so.2
+          libXrender.so.1
+          libcairo-script-interpreter.so.2
+          libcloudproviders.so.0
+          libdbus-1.so.3
+          libdw.so.1
+          libevdev.so.2
+          libfribidi.so.0
+          libgav1.so.1
+          libgraphite2.so.3
+          liborc-0.4.so.0
+          libpangoft2-1.0.so.0
+          libpixman-1.so.0
+          librav1e.so.0
+          libthai.so.0
+          libunwind.so.8
+          libwayland-cursor.so.0
+          libxcb-render.so.0
+          libxcb-shm.so.0
+          libyuv.so.0'''.split())
           search_roots = ['/usr/lib/x86_64-linux-gnu', '/lib/x86_64-linux-gnu']
           paths = set()
           def add(p):
@@ -157,6 +186,7 @@ jobs:
                       os.symlink(newtarget, p)
           PY
           cd /tmp/pw/libs-root
+          ln -sf libx264.so.164 usr/lib/x86_64-linux-gnu/libx264.so
           tar -czf /tmp/pw/webkit-debian12-libs.tar.gz .
           ls -lh /tmp/pw/webkit-debian12-libs.tar.gz
           sha256sum /tmp/pw/webkit-debian12-libs.tar.gz
