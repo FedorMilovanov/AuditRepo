@@ -1,0 +1,921 @@
+{
+  "artifacts": [
+    {
+      "artifactDownload": {
+        "bytes": 69995309,
+        "localPath": "/tmp/arena-w11-catalog-downloads/npm-chromium-sparticuz-153.0.0.tgz",
+        "sha256": "20e5656fcdcf4118ede85edfb9d6bb9cc1bbb7ffb8b75622fffbcf36a835c3c0",
+        "sha512": "8e2196a92bcf31dbb8f8ff538a562a011ef21063c41c8371fa50af13f36a34efc41d8cc5ff1d615222394fa8a8548b7b744cbb9fcf1bcb24f4be4f9d9ec810c0"
+      },
+      "artifactKind": "npm-tarball",
+      "ecosystem": "npm",
+      "expectedSha256": "20e5656fcdcf4118ede85edfb9d6bb9cc1bbb7ffb8b75622fffbcf36a835c3c0",
+      "expectedSize": 69995309,
+      "id": "chromium-sparticuz",
+      "installMethod": "npm-install-ignore-scripts",
+      "license": "MIT",
+      "metadataUrl": "https://registry.npmjs.org/@sparticuz/chromium/153.0.0",
+      "name": "@sparticuz/chromium",
+      "profiles": [
+        "chromium"
+      ],
+      "registryIntegrity": "sha512-jiGWqSvPMdu4+P9TilYqAR7yEGPEHINx+lCvE/NqNO/EHYzF/x1hUiI5T6ioVIt7dEy7n88byyT0vk+dnsgQwA==",
+      "registryShasum": "f8b987acb42e0b715700adebf051652b9910e6a0",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://registry.npmjs.org/@sparticuz/chromium/-/chromium-153.0.0.tgz",
+      "unpackedSize": 70091665,
+      "version": "153.0.0"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 9189030,
+        "localPath": "/tmp/arena-w11-catalog-downloads/npm-espeak-ng-1.0.2.tgz",
+        "sha256": "01ba93df87f0e8deefd01803a64f299a42b8ded400a5b6673b1ae226b90abc05",
+        "sha512": "5dee180bb77ff8ed3acd8a6caab2772e96c44dd2ff20ef09ae702659c40432844598c2d653edb2d879e91243829ea65f6f8d0c0435723f8a697eeb0a7566cf71"
+      },
+      "artifactKind": "npm-tarball",
+      "ecosystem": "npm",
+      "expectedSha256": "01ba93df87f0e8deefd01803a64f299a42b8ded400a5b6673b1ae226b90abc05",
+      "expectedSize": 9189030,
+      "id": "espeak-ng",
+      "installMethod": "npm-install-ignore-scripts",
+      "license": "GPL-3.0-or-later",
+      "metadataUrl": "https://registry.npmjs.org/espeak-ng/1.0.2",
+      "name": "espeak-ng",
+      "profiles": [
+        "tts",
+        "media"
+      ],
+      "registryIntegrity": "sha512-Xe4YC7d/+O06zYpsqrJ3LpbETdL/IO8JrnAmWcQEMoRFmMLWU+2y2HnpEkOCnqZfb40MBDVyP4ppfusKdWbPcQ==",
+      "registryShasum": "07bc2c9d90dd73cb3aea8cc4be5587461648c7c7",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://registry.npmjs.org/espeak-ng/-/espeak-ng-1.0.2.tgz",
+      "unpackedSize": 18701795,
+      "version": "1.0.2"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 23070854,
+        "localPath": "/tmp/arena-w11-catalog-downloads/npm-ffmpeg-npm-4.1.0.tgz",
+        "sha256": "b836abe532912ae6c3388dbe713952af293a3d005fc9e4d34d52f14da99dda71",
+        "sha512": "6390568462d4fd6a508ce02b3488170f7cf99b1c5d57c738d42f94d799ec139c85f2d55c74219eb79ccfb39672dd36ba6d4ee1686a48cebcaeb6a086400fd6f0"
+      },
+      "artifactKind": "npm-tarball",
+      "ecosystem": "npm",
+      "expectedSha256": "b836abe532912ae6c3388dbe713952af293a3d005fc9e4d34d52f14da99dda71",
+      "expectedSize": 23070854,
+      "id": "ffmpeg-npm",
+      "installMethod": "npm-install-ignore-scripts",
+      "license": "GPLv3",
+      "metadataUrl": "https://registry.npmjs.org/@ffmpeg-installer/linux-x64/4.1.0",
+      "name": "@ffmpeg-installer/linux-x64",
+      "profiles": [
+        "ffmpeg",
+        "media"
+      ],
+      "registryIntegrity": "sha512-Y5BWhGLU/WpQjOArNIgXD3z5mxxdV8c41C+U15nsE5yF8tVcdCGet5zPs5Zy3Ta6bU7haGpIzryutqCGQA/W8A==",
+      "registryShasum": "b4a5d89c4e12e6d9306dbcdc573df716ec1c4323",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://registry.npmjs.org/@ffmpeg-installer/linux-x64/-/linux-x64-4.1.0.tgz",
+      "unpackedSize": 68175506,
+      "version": "4.1.0"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 28996468,
+        "localPath": "/tmp/arena-w11-catalog-downloads/npm-ffprobe-npm-5.2.0.tgz",
+        "sha256": "8b6b2e34bad5ea7cfbe1914185145f514f620f24203a1a421e8d00a698bf8e61",
+        "sha512": "0f751ea932d83cdb3ba4158f2d46067a13dd455a94f1e002a31e0e672de965465ab71c9ed982a5bc1c047da2dd2f5bf667814e0252d4866b34918f26f24a9244"
+      },
+      "artifactKind": "npm-tarball",
+      "ecosystem": "npm",
+      "expectedSha256": "8b6b2e34bad5ea7cfbe1914185145f514f620f24203a1a421e8d00a698bf8e61",
+      "expectedSize": 28996468,
+      "id": "ffprobe-npm",
+      "installMethod": "npm-install-ignore-scripts",
+      "license": "GPL-3.0",
+      "metadataUrl": "https://registry.npmjs.org/@ffprobe-installer/linux-x64/5.2.0",
+      "name": "@ffprobe-installer/linux-x64",
+      "profiles": [
+        "ffmpeg",
+        "media"
+      ],
+      "registryIntegrity": "sha512-D3UeqTLYPNs7pBWPLUYGehPdRVqU8eACox4OZy3pZUZatxye2YKlvBwEfaLdL1v2Z4FOAlLUhms0kY8m8kqSRA==",
+      "registryShasum": "5dd8dbd51d130b5997bf49cb874e1f92e97f02e7",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://registry.npmjs.org/@ffprobe-installer/linux-x64/-/linux-x64-5.2.0.tgz",
+      "unpackedSize": 78926822,
+      "version": "5.2.0"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 58366720,
+        "localPath": "/tmp/arena-w11-catalog-downloads/npm-firefox-binary-60.7.0.tgz",
+        "sha256": "0f9bf0fe29989d08f6a9b2520f07c061c9c44687c9166c7a4779e208e2fbfdf8",
+        "sha512": "a153ac921e11d0db0fb561595864d740045f078b5cc227e6349131671daf9e78bace8653efea82a38cc1e222ed6d92b2ff034076fdd937d57b725761716450ec"
+      },
+      "artifactKind": "npm-tarball",
+      "ecosystem": "npm",
+      "expectedSha256": "0f9bf0fe29989d08f6a9b2520f07c061c9c44687c9166c7a4779e208e2fbfdf8",
+      "expectedSize": 58366720,
+      "id": "firefox-binary",
+      "installMethod": "npm-install-ignore-scripts",
+      "license": "ISC",
+      "metadataUrl": "https://registry.npmjs.org/firefox-binary/60.7.0",
+      "name": "firefox-binary",
+      "profiles": [
+        "firefox-alt"
+      ],
+      "registryIntegrity": "sha512-oVOskh4R0NsPtWFZWGTXQARfB4tcwifmNJExZx2vnni6zoZT7+qCo4zB4iLtbZKy/wNAdv3ZN9V7cldhcWRQ7A==",
+      "registryShasum": "e416259d571bd3f53de62eaecc3d716f990d5826",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://registry.npmjs.org/firefox-binary/-/firefox-binary-60.7.0.tgz",
+      "unpackedSize": 153883722,
+      "version": "60.7.0"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 51563416,
+        "localPath": "/tmp/arena-w11-catalog-downloads/npm-node-linux-x64-22.22.3.tgz",
+        "sha256": "bca9e31a700eb62c1100002af484dd5bb5ef42cec78c8a4962767568af10f95f",
+        "sha512": "2f9ec07d17fc2b71749dade51985d8ac118efe969f803aecc0d13c863b8c0b2a987315eb9b451ea4905a08b3fc3f28df9c3a091b22087f5a14d144c048e12966"
+      },
+      "artifactKind": "npm-tarball",
+      "ecosystem": "npm",
+      "expectedSha256": "bca9e31a700eb62c1100002af484dd5bb5ef42cec78c8a4962767568af10f95f",
+      "expectedSize": 51563416,
+      "id": "node-linux-x64",
+      "installMethod": "npm-install-ignore-scripts",
+      "license": "MIT",
+      "metadataUrl": "https://registry.npmjs.org/node-linux-x64/22.22.3",
+      "name": "node-linux-x64",
+      "profiles": [
+        "node-runtime"
+      ],
+      "registryIntegrity": "sha512-L57AfRf8K3F0na3lGYXYrBGO/pafgDrswNE8hjuMCyqYcxXrm0UepJBaCLP8PyjfnDoJGyIIf1oU0UTASOEpZg==",
+      "registryShasum": "8cb3d474ef9143c42a2f6f868245a6ef0080eeda",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://registry.npmjs.org/node-linux-x64/-/node-linux-x64-22.22.3.tgz",
+      "unpackedSize": 184802990,
+      "version": "22.22.3"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 17115966,
+        "localPath": "/tmp/arena-w11-catalog-downloads/npm-pandoc-wasm-1.2.0.tgz",
+        "sha256": "854727ed0cf00ea47fd611019faa340a9fe730eb3cc786e0faa20b3a22c754c8",
+        "sha512": "e29b6478b04eb8e9d7895c17231ec226c6a9bcc3b96d536239c16db3da814eeff6d47c0036093c21068e0dde2dea1d46b2ad1b89b0fd27832a1db691c1cdd7b9"
+      },
+      "artifactKind": "npm-tarball",
+      "ecosystem": "npm",
+      "expectedSha256": "854727ed0cf00ea47fd611019faa340a9fe730eb3cc786e0faa20b3a22c754c8",
+      "expectedSize": 17115966,
+      "id": "pandoc-wasm",
+      "installMethod": "npm-install-ignore-scripts",
+      "license": "GPL-2.0-or-later",
+      "metadataUrl": "https://registry.npmjs.org/pandoc-wasm/1.2.0",
+      "name": "pandoc-wasm",
+      "profiles": [
+        "documents"
+      ],
+      "registryIntegrity": "sha512-4ptkeLBOuOnXiVwXIx7CJsapvMO5bVNiOcFts9qBTu/21HwANgk8IQaODd4t6h1Gsq0bibD9J4MqHbaRwc3XuQ==",
+      "registryShasum": "46871f3a0ae076da1a9b20940b93a0cfdfb251fa",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://registry.npmjs.org/pandoc-wasm/-/pandoc-wasm-1.2.0.tgz",
+      "unpackedSize": 62557913,
+      "version": "1.2.0"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 905535,
+        "localPath": "/tmp/arena-w11-catalog-downloads/npm-playwright-1641-1.64.1.tgz",
+        "sha256": "36ba838d2d55c44fafcff89f919b5d7bc829209318076578ee2bc7cb5687fd57",
+        "sha512": "1c2ad5847af9410bb0628b301141936fb806a79db6c9f95bbff493f27178b05586b8b8d00add7b43f12e6e918648d2989f5b6c4c23d9c6a1e11c27d5511bbb50"
+      },
+      "artifactKind": "npm-tarball",
+      "ecosystem": "npm",
+      "expectedSha256": "36ba838d2d55c44fafcff89f919b5d7bc829209318076578ee2bc7cb5687fd57",
+      "expectedSize": 905535,
+      "id": "playwright-1641",
+      "installMethod": "npm-install-ignore-scripts",
+      "license": "Apache-2.0",
+      "metadataUrl": "https://registry.npmjs.org/playwright/1.64.1",
+      "name": "playwright",
+      "profiles": [
+        "chromium"
+      ],
+      "registryIntegrity": "sha512-HCrVhHr5QQuwYoswEUGTb7gGp522yflbv/ST8nF4sFWGuLjQCt17Q/EubpGGSNKYn1tsTCPZxqHhHCfVURu7UA==",
+      "registryShasum": "c174f48e17f5f3fba71726a9bcdeb8534d5c665d",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://registry.npmjs.org/playwright/-/playwright-1.64.1.tgz",
+      "unpackedSize": 5033957,
+      "version": "1.64.1"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 3232971,
+        "localPath": "/tmp/arena-w11-catalog-downloads/npm-playwright-core-1652-1.65.2.tgz",
+        "sha256": "7430e43aaff66666975cef27e2268c670d79ad35da50215e654d9cb7be53643e",
+        "sha512": "687bbd178e8cc7985af62881f952d931452d7b1dcf070e1a9bd307a6d734217689873fbee985ec1fde9e1324e1c02c0c90852207c4dd65cc17aa76f7c4a0f398"
+      },
+      "artifactKind": "npm-tarball",
+      "ecosystem": "npm",
+      "expectedSha256": "7430e43aaff66666975cef27e2268c670d79ad35da50215e654d9cb7be53643e",
+      "expectedSize": 3232971,
+      "id": "playwright-core-1652",
+      "installMethod": "npm-install-ignore-scripts",
+      "license": "Apache-2.0",
+      "metadataUrl": "https://registry.npmjs.org/playwright-core/1.65.2",
+      "name": "playwright-core",
+      "profiles": [
+        "webkit",
+        "chromium"
+      ],
+      "registryIntegrity": "sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==",
+      "registryShasum": "10b242db00a3cf9d01d2cc38cd91afb66664be6c",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.2.tgz",
+      "unpackedSize": 13973206,
+      "version": "1.65.2"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 13839644,
+        "localPath": "/tmp/arena-w11-catalog-downloads/npm-tesseract-data-eng-1.0.0.tgz",
+        "sha256": "c9bddf2e2f0a214ac7918f3f4a3caf45e09ce8674fe26662ae7787ac8927f7bb",
+        "sha512": "99b4ee9a6e8a40f507cb34cf41a17739b5d89f1d12aaa7d5da769ba855500700fa2a5ecf84648b4b33a57c54d6cb43f7063821692280d96f46075f4993e65c4e"
+      },
+      "artifactKind": "npm-tarball",
+      "ecosystem": "npm",
+      "expectedSha256": "c9bddf2e2f0a214ac7918f3f4a3caf45e09ce8674fe26662ae7787ac8927f7bb",
+      "expectedSize": 13839644,
+      "id": "tesseract-data-eng",
+      "installMethod": "npm-install-ignore-scripts",
+      "license": "MIT",
+      "metadataUrl": "https://registry.npmjs.org/@tesseract.js-data/eng/1.0.0",
+      "name": "@tesseract.js-data/eng",
+      "profiles": [
+        "ocr",
+        "documents"
+      ],
+      "registryIntegrity": "sha512-mbTumm6KQPUHyzTPQaF3ObXYnx0SqqfV2nabqFVQBwD6Kl7PhGSLSzOlfFTWy0P3BjghaSKA2W9GB19Jk+ZcTg==",
+      "registryShasum": "285a3f1fb419e8e67bdee93ce288b02bb9097f0a",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://registry.npmjs.org/@tesseract.js-data/eng/-/eng-1.0.0.tgz",
+      "unpackedSize": 13876967,
+      "version": "1.0.0"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 629862,
+        "localPath": "/tmp/arena-w11-catalog-downloads/npm-tesseract-js-5.1.1.tgz",
+        "sha256": "0d08b3722256aacfc652d03b68183a9ed3c997b54778842e7db73ff08a6ae81a",
+        "sha512": "973565fc0af73f7ce1a544f7d4d8ea782a357fe0f9f987e967927ad9ea364b5e103553a61c14ed6dc8479bf6006ce38ecc27a016729fe01dd08a1f4bba575c61"
+      },
+      "artifactKind": "npm-tarball",
+      "ecosystem": "npm",
+      "expectedSha256": "0d08b3722256aacfc652d03b68183a9ed3c997b54778842e7db73ff08a6ae81a",
+      "expectedSize": 629862,
+      "id": "tesseract-js",
+      "installMethod": "npm-install-ignore-scripts",
+      "license": "Apache-2.0",
+      "metadataUrl": "https://registry.npmjs.org/tesseract.js/5.1.1",
+      "name": "tesseract.js",
+      "profiles": [
+        "ocr",
+        "documents"
+      ],
+      "registryIntegrity": "sha512-lzVl/Ar3P3zhpUT31NjqeCo1f+D5+YfpZ5J62eo2S14QNVOmHBTtbchHm/YAbOOOzCegFnKf4B3Qih9LuldcYQ==",
+      "registryShasum": "7bfaca1c103ba0ce3ddf5e101f0692802a01f880",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-5.1.1.tgz",
+      "unpackedSize": 1463025,
+      "version": "5.1.1"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 53175,
+        "localPath": "/tmp/arena-w11-catalog-downloads/charset_normalizer-3.4.3-py3-none-any.whl",
+        "sha256": "ce571ab16d890d23b5c278547ba694193a45011ff86a9162a71307ed9f86759a",
+        "sha512": "bb69be0c0ef4d8e939c056814a2952900c5dca852ef0fd88d191d0bebab77bbf8059bb819edc78d19b03b4b4db01c752842dcee40e27d246c30eac2772c849c7"
+      },
+      "artifactKind": "python-wheel",
+      "ecosystem": "pypi",
+      "expectedSha256": "ce571ab16d890d23b5c278547ba694193a45011ff86a9162a71307ed9f86759a",
+      "expectedSize": 53175,
+      "id": "charset-normalizer",
+      "installMethod": "pip-install-exact-version",
+      "license": "MIT",
+      "metadataUrl": "https://pypi.org/pypi/charset-normalizer/3.4.3/json",
+      "name": "charset-normalizer",
+      "profiles": [
+        "documents",
+        "office"
+      ],
+      "registrySha256": "ce571ab16d890d23b5c278547ba694193a45011ff86a9162a71307ed9f86759a",
+      "requiresPython": ">=3.7",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://files.pythonhosted.org/packages/8a/1f/f041989e93b001bc4e44bb1669ccdcf54d3f00e628229a85b08d330615c5/charset_normalizer-3.4.3-py3-none-any.whl",
+      "version": "3.4.3",
+      "wheelFilename": "charset_normalizer-3.4.3-py3-none-any.whl"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 18059,
+        "localPath": "/tmp/arena-w11-catalog-downloads/et_xmlfile-2.0.0-py3-none-any.whl",
+        "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+        "sha512": "be413653b838b2f8017813463b3b79b9a4a3aeba80a21d96d6f1564f6ae3766235edad2f7eb4e1353e93ae2f4ea21a860a12ba9a871badb9e85cde334b7a9c07"
+      },
+      "artifactKind": "python-wheel",
+      "ecosystem": "pypi",
+      "expectedSha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "expectedSize": 18059,
+      "id": "et-xmlfile",
+      "installMethod": "pip-install-exact-version",
+      "license": "MIT",
+      "metadataUrl": "https://pypi.org/pypi/et_xmlfile/2.0.0/json",
+      "name": "et_xmlfile",
+      "profiles": [
+        "documents",
+        "office"
+      ],
+      "registrySha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "requiresPython": ">=3.8",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl",
+      "version": "2.0.0",
+      "wheelFilename": "et_xmlfile-2.0.0-py3-none-any.whl"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 301627,
+        "localPath": "/tmp/arena-w11-catalog-downloads/fpdf2-2.8.5-py3-none-any.whl",
+        "sha256": "2356b94e2a5fcbd1fe53ac5cbb83494e9003308860ab180050255ba50961d913",
+        "sha512": "8db2f937733525d1c62cfe8cc8b1d8804844f1610dcba189bb6cd8df4a29c394f7b48caedcf2fac7d986575eabd82addd89f40c5e044adf0167b2d0ca284b724"
+      },
+      "artifactKind": "python-wheel",
+      "ecosystem": "pypi",
+      "expectedSha256": "2356b94e2a5fcbd1fe53ac5cbb83494e9003308860ab180050255ba50961d913",
+      "expectedSize": 301627,
+      "id": "fpdf2",
+      "installMethod": "pip-install-exact-version",
+      "license": "",
+      "metadataUrl": "https://pypi.org/pypi/fpdf2/2.8.5/json",
+      "name": "fpdf2",
+      "profiles": [
+        "documents-optional"
+      ],
+      "registrySha256": "2356b94e2a5fcbd1fe53ac5cbb83494e9003308860ab180050255ba50961d913",
+      "requiresPython": ">=3.10",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://files.pythonhosted.org/packages/35/a7/8532d8fffe6d1c388ad4941d678dd0da4d8da80434f2dbf4f35de0fa8029/fpdf2-2.8.5-py3-none-any.whl",
+      "version": "2.8.5",
+      "wheelFilename": "fpdf2-2.8.5-py3-none-any.whl"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 29498237,
+        "localPath": "/tmp/arena-w11-catalog-downloads/imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl",
+        "sha256": "c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282",
+        "sha512": "1630c3da5435052146431ed66f7a9b12d2a8704bb5d218001df1a8fc67aef8576382c2dbfe02dc47fbadf482f5e3e9ffa7cc06bdc91597f4ec1024de3483a9eb"
+      },
+      "artifactKind": "python-wheel",
+      "ecosystem": "pypi",
+      "expectedSha256": "c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282",
+      "expectedSize": 29498237,
+      "id": "imageio-ffmpeg",
+      "installMethod": "pip-install-exact-version",
+      "license": "BSD-2-Clause",
+      "metadataUrl": "https://pypi.org/pypi/imageio-ffmpeg/0.6.0/json",
+      "name": "imageio-ffmpeg",
+      "profiles": [
+        "ffmpeg",
+        "media"
+      ],
+      "registrySha256": "c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282",
+      "requiresPython": ">=3.9",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://files.pythonhosted.org/packages/a0/2d/43c8522a2038e9d0e7dbdf3a61195ecc31ca576fb1527a528c877e87d973/imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl",
+      "version": "0.6.0",
+      "wheelFilename": "imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 5083152,
+        "localPath": "/tmp/arena-w11-catalog-downloads/lxml-6.0.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "sha256": "5aa0fc67ae19d7a64c3fe725dc9a1bb11f80e01f78289d05c6f62545affec438",
+        "sha512": "8f7883e0fb4c0fd3a3d8874e74babcc0f3535b3a0451637cdaadd8ee854a9f830b8a7ea26782140e4e9514f4138573ae9036e5a5da1be876bee4c720f88b7df7"
+      },
+      "artifactKind": "python-wheel",
+      "ecosystem": "pypi",
+      "expectedSha256": "5aa0fc67ae19d7a64c3fe725dc9a1bb11f80e01f78289d05c6f62545affec438",
+      "expectedSize": 5083152,
+      "id": "lxml",
+      "installMethod": "pip-install-exact-version",
+      "license": "BSD-3-Clause",
+      "metadataUrl": "https://pypi.org/pypi/lxml/6.0.2/json",
+      "name": "lxml",
+      "profiles": [
+        "documents",
+        "office"
+      ],
+      "registrySha256": "5aa0fc67ae19d7a64c3fe725dc9a1bb11f80e01f78289d05c6f62545affec438",
+      "requiresPython": ">=3.8",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://files.pythonhosted.org/packages/ac/bd/f207f16abf9749d2037453d56b643a7471d8fde855a231a12d1e095c4f01/lxml-6.0.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "version": "6.0.2",
+      "wheelFilename": "lxml-6.0.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 250910,
+        "localPath": "/tmp/arena-w11-catalog-downloads/openpyxl-3.1.5-py2.py3-none-any.whl",
+        "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+        "sha512": "841436823cdda465653c4a6d4a5e135d990d5d7bc5cf85ad915a43b99eaed4f76826076488275fae0fe3f85ffc43e9e93750fb64af95d1d3e3c551f5b9e7ffba"
+      },
+      "artifactKind": "python-wheel",
+      "ecosystem": "pypi",
+      "expectedSha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "expectedSize": 250910,
+      "id": "openpyxl",
+      "installMethod": "pip-install-exact-version",
+      "license": "MIT",
+      "metadataUrl": "https://pypi.org/pypi/openpyxl/3.1.5/json",
+      "name": "openpyxl",
+      "profiles": [
+        "documents",
+        "office"
+      ],
+      "registrySha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "requiresPython": ">=3.8",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl",
+      "version": "3.1.5",
+      "wheelFilename": "openpyxl-3.1.5-py2.py3-none-any.whl"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 7641168,
+        "localPath": "/tmp/arena-w11-catalog-downloads/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "sha256": "91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494",
+        "sha512": "233b55af8704b8657820c16f8478f8f1f75c2d74f71f8be9b4955b6b23b4c0f88d4633d65e0e5667bc2e5877da0a0a84b6fc3edc592cf569331722c8f5c732f9"
+      },
+      "artifactKind": "python-wheel",
+      "ecosystem": "pypi",
+      "expectedSha256": "91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494",
+      "expectedSize": 7641168,
+      "id": "pillow",
+      "installMethod": "pip-install-exact-version",
+      "license": "",
+      "metadataUrl": "https://pypi.org/pypi/Pillow/11.3.0/json",
+      "name": "Pillow",
+      "profiles": [
+        "images",
+        "documents",
+        "media"
+      ],
+      "registrySha256": "91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494",
+      "requiresPython": ">=3.9",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://files.pythonhosted.org/packages/13/92/dcdd147ab02daf405387f0218dcf792dc6dd5b14d2573d40b4caeef01059/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "version": "11.3.0",
+      "wheelFilename": "pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 323863,
+        "localPath": "/tmp/arena-w11-catalog-downloads/pypdf-6.1.3-py3-none-any.whl",
+        "sha256": "eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5",
+        "sha512": "d0120f8dacbdc8a7c64d45e87fa6daadbc2a6ac0f5998150c69d9db097fbe5883b0e218f32f8e421a0066b84b7c6fbe03d7ca396fc98c0940f9a0f19ff2c65ba"
+      },
+      "artifactKind": "python-wheel",
+      "ecosystem": "pypi",
+      "expectedSha256": "eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5",
+      "expectedSize": 323863,
+      "id": "pypdf",
+      "installMethod": "pip-install-exact-version",
+      "license": "",
+      "metadataUrl": "https://pypi.org/pypi/pypdf/6.1.3/json",
+      "name": "pypdf",
+      "profiles": [
+        "documents"
+      ],
+      "registrySha256": "eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5",
+      "requiresPython": ">=3.9",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://files.pythonhosted.org/packages/fa/ed/494fd0cc1190a7c335e6958eeaee6f373a281869830255c2ed4785dac135/pypdf-6.1.3-py3-none-any.whl",
+      "version": "6.1.3",
+      "wheelFilename": "pypdf-6.1.3-py3-none-any.whl"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 2990851,
+        "localPath": "/tmp/arena-w11-catalog-downloads/pypdfium2-5.0.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "sha256": "4445d83ae3c6688667feba568b7b390b948c4a06ab94e576ad3b029b5567b44c",
+        "sha512": "9616f7e6fd0b399ca9b682f0a0d64d89c09dfc181cc00c89baa6922e540804a038fe320b142720c131400b39a423824a6a20a784b5a96f5d55575dbc81ae316f"
+      },
+      "artifactKind": "python-wheel",
+      "ecosystem": "pypi",
+      "expectedSha256": "4445d83ae3c6688667feba568b7b390b948c4a06ab94e576ad3b029b5567b44c",
+      "expectedSize": 2990851,
+      "id": "pypdfium2",
+      "installMethod": "pip-install-exact-version",
+      "license": "BSD-3-Clause, Apache-2.0, dependency licenses",
+      "metadataUrl": "https://pypi.org/pypi/pypdfium2/5.0.0/json",
+      "name": "pypdfium2",
+      "profiles": [
+        "documents"
+      ],
+      "registrySha256": "4445d83ae3c6688667feba568b7b390b948c4a06ab94e576ad3b029b5567b44c",
+      "requiresPython": ">=3.6",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://files.pythonhosted.org/packages/01/ed/e0cbbf7430d908108e135bd9fff8195876b3ed7402fbe2893b09e9f53b88/pypdfium2-5.0.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "version": "5.0.0",
+      "wheelFilename": "pypdfium2-5.0.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 252987,
+        "localPath": "/tmp/arena-w11-catalog-downloads/python_docx-1.2.0-py3-none-any.whl",
+        "sha256": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
+        "sha512": "197ea754451cd859f78110d645ec57ad87ea2a31e918859d0089afda06aa39243f3d98d30bf7ba471ffe7e28f0cdf03849b397f86a115efd1573143d2575ce96"
+      },
+      "artifactKind": "python-wheel",
+      "ecosystem": "pypi",
+      "expectedSha256": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
+      "expectedSize": 252987,
+      "id": "python-docx",
+      "installMethod": "pip-install-exact-version",
+      "license": "MIT",
+      "metadataUrl": "https://pypi.org/pypi/python-docx/1.2.0/json",
+      "name": "python-docx",
+      "profiles": [
+        "documents",
+        "office"
+      ],
+      "registrySha256": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
+      "requiresPython": ">=3.9",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://files.pythonhosted.org/packages/d0/00/1e03a4989fa5795da308cd774f05b704ace555a70f9bf9d3be057b680bcf/python_docx-1.2.0-py3-none-any.whl",
+      "version": "1.2.0",
+      "wheelFilename": "python_docx-1.2.0-py3-none-any.whl"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 472788,
+        "localPath": "/tmp/arena-w11-catalog-downloads/python_pptx-1.0.2-py3-none-any.whl",
+        "sha256": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba",
+        "sha512": "c37ec524ed1450f11e7ef5e26a670e478cd20d0e5830ca0c26b2ed7e2051a6e95bf51edc41e430bfb9d93ff2d96ddf4c8a020f8d267be4bad447b820bf583799"
+      },
+      "artifactKind": "python-wheel",
+      "ecosystem": "pypi",
+      "expectedSha256": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba",
+      "expectedSize": 472788,
+      "id": "python-pptx",
+      "installMethod": "pip-install-exact-version",
+      "license": "MIT",
+      "metadataUrl": "https://pypi.org/pypi/python-pptx/1.0.2/json",
+      "name": "python-pptx",
+      "profiles": [
+        "documents",
+        "office"
+      ],
+      "registrySha256": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba",
+      "requiresPython": ">=3.8",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://files.pythonhosted.org/packages/d9/4f/00be2196329ebbff56ce564aa94efb0fbc828d00de250b1980de1a34ab49/python_pptx-1.0.2-py3-none-any.whl",
+      "version": "1.0.2",
+      "wheelFilename": "python_pptx-1.0.2-py3-none-any.whl"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 1954981,
+        "localPath": "/tmp/arena-w11-catalog-downloads/reportlab-4.4.4-py3-none-any.whl",
+        "sha256": "299b3b0534e7202bb94ed2ddcd7179b818dcda7de9d8518a57c85a58a1ebaadb",
+        "sha512": "10bd483bd0b7d1dfc1a5242a2327d8442c6feabdb6a5714144549d942e2a50266ed13f0bdce2c22f5505bd797b262384a5c9c95aecce2c92754f21f4006f825f"
+      },
+      "artifactKind": "python-wheel",
+      "ecosystem": "pypi",
+      "expectedSha256": "299b3b0534e7202bb94ed2ddcd7179b818dcda7de9d8518a57c85a58a1ebaadb",
+      "expectedSize": 1954981,
+      "id": "reportlab",
+      "installMethod": "pip-install-exact-version",
+      "license": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc.",
+      "metadataUrl": "https://pypi.org/pypi/reportlab/4.4.4/json",
+      "name": "reportlab",
+      "profiles": [
+        "documents"
+      ],
+      "registrySha256": "299b3b0534e7202bb94ed2ddcd7179b818dcda7de9d8518a57c85a58a1ebaadb",
+      "requiresPython": "<4,>=3.9",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://files.pythonhosted.org/packages/57/66/e040586fe6f9ae7f3a6986186653791fb865947f0b745290ee4ab026b834/reportlab-4.4.4-py3-none-any.whl",
+      "version": "4.4.4",
+      "wheelFilename": "reportlab-4.4.4-py3-none-any.whl"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 44614,
+        "localPath": "/tmp/arena-w11-catalog-downloads/typing_extensions-4.15.0-py3-none-any.whl",
+        "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+        "sha512": "646ed82c2753efc09e7e65a24d5497f7e996760ed7af8d1d0d08244eaad9df52764e4e9b39c70f8951499222e565697eaed70213600a64e49155a535f3b9080d"
+      },
+      "artifactKind": "python-wheel",
+      "ecosystem": "pypi",
+      "expectedSha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+      "expectedSize": 44614,
+      "id": "typing-extensions",
+      "installMethod": "pip-install-exact-version",
+      "license": "",
+      "metadataUrl": "https://pypi.org/pypi/typing_extensions/4.15.0/json",
+      "name": "typing_extensions",
+      "profiles": [
+        "documents",
+        "office"
+      ],
+      "registrySha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+      "requiresPython": ">=3.9",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://files.pythonhosted.org/packages/18/67/36e9267722cc04a6b9f15c7f3441c2363321a3ea07da7ae0c0707beb2a9c/typing_extensions-4.15.0-py3-none-any.whl",
+      "version": "4.15.0",
+      "wheelFilename": "typing_extensions-4.15.0-py3-none-any.whl"
+    },
+    {
+      "artifactDownload": {
+        "bytes": 175315,
+        "localPath": "/tmp/arena-w11-catalog-downloads/xlsxwriter-3.2.9-py3-none-any.whl",
+        "sha256": "9a5db42bc5dff014806c58a20b9eae7322a134abb6fce3c92c181bfb275ec5b3",
+        "sha512": "1beea0182d7400cc58851a1edf68149230d957b49ac6c678d233d1b1ca4a2b4c1988236ba50decd7b642a57c28448ef1eabbc60c333a6fc0cf27958b039994f1"
+      },
+      "artifactKind": "python-wheel",
+      "ecosystem": "pypi",
+      "expectedSha256": "9a5db42bc5dff014806c58a20b9eae7322a134abb6fce3c92c181bfb275ec5b3",
+      "expectedSize": 175315,
+      "id": "xlsxwriter",
+      "installMethod": "pip-install-exact-version",
+      "license": "BSD-2-Clause",
+      "metadataUrl": "https://pypi.org/pypi/XlsxWriter/3.2.9/json",
+      "name": "XlsxWriter",
+      "profiles": [
+        "documents",
+        "office"
+      ],
+      "registrySha256": "9a5db42bc5dff014806c58a20b9eae7322a134abb6fce3c92c181bfb275ec5b3",
+      "requiresPython": ">=3.8",
+      "smoke": "package-manager restore + real operation; see verification receipts",
+      "sourceUrl": "https://files.pythonhosted.org/packages/3a/0c/3662f4a66880196a590b202f0db82d919dd2f89e99a27fadef91c4a33d41/xlsxwriter-3.2.9-py3-none-any.whl",
+      "version": "3.2.9",
+      "wheelFilename": "xlsxwriter-3.2.9-py3-none-any.whl"
+    },
+    {
+      "artifactKind": "reassembled-zip",
+      "ecosystem": "github-api-immutable-blobs",
+      "expectedSha256": "b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba",
+      "expectedSize": 106290873,
+      "id": "webkit-2388-zip",
+      "installMethod": "fetch-material-from-github.py + reinstall.sh",
+      "name": "webkit-debian-12.zip",
+      "profiles": [
+        "webkit"
+      ],
+      "smoke": "existing strict re-audit acceptance.cjs / smoke.cjs",
+      "sourceRefs": [
+        "2225d7b45ccb006285d330de9dd377c7106f02a0"
+      ],
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "version": "2388 / 27.2"
+    },
+    {
+      "artifactKind": "reassembled-tarball",
+      "ecosystem": "github-api-immutable-blobs",
+      "expectedSha256": "fe63a97e08cf59d1a135d4ae996109125fc94332d115f58fd7c91f1f50a234a4",
+      "expectedSize": 198511693,
+      "id": "webkit-debian12-libs",
+      "installMethod": "fetch-material-from-github.py + reinstall.sh",
+      "name": "webkit-debian12-libs.tar.gz",
+      "profiles": [
+        "webkit",
+        "system-libraries"
+      ],
+      "smoke": "dependency-audit.json with 574 sonames / 0 ldd misses",
+      "sourceRefs": [
+        "5bb1f0d27294e9c253a4c0d012d82d45f45d8e51"
+      ],
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "version": "strict re-audit bundle"
+    },
+    {
+      "artifactKind": "browser-zip",
+      "ecosystem": "official-cdn",
+      "expectedSha256": null,
+      "expectedSize": null,
+      "id": "firefox-1572-official",
+      "installMethod": "playwright install firefox (official CDN)",
+      "limits": "Official CDN host is outside approved shell egress; no independent SHA-256 recovered from Playwright 1.65.2 metadata.",
+      "name": "firefox-debian-12.zip",
+      "profiles": [
+        "firefox"
+      ],
+      "smoke": "playwright firefox.launch + unified browser capability test",
+      "sourceUrl": "https://cdn.playwright.dev/builds/firefox/1572/firefox-debian-12.zip",
+      "status": "BLOCKED",
+      "version": "1572 / 159.0"
+    }
+  ],
+  "blockedSources": [
+    {
+      "expectedHost": "cdn.playwright.dev",
+      "id": "playwright-cdn-webkit-2388",
+      "purpose": "Official Playwright WebKit 2388 Debian 12 browser ZIP",
+      "url": "https://cdn.playwright.dev/builds/webkit/2388/webkit-debian-12.zip"
+    },
+    {
+      "expectedHost": "cdn.playwright.dev",
+      "id": "playwright-cdn-firefox-1572",
+      "purpose": "Official Playwright Firefox 1572 Debian 12 browser ZIP",
+      "url": "https://cdn.playwright.dev/builds/firefox/1572/firefox-debian-12.zip"
+    },
+    {
+      "expectedHost": "raw.githubusercontent.com",
+      "id": "raw-githubusercontent-readme",
+      "purpose": "Raw GitHub blob host (not an approved shell egress host)",
+      "url": "https://raw.githubusercontent.com/FedorMilovanov/AuditRepo/main/README.md"
+    },
+    {
+      "expectedHost": "github.com",
+      "id": "github-release-asset",
+      "purpose": "GitHub release asset route; expected redirect to a blocked asset host",
+      "url": "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_checksums.txt"
+    },
+    {
+      "expectedHost": "ghcr.io",
+      "id": "oci-ghcr",
+      "purpose": "GitHub Container Registry OCI v2 API",
+      "url": "https://ghcr.io/v2/"
+    },
+    {
+      "expectedHost": "mcr.microsoft.com",
+      "id": "oci-mcr",
+      "purpose": "Microsoft Container Registry OCI v2 API",
+      "url": "https://mcr.microsoft.com/v2/"
+    },
+    {
+      "expectedHost": "deb.debian.org",
+      "id": "apt-debian",
+      "purpose": "Debian apt mirror",
+      "url": "https://deb.debian.org/debian/dists/bookworm/Release"
+    },
+    {
+      "expectedHost": "archive.mozilla.org",
+      "id": "mozilla-archive",
+      "purpose": "Mozilla official Firefox release archive",
+      "url": "https://archive.mozilla.org/pub/firefox/releases/"
+    }
+  ],
+  "browserCatalog": {
+    "chromium": {
+      "expectedVersion": "153.0.8010.0",
+      "mode": "headless",
+      "package": "@sparticuz/chromium@153.0.0",
+      "playwright": "playwright@1.64.1"
+    },
+    "firefox": {
+      "expectedVersion": "159.0",
+      "mode": "headless",
+      "officialSource": "BLOCKED",
+      "revision": "1572"
+    },
+    "webkit": {
+      "expectedVersion": "27.2",
+      "internalSandbox": "NOT ESTABLISHED",
+      "mode": "headless WPE / software Mesa surfaceless",
+      "revision": "2388"
+    }
+  },
+  "catalogVersion": "2026-12-13-w11-1",
+  "generatedAt": "2026-12-13T22:02:45Z",
+  "policy": {
+    "allowedHosts": [
+      "api.github.com",
+      "codeload.github.com",
+      "files.pythonhosted.org",
+      "github.com",
+      "pypi.org",
+      "registry.npmjs.org"
+    ],
+    "durableStore": "Git-tracked catalog and receipts in this repository; runtime prefixes are reconstructible and must be rechecked each session.",
+    "noLifecycleScripts": true,
+    "noRedirectOutsideAllowlist": true,
+    "requireSha256BeforeInstall": true,
+    "statusVocabulary": [
+      "VERIFIED",
+      "VERIFIED_SESSION_SPECIFIC",
+      "PARTIAL",
+      "BLOCKED",
+      "NOT_TESTED",
+      "UNSAFE"
+    ]
+  },
+  "profiles": {
+    "chromium": [
+      "chromium-sparticuz",
+      "playwright-1641"
+    ],
+    "documents": [
+      "pypdf",
+      "pypdfium2",
+      "reportlab",
+      "pillow",
+      "python-docx",
+      "openpyxl",
+      "python-pptx",
+      "lxml",
+      "typing-extensions",
+      "et-xmlfile",
+      "charset-normalizer",
+      "xlsxwriter",
+      "pandoc-wasm"
+    ],
+    "documents-optional": [
+      "fpdf2"
+    ],
+    "firefox": [
+      "firefox-1572-official"
+    ],
+    "firefox-alt": [
+      "firefox-binary"
+    ],
+    "media": [
+      "ffmpeg-npm",
+      "ffprobe-npm",
+      "imageio-ffmpeg",
+      "pillow",
+      "espeak-ng"
+    ],
+    "node-runtime": [
+      "node-linux-x64"
+    ],
+    "ocr": [
+      "tesseract-js",
+      "tesseract-data-eng"
+    ],
+    "webkit": [
+      "webkit-2388-zip",
+      "webkit-debian12-libs",
+      "playwright-core-1652"
+    ]
+  },
+  "purpose": "Single versioned runtime catalog for the Arena Runtime Manager; provenance and exact-artifact recovery, not a guarantee of session persistence.",
+  "schemaVersion": "1.0.0",
+  "sourceProbes": [
+    {
+      "accept": "application/vnd.github.raw",
+      "expectedGitBlobSha": "33d64d97d8b2c65860f7f608d4b27aa1d9edf27d",
+      "expectedSha256": "c7599f1e669e9a1489b8ac93748aec837c6c238ff15cd26c648df94cda47d9dd",
+      "expectedSize": 7391,
+      "id": "github-api-readme-blob",
+      "method": "GET",
+      "purpose": "Immutable Git-history blob through the approved raw Contents API",
+      "ref": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+      "repeatGet": 2,
+      "url": "https://api.github.com/repos/FedorMilovanov/AuditRepo/contents/README.md?ref=d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9"
+    },
+    {
+      "accept": "application/vnd.github+json",
+      "expectedSha256": "c7599f1e669e9a1489b8ac93748aec837c6c238ff15cd26c648df94cda47d9dd",
+      "expectedSize": 7391,
+      "id": "github-api-git-blob",
+      "method": "GET",
+      "purpose": "Immutable Git blob object through the GitHub Git Data API (base64)",
+      "repeatGet": 2,
+      "url": "https://api.github.com/repos/FedorMilovanov/AuditRepo/git/blobs/33d64d97d8b2c65860f7f608d4b27aa1d9edf27d"
+    },
+    {
+      "expectedSha256": "c7436416781063fdb0ca969076f5eb522de697c5a5af7601f0cac8e2f657ed51",
+      "expectedSize": 40881829,
+      "id": "codeload-playwright-tag",
+      "method": "HEAD",
+      "purpose": "Immutable source archive from codeload.github.com",
+      "repeatGet": 2,
+      "url": "https://codeload.github.com/microsoft/playwright/tar.gz/refs/tags/v1.65.2"
+    },
+    {
+      "accept": "application/vnd.github.raw",
+      "id": "github-api-webkit-zip-manifest",
+      "method": "GET",
+      "purpose": "Pinned historical WebKit ZIP manifest (approved primary install material source)",
+      "ref": "2225d7b45ccb006285d330de9dd377c7106f02a0",
+      "repeatGet": 2,
+      "url": "https://api.github.com/repos/FedorMilovanov/AuditRepo/contents/.webkit-mirror-tmp/MANIFEST.txt?ref=2225d7b45ccb006285d330de9dd377c7106f02a0"
+    },
+    {
+      "accept": "application/vnd.github.raw",
+      "id": "github-api-webkit-libs-manifest",
+      "method": "GET",
+      "purpose": "Pinned historical WebKit Debian 12 libraries manifest",
+      "ref": "5bb1f0d27294e9c253a4c0d012d82d45f45d8e51",
+      "repeatGet": 2,
+      "url": "https://api.github.com/repos/FedorMilovanov/AuditRepo/contents/.webkit-libs-tmp/MANIFEST.txt?ref=5bb1f0d27294e9c253a4c0d012d82d45f45d8e51"
+    }
+  ]
+}

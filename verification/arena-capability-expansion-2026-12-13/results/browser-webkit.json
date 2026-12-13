@@ -1,0 +1,123 @@
+{
+  "name": "webkit",
+  "engine": "webkit",
+  "startedAt": "2026-12-13T22:02:56.710Z",
+  "checks": [
+    {
+      "name": "title-and-dom",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "title": "Arena W11+ browser matrix",
+      "text": "Arena browser matrix ready"
+    },
+    {
+      "name": "button-click",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "clicked": "clicked"
+    },
+    {
+      "name": "input-fill",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "inputValue": "runtime-42"
+    },
+    {
+      "name": "user-agent",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "expectedSubstring": "Version/27.2 Safari/605.1.15"
+    },
+    {
+      "name": "canvas-2d-png",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "dataUrlChars": 210
+    },
+    {
+      "name": "inline-svg-layout",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "box": {
+        "x": 343,
+        "y": 91.4375,
+        "width": 40,
+        "height": 40
+      }
+    },
+    {
+      "name": "css-computed-style",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "color": "rgb(192, 57, 43)"
+    },
+    {
+      "name": "screenshot-png",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "output": {
+        "path": "/tmp/arena-w11-runtime-smoke/browsers/webkit-screenshot.png",
+        "bytes": 16210,
+        "sha256": "7fddbeb94968b6047910233b0425706bde72fb4460b9f93c5f1fd62faa2cdb9a"
+      },
+      "dimensions": {
+        "width": 800,
+        "height": 600
+      }
+    },
+    {
+      "name": "browser-version",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "version": "27.2",
+      "expectedVersion": "27.2"
+    },
+    {
+      "name": "no-external-requests",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "externalRequests": []
+    }
+  ],
+  "externalRequests": [],
+  "browserVersion": "27.2",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+  "summary": {
+    "total": 10,
+    "verified": 10,
+    "blocked": 0
+  },
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "launch": {
+    "executablePath": "/home/user/arena-webkit-clean3/launcher.sh",
+    "launcherSha256": "4eb80be800fc264c39fe5237663c8eaa08808f8e147080b603ffcdcff6b64046",
+    "playwrightVersion": "1.65.2",
+    "revision": "2388",
+    "internalSandbox": "NOT ESTABLISHED",
+    "dangerousFlagExcluded": "WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1",
+    "envOverrides": [
+      "TMPDIR",
+      "LD_LIBRARY_PATH",
+      "WEBKIT_EXEC_PATH",
+      "WEBKIT_INJECTED_BUNDLE_PATH",
+      "WEBKIT_INSPECTOR_RESOURCES_PATH",
+      "WEBKIT_FORCE_COMPLEX_TEXT",
+      "GST_PLUGIN_PATH",
+      "GST_PLUGIN_SCANNER",
+      "GST_REGISTRY",
+      "GIO_EXTRA_MODULES",
+      "GSETTINGS_SCHEMA_DIR",
+      "GDK_PIXBUF_MODULEDIR",
+      "GDK_PIXBUF_MODULE_FILE",
+      "XDG_DATA_DIRS",
+      "XDG_CACHE_HOME",
+      "FONTCONFIG_PATH",
+      "FONTCONFIG_FILE",
+      "LIBGL_ALWAYS_SOFTWARE",
+      "LIBGL_DRIVERS_PATH",
+      "__EGL_VENDOR_LIBRARY_DIRS",
+      "EGL_PLATFORM",
+      "XDG_RUNTIME_DIR",
+      "PLAYWRIGHT_BROWSERS_PATH",
+      "ARENA_WEBKIT_LIBS_ROOT",
+      "ARENA_WEBKIT_BROWSER_DIR",
+      "ARENA_WEBKIT_STATE_DIR"
+    ]
+  },
+  "limits": [
+    "Headless WPE WebKit 27.2 with software Mesa surfaceless; no GPU, real device or headful claim.",
+    "Internal WebKit process sandbox remains NOT ESTABLISHED; point 05 of the strict re-audit remains PARTIAL.",
+    "No WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1; external bwrap was not used in this matrix."
+  ]
+}
