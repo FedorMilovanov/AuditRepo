@@ -54,3 +54,12 @@ A black rectangle drawn over PDF text is **not** redaction: the text layer still
 ## Claim boundary
 
 Everything ran offline or on npm/PyPI against your own temporary fixtures. Nothing here certifies a production document pipeline; outputs need the project's own acceptance checks, and sensitive documents involving third parties need owner approval before processing or storage.
+
+## 8. Dated append 2026-12-13 — W11+ documents, OCR and real connected-drive PDF
+
+**Status:** `PARTIAL` overall; local fixture pipeline `VERIFIED_SESSION_SPECIFIC`; connector text extraction `VERIFIED_SESSION_SPECIFIC`.
+
+- [`document-stack.json`](../verification/arena-capability-expansion-2026-12-13/results/document-stack.json): 7/7 local checks — reportlab real-text PDF with a table → pypdf text; PDFium page render; image-only PDF with empty text layer; DOCX/XLSX/PPTX create-read fixtures including a table and a formula.
+- [`node-stack.json`](../verification/arena-capability-expansion-2026-12-13/results/node-stack.json): tesseract.js WASM OCR on a clean synthetic image returned `ARENA RUNTIME MANAGER / OCR FIXTURE 42 / W11l+ 2026-12-13` at confidence 89; `pandoc-wasm` 3.14 converted Markdown → standalone HTML; espeak-ng WASM produced IPA and WAV; empty WebAssembly module instantiated.
+- [`drive-document-probe.json`](../verification/arena-capability-expansion-2026-12-13/results/drive-document-probe.json): a real 3,387,498-byte Russian PDF (`Источник — Маяковский в воспоминаниях современников — 1963.pdf`, SHA-256 `0da8c136…a318`) was read through the enabled Google Drive connector; Cyrillic text extraction succeeded. Raw bytes were not downloaded locally, and no share/permission/upload/delete action was taken.
+- Limits: OCR fixture is clean synthetic English, not arbitrary scans/handwriting/tables; XLSX formula is stored, not evaluated; no LibreOffice headless, Poppler CLI, Tesseract CLI, tagged-PDF or redaction verification; the exact Drive PDF was not processed by pypdf/pdfium locally.

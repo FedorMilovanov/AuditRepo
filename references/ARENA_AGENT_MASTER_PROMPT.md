@@ -259,3 +259,13 @@ This document is not project policy, not security policy, not a license to merge
 The current module set (all linked from this file and the README): browser → [ARENA_BROWSER_READINESS.md](ARENA_BROWSER_READINESS.md); tooling & profiling → [ARENA_TOOLING_PROFILING.md](ARENA_TOOLING_PROFILING.md); git cooperation → [ARENA_GIT_WORKFLOW.md](ARENA_GIT_WORKFLOW.md); host tools & network → [ARENA_HOST_TOOLS_NETWORK.md](ARENA_HOST_TOOLS_NETWORK.md); documents/PDF/OCR → [ARENA_DOCUMENTS_PDF_OCR.md](ARENA_DOCUMENTS_PDF_OCR.md); media/AV → [ARENA_MEDIA_AV.md](ARENA_MEDIA_AV.md); data & search → [ARENA_DATA_SEARCH.md](ARENA_DATA_SEARCH.md); dated passports → [ARENA_ENVIRONMENT_PASSPORT.md](ARENA_ENVIRONMENT_PASSPORT.md); multi-agent coordination → [ARENA_COLLABORATIVE_WORKFLOW.md](ARENA_COLLABORATIVE_WORKFLOW.md); capability/status index → [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md).
 
 Retired modules: the former `ARENA_MAX_ENVIRONMENT_PROMPT.md` was merged into this file (its dated session-snapshot section lives on in the passport; its checklist logic lives in §1–2 above). Do not revive forked copies.
+
+## 14. Dated append 2026-12-13 — Runtime Manager and W11+ evidence boundary
+
+**Status:** `PARTIAL` as a general capability release; individual session receipts use the W11+ vocabulary `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE`.
+
+- Start with [`RUNTIME_MANAGER.md`](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md) and [`CAPABILITY_REPORT.md`](../verification/arena-capability-expansion-2026-12-13/CAPABILITY_REPORT.md). The versioned catalog and receipts are Git-tracked; `/tmp` runtime prefixes are reconstructible, not durable.
+- In a new session, rerun only the needed `restore`, `detect`, and `smoke` commands. Do not quote a dated receipt as current. A zero exit code alone is not a generic PASS; use the strictest per-operation receipt status.
+- Keep the enablement ladder: detect → approved exact artifact → SHA/size verify → isolated restore with `--ignore-scripts` → real smoke → receipt → narrow claim. No apt, sudo, blocked CDN, new Actions workflow, unsafe browser flag, or system-path modification.
+- Do not collapse external `bwrap` into WebKit internal sandbox; do not collapse software Mesa/headless into GPU/device coverage; do not treat connector text extraction as local raw-PDF processing.
+- The finalized strict WebKit re-audit baseline is unchanged: point 05 `PARTIAL`, point 08 `PENDING`. Candidate project value is recorded in [`PROJECT_VALUE.md`](../verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md) as assessment only, not project acceptance.

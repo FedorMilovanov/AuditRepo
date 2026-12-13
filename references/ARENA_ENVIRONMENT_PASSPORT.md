@@ -34,3 +34,16 @@ Context: capability research for PR #602 (browser bootstrap, TLS/CA, offline pac
 5. If the workspace is missing expected untracked files, say so explicitly — the sandbox may have been recreated.
 
 *Append new dated sections below this line. Do not edit or delete prior entries; they are the audit trail.*
+
+## 2026-12-13 — W11+ Runtime Manager environment receipt
+
+**Status:** `VERIFIED_SESSION_SPECIFIC`. Recheck in every new session; this is one dated instance, not a platform property.
+
+- Exact receipt: [`results/environment.json`](../verification/arena-capability-expansion-2026-12-13/results/environment.json), SHA-256 `a18a10aa0c630230a48423eb3b991428650c02d737b08753ae1bc87f5f3cc8e1`.
+- Debian 12 bookworm x86_64, kernel `Linux e2b.local 6.1.158+ #1 SMP PREEMPT_DYNAMIC Mon May 11 18:48:24 UTC 2026`, glibc 2.36, Intel Xeon 2.60 GHz, `nproc=2`.
+- Identity `Uid/Gid 1001`, `CapEff=0`, `CapBnd=000001ffffffffff`, `Seccomp=0`, `NoNewPrivs=0`.
+- cgroup v2 resolved base `/sys/fs/cgroup/user`; `cpu.max=max 100000`, `memory.current=3697311744`, `memory.max=3997061120`, `pids.max=max`, controllers `cpuset cpu io memory hugetlb pids`. Disk 21G with 14G available at probe time.
+- No `/dev/dri`, `/sys/class/drm`, NVIDIA, DISPLAY/WAYLAND or Xvfb; software Mesa/headless runs are not GPU or real-device coverage.
+- PATH tools include bash, gcc/g++, make, git, gh, node, npm, pip, python3, unshare and bundled `bwrap 0.8.0`; no system `bwrap`, Docker, Podman, runc, crun or systemd-nspawn.
+- Real launches: [`container-probe.json`](../verification/arena-capability-expansion-2026-12-13/results/container-probe.json) records `unshare -Urpf --mount-proc` and bundled `bwrap --ro-bind / / --unshare-all --share-net --die-with-parent --new-session --clearenv` with PID/user namespace isolation, `CapEff=0`, `NoNewPrivs=1`, `Seccomp=0`.
+- Durable catalog proof: [`durable-storage.json`](../verification/arena-capability-expansion-2026-12-13/results/durable-storage.json). Runtime prefixes under `/tmp` remain reconstructible.

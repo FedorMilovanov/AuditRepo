@@ -1,0 +1,172 @@
+{
+  "conclusion": "Upstream/Playwright-pinned Linux defaults ENABLE_BUBBLEWRAP_SANDBOX PUBLIC ON, but the shipped WPE binary lacks sandbox symbols, strings, helpers and libseccomp; internal sandbox remains NOT ESTABLISHED.",
+  "generatedAt": "2026-12-13T22:05:50Z",
+  "limits": [
+    "Source diagnosis is evidence-backed; no official WebKit rebuild was attempted.",
+    "External bwrap is OS-level containment and not a substitute for WebKit internal sandbox.",
+    "Point 05 remains PARTIAL and point 08 PENDING in the finalized strict re-audit."
+  ],
+  "pinnedWebKitCommit": "5b391e6d3b14d549908dad2c6695999291313f30",
+  "playwrightSource": {
+    "bootstrapDiffLines": [
+      {
+        "line": 19489,
+        "text": "WEBKIT_OPTION_DEFAULT_PORT_VALUE(ENABLE_BUBBLEWRAP_SANDBOX PUBLIC ON)"
+      }
+    ],
+    "bootstrapDiffSha256": "b343ccaef266f28264c7869974bb539531c069794a948e93745d243135d13297",
+    "tag": "v1.65.2",
+    "tarballSha256": "c7436416781063fdb0ca969076f5eb522de697c5a5af7601f0cac8e2f657ed51"
+  },
+  "shippedClean3Binary": {
+    "bundledHelpers": {
+      "bwrap": "/home/user/arena-webkit-clean3/libs/usr/bin/bwrap",
+      "xdgDbusProxy": "/home/user/arena-webkit-clean3/libs/usr/bin/xdg-dbus-proxy"
+    },
+    "install": "/home/user/arena-webkit-clean3",
+    "libseccompFilesInBundle": [],
+    "libseccompInLdd": [],
+    "miniBrowser": "/home/user/arena-webkit-clean3/browsers/webkit-2388/minibrowser-wpe/bin/MiniBrowser",
+    "miniBrowserSha256": "9dee6b7db29c45211044a850de213cb27fa4e7ba8b0f5ce7192d05a9135c3fbd",
+    "sandboxStringsMiniBrowser": [],
+    "sandboxStringsWpeLib": [],
+    "sandboxSymbolsInDynamicTable": [],
+    "wpeLib": "/home/user/arena-webkit-clean3/browsers/webkit-2388/minibrowser-wpe/lib/libWPEWebKit-2.0.so.1.12.0",
+    "wpeLibSha256": "078319a2833bd939006bd40d8f8dd532376bd70abcaa64972da3770d633ec4b5"
+  },
+  "status": "PARTIAL",
+  "upstreamSourceFiles": [
+    {
+      "bytes": 22169,
+      "keyLines": [
+        {
+          "line": 142,
+          "text": "WEBKIT_OPTION_DEFAULT_PORT_VALUE(ENABLE_BUBBLEWRAP_SANDBOX PUBLIC ON)"
+        },
+        {
+          "line": 146,
+          "text": "WEBKIT_OPTION_DEFAULT_PORT_VALUE(ENABLE_BUBBLEWRAP_SANDBOX PUBLIC OFF)"
+        }
+      ],
+      "path": "Source/cmake/OptionsWPE.cmake",
+      "sha256": "0d1ad6017f0e3dd4a84f30839afaa55c1f21d5deca1d9f3cf6230f2525cd82b2",
+      "url": "https://api.github.com/repos/WebKit/WebKit/contents/Source/cmake/OptionsWPE.cmake?ref=5b391e6d3b14d549908dad2c6695999291313f30"
+    },
+    {
+      "bytes": 2863,
+      "keyLines": [
+        {
+          "line": 1,
+          "text": "if (ENABLE_BUBBLEWRAP_SANDBOX)"
+        },
+        {
+          "line": 2,
+          "text": "find_package(Libseccomp)"
+        },
+        {
+          "line": 3,
+          "text": "if (NOT Libseccomp_FOUND)"
+        },
+        {
+          "line": 4,
+          "text": "message(FATAL_ERROR \"libseccomp is needed for ENABLE_BUBBLEWRAP_SANDBOX\")"
+        },
+        {
+          "line": 7,
+          "text": "if (NOT DEFINED BWRAP_EXECUTABLE)"
+        },
+        {
+          "line": 9,
+          "text": "message(FATAL_ERROR \"bwrap executable version 0.3.1 or newer is needed for ENABLE_BUBBLEWRAP_SANDBOX. Unable to autodetect the path when cross-compiling. \""
+        },
+        {
+          "line": 10,
+          "text": "\"Please define define the CMake variable BWRAP_EXECUTABLE with the run-time full-path to the 'bwrap' program.\")"
+        },
+        {
+          "line": 12,
+          "text": "find_program(BWRAP_EXECUTABLE bwrap)"
+        },
+        {
+          "line": 13,
+          "text": "if (NOT BWRAP_EXECUTABLE)"
+        },
+        {
+          "line": 14,
+          "text": "message(FATAL_ERROR \"bwrap executable is needed for ENABLE_BUBBLEWRAP_SANDBOX. \""
+        },
+        {
+          "line": 15,
+          "text": "\"Either install it or use the CMake variable BWRAP_EXECUTABLE to define the runtime path.\")"
+        },
+        {
+          "line": 20,
+          "text": "if (NOT DEFINED DBUS_PROXY_EXECUTABLE)"
+        },
+        {
+          "line": 22,
+          "text": "message(FATAL_ERROR \"xdg-dbus-proxy executable is needed for ENABLE_BUBBLEWRAP_SANDBOX.  Unable to autodetect the path when cross-compiling. \""
+        },
+        {
+          "line": 23,
+          "text": "\"Please define define the CMake variable DBUS_PROXY_EXECUTABLE with the run-time full-path to the 'xdg-dbus-proxy' program.\")"
+        },
+        {
+          "line": 25,
+          "text": "find_program(DBUS_PROXY_EXECUTABLE xdg-dbus-proxy)"
+        },
+        {
+          "line": 26,
+          "text": "if (NOT DBUS_PROXY_EXECUTABLE)"
+        },
+        {
+          "line": 27,
+          "text": "message(FATAL_ERROR \"xdg-dbus-proxy executable not found and is needed for ENABLE_BUBBLEWRAP_SANDBOX. \""
+        },
+        {
+          "line": 28,
+          "text": "\"Either install it or use the CMake variable DBUS_PROXY_EXECUTABLE to define the runtime path.\")"
+        },
+        {
+          "line": 34,
+          "text": "if (NOT IS_ABSOLUTE \"${BWRAP_EXECUTABLE}\")"
+        },
+        {
+          "line": 35,
+          "text": "message(FATAL_ERROR \"The value for BWRAP_EXECUTABLE should be a full path.\")"
+        }
+      ],
+      "path": "Source/cmake/BubblewrapSandboxChecks.cmake",
+      "sha256": "39764d92d04408112e25da10eabac72c44b7d674a4558b96662926a7e1f0ea6b",
+      "url": "https://api.github.com/repos/WebKit/WebKit/contents/Source/cmake/BubblewrapSandboxChecks.cmake?ref=5b391e6d3b14d549908dad2c6695999291313f30"
+    },
+    {
+      "bytes": 14026,
+      "keyLines": [
+        {
+          "line": 252,
+          "text": "bool sandboxEnabled = m_launchOptions.extraInitializationData.get<HashTranslatorASCIILiteral>(\"enable-sandbox\"_s) == \"true\"_s;"
+        },
+        {
+          "line": 254,
+          "text": "if (sandboxEnabled && isInsideFlatpak() && isFlatpakSpawnUsable())"
+        },
+        {
+          "line": 259,
+          "text": "else if (sandboxEnabled && shouldUseBubblewrap())"
+        },
+        {
+          "line": 260,
+          "text": "process = bubblewrapSpawn(launcher.get(), m_launchOptions, m_dbusProxy, argv, &error.outPtr());"
+        },
+        {
+          "line": 270,
+          "text": "if (isInsideFlatpak() || (sandboxEnabled && shouldUseBubblewrap())) {"
+        }
+      ],
+      "path": "Source/WebKit/UIProcess/Launcher/glib/ProcessLauncherGLib.cpp",
+      "sha256": "0bc4ce0bb1e8e61e02ef18933e7e70008ccbed2d9d2b42f6473ce21cb0c59f2a",
+      "url": "https://api.github.com/repos/WebKit/WebKit/contents/Source/WebKit/UIProcess/Launcher/glib/ProcessLauncherGLib.cpp?ref=5b391e6d3b14d549908dad2c6695999291313f30"
+    }
+  ]
+}

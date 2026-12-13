@@ -1,0 +1,122 @@
+[
+  {
+    "capability": "Versioned runtime catalog and exact artifact provenance",
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "evidence": "[runtime-catalog.json](../../tools/arena-runtime-manager/runtime-catalog.json), [catalog-build.json](results/catalog-build.json)",
+    "limits": "Catalog version 2026-12-13-w11-1; 28 artifacts; 25 approved-host downloads with SHA/size checks, 3 special session-specific entries. Recheck per session."
+  },
+  {
+    "capability": "Permitted binary-delivery source and availability table",
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "evidence": "[SOURCE_AVAILABILITY.md](SOURCE_AVAILABILITY.md), [sources.json](results/sources.json)",
+    "limits": "42 probes: 34 verified session-specific, 8 blocked. Two identical observations for repeatability; no long-term immutability guarantee."
+  },
+  {
+    "capability": "Environment, resource, cgroup and namespace receipt",
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "evidence": "[environment.json](results/environment.json), [container-probe.json](results/container-probe.json)",
+    "limits": "Debian 12, 2 vCPU, cgroup v2 /sys/fs/cgroup/user, ~4.0 GB memory ceiling, no GPU/display. unshare and external bwrap launches observed."
+  },
+  {
+    "capability": "Runtime Manager restore with no lifecycle scripts",
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "evidence": "[RUNTIME_MANAGER.md](RUNTIME_MANAGER.md), [runtime-restore.json](results/runtime-restore.json), [runtime-detection.json](results/runtime-detection.json)",
+    "limits": "20 artifacts restored into an owned /tmp prefix with --ignore-scripts; prefix is reconstructible, not durable."
+  },
+  {
+    "capability": "Durable Git/API storage of the catalog",
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "evidence": "[durable-storage.json](results/durable-storage.json)",
+    "limits": "Local catalog SHA-256 matched the GitHub raw Contents API at an immutable pushed commit; runtime binaries remain reconstructible."
+  },
+  {
+    "capability": "fpdf2 full document profile",
+    "status": "PARTIAL",
+    "evidence": "[runtime-catalog.json](../../tools/arena-runtime-manager/runtime-catalog.json), [catalog-build.json](results/catalog-build.json)",
+    "limits": "fpdf2 wheel is SHA-verified, but defusedxml and fonttools dependencies are not cataloged; profile kept as documents-optional."
+  },
+  {
+    "capability": "Chromium 153.0.8010.0 common local-fixture contract",
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "evidence": "[browser-chromium.json](results/browser-chromium.json), [browser-capability.json](results/browser-capability.json)",
+    "limits": "10/10 checks, exact version, safe args only; headless npm Chromium, no GPU/device/headful claim."
+  },
+  {
+    "capability": "Original Playwright WebKit 27.2 common local-fixture contract",
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "evidence": "[browser-webkit.json](results/browser-webkit.json), [browser-capability.json](results/browser-capability.json)",
+    "limits": "10/10 checks, exact version, no dangerous sandbox flag; WPE software Mesa surfaceless, internal sandbox NOT ESTABLISHED."
+  },
+  {
+    "capability": "P1 browser matrix as a whole",
+    "status": "PARTIAL",
+    "evidence": "[browser-capability.json](results/browser-capability.json), [browser-config.json](browser-config.json)",
+    "limits": "Chromium and WebKit passed one synthetic local HTML contract; official Firefox BLOCKED; no unchanged project browser contract rerun here."
+  },
+  {
+    "capability": "Official Playwright Firefox r1572 / 159.0",
+    "status": "BLOCKED",
+    "evidence": "[browser-firefox.json](results/browser-firefox.json), [sources.json](results/sources.json)",
+    "limits": "Official CDN is outside approved egress; no permitted immutable archive/SHA with Juggler. Vanilla firefox-binary 60.7.0 lacks Juggler and host libraries."
+  },
+  {
+    "capability": "WebKit internal process sandbox",
+    "status": "PARTIAL",
+    "evidence": "[webkit-sandbox-source.json](results/webkit-sandbox-source.json), [WEBKIT_REBUILD_ESTIMATE.md](WEBKIT_REBUILD_ESTIMATE.md), [STRICT_REAUDIT.md](../arena-webkit-original-2026-12-13/STRICT_REAUDIT.md)",
+    "limits": "Source diagnosis is PARTIAL; shipped WPE binary lacks sandbox symbols/strings/helpers/libseccomp. Point 05 of the finalized strict re-audit remains PARTIAL; external bwrap is not a substitute."
+  },
+  {
+    "capability": "Independent second-agent clean-session reproduction",
+    "status": "NOT_TESTED",
+    "evidence": "[SECOND_AGENT_INSTRUCTION.md](../arena-webkit-original-2026-12-13/SECOND_AGENT_INSTRUCTION.md)",
+    "limits": "No delegation tool or independent owner result in this session. Point 08 remains PENDING in the strict re-audit baseline."
+  },
+  {
+    "capability": "Media, codec, image and A/V smoke stack",
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "evidence": "[media-stack.json](results/media-stack.json)",
+    "limits": "40/40 real FFmpeg/ffprobe/Pillow checks on synthetic fixtures; software encoders only, no GPU codec offload or real capture/playback."
+  },
+  {
+    "capability": "Documents, PDF, OCR and real connected-drive document",
+    "status": "PARTIAL",
+    "evidence": "[document-stack.json](results/document-stack.json), [node-stack.json](results/node-stack.json), [drive-document-probe.json](results/drive-document-probe.json)",
+    "limits": "7/7 local document fixtures, 5/5 Node/WASM checks, real 3,387,498-byte Cyrillic PDF text extraction through Google Drive connector. Raw bytes of that exact PDF were not processed locally; OCR is clean synthetic English only."
+  },
+  {
+    "capability": "Native builds, WebAssembly, bounded compute and container launches",
+    "status": "PARTIAL",
+    "evidence": "[native-build.json](results/native-build.json), [container-probe.json](results/container-probe.json)",
+    "limits": "C/C++, Node-API addon and WASM builds PASS; Python C extension BLOCKED for missing Python.h; Rust/Go NOT_TESTED. unshare and bwrap launches observed, Docker/Podman/runc absent."
+  },
+  {
+    "capability": "Read-only CI evidence recovery",
+    "status": "PARTIAL",
+    "evidence": "[ci-evidence.json](results/ci-evidence.json)",
+    "limits": "Latest main Deep Audit run 49150321359 failed; API metadata, check-run output, annotations and artifact sizes recovered. Raw log/artifact bytes BLOCKED; no new workflow/run created."
+  },
+  {
+    "capability": "Official WebKit sandbox rebuild",
+    "status": "NOT_TESTED",
+    "evidence": "[WEBKIT_REBUILD_ESTIMATE.md](WEBKIT_REBUILD_ESTIMATE.md), [webkit-sandbox-source.json](results/webkit-sandbox-source.json)",
+    "limits": "Cost/safety estimate written from pinned source and binary evidence; no build attempted because dependency closure is blocked and owner approval is required."
+  },
+  {
+    "capability": "Project-value assessments",
+    "status": "PARTIAL",
+    "evidence": "[PROJECT_VALUE.md](PROJECT_VALUE.md)",
+    "limits": "Candidate capability-to-project mapping only; no project source, CI, backlog, or acceptance gate changed. Project-specific integration NOT_TESTED."
+  },
+  {
+    "capability": "Dangerous browser and sandbox flags",
+    "status": "UNSAFE",
+    "evidence": "[browser-config.json](browser-config.json), [browser-capability.json](results/browser-capability.json), [STRICT_REAUDIT.md](../arena-webkit-original-2026-12-13/STRICT_REAUDIT.md)",
+    "limits": "Excluded from all launches: WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1, --disable-web-security, --allow-running-insecure-content, --disable-site-isolation-trials. Not adopted or recommended."
+  },
+  {
+    "capability": "GPU, real-device, headful, mobile and accessibility coverage",
+    "status": "NOT_TESTED",
+    "evidence": "[environment.json](results/environment.json), [CAPABILITY_REPORT.md](CAPABILITY_REPORT.md)",
+    "limits": "No /dev/dri, NVIDIA, DISPLAY/WAYLAND or Xvfb. Software Mesa and headless browser runs are not device or GPU coverage."
+  }
+]

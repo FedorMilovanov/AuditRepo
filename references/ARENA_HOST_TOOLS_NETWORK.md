@@ -55,3 +55,13 @@ Two same-day recreated instances (2026-12-01): `/tmp` wiped, `~/.npm`, `~/.cache
 ## 6. Claim boundary
 
 All rows above are `SESSION-SPECIFIC` observations unless tagged `release-audit` (re-verified 2026-12-01 in the release pass) or marked VERIFIED with an independent replay. Absent a fresh check, treat reachability, CA identity and cache contents as changeable. Never convert one session's reachability into a project's integration claim; never claim provider support you did not execute.
+
+## 7. Dated append 2026-12-13 — W11+ approved hosts, connectors and CI read surface
+
+**Status:** `VERIFIED_SESSION_SPECIFIC` for the observed probes; `PARTIAL` for general CI/log recovery.
+
+- [`SOURCE_AVAILABILITY.md`](../verification/arena-capability-expansion-2026-12-13/SOURCE_AVAILABILITY.md) and [`sources.json`](../verification/arena-capability-expansion-2026-12-13/results/sources.json): 42 probes, 34 verified session-specific, 8 blocked. Approved install hosts are `api.github.com`, `codeload.github.com`, `pypi.org`, `files.pythonhosted.org`, `registry.npmjs.org` and metadata-only `github.com`.
+- Blocked: `cdn.playwright.dev`, `raw.githubusercontent.com`, `objects.githubusercontent.com` release-asset redirect, `ghcr.io`, `mcr.microsoft.com`, `deb.debian.org`, `archive.mozilla.org`. GitHub release-asset and Actions artifact/log bytes redirect outside the approved set; no redirect was followed.
+- Exact npm/PyPI/GitHub TLS facts, HTTP codes, ETags and repeat observations are in `sources.json`. No proxy, auth, TLS or host-allowlist bypass was used.
+- Google Drive connector: read-only `get_file` + `read_file_text` on one real PDF; see [`drive-document-probe.json`](../verification/arena-capability-expansion-2026-12-13/results/drive-document-probe.json). No write or permission action.
+- CI: [`ci-evidence.json`](../verification/arena-capability-expansion-2026-12-13/results/ci-evidence.json) recovers run `49150321359`, check-runs, annotations and artifact sizes via `api.github.com`. Latest main Deep Audit failed; raw log/artifact bytes remain `BLOCKED`. No new workflow/run was created.

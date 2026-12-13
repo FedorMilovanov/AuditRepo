@@ -39,3 +39,12 @@ Before committing to any media path: (1) `npm view <pkg>` / `pip index` reachabl
 ## Claim boundary
 
 All results are synthetic fixtures in temp directories on one 2026-12-01 instance; nothing here shows throughput, quality, licensing clearance, or suitability for user media. Do not process third-party media without owner approval; do not assume any of this persists across session recreation.
+
+## 6. Dated append 2026-12-13 — W11+ media stack
+
+**Status:** `VERIFIED_SESSION_SPECIFIC` for the tested synthetic fixtures; `PARTIAL` as a general media capability.
+
+- [`media-stack.json`](../verification/arena-capability-expansion-2026-12-13/results/media-stack.json): 40/40 real checks with `imageio-ffmpeg` 7.0.2, npm `ffmpeg`/`ffprobe`, Pillow 11.3.0 and a restored `/tmp` prefix.
+- Verified: 12-frame PNG sequence → H.264; 80×46 scale; frame extraction; H.264/H.265/AV1/VP9/VP8 encode + ffprobe + decode; AAC/MP3/FLAC/Opus/Vorbis/PCM audio round trips; 44.1→48 kHz resampling; A/V mux with both streams; spectrum/waveform PNGs; 4000×3000 PNG/JPEG/WebP/TIFF/AVIF round trips.
+- `espeak-ng` WASM produced IPA phonemes and a 70,208-byte RIFF WAV; ffprobe reported `pcm_s16le`, 22050 Hz, mono, 1.591 s. See [`node-stack.json`](../verification/arena-capability-expansion-2026-12-13/results/node-stack.json) and [`durable-artifacts.json`](../verification/arena-capability-expansion-2026-12-13/results/durable-artifacts.json).
+- Limits: synthetic fixtures only; static software encoders; no GPU codec offload, real microphone/camera capture, real-device playback, speech recognition, arbitrary web media or browser media compatibility claim.

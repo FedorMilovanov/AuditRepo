@@ -291,3 +291,14 @@ Use `references/ARENA_WEBKIT_UNIFIED_INSTRUCTION.md` as the single instruction f
 - Point 05: internal WebKit process sandbox NOT ESTABLISHED; external bwrap PASS only → `PARTIAL`.
 - Point 08: independent second-agent clean-session reproduction `PENDING`; see `verification/arena-webkit-original-2026-12-13/SECOND_AGENT_INSTRUCTION.md`.
 - Evidence: `verification/arena-webkit-original-2026-12-13/STRICT_REAUDIT.md` and `results/strict-reaudit-results.json`.
+
+## 12. Dated append 2026-12-13 — W11+ browser capability matrix
+
+**Status:** `PARTIAL`. This section does not replace §§1–11 or the finalized strict WebKit re-audit. Point 05 remains `PARTIAL` (external bwrap PASS, WebKit internal sandbox NOT ESTABLISHED); point 08 remains `PENDING`.
+
+- [`browser-config.json`](../verification/arena-capability-expansion-2026-12-13/browser-config.json) pins Chromium `@sparticuz/chromium@153.0.0` + `playwright@1.64.1`, WebKit r2388/27.2 from the clean3 install, and blocked official Firefox r1572/159.0.
+- [`browser-chromium.json`](../verification/arena-capability-expansion-2026-12-13/results/browser-chromium.json): 10/10 common local-fixture checks, exact `153.0.8010.0`, safe args only. `--disable-web-security`, `--allow-running-insecure-content` and `--disable-site-isolation-trials` were excluded as `UNSAFE`.
+- [`browser-webkit.json`](../verification/arena-capability-expansion-2026-12-13/results/browser-webkit.json): 10/10 common local-fixture checks, exact `27.2`, no `WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1`. WPE software Mesa surfaceless; internal sandbox NOT ESTABLISHED.
+- [`browser-firefox.json`](../verification/arena-capability-expansion-2026-12-13/results/browser-firefox.json): official Playwright Firefox `BLOCKED` (CDN outside approved egress); vanilla `firefox-binary@60.7.0` lacks Juggler and fails with missing GTK3/`libdbus-glib-1.so.2`/`libXt.so.6`.
+- All engines used one synthetic local HTML fixture with zero external requests. No unchanged project browser contract was rerun in this W11+ matrix; the earlier strict re-audit contract evidence remains the baseline.
+- Coverage not established: real devices, headful browsers, GPU offload, mobile emulation, accessibility, print/PDF parity, arbitrary web content. See [`CAPABILITY_REPORT.md`](../verification/arena-capability-expansion-2026-12-13/CAPABILITY_REPORT.md).

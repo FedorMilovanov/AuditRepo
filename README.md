@@ -110,6 +110,7 @@ Reusable instructions for Arena-based work and sandbox capability setup live in 
 - [Arena Tooling & Profiling](references/ARENA_TOOLING_PROFILING.md) — zero-install process/memory/performance diagnosis (cProfile, tracemalloc, `node --cpu-prof`), SQLite/WAL access and safe archive handling.
 - [Arena Git Workflow](references/ARENA_GIT_WORKFLOW.md) — blobless clones, sparse checkout, worktrees and read-only PR inspection without checkout.
 - [Arena Environment Passport](references/ARENA_ENVIRONMENT_PASSPORT.md) — dated, session-specific machine records (re-verify; never quote as current).
+- [Arena W11+ Capability Expansion (2026-12-13)](verification/arena-capability-expansion-2026-12-13/CAPABILITY_REPORT.md) — versioned Runtime Manager, approved-source table, browser/media/document/native/CI receipts, and explicit `PARTIAL` / `BLOCKED` / `NOT_TESTED` limits; session-specific, not a platform guarantee.
 
 **Source of truth:** keep reusable Arena procedures here. Project repositories should link to the relevant instructions and add only project-specific constraints; do not copy divergent full versions into every repository.
 
