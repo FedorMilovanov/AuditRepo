@@ -19,6 +19,10 @@ jobs:
         with:
           ref: arena/c13e3c10-auditrepo
           token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Install base tools
         shell: bash
         run: |
