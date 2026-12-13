@@ -1,0 +1,28 @@
+name: TMP WebKit mirror fetch
+on:
+  workflow_dispatch:
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Fetch pinned official Playwright WebKit build
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://cdn.playwright.dev/builds/webkit/2388/webkit-debian-12.zip"
+          EXPECTED="b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba"
+          mkdir -p /tmp/pw
+          curl --fail --location --silent --show-error --retry 2 --max-time 300 \
+            --output /tmp/pw/webkit-debian-12.zip "$URL"
+          echo "$EXPECTED  /tmp/pw/webkit-debian-12.zip" | sha256sum --check --strict
+          ls -l /tmp/pw/webkit-debian-12.zip
+          sha256sum /tmp/pw/webkit-debian-12.zip
+      - name: Publish as Actions artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-webkit-2388-debian12
+          path: /tmp/pw/webkit-debian-12.zip
+          retention-days: 1
+          compression-level: 0
