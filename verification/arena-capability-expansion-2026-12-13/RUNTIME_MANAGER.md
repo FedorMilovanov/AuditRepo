@@ -7,7 +7,8 @@ The Runtime Manager is a small, evidence-first restore and smoke layer. It is **
 - [`tools/arena-runtime-manager/runtime-catalog.json`](../../tools/arena-runtime-manager/runtime-catalog.json): versioned catalog `2026-12-13-w11-1`, 28 artifacts with exact version, source URL, SHA-256 and byte size. 25 artifacts come from approved npm/PyPI hosts; 3 special entries record session-recovered WebKit material and blocked official Firefox.
 - [`tools/arena-runtime-manager/build_catalog.py`](../../tools/arena-runtime-manager/build_catalog.py): rebuilds the catalog by downloading exact artifacts from approved hosts, verifying SHA/size, and writing a receipt. It follows no redirects and executes no package lifecycle scripts.
 - [`results/catalog-build.json`](results/catalog-build.json): exact download/verification receipt.
-- [`results/durable-storage.json`](results/durable-storage.json): read-only GitHub API proof that the catalog bytes at an immutable pushed commit match the local catalog SHA-256.
+- [`results/durable-storage.json`](results/durable-storage.json): read-only GitHub API proof that the catalog bytes at immutable pushed commit `b5c49dfecfdd86decc688e1e7ab44ac405c39626` match the local catalog SHA-256 `9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a`.
+- [`results/final-validation.json`](results/final-validation.json): internal consistency validation of all JSON receipts and status vocabulary.
 - All JSON/Markdown receipts in this verification directory are Git-tracked. The `/tmp` runtime prefixes and `/home/user/arena-webkit-clean3` are **reconstructible session state**, not durable storage.
 
 ## What is reconstructible
