@@ -13,19 +13,17 @@ jobs:
       options: --user root
     permissions:
       contents: write
+    env:
+      REPO: ${{ github.repository }}
+      BRANCH: arena/c13e3c10-auditrepo
     steps:
-      - name: Install git before checkout
+      - name: Install base tools
         shell: bash
         run: |
           set -euo pipefail
           export DEBIAN_FRONTEND=noninteractive
           apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates curl unzip
-      - name: Checkout target branch
-        uses: actions/checkout@v4
-        with:
-          ref: arena/c13e3c10-auditrepo
-          token: ${{ secrets.GITHUB_TOKEN }}
+          apt-get install -y --no-install-recommends ca-certificates curl unzip python3
       - name: Download and verify pinned official WebKit archive
         shell: bash
         run: |
@@ -59,16 +57,52 @@ jobs:
             sha256sum *
           } > MANIFEST.txt
           cat MANIFEST.txt
-      - name: Publish chunks to branch
+      - name: Publish chunks via Contents API
         shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B arena/c13e3c10-auditrepo
-          rm -rf .webkit-mirror-tmp
-          mkdir -p .webkit-mirror-tmp
-          cp /tmp/pw/chunks/* .webkit-mirror-tmp/
-          git add -f .webkit-mirror-tmp
-          git commit -m "Add verified WebKit mirror chunks [skip ci]"
-          git push origin HEAD:arena/c13e3c10-auditrepo
+          python3 - <<'PY'
+          import base64, json, os, ssl, urllib.request, urllib.error
+          token = os.environ['GH_TOKEN']
+          repo = os.environ['REPO']
+          branch = os.environ['BRANCH']
+          chunk_dir = '/tmp/pw/chunks'
+          ctx = ssl.create_default_context()
+          headers_base = {
+              'Authorization': f'Bearer {token}',
+              'Accept': 'application/vnd.github+json',
+              'X-GitHub-Api-Version': '2022-11-28',
+              'User-Agent': 'arena-webkit-mirror',
+          }
+          for name in sorted(os.listdir(chunk_dir)):
+              path = os.path.join(chunk_dir, name)
+              if not os.path.isfile(path):
+                  continue
+              with open(path, 'rb') as f:
+                  content = base64.b64encode(f.read()).decode('ascii')
+              api = f'https://api.github.com/repos/{repo}/contents/.webkit-mirror-tmp/{name}'
+              body = {
+                  'message': f'Add verified WebKit mirror chunk {name} [skip ci]',
+                  'content': content,
+                  'branch': branch,
+              }
+              # If the file already exists, include its blob SHA so the update succeeds.
+              try:
+                  req = urllib.request.Request(api + f'?ref={branch}', headers=headers_base, method='GET')
+                  with urllib.request.urlopen(req, context=ctx, timeout=60) as resp:
+                      existing = json.load(resp)
+                  if isinstance(existing, dict) and 'sha' in existing:
+                      body['sha'] = existing['sha']
+              except urllib.error.HTTPError as e:
+                  if e.code != 404:
+                      raise
+              data = json.dumps(body).encode('utf-8')
+              headers = dict(headers_base)
+              headers['Content-Type'] = 'application/json'
+              req = urllib.request.Request(api, data=data, headers=headers, method='PUT')
+              with urllib.request.urlopen(req, context=ctx, timeout=180) as resp:
+                  result = json.load(resp)
+              print('published', name, result.get('content', {}).get('sha', '?'))
+          PY
