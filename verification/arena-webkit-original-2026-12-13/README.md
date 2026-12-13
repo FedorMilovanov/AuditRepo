@@ -151,11 +151,11 @@ Equivalent one-shot driver: `/home/user/arena-webkit-proof/reinstall.sh`.
 | Retained archives | 291 MiB (102 MiB ZIP + 190 MiB tarball) |
 | UID | `1001` |
 | Node / npm | `v22.22.3` / `10.9.8` |
-| Machine-readable receipts | `results/reinstall.json`, `results/acceptance.json` |
+| Machine-readable receipts | `results/reinstall.json`, `results/acceptance.json`; durable copies in this directory: `reinstall.json`, `acceptance.json` |
 
 ## 7. 10-part acceptance test
 
-Executed from the clean reinstall (`results/acceptance.json`, all `PASS`):
+Executed from the clean reinstall (durable copy: `acceptance.json` in this directory; all `PASS`):
 
 | # | Part | Result |
 |---|---|---|
@@ -170,7 +170,7 @@ Executed from the clean reinstall (`results/acceptance.json`, all `PASS`):
 | 9 | Screenshot | PASS — valid PNG, `800×600`, 8,501 B |
 | 10 | One unchanged existing project browser contract | PASS — `ARENA_BROWSER_READINESS.md` SHA-256 unchanged; existing Chromium matrix rows intact |
 
-Screenshot: `/home/user/arena-webkit-proof/results/webkit-acceptance.png`.
+Screenshot: `webkit-acceptance.png` in this directory (also at `/home/user/arena-webkit-proof/results/webkit-acceptance.png`).
 
 ## 8. Temporary workflow / commits / blobs — removal and justification
 
