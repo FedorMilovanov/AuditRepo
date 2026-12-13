@@ -1,15 +1,20 @@
 # Original Playwright WebKit in restricted Arena — proof (2026-12-13)
 
-**Status:** `VERIFIED` for one Debian 12 x86_64 Arena session. This is the first
-recorded launch of the **genuine original Playwright WebKit browser** in this
-environment. It is not Chromium, not a symlink shim, and not an ABI-incompatible
-substitute. Evidence is session-local; re-verify in a new session.
+**Status of this file:** historical first-proof record from 2026-12-13. It
+documents the first recorded launch of the **genuine original Playwright WebKit
+browser** in this environment — not Chromium, not a symlink shim, not an
+ABI-incompatible substitute — but it used `WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1`,
+a synthetic smoke, and a documentation/hash check instead of a real project
+browser contract. It is **superseded operationally** by the stricter re-audit in
+[`STRICT_REAUDIT.md`](STRICT_REAUDIT.md); use the unified `launcher.sh`,
+`smoke.cjs`, `install-from-github.sh` and `references/ARENA_WEBKIT_UNIFIED_INSTRUCTION.md`
+for new work.
 
-The existing Chromium browser contract in
-`references/ARENA_BROWSER_READINESS.md` is **unchanged**
-(SHA-256 `38612d34220bcfa86352114029bb3c0d7a853ac1b934bc1f0ace3c3177f3facf`).
-The two existing Chromium rows in `references/CAPABILITY_MATRIX.md` are also
-unchanged; this proof is appended as a dated row only (see §9).
+At the time of the original proof, `references/ARENA_BROWSER_READINESS.md` had
+SHA-256 `38612d34220bcfa86352114029bb3c0d7a853ac1b934bc1f0ace3c3177f3facf` and
+the two existing Chromium rows in `references/CAPABILITY_MATRIX.md` were
+unchanged. Readiness has since been updated with a dated §11 and the matrix with
+a dated §1b; no existing Chromium row was weakened.
 
 ---
 

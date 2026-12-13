@@ -260,3 +260,34 @@ Suggested prompt block:
 ## 10. Scope boundary
 
 This document covers browser readiness only. Do not expand it into a general Arena environment bootstrap, system-package installer, GPU setup, font setup, database/service provisioning or network proxy framework. Those topics require separate evidence and a separate owner decision.
+
+## 11. Dated append 2026-12-13 — original Playwright WebKit 2388 / 27.2 (strict re-audit)
+
+**Status:** `PARTIALLY_VERIFIED`. This append does **not** change or weaken the Chromium rows above. The existing Chromium readiness protocol (§§1–10) remains the default browser path. Use this section only when acceptance criteria explicitly require WebKit/Safari engine evidence.
+
+| Item | Verified value |
+|---|---|
+| Engine / version | Original Playwright WebKit revision `2388`, `browser.version()` `27.2` |
+| Playwright | `1.65.2` in an isolated `<install>/node` prefix |
+| Official ZIP | `b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba` |
+| Permitted source | `api.github.com` raw Contents API reads of immutable branch-history blobs; no new GitHub Actions, no CDN, no apt |
+| Unified launcher | `verification/arena-webkit-original-2026-12-13/launcher.sh` copied to `<install>/launcher.sh` |
+| Unified smoke | `verification/arena-webkit-original-2026-12-13/smoke.cjs` — 13 real-interaction checks, 14 inside external bwrap |
+| Clean install | `verification/arena-webkit-original-2026-12-13/install-from-github.sh --material <dir> --target <fresh dir>` |
+| Full project contract | Unchanged `projects/gb-is-my-strength/prototype/spatial-atlas-lab/verify_lab.mjs` at exact HEAD `c2aee70995ffd48c8fa1a5a9f088a990810156f5` PASS on WebKit `27.2` |
+| Chromium compatibility | Chromium `153.0.8010.0` smoke + unchanged project contract PASS after WebKit install |
+| Dependency audit | 582 declared sonames audited; 8 optional pulseaudio/SDL/fluidsynth sonames pruned because `libpulsecommon-16.1.so` was missing; 0 missing `ldd` libs, GLIBC ≤ 2.36 |
+
+### 11.1 Sandbox — read before claiming security
+
+`WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1` is **not** used by the unified launcher. The original WPE build has no usable internal OS process sandbox in Arena: bubblewrap support is compiled off, Flatpak portal / `flatpak-spawn` are absent, WebKit children share the launcher namespaces, and `Seccomp=0`. An external `bwrap` wrapper (`sandbox-run.sh`) is separately verified with 9 negative controls and a 14/14 sandboxed smoke, but it is **OS-level containment, not WebKit's own browser sandbox**. Its network namespace is intentionally shared and no seccomp filter is applied. Report internal WebKit sandbox as `NOT_ESTABLISHED`; point 05 of the strict re-audit remains `PARTIAL`.
+
+### 11.2 Single instruction for MAX / SUPER MAX / ASTRO
+
+Use `references/ARENA_WEBKIT_UNIFIED_INSTRUCTION.md` as the single instruction for all MAX, SUPER MAX, and any future ASTRO coordinator/agent. AuditRepo currently defines no ASTRO agent role; do not invent one. Coordinators must still follow §9 for the Chromium path, and must additionally require the WebKit-specific fields in the handoff when WebKit is required.
+
+### 11.3 Open items
+
+- Point 05: internal WebKit process sandbox NOT ESTABLISHED; external bwrap PASS only → `PARTIAL`.
+- Point 08: independent second-agent clean-session reproduction `PENDING`; see `verification/arena-webkit-original-2026-12-13/SECOND_AGENT_INSTRUCTION.md`.
+- Evidence: `verification/arena-webkit-original-2026-12-13/STRICT_REAUDIT.md` and `results/strict-reaudit-results.json`.

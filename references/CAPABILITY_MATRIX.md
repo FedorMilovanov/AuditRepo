@@ -124,6 +124,17 @@
 |---|---|---|---|---|---|---|
 | Original Playwright WebKit 2388 / 27.2 headless via `playwright@1.65.2` + portable Debian 12 runtime bundle | VERIFIED_SESSION_SPECIFIC | official ZIP SHA-256 `b4bd04ad…2c90ba`; `browser.version()` == `27.2`; UA `AppleWebKit/605.1.15 … Version/27.2 Safari/605.1.15`; 10-part acceptance | genuine WebKit launch, JS/DOM, 800×600 PNG, clean close + relaunch, 0 missing `ldd` deps, one unchanged existing browser contract | headless WPE only; software Mesa `surfaceless`; no GPU/device claim; archives session-local outside Git; custom `executablePath` launcher; `WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1`; CDN/apt blocked | [`verification/arena-webkit-original-2026-12-13/`](../verification/arena-webkit-original-2026-12-13/README.md) | per session; rerun `reinstall.sh` + `acceptance.cjs` |
 
+## 1b. Browser (original Playwright WebKit) — strict 10-point re-audit, dated append 2026-12-13
+
+This dated append supersedes the operational claims in §1a; §1a is retained as historical evidence. The two Chromium rows in §1 are unchanged.
+
+| Capability | Status | Detect | Verified use | Limits | Evidence | Re-verify |
+|---|---|---|---|---|---|---|
+| Original Playwright WebKit 2388 / 27.2 clean install from `api.github.com` historical blobs; full interaction smoke; unchanged full project browser contract on WebKit at exact HEAD | PARTIALLY_VERIFIED | pinned ZIP SHA-256 `b4bd04ad…2c90ba`; `browser.version()` == `27.2`; `strict-reaudit-results.json` | 10/10 acceptance, 13/13 clean interaction checks, unchanged `verify_lab.mjs` at `c2aee70…` PASS on WebKit `27.2`, Chromium `153.0.8010.0` contract still PASS | point 05 PARTIAL (external bwrap PASS, WebKit internal sandbox NOT ESTABLISHED); point 08 PENDING second agent; 582 sonames audited, 8 optional audio/MIDI sonames pruned for missing `libpulsecommon-16.1.so`; headless WPE/software Mesa only; no GPU/headful/device claim; no new Actions/CDN/apt | [`STRICT_REAUDIT.md`](../verification/arena-webkit-original-2026-12-13/STRICT_REAUDIT.md), [`results/strict-reaudit-results.json`](../verification/arena-webkit-original-2026-12-13/results/strict-reaudit-results.json) | `install-from-github.sh` in each new session |
+| External bubblewrap OS containment for a whole Playwright + WebKit command | VERIFIED_SESSION_SPECIFIC | `sandbox-run.sh`; 9 negative controls; 14/14 sandboxed smoke | user/pid/mnt/ipc/uts namespaces isolated, host trees hidden, read-only base OS, `CapEff=0`, `NoNewPrivs=1` | network namespace intentionally shared; `Seccomp=0`; NOT WebKit's own browser sandbox; no seccomp filter | [`sandbox-negative-controls.json`](../verification/arena-webkit-original-2026-12-13/results/sandbox-negative-controls.json), [`interactions-sandboxed.json`](../verification/arena-webkit-original-2026-12-13/results/interactions-sandboxed.json) | per security-sensitive run |
+
+**Open verdicts:** 05 `PARTIAL`, 08 `PENDING`. Do not promote this row to `VERIFIED` until a second agent reproduces the clean install in a separate session and the internal-sandbox limitation is resolved or explicitly accepted by the owner.
+
 ## How to use / extend this matrix
 
 1. New session: nothing here is current by definition. Re-run the detection column for what the task needs; update only with dated notes.

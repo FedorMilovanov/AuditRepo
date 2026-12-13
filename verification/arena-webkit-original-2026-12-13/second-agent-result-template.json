@@ -1,0 +1,46 @@
+{
+  "agent": "<second-agent-id>",
+  "session": "separate clean Arena session",
+  "repoCommit": "<commit used by second agent>",
+  "materialSource": "api.github.com raw Contents API; immutable blobs in branch history; no new Actions run",
+  "material": "<material dir>",
+  "target": "<fresh install dir>",
+  "archiveChecksums": {
+    "webkit-debian-12.zip": "b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba",
+    "webkit-debian12-libs.tar.gz": "fe63a97e08cf59d1a135d4ae996109125fc94332d115f58fd7c91f1f50a234a4"
+  },
+  "identityFields": {
+    "playwright": "1.65.2",
+    "webkitRevision": 2388,
+    "browserVersion": "27.2",
+    "acceptanceParts": 10,
+    "acceptanceOk": true,
+    "cleanInteractionChecks": 13,
+    "cleanInteractionOk": true,
+    "sandboxedInteractionChecks": 14,
+    "sandboxedInteractionOk": true,
+    "negativeControlChecks": 9,
+    "negativeControlOk": true,
+    "declaredSonamesAfterPrune": 574,
+    "bundleElfFiles": 875,
+    "browserElfFiles": 25,
+    "missingLddLibraries": 0,
+    "projectContractHead": "<second-agent HEAD>",
+    "projectVerifierSha256": "38f6744b069fd12122a59df6d491ee84f88fa51eec15c95c0c36d4c5bc082bce",
+    "projectContractOk": true,
+    "projectContractBrowserVersion": "27.2",
+    "chromiumSmokeOk": true,
+    "chromiumBrowserVersion": "153.0.8010.0",
+    "chromiumContractOk": true,
+    "overall": "PARTIAL — 8 PASS, 1 PARTIAL, 1 PENDING",
+    "point05": "PARTIAL",
+    "point08": "PENDING"
+  },
+  "identityCheck": {
+    "comparedToManifest": true,
+    "mismatches": {},
+    "checksumMismatches": {},
+    "identical": true
+  },
+  "notes": "<exact environment differences, failures, or limitations>"
+}
