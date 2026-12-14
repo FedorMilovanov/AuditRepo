@@ -67,6 +67,8 @@ Run [`49150321359`](https://github.com/FedorMilovanov/AuditRepo/actions/runs/491
 
 `python3 scripts/validate_audit_repo.py` → ожидаемая **пред-existing** ошибка `unexpected root directory: tools/`. Каталог `tools/` уже был в ветке W11+, валидатор и `ALLOWED_ROOT_DIRS` принадлежат PR #747; W12 не менял validator, не добавлял CI workflow и не делал system install.
 
+Исправлена пригодность smoke-сниппетов к запуску: `PREFIX` и `WORK` экспортируются в `browser`, `media`, `native` и `documents` разделах, потому что дочерние Node/Python процессы читают их через `process.env` / `os.environ`. `check_links.py` дополнительно проверяет это условие и не пропускает snippet без `export WORK=`.
+
 Повторная проверка ownership: 19 открытых PR, включая #758 (CORE), #747/#544 (README/Operating Model) и #608 (пять reference-файлов). CORE/Operating Model/validator/workflows не изменены. Google Drive подключён, но выключен; коннектор не использовался. Remote HEAD/readback после W12 push и финальный handoff PR #608 фиксируются в финальном ответе.
 
 ## Фактический diff

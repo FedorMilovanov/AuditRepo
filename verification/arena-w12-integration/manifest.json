@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2026-12-13-w12-2",
-  "generatedAt": "2026-12-14T05:27:03Z",
+  "generatedAt": "2026-12-14T05:35:53Z",
   "purpose": "Minimal W12-only integration package after independent hunk-level and terminology recheck; no 78-commit wholesale merge and no new PR.",
   "repository": "FedorMilovanov/AuditRepo",
   "repositoryOwner": "FedorMilovanov",
@@ -332,8 +332,8 @@
       "action": "modified",
       "sourceGitBlobSha": "f829bdf498435e96492dd4334c97fcd08318609d",
       "sourceSha256": "eea6b6683dbd8f7d11dceec8acf3c70d751221f8ffbe4dd6f3010712c72dcced",
-      "finalGitBlobSha": "a25aa4007095383b418573cfc7498575a812a24b",
-      "finalSha256": "a2e5e96f9141bfa92772e5db4d3c52ae237d61cf6b0ed5bd12cd2b5cb2f539be",
+      "finalGitBlobSha": "da29a1a6102d1a47b0178f51a476459ff68eef56",
+      "finalSha256": "745093db700ac8b1562dea2d29016b7ded0fbb62c0e357e6339e77f86e803451",
       "openPrIntersections": [],
       "owner": "see hunkOwnership / open PR intersections"
     },
@@ -342,8 +342,8 @@
       "action": "modified",
       "sourceGitBlobSha": "1e2a33d7f9feb986285413e9de37219a49b78f0e",
       "sourceSha256": "733b651191262df0d6b8ee46f2c450dfecd824059e85db5104f41f5f8bad188a",
-      "finalGitBlobSha": "abadf91dc4a8aaff19daf641f51ad63b2f6e79be",
-      "finalSha256": "dfa727fd4f11cdf2d55ac90555c80f25c564c88b59a5724145d0c07bd92bbe47",
+      "finalGitBlobSha": "abbd0bb96dcad1b71e81d5eb93eeb7241427d165",
+      "finalSha256": "ef929e7d81cc5c4469280e5e387770f0b8e9ca8906117242cd669f20644e5694",
       "openPrIntersections": [
         608
       ],
@@ -376,8 +376,8 @@
       "action": "modified",
       "sourceGitBlobSha": "118d0246218ae15e3e4542adc5adcc5ee791871c",
       "sourceSha256": "0182c41e011babbb046e943f3bfaae0837bdbf0db17b0a9ff0b3fd67ec24942e",
-      "finalGitBlobSha": "757eb8dddd06cf3551c8596ee3af3f1a3166cd7a",
-      "finalSha256": "979004e286b57dedc5d36deeb10b9fc6c139919071d551d3fce8c0d4418b99d5",
+      "finalGitBlobSha": "f398f58efb6aa54d248fb554ae0009ad2e3fac47",
+      "finalSha256": "fad4f8862ecb068681d92f7c639ca558a5ad2a59b440200060fe427f904d2bb3",
       "openPrIntersections": [],
       "owner": "see hunkOwnership / open PR intersections"
     },
@@ -386,8 +386,8 @@
       "action": "modified",
       "sourceGitBlobSha": "4e7a3de5fee4ff329fb9e5ad1b28f03814311ea9",
       "sourceSha256": "3024c03746786ab9a2731ae046ac27ee9c72fae4b0424698ebc7ff72ce09029b",
-      "finalGitBlobSha": "1d179308447fd9c545e39d0928bd3f2bc605c5a7",
-      "finalSha256": "debb768aed4454ea2d6f8b6f6358dbd5a7ef3cb4e2f6cad364328dd6d90cbaf6",
+      "finalGitBlobSha": "582716ee969e64634d32c9c7c797be38bfc92ddb",
+      "finalSha256": "080df7fcb22dcf33af471933650f27cd3500e53978770e9c007c38f4bc2d1ef5",
       "openPrIntersections": [],
       "owner": "see hunkOwnership / open PR intersections"
     },
@@ -428,8 +428,8 @@
       "action": "added",
       "sourceGitBlobSha": null,
       "sourceSha256": null,
-      "finalGitBlobSha": "af80ca94222c77b52d8d3aa0d42ba67702aa10f9",
-      "finalSha256": "fbd1cc47fb7ac1bd0a0f4431905e40ccb85f979491f831d7a374bb25c570c9e4",
+      "finalGitBlobSha": "6820624148ad6a1563014dd8c3992fd8df41b7fd",
+      "finalSha256": "143d59e57f618eee1d3bebb2e36deeda7f01adb8a5bb97cecce7c7158e334aa0",
       "openPrIntersections": [],
       "owner": "see hunkOwnership / open PR intersections"
     },
@@ -448,8 +448,8 @@
       "action": "added",
       "sourceGitBlobSha": null,
       "sourceSha256": null,
-      "finalGitBlobSha": "6ef9569e1e6fc3da3d79f815f7926db8dcfa4aba",
-      "finalSha256": "86ffc4738ecc23601e8125ecadd97296624271adf66b3d44c2dcc7df2f0a69d9",
+      "finalGitBlobSha": "268618878a4e8b670e41e853e1ecf2163939d67d",
+      "finalSha256": "5caddc09bf4377bbe7f21259a337c253a155c16e99c6338372b7d783e9f3d43e",
       "openPrIntersections": [],
       "owner": "see hunkOwnership / open PR intersections"
     },

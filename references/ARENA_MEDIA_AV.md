@@ -65,8 +65,8 @@ This section assumes the `media` profile has already been prepared through the s
 Use the same owned prefix selected in the canonical restore point. This is one bounded real operation, not the 40/40 research matrix:
 
 ```bash
-PREFIX=/tmp/arena-w12-runtime
-WORK=/tmp/arena-w12-smoke/media
+export PREFIX=/tmp/arena-w12-runtime
+export WORK=/tmp/arena-w12-smoke/media
 mkdir -p "$WORK"
 "$PREFIX/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
   -hide_banner -loglevel error \

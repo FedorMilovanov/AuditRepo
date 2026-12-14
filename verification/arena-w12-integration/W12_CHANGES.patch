@@ -129,7 +129,7 @@ index 815716c0..a54bd80e 100644
 +- The finalized strict WebKit re-audit baseline is unchanged: point 05 capability status `PARTIAL`, point 08 external gate `PENDING`. Candidate project value is recorded in [`PROJECT_VALUE.md`](../verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md) as assessment only, not project acceptance. Do not present an independent WebKit certification as whole-environment readiness.
 +- The failed Deep Audit MAIN run `49150321359` at `d2f77cb` is a separate CI event, not W11+ validation or WebKit certification: `repository-history-forensic` failed while preflight, validate and matrix-evidence-coverage passed; raw job logs/artifact bytes remain `BLOCKED`. See [`REPORT.md`](../verification/arena-w12-integration/REPORT.md) for the separate analysis.
 diff --git a/references/ARENA_BROWSER_READINESS.md b/references/ARENA_BROWSER_READINESS.md
-index f829bdf4..a25aa400 100644
+index f829bdf4..da29a1a6 100644
 --- a/references/ARENA_BROWSER_READINESS.md
 +++ b/references/ARENA_BROWSER_READINESS.md
 @@ -289,12 +289,12 @@ Use `references/ARENA_WEBKIT_UNIFIED_INSTRUCTION.md` as the single instruction f
@@ -169,8 +169,8 @@ index f829bdf4..a25aa400 100644
 +Use the same owned prefix selected in the canonical restore point. The command extracts the pinned AL2023 libraries from the restored `@sparticuz/chromium` package, launches with safe args only, asserts the exact version, renders one local fixture and saves a machine-readable receipt plus screenshot:
 +
 +```bash
-+PREFIX=/tmp/arena-w12-runtime
-+WORK=/tmp/arena-w12-smoke/browser
++export PREFIX=/tmp/arena-w12-runtime
++export WORK=/tmp/arena-w12-smoke/browser
 +mkdir -p "$WORK/chromium-libs" "$WORK/tmp"
 +node -e 'const fs=require("fs"),zlib=require("zlib"),p=process.env; fs.writeFileSync(`${p.WORK}/al2023.tar`, zlib.brotliDecompressSync(fs.readFileSync(`${p.PREFIX}/node_modules/@sparticuz/chromium/bin/al2023.tar.br`)))'
 +tar -xf "$WORK/al2023.tar" -C "$WORK/chromium-libs" --no-same-owner
@@ -215,7 +215,7 @@ index f829bdf4..a25aa400 100644
 +- No `/dev/dri`, NVIDIA, DISPLAY/WAYLAND or Xvfb was observed in the W11+ passport. Headful, mobile, real-device, GPU-offload, print/PDF-parity and full accessibility coverage remain `NOT_TESTED`.
 +- The finalized strict WebKit re-audit is a separate independent-certification package: `PARTIAL — 8 PASS, 1 PARTIAL, 1 PENDING`. Point 05 remains `PARTIAL`; point 08 remains an external-gate `PENDING`. Never present it as whole-environment readiness.
 diff --git a/references/ARENA_DOCUMENTS_PDF_OCR.md b/references/ARENA_DOCUMENTS_PDF_OCR.md
-index 1e2a33d7..abadf91d 100644
+index 1e2a33d7..abbd0bb9 100644
 --- a/references/ARENA_DOCUMENTS_PDF_OCR.md
 +++ b/references/ARENA_DOCUMENTS_PDF_OCR.md
 @@ -63,3 +63,50 @@ Everything ran offline or on npm/PyPI against your own temporary fixtures. Nothi
@@ -241,8 +241,8 @@ index 1e2a33d7..abadf91d 100644
 +Use the same owned prefix selected in the canonical restore point. This is one bounded local document operation, not the W11+ 7/7 research harness:
 +
 +```bash
-+PREFIX=/tmp/arena-w12-runtime
-+WORK=/tmp/arena-w12-smoke/documents
++export PREFIX=/tmp/arena-w12-runtime
++export WORK=/tmp/arena-w12-smoke/documents
 +mkdir -p "$WORK"
 +PYTHONPATH="$PREFIX/site-packages" python3 - <<'PY'
 +from pathlib import Path
@@ -314,7 +314,7 @@ index 7c64b6e1..f3e5fca0 100644
 +
 +This is a separate CI event at actual MAIN. It is **not** W11+ capability validation, **not** independent WebKit certification and **not** whole-environment readiness. Strict WebKit point 05 remains `PARTIAL` and point 08 remains an external-gate `PENDING`; those belong to the separate re-audit package. Machine receipt: [`ci-evidence.json`](../verification/arena-capability-expansion-2026-12-13/results/ci-evidence.json). W12 created no new workflow/run and did not repeat the W11+ source probes.
 diff --git a/references/ARENA_MEDIA_AV.md b/references/ARENA_MEDIA_AV.md
-index 118d0246..757eb8dd 100644
+index 118d0246..f398f58e 100644
 --- a/references/ARENA_MEDIA_AV.md
 +++ b/references/ARENA_MEDIA_AV.md
 @@ -48,3 +48,42 @@ All results are synthetic fixtures in temp directories on one 2026-12-01 instanc
@@ -338,8 +338,8 @@ index 118d0246..757eb8dd 100644
 +Use the same owned prefix selected in the canonical restore point. This is one bounded real operation, not the 40/40 research matrix:
 +
 +```bash
-+PREFIX=/tmp/arena-w12-runtime
-+WORK=/tmp/arena-w12-smoke/media
++export PREFIX=/tmp/arena-w12-runtime
++export WORK=/tmp/arena-w12-smoke/media
 +mkdir -p "$WORK"
 +"$PREFIX/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
 +  -hide_banner -loglevel error \
@@ -361,7 +361,7 @@ index 118d0246..757eb8dd 100644
 +- Still `NOT_TESTED`: GPU codec offload, real camera/microphone capture, real-device playback, speech recognition, arbitrary web media and browser compatibility. Connector text/bytes are not a substitute for local processing.
 +- Recheck RAM/CPU/disk before a heavy batch; one heavy job at a time. Do not bypass network, TLS, system or platform restrictions. If the task cannot finish, hand off the exact blocker, capability status, applicability, any external-gate `PENDING` marker, evidence path and remaining work.
 diff --git a/references/ARENA_TOOLING_PROFILING.md b/references/ARENA_TOOLING_PROFILING.md
-index 4e7a3de5..1d179308 100644
+index 4e7a3de5..582716ee 100644
 --- a/references/ARENA_TOOLING_PROFILING.md
 +++ b/references/ARENA_TOOLING_PROFILING.md
 @@ -133,3 +133,40 @@ Rules: never call `extractall()` on untrusted input unchecked. Check for `tarfil
@@ -387,8 +387,8 @@ index 4e7a3de5..1d179308 100644
 +Use the same owned prefix/work directory convention as the canonical restore point; no restore command is repeated here:
 +
 +```bash
-+PREFIX=/tmp/arena-w12-runtime
-+WORK=/tmp/arena-w12-smoke/native
++export PREFIX=/tmp/arena-w12-runtime
++export WORK=/tmp/arena-w12-smoke/native
 +mkdir -p "$WORK"
 +printf 'int main(void){return 0;}\n' > "$WORK/smoke.c"
 +gcc -O2 -o "$WORK/smoke" "$WORK/smoke.c" && "$WORK/smoke"
@@ -566,10 +566,10 @@ index 373de4f8..f1f15e51 100644
 +- W12 integration package and PR #608 handoff: [`manifest.json`](../arena-w12-integration/manifest.json), [`REPORT.md`](../arena-w12-integration/REPORT.md).
 diff --git a/verification/arena-w12-integration/REPORT.md b/verification/arena-w12-integration/REPORT.md
 new file mode 100644
-index 00000000..af80ca94
+index 00000000..68206241
 --- /dev/null
 +++ b/verification/arena-w12-integration/REPORT.md
-@@ -0,0 +1,74 @@
+@@ -0,0 +1,76 @@
 +# W12 Operational Instructions Upgrade — integration report
 +
 +**Base HEAD:** `0924bfe5bb3a3f8d41d3ad639447c4fe1bc1836e` · **correction base:** `f12a66dfe0f3535fc75eb92e35a7fc5b88ce25b9` · **actual MAIN:** `d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9` · **branch:** `arena/c13e3c10-auditrepo` (active).
@@ -639,6 +639,8 @@ index 00000000..af80ca94
 +
 +`python3 scripts/validate_audit_repo.py` → ожидаемая **пред-existing** ошибка `unexpected root directory: tools/`. Каталог `tools/` уже был в ветке W11+, валидатор и `ALLOWED_ROOT_DIRS` принадлежат PR #747; W12 не менял validator, не добавлял CI workflow и не делал system install.
 +
++Исправлена пригодность smoke-сниппетов к запуску: `PREFIX` и `WORK` экспортируются в `browser`, `media`, `native` и `documents` разделах, потому что дочерние Node/Python процессы читают их через `process.env` / `os.environ`. `check_links.py` дополнительно проверяет это условие и не пропускает snippet без `export WORK=`.
++
 +Повторная проверка ownership: 19 открытых PR, включая #758 (CORE), #747/#544 (README/Operating Model) и #608 (пять reference-файлов). CORE/Operating Model/validator/workflows не изменены. Google Drive подключён, но выключен; коннектор не использовался. Remote HEAD/readback после W12 push и финальный handoff PR #608 фиксируются в финальном ответе.
 +
 +## Фактический diff
@@ -646,10 +648,10 @@ index 00000000..af80ca94
 +Кумулятивный W12-only diff: [`W12_CHANGES.patch`](W12_CHANGES.patch) от `0924bfe`; patch исключает сам себя и не содержит 78 коммитов ветки. Инкрементальный diff этой независимой перепроверки: `git diff f12a66dfe0f3535fc75eb92e35a7fc5b88ce25b9..HEAD`. Итоговый `git diff --stat 0924bfe..HEAD` и SHA каждого изменённого файла приводятся в финальном ответе после push и remote readback.
 diff --git a/verification/arena-w12-integration/check_links.py b/verification/arena-w12-integration/check_links.py
 new file mode 100644
-index 00000000..6ef9569e
+index 00000000..26861887
 --- /dev/null
 +++ b/verification/arena-w12-integration/check_links.py
-@@ -0,0 +1,119 @@
+@@ -0,0 +1,131 @@
 +#!/usr/bin/env python3
 +"""Bounded documentation checks for the W12-only integration package.
 +
@@ -737,6 +739,16 @@ index 00000000..6ef9569e
 +    w11_link_preserved = "Arena W11+ Capability Expansion (2026-12-13)" in readme
 +    w12_link_present = "Arena W12 Operational Instructions Upgrade (2026-12-13)" in readme
 +
++    env_export_problems: list[dict[str, str]] = []
++    for rel in files:
++        path = ROOT / rel
++        if not path.is_file() or path.suffix != ".md":
++            continue
++        text = path.read_text(encoding="utf-8")
++        reads_env = 'os.environ["WORK"]' in text or "process.env.WORK" in text
++        if reads_env and "export WORK=" not in text:
++            env_export_problems.append({"file": rel, "problem": "reads WORK from child-process environment without export"})
++
 +    result = {
 +        "baseHead": BASE,
 +        "changedFileCount": len(files),
@@ -751,6 +763,7 @@ index 00000000..6ef9569e
 +        "hunkOwnershipOk": hunk_ownership_ok,
 +        "w11ReadmeLinkPreserved": w11_link_preserved,
 +        "w12ReadmeLinkPresent": w12_link_present,
++        "envExportProblems": env_export_problems,
 +    }
 +    result["ok"] = (
 +        not broken
@@ -762,6 +775,7 @@ index 00000000..6ef9569e
 +        and hunk_ownership_ok
 +        and w11_link_preserved
 +        and w12_link_present
++        and not env_export_problems
 +    )
 +    print(json.dumps(result, ensure_ascii=False, indent=2))
 +    return 0 if result["ok"] else 1
@@ -971,13 +985,13 @@ index 00000000..5b7baf31
 +    raise SystemExit(main())
 diff --git a/verification/arena-w12-integration/manifest.json b/verification/arena-w12-integration/manifest.json
 new file mode 100644
-index 00000000..25892910
+index 00000000..644b70ac
 --- /dev/null
 +++ b/verification/arena-w12-integration/manifest.json
 @@ -0,0 +1,566 @@
 +{
 +  "schemaVersion": "2026-12-13-w12-2",
-+  "generatedAt": "2026-12-14T05:27:03Z",
++  "generatedAt": "2026-12-14T05:35:53Z",
 +  "purpose": "Minimal W12-only integration package after independent hunk-level and terminology recheck; no 78-commit wholesale merge and no new PR.",
 +  "repository": "FedorMilovanov/AuditRepo",
 +  "repositoryOwner": "FedorMilovanov",
@@ -1309,8 +1323,8 @@ index 00000000..25892910
 +      "action": "modified",
 +      "sourceGitBlobSha": "f829bdf498435e96492dd4334c97fcd08318609d",
 +      "sourceSha256": "eea6b6683dbd8f7d11dceec8acf3c70d751221f8ffbe4dd6f3010712c72dcced",
-+      "finalGitBlobSha": "a25aa4007095383b418573cfc7498575a812a24b",
-+      "finalSha256": "a2e5e96f9141bfa92772e5db4d3c52ae237d61cf6b0ed5bd12cd2b5cb2f539be",
++      "finalGitBlobSha": "da29a1a6102d1a47b0178f51a476459ff68eef56",
++      "finalSha256": "745093db700ac8b1562dea2d29016b7ded0fbb62c0e357e6339e77f86e803451",
 +      "openPrIntersections": [],
 +      "owner": "see hunkOwnership / open PR intersections"
 +    },
@@ -1319,8 +1333,8 @@ index 00000000..25892910
 +      "action": "modified",
 +      "sourceGitBlobSha": "1e2a33d7f9feb986285413e9de37219a49b78f0e",
 +      "sourceSha256": "733b651191262df0d6b8ee46f2c450dfecd824059e85db5104f41f5f8bad188a",
-+      "finalGitBlobSha": "abadf91dc4a8aaff19daf641f51ad63b2f6e79be",
-+      "finalSha256": "dfa727fd4f11cdf2d55ac90555c80f25c564c88b59a5724145d0c07bd92bbe47",
++      "finalGitBlobSha": "abbd0bb96dcad1b71e81d5eb93eeb7241427d165",
++      "finalSha256": "ef929e7d81cc5c4469280e5e387770f0b8e9ca8906117242cd669f20644e5694",
 +      "openPrIntersections": [
 +        608
 +      ],
@@ -1353,8 +1367,8 @@ index 00000000..25892910
 +      "action": "modified",
 +      "sourceGitBlobSha": "118d0246218ae15e3e4542adc5adcc5ee791871c",
 +      "sourceSha256": "0182c41e011babbb046e943f3bfaae0837bdbf0db17b0a9ff0b3fd67ec24942e",
-+      "finalGitBlobSha": "757eb8dddd06cf3551c8596ee3af3f1a3166cd7a",
-+      "finalSha256": "979004e286b57dedc5d36deeb10b9fc6c139919071d551d3fce8c0d4418b99d5",
++      "finalGitBlobSha": "f398f58efb6aa54d248fb554ae0009ad2e3fac47",
++      "finalSha256": "fad4f8862ecb068681d92f7c639ca558a5ad2a59b440200060fe427f904d2bb3",
 +      "openPrIntersections": [],
 +      "owner": "see hunkOwnership / open PR intersections"
 +    },
@@ -1363,8 +1377,8 @@ index 00000000..25892910
 +      "action": "modified",
 +      "sourceGitBlobSha": "4e7a3de5fee4ff329fb9e5ad1b28f03814311ea9",
 +      "sourceSha256": "3024c03746786ab9a2731ae046ac27ee9c72fae4b0424698ebc7ff72ce09029b",
-+      "finalGitBlobSha": "1d179308447fd9c545e39d0928bd3f2bc605c5a7",
-+      "finalSha256": "debb768aed4454ea2d6f8b6f6358dbd5a7ef3cb4e2f6cad364328dd6d90cbaf6",
++      "finalGitBlobSha": "582716ee969e64634d32c9c7c797be38bfc92ddb",
++      "finalSha256": "080df7fcb22dcf33af471933650f27cd3500e53978770e9c007c38f4bc2d1ef5",
 +      "openPrIntersections": [],
 +      "owner": "see hunkOwnership / open PR intersections"
 +    },
@@ -1405,8 +1419,8 @@ index 00000000..25892910
 +      "action": "added",
 +      "sourceGitBlobSha": null,
 +      "sourceSha256": null,
-+      "finalGitBlobSha": "af80ca94222c77b52d8d3aa0d42ba67702aa10f9",
-+      "finalSha256": "fbd1cc47fb7ac1bd0a0f4431905e40ccb85f979491f831d7a374bb25c570c9e4",
++      "finalGitBlobSha": "6820624148ad6a1563014dd8c3992fd8df41b7fd",
++      "finalSha256": "143d59e57f618eee1d3bebb2e36deeda7f01adb8a5bb97cecce7c7158e334aa0",
 +      "openPrIntersections": [],
 +      "owner": "see hunkOwnership / open PR intersections"
 +    },
@@ -1425,8 +1439,8 @@ index 00000000..25892910
 +      "action": "added",
 +      "sourceGitBlobSha": null,
 +      "sourceSha256": null,
-+      "finalGitBlobSha": "6ef9569e1e6fc3da3d79f815f7926db8dcfa4aba",
-+      "finalSha256": "86ffc4738ecc23601e8125ecadd97296624271adf66b3d44c2dcc7df2f0a69d9",
++      "finalGitBlobSha": "268618878a4e8b670e41e853e1ecf2163939d67d",
++      "finalSha256": "5caddc09bf4377bbe7f21259a337c253a155c16e99c6338372b7d783e9f3d43e",
 +      "openPrIntersections": [],
 +      "owner": "see hunkOwnership / open PR intersections"
 +    },

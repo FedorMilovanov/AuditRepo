@@ -85,6 +85,16 @@ def main() -> int:
     w11_link_preserved = "Arena W11+ Capability Expansion (2026-12-13)" in readme
     w12_link_present = "Arena W12 Operational Instructions Upgrade (2026-12-13)" in readme
 
+    env_export_problems: list[dict[str, str]] = []
+    for rel in files:
+        path = ROOT / rel
+        if not path.is_file() or path.suffix != ".md":
+            continue
+        text = path.read_text(encoding="utf-8")
+        reads_env = 'os.environ["WORK"]' in text or "process.env.WORK" in text
+        if reads_env and "export WORK=" not in text:
+            env_export_problems.append({"file": rel, "problem": "reads WORK from child-process environment without export"})
+
     result = {
         "baseHead": BASE,
         "changedFileCount": len(files),
@@ -99,6 +109,7 @@ def main() -> int:
         "hunkOwnershipOk": hunk_ownership_ok,
         "w11ReadmeLinkPreserved": w11_link_preserved,
         "w12ReadmeLinkPresent": w12_link_present,
+        "envExportProblems": env_export_problems,
     }
     result["ok"] = (
         not broken
@@ -110,6 +121,7 @@ def main() -> int:
         and hunk_ownership_ok
         and w11_link_preserved
         and w12_link_present
+        and not env_export_problems
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["ok"] else 1

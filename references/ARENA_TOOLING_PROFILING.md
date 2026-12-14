@@ -152,8 +152,8 @@ This section does **not** repeat restore commands. Use [RUNTIME_MANAGER.md](../v
 Use the same owned prefix/work directory convention as the canonical restore point; no restore command is repeated here:
 
 ```bash
-PREFIX=/tmp/arena-w12-runtime
-WORK=/tmp/arena-w12-smoke/native
+export PREFIX=/tmp/arena-w12-runtime
+export WORK=/tmp/arena-w12-smoke/native
 mkdir -p "$WORK"
 printf 'int main(void){return 0;}\n' > "$WORK/smoke.c"
 gcc -O2 -o "$WORK/smoke" "$WORK/smoke.c" && "$WORK/smoke"

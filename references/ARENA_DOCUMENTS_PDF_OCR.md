@@ -82,8 +82,8 @@ Everything ran offline or on npm/PyPI against your own temporary fixtures. Nothi
 Use the same owned prefix selected in the canonical restore point. This is one bounded local document operation, not the W11+ 7/7 research harness:
 
 ```bash
-PREFIX=/tmp/arena-w12-runtime
-WORK=/tmp/arena-w12-smoke/documents
+export PREFIX=/tmp/arena-w12-runtime
+export WORK=/tmp/arena-w12-smoke/documents
 mkdir -p "$WORK"
 PYTHONPATH="$PREFIX/site-packages" python3 - <<'PY'
 from pathlib import Path

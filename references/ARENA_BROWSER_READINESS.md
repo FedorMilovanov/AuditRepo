@@ -320,8 +320,8 @@ This section assumes the `chromium` profile has already been prepared through th
 Use the same owned prefix selected in the canonical restore point. The command extracts the pinned AL2023 libraries from the restored `@sparticuz/chromium` package, launches with safe args only, asserts the exact version, renders one local fixture and saves a machine-readable receipt plus screenshot:
 
 ```bash
-PREFIX=/tmp/arena-w12-runtime
-WORK=/tmp/arena-w12-smoke/browser
+export PREFIX=/tmp/arena-w12-runtime
+export WORK=/tmp/arena-w12-smoke/browser
 mkdir -p "$WORK/chromium-libs" "$WORK/tmp"
 node -e 'const fs=require("fs"),zlib=require("zlib"),p=process.env; fs.writeFileSync(`${p.WORK}/al2023.tar`, zlib.brotliDecompressSync(fs.readFileSync(`${p.PREFIX}/node_modules/@sparticuz/chromium/bin/al2023.tar.br`)))'
 tar -xf "$WORK/al2023.tar" -C "$WORK/chromium-libs" --no-same-owner
