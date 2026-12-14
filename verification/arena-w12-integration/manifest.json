@@ -1,0 +1,543 @@
+{
+  "schemaVersion": "2026-12-13-w12-1",
+  "generatedAt": "2026-12-14T04:58:04Z",
+  "purpose": "Minimal W12-only integration package for Arena operational instructions; no 78-commit wholesale merge and no new PR.",
+  "repository": "FedorMilovanov/AuditRepo",
+  "repositoryOwner": "FedorMilovanov",
+  "ownerSource": "OWNER.md",
+  "branch": "arena/c13e3c10-auditrepo",
+  "branchStatus": "active",
+  "baseCommitFromBranchNote": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+  "actualMainHead": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+  "sourceHead": "0924bfe5bb3a3f8d41d3ad639447c4fe1bc1836e",
+  "w12BaseHead": "0924bfe5bb3a3f8d41d3ad639447c4fe1bc1836e",
+  "patch": {
+    "path": "verification/arena-w12-integration/W12_CHANGES.patch",
+    "relativeTo": "0924bfe5bb3a3f8d41d3ad639447c4fe1bc1836e",
+    "selfExcluded": true,
+    "selfExclusionReason": "A patch cannot reproducibly contain its own final bytes; applying the patch and copying this one artifact recreates the full W12 integration package.",
+    "containsOnlyAgreedNewChanges": true,
+    "contains78CommitHistory": false
+  },
+  "statusDimensions": {
+    "capabilityStatus": [
+      "VERIFIED",
+      "VERIFIED_SESSION_SPECIFIC",
+      "PARTIAL",
+      "BLOCKED",
+      "NOT_TESTED",
+      "UNSAFE"
+    ],
+    "workflowState": [
+      "PENDING",
+      "IN_PROGRESS",
+      "COMPLETE"
+    ],
+    "scope": [
+      "NOT_REQUIRED"
+    ],
+    "legacyTokenRule": "Preserve historical tokens; interpret contextually. NOT_REPRODUCIBLE is never automatically BLOCKED. PENDING in strict-reaudit point 08 is workflow state, not capability status.",
+    "canonicalSource": "references/ARENA_AGENT_MASTER_PROMPT.md §0.1"
+  },
+  "capabilityStatus": "PARTIAL",
+  "workflowState": "COMPLETE",
+  "workflowStateNote": "COMPLETE for the W12 documentation package after commit/push/readback; PR #608 handoff remains PENDING.",
+  "projectAcceptanceScope": "NOT_REQUIRED",
+  "openPrRecheck": {
+    "count": 19,
+    "pulls": [
+      {
+        "number": 759,
+        "title": "GB Atlas · Авраам W15 — выпуск W13, досье и проверка совместимости с MAX ATLAS",
+        "headRef": "astro/gb-atlas-avraam-w04",
+        "baseRef": "main",
+        "updatedAt": "2026-12-13T06:48:46Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759"
+      },
+      {
+        "number": 758,
+        "title": "docs(arena): introduce PROTOTYPE LOOP ORIGINAL as universal product development mode",
+        "headRef": "lane/prototype-loop-original-20261212",
+        "baseRef": "main",
+        "updatedAt": "2026-12-12T08:01:22Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/758"
+      },
+      {
+        "number": 757,
+        "title": "ce1a1eed: G09 Visual Loop addendum 4 — W453 fix head 63c03fcd re-verification (continuation of merged #748)",
+        "headRef": "arena/ce1a1eed-auditrepo",
+        "baseRef": "main",
+        "updatedAt": "2026-12-12T05:30:24Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/757"
+      },
+      {
+        "number": 747,
+        "title": "policy(audit): make matrix reconciliation optional and non-blocking",
+        "headRef": "lane/audit-notebook-advisory-20261210",
+        "baseRef": "main",
+        "updatedAt": "2026-12-12T07:58:21Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/747"
+      },
+      {
+        "number": 746,
+        "title": "docs(gb): reverify GENEALOGY and MAPS source evidence",
+        "headRef": "arena/0f6c1b22-auditrepo",
+        "baseRef": "main",
+        "updatedAt": "2026-12-12T02:34:58Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/746"
+      },
+      {
+        "number": 745,
+        "title": "research(g09): add reproducible Dagre vs d3-dag comparison",
+        "headRef": "arena/b9a71559-auditrepo",
+        "baseRef": "main",
+        "updatedAt": "2026-12-10T23:28:59Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/745"
+      },
+      {
+        "number": 744,
+        "title": "docs(research): deliver biblical atlas architecture notes",
+        "headRef": "arena/25e30f8e-auditrepo",
+        "baseRef": "main",
+        "updatedAt": "2026-12-12T05:26:13Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/744"
+      },
+      {
+        "number": 741,
+        "title": "G09 research package: coordinator-claim verification (15/15 MATCH), archive-blocker narrowing, gold candidates (VT API morph, mating-unit layout)",
+        "headRef": "arena/08a46aa2-auditrepo",
+        "baseRef": "main",
+        "updatedAt": "2026-12-12T03:04:01Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/741"
+      },
+      {
+        "number": 739,
+        "title": "incoming(arena-8533aa13): GB atlas waves 1–7 — archaeology, chronology reverify, G09 data map, gold, anchored-expansion lab (H1–H7)",
+        "headRef": "arena/8533aa13-auditrepo",
+        "baseRef": "main",
+        "updatedAt": "2026-12-12T05:32:36Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/739"
+      },
+      {
+        "number": 738,
+        "title": "docs(gb): atlas wave 1 — REF04/06/09, July geometry archaeology, W45 landed proof, gold research",
+        "headRef": "arena/bf3d809e-auditrepo",
+        "baseRef": "main",
+        "updatedAt": "2026-12-11T00:02:24Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/738"
+      },
+      {
+        "number": 737,
+        "title": "docs(gb): REF06/09 data-bridge verification and July L0/L1 geometry classification",
+        "headRef": "arena/084415e4-auditrepo",
+        "baseRef": "main",
+        "updatedAt": "2026-12-12T05:27:23Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/737"
+      },
+      {
+        "number": 736,
+        "title": "audit(gb): G09 genealogy atlas — layout model is the root, not the renderer",
+        "headRef": "arena/0d90a7bb-auditrepo",
+        "baseRef": "main",
+        "updatedAt": "2026-12-12T05:30:22Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/736"
+      },
+      {
+        "number": 734,
+        "title": "docs(gb): Spatial Atlas QUALITY FIRST — engine research and reuse plan",
+        "headRef": "docs/gb-spatial-atlas-quality-first-20261210",
+        "baseRef": "main",
+        "updatedAt": "2026-12-12T05:31:32Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/734"
+      },
+      {
+        "number": 613,
+        "title": "audit(gb-is-my-strength): wave 8 intake (slot 8)",
+        "headRef": "arena/d27f8683-auditrepo",
+        "baseRef": "main",
+        "updatedAt": "2026-12-10T07:39:01Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/613"
+      },
+      {
+        "number": 608,
+        "title": "audit(gb-is-my-strength): Факел-8 — источники и поверхности (2026-12-01)",
+        "headRef": "arena/731624f9-auditrepo",
+        "baseRef": "main",
+        "updatedAt": "2026-12-10T08:21:00Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/608"
+      },
+      {
+        "number": 545,
+        "title": "prototype(gb): Premium 3D Library V5 — source, cabinet, levels, real-browser evidence",
+        "headRef": "lane/gb-premium-3d-library-lab-20261108",
+        "baseRef": "main",
+        "updatedAt": "2026-12-09T05:29:33Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/545"
+      },
+      {
+        "number": 544,
+        "title": "docs(audit): distinguish development department from audit work queue",
+        "headRef": "lane/development-department-index-20261108",
+        "baseRef": "main",
+        "updatedAt": "2026-12-10T09:49:02Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/544"
+      },
+      {
+        "number": 543,
+        "title": "prototype(horeb): Moses from Nile to Horeb + 42-dossier archive (Draft)",
+        "headRef": "lane/horeb-3d-lab-20261108",
+        "baseRef": "main",
+        "updatedAt": "2026-12-09T05:29:35Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/543"
+      },
+      {
+        "number": 538,
+        "title": "prototype(gb): preserve Arena Names of God A/B original workspaces",
+        "headRef": "lane/imena-boga-arena-reference-20261107",
+        "baseRef": "main",
+        "updatedAt": "2026-12-10T08:57:08Z",
+        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/538"
+      }
+    ]
+  },
+  "changedFiles": [
+    {
+      "path": "references/ARENA_AGENT_MASTER_PROMPT.md",
+      "action": "modified",
+      "sourceGitBlobSha": "815716c03e408471bc95c574af68bead0d8d1d9e",
+      "sourceSha256": "e33c964335e65eed091b7c5011f7b3a487d1b778d44201c5faed49799798c0c4",
+      "openPrIntersections": [],
+      "owner": "unowned by open PRs"
+    },
+    {
+      "path": "references/ARENA_BROWSER_READINESS.md",
+      "action": "modified",
+      "sourceGitBlobSha": "f829bdf498435e96492dd4334c97fcd08318609d",
+      "sourceSha256": "eea6b6683dbd8f7d11dceec8acf3c70d751221f8ffbe4dd6f3010712c72dcced",
+      "openPrIntersections": [],
+      "owner": "unowned by open PRs"
+    },
+    {
+      "path": "references/ARENA_ENVIRONMENT_PASSPORT.md",
+      "action": "modified",
+      "sourceGitBlobSha": "9b69754fa733c55ed1d6dde1fe183b39eea1f447",
+      "sourceSha256": "9042abd8a0cd592b7f8a2b964aa2460403e9fa01fba3bd213f07b21a6714c32c",
+      "openPrIntersections": [],
+      "owner": "unowned by open PRs"
+    },
+    {
+      "path": "references/ARENA_MEDIA_AV.md",
+      "action": "modified",
+      "sourceGitBlobSha": "118d0246218ae15e3e4542adc5adcc5ee791871c",
+      "sourceSha256": "0182c41e011babbb046e943f3bfaae0837bdbf0db17b0a9ff0b3fd67ec24942e",
+      "openPrIntersections": [],
+      "owner": "unowned by open PRs"
+    },
+    {
+      "path": "references/ARENA_TOOLING_PROFILING.md",
+      "action": "modified",
+      "sourceGitBlobSha": "4e7a3de5fee4ff329fb9e5ad1b28f03814311ea9",
+      "sourceSha256": "3024c03746786ab9a2731ae046ac27ee9c72fae4b0424698ebc7ff72ce09029b",
+      "openPrIntersections": [],
+      "owner": "unowned by open PRs"
+    },
+    {
+      "path": "verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md",
+      "action": "modified",
+      "sourceGitBlobSha": "e31b8e3590e4a3dce0bff7d1c5e7a8dfdbfaf27d",
+      "sourceSha256": "3227e33d8ae78994fd2f64ea65363a295f4442b2e33b1259b50aa1673d7d90ef",
+      "openPrIntersections": [],
+      "owner": "unowned by open PRs"
+    },
+    {
+      "path": "verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md",
+      "action": "modified",
+      "sourceGitBlobSha": "373de4f812499b82d996b2d07d13fdf5bc735e94",
+      "sourceSha256": "9525a4cefbcbb43c951f2d06d8bc3f2800e9335c3fac155ba43cd37359304868",
+      "openPrIntersections": [],
+      "owner": "unowned by open PRs"
+    },
+    {
+      "path": "verification/arena-w12-integration/REPORT.md",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "openPrIntersections": [],
+      "owner": "unowned by open PRs"
+    },
+    {
+      "path": "verification/arena-w12-integration/W12_CHANGES.patch",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "openPrIntersections": [],
+      "owner": "unowned by open PRs"
+    },
+    {
+      "path": "verification/arena-w12-integration/check_links.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "openPrIntersections": [],
+      "owner": "unowned by open PRs"
+    },
+    {
+      "path": "verification/arena-w12-integration/manifest.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "openPrIntersections": [],
+      "owner": "unowned by open PRs"
+    }
+  ],
+  "excludedFiles": [
+    {
+      "path": "README.md",
+      "action": "modified",
+      "sourceGitBlobSha": "78893b7f8afbe36e396da4672e9339587bc55203",
+      "sourceSha256": "c73ddd6d1fff0d6884867c6b7b641a7ca57e82c44bf0a2519f3acb77b87119bd",
+      "openPrIntersections": [
+        544,
+        747
+      ],
+      "owner": "see open PR intersections",
+      "w12EditorialAction": "NONE",
+      "reason": "Owner/active-PR boundary; proposals only where applicable."
+    },
+    {
+      "path": "AUDITREPO_OPERATING_MODEL.md",
+      "action": "modified",
+      "sourceGitBlobSha": "e9df228aeeba2c62999d94dd58738e54ca1b3b6c",
+      "sourceSha256": "cf1d4d7fbcad9efc4b801099fec43c43383f13733fa2985ced556e343650aa95",
+      "openPrIntersections": [
+        747
+      ],
+      "owner": "see open PR intersections",
+      "w12EditorialAction": "NONE",
+      "reason": "Owner/active-PR boundary; proposals only where applicable."
+    },
+    {
+      "path": "references/ARENA_CORE_PROMPT.md",
+      "action": "modified",
+      "sourceGitBlobSha": "03c0eb0a7e73c18c69770074d2c818ff00502452",
+      "sourceSha256": "f328e88e5efd16e94722ed59c793b1c3306d1ea200b18003d5023f6a8534a506",
+      "openPrIntersections": [
+        758
+      ],
+      "owner": "see open PR intersections",
+      "w12EditorialAction": "NONE",
+      "reason": "Owner/active-PR boundary; proposals only where applicable."
+    },
+    {
+      "path": "references/CAPABILITY_MATRIX.md",
+      "action": "modified",
+      "sourceGitBlobSha": "00853f9e8b33275998c5374d30b177a59da8534c",
+      "sourceSha256": "b1584b8311bd1b596c4277a30166d270bedc511b66dc0d84838630b1ff9f98aa",
+      "openPrIntersections": [
+        608
+      ],
+      "owner": "see open PR intersections",
+      "w12EditorialAction": "NONE",
+      "reason": "Owner/active-PR boundary; proposals only where applicable."
+    },
+    {
+      "path": "references/ARENA_DOCUMENTS_PDF_OCR.md",
+      "action": "modified",
+      "sourceGitBlobSha": "1e2a33d7f9feb986285413e9de37219a49b78f0e",
+      "sourceSha256": "733b651191262df0d6b8ee46f2c450dfecd824059e85db5104f41f5f8bad188a",
+      "openPrIntersections": [
+        608
+      ],
+      "owner": "see open PR intersections",
+      "w12EditorialAction": "NONE",
+      "reason": "Owner/active-PR boundary; proposals only where applicable."
+    },
+    {
+      "path": "references/ARENA_HOST_TOOLS_NETWORK.md",
+      "action": "modified",
+      "sourceGitBlobSha": "7c64b6e132b5e63299e6cbf2029769acca5c19af",
+      "sourceSha256": "c26147fbc534857b48dbd5ee32cf43929f35dbd28040e5a01a14a576a533368d",
+      "openPrIntersections": [
+        608
+      ],
+      "owner": "see open PR intersections",
+      "w12EditorialAction": "NONE",
+      "reason": "Owner/active-PR boundary; proposals only where applicable."
+    },
+    {
+      "path": "references/ARENA_GIT_WORKFLOW.md",
+      "action": "modified",
+      "sourceGitBlobSha": "85eeeb0245da332221f306d1921ae49052b3c614",
+      "sourceSha256": "f379d4fea509c72a3069bf22548908d5d014fbb1dea1ef3e773aa9f3ef92f95f",
+      "openPrIntersections": [
+        608
+      ],
+      "owner": "see open PR intersections",
+      "w12EditorialAction": "NONE",
+      "reason": "Owner/active-PR boundary; proposals only where applicable."
+    },
+    {
+      "path": "references/ARENA_COLLABORATIVE_WORKFLOW.md",
+      "action": "modified",
+      "sourceGitBlobSha": "ab9ceeb3647a239bf2b1d3cb2e6e0666ffb024b6",
+      "sourceSha256": "7cd2960e84b63846fc6322a39b161ff3edecafc39e515b602da6c2ccb6becdab",
+      "openPrIntersections": [
+        608
+      ],
+      "owner": "see open PR intersections",
+      "w12EditorialAction": "NONE",
+      "reason": "Owner/active-PR boundary; proposals only where applicable."
+    },
+    {
+      "path": "scripts/validate_audit_repo.py",
+      "action": "modified",
+      "sourceGitBlobSha": "c0ff6d7ff15a0c538ea7f8e849d1f54e745d80ce",
+      "sourceSha256": "9aeae80be92adaa40dc898e601960326ed3f4d115d08a9399cdf28d523955ad7",
+      "openPrIntersections": [
+        747
+      ],
+      "owner": "see open PR intersections",
+      "w12EditorialAction": "NONE",
+      "reason": "Owner/active-PR boundary; proposals only where applicable."
+    },
+    {
+      "path": "scripts/validate_audit_repo_regression_test.py",
+      "action": "modified",
+      "sourceGitBlobSha": "25f8899b9860f8efc64f0853c25369f7755799f3",
+      "sourceSha256": "d026fcaf832feed95d5bce19485c907cdb0f3b9093f62a60d159688af7291637",
+      "openPrIntersections": [
+        747
+      ],
+      "owner": "see open PR intersections",
+      "w12EditorialAction": "NONE",
+      "reason": "Owner/active-PR boundary; proposals only where applicable."
+    },
+    {
+      "path": ".github/workflows/auditrepo-deep-audit.yml",
+      "action": "modified",
+      "sourceGitBlobSha": "49eea766f718e7b5f07904402b990aab7d1fab0f",
+      "sourceSha256": "7cab1c0800699aaa71c0b8943b2b63194e13d0922eb235414a953d66517725d8",
+      "openPrIntersections": [
+        747
+      ],
+      "owner": "see open PR intersections",
+      "w12EditorialAction": "NONE",
+      "reason": "Owner/active-PR boundary; proposals only where applicable."
+    },
+    {
+      "path": ".github/workflows/auditrepo-validate.yml",
+      "action": "modified",
+      "sourceGitBlobSha": "86fd365bcedca4beca86d3f47d91fa8374aa181a",
+      "sourceSha256": "c402b406d3b4685bd6e04b93e304663c0fc805fbeca5ed6037d16c0f7823bcb2",
+      "openPrIntersections": [
+        545,
+        747
+      ],
+      "owner": "see open PR intersections",
+      "w12EditorialAction": "NONE",
+      "reason": "Owner/active-PR boundary; proposals only where applicable."
+    }
+  ],
+  "pr608Handoff": {
+    "targetPr": 608,
+    "integrator": "PR #608 integrator / repository owner",
+    "workflowState": "PENDING",
+    "delivery": "gh pr comment 608 after W12 commit push; no W12 edit to PR #608 files",
+    "instruction": "Apply the proposals below only after integrator review. A non-conflicting hunk is still owned by PR #608 and was not treated as free.",
+    "proposals": [
+      {
+        "file": "references/CAPABILITY_MATRIX.md",
+        "ownerPr": 608,
+        "workflowState": "PENDING",
+        "proposedInsertion": "After the existing status-vocabulary line, add: \"W12 status dimensions: capability status = VERIFIED / VERIFIED_SESSION_SPECIFIC / PARTIAL / BLOCKED / NOT_TESTED / UNSAFE; workflow state = PENDING / IN_PROGRESS / COMPLETE; scope = NOT_REQUIRED. Historical rows are not rewritten. NOT_REPRODUCIBLE is interpreted contextually, never automatically BLOCKED; strict-reaudit PENDING is workflow state. See ARENA_AGENT_MASTER_PROMPT.md §0.1 and verification/arena-w12-integration/manifest.json.\"",
+        "reason": "Reconcile old and W11+ status systems without silently rewriting historical evidence."
+      },
+      {
+        "file": "references/ARENA_DOCUMENTS_PDF_OCR.md",
+        "ownerPr": 608,
+        "workflowState": "PENDING",
+        "proposedInsertion": "Add a W12 task-routing section: conditions for PDF/DOCX/XLSX/PPTX/OCR, profiles `documents ocr` by reference only, one task-relevant smoke, connector text ≠ raw local PDF, clean synthetic OCR limit, and a pointer to RUNTIME_MANAGER.md as the single restore-command source. Do not copy restore commands.",
+        "reason": "Turn W11+ document receipts into a practical future-MAX recipe while preserving PR #608 ownership."
+      },
+      {
+        "file": "references/ARENA_HOST_TOOLS_NETWORK.md",
+        "ownerPr": 608,
+        "workflowState": "PENDING",
+        "proposedInsertion": "Add a W12 navigation subsection for `gh api` / CI metadata and a separate Deep Audit MAIN analysis: run 49150321359 at d2f77cb failed in repository-history-forensic, preflight/validate/matrix-evidence-coverage passed, Node 20 deprecation warning + exit code 1, artifact sizes known, raw logs/artifact bytes BLOCKED. State explicitly that this is not W11+ validation or WebKit certification.",
+        "reason": "Keep CI/network evidence separate from capability readiness; no new workflow or raw-log claim."
+      },
+      {
+        "file": "references/ARENA_GIT_WORKFLOW.md",
+        "ownerPr": 608,
+        "workflowState": "PENDING",
+        "proposedInsertion": "Add a short W12 reproducibility note: `W12_CHANGES.patch` is generated against exact HEAD 0924bfe, excludes itself, contains only agreed W12 files, and must be applied by the integrator after ownership/PR intersection review; no 78-commit wholesale merge.",
+        "reason": "Make the minimal integration package discoverable without editing PR #608 files from W12."
+      },
+      {
+        "file": "references/ARENA_COLLABORATIVE_WORKFLOW.md",
+        "ownerPr": 608,
+        "workflowState": "PENDING",
+        "proposedInsertion": "Add one sentence pointing to Guide §0.1 status dimensions and §5.2 task routing: use only the needed module/profile, no full inventory before every task, no repeated completed research.",
+        "reason": "Align coordination language with the corrected three-dimensional vocabulary."
+      }
+    ]
+  },
+  "deepAuditMain": {
+    "runId": 49150321359,
+    "workflowName": "AuditRepo Deep Audit",
+    "headBranch": "main",
+    "headSha": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+    "conclusion": "failure",
+    "createdAt": "2026-12-13T19:00:01Z",
+    "updatedAt": "2026-12-13T19:02:46Z",
+    "checkRuns": [
+      {
+        "name": "repository-history-forensic",
+        "conclusion": "failure"
+      },
+      {
+        "name": "matrix-evidence-coverage",
+        "conclusion": "success"
+      },
+      {
+        "name": "preflight",
+        "conclusion": "success"
+      },
+      {
+        "name": "validate",
+        "conclusion": "success"
+      }
+    ],
+    "annotations": [
+      "Node.js 20 deprecation warning for actions/setup-node forced to Node.js 24",
+      "Process completed with exit code 1"
+    ],
+    "artifactSizes": {
+      "auditrepo-history-forensic-49150321359": 47346,
+      "deep-matrix-coverage-49150321359": 3597769
+    },
+    "rawLogAndArtifactBytes": "BLOCKED",
+    "separateInterpretation": "CI failure at actual MAIN is a repository-history-forensic event, not W11+ capability validation, not independent WebKit certification, and not whole-environment readiness. No new workflow/run was created.",
+    "evidence": "verification/arena-capability-expansion-2026-12-13/results/ci-evidence.json"
+  },
+  "validationCommands": [
+    "python3 verification/arena-w12-integration/check_links.py",
+    "git diff --check 0924bfe..HEAD -- . ':(exclude)verification/arena-w12-integration/W12_CHANGES.patch'",
+    "python3 -m json.tool verification/arena-w12-integration/manifest.json >/dev/null",
+    "sha256sum tools/arena-runtime-manager/runtime-catalog.json",
+    "git apply --check /home/user/AuditRepo/verification/arena-w12-integration/W12_CHANGES.patch   # from a clean worktree at 0924bfe",
+    "python3 scripts/validate_audit_repo.py   # expected pre-existing branch failure: tools/ not in ALLOWED_ROOT_DIRS; PR #747 owns validator",
+    "gh api repos/FedorMilovanov/AuditRepo/pulls?state=open&per_page=100",
+    "git ls-remote origin main arena/c13e3c10-auditrepo"
+  ],
+  "finalLimitations": [
+    "General Arena readiness remains PARTIAL; dated receipts are not a platform guarantee.",
+    "Strict WebKit re-audit remains 8 PASS / 1 PARTIAL / 1 PENDING; point 05 PARTIAL, point 08 workflow PENDING. No independent WebKit certification and no whole-environment readiness claim.",
+    "Official Playwright Firefox r1572/159.0 BLOCKED; Python C extension BLOCKED; Rust/Go NOT_TESTED; raw CI log/artifact bytes BLOCKED; GPU/device/headful/full accessibility NOT_TESTED.",
+    "CORE, README, Operating Model, validator, workflows and all five PR #608 files were not edited by W12. Existing W11+ README change intersects PR #747/#544 and is left untouched for their integrator.",
+    "PR #608 proposals are PENDING handoff, not applied changes.",
+    "Current branch already contains tools/ from W11+; scripts/validate_audit_repo.py fails on that pre-existing root directory. W12 did not change the validator or add a CI workflow.",
+    "Google Drive is connected but off in this conversation; no connector was used.",
+    "W12_CHANGES.patch excludes itself and contains no 78-commit branch history; no new PR was created."
+  ]
+}

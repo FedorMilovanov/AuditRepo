@@ -133,3 +133,40 @@ Rules: never call `extractall()` on untrusted input unchecked. Check for `tarfil
 Every "VERIFIED" above is against this dated session and its installed versions. When instances recreate, `/tmp` and caches have been wiped and the proxy CA rotated in observed cases — **this may not hold for every recreation**; treat file availability, caches and certificate identity as changeable and re-check them. Re-verify the specific recipe before relying on it. Synthetic fixtures prove the mechanism, not fitness for arbitrary user data, scale, concurrency or cross-version behavior. Where an agent cannot verify, it must say so — see the evidence states in the master prompt.
 
 *Keep this module session-accurate: append dated observations; do not overwrite earlier ones.*
+
+
+## 7. W12 routing — native builds, execution surfaces and hard limits
+
+This section does **not** repeat restore commands. Use [RUNTIME_MANAGER.md](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md) as the single canonical restore point when a profile is genuinely needed; use the existing zero-install recipes above otherwise.
+
+| Task | Execution surface | Profile need | Status / limit |
+|---|---|---|---|
+| cProfile, tracemalloc, `node --cpu-prof`, SQLite, process/memory inspection | existing Python/Node stdlib | no restore | ready recipe; no capability claim beyond this session |
+| Plain C/C++ compile and run | existing `gcc`/`g++` | no restore | `VERIFIED_SESSION_SPECIFIC` in W11+ receipt |
+| Node-API addon, WASM instantiation, Node headers | isolated `node-runtime` prefix | `node-runtime` | `VERIFIED_SESSION_SPECIFIC` in W11+ receipt |
+| Python C extension | system Python headers | no supported profile | `BLOCKED`: `Python.h` absent; do not fabricate a system install |
+| Rust / Go toolchains | none established | not cataloged | `NOT_TESTED` |
+
+### Task-specific smoke (plain C and empty WASM)
+
+Use the same owned prefix/work directory convention as the canonical restore point; no restore command is repeated here:
+
+```bash
+PREFIX=/tmp/arena-w12-runtime
+WORK=/tmp/arena-w12-smoke/native
+mkdir -p "$WORK"
+printf 'int main(void){return 0;}\n' > "$WORK/smoke.c"
+gcc -O2 -o "$WORK/smoke" "$WORK/smoke.c" && "$WORK/smoke"
+node -e 'const bytes=new Uint8Array([0,97,115,109,1,0,0,0]); const m=new WebAssembly.Module(bytes); const i=new WebAssembly.Instance(m); console.log(JSON.stringify({ok:true,capabilityStatus:"VERIFIED_SESSION_SPECIFIC",workflowState:"COMPLETE",wasm:!!i}));' | tee "$WORK/native-task-smoke.json"
+```
+
+For Node-API work, restore only the `node-runtime` profile at the canonical point and compile against the exact restored headers; the W11+ `native_build_test.py` receipt is a research harness, not a substitute for a task-specific addon smoke.
+
+### Boundaries that must not be collapsed
+
+- **External isolation ≠ internal browser sandbox.** Bundled `bwrap 0.8.0` / `unshare -Urpf` provide whole-command OS namespace containment with `--share-net`, `Seccomp=0`, `CapEff=0`, `NoNewPrivs=1`; they are not WebKit's own process sandbox. See [ARENA_BROWSER_READINESS.md](ARENA_BROWSER_READINESS.md) §13.
+- **Software rendering ≠ GPU.** WPE/Mesa surfaceless and `LIBGL_ALWAYS_SOFTWARE=1` prove CPU rendering. No `/dev/dri`, NVIDIA, DISPLAY/WAYLAND or Xvfb was observed; GPU offload and real-device coverage are `NOT_TESTED`.
+- **API presence ≠ physical device.** A WebGPU adapter result, `mediaDevices` object or connector schema is an interface observation, not camera/GPU/device availability.
+- **Session resets and `/tmp`.** Workspace files are the planning persistence boundary; `/tmp`, caches, credentials and processes may vanish. Recheck only the capabilities this task needs after reset/compaction; do not repeat the whole W11+ audit.
+- **No bypass.** Do not disable TLS, alter system trust stores, use `LD_PRELOAD`, install system-wide, add project dependencies for a local tool, or route around network/platform restrictions. If incomplete, record the exact blocker, workflow state (`PENDING` / `IN_PROGRESS`), capability status, evidence path and minimum owner action.
+- W11+ observed 2 vCPU, cgroup `memory.max=3997061120`, 21G disk / 14G available. Recheck `nproc`, `free -h`, `df -h . /tmp` and `memory.max` per session; one heavy job at a time.

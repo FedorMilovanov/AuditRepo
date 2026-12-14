@@ -48,3 +48,42 @@ All results are synthetic fixtures in temp directories on one 2026-12-01 instanc
 - Verified: 12-frame PNG sequence → H.264; 80×46 scale; frame extraction; H.264/H.265/AV1/VP9/VP8 encode + ffprobe + decode; AAC/MP3/FLAC/Opus/Vorbis/PCM audio round trips; 44.1→48 kHz resampling; A/V mux with both streams; spectrum/waveform PNGs; 4000×3000 PNG/JPEG/WebP/TIFF/AVIF round trips.
 - `espeak-ng` WASM produced IPA phonemes and a 70,208-byte RIFF WAV; ffprobe reported `pcm_s16le`, 22050 Hz, mono, 1.591 s. See [`node-stack.json`](../verification/arena-capability-expansion-2026-12-13/results/node-stack.json) and [`durable-artifacts.json`](../verification/arena-capability-expansion-2026-12-13/results/durable-artifacts.json).
 - Limits: synthetic fixtures only; static software encoders; no GPU codec offload, real microphone/camera capture, real-device playback, speech recognition, arbitrary web media or browser media compatibility claim.
+
+
+## 7. W12 ready recipe — task routing, smoke and limits
+
+This section assumes the `media` profile has already been prepared through the single canonical restore point, [RUNTIME_MANAGER.md](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md). It deliberately does **not** repeat restore commands. Use it for a real media task only: transcode/probe, image format conversion, audio round trip, waveform/spectrum or A/V mux inspection.
+
+| Task | Use when | Do not claim |
+|---|---|---|
+| FFmpeg encode/decode, ffprobe stream facts | an owned fixture needs a real codec operation and independent probe | GPU offload, capture-device input, real playback or arbitrary user-media quality |
+| Images PNG/JPEG/WebP/TIFF/AVIF | Pillow/FFmpeg round trip is the required artifact | visual parity, licensing clearance or large-scale throughput |
+| Audio/TTS WAV, resampling, mux | espeak-ng/FFmpeg output needs a task-relevant decode/probe | speech recognition, microphone capture or browser media compatibility |
+
+### Task-specific smoke (one-second H.264 + ffprobe assertion)
+
+Use the same owned prefix selected in the canonical restore point. This is one bounded real operation, not the 40/40 research matrix:
+
+```bash
+PREFIX=/tmp/arena-w12-runtime
+WORK=/tmp/arena-w12-smoke/media
+mkdir -p "$WORK"
+"$PREFIX/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
+  -hide_banner -loglevel error \
+  -f lavfi -i testsrc=duration=1:size=80x46:rate=12 \
+  -c:v libx264 -pix_fmt yuv420p "$WORK/one-second.mp4"
+"$PREFIX/node_modules/@ffprobe-installer/linux-x64/ffprobe" \
+  -v error -select_streams v:0 \
+  -show_entries stream=codec_name,width,height \
+  -of json "$WORK/one-second.mp4" > "$WORK/media-task-smoke.json"
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); s=d["streams"][0]; assert s["codec_name"]=="h264" and s["width"]==80 and s["height"]==46, s; print(json.dumps({"ok":True,"capabilityStatus":"VERIFIED_SESSION_SPECIFIC","workflowState":"COMPLETE","stream":s}))' "$WORK/media-task-smoke.json" | tee "$WORK/media-task-smoke.assertion.json"
+```
+
+Save the small MP4/JSON receipt in the task's evidence directory when evidence must persist; `/tmp` is not durable. Exact pinned versions and SHA-256 provenance are in the canonical restore point, not copied here.
+
+### Boundaries
+
+- W11+ `media_stack_test.py` (40/40) and the generated fixture artifacts are **dated research harnesses/receipts**, not routine acceptance. Use one task-relevant operation above, then process the real owned fixture.
+- Verified in W11+: H.264/H.265/AV1/VP9/VP8, AAC/MP3/FLAC/Opus/Vorbis/PCM, 44.1→48 kHz resampling, spectrum/waveform, 4000×3000 image round trips. All were software codecs on synthetic fixtures.
+- Still `NOT_TESTED`: GPU codec offload, real camera/microphone capture, real-device playback, speech recognition, arbitrary web media and browser compatibility. Connector text/bytes are not a substitute for local processing.
+- Recheck RAM/CPU/disk before a heavy batch; one heavy job at a time. Do not bypass network, TLS, system or platform restrictions. If the task cannot finish, hand off the exact blocker, workflow state, evidence path and remaining work.

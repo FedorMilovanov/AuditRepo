@@ -11,27 +11,57 @@ The Runtime Manager is a small, evidence-first restore and smoke layer. It is **
 - [`results/final-validation.json`](results/final-validation.json): internal consistency validation of all JSON receipts and status vocabulary.
 - All JSON/Markdown receipts in this verification directory are Git-tracked. The `/tmp` runtime prefixes and `/home/user/arena-webkit-clean3` are **reconstructible session state**, not durable storage.
 
-## What is reconstructible
+## Canonical W12 restore point
 
-`restore` installs pinned npm/PyPI artifacts into an owned prefix with `--ignore-scripts`, a private `TMPDIR`, and SHA-verified downloads. It never uses sudo, apt, a blocked CDN, a new Actions workflow, or a browser installer download. A fresh session must rerun `restore`, `detect`, and the needed smoke tests.
+`restore` installs pinned npm/PyPI artifacts into an owned prefix with `--ignore-scripts`, a private `TMPDIR`, and SHA-verified downloads. It never uses sudo, apt, a blocked CDN, a new Actions workflow, or a browser installer download. A fresh session reruns restore **only for the profiles the assigned task needs**; `detect` runs only after reset/compaction or when environment facts are material. The full `smoke` command is a research harness, not a task-specific smoke test.
+
+### Working recipe — exact command
 
 ```bash
+# 1. Set PROFILES from the exact task table below; do not restore all profiles by default.
+PROFILES="media"
+PREFIX=/tmp/arena-w12-runtime
 python3 tools/arena-runtime-manager/arena_runtime_manager.py \
-  restore --profiles media documents ocr node-runtime \
-  --prefix /tmp/arena-w11-runtime
+  restore --profiles $PROFILES --prefix "$PREFIX"
 
+# 2. Only when environment facts are needed after reset/compaction:
 python3 tools/arena-runtime-manager/arena_runtime_manager.py \
-  detect --prefix /tmp/arena-w11-runtime
-
-python3 tools/arena-runtime-manager/arena_runtime_manager.py \
-  smoke --prefix /tmp/arena-w11-runtime \
-  --results-dir verification/arena-capability-expansion-2026-12-13/results \
-  --work /tmp/arena-w11-runtime-smoke
+  detect --prefix "$PREFIX"
 ```
 
-Additional subcommands:
+Copy the exact `PROFILES` assignment from this table into the command above. Use one task-relevant smoke test from the named module, not the full W11+ matrix:
+
+| Future MAX task | Exact `PROFILES` assignment | Ready working recipe / task-specific smoke | Hard limits |
+|---|---|---|---|
+| Source-only work, host tools, GitHub API/CI, zero-install profiling, plain C/C++ | no restore; `Scope: NOT_REQUIRED` | existing tool + module recipe | no Runtime Manager call needed |
+| Chromium UI, screenshots, `ariaSnapshot()`, regression | `PROFILES="chromium"` | [ARENA_BROWSER_READINESS.md](../../references/ARENA_BROWSER_READINESS.md) §13 | no WebKit/Firefox/GPU/device claim |
+| WebKit-specific contract | `PROFILES="webkit"` | [ARENA_WEBKIT_UNIFIED_INSTRUCTION.md](../../references/ARENA_WEBKIT_UNIFIED_INSTRUCTION.md) + browser module | point 05 `PARTIAL`; point 08 workflow `PENDING`; clean3 is reconstructible |
+| FFmpeg/codecs, audio, images | `PROFILES="media"` | [ARENA_MEDIA_AV.md](../../references/ARENA_MEDIA_AV.md) §7 | software codecs, synthetic fixtures, no capture/playback claim |
+| PDF/DOCX/XLSX/PPTX/OCR | `PROFILES="documents ocr"` | [ARENA_DOCUMENTS_PDF_OCR.md](../../references/ARENA_DOCUMENTS_PDF_OCR.md) §8, subject to PR #608 handoff | connector text ≠ local raw PDF; OCR fixture only |
+| Node/WASM/Node-API | `PROFILES="node-runtime"` | [ARENA_TOOLING_PROFILING.md](../../references/ARENA_TOOLING_PROFILING.md) §7 | Python C extension `BLOCKED`; Rust/Go `NOT_TESTED` |
+| Full W11+ local stack reproduction | `PROFILES="media documents ocr node-runtime"` | research reproduction only; run all five harnesses | not a routine task profile; ~4 GB cgroup, one heavy job |
+
+Do not copy these restore commands into profile modules or mission prompts. Modules own applicability, task-specific smoke and limits; this file owns restoration.
+
+### Provenance lock — exact versions / SHA-256
+
+- Catalog version `2026-12-13-w11-1`, 28 artifacts. Catalog SHA-256 `9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a`. Verify before restore with `sha256sum tools/arena-runtime-manager/runtime-catalog.json` and compare to that exact value.
+- Every artifact has an exact version, approved source URL, `expectedSha256` and `expectedSize` in [`runtime-catalog.json`](../../tools/arena-runtime-manager/runtime-catalog.json). Do not hand-copy per-artifact hashes into modules. Exact profile versions: `chromium` = `@sparticuz/chromium@153.0.0` + `playwright@1.64.1`; `media` = `@ffmpeg-installer/linux-x64@4.1.0`, `@ffprobe-installer/linux-x64@5.2.0`, `imageio-ffmpeg@0.6.0`, `pillow@11.3.0`, `espeak-ng@1.0.2`; `node-runtime` = `node-linux-x64@22.22.3`; `ocr` = `tesseract.js@5.1.1` + `@tesseract.js-data/eng@1.0.0`; `documents` = 13 exact pins in the catalog.
+- Special WebKit material is not a registry artifact: official ZIP r2388 / 27.2 SHA-256 `b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba`, 106,290,873 bytes, recovered from 19 immutable `api.github.com` blobs. `/home/user/arena-webkit-clean3`, its launcher and bundled `bwrap 0.8.0` are reconstructible session state, not durable binaries.
+- Approved install hosts: `registry.npmjs.org`, `pypi.org`, `files.pythonhosted.org`, `api.github.com`, `codeload.github.com`; `github.com` metadata/redirect only. Blocked CDN/OCI/apt/release-asset hosts are in [`SOURCE_AVAILABILITY.md`](SOURCE_AVAILABILITY.md); no redirect outside the allowlist is followed.
+- Resource preflight before a heavy restore: `nproc`, `free -h`, `df -h . /tmp`, `ulimit -Sn`, and the cgroup-v2 `memory.max` path from [`results/environment.json`](results/environment.json). W11+ observed 2 vCPU, `memory.max=3997061120`, 21G disk / 14G available; recheck per session. Restore uses a 1200 s per-command timeout; one heavy job at a time. Blocked hosts fail fast; never bypass network, TLS, system or platform restrictions.
+
+### Research harnesses — separate from working recipes
+
+These reproduce dated W11+ evidence. They are **not** routine task acceptance and must not be invoked after a partial restore expecting a generic PASS:
 
 ```bash
+# Full W11+ aggregate smoke; only when every required profile and harness is available.
+python3 tools/arena-runtime-manager/arena_runtime_manager.py \
+  smoke --prefix /tmp/arena-w12-runtime \
+  --results-dir /tmp/arena-w12-smoke/results \
+  --work /tmp/arena-w12-smoke/work
+
 # Re-probe permitted/blocked sources and regenerate the availability table.
 python3 tools/arena-runtime-manager/arena_runtime_manager.py sources
 
@@ -45,6 +75,13 @@ python3 tools/arena-runtime-manager/arena_runtime_manager.py durable-check --ref
 python3 tools/arena-runtime-manager/arena_runtime_manager.py report
 ```
 
+| Research script / command | Purpose | Classification |
+|---|---|---|
+| `smoke` + `browser_capability_test.cjs`, `media_stack_test.py`, `document_stack_test.py`, `node_stack_test.cjs`, `native_build_test.py` | reproduce the 2026-12-13 W11+ receipt matrix | dated evidence harness; aggregate `PARTIAL` |
+| `sources`, `source_probe.py` | 42 approved/blocked host probes | dated source table, not current egress proof |
+| `ci-evidence`, `ci_evidence.py` | read-only run/check/annotation/artifact-size recovery | metadata only; raw log/artifact bytes `BLOCKED` |
+| `durable-check`, `build_catalog.py`, `report` | catalog provenance and report regeneration | reproducible research artifact; no new CI/workflow |
+
 ## Profiles
 
 | Profile | Purpose | Status |
@@ -56,7 +93,7 @@ python3 tools/arena-runtime-manager/arena_runtime_manager.py report
 
 ## Evidence rules
 
-- Status vocabulary: `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE`. A zero exit code alone is not a generic PASS; the aggregate smoke status reflects the strictest per-operation receipt.
+- Status dimensions follow [ARENA_AGENT_MASTER_PROMPT.md](../../references/ARENA_AGENT_MASTER_PROMPT.md) §0.1: capability status, workflow state and scope are separate. W11+ receipts use the capability-status values `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE`; historical `PENDING` in strict-reaudit point 08 is a workflow state, not a capability status. A zero exit code alone is not a generic PASS; the aggregate smoke status reflects the strictest per-operation receipt.
 - Every nontrivial claim records command, version, output, observed/inferred distinction, and coverage not established.
 - No software Mesa/headless result is reported as GPU or real-device coverage. No real-device, headful, mobile, accessibility, or print coverage was established.
 - External `bwrap` is whole-command OS containment with `--share-net` and `Seccomp=0`; it is **not** WebKit's internal sandbox.
@@ -72,3 +109,4 @@ python3 tools/arena-runtime-manager/arena_runtime_manager.py report
 - Native / compute: [`results/native-build.json`](results/native-build.json).
 - CI: [`results/ci-evidence.json`](results/ci-evidence.json).
 - WebKit sandbox source and rebuild estimate: [`results/webkit-sandbox-source.json`](results/webkit-sandbox-source.json), [`WEBKIT_REBUILD_ESTIMATE.md`](WEBKIT_REBUILD_ESTIMATE.md).
+- W12 integration package and PR #608 handoff: [`manifest.json`](../arena-w12-integration/manifest.json), [`REPORT.md`](../arena-w12-integration/REPORT.md).

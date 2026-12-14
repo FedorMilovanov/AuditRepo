@@ -302,3 +302,66 @@ Use `references/ARENA_WEBKIT_UNIFIED_INSTRUCTION.md` as the single instruction f
 - [`browser-firefox.json`](../verification/arena-capability-expansion-2026-12-13/results/browser-firefox.json): official Playwright Firefox `BLOCKED` (CDN outside approved egress); vanilla `firefox-binary@60.7.0` lacks Juggler and fails with missing GTK3/`libdbus-glib-1.so.2`/`libXt.so.6`.
 - All engines used one synthetic local HTML fixture with zero external requests. No unchanged project browser contract was rerun in this W11+ matrix; the earlier strict re-audit contract evidence remains the baseline.
 - Coverage not established: real devices, headful browsers, GPU offload, mobile emulation, accessibility, print/PDF parity, arbitrary web content. See [`CAPABILITY_REPORT.md`](../verification/arena-capability-expansion-2026-12-13/CAPABILITY_REPORT.md).
+
+
+## 13. W12 ready recipe — task routing, smoke and limits
+
+This section assumes the `chromium` profile has already been prepared through the single canonical restore point, [RUNTIME_MANAGER.md](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md). It deliberately does **not** repeat restore commands. Use this path only for a task that actually needs rendered/interactive browser evidence; source-only work needs no browser.
+
+| Task | Use when | Do not claim |
+|---|---|---|
+| UI analysis, screenshots, layout regression | local/authorized HTML needs rendered viewport, interaction, console/network findings or equivalent-state screenshots | WebKit, Firefox, real device, headful, GPU or arbitrary-web coverage |
+| Accessibility-tree inspection | `ariaSnapshot()` on the current DOM is the required API-level tree | screen-reader audit, WCAG compliance or full accessibility certification |
+| WebKit-specific contract | task explicitly names WebKit; follow [ARENA_WEBKIT_UNIFIED_INSTRUCTION.md](ARENA_WEBKIT_UNIFIED_INSTRUCTION.md) | whole-environment readiness; point 05 `PARTIAL`, point 08 workflow `PENDING` |
+| Firefox | not available as original Playwright Firefox r1572/159.0: `BLOCKED` | vanilla `firefox-binary@60.7.0` as a substitute; it lacks Juggler and host libraries |
+
+### Task-specific smoke (Chromium)
+
+Use the same owned prefix selected in the canonical restore point. The command extracts the pinned AL2023 libraries from the restored `@sparticuz/chromium` package, launches with safe args only, asserts the exact version, renders one local fixture and saves a machine-readable receipt plus screenshot:
+
+```bash
+PREFIX=/tmp/arena-w12-runtime
+WORK=/tmp/arena-w12-smoke/browser
+mkdir -p "$WORK/chromium-libs" "$WORK/tmp"
+node -e 'const fs=require("fs"),zlib=require("zlib"),p=process.env; fs.writeFileSync(`${p.WORK}/al2023.tar`, zlib.brotliDecompressSync(fs.readFileSync(`${p.PREFIX}/node_modules/@sparticuz/chromium/bin/al2023.tar.br`)))'
+tar -xf "$WORK/al2023.tar" -C "$WORK/chromium-libs" --no-same-owner
+NODE_PATH="$PREFIX/node_modules" TMPDIR="$WORK/tmp" \
+LD_LIBRARY_PATH="$WORK/chromium-libs/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+node -e '
+const fs = require("fs");
+const { chromium } = require("playwright");
+const mod = require("@sparticuz/chromium");
+const Chromium = mod.default || mod;
+(async () => {
+  const browser = await chromium.launch({
+    executablePath: await Chromium.executablePath(),
+    headless: true,
+    args: ["--no-sandbox", "--disable-dev-shm-usage"]
+  });
+  try {
+    const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
+    await page.setContent("<!doctype html><title>W12 smoke</title><main id=ok>browser ready</main>");
+    const title = await page.title();
+    const text = await page.locator("#ok").textContent();
+    const screenshot = process.env.WORK + "/browser-task-smoke.png";
+    await page.screenshot({ path: screenshot });
+    const browserVersion = browser.version();
+    if (browserVersion !== "153.0.8010.0" || title !== "W12 smoke" || text !== "browser ready") {
+      throw new Error("Chromium task smoke assertion failed");
+    }
+    const receipt = { ok: true, capabilityStatus: "VERIFIED_SESSION_SPECIFIC", workflowState: "COMPLETE", browserVersion, title, text, screenshot };
+    fs.writeFileSync(process.env.WORK + "/browser-task-smoke.json", JSON.stringify(receipt, null, 2) + "\n");
+    console.log(JSON.stringify(receipt));
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exit(1); });
+'
+```
+
+For accessibility-tree work, add `await page.locator("body").ariaSnapshot()` to this smoke and save the snapshot with the receipt; that proves the API works, not screen-reader behavior. For regression work, capture equivalent viewport/route/state/scroll screenshots in the task's evidence directory. Keep generated screenshots out of Git unless the task explicitly requires committed evidence.
+
+### Boundaries
+
+- W11+ `browser_capability_test.cjs` and the 10/10 Chromium/WebKit matrix are **dated research harnesses**, not this task-specific smoke. Do not run the full matrix after restoring only one profile and do not report its aggregate `PARTIAL` as a generic PASS.
+- External `bwrap` is whole-command OS containment with `--share-net` and `Seccomp=0`; it is **not** WebKit's internal browser sandbox. Software Mesa/surfaceless WPE is not GPU acceleration; an API such as WebGPU or `mediaDevices` is not a physical device.
+- No `/dev/dri`, NVIDIA, DISPLAY/WAYLAND or Xvfb was observed in the W11+ passport. Headful, mobile, real-device, GPU-offload, print/PDF-parity and full accessibility coverage remain `NOT_TESTED`.
+- The finalized strict WebKit re-audit is a separate independent-certification package: `PARTIAL — 8 PASS, 1 PARTIAL, 1 PENDING`. Point 05 remains `PARTIAL`; point 08 remains workflow `PENDING`. Never present it as whole-environment readiness.

@@ -1,0 +1,1159 @@
+diff --git a/references/ARENA_AGENT_MASTER_PROMPT.md b/references/ARENA_AGENT_MASTER_PROMPT.md
+index 815716c..d097be6 100644
+--- a/references/ARENA_AGENT_MASTER_PROMPT.md
++++ b/references/ARENA_AGENT_MASTER_PROMPT.md
+@@ -3,7 +3,7 @@
+ **Purpose:** reference-only environment/capability module used when the universal [ARENA_CORE_PROMPT.md](ARENA_CORE_PROMPT.md) identifies a material need for capability discovery or safe enablement. This is not a second copy-ready prompt; never send it instead of or alongside the core as a separate role prompt.
+ **Scope:** capability discovery, safe enablement, execution-surface selection and evidence. It does not grant permission to bypass platform, repository, account, network, security or owner restrictions.
+ **Ownership:** `references/` of AuditRepo is the canonical source; projects link here, they do not fork divergent copies.
+-**Rule for edits:** keep this file compact and stable. Procedures live in the focused modules; dated observations live in the passport; evidence and verification results live in `verification/arena-capability-release-2026-12-01/`. Do not grow this file with one session's inventory.
++**Rule for edits:** keep this file compact and stable. Procedures live in the focused modules; dated observations live in the passport; evidence and verification results live in dated `verification/` releases, including `verification/arena-capability-release-2026-12-01/`, `verification/arena-webkit-original-2026-12-13/` and `verification/arena-capability-expansion-2026-12-13/`. Navigate by date, capability release and task; no archive is the sole source. Do not grow this file with one session's inventory.
+ **Snippets:** either executable exactly as printed, or fenced as text and labeled a template — nothing in between.
+ 
+ ## Capability operating principles
+@@ -23,6 +23,30 @@ Never label an unknown capability as unavailable or available. Never claim a too
+ 
+ The objective is **maximum useful capability at minimum cost, not maximum installs**. Install only what materially advances the assigned task; prefer existing tools, supported package sources, isolated prefixes and reversible changes; stop when the result is good enough.
+ 
++### 0.1 Status dimensions (W12 — canonical)
++
++Use three independent dimensions. A value in one dimension never promotes or demotes another:
++
++| Dimension | Allowed values | Meaning |
++|---|---|---|
++| **Capability status** | `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE` | What the evidence proves about the capability itself. `VERIFIED` needs independent replay; `VERIFIED_SESSION_SPECIFIC` needs a real smoke in this session; `PARTIAL` keeps its coverage gap; `BLOCKED` needs a recorded hard blocker; `NOT_TESTED` means evidence absent; `UNSAFE` exists but must not be used. |
++| **Workflow state** | `PENDING`, `IN_PROGRESS`, `COMPLETE` | State of a task, handoff, review or external owner gate. `PENDING` is not a capability status. |
++| **Scope** | `NOT_REQUIRED` | The capability is outside this task's scope; it says nothing about whether the capability works. |
++
++Legacy tokens in dated rows and receipts are historical strings, not silently rewritten. Interpret them in context, with date and evidence; never apply an automatic conversion:
++
++| Legacy token | Contextual interpretation |
++|---|---|
++| `PARTIALLY_VERIFIED` | Read as `PARTIAL` with the stated conditions; preserve the original token in the historical row. |
++| `UNTESTED`, `AVAILABLE_NOT_TESTED`, `UNKNOWN` | Usually evidence absent → `NOT_TESTED`; verify the row before relying on it. |
++| `NOT_REPRODUCIBLE` | An attempt failed or contradicted a prior result. Do **not** automatically equate it with `BLOCKED`: record the exact failure, then use `BLOCKED` only for a hard blocker, `PARTIAL` when partial evidence remains, or `NOT_TESTED` when no current evidence exists. |
++| `READY_VERIFIED`, `INSTALLED_SMOKE_TEST_PASS` | Historical readiness/smoke labels; usually `VERIFIED_SESSION_SPECIFIC`, and `VERIFIED` only with independent replay. |
++| `BLOCKED_WITH_EVIDENCE` | `BLOCKED` only if the recorded blocker still applies in the current session. |
++| `NOT_REQUIRED` | Scope marker, not capability status. |
++| `PENDING` in strict-reaudit rows | Workflow state `PENDING`; point 08 remains an external independent-agent gate. |
++
++Historical results stay in Git and dated receipts. Add a dated interpretation when the vocabulary changes; do not rewrite the evidence.
++
+ ## 1. Primary environment diagnosis (start here)
+ 
+ At the start of a materially new session — and after any reset or compaction that may have changed the runtime — establish the working facts. This is a checklist for a new situation, not a ritual before every command; skip it for trivial reads. Do not run it "just in case".
+@@ -85,7 +109,7 @@ ls -l /dev/nvidia* 2>/dev/null || true
+ 7. **Host-provided tools** — connectors, web search/fetch, background processes, browsers, presentation tools exposed by the platform itself. A shell-only inventory misses all of these (§3).
+ 8. **Package registries** — permitted sources (npm, PyPI) may carry the missing capability as a wheel/tarball, often with the binary inside (§4–5).
+ 
+-Every inventory item ends in one of the six states from the Master directive. Record what you observed and how.
++Every inventory item ends in one of the six discovery states above. Record what you observed and how; capability status, workflow state and scope are recorded separately under §0.1.
+ 
+ ## 3. Host-provided tools, connectors and execution surfaces
+ 
+@@ -174,6 +198,28 @@ Check the actual project version, lockfile, required package manager, architectu
+ 
+ Never: change security flags or TLS verification to force progress (`--disable-web-security`, `ignoreHTTPSErrors`, `--insecure`), edit system trust stores, use `LD_PRELOAD`, silently mock externals and claim integration passed, install with `sudo`/system-wide without authority, or add project dependencies for a local need. A labeled diagnostic mock is acceptable only narrowly and never as integration evidence.
+ 
++### 5.2 Task-to-capability routing (W12)
++
++For an assigned task, do **not** run a full inventory, a full audit or all Runtime Manager profiles. Use this narrow route:
++
++1. Name the capability the result actually needs and check [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) as the single capability index.
++2. Read only the relevant focused module for applicability conditions, a task-specific smoke test and limits.
++3. If a profile is genuinely needed, use [RUNTIME_MANAGER.md](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md) as the **single canonical restore-command source**. Select only that task's profiles; never copy restore commands into modules or mission prompts.
++4. Run one task-relevant smoke test, record exact tool/version/operation/output/evidence path, then do the real work. Use the three dimensions in §0.1; preserve `PARTIAL`, `BLOCKED`, `NOT_TESTED` and workflow `PENDING` gaps.
++5. If incomplete, hand off the exact blocker, workflow state, evidence path and minimum owner action. Do not turn a blocked surface into "environment ready", and do not turn an independent WebKit result into whole-environment readiness.
++
++| Task shape | Module | Needed Runtime Manager profile | Dated research artifact, not routine acceptance |
++|---|---|---|---|
++| Rendered UI, screenshots, layout regression, `ariaSnapshot()` | [ARENA_BROWSER_READINESS.md](ARENA_BROWSER_READINESS.md) | `chromium` | W11+ `browser_capability_test.cjs` matrix |
++| WebKit-specific contract | [ARENA_BROWSER_READINESS.md](ARENA_BROWSER_READINESS.md) + [ARENA_WEBKIT_UNIFIED_INSTRUCTION.md](ARENA_WEBKIT_UNIFIED_INSTRUCTION.md) | `webkit` only when the task explicitly requires WebKit | strict re-audit, point 05 `PARTIAL`, point 08 workflow `PENDING` |
++| FFmpeg/codecs, audio, images | [ARENA_MEDIA_AV.md](ARENA_MEDIA_AV.md) | `media` | 40/40 `media_stack_test.py` receipt |
++| PDF/DOCX/XLSX/PPTX/OCR | [ARENA_DOCUMENTS_PDF_OCR.md](ARENA_DOCUMENTS_PDF_OCR.md) | `documents ocr` | 7/7 + 5/5 W11+ receipts |
++| Node/WASM/Node-API; plain C/C++ | [ARENA_TOOLING_PROFILING.md](ARENA_TOOLING_PROFILING.md) | `node-runtime` for Node headers; **no restore** for plain C/C++ | `native_build_test.py` receipt |
++| GitHub API, CI metadata, connectors, network | [ARENA_HOST_TOOLS_NETWORK.md](ARENA_HOST_TOOLS_NETWORK.md) | **no restore**; host/CLI surfaces | `ci-evidence.py` / `source_probe.py` receipts |
++| Process, memory, CPU profiling | [ARENA_TOOLING_PROFILING.md](ARENA_TOOLING_PROFILING.md) | **no restore** | zero-install recipes in the module |
++
++Runtime Manager is optional: source-only, host-tool, zero-install profiling and plain C/C++ work need no restore. The full `smoke` command and the W11+ matrix scripts are research harnesses, not a task-specific smoke after a partial restore. `ariaSnapshot()` is an API-level tree, not a screen-reader audit.
++
+ ## 6. Browser work has its own module
+ 
+ When a claim depends on rendered/interactive browser behavior, use [ARENA_BROWSER_READINESS.md](ARENA_BROWSER_READINESS.md): inspect-before-install, the known-good pinned stack (Chromium 153.0.8010.0 + Playwright 1.64.1) plus verified alternates (Chromium 158.0.8127.0 + `playwright-core@1.65.1`), the AL2023 library-archive extraction, isolated `/tmp/<job>` location, the real smoke test and its coverage limits (Chromium ≠ Firefox/WebKit/physical device). Browser-adjacent traps (HAR replay, Service Workers, OPFS/`storageState`, `force:true` clicks, downloads, `ariaSnapshot`) are covered there and in [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md).
+@@ -189,7 +235,7 @@ These topics have dense, evidence-backed procedures. Do not reinvent them and do
+ - **Databases, search, SQL:** [ARENA_DATA_SEARCH.md](ARENA_DATA_SEARCH.md) — SQLite via Python/Node (WAL backup via `Connection.backup`, `mode=ro` ≠ immutable, per-connection FK pragma, `integrity_check` ≠ FK-free, FTS5 external-content trap), PGlite (WASM PostgreSQL + pgvector), DuckDB native wheel, numpy/pandas wheels.
+ - **Engineering, git & profiling:** [ARENA_GIT_WORKFLOW.md](ARENA_GIT_WORKFLOW.md) (blobless clones, sparse checkout, worktrees, read-only PR inspection, this repo's gate) and [ARENA_TOOLING_PROFILING.md](ARENA_TOOLING_PROFILING.md) (cProfile/tracemalloc, `node --cpu-prof`, `smaps_rollup` Pss, pipe `maxBuffer` traps, tar-extraction safety — `extractall` is **never** safe unchecked on Python 3.11.2).
+ - **Host tools, connectors, network:** [ARENA_HOST_TOOLS_NETWORK.md](ARENA_HOST_TOOLS_NETWORK.md) — see §3.
+-- **Single table of everything:** [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) — capability × status × detection × verified use × limits × evidence × recheck.
++- **Single table of everything:** [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) — capability × status × detection × verified use × limits × evidence × recheck; read with the three status dimensions in §0.1.
+ 
+ ## 8. Files, processes and persistence
+ 
+@@ -219,7 +265,7 @@ Classify work as LIGHT / MEDIUM / HEAVY by measured demand, not by command name.
+ - No core dumps on segfault; write progress to disk for long jobs.
+ - For owner-workstation-like execution, a different, stricter protocol applies — a hosted sandbox is not the owner's workstation (see §3.1).
+ 
+-**Evidence discipline.** For every nontrivial claim, state: what ran, exact tool+version, exact operation, observed output, whether observed/inferred/mocked, and the coverage you did not establish. Use explicit states: `READY_VERIFIED`, `INSTALLED_SMOKE_TEST_PASS`, `AVAILABLE_NOT_TESTED`, `BLOCKED_WITH_EVIDENCE`, `NOT_REQUIRED`, `UNKNOWN`. Do not collapse these into a generic "environment ready". A passing smoke test is not a portable guarantee; a session observation is not a platform property; see the dated [ARENA_ENVIRONMENT_PASSPORT.md](ARENA_ENVIRONMENT_PASSPORT.md) only as history.
++**Evidence discipline.** For every nontrivial claim, state: what ran, exact tool+version, exact operation, observed output, whether observed/inferred/mocked, and the coverage you did not establish. Use the three dimensions in §0.1: record `capability status`, `workflow state` and `scope` separately. Legacy receipt tokens (`READY_VERIFIED`, `INSTALLED_SMOKE_TEST_PASS`, `AVAILABLE_NOT_TESTED`, `BLOCKED_WITH_EVIDENCE`, `NOT_REQUIRED`, `UNKNOWN`, `PARTIALLY_VERIFIED`, `NOT_REPRODUCIBLE`, `UNTESTED`, historical `PENDING`) remain historical strings; interpret them contextually as §0.1 requires, never silently overwrite them or auto-promote `NOT_REPRODUCIBLE` to `BLOCKED`. Do not collapse these into a generic "environment ready". A passing smoke test is not a portable guarantee; a session observation is not a platform property; see the dated [ARENA_ENVIRONMENT_PASSPORT.md](ARENA_ENVIRONMENT_PASSPORT.md) only as history.
+ 
+ **Readiness receipt** (for substantial tasks; a one-line statement is fine for small ones; omit irrelevant fields rather than filling them with guesses):
+ 
+@@ -254,7 +300,7 @@ For repository-writing work, bind the task to its owner, repository, ref and all
+ 
+ ## 13. Scope & maintenance
+ 
+-This document is not project policy, not security policy, not a license to merge/deploy/publish, and it does not replace project `AGENTS.md`, product/research authority, rights rules, branch protection or test gates. Quality bar: if a line would not change what a competent agent does next, delete it. Grow modules only on repeated, verified evidence; archive, don't delete, unique evidence (existing archive: `verification/arena-capability-release-2026-12-01/`); never weaken QA gates to make a release look green.
++This document is not project policy, not security policy, not a license to merge/deploy/publish, and it does not replace project `AGENTS.md`, product/research authority, rights rules, branch protection or test gates. Quality bar: if a line would not change what a competent agent does next, delete it. Grow modules only on repeated, verified evidence; archive, don't delete, unique evidence. Dated releases live in `verification/arena-capability-release-2026-12-01/`, `verification/arena-webkit-original-2026-12-13/` and `verification/arena-capability-expansion-2026-12-13/`; navigate by the newest applicable dated report while preserving older results as history. Never weaken QA gates to make a release look green.
+ 
+ The current module set (all linked from this file and the README): browser → [ARENA_BROWSER_READINESS.md](ARENA_BROWSER_READINESS.md); tooling & profiling → [ARENA_TOOLING_PROFILING.md](ARENA_TOOLING_PROFILING.md); git cooperation → [ARENA_GIT_WORKFLOW.md](ARENA_GIT_WORKFLOW.md); host tools & network → [ARENA_HOST_TOOLS_NETWORK.md](ARENA_HOST_TOOLS_NETWORK.md); documents/PDF/OCR → [ARENA_DOCUMENTS_PDF_OCR.md](ARENA_DOCUMENTS_PDF_OCR.md); media/AV → [ARENA_MEDIA_AV.md](ARENA_MEDIA_AV.md); data & search → [ARENA_DATA_SEARCH.md](ARENA_DATA_SEARCH.md); dated passports → [ARENA_ENVIRONMENT_PASSPORT.md](ARENA_ENVIRONMENT_PASSPORT.md); multi-agent coordination → [ARENA_COLLABORATIVE_WORKFLOW.md](ARENA_COLLABORATIVE_WORKFLOW.md); capability/status index → [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md).
+ 
+@@ -262,10 +308,11 @@ Retired modules: the former `ARENA_MAX_ENVIRONMENT_PROMPT.md` was merged into th
+ 
+ ## 14. Dated append 2026-12-13 — Runtime Manager and W11+ evidence boundary
+ 
+-**Status:** `PARTIAL` as a general capability release; individual session receipts use the W11+ vocabulary `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE`.
++**Capability status:** `PARTIAL` as a general capability release; **workflow state:** `COMPLETE` for the W11+ evidence package, `PENDING` for independent WebKit point 08; **scope:** project acceptance is `NOT_REQUIRED` here. Individual session receipts use the W11+ capability-status vocabulary `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE`.
+ 
+ - Start with [`RUNTIME_MANAGER.md`](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md) and [`CAPABILITY_REPORT.md`](../verification/arena-capability-expansion-2026-12-13/CAPABILITY_REPORT.md). The versioned catalog and receipts are Git-tracked; `/tmp` runtime prefixes are reconstructible, not durable.
+-- In a new session, rerun only the needed `restore`, `detect`, and `smoke` commands. Do not quote a dated receipt as current. A zero exit code alone is not a generic PASS; use the strictest per-operation receipt status.
++- Runtime Manager is **not mandatory for every task**. Use [RUNTIME_MANAGER.md](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md) as the only restore-command source and only for the profiles the task needs; zero-install, host-tool and plain source tasks need no restore. Use a task-specific smoke from the relevant module. The full `smoke` command and W11+ matrix scripts are research harnesses, not routine acceptance after a partial restore. Do not quote a dated receipt as current. A zero exit code alone is not a generic PASS; use the strictest per-operation receipt status.
+ - Keep the enablement ladder: detect → approved exact artifact → SHA/size verify → isolated restore with `--ignore-scripts` → real smoke → receipt → narrow claim. No apt, sudo, blocked CDN, new Actions workflow, unsafe browser flag, or system-path modification.
+ - Do not collapse external `bwrap` into WebKit internal sandbox; do not collapse software Mesa/headless into GPU/device coverage; do not treat connector text extraction as local raw-PDF processing.
+-- The finalized strict WebKit re-audit baseline is unchanged: point 05 `PARTIAL`, point 08 `PENDING`. Candidate project value is recorded in [`PROJECT_VALUE.md`](../verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md) as assessment only, not project acceptance.
++- The finalized strict WebKit re-audit baseline is unchanged: point 05 capability status `PARTIAL`, point 08 workflow state `PENDING`. Candidate project value is recorded in [`PROJECT_VALUE.md`](../verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md) as assessment only, not project acceptance. Do not present an independent WebKit certification as whole-environment readiness.
++- The failed Deep Audit MAIN run `49150321359` at `d2f77cb` is a separate CI event, not W11+ validation or WebKit certification: `repository-history-forensic` failed while preflight, validate and matrix-evidence-coverage passed; raw job logs/artifact bytes remain `BLOCKED`. See [`REPORT.md`](../verification/arena-w12-integration/REPORT.md) for the separate analysis.
+diff --git a/references/ARENA_BROWSER_READINESS.md b/references/ARENA_BROWSER_READINESS.md
+index f829bdf..0ab7c16 100644
+--- a/references/ARENA_BROWSER_READINESS.md
++++ b/references/ARENA_BROWSER_READINESS.md
+@@ -302,3 +302,66 @@ Use `references/ARENA_WEBKIT_UNIFIED_INSTRUCTION.md` as the single instruction f
+ - [`browser-firefox.json`](../verification/arena-capability-expansion-2026-12-13/results/browser-firefox.json): official Playwright Firefox `BLOCKED` (CDN outside approved egress); vanilla `firefox-binary@60.7.0` lacks Juggler and fails with missing GTK3/`libdbus-glib-1.so.2`/`libXt.so.6`.
+ - All engines used one synthetic local HTML fixture with zero external requests. No unchanged project browser contract was rerun in this W11+ matrix; the earlier strict re-audit contract evidence remains the baseline.
+ - Coverage not established: real devices, headful browsers, GPU offload, mobile emulation, accessibility, print/PDF parity, arbitrary web content. See [`CAPABILITY_REPORT.md`](../verification/arena-capability-expansion-2026-12-13/CAPABILITY_REPORT.md).
++
++
++## 13. W12 ready recipe — task routing, smoke and limits
++
++This section assumes the `chromium` profile has already been prepared through the single canonical restore point, [RUNTIME_MANAGER.md](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md). It deliberately does **not** repeat restore commands. Use this path only for a task that actually needs rendered/interactive browser evidence; source-only work needs no browser.
++
++| Task | Use when | Do not claim |
++|---|---|---|
++| UI analysis, screenshots, layout regression | local/authorized HTML needs rendered viewport, interaction, console/network findings or equivalent-state screenshots | WebKit, Firefox, real device, headful, GPU or arbitrary-web coverage |
++| Accessibility-tree inspection | `ariaSnapshot()` on the current DOM is the required API-level tree | screen-reader audit, WCAG compliance or full accessibility certification |
++| WebKit-specific contract | task explicitly names WebKit; follow [ARENA_WEBKIT_UNIFIED_INSTRUCTION.md](ARENA_WEBKIT_UNIFIED_INSTRUCTION.md) | whole-environment readiness; point 05 `PARTIAL`, point 08 workflow `PENDING` |
++| Firefox | not available as original Playwright Firefox r1572/159.0: `BLOCKED` | vanilla `firefox-binary@60.7.0` as a substitute; it lacks Juggler and host libraries |
++
++### Task-specific smoke (Chromium)
++
++Use the same owned prefix selected in the canonical restore point. The command extracts the pinned AL2023 libraries from the restored `@sparticuz/chromium` package, launches with safe args only, asserts the exact version, renders one local fixture and saves a machine-readable receipt plus screenshot:
++
++```bash
++PREFIX=/tmp/arena-w12-runtime
++WORK=/tmp/arena-w12-smoke/browser
++mkdir -p "$WORK/chromium-libs" "$WORK/tmp"
++node -e 'const fs=require("fs"),zlib=require("zlib"),p=process.env; fs.writeFileSync(`${p.WORK}/al2023.tar`, zlib.brotliDecompressSync(fs.readFileSync(`${p.PREFIX}/node_modules/@sparticuz/chromium/bin/al2023.tar.br`)))'
++tar -xf "$WORK/al2023.tar" -C "$WORK/chromium-libs" --no-same-owner
++NODE_PATH="$PREFIX/node_modules" TMPDIR="$WORK/tmp" \
++LD_LIBRARY_PATH="$WORK/chromium-libs/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
++node -e '
++const fs = require("fs");
++const { chromium } = require("playwright");
++const mod = require("@sparticuz/chromium");
++const Chromium = mod.default || mod;
++(async () => {
++  const browser = await chromium.launch({
++    executablePath: await Chromium.executablePath(),
++    headless: true,
++    args: ["--no-sandbox", "--disable-dev-shm-usage"]
++  });
++  try {
++    const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
++    await page.setContent("<!doctype html><title>W12 smoke</title><main id=ok>browser ready</main>");
++    const title = await page.title();
++    const text = await page.locator("#ok").textContent();
++    const screenshot = process.env.WORK + "/browser-task-smoke.png";
++    await page.screenshot({ path: screenshot });
++    const browserVersion = browser.version();
++    if (browserVersion !== "153.0.8010.0" || title !== "W12 smoke" || text !== "browser ready") {
++      throw new Error("Chromium task smoke assertion failed");
++    }
++    const receipt = { ok: true, capabilityStatus: "VERIFIED_SESSION_SPECIFIC", workflowState: "COMPLETE", browserVersion, title, text, screenshot };
++    fs.writeFileSync(process.env.WORK + "/browser-task-smoke.json", JSON.stringify(receipt, null, 2) + "\n");
++    console.log(JSON.stringify(receipt));
++  } finally { await browser.close(); }
++})().catch(e => { console.error(e); process.exit(1); });
++'
++```
++
++For accessibility-tree work, add `await page.locator("body").ariaSnapshot()` to this smoke and save the snapshot with the receipt; that proves the API works, not screen-reader behavior. For regression work, capture equivalent viewport/route/state/scroll screenshots in the task's evidence directory. Keep generated screenshots out of Git unless the task explicitly requires committed evidence.
++
++### Boundaries
++
++- W11+ `browser_capability_test.cjs` and the 10/10 Chromium/WebKit matrix are **dated research harnesses**, not this task-specific smoke. Do not run the full matrix after restoring only one profile and do not report its aggregate `PARTIAL` as a generic PASS.
++- External `bwrap` is whole-command OS containment with `--share-net` and `Seccomp=0`; it is **not** WebKit's internal browser sandbox. Software Mesa/surfaceless WPE is not GPU acceleration; an API such as WebGPU or `mediaDevices` is not a physical device.
++- No `/dev/dri`, NVIDIA, DISPLAY/WAYLAND or Xvfb was observed in the W11+ passport. Headful, mobile, real-device, GPU-offload, print/PDF-parity and full accessibility coverage remain `NOT_TESTED`.
++- The finalized strict WebKit re-audit is a separate independent-certification package: `PARTIAL — 8 PASS, 1 PARTIAL, 1 PENDING`. Point 05 remains `PARTIAL`; point 08 remains workflow `PENDING`. Never present it as whole-environment readiness.
+diff --git a/references/ARENA_ENVIRONMENT_PASSPORT.md b/references/ARENA_ENVIRONMENT_PASSPORT.md
+index 9b69754..dc69144 100644
+--- a/references/ARENA_ENVIRONMENT_PASSPORT.md
++++ b/references/ARENA_ENVIRONMENT_PASSPORT.md
+@@ -3,6 +3,8 @@
+ **Status:** append-only log of *one measured environment at a time*, module of the Arena environment set (see [ARENA_AGENT_MASTER_PROMPT.md](ARENA_AGENT_MASTER_PROMPT.md)).
+ **Rule:** every entry below was observed on a specific date on a specific instance. **Never quote these rows as "the" environment.** Re-verify in your own session (see `ARENA_AGENT_MASTER_PROMPT.md` and `ARENA_TOOLING_PROFILING.md`). If your instance disagrees, your instance is the fact; append a new dated section rather than editing history.
+ 
++**W12 navigation:** this file is dated observation history, not a readiness gate. Current task routing is [ARENA_AGENT_MASTER_PROMPT.md](ARENA_AGENT_MASTER_PROMPT.md) §5.2, canonical status dimensions are §0.1 there, and the single restore-command source is [RUNTIME_MANAGER.md](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md). Do not turn a dated passport row into a current platform guarantee.
++
+ ## 2026-12-01 — two consecutive Arena/E2B instances in one research thread
+ 
+ Context: capability research for PR #602 (browser bootstrap, TLS/CA, offline package reuse, persistence). Two **different** instance IDs/templates were observed within ~4 hours of the same conversation; the sandbox was recreated between turns. This documents what happened on **those** instances — it does not prove every session recreates or that reset behavior is uniform; recheck persistence claims each session.
+diff --git a/references/ARENA_MEDIA_AV.md b/references/ARENA_MEDIA_AV.md
+index 118d024..53b24a9 100644
+--- a/references/ARENA_MEDIA_AV.md
++++ b/references/ARENA_MEDIA_AV.md
+@@ -48,3 +48,42 @@ All results are synthetic fixtures in temp directories on one 2026-12-01 instanc
+ - Verified: 12-frame PNG sequence → H.264; 80×46 scale; frame extraction; H.264/H.265/AV1/VP9/VP8 encode + ffprobe + decode; AAC/MP3/FLAC/Opus/Vorbis/PCM audio round trips; 44.1→48 kHz resampling; A/V mux with both streams; spectrum/waveform PNGs; 4000×3000 PNG/JPEG/WebP/TIFF/AVIF round trips.
+ - `espeak-ng` WASM produced IPA phonemes and a 70,208-byte RIFF WAV; ffprobe reported `pcm_s16le`, 22050 Hz, mono, 1.591 s. See [`node-stack.json`](../verification/arena-capability-expansion-2026-12-13/results/node-stack.json) and [`durable-artifacts.json`](../verification/arena-capability-expansion-2026-12-13/results/durable-artifacts.json).
+ - Limits: synthetic fixtures only; static software encoders; no GPU codec offload, real microphone/camera capture, real-device playback, speech recognition, arbitrary web media or browser media compatibility claim.
++
++
++## 7. W12 ready recipe — task routing, smoke and limits
++
++This section assumes the `media` profile has already been prepared through the single canonical restore point, [RUNTIME_MANAGER.md](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md). It deliberately does **not** repeat restore commands. Use it for a real media task only: transcode/probe, image format conversion, audio round trip, waveform/spectrum or A/V mux inspection.
++
++| Task | Use when | Do not claim |
++|---|---|---|
++| FFmpeg encode/decode, ffprobe stream facts | an owned fixture needs a real codec operation and independent probe | GPU offload, capture-device input, real playback or arbitrary user-media quality |
++| Images PNG/JPEG/WebP/TIFF/AVIF | Pillow/FFmpeg round trip is the required artifact | visual parity, licensing clearance or large-scale throughput |
++| Audio/TTS WAV, resampling, mux | espeak-ng/FFmpeg output needs a task-relevant decode/probe | speech recognition, microphone capture or browser media compatibility |
++
++### Task-specific smoke (one-second H.264 + ffprobe assertion)
++
++Use the same owned prefix selected in the canonical restore point. This is one bounded real operation, not the 40/40 research matrix:
++
++```bash
++PREFIX=/tmp/arena-w12-runtime
++WORK=/tmp/arena-w12-smoke/media
++mkdir -p "$WORK"
++"$PREFIX/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
++  -hide_banner -loglevel error \
++  -f lavfi -i testsrc=duration=1:size=80x46:rate=12 \
++  -c:v libx264 -pix_fmt yuv420p "$WORK/one-second.mp4"
++"$PREFIX/node_modules/@ffprobe-installer/linux-x64/ffprobe" \
++  -v error -select_streams v:0 \
++  -show_entries stream=codec_name,width,height \
++  -of json "$WORK/one-second.mp4" > "$WORK/media-task-smoke.json"
++python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); s=d["streams"][0]; assert s["codec_name"]=="h264" and s["width"]==80 and s["height"]==46, s; print(json.dumps({"ok":True,"capabilityStatus":"VERIFIED_SESSION_SPECIFIC","workflowState":"COMPLETE","stream":s}))' "$WORK/media-task-smoke.json" | tee "$WORK/media-task-smoke.assertion.json"
++```
++
++Save the small MP4/JSON receipt in the task's evidence directory when evidence must persist; `/tmp` is not durable. Exact pinned versions and SHA-256 provenance are in the canonical restore point, not copied here.
++
++### Boundaries
++
++- W11+ `media_stack_test.py` (40/40) and the generated fixture artifacts are **dated research harnesses/receipts**, not routine acceptance. Use one task-relevant operation above, then process the real owned fixture.
++- Verified in W11+: H.264/H.265/AV1/VP9/VP8, AAC/MP3/FLAC/Opus/Vorbis/PCM, 44.1→48 kHz resampling, spectrum/waveform, 4000×3000 image round trips. All were software codecs on synthetic fixtures.
++- Still `NOT_TESTED`: GPU codec offload, real camera/microphone capture, real-device playback, speech recognition, arbitrary web media and browser compatibility. Connector text/bytes are not a substitute for local processing.
++- Recheck RAM/CPU/disk before a heavy batch; one heavy job at a time. Do not bypass network, TLS, system or platform restrictions. If the task cannot finish, hand off the exact blocker, workflow state, evidence path and remaining work.
+diff --git a/references/ARENA_TOOLING_PROFILING.md b/references/ARENA_TOOLING_PROFILING.md
+index 4e7a3de..5efe920 100644
+--- a/references/ARENA_TOOLING_PROFILING.md
++++ b/references/ARENA_TOOLING_PROFILING.md
+@@ -133,3 +133,40 @@ Rules: never call `extractall()` on untrusted input unchecked. Check for `tarfil
+ Every "VERIFIED" above is against this dated session and its installed versions. When instances recreate, `/tmp` and caches have been wiped and the proxy CA rotated in observed cases — **this may not hold for every recreation**; treat file availability, caches and certificate identity as changeable and re-check them. Re-verify the specific recipe before relying on it. Synthetic fixtures prove the mechanism, not fitness for arbitrary user data, scale, concurrency or cross-version behavior. Where an agent cannot verify, it must say so — see the evidence states in the master prompt.
+ 
+ *Keep this module session-accurate: append dated observations; do not overwrite earlier ones.*
++
++
++## 7. W12 routing — native builds, execution surfaces and hard limits
++
++This section does **not** repeat restore commands. Use [RUNTIME_MANAGER.md](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md) as the single canonical restore point when a profile is genuinely needed; use the existing zero-install recipes above otherwise.
++
++| Task | Execution surface | Profile need | Status / limit |
++|---|---|---|---|
++| cProfile, tracemalloc, `node --cpu-prof`, SQLite, process/memory inspection | existing Python/Node stdlib | no restore | ready recipe; no capability claim beyond this session |
++| Plain C/C++ compile and run | existing `gcc`/`g++` | no restore | `VERIFIED_SESSION_SPECIFIC` in W11+ receipt |
++| Node-API addon, WASM instantiation, Node headers | isolated `node-runtime` prefix | `node-runtime` | `VERIFIED_SESSION_SPECIFIC` in W11+ receipt |
++| Python C extension | system Python headers | no supported profile | `BLOCKED`: `Python.h` absent; do not fabricate a system install |
++| Rust / Go toolchains | none established | not cataloged | `NOT_TESTED` |
++
++### Task-specific smoke (plain C and empty WASM)
++
++Use the same owned prefix/work directory convention as the canonical restore point; no restore command is repeated here:
++
++```bash
++PREFIX=/tmp/arena-w12-runtime
++WORK=/tmp/arena-w12-smoke/native
++mkdir -p "$WORK"
++printf 'int main(void){return 0;}\n' > "$WORK/smoke.c"
++gcc -O2 -o "$WORK/smoke" "$WORK/smoke.c" && "$WORK/smoke"
++node -e 'const bytes=new Uint8Array([0,97,115,109,1,0,0,0]); const m=new WebAssembly.Module(bytes); const i=new WebAssembly.Instance(m); console.log(JSON.stringify({ok:true,capabilityStatus:"VERIFIED_SESSION_SPECIFIC",workflowState:"COMPLETE",wasm:!!i}));' | tee "$WORK/native-task-smoke.json"
++```
++
++For Node-API work, restore only the `node-runtime` profile at the canonical point and compile against the exact restored headers; the W11+ `native_build_test.py` receipt is a research harness, not a substitute for a task-specific addon smoke.
++
++### Boundaries that must not be collapsed
++
++- **External isolation ≠ internal browser sandbox.** Bundled `bwrap 0.8.0` / `unshare -Urpf` provide whole-command OS namespace containment with `--share-net`, `Seccomp=0`, `CapEff=0`, `NoNewPrivs=1`; they are not WebKit's own process sandbox. See [ARENA_BROWSER_READINESS.md](ARENA_BROWSER_READINESS.md) §13.
++- **Software rendering ≠ GPU.** WPE/Mesa surfaceless and `LIBGL_ALWAYS_SOFTWARE=1` prove CPU rendering. No `/dev/dri`, NVIDIA, DISPLAY/WAYLAND or Xvfb was observed; GPU offload and real-device coverage are `NOT_TESTED`.
++- **API presence ≠ physical device.** A WebGPU adapter result, `mediaDevices` object or connector schema is an interface observation, not camera/GPU/device availability.
++- **Session resets and `/tmp`.** Workspace files are the planning persistence boundary; `/tmp`, caches, credentials and processes may vanish. Recheck only the capabilities this task needs after reset/compaction; do not repeat the whole W11+ audit.
++- **No bypass.** Do not disable TLS, alter system trust stores, use `LD_PRELOAD`, install system-wide, add project dependencies for a local tool, or route around network/platform restrictions. If incomplete, record the exact blocker, workflow state (`PENDING` / `IN_PROGRESS`), capability status, evidence path and minimum owner action.
++- W11+ observed 2 vCPU, cgroup `memory.max=3997061120`, 21G disk / 14G available. Recheck `nproc`, `free -h`, `df -h . /tmp` and `memory.max` per session; one heavy job at a time.
+diff --git a/verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md b/verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md
+index e31b8e3..5366473 100644
+--- a/verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md
++++ b/verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md
+@@ -22,3 +22,21 @@
+ - `UNSAFE` surfaces were excluded, not adopted: dangerous sandbox-disable flags and `--disable-web-security`.
+ - `NOT_TESTED` includes real devices, headful browsers, GPU offload, accessibility, arbitrary scanned-document OCR accuracy, Rust/Go toolchains, and independent second-agent reproduction.
+ - Do not convert any row into a backlog item, PR, or product claim without a project-named verifier at an exact source SHA.
++
++
++## W12 practical task routing — capability to future MAX work
++
++This is the bridge from a dated capability to a concrete future task. It is **not** project acceptance: every named project remains workflow `PENDING` for integration; W12 documentation itself is workflow `COMPLETE` only after its own push/readback. Capability status, workflow state and scope follow [ARENA_AGENT_MASTER_PROMPT.md](../../references/ARENA_AGENT_MASTER_PROMPT.md) §0.1. Restore commands are not repeated here: use the single canonical point, [RUNTIME_MANAGER.md](RUNTIME_MANAGER.md).
++
++| Future MAX task | Needed capability / exact profile | Ready working recipe | Task-specific verification | Dated research artifact | Remaining limit |
++|---|---|---|---|---|---|
++| Rendered UI screenshots, layout regression, `ariaSnapshot()` | Chromium `153.0.8010.0`; profile `chromium` | [ARENA_BROWSER_READINESS.md](../../references/ARENA_BROWSER_READINESS.md) §13 | one local page + version + screenshot + saved JSON | W11+ 10/10 browser matrix | no WebKit/Firefox/GPU/device/screen-reader claim |
++| WebKit-only browser contract | WebKit r2388 / 27.2; profile `webkit` | [ARENA_WEBKIT_UNIFIED_INSTRUCTION.md](../../references/ARENA_WEBKIT_UNIFIED_INSTRUCTION.md) | unchanged project contract at exact SHA | strict re-audit 8 PASS / 1 PARTIAL / 1 PENDING | point 05 `PARTIAL`; point 08 workflow `PENDING`; not whole-environment readiness |
++| Transcode/probe, image conversion, audio round trip | FFmpeg/ffprobe/Pillow/espeak-ng; profile `media` | [ARENA_MEDIA_AV.md](../../references/ARENA_MEDIA_AV.md) §7 | one real encode + ffprobe assertion | 40/40 media receipt | software only; no capture/playback/GPU |
++| PDF/DOCX/XLSX/PPTX extraction or OCR | pypdf/pdfium/reportlab/Office/tesseract.js; profiles `documents ocr` | [ARENA_DOCUMENTS_PDF_OCR.md](../../references/ARENA_DOCUMENTS_PDF_OCR.md) §8 — **PR #608 handoff required** | one real owned document + text/render assertion | 7/7 + 5/5 W11+ receipts | connector text ≠ raw local PDF; OCR fixture only |
++| Node/WASM/Node-API or plain C/C++ build | `node-runtime` when Node headers needed; no profile for plain C/C++ | [ARENA_TOOLING_PROFILING.md](../../references/ARENA_TOOLING_PROFILING.md) §7 | minimal compile / WASM instantiate / addon load | `native-build.json` | Python C extension `BLOCKED`; Rust/Go `NOT_TESTED` |
++| GitHub API / CI metadata / connector read | host tools + `gh api`; no restore | [ARENA_HOST_TOOLS_NETWORK.md](../../references/ARENA_HOST_TOOLS_NETWORK.md) — **PR #608 handoff required** | exact run/check/annotation readback, no new workflow | `ci-evidence.json`, `sources.json` | raw CI log/artifact bytes `BLOCKED`; host read ≠ sandbox egress |
++| Performance / memory / process diagnosis | existing stdlib profilers; no restore | [ARENA_TOOLING_PROFILING.md](../../references/ARENA_TOOLING_PROFILING.md) §§1–4 | one owned-process profile with saved result | zero-install recipes | no cross-session or platform guarantee |
++| Reproduce the complete W11+ evidence package | all local profiles | [RUNTIME_MANAGER.md](RUNTIME_MANAGER.md) research harness section | full `smoke` only with all harnesses available | aggregate `runtime-smoke.json` `PARTIAL` | research reproduction, not routine task acceptance |
++
++No row becomes a backlog item, PR or product claim without a project-named verifier at an exact source SHA. `BLOCKED`, `PARTIAL`, `NOT_TESTED` and workflow `PENDING` gaps are preserved rather than promoted.
+diff --git a/verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md b/verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md
+index 373de4f..12acf83 100644
+--- a/verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md
++++ b/verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md
+@@ -11,27 +11,57 @@ The Runtime Manager is a small, evidence-first restore and smoke layer. It is **
+ - [`results/final-validation.json`](results/final-validation.json): internal consistency validation of all JSON receipts and status vocabulary.
+ - All JSON/Markdown receipts in this verification directory are Git-tracked. The `/tmp` runtime prefixes and `/home/user/arena-webkit-clean3` are **reconstructible session state**, not durable storage.
+ 
+-## What is reconstructible
++## Canonical W12 restore point
+ 
+-`restore` installs pinned npm/PyPI artifacts into an owned prefix with `--ignore-scripts`, a private `TMPDIR`, and SHA-verified downloads. It never uses sudo, apt, a blocked CDN, a new Actions workflow, or a browser installer download. A fresh session must rerun `restore`, `detect`, and the needed smoke tests.
++`restore` installs pinned npm/PyPI artifacts into an owned prefix with `--ignore-scripts`, a private `TMPDIR`, and SHA-verified downloads. It never uses sudo, apt, a blocked CDN, a new Actions workflow, or a browser installer download. A fresh session reruns restore **only for the profiles the assigned task needs**; `detect` runs only after reset/compaction or when environment facts are material. The full `smoke` command is a research harness, not a task-specific smoke test.
+ 
+-```bash
+-python3 tools/arena-runtime-manager/arena_runtime_manager.py \
+-  restore --profiles media documents ocr node-runtime \
+-  --prefix /tmp/arena-w11-runtime
++### Working recipe — exact command
+ 
++```bash
++# 1. Set PROFILES from the exact task table below; do not restore all profiles by default.
++PROFILES="media"
++PREFIX=/tmp/arena-w12-runtime
+ python3 tools/arena-runtime-manager/arena_runtime_manager.py \
+-  detect --prefix /tmp/arena-w11-runtime
++  restore --profiles $PROFILES --prefix "$PREFIX"
+ 
++# 2. Only when environment facts are needed after reset/compaction:
+ python3 tools/arena-runtime-manager/arena_runtime_manager.py \
+-  smoke --prefix /tmp/arena-w11-runtime \
+-  --results-dir verification/arena-capability-expansion-2026-12-13/results \
+-  --work /tmp/arena-w11-runtime-smoke
++  detect --prefix "$PREFIX"
+ ```
+ 
+-Additional subcommands:
++Copy the exact `PROFILES` assignment from this table into the command above. Use one task-relevant smoke test from the named module, not the full W11+ matrix:
++
++| Future MAX task | Exact `PROFILES` assignment | Ready working recipe / task-specific smoke | Hard limits |
++|---|---|---|---|
++| Source-only work, host tools, GitHub API/CI, zero-install profiling, plain C/C++ | no restore; `Scope: NOT_REQUIRED` | existing tool + module recipe | no Runtime Manager call needed |
++| Chromium UI, screenshots, `ariaSnapshot()`, regression | `PROFILES="chromium"` | [ARENA_BROWSER_READINESS.md](../../references/ARENA_BROWSER_READINESS.md) §13 | no WebKit/Firefox/GPU/device claim |
++| WebKit-specific contract | `PROFILES="webkit"` | [ARENA_WEBKIT_UNIFIED_INSTRUCTION.md](../../references/ARENA_WEBKIT_UNIFIED_INSTRUCTION.md) + browser module | point 05 `PARTIAL`; point 08 workflow `PENDING`; clean3 is reconstructible |
++| FFmpeg/codecs, audio, images | `PROFILES="media"` | [ARENA_MEDIA_AV.md](../../references/ARENA_MEDIA_AV.md) §7 | software codecs, synthetic fixtures, no capture/playback claim |
++| PDF/DOCX/XLSX/PPTX/OCR | `PROFILES="documents ocr"` | [ARENA_DOCUMENTS_PDF_OCR.md](../../references/ARENA_DOCUMENTS_PDF_OCR.md) §8, subject to PR #608 handoff | connector text ≠ local raw PDF; OCR fixture only |
++| Node/WASM/Node-API | `PROFILES="node-runtime"` | [ARENA_TOOLING_PROFILING.md](../../references/ARENA_TOOLING_PROFILING.md) §7 | Python C extension `BLOCKED`; Rust/Go `NOT_TESTED` |
++| Full W11+ local stack reproduction | `PROFILES="media documents ocr node-runtime"` | research reproduction only; run all five harnesses | not a routine task profile; ~4 GB cgroup, one heavy job |
++
++Do not copy these restore commands into profile modules or mission prompts. Modules own applicability, task-specific smoke and limits; this file owns restoration.
++
++### Provenance lock — exact versions / SHA-256
++
++- Catalog version `2026-12-13-w11-1`, 28 artifacts. Catalog SHA-256 `9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a`. Verify before restore with `sha256sum tools/arena-runtime-manager/runtime-catalog.json` and compare to that exact value.
++- Every artifact has an exact version, approved source URL, `expectedSha256` and `expectedSize` in [`runtime-catalog.json`](../../tools/arena-runtime-manager/runtime-catalog.json). Do not hand-copy per-artifact hashes into modules. Exact profile versions: `chromium` = `@sparticuz/chromium@153.0.0` + `playwright@1.64.1`; `media` = `@ffmpeg-installer/linux-x64@4.1.0`, `@ffprobe-installer/linux-x64@5.2.0`, `imageio-ffmpeg@0.6.0`, `pillow@11.3.0`, `espeak-ng@1.0.2`; `node-runtime` = `node-linux-x64@22.22.3`; `ocr` = `tesseract.js@5.1.1` + `@tesseract.js-data/eng@1.0.0`; `documents` = 13 exact pins in the catalog.
++- Special WebKit material is not a registry artifact: official ZIP r2388 / 27.2 SHA-256 `b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba`, 106,290,873 bytes, recovered from 19 immutable `api.github.com` blobs. `/home/user/arena-webkit-clean3`, its launcher and bundled `bwrap 0.8.0` are reconstructible session state, not durable binaries.
++- Approved install hosts: `registry.npmjs.org`, `pypi.org`, `files.pythonhosted.org`, `api.github.com`, `codeload.github.com`; `github.com` metadata/redirect only. Blocked CDN/OCI/apt/release-asset hosts are in [`SOURCE_AVAILABILITY.md`](SOURCE_AVAILABILITY.md); no redirect outside the allowlist is followed.
++- Resource preflight before a heavy restore: `nproc`, `free -h`, `df -h . /tmp`, `ulimit -Sn`, and the cgroup-v2 `memory.max` path from [`results/environment.json`](results/environment.json). W11+ observed 2 vCPU, `memory.max=3997061120`, 21G disk / 14G available; recheck per session. Restore uses a 1200 s per-command timeout; one heavy job at a time. Blocked hosts fail fast; never bypass network, TLS, system or platform restrictions.
++
++### Research harnesses — separate from working recipes
++
++These reproduce dated W11+ evidence. They are **not** routine task acceptance and must not be invoked after a partial restore expecting a generic PASS:
+ 
+ ```bash
++# Full W11+ aggregate smoke; only when every required profile and harness is available.
++python3 tools/arena-runtime-manager/arena_runtime_manager.py \
++  smoke --prefix /tmp/arena-w12-runtime \
++  --results-dir /tmp/arena-w12-smoke/results \
++  --work /tmp/arena-w12-smoke/work
++
+ # Re-probe permitted/blocked sources and regenerate the availability table.
+ python3 tools/arena-runtime-manager/arena_runtime_manager.py sources
+ 
+@@ -45,6 +75,13 @@ python3 tools/arena-runtime-manager/arena_runtime_manager.py durable-check --ref
+ python3 tools/arena-runtime-manager/arena_runtime_manager.py report
+ ```
+ 
++| Research script / command | Purpose | Classification |
++|---|---|---|
++| `smoke` + `browser_capability_test.cjs`, `media_stack_test.py`, `document_stack_test.py`, `node_stack_test.cjs`, `native_build_test.py` | reproduce the 2026-12-13 W11+ receipt matrix | dated evidence harness; aggregate `PARTIAL` |
++| `sources`, `source_probe.py` | 42 approved/blocked host probes | dated source table, not current egress proof |
++| `ci-evidence`, `ci_evidence.py` | read-only run/check/annotation/artifact-size recovery | metadata only; raw log/artifact bytes `BLOCKED` |
++| `durable-check`, `build_catalog.py`, `report` | catalog provenance and report regeneration | reproducible research artifact; no new CI/workflow |
++
+ ## Profiles
+ 
+ | Profile | Purpose | Status |
+@@ -56,7 +93,7 @@ python3 tools/arena-runtime-manager/arena_runtime_manager.py report
+ 
+ ## Evidence rules
+ 
+-- Status vocabulary: `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE`. A zero exit code alone is not a generic PASS; the aggregate smoke status reflects the strictest per-operation receipt.
++- Status dimensions follow [ARENA_AGENT_MASTER_PROMPT.md](../../references/ARENA_AGENT_MASTER_PROMPT.md) §0.1: capability status, workflow state and scope are separate. W11+ receipts use the capability-status values `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE`; historical `PENDING` in strict-reaudit point 08 is a workflow state, not a capability status. A zero exit code alone is not a generic PASS; the aggregate smoke status reflects the strictest per-operation receipt.
+ - Every nontrivial claim records command, version, output, observed/inferred distinction, and coverage not established.
+ - No software Mesa/headless result is reported as GPU or real-device coverage. No real-device, headful, mobile, accessibility, or print coverage was established.
+ - External `bwrap` is whole-command OS containment with `--share-net` and `Seccomp=0`; it is **not** WebKit's internal sandbox.
+@@ -72,3 +109,4 @@ python3 tools/arena-runtime-manager/arena_runtime_manager.py report
+ - Native / compute: [`results/native-build.json`](results/native-build.json).
+ - CI: [`results/ci-evidence.json`](results/ci-evidence.json).
+ - WebKit sandbox source and rebuild estimate: [`results/webkit-sandbox-source.json`](results/webkit-sandbox-source.json), [`WEBKIT_REBUILD_ESTIMATE.md`](WEBKIT_REBUILD_ESTIMATE.md).
++- W12 integration package and PR #608 handoff: [`manifest.json`](../arena-w12-integration/manifest.json), [`REPORT.md`](../arena-w12-integration/REPORT.md).
+diff --git a/verification/arena-w12-integration/REPORT.md b/verification/arena-w12-integration/REPORT.md
+new file mode 100644
+index 0000000..72dcbc1
+--- /dev/null
++++ b/verification/arena-w12-integration/REPORT.md
+@@ -0,0 +1,70 @@
++# W12 Operational Instructions Upgrade — integration report
++
++**Base HEAD:** `0924bfe5bb3a3f8d41d3ad639447c4fe1bc1836e` · **actual MAIN:** `d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9` · **branch:** `arena/c13e3c10-auditrepo` (active).
++**Capability status:** `PARTIAL` · **workflow state:** `COMPLETE` for this W12 documentation package after push/readback · **scope:** project acceptance `NOT_REQUIRED`.
++
++This is a practical upgrade of the existing Arena instruction system, not a new testing wave and not a parallel prompt. The W12-only patch is [`W12_CHANGES.patch`](W12_CHANGES.patch); it is reproducible against `0924bfe`, contains only the agreed W12 files and excludes itself. The full 78-commit branch history was **not** proposed as a wholesale merge and no new PR was created.
++
++## Что улучшено
++
++- [`ARENA_AGENT_MASTER_PROMPT.md`](../../references/ARENA_AGENT_MASTER_PROMPT.md): устранено представление архива `2026-12-01` как единственного источника evidence; добавлена навигация по датированным releases; введены три независимых измерения статусов; добавлена компактная маршрутизация «задача → capability index → профильный модуль → нужный профиль → task-specific smoke → evidence». Runtime Manager не обязателен для каждой задачи; полный инвентарь и полный аудит перед задачей не требуются.
++- [`RUNTIME_MANAGER.md`](../arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md): единственная каноническая точка восстановления. Добавлены точная версия/SHA-256 каталога, специальный WebKit SHA, approved hosts, resource preflight, таблица точных `PROFILES`, разделение «working recipe» и «research harness». Команды `restore` больше не дублируются в профильных модулях.
++- [`ARENA_BROWSER_READINESS.md`](../../references/ARENA_BROWSER_READINESS.md) §13, [`ARENA_MEDIA_AV.md`](../../references/ARENA_MEDIA_AV.md) §7, [`ARENA_TOOLING_PROFILING.md`](../../references/ARENA_TOOLING_PROFILING.md) §7: условия применения, task-specific smoke, сохранение receipt и точные границы. Нет restore-команд, нет копирования W11+ исследовательских матриц как обычной приёмки.
++- [`ARENA_ENVIRONMENT_PASSPORT.md`](../../references/ARENA_ENVIRONMENT_PASSPORT.md): добавлена только навигационная пометка; исторические датированные записи не изменены.
++- [`PROJECT_VALUE.md`](../arena-capability-expansion-2026-12-13/PROJECT_VALUE.md): таблица «практическая задача будущего MAX → возможность/профиль → готовый рецепт → проверка → исследовательский артефакт → оставшееся ограничение».
++- [`manifest.json`](manifest.json): исходный HEAD, точные файлы, SHA исходных файлов, ownership, все PR-пересечения, команды проверки, итоговые ограничения и предложения для интегратора PR #608.
++- [`check_links.py`](check_links.py): локальная read-only проверка ссылок, запрещённых правок, каноничности restore-команд и наличия трёх измерений статусов.
++
++## Три измерения статусов
++
++| Измерение | Значения |
++|---|---|
++| Capability status | `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE` |
++| Workflow state | `PENDING`, `IN_PROGRESS`, `COMPLETE` |
++| Scope | `NOT_REQUIRED` |
++
++Legacy-токены в исторических строках и receipts не переписываются. `NOT_REPRODUCIBLE` интерпретируется контекстно и **не приравнивается автоматически** к `BLOCKED`; `PENDING` из strict re-audit point 08 — workflow state, а не capability status. Каноническое определение — Guide §0.1.
++
++## Failed Deep Audit MAIN — separate analysis
++
++Run [`49150321359`](https://github.com/FedorMilovanov/AuditRepo/actions/runs/49150321359) (`AuditRepo Deep Audit`, `main`, `d2f77cb`, 2026-12-13T19:00:01Z→19:02:46Z) завершился `failure`. Упал `repository-history-forensic`; `preflight`, `validate`, `matrix-evidence-coverage` — `success`. Annotations: предупреждение о Node.js 20 / принудительном Node.js 24 и `Process completed with exit code 1`. Известны размеры артефактов `47,346` и `3,597,769` B; сырые байты логов/артефактов остаются `BLOCKED`.
++
++Это отдельное CI-событие фактического MAIN: **не** валидация W11+, **не** независимая WebKit-сертификация и **не** доказательство готовности всей среды. Ни один новый workflow/run не создавался. Машинный receipt: [`ci-evidence.json`](../arena-capability-expansion-2026-12-13/results/ci-evidence.json).
++
++## WebKit boundary
++
++Финальный strict re-audit остаётся `PARTIAL — 8 PASS, 1 PARTIAL, 1 PENDING`: point 05 `PARTIAL` (external bwrap PASS, internal WebKit sandbox NOT ESTABLISHED), point 08 workflow `PENDING` (нет независимого результата второго агента). W11+ не повышал этот статус. Независимая сертификация WebKit не смешивается с готовностью всей Arena; software Mesa/headless ≠ GPU; external `bwrap` ≠ внутренний browser sandbox; API ≠ физическое устройство.
++
++## Оставшиеся gaps
++
++- `PARTIAL`: общая capability release, WebKit internal sandbox, документы/connector как единый pipeline, CI metadata recovery, native builds aggregate.
++- `BLOCKED`: official Playwright Firefox r1572/159.0; Python C extension без `Python.h`; raw CI log/artifact bytes; CDN/OCI/apt/release-asset hosts вне allowlist.
++- `NOT_TESTED`: Rust/Go, GPU offload, real devices, headful/mobile, full accessibility, arbitrary scan OCR, project-named acceptance.
++- Workflow `PENDING`: handoff предложений интегратору PR #608; независимое воспроизведение WebKit point 08.
++- Scope `NOT_REQUIRED`: product acceptance, backlog/PR creation, merge/deploy.
++
++## PR #608 handoff
++
++W12 **не редактировал** `CAPABILITY_MATRIX.md`, `ARENA_DOCUMENTS_PDF_OCR.md`, `ARENA_HOST_TOOLS_NETWORK.md`, `ARENA_GIT_WORKFLOW.md`, `ARENA_COLLABORATIVE_WORKFLOW.md`, даже в других hunk. Все предложения вынесены в `manifest.json` → `pr608Handoff.proposals` и передаются интегратору PR #608 комментарием после push. Workflow state handoff — `PENDING`; применяются только после согласования.
++
++Также не тронуты `ARENA_CORE_PROMPT.md` (PR #758), `README.md` (PR #747/#544), `AUDITREPO_OPERATING_MODEL.md`, validator и workflows (PR #747). Ранее добавленная W11+ ссылка в README оставлена нетронутой; её пересечение с #747/#544 зафиксировано в manifest для интегратора.
++
++## Validation actually run
++
++`python3 verification/arena-w12-integration/check_links.py` → `ok: true`; `brokenLinks: 0`, `forbiddenModified: 0`, `restoreCommandFiles` = только `verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md`, `statusDimensionsPresent: true`, `notReproducibleContextPresent: true`. Проверено 11 изменённых файлов, из них 8 Markdown.
++
++`git diff --check 0924bfe..HEAD -- . ':(exclude)verification/arena-w12-integration/W12_CHANGES.patch'` → OK. Сам patch-артефакт исключён из whitespace-проверки: строки контекста unified diff начинаются с `+ ` и технически выглядят как trailing space. `python3 -m json.tool verification/arena-w12-integration/manifest.json` → OK. `sha256sum tools/arena-runtime-manager/runtime-catalog.json` → `9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a`.
++
++`git apply --check W12_CHANGES.patch` в чистом worktree на `0924bfe` → OK; затем реальный `git apply` и побайтное сравнение 10/10 файлов пакета (кроме самого patch) с рабочим деревом → 0 расхождений. Patch не содержит своего собственного `diff --git` и не включает 78 коммитов ветки.
++
++`python3 scripts/validate_audit_repo.py` → ожидаемая **пред-existing** ошибка `unexpected root directory: tools/`. Каталог `tools/` уже был в ветке W11+, валидатор и `ALLOWED_ROOT_DIRS` принадлежат PR #747; W12 не менял validator, не добавлял CI workflow и не делал system install.
++
++Повторная проверка ownership: 19 открытых PR, включая #758 (CORE), #747/#544 (README/Operating Model) и #608 (пять reference-файлов). Ни один из 11 W12-файлов не пересекается с файлами открытых PR; ни один запрещённый файл не изменён. `git ls-remote origin main arena/c13e3c10-auditrepo` перед W12 commit: `main d2f77cb`, branch `0924bfe`; `origin/main...HEAD` = `0 78`.
++
++CORE-противоречий не найдено: правило CORE «не объявляй BLOCKED по одному отсутствующему бинарнику / не повторяй весь аудит» согласовано с Guide §5.2, §11 и §14. Терминология сведена к трём измерениям; `PENDING` не входит в capability status; `NOT_REPRODUCIBLE` сохранён как контекстный legacy-токен. Дублирования restore-команд нет: фактическая команда восстановления присутствует только в каноническом `RUNTIME_MANAGER.md`; отчёт лишь упоминает этот факт.
++
++Google Drive в этом диалоге подключён, но выключен; коннектор не использовался. Remote HEAD/readback после W12 push и handoff PR #608 фиксируются в финальном ответе.
++
++## Фактический diff
++
++Фактический W12-only diff находится в [`W12_CHANGES.patch`](W12_CHANGES.patch). Он применяется к чистому `0924bfe` через `git apply --check`, не содержит 78 коммитов ветки и не включает сам себя. Итоговый `git diff --stat 0924bfe..HEAD` показывается в финальном ответе после push и remote readback.
+diff --git a/verification/arena-w12-integration/check_links.py b/verification/arena-w12-integration/check_links.py
+new file mode 100644
+index 0000000..21fa90c
+--- /dev/null
++++ b/verification/arena-w12-integration/check_links.py
+@@ -0,0 +1,101 @@
++#!/usr/bin/env python3
++"""Bounded documentation checks for the W12-only integration package.
++
++Read-only: resolves relative Markdown links, confirms that W12 did not edit
++owner-protected files, and confirms restore commands live only in the
++canonical Runtime Manager document. No network, CI, or system changes.
++"""
++from __future__ import annotations
++
++import json
++import re
++import subprocess
++from pathlib import Path
++
++BASE = "0924bfe5bb3a3f8d41d3ad639447c4fe1bc1836e"
++ROOT = Path(__file__).resolve().parents[2]
++LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
++FORBIDDEN = {
++    "README.md",
++    "AUDITREPO_OPERATING_MODEL.md",
++    "references/ARENA_CORE_PROMPT.md",
++    "references/CAPABILITY_MATRIX.md",
++    "references/ARENA_DOCUMENTS_PDF_OCR.md",
++    "references/ARENA_HOST_TOOLS_NETWORK.md",
++    "references/ARENA_GIT_WORKFLOW.md",
++    "references/ARENA_COLLABORATIVE_WORKFLOW.md",
++    "scripts/validate_audit_repo.py",
++    "scripts/validate_audit_repo_regression_test.py",
++}
++CANONICAL_RESTORE = "verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md"
++
++
++def changed_files() -> list[str]:
++    tracked = subprocess.check_output(
++        ["git", "diff", "--name-only", BASE, "--"], cwd=ROOT, text=True
++    ).splitlines()
++    untracked = subprocess.check_output(
++        ["git", "ls-files", "--others", "--exclude-standard"], cwd=ROOT, text=True
++    ).splitlines()
++    return sorted(set(tracked) | set(untracked))
++
++
++def main() -> int:
++    files = changed_files()
++    broken: list[dict[str, str]] = []
++    restore_files: list[str] = []
++    for rel in files:
++        path = ROOT / rel
++        if not path.is_file() or path.suffix != ".md":
++            continue
++        text = path.read_text(encoding="utf-8")
++        # An actual restore command, not a prose mention of the flag.
++        if "restore --profiles" in text and "arena_runtime_manager.py" in text:
++            restore_files.append(rel)
++        for match in LINK.finditer(text):
++            url = match.group(1).strip().split()[0]
++            if url.startswith(("http://", "https://", "mailto:", "data:", "#")):
++                continue
++            target_rel = url.split("#", 1)[0]
++            if not target_rel:
++                continue
++            target = (path.parent / target_rel).resolve()
++            if not target.exists():
++                broken.append({"file": rel, "link": url, "resolved": str(target)})
++
++    master = (ROOT / "references/ARENA_AGENT_MASTER_PROMPT.md").read_text(encoding="utf-8")
++    status_dimensions = all(
++        token in master
++        for token in (
++            "### 0.1 Status dimensions",
++            "**Capability status**",
++            "**Workflow state**",
++            "**Scope**",
++            "`NOT_REPRODUCIBLE`",
++        )
++    )
++    not_reproducible_context = "Do **not** automatically equate it with `BLOCKED`" in master
++    result = {
++        "baseHead": BASE,
++        "changedFileCount": len(files),
++        "markdownFileCount": sum(1 for f in files if f.endswith(".md")),
++        "brokenLinks": broken,
++        "forbiddenModified": sorted(set(files) & FORBIDDEN),
++        "restoreCommandFiles": sorted(restore_files),
++        "canonicalRestoreFile": CANONICAL_RESTORE,
++        "statusDimensionsPresent": status_dimensions,
++        "notReproducibleContextPresent": not_reproducible_context,
++    }
++    result["ok"] = (
++        not broken
++        and not result["forbiddenModified"]
++        and restore_files == [CANONICAL_RESTORE]
++        and status_dimensions
++        and not_reproducible_context
++    )
++    print(json.dumps(result, ensure_ascii=False, indent=2))
++    return 0 if result["ok"] else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w12-integration/manifest.json b/verification/arena-w12-integration/manifest.json
+new file mode 100644
+index 0000000..71b96ce
+--- /dev/null
++++ b/verification/arena-w12-integration/manifest.json
+@@ -0,0 +1,543 @@
++{
++  "schemaVersion": "2026-12-13-w12-1",
++  "generatedAt": "2026-12-14T04:58:04Z",
++  "purpose": "Minimal W12-only integration package for Arena operational instructions; no 78-commit wholesale merge and no new PR.",
++  "repository": "FedorMilovanov/AuditRepo",
++  "repositoryOwner": "FedorMilovanov",
++  "ownerSource": "OWNER.md",
++  "branch": "arena/c13e3c10-auditrepo",
++  "branchStatus": "active",
++  "baseCommitFromBranchNote": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
++  "actualMainHead": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
++  "sourceHead": "0924bfe5bb3a3f8d41d3ad639447c4fe1bc1836e",
++  "w12BaseHead": "0924bfe5bb3a3f8d41d3ad639447c4fe1bc1836e",
++  "patch": {
++    "path": "verification/arena-w12-integration/W12_CHANGES.patch",
++    "relativeTo": "0924bfe5bb3a3f8d41d3ad639447c4fe1bc1836e",
++    "selfExcluded": true,
++    "selfExclusionReason": "A patch cannot reproducibly contain its own final bytes; applying the patch and copying this one artifact recreates the full W12 integration package.",
++    "containsOnlyAgreedNewChanges": true,
++    "contains78CommitHistory": false
++  },
++  "statusDimensions": {
++    "capabilityStatus": [
++      "VERIFIED",
++      "VERIFIED_SESSION_SPECIFIC",
++      "PARTIAL",
++      "BLOCKED",
++      "NOT_TESTED",
++      "UNSAFE"
++    ],
++    "workflowState": [
++      "PENDING",
++      "IN_PROGRESS",
++      "COMPLETE"
++    ],
++    "scope": [
++      "NOT_REQUIRED"
++    ],
++    "legacyTokenRule": "Preserve historical tokens; interpret contextually. NOT_REPRODUCIBLE is never automatically BLOCKED. PENDING in strict-reaudit point 08 is workflow state, not capability status.",
++    "canonicalSource": "references/ARENA_AGENT_MASTER_PROMPT.md §0.1"
++  },
++  "capabilityStatus": "PARTIAL",
++  "workflowState": "COMPLETE",
++  "workflowStateNote": "COMPLETE for the W12 documentation package after commit/push/readback; PR #608 handoff remains PENDING.",
++  "projectAcceptanceScope": "NOT_REQUIRED",
++  "openPrRecheck": {
++    "count": 19,
++    "pulls": [
++      {
++        "number": 759,
++        "title": "GB Atlas · Авраам W15 — выпуск W13, досье и проверка совместимости с MAX ATLAS",
++        "headRef": "astro/gb-atlas-avraam-w04",
++        "baseRef": "main",
++        "updatedAt": "2026-12-13T06:48:46Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759"
++      },
++      {
++        "number": 758,
++        "title": "docs(arena): introduce PROTOTYPE LOOP ORIGINAL as universal product development mode",
++        "headRef": "lane/prototype-loop-original-20261212",
++        "baseRef": "main",
++        "updatedAt": "2026-12-12T08:01:22Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/758"
++      },
++      {
++        "number": 757,
++        "title": "ce1a1eed: G09 Visual Loop addendum 4 — W453 fix head 63c03fcd re-verification (continuation of merged #748)",
++        "headRef": "arena/ce1a1eed-auditrepo",
++        "baseRef": "main",
++        "updatedAt": "2026-12-12T05:30:24Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/757"
++      },
++      {
++        "number": 747,
++        "title": "policy(audit): make matrix reconciliation optional and non-blocking",
++        "headRef": "lane/audit-notebook-advisory-20261210",
++        "baseRef": "main",
++        "updatedAt": "2026-12-12T07:58:21Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/747"
++      },
++      {
++        "number": 746,
++        "title": "docs(gb): reverify GENEALOGY and MAPS source evidence",
++        "headRef": "arena/0f6c1b22-auditrepo",
++        "baseRef": "main",
++        "updatedAt": "2026-12-12T02:34:58Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/746"
++      },
++      {
++        "number": 745,
++        "title": "research(g09): add reproducible Dagre vs d3-dag comparison",
++        "headRef": "arena/b9a71559-auditrepo",
++        "baseRef": "main",
++        "updatedAt": "2026-12-10T23:28:59Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/745"
++      },
++      {
++        "number": 744,
++        "title": "docs(research): deliver biblical atlas architecture notes",
++        "headRef": "arena/25e30f8e-auditrepo",
++        "baseRef": "main",
++        "updatedAt": "2026-12-12T05:26:13Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/744"
++      },
++      {
++        "number": 741,
++        "title": "G09 research package: coordinator-claim verification (15/15 MATCH), archive-blocker narrowing, gold candidates (VT API morph, mating-unit layout)",
++        "headRef": "arena/08a46aa2-auditrepo",
++        "baseRef": "main",
++        "updatedAt": "2026-12-12T03:04:01Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/741"
++      },
++      {
++        "number": 739,
++        "title": "incoming(arena-8533aa13): GB atlas waves 1–7 — archaeology, chronology reverify, G09 data map, gold, anchored-expansion lab (H1–H7)",
++        "headRef": "arena/8533aa13-auditrepo",
++        "baseRef": "main",
++        "updatedAt": "2026-12-12T05:32:36Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/739"
++      },
++      {
++        "number": 738,
++        "title": "docs(gb): atlas wave 1 — REF04/06/09, July geometry archaeology, W45 landed proof, gold research",
++        "headRef": "arena/bf3d809e-auditrepo",
++        "baseRef": "main",
++        "updatedAt": "2026-12-11T00:02:24Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/738"
++      },
++      {
++        "number": 737,
++        "title": "docs(gb): REF06/09 data-bridge verification and July L0/L1 geometry classification",
++        "headRef": "arena/084415e4-auditrepo",
++        "baseRef": "main",
++        "updatedAt": "2026-12-12T05:27:23Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/737"
++      },
++      {
++        "number": 736,
++        "title": "audit(gb): G09 genealogy atlas — layout model is the root, not the renderer",
++        "headRef": "arena/0d90a7bb-auditrepo",
++        "baseRef": "main",
++        "updatedAt": "2026-12-12T05:30:22Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/736"
++      },
++      {
++        "number": 734,
++        "title": "docs(gb): Spatial Atlas QUALITY FIRST — engine research and reuse plan",
++        "headRef": "docs/gb-spatial-atlas-quality-first-20261210",
++        "baseRef": "main",
++        "updatedAt": "2026-12-12T05:31:32Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/734"
++      },
++      {
++        "number": 613,
++        "title": "audit(gb-is-my-strength): wave 8 intake (slot 8)",
++        "headRef": "arena/d27f8683-auditrepo",
++        "baseRef": "main",
++        "updatedAt": "2026-12-10T07:39:01Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/613"
++      },
++      {
++        "number": 608,
++        "title": "audit(gb-is-my-strength): Факел-8 — источники и поверхности (2026-12-01)",
++        "headRef": "arena/731624f9-auditrepo",
++        "baseRef": "main",
++        "updatedAt": "2026-12-10T08:21:00Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/608"
++      },
++      {
++        "number": 545,
++        "title": "prototype(gb): Premium 3D Library V5 — source, cabinet, levels, real-browser evidence",
++        "headRef": "lane/gb-premium-3d-library-lab-20261108",
++        "baseRef": "main",
++        "updatedAt": "2026-12-09T05:29:33Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/545"
++      },
++      {
++        "number": 544,
++        "title": "docs(audit): distinguish development department from audit work queue",
++        "headRef": "lane/development-department-index-20261108",
++        "baseRef": "main",
++        "updatedAt": "2026-12-10T09:49:02Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/544"
++      },
++      {
++        "number": 543,
++        "title": "prototype(horeb): Moses from Nile to Horeb + 42-dossier archive (Draft)",
++        "headRef": "lane/horeb-3d-lab-20261108",
++        "baseRef": "main",
++        "updatedAt": "2026-12-09T05:29:35Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/543"
++      },
++      {
++        "number": 538,
++        "title": "prototype(gb): preserve Arena Names of God A/B original workspaces",
++        "headRef": "lane/imena-boga-arena-reference-20261107",
++        "baseRef": "main",
++        "updatedAt": "2026-12-10T08:57:08Z",
++        "url": "https://github.com/FedorMilovanov/AuditRepo/pull/538"
++      }
++    ]
++  },
++  "changedFiles": [
++    {
++      "path": "references/ARENA_AGENT_MASTER_PROMPT.md",
++      "action": "modified",
++      "sourceGitBlobSha": "815716c03e408471bc95c574af68bead0d8d1d9e",
++      "sourceSha256": "e33c964335e65eed091b7c5011f7b3a487d1b778d44201c5faed49799798c0c4",
++      "openPrIntersections": [],
++      "owner": "unowned by open PRs"
++    },
++    {
++      "path": "references/ARENA_BROWSER_READINESS.md",
++      "action": "modified",
++      "sourceGitBlobSha": "f829bdf498435e96492dd4334c97fcd08318609d",
++      "sourceSha256": "eea6b6683dbd8f7d11dceec8acf3c70d751221f8ffbe4dd6f3010712c72dcced",
++      "openPrIntersections": [],
++      "owner": "unowned by open PRs"
++    },
++    {
++      "path": "references/ARENA_ENVIRONMENT_PASSPORT.md",
++      "action": "modified",
++      "sourceGitBlobSha": "9b69754fa733c55ed1d6dde1fe183b39eea1f447",
++      "sourceSha256": "9042abd8a0cd592b7f8a2b964aa2460403e9fa01fba3bd213f07b21a6714c32c",
++      "openPrIntersections": [],
++      "owner": "unowned by open PRs"
++    },
++    {
++      "path": "references/ARENA_MEDIA_AV.md",
++      "action": "modified",
++      "sourceGitBlobSha": "118d0246218ae15e3e4542adc5adcc5ee791871c",
++      "sourceSha256": "0182c41e011babbb046e943f3bfaae0837bdbf0db17b0a9ff0b3fd67ec24942e",
++      "openPrIntersections": [],
++      "owner": "unowned by open PRs"
++    },
++    {
++      "path": "references/ARENA_TOOLING_PROFILING.md",
++      "action": "modified",
++      "sourceGitBlobSha": "4e7a3de5fee4ff329fb9e5ad1b28f03814311ea9",
++      "sourceSha256": "3024c03746786ab9a2731ae046ac27ee9c72fae4b0424698ebc7ff72ce09029b",
++      "openPrIntersections": [],
++      "owner": "unowned by open PRs"
++    },
++    {
++      "path": "verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md",
++      "action": "modified",
++      "sourceGitBlobSha": "e31b8e3590e4a3dce0bff7d1c5e7a8dfdbfaf27d",
++      "sourceSha256": "3227e33d8ae78994fd2f64ea65363a295f4442b2e33b1259b50aa1673d7d90ef",
++      "openPrIntersections": [],
++      "owner": "unowned by open PRs"
++    },
++    {
++      "path": "verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md",
++      "action": "modified",
++      "sourceGitBlobSha": "373de4f812499b82d996b2d07d13fdf5bc735e94",
++      "sourceSha256": "9525a4cefbcbb43c951f2d06d8bc3f2800e9335c3fac155ba43cd37359304868",
++      "openPrIntersections": [],
++      "owner": "unowned by open PRs"
++    },
++    {
++      "path": "verification/arena-w12-integration/REPORT.md",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "openPrIntersections": [],
++      "owner": "unowned by open PRs"
++    },
++    {
++      "path": "verification/arena-w12-integration/W12_CHANGES.patch",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "openPrIntersections": [],
++      "owner": "unowned by open PRs"
++    },
++    {
++      "path": "verification/arena-w12-integration/check_links.py",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "openPrIntersections": [],
++      "owner": "unowned by open PRs"
++    },
++    {
++      "path": "verification/arena-w12-integration/manifest.json",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "openPrIntersections": [],
++      "owner": "unowned by open PRs"
++    }
++  ],
++  "excludedFiles": [
++    {
++      "path": "README.md",
++      "action": "modified",
++      "sourceGitBlobSha": "78893b7f8afbe36e396da4672e9339587bc55203",
++      "sourceSha256": "c73ddd6d1fff0d6884867c6b7b641a7ca57e82c44bf0a2519f3acb77b87119bd",
++      "openPrIntersections": [
++        544,
++        747
++      ],
++      "owner": "see open PR intersections",
++      "w12EditorialAction": "NONE",
++      "reason": "Owner/active-PR boundary; proposals only where applicable."
++    },
++    {
++      "path": "AUDITREPO_OPERATING_MODEL.md",
++      "action": "modified",
++      "sourceGitBlobSha": "e9df228aeeba2c62999d94dd58738e54ca1b3b6c",
++      "sourceSha256": "cf1d4d7fbcad9efc4b801099fec43c43383f13733fa2985ced556e343650aa95",
++      "openPrIntersections": [
++        747
++      ],
++      "owner": "see open PR intersections",
++      "w12EditorialAction": "NONE",
++      "reason": "Owner/active-PR boundary; proposals only where applicable."
++    },
++    {
++      "path": "references/ARENA_CORE_PROMPT.md",
++      "action": "modified",
++      "sourceGitBlobSha": "03c0eb0a7e73c18c69770074d2c818ff00502452",
++      "sourceSha256": "f328e88e5efd16e94722ed59c793b1c3306d1ea200b18003d5023f6a8534a506",
++      "openPrIntersections": [
++        758
++      ],
++      "owner": "see open PR intersections",
++      "w12EditorialAction": "NONE",
++      "reason": "Owner/active-PR boundary; proposals only where applicable."
++    },
++    {
++      "path": "references/CAPABILITY_MATRIX.md",
++      "action": "modified",
++      "sourceGitBlobSha": "00853f9e8b33275998c5374d30b177a59da8534c",
++      "sourceSha256": "b1584b8311bd1b596c4277a30166d270bedc511b66dc0d84838630b1ff9f98aa",
++      "openPrIntersections": [
++        608
++      ],
++      "owner": "see open PR intersections",
++      "w12EditorialAction": "NONE",
++      "reason": "Owner/active-PR boundary; proposals only where applicable."
++    },
++    {
++      "path": "references/ARENA_DOCUMENTS_PDF_OCR.md",
++      "action": "modified",
++      "sourceGitBlobSha": "1e2a33d7f9feb986285413e9de37219a49b78f0e",
++      "sourceSha256": "733b651191262df0d6b8ee46f2c450dfecd824059e85db5104f41f5f8bad188a",
++      "openPrIntersections": [
++        608
++      ],
++      "owner": "see open PR intersections",
++      "w12EditorialAction": "NONE",
++      "reason": "Owner/active-PR boundary; proposals only where applicable."
++    },
++    {
++      "path": "references/ARENA_HOST_TOOLS_NETWORK.md",
++      "action": "modified",
++      "sourceGitBlobSha": "7c64b6e132b5e63299e6cbf2029769acca5c19af",
++      "sourceSha256": "c26147fbc534857b48dbd5ee32cf43929f35dbd28040e5a01a14a576a533368d",
++      "openPrIntersections": [
++        608
++      ],
++      "owner": "see open PR intersections",
++      "w12EditorialAction": "NONE",
++      "reason": "Owner/active-PR boundary; proposals only where applicable."
++    },
++    {
++      "path": "references/ARENA_GIT_WORKFLOW.md",
++      "action": "modified",
++      "sourceGitBlobSha": "85eeeb0245da332221f306d1921ae49052b3c614",
++      "sourceSha256": "f379d4fea509c72a3069bf22548908d5d014fbb1dea1ef3e773aa9f3ef92f95f",
++      "openPrIntersections": [
++        608
++      ],
++      "owner": "see open PR intersections",
++      "w12EditorialAction": "NONE",
++      "reason": "Owner/active-PR boundary; proposals only where applicable."
++    },
++    {
++      "path": "references/ARENA_COLLABORATIVE_WORKFLOW.md",
++      "action": "modified",
++      "sourceGitBlobSha": "ab9ceeb3647a239bf2b1d3cb2e6e0666ffb024b6",
++      "sourceSha256": "7cd2960e84b63846fc6322a39b161ff3edecafc39e515b602da6c2ccb6becdab",
++      "openPrIntersections": [
++        608
++      ],
++      "owner": "see open PR intersections",
++      "w12EditorialAction": "NONE",
++      "reason": "Owner/active-PR boundary; proposals only where applicable."
++    },
++    {
++      "path": "scripts/validate_audit_repo.py",
++      "action": "modified",
++      "sourceGitBlobSha": "c0ff6d7ff15a0c538ea7f8e849d1f54e745d80ce",
++      "sourceSha256": "9aeae80be92adaa40dc898e601960326ed3f4d115d08a9399cdf28d523955ad7",
++      "openPrIntersections": [
++        747
++      ],
++      "owner": "see open PR intersections",
++      "w12EditorialAction": "NONE",
++      "reason": "Owner/active-PR boundary; proposals only where applicable."
++    },
++    {
++      "path": "scripts/validate_audit_repo_regression_test.py",
++      "action": "modified",
++      "sourceGitBlobSha": "25f8899b9860f8efc64f0853c25369f7755799f3",
++      "sourceSha256": "d026fcaf832feed95d5bce19485c907cdb0f3b9093f62a60d159688af7291637",
++      "openPrIntersections": [
++        747
++      ],
++      "owner": "see open PR intersections",
++      "w12EditorialAction": "NONE",
++      "reason": "Owner/active-PR boundary; proposals only where applicable."
++    },
++    {
++      "path": ".github/workflows/auditrepo-deep-audit.yml",
++      "action": "modified",
++      "sourceGitBlobSha": "49eea766f718e7b5f07904402b990aab7d1fab0f",
++      "sourceSha256": "7cab1c0800699aaa71c0b8943b2b63194e13d0922eb235414a953d66517725d8",
++      "openPrIntersections": [
++        747
++      ],
++      "owner": "see open PR intersections",
++      "w12EditorialAction": "NONE",
++      "reason": "Owner/active-PR boundary; proposals only where applicable."
++    },
++    {
++      "path": ".github/workflows/auditrepo-validate.yml",
++      "action": "modified",
++      "sourceGitBlobSha": "86fd365bcedca4beca86d3f47d91fa8374aa181a",
++      "sourceSha256": "c402b406d3b4685bd6e04b93e304663c0fc805fbeca5ed6037d16c0f7823bcb2",
++      "openPrIntersections": [
++        545,
++        747
++      ],
++      "owner": "see open PR intersections",
++      "w12EditorialAction": "NONE",
++      "reason": "Owner/active-PR boundary; proposals only where applicable."
++    }
++  ],
++  "pr608Handoff": {
++    "targetPr": 608,
++    "integrator": "PR #608 integrator / repository owner",
++    "workflowState": "PENDING",
++    "delivery": "gh pr comment 608 after W12 commit push; no W12 edit to PR #608 files",
++    "instruction": "Apply the proposals below only after integrator review. A non-conflicting hunk is still owned by PR #608 and was not treated as free.",
++    "proposals": [
++      {
++        "file": "references/CAPABILITY_MATRIX.md",
++        "ownerPr": 608,
++        "workflowState": "PENDING",
++        "proposedInsertion": "After the existing status-vocabulary line, add: \"W12 status dimensions: capability status = VERIFIED / VERIFIED_SESSION_SPECIFIC / PARTIAL / BLOCKED / NOT_TESTED / UNSAFE; workflow state = PENDING / IN_PROGRESS / COMPLETE; scope = NOT_REQUIRED. Historical rows are not rewritten. NOT_REPRODUCIBLE is interpreted contextually, never automatically BLOCKED; strict-reaudit PENDING is workflow state. See ARENA_AGENT_MASTER_PROMPT.md §0.1 and verification/arena-w12-integration/manifest.json.\"",
++        "reason": "Reconcile old and W11+ status systems without silently rewriting historical evidence."
++      },
++      {
++        "file": "references/ARENA_DOCUMENTS_PDF_OCR.md",
++        "ownerPr": 608,
++        "workflowState": "PENDING",
++        "proposedInsertion": "Add a W12 task-routing section: conditions for PDF/DOCX/XLSX/PPTX/OCR, profiles `documents ocr` by reference only, one task-relevant smoke, connector text ≠ raw local PDF, clean synthetic OCR limit, and a pointer to RUNTIME_MANAGER.md as the single restore-command source. Do not copy restore commands.",
++        "reason": "Turn W11+ document receipts into a practical future-MAX recipe while preserving PR #608 ownership."
++      },
++      {
++        "file": "references/ARENA_HOST_TOOLS_NETWORK.md",
++        "ownerPr": 608,
++        "workflowState": "PENDING",
++        "proposedInsertion": "Add a W12 navigation subsection for `gh api` / CI metadata and a separate Deep Audit MAIN analysis: run 49150321359 at d2f77cb failed in repository-history-forensic, preflight/validate/matrix-evidence-coverage passed, Node 20 deprecation warning + exit code 1, artifact sizes known, raw logs/artifact bytes BLOCKED. State explicitly that this is not W11+ validation or WebKit certification.",
++        "reason": "Keep CI/network evidence separate from capability readiness; no new workflow or raw-log claim."
++      },
++      {
++        "file": "references/ARENA_GIT_WORKFLOW.md",
++        "ownerPr": 608,
++        "workflowState": "PENDING",
++        "proposedInsertion": "Add a short W12 reproducibility note: `W12_CHANGES.patch` is generated against exact HEAD 0924bfe, excludes itself, contains only agreed W12 files, and must be applied by the integrator after ownership/PR intersection review; no 78-commit wholesale merge.",
++        "reason": "Make the minimal integration package discoverable without editing PR #608 files from W12."
++      },
++      {
++        "file": "references/ARENA_COLLABORATIVE_WORKFLOW.md",
++        "ownerPr": 608,
++        "workflowState": "PENDING",
++        "proposedInsertion": "Add one sentence pointing to Guide §0.1 status dimensions and §5.2 task routing: use only the needed module/profile, no full inventory before every task, no repeated completed research.",
++        "reason": "Align coordination language with the corrected three-dimensional vocabulary."
++      }
++    ]
++  },
++  "deepAuditMain": {
++    "runId": 49150321359,
++    "workflowName": "AuditRepo Deep Audit",
++    "headBranch": "main",
++    "headSha": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
++    "conclusion": "failure",
++    "createdAt": "2026-12-13T19:00:01Z",
++    "updatedAt": "2026-12-13T19:02:46Z",
++    "checkRuns": [
++      {
++        "name": "repository-history-forensic",
++        "conclusion": "failure"
++      },
++      {
++        "name": "matrix-evidence-coverage",
++        "conclusion": "success"
++      },
++      {
++        "name": "preflight",
++        "conclusion": "success"
++      },
++      {
++        "name": "validate",
++        "conclusion": "success"
++      }
++    ],
++    "annotations": [
++      "Node.js 20 deprecation warning for actions/setup-node forced to Node.js 24",
++      "Process completed with exit code 1"
++    ],
++    "artifactSizes": {
++      "auditrepo-history-forensic-49150321359": 47346,
++      "deep-matrix-coverage-49150321359": 3597769
++    },
++    "rawLogAndArtifactBytes": "BLOCKED",
++    "separateInterpretation": "CI failure at actual MAIN is a repository-history-forensic event, not W11+ capability validation, not independent WebKit certification, and not whole-environment readiness. No new workflow/run was created.",
++    "evidence": "verification/arena-capability-expansion-2026-12-13/results/ci-evidence.json"
++  },
++  "validationCommands": [
++    "python3 verification/arena-w12-integration/check_links.py",
++    "git diff --check 0924bfe..HEAD -- . ':(exclude)verification/arena-w12-integration/W12_CHANGES.patch'",
++    "python3 -m json.tool verification/arena-w12-integration/manifest.json >/dev/null",
++    "sha256sum tools/arena-runtime-manager/runtime-catalog.json",
++    "git apply --check /home/user/AuditRepo/verification/arena-w12-integration/W12_CHANGES.patch   # from a clean worktree at 0924bfe",
++    "python3 scripts/validate_audit_repo.py   # expected pre-existing branch failure: tools/ not in ALLOWED_ROOT_DIRS; PR #747 owns validator",
++    "gh api repos/FedorMilovanov/AuditRepo/pulls?state=open&per_page=100",
++    "git ls-remote origin main arena/c13e3c10-auditrepo"
++  ],
++  "finalLimitations": [
++    "General Arena readiness remains PARTIAL; dated receipts are not a platform guarantee.",
++    "Strict WebKit re-audit remains 8 PASS / 1 PARTIAL / 1 PENDING; point 05 PARTIAL, point 08 workflow PENDING. No independent WebKit certification and no whole-environment readiness claim.",
++    "Official Playwright Firefox r1572/159.0 BLOCKED; Python C extension BLOCKED; Rust/Go NOT_TESTED; raw CI log/artifact bytes BLOCKED; GPU/device/headful/full accessibility NOT_TESTED.",
++    "CORE, README, Operating Model, validator, workflows and all five PR #608 files were not edited by W12. Existing W11+ README change intersects PR #747/#544 and is left untouched for their integrator.",
++    "PR #608 proposals are PENDING handoff, not applied changes.",
++    "Current branch already contains tools/ from W11+; scripts/validate_audit_repo.py fails on that pre-existing root directory. W12 did not change the validator or add a CI workflow.",
++    "Google Drive is connected but off in this conversation; no connector was used.",
++    "W12_CHANGES.patch excludes itself and contains no 78-commit branch history; no new PR was created."
++  ]
++}
