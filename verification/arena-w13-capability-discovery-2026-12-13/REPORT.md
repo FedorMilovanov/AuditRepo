@@ -64,7 +64,7 @@
 
 Ключевая provenance:
 
-- W11+ catalog `2026-12-13-w11-1`, SHA-256 `9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a`; [runtime-catalog.json](../../tools/arena-runtime-manager/runtime-catalog.json).
+- W11+ catalog `2026-12-13-w11-1`, SHA-256 `9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a`; [runtime-catalog.json](../../scripts/arena-runtime-manager/runtime-catalog.json).
 - `webkit-debian-12.zip`: 106,290,873 B, SHA `b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba`; `webkit-debian12-libs.tar.gz`: 198,511,693 B, SHA `fe63a97e08cf59d1a135d4ae996109125fc94332d115f58fd7c91f1f50a234a4`.
 - Wheelhouse SHA-256 `5ce182db5b18621cf770856abb14ded0bc74c692159e38264892d7aa445d6917`; npm lock SHA-256 `f7c63a11f44d5e2096198fbed729ab94fb07368f4a3fe088e7c3cb3dfe9673a7`; `uvBinary /tmp/arena-w13-runtime/uv/bin/uv`.
 - Exact pins: `uv==0.13.15`, `ziglang==0.17.1`, `wasmtime==51.0.0`, `duckdb==2.0.1`, `pyarrow==26.0.1`, `opencv-python-headless==5.1.0.95`, `zstandard==0.26.0`, `psutil==7.2.2`, `lxml==6.2.1`, `defusedxml==0.7.1`, `cmake==4.5.1`, `ninja==1.13.2`, `meson==1.12.1`; npm `puppeteer-core@26.1.0`, `sharp@0.35.6`, `three@0.187.0`, `pixelmatch@8.0.0`, `pngjs@7.0.0`.
@@ -184,7 +184,7 @@ python3 -m json.tool verification/arena-w13-capability-discovery-2026-12-13/resu
 python3 -m json.tool verification/arena-w13-capability-discovery-2026-12-13/results/tool-catalog.json >/dev/null
 git diff --check 8808ca9aaf2cb49670c22f130fb8c5702351a917..HEAD -- . ':(exclude)verification/arena-w13-capability-discovery-2026-12-13/W13_CHANGES.patch'
 git apply --check verification/arena-w13-capability-discovery-2026-12-13/W13_CHANGES.patch   # from clean worktree at W13 base
-sha256sum tools/arena-runtime-manager/runtime-catalog.json
+sha256sum scripts/arena-runtime-manager/runtime-catalog.json
 gh api repos/FedorMilovanov/AuditRepo/pulls?state=open\&per_page=100
 git ls-remote origin main arena/c13e3c10-auditrepo
 ```
@@ -194,3 +194,7 @@ git ls-remote origin main arena/c13e3c10-auditrepo
 ## 12. Итоговая граница
 
 Общая готовность среды остаётся `PARTIAL`. W13 добавляет реальные, воспроизводимые и узко классифицированные инженерные маршруты, но не превращает dated session facts в platform guarantee, не снимает WebKit point 05 `PARTIAL` / point 08 `PENDING`, не открывает заблокированные egress/CDN/OCI/apt-хосты и не подменяет проектную приёмку. Старый конфликтный регион PR #544 в README сохраняется как задача интегратора: W13 не создаёт новый W13-specific hunk-конфликт, но и не разрешает чужой PR. Применимость project acceptance — `NOT_REQUIRED` для этого исследования. Google Drive подключён, но выключен; перед его использованием включите приложение.
+
+## W16 path note — 2026-12-14
+
+Active links in this historical report were updated from `tools/arena-runtime-manager/...` to the current canonical `scripts/arena-runtime-manager/...`. The W12/W13 patches, manifests and JSON receipts are immutable and retain the pre-W16 path at their exact historical commits; see [`RUNTIME_MANAGER.md`](../arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md) §W16.

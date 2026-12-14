@@ -9,9 +9,9 @@ recorded by SHA-256 + size; the resulting catalog is the input to
 arena_runtime_manager.py.
 
 Usage:
-  python3 tools/arena-runtime-manager/build_catalog.py \
+  python3 scripts/arena-runtime-manager/build_catalog.py \
     --download-dir /tmp/arena-w11-catalog-downloads \
-    --out tools/arena-runtime-manager/runtime-catalog.json \
+    --out scripts/arena-runtime-manager/runtime-catalog.json \
     --receipt verification/arena-capability-expansion-2026-12-13/results/catalog-build.json
 """
 from __future__ import annotations
@@ -325,7 +325,7 @@ def assign_profiles(entries: list[dict[str, Any]]) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--download-dir", default="/tmp/arena-w11-catalog-downloads")
-    ap.add_argument("--out", default="tools/arena-runtime-manager/runtime-catalog.json")
+    ap.add_argument("--out", default="scripts/arena-runtime-manager/runtime-catalog.json")
     ap.add_argument("--receipt", default="verification/arena-capability-expansion-2026-12-13/results/catalog-build.json")
     args = ap.parse_args()
     download_dir = pathlib.Path(args.download_dir).resolve()

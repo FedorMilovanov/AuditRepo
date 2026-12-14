@@ -340,7 +340,7 @@ def main() -> int:
             "python3 -m json.tool verification/arena-w13-capability-discovery-2026-12-13/results/tool-catalog.json >/dev/null",
             "git diff --check 8808ca9aaf2cb49670c22f130fb8c5702351a917..HEAD -- . ':(exclude)verification/arena-w13-capability-discovery-2026-12-13/W13_CHANGES.patch'",
             "git apply --check verification/arena-w13-capability-discovery-2026-12-13/W13_CHANGES.patch   # from clean worktree at W13 base",
-            "sha256sum tools/arena-runtime-manager/runtime-catalog.json",
+            "sha256sum scripts/arena-runtime-manager/runtime-catalog.json",
             "gh api 'repos/FedorMilovanov/AuditRepo/pulls?state=open&per_page=100'",
             "git ls-remote origin main arena/c13e3c10-auditrepo",
             "python3 scripts/validate_audit_repo.py   # expected pre-existing branch FAIL: tools/ not in ALLOWED_ROOT_DIRS; PR #747 owns validator",

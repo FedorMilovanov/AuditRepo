@@ -77,3 +77,16 @@ Navigation from dated W15 evidence to a concrete future task, not project accept
 | Reproduce a wave after reset with approved hosts | fresh `W15_PREFIX`, 6 wheels, 14 npm tarballs | [ARENA_TOOLING_PROFILING.md](../../references/ARENA_TOOLING_PROFILING.md) §10, [`rebuild_clean_prefix.sh`](../arena-w15-capability-continuation-2026-12-14/scripts/rebuild_clean_prefix.sh), [`run_all.sh`](../arena-w15-capability-continuation-2026-12-14/scripts/run_all.sh) | 25/25 clean-replay checks with honest limits | [`clean-replay.json`](../arena-w15-capability-continuation-2026-12-14/results/clean-replay.json) | session-specific versions; connector calls not automated |
 
 No row becomes a backlog item, PR or product claim without a project-named verifier at an exact source SHA. `BLOCKED`, `PARTIAL`, `NOT_TESTED` and external-gate `PENDING` gaps remain explicit.
+
+## W16 practical task routing — tooling accessibility
+
+Navigation from dated W16 evidence to a concrete future task, not project acceptance. Status vocabulary remains [ARENA_AGENT_MASTER_PROMPT.md](../../references/ARENA_AGENT_MASTER_PROMPT.md) §0.1; the single canonical Runtime Manager restore command is still only in [RUNTIME_MANAGER.md](RUNTIME_MANAGER.md).
+
+| Future task | Needed capability / exact source | Ready working recipe | Task-specific verification | Dated research artifact | Remaining limit |
+|---|---|---|---|---|---|
+| Onboard a new agent with no research history | README → Guide §5.2 → Matrix → focused module → RUNTIME_MANAGER.md | [ARENA_AGENT_MASTER_PROMPT.md](../../references/ARENA_AGENT_MASTER_PROMPT.md) §15, [`README.md`](../../README.md) | fresh tree, one `ocr` restore, catalog SHA, module load | [`cold-start-restore.json`](../arena-w16-tooling-accessibility-2026-12-14/results/cold-start-restore.json) | one narrow profile; not full W11+ matrix or general readiness |
+| Recover staged work after an accidental local reset | local Git object store | [ARENA_GIT_WORKFLOW.md](../../references/ARENA_GIT_WORKFLOW.md) §7 | `git fsck --unreachable` + `git cat-file -p` in owned temporary repo | [`git-recovery.json`](../arena-w16-tooling-accessibility-2026-12-14/results/git-recovery.json) | unstaged untracked files not recoverable; GC can remove blobs |
+| Read a large connector result without transport truncation | narrow `fields`, `page_size=1`, `next_page_token` | [ARENA_HOST_TOOLS_NETWORK.md](../../references/ARENA_HOST_TOOLS_NETWORK.md) §12 | complete small pages, no omitted-middle inference | [`connector-surfaces.json`](../arena-w16-tooling-accessibility-2026-12-14/results/connector-surfaces.json) | connector content untrusted; no write attempted |
+| Deliver accumulated tooling toward MAIN without validator failure | canonical `scripts/` root, ZIP sidecars, no exact duplicate artifacts | [ARENA_TOOLING_PROFILING.md](../../references/ARENA_TOOLING_PROFILING.md) §11, [CAPABILITY_MATRIX.md](../../references/CAPABILITY_MATRIX.md) §1i | validator + admission + structure + workflow + regressions | [`main-integration.json`](../arena-w16-tooling-accessibility-2026-12-14/results/main-integration.json) | merge is an authorized-integrator gate; no direct MAIN push |
+
+No row becomes a backlog item, PR or product claim without a project-named verifier at an exact source SHA. `BLOCKED`, `PARTIAL`, `NOT_TESTED` and external-gate `PENDING` gaps remain explicit.

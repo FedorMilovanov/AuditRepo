@@ -2,7 +2,7 @@
 
 Canonical report: [`CAPABILITY_REPORT.md`](../CAPABILITY_REPORT.md). Runtime Manager: [`RUNTIME_MANAGER.md`](../RUNTIME_MANAGER.md). Source table: [`SOURCE_AVAILABILITY.md`](../SOURCE_AVAILABILITY.md).
 
-Durable catalog proof is pinned to commit `b5c49dfecfdd86decc688e1e7ab44ac405c39626`; later report/index commits do not change `tools/arena-runtime-manager/runtime-catalog.json`. Runtime prefixes under `/tmp` and `/home/user/arena-webkit-clean3` remain reconstructible session state.
+Durable catalog proof is pinned to commit `b5c49dfecfdd86decc688e1e7ab44ac405c39626`; later report/index commits do not change `scripts/arena-runtime-manager/runtime-catalog.json`. Runtime prefixes under `/tmp` and `/home/user/arena-webkit-clean3` remain reconstructible session state.
 
 | Receipt | Bytes | SHA-256 | What it proves |
 |---|---:|---|---|
@@ -43,3 +43,7 @@ Durable catalog proof is pinned to commit `b5c49dfecfdd86decc688e1e7ab44ac405c39
 - Point 05 of the finalized strict WebKit re-audit remains PARTIAL; point 08 remains PENDING.
 - External bwrap is OS-level containment, not WebKit internal sandbox; software Mesa/headless is not GPU/device coverage.
 - No new GitHub Actions workflow/run, no blocked-host redirect, no unsafe browser flag, no system-path modification.
+
+## W16 path note — 2026-12-14
+
+The durable-catalog proof above is pinned to immutable commit `b5c49dfecfdd86decc688e1e7ab44ac405c39626`, where the path really was `tools/arena-runtime-manager/runtime-catalog.json`. The same catalog now lives at `../../../scripts/arena-runtime-manager/runtime-catalog.json`; its SHA-256 is unchanged. Historical JSON receipts in this directory are not rewritten. Use `--remote-path` on `durable-check` when proving a pre-W16 ref.

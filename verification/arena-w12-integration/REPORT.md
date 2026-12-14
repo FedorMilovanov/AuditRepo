@@ -61,7 +61,7 @@ Run [`49150321359`](https://github.com/FedorMilovanov/AuditRepo/actions/runs/491
 
 `python3 verification/arena-w12-integration/check_links.py` → `ok: true`; `brokenLinks: 0`, `protectedFilesModified: 0`, `restoreCommandFiles` = только `verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md`, `statusReconciliationPresent: true`, `noNormativeWorkflowEnumInGuide: true`, `notReproducibleContextPresent: true`, `hunkOwnershipOk: true`, `w11ReadmeLinkPreserved: true`, `w12ReadmeLinkPresent: true`. Проверено 17 изменённых файлов, из них 12 Markdown.
 
-`git diff --check 0924bfe -- . ':(exclude)verification/arena-w12-integration/W12_CHANGES.patch'` → OK. `python3 -m json.tool` для `manifest.json` и `pr-intersections.json` → OK. `sha256sum tools/arena-runtime-manager/runtime-catalog.json` → `9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a`.
+`git diff --check 0924bfe -- . ':(exclude)verification/arena-w12-integration/W12_CHANGES.patch'` → OK. `python3 -m json.tool` для `manifest.json` и `pr-intersections.json` → OK. `sha256sum scripts/arena-runtime-manager/runtime-catalog.json` → `9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a`.
 
 `git apply --check W12_CHANGES.patch` в чистом worktree на `0924bfe` → OK; реальный `git apply` и побайтное сравнение 16/16 файлов пакета (кроме самого patch) с рабочим деревом → 0 расхождений; `check_links.py` в применённом tree → `ok: true`, `brokenLinks: 0`, `hunkOwnershipOk: true`. Patch не содержит своего `diff --git` и не включает 78 коммитов ветки.
 
@@ -74,3 +74,7 @@ Run [`49150321359`](https://github.com/FedorMilovanov/AuditRepo/actions/runs/491
 ## Фактический diff
 
 Кумулятивный W12-only diff: [`W12_CHANGES.patch`](W12_CHANGES.patch) от `0924bfe`; patch исключает сам себя и не содержит 78 коммитов ветки. Инкрементальный diff этой независимой перепроверки: `git diff f12a66dfe0f3535fc75eb92e35a7fc5b88ce25b9..HEAD`. Итоговый `git diff --stat 0924bfe..HEAD` и SHA каждого изменённого файла приводятся в финальном ответе после push и remote readback.
+
+## W16 path note — 2026-12-14
+
+Active links in this historical report were updated from `tools/arena-runtime-manager/...` to the current canonical `scripts/arena-runtime-manager/...`. The W12/W13 patches, manifests and JSON receipts are immutable and retain the pre-W16 path at their exact historical commits; see [`RUNTIME_MANAGER.md`](../arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md) §W16.

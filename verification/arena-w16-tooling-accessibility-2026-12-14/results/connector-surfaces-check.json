@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "2026-12-14-w16-connector-check-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "generatedAt": "2026-12-14T22:04:19Z",
+  "source": "results/connector-surfaces.json",
+  "checks": {
+    "schemaVersion": true,
+    "status": true,
+    "connectorEnabled": true,
+    "readOnly": true,
+    "zeroSharedDrives": true,
+    "noDriveId": true,
+    "truncationRecorded": true,
+    "paginationRecorded": true,
+    "limitsPresent": true
+  },
+  "ok": true,
+  "limits": "Offline schema/boundary validation of a manually recorded connector observation; does not repeat the live connector calls."
+}

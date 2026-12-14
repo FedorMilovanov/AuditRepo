@@ -95,7 +95,7 @@ def make_entry(
 
 
 RESTORE_CMD = (
-    "python3 tools/arena-runtime-manager/arena_runtime_manager.py "
+    "python3 scripts/arena-runtime-manager/arena_runtime_manager.py "
     "restore --profiles chromium webkit media documents ocr node-runtime "
     "--prefix /tmp/arena-w13-runtime"
 )
@@ -444,7 +444,7 @@ def build_tool_catalog() -> dict:
             "status": a["status"],
             "verifiedLocalPath": a["localVerifiedPath"],
             "recoveryCommand": RESTORE_CMD,
-            "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+            "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in scripts/arena-runtime-manager/runtime-catalog.json",
             "dependencies": ["approved egress allowlist", "SHA/size verification", "isolated prefix", "--ignore-scripts"],
         })
 

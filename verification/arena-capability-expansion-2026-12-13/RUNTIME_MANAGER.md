@@ -4,8 +4,8 @@ The Runtime Manager is a small, evidence-first restore and smoke layer. It is **
 
 ## What is durable
 
-- [`tools/arena-runtime-manager/runtime-catalog.json`](../../tools/arena-runtime-manager/runtime-catalog.json): versioned catalog `2026-12-13-w11-1`, 28 artifacts with exact version, source URL, SHA-256 and byte size. 25 artifacts come from approved npm/PyPI hosts; 3 special entries record session-recovered WebKit material and blocked official Firefox.
-- [`tools/arena-runtime-manager/build_catalog.py`](../../tools/arena-runtime-manager/build_catalog.py): rebuilds the catalog by downloading exact artifacts from approved hosts, verifying SHA/size, and writing a receipt. It follows no redirects and executes no package lifecycle scripts.
+- [`scripts/arena-runtime-manager/runtime-catalog.json`](../../scripts/arena-runtime-manager/runtime-catalog.json): versioned catalog `2026-12-13-w11-1`, 28 artifacts with exact version, source URL, SHA-256 and byte size. 25 artifacts come from approved npm/PyPI hosts; 3 special entries record session-recovered WebKit material and blocked official Firefox.
+- [`scripts/arena-runtime-manager/build_catalog.py`](../../scripts/arena-runtime-manager/build_catalog.py): rebuilds the catalog by downloading exact artifacts from approved hosts, verifying SHA/size, and writing a receipt. It follows no redirects and executes no package lifecycle scripts.
 - [`results/catalog-build.json`](results/catalog-build.json): exact download/verification receipt.
 - [`results/durable-storage.json`](results/durable-storage.json): read-only GitHub API proof that the catalog bytes at immutable pushed commit `b5c49dfecfdd86decc688e1e7ab44ac405c39626` match the local catalog SHA-256 `9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a`.
 - [`results/final-validation.json`](results/final-validation.json): internal consistency validation of all JSON receipts and status vocabulary.
@@ -21,11 +21,11 @@ The Runtime Manager is a small, evidence-first restore and smoke layer. It is **
 # 1. Set PROFILES from the exact task table below; do not restore all profiles by default.
 PROFILES="media"
 PREFIX=/tmp/arena-w12-runtime
-python3 tools/arena-runtime-manager/arena_runtime_manager.py \
+python3 scripts/arena-runtime-manager/arena_runtime_manager.py \
   restore --profiles $PROFILES --prefix "$PREFIX"
 
 # 2. Only when environment facts are needed after reset/compaction:
-python3 tools/arena-runtime-manager/arena_runtime_manager.py \
+python3 scripts/arena-runtime-manager/arena_runtime_manager.py \
   detect --prefix "$PREFIX"
 ```
 
@@ -45,8 +45,8 @@ Do not copy these restore commands into profile modules or mission prompts. Modu
 
 ### Provenance lock — exact versions / SHA-256
 
-- Catalog version `2026-12-13-w11-1`, 28 artifacts. Catalog SHA-256 `9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a`. Verify before restore with `sha256sum tools/arena-runtime-manager/runtime-catalog.json` and compare to that exact value.
-- Every artifact has an exact version, approved source URL, `expectedSha256` and `expectedSize` in [`runtime-catalog.json`](../../tools/arena-runtime-manager/runtime-catalog.json). Do not hand-copy per-artifact hashes into modules. Exact profile versions: `chromium` = `@sparticuz/chromium@153.0.0` + `playwright@1.64.1`; `media` = `@ffmpeg-installer/linux-x64@4.1.0`, `@ffprobe-installer/linux-x64@5.2.0`, `imageio-ffmpeg@0.6.0`, `pillow@11.3.0`, `espeak-ng@1.0.2`; `node-runtime` = `node-linux-x64@22.22.3`; `ocr` = `tesseract.js@5.1.1` + `@tesseract.js-data/eng@1.0.0`; `documents` = 13 exact pins in the catalog.
+- Catalog version `2026-12-13-w11-1`, 28 artifacts. Catalog SHA-256 `9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a`. Verify before restore with `sha256sum scripts/arena-runtime-manager/runtime-catalog.json` and compare to that exact value.
+- Every artifact has an exact version, approved source URL, `expectedSha256` and `expectedSize` in [`runtime-catalog.json`](../../scripts/arena-runtime-manager/runtime-catalog.json). Do not hand-copy per-artifact hashes into modules. Exact profile versions: `chromium` = `@sparticuz/chromium@153.0.0` + `playwright@1.64.1`; `media` = `@ffmpeg-installer/linux-x64@4.1.0`, `@ffprobe-installer/linux-x64@5.2.0`, `imageio-ffmpeg@0.6.0`, `pillow@11.3.0`, `espeak-ng@1.0.2`; `node-runtime` = `node-linux-x64@22.22.3`; `ocr` = `tesseract.js@5.1.1` + `@tesseract.js-data/eng@1.0.0`; `documents` = 13 exact pins in the catalog.
 - Special WebKit material is not a registry artifact: official ZIP r2388 / 27.2 SHA-256 `b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba`, 106,290,873 bytes, recovered from 19 immutable `api.github.com` blobs. `/home/user/arena-webkit-clean3`, its launcher and bundled `bwrap 0.8.0` are reconstructible session state, not durable binaries.
 - Approved install hosts: `registry.npmjs.org`, `pypi.org`, `files.pythonhosted.org`, `api.github.com`, `codeload.github.com`; `github.com` metadata/redirect only. Blocked CDN/OCI/apt/release-asset hosts are in [`SOURCE_AVAILABILITY.md`](SOURCE_AVAILABILITY.md); no redirect outside the allowlist is followed.
 - Resource preflight before a heavy restore: `nproc`, `free -h`, `df -h . /tmp`, `ulimit -Sn`, and the cgroup-v2 `memory.max` path from [`results/environment.json`](results/environment.json). W11+ observed 2 vCPU, `memory.max=3997061120`, 21G disk / 14G available; recheck per session. Restore uses a 1200 s per-command timeout; one heavy job at a time. Blocked hosts fail fast; never bypass network, TLS, system or platform restrictions.
@@ -57,22 +57,22 @@ These reproduce dated W11+ evidence. They are **not** routine task acceptance an
 
 ```bash
 # Full W11+ aggregate smoke; only when every required profile and harness is available.
-python3 tools/arena-runtime-manager/arena_runtime_manager.py \
+python3 scripts/arena-runtime-manager/arena_runtime_manager.py \
   smoke --prefix /tmp/arena-w12-runtime \
   --results-dir /tmp/arena-w12-smoke/results \
   --work /tmp/arena-w12-smoke/work
 
 # Re-probe permitted/blocked sources and regenerate the availability table.
-python3 tools/arena-runtime-manager/arena_runtime_manager.py sources
+python3 scripts/arena-runtime-manager/arena_runtime_manager.py sources
 
 # Read-only CI metadata/annotation recovery; creates no run or artifact download.
-python3 tools/arena-runtime-manager/arena_runtime_manager.py ci-evidence
+python3 scripts/arena-runtime-manager/arena_runtime_manager.py ci-evidence
 
 # Prove the catalog bytes are recoverable at an immutable pushed commit.
-python3 tools/arena-runtime-manager/arena_runtime_manager.py durable-check --ref <commit-sha>
+python3 scripts/arena-runtime-manager/arena_runtime_manager.py durable-check --ref <commit-sha>
 
 # Render the canonical capability report from capability-status.json + receipts.
-python3 tools/arena-runtime-manager/arena_runtime_manager.py report
+python3 scripts/arena-runtime-manager/arena_runtime_manager.py report
 ```
 
 | Research script / command | Purpose | Classification |
@@ -124,3 +124,14 @@ The W11+ catalog `2026-12-13-w11-1` remains the canonical source for routine tas
 | Browser video shim | `@ffmpeg-installer/linux-x64@4.1.0` copied to `~/.cache/ms-playwright/ffmpeg-1013/ffmpeg-linux` | [`browser-deep.json`](../arena-w13-capability-discovery-2026-12-13/results/browser-deep.json); no blocked CDN or system install |
 
 Reproduction of the W13 research package, not a routine task restore: `python3 verification/arena-w13-capability-discovery-2026-12-13/scripts/dependency_recovery.py`. Use only the packages a concrete task needs; do not install the whole W13 set by default. Full report: [`REPORT.md`](../arena-w13-capability-discovery-2026-12-13/REPORT.md), [`manifest.json`](../arena-w13-capability-discovery-2026-12-13/manifest.json).
+
+## W16 accessibility and canonical root-layout fix — dated 2026-12-14
+
+**Ownership:** additive W16 section after the W13 extensions; historical W11+ restore point above is unchanged except for the current code path. No second restore system, registry or prompt was created.
+
+- **Current canonical path:** `scripts/arena-runtime-manager/` holds the manager, catalog and harnesses. Root `tools/` was outside [`validate_audit_repo.py`](../../scripts/validate_audit_repo.py)'s `ALLOWED_ROOT_DIRS`; recreating it makes the validator FAIL by design. All active commands and links above now use `scripts/arena-runtime-manager/...`.
+- **Historical path:** W11–W15 patches, manifests and JSON receipts are immutable and retain `tools/arena-runtime-manager/...`; at their exact historical commits that path is correct. Do not rewrite those historical bytes to make them look current. For `durable-check` against a pre-W16 commit, pass `--remote-path tools/arena-runtime-manager/runtime-catalog.json`; the default is `scripts/arena-runtime-manager/runtime-catalog.json`.
+- **Cold start without history:** [`README.md`](../../README.md) → [Guide §5.2](../../references/ARENA_AGENT_MASTER_PROMPT.md) → [CAPABILITY_MATRIX.md](../../references/CAPABILITY_MATRIX.md) → one focused module → this file only when a profile restore is needed. This file remains the **single canonical restore-command source**; no other Markdown file should copy that command.
+- **Fresh-agent replay:** W16 extracted the current tree, followed that route, restored only `ocr` into a fresh isolated prefix with `--out` outside the repository, verified catalog SHA-256 `9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a` and loaded `tesseract.js` from `NODE_PATH`. Receipt: [`cold-start-restore.json`](../arena-w16-tooling-accessibility-2026-12-14/results/cold-start-restore.json). This is one narrow route, not the full W11+ matrix or general readiness.
+- **MAIN admission:** after the move, three historical ZIP `.artifact.json` sidecars and removal of one byte-identical duplicate PNG, validator and artifact-admission checks PASS from the current MAIN base. Merge/review remains an authorized-integrator gate. Receipt: [`main-integration.json`](../arena-w16-tooling-accessibility-2026-12-14/results/main-integration.json).
+- Preserved boundaries: general readiness `PARTIAL`, project acceptance `NOT_REQUIRED`, WebKit point 05 `PARTIAL`, point 08 `PENDING`, official Playwright Firefox `BLOCKED`. W16 did not repeat already proven capability probes.

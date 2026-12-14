@@ -175,7 +175,7 @@ Executed from the clean reinstall (durable copy: `acceptance.json` in this direc
 | 9 | Screenshot | PASS — valid PNG, `800×600`, 8,501 B |
 | 10 | One unchanged existing project browser contract | PASS — `ARENA_BROWSER_READINESS.md` SHA-256 unchanged; existing Chromium matrix rows intact |
 
-Screenshot: `webkit-acceptance.png` in this directory (also at `/home/user/arena-webkit-proof/results/webkit-acceptance.png`).
+Screenshot: [`results/webkit-acceptance.png`](results/webkit-acceptance.png) (the identical root-level copy was removed in W16 to satisfy exact-artifact admission; the byte-identical evidence remains here).
 
 ## 8. Temporary workflow / commits / blobs — removal and justification
 
@@ -218,3 +218,7 @@ edited, weakened, or removed.
   retained pinned archives.
 * Chromium fallback contract remains valid and unchanged; WebKit evidence does
   not retroactively change any existing Chromium/Firefox/device row.
+
+## W16 artifact-admission note — 2026-12-14
+
+`results/webkit-interaction-trace.zip.artifact.json` was added and the byte-identical root-level `webkit-acceptance.png` copy was removed so the accumulated wave packages pass `scripts/check_artifact_admission.py` from current MAIN. The screenshot evidence remains at `results/webkit-acceptance.png`; no historical ZIP, trace or receipt bytes were changed.

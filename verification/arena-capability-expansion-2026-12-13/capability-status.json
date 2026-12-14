@@ -2,7 +2,7 @@
   {
     "capability": "Versioned runtime catalog and exact artifact provenance",
     "status": "VERIFIED_SESSION_SPECIFIC",
-    "evidence": "[runtime-catalog.json](../../tools/arena-runtime-manager/runtime-catalog.json), [catalog-build.json](results/catalog-build.json)",
+    "evidence": "[runtime-catalog.json](../../scripts/arena-runtime-manager/runtime-catalog.json), [catalog-build.json](results/catalog-build.json)",
     "limits": "Catalog version 2026-12-13-w11-1; 28 artifacts; 25 approved-host downloads with SHA/size checks, 3 special session-specific entries. Recheck per session."
   },
   {
@@ -32,7 +32,7 @@
   {
     "capability": "fpdf2 full document profile",
     "status": "PARTIAL",
-    "evidence": "[runtime-catalog.json](../../tools/arena-runtime-manager/runtime-catalog.json), [catalog-build.json](results/catalog-build.json)",
+    "evidence": "[runtime-catalog.json](../../scripts/arena-runtime-manager/runtime-catalog.json), [catalog-build.json](results/catalog-build.json)",
     "limits": "fpdf2 wheel is SHA-verified, but defusedxml and fonttools dependencies are not cataloged; profile kept as documents-optional."
   },
   {
