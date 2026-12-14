@@ -170,3 +170,22 @@ For Node-API work, restore only the `node-runtime` profile at the canonical poin
 - **Session resets and `/tmp`.** Workspace files are the planning persistence boundary; `/tmp`, caches, credentials and processes may vanish. Recheck only the capabilities this task needs after reset/compaction; do not repeat the whole W11+ audit.
 - **No bypass.** Do not disable TLS, alter system trust stores, use `LD_PRELOAD`, install system-wide, add project dependencies for a local tool, or route around network/platform restrictions. If incomplete, record the exact blocker, capability status, applicability, any external-gate `PENDING` marker, evidence path and minimum owner action.
 - W11+ observed 2 vCPU, cgroup `memory.max=3997061120`, 21G disk / 14G available. Recheck `nproc`, `free -h`, `df -h . /tmp` and `memory.max` per session; one heavy job at a time.
+
+
+## 8. W13 native, recovery and parallel execution — dated append 2026-12-13
+
+**Ownership:** appended after W12 §7; no open-PR owner for this file. The canonical Runtime Manager restore point is unchanged; W13 extension packages are research evidence, not a second restore system.
+
+| Direction | Exact version / source | Result | Boundary |
+|---|---|---|---|
+| C/C++, native linking | gcc/g++ 12.2.0, `-lm` | real executables `VERIFIED_SESSION_SPECIFIC` | session-specific |
+| Zig | `ziglang==0.17.1` PyPI wheel | `build-exe` + `zig cc` real executables | portable binary in isolated prefix |
+| WASM runtimes | Node 22 built-in; `wasmtime==51.0.0` PyPI wheel | module instantiate and exported `add(2,3)=5` | no browser/WASI filesystem claim |
+| Node-API | restored `node-linux-x64@22.22.3` headers | compiled `.node` addon loaded by Node | Python C extension remains `BLOCKED` (`Python.h` absent) |
+| Build systems | `cmake==4.5.1`, `ninja==1.13.2`, `meson==1.12.1` PyPI wheels | real configure/build/run | no system install |
+| Profilers | stdlib `cProfile`, `tracemalloc`, `psutil==7.2.2`, `node --cpu-prof` | real profile artifacts | no `gdb/lldb/valgrind/perf/strace`; those are `NOT_TESTED` |
+| Offline recovery | `uv==0.13.15`, 14-wheel wheelhouse, `npm ci --offline` | `pip --no-index` and `uv pip --offline` installs verified | wheelhouse/cache are reconstructible |
+| Parallel CPU | 2 vCPU, `memory.max=3997061120` | relative throughput 1.00 / 1.70 / 1.87 for 1 / 2 / 4 workers | 4 processes oversubscribe 2 CPUs; one heavy job |
+| Background process | local `python3 -m http.server` on `127.0.0.1:8765` | 24/24 local HTTP requests; process terminated with rc `-15` | no long-lived preview left |
+
+Rust, Go, JVM and .NET portable toolchains remain `NOT_TESTED`: absence from PATH is not a `BLOCKED` verdict. `apt`/sudo system installation is `UNSAFE` for the agreed isolated-prefix policy and was not attempted. Exact SHA-256 values are in [`dependency-recovery.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/dependency-recovery.json); full receipts: [`native.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/native.json), [`parallel.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/parallel.json), [`hidden-capabilities.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/hidden-capabilities.json).

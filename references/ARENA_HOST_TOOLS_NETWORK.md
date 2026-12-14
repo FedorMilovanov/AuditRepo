@@ -88,3 +88,12 @@ These are metadata reads. Raw job logs and artifact bytes remain `BLOCKED`; arti
 Run `49150321359` (`AuditRepo Deep Audit`, `main`, `d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9`, 2026-12-13T19:00:01Z→19:02:46Z) concluded `failure`: `repository-history-forensic` failed; `preflight`, `validate` and `matrix-evidence-coverage` succeeded. Annotations contain a Node.js 20 deprecation warning for `actions/setup-node` forced to Node.js 24 and `Process completed with exit code 1`. Known artifact sizes: `auditrepo-history-forensic-49150321359` 47,346 B and `deep-matrix-coverage-49150321359` 3,597,769 B.
 
 This is a separate CI event at actual MAIN. It is **not** W11+ capability validation, **not** independent WebKit certification and **not** whole-environment readiness. Strict WebKit point 05 remains `PARTIAL` and point 08 remains an external-gate `PENDING`; those belong to the separate re-audit package. Machine receipt: [`ci-evidence.json`](../verification/arena-capability-expansion-2026-12-13/results/ci-evidence.json). W12 created no new workflow/run and did not repeat the W11+ source probes.
+
+
+## 9. W13 network, API and CI metadata — dated append 2026-12-13
+
+**Ownership:** appended after W12 §8; PR #608 exact hunk `7-13` is earlier in this file and untouched. Blocked hosts from W11+ were not retried.
+
+W13 probed only approved hosts `api.github.com`, `codeload.github.com`, `github.com`, `registry.npmjs.org`, `pypi.org`, `files.pythonhosted.org`: DNS resolution, TLS 1.3 handshakes, HTTPS GET/HEAD status, PyPI wheel SHA-256/size and download speed, GitHub authenticated `gh api` core limit `5000`, and raw Python `api.github.com/rate_limit` header without publishing any token. TLS peer certificates for GitHub hosts were issued by `E2B Proxy CA`; system trust validation was used and never disabled. Parallel HTTP to `pypi.org/pypi/pip/json` gave 3.37 / 8.42 / 12.44 / 20.19 requests/s at 1 / 2 / 4 / 8 workers for 16 requests each — a session observation, not a bandwidth guarantee.
+
+CI was read-only via `gh api`: latest run `49150321359` remains `failure`; jobs, artifacts, workflows and head-commit check-run metadata were recorded. No new workflow or run was created; raw job logs and artifact bytes remain `BLOCKED`. Host `fetch_page`/`web_search` text is not sandbox egress. Receipts: [`network.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/network.json), [`ci.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/ci.json).

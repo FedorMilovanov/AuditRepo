@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "2026-12-13-w13-documents-data",
+  "status": "PARTIAL",
+  "workDir": "/tmp/arena-w13-smoke/documents-data",
+  "pythonPath": "/tmp/arena-w13-runtime/site-packages-w13:/tmp/arena-w13-runtime/site-packages",
+  "capabilities": {
+    "pdfTextLayerAndPdfiumRender": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "pdfSha256": "e716ec9e6f0f4189c3105732ee7406bc99fb5741e9b67f986b132d8ba5ca07a0",
+      "renderSha256": "4f67ddede6d5d860f435f77c76ae3a58fa662b0eba588172832bfc862581d08d",
+      "extractedText": "W13 PDF TEXT 42",
+      "pageCount": 1,
+      "renderSize": [
+        596,
+        842
+      ],
+      "pypdfVersion": "6.1.3",
+      "pypdfium2Version": "pinned 5.0.0"
+    },
+    "officeDocxXlsxPptx": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "docxSha256": "6bde7eecc410f31289dfb0f20a6a01c57eebe3eaba281340b5c832dacc0fd2b6",
+      "xlsxSha256": "047800ebb6d33fe10077867cc8297e2ba324801d611c2518cf4e95a8563d1f39",
+      "pptxSha256": "b2617f058acf6412421f484b67914ff188b45cbd1fc63ff55e3e6fb6217f03c6",
+      "docxParagraph": "W13 DOCX READY",
+      "docxTableCell": "ok",
+      "xlsxFormula": "=1+41",
+      "xlsxValue": 42,
+      "pptxTitle": "W13 PPTX"
+    },
+    "largePdfThroughput": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "pdfSha256": "878ab6b91360fce043bffc0b45002051215952fda9d9e1ce15ee999c5397210a",
+      "bytes": 104570,
+      "pages": 150,
+      "parseSeconds": 0.027,
+      "firstPageContains": true,
+      "lastPageContains": true
+    },
+    "duckdbParquetPyarrow": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "duckdbVersion": "2.0.1",
+      "pyarrowVersion": "26.0.1",
+      "duckdbParquetSha256": "f8bf07b0e29d489204127cc9011a7e8a792d62c142fb01395e276239439851b7",
+      "arrowParquetSha256": "c3b7f1df1f88f7dea6cb0f2f7d5647d7ac4ae34643786a9e055b099360e728aa",
+      "duckdbQuery": [
+        [
+          3,
+          6
+        ]
+      ],
+      "pyarrowRoundTrip": [
+        {
+          "id": 4,
+          "name": "delta"
+        },
+        {
+          "id": 5,
+          "name": "epsilon"
+        }
+      ]
+    },
+    "sqliteFtsJsonCsvXml": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "sqliteDbSha256": "1dd52466de131784d669635173a36f75a2d35ed6d80e5fcc5d1e5547e5ae17bb",
+      "ftsHits": [
+        [
+          "Arena"
+        ]
+      ],
+      "csvSha256": "7f42c788061c55a776dd55491693830fe275d4c90df02d0236b72afadc553c84",
+      "jsonSha256": "ba7969c9f06b45eb8f07712da2555d02434f5eef779b4d98aebf4992773638d9",
+      "xmlSha256": "52e99d94c715c7d4435f1759a2de5aacbece9519e9dc63827fdf5cf45cacda02",
+      "lxmlRoot": "root",
+      "defusedxmlRoot": "root"
+    },
+    "archivesZipTarZstd": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "payloadSha256": "9c36347dbcfee5fcd18865c2a21db481542d1938a8fb301d17a7b008da7e2a02",
+      "zipSha256": "0a5567856403a86e5d6b81ccb73a7f37e72c724a440ee1c296f6ececbf0156aa",
+      "tarGzSha256": "03f94cd6f2fd9137257794299acdcd647cce5f791dae46df1e6d4d40d560431a",
+      "zstdSha256": "758ac186c6be8428137750ef45da005b12247bdebc089ff309172b17efb30a91",
+      "zstdRoundTripMatches": true,
+      "zipMembers": [
+        "payload.txt"
+      ],
+      "tarMembers": [
+        "payload.txt"
+      ]
+    },
+    "ocrTesseractWasmAndPandocWasm": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "imageSha256": "966381ac8cc7a51cac5d5d5954e9f51a1e3e2e32b89deb788652c66b088e7213",
+      "tesseractJs": "W13 DOCUMENT 42",
+      "confidence": 94,
+      "trainedDataSha256": "5dc5d8d640a212c9d6184921ba103b186f50e0fed9ee716c53e6b312b400d747",
+      "pandocVersion": "3.14",
+      "pandocHtmlChars": 4352,
+      "pandocHtmlSha256": "b145ab4145ac6ef73d55ec6e56ce1e4f2a92e7bb3bec4bce6ab9a7fffd9f962c",
+      "pandocHasH1": true,
+      "assertionOk": true
+    },
+    "djvu": {
+      "status": "NOT_TESTED",
+      "reason": "No DjVu fixture or decoder restored; ddjvu/djvutxt absent. No BLOCKED verdict without a concrete attempted operation."
+    },
+    "libreofficeHeadless": {
+      "status": "NOT_TESTED",
+      "reason": "Binary absent; python-docx/openpyxl/python-pptx used instead. No headless office conversion attempted."
+    },
+    "popplerCli": {
+      "status": "NOT_TESTED",
+      "reason": "System CLI absent; pypdf/pypdfium2 used instead."
+    },
+    "arbitraryScanOcr": {
+      "status": "NOT_TESTED",
+      "reason": "Only a clean synthetic English OCR fixture was tested."
+    },
+    "tableExtractionFromPdf": {
+      "status": "NOT_TESTED",
+      "reason": "pdfplumber/camelot not restored; XLSX table round trip was tested, not arbitrary PDF table extraction."
+    },
+    "connectorRawPdf": {
+      "status": "NOT_TESTED",
+      "reason": "Google Drive connected but off; no connector used and no raw remote PDF processed locally."
+    }
+  },
+  "limits": [
+    "OCR uses a clean synthetic English fixture via tesseract.js WASM; no arbitrary scan, handwriting or table OCR claim.",
+    "PDF rendering uses pypdfium2, not Poppler; LibreOffice, Poppler CLI, Tesseract CLI and DjVu tools remain NOT_TESTED/BLOCKED as recorded.",
+    "XLSX formula is stored, not evaluated; connector text is not local raw-PDF processing.",
+    "Google Drive is connected but off in this conversation; no connector was used.",
+    "All artifacts are session-specific fixtures, not durable product evidence."
+  ],
+  "summary": {
+    "total": 13,
+    "verifiedSessionSpecific": 7,
+    "partial": 0,
+    "blocked": 0,
+    "notTested": 6
+  }
+}

@@ -49,3 +49,8 @@ Context: capability research for PR #602 (browser bootstrap, TLS/CA, offline pac
 - PATH tools include bash, gcc/g++, make, git, gh, node, npm, pip, python3, unshare and bundled `bwrap 0.8.0`; no system `bwrap`, Docker, Podman, runc, crun or systemd-nspawn.
 - Real launches: [`container-probe.json`](../verification/arena-capability-expansion-2026-12-13/results/container-probe.json) records `unshare -Urpf --mount-proc` and bundled `bwrap --ro-bind / / --unshare-all --share-net --die-with-parent --new-session --clearenv` with PID/user namespace isolation, `CapEff=0`, `NoNewPrivs=1`, `Seccomp=0`.
 - Durable catalog proof: [`durable-storage.json`](../verification/arena-capability-expansion-2026-12-13/results/durable-storage.json). Runtime prefixes under `/tmp` remain reconstructible.
+
+
+## W13 dated navigation note — 2026-12-13
+
+Historical records above are not rewritten. A fresh session observation is [`environment.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/environment.json): Debian 12 x86_64, kernel `6.1.158+`, 2 vCPU, `memory.max=3997061120`, UID/GID 1001, no `/dev/dri`/NVIDIA/DISPLAY/WAYLAND/Xvfb. W13 additionally recorded TLS peer certificates issued by `E2B Proxy CA`, 58 matching local executables, six caches and a local Playwright FFmpeg compatibility shim; see [`hidden-capabilities.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/hidden-capabilities.json) and [`network.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/network.json). Re-verify per session; a dated passport is not a current guarantee.

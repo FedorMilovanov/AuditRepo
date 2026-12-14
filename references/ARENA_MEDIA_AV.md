@@ -87,3 +87,14 @@ Save the small MP4/JSON receipt in the task's evidence directory when evidence m
 - Verified in W11+: H.264/H.265/AV1/VP9/VP8, AAC/MP3/FLAC/Opus/Vorbis/PCM, 44.1→48 kHz resampling, spectrum/waveform, 4000×3000 image round trips. All were software codecs on synthetic fixtures.
 - Still `NOT_TESTED`: GPU codec offload, real camera/microphone capture, real-device playback, speech recognition, arbitrary web media and browser compatibility. Connector text/bytes are not a substitute for local processing.
 - Recheck RAM/CPU/disk before a heavy batch; one heavy job at a time. Do not bypass network, TLS, system or platform restrictions. If the task cannot finish, hand off the exact blocker, capability status, applicability, any external-gate `PENDING` marker, evidence path and remaining work.
+
+
+## 8. W13 media, graphics and headless rendering — dated append 2026-12-13
+
+**Ownership:** appended after W12 §7; no open-PR owner for this file. W11+ 40/40 media harness was not repeated.
+
+Exact restored/extended versions: `@ffmpeg-installer/linux-x64@4.1.0`, `@ffprobe-installer/linux-x64@5.2.0`, `imageio-ffmpeg@0.6.0`, `Pillow@11.3.0`, `espeak-ng@1.0.2` WASM, `opencv-python-headless==5.1.0.95`, `sharp==0.35.6` (libvips `8.18.8`), `three==0.187.0`. All were installed into isolated prefixes; no system install.
+
+Real smoke: H.264 `testsrc` encode, ffprobe stream assertion, PNG frame extraction, 44.1→48 kHz PCM resample, Pillow PNG/JPEG/resize round trip, OpenCV rectangle/gray/Canny, sharp/libvips resize, espeak-ng WASM WAV (`RIFF`, 76,882 B), Canvas 2D pixel readback, SVG `getBBox()`, WebGL context and three.js `WebGLRenderer` cube render with screenshot. Chromium WebGL renderer was `ANGLE ... SwiftShader`; WebKit reported `Apple GPU` under software Mesa surfaceless. `navigator.gpu` was absent in both engines: WebGPU compute is `NOT_TESTED`, while the API observation itself is `PARTIAL`.
+
+Hard limits: no `/dev/dri`, NVIDIA, Vulkan tool, DISPLAY/WAYLAND or Xvfb; no GPU offload, camera/microphone capture, real-device playback, headful display, print parity or arbitrary web-media compatibility claim. Connector text/bytes are not local processing. Receipts: [`media-graphics.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/media-graphics.json), [`media-graphics-chromium.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/media-graphics-chromium.json), [`media-graphics-webkit.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/media-graphics-webkit.json).

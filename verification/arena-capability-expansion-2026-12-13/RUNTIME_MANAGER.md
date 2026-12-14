@@ -110,3 +110,17 @@ python3 tools/arena-runtime-manager/arena_runtime_manager.py report
 - CI: [`results/ci-evidence.json`](results/ci-evidence.json).
 - WebKit sandbox source and rebuild estimate: [`results/webkit-sandbox-source.json`](results/webkit-sandbox-source.json), [`WEBKIT_REBUILD_ESTIMATE.md`](WEBKIT_REBUILD_ESTIMATE.md).
 - W12 integration package and PR #608 handoff: [`manifest.json`](../arena-w12-integration/manifest.json), [`REPORT.md`](../arena-w12-integration/REPORT.md).
+- W13 autonomous capability discovery: [`REPORT.md`](../arena-w13-capability-discovery-2026-12-13/REPORT.md), [`manifest.json`](../arena-w13-capability-discovery-2026-12-13/manifest.json), [`dependency-recovery.json`](../arena-w13-capability-discovery-2026-12-13/results/dependency-recovery.json).
+
+
+## W13 capability-discovery extensions — dated 2026-12-13
+
+The W11+ catalog `2026-12-13-w11-1` remains the canonical source for routine task profiles. W13 did **not** add these research packages to that catalog and did not create a second restore system. Exact pinned extensions were installed into an isolated `site-packages-w13` prefix and an npm lockfile, then proven offline from a local wheelhouse/cache:
+
+| Ecosystem | Exact versions | Provenance / receipt |
+|---|---|---|
+| Python / PyPI | `uv==0.13.15`, `ziglang==0.17.1`, `wasmtime==51.0.0`, `duckdb==2.0.1`, `pyarrow==26.0.1`, `opencv-python-headless==5.1.0.95`, `zstandard==0.26.0`, `psutil==7.2.2`, `lxml==6.2.1`, `defusedxml==0.7.1`, `cmake==4.5.1`, `ninja==1.13.2`, `meson==1.12.1` | [`dependency-recovery.json`](../arena-w13-capability-discovery-2026-12-13/results/dependency-recovery.json) with 14 wheel SHA-256 values |
+| npm | `puppeteer-core@26.1.0`, `sharp@0.35.6`, `three@0.187.0`, `pixelmatch@8.0.0`, `pngjs@7.0.0` | [`npm-lock-w13.json`](../arena-w13-capability-discovery-2026-12-13/results/npm-lock-w13.json), exact tarballs and `npm ci --offline` receipt |
+| Browser video shim | `@ffmpeg-installer/linux-x64@4.1.0` copied to `~/.cache/ms-playwright/ffmpeg-1013/ffmpeg-linux` | [`browser-deep.json`](../arena-w13-capability-discovery-2026-12-13/results/browser-deep.json); no blocked CDN or system install |
+
+Reproduction of the W13 research package, not a routine task restore: `python3 verification/arena-w13-capability-discovery-2026-12-13/scripts/dependency_recovery.py`. Use only the packages a concrete task needs; do not install the whole W13 set by default. Full report: [`REPORT.md`](../arena-w13-capability-discovery-2026-12-13/REPORT.md), [`manifest.json`](../arena-w13-capability-discovery-2026-12-13/manifest.json).

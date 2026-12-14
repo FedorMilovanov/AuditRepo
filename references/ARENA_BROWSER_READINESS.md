@@ -365,3 +365,18 @@ For accessibility-tree work, add `await page.locator("body").ariaSnapshot()` to 
 - External `bwrap` is whole-command OS containment with `--share-net` and `Seccomp=0`; it is **not** WebKit's internal browser sandbox. Software Mesa/surfaceless WPE is not GPU acceleration; an API such as WebGPU or `mediaDevices` is not a physical device.
 - No `/dev/dri`, NVIDIA, DISPLAY/WAYLAND or Xvfb was observed in the W11+ passport. Headful, mobile, real-device, GPU-offload, print/PDF-parity and full accessibility coverage remain `NOT_TESTED`.
 - The finalized strict WebKit re-audit is a separate independent-certification package: `PARTIAL — 8 PASS, 1 PARTIAL, 1 PENDING`. Point 05 remains `PARTIAL`; point 08 remains an external-gate `PENDING`. Never present it as whole-environment readiness.
+
+
+## 14. W13 deep browser engineering — dated append 2026-12-13
+
+**Ownership:** appended after W12 §13 and outside PR #761's exact hunk `@@ -243,19 +243,11 @@`; PR #761 also owns `ARENA_CORE_PROMPT.md` and `VISUAL_LOOP_PROTOCOL.md`, which W13 did not touch. PR #608 hunks remain confined to other reference files. W11+ 10/10 matrix and strict re-audit were not repeated; the pinned WebKit clean install was reconstructed only as a prerequisite for these new cross-engine diagnostics. See [`pr-intersections.json`](../verification/arena-w13-capability-discovery-2026-12-13/pr-intersections.json).
+
+| Engine | Exact version | Result | Alternative surface |
+|---|---|---|---|
+| Chromium | `153.0.8010.0`, Playwright `1.64.1`, `@sparticuz/chromium@153.0.0` | 18/18 deep checks `VERIFIED_SESSION_SPECIFIC` | `puppeteer-core@26.1.0` launch/click/title verified |
+| WebKit | `27.2` / r2388, Playwright `1.65.2`, pinned clean3-equivalent WPE install | 17/17 deep checks `VERIFIED_SESSION_SPECIFIC` | no Puppeteer claim |
+| Firefox | official r1572 / 159.0 | `BLOCKED` | vanilla Firefox 60.7 negative control is not a substitute |
+
+Deep checks covered navigation, clicks, keyboard, focus, `ariaSnapshot()`, screenshots, video, multiple tabs/contexts, cookies and storage, inter-tab events, reload/session persistence, iframes, popups, drag-and-drop, network interception/abort, console and page errors, DOM inspection, `getBoundingClientRect()`, `elementFromPoint()`, `checkVisibility()`, computed styles, responsive viewport, mobile emulation, tracing, HAR, performance/layout-shift API observation and `pixelmatch` screenshot comparison. HAR and video worked after a local compatibility shim copied the restored `@ffmpeg-installer/linux-x64@4.1.0` binary into `~/.cache/ms-playwright/ffmpeg-1013/ffmpeg-linux`; `npx playwright install ffmpeg` was **not** used because its CDN is blocked.
+
+Boundaries: software headless rendering only; Chromium WebGL reported SwiftShader, WebKit reported the software Mesa string `Apple GPU`. WebGPU API was absent in both engines, so WebGPU compute is `NOT_TESTED`, not `BLOCKED`. No GPU, physical device, headful, screen-reader or print coverage. WebKit internal sandbox remains `PARTIAL` at point 05 and point 08 remains an external-gate `PENDING`; external `bwrap` is not the browser internal sandbox. Full receipt: [`browser-deep.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/browser-deep.json), generator [`browser_deep.cjs`](../verification/arena-w13-capability-discovery-2026-12-13/scripts/browser_deep.cjs), reinstall receipt [`webkit-reinstall.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/webkit-reinstall.json).

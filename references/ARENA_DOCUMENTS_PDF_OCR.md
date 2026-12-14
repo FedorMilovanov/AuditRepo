@@ -110,3 +110,14 @@ PY
 ```
 
 Limits: OCR fixture in W11+ is clean synthetic English; XLSX formula is stored, not evaluated; no LibreOffice headless, Poppler CLI, Tesseract CLI, DjVu decoder, tagged-PDF or redaction verification. The exact Google Drive PDF was read as connector text only; raw bytes were not processed locally. If the task cannot finish, hand off the exact blocker, capability status, applicability, any external-gate `PENDING` marker, evidence path and minimum owner action.
+
+
+## 10. W13 documents, OCR and data engineering — dated append 2026-12-13
+
+**Ownership:** appended after W12 §9; PR #608 exact hunks `2-8` / `50-55` are earlier in this file and untouched. W11+ 7/7 document and 5/5 WASM harnesses were not repeated.
+
+Exact extensions: `duckdb==2.0.1`, `pyarrow==26.0.1`, `opencv-python-headless==5.1.0.95`, `zstandard==0.26.0`, `lxml==6.2.1`, `defusedxml==0.7.1`, `cmake/ninja/meson` as above, plus restored `pypdf@6.1.3`, `pypdfium2@5.0.0`, `reportlab@4.4.4`, `python-docx@1.2.0`, `openpyxl@3.1.5`, `python-pptx@1.0.2`, `tesseract.js@5.1.1`, `pandoc-wasm@1.2.0`.
+
+Real smoke: text-layer PDF + PDFium render; DOCX paragraph/table, XLSX formula storage, PPTX title; 150-page PDF parse; DuckDB table → Parquet → DuckDB query; PyArrow Parquet round trip; SQLite FTS5 search; CSV/JSON/XML with `lxml` and `defusedxml`; zip/tar.gz/zstd archives; clean synthetic OCR `W13 DOCUMENT 42` via tesseract.js WASM; pandoc-wasm Markdown→HTML. Seven capability groups are `VERIFIED_SESSION_SPECIFIC`.
+
+`NOT_TESTED`: DjVu, LibreOffice headless, Poppler CLI, arbitrary scan/handwriting/table OCR, PDF table extraction, connector raw-PDF processing. XLSX formula is stored, not evaluated. Google Drive is connected but off; no connector was used. Receipts: [`documents-data.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/documents-data.json), [`dependency-recovery.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/dependency-recovery.json).

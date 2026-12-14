@@ -1,0 +1,25 @@
+{
+  "cookies": [
+    {
+      "name": "w13",
+      "value": "cookie-ok",
+      "domain": "arena-w13.local",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "http://arena-w13.local",
+      "localStorage": [
+        {
+          "name": "w13-local",
+          "value": "local-ok"
+        }
+      ]
+    }
+  ]
+}
