@@ -65,3 +65,26 @@ All rows above are `SESSION-SPECIFIC` observations unless tagged `release-audit`
 - Exact npm/PyPI/GitHub TLS facts, HTTP codes, ETags and repeat observations are in `sources.json`. No proxy, auth, TLS or host-allowlist bypass was used.
 - Google Drive connector: read-only `get_file` + `read_file_text` on one real PDF; see [`drive-document-probe.json`](../verification/arena-capability-expansion-2026-12-13/results/drive-document-probe.json). No write or permission action.
 - CI: [`ci-evidence.json`](../verification/arena-capability-expansion-2026-12-13/results/ci-evidence.json) recovers run `49150321359`, check-runs, annotations and artifact sizes via `api.github.com`. Latest main Deep Audit failed; raw log/artifact bytes remain `BLOCKED`. No new workflow/run was created.
+
+
+## 8. W12 routing and separate Deep Audit MAIN analysis
+
+**Ownership note:** this section is appended after line 67 of the W12 branch. PR #608 hunk `@@ -7,7 +7,7 @@` is earlier in the file and is not touched. The earlier W11+ append remains historical evidence; this section adds navigation and a separate CI analysis only.
+
+### Read-only GitHub API / CI navigation
+
+Use the host/CLI `gh api` surface; no restore profile, new workflow, run, artifact download or egress bypass is needed:
+
+```bash
+gh api 'repos/FedorMilovanov/AuditRepo/actions/runs?per_page=8' --jq '.workflow_runs[] | {id,name,conclusion,head_branch,head_sha,created_at,updated_at}'
+gh api 'repos/FedorMilovanov/AuditRepo/actions/runs/49150321359/check-runs' --jq '.check_runs[] | {name,conclusion}'
+gh api 'repos/FedorMilovanov/AuditRepo/actions/runs/49150321359/artifacts?per_page=10' --jq '.artifacts[] | {name,size_in_bytes}'
+```
+
+These are metadata reads. Raw job logs and artifact bytes remain `BLOCKED`; artifact size is not artifact content. Host `fetch_page`/`web_search` text is not sandbox egress, page-image bytes or application integration.
+
+### Failed Deep Audit MAIN — separate analysis
+
+Run `49150321359` (`AuditRepo Deep Audit`, `main`, `d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9`, 2026-12-13T19:00:01Z→19:02:46Z) concluded `failure`: `repository-history-forensic` failed; `preflight`, `validate` and `matrix-evidence-coverage` succeeded. Annotations contain a Node.js 20 deprecation warning for `actions/setup-node` forced to Node.js 24 and `Process completed with exit code 1`. Known artifact sizes: `auditrepo-history-forensic-49150321359` 47,346 B and `deep-matrix-coverage-49150321359` 3,597,769 B.
+
+This is a separate CI event at actual MAIN. It is **not** W11+ capability validation, **not** independent WebKit certification and **not** whole-environment readiness. Strict WebKit point 05 remains `PARTIAL` and point 08 remains an external-gate `PENDING`; those belong to the separate re-audit package. Machine receipt: [`ci-evidence.json`](../verification/arena-capability-expansion-2026-12-13/results/ci-evidence.json). W12 created no new workflow/run and did not repeat the W11+ source probes.

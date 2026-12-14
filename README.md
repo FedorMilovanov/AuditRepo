@@ -111,6 +111,7 @@ Reusable instructions for Arena-based work and sandbox capability setup live in 
 - [Arena Git Workflow](references/ARENA_GIT_WORKFLOW.md) — blobless clones, sparse checkout, worktrees and read-only PR inspection without checkout.
 - [Arena Environment Passport](references/ARENA_ENVIRONMENT_PASSPORT.md) — dated, session-specific machine records (re-verify; never quote as current).
 - [Arena W11+ Capability Expansion (2026-12-13)](verification/arena-capability-expansion-2026-12-13/CAPABILITY_REPORT.md) — versioned Runtime Manager, approved-source table, browser/media/document/native/CI receipts, and explicit `PARTIAL` / `BLOCKED` / `NOT_TESTED` limits; session-specific, not a platform guarantee.
+- [Arena W12 Operational Instructions Upgrade (2026-12-13)](verification/arena-w12-integration/REPORT.md) — reconciled three-generation status vocabulary, hunk-level ownership manifest, practical task routing, W12-only patch and remaining gaps; no new testing wave. Integration details: [`manifest.json`](verification/arena-w12-integration/manifest.json).
 
 **Source of truth:** keep reusable Arena procedures here. Project repositories should link to the relevant instructions and add only project-specific constraints; do not copy divergent full versions into every repository.
 

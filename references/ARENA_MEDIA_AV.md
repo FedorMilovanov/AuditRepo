@@ -76,7 +76,7 @@ mkdir -p "$WORK"
   -v error -select_streams v:0 \
   -show_entries stream=codec_name,width,height \
   -of json "$WORK/one-second.mp4" > "$WORK/media-task-smoke.json"
-python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); s=d["streams"][0]; assert s["codec_name"]=="h264" and s["width"]==80 and s["height"]==46, s; print(json.dumps({"ok":True,"capabilityStatus":"VERIFIED_SESSION_SPECIFIC","workflowState":"COMPLETE","stream":s}))' "$WORK/media-task-smoke.json" | tee "$WORK/media-task-smoke.assertion.json"
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); s=d["streams"][0]; assert s["codec_name"]=="h264" and s["width"]==80 and s["height"]==46, s; print(json.dumps({"ok":True,"status":"VERIFIED_SESSION_SPECIFIC","stream":s}))' "$WORK/media-task-smoke.json" | tee "$WORK/media-task-smoke.assertion.json"
 ```
 
 Save the small MP4/JSON receipt in the task's evidence directory when evidence must persist; `/tmp` is not durable. Exact pinned versions and SHA-256 provenance are in the canonical restore point, not copied here.
@@ -86,4 +86,4 @@ Save the small MP4/JSON receipt in the task's evidence directory when evidence m
 - W11+ `media_stack_test.py` (40/40) and the generated fixture artifacts are **dated research harnesses/receipts**, not routine acceptance. Use one task-relevant operation above, then process the real owned fixture.
 - Verified in W11+: H.264/H.265/AV1/VP9/VP8, AAC/MP3/FLAC/Opus/Vorbis/PCM, 44.1→48 kHz resampling, spectrum/waveform, 4000×3000 image round trips. All were software codecs on synthetic fixtures.
 - Still `NOT_TESTED`: GPU codec offload, real camera/microphone capture, real-device playback, speech recognition, arbitrary web media and browser compatibility. Connector text/bytes are not a substitute for local processing.
-- Recheck RAM/CPU/disk before a heavy batch; one heavy job at a time. Do not bypass network, TLS, system or platform restrictions. If the task cannot finish, hand off the exact blocker, workflow state, evidence path and remaining work.
+- Recheck RAM/CPU/disk before a heavy batch; one heavy job at a time. Do not bypass network, TLS, system or platform restrictions. If the task cannot finish, hand off the exact blocker, capability status, applicability, any external-gate `PENDING` marker, evidence path and remaining work.

@@ -3,7 +3,7 @@
 **Purpose:** reference-only environment/capability module used when the universal [ARENA_CORE_PROMPT.md](ARENA_CORE_PROMPT.md) identifies a material need for capability discovery or safe enablement. This is not a second copy-ready prompt; never send it instead of or alongside the core as a separate role prompt.
 **Scope:** capability discovery, safe enablement, execution-surface selection and evidence. It does not grant permission to bypass platform, repository, account, network, security or owner restrictions.
 **Ownership:** `references/` of AuditRepo is the canonical source; projects link here, they do not fork divergent copies.
-**Rule for edits:** keep this file compact and stable. Procedures live in the focused modules; dated observations live in the passport; evidence and verification results live in dated `verification/` releases, including `verification/arena-capability-release-2026-12-01/`, `verification/arena-webkit-original-2026-12-13/` and `verification/arena-capability-expansion-2026-12-13/`. Navigate by date, capability release and task; no archive is the sole source. Do not grow this file with one session's inventory.
+**Rule for edits:** keep this file compact and stable. Procedures live in the focused modules; dated observations live in the passport; evidence and verification results live in dated `verification/` releases, including `verification/arena-capability-release-2026-12-01/`, `verification/arena-webkit-original-2026-12-13/`, `verification/arena-capability-expansion-2026-12-13/` and the W12 integration package in `verification/arena-w12-integration/`. Navigate by date, capability release and task; the 2026-12-01 archive remains historical navigation, not the sole source. Do not grow this file with one session's inventory.
 **Snippets:** either executable exactly as printed, or fenced as text and labeled a template — nothing in between.
 
 ## Capability operating principles
@@ -23,29 +23,21 @@ Never label an unknown capability as unavailable or available. Never claim a too
 
 The objective is **maximum useful capability at minimum cost, not maximum installs**. Install only what materially advances the assigned task; prefer existing tools, supported package sources, isolated prefixes and reversible changes; stop when the result is good enough.
 
-### 0.1 Status dimensions (W12 — canonical)
+### 0.1 Status vocabulary reconciliation (W12 — canonical)
 
-Use three independent dimensions. A value in one dimension never promotes or demotes another:
+Three dated generations of terminology already exist. For **new dated records** use one normalized capability vocabulary; preserve historical rows/receipts and add a contextual interpretation. Do not mint a new general workflow-status enum.
 
-| Dimension | Allowed values | Meaning |
-|---|---|---|
-| **Capability status** | `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE` | What the evidence proves about the capability itself. `VERIFIED` needs independent replay; `VERIFIED_SESSION_SPECIFIC` needs a real smoke in this session; `PARTIAL` keeps its coverage gap; `BLOCKED` needs a recorded hard blocker; `NOT_TESTED` means evidence absent; `UNSAFE` exists but must not be used. |
-| **Workflow state** | `PENDING`, `IN_PROGRESS`, `COMPLETE` | State of a task, handoff, review or external owner gate. `PENDING` is not a capability status. |
-| **Scope** | `NOT_REQUIRED` | The capability is outside this task's scope; it says nothing about whether the capability works. |
+- **Current capability status:** `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE`. `VERIFIED` needs independent replay; `VERIFIED_SESSION_SPECIFIC` needs a real smoke in this session; `PARTIAL` keeps its coverage gap; `BLOCKED` needs a recorded hard blocker; `NOT_TESTED` means evidence absent; `UNSAFE` exists but must not be used.
+- **Applicability marker:** `NOT_REQUIRED` — the capability is outside this task's scope; it is not a capability status and says nothing about whether the capability works.
+- **External-gate / handoff marker:** `PENDING` — only for an external owner, second-agent or integrator gate (for example strict-reaudit point 08 and the PR #608 handoff). It is **not** a technical capability status. Use ordinary prose for in-progress or delivered work; no additional normative workflow tokens are introduced.
 
-Legacy tokens in dated rows and receipts are historical strings, not silently rewritten. Interpret them in context, with date and evidence; never apply an automatic conversion:
+| Generation | Where it appears | Historical tokens | Contextual reading now |
+|---|---|---|---|
+| 1. 2026-12-01 Capability Matrix | `CAPABILITY_MATRIX.md` §§1–9 and PR #602 evidence anchors | `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIALLY_VERIFIED`, `NOT_REPRODUCIBLE`, `UNTESTED`, `BLOCKED` | Preserve the token. `PARTIALLY_VERIFIED` reads as `PARTIAL` with the stated conditions; `UNTESTED` as `NOT_TESTED`; `BLOCKED` stays `BLOCKED` only with its recorded blocker. `NOT_REPRODUCIBLE` is a failed/contradicted attempt and is **never automatically** `BLOCKED`: inspect the exact failure before choosing `BLOCKED`, `PARTIAL` or `NOT_TESTED`. |
+| 2. Environment Guide readiness/evidence states | older guide text and dated readiness receipts | `READY_VERIFIED`, `INSTALLED_SMOKE_TEST_PASS`, `AVAILABLE_NOT_TESTED`, `BLOCKED_WITH_EVIDENCE`, `NOT_REQUIRED`, `UNKNOWN` | These are readiness/smoke labels, not a second capability ledger. Read them contextually as `VERIFIED_SESSION_SPECIFIC`, `NOT_TESTED` or `BLOCKED`; `NOT_REQUIRED` remains an applicability marker; `UNKNOWN` usually means `NOT_TESTED`. Preserve the original token in the historical record. |
+| 3. W11+ receipts and strict re-audit | `verification/arena-capability-expansion-2026-12-13/`, `verification/arena-webkit-original-2026-12-13/` | `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE`, `PENDING` | The first six are the current capability vocabulary. `PENDING` is an external independent-agent gate in point 08, not a capability status. |
 
-| Legacy token | Contextual interpretation |
-|---|---|
-| `PARTIALLY_VERIFIED` | Read as `PARTIAL` with the stated conditions; preserve the original token in the historical row. |
-| `UNTESTED`, `AVAILABLE_NOT_TESTED`, `UNKNOWN` | Usually evidence absent → `NOT_TESTED`; verify the row before relying on it. |
-| `NOT_REPRODUCIBLE` | An attempt failed or contradicted a prior result. Do **not** automatically equate it with `BLOCKED`: record the exact failure, then use `BLOCKED` only for a hard blocker, `PARTIAL` when partial evidence remains, or `NOT_TESTED` when no current evidence exists. |
-| `READY_VERIFIED`, `INSTALLED_SMOKE_TEST_PASS` | Historical readiness/smoke labels; usually `VERIFIED_SESSION_SPECIFIC`, and `VERIFIED` only with independent replay. |
-| `BLOCKED_WITH_EVIDENCE` | `BLOCKED` only if the recorded blocker still applies in the current session. |
-| `NOT_REQUIRED` | Scope marker, not capability status. |
-| `PENDING` in strict-reaudit rows | Workflow state `PENDING`; point 08 remains an external independent-agent gate. |
-
-Historical results stay in Git and dated receipts. Add a dated interpretation when the vocabulary changes; do not rewrite the evidence.
+No automatic conversion, silent rewrite or promotion of legacy tokens. When a new record needs a status, use the current capability vocabulary plus, only where relevant, the applicability marker and an external-gate `PENDING` marker. Historical results stay in Git and dated receipts; add a dated interpretation when the vocabulary changes.
 
 ## 1. Primary environment diagnosis (start here)
 
@@ -109,7 +101,7 @@ ls -l /dev/nvidia* 2>/dev/null || true
 7. **Host-provided tools** — connectors, web search/fetch, background processes, browsers, presentation tools exposed by the platform itself. A shell-only inventory misses all of these (§3).
 8. **Package registries** — permitted sources (npm, PyPI) may carry the missing capability as a wheel/tarball, often with the binary inside (§4–5).
 
-Every inventory item ends in one of the six discovery states above. Record what you observed and how; capability status, workflow state and scope are recorded separately under §0.1.
+Every inventory item ends in one of the six discovery states above. Record what you observed and how; capability status, applicability and any external-gate marker are recorded separately under §0.1.
 
 ## 3. Host-provided tools, connectors and execution surfaces
 
@@ -205,8 +197,8 @@ For an assigned task, do **not** run a full inventory, a full audit or all Runti
 1. Name the capability the result actually needs and check [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) as the single capability index.
 2. Read only the relevant focused module for applicability conditions, a task-specific smoke test and limits.
 3. If a profile is genuinely needed, use [RUNTIME_MANAGER.md](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md) as the **single canonical restore-command source**. Select only that task's profiles; never copy restore commands into modules or mission prompts.
-4. Run one task-relevant smoke test, record exact tool/version/operation/output/evidence path, then do the real work. Use the three dimensions in §0.1; preserve `PARTIAL`, `BLOCKED`, `NOT_TESTED` and workflow `PENDING` gaps.
-5. If incomplete, hand off the exact blocker, workflow state, evidence path and minimum owner action. Do not turn a blocked surface into "environment ready", and do not turn an independent WebKit result into whole-environment readiness.
+4. Run one task-relevant smoke test, record exact tool/version/operation/output/evidence path, then do the real work. Use the reconciled vocabulary in §0.1; preserve `PARTIAL`, `BLOCKED`, `NOT_TESTED` and external-gate `PENDING` markers.
+5. If incomplete, hand off the exact blocker, capability status, applicability, any external-gate `PENDING` marker, evidence path and minimum owner action. Do not turn a blocked surface into "environment ready", and do not turn an independent WebKit result into whole-environment readiness.
 
 | Task shape | Module | Needed Runtime Manager profile | Dated research artifact, not routine acceptance |
 |---|---|---|---|
@@ -235,7 +227,8 @@ These topics have dense, evidence-backed procedures. Do not reinvent them and do
 - **Databases, search, SQL:** [ARENA_DATA_SEARCH.md](ARENA_DATA_SEARCH.md) — SQLite via Python/Node (WAL backup via `Connection.backup`, `mode=ro` ≠ immutable, per-connection FK pragma, `integrity_check` ≠ FK-free, FTS5 external-content trap), PGlite (WASM PostgreSQL + pgvector), DuckDB native wheel, numpy/pandas wheels.
 - **Engineering, git & profiling:** [ARENA_GIT_WORKFLOW.md](ARENA_GIT_WORKFLOW.md) (blobless clones, sparse checkout, worktrees, read-only PR inspection, this repo's gate) and [ARENA_TOOLING_PROFILING.md](ARENA_TOOLING_PROFILING.md) (cProfile/tracemalloc, `node --cpu-prof`, `smaps_rollup` Pss, pipe `maxBuffer` traps, tar-extraction safety — `extractall` is **never** safe unchecked on Python 3.11.2).
 - **Host tools, connectors, network:** [ARENA_HOST_TOOLS_NETWORK.md](ARENA_HOST_TOOLS_NETWORK.md) — see §3.
-- **Single table of everything:** [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) — capability × status × detection × verified use × limits × evidence × recheck; read with the three status dimensions in §0.1.
+- **Single table of everything:** [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) — capability × status × detection × verified use × limits × evidence × recheck; read with the reconciled vocabulary in §0.1.
+- **W11+ capability release / Runtime Manager:** [`RUNTIME_MANAGER.md`](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md), [`CAPABILITY_REPORT.md`](../verification/arena-capability-expansion-2026-12-13/CAPABILITY_REPORT.md), [`SOURCE_AVAILABILITY.md`](../verification/arena-capability-expansion-2026-12-13/SOURCE_AVAILABILITY.md), [`PROJECT_VALUE.md`](../verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md) and [`REPORT.md`](../verification/arena-w12-integration/REPORT.md) — the dated W11+ release, its single restore-command source, approved-source table, practical task routing and W12 integration report. These are part of the existing link system, not a parallel prompt.
 
 ## 8. Files, processes and persistence
 
@@ -265,7 +258,7 @@ Classify work as LIGHT / MEDIUM / HEAVY by measured demand, not by command name.
 - No core dumps on segfault; write progress to disk for long jobs.
 - For owner-workstation-like execution, a different, stricter protocol applies — a hosted sandbox is not the owner's workstation (see §3.1).
 
-**Evidence discipline.** For every nontrivial claim, state: what ran, exact tool+version, exact operation, observed output, whether observed/inferred/mocked, and the coverage you did not establish. Use the three dimensions in §0.1: record `capability status`, `workflow state` and `scope` separately. Legacy receipt tokens (`READY_VERIFIED`, `INSTALLED_SMOKE_TEST_PASS`, `AVAILABLE_NOT_TESTED`, `BLOCKED_WITH_EVIDENCE`, `NOT_REQUIRED`, `UNKNOWN`, `PARTIALLY_VERIFIED`, `NOT_REPRODUCIBLE`, `UNTESTED`, historical `PENDING`) remain historical strings; interpret them contextually as §0.1 requires, never silently overwrite them or auto-promote `NOT_REPRODUCIBLE` to `BLOCKED`. Do not collapse these into a generic "environment ready". A passing smoke test is not a portable guarantee; a session observation is not a platform property; see the dated [ARENA_ENVIRONMENT_PASSPORT.md](ARENA_ENVIRONMENT_PASSPORT.md) only as history.
+**Evidence discipline.** For every nontrivial claim, state: what ran, exact tool+version, exact operation, observed output, whether observed/inferred/mocked, and the coverage you did not establish. Use the reconciled vocabulary in §0.1: record `capability status`, the `NOT_REQUIRED` applicability marker where relevant, and an external-gate `PENDING` marker only where an owner/second-agent/integrator gate exists. Legacy receipt tokens (`READY_VERIFIED`, `INSTALLED_SMOKE_TEST_PASS`, `AVAILABLE_NOT_TESTED`, `BLOCKED_WITH_EVIDENCE`, `NOT_REQUIRED`, `UNKNOWN`, `PARTIALLY_VERIFIED`, `NOT_REPRODUCIBLE`, `UNTESTED`, historical `PENDING`) remain historical strings; interpret them contextually as §0.1 requires, never silently overwrite them or auto-promote `NOT_REPRODUCIBLE` to `BLOCKED`. Do not collapse these into a generic "environment ready". A passing smoke test is not a portable guarantee; a session observation is not a platform property; see the dated [ARENA_ENVIRONMENT_PASSPORT.md](ARENA_ENVIRONMENT_PASSPORT.md) only as history.
 
 **Readiness receipt** (for substantial tasks; a one-line statement is fine for small ones; omit irrelevant fields rather than filling them with guesses):
 
@@ -302,17 +295,17 @@ For repository-writing work, bind the task to its owner, repository, ref and all
 
 This document is not project policy, not security policy, not a license to merge/deploy/publish, and it does not replace project `AGENTS.md`, product/research authority, rights rules, branch protection or test gates. Quality bar: if a line would not change what a competent agent does next, delete it. Grow modules only on repeated, verified evidence; archive, don't delete, unique evidence. Dated releases live in `verification/arena-capability-release-2026-12-01/`, `verification/arena-webkit-original-2026-12-13/` and `verification/arena-capability-expansion-2026-12-13/`; navigate by the newest applicable dated report while preserving older results as history. Never weaken QA gates to make a release look green.
 
-The current module set (all linked from this file and the README): browser → [ARENA_BROWSER_READINESS.md](ARENA_BROWSER_READINESS.md); tooling & profiling → [ARENA_TOOLING_PROFILING.md](ARENA_TOOLING_PROFILING.md); git cooperation → [ARENA_GIT_WORKFLOW.md](ARENA_GIT_WORKFLOW.md); host tools & network → [ARENA_HOST_TOOLS_NETWORK.md](ARENA_HOST_TOOLS_NETWORK.md); documents/PDF/OCR → [ARENA_DOCUMENTS_PDF_OCR.md](ARENA_DOCUMENTS_PDF_OCR.md); media/AV → [ARENA_MEDIA_AV.md](ARENA_MEDIA_AV.md); data & search → [ARENA_DATA_SEARCH.md](ARENA_DATA_SEARCH.md); dated passports → [ARENA_ENVIRONMENT_PASSPORT.md](ARENA_ENVIRONMENT_PASSPORT.md); multi-agent coordination → [ARENA_COLLABORATIVE_WORKFLOW.md](ARENA_COLLABORATIVE_WORKFLOW.md); capability/status index → [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md).
+The current module set (all linked from this file and the README): browser → [ARENA_BROWSER_READINESS.md](ARENA_BROWSER_READINESS.md); tooling & profiling → [ARENA_TOOLING_PROFILING.md](ARENA_TOOLING_PROFILING.md); git cooperation → [ARENA_GIT_WORKFLOW.md](ARENA_GIT_WORKFLOW.md); host tools & network → [ARENA_HOST_TOOLS_NETWORK.md](ARENA_HOST_TOOLS_NETWORK.md); documents/PDF/OCR → [ARENA_DOCUMENTS_PDF_OCR.md](ARENA_DOCUMENTS_PDF_OCR.md); media/AV → [ARENA_MEDIA_AV.md](ARENA_MEDIA_AV.md); data & search → [ARENA_DATA_SEARCH.md](ARENA_DATA_SEARCH.md); dated passports → [ARENA_ENVIRONMENT_PASSPORT.md](ARENA_ENVIRONMENT_PASSPORT.md); multi-agent coordination → [ARENA_COLLABORATIVE_WORKFLOW.md](ARENA_COLLABORATIVE_WORKFLOW.md); capability/status index → [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md); W11+ release → [`CAPABILITY_REPORT.md`](../verification/arena-capability-expansion-2026-12-13/CAPABILITY_REPORT.md), [`RUNTIME_MANAGER.md`](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md), [`SOURCE_AVAILABILITY.md`](../verification/arena-capability-expansion-2026-12-13/SOURCE_AVAILABILITY.md), [`PROJECT_VALUE.md`](../verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md); W12 integration → [`REPORT.md`](../verification/arena-w12-integration/REPORT.md), [`manifest.json`](../verification/arena-w12-integration/manifest.json).
 
 Retired modules: the former `ARENA_MAX_ENVIRONMENT_PROMPT.md` was merged into this file (its dated session-snapshot section lives on in the passport; its checklist logic lives in §1–2 above). Do not revive forked copies.
 
 ## 14. Dated append 2026-12-13 — Runtime Manager and W11+ evidence boundary
 
-**Capability status:** `PARTIAL` as a general capability release; **workflow state:** `COMPLETE` for the W11+ evidence package, `PENDING` for independent WebKit point 08; **scope:** project acceptance is `NOT_REQUIRED` here. Individual session receipts use the W11+ capability-status vocabulary `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE`.
+**Capability status:** `PARTIAL` as a general capability release; **applicability:** project acceptance is `NOT_REQUIRED` here; **external gate:** independent WebKit point 08 remains `PENDING`. The W11+ evidence package is delivered in Git; ordinary prose, not a new workflow-status token, describes that delivery. Individual session receipts use the W11+ capability-status vocabulary `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE`.
 
 - Start with [`RUNTIME_MANAGER.md`](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md) and [`CAPABILITY_REPORT.md`](../verification/arena-capability-expansion-2026-12-13/CAPABILITY_REPORT.md). The versioned catalog and receipts are Git-tracked; `/tmp` runtime prefixes are reconstructible, not durable.
 - Runtime Manager is **not mandatory for every task**. Use [RUNTIME_MANAGER.md](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md) as the only restore-command source and only for the profiles the task needs; zero-install, host-tool and plain source tasks need no restore. Use a task-specific smoke from the relevant module. The full `smoke` command and W11+ matrix scripts are research harnesses, not routine acceptance after a partial restore. Do not quote a dated receipt as current. A zero exit code alone is not a generic PASS; use the strictest per-operation receipt status.
 - Keep the enablement ladder: detect → approved exact artifact → SHA/size verify → isolated restore with `--ignore-scripts` → real smoke → receipt → narrow claim. No apt, sudo, blocked CDN, new Actions workflow, unsafe browser flag, or system-path modification.
 - Do not collapse external `bwrap` into WebKit internal sandbox; do not collapse software Mesa/headless into GPU/device coverage; do not treat connector text extraction as local raw-PDF processing.
-- The finalized strict WebKit re-audit baseline is unchanged: point 05 capability status `PARTIAL`, point 08 workflow state `PENDING`. Candidate project value is recorded in [`PROJECT_VALUE.md`](../verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md) as assessment only, not project acceptance. Do not present an independent WebKit certification as whole-environment readiness.
+- The finalized strict WebKit re-audit baseline is unchanged: point 05 capability status `PARTIAL`, point 08 external gate `PENDING`. Candidate project value is recorded in [`PROJECT_VALUE.md`](../verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md) as assessment only, not project acceptance. Do not present an independent WebKit certification as whole-environment readiness.
 - The failed Deep Audit MAIN run `49150321359` at `d2f77cb` is a separate CI event, not W11+ validation or WebKit certification: `repository-history-forensic` failed while preflight, validate and matrix-evidence-coverage passed; raw job logs/artifact bytes remain `BLOCKED`. See [`REPORT.md`](../verification/arena-w12-integration/REPORT.md) for the separate analysis.

@@ -63,3 +63,50 @@ Everything ran offline or on npm/PyPI against your own temporary fixtures. Nothi
 - [`node-stack.json`](../verification/arena-capability-expansion-2026-12-13/results/node-stack.json): tesseract.js WASM OCR on a clean synthetic image returned `ARENA RUNTIME MANAGER / OCR FIXTURE 42 / W11l+ 2026-12-13` at confidence 89; `pandoc-wasm` 3.14 converted Markdown → standalone HTML; espeak-ng WASM produced IPA and WAV; empty WebAssembly module instantiated.
 - [`drive-document-probe.json`](../verification/arena-capability-expansion-2026-12-13/results/drive-document-probe.json): a real 3,387,498-byte Russian PDF (`Источник — Маяковский в воспоминаниях современников — 1963.pdf`, SHA-256 `0da8c136…a318`) was read through the enabled Google Drive connector; Cyrillic text extraction succeeded. Raw bytes were not downloaded locally, and no share/permission/upload/delete action was taken.
 - Limits: OCR fixture is clean synthetic English, not arbitrary scans/handwriting/tables; XLSX formula is stored, not evaluated; no LibreOffice headless, Poppler CLI, Tesseract CLI, tagged-PDF or redaction verification; the exact Drive PDF was not processed by pypdf/pdfium locally.
+
+
+## 9. W12 task routing — documents, OCR and connector boundary
+
+**Ownership note:** this section is appended after line 65 of the W12 branch. PR #608 hunks `@@ -2,7 +2,7 @@` and `@@ -50,6 +50,7 @@` are earlier in the file and are not touched. Restore commands are not repeated here: use the single canonical point, [`RUNTIME_MANAGER.md`](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md), with only the needed `documents ocr` profiles.
+
+| Task | Use when | Task-specific smoke | Do not claim |
+|---|---|---|---|
+| Text-layer PDF extraction | a real owned PDF has a text layer | create/read one local fixture with `reportlab` + `pypdf`; assert expected text | arbitrary scans, OCR accuracy or tagged-PDF compliance |
+| PDFium render / image-only PDF | a page image or empty text layer matters | render one page and assert image bytes/dimensions | screen-reader or print parity |
+| DOCX/XLSX/PPTX read/write | an office fixture is the deliverable | create/read one file with `python-docx`, `openpyxl`, `python-pptx`; assert a table/formula cell | LibreOffice headless or formula evaluation |
+| tesseract.js OCR | clean synthetic image text is enough | OCR one owned fixture and assert the expected string | handwriting, tables or arbitrary scan accuracy |
+| Connected-drive PDF | connector text extraction is explicitly authorized | read metadata/text through the enabled connector; save only task-required facts | local raw-PDF processing of that exact file; write/share/delete permission |
+
+### Task-specific smoke
+
+Use the same owned prefix selected in the canonical restore point. This is one bounded local document operation, not the W11+ 7/7 research harness:
+
+```bash
+PREFIX=/tmp/arena-w12-runtime
+WORK=/tmp/arena-w12-smoke/documents
+mkdir -p "$WORK"
+PYTHONPATH="$PREFIX/site-packages" python3 - <<'PY'
+from pathlib import Path
+from reportlab.pdfgen import canvas
+from pypdf import PdfReader
+from docx import Document
+import json, os
+work = Path(os.environ["WORK"])
+pdf = work / "w12-document.pdf"
+docx = work / "w12-document.docx"
+c = canvas.Canvas(str(pdf))
+c.drawString(72, 720, "W12 document ready")
+c.save()
+text = PdfReader(str(pdf)).pages[0].extract_text()
+assert "W12 document ready" in text, text
+d = Document()
+d.add_paragraph("W12 docx ready")
+d.save(str(docx))
+assert "W12 docx ready" in Document(str(docx)).paragraphs[0].text
+receipt = {"ok": True, "status": "VERIFIED_SESSION_SPECIFIC", "pdf": str(pdf), "docx": str(docx), "textFound": True}
+(work / "document-task-smoke.json").write_text(json.dumps(receipt, indent=2) + "\n")
+print(json.dumps(receipt))
+PY
+```
+
+Limits: OCR fixture in W11+ is clean synthetic English; XLSX formula is stored, not evaluated; no LibreOffice headless, Poppler CLI, Tesseract CLI, DjVu decoder, tagged-PDF or redaction verification. The exact Google Drive PDF was read as connector text only; raw bytes were not processed locally. If the task cannot finish, hand off the exact blocker, capability status, applicability, any external-gate `PENDING` marker, evidence path and minimum owner action.

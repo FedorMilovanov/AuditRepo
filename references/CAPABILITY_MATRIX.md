@@ -162,3 +162,27 @@ This appendix uses the W11+ vocabulary `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, 
 | Dangerous flags / second-agent reproduction / GPU-device coverage | `UNSAFE` / `NOT_TESTED` | dangerous flags excluded from all launches | no delegation tool or independent result; no `/dev/dri`, NVIDIA, DISPLAY/WAYLAND or Xvfb | [`CAPABILITY_REPORT.md`](../verification/arena-capability-expansion-2026-12-13/CAPABILITY_REPORT.md), [`SECOND_AGENT_INSTRUCTION.md`](../verification/arena-webkit-original-2026-12-13/SECOND_AGENT_INSTRUCTION.md) |
 
 Canonical report: [`CAPABILITY_REPORT.md`](../verification/arena-capability-expansion-2026-12-13/CAPABILITY_REPORT.md). Candidate project value: [`PROJECT_VALUE.md`](../verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md). All W11+ rows are session-specific and must be re-verified before reuse.
+
+
+## 1e. W12 status reconciliation and capability-release navigation — dated append 2026-12-13
+
+**Ownership note:** this section is appended after line 164 of the W12 branch. PR #608 hunks `@@ -37,6 +37,7 @@` and `@@ -94,7 +95,7 @@` are earlier in the file and are not touched. No historical row above is rewritten.
+
+**Current capability status for new dated records:** `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE`. `NOT_REQUIRED` is an applicability marker, not a status. `PENDING` is an external owner/second-agent/integrator gate marker, not a technical capability status; no general workflow-status enum is added.
+
+Three generations are read contextually, without automatic conversion:
+
+| Generation | Historical tokens | Interpretation |
+|---|---|---|
+| 2026-12-01 matrix / PR #602 | `PARTIALLY_VERIFIED`, `NOT_REPRODUCIBLE`, `UNTESTED`, `BLOCKED`, `VERIFIED`, `VERIFIED_SESSION_SPECIFIC` | Preserve the token. `PARTIALLY_VERIFIED` → `PARTIAL` with conditions; `UNTESTED` → `NOT_TESTED`; `BLOCKED` only with its recorded blocker. `NOT_REPRODUCIBLE` is a failed/contradicted attempt and is **never automatically** `BLOCKED`. |
+| Environment Guide readiness/evidence states | `READY_VERIFIED`, `INSTALLED_SMOKE_TEST_PASS`, `AVAILABLE_NOT_TESTED`, `BLOCKED_WITH_EVIDENCE`, `NOT_REQUIRED`, `UNKNOWN` | Read as session readiness/smoke labels: usually `VERIFIED_SESSION_SPECIFIC`, `NOT_TESTED` or `BLOCKED`; `NOT_REQUIRED` remains applicability; `UNKNOWN` usually means `NOT_TESTED`. Preserve the token in dated evidence. |
+| W11+ receipts / strict re-audit | `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE`, `PENDING` | First six are the current capability vocabulary. `PENDING` in point 08 is an external independent-agent gate, not a capability status. |
+
+Navigation is by dated release, not by one evidence catalog:
+
+- 2026-12-01 historical evidence: `verification/arena-capability-release-2026-12-01/`.
+- Strict WebKit re-audit: [`STRICT_REAUDIT.md`](../verification/arena-webkit-original-2026-12-13/STRICT_REAUDIT.md); point 05 `PARTIAL`, point 08 external gate `PENDING`.
+- W11+ capability release: [`CAPABILITY_REPORT.md`](../verification/arena-capability-expansion-2026-12-13/CAPABILITY_REPORT.md), [`RUNTIME_MANAGER.md`](../verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md), [`SOURCE_AVAILABILITY.md`](../verification/arena-capability-expansion-2026-12-13/SOURCE_AVAILABILITY.md), [`PROJECT_VALUE.md`](../verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md).
+- W12 integration and hunk-level ownership: [`REPORT.md`](../verification/arena-w12-integration/REPORT.md), [`manifest.json`](../verification/arena-w12-integration/manifest.json), [`pr-intersections.json`](../verification/arena-w12-integration/pr-intersections.json).
+
+Canonical interpretation: [`ARENA_AGENT_MASTER_PROMPT.md`](ARENA_AGENT_MASTER_PROMPT.md) §0.1. This section does not promote any `PARTIAL` row to `VERIFIED` and does not claim whole-environment readiness from the independent WebKit package.

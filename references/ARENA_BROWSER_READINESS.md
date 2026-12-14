@@ -289,12 +289,12 @@ Use `references/ARENA_WEBKIT_UNIFIED_INSTRUCTION.md` as the single instruction f
 ### 11.3 Open items
 
 - Point 05: internal WebKit process sandbox NOT ESTABLISHED; external bwrap PASS only → `PARTIAL`.
-- Point 08: independent second-agent clean-session reproduction `PENDING`; see `verification/arena-webkit-original-2026-12-13/SECOND_AGENT_INSTRUCTION.md`.
+- Point 08: independent second-agent clean-session reproduction remains an external-gate `PENDING`; see `verification/arena-webkit-original-2026-12-13/SECOND_AGENT_INSTRUCTION.md`.
 - Evidence: `verification/arena-webkit-original-2026-12-13/STRICT_REAUDIT.md` and `results/strict-reaudit-results.json`.
 
 ## 12. Dated append 2026-12-13 — W11+ browser capability matrix
 
-**Status:** `PARTIAL`. This section does not replace §§1–11 or the finalized strict WebKit re-audit. Point 05 remains `PARTIAL` (external bwrap PASS, WebKit internal sandbox NOT ESTABLISHED); point 08 remains `PENDING`.
+**Status:** `PARTIAL`. This section does not replace §§1–11 or the finalized strict WebKit re-audit. Point 05 remains `PARTIAL` (external bwrap PASS, WebKit internal sandbox NOT ESTABLISHED); point 08 remains an external-gate `PENDING`.
 
 - [`browser-config.json`](../verification/arena-capability-expansion-2026-12-13/browser-config.json) pins Chromium `@sparticuz/chromium@153.0.0` + `playwright@1.64.1`, WebKit r2388/27.2 from the clean3 install, and blocked official Firefox r1572/159.0.
 - [`browser-chromium.json`](../verification/arena-capability-expansion-2026-12-13/results/browser-chromium.json): 10/10 common local-fixture checks, exact `153.0.8010.0`, safe args only. `--disable-web-security`, `--allow-running-insecure-content` and `--disable-site-isolation-trials` were excluded as `UNSAFE`.
@@ -312,7 +312,7 @@ This section assumes the `chromium` profile has already been prepared through th
 |---|---|---|
 | UI analysis, screenshots, layout regression | local/authorized HTML needs rendered viewport, interaction, console/network findings or equivalent-state screenshots | WebKit, Firefox, real device, headful, GPU or arbitrary-web coverage |
 | Accessibility-tree inspection | `ariaSnapshot()` on the current DOM is the required API-level tree | screen-reader audit, WCAG compliance or full accessibility certification |
-| WebKit-specific contract | task explicitly names WebKit; follow [ARENA_WEBKIT_UNIFIED_INSTRUCTION.md](ARENA_WEBKIT_UNIFIED_INSTRUCTION.md) | whole-environment readiness; point 05 `PARTIAL`, point 08 workflow `PENDING` |
+| WebKit-specific contract | task explicitly names WebKit; follow [ARENA_WEBKIT_UNIFIED_INSTRUCTION.md](ARENA_WEBKIT_UNIFIED_INSTRUCTION.md) | whole-environment readiness; point 05 `PARTIAL`, point 08 external gate `PENDING` |
 | Firefox | not available as original Playwright Firefox r1572/159.0: `BLOCKED` | vanilla `firefox-binary@60.7.0` as a substitute; it lacks Juggler and host libraries |
 
 ### Task-specific smoke (Chromium)
@@ -349,7 +349,7 @@ const Chromium = mod.default || mod;
     if (browserVersion !== "153.0.8010.0" || title !== "W12 smoke" || text !== "browser ready") {
       throw new Error("Chromium task smoke assertion failed");
     }
-    const receipt = { ok: true, capabilityStatus: "VERIFIED_SESSION_SPECIFIC", workflowState: "COMPLETE", browserVersion, title, text, screenshot };
+    const receipt = { ok: true, status: "VERIFIED_SESSION_SPECIFIC", browserVersion, title, text, screenshot };
     fs.writeFileSync(process.env.WORK + "/browser-task-smoke.json", JSON.stringify(receipt, null, 2) + "\n");
     console.log(JSON.stringify(receipt));
   } finally { await browser.close(); }
@@ -364,4 +364,4 @@ For accessibility-tree work, add `await page.locator("body").ariaSnapshot()` to 
 - W11+ `browser_capability_test.cjs` and the 10/10 Chromium/WebKit matrix are **dated research harnesses**, not this task-specific smoke. Do not run the full matrix after restoring only one profile and do not report its aggregate `PARTIAL` as a generic PASS.
 - External `bwrap` is whole-command OS containment with `--share-net` and `Seccomp=0`; it is **not** WebKit's internal browser sandbox. Software Mesa/surfaceless WPE is not GPU acceleration; an API such as WebGPU or `mediaDevices` is not a physical device.
 - No `/dev/dri`, NVIDIA, DISPLAY/WAYLAND or Xvfb was observed in the W11+ passport. Headful, mobile, real-device, GPU-offload, print/PDF-parity and full accessibility coverage remain `NOT_TESTED`.
-- The finalized strict WebKit re-audit is a separate independent-certification package: `PARTIAL — 8 PASS, 1 PARTIAL, 1 PENDING`. Point 05 remains `PARTIAL`; point 08 remains workflow `PENDING`. Never present it as whole-environment readiness.
+- The finalized strict WebKit re-audit is a separate independent-certification package: `PARTIAL — 8 PASS, 1 PARTIAL, 1 PENDING`. Point 05 remains `PARTIAL`; point 08 remains an external-gate `PENDING`. Never present it as whole-environment readiness.

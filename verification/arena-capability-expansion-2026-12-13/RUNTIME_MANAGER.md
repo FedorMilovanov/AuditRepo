@@ -33,11 +33,11 @@ Copy the exact `PROFILES` assignment from this table into the command above. Use
 
 | Future MAX task | Exact `PROFILES` assignment | Ready working recipe / task-specific smoke | Hard limits |
 |---|---|---|---|
-| Source-only work, host tools, GitHub API/CI, zero-install profiling, plain C/C++ | no restore; `Scope: NOT_REQUIRED` | existing tool + module recipe | no Runtime Manager call needed |
+| Source-only work, host tools, GitHub API/CI, zero-install profiling, plain C/C++ | no restore; applicability `NOT_REQUIRED` | existing tool + module recipe | no Runtime Manager call needed |
 | Chromium UI, screenshots, `ariaSnapshot()`, regression | `PROFILES="chromium"` | [ARENA_BROWSER_READINESS.md](../../references/ARENA_BROWSER_READINESS.md) §13 | no WebKit/Firefox/GPU/device claim |
-| WebKit-specific contract | `PROFILES="webkit"` | [ARENA_WEBKIT_UNIFIED_INSTRUCTION.md](../../references/ARENA_WEBKIT_UNIFIED_INSTRUCTION.md) + browser module | point 05 `PARTIAL`; point 08 workflow `PENDING`; clean3 is reconstructible |
+| WebKit-specific contract | `PROFILES="webkit"` | [ARENA_WEBKIT_UNIFIED_INSTRUCTION.md](../../references/ARENA_WEBKIT_UNIFIED_INSTRUCTION.md) + browser module | point 05 `PARTIAL`; point 08 external gate `PENDING`; clean3 is reconstructible |
 | FFmpeg/codecs, audio, images | `PROFILES="media"` | [ARENA_MEDIA_AV.md](../../references/ARENA_MEDIA_AV.md) §7 | software codecs, synthetic fixtures, no capture/playback claim |
-| PDF/DOCX/XLSX/PPTX/OCR | `PROFILES="documents ocr"` | [ARENA_DOCUMENTS_PDF_OCR.md](../../references/ARENA_DOCUMENTS_PDF_OCR.md) §8, subject to PR #608 handoff | connector text ≠ local raw PDF; OCR fixture only |
+| PDF/DOCX/XLSX/PPTX/OCR | `PROFILES="documents ocr"` | [ARENA_DOCUMENTS_PDF_OCR.md](../../references/ARENA_DOCUMENTS_PDF_OCR.md) §9; W12 section appended outside PR #608 hunks | connector text ≠ local raw PDF; OCR fixture only |
 | Node/WASM/Node-API | `PROFILES="node-runtime"` | [ARENA_TOOLING_PROFILING.md](../../references/ARENA_TOOLING_PROFILING.md) §7 | Python C extension `BLOCKED`; Rust/Go `NOT_TESTED` |
 | Full W11+ local stack reproduction | `PROFILES="media documents ocr node-runtime"` | research reproduction only; run all five harnesses | not a routine task profile; ~4 GB cgroup, one heavy job |
 
@@ -93,7 +93,7 @@ python3 tools/arena-runtime-manager/arena_runtime_manager.py report
 
 ## Evidence rules
 
-- Status dimensions follow [ARENA_AGENT_MASTER_PROMPT.md](../../references/ARENA_AGENT_MASTER_PROMPT.md) §0.1: capability status, workflow state and scope are separate. W11+ receipts use the capability-status values `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE`; historical `PENDING` in strict-reaudit point 08 is a workflow state, not a capability status. A zero exit code alone is not a generic PASS; the aggregate smoke status reflects the strictest per-operation receipt.
+- Status reconciliation follows [ARENA_AGENT_MASTER_PROMPT.md](../../references/ARENA_AGENT_MASTER_PROMPT.md) §0.1: three historical generations are read contextually; `NOT_REPRODUCIBLE` is never automatically `BLOCKED`; `NOT_REQUIRED` is applicability; `PENDING` is an external gate. W11+ receipts use the capability-status values `VERIFIED`, `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE`; point 08 `PENDING` is not a capability status. A zero exit code alone is not a generic PASS; the aggregate smoke status reflects the strictest per-operation receipt.
 - Every nontrivial claim records command, version, output, observed/inferred distinction, and coverage not established.
 - No software Mesa/headless result is reported as GPU or real-device coverage. No real-device, headful, mobile, accessibility, or print coverage was established.
 - External `bwrap` is whole-command OS containment with `--share-net` and `Seccomp=0`; it is **not** WebKit's internal sandbox.

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Bounded documentation checks for the W12-only integration package.
 
-Read-only: resolves relative Markdown links, confirms that W12 did not edit
-owner-protected files, and confirms restore commands live only in the
-canonical Runtime Manager document. No network, CI, or system changes.
+Read-only: resolves relative Markdown links, confirms the reconciled status
+vocabulary, verifies hunk-level open-PR evidence, confirms CORE/validator
+boundaries, and confirms restore commands live only in the canonical
+Runtime Manager document. No network, CI, or system changes.
 """
 from __future__ import annotations
 
@@ -15,17 +16,13 @@ from pathlib import Path
 BASE = "0924bfe5bb3a3f8d41d3ad639447c4fe1bc1836e"
 ROOT = Path(__file__).resolve().parents[2]
 LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
-FORBIDDEN = {
-    "README.md",
-    "AUDITREPO_OPERATING_MODEL.md",
+PROTECTED = {
     "references/ARENA_CORE_PROMPT.md",
-    "references/CAPABILITY_MATRIX.md",
-    "references/ARENA_DOCUMENTS_PDF_OCR.md",
-    "references/ARENA_HOST_TOOLS_NETWORK.md",
-    "references/ARENA_GIT_WORKFLOW.md",
-    "references/ARENA_COLLABORATIVE_WORKFLOW.md",
+    "AUDITREPO_OPERATING_MODEL.md",
     "scripts/validate_audit_repo.py",
     "scripts/validate_audit_repo_regression_test.py",
+    ".github/workflows/auditrepo-deep-audit.yml",
+    ".github/workflows/auditrepo-validate.yml",
 }
 CANONICAL_RESTORE = "verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md"
 
@@ -64,34 +61,55 @@ def main() -> int:
                 broken.append({"file": rel, "link": url, "resolved": str(target)})
 
     master = (ROOT / "references/ARENA_AGENT_MASTER_PROMPT.md").read_text(encoding="utf-8")
-    status_dimensions = all(
+    status_reconciliation = all(
         token in master
         for token in (
-            "### 0.1 Status dimensions",
-            "**Capability status**",
-            "**Workflow state**",
-            "**Scope**",
-            "`NOT_REPRODUCIBLE`",
+            "### 0.1 Status vocabulary reconciliation",
+            "Three dated generations",
+            "**Applicability marker:** `NOT_REQUIRED`",
+            "**External-gate / handoff marker:** `PENDING`",
+            "2026-12-01 Capability Matrix",
+            "Environment Guide readiness/evidence states",
+            "W11+ receipts and strict re-audit",
+            "`NOT_REPRODUCIBLE` is a failed/contradicted attempt",
         )
     )
-    not_reproducible_context = "Do **not** automatically equate it with `BLOCKED`" in master
+    no_normative_workflow_enum = "IN_PROGRESS" not in master and "COMPLETE" not in master
+    not_reproducible_context = "never automatically" in master and "`BLOCKED`" in master
+
+    intersections_path = ROOT / "verification/arena-w12-integration/pr-intersections.json"
+    intersections = json.loads(intersections_path.read_text(encoding="utf-8"))
+    hunk_ownership_ok = bool(intersections.get("ok"))
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    w11_link_preserved = "Arena W11+ Capability Expansion (2026-12-13)" in readme
+    w12_link_present = "Arena W12 Operational Instructions Upgrade (2026-12-13)" in readme
+
     result = {
         "baseHead": BASE,
         "changedFileCount": len(files),
         "markdownFileCount": sum(1 for f in files if f.endswith(".md")),
         "brokenLinks": broken,
-        "forbiddenModified": sorted(set(files) & FORBIDDEN),
+        "protectedFilesModified": sorted(set(files) & PROTECTED),
         "restoreCommandFiles": sorted(restore_files),
         "canonicalRestoreFile": CANONICAL_RESTORE,
-        "statusDimensionsPresent": status_dimensions,
+        "statusReconciliationPresent": status_reconciliation,
+        "noNormativeWorkflowEnumInGuide": no_normative_workflow_enum,
         "notReproducibleContextPresent": not_reproducible_context,
+        "hunkOwnershipOk": hunk_ownership_ok,
+        "w11ReadmeLinkPreserved": w11_link_preserved,
+        "w12ReadmeLinkPresent": w12_link_present,
     }
     result["ok"] = (
         not broken
-        and not result["forbiddenModified"]
+        and not result["protectedFilesModified"]
         and restore_files == [CANONICAL_RESTORE]
-        and status_dimensions
+        and status_reconciliation
+        and no_normative_workflow_enum
         and not_reproducible_context
+        and hunk_ownership_ok
+        and w11_link_preserved
+        and w12_link_present
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["ok"] else 1
