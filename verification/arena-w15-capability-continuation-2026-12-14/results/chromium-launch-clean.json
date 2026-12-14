@@ -1,0 +1,15 @@
+{
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "browserVersion": "158.0.8127.0",
+  "title": "W15 portable Chromium",
+  "text": "W15 portable Chromium OK",
+  "args": [
+    "--disable-dev-shm-usage",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-background-networking"
+  ],
+  "limits": "No unsafe flags, no hardware GPU claim, no general browser readiness claim."
+}
