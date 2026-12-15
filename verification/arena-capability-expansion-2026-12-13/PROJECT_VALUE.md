@@ -112,3 +112,14 @@ This is a correction of active evidence/tooling claims after the independent PR 
 | Replay cold start with provenance | published immutable commit + tree SHA | [`cold-start-from-commit.json`](../arena-w18-audit-response-2026-12-15/results/cold-start-from-commit.json), [`navigation.json`](../arena-w18-audit-response-2026-12-15/results/navigation.json) | one `ocr` restore and module load from `git archive HEAD` | W18 receipts | one narrow profile; not full W11+ matrix or project acceptance |
 
 No row becomes a backlog item, PR or product claim without a project-named verifier at an exact source SHA.
+
+## W19 autonomous-turn routing — stop predicate and evidence queue
+
+This is dated research inside the existing AuditRepo mission, not project acceptance, a new backlog or a competing contour.
+
+| Future task | Needed capability / exact source | Ready working recipe | Task-specific verification | Dated research artifact | Remaining limit |
+|---|---|---|---|---|---|
+| Continue a dense autonomous turn when useful work remains | short `ДО ГЕЙТА` command + self-generated receipt queue | [`W19 REPORT.md`](../arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md), [`command-candidate.json`](../arena-w19-autonomous-turn-duration-2026-12-15/results/command-candidate.json) | run [`turn_policy_replay.py`](../arena-w19-autonomous-turn-duration-2026-12-15/scripts/turn_policy_replay.py); empty/BLOCKED/owner-decision/gate controls | [`turn-policy-replay.json`](../arena-w19-autonomous-turn-duration-2026-12-15/results/turn-policy-replay.json) | cross-agent transfer `PARTIAL`; independent replay `PENDING` |
+| Attribute a duration difference without guessing a model | factor ranking + owner observation boundary | [`factor-analysis.json`](../arena-w19-autonomous-turn-duration-2026-12-15/results/factor-analysis.json), [`owner-observations.json`](../arena-w19-autonomous-turn-duration-2026-12-15/results/owner-observations.json) | check that model/config/orchestrator stay `NOT_TESTED` and no CORE edit was made | [`negative-controls.json`](../arena-w19-autonomous-turn-duration-2026-12-15/results/negative-controls.json) | no server telemetry, no named-model A/B |
+
+No row becomes a backlog item, PR or product claim without a project-named verifier at an exact source SHA. `PARTIAL`, `NOT_TESTED` and external-gate `PENDING` gaps remain explicit.
