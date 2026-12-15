@@ -28,12 +28,16 @@ def main() -> int:
     whitespace = run(["git", "diff", "--cached", "--check", "--", ".", f":(exclude){PATCH_REL}"])
     status = run(["git", "status", "--short"])
     patch_file = ROOT / PATCH_REL
+    def nonempty_checks(receipt, minimum):
+        c = receipt.get("checks")
+        return isinstance(c, dict) and len(c) >= minimum and all(v is True for v in c.values())
+
     checks = {
         "project_doc_map_links": doc.get("status") == "VERIFIED_SESSION_SPECIFIC" and doc.get("ok") is True,
-        "cross_project_cold_start": cold.get("status") == "VERIFIED_SESSION_SPECIFIC" and all(cold.get("checks", {}).values()),
+        "cross_project_cold_start": cold.get("status") == "VERIFIED_SESSION_SPECIFIC" and nonempty_checks(cold, 10),
         "pr_hunk_ownership": bool(pr.get("ok")) and sum(x["numericRangeOverlap"] for r in pr["pulls"] for x in r["intersections"]) == 0 and sum(len(r["w17SpecificConflictRegions"]) for r in pr["pulls"]) == 0,
         "patch_apply": patch.get("status") == "VERIFIED_SESSION_SPECIFIC" and not patch.get("mismatches") and patch_file.is_file(),
-        "main_integration": mainint.get("status") == "VERIFIED_SESSION_SPECIFIC" and all(mainint.get("checks", {}).values()),
+        "main_integration": mainint.get("status") == "VERIFIED_SESSION_SPECIFIC" and nonempty_checks(mainint, 10),
         "documentation_links": links.get("ok") is True and not links.get("brokenLinks"),
         "capability_map": cap.get("capabilityCount") == len(cap.get("capabilities", [])) and cap.get("statusCounts", {}).get("PARTIAL", 0) > 0,
         "validator_pass": validator.returncode == 0 and "AUDITREPO VALIDATION: PASS" in validator.stdout,

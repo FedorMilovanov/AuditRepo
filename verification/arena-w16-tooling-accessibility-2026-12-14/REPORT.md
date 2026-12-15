@@ -111,3 +111,7 @@ git apply --check verification/arena-w16-tooling-accessibility-2026-12-14/W16_CH
 - Новые границы: [ARENA_GIT_WORKFLOW.md §7](../../references/ARENA_GIT_WORKFLOW.md), [ARENA_HOST_TOOLS_NETWORK.md §12](../../references/ARENA_HOST_TOOLS_NETWORK.md), [ARENA_TOOLING_PROFILING.md §11](../../references/ARENA_TOOLING_PROFILING.md), [ARENA_ENVIRONMENT_PASSPORT.md](../../references/ARENA_ENVIRONMENT_PASSPORT.md).
 
 Это датированный исследовательский пакет и навигация, а не второй prompt, реестр или разрешение на merge.
+
+## W18 dated correction — cold-start provenance and navigation
+
+The W16 cold-start receipt used a staged-tree object that was not reachable from the published commit; independent reviewers correctly marked that provenance as unavailable. W18 adds [`cold-start-from-commit.json`](../arena-w18-audit-response-2026-12-15/results/cold-start-from-commit.json) with an immutable `sourceCommitSha`/`sourceTreeSha`, and [`navigation.json`](../arena-w18-audit-response-2026-12-15/results/navigation.json) with real link continuity. The W16 checker now resolves local README links rather than only opening fixed paths. The historical W16 receipt is preserved unchanged; its exact-tree claim must be read with this boundary.

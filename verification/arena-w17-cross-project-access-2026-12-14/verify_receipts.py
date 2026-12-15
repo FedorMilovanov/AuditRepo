@@ -73,10 +73,13 @@ def main() -> int:
 
     changed = set(git("diff", "--cached", "--no-renames", "--name-only", BASE, "--").splitlines())
     untracked = set(git("ls-files", "--others", "--exclude-standard").splitlines())
-    all_changed = changed | untracked
+    unstaged = set(git("diff", "--no-renames", "--name-only").splitlines())
+    all_changed = changed | untracked | unstaged
     protected = sorted(all_changed & PROTECTED)
     if protected:
         problems.append(f"protected files modified: {protected}")
+    if unstaged:
+        problems.append(f"unstaged working-tree changes present: {sorted(unstaged)}")
     outside = sorted(p for p in all_changed if not p.startswith(ALLOWED_PREFIXES))
     if outside:
         problems.append(f"changes outside W17 allowed paths: {outside}")
@@ -122,6 +125,7 @@ def main() -> int:
         "checkSummaryOk": bool(summary.get("ok")),
         "linkCheckOk": bool(links.get("ok")),
         "protectedFilesModified": protected,
+        "unstagedWorkingTreeChanges": sorted(unstaged),
         "outsideW17Files": outside,
         "historicalPackagesModified": historical,
         "historicalReceiptsModified": old_receipts,

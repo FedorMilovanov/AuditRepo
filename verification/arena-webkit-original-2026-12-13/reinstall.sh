@@ -22,13 +22,34 @@ while [[ $# -gt 0 ]]; do
 done
 [[ -n "$MATERIAL" && -n "$TARGET" ]] || { echo "usage: $0 --material DIR --target DIR" >&2; exit 2; }
 MATERIAL="$(realpath "$MATERIAL")"; TARGET="$(realpath -m "$TARGET")"
+REPO_ROOT="$(realpath "$SCRIPTS/../..")"
 
-echo "== 1. verify pinned archives =="
-( cd "$MATERIAL" && sha256sum --check --strict SHA256SUMS.txt )
+# W16-AUDIT-14 / W16-IA-004 / W16-IA-005: reject unsafe target relationships
+# before any deletion, and verify independent trusted pins (not the
+# material-provided SHA256SUMS) before extraction or installer execution.
+if [[ -L "$TARGET" ]]; then echo "refusing symlink TARGET=$TARGET" >&2; exit 2; fi
+if [[ -e "$TARGET" && -n "$(find "$TARGET" -mindepth 1 -maxdepth 1 -print -quit)" ]]; then
+  echo "refusing non-empty TARGET=$TARGET; choose a fresh private dir" >&2; exit 2
+fi
+case "$TARGET" in
+  "$MATERIAL"|"$MATERIAL"/*|"$SCRIPTS"|"$SCRIPTS"/*|"$REPO_ROOT"|"$REPO_ROOT"/*)
+    echo "refusing TARGET inside MATERIAL/SCRIPTS/REPO: $TARGET" >&2; exit 2;;
+esac
+case "$MATERIAL" in
+  "$TARGET"|"$TARGET"/*) echo "refusing MATERIAL inside TARGET: $MATERIAL" >&2; exit 2;;
+esac
+
+EXPECTED_ZIP="b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba"
+EXPECTED_LIBS="fe63a97e08cf59d1a135d4ae996109125fc94332d115f58fd7c91f1f50a234a4"
+echo "== 1. verify pinned archives against repository trust anchors =="
+ACTUAL_ZIP="$(sha256sum "$MATERIAL/webkit-debian-12.zip" | cut -d' ' -f1)"
+ACTUAL_LIBS="$(sha256sum "$MATERIAL/webkit-debian12-libs.tar.gz" | cut -d' ' -f1)"
+[[ "$ACTUAL_ZIP" == "$EXPECTED_ZIP" ]] || { echo "ZIP SHA mismatch: $ACTUAL_ZIP" >&2; exit 2; }
+[[ "$ACTUAL_LIBS" == "$EXPECTED_LIBS" ]] || { echo "LIBS SHA mismatch: $ACTUAL_LIBS" >&2; exit 2; }
 unzip -tqq "$MATERIAL/webkit-debian-12.zip"
 
-echo "== 2. delete ONLY the experimental runtime in the separate target dir =="
-rm -rf "$TARGET"
+echo "== 2. create ONLY a fresh private experimental runtime dir =="
+if [[ -e "$TARGET" ]]; then rmdir "$TARGET"; fi
 mkdir -p "$TARGET/browsers/webkit-2388" "$TARGET/libs" "$TARGET/node" \
          "$TARGET/.cache" "$TARGET/results"
 

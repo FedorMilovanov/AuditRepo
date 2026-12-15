@@ -44,6 +44,7 @@ def main() -> int:
     ap.add_argument("--prefix", required=True)
     ap.add_argument("--work", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--repo-root", default=str(pathlib.Path(__file__).resolve().parents[2]))
     args = ap.parse_args()
     prefix = pathlib.Path(args.prefix).resolve()
     work = pathlib.Path(args.work).resolve()
@@ -60,13 +61,14 @@ def main() -> int:
     import openpyxl
     from pptx import Presentation
 
-    repo_readme = pathlib.Path("/home/user/AuditRepo/README.md")
+    repo_root = pathlib.Path(args.repo_root).resolve()
+    repo_readme = repo_root / "README.md"
     real_lines = [line.strip() for line in repo_readme.read_text(encoding="utf-8").splitlines() if line.strip()][:8]
     receipt: dict[str, Any] = {
         "generatedAt": now(),
         "prefix": str(prefix),
         "work": str(work),
-        "realSourceDocument": {"path": str(repo_readme), "sha256": sha256_file(repo_readme), "firstLines": real_lines},
+        "realSourceDocument": {"repoRoot": str(repo_root), "path": str(repo_readme), "sha256": sha256_file(repo_readme), "firstLines": real_lines},
         "tests": [],
         "cliAlternatives": {
             "poppler-pdftotext-pdfinfo-pdftoppm": "BLOCKED (system CLI absent; pypdf + pypdfium2 used)",

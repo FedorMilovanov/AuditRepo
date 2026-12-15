@@ -101,3 +101,14 @@ This is a discoverability bridge, not project acceptance. Each `projects/*/DOC_M
 | Re-check delivery after a new W17 commit on the same branch | PR #762 exact HEAD + remote tree readback | [`main-integration.json`](../arena-w17-cross-project-access-2026-12-14/results/main-integration.json), [`pr-intersections.json`](../arena-w17-cross-project-access-2026-12-14/results/pr-intersections.json) | validator/admission/structure/workflow/regressions + 20 external open PRs | [`check-summary.json`](../arena-w17-cross-project-access-2026-12-14/results/check-summary.json) | exact-head CI and independent integrator review remain external gates |
 
 No row becomes a backlog item, PR or product claim without a project-named verifier at an exact source SHA. `BLOCKED`, `PARTIAL`, `NOT_TESTED` and external-gate `PENDING` gaps remain explicit.
+
+## W18 audit-response routing — finding to bounded verification
+
+This is a correction of active evidence/tooling claims after the independent PR #762 review, not project acceptance.
+
+| Future task | Needed capability / exact source | Ready working recipe | Task-specific verification | Dated research artifact | Remaining limit |
+|---|---|---|---|---|---|
+| Respond to a reproducible P1/P2 audit finding | exact HEAD, negative control, narrow code fix | [`W18 REPORT.md`](../arena-w18-audit-response-2026-12-15/REPORT.md), [`findings-map.json`](../arena-w18-audit-response-2026-12-15/results/findings-map.json) | run the matching W18 negative control; preserve historical receipts | [`audit-response.json`](../arena-w18-audit-response-2026-12-15/results/audit-response.json) | full transitive npm lock and WebKit point 08 remain PARTIAL/PENDING |
+| Replay cold start with provenance | published immutable commit + tree SHA | [`cold-start-from-commit.json`](../arena-w18-audit-response-2026-12-15/results/cold-start-from-commit.json), [`navigation.json`](../arena-w18-audit-response-2026-12-15/results/navigation.json) | one `ocr` restore and module load from `git archive HEAD` | W18 receipts | one narrow profile; not full W11+ matrix or project acceptance |
+
+No row becomes a backlog item, PR or product claim without a project-named verifier at an exact source SHA.

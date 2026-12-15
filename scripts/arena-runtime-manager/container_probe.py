@@ -14,12 +14,13 @@ import hashlib
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
 from typing import Any
 
-BWRAP = "/home/user/arena-webkit-clean3/libs/usr/bin/bwrap"
+BWRAP = os.environ.get("ARENA_BWRAP", "/home/user/arena-webkit-clean3/libs/usr/bin/bwrap")
 INNER_PY = r'''
 import json, os, pathlib, re
 status = {}
@@ -41,6 +42,14 @@ def now() -> str:
     return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+def ns_inode(value: str | None) -> str | None:
+    """Normalize both `pid:[4026531836]` and `4026531836` to one comparable form."""
+    if not value:
+        return None
+    m = re.search(r"(\d+)", value)
+    return m.group(1) if m else None
+
+
 def host_state() -> dict[str, Any]:
     status = {}
     for line in pathlib.Path("/proc/self/status").read_text().splitlines():
@@ -50,10 +59,19 @@ def host_state() -> dict[str, Any]:
     ns = {}
     for name in ["cgroup", "ipc", "mnt", "net", "pid", "user", "uts"]:
         try:
-            ns[name] = os.readlink(f"/proc/self/ns/{name}")
+            ns[name] = ns_inode(os.readlink(f"/proc/self/ns/{name}"))
         except OSError:
             ns[name] = None
     return {"pid": os.getpid(), "status": status, "namespaces": ns}
+
+
+def differs(probe: dict[str, Any], key: str, host: dict[str, Any]) -> bool:
+    """A namespace difference requires a successful run and parsed, valid values."""
+    if probe.get("exitCode") != 0 or not probe.get("parsed"):
+        return False
+    child = ns_inode(probe["parsed"].get("namespaces", {}).get(key))
+    parent = ns_inode(host["namespaces"].get(key))
+    return bool(child and parent and child != parent)
 
 
 def run_json(cmd: list[str], timeout: int = 60) -> dict[str, Any]:
@@ -120,15 +138,9 @@ def main() -> int:
         "externalBubblewrap": bwrap,
         "runtimeToolAvailability": runtime_tools,
         "negativeControls": {
-            "unsharePidNamespaceDiffers": bool(
-                unshare.get("parsed") and unshare["parsed"].get("namespaces", {}).get("pid") != host["namespaces"].get("pid")
-            ),
-            "bwrapPidNamespaceDiffers": bool(
-                bwrap.get("parsed") and bwrap["parsed"].get("namespaces", {}).get("pid") != host["namespaces"].get("pid")
-            ),
-            "bwrapUserNamespaceDiffers": bool(
-                bwrap.get("parsed") and bwrap["parsed"].get("namespaces", {}).get("user") != host["namespaces"].get("user")
-            ),
+            "unsharePidNamespaceDiffers": differs(unshare, "pid", host),
+            "bwrapPidNamespaceDiffers": differs(bwrap, "pid", host),
+            "bwrapUserNamespaceDiffers": differs(bwrap, "user", host),
             "bwrapCapEffZero": bool(bwrap.get("parsed") and bwrap["parsed"].get("status", {}).get("CapEff") == "0000000000000000"),
             "bwrapNoNewPrivs": bool(bwrap.get("parsed") and bwrap["parsed"].get("status", {}).get("NoNewPrivs") == "1"),
             "bwrapSeccompMode": bwrap.get("parsed", {}).get("status", {}).get("Seccomp") if bwrap.get("parsed") else None,

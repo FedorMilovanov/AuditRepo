@@ -60,12 +60,15 @@ check('original-session trees are absent from the sandbox filesystem', () => {
 });
 
 check('host /tmp marker is invisible; sandbox /tmp is private', () => {
-  const hostMarker = '/tmp/arena-webkit-negative-control.marker';
+  // W16-AUDIT-20: the host runner must create a unique marker and pass its
+  // path in. A fixed absent path is not evidence of a private /tmp.
+  const hostMarker = process.env.ARENA_HOST_MARKER;
+  assert.ok(hostMarker, 'ARENA_HOST_MARKER required; parent must pre-create a unique host marker');
   assert.ok(!fs.existsSync(hostMarker), 'host marker leaked into sandbox');
-  const internal = '/tmp/arena-sandbox-internal-marker';
+  const internal = process.env.ARENA_INTERNAL_MARKER || '/tmp/arena-sandbox-internal-marker';
   fs.writeFileSync(internal, 'sandbox-private\n');
   assert.ok(fs.existsSync(internal));
-  return { hostMarkerVisible: false, internalMarker: internal };
+  return { hostMarkerVisible: false, hostMarker, internalMarker: internal };
 });
 
 check('/home/user and /run are fresh empty tmpfs mounts', () => {
@@ -78,14 +81,25 @@ check('/home/user and /run are fresh empty tmpfs mounts', () => {
 
 check('base OS bind mounts are read-only', () => {
   const attempts = {};
+  const mountinfo = fs.readFileSync('/proc/self/mountinfo', 'utf8');
   for (const dir of ['/usr', '/usr/local', '/etc', '/sys']) {
     const p = path.join(dir, '.arena-webkit-write-probe');
     let failed = false, err = '';
     try { fs.writeFileSync(p, 'x', { flag: 'wx' }); }
     catch (e) { failed = true; err = e.code; }
     if (!failed) { try { fs.unlinkSync(p); } catch {} }
-    attempts[dir] = { writeBlocked: failed, errno: err };
+    // EACCES can come from ordinary Unix permissions on a rw mount; require
+    // EROFS or an explicit read-only mountinfo entry for the mount point.
+    const roMount = mountinfo.split('\n').some(line => {
+      const parts = line.split(' ');
+      const mountPoint = parts[4];
+      const opts = (parts[5] || '').split(',');
+      return (dir === mountPoint || dir.startsWith(mountPoint + '/')) && opts.includes('ro');
+    });
+    const proof = err === 'EROFS' || roMount;
+    attempts[dir] = { writeBlocked: failed, errno: err, readOnlyMountObserved: roMount, proof };
     assert.ok(failed, 'write unexpectedly succeeded in ' + dir);
+    assert.ok(proof, 'write blocked by ' + err + ' without EROFS or ro mount; not proof of read-only bind');
   }
   return attempts;
 });

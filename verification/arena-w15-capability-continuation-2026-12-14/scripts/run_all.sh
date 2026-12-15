@@ -2,7 +2,7 @@
 # Run the W15 capability-continuation wave against a freshly rebuilt clean prefix.
 set -euo pipefail
 
-WORK="${1:-/tmp/arena-w15-clean-replay}"
+WORK="${1:-${W15_PREFIX:-/tmp/arena-w15-clean-replay}}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
 export W15_PREFIX="$WORK"

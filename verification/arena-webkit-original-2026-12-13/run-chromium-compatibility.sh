@@ -16,12 +16,17 @@ while [[ $# -gt 0 ]]; do
 done
 [[ -n "$INSTALL" ]] || { echo "usage: $0 --install DIR [--repo DIR]" >&2; exit 2; }
 PROJECT="$REPO/projects/gb-is-my-strength/prototype/spatial-atlas-lab"
+EVIDENCE_REL="projects/gb-is-my-strength/prototype/spatial-atlas-lab/evidence/"
+if [[ -n "$(git -C "$REPO" status --porcelain -- "$EVIDENCE_REL")" ]]; then
+  echo "refusing to run with pre-existing evidence changes in $EVIDENCE_REL" >&2
+  exit 2
+fi
 PREFIX=/tmp/arena-browser
 JOB_TMPDIR="$(mktemp -d /tmp/arena-browser-job.XXXXXX)"
 export TMPDIR="$JOB_TMPDIR"
 
 if [[ ! -d "$PREFIX/node_modules/@sparticuz/chromium" ]]; then
-  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix "$PREFIX" --no-audit --no-fund \
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --ignore-scripts --prefix "$PREFIX" --no-audit --no-fund \
     @sparticuz/chromium@153.0.0 playwright@1.64.1
 fi
 mkdir -p "$PREFIX/libs"
@@ -64,7 +69,7 @@ env -u NODE_PATH -u ARENA_WEBKIT_INSTALL -u ARENA_WEBKIT_LIBS_ROOT \
   node verify_lab.mjs > "$INSTALL/results/chromium-contract-console.log" 2>&1
 cp evidence/verify-report.json "$INSTALL/results/project-contract-chromium-verify-report.json"
 cd "$REPO"
-git checkout -- projects/gb-is-my-strength/prototype/spatial-atlas-lab/evidence/ || true
+# W16-AUDIT-13: never discard pre-existing tracked evidence.
 
 python3 - "$INSTALL/results/chromium-compatibility.json" "$SMOKE" \
   "$INSTALL/results/project-contract-chromium-verify-report.json" "$(git -C "$REPO" rev-parse HEAD)" <<'PY'

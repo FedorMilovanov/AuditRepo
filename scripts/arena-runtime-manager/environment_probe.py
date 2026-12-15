@@ -19,11 +19,14 @@ import subprocess
 import sys
 from typing import Any
 
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+WEBKIT_BUNDLE = pathlib.Path(os.environ.get("ARENA_WEBKIT_BUNDLE", str(ROOT / "arena-webkit-clean3")))
+
 TOOL_COMMANDS = {
     "bash": ["bash", "--version"],
     "bwrap": ["bwrap", "--version"],
-    "bwrap-webkit-bundle": ["/home/user/arena-webkit-clean3/libs/usr/bin/bwrap", "--version"],
-    "xdg-dbus-proxy-webkit-bundle": ["/home/user/arena-webkit-clean3/libs/usr/bin/xdg-dbus-proxy", "--version"],
+    "bwrap-webkit-bundle": [str(WEBKIT_BUNDLE / "libs/usr/bin/bwrap"), "--version"],
+    "xdg-dbus-proxy-webkit-bundle": [str(WEBKIT_BUNDLE / "libs/usr/bin/xdg-dbus-proxy"), "--version"],
     "cargo": ["cargo", "--version"],
     "clang": ["clang", "--version"],
     "cmake": ["cmake", "--version"],
@@ -183,8 +186,8 @@ def main() -> int:
         "display": {k: os.environ.get(k) for k in ["DISPLAY", "WAYLAND_DISPLAY", "XDG_SESSION_TYPE"]},
         "envSoftware": {k: os.environ.get(k) for k in ["LIBGL_ALWAYS_SOFTWARE", "EGL_PLATFORM", "MESA_LOADER_DRIVER_OVERRIDE"]},
     }
-    disk = run(["df", "-h", "/", "/tmp", "/home/user", "/home/user/AuditRepo"], timeout=20, max_chars=2000)
-    inodes = run(["df", "-i", "/", "/tmp", "/home/user", "/home/user/AuditRepo"], timeout=20, max_chars=2000)
+    disk = run(["df", "-h", "/", "/tmp", str(ROOT.parent), str(ROOT)], timeout=20, max_chars=2000)
+    inodes = run(["df", "-i", "/", "/tmp", str(ROOT.parent), str(ROOT)], timeout=20, max_chars=2000)
     free = run(["free", "-m"], timeout=20, max_chars=1000)
     ulimit = run(["bash", "-lc", "ulimit -a"], timeout=20, max_chars=3000)
     lscpu = run(["bash", "-lc", "nproc; grep -c ^processor /proc/cpuinfo"], timeout=20, max_chars=200)

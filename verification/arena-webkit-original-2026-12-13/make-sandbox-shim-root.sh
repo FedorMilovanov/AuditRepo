@@ -15,7 +15,12 @@ while [[ $# -gt 0 ]]; do
 done
 [[ -n "$INSTALL" && -n "$OUT" ]] || { echo "usage: $0 --install DIR --out DIR" >&2; exit 2; }
 LIBS="$INSTALL/libs"
-rm -rf "$OUT"
+LIBS_SH="$(printf '%q' "$LIBS")"
+if [[ -L "$OUT" ]]; then echo "refusing symlink OUT=$OUT" >&2; exit 2; fi
+if [[ -e "$OUT" && -n "$(find "$OUT" -mindepth 1 -maxdepth 1 -print -quit)" ]]; then
+  echo "refusing non-empty OUT=$OUT; choose a fresh private dir" >&2; exit 2
+fi
+if [[ -e "$OUT" ]]; then rmdir "$OUT"; fi
 mkdir -p "$OUT/usr/bin"
 
 # Mirror the bundle tree with symlinks; override only usr/bin.
@@ -31,7 +36,7 @@ for n in bwrap xdg-dbus-proxy; do
   cat > "$OUT/usr/bin/$n" <<EOF
 #!/bin/sh
 printf '%s %s %s\n' "\$(date -u +%Y-%m-%dT%H:%M:%SZ)" '$n' "\$*" >> "\${ARENA_WEBKIT_STATE_DIR:-/tmp}/shim-calls.log"
-exec "$LIBS/usr/bin/$n" "\$@"
+exec "$LIBS_SH/usr/bin/$n" "\$@"
 EOF
   chmod +x "$OUT/usr/bin/$n"
 done

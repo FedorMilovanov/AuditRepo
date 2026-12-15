@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import tempfile
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -86,5 +88,9 @@ def load(rel: str):
 
 
 def write_receipt(name: str, data: dict) -> None:
-    RESULTS.mkdir(parents=True, exist_ok=True)
-    (RESULTS / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # W16-AUDIT-03 / W17 extension: reproducing a documented checker must not
+    # overwrite the published historical receipt by default.
+    base = os.environ.get("ARENA_W18_RECEIPT_DIR")
+    out_dir = Path(base) if base else Path(tempfile.mkdtemp(prefix="arena-w18-receipts-"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

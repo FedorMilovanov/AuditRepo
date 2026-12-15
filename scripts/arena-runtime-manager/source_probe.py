@@ -157,30 +157,46 @@ def probe_entry(entry: dict[str, Any], tmp: pathlib.Path, idx: int) -> dict[str,
             decoded_sha = f"decode-error: {e}"
     expected_sha = entry.get("expectedSha256")
     expected_size = entry.get("expectedSize")
-    observed_sha = decoded_sha or first.get("bodySha256")
-    observed_size = decoded_size or first.get("bodyBytes")
+    observed_sha = decoded_sha or (first.get("bodySha256") if method == "GET" else None)
+    observed_size = decoded_size or (first.get("bodyBytes") if method == "GET" else None)
     hash_ok = None
-    if expected_sha and observed_sha and method == "GET":
+    if method == "GET" and expected_sha and observed_sha:
         hash_ok = expected_sha == observed_sha
-    if expected_sha and method == "HEAD":
-        hash_ok = True  # verified during catalog build; HEAD confirms current availability only
-        observed_sha = expected_sha
-        observed_size = expected_size
+    if method == "HEAD":
+        # W16-AUDIT-04 / W16-IA-009: a HEAD has no bytes. Never invent an
+        # observed hash/size or claim byte integrity from catalog expectations.
+        hash_ok = None
+        observed_sha = None
+        observed_size = None
     repeat_keys = ["http_code", "content-length", "etag", "ssl_verify_result", "http_version", "redirectHost"]
     def sig(o: dict[str, Any]) -> tuple[Any, ...]:
         return (o["http"].get("http_code"), o["headers"].get("content-length"), o["headers"].get("etag"), o["http"].get("ssl_verify_result"), o["http"].get("http_version"), o["redirectHost"])
     repeatable = repeat > 1 and all(sig(o) == sig(first) for o in observations[1:]) and all(o.get("bodySha256") == first.get("bodySha256") for o in observations[1:])
-    redirect_host = first.get("redirectHost")
-    blocked_redirect = bool(redirect_host and redirect_host not in ALLOWED_HOSTS)
+    redirect_hosts = [o.get("redirectHost") for o in observations if o.get("redirectHost")]
+    redirect_host = redirect_hosts[0] if redirect_hosts else None
+    blocked_redirect = any(h not in ALLOWED_HOSTS for h in redirect_hosts)
     host = host_of(url)
     host_blocked = host not in ALLOWED_HOSTS
-    http_code = first["http"].get("http_code", "000")
-    success = first["curlExitCode"] == 0 and http_code.startswith("2")
+    http_codes = [o["http"].get("http_code", "000") for o in observations]
+    all_curl_ok = all(o["curlExitCode"] == 0 for o in observations)
+    all_http_ok = all(str(c).startswith("2") for c in http_codes)
+    all_body_hash_ok = True
+    if method == "GET" and expected_sha:
+        all_body_hash_ok = all(o.get("bodySha256") == expected_sha for o in observations)
+    success = all_curl_ok and all_http_ok
     if host_blocked or blocked_redirect:
         status = "BLOCKED"
-    elif success and (hash_ok is not False) and (repeat > 1 or hash_ok):
+    elif not success:
+        status = "BLOCKED"
+    elif method == "GET" and expected_sha and not all_body_hash_ok:
+        status = "BLOCKED"
+    elif method == "HEAD":
+        status = "PARTIAL"
+    elif repeat > 1 and not repeatable:
+        status = "PARTIAL"
+    elif hash_ok is True:
         status = "VERIFIED_SESSION_SPECIFIC"
-    elif success:
+    elif hash_ok is None:
         status = "PARTIAL"
     else:
         status = "BLOCKED"
@@ -192,7 +208,7 @@ def probe_entry(entry: dict[str, Any], tmp: pathlib.Path, idx: int) -> dict[str,
         "method": method,
         "provenance": entry.get("purpose") or entry.get("provenance") or "catalog artifact",
         "status": status,
-        "httpCodes": [o["http"].get("http_code") for o in observations],
+        "httpCodes": http_codes,
         "contentLengths": [o["headers"].get("content-length") for o in observations],
         "etags": [o["headers"].get("etag") for o in observations],
         "tls": tls,
@@ -202,30 +218,31 @@ def probe_entry(entry: dict[str, Any], tmp: pathlib.Path, idx: int) -> dict[str,
         "timeTotalSeconds": [o["http"].get("time_total") for o in observations],
         "redirectHost": redirect_host,
         "redirectLocationRedacted": first.get("redirectLocationRedacted"),
-        "redirectTargetAllowed": first.get("redirectTargetAllowed"),
+        "redirectTargetAllowed": (all(h in ALLOWED_HOSTS for h in redirect_hosts) if redirect_hosts else None),
         "sha256": observed_sha,
         "expectedSha256": expected_sha,
         "bytes": observed_size,
         "expectedBytes": expected_size,
-        "hashVerification": "decoded Git blob" if decoded_sha else ("full GET" if method == "GET" and observed_sha else "catalog build; HEAD availability only"),
+        "hashVerification": "decoded Git blob" if decoded_sha else ("full GET byte comparison" if method == "GET" and observed_sha else ("HEAD availability only; byte integrity NOT_TESTED" if method == "HEAD" else "no byte verification")),
         "hashOk": hash_ok,
         "repeatability": {
             "observations": len(observations),
             "identical": repeatable,
-            "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET",
+            "allObservationsSuccessful": success,
+            "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET; every observation must satisfy the claim",
         },
         "stability": "two identical observations" if repeatable else ("one observation" if repeat == 1 else "observations differed"),
         "environmentLimits": [
             "curl 7.88.1 with the system CA bundle; no proxy/auth/TLS bypass",
             "no redirect followed outside the approved host set",
             "blocked hosts are HEAD-probed once and never used as install material",
+            "HEAD probes never claim current byte integrity",
         ],
         "curlError": first.get("curlError"),
         "artifactKind": entry.get("artifactKind"),
         "metadataUrl": entry.get("metadataUrl"),
     }
     return result
-
 
 def build_entries(catalog: dict[str, Any]) -> list[dict[str, Any]]:
     entries: list[dict[str, Any]] = []
@@ -288,7 +305,7 @@ def render_markdown(results: dict[str, Any]) -> str:
         "",
         "Generated by `scripts/arena-runtime-manager/source_probe.py`. Full headers, TLS facts, SHA-256 values, redirects and repeat observations are in [`results/sources.json`](results/sources.json).",
         "",
-        "Status vocabulary: `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE`, `VERIFIED`. A HEAD row's SHA-256 was verified once during catalog build; the HEAD confirms current availability and repeatability, not a second full download.",
+        "Status vocabulary: `VERIFIED_SESSION_SPECIFIC`, `PARTIAL`, `BLOCKED`, `NOT_TESTED`, `UNSAFE`, `VERIFIED`. A HEAD row confirms current availability and repeatability only; byte SHA-256 integrity is NOT_TESTED in that run.",
         "",
         "| ID | Host / method | Provenance | Status | HTTP / TLS | Redirect | SHA-256 / bytes | Repeatability | Limits |",
         "|---|---|---|---|---|---|---|---|---|",

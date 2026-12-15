@@ -180,12 +180,27 @@ def assert_allowed(url: str) -> None:
         raise ValueError(f"URL host not in approved egress set: {host} ({url})")
 
 
+class AllowlistRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """W16-AUDIT-18 / W16-IA-009: check every hop before it is requested."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        parsed = urllib.parse.urlsplit(newurl)
+        host = parsed.hostname or ""
+        if parsed.scheme != "https" or host not in ALLOWED_HOSTS:
+            raise RuntimeError(f"BLOCKED redirect to unapproved target: {parsed.scheme}://{host}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def get_json(url: str) -> dict[str, Any]:
     assert_allowed(url)
     req = urllib.request.Request(url, headers={"User-Agent": "arena-runtime-catalog/1.0", "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    opener = urllib.request.build_opener(AllowlistRedirectHandler())
+    with opener.open(req, timeout=60) as r:
         if r.status != 200:
             raise RuntimeError(f"HTTP {r.status} for {url}")
+        final = urllib.parse.urlsplit(r.geturl())
+        if final.scheme != "https" or (final.hostname or "") not in ALLOWED_HOSTS:
+            raise RuntimeError(f"BLOCKED final URL outside allowlist: {r.geturl()}")
         return json.loads(r.read().decode("utf-8"))
 
 

@@ -21,6 +21,30 @@ RUNTIME_MANAGER_REL = "verification/arena-capability-expansion-2026-12-13/RUNTIM
 MANAGER_REL = "scripts/arena-runtime-manager/arena_runtime_manager.py"
 CATALOG_REL = "scripts/arena-runtime-manager/runtime-catalog.json"
 LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+CENTRAL_TARGETS = {
+    "README.md",
+    "references/ARENA_AGENT_MASTER_PROMPT.md",
+    "references/CAPABILITY_MATRIX.md",
+    "verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md",
+}
+
+
+def resolve_local_links(tree: Path, source_rel: str, section: str | None = None) -> dict:
+    """Verify that a document's local links resolve inside the extracted tree."""
+    text = (tree / source_rel).read_text(encoding="utf-8")
+    if section:
+        text = text.split(section, 1)[1] if section in text else ""
+    links = [u.strip().split()[0] for u in LINK.findall(text)]
+    resolved = {}
+    for url in links:
+        if url.startswith(("http://", "https://", "mailto:", "data:", "#")):
+            continue
+        rel = url.split("#", 1)[0]
+        if not rel:
+            continue
+        target = (tree / source_rel).parent / rel
+        resolved[url] = target.resolve().exists()
+    return {"source": source_rel, "links": resolved, "allResolve": all(resolved.values()) and bool(resolved)}
 
 
 def run(args, cwd: Path, env=None, timeout: int = 900) -> dict:
@@ -53,9 +77,17 @@ def main() -> int:
     runtime = (tree / RUNTIME_MANAGER_REL).read_text(encoding="utf-8")
     doc_maps = sorted((tree / "projects").glob("*/DOC_MAP.md"))
 
+    doc_links = resolve_local_links(tree, ENTRY_REL, MARK)
+    readme_links = resolve_local_links(tree, "README.md")
+    guide_links = resolve_local_links(tree, "references/ARENA_AGENT_MASTER_PROMPT.md")
     checks = {
         "allTenDocMapsHaveW17Marker": len(doc_maps) == 10 and all(MARK in p.read_text(encoding="utf-8") for p in doc_maps),
         "projectDocMapLinksToReadme": "../../README.md" in links and (tree / "README.md").is_file(),
+        "docMapLocalLinksResolve": doc_links["allResolve"],
+        "readmeLocalLinksResolve": readme_links["allResolve"],
+        "guideLocalLinksResolve": guide_links["allResolve"],
+        "readmeLinksToGuideMatrixRuntime": all(any(target in u for u in readme_links["links"]) for target in ("ARENA_AGENT_MASTER_PROMPT.md", "CAPABILITY_MATRIX.md", "RUNTIME_MANAGER.md")),
+        "centralTargetsExist": all((tree / rel).is_file() for rel in CENTRAL_TARGETS),
         "projectDocMapHasNoRestoreCommand": "restore --profiles" not in entry and "arena_runtime_manager.py" not in entry,
         "readmeW17WaveLink": "Arena W17 Cross-Project Access" in readme,
         "readmeProjectEntrypointSentence": "**Project entrypoint:**" in readme,
@@ -98,6 +130,7 @@ def main() -> int:
         "sourceStagedTreeSha": tree_sha,
         "sourceTree": "git archive of the staged index; no research history or old /tmp prefix reused",
         "entrypoint": ENTRY_REL,
+        "routeLinkResolution": {"docMap": doc_links, "readme": readme_links, "guide": guide_links},
         "entrypointRoute": [
             ENTRY_REL,
             "README.md",

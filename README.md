@@ -117,10 +117,13 @@ Reusable instructions for Arena-based work and sandbox capability setup live in 
 - [Arena W15 Capability Continuation (2026-12-14)](verification/arena-w15-capability-continuation-2026-12-14/REPORT.md) — six-language OCR, Drive metadata/download/export, WASI/cross-target objects, portable npm Chromium and package provenance; dated evidence, not routine acceptance. Evidence: [`manifest.json`](verification/arena-w15-capability-continuation-2026-12-14/manifest.json).
 - [Arena W16 Tooling Accessibility (2026-12-14)](verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md) — cold-start discovery audit, canonical root-layout fix, fresh-agent restore replay, reset/connector recovery surfaces and MAIN integration readiness; dated evidence, not a second prompt. Evidence: [`manifest.json`](verification/arena-w16-tooling-accessibility-2026-12-14/manifest.json).
 - [Arena W17 Cross-Project Access (2026-12-14)](verification/arena-w17-cross-project-access-2026-12-14/REPORT.md) — one minimal central-tooling pointer in every project `DOC_MAP.md`, a fresh project-entrypoint `ocr` replay, independent remote-delivery checks and 21-PR ownership recheck; dated evidence, not a second prompt. Evidence: [`manifest.json`](verification/arena-w17-cross-project-access-2026-12-14/manifest.json).
+- [Arena W18 Independent-Audit Response (2026-12-15)](verification/arena-w18-audit-response-2026-12-15/REPORT.md) — all PR #762 agent comments read, 32 findings mapped, Runtime Manager/WebKit/W15/W17 scripts hardened, published-commit cold-start replay and negative controls; dated evidence, not merge approval. Evidence: [`manifest.json`](verification/arena-w18-audit-response-2026-12-15/manifest.json).
 
 **Cold start without research history:** follow [Arena Environment & Capability Guide](references/ARENA_AGENT_MASTER_PROMPT.md) §5.2 → [Capability Matrix](references/CAPABILITY_MATRIX.md) → the task's focused module → [RUNTIME_MANAGER.md](verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md) only when a profile restore is needed. Dated wave reports above are evidence and navigation, not a second set of instructions.
 
 **Project entrypoint:** each `projects/*/DOC_MAP.md` now links back to this README before the Guide and Matrix; project files keep only project-specific constraints.
+
+**Audit response:** W18 preserves historical receipts and records dated corrections after the independent PR #762 review; see the W18 report above.
 
 **Source of truth:** keep reusable Arena procedures here. Project repositories should link to the relevant instructions and add only project-specific constraints; do not copy divergent full versions into every repository.
 

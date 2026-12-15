@@ -22,11 +22,11 @@ The Runtime Manager is a small, evidence-first restore and smoke layer. It is **
 PROFILES="media"
 PREFIX=/tmp/arena-w12-runtime
 python3 scripts/arena-runtime-manager/arena_runtime_manager.py \
-  restore --profiles $PROFILES --prefix "$PREFIX"
+  restore --profiles $PROFILES --prefix "$PREFIX" --out /tmp/arena-w18-restore.json
 
 # 2. Only when environment facts are needed after reset/compaction:
 python3 scripts/arena-runtime-manager/arena_runtime_manager.py \
-  detect --prefix "$PREFIX"
+  detect --prefix "$PREFIX" --out /tmp/arena-w18-detect.json
 ```
 
 Copy the exact `PROFILES` assignment from this table into the command above. Use one task-relevant smoke test from the named module, not the full W11+ matrix:
@@ -135,3 +135,14 @@ Reproduction of the W13 research package, not a routine task restore: `python3 v
 - **Fresh-agent replay:** W16 extracted the current tree, followed that route, restored only `ocr` into a fresh isolated prefix with `--out` outside the repository, verified catalog SHA-256 `9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a` and loaded `tesseract.js` from `NODE_PATH`. Receipt: [`cold-start-restore.json`](../arena-w16-tooling-accessibility-2026-12-14/results/cold-start-restore.json). This is one narrow route, not the full W11+ matrix or general readiness.
 - **MAIN admission:** after the move, three historical ZIP `.artifact.json` sidecars and removal of one byte-identical duplicate PNG, validator and artifact-admission checks PASS from the current MAIN base. Merge/review remains an authorized-integrator gate. Receipt: [`main-integration.json`](../arena-w16-tooling-accessibility-2026-12-14/results/main-integration.json).
 - Preserved boundaries: general readiness `PARTIAL`, project acceptance `NOT_REQUIRED`, WebKit point 05 `PARTIAL`, point 08 `PENDING`, official Playwright Firefox `BLOCKED`. W16 did not repeat already proven capability probes.
+
+## W18 dated correction — safety and honest status boundaries (2026-12-15)
+
+After the independent PR #762 audit, the active manager was hardened. This section does not rewrite historical W11+–W17 receipts.
+
+- `restore` fails closed before any npm/pip/chmod when artifact verification fails or a required profile member has no verified direct route. Direct artifacts are installed from their `localVerifiedPath`; the full transitive dependency lock is explicitly `NOT_TESTED`, not silently assumed.
+- The documented working recipe now always passes `--out` outside the tracked historical tree. All other manager commands also default to fresh `/tmp` receipt directories; writing into tracked historical `results/` requires an explicit override.
+- A fresh private prefix is required. Existing non-empty prefixes, symlinked child directories and symlinked executables are rejected; downloads use a private temporary file and atomic replace.
+- `detect` distinguishes host-probe completion from runtime readiness; `smoke` requires the exact expected operation receipts. Empty, missing, `NOT_TESTED`, `UNSAFE`, `BLOCKED` or `PARTIAL` inputs cannot produce an aggregate `VERIFIED_SESSION_SPECIFIC`.
+- `durable-check` requires successful immutable-ref resolution, curl rc=0, HTTP 200, TLS verification, HTTPS and zero redirects; a stale body from an earlier run is not evidence.
+- `webkit` restore remains `PARTIAL` until every requested browser/library component has a verified route. See [`W18 REPORT.md`](../arena-w18-audit-response-2026-12-15/REPORT.md) and [`findings-map.json`](../arena-w18-audit-response-2026-12-15/results/findings-map.json).

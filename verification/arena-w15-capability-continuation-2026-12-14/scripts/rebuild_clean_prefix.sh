@@ -3,7 +3,7 @@
 # No old /tmp runtime prefixes, caches, system installs or package scripts.
 set -euo pipefail
 
-WORK="${1:-/tmp/arena-w15-clean-replay}"
+WORK="${1:-${W15_PREFIX:-/tmp/arena-w15-clean-replay}}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
 

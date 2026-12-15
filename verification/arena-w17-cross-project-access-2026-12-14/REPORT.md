@@ -77,3 +77,7 @@ git apply --check verification/arena-w17-cross-project-access-2026-12-14/W17_CHA
 - История волн: [W12](../arena-w12-integration/REPORT.md), [W13](../arena-w13-capability-discovery-2026-12-13/REPORT.md), [W14](../arena-w14-capability-exhaustion-2026-12-13/REPORT.md), [W15](../arena-w15-capability-continuation-2026-12-14/REPORT.md), [W16](../arena-w16-tooling-accessibility-2026-12-14/REPORT.md).
 
 Это датированный исследовательский пакет и навигация, а не второй prompt, реестр или разрешение на merge.
+
+## W18 dated correction — checker and receipt boundaries
+
+Independent reviewers found that W17 receipt verifiers ignored unstaged working-tree changes, accepted empty check dictionaries and compared patch output only one way. W18 changed `w17_common.py`, `verify_receipts.py`, `run_check_summary.py` and `verify_patch.py` accordingly: receipts default outside the tracked tree, unstaged changes are visible, empty checks fail, and patch verification compares full Git index entries including modes, deletions and extra files. `check_cross_project_cold_start.py` now resolves real local links. Historical W17 receipts are preserved; the W18 cold-start replay uses a published immutable commit.

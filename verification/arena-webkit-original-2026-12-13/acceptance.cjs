@@ -42,8 +42,11 @@ async function part(n, name, fn) {
 (async () => {
   await part(1, 'Official archive provenance and byte-identical original binaries', () => {
     const zip = path.join(MATERIAL, 'webkit-debian-12.zip');
+    const libs = path.join(MATERIAL, 'webkit-debian12-libs.tar.gz');
     const h = shaFile(zip);
+    const hl = shaFile(libs);
     if (h !== PIN.zipSha256) throw new Error('ZIP sha256 ' + h);
+    if (hl !== PIN.libsSha256) throw new Error('LIBS sha256 ' + hl);
     execFileSync('unzip', ['-tqq', zip], { stdio: 'pipe' });
     const entries = execFileSync('unzip', ['-Z1', zip], { encoding: 'utf8' }).split('\n').filter(Boolean);
     for (const n of ['protocol.json', 'pw_run.sh', 'minibrowser-gtk/', 'minibrowser-wpe/'])

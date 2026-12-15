@@ -128,3 +128,7 @@ Do not claim a production/security certification. Point 05 remains PARTIAL and p
 ## 7. Cleanup
 
 Delete only the separate experimental runtime directory when re-testing. Keep the material, receipts, repository, and the retained historical archives. `/tmp` may be cleared between sessions; re-run `install-from-github.sh` in a fresh target when the runtime is missing.
+
+## W18 dated correction — recovery wrapper safety (2026-12-15)
+
+The active recovery wrappers no longer run `git checkout --` on project evidence and refuse to start when that evidence has pre-existing staged, unstaged or untracked changes. Reinstall requires a fresh private target outside material/scripts/repo and verifies the independent ZIP/LIBS SHA-256 pins before deletion or extraction. The module-resolution adapter reads `ARENA_WEBKIT_INSTALL` from the environment. Historical strict-reaudit receipts are preserved; this correction does not close point 05 `PARTIAL` or point 08 external gate `PENDING`.

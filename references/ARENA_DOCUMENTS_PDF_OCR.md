@@ -144,3 +144,10 @@ Use only approved sources and an isolated prefix: `python3 -m pip download --onl
 - **Clean replay:** `export W15_PREFIX=/tmp/arena-w15-clean` then [`rebuild_clean_prefix.sh`](../verification/arena-w15-capability-continuation-2026-12-14/scripts/rebuild_clean_prefix.sh) and [`run_all.sh`](../verification/arena-w15-capability-continuation-2026-12-14/scripts/run_all.sh) rebuild only pinned wheels/tarballs and write compact receipts. Do not read an older `/tmp` prefix.
 
 Limits: clean high-contrast single-line fixtures only; noisy multilingual scans, handwriting, tables/layout fidelity, redaction, general DjVu OCR and real-document accuracy are `NOT_TESTED`/`PARTIAL`. `read_file_text` on a stored PDF is connector text extraction, not raw local PDF processing; one stored Markdown, one stored PDF and one native Doc were probed. General readiness remains `PARTIAL`; project acceptance is `NOT_REQUIRED`.
+
+## W18 dated correction — W15 replay and OCR evidence boundaries (2026-12-15)
+
+- `rebuild_clean_prefix.sh` and `run_all.sh` now honor `W15_PREFIX` when no positional WORK is given; the documented prefix and the shell wrappers no longer silently diverge.
+- `check_languages.py` compares tarball SHA-256, scoped package name/version and both traineddata variants with the W18 registry-derived [`trusted-language-digests.json`](../verification/arena-w18-audit-response-2026-12-15/results/trusted-language-digests.json). Syntactically valid fake packages no longer receive `VERIFIED_SESSION_SPECIFIC`.
+- The historical Spanish fixture `MADRID ESPANA ARENA` produced `MADRID ESPAÑA ARENA` in both CLI and tesseract.js receipts. The normalized 6/6 compact hit therefore hid a false substitution: raw exact equality is false. Precise diacritic recognition remains `NOT_TESTED`; historical receipts are unchanged. See [`spanish-diacritic.json`](../verification/arena-w18-audit-response-2026-12-15/results/spanish-diacritic.json).
+- Full transitive npm dependency locking for W14/W15 clean rebuild remains `PARTIAL` / `NOT_TESTED`; a list of pinned top-level tarballs is not a complete offline graph.

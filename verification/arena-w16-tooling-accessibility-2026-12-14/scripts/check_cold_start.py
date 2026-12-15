@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -22,6 +23,24 @@ ROOT = Path(__file__).resolve().parents[3]
 PKG = Path(__file__).resolve().parents[1]
 PKG_REL = PKG.relative_to(ROOT).as_posix()
 RESULTS = PKG / "results"
+LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+
+
+def local_links(tree: Path, source_rel: str) -> dict:
+    text = (tree / source_rel).read_text(encoding="utf-8")
+    links = [u.strip().split()[0] for u in LINK.findall(text)]
+    resolved = {}
+    for url in links:
+        if url.startswith(("http://", "https://", "mailto:", "data:", "#")):
+            continue
+        rel = url.split("#", 1)[0]
+        if not rel:
+            continue
+        target = (tree / source_rel).parent / rel
+        resolved[url] = target.resolve().exists()
+    return {"source": source_rel, "links": resolved, "allResolve": all(resolved.values()) and bool(resolved)}
+
+
 EXPECTED_CATALOG_SHA = "9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a"
 RUNTIME_MANAGER_REL = "verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md"
 MANAGER_REL = "scripts/arena-runtime-manager/arena_runtime_manager.py"
@@ -76,6 +95,14 @@ def main() -> int:
         )
     )
     checks["readmeColdStartSentence"] = "Cold start without research history" in readme
+    readme_links = local_links(tree, "README.md")
+    checks["readmeLocalLinksResolve"] = readme_links["allResolve"]
+    checks["readmeLinksToGuideMatrixRuntime"] = all(any(target in u for u in readme_links["links"]) for target in ("ARENA_AGENT_MASTER_PROMPT.md", "CAPABILITY_MATRIX.md", "RUNTIME_MANAGER.md"))
+    checks["centralTargetsExist"] = all((tree / rel).is_file() for rel in (
+        "references/ARENA_AGENT_MASTER_PROMPT.md",
+        "references/CAPABILITY_MATRIX.md",
+        RUNTIME_MANAGER_REL,
+    ))
     checks["guideTaskRouting"] = "### 5.2 Task-to-capability routing" in guide
     checks["guideW16Append"] = "## 15. Dated append 2026-12-14" in guide
     checks["matrixSingleIndex"] = "single capability index" in guide and "## 1i. W16 tooling accessibility" in matrix
@@ -124,6 +151,7 @@ def main() -> int:
             "references/CAPABILITY_MATRIX.md",
             RUNTIME_MANAGER_REL,
         ],
+        "routeLinkResolution": {"readme": readme_links},
         "checks": checks,
         "catalogPath": CATALOG_REL,
         "catalogSha256": catalog_sha,

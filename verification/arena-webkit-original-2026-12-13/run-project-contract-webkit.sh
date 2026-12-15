@@ -26,12 +26,17 @@ VERIFIER="$PROJECT/verify_lab.mjs"
 HEAD="$(git -C "$REPO" rev-parse HEAD)"
 echo "project HEAD: $HEAD"
 
+EVIDENCE_REL="projects/gb-is-my-strength/prototype/spatial-atlas-lab/evidence/"
+if [[ -n "$(git -C "$REPO" status --porcelain -- "$EVIDENCE_REL")" ]]; then
+  echo "refusing to run with pre-existing evidence changes in $EVIDENCE_REL" >&2
+  exit 2
+fi
 BACKUP="$(mktemp -d /tmp/arena-browser-backup.XXXXXX)"
 restore() {
   rm -rf /tmp/arena-browser
   if [[ -e "$BACKUP/arena-browser" ]]; then mv "$BACKUP/arena-browser" /tmp/arena-browser; fi
   rm -rf "$BACKUP"
-  git -C "$REPO" checkout -- projects/gb-is-my-strength/prototype/spatial-atlas-lab/evidence/ || true
+  # W16-AUDIT-13: never `git checkout --` another agent's evidence.
 }
 trap restore EXIT
 
@@ -42,7 +47,8 @@ cat > /tmp/arena-browser/node_modules/playwright/package.json <<'EOF'
 EOF
 cat > /tmp/arena-browser/node_modules/playwright/index.js <<EOF
 const path = require('path');
-const install = '$INSTALL';
+const install = process.env.ARENA_WEBKIT_INSTALL;
+if (!install) throw new Error('ARENA_WEBKIT_INSTALL missing');
 const real = require(path.join(install, 'node/node_modules/playwright'));
 const launcher = path.join(install, 'launcher.sh');
 const env = { ...process.env,
@@ -66,7 +72,8 @@ cat > /tmp/arena-browser/node_modules/@sparticuz/chromium/package.json <<'EOF'
 EOF
 cat > /tmp/arena-browser/node_modules/@sparticuz/chromium/index.js <<EOF
 const path = require('path');
-const install = '$INSTALL';
+const install = process.env.ARENA_WEBKIT_INSTALL;
+if (!install) throw new Error('ARENA_WEBKIT_INSTALL missing');
 const launcher = path.join(install, 'launcher.sh');
 module.exports = { default: { executablePath: async () => launcher, args: [] } };
 EOF
