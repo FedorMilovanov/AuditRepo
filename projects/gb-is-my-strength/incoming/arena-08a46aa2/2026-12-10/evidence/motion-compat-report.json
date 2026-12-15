@@ -1,11 +1,11 @@
 {
   "module": "g09-motion-compat",
   "purpose": "motion compatibility tests → ЯКОРЬ PR #739 (мандат MAX ATLAS)",
-  "yakor_pinned_sha": "34bcbb55d7445d2a7fcba672c1b3c49c0a3ecb8d",
+  "yakor_pinned_sha": "2b37ef7bfe55cefdd4ccc372d9548e54caaf1347",
   "yakor_source_dir": "/tmp/peer/yakor/ts",
   "yakor_skipped": null,
   "runtime": "node v22.22.3 (--experimental-strip-types)",
-  "generated": "2026-12-12T02:14:26.506Z",
+  "generated": "2026-12-15T09:50:25.285Z",
   "checks": {
     "Y1_yakor_api_present": true,
     "Y2_true_reduced_single_frame": true,
@@ -19,7 +19,7 @@
     "Y11_reduced_suppresses_vt_layer": true,
     "Y12_touch_invariants": true,
     "Y13a_vt_presentation_matrix": true,
-    "Y13b_atrule_parser_agreement": false,
+    "Y13b_atrule_parser_agreement": true,
     "Y8_atrule_still_required": true
   },
   "details": {
@@ -33,12 +33,12 @@
       "okAll": true,
       "dupCheck": true,
       "noRule": "missing-cross-doc-at-rule",
-      "withRule": false,
-      "yvt_p1b3": false,
+      "withRule": true,
+      "yvt_p1b3": true,
       "mine_p1b3": true
     }
   },
-  "all_pass": false,
-  "pass_count": 13,
+  "all_pass": true,
+  "pass_count": 14,
   "total_count": 14
 }
