@@ -59,8 +59,6 @@ class RemediationTests(unittest.TestCase):
             entry['expectedSize'] -= 1; entry['expectedSha256'] = '0'*64
             self.assertEqual(probe.probe_entry(entry, pathlib.Path(d), 1)['status'], 'BLOCKED')
 
-if __name__ == '__main__':
-    unittest.main()
 
 class WebkitTests(unittest.TestCase):
     def test_reinstall_rejects_symlink_before_material_access(self):
@@ -313,3 +311,72 @@ class KnownOutstandingControls(unittest.TestCase):
                     fragment = ast.fix_missing_locations(ast.Module(body=[statement], type_ignores=[]))
                     exec(compile(fragment, '<isolated-receipt-write>', 'exec'), {'RESULTS':results, 'json':json, 'receipt':{}})
                     self.assertEqual(victim.read_text(), 'historical sentinel')
+
+
+class RecoveryOfflineFixtureControls(unittest.TestCase):
+    def test_full_control_flow_with_simulated_installers_preserves_base(self):
+        """Wiring control only: no dependency installation or network is performed."""
+        from types import SimpleNamespace
+        module = load('recovery_fixture', 'verification/arena-w13-capability-discovery-2026-12-13/scripts/dependency_recovery.py')
+        with tempfile.TemporaryDirectory() as d:
+            base = pathlib.Path(d); module.PREFIX = base
+            (base / 'node_modules').mkdir(); sentinel = base / 'node_modules/keep'; sentinel.write_text('existing')
+            (base / 'site-packages').mkdir()
+            ext = module.EXTENSION = base / 'w13-extension'
+            module.RESULTS = ext / 'results'; module.WHEELHOUSE = ext / 'wheelhouse'
+            module.NPM_TARBALLS = ext / 'npm-tarballs'; module.OFFLINE_NPM = ext / 'offline-npm'
+            module.UV_PREFIX = ext / 'uv'; module.UV_TARGET = ext / 'uv-offline-target'; module.W13_PY = ext / 'site-packages-w13'
+            calls = []
+            def simulated(cmd, **kwargs):
+                args = list(map(str, cmd)); calls.append((args, kwargs))
+                if 'download' in args:
+                    (module.WHEELHOUSE / 'fixture.whl').write_bytes(b'fixture wheel')
+                if 'uv==0.13.15' in args:
+                    binary = module.UV_PREFIX / 'uv'; binary.write_text('#!/bin/sh\nexit 0\n'); binary.chmod(0o755)
+                if args[:2] == ['npm', 'install']:
+                    self.assertEqual(args[args.index('--prefix') + 1], str(ext))
+                    (ext / 'package.json').write_text('{}'); (ext / 'package-lock.json').write_text('{}')
+                if args[:2] == ['npm', 'pack']:
+                    (module.NPM_TARBALLS / (str(len(calls)) + '.tgz')).write_bytes(b'fixture tarball')
+                return SimpleNamespace(returncode=0, stdout='', stderr='')
+            with patch.object(module, 'run', side_effect=simulated):
+                self.assertEqual(module.main(), 0)
+            receipt = json.loads((module.RESULTS / 'dependency-recovery.json').read_text())
+            self.assertEqual(receipt['extension'], str(ext))
+            self.assertEqual(receipt['status'], 'VERIFIED_SESSION_SPECIFIC')  # simulated only
+            self.assertEqual(sentinel.read_text(), 'existing')
+            self.assertEqual(len(receipt['npmTarballs']), 2)
+            self.assertTrue(any('--offline' in args and args[:2] == ['npm', 'ci'] for args, _ in calls))
+            self.assertTrue(any('PYTHONPATH' in opts.get('env', {}) and str(base / 'site-packages') in opts['env']['PYTHONPATH'] for _, opts in calls))
+            with patch.object(module, 'run', side_effect=AssertionError('must not overwrite')):
+                with self.assertRaises(FileExistsError): module.main()
+            self.assertEqual(sentinel.read_text(), 'existing')
+
+
+class RepeatedSourceControls(unittest.TestCase):
+    def test_each_git_blob_observation_must_match_and_be_successful(self):
+        expected = b'expected bytes'
+        entry = {'id':'repeat', 'url':'https://api.github.com/test', 'method':'GET',
+                 'decodeGitBlob':True, 'repeatGet':2, 'expectedSha256':hashlib.sha256(expected).hexdigest(),
+                 'expectedSize':len(expected)}
+        probe.ALLOWED_HOSTS.add('api.github.com')
+        def run_pair(responses):
+            iterator = iter(responses)
+            def fake(url, method, accept, body, headers, verbose):
+                content, code, rc = next(iterator)
+                body.write_text(json.dumps({'content':content}))
+                return {'http':{'http_code':code}, 'headers':{}, 'curlExitCode':rc,
+                        'bodySha256':hashlib.sha256(body.read_bytes()).hexdigest(), 'redirectHost':None, 'tls':{}}
+            with tempfile.TemporaryDirectory() as d, patch.object(probe, 'one_curl', side_effect=fake):
+                return probe.probe_entry(entry, pathlib.Path(d), 0)['status']
+        ok = base64.b64encode(expected).decode()
+        wrong = base64.b64encode(b'different').decode()
+        self.assertEqual(run_pair([(ok,'200',0),(ok,'200',0)]), 'VERIFIED_SESSION_SPECIFIC')
+        self.assertEqual(run_pair([(ok,'200',0),(wrong,'200',0)]), 'BLOCKED')
+        self.assertEqual(run_pair([(ok,'200',0),('!!!','200',0)]), 'BLOCKED')
+        self.assertEqual(run_pair([(ok,'200',0),(ok,'500',0)]), 'BLOCKED')
+        self.assertEqual(run_pair([(ok,'200',0),(ok,'200',7)]), 'BLOCKED')
+
+
+if __name__ == '__main__':
+    unittest.main()
