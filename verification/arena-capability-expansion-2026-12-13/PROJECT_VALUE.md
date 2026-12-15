@@ -90,3 +90,14 @@ Navigation from dated W16 evidence to a concrete future task, not project accept
 | Deliver accumulated tooling toward MAIN without validator failure | canonical `scripts/` root, ZIP sidecars, no exact duplicate artifacts | [ARENA_TOOLING_PROFILING.md](../../references/ARENA_TOOLING_PROFILING.md) §11, [CAPABILITY_MATRIX.md](../../references/CAPABILITY_MATRIX.md) §1i | validator + admission + structure + workflow + regressions | [`main-integration.json`](../arena-w16-tooling-accessibility-2026-12-14/results/main-integration.json) | merge is an authorized-integrator gate; no direct MAIN push |
 
 No row becomes a backlog item, PR or product claim without a project-named verifier at an exact source SHA. `BLOCKED`, `PARTIAL`, `NOT_TESTED` and external-gate `PENDING` gaps remain explicit.
+
+## W17 cross-project routing — project entrypoint to central tooling
+
+This is a discoverability bridge, not project acceptance. Each `projects/*/DOC_MAP.md` gained one minimal link back to [`README.md`](../../README.md), [Environment Guide](../../references/ARENA_AGENT_MASTER_PROMPT.md) §5.2/§16 and [Capability Matrix](../../references/CAPABILITY_MATRIX.md). No project received a copy of the guide or a second status registry.
+
+| Future task | Needed capability / exact source | Ready working recipe | Task-specific verification | Dated research artifact | Remaining limit |
+|---|---|---|---|---|---|
+| Start from a project DOC_MAP without research history | one central-tooling pointer + canonical route | `projects/<name>/DOC_MAP.md` → README → Guide §5.2 → Matrix → focused module → RUNTIME_MANAGER.md | fresh tree, one `ocr` restore, catalog SHA, module load | [`cross-project-cold-start.json`](../arena-w17-cross-project-access-2026-12-14/results/cross-project-cold-start.json) | one active project and one narrow profile; not all projects/product acceptance |
+| Re-check delivery after a new W17 commit on the same branch | PR #762 exact HEAD + remote tree readback | [`main-integration.json`](../arena-w17-cross-project-access-2026-12-14/results/main-integration.json), [`pr-intersections.json`](../arena-w17-cross-project-access-2026-12-14/results/pr-intersections.json) | validator/admission/structure/workflow/regressions + 20 external open PRs | [`check-summary.json`](../arena-w17-cross-project-access-2026-12-14/results/check-summary.json) | exact-head CI and independent integrator review remain external gates |
+
+No row becomes a backlog item, PR or product claim without a project-named verifier at an exact source SHA. `BLOCKED`, `PARTIAL`, `NOT_TESTED` and external-gate `PENDING` gaps remain explicit.

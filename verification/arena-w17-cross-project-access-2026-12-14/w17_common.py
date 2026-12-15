@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Shared constants and helpers for the W17 cross-project access package."""
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PKG = Path(__file__).resolve().parent
+PKG_REL = PKG.relative_to(ROOT).as_posix()
+RESULTS = PKG / "results"
+BASE = "aff29a17a814e21d60aedceb308f90e5b070cbc2"
+MAIN_SHA = "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9"
+OWN_DELIVERY_PR = 762
+PATCH_REL = f"{PKG_REL}/W17_CHANGES.patch"
+MANIFEST_REL = f"{PKG_REL}/manifest.json"
+INTERSECTIONS_REL = f"{PKG_REL}/results/pr-intersections.json"
+CHECK_SUMMARY_REL = f"{PKG_REL}/results/check-summary.json"
+PATCH_VERIFY_REL = f"{PKG_REL}/results/patch-verify.json"
+MAIN_INTEGRATION_REL = f"{PKG_REL}/results/main-integration.json"
+SELF_EXCLUDED = {
+    PATCH_REL,
+    MANIFEST_REL,
+    INTERSECTIONS_REL,
+    CHECK_SUMMARY_REL,
+    PATCH_VERIFY_REL,
+    MAIN_INTEGRATION_REL,
+}
+REGRESSIONS = [
+    "scripts/check_artifact_admission_regression_test.py",
+    "scripts/check_auditrepo_structure_regression_test.py",
+    "scripts/check_workflow_syntax_regression_test.py",
+    "scripts/matrix_coverage_regression_test.py",
+    "scripts/retire_reviewed_refs_regression_test.py",
+    "scripts/scaffold_regression_test.py",
+    "scripts/validate_audit_repo_regression_test.py",
+]
+PROTECTED = {
+    "references/ARENA_CORE_PROMPT.md",
+    "AUDITREPO_OPERATING_MODEL.md",
+    "scripts/validate_audit_repo.py",
+    "scripts/validate_audit_repo_regression_test.py",
+    ".github/workflows/auditrepo-deep-audit.yml",
+    ".github/workflows/auditrepo-validate.yml",
+}
+CANONICAL_RESTORE = "verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md"
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def sha256(path: Path) -> str | None:
+    return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+
+
+def git(*args: str, text: bool = True) -> str:
+    return subprocess.check_output(["git", "-C", str(ROOT), *args], text=text).strip()
+
+
+def run(args, cwd=ROOT, env=None, timeout: int = 600) -> dict:
+    p = subprocess.run(args, cwd=str(cwd), env=env, text=True, capture_output=True, timeout=timeout)
+    return {
+        "args": [str(a) for a in args],
+        "returncode": p.returncode,
+        "stdoutTail": p.stdout[-1200:],
+        "stderrTail": p.stderr[-1200:],
+    }
+
+
+def changed_files() -> list[str]:
+    tracked = git("diff", "--cached", "--no-renames", "--name-only", BASE, "--").splitlines()
+    untracked = git("ls-files", "--others", "--exclude-standard").splitlines()
+    return sorted(set(tracked) | set(untracked))
+
+
+def comparable_files() -> list[str]:
+    return [p for p in changed_files() if p not in SELF_EXCLUDED]
+
+
+def load(rel: str):
+    return json.loads((ROOT / rel).read_text(encoding="utf-8"))
+
+
+def write_receipt(name: str, data: dict) -> None:
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    (RESULTS / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
