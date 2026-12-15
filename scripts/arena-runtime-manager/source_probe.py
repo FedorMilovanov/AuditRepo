@@ -139,39 +139,67 @@ def probe_entry(entry: dict[str, Any], tmp: pathlib.Path, idx: int) -> dict[str,
         repeat = 1
     repeat = max(1, repeat)
     observations = []
+    body_paths = []
     for i in range(repeat):
         body = tmp / f"probe-{idx}-{i}.body"
         headers = tmp / f"probe-{idx}-{i}.headers"
         verbose = tmp / f"probe-{idx}-{i}.verbose"
+        body_paths.append(body)
         observations.append(one_curl(url, method, entry.get("accept"), body, headers, verbose))
     first = observations[0]
-    decoded_sha = None
-    decoded_size = None
-    if entry.get("decodeGitBlob") and first["bodyBytes"]:
-        try:
-            payload = json.loads((tmp / f"probe-{idx}-0.body").read_text(encoding="utf-8"))
-            decoded = base64.b64decode(payload["content"])
-            decoded_sha = hashlib.sha256(decoded).hexdigest()
-            decoded_size = len(decoded)
-        except Exception as e:
-            decoded_sha = f"decode-error: {e}"
     expected_sha = entry.get("expectedSha256")
     expected_size = entry.get("expectedSize")
-    observed_sha = decoded_sha or (first.get("bodySha256") if method == "GET" else None)
-    observed_size = decoded_size or (first.get("bodyBytes") if method == "GET" else None)
+
+    # W16-AUDIT-04 / W16-IA-009: compare one semantic payload for EVERY
+    # observation. A Git blob envelope must be decoded before its SHA/size is
+    # compared; comparing an envelope hash with a decoded blob hash is a false
+    # BLOCKED on a real available source.
+    semantic_shas: list[str | None] = []
+    semantic_sizes: list[int | None] = []
+    semantic_basis = "no byte verification"
+    for i, obs in enumerate(observations):
+        if method == "HEAD":
+            semantic_shas.append(None)
+            semantic_sizes.append(None)
+            semantic_basis = "HEAD availability only; byte integrity NOT_TESTED"
+        elif entry.get("decodeGitBlob"):
+            try:
+                payload = json.loads(body_paths[i].read_text(encoding="utf-8"))
+                encoded = "".join(str(payload["content"]).split())
+                decoded = base64.b64decode(encoded, validate=True)
+                semantic_shas.append(hashlib.sha256(decoded).hexdigest())
+                semantic_sizes.append(len(decoded))
+                semantic_basis = "decoded Git blob"
+            except Exception as e:
+                semantic_shas.append(f"decode-error: {e}")
+                semantic_sizes.append(None)
+                semantic_basis = "decoded Git blob error"
+        else:
+            semantic_shas.append(obs.get("bodySha256"))
+            semantic_sizes.append(obs.get("bodyBytes"))
+            semantic_basis = "full GET byte comparison" if obs.get("bodySha256") else "no byte verification"
+
+    observed_sha = semantic_shas[0] if semantic_shas else None
+    observed_size = semantic_sizes[0] if semantic_sizes else None
     hash_ok = None
     if method == "GET" and expected_sha and observed_sha:
         hash_ok = expected_sha == observed_sha
     if method == "HEAD":
-        # W16-AUDIT-04 / W16-IA-009: a HEAD has no bytes. Never invent an
-        # observed hash/size or claim byte integrity from catalog expectations.
         hash_ok = None
         observed_sha = None
         observed_size = None
     repeat_keys = ["http_code", "content-length", "etag", "ssl_verify_result", "http_version", "redirectHost"]
     def sig(o: dict[str, Any]) -> tuple[Any, ...]:
         return (o["http"].get("http_code"), o["headers"].get("content-length"), o["headers"].get("etag"), o["http"].get("ssl_verify_result"), o["http"].get("http_version"), o["redirectHost"])
-    repeatable = repeat > 1 and all(sig(o) == sig(first) for o in observations[1:]) and all(o.get("bodySha256") == first.get("bodySha256") for o in observations[1:])
+    semantic_mismatch = repeat > 1 and any(
+        semantic_shas[i] != semantic_shas[0] or semantic_sizes[i] != semantic_sizes[0]
+        for i in range(1, len(observations))
+    )
+    repeatable = (
+        repeat > 1
+        and all(sig(o) == sig(first) for o in observations[1:])
+        and not semantic_mismatch
+    )
     redirect_hosts = [o.get("redirectHost") for o in observations if o.get("redirectHost")]
     redirect_host = redirect_hosts[0] if redirect_hosts else None
     blocked_redirect = any(h not in ALLOWED_HOSTS for h in redirect_hosts)
@@ -180,15 +208,20 @@ def probe_entry(entry: dict[str, Any], tmp: pathlib.Path, idx: int) -> dict[str,
     http_codes = [o["http"].get("http_code", "000") for o in observations]
     all_curl_ok = all(o["curlExitCode"] == 0 for o in observations)
     all_http_ok = all(str(c).startswith("2") for c in http_codes)
-    all_body_hash_ok = True
+    all_semantic_hash_ok = True
+    all_semantic_size_ok = True
     if method == "GET" and expected_sha:
-        all_body_hash_ok = all(o.get("bodySha256") == expected_sha for o in observations)
+        all_semantic_hash_ok = all(h == expected_sha for h in semantic_shas)
+    if method == "GET" and expected_size:
+        all_semantic_size_ok = all(n == expected_size for n in semantic_sizes)
     success = all_curl_ok and all_http_ok
-    if host_blocked or blocked_redirect:
+    if host_blocked or blocked_redirect or not success:
         status = "BLOCKED"
-    elif not success:
+    elif method == "GET" and expected_sha and not all_semantic_hash_ok:
         status = "BLOCKED"
-    elif method == "GET" and expected_sha and not all_body_hash_ok:
+    elif method == "GET" and expected_size and not all_semantic_size_ok:
+        status = "BLOCKED"
+    elif method == "GET" and semantic_mismatch:
         status = "BLOCKED"
     elif method == "HEAD":
         status = "PARTIAL"
@@ -223,13 +256,18 @@ def probe_entry(entry: dict[str, Any], tmp: pathlib.Path, idx: int) -> dict[str,
         "expectedSha256": expected_sha,
         "bytes": observed_size,
         "expectedBytes": expected_size,
-        "hashVerification": "decoded Git blob" if decoded_sha else ("full GET byte comparison" if method == "GET" and observed_sha else ("HEAD availability only; byte integrity NOT_TESTED" if method == "HEAD" else "no byte verification")),
+        "hashVerification": semantic_basis,
         "hashOk": hash_ok,
+        "semanticPayloadSha256s": semantic_shas,
+        "semanticPayloadBytes": semantic_sizes,
+        "allSemanticHashOk": all_semantic_hash_ok,
+        "allSemanticSizeOk": all_semantic_size_ok,
         "repeatability": {
             "observations": len(observations),
             "identical": repeatable,
             "allObservationsSuccessful": success,
-            "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + body SHA-256 when GET; every observation must satisfy the claim",
+            "semanticPayloadMismatch": semantic_mismatch,
+            "basis": "status + content-length + etag + TLS verify + HTTP version + redirect host + semantic payload SHA-256/size for every GET observation; every observation must satisfy the claim",
         },
         "stability": "two identical observations" if repeatable else ("one observation" if repeat == 1 else "observations differed"),
         "environmentLimits": [

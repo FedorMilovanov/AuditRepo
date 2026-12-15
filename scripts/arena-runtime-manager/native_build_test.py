@@ -9,6 +9,7 @@ artifact installed by the Runtime Manager.
 from __future__ import annotations
 
 import argparse
+import atexit
 import base64
 import datetime as dt
 import hashlib
@@ -16,8 +17,10 @@ import json
 import multiprocessing as mp
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from typing import Any
 
@@ -77,37 +80,39 @@ def main() -> int:
     ap.add_argument("--prefix", required=True, help="runtime prefix containing node_modules/node-linux-x64/include/node")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
-    work = pathlib.Path(args.work).resolve()
+    work = pathlib.Path(os.path.abspath(args.work))
     work.mkdir(parents=True, exist_ok=True)
+    run_work = pathlib.Path(tempfile.mkdtemp(prefix="native-build-", dir=str(work)))
+    atexit.register(shutil.rmtree, str(run_work), ignore_errors=True)
     prefix = pathlib.Path(args.prefix).resolve()
     py_include = subprocess.check_output([sys.executable, "-c", "import sysconfig; print(sysconfig.get_paths()['include'])"], text=True).strip()
     node_include = prefix / "node_modules" / "node-linux-x64" / "include" / "node"
-    results: dict[str, Any] = {"generatedAt": now(), "work": str(work), "pythonInclude": py_include, "nodeInclude": str(node_include), "tests": []}
+    results: dict[str, Any] = {"generatedAt": now(), "work": str(work), "runWork": str(run_work), "pythonInclude": py_include, "nodeInclude": str(node_include), "tests": []}
 
     def add(name: str, rec: dict[str, Any], expected: str | None = None) -> None:
         ok = rec.get("exitCode") == 0 and (expected is None or expected in (rec.get("stdout") or ""))
         results["tests"].append({"name": name, "status": "VERIFIED_SESSION_SPECIFIC" if ok else "BLOCKED", "expected": expected, **rec})
 
-    (work / "hello.c").write_text(C_SRC, encoding="utf-8")
-    (work / "hello.cpp").write_text(CPP_SRC, encoding="utf-8")
-    (work / "arena_ext.c").write_text(PY_EXT_SRC, encoding="utf-8")
-    (work / "arena_addon.cc").write_text(NODE_ADDON_SRC, encoding="utf-8")
-    add("gcc-c-build", run(["gcc", "-O2", "-Wall", "-Wextra", "hello.c", "-o", "hello_c"], cwd=work))
-    add("c-run", run(["./hello_c"], cwd=work), "arena-c-ok")
-    add("g++-cpp-build", run(["g++", "-O2", "-Wall", "-Wextra", "-std=c++17", "hello.cpp", "-o", "hello_cpp"], cwd=work))
-    add("cpp-run", run(["./hello_cpp"], cwd=work), "arena-cpp-ok")
-    add("python-c-extension-build", run(["gcc", "-O2", "-fPIC", "-shared", f"-I{py_include}", "arena_ext.c", "-o", "arena_ext.so"], cwd=work))
+    (run_work / "hello.c").write_text(C_SRC, encoding="utf-8")
+    (run_work / "hello.cpp").write_text(CPP_SRC, encoding="utf-8")
+    (run_work / "arena_ext.c").write_text(PY_EXT_SRC, encoding="utf-8")
+    (run_work / "arena_addon.cc").write_text(NODE_ADDON_SRC, encoding="utf-8")
+    add("gcc-c-build", run(["gcc", "-O2", "-Wall", "-Wextra", "hello.c", "-o", "hello_c"], cwd=run_work))
+    add("c-run", run(["./hello_c"], cwd=run_work), "arena-c-ok")
+    add("g++-cpp-build", run(["g++", "-O2", "-Wall", "-Wextra", "-std=c++17", "hello.cpp", "-o", "hello_cpp"], cwd=run_work))
+    add("cpp-run", run(["./hello_cpp"], cwd=run_work), "arena-cpp-ok")
+    add("python-c-extension-build", run(["gcc", "-O2", "-fPIC", "-shared", f"-I{py_include}", "arena_ext.c", "-o", "arena_ext.so"], cwd=run_work))
     env = os.environ.copy()
     env["PYTHONPATH"] = str(work)
-    add("python-c-extension-run", run([sys.executable, "-c", "import arena_ext; print(arena_ext.answer())"], cwd=work, env=env), "42")
+    add("python-c-extension-run", run([sys.executable, "-c", "import arena_ext; print(arena_ext.answer())"], cwd=run_work, env=env), "42")
     node_build = None
     if node_include.is_dir():
         node_build = run([
             "g++", "-O2", "-fPIC", "-shared", "-std=c++17",
             f"-I{node_include}", "-DNAPI_VERSION=8", "arena_addon.cc", "-o", "arena_addon.node",
-        ], cwd=work)
+        ], cwd=run_work)
         add("node-api-addon-build", node_build)
-        add("node-api-addon-run", run(["node", "-e", "const a=require('./arena_addon.node'); console.log(a.answer())"], cwd=work), "42")
+        add("node-api-addon-run", run(["node", "-e", "const a=require('./arena_addon.node'); console.log(a.answer())"], cwd=run_work), "42")
     else:
         results["tests"].append({"name": "node-api-addon-build", "status": "NOT_TESTED", "error": f"missing {node_include}"})
 
@@ -133,22 +138,27 @@ def main() -> int:
         "serialSeconds": round(t_serial, 3),
         "twoProcessesRan": parallel == serial,
     }
-    # 16 MiB write/read in /tmp and workspace: bounded disk probe, not a durability claim.
+    # W16-AUDIT-26/27: each probe uses an exclusively created file or the
+    # uniquely owned run directory; cleanup only removes those own objects.
     blob = b"arena-runtime-manager-" + bytes([0]) * 1024
     blob *= 16 * 1024
-    for label, base in [("tmp", pathlib.Path("/tmp")), ("workspace", work.parent)]:
-        p = base / f"arena-w11-disk-{label}.bin"
-        p.write_bytes(blob)
-        read_back = p.read_bytes()
-        results.setdefault("diskProbes", []).append({
-            "location": label,
-            "path": str(p),
-            "bytes": len(blob),
-            "sha256": hashlib.sha256(blob).hexdigest(),
-            "readBackMatches": read_back == blob,
-            "fstype": "not asserted",
-        })
-        p.unlink(missing_ok=True)
+    for label, base in [("tmp", pathlib.Path("/tmp")), ("workspace", run_work)]:
+        fd, name = tempfile.mkstemp(prefix=f"arena-w11-disk-{label}-", dir=str(base))
+        p = pathlib.Path(name)
+        try:
+            with os.fdopen(fd, "wb") as f:
+                f.write(blob)
+            read_back = p.read_bytes()
+            results.setdefault("diskProbes", []).append({
+                "location": label,
+                "path": str(p),
+                "bytes": len(blob),
+                "sha256": hashlib.sha256(blob).hexdigest(),
+                "readBackMatches": read_back == blob,
+                "fstype": "not asserted",
+            })
+        finally:
+            p.unlink(missing_ok=True)
 
     def result_for(name: str) -> str:
         return "VERIFIED_SESSION_SPECIFIC" if any(t["name"] == name and t["status"] == "VERIFIED_SESSION_SPECIFIC" for t in results["tests"]) else "BLOCKED"
@@ -164,7 +174,7 @@ def main() -> int:
     results["status"] = "PARTIAL" if any(t["status"] == "BLOCKED" for t in results["tests"]) else "VERIFIED_SESSION_SPECIFIC"
     results["limits"] = [
         "System Python development headers (Python.h) are absent; Python C-extension build is BLOCKED, not a toolchain failure.",
-        "C/C++, Node-API and WASM builds used owned temp directories; no system prefix was modified.",
+        "C/C++, Node-API and WASM builds used one uniquely owned temp directory; no system prefix, shared /tmp filename or parent of --work was modified.",
         "Rust and Go toolchains were not probed or installed.",
         "Disk read-back is a bounded local I/O smoke, not a durability or crash-consistency test.",
     ]

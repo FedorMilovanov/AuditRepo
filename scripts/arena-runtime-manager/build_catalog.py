@@ -175,7 +175,12 @@ def utc_now() -> str:
 
 
 def assert_allowed(url: str) -> None:
-    host = urllib.parse.urlsplit(url).hostname or ""
+    # W16-AUDIT-18: both scheme and host must be approved before the first
+    # opener.open(); hop-by-hop redirect checks remain in the handler below.
+    parsed = urllib.parse.urlsplit(url)
+    host = parsed.hostname or ""
+    if parsed.scheme != "https":
+        raise ValueError(f"URL scheme must be https before any request: {parsed.scheme or 'none'} ({url})")
     if host not in ALLOWED_HOSTS:
         raise ValueError(f"URL host not in approved egress set: {host} ({url})")
 

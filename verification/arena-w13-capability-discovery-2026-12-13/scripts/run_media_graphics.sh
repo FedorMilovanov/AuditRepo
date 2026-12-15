@@ -2,6 +2,11 @@
 # W13 media/AV/graphics evidence wrapper.
 set -euo pipefail
 
+# W16-AUDIT-26/27: W20 retired unsafe historical replay. Historical receipts
+# remain immutable; this wrapper must not invoke the fixed-/tmp smoke script.
+echo "W20 SAFETY RETIREMENT: W13 media replay is disabled; historical receipts are preserved." >&2
+exit 2
+
 REPO_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 SCRIPTS="$REPO_ROOT/verification/arena-w13-capability-discovery-2026-12-13/scripts"
 export PREFIX="${PREFIX:-/tmp/arena-w13-runtime}"

@@ -198,3 +198,7 @@ git ls-remote origin main arena/c13e3c10-auditrepo
 ## W16 path note — 2026-12-14
 
 Active links in this historical report were updated from `tools/arena-runtime-manager/...` to the current canonical `scripts/arena-runtime-manager/...`. The W12/W13 patches, manifests and JSON receipts are immutable and retain the pre-W16 path at their exact historical commits; see [`RUNTIME_MANAGER.md`](../arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md) §W16.
+
+## W20 dated safety correction — 2026-12-15
+
+The replay commands in the historical sections above are **retired from active use**. `dependency_recovery.py`, `documents_data.py`, `media_graphics.py`, `native_engineering.py`, `parallel_execution.py` and `run_media_graphics.sh` deleted fixed shared `/tmp/arena-w13-*` paths; W20 added fail-closed guards before those side effects and dated retirement notes to the active restore document. Do not execute the historical commands as a current replay. No W13 receipt, patch, manifest or JSON result was rewritten; the evidence above remains correct at its immutable commit. See [`W20 REPORT.md`](../arena-w20-real-agent-validation-2026-12-15/REPORT.md) and [`code-controls.json`](../arena-w20-real-agent-validation-2026-12-15/results/code-controls.json). Full live replay is `NOT_TESTED`, not re-certified.

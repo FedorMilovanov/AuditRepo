@@ -43,9 +43,26 @@ PASSTHROUGH=()
 [[ -n "${ARENA_INTERACTIONS_OUT:-}" ]] && PASSTHROUGH+=(--setenv ARENA_INTERACTIONS_OUT "$ARENA_INTERACTIONS_OUT")
 [[ -n "${ARENA_SANDBOX_AUDIT_OUT:-}" ]] && PASSTHROUGH+=(--setenv ARENA_SANDBOX_AUDIT_OUT "$ARENA_SANDBOX_AUDIT_OUT")
 
+# W16-AUDIT-20: the active runner owns one unique host marker and one unique
+# sandbox-internal marker path. The marker is passed through --clearenv, the
+# negative control checks it is invisible inside, and the runner checks that
+# the internal marker never became visible on the host. Only its own marker
+# is removed, on every exit path.
+HOST_MARKER="$(mktemp "${TMPDIR:-/tmp}/arena-host-marker.XXXXXXXX")"
+INTERNAL_MARKER="$(mktemp -u "${TMPDIR:-/tmp}/arena-sandbox-internal-marker.XXXXXXXX")"
+cleanup_own_marker() {
+  if [[ -f "$HOST_MARKER" ]]; then rm -f -- "$HOST_MARKER"; fi
+  return 0
+}
+trap cleanup_own_marker EXIT
+printf 'private-host-marker\n' > "$HOST_MARKER"
+[[ -f "$HOST_MARKER" ]] || { echo "failed to create host marker" >&2; exit 2; }
+[[ ! -e "$INTERNAL_MARKER" ]] || { echo "internal marker path already exists on host" >&2; exit 2; }
+
 # Bind all host sources BEFORE hiding /home/user with a tmpfs; otherwise bwrap
 # resolves a source under the hidden tree and re-exposes the whole parent.
-exec "$BWRAP" \
+set +e
+"$BWRAP" \
   --die-with-parent --new-session \
   --unshare-all --share-net \
   --hostname arena-webkit-sandbox \
@@ -60,6 +77,8 @@ exec "$BWRAP" \
   --setenv ARENA_AUDIT_REPO /arena/repo \
   --setenv ARENA_PARENT_NS "$PARENT_NS" \
   --setenv ARENA_HOST_PID "$$" \
+  --setenv ARENA_HOST_MARKER "$HOST_MARKER" \
+  --setenv ARENA_INTERNAL_MARKER "$INTERNAL_MARKER" \
   --setenv ARENA_SANDBOX_MODE external-bwrap \
   --ro-bind /usr /usr \
   --ro-bind /usr/local /usr/local \
@@ -79,3 +98,11 @@ exec "$BWRAP" \
   --chdir /arena/install \
   ${PASSTHROUGH[@]+"${PASSTHROUGH[@]}"} \
   -- "$@"
+BWRAP_RC=$?
+set -e
+[[ -f "$HOST_MARKER" ]] || { echo "host marker disappeared during sandbox run" >&2; exit 2; }
+if [[ -e "$INTERNAL_MARKER" ]]; then
+  echo "sandbox internal marker leaked to host: $INTERNAL_MARKER" >&2
+  exit 2
+fi
+exit "$BWRAP_RC"

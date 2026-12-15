@@ -21,6 +21,15 @@ RESULTS = ROOT / "results"
 PREFIX = Path(os.environ.get("PREFIX", "/tmp/arena-w13-runtime"))
 W13 = PREFIX / "site-packages-w13"
 OLD = PREFIX / "site-packages"
+# W16-AUDIT-26/27: W20 retired unsafe historical replay. The script deletes
+# fixed /tmp/arena-w13-smoke directories; fail closed before any side effect.
+if __name__ == "__main__":
+    sys.stderr.write(
+        "W20 SAFETY RETIREMENT: this W13 smoke script is disabled because it deletes fixed shared /tmp paths. "
+        "Historical receipts are preserved; do not run this replay.\n"
+    )
+    raise SystemExit(2)
+
 WORK = Path("/tmp/arena-w13-smoke/documents-data")
 PY_PATH = f"{W13}:{OLD}"
 NODE_PATH = str(PREFIX / "node_modules")

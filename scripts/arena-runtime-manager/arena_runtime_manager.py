@@ -21,6 +21,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.parse
 from typing import Any
 
@@ -85,34 +86,64 @@ def write_json(path: pathlib.Path, data: Any) -> None:
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def assert_no_symlink_components(path: pathlib.Path) -> None:
-    """Reject symlinks anywhere in an existing path chain."""
-    path = pathlib.Path(path)
-    for parent in [path, *path.parents]:
-        if parent == pathlib.Path(parent.anchor):
+def lexical_absolute(path: pathlib.Path) -> pathlib.Path:
+    """Normalize a path without following symlinks; reject parent traversal."""
+    raw = pathlib.Path(path)
+    if ".." in raw.parts:
+        raise RuntimeError(f"unsafe parent traversal in path: {raw}")
+    return pathlib.Path(os.path.abspath(os.fspath(raw)))
+
+
+def assert_no_symlink_components(path: pathlib.Path) -> pathlib.Path:
+    """Reject symlinks in the original path chain before any resolve().
+
+    W16-AUDIT-06 / W16-IA-002: Path.resolve() erases the final symlink, so the
+    original prefix and every parent component must be checked lexically. A
+    dangling symlink is a symlink even when Path.exists() is false.
+    """
+    p = lexical_absolute(path)
+    for component in [p, *p.parents]:
+        if component == pathlib.Path(component.anchor):
             break
-        if parent.exists() and parent.is_symlink():
-            raise RuntimeError(f"unsafe symlink in path chain: {parent}")
-        if not parent.exists():
-            continue
+        if component.is_symlink():
+            raise RuntimeError(f"unsafe symlink in original path chain: {component}")
+    return p
+
+
+def write_owner_marker(directory: pathlib.Path, label: str) -> str:
+    run_id = os.urandom(16).hex()
+    marker = directory / f".arena-{label}-owner"
+    fd = os.open(marker, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(run_id + "\n")
+    return run_id
+
+
+def exclusive_run_dir(path: pathlib.Path | str | None, prefix: str, label: str) -> tuple[pathlib.Path, str]:
+    """Create a run-owned directory with no preexisting content or symlink chain."""
+    if path is None:
+        p = pathlib.Path(tempfile.mkdtemp(prefix=prefix))
+    else:
+        p = assert_no_symlink_components(pathlib.Path(path))
+        if os.path.lexists(p):
+            raise RuntimeError(f"{label} must be a fresh nonexistent private directory: {p}")
+        p.mkdir(parents=True, exist_ok=False, mode=0o700)
+    assert_no_symlink_components(p)
+    return p, write_owner_marker(p, label)
 
 
 def fresh_private_dir(path: pathlib.Path) -> pathlib.Path:
-    """Create a new directory that did not exist and is not a symlink."""
-    path = pathlib.Path(path).resolve()
-    assert_no_symlink_components(path)
-    if path.exists():
-        if not path.is_dir() or any(path.iterdir()):
-            raise RuntimeError(f"prefix must be a fresh empty directory: {path}")
-    else:
-        path.mkdir(parents=True, exist_ok=False)
+    """Create a new prefix that did not exist, with exclusive run ownership."""
+    p = assert_no_symlink_components(pathlib.Path(path))
+    if os.path.lexists(p):
+        raise RuntimeError(f"prefix must be a fresh nonexistent private directory: {p}")
+    p.mkdir(parents=True, exist_ok=False, mode=0o700)
+    write_owner_marker(p, "runtime-prefix")
     for child in ("tmp", "verified-artifacts", "site-packages", "node_modules"):
-        p = path / child
-        assert_no_symlink_components(p)
-        if p.exists() and (not p.is_dir() or p.is_symlink()):
-            raise RuntimeError(f"unsafe existing child path: {p}")
-        p.mkdir(exist_ok=True)
-    return path
+        c = p / child
+        assert_no_symlink_components(c)
+        c.mkdir(exist_ok=False, mode=0o700)
+    return p
 
 
 def safe_download(url: str, dest: pathlib.Path, allowed_hosts: set[str]) -> dict[str, Any]:
@@ -384,10 +415,12 @@ EXPECTED_SMOKE_RECEIPTS = {
 
 def cmd_smoke(args: argparse.Namespace) -> int:
     prefix = pathlib.Path(args.prefix).resolve()
-    results = pathlib.Path(args.results_dir or pathlib.Path(tempfile.mkdtemp(prefix="arena-w18-runtime-smoke-")))
-    results.mkdir(parents=True, exist_ok=True)
-    work = pathlib.Path(args.work or tempfile.mkdtemp(prefix="arena-w18-runtime-work-"))
-    work.mkdir(parents=True, exist_ok=True)
+    try:
+        results, results_run_id = exclusive_run_dir(args.results_dir, "arena-w20-runtime-smoke-", "smoke-results")
+        work, work_run_id = exclusive_run_dir(args.work, "arena-w20-runtime-work-", "smoke-work")
+    except RuntimeError as e:
+        raise SystemExit(f"W16-AUDIT-16: {e}")
+    started_ns = time.time_ns()
     calls: list[dict[str, Any]] = []
     scripts = [
         ("documents", [sys.executable, str(TOOLS / "document_stack_test.py"), "--prefix", str(prefix), "--work", str(work / "documents"), "--out", str(results / "document-stack.json")]),
@@ -405,6 +438,7 @@ def cmd_smoke(args: argparse.Namespace) -> int:
         r = run(cmd, cwd=ROOT, env=env, timeout=900, max_chars=3000)
         calls.append({"name": name, **r})
     receipt_statuses = {}
+    receipt_provenance = {}
     for p in sorted(results.glob("*.json")):
         if p.name == "runtime-smoke.json":
             continue
@@ -414,21 +448,36 @@ def cmd_smoke(args: argparse.Namespace) -> int:
                 receipt_statuses[p.name] = d["status"]
         except Exception:
             receipt_statuses[p.name] = "CORRUPT"
+        st = p.stat()
+        receipt_provenance[p.name] = {
+            "createdByThisRun": st.st_mtime_ns >= started_ns,
+            "mtimeNs": st.st_mtime_ns,
+            "runId": results_run_id,
+        }
     missing = sorted(EXPECTED_SMOKE_RECEIPTS - set(receipt_statuses))
+    stale = sorted(
+        name for name in EXPECTED_SMOKE_RECEIPTS
+        if name in receipt_provenance and not receipt_provenance[name]["createdByThisRun"]
+    )
     bad_statuses = {k: v for k, v in receipt_statuses.items() if v not in {"VERIFIED", "VERIFIED_SESSION_SPECIFIC"}}
     command_failures = [c["name"] for c in calls if c["exitCode"] != 0]
-    degraded = bool(missing or bad_statuses or command_failures)
+    degraded = bool(missing or stale or bad_statuses or command_failures)
     receipt = {
         "generatedAt": now(),
         "prefix": str(prefix),
         "work": str(work),
+        "workRunId": work_run_id,
+        "resultsRunId": results_run_id,
+        "startedTimeNs": started_ns,
         "calls": calls,
         "receiptStatuses": receipt_statuses,
+        "receiptProvenance": receipt_provenance,
         "missingExpectedReceipts": missing,
+        "staleReceipts": stale,
         "unexpectedReceiptStatuses": bad_statuses,
         "commandFailures": command_failures,
         "status": "PARTIAL" if degraded else "VERIFIED_SESSION_SPECIFIC",
-        "limits": "Aggregate status requires every expected operation receipt and successful command; NOT_TESTED/UNSAFE/BLOCKED/PARTIAL/absent results cannot yield VERIFIED.",
+        "limits": "Aggregate status requires a fresh run-owned results directory, every expected operation receipt created after this run started, and successful commands; zero exit without output cannot inherit stale receipts.",
     }
     out = results / "runtime-smoke.json"
     write_json(out, receipt)

@@ -103,3 +103,9 @@ git apply --check verification/arena-w18-audit-response-2026-12-15/W18_CHANGES.p
 ```
 
 Итоговые файлы: [`manifest.json`](manifest.json), самоисключённый [`W18_CHANGES.patch`](W18_CHANGES.patch), [`check-summary.json`](results/check-summary.json), [`patch-verify.json`](results/patch-verify.json).
+
+## W20 dated correction — integration and W18 acceptance (2026-12-15)
+
+Independent acceptance of W18 remains **incomplete**: ten later PR #762 comments were read in full; W19 was not a W18 fix. [`full-main-integration.json`](results/full-main-integration.json) recorded W17 head `22f96199` instead of W18 `6cd0f339`; 19 of 21 local `merge-tree` calls returned rc 128 because of shallow history, not unrelated histories. The sentence in §4 about Draft #544 removing `## Arena environment readiness` is not supported by the diff from common ancestor `e6ca4ead`: the section is absent in both the ancestor and the #544 head, while MAIN and W18 contain it. The real integration risk is a pre-existing README conflict requiring manual preservation of both navigations. See [`full-main-integration-correction.json`](../arena-w20-real-agent-validation-2026-12-15/results/full-main-integration-correction.json).
+
+W20 adds [`findings-map-addendum.json`](../arena-w20-real-agent-validation-2026-12-15/results/findings-map-addendum.json) for findings 24–28 and status corrections without rewriting the historical findings map. Narrow code fixes cover original-path symlinks, run-owned smoke receipts, exclusive native temp objects, retired unsafe W13 replay, fact-derived CI conclusion, mandatory uv status, pre-open HTTPS/allowlist, semantic Git-blob payload comparison, exact W17 check names/provenance, HTML-comment-insensitive DOC_MAP links and sandbox host-marker lifecycle. Real bwrap/browser E2E and full W13 replay remain `NOT_TESTED`; exact-head CI and integrator review remain external gates. This correction is not merge approval.

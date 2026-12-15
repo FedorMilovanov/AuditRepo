@@ -53,6 +53,20 @@ def compact_check(c: dict[str, Any]) -> dict[str, Any]:
     return {k: c.get(k) for k in ["id", "name", "status", "conclusion", "started_at", "completed_at", "html_url", "output"]}
 
 
+def recovery_conclusion(latest: dict[str, Any], failing: list[Any], head_sha: str | None) -> str:
+    """W16-AUDIT-25: derive the conclusion from the selected run, not a frozen story."""
+    conclusion = latest.get("conclusion") or "NOT_TESTED"
+    branch = latest.get("head_branch") or "NOT_TESTED"
+    run_id = latest.get("id") or "none"
+    failing_text = f"{len(failing)} failing check-run(s) for head {head_sha or 'NOT_TESTED'}"
+    return (
+        "Official API metadata, check-run output, annotations and artifact sizes were recovered read-only. "
+        f"The latest listed workflow run id={run_id}, branch={branch}, conclusion={conclusion}; "
+        f"{failing_text}. Raw job log and artifact bytes were not downloaded because their routes "
+        "redirect outside the approved shell egress set. This is not W11+ validation."
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -100,11 +114,7 @@ def main() -> int:
         "workflowFile": {k: workflow_meta.get(k) for k in ["name", "path", "sha", "size", "type", "url"]},
         "apiCalls": {k: {"endpoint": v.get("endpoint"), "exitCode": v.get("exitCode"), "stdoutSha256": v.get("stdoutSha256"), "stderrHead": v.get("stderrHead")} for k, v in calls.items() if isinstance(v, dict) and "endpoint" in v},
         "status": "PARTIAL",
-        "recoveryConclusion": (
-            "Official API metadata, check-run output, annotations and artifact sizes were recovered read-only. "
-            "The latest main CI run failed; raw job log and artifact bytes were not downloaded because their routes "
-            "redirect outside the approved shell egress set. This is not W11+ validation."
-        ),
+        "recoveryConclusion": recovery_conclusion(latest, failing, head_sha),
         "limits": [
             "No new GitHub Actions workflow or run was created for W11+.",
             "No artifact ZIP route, no blocked host, no credential was used.",

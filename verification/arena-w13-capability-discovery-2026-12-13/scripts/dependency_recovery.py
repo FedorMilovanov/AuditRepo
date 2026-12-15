@@ -54,7 +54,24 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def final_status(receipt: dict) -> str:
+    """W16-AUDIT-28: a missing uv binary or any failed command cannot be VERIFIED."""
+    required_uv = {"uv-version", "uv-offline-install", "uv-offline-import"}
+    observed = {c.get("name"): c.get("exitCode") for c in receipt.get("commands", [])}
+    uv_ok = bool(receipt.get("uvBinary")) and all(observed.get(name) == 0 for name in required_uv)
+    all_commands_ok = bool(receipt.get("commands")) and all(c.get("exitCode") == 0 for c in receipt["commands"])
+    return "VERIFIED_SESSION_SPECIFIC" if uv_ok and all_commands_ok else "PARTIAL"
+
+
 def main() -> int:
+    # W16-AUDIT-26/27: this historical replay deletes fixed /tmp paths. W20
+    # retires the active replay; historical receipts remain immutable.
+    print(
+        "W20 SAFETY RETIREMENT: W13 dependency_recovery.py is disabled because it deletes fixed shared /tmp paths. "
+        "Historical receipts are preserved; do not run this replay.",
+        file=sys.stderr,
+    )
+    return 2
     RESULTS.mkdir(parents=True, exist_ok=True)
     for p in [WHEELHOUSE, NPM_TARBALLS, OFFLINE_NPM, UV_PREFIX, UV_TARGET, W13_PY]:
         if p.exists():
@@ -189,7 +206,8 @@ def main() -> int:
     ], env={"PYTHONPATH": f"{W13_PY}:{PREFIX / 'site-packages'}"})
     record("python-imports", [sys.executable, "-c", "import duckdb,pyarrow,zstandard,psutil,lxml,defusedxml; ..."], proc)
 
-    receipt["status"] = "VERIFIED_SESSION_SPECIFIC"
+    receipt["status"] = final_status(receipt)
+    receipt["uvStatus"] = "VERIFIED_SESSION_SPECIFIC" if receipt.get("uvBinary") else "NOT_TESTED"
     (RESULTS / "dependency-recovery.json").write_text(
         json.dumps(receipt, ensure_ascii=False, indent=2) + "\n"
     )

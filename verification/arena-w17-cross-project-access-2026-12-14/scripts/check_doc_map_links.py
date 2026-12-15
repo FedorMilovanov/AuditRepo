@@ -19,6 +19,16 @@ EXPECTED = [
 LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 
 
+def strip_html_comments(text: str) -> str:
+    # W16-AUDIT-24: static link checks count the visible route, not an example
+    # or legacy URL hidden inside an HTML comment.
+    return re.sub(r"<!--.*?-->", "", text, flags=re.S)
+
+
+def visible_links(section: str) -> list[str]:
+    return [u.strip().split()[0] for u in LINK.findall(strip_html_comments(section))]
+
+
 def main() -> int:
     files = sorted((ROOT / "projects").glob("*/DOC_MAP.md"))
     rows = []
@@ -26,7 +36,7 @@ def main() -> int:
         rel = p.relative_to(ROOT).as_posix()
         text = p.read_text(encoding="utf-8")
         section = text.split(MARK, 1)[1] if MARK in text else ""
-        links = [u.strip().split()[0] for u in LINK.findall(section)]
+        links = visible_links(section)
         resolved = []
         for url in links:
             target = (p.parent / url.split("#", 1)[0]).resolve()
@@ -48,7 +58,7 @@ def main() -> int:
         "expectedCentralLinks": EXPECTED,
         "rows": rows,
         "ok": ok,
-        "limits": "Static relative-link and boundary check on ten AuditRepo project DOC_MAP files; no project source repository, CI or acceptance gate was touched.",
+        "limits": "Static visible-relative-link and boundary check on ten AuditRepo project DOC_MAP files; HTML-comment links are ignored; no project source repository, CI or acceptance gate was touched.",
     }
     write_receipt("doc-map-links.json", receipt)
     print(json.dumps({"status": receipt["status"], "docMapCount": len(files), "ok": ok}, ensure_ascii=False))

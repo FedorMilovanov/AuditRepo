@@ -88,3 +88,11 @@ git apply --check verification/arena-w19-autonomous-turn-duration-2026-12-15/W19
 ```
 
 Итоговые файлы: [`manifest.json`](manifest.json), самоисключённый [`W19_CHANGES.patch`](W19_CHANGES.patch), [`check-summary.json`](results/check-summary.json), [`patch-verify.json`](results/patch-verify.json). Exact-head CI, remote tree readback и независимый integrator review остаются внешними гейтами.
+
+## 8. Dated correction after independent review — 2026-12-15
+
+Independent comment `7738864186` identified a real boundary: §2 and [`factor-analysis.json`](results/factor-analysis.json) called the local stop-predicate an **established primary root cause** of real-agent duration/density differences, while [`scripts/turn_policy_replay.py`](scripts/turn_policy_replay.py) programmatically forces the baseline arms to stop after one step and lets the third branch consume the queue. No live agent interpreted the three policy texts.
+
+**Corrected status:** causal attribution and cross-agent transfer are `NOT_TESTED` / `PARTIAL`; the local stop-predicate plus evidence queue remain a hypothesis. `12.5×` is `POLICY_REPLAY_ONLY` and is not empirical real-agent efficiency. The deterministic replay data, negative controls, historical receipts, patch and manifest are preserved; no historical JSON was rewritten. Machine-readable correction: [`w19-causality-correction.json`](../arena-w20-real-agent-validation-2026-12-15/results/w19-causality-correction.json). Active Guide §18 is corrected additively in Guide §19.
+
+The next priority is empirical validation on real agents with completed work, time, commands and credits. A minimal pre-registered protocol lives in [`W20 PROTOCOL.md`](../arena-w20-real-agent-validation-2026-12-15/PROTOCOL.md); current status is `PENDING`. Model, provider, hidden session configuration and orchestrator causality remain `NOT_TESTED`; Arena.ai Agent Mode uses different models and no model family/version was named or inferred.

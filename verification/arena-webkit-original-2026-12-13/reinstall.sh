@@ -11,17 +11,40 @@ set -euo pipefail
 SCRIPTS="$(cd "$(dirname "$0")" && pwd)"
 START_TS="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 START_NS="$(date +%s.%N)"
-MATERIAL=""
-TARGET=""
+MATERIAL_RAW=""
+TARGET_RAW=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --material) MATERIAL="$2"; shift 2;;
-    --target) TARGET="$2"; shift 2;;
+    --material) MATERIAL_RAW="$2"; shift 2;;
+    --target) TARGET_RAW="$2"; shift 2;;
     *) echo "unknown arg: $1" >&2; exit 2;;
   esac
 done
-[[ -n "$MATERIAL" && -n "$TARGET" ]] || { echo "usage: $0 --material DIR --target DIR" >&2; exit 2; }
-MATERIAL="$(realpath "$MATERIAL")"; TARGET="$(realpath -m "$TARGET")"
+[[ -n "$MATERIAL_RAW" && -n "$TARGET_RAW" ]] || { echo "usage: $0 --material DIR --target DIR" >&2; exit 2; }
+
+# W16-AUDIT-14/06: inspect the ORIGINAL target and every parent component
+# before realpath -m removes a symlink. Dangling symlinks are rejected too.
+assert_lexically_safe_path() {
+  local raw="$1" label="$2" p cur part
+  [[ "$raw" == /* ]] && p="$raw" || p="$PWD/$raw"
+  IFS='/' read -r -a parts <<< "$p"
+  cur=""
+  for part in "${parts[@]}"; do
+    [[ -z "$part" || "$part" == "." ]] && continue
+    if [[ "$part" == ".." ]]; then
+      echo "refusing parent traversal in $label: $raw" >&2
+      exit 2
+    fi
+    cur="$cur/$part"
+    if [[ -L "$cur" ]]; then
+      echo "refusing symlink component in original $label path: $cur" >&2
+      exit 2
+    fi
+  done
+}
+assert_lexically_safe_path "$TARGET_RAW" TARGET
+assert_lexically_safe_path "$MATERIAL_RAW" MATERIAL
+MATERIAL="$(realpath "$MATERIAL_RAW")"; TARGET="$(realpath -m "$TARGET_RAW")"
 REPO_ROOT="$(realpath "$SCRIPTS/../..")"
 
 # W16-AUDIT-14 / W16-IA-004 / W16-IA-005: reject unsafe target relationships

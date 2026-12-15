@@ -133,3 +133,7 @@ Reusable instructions for Arena-based work and sandbox capability setup live in 
 ## Prototype Lab
 
 Для сохраняемых экспериментальных макетов, сравнений Arena, независимых UI-эталонов и передачи проверенных решений в Product существует [Prototype Lab](references/PROTOTYPE_LAB.md). Прототипы не заменяют Product source/CI/deploy и не ведут вторую активную матрицу.
+
+- [Arena W20 Real-Agent Command Validation (2026-12-15)](verification/arena-w20-real-agent-validation-2026-12-15/REPORT.md) — additive W19 causal correction, a minimal real-agent A/B protocol with completed work/time/commands/credits, and narrow W18 safety/false-certification fixes; `12.5×` remains policy replay only. Evidence: [`manifest.json`](verification/arena-w20-real-agent-validation-2026-12-15/manifest.json).
+
+**W20 correction:** W19 is preliminary research, not empirical real-agent efficiency; exact-head CI is a delivery gate, not a whole-mission stop. See the W20 report above.

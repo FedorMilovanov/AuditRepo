@@ -123,3 +123,13 @@ This is dated research inside the existing AuditRepo mission, not project accept
 | Attribute a duration difference without guessing a model | factor ranking + owner observation boundary | [`factor-analysis.json`](../arena-w19-autonomous-turn-duration-2026-12-15/results/factor-analysis.json), [`owner-observations.json`](../arena-w19-autonomous-turn-duration-2026-12-15/results/owner-observations.json) | check that model/config/orchestrator stay `NOT_TESTED` and no CORE edit was made | [`negative-controls.json`](../arena-w19-autonomous-turn-duration-2026-12-15/results/negative-controls.json) | no server telemetry, no named-model A/B |
 
 No row becomes a backlog item, PR or product claim without a project-named verifier at an exact source SHA. `PARTIAL`, `NOT_TESTED` and external-gate `PENDING` gaps remain explicit.
+
+## W20 real-agent validation routing — empirical status before efficiency claims
+
+This is a dated correction and one finite protocol, not project acceptance or a new backlog contour.
+
+| Future task | Needed capability / exact source | Ready working recipe | Task-specific verification | Dated research artifact | Remaining limit |
+|---|---|---|---|---|---|
+| Measure the short command on real agents | 12-unit frozen task, control/command arms | [`PROTOCOL.md`](../arena-w20-real-agent-validation-2026-12-15/PROTOCOL.md), [`task.json`](../arena-w20-real-agent-validation-2026-12-15/task.json) | validate completed work, wall time, commands and credits; minimum two agents per arm | [`real-agent-status.json`](../arena-w20-real-agent-validation-2026-12-15/results/real-agent-status.json) | status `PENDING`; `12.5×` is policy replay only |
+| Correct an overclaimed W19 cause | independent review comment `7738864186` | [`W19 REPORT.md §8`](../arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md), Guide §19 | keep causal attribution `NOT_TESTED`; preserve historical receipts | [`w19-causality-correction.json`](../arena-w20-real-agent-validation-2026-12-15/results/w19-causality-correction.json) | no live-agent telemetry or model ranking |
+| Close a reproducible W18 blocker | exact HEAD and negative control | [`W20 REPORT.md`](../arena-w20-real-agent-validation-2026-12-15/REPORT.md), [`findings-map-addendum.json`](../arena-w20-real-agent-validation-2026-12-15/results/findings-map-addendum.json) | run the matching W20 control; preserve historical receipts | [`code-controls.json`](../arena-w20-real-agent-validation-2026-12-15/results/code-controls.json) | independent W18 acceptance and merge remain external |
