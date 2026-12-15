@@ -9,7 +9,6 @@ It writes one compact receipt and deletes the temporary prefix.
 from __future__ import annotations
 
 import argparse
-import atexit
 import hashlib
 import json
 import os
@@ -18,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -26,8 +26,29 @@ PKG = Path(__file__).resolve().parents[1]
 PKG_REL = PKG.relative_to(ROOT).as_posix()
 RESULTS = PKG / "results"
 LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
-# W20C: keep the reserved descriptor open until the receipt is written.
+# W20E: one live owner per reservation. No atexit callback owns a numeric fd.
 _RESERVED_FDS: dict[str, int] = {}
+_RESERVATIONS: dict[str, "_Reservation"] = {}
+_O_NOFOLLOW = getattr(os, "O_NOFOLLOW", 0)
+_O_DIRECTORY = getattr(os, "O_DIRECTORY", 0)
+
+
+@dataclass
+class _Reservation:
+    """Own an unnamed temporary file until the receipt is handed off."""
+
+    fileobj: object
+    fd: int
+    owned: bool = True
+
+    def close_once(self) -> None:
+        if not self.owned:
+            return
+        self.owned = False
+        try:
+            self.fileobj.close()
+        except OSError:
+            pass
 
 
 def local_links(tree: Path, source_rel: str) -> dict:
@@ -74,8 +95,38 @@ def assert_no_symlink_chain(path: Path) -> None:
             raise SystemExit(f"refusing symlink component in output path: {component}")
 
 
+def open_pinned_parent(out: Path) -> int:
+    """Pin every parent component with O_DIRECTORY|O_NOFOLLOW."""
+    if not _O_NOFOLLOW or not _O_DIRECTORY:
+        raise SystemExit("pinned parent directories require O_NOFOLLOW and O_DIRECTORY")
+    flags = os.O_RDONLY | _O_DIRECTORY | _O_NOFOLLOW
+    parts = out.parent.parts
+    fd = os.open(parts[0], flags)
+    try:
+        for part in parts[1:]:
+            next_fd = os.open(part, flags, dir_fd=fd)
+            os.close(fd)
+            fd = next_fd
+        return fd
+    except Exception:
+        try:
+            os.close(fd)
+        except OSError:
+            pass
+        raise
+
+
+def write_all(fd: int, data: bytes) -> None:
+    view = memoryview(data)
+    while view:
+        written = os.write(fd, view)
+        if written <= 0:
+            raise OSError(f"short write to receipt descriptor: {written}")
+        view = view[written:]
+
+
 def reserve_output(explicit: str | None = None) -> Path:
-    """W16-AUDIT-03/W20C: reserve one run-owned output and keep its descriptor."""
+    """W20E: reserve an unnamed temporary descriptor, not a pathname artifact."""
     if explicit:
         out = lexical_abs(explicit)
     else:
@@ -94,59 +145,66 @@ def reserve_output(explicit: str | None = None) -> Path:
         raise SystemExit(f"refusing to overwrite tracked historical evidence: {resolved}")
     if os.path.lexists(out):
         raise SystemExit(f"refusing to overwrite existing output: {out}")
+    if str(out) in _RESERVATIONS:
+        raise SystemExit(f"output is already reserved by this process: {out}")
     out.parent.mkdir(parents=True, exist_ok=True)
-    fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    fileobj = tempfile.TemporaryFile(mode="w+b", prefix="arena-w16-receipt-")
+    fd = fileobj.fileno()
+    reservation = _Reservation(fileobj=fileobj, fd=fd)
+    _RESERVATIONS[str(out)] = reservation
+    # Compatibility read-only view for external probes; never owns a callback.
     _RESERVED_FDS[str(out)] = fd
-
-    def cleanup(p=out, descriptor=fd):
-        """W20D: remove only this run's unchanged, still-open reserved object."""
-        try:
-            fstat = os.fstat(descriptor)
-            lstat = os.lstat(p)
-            same_object = (
-                not p.is_symlink()
-                and fstat.st_dev == lstat.st_dev
-                and fstat.st_ino == lstat.st_ino
-                and fstat.st_size == 0
-                and lstat.st_size == 0
-            )
-            if same_object:
-                p.unlink(missing_ok=True)
-        except OSError:
-            # Descriptor already closed after a successful write, path was
-            # replaced/removed, or identity could not be proven: do not delete.
-            pass
-        finally:
-            try:
-                os.close(descriptor)
-            except OSError:
-                pass
-        return None
-
-    atexit.register(cleanup)
     return out
 
 
 def write_receipt_safely(receipt: dict, out: Path) -> Path:
-    """Write through the reserved descriptor after verifying object identity."""
+    """W20E: transfer ownership exactly once and create the receipt atomically."""
     key = str(out)
-    fd = _RESERVED_FDS.pop(key, None)
-    if fd is None:
-        raise SystemExit(f"no reserved descriptor for output: {out}")
+    reservation = _RESERVATIONS.pop(key, None)
+    _RESERVED_FDS.pop(key, None)
+    if reservation is None or not reservation.owned:
+        raise SystemExit(f"no live reserved descriptor for output: {out}")
+    parent_fd = None
+    dest_fd = None
     try:
-        if out.is_symlink() or not out.is_file():
-            raise SystemExit(f"reserved output was replaced or is not a regular file: {out}")
-        fstat, lstat = os.fstat(fd), os.lstat(out)
-        if fstat.st_dev != lstat.st_dev or fstat.st_ino != lstat.st_ino:
-            raise SystemExit(f"reserved output object identity changed: {out}")
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            f.write(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n")
+        data = (json.dumps(receipt, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        reservation.fileobj.write(data)
+        reservation.fileobj.flush()
+        reservation.fileobj.seek(0)
+        assert_no_symlink_chain(out.parent)
+        parent_fd = open_pinned_parent(out)
+        parent_stat = os.fstat(parent_fd)
+        path_parent_stat = os.lstat(out.parent)
+        if (parent_stat.st_dev, parent_stat.st_ino) != (path_parent_stat.st_dev, path_parent_stat.st_ino):
+            raise SystemExit(f"output parent identity changed: {out.parent}")
+        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | _O_NOFOLLOW
+        dest_fd = os.open(out.name, flags, 0o600, dir_fd=parent_fd)
+        while True:
+            chunk = reservation.fileobj.read(65536)
+            if not chunk:
+                break
+            write_all(dest_fd, chunk)
+        written_stat = os.fstat(dest_fd)
+        path_stat = os.lstat(out)
+        if (written_stat.st_dev, written_stat.st_ino) != (path_stat.st_dev, path_stat.st_ino):
+            raise SystemExit(f"reserved output object identity changed after write: {out}")
+    except OSError as exc:
+        # Never unlink by pathname: a partial or replaced object is preserved.
+        raise SystemExit(f"could not create receipt safely: {exc}") from exc
     except Exception:
-        try:
-            os.close(fd)
-        except OSError:
-            pass
         raise
+    finally:
+        if dest_fd is not None:
+            try:
+                os.close(dest_fd)
+            except OSError:
+                pass
+        if parent_fd is not None:
+            try:
+                os.close(parent_fd)
+            except OSError:
+                pass
+        reservation.close_once()
     return out
 
 

@@ -62,3 +62,9 @@ git apply --check verification/arena-w20d-cleanup-identity-2026-12-15/W20D_CHANG
 ```
 
 Final machine-readable summary: [`check-summary.json`](results/check-summary.json), [`manifest.json`](manifest.json). No merge or product acceptance claim is made.
+
+## W20E dated correction — W20D cleanup design superseded
+
+Independent controls `7747957161` and `7748043186` showed that even W20D's `fstat`/`lstat`-guarded pathname cleanup had a post-check unlink TOCTOU in a writable shared parent, and that the `atexit` callback still closed a numeric fd after `write_receipt_safely()` had transferred/closed it. W20E therefore supersedes the W20D design: no pathname reservation artifact, no `atexit` callback, one live descriptor owner, atomic `O_EXCL|O_NOFOLLOW` creation in a pinned parent, and no pathname unlink. The active [`scripts/test_cleanup_identity.py`](scripts/test_cleanup_identity.py) received an additive W20E correction and still passes six controls; two new fd-reuse controls live in W20E. `run_all.py`, `W20D_CHANGES.patch`, `manifest.json` and all `results/*.json` in this package remain historical artifacts and are not rerun or rewritten. The active entrypoint is [W20E `run_all.py`](../arena-w20e-descriptor-ownership-2026-12-15/run_all.py).
+
+The statement above that real bwrap/browser E2E remains `NOT_TESTED` is also corrected for one narrow result: independent control `7749037021` gives a real external bubblewrap 9/9 PASS (`VERIFIED_SESSION_SPECIFIC`) on exact W20D HEAD. It is not a browser launch, WebKit internal sandbox or full browser acceptance; WebKit point 05 remains `PARTIAL`, point 08 `PENDING`. See [W20E REPORT.md](../arena-w20e-descriptor-ownership-2026-12-15/REPORT.md).
