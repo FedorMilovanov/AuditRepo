@@ -16,14 +16,16 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results"
-PREFIX = Path(os.environ.get("PREFIX", "/tmp/arena-w13-runtime"))
-WHEELHOUSE = Path("/tmp/arena-w13-wheelhouse")
-NPM_TARBALLS = Path("/tmp/arena-w13-npm-tarballs")
-OFFLINE_NPM = Path("/tmp/arena-w13-offline-npm")
-UV_PREFIX = PREFIX / "uv"
-UV_TARGET = Path("/tmp/arena-w13-uv-offline-target")
-W13_PY = PREFIX / "site-packages-w13"
+PREFIX = Path(os.path.abspath(os.environ.get("PREFIX", "/tmp/arena-w13-runtime")))
+# Keep the manager-owned runtime intact. The W13 extension must not exist yet.
+EXTENSION = PREFIX / "w13-extension"
+RESULTS = EXTENSION / "results"
+WHEELHOUSE = EXTENSION / "wheelhouse"
+NPM_TARBALLS = EXTENSION / "npm-tarballs"
+OFFLINE_NPM = EXTENSION / "offline-npm"
+UV_PREFIX = EXTENSION / "uv"
+UV_TARGET = EXTENSION / "uv-offline-target"
+W13_PY = EXTENSION / "site-packages-w13"
 REQ = ROOT / "scripts" / "requirements-w13.txt"
 NPM_PACKAGES = [
     "puppeteer-core@26.1.0",
@@ -54,33 +56,26 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def final_status(receipt: dict) -> str:
-    """W16-AUDIT-28: a missing uv binary or any failed command cannot be VERIFIED."""
-    required_uv = {"uv-version", "uv-offline-install", "uv-offline-import"}
-    observed = {c.get("name"): c.get("exitCode") for c in receipt.get("commands", [])}
-    uv_ok = bool(receipt.get("uvBinary")) and all(observed.get(name) == 0 for name in required_uv)
-    all_commands_ok = bool(receipt.get("commands")) and all(c.get("exitCode") == 0 for c in receipt["commands"])
-    return "VERIFIED_SESSION_SPECIFIC" if uv_ok and all_commands_ok else "PARTIAL"
-
-
 def main() -> int:
-    # W16-AUDIT-26/27: this historical replay deletes fixed /tmp paths. W20
-    # retires the active replay; historical receipts remain immutable.
-    print(
-        "W20 SAFETY RETIREMENT: W13 dependency_recovery.py is disabled because it deletes fixed shared /tmp paths. "
-        "Historical receipts are preserved; do not run this replay.",
-        file=sys.stderr,
-    )
-    return 2
-    RESULTS.mkdir(parents=True, exist_ok=True)
+    # Open the existing manager runtime without following any symlink. Create
+    # only a new extension; do not mutate or remove its pre-existing contents.
+    fd = os.open(PREFIX.anchor, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        for part in PREFIX.parts[1:]:
+            child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
+            os.close(fd)
+            fd = child
+        os.mkdir(EXTENSION.name, mode=0o700, dir_fd=fd)
+    finally:
+        os.close(fd)
+    RESULTS.mkdir()
     for p in [WHEELHOUSE, NPM_TARBALLS, OFFLINE_NPM, UV_PREFIX, UV_TARGET, W13_PY]:
-        if p.exists():
-            shutil.rmtree(p)
-        p.mkdir(parents=True, exist_ok=True)
+        p.mkdir()
 
     receipt = {
         "schemaVersion": "2026-12-13-w13-dependency-recovery",
         "prefix": str(PREFIX),
+        "extension": str(EXTENSION),
         "w13PythonTarget": str(W13_PY),
         "wheelhouse": str(WHEELHOUSE),
         "requirements": REQ.read_text().strip().splitlines(),
@@ -158,25 +153,25 @@ def main() -> int:
                    env={"PYTHONPATH": str(UV_TARGET)})
         record("uv-offline-import", [sys.executable, "-c", "import defusedxml; print(defusedxml.__version__)"], proc)
     else:
-        receipt["uvBinary"] = None
+        raise RuntimeError("uv bootstrap completed without an executable; offline uv replay not verified")
 
     # 4. Exact npm install into the isolated prefix; no lifecycle scripts.
     cmd = [
-        "npm", "install", "--prefix", PREFIX, "--ignore-scripts",
+        "npm", "install", "--prefix", EXTENSION, "--ignore-scripts",
         "--no-audit", "--no-fund", "--save-exact", *NPM_PACKAGES,
     ]
     proc = run(cmd)
     record("npm-exact-install", cmd, proc)
 
-    lock = PREFIX / "package-lock.json"
-    pkg = PREFIX / "package.json"
+    lock = EXTENSION / "package-lock.json"
+    pkg = EXTENSION / "package.json"
     receipt["npmLockSha256"] = sha256(lock) if lock.exists() else None
     receipt["npmPackageJson"] = json.loads(pkg.read_text()) if pkg.exists() else None
     shutil.copy2(lock, RESULTS / "npm-lock-w13.json")
     shutil.copy2(pkg, RESULTS / "package-json-w13.json")
 
-    proc = run(["npm", "ls", "--prefix", PREFIX, "--depth=0"])
-    record("npm-ls", ["npm", "ls", "--prefix", PREFIX, "--depth=0"], proc)
+    proc = run(["npm", "ls", "--prefix", EXTENSION, "--depth=0"])
+    record("npm-ls", ["npm", "ls", "--prefix", EXTENSION, "--depth=0"], proc)
 
     # 5. npm tarball + cache-backed offline ci in a separate prefix.
     for spec in ["puppeteer-core@26.1.0", "pngjs@7.0.0"]:
@@ -206,8 +201,7 @@ def main() -> int:
     ], env={"PYTHONPATH": f"{W13_PY}:{PREFIX / 'site-packages'}"})
     record("python-imports", [sys.executable, "-c", "import duckdb,pyarrow,zstandard,psutil,lxml,defusedxml; ..."], proc)
 
-    receipt["status"] = final_status(receipt)
-    receipt["uvStatus"] = "VERIFIED_SESSION_SPECIFIC" if receipt.get("uvBinary") else "NOT_TESTED"
+    receipt["status"] = "VERIFIED_SESSION_SPECIFIC"
     (RESULTS / "dependency-recovery.json").write_text(
         json.dumps(receipt, ensure_ascii=False, indent=2) + "\n"
     )

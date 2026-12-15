@@ -8,6 +8,7 @@ It writes one compact receipt and deletes the temporary prefix.
 """
 from __future__ import annotations
 
+import argparse
 import atexit
 import hashlib
 import json
@@ -25,6 +26,8 @@ PKG = Path(__file__).resolve().parents[1]
 PKG_REL = PKG.relative_to(ROOT).as_posix()
 RESULTS = PKG / "results"
 LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+# W20C: keep the reserved descriptor open until the receipt is written.
+_RESERVED_FDS: dict[str, int] = {}
 
 
 def local_links(tree: Path, source_rel: str) -> dict:
@@ -72,7 +75,7 @@ def assert_no_symlink_chain(path: Path) -> None:
 
 
 def reserve_output(explicit: str | None = None) -> Path:
-    """W16-AUDIT-03: reserve one run-owned output outside tracked receipts."""
+    """W16-AUDIT-03/W20C: reserve one run-owned output and keep its descriptor."""
     if explicit:
         out = lexical_abs(explicit)
     else:
@@ -93,16 +96,41 @@ def reserve_output(explicit: str | None = None) -> Path:
         raise SystemExit(f"refusing to overwrite existing output: {out}")
     out.parent.mkdir(parents=True, exist_ok=True)
     fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    os.close(fd)
-    atexit.register(lambda p=out: p.unlink(missing_ok=True) if p.is_file() and p.stat().st_size == 0 else None)
+    _RESERVED_FDS[str(out)] = fd
+
+    def cleanup(p=out, descriptor=fd):
+        try:
+            os.close(descriptor)
+        except OSError:
+            pass
+        if p.is_file() and not p.is_symlink() and p.stat().st_size == 0:
+            p.unlink(missing_ok=True)
+        return None
+
+    atexit.register(cleanup)
     return out
 
 
 def write_receipt_safely(receipt: dict, out: Path) -> Path:
-    """Write only into the path reserved by this run, including PARTIAL receipts."""
-    if not out.is_file():
-        raise SystemExit(f"reserved output missing: {out}")
-    out.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    """Write through the reserved descriptor after verifying object identity."""
+    key = str(out)
+    fd = _RESERVED_FDS.pop(key, None)
+    if fd is None:
+        raise SystemExit(f"no reserved descriptor for output: {out}")
+    try:
+        if out.is_symlink() or not out.is_file():
+            raise SystemExit(f"reserved output was replaced or is not a regular file: {out}")
+        fstat, lstat = os.fstat(fd), os.lstat(out)
+        if fstat.st_dev != lstat.st_dev or fstat.st_ino != lstat.st_ino:
+            raise SystemExit(f"reserved output object identity changed: {out}")
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n")
+    except Exception:
+        try:
+            os.close(fd)
+        except OSError:
+            pass
+        raise
     return out
 
 
@@ -117,12 +145,16 @@ def run(args, cwd: Path, env=None, timeout: int = 900) -> dict:
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description="W16 cold-start replay with an exclusive run-owned receipt")
+    ap.add_argument("--out", help="new receipt path outside the checkout; overrides ARENA_W16_COLD_START_OUT")
+    ns = ap.parse_args()
+    explicit_out = ns.out or os.environ.get("ARENA_W16_COLD_START_OUT")
     unstaged = subprocess.run(
         ["git", "-C", str(ROOT), "diff", "--quiet"], capture_output=True
     ).returncode
     if unstaged != 0:
         raise SystemExit("stage all W16 changes before cold-start replay; unstaged diff present")
-    out = reserve_output(os.environ.get("ARENA_W16_COLD_START_OUT"))
+    out = reserve_output(explicit_out)
     tree_sha = subprocess.check_output(
         ["git", "-C", str(ROOT), "write-tree"], text=True
     ).strip()

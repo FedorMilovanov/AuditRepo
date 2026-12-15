@@ -119,3 +119,11 @@ The W16 cold-start receipt used a staged-tree object that was not reachable from
 ## W20B dated correction — cold-start output contract (2026-12-15)
 
 The reproduction command in §9 remains historical evidence, but the active checker no longer writes into tracked W16 `results/`. `scripts/check_cold_start.py` now reserves one run-owned receipt by default under `/tmp/arena-w16-cold-start-receipts-*` (or `ARENA_W16_RECEIPT_DIR`), accepts an explicit private path through `ARENA_W16_COLD_START_OUT`, refuses symlink/`..`/existing paths and tracked `results/` without `ARENA_ALLOW_HISTORICAL_WRITE=1`, and writes `PARTIAL` receipts only to the reserved output. Historical receipt SHA-256 `6b344e64d42dd84a58f805929d7071fa0847c93851dea542991adb35ad7f5d92` is preserved. Narrow controls and remaining limits: [`w16-audit-03-correction.json`](../arena-w20b-late-comments-2026-12-15/results/w16-audit-03-correction.json) and [`W20B REPORT.md`](../arena-w20b-late-comments-2026-12-15/REPORT.md). Full OCR replay and independent W16-AUDIT-03 acceptance were not rerun.
+
+## W20C dated correction — CLI output path (2026-12-15)
+
+`scripts/check_cold_start.py` now accepts `--out <new path outside checkout>` in addition to `ARENA_W16_COLD_START_OUT`. The CLI value takes precedence; both paths are lexically checked, reserved with `O_EXCL`, and tracked `results/` is refused by default. The historical W16 receipt remains byte-identical. This is an additive interface correction, not a full OCR replay or independent W16-AUDIT-03 acceptance. See [`W20C REPORT.md`](../arena-w20c-serialized-integration-2026-12-15/REPORT.md).
+
+### W20C descriptor-binding amendment
+
+Independent control `7743347221` showed that `reserve_output()` closed the exclusive descriptor and `write_receipt_safely()` later reopened the path, permitting replacement or symlink redirection. W20C now keeps the reserved descriptor open, verifies `fstat`/`lstat` device+inode identity without following symlinks, writes through that descriptor and refuses a replaced path. The positive and replacement negative controls are recorded in W20C.

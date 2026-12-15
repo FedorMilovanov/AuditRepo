@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import subprocess
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -90,7 +91,11 @@ def load(rel: str):
 
 
 def write_receipt(name: str, data: dict) -> None:
+    """W20C: never overwrite a published receipt by default."""
     base = os.environ.get("ARENA_W20B_RECEIPT_DIR")
-    out_dir = Path(base) if base else RESULTS
+    out_dir = Path(base) if base else Path(tempfile.mkdtemp(prefix="arena-w20b-receipts-"))
     out_dir.mkdir(parents=True, exist_ok=True)
+    resolved = out_dir.resolve()
+    if resolved.is_relative_to(ROOT.resolve()) and os.environ.get("ARENA_ALLOW_HISTORICAL_WRITE") != "1":
+        raise SystemExit(f"refusing to overwrite tracked historical evidence without explicit allowance: {resolved}")
     (out_dir / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

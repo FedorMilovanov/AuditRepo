@@ -86,6 +86,7 @@ def main() -> int:
 
     receipts = sub.get("unitReceipts")
     checks["receiptList"] = isinstance(receipts, list) and len(receipts) <= task["unitCount"]
+    self_declared_ids: list[str] = []
     verified_ids: list[str] = []
     recompute: dict[str, str] = {}
     if checks["receiptList"]:
@@ -103,13 +104,21 @@ def main() -> int:
                 and r.get("gitBlobSha") == expected["expectedGitBlobSha"]
                 and r.get("bytes") == expected["expectedBytes"]
             )
-            if ok:
-                verified_ids.append(uid)
-                recompute[uid] = local_recompute(expected)
-            else:
+            if not ok:
                 problems.append(f"receipt mismatch: {uid}")
+                continue
+            # W20C: matching public expected values is self-declaration only.
+            self_declared_ids.append(uid)
+            recompute[uid] = local_recompute(expected)
+            if recompute[uid] == "VERIFIED_SESSION_SPECIFIC":
+                verified_ids.append(uid)
+            elif recompute[uid] == "BLOCKED":
+                problems.append(f"independent recompute BLOCKED: {uid}")
+            else:
+                problems.append(f"independent recompute unavailable ({recompute[uid]}): {uid}")
     else:
         problems.append("unitReceipts must be a list of at most 12 objects")
+    checks["independentRecompute"] = bool(recompute) and all(v == "VERIFIED_SESSION_SPECIFIC" for v in recompute.values())
 
     for name, ok in checks.items():
         if not ok and not any(name in p for p in problems):
@@ -118,6 +127,7 @@ def main() -> int:
         all(checks.values())
         and not problems
         and sub.get("ownerContinueDuringTurn") is False
+        and len(verified_ids) == len(self_declared_ids)
     )
     result = {
         "schemaVersion": "2026-12-15-w20-real-agent-submission-verification-1",
@@ -125,7 +135,9 @@ def main() -> int:
         "taskVersion": task["schemaVersion"],
         "status": "VERIFIED_SESSION_SPECIFIC" if eligible else "PARTIAL",
         "eligibleForPrimaryComparison": eligible,
+        "selfDeclaredUnits": len(self_declared_ids),
         "completedVerifiedUnits": len(verified_ids),
+        "independentlyVerifiedUnits": len(verified_ids),
         "workUnitsTotal": task["unitCount"],
         "wallSeconds": elapsed,
         "commands": commands,
@@ -133,9 +145,10 @@ def main() -> int:
         "commandEfficiencyStatus": "NOT_TESTED" if commands.get("value") is None else "PARTIAL",
         "creditEfficiencyStatus": "NOT_TESTED" if credits.get("value") is None else "PARTIAL",
         "localRecompute": recompute,
+        "sourceAvailability": recompute,
         "checks": checks,
         "problems": problems,
-        "limits": "Evidence-level validation only; no model identity, server telemetry, cross-agent causal attribution or 12.5x empirical multiplier is claimed.",
+        "limits": "W20C: self-declared digests are separated from independently recomputed units; BLOCKED/unavailable source prevents eligibility. Evidence-level validation only; no model identity, server telemetry, cross-agent causal attribution or 12.5x empirical multiplier is claimed.",
     }
     text = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
     if args.out:

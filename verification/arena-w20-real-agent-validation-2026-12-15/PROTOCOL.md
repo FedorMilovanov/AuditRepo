@@ -54,4 +54,6 @@ python3 verification/arena-w20-real-agent-validation-2026-12-15/scripts/validate
 
 Валидатор сверяет каждую рабочую единицу с `task.json`, проверяет временной интервал, честный статус кредитов/команд, отсутствие владельческого CONTINUE и допустимый `stopReason`. Он не проверяет внутреннюю телеметрию модели и не подтверждает личность агента.
 
+**W20C methodological correction:** совпадение self-declared digest с публичным `task.json` больше не считается независимо подтверждённой работой. `validate_real_agent_submission.py` отдельно ведёт `selfDeclaredUnits` и `independentlyVerifiedUnits`, учитывает `localRecompute`/`sourceAvailability`, а `BLOCKED`, `PARTIAL` или `NOT_TESTED` локальной пересборки исключают единицу из `completedVerifiedUnits` и `eligibleForPrimaryComparison`.
+
 Результаты складываются аддитивно в `results/real-agent-status.json` только после проверки. До минимума 2 агентов на плечо статус остаётся `PENDING`; вывод формулируется описательно, без переноса policy replay на живых агентов. Ожидание CI поставки #762 является gate отдельной поставки, а не остановкой всей миссии.

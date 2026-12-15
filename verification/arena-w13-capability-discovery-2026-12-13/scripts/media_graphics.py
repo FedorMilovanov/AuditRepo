@@ -16,14 +16,14 @@ PREFIX = Path(os.environ.get("PREFIX", "/tmp/arena-w13-runtime"))
 WEBKIT_INSTALL = Path(os.environ.get("WEBKIT_INSTALL", "/home/user/arena-w13-webkit"))
 W13 = PREFIX / "site-packages-w13"
 OLD = PREFIX / "site-packages"
-# W16-AUDIT-26/27: W20 retired unsafe historical replay. The script deletes
-# fixed /tmp/arena-w13-smoke directories; fail closed before any side effect.
-if __name__ == "__main__":
-    sys.stderr.write(
-        "W20 SAFETY RETIREMENT: this W13 smoke script is disabled because it deletes fixed shared /tmp paths. "
-        "Historical receipts are preserved; do not run this replay.\n"
-    )
-    raise SystemExit(2)
+# W16-AUDIT-26/27: W20 retired unsafe historical replay. W20C makes the guard
+# unconditional so importing/instrumenting this module also fails closed before
+# any fixed /tmp path or destructive top-level side effect.
+sys.stderr.write(
+    "W20 SAFETY RETIREMENT: this W13 smoke script is disabled because it deletes fixed shared /tmp paths. "
+    "Historical receipts are preserved; do not run or import this replay.\n"
+)
+raise SystemExit(2)
 
 WORK = Path("/tmp/arena-w13-smoke/media")
 FFMPEG = PREFIX / "node_modules/@ffmpeg-installer/linux-x64/ffmpeg"

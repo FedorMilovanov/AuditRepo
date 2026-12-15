@@ -23,14 +23,14 @@ OLD = PREFIX / "site-packages"
 sys.path.insert(0, str(OLD))
 sys.path.insert(0, str(W13))
 
-# W16-AUDIT-26/27: W20 retired unsafe historical replay. The script deletes
-# fixed /tmp/arena-w13-smoke directories; fail closed before any side effect.
-if __name__ == "__main__":
-    sys.stderr.write(
-        "W20 SAFETY RETIREMENT: this W13 smoke script is disabled because it deletes fixed shared /tmp paths. "
-        "Historical receipts are preserved; do not run this replay.\n"
-    )
-    raise SystemExit(2)
+# W16-AUDIT-26/27: W20 retired unsafe historical replay. W20C makes the guard
+# unconditional so importing/instrumenting this module also fails closed before
+# any fixed /tmp path or destructive top-level side effect.
+sys.stderr.write(
+    "W20 SAFETY RETIREMENT: this W13 smoke script is disabled because it deletes fixed shared /tmp paths. "
+    "Historical receipts are preserved; do not run or import this replay.\n"
+)
+raise SystemExit(2)
 
 import psutil  # noqa: E402
 

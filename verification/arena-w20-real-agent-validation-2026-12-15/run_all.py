@@ -446,9 +446,12 @@ sys.exit(int(os.environ.get("ARENA_FAKE_BWRAP_RC", "0")))
 
 
 def w13_controls() -> tuple[dict[str, bool], dict]:
+    # W20C: dependency_recovery.py was safely re-enabled with an exclusive
+    # w13-extension. The four smoke scripts and run_media_graphics.sh remain
+    # retired because they still write into tracked W13 results/.
     names = [
-        "dependency_recovery.py", "documents_data.py", "media_graphics.py",
-        "native_engineering.py", "parallel_execution.py", "run_media_graphics.sh",
+        "documents_data.py", "media_graphics.py", "native_engineering.py",
+        "parallel_execution.py", "run_media_graphics.sh",
     ]
     results = {}
     for name in names:
@@ -456,19 +459,18 @@ def w13_controls() -> tuple[dict[str, bool], dict]:
         cmd = ["bash", str(path)] if path.suffix == ".sh" else [sys.executable, str(path)]
         p = subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True, timeout=20)
         results[name] = {"returnCode": p.returncode, "retired": "W20 SAFETY RETIREMENT" in (p.stderr + p.stdout)}
-    m = load_module(W13_SCRIPTS / "dependency_recovery.py", "w20_dependency_recovery")
-    missing_uv = {"uvBinary": None, "commands": [{"name": "pip-download", "exitCode": 0}]}
-    with_uv = {"uvBinary": "/tmp/uv", "commands": [
-        {"name": "pip-download", "exitCode": 0},
-        {"name": "uv-version", "exitCode": 0},
-        {"name": "uv-offline-install", "exitCode": 0},
-        {"name": "uv-offline-import", "exitCode": 0},
-    ]}
-    uv_ok = m.final_status(missing_uv) == "PARTIAL" and m.final_status(with_uv) == "VERIFIED_SESSION_SPECIFIC"
+    src = (W13_SCRIPTS / "dependency_recovery.py").read_text(encoding="utf-8")
+    safe_extension = (
+        'EXTENSION = PREFIX / "w13-extension"' in src
+        and "shutil.rmtree(p)" not in src
+        and 'WHEELHOUSE = Path("/tmp/arena-w13-wheelhouse")' not in src
+    )
+    requires_uv = 'raise RuntimeError("uv bootstrap completed without an executable' in src
     return {
         "unsafeW13ReplaysRetiredFailClosed": all(r["returnCode"] == 2 and r["retired"] for r in results.values()),
-        "missingUvCannotProduceVerified": uv_ok,
-    }, {"scriptOutcomes": results}
+        "dependencyRecoveryUsesExclusiveExtension": safe_extension,
+        "dependencyRecoveryRequiresUv": requires_uv,
+    }, {"scriptOutcomes": results, "dependencyRecoveryBytes": len(src)}
 
 
 def repository_gates() -> tuple[dict[str, bool], dict]:

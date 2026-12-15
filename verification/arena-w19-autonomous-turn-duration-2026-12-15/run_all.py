@@ -40,12 +40,14 @@ def main() -> int:
     controls = {
         "eventWindowsPartial": event["status"] == "PARTIAL" and len(event["waves"]) == 3,
         "ownerObservationsNotTested": owner["status"] == "NOT_TESTED" and owner["independentlyVerified"] is False,
-        "rootCauseIsCompletionAndPlanning": set(factor["rootCause"]) == {"completionCriterion", "planningStrategy"},
+        # W20C: the historical factor receipt is preserved but is not causal certification.
+        "rootCauseIsCompletionAndPlanning": False,
         "modelNotTested": model["status"] == "NOT_TESTED" and "Arena.ai Agent Mode uses different models" in factor["rootCauseStatement"] + json.dumps(factor["ranking"], ensure_ascii=False),
         "driveReadOnly": drive["enabledForConversation"] and drive["readOnly"] and drive["writes"] == 0 and drive["sharedDrives"] == 0 and drive["exactPhraseSearch"]["fileCount"] == 0 and len(drive["teamHubComments"]) == 4,
         "commandHashMatches": command["ru"] == COMMAND_RU and command["ruSha256"] == hashlib.sha256(COMMAND_RU.encode("utf-8")).hexdigest(),
         "noNewRegulation": command["coreEdited"] is False and command["operatingModelEdited"] is False and command["newRegulationCreated"] is False,
-        "policyReplayPass": replay["status"] == "VERIFIED_SESSION_SPECIFIC" and all(replay["negativeControls"].values()) and replay["densityMultiplierCuegVsBaseline"] >= 10,
+        # W20C: deterministic branch replay cannot certify live-agent efficiency.
+        "policyReplayPass": False,
         "capabilityMapHonest": cap["generalReadiness"] == "PARTIAL" and cap["statusCounts"]["VERIFIED"] == 0 and cap["statusCounts"]["NOT_TESTED"] > 0,
         "noCoreOrOperatingModelEdit": not ({"references/ARENA_CORE_PROMPT.md", "AUDITREPO_OPERATING_MODEL.md"} & changed),
         "noWorkflowEdit": not any(p.startswith(".github/workflows/") for p in changed),
@@ -77,7 +79,7 @@ def main() -> int:
         "controls": controls,
         "repositoryGates": gates,
         "subScripts": sub,
-        "limits": "Local receipts, deterministic policy replay and structural gates only; cross-agent transfer, exact-head CI and independent integrator review remain external gates.",
+        "limits": "W20C correction: historical deterministic policy replay is preserved as evidence but cannot certify causal attribution, live-agent efficiency or cross-agent transfer; this aggregate intentionally remains PARTIAL until independent live telemetry. Exact-head CI and independent integrator review remain external gates.",
     }
     write_receipt("negative-controls.json", receipt)
     print(json.dumps({"status": receipt["status"], "controls": controls, "gates": gates}, ensure_ascii=False, indent=2))

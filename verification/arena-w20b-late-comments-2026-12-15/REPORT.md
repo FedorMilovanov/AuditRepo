@@ -37,3 +37,7 @@ git apply --check verification/arena-w20b-late-comments-2026-12-15/W20B_CHANGES.
 ```
 
 Итоговые файлы: [`manifest.json`](manifest.json), самоисключённый [`W20B_CHANGES.patch`](W20B_CHANGES.patch), [`controls.json`](results/controls.json), [`check-summary.json`](results/check-summary.json), [`patch-verify.json`](results/patch-verify.json). Remote readback и exact-head CI после нового commit записываются отдельно; merge не производился.
+
+## 6. Dated correction — W20C supersedes W13 retirement claim (2026-12-15)
+
+W20B correctly recorded that W13 fixed-results writes remained behind W20 fail-closed retirement. W20C later integrated a serialized safe extension only for `dependency_recovery.py`; that one script is re-enabled with an exclusive `w13-extension` and no fixed-path deletion. The four W13 smoke scripts and `run_media_graphics.sh` remain retired. The W20B `assistant-handoff.json` remains correct as a historical receipt at W20B HEAD: the assistant WIP was not integrated at that time. W20C records the later serialized integration and exact new head; no historical W20B receipt was rewritten. See [`W20C REPORT.md`](../arena-w20c-serialized-integration-2026-12-15/REPORT.md).
