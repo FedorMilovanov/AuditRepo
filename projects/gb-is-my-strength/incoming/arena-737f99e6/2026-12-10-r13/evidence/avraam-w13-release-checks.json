@@ -1,0 +1,73 @@
+{
+  "wave": "r13",
+  "checkedAt": "2026-12-15T10:05:00Z",
+  "subject": "W15/W13 release «Путь Авраама» /karty/avraam/ — independent verification of ASTROLABE maps delivery",
+  "targets": {
+    "auditRepoPR": 759,
+    "auditRepoHead": "32005e310b2079ff372100c889a41a1e9b750af2",
+    "productPR": 2557,
+    "productHead": "488b13aeaffb94bdbd0b94160ba605591a80de35",
+    "evidenceJson": "projects/gb-is-my-strength/prototype/atlas-avraam/evidence.json @32005e31 (9579 B)",
+    "sourceW13": "cf112e05c9540b740de8c0f9484746fd721fa773 (AuditRepo commit: GB Atlas W13 manuscript readings)"
+  },
+  "integrity": {
+    "gb1440_png": {
+      "expected_sha256": "d43cbed2bfff2fbbf7fc5b486e5c1eed873cf35fec028b1e3698a1bf101c838e",
+      "actual_sha256": "d43cbed2bfff2fbbf7fc5b486e5c1eed873cf35fec028b1e3698a1bf101c838e",
+      "verdict": "MATCH"
+    },
+    "gb390_png": {
+      "expected_sha256": "78e1f2edaceceb624720a06ddcdb4bad905e22db433c9d58162a499e5aed4620",
+      "actual_sha256": "78e1f2edaceceb624720a06ddcdb4bad905e22db433c9d58162a499e5aed4620",
+      "verdict": "MATCH"
+    },
+    "map_engine_bundle": {
+      "file": "public/karty/avraam/atlas-w13/223ffd39d077438a-map-engine.js (1310509 B)",
+      "expected_sha256_from_integrity_json": "223ffd39d077438a02d7d6b711ecd49d7edbbf10ed706a256ba628b8fd24049f",
+      "actual_sha256": "223ffd39d077438a02d7d6b711ecd49d7edbbf10ed706a256ba628b8fd24049f",
+      "verdict": "MATCH"
+    }
+  },
+  "engineLineage": {
+    "canonical": "karty/_engine/map-engine.js",
+    "canonicalBlobMain": "213fe2b7d521e0b8df3ed5d3f4c8933be69b3a19",
+    "canonicalBlob2557": "213fe2b7d521e0b8df3ed5d3f4c8933be69b3a19",
+    "canonicalUntouched": true,
+    "canonicalVersion": "0.60.0 buildDate 2026-09-15",
+    "editionBundleVersion": "0.61.0 buildDate 2026-12-05",
+    "sharedVersionHistoryTokens": ["v0.2", "v0.25", "v0.3", "v0.53"],
+    "divergence": "edition bundle is a BUILT MapEngine variant with ASTRO modifications, pinned as static asset; canonical source is 0.61-снапшот-дивергент",
+    "documentedIn": "docs/atlas/avraam-release.md @488b13ae line 9: «Веб-редакция содержит собранный вариант MapEngine с изменениями ASTRO. Правки общего движка и route.json не попадают в него автоматически. При их изменении сверить и обновить экспорт»",
+    "pageLoad": "AvraamMap.astro:141 <script is:inline src=/karty/avraam/atlas-w13/223ffd39d077438a-map-engine.js onerror=window.atlasFailed(event)>; routeUrl + css also hash-pinned (:120, :148)",
+    "contractCoverage": "scripts/map-engine-version-sync-contract.mjs scans ONLY karty/_engine/map-engine.js + six hardcoded consumer pins; public/ edition snapshots are NOT in its inventory → edition drift is a manual obligation, no CI gate detects 0.60.0↔0.61.0 divergence",
+    "complianceNote": "Same engine lineage (shared version history, same naming discipline), documented snapshot, not a competing geo engine; owner/MAX to accept snapshot-frozen edition policy or require contract inventory extension"
+  },
+  "claimsFromEvidenceJson": {
+    "dossier": {"expected": 324, "actual": 324, "contrastMin": 11.378, "contrastInvalid": 0, "failures": 0, "verdict": "CONFIRMED"},
+    "baseline8Viewports": ["desktop-1920x1080", "desktop-1440x900", "desktop-1366x768", "tablet-1024x768", "mobile-430x932", "mobile-390x844", "mobile-360x800", "mobile-360x740"], "allFatalNull": true, "verdict": "CONFIRMED («восемь размеров карты» = 8 baseline viewports; 6 with screenshots)"},
+    "search": "chromium scope + overlay-order ×4 all success (schemaVersion 2)", "verdict": "CONFIRMED",
+    "publicationAudit": "PASS", "verdict": "CONFIRMED",
+    "staticProjectionWitness": 5, "scriptureReferences": 1389, "astroPages": 113, "assetsVerified": 33,
+    "externalPhotos": "38 opt-in references; test response for image decoding, NOT live verification (honest boundary, stated by author)",
+    "sharedFilesGuard": {"run": 48961074377, "prior": [2445, 2454], "pathsPresentInPR": ["src/components/karty/avraam/AvraamMap.astro", "scripts/avraam-reference-baseline.mjs", ".github/workflows/avraam-reference-baseline.yml"], "verdict": "CONFIRMED"}
+  },
+  "eyeball": {
+    "viewer": "agent direct (image tool)",
+    "frames": ["gb1440.png", "gb390.png"],
+    "gb1440": "museum-grade dark relief (Mapzen/USGS/NOAA/GEBCO attribution), gold serif title «Путь Авраама», 8-stage sidebar with verse refs (Быт 11:27–32 … 22–25), filter chips (Весь путь/Лех-леха/Линия Лота/Война царей/Аккада), museum miniature markers (Харран/Мари/Вавилон/Ур), compass rose, scale 200 km, full legend + Слои. Toolbar: Н·Графит, 8 этапов, Профиль, Вся карта, 22 досье, Музей, Начать путь.",
+    "gb390": "toolbar wraps to 2 rows, search full-width, chips horizontal-scroll, map markers readable (Дамаск…Кадеш), Слои + zoom cluster, 2-line legend. Compact, no overlap observed.",
+    "residual": "gb390 chips row clips «Аккада» mid-word (scroll pattern; affordance not visible in static frame)",
+    "verdict": "PASS — edition is museum-grade; owner-only final art acceptance"
+  },
+  "openItems": {
+    "theirs": ["Полный общий прогон и публикация не подтверждены (тело #759)", "graphite-after-2454.patch: overview section 8/8 after #2454; old-palette selector finds no labels in trial merge", "38 external photos: test-response only"],
+    "contractGap": "version-sync contract inventory does not cover public/karty/avraam/atlas-w13/ edition snapshot → propose integrator wording (kept in package, no matrix edit)"
+  },
+  "g09Status": {
+    "productPR": 2536,
+    "head": "8d09404dd0119806e7b0df6c3c035716f684048a",
+    "l0ToL2": "bounded fix implemented in isolated scratch 03a4b617 + exact 8d09404d (comment 12-15T09:32): canvas level from cluster context, SVG + minimap, Chromium keyboard witness 1440×900 + 390×844, patch retained as audit/patches/g09-preserve-detail-canvas.patch; NOT applied to PR ref (occupied by #2570 integration)",
+    "ownerArtPass": "still pending (owner one-art-pass directive 12-12T03:37; ART-DIRECTION A/B/C eyeball by ШТУРМАН delivered 12-12T05:31, receipt #757 ADDENDUM 5; final visual decision = MAX ATLAS/owner)",
+    "myR12Verdict": "unchanged — r12 second-witness report stands"
+  }
+}
