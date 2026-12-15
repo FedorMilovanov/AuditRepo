@@ -233,3 +233,83 @@ class AggregationTests(unittest.TestCase):
         for receipt in invalid:
             self.assertFalse(summary.receipt_checks(receipt, expected, 'schema', 'tree', 'head'))
         self.assertFalse(summary.receipt_checks(good, expected, 'schema', 'tree', None))
+
+class AdditionalIndependentControls(unittest.TestCase):
+    def test_smoke_requires_current_successful_commands_and_receipts(self):
+        import argparse
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d); prefix = root / 'prefix'; prefix.mkdir()
+            def execute(fail):
+                results, work = root / ('results-' + str(fail)), root / ('work-' + str(fail))
+                args = argparse.Namespace(prefix=str(prefix), results_dir=str(results), work=str(work))
+                def fake(command, **kwargs):
+                    output = pathlib.Path(command[command.index('--out') + 1])
+                    output.write_text(json.dumps({'status':'VERIFIED_SESSION_SPECIFIC'}))
+                    return {'exitCode': 1 if fail and output.name == 'node-stack.json' else 0}
+                with patch.object(manager, 'run', side_effect=fake):
+                    code = manager.cmd_smoke(args)
+                return code, json.loads((results / 'runtime-smoke.json').read_text())
+            code, good = execute(False)
+            self.assertEqual(code, 0); self.assertEqual(good['status'], 'VERIFIED_SESSION_SPECIFIC')
+            self.assertEqual(set(good['receiptStatuses']), manager.EXPECTED_SMOKE_RECEIPTS)
+            code, bad = execute(True)
+            self.assertEqual(code, 1); self.assertEqual(bad['status'], 'PARTIAL')
+            self.assertIn('node', bad['commandFailures'])
+
+    def test_uv_absence_cannot_report_verified(self):
+        from types import SimpleNamespace
+        module = load('recovery_uv', 'verification/arena-w13-capability-discovery-2026-12-13/scripts/dependency_recovery.py')
+        with tempfile.TemporaryDirectory() as d:
+            base = pathlib.Path(d); module.PREFIX = base
+            ext = module.EXTENSION = base / 'w13-extension'
+            module.RESULTS = ext / 'results'; module.WHEELHOUSE = ext / 'wheelhouse'
+            module.NPM_TARBALLS = ext / 'npm-tarballs'; module.OFFLINE_NPM = ext / 'offline-npm'
+            module.UV_PREFIX = ext / 'uv'; module.UV_TARGET = ext / 'uv-offline-target'; module.W13_PY = ext / 'site-packages-w13'
+            def fake(command, **kwargs):
+                if 'download' in command: (module.WHEELHOUSE / 'fixture.whl').write_bytes(b'fixture')
+                return SimpleNamespace(returncode=0, stdout='', stderr='')
+            with patch.object(module, 'run', side_effect=fake):
+                with self.assertRaisesRegex(RuntimeError, 'without an executable'): module.main()
+            self.assertFalse((module.RESULTS / 'dependency-recovery.json').exists())
+
+    def test_w19_equal_scripted_work_and_exclusive_output(self):
+        import subprocess
+        script = ROOT / 'verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/turn_policy_replay.py'
+        with tempfile.TemporaryDirectory() as d:
+            out = pathlib.Path(d) / 'result.json'
+            first = subprocess.run(['python3', str(script), '--out', str(out)], capture_output=True, text=True)
+            self.assertEqual(first.returncode, 0, first.stderr)
+            data = json.loads(out.read_text())
+            self.assertEqual(data['status'], 'PARTIAL'); self.assertTrue(data['equalWork'])
+            tasks = [run['tasks'] for arm in data['arms'].values() for run in arm['runs']]
+            self.assertTrue(all(task == tasks[0] for task in tasks))
+            self.assertTrue(all(run['agentToolCalls'] is None for arm in data['arms'].values() for run in arm['runs']))
+            self.assertNotIn('densityMultiplierCuegVsBaseline', data)
+            previous = out.read_bytes()
+            second = subprocess.run(['python3', str(script), '--out', str(out)], capture_output=True, text=True)
+            self.assertNotEqual(second.returncode, 0); self.assertEqual(out.read_bytes(), previous)
+
+class KnownOutstandingControls(unittest.TestCase):
+    @unittest.expectedFailure
+    def test_w13_smoke_receipts_must_not_overwrite_existing_data(self):
+        """Known gap: execute only the final write AST against disposable sentinels."""
+        import ast
+        scripts = ROOT / 'verification/arena-w13-capability-discovery-2026-12-13/scripts'
+        cases = [('native_engineering.py', 'native.json'), ('documents_data.py', 'documents-data.json'),
+                 ('media_graphics.py', 'media-graphics.json'), ('parallel_execution.py', 'parallel.json')]
+        with tempfile.TemporaryDirectory() as d:
+            results = pathlib.Path(d)
+            for filename, receipt_name in cases:
+                with self.subTest(script=filename):
+                    tree = ast.parse((scripts / filename).read_text())
+                    statement = next(n for n in tree.body if isinstance(n, ast.Expr)
+                        and isinstance(n.value, ast.Call) and isinstance(n.value.func, ast.Attribute)
+                        and n.value.func.attr == 'write_text' and isinstance(n.value.func.value, ast.BinOp)
+                        and isinstance(n.value.func.value.left, ast.Name)
+                        and n.value.func.value.left.id == 'RESULTS'
+                        and isinstance(n.value.func.value.right, ast.Constant)
+                        and n.value.func.value.right.value == receipt_name)
+                    victim = results / receipt_name; victim.write_text('historical sentinel')
+                    fragment = ast.fix_missing_locations(ast.Module(body=[statement], type_ignores=[]))
+                    exec(compile(fragment, '<isolated-receipt-write>', 'exec'), {'RESULTS':results, 'json':json, 'receipt':{}})
+                    self.assertEqual(victim.read_text(), 'historical sentinel')
