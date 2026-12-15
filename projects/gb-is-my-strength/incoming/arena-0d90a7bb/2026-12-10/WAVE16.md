@@ -47,11 +47,18 @@ visual/owner acceptance before it can replace the deployed default.
 
 This is a separate MAPS route, `/karty/avraam/`, not the `rodosloviye` scene.
 The ASTRO release PR #2557 is open; its canonical integration successor #2570 is
-also open at `7ba33bc54272821165d614f5f61c11851e9d298b`, based on current Product
-`main`. W13's hashed map-engine bundle is not in deployed `main` yet. At the latest
-status query, #2570 was blocked: `guard` and `public-surface-browser-matrix` failed;
-`pixel-diff` and `a4-paper` passed; production-like build was still running. I could
-not retrieve the failed-run logs from the sandbox, so I am not assigning a cause.
+open at `d004be6318d8cfe7d9290226d3c01f741430432c`, based on current Product
+`main` `03a4b617`. W13's hashed map-engine bundle is not in deployed `main` yet.
+Since the earlier `7ba33bc5` head, #2570 advanced by two commits that harden
+verification rather than change the map design: the browser fallback test resolves
+the exact versioned route/engine from the W13 integrity registry and requires the
+intended asset request to be intercepted; the edition verifier parses the actual
+inline bootstrap and checks its route URL and the static projection's photo count.
+
+The new head is still OPEN / BLOCKED. Its CI restarted after those commits; at the
+latest query the relevant guard, browser, pixel and print checks were queued, with
+some other checks in progress, so the new head has no verdict yet. The failed logs
+from the superseded head were not retrievable; I am not assigning a failure cause.
 
 I opened the 1440 px and 390 px W13 release captures from AuditRepo PR #759 at
 `32005e310b2079ff372100c889a41a1e9b750af2`. They are useful candidate screenshots,

@@ -55,12 +55,17 @@ Product PR #2536, G09 spatial-atlas candidate:
 
 ASTRO Avraam W13:
   Product PR #2557 OPEN at 488b13aeaffb94bdbd0b94160ba605591a80de35; the stated
-  canonical integration successor is Product PR #2570, OPEN at
-  7ba33bc54272821165d614f5f61c11851e9d298b, based on current main.
+  canonical integration successor is Product PR #2570, now OPEN at
+  d004be6318d8cfe7d9290226d3c01f741430432c, based on current main 03a4b617.
   Current main has the Avraam route but not the W13 hashed engine bundle.
-  #2570 is BLOCKED: guard and public-surface-browser-matrix failed; pixel-diff and
-  a4-paper passed; production-like build was still in progress. Failed-run logs
-  were not retrievable from this sandbox, so no failure cause is asserted.
+  Since prior head 7ba33bc5, two commits hardened tests only: resolve W13's exact
+  versioned route/engine assets from its integrity registry, require interception
+  of the intended faulted asset, and verify the inline bootstrap route URL plus
+  static-projection photo count. The map design files were not in those two commits.
+  #2570 remains BLOCKED; CI restarted for d004be6. At this query relevant guard,
+  browser, pixel-diff and print checks were queued; some other checks were running.
+  No new-head CI verdict yet. Logs from the superseded head were unavailable, so
+  no failure cause is asserted.
 
 The 1440 px and 390 px W13 candidate captures were opened from AuditRepo PR #759,
 head 32005e310b2079ff372100c889a41a1e9b750af2. They are candidate screenshots,
