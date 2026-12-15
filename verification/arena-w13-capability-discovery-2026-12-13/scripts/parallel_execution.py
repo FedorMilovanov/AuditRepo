@@ -11,6 +11,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 from pathlib import Path
@@ -25,10 +26,7 @@ sys.path.insert(0, str(W13))
 
 import psutil  # noqa: E402
 
-WORK = Path("/tmp/arena-w13-smoke/parallel")
-if WORK.exists():
-    shutil.rmtree(WORK)
-WORK.mkdir(parents=True, exist_ok=True)
+WORK = Path(tempfile.mkdtemp(prefix="arena-w13-parallel-"))
 RESULTS.mkdir(parents=True, exist_ok=True)
 
 

@@ -8,6 +8,7 @@ It writes one compact receipt and deletes the temporary prefix.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -66,6 +67,18 @@ def run(args, cwd: Path, env=None, timeout: int = 900) -> dict:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", help="new receipt path outside the checkout")
+    args = parser.parse_args()
+    out = Path(args.out) if args.out else Path(tempfile.mkdtemp(prefix="arena-w16-receipt-")) / "cold-start-restore.json"
+    if out.resolve().is_relative_to(ROOT.resolve()):
+        raise SystemExit("receipt must be outside the checkout")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    # Reserve exclusively before running the expensive replay; never overwrite.
+    try:
+        receipt_file = out.open("x", encoding="utf-8")
+    except FileExistsError:
+        raise SystemExit(f"receipt already exists: {out}")
     unstaged = subprocess.run(
         ["git", "-C", str(ROOT), "diff", "--quiet"], capture_output=True
     ).returncode
@@ -166,12 +179,10 @@ def main() -> int:
         "limits": "One narrow profile and one Node module-load smoke from a fresh tree; not the full W11+ matrix, general readiness or project acceptance.",
         "commands": {"restore": restore, "moduleLoad": module},
     }
-    RESULTS.mkdir(parents=True, exist_ok=True)
-    (RESULTS / "cold-start-restore.json").write_text(
-        json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    receipt_file.write(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n")
+    receipt_file.close()
     shutil.rmtree(tmp, ignore_errors=True)
-    print(json.dumps({"status": receipt["status"], "checks": checks, "tree": tree_sha}, ensure_ascii=False))
+    print(json.dumps({"status": receipt["status"], "checks": checks, "tree": tree_sha, "out": str(out)}, ensure_ascii=False))
     return 0 if receipt["status"] == "VERIFIED_SESSION_SPECIFIC" else 1
 
 

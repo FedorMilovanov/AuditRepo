@@ -11,6 +11,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+import tempfile
 import tarfile
 import time
 import zipfile
@@ -21,15 +22,12 @@ RESULTS = ROOT / "results"
 PREFIX = Path(os.environ.get("PREFIX", "/tmp/arena-w13-runtime"))
 W13 = PREFIX / "site-packages-w13"
 OLD = PREFIX / "site-packages"
-WORK = Path("/tmp/arena-w13-smoke/documents-data")
+WORK = Path(tempfile.mkdtemp(prefix="arena-w13-documents-data-"))
 PY_PATH = f"{W13}:{OLD}"
 NODE_PATH = str(PREFIX / "node_modules")
 sys.path.insert(0, str(OLD))
 sys.path.insert(0, str(W13))
 
-if WORK.exists():
-    shutil.rmtree(WORK)
-WORK.mkdir(parents=True, exist_ok=True)
 RESULTS.mkdir(parents=True, exist_ok=True)
 
 ENV = os.environ.copy()

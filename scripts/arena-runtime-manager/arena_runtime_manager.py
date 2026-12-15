@@ -86,32 +86,38 @@ def write_json(path: pathlib.Path, data: Any) -> None:
 
 
 def assert_no_symlink_components(path: pathlib.Path) -> None:
-    """Reject symlinks anywhere in an existing path chain."""
-    path = pathlib.Path(path)
-    for parent in [path, *path.parents]:
-        if parent == pathlib.Path(parent.anchor):
-            break
-        if parent.exists() and parent.is_symlink():
-            raise RuntimeError(f"unsafe symlink in path chain: {parent}")
-        if not parent.exists():
-            continue
+    """Inspect the original absolute path, including dangling symlinks."""
+    path = pathlib.Path(os.path.abspath(path))
+    for part in (path, *path.parents):
+        if part.is_symlink():
+            raise RuntimeError(f"unsafe symlink in path chain: {part}")
+
+
+def create_private_dir(path: pathlib.Path) -> pathlib.Path:
+    """Exclusively create an owned directory without following symlink parents."""
+    path = pathlib.Path(os.path.abspath(path))
+    if path == pathlib.Path(path.anchor):
+        raise RuntimeError("root is not a valid runtime prefix")
+    # Walk by directory descriptors so parent symlinks (including raced swaps)
+    # are never followed while creating the final component.
+    fd = os.open(path.anchor, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        for part in path.parts[1:-1]:
+            next_fd = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
+            os.close(fd)
+            fd = next_fd
+        os.mkdir(path.name, mode=0o700, dir_fd=fd)
+    except OSError as e:
+        raise RuntimeError(f"prefix must be a new directory under non-symlink parents: {path}: {e}") from e
+    finally:
+        os.close(fd)
+    return path
 
 
 def fresh_private_dir(path: pathlib.Path) -> pathlib.Path:
-    """Create a new directory that did not exist and is not a symlink."""
-    path = pathlib.Path(path).resolve()
-    assert_no_symlink_components(path)
-    if path.exists():
-        if not path.is_dir() or any(path.iterdir()):
-            raise RuntimeError(f"prefix must be a fresh empty directory: {path}")
-    else:
-        path.mkdir(parents=True, exist_ok=False)
+    path = create_private_dir(path)
     for child in ("tmp", "verified-artifacts", "site-packages", "node_modules"):
-        p = path / child
-        assert_no_symlink_components(p)
-        if p.exists() and (not p.is_dir() or p.is_symlink()):
-            raise RuntimeError(f"unsafe existing child path: {p}")
-        p.mkdir(exist_ok=True)
+        (path / child).mkdir(mode=0o700)
     return path
 
 
@@ -384,10 +390,15 @@ EXPECTED_SMOKE_RECEIPTS = {
 
 def cmd_smoke(args: argparse.Namespace) -> int:
     prefix = pathlib.Path(args.prefix).resolve()
-    results = pathlib.Path(args.results_dir or pathlib.Path(tempfile.mkdtemp(prefix="arena-w18-runtime-smoke-")))
-    results.mkdir(parents=True, exist_ok=True)
-    work = pathlib.Path(args.work or tempfile.mkdtemp(prefix="arena-w18-runtime-work-"))
-    work.mkdir(parents=True, exist_ok=True)
+    # A receipt can only prove this invocation if no prior receipt can be read.
+    # Explicit destinations must not exist; concurrent runs are independent.
+    try:
+        results = (create_private_dir(pathlib.Path(args.results_dir)) if args.results_dir
+                   else pathlib.Path(tempfile.mkdtemp(prefix="arena-w18-runtime-smoke-")))
+        work = (create_private_dir(pathlib.Path(args.work)) if args.work
+                else pathlib.Path(tempfile.mkdtemp(prefix="arena-w18-runtime-work-")))
+    except RuntimeError as e:
+        raise SystemExit(str(e))
     calls: list[dict[str, Any]] = []
     scripts = [
         ("documents", [sys.executable, str(TOOLS / "document_stack_test.py"), "--prefix", str(prefix), "--work", str(work / "documents"), "--out", str(results / "document-stack.json")]),

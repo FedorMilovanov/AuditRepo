@@ -143,22 +143,24 @@ def probe_entry(entry: dict[str, Any], tmp: pathlib.Path, idx: int) -> dict[str,
         body = tmp / f"probe-{idx}-{i}.body"
         headers = tmp / f"probe-{idx}-{i}.headers"
         verbose = tmp / f"probe-{idx}-{i}.verbose"
-        observations.append(one_curl(url, method, entry.get("accept"), body, headers, verbose))
+        observation = one_curl(url, method, entry.get("accept"), body, headers, verbose)
+        if entry.get("decodeGitBlob") and method == "GET":
+            try:
+                payload = json.loads(body.read_text(encoding="utf-8"))
+                decoded = base64.b64decode("".join(payload["content"].split()), validate=True)
+                observation["decodedSha256"] = hashlib.sha256(decoded).hexdigest()
+                observation["decodedBytes"] = len(decoded)
+            except (OSError, KeyError, ValueError, TypeError):
+                observation["decodedSha256"] = None
+                observation["decodedBytes"] = None
+        observations.append(observation)
     first = observations[0]
-    decoded_sha = None
-    decoded_size = None
-    if entry.get("decodeGitBlob") and first["bodyBytes"]:
-        try:
-            payload = json.loads((tmp / f"probe-{idx}-0.body").read_text(encoding="utf-8"))
-            decoded = base64.b64decode(payload["content"])
-            decoded_sha = hashlib.sha256(decoded).hexdigest()
-            decoded_size = len(decoded)
-        except Exception as e:
-            decoded_sha = f"decode-error: {e}"
+    decoded_sha = first.get("decodedSha256")
+    decoded_size = first.get("decodedBytes")
     expected_sha = entry.get("expectedSha256")
     expected_size = entry.get("expectedSize")
-    observed_sha = decoded_sha or (first.get("bodySha256") if method == "GET" else None)
-    observed_size = decoded_size or (first.get("bodyBytes") if method == "GET" else None)
+    observed_sha = decoded_sha if entry.get("decodeGitBlob") else (first.get("bodySha256") if method == "GET" else None)
+    observed_size = decoded_size if decoded_size is not None else (first.get("bodyBytes") if method == "GET" and not entry.get("decodeGitBlob") else None)
     hash_ok = None
     if method == "GET" and expected_sha and observed_sha:
         hash_ok = expected_sha == observed_sha
@@ -171,7 +173,8 @@ def probe_entry(entry: dict[str, Any], tmp: pathlib.Path, idx: int) -> dict[str,
     repeat_keys = ["http_code", "content-length", "etag", "ssl_verify_result", "http_version", "redirectHost"]
     def sig(o: dict[str, Any]) -> tuple[Any, ...]:
         return (o["http"].get("http_code"), o["headers"].get("content-length"), o["headers"].get("etag"), o["http"].get("ssl_verify_result"), o["http"].get("http_version"), o["redirectHost"])
-    repeatable = repeat > 1 and all(sig(o) == sig(first) for o in observations[1:]) and all(o.get("bodySha256") == first.get("bodySha256") for o in observations[1:])
+    repeat_hash = "decodedSha256" if entry.get("decodeGitBlob") else "bodySha256"
+    repeatable = repeat > 1 and all(sig(o) == sig(first) for o in observations[1:]) and all(o.get(repeat_hash) == first.get(repeat_hash) for o in observations[1:])
     redirect_hosts = [o.get("redirectHost") for o in observations if o.get("redirectHost")]
     redirect_host = redirect_hosts[0] if redirect_hosts else None
     blocked_redirect = any(h not in ALLOWED_HOSTS for h in redirect_hosts)
@@ -182,7 +185,13 @@ def probe_entry(entry: dict[str, Any], tmp: pathlib.Path, idx: int) -> dict[str,
     all_http_ok = all(str(c).startswith("2") for c in http_codes)
     all_body_hash_ok = True
     if method == "GET" and expected_sha:
-        all_body_hash_ok = all(o.get("bodySha256") == expected_sha for o in observations)
+        hash_key = "decodedSha256" if entry.get("decodeGitBlob") else "bodySha256"
+        size_key = "decodedBytes" if entry.get("decodeGitBlob") else "bodyBytes"
+        all_body_hash_ok = all(
+            o.get(hash_key) == expected_sha
+            and (expected_size is None or o.get(size_key) == expected_size)
+            for o in observations
+        )
     success = all_curl_ok and all_http_ok
     if host_blocked or blocked_redirect:
         status = "BLOCKED"

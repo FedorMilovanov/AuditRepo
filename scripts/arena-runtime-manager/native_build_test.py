@@ -18,6 +18,7 @@ import os
 import pathlib
 import subprocess
 import sys
+import tempfile
 import time
 from typing import Any
 
@@ -137,18 +138,21 @@ def main() -> int:
     blob = b"arena-runtime-manager-" + bytes([0]) * 1024
     blob *= 16 * 1024
     for label, base in [("tmp", pathlib.Path("/tmp")), ("workspace", work.parent)]:
-        p = base / f"arena-w11-disk-{label}.bin"
-        p.write_bytes(blob)
-        read_back = p.read_bytes()
-        results.setdefault("diskProbes", []).append({
-            "location": label,
-            "path": str(p),
-            "bytes": len(blob),
-            "sha256": hashlib.sha256(blob).hexdigest(),
-            "readBackMatches": read_back == blob,
-            "fstype": "not asserted",
-        })
-        p.unlink(missing_ok=True)
+        # Never reuse predictable filenames in a shared directory. TemporaryDirectory
+        # owns the only directory it removes, even on exceptions.
+        with tempfile.TemporaryDirectory(prefix="arena-w11-disk-", dir=base) as probe_dir:
+            p = pathlib.Path(probe_dir) / "probe.bin"
+            with p.open("xb") as f:
+                f.write(blob)
+            read_back = p.read_bytes()
+            results.setdefault("diskProbes", []).append({
+                "location": label,
+                "path": str(p),
+                "bytes": len(blob),
+                "sha256": hashlib.sha256(blob).hexdigest(),
+                "readBackMatches": read_back == blob,
+                "fstype": "not asserted",
+            })
 
     def result_for(name: str) -> str:
         return "VERIFIED_SESSION_SPECIFIC" if any(t["name"] == name and t["status"] == "VERIFIED_SESSION_SPECIFIC" for t in results["tests"]) else "BLOCKED"

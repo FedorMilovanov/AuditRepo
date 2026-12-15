@@ -8,6 +8,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,16 +16,13 @@ RESULTS = ROOT / "results"
 PREFIX = Path(os.environ.get("PREFIX", "/tmp/arena-w13-runtime"))
 W13 = PREFIX / "site-packages-w13"
 OLD = PREFIX / "site-packages"
-WORK = Path("/tmp/arena-w13-smoke/native")
+WORK = Path(tempfile.mkdtemp(prefix="arena-w13-native-"))
 NODE_HEADERS = PREFIX / "node_modules/node-linux-x64/include/node"
 ZIG = W13 / "ziglang/zig"
 CMAKE = W13 / "bin/cmake"
 NINJA = W13 / "bin/ninja"
 MESON = W13 / "bin/meson"
 
-if WORK.exists():
-    shutil.rmtree(WORK)
-WORK.mkdir(parents=True, exist_ok=True)
 RESULTS.mkdir(parents=True, exist_ok=True)
 
 PY_PATH = f"{W13}:{OLD}"

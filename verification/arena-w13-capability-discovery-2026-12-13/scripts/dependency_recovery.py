@@ -16,13 +16,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results"
-PREFIX = Path(os.environ.get("PREFIX", "/tmp/arena-w13-runtime"))
-WHEELHOUSE = Path("/tmp/arena-w13-wheelhouse")
-NPM_TARBALLS = Path("/tmp/arena-w13-npm-tarballs")
-OFFLINE_NPM = Path("/tmp/arena-w13-offline-npm")
+PREFIX = Path(os.path.abspath(os.environ.get("PREFIX", "/tmp/arena-w13-runtime")))
+RESULTS = PREFIX / "results"
+WHEELHOUSE = PREFIX / "wheelhouse"
+NPM_TARBALLS = PREFIX / "npm-tarballs"
+OFFLINE_NPM = PREFIX / "offline-npm"
 UV_PREFIX = PREFIX / "uv"
-UV_TARGET = Path("/tmp/arena-w13-uv-offline-target")
+UV_TARGET = PREFIX / "uv-offline-target"
 W13_PY = PREFIX / "site-packages-w13"
 REQ = ROOT / "scripts" / "requirements-w13.txt"
 NPM_PACKAGES = [
@@ -55,11 +55,15 @@ def sha256(path: Path) -> str:
 
 
 def main() -> int:
-    RESULTS.mkdir(parents=True, exist_ok=True)
+    # Never remove/reuse an existing prefix, including an empty or dangling
+    # symlink. Reject symlinks in the original path before any resolution.
+    for part in [PREFIX, *PREFIX.parents]:
+        if part.is_symlink():
+            raise RuntimeError(f"refusing symlink in prefix: {part}")
+    PREFIX.mkdir(mode=0o700, parents=False, exist_ok=False)
+    RESULTS.mkdir()
     for p in [WHEELHOUSE, NPM_TARBALLS, OFFLINE_NPM, UV_PREFIX, UV_TARGET, W13_PY]:
-        if p.exists():
-            shutil.rmtree(p)
-        p.mkdir(parents=True, exist_ok=True)
+        p.mkdir()
 
     receipt = {
         "schemaVersion": "2026-12-13-w13-dependency-recovery",
@@ -141,7 +145,7 @@ def main() -> int:
                    env={"PYTHONPATH": str(UV_TARGET)})
         record("uv-offline-import", [sys.executable, "-c", "import defusedxml; print(defusedxml.__version__)"], proc)
     else:
-        receipt["uvBinary"] = None
+        raise RuntimeError("uv bootstrap completed without an executable; offline uv replay not verified")
 
     # 4. Exact npm install into the isolated prefix; no lifecycle scripts.
     cmd = [

@@ -175,9 +175,10 @@ def utc_now() -> str:
 
 
 def assert_allowed(url: str) -> None:
-    host = urllib.parse.urlsplit(url).hostname or ""
-    if host not in ALLOWED_HOSTS:
-        raise ValueError(f"URL host not in approved egress set: {host} ({url})")
+    parsed = urllib.parse.urlsplit(url)
+    host = parsed.hostname or ""
+    if parsed.scheme != "https" or host not in ALLOWED_HOSTS:
+        raise ValueError(f"URL must use HTTPS and an approved host: {host} ({url})")
 
 
 class AllowlistRedirectHandler(urllib.request.HTTPRedirectHandler):
