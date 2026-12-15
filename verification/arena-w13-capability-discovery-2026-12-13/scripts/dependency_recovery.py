@@ -55,12 +55,19 @@ def sha256(path: Path) -> str:
 
 
 def main() -> int:
-    # Never remove/reuse an existing prefix, including an empty or dangling
-    # symlink. Reject symlinks in the original path before any resolution.
-    for part in [PREFIX, *PREFIX.parents]:
-        if part.is_symlink():
-            raise RuntimeError(f"refusing symlink in prefix: {part}")
-    PREFIX.mkdir(mode=0o700, parents=False, exist_ok=False)
+    # Create via parent directory descriptors: reject existing entries and
+    # never traverse symlinks, even when a parent is replaced concurrently.
+    if PREFIX == Path(PREFIX.anchor):
+        raise RuntimeError("root is not a recovery prefix")
+    fd = os.open(PREFIX.anchor, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        for part in PREFIX.parts[1:-1]:
+            child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
+            os.close(fd)
+            fd = child
+        os.mkdir(PREFIX.name, mode=0o700, dir_fd=fd)
+    finally:
+        os.close(fd)
     RESULTS.mkdir()
     for p in [WHEELHOUSE, NPM_TARBALLS, OFFLINE_NPM, UV_PREFIX, UV_TARGET, W13_PY]:
         p.mkdir()

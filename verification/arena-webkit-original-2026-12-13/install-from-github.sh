@@ -13,8 +13,8 @@ MATERIAL=""
 TARGET=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --material) MATERIAL="$(realpath -m "$2")"; shift 2;;
-    --target) TARGET="$(realpath -m "$2")"; shift 2;;
+    --material) MATERIAL="$2"; shift 2;;
+    --target) TARGET="$2"; shift 2;;
     *) echo "unknown arg: $1" >&2; exit 2;;
   esac
 done
@@ -28,8 +28,17 @@ echo "== 2. clean reinstall + 10-part acceptance + clean interaction smoke =="
 "$SCRIPTS/reinstall.sh" --material "$MATERIAL" --target "$TARGET"
 
 echo "== 3. external bwrap negative controls =="
-"$SCRIPTS/sandbox-run.sh" --install "$TARGET" --material "$MATERIAL" -- \
+MARKER_DIR="$(mktemp -d /tmp/arena-webkit-marker.XXXXXXXX)"
+trap 'rm -rf -- "$MARKER_DIR"' EXIT
+HOST_MARKER="$MARKER_DIR/host"
+INTERNAL_MARKER="/tmp/$(basename "$MARKER_DIR")-internal"
+printf '%s\n' 'host-marker' > "$HOST_MARKER"
+[[ -f "$HOST_MARKER" && ! -e "$INTERNAL_MARKER" ]] || { echo "marker setup failed" >&2; exit 1; }
+ARENA_HOST_MARKER="$HOST_MARKER" ARENA_INTERNAL_MARKER="$INTERNAL_MARKER" \
+  "$SCRIPTS/sandbox-run.sh" --install "$TARGET" --material "$MATERIAL" -- \
   node /arena/repo/verification/arena-webkit-original-2026-12-13/sandbox-negative-controls.cjs
+[[ "$(cat "$HOST_MARKER")" == 'host-marker' && ! -e "$INTERNAL_MARKER" ]] || {
+  echo "host marker changed or internal marker leaked" >&2; exit 1; }
 
 echo "== 4. external bwrap full interaction smoke =="
 ARENA_INTERACTIONS_OUT=interactions-sandboxed.json \

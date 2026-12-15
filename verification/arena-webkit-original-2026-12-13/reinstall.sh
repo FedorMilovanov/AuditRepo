@@ -21,6 +21,15 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 [[ -n "$MATERIAL" && -n "$TARGET" ]] || { echo "usage: $0 --material DIR --target DIR" >&2; exit 2; }
+# Inspect original components before canonicalization, including dangling links.
+python3 - "$MATERIAL" "$TARGET" <<'PYCODE'
+import os, pathlib, sys
+for raw in sys.argv[1:]:
+    path = pathlib.Path(os.path.abspath(raw))
+    for part in (path, *path.parents):
+        if part.is_symlink():
+            raise SystemExit(f"refusing symlink component: {part}")
+PYCODE
 MATERIAL="$(realpath "$MATERIAL")"; TARGET="$(realpath -m "$TARGET")"
 REPO_ROOT="$(realpath "$SCRIPTS/../..")"
 

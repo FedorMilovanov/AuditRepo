@@ -42,5 +42,24 @@
     {"id": "W16-IA-008", "severity": "P2", "status": "FIXED", "response": "cmd_detect separates host-probe completion from runtime readiness; empty/failing prefix cannot be VERIFIED_SESSION_SPECIFIC"},
     {"id": "W16-IA-009", "severity": "P2", "status": "FIXED", "response": "source_probe evaluates every observation and build_catalog redirect handler checks all hops"},
     {"id": "W14-patch-verify-receipt", "severity": "note", "status": "HISTORICAL_BOUNDARY", "response": "W14 patch-verify.json historical mismatch preserved; W15/W16/W17/W18 patch verifiers self-exclude their own output"}
-  ]
+  ],
+  "remediationCorrection": {
+    "basis": "Independent controls on PR #762 head c47bf95; W18 statuses above are historical, not current acceptance.",
+    "status": "PARTIAL",
+    "details": {
+      "W16-AUDIT-03": "W16 cold-start checker could overwrite historical receipt.",
+      "W16-AUDIT-04": "Git blob repeated GET compared envelope hash rather than decoded bytes.",
+      "W16-IA-009": "Same repeated decoded Git blob defect.",
+      "W16-AUDIT-06": "Symlink components could be erased by canonicalization.",
+      "W16-AUDIT-14": "Original symlink target was canonicalized before link test.",
+      "W16-AUDIT-16": "Prior smoke receipts could be reused.",
+      "W16-AUDIT-18": "Initial HTTP request could precede scheme check.",
+      "W16-AUDIT-20": "Marker was not created/passed through clearenv; real sandbox replay pending.",
+      "W16-AUDIT-22": "Arbitrary true check names could satisfy aggregation.",
+      "W16-AUDIT-26": "Fixed disk probes could overwrite existing files; P0.",
+      "W16-AUDIT-27": "W13 scripts could recursively remove existing data; P0.",
+      "W16-AUDIT-28": "Missing uv could be skipped despite VERIFIED."
+    },
+    "limits": "Remediation on a separate branch is in progress; no finding is closed by this correction. Exact-head independent acceptance and integration pending."
+  }
 }

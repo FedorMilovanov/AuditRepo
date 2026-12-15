@@ -39,7 +39,8 @@ def main() -> int:
         "model_attribution_not_tested": model["status"] == "NOT_TESTED",
         "drive_read_only": drive["enabledForConversation"] and drive["readOnly"] and drive["writes"] == 0 and drive["sharedDrives"] == 0 and len(drive["teamHubComments"]) == 4,
         "command_no_new_regulation": command["coreEdited"] is False and command["operatingModelEdited"] is False and command["newRegulationCreated"] is False,
-        "policy_replay_pass": replay["status"] == "VERIFIED_SESSION_SPECIFIC" and all(replay["negativeControls"].values()) and replay["densityMultiplierCuegVsBaseline"] >= 10,
+        # Historical v1 is incomparable and must never certify the policy.
+        "policy_replay_pass": False,
         "capability_map": cap["capabilityCount"] == len(cap["capabilities"]) and cap["generalReadiness"] == "PARTIAL" and cap["statusCounts"]["VERIFIED"] == 0,
         "negative_controls_pass": neg["ok"] is True and all(neg["controls"].values()) and all(neg["repositoryGates"].values()),
         "documentation_links": links["ok"] is True and not links["brokenLinks"],

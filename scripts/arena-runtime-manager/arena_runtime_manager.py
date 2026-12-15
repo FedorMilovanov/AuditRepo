@@ -308,7 +308,8 @@ def probe_binary(path: pathlib.Path, version_args: list[str]) -> dict[str, Any]:
 
 def cmd_detect(args: argparse.Namespace) -> int:
     catalog = load_catalog(args.catalog)
-    prefix = pathlib.Path(args.prefix).resolve()
+    prefix = pathlib.Path(os.path.abspath(args.prefix))
+    assert_no_symlink_components(prefix)
     env_path = pathlib.Path(args.environment_out or default_receipt("environment.json"))
     container_path = pathlib.Path(args.container_out or default_receipt("container-probe.json"))
     r1 = run([sys.executable, str(TOOLS / "environment_probe.py"), "--out", str(env_path), "--prefix", str(prefix)], cwd=ROOT)
@@ -389,7 +390,8 @@ EXPECTED_SMOKE_RECEIPTS = {
 
 
 def cmd_smoke(args: argparse.Namespace) -> int:
-    prefix = pathlib.Path(args.prefix).resolve()
+    prefix = pathlib.Path(os.path.abspath(args.prefix))
+    assert_no_symlink_components(prefix)
     # A receipt can only prove this invocation if no prior receipt can be read.
     # Explicit destinations must not exist; concurrent runs are independent.
     try:
