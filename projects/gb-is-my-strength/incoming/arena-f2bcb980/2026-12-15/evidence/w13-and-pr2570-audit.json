@@ -1,0 +1,167 @@
+{
+  "auditedAt": "2026-12-15",
+  "browserVersion": "153.0.8010.0",
+  "avraamEdition": {
+    "selected": "W13",
+    "ownerDecision": "2026-12-12",
+    "legacyCommit": "d68ceb4afc6e2a8d88049b0953e0c0b4c895e049"
+  },
+  "mapEngineVersion": "0.61.0",
+  "w13Runtime": {
+    "desktop": {
+      "edition": "W13",
+      "mapState": "ready",
+      "marks": 771,
+      "visibleTextCount": 25,
+      "labelOverlaps": [],
+      "ruler": "200 км",
+      "artworkOptions": [
+        "A · Рельеф",
+        "B · Атлас",
+        "C · Гравюра",
+        "D · Лазурь",
+        "E · Медь",
+        "F · Кедр",
+        "G · Ночь",
+        "H · Графит"
+      ],
+      "selectedArt": "H · Графит",
+      "hasReliefImage": true
+    },
+    "compareVisible": true,
+    "collection": {
+      "open": true,
+      "cards": 19,
+      "title": "Музей на карте"
+    },
+    "crossOpen": true,
+    "mobile": {
+      "overflowX": false,
+      "ruler": "500 км",
+      "navHeight": 102,
+      "clippedChips": [
+        "Война царей",
+        "Акеда"
+      ]
+    },
+    "landscape": {
+      "overflowX": false,
+      "stageH": 317
+    },
+    "pdf": {
+      "bytes": 166126,
+      "pages": 5,
+      "images": 9
+    }
+  },
+  "sheetAndRouteSummary": [
+    {
+      "slug": "avraam",
+      "status": "ready",
+      "family": "levant",
+      "stagePathCount": 15,
+      "svgBytes": 45975,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "ishod",
+      "status": "ready",
+      "family": "levant",
+      "stagePathCount": 0,
+      "svgBytes": 30249,
+      "uncertaintyCorridors": 6,
+      "breakAfter": "etham"
+    },
+    {
+      "slug": "shvatim",
+      "status": "ready",
+      "family": "levant",
+      "stagePathCount": 0,
+      "svgBytes": 28052,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "nachalo",
+      "status": "ready",
+      "family": "urheimat",
+      "stagePathCount": 0,
+      "svgBytes": 28578,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "yeshua",
+      "status": "ready",
+      "family": "levant",
+      "stagePathCount": 0,
+      "svgBytes": 25177,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "pavel",
+      "status": "ready",
+      "family": "mediterranean",
+      "stagePathCount": 0,
+      "svgBytes": 27479,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "early-church",
+      "status": "ready",
+      "family": "levant",
+      "stagePathCount": 0,
+      "svgBytes": 25486,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "maccabim",
+      "status": "ready",
+      "family": "levant",
+      "stagePathCount": 0,
+      "svgBytes": 27868,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "melachim",
+      "status": "ready",
+      "family": "levant",
+      "stagePathCount": 0,
+      "svgBytes": 28296,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "revelation",
+      "status": "ready",
+      "family": "mediterranean",
+      "stagePathCount": 0,
+      "svgBytes": 20565,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "shoftim",
+      "status": "ready",
+      "family": "levant",
+      "stagePathCount": 0,
+      "svgBytes": 27012,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    }
+  ],
+  "naphtaliDrift": {
+    "regionName": "Наффтали",
+    "placeName": "Неффалим"
+  },
+  "errors": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedReq": []
+  }
+}

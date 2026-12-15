@@ -127,6 +127,18 @@ assert.equal(motherAdm, 8, '8 mothers admitted independently (Leah + Rachel)');
 const l0Check = buildGenealogyScene(sceneData, { view: 'l0', mode: 'light' }, getSceneThemeTokens('light'));
 const l0LegalSeg = l0Check.edges.find((e) => e.kind === 'legal-parent');
 assert.ok(l0LegalSeg && l0LegalSeg.dashed && l0LegalSeg.role === 'legal', 'L0 final Solomon->Jesus segment must carry explicit legal-parent distinction');
+assert.equal(l0Check.edges.filter((e) => e.id.startsWith('fan-stub:')).length, 0, 'Collapsed L0 must emit 0 decorative count-only fan stubs');
+assert.equal(l0Check.decorations.filter((d) => d.markup.includes('<circle')).length, 0, 'Collapsed L0 must emit 0 decorative dot previews');
+
+const l0Expanded = buildGenealogyScene(
+  sceneData,
+  { view: 'l0', expandedFans: new Set(['abraham-descendants']), mode: 'light' },
+  getSceneThemeTokens('light'),
+);
+const expandedPills = l0Expanded.nodes.filter((n) => n.id.startsWith('fan-pill:abraham-descendants:'));
+assert.equal(expandedPills.length, 10, 'Expanded fan slice starts with 10 real personId-backed pills');
+assert.ok(expandedPills.every((n) => n.kind === 'fan-pill' && n.personId && n.action === 'select-person'), 'Every fan pill carries personId + select-person');
+assert.ok(l0Expanded.nodes.some((n) => n.action === 'fan-more'), 'Expanded fan renders truthful +N remaining toggle');
 
 const familyCheck = buildGenealogyScene(sceneData, { view: 'family', mode: 'light' }, getSceneThemeTokens('light'));
 const motherGroupTitles = familyCheck.nodes.filter((n) => n.kind === 'group-box').map((n) => n.title);
