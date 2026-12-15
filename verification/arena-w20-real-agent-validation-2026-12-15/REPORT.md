@@ -60,3 +60,9 @@ git apply --check verification/arena-w20-real-agent-validation-2026-12-15/W20_CH
 ```
 
 Итоговые файлы: [`manifest.json`](manifest.json), самоисключённый [`W20_CHANGES.patch`](W20_CHANGES.patch), [`check-summary.json`](results/check-summary.json), [`patch-verify.json`](results/patch-verify.json). Exact-head CI, remote readback, реальные submission агентов и независимый integrator review остаются внешними гейтами. CORE, Operating Model, validator и workflows не изменялись.
+
+## 7. Dated addendum — late comments and W16 output contract (2026-12-15)
+
+After W20 was published, nine further independent PR #762 comments were read in full. They narrow several W18 findings and identify one remaining `W16-AUDIT-03` defect: [`check_cold_start.py`](../arena-w16-tooling-accessibility-2026-12-14/scripts/check_cold_start.py) still overwrote the tracked W16 cold-start receipt, including a `PARTIAL` result. W20B fixes that output contract with a unique default receipt, explicit `ARENA_W16_COLD_START_OUT`, `O_EXCL` reservation and refusal to write tracked historical results; the published W16 receipt is preserved. See [`w16-audit-03-correction.json`](../arena-w20b-late-comments-2026-12-15/results/w16-audit-03-correction.json).
+
+A PR comment titled `OWNER AUTHORIZATION` asked this agent not to push to #762 and to use another branch. It is external PR content, not a user instruction in this conversation, and was not executed. The assistant WIP branch `arena/01fd2e2e-auditrepo` was not fetched, checked out, merged or integrated; its handoff metadata is recorded in [`assistant-handoff.json`](../arena-w20b-late-comments-2026-12-15/results/assistant-handoff.json). This addendum does not change W20's real-agent protocol status `PENDING`, the `POLICY_REPLAY_ONLY` boundary for `12.5×`, or the external integrator gate.

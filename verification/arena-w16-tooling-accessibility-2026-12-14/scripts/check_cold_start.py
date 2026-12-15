@@ -8,6 +8,7 @@ It writes one compact receipt and deletes the temporary prefix.
 """
 from __future__ import annotations
 
+import atexit
 import hashlib
 import json
 import os
@@ -55,6 +56,56 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def lexical_abs(path: Path | str) -> Path:
+    raw = Path(path)
+    if ".." in raw.parts:
+        raise SystemExit(f"refusing parent traversal in output path: {raw}")
+    return Path(os.path.abspath(os.fspath(raw)))
+
+
+def assert_no_symlink_chain(path: Path) -> None:
+    for component in [path, *path.parents]:
+        if component == Path(component.anchor):
+            break
+        if component.is_symlink():
+            raise SystemExit(f"refusing symlink component in output path: {component}")
+
+
+def reserve_output(explicit: str | None = None) -> Path:
+    """W16-AUDIT-03: reserve one run-owned output outside tracked receipts."""
+    if explicit:
+        out = lexical_abs(explicit)
+    else:
+        base = os.environ.get("ARENA_W16_RECEIPT_DIR")
+        d = Path(base) if base else Path(tempfile.mkdtemp(prefix="arena-w16-cold-start-receipts-"))
+        d.mkdir(parents=True, exist_ok=True)
+        out = lexical_abs(d / "cold-start-restore.json")
+    assert_no_symlink_chain(out)
+    resolved = out.resolve()
+    try:
+        rel = resolved.relative_to(ROOT.resolve())
+        in_tracked_results = "results" in rel.parts
+    except ValueError:
+        in_tracked_results = False
+    if in_tracked_results and os.environ.get("ARENA_ALLOW_HISTORICAL_WRITE") != "1":
+        raise SystemExit(f"refusing to overwrite tracked historical evidence: {resolved}")
+    if os.path.lexists(out):
+        raise SystemExit(f"refusing to overwrite existing output: {out}")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    os.close(fd)
+    atexit.register(lambda p=out: p.unlink(missing_ok=True) if p.is_file() and p.stat().st_size == 0 else None)
+    return out
+
+
+def write_receipt_safely(receipt: dict, out: Path) -> Path:
+    """Write only into the path reserved by this run, including PARTIAL receipts."""
+    if not out.is_file():
+        raise SystemExit(f"reserved output missing: {out}")
+    out.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return out
+
+
 def run(args, cwd: Path, env=None, timeout: int = 900) -> dict:
     p = subprocess.run(args, cwd=str(cwd), env=env, text=True, capture_output=True, timeout=timeout)
     return {
@@ -71,6 +122,7 @@ def main() -> int:
     ).returncode
     if unstaged != 0:
         raise SystemExit("stage all W16 changes before cold-start replay; unstaged diff present")
+    out = reserve_output(os.environ.get("ARENA_W16_COLD_START_OUT"))
     tree_sha = subprocess.check_output(
         ["git", "-C", str(ROOT), "write-tree"], text=True
     ).strip()
@@ -166,12 +218,9 @@ def main() -> int:
         "limits": "One narrow profile and one Node module-load smoke from a fresh tree; not the full W11+ matrix, general readiness or project acceptance.",
         "commands": {"restore": restore, "moduleLoad": module},
     }
-    RESULTS.mkdir(parents=True, exist_ok=True)
-    (RESULTS / "cold-start-restore.json").write_text(
-        json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    write_receipt_safely(receipt, out)
     shutil.rmtree(tmp, ignore_errors=True)
-    print(json.dumps({"status": receipt["status"], "checks": checks, "tree": tree_sha}, ensure_ascii=False))
+    print(json.dumps({"status": receipt["status"], "checks": checks, "tree": tree_sha, "out": str(out)}, ensure_ascii=False))
     return 0 if receipt["status"] == "VERIFIED_SESSION_SPECIFIC" else 1
 
 
