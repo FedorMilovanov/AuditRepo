@@ -137,3 +137,5 @@ Reusable instructions for Arena-based work and sandbox capability setup live in 
 - [Arena W20 Real-Agent Command Validation (2026-12-15)](verification/arena-w20-real-agent-validation-2026-12-15/REPORT.md) — additive W19 causal correction, a minimal real-agent A/B protocol with completed work/time/commands/credits, and narrow W18 safety/false-certification fixes; `12.5×` remains policy replay only. Evidence: [`manifest.json`](verification/arena-w20-real-agent-validation-2026-12-15/manifest.json).
 
 **W20 correction:** W19 is preliminary research, not empirical real-agent efficiency; exact-head CI is a delivery gate, not a whole-mission stop. See the W20 report above.
+
+**W20C/W20D correction (2026-12-15):** serialized owner-directive integration and a narrow `reserve_output()` cleanup-identity fix are recorded in [W20C REPORT.md](verification/arena-w20c-serialized-integration-2026-12-15/REPORT.md) and [W20D REPORT.md](verification/arena-w20d-cleanup-identity-2026-12-15/REPORT.md). `12.5×` remains policy replay only; real-agent validation is `PENDING`; general readiness remains `PARTIAL` and independent integrator review/merge are external.

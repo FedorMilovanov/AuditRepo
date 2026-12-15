@@ -127,3 +127,7 @@ The reproduction command in §9 remains historical evidence, but the active chec
 ### W20C descriptor-binding amendment
 
 Independent control `7743347221` showed that `reserve_output()` closed the exclusive descriptor and `write_receipt_safely()` later reopened the path, permitting replacement or symlink redirection. W20C now keeps the reserved descriptor open, verifies `fstat`/`lstat` device+inode identity without following symlinks, writes through that descriptor and refuses a replaced path. The positive and replacement negative controls are recorded in W20C.
+
+## W20D dated correction — cleanup object identity (2026-12-15)
+
+Independent control `7747002219` on exact W20C HEAD `db6f2adf…` confirmed that the reserved descriptor is retained and write-path replacement is refused, but found that the `atexit` cleanup deleted any current empty regular file at the saved name without checking the reserved descriptor's inode. W20D now removes only the still-open, run-owned object whose `fstat`/`lstat` device+inode and zero size match; after a successful write or any replacement/symlink/closed-descriptor condition, cleanup performs no path deletion. Regression controls cover an empty replacement, symlink replacement, ordinary empty cleanup and a successful nonempty receipt. See [W20D REPORT.md](../arena-w20d-cleanup-identity-2026-12-15/REPORT.md). Historical W16 bytes are unchanged; this is a narrow local safety control, not a full OCR replay or independent W16-AUDIT-03 acceptance.

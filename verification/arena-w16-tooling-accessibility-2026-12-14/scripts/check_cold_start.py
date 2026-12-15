@@ -99,12 +99,28 @@ def reserve_output(explicit: str | None = None) -> Path:
     _RESERVED_FDS[str(out)] = fd
 
     def cleanup(p=out, descriptor=fd):
+        """W20D: remove only this run's unchanged, still-open reserved object."""
         try:
-            os.close(descriptor)
+            fstat = os.fstat(descriptor)
+            lstat = os.lstat(p)
+            same_object = (
+                not p.is_symlink()
+                and fstat.st_dev == lstat.st_dev
+                and fstat.st_ino == lstat.st_ino
+                and fstat.st_size == 0
+                and lstat.st_size == 0
+            )
+            if same_object:
+                p.unlink(missing_ok=True)
         except OSError:
+            # Descriptor already closed after a successful write, path was
+            # replaced/removed, or identity could not be proven: do not delete.
             pass
-        if p.is_file() and not p.is_symlink() and p.stat().st_size == 0:
-            p.unlink(missing_ok=True)
+        finally:
+            try:
+                os.close(descriptor)
+            except OSError:
+                pass
         return None
 
     atexit.register(cleanup)

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "2026-12-15-w20d-check-summary-1",
+  "baseHead": "db6f2adf86dc2e6d4b97b0ce69894afba8cd15a3",
+  "actualMainHead": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "ok": true,
+  "checks": {
+    "twoLateCommentsReadFully": true,
+    "stateAndWriterLeaseReconciled": true,
+    "cleanupIdentityRegressionPass": true,
+    "boundaryControlsPass": true,
+    "repositoryGatesPass": true,
+    "newMainMergeTreeClean": true,
+    "patchApply": true,
+    "prHunkOwnership": true,
+    "realAgentValidationPending": true
+  },
+  "generalReadiness": "PARTIAL",
+  "projectAcceptanceScope": "NOT_REQUIRED",
+  "limits": "Narrow local W20D correction and integration-tree check only. Exact-head hosted CI for the new commit, final-tree merge-tree recheck, independent W18/W16 acceptance, real-agent empirical validation and independent integrator review/merge remain external/PENDING. No merge or product acceptance claim."
+}
