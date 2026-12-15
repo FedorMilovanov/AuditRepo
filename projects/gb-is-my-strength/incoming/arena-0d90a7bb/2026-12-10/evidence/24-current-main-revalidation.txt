@@ -62,10 +62,10 @@ ASTRO Avraam W13:
   versioned route/engine assets from its integrity registry, require interception
   of the intended faulted asset, and verify the inline bootstrap route URL plus
   static-projection photo count. The map design files were not in those two commits.
-  #2570 remains BLOCKED; CI restarted for d004be6. At this query relevant guard,
-  browser, pixel-diff and print checks were queued; some other checks were running.
-  No new-head CI verdict yet. Logs from the superseded head were unavailable, so
-  no failure cause is asserted.
+  #2570 remains BLOCKED; CI restarted for d004be6. At this query `guard` had failed,
+  one witness had passed, and most other checks were queued with several in progress.
+  No complete new-head CI verdict yet. Guard logs were unavailable, so no failure
+  cause is asserted.
 
 The 1440 px and 390 px W13 candidate captures were opened from AuditRepo PR #759,
 head 32005e310b2079ff372100c889a41a1e9b750af2. They are candidate screenshots,

@@ -56,9 +56,9 @@ intended asset request to be intercepted; the edition verifier parses the actual
 inline bootstrap and checks its route URL and the static projection's photo count.
 
 The new head is still OPEN / BLOCKED. Its CI restarted after those commits; at the
-latest query the relevant guard, browser, pixel and print checks were queued, with
-some other checks in progress, so the new head has no verdict yet. The failed logs
-from the superseded head were not retrievable; I am not assigning a failure cause.
+latest query, `guard` had failed, one witness had passed, and most other checks were
+queued with several in progress. The new head therefore has no complete CI verdict.
+The guard logs were not retrievable; I am not assigning a failure cause.
 
 I opened the 1440 px and 390 px W13 release captures from AuditRepo PR #759 at
 `32005e310b2079ff372100c889a41a1e9b750af2`. They are useful candidate screenshots,
