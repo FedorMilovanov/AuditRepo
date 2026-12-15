@@ -70,6 +70,19 @@ stale-move отклоняется (аналог stale-fire в ChoreographyRunner
 manipulation 1:1 с пальцем: интерполяции нет, гейт reduced-motion неприменим
 (`GESTURE_REDUCED_RULE`).
 
+## Совместимость с spatial-atlas-lab (АСТРОЛЯБИЯ-SVG) — `test/atlas-compat.test.ts`
+
+Её камера — SVG viewBox `vb=[x,y,w,h]` (genealogy-/cartography-atlas.html),
+наша — `Camera{x,y,k}`. Маппинг (линейная модель): `k = vpW / w`,
+`cam = [vb.x + w/2, vb.y + h/2]`. Доказано тестами:
+
+| Факт | Статус |
+|---|---|
+| `zoomBy` ≡ `zoomAtScreenPoint` (факторы инвертированы: её factor×ширина, наш×k) | эквивалентность 1e-9, инвариант якоря точный, включая кламп |
+| drag-pan ≡ `panByScreen` | эквивалентность 1e-9 |
+| **Находка:** default `xMidYMid meet` + несовпадение aspect svg-бокса и vb | линейная модель её обработчиков расходится с отрисовкой: X-якорь точен только в центре бокса, на краю (1440×1000 бокс) дрейф **>100px**, X-пань медленнее пальца; Y точен (height-bound). Фикс: считать координаты через meet-трансформ (`s=min(rw/w,rh/h)` + letterbox-офсеты) либо принять нашу камеру `{x,y,k}` |
+| pinch (`touch.ts`) в её атласах отсутствует (только drag) | модуль + H8-разводка готовы к встраиванию |
+
 ## Сборка и тесты
 
 ```bash
