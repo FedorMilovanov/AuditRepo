@@ -4,10 +4,10 @@
  *
  * Wave 13 reported the live route's "Показано 3 из 154" and narrowed it to
  * "the first canvas is small (600x400 -> 4 badges), so the first-paint zoom must be
- * <= 0.01". Wave 15 retracts that: shrinking the canvas does not reach 3 badges
- * until height <= 300, and the page wrapper is `height: 100dvh; min-height: 760px`,
- * so the canvas is never 300 px tall on desktop. The only path to 3 is the
- * MIN_ZOOM clamp, and reaching it needs a 201 px canvas — a transient, not a layout.
+ * <= 0.01". Wave 15 retracts that: 600x400 yields four, while three is a floor
+ * reached throughout canvas heights <= 314.4 px (or any zoom <= 0.0169) — not only
+ * at MIN_ZOOM. The resolved page wrapper budget predicts five badges after a
+ * completed fit; the live first-frame state still needs a browser witness.
  *
  * Instead of arguing about which case the browser is in, this script measures the
  * whole decision surface:

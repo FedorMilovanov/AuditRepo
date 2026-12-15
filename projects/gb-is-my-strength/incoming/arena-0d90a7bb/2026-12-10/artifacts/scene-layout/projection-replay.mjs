@@ -111,10 +111,11 @@ for (const [w, h, label] of [[1600, 1000, 'desktop 1600x1000'], [1440, 900, 'lap
   say(`  ${''.padEnd(18)} fit(all 154) zoom ${fitAll.zoom.toFixed(4)} -> L${sg.getDetailLevel(fitAll.zoom)}`);
 }
 
-hr('2. Canvas size decides the first frame — the "Показано 3 из 154" question');
-// The live route reports "Показано 3 из 154" at first paint. At the steady-state
-// desktop fit (0.0632) this replay gets 5, so either the canvas is smaller at mount
-// or something else differs. Sweep canvas sizes instead of arguing.
+hr('2. Canvas size affects the fitted frame — the "Показано 3 из 154" question');
+// The live route reported "Показано 3 из 154" at first paint. At the steady-state
+// desktop fit (0.0632) this replay gets 5, but WAVE15 establishes that three is a
+// floor across a zoom band. Sweep canvas sizes; the count alone cannot identify the
+// first-frame zoom or distinguish the candidate causes.
 say('canvas          fit zoom   level  visible   which anchors survive');
 for (const [w, h] of [[1600, 1000], [1280, 800], [1024, 700], [900, 600], [800, 500], [700, 450], [600, 400], [500, 360], [420, 320], [390, 844]]) {
   const fit = sg.fitGenealogyView(nodes.filter((n) => overview.has(n.id)), w, h);
@@ -138,32 +139,31 @@ hr('2b. Reproducing the live route\'s "Показано 3 из 154"');
 say('The status bar reports the projection\'s visible count, so the number is a');
 say('measurement of this function, not of the layout. Sweeping zoom with the SAME');
 say('five anchors as candidates:');
-for (const z of [0.005, 0.01, 0.015, 0.02, 0.0244, 0.03, 0.04, 0.05, 0.0632]) {
+for (const z of [0.005, 0.01, 0.012, 0.015, 0.0169, 0.017, 0.02, 0.0244, 0.03, 0.04, 0.05, 0.0632]) {
   const r = sg.projectGenealogy(nodes, edges, z, [], spineIds);
-  say(`  zoom ${z.toFixed(4)}  visible ${r.visibleIds.size}  ${[...r.visibleIds].map((id) => byId.get(id)?.name?.ru).join(', ')}`);
+  const reachability = z < sg.MIN_ZOOM ? '  (projection-only; below MIN_ZOOM)' : '';
+  say(`  zoom ${z.toFixed(4)}  visible ${r.visibleIds.size}  ${[...r.visibleIds].map((id) => byId.get(id)?.name?.ru).join(', ')}${reachability}`);
 }
 say('');
-say('So "3 из 154" is what this projection returns at zoom <= ~0.01 on the anchored');
-say('candidate set, and 4 between 0.02 and 0.0244, and 5 from 0.03 up. The live');
-say('figure therefore pins the shipped first-paint zoom to well BELOW the');
-say('steady-state desktop fit of 0.0632 — the first frame is more zoomed out than');
-say('the fit, which none of my waves had established.');
+say('WAVE 15 RETRACTION: the count does NOT invert to one zoom. Three is the');
+say('projection floor. Every reachable zoom from MIN_ZOOM (0.01) through 0.0169');
+say('produces three, so "3 из 154" does not pin first paint to <= 0.01 or to');
+say('"well below" the desktop fit. See WAVE15 §3 and evidence/23 for the');
+say('function-level floor and measured canvas-height boundaries.');
 say('');
-say('Narrowed by reading the camera effect (GenealogyTree.tsx:193-212): a fit only');
-say('runs when the canvas is first measured, when the lineage filter changes, or on a');
-say('resize while the current level is 0. A resize at any OTHER level recentres and');
-say('keeps the zoom. Two consequences:');
-say('  - on first paint the fit CAN run against a canvas before layout settles, and a');
-say('    small canvas means a small zoom (600x400 -> 0.0227 -> 4 badges);');
-say('  - once the level is 0, resize re-fits, which is why a narrow window keeps the');
-say('    overview stuck at 3-4 badges instead of panning.');
-say('What still needs a browser: the actual first canvas size and the zoom React Flow');
-say('reports. That is one console log — a far narrower ask than "why is it empty".');
+say('The names carry more information than the count: at 0.010 the survivors are');
+say('Adam, David, Christ; at 0.012..0.0169 they are Adam, Abraham, Christ; at');
+say('0.017 the count rises to four. The three-name witness discriminates the');
+say('clamped band from a canvas near its 280 px minimum.');
 say('');
-say('Note the mechanism it exposes: at zoom 0.01 the glyph is 14400 u wide against a');
-say('world 4866 u wide, so a single badge is 3x the width of the entire genealogy and');
-say('the collision box swallows everything. The failure is not "too few candidates",');
-say('it is "the badge does not fit in the world at that scale".');
+say('A 600x400 fitted canvas yields zoom 0.0227 and FOUR badges, not three. The');
+say('camera-effect code makes an early fit a possible cause, but this source replay');
+say('does not reveal which first-frame size or zoom the browser actually used.');
+say('A live browser witness is still needed for the observed canvas/zoom or names.');
+say('');
+say('At zoom 0.01 the glyph is 14400 u wide against a 4866 u tree: the marker');
+say('footprint is still the structural issue at the clamp, but the count alone');
+say('cannot identify that clamp or justify a first-paint zoom claim.');
 
 hr('3. projectGenealogy across the bands');
 

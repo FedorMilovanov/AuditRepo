@@ -17,7 +17,7 @@ overviewIds() -> 5 ids: Адам, Ной, Авраам, Давид, Иисус �
                      fit(all 154) zoom 0.0422 -> L0
 
 ────────────────────────────────────────────────────────────────────────────
-2. Canvas size decides the first frame — the "Показано 3 из 154" question
+2. Canvas size affects the fitted frame — the "Показано 3 из 154" question
 ────────────────────────────────────────────────────────────────────────────
 canvas          fit zoom   level  visible   which anchors survive
 1600x1000       0.0632     0         5      Адам, Ной, Авраам, Давид, Иисус Христос
@@ -48,9 +48,12 @@ the desktop fit is 0.0632 — 4x above that threshold, so all five survive.
 The status bar reports the projection's visible count, so the number is a
 measurement of this function, not of the layout. Sweeping zoom with the SAME
 five anchors as candidates:
-  zoom 0.0050  visible 3  Адам, Давид, Иисус Христос
+  zoom 0.0050  visible 3  Адам, Давид, Иисус Христос  (projection-only; below MIN_ZOOM)
   zoom 0.0100  visible 3  Адам, Давид, Иисус Христос
+  zoom 0.0120  visible 3  Адам, Авраам, Иисус Христос
   zoom 0.0150  visible 3  Адам, Авраам, Иисус Христос
+  zoom 0.0169  visible 3  Адам, Авраам, Иисус Христос
+  zoom 0.0170  visible 4  Адам, Авраам, Давид, Иисус Христос
   zoom 0.0200  visible 4  Адам, Авраам, Давид, Иисус Христос
   zoom 0.0244  visible 4  Адам, Авраам, Давид, Иисус Христос
   zoom 0.0300  visible 5  Адам, Ной, Авраам, Давид, Иисус Христос
@@ -58,27 +61,25 @@ five anchors as candidates:
   zoom 0.0500  visible 5  Адам, Ной, Авраам, Давид, Иисус Христос
   zoom 0.0632  visible 5  Адам, Ной, Авраам, Давид, Иисус Христос
 
-So "3 из 154" is what this projection returns at zoom <= ~0.01 on the anchored
-candidate set, and 4 between 0.02 and 0.0244, and 5 from 0.03 up. The live
-figure therefore pins the shipped first-paint zoom to well BELOW the
-steady-state desktop fit of 0.0632 — the first frame is more zoomed out than
-the fit, which none of my waves had established.
+WAVE 15 RETRACTION: the count does NOT invert to one zoom. Three is the
+projection floor. Every reachable zoom from MIN_ZOOM (0.01) through 0.0169
+produces three, so "3 из 154" does not pin first paint to <= 0.01 or to
+"well below" the desktop fit. See WAVE15 §3 and evidence/23 for the
+function-level floor and measured canvas-height boundaries.
 
-Narrowed by reading the camera effect (GenealogyTree.tsx:193-212): a fit only
-runs when the canvas is first measured, when the lineage filter changes, or on a
-resize while the current level is 0. A resize at any OTHER level recentres and
-keeps the zoom. Two consequences:
-  - on first paint the fit CAN run against a canvas before layout settles, and a
-    small canvas means a small zoom (600x400 -> 0.0227 -> 4 badges);
-  - once the level is 0, resize re-fits, which is why a narrow window keeps the
-    overview stuck at 3-4 badges instead of panning.
-What still needs a browser: the actual first canvas size and the zoom React Flow
-reports. That is one console log — a far narrower ask than "why is it empty".
+The names carry more information than the count: at 0.010 the survivors are
+Adam, David, Christ; at 0.012..0.0169 they are Adam, Abraham, Christ; at
+0.017 the count rises to four. The three-name witness discriminates the
+clamped band from a canvas near its 280 px minimum.
 
-Note the mechanism it exposes: at zoom 0.01 the glyph is 14400 u wide against a
-world 4866 u wide, so a single badge is 3x the width of the entire genealogy and
-the collision box swallows everything. The failure is not "too few candidates",
-it is "the badge does not fit in the world at that scale".
+A 600x400 fitted canvas yields zoom 0.0227 and FOUR badges, not three. The
+camera-effect code makes an early fit a possible cause, but this source replay
+does not reveal which first-frame size or zoom the browser actually used.
+A live browser witness is still needed for the observed canvas/zoom or names.
+
+At zoom 0.01 the glyph is 14400 u wide against a 4866 u tree: the marker
+footprint is still the structural issue at the clamp, but the count alone
+cannot identify that clamp or justify a first-paint zoom claim.
 
 ────────────────────────────────────────────────────────────────────────────
 3. projectGenealogy across the bands

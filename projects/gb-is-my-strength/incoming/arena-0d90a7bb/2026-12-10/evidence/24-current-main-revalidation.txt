@@ -1,0 +1,67 @@
+CURRENT PRODUCT-STATE REVALIDATION
+==================================
+Scope: read-only recheck of the deployed genealogy runtime and the new Atlas candidates.
+No Product files were changed.
+
+CURRENT PRODUCT MAIN / DEPLOYMENT
+---------------------------------
+Repository: FedorMilovanov/gb-is-my-strength
+main:       03a4b617443b7155a2bcfd2f10e662333e7631b2
+Pages deployment 8559425271: same SHA, status success
+Original audit anchor: 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5
+
+Anchor -> current-main blob identity (same blob at both ends):
+  src/components/genealogy/GenealogyTree.tsx       11917bcdc4ef62d1ef6cef5e95f163a84b1ce84f
+  src/components/genealogy/GenealogyTree.css       03c167a6bbb54fbc31d42b60b813539d17ef2f73
+  src/components/genealogy/semanticGraph.ts        e43ef415ea536c95a667e6d34710e37ca056b1cd
+  src/components/genealogy/layout.ts               0e268f6b7475adb5fa0863dfdb8e00295b035052
+  src/components/genealogy/theme.ts                d7c7fc4c52612a28f5baca6bdf9f065ee4b50d68
+  src/pages/rodosloviye/index.astro                f62a2af15cab271be514b715fd557596b6414a4b
+  data/genealogy/v2/publishable/relations.json     a7a9ba0b9790b679508275c541bc1c95c7fb0fb9
+
+`publishable/persons.json` differs by one editorial field only: significance for
+`rhesa--luk-3-27` / Риса (Лк). Counts are unchanged: 154 persons, 181 relations
+(170 parent, 10 spouse, 1 legal-parent); the runtime replay remains 154 nodes,
+170 drawn parent edges, 75 golden-path nodes, and five classic overview anchors.
+
+RE-RUNS ON CURRENT MAIN
+-----------------------
+Product root: /tmp/gb-current at the SHA above. Dependency: @dagrejs/dagre@3.1.5
+installed under /tmp/audit-deps, outside AuditRepo.
+
+  GB_SOURCE=/tmp/gb-current GB_DEPS=/tmp/audit-deps node artifacts/scene-layout/badge-budget.mjs
+  GB_SOURCE=/tmp/gb-current GB_DEPS=/tmp/audit-deps node artifacts/scene-layout/projection-replay.mjs /tmp/gb-current /tmp
+  GB_SOURCE=/tmp/gb-current node --test artifacts/scene-layout/scene-layout.test.mjs
+
+Results:
+  badge budget: byte-identical to evidence/23 after replacing only the source-root
+    string `/tmp/gb-current` with `/tmp/gb850` (diff exit 0)
+  projection replay: evidence/21 was regenerated with the explicit WAVE15
+    retraction (numeric replay unchanged); current main matches it after the same
+    path normalization (diff exit 0)
+  scene-layout.test.mjs: 30 pass / 0 fail
+
+Therefore the Wave 15 floor/thresholds remain reproducible on current main for the
+classic/default genealogy renderer. This is source + certified-data evidence, not a
+new browser screenshot of the live first frame.
+
+NEW TRACKS — STATUS AS QUERIED
+------------------------------
+Product PR #2536, G09 spatial-atlas candidate:
+  OPEN, head 8d09404dd0119806e7b0df6c3c035716f684048a, behind main.
+  SpatialAtlasView.tsx is absent from current main. PR description says the new
+  10-anchor / 13-cluster SVG view is opt-in (`?atlas=svg` / `❖ Атлас`); classic is
+  still the deployed default. Its visual/owner acceptance remains separate.
+
+ASTRO Avraam W13:
+  Product PR #2557 OPEN at 488b13aeaffb94bdbd0b94160ba605591a80de35; the stated
+  canonical integration successor is Product PR #2570, OPEN at
+  7ba33bc54272821165d614f5f61c11851e9d298b, based on current main.
+  Current main has the Avraam route but not the W13 hashed engine bundle.
+  #2570 is BLOCKED: guard and public-surface-browser-matrix failed; pixel-diff and
+  a4-paper passed; production-like build was still in progress. Failed-run logs
+  were not retrievable from this sandbox, so no failure cause is asserted.
+
+The 1440 px and 390 px W13 candidate captures were opened from AuditRepo PR #759,
+head 32005e310b2079ff372100c889a41a1e9b750af2. They are candidate screenshots,
+not production evidence and not genealogy-scene evidence.

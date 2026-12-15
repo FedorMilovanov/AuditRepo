@@ -51,16 +51,20 @@
 | `evidence/19` | Full run of that module over the certified corpus plus five deliberately broken inputs |
 | `WAVE12.md` | Twelfth wave: the shipped dagre layout replayed outside the browser — bbox, rows, binding axis, and three of my own numbers retracted |
 | `evidence/20-dagre-replay.txt` | Real dagre coordinates, row widths, which axis binds the fit, and per-person agreement with my pure model |
-| `WAVE13.md` | Thirteenth wave: the projection layer executed from product source — why the overview shows five badges and four dashed paths, and how "3 из 154" pins the first-paint zoom to ≲0.01 |
-| `evidence/21-projection-replay.txt` | `semanticGraph.ts` run directly: camera fit, canvas sweep, the zoom at which Noah and Abraham drop out, the 0.30 cliff, folded-edge counts |
+| `WAVE13.md` | Thirteenth wave: projection replay; its inference that "3 из 154" pins first-paint zoom was retracted in WAVE15 |
+| `evidence/21-projection-replay.txt` | `semanticGraph.ts` run directly: camera fit, canvas/zoom sweep, folded-edge counts; the WAVE15 retraction is attached to the replay |
 | `WAVE14.md` | Fourteenth wave: two patches applied to the product source and measured — the badge-in-world fix restores Noah and Abraham; the fit-cap removal is inert |
 | `WAVE15.md` | Fifteenth wave: visible count is a step function of canvas HEIGHT with a floor of three — retracts the wave-13 reading that «3 из 154» pins the zoom, and shows the three badge NAMES discriminate the remaining cases |
 | `evidence/22-patch-experiment.txt` | The patches verbatim, pristine/P1/P2/P1+P2 across canvases and zooms, and the 5-vs-27 composition gap |
+| `evidence/23-badge-budget.txt` | Executed projection: height thresholds, the floor at three, width sweep, CSS budget, and the name-based discriminator |
+| `WAVE16.md` | Revalidation against current Product `main`; separates deployed classic genealogy from the open spatial-atlas and ASTRO Avraam W13 candidates |
+| `evidence/24-current-main-revalidation.txt` | Current-main blob identities and reruns; live deployment and current candidate-PR state, with scope boundaries |
 
 Reproduction is deterministic: the harness reads only `data/genealogy/v2/publishable/{persons,relations}.json` at the anchor above and re-implements the shipped `layout.ts` parameters. See `artifacts/README.md`.
 
 ## Evidence-anchor note (validator contract)
 
-Audited anchor: `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`
-Live snapshot: GitHub Pages deployment `850a1ca4` (`2026-12-10T11:24:47Z`), route `https://gospod-bog.ru/rodosloviye/`
-Artifact identity: `evidence/01..06` generated 2026-12-10 from that anchor; `artifacts/` scripts are the generators.
+Audited intake anchor: `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`
+Intake live snapshot (historical): GitHub Pages deployment `850a1ca4` (`2026-12-10T11:24:47Z`), route `https://gospod-bog.ru/rodosloviye/`
+Current-main revalidation: see WAVE16 / `evidence/24-current-main-revalidation.txt` (`03a4b617`, Pages deployment status success).
+Artifact identity: `evidence/01..06` generated 2026-12-10 from the intake anchor; `artifacts/` scripts are the generators.
