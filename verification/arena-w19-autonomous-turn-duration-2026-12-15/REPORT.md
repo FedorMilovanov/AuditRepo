@@ -19,12 +19,12 @@
 
 ## 2. Первопричина
 
-**Первопричина — критерий завершения хода, усиленный стратегией планирования.** Не модель, не отсутствие `PROACTIVE EXECUTION` и не видимый оркестраторный лимит.
+**Причина различия длительности не установлена:** критерий завершения и стратегия планирования — непроверенные гипотезы, а не причинный вывод.
 
 | Фактор | Статус | Вывод |
 |---|---|---|
-| Критерий завершения | `VERIFIED_SESSION_SPECIFIC` | **Главная причина.** Линза-13 заканчивает ход только при внешнем gate (`CI/review/merge/HOLD`), неустранимом `BLOCKED`, решении владельца или полном исчерпании известной разрешённой работы. В коротких ходах локальным концом становится первый полезный блок, короткий вопрос владельцу, ACK, `NEEDS REVIEW` или ожидание ответа. |
-| Стратегия планирования | `VERIFIED_SESSION_SPECIFIC` | Каждый шаг создаёт точный receipt и следующий проверяемый шаг: комментарии → карта находок → исправление → negative controls → patch/manifest → commit/push/readback → exact-head CI → PR body/comments → финальный ответ. Сводка не считается шагом очереди. |
+| Критерий завершения | `NOT_TESTED` | Нет сопоставимой live-телеметрии, позволяющей установить причинный эффект. |
+| Стратегия планирования | `NOT_TESTED` | Нельзя установить её вклад по детерминированной симуляции. |
 | Масштаб поручения | `PARTIAL` | Активная миссия AuditRepo: 88 commits от MAIN, один delivery PR #762, накопленные аудиты и внешние gate дают длинную дорожку. Но владелец указал, что работа оставалась и в коротких ходах MAX GB; масштаб сам по себе не объясняет останов. |
 | Контекст | `PARTIAL` | Накопленная память W11–W18, один ref/PR и точные правила evidence увеличивают число доступных шагов. Тот же контекст не заставляет агента продолжать, если он локально решил «ответил — значит закончил». |
 | Конфигурация сессии | `NOT_TESTED` | Та же платформа и инструменты; W16–W18 имели Drive off, W19 — Drive on при сохранении плотного хода. Внутренние лимиты/квоты не раскрыты. |
@@ -51,19 +51,13 @@ UNTIL EXTERNAL GATE: do not wait for another CONTINUE — while known authorized
 
 ## 4. Эксперимент
 
-[`scripts/turn_policy_replay.py`](scripts/turn_policy_replay.py) прогоняет одну и ту же конечную очередь из **12 реальных рабочих единиц** (каждая — `sha256sum` + `git hash-object` tracked source, JSON-receipt и readback) при трёх политиках, **5 повторов** на политику:
+Исторический [`turn-policy-replay.json`](results/turn-policy-replay.json) сохраняется как свидетельство v1, но не подтверждает эффективность команды: в нём две ветви искусственно останавливались после одного блока, а третья выполняла двенадцать. Число команд смешивалось с записью фиктивного gate. Прежний коэффициент не является измерением производительности, причинности или поведения агента.
 
-1. `baseline_summary` — «сделай один полезный блок, напиши короткую сводку, заверши ход»;
-2. `proactive_only` — текст `PROACTIVE EXECUTION` без явного «не завершай ход сводкой»; в replay сохраняет локальный stop после первого блока;
-3. `cueg_command` — команда «ДО ГЕЙТА» из §3.
-
-Меняется только stop-predicate и требование receipt на каждом шаге. Медианный результат: `baseline_summary` и `proactive_only` — **1 шаг / 2 команды / локальная сводка**; `cueg_command` — **12 шагов / 25 команд / external gate**; множитель плотности **12.5×**. Результаты и negative controls: [`turn-policy-replay.json`](results/turn-policy-replay.json), сводка: [`negative-controls.json`](results/negative-controls.json).
-
-Проверены отрицательные контроли: пустая очередь → `workExhausted`; `BLOCKED` → ранняя остановка; решение владельца → ранняя остановка; обычная очередь → `externalGate`; baseline/proactive-only → один блок; бесконечного цикла нет. Это **детерминированный policy replay с реальными командами**, а не измерение чужого живого агента, задержки модели или скрытого orchestrator timeout.
+Новый [`scripts/turn_policy_replay.py`](scripts/turn_policy_replay.py) выполняет одинаковые проверенные задачи в двух повторяемых сценариях и записывает новый результат только в указанный `--out` вне checkout. Он учитывает завершённые задачи, subprocess-команды и время отдельно; вызовы инструментов агента не наблюдаются (`null`). Это структурный контроль, не A/B живых агентов и не доказательство переносимости. Live-телеметрия и независимая проверка остаются `NOT_TESTED`.
 
 ## 5. Что переносится, а что нет
 
-- **Переносится:** явный внешний критерий остановки, отказ от преждевременной сводки, самогенерируемая очередь узких шагов, receipt/проверка после каждого шага, продолжение при ожидании CI/review.
+- **Кандидат для проверки:** полезная разрешённая работа при ожидании локального CI/review, с соблюдением scope HOLD и существующих полномочий. Эффективность команды не установлена.
 - **Не переносится как гарантия:** конкретная модель, провайдер, скрытая конфигурация сессии, orchestrator, 41–70 минут как норма, 36–74 команды как KPI. Operating Model §25 прямо запрещает оценивать количество команд или длительность сеанса.
 - **Статус переноса:** `PARTIAL`; внешний gate `PENDING` — независимый replay команды другим агентом в его собственной writer lane. Второго writer, второй ветки, второго PR и нового регламента W19 не создавал.
 - Общая готовность `PARTIAL`; project acceptance `NOT_REQUIRED`; WebKit point 05 `PARTIAL`, point 08 `PENDING`; точные статусы — [`capability-map.json`](results/capability-map.json).
@@ -77,7 +71,7 @@ W19 добавлен как датированный раздел в [`README.md
 ```bash
 python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/run_all.py
 python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/measure_event_windows.py
-python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/turn_policy_replay.py
+python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/turn_policy_replay.py --out /tmp/w19-new-controlled-replay.json
 python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/check_links.py
 python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/check_pr_intersections.py
 python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/check_main_integration.py

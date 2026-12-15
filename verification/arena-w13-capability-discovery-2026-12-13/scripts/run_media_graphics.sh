@@ -6,7 +6,8 @@ REPO_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 SCRIPTS="$REPO_ROOT/verification/arena-w13-capability-discovery-2026-12-13/scripts"
 export PREFIX="${PREFIX:-/tmp/arena-w13-runtime}"
 export WEBKIT_INSTALL="${WEBKIT_INSTALL:-/home/user/arena-w13-webkit}"
-export WORK=/tmp/arena-w13-smoke/browser
+export WORK="$(mktemp -d /tmp/arena-w13-browser.XXXXXXXX)"
+trap 'rm -rf -- "$WORK"' EXIT
 mkdir -p "$WORK/chromium-libs" "$WORK/tmp" "$REPO_ROOT/verification/arena-w13-capability-discovery-2026-12-13/results/graphics"
 
 # Reuse extracted AL2023 libraries when present; otherwise restore from pinned npm package.
@@ -15,9 +16,9 @@ if [[ ! -f "$WORK/chromium-libs/lib/libnspr4.so" ]]; then
   tar -xf "$WORK/al2023.tar" -C "$WORK/chromium-libs" --no-same-owner
 fi
 
-export NODE_PATH="$PREFIX/node_modules:$WEBKIT_INSTALL/node/node_modules"
+export NODE_PATH="$PREFIX/w13-extension/node_modules:$PREFIX/node_modules:$WEBKIT_INSTALL/node/node_modules"
 export TMPDIR="$WORK/tmp"
 export LD_LIBRARY_PATH="$WORK/chromium-libs/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export PYTHONPATH="$PREFIX/site-packages-w13:$PREFIX/site-packages"
+export PYTHONPATH="$PREFIX/w13-extension/site-packages-w13:$PREFIX/site-packages"
 
 python3 "$SCRIPTS/media_graphics.py"

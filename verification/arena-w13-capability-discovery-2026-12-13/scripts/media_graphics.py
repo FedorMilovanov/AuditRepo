@@ -15,12 +15,12 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 PREFIX = Path(os.environ.get("PREFIX", "/tmp/arena-w13-runtime"))
 WEBKIT_INSTALL = Path(os.environ.get("WEBKIT_INSTALL", "/home/user/arena-w13-webkit"))
-W13 = PREFIX / "site-packages-w13"
+W13 = PREFIX / "w13-extension/site-packages-w13"
 OLD = PREFIX / "site-packages"
 WORK = Path(tempfile.mkdtemp(prefix="arena-w13-media-"))
 FFMPEG = PREFIX / "node_modules/@ffmpeg-installer/linux-x64/ffmpeg"
 FFPROBE = PREFIX / "node_modules/@ffprobe-installer/linux-x64/ffprobe"
-NODE_PATH = f"{PREFIX / 'node_modules'}:{WEBKIT_INSTALL / 'node/node_modules'}"
+NODE_PATH = f"{PREFIX / 'w13-extension/node_modules'}:{PREFIX / 'node_modules'}:{WEBKIT_INSTALL / 'node/node_modules'}"
 
 RESULTS.mkdir(parents=True, exist_ok=True)
 

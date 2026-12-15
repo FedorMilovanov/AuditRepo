@@ -101,30 +101,135 @@ class WebkitTests(unittest.TestCase):
             self.assertIn('--clearenv', args)
 
 class RecoverySafetyTests(unittest.TestCase):
-    def test_existing_prefix_preserved_and_fresh_starts_without_network(self):
+    def test_extension_uses_existing_base_and_refuses_existing_or_symlink(self):
         module = load('recovery_safety', 'verification/arena-w13-capability-discovery-2026-12-13/scripts/dependency_recovery.py')
         def configure(prefix):
             module.PREFIX = prefix
-            module.RESULTS = prefix / 'results'
-            module.WHEELHOUSE = prefix / 'wheelhouse'
-            module.NPM_TARBALLS = prefix / 'npm-tarballs'
-            module.OFFLINE_NPM = prefix / 'offline-npm'
-            module.UV_PREFIX = prefix / 'uv'
-            module.UV_TARGET = prefix / 'uv-offline-target'
-            module.W13_PY = prefix / 'site-packages-w13'
+            ext = module.EXTENSION = prefix / 'w13-extension'
+            module.RESULTS = ext / 'results'
+            module.WHEELHOUSE = ext / 'wheelhouse'
+            module.NPM_TARBALLS = ext / 'npm-tarballs'
+            module.OFFLINE_NPM = ext / 'offline-npm'
+            module.UV_PREFIX = ext / 'uv'
+            module.UV_TARGET = ext / 'uv-offline-target'
+            module.W13_PY = ext / 'site-packages-w13'
         with tempfile.TemporaryDirectory() as d:
             root = pathlib.Path(d)
             existing = root / 'existing'; existing.mkdir()
             sentinel = existing / 'sentinel'; sentinel.write_text('preserve')
+            ext = existing / 'w13-extension'; ext.mkdir()
+            old = ext / 'sentinel'; old.write_text('old')
             configure(existing)
             with patch.object(module, 'run', side_effect=AssertionError('network must not run')):
                 with self.assertRaises(FileExistsError): module.main()
-            self.assertEqual(sentinel.read_text(), 'preserve')
+            self.assertEqual((sentinel.read_text(), old.read_text()), ('preserve', 'old'))
             link = root / 'alias'; link.symlink_to(existing, target_is_directory=True)
-            configure(link / 'new')
+            configure(link)
             with self.assertRaises(OSError): module.main()
-            self.assertEqual(sentinel.read_text(), 'preserve')
-            fresh = root / 'fresh'; configure(fresh)
+            fresh = root / 'base'; fresh.mkdir(); (fresh / 'sentinel').write_text('manager')
+            configure(fresh)
             with patch.object(module, 'run', side_effect=RuntimeError('stopped before network')):
                 with self.assertRaisesRegex(RuntimeError, 'stopped before network'): module.main()
-            self.assertTrue((fresh / 'wheelhouse').is_dir())
+            self.assertTrue((fresh / 'w13-extension/wheelhouse').is_dir())
+            self.assertEqual((fresh / 'sentinel').read_text(), 'manager')
+
+class EvidenceSafetyTests(unittest.TestCase):
+    def test_w16_refuses_existing_or_in_tree_receipt(self):
+        import subprocess
+        script = ROOT / 'verification/arena-w16-tooling-accessibility-2026-12-14/scripts/check_cold_start.py'
+        historic = ROOT / 'verification/arena-w16-tooling-accessibility-2026-12-14/results/cold-start-restore.json'
+        before = hashlib.sha256(historic.read_bytes()).digest()
+        with tempfile.TemporaryDirectory() as d:
+            existing = pathlib.Path(d) / 'receipt.json'; existing.write_text('sentinel')
+            for out in (historic, existing):
+                p = subprocess.run(['python3', str(script), '--out', str(out)], text=True, capture_output=True)
+                self.assertNotEqual(p.returncode, 0)
+            self.assertEqual(existing.read_text(), 'sentinel')
+        self.assertEqual(hashlib.sha256(historic.read_bytes()).digest(), before)
+
+    def test_smoke_rejects_stale_receipt_directory_before_commands(self):
+        import argparse
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d); prefix = root / 'prefix'; prefix.mkdir()
+            results = root / 'results'; results.mkdir()
+            for name in manager.EXPECTED_SMOKE_RECEIPTS:
+                (results / name).write_text('{"status":"VERIFIED"}')
+            args = argparse.Namespace(prefix=str(prefix), results_dir=str(results), work=str(root / 'work'))
+            with patch.object(manager, 'run', side_effect=AssertionError('must not run')):
+                with self.assertRaises(SystemExit): manager.cmd_smoke(args)
+            self.assertEqual(len(list(results.glob('*.json'))), len(manager.EXPECTED_SMOKE_RECEIPTS))
+
+    def test_extension_and_base_node_modules_both_resolve(self):
+        import os, subprocess
+        with tempfile.TemporaryDirectory() as d:
+            base = pathlib.Path(d)
+            for directory, name in ((base / 'node_modules', 'basefixture'),
+                                    (base / 'w13-extension/node_modules', 'extfixture')):
+                package = directory / name; package.mkdir(parents=True)
+                (package / 'index.js').write_text('module.exports = '+json.dumps(name))
+            env = dict(os.environ, NODE_PATH=f'{base}/w13-extension/node_modules:{base}/node_modules')
+            p = subprocess.run(['node', '-e', "console.log(require('basefixture'),require('extfixture'))"], env=env, text=True, capture_output=True)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertEqual(p.stdout.strip(), 'basefixture extfixture')
+
+class BaselineControls(unittest.TestCase):
+    def test_disk_probe_baseline_vs_fix_in_disposable_fixture(self):
+        import ast, subprocess
+        rel = 'scripts/arena-runtime-manager/native_build_test.py'
+        original = subprocess.check_output(['git', 'show', 'c47bf95:'+rel], cwd=ROOT, text=True)
+        current = (ROOT / rel).read_text()
+        def exercise(source, directory):
+            tree = ast.parse(source)
+            loop = next(n for n in ast.walk(tree) if isinstance(n, ast.For)
+                        and isinstance(n.target, ast.Tuple)
+                        and [getattr(x, 'id', '') for x in n.target.elts] == ['label', 'base'])
+            class Redirect(ast.NodeTransformer):
+                def visit_Constant(self, node):
+                    return ast.copy_location(ast.Constant(str(directory)), node) if node.value == '/tmp' else node
+            module = ast.fix_missing_locations(ast.Module(body=[Redirect().visit(loop)], type_ignores=[]))
+            sentinel = directory / 'arena-w11-disk-tmp.bin'; sentinel.write_text('keep')
+            scope = {'pathlib':pathlib, 'tempfile':tempfile, 'hashlib':hashlib,
+                     'work':directory / 'work', 'blob':b'probe', 'results':{}}
+            exec(compile(module, '<isolated-disk-probe>', 'exec'), scope)
+            return sentinel.exists() and sentinel.read_text() == 'keep'
+        with tempfile.TemporaryDirectory() as d:
+            baseline = pathlib.Path(d) / 'baseline'; baseline.mkdir()
+            fixed = pathlib.Path(d) / 'fixed'; fixed.mkdir()
+            self.assertFalse(exercise(original, baseline))
+            self.assertTrue(exercise(current, fixed))
+
+    def test_recovery_baseline_attempts_removal_without_deleting(self):
+        import subprocess, types
+        rel = 'verification/arena-w13-capability-discovery-2026-12-13/scripts/dependency_recovery.py'
+        source = subprocess.check_output(['git', 'show', 'c47bf95:'+rel], cwd=ROOT, text=True)
+        baseline = types.ModuleType('old_recovery')
+        baseline.__file__ = str(ROOT / rel)
+        exec(compile(source, baseline.__file__, 'exec'), baseline.__dict__)
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d); victim = root / 'wheelhouse'; victim.mkdir()
+            sentinel = victim / 'sentinel'; sentinel.write_text('keep')
+            baseline.RESULTS = root / 'results'; baseline.WHEELHOUSE = victim
+            baseline.NPM_TARBALLS = root / 'tarballs'; baseline.OFFLINE_NPM = root / 'offline'
+            baseline.UV_PREFIX = root / 'uv'; baseline.UV_TARGET = root / 'target'; baseline.W13_PY = root / 'python'
+            with patch.object(baseline.shutil, 'rmtree', side_effect=RuntimeError('removal intercepted')) as removal:
+                with self.assertRaisesRegex(RuntimeError, 'removal intercepted'): baseline.main()
+            removal.assert_called_once_with(victim)
+            self.assertEqual(sentinel.read_text(), 'keep')
+
+class AggregationTests(unittest.TestCase):
+    def test_expected_checks_schema_and_exact_provenance(self):
+        import sys
+        directory = ROOT / 'verification/arena-w17-cross-project-access-2026-12-14'
+        sys.path.insert(0, str(directory))
+        try: summary = load('summary_w17_test', 'verification/arena-w17-cross-project-access-2026-12-14/run_check_summary.py')
+        finally: sys.path.pop(0)
+        expected = {'first', 'second'}
+        good = {'status':'VERIFIED_SESSION_SPECIFIC', 'schemaVersion':'schema',
+                'tree':'head', 'checks':{'first':True, 'second':True}}
+        self.assertTrue(summary.receipt_checks(good, expected, 'schema', 'tree', 'head'))
+        invalid = [dict(good, checks={f'fake{i}':True for i in range(10)}),
+                   dict(good, schemaVersion='other'), dict(good, tree='old'),
+                   dict(good, checks={'first':True, 'second':False})]
+        for receipt in invalid:
+            self.assertFalse(summary.receipt_checks(receipt, expected, 'schema', 'tree', 'head'))
+        self.assertFalse(summary.receipt_checks(good, expected, 'schema', 'tree', None))

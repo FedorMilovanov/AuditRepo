@@ -407,7 +407,7 @@ async function run() {
 
   if (ENGINE === 'chromium') {
     await check(record, 'puppeteerCoreAlternative', async () => {
-      const puppeteer = require(path.join(PREFIX, 'node_modules/puppeteer-core'));
+      const puppeteer = require(path.join(PREFIX, 'w13-extension/node_modules/puppeteer-core'));
       const Chromium = (await import('file://' + path.join(PREFIX, 'node_modules/@sparticuz/chromium/build/index.js'))).default;
       const executablePath = await Chromium.executablePath();
       const b = await puppeteer.launch({
@@ -419,7 +419,7 @@ async function run() {
         const p = await b.newPage();
         await p.setContent('<title>puppeteer w13</title><button id=x>go</button>');
         await p.click('#x');
-        return { title: await p.title(), version: await b.version(), puppeteerVersion: require(path.join(PREFIX, 'node_modules/puppeteer-core/package.json')).version };
+        return { title: await p.title(), version: await b.version(), puppeteerVersion: require(path.join(PREFIX, 'w13-extension/node_modules/puppeteer-core/package.json')).version };
       } finally { await b.close(); }
     });
   }

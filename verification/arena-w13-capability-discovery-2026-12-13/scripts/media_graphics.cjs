@@ -108,7 +108,7 @@ async function run() {
   const browser = launched.browser;
   const context = await browser.newContext({ viewport: { width: 800, height: 600 } });
   const page = await context.newPage();
-  const threeBuild = path.join(PREFIX, 'node_modules/three/build');
+  const threeBuild = path.join(PREFIX, 'w13-extension/node_modules/three/build');
 
   await page.route(ORIGIN + '/**', async (route) => {
     const url = route.request().url();

@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 PREFIX = Path(os.environ.get("PREFIX", "/tmp/arena-w13-runtime"))
-W13 = PREFIX / "site-packages-w13"
+W13 = PREFIX / "w13-extension/site-packages-w13"
 OLD = PREFIX / "site-packages"
 sys.path.insert(0, str(OLD))
 sys.path.insert(0, str(W13))

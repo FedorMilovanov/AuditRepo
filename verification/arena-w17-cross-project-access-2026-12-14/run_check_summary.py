@@ -15,6 +15,15 @@ def run(args, cwd=ROOT):
     return subprocess.run(args, cwd=str(cwd), text=True, capture_output=True)
 
 
+def receipt_checks(receipt, names, schema, provenance_field, expected):
+    checks = receipt.get("checks")
+    return (receipt.get("status") == "VERIFIED_SESSION_SPECIFIC"
+            and receipt.get("schemaVersion") == schema
+            and bool(expected) and receipt.get(provenance_field) == expected
+            and isinstance(checks, dict) and names <= checks.keys()
+            and all(value is True for value in checks.values()))
+
+
 def main() -> int:
     doc = load(f"{PKG.relative_to(ROOT).as_posix()}/results/doc-map-links.json")
     cold = load(f"{PKG.relative_to(ROOT).as_posix()}/results/cross-project-cold-start.json")
@@ -28,10 +37,11 @@ def main() -> int:
     whitespace = run(["git", "diff", "--cached", "--check", "--", ".", f":(exclude){PATCH_REL}"])
     status = run(["git", "status", "--short"])
     patch_file = ROOT / PATCH_REL
-    def required_checks(receipt, names):
-        c = receipt.get("checks")
-        return (isinstance(c, dict) and names <= c.keys()
-                and all(v is True for v in c.values()))
+    head = run(["git", "rev-parse", "HEAD"])
+    tree = run(["git", "rev-parse", "HEAD^{tree}"])
+    clean = status.returncode == 0 and not status.stdout.strip()
+    exact_head = head.stdout.strip() if clean and head.returncode == 0 else None
+    exact_tree = tree.stdout.strip() if clean and tree.returncode == 0 else None
 
     cold_checks = {"allTenDocMapsHaveW17Marker", "projectDocMapLinksToReadme",
         "projectDocMapHasNoRestoreCommand", "readmeW17WaveLink", "readmeProjectEntrypointSentence",
@@ -44,10 +54,10 @@ def main() -> int:
 
     checks = {
         "project_doc_map_links": doc.get("status") == "VERIFIED_SESSION_SPECIFIC" and doc.get("ok") is True,
-        "cross_project_cold_start": cold.get("status") == "VERIFIED_SESSION_SPECIFIC" and required_checks(cold, cold_checks),
+        "cross_project_cold_start": receipt_checks(cold, cold_checks, "2026-12-14-w17-cross-project-cold-start-1", "sourceStagedTreeSha", exact_tree),
         "pr_hunk_ownership": bool(pr.get("ok")) and sum(x["numericRangeOverlap"] for r in pr["pulls"] for x in r["intersections"]) == 0 and sum(len(r["w17SpecificConflictRegions"]) for r in pr["pulls"]) == 0,
         "patch_apply": patch.get("status") == "VERIFIED_SESSION_SPECIFIC" and not patch.get("mismatches") and patch_file.is_file(),
-        "main_integration": mainint.get("status") == "VERIFIED_SESSION_SPECIFIC" and required_checks(mainint, main_checks),
+        "main_integration": receipt_checks(mainint, main_checks, "2026-12-14-w17-main-integration-1", "headShaAtCheck", exact_head),
         "documentation_links": links.get("ok") is True and not links.get("brokenLinks"),
         "capability_map": cap.get("capabilityCount") == len(cap.get("capabilities", [])) and cap.get("statusCounts", {}).get("PARTIAL", 0) > 0,
         "validator_pass": validator.returncode == 0 and "AUDITREPO VALIDATION: PASS" in validator.stdout,

@@ -8,14 +8,15 @@ SCRIPTS="$REPO_ROOT/verification/arena-w13-capability-discovery-2026-12-13/scrip
 RESULTS="$REPO_ROOT/verification/arena-w13-capability-discovery-2026-12-13/results"
 export PREFIX="${PREFIX:-/tmp/arena-w13-runtime}"
 export WEBKIT_INSTALL="${WEBKIT_INSTALL:-/home/user/arena-w13-webkit}"
-export WORK=/tmp/arena-w13-smoke/browser
+export WORK="$(mktemp -d /tmp/arena-w13-browser.XXXXXXXX)"
+trap 'rm -rf -- "$WORK"' EXIT
 mkdir -p "$WORK/chromium-libs" "$WORK/tmp" "$RESULTS/browser"
 
 # Extract the pinned AL2023 runtime libraries for @sparticuz/chromium.
 node -e 'const fs=require("fs"),zlib=require("zlib");const p=process.env;fs.writeFileSync(`${p.WORK}/al2023.tar`,zlib.brotliDecompressSync(fs.readFileSync(`${p.PREFIX}/node_modules/@sparticuz/chromium/bin/al2023.tar.br`)))'
 tar -xf "$WORK/al2023.tar" -C "$WORK/chromium-libs" --no-same-owner
 
-export NODE_PATH="$PREFIX/node_modules:$WEBKIT_INSTALL/node/node_modules"
+export NODE_PATH="$PREFIX/w13-extension/node_modules:$PREFIX/node_modules:$WEBKIT_INSTALL/node/node_modules"
 export TMPDIR="$WORK/tmp"
 export LD_LIBRARY_PATH="$WORK/chromium-libs/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 

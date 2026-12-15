@@ -198,3 +198,7 @@ git ls-remote origin main arena/c13e3c10-auditrepo
 ## W16 path note — 2026-12-14
 
 Active links in this historical report were updated from `tools/arena-runtime-manager/...` to the current canonical `scripts/arena-runtime-manager/...`. The W12/W13 patches, manifests and JSON receipts are immutable and retain the pre-W16 path at their exact historical commits; see [`RUNTIME_MANAGER.md`](../arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md) §W16.
+
+## Remediation note — W13 recovery isolation
+
+The active recovery now requires an existing manager `PREFIX` and exclusively creates its `w13-extension` child. W13 Python and npm additions, wheelhouse, and new receipts are stored in that child; manager-owned `site-packages`, `node_modules`, and historical tracked receipts are not removed or overwritten by the recovery. W13 smoke entrypoints use the extension together with the manager runtime. If the extension already exists (including a symlink), recovery fails without deleting it; select a fresh manager prefix rather than deleting data. The resulting `dependency-recovery.json` path is printed by the script. This is an implementation change, not a claim that a full online recovery or browser replay has passed on the current head.

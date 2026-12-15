@@ -17,13 +17,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = Path(os.path.abspath(os.environ.get("PREFIX", "/tmp/arena-w13-runtime")))
-RESULTS = PREFIX / "results"
-WHEELHOUSE = PREFIX / "wheelhouse"
-NPM_TARBALLS = PREFIX / "npm-tarballs"
-OFFLINE_NPM = PREFIX / "offline-npm"
-UV_PREFIX = PREFIX / "uv"
-UV_TARGET = PREFIX / "uv-offline-target"
-W13_PY = PREFIX / "site-packages-w13"
+# Keep the manager-owned runtime intact. The W13 extension must not exist yet.
+EXTENSION = PREFIX / "w13-extension"
+RESULTS = EXTENSION / "results"
+WHEELHOUSE = EXTENSION / "wheelhouse"
+NPM_TARBALLS = EXTENSION / "npm-tarballs"
+OFFLINE_NPM = EXTENSION / "offline-npm"
+UV_PREFIX = EXTENSION / "uv"
+UV_TARGET = EXTENSION / "uv-offline-target"
+W13_PY = EXTENSION / "site-packages-w13"
 REQ = ROOT / "scripts" / "requirements-w13.txt"
 NPM_PACKAGES = [
     "puppeteer-core@26.1.0",
@@ -55,17 +57,15 @@ def sha256(path: Path) -> str:
 
 
 def main() -> int:
-    # Create via parent directory descriptors: reject existing entries and
-    # never traverse symlinks, even when a parent is replaced concurrently.
-    if PREFIX == Path(PREFIX.anchor):
-        raise RuntimeError("root is not a recovery prefix")
+    # Open the existing manager runtime without following any symlink. Create
+    # only a new extension; do not mutate or remove its pre-existing contents.
     fd = os.open(PREFIX.anchor, os.O_RDONLY | os.O_DIRECTORY)
     try:
-        for part in PREFIX.parts[1:-1]:
+        for part in PREFIX.parts[1:]:
             child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
             os.close(fd)
             fd = child
-        os.mkdir(PREFIX.name, mode=0o700, dir_fd=fd)
+        os.mkdir(EXTENSION.name, mode=0o700, dir_fd=fd)
     finally:
         os.close(fd)
     RESULTS.mkdir()
@@ -75,6 +75,7 @@ def main() -> int:
     receipt = {
         "schemaVersion": "2026-12-13-w13-dependency-recovery",
         "prefix": str(PREFIX),
+        "extension": str(EXTENSION),
         "w13PythonTarget": str(W13_PY),
         "wheelhouse": str(WHEELHOUSE),
         "requirements": REQ.read_text().strip().splitlines(),
@@ -156,21 +157,21 @@ def main() -> int:
 
     # 4. Exact npm install into the isolated prefix; no lifecycle scripts.
     cmd = [
-        "npm", "install", "--prefix", PREFIX, "--ignore-scripts",
+        "npm", "install", "--prefix", EXTENSION, "--ignore-scripts",
         "--no-audit", "--no-fund", "--save-exact", *NPM_PACKAGES,
     ]
     proc = run(cmd)
     record("npm-exact-install", cmd, proc)
 
-    lock = PREFIX / "package-lock.json"
-    pkg = PREFIX / "package.json"
+    lock = EXTENSION / "package-lock.json"
+    pkg = EXTENSION / "package.json"
     receipt["npmLockSha256"] = sha256(lock) if lock.exists() else None
     receipt["npmPackageJson"] = json.loads(pkg.read_text()) if pkg.exists() else None
     shutil.copy2(lock, RESULTS / "npm-lock-w13.json")
     shutil.copy2(pkg, RESULTS / "package-json-w13.json")
 
-    proc = run(["npm", "ls", "--prefix", PREFIX, "--depth=0"])
-    record("npm-ls", ["npm", "ls", "--prefix", PREFIX, "--depth=0"], proc)
+    proc = run(["npm", "ls", "--prefix", EXTENSION, "--depth=0"])
+    record("npm-ls", ["npm", "ls", "--prefix", EXTENSION, "--depth=0"], proc)
 
     # 5. npm tarball + cache-backed offline ci in a separate prefix.
     for spec in ["puppeteer-core@26.1.0", "pngjs@7.0.0"]:
