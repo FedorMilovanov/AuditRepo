@@ -82,6 +82,21 @@ TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib 
 cp /tmp/touch-evidence/probe15.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
 cp /tmp/arena-browser/probe15.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
 
+# Heart-series swipe matrix: both directions on two multi-card pages (4 gestures).
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe16.mjs > /tmp/touch-evidence/probe16.json
+# 4/4 resolve to the authored «Назад»/«Дальше» card; errors=[]
+cp /tmp/touch-evidence/probe16.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe16.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
+# Census rendered card counts across every dist route; confirms 46 routes with cards: 15 multi, 31 single.
+python3 projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/card-census.py /tmp/gb-audit/dist > projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/card-census.json
+# Every multi-card route is represented in probe12/14/16; single-card routes are not exhaustively gesture-tested.
+
+# Single-card scope boundary: /hard-texts/ has a «Начать книгу» card but is not owned by floating-cluster-controller; both gestures no-op.
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe17.mjs > /tmp/touch-evidence/probe17.json
+cp /tmp/touch-evidence/probe17.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe17.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
 # AuditRepo gate and git workflow are run after REPORT/evidence completion; outcomes are appended below before staging/commit.
 
 # AuditRepo gate (run unpiped, after report/evidence creation):
@@ -106,5 +121,9 @@ python3 scripts/validate_audit_repo.py
 # AUDITREPO VALIDATION: PASS
 
 # Final gate after Gill + Nagornaya full series matrices:
+python3 scripts/validate_audit_repo.py
+# AUDITREPO VALIDATION: PASS
+
+# Final gate after multi-card census, heart-series matrix, and controller-boundary probe:
 python3 scripts/validate_audit_repo.py
 # AUDITREPO VALIDATION: PASS

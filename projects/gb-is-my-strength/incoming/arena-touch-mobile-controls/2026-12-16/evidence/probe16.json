@@ -1,0 +1,78 @@
+{
+  "routeCount": 2,
+  "gestureCount": 4,
+  "results": [
+    {
+      "route": "rimlyanam-7-veruyushchiy-ili-neveruyushchiy",
+      "dir": "prev",
+      "cards": [
+        {
+          "href": "../krajne-li-isporcheno-serdce/",
+          "eyebrow": "НАЗАД ПО СЕРИИ · 1 ИЗ 4 · ~41 МИН",
+          "title": "Крайне ли испорчено сердце верующего?"
+        },
+        {
+          "href": "../novoe-serdce/",
+          "eyebrow": "ДАЛЬШЕ ПО СЕРИИ · 3 ИЗ 4 · ~38 МИН",
+          "title": "Новое сердце: замена, а не ремонт"
+        }
+      ],
+      "after": "/articles/krajne-li-isporcheno-serdce/",
+      "errors": []
+    },
+    {
+      "route": "rimlyanam-7-veruyushchiy-ili-neveruyushchiy",
+      "dir": "next",
+      "cards": [
+        {
+          "href": "../krajne-li-isporcheno-serdce/",
+          "eyebrow": "НАЗАД ПО СЕРИИ · 1 ИЗ 4 · ~41 МИН",
+          "title": "Крайне ли испорчено сердце верующего?"
+        },
+        {
+          "href": "../novoe-serdce/",
+          "eyebrow": "ДАЛЬШЕ ПО СЕРИИ · 3 ИЗ 4 · ~38 МИН",
+          "title": "Новое сердце: замена, а не ремонт"
+        }
+      ],
+      "after": "/articles/novoe-serdce/",
+      "errors": []
+    },
+    {
+      "route": "novoe-serdce",
+      "dir": "prev",
+      "cards": [
+        {
+          "href": "../rimlyanam-7-veruyushchiy-ili-neveruyushchiy/",
+          "eyebrow": "НАЗАД ПО СЕРИИ · 2 ИЗ 4 · ~45 МИН",
+          "title": "Римлянам 7: верующий, неверующий или человек под законом?"
+        },
+        {
+          "href": "../serdce-i-duh/",
+          "eyebrow": "ДАЛЬШЕ ПО СЕРИИ · 4 ИЗ 4 · ~42 МИН",
+          "title": "Закон духа жизни: Римлянам 8"
+        }
+      ],
+      "after": "/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/",
+      "errors": []
+    },
+    {
+      "route": "novoe-serdce",
+      "dir": "next",
+      "cards": [
+        {
+          "href": "../rimlyanam-7-veruyushchiy-ili-neveruyushchiy/",
+          "eyebrow": "НАЗАД ПО СЕРИИ · 2 ИЗ 4 · ~45 МИН",
+          "title": "Римлянам 7: верующий, неверующий или человек под законом?"
+        },
+        {
+          "href": "../serdce-i-duh/",
+          "eyebrow": "ДАЛЬШЕ ПО СЕРИИ · 4 ИЗ 4 · ~42 МИН",
+          "title": "Закон духа жизни: Римлянам 8"
+        }
+      ],
+      "after": "/articles/serdce-i-duh/",
+      "errors": []
+    }
+  ]
+}
