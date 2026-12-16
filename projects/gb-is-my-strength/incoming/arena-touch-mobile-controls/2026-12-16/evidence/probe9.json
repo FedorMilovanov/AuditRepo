@@ -1,0 +1,287 @@
+{
+  "studyQuiz": {
+    "url": "/articles/20-antisovetov-pastoru/",
+    "study": {
+      "tag": "DETAILS",
+      "id": "gbAnalyticsStudy",
+      "cls": "gb-analytics-study gbr-marginalia-group",
+      "hidden": false,
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rect": {
+        "x": 50,
+        "y": 103001,
+        "w": 291,
+        "h": 46
+      },
+      "text": "Проверь себя 10"
+    },
+    "studySummary": {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "gb-analytics-study__title gbr-marginalia-group-head",
+      "hidden": false,
+      "display": "flex",
+      "visibility": "visible",
+      "opacity": "1",
+      "rect": {
+        "x": 51,
+        "y": 103002,
+        "w": 289,
+        "h": 44
+      },
+      "text": "Проверь себя 10"
+    },
+    "quizPlaceholder": {
+      "tag": "DIV",
+      "id": "quizPlaceholder",
+      "cls": "",
+      "hidden": false,
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "rect": {
+        "x": 40,
+        "y": 103001,
+        "w": 311,
+        "h": 60
+      },
+      "text": "Проверь себя 10"
+    },
+    "quizLaunch": null,
+    "quizWrapper": null,
+    "studyBtns": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "",
+        "hidden": false,
+        "display": "inline-block",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "text": "По статье"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "",
+        "hidden": true,
+        "display": "none",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "text": "По серии"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "",
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "x": 64,
+          "y": 103229,
+          "w": 263,
+          "h": 144
+        },
+        "text": "Здоровое использование авторитета наставляет совесть в соответствии с Писанием; духовное насилие манипулирует "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "",
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "x": 64,
+          "y": 103380,
+          "w": 263,
+          "h": 123
+        },
+        "text": "Здоровый пастырь налагает обязательства и ожидает послушания; духовное насилие — требует добровольного согласи"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "",
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "x": 64,
+          "y": 103511,
+          "w": 263,
+          "h": 103
+        },
+        "text": "Духовное насилие — любое жёсткое требование; здоровое лидерство — только мягкие увещевания"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "cls": "",
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "x": 64,
+          "y": 103621,
+          "w": 263,
+          "h": 123
+        },
+        "text": "Смысл различения в том, чтобы выбрать более удобного лидера: при добром пасторе любые требования законны, а пр"
+      }
+    ],
+    "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+  },
+  "studyTapPoint": {
+    "x": 194.9921875,
+    "y": 417.546875
+  },
+  "studyAfterOpen": {
+    "detailsOpen": true,
+    "quizLaunchCount": 0,
+    "quizWrapperCount": 0,
+    "studyQuestions": 6,
+    "summaryText": "Проверь себя\n10",
+    "wrapperText": "Проверь себя\n10\n\nВопрос 1 из 10\n\nПо какому критерию статья различает здоровое ис"
+  },
+  "nagTheme1440": {
+    "body": "nagornaya-page bg-stone-900 text-stone-900 antialiased has-bottom-bar gb-cluster-single-active",
+    "sidebar": {
+      "tag": "BUTTON",
+      "cls": "nag-sidebar-theme-btn",
+      "id": "themeToggle",
+      "display": "flex",
+      "visibility": "visible",
+      "opacity": "1",
+      "rect": {
+        "x": 20,
+        "y": 117,
+        "w": 34,
+        "h": 34
+      },
+      "aria": "Переключить тему",
+      "text": ""
+    },
+    "themeCandidates": [
+      {
+        "tag": "BUTTON",
+        "cls": "nag-sidebar-theme-btn",
+        "id": "themeToggle",
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "x": 20,
+          "y": 117,
+          "w": 34,
+          "h": 34
+        },
+        "aria": "Переключить тему",
+        "text": ""
+      }
+    ]
+  },
+  "mapBefore": {
+    "url": "http://127.0.0.1:8090/karty/avraam/?place=ur",
+    "panelOpen": true,
+    "activeId": null,
+    "heading": "",
+    "placeTitle": "",
+    "contentScroll": 0
+  },
+  "mapProsePoint": {
+    "x": 330,
+    "y": 420,
+    "rect": {
+      "x": 0,
+      "y": 305,
+      "w": 390,
+      "h": 416
+    },
+    "text": "МУЗЕЙ　/　Ур\nЛестницы зиккурата\n›\nРассмотреть\n\nВеликий шумерский город у тогдашнего устья Евфрата — ро"
+  },
+  "mapAfterProseSwipe": {
+    "url": "http://127.0.0.1:8090/karty/avraam/?place=urfa",
+    "panelOpen": true,
+    "activeId": null,
+    "heading": "",
+    "placeTitle": "",
+    "contentScroll": 0
+  },
+  "mapCloseButton": {
+    "x": 358,
+    "y": 141,
+    "aria": null
+  },
+  "mapAfterButtonSwipe": {
+    "before": {
+      "url": "http://127.0.0.1:8090/karty/avraam/?place=ur",
+      "panelOpen": true,
+      "activeId": null,
+      "heading": "",
+      "placeTitle": "",
+      "contentScroll": 0
+    },
+    "after": {
+      "url": "http://127.0.0.1:8090/karty/avraam/?place=ur",
+      "panelOpen": true,
+      "activeId": null,
+      "heading": "",
+      "placeTitle": "",
+      "contentScroll": 0
+    }
+  },
+  "hardTexts": [
+    {
+      "route": "/hard-texts/genesis-6/",
+      "bodySeries": null,
+      "bodyClass": "genesis6-hub-page",
+      "seriesProgress": []
+    },
+    {
+      "route": "/hard-texts/angely-pod-mrakom-iuda-6-7-2-petra-2/",
+      "bodySeries": "genesis-6",
+      "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+      "seriesProgress": [
+        {
+          "tag": "BODY",
+          "series": "genesis-6",
+          "id": "",
+          "cls": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+        }
+      ]
+    },
+    {
+      "route": "/articles/sovest-vnutrenniy-sud/",
+      "bodySeries": "hard-texts",
+      "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+      "seriesProgress": [
+        {
+          "tag": "BODY",
+          "series": "hard-texts",
+          "id": "",
+          "cls": "gbs-world gb-cluster-series-active gb-cluster-single-active"
+        }
+      ]
+    }
+  ]
+}

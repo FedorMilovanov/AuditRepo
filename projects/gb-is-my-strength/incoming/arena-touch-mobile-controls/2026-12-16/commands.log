@@ -36,6 +36,21 @@ cp /tmp/arena-browser/touch-harness.mjs /tmp/arena-browser/probe{1,2,3,4,5,6,7,8
 # Browser outcome: 12 harness test cases exited 0. Successful controls: Gill swipe both directions/peek/tip; hub edge-swipe; four sheet dismisses; speedrail open+drag; map/atlas canvas pinch+pan; real quiz tap; horizontal table/shelf scroll. Reproduced candidate issues: wrong prev target on noch-na-kure; dead Nagornaya II swipe navigation; library handle drag no-op; Gill top-only chrome hide/no tap-to-toggle; article image viewer no pinch/swipe-dismiss; atlas photo modal no pinch/swipe-down-dismiss. No landscape panel defect after focused retest.
 # Photo tab on-demand consent gate is intentional; map photo test route-stubs remote images. Firefox/WebKit and physical devices NOT TESTED.
 
+# Supplementary probe 9: study/quiz coexistence, desktop Nagornaya theme visibility, map panel swipe/control rejection, hard-text body identity.
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe9.mjs > /tmp/touch-evidence/probe9.json
+# Results: 20-antisovetov has one 10-question study launch, no duplicate article-quiz runtime; Nagornaya #themeToggle is visible at 1440x900; map panel prose swipe ur→urfa succeeds while swipe from close control does not navigate; hard-text article data series: angely=genesis-6, sovest=hard-texts.
+# Evidence: probe9.json, 20-antisovetov-study-quiz.png, map-panel-swipe-controls.png; harness/probe9.mjs.
+cp /tmp/touch-evidence/probe9.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/touch-evidence/20-antisovetov-study-quiz.png /tmp/touch-evidence/map-panel-swipe-controls.png projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe9.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
+# Focused visual capture for the wrong-direction prev swipe; screenshot is taken while the real peek is visible, before touchend/commit.
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe10.mjs > /tmp/touch-evidence/probe10.json
+# Verified peek: class gbs2-peek-prev; visible label «НАЗАД» + «1884: два съезда»; release navigates to /baptisty-rossii/dva-sezda-1884/; errors=[]
+cp /tmp/touch-evidence/probe10.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/touch-evidence/noch-na-kure-wrong-prev-peek.png projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe10.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
 # AuditRepo gate and git workflow are run after REPORT/evidence completion; outcomes are appended below before staging/commit.
 
 # AuditRepo gate (run unpiped, after report/evidence creation):
@@ -45,3 +60,8 @@ python3 scripts/validate_audit_repo.py
 # Final hygiene:
 git diff --check
 # No MASTER or Product paths changed; only the dated touch intake is intended to be staged.
+
+# Final gate after supplementary report/evidence additions:
+python3 scripts/validate_audit_repo.py
+# AUDITREPO VALIDATION: PASS
+# Local REPORT.md links resolve; git diff --check clean. No Product/Master paths changed.

@@ -35,7 +35,7 @@
 - Actual: страница показывает две карточки: «Дальше · 2 из 9» → `../yuzhnaya-shtunda/` и «Через две главы» → `../dva-sezda-1884/`. Правый свайп показывает peek с заголовком «1884: два съезда» под меткой «Назад» и затем открывает `/baptisty-rossii/dva-sezda-1884/`. Левый свайп корректно открывает `yuzhnaya-shtunda`.
 - Reproduction: открыть маршрут на touch viewport; провести горизонтально вправо от `x=80` на 280 px в области текста; дождаться URL после commit. Затем повторить влево как контроль.
 - Evidence type: verified-browser; corroborated by verified-source.
-- Evidence: [touch-results.json](evidence/touch-results.json) (`nochNaKure`), [touch-run.log](evidence/touch-run.log), [снимок peek/навигации](evidence/gill-swipe-tip.png), [harness](harness/touch-harness.mjs). Source: [`resolveSeriesLink` и направления жеста][swipe-source].
+- Evidence: [touch-results.json](evidence/touch-results.json) (`nochNaKure`), [probe10.json](evidence/probe10.json), [прямой кадр peek «НАЗАД · 1884: два съезда»](evidence/noch-na-kure-wrong-prev-peek.png), [harness](harness/probe10.mjs). Source: [`resolveSeriesLink` и направления жеста][swipe-source].
 - Confidence: high.
 - Limitations of this method: одна страница Baptisty и Chromium emulation; screenshot представлен отдельным проходом Gill swipe-tip, поскольку междокументный URL делает снимок peek нестабильным.
 - Possible mechanism: fallback выбирает для `prev` первую карточку, у которой текст не содержит `/дальше/i`; это включает карточку «Через две главы», хотя её href указывает на будущую часть.
@@ -157,6 +157,15 @@
 | Quiz on Hermenevtika | pass: real tap opens four options | [touch-results.json](evidence/touch-results.json), [screenshot](evidence/quiz-inline-herm.png) |
 | Gill horizontal table/shelf | pass: actual overflowing table and shelf scroll horizontally; URL does not navigate | [probe6.json](evidence/probe6.json) |
 | Viewport | pass: sampled routes include viewport meta; portrait `innerWidth=390`, document scroll width 390; no viewport-width overflow detected | `probe3` result retained in session notes; initial raw output was not persisted as an evidence file. This is a scope limitation, not a failure claim. |
+
+### Supplementary targeted probes (2026-12-16)
+
+These checks resolve the remaining exploratory items without adding new defect claims:
+
+- **20 антисоветов — quiz/study overlap:** `/articles/20-antisovetov-pastoru/` exposes one «Проверь себя 10» launch. A real tap expands `#gbAnalyticsStudy` into question 1 of 10; the runtime keeps `quizLaunchCount=0` and `quizWrapperCount=0`. The placeholder wraps the study details, not a second competing quiz. **No overlap defect found.** [probe9.json](evidence/probe9.json), [screen](evidence/20-antisovetov-study-quiz.png).
+- **Nagornaya theme at 1440×900:** `.nag-sidebar-theme-btn#themeToggle` is visible (`display:flex`, `visibility:visible`, opacity 1, 34×34 px at x=20/y=117). No theme-button-hidden defect in this desktop probe. [probe9.json](evidence/probe9.json).
+- **Map place-panel swipe:** horizontal swipe across the `.me-content` prose changes the deep link from `?place=ur` to `?place=urfa`; a same-direction swipe beginning on the close button leaves `?place=ur` and the panel open. The place-navigation gesture works and rejects the control-origin swipe. [probe9.json](evidence/probe9.json), [screenshot](evidence/map-panel-swipe-controls.png), [probe9 harness](harness/probe9.mjs).
+- **Hard-texts body identity:** hub `/hard-texts/genesis-6/` has no `data-gbs2-series` on body (not an article); article `/hard-texts/angely-pod-mrakom-iuda-6-7-2-petra-2/` declares `genesis-6`; `/articles/sovest-vnutrenniy-sud/` declares `hard-texts`. This matches the previously noted route-specific series values; no new defect inferred. [probe9.json](evidence/probe9.json).
 
 ### Challenge `MAP-P1-19` / landscape panel initial-state interpretation
 
