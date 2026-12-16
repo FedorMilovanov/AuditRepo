@@ -97,6 +97,15 @@
 - Applicability: точка касания была по фактическому центру отрисованного handle; измерены геометрия до и после жеста.
 - What this evidence does **not** prove: что панель обязана быть сворачиваемой свайпом; доступность кнопок/клавиатуры библиотеки не аудировалась здесь.
 
+### Supplemental witness `GILL-CHROME-SIX-ROUTE-REPEAT`
+
+- Purpose: determine whether the previously observed Gill mobile-chrome behavior is limited to Gill I or repeats across the set of Gill article surfaces; this adds route coverage, not a new candidate classification.
+- Routes: historical context, Gill parts I–IV, and the Gill guide (`probe22.json`).
+- Method: Pixel 7 Chrome touch emulation at `390×844`; on each route record initial bars, programmatically scroll to Y=1700, touch a visible paragraph, then scroll up by 120 px. Record bar geometry/visibility, `.gbs2-world` state, tap hit target, and page errors.
+- Results: all six routes show the top bar at y=−83 after scroll (world class `gbs2-tbhidden`) while the bottom bar remains visible at y=772; paragraph taps do not clear the hidden state; scrolling up by 120 px clears it and returns the top bar to y=0. All six routes had valid paragraph tap points and `errors: []`.
+- Evidence: [probe22.json](evidence/probe22.json); [harness](harness/probe22.mjs).
+- Scope: confirms the same Chromium-emulated behavior across the six sampled Gill surfaces, but does not establish physical-device parity or whether the canonical v2.9 reference is binding on all these current routes.
+
 ### Observation `TOUCH-GILL-CHROME-PARTIAL-AUTOHIDE`
 
 - Title: При прокрутке Gill скрывается только верхняя панель; tap-to-toggle не работает.
@@ -110,7 +119,7 @@
 - Evidence type: verified-browser; corroborated by verified-source and canonical reference.
 - Evidence: [probe5.json](evidence/probe5.json), [touch-results.json](evidence/touch-results.json) (`chromeTapToggle`), [скрин после scroll-up](evidence/gill-chrome-after-tap.png), [скрин после scroll-up](evidence/gill-chrome-scrollup.png), [commands.log](commands.log). Source: [CSS скрывает только top bar][chrome-source]; [канонический v2.9 README][gill-reference] и его `hideChrome`/tap handlers.
 - Confidence: high.
-- Limitations of this method: сравнение — с локально архивированным каноническим mockup, а не с действующим production UI; одна Gill-страница и Chromium emulation.
+- Limitations of this method: supplemental [probe22.json](evidence/probe22.json) repeats the behavior on six Gill surfaces in Chromium touch emulation; the comparison remains with a locally archived canonical mockup, not current production UI, and no physical device was tested.
 - Possible mechanism: нынешняя CSS-ветка адресует только `.mobile-top-bar`; код не переводит `is-hidden` на обе панели и не устанавливает tap-to-toggle на article body.
 - Related existing findings: рядом с мобильными control/display owners; точного активного Gill chrome auto-hide finding в MASTER не найдено.
 - Applicability: экран и класс/геометрия баров измерены после реальных scroll/tap gestures; v2.9 обозначен в `references/gill-mobile/README.md` как CANONICAL.
@@ -286,7 +295,7 @@ These checks resolve the remaining exploratory items without adding new defect c
 - `REPORT.md` — findings and claim boundaries;
 - `commands.log` — reproduction and evidence-copy commands;
 - `evidence/` — JSON/browser output and selected screenshots;
-- `harness/` — touch harness, probes 1–21 and focused retest.
+- `harness/` — touch harness, probes 1–22 and focused retest.
 
 [swipe-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/js/floating-cluster-controller.js#L3262-L3273
 [library-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/js/reader-library-presenter.js#L350-L362

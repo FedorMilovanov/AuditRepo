@@ -168,3 +168,9 @@ LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bi
 cp /tmp/touch-evidence-probe21.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe21.json
 cp /tmp/arena-browser/probe21.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe21.mjs
 # PASS: handle drag up/down both leave panel unchanged; backdrop tap, Escape, and close button all close it, update ARIA/inert/FAB, and restore focus to opener; errors=[] for all cases. Candidate contract unchanged.
+
+# Repeat Gill mobile-chrome scroll/tap/scroll-up check across historical context, Parts I–IV, and guide (six route surfaces).
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe22.mjs > /tmp/touch-evidence-probe22.json
+cp /tmp/touch-evidence-probe22.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe22.json
+cp /tmp/arena-browser/probe22.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe22.mjs
+# PASS: all six routes hide only the top bar, leave bottom at y=772, paragraph touch does not restore top bar, scroll-up returns it; valid paragraph hit points; errors=[] throughout. See REPORT.md; candidate classification unchanged.
