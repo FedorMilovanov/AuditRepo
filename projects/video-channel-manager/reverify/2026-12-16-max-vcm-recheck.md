@@ -1,0 +1,93 @@
+# MAX VCM — повторная проверка текущего состояния · 16.12.2026
+
+**Назначение:** актуализировать доказательства ASTRO W10 по девяти строкам MASTER без переписывания самой матрицы. Это отдельная проверка значимых текущих фактов, а не новый релиз VCM и не заявление о PRODUCT ZERO.
+
+## 1. Точки истины и границы
+
+| Источник | Проверенная точка |
+|---|---|
+| Product repository | `FedorMilovanov/video-channel-manager` |
+| Product MAIN | [`ef82f39ef47a8b84e50c306aa5b3391700c615f4`](https://github.com/FedorMilovanov/video-channel-manager/commit/ef82f39ef47a8b84e50c306aa5b3391700c615f4) |
+| Protected Telegram state | [`state/lordchrist-telegram` @ `8c7effe5c7e0c1dd5d59804de18f27c6ee7cde31`](https://github.com/FedorMilovanov/video-channel-manager/tree/8c7effe5c7e0c1dd5d59804de18f27c6ee7cde31) |
+| Старый MASTER snapshot | `f07fbff892c23508ba86b79da90f58cb4e7f0b85` — историческая база W10, не текущий HEAD |
+| VCM operating contract | Product `AGENTS.md` и относящиеся к задаче runbooks; они остаются нормативным источником |
+| GB MAX document | GB PR [#2572](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2572) остаётся Draft; его общая методология использована как образец, но GB-специфические правила не объявляются регламентом VCM |
+
+Проверка выполнена по текущему Product MAIN, точным GitHub check-runs/workflow runs, актуальным PR/Issue, защищённому state branch, локальному Task Scheduler readback и no-write Probe резервного скрипта. Владелецский браузер не открывался и не управлялся.
+
+**Текущий Product CI:** все 9 обязательных контекстов на MAIN прошли; все 6 push-workflows на этом MAIN завершились PASS. На момент этой проверки в VCM открыт один PR — документационный #1309; открытых Issues — 20. #1309 ещё не слит и не считается частью MAIN.
+
+## 2. Сверка девяти строк MASTER
+
+| Строка | Новая фактическая оценка на 16.12 | Действие / граница |
+|---|---|---|
+| **VCM-OUTCOME · P0** | Реализация защиты от неопределённого provider outcome интегрирована через [#1239](https://github.com/FedorMilovanov/video-channel-manager/pull/1239) в исторический MAIN W10; текущий MAIN является более поздним потомком. Дополнительная защита claim/receipt вошла через [#1246](https://github.com/FedorMilovanov/video-channel-manager/pull/1246). Текущий обязательный CI зелёный. | Repository implementation выглядит закрытой. Это не доказывает любую будущую provider delivery; неоднозначный remote effect по-прежнему требует read-only reconciliation, а не replay. Нового P0-дефекта в этой строке не обнаружено. |
+| **VCM-RETRY · P1** | [#1253](https://github.com/FedorMilovanov/video-channel-manager/pull/1253) интегрирован. Текущая retry policy различает `REVIEW_DUE`, `WAIT` и необходимость reconciliation; безопасный план сам по себе не даёт send authority. [#1308](https://github.com/FedorMilovanov/video-channel-manager/issues/1308) оставляет отдельное owner decision по возможному fresh-intent 429 executor. | Защитная классификация реализована. Новый автоматический executor не создавать до решения владельца. |
+| **VCM-QUOTE-ADMISSION · P1** | [#1240](https://github.com/FedorMilovanov/video-channel-manager/pull/1240) закрыт без слияния, его полезная работа поглощена [#1246](https://github.com/FedorMilovanov/video-channel-manager/pull/1246). Admission отделён от writer; ожидание CI ограничено оставшимся окном и резервом, ожидания внутри writer нет. На текущем MAIN scheduled-admission checks успешны. | Строку нельзя продолжать считать активным незавершённым PR #1240. Repository work absorbed; фактическая задержка расписания остаётся отдельной строкой. |
+| **VCM-INTENT · P1** | [#1242](https://github.com/FedorMilovanov/video-channel-manager/pull/1242) закрыт без слияния; защищённый claim protocol поглощён [#1246](https://github.com/FedorMilovanov/video-channel-manager/pull/1246). | Старый #1242 не является активной веткой. Проверка конкретного state ledger ниже даёт текущий runtime witness для Series 04; она не разрешает повторную отправку skipped элементов. |
+| **VCM-PRESENTATION · P1** | [#1241](https://github.com/FedorMilovanov/video-channel-manager/pull/1241) интегрирован. В текущем `lordchrist_charnock_reschedule.py` подтверждение требует буквального `ok is True` и отсутствия `error_code`; тесты включают отрицательные envelope `ok="false"` и `ok=True + error_code=429`. | Ранее найденный кодовый false-ack закрыт в текущем source/test path. Реальный публичный вид, обложка, вложения и переход по ссылке в этой волне не подтверждались; live presentation acceptance остаётся открытой. |
+| **VCM-EXECUTOR-CI · P1** | Текущий quality gate привязан к точному current MAIN и его обязательным CI-контекстам. Отдельного fallback на ранее сертифицированный executor при постороннем CI нет. | Это design/improvement candidate, а не доказанный текущий дефект. Изменение требует отдельного compatibility/revocation design; не внедрять без доказанной пользы и владельческого решения. |
+| **VCM-ACCEPTANCE · P1** | Текущий semantic gate продолжает проверять источники, права и действующее owner/review основание на пути допуска. Это сохраняет возможность отзыва; durable acceptance pin не доказан как уже реализованный. | Оптимизация остаётся design candidate. Не кэшировать согласие и не ослаблять проверку без отдельного протокола отзыва и доказательства совместимости. |
+| **VCM-SLOT-DEADMAN · P1** | [#1304](https://github.com/FedorMilovanov/video-channel-manager/pull/1304) расширил cron coverage, но последний Series 04 слот всё равно стал `skipped`. В MASTER есть ошибочная ссылка на [#1238](https://github.com/FedorMilovanov/video-channel-manager/pull/1238): это PR о retirement depth V2/V3, а не слотах; его полезная работа также была поглощена #1246. | Series 04 теперь терминален (5 published / 3 skipped / 0 pending), но backup clock был неработоспособен. Не переигрывать истёкший слот. Для будущей серии нужен новый точный clock contract, привязанный к текущему workflow blob. |
+| **VCM-SCHEDULE-DELIVERY · P1** | VK postponed delivery/readback остаётся ограниченным. [#662](https://github.com/FedorMilovanov/video-channel-manager/issues/662) фиксирует persistent provider code 9 и запрет новых проб без отдельного решения оператора. [#774](https://github.com/FedorMilovanov/video-channel-manager/issues/774) имеет последнюю owner-verified tally 160/164 от 2 декабря; свежего owner Creator readback нет. | Не заявлять актуальную полноту VK и не повторять старые API probes. Нет разрешения на provider write; owner interactive browser запрещён без свежего узкого согласия. |
+
+### Важные исправления к старому W10 snapshot
+
+1. #1240 и #1242 — не действующие незавершённые ветки: полезные части поглощены #1246.
+2. #1238 не относится к SLOT-DEADMAN; это retirement-depth PR. Ссылка MASTER для SLOT-DEADMAN неверна.
+3. #1241 уже интегрирован, а его строгая проверка contradictory acknowledgement присутствует в текущем source/test path; остаётся не кодовый, а live presentation witness.
+4. W10 MASTER не отражает #1253, #1246, #1304 и текущие terminal receipts. Не использовать число «9 активных work units» как актуальный инвентарь без новой ручной сверки.
+
+## 3. Текущие runtime evidence
+
+### 3.1 Telegram Quiz Series 04
+
+Защищённый ledger `content/telegram/lordchrist/quiz/lordchrist-quiz-series-04-ledger.json` на state HEAD `8c7effe5c7e0c1dd5d59804de18f27c6ee7cde31` содержит:
+
+- **5 published / verified:** Telegram message IDs 1639, 1641, 1646, 1649, 1655.
+- **3 skipped / provider_effect impossible:** Melchizedek (1 Dec), One Sacrifice (11 Dec), Adam and Christ (15 Dec).
+- **0 pending; 0 unresolved send intents.**
+
+Adam and Christ terminally skipped: freshness deadline expired at `2026-12-15T16:00:00Z` before dispatch. No backfill/replay is permitted by this evidence.
+
+### 3.2 Windows backup clock — root cause found
+
+На реальном Windows Task Scheduler readback обе задачи `Lordchrist-Quiz-S04-2026-12-13` и `Lordchrist-Quiz-S04-2026-12-15` существуют и включены, но обе имеют последний запуск в 17:45 local, `LastTaskResult=1`, без следующего запуска.
+
+Установленный скрипт имеет Git blob `40b80bf61e48d68a6845cad7e60b3a46c2565298`, тогда как текущий MAIN script blob — `1a4762941900f2c0d821da6377653cb77cd965a9`. Установленный скрипт ожидает workflow blob `be071b4a79a3ab58d71a7b33d6bfd2e7d5f3b3e0`, но текущий workflow blob — `89fa336e28cb7890f18e3522df962df09d4e46c1`. PR #1304 изменил workflow schedule/test, но не синхронизировал pin в backup script.
+
+No-write `-Mode Probe -ProbeAt 2026-12-15T17:45:00+03:00` воспроизвёл exit 1 и точную причину: `Reviewed workflow changed; re-certify clock` (script line 122). Это объясняет, почему backup path не мог dispatch после смены workflow. У задачи 13 Dec тоже `LastTaskResult=1`, но её историческая причина этим сегодняшним probe не доказана.
+
+Задачи, установленный скрипт, workflow, ledger и provider state не изменялись. Ни workflow dispatch, ни Telegram POST, ни replay/backfill не выполнялись. Старый S04 clock не ремонтировать: все его слоты истекли.
+
+### 3.3 Charnock recovery/readback
+
+Run [49878175986](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/49878175986), job [153706293893](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/49878175986/job/153706293893), завершился SUCCESS на current MAIN в отдельном readback-only режиме: `RECOVERY_READBACK_ONLY=true`, `ENABLED=false`, approved calendar SHA отсутствует. Лог выбрал **0 acknowledged Charnock sends requiring readback**.
+
+Это успешное readback-only наблюдение, не отправка, не release approval и не доказательство публичного визуального вида. Три более ранних запуска, остановленные disabled send guard, остаются корректно заблокированными. Issue [#997](https://github.com/FedorMilovanov/video-channel-manager/issues/997) дополнен этим точным результатом; send lane остаётся disabled.
+
+## 4. Новые/изменённые owner constraints вне девяти строк
+
+- [#903](https://github.com/FedorMilovanov/video-channel-manager/issues/903), обновлён 16 Dec: Russian-first / no English metadata policy, visibility, playlist membership и comment reconciliation для Есенина подтверждены; найденная caption inventory содержит одну неточную ASR-дорожку и не содержит ручной source-aligned track. Не заменять и не загружать субтитры без отдельного основания/разрешения.
+- [#1205](https://github.com/FedorMilovanov/video-channel-manager/issues/1205): владелец подтвердил U+2800 paragraph spacing для двух ручных Stories captions. Документационный PR [#1309](https://github.com/FedorMilovanov/video-channel-manager/pull/1309) открыт; автоматическая вставка в helper, полный device copy QA, права, визуальная проверка и server acceptance остаются HOLD.
+- [#1305](https://github.com/FedorMilovanov/video-channel-manager/issues/1305): RUTUBE support follow-up / acknowledgment ещё не завершён; повторная загрузка не разрешена.
+- [#1308](https://github.com/FedorMilovanov/video-channel-manager/issues/1308): fresh-intent 429 executor ждёт отдельного owner decision.
+- [#662](https://github.com/FedorMilovanov/video-channel-manager/issues/662) и [#774](https://github.com/FedorMilovanov/video-channel-manager/issues/774): VK code 9 блокирует новые read probes; last known 160/164 не является текущей полной переписью.
+
+## 5. Local environment and non-interference
+
+- Нормальный checkout `C:\Users\Fedor\Projects\video-channel-manager` находится на `agent/youtube-synthetic-response-evidence`, HEAD `f376b99d`, behind 2, с множеством untracked/operator artifacts. Не переключать, не очищать и не удалять неизвестные файлы.
+- В worktree inventory присутствуют дополнительные исторические worktrees/checkout; их полная классификация ещё не завершена. Никакой cleanup не выполнялся.
+- На машине много browser processes, но owner interactive browser не открывался и не управлялся. Product AGENTS запрещает это без свежего узкого owner consent.
+- Локальные файлы, credentials, cookies и operator artifacts не читались/не переносились/не удалялись.
+
+## 6. Что считать следующим полезным шагом
+
+1. Дождаться exact-head CI PR #1309; интегрировать только после обязательных проверок.
+2. Сохранить #1308 и #662 как owner-decision HOLD; не запускать автоматический retry и не повторять VK code-9 probes.
+3. Не трогать terminal Series 04. Перед будущим календарём заново проектировать backup clock с exact workflow blob pin, install/source parity и no-write Plan/Verify/Probe acceptance.
+4. Закрывать оставшийся VCM-PRESENTATION только по разрешённому read-only публичному/официальному evidence; не использовать owner interactive browser без отдельного согласия.
+5. Возобновлять #774 только через разрешённый owner/API read path после устранения/снятия VK code-9 HOLD.
+6. Продолжить полный разбор остальных open Issues и локальных worktrees отдельными ограниченными пакетами; текущая проверка не объявляет весь VCM закрытым.
+
+**Итог:** W10 matrix не является текущим инвентарём. Несколько старых строк уже absorbed/implemented, но presentation evidence, slot reliability, CI/acceptance design и schedule delivery остаются отдельными residuals/holds. Provider effects этой волной — ноль. **PRODUCT ZERO не достигнут и не заявляется.**
