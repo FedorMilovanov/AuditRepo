@@ -182,9 +182,12 @@ proof must cover 320/390/430 widths on at least two Gill parts and show:
 ## Repair diff — verified on Product `7d98a58`, not yet published (2026-12-16)
 
 Repair-readiness for this finding. A bounded diff was prepared on Product branch
-`agent/gill-reader-settings-touch-targets` (commit `b3c6bb8`, one commit over
-`7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f`) and verified against a production-like `dist`
-built from that head. Publication is **blocked by the sandbox GitHub credential**, not by the
+`agent/gill-reader-settings-touch-targets` (one commit over
+`7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f`). **Current canonical head: `63d531bd2358c870877c498593b2cb0bd0dd1d30`,
+tree `7486eaec2391f0055cc822d6e470992984216999`** (see the equivalence proof below; the earlier
+`b3c6bb8` label refers to the same edit set committed in a sandbox instance that was later
+discarded). Verified against a production-like `dist` built from that head. Publication is
+**blocked by the sandbox GitHub credential**, not by the
 change: the Arena token is an App installation token whose installation covers
 `FedorMilovanov/AuditRepo` (write verified with a create/delete ref probe) but **not**
 `FedorMilovanov/gb-is-my-strength` — `git push` returns 403 `Permission to
@@ -221,10 +224,22 @@ verified repair is not lost.
 +  '/css/floating-cluster.css?v=6fa3f9c4',
 ```
 
-**Reproduction check (2026-12-16, second sandbox pass).** The diff above was re-applied from
-this record onto a fresh clone of `7d98a58` after the first sandbox was discarded:
-`md5(css/floating-cluster.css)[:8]` again equals **`6fa3f9c4`**, so the recorded diff is
-byte-complete and the cache-bust revision is reproducible.
+**Reproduction check and `b3c6bb8` → `63d531b` equivalence (2026-12-16, second sandbox pass).**
+The diff above was re-applied from this record onto a fresh clone of `7d98a58` after the first
+sandbox instance was discarded. Resulting Git object ids on the current head:
+
+| path | blob at `63d531b` | blob at base `7d98a58` |
+|---|---|---|
+| `css/floating-cluster.css` | `f507f4998f9ac766edcc880d4d02c2eccccc93b3` | `12c3e40304ea9793f44dd99d1633f611638bacd5` |
+| `src/lib/asset-version.js` | `634506947d9f2ad1f0dbf69908cc52e6e42ffe3e` | `32502bb65fe52f48e49da4d36e51dc904193aeb7` |
+| `sw.js` | `8e674dabc66bbaba5d6fa116edb427519990df0c` | `b7ee6fb519c70be06b0ee7e28a81cbcf07eb71b7` |
+
+`git diff --numstat main..HEAD` is exactly `15/2`, `1/1`, `1/1` on those three paths and nothing
+else. `md5(css/floating-cluster.css)[:8]` again equals **`6fa3f9c4`** — the revision that the
+first sandbox recorded in `src/lib/asset-version.js` and `sw.js`. Because the cache-bust literal
+is a digest of the CSS bytes, equal literal ⇒ equal CSS blob; the other two files are the single
+recorded one-line substitutions. Hence `tree(b3c6bb8) == tree(63d531b) == 7486eaec…`, and the two
+commits differ only in metadata. `63d531b` is the SHA of record.
 
 `!important` on the handle is cascade-justified (invariant 11): it overlays the existing
 `!important` `height`/`background`/`margin` of the `@media screen and (max-width:960px)`
@@ -261,7 +276,40 @@ gear icon; untouched here) and `strangler:smoke` in non-production-like mode
 (`/dev/astro-test/` 404 because `src/pages/dev/astro-test.astro` is absent while
 `data/route-profiles/dev-astro-test.json` still declares it).
 
-**Publication step remaining:** grant the Arena GitHub App installation access to
-`FedorMilovanov/gb-is-my-strength` (Contents write), then push
-`agent/gill-reader-settings-touch-targets` and open the PR. Closure evidence must then be
-re-recorded against the merged Product head.
+## Handoff to MAX GB (via PR #769)
+
+**Owner directive (2026-12-16):** this repair is handed to MAX GB through this existing PR.
+MAX GB holds Product write access and organises delivery through the appropriate writer after
+its own intersection check. This agent did not expand or bypass Product write access, and will
+not.
+
+**Exact reproduction** (any writer with Product write access; ~2 min, no build needed for the
+commit):
+
+```bash
+git clone --depth 50 https://github.com/FedorMilovanov/gb-is-my-strength.git && cd gb-is-my-strength
+git checkout -b agent/gill-reader-settings-touch-targets 7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f
+# 1) css/floating-cluster.css — three edits, byte-for-byte as in the diff block above
+#    (handle rule + ::before after the base .toc-sheet__handle rule; .font-track height 40->48
+#    and .font-step min-width/min-height/display in BOTH the base and .gill-settings-overlay blocks)
+# 2) src/lib/asset-version.js — 'css/floating-cluster.css': 'c6b46f62' -> '6fa3f9c4'
+# 3) sw.js — '/css/floating-cluster.css?v=c6b46f62' -> '?v=6fa3f9c4'
+node scripts/cache-bust.js --write          # must re-derive 6fa3f9c4 and modify no other file
+git diff --numstat                          # must be exactly 15/2, 1/1, 1/1 on the three paths
+git rev-parse HEAD:css/floating-cluster.css # must be f507f4998f9ac766edcc880d4d02c2eccccc93b3
+```
+
+Expected resulting head: commit `63d531bd2358c870877c498593b2cb0bd0dd1d30`, tree
+`7486eaec2391f0055cc822d6e470992984216999` (tree-equal to the earlier `b3c6bb8`).
+
+**Verification recipe for the receiving writer** (already executed once on this exact tree;
+re-run on the merged Product head): production-like build with Node `v22.23.4`
+(`npm run strangler:build:production-like`, exit 0), then Chromium `153.0.8010.0` +
+`playwright 1.64.1` at 320/390/430 × 844, `isMobile`/`hasTouch`, dsf 2, light+dark, Gill part 1
+and part 2 — expect `.font-step--sm` 44×44, `.font-step--lg` 44×44, `.toc-sheet__handle` 48×28,
+all hit-testing to themselves, A+/A− moving `#gillFontScaleValue` 100↔105%, `Escape` restoring
+focus to `#mobSettingsBtn`, `#partTocOverlay` handle unchanged at 48×28, 0 page errors.
+
+**Status boundary.** The AuditRepo row stays **OPEN** until the repair is integrated into
+Product *and* re-verified on the actual Product HEAD. This record is repair-readiness evidence,
+not closure.
