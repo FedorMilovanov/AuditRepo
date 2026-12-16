@@ -148,3 +148,17 @@ cp /tmp/arena-browser/probe19.mjs projects/gb-is-my-strength/incoming/arena-touc
 # Final gate after supplemental keyboard witness:
 python3 scripts/validate_audit_repo.py
 # AUDITREPO VALIDATION: PASS
+
+# Rehydrate the pinned Product source/build and test all census single-card routes in both swipe directions (31 routes, 62 gestures).
+git clone --filter=blob:none --no-checkout https://github.com/FedorMilovanov/gb-is-my-strength.git /tmp/gb-audit
+git -C /tmp/gb-audit fetch --depth=1 origin 7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f
+git -C /tmp/gb-audit checkout --detach FETCH_HEAD
+npm install --prefix /tmp/node224 --no-audit --no-fund node-linux-x64@22.23.4
+PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH npm ci --prefix /tmp/gb-audit --no-audit --no-fund
+PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH npm run strangler:build:production-like # cwd=/tmp/gb-audit; PASS
+npm install --prefix /tmp/arena-browser --no-save --no-audit --no-fund playwright@1.64.1 @sparticuz/chromium@153.0.0
+PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node --input-type=module -e "import {inflate} from '/tmp/arena-browser/node_modules/@sparticuz/chromium/build/index.js'; await inflate('/tmp/arena-browser/node_modules/@sparticuz/chromium/bin/al2023.tar.br')"
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe20.mjs > /tmp/touch-evidence-probe20.json
+cp /tmp/touch-evidence-probe20.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe20.json
+cp /tmp/arena-browser/probe20.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe20.mjs
+# PASS: all 31 single-card routes tested in both directions; explicit labels' target gestures land on their cards and opposite directions stay put; the one body-identity/hub route without controller is stationary; ambiguous related-card routes recorded without adjudication; errors=[] throughout.
