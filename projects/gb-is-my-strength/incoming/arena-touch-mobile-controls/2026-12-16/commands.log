@@ -97,6 +97,12 @@ TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib 
 cp /tmp/touch-evidence/probe17.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
 cp /tmp/arena-browser/probe17.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
 
+# Explicit modal control checks: real touch-close button + Escape for article image viewer and atlas photo modal; verify opener focus / parent panel.
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe18.mjs > /tmp/touch-evidence/probe18.json
+# PASS: both viewers close by 44x44 button and Escape; article opener regains focus; atlas place panel remains open; errors=[]
+cp /tmp/touch-evidence/probe18.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe18.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
 # AuditRepo gate and git workflow are run after REPORT/evidence completion; outcomes are appended below before staging/commit.
 
 # AuditRepo gate (run unpiped, after report/evidence creation):
@@ -125,5 +131,9 @@ python3 scripts/validate_audit_repo.py
 # AUDITREPO VALIDATION: PASS
 
 # Final gate after multi-card census, heart-series matrix, and controller-boundary probe:
+python3 scripts/validate_audit_repo.py
+# AUDITREPO VALIDATION: PASS
+
+# Final gate after explicit image-viewer close controls check:
 python3 scripts/validate_audit_repo.py
 # AUDITREPO VALIDATION: PASS
