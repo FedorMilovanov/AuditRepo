@@ -79,7 +79,7 @@ Run [49878175986](https://github.com/FedorMilovanov/video-channel-manager/action
 - Нормальный checkout `C:\Users\Fedor\Projects\video-channel-manager` находится на `agent/youtube-synthetic-response-evidence`, HEAD `f376b99d`, behind 2, с множеством untracked/operator artifacts. Не переключать, не очищать и не удалять неизвестные файлы.
 - В worktree inventory присутствуют дополнительные исторические worktrees/checkout; их полная классификация ещё не завершена. Никакой cleanup не выполнялся.
 - На машине много browser processes, но owner interactive browser не открывался и не управлялся. Product AGENTS запрещает это без свежего узкого owner consent.
-- Локальные файлы, credentials, cookies и operator artifacts не читались/не переносились/не удалялись.
+- Прочитан и hash-проверен только указанный backup-clock script для проверки workflow pin; credentials, cookies и посторонние operator artifacts не читались. Файлы не переносились и не удалялись.
 
 ## 6. Что считать следующим полезным шагом
 
