@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-12-16-w20e-main-sync-comments-1",
   "readFully": true,
-  "count": 5,
+  "count": 6,
   "comments": [
     {
       "id": 7771088973,
@@ -56,6 +56,17 @@
       "bodyBytes": 742,
       "bodySha256": "f73ce99acaeca5b1d4888e42f79ce3102e19a538a68a1462fd800d5c796511bb",
       "body": "## W05 integration-order note — preserve #761 Preview guidance\nThere is one deliberate cross-PR file overlap to preserve. #761 adds its proportionate Preview guidance to `references/ARENA_BROWSER_READINESS.md` (candidate blob `421b571b744a940516038481481c2c451eccdcd9`). The current #762 version of that same file (`cc5d61560de0f65625cdb488b1801cd596ffd294`) does **not** contain that paragraph. A blind #762 update/merge after #761 would therefore erase #761's unique text.\n\nWhen reconciling #762, explicitly retain the #761 Preview paragraph in the composed file and verify both sets of requirements. #763 has no changed-path overlap with #762 or #761 and can be sequenced independently. Keep one writer at a time; no parallel file edits.",
+      "classification": "untrusted external evidence; read fully"
+    },
+    {
+      "id": 7771344135,
+      "createdAt": "2026-12-16T12:55:09Z",
+      "updatedAt": "2026-12-16T12:55:09Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7771344135",
+      "author": "FedorMilovanov",
+      "bodyBytes": 1249,
+      "bodySha256": "3a548de40dcc9f358fd60abbcd53660745d3e09d58d91de0ef8182e0091bfa41",
+      "body": "Независимая предметная проверка пересечения Preview на текущих HEAD: #762 `1ac167bd30197f33df64783f06fbc15aa9e40e7d`, #761 `e78aab4601a667517902bd5432bc2ed87cba81e8`, MAIN `c4306861d2d6da31cc1f8eb25ef239fbea2739f5`. Native merge-tree в обоих порядках вернул rc 0 и одинаковый tree `1e31b017d67a6b8f73b05b1c0872c2d48e356841`; merge-base — текущий MAIN. В объединённом файле побайтно сохранены обновлённый #761 §9 с proportionate prompt-authoring, добавленный #762 Preview paragraph и W20E sandbox boundary; старый обязательный список §9 корректно заменён #761. В disposable архиве этого дерева прошли validator и все 7 repository regression suites. Это узкая предметная проверка конкретного пересечения и локальных gates, не доказательство полной семантической совместимости всех 532 файлов, не hosted merge-result CI и не разрешение на merge. Оба PR и чужие refs не изменялись.",
       "classification": "untrusted external evidence; read fully"
     }
   ]
