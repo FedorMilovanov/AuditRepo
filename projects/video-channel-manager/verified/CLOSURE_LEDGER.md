@@ -58,7 +58,7 @@ Append compact verification/repair wave outcomes here.
 
 ## 2026-12-16 — MAX VCM current-main re-verification
 
-- Scope: ручная перепроверка девяти W10 work units против Product MAIN `ef82f39ef47a8b84e50c306aa5b3391700c615f4`; дополнительная проверка Quiz S04 protected ledger и Charnock readback. MASTER не переписывался: matrix reconciliation остаётся отдельной ручной/неблокирующей операцией по текущему AuditRepo policy work.
+- Scope: ручная перепроверка девяти W10 work units против Product MAIN `ef82f39ef47a8b84e50c306aa5b3391700c615f4`; дополнительная проверка Quiz S04 protected ledger и Charnock readback. MASTER не переписывался в этой волне: это выбранная значимая текущая проверка в предусмотренном DOC_MAP разделе reverify; W10 matrix остаётся историческим snapshot до отдельной ручной сверки.
 - Signal class: Product; current source/runtime evidence. Provider mutation — 0.
 - Exact anchor: Product MAIN `ef82f39e`; Telegram state `8c7effe5`; VCM PR #1309 is open documentation-only and not part of MAIN.
 - Result: remaining. OUTCOME implementation, QUOTE-ADMISSION and INTENT are integrated/absorbed; RETRY's safe classification is present but fresh-intent 429 executor awaits owner decision; PRESENTATION code acknowledgement guard is present but public visual evidence remains unverified; EXECUTOR-CI and ACCEPTANCE remain design candidates; SLOT-DEADMAN exposed a stale local backup-clock pin and terminal S04 5/3/0; SCHEDULE-DELIVERY remains externally blocked by VK code 9.
