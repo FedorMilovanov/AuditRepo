@@ -7,7 +7,8 @@
 | Источник | Проверенная точка |
 |---|---|
 | Product repository | `FedorMilovanov/video-channel-manager` |
-| Reverify anchor | [`ef82f39ef47a8b84e50c306aa5b3391700c615f4`](https://github.com/FedorMilovanov/video-channel-manager/commit/ef82f39ef47a8b84e50c306aa5b3391700c615f4) |\n| Current Product MAIN after docs-only merge | [`015ec7ecac0c77f1b10a48d7900c45472a7bcc38`](https://github.com/FedorMilovanov/video-channel-manager/commit/015ec7ecac0c77f1b10a48d7900c45472a7bcc38) |
+| Reverify anchor | [`ef82f39ef47a8b84e50c306aa5b3391700c615f4`](https://github.com/FedorMilovanov/video-channel-manager/commit/ef82f39ef47a8b84e50c306aa5b3391700c615f4) |
+| Current Product MAIN after docs-only merge | [`015ec7ecac0c77f1b10a48d7900c45472a7bcc38`](https://github.com/FedorMilovanov/video-channel-manager/commit/015ec7ecac0c77f1b10a48d7900c45472a7bcc38) |
 | Protected Telegram state | [`state/lordchrist-telegram` @ `8c7effe5c7e0c1dd5d59804de18f27c6ee7cde31`](https://github.com/FedorMilovanov/video-channel-manager/tree/8c7effe5c7e0c1dd5d59804de18f27c6ee7cde31) |
 | Старый MASTER snapshot | `f07fbff892c23508ba86b79da90f58cb4e7f0b85` — историческая база W10, не текущий HEAD |
 | VCM operating contract | Product `AGENTS.md` и относящиеся к задаче runbooks; они остаются нормативным источником |
@@ -75,6 +76,23 @@ Run [49878175986](https://github.com/FedorMilovanov/video-channel-manager/action
 - [#1308](https://github.com/FedorMilovanov/video-channel-manager/issues/1308): fresh-intent 429 executor ждёт отдельного owner decision.
 - [#662](https://github.com/FedorMilovanov/video-channel-manager/issues/662) и [#774](https://github.com/FedorMilovanov/video-channel-manager/issues/774): VK code 9 блокирует новые read probes; last known 160/164 не является текущей полной переписью.
 
+### Остальные 13 открытых Issues — актуальная классификация
+
+| Issue | Проверенный остаток / граница |
+|---|---|
+| [#1119](https://github.com/FedorMilovanov/video-channel-manager/issues/1119) | Три портретных Shorts: исторические комментарии и исправленные тексты подготовлены локально для review; нет provider write, точная approval/release для новых комментариев не дана. |
+| [#1036](https://github.com/FedorMilovanov/video-channel-manager/issues/1036) | Lermontov MP3: точный master и PCM identity доказаны; релиз не выполнен, слот 9 Dec истёк, protected state branch не инициализирован. Нужны human audition, rights/editorial evidence, fresh target proof и новое owner release decision. |
+| [#1009](https://github.com/FedorMilovanov/video-channel-manager/issues/1009) | Quiz P1 / Sardis №1623: редакционный провал и 8 ожидающих опросов; новые публикации не запускать до отдельной приёмки. Backup clock pin mismatch зафиксирован; старые S04 slots terminal, no replay. |
+| [#997](https://github.com/FedorMilovanov/video-channel-manager/issues/997) | Charnock 06–13: точный readback-only run 49878175986 нашёл 0 acknowledged sends requiring readback; send lane disabled. Это не release approval и не основание для нового send. |
+| [#940](https://github.com/FedorMilovanov/video-channel-manager/issues/940) | SHORTOREZ: шесть локальных вариантов и статическая покадровая композиция прошли decode/PCM QA; provider publication не выполнялась. Ожидается owner review. |
+| [#930](https://github.com/FedorMilovanov/video-channel-manager/issues/930) | Piper/MacArthur V25H: 22-cut local package; master и полный фильм остаются editorial HOLD, rights gate не закрыт; никаких YouTube/Telegram uploads. |
+| [#810](https://github.com/FedorMilovanov/video-channel-manager/issues/810) | LordChrist native Shorts: 282 candidates, 0 proven, 282 candidate_unconfirmed; release_authorized=false, download/publish automation запрещены. Ждать source provenance и rights evidence из #795. |
+| [#809](https://github.com/FedorMilovanov/video-channel-manager/issues/809) | Milovi Cake Telegram: 3 provider-verified, 20 pending/impossible; 15-item review reserve, 2 NO REPLAY exclusions, 3 holds. release_authorized=false, execution_authorized=false, provider_mutation_allowed=false. |
+| [#795](https://github.com/FedorMilovanov/video-channel-manager/issues/795) | Lord God YouTube: владелец 8 Dec остановил W38–41 exploratory provenance research; W42+ не начинать. 14 bounded exceptions остаются follow-up; это не strict live-zero. |
+| [#792](https://github.com/FedorMilovanov/video-channel-manager/issues/792) | Milovi Cake VK: credential quarantine / code 9; owner OAuth for own app, fresh permission/creator-target checks and rights gate still required. No upload, replay or queue dispatch. |
+| [#790](https://github.com/FedorMilovanov/video-channel-manager/issues/790) | Milovi Cake Instagram: Meta system user не назначен точному Instagram asset; delivery remains blocked. No schedule change or retry. |
+| [#782](https://github.com/FedorMilovanov/video-channel-manager/issues/782) | Семь approved YouTube corrections published and independently verified; owner later chose WAIT on new comments/pins. Existing source comment and occupied pin require exact readback before any action. |
+| [#778](https://github.com/FedorMilovanov/video-channel-manager/issues/778) | Public Reel DdWqndymQrJ still has a confirmed Pushkin/Blok attribution conflict in the caption. Only the single sentence may be corrected; requires owner-authorized edit transport/owner UI. No repost or broad replacement. |
 ## 5. Historical Arena branches and preserved artifacts
 
 Remote branch comparisons were made against current Product MAIN `015ec7ec`. A branch existing on GitHub does not prove that its former agent session is still available; no live agent was assigned and no old branch was modified.
@@ -112,15 +130,16 @@ The site handoff was separately integrated through [PR #879](https://github.com/
 - Нормальный checkout `C:\Users\Fedor\Projects\video-channel-manager` находится на `agent/youtube-synthetic-response-evidence`, HEAD `f376b99d`, behind 2, с множеством untracked/operator artifacts. Не переключать, не очищать и не удалять неизвестные файлы.
 - В worktree inventory присутствуют дополнительные исторические worktrees/checkout; их полная классификация ещё не завершена. Никакой cleanup не выполнялся.
 - На машине много browser processes, но owner interactive browser не открывался и не управлялся. Product AGENTS запрещает это без свежего узкого owner consent.
-- Прочитан и hash-проверен только указанный backup-clock script для проверки workflow pin; credentials, cookies и посторонние operator artifacts не читались. Файлы не переносились и не удалялись.
+- Read-only inspected: backup-clock script and workflow pin; Instagram queue wrapper and its configured worktree/database paths; Task Scheduler metadata; PD3 queue/receipt metadata; and SQLite schema/status. Credentials, token values, cookies and unrelated operator artifacts were not read. No local files, databases, tasks, locks or worktrees were modified.
 
 ## 7. Что считать следующим полезным шагом
 
-1. Дождаться exact-head CI PR #1309; интегрировать только после обязательных проверок.
-2. Сохранить #1308 и #662 как owner-decision HOLD; не запускать автоматический retry и не повторять VK code-9 probes.
-3. Не трогать terminal Series 04. Перед будущим календарём заново проектировать backup clock с exact workflow blob pin, install/source parity и no-write Plan/Verify/Probe acceptance.
-4. Закрывать оставшийся VCM-PRESENTATION только по разрешённому read-only публичному/официальному evidence; не использовать owner interactive browser без отдельного согласия.
-5. Возобновлять #774 только через разрешённый owner/API read path после устранения/снятия VK code-9 HOLD.
-6. Продолжить полный разбор остальных open Issues и локальных worktrees отдельными ограниченными пакетами; текущая проверка не объявляет весь VCM закрытым.
+1. Завершить exact-head checks AuditRepo PR #768 и оставить его на независимую приёмку; автор reverify не сливает собственный audit PR.
+2. Для #789 подготовить отдельный owner-approved repair plan: единый VCM_DATABASE_URL, migration 0002 на точной БД, parity source-guard/publisher/postflight, затем только новый manifest и свежие даты. Старую очередь не возобновлять.
+3. Для #1305 подготовить ответ RUTUBE с просьбой о server-side investigation существующего object ID или HAR-альтернативе без новой загрузки; не отправлять и не загружать без согласия владельца.
+4. Сохранить #1308 и #662 как owner-decision HOLD; не запускать автоматический retry и не повторять VK code-9 probes.
+5. Не трогать terminal Series 04. Для будущего календаря нужен новый backup clock contract с exact workflow blob pin, install/source parity и no-write Plan/Verify/Probe acceptance.
+6. Продолжать #774 только после снятия code-9 hold и появления разрешённого owner/API read path; owner interactive browser без свежего узкого согласия запрещён.
+7. Полная классификация локальных worktrees и проверка live availability старых Arena-сессий остаются незавершёнными. Не удалять и не переключать dirty worktrees; не объявлять VCM PRODUCT ZERO.
 
 **Итог:** W10 matrix не является текущим инвентарём. Несколько старых строк уже absorbed/implemented, но presentation evidence, slot reliability, CI/acceptance design и schedule delivery остаются отдельными residuals/holds. Provider effects этой волной — ноль. **PRODUCT ZERO не достигнут и не заявляется.**
