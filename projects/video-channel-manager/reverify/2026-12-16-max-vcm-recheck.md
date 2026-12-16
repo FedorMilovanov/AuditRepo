@@ -7,7 +7,7 @@
 | Источник | Проверенная точка |
 |---|---|
 | Product repository | `FedorMilovanov/video-channel-manager` |
-| Product MAIN | [`ef82f39ef47a8b84e50c306aa5b3391700c615f4`](https://github.com/FedorMilovanov/video-channel-manager/commit/ef82f39ef47a8b84e50c306aa5b3391700c615f4) |
+| Reverify anchor | [`ef82f39ef47a8b84e50c306aa5b3391700c615f4`](https://github.com/FedorMilovanov/video-channel-manager/commit/ef82f39ef47a8b84e50c306aa5b3391700c615f4) |
 | Protected Telegram state | [`state/lordchrist-telegram` @ `8c7effe5c7e0c1dd5d59804de18f27c6ee7cde31`](https://github.com/FedorMilovanov/video-channel-manager/tree/8c7effe5c7e0c1dd5d59804de18f27c6ee7cde31) |
 | Старый MASTER snapshot | `f07fbff892c23508ba86b79da90f58cb4e7f0b85` — историческая база W10, не текущий HEAD |
 | VCM operating contract | Product `AGENTS.md` и относящиеся к задаче runbooks; они остаются нормативным источником |
@@ -15,7 +15,7 @@
 
 Проверка выполнена по текущему Product MAIN, точным GitHub check-runs/workflow runs, актуальным PR/Issue, защищённому state branch, локальному Task Scheduler readback и no-write Probe резервного скрипта. Владелецский браузер не открывался и не управлялся.
 
-**Текущий Product CI:** все 9 обязательных контекстов на MAIN прошли; все 6 push-workflows на этом MAIN завершились PASS. На момент этой проверки в VCM открыт один PR — документационный #1309; открытых Issues — 20. #1309 ещё не слит и не считается частью MAIN.
+**CI и последующая интеграция:** на reverify anchor `ef82f39e` все 9 обязательных контекстов и все 6 push-workflows прошли PASS. Документационный PR [#1309](https://github.com/FedorMilovanov/video-channel-manager/pull/1309) затем прошёл все 9 обязательных PR-контекстов плюс Early lint и был слит как [`015ec7ecac0c77f1b10a48d7900c45472a7bcc38`](https://github.com/FedorMilovanov/video-channel-manager/commit/015ec7ecac0c77f1b10a48d7900c45472a7bcc38). На последней проверке post-merge push-workflows нового MAIN ещё были queued/in progress; их нельзя считать PASS до завершения. Открытых PR сейчас 0; открытых Issues — 20.
 
 ## 2. Сверка девяти строк MASTER
 
@@ -69,7 +69,7 @@ Run [49878175986](https://github.com/FedorMilovanov/video-channel-manager/action
 ## 4. Новые/изменённые owner constraints вне девяти строк
 
 - [#903](https://github.com/FedorMilovanov/video-channel-manager/issues/903), обновлён 16 Dec: Russian-first / no English metadata policy, visibility, playlist membership и comment reconciliation для Есенина подтверждены; найденная caption inventory содержит одну неточную ASR-дорожку и не содержит ручной source-aligned track. Не заменять и не загружать субтитры без отдельного основания/разрешения.
-- [#1205](https://github.com/FedorMilovanov/video-channel-manager/issues/1205): владелец подтвердил U+2800 paragraph spacing для двух ручных Stories captions. Документационный PR [#1309](https://github.com/FedorMilovanov/video-channel-manager/pull/1309) открыт; автоматическая вставка в helper, полный device copy QA, права, визуальная проверка и server acceptance остаются HOLD.
+- [#1205](https://github.com/FedorMilovanov/video-channel-manager/issues/1205): владелец подтвердил U+2800 paragraph spacing для двух ручных Stories captions; документационный PR [#1309](https://github.com/FedorMilovanov/video-channel-manager/pull/1309) слит в MAIN как `015ec7ec`. Автоматическая вставка в helper, полный device copy QA, права, визуальная проверка и server acceptance остаются HOLD.
 - [#1305](https://github.com/FedorMilovanov/video-channel-manager/issues/1305): 16 Dec support reply requests HAR captured in Incognito during another Studio upload. That would require a new upload attempt and conflicts with the no-duplicate/no-upload guard; no HAR or upload was performed. Safe next step is to request server-side diagnosis of the existing object or a non-upload diagnostic. A controlled test upload requires separate explicit owner approval.
 - [#1308](https://github.com/FedorMilovanov/video-channel-manager/issues/1308): fresh-intent 429 executor ждёт отдельного owner decision.
 - [#662](https://github.com/FedorMilovanov/video-channel-manager/issues/662) и [#774](https://github.com/FedorMilovanov/video-channel-manager/issues/774): VK code 9 блокирует новые read probes; last known 160/164 не является текущей полной переписью.
