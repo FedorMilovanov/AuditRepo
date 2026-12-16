@@ -59,4 +59,4 @@ The new comments independently confirm the tested W16/W18 controls for Runtime M
 
 Comment `7771564659` also reports a 403 when attempting to read detailed branch-protection settings and correctly declines to infer why GitHub marks the PR `BLOCKED`; this writer does not attempt to bypass that gate. Full browser E2E stays `NOT_TESTED`; the narrow bwrap result is not browser acceptance. Full W16/W18 acceptance and independent integrator review remain external.
 
-The exact MAIN merge, clean integration tree, and current-head hosted CI/readback are recorded after the subsequent push in the PR comment and refreshed CI receipts; those checks apply to the exact tested commit only. No merge or product-acceptance claim.
+The exact MAIN merge, clean integration tree, current-head hosted CI and remote readback are reported in the dated PR #762 follow-up comment; the comment gives exact head/run/tree IDs. CI status applies only to the exact tested commit. This report's JSON receipts preserve the complete new independent comment bodies and sync metadata, but do not self-embed a final hosted-run attestation. No merge or product-acceptance claim.
