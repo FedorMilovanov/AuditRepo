@@ -54,3 +54,15 @@ Append compact verification/repair wave outcomes here.
 ## 2026-12-12 — ASTRO W10
 
 - [Независимая проверка](../verification/2026-12-12-astro-delivery.md#w10) по [запросу MAX](https://github.com/FedorMilovanov/video-channel-manager/issues/997#issuecomment-7647018042). MAIN f07fbff8 содержит #1239. Девять активных строк сохранены. Ожидается push CI, исправления #1240 и #1242, синхронизация #1241 и #1238. Проверки кандидатов не подтверждают публичную доставку.
+
+
+## 2026-12-16 — MAX VCM current-main re-verification
+
+- Scope: ручная перепроверка девяти W10 work units против Product MAIN `ef82f39ef47a8b84e50c306aa5b3391700c615f4`; дополнительная проверка Quiz S04 protected ledger и Charnock readback. MASTER не переписывался: matrix reconciliation остаётся отдельной ручной/неблокирующей операцией по текущему AuditRepo policy work.
+- Signal class: Product; current source/runtime evidence. Provider mutation — 0.
+- Exact anchor: Product MAIN `ef82f39e`; Telegram state `8c7effe5`; VCM PR #1309 is open documentation-only and not part of MAIN.
+- Result: remaining. OUTCOME implementation, QUOTE-ADMISSION and INTENT are integrated/absorbed; RETRY's safe classification is present but fresh-intent 429 executor awaits owner decision; PRESENTATION code acknowledgement guard is present but public visual evidence remains unverified; EXECUTOR-CI and ACCEPTANCE remain design candidates; SLOT-DEADMAN exposed a stale local backup-clock pin and terminal S04 5/3/0; SCHEDULE-DELIVERY remains externally blocked by VK code 9.
+- Source-repo evidence: [#1239](https://github.com/FedorMilovanov/video-channel-manager/pull/1239), [#1246](https://github.com/FedorMilovanov/video-channel-manager/pull/1246), [#1241](https://github.com/FedorMilovanov/video-channel-manager/pull/1241), [#1253](https://github.com/FedorMilovanov/video-channel-manager/pull/1253), [#1304](https://github.com/FedorMilovanov/video-channel-manager/pull/1304), [current MAIN](https://github.com/FedorMilovanov/video-channel-manager/commit/ef82f39ef47a8b84e50c306aa5b3391700c615f4), [S04 state ledger](https://github.com/FedorMilovanov/video-channel-manager/blob/state/lordchrist-telegram/content/telegram/lordchrist/quiz/lordchrist-quiz-series-04-ledger.json), [#1009 current clock diagnosis](https://github.com/FedorMilovanov/video-channel-manager/issues/1009), [#997 readback update](https://github.com/FedorMilovanov/video-channel-manager/issues/997).
+- Regression witness: 9/9 required Product CI contexts and 6/6 push workflows on exact MAIN; current Charnock tests reject contradictory `ok`/429 envelopes; no-write local backup-clock Probe reproduces the stale workflow blob guard.
+- Live evidence: not claimed. S04 is 5 published / 3 skipped / 0 pending; Charnock run 49878175986 is readback-only with zero receipts requiring readback. No Telegram/VK/RUTUBE write, dispatch, replay or backfill.
+- Detailed evidence: [MAX VCM reverify 16 Dec](../reverify/2026-12-16-max-vcm-recheck.md).
