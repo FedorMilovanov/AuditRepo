@@ -137,3 +137,14 @@ python3 scripts/validate_audit_repo.py
 # Final gate after explicit image-viewer close controls check:
 python3 scripts/validate_audit_repo.py
 # AUDITREPO VALIDATION: PASS
+
+# Supplemental keyboard arrow check: production-like dist from pinned Product anchor; static server hosted in-process by probe19 on an ephemeral localhost port.
+# Browser runtime used the Chromium package's bundled Amazon Linux shared libraries extracted to /tmp/al2023; set LD_LIBRARY_PATH accordingly on this Debian runner.
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe19.mjs > /tmp/touch-evidence-probe19.json
+cp /tmp/touch-evidence-probe19.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe19.json
+cp /tmp/arena-browser/probe19.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe19.mjs
+# PASS: Baptisty ArrowLeft selects same wrong previous target; Nagornaya ArrowRight no-op; Gill ArrowRight reaches part II; errors=[] on all three. See REPORT.md supplemental witness; candidate only.
+
+# Final gate after supplemental keyboard witness:
+python3 scripts/validate_audit_repo.py
+# AUDITREPO VALIDATION: PASS

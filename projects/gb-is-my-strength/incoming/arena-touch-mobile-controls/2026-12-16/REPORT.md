@@ -8,9 +8,9 @@
 - Date: 2026-12-16 UTC.
 - Audited branch/ref: Product `main` snapshot pinned to `7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f`.
 - Audited anchor: production-like `dist` built from the exact Product snapshot; static server at `http://127.0.0.1:8090`; browser witnesses below.
-- Environment: local read-only Product clone `/tmp/gb-audit`; Node `v22.22.3`; Playwright `1.64.1`; Chromium Headless Shell 153; no service workers; network images for the map were locally fulfilled with a synthetic 640×480 PNG only where noted.
+- Environment: local read-only Product clone `/tmp/gb-audit`; production-like build and supplemental probe run with Node `v22.23.4` (initial dependency install used system Node `22.22.3`); Playwright `1.64.1`; Chromium Headless Shell 153; no service workers; network images for the map were locally fulfilled with a synthetic 640×480 PNG only where noted.
 - Build mode: production-like `dist`.
-- Browser / device: Chromium emulating Pixel 7 Chrome UA, touch enabled, DPR 2; portrait `390×844`, landscape `844×390`. Not a physical handset.
+- Browser / device: Chromium emulating Pixel 7 Chrome UA, touch enabled, DPR 2; portrait `390×844`, landscape `844×390`. Not a physical handset. Supplemental `probe19` uses Chromium Headless Shell at desktop `1440×900` with keyboard input (no touch emulation) to check arrow-key navigation on three representative routes.
 - Scope: article swipe navigation; Nagornaya swipe navigation; library panel handle; Gill mobile chrome; photo viewer / atlas photo modal; selected mobile controls and gesture conflicts.
 - Explicit exclusions: source repairs, Product or MASTER changes, broad accessibility audit, physical-device validation, Firefox/WebKit, production/live validation, deferred spaced repetition / SM-2.
 - Signal class: Product behavior; local production-like build and browser harness.
@@ -23,6 +23,14 @@
 > **Witnesses:** `verified-browser` Chromium touch runs on Product `7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f`; `verified-source` source inspection on the same Product SHA. Browser evidence is local production-like `dist`, not live-site evidence.
 
 ## 1. New observations
+
+### Supplemental witness `KEYBOARD-SERIES-ARROW-CHECK`
+
+- Purpose: check whether the observed swipe-navigation behavior also appears on the keyboard path; this is a cross-input corroboration, not a new independently accepted finding.
+- Method: production-like dist at the pinned Product anchor; Chromium Headless Shell, desktop viewport `1440×900`, focus left on `BODY`, no form/contenteditable focus; press one arrow key and record URL before/after plus page errors.
+- Results: `ArrowLeft` on `/baptisty-rossii/noch-na-kure/` navigates to `/baptisty-rossii/dva-sezda-1884/`, the same future/second card identified as «Через две главы» and the wrong `prev` target in the touch finding. `ArrowRight` on `/nagornaya/chast-2/` leaves URL unchanged; this matches the route’s lack of resolver targets, not evidence that the keyboard path universally lacks navigation. `ArrowRight` on Gill I opens Gill II as expected. All three have `errors: []`.
+- Evidence: [probe19.json](evidence/probe19.json); [harness](harness/probe19.mjs).
+- Scope: adds only representative route/key witnesses. It does not test all routes, focus states, key repeat, modifier keys, or physical keyboard/browser combinations, and does not change the existing candidate classifications or owner decisions.
 
 ### Observation `TOUCH-MOBILE-SWIPE-PREV-DIRECTION`
 
@@ -270,7 +278,7 @@ These checks resolve the remaining exploratory items without adding new defect c
 - `REPORT.md` — findings and claim boundaries;
 - `commands.log` — reproduction and evidence-copy commands;
 - `evidence/` — JSON/browser output and selected screenshots;
-- `harness/` — touch harness, probes 1–8 and focused retest.
+- `harness/` — touch harness, probes 1–19 and focused retest.
 
 [swipe-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/js/floating-cluster-controller.js#L3262-L3273
 [library-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/js/reader-library-presenter.js#L350-L362
