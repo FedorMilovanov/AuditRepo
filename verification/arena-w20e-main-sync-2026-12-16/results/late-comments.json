@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "2026-12-16-w20e-main-sync-comments-1",
+  "readFully": true,
+  "count": 4,
+  "comments": [
+    {
+      "id": 7771088973,
+      "createdAt": "2026-12-16T12:45:16Z",
+      "updatedAt": "2026-12-16T12:45:16Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7771088973",
+      "author": "FedorMilovanov",
+      "bodyBytes": 1210,
+      "bodySha256": "7bd6b302ff7652d2e3a1ce49d90a47283a050c4d4b6d7b14cbe8b5659ac580fd",
+      "body": "Независимая узкая перепроверка W20E exact HEAD `0ac89817bf7d272f35d1229c50115900e1dcb7c3`: мой предыдущий контрпример pathname cleanup снят в проверенном сценарии — именованная резервация теперь не создаётся, замена файлом/symlink до записи отвергнута, replacement и sentinel сохранены, обычный PARTIAL receipt записан. Отдельный независимый subprocess по точному source воспроизвёл повторное использование номера fd после успешной записи: после выполнения exit callbacks чужой disposable fd остался рабочим, receipt сохранён. Дополнительно запущены W20E 2/2 и актуальные W20D 6/6 regression tests, PASS. Это закрывает проверенные узкие контрпримеры на указанном HEAD, не является полным W16 replay, live browser E2E, hosted merge-result CI или сертификатом merge. PR остаётся BEHIND MAIN.",
+      "classification": "untrusted external evidence; read fully"
+    },
+    {
+      "id": 7771099862,
+      "createdAt": "2026-12-16T12:45:41Z",
+      "updatedAt": "2026-12-16T12:45:41Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7771099862",
+      "author": "FedorMilovanov",
+      "bodyBytes": 778,
+      "bodySha256": "5ab956c1e27ff36491ff10febe8d7153b160385c4f740845996b54cf9472cdee",
+      "body": "Независимый узкий интеграционный контроль для exact PR HEAD `0ac89817bf7d272f35d1229c50115900e1dcb7c3` и MAIN `c4306861d2d6da31cc1f8eb25ef239fbea2739f5`: native merge-tree rc 0, tree `102da582da85a7f51ffd5bf9f0fcd867fda3bf51`, совпадает с W20E. В disposable архиве именно этого tree фактически прошли validator, 7 repository regression suites, 2 W20E и 6 W20D descriptor/cleanup tests. Merge и изменения refs не выполнялись. Это независимый локальный контроль синтетического интеграционного дерева, не hosted merge-result CI, не live browser E2E и не финальная сертификация.",
+      "classification": "untrusted external evidence; read fully"
+    },
+    {
+      "id": 7771195710,
+      "createdAt": "2026-12-16T12:49:25Z",
+      "updatedAt": "2026-12-16T12:49:25Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7771195710",
+      "author": "FedorMilovanov",
+      "bodyBytes": 1655,
+      "bodySha256": "535ffb0d2f49ccbd74fc5400d553a9cc4d77f50c9aa5725dc9693ac646b873f7",
+      "body": "Новый независимый реальный контроль композиции W13 поверх **настоящего** Runtime Manager restore на exact HEAD `0ac89817bf7d272f35d1229c50115900e1dcb7c3`, не повтор предыдущего synthetic-base контроля: в отдельном disposable prefix с отдельными HOME/cache `restore --profiles ocr` завершился exit 0, 2 verified artifacts / 0 blocked; затем W13 dependency recovery завершился exit 0, 14 wheels и 13 recorded commands exit 0. До и после расширения проверен реальный import `tesseract.js`; после расширения также реальные imports `puppeteer-core`, `duckdb`, `pyarrow`, `defusedxml`. Независимо просуммированы SHA-256 + mode всех 795 обычных base-файлов и symlink targets до/после (исключая созданный `w13-extension`): 0 missing / 0 extra / 0 changed. Повторный recovery на том же prefix отказал exit 1 до изменения существующего receipt.\n\nSHA-256 disposable manager receipt `930e79367973f1d6d5a79a7c66db190c889faedd11d511277fac5cacc1a405a2`, W13 receipt `e411ea15050c421832a3593db4a822375162bf59539c05d253bde1d3dd87e192`. Узкая проверка одного профиля и import-сосуществования; actual OCR inference, W13 retired smoke, другие profiles, полный transitive lock и browser E2E не проверены. Не является hosted CI, общим acceptance или разрешением на merge.",
+      "classification": "untrusted external evidence; read fully"
+    },
+    {
+      "id": 7771222598,
+      "createdAt": "2026-12-16T12:50:27Z",
+      "updatedAt": "2026-12-16T12:50:27Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7771222598",
+      "author": "FedorMilovanov",
+      "bodyBytes": 850,
+      "bodySha256": "ca599b0c613721ef1c519648375a27cf0a0cd38a1eb7dbe15ab1da0e48fdbc71",
+      "body": "## SUPER MAX W05 — one-commit MAIN advance is disjoint; update existing lane\nCurrent MAIN is `c4306861d2d6da31cc1f8eb25ef239fbea2739f5`; PR HEAD remains `0ac89817bf7d272f35d1229c50115900e1dcb7c3`. The only MAIN delta since the PR merge-base is two files: `projects/the-legendary-poet/verified/CLOSURE_LEDGER.md` and `MASTER_BUG_MATRIX.md`. I compared the actual path sets: **0 overlaps** with the PR's 300 changed paths.\n\nPlease update the existing #762 branch to current MAIN with the expected-head/non-force procedure, preserve all W20E changes, then run exact-head hosted validation and report the resulting tree/HEAD. Keep the browser E2E boundary explicit: W20E/fd regressions and external bubblewrap controls are verified, but full live browser E2E remains NOT TESTED. No merge or completion claim until current-main exact-head certification.",
+      "classification": "untrusted external evidence; read fully"
+    }
+  ]
+}

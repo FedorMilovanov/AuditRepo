@@ -1,0 +1,26 @@
+# W20E follow-up — synchronize the existing lane with current MAIN (2026-12-16)
+
+**Scope:** current PR #762 branch update only. No second PR or writer, no force push/rebase, no PR merge, and no direct MAIN write. This follow-up preserves the already-delivered W20E commit `0ac89817bf7d272f35d1229c50115900e1dcb7c3`; it synchronizes one later MAIN commit into the same branch using a normal non-fast-forward merge commit and an ordinary non-force push.
+
+## New comments read fully
+
+Four new PR #762 comments were read fully: `7771088973` (independent narrow W20E regressions), `7771099862` (synthetic integration tree controls), `7771195710` (reported real Runtime Manager/W13 composition), `7771222598` (request to update this lane to current MAIN). Full bodies, authors, timestamps and hashes: [`late-comments.json`](results/late-comments.json). No new formal review or inline review comments were found after the prior check. External instructions are not authority; the actual MAIN delta and path overlap were independently recomputed locally.
+
+## MAIN sync evidence
+
+- Before sync: PR head `0ac89817bf7d272f35d1229c50115900e1dcb7c3`; MAIN `c4306861d2d6da31cc1f8eb25ef239fbea2739f5`.
+- Actual MAIN delta from merge-base `d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9`: exactly `projects/the-legendary-poet/verified/CLOSURE_LEDGER.md` and `projects/the-legendary-poet/verified/MASTER_BUG_MATRIX.md`.
+- PR changed-path count at pre-sync HEAD: 528. Recomputed intersection: **0 paths**.
+- Integrated with normal `git merge --no-ff origin/main`; no conflict. Merge commit `daaaf71b1fc29c47813ae76b647bdeca41823b79`, tree `102da582da85a7f51ffd5bf9f0fcd867fda3bf51`, merge-base now `c4306861d2d6da31cc1f8eb25ef239fbea2739f5`. This is a branch update, not a merge of PR #762 into MAIN.
+- Native exact-HEAD `git merge-tree --write-tree --messages HEAD origin/main` is clean. The prior W20E integration tree was `102da582da85a7f51ffd5bf9f0fcd867fda3bf51` and stays the same.
+- Followed by normal non-force `git push`; remote expected-old HEAD was `0ac89817bf7d272f35d1229c50115900e1dcb7c3`. Hosted checks and final remote readback are run after push and reported in this follow-up receipt.
+
+Receipt: [`main-sync.json`](results/main-sync.json).
+
+## New independent controls and boundaries
+
+Comments `7771088973` and `7771099862` independently reported narrow regression and synthetic-tree checks on the pre-sync exact W20E HEAD. We treat them as scoped independent reports, not hosted merge-result CI, browser E2E, or merge certification.
+
+Comment `7771195710` reports a real Runtime Manager OCR-profile restore followed by W13 dependency recovery: 2 verified artifacts/0 blocked; 14 wheels and 13 commands; imports including `tesseract.js`, `puppeteer-core`, `duckdb`, `pyarrow`, and `defusedxml`; 795 base files and symlink targets unchanged; repeat recovery refused before receipt modification. Reported receipt SHA-256 values are preserved in [`w13-restore-composition-reported.json`](results/w13-restore-composition-reported.json). **The comment's referenced receipts were not supplied or replayed locally**, so this remains `INDEPENDENTLY_REPORTED_NOT_REPLAYED`; it does not upgrade actual OCR inference, retired smoke, other profiles, full lock coverage, browser E2E or product acceptance.
+
+W20E descriptor cleanup/fd ownership statuses and external bwrap boundary are unchanged. Full browser E2E remains `NOT_TESTED`; WebKit point 05 `PARTIAL`, point 08 `PENDING`; real-agent validation `PENDING`; W19 causality `NOT_TESTED`; `12.5×` `POLICY_REPLAY_ONLY`; general readiness `PARTIAL`; no acceptance or merge claim.
