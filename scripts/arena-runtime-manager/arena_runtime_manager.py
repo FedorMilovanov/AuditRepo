@@ -218,6 +218,28 @@ def verify_closure_archive(url: str, sha256: str, size: int, dest: pathlib.Path,
     return dest
 
 
+def safe_installer_environment(prefix: pathlib.Path) -> dict[str, str]:
+    """Minimal environment for package installers and inventory probes.
+
+    In particular, do not forward NODE_OPTIONS, npm_config_*, PIP_*,
+    PYTHONPATH/PYTHONHOME, proxy hooks, or user-controlled startup settings.
+    Installer inputs are local and network resolution is disabled, so none of
+    those inherited values are necessary. Use only fixed system executable
+    search paths and a run-owned HOME/TMPDIR.
+    """
+    home = prefix / "installer-home"
+    home.mkdir(mode=0o700, exist_ok=True)
+    return {
+        "PATH": "/usr/local/bin:/usr/bin:/bin",
+        "HOME": str(home),
+        "TMPDIR": str(prefix / "tmp"),
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PYTHONNOUSERSITE": "1",
+        "PIP_CONFIG_FILE": os.devnull,
+    }
+
+
 def prepare_dependency_closures(catalog: dict[str, Any], ids: list[str], prefix: pathlib.Path, env: dict[str, str], allowed_hosts: set[str]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Resolve and verify complete local closures before invoking either installer."""
     sys.path.insert(0, str(TOOLS))
@@ -248,9 +270,10 @@ def prepare_dependency_closures(catalog: dict[str, Any], ids: list[str], prefix:
     return plans, evidence
 
 
-def install_dependency_closures(plans: dict[str, Any], prefix: pathlib.Path, env: dict[str, str]) -> list[dict[str, Any]]:
-    """Install only preverified local files, with network resolution disabled."""
+def install_dependency_closures(plans: dict[str, Any], prefix: pathlib.Path, env: dict[str, str] | None = None) -> list[dict[str, Any]]:
+    """Install only preverified local files in a rebuilt, minimal environment."""
     commands: list[dict[str, Any]] = []
+    installer_base = safe_installer_environment(prefix)
     npm = plans["npm"]
     if npm["rootDependencies"]:
         npm_project = prefix
@@ -260,7 +283,7 @@ def install_dependency_closures(plans: dict[str, Any], prefix: pathlib.Path, env
             if lock_path in npm["localPaths"]:
                 lock["packages"][lock_path]["resolved"] = npm["localPaths"][lock_path].resolve().as_uri()
         (npm_project / "package-lock.json").write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8")
-        npm_env = env.copy()
+        npm_env = installer_base.copy()
         user_config = prefix / "npm-user.npmrc"
         global_config = prefix / "npm-global.npmrc"
         user_config.write_text("registry=http://127.0.0.1:9\n")
@@ -271,9 +294,9 @@ def install_dependency_closures(plans: dict[str, Any], prefix: pathlib.Path, env
     py = plans["pypi"]
     if py["packages"]:
         wheel_paths = [str(py["localPaths"][name]) for name in sorted(py["packages"])]
-        pip_env = env.copy()
-        pip_env.update({"PIP_NO_INDEX": "1", "PIP_FIND_LINKS": "", "PIP_CONFIG_FILE": "/dev/null"})
-        command = [sys.executable, "-m", "pip", "install", "--no-index", "--no-deps", "--only-binary=:all:", "--no-cache-dir", "--disable-pip-version-check", "--no-compile", "--target", str(prefix / "site-packages")] + wheel_paths
+        pip_env = installer_base.copy()
+        pip_env.update({"PIP_NO_INDEX": "1", "PIP_FIND_LINKS": "", "PIP_CONFIG_FILE": os.devnull})
+        command = [sys.executable, "-m", "pip", "--isolated", "install", "--no-index", "--no-deps", "--only-binary=:all:", "--no-cache-dir", "--disable-pip-version-check", "--no-compile", "--target", str(prefix / "site-packages")] + wheel_paths
         commands.append(run(command, cwd=ROOT, env=pip_env, timeout=1200))
     return commands
 
@@ -319,7 +342,8 @@ def compare_installed_closure(plans: dict[str, Any], prefix: pathlib.Path) -> di
             raise RuntimeError(f"installed npm identity mismatch at {lock_path}")
         npm_observed[lock_path] = {"name": manifest["name"], "version": manifest["version"]}
     py_expected = plans["pypi"]["packages"]
-    py_list = run([sys.executable, "-m", "pip", "list", "--format=json", "--path", str(prefix / "site-packages")], cwd=ROOT, env=os.environ.copy(), timeout=120, max_chars=50000)
+    safe_env = safe_installer_environment(prefix)
+    py_list = run([sys.executable, "-m", "pip", "--isolated", "list", "--format=json", "--path", str(prefix / "site-packages")], cwd=ROOT, env=safe_env, timeout=120, max_chars=50000)
     if py_list["exitCode"] != 0:
         raise RuntimeError("pip list failed during closure comparison")
     observed_list = json.loads(py_list["stdoutHead"])
@@ -350,12 +374,7 @@ def cmd_restore(args: argparse.Namespace) -> int:
         prefix = fresh_private_dir(pathlib.Path(args.prefix))
     except RuntimeError as e:
         raise SystemExit(str(e))
-    env = os.environ.copy()
-    env["TMPDIR"] = str(prefix / "tmp")
-    env["npm_config_ignore_scripts"] = "true"
-    env["PIP_DISABLE_PIP_VERSION_CHECK"] = "1"
-    env["PYTHONPATH"] = str(prefix / "site-packages")
-    env["NODE_PATH"] = str(prefix / "node_modules")
+    env = safe_installer_environment(prefix)
 
     verified = [verify_artifact(a, prefix / "verified-artifacts", set(catalog["policy"]["allowedHosts"])) for a in direct]
     blocked = [v for v in verified if v["status"] != "VERIFIED_SESSION_SPECIFIC"]
@@ -466,7 +485,7 @@ def cmd_restore(args: argparse.Namespace) -> int:
             p.chmod(p.stat().st_mode | 0o111)
             chmod_receipt.append({"path": str(p), "before": before, "after": oct(p.stat().st_mode & 0o777)})
     lock_path = prefix / "package-lock.json"
-    pip_list = run([sys.executable, "-m", "pip", "list", "--format=json", "--path", str(prefix / "site-packages")], cwd=ROOT, env=env, timeout=120, max_chars=20000)
+    pip_list = run([sys.executable, "-m", "pip", "--isolated", "list", "--format=json", "--path", str(prefix / "site-packages")], cwd=ROOT, env=env, timeout=120, max_chars=20000)
     installed = None
     try:
         installed = json.loads(pip_list["stdoutHead"])

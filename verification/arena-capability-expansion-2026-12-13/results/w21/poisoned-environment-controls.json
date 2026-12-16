@@ -1,0 +1,26 @@
+{
+  "status": "WRITER_SESSION_MANAGER_LEVEL_CONTROL",
+  "profile": "documents",
+  "environmentPoisoned": {
+    "NODE_OPTIONS": "--require=/tmp/w21-w24-poison.3Dv2ju/preload.cjs",
+    "PIP_REQUIREMENT": "/tmp/w21-w24-poison.3Dv2ju/requirements.txt",
+    "PIP_CONFIG_FILE": "/tmp/w21-w24-poison.3Dv2ju/pip.conf",
+    "PYTHONPATH": "/tmp/w21-w24-poison.3Dv2ju/evil-pythonpath"
+  },
+  "preloadMarkerCreated": false,
+  "unapprovedAuditextraInstalled": false,
+  "pipCommandHasIsolated": true,
+  "pipInventoryExpectedCount": 12,
+  "pipInventoryObservedCount": 12,
+  "managerReceipt": "poisoned-environment-documents.json",
+  "result": "RESTORE_VERIFIED_SESSION_SPECIFIC; npm preload not executed; injected extra wheel absent; exact closure comparison matched",
+  "limits": [
+    "Writer-run, not independent acceptance.",
+    "Python manager itself was launched with benign PYTHONPATH, but PYTHONHOME startup can prevent Python from starting before manager code; child installer environment is rebuilt after process startup.",
+    "No hostile host/kernel threat model is claimed."
+  ],
+  "baseHead": "8f2e140776bc97d215f1ab074b7443448576b9d9",
+  "testedImplementation": "uncommitted W24 environment-isolation changes in the same active writer lane, based on the stated baseHead",
+  "managerSourceSha256": "72c10d2b8a46f7f5d7713e5e20b07af6c5a01271882b15c79fa63f3ae3e7eceb",
+  "testSourceSha256": "af8d1ce801a088ea408c56638dae67dd94433bb3d8a8f3ccceed5a69c0c1c08d"
+}

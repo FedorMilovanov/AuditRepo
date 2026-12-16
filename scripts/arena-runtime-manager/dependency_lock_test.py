@@ -30,6 +30,16 @@ class ClosurePlannerTests(unittest.TestCase):
         self.assertTrue(all(x["expectedSha256"] and x["expectedBytes"] > 0 for x in plan["npm"]["packages"].values()))
         self.assertTrue(all(x["expectedSha256"] and x["expectedBytes"] > 0 for x in plan["pypi"]["packages"].values()))
 
+    def test_safe_installer_environment_drops_host_startup_and_requirements(self):
+        with tempfile.TemporaryDirectory(prefix="w21-safe-env-") as td:
+            prefix = pathlib.Path(td)
+            env = manager.safe_installer_environment(prefix)
+            forbidden = {"NODE_OPTIONS", "npm_config_cache", "PIP_REQUIREMENT", "PYTHONHOME", "PYTHONPATH", "PYTHONSTARTUP", "PYTHONUSERBASE"}
+            self.assertTrue(forbidden.isdisjoint(env))
+            self.assertEqual(pathlib.Path(env["HOME"]), prefix / "installer-home")
+            self.assertEqual(pathlib.Path(env["TMPDIR"]), prefix / "tmp")
+            self.assertEqual(env["PIP_CONFIG_FILE"], manager.os.devnull)
+
     def test_missing_transitive_npm_rejected(self):
         c = copy.deepcopy(CATALOG)
         c["dependencyClosureLock"]["npm"]["packages"].pop("node_modules/bmp-js")
@@ -70,16 +80,32 @@ class ClosurePlannerTests(unittest.TestCase):
                 archive = prefix / (path.rsplit("/", 1)[-1] + ".tgz")
                 archive.write_bytes(b"fixture")
                 plan["localPaths"][path] = archive
-            combined = {"npm": plan, "pypi": {"packages": {}, "localPaths": {}}}
+            fake_wheel = prefix / "verified-wheel.whl"
+            fake_wheel.write_bytes(b"test fixture")
+            combined = {"npm": plan, "pypi": {"packages": {"fixture": {"version": "1.0"}}, "localPaths": {"fixture": fake_wheel}}}
+            poisoned = {"NODE_OPTIONS": "--require=/tmp/evil.cjs", "npm_config_cache": "/tmp/shared-cache", "PIP_REQUIREMENT": "/tmp/extra.txt", "PYTHONHOME": "/tmp/evil-python", "PYTHONPATH": "/tmp/evil-pythonpath"}
             with mock.patch.object(manager, "run", return_value={"exitCode": 0}) as run_mock:
-                manager.install_dependency_closures(combined, prefix, {})
-            cmd, kwargs = run_mock.call_args
-            self.assertEqual(cmd[0][1], "ci")
-            self.assertIn("--offline", cmd[0])
-            self.assertEqual(kwargs["cwd"], prefix)
-            env = kwargs["env"]
+                manager.install_dependency_closures(combined, prefix, poisoned)
+            npm_cmd, npm_kwargs = run_mock.call_args_list[0]
+            self.assertEqual(npm_cmd[0][1], "ci")
+            self.assertIn("--offline", npm_cmd[0])
+            self.assertEqual(npm_kwargs["cwd"], prefix)
+            env = npm_kwargs["env"]
             self.assertEqual(env["npm_config_offline"], "true")
             self.assertEqual(pathlib.Path(env["npm_config_cache"]), prefix / "npm-cache")
+            for key in poisoned:
+                if key == "npm_config_cache":
+                    self.assertEqual(pathlib.Path(env[key]), prefix / "npm-cache")
+                    self.assertNotEqual(env[key], poisoned[key])
+                else:
+                    self.assertNotIn(key, env)
+            pip_cmd, pip_kwargs = run_mock.call_args_list[1]
+            self.assertIn("--isolated", pip_cmd[0])
+            self.assertIn("--no-index", pip_cmd[0])
+            self.assertIn("--no-deps", pip_cmd[0])
+            for key in poisoned:
+                self.assertNotIn(key, pip_kwargs["env"])
+            self.assertEqual(pip_kwargs["env"]["PIP_CONFIG_FILE"], manager.os.devnull)
             generated = json.loads((prefix / "package-lock.json").read_text())
             for path in plan["downloadPaths"]:
                 resolved = generated["packages"][path]["resolved"]
