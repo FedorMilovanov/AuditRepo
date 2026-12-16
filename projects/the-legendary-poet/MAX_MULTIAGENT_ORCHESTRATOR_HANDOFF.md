@@ -1,12 +1,38 @@
 # MAX Multiagent Orchestrator Handoff — The Legendary Poet
 
-Date: 2026-12-02 (W137 controlling override; historical body originally dated 2026-08-12)
+Date: 2026-12-16 (W17 controlling override; historical body originally dated 2026-08-12)
 
-**Universal Arena launch rule (2026-12-03):** this is project-specific handoff/context, not a standalone MAX prompt. For a fresh session, an ordinary owner assignment is sufficient; apply the common [ARENA_CORE_PROMPT.md](../../references/ARENA_CORE_PROMPT.md) principles and use this file as project context, preserving the current W137 authority. Do not copy the historical kickoff text as a separate prompt.
+**Universal Arena launch rule (2026-12-03):** this is project-specific handoff/context, not a standalone MAX prompt. For a fresh session, an ordinary owner assignment is sufficient; apply the common [ARENA_CORE_PROMPT.md](../../references/ARENA_CORE_PROMPT.md) principles and use this file as project context, preserving the current W17 authority; W137 remains historical. Do not copy the historical kickoff text as a separate prompt.
 
-## CURRENT HANDOFF OVERRIDE — W137 / MAX SOLO
+## CURRENT HANDOFF OVERRIDE — W17 / MAX SOLO (2026-12-16)
 
-This section supersedes the historical source SHA, active-row counts, and worker-pool instructions below for the current assignment. The user explicitly appointed one **MAX SOLO**. Do not start parallel MAX instances, worker agents, duplicate implementations or speculative branches. Existing GitHub Actions are automated verification jobs, not editing agents. MAX is the sole coordinator and AuditRepo control-plane writer.
+This section supersedes W137's volatile Product snapshot and current-task instructions. W137 remains historical. Before acting, read the common [AUDITREPO_OPERATING_MODEL.md](../../AUDITREPO_OPERATING_MODEL.md), [ARENA_CORE_PROMPT.md](../../references/ARENA_CORE_PROMPT.md), and [LOCAL_EXECUTION_RESOURCE_PROTOCOL.md](../../LOCAL_EXECUTION_RESOURCE_PROTOCOL.md). The user has appointed one MAX SOLO: no parallel MAX instances, worker agents, duplicate implementations or speculative branches. Existing GitHub Actions are verification jobs, not editing agents. MAX is the sole coordinator and AuditRepo control-plane writer. Prefer authorized API/CLI execution; use the local Commander only where a real local build or test materially improves evidence. Do not repeat broad audits without a changed surface or new contradictory witness.
+
+### W17 — current Product truth
+
+- Product [main](https://github.com/FedorMilovanov/TheLegendaryPoet) was re-read at `941d945d`. Re-read current main, each PR head/base and exact check runs before every promotion; W15's full-main certificate does not transfer to later candidate SHAs.
+- [PR #672](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/672) remains the active editorial correction. MAX updated its existing branch only; no new Product PR. Current head: `f54822062432689be7427e28bd69e7ef8ab4c98c`. The two text corrections distinguish the 1923 contemporary reading / unknown early autograph from the later Tolstaya-Esenina testimony about work abroad in 1922 or 1923; exact PSS commentary `es3-435` and the separate memoir source are now cited. Canonical discovery output was regenerated after `essay:browser-data` and `community:targets`, then `sitemap` and `feed`; this corrected the initial three-route fingerprint drift. Local essay, citation, Yesenin Part II publication/provenance, discovery, TypeScript, Vite build, prerender, SEO-output and build-output checks passed. Hosted exact-head static verification is green; the full Browser QA / WebKit / Brand matrix was still running at the last read. Do not request owner re-review until all required exact-head jobs are terminal and green; do not merge until the owner explicitly accepts the editorial correction.
+- [PR #727](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/727) is green on its current head but remains Draft with no independent editorial approval. Its scope is seven Blok and two Bryusov metadata pairs; no rights or publication decision is implied. Keep Draft; do not merge on CI alone.
+- [PR #725](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/725) remains blocked by a candidate-only native-window diagnostic process timeout, not by a demonstrated product paint assertion. Its regular home/route/desktop-reader contours passed; the default native-window evidence process emitted its diagnosis at 119.235s and the parent `spawnSync` hit its 120s timeout at 120.101s.
+- [PR #669](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/669) remains non-green: exact head `fc992fac` failed two of 29 Browser QA contours (45s mini-player invoker tap timeout; mobile hidden-chrome poll timeout). Neither failing test file is changed by that PR. This is not a proven Simonov content regression, but the fail-on-flaky gate remains binding.
+
+### W17 — QA root and ownership
+
+- Existing [issue #698](https://github.com/FedorMilovanov/TheLegendaryPoet/issues/698) remains OPEN and is the single QA-reliability record. W17 comments record the #669 exact-head failures and #725 source-level process-budget diagnosis. The current native-window child performs up to seven sequential X11/ffmpeg captures (15s per capture) and then awaits an unbounded `browser.close()`; the parent allows 120s. The next repair must instrument per-capture and teardown durations, reserve bounded cleanup, preserve partial evidence, and prove no orphan browser/Xvfb process. Do not simply raise 120s, accept a retry as closure, swallow diagnostic failure, or weaken the strict native-paint gate.
+- [PR #719](https://github.com/FedorMilovanov/TheLegendaryPoet/pull/719) proposes `@types/node 26.6.12`, while the supported runtime range is `>=22.22.0 <25`. Keep it open pending certification/landing of the #725 runtime-contract policy and verified normal Dependabot disposition; do not close it prematurely.
+- Issues [#343](https://github.com/FedorMilovanov/TheLegendaryPoet/issues/343) and [#704](https://github.com/FedorMilovanov/TheLegendaryPoet/issues/704) are now GitHub-closed by the owner (Dec 15 and Dec 16 respectively). [#698](https://github.com/FedorMilovanov/TheLegendaryPoet/issues/698) remains open. The verified MASTER matrix still has no active Product P2/P3 row; #698 is QA reliability evidence, not by itself a confirmed production defect. Do not change MASTER without a newly verified engineering root.
+- [#677](https://github.com/FedorMilovanov/TheLegendaryPoet/issues/677) remains concept-only for Borodino: no new architecture, mass writing, production changes or foreign-branch edits without a newly agreed owner scope. #630/#633 remain the separate SEO lane; do not create a competing implementation.
+
+### Next sequence
+
+1. Re-read exact check runs for #672 head `f5482206` and let its existing full matrix finish; never update a branch while its exact-head jobs are active.
+2. If all required #672 checks pass, post one concise owner re-review request. Preserve the merge hold until explicit editorial acceptance.
+3. Then address the shared #698 WebKit diagnostic lifecycle as one bounded root-family repair, separate from #725's Node policy PR. Create at most one focused Product PR if a code change is necessary; keep the strict acceptance gate intact.
+4. After the wave, append one compact CLOSURE_LEDGER entry. Update MASTER only if a verified engineering root is added, closed, parked or reclassified.
+
+## HISTORICAL HANDOFF OVERRIDE — W137 / MAX SOLO
+
+This W137 section was the controlling override at 2026-12-02. It is retained as historical context; the W17 section above supersedes its volatile Product snapshot and current-task instructions.
 
 ### W137 — controlling correction to the W132/W133 snapshots
 
