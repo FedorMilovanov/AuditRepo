@@ -70,6 +70,18 @@ cp /tmp/touch-evidence/probe13.json projects/gb-is-my-strength/incoming/arena-to
 cp /tmp/touch-evidence/map-panel-swipe-down.png projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
 cp /tmp/arena-browser/probe13.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
 
+# Gill series swipe matrix: six routes (historical context + I–IV + handbook), both directions (12 touch navigations).
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe14.mjs > /tmp/touch-evidence/probe14.json
+# 11 available neighbor directions resolve to their authored card; one no-previous boundary correctly stays put; errors=[] for all 12.
+cp /tmp/touch-evidence/probe14.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe14.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
+# Nagornaya series swipe matrix: all five parts × both directions.
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe15.mjs > /tmp/touch-evidence/probe15.json
+# All 8 in-range swipe directions fail to navigate / show peek; two true series boundaries remain stationary; 10/10 pageerrors=[]; body has no resolver targets while head rels exist where applicable.
+cp /tmp/touch-evidence/probe15.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe15.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
 # AuditRepo gate and git workflow are run after REPORT/evidence completion; outcomes are appended below before staging/commit.
 
 # AuditRepo gate (run unpiped, after report/evidence creation):
@@ -90,5 +102,9 @@ python3 scripts/validate_audit_repo.py
 # AUDITREPO VALIDATION: PASS
 
 # Final gate after full 20-gesture Baptisty matrix and map-panel swipe-down probe:
+python3 scripts/validate_audit_repo.py
+# AUDITREPO VALIDATION: PASS
+
+# Final gate after Gill + Nagornaya full series matrices:
 python3 scripts/validate_audit_repo.py
 # AUDITREPO VALIDATION: PASS

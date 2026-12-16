@@ -51,13 +51,13 @@
 - Route(s) / owner(s): `/nagornaya/chast-2/`; shared swipe-navigation controller / Nagornaya link projection.
 - Observed on anchor: да, touch 390×844.
 - Expected: при наличии соседних частей жесты влево/вправо на тексте должны разрешаться в соответствующие «следующая/предыдущая» навигационные цели.
-- Actual: `<head>` содержит `rel=prev` и `rel=next`, но `a[rel=prev]`, `a[rel=next]` и `.gbs2-next-card` в DOM нет. Контроллер остаётся загруженным, однако peek не появляется, оба свайпа оставляют URL `/nagornaya/chast-2/` неизменным.
-- Reproduction: открыть маршрут; сделать полноценные горизонтальные свайпы в обе стороны по тексту; проверить отсутствие peek и неизменность URL.
+- Actual: все пять частей содержат 0 `.gbs2-next-card` и 0 body `a[rel=prev|next]`; соседние `link[rel]` находятся только в `<head>` там, где маршрут имеет соответствующую соседнюю часть. Контроллер загружен, но все 8 in-range свайпов (next на I; prev/next на II–IV; prev на V) не показывают peek и оставляют URL неизменным. Два boundary-жеста (prev на I, next на V) также не переходят, что само по себе правильно, поскольку соседа в этих направлениях нет.
+- Reproduction: матрица пяти частей, обе swipe-направления на каждой; сравнить `<head>` rel links с body targets, peek и URL. Все 10 тестов завершились без page errors.
 - Evidence type: verified-browser; corroborated by verified-source.
-- Evidence: [touch-results.json](evidence/touch-results.json) (`nagornayaSwipe`), [touch-run.log](evidence/touch-run.log), [снимок состояния TOC после отдельного свайп-теста](evidence/nagornaya-btoc-after-swipe.png), [harness](harness/touch-harness.mjs). Source: [`resolveSeriesLink`][swipe-source].
+- Evidence: [probe15.json](evidence/probe15.json) (полная матрица 5×2), [touch-results.json](evidence/touch-results.json) (`nagornayaSwipe`), [touch-run.log](evidence/touch-run.log), [harness](harness/probe15.mjs). Source: [`resolveSeriesLink`][swipe-source].
 - Confidence: high.
-- Limitations of this method: только часть II проверена этим тестом; штатные клики по TOC/другим ссылкам не оценивались как замена жесту.
-- Possible mechanism: resolver читает только `a[rel="prev|next"]` или `.gbs2-next-card`; SEO `link[rel]` в `<head>` не является кликабельной ссылкой в DOM.
+- Limitations of this method: native click/TOC/top-bottom navigation не оценивались как замена жесту; браузер — Chromium emulation.
+- Possible mechanism: resolver читает только body `a[rel="prev|next"]` или `.gbs2-next-card`; SEO `link[rel]` в `<head>` не является интерактивной целью.
 - Related existing findings: точного активного touch-navigation finding не найдено; относится к отдельному UI пути, не к `SYS-READING-TABLE-KEYBOARD-SCROLL`.
 - Applicability: browser DOM census и обе реальные CDP touch-последовательности сняты на одном маршруте/якоре.
 - What this evidence does **not** prove: что стрелочная, TOC- или верхняя/нижняя навигация отсутствует; не проверяет все пять частей.
@@ -149,7 +149,7 @@
 
 | Surface | Result | Evidence |
 |---|---|---|
-| Gill series swipe both directions | pass: Part I→II; right swipe returns to historical context; peek and swipe-tip appear | [touch-results.json](evidence/touch-results.json) |
+| Gill series swipe | pass: 6-route/12-gesture matrix; all 11 available neighbor directions land on the corresponding authored card; the one boundary direction (no previous item on historical-context page) correctly stays put. Existing run also confirms peek and swipe-tip | [probe14.json](evidence/probe14.json), [touch-results.json](evidence/touch-results.json) |
 | Hub edge-swipe | pass: right-edge swipe opens first Baptisty article | [touch-results.json](evidence/touch-results.json) |
 | Swipe-down sheets | pass: Gill TOC/settings, HM settings, and Nagornaya TOC close through real close controls | [touch-results.json](evidence/touch-results.json), [sheet screenshot](evidence/nagornaya-btoc-after-swipe.png) |
 | Speedrail | pass: tap opens; horizontal drag scrolls rail 0→116 px | [probe5.json](evidence/probe5.json), [screenshot](evidence/gill-speedrail.png) |
