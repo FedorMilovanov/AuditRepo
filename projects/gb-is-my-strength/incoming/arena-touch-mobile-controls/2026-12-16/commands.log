@@ -1,0 +1,47 @@
+# Touch/mobile evidence intake — 2026-12-16 UTC
+# AuditRepo branch: arena/bd092453-auditrepo; base/head before intake: 974102afe1357d0485cee00803be7e7544d9bad2.
+# Product clone: /tmp/gb-audit @ 7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f (production-like dist already built in prior session segment).
+# No Product files changed. Local static server PID 3128: python3 -m http.server 8090 --bind 0.0.0.0.
+# No service workers; screenshots and raw browser JSON are from Chromium/Playwright touch contexts.
+
+# Environment
+node --version                                    # v22.22.3
+node -e "console.log(require('/tmp/arena-browser/node_modules/playwright/package.json').version)"  # 1.64.1
+ps -p 3128 -o pid,args=                            # python3 -m http.server 8090 --bind 0.0.0.0
+
+a) Twelve-case touch harness (exit 0; no pageerrors recorded in cases):
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/touch-harness.mjs
+# Output: /tmp/touch-evidence/touch-results.json; screenshots in /tmp/touch-evidence/.
+
+b) Browser probes 1–8 were run against http://127.0.0.1:8090 on the pinned dist. Probe results persisted for 1/2 as JSONL and 5–8 as JSON; probes 3/4 outputs were stdout-only and are summarized with that limitation in REPORT.md.
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe1.mjs
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe2.mjs
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe3.mjs
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe4.mjs
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe5.mjs > /tmp/touch-evidence/probe5.json
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe6.mjs > /tmp/touch-evidence/probe6.json
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe7.mjs > /tmp/touch-evidence/probe7.json
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe8.mjs > /tmp/touch-evidence/probe8.json
+
+c) Focused retest closed the apparent landscape-panel discrepancy and tested vertical/pinch gestures from a visible atlas photo image. Map Wikimedia requests were fulfilled locally with a synthetic 640×480 PNG only in this isolated browser context.
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/focus-retest.mjs > /tmp/touch-evidence/focus-retest.json
+
+# Selected evidence + reproduction harnesses copied explicitly into this intake; /tmp is transient.
+D=projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16
+mkdir -p "$D/evidence" "$D/harness"
+cp /tmp/touch-evidence/touch-results.json /tmp/touch-evidence/probe1.jsonl /tmp/touch-evidence/probe2.jsonl /tmp/touch-evidence/probe5.json /tmp/touch-evidence/probe6.json /tmp/touch-evidence/probe7.json /tmp/touch-evidence/probe8.json /tmp/touch-evidence/focus-retest.json "$D/evidence/"
+cp /tmp/touch-evidence/{gill-swipe-tip.png,nagornaya-btoc-after-swipe.png,library-panel.png,gill-chrome-after-tap.png,gill-chrome-scrollup.png,img-viewer.png,quiz-inline-herm.png,map-deeplink.png,map-photo-modal-open-fullsize.png,map-photo-modal-img-swipe.png,map-landscape-open.png,gill-speedrail.png,touch-run.log} "$D/evidence/"
+cp /tmp/arena-browser/touch-harness.mjs /tmp/arena-browser/probe{1,2,3,4,5,6,7,8}.mjs /tmp/arena-browser/focus-retest.mjs "$D/harness/"
+
+# Browser outcome: 12 harness test cases exited 0. Successful controls: Gill swipe both directions/peek/tip; hub edge-swipe; four sheet dismisses; speedrail open+drag; map/atlas canvas pinch+pan; real quiz tap; horizontal table/shelf scroll. Reproduced candidate issues: wrong prev target on noch-na-kure; dead Nagornaya II swipe navigation; library handle drag no-op; Gill top-only chrome hide/no tap-to-toggle; article image viewer no pinch/swipe-dismiss; atlas photo modal no pinch/swipe-down-dismiss. No landscape panel defect after focused retest.
+# Photo tab on-demand consent gate is intentional; map photo test route-stubs remote images. Firefox/WebKit and physical devices NOT TESTED.
+
+# AuditRepo gate and git workflow are run after REPORT/evidence completion; outcomes are appended below before staging/commit.
+
+# AuditRepo gate (run unpiped, after report/evidence creation):
+python3 scripts/validate_audit_repo.py
+# AUDITREPO VALIDATION: PASS
+
+# Final hygiene:
+git diff --check
+# No MASTER or Product paths changed; only the dated touch intake is intended to be staged.

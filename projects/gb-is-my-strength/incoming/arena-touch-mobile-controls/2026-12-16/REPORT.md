@@ -1,0 +1,266 @@
+# Touch / tap / swipe / mobile controls — evidence intake
+
+## Meta
+
+- Project: «Господь Бог — Сила Моя» (`gb-is-my-strength`).
+- Source repo: `FedorMilovanov/gb-is-my-strength`.
+- Agent: Arena Agent Mode — independent browser audit.
+- Date: 2026-12-16 UTC.
+- Audited branch/ref: Product `main` snapshot pinned to `7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f`.
+- Audited anchor: production-like `dist` built from the exact Product snapshot; static server at `http://127.0.0.1:8090`; browser witnesses below.
+- Environment: local read-only Product clone `/tmp/gb-audit`; Node `v22.22.3`; Playwright `1.64.1`; Chromium Headless Shell 153; no service workers; network images for the map were locally fulfilled with a synthetic 640×480 PNG only where noted.
+- Build mode: production-like `dist`.
+- Browser / device: Chromium emulating Pixel 7 Chrome UA, touch enabled, DPR 2; portrait `390×844`, landscape `844×390`. Not a physical handset.
+- Scope: article swipe navigation; Nagornaya swipe navigation; library panel handle; Gill mobile chrome; photo viewer / atlas photo modal; selected mobile controls and gesture conflicts.
+- Explicit exclusions: source repairs, Product or MASTER changes, broad accessibility audit, physical-device validation, Firefox/WebKit, production/live validation, deferred spaced repetition / SM-2.
+- Signal class: Product behavior; local production-like build and browser harness.
+- Proof state: reproduced-by-agent; candidate findings only, not verifier-admitted.
+- Claim boundary: these observations describe this exact Product anchor and Chromium emulation. They do not establish regression-introduction date, all-route prevalence, native-browser parity, or that a gesture is a product requirement where no canonical contract is cited.
+- Preservation boundary: this intake adds only report/evidence/harness under this date directory. MASTER, Product, and shared runtime are unchanged.
+- Semantic owner: Product owners of series navigation, highlights/library panel, Gill mobile chrome, article image viewer, and atlas/map photo modal.
+- Overlapping active owner/PR/branch check: reviewed the current MASTER and relevant incoming lanes. No exact active touch-swipe, Gill auto-hide, or map-photo gesture owner was found. `SYS-READING-TABLE-KEYBOARD-SCROLL` concerns keyboard access/overflow semantics and is adjacent but not a duplicate. No MASTER row is changed by this intake.
+
+> **Witnesses:** `verified-browser` Chromium touch runs on Product `7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f`; `verified-source` source inspection on the same Product SHA. Browser evidence is local production-like `dist`, not live-site evidence.
+
+## 1. New observations
+
+### Observation `TOUCH-MOBILE-SWIPE-PREV-DIRECTION`
+
+- Title: Правый свайп «назад» на `noch-na-kure` уводит вперёд по серии.
+- Kind: defect.
+- Suggested impact: medium.
+- Route(s) / owner(s): `/baptisty-rossii/noch-na-kure/`; shared `initSwipeNav` / series-card resolver.
+- Observed on anchor: да, Chromium touch, 390×844.
+- Expected: правый свайп означает `prev`; он должен перейти только к действительной предыдущей части либо не выполнять навигацию, если её нет — не выбирать будущую статью.
+- Actual: страница показывает две карточки: «Дальше · 2 из 9» → `../yuzhnaya-shtunda/` и «Через две главы» → `../dva-sezda-1884/`. Правый свайп показывает peek с заголовком «1884: два съезда» под меткой «Назад» и затем открывает `/baptisty-rossii/dva-sezda-1884/`. Левый свайп корректно открывает `yuzhnaya-shtunda`.
+- Reproduction: открыть маршрут на touch viewport; провести горизонтально вправо от `x=80` на 280 px в области текста; дождаться URL после commit. Затем повторить влево как контроль.
+- Evidence type: verified-browser; corroborated by verified-source.
+- Evidence: [touch-results.json](evidence/touch-results.json) (`nochNaKure`), [touch-run.log](evidence/touch-run.log), [снимок peek/навигации](evidence/gill-swipe-tip.png), [harness](harness/touch-harness.mjs). Source: [`resolveSeriesLink` и направления жеста][swipe-source].
+- Confidence: high.
+- Limitations of this method: одна страница Baptisty и Chromium emulation; screenshot представлен отдельным проходом Gill swipe-tip, поскольку междокументный URL делает снимок peek нестабильным.
+- Possible mechanism: fallback выбирает для `prev` первую карточку, у которой текст не содержит `/дальше/i`; это включает карточку «Через две главы», хотя её href указывает на будущую часть.
+- Related existing findings: точного совпадения в текущем MASTER не обнаружено; это не общий вопрос существования навигационной системы.
+- Applicability: touch path входит в `initSwipeNav`; конкретный `gbs2-next-card` и итоговый URL зафиксированы на указанном якоре.
+- What this evidence does **not** prove: что карточка `dva-sezda-1884` сама по себе неверна для обычного клика, или что все серии используют одинаковую семантику карточек.
+
+### Observation `TOUCH-NAGORNAYA-SWIPE-NAV-NOOP`
+
+- Title: На Нагорной II свайпы навигации не активируют соседние части.
+- Kind: defect.
+- Suggested impact: low–medium.
+- Route(s) / owner(s): `/nagornaya/chast-2/`; shared swipe-navigation controller / Nagornaya link projection.
+- Observed on anchor: да, touch 390×844.
+- Expected: при наличии соседних частей жесты влево/вправо на тексте должны разрешаться в соответствующие «следующая/предыдущая» навигационные цели.
+- Actual: `<head>` содержит `rel=prev` и `rel=next`, но `a[rel=prev]`, `a[rel=next]` и `.gbs2-next-card` в DOM нет. Контроллер остаётся загруженным, однако peek не появляется, оба свайпа оставляют URL `/nagornaya/chast-2/` неизменным.
+- Reproduction: открыть маршрут; сделать полноценные горизонтальные свайпы в обе стороны по тексту; проверить отсутствие peek и неизменность URL.
+- Evidence type: verified-browser; corroborated by verified-source.
+- Evidence: [touch-results.json](evidence/touch-results.json) (`nagornayaSwipe`), [touch-run.log](evidence/touch-run.log), [снимок состояния TOC после отдельного свайп-теста](evidence/nagornaya-btoc-after-swipe.png), [harness](harness/touch-harness.mjs). Source: [`resolveSeriesLink`][swipe-source].
+- Confidence: high.
+- Limitations of this method: только часть II проверена этим тестом; штатные клики по TOC/другим ссылкам не оценивались как замена жесту.
+- Possible mechanism: resolver читает только `a[rel="prev|next"]` или `.gbs2-next-card`; SEO `link[rel]` в `<head>` не является кликабельной ссылкой в DOM.
+- Related existing findings: точного активного touch-navigation finding не найдено; относится к отдельному UI пути, не к `SYS-READING-TABLE-KEYBOARD-SCROLL`.
+- Applicability: browser DOM census и обе реальные CDP touch-последовательности сняты на одном маршруте/якоре.
+- What this evidence does **not** prove: что стрелочная, TOC- или верхняя/нижняя навигация отсутствует; не проверяет все пять частей.
+
+### Observation `TOUCH-LIBRARY-HANDLE-DRAG-NOOP`
+
+- Title: Видимый верхний handle мобильной библиотеки не реагирует на перетаскивание.
+- Kind: defect (кандидат; трактовка визуального affordance требует подтверждения владельца).
+- Suggested impact: low–medium.
+- Route(s) / owner(s): Gill I `/articles/dzhon-gill-chast-1-chelovek/`; `#gb-hl-panel` / `#gb-hl-handle`.
+- Observed on anchor: да, touch 390×844.
+- Expected: если узкая горизонтальная полоска является drag-handle, перетаскивание вниз должно перемещать/закрывать панель либо affordance должна быть устранена/получить иной доступный контракт.
+- Actual: FAB открывает реальную библиотеку. Виден `#gb-hl-handle` (34×4 px, display block, `aria-hidden=true`). Drag вниз на 200 px от handle оставляет панель на том же `top≈135 px`, backdrop открытым, inline transform пустым, computed transform `none`.
+- Reproduction: открыть библиотеку через `#gb-hl-fab`; провести от центра `#gb-hl-handle` вниз на 200 px.
+- Evidence type: verified-browser; corroborated by verified-source.
+- Evidence: [touch-results.json](evidence/touch-results.json) (`libraryDrag`), [скрин открытой панели](evidence/library-panel.png), [harness](harness/touch-harness.mjs). Source: [рендер handle][library-source], [его декоративный CSS][library-css].
+- Confidence: high для no-op; medium для классификации как дефекта без подтверждённого контракта.
+- Limitations of this method: только drag вниз тестировался; не проверены drag вверх, закрытие по backdrop/Escape или поведение на iOS.
+- Possible mechanism: handle создаётся как aria-hidden `div`; в исходниках не найден listener/gesture owner для `#gb-hl-handle`; CSS задаёт внешний вид и размеры, но не взаимодействие.
+- Related existing findings: никаких найденных активных записей по drag handle; следует отличать от поведения закрытия TOC sheets.
+- Applicability: точка касания была по фактическому центру отрисованного handle; измерены геометрия до и после жеста.
+- What this evidence does **not** prove: что панель обязана быть сворачиваемой свайпом; доступность кнопок/клавиатуры библиотеки не аудировалась здесь.
+
+### Observation `TOUCH-GILL-CHROME-PARTIAL-AUTOHIDE`
+
+- Title: При прокрутке Gill скрывается только верхняя панель; tap-to-toggle не работает.
+- Kind: defect (расхождение с каноническим Gill v2.9).
+- Suggested impact: medium.
+- Route(s) / owner(s): Gill I; `[data-gill-v16]` mobile chrome.
+- Observed on anchor: да, 390×844.
+- Expected: канонический reference v2.9 прячет обе панели при scroll-down (`topBar` и `botBar`) и переключает chrome тапом по пустому тексту статьи; scroll-up или tap показывает панели.
+- Actual: после прокрутки до `Y=600–1700` выставляется `.gbs2-tbhidden`; верхняя панель уезжает вверх (`top≈−83`, скрыта), нижняя остаётся видимой у `top≈772`, `height≈72`, transform `none`. Tap по тексту при скрытой верхней панели не меняет состояние. Небольшой scroll-up снимает класс и возвращает верхнюю панель.
+- Reproduction: Gill I → scroll до 600 и далее → проверить обе панели; при Y≈1700 tap по текстовому абзацу; затем scroll-up на 120 px.
+- Evidence type: verified-browser; corroborated by verified-source and canonical reference.
+- Evidence: [probe5.json](evidence/probe5.json), [touch-results.json](evidence/touch-results.json) (`chromeTapToggle`), [скрин после scroll-up](evidence/gill-chrome-after-tap.png), [скрин после scroll-up](evidence/gill-chrome-scrollup.png), [commands.log](commands.log). Source: [CSS скрывает только top bar][chrome-source]; [канонический v2.9 README][gill-reference] и его `hideChrome`/tap handlers.
+- Confidence: high.
+- Limitations of this method: сравнение — с локально архивированным каноническим mockup, а не с действующим production UI; одна Gill-страница и Chromium emulation.
+- Possible mechanism: нынешняя CSS-ветка адресует только `.mobile-top-bar`; код не переводит `is-hidden` на обе панели и не устанавливает tap-to-toggle на article body.
+- Related existing findings: рядом с мобильными control/display owners; точного активного Gill chrome auto-hide finding в MASTER не найдено.
+- Applicability: экран и класс/геометрия баров измерены после реальных scroll/tap gestures; v2.9 обозначен в `references/gill-mobile/README.md` как CANONICAL.
+- What this evidence does **not** prove: что все текущие Gill экраны должны быть пиксельно идентичны mockup, или что элементы нижней панели не работают при её постоянной видимости.
+
+### Observation `TOUCH-ARTICLE-IMAGE-VIEWER-GESTURE-LIMIT`
+
+- Title: В полноэкранном просмотре изображения статьи pinch не увеличивает изображение, вертикальный swipe не закрывает просмотр.
+- Kind: improvement (кандидат на продуктовый дефект; явный жестовый контракт не найден).
+- Suggested impact: low.
+- Route(s) / owner(s): Gill I article image viewer `.img-viewer`.
+- Observed on anchor: да, touch 390×844.
+- Expected: если viewer должен поддерживать touch-zoom/dismiss, pinch должен изменять масштаб самого изображения, а swipe-down — закрывать viewer.
+- Actual: viewer открывается штатным tap; изображение имеет ширину около 366 px. После pinch ширина и `transform` не меняются; вертикальный swipe оставляет `.img-viewer.is-open`. Штатная кнопка «Закрыть»/Escape остаётся доступной.
+- Reproduction: tap article image; pinch outward на изображении; затем swipe вниз на изображении; проверить геометрию и open state.
+- Evidence type: verified-browser; corroborated by verified-source.
+- Evidence: [touch-results.json](evidence/touch-results.json) (`imageViewer`), [снимок viewer](evidence/img-viewer.png), [harness](harness/touch-harness.mjs). Source: [article image viewer runtime][image-viewer-source].
+- Confidence: high для наблюдаемого поведения; low–medium для продуктовой необходимости.
+- Limitations of this method: один article image и Chromium emulation; не сравнивалось с физическими браузерами.
+- Possible mechanism: viewer реализует open по click и close кнопкой/backdrop/runtime, но не регистрирует touch/pointer pinch или vertical-dismiss gesture.
+- Related existing findings: не дублирует atlas photo modal — разные владельцы/реализации.
+- Applicability: два touch-жеста отправлены, пока modal image являлось целью.
+- What this evidence does **not** prove: отсутствие обязательства по жестовому zoom/dismiss; кнопка закрытия проверена только как присутствующий штатный путь.
+
+### Observation `TOUCH-ATLAS-PHOTO-MODAL-GESTURE-LIMIT`
+
+- Title: Фото-модалка атласа поддерживает горизонтальную смену фото, но не pinch или swipe-down dismiss.
+- Kind: improvement (кандидат на продуктовый дефект; явный жестовый контракт не найден).
+- Suggested impact: low.
+- Route(s) / owner(s): `/karty/avraam/?place=ur`; atlas `photoModal`.
+- Observed on anchor: да, touch 390×844; изображения Wikimedia подменялись только в тестовом контексте.
+- Expected: если полноэкранный photo viewer имеет touch-zoom/dismiss контракт, pinch должен менять масштаб фото, swipe-down закрывать overlay; горизонтальное переключение остаётся отдельным действием.
+- Actual: modal открывается с full source `?width=1280` и подписью. Левая/правая gallery swipe подтверждена в исходном прогоне; focused retest начинает вертикальный жест с центра реально отрисованного `.me-photo-modal__img` (`351×263 px`). Pinch оставляет image width 351 px и transform `none`; swipe-down сохраняет `.me-photo-modal--open`. Кнопка закрытия присутствует.
+- Reproduction: открыть `/karty/avraam/?place=ur`; в tab «Фото» активировать «Загрузить фото»; открыть загруженное изображение; pinch и затем swipe вниз по изображению. В браузерном контексте Wikimedia URL заменён синтетическим 640×480 PNG, чтобы жест начинался на полноразмерной видимой цели.
+- Evidence type: verified-browser; corroborated by verified-source.
+- Evidence: [probe8.json](evidence/probe8.json) (gate→image→modal и горизонтальный swipe), [focus-retest.json](evidence/focus-retest.json) (реальная геометрия и вертикальный/pinch retest), [открытая photo-modal](evidence/map-photo-modal-open-fullsize.png), [harness](harness/probe8.mjs) и [focused retest](harness/focus-retest.mjs). Source: [photo modal touch handlers][map-photo-source].
+- Confidence: high для наблюдаемого поведения; low–medium для продуктовой необходимости.
+- Limitations of this method: сетевые фотографии не загружались напрямую; synthetic PNG стабилизирует размер, но не воспроизводит текстуру/пропорции оригинальных фото. Chromium emulation, не физический телефон.
+- Possible mechanism: modal реализует touchstart/touchend только по горизонтальной оси X для следующего/предыдущего фото; обработчиков pinch scale и vertical dismiss нет.
+- Related existing findings: отдельный от article `.img-viewer` owner; не смешивать в один технический root cause.
+- Applicability: повторный тест начинался по центру открытого `img`, а не по backdrop; image bounds не были нулевыми.
+- What this evidence does **not** prove: что zoom/dismiss обязателен; не касается согласия/гейта `photoLoading: 'on-demand'`, который работает как задумано.
+
+## 2. Confirmations and extensions
+
+### Confirm selected touch controls on this anchor
+
+- Evidence angle added: реальное touch interaction, а не только наличие обработчиков в DOM/source.
+- My evidence anchor: `7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f`, Chromium emulation 390×844, отдельные landscape checks.
+- Result: same symptom / broader coverage.
+- What this changes: закрывает описательные проверки touch surface; эти позитивные результаты не снимают отдельные дефекты выше.
+
+| Surface | Result | Evidence |
+|---|---|---|
+| Gill series swipe both directions | pass: Part I→II; right swipe returns to historical context; peek and swipe-tip appear | [touch-results.json](evidence/touch-results.json) |
+| Hub edge-swipe | pass: right-edge swipe opens first Baptisty article | [touch-results.json](evidence/touch-results.json) |
+| Swipe-down sheets | pass: Gill TOC/settings, HM settings, and Nagornaya TOC close through real close controls | [touch-results.json](evidence/touch-results.json), [sheet screenshot](evidence/nagornaya-btoc-after-swipe.png) |
+| Speedrail | pass: tap opens; horizontal drag scrolls rail 0→116 px | [probe5.json](evidence/probe5.json), [screenshot](evidence/gill-speedrail.png) |
+| Map + Atlas canvas | pass: pinch changes viewBox/scale; pan changes viewBox; `touch-action:none` | [touch-results.json](evidence/touch-results.json) |
+| Quiz on Hermenevtika | pass: real tap opens four options | [touch-results.json](evidence/touch-results.json), [screenshot](evidence/quiz-inline-herm.png) |
+| Gill horizontal table/shelf | pass: actual overflowing table and shelf scroll horizontally; URL does not navigate | [probe6.json](evidence/probe6.json) |
+| Viewport | pass: sampled routes include viewport meta; portrait `innerWidth=390`, document scroll width 390; no viewport-width overflow detected | `probe3` result retained in session notes; initial raw output was not persisted as an evidence file. This is a scope limitation, not a failure claim. |
+
+### Challenge `MAP-P1-19` / landscape panel initial-state interpretation
+
+- Target report/finding: earlier harness observation of Avraam panel `translateX(-452)` at 844×390, tentatively interpreted as an off-canvas defect.
+- Evidence angle added: independently measure initial state, marker activation, and `?place=ur` deep link at the same landscape viewport.
+- My evidence anchor: Product `7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f`, focused retest.
+- Result: narrower-scope / false alarm.
+- What this changes: closed initial panel is expected (`.me-panel`, transform X=−452); marker tap and `?place=ur` both produce `.me-panel--open` at left 12, width 420, top 66, height 293, transform identity, visible close control. No landscape defect is reported. See [focus-retest.json](evidence/focus-retest.json) and [open-state screenshot](evidence/map-landscape-open.png).
+
+## 3. Challenges and negative findings
+
+### Challenge `MAP-PHOTO-MODAL-SWIPE-DOWN-INITIAL-PROBE`
+
+- Target report/finding: initial test of photo modal swipe-down from a fixed coordinate y=250.
+- Reason: that coordinate could land on modal backdrop rather than the image.
+- Contradictory evidence angle: retest starts at the center of `.me-photo-modal__img` and first records non-zero bounds (351×263 px), then applies pinch and swipe-down.
+- Evidence anchor: `focus-retest.json`; image fixture was synthetic 640×480, routed only for Wikimedia URLs.
+- Recommended result: initial probe is inconclusive; focused retest confirms no image scale/dismiss response under this method. This remains an improvement candidate absent an explicit contract.
+
+### Challenge `MAP-PHOTO-LOADING-GATE`
+
+- Target report/finding: possible concern that photo tab initially shows an explicit “Загрузить фото” gate.
+- Reason: it is on-demand consent/intent, not a failed eager load.
+- Contradictory evidence angle: `probe7.json`/`probe8.json` show title/credit/actions, then button activation yields loaded thumbnail and opens full-size modal.
+- Evidence anchor: Product anchor above.
+- Recommended result: not a defect; exclude from findings.
+
+### Challenge `GBS2-LANDSCAPE-PANEL-OFFCANVAS`
+
+- Target report/finding: early landscape measurement of closed panel transform X=−452.
+- Reason: was captured before marker activation; comparison with an open-state screenshot created an apparent discrepancy.
+- Contradictory evidence angle: same viewport, before/after marker and deep-link both discriminate closed from open state.
+- Evidence anchor: `focus-retest.json`.
+- Recommended result: invalid as a defect claim; no MASTER change.
+
+## 4. Root-cause clusters
+
+### Cluster `Touch target resolution and gesture affordance`
+
+- Findings/symptoms included: `TOUCH-MOBILE-SWIPE-PREV-DIRECTION`, `TOUCH-NAGORNAYA-SWIPE-NAV-NOOP`, `TOUCH-LIBRARY-HANDLE-DRAG-NOOP`.
+- Shared mechanism: not established; one is wrong card classification, one resolver has no rendered anchors, one has no gesture implementation.
+- Surface evidence: same touch harness at 390×844.
+- Mechanism evidence: `resolveSeriesLink` fallback classifies cards by `/дальше/i`; Nagornaya resolver only queries in-body anchors/cards; library handle has markup and CSS but no corresponding event handler found.
+- Lifecycle evidence: not applicable; no mutation or state leakage observed.
+- Why local patches may be insufficient: series order/adjacency should be declared semantically rather than inferred from localized eyebrow copy; drag affordance should be explicit and shared only if intended.
+- Suggested status: keep-independent.
+- Representative cases that should be tested: Baptisty first/middle/final parts and second “through two chapters” card; all Nagornaya parts; library open/close via drag and non-drag controls.
+- Known exceptions: Gill series gestures and hub edge swipe are healthy in this build.
+
+## 5. Value and cost assessment
+
+- User/operator impact: wrong-direction swipe can unexpectedly leave the current reading sequence; two dead/no-op gestures contradict visible/available touch behavior; Gill chrome mismatch leaves persistent bottom chrome and no article-tap recovery; photo gestures are convenience gaps with explicit close controls.
+- Frequency or blast radius: wrong-target resolution may affect any article using multiple cards with a non-«Дальше» future card; Nagornaya applies to its multi-part article series; handle applies to the shared library panel; Gill chrome applies to Gill mobile bar. Scope beyond sampled routes is unverified.
+- Recurrence risk: medium for shared resolver/affordance logic; lower for isolated photo components.
+- Estimated repair size: small-to-medium, depending on whether series neighbor metadata exists and product confirms gesture contract.
+- Regression risk: medium—wrong edge directions, nested horizontal scrollers, overlay lock/focus restore, and platform back-swipe conflict must be preserved.
+- How many other findings this could absorb: none established.
+- Recommendation: `verify-first` for swipe target semantics and drag affordance; `system-lane` or reference owner decision for Gill chrome; `owner-decision` / park for image viewer pinch and swipe-dismiss.
+
+## 6. Suggested verification wave
+
+- Package of findings: the four stronger behavior defects plus optional photo-viewer gestures.
+- Questions the wave should answer: what is authoritative adjacency for routes with multiple cards; are Nagornaya body controls expected to provide swipe; is the library handle a real drag control; is Gill v2.9 canonical behavior required on this current implementation; do photo viewers promise pinch/dismiss?
+- Evidence-critical owners: Baptisty/Nagornaya series navigation, reader-library owner, Gill mobile chrome owner, image-viewer and atlas owners.
+- Recommended witness angles: source/build/browser at exact current Product HEAD; Android Chrome and iOS Safari physical devices for gesture arbitration; nested scroller and overlay negative gestures; keyboard/close button retained.
+- What does **not** need global revalidation: viewport metadata, every map marker, SM-2, broad quiz correctness, all typography/content, whole-site visual audit.
+- Possible outputs: verifier adjudication; one narrowly scoped Product patch per semantic owner; new durable ID only after owner accepts scope.
+
+## 7. Suggested repair boundaries
+
+- Local lane: correct swipe adjacency mapping; connect Nagornaya navigation to actual in-body targets if gesture is required; either implement handle drag or remove misleading handle affordance.
+- System lane: reconcile Gill chrome implementation against v2.9 canonical spec; review fullscreen image gesture contract separately for the two image viewer owners.
+- Do not mix with: PremiumControls §3.10; unrelated quiz/SM-2, Pagefind, print policy, global CSS cleanup, or broad reader controls refactor.
+- Minimum regression witness: exact routes plus next/previous URL, peek label/target, backward/forward sequence; preserve horizontal table/shelf scrolling, sheet dismiss, overlay close/focus restoration, reader bar controls, and system edge gestures.
+- Is live evidence actually required? no for source/build behavior; yes if asserting shipped/live prevalence.
+- Required exact-head checks: rebuild production-like dist from pinned source; Chromium mobile + desktop regression; physical Chrome and Safari before claiming cross-browser touch parity.
+- Is merge admission machine-enforced? unknown; no repair or admission gate was exercised in this evidence-only task.
+
+## 8. Owner decisions
+
+- Decision needed: whether image pinch and swipe-down dismissal are supported product requirements; whether `#gb-hl-handle` is intended as a drag target; whether Gill v2.9 is binding for both bars/tap-toggle on current Gill surfaces.
+- Available options: implement and test gestures; explicitly document button/backdrop-only controls; remove/alter misleading affordances; revise canonical mockup only with owner approval.
+- Trade-offs: gestures improve direct manipulation but increase conflicts with browser navigation, nested scrollers, and zoom; keeping explicit controls is simpler but does not satisfy familiar mobile gestures.
+- Default recommendation: repair the two proven swipe-navigation failures and either activate or neutralize the library handle; treat Gill mismatch as owner-confirmed reference regression; park photo gestures until contract is explicit.
+
+## 9. Summary for verifier
+
+- Strongest new evidence: `noch-na-kure` right swipe navigates to a future article while preview labels it «Назад»; Nagornaya II has head `rel` links but no resolver targets and both swipes no-op; library handle drag leaves panel geometry unchanged; Gill scroll only hides top bar and article tap does not restore chrome.
+- Findings likely current when selected: all browser/source observations at Product `7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f`.
+- Systemic clusters: series resolver semantics need actual adjacency metadata; no shared root established for the other gestures.
+- Likely stale/invalid items: landscape map panel off-canvas concern is a closed-state measurement, not a defect; photo loading gate is intended; initial photo-modal swipe test was inconclusive and superseded by image-target retest.
+- Highest-value next work: owner adjudication of adjacency and affordance contracts, followed by a small exact-head regression wave. Do not update MASTER from this intake alone.
+
+## Files in this intake folder
+
+- `REPORT.md` — findings and claim boundaries;
+- `commands.log` — reproduction and evidence-copy commands;
+- `evidence/` — JSON/browser output and selected screenshots;
+- `harness/` — touch harness, probes 1–8 and focused retest.
+
+[swipe-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/js/floating-cluster-controller.js#L3262-L3273
+[library-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/js/reader-library-presenter.js#L350-L362
+[library-css]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/css/highlights-runtime.css#L131-L140
+[chrome-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/css/floating-cluster.css#L3265-L3272
+[gill-reference]: ../../../../../references/gill-mobile/README.md
+[image-viewer-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/src/runtime/article-image-viewer.js#L11-L69
+[map-photo-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/karty/_engine/map-engine.js#L3648-L3718
