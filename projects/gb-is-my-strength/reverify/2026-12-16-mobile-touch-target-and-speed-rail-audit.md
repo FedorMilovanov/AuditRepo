@@ -178,3 +178,85 @@ proof must cover 320/390/430 widths on at least two Gill parts and show:
 - Related: `2026-09-29-current-reader-mobile-speed-target.md` (the retired Hermenevtika badge
   row and its 24×24 boundary), `PremiumControls/spec/playember-speed-morph.md` (speed-panel
   contract).
+
+## Repair diff — verified on Product `7d98a58`, not yet published (2026-12-16)
+
+Repair-readiness for this finding. A bounded diff was prepared on Product branch
+`agent/gill-reader-settings-touch-targets` (commit `b3c6bb8`, one commit over
+`7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f`) and verified against a production-like `dist`
+built from that head. Publication is **blocked by the sandbox GitHub credential**, not by the
+change: the Arena token is an App installation token whose installation covers
+`FedorMilovanov/AuditRepo` (write verified with a create/delete ref probe) but **not**
+`FedorMilovanov/gb-is-my-strength` — `git push` returns 403 `Permission to
+FedorMilovanov/gb-is-my-strength.git denied`, and `POST /repos/FedorMilovanov/gb-is-my-strength/git/refs`
+returns 403 `Resource not accessible by integration`. The diff is recorded here so the
+verified repair is not lost.
+
+```diff
+--- a/css/floating-cluster.css
++++ b/css/floating-cluster.css
+@@ base handle rule (line ~1543)
+ [data-gill-v16] .toc-sheet__handle{width:40px;height:4px;border-radius:99px;background:var(--gb-border-strong);margin:8px auto 4px;opacity:.5}
++/* Лист настроек — тот же flex-column sheet, что и у оглавления, поэтому
++   4-5px пилюля сжимается по высоте до ~3.8px (замер 2026-12-16). Держим
++   28px как у #partTocOverlay .toc-sheet__handle и рисуем видимую пилюлю
++   через ::before. !important нужен только для перекрытия !important из
++   @media screen and (max-width:960px) ниже (height/background/margin). */
++[data-gill-v16] .gill-settings-overlay .toc-sheet__handle{flex:0 0 28px;height:28px !important;margin:0 auto !important;background:transparent !important}
++[data-gill-v16] .gill-settings-overlay .toc-sheet__handle::before{content:'';display:block;width:40px;height:4px;margin:auto;border-radius:4px;background:var(--gill-mobile-bar-gold, #a78252)}
+@@ both the base block and the .gill-settings-overlay block
+-    gap: 8px; height: 40px; padding: 0 14px;
++    gap: 8px; height: 48px; padding: 0 14px;
+@@ .font-step in both blocks, after `line-height: 1;`
++    /* 44x44 минимальная область нажатия: замер 2026-12-16 дал 21x13 и 33.9x21. */
++    min-width: 44px; min-height: 44px;
++    display: inline-flex; align-items: center; justify-content: center;
+
+--- a/src/lib/asset-version.js
+-  'css/floating-cluster.css': 'c6b46f62',
++  'css/floating-cluster.css': '6fa3f9c4',
+
+--- a/sw.js  (canonical cache-bust flow: node scripts/cache-bust.js --write)
+-  '/css/floating-cluster.css?v=c6b46f62',
++  '/css/floating-cluster.css?v=6fa3f9c4',
+```
+
+`!important` on the handle is cascade-justified (invariant 11): it overlays the existing
+`!important` `height`/`background`/`margin` of the `@media screen and (max-width:960px)`
+block at higher specificity, and mirrors the sibling `#partTocOverlay` rule.
+
+**Resulting-head geometry** (`probe40`/`probe41`, Chromium `153.0.8010.0` + `playwright 1.64.1`,
+production-like `dist`, 320/390/430 × 844, `isMobile`/`hasTouch`, dsf 2, light+dark, Gill part 1
+and part 2 — 12 runs):
+
+| control | before | after |
+|---|---:|---:|
+| `.font-step--sm` | 21×13 | **44×44** |
+| `.font-step--lg` | 33.9×21 | **44×44** |
+| `.toc-sheet__handle` | 48×3.77 | **48×28** (`::before` pill 40×4) |
+| `.gb-icon` close | 40×40 | 40×40 |
+
+All three hit-test to themselves in every run; `.font-track` is 48px; A+ tap moves
+`#gillFontScaleValue` 100% → 105% and A− back to 100%; `Escape` closes the sheet and returns
+focus to `#mobSettingsBtn`; `#partTocOverlay .toc-sheet__handle` is unchanged at 48×28;
+`pageErrors` empty in all 12 runs; document horizontal overflow 0. The sheet body still
+scrolls (`clientHeight` 492 < `scrollHeight` 679) and `.gill-settings-done` stays reachable.
+
+**Checks on the repaired head — PASS:** `cache-bust` (read-only), `cache-bust.js --write`
+(synchronized), `guard:shared-files`, `tokens:check`, `gill:mobile-play:smoke`,
+`gill:mobile-layout:audit`, `overlay:runtime:test`, `overlay:browser:test`,
+`audit:premium-controls:dist` (225/225), `dist:css-parity` (115/115), `sw:dist:audit`,
+`page-ownership:dist:production-like`, `git diff --check`, `strangler:build:production-like`
+(exit 0).
+
+**Pre-existing failures, not caused by this diff** (both reproduce with the diff stashed):
+`gill:chrome:guard` (6 problems, all in `GillSeriesMobileBar.astro` /
+`SeriesReaderChrome.astro` — `.gb-theme-toggle`, `data-fc-action="theme"`, sun/moon SVG,
+gear icon; untouched here) and `strangler:smoke` in non-production-like mode
+(`/dev/astro-test/` 404 because `src/pages/dev/astro-test.astro` is absent while
+`data/route-profiles/dev-astro-test.json` still declares it).
+
+**Publication step remaining:** grant the Arena GitHub App installation access to
+`FedorMilovanov/gb-is-my-strength` (Contents write), then push
+`agent/gill-reader-settings-touch-targets` and open the PR. Closure evidence must then be
+re-recorded against the merged Product head.
