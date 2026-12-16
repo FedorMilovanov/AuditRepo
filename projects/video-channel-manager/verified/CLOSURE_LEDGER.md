@@ -55,7 +55,6 @@ Append compact verification/repair wave outcomes here.
 
 - [Независимая проверка](../verification/2026-12-12-astro-delivery.md#w10) по [запросу MAX](https://github.com/FedorMilovanov/video-channel-manager/issues/997#issuecomment-7647018042). MAIN f07fbff8 содержит #1239. Девять активных строк сохранены. Ожидается push CI, исправления #1240 и #1242, синхронизация #1241 и #1238. Проверки кандидатов не подтверждают публичную доставку.
 
-
 ## 2026-12-16 — MAX VCM current-main re-verification
 
 - Scope: ручная перепроверка девяти W10 work units против Product MAIN `ef82f39ef47a8b84e50c306aa5b3391700c615f4`; дополнительная проверка Quiz S04 protected ledger и Charnock readback. MASTER не переписывался в этой волне: это выбранная значимая текущая проверка в предусмотренном DOC_MAP разделе reverify; W10 matrix остаётся историческим snapshot до отдельной ручной сверки.
