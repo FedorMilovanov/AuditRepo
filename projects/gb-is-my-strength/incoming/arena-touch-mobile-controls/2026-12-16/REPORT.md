@@ -70,6 +70,14 @@
 - Applicability: browser DOM census и обе реальные CDP touch-последовательности сняты на одном маршруте/якоре.
 - What this evidence does **not** prove: что стрелочная, TOC- или верхняя/нижняя навигация отсутствует; не проверяет все пять частей.
 
+### Supplemental witness `LIBRARY-HANDLE-DIRECTION-AND-CLOSE-CONTROLS`
+
+- Purpose: extend the existing candidate's one-direction handle test and verify that the library still has working explicit/non-drag close paths; this does not change its candidate classification.
+- Method: on Gill I at touch viewport `390×844`, open the library with a real CDP touch tap on `#gb-hl-fab`; in separate sessions drag the center of `#gb-hl-handle` 190 px down and up, then separately test backdrop tap, Escape, and touch tap on `#gb-hl-close`. Record dialog/ARIA/inert state, panel/handle geometry, FAB expanded state, focus, and page errors.
+- Results: both handle drags leave the panel open and unchanged at `top≈135 px`, `390×709 px`, transform `none`; handle remains `34×4 px`. Backdrop tap, Escape, and close-button touch each close the panel, set `aria-hidden=true` and `inert`, set FAB `aria-expanded=false`, and restore focus to `#gb-hl-fab`. All five cases report `errors: []`.
+- Evidence: [probe21.json](evidence/probe21.json); [harness](harness/probe21.mjs).
+- Scope: one Chromium mobile emulation, not physical-device evidence; confirms no-op for both handle directions and functioning close paths, but does not establish whether drag is a promised product interaction.
+
 ### Observation `TOUCH-LIBRARY-HANDLE-DRAG-NOOP`
 
 - Title: Видимый верхний handle мобильной библиотеки не реагирует на перетаскивание.
@@ -83,7 +91,7 @@
 - Evidence type: verified-browser; corroborated by verified-source.
 - Evidence: [touch-results.json](evidence/touch-results.json) (`libraryDrag`), [скрин открытой панели](evidence/library-panel.png), [harness](harness/touch-harness.mjs). Source: [рендер handle][library-source], [его декоративный CSS][library-css].
 - Confidence: high для no-op; medium для классификации как дефекта без подтверждённого контракта.
-- Limitations of this method: только drag вниз тестировался; не проверены drag вверх, закрытие по backdrop/Escape или поведение на iOS.
+- Limitations of this method: supplemental [probe21.json](evidence/probe21.json) separately checks drag up, backdrop, Escape, and the close button on Chromium mobile emulation; no physical iOS/Android device was tested, and the product contract for handle dragging still requires owner confirmation.
 - Possible mechanism: handle создаётся как aria-hidden `div`; в исходниках не найден listener/gesture owner для `#gb-hl-handle`; CSS задаёт внешний вид и размеры, но не взаимодействие.
 - Related existing findings: никаких найденных активных записей по drag handle; следует отличать от поведения закрытия TOC sheets.
 - Applicability: точка касания была по фактическому центру отрисованного handle; измерены геометрия до и после жеста.
@@ -278,7 +286,7 @@ These checks resolve the remaining exploratory items without adding new defect c
 - `REPORT.md` — findings and claim boundaries;
 - `commands.log` — reproduction and evidence-copy commands;
 - `evidence/` — JSON/browser output and selected screenshots;
-- `harness/` — touch harness, probes 1–20 and focused retest.
+- `harness/` — touch harness, probes 1–21 and focused retest.
 
 [swipe-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/js/floating-cluster-controller.js#L3262-L3273
 [library-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/js/reader-library-presenter.js#L350-L362

@@ -162,3 +162,9 @@ LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bi
 cp /tmp/touch-evidence-probe20.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe20.json
 cp /tmp/arena-browser/probe20.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe20.mjs
 # PASS: all 31 single-card routes tested in both directions; explicit labels' target gestures land on their cards and opposite directions stay put; the one body-identity/hub route without controller is stationary; ambiguous related-card routes recorded without adjudication; errors=[] throughout.
+
+# Extend the reader-library handle check: up/down drags plus backdrop, Escape, and close-button controls; each case gets a fresh page.
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe21.mjs > /tmp/touch-evidence-probe21.json
+cp /tmp/touch-evidence-probe21.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe21.json
+cp /tmp/arena-browser/probe21.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe21.mjs
+# PASS: handle drag up/down both leave panel unchanged; backdrop tap, Escape, and close button all close it, update ARIA/inert/FAB, and restore focus to opener; errors=[] for all cases. Candidate contract unchanged.
