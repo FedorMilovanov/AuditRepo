@@ -74,7 +74,7 @@ Run [49878175986](https://github.com/FedorMilovanov/video-channel-manager/action
 - [#1308](https://github.com/FedorMilovanov/video-channel-manager/issues/1308): fresh-intent 429 executor ждёт отдельного owner decision.
 - [#662](https://github.com/FedorMilovanov/video-channel-manager/issues/662) и [#774](https://github.com/FedorMilovanov/video-channel-manager/issues/774): VK code 9 блокирует новые read probes; last known 160/164 не является текущей полной переписью.
 
-## 5. Historical Arena branches and unaccepted work
+## 5. Historical Arena branches and preserved artifacts
 
 Remote branch comparisons were made against current Product MAIN `015ec7ec`. A branch existing on GitHub does not prove that its former agent session is still available; no live agent was assigned and no old branch was modified.
 
@@ -82,25 +82,27 @@ Remote branch comparisons were made against current Product MAIN `015ec7ec`. A b
 |---|---:|---|
 | `arena/0550d4d4` — former MAX | 0 ahead / 8 behind | PR #1246 is merged; no unique product diff remains. Historically strong integration auditor; retain only as read-only auditor if a live session is separately available. No writer authority. |
 | `arena/712d5bb1` — queue/lifecycle helper | 20 ahead / 87 behind; 41 changed files | PR #1250 is closed and stale. Current MAIN has the hardened `github_main_lineage.py` (exact `api.github.com` host, HTTPS, URL/userinfo/port/query/fragment validation and exact SHA/repository checks) and a stricter queue lifecycle implementation. The branch's queue module/registry would roll back current `skipped/blocked` counters, strict schema validation and duplicate-key-safe parsing. Do not merge or cherry-pick wholesale. A branch-only `rebind_pending_payloads` helper and tests remain historical; no current production caller or owner-approved use was found. |
-| `arena/e0c197c1` — quote publisher optimization | 1 ahead / 135 behind | PR #1245 is closed. `prepare_locked` and the immutable-build cache have no production workflow caller; no production lock narrowing or delivery-lag reduction was demonstrated. The stale-cache hypothesis was withdrawn. The old queue-lag analysis contains superseded timing claims; later review corrects the rebuild/race measurements. Preserve as research history, not a merge candidate. |
+| `arena/e0c197c1` — quote publisher optimization | 1 ahead / 137 behind | PR #1245 is closed. `prepare_locked` and the immutable-build cache have no production workflow caller; no production lock narrowing or delivery-lag reduction was demonstrated. The stale-cache hypothesis was withdrawn. The old queue-lag analysis contains superseded timing claims; later review corrects the rebuild/race measurements. Preserve as research history, not a merge candidate. |
 | `arena/7a1525ae` — adversarial reviewer | 53 ahead / 282 behind | Useful counterexample generation, but repeated false blocking findings were later withdrawn after direct execution/merge-base checks. Not suitable as sole or final certifier. |
 | `arena/77bc30ef` — receipt/CAS forensics | 56 ahead / 285 behind | Strong read-only forensic work; one CAS experiment was initially false-green because push arguments were empty, then corrected with two real commits. Candidate for narrowly scoped read-only audits only, with positive and negative controls. |
 | `arena/64fd411b` — performance research | 1 ahead / 285 behind | Research artifact exists; completion evidence is insufficient. No implementation or certification authority. |
 | `arena/27dc7396` — Windows/external scheduler audit | 0 ahead / 459 behind | No unique remote commits remain. |
 | `arena/5623bc01`, `arena/715fc945` | No remote branch found | Earlier role assessments do not prove an active session or current availability. Do not assign by ID alone. |
 
-### Additional orphaned content package — preserve, do not publish
+### Historical branch `arena/c2b6efc2` — superseded by the published final
 
-A separate branch `arena/c2b6efc2` is **3 ahead / 874 behind** and has no PR or matching Issue. Its three latest commits (11 Nov) contain a complete L2 rich-article package **«Рабство свободы: свободная свобода и рабская свобода»** plus three symbolic illustrations. None of these package paths exists on current MAIN.
+The branch is **3 ahead / 874 behind** and is an earlier content snapshot, not an orphaned publication package. Its `draft-rabstvo-svobody.md` contains fabricated edition/eBook references and paraphrased quotations; the branch's own later check journal says that draft was rewritten from source material and must not be used.
 
-Branch-only artifacts:
-- Final rich Markdown: `content/telegram/lordchrist/rich-v1/freedom/lordchrist-rich-rabstvo-svobody.md`, blob `c45e7826741e895529063e5d3140e3cd53f7f1ca`.
-- Rich HTML: `.../lordchrist-rich-rabstvo-svobody.html`, blob `4b091fa0c2c1ff3d084f76f3a7828f9436320b6d`.
-- Rich JSON: `.../lordchrist-rich-rabstvo-svobody.json`, blob `6c6f2df02482b5240affbe2fdda7e92bb4e6ed62`.
-- Source-check journal: `.../lordchrist-rich-rabstvo-svobody-проверка.md`, blob `1b9676937b785d1c63903a3b7c14ec67ab52ac40`.
-- Three symbolic media files are present in the branch's `rich-v1/freedom/media/` directory.
+The final article was subsequently integrated through [PR #877](https://github.com/FedorMilovanov/video-channel-manager/pull/877), merged at `5ed369fe283435eef79bfdd9121d250017533634`. The current MAIN package is under `content/telegram/lordchrist/rich-v1/rabstvo-svobody/` (not the older branch's `rich-v1/freedom/` path). The protected Telegraph ledger has a verified entry for `lordchrist-telegraph-rabstvo-svobody-20261111`:
 
-**Do not use the branch's `draft-rabstvo-svobody.md` as publication copy.** Its own later check journal says the draft contained invented edition/eBook references and paraphrased quotations, and that the rich-v1 article was rewritten from the sources. The journal reports 10/10 source anchors and a clean preflight, but those checks were not independently rerun in this 16 Dec wave. The final rich package is therefore a preserved, unaccepted content candidate — not current MAIN, not a verified current release, and not authorized for publication. Keep the branch and artifacts intact until the owner decides whether to re-review/recover them.
+- `state=published`, `provider_effect=verified`;
+- run `43046978107`;
+- Telegraph page: [Rabstvo-svobody-11-11](https://telegra.ph/Rabstvo-svobody-11-11);
+- Telegram message ID `1608`, with `telegram_provider_effect=verified`.
+
+The site handoff was separately integrated through [PR #879](https://github.com/FedorMilovanov/video-channel-manager/pull/879), merged at `1768466e9c685121ccbb9f00f7637415a45eb139`. Its site article still has front matter `draft: true`; that PR did not deploy or publish the website article.
+
+**Disposition:** the old branch is superseded; the Telegram/Telegraph article is already published and receipt-verified. Do not revive the stale branch or use its bad draft. The site article remains a draft pending a separate owner release decision. No additional publish or deployment was performed in this audit.
 
 **Auditor disposition:** old MAX and helper branches are not active writers. Preserve their historical evidence; use only the specifically qualified read-only auditor roles above if a real session is available. Do not merge stale branches, delete refs, or infer current agent availability from branch names.
 
