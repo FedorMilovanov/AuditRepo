@@ -243,19 +243,11 @@ Do not write `BROWSER_SETUP: PASS` based only on package installation. Do not re
 
 ## 9. Prompt-authoring requirement for MAX and other coordinators
 
-When drafting an agent prompt, the coordinator must:
-
-1. decide from the acceptance criteria whether a browser is required;
-2. if required, paste or reference this browser-readiness protocol and explicitly instruct the agent to execute it before browser-dependent investigation;
-3. tell the agent to inspect/reuse existing tools before installing;
-4. state that installation belongs under `/tmp/arena-browser`, outside the project;
-5. require the real smoke test and task-specific browser evidence;
-6. state which engines/devices are actually required and prohibit claiming unavailable coverage;
-7. require exact environment limitations and network substitutions in the handoff.
+When drafting an agent prompt, decide from the actual acceptance criteria whether browser work is needed. If it is, point the agent to this protocol and the relevant steps; do not paste the whole document into every prompt or require browser setup for source-only/backend work. Ask for the real smoke test and only the task-relevant browser evidence. Specify additional engines/devices only when the task genuinely requires them, and state coverage limits honestly. Inspect/reuse existing tools before installing; keep any required bootstrap outside the project as described above. Report exact environment or network limitations when they affect the claim. For choosing and presenting local routes, pages, responsive views or multiple concepts, use the proportionate guidance in `VISUAL_LOOP_PROTOCOL.md` §6; this browser-readiness document does not prescribe a server count, Preview gallery or separate infrastructure.
 
 Suggested prompt block:
 
-> **ARENA BROWSER — REQUIRED WHEN THIS TASK NEEDS RENDERED/INTERACTIVE EVIDENCE.** Read AuditRepo `references/ARENA_BROWSER_READINESS.md`. First inspect the current OS, architecture, Node/npm, existing Playwright and browser. Reuse a working installation; otherwise install the supported isolated Arena stack under `/tmp/arena-browser` using the documented known-good Chromium 153 / Playwright 1.64.1 fallback only when no newer working stack is present; reuse a smoke-tested Chromium 158 + playwright-core setup when already available. Apply the Debian 12 x86_64 library step only when applicable. Resolve the executable through `Chromium.executablePath()`. Run and pass the documented real smoke test before browser-dependent work. Do not modify project dependencies, do not retry the blocked Playwright CDN, do not copy `Chromium.args` wholesale or enable `--disable-web-security`. Then verify the assigned real routes/states and provide screenshots, console/network findings, versions and exact coverage limits. Chromium does not count as Firefox, WebKit or physical-device testing. If bootstrap is blocked, report the exact failure and continue only with work that does not falsely depend on browser evidence.
+> **ARENA BROWSER — only when rendered/interactive evidence is needed.** Read the relevant parts of AuditRepo `references/ARENA_BROWSER_READINESS.md`. Inspect and reuse the current browser stack before installing; use the documented isolated bootstrap only if needed. Run a real smoke test, then verify the actual task routes/states and report relevant screenshots, console/network findings and coverage limits. Do not change project dependencies just to obtain a local Arena browser. Chromium does not count as Firefox, WebKit or physical-device testing. If setup is blocked, state the exact limitation and continue independent work without claiming browser verification.
 
 **Proportionate Preview guidance:** for choosing/presenting local routes, pages, responsive views or concepts, follow `references/VISUAL_LOOP_PROTOCOL.md` §6. Prefer the existing application/Preview and exact route(s); for related pages provide direct navigation, and separate independent concepts only when useful. No fixed server count, Preview gallery or extra infrastructure is required. State exactly what the owner should open and where; do not describe an internal-only Preview as externally available.
 
