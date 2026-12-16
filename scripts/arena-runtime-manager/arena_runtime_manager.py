@@ -206,6 +206,130 @@ def cmd_sources(args: argparse.Namespace) -> int:
     return r["exitCode"]
 
 
+def verify_closure_archive(url: str, sha256: str, size: int, dest: pathlib.Path, allowed_hosts: set[str]) -> pathlib.Path:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    result = safe_download(url, dest, allowed_hosts)
+    if result.get("status") != "DOWNLOADED":
+        raise RuntimeError(f"closure download failed: {url}: {result}")
+    actual_size = dest.stat().st_size
+    actual_hash = sha256_file(dest)
+    if actual_size != size or actual_hash != sha256:
+        raise RuntimeError(f"closure archive hash/size mismatch: {url}")
+    return dest
+
+
+def prepare_dependency_closures(catalog: dict[str, Any], ids: list[str], prefix: pathlib.Path, env: dict[str, str], allowed_hosts: set[str]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Resolve and verify complete local closures before invoking either installer."""
+    sys.path.insert(0, str(TOOLS))
+    import dependency_lock
+
+    plans = dependency_lock.plan_dependency_closure(catalog, ids)
+    evidence: list[dict[str, Any]] = []
+    npm_dir = prefix / "verified-artifacts" / "npm-closure"
+    py_dir = prefix / "verified-artifacts" / "pypi-closure"
+    npm_local_paths: dict[str, pathlib.Path] = {}
+    for lock_path, node in plans["npm"]["packages"].items():
+        if lock_path not in plans["npm"]["downloadPaths"]:
+            continue
+        dest = npm_dir / (node["expectedSha256"] + ".tgz")
+        verify_closure_archive(node["resolved"], node["expectedSha256"], node["expectedBytes"], dest, allowed_hosts)
+        identity = dependency_lock.validate_npm_tarball(dest, lock_path, node)
+        npm_local_paths[lock_path] = dest
+        evidence.append({"ecosystem": "npm", "path": lock_path, "url": node["resolved"], "sha256": sha256_file(dest), "bytes": dest.stat().st_size, "identity": identity})
+    py_local_paths: dict[str, pathlib.Path] = {}
+    for name, package in plans["pypi"]["packages"].items():
+        dest = py_dir / package["expectedSha256"] / package["filename"]
+        verify_closure_archive(package["sourceUrl"], package["expectedSha256"], package["expectedBytes"], dest, allowed_hosts)
+        identity = dependency_lock.validate_pypi_wheel(dest, package)
+        py_local_paths[name] = dest
+        evidence.append({"ecosystem": "pypi", "name": name, "url": package["sourceUrl"], "sha256": sha256_file(dest), "bytes": dest.stat().st_size, "identity": identity})
+    plans["npm"]["localPaths"] = npm_local_paths
+    plans["pypi"]["localPaths"] = py_local_paths
+    return plans, evidence
+
+
+def install_dependency_closures(plans: dict[str, Any], prefix: pathlib.Path, env: dict[str, str]) -> list[dict[str, Any]]:
+    """Install only preverified local files, with network resolution disabled."""
+    commands: list[dict[str, Any]] = []
+    npm = plans["npm"]
+    if npm["rootDependencies"]:
+        npm_project = prefix
+        (npm_project / "package.json").write_text(json.dumps(npm["packageJson"], indent=2) + "\n", encoding="utf-8")
+        lock = json.loads(json.dumps(npm["packageLock"]))
+        for lock_path, node in npm["packages"].items():
+            if lock_path in npm["localPaths"]:
+                lock["packages"][lock_path]["resolved"] = npm["localPaths"][lock_path].resolve().as_uri()
+        (npm_project / "package-lock.json").write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8")
+        npm_env = env.copy()
+        user_config = prefix / "npm-user.npmrc"
+        global_config = prefix / "npm-global.npmrc"
+        user_config.write_text("registry=http://127.0.0.1:9\n")
+        global_config.write_text("registry=http://127.0.0.1:9\n")
+        npm_env.update({"npm_config_userconfig": str(user_config), "npm_config_globalconfig": str(global_config), "npm_config_registry": "http://127.0.0.1:9", "npm_config_cache": str(prefix / "npm-cache"), "npm_config_offline": "true", "npm_config_audit": "false", "npm_config_fund": "false", "npm_config_ignore_scripts": "true"})
+        command = ["npm", "ci", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", "--cache", str(prefix / "npm-cache"), "--userconfig", str(user_config), "--globalconfig", str(global_config)]
+        commands.append(run(command, cwd=npm_project, env=npm_env, timeout=1200))
+    py = plans["pypi"]
+    if py["packages"]:
+        wheel_paths = [str(py["localPaths"][name]) for name in sorted(py["packages"])]
+        pip_env = env.copy()
+        pip_env.update({"PIP_NO_INDEX": "1", "PIP_FIND_LINKS": "", "PIP_CONFIG_FILE": "/dev/null"})
+        command = [sys.executable, "-m", "pip", "install", "--no-index", "--no-deps", "--only-binary=:all:", "--no-cache-dir", "--disable-pip-version-check", "--no-compile", "--target", str(prefix / "site-packages")] + wheel_paths
+        commands.append(run(command, cwd=ROOT, env=pip_env, timeout=1200))
+    return commands
+
+
+def compare_installed_closure(plans: dict[str, Any], prefix: pathlib.Path) -> dict[str, Any]:
+    """Independent identity/path inventory check after installation."""
+    npm_expected = plans["npm"]["packages"]
+    npm_observed: dict[str, dict[str, str]] = {}
+    root = prefix / "node_modules"
+    installed_lock_path = root / ".package-lock.json"
+    if npm_expected:
+        if not installed_lock_path.is_file() or installed_lock_path.is_symlink():
+            raise RuntimeError("npm did not create an installed-tree lock")
+        installed_lock = json.loads(installed_lock_path.read_text(encoding="utf-8"))
+        observed_paths = set(installed_lock.get("packages", {}))
+        expected_paths = set(npm_expected)
+        if observed_paths != expected_paths:
+            raise RuntimeError(f"installed npm lock path set mismatch: missing={sorted(expected_paths-observed_paths)}, extra={sorted(observed_paths-expected_paths)}")
+        for lock_path, expected_node in npm_expected.items():
+            actual_node = installed_lock["packages"][lock_path]
+            if actual_node.get("version") != expected_node.get("version") or actual_node.get("integrity") != expected_node.get("integrity"):
+                raise RuntimeError(f"installed npm lock version/integrity mismatch at {lock_path}")
+            for field in ("dependencies", "optionalDependencies", "peerDependencies", "peerDependenciesMeta"):
+                if (actual_node.get(field) or {}) != (expected_node.get(field) or {}):
+                    raise RuntimeError(f"installed npm lock {field} mismatch at {lock_path}")
+            expected_resolved = plans["npm"]["localPaths"].get(lock_path)
+            actual_url = urllib.parse.urlsplit(actual_node.get("resolved", ""))
+            if expected_resolved and actual_url.scheme == "file":
+                actual_path = pathlib.Path(urllib.parse.unquote(actual_url.path))
+                if not actual_path.is_absolute():
+                    actual_path = prefix / actual_path
+                if actual_path.resolve() != expected_resolved.resolve():
+                    raise RuntimeError(f"installed npm lock source differs from verified archive at {lock_path}")
+            elif expected_resolved:
+                raise RuntimeError(f"installed npm lock does not retain local file source at {lock_path}")
+    for lock_path, node in npm_expected.items():
+        package_json = root / lock_path.removeprefix("node_modules/") / "package.json"
+        if not package_json.is_file() or package_json.is_symlink():
+            raise RuntimeError(f"installed npm closure missing package path: {lock_path}")
+        manifest = json.loads(package_json.read_text(encoding="utf-8"))
+        expected_name = lock_path.rsplit("/node_modules/", 1)[-1].removeprefix("node_modules/")
+        if manifest.get("name") != expected_name or manifest.get("version") != node.get("version"):
+            raise RuntimeError(f"installed npm identity mismatch at {lock_path}")
+        npm_observed[lock_path] = {"name": manifest["name"], "version": manifest["version"]}
+    py_expected = plans["pypi"]["packages"]
+    py_list = run([sys.executable, "-m", "pip", "list", "--format=json", "--path", str(prefix / "site-packages")], cwd=ROOT, env=os.environ.copy(), timeout=120, max_chars=50000)
+    if py_list["exitCode"] != 0:
+        raise RuntimeError("pip list failed during closure comparison")
+    observed_list = json.loads(py_list["stdoutHead"])
+    py_observed = {__import__("pip._vendor.packaging.utils", fromlist=["canonicalize_name"]).canonicalize_name(x["name"]): x["version"] for x in observed_list}
+    expected_py = {name: node["version"] for name, node in py_expected.items()}
+    if py_observed != expected_py:
+        raise RuntimeError(f"installed PyPI closure differs from expected set: expected={expected_py}, observed={py_observed}")
+    return {"npm": {"expected": len(npm_expected), "observed": npm_observed}, "pypi": {"expected": expected_py, "observed": py_observed}, "match": True}
+
+
 def cmd_restore(args: argparse.Namespace) -> int:
     catalog = load_catalog(args.catalog)
     by_id = {a["id"]: a for a in catalog["artifacts"]}
@@ -220,6 +344,7 @@ def cmd_restore(args: argparse.Namespace) -> int:
     requested = [by_id[i] for i in ids if i in by_id]
     direct = [a for a in requested if a.get("sourceUrl")]
     unresolved = [a for a in requested if not a.get("sourceUrl")]
+    unsupported_ecosystem = [a for a in requested if a.get("sourceUrl") and a.get("ecosystem") not in {"npm", "pypi"}]
     unknown = [i for i in ids if i not in by_id]
     try:
         prefix = fresh_private_dir(pathlib.Path(args.prefix))
@@ -236,7 +361,7 @@ def cmd_restore(args: argparse.Namespace) -> int:
     blocked = [v for v in verified if v["status"] != "VERIFIED_SESSION_SPECIFIC"]
     commands: list[dict[str, Any]] = []
     # W16-AUDIT-01 / W16-IA-001: fail closed before any installer or chmod.
-    if blocked or unresolved or unknown:
+    if blocked or unresolved or unsupported_ecosystem or unknown:
         receipt = {
             "generatedAt": now(),
             "catalogVersion": catalog["catalogVersion"],
@@ -247,6 +372,7 @@ def cmd_restore(args: argparse.Namespace) -> int:
             "verifiedArtifacts": verified,
             "blockedArtifacts": blocked,
             "unresolvedRequiredArtifacts": [a["id"] for a in unresolved],
+            "unsupportedEcosystemArtifacts": [a["id"] for a in unsupported_ecosystem],
             "unknownArtifactIds": unknown,
             "installCommands": [],
             "status": "BLOCKED" if blocked else "PARTIAL",
@@ -258,13 +384,71 @@ def cmd_restore(args: argparse.Namespace) -> int:
         print(json.dumps({"ok": False, "out": str(out), "status": receipt["status"], "blocked": len(blocked), "unresolved": len(unresolved)}, indent=2))
         return 1
 
-    verified_by_id = {v["id"]: v for v in verified}
-    npm_specs = [verified_by_id[a["id"]]["localVerifiedPath"] for a in direct if a["ecosystem"] == "npm"]
-    pypi_specs = [verified_by_id[a["id"]]["localVerifiedPath"] for a in direct if a["ecosystem"] == "pypi"]
-    if npm_specs:
-        commands.append(run(["npm", "install", "--ignore-scripts", "--no-audit", "--no-fund", "--prefix", str(prefix)] + npm_specs, cwd=ROOT, env=env, timeout=1200))
-    if pypi_specs:
-        commands.append(run([sys.executable, "-m", "pip", "install", "--target", str(prefix / "site-packages"), "--no-cache-dir", "--disable-pip-version-check", "--no-compile", "--only-binary=:all:"] + pypi_specs, cwd=ROOT, env=env, timeout=1200))
+    # Build the complete platform-specific graph and fetch/verify every archive
+    # before any package manager is allowed to mutate the installation prefix.
+    closure_plans: dict[str, Any] | None = None
+    closure_artifacts: list[dict[str, Any]] = []
+    try:
+        closure_plans, closure_artifacts = prepare_dependency_closures(
+            catalog, [a["id"] for a in direct], prefix, env, set(catalog["policy"]["allowedHosts"])
+        )
+    except Exception as e:
+        receipt = {
+            "generatedAt": now(), "catalogVersion": catalog["catalogVersion"],
+            "catalogSha256": sha256_file(args.catalog), "profiles": profiles,
+            "requestedArtifactIds": ids, "prefix": str(prefix),
+            "verifiedArtifacts": verified, "closurePreflight": "BLOCKED",
+            "closurePreflightError": f"{type(e).__name__}: {e}",
+            "closureArtifacts": closure_artifacts, "installCommands": [],
+            "installerInvoked": False, "status": "BLOCKED",
+            "limits": "Preflight rejected the closure before invoking npm/pip or chmod.",
+        }
+        out = pathlib.Path(args.out or default_receipt("runtime-restore.json"))
+        write_json(out, receipt)
+        print(json.dumps({"ok": False, "out": str(out), "status": "BLOCKED", "installerInvoked": False}, indent=2))
+        return 1
+
+    try:
+        commands = install_dependency_closures(closure_plans, prefix, env)
+    except Exception as e:
+        receipt = {
+            "generatedAt": now(), "catalogVersion": catalog["catalogVersion"],
+            "catalogSha256": sha256_file(args.catalog), "profiles": profiles,
+            "requestedArtifactIds": ids, "prefix": str(prefix),
+            "verifiedArtifacts": verified, "closurePreflight": "VERIFIED_SESSION_SPECIFIC",
+            "closureArtifacts": closure_artifacts, "installCommands": [],
+            "installerInvoked": True, "installerInvocationError": f"{type(e).__name__}: {e}",
+            "status": "BLOCKED", "reason": "installer invocation raised before a complete command receipt was produced",
+        }
+        out = pathlib.Path(args.out or default_receipt("runtime-restore.json"))
+        write_json(out, receipt)
+        print(json.dumps({"ok": False, "out": str(out), "status": "BLOCKED", "installerInvoked": True}, indent=2))
+        return 1
+    install_ok = all(c["exitCode"] == 0 for c in commands)
+    if install_ok:
+        try:
+            closure_comparison = compare_installed_closure(closure_plans, prefix)
+        except Exception as e:
+            closure_comparison = {"match": False, "error": f"{type(e).__name__}: {e}"}
+    else:
+        closure_comparison = {"match": False, "reason": "installer command failed"}
+    all_ok = install_ok and closure_comparison.get("match") is True
+    if not all_ok:
+        receipt = {
+            "generatedAt": now(), "catalogVersion": catalog["catalogVersion"],
+            "catalogSha256": sha256_file(args.catalog), "profiles": profiles,
+            "requestedArtifactIds": ids, "prefix": str(prefix),
+            "verifiedArtifacts": verified, "closurePreflight": "VERIFIED_SESSION_SPECIFIC",
+            "closureArtifacts": closure_artifacts, "installCommands": commands,
+            "installerInvoked": True, "installedClosureComparison": closure_comparison,
+            "status": "BLOCKED" if not install_ok else "PARTIAL",
+            "reason": "installation failed or installed tree did not equal the expected closure",
+        }
+        out = pathlib.Path(args.out or default_receipt("runtime-restore.json"))
+        write_json(out, receipt)
+        print(json.dumps({"ok": False, "out": str(out), "status": receipt["status"], "comparison": closure_comparison}, indent=2))
+        return 1
+
     executable_relpaths = [
         "node_modules/@ffmpeg-installer/linux-x64/ffmpeg",
         "node_modules/@ffprobe-installer/linux-x64/ffprobe",
@@ -300,13 +484,15 @@ def cmd_restore(args: argparse.Namespace) -> int:
         "verifiedArtifacts": verified,
         "blockedArtifacts": [],
         "installCommands": commands,
-        "installSourceBinding": "direct artifacts installed from localVerifiedPath; transitive resolution remains NOT_TESTED",
-        "transitiveDependencyLock": "NOT_TESTED",
+        "installSourceBinding": "all selected npm/PyPI archives verified by SHA-256/size and package identity before local-only install",
+        "dependencyClosure": "VERIFIED_SESSION_SPECIFIC",
+        "closureArtifacts": closure_artifacts,
+        "installedClosureComparison": closure_comparison,
         "executablePermissions": chmod_receipt,
         "packageLock": {"path": str(lock_path), "exists": lock_path.exists(), "sha256": sha256_file(lock_path) if lock_path.exists() else None},
         "pipListJson": installed,
         "durability": "Runtime prefix is reconstructible, not durable. Catalog/receipts are Git-tracked; rerun restore in a new session.",
-        "status": "VERIFIED_SESSION_SPECIFIC" if all_ok else "PARTIAL",
+        "status": "VERIFIED_SESSION_SPECIFIC",
     }
     out = pathlib.Path(args.out or default_receipt("runtime-restore.json"))
     write_json(out, receipt)
