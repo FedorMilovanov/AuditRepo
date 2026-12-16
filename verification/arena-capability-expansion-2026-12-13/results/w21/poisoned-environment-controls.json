@@ -20,7 +20,7 @@
     "No hostile host/kernel threat model is claimed."
   ],
   "baseHead": "8f2e140776bc97d215f1ab074b7443448576b9d9",
-  "testedImplementation": "uncommitted W24 environment-isolation changes in the same active writer lane, based on the stated baseHead",
+  "testedImplementation": "manager implementation at exact source commit a31c0dad04bba7f4aac10122f70bfa56fb078ab3",
   "managerSourceSha256": "72c10d2b8a46f7f5d7713e5e20b07af6c5a01271882b15c79fa63f3ae3e7eceb",
   "testSourceSha256": "af8d1ce801a088ea408c56638dae67dd94433bb3d8a8f3ccceed5a69c0c1c08d"
 }

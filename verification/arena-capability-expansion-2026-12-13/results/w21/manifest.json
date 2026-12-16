@@ -48,6 +48,17 @@
         "runId": 49898119780,
         "conclusion": "success"
       }
+    },
+    "environmentIsolationCodeHead": {
+      "head": "a31c0dad04bba7f4aac10122f70bfa56fb078ab3",
+      "workflowPreflight": {
+        "runId": 49900560165,
+        "conclusion": "success"
+      },
+      "validate": {
+        "runId": 49900560144,
+        "conclusion": "success"
+      }
     }
   },
   "limits": [
@@ -65,7 +76,7 @@
     "media-closure.json": "9914a3e84ab89aed8f1ad147bd6e8e26389b99d0a54af3f797896e1a08403287",
     "negative-transitive-hash.json": "b24c81a836a575bf42f92a5df9dfaad750074eef4ef8d42fe3b989e640344c8c",
     "ocr-closure.json": "40ca0eb0defa9257c27027731d2cfee8f067f34f6b95e80a47cc6339e8640505",
-    "poisoned-environment-controls.json": "8e078bfb412eb8e8c25aceec031ce24e5ecdcef040172c3f0ddec0fd414d6e87",
+    "poisoned-environment-controls.json": "50aa807e4905a82465cacad711a5173797d7c5c1d18742e00d31a6125b716de3",
     "poisoned-environment-documents.json": "a70cfe070ea7934740ad07749021aa6561e4f05afd8a1964c5f87c332b4d4045",
     "webkit-partial.json": "2bb670c57673ee48d08660c5bbce3e2da1321d849e9d532145706e97fd057179"
   },
@@ -81,6 +92,7 @@
     "baseHead": "8f2e140776bc97d215f1ab074b7443448576b9d9",
     "managerSourceSha256": "72c10d2b8a46f7f5d7713e5e20b07af6c5a01271882b15c79fa63f3ae3e7eceb",
     "testSourceSha256": "af8d1ce801a088ea408c56638dae67dd94433bb3d8a8f3ccceed5a69c0c1c08d",
-    "result": "No inherited NODE_OPTIONS preload or PIP_REQUIREMENT/PIP_CONFIG_FILE extra distribution; installed closure matched"
+    "result": "No inherited NODE_OPTIONS preload or PIP_REQUIREMENT/PIP_CONFIG_FILE extra distribution; installed closure matched",
+    "testedImplementationHead": "a31c0dad04bba7f4aac10122f70bfa56fb078ab3"
   }
 }
