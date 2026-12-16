@@ -28,6 +28,11 @@
   },
   "regressionCommand": "python3 scripts/arena-runtime-manager/dependency_lock_test.py",
   "regressionResult": "17/17 PASS",
+  "exactHeadCi": {
+    "head": "5939f917aaa9238a6415efb8c019bbe23dcd17fe",
+    "workflowPreflight": {"runId": 49897767723, "conclusion": "success"},
+    "validate": {"runId": 49897767789, "conclusion": "success"}
+  },
   "limits": [
     "All receipts are writer-generated and session-specific; no independent acceptance is claimed.",
     "Supported route remains target-specific to Linux x86_64 / CPython 3.11.2 marker environment.",
