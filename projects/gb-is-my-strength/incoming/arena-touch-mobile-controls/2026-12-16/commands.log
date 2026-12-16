@@ -51,6 +51,12 @@ cp /tmp/touch-evidence/probe10.json projects/gb-is-my-strength/incoming/arena-to
 cp /tmp/touch-evidence/noch-na-kure-wrong-prev-peek.png projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
 cp /tmp/arena-browser/probe10.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
 
+# Touch swipe-target rejection: 200px horizontal drag beginning on a real visible quiz-option button; no peek, navigation, or answer selection.
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe11.mjs > /tmp/touch-evidence/probe11.json
+cp /tmp/touch-evidence/probe11.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/touch-evidence/swipe-started-on-quiz-button.png projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe11.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
 # AuditRepo gate and git workflow are run after REPORT/evidence completion; outcomes are appended below before staging/commit.
 
 # AuditRepo gate (run unpiped, after report/evidence creation):
@@ -65,3 +71,7 @@ git diff --check
 python3 scripts/validate_audit_repo.py
 # AUDITREPO VALIDATION: PASS
 # Local REPORT.md links resolve; git diff --check clean. No Product/Master paths changed.
+
+# Final gate after button-origin swipe evidence:
+python3 scripts/validate_audit_repo.py
+# AUDITREPO VALIDATION: PASS

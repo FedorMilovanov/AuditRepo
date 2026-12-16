@@ -1,0 +1,44 @@
+{
+  "before": {
+    "url": "http://127.0.0.1:8090/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/",
+    "quizOpen": true,
+    "options": [
+      {
+        "text": "Христоцентричная герменевтика — единственный по-настоящему х",
+        "cls": "quiz-option",
+        "disabled": false
+      },
+      {
+        "text": "Модификация грамматико-исторического метода христоцентричной",
+        "cls": "quiz-option",
+        "disabled": false
+      },
+      {
+        "text": "Обе герменевтики ведут к одним и тем же выводам, поэтому спо",
+        "cls": "quiz-option",
+        "disabled": false
+      },
+      {
+        "text": "Грамматико-исторический метод устарел и нуждается в дополнен",
+        "cls": "quiz-option",
+        "disabled": false
+      }
+    ]
+  },
+  "buttonPoint": {
+    "x": 194.9921875,
+    "y": 421.5859375,
+    "text": "Христоцентричная герменевтика — единственный по-настоящему христиански"
+  },
+  "during": {
+    "url": "http://127.0.0.1:8090/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/",
+    "peek": false,
+    "selected": []
+  },
+  "after": {
+    "url": "http://127.0.0.1:8090/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/",
+    "peek": false,
+    "selected": [],
+    "errors": []
+  }
+}
