@@ -142,6 +142,18 @@ it to a used height of 3.77 px. The part-TOC overlay's handle measures 48×28 an
    five-part Nagornaya series. Readers still have the bottom-bar TOC (`#barSectionBtn`) listing
    all parts, so this is a convenience gap, recorded in `WORK_QUEUE.md` rather than MASTER.
    Hermenevtika is a single article with no next/prev, so its absence is correct.
+8. **Gill settings sheet keyboard/dialog model is sound (closes the earlier open question).**
+   `probe37`/`probe38`/`probe39` on Gill part 1 and part 2 at 390×844: the sheet is
+   `.toc-sheet.gill-settings-sheet` with `role="dialog"`, `aria-modal="true"` and
+   `aria-labelledby="gillSettingsTitle"` («Настройки чтения»); the overlay wrapper carries
+   `aria-hidden` true/false and `data-overlay-open`. Opening from `#mobSettingsBtn` moves focus
+   into the sheet (initial `activeElement` is the first theme button, not the grabber or the
+   heading); 30 forward `Tab` presses cycle through all 22 tabbables and **never leave the
+   sheet** (focus wraps `… → .gill-settings-done → .toc-sheet__handle → .gb-icon close → День`),
+   `Shift+Tab` mirrors the cycle, and `Escape` closes the sheet and returns focus to
+   `#mobSettingsBtn`. Focus-visible is a 2 px solid outline on every control in the cycle;
+   `pageErrors` empty on both parts. No defect; the earlier `Shift+Tab`-only reading
+   (`probe35`) was a partial probe, not a focus-trap failure.
 
 ## Closure boundary
 
@@ -160,9 +172,9 @@ proof must cover 320/390/430 widths on at least two Gill parts and show:
 ## Evidence
 
 - Receipt: `evidence/2026-12-16-mobile-touch-targets.jsonl`.
-- Harness: `/home/user/gbs-audit/probe21.mjs` … `probe36.mjs` (ad-hoc, outside Git) with
-  results `probe21.json` … `probe36.json`; the reproducible recipe is the hermetic server plus
-  Chromium fixture recorded above.
+- Harness: `/home/user/gbs-audit/probe21.mjs` … `probe39.mjs` (ad-hoc, outside Git) with
+  results `probe21.json` … `probe39.json`; the reproducible recipe is the hermetic server plus
+  Chromium fixture recorded above. `probe37`–`probe39` are the keyboard/dialog-model runs.
 - Related: `2026-09-29-current-reader-mobile-speed-target.md` (the retired Hermenevtika badge
   row and its 24×24 boundary), `PremiumControls/spec/playember-speed-morph.md` (speed-panel
   contract).
