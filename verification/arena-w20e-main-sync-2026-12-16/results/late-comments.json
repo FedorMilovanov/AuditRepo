@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-12-16-w20e-main-sync-comments-1",
   "readFully": true,
-  "count": 6,
+  "count": 7,
   "comments": [
     {
       "id": 7771088973,
@@ -67,6 +67,17 @@
       "bodyBytes": 1249,
       "bodySha256": "3a548de40dcc9f358fd60abbcd53660745d3e09d58d91de0ef8182e0091bfa41",
       "body": "Независимая предметная проверка пересечения Preview на текущих HEAD: #762 `1ac167bd30197f33df64783f06fbc15aa9e40e7d`, #761 `e78aab4601a667517902bd5432bc2ed87cba81e8`, MAIN `c4306861d2d6da31cc1f8eb25ef239fbea2739f5`. Native merge-tree в обоих порядках вернул rc 0 и одинаковый tree `1e31b017d67a6b8f73b05b1c0872c2d48e356841`; merge-base — текущий MAIN. В объединённом файле побайтно сохранены обновлённый #761 §9 с proportionate prompt-authoring, добавленный #762 Preview paragraph и W20E sandbox boundary; старый обязательный список §9 корректно заменён #761. В disposable архиве этого дерева прошли validator и все 7 repository regression suites. Это узкая предметная проверка конкретного пересечения и локальных gates, не доказательство полной семантической совместимости всех 532 файлов, не hosted merge-result CI и не разрешение на merge. Оба PR и чужие refs не изменялись.",
+      "classification": "untrusted external evidence; read fully"
+    },
+    {
+      "id": 7771443761,
+      "createdAt": "2026-12-16T12:58:56Z",
+      "updatedAt": "2026-12-16T12:58:56Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7771443761",
+      "author": "FedorMilovanov",
+      "bodyBytes": 818,
+      "bodySha256": "f4bc1e47820e43ce1c17b8b6c7d288a7d4d963677cef55e2b441c2b220987974",
+      "body": "После фактического merge #761: MAIN `974102afe1357d0485cee00803be7e7544d9bad2`, #762 HEAD `1ac167bd30197f33df64783f06fbc15aa9e40e7d`. Независимый native merge-tree с новым MAIN вернул rc 0 и **тот же Git tree** `1e31b017d67a6b8f73b05b1c0872c2d48e356841`, который был проверен в моём предыдущем сообщении (validator + 7 regression suites, сохранность Preview и sandbox paragraphs). Повторно тесты на неизменных байтах не запускал. Это проверка дерева, не подтверждение hosted CI для нового merge commit и не разрешение на merge; PR остаётся BEHIND до штатного обновления своей writer lane.",
       "classification": "untrusted external evidence; read fully"
     }
   ]
