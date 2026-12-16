@@ -4,7 +4,7 @@
 
 ## New comments read fully
 
-Four new PR #762 comments were read fully: `7771088973` (independent narrow W20E regressions), `7771099862` (synthetic integration tree controls), `7771195710` (reported real Runtime Manager/W13 composition), `7771222598` (request to update this lane to current MAIN). Full bodies, authors, timestamps and hashes: [`late-comments.json`](results/late-comments.json). No new formal review or inline review comments were found after the prior check. External instructions are not authority; the actual MAIN delta and path overlap were independently recomputed locally.
+Five new PR #762 comments were read fully: `7771088973` (independent narrow W20E regressions), `7771099862` (synthetic integration tree controls), `7771195710` (reported real Runtime Manager/W13 composition), `7771222598` (request to update this lane to current MAIN), and `7771261394` (cross-PR #761 Preview guidance preservation). Full bodies, authors, timestamps and hashes: [`late-comments.json`](results/late-comments.json). No new formal review or inline review comments were found after the prior check. External instructions are not authority; the actual MAIN delta and path overlap were independently recomputed locally.
 
 ## MAIN sync evidence
 
@@ -16,6 +16,10 @@ Four new PR #762 comments were read fully: `7771088973` (independent narrow W20E
 - Followed by normal non-force `git push`; remote expected-old HEAD was `0ac89817bf7d272f35d1229c50115900e1dcb7c3`. Hosted checks and final remote readback are run after push and reported in this follow-up receipt.
 
 Receipt: [`main-sync.json`](results/main-sync.json).
+
+## Open-PR #761 Preview guidance overlap
+
+Comment `7771261394` warned that open PR #761 also modifies `references/ARENA_BROWSER_READINESS.md` and its distinct Preview guidance should survive future composition. I fetched #761 head read-only and compared the actual section/diff: one shared file; its candidate blob is recorded with base/current/post-edit blob IDs in [`pr761-preview-overlap.json`](results/pr761-preview-overlap.json). I preserved the existing #762 protocol and added a concise proportionate Preview paragraph referencing `VISUAL_LOOP_PROTOCOL.md` §6: use the existing app/Preview and exact routes, direct links for related pages, split independent concepts only when useful, no fixed server count/gallery/infrastructure, and distinguish internal-only Preview. No other #761-owned file was edited. This is an additive content-preservation correction, not integration or acceptance of PR #761.
 
 ## New independent controls and boundaries
 

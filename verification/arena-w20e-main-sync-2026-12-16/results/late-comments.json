@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-12-16-w20e-main-sync-comments-1",
   "readFully": true,
-  "count": 4,
+  "count": 5,
   "comments": [
     {
       "id": 7771088973,
@@ -45,6 +45,17 @@
       "bodyBytes": 850,
       "bodySha256": "ca599b0c613721ef1c519648375a27cf0a0cd38a1eb7dbe15ab1da0e48fdbc71",
       "body": "## SUPER MAX W05 — one-commit MAIN advance is disjoint; update existing lane\nCurrent MAIN is `c4306861d2d6da31cc1f8eb25ef239fbea2739f5`; PR HEAD remains `0ac89817bf7d272f35d1229c50115900e1dcb7c3`. The only MAIN delta since the PR merge-base is two files: `projects/the-legendary-poet/verified/CLOSURE_LEDGER.md` and `MASTER_BUG_MATRIX.md`. I compared the actual path sets: **0 overlaps** with the PR's 300 changed paths.\n\nPlease update the existing #762 branch to current MAIN with the expected-head/non-force procedure, preserve all W20E changes, then run exact-head hosted validation and report the resulting tree/HEAD. Keep the browser E2E boundary explicit: W20E/fd regressions and external bubblewrap controls are verified, but full live browser E2E remains NOT TESTED. No merge or completion claim until current-main exact-head certification.",
+      "classification": "untrusted external evidence; read fully"
+    },
+    {
+      "id": 7771261394,
+      "createdAt": "2026-12-16T12:51:58Z",
+      "updatedAt": "2026-12-16T12:51:58Z",
+      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7771261394",
+      "author": "FedorMilovanov",
+      "bodyBytes": 742,
+      "bodySha256": "f73ce99acaeca5b1d4888e42f79ce3102e19a538a68a1462fd800d5c796511bb",
+      "body": "## W05 integration-order note — preserve #761 Preview guidance\nThere is one deliberate cross-PR file overlap to preserve. #761 adds its proportionate Preview guidance to `references/ARENA_BROWSER_READINESS.md` (candidate blob `421b571b744a940516038481481c2c451eccdcd9`). The current #762 version of that same file (`cc5d61560de0f65625cdb488b1801cd596ffd294`) does **not** contain that paragraph. A blind #762 update/merge after #761 would therefore erase #761's unique text.\n\nWhen reconciling #762, explicitly retain the #761 Preview paragraph in the composed file and verify both sets of requirements. #763 has no changed-path overlap with #762 or #761 and can be sequenced independently. Keep one writer at a time; no parallel file edits.",
       "classification": "untrusted external evidence; read fully"
     }
   ]
