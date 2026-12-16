@@ -221,6 +221,11 @@ verified repair is not lost.
 +  '/css/floating-cluster.css?v=6fa3f9c4',
 ```
 
+**Reproduction check (2026-12-16, second sandbox pass).** The diff above was re-applied from
+this record onto a fresh clone of `7d98a58` after the first sandbox was discarded:
+`md5(css/floating-cluster.css)[:8]` again equals **`6fa3f9c4`**, so the recorded diff is
+byte-complete and the cache-bust revision is reproducible.
+
 `!important` on the handle is cascade-justified (invariant 11): it overlays the existing
 `!important` `height`/`background`/`margin` of the `@media screen and (max-width:960px)`
 block at higher specificity, and mirrors the sibling `#partTocOverlay` rule.
