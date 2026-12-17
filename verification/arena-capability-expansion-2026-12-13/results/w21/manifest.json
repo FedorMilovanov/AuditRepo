@@ -190,5 +190,17 @@
   "canonicalPlanEquivalenceAfterMissingOptionalFailClosed": {
     "baselineSource": "338cec666cd3945e159a669c3ce7199b20ed9fb8",
     "profiles": "all nine canonical profile entries compared as complete plan objects; identical"
+  },
+  "independentW33ExactHeadRecheck": {
+    "reviewComment": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7816033707",
+    "exactHead": "8cf01867b90bf529d570d8bfb2e36a4d4380f197",
+    "reportedChecks": {
+      "dependencyRegression": "24/24 PASS",
+      "realEsbuildOptionalPlatform": "full test lock VERIFIED; Linux variant present, Windows variant absent; physical tree and hidden lock matched",
+      "missingCompatibleOptionalMutation": "BLOCKED before installer; installerInvoked=false; installCommands=[]",
+      "canonicalPlans": "all nine equivalent to source 338cec6 for npm packages/download paths/lock/skips and PyPI plan"
+    },
+    "disposition": "Reviewer reports the two concrete W21 optional-platform counterexamples repaired for the tested cases, but explicitly leaves final IA-001 disposition to authorized review owner; this is not a closure claim by the writer.",
+    "scopeLimit": "No assertion of universal ecosystem/platform coverage, hostile same-UID race safety, exhaustive cache poisoning, or browser/runtime operation. W19 methodological feedback is separate."
   }
 }
