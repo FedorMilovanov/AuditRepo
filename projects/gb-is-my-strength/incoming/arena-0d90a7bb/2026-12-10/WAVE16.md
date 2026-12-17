@@ -37,10 +37,10 @@ candidate remains outside `main`, and `SpatialAtlasView.tsx` is absent from curr
 Product `main`. It remains the distinct 10-anchor / 13-cluster G09 scene behind
 `?atlas=svg` / the Atlas toggle; classic/default remains the Product default.
 
-The latest head's 24 check-runs were **13 successful, 8 in progress, and 3
-skipped** (no failed conclusion in that snapshot). The `Browser contract` and
-production-like build/audit were still running. This is a moving CI snapshot, not
-a completed acceptance run. The PR description still calls for browser screenshots
+The latest head's 25 check-runs were **16 successful, 6 in progress, and 3
+skipped** (no failed conclusion in that snapshot). `Browser contract`,
+`interactive-audit`, and production-like build/audit were still running. This is a
+moving CI snapshot, not a completed acceptance run. The PR description still calls for browser screenshots
 against refs 04/06/09 and owner acceptance. No such visual/owner acceptance was
 performed in this audit; passing checks cannot substitute for it.
 
