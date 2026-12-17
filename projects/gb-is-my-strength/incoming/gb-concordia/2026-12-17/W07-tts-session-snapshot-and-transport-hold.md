@@ -27,3 +27,7 @@ Intended bounded protocol for recovery/reproduction:
 ## 4. Decision
 
 W07 source-level queue ownership established and existing test gap specified. Execution proof is explicitly OPEN / transport HOLD, not completed. No Product mutations, new issue, MASTER arithmetic or release claim. W04 narrow migration and existing #2578 repair remain under MAX/assigned owners. Next exact pending call recovery rather than repetitive static audit or unrelated new wave.
+
+## 5. Terminal transport update
+
+The exact pending get_tool_result call subsequently returned terminal `Timeout - no response from device` for d4c4b291-c81d-4e4e-97c3-856b2a0c0dec. Transport failed; this does not prove PID8432 exited or the browser cases failed. No CASE or POST recovered. Do not retry the same completed call. Before any new execution, independently establish the status/termination of PID8432 and resource admission; if its original process output is still accessible, recover it first. W07 remains external transport HOLD, no PASS or cleanup claim.
