@@ -1,0 +1,127 @@
+{
+ "module": "g09-portability",
+ "purpose": "проверка переносимости на текущий G09 (мандат MAX GB W18 #741)",
+ "product_dir": "/tmp/gb-product",
+ "product_head": "ref: refs/heads/main",
+ "runtime": "node v22.22.3 (--experimental-strip-types)",
+ "generated": "2026-12-17T12:32:30.116Z",
+ "module_source_delta": "none (адаптер: names.ru→string, role только у parent, publishable id как есть)",
+ "checks": {
+  "P1_data_loaded_current_scale": true,
+  "P2_S1_to_S6_on_live_data": true,
+  "P3_stats_identical_to_fixture": true,
+  "P4_deterministic": true,
+  "P5_jacob_row_geometry": true,
+  "P6_edge_routing_on_live_layout": true,
+  "P7_radial_on_live_data": true,
+  "P8_children_and_unit_ids_match_live": true,
+  "P9_ports_with_adapter_only": true
+ },
+ "details": {
+  "adapter": {
+   "persons_mapped_ru": 154,
+   "roles_stripped_non_parent": 1,
+   "stripped_examples": [
+    "legal-parent:legal-father"
+   ]
+  },
+  "live_checks": {
+   "S1_all_children_attached_once": true,
+   "S2_deterministic": true,
+   "S3_legal_not_biological": true,
+   "S4_groups_disjoint": true,
+   "S5_group_mother_matches_edges": true,
+   "S6_no_invented_wives": true
+  },
+  "live_stats": {
+   "persons": 154,
+   "children_with_biological_parents": 148,
+   "units_total": 110,
+   "units_with_wives": 9,
+   "pseudo_units_father_only": 101,
+   "mother_only_units": 0,
+   "legal_edges": 1,
+   "motherless_children_father_only": 125,
+   "children_attached_via_mother": 1,
+   "groups_total": 112,
+   "max_children_in_unit": 12
+  },
+  "stats_mismatch": [],
+  "jacob_geometry": {
+   "a_one_unit_per_child": true,
+   "b_no_child_box_overlap": true,
+   "b_vertical_ordering": true,
+   "e_unrecorded_group_explicit": true,
+   "e_no_invented_mother_edges": true,
+   "d_membership_matches_relations": true,
+   "c_layout_present": true
+  },
+  "jacob_groups": [
+   {
+    "mother": "leah--gen-29-16",
+    "n": 6
+   },
+   {
+    "mother": "rachel--gen-29-6",
+    "n": 2
+   },
+   {
+    "mother": null,
+    "n": 4
+   }
+  ],
+  "live_marriage_crossings": 0,
+  "edge_kinds": [
+   "marriage-elevated",
+   "marriage-direct",
+   "trunk",
+   "sibship",
+   "group-drop",
+   "child-drop"
+  ],
+  "radial": {
+   "children": 12,
+   "leah_runs": 2
+  },
+  "id_space": {
+   "subset_present_in_live": 15,
+   "subset_total": 15,
+   "alias_drift": [
+    {
+     "test_id": "leviah--gen-29-33",
+     "live_id": "leah--gen-29-16",
+     "old_exists": false,
+     "live_exists": true
+    },
+    {
+     "test_id": "rachel--gen-30-22",
+     "live_id": "rachel--gen-29-6",
+     "old_exists": false,
+     "live_exists": true
+    },
+    {
+     "test_id": "maria--mat-1-16",
+     "live_id": "mary--mat-1-16",
+     "old_exists": false,
+     "live_exists": true
+    },
+    {
+     "test_id": "jesus--mat-1-18",
+     "live_id": "jesus--isa-7-14",
+     "old_exists": false,
+     "live_exists": true
+    },
+    {
+     "test_id": "sarrah--gen-11-29",
+     "live_id": "sarah--gen-11-29",
+     "old_exists": false,
+     "live_exists": true
+    }
+   ]
+  }
+ },
+ "skipped_reason": null,
+ "all_pass": true,
+ "pass_count": 9,
+ "total_count": 9
+}

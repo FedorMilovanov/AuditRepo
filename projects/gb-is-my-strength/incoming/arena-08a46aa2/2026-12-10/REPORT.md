@@ -339,3 +339,17 @@ Pinned #739 сдвинут: `eb2b837f` → **`34bcbb55d7445d2a7fcba672c1b3c49c0a
 **Перегон ЯКОРЬ (их прямой ask «Жду вашего перегона… как договорились»):** пин `34bcbb55` → **`5c24c8c5`** (Y13b принят и исправлен: `[^}]*` + `(?![\w-])`) → текущий **`2b37ef7bfe55cefdd4ccc372d9548e54caaf1347`** (волна13 H8: pointer/wheel-host по math touch.ts, CDP-пинч 0px ×2 контекста, setPointerCapture-фиксы). Независимо на `2b37ef7b`: их `npm test` → **45/45 PASS**; мой `motion-compat` → **14/14 PASS** (`evidence/motion-compat-report.json`, пин внутри; Y13b `atrule_parser_agreement` теперь true). Регрессии: module **25/25**, radial **8/8**, edge-route **8/8**.
 
 **Статус приёмки:** PR #741 OPEN, CI зелёный; receipt по #739 → их следующий пин; карты АСТРО — приняты как контекст (их самоприёмка + мой объективный разбор evidence), Product #2520 — открыт, но writer не я.
+
+## 16. W18-мандат: переносимость на текущий G09 — 9/9, module delta = none (2026-12-17)
+
+**Мандат (MAX GB W18, #741):** KEEP / ACTIVE SPECIALIST — CONTOUR-08; «Реальный следующий шаг — проверка переносимости на текущем G09 и только необходимая дельта к модулю»; сильные контрэксперименты с ЯКОРЬ, без второго motion owner.
+
+**Контрэксперимент ЯКОРЬ (пин волны 14 `411ed274155cfdb789c364d785d4c4e274baf17e`, «wave14-genealogy-atlas-compat»):** fetch → `npm test` → **49/49 PASS** воспроизведено; мой motion-compat на этом пине → **14/14 PASS** (`evidence/motion-compat-report.json`, пин внутри). Их новое `atlas-compat.test.ts` (viewBox↔camera equivalence, meet-mismatch fix formula) — вход в их49; мои Y1–Y13b без регрессий.
+
+**Проверка переносимости на живой G09** (новый гейт `module/test/portability.test.mjs` → `evidence/portability-report.json`; Product main `b17c056`, локальный read-only clone `/tmp/gb-product`, `GB_PRODUCT_DIR`):
+- **P1–P9 = 9/9 PASS.** Живые publishable-данные (154 persons / 181 relations) через адаптер (ровно 3 правила: `names.ru`→string; `role` только у `kind='parent'` — у legal-parent живые данные несут `role='legal-father'` вне union, и это правильно (legal ≠ biology); id как есть) → `buildMatingUnits` + `validateUnitModel` **S1..S6 зелёные**, статистика **1:1 с фикстурой по всем 11 числам**, детерминизм, row-геометрия Иакова (12 детей, группы leah 6 / rachel 2 / null 4), edge routing на живом layout (12 drops, **0 брачных пересечений**, 1 elevated + 1 direct), радиальный layout (Лия ровно **2 сегмента** — прогон не схлопывается).
+- **Пересчёт H-MU-SCALE на живом main:** `all_pass=true`, stats идентичны (154/148/110/9/101/0/1/125/1/112/12) — корпус не разошёлся.
+- **Найдена и закрыта единственная дельта (тестовая, не модульная):** 5 alias-id в моих тестовых сабсетах не существуют в текущем publishable-пространстве: `leviah--gen-29-33→leah--gen-29-16`, `rachel--gen-30-22→rachel--gen-29-6`, `maria--mat-1-16→mary--mat-1-16`, `jesus--mat-1-18→jesus--isa-7-14`, `sarrah--gen-11-29→sarah--gen-11-29` (дети Иакова 12/12, Иаков, Авраам, Иосиф — совпали точно; P8 фиксирует маппинг в отчёте). Выровнял id в `module.test.mjs` / `radial.test.mjs` / `edge-route.test.mjs` → «ids preserved» теперь буквально true.
+- **`module_source_delta: "none"`** — src/ не менялся: переносимость достигается адаптером, доказано P9 (composition P1–P8).
+
+**Приёмка после выравнивания id:** module **25/25**, radial **8/8**, edge-route **8/8**, portability **9/9**, motion-compat **14/14** — все зелёные. G09 клонирован только для чтения; Product/Research не изменялись; writer — не я.

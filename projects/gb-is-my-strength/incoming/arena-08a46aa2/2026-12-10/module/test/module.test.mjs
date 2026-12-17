@@ -28,7 +28,7 @@ const details = {};
 // M1. Real Jacob-family relations (from committed fixture evidence)
 // ---------------------------------------------------------------------------
 const JK = "israel--gen-25-26";
-const wives = ["leviah--gen-29-33", "rachel--gen-30-22"]; // Лия, Рахиль (ids preserved)
+const wives = ["leah--gen-29-16", "rachel--gen-29-6"]; // Лия, Рахиль (ids preserved)
 const liaKids = ["reuben--gen-29-32", "simeon--gen-29-33", "levi--gen-29-34", "judah--gen-29-35",
   "issachar--gen-30-18", "zebulun--gen-30-20"];
 const rachelKids = ["joseph--gen-30-24", "benjamin--gen-35-18"];
@@ -36,9 +36,9 @@ const motherless = ["dan--gen-30-6", "naphtali--gen-30-8", "gad--gen-30-11", "as
 const jacobChildren = [...liaKids, ...rachelKids, ...motherless];
 
 // Jesus case (legal ≠ biological; attach via mother)
-const JOSEPH = "joseph--mat-1-16", MARIA = "maria--mat-1-16", JESUS = "jesus--mat-1-18";
+const JOSEPH = "joseph--mat-1-16", MARIA = "mary--mat-1-16", JESUS = "jesus--isa-7-14";
 // Abraham unit (real pair, no child ids in evidence → spouse only)
-const ABRAHAM = "abraham--gen-11-26", SARRAH = "sarrah--gen-11-29";
+const ABRAHAM = "abraham--gen-11-26", SARRAH = "sarah--gen-11-29";
 
 const persons = [
   { id: JK, gender: "m" }, { id: wives[0], gender: "f" }, { id: wives[1], gender: "f" },

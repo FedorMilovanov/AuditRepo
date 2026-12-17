@@ -20,7 +20,7 @@ const { buildMatingUnits, refKey, layoutRadialUnit, renderRadialSvg } =
 // --- real Jacob family (ids preserved; same subset as module.test.mjs) ---
 const fixtures = JSON.parse(readFileSync(join(PKG, "fixtures", "real-pairs.json"), "utf8"));
 const JK = "israel--gen-25-26";
-const W = ["leviah--gen-29-33", "rachel--gen-30-22"];
+const W = ["leah--gen-29-16", "rachel--gen-29-6"];
 const lia = ["reuben--gen-29-32", "simeon--gen-29-33", "levi--gen-29-34", "judah--gen-29-35",
   "issachar--gen-30-18", "zebulun--gen-30-20"];
 const rach = ["joseph--gen-30-24", "benjamin--gen-35-18"];
