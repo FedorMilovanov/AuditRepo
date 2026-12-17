@@ -22,6 +22,19 @@ For contrast, the recorded repair on the same head: 528/524, layered 10.0%, vali
 contract test exit 1 (step 6). Reproduction harnesses: `/tmp/cssci` (pristine vs repaired),
 `/tmp/optb2b` (B′ copies of `css/`, `data/`, `scripts/`).
 
+Further gates re-run in the real tree with the patch applied (all exit 0):
+
+| gate | result |
+|---|---|
+| `node scripts/cache-bust.js` (read-only, after `--write`) | ✅ synchronized |
+| `node scripts/overlay-runtime-contract-test.js` + `runtime-integrity-test.js` (`overlay:runtime:test`) | ✅ exit 0 |
+| `node scripts/check-design-tokens.js` (`tokens:check`) | ✅ Design token foundation OK |
+| `node scripts/guard-shared-files.js` | ✅ passed |
+
+Not runnable here (no `dist/`, no `node_modules` in the audit clone; Node 22.22.3 < required
+22.23.4): `gill:mobile-layout:audit`, `gill:mobile-play:smoke`, `overlay:browser:test`, and the
+`dist*` / `strangler:build` / `sw:dist:audit` / `page-ownership:dist` gates.
+
 ## 2. Browser geometry (real CSS, real component markup)
 
 Harness: `/tmp/verify/measure_one.mjs`, Playwright-core 1.64.1 + `@sparticuz/chromium` 153.0.8010.0.
