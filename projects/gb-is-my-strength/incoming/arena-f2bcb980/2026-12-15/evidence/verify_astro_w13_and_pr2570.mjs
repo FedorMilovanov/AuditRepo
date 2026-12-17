@@ -6,6 +6,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
@@ -196,7 +197,7 @@ try {
     const stagePathCount = (raw.stages || []).reduce((acc, s) => acc + (Array.isArray(s.paths) ? s.paths.length : 0), 0);
     return {
       slug,
-      status: raw.meta?.status || 'ready',
+      metaStatus: raw.meta?.status ?? null,
       family: space.family,
       stagePathCount,
       svgBytes: rendered.svg.length,
@@ -204,6 +205,13 @@ try {
       breakAfter: resolved.uncertainty?.breakAfter || null,
     };
   });
+  const nonAvraamRows = sheetSummary.filter((r) => r.slug !== 'avraam');
+  const sheetSummaryDenominator = {
+    totalMaps: sheetSummary.length,
+    nonAvraamTotalMaps: nonAvraamRows.length,
+    nonAvraamZeroStagePathMaps: nonAvraamRows.filter((r) => r.stagePathCount === 0).length,
+    zeroStagePathMapsOverall: sheetSummary.filter((r) => r.stagePathCount === 0).length,
+  };
 
   const shvatimRaw = JSON.parse(fs.readFileSync(path.join(GB, 'karty/shvatim/route.json'), 'utf8'));
   const naphtaliDrift = {
@@ -218,7 +226,22 @@ try {
   const w13Keys = Object.keys(w13Integrity).sort();
   const w13RouteFile = w13Keys.find((k) => /^route-[a-f0-9]+\.json$/.test(k));
   const w13EngineFile = w13Keys.find((k) => /^[a-f0-9]+-map-engine\.js$/.test(k));
+  const w13BaseFile = w13Keys.find((k) => /^base-[a-f0-9]+\.svg$/.test(k));
+  const w13CssFile = w13Keys.find((k) => /^atlas-[a-f0-9]+\.css$/.test(k));
   const w13Route = JSON.parse(fs.readFileSync(path.join(GB, 'public/karty/avraam/atlas-w13', w13RouteFile), 'utf8'));
+
+  const sha256File = (rel) => {
+    const abs = path.join(GB, rel);
+    return fs.existsSync(abs) ? crypto.createHash('sha256').update(fs.readFileSync(abs)).digest('hex') : null;
+  };
+  const assetDigests = {
+    w13IntegrityJsonSha256: sha256File('public/karty/avraam/atlas-w13/integrity.json'),
+    w13RouteJsonSha256: w13RouteFile ? sha256File(`public/karty/avraam/atlas-w13/${w13RouteFile}`) : null,
+    w13MapEngineJsSha256: w13EngineFile ? sha256File(`public/karty/avraam/atlas-w13/${w13EngineFile}`) : null,
+    w13BaseSvgSha256: w13BaseFile ? sha256File(`public/karty/avraam/atlas-w13/${w13BaseFile}`) : null,
+    w13CssSha256: w13CssFile ? sha256File(`public/karty/avraam/atlas-w13/${w13CssFile}`) : null,
+    commonsPhotoRegistrySha256: sha256File('data/atlas/commons-photo-registry.json'),
+  };
 
   // Measure Commons pinned-registry coverage gap on selected W13 without asserting missing/unlicensed files
   const registryPath = path.join(GB, 'data/atlas/commons-photo-registry.json');
@@ -236,10 +259,20 @@ try {
 
   const { execSync } = await import('node:child_process');
   const checkedProductSha = execSync('git rev-parse HEAD', { cwd: GB, encoding: 'utf8' }).trim();
+  const gitWorktreeClean = execSync('git status --porcelain', { cwd: GB, encoding: 'utf8' }).trim().length === 0;
 
   const out = {
     auditedAt: new Date().toISOString().slice(0, 10),
+    verificationMode: 'local-source-harness',
+    harnessTransformations: [
+      'Stripped Astro frontmatter from AvraamMap.astro',
+      'Removed <MapRuntimeFallback/> component markup',
+      'Substituted {w13PhotoCount} placeholder with 38',
+      'Injected inline HTML/CSS shell and hardcoded ane-core-study coordinate-space script',
+      'Served public/ assets over loopback HTTP (127.0.0.1); not a production Astro build or live host probe',
+    ],
     checkedProductSha,
+    gitWorktreeClean,
     browserVersion: browser.version(),
     avraamEdition: {
       selected: avraamEdition.selected,
@@ -249,6 +282,7 @@ try {
       w13EngineFile,
       integrityEntryCount: w13Keys.length,
     },
+    assetDigests,
     photoProvenanceBoundary: {
       w13TotalPhotos: w13Photos.length,
       w13CommonsPhotos: w13CommonsNames.length,
@@ -258,7 +292,8 @@ try {
       note: 'Coverage gap in legacy-enumerated data/atlas/commons-photo-registry.json; not an assertion of missing or unlicensed files.',
     },
     mapEngineVersion,
-    w13Runtime: { desktop, compareVisible, collection, crossOpen, mobile, landscape, pdf: { bytes: pdfBuf.length, pages: pdfPages, images: pdfImages } },
+    w13LocalHarnessRuntime: { desktop, compareVisible, collection, crossOpen, mobile, landscape, pdf: { bytes: pdfBuf.length, pages: pdfPages, images: pdfImages } },
+    sheetSummaryDenominator,
     sheetAndRouteSummary: sheetSummary,
     naphtaliDrift,
     errors: { consoleErrors, pageErrors, failedReq },

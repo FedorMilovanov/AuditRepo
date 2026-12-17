@@ -18,8 +18,10 @@ import {
   placeAtlasLabelsSA,
   verifyLabelNoOverlap,
   filterLabelsForZoomWidth,
+  extractSvgPathBounds,
   clampCartoViewBox,
   resizePreservingCenter,
+  evaluateStageFocusViewBox,
   computeStageFocusViewBox,
   formatPhysicalDistance,
   computeGenealogyCameraTarget,
@@ -217,13 +219,69 @@ const spacesJson = readJson('data/atlas/coordinate-spaces.json').spaces;
 const levantSpace = { id: 'levant', ...spacesJson.levant };
 const medSpace = { id: 'mediterranean', ...spacesJson.mediterranean };
 const aneStudySpace = { id: 'ane-core-study', W0: 1900, H0: 1430, pad: { x: 0, y: 0 }, zoom: { minW: 72, maxW: 2600 }, kmPerUnit: null, scaleStatus: 'uncalibrated' };
+const synthSpace = { id: 'synthetic', W0: 1900, H0: 1430, pad: { x: 0, y: 0 }, zoom: { minW: 72, maxW: 2600 }, kmPerUnit: 0.92, scaleStatus: 'approximate' };
 
+const pointInVb = (vb, x, y, eps = 1e-6) =>
+  x >= vb[0] - eps && x <= vb[0] + vb[2] + eps && y >= vb[1] - eps && y <= vb[1] + vb[3] + eps;
+
+// W22 fail-closed physical scale regression suite
 assert.equal(formatPhysicalDistance(200, levantSpace), '~184 км', 'Levant approximate scale formats km');
+assert.equal(formatPhysicalDistance(200, { ...synthSpace, scaleStatus: 'calibrated' }), '184 км', 'Calibrated status formats without tilde');
 assert.equal(formatPhysicalDistance(200, medSpace), null, 'Mediterranean uncalibrated returns null (never fake km)');
 assert.equal(formatPhysicalDistance(200, aneStudySpace), null, 'W13 ane-core-study uncalibrated returns null');
+assert.equal(formatPhysicalDistance(200, { ...synthSpace, scaleStatus: 'draft-unknown' }), null, 'Unknown scaleStatus must fail closed to null');
+assert.equal(formatPhysicalDistance(200, { ...synthSpace, scaleStatus: '' }), null, 'Empty scaleStatus must fail closed to null');
+assert.equal(formatPhysicalDistance(200, { ...synthSpace, kmPerUnit: 0 }), null, 'Zero kmPerUnit must fail closed to null');
+assert.equal(formatPhysicalDistance(200, { ...synthSpace, kmPerUnit: -0.92 }), null, 'Negative kmPerUnit must fail closed to null');
+assert.equal(formatPhysicalDistance(200, { ...synthSpace, kmPerUnit: Number.NaN }), null, 'NaN kmPerUnit must fail closed to null');
+assert.equal(formatPhysicalDistance(0, synthSpace), null, 'Zero units must fail closed to null');
+assert.equal(formatPhysicalDistance(-50, synthSpace), null, 'Negative units must fail closed to null');
+
+// W22 framing & SVG path grammar regression suite
+const synthFallback = [0, 0, 1900, 1430];
+const horizVb = computeStageFocusViewBox({ paths: [{ d: 'M300 700 L1200 700' }] }, synthFallback, synthSpace, 16 / 9);
+assert.equal(pointInVb(horizVb, 300, 700) && pointInVb(horizVb, 1200, 700), true, 'Horizontal segment frames both endpoints at 16:9');
+
+for (const aspect of [16 / 9, 844 / 390, 390 / 844]) {
+  const vertVb = computeStageFocusViewBox({ paths: [{ d: 'M950 200 L950 1200' }] }, synthFallback, synthSpace, aspect);
+  assert.equal(
+    pointInVb(vertVb, 950, 200) && pointInVb(vertVb, 950, 1200),
+    true,
+    `Vertical segment frames both endpoints at aspect=${aspect.toFixed(4)}`,
+  );
+}
+
+for (const d of ['M600 500 v700 h100', 'M600 500 V1200 H700']) {
+  const vbHV = computeStageFocusViewBox({ paths: [{ d }] }, synthFallback, synthSpace, 16 / 9);
+  assert.equal(
+    pointInVb(vbHV, 600, 500) && pointInVb(vbHV, 600, 1200) && pointInVb(vbHV, 700, 1200),
+    true,
+    `H/V command path "${d}" frames all vertices`,
+  );
+}
+
+const preBoundsEval = evaluateStageFocusViewBox({ bounds: [600, 500, 700, 1200] }, synthFallback, synthSpace, 16 / 9);
+assert.equal(preBoundsEval.fitsBothAxes && !preBoundsEval.usedFallback && preBoundsEval.reason === 'ok', true, 'Typed precomputed bounds bypass path parsing');
+
+const tightZoomEval = evaluateStageFocusViewBox(
+  { paths: [{ d: 'M950 100 L950 1400' }] },
+  synthFallback,
+  { ...synthSpace, zoom: { minW: 72, maxW: 1200 } },
+  16 / 9,
+);
+assert.equal(tightZoomEval.fitsBothAxes, false, 'Tight maxW honestly reports when vertical span exceeds zoom bounds');
+assert.equal(tightZoomEval.reason, 'clamped-by-zoom-bounds');
+
+const badPathParsed = extractSvgPathBounds('M100 100 X200 200');
+assert.equal(badPathParsed.supported, false, 'Unsupported SVG command X must fail closed');
+assert.deepEqual(badPathParsed.unsupportedCommands, ['X']);
+const badPathEval = evaluateStageFocusViewBox({ paths: [{ d: 'M100 100 X200 200' }] }, synthFallback, synthSpace, 16 / 9);
+assert.equal(badPathEval.usedFallback && badPathEval.reason === 'empty-or-unsupported-geometry', true, 'Unsupported path grammar falls back safely');
 
 const resized = resizePreservingCenter([450, 300, 1000, 750], levantSpace, 16 / 9);
-assert.ok(Math.abs((resized[0] + resized[2] / 2) - 950) < 1e-6, 'Horizontal center retained on resize');
+assert.ok(Math.abs((resized[0] + resized[2] / 2) - 950) < 1e-6, 'Horizontal center retained on 16:9 resize');
+const resizedPortrait = resizePreservingCenter([350, 300, 1200, 600], synthSpace, 390 / 844);
+assert.ok(Math.abs((resizedPortrait[0] + resizedPortrait[2] / 2) - 950) < 1e-6, 'Horizontal center retained on 390:844 resize');
 const clampedZoom = clampCartoViewBox([0, 0, 50, 40], aneStudySpace, 1900 / 1430);
 assert.equal(clampedZoom[2], 72, 'Respects coordinate-space zoom.minW');
 const pendingFocus = computeStageFocusViewBox({ geometryPending: true, paths: [] }, [0, 0, 1900, 1430], aneStudySpace);
@@ -234,4 +292,5 @@ console.log('CARTO_AND_CAMERA_TESTS: ALL PASS', {
   saHidden: saCorridor.hidden.length,
   overlaps: saCorridor.overlaps.length,
   fanCamPreservesSpine: fanCam.preservesSpine,
+  w22CameraAndScaleAssertions: 'ALL_PASS',
 });

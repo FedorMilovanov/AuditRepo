@@ -42,12 +42,20 @@ export type {
   SaPflpResult,
 } from './cartoPflp.ts';
 export {
+  extractSvgPathBounds,
   clampCartoViewBox,
   resizePreservingCenter,
+  evaluateStageFocusViewBox,
   computeStageFocusViewBox,
   formatPhysicalDistance,
 } from './cartoCamera.ts';
-export type { CoordinateSpaceSpec, ViewBoxTuple } from './cartoCamera.ts';
+export type {
+  CoordinateSpaceSpec,
+  ViewBoxTuple,
+  BoundsTuple,
+  SvgPathBoundsResult,
+  StageFocusEvaluation,
+} from './cartoCamera.ts';
 export {
   computeGenealogyCameraTarget,
   rankSceneNodesByEvidence,

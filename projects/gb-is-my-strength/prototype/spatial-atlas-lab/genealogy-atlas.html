@@ -2141,7 +2141,7 @@ function computeGenealogyCameraTarget(
     return { viewBox: [bx, by, bw, bh], preservesSpine: scene.view === 'l0', framedNodeIds: [] };
   }
   const pad = target.padding ?? 180;
-  const w = Math.max(bw * 0.42, node.w + pad * 2);
+  const w = Math.max(bw * 0.42, node.w + pad * 2, (node.h + pad * 2) * aspect);
   const h = w / aspect;
   const cx = node.x + node.w / 2;
   const cy = node.y + node.h / 2;
@@ -2197,7 +2197,8 @@ function rankSceneNodesByEvidence(scene          )                    {
 // ── cartoCamera.ts ──
 /**
  * Pure Cartography Camera & Coordinate-Space Helpers (`W0/H0`, aspect convergence,
- * horizontal-center retention on resize, and fail-closed physical scale formatting).
+ * horizontal-center retention on resize, SVG path bounds extraction, and fail-closed
+ * physical scale formatting).
  */
 
                                       
@@ -2211,6 +2212,265 @@ function rankSceneNodesByEvidence(scene          )                    {
  
 
                                                             
+                                                           
+
+                                      
+                             
+                     
+                                
+ 
+
+                                       
+                        
+                             
+                        
+                        
+                                                                                                 
+ 
+
+const VALID_SCALE_STATUSES = new Set(['calibrated', 'approximate']);
+
+function parsePathTokens(d        )                                                                                {
+  const tokens                                                                         = [];
+  let i = 0;
+  const n = d.length;
+  while (i < n) {
+    const ch = d[i];
+    if (ch === ',' || ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r') {
+      i++;
+      continue;
+    }
+    if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) {
+      tokens.push({ type: 'cmd', value: ch });
+      i++;
+      continue;
+    }
+    const numMatch = d.slice(i).match(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/);
+    if (!numMatch) return null;
+    const val = Number(numMatch[0]);
+    if (!Number.isFinite(val)) return null;
+    tokens.push({ type: 'num', value: val });
+    i += numMatch[0].length;
+  }
+  return tokens;
+}
+
+/**
+ * Extract bounding box from a standard SVG path `d` string supporting
+ * `M/m, L/l, H/h, V/v, C/c, S/s, Q/q, T/t, A/a, Z/z` (including implicit
+ * repeated coordinates and relative commands). Fails closed (`supported: false`,
+ * `bounds: null`) on unknown commands or malformed numeric streams.
+ */
+function extractSvgPathBounds(d        )                      {
+  if (typeof d !== 'string' || !d.trim()) {
+    return { bounds: null, supported: false, unsupportedCommands: [] };
+  }
+  const tokens = parsePathTokens(d);
+  if (!tokens || tokens.length === 0) {
+    return { bounds: null, supported: false, unsupportedCommands: [] };
+  }
+
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  const pushPt = (x        , y        ) => {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return false;
+    if (x < minX) minX = x;
+    if (y < minY) minY = y;
+    if (x > maxX) maxX = x;
+    if (y > maxY) maxY = y;
+    return true;
+  };
+
+  let idx = 0;
+  let cx = 0;
+  let cy = 0;
+  let sx = 0;
+  let sy = 0;
+  let prevCmd = '';
+  let lastCtrlX = 0;
+  let lastCtrlY = 0;
+  let hasPoint = false;
+
+  const nextNum = ()                => {
+    if (idx >= tokens.length || tokens[idx].type !== 'num') return null;
+    return (tokens[idx++]                                  ).value;
+  };
+
+  const nextFlag = ()                => {
+    // SVG arc flags are single digits 0 or 1; parsePathTokens handles separated flags,
+    // and only exact 0/1 values are valid here.
+    const v = nextNum();
+    if (v === 0 || v === 1) return v;
+    return null;
+  };
+
+  while (idx < tokens.length) {
+    const tok = tokens[idx];
+    if (tok.type !== 'cmd') {
+      return { bounds: null, supported: false, unsupportedCommands: [] };
+    }
+    let cmd = tok.value;
+    idx++;
+
+    if (cmd === 'Z' || cmd === 'z') {
+      if (!hasPoint) return { bounds: null, supported: false, unsupportedCommands: [] };
+      cx = sx;
+      cy = sy;
+      prevCmd = cmd;
+      continue;
+    }
+
+    const expectedCmd = cmd.toUpperCase();
+    if (!'MLHVCSQTA'.includes(expectedCmd)) {
+      return { bounds: null, supported: false, unsupportedCommands: [cmd] };
+    }
+
+    let firstTuple = true;
+    while (idx < tokens.length && tokens[idx].type === 'num') {
+      const effectiveCmd = !firstTuple && (cmd === 'M' || cmd === 'm')
+        ? (cmd === 'M' ? 'L' : 'l')
+        : cmd;
+      const upper = effectiveCmd.toUpperCase();
+      const isRel = effectiveCmd !== upper;
+      firstTuple = false;
+
+      if (upper === 'M' || upper === 'L' || upper === 'T') {
+        const nx = nextNum();
+        const ny = nextNum();
+        if (nx === null || ny === null) return { bounds: null, supported: false, unsupportedCommands: [] };
+        const x = isRel ? cx + nx : nx;
+        const y = isRel ? cy + ny : ny;
+        if (upper === 'T') {
+          const ctrlX = (prevCmd === 'Q' || prevCmd === 'q' || prevCmd === 'T' || prevCmd === 't')
+            ? 2 * cx - lastCtrlX
+            : cx;
+          const ctrlY = (prevCmd === 'Q' || prevCmd === 'q' || prevCmd === 'T' || prevCmd === 't')
+            ? 2 * cy - lastCtrlY
+            : cy;
+          pushPt(ctrlX, ctrlY);
+          lastCtrlX = ctrlX;
+          lastCtrlY = ctrlY;
+        }
+        pushPt(x, y);
+        cx = x;
+        cy = y;
+        if (upper === 'M') {
+          sx = cx;
+          sy = cy;
+        }
+        hasPoint = true;
+        prevCmd = effectiveCmd;
+      } else if (upper === 'H') {
+        const nx = nextNum();
+        if (nx === null) return { bounds: null, supported: false, unsupportedCommands: [] };
+        cx = isRel ? cx + nx : nx;
+        pushPt(cx, cy);
+        hasPoint = true;
+        prevCmd = effectiveCmd;
+      } else if (upper === 'V') {
+        const ny = nextNum();
+        if (ny === null) return { bounds: null, supported: false, unsupportedCommands: [] };
+        cy = isRel ? cy + ny : ny;
+        pushPt(cx, cy);
+        hasPoint = true;
+        prevCmd = effectiveCmd;
+      } else if (upper === 'C') {
+        const x1 = nextNum(), y1 = nextNum(), x2 = nextNum(), y2 = nextNum(), x = nextNum(), y = nextNum();
+        if ([x1, y1, x2, y2, x, y].some((v) => v === null)) {
+          return { bounds: null, supported: false, unsupportedCommands: [] };
+        }
+        const ax1 = isRel ? cx + (x1          ) : (x1          );
+        const ay1 = isRel ? cy + (y1          ) : (y1          );
+        const ax2 = isRel ? cx + (x2          ) : (x2          );
+        const ay2 = isRel ? cy + (y2          ) : (y2          );
+        const ax = isRel ? cx + (x          ) : (x          );
+        const ay = isRel ? cy + (y          ) : (y          );
+        pushPt(ax1, ay1);
+        pushPt(ax2, ay2);
+        pushPt(ax, ay);
+        lastCtrlX = ax2;
+        lastCtrlY = ay2;
+        cx = ax;
+        cy = ay;
+        hasPoint = true;
+        prevCmd = effectiveCmd;
+      } else if (upper === 'S') {
+        const x2 = nextNum(), y2 = nextNum(), x = nextNum(), y = nextNum();
+        if ([x2, y2, x, y].some((v) => v === null)) {
+          return { bounds: null, supported: false, unsupportedCommands: [] };
+        }
+        const ax1 = (prevCmd === 'C' || prevCmd === 'c' || prevCmd === 'S' || prevCmd === 's')
+          ? 2 * cx - lastCtrlX
+          : cx;
+        const ay1 = (prevCmd === 'C' || prevCmd === 'c' || prevCmd === 'S' || prevCmd === 's')
+          ? 2 * cy - lastCtrlY
+          : cy;
+        const ax2 = isRel ? cx + (x2          ) : (x2          );
+        const ay2 = isRel ? cy + (y2          ) : (y2          );
+        const ax = isRel ? cx + (x          ) : (x          );
+        const ay = isRel ? cy + (y          ) : (y          );
+        pushPt(ax1, ay1);
+        pushPt(ax2, ay2);
+        pushPt(ax, ay);
+        lastCtrlX = ax2;
+        lastCtrlY = ay2;
+        cx = ax;
+        cy = ay;
+        hasPoint = true;
+        prevCmd = effectiveCmd;
+      } else if (upper === 'Q') {
+        const x1 = nextNum(), y1 = nextNum(), x = nextNum(), y = nextNum();
+        if ([x1, y1, x, y].some((v) => v === null)) {
+          return { bounds: null, supported: false, unsupportedCommands: [] };
+        }
+        const ax1 = isRel ? cx + (x1          ) : (x1          );
+        const ay1 = isRel ? cy + (y1          ) : (y1          );
+        const ax = isRel ? cx + (x          ) : (x          );
+        const ay = isRel ? cy + (y          ) : (y          );
+        pushPt(ax1, ay1);
+        pushPt(ax, ay);
+        lastCtrlX = ax1;
+        lastCtrlY = ay1;
+        cx = ax;
+        cy = ay;
+        hasPoint = true;
+        prevCmd = effectiveCmd;
+      } else if (upper === 'A') {
+        const rx = nextNum(), ry = nextNum(), rot = nextNum(), largeArc = nextFlag(), sweep = nextFlag(), x = nextNum(), y = nextNum();
+        if ([rx, ry, rot, largeArc, sweep, x, y].some((v) => v === null)) {
+          return { bounds: null, supported: false, unsupportedCommands: [] };
+        }
+        const ax = isRel ? cx + (x          ) : (x          );
+        const ay = isRel ? cy + (y          ) : (y          );
+        const rMax = Math.max(Math.abs(rx          ), Math.abs(ry          ));
+        const mx = (cx + ax) / 2;
+        const my = (cy + ay) / 2;
+        pushPt(cx, cy);
+        pushPt(ax, ay);
+        if (rMax > 0 && largeArc === 1) {
+          pushPt(mx - rMax, my - rMax);
+          pushPt(mx + rMax, my + rMax);
+        }
+        cx = ax;
+        cy = ay;
+        hasPoint = true;
+        prevCmd = effectiveCmd;
+      }
+    }
+
+    if (firstTuple) {
+      // Command appeared with 0 numeric arguments (invalid for non-Z commands)
+      return { bounds: null, supported: false, unsupportedCommands: [] };
+    }
+  }
+
+  if (!hasPoint || !Number.isFinite(minX) || !Number.isFinite(minY)) {
+    return { bounds: null, supported: false, unsupportedCommands: [] };
+  }
+  return { bounds: [minX, minY, maxX, maxY], supported: true, unsupportedCommands: [] };
+}
 
 function clampCartoViewBox(
   vb              ,
@@ -2244,62 +2504,140 @@ function resizePreservingCenter(
   space                     ,
   newContainerAspect        ,
 )               {
+  const safeAspect = Number.isFinite(newContainerAspect) && newContainerAspect > 0 ? newContainerAspect : space.W0 / space.H0;
   const cx = prevVb[0] + prevVb[2] / 2;
   const cy = prevVb[1] + prevVb[3] / 2;
   const w = prevVb[2];
-  const h = w / (newContainerAspect > 0 ? newContainerAspect : space.W0 / space.H0);
-  return clampCartoViewBox([cx - w / 2, cy - h / 2, w, h], space, newContainerAspect);
+  const h = w / safeAspect;
+  return clampCartoViewBox([cx - w / 2, cy - h / 2, w, h], space, safeAspect);
 }
 
-function computeStageFocusViewBox(
-  stage                                                              ,
+/**
+ * Evaluate and compute stage focus viewBox fitting BOTH horizontal and vertical
+ * bounds at the active `containerAspect`. Uses typed precomputed `bounds` when
+ * provided, or parses SVG path grammar via `extractSvgPathBounds`.
+ */
+function evaluateStageFocusViewBox(
+  stage   
+                              
+                         
+                                                        
+   ,
   fallbackVb              ,
   space                     ,
   containerAspect = space.W0 / space.H0,
-)               {
-  if (stage.geometryPending || !stage.paths || stage.paths.length === 0) {
-    return clampCartoViewBox(fallbackVb, space, containerAspect);
+)                       {
+  const safeAspect = Number.isFinite(containerAspect) && containerAspect > 0 ? containerAspect : space.W0 / space.H0;
+  if (stage.geometryPending) {
+    return {
+      viewBox: clampCartoViewBox(fallbackVb, space, safeAspect),
+      bounds: null,
+      fitsBothAxes: true,
+      usedFallback: true,
+      reason: 'geometry-pending',
+    };
   }
-  const coords                          = [];
-  for (const p of stage.paths) {
-    if (!p.d) continue;
-    const nums = p.d.match(/-?\d+(?:\.\d+)?/g);
-    if (!nums) continue;
-    for (let i = 0; i + 1 < nums.length; i += 2) {
-      const x = Number(nums[i]);
-      const y = Number(nums[i + 1]);
-      if (Number.isFinite(x) && Number.isFinite(y)) coords.push([x, y]);
-    }
-  }
-  if (coords.length === 0) return clampCartoViewBox(fallbackVb, space, containerAspect);
 
   let minX = Infinity;
   let minY = Infinity;
   let maxX = -Infinity;
   let maxY = -Infinity;
-  for (const [x, y] of coords) {
-    if (x < minX) minX = x;
-    if (y < minY) minY = y;
-    if (x > maxX) maxX = x;
-    if (y > maxY) maxY = y;
+  const mergeBounds = (b             ) => {
+    if (b.some((v) => !Number.isFinite(v))) return false;
+    minX = Math.min(minX, b[0], b[2]);
+    minY = Math.min(minY, b[1], b[3]);
+    maxX = Math.max(maxX, b[0], b[2]);
+    maxY = Math.max(maxY, b[1], b[3]);
+    return true;
+  };
+
+  if (stage.bounds && Array.isArray(stage.bounds) && stage.bounds.length === 4) {
+    mergeBounds(stage.bounds);
   }
-  const spanW = Math.max(420, (maxX - minX) * 1.45);
+
+  for (const p of stage.paths || []) {
+    if (p.bounds && Array.isArray(p.bounds) && p.bounds.length === 4) {
+      mergeBounds(p.bounds);
+      continue;
+    }
+    if (p.d) {
+      const parsed = extractSvgPathBounds(p.d);
+      if (!parsed.supported || !parsed.bounds) {
+        return {
+          viewBox: clampCartoViewBox(fallbackVb, space, safeAspect),
+          bounds: null,
+          fitsBothAxes: true,
+          usedFallback: true,
+          reason: 'empty-or-unsupported-geometry',
+        };
+      }
+      mergeBounds(parsed.bounds);
+    }
+  }
+
+  if (!Number.isFinite(minX) || !Number.isFinite(minY)) {
+    return {
+      viewBox: clampCartoViewBox(fallbackVb, space, safeAspect),
+      bounds: null,
+      fitsBothAxes: true,
+      usedFallback: true,
+      reason: 'empty-or-unsupported-geometry',
+    };
+  }
+
+  const dx = Math.max(0, maxX - minX);
+  const dy = Math.max(0, maxY - minY);
+  const targetW = Math.max(420, dx * 1.45, dx + 80);
+  const targetH = Math.max(dy * 1.45, dy + 80);
+  const requiredW = Math.max(targetW, targetH * safeAspect);
+
   const cx = (minX + maxX) / 2;
   const cy = (minY + maxY) / 2;
-  const h = spanW / (containerAspect > 0 ? containerAspect : space.W0 / space.H0);
-  return clampCartoViewBox([cx - spanW / 2, cy - h / 2, spanW, h], space, containerAspect);
+  const h = requiredW / safeAspect;
+  const viewBox = clampCartoViewBox([cx - requiredW / 2, cy - h / 2, requiredW, h], space, safeAspect);
+  const fitsBothAxes =
+    viewBox[0] <= minX + 1e-6 &&
+    viewBox[0] + viewBox[2] >= maxX - 1e-6 &&
+    viewBox[1] <= minY + 1e-6 &&
+    viewBox[1] + viewBox[3] >= maxY - 1e-6;
+
+  return {
+    viewBox,
+    bounds: [minX, minY, maxX, maxY],
+    fitsBothAxes,
+    usedFallback: false,
+    reason: fitsBothAxes ? 'ok' : 'clamped-by-zoom-bounds',
+  };
+}
+
+function computeStageFocusViewBox(
+  stage   
+                              
+                         
+                                                        
+   ,
+  fallbackVb              ,
+  space                     ,
+  containerAspect = space.W0 / space.H0,
+)               {
+  return evaluateStageFocusViewBox(stage, fallbackVb, space, containerAspect).viewBox;
 }
 
 /**
- * Fail-closed physical scale formatter: returns `null` when `scaleStatus === 'uncalibrated'`
- * or `kmPerUnit === null` so callers never fabricate km rulers on non-calibrated spaces.
+ * Fail-closed physical scale formatter: accepts ONLY `'calibrated'` or `'approximate'`
+ * with positive finite `kmPerUnit`, `units`, and finite positive product. Returns `null`
+ * on `'uncalibrated'`, unknown status, or non-positive/non-finite multipliers.
  */
 function formatPhysicalDistance(units        , space                     )                {
   if (!Number.isFinite(units) || units <= 0) return null;
-  if (space.scaleStatus === 'uncalibrated' || space.kmPerUnit === null || !Number.isFinite(space.kmPerUnit)) {
+  if (!VALID_SCALE_STATUSES.has(space.scaleStatus)) return null;
+  if (space.kmPerUnit === null || !Number.isFinite(space.kmPerUnit) || space.kmPerUnit <= 0) {
     return null;
   }
-  const km = Math.round(units * space.kmPerUnit);
+  const rawKm = units * space.kmPerUnit;
+  if (!Number.isFinite(rawKm) || rawKm <= 0) return null;
+  const km = Math.round(rawKm);
+  if (km <= 0) return null;
   const prefix = space.scaleStatus === 'approximate' ? '~' : '';
   return `${prefix}${km} км`;
 }
@@ -2310,7 +2648,7 @@ return {
   buildL0OverviewScene, buildTribes12Scene, buildFamilySpecimenScene, buildGospelsSyncScene, buildDualTreeScene, buildGenealogyScene, buildMinimapContent,
   renderSceneDefs, renderSceneEdge, renderSceneNode, renderSceneBodyMarkup, renderFullSvgDocument,
   computeGenealogyCameraTarget, rankSceneNodesByEvidence,
-  clampCartoViewBox, resizePreservingCenter, computeStageFocusViewBox, formatPhysicalDistance
+  extractSvgPathBounds, clampCartoViewBox, resizePreservingCenter, evaluateStageFocusViewBox, computeStageFocusViewBox, formatPhysicalDistance
 };
 })();
 (function(){

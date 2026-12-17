@@ -80,7 +80,7 @@ export function computeGenealogyCameraTarget(
     return { viewBox: [bx, by, bw, bh], preservesSpine: scene.view === 'l0', framedNodeIds: [] };
   }
   const pad = target.padding ?? 180;
-  const w = Math.max(bw * 0.42, node.w + pad * 2);
+  const w = Math.max(bw * 0.42, node.w + pad * 2, (node.h + pad * 2) * aspect);
   const h = w / aspect;
   const cx = node.x + node.w / 2;
   const cy = node.y + node.h / 2;

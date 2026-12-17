@@ -99,7 +99,7 @@ function compileRenderCoreBrowserBundle() {
       .replace(/\bexport\s+(?=(?:const|let|var|function|async\s+function)\b)/g, '');
     return `// ── ${fname} ──\n${js}`;
   });
-  return `const RenderCore = (() => {\n${chunks.join('\n')}\nreturn {\n  LIGHT_THEME_TOKENS, DARK_THEME_TOKENS, getSceneThemeTokens, renderCrestGlyph,\n  buildPublishableToV1Map, resolveBoundaryPersonId, normalizePublishableSceneData, getClusterFanSlice, getIndependentParentalEvidence,\n  buildL0OverviewScene, buildTribes12Scene, buildFamilySpecimenScene, buildGospelsSyncScene, buildDualTreeScene, buildGenealogyScene, buildMinimapContent,\n  renderSceneDefs, renderSceneEdge, renderSceneNode, renderSceneBodyMarkup, renderFullSvgDocument,\n  computeGenealogyCameraTarget, rankSceneNodesByEvidence,\n  clampCartoViewBox, resizePreservingCenter, computeStageFocusViewBox, formatPhysicalDistance\n};\n})();`;
+  return `const RenderCore = (() => {\n${chunks.join('\n')}\nreturn {\n  LIGHT_THEME_TOKENS, DARK_THEME_TOKENS, getSceneThemeTokens, renderCrestGlyph,\n  buildPublishableToV1Map, resolveBoundaryPersonId, normalizePublishableSceneData, getClusterFanSlice, getIndependentParentalEvidence,\n  buildL0OverviewScene, buildTribes12Scene, buildFamilySpecimenScene, buildGospelsSyncScene, buildDualTreeScene, buildGenealogyScene, buildMinimapContent,\n  renderSceneDefs, renderSceneEdge, renderSceneNode, renderSceneBodyMarkup, renderFullSvgDocument,\n  computeGenealogyCameraTarget, rankSceneNodesByEvidence,\n  extractSvgPathBounds, clampCartoViewBox, resizePreservingCenter, evaluateStageFocusViewBox, computeStageFocusViewBox, formatPhysicalDistance\n};\n})();`;
 }
 const RENDER_CORE_BUNDLE = compileRenderCoreBrowserBundle();
 const { placeAtlasLabelsSA } = await import(pathToFileURL(path.join(HERE, 'render-core', 'cartoPflp.ts')).href);
@@ -967,9 +967,11 @@ const cartoHtml = `<!doctype html>
 </div>
 
 <script>
+${RENDER_CORE_BUNDLE}
 const CARTO = ${JSON.stringify(CARTO_PAYLOAD)};
 (function(){
   const svg = document.getElementById('map-svg');
+  const DEFAULT_CARTO_SPACE = { id: 'levant', W0: 1900, H0: 1430, pad: { x: 0, y: 0 }, zoom: { minW: 72, maxW: 2600 }, kmPerUnit: 0.92, scaleStatus: 'approximate' };
   const regionsLayer = document.getElementById('regions-layer');
   const routeLayer = document.getElementById('route-layer');
   const corridorLayer = document.getElementById('corridor-layer');
@@ -1108,13 +1110,11 @@ const CARTO = ${JSON.stringify(CARTO_PAYLOAD)};
           return;
         }
         const st = route.stages[stIdx];
-        const dStr = st?.paths?.[0]?.d;
-        const m = dStr?.match(/M\\s*([\\d.]+)[,\\s]+([\\d.]+)/);
-        if (m) {
-          const cx = Number(m[1]), cy = Number(m[2]);
-          vb = [cx - 450, cy - 340, 900, 680];
-          applyVb();
-        }
+        const rect = svg.getBoundingClientRect();
+        const aspect = rect.width > 0 && rect.height > 0 ? rect.width / rect.height : 1900 / 1430;
+        const fallbackVb = activeRouteKey === 'ishod' ? [120, 620, 960, 720] : [0, 0, 1900, 1430];
+        vb = RenderCore.computeStageFocusViewBox(st || {}, fallbackVb, DEFAULT_CARTO_SPACE, aspect);
+        applyVb();
       });
     });
 
