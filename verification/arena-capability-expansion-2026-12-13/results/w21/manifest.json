@@ -17,7 +17,9 @@
     "documents": "documents-closure.json",
     "media": "media-closure.json",
     "chromium": "chromium-closure.json",
-    "documents-optional": "documents-optional-closure.json"
+    "documents-optional": "documents-optional-closure.json",
+    "firefox-alt": "firefox-alt-closure.json",
+    "node-runtime": "node-runtime-closure.json"
   },
   "truthfulSpecialProfileReceipts": {
     "webkit": "webkit-partial.json",
@@ -84,10 +86,12 @@
     "documents-closure.json": "6e7d3b6b520177cdfb3159858714db7a80f0b7eb5915da8d603f146e7aebdb86",
     "documents-optional-closure.json": "8747520c13ae356ecafb06d146283c445f493e2fe22b40b88efd303445c39745",
     "file-url-preflight.json": "f963b8626a5126f943cdaede2c2f6740e84c0bd649f15ae4ece092a359c13a78",
+    "firefox-alt-closure.json": "b7b95c33e291d4a00e8c7d4f306cd4ddbc4d390edd196afd486d4f13db671589",
     "firefox-blocked.json": "ff0ba662c61741a1552d019c0db1b7dfc7d87b6605044d9ba033c4394ad1521d",
     "media-closure.json": "9914a3e84ab89aed8f1ad147bd6e8e26389b99d0a54af3f797896e1a08403287",
     "missing-transitive-preflight.json": "d9cf77533f8be482741ee1c87957096feb2e7e53653112ac351f554d48899944",
     "negative-transitive-hash.json": "b24c81a836a575bf42f92a5df9dfaad750074eef4ef8d42fe3b989e640344c8c",
+    "node-runtime-closure.json": "ca4dc74b8940d3a2a89116dcc81d970558e24c7d056d481df7a722c803737066",
     "ocr-closure.json": "40ca0eb0defa9257c27027731d2cfee8f067f34f6b95e80a47cc6339e8640505",
     "ocr-physical-inventory-replay.json": "f23af2d9cd4c653494a868afb34c528971327e657c453bf96a83ae1a5cb19f48",
     "physical-extra-package-negative.json": "0865e0618af782ba50134bab34282bb746d4d726fe7b4327efc63abfbc49baf2",

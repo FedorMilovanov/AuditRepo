@@ -35,8 +35,8 @@ Current catalog profile map:
 | `documents-optional` | PyPI | Yes | Four-wheel closure installed and inventory matched; optional library behavior not tested |
 | `chromium` | npm | Yes | `VERIFIED_SESSION_SPECIFIC` for package closure only; browser launch/operation not tested |
 | `firefox` | official CDN artifact, not npm/PyPI | Yes, negative | Fresh-prefix run `BLOCKED` on `cdn.playwright.dev`, no install commands; no verified closure route |
-| `firefox-alt` | npm | No | Lock/planner present; browser/runtime behavior not validated |
-| `node-runtime` | npm | No | Lock/planner present; executable/runtime behavior not validated |
+| `firefox-alt` | npm | Yes | Package closure restored and matched; Firefox launch/runtime behavior not validated |
+| `node-runtime` | npm | Yes | Package closure restored and matched; Node executable/runtime behavior not validated |
 | `webkit` | special components lack direct source URL | Yes, negative | Fresh-prefix run exited 1 with `PARTIAL`, lists `webkit-2388-zip` and `webkit-debian12-libs` unresolved, no installer commands |
 
 Platform support is deliberately narrow and exact: Linux x86_64 with CPython 3.11.2 marker environment. Other OS, architecture, Python implementation/patch version, and profile-specific runtime behavior are unsupported or untested; the planner must reject target mismatch rather than infer portability. External W13 lock/wheelhouse data are not used as trusted SHA-256 evidence by this implementation.
