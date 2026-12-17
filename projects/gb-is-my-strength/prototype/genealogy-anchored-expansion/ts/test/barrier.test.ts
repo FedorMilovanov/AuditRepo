@@ -64,3 +64,22 @@ test('transition mode: ops apply immediately (direct manipulation is user-driven
   assert.equal(b.offer('pan', e, () => log.push('late')), 'stale');
   assert.deepEqual(log, ['pan']);
 });
+
+test('Y14e counterexamples (CONTOUR-08): stale-before-second-choreography + double begin -> single flush', () => {
+  const b = new InteractionBarrier();
+  const log: string[] = [];
+  // stale epoch captured before a SECOND choreography
+  const old = b.begin('choreography');
+  b.invalidateAll();
+  b.begin('choreography');
+  assert.equal(b.offer('pan', old, () => log.push('stale-run')), 'stale', 'old epoch is stale even inside the new choreography');
+  // double begin without settle -> exactly one flush, no double apply
+  const e = b.currentEpoch;
+  b.settle(); // implicit first choreography settles here (mode idle)
+  b.begin('choreography');
+  b.offer('pan', e, () => log.push('a'));
+  b.begin('choreography'); // second begin WITHOUT settle
+  b.offer('pan', e, () => log.push('b'));
+  b.settle();
+  assert.deepEqual(log, ['a', 'b'], 'one flush only — each op applied exactly once');
+});

@@ -48,7 +48,11 @@ export class InteractionBarrier {
     return this.epoch;
   }
 
-  /** Choreography finished naturally: flush deferred ops of the CURRENT epoch. */
+  /** Choreography finished naturally: flush deferred ops of the CURRENT epoch.
+   *  The `d.epoch === this.epoch` filter is defensive: `invalidateAll`/`cancel`
+   *  clear deferred first, so no public path currently leaves a stale op here —
+   *  kept as the guarantee if future paths defer across epochs (observed by
+   *  CONTOUR-08 Y14 review; belt-and-braces by design, not dead behaviour). */
   settle(): void {
     this.mode = 'idle';
     const ops = this.deferred;
