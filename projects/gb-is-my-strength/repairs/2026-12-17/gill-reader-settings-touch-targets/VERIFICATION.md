@@ -1,0 +1,71 @@
+# VERIFICATION — B′ remedy
+
+Product anchor: `main` = `e86fac109` (2026-12-17 15:24:26 +0300, #2577).
+`css/floating-cluster.css` unchanged since `b17c05666`, so all earlier measurements hold.
+
+## 1. Governance gates (real Product tree, patch applied)
+
+```bash
+cp /tmp/verify/optionB2.css css/floating-cluster.css      # or: git apply B-PRIME.patch
+node scripts/cache-bust.js --write                         # rewrites sw.js + src/lib/asset-version.js
+node scripts/css-layer-validator.js css/floating-cluster.css --single
+#   ℹ️  !important count: 523 / ceiling 524: OK
+#   ℹ️  Layered: 24014 chars (10.2%) / ratchet floor 10.1%: OK
+#   ✅ VALIDATION PASSED                       exit 0
+node scripts/css-layer-baselines-contract-test.js
+#   PASS css layer baselines contract test (15 groups, …)   exit 0
+node scripts/cache-bust.js
+#   ✅ Asset revisions are synchronized; repository was not modified.  exit 0
+```
+
+For contrast, the recorded repair on the same head: 528/524, layered 10.0%, validator FAIL,
+contract test exit 1 (step 6). Reproduction harnesses: `/tmp/cssci` (pristine vs repaired),
+`/tmp/optb2b` (B′ copies of `css/`, `data/`, `scripts/`).
+
+## 2. Browser geometry (real CSS, real component markup)
+
+Harness: `/tmp/verify/measure_one.mjs`, Playwright-core 1.64.1 + `@sparticuz/chromium` 153.0.8010.0.
+The package ships its own NSS libs in `bin/al2023.tar.br`; extracting that tarball and setting
+`LD_LIBRARY_PATH=/tmp/al2023/lib` was sufficient (no system packages, no network beyond npm).
+
+Markup mirrors `GillReaderSettingsSheet.astro`:
+`.toc-overlay.gill-settings-overlay.is-open` → `.toc-sheet.gill-settings-sheet` →
+`button.toc-sheet__handle`, `.font-track`, `.font-step--sm/--lg`, plus a second
+`.toc-overlay.is-open` for the part-TOC control. Raw runs: `/tmp/verify/measure.jsonl` (18),
+`/tmp/verify/measure_mid.jsonl` (delta).
+
+| CSS state | `.font-step--sm/--lg` | handle | `::before` | track h | part-TOC handle | A+/A− tap | page errors |
+|---|---|---|---|---|---|---|---|
+| pristine | 20.98×13 / 33.89×21 ❌ | 48×5 | none | 42 | 48×5 | 110 / 105 | 0 |
+| recorded repair | 44×44 / 44×44 ✅ | 48×28 | 40×4 block | 50 | 48×5 | 110 / 105 | 0 |
+| **B′** | **44×44 / 44×44** ✅ | **48×28** | **40×4 block** | 50 | **48×5** | 110 / 105 | 0 |
+
+Same at 320 / 390 / 430 and light / dark (18/18 runs, 0 page errors). The pristine defect
+reproduces in the same harness, and B′ reproduces the recorded repair's verified geometry by the
+new cascade route.
+
+Delta sweep (settings handle):
+
+| width | pristine | recorded repair | B′ |
+|---:|---|---|---|
+| 961 / 1100 / 1359 | 40×6 | 40×28 | 48×28 |
+| 1360 (`≥85em`) | hidden | hidden | hidden |
+
+## 3. What was not re-verified here
+
+- Focus-visible ring, Escape / outside-tap dismissal, focus return to `#mobSettingsBtn`, and the
+  font-scale value element `#gillFontScaleValue` were browser-verified for the **recorded** repair
+  (12 runs, `probe40`; body overflow and the «Готово» button in `probe41`). B′ changes only the
+  CSS cascade route and the handle width in 961–1359 px; it does not touch markup, JS, focus or
+  dismissal logic. A live re-run on a Product build is still the adoption gate.
+- No Product build was run (sandbox Node 22.22.3 < required 22.23.4; `dist/` absent), so
+  dist-dependent gates (`dist:css-parity`, `audit:premium-controls:dist`, `strangler:build`,
+  `page-ownership:dist`, `sw:dist:audit`) were not re-run for B′. They passed for the recorded
+  repair and B′ differs only in CSS text + asset revision.
+
+## 4. Sandbox artifacts
+
+`/tmp/verify/{pristine,origrepair,optionB2}.css`, `/tmp/verify/measure.jsonl`,
+`/tmp/verify/measure_mid.jsonl`, `/tmp/verify/measure_one.mjs`, `/tmp/verify/node_modules`,
+`/tmp/al2023/lib`, `/tmp/bprime-full.patch` (same content as `B-PRIME.patch`).
+Evidence stream: [`reverify/evidence/2026-12-17-gill-repair-css-layer-blocker.jsonl`](../../reverify/evidence/2026-12-17-gill-repair-css-layer-blocker.jsonl).
