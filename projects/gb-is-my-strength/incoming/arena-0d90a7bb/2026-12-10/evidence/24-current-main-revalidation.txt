@@ -81,11 +81,10 @@ The candidate still proposes its separate 10-anchor / 13-cluster scene behind
 `?atlas=svg` / the Atlas toggle; classic remains the default.
 
 Check-run snapshot for current head `3160388…` (25 total, latest read-back):
-  16 success · 6 in_progress · 3 skipped · 0 failure conclusions
+  18 success · 4 in_progress · 3 skipped · 0 failure conclusions
 Still running: `interactive-audit`, `Build and audit production-like candidate`,
-`a4-paper`, `pixel-diff`, `Browser contract`, and `production-like-contract`.
-The PR/API state was BLOCKED at read-back. Do not infer that no required review
-remains merely from the check-run snapshot. The PR description still says draft pending browser screenshot
+`a4-paper`, and `pixel-diff`. The PR/API state was BLOCKED at read-back. Do not
+infer that no required review remains merely from the check-run snapshot. The PR description still says draft pending browser screenshot
 verification against refs 04/06/09 and owner acceptance. Those visual/owner
 acceptance steps were not performed here.
 
