@@ -90,6 +90,21 @@ but the PR remains open and draft; its description still requires browser screen
 verification against refs 04/06/09 and owner acceptance. No owner/visual acceptance
 was performed here. GitHub mergeability and CI are technical signals only.
 
+Current artifact metadata and acceptance boundary:
+  owner comment: https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536#issuecomment-7817378673
+  run 50126126646: `home-browser-contract-50126126646`
+    artifact 17151830034 · 39,358,136 bytes · expires 2026-12-31T18:34:29Z
+  run 50126126646: `runtime-interactive-audit-50126126646-1`
+    artifact 17150638380 · 24,788,715 bytes · expires 2026-12-31T18:49:33Z
+  run 50126126669: `deploy-candidate-contract-50126126669`
+    artifact 17150479821 · 117,296,874 bytes · expires 2026-12-31T18:59:35Z
+GitHub's artifact API listed all three as unexpired at read-back. The owner comment
+describes desktop/mobile light/dark and landscape captures plus diagnostics; the A4
+PDF is explicitly a browser smoke artifact, not physical or page-by-page print
+acceptance. These files were not downloaded or visually inspected in this pass.
+The PR review list was empty and `reviewDecision` null at read-back; artifact
+availability and CI pass do not constitute owner visual acceptance.
+
 Superseded check snapshot — do not report as current:
   previous head 90c1e973141b3f0af9ebe491de1d0e012ef67e52
   previous base b17c05666f3c4479781d4f6b7f8e73eab228b5f7

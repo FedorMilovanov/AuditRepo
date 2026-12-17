@@ -45,8 +45,10 @@ production-like job's `Genealogy source and data contracts`, `Genealogy full bro
 release gate`, and `Genealogy reduced-motion release gate` steps also passed. This
 improves technical confidence, but the PR description still calls for browser
 screenshot verification against refs 04/06/09 and owner acceptance. The PR is still
-a draft; GitHub's `CLEAN` state and passing CI are not owner acceptance. No visual/
-owner acceptance was performed in this audit.
+a draft; GitHub's `CLEAN` state and passing CI are not owner acceptance. The
+owner's latest PR comment lists CI screenshot/diagnostic artifacts for review, but
+this audit did not download or inspect them and found no acceptance verdict. No
+visual/owner acceptance is claimed here.
 
 The previous head `90c1e973…` had two failed checks (the reduced-motion release
 gate and `Require proven candidate outcome` in Candidate Merge Gate), but that

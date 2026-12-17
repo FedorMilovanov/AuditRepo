@@ -66,5 +66,5 @@ Reproduction is deterministic: the harness reads only `data/genealogy/v2/publish
 
 Audited intake anchor: `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`
 Intake live snapshot (historical): GitHub Pages deployment `850a1ca4` (`2026-12-10T11:24:47Z`), route `https://gospod-bog.ru/rodosloviye/`
-Current-main revalidation: see WAVE16 / `evidence/24-current-main-revalidation.txt` (`e86fac1`; latest successful Pages deployment #8632390485 is on that same SHA; G09 PR #2536 remains a separate draft candidate whose current technical checks pass but browser screenshot/owner acceptance remain pending; W13 is integrated).
+Current-main revalidation: see WAVE16 / `evidence/24-current-main-revalidation.txt` (`e86fac1`; latest successful Pages deployment #8632390485 is on that same SHA; G09 PR #2536 has completed technical checks and listed screenshot artifacts, but remains draft awaiting visual/owner acceptance; W13 is integrated).
 Artifact identity: `evidence/01..06` generated 2026-12-10 from the intake anchor; `artifacts/` scripts are the generators.
