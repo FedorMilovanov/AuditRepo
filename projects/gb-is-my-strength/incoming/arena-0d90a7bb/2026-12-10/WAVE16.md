@@ -50,6 +50,14 @@ owner's latest PR comment lists CI screenshot/diagnostic artifacts for review, b
 this audit did not download or inspect them and found no acceptance verdict. No
 visual/owner acceptance is claimed here.
 
+A newer independent A03/RISMER report on this exact head (PR comment
+[#7818916430](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536#issuecomment-7818916430))
+flags L0 label readability at 1024×768 and REF09 L1 readability at 844×390, and
+reports shared-control overlap / print leakage still present. Evidence24 records
+its measurements alongside source-level checks I independently read on head 316.
+I did not reproduce the numeric browser measurements or inspect the images; treat
+them as reviewer-reported visual findings, not an owner verdict.
+
 The previous head `90c1e973…` had two failed checks (the reduced-motion release
 gate and `Require proven candidate outcome` in Candidate Merge Gate), but that
 check set is **superseded** by the current head and must not be reported as the

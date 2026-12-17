@@ -105,6 +105,59 @@ acceptance. These files were not downloaded or visually inspected in this pass.
 The PR review list was empty and `reviewDecision` null at read-back; artifact
 availability and CI pass do not constitute owner visual acceptance.
 
+INDEPENDENT EXACT-HEAD VISUAL REPORT — A03/RISMER, NOT OWNER ACCEPTANCE
+-----------------------------------------------------------------------
+Source: PR #2536 comment
+https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536#issuecomment-7818916430
+Comment date: 2026-12-17T19:56:04Z · candidate head: `3160388aa2968dfa5eb05b6f6d980019f69a17c6`
+The reviewer labels this pass 12 and compares the current head with the previous
+`90c1e9731` composition. The reported measurements/findings are attributed to that
+reviewer; AuditRepo did not run the browser comparison or inspect the cited image
+files in `audit/evidence/a03-candidate-2536-2026-12-11/v12-3160388aa/`.
+
+Reported L0 readability delta at 1024×768:
+  previous `90c1e9731`: scene scale 1.06; anchor card 303.2×61.5 px;
+    rendered name 36×18 px
+  current `3160388aa`: scene scale 0.4151; anchor card 88×27.4 px;
+    rendered name 16×8 px; fan leaves 28/28 under 36 px
+The reviewer attributes this to the 960→1200 px rail-open threshold: at 1024×768,
+the L0 uses a desktop fit of the full scene rather than a more readable compact
+composition.
+
+Reported short-landscape REF09 L1 at 844×390:
+  current scene scale 0.28; card 52.1×23.5 px; rendered name 14×5 px
+  portrait reference 390×844: scale 0.9133; card 157.1×73.1 px;
+    rendered name 48×17 px
+The reviewer reports that landscape L1 is a reduced copy rather than a readable
+composition. Also reported unchanged: `#gbFloatingControls` 44×90 at (328.5,22)
+overlaps `.mcp-top` by 1,364 px² and `.mcp-search` by 1,012 px², and two floating
+controls remain in print output. These numeric overlap/print results were not
+independently reproduced here.
+
+Independent read-only source confirmation on exact Product PR head `3160388…` via
+GitHub Contents API (blob IDs shown):
+  `src/components/genealogy/SpatialAtlasView.tsx`
+    blob 32aa976aedcaebab51b7a6c9a9d7d20761e16ae7
+    lines 236–240: rails initialize open only at window width >= 1200 and height >= 520;
+    lines 273–276: close below those thresholds
+    lines 285–290: `stageMode` is portrait if stage width < 680, landscape if height < 480,
+      otherwise desktop
+    lines 348–357: L0 camera fit uses `stageMode`; L1 uses portrait only for compact
+      Abraham/tribes scenes and otherwise the generic `fit` mode
+  `src/components/genealogy/SpatialAtlasView.css`
+    blob 40aa6e2d576686b7f982ee5ca894f0a3b91b4ceb
+    line 501: rail drawer media breakpoint `max-width: 1199px` / `max-height: 519px`
+  `scripts/genealogy-browser-contract.mjs`
+    blob 6e1388bad72de1c62c4b90c41248c1c829aef4b9
+    lines 1886–1891: collision-pair loop skips when exactly one control class is `mcp-*`;
+      therefore the contract does not assert `.mcp-*` × non-MCP overlaps such as the
+      reported `.mcp-*` / `#gbFloatingControls` pair
+This static source read confirms the breakpoint/fit and contract-scope mechanics; it
+does not confirm the reported rendered sizes or overlap geometry. The CI `Browser
+contract`/`interactive-audit` pass coexists with this narrower source exclusion and
+is not proof of the owner’s visual acceptance. The PR remains OPEN/DRAFT and no
+submitted PR review or owner visual verdict was present in the checked state.
+
 Superseded check snapshot — do not report as current:
   previous head 90c1e973141b3f0af9ebe491de1d0e012ef67e52
   previous base b17c05666f3c4479781d4f6b7f8e73eab228b5f7
@@ -189,8 +242,10 @@ PROVENANCE AND SCOPE LIMIT
 Three independent states remain:
   1. classic/default genealogy remains Product `main`'s default and is present in
      the same-SHA latest successful deployment record;
-  2. G09 is an open draft candidate on PR #2536, separate from `main`, with current
-     head checks still running and no browser/owner acceptance recorded here;
+  2. G09 is an open draft candidate on PR #2536, separate from `main`; its current
+     head has 23 successful / 3 skipped checks, while A03's independent report
+     flags exact-head readability/overlap concerns and owner acceptance remains
+     unrecorded here;
   3. selected ASTRO W13 Avraam is integrated through #2570 and included in the
      latest successful Pages deployment, while route attribution conflicts and
      W13-specific contract/sink coverage remain open.
