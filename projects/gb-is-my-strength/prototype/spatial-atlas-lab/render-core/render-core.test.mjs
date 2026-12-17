@@ -230,6 +230,10 @@ for (const nonReviewedId of ['mix', 'undef', 'future']) {
 assert.equal(synthRanked.dis, undefined, 'Disabled node excluded');
 assert.equal(synthRanked.noact, undefined, 'Actionless node excluded');
 
+const failClosedSvg = renderFullSvgDocument(synthGeneScene, getSceneThemeTokens('light'));
+assert.equal(failClosedSvg.includes('>mixed</text>'), true, 'Mixed status pill renders as mixed (not pending)');
+assert.equal(failClosedSvg.includes('>unconfirmed</text>'), true, 'Unknown future-state pill renders as unconfirmed (not pending)');
+
 // 8. Cartography SA PFLP & Coordinate-Space Camera Helpers (MAX ATLAS toolkit)
 const { createRequire } = await import('node:module');
 const requireCjs = createRequire(import.meta.url);
