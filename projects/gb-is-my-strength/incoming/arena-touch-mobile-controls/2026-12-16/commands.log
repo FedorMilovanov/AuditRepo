@@ -202,3 +202,9 @@ LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bi
 cp /tmp/touch-evidence-probe26.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe26.json
 cp /tmp/arena-browser/probe26.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe26.mjs
 # PASS: six end-of-article mobile links (Part I next, II/III both ways, V previous) navigate; none detected on Part IV. Opening #menuBtn exposes adjacent destinations on all five parts; all eight in-range menu taps arrive at the expected route; errors=[] throughout. This mitigates impact; does not repair/validate swipe behavior.
+
+# Check gesture containment while the Nagornaya mobile chapter menu is open on Part II.
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe27.mjs > /tmp/touch-evidence-probe27.json
+cp /tmp/touch-evidence-probe27.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe27.json
+cp /tmp/arena-browser/probe27.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe27.mjs
+# PASS: left/right swipe on a menu chapter link leave menu open and URL unchanged; vertical drag also leaves it open/URL unchanged, with no scroll because scrollHeight=clientHeight=844; no peek or JS errors.

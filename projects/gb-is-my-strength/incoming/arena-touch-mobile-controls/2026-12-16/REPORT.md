@@ -192,6 +192,7 @@
 | Quiz on Hermenevtika | pass: real tap opens four options | [touch-results.json](evidence/touch-results.json), [screenshot](evidence/quiz-inline-herm.png) |
 | Gill horizontal table/shelf | pass: actual overflowing table and shelf scroll horizontally; URL does not navigate | [probe6.json](evidence/probe6.json) |
 | Nagornaya non-gesture navigation | pass: mobile menu taps navigate through all eight available adjacent directions; six directions also have working end-of-article links | [probe25.json](evidence/probe25.json), [probe26.json](evidence/probe26.json) |
+| Nagornaya open-menu gesture containment | pass: horizontal swipes over a chapter link in the open mobile menu do not navigate or close the menu; vertical swipe leaves page/menu at rest because menu content exactly fits viewport height | [probe27.json](evidence/probe27.json), [harness](harness/probe27.mjs) |
 | Article image-viewer swipe containment | pass: left/right touch swipes over the open image leave the modal open and the underlying Gill I URL unchanged; no page errors | [probe23.json](evidence/probe23.json), [harness](harness/probe23.mjs) |
 | Atlas photo-modal close-control swipe | observed: left swipe from close button advances to next photo just like image-origin swipe; contract not established, so not a defect claim | [probe24.json](evidence/probe24.json), [harness](harness/probe24.mjs) |
 | Viewport | pass: sampled routes include viewport meta; portrait `innerWidth=390`, document scroll width 390; no viewport-width overflow detected | `probe3` result retained in session notes; initial raw output was not persisted as an evidence file. This is a scope limitation, not a failure claim. |
@@ -307,7 +308,7 @@ These checks resolve the remaining exploratory items without adding new defect c
 - `REPORT.md` — findings and claim boundaries;
 - `commands.log` — reproduction and evidence-copy commands;
 - `evidence/` — JSON/browser output and selected screenshots;
-- `harness/` — touch harness, probes 1–26 and focused retest.
+- `harness/` — touch harness, probes 1–27 and focused retest.
 
 [swipe-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/js/floating-cluster-controller.js#L3262-L3273
 [library-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/js/reader-library-presenter.js#L350-L362
