@@ -174,3 +174,9 @@ LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bi
 cp /tmp/touch-evidence-probe22.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe22.json
 cp /tmp/arena-browser/probe22.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe22.mjs
 # PASS: all six routes hide only the top bar, leave bottom at y=772, paragraph touch does not restore top bar, scroll-up returns it; valid paragraph hit points; errors=[] throughout. See REPORT.md; candidate classification unchanged.
+
+# Verify an open article image viewer contains horizontal gestures instead of triggering the underlying Gill-series swipe navigation.
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe23.mjs > /tmp/touch-evidence-probe23.json
+cp /tmp/touch-evidence-probe23.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe23.json
+cp /tmp/arena-browser/probe23.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe23.mjs
+# PASS: after open viewer image loads; left and right image swipes both leave viewer open, preserve Gill I URL and available neighbor targets; errors=[] in both runs.
