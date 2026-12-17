@@ -1,16 +1,38 @@
 CURRENT PRODUCT-STATE REVALIDATION
 ==================================
-Scope: read-only recheck of the deployed genealogy runtime and the new Atlas candidates.
-No Product files were changed.
+Checked 2026-12-17 UTC. Read-only source/status recheck. No Product files were
+changed. The current Product `main` SHA and the latest successful Pages SHA are
+different; keep both explicit.
 
-CURRENT PRODUCT MAIN / DEPLOYMENT
----------------------------------
-Repository: FedorMilovanov/gb-is-my-strength
-main:       03a4b617443b7155a2bcfd2f10e662333e7631b2
-Pages deployment 8559425271: same SHA, status success
+PRODUCT MAIN VS. LATEST PAGES DEPLOYMENT
+---------------------------------------
+Product: FedorMilovanov/gb-is-my-strength
+main:    e86fac109c7d6888d60c0e4c47925e387daf42ca
+         fix(release): verify live service worker generation before promotion (#2577)
+
+Latest GitHub Pages deployment record observed:
+  deployment 8627893792 · github-pages · success
+  SHA b17c05666f3c4479781d4f6b7f8e73eab228b5f7 · created 2026-12-17 09:41:50Z
+  environment URL https://gospod-bog.ru/
+
+The `e86fac1` merge of PR #2577 is later (12:24 UTC); no Pages deployment for
+that SHA was present in the deployment records checked. The complete `b17c056..e86fac1`
+source diff is limited to:
+  .github/workflows/deploy.yml
+  scripts/reader-library-premium-browser-contract.cjs
+  scripts/release-pipeline-contract-test.mjs
+  scripts/sw-release-generation-preflight.mjs
+It does not change the classic genealogy source/data or the W13 map files. Thus
+the latest successful deployment includes the earlier integrated W13 route, but
+it is not a deployment of current `main@e86fac1`. No live-browser visit to either
+map route was performed in this pass.
+
+CLASSIC / DEFAULT GENEALOGY — ANCHOR COMPARISON
+----------------------------------------------
 Original audit anchor: 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5
+Current source:        e86fac109c7d6888d60c0e4c47925e387daf42ca
 
-Anchor -> current-main blob identity (same blob at both ends):
+Same blob at anchor and current main:
   src/components/genealogy/GenealogyTree.tsx       11917bcdc4ef62d1ef6cef5e95f163a84b1ce84f
   src/components/genealogy/GenealogyTree.css       03c167a6bbb54fbc31d42b60b813539d17ef2f73
   src/components/genealogy/semanticGraph.ts        e43ef415ea536c95a667e6d34710e37ca056b1cd
@@ -19,54 +41,99 @@ Anchor -> current-main blob identity (same blob at both ends):
   src/pages/rodosloviye/index.astro                f62a2af15cab271be514b715fd557596b6414a4b
   data/genealogy/v2/publishable/relations.json     a7a9ba0b9790b679508275c541bc1c95c7fb0fb9
 
-`publishable/persons.json` differs by one editorial field only: significance for
-`rhesa--luk-3-27` / Риса (Лк). Counts are unchanged: 154 persons, 181 relations
-(170 parent, 10 spouse, 1 legal-parent); the runtime replay remains 154 nodes,
-170 drawn parent edges, 75 golden-path nodes, and five classic overview anchors.
+Only `data/genealogy/v2/publishable/persons.json` and `meta.json` differ from the
+anchor within the checked classic source/data area. The person-level change is an
+editorial `significance` string for `rhesa--luk-3-27` / Риса (Лк). The current
+certified corpus remains 154 persons / 181 relations (170 parent, 10 spouse,
+1 legal-parent); projection replay: 154 nodes, 170 drawn parent edges, 75 golden
+path nodes, five classic overview anchors.
 
-RE-RUNS ON CURRENT MAIN
------------------------
-Product root: /tmp/gb-current at the SHA above. Dependency: @dagrejs/dagre@3.1.5
-installed under /tmp/audit-deps, outside AuditRepo.
+RE-RUNS ON PRODUCT main@e86fac1
+--------------------------------
+Scratch checkout: `/tmp/gb-live`, exact SHA `e86fac109c7d6888d60c0e4c47925e387daf42ca`
+Dependency: `@dagrejs/dagre@3.1.5` in `/tmp/audit-deps`, outside AuditRepo.
 
-  GB_SOURCE=/tmp/gb-current GB_DEPS=/tmp/audit-deps node artifacts/scene-layout/badge-budget.mjs
-  GB_SOURCE=/tmp/gb-current GB_DEPS=/tmp/audit-deps node artifacts/scene-layout/projection-replay.mjs /tmp/gb-current /tmp
-  GB_SOURCE=/tmp/gb-current node --test artifacts/scene-layout/scene-layout.test.mjs
+  GB_SOURCE=/tmp/gb-live GB_DEPS=/tmp/audit-deps \
+    node projects/gb-is-my-strength/incoming/arena-0d90a7bb/2026-12-10/artifacts/scene-layout/badge-budget.mjs /tmp/gb-live
+  GB_SOURCE=/tmp/gb-live GB_DEPS=/tmp/audit-deps \
+    node projects/gb-is-my-strength/incoming/arena-0d90a7bb/2026-12-10/artifacts/scene-layout/projection-replay.mjs /tmp/gb-live /tmp/e86-projection
+  GB_SOURCE=/tmp/gb-live GB_DEPS=/tmp/audit-deps \
+    node --test projects/gb-is-my-strength/incoming/arena-0d90a7bb/2026-12-10/artifacts/scene-layout/scene-layout.test.mjs
 
 Results:
-  badge budget: byte-identical to evidence/23 after replacing only the source-root
-    string `/tmp/gb-current` with `/tmp/gb850` (diff exit 0)
-  projection replay: evidence/21 was regenerated with the explicit WAVE15
-    retraction (numeric replay unchanged); current main matches it after the same
-    path normalization (diff exit 0)
-  scene-layout.test.mjs: 30 pass / 0 fail
+  badge budget: matches `evidence/23-badge-budget.txt` after replacing only the
+    checkout-root string `/tmp/gb-live` with the evidence root `/tmp/gb850`.
+  projection replay and `21-projection-curve.json`: match evidence/21 after the
+    same source-root normalization and deletion of the two generated-output footer
+    lines (`wrote evidence/...`). Numeric replay is unchanged.
+  scene-layout tests: 30 pass / 0 fail.
 
-Therefore the Wave 15 floor/thresholds remain reproducible on current main for the
-classic/default genealogy renderer. This is source + certified-data evidence, not a
-new browser screenshot of the live first frame.
+Therefore WAVE15's floor/thresholds remain reproducible for classic/default
+Genealogy on current Product `main`. This is source/data replay, not a fresh
+browser screenshot of the actual live first frame.
 
-NEW TRACKS — STATUS AS QUERIED
-------------------------------
-Product PR #2536, G09 spatial-atlas candidate:
-  OPEN, head 8d09404dd0119806e7b0df6c3c035716f684048a, behind main.
-  SpatialAtlasView.tsx is absent from current main. PR description says the new
-  10-anchor / 13-cluster SVG view is opt-in (`?atlas=svg` / `❖ Атлас`); classic is
-  still the deployed default. Its visual/owner acceptance remains separate.
+G09 SPATIAL ATLAS CANDIDATE — PRODUCT PR #2536
+---------------------------------------------
+Product PR #2536: OPEN, behind current `main`.
+  head 8d09404dd0119806e7b0df6c3c035716f684048a
+  base 517289d1ab1d12e783ab130841e7040060617c50
+  current PR description: draft candidate pending browser screenshot verification
+  and owner acceptance; 10-anchor / 13-cluster spatial scene behind `?atlas=svg`.
 
-ASTRO Avraam W13:
-  Product PR #2557 OPEN at 488b13aeaffb94bdbd0b94160ba605591a80de35; the stated
-  canonical integration successor is Product PR #2570, now OPEN at
-  d004be6318d8cfe7d9290226d3c01f741430432c, based on current main 03a4b617.
-  Current main has the Avraam route but not the W13 hashed engine bundle.
-  Since prior head 7ba33bc5, two commits hardened tests only: resolve W13's exact
-  versioned route/engine assets from its integrity registry, require interception
-  of the intended faulted asset, and verify the inline bootstrap route URL plus
-  static-projection photo count. The map design files were not in those two commits.
-  #2570 remains BLOCKED; CI restarted for d004be6. At this query `guard` had failed,
-  one witness had passed, and most other checks were queued with several in progress.
-  No complete new-head CI verdict yet. Guard logs were unavailable, so no failure
-  cause is asserted.
+Check-runs on the candidate head: 23 success, 3 skipped. This does not equal
+owner visual acceptance. `src/components/genealogy/SpatialAtlasView.tsx` is absent
+from current Product `main`; WAVE15 classic measurements do not describe #2536.
 
-The 1440 px and 390 px W13 candidate captures were opened from AuditRepo PR #759,
-head 32005e310b2079ff372100c889a41a1e9b750af2. They are candidate screenshots,
-not production evidence and not genealogy-scene evidence.
+AuditRepo `main@283b1e9677ed71ae7050fe2184edb198aa31d24b` separately contains `projects/gb-is-my-strength/prototype/spatial-atlas-lab/`.
+Its own `verify-report.json` says `ok: true` under Chromium 153, with desktop
+Genealogy, desktop Cartography, and mobile/deep-link checks and no reported console,
+page, or failed-request errors. Its README identifies a separate Product anchor
+(`43fc2d9…`, audited from `850a1ca…`). This is a standalone AuditRepo lab, not
+Product runtime, not PR #2536, and not production/owner acceptance evidence.
+
+ASTRO W13 AVRAAM MAP — SEPARATE MAPS ROUTE
+-----------------------------------------
+Product PR #2570: MERGED 2026-12-15.
+  candidate head 3af87ddb60026d361c4bca0a11a2fcca09e1b616
+  merge commit 7de3dfafc06a7b47a8902dd52b565997db2fbcff
+  check-runs on merged head: 51 success, 4 skipped.
+Product PR #2557: CLOSED, not merged; it is not the source of the current release.
+Current main's latest release-pipeline change is PR #2577, merged as `e86fac1`.
+
+The current edition registry `docs/atlas/avraam-edition.json` selects `W13`.
+`src/pages/karty/avraam/index.astro` imports
+`src/components/karty/avraam/AvraamMap.astro`; that component carries
+`data-atlas-edition="W13"`. The versioned route and engine are in current main and
+in the latest successful Pages SHA `b17c056` (the `b17c056..e86fac1` diff contains
+no W13 changes).
+
+W13 integrity inventory and route:
+  integrity.json entries: 33; verified SHA-256 matches: 33 / 33
+  route asset: route-1d0708dfd4909c48.json
+  route SHA-256: 1d0708dfd4909c484d614896eaa6af0e335319ebafcc3edf3362190b6903c18e
+  engine asset: 66c6ad36a9d15d33-map-engine.js
+  engine SHA-256: 66c6ad36a9d15d338217880b73a085e981f66bc50d88b9984a6b795b90eb7024
+  photo records: 38 total; 36 Commons + 2 other external URLs
+  pinned Commons registry: 94 entries; exact filename matches for route Commons
+    photos: 0 / 36; decoded `src` and `thumb` filenames match for all 36
+
+The zero exact-filename overlap is a registry coverage gap, not proof of missing or
+unlicensed photos. Three internal route metadata contradictions remain:
+  places[16].photos[0]: alt says Benno Rothenberg / NLI CC BY 4.0;
+    credit says Wikimedia Commons / CC BY-SA.
+  places[16].photos[1]: alt says Benno Rothenberg / NLI CC BY 4.0;
+    credit says Wikimedia Commons / PD / LOC Matson Collection heritage.
+  places[18].photos[1]: alt says Little Savage / public domain;
+    credit says Wikimedia Commons / CC BY-SA / BiblePlaces Negev heritage.
+These are conflicts between fields in the selected route, not findings about the
+canonical licenses. No source, credit, or generated W13 asset was edited.
+
+PROVENANCE / SCOPE LIMIT
+------------------------
+The Product deployment record establishes a successful Pages release at `b17c056`
+that contains the already-merged W13 route. The source check establishes current
+`main@e86fac1`; it does not establish that e86 itself has deployed. No live-browser
+route visit or live image/license verification was made. Keep the three tracks
+separate: classic/default genealogy in main; G09 candidate #2536 not in main; and
+the selected ASTRO W13 Avraam map integrated through #2570 and present in the latest
+successful Pages deployment.

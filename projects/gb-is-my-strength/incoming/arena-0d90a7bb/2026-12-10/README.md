@@ -57,8 +57,8 @@
 | `WAVE15.md` | Fifteenth wave: visible count is a step function of canvas HEIGHT with a floor of three — retracts the wave-13 reading that «3 из 154» pins the zoom, and shows the three badge NAMES discriminate the remaining cases |
 | `evidence/22-patch-experiment.txt` | The patches verbatim, pristine/P1/P2/P1+P2 across canvases and zooms, and the 5-vs-27 composition gap |
 | `evidence/23-badge-budget.txt` | Executed projection: height thresholds, the floor at three, width sweep, CSS budget, and the name-based discriminator |
-| `WAVE16.md` | Revalidation against current Product `main`; separates deployed classic genealogy from the open spatial-atlas and ASTRO Avraam W13 candidates |
-| `evidence/24-current-main-revalidation.txt` | Current-main blob identities and reruns; live deployment and current candidate-PR state, with scope boundaries |
+| `WAVE16.md` | Current-state revalidation; separates classic/default genealogy, open G09 PR #2536, integrated/deployed ASTRO W13 Avraam, and an AuditRepo-only lab |
+| `evidence/24-current-main-revalidation.txt` | Current-main blob identities and reruns; separate Pages deployment record, candidate-PR state, and W13 asset/metadata recheck |
 
 Reproduction is deterministic: the harness reads only `data/genealogy/v2/publishable/{persons,relations}.json` at the anchor above and re-implements the shipped `layout.ts` parameters. See `artifacts/README.md`.
 
@@ -66,5 +66,5 @@ Reproduction is deterministic: the harness reads only `data/genealogy/v2/publish
 
 Audited intake anchor: `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`
 Intake live snapshot (historical): GitHub Pages deployment `850a1ca4` (`2026-12-10T11:24:47Z`), route `https://gospod-bog.ru/rodosloviye/`
-Current-main revalidation: see WAVE16 / `evidence/24-current-main-revalidation.txt` (`03a4b617`, Pages deployment status success).
+Current-main revalidation: see WAVE16 / `evidence/24-current-main-revalidation.txt` (`e86fac1`; latest successful Pages deployment `8627893792` is on `b17c056`, which already contains the merged W13 route).
 Artifact identity: `evidence/01..06` generated 2026-12-10 from the intake anchor; `artifacts/` scripts are the generators.
