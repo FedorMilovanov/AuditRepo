@@ -203,15 +203,41 @@ Cascade check for the settings-sheet handle (static, by selector):
 | new settings rule | (0,3,0) | `components` | **yes** — only match below 85em |
 | `:5005` `display:none` in `@media (min-width:85em)` | (0,3,0) | unlayered | yes, but desktop only → handle hidden ≥1360px, as today |
 
-**Still required before adoption:** browser re-verification of the *geometry* (44×44 font steps,
-48×28 handle, 40×4 pill, part-TOC handle unchanged, Light/dark, 320/390/430). The recorded
-`!important` repair was browser-verified; B′ reaches the same computed values by a different
-cascade route and must be re-measured, not assumed. One deliberate behaviour delta to check:
-between 961 px and 1359 px the settings-sheet handle is now the 28px box (previously the 4 px
-base pill, because the `≤960px` rule did not apply there).
+### 6.1 Browser geometry re-check (done)
 
-** sandbox note:** the browser re-check could not be run in this sandbox — the packaged
-`@sparticuz/chromium` needs system NSS libraries (`libnspr4.so`) that are absent and cannot be
-fetched (only `github.com`/`registry.npmjs.org`/PyPI are reachable). The governance measurements
-above are pure Node and fully reproduced.
+The packaged `@sparticuz/chromium` needs system NSS libraries; they ship **inside the package**
+(`bin/al2023.tar.br`), so extracting that tarball and pointing `LD_LIBRARY_PATH` at `al2023/lib`
+was enough — no system packages, no network beyond npm. Measurements run the **real**
+`css/floating-cluster.css` against the real component markup (`GillReaderSettingsSheet.astro`
+structure: `.toc-overlay.gill-settings-overlay.is-open` → `.toc-sheet.gill-settings-sheet` →
+`button.toc-sheet__handle`, `.font-track`, `.font-step--sm/--lg`), 3 viewports × 2 themes × 3
+CSS states = 18 runs, plus a 961–1360 px delta sweep.
+
+| CSS state | `.font-step--sm/--lg` | handle | `::before` | track h | part-TOC handle | A+/A− tap | page errors |
+|---|---|---|---|---|---|---|---|
+| pristine `main` | **20.98×13 / 33.89×21** ❌ | 48×5 | none | 42 | 48×5 | 110 / 105 ✅ | 0 |
+| recorded `63d531b` | 44×44 / 44×44 ✅ | 48×28 | 40×4 block | 50 | 48×5 | 110 / 105 ✅ | 0 |
+| **B′** | **44×44 / 44×44** ✅ | **48×28** | **40×4 block** | 50 | **48×5** | 110 / 105 ✅ | 0 |
+
+Identical for every width 320/390/430 and both themes; part-TOC handle and the tap-driven
+`A−/A+` behaviour are unchanged from the recorded repair. B′ therefore reproduces the verified
+geometry by the new cascade route, and the pristine defect is reproduced in the same harness
+(20.98×13 and 33.89×21 are the recorded sub-minimum values).
+
+Delta sweep 961–1360 px (settings handle):
+
+| width | pristine | recorded repair | B′ |
+|---:|---|---|---|
+| 961 / 1100 / 1359 | 40×6 | 40×28 | **48×28** |
+| 1360 (`≥85em`) | hidden (`display:none`) | hidden | hidden |
+
+The only behavioural difference between B′ and the recorded repair is the handle **width in
+961–1359 px: 48 px vs 40 px** — the recorded repair inherited the 40 px base width there because
+its `width` was never overridden outside the `≤960px` pill; B′ declares 48 px so the value is
+constant below 1360 px. At ≤960 px both are 48 px (the pill); ≥1360 px both are hidden by
+`:5005`. Height, `::before`, opacity, part-TOC handle and taps match at every width. This is a
+cosmetic difference on the pill element, not a target-size regression (both ≥24 px tall).
+
+Raw runs: `/tmp/verify/measure.jsonl` (18) and `/tmp/verify/measure_mid.jsonl` (delta sweep) in
+the sandbox; harness `/tmp/verify/measure_one.mjs`.
 
