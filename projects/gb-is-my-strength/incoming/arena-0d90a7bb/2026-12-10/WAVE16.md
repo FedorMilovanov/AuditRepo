@@ -32,25 +32,28 @@ Product PR [#2536](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536
 is still **open and draft**. Its current head is
 `3160388aa2968dfa5eb05b6f6d980019f69a17c6`, based on current Product `main`
 `e86fac109c7d6888d60c0e4c47925e387daf42ca` (21 commits ahead, 0 behind in the
-GitHub compare at read-back). GitHub reports the PR mergeable but `BLOCKED`; the
-candidate remains outside `main`, and `SpatialAtlasView.tsx` is absent from current
-Product `main`. It remains the distinct 10-anchor / 13-cluster G09 scene behind
-`?atlas=svg` / the Atlas toggle; classic/default remains the Product default.
+GitHub compare at read-back). GitHub reports `mergeable=true` and
+`mergeable_state=CLEAN`; the PR remains open and draft, outside `main`, and
+`SpatialAtlasView.tsx` is absent from current Product `main`. It remains the distinct
+10-anchor / 13-cluster G09 scene behind `?atlas=svg` / the Atlas toggle;
+classic/default remains the Product default.
 
-The latest head's 25 check-runs were **21 successful, 1 in progress, and 3
-skipped** (no failed conclusion in that snapshot). The only running check was
-`Build and audit production-like candidate`; its `Genealogy full browser release
-gate` step had passed while `Genealogy reduced-motion release gate` was still in
-progress. This is not a completed acceptance run. The PR description still calls for browser screenshots
-against refs 04/06/09 and owner acceptance. No such visual/owner acceptance was
-performed in this audit; passing checks cannot substitute for it.
+The current head's 26 check-runs are **23 successful and 3 skipped**, with no
+pending or failed conclusions. `Build and audit production-like candidate`,
+`Candidate Merge Gate`, `Browser contract`, and `interactive-audit` passed; the
+production-like job's `Genealogy source and data contracts`, `Genealogy full browser
+release gate`, and `Genealogy reduced-motion release gate` steps also passed. This
+improves technical confidence, but the PR description still calls for browser
+screenshot verification against refs 04/06/09 and owner acceptance. The PR is still
+a draft; GitHub's `CLEAN` state and passing CI are not owner acceptance. No visual/
+owner acceptance was performed in this audit.
 
 The previous head `90c1e973…` had two failed checks (the reduced-motion release
 gate and `Require proven candidate outcome` in Candidate Merge Gate), but that
 check set is **superseded** by the current head and must not be reported as the
 current result. The old Actions log could not be retrieved (HTTP `EOF`); GitHub job
-metadata identified the failed steps. The new head includes later candidate work
-and a merge of current `main`; its final checks were still pending at read-back.
+metadata identified the failed steps. The corresponding release gate and merge
+gate now pass on the current head.
 
 AuditRepo's standalone [`prototype/spatial-atlas-lab/`](../../../prototype/spatial-atlas-lab/)
 remains a separate comparison artifact. Its own prior Chromium 153 report says
