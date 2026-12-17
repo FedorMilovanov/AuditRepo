@@ -285,8 +285,10 @@ gear icon; untouched here) and `strangler:smoke` in non-production-like mode
 > `source-authority-contract.yml`): `css/floating-cluster.css` carries **523 `!important` against
 > a hard ceiling of 524** (1 headroom), and the repair adds 5 literal occurrences (3 declarations
 > + 2 inside the explanatory comment, which the validator counts), while also dropping layered
-> coverage 10.1% → 10.0% below the ratchet floor. Options A/B/C and the exact reproduction are in
-> [`2026-12-17-gill-repair-css-layer-blocker.md`](2026-12-17-gill-repair-css-layer-blocker.md).
+> coverage 10.1% → 10.0% below the ratchet floor. Options A/B/C, a **measured governance-clean
+> candidate B′** (net-zero `!important` 523 → 523, layered 10.1% → 10.2%, validator and contract
+> test both PASS) and the exact reproduction are in
+> [`2026-12-17-gill-repair-css-layer-blocker.md`](2026-12-17-gill-repair-css-layer-blocker.md) §6.
 > The defect itself is unchanged and OPEN; only the repair's integrability is blocked.
 
 **Owner directive (2026-12-16):** this repair is handed to MAX GB through this existing PR.

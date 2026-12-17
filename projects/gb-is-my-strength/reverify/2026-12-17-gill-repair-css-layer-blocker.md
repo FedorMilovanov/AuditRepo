@@ -2,7 +2,10 @@
 
 **Date:** 2026-12-17 (sandbox clock)
 **Product anchor:** `b17c05666f3c4479781d4f6b7f8e63eab228b5f7` (`main`, 2026-12-17 12:16:41 +0300,
-`fix(css): enforce governed priority ceilings for every layer root (#2574)`)
+`fix(css): enforce governed priority ceilings for every layer root (#2574)`).
+`main` has since advanced to `e86fac109` (2026-12-17 15:24:26 +0300, #2577); **no commit in
+`b17c05666..e86fac109` touches `css/floating-cluster.css`**, so every measurement below is
+unchanged (re-checked: 523/524, 10.1%).
 **Subject:** the recorded Gill repair diff
 [`2026-12-16-mobile-touch-target-and-speed-rail-audit.md`](2026-12-16-mobile-touch-target-and-speed-rail-audit.md)
 (head `63d531bd2358c870877c498593b2cb0bd0dd1d30`, base `7d98a58c…`) **cannot be integrated on
@@ -139,3 +142,76 @@ grep -n "CSS layer baselines contract" -A2 .github/workflows/source-authority-co
 ```
 
 Evidence stream: `reverify/evidence/2026-12-17-gill-repair-css-layer-blocker.jsonl`.
+
+---
+
+## 6. Measured remedy candidate B′ — governance-clean, no ceiling/floor edit
+
+Option B above is realizable without touching the ceiling **or** the floor. The trick is to also
+scope the *base* handle rule away from the settings sheet (the file already uses exactly that
+pattern at `:1540`), so nothing unlayered competes with the new settings-sheet rule; the new rule
+then lives inside a re-opened `@layer components` block with **no `!important`** at all.
+
+```diff
+--- a/css/floating-cluster.css
++++ b/css/floating-cluster.css
+@@ base handle rule (line 1543)
+-[data-gill-v16] .toc-sheet__handle{width:40px;height:4px;border-radius:99px;background:var(--gb-border-strong);margin:8px auto 4px;opacity:.5}
++[data-gill-v16] .toc-overlay:not(.gill-settings-overlay) .toc-sheet__handle{width:40px;height:4px;border-radius:99px;background:var(--gb-border-strong);margin:8px auto 4px;opacity:.5}
++/* Settings sheet handle: layered and declaration-only; base and mobile pill rules
++   are scoped to :not(.gill-settings-overlay) so nothing unlayered competes. */
++@layer components {
++  [data-gill-v16] .gill-settings-overlay .toc-sheet__handle{display:block;flex:0 0 28px;width:48px;height:28px;margin:0 auto;background:transparent;opacity:1}
++  [data-gill-v16] .gill-settings-overlay .toc-sheet__handle::before{content:'';display:block;width:40px;height:4px;margin:auto;border-radius:4px;background:var(--gill-mobile-bar-gold, #a78252)}
++}
+@@ @media screen and (max-width: 960px) handle rule (line 3612)
+-  [data-gill-v16] .toc-sheet__handle {
++  [data-gill-v16] .toc-overlay:not(.gill-settings-overlay) .toc-sheet__handle {
+     appearance: none !important;
+     ...
+@@ both the base block and the .gill-settings-overlay block (unchanged from the recorded repair)
+-    gap: 8px; height: 40px; padding: 0 14px;
++    gap: 8px; height: 48px; padding: 0 14px;
+@@ .font-step in both blocks (unchanged)
++    min-width: 44px; min-height: 44px;
++    display: inline-flex; align-items: center; justify-content: center;
+```
+
+Measured on Product `main` (temporary tree carrying `scripts/`, `css/`, `data/`):
+
+| `css/floating-cluster.css` state | `!important` | layered | validator | `css-layer-baselines-contract-test.js` |
+|---|---:|---:|---|---|
+| pristine `main` | 523 / 524 | 10.1% | ✅ PASS | ✅ exit 0 |
+| **recorded repair** (`63d531b`) | **528 / 524** | **10.0%** | ❌ FAIL | ❌ exit 1 |
+| **B′ (this section)** | **523 / 524** | **10.2%** | ✅ PASS | ✅ exit 0 |
+
+B′ is therefore **net-zero on the ceiling** (523 → 523) and **improves** the layered ratio
+(10.1% → 10.2%), so neither governance number moves. Two details make it work:
+
+- the base rule and the mobile pill rule are both scoped with `:not(.gill-settings-overlay)`,
+  so for the settings sheet the only matching handle rules are the new layered ones — no
+  unlayered competitor, hence no `!important` needed;
+- the comment must not contain the literal `!important` (the validator counts it — see §1).
+  The recorded repair's comment contains it twice, which is why it measures 528 and not 526.
+
+Cascade check for the settings-sheet handle (static, by selector):
+
+| rule | specificity | layer | applies to settings sheet? |
+|---|---|---|---|
+| base `:1543` scoped to `:not(.gill-settings-overlay)` | (0,4,0) | unlayered | **no** (`:not` excludes it) |
+| `@media ≤960px` pill `:3612` scoped likewise | (0,4,0) | unlayered | **no** |
+| new settings rule | (0,3,0) | `components` | **yes** — only match below 85em |
+| `:5005` `display:none` in `@media (min-width:85em)` | (0,3,0) | unlayered | yes, but desktop only → handle hidden ≥1360px, as today |
+
+**Still required before adoption:** browser re-verification of the *geometry* (44×44 font steps,
+48×28 handle, 40×4 pill, part-TOC handle unchanged, Light/dark, 320/390/430). The recorded
+`!important` repair was browser-verified; B′ reaches the same computed values by a different
+cascade route and must be re-measured, not assumed. One deliberate behaviour delta to check:
+between 961 px and 1359 px the settings-sheet handle is now the 28px box (previously the 4 px
+base pill, because the `≤960px` rule did not apply there).
+
+** sandbox note:** the browser re-check could not be run in this sandbox — the packaged
+`@sparticuz/chromium` needs system NSS libraries (`libnspr4.so`) that are absent and cannot be
+fetched (only `github.com`/`registry.npmjs.org`/PyPI are reachable). The governance measurements
+above are pure Node and fully reproduced.
+
