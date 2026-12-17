@@ -173,10 +173,18 @@ changes and this agent has no Product write access (`git push` → 403, `POST /g
 closed. Evidence stream:
 `reverify/evidence/2026-12-16-product-main-stale-gates.jsonl`.
 
-**Prepared patches (2026-12-17):** [`repairs/2026-12-17/product-main-stale-gates/`](../repairs/2026-12-17/product-main-stale-gates/)
+**Prepared patches (2026-12-17, now live-verified):**
+[`repairs/2026-12-17/product-main-stale-gates/`](../repairs/2026-12-17/product-main-stale-gates/)
 carries `G1-gill-chrome-guard.patch` and `G2-dist-smoke-astro-test.patch` plus `PLAN.md` /
-`VERIFICATION.md`. Both apply cleanly to `e86fac109`. G1 was run locally: guard **exit 1 before
-(6 ❌), exit 0 after (23/23 ✅)**, `engine:contracts` exit 0. G2 was verified for syntax and
-applicability only — `strangler:smoke` needs a build (Node ≥ 22.23.4, `dist/`), which this
-sandbox cannot produce, so its green state is **not** claimed. The Product tree was restored
-clean after the checks.
+`VERIFICATION.md`. Both apply cleanly to `e86fac109`.
+
+- **G1:** guard **exit 1 before (6 ❌) → exit 0 after (23/23 ✅)**, and with `node_modules`
+  installed the whole `npm run engine:guard` (contracts + guard + sweep) is **exit 0**
+  (`Static relationship panel contract: 9/9 passed`). The patch also removes the dead
+  `mobGillThemeBtn` / `.theme-glyph` block.
+- **G2:** with a full plain build (Node 22.23.4, no `dist/dev/`),
+  `node scripts/dist-smoke-audit.js --no-build` is **exit 1 before** (all failures on
+  `/dev/astro-test/`) and **exit 0 after** ("dist smoke passed").
+
+The Product tree was restored clean after the checks. Both gates remain open on `main` until the
+Product writer applies the patches.

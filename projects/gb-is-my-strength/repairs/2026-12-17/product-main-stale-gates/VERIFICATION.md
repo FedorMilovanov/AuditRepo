@@ -18,9 +18,9 @@ git apply --check G2-dist-smoke-astro-test.patch # OK
 | before patch | `❌` ×6 (theme toggle, `data-fc-action="theme"`, `theme-icon-sun`, `theme-icon-moon`, `r="4.5"`, moon path) + gear missing → **exit 1** |
 | after patch | 23/23 ✅ → **exit 0** |
 
-Also re-run with the patch applied: `npm run engine:contracts` → **exit 0**.
-`npm run engine:sweep` could not run in the audit clone (requires `node_modules`, absent) — it is
-not affected by the patch (it does not read the guard or the mobile bar).
+With `node_modules` installed (Node 22.23.4), the **whole** `npm run engine:guard` was run with the
+patch applied: `engine:contracts` + `gill:chrome:guard` + `engine:sweep` → **exit 0**
+(`Static relationship panel contract: 9/9 passed`, `Unified navigation engine sweep completed`).
 
 Dead-code check after the patch: `grep -n "mobGillThemeBtn\|theme-glyph"` on
 `GillSeriesMobileBar.astro` → no hits; the surviving `syncGillThemeSegment` work (sepia attribute
@@ -33,11 +33,14 @@ clean on `e86fac109`; the patch was reverted afterwards and `git status` is clea
 - The removed entry is gone from `BASE_ROUTES`; the two remaining `dev/astro-test` mentions are
   the `PRODUCTION_LIKE` safety net at `:202-203` (kept deliberately).
 - The orphaned profile is deleted by the patch.
-- **Not run:** `npm run strangler:smoke` — it invokes `npm run strangler:build` (Astro build,
-  requires Node ≥ 22.23.4; audit clone has 22.22.3 and no `node_modules`/`dist`). The claim
-  "smoke is green after the patch" is therefore **not** verified here; the change is the minimal
-  removal of the only reference that produces the 404, and `scripts/dist-publication-audit.js:344`
-  already tolerates the route as absent.
+- **Live run (Node 22.23.4, full build):** plain `npm run strangler:build` (no `dist/dev/`), then
+  `node scripts/dist-smoke-audit.js --no-build`:
+  - before patch → **exit 1**, all failures on `/dev/astro-test/` (404, canonical empty, h1
+    missing, noindex missing, 404 console error);
+  - after patch → **exit 0**, "dist smoke passed — representative strangler output is healthy".
+
+The `PRODUCTION_LIKE` mode was already green before and after (the route is filtered out there by
+design). The patch is reverted afterwards; `git status` clean.
 
 ## Sandbox artifacts
 
