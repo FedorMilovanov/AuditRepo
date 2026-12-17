@@ -15,6 +15,15 @@ import {
   getIndependentParentalEvidence,
   buildGenealogyScene,
   renderFullSvgDocument,
+  placeAtlasLabelsSA,
+  verifyLabelNoOverlap,
+  filterLabelsForZoomWidth,
+  clampCartoViewBox,
+  resizePreservingCenter,
+  computeStageFocusViewBox,
+  formatPhysicalDistance,
+  computeGenealogyCameraTarget,
+  rankSceneNodesByEvidence,
 } from './index.ts';
 
 const repoIdx = process.argv.indexOf('--repo');
@@ -164,4 +173,65 @@ console.log('RENDER_CORE_TESTS: ALL PASS', {
   outsideClusters: sceneData.stats.outsideClusterCount,
   jacobChildrenInL2: jacobDual.meta.childTotalCount,
   jacobFatherReviewedVsPending: `${fatherRev}/${fatherPend}`,
+});
+
+// 7. Genealogy Camera & Semantic Evidence/Rank Helpers (TACTILE G09 toolkit)
+const fanCam = computeGenealogyCameraTarget(l0Expanded, {
+  kind: 'cluster-fan',
+  clusterId: 'abraham-descendants',
+  preserveSpineContext: true,
+});
+assert.equal(fanCam.preservesSpine, true, 'Cluster fan framing must keep central Messianic spine visible');
+assert.ok(fanCam.framedNodeIds.length >= 11, 'Cluster fan camera frames cluster + expanded fan members');
+assert.ok(fanCam.viewBox[0] <= 0 && fanCam.viewBox[0] + fanCam.viewBox[2] >= 0, 'Spine x=0 remains in viewport');
+
+const rankedL0 = rankSceneNodesByEvidence(l0Check);
+assert.equal(rankedL0[0].tier, 'primary-anchor', 'Top ranked node is primary anchor (hero)');
+assert.ok(rankedL0[0].rankScore >= rankedL0[rankedL0.length - 1].rankScore, 'Descending rank order');
+
+// 8. Cartography SA PFLP & Coordinate-Space Camera Helpers (MAX ATLAS toolkit)
+const { createRequire } = await import('node:module');
+const requireCjs = createRequire(import.meta.url);
+const atlasLabels = requireCjs(path.join(PRODUCT_ROOT, 'scripts/atlas-labels.js'));
+const loadDir = (rel) => fs.readdirSync(path.join(PRODUCT_ROOT, rel))
+  .filter((f) => f.endsWith('.json') && f !== '_index.json')
+  .sort((a, b) => a.localeCompare(b))
+  .map((f) => readJson(`${rel}/${f}`));
+const placesAll = loadDir('data/atlas/places');
+const routesAll = loadDir('data/atlas/routes');
+const greedyPayload = atlasLabels.buildLabelsPayload(placesAll, routesAll).payload;
+const saCorridor = placeAtlasLabelsSA(
+  placesAll.filter((p) => !atlasLabels.classifyPlaceExclusion(p)),
+  routesAll,
+  { excludeIds: ['pihahiroth'], greedySeed: greedyPayload.labels },
+);
+assert.equal(saCorridor.overlaps.length, 0, 'SA PFLP must guarantee 0 screen-space overlaps');
+assert.equal(verifyLabelNoOverlap(saCorridor.labels, 0).length, 0);
+assert.ok(saCorridor.labels.length >= 54, `SA corridor places >=54 labels (got ${saCorridor.labels.length})`);
+assert.ok(
+  filterLabelsForZoomWidth(saCorridor.labels, 1200).length >= filterLabelsForZoomWidth(saCorridor.labels, 2400).length,
+  'Narrower zoom viewBox unlocks at least as many labels as wide overview',
+);
+
+const spacesJson = readJson('data/atlas/coordinate-spaces.json').spaces;
+const levantSpace = { id: 'levant', ...spacesJson.levant };
+const medSpace = { id: 'mediterranean', ...spacesJson.mediterranean };
+const aneStudySpace = { id: 'ane-core-study', W0: 1900, H0: 1430, pad: { x: 0, y: 0 }, zoom: { minW: 72, maxW: 2600 }, kmPerUnit: null, scaleStatus: 'uncalibrated' };
+
+assert.equal(formatPhysicalDistance(200, levantSpace), '~184 км', 'Levant approximate scale formats km');
+assert.equal(formatPhysicalDistance(200, medSpace), null, 'Mediterranean uncalibrated returns null (never fake km)');
+assert.equal(formatPhysicalDistance(200, aneStudySpace), null, 'W13 ane-core-study uncalibrated returns null');
+
+const resized = resizePreservingCenter([450, 300, 1000, 750], levantSpace, 16 / 9);
+assert.ok(Math.abs((resized[0] + resized[2] / 2) - 950) < 1e-6, 'Horizontal center retained on resize');
+const clampedZoom = clampCartoViewBox([0, 0, 50, 40], aneStudySpace, 1900 / 1430);
+assert.equal(clampedZoom[2], 72, 'Respects coordinate-space zoom.minW');
+const pendingFocus = computeStageFocusViewBox({ geometryPending: true, paths: [] }, [0, 0, 1900, 1430], aneStudySpace);
+assert.deepEqual(pendingFocus, [0, 0, 1900, 1430], 'geometryPending stage preserves fallback overview');
+
+console.log('CARTO_AND_CAMERA_TESTS: ALL PASS', {
+  saCorridorPlaced: saCorridor.labels.length,
+  saHidden: saCorridor.hidden.length,
+  overlaps: saCorridor.overlaps.length,
+  fanCamPreservesSpine: fanCam.preservesSpine,
 });

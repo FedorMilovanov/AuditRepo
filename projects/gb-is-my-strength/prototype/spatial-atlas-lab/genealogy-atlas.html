@@ -2058,11 +2058,259 @@ function renderFullSvgDocument(scene          , tokens                  )       
   </svg>`;
 }
 
+// ── genealogyCamera.ts ──
+/**
+ * Pure Genealogy Camera Framing & Semantic Evidence/Rank Ordering Helpers for TACTILE (G09).
+ * Preserves L0 Messianic spine overview context when framing expanded fans or selecting nodes.
+ */
+                                                      
+
+                              
+                        
+                                                            
+                                                                               
+
+                                     
+                                            
+                          
+                          
+ 
+
+function clampRectToBounds(
+  rect                                  ,
+  bounds                                  ,
+)                                   {
+  const [bx, by, bw, bh] = bounds;
+  const w = Math.min(bw, Math.max(bw * 0.22, rect[2]));
+  const h = Math.min(bh, Math.max(bh * 0.22, rect[3]));
+  const x = Math.max(bx, Math.min(bx + bw - w, rect[0]));
+  const y = Math.max(by, Math.min(by + bh - h, rect[1]));
+  return [x, y, w, h];
+}
+
+function computeGenealogyCameraTarget(
+  scene          ,
+  target                  ,
+)                     {
+  const [bx, by, bw, bh] = scene.viewBox;
+  const aspect = bw / bh;
+
+  if (target.kind === 'overview') {
+    return { viewBox: [bx, by, bw, bh], preservesSpine: true, framedNodeIds: [] };
+  }
+
+  if (target.kind === 'cluster-fan') {
+    const members = scene.nodes.filter(
+      (n) => n.clusterId === target.clusterId && (n.kind === 'cluster' || n.kind === 'fan-pill' || n.kind === 'fan-more'),
+    );
+    if (members.length === 0) {
+      return { viewBox: [bx, by, bw, bh], preservesSpine: true, framedNodeIds: [] };
+    }
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const n of members) {
+      minX = Math.min(minX, n.x);
+      minY = Math.min(minY, n.y);
+      maxX = Math.max(maxX, n.x + n.w);
+      maxY = Math.max(maxY, n.y + n.h);
+    }
+    const preserveSpine = target.preserveSpineContext !== false;
+    if (preserveSpine) {
+      // Keep the central golden spine (x in [-130, 130]) visibly anchored in frame
+      minX = Math.min(minX, -135);
+      maxX = Math.max(maxX, 135);
+    }
+    const pad = 70;
+    const rawW = Math.max(520, maxX - minX + pad * 2);
+    const rawH = Math.max(rawW / aspect, maxY - minY + pad * 2);
+    const finalW = Math.max(rawW, rawH * aspect);
+    const finalH = finalW / aspect;
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+    return {
+      viewBox: clampRectToBounds([cx - finalW / 2, cy - finalH / 2, finalW, finalH], scene.viewBox),
+      preservesSpine: preserveSpine && minX <= 0 && maxX >= 0,
+      framedNodeIds: members.map((m) => m.id),
+    };
+  }
+
+  const node = scene.nodes.find((n) => n.id === target.nodeId || n.personId === target.nodeId);
+  if (!node) {
+    return { viewBox: [bx, by, bw, bh], preservesSpine: scene.view === 'l0', framedNodeIds: [] };
+  }
+  const pad = target.padding ?? 180;
+  const w = Math.max(bw * 0.42, node.w + pad * 2);
+  const h = w / aspect;
+  const cx = node.x + node.w / 2;
+  const cy = node.y + node.h / 2;
+  const clamped = clampRectToBounds([cx - w / 2, cy - h / 2, w, h], scene.viewBox);
+  return {
+    viewBox: clamped,
+    preservesSpine: scene.view === 'l0' && clamped[0] <= 0 && clamped[0] + clamped[2] >= 0,
+    framedNodeIds: [node.id],
+  };
+}
+
+                                  
+                 
+                    
+                    
+                                                                                    
+ 
+
+function rankSceneNodesByEvidence(scene          )                    {
+  const kindWeight                                    = {
+    hero: 100,
+    spine: 85,
+    tribe: 72,
+    person: 65,
+    cluster: 55,
+    'gospel-step': 52,
+    'group-box': 50,
+    'fan-pill': 42,
+    'fan-toggle': 38,
+    'fan-more': 35,
+    callout: 30,
+  };
+  const evBonus = (status         ) =>
+    status === 'editorially-reviewed' ? 20 : status === 'relation-level-review-pending' ? 8 : status === 'unadmitted' ? -10 : 12;
+
+  return scene.nodes
+    .filter((n) => Boolean(n.action) && !n.disabled)
+    .map((n) => {
+      const score = (kindWeight[n.kind] ?? 20) + evBonus(n.evidenceStatus) + (n.hero ? 10 : 0);
+      const tier                          =
+        n.kind === 'hero' || n.kind === 'spine'
+          ? 'primary-anchor'
+          : n.evidenceStatus === 'unadmitted'
+            ? 'draft-context'
+            : n.evidenceStatus === 'relation-level-review-pending'
+              ? 'pending-lineage'
+              : 'reviewed-lineage';
+      return { nodeId: n.id, personId: n.personId, rankScore: score, tier };
+    })
+    .sort((a, b) => b.rankScore - a.rankScore || a.nodeId.localeCompare(b.nodeId));
+}
+
+// ── cartoCamera.ts ──
+/**
+ * Pure Cartography Camera & Coordinate-Space Helpers (`W0/H0`, aspect convergence,
+ * horizontal-center retention on resize, and fail-closed physical scale formatting).
+ */
+
+                                      
+             
+             
+             
+                                 
+                                       
+                           
+                                                                      
+ 
+
+                                                            
+
+function clampCartoViewBox(
+  vb              ,
+  space                     ,
+  containerAspect        ,
+)               {
+  const safeAspect = Number.isFinite(containerAspect) && containerAspect > 0 ? containerAspect : space.W0 / space.H0;
+  const padX = space.pad?.x ?? 0;
+  const padY = space.pad?.y ?? 0;
+  const minW = Math.max(36, space.zoom.minW);
+  const maxW = Math.max(minW, space.zoom.maxW);
+
+  const curCx = vb[0] + vb[2] / 2;
+  const curCy = vb[1] + vb[3] / 2;
+  const w = Math.max(minW, Math.min(maxW, vb[2]));
+  const h = w / safeAspect;
+
+  const minCx = -padX + Math.min(w / 2, space.W0 / 2);
+  const maxCx = space.W0 + padX - Math.min(w / 2, space.W0 / 2);
+  const minCy = -padY + Math.min(h / 2, space.H0 / 2);
+  const maxCy = space.H0 + padY - Math.min(h / 2, space.H0 / 2);
+
+  const cx = minCx <= maxCx ? Math.max(minCx, Math.min(maxCx, curCx)) : space.W0 / 2;
+  const cy = minCy <= maxCy ? Math.max(minCy, Math.min(maxCy, curCy)) : space.H0 / 2;
+
+  return [cx - w / 2, cy - h / 2, w, h];
+}
+
+function resizePreservingCenter(
+  prevVb              ,
+  space                     ,
+  newContainerAspect        ,
+)               {
+  const cx = prevVb[0] + prevVb[2] / 2;
+  const cy = prevVb[1] + prevVb[3] / 2;
+  const w = prevVb[2];
+  const h = w / (newContainerAspect > 0 ? newContainerAspect : space.W0 / space.H0);
+  return clampCartoViewBox([cx - w / 2, cy - h / 2, w, h], space, newContainerAspect);
+}
+
+function computeStageFocusViewBox(
+  stage                                                              ,
+  fallbackVb              ,
+  space                     ,
+  containerAspect = space.W0 / space.H0,
+)               {
+  if (stage.geometryPending || !stage.paths || stage.paths.length === 0) {
+    return clampCartoViewBox(fallbackVb, space, containerAspect);
+  }
+  const coords                          = [];
+  for (const p of stage.paths) {
+    if (!p.d) continue;
+    const nums = p.d.match(/-?\d+(?:\.\d+)?/g);
+    if (!nums) continue;
+    for (let i = 0; i + 1 < nums.length; i += 2) {
+      const x = Number(nums[i]);
+      const y = Number(nums[i + 1]);
+      if (Number.isFinite(x) && Number.isFinite(y)) coords.push([x, y]);
+    }
+  }
+  if (coords.length === 0) return clampCartoViewBox(fallbackVb, space, containerAspect);
+
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const [x, y] of coords) {
+    if (x < minX) minX = x;
+    if (y < minY) minY = y;
+    if (x > maxX) maxX = x;
+    if (y > maxY) maxY = y;
+  }
+  const spanW = Math.max(420, (maxX - minX) * 1.45);
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  const h = spanW / (containerAspect > 0 ? containerAspect : space.W0 / space.H0);
+  return clampCartoViewBox([cx - spanW / 2, cy - h / 2, spanW, h], space, containerAspect);
+}
+
+/**
+ * Fail-closed physical scale formatter: returns `null` when `scaleStatus === 'uncalibrated'`
+ * or `kmPerUnit === null` so callers never fabricate km rulers on non-calibrated spaces.
+ */
+function formatPhysicalDistance(units        , space                     )                {
+  if (!Number.isFinite(units) || units <= 0) return null;
+  if (space.scaleStatus === 'uncalibrated' || space.kmPerUnit === null || !Number.isFinite(space.kmPerUnit)) {
+    return null;
+  }
+  const km = Math.round(units * space.kmPerUnit);
+  const prefix = space.scaleStatus === 'approximate' ? '~' : '';
+  return `${prefix}${km} км`;
+}
+
 return {
   LIGHT_THEME_TOKENS, DARK_THEME_TOKENS, getSceneThemeTokens, renderCrestGlyph,
   buildPublishableToV1Map, resolveBoundaryPersonId, normalizePublishableSceneData, getClusterFanSlice, getIndependentParentalEvidence,
   buildL0OverviewScene, buildTribes12Scene, buildFamilySpecimenScene, buildGospelsSyncScene, buildDualTreeScene, buildGenealogyScene, buildMinimapContent,
-  renderSceneDefs, renderSceneEdge, renderSceneNode, renderSceneBodyMarkup, renderFullSvgDocument
+  renderSceneDefs, renderSceneEdge, renderSceneNode, renderSceneBodyMarkup, renderFullSvgDocument,
+  computeGenealogyCameraTarget, rankSceneNodesByEvidence,
+  clampCartoViewBox, resizePreservingCenter, computeStageFocusViewBox, formatPhysicalDistance
 };
 })();
 (function(){

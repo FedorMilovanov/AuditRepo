@@ -1,10 +1,22 @@
 {
-  "auditedAt": "2026-12-15",
+  "auditedAt": "2026-12-17",
+  "checkedProductSha": "b17c05666f3c4479781d4f6b7f8e73eab228b5f7",
   "browserVersion": "153.0.8010.0",
   "avraamEdition": {
     "selected": "W13",
     "ownerDecision": "2026-12-12",
-    "legacyCommit": "d68ceb4afc6e2a8d88049b0953e0c0b4c895e049"
+    "legacyCommit": "d68ceb4afc6e2a8d88049b0953e0c0b4c895e049",
+    "w13RouteFile": "route-1d0708dfd4909c48.json",
+    "w13EngineFile": "66c6ad36a9d15d33-map-engine.js",
+    "integrityEntryCount": 33
+  },
+  "photoProvenanceBoundary": {
+    "w13TotalPhotos": 38,
+    "w13CommonsPhotos": 36,
+    "w13ExternalPhotos": 2,
+    "pinnedRegistrySize": 94,
+    "exactPinnedRegistryMatches": 0,
+    "note": "Coverage gap in legacy-enumerated data/atlas/commons-photo-registry.json; not an assertion of missing or unlicensed files."
   },
   "mapEngineVersion": "0.61.0",
   "w13Runtime": {

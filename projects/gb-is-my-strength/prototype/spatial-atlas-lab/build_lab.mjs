@@ -90,7 +90,7 @@ const RAW_SCENE_INPUT = {
 };
 
 function compileRenderCoreBrowserBundle() {
-  const files = ['themeTokens.ts', 'sceneAdapter.ts', 'sceneBuilder.ts', 'svgRenderer.ts'];
+  const files = ['themeTokens.ts', 'sceneAdapter.ts', 'sceneBuilder.ts', 'svgRenderer.ts', 'genealogyCamera.ts', 'cartoCamera.ts'];
   const chunks = files.map((fname) => {
     const rawTs = fs.readFileSync(path.join(HERE, 'render-core', fname), 'utf8');
     let js = stripTypeScriptTypes(rawTs, { mode: 'strip' });
@@ -99,9 +99,10 @@ function compileRenderCoreBrowserBundle() {
       .replace(/\bexport\s+(?=(?:const|let|var|function|async\s+function)\b)/g, '');
     return `// ── ${fname} ──\n${js}`;
   });
-  return `const RenderCore = (() => {\n${chunks.join('\n')}\nreturn {\n  LIGHT_THEME_TOKENS, DARK_THEME_TOKENS, getSceneThemeTokens, renderCrestGlyph,\n  buildPublishableToV1Map, resolveBoundaryPersonId, normalizePublishableSceneData, getClusterFanSlice, getIndependentParentalEvidence,\n  buildL0OverviewScene, buildTribes12Scene, buildFamilySpecimenScene, buildGospelsSyncScene, buildDualTreeScene, buildGenealogyScene, buildMinimapContent,\n  renderSceneDefs, renderSceneEdge, renderSceneNode, renderSceneBodyMarkup, renderFullSvgDocument\n};\n})();`;
+  return `const RenderCore = (() => {\n${chunks.join('\n')}\nreturn {\n  LIGHT_THEME_TOKENS, DARK_THEME_TOKENS, getSceneThemeTokens, renderCrestGlyph,\n  buildPublishableToV1Map, resolveBoundaryPersonId, normalizePublishableSceneData, getClusterFanSlice, getIndependentParentalEvidence,\n  buildL0OverviewScene, buildTribes12Scene, buildFamilySpecimenScene, buildGospelsSyncScene, buildDualTreeScene, buildGenealogyScene, buildMinimapContent,\n  renderSceneDefs, renderSceneEdge, renderSceneNode, renderSceneBodyMarkup, renderFullSvgDocument,\n  computeGenealogyCameraTarget, rankSceneNodesByEvidence,\n  clampCartoViewBox, resizePreservingCenter, computeStageFocusViewBox, formatPhysicalDistance\n};\n})();`;
 }
 const RENDER_CORE_BUNDLE = compileRenderCoreBrowserBundle();
+const { placeAtlasLabelsSA } = await import(pathToFileURL(path.join(HERE, 'render-core', 'cartoPflp.ts')).href);
 
 const GENEALOGY_COUNTS = {
   pubPersons: adaptedPersons.length,
@@ -157,163 +158,11 @@ const placesAll = loadDir('data/atlas/places');
 const routesAll = loadDir('data/atlas/routes');
 const greedyPayload = atlasLabels.buildLabelsPayload(placesAll, routesAll).payload;
 
-function computeSaRankPreserving() {
-  const BUCKET_FONT = { far: 22, mid: 18.5, close: 18.5, detail: 18.5 };
-  const CHAR_W = 0.62;
-  const PAD = 2;
-  const ROUTE_BUFFER = 6;
-  const BUCKETS = ['far', 'mid', 'close', 'detail'];
-  const RANK_BUCKET = { 1: 'far', 2: 'mid', 3: 'close' };
-
-  const places = placesAll
-    .filter((p) => p.id !== 'pihahiroth' && !atlasLabels.classifyPlaceExclusion(p))
-    .sort((a, b) => a.id.localeCompare(b.id));
-  const byId = new Map(places.map((p) => [p.id, p]));
-  const jerusalem = byId.get('jerusalem');
-  const clusterSet = new Set();
-  if (jerusalem) {
-    const J = jerusalem.placements.levant;
-    for (const p of places) {
-      if (p.id !== 'jerusalem' && atlasLabels.effectiveRank(p) >= 2 &&
-          Math.hypot(p.placements.levant.x - J.x, p.placements.levant.y - J.y) < atlasLabels.CLUSTER_R) {
-        clusterSet.add(p.id);
-      }
-    }
-  }
-  const activePlaces = places.filter((p) => !clusterSet.has(p.id));
-  const markers = places.map((p) => ({ x: p.placements.levant.x, y: p.placements.levant.y, r: atlasLabels.markerR(p) + 2 }));
-  const routeLines = [...routesAll].sort((a, b) => a.id.localeCompare(b.id)).map((r) => {
-    const pts = r.waypoints.map((w) => {
-      if (w.placeId && byId.get(w.placeId)) { const c = byId.get(w.placeId).placements.levant; return [c.x, c.y]; }
-      if (w.xy) return [w.xy.x, w.xy.y];
-      return null;
-    }).filter(Boolean);
-    return { id: r.id, pts };
-  }).filter((r) => r.pts.length >= 2);
-
-  const segDist = (px, py, ax, ay, bx, by) => {
-    const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
-    const t = L2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L2)) : 0;
-    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
-  };
-  const anchorsFor = (x, y, w, h, r) => {
-    const g = r + 3;
-    const base = [
-      { a: 'e',  x: x + g,          y: y - h / 2, leader: false, pref: 0 },
-      { a: 'w',  x: x - g - w,      y: y - h / 2, leader: false, pref: 1 },
-      { a: 'ne', x: x + g * 0.8,    y: y - g * 0.8 - h, leader: false, pref: 2 },
-      { a: 'nw', x: x - g * 0.8 - w, y: y - g * 0.8 - h, leader: false, pref: 3 },
-      { a: 'se', x: x + g * 0.8,    y: y + g * 0.8, leader: false, pref: 4 },
-      { a: 'sw', x: x - g * 0.8 - w, y: y + g * 0.8, leader: false, pref: 5 },
-      { a: 'n',  x: x - w / 2,      y: y - g - h, leader: false, pref: 6 },
-      { a: 's',  x: x - w / 2,      y: y + g, leader: false, pref: 7 },
-    ];
-    const far = base.map((c, idx) => ({
-      a: c.a, leader: true, pref: 10 + idx,
-      x: x + (c.x - x) * 2.6 + (c.x < x ? -6 : c.x > x ? 6 : 0),
-      y: y + (c.y - y) * 2.6 + (c.y < y ? -6 : c.y > y ? 6 : 0),
-    }));
-    return base.concat(far);
-  };
-  const inFrame = (rc) => rc.x >= 4 && rc.y >= 4 && rc.x + rc.w <= 1896 && rc.y + rc.h <= 1426;
-  const rectMarkerHit = (rc, sx, sy) => markers.some((m) => {
-    if (m.x === sx && m.y === sy) return false;
-    const nx = Math.max(rc.x, Math.min(m.x, rc.x + rc.w));
-    const ny = Math.max(rc.y, Math.min(m.y, rc.y + rc.h));
-    return Math.hypot(m.x - nx, m.y - ny) < m.r;
-  });
-  const rectRouteHit = (rc, sx, sy) => {
-    const cx = rc.x + rc.w / 2, cy = rc.y + rc.h / 2, rad = Math.hypot(rc.w, rc.h) / 2;
-    for (const rl of routeLines) for (let i = 1; i < rl.pts.length; i++) {
-      const [ax, ay] = rl.pts[i - 1], [bx, by] = rl.pts[i];
-      if ((ax === sx && ay === sy) || (bx === sx && by === sy)) continue;
-      if (segDist(cx, cy, ax, ay, bx, by) < ROUTE_BUFFER + rad * 0.45) return true;
-    }
-    return false;
-  };
-  const overlap = (a, b) => a.x < b.x + b.w + PAD && a.x + a.w + PAD > b.x && a.y < b.y + b.h + PAD && a.y + a.h + PAD > b.y;
-
-  const candidatesPerPlace = activePlaces.map((p) => {
-    const rk = atlasLabels.effectiveRank(p);
-    const { x, y } = p.placements.levant;
-    const text = p.names.ru;
-    const startBi = BUCKETS.indexOf(RANK_BUCKET[rk] || 'close');
-    const mr = atlasLabels.markerR(p);
-    const cands = [];
-    for (let bi = startBi; bi < BUCKETS.length; bi++) {
-      const fs2 = BUCKET_FONT[BUCKETS[bi]];
-      const w = Math.max(text.length * fs2 * CHAR_W, 10), h = fs2 + 2;
-      for (const c of anchorsFor(x, y, w, h, mr)) {
-        const rc = { x: c.x, y: c.y, w, h };
-        if (!inFrame(rc) || rectMarkerHit(rc, x, y) || rectRouteHit(rc, x, y)) continue;
-        const demoteCost = (bi - startBi) * (rk <= 2 ? 1000 : 40);
-        // Soft preference to keep inland Levant labels east of open water when an east slot is free
-        const seaDriftPenalty = (x >= 560 && y >= 500 && y <= 900 && rc.x < 570) ? 30 : 0;
-        const cost = demoteCost + seaDriftPenalty + (c.leader ? 15 : 0) + c.pref * 0.2;
-        cands.push({
-          id: p.id, text, px: x, py: y, x: rc.x, y: rc.y + h - 2, rc,
-          anchor: c.a, zbucket: BUCKETS[bi], rank: rk, font: fs2, cost,
-          leader: c.leader ? { fromX: x, fromY: y, toX: c.x < x ? rc.x + rc.w : rc.x, toY: rc.y + h / 2 } : null,
-        });
-      }
-    }
-    if (rk >= 3) cands.push({ id: p.id, hidden: true, cost: 220 });
-    return { id: p.id, rank: rk, cands };
-  });
-
-  let seed = 20261210;
-  const rand = () => {
-    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-  const greedyMap = new Map(greedyPayload.labels.map((l) => [l.id, l]));
-  const state = candidatesPerPlace.map((item) => {
-    const gl = greedyMap.get(item.id);
-    if (!gl) return item.cands.length - 1;
-    const idx = item.cands.findIndex((c) => !c.hidden && c.zbucket === gl.zbucket && Math.abs(c.x - gl.x) < 1e-3 && !!c.leader === !!gl.leader);
-    return idx >= 0 ? idx : 0;
-  });
-  const totalCost = (st) => {
-    let c = 0, overlaps = 0;
-    for (let i = 0; i < st.length; i++) {
-      const ci = candidatesPerPlace[i].cands[st[i]];
-      c += ci.cost;
-      if (ci.hidden) continue;
-      for (let j = i + 1; j < st.length; j++) {
-        const cj = candidatesPerPlace[j].cands[st[j]];
-        if (!cj.hidden && overlap(ci.rc, cj.rc)) overlaps++;
-      }
-    }
-    return c + overlaps * 5000;
-  };
-  let curCost = totalCost(state), bestState = state.slice(), bestCost = curCost;
-  for (let iter = 0; iter < 12000; iter++) {
-    const temp = 60 * Math.pow(0.005, iter / 12000);
-    const i = Math.floor(rand() * state.length);
-    const nC = candidatesPerPlace[i].cands.length;
-    if (nC <= 1) continue;
-    const oldIdx = state[i], newIdx = Math.floor(rand() * nC);
-    if (newIdx === oldIdx) continue;
-    state[i] = newIdx;
-    const nextCost = totalCost(state), dE = nextCost - curCost;
-    if (dE <= 0 || rand() < Math.exp(-dE / Math.max(temp, 1e-6))) {
-      curCost = nextCost;
-      if (curCost < bestCost) { bestCost = curCost; bestState = state.slice(); }
-    } else state[i] = oldIdx;
-  }
-  const labels = [];
-  const hidden = [];
-  for (let i = 0; i < bestState.length; i++) {
-    const ci = candidatesPerPlace[i].cands[bestState[i]];
-    if (ci.hidden) hidden.push(ci.id);
-    else labels.push({ id: ci.id, text: ci.text, x: ci.x, y: ci.y, px: ci.px, py: ci.py, anchor: ci.anchor, zbucket: ci.zbucket, rank: ci.rank, font: ci.font, w: ci.rc.w, h: ci.rc.h, leader: ci.leader });
-  }
-  return { labels, hidden };
-}
-
-const saResult = computeSaRankPreserving();
+const saResult = placeAtlasLabelsSA(
+  placesAll.filter((p) => !atlasLabels.classifyPlaceExclusion(p)),
+  routesAll,
+  { excludeIds: ['pihahiroth'], greedySeed: greedyPayload.labels },
+);
 
 // Strip heavy HTML from place dossiers lightly for lab size while keeping real refs/story/arch
 const stripPlace = (p, keepCoords = true) => ({

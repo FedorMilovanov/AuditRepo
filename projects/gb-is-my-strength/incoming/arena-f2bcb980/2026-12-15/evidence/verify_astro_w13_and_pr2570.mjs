@@ -214,11 +214,49 @@ try {
   const mapEngineSrc = fs.readFileSync(path.join(GB, 'karty/_engine/map-engine.js'), 'utf8');
   const mapEngineVersion = mapEngineSrc.match(/version:\s*['"]([^'"]+)['"]/)?.[1] || null;
   const avraamEdition = JSON.parse(fs.readFileSync(path.join(GB, 'docs/atlas/avraam-edition.json'), 'utf8'));
+  const w13Integrity = JSON.parse(fs.readFileSync(path.join(GB, 'public/karty/avraam/atlas-w13/integrity.json'), 'utf8'));
+  const w13Keys = Object.keys(w13Integrity).sort();
+  const w13RouteFile = w13Keys.find((k) => /^route-[a-f0-9]+\.json$/.test(k));
+  const w13EngineFile = w13Keys.find((k) => /^[a-f0-9]+-map-engine\.js$/.test(k));
+  const w13Route = JSON.parse(fs.readFileSync(path.join(GB, 'public/karty/avraam/atlas-w13', w13RouteFile), 'utf8'));
+
+  // Measure Commons pinned-registry coverage gap on selected W13 without asserting missing/unlicensed files
+  const registryPath = path.join(GB, 'data/atlas/commons-photo-registry.json');
+  const registry = fs.existsSync(registryPath) ? JSON.parse(fs.readFileSync(registryPath, 'utf8')) : { files: {} };
+  const registryFiles = new Set(Object.keys(registry.files || {}).map((k) => decodeURIComponent(k).replace(/ /g, '_')));
+  const w13Photos = (w13Route.places || []).flatMap((p) => (p.photos || []).map((ph) => ({ placeId: p.id, src: ph.src || '', credit: ph.credit || '' })));
+  const w13CommonsNames = w13Photos
+    .filter((ph) => /commons\.wikimedia\.org\/wiki\/Special:FilePath\//i.test(ph.src))
+    .map((ph) => {
+      const m = ph.src.match(/Special:FilePath\/([^?#]+)/i);
+      return m ? decodeURIComponent(m[1]).replace(/ /g, '_') : null;
+    })
+    .filter(Boolean);
+  const w13PinnedMatches = w13CommonsNames.filter((name) => registryFiles.has(name)).length;
+
+  const { execSync } = await import('node:child_process');
+  const checkedProductSha = execSync('git rev-parse HEAD', { cwd: GB, encoding: 'utf8' }).trim();
 
   const out = {
-    auditedAt: '2026-12-15',
+    auditedAt: new Date().toISOString().slice(0, 10),
+    checkedProductSha,
     browserVersion: browser.version(),
-    avraamEdition: { selected: avraamEdition.selected, ownerDecision: avraamEdition.ownerDecision, legacyCommit: avraamEdition.legacy?.commit },
+    avraamEdition: {
+      selected: avraamEdition.selected,
+      ownerDecision: avraamEdition.ownerDecision,
+      legacyCommit: avraamEdition.legacy?.commit,
+      w13RouteFile,
+      w13EngineFile,
+      integrityEntryCount: w13Keys.length,
+    },
+    photoProvenanceBoundary: {
+      w13TotalPhotos: w13Photos.length,
+      w13CommonsPhotos: w13CommonsNames.length,
+      w13ExternalPhotos: w13Photos.length - w13CommonsNames.length,
+      pinnedRegistrySize: registryFiles.size,
+      exactPinnedRegistryMatches: w13PinnedMatches,
+      note: 'Coverage gap in legacy-enumerated data/atlas/commons-photo-registry.json; not an assertion of missing or unlicensed files.',
+    },
     mapEngineVersion,
     w13Runtime: { desktop, compareVisible, collection, crossOpen, mobile, landscape, pdf: { bytes: pdfBuf.length, pages: pdfPages, images: pdfImages } },
     sheetAndRouteSummary: sheetSummary,
