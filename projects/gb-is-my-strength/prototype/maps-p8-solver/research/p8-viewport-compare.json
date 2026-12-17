@@ -13,7 +13,8 @@
         "namesTotal": 12,
         "namesHidden": [],
         "leaders": 0,
-        "geoKept": 9
+        "geoKept": 9,
+        "placements": null
       },
       "b": {
         "variant": "B-solved12",
@@ -21,7 +22,69 @@
         "namesTotal": 12,
         "namesHidden": [],
         "leaders": 0,
-        "geoKept": 9
+        "geoKept": 9,
+        "placements": {
+          "place:salem": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:sodom": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:hebron": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:ur": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:paran-region": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:dan": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:egypt": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:damascus": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:gerar": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "wp:wp:Каркемиш": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Ниппур": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Урук": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          }
+        }
       },
       "c": {
         "variant": "C-solved25",
@@ -29,7 +92,134 @@
         "namesTotal": 25,
         "namesHidden": [],
         "leaders": 0,
-        "geoKept": 9
+        "geoKept": 9,
+        "placements": {
+          "place:kadesh": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:salem": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:urfa": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:sodom": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:hammam": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:hebron": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:lahairoi": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:ur": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:paran-region": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:bethel": {
+            "status": "direct",
+            "dir": "nw",
+            "r": 16
+          },
+          "place:shur": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:dan": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:beersheba": {
+            "status": "direct",
+            "dir": "s",
+            "r": 16
+          },
+          "place:babylon": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:egypt": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:harran": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:damascus": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:shechem": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:gerar": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:hovah": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:zoar": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:mari": {
+            "status": "direct",
+            "dir": "se",
+            "r": 16
+          },
+          "wp:wp:Каркемиш": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Ниппур": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Урук": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          }
+        }
       }
     },
     {
@@ -42,7 +232,8 @@
         "namesTotal": 12,
         "namesHidden": [],
         "leaders": 0,
-        "geoKept": 9
+        "geoKept": 9,
+        "placements": null
       },
       "b": {
         "variant": "B-solved12",
@@ -50,7 +241,69 @@
         "namesTotal": 12,
         "namesHidden": [],
         "leaders": 1,
-        "geoKept": 9
+        "geoKept": 9,
+        "placements": {
+          "place:salem": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:sodom": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:hebron": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:ur": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:paran-region": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:dan": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:egypt": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:damascus": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:gerar": {
+            "status": "leader",
+            "dir": "e",
+            "r": 24
+          },
+          "wp:wp:Каркемиш": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Ниппур": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Урук": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          }
+        }
       },
       "c": {
         "variant": "C-solved25",
@@ -58,7 +311,134 @@
         "namesTotal": 25,
         "namesHidden": [],
         "leaders": 2,
-        "geoKept": 8
+        "geoKept": 8,
+        "placements": {
+          "place:kadesh": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:salem": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:urfa": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:sodom": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:hammam": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:hebron": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:lahairoi": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:ur": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:bethel": {
+            "status": "direct",
+            "dir": "nw",
+            "r": 16
+          },
+          "place:paran-region": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:shur": {
+            "status": "leader",
+            "dir": "w",
+            "r": 36
+          },
+          "place:dan": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:beersheba": {
+            "status": "direct",
+            "dir": "s",
+            "r": 16
+          },
+          "place:babylon": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:egypt": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:harran": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:damascus": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:shechem": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:gerar": {
+            "status": "leader",
+            "dir": "e",
+            "r": 24
+          },
+          "place:hovah": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:zoar": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:mari": {
+            "status": "direct",
+            "dir": "se",
+            "r": 16
+          },
+          "wp:wp:Каркемиш": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Ниппур": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Урук": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          }
+        }
       }
     },
     {
@@ -73,7 +453,8 @@
           "gerar"
         ],
         "leaders": 0,
-        "geoKept": 9
+        "geoKept": 9,
+        "placements": null
       },
       "b": {
         "variant": "B-solved12",
@@ -81,7 +462,69 @@
         "namesTotal": 12,
         "namesHidden": [],
         "leaders": 1,
-        "geoKept": 9
+        "geoKept": 9,
+        "placements": {
+          "place:salem": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:sodom": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:hebron": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:ur": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:paran-region": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:dan": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:egypt": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:damascus": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:gerar": {
+            "status": "leader",
+            "dir": "e",
+            "r": 24
+          },
+          "wp:wp:Каркемиш": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Ниппур": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Урук": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          }
+        }
       },
       "c": {
         "variant": "C-solved25",
@@ -89,7 +532,134 @@
         "namesTotal": 25,
         "namesHidden": [],
         "leaders": 2,
-        "geoKept": 8
+        "geoKept": 8,
+        "placements": {
+          "place:kadesh": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:salem": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:urfa": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:sodom": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:hammam": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:hebron": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:lahairoi": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:ur": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:bethel": {
+            "status": "direct",
+            "dir": "nw",
+            "r": 16
+          },
+          "place:paran-region": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:shur": {
+            "status": "leader",
+            "dir": "w",
+            "r": 36
+          },
+          "place:dan": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:beersheba": {
+            "status": "direct",
+            "dir": "s",
+            "r": 16
+          },
+          "place:babylon": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:egypt": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:harran": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:damascus": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:shechem": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:gerar": {
+            "status": "leader",
+            "dir": "e",
+            "r": 24
+          },
+          "place:hovah": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:zoar": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:mari": {
+            "status": "direct",
+            "dir": "se",
+            "r": 16
+          },
+          "wp:wp:Каркемиш": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Ниппур": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Урук": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          }
+        }
       }
     },
     {
@@ -105,7 +675,8 @@
           "gerar"
         ],
         "leaders": 0,
-        "geoKept": 9
+        "geoKept": 9,
+        "placements": null
       },
       "b": {
         "variant": "B-solved12",
@@ -113,7 +684,69 @@
         "namesTotal": 12,
         "namesHidden": [],
         "leaders": 1,
-        "geoKept": 9
+        "geoKept": 9,
+        "placements": {
+          "place:salem": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:sodom": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:hebron": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:ur": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:paran-region": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:dan": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:egypt": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:damascus": {
+            "status": "leader",
+            "dir": "e",
+            "r": 70
+          },
+          "place:gerar": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "wp:wp:Каркемиш": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Ниппур": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Урук": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          }
+        }
       },
       "c": {
         "variant": "C-solved25",
@@ -121,7 +754,134 @@
         "namesTotal": 25,
         "namesHidden": [],
         "leaders": 7,
-        "geoKept": 9
+        "geoKept": 9,
+        "placements": {
+          "place:kadesh": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:salem": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:urfa": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:sodom": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:hammam": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:hebron": {
+            "status": "leader",
+            "dir": "n",
+            "r": 36
+          },
+          "place:lahairoi": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:ur": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:bethel": {
+            "status": "leader",
+            "dir": "nw",
+            "r": 52
+          },
+          "place:paran-region": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:shur": {
+            "status": "leader",
+            "dir": "w",
+            "r": 52
+          },
+          "place:dan": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:beersheba": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:babylon": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:egypt": {
+            "status": "leader",
+            "dir": "w",
+            "r": 52
+          },
+          "place:harran": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:damascus": {
+            "status": "leader",
+            "dir": "e",
+            "r": 70
+          },
+          "place:gerar": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:shechem": {
+            "status": "leader",
+            "dir": "e",
+            "r": 52
+          },
+          "place:hovah": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:zoar": {
+            "status": "leader",
+            "dir": "n",
+            "r": 36
+          },
+          "place:mari": {
+            "status": "direct",
+            "dir": "se",
+            "r": 16
+          },
+          "wp:wp:Каркемиш": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "wp:wp:Ниппур": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Урук": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          }
+        }
       }
     },
     {
@@ -137,7 +897,8 @@
           "wp:Урук"
         ],
         "leaders": 0,
-        "geoKept": 7
+        "geoKept": 7,
+        "placements": null
       },
       "b": {
         "variant": "B-solved12",
@@ -145,7 +906,69 @@
         "namesTotal": 12,
         "namesHidden": [],
         "leaders": 3,
-        "geoKept": 6
+        "geoKept": 6,
+        "placements": {
+          "place:salem": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:sodom": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:hebron": {
+            "status": "leader",
+            "dir": "n",
+            "r": 24
+          },
+          "place:paran-region": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:ur": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:dan": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:damascus": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:egypt": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:gerar": {
+            "status": "leader",
+            "dir": "s",
+            "r": 52
+          },
+          "wp:wp:Каркемиш": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Ниппур": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Урук": {
+            "status": "leader",
+            "dir": "n",
+            "r": 24
+          }
+        }
       },
       "c": {
         "variant": "C-solved25",
@@ -153,7 +976,134 @@
         "namesTotal": 25,
         "namesHidden": [],
         "leaders": 13,
-        "geoKept": 6
+        "geoKept": 6,
+        "placements": {
+          "place:kadesh": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:salem": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:urfa": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:hammam": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:sodom": {
+            "status": "leader",
+            "dir": "n",
+            "r": 36
+          },
+          "place:hebron": {
+            "status": "leader",
+            "dir": "n",
+            "r": 52
+          },
+          "place:lahairoi": {
+            "status": "direct",
+            "dir": "s",
+            "r": 16
+          },
+          "place:bethel": {
+            "status": "leader",
+            "dir": "n",
+            "r": 70
+          },
+          "place:paran-region": {
+            "status": "direct",
+            "dir": "s",
+            "r": 16
+          },
+          "place:ur": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:shur": {
+            "status": "leader",
+            "dir": "s",
+            "r": 52
+          },
+          "place:dan": {
+            "status": "leader",
+            "dir": "e",
+            "r": 70
+          },
+          "place:beersheba": {
+            "status": "leader",
+            "dir": "nw",
+            "r": 70
+          },
+          "place:babylon": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:damascus": {
+            "status": "leader",
+            "dir": "n",
+            "r": 52
+          },
+          "place:egypt": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:harran": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:shechem": {
+            "status": "leader",
+            "dir": "w",
+            "r": 52
+          },
+          "place:gerar": {
+            "status": "leader",
+            "dir": "se",
+            "r": 70
+          },
+          "place:mari": {
+            "status": "direct",
+            "dir": "se",
+            "r": 16
+          },
+          "place:hovah": {
+            "status": "leader",
+            "dir": "ne",
+            "r": 36
+          },
+          "place:zoar": {
+            "status": "leader",
+            "dir": "s",
+            "r": 70
+          },
+          "wp:wp:Каркемиш": {
+            "status": "leader",
+            "dir": "w",
+            "r": 52
+          },
+          "wp:wp:Ниппур": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Урук": {
+            "status": "leader",
+            "dir": "n",
+            "r": 24
+          }
+        }
       }
     },
     {
@@ -169,7 +1119,8 @@
           "wp:Урук"
         ],
         "leaders": 0,
-        "geoKept": 7
+        "geoKept": 7,
+        "placements": null
       },
       "b": {
         "variant": "B-solved12",
@@ -177,7 +1128,69 @@
         "namesTotal": 12,
         "namesHidden": [],
         "leaders": 5,
-        "geoKept": 6
+        "geoKept": 6,
+        "placements": {
+          "place:salem": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:sodom": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:hebron": {
+            "status": "leader",
+            "dir": "n",
+            "r": 24
+          },
+          "place:paran-region": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:ur": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:dan": {
+            "status": "leader",
+            "dir": "e",
+            "r": 52
+          },
+          "place:damascus": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:egypt": {
+            "status": "leader",
+            "dir": "n",
+            "r": 36
+          },
+          "place:gerar": {
+            "status": "leader",
+            "dir": "n",
+            "r": 70
+          },
+          "wp:wp:Каркемиш": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Ниппур": {
+            "status": "direct",
+            "dir": "n",
+            "r": 16
+          },
+          "wp:wp:Урук": {
+            "status": "leader",
+            "dir": "n",
+            "r": 52
+          }
+        }
       },
       "c": {
         "variant": "C-solved25",
@@ -185,7 +1198,134 @@
         "namesTotal": 25,
         "namesHidden": [],
         "leaders": 14,
-        "geoKept": 4
+        "geoKept": 4,
+        "placements": {
+          "place:kadesh": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:salem": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:urfa": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:sodom": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:hammam": {
+            "status": "direct",
+            "dir": "n",
+            "r": 16
+          },
+          "place:hebron": {
+            "status": "leader",
+            "dir": "n",
+            "r": 36
+          },
+          "place:lahairoi": {
+            "status": "direct",
+            "dir": "s",
+            "r": 16
+          },
+          "place:bethel": {
+            "status": "leader",
+            "dir": "n",
+            "r": 52
+          },
+          "place:paran-region": {
+            "status": "direct",
+            "dir": "s",
+            "r": 16
+          },
+          "place:ur": {
+            "status": "leader",
+            "dir": "nw",
+            "r": 52
+          },
+          "place:shur": {
+            "status": "leader",
+            "dir": "s",
+            "r": 52
+          },
+          "place:dan": {
+            "status": "leader",
+            "dir": "e",
+            "r": 52
+          },
+          "place:beersheba": {
+            "status": "leader",
+            "dir": "se",
+            "r": 70
+          },
+          "place:babylon": {
+            "status": "direct",
+            "dir": "n",
+            "r": 16
+          },
+          "place:damascus": {
+            "status": "leader",
+            "dir": "n",
+            "r": 36
+          },
+          "place:egypt": {
+            "status": "leader",
+            "dir": "n",
+            "r": 36
+          },
+          "place:harran": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:shechem": {
+            "status": "leader",
+            "dir": "ne",
+            "r": 70
+          },
+          "place:gerar": {
+            "status": "leader",
+            "dir": "nw",
+            "r": 70
+          },
+          "place:mari": {
+            "status": "direct",
+            "dir": "se",
+            "r": 16
+          },
+          "place:hovah": {
+            "status": "leader",
+            "dir": "n",
+            "r": 52
+          },
+          "place:zoar": {
+            "status": "leader",
+            "dir": "se",
+            "r": 36
+          },
+          "wp:wp:Каркемиш": {
+            "status": "leader",
+            "dir": "w",
+            "r": 52
+          },
+          "wp:wp:Ниппур": {
+            "status": "leader",
+            "dir": "n",
+            "r": 52
+          },
+          "wp:wp:Урук": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          }
+        }
       }
     },
     {
@@ -202,7 +1342,8 @@
           "wp:Ниппур"
         ],
         "leaders": 0,
-        "geoKept": 6
+        "geoKept": 6,
+        "placements": null
       },
       "b": {
         "variant": "B-solved12",
@@ -210,7 +1351,69 @@
         "namesTotal": 12,
         "namesHidden": [],
         "leaders": 3,
-        "geoKept": 6
+        "geoKept": 6,
+        "placements": {
+          "place:salem": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:sodom": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:hebron": {
+            "status": "direct",
+            "dir": "n",
+            "r": 16
+          },
+          "place:paran-region": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:ur": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:dan": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:damascus": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:egypt": {
+            "status": "leader",
+            "dir": "n",
+            "r": 36
+          },
+          "place:gerar": {
+            "status": "leader",
+            "dir": "n",
+            "r": 70
+          },
+          "wp:wp:Каркемиш": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Ниппур": {
+            "status": "direct",
+            "dir": "n",
+            "r": 16
+          },
+          "wp:wp:Урук": {
+            "status": "leader",
+            "dir": "n",
+            "r": 52
+          }
+        }
       },
       "c": {
         "variant": "C-solved25",
@@ -220,7 +1423,132 @@
           "zoar"
         ],
         "leaders": 13,
-        "geoKept": 5
+        "geoKept": 5,
+        "placements": {
+          "place:kadesh": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:salem": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:urfa": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:sodom": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:hammam": {
+            "status": "direct",
+            "dir": "n",
+            "r": 16
+          },
+          "place:hebron": {
+            "status": "leader",
+            "dir": "n",
+            "r": 36
+          },
+          "place:lahairoi": {
+            "status": "direct",
+            "dir": "s",
+            "r": 16
+          },
+          "place:bethel": {
+            "status": "leader",
+            "dir": "n",
+            "r": 52
+          },
+          "place:paran-region": {
+            "status": "leader",
+            "dir": "s",
+            "r": 24
+          },
+          "place:ur": {
+            "status": "leader",
+            "dir": "nw",
+            "r": 52
+          },
+          "place:shur": {
+            "status": "leader",
+            "dir": "s",
+            "r": 70
+          },
+          "place:dan": {
+            "status": "leader",
+            "dir": "n",
+            "r": 52
+          },
+          "place:beersheba": {
+            "status": "leader",
+            "dir": "se",
+            "r": 70
+          },
+          "place:babylon": {
+            "status": "direct",
+            "dir": "n",
+            "r": 16
+          },
+          "place:harran": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:damascus": {
+            "status": "leader",
+            "dir": "e",
+            "r": 36
+          },
+          "place:egypt": {
+            "status": "leader",
+            "dir": "n",
+            "r": 36
+          },
+          "place:shechem": {
+            "status": "leader",
+            "dir": "ne",
+            "r": 70
+          },
+          "place:gerar": {
+            "status": "leader",
+            "dir": "nw",
+            "r": 70
+          },
+          "place:hovah": {
+            "status": "leader",
+            "dir": "ne",
+            "r": 52
+          },
+          "place:zoar": {
+            "status": "hidden"
+          },
+          "place:mari": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Каркемиш": {
+            "status": "leader",
+            "dir": "w",
+            "r": 52
+          },
+          "wp:wp:Ниппур": {
+            "status": "direct",
+            "dir": "s",
+            "r": 16
+          },
+          "wp:wp:Урук": {
+            "status": "direct",
+            "dir": "n",
+            "r": 16
+          }
+        }
       }
     },
     {
@@ -237,7 +1565,8 @@
           "wp:Ниппур"
         ],
         "leaders": 0,
-        "geoKept": 6
+        "geoKept": 6,
+        "placements": null
       },
       "b": {
         "variant": "B-solved12",
@@ -245,7 +1574,69 @@
         "namesTotal": 12,
         "namesHidden": [],
         "leaders": 3,
-        "geoKept": 6
+        "geoKept": 6,
+        "placements": {
+          "place:salem": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:sodom": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:hebron": {
+            "status": "direct",
+            "dir": "n",
+            "r": 16
+          },
+          "place:paran-region": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:ur": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:dan": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:damascus": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:egypt": {
+            "status": "leader",
+            "dir": "n",
+            "r": 36
+          },
+          "place:gerar": {
+            "status": "leader",
+            "dir": "n",
+            "r": 70
+          },
+          "wp:wp:Каркемиш": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Ниппур": {
+            "status": "direct",
+            "dir": "n",
+            "r": 16
+          },
+          "wp:wp:Урук": {
+            "status": "leader",
+            "dir": "n",
+            "r": 52
+          }
+        }
       },
       "c": {
         "variant": "C-solved25",
@@ -255,7 +1646,132 @@
           "zoar"
         ],
         "leaders": 13,
-        "geoKept": 5
+        "geoKept": 5,
+        "placements": {
+          "place:kadesh": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:salem": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:urfa": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "place:sodom": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:hammam": {
+            "status": "direct",
+            "dir": "n",
+            "r": 16
+          },
+          "place:hebron": {
+            "status": "leader",
+            "dir": "n",
+            "r": 36
+          },
+          "place:lahairoi": {
+            "status": "direct",
+            "dir": "s",
+            "r": 16
+          },
+          "place:bethel": {
+            "status": "leader",
+            "dir": "n",
+            "r": 52
+          },
+          "place:paran-region": {
+            "status": "leader",
+            "dir": "s",
+            "r": 24
+          },
+          "place:ur": {
+            "status": "leader",
+            "dir": "nw",
+            "r": 52
+          },
+          "place:shur": {
+            "status": "leader",
+            "dir": "s",
+            "r": 70
+          },
+          "place:dan": {
+            "status": "leader",
+            "dir": "n",
+            "r": 52
+          },
+          "place:beersheba": {
+            "status": "leader",
+            "dir": "se",
+            "r": 70
+          },
+          "place:babylon": {
+            "status": "direct",
+            "dir": "n",
+            "r": 16
+          },
+          "place:harran": {
+            "status": "direct",
+            "dir": "w",
+            "r": 16
+          },
+          "place:damascus": {
+            "status": "leader",
+            "dir": "e",
+            "r": 36
+          },
+          "place:egypt": {
+            "status": "leader",
+            "dir": "n",
+            "r": 36
+          },
+          "place:shechem": {
+            "status": "leader",
+            "dir": "ne",
+            "r": 70
+          },
+          "place:gerar": {
+            "status": "leader",
+            "dir": "nw",
+            "r": 70
+          },
+          "place:hovah": {
+            "status": "leader",
+            "dir": "ne",
+            "r": 52
+          },
+          "place:zoar": {
+            "status": "hidden"
+          },
+          "place:mari": {
+            "status": "direct",
+            "dir": "e",
+            "r": 16
+          },
+          "wp:wp:Каркемиш": {
+            "status": "leader",
+            "dir": "w",
+            "r": 52
+          },
+          "wp:wp:Ниппур": {
+            "status": "direct",
+            "dir": "s",
+            "r": 16
+          },
+          "wp:wp:Урук": {
+            "status": "direct",
+            "dir": "n",
+            "r": 16
+          }
+        }
       }
     }
   ]

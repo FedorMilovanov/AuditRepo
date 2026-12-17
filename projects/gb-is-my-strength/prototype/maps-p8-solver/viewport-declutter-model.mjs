@@ -132,10 +132,22 @@ function parseTransform(str) {
   return m;
 }
 
-export function extractBaseTexts(svgText) {
+export function extractBaseTexts(svgText, opts = {}) {
   const out = [];
-  const HIDDEN_AT_OVERVIEW = new Set(['routeWaypoints', 'tradeRoutes', 'coordGrid', 'starDeep', 'starMid', 'starField', 'starMilky', 'starShoot', 'starMoriah']);
-  const HIDDEN_CLS = new Set(['lbl-z1', 'lbl-z2', 'region-he']);
+  const bucket = opts.bucket || 'overview';
+  // Правила CSS движка по бакетам (engine-43 ~1232–1248 + 1170):
+  // overview прячет lbl-z1/lbl-z2/region-he + группы routeWaypoints/tradeRoutes/
+  // coordGrid/star*; region — lbl-z2/region-he/coordGrid; detail — ничего из этого;
+  // .lbl-overview показан только на overview.
+  const RULES = {
+    overview: {
+      ids: new Set(['routeWaypoints', 'tradeRoutes', 'coordGrid', 'starDeep', 'starMid', 'starField', 'starMilky', 'starShoot', 'starMoriah']),
+      cls: new Set(['lbl-z1', 'lbl-z2', 'region-he']),
+    },
+    region: { ids: new Set(['coordGrid']), cls: new Set(['lbl-z2', 'region-he', 'lbl-overview']) },
+    detail: { ids: new Set(), cls: new Set(['lbl-overview']) },
+  };
+  const R = RULES[bucket] || RULES.overview;
   // Токенайзер: учитывает '>' внутри кавычек атрибутов и комментарии;
   // стек ведём только по <g>.
   const tokens = svgText.match(/<!--[\s\S]*?-->|<(?:"[^"]*"|'[^']*'|[^'">])*>|[^<]+/g) || [];
@@ -168,7 +180,7 @@ export function extractBaseTexts(svgText) {
           const cls = (attr(attrs, 'class') || '').split(/\s+/).filter(Boolean);
           const style = attr(attrs, 'style') || '';
           const parent = stack[stack.length - 1];
-          const hidden = parent.hidden || (id && HIDDEN_AT_OVERVIEW.has(id)) || cls.some(c => HIDDEN_CLS.has(c)) || /display\s*:\s*none/.test(style) || false;
+          const hidden = parent.hidden || (id && R.ids.has(id)) || cls.some(c => R.cls.has(c)) || /display\s*:\s*none/.test(style) || false;
           stack.push({ m: compose(parent.m, parseTransform(attr(attrs, 'transform'))), id, hidden });
         }
       } else if (name === 'text') {
@@ -184,7 +196,7 @@ export function extractBaseTexts(svgText) {
             anchor: attr(attrs, 'text-anchor') || 'start',
             opacity: Number(attr(attrs, 'opacity') ?? 1),
             cls, gid: parent.id,
-            hidden: parent.hidden || cls.some(c => HIDDEN_CLS.has(c)) || /display\s*:\s*none/.test(style),
+            hidden: parent.hidden || cls.some(c => R.cls.has(c)) || /display\s*:\s*none/.test(style),
             text: '', matrix: compose(parent.m, parseTransform(attr(attrs, 'transform'))),
           };
         }
@@ -318,13 +330,27 @@ export function declutterPass(candidates, reserves, W, H) {
   return result;
 }
 
+export function semanticBucket(route, cam, W) {
+  const cfg = (route.meta && route.meta.semantic_zoom) || {};
+  const overviewMinW = Number(cfg.overview_min_w ?? cfg.overviewMinW) || ENGINE.W0 * 0.68;
+  const detailMaxW = Number(cfg.detail_max_w ?? cfg.detailMaxW) || ENGINE.W0 * 0.34;
+  const overviewMinDensity = Number(cfg.overview_min_units_per_pixel ?? cfg.overviewMinUnitsPerPixel) || 1.25;
+  const detailMaxDensity = Number(cfg.detail_max_units_per_pixel ?? cfg.detailMaxUnitsPerPixel) || 0.72;
+  if (cam.w >= overviewMinW) return 'overview';
+  const upp = cam.w / W;
+  if (upp >= overviewMinDensity) return 'overview';
+  if (cam.w <= detailMaxW && upp <= detailMaxDensity) return 'detail';
+  return 'region';
+}
+
 // ── Полная симуляция одного вьюпорта ──
 export function simulate(route, baseTexts, W, H, opts = {}) {
   const charW = opts.charW ?? 0.55;
   const reserveScale = opts.reserveScale ?? 1;
   const cam = cameraFor(route, W, H);
+  const bucket = opts.bucket || semanticBucket(route, cam, W);
   const reserves = layoutReserves(W, H, reserveScale);
-  const items = routeCaptionItems(route);
+  const items = routeCaptionItems(route, { allPlaces: bucket !== 'overview' });
   const candidates = [];
   for (const it of items) {
     const box = itemBox(it, cam, W, H, charW, false);
@@ -332,6 +358,7 @@ export function simulate(route, baseTexts, W, H, opts = {}) {
     candidates.push({ key: it.kind + ':' + it.id, rank: it.rank, isActive: 1, canMirror: it.canMirror, box, mirrorBox });
   }
   for (const t of baseTexts) {
+    if (t.neverHidden) continue;                   // вне declutter (не [data-map-declutter-annotation])
     if (t.hidden || !t.positioned) continue;        // bucket CSS или не позиционирован
     const box = textBox(t, cam, W, H, charW);
     candidates.push({ key: 'ann:' + t.text.slice(0, 24), rank: 4, isActive: 1, canMirror: false, box, mirrorBox: null });
@@ -347,8 +374,15 @@ export function simulate(route, baseTexts, W, H, opts = {}) {
     const v = verdicts.get(c.key);
     if (inView && vis05 && v !== 'hidden') counted.push(c.key);
   }
+  for (const t of baseTexts) {
+    if (!t.neverHidden) continue;
+    const b = textBox(t, cam, W, H, charW);
+    if (b.right > 0 && b.bottom > 0 && b.left < W && b.top < H && b.right - b.left > 0.5 && b.bottom - b.top > 0.5) {
+      counted.push('ann:' + t.text.slice(0, 24));
+    }
+  }
   return {
-    viewport: `${W}x${H}`, view: cam, counted, hidden: [...verdicts.entries()].filter(([, v]) => v === 'hidden').map(([k]) => k),
+    viewport: `${W}x${H}`, bucket, view: cam, counted, hidden: [...verdicts.entries()].filter(([, v]) => v === 'hidden').map(([k]) => k),
     verdicts, visibleLabels: counted.length + ENGINE.COMPASS_TEXTS,
   };
 }
@@ -358,10 +392,54 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const argv = process.argv.slice(2);
   const arg = (k) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : null; };
   const route = JSON.parse(fs.readFileSync(arg('route'), 'utf8'));
-  const baseTexts = extractBaseTexts(fs.readFileSync(arg('base'), 'utf8'));
-  const charW = Number(arg('charw') || 0.55);
-  const reserveScale = Number(arg('reserve-scale') || 1);
-  console.log(`base texts: ${baseTexts.length} (visible@overview: ${baseTexts.filter(t => !t.hidden).length})`);
+  const charW = Number(arg('charw') || 0.64);
+  const reserveScale = Number(arg('reserve-scale') || 0.6);
+  const bucketOpt = arg('bucket');   // overview|region|detail|auto (auto по умолчанию)
+  const oneVp = arg('viewport');     // например 1440x900 — один прогон с деталями
+
+  // Бакет нужен до разбора base.svg (правила видимости текстов зависят от него).
+  const probeW = oneVp ? Number(oneVp.split('x')[0]) : MATRIX[0].w;
+  const probeH = oneVp ? Number(oneVp.split('x')[1]) : MATRIX[0].h;
+  const probeCam = cameraFor(route, probeW, probeH);
+  const bucket = (!bucketOpt || bucketOpt === 'auto') ? semanticBucket(route, probeCam, probeW) : bucketOpt;
+  // --base принимает список файлов через запятую: движок инлайнит вложенные
+  // <image href="*.svg"> в #me-base-geo (inlineNestedBaseGeo), поэтому обёртка
+  // вроде karty/ishod/base.svg = транзитивно география avraam/base.svg.
+  const baseTexts = (arg('base') || '').split(',').filter(Boolean).flatMap((f, i) =>
+    extractBaseTexts(fs.readFileSync(f, 'utf8'), { bucket }).map(t => ({ ...t, source: f, nested: i > 0 })));
+
+  // --authority <pihahiroth-authority.json>: подписи коридоров (labelPos,
+  // shortLabel, anchor middle, 8px) = [data-map-declutter-annotation]; плюс
+  // страницная caption «Пи-Гахироф…» (384,846, 9px) — ВНЕ declutter (не item).
+  const authPath = arg('authority');
+  if (authPath) {
+    const auth = JSON.parse(fs.readFileSync(authPath, 'utf8'));
+    for (const c of (auth.corridors || [])) {
+      baseTexts.push({
+        x: c.labelPos[0], y: c.labelPos[1], font: 8, anchor: 'middle', opacity: 1,
+        cls: [], gid: null, hidden: false, positioned: true, matrix: [1, 0, 0, 1, 0, 0],
+        text: c.shortLabel,
+      });
+    }
+    if (auth.placeId === 'pihahiroth') {
+      baseTexts.push({
+        x: 384, y: 846, font: 9, anchor: 'middle', opacity: 1,
+        cls: [], gid: null, hidden: false, positioned: true, matrix: [1, 0, 0, 1, 0, 0],
+        text: 'Пи-Гахироф — точное место не установлено', neverHidden: true,
+      });
+    }
+    console.log(`authority: +${(auth.corridors || []).length} corridor labels${auth.placeId === 'pihahiroth' ? ' +1 page caption (вне declutter)' : ''}`);
+  }
+  console.log(`bucket=${bucket} | base texts: ${baseTexts.length} (visible@bucket: ${baseTexts.filter(t => !t.hidden).length})`);
+
+  if (oneVp) {
+    const [W, H] = oneVp.split('x').map(Number);
+    const r = simulate(route, baseTexts, W, H, { charW, reserveScale, bucket });
+    console.log(`\n${oneVp} → visibleLabels=${r.visibleLabels} (compass ${ENGINE.COMPASS_TEXTS} скрыт CSS)`);
+    console.log('counted:', r.counted.join(' | '));
+    console.log('hidden :', r.hidden.join(' | ') || '—');
+    process.exit(0);
+  }
   if (argv.includes('--calibrate')) {
     // Калибровка на 2 вьюпортах (1920×1080→20, 360×740→15), предсказание 6 остальных.
     const cal = [MATRIX[0], MATRIX[7]];

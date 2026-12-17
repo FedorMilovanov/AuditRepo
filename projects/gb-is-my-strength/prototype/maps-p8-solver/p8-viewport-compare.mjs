@@ -105,10 +105,11 @@ function solveP8(items, cam, reserves, W, H, charW) {
 }
 
 function runVariant(name, captions, annotations, cam, reserves, W, H, charW, useP8) {
-  let verdicts, leaders = 0;
+  let verdicts, leaders = 0, placements = null;
   if (useP8) {
     const solved = solveP8(captions, cam, reserves, W, H, charW);
     leaders = solved.leaders;
+    placements = Object.fromEntries([...solved.result.entries()].map(([k, v]) => [k, v.status === 'hidden' ? { status: 'hidden' } : { status: v.status, dir: v.dir, r: v.r }]));
     // аннотации — фоновый слой: авторские позиции, уступают решённым подписям
     verdicts = new Map();
     const fits = makeFits(reserves, W, H);
@@ -147,7 +148,7 @@ function runVariant(name, captions, annotations, cam, reserves, W, H, charW, use
     const v = verdicts.get('ann:' + t.text.slice(0, 24));
     return v === 'visible' || v === 'visible-mirrored';
   }).length;
-  return { variant: name, namesVisible, namesTotal: captions.length, namesHidden, leaders, geoKept };
+  return { variant: name, namesVisible, namesTotal: captions.length, namesHidden, leaders, geoKept, placements };
 }
 
 // ── CLI ──
