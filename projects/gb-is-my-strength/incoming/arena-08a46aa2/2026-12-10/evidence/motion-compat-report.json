@@ -5,7 +5,7 @@
   "yakor_source_dir": "/tmp/peer/yakor/ts",
   "yakor_skipped": null,
   "runtime": "node v22.22.3 (--experimental-strip-types)",
-  "generated": "2026-12-17T19:35:18.254Z",
+  "generated": "2026-12-17T20:18:00.827Z",
   "checks": {
     "Y1_yakor_api_present": true,
     "Y2_true_reduced_single_frame": true,
