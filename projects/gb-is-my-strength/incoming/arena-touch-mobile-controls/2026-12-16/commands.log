@@ -180,3 +180,10 @@ LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bi
 cp /tmp/touch-evidence-probe23.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe23.json
 cp /tmp/arena-browser/probe23.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe23.mjs
 # PASS: after open viewer image loads; left and right image swipes both leave viewer open, preserve Gill I URL and available neighbor targets; errors=[] in both runs.
+
+# Check Atlas modal gesture-origin handling: close-button-start swipe versus image-center swipe. A local synthetic 640x480 PNG stands in only for Wikimedia responses.
+node -e "const sharp=require('/tmp/gb-audit/node_modules/sharp'); sharp({create:{width:640,height:480,channels:3,background:{r:35,g:90,b:130}}}).png().toFile('/tmp/photo-fixture.png')"
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe24.mjs > /tmp/touch-evidence-probe24.json
+cp /tmp/touch-evidence-probe24.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe24.json
+cp /tmp/arena-browser/probe24.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe24.mjs
+# OBSERVED (not defect-admitted): both left swipes, including one begun on the modal close button, advance to the next photo and keep modal open; errors=[].

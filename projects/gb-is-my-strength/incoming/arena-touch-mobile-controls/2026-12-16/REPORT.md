@@ -163,6 +163,14 @@
 - Applicability: повторный тест начинался по центру открытого `img`, а не по backdrop; image bounds не были нулевыми.
 - What this evidence does **not** prove: что zoom/dismiss обязателен; не касается согласия/гейта `photoLoading: 'on-demand'`, который работает как задумано.
 
+### Supplemental witness `ATLAS-PHOTO-MODAL-CONTROL-ORIGIN-SWIPE`
+
+- Purpose: verify whether a horizontal gallery gesture begun on the modal close button is treated as a control gesture or as gallery navigation; this is a review candidate only, not an admitted defect.
+- Method: `/karty/avraam/?place=ur`, mobile Chromium emulation `390×844`; open the photo modal after using the on-demand photo gate, with Wikimedia responses replaced by a synthetic 640×480 PNG. In one fresh run swipe left 220 px from the center of the 44×44 close button; in a control run swipe left from the center of the displayed image.
+- Results: both gestures keep the modal open and advance from the first photo «СЕЙЧАС» to the next photo «УР · ЛИРА»; the source and caption change. Both have `errors: []`. A normal close-button tap was separately verified in `probe18.json`.
+- Evidence: [probe24.json](evidence/probe24.json); [harness](harness/probe24.mjs).
+- Interpretation boundary: runtime behavior is certain at this anchor, but whether a swipe starting on a visible close control should instead be ignored is an owner/interaction-contract question. Do not count this as an additional defect without that decision.
+
 ## 2. Confirmations and extensions
 
 ### Confirm selected touch controls on this anchor
@@ -183,6 +191,7 @@
 | Quiz on Hermenevtika | pass: real tap opens four options | [touch-results.json](evidence/touch-results.json), [screenshot](evidence/quiz-inline-herm.png) |
 | Gill horizontal table/shelf | pass: actual overflowing table and shelf scroll horizontally; URL does not navigate | [probe6.json](evidence/probe6.json) |
 | Article image-viewer swipe containment | pass: left/right touch swipes over the open image leave the modal open and the underlying Gill I URL unchanged; no page errors | [probe23.json](evidence/probe23.json), [harness](harness/probe23.mjs) |
+| Atlas photo-modal close-control swipe | observed: left swipe from close button advances to next photo just like image-origin swipe; contract not established, so not a defect claim | [probe24.json](evidence/probe24.json), [harness](harness/probe24.mjs) |
 | Viewport | pass: sampled routes include viewport meta; portrait `innerWidth=390`, document scroll width 390; no viewport-width overflow detected | `probe3` result retained in session notes; initial raw output was not persisted as an evidence file. This is a scope limitation, not a failure claim. |
 
 ### Supplementary targeted probes (2026-12-16)
@@ -278,7 +287,7 @@ These checks resolve the remaining exploratory items without adding new defect c
 
 ## 8. Owner decisions
 
-- Decision needed: whether image pinch and swipe-down dismissal are supported product requirements; whether `#gb-hl-handle` is intended as a drag target; whether Gill v2.9 is binding for both bars/tap-toggle on current Gill surfaces.
+- Decision needed: whether image pinch and swipe-down dismissal are supported product requirements; whether a horizontal gallery swipe begun on the atlas photo modal’s close button should advance the gallery or be rejected; whether `#gb-hl-handle` is intended as a drag target; whether Gill v2.9 is binding for both bars/tap-toggle on current Gill surfaces.
 - Available options: implement and test gestures; explicitly document button/backdrop-only controls; remove/alter misleading affordances; revise canonical mockup only with owner approval.
 - Trade-offs: gestures improve direct manipulation but increase conflicts with browser navigation, nested scrollers, and zoom; keeping explicit controls is simpler but does not satisfy familiar mobile gestures.
 - Default recommendation: repair the two proven swipe-navigation failures and either activate or neutralize the library handle; treat Gill mismatch as owner-confirmed reference regression; park photo gestures until contract is explicit.
@@ -296,7 +305,7 @@ These checks resolve the remaining exploratory items without adding new defect c
 - `REPORT.md` — findings and claim boundaries;
 - `commands.log` — reproduction and evidence-copy commands;
 - `evidence/` — JSON/browser output and selected screenshots;
-- `harness/` — touch harness, probes 1–23 and focused retest.
+- `harness/` — touch harness, probes 1–24 and focused retest.
 
 [swipe-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/js/floating-cluster-controller.js#L3262-L3273
 [library-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/js/reader-library-presenter.js#L350-L362
