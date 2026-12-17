@@ -278,6 +278,17 @@ gear icon; untouched here) and `strangler:smoke` in non-production-like mode
 
 ## Handoff to MAX GB (via PR #769)
 
+> **UPDATE 2026-12-17 — the repair is not integrable as recorded on current `main`.**
+> Product `main` advanced to `b17c05666` (`fix(css): enforce governed priority ceilings for every
+> layer root`, #2574). On that head, applying the diff below makes
+> `node scripts/css-layer-baselines-contract-test.js` **fail** (CI step
+> `source-authority-contract.yml`): `css/floating-cluster.css` carries **523 `!important` against
+> a hard ceiling of 524** (1 headroom), and the repair adds 5 literal occurrences (3 declarations
+> + 2 inside the explanatory comment, which the validator counts), while also dropping layered
+> coverage 10.1% → 10.0% below the ratchet floor. Options A/B/C and the exact reproduction are in
+> [`2026-12-17-gill-repair-css-layer-blocker.md`](2026-12-17-gill-repair-css-layer-blocker.md).
+> The defect itself is unchanged and OPEN; only the repair's integrability is blocked.
+
 **Owner directive (2026-12-16):** this repair is handed to MAX GB through this existing PR.
 MAX GB holds Product write access and organises delivery through the appropriate writer after
 its own intersection check. This agent did not expand or bypass Product write access, and will
