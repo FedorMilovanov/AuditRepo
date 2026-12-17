@@ -236,3 +236,15 @@ These are peer resources, not this agent's own work and not automatic Product au
 - **Blockers:** Playwright browser binary absent; owner/browser acceptance pending; Product writes out of scope; overlapping open PRs require MAX ATLAS coordination.
 
 This checkpoint is an identification and coordination record only. It does not assign ownership, admit MASTER rows, approve a Product implementation, or declare release readiness.
+
+## 9. Current Product-main re-anchor addendum
+
+This addendum supersedes the historical Product anchor and availability fields above for the current MAX ATLAS map handoff; the earlier checkpoint remains preserved as dated historical evidence.
+
+- Current Product `main`: `e86fac109c7d6888d60c0e4c47925e387daf42ca`.
+- W13 merge ancestor: `7de3dfafc06a7b47a8902dd52b565997db2fbcff`; no map-surface changes were found from `b17c05666f3c4479781d4f6b7f8e73eab228b5f7` to the current release SHA.
+- Current W13 paths: `src/components/karty/avraam/AvraamMap.astro`, `docs/atlas/avraam-edition.json`, `public/karty/avraam/atlas-w13/route-1d0708dfd4909c48.json`, `public/karty/avraam/atlas-w13/66c6ad36a9d15d33-map-engine.js`, `atlas-fea1400ffb661820.css`, `base-b072eb98a7106298.svg`, and `integrity.json`.
+- Current source/static reruns: route validation 11/11; Avraam 57/57; strict-native Karty parity PASS; MapEngine `0.61.0` sync PASS; uncertainty 11 routes/0 areas; publication 11 routes/10 checked with `nachalo` withheld; W13 verifier `33 assets OK`.
+- Product’s exact-SHA Pages pipeline succeeded: Deploy run `50052178357`, Pages deployment record `8632390485`, Deployment Witness Ledger `50056929748`, and Live Mobile PDF Print Witness `50056929749`. These are external Product witnesses, not AuditRepo owner acceptance.
+- AuditRepo current branch/readback: `arena/e550618b-auditrepo` at `71fee9aaa3aa0343c49fe26bb03de36f1268d441`, matching `origin`; portable parity/family-routing fixture remains `20 assertions passed`, with `git diff --check` clean.
+- API limitation: GitHub Actions metadata and artifact inventory were readable, but the witness ZIP download redirected outside the permitted GitHub/API path and could not be extracted locally. No independent live HTML/resource marker/hash readback was performed; no owner, visual, accessibility, mobile, performance, print, or release acceptance is claimed by this AuditRepo record.
