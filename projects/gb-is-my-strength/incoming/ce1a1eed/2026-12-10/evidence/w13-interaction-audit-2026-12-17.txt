@@ -52,3 +52,25 @@ style engine), evidence/img/w13-landscape.jpg (844×390, stageH317, chips all vi
 
 Limits: single run per step; museum card count not recounted; afterprint path not triggered
 (source-identical root cause); harness = replica structure, not full Astro dist build.
+
+== ADDENDUM (same day): F-W13-1 severity qualification + museum structure ==
+Stepwise re-probe (mark timing corrected: select() fires change synchronously, so the
+artwork-switch error appears under the preceding mark):
+- **Live confirmation**: `PAGE[ready→artA]: map is not defined` on artwork H→A switch —
+  the ReferenceError fires as described in F-W13-1.
+- **Severity qualification — NO observed stale-label consequence**: after the failed
+  refreshLabels call, label theming is CORRECT for the new style: АНАТОЛИЯ fill
+  rgb(238,238,241)→**rgb(81,64,45)**, СРЕДИЗЕМНОЕ МОРЕ →**rgb(18,55,78)** (dark-on-light
+  appropriate for A·Рельеф), font sizes re-bucketed (29→26px etc.), visible text count
+  29→30. Label theme is evidently driven by `body[data-art]` CSS (and/or engine-internal
+  listeners), NOT only by the skipped `map.refreshLabels()`. => F-W13-1 = real console
+  ReferenceError + skipped refresh call, **user-visible impact not observed** (fix still
+  warranted: error noise masks real failures; afterprint path untested visually).
+- Museum `#collection` structure: HEADER + DIV#readingPane(6 children); best-filled
+  container = SVG `g` with 151 children (map preview inside dialog); **19 clickable
+  elements (button+a)** inside the dialog — plausibly the peer's "collection cards: 19"
+  definition (their count NOT independently confirmed as "cards"); heading «Музей на карте»
+  ✓; dialog textLen 575.
+- Museum-close ReferenceError: appeared in the stepwise run (museum-close mark) but not in
+  this re-run — path/timing dependent (close-handler reaches `map` only via some routes);
+  artwork-switch path is deterministic.
