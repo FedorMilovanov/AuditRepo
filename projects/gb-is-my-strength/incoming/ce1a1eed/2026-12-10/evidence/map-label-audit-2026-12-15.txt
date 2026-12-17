@@ -59,3 +59,19 @@ evidence/img/avraam-map-390.jpg (md5 a25ccec36797).
 маршрут без gsap работают (кадры выше). Один прогон/вьюпорт. PR #2557 (W15
 « enlarged touch targets ») не собирал — числа = main; после merge нужен
 повторный probe (рекомендация: тот же probe-avraam.mjs).
+
+== APPENDIX (2026-12-17): W27 release-blocker of PR #2557 — INDEPENDENT CONFIRMATION ==
+Read-only на точных головах (ничего не изменено):
+- Опубликованный route @488b13ae: public/karty/avraam/atlas-w13/route-53e5d6073ec62146.json
+  → meta.stats.photos=40, Σ places[].photos.length=38 (22 places, 18 с фото) — MISMATCH 40≠38 ✓ (W27 подтверждён пересчётом с нуля).
+- Канонический route main @03a4b617 (karty/avraam/route.json): stats=40, Σ=40 — самосогласован;
+  дефект = именно W13-трансформация публикации, не источник.
+- AvraamMap.astro @488b13ae строка 46: статический фолбэк «…40 фотографий» — литерал ≠ инвентарь (38).
+- stats.places=19 vs places.length=22 — КОРРЕКТЕН (19 route + 3 context); сломан только photos-инвариант.
+- Точный дифф исключённых ссылок (canonical − published) = 2 шт, обе PikiWiki Сихем:
+  127960 «the gates of shechem – current and ancient» + 127961 «… ancient roman», оба ?width=1280.
+  → уточнение к W27: named provenance исключений = Shechem-gates (не Damascus Gate); численно (2) сходится.
+- Verdict: W27 = real release defect; фикс-лист W27 (publishedPhotoCount из трансформированного route,
+  assert в edition pipeline + dossier, фолбэк из generated summary, 2 negative controls,
+  разделение canonical vs published counts) — принят как верный.
+- Relay: #734 comment 7805764922 (2026-12-17).
