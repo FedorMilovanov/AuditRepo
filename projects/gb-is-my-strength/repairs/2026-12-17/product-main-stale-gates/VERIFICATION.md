@@ -22,7 +22,10 @@ Also re-run with the patch applied: `npm run engine:contracts` → **exit 0**.
 `npm run engine:sweep` could not run in the audit clone (requires `node_modules`, absent) — it is
 not affected by the patch (it does not read the guard or the mobile bar).
 
-The patch was reverted afterwards; `git status` clean.
+Dead-code check after the patch: `grep -n "mobGillThemeBtn\|theme-glyph"` on
+`GillSeriesMobileBar.astro` → no hits; the surviving `syncGillThemeSegment` work (sepia attribute
+on `[data-gill-v16]`, `aria-pressed` on `[data-gill-theme-btn]`) is unchanged. `git apply --check`
+clean on `e86fac109`; the patch was reverted afterwards and `git status` is clean.
 
 ## G2 — `dist-smoke-audit.js` / `data/route-profiles/dev-astro-test.json`
 

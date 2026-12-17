@@ -107,6 +107,11 @@ Minor related dead code: `GillSeriesMobileBar.astro:161` still listens on
 4. Narrow the dead `.mobile-bottom-bar .gb-theme-toggle` selector at `GillSeriesMobileBar.astro:161`.
 5. Re-run `npm run engine:guard` on clean `main` and require exit 0; only then is the guide's
    pre-submit rule satisfiable again.
+6. Remove the dead theme-cycle block in `syncGillThemeSegment` (`#mobGillThemeBtn` no longer
+   exists anywhere; `grep -rn mobGillThemeBtn` → the single block that queries it). It is a
+   leftover of the pre-`ba9552dd5` canon and it is why `mustNot(bar, 'class="theme-glyph"')`
+   was a false green: the file still mentioned `.theme-glyph`, but in dead JS rather than in
+   markup — a markup-aware guard is the fix, and the dead block should go.
 
 ---
 
@@ -149,6 +154,16 @@ build-only, absent from production-like dist by design, and already tolerated as
 `scripts/dist-publication-audit.js:344`.
 
 ---
+
+## CI context (checked 2026-12-17)
+
+The repository's **main-branch CI is green**: every non-diagnostics workflow run on `main` in the
+last day finished `success`, including `Source Authority Contract` (12:24 UTC, i.e. on `e86fac109`)
+and `Shared Files Guard`. So G1 (`gill:chrome:guard`) and G2 (`strangler:smoke`) are **manually
+run** gates (`npm run engine:guard`, `npm run strangler:smoke`) that are not part of the passing
+CI matrix — which explains why the red state persisted unnoticed. This lowers their urgency but
+not their correctness value: `docs/WORK_MODES.md:55` lists the shared guard as a SYSTEM
+pre-submit rule.
 
 ## Status boundary
 

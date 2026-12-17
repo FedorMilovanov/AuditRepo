@@ -25,7 +25,13 @@ the shared `ReaderMobileSettingsButton.astro` (sliders icon). The guard still re
   `enhancements.js`, `MutationObserver`, `.reader-setting-btn`, `gbLegacyReaderSettingsRetired`);
 - narrows the dead selector at `GillSeriesMobileBar.astro:161`
   (`.mobile-bottom-bar .gb-theme-toggle, .gbs-theme-corner .gb-theme-toggle` →
-  `.gbs-theme-corner .gb-theme-toggle`).
+  `.gbs-theme-corner .gb-theme-toggle`);
+- **removes the dead theme-cycle code** in `syncGillThemeSegment`: `const label`, `const glyph`
+  and the whole `mobGillThemeBtn` block. `#mobGillThemeBtn` no longer exists anywhere in the
+  repository (`grep -rn mobGillThemeBtn` → 1 hit, this block), so the block never ran; it is a
+  leftover from the pre-`ba9552dd5` canon and the reason the guard's
+  `mustNot(bar, 'class="theme-glyph"')` was a false green — the file still mentioned
+  `.theme-glyph`, but in dead JS, not in markup.
 
 ## G2 — `strangler:smoke` still expects a page deleted in July
 

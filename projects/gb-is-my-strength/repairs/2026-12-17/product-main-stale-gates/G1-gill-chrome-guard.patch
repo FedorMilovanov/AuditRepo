@@ -40,10 +40,25 @@ index 7b6f1fd8b..0ba5ffcc0 100644
  // ── Forbidden pre-canonical fallbacks (the regression itself) ─────────────────
  mustNot(bar, 'data-gill-theme-cycle', 'самодельный theme-cycle (text-glyph)');
 diff --git a/src/components/article-pilots/gill-series/GillSeriesMobileBar.astro b/src/components/article-pilots/gill-series/GillSeriesMobileBar.astro
-index d16924dd1..10bd196b1 100644
+index d16924dd1..de1664455 100644
 --- a/src/components/article-pilots/gill-series/GillSeriesMobileBar.astro
 +++ b/src/components/article-pilots/gill-series/GillSeriesMobileBar.astro
-@@ -158,7 +158,7 @@ const page = config.pages[pageId];
+@@ -131,14 +131,6 @@ const page = config.pages[pageId];
+       if (theme === 'sepia') gillRoot.setAttribute('data-gill-reader-theme', 'sepia');
+       else gillRoot.removeAttribute('data-gill-reader-theme');
+     }
+-    const label = theme === 'dark' ? 'Ночь' : theme === 'sepia' ? 'Сепия' : 'День';
+-    const glyph = theme === 'dark' ? '☾' : theme === 'sepia' ? '◐' : '☀';
+-    const cycleBtn = document.getElementById('mobGillThemeBtn');
+-    if (cycleBtn) {
+-      cycleBtn.setAttribute('aria-label', 'Тема: ' + label);
+-      const glyphNode = cycleBtn.querySelector('.theme-glyph');
+-      if (glyphNode) glyphNode.textContent = glyph;
+-    }
+     document.querySelectorAll('[data-gill-theme-btn]').forEach((button) => {
+       button.setAttribute('aria-pressed', (button as HTMLElement).dataset.theme === theme ? 'true' : 'false');
+     });
+@@ -158,7 +150,7 @@ const page = config.pages[pageId];
    function initGillThemeSync() {
      syncGillThemeSegment();
      document
