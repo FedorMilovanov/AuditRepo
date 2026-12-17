@@ -11,3 +11,4 @@ export * from './vt.js';
 export * from './touch.js';
 export * from './barrier.js';
 export * from './fit-policy.js';
+export * from './a11y.js';
