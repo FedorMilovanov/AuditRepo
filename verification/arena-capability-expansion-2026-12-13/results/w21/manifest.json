@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-16",
+  "status": "WRITER_SESSION_EVIDENCE_NOT_INDEPENDENT_ACCEPTANCE",
+  "branch": "arena/c13e3c10-auditrepo",
+  "sourceHeadBeforeW21Changes": "a4d963ca135ad21f1a9241166388f4cc2f788413",
+  "catalogVersion": "2026-12-16-w21-2",
+  "platform": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "python": "CPython 3.11.2",
+    "node": "v22.22.3",
+    "npm": "10.9.8"
+  },
+  "positiveProfileReceipts": {
+    "ocr": "ocr-closure.json",
+    "documents": "documents-closure.json",
+    "media": "media-closure.json",
+    "chromium": "chromium-closure.json",
+    "documents-optional": "documents-optional-closure.json"
+  },
+  "truthfulSpecialProfileReceipts": {
+    "webkit": "webkit-partial.json",
+    "firefox": "firefox-blocked.json"
+  },
+  "negativeControlReceipts": {
+    "mismatchedTransitiveNpmSha256PreflightNoInstaller": "negative-transitive-hash.json"
+  },
+  "regressionCommand": "python3 scripts/arena-runtime-manager/dependency_lock_test.py",
+  "regressionResult": "20/20 PASS",
+  "exactHeadCi": {
+    "head": "5939f917aaa9238a6415efb8c019bbe23dcd17fe",
+    "workflowPreflight": {
+      "runId": 49897767723,
+      "conclusion": "success"
+    },
+    "validate": {
+      "runId": 49897767789,
+      "conclusion": "success"
+    },
+    "followupDocumentationHead": {
+      "head": "8f2e140776bc97d215f1ab074b7443448576b9d9",
+      "workflowPreflight": {
+        "runId": 49898119728,
+        "conclusion": "success"
+      },
+      "validate": {
+        "runId": 49898119780,
+        "conclusion": "success"
+      }
+    },
+    "environmentIsolationCodeHead": {
+      "head": "a31c0dad04bba7f4aac10122f70bfa56fb078ab3",
+      "workflowPreflight": {
+        "runId": 49900560165,
+        "conclusion": "success"
+      },
+      "validate": {
+        "runId": 49900560144,
+        "conclusion": "success"
+      }
+    }
+  },
+  "limits": [
+    "All receipts are writer-generated and session-specific; no independent acceptance is claimed.",
+    "Supported route remains target-specific to Linux x86_64 / CPython 3.11.2 marker environment.",
+    "Firefox-alt and node-runtime package installation were not replayed; WebKit remains incomplete; browser/runtime operations were not tested.",
+    "No warm-cache poisoning control against a real npm cache was independently executed; tests and implementation use a fresh prefix-specific cache and local verified file resolutions.",
+    "W16-IA-001 remains open pending independent review and acceptance."
+  ],
+  "receiptSha256": {
+    "chromium-closure.json": "25e8226dcbf630164ac7c458c41edafc570999cfb7833c269f00d5d77546eac3",
+    "documents-closure.json": "6e7d3b6b520177cdfb3159858714db7a80f0b7eb5915da8d603f146e7aebdb86",
+    "documents-optional-closure.json": "8747520c13ae356ecafb06d146283c445f493e2fe22b40b88efd303445c39745",
+    "firefox-blocked.json": "ff0ba662c61741a1552d019c0db1b7dfc7d87b6605044d9ba033c4394ad1521d",
+    "media-closure.json": "9914a3e84ab89aed8f1ad147bd6e8e26389b99d0a54af3f797896e1a08403287",
+    "negative-transitive-hash.json": "b24c81a836a575bf42f92a5df9dfaad750074eef4ef8d42fe3b989e640344c8c",
+    "ocr-closure.json": "40ca0eb0defa9257c27027731d2cfee8f067f34f6b95e80a47cc6339e8640505",
+    "ocr-physical-inventory-replay.json": "f23af2d9cd4c653494a868afb34c528971327e657c453bf96a83ae1a5cb19f48",
+    "poisoned-environment-controls.json": "50aa807e4905a82465cacad711a5173797d7c5c1d18742e00d31a6125b716de3",
+    "poisoned-environment-documents.json": "a70cfe070ea7934740ad07749021aa6561e4f05afd8a1964c5f87c332b4d4045",
+    "webkit-partial.json": "2bb670c57673ee48d08660c5bbce3e2da1321d849e9d532145706e97fd057179"
+  },
+  "poisonedEnvironmentControl": {
+    "receipt": "poisoned-environment-documents.json",
+    "summary": "poisoned-environment-controls.json",
+    "sourceHead": "8f2e140776bc97d215f1ab074b7443448576b9d9",
+    "result": "preload absent; PIP_REQUIREMENT/PIP_CONFIG_FILE extra wheel absent; exact closure match"
+  },
+  "environmentIsolationControl": {
+    "receipt": "poisoned-environment-documents.json",
+    "summary": "poisoned-environment-controls.json",
+    "baseHead": "8f2e140776bc97d215f1ab074b7443448576b9d9",
+    "managerSourceSha256": "72c10d2b8a46f7f5d7713e5e20b07af6c5a01271882b15c79fa63f3ae3e7eceb",
+    "testSourceSha256": "af8d1ce801a088ea408c56638dae67dd94433bb3d8a8f3ccceed5a69c0c1c08d",
+    "result": "No inherited NODE_OPTIONS preload or PIP_REQUIREMENT/PIP_CONFIG_FILE extra distribution; installed closure matched",
+    "testedImplementationHead": "a31c0dad04bba7f4aac10122f70bfa56fb078ab3"
+  },
+  "physicalTreeControl": {
+    "positiveReceipt": "ocr-physical-inventory-replay.json",
+    "negative": "unapproved node_modules/auditextra rejected when expected npm set empty",
+    "integrationStatus": "writer working tree; exact commit pending"
+  }
+}
