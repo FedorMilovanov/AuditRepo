@@ -394,3 +394,37 @@ Pinned #739 сдвинут: `eb2b837f` → **`34bcbb55d7445d2a7fcba672c1b3c49c0a
 5. **Регрессии:** module 25/25, radial 8/8, edge-route 8/8, portability 9/9 (Product `e86fac1`).
 
 **Итог дуэли контрпримеров:** общий контрпримерный набор барьера держится с обеих сторон (мой Y14 ↔ их расширенный suite); общий live-гейт симметричен (`GB_PRODUCT_DIR` ↔ `GB_DATA_DIR`); приёмка моего checkpoint `89f9db9`/регрессий подтверждена ими.
+
+## 20. Инструкция владельца #609: канонические Arena-доки прочитаны, receipt (2026-12-17)
+
+**Источник:** issue #609 («Owner instruction — applies to every active Arena session», тело обновлено 2026-12-17T19:43Z) — требует перед следующей существенной environment-dependent фазой прочитать6 канонических модулей, подтвердить инструкцию в relevant PR и дать capability-evidence в следующем handoff.
+
+**Прочитано с `origin/main` (полностью, кроме секций CAPABILITY_MATRIX, не относящихся к моей работе):** `ARENA_AGENT_MASTER_PROMPT.md` (§1–13), `CAPABILITY_MATRIX.md` (browser/git/host/packaging-строки), `ARENA_ENVIRONMENT_PASSPORT.md`, `ARENA_COLLABORATIVE_WORKFLOW.md`, `ARENA_GIT_WORKFLOW.md`, `ARENA_HOST_TOOLS_NETWORK.md`. Старый `SANDBOX-ENV-2026-06-21.md` — исторический снапшот, как в инструкции, не использовался.
+
+**Найденные и закрытые расхождения с моей практикой:**
+1. **Валидатор я гонял через `| tail`** — ловушка гит-модуля: пайп маскирует FAIL (exit пайпа = exit tail). Теперь: запуск unpiped + явный `rc=$?` (сегодня: `AUDITREPO VALIDATION: PASS`, `exit=0`).
+2. **Recovery после10 re-clone'ов** — сверен с §5 git-модуля: каждый `reset --hard` шёл ТОЛЬКО после проверки `staged == FETCH_HEAD` (собственный remote-commit, identity через `ls-remote` до и после), никаких force-push/clean/чужих веток; незнакомые изменения не удалялись. Соответствует правилу «сравнивай происхождение файлов и сохраняй неизвестное».
+3. **Push-ритуал** — перед каждым пушем обновлялось состояние linked PR (#741 open, head), после — `ls-remote` readback; stage только явный путь `projects/.../incoming/arena-08a46aa2/`, никогда `git add -A`.
+
+**Readiness receipt (текущая сессия, факты今天, не из паспорта):**
+```text
+ENVIRONMENT_SESSION: после instance-recreation (10-й re-clone восстановлен ранее в сессии); вход — «ПРОДОЛЖАЙ»
+OS / ARCH:           Debian GNU/Linux 12 (bookworm), Linux x86_64, 2 vCPU
+RUNTIMES:            node v22.22.3 · npm 10.9.8 · python 3.11.2 · git 2.39.5 · gh 2.23.0
+REPO / BRANCH / BASE_SHA: AuditRepo / arena/08a46aa2-auditrepo / HEAD 69a66f1 (readback == remote)
+RELEVANT CAPABILITIES:
+  - git/gh push+PR: READY_VERIFIED — git 2.39.5, gh 2.23.0 — ls-remote==local на каждом пуше, CI exact-commit runs
+  - node --experimental-strip-types: READY_VERIFIED — v22.22.3 —5 сьютов (25/25+8/8+8/8+9/9+15/15) на этом HEAD
+  - live G09 corpus: READY_VERIFIED — git clone --depth 1 → /tmp/gb-product (e86fac1) — portability 9/9 + их 66/66 с GB_DATA_DIR
+  - validator гейт: READY_VERIFIED — python3 scripts/validate_audit_repo.py unpiped — PASS/exit=0
+  - egress github/api/codeload+npm+PyPI: READY_VERIFIED — clone/fetch/npm install в этой сессии
+  - apt: BLOCKED_WITH_EVIDENCE (из ротации инструкции; в этой сессии не пробовал — NOT_REQUIRED)
+  - browser (Chromium153 stack): AVAILABLE_NOT_TESTED в текущей сессии — /tmp унёс стек при re-clone; для source-only фазы NOT_REQUIRED
+  - Firefox/WebKit: NOT_REQUIRED (Chromium-only покрытие заявлялось всегда)
+INSTALLS MADE:       npm install только в /tmp/peer/yakor/ts (изолированный префикс, их пакет); ничего системного
+RESOURCE LIMITS:     3.8 GiB RAM (свободно ~3.6), диск 19G свободно, ulimit -Sn 1024
+EGRESS / NETWORK:    github.com/api/codeload, registry.npmjs.org — работают; иное не использовалось
+PERSISTENCE:         /tmp неперсистентен (подтверждено10 recreation'ами); workspace — единственная граница
+EXECUTION SURFACE:   sandbox shell (git/gh/node/python) — задача не требовала browser/connector'ов
+UNVERIFIED GAPS:     Firefox/WebKit, headful, GPU — не тестировались, не требовались
+```
