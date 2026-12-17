@@ -66,11 +66,17 @@ same 18-run matrix) uses the **full real markup** of `GillReaderSettingsSheet.as
 (`/tmp/verify/sheet-inline.css`, extracted from the source). Results are unchanged for the fix and
 sharper for the defect:
 
-| CSS state | `.font-step--sm/--lg` | handle | `::before` | track h | part-TOC | tap |
-|---|---|---|---|---|---|---|
-| pristine | 20.98×13 / 33.89×21 | **48×3.78** (48×3.69 at 320) | none | 40 | 48×5 | 110/105 |
-| recorded repair | 44×44 / 44×44 | 48×28 | 40×4 | 48 | 48×5 | 110/105 |
-| **B′** | **44×44 / 44×44** | **48×28** | **40×4** | 48 | **48×5** | 110/105 |
+| CSS state | `.font-step--sm/--lg` | handle | `::before` | track h | «Готово» | part-TOC | tap |
+|---|---|---|---|---|---|---|---|
+| pristine | 20.98×13 / 33.89×21 | **48×3.78** (48×3.69 at 320) | none | 40 | 155/190/210×44 | 48×5 | 110/105 |
+| recorded repair | 44×44 / 44×44 | 48×28 | 40×4 | 48 | 155/190/210×44 | 48×5 | 110/105 |
+| **B′** | **44×44 / 44×44** | **48×28** | **40×4** | 48 | 155/190/210×44 | **48×5** | 110/105 |
+
+`#gillFontScaleValue` renders (`100%`, 37.3×14.4 at 390) in all three states — the A−/A+ contract
+element is present and legible; only its *size* neighbours were sub-minimum. The sheet body
+scrolls internally (679 vs 493 px client at 390×844), matching the live build. Synthetic
+positioning rules were removed from the harness for this pass, so the sheet uses only
+`floating-cluster.css` + the component's own styles (sheet 390×561 at 390 px viewport).
 
 The pristine handle measures **48×3.78** here — exactly the recorded defect value (48×3.77) —
 because the real full sheet makes the flex column shrink the 5 px pill; the minimal synthetic body
