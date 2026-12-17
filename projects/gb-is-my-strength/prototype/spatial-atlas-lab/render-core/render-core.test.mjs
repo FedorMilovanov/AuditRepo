@@ -248,11 +248,86 @@ const saCorridor = placeAtlasLabelsSA(
 );
 assert.equal(saCorridor.overlaps.length, 0, 'SA PFLP must guarantee 0 screen-space overlaps');
 assert.equal(verifyLabelNoOverlap(saCorridor.labels, 0).length, 0);
+assert.equal(saCorridor.unresolved.length, 0, 'Real GB catalog has 0 unresolved mandatory labels');
 assert.ok(saCorridor.labels.length >= 54, `SA corridor places >=54 labels (got ${saCorridor.labels.length})`);
+assert.equal(
+  saCorridor.accounting.placedCount + saCorridor.accounting.hiddenCount + saCorridor.accounting.unresolvedCount,
+  saCorridor.accounting.activeCount,
+  'PFLP active inventory conservation',
+);
 assert.ok(
   filterLabelsForZoomWidth(saCorridor.labels, 1200).length >= filterLabelsForZoomWidth(saCorridor.labels, 2400).length,
   'Narrower zoom viewBox unlocks at least as many labels as wide overview',
 );
+
+// W26 PFLP boundary controls (12 synthetic edge/crash/accounting controls)
+const mkPlace = (id, x, y, rank = 3, ru = 'Тест') => ({
+  id,
+  rank,
+  names: { ru },
+  placements: x === null ? {} : { levant: { x, y } },
+});
+const synthA = mkPlace('a', 300, 300, 1);
+const synthB = mkPlace('b', 900, 700, 2);
+const synthC = mkPlace('c', 1500, 1100, 3);
+const w26Three = placeAtlasLabelsSA([synthA, synthB, synthC], [], { iterations: 1200, seed: 42 });
+assert.equal(w26Three.labels.length, 3);
+assert.equal(w26Three.overlaps.length, 0);
+assert.deepEqual(
+  filterLabelsForZoomWidth(w26Three.labels, 2600).map((l) => l.id).sort(),
+  ['a'],
+);
+assert.deepEqual(
+  filterLabelsForZoomWidth(w26Three.labels, 1950).map((l) => l.id).sort(),
+  ['a', 'b'],
+);
+assert.deepEqual(
+  filterLabelsForZoomWidth(w26Three.labels, 820).map((l) => l.id).sort(),
+  ['a', 'b', 'c'],
+);
+const w26Same = placeAtlasLabelsSA([synthA, synthB, synthC], [], { iterations: 1200, seed: 42 });
+assert.deepEqual(w26Same, w26Three, 'Identical seed/input produces identical PFLP output');
+const w26Perm = placeAtlasLabelsSA([synthC, synthA, synthB], [], { iterations: 1200, seed: 42 });
+assert.deepEqual(w26Perm, w26Three, 'Input permutation preserves identical deterministic output');
+
+const w26Empty = placeAtlasLabelsSA([], [], { iterations: 1200, seed: 42 });
+assert.deepEqual(w26Empty.labels, []);
+assert.equal(w26Empty.stats.activeCount, 0);
+const w26Excl = placeAtlasLabelsSA([synthA], [], { excludeIds: ['a'], iterations: 1200, seed: 42 });
+assert.equal(w26Excl.stats.activeCount, 0);
+assert.deepEqual(w26Excl.accounting.excludedIds, ['a']);
+const w26NoPt = placeAtlasLabelsSA([mkPlace('nop', null, null, 1)], [], { iterations: 1200, seed: 42 });
+assert.equal(w26NoPt.stats.activeCount, 0);
+assert.deepEqual(w26NoPt.accounting.missingPlacementIds, ['nop']);
+
+const longName = 'А'.repeat(300);
+for (const rk of [1, 2]) {
+  const imp = placeAtlasLabelsSA([mkPlace('long', 300, 300, rk, longName)], [], { iterations: 1200, seed: 42 });
+  assert.equal(imp.labels.length, 0);
+  assert.deepEqual(imp.hidden, [], `Impossible mandatory rank ${rk} must not silently hide`);
+  assert.deepEqual(imp.unresolved, ['long'], `Impossible mandatory rank ${rk} reports unresolved`);
+  assert.equal(imp.stats.unresolvedCount, 1);
+}
+const impR3 = placeAtlasLabelsSA([mkPlace('long', 300, 300, 3, longName)], [], { iterations: 1200, seed: 42 });
+assert.equal(impR3.labels.length, 0);
+assert.deepEqual(impR3.hidden, ['long'], 'Impossible rank 3 preserves truthful hidden disposition');
+assert.deepEqual(impR3.unresolved, []);
+
+assert.throws(
+  () => placeAtlasLabelsSA([mkPlace('a', 300, 300, 1), mkPlace('a', 900, 700, 2)], []),
+  /duplicate place id/i,
+  'Duplicate place IDs must be rejected explicitly',
+);
+
+const jerSup = placeAtlasLabelsSA(
+  [mkPlace('jerusalem', 600, 600, 1, 'Иерусалим'), mkPlace('near', 610, 610, 2, 'Рядом')],
+  [],
+  { iterations: 1200, seed: 42 },
+);
+assert.deepEqual(jerSup.labels.map((l) => l.id), ['jerusalem']);
+assert.deepEqual(jerSup.accounting.suppressedClusterIds, ['near'], 'Cluster-suppressed ID exposed in accounting');
+assert.equal(jerSup.accounting.inputCount, 2);
+assert.equal(jerSup.accounting.activeCount, 1);
 
 const spacesJson = readJson('data/atlas/coordinate-spaces.json').spaces;
 const levantSpace = { id: 'levant', ...spacesJson.levant };

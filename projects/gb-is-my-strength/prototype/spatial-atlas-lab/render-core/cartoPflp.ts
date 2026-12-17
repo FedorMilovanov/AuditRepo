@@ -1,6 +1,15 @@
 /**
  * Pure, DOM-agnostic Rank-Preserving Simulated Annealing Point-Feature Label Placement (PFLP)
  * for Biblical Cartography (`0..1900 × 0..1430` viewBox), designed for direct reuse by MAX ATLAS.
+ *
+ * Preconditions & fail-closed contracts:
+ * - Rejects duplicate or empty place IDs explicitly (no silent multi-label aliasing).
+ * - Handles empty active sets cleanly without entering the annealing loop.
+ * - Preserves `rank >= 3` truthful `hidden` disposition while reporting geometrically
+ *   impossible mandatory (`rank <= 2`) placements in `unresolved` rather than crashing
+ *   or silently hiding them.
+ * - Exposes full pre-filter inventory conservation in `accounting` (`excludedIds`,
+ *   `missingPlacementIds`, `suppressedClusterIds`, `activeCount`).
  */
 
 export type ZoomBucket = 'far' | 'mid' | 'close' | 'detail';
@@ -54,13 +63,25 @@ export interface SaPflpOptions {
 export interface SaPflpResult {
   labels: PlacedCartoLabel[];
   hidden: string[];
+  unresolved: string[];
   overlaps: Array<[string, string]>;
   stats: {
     activeCount: number;
     placedCount: number;
     hiddenCount: number;
+    unresolvedCount: number;
     leaderCount: number;
     perBucket: Record<ZoomBucket, number>;
+  };
+  accounting: {
+    inputCount: number;
+    excludedIds: string[];
+    missingPlacementIds: string[];
+    suppressedClusterIds: string[];
+    activeCount: number;
+    placedCount: number;
+    hiddenCount: number;
+    unresolvedCount: number;
   };
 }
 
@@ -127,9 +148,34 @@ export function placeAtlasLabelsSA(
   const frameH = options.frameHeight ?? 1430;
   const iterations = options.iterations ?? 12000;
 
-  const places = placesAll
-    .filter((p) => !excludeSet.has(p.id) && p.placements?.levant)
-    .sort((a, b) => a.id.localeCompare(b.id));
+  // Enforce unique non-empty place IDs up front (fail closed against aliasing)
+  const seenIds = new Set<string>();
+  for (const p of placesAll) {
+    if (!p || typeof p.id !== 'string' || !p.id.trim()) {
+      throw new Error('placeAtlasLabelsSA: every place must carry a non-empty string id');
+    }
+    if (seenIds.has(p.id)) {
+      throw new Error(`placeAtlasLabelsSA: duplicate place id "${p.id}"`);
+    }
+    seenIds.add(p.id);
+  }
+
+  const excludedIds: string[] = [];
+  const missingPlacementIds: string[] = [];
+  const places: CartoPlaceInput[] = [];
+
+  for (const p of [...placesAll].sort((a, b) => a.id.localeCompare(b.id))) {
+    if (excludeSet.has(p.id)) {
+      excludedIds.push(p.id);
+      continue;
+    }
+    const pt = p.placements?.levant;
+    if (!pt || !Number.isFinite(pt.x) || !Number.isFinite(pt.y)) {
+      missingPlacementIds.push(p.id);
+      continue;
+    }
+    places.push(p);
+  }
 
   const byId = new Map(places.map((p) => [p.id, p]));
   const jerusalem = byId.get('jerusalem');
@@ -143,8 +189,36 @@ export function placeAtlasLabelsSA(
       }
     }
   }
-
+  const suppressedClusterIds = [...clusterSet].sort((a, b) => a.localeCompare(b));
   const activePlaces = places.filter((p) => !clusterSet.has(p.id));
+
+  if (activePlaces.length === 0) {
+    return {
+      labels: [],
+      hidden: [],
+      unresolved: [],
+      overlaps: [],
+      stats: {
+        activeCount: 0,
+        placedCount: 0,
+        hiddenCount: 0,
+        unresolvedCount: 0,
+        leaderCount: 0,
+        perBucket: { far: 0, mid: 0, close: 0, detail: 0 },
+      },
+      accounting: {
+        inputCount: placesAll.length,
+        excludedIds,
+        missingPlacementIds,
+        suppressedClusterIds,
+        activeCount: 0,
+        placedCount: 0,
+        hiddenCount: 0,
+        unresolvedCount: 0,
+      },
+    };
+  }
+
   const markers = places.map((p) => {
     const pt = p.placements.levant!;
     return { x: pt.x, y: pt.y, r: markerR(effRank(p)) + 2 };
@@ -232,7 +306,10 @@ export function placeAtlasLabelsSA(
     leader?: { fromX: number; fromY: number; toX: number; toY: number } | null;
   }
 
-  const candidatesPerPlace = activePlaces.map((p) => {
+  const unresolved: string[] = [];
+  const candidatesPerPlace: Array<{ id: string; rank: 1 | 2 | 3; cands: Candidate[] }> = [];
+
+  for (const p of activePlaces) {
     const rk = effRank(p);
     const { x, y } = p.placements.levant!;
     const text = p.names.ru;
@@ -266,9 +343,17 @@ export function placeAtlasLabelsSA(
         });
       }
     }
-    if (rk >= 3) cands.push({ id: p.id, hidden: true, cost: 220 });
-    return { id: p.id, rank: rk, cands };
-  });
+    if (rk >= 3) {
+      cands.push({ id: p.id, hidden: true, cost: 220 });
+    }
+    if (cands.length === 0) {
+      // Mandatory rank <= 2 place with zero geometrically admissible candidates:
+      // expose explicitly in `unresolved` rather than crashing or silently hiding.
+      unresolved.push(p.id);
+    } else {
+      candidatesPerPlace.push({ id: p.id, rank: rk, cands });
+    }
+  }
 
   let rng = options.seed ?? 20261210;
   const rand = () => {
@@ -304,29 +389,31 @@ export function placeAtlasLabelsSA(
     return c + overlaps * 5000;
   };
 
-  let curCost = totalCost(state);
   let bestState = state.slice();
-  let bestCost = curCost;
+  if (state.length > 0) {
+    let curCost = totalCost(state);
+    let bestCost = curCost;
 
-  for (let iter = 0; iter < iterations; iter++) {
-    const temp = 60 * Math.pow(0.005, iter / iterations);
-    const i = Math.floor(rand() * state.length);
-    const nC = candidatesPerPlace[i].cands.length;
-    if (nC <= 1) continue;
-    const oldIdx = state[i];
-    const newIdx = Math.floor(rand() * nC);
-    if (newIdx === oldIdx) continue;
-    state[i] = newIdx;
-    const nextCost = totalCost(state);
-    const dE = nextCost - curCost;
-    if (dE <= 0 || rand() < Math.exp(-dE / Math.max(temp, 1e-6))) {
-      curCost = nextCost;
-      if (curCost < bestCost) {
-        bestCost = curCost;
-        bestState = state.slice();
+    for (let iter = 0; iter < iterations; iter++) {
+      const temp = 60 * Math.pow(0.005, iter / iterations);
+      const i = Math.floor(rand() * state.length);
+      const nC = candidatesPerPlace[i].cands.length;
+      if (nC <= 1) continue;
+      const oldIdx = state[i];
+      const newIdx = Math.floor(rand() * nC);
+      if (newIdx === oldIdx) continue;
+      state[i] = newIdx;
+      const nextCost = totalCost(state);
+      const dE = nextCost - curCost;
+      if (dE <= 0 || rand() < Math.exp(-dE / Math.max(temp, 1e-6))) {
+        curCost = nextCost;
+        if (curCost < bestCost) {
+          bestCost = curCost;
+          bestState = state.slice();
+        }
+      } else {
+        state[i] = oldIdx;
       }
-    } else {
-      state[i] = oldIdx;
     }
   }
 
@@ -364,13 +451,25 @@ export function placeAtlasLabelsSA(
   return {
     labels,
     hidden,
+    unresolved,
     overlaps: verifyLabelNoOverlap(labels, 0),
     stats: {
       activeCount: activePlaces.length,
       placedCount: labels.length,
       hiddenCount: hidden.length,
+      unresolvedCount: unresolved.length,
       leaderCount,
       perBucket,
+    },
+    accounting: {
+      inputCount: placesAll.length,
+      excludedIds,
+      missingPlacementIds,
+      suppressedClusterIds,
+      activeCount: activePlaces.length,
+      placedCount: labels.length,
+      hiddenCount: hidden.length,
+      unresolvedCount: unresolved.length,
     },
   };
 }
