@@ -20,7 +20,7 @@ import { pathToFileURL } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PKG = join(HERE, "..");
 const EVID = join(PKG, "..", "evidence");
-const YAKOR_SHA = "93a0e885a684470fd9fa72a9d0135a0e79f5453b"; // волна17 #739: live-corpus portability 65/65, Дина-absent; ранее 8c99ab6 (60/60), 411ed274 (49/49), 2b37ef7b (45/45), 5c24c8c5 (Y13b fix), 34bcbb55 (45/45), eb2b837f (32/32), 6064760 (25/25)
+const YAKOR_SHA = "74fe142789e144650c0e8b93ac6e65161b325ccd"; // волна18 #739: Y14e приняты их сьютом, wording fix, 66/66; ранее 93a0e885 (65/65), 8c99ab6 (60/60), 411ed274 (49/49), 2b37ef7b (45/45), 5c24c8c5 (Y13b fix), 34bcbb55 (45/45), eb2b837f (32/32), 6064760 (25/25)
 
 function fileURLToPath(u) { return new URL(u).pathname; }
 
