@@ -8,8 +8,10 @@
 
 | Файл | Что |
 |---|---|
-| `p8-solver.mjs` | ядро: якоря E/W/N/S/NE/NW/SE/SW, кольцевая эскалация выноски (label-only: кольца волн 4–5; full: до 25× — пространство KA-3 измерено до 352 ед.), предикат коллизий KA-3 (label↔label PAD=2, label↔marker markerR+2, label↔коридор ROUTE_BUFFER=6+0.45·R, кадр 4u), приоритет имён (rank>0 первыми, §2.4), демотация с честным отчётом (demoted/hidden/attention), бейдж ⊕N (CLUSTER_R=26) и распаковка |
+| `p8-solver.mjs` | ядро: якоря E/W/N/S/NE/NW/SE/SW, кольцевая эскалация выноски (label-only: кольца волн 4–5; full: до 25× — пространство KA-3 измерено до 352 ед.), предикат коллизий KA-3 (label↔label PAD=2, label↔marker markerR+2, label↔коридор ROUTE_BUFFER=6+0.45·R, кадр 4u), **канонический порядок Atlas-Ledger** (vendor/label-priority.mjs: isActive → rank → area), демотация с честным отчётом (attention = tiers focus/context; hidden — прочие), бейдж ⊕N (CLUSTER_R=26) и распаковка |
 | `test.mjs` | C-набор волн 4–7: C1 регрессионный якорь, C2 полный предикат, C3 честность отчётов, C4 бейдж/распаковка, C5 полный реестр (внешние данные) |
+| `vendor/` | label-priority.mjs + test + фикстура (байт-в-байт из передачи Atlas-Ledger `1837bbe3c`, provenance в фикстуре; НЕ форк) |
+| `engine-v2-audit.mjs` | аудит текущей label-модели v2 против альтернатив (волна 17) |
 | `research/p1-test-results.json` | результаты прогона |
 
 ## Результаты прогона (2026-12-12, детерминированно)

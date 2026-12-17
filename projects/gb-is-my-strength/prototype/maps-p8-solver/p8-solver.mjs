@@ -11,6 +11,8 @@
  * фиксированных смещений недостаточно (измерено волной 4).
  */
 
+import { compareLabelPriority } from './vendor/label-priority.mjs';
+
 // ——— Константы (источник: MAPS-P8-RUNTIME-SPEC §2; atlas-labels.js KA-3) ———
 export const KA3 = Object.freeze({
   CHAR_W: 0.62,        // множитель ширины символа (та же метрика, что в KA-3)
@@ -129,9 +131,13 @@ export function solve(places, opts = {}) {
   // label-only: кольца волн 4–5 (регрессионный якорь); full: эскалация «до чистой раскладки»
   // (спецификация §2.2; пространство выносок KA-3 измерено до 352 ед.)
   const rings = opts.rings ?? (mode === 'label-only' ? RINGS : [1.0, 2.25, 3.75, 5.5, 7.5, 10.0, 13, 16, 20, 25]);
-  // полный режим: именованные (rank>0) размещаются первыми (§2.4: «не должны теряться без следа»)
+  // полный режим: канонический компаратор Atlas-Ledger (vendor/label-priority.mjs):
+  // isActive → rank (focus 0/context 1/other 2/waypoint 3/annotation 4) → area; стабильные ничьи
   const order = (opts.priority ?? mode === 'full')
-    ? places.map((p, i) => [p, i]).sort((a, b) => (b[0].rank ?? 0) - (a[0].rank ?? 0) || a[1] - b[1]).map(([p]) => p)
+    ? [...places]
+        .map(p => ({ ...p, area: textWidth(p.text, charW) * rowH }))
+        .sort(compareLabelPriority)
+        .map(({ area, ...p }) => p)
     : places;
 
   const collisions = (rect, accepted) => {
@@ -168,13 +174,13 @@ export function solve(places, opts = {}) {
       if (ringBest.score[0] === 0) { best = ringBest; break; }
     }
     if (best === null) best = ringBest; // минимальный вред fallback (измеряется честно)
-    const rec = { id: p.id, text: p.text, x: p.x, y: p.y, rect: best.rect, anchor: best.anchor, leader: best.leaderLen > 0, leaderLen: best.leaderLen, rank: p.rank ?? 0, collisions: best.score[0] };
+    const rec = { id: p.id, text: p.text, x: p.x, y: p.y, rect: best.rect, anchor: best.anchor, leader: best.leaderLen > 0, leaderLen: best.leaderLen, rank: p.rank ?? 2, collisions: best.score[0] };
     if (best.score[0] === 0) {
       accepted.push(rec);
     } else {
       // §2.4 демотация far→mid→close→detail: не встало чисто на этом зуме — не рендерится
       demoted.push(p.id);
-      if (rec.rank > 0) attention.push(p.id); // именованные — только со следом в отчёте
+      if (rec.rank <= 1) attention.push(p.id); // focus/context («именованные r1/r2») — только со следом в отчёте
       else hidden.push(p.id);
     }
   }

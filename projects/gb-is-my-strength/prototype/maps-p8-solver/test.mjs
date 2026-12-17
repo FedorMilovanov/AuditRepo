@@ -8,16 +8,17 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  baselineModel, solve, countOverlaps, clusterBadge, unpackCluster, KA3,
+  baselineModel, solve, countOverlaps, clusterBadge, unpackCluster, KA3, textWidth,
 } from './p8-solver.mjs';
+import { compareLabelPriority } from './vendor/label-priority.mjs';
 
 // ——— Фикстуры DEBT D-12 (реальные координаты Product main 850a1ca486, из experiment.py) ———
 const P = (id, text, x, y, rank = 0) => ({ id, text, x, y, rank });
 const JERUSALEM = [
-  P('jerusalem', 'Иерусалим', 623, 800, 2), P('jerusalem-temple', 'Иерусалим · Храм', 623, 800),
+  P('jerusalem', 'Иерусалим', 623, 800, 0), P('jerusalem-temple', 'Иерусалим · Храм', 623, 800),
   P('jerusalem-upper-room', 'Иерусалим · Горница', 623, 800), P('salem-moriah', 'Шалем · гора Мория', 623, 800),
   P('solomons-porch', 'Притвор Соломонов', 624, 800), P('temple-beautiful-gate', 'Храм · Красные ворота', 624, 800),
-  P('golgotha', 'Голгофа', 622, 799, 2), P('gethsemane', 'Гефсимания', 626, 798),
+  P('golgotha', 'Голгофа', 622, 799, 0), P('gethsemane', 'Гефсимания', 626, 798),
 ];
 const BENJAMIN = [
   P('gibeah', 'Гива', 624, 795), P('gibeon', 'Гаваон', 619, 792), P('mizpah-judah', 'Массифа', 623, 787),
@@ -74,7 +75,7 @@ for (const [cid, places] of Object.entries(CASES)) {
 
 // C3 — честность отчёта демотации/сокрытий: 30 подписей в одной точке
 {
-  const swarm = Array.from({ length: 30 }, (_, i) => P(`s${i}`, `Место ${i}`, 500, 500, i < 3 ? 2 : 0));
+  const swarm = Array.from({ length: 30 }, (_, i) => P(`s${i}`, `Место ${i}`, 500, 500, i < 3 ? 0 : 2));
   const r = solve(swarm, { mode: 'full', markerR: 2, frame: { w: 640, h: 480 } });
   assert.equal(r.demoted.length, r.stats.demoted, 'C3: demoted report mismatch');
   assert.equal(r.hidden.length, r.stats.hidden, 'C3: hidden report mismatch');

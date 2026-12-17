@@ -1,6 +1,6 @@
 {
   "test": "maps-p8-solver C-set",
-  "ts": "2026-12-12T03:01:05.280Z",
+  "ts": "2026-12-17T12:24:06.749Z",
   "cases": {
     "jerusalem-cluster": {
       "baseline": 28,
@@ -48,7 +48,7 @@
         "overlaps": 0,
         "rendered": 3,
         "demoted": 0,
-        "leaders": 3
+        "leaders": 1
       }
     },
     "sardis-chain": {
