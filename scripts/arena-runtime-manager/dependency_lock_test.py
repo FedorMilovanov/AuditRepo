@@ -120,6 +120,18 @@ class ClosurePlannerTests(unittest.TestCase):
         self.assertEqual(versions["node_modules/playwright-core"], "1.65.2")
         self.assertEqual(versions["node_modules/playwright/node_modules/playwright-core"], "1.64.1")
 
+    def test_optional_npm_dependency_for_other_platform_is_explicit_skip(self):
+        c = copy.deepcopy(CATALOG)
+        closure = c["dependencyClosureLock"]["npm"]
+        c["dependencyClosureLock"]["target"]["nodePlatform"] = "darwin"
+        root_path = "node_modules/tesseract.js"
+        closure["packages"][root_path]["optionalDependencies"] = {"@ffmpeg-installer/linux-x64": "^4.1.0"}
+        with mock.patch.object(lock.platform, "system", return_value="Darwin"):
+            plan = lock.plan_npm(c, closure["profileArtifactRoots"]["ocr"])
+        self.assertIn("node_modules/@ffmpeg-installer/linux-x64", plan["selectedPaths"])
+        self.assertNotIn("node_modules/@ffmpeg-installer/linux-x64", plan["downloadPaths"])
+        self.assertTrue(any(x["path"] == "node_modules/@ffmpeg-installer/linux-x64" and "exclude" in x["reason"] for x in plan["optionalPlatformSkips"]))
+
     def test_npm_target_platform_is_fail_closed(self):
         with mock.patch.object(lock.platform, "system", return_value="Darwin"):
             with self.assertRaisesRegex(lock.DependencyLockError, "npm lock target unsupported"):

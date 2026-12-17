@@ -29,7 +29,7 @@
     "mismatchedTransitiveNpmSha256PreflightNoInstaller": "negative-transitive-hash.json"
   },
   "regressionCommand": "python3 scripts/arena-runtime-manager/dependency_lock_test.py",
-  "regressionResult": "21/21 PASS",
+  "regressionResult": "22/22 PASS",
   "exactHeadCi": {
     "head": "5939f917aaa9238a6415efb8c019bbe23dcd17fe",
     "workflowPreflight": {
@@ -72,17 +72,29 @@
         "runId": 50046141178,
         "conclusion": "success"
       }
+    },
+    "routineProfileAndNestedCoverageHead": {
+      "head": "27b98841fbc97368063db86fd2f1ff7e0f2e2bc0",
+      "workflowPreflight": {
+        "runId": 50047773597,
+        "conclusion": "success"
+      },
+      "validate": {
+        "runId": 50047773415,
+        "conclusion": "success"
+      }
     }
   },
   "limits": [
     "All receipts are writer-generated and session-specific; no independent acceptance is claimed.",
     "Supported route remains target-specific to Linux x86_64 / CPython 3.11.2 marker environment.",
-    "Firefox-alt and node-runtime package installation were not replayed; WebKit remains incomplete; browser/runtime operations were not tested.",
-    "No warm-cache poisoning control against a real npm cache was independently executed; tests and implementation use a fresh prefix-specific cache and local verified file resolutions.",
+    "Firefox-alt and node-runtime package closure restores were replayed; WebKit remains incomplete; browser/runtime operations and Node executable behavior were not tested.",
+    "Writer performed a synthetic same-name/version poisoned npm cache control; reviewer comment 7805232900 independently reports a narrower file-key warm-cache control. Neither alone proves resistance to every cache-poisoning method.",
     "W16-IA-001 remains open pending independent review and acceptance."
   ],
   "receiptSha256": {
     "chromium-closure.json": "25e8226dcbf630164ac7c458c41edafc570999cfb7833c269f00d5d77546eac3",
+    "chromium-dual-core-versions.json": "3159f5c8b4b93409716d6f69e964f35b2630ea315bb49d83443d81582eb2b572",
     "documents-closure.json": "6e7d3b6b520177cdfb3159858714db7a80f0b7eb5915da8d603f146e7aebdb86",
     "documents-optional-closure.json": "8747520c13ae356ecafb06d146283c445f493e2fe22b40b88efd303445c39745",
     "file-url-preflight.json": "f963b8626a5126f943cdaede2c2f6740e84c0bd649f15ae4ece092a359c13a78",
@@ -92,6 +104,7 @@
     "missing-transitive-preflight.json": "d9cf77533f8be482741ee1c87957096feb2e7e53653112ac351f554d48899944",
     "negative-transitive-hash.json": "b24c81a836a575bf42f92a5df9dfaad750074eef4ef8d42fe3b989e640344c8c",
     "node-runtime-closure.json": "ca4dc74b8940d3a2a89116dcc81d970558e24c7d056d481df7a722c803737066",
+    "npm-edge-controls.json": "4c061e33cc0759729e5a16d4084759875cde829778d4fc44b650b607058a675b",
     "ocr-closure.json": "40ca0eb0defa9257c27027731d2cfee8f067f34f6b95e80a47cc6339e8640505",
     "ocr-physical-inventory-replay.json": "f23af2d9cd4c653494a868afb34c528971327e657c453bf96a83ae1a5cb19f48",
     "physical-extra-package-negative.json": "0865e0618af782ba50134bab34282bb746d4d726fe7b4327efc63abfbc49baf2",
@@ -134,5 +147,22 @@
     "missingTransitive": "missing-transitive-preflight.json",
     "fileUrlEdge": "file-url-preflight.json",
     "result": "both BLOCKED before installer; no install commands"
+  },
+  "combinedNestedVersionsControl": {
+    "receipt": "chromium-dual-core-versions.json",
+    "profileComposition": "chromium roots plus playwright-core-1652 artifact in disposable catalog copy",
+    "result": "top-level 1.65.2 and nested 1.64.1 installed at distinct lock paths; 22 npm paths matched",
+    "status": "WRITER_SESSION"
+  },
+  "optionalPlatformControl": {
+    "test": "test_optional_npm_dependency_for_other_platform_is_explicit_skip",
+    "targetSimulation": "Darwin x64",
+    "status": "planner regression only; not actual macOS restore"
+  },
+  "coverageReconciliation": {
+    "firefox-alt": "writer package closure replayed; browser runtime not tested",
+    "node-runtime": "writer package closure replayed; executable behavior not tested",
+    "warmCache": "writer synthetic same-name/version cache artifact control in poisoned-warm-cache-controls.json; independent W31 has separate narrowly scoped file-key warm cache control reported in PR comment 7805232900",
+    "independentProfileControls": "Reviewer-reported seven routine profile package restores and truthful Firefox/WebKit special routes in PR comment 7805267841; not writer-authored receipts"
   }
 }

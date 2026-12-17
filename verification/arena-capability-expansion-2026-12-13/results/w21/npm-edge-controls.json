@@ -1,0 +1,26 @@
+{
+  "status": "WRITER_REGRESSION_COVERAGE",
+  "sourceHeadBeforeThisCommit": "27b98841fbc97368063db86fd2f1ff7e0f2e2bc0",
+  "optionalPlatformControl": {
+    "test": "test_optional_npm_dependency_for_other_platform_is_explicit_skip",
+    "simulatedTarget": "Darwin x64",
+    "expected": "Linux-only optional package remains in planned lock paths but is recorded as platform skip and excluded from downloads"
+  },
+  "nestedVersionControl": {
+    "receipt": "chromium-dual-core-versions.json",
+    "catalogCopy": "/tmp/w21-nested-combined.BUnZ0p/catalog.json",
+    "temporaryProfileComposition": "chromium plus playwright-core-1652 root to exercise both locked paths in one fresh prefix",
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "packageCount": 22,
+    "observedVersions": {
+      "node_modules/playwright-core": "1.65.2",
+      "node_modules/playwright/node_modules/playwright-core": "1.64.1"
+    },
+    "installedTreeMatch": true
+  },
+  "limits": [
+    "Writer-run, not independent acceptance.",
+    "The temporary profile composition supplements, but does not redefine, canonical profile ownership.",
+    "No browser launch/functionality validation."
+  ]
+}
