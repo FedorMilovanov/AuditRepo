@@ -53,22 +53,22 @@
 
 ### Observation `TOUCH-NAGORNAYA-SWIPE-NAV-NOOP`
 
-- Title: На Нагорной II свайпы навигации не активируют соседние части.
-- Kind: defect.
-- Suggested impact: low–medium.
-- Route(s) / owner(s): `/nagornaya/chast-2/`; shared swipe-navigation controller / Nagornaya link projection.
+- Title: На Нагорной свайпы не активируют соседние части, хотя переходы доступны по меню.
+- Kind: candidate defect (swipe contract still needs owner confirmation).
+- Suggested impact: low (the menu and most end-of-article links provide working alternatives).
+- Route(s) / owner(s): `/nagornaya/chast-1/`–`/nagornaya/chast-5/`; shared swipe-navigation controller / Nagornaya link projection.
 - Observed on anchor: да, touch 390×844.
-- Expected: при наличии соседних частей жесты влево/вправо на тексте должны разрешаться в соответствующие «следующая/предыдущая» навигационные цели.
-- Actual: все пять частей содержат 0 `.gbs2-next-card` и 0 body `a[rel=prev|next]`; соседние `link[rel]` находятся только в `<head>` там, где маршрут имеет соответствующую соседнюю часть. Контроллер загружен, но все 8 in-range свайпов (next на I; prev/next на II–IV; prev на V) не показывают peek и оставляют URL неизменным. Два boundary-жеста (prev на I, next на V) также не переходят, что само по себе правильно, поскольку соседа в этих направлениях нет.
-- Reproduction: матрица пяти частей, обе swipe-направления на каждой; сравнить `<head>` rel links с body targets, peek и URL. Все 10 тестов завершились без page errors.
+- Expected, if swipe navigation is intended on this controller: in-range left/right gestures on the article text resolve to the adjacent «next/previous» target.
+- Actual: all five parts have 0 `.gbs2-next-card` and 0 body `a[rel=prev|next]`; adjacent SEO `link[rel]` targets are in `<head>`. All 8 in-range swipes (next on I; prev/next on II–IV; prev on V) show no peek and leave URL unchanged. Both boundary directions also stay put, as there is no neighbor.
+- Alternative navigation observed: touch taps on the mobile menu’s adjacent chapter entries succeeded for all 8 in-range directions (I→II; II↔I/III; III↔II/IV; IV↔III/V; V→IV). Six of those eight directions also have direct end-of-article links (I→II, II↔I/III, III↔II/IV, V→IV); Part IV has none in the article body, but its mobile menu entries work in both directions.
+- Reproduction: [probe15.json](evidence/probe15.json) contains the 5-part × 2-swipe matrix; [probe25.json](evidence/probe25.json) inventories bottom links and touch-tests the six present end-of-article links; [probe26.json](evidence/probe26.json) touch-tests all eight adjacent mobile-menu links. All completed without page errors.
 - Evidence type: verified-browser; corroborated by verified-source.
-- Evidence: [probe15.json](evidence/probe15.json) (полная матрица 5×2), [touch-results.json](evidence/touch-results.json) (`nagornayaSwipe`), [touch-run.log](evidence/touch-run.log), [harness](harness/probe15.mjs). Source: [`resolveSeriesLink`][swipe-source].
-- Confidence: high.
-- Limitations of this method: native click/TOC/top-bottom navigation не оценивались как замена жесту; браузер — Chromium emulation.
-- Possible mechanism: resolver читает только body `a[rel="prev|next"]` или `.gbs2-next-card`; SEO `link[rel]` в `<head>` не является интерактивной целью.
-- Related existing findings: точного активного touch-navigation finding не найдено; относится к отдельному UI пути, не к `SYS-READING-TABLE-KEYBOARD-SCROLL`.
-- Applicability: browser DOM census и обе реальные CDP touch-последовательности сняты на одном маршруте/якоре.
-- What this evidence does **not** prove: что стрелочная, TOC- или верхняя/нижняя навигация отсутствует; не проверяет все пять частей.
+- Evidence: [probe15.json](evidence/probe15.json), [probe25.json](evidence/probe25.json), [probe26.json](evidence/probe26.json), [touch-results.json](evidence/touch-results.json) (`nagornayaSwipe`), [harnesses](harness/probe15.mjs), [probe25](harness/probe25.mjs), [probe26](harness/probe26.mjs). Source: [`resolveSeriesLink`][swipe-source].
+- Confidence: high for observed no-op and working alternative taps; product requirement for swipe remains unconfirmed.
+- Limitations: TOC-as-alternative and physical-device behavior were not tested; browser evidence is Chromium touch emulation.
+- Possible mechanism: resolver reads only body `a[rel="prev|next"]` or `.gbs2-next-card`; SEO `link[rel]` in `<head>` is not an interactive resolver target.
+- Related existing findings: exact active touch-navigation duplicate not found; separate from `SYS-READING-TABLE-KEYBOARD-SCROLL`.
+- What this evidence does **not** prove: that swipe navigation is contractually required or that alternative controls are absent; drawer and bottom links mitigate discoverability/impact but do not make the swipe path functional.
 
 ### Supplemental witness `LIBRARY-HANDLE-DIRECTION-AND-CLOSE-CONTROLS`
 
@@ -191,6 +191,7 @@
 | Map + Atlas canvas | pass: pinch changes viewBox/scale; pan changes viewBox; `touch-action:none` | [touch-results.json](evidence/touch-results.json) |
 | Quiz on Hermenevtika | pass: real tap opens four options | [touch-results.json](evidence/touch-results.json), [screenshot](evidence/quiz-inline-herm.png) |
 | Gill horizontal table/shelf | pass: actual overflowing table and shelf scroll horizontally; URL does not navigate | [probe6.json](evidence/probe6.json) |
+| Nagornaya non-gesture navigation | pass: mobile menu taps navigate through all eight available adjacent directions; six directions also have working end-of-article links | [probe25.json](evidence/probe25.json), [probe26.json](evidence/probe26.json) |
 | Article image-viewer swipe containment | pass: left/right touch swipes over the open image leave the modal open and the underlying Gill I URL unchanged; no page errors | [probe23.json](evidence/probe23.json), [harness](harness/probe23.mjs) |
 | Atlas photo-modal close-control swipe | observed: left swipe from close button advances to next photo just like image-origin swipe; contract not established, so not a defect claim | [probe24.json](evidence/probe24.json), [harness](harness/probe24.mjs) |
 | Viewport | pass: sampled routes include viewport meta; portrait `innerWidth=390`, document scroll width 390; no viewport-width overflow detected | `probe3` result retained in session notes; initial raw output was not persisted as an evidence file. This is a scope limitation, not a failure claim. |
@@ -291,11 +292,11 @@ These checks resolve the remaining exploratory items without adding new defect c
 - Decision needed: whether image pinch and swipe-down dismissal are supported product requirements; whether a horizontal gallery swipe begun on the atlas photo modal’s close button should advance the gallery or be rejected; whether `#gb-hl-handle` is intended as a drag target; whether Gill v2.9 is binding for both bars/tap-toggle on current Gill surfaces.
 - Available options: implement and test gestures; explicitly document button/backdrop-only controls; remove/alter misleading affordances; revise canonical mockup only with owner approval.
 - Trade-offs: gestures improve direct manipulation but increase conflicts with browser navigation, nested scrollers, and zoom; keeping explicit controls is simpler but does not satisfy familiar mobile gestures.
-- Default recommendation: repair the two proven swipe-navigation failures and either activate or neutralize the library handle; treat Gill mismatch as owner-confirmed reference regression; park photo gestures until contract is explicit.
+- Default recommendation: owner-adjudicate the two swipe-navigation candidates (notably, Nagornaya has working menu/footer alternatives) and repair only if the swipe contract is confirmed; either activate or neutralize the library handle; treat Gill mismatch as owner-confirmed reference regression; park photo gestures until contract is explicit.
 
 ## 9. Summary for verifier
 
-- Strongest new evidence: `noch-na-kure` right swipe navigates to a future article while preview labels it «Назад»; Nagornaya II has head `rel` links but no resolver targets and both swipes no-op; library handle drag leaves panel geometry unchanged; Gill scroll only hides top bar and article tap does not restore chrome.
+- Strongest new evidence: `noch-na-kure` right swipe navigates to a future article while preview labels it «Назад»; Nagornaya in-range swipes no-op despite head `rel` links, while mobile-menu navigation works for all adjacent directions and six directions also have end-of-article links; library handle drag leaves panel geometry unchanged; Gill scroll only hides top bar and article tap does not restore chrome.
 - Findings likely current when selected: all browser/source observations at Product `7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f`.
 - Systemic clusters: series resolver semantics need actual adjacency metadata; no shared root established for the other gestures.
 - Likely stale/invalid items: landscape map panel off-canvas concern is a closed-state measurement, not a defect; photo loading gate is intended; initial photo-modal swipe test was inconclusive and superseded by image-target retest.
@@ -306,7 +307,7 @@ These checks resolve the remaining exploratory items without adding new defect c
 - `REPORT.md` — findings and claim boundaries;
 - `commands.log` — reproduction and evidence-copy commands;
 - `evidence/` — JSON/browser output and selected screenshots;
-- `harness/` — touch harness, probes 1–24 and focused retest.
+- `harness/` — touch harness, probes 1–26 and focused retest.
 
 [swipe-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/js/floating-cluster-controller.js#L3262-L3273
 [library-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/js/reader-library-presenter.js#L350-L362
