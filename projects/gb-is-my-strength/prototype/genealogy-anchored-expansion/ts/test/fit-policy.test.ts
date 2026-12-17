@@ -83,6 +83,34 @@ test('CE-R3: L0 1.08 vs L1 0.28 in the same viewport is a 3.86x discontinuity', 
   assert.equal(scaleCoherence(1.06, 0.75).coherent, true);
 });
 
+// --- CE-R4: REF06 (RISMER проход 13, #2536) ---------------------------------
+// Measured: 12/12 son cards in frame at 134x55.5 (claimed 178x72), name CSS
+// 10.5px rendered 11px desktop / 12px mobile; REF09 floor precedent is 14.5px.
+// A DESIGN already below the floor at scene scale ~1 cannot be saved by fit:
+// fitOrSection must demand section/upscale (scale = minTextPx/designTextPx).
+test('CE-R4: REF06 design name 10.5px at scale 1 fails the 12px floor -> section', () => {
+  const d = fitOrSection({
+    viewport: { w: 1438, h: 998 },
+    world: { w: 1438, h: 998 }, // scene already fills the viewport: fitScale = 1
+    floor: { designTextPx: 10.5, minTextPx: 12, designCardPx: 55.5, minCardPx: 36 },
+  });
+  assert.equal(d.mode, 'section', 'design text below floor must not pass as fit');
+  if (d.mode === 'section') {
+    assert.equal(d.reason, 'text-floor');
+    assert.equal(Math.abs(d.scale - 12 / 10.5) < 1e-9, true, 'must upscale 1.143x');
+  }
+});
+
+// mobile REF06 render 12px sits exactly at the floor -> fit (strict < rule)
+test('CE-R5: REF06 mobile name 12px exactly at the floor passes', () => {
+  const d = fitOrSection({
+    viewport: { w: 390, h: 844 },
+    world: { w: 390, h: 844 },
+    floor: { designTextPx: 12, minTextPx: 12, designCardPx: 62.6, minCardPx: 36 },
+  });
+  assert.equal(d.mode, 'fit');
+});
+
 // --- determinism -----------------------------------------------------------
 test('fitOrSection is deterministic', () => {
   const req: FitRequest = {
