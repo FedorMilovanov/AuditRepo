@@ -1,0 +1,180 @@
+# Current-main mobile touch-target and speed-rail audit (2026-12-16)
+
+## Disposition
+
+**Admit one narrow current touch-target defect:** the Gill series reader settings sheet
+(`#gillSettingsOverlay`) ships three active controls below the 24×24 CSS-pixel floor that the
+repository already applies to the retired Hermenevtika speed badge
+(`GBS-HERMENEUTIKA-MOBILE-SPEED-BADGE-UNDERSIZED`, closed 2026-10-28):
+
+| Control | Selector | Measured target |
+|---|---|---:|
+| Font decrease | `#gillSettingsOverlay .font-step--sm` | **21×13** (20.98×13) |
+| Font increase | `#gillSettingsOverlay .font-step--lg` | **33.9×21** |
+| Sheet grabber / close | `#gillSettingsOverlay .toc-sheet__handle` | **48×3.77** |
+
+ID: `GBS-GILL-READER-SETTINGS-TOUCH-TARGETS-SUBMINIMUM`. Scope is the Gill mobile reader
+settings sheet reachable from `#mobSettingsBtn`; the sheet body is a shared component, so the
+same geometry reproduces on `/articles/dzhon-gill-chast-1-chelovek/` and
+`/articles/dzhon-gill-chast-2-uchenyi/` and at 320/360/390/430 CSS-px widths.
+
+Everything else measured in this pass is recorded below as a **bounded non-defect** with its
+evidence, including three earlier session hypotheses that fresh measurement disproved.
+
+## Identity and anchor
+
+- Product `main` and `origin/main`: `7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f`
+  (`fix(gill): align guide reading time with canonical metadata (#2453)`, 2026-12-16).
+  Local clone `/home/user/gbs-work` HEAD == `origin/main` == that SHA; working tree clean.
+- AuditRepo branch `arena/72846757-auditrepo` at `974102afe1357d0485cee00803be7e7544d9bad2`.
+- Production-like `dist` built from that exact SHA with Node `v22.23.4`
+  (`npm run strangler:build:production-like`, exit 0). No Product file was modified.
+- Open Product PRs at the anchor: 25. None of them touches
+  `GillReaderSettingsSheet.astro` or the `.font-step` / `.toc-sheet__handle` declarations;
+  #2525 touches `scripts/reader-controls-a11y-browser-contract.mjs` but not this sheet.
+
+## Browser evidence contract
+
+- **SETUP.** Headless Chromium `153.0.8010.0` (`@sparticuz/chromium@153.0.0`) driven by
+  `playwright@1.64.1`; `TMPDIR`/`LD_LIBRARY_PATH` from `/tmp/arena-browser.env`. The built
+  `dist` is served by a hermetic `http.createServer` on `127.0.0.1` with a MIME table;
+  `serviceWorkers: 'block'`.
+- **VIEWPORTS.** 320×844, 360×844, 390×844, 430×844; `isMobile: true`, `hasTouch: true`,
+  `deviceScaleFactor: 2`. Light and dark (`html.dark`) controls on the sheet.
+- **INTERACTIONS.** `touchscreen.tap` at element centres, `mouse.click` control,
+  `locator.tap`, keyboard `Tab` / `Shift+Tab` / `Escape`, CDP `Input.dispatchTouchEvent`
+  swipes. Playback-dependent paths use a speech fixture
+  (`SpeechSynthesisUtterance` + `speechSynthesis` stubs) in two variants: one that completes
+  instantly (5 ms `onend`) and one that never fires `onend`, so `data-state` stays `playing`.
+- **CONSOLE/NETWORK.** Per-run `pageerror` capture; every reported measurement below ran with
+  `pageErrors: []`. The only console entries are the hermetic server's
+  `ERR_CONNECTION_CLOSED` and Playwright's own `Service Worker registration blocked` warning.
+- **NOT_TESTED.** Firefox/WebKit and physical touch devices; the live host (no network route
+  from the sandbox); the `.gb-mobile-fallback-controls` variant and desktop widths for this
+  sheet; haptic/vibration behaviour.
+- **CLAIM BOUNDARY.** All numbers are DOM/computed-geometry witnesses of the exact-SHA local
+  build, not live-site readings. This agent has no vision channel: no screenshot is offered as
+  evidence of appearance, only of geometry. Chromium is not Firefox/WebKit or a physical
+  device.
+
+## Fresh evidence — admitted defect
+
+`probe22.mjs` / `probe27.mjs` / `probe28.mjs` / `probe30.mjs`, receipt
+`evidence/2026-12-16-mobile-touch-targets.jsonl`:
+
+| Width | `.font-step--sm` | `.font-step--lg` | `.toc-sheet__handle` | `.gb-icon` close | page errors |
+|---:|---:|---:|---:|---:|---:|
+| 320 | 21×13 @ (31,577.9) | 33.9×21 @ (255.1,573.9) | 48×3.8 @ (136,295) | 40×40 | 0 |
+| 360 | 21×13 @ (31,577.9) | 33.9×21 @ (295.1,573.9) | 48×3.8 @ (156,295) | 40×40 | 0 |
+| 390 | 21×13 @ (31,577.9) | 33.9×21 @ (325.1,573.9) | 48×3.8 @ (171,295) | 40×40 | 0 |
+| 430 | 21×13 @ (31,577.9) | 33.9×21 @ (325.1,573.9) | 48×3.8 @ (171,295) | 40×40 | 0 |
+
+- **Hit-test.** `document.elementFromPoint(center)` returns the control itself for all three
+  (`self: true`), so these are real, hittable targets — not decorative spans.
+- **Function.** Tapping `.font-step--lg` moves `#gillFontScaleValue` 100% → 105%; tapping
+  `.font-step--sm` moves it back 105% → 100%. The controls work; only their target is small.
+- **Keyboard.** `Tab` from `.font-step--sm` lands on `.font-step--lg` — both are in Tab order.
+- **Stability.** Identical geometry on `/articles/dzhon-gill-chast-2-uchenyi/` and in dark
+  (`html.dark`, `body` `rgb(20,19,18)`).
+
+### Mechanism (source witness)
+
+`src/components/article-pilots/gill-series/GillReaderSettingsSheet.astro:49,51` renders two
+native buttons whose only styling is font size:
+
+```css
+[data-gill-v16] .font-step--sm { font-size: 13px; color: var(--gb-text-muted); }
+[data-gill-v16] .font-step--lg { font-size: 21px; }
+```
+
+There is no `width`, `height`, `min-width`, `min-height` or `padding` declaration anywhere for
+`.font-step`, so the tap target is exactly the text box. This is the same class of defect as the
+retired Hermenevtika badge (`.hm-spdbadge{min-width:18px;height:13px}`), which the repository
+already treated as a defect worth fixing.
+
+The grabber is declared as a 4–5 px pill —
+`[data-gill-v16] .toc-sheet__handle{width:40px;height:4px;…}` with a
+`@media screen and (max-width:960px)` override to `48px !important; height:5px !important` —
+and the settings sheet has no `flex:0 0 28px; height:28px` rule of the kind the part-TOC overlay
+has (`[data-gill-v16] #partTocOverlay .toc-sheet__handle`), so the sheet's flex column shrinks
+it to a used height of 3.77 px. The part-TOC overlay's handle measures 48×28 and passes.
+
+## Bounded non-defects (measured, not filed)
+
+1. **Hermenevtika speed badge — closed, still closed.** `#hmSpdBadge` on
+   `/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/` now measures
+   **44×44** at (286,6), hit-tests to itself, and a centre tap flips `aria-expanded` false →
+   true and opens `#hmSpeedrail` (`aria-hidden=false`, `display:flex`). The shared
+   `ReaderMobileSpeedBadge.astro` carries the canonical
+   `[data-reader-mobile-speed] .reader-mobile-speed-badge{flex:0 0 44px;width:44px;height:44px}`.
+   Consistent with the 2026-10-28 closure; do not re-file.
+2. **Gill speed rail does not overlap Play.** With the rail open the rail box is
+   x=94 w=158 (right 252) and `.reader-mobile-play` is x=252 w=44: `rail.right == play.x`
+   exactly. `scripts/reader-controls-a11y-browser-contract.mjs` check `-27` requires
+   `rail.width ≈ slot.width + rateBadge.width` and `rail.right <= play.x + 0.5`, so the
+   44 px extension beyond `.mobile-top-slot` is contract-encoded design, not drift. The open
+   rail does paint over the speed badge (`elementFromPoint` at the badge centre returns
+   `#mobileSpeedrail`), but closing still works by chip selection, `Escape`, or an outside
+   tap; recorded as an observation, not a defect.
+3. **Nagornaya Play and speed panel are healthy.** `.nag-sidebar-ember` in the bottom bar is
+   28×28 (≥24) and responds to a real touch tap: with a persistent-playing speech fixture the
+   ember reaches `data-state=playing`, `aria-expanded=true`, and its panel
+   (`opacity:1; pointer-events:auto`) exposes six chips measuring
+   53.6×30 / 27×30 / 53.6×30 / 43.1×30 / 53.6×30 / 27×30, all hit-testing to themselves; tapping
+   the 1.5 chip persists `gb:audio:rate=1.5`. Earlier probe runs that appeared to show a dead
+   Play button or an occluded panel were harness artifacts: they tapped a 0×0 duplicate ember
+   and measured a panel whose `opacity` was 0 / `pointer-events` none. Bottom-bar controls
+   `#barSectionBtn` 84×44, `#barUpBtn`/`#barThemeBtn`/share 44×44.
+4. **Gill Play responds to touch.** 44×44; a centre tap with the speech fixture starts
+   playback. The earlier `idle → idle` reading was the no-voice headless environment
+   (`getVoices()` length 0), not a defect.
+5. **Hermenevtika Play responds to touch.** `.hm-ember` 40×40 (≥24); a centre tap starts
+   playback and opens the rail.
+6. **Other sheet controls pass.** `.reader-setting-btn` 116.7×36 / 175.5×65 / 177×36;
+   `.gill-settings-reset` / `.gill-settings-done` 190×44; `.gb-icon` close 40×40. All ≥24 in
+   both dimensions.
+7. **Nagornaya swipe-to-next is not wired (candidate improvement, not a defect).**
+   `resolveSeriesLink` (`js/floating-cluster-controller.js:3264`) needs `a[rel=next|prev]` or a
+   `.gbs2-next-card[href]`. At the anchor, Gill part 1/2 carry two `.gbs2-next-card` each,
+   `/articles/krajne-li-isporcheno-serdce/` one, and `/baptisty-rossii/goneniya-i-sovest/` two
+   («Назад · 4 из 9», «Дальше · 6 из 9»); `/nagornaya/chast-1/` and `/nagornaya/chast-5/` carry
+   **none**, and `body.gbs-world` is absent, so the global swipe navigator does nothing on the
+   five-part Nagornaya series. Readers still have the bottom-bar TOC (`#barSectionBtn`) listing
+   all parts, so this is a convenience gap, recorded in `WORK_QUEUE.md` rather than MASTER.
+   Hermenevtika is a single article with no next/prev, so its absence is correct.
+8. **Gill settings sheet keyboard/dialog model is sound (closes the earlier open question).**
+   `probe37`/`probe38`/`probe39` on Gill part 1 and part 2 at 390×844: the sheet is
+   `.toc-sheet.gill-settings-sheet` with `role="dialog"`, `aria-modal="true"` and
+   `aria-labelledby="gillSettingsTitle"` («Настройки чтения»); the overlay wrapper carries
+   `aria-hidden` true/false and `data-overlay-open`. Opening from `#mobSettingsBtn` moves focus
+   into the sheet (initial `activeElement` is the first theme button, not the grabber or the
+   heading); 30 forward `Tab` presses cycle through all 22 tabbables and **never leave the
+   sheet** (focus wraps `… → .gill-settings-done → .toc-sheet__handle → .gb-icon close → День`),
+   `Shift+Tab` mirrors the cycle, and `Escape` closes the sheet and returns focus to
+   `#mobSettingsBtn`. Focus-visible is a 2 px solid outline on every control in the cycle;
+   `pageErrors` empty on both parts. No defect; the earlier `Shift+Tab`-only reading
+   (`probe35`) was a partial probe, not a focus-trap failure.
+
+## Closure boundary
+
+Give all three controls a target of at least **24×24 CSS pixels** (44×44 preferred, to match the
+sheet's other controls and the repository's 44 px coarse-pointer convention). Resulting-main
+proof must cover 320/390/430 widths on at least two Gill parts and show:
+
+- computed boxes ≥24×24 for `.font-step--sm`, `.font-step--lg` and the sheet grabber;
+- a centre tap on A− and A+ still moves `#gillFontScaleValue` by exactly one step;
+- the grabber either reaches ≥24×24 or is removed in favour of the existing 40×40 close button
+  (`#gillSettingsOverlay .toc-sheet__head .gb-icon`);
+- keyboard focus remains visible on both font buttons, and the sheet still closes on `Escape`
+  and outside tap;
+- Light and dark themes both keep the targets legible and hittable.
+
+## Evidence
+
+- Receipt: `evidence/2026-12-16-mobile-touch-targets.jsonl`.
+- Harness: `/home/user/gbs-audit/probe21.mjs` … `probe39.mjs` (ad-hoc, outside Git) with
+  results `probe21.json` … `probe39.json`; the reproducible recipe is the hermetic server plus
+  Chromium fixture recorded above. `probe37`–`probe39` are the keyboard/dialog-model runs.
+- Related: `2026-09-29-current-reader-mobile-speed-target.md` (the retired Hermenevtika badge
+  row and its 24×24 boundary), `PremiumControls/spec/playember-speed-morph.md` (speed-panel
+  contract).
