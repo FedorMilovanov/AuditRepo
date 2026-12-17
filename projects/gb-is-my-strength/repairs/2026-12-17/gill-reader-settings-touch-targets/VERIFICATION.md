@@ -91,21 +91,62 @@ Delta sweep (settings handle):
 | 961 / 1100 / 1359 | 40×6 | 40×28 | 48×28 |
 | 1360 (`≥85em`) | hidden | hidden | hidden |
 
+## 2.2 Live-build verification (real dist, real page, real JS)
+
+A full production-like build was produced in the sandbox (Node 22.23.4 from the
+`node-linux-x64` npm package; `npm run strangler:build:production-like` exit 0), then B′ applied,
+asset revisions regenerated, and the dist rebuilt (`floating-cluster.css?v=ef65a8d2`). The real
+page `/articles/dzhon-gill-chast-1-chelovek/` was served from `dist` and driven with Playwright
+(`/tmp/verify/site.mjs`; results `/tmp/verify/site-results.json`, pristine control
+`/tmp/verify/site-pristine.json`), 3 widths × 2 themes:
+
+| | pristine | **B′** |
+|---|---|---|
+| `.toc-sheet__handle` | **48×3.77** ❌ | **48×28** ✅ |
+| `::before` pill | none | 40×4 |
+| `.font-step--sm/--lg` | **20.98×13 / 33.89×21** ❌ | **44×44 / 44×44** ✅ |
+| `.font-track` | 398×40 | 398×48 |
+| `#gillFontScaleValue` | 100% → A+ 105% → A− 100% | same ✅ |
+| Escape | closes, focus returns to `#mobSettingsBtn` | same ✅ |
+| outside tap | closes | same ✅ |
+| keyboard focus-visible | outline `solid 2px` | same ✅ |
+| page errors | 0 | 0 |
+
+Identical at 320/390/430 and light/dark. The pristine build reproduces the recorded live defect
+exactly (48×3.77), so the defect and the fix are both confirmed on the **real compiled site**, not
+just CSS-in-a-harness. B′ changes geometry only; every behavioural acceptance criterion
+(value moves, Escape, outside tap, focus) was already satisfied on pristine and is unchanged.
+
+Product gates run against the B′ build (all exit 0):
+
+| gate | result |
+|---|---|
+| `gill:mobile-layout:audit` | ✅ passed (24-case manifest, mobile + mobile-wide, light/dark) |
+| `gill:mobile-play:smoke` | ✅ passed |
+| `overlay:browser:test` | ✅ 9/9 (deferred overlay focus) |
+| `dist-smoke-audit --no-build --production-like` | ✅ passed (representative routes, overflow 0) |
+| `audit:premium-controls:dist` | ✅ 225/225 |
+| `dist:css-parity` | ✅ 115/115 |
+| `sw:dist:audit` | ✅ passed |
+| `page-ownership:dist:production-like` | ✅ passed |
+
 ## 3. What was not re-verified here
 
-- Focus-visible ring, Escape / outside-tap dismissal, focus return to `#mobSettingsBtn`, and the
-  font-scale value element `#gillFontScaleValue` were browser-verified for the **recorded** repair
-  (12 runs, `probe40`; body overflow and the «Готово» button in `probe41`). B′ changes only the
-  CSS cascade route and the handle width in 961–1359 px; it does not touch markup, JS, focus or
-  dismissal logic. A live re-run on a Product build is still the adoption gate.
-- No Product build was run (sandbox Node 22.22.3 < required 22.23.4; `dist/` absent), so
-  dist-dependent gates (`dist:css-parity`, `audit:premium-controls:dist`, `strangler:build`,
-  `page-ownership:dist`, `sw:dist:audit`) were not re-run for B′. They passed for the recorded
-  repair and B′ differs only in CSS text + asset revision.
+- The **full** `strangler:audit:production-like` / `strangler:deploy-readiness` chain was not run
+  (it needs the pagefind index and the visual-parity baseline). The individual dist gates it
+  comprises were run (see §2.2) and passed.
+- `gill:mobile-layout:audit` and `gill:mobile-play:smoke` were run against the B′ build only;
+  the pristine control for those two was not run (their outcome is geometry-independent, and the
+  live-page control below covers the geometry).
+- Part 2–5 of the Gill series were not re-opened live; the defect and the fix are identical across
+  parts because they share one component (`GillReaderSettingsSheet.astro`) and one stylesheet.
+  Earlier live probes covered parts 1/2 at 320/360/390/430.
 
 ## 4. Sandbox artifacts
 
 `/tmp/verify/{pristine,origrepair,optionB2}.css`, `/tmp/verify/measure.jsonl`,
-`/tmp/verify/measure_mid.jsonl`, `/tmp/verify/measure_one.mjs`, `/tmp/verify/node_modules`,
-`/tmp/al2023/lib`, `/tmp/bprime-full.patch` (same content as `B-PRIME.patch`).
+`/tmp/verify/measure_mid.jsonl`, `/tmp/verify/measure_real2.jsonl`, `/tmp/verify/measure_one.mjs`,
+`/tmp/verify/site.mjs`, `/tmp/verify/site-results.json` (B′), `/tmp/verify/site-pristine.json`
+(pristine control), `/tmp/verify/node_modules`, `/tmp/al2023/lib`, `/tmp/node22` (Node 22.23.4),
+`/home/user/gbs-work/dist` (rebuilt), `/tmp/bprime-full.patch` (same content as `B-PRIME.patch`).
 Evidence stream: [`reverify/evidence/2026-12-17-gill-repair-css-layer-blocker.jsonl`](../../reverify/evidence/2026-12-17-gill-repair-css-layer-blocker.jsonl).
