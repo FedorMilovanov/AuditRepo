@@ -1,6 +1,8 @@
 /**
- * Pure Genealogy Camera Framing & Semantic Evidence/Rank Ordering Helpers for TACTILE (G09).
- * Preserves L0 Messianic spine overview context when framing expanded fans or selecting nodes.
+ * Pure Genealogy Camera Framing & Fail-Closed Semantic Evidence/Rank Ordering Helpers
+ * for TACTILE (G09). Preserves L0 Messianic spine overview context when framing
+ * expanded fans, enforces both-axis containment metadata, and requires explicit
+ * editorial review before assigning `reviewed-lineage`.
  */
 import type { SceneNode, SvgScene } from './types.ts';
 
@@ -12,6 +14,8 @@ export type CameraTargetMode =
 export interface CameraTargetResult {
   viewBox: [number, number, number, number];
   preservesSpine: boolean;
+  fitsBothAxes: boolean;
+  usedFallback: boolean;
   framedNodeIds: string[];
 }
 
@@ -27,6 +31,21 @@ function clampRectToBounds(
   return [x, y, w, h];
 }
 
+function rectContainsBox(
+  vb: [number, number, number, number],
+  minX: number,
+  minY: number,
+  maxX: number,
+  maxY: number,
+): boolean {
+  return (
+    vb[0] <= minX + 1e-6 &&
+    vb[0] + vb[2] >= maxX - 1e-6 &&
+    vb[1] <= minY + 1e-6 &&
+    vb[1] + vb[3] >= maxY - 1e-6
+  );
+}
+
 export function computeGenealogyCameraTarget(
   scene: SvgScene,
   target: CameraTargetMode,
@@ -35,7 +54,13 @@ export function computeGenealogyCameraTarget(
   const aspect = bw / bh;
 
   if (target.kind === 'overview') {
-    return { viewBox: [bx, by, bw, bh], preservesSpine: true, framedNodeIds: [] };
+    return {
+      viewBox: [bx, by, bw, bh],
+      preservesSpine: true,
+      fitsBothAxes: true,
+      usedFallback: false,
+      framedNodeIds: [],
+    };
   }
 
   if (target.kind === 'cluster-fan') {
@@ -43,7 +68,13 @@ export function computeGenealogyCameraTarget(
       (n) => n.clusterId === target.clusterId && (n.kind === 'cluster' || n.kind === 'fan-pill' || n.kind === 'fan-more'),
     );
     if (members.length === 0) {
-      return { viewBox: [bx, by, bw, bh], preservesSpine: true, framedNodeIds: [] };
+      return {
+        viewBox: [bx, by, bw, bh],
+        preservesSpine: true,
+        fitsBothAxes: false,
+        usedFallback: true,
+        framedNodeIds: [],
+      };
     }
     let minX = Infinity;
     let minY = Infinity;
@@ -55,6 +86,10 @@ export function computeGenealogyCameraTarget(
       maxX = Math.max(maxX, n.x + n.w);
       maxY = Math.max(maxY, n.y + n.h);
     }
+    const contentMinX = minX;
+    const contentMinY = minY;
+    const contentMaxX = maxX;
+    const contentMaxY = maxY;
     const preserveSpine = target.preserveSpineContext !== false;
     if (preserveSpine) {
       // Keep the central golden spine (x in [-130, 130]) visibly anchored in frame
@@ -68,16 +103,25 @@ export function computeGenealogyCameraTarget(
     const finalH = finalW / aspect;
     const cx = (minX + maxX) / 2;
     const cy = (minY + maxY) / 2;
+    const clamped = clampRectToBounds([cx - finalW / 2, cy - finalH / 2, finalW, finalH], scene.viewBox);
     return {
-      viewBox: clampRectToBounds([cx - finalW / 2, cy - finalH / 2, finalW, finalH], scene.viewBox),
-      preservesSpine: preserveSpine && minX <= 0 && maxX >= 0,
+      viewBox: clamped,
+      preservesSpine: preserveSpine && clamped[0] <= 0 && clamped[0] + clamped[2] >= 0,
+      fitsBothAxes: rectContainsBox(clamped, contentMinX, contentMinY, contentMaxX, contentMaxY),
+      usedFallback: false,
       framedNodeIds: members.map((m) => m.id),
     };
   }
 
   const node = scene.nodes.find((n) => n.id === target.nodeId || n.personId === target.nodeId);
   if (!node) {
-    return { viewBox: [bx, by, bw, bh], preservesSpine: scene.view === 'l0', framedNodeIds: [] };
+    return {
+      viewBox: [bx, by, bw, bh],
+      preservesSpine: scene.view === 'l0',
+      fitsBothAxes: false,
+      usedFallback: true,
+      framedNodeIds: [],
+    };
   }
   const pad = target.padding ?? 180;
   const w = Math.max(bw * 0.42, node.w + pad * 2, (node.h + pad * 2) * aspect);
@@ -88,17 +132,35 @@ export function computeGenealogyCameraTarget(
   return {
     viewBox: clamped,
     preservesSpine: scene.view === 'l0' && clamped[0] <= 0 && clamped[0] + clamped[2] >= 0,
+    fitsBothAxes: rectContainsBox(clamped, node.x, node.y, node.x + node.w, node.y + node.h),
+    usedFallback: false,
     framedNodeIds: [node.id],
   };
 }
+
+export type SceneRankTier =
+  | 'primary-anchor'
+  | 'reviewed-lineage'
+  | 'pending-lineage'
+  | 'unconfirmed-lineage'
+  | 'draft-context';
 
 export interface RankedSceneNode {
   nodeId: string;
   personId?: string;
   rankScore: number;
-  tier: 'primary-anchor' | 'reviewed-lineage' | 'pending-lineage' | 'draft-context';
+  tier: SceneRankTier;
+  editorialApproved: boolean;
 }
 
+/**
+ * Fail-closed semantic evidence ranker:
+ * - Only explicit `'editorially-reviewed'` earns `reviewed-lineage` (+20) and `editorialApproved: true`.
+ * - `'relation-level-review-pending'` earns +8 and `pending-lineage`.
+ * - `'mixed'`, `undefined`, or unknown/future statuses NEVER earn `reviewed-lineage` and
+ *   NEVER outrank explicit `relation-level-review-pending` (+4 for `'mixed'`, 0 for absent/unknown).
+ * - Layout prominence (`hero`/`spine` -> `primary-anchor`) is tracked separately from `editorialApproved`.
+ */
 export function rankSceneNodesByEvidence(scene: SvgScene): RankedSceneNode[] {
   const kindWeight: Record<SceneNode['kind'], number> = {
     hero: 100,
@@ -113,22 +175,36 @@ export function rankSceneNodesByEvidence(scene: SvgScene): RankedSceneNode[] {
     'fan-more': 35,
     callout: 30,
   };
-  const evBonus = (status?: string) =>
-    status === 'editorially-reviewed' ? 20 : status === 'relation-level-review-pending' ? 8 : status === 'unadmitted' ? -10 : 12;
+  const evBonus = (status?: string): number => {
+    if (status === 'editorially-reviewed') return 20;
+    if (status === 'relation-level-review-pending') return 8;
+    if (status === 'mixed') return 4;
+    if (status === 'unadmitted') return -10;
+    return 0;
+  };
 
   return scene.nodes
     .filter((n) => Boolean(n.action) && !n.disabled)
     .map((n) => {
+      const editorialApproved = n.evidenceStatus === 'editorially-reviewed';
       const score = (kindWeight[n.kind] ?? 20) + evBonus(n.evidenceStatus) + (n.hero ? 10 : 0);
-      const tier: RankedSceneNode['tier'] =
+      const tier: SceneRankTier =
         n.kind === 'hero' || n.kind === 'spine'
           ? 'primary-anchor'
-          : n.evidenceStatus === 'unadmitted'
-            ? 'draft-context'
+          : editorialApproved
+            ? 'reviewed-lineage'
             : n.evidenceStatus === 'relation-level-review-pending'
               ? 'pending-lineage'
-              : 'reviewed-lineage';
-      return { nodeId: n.id, personId: n.personId, rankScore: score, tier };
+              : n.evidenceStatus === 'unadmitted'
+                ? 'draft-context'
+                : 'unconfirmed-lineage';
+      return {
+        nodeId: n.id,
+        personId: n.personId,
+        rankScore: score,
+        tier,
+        editorialApproved,
+      };
     })
     .sort((a, b) => b.rankScore - a.rankScore || a.nodeId.localeCompare(b.nodeId));
 }

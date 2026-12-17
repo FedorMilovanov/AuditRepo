@@ -1,7 +1,7 @@
 /**
  * Pure Cartography Camera & Coordinate-Space Helpers (`W0/H0`, aspect convergence,
- * horizontal-center retention on resize, SVG path bounds extraction, and fail-closed
- * physical scale formatting).
+ * horizontal-center retention on resize, full SVG path bounds extraction including
+ * analytic elliptical arcs, and fail-closed physical scale formatting).
  */
 
 export interface CoordinateSpaceSpec {
@@ -33,8 +33,8 @@ export interface StageFocusEvaluation {
 
 const VALID_SCALE_STATUSES = new Set(['calibrated', 'approximate']);
 
-function parsePathTokens(d: string): Array<{ type: 'cmd'; value: string } | { type: 'num'; value: number }> | null {
-  const tokens: Array<{ type: 'cmd'; value: string } | { type: 'num'; value: number }> = [];
+function parsePathTokens(d: string): Array<{ type: 'cmd'; value: string } | { type: 'num'; value: number; raw: string }> | null {
+  const tokens: Array<{ type: 'cmd'; value: string } | { type: 'num'; value: number; raw: string }> = [];
   let i = 0;
   const n = d.length;
   while (i < n) {
@@ -52,17 +52,128 @@ function parsePathTokens(d: string): Array<{ type: 'cmd'; value: string } | { ty
     if (!numMatch) return null;
     const val = Number(numMatch[0]);
     if (!Number.isFinite(val)) return null;
-    tokens.push({ type: 'num', value: val });
+    tokens.push({ type: 'num', value: val, raw: numMatch[0] });
     i += numMatch[0].length;
   }
   return tokens;
 }
 
+function vectorAngle(ux: number, uy: number, vx: number, vy: number): number {
+  const sign = ux * vy - uy * vx < 0 ? -1 : 1;
+  const dot = ux * vx + uy * vy;
+  const len = Math.hypot(ux, uy) * Math.hypot(vx, vy);
+  if (len === 0) return 0;
+  const cos = Math.max(-1, Math.min(1, dot / len));
+  return sign * Math.acos(cos);
+}
+
+function normalizeAngle0To2Pi(a: number): number {
+  const twoPi = Math.PI * 2;
+  const r = a % twoPi;
+  return r < 0 ? r + twoPi : r;
+}
+
+function angleInSweep(theta: number, startAngle: number, deltaAngle: number): boolean {
+  const twoPi = Math.PI * 2;
+  if (Math.abs(deltaAngle) >= twoPi - 1e-12) return true;
+  if (deltaAngle >= 0) {
+    const off = normalizeAngle0To2Pi(theta - startAngle);
+    return off > 1e-9 && off < deltaAngle - 1e-9;
+  }
+  const off = normalizeAngle0To2Pi(startAngle - theta);
+  return off > 1e-9 && off < -deltaAngle - 1e-9;
+}
+
+/**
+ * Exact SVG 1.1/2.0 Appendix F.6.5/F.6.6 center parameterization + rotated
+ * ellipse extrema for an elliptical arc from `(x1, y1)` to `(x2, y2)`.
+ */
+function includeSvgArcBounds(
+  x1: number,
+  y1: number,
+  rxIn: number,
+  ryIn: number,
+  xAxisRotDeg: number,
+  largeArcFlag: number,
+  sweepFlag: number,
+  x2: number,
+  y2: number,
+  pushPt: (x: number, y: number) => boolean,
+): void {
+  pushPt(x1, y1);
+  pushPt(x2, y2);
+  if ((x1 === x2 && y1 === y2) || rxIn === 0 || ryIn === 0) {
+    return;
+  }
+  let rx = Math.abs(rxIn);
+  let ry = Math.abs(ryIn);
+  const phi = ((xAxisRotDeg % 360) * Math.PI) / 180;
+  const cosPhi = Math.cos(phi);
+  const sinPhi = Math.sin(phi);
+
+  const dx2 = (x1 - x2) / 2;
+  const dy2 = (y1 - y2) / 2;
+  const x1p = cosPhi * dx2 + sinPhi * dy2;
+  const y1p = -sinPhi * dx2 + cosPhi * dy2;
+
+  const rxSq = rx * rx;
+  const rySq = ry * ry;
+  const x1pSq = x1p * x1p;
+  const y1pSq = y1p * y1p;
+  const lambda = x1pSq / rxSq + y1pSq / rySq;
+  if (lambda > 1) {
+    const scale = Math.sqrt(lambda);
+    rx *= scale;
+    ry *= scale;
+  }
+
+  const rx2 = rx * rx;
+  const ry2 = ry * ry;
+  const num = Math.max(0, rx2 * ry2 - rx2 * y1pSq - ry2 * x1pSq);
+  const den = rx2 * y1pSq + ry2 * x1pSq;
+  const factor = den === 0 ? 0 : (largeArcFlag === sweepFlag ? -1 : 1) * Math.sqrt(num / den);
+  const cxp = (factor * rx * y1p) / ry;
+  const cyp = (factor * -ry * x1p) / rx;
+
+  const cx = cosPhi * cxp - sinPhi * cyp + (x1 + x2) / 2;
+  const cy = sinPhi * cxp + cosPhi * cyp + (y1 + y2) / 2;
+
+  const ux = (x1p - cxp) / rx;
+  const uy = (y1p - cyp) / ry;
+  const vx = (-x1p - cxp) / rx;
+  const vy = (-y1p - cyp) / ry;
+
+  const theta1 = vectorAngle(1, 0, ux, uy);
+  let deltaTheta = vectorAngle(ux, uy, vx, vy);
+  if (sweepFlag === 0 && deltaTheta > 0) deltaTheta -= Math.PI * 2;
+  else if (sweepFlag === 1 && deltaTheta < 0) deltaTheta += Math.PI * 2;
+
+  const evalArcPt = (theta: number) => {
+    const cosT = Math.cos(theta);
+    const sinT = Math.sin(theta);
+    const px = cx + cosPhi * rx * cosT - sinPhi * ry * sinT;
+    const py = cy + sinPhi * rx * cosT + cosPhi * ry * sinT;
+    pushPt(px, py);
+  };
+
+  // Extrema for x(theta): dx/dtheta = 0 -> tan(theta) = -(ry * sinPhi) / (rx * cosPhi)
+  const thetaX0 = Math.atan2(-ry * sinPhi, rx * cosPhi);
+  // Extrema for y(theta): dy/dtheta = 0 -> tan(theta) = (ry * cosPhi) / (rx * sinPhi)
+  const thetaY0 = Math.atan2(ry * cosPhi, rx * sinPhi);
+
+  for (const cand of [thetaX0, thetaX0 + Math.PI, thetaY0, thetaY0 + Math.PI]) {
+    if (angleInSweep(cand, theta1, deltaTheta)) {
+      evalArcPt(cand);
+    }
+  }
+}
+
 /**
  * Extract bounding box from a standard SVG path `d` string supporting
  * `M/m, L/l, H/h, V/v, C/c, S/s, Q/q, T/t, A/a, Z/z` (including implicit
- * repeated coordinates and relative commands). Fails closed (`supported: false`,
- * `bounds: null`) on unknown commands or malformed numeric streams.
+ * repeated coordinates, relative commands, and exact elliptical arc extrema).
+ * Fails closed (`supported: false`, `bounds: null`) if the path does not begin
+ * with `M`/`m`, contains unknown commands, or has malformed numeric streams.
  */
 export function extractSvgPathBounds(d: string): SvgPathBoundsResult {
   if (typeof d !== 'string' || !d.trim()) {
@@ -70,6 +181,9 @@ export function extractSvgPathBounds(d: string): SvgPathBoundsResult {
   }
   const tokens = parsePathTokens(d);
   if (!tokens || tokens.length === 0) {
+    return { bounds: null, supported: false, unsupportedCommands: [] };
+  }
+  if (tokens[0].type !== 'cmd' || (tokens[0].value !== 'M' && tokens[0].value !== 'm')) {
     return { bounds: null, supported: false, unsupportedCommands: [] };
   }
 
@@ -98,14 +212,25 @@ export function extractSvgPathBounds(d: string): SvgPathBoundsResult {
 
   const nextNum = (): number | null => {
     if (idx >= tokens.length || tokens[idx].type !== 'num') return null;
-    return (tokens[idx++] as { type: 'num'; value: number }).value;
+    return (tokens[idx++] as { type: 'num'; value: number; raw: string }).value;
   };
 
   const nextFlag = (): number | null => {
-    // SVG arc flags are single digits 0 or 1; parsePathTokens handles separated flags,
-    // and only exact 0/1 values are valid here.
-    const v = nextNum();
-    if (v === 0 || v === 1) return v;
+    if (idx >= tokens.length || tokens[idx].type !== 'num') return null;
+    const tok = tokens[idx] as { type: 'num'; value: number; raw: string };
+    if (tok.value === 0 || tok.value === 1) {
+      if (tok.raw === '0' || tok.raw === '1') {
+        idx++;
+        return tok.value;
+      }
+    }
+    if ((tok.raw[0] === '0' || tok.raw[0] === '1') && tok.raw.length > 1 && tok.raw[1] !== '.' && tok.raw[1] !== 'e' && tok.raw[1] !== 'E') {
+      const rest = tok.raw.slice(1);
+      const restVal = Number(rest);
+      if (!Number.isFinite(restVal)) return null;
+      tokens[idx] = { type: 'num', value: restVal, raw: rest };
+      return tok.raw[0] === '1' ? 1 : 0;
+    }
     return null;
   };
 
@@ -114,7 +239,7 @@ export function extractSvgPathBounds(d: string): SvgPathBoundsResult {
     if (tok.type !== 'cmd') {
       return { bounds: null, supported: false, unsupportedCommands: [] };
     }
-    let cmd = tok.value;
+    const cmd = tok.value;
     idx++;
 
     if (cmd === 'Z' || cmd === 'z') {
@@ -247,15 +372,18 @@ export function extractSvgPathBounds(d: string): SvgPathBoundsResult {
         }
         const ax = isRel ? cx + (x as number) : (x as number);
         const ay = isRel ? cy + (y as number) : (y as number);
-        const rMax = Math.max(Math.abs(rx as number), Math.abs(ry as number));
-        const mx = (cx + ax) / 2;
-        const my = (cy + ay) / 2;
-        pushPt(cx, cy);
-        pushPt(ax, ay);
-        if (rMax > 0 && largeArc === 1) {
-          pushPt(mx - rMax, my - rMax);
-          pushPt(mx + rMax, my + rMax);
-        }
+        includeSvgArcBounds(
+          cx,
+          cy,
+          rx as number,
+          ry as number,
+          rot as number,
+          largeArc as number,
+          sweep as number,
+          ax,
+          ay,
+          pushPt,
+        );
         cx = ax;
         cy = ay;
         hasPoint = true;
@@ -264,7 +392,6 @@ export function extractSvgPathBounds(d: string): SvgPathBoundsResult {
     }
 
     if (firstTuple) {
-      // Command appeared with 0 numeric arguments (invalid for non-Z commands)
       return { bounds: null, supported: false, unsupportedCommands: [] };
     }
   }
@@ -317,8 +444,9 @@ export function resizePreservingCenter(
 
 /**
  * Evaluate and compute stage focus viewBox fitting BOTH horizontal and vertical
- * bounds at the active `containerAspect`. Uses typed precomputed `bounds` when
- * provided, or parses SVG path grammar via `extractSvgPathBounds`.
+ * bounds at the active `containerAspect`. Rejects invalid `bounds` or unsupported
+ * path syntax cleanly without silently skipping bad entries, and never sets
+ * `fitsBothAxes: true` when falling back with unknown geometry.
  */
 export function evaluateStageFocusViewBox(
   stage: {
@@ -335,7 +463,7 @@ export function evaluateStageFocusViewBox(
     return {
       viewBox: clampCartoViewBox(fallbackVb, space, safeAspect),
       bounds: null,
-      fitsBothAxes: true,
+      fitsBothAxes: false,
       usedFallback: true,
       reason: 'geometry-pending',
     };
@@ -345,36 +473,52 @@ export function evaluateStageFocusViewBox(
   let minY = Infinity;
   let maxX = -Infinity;
   let maxY = -Infinity;
-  const mergeBounds = (b: BoundsTuple) => {
-    if (b.some((v) => !Number.isFinite(v))) return false;
-    minX = Math.min(minX, b[0], b[2]);
-    minY = Math.min(minY, b[1], b[3]);
-    maxX = Math.max(maxX, b[0], b[2]);
-    maxY = Math.max(maxY, b[1], b[3]);
+  const mergeBounds = (b: BoundsTuple): boolean => {
+    if (!Array.isArray(b) || b.length !== 4 || b.some((v) => !Number.isFinite(v))) return false;
+    if (b[0] > b[2] || b[1] > b[3]) return false;
+    minX = Math.min(minX, b[0]);
+    minY = Math.min(minY, b[1]);
+    maxX = Math.max(maxX, b[2]);
+    maxY = Math.max(maxY, b[3]);
     return true;
   };
 
-  if (stage.bounds && Array.isArray(stage.bounds) && stage.bounds.length === 4) {
-    mergeBounds(stage.bounds);
+  if (stage.bounds !== undefined) {
+    if (!mergeBounds(stage.bounds)) {
+      return {
+        viewBox: clampCartoViewBox(fallbackVb, space, safeAspect),
+        bounds: null,
+        fitsBothAxes: false,
+        usedFallback: true,
+        reason: 'empty-or-unsupported-geometry',
+      };
+    }
   }
 
   for (const p of stage.paths || []) {
-    if (p.bounds && Array.isArray(p.bounds) && p.bounds.length === 4) {
-      mergeBounds(p.bounds);
-      continue;
-    }
-    if (p.d) {
-      const parsed = extractSvgPathBounds(p.d);
-      if (!parsed.supported || !parsed.bounds) {
+    if (p.bounds !== undefined) {
+      if (!mergeBounds(p.bounds)) {
         return {
           viewBox: clampCartoViewBox(fallbackVb, space, safeAspect),
           bounds: null,
-          fitsBothAxes: true,
+          fitsBothAxes: false,
           usedFallback: true,
           reason: 'empty-or-unsupported-geometry',
         };
       }
-      mergeBounds(parsed.bounds);
+      continue;
+    }
+    if (p.d !== undefined) {
+      const parsed = extractSvgPathBounds(p.d);
+      if (!parsed.supported || !parsed.bounds || !mergeBounds(parsed.bounds)) {
+        return {
+          viewBox: clampCartoViewBox(fallbackVb, space, safeAspect),
+          bounds: null,
+          fitsBothAxes: false,
+          usedFallback: true,
+          reason: 'empty-or-unsupported-geometry',
+        };
+      }
     }
   }
 
@@ -382,7 +526,7 @@ export function evaluateStageFocusViewBox(
     return {
       viewBox: clampCartoViewBox(fallbackVb, space, safeAspect),
       bounds: null,
-      fitsBothAxes: true,
+      fitsBothAxes: false,
       usedFallback: true,
       reason: 'empty-or-unsupported-geometry',
     };

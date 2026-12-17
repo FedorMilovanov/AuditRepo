@@ -191,6 +191,45 @@ const rankedL0 = rankSceneNodesByEvidence(l0Check);
 assert.equal(rankedL0[0].tier, 'primary-anchor', 'Top ranked node is primary anchor (hero)');
 assert.ok(rankedL0[0].rankScore >= rankedL0[rankedL0.length - 1].rankScore, 'Descending rank order');
 
+// W23 Genealogy Camera & Fail-Closed Evidence Ranking controls
+const synthGeneScene = {
+  view: 'l0',
+  mode: 'light',
+  viewBox: [-1000, 0, 2000, 1000],
+  nodes: [
+    { id: 'tall', kind: 'person', x: 200, y: 100, w: 100, h: 800, action: 'select-person', evidenceStatus: 'editorially-reviewed' },
+    { id: 'rev', kind: 'person', x: 200, y: 200, w: 100, h: 80, action: 'select-person', evidenceStatus: 'editorially-reviewed' },
+    { id: 'pend', kind: 'person', x: 200, y: 200, w: 100, h: 80, action: 'select-person', evidenceStatus: 'relation-level-review-pending' },
+    { id: 'unadm', kind: 'person', x: 200, y: 200, w: 100, h: 80, action: 'select-person', evidenceStatus: 'unadmitted' },
+    { id: 'mix', kind: 'person', x: 200, y: 200, w: 100, h: 80, action: 'select-person', evidenceStatus: 'mixed' },
+    { id: 'undef', kind: 'person', x: 200, y: 200, w: 100, h: 80, action: 'select-person' },
+    { id: 'future', kind: 'person', x: 200, y: 200, w: 100, h: 80, action: 'select-person', evidenceStatus: 'future-state' },
+    { id: 'dis', kind: 'person', x: 200, y: 200, w: 100, h: 80, action: 'select-person', disabled: true, evidenceStatus: 'editorially-reviewed' },
+    { id: 'noact', kind: 'person', x: 200, y: 200, w: 100, h: 80, evidenceStatus: 'editorially-reviewed' },
+  ],
+  edges: [],
+  decorations: [],
+  meta: { totalPersons: 9, visiblePersons: 9, truncatedCount: 0, markCount: 9 },
+};
+const tallCam = computeGenealogyCameraTarget(synthGeneScene, { kind: 'focus-node', nodeId: 'tall' });
+assert.equal(tallCam.fitsBothAxes, true, 'Tall genealogy node fits vertically inside viewBox');
+assert.ok(tallCam.viewBox[1] <= 100 && tallCam.viewBox[1] + tallCam.viewBox[3] >= 900, 'Tall node [100..900] not clipped');
+const missCam = computeGenealogyCameraTarget(synthGeneScene, { kind: 'focus-node', nodeId: 'does-not-exist' });
+assert.equal(missCam.usedFallback && !missCam.fitsBothAxes, true, 'Missing node uses fallback without claiming verified fit');
+
+const synthRanked = Object.fromEntries(rankSceneNodesByEvidence(synthGeneScene).map((r) => [r.nodeId, r]));
+assert.equal(synthRanked.rev.tier, 'reviewed-lineage');
+assert.equal(synthRanked.rev.editorialApproved, true);
+assert.equal(synthRanked.pend.tier, 'pending-lineage');
+assert.equal(synthRanked.unadm.tier, 'draft-context');
+for (const nonReviewedId of ['mix', 'undef', 'future']) {
+  assert.notEqual(synthRanked[nonReviewedId].tier, 'reviewed-lineage', `${nonReviewedId} must never gain reviewed-lineage`);
+  assert.equal(synthRanked[nonReviewedId].editorialApproved, false, `${nonReviewedId} must not be editorialApproved`);
+  assert.ok(synthRanked[nonReviewedId].rankScore < synthRanked.pend.rankScore, `${nonReviewedId} must not outrank explicit pending`);
+}
+assert.equal(synthRanked.dis, undefined, 'Disabled node excluded');
+assert.equal(synthRanked.noact, undefined, 'Actionless node excluded');
+
 // 8. Cartography SA PFLP & Coordinate-Space Camera Helpers (MAX ATLAS toolkit)
 const { createRequire } = await import('node:module');
 const requireCjs = createRequire(import.meta.url);
@@ -276,7 +315,33 @@ const badPathParsed = extractSvgPathBounds('M100 100 X200 200');
 assert.equal(badPathParsed.supported, false, 'Unsupported SVG command X must fail closed');
 assert.deepEqual(badPathParsed.unsupportedCommands, ['X']);
 const badPathEval = evaluateStageFocusViewBox({ paths: [{ d: 'M100 100 X200 200' }] }, synthFallback, synthSpace, 16 / 9);
-assert.equal(badPathEval.usedFallback && badPathEval.reason === 'empty-or-unsupported-geometry', true, 'Unsupported path grammar falls back safely');
+assert.equal(badPathEval.usedFallback && !badPathEval.fitsBothAxes && badPathEval.reason === 'empty-or-unsupported-geometry', true, 'Unsupported path grammar falls back safely without claiming fit');
+
+// W24 bounded counterexamples: elliptical arcs, mandatory initial moveto, mixed invalid bounds
+const arcParsed = extractSvgPathBounds('M900 700 A100 500 0 0 1 1100 700');
+assert.equal(arcParsed.supported, true, 'Elliptical arc command A supported');
+assert.deepEqual(arcParsed.bounds, [900, 200, 1100, 700], 'Analytic SVG arc bounds capture interior y=200 extremum');
+const arcFocus = evaluateStageFocusViewBox({ paths: [{ d: 'M900 700 A100 500 0 0 1 1100 700' }] }, synthFallback, synthSpace, 16 / 9);
+assert.equal(arcFocus.fitsBothAxes && !arcFocus.usedFallback && arcFocus.reason === 'ok', true);
+assert.equal(pointInVb(arcFocus.viewBox, 1000, 200) && pointInVb(arcFocus.viewBox, 900, 700) && pointInVb(arcFocus.viewBox, 1100, 700), true, 'Arc top extremum (1000,200) stays visible in 16:9 viewBox');
+
+const packedFlagArc = extractSvgPathBounds('M900 700 A100 500 0 011100 700');
+assert.equal(packedFlagArc.supported, true);
+assert.deepEqual(packedFlagArc.bounds, [900, 200, 1100, 700], 'Packed SVG arc flags parsed per SVG grammar');
+
+const noMovetoParsed = extractSvgPathBounds('L100 100');
+assert.equal(noMovetoParsed.supported, false, 'SVG path missing initial M/m must fail closed');
+assert.equal(noMovetoParsed.bounds, null);
+
+const mixedInvalidEval = evaluateStageFocusViewBox(
+  { paths: [{ d: 'M100 100 L200 200' }, { bounds: [0, 0, Number.NaN, 20] }] },
+  synthFallback,
+  synthSpace,
+  16 / 9,
+);
+assert.equal(mixedInvalidEval.usedFallback, true, 'Mixed path with NaN bounds must reject and fall back');
+assert.equal(mixedInvalidEval.fitsBothAxes, false, 'Fallback with unknown geometry must not report fitsBothAxes=true');
+assert.equal(mixedInvalidEval.reason, 'empty-or-unsupported-geometry');
 
 const resized = resizePreservingCenter([450, 300, 1000, 750], levantSpace, 16 / 9);
 assert.ok(Math.abs((resized[0] + resized[2] / 2) - 950) < 1e-6, 'Horizontal center retained on 16:9 resize');
@@ -284,13 +349,14 @@ const resizedPortrait = resizePreservingCenter([350, 300, 1200, 600], synthSpace
 assert.ok(Math.abs((resizedPortrait[0] + resizedPortrait[2] / 2) - 950) < 1e-6, 'Horizontal center retained on 390:844 resize');
 const clampedZoom = clampCartoViewBox([0, 0, 50, 40], aneStudySpace, 1900 / 1430);
 assert.equal(clampedZoom[2], 72, 'Respects coordinate-space zoom.minW');
-const pendingFocus = computeStageFocusViewBox({ geometryPending: true, paths: [] }, [0, 0, 1900, 1430], aneStudySpace);
-assert.deepEqual(pendingFocus, [0, 0, 1900, 1430], 'geometryPending stage preserves fallback overview');
+const pendingEval = evaluateStageFocusViewBox({ geometryPending: true, paths: [] }, [0, 0, 1900, 1430], aneStudySpace);
+assert.deepEqual(pendingEval.viewBox, [0, 0, 1900, 1430], 'geometryPending stage preserves fallback overview');
+assert.equal(pendingEval.fitsBothAxes, false, 'geometryPending fallback does not imply verified geometric containment');
 
 console.log('CARTO_AND_CAMERA_TESTS: ALL PASS', {
   saCorridorPlaced: saCorridor.labels.length,
   saHidden: saCorridor.hidden.length,
   overlaps: saCorridor.overlaps.length,
   fanCamPreservesSpine: fanCam.preservesSpine,
-  w22CameraAndScaleAssertions: 'ALL_PASS',
+  w22W23W24Assertions: 'ALL_PASS',
 });
