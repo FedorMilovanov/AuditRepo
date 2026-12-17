@@ -5,7 +5,7 @@
 - Agent: `arena-f2bcb980` (`АСТРОЛЯБИЯ-SVG`)
 - Branch: `arena/f2bcb980-auditrepo`
 - Date: `2026-12-15` (post-release MAIN refresh `2026-12-17`)
-- Audited anchor:
+- Audited anchor: `gb-is-my-strength` `main` `b17c05666f3c4479781d4f6b7f8e73eab228b5f7` (`#2570` merge `7de3dfafc06a7b47a8902dd52b565997db2fbcff`)
   - ASTRO `W13` source candidate: `GB#2557` `488b13aeaffb94bdbd0b94160ba605591a80de35` / `AuditRepo#759` `32005e310b2079ff372100c889a41a1e9b750af2`
   - `#2570` pre-merge integration candidate: `7ba33bc54272821165d614f5f61c11851e9d298b` (and W53 photo-audit head `3af87ddb60026d361c4bca0a11a2fcca09e1b616`)
   - Published GB Production MAIN: `#2570` merge `7de3dfafc06a7b47a8902dd52b565997db2fbcff` (deployment run `49558808964`) through current GB `main` `b17c05666f3c4479781d4f6b7f8e73eab228b5f7` (`#2574`), plus `GB#2536` `8d09404dd0119806e7b0df6c3c035716f684048a`
