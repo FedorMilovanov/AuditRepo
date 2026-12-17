@@ -191,3 +191,5 @@ cp /tmp/arena-browser/probe24.mjs projects/gb-is-my-strength/incoming/arena-touc
 git clone --filter=blob:none --no-checkout https://github.com/FedorMilovanov/gb-is-my-strength.git /tmp/gb-source-audit
 git -C /tmp/gb-source-audit fetch --depth=1 origin 7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f
 git -C /tmp/gb-source-audit show 7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f:karty/_engine/map-engine.js | sed -n '3679,3692p'
+# Historical-contract check (non-binding strategy snapshot, not current product spec):
+sed -n '43,51p' projects/gb-is-my-strength/incoming/arena-agent-karty-strategy/2026-07-07/ENGINE-CONTRACT-RETHINK.md
