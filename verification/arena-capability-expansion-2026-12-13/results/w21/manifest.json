@@ -97,6 +97,10 @@
     "chromium-dual-core-versions.json": "3159f5c8b4b93409716d6f69e964f35b2630ea315bb49d83443d81582eb2b572",
     "documents-closure.json": "6e7d3b6b520177cdfb3159858714db7a80f0b7eb5915da8d603f146e7aebdb86",
     "documents-optional-closure.json": "8747520c13ae356ecafb06d146283c445f493e2fe22b40b88efd303445c39745",
+    "esbuild-optional-platform-catalog.json": "acd2b81f8149c97918ead0e2c73cd4f19e5883b76cf5bcb787fc279133f45822",
+    "esbuild-optional-platform-control.json": "06765a70cbec92131b8bfc9dcc7254a29348761fc82476d6161b114aaafd9642",
+    "esbuild-optional-platform-input-pins.json": "336b341a5b2e31aef0eec5e008483a917ff76fb7dd02147e1dbffa294b0fb77c",
+    "esbuild-optional-platform-live-replay.json": "8822041deb84d1bb8a8ca39906f0ad1f6b8bc3da37f4ec44553e69fc057137c5",
     "file-url-preflight.json": "f963b8626a5126f943cdaede2c2f6740e84c0bd649f15ae4ece092a359c13a78",
     "firefox-alt-closure.json": "b7b95c33e291d4a00e8c7d4f306cd4ddbc4d390edd196afd486d4f13db671589",
     "firefox-blocked.json": "ff0ba662c61741a1552d019c0db1b7dfc7d87b6605044d9ba033c4394ad1521d",
@@ -165,5 +169,14 @@
     "node-runtime": "writer package closure replayed; executable behavior not tested",
     "warmCache": "writer synthetic same-name/version cache artifact control in poisoned-warm-cache-controls.json; independent W31 has separate narrowly scoped file-key warm cache control reported in PR comment 7805232900",
     "independentProfileControls": "Reviewer-reported seven routine profile package restores and truthful Firefox/WebKit special routes in PR comment 7805267841; not writer-authored receipts"
+  },
+  "liveOptionalPlatformReplay": {
+    "receipt": "esbuild-optional-platform-live-replay.json",
+    "catalog": "esbuild-optional-platform-catalog.json",
+    "pinSummary": "esbuild-optional-platform-input-pins.json",
+    "resultSummary": "esbuild-optional-platform-control.json",
+    "result": "real manager/npm ci exit 0; Linux variant installed; Windows optional variant omitted; hidden lock and physical inventory match two expected packages",
+    "sourceHead": "338cec666cd3945e159a669c3ce7199b20ed9fb8",
+    "status": "WRITER_SESSION_EVIDENCE_NOT_INDEPENDENT_ACCEPTANCE"
   }
 }
