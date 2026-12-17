@@ -168,8 +168,8 @@
 - Purpose: verify whether a horizontal gallery gesture begun on the modal close button is treated as a control gesture or as gallery navigation; this is a review candidate only, not an admitted defect.
 - Method: `/karty/avraam/?place=ur`, mobile Chromium emulation `390×844`; open the photo modal after using the on-demand photo gate, with Wikimedia responses replaced by a synthetic 640×480 PNG. In one fresh run swipe left 220 px from the center of the 44×44 close button; in a control run swipe left from the center of the displayed image.
 - Results: both gestures keep the modal open and advance from the first photo «СЕЙЧАС» to the next photo «УР · ЛИРА»; the source and caption change. Both have `errors: []`. A normal close-button tap was separately verified in `probe18.json`.
-- Evidence: [probe24.json](evidence/probe24.json); [harness](harness/probe24.mjs).
-- Interpretation boundary: runtime behavior is certain at this anchor, but whether a swipe starting on a visible close control should instead be ignored is an owner/interaction-contract question. Do not count this as an additional defect without that decision.
+- Evidence: [probe24.json](evidence/probe24.json); [harness](harness/probe24.mjs). Source corroboration: [photo modal touch handlers][map-photo-source] at the pinned Product SHA register `touchstart`/`touchend` on the modal root and do not filter `event.target`; direction and photo index alone choose the adjacent image. This matches the observed control-origin behavior.
+- Interpretation boundary: runtime behavior and its source mechanism are clear at this anchor, but whether a swipe starting on a visible close control should instead be ignored is still an owner/interaction-contract question. The root-level handler may indicate an intentional whole-modal swipe zone, but does not by itself settle UX intent. Do not count this as an additional defect without that decision.
 
 ## 2. Confirmations and extensions
 

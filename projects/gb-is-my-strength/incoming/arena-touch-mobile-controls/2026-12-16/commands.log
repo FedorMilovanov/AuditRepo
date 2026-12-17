@@ -187,3 +187,7 @@ LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bi
 cp /tmp/touch-evidence-probe24.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe24.json
 cp /tmp/arena-browser/probe24.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe24.mjs
 # OBSERVED (not defect-admitted): both left swipes, including one begun on the modal close button, advance to the next photo and keep modal open; errors=[].
+# Source-only corroboration at pinned Product SHA: map-engine.js:3679-3692 registers photo-modal root touchstart/touchend without a target filter; touchend uses horizontal delta + photo index. Matches runtime; design intent for button-origin remains unadjudicated.
+git clone --filter=blob:none --no-checkout https://github.com/FedorMilovanov/gb-is-my-strength.git /tmp/gb-source-audit
+git -C /tmp/gb-source-audit fetch --depth=1 origin 7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f
+git -C /tmp/gb-source-audit show 7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f:karty/_engine/map-engine.js | sed -n '3679,3692p'
