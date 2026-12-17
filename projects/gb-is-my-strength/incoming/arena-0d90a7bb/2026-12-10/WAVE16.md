@@ -37,10 +37,11 @@ candidate remains outside `main`, and `SpatialAtlasView.tsx` is absent from curr
 Product `main`. It remains the distinct 10-anchor / 13-cluster G09 scene behind
 `?atlas=svg` / the Atlas toggle; classic/default remains the Product default.
 
-The latest head's 25 check-runs were **18 successful, 4 in progress, and 3
-skipped** (no failed conclusion in that snapshot). `interactive-audit`, the
-production-like build/audit, `a4-paper`, and `pixel-diff` were still running. This
-is a moving CI snapshot, not a completed acceptance run. The PR description still calls for browser screenshots
+The latest head's 25 check-runs were **21 successful, 1 in progress, and 3
+skipped** (no failed conclusion in that snapshot). The only running check was
+`Build and audit production-like candidate`; its `Genealogy full browser release
+gate` step had passed while `Genealogy reduced-motion release gate` was still in
+progress. This is not a completed acceptance run. The PR description still calls for browser screenshots
 against refs 04/06/09 and owner acceptance. No such visual/owner acceptance was
 performed in this audit; passing checks cannot substitute for it.
 

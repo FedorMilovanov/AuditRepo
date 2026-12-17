@@ -81,12 +81,15 @@ The candidate still proposes its separate 10-anchor / 13-cluster scene behind
 `?atlas=svg` / the Atlas toggle; classic remains the default.
 
 Check-run snapshot for current head `3160388…` (25 total, latest read-back):
-  18 success · 4 in_progress · 3 skipped · 0 failure conclusions
-Still running: `interactive-audit`, `Build and audit production-like candidate`,
-`a4-paper`, and `pixel-diff`. The PR/API state was BLOCKED at read-back. Do not
-infer that no required review remains merely from the check-run snapshot. The PR description still says draft pending browser screenshot
-verification against refs 04/06/09 and owner acceptance. Those visual/owner
-acceptance steps were not performed here.
+  21 success · 1 in_progress · 3 skipped · 0 failure conclusions
+The only in-progress check was `Build and audit production-like candidate`. Its
+job-level full browser release gate had passed; the current step `Genealogy
+reduced-motion release gate` was in progress, with downstream steps still pending.
+The PR/API state was BLOCKED at read-back. This is not a final candidate outcome;
+do not infer that no required review remains merely from the check-run snapshot.
+The PR description still says draft pending browser screenshot verification
+against refs 04/06/09 and owner acceptance. Those visual/owner acceptance steps
+were not performed here.
 
 Superseded check snapshot — do not report as current:
   previous head 90c1e973141b3f0af9ebe491de1d0e012ef67e52
