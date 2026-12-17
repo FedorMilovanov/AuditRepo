@@ -10,3 +10,4 @@ export * from './staged.js';
 export * from './vt.js';
 export * from './touch.js';
 export * from './barrier.js';
+export * from './fit-policy.js';
