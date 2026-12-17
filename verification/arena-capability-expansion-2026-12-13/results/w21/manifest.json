@@ -83,14 +83,18 @@
     "chromium-closure.json": "25e8226dcbf630164ac7c458c41edafc570999cfb7833c269f00d5d77546eac3",
     "documents-closure.json": "6e7d3b6b520177cdfb3159858714db7a80f0b7eb5915da8d603f146e7aebdb86",
     "documents-optional-closure.json": "8747520c13ae356ecafb06d146283c445f493e2fe22b40b88efd303445c39745",
+    "file-url-preflight.json": "f963b8626a5126f943cdaede2c2f6740e84c0bd649f15ae4ece092a359c13a78",
     "firefox-blocked.json": "ff0ba662c61741a1552d019c0db1b7dfc7d87b6605044d9ba033c4394ad1521d",
     "media-closure.json": "9914a3e84ab89aed8f1ad147bd6e8e26389b99d0a54af3f797896e1a08403287",
+    "missing-transitive-preflight.json": "d9cf77533f8be482741ee1c87957096feb2e7e53653112ac351f554d48899944",
     "negative-transitive-hash.json": "b24c81a836a575bf42f92a5df9dfaad750074eef4ef8d42fe3b989e640344c8c",
     "ocr-closure.json": "40ca0eb0defa9257c27027731d2cfee8f067f34f6b95e80a47cc6339e8640505",
     "ocr-physical-inventory-replay.json": "f23af2d9cd4c653494a868afb34c528971327e657c453bf96a83ae1a5cb19f48",
     "physical-extra-package-negative.json": "0865e0618af782ba50134bab34282bb746d4d726fe7b4327efc63abfbc49baf2",
     "poisoned-environment-controls.json": "50aa807e4905a82465cacad711a5173797d7c5c1d18742e00d31a6125b716de3",
     "poisoned-environment-documents.json": "a70cfe070ea7934740ad07749021aa6561e4f05afd8a1964c5f87c332b4d4045",
+    "poisoned-warm-cache-controls.json": "fec9c8e864c9f110d1ff1f75644e00e6556f4f0f8d07940f7c06d44f06d5c42b",
+    "poisoned-warm-cache-ocr.json": "53982e92b4a4091d631c6ff66a93abb6730de910cb735e9008bb02848e8521a0",
     "webkit-partial.json": "2bb670c57673ee48d08660c5bbce3e2da1321d849e9d532145706e97fd057179"
   },
   "poisonedEnvironmentControl": {
@@ -115,5 +119,16 @@
     "managerSourceSha256": "44b4aacd1ac67cfd824455b92c50b16978b041e39ca5222657ff329d14e6b9cf",
     "testSourceSha256": "3160612454f152f5513f8bb43bd9ddde0bbeea4a4c155ffcc8c258350b480919",
     "actualOcrInjectedExtra": "physical-extra-package-negative.json"
+  },
+  "warmCacheControl": {
+    "receipt": "poisoned-warm-cache-ocr.json",
+    "summary": "poisoned-warm-cache-controls.json",
+    "sourceHead": "c9d445c874444cda02fe7b81dfeb39c3aed7d023",
+    "result": "synthetic same-name/version poisoned tarball in inherited shared cache not installed; clean private-cache restore and closure match"
+  },
+  "preflightNegatives": {
+    "missingTransitive": "missing-transitive-preflight.json",
+    "fileUrlEdge": "file-url-preflight.json",
+    "result": "both BLOCKED before installer; no install commands"
   }
 }
