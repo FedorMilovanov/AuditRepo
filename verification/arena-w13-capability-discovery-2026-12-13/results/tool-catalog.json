@@ -1,0 +1,1977 @@
+{
+  "schemaVersion": "2026-12-13-w13-tool-catalog-1",
+  "package": "verification/arena-w13-capability-discovery-2026-12-13",
+  "method": "Exact pinned artifacts and SHA-256 provenance from W13 receipts; no system install, no blocked CDN, no apt/sudo, no lifecycle scripts.",
+  "policy": {
+    "allowedHosts": [
+      "api.github.com",
+      "codeload.github.com",
+      "files.pythonhosted.org",
+      "github.com",
+      "pypi.org",
+      "registry.npmjs.org"
+    ],
+    "durableStore": "Git-tracked catalog and receipts in this repository; runtime prefixes are reconstructible and must be rechecked each session.",
+    "noLifecycleScripts": true,
+    "noRedirectOutsideAllowlist": true,
+    "requireSha256BeforeInstall": true,
+    "statusVocabulary": [
+      "VERIFIED",
+      "VERIFIED_SESSION_SPECIFIC",
+      "PARTIAL",
+      "BLOCKED",
+      "NOT_TESTED",
+      "UNSAFE"
+    ]
+  },
+  "recoveryRecipes": [
+    {
+      "name": "W11+ canonical task profiles",
+      "command": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "verifiedResult": "23 artifacts, 0 blocked; 937 MiB prefix",
+      "receipt": "verification/arena-w13-capability-discovery-2026-12-13/results/runtime-restore.json"
+    },
+    {
+      "name": "W13 pinned Python/npm extension",
+      "command": "python3 verification/arena-w13-capability-discovery-2026-12-13/scripts/dependency_recovery.py",
+      "verifiedResult": "14 wheels, uv 0.13.15, 5 npm packages, 2 exact tarballs, npm ci --offline",
+      "receipt": "verification/arena-w13-capability-discovery-2026-12-13/results/dependency-recovery.json"
+    },
+    {
+      "name": "Clean WebKit reconstruction",
+      "command": "python3 verification/arena-w13-capability-discovery-2026-12-13/scripts/fetch_webkit_material.py --out /tmp/arena-w13-webkit-material2 && ./verification/arena-webkit-original-2026-12-13/reinstall.sh --material /tmp/arena-w13-webkit-material2 --target /home/user/arena-w13-webkit",
+      "verifiedResult": "10/10 acceptance, 13/13 interactions, 574 declared sonames, 875 ELFs, 0 ldd misses",
+      "receipt": "verification/arena-w13-capability-discovery-2026-12-13/results/webkit-reinstall.json"
+    },
+    {
+      "name": "Playwright video compatibility shim",
+      "command": "mkdir -p /home/user/.cache/ms-playwright/ffmpeg-1013 && cp /tmp/arena-w13-runtime/node_modules/@ffmpeg-installer/linux-x64/ffmpeg /home/user/.cache/ms-playwright/ffmpeg-1013/ffmpeg-linux && chmod +x /home/user/.cache/ms-playwright/ffmpeg-1013/ffmpeg-linux",
+      "verifiedResult": "HAR/video/trace artifacts in results/browser/",
+      "receipt": "verification/arena-w13-capability-discovery-2026-12-13/results/hidden-capabilities.json"
+    }
+  ],
+  "runtimeManagerArtifacts": [
+    {
+      "id": "chromium-sparticuz",
+      "source": "https://registry.npmjs.org/@sparticuz/chromium/-/chromium-153.0.0.tgz",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 69995309,
+      "sha256": "20e5656fcdcf4118ede85edfb9d6bb9cc1bbb7ffb8b75622fffbcf36a835c3c0",
+      "expectedSha256": "20e5656fcdcf4118ede85edfb9d6bb9cc1bbb7ffb8b75622fffbcf36a835c3c0",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/chromium-sparticuz.tgz",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "playwright-1641",
+      "source": "https://registry.npmjs.org/playwright/-/playwright-1.64.1.tgz",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 905535,
+      "sha256": "36ba838d2d55c44fafcff89f919b5d7bc829209318076578ee2bc7cb5687fd57",
+      "expectedSha256": "36ba838d2d55c44fafcff89f919b5d7bc829209318076578ee2bc7cb5687fd57",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/playwright-1641.tgz",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "playwright-core-1652",
+      "source": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.2.tgz",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 3232971,
+      "sha256": "7430e43aaff66666975cef27e2268c670d79ad35da50215e654d9cb7be53643e",
+      "expectedSha256": "7430e43aaff66666975cef27e2268c670d79ad35da50215e654d9cb7be53643e",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/playwright-core-1652.tgz",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "ffmpeg-npm",
+      "source": "https://registry.npmjs.org/@ffmpeg-installer/linux-x64/-/linux-x64-4.1.0.tgz",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 23070854,
+      "sha256": "b836abe532912ae6c3388dbe713952af293a3d005fc9e4d34d52f14da99dda71",
+      "expectedSha256": "b836abe532912ae6c3388dbe713952af293a3d005fc9e4d34d52f14da99dda71",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/ffmpeg-npm.tgz",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "ffprobe-npm",
+      "source": "https://registry.npmjs.org/@ffprobe-installer/linux-x64/-/linux-x64-5.2.0.tgz",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 28996468,
+      "sha256": "8b6b2e34bad5ea7cfbe1914185145f514f620f24203a1a421e8d00a698bf8e61",
+      "expectedSha256": "8b6b2e34bad5ea7cfbe1914185145f514f620f24203a1a421e8d00a698bf8e61",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/ffprobe-npm.tgz",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "imageio-ffmpeg",
+      "source": "https://files.pythonhosted.org/packages/a0/2d/43c8522a2038e9d0e7dbdf3a61195ecc31ca576fb1527a528c877e87d973/imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 29498237,
+      "sha256": "c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282",
+      "expectedSha256": "c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "pillow",
+      "source": "https://files.pythonhosted.org/packages/13/92/dcdd147ab02daf405387f0218dcf792dc6dd5b14d2573d40b4caeef01059/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 7641168,
+      "sha256": "91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494",
+      "expectedSha256": "91da1d88226663594e3f6b4b8c3c8d85bd504117d043740a8e0ec449087cc494",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/pillow-11.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "espeak-ng",
+      "source": "https://registry.npmjs.org/espeak-ng/-/espeak-ng-1.0.2.tgz",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 9189030,
+      "sha256": "01ba93df87f0e8deefd01803a64f299a42b8ded400a5b6673b1ae226b90abc05",
+      "expectedSha256": "01ba93df87f0e8deefd01803a64f299a42b8ded400a5b6673b1ae226b90abc05",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/espeak-ng.tgz",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "pypdf",
+      "source": "https://files.pythonhosted.org/packages/fa/ed/494fd0cc1190a7c335e6958eeaee6f373a281869830255c2ed4785dac135/pypdf-6.1.3-py3-none-any.whl",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 323863,
+      "sha256": "eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5",
+      "expectedSha256": "eb049195e46f014fc155f566fa20e09d70d4646a9891164ac25fa0cbcfcdbcb5",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/pypdf-6.1.3-py3-none-any.whl",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "pypdfium2",
+      "source": "https://files.pythonhosted.org/packages/01/ed/e0cbbf7430d908108e135bd9fff8195876b3ed7402fbe2893b09e9f53b88/pypdfium2-5.0.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 2990851,
+      "sha256": "4445d83ae3c6688667feba568b7b390b948c4a06ab94e576ad3b029b5567b44c",
+      "expectedSha256": "4445d83ae3c6688667feba568b7b390b948c4a06ab94e576ad3b029b5567b44c",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/pypdfium2-5.0.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "reportlab",
+      "source": "https://files.pythonhosted.org/packages/57/66/e040586fe6f9ae7f3a6986186653791fb865947f0b745290ee4ab026b834/reportlab-4.4.4-py3-none-any.whl",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 1954981,
+      "sha256": "299b3b0534e7202bb94ed2ddcd7179b818dcda7de9d8518a57c85a58a1ebaadb",
+      "expectedSha256": "299b3b0534e7202bb94ed2ddcd7179b818dcda7de9d8518a57c85a58a1ebaadb",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/reportlab-4.4.4-py3-none-any.whl",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "python-docx",
+      "source": "https://files.pythonhosted.org/packages/d0/00/1e03a4989fa5795da308cd774f05b704ace555a70f9bf9d3be057b680bcf/python_docx-1.2.0-py3-none-any.whl",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 252987,
+      "sha256": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
+      "expectedSha256": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/python_docx-1.2.0-py3-none-any.whl",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "openpyxl",
+      "source": "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 250910,
+      "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "expectedSha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/openpyxl-3.1.5-py2.py3-none-any.whl",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "python-pptx",
+      "source": "https://files.pythonhosted.org/packages/d9/4f/00be2196329ebbff56ce564aa94efb0fbc828d00de250b1980de1a34ab49/python_pptx-1.0.2-py3-none-any.whl",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 472788,
+      "sha256": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba",
+      "expectedSha256": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/python_pptx-1.0.2-py3-none-any.whl",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "lxml",
+      "source": "https://files.pythonhosted.org/packages/ac/bd/f207f16abf9749d2037453d56b643a7471d8fde855a231a12d1e095c4f01/lxml-6.0.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 5083152,
+      "sha256": "5aa0fc67ae19d7a64c3fe725dc9a1bb11f80e01f78289d05c6f62545affec438",
+      "expectedSha256": "5aa0fc67ae19d7a64c3fe725dc9a1bb11f80e01f78289d05c6f62545affec438",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/lxml-6.0.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "typing-extensions",
+      "source": "https://files.pythonhosted.org/packages/18/67/36e9267722cc04a6b9f15c7f3441c2363321a3ea07da7ae0c0707beb2a9c/typing_extensions-4.15.0-py3-none-any.whl",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 44614,
+      "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+      "expectedSha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/typing_extensions-4.15.0-py3-none-any.whl",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "et-xmlfile",
+      "source": "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 18059,
+      "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "expectedSha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/et_xmlfile-2.0.0-py3-none-any.whl",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "charset-normalizer",
+      "source": "https://files.pythonhosted.org/packages/8a/1f/f041989e93b001bc4e44bb1669ccdcf54d3f00e628229a85b08d330615c5/charset_normalizer-3.4.3-py3-none-any.whl",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 53175,
+      "sha256": "ce571ab16d890d23b5c278547ba694193a45011ff86a9162a71307ed9f86759a",
+      "expectedSha256": "ce571ab16d890d23b5c278547ba694193a45011ff86a9162a71307ed9f86759a",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/charset_normalizer-3.4.3-py3-none-any.whl",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "xlsxwriter",
+      "source": "https://files.pythonhosted.org/packages/3a/0c/3662f4a66880196a590b202f0db82d919dd2f89e99a27fadef91c4a33d41/xlsxwriter-3.2.9-py3-none-any.whl",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 175315,
+      "sha256": "9a5db42bc5dff014806c58a20b9eae7322a134abb6fce3c92c181bfb275ec5b3",
+      "expectedSha256": "9a5db42bc5dff014806c58a20b9eae7322a134abb6fce3c92c181bfb275ec5b3",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/xlsxwriter-3.2.9-py3-none-any.whl",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "pandoc-wasm",
+      "source": "https://registry.npmjs.org/pandoc-wasm/-/pandoc-wasm-1.2.0.tgz",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 17115966,
+      "sha256": "854727ed0cf00ea47fd611019faa340a9fe730eb3cc786e0faa20b3a22c754c8",
+      "expectedSha256": "854727ed0cf00ea47fd611019faa340a9fe730eb3cc786e0faa20b3a22c754c8",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/pandoc-wasm.tgz",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "tesseract-js",
+      "source": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-5.1.1.tgz",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 629862,
+      "sha256": "0d08b3722256aacfc652d03b68183a9ed3c997b54778842e7db73ff08a6ae81a",
+      "expectedSha256": "0d08b3722256aacfc652d03b68183a9ed3c997b54778842e7db73ff08a6ae81a",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/tesseract-js.tgz",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "tesseract-data-eng",
+      "source": "https://registry.npmjs.org/@tesseract.js-data/eng/-/eng-1.0.0.tgz",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 13839644,
+      "sha256": "c9bddf2e2f0a214ac7918f3f4a3caf45e09ce8674fe26662ae7787ac8927f7bb",
+      "expectedSha256": "c9bddf2e2f0a214ac7918f3f4a3caf45e09ce8674fe26662ae7787ac8927f7bb",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/tesseract-data-eng.tgz",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "id": "node-linux-x64",
+      "source": "https://registry.npmjs.org/node-linux-x64/-/node-linux-x64-22.22.3.tgz",
+      "version": "exact URL / pinned W11+ catalog",
+      "bytes": 51563416,
+      "sha256": "bca9e31a700eb62c1100002af484dd5bb5ef42cec78c8a4962767568af10f95f",
+      "expectedSha256": "bca9e31a700eb62c1100002af484dd5bb5ef42cec78c8a4962767568af10f95f",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "verifiedLocalPath": "/tmp/arena-w13-runtime/verified-artifacts/node-linux-x64.tgz",
+      "recoveryCommand": "python3 tools/arena-runtime-manager/arena_runtime_manager.py restore --profiles chromium webkit media documents ocr node-runtime --prefix /tmp/arena-w13-runtime",
+      "recoveryCost": "low — one pinned Runtime Manager restore; profile mapping is in tools/arena-runtime-manager/runtime-catalog.json",
+      "dependencies": [
+        "approved egress allowlist",
+        "SHA/size verification",
+        "isolated prefix",
+        "--ignore-scripts"
+      ]
+    }
+  ],
+  "w13Wheels": [
+    {
+      "filename": "cmake-4.5.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "package": "cmake",
+      "version": "4.5.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64",
+      "source": "pypi.org / files.pythonhosted.org via pinned scripts/requirements-w13.txt",
+      "sourceUrlRecordedInReceipt": false,
+      "bytes": 31224463,
+      "sha256": "05f9049726eea26e73392069898c454035e0e27b81a0b17bbaab92250e38fe08",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "download",
+          "--only-binary=:all:",
+          "--no-cache-dir",
+          "--disable-pip-version-check",
+          "--dest",
+          "/tmp/arena-w13-wheelhouse",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--no-index",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "--target",
+          "/tmp/arena-w13-runtime/site-packages-w13",
+          "--ignore-installed",
+          "--no-compile",
+          "--disable-pip-version-check",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/tmp/arena-w13-runtime/uv/bin/uv",
+          "pip",
+          "install",
+          "--offline",
+          "--no-index",
+          "--python",
+          "/usr/bin/python3",
+          "--target",
+          "/tmp/arena-w13-uv-offline-target",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "defusedxml==0.7.1"
+        ]
+      ],
+      "recoveryCost": "low — one wheel download then offline install; ~200 MB of wheels for the full W13 research set",
+      "dependencies": [
+        "approved PyPI egress",
+        "local wheelhouse",
+        "isolated site-packages-w13 prefix"
+      ]
+    },
+    {
+      "filename": "defusedxml-0.7.1-py2.py3-none-any.whl",
+      "package": "defusedxml",
+      "version": "0.7.1-py2.py3",
+      "source": "pypi.org / files.pythonhosted.org via pinned scripts/requirements-w13.txt",
+      "sourceUrlRecordedInReceipt": false,
+      "bytes": 25604,
+      "sha256": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "download",
+          "--only-binary=:all:",
+          "--no-cache-dir",
+          "--disable-pip-version-check",
+          "--dest",
+          "/tmp/arena-w13-wheelhouse",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--no-index",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "--target",
+          "/tmp/arena-w13-runtime/site-packages-w13",
+          "--ignore-installed",
+          "--no-compile",
+          "--disable-pip-version-check",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/tmp/arena-w13-runtime/uv/bin/uv",
+          "pip",
+          "install",
+          "--offline",
+          "--no-index",
+          "--python",
+          "/usr/bin/python3",
+          "--target",
+          "/tmp/arena-w13-uv-offline-target",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "defusedxml==0.7.1"
+        ]
+      ],
+      "recoveryCost": "low — one wheel download then offline install; ~200 MB of wheels for the full W13 research set",
+      "dependencies": [
+        "approved PyPI egress",
+        "local wheelhouse",
+        "isolated site-packages-w13 prefix"
+      ]
+    },
+    {
+      "filename": "duckdb-2.0.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "package": "duckdb",
+      "version": "2.0.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64",
+      "source": "pypi.org / files.pythonhosted.org via pinned scripts/requirements-w13.txt",
+      "sourceUrlRecordedInReceipt": false,
+      "bytes": 24925733,
+      "sha256": "eb32b389d99d14cbbec4c110f58237c77eacefc65ef6f737619f413c97a91a77",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "download",
+          "--only-binary=:all:",
+          "--no-cache-dir",
+          "--disable-pip-version-check",
+          "--dest",
+          "/tmp/arena-w13-wheelhouse",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--no-index",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "--target",
+          "/tmp/arena-w13-runtime/site-packages-w13",
+          "--ignore-installed",
+          "--no-compile",
+          "--disable-pip-version-check",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/tmp/arena-w13-runtime/uv/bin/uv",
+          "pip",
+          "install",
+          "--offline",
+          "--no-index",
+          "--python",
+          "/usr/bin/python3",
+          "--target",
+          "/tmp/arena-w13-uv-offline-target",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "defusedxml==0.7.1"
+        ]
+      ],
+      "recoveryCost": "low — one wheel download then offline install; ~200 MB of wheels for the full W13 research set",
+      "dependencies": [
+        "approved PyPI egress",
+        "local wheelhouse",
+        "isolated site-packages-w13 prefix"
+      ]
+    },
+    {
+      "filename": "lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+      "package": "lxml",
+      "version": "6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64",
+      "source": "pypi.org / files.pythonhosted.org via pinned scripts/requirements-w13.txt",
+      "sourceUrlRecordedInReceipt": false,
+      "bytes": 5267787,
+      "sha256": "e00bf11565ee75e55d552e80bb59b9691bdaa91f7b9bf8d5bec2c41910c286bc",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "download",
+          "--only-binary=:all:",
+          "--no-cache-dir",
+          "--disable-pip-version-check",
+          "--dest",
+          "/tmp/arena-w13-wheelhouse",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--no-index",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "--target",
+          "/tmp/arena-w13-runtime/site-packages-w13",
+          "--ignore-installed",
+          "--no-compile",
+          "--disable-pip-version-check",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/tmp/arena-w13-runtime/uv/bin/uv",
+          "pip",
+          "install",
+          "--offline",
+          "--no-index",
+          "--python",
+          "/usr/bin/python3",
+          "--target",
+          "/tmp/arena-w13-uv-offline-target",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "defusedxml==0.7.1"
+        ]
+      ],
+      "recoveryCost": "low — one wheel download then offline install; ~200 MB of wheels for the full W13 research set",
+      "dependencies": [
+        "approved PyPI egress",
+        "local wheelhouse",
+        "isolated site-packages-w13 prefix"
+      ]
+    },
+    {
+      "filename": "meson-1.12.1-py3-none-any.whl",
+      "package": "meson",
+      "version": "1.12.1",
+      "source": "pypi.org / files.pythonhosted.org via pinned scripts/requirements-w13.txt",
+      "sourceUrlRecordedInReceipt": false,
+      "bytes": 1108668,
+      "sha256": "930bc7542cbd9f57009e182fd014eba48cf1a0180a7b9006d2d32d8f168d8b02",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "download",
+          "--only-binary=:all:",
+          "--no-cache-dir",
+          "--disable-pip-version-check",
+          "--dest",
+          "/tmp/arena-w13-wheelhouse",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--no-index",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "--target",
+          "/tmp/arena-w13-runtime/site-packages-w13",
+          "--ignore-installed",
+          "--no-compile",
+          "--disable-pip-version-check",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/tmp/arena-w13-runtime/uv/bin/uv",
+          "pip",
+          "install",
+          "--offline",
+          "--no-index",
+          "--python",
+          "/usr/bin/python3",
+          "--target",
+          "/tmp/arena-w13-uv-offline-target",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "defusedxml==0.7.1"
+        ]
+      ],
+      "recoveryCost": "low — one wheel download then offline install; ~200 MB of wheels for the full W13 research set",
+      "dependencies": [
+        "approved PyPI egress",
+        "local wheelhouse",
+        "isolated site-packages-w13 prefix"
+      ]
+    },
+    {
+      "filename": "ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "package": "ninja",
+      "version": "1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64",
+      "source": "pypi.org / files.pythonhosted.org via pinned scripts/requirements-w13.txt",
+      "sourceUrlRecordedInReceipt": false,
+      "bytes": 183365,
+      "sha256": "65a24341b5ac09fcadcc37082660be40a94174e51a937fabf6e2cae26225fa2c",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "download",
+          "--only-binary=:all:",
+          "--no-cache-dir",
+          "--disable-pip-version-check",
+          "--dest",
+          "/tmp/arena-w13-wheelhouse",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--no-index",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "--target",
+          "/tmp/arena-w13-runtime/site-packages-w13",
+          "--ignore-installed",
+          "--no-compile",
+          "--disable-pip-version-check",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/tmp/arena-w13-runtime/uv/bin/uv",
+          "pip",
+          "install",
+          "--offline",
+          "--no-index",
+          "--python",
+          "/usr/bin/python3",
+          "--target",
+          "/tmp/arena-w13-uv-offline-target",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "defusedxml==0.7.1"
+        ]
+      ],
+      "recoveryCost": "low — one wheel download then offline install; ~200 MB of wheels for the full W13 research set",
+      "dependencies": [
+        "approved PyPI egress",
+        "local wheelhouse",
+        "isolated site-packages-w13 prefix"
+      ]
+    },
+    {
+      "filename": "numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "package": "numpy",
+      "version": "2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64",
+      "source": "pypi.org / files.pythonhosted.org via pinned scripts/requirements-w13.txt",
+      "sourceUrlRecordedInReceipt": false,
+      "bytes": 16918164,
+      "sha256": "89cd468399cfd2504718f0ba50e410dca55a170b61a02ad92bb18c8a65186e93",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "download",
+          "--only-binary=:all:",
+          "--no-cache-dir",
+          "--disable-pip-version-check",
+          "--dest",
+          "/tmp/arena-w13-wheelhouse",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--no-index",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "--target",
+          "/tmp/arena-w13-runtime/site-packages-w13",
+          "--ignore-installed",
+          "--no-compile",
+          "--disable-pip-version-check",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/tmp/arena-w13-runtime/uv/bin/uv",
+          "pip",
+          "install",
+          "--offline",
+          "--no-index",
+          "--python",
+          "/usr/bin/python3",
+          "--target",
+          "/tmp/arena-w13-uv-offline-target",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "defusedxml==0.7.1"
+        ]
+      ],
+      "recoveryCost": "low — one wheel download then offline install; ~200 MB of wheels for the full W13 research set",
+      "dependencies": [
+        "approved PyPI egress",
+        "local wheelhouse",
+        "isolated site-packages-w13 prefix"
+      ]
+    },
+    {
+      "filename": "opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl",
+      "package": "opencv_python_headless",
+      "version": "5.1.0.95",
+      "source": "pypi.org / files.pythonhosted.org via pinned scripts/requirements-w13.txt",
+      "sourceUrlRecordedInReceipt": false,
+      "bytes": 63704594,
+      "sha256": "7d387d4a64abe0c737440d38b5a90822f9bbcc10c8ce06a35904d6ecf7a2fb30",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "download",
+          "--only-binary=:all:",
+          "--no-cache-dir",
+          "--disable-pip-version-check",
+          "--dest",
+          "/tmp/arena-w13-wheelhouse",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--no-index",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "--target",
+          "/tmp/arena-w13-runtime/site-packages-w13",
+          "--ignore-installed",
+          "--no-compile",
+          "--disable-pip-version-check",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/tmp/arena-w13-runtime/uv/bin/uv",
+          "pip",
+          "install",
+          "--offline",
+          "--no-index",
+          "--python",
+          "/usr/bin/python3",
+          "--target",
+          "/tmp/arena-w13-uv-offline-target",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "defusedxml==0.7.1"
+        ]
+      ],
+      "recoveryCost": "low — one wheel download then offline install; ~200 MB of wheels for the full W13 research set",
+      "dependencies": [
+        "approved PyPI egress",
+        "local wheelhouse",
+        "isolated site-packages-w13 prefix"
+      ]
+    },
+    {
+      "filename": "psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+      "package": "psutil",
+      "version": "7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64",
+      "source": "pypi.org / files.pythonhosted.org via pinned scripts/requirements-w13.txt",
+      "sourceUrlRecordedInReceipt": false,
+      "bytes": 155560,
+      "sha256": "076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "download",
+          "--only-binary=:all:",
+          "--no-cache-dir",
+          "--disable-pip-version-check",
+          "--dest",
+          "/tmp/arena-w13-wheelhouse",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--no-index",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "--target",
+          "/tmp/arena-w13-runtime/site-packages-w13",
+          "--ignore-installed",
+          "--no-compile",
+          "--disable-pip-version-check",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/tmp/arena-w13-runtime/uv/bin/uv",
+          "pip",
+          "install",
+          "--offline",
+          "--no-index",
+          "--python",
+          "/usr/bin/python3",
+          "--target",
+          "/tmp/arena-w13-uv-offline-target",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "defusedxml==0.7.1"
+        ]
+      ],
+      "recoveryCost": "low — one wheel download then offline install; ~200 MB of wheels for the full W13 research set",
+      "dependencies": [
+        "approved PyPI egress",
+        "local wheelhouse",
+        "isolated site-packages-w13 prefix"
+      ]
+    },
+    {
+      "filename": "pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "package": "pyarrow",
+      "version": "26.0.1",
+      "source": "pypi.org / files.pythonhosted.org via pinned scripts/requirements-w13.txt",
+      "sourceUrlRecordedInReceipt": false,
+      "bytes": 55016622,
+      "sha256": "39cb0f2418282c24bea6ceda77b03e5a8f0a5766b63a8bf194d4e2a2c423548c",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "download",
+          "--only-binary=:all:",
+          "--no-cache-dir",
+          "--disable-pip-version-check",
+          "--dest",
+          "/tmp/arena-w13-wheelhouse",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--no-index",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "--target",
+          "/tmp/arena-w13-runtime/site-packages-w13",
+          "--ignore-installed",
+          "--no-compile",
+          "--disable-pip-version-check",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/tmp/arena-w13-runtime/uv/bin/uv",
+          "pip",
+          "install",
+          "--offline",
+          "--no-index",
+          "--python",
+          "/usr/bin/python3",
+          "--target",
+          "/tmp/arena-w13-uv-offline-target",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "defusedxml==0.7.1"
+        ]
+      ],
+      "recoveryCost": "low — one wheel download then offline install; ~200 MB of wheels for the full W13 research set",
+      "dependencies": [
+        "approved PyPI egress",
+        "local wheelhouse",
+        "isolated site-packages-w13 prefix"
+      ]
+    },
+    {
+      "filename": "uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "package": "uv",
+      "version": "0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64",
+      "source": "pypi.org / files.pythonhosted.org via pinned scripts/requirements-w13.txt",
+      "sourceUrlRecordedInReceipt": false,
+      "bytes": 18220893,
+      "sha256": "58264a947daa2a6da71cd7d63542c0cb3369e70aec905fa13d936d7c67c93b28",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "download",
+          "--only-binary=:all:",
+          "--no-cache-dir",
+          "--disable-pip-version-check",
+          "--dest",
+          "/tmp/arena-w13-wheelhouse",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--no-index",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "--target",
+          "/tmp/arena-w13-runtime/site-packages-w13",
+          "--ignore-installed",
+          "--no-compile",
+          "--disable-pip-version-check",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/tmp/arena-w13-runtime/uv/bin/uv",
+          "pip",
+          "install",
+          "--offline",
+          "--no-index",
+          "--python",
+          "/usr/bin/python3",
+          "--target",
+          "/tmp/arena-w13-uv-offline-target",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "defusedxml==0.7.1"
+        ]
+      ],
+      "recoveryCost": "low — one wheel download then offline install; ~200 MB of wheels for the full W13 research set",
+      "dependencies": [
+        "approved PyPI egress",
+        "local wheelhouse",
+        "isolated site-packages-w13 prefix"
+      ]
+    },
+    {
+      "filename": "wasmtime-51.0.0-py3-none-manylinux1_x86_64.whl",
+      "package": "wasmtime",
+      "version": "51.0.0",
+      "source": "pypi.org / files.pythonhosted.org via pinned scripts/requirements-w13.txt",
+      "sourceUrlRecordedInReceipt": false,
+      "bytes": 9533374,
+      "sha256": "cb4a48bae3de3c0ca99a67e05debbe4bfe48bea7f25ac71ee42fb3fd681ef93c",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "download",
+          "--only-binary=:all:",
+          "--no-cache-dir",
+          "--disable-pip-version-check",
+          "--dest",
+          "/tmp/arena-w13-wheelhouse",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--no-index",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "--target",
+          "/tmp/arena-w13-runtime/site-packages-w13",
+          "--ignore-installed",
+          "--no-compile",
+          "--disable-pip-version-check",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/tmp/arena-w13-runtime/uv/bin/uv",
+          "pip",
+          "install",
+          "--offline",
+          "--no-index",
+          "--python",
+          "/usr/bin/python3",
+          "--target",
+          "/tmp/arena-w13-uv-offline-target",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "defusedxml==0.7.1"
+        ]
+      ],
+      "recoveryCost": "low — one wheel download then offline install; ~200 MB of wheels for the full W13 research set",
+      "dependencies": [
+        "approved PyPI egress",
+        "local wheelhouse",
+        "isolated site-packages-w13 prefix"
+      ]
+    },
+    {
+      "filename": "ziglang-0.17.1-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64.whl",
+      "package": "ziglang",
+      "version": "0.17.1-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64",
+      "source": "pypi.org / files.pythonhosted.org via pinned scripts/requirements-w13.txt",
+      "sourceUrlRecordedInReceipt": false,
+      "bytes": 101083562,
+      "sha256": "ea6cc5d87b033cf0aedfbc8f9549a908cae6c50ac31f1698188fa48a74524b54",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "download",
+          "--only-binary=:all:",
+          "--no-cache-dir",
+          "--disable-pip-version-check",
+          "--dest",
+          "/tmp/arena-w13-wheelhouse",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--no-index",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "--target",
+          "/tmp/arena-w13-runtime/site-packages-w13",
+          "--ignore-installed",
+          "--no-compile",
+          "--disable-pip-version-check",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/tmp/arena-w13-runtime/uv/bin/uv",
+          "pip",
+          "install",
+          "--offline",
+          "--no-index",
+          "--python",
+          "/usr/bin/python3",
+          "--target",
+          "/tmp/arena-w13-uv-offline-target",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "defusedxml==0.7.1"
+        ]
+      ],
+      "recoveryCost": "low — one wheel download then offline install; ~200 MB of wheels for the full W13 research set",
+      "dependencies": [
+        "approved PyPI egress",
+        "local wheelhouse",
+        "isolated site-packages-w13 prefix"
+      ]
+    },
+    {
+      "filename": "zstandard-0.26.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "package": "zstandard",
+      "version": "0.26.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64",
+      "source": "pypi.org / files.pythonhosted.org via pinned scripts/requirements-w13.txt",
+      "sourceUrlRecordedInReceipt": false,
+      "bytes": 5570795,
+      "sha256": "419d5f49c3953c9b2989b2bfc105db06e7f0537546384ef0b8be158f5b24adf4",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "download",
+          "--only-binary=:all:",
+          "--no-cache-dir",
+          "--disable-pip-version-check",
+          "--dest",
+          "/tmp/arena-w13-wheelhouse",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/usr/bin/python3",
+          "-m",
+          "pip",
+          "install",
+          "--no-index",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "--target",
+          "/tmp/arena-w13-runtime/site-packages-w13",
+          "--ignore-installed",
+          "--no-compile",
+          "--disable-pip-version-check",
+          "-r",
+          "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt"
+        ],
+        [
+          "/tmp/arena-w13-runtime/uv/bin/uv",
+          "pip",
+          "install",
+          "--offline",
+          "--no-index",
+          "--python",
+          "/usr/bin/python3",
+          "--target",
+          "/tmp/arena-w13-uv-offline-target",
+          "--find-links",
+          "/tmp/arena-w13-wheelhouse",
+          "defusedxml==0.7.1"
+        ]
+      ],
+      "recoveryCost": "low — one wheel download then offline install; ~200 MB of wheels for the full W13 research set",
+      "dependencies": [
+        "approved PyPI egress",
+        "local wheelhouse",
+        "isolated site-packages-w13 prefix"
+      ]
+    }
+  ],
+  "w13NpmPackages": [
+    {
+      "package": "@ffmpeg-installer/linux-x64",
+      "version": "^4.1.0",
+      "source": "registry.npmjs.org",
+      "sha256": null,
+      "exactTarballRecorded": false,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "npm",
+          "install",
+          "--prefix",
+          "/tmp/arena-w13-runtime",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--save-exact",
+          "puppeteer-core@26.1.0",
+          "sharp@0.35.6",
+          "three@0.187.0",
+          "pixelmatch@8.0.0",
+          "pngjs@7.0.0"
+        ],
+        [
+          "npm",
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--prefix",
+          "/tmp/arena-w13-offline-npm"
+        ]
+      ],
+      "recoveryCost": "low — pinned npm install from approved registry; offline cache optional",
+      "dependencies": [
+        "approved npm egress",
+        "npm lockfile",
+        "--ignore-scripts",
+        "isolated prefix"
+      ]
+    },
+    {
+      "package": "@ffprobe-installer/linux-x64",
+      "version": "^5.2.0",
+      "source": "registry.npmjs.org",
+      "sha256": null,
+      "exactTarballRecorded": false,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "npm",
+          "install",
+          "--prefix",
+          "/tmp/arena-w13-runtime",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--save-exact",
+          "puppeteer-core@26.1.0",
+          "sharp@0.35.6",
+          "three@0.187.0",
+          "pixelmatch@8.0.0",
+          "pngjs@7.0.0"
+        ],
+        [
+          "npm",
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--prefix",
+          "/tmp/arena-w13-offline-npm"
+        ]
+      ],
+      "recoveryCost": "low — pinned npm install from approved registry; offline cache optional",
+      "dependencies": [
+        "approved npm egress",
+        "npm lockfile",
+        "--ignore-scripts",
+        "isolated prefix"
+      ]
+    },
+    {
+      "package": "@sparticuz/chromium",
+      "version": "^153.0.0",
+      "source": "registry.npmjs.org",
+      "sha256": null,
+      "exactTarballRecorded": false,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "npm",
+          "install",
+          "--prefix",
+          "/tmp/arena-w13-runtime",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--save-exact",
+          "puppeteer-core@26.1.0",
+          "sharp@0.35.6",
+          "three@0.187.0",
+          "pixelmatch@8.0.0",
+          "pngjs@7.0.0"
+        ],
+        [
+          "npm",
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--prefix",
+          "/tmp/arena-w13-offline-npm"
+        ]
+      ],
+      "recoveryCost": "low — pinned npm install from approved registry; offline cache optional",
+      "dependencies": [
+        "approved npm egress",
+        "npm lockfile",
+        "--ignore-scripts",
+        "isolated prefix"
+      ]
+    },
+    {
+      "package": "@tesseract.js-data/eng",
+      "version": "^1.0.0",
+      "source": "registry.npmjs.org",
+      "sha256": null,
+      "exactTarballRecorded": false,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "npm",
+          "install",
+          "--prefix",
+          "/tmp/arena-w13-runtime",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--save-exact",
+          "puppeteer-core@26.1.0",
+          "sharp@0.35.6",
+          "three@0.187.0",
+          "pixelmatch@8.0.0",
+          "pngjs@7.0.0"
+        ],
+        [
+          "npm",
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--prefix",
+          "/tmp/arena-w13-offline-npm"
+        ]
+      ],
+      "recoveryCost": "low — pinned npm install from approved registry; offline cache optional",
+      "dependencies": [
+        "approved npm egress",
+        "npm lockfile",
+        "--ignore-scripts",
+        "isolated prefix"
+      ]
+    },
+    {
+      "package": "espeak-ng",
+      "version": "^1.0.2",
+      "source": "registry.npmjs.org",
+      "sha256": null,
+      "exactTarballRecorded": false,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "npm",
+          "install",
+          "--prefix",
+          "/tmp/arena-w13-runtime",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--save-exact",
+          "puppeteer-core@26.1.0",
+          "sharp@0.35.6",
+          "three@0.187.0",
+          "pixelmatch@8.0.0",
+          "pngjs@7.0.0"
+        ],
+        [
+          "npm",
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--prefix",
+          "/tmp/arena-w13-offline-npm"
+        ]
+      ],
+      "recoveryCost": "low — pinned npm install from approved registry; offline cache optional",
+      "dependencies": [
+        "approved npm egress",
+        "npm lockfile",
+        "--ignore-scripts",
+        "isolated prefix"
+      ]
+    },
+    {
+      "package": "node-linux-x64",
+      "version": "^22.22.3",
+      "source": "registry.npmjs.org",
+      "sha256": null,
+      "exactTarballRecorded": false,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "npm",
+          "install",
+          "--prefix",
+          "/tmp/arena-w13-runtime",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--save-exact",
+          "puppeteer-core@26.1.0",
+          "sharp@0.35.6",
+          "three@0.187.0",
+          "pixelmatch@8.0.0",
+          "pngjs@7.0.0"
+        ],
+        [
+          "npm",
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--prefix",
+          "/tmp/arena-w13-offline-npm"
+        ]
+      ],
+      "recoveryCost": "low — pinned npm install from approved registry; offline cache optional",
+      "dependencies": [
+        "approved npm egress",
+        "npm lockfile",
+        "--ignore-scripts",
+        "isolated prefix"
+      ]
+    },
+    {
+      "package": "pandoc-wasm",
+      "version": "^1.2.0",
+      "source": "registry.npmjs.org",
+      "sha256": null,
+      "exactTarballRecorded": false,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "npm",
+          "install",
+          "--prefix",
+          "/tmp/arena-w13-runtime",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--save-exact",
+          "puppeteer-core@26.1.0",
+          "sharp@0.35.6",
+          "three@0.187.0",
+          "pixelmatch@8.0.0",
+          "pngjs@7.0.0"
+        ],
+        [
+          "npm",
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--prefix",
+          "/tmp/arena-w13-offline-npm"
+        ]
+      ],
+      "recoveryCost": "low — pinned npm install from approved registry; offline cache optional",
+      "dependencies": [
+        "approved npm egress",
+        "npm lockfile",
+        "--ignore-scripts",
+        "isolated prefix"
+      ]
+    },
+    {
+      "package": "pixelmatch",
+      "version": "8.0.0",
+      "source": "registry.npmjs.org",
+      "sha256": null,
+      "exactTarballRecorded": false,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "npm",
+          "install",
+          "--prefix",
+          "/tmp/arena-w13-runtime",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--save-exact",
+          "puppeteer-core@26.1.0",
+          "sharp@0.35.6",
+          "three@0.187.0",
+          "pixelmatch@8.0.0",
+          "pngjs@7.0.0"
+        ],
+        [
+          "npm",
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--prefix",
+          "/tmp/arena-w13-offline-npm"
+        ]
+      ],
+      "recoveryCost": "low — pinned npm install from approved registry; offline cache optional",
+      "dependencies": [
+        "approved npm egress",
+        "npm lockfile",
+        "--ignore-scripts",
+        "isolated prefix"
+      ]
+    },
+    {
+      "package": "playwright",
+      "version": "^1.64.1",
+      "source": "registry.npmjs.org",
+      "sha256": null,
+      "exactTarballRecorded": false,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "npm",
+          "install",
+          "--prefix",
+          "/tmp/arena-w13-runtime",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--save-exact",
+          "puppeteer-core@26.1.0",
+          "sharp@0.35.6",
+          "three@0.187.0",
+          "pixelmatch@8.0.0",
+          "pngjs@7.0.0"
+        ],
+        [
+          "npm",
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--prefix",
+          "/tmp/arena-w13-offline-npm"
+        ]
+      ],
+      "recoveryCost": "low — pinned npm install from approved registry; offline cache optional",
+      "dependencies": [
+        "approved npm egress",
+        "npm lockfile",
+        "--ignore-scripts",
+        "isolated prefix"
+      ]
+    },
+    {
+      "package": "playwright-core",
+      "version": "^1.65.2",
+      "source": "registry.npmjs.org",
+      "sha256": null,
+      "exactTarballRecorded": false,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "npm",
+          "install",
+          "--prefix",
+          "/tmp/arena-w13-runtime",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--save-exact",
+          "puppeteer-core@26.1.0",
+          "sharp@0.35.6",
+          "three@0.187.0",
+          "pixelmatch@8.0.0",
+          "pngjs@7.0.0"
+        ],
+        [
+          "npm",
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--prefix",
+          "/tmp/arena-w13-offline-npm"
+        ]
+      ],
+      "recoveryCost": "low — pinned npm install from approved registry; offline cache optional",
+      "dependencies": [
+        "approved npm egress",
+        "npm lockfile",
+        "--ignore-scripts",
+        "isolated prefix"
+      ]
+    },
+    {
+      "package": "pngjs",
+      "version": "7.0.0",
+      "source": "registry.npmjs.org",
+      "sha256": "c4b71873d48a692dd5eeb1dcb62185c7aafe40f2180c7cc7f30ec71e89a080be",
+      "exactTarballRecorded": true,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "npm",
+          "install",
+          "--prefix",
+          "/tmp/arena-w13-runtime",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--save-exact",
+          "puppeteer-core@26.1.0",
+          "sharp@0.35.6",
+          "three@0.187.0",
+          "pixelmatch@8.0.0",
+          "pngjs@7.0.0"
+        ],
+        [
+          "npm",
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--prefix",
+          "/tmp/arena-w13-offline-npm"
+        ]
+      ],
+      "recoveryCost": "low — pinned npm install from approved registry; offline cache optional",
+      "dependencies": [
+        "approved npm egress",
+        "npm lockfile",
+        "--ignore-scripts",
+        "isolated prefix"
+      ]
+    },
+    {
+      "package": "puppeteer-core",
+      "version": "26.1.0",
+      "source": "registry.npmjs.org",
+      "sha256": "71872299b017314184c66d0369a2a234de1b2dd5ddb65f0c9adbdc8c4f1c49f3",
+      "exactTarballRecorded": true,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "npm",
+          "install",
+          "--prefix",
+          "/tmp/arena-w13-runtime",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--save-exact",
+          "puppeteer-core@26.1.0",
+          "sharp@0.35.6",
+          "three@0.187.0",
+          "pixelmatch@8.0.0",
+          "pngjs@7.0.0"
+        ],
+        [
+          "npm",
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--prefix",
+          "/tmp/arena-w13-offline-npm"
+        ]
+      ],
+      "recoveryCost": "low — pinned npm install from approved registry; offline cache optional",
+      "dependencies": [
+        "approved npm egress",
+        "npm lockfile",
+        "--ignore-scripts",
+        "isolated prefix"
+      ]
+    },
+    {
+      "package": "sharp",
+      "version": "0.35.6",
+      "source": "registry.npmjs.org",
+      "sha256": null,
+      "exactTarballRecorded": false,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "npm",
+          "install",
+          "--prefix",
+          "/tmp/arena-w13-runtime",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--save-exact",
+          "puppeteer-core@26.1.0",
+          "sharp@0.35.6",
+          "three@0.187.0",
+          "pixelmatch@8.0.0",
+          "pngjs@7.0.0"
+        ],
+        [
+          "npm",
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--prefix",
+          "/tmp/arena-w13-offline-npm"
+        ]
+      ],
+      "recoveryCost": "low — pinned npm install from approved registry; offline cache optional",
+      "dependencies": [
+        "approved npm egress",
+        "npm lockfile",
+        "--ignore-scripts",
+        "isolated prefix"
+      ]
+    },
+    {
+      "package": "tesseract.js",
+      "version": "^5.1.1",
+      "source": "registry.npmjs.org",
+      "sha256": null,
+      "exactTarballRecorded": false,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "npm",
+          "install",
+          "--prefix",
+          "/tmp/arena-w13-runtime",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--save-exact",
+          "puppeteer-core@26.1.0",
+          "sharp@0.35.6",
+          "three@0.187.0",
+          "pixelmatch@8.0.0",
+          "pngjs@7.0.0"
+        ],
+        [
+          "npm",
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--prefix",
+          "/tmp/arena-w13-offline-npm"
+        ]
+      ],
+      "recoveryCost": "low — pinned npm install from approved registry; offline cache optional",
+      "dependencies": [
+        "approved npm egress",
+        "npm lockfile",
+        "--ignore-scripts",
+        "isolated prefix"
+      ]
+    },
+    {
+      "package": "three",
+      "version": "0.187.0",
+      "source": "registry.npmjs.org",
+      "sha256": null,
+      "exactTarballRecorded": false,
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        [
+          "npm",
+          "install",
+          "--prefix",
+          "/tmp/arena-w13-runtime",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--save-exact",
+          "puppeteer-core@26.1.0",
+          "sharp@0.35.6",
+          "three@0.187.0",
+          "pixelmatch@8.0.0",
+          "pngjs@7.0.0"
+        ],
+        [
+          "npm",
+          "ci",
+          "--offline",
+          "--ignore-scripts",
+          "--prefix",
+          "/tmp/arena-w13-offline-npm"
+        ]
+      ],
+      "recoveryCost": "low — pinned npm install from approved registry; offline cache optional",
+      "dependencies": [
+        "approved npm egress",
+        "npm lockfile",
+        "--ignore-scripts",
+        "isolated prefix"
+      ]
+    }
+  ],
+  "webkitArchives": [
+    {
+      "filename": "webkit-debian-12.zip",
+      "source": "api.github.com raw Contents API immutable blobs in branch history",
+      "immutableRef": "2225d7b45ccb006285d330de9dd377c7106f02a0",
+      "bytes": 106290873,
+      "sha256": "b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        "python3 verification/arena-w13-capability-discovery-2026-12-13/scripts/fetch_webkit_material.py --out /tmp/arena-w13-webkit-material2",
+        "./verification/arena-webkit-original-2026-12-13/reinstall.sh --material /tmp/arena-w13-webkit-material2 --target /home/user/arena-w13-webkit"
+      ],
+      "recoveryCost": "high — sequential chunk fetch/checksum, then 30.27 s / 747 MiB clean install",
+      "dependencies": [
+        "approved api.github.com egress",
+        "pinned SHA256SUMS",
+        "separate /home/user install dir"
+      ]
+    },
+    {
+      "filename": "webkit-debian12-libs.tar.gz",
+      "source": "api.github.com raw Contents API immutable blobs in branch history",
+      "immutableRef": "5bb1f0d27294e9c253a4c0d012d82d45f45d8e51",
+      "bytes": 198511693,
+      "sha256": "fe63a97e08cf59d1a135d4ae996109125fc94332d115f58fd7c91f1f50a234a4",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recoveryCommands": [
+        "python3 verification/arena-w13-capability-discovery-2026-12-13/scripts/fetch_webkit_material.py --out /tmp/arena-w13-webkit-material2",
+        "./verification/arena-webkit-original-2026-12-13/reinstall.sh --material /tmp/arena-w13-webkit-material2 --target /home/user/arena-w13-webkit"
+      ],
+      "recoveryCost": "high — sequential chunk fetch/checksum, then 30.27 s / 747 MiB clean install",
+      "dependencies": [
+        "approved api.github.com egress",
+        "pinned SHA256SUMS",
+        "separate /home/user install dir"
+      ]
+    }
+  ],
+  "ffmpegShim": {
+    "path": "/home/user/.cache/ms-playwright/ffmpeg-1013/ffmpeg-linux",
+    "exists": true,
+    "sha256": "6d0c625dbd3f604ed2618981ba6fee7e29678855ab741d654cfc9effb0226624",
+    "bytes": 68174760
+  },
+  "limits": [
+    "Exact artifact availability depends on the approved egress allowlist and registry retention.",
+    "Runtime prefixes, wheelhouse, npm cache and /home/user/arena-w13-webkit are session-local, not durable.",
+    "A pinned portable artifact is a recovery route, not a guarantee of every native language or device capability.",
+    "apt/sudo is UNSAFE under the agreed isolated-prefix policy; blocked CDN/OCI/release-asset hosts were not retried."
+  ]
+}

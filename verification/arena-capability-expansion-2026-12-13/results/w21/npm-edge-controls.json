@@ -1,0 +1,28 @@
+{
+  "status": "WRITER_REGRESSION_COVERAGE",
+  "sourceHeadBeforeThisCommit": "27b98841fbc97368063db86fd2f1ff7e0f2e2bc0",
+  "optionalPlatformControl": {
+    "test": "test_optional_npm_dependency_for_other_platform_is_explicit_skip",
+    "result": "Incompatible optional-only package is omitted from selected/download/expected installed package paths and recorded in optionalPlatformSkips.",
+    "regressionOnly": true,
+    "reproductionSource": "Reviewer comment 7805739098 reported an actual esbuild@0.25.0 Linux restore that previously PARTIALed because expected tree included win32-x64; this writer has not independently rerun its live archive restore after the fix.",
+    "mandatoryEdgeLimit": "A platform-incompatible package reached over a required edge still fails closed."
+  },
+  "nestedVersionControl": {
+    "receipt": "chromium-dual-core-versions.json",
+    "catalogCopy": "/tmp/w21-nested-combined.BUnZ0p/catalog.json",
+    "temporaryProfileComposition": "chromium plus playwright-core-1652 root to exercise both locked paths in one fresh prefix",
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "packageCount": 22,
+    "observedVersions": {
+      "node_modules/playwright-core": "1.65.2",
+      "node_modules/playwright/node_modules/playwright-core": "1.64.1"
+    },
+    "installedTreeMatch": true
+  },
+  "limits": [
+    "Writer-run, not independent acceptance.",
+    "The temporary profile composition supplements, but does not redefine, canonical profile ownership.",
+    "No browser launch/functionality validation."
+  ]
+}

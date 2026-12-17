@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "2026-12-15-w20d-main-integration-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "cleanMergeTree": true,
+  "baseHead": "db6f2adf86dc2e6d4b97b0ce69894afba8cd15a3",
+  "headAtReceipt": "db6f2adf86dc2e6d4b97b0ce69894afba8cd15a3",
+  "currentMainHead": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
+  "expectedMainHead": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
+  "mainMatchesExpected": true,
+  "mergeBase": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+  "stagedTree": "2b67ba01170c8a127e767ab7cc4cd61de893d747",
+  "temporaryTreeCommit": "e92ae325e3e9d5857e5699cfd8cf1bdf27fd8c9d",
+  "leftRightCount": "93\t1",
+  "mergedTree": "accc4c86eae61d0599eb4a0fb70bbff0e2f0a628",
+  "mergeTreeReturnCode": 0,
+  "mergeTreeOutputTail": "accc4c86eae61d0599eb4a0fb70bbff0e2f0a628\n\n",
+  "mergeTreeErrorTail": "",
+  "method": "Create a temporary commit object for the staged W20D tree with parent HEAD; run native git merge-tree --write-tree --messages against origin/main. No merge, rebase, force-push or direct MAIN write is performed. The final W20D commit additionally contains self-excluded W20D-only receipts/manifest that do not exist in MAIN; exact-HEAD merge-tree recheck is performed after the real commit and reported externally, not written into a self-referential receipt.",
+  "limits": "A clean merge-tree is not hosted integration CI, independent certification, review or merge approval. Final-tree integration recheck is an external exact-HEAD step."
+}

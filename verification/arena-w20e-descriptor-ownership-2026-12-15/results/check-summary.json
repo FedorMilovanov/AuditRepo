@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "2026-12-15-w20e-check-summary-1",
+  "baseHead": "8e492bafcba3108041700981e1af90902f2c8029",
+  "actualMainHead": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "ok": true,
+  "checks": {
+    "fourLateCommentsReadFully": true,
+    "stateAndWriterLeaseReconciled": true,
+    "descriptorOwnershipRegressionPass": true,
+    "w20dRegressionSupersededAndPassing": true,
+    "independentBwrapControlRecorded": true,
+    "boundaryControlsPass": true,
+    "repositoryGatesPass": true,
+    "newMainMergeTreeClean": true,
+    "patchApply": true,
+    "prHunkOwnership": true,
+    "realAgentValidationPending": true
+  },
+  "generalReadiness": "PARTIAL",
+  "projectAcceptanceScope": "NOT_REQUIRED",
+  "limits": "Narrow local W20E correction, independent external-bwrap evidence and integration-tree check only. Exact-head hosted CI for the new commit, final-tree merge-tree recheck, independent W18/W16 acceptance, real-agent empirical validation and independent integrator review/merge remain external/PENDING. No merge or product acceptance claim."
+}

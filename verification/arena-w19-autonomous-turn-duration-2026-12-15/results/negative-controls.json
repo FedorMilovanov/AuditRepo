@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "2026-12-15-w19-negative-controls-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "ok": true,
+  "generatedAt": "2026-12-15T14:39:57Z",
+  "baseHead": "6cd0f33959c788c71beff19f9fd05d4ad2510ce0",
+  "controls": {
+    "eventWindowsPartial": true,
+    "ownerObservationsNotTested": true,
+    "rootCauseIsCompletionAndPlanning": true,
+    "modelNotTested": true,
+    "driveReadOnly": true,
+    "commandHashMatches": true,
+    "noNewRegulation": true,
+    "policyReplayPass": true,
+    "capabilityMapHonest": true,
+    "noCoreOrOperatingModelEdit": true,
+    "noWorkflowEdit": true,
+    "noDriveContentCommitted": true,
+    "noSecondDeliveryPr": true,
+    "mainStillAtBranchBase": true
+  },
+  "repositoryGates": {
+    "validatorPass": true,
+    "artifactAdmissionPass": true,
+    "structurePass": true,
+    "workflowSyntaxPass": true,
+    "sevenRegressionsPass": true,
+    "eventScriptPass": true,
+    "replayScriptPass": true
+  },
+  "subScripts": {
+    "scripts/measure_event_windows.py": {
+      "returncode": 0,
+      "stdoutTail": "{\"status\": \"PARTIAL\", \"waves\": [[\"W16\", 218], [\"W17\", 457], [\"W18\", 557]]}\n",
+      "stderrTail": ""
+    },
+    "scripts/turn_policy_replay.py": {
+      "returncode": 0,
+      "stdoutTail": "{\n  \"status\": \"VERIFIED_SESSION_SPECIFIC\",\n  \"densityMultiplier\": 12.5,\n  \"negativeControls\": {\n    \"emptyQueueStops\": true,\n    \"blockedStepStops\": true,\n    \"ownerDecisionStops\": true,\n    \"normalQueueReachesExternalGate\": true,\n    \"baselineAndProactiveOnlyStopAfterOneBlock\": true,\n    \"cuegCommandContainsRequiredStopWords\": true,\n    \"noInfiniteLoop\": true\n  }\n}\n",
+      "stderrTail": ""
+    }
+  },
+  "limits": "Local receipts, deterministic policy replay and structural gates only; cross-agent transfer, exact-head CI and independent integrator review remain external gates."
+}
