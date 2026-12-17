@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "2026-12-16-w20e-w13-reported-control-1",
+  "commentId": 7771195710,
+  "status": "INDEPENDENTLY_REPORTED_NOT_REPLAYED",
+  "exactTestedHead": "0ac89817bf7d272f35d1229c50115900e1dcb7c3",
+  "claimSummary": "Runtime Manager restore --profiles ocr in a disposable prefix: exit 0, 2 verified artifacts/0 blocked; then W13 dependency recovery exit 0, 14 wheels/13 commands exit 0; imports reported; 795 base files+symlinks unchanged; repeat recovery refused before modifying existing receipt.",
+  "reportedManagerReceiptSha256": "930e79367973f1d6d5a79a7c66db190c889faedd11d511277fac5cacc1a405a2",
+  "reportedW13ReceiptSha256": "e411ea15050c421832a3593db4a822375162bf59539c05d253bde1d3dd87e192",
+  "scopeLimits": [
+    "Only one OCR profile and import coexistence",
+    "Actual OCR inference not tested",
+    "Retired W13 smoke not tested",
+    "Other profiles/full transitive lock/browser E2E not tested",
+    "Not hosted CI, general acceptance or merge approval"
+  ],
+  "localVerification": "Comment body and hashes captured; referenced receipts not supplied or replayed locally. No stronger status inferred."
+}

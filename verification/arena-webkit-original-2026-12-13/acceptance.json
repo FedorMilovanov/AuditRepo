@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-12-13T18:42:53.279Z",
+  "parts": [
+    {
+      "part": 1,
+      "name": "Original archive provenance and byte-identical extraction",
+      "status": "PASS",
+      "detail": {
+        "zipSha256": "b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba",
+        "zipEntries": 60,
+        "originalFileSha256": {
+          "pw_run.sh": "a85baad3d8c07173ac387a59b41500c382b21ed692afe0964d29aac247ccc63b",
+          "minibrowser-wpe/MiniBrowser": "990aafd77eb05fb166c0ab5ae9765d1e6ea728e1643f3d61773cb19be869e277",
+          "minibrowser-wpe/bin/MiniBrowser": "9dee6b7db29c45211044a850de213cb27fa4e7ba8b0f5ce7192d05a9135c3fbd"
+        }
+      }
+    },
+    {
+      "part": 2,
+      "name": "Pinned Playwright / WebKit revision and version",
+      "status": "PASS",
+      "detail": {
+        "playwright": "1.65.2",
+        "playwrightCore": "1.65.2",
+        "webkitRevision": "2388",
+        "browserVersion": "27.2"
+      }
+    },
+    {
+      "part": 3,
+      "name": "Non-root portable install confined to clean directory",
+      "status": "PASS",
+      "detail": {
+        "uid": 1001,
+        "cleanDir": "/home/user/arena-webkit-proof/clean",
+        "allPathsInsideClean": true
+      }
+    },
+    {
+      "part": 4,
+      "name": "Zero missing ELF dependencies with portable runtime bundle",
+      "status": "PASS",
+      "detail": {
+        "elfFilesChecked": 25,
+        "missingLibraries": 0
+      }
+    },
+    {
+      "part": 5,
+      "name": "Playwright launch, clean close and successful relaunch",
+      "status": "PASS",
+      "detail": {
+        "version": "27.2",
+        "relaunchVersion": "27.2",
+        "orphanProcesses": 0
+      }
+    },
+    {
+      "part": 6,
+      "name": "User agent is WebKit/Safari, not Chromium",
+      "status": "PASS",
+      "detail": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"
+      }
+    },
+    {
+      "part": 7,
+      "name": "JavaScript execution and DOM mutation",
+      "status": "PASS",
+      "detail": {
+        "evaluated": 5,
+        "domText": "JS executed 5"
+      }
+    },
+    {
+      "part": 8,
+      "name": "Page title and viewport contract",
+      "status": "PASS",
+      "detail": {
+        "title": "Original WebKit acceptance",
+        "viewport": {
+          "width": 800,
+          "height": 600
+        }
+      }
+    },
+    {
+      "part": 9,
+      "name": "Screenshot is a valid 800x600 PNG",
+      "status": "PASS",
+      "detail": {
+        "path": "/home/user/arena-webkit-proof/results/webkit-acceptance.png",
+        "bytes": 8501,
+        "width": 800,
+        "height": 600
+      }
+    },
+    {
+      "part": 10,
+      "name": "One unchanged existing project browser contract",
+      "status": "PASS",
+      "detail": {
+        "unchangedContract": "references/ARENA_BROWSER_READINESS.md",
+        "sha256": "38612d34220bcfa86352114029bb3c0d7a853ac1b934bc1f0ace3c3177f3facf",
+        "existingChromiumRowsIntact": true
+      }
+    }
+  ],
+  "ok": true
+}

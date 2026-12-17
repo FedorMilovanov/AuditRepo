@@ -1,0 +1,211 @@
+{
+  "schemaVersion": "2026-12-14-w15-language-packages-1",
+  "method": "npm registry tarballs unpacked in memory; gzip CRC and traineddata SHA-256 verified",
+  "rows": [
+    {
+      "language": "eng",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "tarballBytes": 13839644,
+      "tarballSha256": "c9bddf2e2f0a214ac7918f3f4a3caf45e09ce8674fe26662ae7787ac8927f7bb",
+      "package": {
+        "name": "@tesseract.js-data/eng",
+        "version": "1.0.0"
+      },
+      "members": [
+        "package/4.0.0/eng.traineddata.gz",
+        "package/4.0.0_best_int/eng.traineddata.gz",
+        "package/README.md",
+        "package/index.js",
+        "package/package.json"
+      ],
+      "traineddata": {
+        "4.0.0": {
+          "compressedBytes": 10923060,
+          "uncompressedBytes": 23466654,
+          "compressedSha256": "ed350f3752f81ee8f38769edc14d92d997dababe23b565c59879372cc46a2468",
+          "uncompressedSha256": "daa0c97d651c19fba3b25e81317cd697e9908c8208090c94c3905381c23fc047",
+          "headerHex": "18000000ffffffffffffffffc4000000"
+        },
+        "4.0.0_best_int": {
+          "compressedBytes": 2952873,
+          "uncompressedBytes": 5199098,
+          "compressedSha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+          "uncompressedSha256": "5dc5d8d640a212c9d6184921ba103b186f50e0fed9ee716c53e6b312b400d747",
+          "headerHex": "18000000ffffffffffffffffffffffff"
+        }
+      },
+      "indexMentionsVersion": true
+    },
+    {
+      "language": "rus",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "tarballBytes": 11283394,
+      "tarballSha256": "57b66bc5becf6ecfeb337c4eecf3d9770e17e3ea9f2c9c28e308c5cd04ce1be2",
+      "package": {
+        "name": "@tesseract.js-data/rus",
+        "version": "1.0.0"
+      },
+      "members": [
+        "package/4.0.0/rus.traineddata.gz",
+        "package/4.0.0_best_int/rus.traineddata.gz",
+        "package/README.md",
+        "package/index.js",
+        "package/package.json"
+      ],
+      "traineddata": {
+        "4.0.0": {
+          "compressedBytes": 8634337,
+          "uncompressedBytes": 19920885,
+          "compressedSha256": "63a48ae166be2bb9862839b6f75e11afbac5e3be5bd5fa9a155ea43d5cdf9575",
+          "uncompressedSha256": "681be2c2bead1bc7bd235df88c44e8e60ae73ae866840c0ad4e3b4c247bd37c2",
+          "headerHex": "18000000ffffffffffffffffc4000000"
+        },
+        "4.0.0_best_int": {
+          "compressedBytes": 2679598,
+          "uncompressedBytes": 5053706,
+          "compressedSha256": "f51f5edc992249ff9b70a227b22f242dfa47b2b1bbc7ae0ea74908640c101f6a",
+          "uncompressedSha256": "eb9be824435f6bb0f993925acb85fd842c8418d6db7613c818e749e619a1ad6d",
+          "headerHex": "18000000ffffffffffffffffffffffff"
+        }
+      },
+      "indexMentionsVersion": true
+    },
+    {
+      "language": "deu",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "tarballBytes": 8411089,
+      "tarballSha256": "929782d1d505ae09a568c41f2ea73182e84bb323205340abd72654584cd27b2c",
+      "package": {
+        "name": "@tesseract.js-data/deu",
+        "version": "1.0.0"
+      },
+      "members": [
+        "package/4.0.0/deu.traineddata.gz",
+        "package/4.0.0_best_int/deu.traineddata.gz",
+        "package/README.md",
+        "package/index.js",
+        "package/package.json"
+      ],
+      "traineddata": {
+        "4.0.0": {
+          "compressedBytes": 7101284,
+          "uncompressedBytes": 15437534,
+          "compressedSha256": "f5618a8b8d07f6c7a633ce243bf075bb90f4145bb15c9264734c7cc63aa33205",
+          "uncompressedSha256": "896b3b4956503ab9daa10285db330881b2d74b70d889b79262cc534b9ec699a4",
+          "headerHex": "18000000ffffffffffffffffc4000000"
+        },
+        "4.0.0_best_int": {
+          "compressedBytes": 1333102,
+          "uncompressedBytes": 2070514,
+          "compressedSha256": "306c4280d0cbed46fbff727486bd43b92730181bae80f56941a091f363bdf28b",
+          "uncompressedSha256": "a1b72cc25753eac167edfef5af4448a8dc34973503a2265c34c84520f896eb03",
+          "headerHex": "18000000ffffffffffffffffffffffff"
+        }
+      },
+      "indexMentionsVersion": true
+    },
+    {
+      "language": "fra",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "tarballBytes": 6959264,
+      "tarballSha256": "ffcef66c64e763499d56ea3f8d7470215390b7c3ab8f33df19a2ab0f2d88c0e5",
+      "package": {
+        "name": "@tesseract.js-data/fra",
+        "version": "1.0.0"
+      },
+      "members": [
+        "package/4.0.0/fra.traineddata.gz",
+        "package/4.0.0_best_int/fra.traineddata.gz",
+        "package/README.md",
+        "package/index.js",
+        "package/package.json"
+      ],
+      "traineddata": {
+        "4.0.0": {
+          "compressedBytes": 6279601,
+          "uncompressedBytes": 14213351,
+          "compressedSha256": "1c0916fac2dbd6f121ca8a57a92f08e4a119227602c7c984da986222eab6cd3b",
+          "uncompressedSha256": "eac01c1d72540d6090facb7b2f42dd0a2ee8fc57c5be1b20548ae668e2761913",
+          "headerHex": "18000000ffffffffffffffffc4000000"
+        },
+        "4.0.0_best_int": {
+          "compressedBytes": 707406,
+          "uncompressedBytes": 1248107,
+          "compressedSha256": "d611139672b3752c7097e671e4a1d9209dfd37f2aeb081ef6487fba3351e9255",
+          "uncompressedSha256": "bf83833fa957ff0076f6aa93f69e3bdf7b014dea829ea0c0d6be6b48a3ceef6d",
+          "headerHex": "18000000ffffffffffffffffffffffff"
+        }
+      },
+      "indexMentionsVersion": true
+    },
+    {
+      "language": "dan",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "tarballBytes": 6580275,
+      "tarballSha256": "2b29e1c31afa7607940ea7cc933092fe6299ae4697d05b9446b95507c6bee4c5",
+      "package": {
+        "name": "@tesseract.js-data/dan",
+        "version": "1.0.0"
+      },
+      "members": [
+        "package/4.0.0/dan.traineddata.gz",
+        "package/4.0.0_best_int/dan.traineddata.gz",
+        "package/README.md",
+        "package/index.js",
+        "package/package.json"
+      ],
+      "traineddata": {
+        "4.0.0": {
+          "compressedBytes": 4756145,
+          "uncompressedBytes": 10578171,
+          "compressedSha256": "352a350ea1006627695e096bf707f9ac01201e9c878b20a60e3fd16b3ecf7baf",
+          "uncompressedSha256": "222fb5ad1ab131f7e8901943d6e3a8e733af30db36c2ef21e4dafbdda1aa39ca",
+          "headerHex": "18000000ffffffffffffffffc4000000"
+        },
+        "4.0.0_best_int": {
+          "compressedBytes": 1845116,
+          "uncompressedBytes": 3237797,
+          "compressedSha256": "6af1a07c22894b728ebc75f0fd0c8519eca002cfab6da903eb4d62e24f163abc",
+          "uncompressedSha256": "8caa660af31fe83225a341e525a9b591ed9c12fc42f23508834ddd3aa02360ed",
+          "headerHex": "18000000ffffffffffffffffffffffff"
+        }
+      },
+      "indexMentionsVersion": true
+    },
+    {
+      "language": "spa",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "tarballBytes": 10436372,
+      "tarballSha256": "b6814aa0f4f672c6772b9a5323b85c19887d030ffcf571e5c41a8b066fbb9d16",
+      "package": {
+        "name": "@tesseract.js-data/spa",
+        "version": "1.0.0"
+      },
+      "members": [
+        "package/4.0.0/spa.traineddata.gz",
+        "package/4.0.0_best_int/spa.traineddata.gz",
+        "package/README.md",
+        "package/index.js",
+        "package/package.json"
+      ],
+      "traineddata": {
+        "4.0.0": {
+          "compressedBytes": 8362819,
+          "uncompressedBytes": 18256019,
+          "compressedSha256": "6cd52c545bceeacb2e43fad64fc0703a711c482ba20d1ca4b6915c09de9973e6",
+          "uncompressedSha256": "0b0fcbb4665189e01ab8019e591f014dd7260460de072543edd4b2cb4ede7c96",
+          "headerHex": "18000000ffffffffffffffffc4000000"
+        },
+        "4.0.0_best_int": {
+          "compressedBytes": 2100190,
+          "uncompressedBytes": 3379457,
+          "compressedSha256": "40be52f97b5d4eb7460073dc1f94cd546b27150333c0bf854ed7e7132db6bceb",
+          "uncompressedSha256": "0062377729b81cc268b1822f09eb1c08c09f3f7f1c6b422540b51555a7eeea70",
+          "headerHex": "18000000ffffffffffffffffffffffff"
+        }
+      },
+      "indexMentionsVersion": true
+    }
+  ],
+  "limits": "Availability, packaging and checksums only; no multilingual OCR accuracy or runtime compatibility smoke in W15."
+}

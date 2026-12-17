@@ -1,0 +1,3939 @@
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/REPORT.md b/verification/arena-w13-capability-discovery-2026-12-13/continuation/REPORT.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..473a4b0808cf3328fb38fbd190d5754e9e57dea7
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/REPORT.md
+@@ -0,0 +1,86 @@
++# Arena W13 — продолжение исследования среды (2026-12-13)
++
++**Назначение.** Это отдельный аддитивный пакет продолжения после финального W13. Он не повторяет W11+/W12/W13, не является конкурсом и не является формальной проектной приёмкой. Цель — закрыть часть ранее `BLOCKED` / `NOT_TESTED` маршрутов реальными, датированными и воспроизводимыми проверками: заголовки CPython, WebGPU compute в Node, DjVu/WASM, PDF-таблицы, Pandoc, переносимые JVM/Go/Rust и происхождение пакетов. Итоговая готовность среды по-прежнему `PARTIAL`; все положительные наблюдения — `VERIFIED_SESSION_SPECIFIC`, а не гарантия платформы.
++
++**Ветка и база.** `arena/c13e3c10-auditrepo`, status `active`, base `d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9`. Базой продолжения является финальный W13 commit `0efb1d3d126837c02f0d351f8d0d4d986bc3edfd`. Исторические [`../REPORT.md`](../REPORT.md), [`../manifest.json`](../manifest.json) и [`../W13_CHANGES.patch`](../W13_CHANGES.patch) оставлены неизменными: их финальные хэши уже зафиксированы в предыдущем ответе. У продолжения собственные [`manifest.json`](manifest.json), самосодержащий [`CONTINUATION_CHANGES.patch`](CONTINUATION_CHANGES.patch), чекеры и receipt'ы. Корневой [`../../../README.md`](../../../README.md) не редактировался, чтобы не задевать чужие README-hunk'и PR #544/#747.
++
++## 1. Словарь и сохранённые границы
++
++Используется тот же словарь: `VERIFIED | VERIFIED_SESSION_SPECIFIC | PARTIAL | BLOCKED | NOT_TESTED | UNSAFE`. `NOT_REQUIRED` — маркер применимости, `PENDING` — внешний gate владельца/второго агента, `NOT_REPRODUCIBLE` — проваленная или противоречивая попытка, а не автоматический `BLOCKED`. Неизменными остаются: общая готовность `PARTIAL`, WebKit point 05 `PARTIAL`, WebKit point 08 `PENDING`, project acceptance `NOT_REQUIRED`. Словарь зафиксирован в [W12 §0.1](../../../references/ARENA_AGENT_MASTER_PROMPT.md) и не переписывался.
++
++## 2. Что реально проверено
++
++Структурированная карта на 24 строки: [`results/capability-map.json`](results/capability-map.json). Распределение: **13 `VERIFIED_SESSION_SPECIFIC`, 3 `PARTIAL`, 5 `BLOCKED`, 3 `NOT_TESTED`, 0 `VERIFIED`, 0 `UNSAFE`**. Сырые выходы: [`results/runtime-receipts.json`](results/runtime-receipts.json). Хэши и происхождение: [`results/provenance.json`](results/provenance.json).
++
++| Домен | Возможность | Статус | Ключевой результат |
++|---|---|---|---|
++| Native | C-расширение CPython из исходников | `VERIFIED_SESSION_SPECIFIC` | `v3.11.2` tarball 26 682 459 B, `./configure` создал `pyconfig.h`; `gcc` собрал `.so`; `w13_cext.add(2,3)=5`. |
++| Native | `cffi` ABI-вызов | `VERIFIED_SESSION_SPECIFIC` | `cffi 2.1.1`, `ffi.dlopen(None).abs(-42)=42`. |
++| Native | `zig cc` | `VERIFIED_SESSION_SPECIFIC` | `ziglang 0.17.1` собрал и запустил C-программу. |
++| Graphics | Node Dawn WebGPU compute | `VERIFIED_SESSION_SPECIFIC` | `webgpu 0.6.2`, `backend=vulkan`, SwiftShader, WGSL `2+3=5`, buffer readback. |
++| Graphics | WebGPU texture readback | `VERIFIED_SESSION_SPECIFIC` | storage texture → buffer → `[64,128,191,255]`. |
++| Graphics | Dawn без Vulkan env | `BLOCKED` | `requestAdapter=null`, `libvulkan.so.1` не найден. |
++| Graphics | `null` backend | `PARTIAL` / `NOT_REPRODUCIBLE` | адаптер есть, compute вернул `585498525` вместо `5`; как compute-маршрут не воспроизведён. |
++| Documents | DjVu render | `VERIFIED_SESSION_SPECIFIC` | `djvu-rs 0.46.0`, SIMD128, `boy.djvu` → 192×256 RGBA, 196 608 B, 22 926 небелых пикселей. |
++| Documents | DjVu text layer | `VERIFIED_SESSION_SPECIFIC` | `DjVu3Spec_bundled.djvu`: 71 страница, 3 015 символов текста, 21 920 B zone-JSON; у `boy/czech/history` текстового слоя нет. |
++| Documents | DjVu OCR | `NOT_TESTED` | JS/WASM-пакет не содержит OCR; OCR по сканам не заявляется. |
++| Documents | PDF-таблицы | `VERIFIED_SESSION_SPECIFIC` | `pdfplumber 0.11.11` извлёк точную таблицу 3×3 из векторного PDF. |
++| Documents | PDFium render | `VERIFIED_SESSION_SPECIFIC` | `pypdfium2 5.15.2`, 612×792 PNG, 12 379 B. |
++| Documents | Pandoc HTML→MD / MD→DOCX | `VERIFIED_SESSION_SPECIFIC` | `pypandoc-binary 1.17`, pandoc `3.9`, DOCX 10 463 B. |
++| Documents | Pandoc→PDF | `BLOCKED` | exit 47: `pdflatex` отсутствует; apt/system install запрещены. |
++| Documents | Сканированный OCR | `NOT_TESTED` | `tesseract`, LibreOffice, Poppler CLI отсутствуют. |
++| Toolchain | JVM runtime | `VERIFIED_SESSION_SPECIFIC` | `jdk4py 25.0.5.1`, `java -version`, минимальный Java 8 class вывел `w13-java-ok`. |
++| Toolchain | `javac`/`jshell` | `BLOCKED` | в wheel нет `jdk.compiler`, `javac`, `jshell`; source-file mode падает. |
++| Toolchain | Go | `VERIFIED_SESSION_SPECIFIC` | `go-bin 1.27.5`: `go1.27.5 linux/amd64`, hello и `GOOS=js GOARCH=wasm` сборка. |
++| Toolchain | Rust | `VERIFIED_SESSION_SPECIFIC` | `rustc-bin 1.100.1` + driver + LLVM wheels; `rustc -C linker=gcc -C link-self-contained=no` собрал hello. |
++| Toolchain | `rustup` manager | `PARTIAL` | `rustup 1.29.3` установлен, но toolchain absent; `static.rust-lang.org` вне разрешённых хостов. |
++| Toolchain | .NET bindings | `PARTIAL` | `pythonnet 3.2.1` + `clr-loader 0.3.1` ставятся, `load('coreclr')` падает без host. |
++| Toolchain | .NET host | `BLOCKED` | `dotnet` отсутствует; probing PyPI не нашёл одобренного runtime-wheel. |
++| Runtime | `wasmer` cp311 ABI | `NOT_TESTED` | наблюдались только cp310/старше wheels; совместимость не предполагается, W13 использует `wasmtime`. |
++
++## 3. Воспроизводимые маршруты
++
++Полный сценарий: [`scripts/run_all.sh`](scripts/run_all.sh). Он использует только разрешённые хосты `github.com`, `codeload.github.com`, `api.github.com`, `registry.npmjs.org`, `pypi.org`, `files.pythonhosted.org`, изолированный префикс `/tmp/arena-w13-cont`, `npm pack --ignore-scripts`, `pip download --only-binary=:all:` и `pip install --target`. Системная установка, apt/sudo, обход TLS, небезопасные browser-флаги, новые Actions run, секреты и новый PR не применялись.
++
++```bash
++export WORK=/tmp/arena-w13-cont
++bash verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/run_all.sh
++```
++
++Ключевые детали:
++
++- Заголовки CPython: [`scripts/w13_cext.c`](scripts/w13_cext.c), tarball `v3.11.2` SHA-256 `5ce2b6e8363d3a170e6fc2c5b7ef26f2c2565d4c4183ff092d3d36b7727499e8`, tag SHA `814da78353ba31d18a450d1a1aa4321cc17b985c`; `configure` без `make/install`.
++- WebGPU: [`scripts/webgpu_compute.mjs`](scripts/webgpu_compute.mjs), [`scripts/webgpu_texture.mjs`](scripts/webgpu_texture.mjs), [`scripts/webgpu_adapter_info.mjs`](scripts/webgpu_adapter_info.mjs). Работает с `LD_LIBRARY_PATH=/tmp/arena-w13-smoke/browser/tmp` и `VK_ICD_FILENAMES`/`VK_DRIVER_FILES`, указывающими на W13 Chromium SwiftShader ICD. Адаптер: `google / swiftshader / SwiftShader driver 5.0.0`. Это программный Vulkan, не железный GPU и не браузерный `navigator.gpu`.
++- DjVu: [`scripts/djvu_smoke.mjs`](scripts/djvu_smoke.mjs), [`scripts/djvu_text_smoke.mjs`](scripts/djvu_text_smoke.mjs); fixture'ы взяты через `gh api ... -H 'Accept: application/vnd.github.raw'` из `matyushkin/djvu-rs@main`.
++- Документы: [`scripts/documents_smoke.py`](scripts/documents_smoke.py); зафиксированные версии в [`scripts/requirements-w13-cont.txt`](scripts/requirements-w13-cont.txt).
++- JVM: [`scripts/make_java_class.py`](scripts/make_java_class.py) генерирует минимальный class-файл Java 8, потому что `javac` в `jdk4py` отсутствует.
++- Go/Rust: [`scripts/go_main.go`](scripts/go_main.go), [`scripts/rust_hello.rs`](scripts/rust_hello.rs); для Rust нужен внешний системный `gcc` как linker, поскольку self-contained linker в wheels отсутствует.
++- Отрицательный .NET контроль: [`scripts/dotnet_smoke.py`](scripts/dotnet_smoke.py), [`scripts/cffi_smoke.py`](scripts/cffi_smoke.py).
++
++## 4. Происхождение и честные ограничения
++
++[`results/provenance.json`](results/provenance.json) содержит 17 wheel'ов, 2 npm-тарболла, 4 DjVu-fixture'а, хэши `dawn.node`, WASM-модулей, сгенерированных бинарников и npm integrity-строки. Ни один tarball, wheel, fixture, установленный префикс или сгенерированный бинарник не закоммичен: это не долговечные артефакты `/tmp`. Метаданные реестров сохранены в [`results/package-metadata.json`](results/package-metadata.json), [`results/npm-package-metadata.json`](results/npm-package-metadata.json) и [`results/toolchain-metadata.json`](results/toolchain-metadata.json). Ложные совпадения имён (`go`, `golang`, `rust`, `dotnet`) не повышались до статуса инструмента.
++
++Сгенерированный reportlab-PDF содержит метку времени, поэтому его байтовый SHA-256 меняется между запусками; инвариантом является структура извлечённой таблицы, а не хэш PDF. `NOT_REPRODUCIBLE` зафиксирован только для `null` WebGPU backend. Произвольный OCR, DjVu encoding/editing, Java-компиляция, .NET host, LibreOffice/Poppler CLI и аппаратный GPU остаются вне доказанных возможностей.
++
++## 5. Владение, чекеры и patch
++
++- Открытые PR перепроверены: [`results/open-pr-file-map.json`](results/open-pr-file-map.json), [`results/pr-intersections.json`](results/pr-intersections.json), генератор [`check_pr_intersections.py`](check_pr_intersections.py). На момент проверки 20 открытых PR, пересечений с новыми файлами продолжения **0**; поэтому hunk-сравнение не требуется. Историческая hunk-проверка W13 остаётся в [`../pr-intersections.json`](../pr-intersections.json).
++- Новые чекеры: [`verify_receipts.py`](verify_receipts.py), [`build_manifest.py`](build_manifest.py). Исторический [`../check_links.py`](../check_links.py) используется без изменений и проверяет все Markdown-ссылки накопительного дерева.
++- [`CONTINUATION_CHANGES.patch`](CONTINUATION_CHANGES.patch) создан относительно `0efb1d3d…` командой `git diff --binary --full-index` и исключает сам себя. Он не содержит 82 исторических commit'ов W13 и не переписывает исторический [`../W13_CHANGES.patch`](../W13_CHANGES.patch).
++- CORE, Operating Model, validator, workflows, исторические W13 receipt'ы и [`../../../README.md`](../../../README.md) не изменялись. Новый PR не открывался.
++
++Команды проверки:
++
++```bash
++python3 verification/arena-w13-capability-discovery-2026-12-13/continuation/check_pr_intersections.py
++python3 verification/arena-w13-capability-discovery-2026-12-13/continuation/build_manifest.py
++python3 verification/arena-w13-capability-discovery-2026-12-13/continuation/verify_receipts.py
++python3 verification/arena-w13-capability-discovery-2026-12-13/check_links.py
++git diff --check 0efb1d3d126837c02f0d351f8d0d4d986bc3edfd -- verification/arena-w13-capability-discovery-2026-12-13/continuation ':(exclude)verification/arena-w13-capability-discovery-2026-12-13/continuation/CONTINUATION_CHANGES.patch'
++git apply --check verification/arena-w13-capability-discovery-2026-12-13/continuation/CONTINUATION_CHANGES.patch   # from clean worktree at W13 final HEAD
++```
++
++## 6. Итог
++
++Продолжение превращает несколько ранее недоступных маршрутов в датированные, воспроизводимые `VERIFIED_SESSION_SPECIFIC` факты и явно отделяет их от `PARTIAL` / `BLOCKED` / `NOT_TESTED` границ. Общая готовность не повышается до `VERIFIED`: WebKit point 05 `PARTIAL`, point 08 `PENDING`, project acceptance `NOT_REQUIRED`, а программный SwiftShader не является аппаратным GPU. Google Drive подключён, но выключен в этом разговоре и не использовался; перед использованием включите приложение, новое подключение не требуется.
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/build_manifest.py b/verification/arena-w13-capability-discovery-2026-12-13/continuation/build_manifest.py
+new file mode 100755
+index 0000000000000000000000000000000000000000..8e2d2a9d59fc673d4a9e6571bc986acc40277e38
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/build_manifest.py
+@@ -0,0 +1,176 @@
++#!/usr/bin/env python3
++"""Generate the W13 continuation manifest from Git blobs and dated receipts.
++
++The final SHA-256 of the manifest and its self-excluded patch is deliberately
++null: neither artifact can contain its own final bytes reproducibly.
++"""
++from __future__ import annotations
++import hashlib
++import json
++import subprocess
++from datetime import datetime, timezone
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[3]
++PKG = Path(__file__).resolve().parent
++PKG_REL = PKG.relative_to(ROOT).as_posix()
++BASE = "0efb1d3d126837c02f0d351f8d0d4d986bc3edfd"
++PATCH_REL = f"{PKG_REL}/CONTINUATION_CHANGES.patch"
++MANIFEST_REL = f"{PKG_REL}/manifest.json"
++INTERSECTIONS_REL = f"{PKG_REL}/results/pr-intersections.json"
++
++
++def git(*args, text=True):
++    return subprocess.run(["git", *args], cwd=ROOT, text=text, capture_output=True, check=True)
++
++
++def sha256(path: Path):
++    return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
++
++
++def blob_sha(rel: str):
++    p = ROOT / rel
++    return git("hash-object", rel).stdout.strip() if p.is_file() else None
++
++
++def source_blob(rel: str):
++    probe = subprocess.run(["git", "rev-parse", f"{BASE}:{rel}"], cwd=ROOT, text=True, capture_output=True)
++    if probe.returncode != 0:
++        return None, None
++    blob = probe.stdout.strip()
++    data = subprocess.run(["git", "show", f"{BASE}:{rel}"], cwd=ROOT, capture_output=True, check=True).stdout
++    return blob, hashlib.sha256(data).hexdigest()
++
++
++def changed_files():
++    tracked = git("diff", "--name-only", BASE, "--", PKG_REL).stdout.splitlines()
++    untracked = git("ls-files", "--others", "--exclude-standard", "--", PKG_REL).stdout.splitlines()
++    # The manifest and the self-excluded patch are part of the delivery even
++    # when one or both do not exist yet at manifest-generation time.
++    return sorted(set(tracked) | set(untracked) | {MANIFEST_REL, PATCH_REL, INTERSECTIONS_REL})
++
++
++def load(rel):
++    return json.loads((PKG / rel).read_text(encoding="utf-8"))
++
++
++def main():
++    paths = changed_files()
++    rows = []
++    for rel in paths:
++        src_blob, src_sha = source_blob(rel)
++        self_ref = rel in {PATCH_REL, MANIFEST_REL}
++        rows.append({
++            "path": rel,
++            "action": "modified" if src_blob else "added",
++            "sourceGitBlobSha": src_blob,
++            "sourceSha256": src_sha,
++            "finalGitBlobSha": None if self_ref else blob_sha(rel),
++            "finalSha256": None if self_ref else sha256(ROOT / rel),
++            "openPrIntersections": [],
++        })
++    cap = load("results/capability-map.json")
++    prov = load("results/provenance.json")
++    intersections = load("results/pr-intersections.json")
++    scripts = sorted(str(p.relative_to(ROOT)) for p in (PKG / "scripts").iterdir() if p.is_file())
++    receipts = sorted(str(p.relative_to(ROOT)) for p in (PKG / "results").rglob("*") if p.is_file())
++    manifest = {
++        "schemaVersion": "2026-12-13-w13-cont-1",
++        "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
++        "purpose": "Additive W13 continuation: approved-source portable toolchains, WebGPU/DjVu/PDF/Pandoc smokes, CPython header recovery and provenance; no CORE rewrite, no validator/workflow edits and no new PR.",
++        "repository": "FedorMilovanov/AuditRepo",
++        "repositoryOwner": "FedorMilovanov",
++        "ownerSource": "OWNER.md",
++        "branch": "arena/c13e3c10-auditrepo",
++        "branchStatus": "active",
++        "baseCommitFromBranchNote": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
++        "actualMainHead": git("rev-parse", "origin/main").stdout.strip(),
++        "w13FinalHead": BASE,
++        "continuationBaseHead": BASE,
++        "delivery": "workspace package prepared; final commit/push/readback is recorded in the continuation answer",
++        "historicalW13Artifacts": "frozen; manifest.json and W13_CHANGES.patch from the W13 commit are unchanged",
++        "patch": {
++            "path": PATCH_REL,
++            "relativeTo": "repository root",
++            "diffCommand": f"git diff --binary --full-index {BASE} -- {PKG_REL} ':(exclude){PATCH_REL}'",
++            "selfExcluded": True,
++            "selfExclusionReason": "a patch cannot contain its own final bytes",
++            "containsOnlyAgreedNewChanges": True,
++            "containsW13CommitHistory": False,
++            "patchSha256": None,
++        },
++        "statusVocabulary": cap["statusVocabulary"],
++        "markers": cap["markers"],
++        "generalReadiness": "PARTIAL",
++        "projectAcceptanceScope": "NOT_REQUIRED",
++        "externalGate": "PENDING for independent WebKit point 08",
++        "preservedW13States": cap["preservedW13States"],
++        "capabilityMap": {
++            "path": f"{PKG_REL}/results/capability-map.json",
++            "capabilityCount": cap["capabilityCount"],
++            "statusCounts": cap["statusCounts"],
++        },
++        "provenance": {
++            "path": f"{PKG_REL}/results/provenance.json",
++            "pypiWheelCount": len(prov["pypiWheels"]),
++            "npmTarballCount": len(prov["npmTarballs"]),
++            "fixtureCount": len(prov["fixtures"]),
++            "sessionArtifactsNotDurable": prov["sessionArtifactsNotDurable"],
++        },
++        "googleDrive": {
++            "connected": True,
++            "enabledForConversation": False,
++            "used": False,
++            "instruction": "Turn the app on before use; no new connection needed.",
++        },
++        "openPrRecheck": {
++            "evidence": INTERSECTIONS_REL,
++            "generator": f"{PKG_REL}/check_pr_intersections.py",
++            "ok": bool(intersections["ok"]),
++            "openPrCount": intersections["openPrCount"],
++            "continuationChangedFileCount": intersections["continuationChangedFileCount"],
++            "intersectionCount": intersections["intersectionCount"],
++        },
++        "changedFiles": rows,
++        "changedFileCount": len(rows),
++        "scripts": scripts,
++        "scriptCount": len(scripts),
++        "receipts": receipts,
++        "receiptCount": len(receipts),
++        "validationCommands": [
++            f"python3 {PKG_REL}/check_pr_intersections.py",
++            f"python3 {PKG_REL}/build_manifest.py",
++            f"python3 {PKG_REL}/verify_receipts.py",
++            "python3 verification/arena-w13-capability-discovery-2026-12-13/check_links.py",
++            f"git diff --check {BASE} -- {PKG_REL} ':(exclude){PATCH_REL}'",
++            f"git apply --check {PATCH_REL}   # from clean worktree at {BASE}",
++            f"git ls-remote origin main arena/c13e3c10-auditrepo",
++        ],
++        "policy": {
++            "approvedHosts": prov["allowedHosts"],
++            "noAptSudo": True,
++            "noSystemInstall": True,
++            "noTlsBypass": True,
++            "noUnsafeBrowserFlag": True,
++            "noNewActionsRun": True,
++            "noSecretsPublished": True,
++            "noNewPullRequest": True,
++            "isolatedPrefixes": ["/tmp/arena-w13-cont", "/tmp/arena-w13-runtime", "/tmp/arena-w13-smoke"],
++            "ignoreScripts": True,
++            "sha256BeforeInstall": True,
++        },
++        "finalLimitations": [
++            "General Arena readiness remains PARTIAL; dated receipts are not platform guarantees.",
++            "WebKit point 05 stays PARTIAL and point 08 stays PENDING.",
++            "Software SwiftShader Vulkan is not hardware GPU or browser WebGPU.",
++            "No scanned OCR, DjVu encoding, .NET host, Java compiler, LibreOffice or Poppler CLI was established.",
++            "No new PR; CORE, Operating Model, validator, workflows and historical W13 evidence were not edited.",
++        ],
++    }
++    (PKG / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    print(json.dumps({"changedFileCount": len(rows), "scriptCount": len(scripts), "receiptCount": len(receipts), "capabilityCount": cap["capabilityCount"], "prOk": intersections["ok"]}, ensure_ascii=False))
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/check_pr_intersections.py b/verification/arena-w13-capability-discovery-2026-12-13/continuation/check_pr_intersections.py
+new file mode 100755
+index 0000000000000000000000000000000000000000..4729ba9fd208da160aef21809b1038a7cc9a1bfe
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/check_pr_intersections.py
+@@ -0,0 +1,104 @@
++#!/usr/bin/env python3
++"""Recheck open-PR file ownership for the W13 continuation package.
++
++Read-only with respect to GitHub. Writes only the two JSON evidence files in
++``continuation/results/``. Because the continuation adds a new directory, a
++file-level intersection check is sufficient: zero intersections means no
++hunk-level collision is possible.
++"""
++from __future__ import annotations
++import json
++import subprocess
++from datetime import datetime, timezone
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[3]
++PKG = Path(__file__).resolve().parent
++PKG_REL = PKG.relative_to(ROOT).as_posix()
++RESULTS = PKG / "results"
++BASE = "0efb1d3d126837c02f0d351f8d0d4d986bc3edfd"
++REPO = "FedorMilovanov/AuditRepo"
++PATCH_REL = f"{PKG_REL}/CONTINUATION_CHANGES.patch"
++MANIFEST_REL = f"{PKG_REL}/manifest.json"
++INTERSECTIONS_REL = f"{PKG_REL}/results/pr-intersections.json"
++OPEN_PR_MAP_REL = f"{PKG_REL}/results/open-pr-file-map.json"
++SELF_EXCLUDED = {PATCH_REL, INTERSECTIONS_REL, OPEN_PR_MAP_REL}
++
++
++def run(args, text=True):
++    return subprocess.run(args, cwd=ROOT, text=text, capture_output=True, check=True)
++
++
++def changed_files():
++    tracked = run(["git", "diff", "--name-only", BASE, "--", PKG_REL]).stdout.splitlines()
++    untracked = run(["git", "ls-files", "--others", "--exclude-standard", "--", PKG_REL]).stdout.splitlines()
++    return sorted(set(tracked) | set(untracked))
++
++
++def pr_files(number):
++    out = run([
++        "gh", "api", "--paginate", "-q", ".[] | .filename",
++        f"repos/{REPO}/pulls/{number}/files?per_page=100",
++    ]).stdout
++    return sorted(set(out.splitlines()))
++
++
++def main():
++    prs = json.loads(run(["gh", "api", f"repos/{REPO}/pulls?state=open&per_page=100"]).stdout)
++    files = changed_files()
++    comparable = sorted(set(files) - SELF_EXCLUDED)
++    # The checker runs before its own evidence files, the manifest and the
++    # self-excluded patch exist. Count the expected delivery set explicitly so
++    # the manifest does not under-report the final changed-file count.
++    delivery_files = sorted(set(files) | {PATCH_REL, MANIFEST_REL, INTERSECTIONS_REL, OPEN_PR_MAP_REL})
++    pulls = []
++    all_intersections = []
++    for pr in prs:
++        n = pr["number"]
++        pf = pr_files(n)
++        hit = sorted(set(pf) & set(comparable))
++        all_intersections.extend(hit)
++        pulls.append({
++            "number": n,
++            "title": pr["title"],
++            "headRef": pr["head"]["ref"],
++            "baseRef": pr["base"]["ref"],
++            "headSha": pr["head"]["sha"],
++            "baseSha": pr["base"]["sha"],
++            "fileCount": len(pf),
++            "intersectionFiles": hit,
++        })
++    now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
++    file_map = {
++        "schemaVersion": "2026-12-13-w13-cont-open-pr-file-map-1",
++        "generatedAt": now,
++        "repository": REPO,
++        "method": "gh api read-only; no checkout, merge, write or secret publication",
++        "openPrCount": len(prs),
++        "pulls": pulls,
++    }
++    intersections = {
++        "schemaVersion": "2026-12-13-w13-cont-pr-intersections-1",
++        "generatedAt": now,
++        "repository": REPO,
++        "baseHead": BASE,
++        "continuationChangedFileCount": len(delivery_files),
++        "comparableFileCount": len(comparable),
++        "expectedDeliveryFiles": delivery_files,
++        "selfReferentialExclusions": sorted(SELF_EXCLUDED),
++        "openPrCount": len(prs),
++        "intersectionCount": len(all_intersections),
++        "intersectionFiles": sorted(set(all_intersections)),
++        "method": "file-level open-PR ownership recheck; zero intersections makes hunk comparison unnecessary",
++        "hunkComparisonRequired": bool(all_intersections),
++        "ok": not all_intersections,
++        "pulls": pulls,
++    }
++    (RESULTS / "open-pr-file-map.json").write_text(json.dumps(file_map, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    (RESULTS / "pr-intersections.json").write_text(json.dumps(intersections, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    print(json.dumps({"openPrCount": len(prs), "comparableFileCount": len(comparable), "expectedDeliveryFileCount": len(delivery_files), "intersectionCount": len(all_intersections), "ok": intersections["ok"]}, ensure_ascii=False))
++    return 0 if intersections["ok"] else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/manifest.json b/verification/arena-w13-capability-discovery-2026-12-13/continuation/manifest.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..31a66deac3542ae6bc0946e1f15654128311a60e
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/manifest.json
+@@ -0,0 +1,414 @@
++{
++  "schemaVersion": "2026-12-13-w13-cont-1",
++  "generatedAt": "2026-12-14T12:36:15Z",
++  "purpose": "Additive W13 continuation: approved-source portable toolchains, WebGPU/DjVu/PDF/Pandoc smokes, CPython header recovery and provenance; no CORE rewrite, no validator/workflow edits and no new PR.",
++  "repository": "FedorMilovanov/AuditRepo",
++  "repositoryOwner": "FedorMilovanov",
++  "ownerSource": "OWNER.md",
++  "branch": "arena/c13e3c10-auditrepo",
++  "branchStatus": "active",
++  "baseCommitFromBranchNote": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
++  "actualMainHead": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
++  "w13FinalHead": "0efb1d3d126837c02f0d351f8d0d4d986bc3edfd",
++  "continuationBaseHead": "0efb1d3d126837c02f0d351f8d0d4d986bc3edfd",
++  "delivery": "workspace package prepared; final commit/push/readback is recorded in the continuation answer",
++  "historicalW13Artifacts": "frozen; manifest.json and W13_CHANGES.patch from the W13 commit are unchanged",
++  "patch": {
++    "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/CONTINUATION_CHANGES.patch",
++    "relativeTo": "repository root",
++    "diffCommand": "git diff --binary --full-index 0efb1d3d126837c02f0d351f8d0d4d986bc3edfd -- verification/arena-w13-capability-discovery-2026-12-13/continuation ':(exclude)verification/arena-w13-capability-discovery-2026-12-13/continuation/CONTINUATION_CHANGES.patch'",
++    "selfExcluded": true,
++    "selfExclusionReason": "a patch cannot contain its own final bytes",
++    "containsOnlyAgreedNewChanges": true,
++    "containsW13CommitHistory": false,
++    "patchSha256": null
++  },
++  "statusVocabulary": [
++    "VERIFIED",
++    "VERIFIED_SESSION_SPECIFIC",
++    "PARTIAL",
++    "BLOCKED",
++    "NOT_TESTED",
++    "UNSAFE"
++  ],
++  "markers": {
++    "applicability": "NOT_REQUIRED",
++    "externalGate": "PENDING",
++    "failedAttempt": "NOT_REPRODUCIBLE"
++  },
++  "generalReadiness": "PARTIAL",
++  "projectAcceptanceScope": "NOT_REQUIRED",
++  "externalGate": "PENDING for independent WebKit point 08",
++  "preservedW13States": {
++    "generalReadiness": "PARTIAL",
++    "webkitPoint05": "PARTIAL",
++    "webkitPoint08": "PENDING",
++    "projectAcceptance": "NOT_REQUIRED"
++  },
++  "capabilityMap": {
++    "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/capability-map.json",
++    "capabilityCount": 24,
++    "statusCounts": {
++      "VERIFIED": 0,
++      "VERIFIED_SESSION_SPECIFIC": 13,
++      "PARTIAL": 3,
++      "BLOCKED": 5,
++      "NOT_TESTED": 3,
++      "UNSAFE": 0
++    }
++  },
++  "provenance": {
++    "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/provenance.json",
++    "pypiWheelCount": 17,
++    "npmTarballCount": 2,
++    "fixtureCount": 4,
++    "sessionArtifactsNotDurable": true
++  },
++  "googleDrive": {
++    "connected": true,
++    "enabledForConversation": false,
++    "used": false,
++    "instruction": "Turn the app on before use; no new connection needed."
++  },
++  "openPrRecheck": {
++    "evidence": "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/pr-intersections.json",
++    "generator": "verification/arena-w13-capability-discovery-2026-12-13/continuation/check_pr_intersections.py",
++    "ok": true,
++    "openPrCount": 20,
++    "continuationChangedFileCount": 29,
++    "intersectionCount": 0
++  },
++  "changedFiles": [
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/CONTINUATION_CHANGES.patch",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": null,
++      "finalSha256": null,
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/REPORT.md",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "473a4b0808cf3328fb38fbd190d5754e9e57dea7",
++      "finalSha256": "ce88c9e9b9af223177e3360bd3218b877ae60cb3fa172c6020c6d7d5dd8eaa70",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/build_manifest.py",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "8e2d2a9d59fc673d4a9e6571bc986acc40277e38",
++      "finalSha256": "4c5428c6929399443f43d66edda4cb42ab650ac6f790dfb0ad574850b18f8689",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/check_pr_intersections.py",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "4729ba9fd208da160aef21809b1038a7cc9a1bfe",
++      "finalSha256": "d5bc1f7775a80f7adb723147ddde08ca5013f7a524ecd89de19cd69edeebf958",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/manifest.json",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": null,
++      "finalSha256": null,
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/capability-map.json",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "cd6f000ef302ca3fe6a6c62a628b0b5386083470",
++      "finalSha256": "e6ec28f95c652a539b7af8e56224dac0b6638b12d0f61d89bd69fe26e0fb7b10",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/npm-package-metadata.json",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "ac6b9460b691b40633c07420b47c119640cdd123",
++      "finalSha256": "6a05496d55e25af31f40d0c8944e1043e7fa70787f8ddd9599177312cbaf69ed",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/open-pr-file-map.json",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "adff150289f871a8adf01188674947e894aa1206",
++      "finalSha256": "493d3d51322c15dbdb1d63c2c60ac726e2cdef62fa7c104aa5d3339ce7b69e29",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/package-metadata.json",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "2d6706c8b04c0910b4cb6fa4bd9f11a4b14f04b9",
++      "finalSha256": "7f9805e8de0e38112b193ce718757dd6c9d4ceb1a1dac4a43b8bc4f064291802",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/pr-intersections.json",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "63f2fda511b6392fda914e121487e418e383c745",
++      "finalSha256": "9cfa5080bb722b7f24536797e2543ca25990cd1cdbfc2694958063aeea3fa93f",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/provenance.json",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "17d0ff10bbba9c05a14227f96fe9ce8e65a88a5f",
++      "finalSha256": "c981209d98e91071d175f5116e83eab52780024f484fc4b574b4f4b2d91cac42",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/runtime-receipts.json",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "b361e5b847411255a40ab5495036d31b275da509",
++      "finalSha256": "980e048349bcedcc8b600c6dac1f11e1a3ae146090b0bea7e6b2d09c14c208eb",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/toolchain-metadata.json",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "9537a857833958d5450678302c429e5a8961676b",
++      "finalSha256": "e6b2158f12dc6d072c917b03c802584f35b16c5fbbd29a6ab285692c5ea31a7e",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/cffi_smoke.py",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "b670495c4d352af5b9b14fe142accc427e11a4f4",
++      "finalSha256": "bc992ac5fbabbb5e458dcb26e956b52a73827b0c793fe1a6d74feeec9dec4440",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/djvu_smoke.mjs",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "4abe0d84defe1aafd4eb994e2dc876e8b44202be",
++      "finalSha256": "3424315da257fa6284b24909eaf99f5107bfcd4439c6c6fd2336ce8a19695393",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/djvu_text_smoke.mjs",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "8c609e57ecf863b151e2c8f878e650771fe358b0",
++      "finalSha256": "dc13c519a7d8e8c32132a1de39eb13bcee6eba1a19642e16274d1521e852bd95",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/documents_smoke.py",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "11b1121a8ea6eccd45fb070a9b9e2b28221f186f",
++      "finalSha256": "b1962815f31ea2e6a0e26084d70a71e749357508fc00ce11e3a4eceb07d664e2",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/dotnet_smoke.py",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "a633698dec78fdd92b12ddefd50a057a1995fbfb",
++      "finalSha256": "3a12102fcb93ac06f58dc27598fc1e10ab4d4583fa28b66bac5875a5e1567206",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/go_main.go",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "ee132421657623f3b7e261271526a8c3051a92e1",
++      "finalSha256": "d3feaf8d5ef951b0606ea9e30f05d4a105a60dc776a5b144011b3fff898e6c5d",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/make_java_class.py",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "fbe90b7f6d95f4fab9625b3b06d03b4771d8ada4",
++      "finalSha256": "3b47212ba6a8d79714707beace368de897571f3bcb193821626bad6669b97efa",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/requirements-w13-cont.txt",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "5163c00458a633270e87b23a681d2f9073d136d3",
++      "finalSha256": "500dafc9081d0c9bc46295842e354fd0a5fdf485b0135a8c3942350a0bfe1581",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/run_all.sh",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "83de115e0ff1b8b1f5abe4b7caf299e68cd58da7",
++      "finalSha256": "400b0eb79f5a3fa6a5900e85d0d73f0c428e7b3d8d57c34bc84837e07f428d8d",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/rust_hello.rs",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "28cb5c4f4274f4a390e03fc79e83455341e25591",
++      "finalSha256": "1beffd7a046d8d5edd6dfae7e0deb93c1c2da510a7e33120b30521b8338f45b8",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/w13_cext.c",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "ff8262161aba96aebeba1ec473f1af7dc9b44cb6",
++      "finalSha256": "bf91ac1bd8eb04cc129c955c40d76039ebf50dc426dc8ff61407596b7d51d4f2",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_adapter_info.mjs",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "7831bb3fb9b0726103d134bc67962dd45d8163f2",
++      "finalSha256": "b2b7afb096d70fa7e9c78c8931d899167a22ea9c05a4816b2f2e89b8e8a00745",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_compute.mjs",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "82ecc5537347529b0b2eb8ddbd2fc2434a23556f",
++      "finalSha256": "f0209fe523f7865d04e44cdab69533e1128b5c00e588ff2ed72ca4f2969bb1bb",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_texture.mjs",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "4376819cde7c429f76bae44d5ba9cb72b4c2e8f1",
++      "finalSha256": "6d13a5cd5932cc64b8f2eb8a2e47c7494e92b45fde46f274eeb16f13bf17d56b",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/zig_c_smoke.c",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "f84dfdc2b9960adb93e7c12846c963bbf6170c0e",
++      "finalSha256": "c8884c3992f47ee4d753d7d02ae922f058fd339a6b2590f4c5672542f775df86",
++      "openPrIntersections": []
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/continuation/verify_receipts.py",
++      "action": "added",
++      "sourceGitBlobSha": null,
++      "sourceSha256": null,
++      "finalGitBlobSha": "c76e19bd9432e30146d9545d20a22fd92e4515d3",
++      "finalSha256": "fc392ccd554315ab47e27bcec8530473480e329e0543b36c7302bd117450cc49",
++      "openPrIntersections": []
++    }
++  ],
++  "changedFileCount": 29,
++  "scripts": [
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/cffi_smoke.py",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/djvu_smoke.mjs",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/djvu_text_smoke.mjs",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/documents_smoke.py",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/dotnet_smoke.py",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/go_main.go",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/make_java_class.py",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/requirements-w13-cont.txt",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/run_all.sh",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/rust_hello.rs",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/w13_cext.c",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_adapter_info.mjs",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_compute.mjs",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_texture.mjs",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/zig_c_smoke.c"
++  ],
++  "scriptCount": 15,
++  "receipts": [
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/capability-map.json",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/npm-package-metadata.json",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/open-pr-file-map.json",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/package-metadata.json",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/pr-intersections.json",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/provenance.json",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/runtime-receipts.json",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/toolchain-metadata.json"
++  ],
++  "receiptCount": 8,
++  "validationCommands": [
++    "python3 verification/arena-w13-capability-discovery-2026-12-13/continuation/check_pr_intersections.py",
++    "python3 verification/arena-w13-capability-discovery-2026-12-13/continuation/build_manifest.py",
++    "python3 verification/arena-w13-capability-discovery-2026-12-13/continuation/verify_receipts.py",
++    "python3 verification/arena-w13-capability-discovery-2026-12-13/check_links.py",
++    "git diff --check 0efb1d3d126837c02f0d351f8d0d4d986bc3edfd -- verification/arena-w13-capability-discovery-2026-12-13/continuation ':(exclude)verification/arena-w13-capability-discovery-2026-12-13/continuation/CONTINUATION_CHANGES.patch'",
++    "git apply --check verification/arena-w13-capability-discovery-2026-12-13/continuation/CONTINUATION_CHANGES.patch   # from clean worktree at 0efb1d3d126837c02f0d351f8d0d4d986bc3edfd",
++    "git ls-remote origin main arena/c13e3c10-auditrepo"
++  ],
++  "policy": {
++    "approvedHosts": [
++      "github.com",
++      "codeload.github.com",
++      "api.github.com",
++      "registry.npmjs.org",
++      "pypi.org",
++      "files.pythonhosted.org"
++    ],
++    "noAptSudo": true,
++    "noSystemInstall": true,
++    "noTlsBypass": true,
++    "noUnsafeBrowserFlag": true,
++    "noNewActionsRun": true,
++    "noSecretsPublished": true,
++    "noNewPullRequest": true,
++    "isolatedPrefixes": [
++      "/tmp/arena-w13-cont",
++      "/tmp/arena-w13-runtime",
++      "/tmp/arena-w13-smoke"
++    ],
++    "ignoreScripts": true,
++    "sha256BeforeInstall": true
++  },
++  "finalLimitations": [
++    "General Arena readiness remains PARTIAL; dated receipts are not platform guarantees.",
++    "WebKit point 05 stays PARTIAL and point 08 stays PENDING.",
++    "Software SwiftShader Vulkan is not hardware GPU or browser WebGPU.",
++    "No scanned OCR, DjVu encoding, .NET host, Java compiler, LibreOffice or Poppler CLI was established.",
++    "No new PR; CORE, Operating Model, validator, workflows and historical W13 evidence were not edited."
++  ]
++}
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/capability-map.json b/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/capability-map.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..cd6f000ef302ca3fe6a6c62a628b0b5386083470
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/capability-map.json
+@@ -0,0 +1,460 @@
++{
++  "schemaVersion": "2026-12-13-w13-cont-capability-map-1",
++  "generatedAt": "2026-12-14T12:25:28Z",
++  "purpose": "Additive continuation capability map; historical W13 capability-map.json is unchanged.",
++  "statusVocabulary": [
++    "VERIFIED",
++    "VERIFIED_SESSION_SPECIFIC",
++    "PARTIAL",
++    "BLOCKED",
++    "NOT_TESTED",
++    "UNSAFE"
++  ],
++  "markers": {
++    "applicability": "NOT_REQUIRED",
++    "externalGate": "PENDING",
++    "failedAttempt": "NOT_REPRODUCIBLE"
++  },
++  "statusCounts": {
++    "VERIFIED": 0,
++    "VERIFIED_SESSION_SPECIFIC": 13,
++    "PARTIAL": 3,
++    "BLOCKED": 5,
++    "NOT_TESTED": 3,
++    "UNSAFE": 0
++  },
++  "capabilityCount": 24,
++  "capabilities": [
++    {
++      "id": "cpython-c-extension-source-headers",
++      "domain": "native",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "source": "codeload.github.com/python/cpython tag v3.11.2",
++      "version": "3.11.2",
++      "command": "./configure --without-ensurepip; gcc -fPIC -shared -I Include -I . w13_cext.c",
++      "result": "pyconfig.h generated; w13_cext.cpython-311-x86_64-linux-gnu.so imported; add(2,3)=5",
++      "limits": "Source tree and .so are session artifacts; no make/install/system headers; other CPython ABI versions not tested.",
++      "reproducibility": "scripts/w13_cext.c + run_all.sh",
++      "recoveryCost": "26,682,459-byte source tarball + configure + gcc",
++      "dependencies": [
++        "gcc 12.2.0",
++        "CPython 3.11.2 runtime",
++        "codeload.github.com"
++      ],
++      "alternativeRoute": "system python3-dev headers (not installed)",
++      "application": "Build CPython C extensions from approved source when Python.h is missing."
++    },
++    {
++      "id": "cffi-abi-call",
++      "domain": "native",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "source": "PyPI cffi wheel",
++      "version": "2.1.1",
++      "command": "ffi.cdef(\"int abs(int);\"); ffi.dlopen(None).abs(-42)",
++      "result": "42",
++      "limits": "ABI mode only; no out-of-line compilation; libc symbol assumed.",
++      "reproducibility": "scripts/cffi_smoke.py",
++      "recoveryCost": "217,807-byte wheel",
++      "dependencies": [
++        "cffi 2.1.1",
++        "pycparser 3.12"
++      ],
++      "alternativeRoute": "ctypes",
++      "application": "Call C symbols without system headers."
++    },
++    {
++      "id": "zig-cc-c-compile",
++      "domain": "native",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "source": "PyPI ziglang wheel already restored by W11+",
++      "version": "0.17.1",
++      "command": "zig cc zig_c_smoke.c -o zig_c_smoke",
++      "result": "zig-cc-ok",
++      "limits": "Additive smoke of an existing W11+ artifact; not a new Go/Rust replacement.",
++      "reproducibility": "scripts/zig_c_smoke.c + run_all.sh",
++      "recoveryCost": "reuse existing wheel",
++      "dependencies": [
++        "ziglang 0.17.1"
++      ],
++      "alternativeRoute": "gcc",
++      "application": "Portable C/C++ compilation in isolated prefix."
++    },
++    {
++      "id": "webgpu-node-dawn-vulkan-swiftshader-compute",
++      "domain": "graphics",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "source": "npm webgpu tarball + W13 Chromium SwiftShader Vulkan ICD",
++      "version": "0.6.2",
++      "command": "create([\"backend=vulkan\"]); WGSL compute 2+3; buffer readback",
++      "result": "computeResult=5; adapter google/swiftshader/SwiftShader driver 5.0.0",
++      "limits": "Software Vulkan only; no hardware GPU, no browser navigator.gpu, no canvas/video integration; session-specific LD_LIBRARY_PATH/VK_ICD_FILENAMES.",
++      "reproducibility": "scripts/webgpu_compute.mjs + scripts/webgpu_adapter_info.mjs + run_all.sh",
++      "recoveryCost": "51,264,151-byte npm tarball; ignore-scripts install; W13 browser libs",
++      "dependencies": [
++        "Node 22.22.3",
++        "webgpu 0.6.2",
++        "libvulkan.so.1 + libvk_swiftshader.so from W13 session"
++      ],
++      "alternativeRoute": "browser WebGPU (absent)",
++      "application": "Offline GPU-style compute smoke in Node."
++    },
++    {
++      "id": "webgpu-node-dawn-texture-readback",
++      "domain": "graphics",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "source": "npm webgpu tarball + W13 Chromium SwiftShader Vulkan ICD",
++      "version": "0.6.2",
++      "command": "storage texture write; copyTextureToBuffer; mapAsync",
++      "result": "[64,128,191,255] as expected for vec4(0.25,0.5,0.75,1.0)",
++      "limits": "Same software-only/session-specific boundary as compute case.",
++      "reproducibility": "scripts/webgpu_texture.mjs",
++      "recoveryCost": "reuse installed webgpu",
++      "dependencies": [
++        "same as compute case"
++      ],
++      "alternativeRoute": "none tested",
++      "application": "Texture readback verification without a real GPU."
++    },
++    {
++      "id": "webgpu-node-dawn-default-without-vulkan-env",
++      "domain": "graphics",
++      "status": "BLOCKED",
++      "source": "npm webgpu tarball, clean environment",
++      "version": "0.6.2",
++      "command": "node scripts/webgpu_compute.mjs with LD_LIBRARY_PATH/VK_* unset",
++      "result": "requestAdapter returned null; warning libvulkan.so.1 missing",
++      "limits": "Not a general WebGPU failure: adding session Vulkan ICD resolves it.",
++      "reproducibility": "run_all.sh default-without-env case",
++      "recoveryCost": "none",
++      "dependencies": [],
++      "alternativeRoute": "explicit backend=vulkan with SwiftShader env",
++      "application": "Documents why environment variables are part of the receipt."
++    },
++    {
++      "id": "webgpu-node-dawn-null-backend",
++      "domain": "graphics",
++      "status": "PARTIAL",
++      "source": "npm webgpu tarball",
++      "version": "0.6.2",
++      "command": "W13_BACKEND=null node scripts/webgpu_compute.mjs",
++      "result": "adapter exists but compute returned 585498525 instead of 5",
++      "limits": "NOT_REPRODUCIBLE as a compute result; null backend is not a valid substitute.",
++      "reproducibility": "scripts/webgpu_compute.mjs",
++      "recoveryCost": "reuse installed webgpu",
++      "dependencies": [],
++      "alternativeRoute": "backend=vulkan",
++      "application": "Negative control for backend selection."
++    },
++    {
++      "id": "djvu-wasm-render",
++      "domain": "documents",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "source": "npm djvu-rs tarball + GitHub raw fixture",
++      "version": "0.46.0",
++      "command": "WasmDocument.from_bytes; page(0).render(100)",
++      "result": "boy.djvu: 1 page, 192x256 RGBA, 196,608 bytes; SIMD128 variant; 22,926/49,152 non-white pixels",
++      "limits": "No DjVu encoding/editing/export; fixture from external GitHub repo; PNG encoded via Pillow from W11+ prefix.",
++      "reproducibility": "scripts/djvu_smoke.mjs + run_all.sh",
++      "recoveryCost": "491,186-byte npm tarball + 4,803-byte fixture",
++      "dependencies": [
++        "Node 22",
++        "djvu-rs 0.46.0",
++        "Pillow 11.3.0"
++      ],
++      "alternativeRoute": "native DjVu tools (not approved/available)",
++      "application": "Render DjVu pages in WASM."
++    },
++    {
++      "id": "djvu-wasm-text-layer",
++      "domain": "documents",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "source": "npm djvu-rs tarball + GitHub raw fixture",
++      "version": "0.46.0",
++      "command": "page.text(); page.text_zones_json(100)",
++      "result": "DjVu3Spec_bundled.djvu: 71 pages, text length 3,015, zones JSON 21,920 bytes; boy/czech/history have no text layer",
++      "limits": "Only files that already contain TXTz/TXTa layers; no OCR performed.",
++      "reproducibility": "scripts/djvu_text_smoke.mjs",
++      "recoveryCost": "reuse installed djvu-rs + 489,402-byte fixture",
++      "dependencies": [
++        "djvu-rs 0.46.0"
++      ],
++      "alternativeRoute": "external OCR engine (absent)",
++      "application": "Extract existing DjVu text and word/line zones."
++    },
++    {
++      "id": "djvu-wasm-ocr",
++      "domain": "documents",
++      "status": "NOT_TESTED",
++      "source": "djvu-rs README/API surface",
++      "version": "0.46.0",
++      "command": "not run",
++      "result": "No OCR API in the JS/WASM package",
++      "limits": "Package is reading/rendering/text-layer only; Python/Rust/CLI are separate.",
++      "reproducibility": "n/a",
++      "recoveryCost": "n/a",
++      "dependencies": [],
++      "alternativeRoute": "tesseract/OCR engine (absent)",
++      "application": "Do not claim scanned DjVu OCR."
++    },
++    {
++      "id": "pdf-vector-table-extraction",
++      "domain": "documents",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "source": "PyPI pdfplumber + reportlab-generated vector PDF",
++      "version": "0.11.11",
++      "command": "pdfplumber.page.extract_tables()",
++      "result": "exact 3x3 table [['Item','Qty','Total'],['Widget','2','10'],['Gadget','3','15']]",
++      "limits": "Vector PDF with drawn grid; not arbitrary scanned/complex tables; generated PDF bytes include a creation timestamp.",
++      "reproducibility": "scripts/documents_smoke.py",
++      "recoveryCost": "60,456-byte pdfplumber wheel + transitive wheels",
++      "dependencies": [
++        "pdfplumber 0.11.11",
++        "pdfminer.six 20260107",
++        "Pillow 13.0.0",
++        "reportlab"
++      ],
++      "alternativeRoute": "Camelot/Tabula (not tested)",
++      "application": "Extract tables from locally generated vector PDFs."
++    },
++    {
++      "id": "pdfium-render",
++      "domain": "documents",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "source": "PyPI pypdfium2 transitive wheel",
++      "version": "5.15.2",
++      "command": "PdfDocument(...)[0].render(scale=1).to_pil()",
++      "result": "612x792 PNG, 12,379 bytes, sha256 59bbc317…",
++      "limits": "Rendering only; no Poppler CLI, no text extraction claim from PDFium.",
++      "reproducibility": "scripts/documents_smoke.py",
++      "recoveryCost": "4,020,833-byte wheel",
++      "dependencies": [
++        "pypdfium2 5.15.2",
++        "Pillow 13.0.0"
++      ],
++      "alternativeRoute": "pdftoppm (absent)",
++      "application": "Render PDF pages without system Poppler."
++    },
++    {
++      "id": "pandoc-portable-html-md-docx",
++      "domain": "documents",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "source": "PyPI pypandoc-binary wheel",
++      "version": "1.17 / pandoc 3.9",
++      "command": "convert_text HTML→Markdown and Markdown→DOCX",
++      "result": "# W13 Pandoc …; DOCX 10,463 bytes with word/document.xml text",
++      "limits": "Portable pandoc binary is 162,198,888 bytes; PDF engine and arbitrary Office/LibreOffice conversion not covered.",
++      "reproducibility": "scripts/documents_smoke.py",
++      "recoveryCost": "34,460,960-byte wheel",
++      "dependencies": [
++        "pypandoc-binary 1.17"
++      ],
++      "alternativeRoute": "pandoc-wasm npm package (not tested)",
++      "application": "Portable document conversion from approved PyPI wheel."
++    },
++    {
++      "id": "pandoc-pdf-engine",
++      "domain": "documents",
++      "status": "BLOCKED",
++      "source": "PyPI pypandoc-binary wheel",
++      "version": "1.17 / pandoc 3.9",
++      "command": "convert_text Markdown→PDF",
++      "result": "exit code 47: pdflatex not found",
++      "limits": "No apt/sudo/system install; tinytex not approved; no other --pdf-engine tested.",
++      "reproducibility": "scripts/documents_smoke.py",
++      "recoveryCost": "n/a",
++      "dependencies": [],
++      "alternativeRoute": "HTML→PDF via browser (W13 PARTIAL)",
++      "application": "Boundary for Pandoc PDF output."
++    },
++    {
++      "id": "scanned-pdf-ocr",
++      "domain": "documents",
++      "status": "NOT_TESTED",
++      "source": "environment PATH probe",
++      "version": "n/a",
++      "command": "type -P tesseract",
++      "result": "tesseract absent",
++      "limits": "No arbitrary scan OCR attempted; W13 arbitrary scan OCR remains NOT_TESTED.",
++      "reproducibility": "run_all.sh",
++      "recoveryCost": "n/a",
++      "dependencies": [],
++      "alternativeRoute": "cloud OCR connector (off)",
++      "application": "Preserve honest OCR boundary."
++    },
++    {
++      "id": "jdk4py-runtime",
++      "domain": "toolchain",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "source": "PyPI jdk4py manylinux wheel",
++      "version": "25.0.5.1",
++      "command": "java -version; java -cp WORK/java W13",
++      "result": "OpenJDK 25.0.5.1; minimal Java 8 class printed w13-java-ok",
++      "limits": "Wheel is a JRE subset: no javac/jshell/jdk.compiler; minimal class generated by scripts/make_java_class.py.",
++      "reproducibility": "scripts/make_java_class.py + run_all.sh",
++      "recoveryCost": "35,695,265-byte wheel",
++      "dependencies": [
++        "jdk4py 25.0.5.1"
++      ],
++      "alternativeRoute": "install-jdk downloads from non-approved hosts",
++      "application": "Run precompiled JVM bytecode in isolated prefix."
++    },
++    {
++      "id": "jdk4py-compiler",
++      "domain": "toolchain",
++      "status": "BLOCKED",
++      "source": "PyPI jdk4py wheel contents",
++      "version": "25.0.5.1",
++      "command": "java W13.java; jrunscript -e",
++      "result": "Module jdk.compiler not in boot Layer; no js script engine; javac/jshell absent",
++      "limits": "No compiler module in wheel; source-file mode cannot work.",
++      "reproducibility": "run_all.sh",
++      "recoveryCost": "n/a",
++      "dependencies": [],
++      "alternativeRoute": "precompiled .class files or another approved JDK wheel (not found)",
++      "application": "Boundary for Java compilation."
++    },
++    {
++      "id": "go-bin-toolchain",
++      "domain": "toolchain",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "source": "PyPI go-bin manylinux wheel",
++      "version": "1.27.5",
++      "command": "go version; go build -o hello w13; GOOS=js GOARCH=wasm go build",
++      "result": "go1.27.5 linux/amd64; hello printed w13-go-ok; hello.wasm 2,505,841 bytes",
++      "limits": "Isolated GOROOT/GOPATH/GOCACHE; no module proxy use; no system install.",
++      "reproducibility": "scripts/go_main.go + run_all.sh",
++      "recoveryCost": "74,750,185-byte wheel",
++      "dependencies": [
++        "go-bin 1.27.5"
++      ],
++      "alternativeRoute": "ziglang is not a Go compiler",
++      "application": "Portable Go compilation from approved PyPI wheel."
++    },
++    {
++      "id": "rustc-bin-toolchain",
++      "domain": "toolchain",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "source": "PyPI rustc-bin + driver + llvm wheels",
++      "version": "1.100.1",
++      "command": "rustc -C linker=gcc -C link-self-contained=no hello.rs",
++      "result": "rustc 1.100.1; hello printed w13-rust-ok",
++      "limits": "Wheel lacks self-contained linker; system gcc 12.2.0 used as external linker. No Cargo project/network dependency build.",
++      "reproducibility": "scripts/rust_hello.rs + run_all.sh",
++      "recoveryCost": "67,556,249 + 60,863,734 + 63,277,553-byte wheels",
++      "dependencies": [
++        "rustc-bin 1.100.1",
++        "rustc-bin-driver",
++        "rustc-bin-llvm",
++        "gcc"
++      ],
++      "alternativeRoute": "rustup default stable downloads from static.rust-lang.org (not approved)",
++      "application": "Portable Rust compilation from approved PyPI wheels."
++    },
++    {
++      "id": "rustup-manager-only",
++      "domain": "toolchain",
++      "status": "PARTIAL",
++      "source": "PyPI rustup wheel",
++      "version": "1.29.3",
++      "command": "rustup --version; rustup toolchain list",
++      "result": "rustup 1.29.3; no installed toolchains; rustc shim reports no default",
++      "limits": "Toolchain download host static.rust-lang.org is outside the approved host list; not attempted.",
++      "reproducibility": "run_all.sh",
++      "recoveryCost": "8,029,137-byte wheel",
++      "dependencies": [
++        "rustup 1.29.3"
++      ],
++      "alternativeRoute": "rustc-bin wheels (verified)",
++      "application": "Distinguish toolchain manager from compiler."
++    },
++    {
++      "id": "dotnet-bindings",
++      "domain": "toolchain",
++      "status": "PARTIAL",
++      "source": "PyPI pythonnet + clr-loader wheels",
++      "version": "3.2.1 / 0.3.1",
++      "command": "pythonnet.load(\"coreclr\")",
++      "result": "RuntimeError: Failed to create a .NET runtime (coreclr) using the parameters {}",
++      "limits": "Bindings installable; no CoreCLR host in wheel or PATH.",
++      "reproducibility": "scripts/dotnet_smoke.py",
++      "recoveryCost": "222,572 + 55,730-byte wheels",
++      "dependencies": [
++        "pythonnet 3.2.1",
++        "clr-loader 0.3.1",
++        "cffi 2.1.1"
++      ],
++      "alternativeRoute": "Mono/.NET runtime from non-approved host (not attempted)",
++      "application": "Boundary for Python↔.NET interop."
++    },
++    {
++      "id": "dotnet-runtime-host",
++      "domain": "toolchain",
++      "status": "BLOCKED",
++      "source": "PyPI name probe + PATH",
++      "version": "n/a",
++      "command": "type -P dotnet; PyPI probes for dotnet-runtime/dotnet-sdk/coreclr",
++      "result": "no dotnet executable; candidate runtime wheels 404",
++      "limits": "No approved PyPI wheel containing a CoreCLR host was found among probed names; not an exhaustive registry search.",
++      "reproducibility": "results/toolchain-metadata.json",
++      "recoveryCost": "n/a",
++      "dependencies": [],
++      "alternativeRoute": "not established",
++      "application": "Keep .NET execution blocked, not silently NOT_TESTED."
++    },
++    {
++      "id": "libreoffice-poppler-cli",
++      "domain": "documents",
++      "status": "BLOCKED",
++      "source": "PATH probe",
++      "version": "n/a",
++      "command": "type -P libreoffice soffice pdftoppm pdftotext",
++      "result": "all absent",
++      "limits": "No apt/sudo/system install; W13 blocked host/egress policy unchanged.",
++      "reproducibility": "run_all.sh",
++      "recoveryCost": "n/a",
++      "dependencies": [],
++      "alternativeRoute": "pypdfium2/pdfplumber wheels (verified)",
++      "application": "Preserve document-tool boundary."
++    },
++    {
++      "id": "wasmer-cp311-abi",
++      "domain": "runtime",
++      "status": "NOT_TESTED",
++      "source": "PyPI wasmer metadata",
++      "version": "1.1.0",
++      "command": "not run",
++      "result": "observed wheels are cp310 and older; no cp311 wheel observed",
++      "limits": "W13 uses wasmtime instead; ABI compatibility was not assumed.",
++      "reproducibility": "results/package-metadata.json",
++      "recoveryCost": "n/a",
++      "dependencies": [],
++      "alternativeRoute": "wasmtime (W13 verified)",
++      "application": "Avoid false-positive WASM runtime claim."
++    }
++  ],
++  "preservedW13States": {
++    "generalReadiness": "PARTIAL",
++    "webkitPoint05": "PARTIAL",
++    "webkitPoint08": "PENDING",
++    "projectAcceptance": "NOT_REQUIRED"
++  },
++  "notReproducibleAttempts": [
++    {
++      "id": "webgpu-node-dawn-null-backend",
++      "reason": "compute result 585498525 != expected 5"
++    }
++  ],
++  "externalGates": [
++    {
++      "id": "webkit-point08",
++      "state": "PENDING",
++      "owner": "independent second agent / integrator"
++    }
++  ],
++  "finalLimitations": [
++    "All positive results are dated session facts, not platform guarantees.",
++    "Software Vulkan/SwiftShader is not a hardware GPU or browser WebGPU.",
++    "No new PR, no CORE/Operating Model/validator/workflow edit, no new Actions run.",
++    "Google Drive is connected but off; it was not used."
++  ]
++}
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/npm-package-metadata.json b/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/npm-package-metadata.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..ac6b9460b691b40633c07420b47c119640cdd123
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/npm-package-metadata.json
+@@ -0,0 +1,350 @@
++{
++  "schemaVersion": "2026-12-13-w13-cont-npm-metadata-1",
++  "allowedHost": "registry.npmjs.org",
++  "method": "read-only package metadata",
++  "packages": {
++    "native-dawn": {
++      "latest": "0.1.7",
++      "description": "Prebuilt Dawn WebGPU for Node.js and native code: shared library, C headers, and Node-API bindings",
++      "repository": {
++        "url": "git+https://github.com/monteslu/native-dawn.git",
++        "type": "git"
++      },
++      "dist": {
++        "tarball": "https://registry.npmjs.org/native-dawn/-/native-dawn-0.1.7.tgz",
++        "unpackedSize": 125550,
++        "shasum": "0f76cd238655a253a4f8d3785b22c37a2b4ce5d0"
++      },
++      "dependencies": [
++        "tar",
++        "@webgpu/types"
++      ],
++      "optionalDependencies": [],
++      "scripts": [
++        "test",
++        "build",
++        "test:c",
++        "install",
++        "test:types",
++        "test:window",
++        "test:android",
++        "test:package",
++        "test:win-host",
++        "package:binary"
++      ],
++      "os": null,
++      "cpu": null
++    },
++    "webgpu": {
++      "latest": "0.6.2",
++      "description": "WebGPU for node",
++      "repository": {
++        "url": "git+https://github.com/dawn-gpu/node-webgpu.git",
++        "type": "git"
++      },
++      "dist": {
++        "tarball": "https://registry.npmjs.org/webgpu/-/webgpu-0.6.2.tgz",
++        "unpackedSize": 137491009,
++        "shasum": "906627c2827af2b108763aa98043f762402655a0"
++      },
++      "dependencies": [
++        "debug",
++        "@webgpu/types"
++      ],
++      "optionalDependencies": [],
++      "scripts": [
++        "cts",
++        "test",
++        "build",
++        "update",
++        "compile",
++        "postinstall",
++        "check-tool-versions"
++      ],
++      "os": null,
++      "cpu": null
++    },
++    "@kmamal/gpu": {
++      "latest": "0.2.1",
++      "description": "WebGPU for Node.js via Google Dawn",
++      "repository": {
++        "url": "git+ssh://git@github.com/kmamal/gpu.git",
++        "type": "git"
++      },
++      "dist": {
++        "tarball": "https://registry.npmjs.org/@kmamal/gpu/-/gpu-0.2.1.tgz",
++        "unpackedSize": 143516,
++        "shasum": "7f7e785cc29f5bba44bbd07652267e96d13cde7b"
++      },
++      "dependencies": [
++        "tar"
++      ],
++      "optionalDependencies": [],
++      "scripts": [
++        "make",
++        "build",
++        "clean",
++        "install",
++        "release",
++        "configure",
++        "download-dawn",
++        "upload-release",
++        "download-release",
++        "download-depot-tools"
++      ],
++      "os": null,
++      "cpu": null
++    },
++    "bun-webgpu": {
++      "latest": "0.1.7",
++      "description": "Native WebGPU implementation for Bun runtime",
++      "repository": {
++        "type": "git",
++        "url": "git+https://github.com/kommander/bun-webgpu.git"
++      },
++      "dist": {
++        "tarball": "https://registry.npmjs.org/bun-webgpu/-/bun-webgpu-0.1.7.tgz",
++        "unpackedSize": 430374,
++        "shasum": "9c15b4d6f33b2f5bbf8d42f4c36ba0d5ed4aa084"
++      },
++      "dependencies": [
++        "@webgpu/types"
++      ],
++      "optionalDependencies": [
++        "bun-webgpu-darwin-x64",
++        "bun-webgpu-darwin-arm64",
++        "bun-webgpu-linux-x64",
++        "bun-webgpu-win32-x64"
++      ],
++      "scripts": [],
++      "os": null,
++      "cpu": null
++    },
++    "vgpu": {
++      "latest": "0.6.0",
++      "description": "Public VGPU API entrypoint scaffold for browser, Node, mock, scene, and client typing surfaces.",
++      "repository": {
++        "url": "git+https://github.com/vercel-labs/vgpu.git",
++        "type": "git",
++        "directory": "packages/vgpu-api"
++      },
++      "dist": {
++        "tarball": "https://registry.npmjs.org/vgpu/-/vgpu-0.6.0.tgz",
++        "unpackedSize": 8949900,
++        "shasum": "319f1d0995b55d1b670b27eb6f08a2a47b97d7c5"
++      },
++      "dependencies": [
++        "zod",
++        "pngjs",
++        "@vgpu/core",
++        "@vgpu/wgsl",
++        "pixelmatch",
++        "wgpu-matrix",
++        "@webgpu/types",
++        "@vgpu/wgsl-std",
++        "@vgpu/adapter-mock",
++        "@vgpu/adapter-node",
++        "@modelcontextprotocol/server"
++      ],
++      "optionalDependencies": [],
++      "scripts": [
++        "test",
++        "build"
++      ],
++      "os": null,
++      "cpu": null
++    },
++    "@vgpu/adapter-node": {
++      "latest": "0.6.0",
++      "description": "Node.js GPU adapter for vgpu, using Dawn-based WebGPU bindings.",
++      "repository": {
++        "url": "git+https://github.com/vercel-labs/vgpu.git",
++        "type": "git",
++        "directory": "packages/adapter-node"
++      },
++      "dist": {
++        "tarball": "https://registry.npmjs.org/@vgpu/adapter-node/-/adapter-node-0.6.0.tgz",
++        "unpackedSize": 114129,
++        "shasum": "2bc4ab130e7b3d518d108c982494175d408ba01f"
++      },
++      "dependencies": [
++        "webgpu",
++        "@vgpu/core"
++      ],
++      "optionalDependencies": [],
++      "scripts": [
++        "build",
++        "postinstall"
++      ],
++      "os": null,
++      "cpu": null
++    },
++    "djvu-rs": {
++      "latest": "0.46.0",
++      "description": "Open and render DjVu files in the browser or Node: pure-Rust WebAssembly, lazy HTTP Range loading, text layer, TypeScript types. MIT, no GPL.",
++      "repository": {
++        "url": "git+https://github.com/matyushkin/djvu-rs.git",
++        "type": "git"
++      },
++      "dist": {
++        "tarball": "https://registry.npmjs.org/djvu-rs/-/djvu-rs-0.46.0.tgz",
++        "unpackedSize": 1400370,
++        "shasum": "ca66253f62ba4e820e01ef2735119c198be521db"
++      },
++      "dependencies": [],
++      "optionalDependencies": [],
++      "scripts": [],
++      "os": null,
++      "cpu": null
++    },
++    "@embedpdf/pdfium": {
++      "latest": "2.15.1",
++      "description": "PDFium WebAssembly for the web platform. This package provides a powerful JavaScript interface to PDFium, enabling high-quality PDF rendering and manipulation directly in web applications.",
++      "repository": {
++        "url": "git+https://github.com/embedpdf/embed-pdf-viewer.git",
++        "type": "git",
++        "directory": "packages/pdfium"
++      },
++      "dist": {
++        "tarball": "https://registry.npmjs.org/@embedpdf/pdfium/-/pdfium-2.15.1.tgz",
++        "unpackedSize": 7554316,
++        "shasum": "ab110afd5d46ffd13ac5816bb78405d89df8854c"
++      },
++      "dependencies": [],
++      "optionalDependencies": [],
++      "scripts": [
++        "lint",
++        "wasm",
++        "build",
++        "clean",
++        "prewasm",
++        "lint:fix",
++        "wasm:dev",
++        "build:all",
++        "wasm:copy",
++        "wasm:build",
++        "build:watch"
++      ],
++      "os": null,
++      "cpu": null
++    },
++    "unpdf": {
++      "latest": "3.1.0",
++      "description": "PDF extraction and rendering across all JavaScript runtimes",
++      "repository": {
++        "url": "git+https://github.com/unjs/unpdf.git",
++        "type": "git"
++      },
++      "dist": {
++        "tarball": "https://registry.npmjs.org/unpdf/-/unpdf-3.1.0.tgz",
++        "unpackedSize": 2542804,
++        "shasum": "d5bfbb867560688211abb439036ab0bbc518d1e6"
++      },
++      "dependencies": [],
++      "optionalDependencies": [],
++      "scripts": [
++        "dev",
++        "lint",
++        "test",
++        "build",
++        "format",
++        "release",
++        "lint:fix",
++        "test:attw",
++        "test:types",
++        "build:pdfjs",
++        "format:check",
++        "test:types:dist"
++      ],
++      "os": null,
++      "cpu": null
++    },
++    "pandoc-wasm": {
++      "latest": "1.2.0",
++      "description": "Pandoc WASM binary wrapper for use in browsers and Node.js.",
++      "repository": {
++        "url": "git+https://github.com/pandoc/pandoc-wasm.git",
++        "type": "git"
++      },
++      "dist": {
++        "tarball": "https://registry.npmjs.org/pandoc-wasm/-/pandoc-wasm-1.2.0.tgz",
++        "unpackedSize": 62557913,
++        "shasum": "46871f3a0ae076da1a9b20940b93a0cfdfb251fa"
++      },
++      "dependencies": [
++        "@bjorn3/browser_wasi_shim"
++      ],
++      "optionalDependencies": [],
++      "scripts": [
++        "test",
++        "prepare",
++        "setup-demo"
++      ],
++      "os": null,
++      "cpu": null
++    },
++    "golang": {
++      "latest": "0.1.5-stable",
++      "description": "GoLang Bridge for Node.js",
++      "repository": {
++        "type": "git",
++        "url": "git+https://github.com/DakshMiglani/node-golang.git"
++      },
++      "dist": {
++        "tarball": "https://registry.npmjs.org/golang/-/golang-0.1.5-stable.tgz",
++        "unpackedSize": null,
++        "shasum": "74f34269dce049e5faa096bb6235c1f440d20d22"
++      },
++      "dependencies": [
++        "hasbin",
++        "shelljs",
++        "write"
++      ],
++      "optionalDependencies": [],
++      "scripts": [
++        "test"
++      ],
++      "os": null,
++      "cpu": null
++    },
++    "dotnet-2.0.0": {
++      "latest": "1.4.4",
++      "description": "Platform agnostic installation of .NET Core runtime 2.0.0",
++      "repository": {
++        "type": "git",
++        "url": "git+https://github.com/fearthecowboy/dotnet.git"
++      },
++      "dist": {
++        "tarball": "https://registry.npmjs.org/dotnet-2.0.0/-/dotnet-2.0.0-1.4.4.tgz",
++        "unpackedSize": null,
++        "shasum": "917a9d8f68542ac82187a8c23a7dd3325639749c"
++      },
++      "dependencies": [],
++      "optionalDependencies": [],
++      "scripts": [
++        "postinstall"
++      ],
++      "os": null,
++      "cpu": null
++    },
++    "@seanhogg/builderforce-webcontainers-dotnet": {
++      "latest": "2026.11.70",
++      "description": "The .NET runtime bundle (Mono browser-wasm, SDK 11.0.101) for @seanhogg/builderforce-webcontainers@2026.11.70: serve this directory and pass its URL as `dotnet.bundleUrl`.",
++      "repository": {
++        "url": "git+https://github.com/SeanHogg/builderforce-webcontainers.git",
++        "type": "git",
++        "directory": "packages/browser/dotnet-host"
++      },
++      "dist": {
++        "tarball": "https://registry.npmjs.org/@seanhogg/builderforce-webcontainers-dotnet/-/builderforce-webcontainers-dotnet-2026.11.70.tgz",
++        "unpackedSize": 150880017,
++        "shasum": "1155a741de81bc173bd4346c9883c328d2eacb04"
++      },
++      "dependencies": [],
++      "optionalDependencies": [],
++      "scripts": [],
++      "os": null,
++      "cpu": null
++    }
++  }
++}
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/open-pr-file-map.json b/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/open-pr-file-map.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..adff150289f871a8adf01188674947e894aa1206
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/open-pr-file-map.json
+@@ -0,0 +1,209 @@
++{
++  "schemaVersion": "2026-12-13-w13-cont-open-pr-file-map-1",
++  "generatedAt": "2026-12-14T12:35:58Z",
++  "repository": "FedorMilovanov/AuditRepo",
++  "method": "gh api read-only; no checkout, merge, write or secret publication",
++  "openPrCount": 20,
++  "pulls": [
++    {
++      "number": 761,
++      "title": "Arena: proportionate Preview guidance without extra infrastructure",
++      "headRef": "docs/arena-preview-guidance",
++      "baseRef": "main",
++      "headSha": "e279d2166a0271e450dff65024ae8d2e79774d71",
++      "baseSha": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
++      "fileCount": 3,
++      "intersectionFiles": []
++    },
++    {
++      "number": 759,
++      "title": "GB Atlas · Авраам W15 — выпуск W13, досье и проверка совместимости с MAX ATLAS",
++      "headRef": "astro/gb-atlas-avraam-w04",
++      "baseRef": "main",
++      "headSha": "32005e310b2079ff372100c889a41a1e9b750af2",
++      "baseSha": "497399850485cb87dfb753c8cec58dc2c4e30dcd",
++      "fileCount": 116,
++      "intersectionFiles": []
++    },
++    {
++      "number": 758,
++      "title": "docs(arena): introduce PROTOTYPE LOOP ORIGINAL as universal product development mode",
++      "headRef": "lane/prototype-loop-original-20261212",
++      "baseRef": "main",
++      "headSha": "6cf886cde7703e372b35bceb195d17c084a1e48d",
++      "baseSha": "497399850485cb87dfb753c8cec58dc2c4e30dcd",
++      "fileCount": 2,
++      "intersectionFiles": []
++    },
++    {
++      "number": 757,
++      "title": "ce1a1eed: G09 Visual Loop addendum 4 — W453 fix head 63c03fcd re-verification (continuation of merged #748)",
++      "headRef": "arena/ce1a1eed-auditrepo",
++      "baseRef": "main",
++      "headSha": "de34b627eb3f77569da967220b169607b4acccfe",
++      "baseSha": "dc496f472b6abaa078c5e81f746da8b65f01e35d",
++      "fileCount": 10,
++      "intersectionFiles": []
++    },
++    {
++      "number": 747,
++      "title": "policy(audit): make matrix reconciliation optional and non-blocking",
++      "headRef": "lane/audit-notebook-advisory-20261210",
++      "baseRef": "main",
++      "headSha": "4c97b9c952a139ddf0e5431704f90dbf80114668",
++      "baseSha": "67a266629750e47f91b460b22588abec05c5b845",
++      "fileCount": 7,
++      "intersectionFiles": []
++    },
++    {
++      "number": 746,
++      "title": "docs(gb): reverify GENEALOGY and MAPS source evidence",
++      "headRef": "arena/0f6c1b22-auditrepo",
++      "baseRef": "main",
++      "headSha": "d2b38136ac56876b9467ada85961ba45ec55910b",
++      "baseSha": "ea9e81591571990ec983c6172a77035d8cc9dde6",
++      "fileCount": 1,
++      "intersectionFiles": []
++    },
++    {
++      "number": 745,
++      "title": "research(g09): add reproducible Dagre vs d3-dag comparison",
++      "headRef": "arena/b9a71559-auditrepo",
++      "baseRef": "main",
++      "headSha": "df8279cebd787569ce8a2c8a3c9bc43906c81482",
++      "baseSha": "ea9e81591571990ec983c6172a77035d8cc9dde6",
++      "fileCount": 33,
++      "intersectionFiles": []
++    },
++    {
++      "number": 744,
++      "title": "docs(research): deliver biblical atlas architecture notes",
++      "headRef": "arena/25e30f8e-auditrepo",
++      "baseRef": "main",
++      "headSha": "1837bbe3c0eca2883c501c7aafed1309af0bf55e",
++      "baseSha": "67a266629750e47f91b460b22588abec05c5b845",
++      "fileCount": 7,
++      "intersectionFiles": []
++    },
++    {
++      "number": 741,
++      "title": "G09 research package: coordinator-claim verification (15/15 MATCH), archive-blocker narrowing, gold candidates (VT API morph, mating-unit layout)",
++      "headRef": "arena/08a46aa2-auditrepo",
++      "baseRef": "main",
++      "headSha": "6a8cb81400b67cfe3313b38e785e387a2694afcd",
++      "baseSha": "67a266629750e47f91b460b22588abec05c5b845",
++      "fileCount": 54,
++      "intersectionFiles": []
++    },
++    {
++      "number": 739,
++      "title": "incoming(arena-8533aa13): GB atlas waves 1–7 — archaeology, chronology reverify, G09 data map, gold, anchored-expansion lab (H1–H7)",
++      "headRef": "arena/8533aa13-auditrepo",
++      "baseRef": "main",
++      "headSha": "2b37ef7bfe55cefdd4ccc372d9548e54caaf1347",
++      "baseSha": "2055b6bcf824547896bff55b2b16b699d9b92793",
++      "fileCount": 95,
++      "intersectionFiles": []
++    },
++    {
++      "number": 738,
++      "title": "docs(gb): atlas wave 1 — REF04/06/09, July geometry archaeology, W45 landed proof, gold research",
++      "headRef": "arena/bf3d809e-auditrepo",
++      "baseRef": "main",
++      "headSha": "87036cfd096ab9b25082f074660b8b8e8af524c2",
++      "baseSha": "2055b6bcf824547896bff55b2b16b699d9b92793",
++      "fileCount": 64,
++      "intersectionFiles": []
++    },
++    {
++      "number": 737,
++      "title": "docs(gb): REF06/09 data-bridge verification and July L0/L1 geometry classification",
++      "headRef": "arena/084415e4-auditrepo",
++      "baseRef": "main",
++      "headSha": "4044e0d7cee9fc1458ae1dcd8491aacf99eafcb2",
++      "baseSha": "2055b6bcf824547896bff55b2b16b699d9b92793",
++      "fileCount": 52,
++      "intersectionFiles": []
++    },
++    {
++      "number": 736,
++      "title": "audit(gb): G09 genealogy atlas — layout model is the root, not the renderer",
++      "headRef": "arena/0d90a7bb-auditrepo",
++      "baseRef": "main",
++      "headSha": "c62a4f0ee1c37287e6b7d27fcd1e507689903198",
++      "baseSha": "ea9e81591571990ec983c6172a77035d8cc9dde6",
++      "fileCount": 102,
++      "intersectionFiles": []
++    },
++    {
++      "number": 734,
++      "title": "docs(gb): Spatial Atlas QUALITY FIRST — engine research and reuse plan",
++      "headRef": "docs/gb-spatial-atlas-quality-first-20261210",
++      "baseRef": "main",
++      "headSha": "e1dcb5a049436613a570997362c42b69cef984be",
++      "baseSha": "2055b6bcf824547896bff55b2b16b699d9b92793",
++      "fileCount": 1,
++      "intersectionFiles": []
++    },
++    {
++      "number": 613,
++      "title": "audit(gb-is-my-strength): wave 8 intake (slot 8)",
++      "headRef": "arena/d27f8683-auditrepo",
++      "baseRef": "main",
++      "headSha": "cc345a85e44f4c2aedfb48743333e5554ac506a9",
++      "baseSha": "bf26b8fe6a30f54a4badd6e8cf8cb2d8878c6b2d",
++      "fileCount": 18,
++      "intersectionFiles": []
++    },
++    {
++      "number": 608,
++      "title": "audit(gb-is-my-strength): Факел-8 — источники и поверхности (2026-12-01)",
++      "headRef": "arena/731624f9-auditrepo",
++      "baseRef": "main",
++      "headSha": "b0e09962dada180a2416d974a1cc6cd0844949cd",
++      "baseSha": "f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8",
++      "fileCount": 12,
++      "intersectionFiles": []
++    },
++    {
++      "number": 545,
++      "title": "prototype(gb): Premium 3D Library V5 — source, cabinet, levels, real-browser evidence",
++      "headRef": "lane/gb-premium-3d-library-lab-20261108",
++      "baseRef": "main",
++      "headSha": "bcd6d6277a2a4893e1a5e9b971b692d4ff3685e4",
++      "baseSha": "ae3669bf7a9b87af06e999c0bb3ef5009c400d43",
++      "fileCount": 276,
++      "intersectionFiles": []
++    },
++    {
++      "number": 544,
++      "title": "docs(audit): distinguish development department from audit work queue",
++      "headRef": "lane/development-department-index-20261108",
++      "baseRef": "main",
++      "headSha": "603dd7b7dcd5182a66a0f4cb3522aa2cc7be8e87",
++      "baseSha": "e6ca4eadfaf993fae54ab7c48c8297f2e7b4193a",
++      "fileCount": 74,
++      "intersectionFiles": []
++    },
++    {
++      "number": 543,
++      "title": "prototype(horeb): Moses from Nile to Horeb + 42-dossier archive (Draft)",
++      "headRef": "lane/horeb-3d-lab-20261108",
++      "baseRef": "main",
++      "headSha": "7f7f684334a1fe6e2a7f27e126105c74c2ea1291",
++      "baseSha": "794015c2a353705f0b2abd36bc41b16416c0b419",
++      "fileCount": 403,
++      "intersectionFiles": []
++    },
++    {
++      "number": 538,
++      "title": "prototype(gb): preserve Arena Names of God A/B original workspaces",
++      "headRef": "lane/imena-boga-arena-reference-20261107",
++      "baseRef": "main",
++      "headSha": "78f3c256b30a293e20bb3f582a25a7931d057254",
++      "baseSha": "cb20f87c38e79ca1d21e33cfef50013a6d87500a",
++      "fileCount": 181,
++      "intersectionFiles": []
++    }
++  ]
++}
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/package-metadata.json b/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/package-metadata.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..2d6706c8b04c0910b4cb6fa4bd9f11a4b14f04b9
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/package-metadata.json
+@@ -0,0 +1,625 @@
++{
++  "schemaVersion": "2026-12-13-w13-cont-package-metadata-1",
++  "allowedHosts": [
++    "pypi.org",
++    "registry.npmjs.org"
++  ],
++  "method": "read-only registry JSON/search metadata; no install and no secret publication",
++  "pypi": {
++    "pdfplumber": {
++      "exists": true,
++      "version": "0.11.11",
++      "summary": "Plumb a PDF for detailed information about each char, rectangle, and line.",
++      "releaseFiles": 2,
++      "wheels": [
++        {
++          "filename": "pdfplumber-0.11.11-py3-none-any.whl",
++          "size": 60456,
++          "url": "https://files.pythonhosted.org/packages/25/27/0b40cb094fe566445fef76ff5c458b63031baf17c246b40b116d472ce2ac/pdfplumber-0.11.11-py3-none-any.whl"
++        }
++      ]
++    },
++    "cffi": {
++      "exists": true,
++      "version": "2.1.1",
++      "summary": "Foreign Function Interface for Python calling C code.",
++      "releaseFiles": 100,
++      "wheels": [
++        {
++          "filename": "cffi-2.1.1-cp310-cp310-macosx_10_15_x86_64.whl",
++          "size": 183779,
++          "url": "https://files.pythonhosted.org/packages/b6/d2/2cde336b375f55c76ca670f0be3978cc048e31e24f3b4d7ce8473150a388/cffi-2.1.1-cp310-cp310-macosx_10_15_x86_64.whl"
++        },
++        {
++          "filename": "cffi-2.1.1-cp310-cp310-macosx_11_0_arm64.whl",
++          "size": 184178,
++          "url": "https://files.pythonhosted.org/packages/94/1a/4b2f7c92293ba05cbd4a9a1b28faaf0326272d9488e6354657571c48a7aa/cffi-2.1.1-cp310-cp310-macosx_11_0_arm64.whl"
++        },
++        {
++          "filename": "cffi-2.1.1-cp310-cp310-manylinux1_i686.manylinux2014_i686.manylinux_2_17_i686.manylinux_2_5_i686.whl",
++          "size": 211037,
++          "url": "https://files.pythonhosted.org/packages/17/0b/ba385d8ccedf926c3cd06e8e2f327027da5afe5f0eb30f1f7bc43ac55125/cffi-2.1.1-cp310-cp310-manylinux1_i686.manylinux2014_i686.manylinux_2_17_i686.manylinux_2_5_i686.whl"
++        }
++      ]
++    },
++    "jdk4py": {
++      "exists": true,
++      "version": "25.0.5.1",
++      "summary": "A JDK shipped in a Python package",
++      "releaseFiles": 5,
++      "wheels": [
++        {
++          "filename": "jdk4py-25.0.5.1-py3-none-macosx_11_0_arm64.whl",
++          "size": 30002896,
++          "url": "https://files.pythonhosted.org/packages/e1/d4/d997fc7a5d82878016d6fedae66e4cd9a7013f195ff92625ad719656c73d/jdk4py-25.0.5.1-py3-none-macosx_11_0_arm64.whl"
++        },
++        {
++          "filename": "jdk4py-25.0.5.1-py3-none-macosx_11_0_x86_64.whl",
++          "size": 31359441,
++          "url": "https://files.pythonhosted.org/packages/b5/c1/0188ec35a603662272274da2644b3601c1c9aa5c266e18c5bccbdd25bf4f/jdk4py-25.0.5.1-py3-none-macosx_11_0_x86_64.whl"
++        },
++        {
++          "filename": "jdk4py-25.0.5.1-py3-none-manylinux_2_17_aarch64.whl",
++          "size": 34746808,
++          "url": "https://files.pythonhosted.org/packages/21/63/b62fcdbc1a186330c45beb60ba0db4ec827a387eb850b0c42b90503938f9/jdk4py-25.0.5.1-py3-none-manylinux_2_17_aarch64.whl"
++        }
++      ]
++    },
++    "install-jdk": {
++      "exists": true,
++      "version": "1.1.0",
++      "summary": "install-jdk allows you to easily install latest Java OpenJDK version. Supports OpenJDK builds from Adoptium (previously AdoptOpenJDK), Corretto, and Zulu. Simplify your Java development with the latest OpenJDK builds.",
++      "releaseFiles": 2,
++      "wheels": [
++        {
++          "filename": "install_jdk-1.1.0-py3-none-any.whl",
++          "size": 15648,
++          "url": "https://files.pythonhosted.org/packages/7e/5e/af84054b0ff9f9fbe49a7079d46ba8b4ee7ab6192a0310d4bd2c91254626/install_jdk-1.1.0-py3-none-any.whl"
++        }
++      ]
++    },
++    "wasmer": {
++      "exists": true,
++      "version": "1.1.0",
++      "summary": "Python extension to run WebAssembly binaries",
++      "releaseFiles": 14,
++      "wheels": [
++        {
++          "filename": "wasmer-1.1.0-cp310-cp310-macosx_10_7_x86_64.whl",
++          "size": 1465236,
++          "url": "https://files.pythonhosted.org/packages/cf/0a/9e5efd92e5cf24d5c08030b4f76dcdf10cbc55c639bbf4df8aeb0c76d448/wasmer-1.1.0-cp310-cp310-macosx_10_7_x86_64.whl"
++        },
++        {
++          "filename": "wasmer-1.1.0-cp310-cp310-manylinux_2_24_x86_64.whl",
++          "size": 1603286,
++          "url": "https://files.pythonhosted.org/packages/a7/79/3f53cf611cbdd04a9b9997bf3ad18e5602350f90d404c162fbf3112684f2/wasmer-1.1.0-cp310-cp310-manylinux_2_24_x86_64.whl"
++        },
++        {
++          "filename": "wasmer-1.1.0-cp310-none-win_amd64.whl",
++          "size": 1435852,
++          "url": "https://files.pythonhosted.org/packages/24/70/ca7bf7a3f85d8de745eca73e40bc83cf86bb52ea494b33721fc0572889ab/wasmer-1.1.0-cp310-none-win_amd64.whl"
++        }
++      ]
++    },
++    "wasmer-compiler-cranelift": {
++      "exists": true,
++      "version": "1.1.0",
++      "summary": "The Cranelift compiler for the `wasmer` package (to compile WebAssembly module)",
++      "releaseFiles": 14,
++      "wheels": [
++        {
++          "filename": "wasmer_compiler_cranelift-1.1.0-cp310-cp310-macosx_10_7_x86_64.whl",
++          "size": 1731266,
++          "url": "https://files.pythonhosted.org/packages/c5/cf/e0ac8ec0dde10716668819eb894edddd15cece14fcb4c26ee82ed3d1f65e/wasmer_compiler_cranelift-1.1.0-cp310-cp310-macosx_10_7_x86_64.whl"
++        },
++        {
++          "filename": "wasmer_compiler_cranelift-1.1.0-cp310-cp310-manylinux_2_24_x86_64.whl",
++          "size": 1854396,
++          "url": "https://files.pythonhosted.org/packages/74/9b/1cb2c909ef82f464afed1cd799cfcae95063fc3233c5140819e4b4ceee54/wasmer_compiler_cranelift-1.1.0-cp310-cp310-manylinux_2_24_x86_64.whl"
++        },
++        {
++          "filename": "wasmer_compiler_cranelift-1.1.0-cp310-none-win_amd64.whl",
++          "size": 1705776,
++          "url": "https://files.pythonhosted.org/packages/a1/46/bf489a62c2f919ffcfce4b92c9d07e0257b14a1afd4fb122a7b64632c8ec/wasmer_compiler_cranelift-1.1.0-cp310-none-win_amd64.whl"
++        }
++      ]
++    },
++    "wasmtime": {
++      "exists": true,
++      "version": "51.0.0",
++      "summary": "A WebAssembly runtime powered by Wasmtime",
++      "releaseFiles": 12,
++      "wheels": [
++        {
++          "filename": "wasmtime-51.0.0-py3-none-android_26_arm64_v8a.whl",
++          "size": 8632679,
++          "url": "https://files.pythonhosted.org/packages/95/89/093b8f94d2e200a8b3aea966400e8daf5bf1ee3fbd0841b67d479aa73f5a/wasmtime-51.0.0-py3-none-android_26_arm64_v8a.whl"
++        },
++        {
++          "filename": "wasmtime-51.0.0-py3-none-android_26_x86_64.whl",
++          "size": 9511041,
++          "url": "https://files.pythonhosted.org/packages/e4/3e/ece54166dcccd74b164dbe6d9ee4352a01fea9125d04d8e5df5fb079e58c/wasmtime-51.0.0-py3-none-android_26_x86_64.whl"
++        },
++        {
++          "filename": "wasmtime-51.0.0-py3-none-any.whl",
++          "size": 8013550,
++          "url": "https://files.pythonhosted.org/packages/63/bc/fefac470bfd8cc3aaf11626ac7b7a34833a7962003de19c6987395b50ac4/wasmtime-51.0.0-py3-none-any.whl"
++        }
++      ]
++    },
++    "go": {
++      "exists": true,
++      "version": "1.2.1",
++      "summary": "Quick directory changing (super-cd)",
++      "releaseFiles": 1,
++      "wheels": []
++    },
++    "golang": {
++      "exists": true,
++      "version": "0.0.3",
++      "summary": "golang",
++      "releaseFiles": 2,
++      "wheels": [
++        {
++          "filename": "golang-0.0.3-py3-none-any.whl",
++          "size": 2119,
++          "url": "https://files.pythonhosted.org/packages/50/c5/2d927b3d3e8de62389160f3922b6e00a08a7886221e793c5ffe5e1459d04/golang-0.0.3-py3-none-any.whl"
++        }
++      ]
++    },
++    "rust": {
++      "exists": true,
++      "version": "1.3.1",
++      "summary": "Unit step transformation of Ribo-Seq data",
++      "releaseFiles": 2,
++      "wheels": [
++        {
++          "filename": "RUST-1.3.1-py3-none-any.whl",
++          "size": 49756,
++          "url": "https://files.pythonhosted.org/packages/65/13/b181e49a7a718d55819fc39c5c015c36217a2a0aec9dd667c5d9ef891834/RUST-1.3.1-py3-none-any.whl"
++        }
++      ]
++    },
++    "rustc": {
++      "exists": false,
++      "error": "HTTP Error 404: Not Found"
++    },
++    "rustup": {
++      "exists": true,
++      "version": "1.29.3",
++      "summary": null,
++      "releaseFiles": 17,
++      "wheels": [
++        {
++          "filename": "rustup-1.29.3-py3-none-linux_armv6l.whl",
++          "size": 7031837,
++          "url": "https://files.pythonhosted.org/packages/c3/6d/6d7725ad63c23203f0810e292a7699a5a0d660a978aa15314d38790c8be1/rustup-1.29.3-py3-none-linux_armv6l.whl"
++        },
++        {
++          "filename": "rustup-1.29.3-py3-none-macosx_10_12_x86_64.whl",
++          "size": 5204347,
++          "url": "https://files.pythonhosted.org/packages/fd/ab/1059faa9a8919c431def4249c4dde2c610735a3fe063f231c776deb9dbb9/rustup-1.29.3-py3-none-macosx_10_12_x86_64.whl"
++        },
++        {
++          "filename": "rustup-1.29.3-py3-none-macosx_11_0_arm64.whl",
++          "size": 4830822,
++          "url": "https://files.pythonhosted.org/packages/c9/b0/847bb211e7d2e23b4bdb7fd5486325e1c4c15bb14c648668800722dc39fd/rustup-1.29.3-py3-none-macosx_11_0_arm64.whl"
++        }
++      ]
++    },
++    "dotnet": {
++      "exists": true,
++      "version": "1.5.1",
++      "summary": "Python Interoperability with the Microsoft .NET Framework",
++      "releaseFiles": 2,
++      "wheels": [
++        {
++          "filename": "dotnet-1.5.1-cp310-cp310-win_amd64.whl",
++          "size": 595372,
++          "url": "https://files.pythonhosted.org/packages/d2/13/4864e79cb5f932a4bd66fe7910b4ba063770e690acd0c73276cbe8f11e92/dotnet-1.5.1-cp310-cp310-win_amd64.whl"
++        },
++        {
++          "filename": "dotnet-1.5.1-cp312-cp312-win_amd64.whl",
++          "size": 595827,
++          "url": "https://files.pythonhosted.org/packages/cd/e2/64a5d0ef0f47b383f23afe0b2692592d71ee5651003a203b151c316a85ca/dotnet-1.5.1-cp312-cp312-win_amd64.whl"
++        }
++      ]
++    },
++    "pythonnet": {
++      "exists": true,
++      "version": "3.2.1",
++      "summary": ".NET and Mono integration for Python",
++      "releaseFiles": 2,
++      "wheels": [
++        {
++          "filename": "pythonnet-3.2.1-cp311.cp312.cp313.cp314.cp315-none-any.whl",
++          "size": 222572,
++          "url": "https://files.pythonhosted.org/packages/d8/dc/c96a542079a69d3d091e91808fc8aaf9a0d5e2f8e73a63560e4379134bb6/pythonnet-3.2.1-cp311.cp312.cp313.cp314.cp315-none-any.whl"
++        }
++      ]
++    },
++    "clr-loader": {
++      "exists": true,
++      "version": "0.3.1",
++      "summary": "Generic pure Python loader for .NET runtimes",
++      "releaseFiles": 2,
++      "wheels": [
++        {
++          "filename": "clr_loader-0.3.1-py3-none-any.whl",
++          "size": 55730,
++          "url": "https://files.pythonhosted.org/packages/5e/da/ec1a6e36624000b6df0dd61183c42342ee5814c073315e802cadaad04d2f/clr_loader-0.3.1-py3-none-any.whl"
++        }
++      ]
++    },
++    "python-headers": {
++      "exists": false,
++      "error": "HTTP Error 404: Not Found"
++    },
++    "cpython-source": {
++      "exists": false,
++      "error": "HTTP Error 404: Not Found"
++    },
++    "pymupdf": {
++      "exists": true,
++      "version": "2.2",
++      "summary": "A high performance Python library for data extraction, analysis, conversion & manipulation of PDF (and other) documents.",
++      "releaseFiles": 5,
++      "wheels": [
++        {
++          "filename": "pymupdf-2.2-cp311-abi3-macosx_11_0_arm64.whl",
++          "size": 67211491,
++          "url": "https://files.pythonhosted.org/packages/76/cc/8aca7071a36351c04ebe171b967093ba802a0d871450bc6aba3674d90f49/pymupdf-2.2-cp311-abi3-macosx_11_0_arm64.whl"
++        },
++        {
++          "filename": "pymupdf-2.2-cp311-abi3-manylinux_2_28_aarch64.whl",
++          "size": 68342865,
++          "url": "https://files.pythonhosted.org/packages/dd/a8/6ee12083cda64555f0af211bce9627530791d3d5564d4861cda107824d61/pymupdf-2.2-cp311-abi3-manylinux_2_28_aarch64.whl"
++        },
++        {
++          "filename": "pymupdf-2.2-cp311-abi3-manylinux_2_28_x86_64.whl",
++          "size": 69017977,
++          "url": "https://files.pythonhosted.org/packages/6e/08/86eee736b37e75bea39286205eb2a8e1c5defad63de7ec86bb6cd8b02a86/pymupdf-2.2-cp311-abi3-manylinux_2_28_x86_64.whl"
++        }
++      ]
++    },
++    "pypandoc-binary": {
++      "exists": true,
++      "version": "1.17",
++      "summary": "Thin wrapper for pandoc.",
++      "releaseFiles": 7,
++      "wheels": [
++        {
++          "filename": "pypandoc_binary-1.17-py3-none-macosx_10_9_x86_64.whl",
++          "size": 25553945,
++          "url": "https://files.pythonhosted.org/packages/80/85/681a54111f0948821a5cf87ce30a88bb0a3f6848af5112c912abac4a2b77/pypandoc_binary-1.17-py3-none-macosx_10_9_x86_64.whl"
++        },
++        {
++          "filename": "pypandoc_binary-1.17-py3-none-macosx_11_0_arm64.whl",
++          "size": 25553944,
++          "url": "https://files.pythonhosted.org/packages/15/58/8fd107c68522957868c1e785fbea7595608df118e440e424d189668294df/pypandoc_binary-1.17-py3-none-macosx_11_0_arm64.whl"
++        },
++        {
++          "filename": "pypandoc_binary-1.17-py3-none-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
++          "size": 34460960,
++          "url": "https://files.pythonhosted.org/packages/f4/27/ac1078239aae14b94c51975b7f46ad8e099e47d7ae26c175a5486b1c0099/pypandoc_binary-1.17-py3-none-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl"
++        }
++      ]
++    },
++    "djvu": {
++      "exists": false,
++      "error": "HTTP Error 404: Not Found"
++    },
++    "pydjvu": {
++      "exists": false,
++      "error": "HTTP Error 404: Not Found"
++    },
++    "libreoffice": {
++      "exists": false,
++      "error": "HTTP Error 404: Not Found"
++    },
++    "poppler": {
++      "exists": false,
++      "error": "HTTP Error 404: Not Found"
++    },
++    "py-pdf": {
++      "exists": false,
++      "error": "HTTP Error 404: Not Found"
++    }
++  },
++  "npmSearch": {
++    "rust compiler portable": [
++      {
++        "name": "@swc/core",
++        "version": "1.16.30",
++        "description": "Super-fast alternative for babel"
++      },
++      {
++        "name": "xdg-portable",
++        "version": "10.6.0",
++        "description": "Determine XDG Base Directory paths (OS/platform portable)"
++      },
++      {
++        "name": "@pandacss/cli",
++        "version": "2.7.0",
++        "description": "CLI for Panda CSS, powered by the Rust compiler"
++      },
++      {
++        "name": "@temporalio/core-bridge",
++        "version": "1.28.0",
++        "description": "Temporal.io SDK Core<>Node bridge"
++      },
++      {
++        "name": "oxc-transform-react",
++        "version": "0.162.0",
++        "description": "Oxc React Compiler Node API"
++      },
++      {
++        "name": "@astrojs/compiler-rs",
++        "version": "0.6.0",
++        "description": "Astro's compiler, written in Rust with [NAPI-RS](https://napi.rs/) bindings for Node.js."
++      },
++      {
++        "name": "tsc-rs",
++        "version": "0.8.0",
++        "description": "A Rust port of the TypeScript 7 compiler"
++      },
++      {
++        "name": "@pandacss/compiler",
++        "version": "2.7.0",
++        "description": "Native Rust binding for the Panda compiler engine"
++      }
++    ],
++    "go compiler portable": [
++      {
++        "name": "xdg-portable",
++        "version": "10.6.0",
++        "description": "Determine XDG Base Directory paths (OS/platform portable)"
++      },
++      {
++        "name": "kea-typegen",
++        "version": "4.1.0",
++        "description": "Generate type definitions for kea logic"
++      },
++      {
++        "name": "@storybook/addon-webpack5-compiler-swc",
++        "version": "4.0.7",
++        "description": "Adds SWC as a Webpack5 compiler to Storybook"
++      },
++      {
++        "name": "@portabletext/editor",
++        "version": "8.3.0",
++        "description": "Portable Text Editor made in React"
++      },
++      {
++        "name": "@astrojs/compiler",
++        "version": "4.0.0",
++        "description": "Astro’s [Go](https://golang.org/) + WASM compiler."
++      },
++      {
++        "name": "@fastify/ajv-compiler",
++        "version": "5.0.0",
++        "description": "Build and manage the AJV instances for the fastify framework"
++      },
++      {
++        "name": "@intlify/message-compiler",
++        "version": "11.5.0",
++        "description": "@intlify/message-compiler"
++      },
++      {
++        "name": "@astrojs/compiler-binding-linux-x64-gnu",
++        "version": "0.6.0",
++        "description": "Astro Compiler"
++      }
++    ],
++    "java runtime portable": [
++      {
++        "name": "xdg-portable",
++        "version": "10.6.0",
++        "description": "Determine XDG Base Directory paths (OS/platform portable)"
++      },
++      {
++        "name": "simplify-js",
++        "version": "1.2.4",
++        "description": "A high-performance JavaScript 2D/3D polyline simplification library"
++      },
++      {
++        "name": "@portabletext/editor",
++        "version": "8.3.0",
++        "description": "Portable Text Editor made in React"
++      },
++      {
++        "name": "antlr4ts",
++        "version": "0.5.0-alpha.4",
++        "description": "ANTLR 4 runtime for JavaScript written in Typescript"
++      },
++      {
++        "name": "tree-sitter-java",
++        "version": "0.23.5",
++        "description": "Java grammar for tree-sitter"
++      },
++      {
++        "name": "@cspell/dict-java",
++        "version": "5.0.12",
++        "description": "Java dictionary for cspell."
++      },
++      {
++        "name": "java-properties",
++        "version": "1.0.2",
++        "description": "Reads and interpolates Java .properties files"
++      },
++      {
++        "name": "@codemirror/lang-java",
++        "version": "6.0.3",
++        "description": "Java language support for the CodeMirror code editor"
++      }
++    ],
++    "dotnet runtime portable": [
++      {
++        "name": "xdg-portable",
++        "version": "10.6.0",
++        "description": "Determine XDG Base Directory paths (OS/platform portable)"
++      },
++      {
++        "name": "@cspell/dict-dotnet",
++        "version": "5.0.15",
++        "description": ".Net dictionary for cspell."
++      },
++      {
++        "name": "tree-sitter-c-sharp",
++        "version": "0.24.0",
++        "description": "C# grammar for tree-sitter"
++      },
++      {
++        "name": "dotnet-2.0.0",
++        "version": "1.4.4",
++        "description": "Platform agnostic installation of .NET Core runtime 2.0.0"
++      },
++      {
++        "name": "@portabletext/editor",
++        "version": "8.3.0",
++        "description": "Portable Text Editor made in React"
++      },
++      {
++        "name": "bullmq",
++        "version": "6.7.14",
++        "description": "Queue for messages and jobs based on Redis"
++      },
++      {
++        "name": "@seanhogg/builderforce-webcontainers-dotnet",
++        "version": "2026.11.70",
++        "description": "The .NET runtime bundle (Mono browser-wasm, SDK 11.0.101) for @seanhogg/builderforce-webcontainers@2026.11.70: serve this directory and pass its URL as `dotnet."
++      },
++      {
++        "name": "@nx-dotnet/core",
++        "version": "3.0.2",
++        "description": "- Have an existing nx workspace. For creating this, see [nrwl's documentation](https://nx.dev/latest/angular/getting-started/nx-setup). - .NET SDK is installed,"
++      }
++    ],
++    "webgpu dawn node": [
++      {
++        "name": "webgpu",
++        "version": "0.6.2",
++        "description": "WebGPU for node"
++      },
++      {
++        "name": "react-native-webgpu-dawn",
++        "version": "158.1.0",
++        "description": "Dawn (WebGPU) prebuilt binaries and headers, shared by react-native-skia and react-native-webgpu"
++      },
++      {
++        "name": "bun-webgpu",
++        "version": "0.1.7",
++        "description": "Native WebGPU implementation for Bun runtime"
++      },
++      {
++        "name": "react-native-webgpu",
++        "version": "0.28.0",
++        "description": "React Native WebGPU"
++      },
++      {
++        "name": "native-dawn",
++        "version": "0.1.7",
++        "description": "Prebuilt Dawn WebGPU for Node.js and native code: shared library, C headers, and Node-API bindings"
++      },
++      {
++        "name": "@vgpu/adapter-node",
++        "version": "0.6.0",
++        "description": "Node.js GPU adapter for vgpu, using Dawn-based WebGPU bindings."
++      },
++      {
++        "name": "@kmamal/gpu",
++        "version": "0.2.1",
++        "description": "WebGPU for Node.js via Google Dawn"
++      },
++      {
++        "name": "vgpu",
++        "version": "0.6.0",
++        "description": "Public VGPU API entrypoint scaffold for browser, Node, mock, scene, and client typing surfaces."
++      }
++    ],
++    "pdf table extraction": [
++      {
++        "name": "structocr",
++        "version": "1.11.0",
++        "description": "Structured OCR & ID Verification API SDK for Node.js: driver license front+back PDF417 verification, PDF table extraction, image-to-excel, passports, visas, pro"
++      },
++      {
++        "name": "structocr-mcp",
++        "version": "1.0.1",
++        "description": "Official StructOCR MCP server for Claude, Cursor, and AI agents: US/Canada driver license front+back PDF417 verification, PDF table extraction, image-to-excel, "
++      },
++      {
++        "name": "@firecrawl/pdf-inspector",
++        "version": "1.27.2",
++        "description": "Fast PDF classification and text extraction. Detect text-based vs scanned PDFs, extract text by region with quality checks. Native Rust performance via napi-rs."
++      },
++      {
++        "name": "@dreamyoungs/trex",
++        "version": "0.1.0",
++        "description": "Node.js wrapper for TREX PDF table extraction CLI"
++      },
++      {
++        "name": "pdf-lib",
++        "version": "1.17.1",
++        "description": "Create and modify PDF files with JavaScript"
++      },
++      {
++        "name": "unpdf",
++        "version": "3.1.0",
++        "description": "PDF extraction and rendering across all JavaScript runtimes"
++      },
++      {
++        "name": "@syncfusion/ej2-pdf-data-extract",
++        "version": "35.2.17",
++        "description": "This repository provides advanced support for data extraction from PDF documents"
++      },
++      {
++        "name": "@embedpdf/pdfium",
++        "version": "2.15.1",
++        "description": "PDFium WebAssembly for the web platform. This package provides a powerful JavaScript interface to PDFium, enabling high-quality PDF rendering and manipulation d"
++      }
++    ],
++    "djvu wasm": [
++      {
++        "name": "djvu-rs",
++        "version": "0.46.0",
++        "description": "Open and render DjVu files in the browser or Node: pure-Rust WebAssembly, lazy HTTP Range loading, text layer, TypeScript types. MIT, no GPL."
++      },
++      {
++        "name": "xxhash-wasm",
++        "version": "1.1.0",
++        "description": "A WebAssembly implementation of xxHash"
++      },
++      {
++        "name": "@electric-sql/pglite",
++        "version": "0.6.3",
++        "description": "PGlite is a WASM Postgres build packaged into a TypeScript client library that enables you to run Postgres in the browser, Node.js and Bun, with no need to inst"
++      },
++      {
++        "name": "@webassemblyjs/wasm-parser",
++        "version": "1.14.1",
++        "description": "WebAssembly binary format parser"
++      },
++      {
++        "name": "zxing-wasm",
++        "version": "3.1.9",
++        "description": "ZXing-C++ WebAssembly as an ES/CJS module with types"
++      },
++      {
++        "name": "hash-wasm",
++        "version": "4.13.0",
++        "description": "Lightning fast hash functions for browsers and Node.js using hand-tuned WebAssembly binaries (MD4, MD5, SHA-1, SHA-2, SHA-3, Keccak, BLAKE2, BLAKE3, PBKDF2, Arg"
++      },
++      {
++        "name": "brotli-wasm",
++        "version": "3.0.1",
++        "description": "A reliable compressor and decompressor for Brotli, supporting node & browsers via wasm"
++      },
++      {
++        "name": "workerd",
++        "version": "1.20261211.1",
++        "description": "👷 workerd, Cloudflare's JavaScript/Wasm Runtime"
++      }
++    ]
++  }
++}
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/pr-intersections.json b/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/pr-intersections.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..63f2fda511b6392fda914e121487e418e383c745
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/pr-intersections.json
+@@ -0,0 +1,252 @@
++{
++  "schemaVersion": "2026-12-13-w13-cont-pr-intersections-1",
++  "generatedAt": "2026-12-14T12:35:58Z",
++  "repository": "FedorMilovanov/AuditRepo",
++  "baseHead": "0efb1d3d126837c02f0d351f8d0d4d986bc3edfd",
++  "continuationChangedFileCount": 29,
++  "comparableFileCount": 26,
++  "expectedDeliveryFiles": [
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/CONTINUATION_CHANGES.patch",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/REPORT.md",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/build_manifest.py",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/check_pr_intersections.py",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/manifest.json",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/capability-map.json",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/npm-package-metadata.json",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/open-pr-file-map.json",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/package-metadata.json",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/pr-intersections.json",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/provenance.json",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/runtime-receipts.json",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/toolchain-metadata.json",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/cffi_smoke.py",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/djvu_smoke.mjs",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/djvu_text_smoke.mjs",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/documents_smoke.py",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/dotnet_smoke.py",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/go_main.go",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/make_java_class.py",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/requirements-w13-cont.txt",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/run_all.sh",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/rust_hello.rs",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/w13_cext.c",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_adapter_info.mjs",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_compute.mjs",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_texture.mjs",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/zig_c_smoke.c",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/verify_receipts.py"
++  ],
++  "selfReferentialExclusions": [
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/CONTINUATION_CHANGES.patch",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/open-pr-file-map.json",
++    "verification/arena-w13-capability-discovery-2026-12-13/continuation/results/pr-intersections.json"
++  ],
++  "openPrCount": 20,
++  "intersectionCount": 0,
++  "intersectionFiles": [],
++  "method": "file-level open-PR ownership recheck; zero intersections makes hunk comparison unnecessary",
++  "hunkComparisonRequired": false,
++  "ok": true,
++  "pulls": [
++    {
++      "number": 761,
++      "title": "Arena: proportionate Preview guidance without extra infrastructure",
++      "headRef": "docs/arena-preview-guidance",
++      "baseRef": "main",
++      "headSha": "e279d2166a0271e450dff65024ae8d2e79774d71",
++      "baseSha": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
++      "fileCount": 3,
++      "intersectionFiles": []
++    },
++    {
++      "number": 759,
++      "title": "GB Atlas · Авраам W15 — выпуск W13, досье и проверка совместимости с MAX ATLAS",
++      "headRef": "astro/gb-atlas-avraam-w04",
++      "baseRef": "main",
++      "headSha": "32005e310b2079ff372100c889a41a1e9b750af2",
++      "baseSha": "497399850485cb87dfb753c8cec58dc2c4e30dcd",
++      "fileCount": 116,
++      "intersectionFiles": []
++    },
++    {
++      "number": 758,
++      "title": "docs(arena): introduce PROTOTYPE LOOP ORIGINAL as universal product development mode",
++      "headRef": "lane/prototype-loop-original-20261212",
++      "baseRef": "main",
++      "headSha": "6cf886cde7703e372b35bceb195d17c084a1e48d",
++      "baseSha": "497399850485cb87dfb753c8cec58dc2c4e30dcd",
++      "fileCount": 2,
++      "intersectionFiles": []
++    },
++    {
++      "number": 757,
++      "title": "ce1a1eed: G09 Visual Loop addendum 4 — W453 fix head 63c03fcd re-verification (continuation of merged #748)",
++      "headRef": "arena/ce1a1eed-auditrepo",
++      "baseRef": "main",
++      "headSha": "de34b627eb3f77569da967220b169607b4acccfe",
++      "baseSha": "dc496f472b6abaa078c5e81f746da8b65f01e35d",
++      "fileCount": 10,
++      "intersectionFiles": []
++    },
++    {
++      "number": 747,
++      "title": "policy(audit): make matrix reconciliation optional and non-blocking",
++      "headRef": "lane/audit-notebook-advisory-20261210",
++      "baseRef": "main",
++      "headSha": "4c97b9c952a139ddf0e5431704f90dbf80114668",
++      "baseSha": "67a266629750e47f91b460b22588abec05c5b845",
++      "fileCount": 7,
++      "intersectionFiles": []
++    },
++    {
++      "number": 746,
++      "title": "docs(gb): reverify GENEALOGY and MAPS source evidence",
++      "headRef": "arena/0f6c1b22-auditrepo",
++      "baseRef": "main",
++      "headSha": "d2b38136ac56876b9467ada85961ba45ec55910b",
++      "baseSha": "ea9e81591571990ec983c6172a77035d8cc9dde6",
++      "fileCount": 1,
++      "intersectionFiles": []
++    },
++    {
++      "number": 745,
++      "title": "research(g09): add reproducible Dagre vs d3-dag comparison",
++      "headRef": "arena/b9a71559-auditrepo",
++      "baseRef": "main",
++      "headSha": "df8279cebd787569ce8a2c8a3c9bc43906c81482",
++      "baseSha": "ea9e81591571990ec983c6172a77035d8cc9dde6",
++      "fileCount": 33,
++      "intersectionFiles": []
++    },
++    {
++      "number": 744,
++      "title": "docs(research): deliver biblical atlas architecture notes",
++      "headRef": "arena/25e30f8e-auditrepo",
++      "baseRef": "main",
++      "headSha": "1837bbe3c0eca2883c501c7aafed1309af0bf55e",
++      "baseSha": "67a266629750e47f91b460b22588abec05c5b845",
++      "fileCount": 7,
++      "intersectionFiles": []
++    },
++    {
++      "number": 741,
++      "title": "G09 research package: coordinator-claim verification (15/15 MATCH), archive-blocker narrowing, gold candidates (VT API morph, mating-unit layout)",
++      "headRef": "arena/08a46aa2-auditrepo",
++      "baseRef": "main",
++      "headSha": "6a8cb81400b67cfe3313b38e785e387a2694afcd",
++      "baseSha": "67a266629750e47f91b460b22588abec05c5b845",
++      "fileCount": 54,
++      "intersectionFiles": []
++    },
++    {
++      "number": 739,
++      "title": "incoming(arena-8533aa13): GB atlas waves 1–7 — archaeology, chronology reverify, G09 data map, gold, anchored-expansion lab (H1–H7)",
++      "headRef": "arena/8533aa13-auditrepo",
++      "baseRef": "main",
++      "headSha": "2b37ef7bfe55cefdd4ccc372d9548e54caaf1347",
++      "baseSha": "2055b6bcf824547896bff55b2b16b699d9b92793",
++      "fileCount": 95,
++      "intersectionFiles": []
++    },
++    {
++      "number": 738,
++      "title": "docs(gb): atlas wave 1 — REF04/06/09, July geometry archaeology, W45 landed proof, gold research",
++      "headRef": "arena/bf3d809e-auditrepo",
++      "baseRef": "main",
++      "headSha": "87036cfd096ab9b25082f074660b8b8e8af524c2",
++      "baseSha": "2055b6bcf824547896bff55b2b16b699d9b92793",
++      "fileCount": 64,
++      "intersectionFiles": []
++    },
++    {
++      "number": 737,
++      "title": "docs(gb): REF06/09 data-bridge verification and July L0/L1 geometry classification",
++      "headRef": "arena/084415e4-auditrepo",
++      "baseRef": "main",
++      "headSha": "4044e0d7cee9fc1458ae1dcd8491aacf99eafcb2",
++      "baseSha": "2055b6bcf824547896bff55b2b16b699d9b92793",
++      "fileCount": 52,
++      "intersectionFiles": []
++    },
++    {
++      "number": 736,
++      "title": "audit(gb): G09 genealogy atlas — layout model is the root, not the renderer",
++      "headRef": "arena/0d90a7bb-auditrepo",
++      "baseRef": "main",
++      "headSha": "c62a4f0ee1c37287e6b7d27fcd1e507689903198",
++      "baseSha": "ea9e81591571990ec983c6172a77035d8cc9dde6",
++      "fileCount": 102,
++      "intersectionFiles": []
++    },
++    {
++      "number": 734,
++      "title": "docs(gb): Spatial Atlas QUALITY FIRST — engine research and reuse plan",
++      "headRef": "docs/gb-spatial-atlas-quality-first-20261210",
++      "baseRef": "main",
++      "headSha": "e1dcb5a049436613a570997362c42b69cef984be",
++      "baseSha": "2055b6bcf824547896bff55b2b16b699d9b92793",
++      "fileCount": 1,
++      "intersectionFiles": []
++    },
++    {
++      "number": 613,
++      "title": "audit(gb-is-my-strength): wave 8 intake (slot 8)",
++      "headRef": "arena/d27f8683-auditrepo",
++      "baseRef": "main",
++      "headSha": "cc345a85e44f4c2aedfb48743333e5554ac506a9",
++      "baseSha": "bf26b8fe6a30f54a4badd6e8cf8cb2d8878c6b2d",
++      "fileCount": 18,
++      "intersectionFiles": []
++    },
++    {
++      "number": 608,
++      "title": "audit(gb-is-my-strength): Факел-8 — источники и поверхности (2026-12-01)",
++      "headRef": "arena/731624f9-auditrepo",
++      "baseRef": "main",
++      "headSha": "b0e09962dada180a2416d974a1cc6cd0844949cd",
++      "baseSha": "f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8",
++      "fileCount": 12,
++      "intersectionFiles": []
++    },
++    {
++      "number": 545,
++      "title": "prototype(gb): Premium 3D Library V5 — source, cabinet, levels, real-browser evidence",
++      "headRef": "lane/gb-premium-3d-library-lab-20261108",
++      "baseRef": "main",
++      "headSha": "bcd6d6277a2a4893e1a5e9b971b692d4ff3685e4",
++      "baseSha": "ae3669bf7a9b87af06e999c0bb3ef5009c400d43",
++      "fileCount": 276,
++      "intersectionFiles": []
++    },
++    {
++      "number": 544,
++      "title": "docs(audit): distinguish development department from audit work queue",
++      "headRef": "lane/development-department-index-20261108",
++      "baseRef": "main",
++      "headSha": "603dd7b7dcd5182a66a0f4cb3522aa2cc7be8e87",
++      "baseSha": "e6ca4eadfaf993fae54ab7c48c8297f2e7b4193a",
++      "fileCount": 74,
++      "intersectionFiles": []
++    },
++    {
++      "number": 543,
++      "title": "prototype(horeb): Moses from Nile to Horeb + 42-dossier archive (Draft)",
++      "headRef": "lane/horeb-3d-lab-20261108",
++      "baseRef": "main",
++      "headSha": "7f7f684334a1fe6e2a7f27e126105c74c2ea1291",
++      "baseSha": "794015c2a353705f0b2abd36bc41b16416c0b419",
++      "fileCount": 403,
++      "intersectionFiles": []
++    },
++    {
++      "number": 538,
++      "title": "prototype(gb): preserve Arena Names of God A/B original workspaces",
++      "headRef": "lane/imena-boga-arena-reference-20261107",
++      "baseRef": "main",
++      "headSha": "78f3c256b30a293e20bb3f582a25a7931d057254",
++      "baseSha": "cb20f87c38e79ca1d21e33cfef50013a6d87500a",
++      "fileCount": 181,
++      "intersectionFiles": []
++    }
++  ]
++}
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/provenance.json b/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/provenance.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..17d0ff10bbba9c05a14227f96fe9ce8e65a88a5f
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/provenance.json
+@@ -0,0 +1,248 @@
++{
++  "schemaVersion": "2026-12-13-w13-cont-provenance-1",
++  "generatedAt": "2026-12-14T12:27:26Z",
++  "method": "read-only approved-host metadata plus locally computed SHA-256; no binary artifacts committed",
++  "allowedHosts": [
++    "github.com",
++    "codeload.github.com",
++    "api.github.com",
++    "registry.npmjs.org",
++    "pypi.org",
++    "files.pythonhosted.org"
++  ],
++  "sessionArtifactsNotDurable": true,
++  "cpythonSource": {
++    "tag": "v3.11.2",
++    "tagObjectSha": "814da78353ba31d18a450d1a1aa4321cc17b985c",
++    "bytes": 26682459,
++    "sha256": "5ce2b6e8363d3a170e6fc2c5b7ef26f2c2565d4c4183ff092d3d36b7727499e8",
++    "url": "https://codeload.github.com/python/cpython/tar.gz/refs/tags/v3.11.2"
++  },
++  "npmTarballs": [
++    {
++      "name": "djvu-rs",
++      "version": "0.46.0",
++      "bytes": 491186,
++      "sha256": "faf96ec6749760912a09e6b05a106d5e5ab8c71203b229189eb783c5412b5a66",
++      "integrity": "sha512-ngVO2NXNx3h0CDMbC44qW+gDzFMAwRrku9+zmAwObeJmIQUAAkhmpUF6rQwRCdnho4uGr6HHjFmOGGB9EuUrqw==",
++      "unpackedSize": 1400000
++    },
++    {
++      "name": "webgpu",
++      "version": "0.6.2",
++      "bytes": 51264151,
++      "sha256": "77a6be6513b9f7c2e94425620ce603efb38cdc5d0393e1b31a1b0c8479330ffd",
++      "integrity": "sha512-3L4GfmqJLvYUIEWJngEQY+2HQiUlAFkg8+P8NDDj3Xx5hHHIFO/r8JW+ynfqBj7kHN4mbnwO74uB+lrRtLhp4Q==",
++      "unpackedSize": 137500000
++    }
++  ],
++  "npmLockSha256": "8c04b07cf8ed51b0b647b51f73b0de9f0bc444a89381452c0c3316b54c7d9ac7",
++  "installedNativeFiles": {
++    "dawn.node": {
++      "bytes": 21526416,
++      "sha256": "ab18a659f8325e874ea45c80347b64336d7f748601102753d2bc669fdecfd710"
++    },
++    "djvu_simd128_wasm": {
++      "bytes": 582848,
++      "sha256": "ae8a5cfda1a8a79a119bb1993424a3c691254ce57a83b33dff291608cd801cea"
++    },
++    "djvu_scalar_wasm": {
++      "bytes": 573538,
++      "sha256": "9a0b16e66316e36814f1af855c868087f8f66acf0a2d9f664f7d3462eeb00aaf"
++    }
++  },
++  "pypiWheels": [
++    {
++      "filename": "cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
++      "bytes": 217807,
++      "sha256": "34e261f78cb6ceaaa36f42f2613f4380d94d9c759a9c73c769ee6e0247364632",
++      "pypiDigestMatchesLocal": true
++    },
++    {
++      "filename": "charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
++      "bytes": 263382,
++      "sha256": "2a6f937e0b70133d1f826d0a253331b6fe1a4c874808cc12e16f2fb8177042f4",
++      "pypiDigestMatchesLocal": true
++    },
++    {
++      "filename": "clr_loader-0.3.1-py3-none-any.whl",
++      "bytes": 55730,
++      "sha256": "cbad189de20d202a7d621956b0fc38049e13c9bf7ca2923441eff725cd121aa1",
++      "pypiDigestMatchesLocal": true
++    },
++    {
++      "filename": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
++      "bytes": 4922676,
++      "sha256": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54",
++      "pypiDigestMatchesLocal": true
++    },
++    {
++      "filename": "go_bin-1.27.5-py3-none-manylinux_2_17_x86_64.whl",
++      "bytes": 74750185,
++      "sha256": "b721b669d9119916f5fb2700c7c858cbc80b158d241978b6915f59a967f17b44",
++      "pypiDigestMatchesLocal": true
++    },
++    {
++      "filename": "jdk4py-25.0.5.1-py3-none-manylinux_2_17_x86_64.whl",
++      "bytes": 35695265,
++      "sha256": "b989b35d24f704cb40b402a82003d131056bf2b9794c33acb84bf42b5ebffd34",
++      "pypiDigestMatchesLocal": true
++    },
++    {
++      "filename": "pdfminer_six-20260107-py3-none-any.whl",
++      "bytes": 6592252,
++      "sha256": "366585ba97e80dffa8f00cebe303d2f381884d8637af4ce422f1df3ef38111a9",
++      "pypiDigestMatchesLocal": true
++    },
++    {
++      "filename": "pdfplumber-0.11.11-py3-none-any.whl",
++      "bytes": 60456,
++      "sha256": "81fd7c493ac69a0645a68da49320e4e2cace05d99824439accc7b5b3d955f3bc",
++      "pypiDigestMatchesLocal": true
++    },
++    {
++      "filename": "pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
++      "bytes": 7140667,
++      "sha256": "a625df9a2a5597fa5e5266e01aefc82604bb85d291e3547981e863560d75da6c",
++      "pypiDigestMatchesLocal": true
++    },
++    {
++      "filename": "pycparser-3.12-py3-none-any.whl",
++      "bytes": 62600,
++      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
++      "pypiDigestMatchesLocal": true
++    },
++    {
++      "filename": "pypandoc_binary-1.17-py3-none-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
++      "bytes": 34460960,
++      "sha256": "d6b620b21c9374e3e48aabd518492bf0776b148442ee28816f6aaf52da3d4387",
++      "pypiDigestMatchesLocal": true
++    },
++    {
++      "filename": "pypdfium2-5.15.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
++      "bytes": 4020833,
++      "sha256": "dc31aea5b0fb9fefc9b537a65f4113980b2c40798445736a7e6565bc85161e37",
++      "pypiDigestMatchesLocal": true
++    },
++    {
++      "filename": "pythonnet-3.2.1-cp311.cp312.cp313.cp314.cp315-none-any.whl",
++      "bytes": 222572,
++      "sha256": "dd5668b74b0c903d9a24e1ba86f728fc490f8e919d56b3c24bf06739b9ee2b7f",
++      "pypiDigestMatchesLocal": true
++    },
++    {
++      "filename": "rustc_bin-1.100.1-py3-none-manylinux_2_17_x86_64.whl",
++      "bytes": 67556249,
++      "sha256": "02d133713e0e0c82f5c4bf1fc231a61eb3d61d2dfa8f484d94a5c4ef5fd087d8",
++      "pypiDigestMatchesLocal": true
++    },
++    {
++      "filename": "rustc_bin_driver-1.100.1-py3-none-manylinux_2_17_x86_64.whl",
++      "bytes": 60863734,
++      "sha256": "c9d4583739a4b619bd43d829c99652ce19e705116a161375b4961732befbbfd8",
++      "pypiDigestMatchesLocal": true
++    },
++    {
++      "filename": "rustc_bin_llvm-1.100.1-py3-none-manylinux_2_17_x86_64.whl",
++      "bytes": 63277553,
++      "sha256": "31a2a9adef66a5a2db13923f5555a87d33c2aae4753266a3e2365f6c29a3e8ce",
++      "pypiDigestMatchesLocal": true
++    },
++    {
++      "filename": "rustup-1.29.3-py3-none-manylinux_2_17_x86_64.whl",
++      "bytes": 8029137,
++      "sha256": "6bba274b329287ddb4e8e7c6f7ef59a09666815af8563cb2b439f6a6b148002f",
++      "pypiDigestMatchesLocal": true
++    }
++  ],
++  "fixtures": [
++    {
++      "filename": "DjVu3Spec_bundled.djvu",
++      "bytes": 489402,
++      "sha256": "2f5e8995c86902daf2038fa8833b6e0dec63cf5aac69202f6b5cd349f1bc6bbc",
++      "source": "api.github.com/repos/matyushkin/djvu-rs raw contents, ref main"
++    },
++    {
++      "filename": "boy.djvu",
++      "bytes": 4803,
++      "sha256": "8cde44879f3b961d0f3f317500fbfbf8a8f4fd07e030f39b04a0a472e5c17982",
++      "source": "api.github.com/repos/matyushkin/djvu-rs raw contents, ref main"
++    },
++    {
++      "filename": "czech.djvu",
++      "bytes": 1979263,
++      "sha256": "0fa73335ef3651ae3bed23cdebdba766c0716ffc09db23f38fe2a0757c813f00",
++      "source": "api.github.com/repos/matyushkin/djvu-rs raw contents, ref main"
++    },
++    {
++      "filename": "history.djvu",
++      "bytes": 330896,
++      "sha256": "26fd94cd8849636708ed842abf003ec3f7140b2a6faab135a0b131fc9ff2581e",
++      "source": "api.github.com/repos/matyushkin/djvu-rs raw contents, ref main"
++    }
++  ],
++  "outputs": {
++    "djvu_boy_png": {
++      "bytes": 27008,
++      "sha256": "a568b0e71c0e109fc8b64726fe00474ececc80c979e43e542d605a5014d333f7"
++    },
++    "java_W13_class": {
++      "bytes": 402,
++      "sha256": "2d7f2302f0b1137418e4015e15d0cd4c5a517a846799c99885d3373893f6f4fc"
++    },
++    "go_hello": {
++      "bytes": 2346236,
++      "sha256": "f9fe84be31b0ac80f9e66b309f2af4aa3fe3590a351e2f4efdd421fcd6347457"
++    },
++    "go_hello_wasm": {
++      "bytes": 2505841,
++      "sha256": "71b182de2d71351c9c428ab89624ba1abd1ceebb940b2a0bd9bc33ec3c70be9a"
++    },
++    "rust_hello": {
++      "bytes": 4450896,
++      "sha256": "d9688cff87caeb0f301de23e1419879607e4f94d393ca05932d8c81fa0444212"
++    },
++    "zig_c_smoke": {
++      "bytes": 6584,
++      "sha256": "0b43f7177446243224e3cf650469041d8b4998603a971ae08942ebf8591ed2e8"
++    },
++    "pdf_table_latest": {
++      "bytes": 1812,
++      "sha256": "561f9f09debb0e36d2729168f1a4c2aad97715ac8f72b2579ed827a1e9c67528"
++    },
++    "pdf_table_png": {
++      "bytes": 12379,
++      "sha256": "59bbc3171c7587bea372d8349b932e729f0f86fe398cf325f87194d49154f61b"
++    },
++    "pandoc_docx": {
++      "bytes": 10463,
++      "sha256": "5b79b7f35980fe452bba6bf9a7b50404966f6ffb0064d4586247417e1440d33f"
++    },
++    "pandoc_binary": {
++      "bytes": 162198888,
++      "sha256": "decd3dd11a3fe0c16ce56443343ec53adde6fbed6f97d7f56f06b1c424248e7b"
++    },
++    "jdk_java": {
++      "bytes": 16264,
++      "sha256": "119be7dc09c11c805f4face21d268d4b05f807a56d5c6fca1956fc35f6d2c35b"
++    },
++    "go_binary": {
++      "bytes": 17304290,
++      "sha256": "309fc42328fbde1e2e57f9f464c0114f7c2a87cd9096c054ea7fb258894168c9"
++    },
++    "rustc_binary": {
++      "bytes": 592024,
++      "sha256": "1789870ff56f917e87c331d305d51231f0e10fc75c64d42e2f7a325d01bc448c"
++    },
++    "rustup_binary": {
++      "bytes": 21347088,
++      "sha256": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55"
++    },
++    "pdf_table_earlier_sha256": "b6182b32b9d50dbedfcc638e76ba2f995b7272489472fad71061c8bb476db36f"
++  },
++  "notes": [
++    "Wheel SHA-256 values are locally computed and match PyPI JSON digests for pinned releases.",
++    "Generated reportlab PDF embeds a creation timestamp; two observed SHA-256 values are recorded and structural table result is the invariant.",
++    "Tarballs, wheels, fixtures, installed prefixes and generated binaries live only in /tmp and are not Git-tracked."
++  ]
++}
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/runtime-receipts.json b/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/runtime-receipts.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b361e5b847411255a40ab5495036d31b275da509
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/runtime-receipts.json
+@@ -0,0 +1,264 @@
++{
++  "schemaVersion": "2026-12-13-w13-cont-runtime-receipts-1",
++  "generatedAt": "2026-12-14T12:27:26Z",
++  "purpose": "Dated raw outputs for the W13 continuation probes; not platform guarantees.",
++  "environment": {
++    "python": "3.11.2 [GCC 12.2.0]",
++    "soabi": "cpython-311-x86_64-linux-gnu",
++    "extSuffix": ".cpython-311-x86_64-linux-gnu.so",
++    "node": "v22.22.3",
++    "npm": "10.9.8",
++    "gcc": "12.2.0-14+deb12u1",
++    "zig": "0.17.1",
++    "java": "25.0.5.1",
++    "go": "1.27.5",
++    "rustc": "1.100.1",
++    "approvedHostsOnly": true,
++    "isolatedPrefix": "/tmp/arena-w13-cont",
++    "noSystemInstall": true,
++    "ignoreScriptsForNpm": true
++  },
++  "cases": [
++    {
++      "id": "cpython-c-extension",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "output": {
++        "module": "w13_cext.cpython-311-x86_64-linux-gnu.so",
++        "add(2,3)": 5,
++        "python": "3.11.2",
++        "sourceSha256": "5ce2b6e8363d3a170e6fc2c5b7ef26f2c2565d4c4183ff092d3d36b7727499e8"
++      }
++    },
++    {
++      "id": "cffi-abi",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "output": {
++        "cffi": "2.1.1",
++        "abs(-42)": 42
++      }
++    },
++    {
++      "id": "zig-cc",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "output": {
++        "zig": "0.17.1",
++        "stdout": "zig-cc-ok"
++      }
++    },
++    {
++      "id": "djvu-render",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "output": {
++        "variant": "simd128",
++        "selected": "simd128",
++        "pageCount": 1,
++        "width": 192,
++        "height": 256,
++        "pixelBytes": 196608,
++        "nonWhitePixels": 22926,
++        "totalPixels": 49152,
++        "pngSha256": "a568b0e71c0e109fc8b64726fe00474ececc80c979e43e542d605a5014d333f7"
++      }
++    },
++    {
++      "id": "djvu-text-layer",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "output": {
++        "boy": {
++          "pages": 1,
++          "text": null
++        },
++        "czech": {
++          "pages": 85,
++          "text": null
++        },
++        "history": {
++          "pages": 3,
++          "text": null
++        },
++        "DjVu3Spec_bundled": {
++          "pages": 71,
++          "textLength": 3015,
++          "zonesJsonBytes": 21920,
++          "preview": "Release Copy Pag e 1 of 71 Lizardtech DjVu Reference DjVu v3 Document Date: Nove"
++        }
++      }
++    },
++    {
++      "id": "webgpu-default-no-env",
++      "status": "BLOCKED",
++      "output": {
++        "backend": "default",
++        "adapter": null,
++        "stderr": "Couldn't load Vulkan: libvulkan.so.1: cannot open shared object file"
++      }
++    },
++    {
++      "id": "webgpu-default-with-env",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "output": {
++        "backend": "default",
++        "computeResult": 5,
++        "expected": 5
++      }
++    },
++    {
++      "id": "webgpu-null-backend",
++      "status": "PARTIAL",
++      "observedStatus": "NOT_REPRODUCIBLE",
++      "output": {
++        "backend": "null",
++        "computeResult": 585498525,
++        "expected": 5
++      }
++    },
++    {
++      "id": "webgpu-vulkan-compute",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "output": {
++        "backend": "vulkan",
++        "computeResult": 5,
++        "expected": 5,
++        "adapter": {
++          "vendor": "google",
++          "architecture": "swiftshader",
++          "device": "swiftshader-device-subzero-",
++          "description": "SwiftShader driver 5.0.0",
++          "subgroupMinSize": 4,
++          "subgroupMaxSize": 4
++        }
++      }
++    },
++    {
++      "id": "webgpu-texture-readback",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "output": {
++        "backend": "vulkan",
++        "bytes": [
++          64,
++          128,
++          191,
++          255
++        ],
++        "expected": [
++          64,
++          128,
++          191,
++          255
++        ]
++      }
++    },
++    {
++      "id": "pdf-table-extraction",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "output": {
++        "tables": [
++          [
++            [
++              "Item",
++              "Qty",
++              "Total"
++            ],
++            [
++              "Widget",
++              "2",
++              "10"
++            ],
++            [
++              "Gadget",
++              "3",
++              "15"
++            ]
++          ]
++        ],
++        "pdfiumPages": 1,
++        "pngBytes": 12379
++      }
++    },
++    {
++      "id": "pandoc",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "output": {
++        "pandoc": "3.9",
++        "htmlToMarkdown": "# W13 Pandoc\n\n**portable** binary `smoke`",
++        "docxBytes": 10463,
++        "docxHasText": true,
++        "pdfEngine": "BLOCKED: pdflatex not found"
++      }
++    },
++    {
++      "id": "jdk4py-runtime",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "output": {
++        "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
++        "classBytes": 402,
++        "classSha256": "2d7f2302f0b1137418e4015e15d0cd4c5a517a846799c99885d3373893f6f4fc",
++        "stdout": "w13-java-ok",
++        "compilerModuleAbsent": true
++      }
++    },
++    {
++      "id": "go-bin",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "output": {
++        "go": "go1.27.5 linux/amd64",
++        "stdout": "w13-go-ok",
++        "wasmBytes": 2505841,
++        "wasmSha256": "71b182de2d71351c9c428ab89624ba1abd1ceebb940b2a0bd9bc33ec3c70be9a"
++      }
++    },
++    {
++      "id": "rustc-bin",
++      "status": "VERIFIED_SESSION_SPECIFIC",
++      "output": {
++        "rustc": "1.100.1",
++        "cargo": "1.100.1",
++        "stdout": "w13-rust-ok",
++        "linker": "gcc -C link-self-contained=no",
++        "binarySha256": "d9688cff87caeb0f301de23e1419879607e4f94d393ca05932d8c81fa0444212"
++      }
++    },
++    {
++      "id": "rustup-manager",
++      "status": "PARTIAL",
++      "output": {
++        "rustup": "1.29.3",
++        "toolchains": "no installed toolchains",
++        "defaultToolchain": null,
++        "downloadHost": "static.rust-lang.org (not approved)"
++      }
++    },
++    {
++      "id": "dotnet-bindings",
++      "status": "PARTIAL",
++      "output": {
++        "pythonnet": "3.2.1",
++        "clrLoader": "0.3.1",
++        "error": "RuntimeError: Failed to create a .NET runtime (coreclr) using the parameters {}"
++      }
++    },
++    {
++      "id": "document-cli-probe",
++      "status": "BLOCKED",
++      "output": {
++        "absent": [
++          "pdflatex",
++          "libreoffice",
++          "soffice",
++          "pdftoppm",
++          "pdftotext",
++          "tesseract"
++        ]
++      }
++    }
++  ],
++  "policy": {
++    "noAptSudo": true,
++    "noSystemInstall": true,
++    "noTlsBypass": true,
++    "noUnsafeBrowserFlag": true,
++    "noNewActionsRun": true,
++    "noSecretsPublished": true,
++    "noNewPullRequest": true
++  }
++}
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/toolchain-metadata.json b/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/toolchain-metadata.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..9537a857833958d5450678302c429e5a8961676b
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/results/toolchain-metadata.json
+@@ -0,0 +1,84 @@
++{
++  "schemaVersion": "2026-12-13-w13-cont-toolchain-metadata-1",
++  "allowedHost": "pypi.org",
++  "method": "read-only PyPI JSON metadata; no install",
++  "packages": {
++    "go-bin": {
++      "exists": true,
++      "version": "1.27.5",
++      "summary": "Prebuilt golang binary",
++      "releaseFiles": 10,
++      "linuxX64Wheels": [
++        "go_bin-1.27.5-py3-none-manylinux_2_17_x86_64.whl"
++      ]
++    },
++    "gobinary": {
++      "exists": false,
++      "httpStatus": 404
++    },
++    "go-toolchain": {
++      "exists": false,
++      "httpStatus": 404
++    },
++    "golang-bin": {
++      "exists": false,
++      "httpStatus": 404
++    },
++    "golang": {
++      "exists": true,
++      "version": "0.0.3",
++      "summary": "golang",
++      "releaseFiles": 2,
++      "linuxX64Wheels": []
++    },
++    "goenv": {
++      "exists": true,
++      "version": "0.0.14",
++      "summary": "Golang environment manager",
++      "releaseFiles": 1,
++      "linuxX64Wheels": []
++    },
++    "go-compiler": {
++      "exists": false,
++      "httpStatus": 404
++    },
++    "tinygo": {
++      "exists": false,
++      "httpStatus": 404
++    },
++    "ziglang": {
++      "exists": true,
++      "version": "0.17.1",
++      "summary": "Zig is a general-purpose programming language and toolchain for maintaining robust, optimal, and reusable software.",
++      "releaseFiles": 12,
++      "linuxX64Wheels": [
++        "ziglang-0.17.1-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64.whl"
++      ]
++    },
++    "dotnet": {
++      "exists": true,
++      "version": "1.5.1",
++      "summary": "Python Interoperability with the Microsoft .NET Framework",
++      "releaseFiles": 2,
++      "linuxX64Wheels": []
++    },
++    "dotnet-runtime": {
++      "exists": false,
++      "httpStatus": 404
++    },
++    "pythonnet": {
++      "exists": true,
++      "version": "3.2.1",
++      "summary": ".NET and Mono integration for Python",
++      "releaseFiles": 2,
++      "linuxX64Wheels": []
++    },
++    "clr-loader": {
++      "exists": true,
++      "version": "0.3.1",
++      "summary": "Generic pure Python loader for .NET runtimes",
++      "releaseFiles": 2,
++      "linuxX64Wheels": []
++    }
++  }
++}
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/cffi_smoke.py b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/cffi_smoke.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b670495c4d352af5b9b14fe142accc427e11a4f4
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/cffi_smoke.py
+@@ -0,0 +1,6 @@
++#!/usr/bin/env python3
++import cffi
++ffi = cffi.FFI()
++ffi.cdef('int abs(int);')
++lib = ffi.dlopen(None)
++print({'status':'VERIFIED_SESSION_SPECIFIC','cffi':cffi.__version__,'abs(-42)':lib.abs(-42)})
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/djvu_smoke.mjs b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/djvu_smoke.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..4abe0d84defe1aafd4eb994e2dc876e8b44202be
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/djvu_smoke.mjs
+@@ -0,0 +1,19 @@
++import { readFileSync, writeFileSync } from 'node:fs';
++import path from 'node:path';
++import { pathToFileURL } from 'node:url';
++
++const WORK = process.env.WORK || '/tmp/arena-w13-cont';
++const pkg = path.join(WORK, 'npm/node_modules/djvu-rs/djvu_rs.js');
++const { default: init, wasmSimd128Supported, selectedWasmVariant } = await import(pathToFileURL(pkg).href);
++const variant = wasmSimd128Supported() ? 'simd128' : 'scalar';
++const wasm = readFileSync(path.join(WORK, 'npm/node_modules/djvu-rs', variant, 'djvu_rs_bg.wasm'));
++const mod = await init(wasm);
++const bytes = new Uint8Array(readFileSync(path.join(WORK, 'djvu/boy.djvu')));
++const doc = mod.WasmDocument.from_bytes(bytes);
++const page = doc.page(0);
++const dpi = 100;
++const pixels = page.render(dpi);
++const width = page.width_at(dpi);
++const height = page.height_at(dpi);
++writeFileSync(path.join(WORK, 'djvu/boy.rgba'), Buffer.from(pixels));
++console.log(JSON.stringify({status:'VERIFIED_SESSION_SPECIFIC',variant,selected:selectedWasmVariant(),pageCount:doc.page_count(),width,height,pixelBytes:pixels.length,first16:Buffer.from(pixels.subarray(0,16)).toString('hex')}));
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/djvu_text_smoke.mjs b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/djvu_text_smoke.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..8c609e57ecf863b151e2c8f878e650771fe358b0
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/djvu_text_smoke.mjs
+@@ -0,0 +1,17 @@
++import { readFileSync } from 'node:fs';
++import path from 'node:path';
++import { pathToFileURL } from 'node:url';
++
++const WORK = process.env.WORK || '/tmp/arena-w13-cont';
++const pkg = path.join(WORK, 'npm/node_modules/djvu-rs/djvu_rs.js');
++const { default: init } = await import(pathToFileURL(pkg).href);
++const wasm = readFileSync(path.join(WORK, 'npm/node_modules/djvu-rs/simd128/djvu_rs_bg.wasm'));
++const mod = await init(wasm);
++for (const name of ['boy.djvu','czech.djvu','history.djvu','DjVu3Spec_bundled.djvu']) {
++  const bytes = new Uint8Array(readFileSync(path.join(WORK, 'djvu', name)));
++  const doc = mod.WasmDocument.from_bytes(bytes);
++  const page = doc.page(0);
++  const text = page.text();
++  const zones = page.text_zones_json(100);
++  console.log(JSON.stringify({name,status:'VERIFIED_SESSION_SPECIFIC',pages:doc.page_count(),textLength:text?.length ?? null,textPreview:text?.slice(0,80) ?? null,zonesLength:zones?.length ?? null,zonesPreview:zones?.slice(0,160) ?? null}));
++}
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/documents_smoke.py b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/documents_smoke.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..11b1121a8ea6eccd45fb070a9b9e2b28221f186f
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/documents_smoke.py
+@@ -0,0 +1,62 @@
++#!/usr/bin/env python3
++"""Portable document tool smoke: vector PDF, table extraction, PDFium, Pandoc."""
++import hashlib
++import json
++import os
++import zipfile
++from pathlib import Path
++
++WORK = Path(os.environ.get("WORK", "/tmp/arena-w13-cont"))
++OUT = WORK / "documents"
++OUT.mkdir(parents=True, exist_ok=True)
++
++from reportlab.lib import colors
++from reportlab.lib.pagesizes import letter
++from reportlab.lib.styles import getSampleStyleSheet
++from reportlab.platypus import Paragraph, SimpleDocTemplate, Table, TableStyle
++import pdfplumber
++import pypdfium2 as pdfium
++import pypandoc
++
++pdf = OUT / "table-smoke.pdf"
++doc = SimpleDocTemplate(str(pdf), pagesize=letter)
++styles = getSampleStyleSheet()
++t = Table([["Item", "Qty", "Total"], ["Widget", "2", "10"], ["Gadget", "3", "15"]])
++t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, colors.black)]))
++doc.build([Paragraph("W13 table extraction smoke", styles["Title"]), t])
++with pdfplumber.open(str(pdf)) as p:
++    page = p.pages[0]
++    tables = page.extract_tables()
++    text = page.extract_text()
++
++d = pdfium.PdfDocument(str(pdf))
++bitmap = d[0].render(scale=1)
++png = OUT / "table-smoke.png"
++bitmap.to_pil().save(png)
++
++md = pypandoc.convert_text("<h1>W13 Pandoc</h1><p><strong>portable</strong> binary <code>smoke</code></p>", "md", format="html")
++docx = OUT / "pandoc.docx"
++pypandoc.convert_text("# W13 Pandoc\n\nPortable **DOCX** smoke.\n", "docx", format="md", outputfile=str(docx))
++with zipfile.ZipFile(docx) as z:
++    has_text = "W13 Pandoc" in z.read("word/document.xml").decode("utf-8")
++try:
++    pypandoc.convert_text("# W13\n", "pdf", format="md", outputfile=str(OUT / "pandoc.pdf"))
++    pdf_engine = {"status": "VERIFIED_SESSION_SPECIFIC"}
++except Exception as e:
++    pdf_engine = {"status": "BLOCKED", "errorType": type(e).__name__, "error": str(e)[:220]}
++
++print(json.dumps({
++    "status": "VERIFIED_SESSION_SPECIFIC",
++    "pdfBytes": pdf.stat().st_size,
++    "pdfSha256": hashlib.sha256(pdf.read_bytes()).hexdigest(),
++    "textPrefix": text[:60],
++    "tables": tables,
++    "pdfiumPages": len(d),
++    "pngBytes": png.stat().st_size,
++    "pngSha256": hashlib.sha256(png.read_bytes()).hexdigest(),
++    "pandocVersion": pypandoc.get_pandoc_version(),
++    "pandocHtmlToMarkdown": md.strip(),
++    "docxBytes": docx.stat().st_size,
++    "docxHasText": has_text,
++    "pandocPdfEngine": pdf_engine,
++}, ensure_ascii=False))
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/dotnet_smoke.py b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/dotnet_smoke.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a633698dec78fdd92b12ddefd50a057a1995fbfb
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/dotnet_smoke.py
+@@ -0,0 +1,11 @@
++#!/usr/bin/env python3
++import clr_loader, pythonnet
++print('clr_loader', clr_loader.__file__)
++print('pythonnet', pythonnet.__file__)
++try:
++    from pythonnet import load
++    load('coreclr')
++    import clr
++    print({'status':'VERIFIED_SESSION_SPECIFIC','coreclr':'loaded'})
++except Exception as e:
++    print({'status':'PARTIAL','errorType':type(e).__name__,'error':str(e)[:300]})
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/go_main.go b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/go_main.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..ee132421657623f3b7e261271526a8c3051a92e1
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/go_main.go
+@@ -0,0 +1,3 @@
++package main
++import "fmt"
++func main() { fmt.Println("w13-go-ok") }
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/make_java_class.py b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/make_java_class.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..fbe90b7f6d95f4fab9625b3b06d03b4771d8ada4
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/make_java_class.py
+@@ -0,0 +1,70 @@
++#!/usr/bin/env python3
++"""Emit a minimal Java 8 class with main() that prints w13-java-ok.
++
++No javac/jshell in jdk4py's runtime subset; this reproducible bytecode
++generator makes an executable class for a java -cp smoke test.
++"""
++import os
++import struct
++from pathlib import Path
++
++WORK = Path(os.environ.get("WORK", "/tmp/arena-w13-cont"))
++
++class CP:
++    def __init__(self):
++        self.entries = []
++    def _add(self, *parts):
++        self.entries.append(parts)
++        return len(self.entries)
++    def utf8(self, s):
++        b = s.encode("utf-8")
++        return self._add(1, struct.pack(">H", len(b)), b)
++    def class_(self, name):
++        return self._add(7, struct.pack(">H", self.utf8(name)))
++    def nameandtype(self, name, desc):
++        return self._add(12, struct.pack(">HH", self.utf8(name), self.utf8(desc)))
++    def methodref(self, cls, name, desc):
++        return self._add(10, struct.pack(">HH", self.class_(cls), self.nameandtype(name, desc)))
++    def fieldref(self, cls, name, desc):
++        return self._add(9, struct.pack(">HH", self.class_(cls), self.nameandtype(name, desc)))
++    def string(self, s):
++        return self._add(8, struct.pack(">H", self.utf8(s)))
++    def bytes(self):
++        out = struct.pack(">H", len(self.entries) + 1)
++        for e in self.entries:
++            out += bytes([e[0]]) + b"".join(e[1:])
++        return out
++
++cp = CP()
++code = cp.utf8("Code")
++main_name = cp.utf8("main")
++main_desc = cp.utf8("([Ljava/lang/String;)V")
++init_name = cp.utf8("<init>")
++void_desc = cp.utf8("()V")
++source_name = cp.utf8("SourceFile")
++source_file = cp.utf8("W13.java")
++init_ref = cp.methodref("java/lang/Object", "<init>", "()V")
++out_ref = cp.fieldref("java/lang/System", "out", "Ljava/io/PrintStream;")
++println_ref = cp.methodref("java/io/PrintStream", "println", "(Ljava/lang/String;)V")
++hello = cp.string("w13-java-ok")
++this_class = cp.class_("W13")
++super_class = cp.class_("java/lang/Object")
++
++def code_attr(code_bytes, max_stack, max_locals):
++    payload = struct.pack(">HHI", max_stack, max_locals, len(code_bytes)) + code_bytes + struct.pack(">HH", 0, 0)
++    return struct.pack(">HI", code, len(payload)) + payload
++
++init_code = b"\x2a" + b"\xb7" + struct.pack(">H", init_ref) + b"\xb1"
++main_code = (b"\xb2" + struct.pack(">H", out_ref) + b"\x12" + bytes([hello]) +
++             b"\xb6" + struct.pack(">H", println_ref) + b"\xb1")
++init_method = struct.pack(">HHHH", 0x0001, init_name, void_desc, 1) + code_attr(init_code, 1, 1)
++main_method = struct.pack(">HHHH", 0x0009, main_name, main_desc, 1) + code_attr(main_code, 2, 1)
++source_attr = struct.pack(">HIH", source_name, 2, source_file)
++out = (b"\xca\xfe\xba\xbe" + struct.pack(">HH", 0, 52) + cp.bytes() +
++       struct.pack(">HHH", 0x0021, this_class, super_class) +
++       struct.pack(">HH", 0, 0) + struct.pack(">H", 2) + init_method + main_method +
++       struct.pack(">H", 1) + source_attr)
++p = WORK / "java" / "W13.class"
++p.parent.mkdir(parents=True, exist_ok=True)
++p.write_bytes(out)
++print(p, len(out))
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/requirements-w13-cont.txt b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/requirements-w13-cont.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..5163c00458a633270e87b23a681d2f9073d136d3
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/requirements-w13-cont.txt
+@@ -0,0 +1,9 @@
++cffi==2.1.1
++clr-loader==0.3.1
++go-bin==1.27.5
++jdk4py==25.0.5.1
++pdfplumber==0.11.11
++pypandoc-binary==1.17
++pythonnet==3.2.1
++rustc-bin==1.100.1
++rustup==1.29.3
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/run_all.sh b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/run_all.sh
+new file mode 100755
+index 0000000000000000000000000000000000000000..83de115e0ff1b8b1f5abe4b7caf299e68cd58da7
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/run_all.sh
+@@ -0,0 +1,103 @@
++#!/usr/bin/env bash
++# W13 continuation reproduction recipe. Approved hosts only; isolated /tmp prefix;
++# no apt/sudo/system install, no TLS bypass, no unsafe browser flags, no new PR.
++set -u
++export WORK=${WORK:-/tmp/arena-w13-cont}
++ROOT=$(cd "$(dirname "$0")/../../../.." && pwd)
++PKG="$ROOT/verification/arena-w13-capability-discovery-2026-12-13/continuation"
++SCRIPTS="$PKG/scripts"
++W13_BASE=0efb1d3d126837c02f0d351f8d0d4d986bc3edfd
++mkdir -p "$WORK"/{tarballs,wheelhouse,cpython,cext,djvu,webgpu,documents,java,rust/src,go-work/src/w13,go-cache,receipts}
++export PYTHONPATH="$WORK/site-packages:/tmp/arena-w13-runtime/site-packages:/tmp/arena-w13-runtime/site-packages-w13"
++export LD_LIBRARY_PATH=/tmp/arena-w13-smoke/browser/tmp
++export VK_ICD_FILENAMES=/tmp/arena-w13-smoke/browser/tmp/vk_swiftshader_icd.json
++export VK_DRIVER_FILES=/tmp/arena-w13-smoke/browser/tmp/vk_swiftshader_icd.json
++export GOROOT="$WORK/go/go"
++export GOPATH="$WORK/go-work"
++export GOCACHE="$WORK/go-cache"
++export GO111MODULE=off
++export RUSTUP_HOME="$WORK/rustup-home"
++export CARGO_HOME="$WORK/cargo-home"
++export PATH="$WORK/rust/rust/bin:$GOROOT/bin:$PATH"
++
++echo "== registry/package provenance =="
++curl -sSL 'https://codeload.github.com/python/cpython/tar.gz/refs/tags/v3.11.2' -o "$WORK/cpython/cpython-3.11.2.tar.gz"
++sha256sum "$WORK/cpython/cpython-3.11.2.tar.gz"
++npm pack djvu-rs@0.46.0 --ignore-scripts --pack-destination "$WORK/tarballs"
++npm pack webgpu@0.6.2 --ignore-scripts --pack-destination "$WORK/tarballs"
++npm install --prefix "$WORK/npm" --ignore-scripts --no-audit --no-fund --save-exact \
++  "$WORK/tarballs/djvu-rs-0.46.0.tgz" "$WORK/tarballs/webgpu-0.6.2.tgz"
++python3 -m pip download --only-binary=:all: --no-cache-dir --disable-pip-version-check \
++  --dest "$WORK/wheelhouse" -r "$SCRIPTS/requirements-w13-cont.txt"
++python3 -m pip install --no-index --find-links "$WORK/wheelhouse" --target "$WORK/site-packages" \
++  --ignore-installed --no-compile --disable-pip-version-check -r "$SCRIPTS/requirements-w13-cont.txt"
++python3 -m pip install --no-index --find-links "$WORK/wheelhouse" --target "$WORK/dotnet" \
++  --ignore-installed --no-compile --disable-pip-version-check pythonnet==3.2.1 clr-loader==0.3.1
++python3 -m pip install --no-index --find-links "$WORK/wheelhouse" --target "$WORK/go" \
++  --ignore-installed --no-compile --disable-pip-version-check go-bin==1.27.5
++python3 -m pip install --no-index --find-links "$WORK/wheelhouse" --target "$WORK/rust" \
++  --ignore-installed --no-compile --disable-pip-version-check rustc-bin==1.100.1
++
++echo "== CPython source headers and C extension =="
++tar -xzf "$WORK/cpython/cpython-3.11.2.tar.gz" -C "$WORK/cpython" --no-same-owner
++SRC="$WORK/cpython/cpython-3.11.2"
++(cd "$SRC" && ./configure --prefix="$WORK/cpython-install" --without-ensurepip)
++gcc -O2 -fPIC -shared -I"$SRC/Include" -I"$SRC" "$SCRIPTS/w13_cext.c" \
++  -o "$WORK/cext/w13_cext.cpython-311-x86_64-linux-gnu.so"
++PYTHONPATH="$WORK/cext:$PYTHONPATH" python3 -c 'import w13_cext,sys; print(w13_cext.add(2,3),sys.version.split()[0])'
++python3 "$SCRIPTS/cffi_smoke.py"
++
++echo "== Zig C compiler (W11+ wheel, additive smoke) =="
++ZIG=$(python3 -c 'import ziglang,os;print(os.path.join(os.path.dirname(ziglang.__file__),"zig"))')
++"$ZIG" version
++"$ZIG" cc "$SCRIPTS/zig_c_smoke.c" -o "$WORK/cext/zig_c_smoke" && "$WORK/cext/zig_c_smoke"
++
++echo "== DjVu fixtures and WASM =="
++for f in boy.djvu czech.djvu history.djvu DjVu3Spec_bundled.djvu; do
++  gh api "repos/matyushkin/djvu-rs/contents/references/djvujs/library/assets/$f?ref=main" \
++    -H 'Accept: application/vnd.github.raw' > "$WORK/djvu/$f"
++done
++sha256sum "$WORK"/djvu/*.djvu
++node "$SCRIPTS/djvu_smoke.mjs"
++python3 - <<PY
++import sys,hashlib
++sys.path.insert(0,'/tmp/arena-w13-runtime/site-packages')
++from PIL import Image
++im=Image.frombytes('RGBA',(192,256),open('$WORK/djvu/boy.rgba','rb').read())
++p='$WORK/djvu/boy.png'; im.save(p)
++print('png',p,im.size,sum(1 for r,g,b,a in im.getdata() if (r,g,b)!=(255,255,255)),hashlib.sha256(open(p,'rb').read()).hexdigest())
++PY
++node "$SCRIPTS/djvu_text_smoke.mjs"
++
++echo "== Node Dawn WebGPU =="
++env -u LD_LIBRARY_PATH -u VK_ICD_FILENAMES -u VK_DRIVER_FILES -u W13_BACKEND node "$SCRIPTS/webgpu_compute.mjs"
++W13_BACKEND=null node "$SCRIPTS/webgpu_compute.mjs"
++W13_BACKEND=vulkan node "$SCRIPTS/webgpu_compute.mjs"
++node "$SCRIPTS/webgpu_texture.mjs"
++node "$SCRIPTS/webgpu_adapter_info.mjs"
++
++echo "== Documents =="
++python3 "$SCRIPTS/documents_smoke.py"
++
++echo "== Portable JVM, Go, Rust, .NET =="
++JH=$(python3 -c 'import jdk4py;print(jdk4py.JAVA_HOME)')
++"$JH/bin/java" -version
++python3 "$SCRIPTS/make_java_class.py"
++"$JH/bin/java" -cp "$WORK/java" W13
++"$GOROOT/bin/go" version
++cp "$SCRIPTS/go_main.go" "$GOPATH/src/w13/main.go"
++"$GOROOT/bin/go" build -o "$GOPATH/src/w13/hello" w13 && "$GOPATH/src/w13/hello"
++GOOS=js GOARCH=wasm "$GOROOT/bin/go" build -o "$GOPATH/src/w13/hello.wasm" w13
++rustc --version
++rustc -C linker=gcc -C link-self-contained=no "$SCRIPTS/rust_hello.rs" -o "$WORK/rust/src/hello" && "$WORK/rust/src/hello"
++"$WORK/site-packages/bin/rustup" --version || true
++PYTHONPATH="$WORK/dotnet" python3 "$SCRIPTS/dotnet_smoke.py"
++
++echo "== Package checks and patch =="
++python3 "$PKG/check_pr_intersections.py"
++python3 "$PKG/build_manifest.py"
++python3 "$PKG/verify_receipts.py"
++python3 "$ROOT/verification/arena-w13-capability-discovery-2026-12-13/check_links.py"
++git -C "$ROOT" diff --check "$W13_BASE" -- "$PKG" ":(exclude)$PKG/CONTINUATION_CHANGES.patch"
++git -C "$ROOT" diff --binary --full-index "$W13_BASE" -- "$PKG" ":(exclude)$PKG/CONTINUATION_CHANGES.patch" > "$PKG/CONTINUATION_CHANGES.patch"
++echo "patch bytes: $(wc -c < "$PKG/CONTINUATION_CHANGES.patch")"
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/rust_hello.rs b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/rust_hello.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..28cb5c4f4274f4a390e03fc79e83455341e25591
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/rust_hello.rs
+@@ -0,0 +1 @@
++fn main() { println!("w13-rust-ok"); }
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/w13_cext.c b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/w13_cext.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..ff8262161aba96aebeba1ec473f1af7dc9b44cb6
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/w13_cext.c
+@@ -0,0 +1,23 @@
++#define PY_SSIZE_T_CLEAN
++#include <Python.h>
++
++static PyObject *w13_add(PyObject *self, PyObject *args) {
++    (void)self;
++    int a, b;
++    if (!PyArg_ParseTuple(args, "ii", &a, &b)) return NULL;
++    return PyLong_FromLong(a + b);
++}
++
++static PyMethodDef W13Methods[] = {
++    {"add", w13_add, METH_VARARGS, "Return the sum of two C ints."},
++    {NULL, NULL, 0, NULL}
++};
++
++static struct PyModuleDef w13module = {
++    PyModuleDef_HEAD_INIT, "w13_cext", "W13 CPython C extension recovery smoke.", -1, W13Methods,
++    NULL, NULL, NULL, NULL
++};
++
++PyMODINIT_FUNC PyInit_w13_cext(void) {
++    return PyModule_Create(&w13module);
++}
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_adapter_info.mjs b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_adapter_info.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..7831bb3fb9b0726103d134bc67962dd45d8163f2
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_adapter_info.mjs
+@@ -0,0 +1,10 @@
++import path from 'node:path';
++import { pathToFileURL } from 'node:url';
++const WORK = process.env.WORK || '/tmp/arena-w13-cont';
++const pkg = path.join(WORK, 'npm/node_modules/webgpu/index.js');
++const { create } = await import(pathToFileURL(pkg).href);
++const gpu = create(['backend=vulkan']);
++const adapter = await gpu.requestAdapter();
++const i = adapter.info || {};
++console.log(JSON.stringify({vendor:i.vendor,architecture:i.architecture,device:i.device,description:i.description,subgroupMinSize:i.subgroupMinSize,subgroupMaxSize:i.subgroupMaxSize}));
++process.exit(0);
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_compute.mjs b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_compute.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..82ecc5537347529b0b2eb8ddbd2fc2434a23556f
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_compute.mjs
+@@ -0,0 +1,34 @@
++import path from 'node:path';
++import { pathToFileURL } from 'node:url';
++
++const WORK = process.env.WORK || '/tmp/arena-w13-cont';
++const pkg = path.join(WORK, 'npm/node_modules/webgpu/index.js');
++const { create, globals } = await import(pathToFileURL(pkg).href);
++const backend = process.env.W13_BACKEND || '';
++const gpu = create(backend ? [`backend=${backend}`] : []);
++Object.assign(globalThis, globals);
++const B = globals.GPUBufferUsage;
++const M = globals.GPUMapMode;
++const adapter = await gpu.requestAdapter();
++if (!adapter) { console.log(JSON.stringify({status:'BLOCKED',backend:backend||'default',stage:'requestAdapter',error:'null adapter'})); process.exit(0); }
++const device = await adapter.requestDevice();
++const code = `
++@group(0) @binding(0) var<storage, read_write> data: array<u32>;
++@compute @workgroup_size(1) fn main() { data[0] = data[0] + 3u; }
++`;
++const module = device.createShaderModule({code});
++const pipeline = device.createComputePipeline({layout:'auto',compute:{module,entryPoint:'main'}});
++const input = device.createBuffer({size:4,usage:B.STORAGE|B.COPY_SRC|B.COPY_DST});
++device.queue.writeBuffer(input,0,new Uint32Array([2]));
++const bindGroup = device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:input}}]});
++const output = device.createBuffer({size:4,usage:B.COPY_DST|B.MAP_READ});
++const encoder = device.createCommandEncoder();
++const pass = encoder.beginComputePass();
++pass.setPipeline(pipeline); pass.setBindGroup(0,bindGroup); pass.dispatchWorkgroups(1); pass.end();
++encoder.copyBufferToBuffer(input,0,output,0,4);
++device.queue.submit([encoder.finish()]);
++await output.mapAsync(M.READ);
++const result = new Uint32Array(output.getMappedRange())[0];
++output.unmap(); device.destroy();
++console.log(JSON.stringify({status:result===5?'VERIFIED_SESSION_SPECIFIC':'PARTIAL',backend:backend||'default',computeResult:result,expected:5}));
++process.exit(0);
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_texture.mjs b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_texture.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..4376819cde7c429f76bae44d5ba9cb72b4c2e8f1
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/webgpu_texture.mjs
+@@ -0,0 +1,28 @@
++import path from 'node:path';
++import { pathToFileURL } from 'node:url';
++
++const WORK = process.env.WORK || '/tmp/arena-w13-cont';
++const pkg = path.join(WORK, 'npm/node_modules/webgpu/index.js');
++const { create, globals } = await import(pathToFileURL(pkg).href);
++const gpu = create(['backend=vulkan']);
++Object.assign(globalThis, globals);
++const adapter = await gpu.requestAdapter();
++const device = await adapter.requestDevice();
++const code = `
++@group(0) @binding(0) var out_tex: texture_storage_2d<rgba8unorm, write>;
++@compute @workgroup_size(1) fn main() { textureStore(out_tex, vec2<i32>(0,0), vec4<f32>(0.25,0.5,0.75,1.0)); }
++`;
++const module = device.createShaderModule({code});
++const pipeline = device.createComputePipeline({layout:'auto',compute:{module,entryPoint:'main'}});
++const texture = device.createTexture({size:[1,1],format:'rgba8unorm',usage:globals.GPUTextureUsage.STORAGE_BINDING|globals.GPUTextureUsage.COPY_SRC});
++const bindGroup = device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[{binding:0,resource:texture.createView()}]});
++const output = device.createBuffer({size:256,usage:globals.GPUBufferUsage.COPY_DST|globals.GPUBufferUsage.MAP_READ});
++const encoder = device.createCommandEncoder();
++const pass = encoder.beginComputePass(); pass.setPipeline(pipeline); pass.setBindGroup(0,bindGroup); pass.dispatchWorkgroups(1); pass.end();
++encoder.copyTextureToBuffer({texture},{buffer:output,bytesPerRow:256,rowsPerImage:1},[1,1,1]);
++device.queue.submit([encoder.finish()]);
++await output.mapAsync(globals.GPUMapMode.READ);
++const bytes = Array.from(new Uint8Array(output.getMappedRange()).slice(0,4));
++output.unmap(); device.destroy();
++console.log(JSON.stringify({status:bytes.join(',')==='64,128,191,255'?'VERIFIED_SESSION_SPECIFIC':'PARTIAL',backend:'vulkan',textureReadback:bytes,expected:[64,128,191,255]}));
++process.exit(0);
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/zig_c_smoke.c b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/zig_c_smoke.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..f84dfdc2b9960adb93e7c12846c963bbf6170c0e
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/scripts/zig_c_smoke.c
+@@ -0,0 +1,2 @@
++#include <stdio.h>
++int main(void) { printf("zig-cc-ok\n"); return 0; }
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/continuation/verify_receipts.py b/verification/arena-w13-capability-discovery-2026-12-13/continuation/verify_receipts.py
+new file mode 100755
+index 0000000000000000000000000000000000000000..c76e19bd9432e30146d9545d20a22fd92e4515d3
+--- /dev/null
++++ b/verification/arena-w13-capability-discovery-2026-12-13/continuation/verify_receipts.py
+@@ -0,0 +1,101 @@
++#!/usr/bin/env python3
++"""Validate the W13 continuation JSON deliverables and Git boundaries."""
++from __future__ import annotations
++import json
++import re
++import subprocess
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[3]
++PKG = Path(__file__).resolve().parent
++PKG_REL = PKG.relative_to(ROOT).as_posix()
++BASE = "0efb1d3d126837c02f0d351f8d0d4d986bc3edfd"
++PROTECTED = {
++    "references/ARENA_CORE_PROMPT.md",
++    "AUDITREPO_OPERATING_MODEL.md",
++    "scripts/validate_audit_repo.py",
++    "scripts/validate_audit_repo_regression_test.py",
++    ".github/workflows/auditrepo-deep-audit.yml",
++    ".github/workflows/auditrepo-validate.yml",
++}
++ALLOWED = {"VERIFIED", "VERIFIED_SESSION_SPECIFIC", "PARTIAL", "BLOCKED", "NOT_TESTED", "UNSAFE"}
++
++
++def load(rel):
++    return json.loads((PKG / rel).read_text(encoding="utf-8"))
++
++
++def run(*args):
++    return subprocess.run(args, cwd=ROOT, text=True, capture_output=True, check=True)
++
++
++def main():
++    cap = load("results/capability-map.json")
++    rec = load("results/runtime-receipts.json")
++    prov = load("results/provenance.json")
++    pr = load("results/pr-intersections.json")
++    man = load("manifest.json")
++    problems = []
++    counts = {s: sum(1 for r in cap["capabilities"] if r["status"] == s) for s in ALLOWED}
++    if counts != cap["statusCounts"]:
++        problems.append("capability statusCounts mismatch")
++    if cap["capabilityCount"] != len(cap["capabilities"]):
++        problems.append("capabilityCount mismatch")
++    bad = sorted({r["status"] for r in cap["capabilities"]} - ALLOWED)
++    if bad:
++        problems.append(f"unknown capability statuses: {bad}")
++    for c in rec["cases"]:
++        if c["status"] not in ALLOWED:
++            problems.append(f"unknown receipt status: {c['status']}")
++    if cap["preservedW13States"] != {"generalReadiness": "PARTIAL", "webkitPoint05": "PARTIAL", "webkitPoint08": "PENDING", "projectAcceptance": "NOT_REQUIRED"}:
++        problems.append("preserved W13 states changed")
++    if man["generalReadiness"] != "PARTIAL" or man["projectAcceptanceScope"] != "NOT_REQUIRED":
++        problems.append("manifest readiness/acceptance changed")
++    if not pr["ok"] or pr["intersectionCount"] != 0:
++        problems.append("open-PR ownership check failed")
++    if not man["patch"]["selfExcluded"]:
++        problems.append("patch is not self-excluded")
++    if not all(w.get("sha256") for w in prov["pypiWheels"]):
++        problems.append("wheel without sha256")
++    changed = set(run("git", "diff", "--name-only", BASE, "--").stdout.splitlines())
++    untracked = set(run("git", "ls-files", "--others", "--exclude-standard").stdout.splitlines())
++    all_changed = changed | untracked
++    protected = sorted(all_changed & PROTECTED)
++    if protected:
++        problems.append(f"protected files modified: {protected}")
++    outside = sorted(p for p in all_changed if not p.startswith(PKG_REL + "/"))
++    if outside:
++        problems.append(f"changes outside continuation package: {outside}")
++    manifest_paths = sorted(r["path"] for r in man["changedFiles"])
++    if manifest_paths != sorted(all_changed):
++        problems.append("manifest changedFiles list does not match the actual continuation file set")
++    md_forbidden = []
++    for rel in sorted(p for p in all_changed if p.endswith(".md")):
++        text = (ROOT / rel).read_text(encoding="utf-8")
++        if "restore --profiles" in text and "arena_runtime_manager.py" in text:
++            md_forbidden.append(rel)
++        if 'os.environ["WORK"]' in text or "process.env.WORK" in text:
++            if "export WORK=" not in text:
++                md_forbidden.append(rel)
++    if md_forbidden:
++        problems.append(f"markdown boundary phrases: {md_forbidden}")
++    result = {
++        "baseHead": BASE,
++        "capabilityCount": cap["capabilityCount"],
++        "statusCounts": counts,
++        "receiptCaseCount": len(rec["cases"]),
++        "pypiWheelCount": len(prov["pypiWheels"]),
++        "openPrCount": pr["openPrCount"],
++        "prIntersectionCount": pr["intersectionCount"],
++        "protectedFilesModified": protected,
++        "outsideContinuationFiles": outside,
++        "markdownBoundaryProblems": md_forbidden,
++        "problems": problems,
++    }
++    result["ok"] = not problems
++    print(json.dumps(result, ensure_ascii=False, indent=2))
++    return 0 if result["ok"] else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())

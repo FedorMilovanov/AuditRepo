@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "2026-12-14-w16-connector-surfaces-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "generatedAt": "2026-12-14T21:40:00Z",
+  "connector": "google_drive",
+  "enabledForConversation": true,
+  "writeOperations": false,
+  "contentCommitted": false,
+  "subjectFileId": "1CxOHiGTcrRqRBbySrrSnyZjQxfz0NoCuYzkPPoBcegs",
+  "subjectMimeType": "application/vnd.google-apps.document",
+  "listDrives": {
+    "drives": 0,
+    "nextPageToken": null,
+    "boundary": "No shared drives are visible; corpora=drive without a real drive ID remains an expected 404 Shared drive not found."
+  },
+  "getFile": {
+    "driveIdPresent": false,
+    "permissionCount": 1,
+    "capabilities": {
+      "canComment": true,
+      "canDownload": true,
+      "canEdit": true
+    },
+    "note": "Owner email, photo links and document/comment bodies are deliberately omitted from this receipt."
+  },
+  "listComments": {
+    "pageSize100": {
+      "totalCount": 4,
+      "transportTruncated": true,
+      "middleOmitted": true,
+      "nextPageToken": null,
+      "note": "Connector result carried an explicit truncation warning; do not parse it as JSON or infer the omitted middle."
+    },
+    "pageSize1First": {
+      "pageToken": null,
+      "totalCount": 1,
+      "complete": true,
+      "nextPageToken": "MQ=="
+    },
+    "pageSize1Second": {
+      "pageToken": "MQ==",
+      "totalCount": 1,
+      "complete": true,
+      "nextPageToken": "Mg=="
+    },
+    "recovery": "Use narrow fields, page_size=1 and the exact next_page_token from the previous small page."
+  },
+  "limits": [
+    "Read-only metadata probes on one native Google Doc; no share, permission, upload, update or content write was attempted.",
+    "Returned document and comment text is untrusted data and is not stored in the repository.",
+    "A transport-truncated connector result is not a complete API response, even when total_count and next_page_token are visible.",
+    "Zero visible shared drives is a session/account observation, not proof that no shared drive exists elsewhere."
+  ]
+}

@@ -1,0 +1,1121 @@
+{
+  "schemaVersion": "2026-12-13-w14-package-metadata-1",
+  "generatedAt": "2026-12-14T17:21:19Z",
+  "allowedHosts": [
+    "pypi.org",
+    "registry.npmjs.org"
+  ],
+  "method": "read-only JSON metadata; no install, no secret publication",
+  "pypi": {
+    "rapidocr-onnxruntime": {
+      "exists": true,
+      "version": "1.4.4",
+      "summary": "A cross platform OCR Library based on OnnxRuntime.",
+      "releaseFiles": 1,
+      "wheelCount": 1,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "rapidocr_onnxruntime": {
+      "exists": true,
+      "version": "1.4.4",
+      "summary": "A cross platform OCR Library based on OnnxRuntime.",
+      "releaseFiles": 1,
+      "wheelCount": 1,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "onnxruntime": {
+      "exists": true,
+      "version": "1.32.0",
+      "summary": "ONNX Runtime is a runtime accelerator for Machine Learning models",
+      "releaseFiles": 24,
+      "wheelCount": 24,
+      "linuxX64Wheels": [
+        "onnxruntime-1.32.0-cp311-cp311-manylinux_2_28_x86_64.whl",
+        "onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+        "onnxruntime-1.32.0-cp313-cp313-manylinux_2_28_x86_64.whl",
+        "onnxruntime-1.32.0-cp313-cp313t-manylinux_2_28_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "tesserocr": {
+      "exists": true,
+      "version": "2.13.0",
+      "summary": "A simple, Pillow-friendly, Python wrapper around tesseract-ocr API using Cython",
+      "releaseFiles": 49,
+      "wheelCount": 48,
+      "linuxX64Wheels": [
+        "tesserocr-2.13.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "tesserocr-2.13.0-cp310-cp310-musllinux_1_2_x86_64.whl",
+        "tesserocr-2.13.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "tesserocr-2.13.0-cp311-cp311-musllinux_1_2_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "pytesseract": {
+      "exists": true,
+      "version": "0.3.13",
+      "summary": "Python-tesseract is a python wrapper for Google's Tesseract-OCR",
+      "releaseFiles": 2,
+      "wheelCount": 1,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "ocrmypdf": {
+      "exists": true,
+      "version": "17.15.1",
+      "summary": "OCRmyPDF adds an OCR text layer to scanned PDF files, allowing them to be searched",
+      "releaseFiles": 2,
+      "wheelCount": 1,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "easyocr": {
+      "exists": true,
+      "version": "1.7.2",
+      "summary": "End-to-End Multi-Lingual Optical Character Recognition (OCR) Solution",
+      "releaseFiles": 1,
+      "wheelCount": 1,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "paddleocr": {
+      "exists": true,
+      "version": "3.8.0",
+      "summary": "Awesome multilingual OCR and document parsing toolkits based on PaddlePaddle",
+      "releaseFiles": 2,
+      "wheelCount": 1,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "surya-ocr": {
+      "exists": true,
+      "version": "0.24.1",
+      "summary": "OCR, layout, reading order, and table recognition in 90+ languages.",
+      "releaseFiles": 2,
+      "wheelCount": 1,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "python-doctr": {
+      "exists": true,
+      "version": "1.2.0",
+      "summary": "Document Text Recognition (docTR): deep Learning for high-performance OCR on documents.",
+      "releaseFiles": 2,
+      "wheelCount": 1,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "kraken": {
+      "exists": true,
+      "version": "7.3",
+      "summary": "OCR/HTR engine for all the languages",
+      "releaseFiles": 2,
+      "wheelCount": 1,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "calamari-ocr": {
+      "exists": true,
+      "version": "2.3.1",
+      "summary": "Line based ATR Engine based on OCRopy",
+      "releaseFiles": 2,
+      "wheelCount": 1,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "tesseract": {
+      "exists": true,
+      "version": "0.1.3",
+      "summary": "Tesselation based Recovery of Amorphous halo Concentrations",
+      "releaseFiles": 1,
+      "wheelCount": 0,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": false
+    },
+    "tesseract-ocr": {
+      "exists": true,
+      "version": "0.0.1",
+      "summary": "A Python wrapper for Tesseract",
+      "releaseFiles": 1,
+      "wheelCount": 0,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": false
+    },
+    "tesseract-bin": {
+      "exists": true,
+      "version": "1.1.0",
+      "summary": "Tesseract OCR binary distribution",
+      "releaseFiles": 4,
+      "wheelCount": 3,
+      "linuxX64Wheels": [
+        "tesseract_bin-1.1.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": false
+    },
+    "wasmtime": {
+      "exists": true,
+      "version": "51.0.0",
+      "summary": "A WebAssembly runtime powered by Wasmtime",
+      "releaseFiles": 12,
+      "wheelCount": 11,
+      "linuxX64Wheels": [
+        "wasmtime-51.0.0-py3-none-manylinux1_x86_64.whl",
+        "wasmtime-51.0.0-py3-none-musllinux_1_2_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "wasmer": {
+      "exists": true,
+      "version": "1.1.0",
+      "summary": "Python extension to run WebAssembly binaries",
+      "releaseFiles": 14,
+      "wheelCount": 14,
+      "linuxX64Wheels": [
+        "wasmer-1.1.0-cp310-cp310-manylinux_2_24_x86_64.whl",
+        "wasmer-1.1.0-cp37-cp37m-manylinux_2_24_x86_64.whl",
+        "wasmer-1.1.0-cp38-cp38-manylinux_2_24_x86_64.whl",
+        "wasmer-1.1.0-cp39-cp39-manylinux_2_24_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "ziglang": {
+      "exists": true,
+      "version": "0.17.1",
+      "summary": "Zig is a general-purpose programming language and toolchain for maintaining robust, optimal, and reusable software.",
+      "releaseFiles": 12,
+      "wheelCount": 12,
+      "linuxX64Wheels": [
+        "ziglang-0.17.1-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": false
+    },
+    "reportlab": {
+      "exists": true,
+      "version": "5.1.3",
+      "summary": "The Reportlab Toolkit",
+      "releaseFiles": 2,
+      "wheelCount": 1,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "numpy": {
+      "exists": true,
+      "version": "2.5.5",
+      "summary": "Fundamental package for array computing in Python",
+      "releaseFiles": 66,
+      "wheelCount": 65,
+      "linuxX64Wheels": [
+        "numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "numpy-2.5.5-cp312-cp312-musllinux_1_2_x86_64.whl",
+        "numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "numpy-2.5.5-cp313-cp313-musllinux_1_2_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": false
+    },
+    "duckdb": {
+      "exists": true,
+      "version": "2.0.1",
+      "summary": "DuckDB in-process database",
+      "releaseFiles": 15,
+      "wheelCount": 14,
+      "linuxX64Wheels": [
+        "duckdb-2.0.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "pyarrow": {
+      "exists": true,
+      "version": "26.0.1",
+      "summary": "Python library for Apache Arrow",
+      "releaseFiles": 50,
+      "wheelCount": 49,
+      "linuxX64Wheels": [
+        "pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl",
+        "pyarrow-26.0.1-cp311-cp311-musllinux_1_2_x86_64.whl",
+        "pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl",
+        "pyarrow-26.0.1-cp312-cp312-musllinux_1_2_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "psutil": {
+      "exists": true,
+      "version": "7.2.2",
+      "summary": "Cross-platform lib for process and system monitoring.",
+      "releaseFiles": 21,
+      "wheelCount": 20,
+      "linuxX64Wheels": [
+        "psutil-7.2.2-cp313-cp313t-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+        "psutil-7.2.2-cp314-cp314t-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+        "psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+        "psutil-7.2.2-cp36-abi3-musllinux_1_2_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "zstandard": {
+      "exists": true,
+      "version": "0.26.0",
+      "summary": "Zstandard bindings for Python",
+      "releaseFiles": 72,
+      "wheelCount": 71,
+      "linuxX64Wheels": [
+        "zstandard-0.26.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "zstandard-0.26.0-cp311-cp311-musllinux_1_1_x86_64.whl",
+        "zstandard-0.26.0-cp311-cp311-musllinux_1_2_x86_64.whl",
+        "zstandard-0.26.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "opencv-python-headless": {
+      "exists": true,
+      "version": "5.1.0.95",
+      "summary": "Wrapper package for OpenCV python bindings.",
+      "releaseFiles": 10,
+      "wheelCount": 9,
+      "linuxX64Wheels": [
+        "opencv_python_headless-5.1.0.95-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "pillow": {
+      "exists": true,
+      "version": "13.0.0",
+      "summary": "Python Imaging Library (fork)",
+      "releaseFiles": 83,
+      "wheelCount": 82,
+      "linuxX64Wheels": [
+        "pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "pillow-13.0.0-cp311-cp311-musllinux_1_2_x86_64.whl",
+        "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "pillow-13.0.0-cp312-cp312-musllinux_1_2_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "pypdfium2": {
+      "exists": true,
+      "version": "5.15.2",
+      "summary": "Python bindings to PDFium",
+      "releaseFiles": 23,
+      "wheelCount": 22,
+      "linuxX64Wheels": [
+        "pypdfium2-5.15.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "pypdfium2-5.15.2-py3-none-musllinux_1_2_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": false
+    },
+    "pdfplumber": {
+      "exists": true,
+      "version": "0.11.11",
+      "summary": "Plumb a PDF for detailed information about each char, rectangle, and line.",
+      "releaseFiles": 2,
+      "wheelCount": 1,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "cffi": {
+      "exists": true,
+      "version": "2.1.1",
+      "summary": "Foreign Function Interface for Python calling C code.",
+      "releaseFiles": 100,
+      "wheelCount": 99,
+      "linuxX64Wheels": [
+        "cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "cffi-2.1.1-cp310-cp310-musllinux_1_2_x86_64.whl",
+        "cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "cffi-2.1.1-cp311-cp311-musllinux_1_2_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "jdk4py": {
+      "exists": true,
+      "version": "25.0.5.1",
+      "summary": "A JDK shipped in a Python package",
+      "releaseFiles": 5,
+      "wheelCount": 5,
+      "linuxX64Wheels": [
+        "jdk4py-25.0.5.1-py3-none-manylinux_2_17_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": false
+    },
+    "openjdk-bin": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "jdk-bin": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "temurin-jdk": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "zulu-jdk": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "adoptium": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "corretto": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "liberica": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "java-jdk": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "dotnet": {
+      "exists": true,
+      "version": "1.5.1",
+      "summary": "Python Interoperability with the Microsoft .NET Framework",
+      "releaseFiles": 2,
+      "wheelCount": 2,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": false
+    },
+    "dotnet-sdk": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "dotnet-runtime": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "clr-loader": {
+      "exists": true,
+      "version": "0.3.1",
+      "summary": "Generic pure Python loader for .NET runtimes",
+      "releaseFiles": 2,
+      "wheelCount": 1,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "pythonnet": {
+      "exists": true,
+      "version": "3.2.1",
+      "summary": ".NET and Mono integration for Python",
+      "releaseFiles": 2,
+      "wheelCount": 1,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": true
+    },
+    "mono": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "firefox-bin": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "firefox": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "playwright": {
+      "exists": true,
+      "version": "1.66.0",
+      "summary": "A high-level API to automate web browsers",
+      "releaseFiles": 9,
+      "wheelCount": 8,
+      "linuxX64Wheels": [
+        "playwright-1.66.0-py3-none-manylinux1_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": false
+    },
+    "geckodriver": {
+      "exists": true,
+      "version": "0.0.1",
+      "summary": "geckodriver",
+      "releaseFiles": 1,
+      "wheelCount": 0,
+      "linuxX64Wheels": [],
+      "hasCp311OrAbi3Wheel": false
+    },
+    "brotli": {
+      "exists": true,
+      "version": "1.2.1",
+      "summary": "Python bindings for the Brotli compression library",
+      "releaseFiles": 143,
+      "wheelCount": 142,
+      "linuxX64Wheels": [
+        "brotli-1.2.1-cp27-cp27m-manylinux1_x86_64.whl",
+        "brotli-1.2.1-cp27-cp27mu-manylinux1_x86_64.whl",
+        "brotli-1.2.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "brotli-1.2.1-cp310-cp310-musllinux_1_2_x86_64.whl"
+      ],
+      "hasCp311OrAbi3Wheel": true
+    }
+  },
+  "npm": {
+    "@sparticuz/chromium": {
+      "exists": true,
+      "version": "158.0.1",
+      "description": "Chromium Binary for Serverless Platforms",
+      "license": "MIT",
+      "unpackedSize": 76523980,
+      "tarball": "https://registry.npmjs.org/@sparticuz/chromium/-/chromium-158.0.1.tgz",
+      "integrity": "sha512-Dke+49EVhHZTFiaNV65V7+U0WCQMvQp1cDSs14zy5lSPu5hQgkv0Z13L9JOCfTKMGImHEhN9R/BlOugLE+G5Vw==",
+      "dependencies": [
+        "modern-tar"
+      ],
+      "scripts": [
+        "lint",
+        "build",
+        "update",
+        "build:fonts",
+        "test:source",
+        "test:integration",
+        "test:infrastructure"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "tesseract.js": {
+      "exists": true,
+      "version": "7.0.0",
+      "description": "Pure Javascript Multilingual OCR",
+      "license": "Apache-2.0",
+      "unpackedSize": 1411341,
+      "tarball": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz",
+      "integrity": "sha512-exPBkd+z+wM1BuMkx/Bjv43OeLBxhL5kKWsz/9JY+DXcXdiBjiAch0V49QR3oAJqCaL5qURE0vx9Eo+G5YE7mA==",
+      "dependencies": [
+        "bmp-js",
+        "idb-keyval",
+        "is-url",
+        "node-fetch",
+        "opencollective-postinstall",
+        "regenerator-runtime",
+        "tesseract.js-core",
+        "wasm-feature-detect",
+        "zlibjs"
+      ],
+      "scripts": [
+        "start",
+        "build",
+        "profile:tesseract",
+        "profile:worker",
+        "prepublishOnly",
+        "wait",
+        "test",
+        "test:all",
+        "test:browser",
+        "test:node"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "@tesseract.js-data/eng": {
+      "exists": true,
+      "version": "1.0.0",
+      "description": "traineddata for tesseract.js",
+      "license": "MIT",
+      "unpackedSize": 13876967,
+      "tarball": "https://registry.npmjs.org/@tesseract.js-data/eng/-/eng-1.0.0.tgz",
+      "integrity": "sha512-mbTumm6KQPUHyzTPQaF3ObXYnx0SqqfV2nabqFVQBwD6Kl7PhGSLSzOlfFTWy0P3BjghaSKA2W9GB19Jk+ZcTg==",
+      "dependencies": [],
+      "scripts": [],
+      "os": null,
+      "cpu": null
+    },
+    "tesseract.js-core": {
+      "exists": true,
+      "version": "6.1.2",
+      "description": "Tesseract C++ API in Pure Javascript",
+      "license": "Apache-2.0",
+      "unpackedSize": 30606788,
+      "tarball": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-6.1.2.tgz",
+      "integrity": "sha512-pv4GjmramjdObhDyR1q85Td8X60Puu/lGQn7Kw2id05LLgHhAcWgnz6xSdMCSxBMWjQDmMyDXPTC2aqADdpiow==",
+      "dependencies": [],
+      "scripts": [
+        "test",
+        "example"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "webgpu": {
+      "exists": true,
+      "version": "0.6.2",
+      "description": "WebGPU for node",
+      "license": "MIT",
+      "unpackedSize": 137491009,
+      "tarball": "https://registry.npmjs.org/webgpu/-/webgpu-0.6.2.tgz",
+      "integrity": "sha512-3L4GfmqJLvYUIEWJngEQY+2HQiUlAFkg8+P8NDDj3Xx5hHHIFO/r8JW+ynfqBj7kHN4mbnwO74uB+lrRtLhp4Q==",
+      "dependencies": [
+        "debug",
+        "@webgpu/types"
+      ],
+      "scripts": [
+        "cts",
+        "test",
+        "build",
+        "update",
+        "compile",
+        "postinstall",
+        "check-tool-versions"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "djvu-rs": {
+      "exists": true,
+      "version": "0.46.0",
+      "description": "Open and render DjVu files in the browser or Node: pure-Rust WebAssembly, lazy HTTP Range loading, text layer, TypeScript types. MIT, no GPL.",
+      "license": "MIT",
+      "unpackedSize": 1400370,
+      "tarball": "https://registry.npmjs.org/djvu-rs/-/djvu-rs-0.46.0.tgz",
+      "integrity": "sha512-ngVO2NXNx3h0CDMbC44qW+gDzFMAwRrku9+zmAwObeJmIQUAAkhmpUF6rQwRCdnho4uGr6HHjFmOGGB9EuUrqw==",
+      "dependencies": [],
+      "scripts": [],
+      "os": null,
+      "cpu": null
+    },
+    "@kmamal/gpu": {
+      "exists": true,
+      "version": "0.2.1",
+      "description": "WebGPU for Node.js via Google Dawn",
+      "license": "MIT",
+      "unpackedSize": 143516,
+      "tarball": "https://registry.npmjs.org/@kmamal/gpu/-/gpu-0.2.1.tgz",
+      "integrity": "sha512-7dVQZ98w3nZRG7wJnDofh+KgRGVkHo5o1Hr9glPghFw9f+tf8yioGEasR8Riiq5IeB1fhhfDOMTl5ve1T/44Qg==",
+      "dependencies": [
+        "tar"
+      ],
+      "scripts": [
+        "make",
+        "build",
+        "clean",
+        "install",
+        "release",
+        "configure",
+        "download-dawn",
+        "upload-release",
+        "download-release",
+        "download-depot-tools"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "native-dawn": {
+      "exists": true,
+      "version": "0.1.7",
+      "description": "Prebuilt Dawn WebGPU for Node.js and native code: shared library, C headers, and Node-API bindings",
+      "license": "MIT",
+      "unpackedSize": 125550,
+      "tarball": "https://registry.npmjs.org/native-dawn/-/native-dawn-0.1.7.tgz",
+      "integrity": "sha512-B08c+CG/RdiUlcyEiBBaagcKsseRjNymHJSpgKchbLFrYNd7Fx148Tj3gEr15Rk+T/C5uAA7L/BYZDQFORDnww==",
+      "dependencies": [
+        "tar",
+        "@webgpu/types"
+      ],
+      "scripts": [
+        "test",
+        "build",
+        "test:c",
+        "install",
+        "test:types",
+        "test:window",
+        "test:android",
+        "test:package",
+        "test:win-host",
+        "package:binary"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "bun-webgpu": {
+      "exists": true,
+      "version": "0.1.7",
+      "description": "Native WebGPU implementation for Bun runtime",
+      "license": "Apache-2.0",
+      "unpackedSize": 430374,
+      "tarball": "https://registry.npmjs.org/bun-webgpu/-/bun-webgpu-0.1.7.tgz",
+      "integrity": "sha512-KUxUp+oQIf7pPBMD4Hv1TUu7DWaOZ4ciKulTk9to9+Uc8yHoYrMW7L2SJCJ4FHHkywgf/7aLRgRx0b7i6DvGIQ==",
+      "dependencies": [
+        "@webgpu/types"
+      ],
+      "scripts": [],
+      "os": null,
+      "cpu": null
+    },
+    "firefox-bin": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "playwright-firefox": {
+      "exists": true,
+      "version": "1.66.0",
+      "description": "A high-level API to automate Firefox",
+      "license": "Apache-2.0",
+      "unpackedSize": 16602,
+      "tarball": "https://registry.npmjs.org/playwright-firefox/-/playwright-firefox-1.66.0.tgz",
+      "integrity": "sha512-kYNt28SxEbBHNgj/S5y8Ug3r9QLN2+jGqFHFiWN42hp1cs+KO9DsRTipd5B9NaYPK4WLwdBs4zw/Bdzws8FfpQ==",
+      "dependencies": [
+        "playwright-core"
+      ],
+      "scripts": [
+        "install"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "geckodriver": {
+      "exists": true,
+      "version": "8.0.0",
+      "description": "Mozilla's Geckodriver for Node.js",
+      "license": "MIT",
+      "unpackedSize": 69896,
+      "tarball": "https://registry.npmjs.org/geckodriver/-/geckodriver-8.0.0.tgz",
+      "integrity": "sha512-2jGCA6deI5MAjODxmHljPqvaUccGbeeqMUHXlW4k3FNDp4YDpxSI+P5QG+w5KIsnCeuGEfTTNi2euKqHI1eD6Q==",
+      "dependencies": [
+        "undici",
+        "decamelize",
+        "modern-tar",
+        "@zip.js/zip.js"
+      ],
+      "scripts": [
+        "test",
+        "build",
+        "clean",
+        "watch",
+        "test:lint",
+        "test:unit",
+        "check:pack",
+        "postinstall",
+        "test:typecheck"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "@dotnet/runtime": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "dotnet-runtime": {
+      "exists": true,
+      "version": "0.0.1-security",
+      "description": "security holding package",
+      "license": null,
+      "unpackedSize": 434,
+      "tarball": "https://registry.npmjs.org/dotnet-runtime/-/dotnet-runtime-0.0.1-security.tgz",
+      "integrity": "sha512-N/bmLWiIguCCnDYaI9ynThXT1Ff013BnXDwpLLGf9r7P8k/cC2H2I99V0H9NUJRCmCB+IammOS666/TWFRSKWQ==",
+      "dependencies": [],
+      "scripts": [],
+      "os": null,
+      "cpu": null
+    },
+    "pandoc-wasm": {
+      "exists": true,
+      "version": "1.2.0",
+      "description": "Pandoc WASM binary wrapper for use in browsers and Node.js.",
+      "license": "GPL-2.0-or-later",
+      "unpackedSize": 62557913,
+      "tarball": "https://registry.npmjs.org/pandoc-wasm/-/pandoc-wasm-1.2.0.tgz",
+      "integrity": "sha512-4ptkeLBOuOnXiVwXIx7CJsapvMO5bVNiOcFts9qBTu/21HwANgk8IQaODd4t6h1Gsq0bibD9J4MqHbaRwc3XuQ==",
+      "dependencies": [
+        "@bjorn3/browser_wasi_shim"
+      ],
+      "scripts": [
+        "test",
+        "prepare",
+        "setup-demo"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "@embedpdf/pdfium": {
+      "exists": true,
+      "version": "2.15.1",
+      "description": "PDFium WebAssembly for the web platform. This package provides a powerful JavaScript interface to PDFium, enabling high-quality PDF rendering and manipulation directly in web appli",
+      "license": "MIT",
+      "unpackedSize": 7554316,
+      "tarball": "https://registry.npmjs.org/@embedpdf/pdfium/-/pdfium-2.15.1.tgz",
+      "integrity": "sha512-qDH4gEkGSQT0iM+07Hpm3LyvoB7PEFbW3Qyk6+LPkEYLJYfHagkHM1OzYlDq2EDOhJRguykTkzdMOT3/w27x5Q==",
+      "dependencies": [],
+      "scripts": [
+        "lint",
+        "wasm",
+        "build",
+        "clean",
+        "prewasm",
+        "lint:fix",
+        "wasm:dev",
+        "build:all",
+        "wasm:copy",
+        "wasm:build"
+      ],
+      "os": null,
+      "cpu": null
+    },
+    "unpdf": {
+      "exists": true,
+      "version": "3.1.0",
+      "description": "PDF extraction and rendering across all JavaScript runtimes",
+      "license": "MIT",
+      "unpackedSize": 2542804,
+      "tarball": "https://registry.npmjs.org/unpdf/-/unpdf-3.1.0.tgz",
+      "integrity": "sha512-QR8UEfSvfKoj6dJ94p9Ao91ozcyGQlUHwYs3/ev0fYXW++WMBo7KFQYQ9VAvnDzbx+WHeaf/ZsacUaUqnWfhYg==",
+      "dependencies": [],
+      "scripts": [
+        "dev",
+        "lint",
+        "test",
+        "build",
+        "format",
+        "release",
+        "lint:fix",
+        "test:attw",
+        "test:types",
+        "build:pdfjs"
+      ],
+      "os": null,
+      "cpu": null
+    }
+  },
+  "npmSearch": {
+    "ocr wasm": [
+      {
+        "name": "@ryancasas/indra-ocr-wasm",
+        "version": "1.1.0",
+        "description": "Indra OCR running locally in browser WebAssembly workers"
+      },
+      {
+        "name": "wechat-qrcode-ocr-wasm",
+        "version": "0.0.6",
+        "description": "wechat QRCode OCR(微信二维码OCR识别)"
+      },
+      {
+        "name": "tesseract-wasm",
+        "version": "0.11.0",
+        "description": "OCR library built on Tesseract"
+      },
+      {
+        "name": "@llamaindex/liteparse-wasm",
+        "version": "2.23.4",
+        "description": "Fast, lightweight PDF parsing with spatial text extraction — WebAssembly build for browsers"
+      },
+      {
+        "name": "xxhash-wasm",
+        "version": "1.1.0",
+        "description": "A WebAssembly implementation of xxHash"
+      },
+      {
+        "name": "@electric-sql/pglite",
+        "version": "0.6.3",
+        "description": "PGlite is a WASM Postgres build packaged into a TypeScript client library that enables you to run Postgres in the browse"
+      },
+      {
+        "name": "@webassemblyjs/wasm-parser",
+        "version": "1.14.1",
+        "description": "WebAssembly binary format parser"
+      },
+      {
+        "name": "zxing-wasm",
+        "version": "3.1.9",
+        "description": "ZXing-C++ WebAssembly as an ES/CJS module with types"
+      }
+    ],
+    "tesseract wasm": [
+      {
+        "name": "tesseract-wasm",
+        "version": "0.11.0",
+        "description": "OCR library built on Tesseract"
+      },
+      {
+        "name": "glove-env-ocr",
+        "version": "3.0.0",
+        "description": "OCR stdlib adapter for glove-working-environment. Turns a scanned PDF or a photo of a document into text inside the agen"
+      },
+      {
+        "name": "@mateuszp/tesseract-wasm",
+        "version": "0.9.71",
+        "description": "OCR library built on Tesseract"
+      },
+      {
+        "name": "tesseract.js-core",
+        "version": "6.1.2",
+        "description": "Tesseract C++ API in Pure Javascript"
+      },
+      {
+        "name": "node-tesseract-ocr",
+        "version": "2.2.1",
+        "description": "A Node.js wrapper for the Tesseract OCR API"
+      },
+      {
+        "name": "xxhash-wasm",
+        "version": "1.1.0",
+        "description": "A WebAssembly implementation of xxHash"
+      },
+      {
+        "name": "@electric-sql/pglite",
+        "version": "0.6.3",
+        "description": "PGlite is a WASM Postgres build packaged into a TypeScript client library that enables you to run Postgres in the browse"
+      },
+      {
+        "name": "@webassemblyjs/wasm-parser",
+        "version": "1.14.1",
+        "description": "WebAssembly binary format parser"
+      }
+    ],
+    "firefox portable": [
+      {
+        "name": "xdg-portable",
+        "version": "10.6.0",
+        "description": "Determine XDG Base Directory paths (OS/platform portable)"
+      },
+      {
+        "name": "@babel/plugin-bugfix-firefox-class-in-computed-class-key",
+        "version": "8.1.5",
+        "description": "Wraps classes defined in computed keys of other classes affected by https://bugzilla.mozilla.org/show_bug.cgi?id=1887677"
+      },
+      {
+        "name": "@portabletext/editor",
+        "version": "8.3.0",
+        "description": "Portable Text Editor made in React"
+      },
+      {
+        "name": "firefox-profile",
+        "version": "4.7.1",
+        "description": "firefox profile for selenium WebDriverJs, admc/wd or any other node selenium driver that supports capabilities"
+      },
+      {
+        "name": "karma-firefox-launcher",
+        "version": "2.1.3",
+        "description": "A Karma plugin. Launcher for Firefox."
+      },
+      {
+        "name": "fx-runner",
+        "version": "1.8.0",
+        "description": "A node cli to control Firefox"
+      },
+      {
+        "name": "playwright",
+        "version": "1.66.0",
+        "description": "A high-level API to automate web browsers"
+      },
+      {
+        "name": "web-ext-run",
+        "version": "0.2.4",
+        "description": "A tool to open and run web extensions"
+      }
+    ],
+    "jdk portable": [
+      {
+        "name": "xdg-portable",
+        "version": "10.6.0",
+        "description": "Determine XDG Base Directory paths (OS/platform portable)"
+      },
+      {
+        "name": "@portabletext/editor",
+        "version": "8.3.0",
+        "description": "Portable Text Editor made in React"
+      },
+      {
+        "name": "@portabletext/react",
+        "version": "8.0.2",
+        "description": "Render Portable Text with React"
+      },
+      {
+        "name": "@bubblewrap/core",
+        "version": "1.28.1",
+        "description": "Core Library to generate, build and sign TWA projects"
+      },
+      {
+        "name": "@portabletext/repair",
+        "version": "1.0.6",
+        "description": "Structural corrections for Portable Text values"
+      },
+      {
+        "name": "@portabletext/patches",
+        "version": "4.0.0",
+        "description": "Apply Sanity patches to a value"
+      },
+      {
+        "name": "@portabletext/toolkit",
+        "version": "6.1.1",
+        "description": "Toolkit of handy utility functions for dealing with Portable Text"
+      },
+      {
+        "name": "openchemlib",
+        "version": "9.26.0",
+        "description": "Manipulate molecules"
+      }
+    ],
+    "dotnet runtime wasm": [
+      {
+        "name": "@renovatebot/pgp",
+        "version": "2.0.7",
+        "description": "PGP library for renovate"
+      },
+      {
+        "name": "workerd",
+        "version": "1.20261211.1",
+        "description": "👷 workerd, Cloudflare's JavaScript/Wasm Runtime"
+      },
+      {
+        "name": "@cloudflare/workerd-linux-64",
+        "version": "1.20261211.1",
+        "description": "👷 workerd for Linux 64-bit, Cloudflare's JavaScript/Wasm Runtime"
+      },
+      {
+        "name": "@cloudflare/workerd-linux-arm64",
+        "version": "1.20261211.1",
+        "description": "👷 workerd for Linux ARM 64-bit, Cloudflare's JavaScript/Wasm Runtime"
+      },
+      {
+        "name": "@cloudflare/workerd-windows-64",
+        "version": "1.20261211.1",
+        "description": "👷 workerd for Windows 64-bit, Cloudflare's JavaScript/Wasm Runtime"
+      },
+      {
+        "name": "@cloudflare/workerd-darwin-arm64",
+        "version": "1.20261211.1",
+        "description": "👷 workerd for macOS ARM 64-bit, Cloudflare's JavaScript/Wasm Runtime"
+      },
+      {
+        "name": "@napi-rs/wasm-runtime",
+        "version": "1.3.0",
+        "description": "Runtime and polyfill for wasm targets"
+      },
+      {
+        "name": "ruv-fann-wasm",
+        "version": "0.1.3",
+        "description": "WebAssembly neural network runtime for Node.js and browsers: ruv-FANN binaries, SIMD detection and typed ESM bindings."
+      }
+    ],
+    "webgpu dawn node": [
+      {
+        "name": "webgpu",
+        "version": "0.6.2",
+        "description": "WebGPU for node"
+      },
+      {
+        "name": "react-native-webgpu-dawn",
+        "version": "158.1.0",
+        "description": "Dawn (WebGPU) prebuilt binaries and headers, shared by react-native-skia and react-native-webgpu"
+      },
+      {
+        "name": "bun-webgpu",
+        "version": "0.1.7",
+        "description": "Native WebGPU implementation for Bun runtime"
+      },
+      {
+        "name": "react-native-webgpu",
+        "version": "0.28.0",
+        "description": "React Native WebGPU"
+      },
+      {
+        "name": "native-dawn",
+        "version": "0.1.7",
+        "description": "Prebuilt Dawn WebGPU for Node.js and native code: shared library, C headers, and Node-API bindings"
+      },
+      {
+        "name": "@vgpu/adapter-node",
+        "version": "0.6.0",
+        "description": "Node.js GPU adapter for vgpu, using Dawn-based WebGPU bindings."
+      },
+      {
+        "name": "@kmamal/gpu",
+        "version": "0.2.1",
+        "description": "WebGPU for Node.js via Google Dawn"
+      },
+      {
+        "name": "vgpu",
+        "version": "0.6.0",
+        "description": "Public VGPU API entrypoint scaffold for browser, Node, mock, scene, and client typing surfaces."
+      }
+    ],
+    "swiftshader vulkan": [
+      {
+        "name": "@onirenaud/swiftshader-vulkan",
+        "version": "0.1.0",
+        "description": "SwiftShader's Vulkan driver, the CPU implementation Chrome bundles, as a Vulkan ICD for Linux (x64 and arm64): point VK_"
+      },
+      {
+        "name": "@fugood/node-whisper-linux-x64-vulkan",
+        "version": "1.2.0-rc.3",
+        "description": "Native module for An another Node binding of whisper.cpp (linux-x64-vulkan)"
+      },
+      {
+        "name": "@qvac/llm-llamacpp",
+        "version": "0.80.0",
+        "description": "llama addon for qvac"
+      },
+      {
+        "name": "@node-llama-cpp/linux-x64-vulkan",
+        "version": "3.22.4",
+        "description": "Prebuilt binary for node-llama-cpp for Linux x64 with Vulkan support"
+      },
+      {
+        "name": "@fugood/node-whisper-win32-x64-vulkan",
+        "version": "1.2.0-rc.3",
+        "description": "Native module for An another Node binding of whisper.cpp (win32-x64-vulkan)"
+      },
+      {
+        "name": "clayzo",
+        "version": "0.3.28",
+        "description": "Clayzo authoring, preview, review, packaging, and export CLI."
+      },
+      {
+        "name": "@qvac/embed-llamacpp",
+        "version": "0.65.0",
+        "description": "bert addon for qvac"
+      },
+      {
+        "name": "@fugood/node-whisper-linux-arm64-vulkan",
+        "version": "1.2.0-rc.3",
+        "description": "Native module for An another Node binding of whisper.cpp (linux-arm64-vulkan)"
+      }
+    ],
+    "wasm runtime node": [
+      {
+        "name": "workerd",
+        "version": "1.20261211.1",
+        "description": "👷 workerd, Cloudflare's JavaScript/Wasm Runtime"
+      },
+      {
+        "name": "@cloudflare/workerd-linux-64",
+        "version": "1.20261211.1",
+        "description": "👷 workerd for Linux 64-bit, Cloudflare's JavaScript/Wasm Runtime"
+      },
+      {
+        "name": "@tybys/wasm-util",
+        "version": "0.11.0",
+        "description": "WASI polyfill for browser and some wasm util"
+      },
+      {
+        "name": "ruv-fann-wasm",
+        "version": "0.1.3",
+        "description": "WebAssembly neural network runtime for Node.js and browsers: ruv-FANN binaries, SIMD detection and typed ESM bindings."
+      },
+      {
+        "name": "xxhash-wasm",
+        "version": "1.1.0",
+        "description": "A WebAssembly implementation of xxHash"
+      },
+      {
+        "name": "@boltffi/runtime",
+        "version": "0.32.1",
+        "description": "WASM runtime for BoltFFI generated TypeScript bindings"
+      },
+      {
+        "name": "brotli-wasm",
+        "version": "3.0.1",
+        "description": "A reliable compressor and decompressor for Brotli, supporting node & browsers via wasm"
+      },
+      {
+        "name": "@cloudflare/workerd-linux-arm64",
+        "version": "1.20261211.1",
+        "description": "👷 workerd for Linux ARM 64-bit, Cloudflare's JavaScript/Wasm Runtime"
+      }
+    ]
+  }
+}

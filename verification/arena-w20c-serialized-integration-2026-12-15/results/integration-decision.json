@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "2026-12-15-w20c-integration-decision-1",
+  "assistantHeadReviewed": "e913fa27989ca7a8406fff66d48aa09829cbf2f4",
+  "assistantPatchSha256FromW19Base": "cdb15bd1422c2cb3bcbee50aadd6b4bc28404d3e342ad36e52ec121427ce30d4",
+  "decision": "NARROW_SERIALIZED_INTEGRATION",
+  "selectedDeltas": [
+    {
+      "path": "verification/arena-w13-capability-discovery-2026-12-13/scripts/dependency_recovery.py",
+      "reason": "Closes W16-AUDIT-26/27/28 root cause with exclusive w13-extension, no fixed /tmp deletion, mandatory uv executable and receipts outside tracked tree."
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/run_all.py",
+      "reason": "Active checker must not certify historical root-cause wording or deterministic policy replay as causal/live-agent evidence."
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/run_check_summary.py",
+      "reason": "Active summary must remain PARTIAL until independent live telemetry."
+    },
+    {
+      "path": "verification/arena-w16-tooling-accessibility-2026-12-14/scripts/check_cold_start.py",
+      "reason": "Additive --out interface complements W20B env-var output contract; both reserve exclusively outside tracked results."
+    },
+    {
+      "path": "verification/arena-w20-real-agent-validation-2026-12-15/w20_common.py",
+      "reason": "Default receipt output now fresh temp; tracked results require explicit allowance, preventing future historical overwrites."
+    },
+    {
+      "path": "verification/arena-w20b-late-comments-2026-12-15/w20b_common.py",
+      "reason": "Same output-contract hardening for W20B checkers."
+    },
+    {
+      "path": "verification/arena-w20-real-agent-validation-2026-12-15/run_all.py",
+      "reason": "W13 control updated for safe dependency-recovery re-enable while four unsafe smoke scripts remain retired."
+    },
+    {
+      "path": "verification/arena-w13-capability-discovery-2026-12-13/scripts/documents_data.py and three other smoke scripts",
+      "reason": "W20C made the retirement guard unconditional so import/instrumentation cannot reach destructive top-level shutil.rmtree(WORK)."
+    },
+    {
+      "path": "verification/arena-w16-tooling-accessibility-2026-12-14/scripts/check_cold_start.py",
+      "reason": "W20C retained the reserved descriptor and verifies object identity without following symlinks before writing, closing the reserve/write TOCTOU."
+    },
+    {
+      "path": "verification/arena-w20-real-agent-validation-2026-12-15/scripts/validate_real_agent_submission.py",
+      "reason": "W20C separates self-declared receipts from independently recomputed units and refuses eligibility on BLOCKED/unavailable local recompute."
+    }
+  ],
+  "rejectedDeltas": [
+    {
+      "path": "AUDITREPO_OPERATING_MODEL.md",
+      "reason": "Protected canonical file; owner authorization explicitly says CORE/Operating Model remain unchanged in this lane."
+    },
+    {
+      "path": "references/ARENA_CORE_PROMPT.md",
+      "reason": "Protected canonical file; owned by open #673 and not part of this remediation."
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md",
+      "reason": "Assistant rewrote historical §2/§4; W20C uses additive dated correction only and preserves historical text/receipts."
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/turn_policy_replay.py",
+      "reason": "Replacing deterministic replay with another synthetic workload would duplicate the W20 real-agent protocol/simulation boundary; active checkers are corrected instead."
+    },
+    {
+      "path": "verification/arena-w13-capability-discovery-2026-12-13/scripts/documents_data.py and three other smoke scripts",
+      "reason": "Still write into tracked W13 results/; remain retired fail-closed."
+    },
+    {
+      "path": "PR #763 / issue #609 deliverables",
+      "reason": "Separate owner-routed writer lanes; read-only review only."
+    },
+    {
+      "path": "verification/arena-w18-audit-response-2026-12-15/tests/test_arena_remediation_wip.py",
+      "reason": "Reviewed as independent controls; W20C uses its own dated controls instead of copying a foreign WIP test suite wholesale."
+    }
+  ],
+  "historicalArtifactsPreserved": true,
+  "fullOnlineW13Restore": "NOT_TESTED",
+  "realBwrapBrowserE2E": "NOT_TESTED",
+  "liveAgentValidation": "PENDING",
+  "w18IndependentAcceptance": "INCOMPLETE",
+  "merge": "NOT_PERFORMED",
+  "lateIndependentControlIds": [
+    7743329859,
+    7743347221,
+    7743372676
+  ],
+  "otherLaneState": {
+    "pr764": "merged into AuditRepo MAIN c4306861 during W20C; read-only, no branch edit"
+  },
+  "auditRepoMainAtControl": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5"
+}

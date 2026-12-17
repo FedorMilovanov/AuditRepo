@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "2026-12-15-w20c-active-ci-1",
+  "readAt": "2026-12-15T16:50:00Z",
+  "currentPr762Head": "eaf9dc1384a3eff1355df090e5d106dc57209399",
+  "currentHeadCheckRuns": [
+    {
+      "name": "validate",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-15T16:42:37Z",
+      "completedAt": "2026-12-15T16:43:10Z",
+      "workflowRunId": 49592746935
+    },
+    {
+      "name": "preflight",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-15T16:42:37Z",
+      "completedAt": "2026-12-15T16:43:22Z",
+      "workflowRunId": 49592746709
+    }
+  ],
+  "pr763Head": "a7d79c36582e6623c8f59a00a22240c6fe77a3cb",
+  "pr763HeadCheckRuns": [
+    {
+      "name": "validate",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-15T10:06:03Z",
+      "completedAt": "2026-12-15T10:07:21Z"
+    },
+    {
+      "name": "preflight",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-15T10:04:24Z",
+      "completedAt": "2026-12-15T10:05:37Z"
+    }
+  ],
+  "assistantWipHead": "e913fa27989ca7a8406fff66d48aa09829cbf2f4",
+  "assistantWipHostedCheckRuns": {
+    "total": 0,
+    "status": "NOT_TESTED",
+    "reason": "No hosted check runs on the assistant branch; its WIP is not certified by PR #762 CI."
+  },
+  "gbProduct": {
+    "repo": "FedorMilovanov/gb-is-my-strength",
+    "main": "7de3dfafc06a7b47a8902dd52b565997db2fbcff",
+    "deploymentRunId": 49558808964,
+    "deploymentConclusion": "success",
+    "pr2570Merged": true,
+    "pr2570MergeCommitSha": "7de3dfafc06a7b47a8902dd52b565997db2fbcff"
+  },
+  "boundary": "Current-head CI is a gate of this single delivery; W20C will require a new exact-head CI after its own commit. CI waiting does not stop independent mission work.",
+  "pr764Head": "7dac7b80b2244fec30d1e3372bef2832b802fb68",
+  "pr764HeadCheckRuns": [
+    {
+      "name": "validate",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-15T17:20:07Z",
+      "completedAt": "2026-12-15T17:20:43Z",
+      "workflowRunId": 49600635869
+    },
+    {
+      "name": "preflight",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-15T17:19:42Z",
+      "completedAt": "2026-12-15T17:20:11Z",
+      "workflowRunId": 49600635873
+    }
+  ],
+  "auditRepoMainAfterPr764Merge": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
+  "pr764MergedAt": "2026-12-15T17:41:30Z",
+  "pr764MergeCommitSha": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
+  "mergeTreeW20BHeadWithNewMain": {
+    "returnCode": 0,
+    "tree": "6e341d2667c24a10e190f0693426d9129d00d794",
+    "status": "CLEAN"
+  },
+  "mergeTreeStagedW20CWithNewMain": {
+    "returnCode": 0,
+    "tree": "b53e3901ee5a1e125ab5c392959621e395f0fc8d",
+    "status": "CLEAN"
+  }
+}
