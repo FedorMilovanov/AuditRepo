@@ -123,14 +123,38 @@ class ClosurePlannerTests(unittest.TestCase):
     def test_optional_npm_dependency_for_other_platform_is_explicit_skip(self):
         c = copy.deepcopy(CATALOG)
         closure = c["dependencyClosureLock"]["npm"]
-        c["dependencyClosureLock"]["target"]["nodePlatform"] = "darwin"
         root_path = "node_modules/tesseract.js"
-        closure["packages"][root_path]["optionalDependencies"] = {"@ffmpeg-installer/linux-x64": "^4.1.0"}
-        with mock.patch.object(lock.platform, "system", return_value="Darwin"):
-            plan = lock.plan_npm(c, closure["profileArtifactRoots"]["ocr"])
-        self.assertIn("node_modules/@ffmpeg-installer/linux-x64", plan["selectedPaths"])
-        self.assertNotIn("node_modules/@ffmpeg-installer/linux-x64", plan["downloadPaths"])
-        self.assertTrue(any(x["path"] == "node_modules/@ffmpeg-installer/linux-x64" and "exclude" in x["reason"] for x in plan["optionalPlatformSkips"]))
+        optional_path = "node_modules/@esbuild/win32-x64"
+        closure["packages"][root_path]["optionalDependencies"] = {"@esbuild/win32-x64": "0.25.0"}
+        closure["packages"][optional_path] = {
+            "version": "0.25.0",
+            "resolved": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.25.0.tgz",
+            "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+            "expectedSha256": "a" * 64,
+            "expectedBytes": 12345,
+            "os": ["win32"],
+            "cpu": ["x64"],
+        }
+        plan = lock.plan_npm(c, closure["profileArtifactRoots"]["ocr"])
+        self.assertNotIn(optional_path, plan["selectedPaths"])
+        self.assertNotIn(optional_path, plan["downloadPaths"])
+        self.assertNotIn(optional_path, plan["packages"])
+        self.assertTrue(any(x["path"] == optional_path and "exclude" in x["reason"] for x in plan["optionalPlatformSkips"]))
+
+    def test_platform_incompatible_package_is_not_skipped_when_required_edge_reaches_it(self):
+        c = copy.deepcopy(CATALOG)
+        closure = c["dependencyClosureLock"]["npm"]
+        root_path = "node_modules/tesseract.js"
+        optional_path = "node_modules/@esbuild/win32-x64"
+        closure["packages"][root_path]["optionalDependencies"] = {"@esbuild/win32-x64": "0.25.0"}
+        closure["packages"][root_path]["dependencies"] = {"@esbuild/win32-x64": "0.25.0"}
+        closure["packages"][optional_path] = {
+            "version": "0.25.0", "resolved": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.25.0.tgz",
+            "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+            "expectedSha256": "a" * 64, "expectedBytes": 12345, "os": ["win32"], "cpu": ["x64"],
+        }
+        with self.assertRaisesRegex(lock.DependencyLockError, "required npm package is incompatible"):
+            lock.plan_npm(c, closure["profileArtifactRoots"]["ocr"])
 
     def test_npm_target_platform_is_fail_closed(self):
         with mock.patch.object(lock.platform, "system", return_value="Darwin"):

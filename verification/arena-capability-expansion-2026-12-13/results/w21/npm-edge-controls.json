@@ -3,8 +3,10 @@
   "sourceHeadBeforeThisCommit": "27b98841fbc97368063db86fd2f1ff7e0f2e2bc0",
   "optionalPlatformControl": {
     "test": "test_optional_npm_dependency_for_other_platform_is_explicit_skip",
-    "simulatedTarget": "Darwin x64",
-    "expected": "Linux-only optional package remains in planned lock paths but is recorded as platform skip and excluded from downloads"
+    "result": "Incompatible optional-only package is omitted from selected/download/expected installed package paths and recorded in optionalPlatformSkips.",
+    "regressionOnly": true,
+    "reproductionSource": "Reviewer comment 7805739098 reported an actual esbuild@0.25.0 Linux restore that previously PARTIALed because expected tree included win32-x64; this writer has not independently rerun its live archive restore after the fix.",
+    "mandatoryEdgeLimit": "A platform-incompatible package reached over a required edge still fails closed."
   },
   "nestedVersionControl": {
     "receipt": "chromium-dual-core-versions.json",

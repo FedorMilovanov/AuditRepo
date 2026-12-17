@@ -29,7 +29,7 @@
     "mismatchedTransitiveNpmSha256PreflightNoInstaller": "negative-transitive-hash.json"
   },
   "regressionCommand": "python3 scripts/arena-runtime-manager/dependency_lock_test.py",
-  "regressionResult": "22/22 PASS",
+  "regressionResult": "23/23 PASS",
   "exactHeadCi": {
     "head": "5939f917aaa9238a6415efb8c019bbe23dcd17fe",
     "workflowPreflight": {
@@ -104,7 +104,7 @@
     "missing-transitive-preflight.json": "d9cf77533f8be482741ee1c87957096feb2e7e53653112ac351f554d48899944",
     "negative-transitive-hash.json": "b24c81a836a575bf42f92a5df9dfaad750074eef4ef8d42fe3b989e640344c8c",
     "node-runtime-closure.json": "ca4dc74b8940d3a2a89116dcc81d970558e24c7d056d481df7a722c803737066",
-    "npm-edge-controls.json": "4c061e33cc0759729e5a16d4084759875cde829778d4fc44b650b607058a675b",
+    "npm-edge-controls.json": "054813a44a1a1006b2174f52dddfe4e478abd2a8b6aebfee31a720b5d04d165e",
     "ocr-closure.json": "40ca0eb0defa9257c27027731d2cfee8f067f34f6b95e80a47cc6339e8640505",
     "ocr-physical-inventory-replay.json": "f23af2d9cd4c653494a868afb34c528971327e657c453bf96a83ae1a5cb19f48",
     "physical-extra-package-negative.json": "0865e0618af782ba50134bab34282bb746d4d726fe7b4327efc63abfbc49baf2",
@@ -156,8 +156,9 @@
   },
   "optionalPlatformControl": {
     "test": "test_optional_npm_dependency_for_other_platform_is_explicit_skip",
-    "targetSimulation": "Darwin x64",
-    "status": "planner regression only; not actual macOS restore"
+    "behavior": "incompatible optional-only package is omitted from expected physical installation set; incompatible required packages remain fail-closed",
+    "status": "writer regression coverage; live post-fix esbuild archive replay pending independent verification",
+    "requiredEdgeRegression": "test_platform_incompatible_package_is_not_skipped_when_required_edge_reaches_it"
   },
   "coverageReconciliation": {
     "firefox-alt": "writer package closure replayed; browser runtime not tested",

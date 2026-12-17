@@ -215,7 +215,10 @@ def plan_npm(catalog: dict[str, Any], root_artifact_ids: list[str]) -> dict[str,
         if not compatible:
             if not optional_edge:
                 raise DependencyLockError(f"required npm package is incompatible with this OS/CPU: {path}")
-            selected.add(path)
+            # npm omits incompatible optional packages from node_modules. Keep
+            # the locked record out of the expected installed closure as well.
+            # If another required edge reaches this record, its non-optional
+            # queue entry will independently fail closed above.
             optional_skips.append({"path": path, "reason": "lock OS/CPU/libc constraints exclude this host"})
             continue
         selected.add(path)
