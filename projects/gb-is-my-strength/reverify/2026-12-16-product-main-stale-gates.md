@@ -157,3 +157,11 @@ changes and this agent has no Product write access (`git push` → 403, `POST /g
 "Resource not accessible by integration"; re-confirmed 2026-12-16). No Product defect is declared
 closed. Evidence stream:
 `reverify/evidence/2026-12-16-product-main-stale-gates.jsonl`.
+
+**Prepared patches (2026-12-17):** [`repairs/2026-12-17/product-main-stale-gates/`](../repairs/2026-12-17/product-main-stale-gates/)
+carries `G1-gill-chrome-guard.patch` and `G2-dist-smoke-astro-test.patch` plus `PLAN.md` /
+`VERIFICATION.md`. Both apply cleanly to `e86fac109`. G1 was run locally: guard **exit 1 before
+(6 ❌), exit 0 after (23/23 ✅)**, `engine:contracts` exit 0. G2 was verified for syntax and
+applicability only — `strangler:smoke` needs a build (Node ≥ 22.23.4, `dist/`), which this
+sandbox cannot produce, so its green state is **not** claimed. The Product tree was restored
+clean after the checks.

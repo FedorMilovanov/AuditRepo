@@ -1,0 +1,54 @@
+diff --git a/scripts/gill-canonical-chrome-guard.js b/scripts/gill-canonical-chrome-guard.js
+index 7b6f1fd8b..0ba5ffcc0 100644
+--- a/scripts/gill-canonical-chrome-guard.js
++++ b/scripts/gill-canonical-chrome-guard.js
+@@ -39,17 +39,28 @@ console.log('\n═══ Gill canonical mobile-chrome guard (ref v2.9) ═══
+ 
+ const bar = read('src/components/article-pilots/gill-series/GillSeriesMobileBar.astro');
+ const chrome = read('src/components/article-pilots/_shared/series/SeriesReaderChrome.astro');
++const rail = read('src/components/article-pilots/gill-series/GillSeriesRail.astro');
++const settingsBtn = read('src/components/article-pilots/_shared/ReaderMobileSettingsButton.astro');
+ 
+ // ── Canonical theme toggle (day/night SVG icon-swap) ──────────────────────────
+-must(bar, 'gb-theme-toggle', 'канонический .gb-theme-toggle присутствует');
+-must(bar, 'data-fc-action="theme"', 'кнопка темы на sitewide data-fc-action="theme"');
+-must(bar, 'theme-icon-sun', 'SVG-солнце (.theme-icon-sun)');
+-must(bar, 'theme-icon-moon', 'SVG-луна (.theme-icon-moon)');
+-must(bar, 'r="4.5"', 'солнце — канонический circle r=4.5');
+-must(bar, 'M21 12.8A9 9 0 1 1 11.2 3', 'луна — канонический полумесяц path');
++must(rail, 'gb-theme-toggle', 'канонический .gb-theme-toggle присутствует');
++must(rail, 'data-fc-action="theme"', 'кнопка темы на sitewide data-fc-action="theme"');
++must(rail, 'theme-icon-sun', 'SVG-солнце (.theme-icon-sun)');
++must(rail, 'theme-icon-moon', 'SVG-луна (.theme-icon-moon)');
++must(rail, 'r="4.5"', 'солнце — канонический circle r=4.5');
++must(rail, 'M21 12.8A9 9 0 1 1 11.2 3', 'луна — канонический полумесяц path');
+ 
+-// ── Canonical settings gear (not sliders) ─────────────────────────────────────
+-must(bar, 'M19.4 15a1.65', 'иконка «Настройки» — gear/шестерёнка (канон v2.9)');
++// ── Canonical settings trigger: one shared owner, sliders icon (not gear) ──────
++must(settingsBtn, 'M4 7h10M18 7h2M4 17h2M10 17h10', 'иконка «Настройки» — sliders (канон)');
++must(settingsBtn, 'aria-controls', 'триггер настроек делегирует листу через aria-controls');
++mustNot(settingsBtn, 'M19.4 15a1.65', 'gear-иконка настроек (до-канон)');
++
++// ── Тема не живёт в мобильном тулбаре (зеркало browser-contract) ────────────────
++mustNot(bar, 'data-fc-action="theme"', 'кнопка темы в мобильном тулбаре');
++mustNot(bar, 'theme-icon-sun', 'SVG-солнце в мобильном тулбаре');
++mustNot(bar, 'theme-icon-moon', 'SVG-луна в мобильном тулбаре');
++must(bar, 'ReaderMobileActions', 'мобильный бар делегирует действия в ReaderMobileActions');
++must(bar, 'ReaderMobileSettingsButton', 'мобильный бар использует общий триггер настроек');
+ 
+ // ── Forbidden pre-canonical fallbacks (the regression itself) ─────────────────
+ mustNot(bar, 'data-gill-theme-cycle', 'самодельный theme-cycle (text-glyph)');
+diff --git a/src/components/article-pilots/gill-series/GillSeriesMobileBar.astro b/src/components/article-pilots/gill-series/GillSeriesMobileBar.astro
+index d16924dd1..10bd196b1 100644
+--- a/src/components/article-pilots/gill-series/GillSeriesMobileBar.astro
++++ b/src/components/article-pilots/gill-series/GillSeriesMobileBar.astro
+@@ -158,7 +158,7 @@ const page = config.pages[pageId];
+   function initGillThemeSync() {
+     syncGillThemeSegment();
+     document
+-      .querySelectorAll('.mobile-bottom-bar .gb-theme-toggle, .gbs-theme-corner .gb-theme-toggle')
++      .querySelectorAll('.gbs-theme-corner .gb-theme-toggle')
+       .forEach((button) => button.addEventListener('click', () => requestAnimationFrame(() => syncGillThemeSegment())));
+     const settingsButton = document.getElementById('mobSettingsBtn');
+     if (settingsButton) settingsButton.addEventListener('click', () => requestAnimationFrame(() => syncGillThemeSegment()));
