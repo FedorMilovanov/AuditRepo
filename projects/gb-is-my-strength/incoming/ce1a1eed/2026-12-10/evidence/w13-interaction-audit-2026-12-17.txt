@@ -1,0 +1,54 @@
+RECEIPT — W13 «Путь Авраама» interaction audit (main `e86fac1`, full 34-file asset set),
+2026-12-17. Method: replica harness (see w13-atlas-reproduction-2026-12-17.txt) + stepwise
+puppeteer interactions; every step marked to localize pageerrors.
+
+== NEW FINDING F-W13-1: `map is not defined` ReferenceError in production engine glue ==
+File: public/karty/avraam/atlas-w13/66c6ad36a9d15d33-map-engine.js (v0.61.0, production asset).
+Root cause (source-level): the edition glue defines
+  `artwork.onchange=()=>{art(artwork.selectedIndex);map.refreshLabels()}`
+(engine tail offset ~1446 within `window.abrahamAtlasEdition=` block) — but the instance is
+bound only as the PARAMETER of `window.abrahamAtlasEdition.attach=async function(map){...}`
+(offset ~58320). No `window.map` / outer `let map` exists (verified: no `window.map=`,
+no outer binding; the only `const map` decls are unrelated dossier metadata objects).
+Runtime consequence (stepwise marks):
+- `PAGE[art-G]: map is not defined` — EVERY artwork style switch throws AFTER `art()` runs:
+  the switch VISUALLY WORKS (body[data-art] → 'G' then 'A'; relief/detail layer hrefs swap;
+  screenshot evidence: H·Графит dark → A·Рельеф light rendered) but `map.refreshLabels()`
+  is skipped → console/page error + labels not refreshed for the new style.
+- `PAGE[museum-close]: map is not defined` — closing the museum `#collection` dialog throws
+  the same ReferenceError (close-handler path).
+- The `afterprint` handler (tail ~1032418) also calls `map.refreshLabels()` with the same
+  missing binding → will throw after window.print() (not live-triggered; same root cause).
+Peer #763 reported 0 pageerrors — they read `#artwork` statically and did not exercise
+style-switch/close cycles; the defect is real on the shipped asset, non-mount-blocking
+(state=ready unaffected). Suggested fix: capture the instance in a glue-scoped variable
+(e.g., `let mapInst` assigned in attach) and reference it in onchange/afterprint/museum-close.
+
+== Interactions VERIFIED working (stepwise, desktop 1440×1010) ==
+- Artwork A–H: switch applies (data-art A/G observed; light relief rendered visually) — see
+  F-W13-1 for the accompanying error.
+- Journey «Начать путь»: opens; #next → stepRef «2 / 19 · Быт 11:31–32», brief text loads.
+- Sequence «8 этапов» dialog: opens with 8 step blocks.
+- Profile «Профиль» → `#cross` dialog opens ✓; Compare «Сравнить локализации» → #compare
+  visible with selects (8 / 4 options) ✓; Museum «Музей» → `#collection` dialog opens
+  («Собрание · Папирусы, рукописи и находки · 13 →», «Музей на карте», filter chips
+  «Только география/Постройки/Находки/Повествование/Миниатюры на карте», «Архив исследований ·
+  40 источников →») ✓. Card-count claim (peer: 19) NOT independently recounted — counter
+  definition unclear; dialog content verified present.
+- Full asset set (34 files, 26 MB): **zero HTTP ≥400, zero failed requests** — the 404s in
+  the previous receipt were my stripped local set, not the site.
+
+== Peer claims: exact reproductions ==
+- **Mobile story-chip clipping (peer `clippedChips: ["Война царей","Акеда"]`) — EXACT match:**
+  `.me-stories` bar at 390px: scrollWidth 457 > clientWidth 374 (overflow:auto, strip
+  scrolls); «Война царей» r=398 (8px past 390), «Акеда» l=402 (fully outside viewport);
+  page-level overflowX = false. Landscape844: all five chips visible (no clipping).
+- Landscape 844×390: stageH = **317** (peer 317 ✓), labels 24, ovfX false.
+- Mobile nav height = **102** (peer navHeight 102 ✓).
+- Journey/compare/cross/museum open states (peer compareVisible/crossOpen/collection.open) ✓.
+
+Frames: evidence/img/w13-museum.jpg (A·Рельеф light style after switch — visual proof of
+style engine), evidence/img/w13-landscape.jpg (844×390, stageH317, chips all visible).
+
+Limits: single run per step; museum card count not recounted; afterprint path not triggered
+(source-identical root cause); harness = replica structure, not full Astro dist build.
