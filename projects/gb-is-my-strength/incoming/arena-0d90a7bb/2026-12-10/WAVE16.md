@@ -29,41 +29,39 @@ browser measurement. Do not relabel them as G09 or Avraam-map results.
 ## 2. G09 Spatial Atlas remains a separate, changing candidate — PR #2536
 
 Product PR [#2536](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536)
-is still **open and draft**. Its current head is
-`3160388aa2968dfa5eb05b6f6d980019f69a17c6`, based on current Product `main`
-`e86fac109c7d6888d60c0e4c47925e387daf42ca` (21 commits ahead, 0 behind in the
-GitHub compare at read-back). GitHub reports `mergeable=true` and
-`mergeable_state=CLEAN`; the PR remains open and draft, outside `main`, and
-`SpatialAtlasView.tsx` is absent from current Product `main`. It remains the distinct
-10-anchor / 13-cluster G09 scene behind `?atlas=svg` / the Atlas toggle;
-classic/default remains the Product default.
+remains **open and draft**, based on Product `main`
+`e86fac109c7d6888d60c0e4c47925e387daf42ca`. At the latest API read-back, its head
+had advanced from `3160388aa2968dfa5eb05b6f6d980019f69a17c6` to
+`eceb7e30997c78b7a39d277576dde03c7594b989` by one commit, titled “polish G09 spatial
+art direction across REF04/06/09, mobile/tablet, and footer framing.” GitHub reports
+`mergeable=true`, `mergeable_state=BLOCKED`; the current 34 check-runs comprise 29
+queued, 1 success, and 4 skipped. The old head's green checks and artifacts are not evidence for
+this newer head. The review list is empty and `reviewDecision` is unset.
 
-The current head's 26 check-runs are **23 successful and 3 skipped**, with no
-pending or failed conclusions. `Build and audit production-like candidate`,
-`Candidate Merge Gate`, `Browser contract`, and `interactive-audit` passed; the
-production-like job's `Genealogy source and data contracts`, `Genealogy full browser
-release gate`, and `Genealogy reduced-motion release gate` steps also passed. This
-improves technical confidence, but the PR description still calls for browser
-screenshot verification against refs 04/06/09 and owner acceptance. The PR is still
-a draft; GitHub's `CLEAN` state and passing CI are not owner acceptance. The
-owner's latest PR comment lists CI screenshot/diagnostic artifacts for review, but
-this audit did not download or inspect them and found no acceptance verdict. No
-visual/owner acceptance is claimed here.
+A03 comments #7818916430 (pass 12) and #7819764351 (pass 13) explicitly report
+measurements on **the older exact head `3160388aa`**, not `eceb7e3`. Both comments
+are by PR author FedorMilovanov (`author_association=OWNER`); their numeric/rendered
+findings are author-reported claims, not independent AuditRepo measurements or an
+acceptance verdict. At head 316, GitHub check-runs were 23 success / 3 skipped; this
+matches A03's count, but not A09's “24/24 active checks PASS (3 skipped).” Exact
+source mechanics and the inability to retrieve the cited frames are documented in
+evidence24. No Product screenshots/PDF were inspected, and no visual/owner
+acceptance is claimed.
 
-A newer independent A03/RISMER report on this exact head (PR comment
-[#7818916430](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536#issuecomment-7818916430))
-flags L0 label readability at 1024×768 and REF09 L1 readability at 844×390, and
-reports shared-control overlap / print leakage still present. Evidence24 records
-its measurements alongside source-level checks I independently read on head 316.
-I did not reproduce the numeric browser measurements or inspect the images; treat
-them as reviewer-reported visual findings, not an owner verdict.
+The latest head's change list includes `SpatialAtlasView.tsx`, `.css`, `spatialScene.ts`,
+`spatialIcons.tsx`, `genealogy-spatial-contract.mjs`, and `rodosloviye/index.astro`.
+The Astro-file patch only adds `scroll-margin-top: 0`; this does not change the
+reported default-route/CTA semantics. The commit does not modify
+`genealogy-browser-contract.mjs`, where the MCP/non-MCP collision-pair exclusion was
+read on head 316. Those static diff observations do not establish rendered visual
+quality or resolve the reported issues. Current-head CI is still queued; the PR
+remains outside `main`, and classic/default remains the Product default.
 
 The previous head `90c1e973…` had two failed checks (the reduced-motion release
 gate and `Require proven candidate outcome` in Candidate Merge Gate), but that
-check set is **superseded** by the current head and must not be reported as the
-current result. The old Actions log could not be retrieved (HTTP `EOF`); GitHub job
-metadata identified the failed steps. The corresponding release gate and merge
-gate now pass on the current head.
+check set is **superseded**. The old Actions log could not be retrieved (HTTP `EOF`);
+GitHub job metadata identified the failed steps. The corresponding release gate
+passed on head 316; this does not describe the current head `eceb7e3`.
 
 AuditRepo's standalone [`prototype/spatial-atlas-lab/`](../../../prototype/spatial-atlas-lab/)
 remains a separate comparison artifact. Its own prior Chromium 153 report says

@@ -4,6 +4,14 @@ Read-only source/status refresh. No Product files, generated routes, or assets w
 changed. GitHub's current `main`, deployment, and PR records were read separately;
 source/status evidence below does not claim live-browser or owner acceptance.
 
+DATE/CHRONOLOGY CAVEAT
+----------------------
+The trusted session date is 2026-12-10 UTC. GitHub API records read in this refresh
+return Product deployment, PR, check, and comment timestamps from 2026-12-15 through
+2026-12-17, which are future relative to that date. Values below are preserved as
+API-returned metadata, but their chronology is unresolved; do not treat them as an
+as-of-2026-12-10 history or acceptance timeline without a later revalidation.
+
 PRODUCT MAIN AND LATEST SUCCESSFUL PAGES DEPLOYMENT
 ---------------------------------------------------
 Product: FedorMilovanov/gb-is-my-strength
@@ -67,60 +75,97 @@ browser's first-frame dimensions or visually accepts the classic experience.
 G09 SPATIAL ATLAS — SEPARATE PRODUCT PR #2536
 --------------------------------------------
 PR: https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536
-Current state at GitHub read-back:
-  state OPEN · draft true · mergeable true · mergeable_state CLEAN
-  head 3160388aa2968dfa5eb05b6f6d980019f69a17c6
-  base  e86fac109c7d6888d60c0e4c47925e387daf42ca (current main)
-  compare: 21 commits ahead, 0 behind
+Latest PR metadata read-back:
+  state OPEN · draft true · mergeable true · mergeable_state BLOCKED
+  current head eceb7e30997c78b7a39d277576dde03c7594b989
+  base e86fac109c7d6888d60c0e4c47925e387daf42ca (current main)
+  updated_at 2026-12-17T20:24:24Z · review list empty · reviewDecision unset
+  current head check-runs: 34 total · 29 queued · 1 success · 4 skipped
+The current head is one commit beyond `3160388aa`; the new commit is titled
+“polish G09 spatial art direction across REF04/06/09, mobile/tablet, and footer
+framing.” Most current-head check-runs remain queued; no 316 CI result or artifact is
+attributed to eceb7e3.
 
-This current head follows the later candidate commit `a138f61b7ae30695cad9c4bb83e3ad4191244a22`
-(titled as a deterministic instant-scroll / reduced-motion propagation fix) and
-merges current `main` as the second parent. It remains a separate candidate branch;
-`src/components/genealogy/SpatialAtlasView.tsx` is absent from current Product `main`.
-The candidate still proposes its separate 10-anchor / 13-cluster scene behind
-`?atlas=svg` / the Atlas toggle; classic remains the default.
+Historical exact-head snapshot for A09/A03 and the listed CI artifacts:
+  head 3160388aa2968dfa5eb05b6f6d980019f69a17c6 · base e86fac109c7d6888d60c0e4c47925e387daf42ca
+  API then reported OPEN · draft true · mergeable true · mergeable_state CLEAN
+  compare then reported 21 commits ahead, 0 behind
+This head follows `a138f61b7ae30695cad9c4bb83e3ad4191244a22` (deterministic
+instant-scroll / reduced-motion propagation fix) and merges current `main` as its
+second parent. At both 316 and eceb, `src/components/genealogy/SpatialAtlasView.tsx`
+remains absent from current Product `main`; the candidate proposes a separate
+10-anchor / 13-cluster scene behind `?atlas=svg` / the Atlas toggle, while
+classic/default remains the Product main experience.
 
-Completed check-run snapshot for current head `3160388…` (26 total):
-  23 success · 3 skipped · 0 failure or pending conclusions
+Completed check-run snapshot for historical exact head `3160388…` (26 total):
+  23 success · 3 skipped · 0 failed/non-completed check runs
 `Build and audit production-like candidate` passed in 31m22s; `Candidate Merge Gate`,
 `Browser contract`, and `interactive-audit` also passed. In the production-like job,
 `Genealogy source and data contracts`, `Genealogy full browser release gate`, and
-`Genealogy reduced-motion release gate` all passed. The PR/API now reports CLEAN,
-but the PR remains open and draft; its description still requires browser screenshot
-verification against refs 04/06/09 and owner acceptance. No owner/visual acceptance
-was performed here. GitHub mergeability and CI are technical signals only.
+`Genealogy reduced-motion release gate` all passed. This check-run total matches
+A03's 23 pass / 3 skipped, but does not reconcile with A09's claim of 24/24 active
+checks plus 3 skipped.
 
-Current artifact metadata and acceptance boundary:
-  owner comment: https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536#issuecomment-7817378673
-  run 50126126646: `home-browser-contract-50126126646`
-    artifact 17151830034 · 39,358,136 bytes · expires 2026-12-31T18:34:29Z
-  run 50126126646: `runtime-interactive-audit-50126126646-1`
-    artifact 17150638380 · 24,788,715 bytes · expires 2026-12-31T18:49:33Z
-  run 50126126669: `deploy-candidate-contract-50126126669`
-    artifact 17150479821 · 117,296,874 bytes · expires 2026-12-31T18:59:35Z
-GitHub's artifact API listed all three as unexpired at read-back. The owner comment
-describes desktop/mobile light/dark and landscape captures plus diagnostics; the A4
-PDF is explicitly a browser smoke artifact, not physical or page-by-page print
-acceptance. These files were not downloaded or visually inspected in this pass.
-The PR review list was empty and `reviewDecision` null at read-back; artifact
-availability and CI pass do not constitute owner visual acceptance.
+Scope note from separate GitHub endpoints: the commit has 20 check suites; 15 GitHub
+Actions suites completed successfully, while five external integrations (Render,
+Cursor, Claude, Cloudflare Pages, Vercel) were still `queued` with zero check runs.
+The combined commit-status endpoint returned `state=pending` and zero legacy status
+contexts. Thus “no pending” above applies only to the 26 check-run conclusions, not
+the whole commit-status/check-suite view. At the historical 316 snapshot, PR metadata
+reported `mergeable_state=CLEAN`; the latest PR metadata is instead `BLOCKED` on
+`eceb7e3` with 29 check-runs queued, 1 success, and 4 skipped. The PR remains open and
+draft and calls for screenshot review and owner acceptance. No visual acceptance is
+evidenced.
 
-INDEPENDENT EXACT-HEAD VISUAL REPORT — A03/RISMER, NOT OWNER ACCEPTANCE
------------------------------------------------------------------------
+Historical 316 artifact metadata and exact-head provenance:
+  A09 author comment: https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536#issuecomment-7817378673
+  run 50126126646: completed success on head `3160388…`
+    `home-browser-contract-50126126646`, artifact 17151830034 · 39,358,136 bytes
+      · expires 2026-12-31T18:34:29Z
+    `runtime-interactive-audit-50126126646-1`, artifact 17150638380 · 24,788,715 bytes
+      · expires 2026-12-31T18:49:33Z
+  run 50126126669: completed success on head `3160388…`
+    `deploy-candidate-contract-50126126669`, artifact 17150479821 · 117,296,874 bytes
+      · expires 2026-12-31T18:59:35Z
+GitHub's artifact API listed all three as unexpired. A09 describes desktop/mobile
+light/dark and landscape captures plus diagnostics; its A4 PDF is described as a
+browser smoke artifact, not physical or page-by-page print acceptance. I attempted
+to download the `home-browser-contract` and `runtime-interactive-audit` artifacts via
+`gh run download`; both ended in HTTP `EOF` after redirect to the artifact storage
+host, which is not reachable from this sandbox's allowed egress. I did not bypass
+that network boundary; the 117 MB deploy artifact was not attempted. No CI screenshot
+or PDF was opened or visually inspected.
+
+A03 cites `audit/evidence/a03-candidate-2536-2026-12-11/v12-3160388aa/`; pass 13
+cites `v13-3160388aa-journey/`. Direct GitHub Contents API lookups of both paths at
+exact head `3160388…` returned 404, so neither directory was obtained as repository
+content. Artifact metadata and comments are not the files themselves. The latest GraphQL review list was empty and `reviewDecision` unset; the author
+explicitly says in pass 13 that no PASS is claimed. No owner visual acceptance is
+evidenced.
+
+A03/RISMER — PR-AUTHOR-REPORTED EXACT-HEAD FINDINGS; NOT INDEPENDENT MEASUREMENTS
+----------------------------------------------------------------------------------
 Source: PR #2536 comment
 https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536#issuecomment-7818916430
-Comment date: 2026-12-17T19:56:04Z · candidate head: `3160388aa2968dfa5eb05b6f6d980019f69a17c6`
-The reviewer labels this pass 12 and compares the current head with the previous
-`90c1e9731` composition. The reported measurements/findings are attributed to that
-reviewer; AuditRepo did not run the browser comparison or inspect the cited image
-files in `audit/evidence/a03-candidate-2536-2026-12-11/v12-3160388aa/`.
+The GitHub API identifies the author as `FedorMilovanov` with
+`author_association=OWNER`; it returned `created_at` / `updated_at`
+2026-12-17T19:56:04Z, after the trusted session date 2026-12-10, so chronology is
+unresolved (see caveat above). The reported candidate head is
+`3160388aa2968dfa5eb05b6f6d980019f69a17c6`, compared with `90c1e9731`.
+The measurements/findings below are claims in the PR author's comment; AuditRepo did
+not run the browser comparison or inspect the cited image files in
+`audit/evidence/a03-candidate-2536-2026-12-11/v12-3160388aa/`. The author names
+`desktop-1024-90c1e9731.png` and `desktop-1024-3160388aa.png` and says the package
+also contains landscape frames, a PDF, JSON measurements, and harnesses. The directory
+lookup and artifact-download limits above prevented retrieval; none of those files was
+opened.
 
 Reported L0 readability delta at 1024×768:
   previous `90c1e9731`: scene scale 1.06; anchor card 303.2×61.5 px;
     rendered name 36×18 px
-  current `3160388aa`: scene scale 0.4151; anchor card 88×27.4 px;
+  head `3160388aa`: scene scale 0.4151; anchor card 88×27.4 px;
     rendered name 16×8 px; fan leaves 28/28 under 36 px
-The reviewer attributes this to the 960→1200 px rail-open threshold: at 1024×768,
+The author attributes this to the 960→1200 px rail-open threshold: at 1024×768,
 the L0 uses a desktop fit of the full scene rather than a more readable compact
 composition.
 
@@ -128,14 +173,54 @@ Reported short-landscape REF09 L1 at 844×390:
   current scene scale 0.28; card 52.1×23.5 px; rendered name 14×5 px
   portrait reference 390×844: scale 0.9133; card 157.1×73.1 px;
     rendered name 48×17 px
-The reviewer reports that landscape L1 is a reduced copy rather than a readable
+The author reports that landscape L1 is a reduced copy rather than a readable
 composition. Also reported unchanged: `#gbFloatingControls` 44×90 at (328.5,22)
 overlaps `.mcp-top` by 1,364 px² and `.mcp-search` by 1,012 px², and two floating
 controls remain in print output. These numeric overlap/print results were not
 independently reproduced here.
 
+A03 pass 13 — PR-author report on the same old head 316
+-------------------------------------------------------
+Source: https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536#issuecomment-7819764351
+The API identifies the same owner author; `created_at` / `updated_at` returned
+2026-12-17T20:24:24Z (future relative to the trusted session date). This report
+explicitly names head `3160388aa` and says no PASS is claimed. The latest PR head is
+now `eceb7e3`; pass 13 is not evidence about that newer commit.
+
+Further author-reported browser findings, not independently measured here:
+  • `/rodosloviye/` without query: classic graph shown, no `[data-g09-spatial]`;
+    author reports classic card area at 0.5% of canvas (1440×1000) / 1.4% (390×844).
+  • Hero CTA `Исследовать атлас`: author reports it reaches the classic graph, not
+    spatial mode; `/rodosloviye/atlas/` reportedly returns 404.
+  • Dark mode: author reports 12.78:1 / 14.32:1 contrast values.
+  • REF06: author reports all 12 sons visible, cards 134×55.5 px (desktop) / 152.1×62.6
+    px (mobile), rendered names 11 / 12 px; L1 → L2 → Escape reportedly preserves
+    camera transform and opener focus.
+  • REF09: author reports a quick-cluster count of 102 (“Семья Авраама”) while the
+    scene shows 21 cards, without a “21 of 102” explanation.
+Pass 13 says pass 12's 1024×768 / landscape L1 / floating-control overlap / print
+findings remain unchanged. Its cited evidence path is `v13-3160388aa-journey/`; that
+folder and all frames/harnesses remain uninspected for the access reasons above.
+
 Independent read-only source confirmation on exact Product PR head `3160388…` via
 GitHub Contents API (blob IDs shown):
+  `src/components/genealogy/GenealogyTree.tsx`
+    blob 6f42886f9b245e4addf897381e91d2779af5dd31
+    lines 128–145: initial `atlasMode` is `classic`; only `?atlas=svg` switches it to
+      spatial, and the Atlas toggle writes/removes that query
+  `src/components/rodosloviye/RodosloviyeBody.astro`
+    blob 604e3c0c59383805881eec87cf47311d83208649
+    lines 27–29: hero CTA `Исследовать атлас` links to `#genealogy-tree`
+  `src/pages/rodosloviye/index.astro`
+    blob f62a2af15cab271be514b715fd557596b6414a4b
+    lines 65–68: the `#genealogy-tree` target mounts `GenealogyTree`
+  `scripts/genealogy-browser-contract.mjs`
+    blob 6e1388bad72de1c62c4b90c41248c1c829aef4b9
+    lines 1921–1924: default-mode assertion expects `classic`, then clicks
+      `[data-genealogy-atlas-toggle]` to enter spatial mode
+  `src/components/genealogy/spatialScene.ts`
+    blob 88669522bdbb9b6234087047bf070d1709447b89
+    lines 333–337: each cluster's `admittedCount` is set to `members.length`
   `src/components/genealogy/SpatialAtlasView.tsx`
     blob 32aa976aedcaebab51b7a6c9a9d7d20761e16ae7
     lines 236–240: rails initialize open only at window width >= 1200 and height >= 520;
@@ -144,19 +229,23 @@ GitHub Contents API (blob IDs shown):
       otherwise desktop
     lines 348–357: L0 camera fit uses `stageMode`; L1 uses portrait only for compact
       Abraham/tribes scenes and otherwise the generic `fit` mode
+    lines 2696–2703: quick-cluster control displays its label and `admittedCount`
   `src/components/genealogy/SpatialAtlasView.css`
     blob 40aa6e2d576686b7f982ee5ca894f0a3b91b4ceb
     line 501: rail drawer media breakpoint `max-width: 1199px` / `max-height: 519px`
   `scripts/genealogy-browser-contract.mjs`
-    blob 6e1388bad72de1c62c4b90c41248c1c829aef4b9
     lines 1886–1891: collision-pair loop skips when exactly one control class is `mcp-*`;
       therefore the contract does not assert `.mcp-*` × non-MCP overlaps such as the
       reported `.mcp-*` / `#gbFloatingControls` pair
-This static source read confirms the breakpoint/fit and contract-scope mechanics; it
-does not confirm the reported rendered sizes or overlap geometry. The CI `Browser
-contract`/`interactive-audit` pass coexists with this narrower source exclusion and
-is not proof of the owner’s visual acceptance. The PR remains OPEN/DRAFT and no
-submitted PR review or owner visual verdict was present in the checked state.
+These static reads support the route/default/toggle mechanics, count semantics,
+breakpoint/fit behavior, and contract-scope blind spot. They do not confirm the
+reported browser-rendered 0.5%/1.4% areas, exact 21-card display, font/card sizes,
+contrast ratios, click scroll result, 404, overlap geometry, or print output. The
+`eceb7e3` comparison confirms its `index.astro` change is only `scroll-margin-top: 0`;
+it does not change the `GenealogyTree` default or CTA target, and it does not modify
+`genealogy-browser-contract.mjs`. Static source and passing checks on old head 316 are
+not visual acceptance of either 316 or the current PR head. The current PR remains
+OPEN/DRAFT/BLOCKED, has no submitted review, and A03 pass 13 explicitly claims no PASS.
 
 Superseded check snapshot — do not report as current:
   previous head 90c1e973141b3f0af9ebe491de1d0e012ef67e52
@@ -165,11 +254,12 @@ Superseded check snapshot — do not report as current:
   failures: `Genealogy reduced-motion release gate` in “Build and audit
   production-like candidate”, and `Require proven candidate outcome` in
   `Candidate Merge Gate` (run 50056222785)
-Those failures belong to the superseded SHA, not current head 3160388. Fetching the
-old Actions failure log with `gh run view ... --log-failed` returned HTTP `EOF`;
-GitHub job/step metadata identified the failed steps, but detailed log text was
-unavailable. At that earlier read-back the successor head was still running; the
-completed 23-success / 3-skipped result above supersedes that interim status.
+Those failures belong to the superseded SHA, not successor head 3160388 or current
+head eceb7e3. Fetching the old Actions failure log with `gh run view ... --log-failed`
+returned HTTP `EOF`; GitHub job/step metadata identified the failed steps, but
+detailed log text was unavailable. At the earlier 316 read-back its successor checks
+were still running; the completed 23-success / 3-skipped result above superseded that
+interim status. The newest eceb7e3 checks are a separate, still-queued set.
 
 AuditRepo `projects/gb-is-my-strength/prototype/spatial-atlas-lab/` remains an
 independent local lab. Its previously recorded
@@ -242,10 +332,10 @@ PROVENANCE AND SCOPE LIMIT
 Three independent states remain:
   1. classic/default genealogy remains Product `main`'s default and is present in
      the same-SHA latest successful deployment record;
-  2. G09 is an open draft candidate on PR #2536, separate from `main`; its current
-     head has 23 successful / 3 skipped checks, while A03's independent report
-     flags exact-head readability/overlap concerns and owner acceptance remains
-     unrecorded here;
+  2. G09 is an open draft candidate on PR #2536, separate from `main`; latest head
+     `eceb7e3` is blocked with 29 queued / 1 success / 4 skipped check-runs. The
+     historical A03 reports and 23-success / 3-skipped checks are for `3160388aa`; screenshot
+     contents could not be fetched, and visual/owner acceptance remains unrecorded;
   3. selected ASTRO W13 Avraam is integrated through #2570 and included in the
      latest successful Pages deployment, while route attribution conflicts and
      W13-specific contract/sink coverage remain open.
