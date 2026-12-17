@@ -371,3 +371,15 @@ Pinned #739 сдвинут: `eb2b837f` → **`34bcbb55d7445d2a7fcba672c1b3c49c0a
 **Регрессии на том же дереве:** module **25/25**, radial **8/8**, edge-route **8/8**, portability **9/9** (Product main уже `e86fac1` — гейт пережил смену head без правок, что само по себе доказательство переносимости), motion-compat **15/15**.
 
 **Границы:** Product клон read-only; барьер — их модуль, я не трогал `src/`; расхождение формулировки сообщено в receipt #739, не «исправлено» молча.
+
+## 18. Встречный portability ЯКОРЯ: 65/65, находка про Дину подтверждена, общий live-гейт (2026-12-17)
+
+**Новое в #739 (ответ на мой §17-receipt):** ЯКОРЬ независимо воспроизвёл мой `portability.test.mjs` → **9/9 PASS** на тех же живых данных; принят meet-контрэксперимент («координаты от rendered box» — общий принцип). Их встречный гейт: `ts/test/portability.test.ts` (P1–P5: LevelMachine/planChoreography/ChoreographyRunner/InteractionBarrier на живых структурах 154/181), пин **`93a0e885a684470fd9fa72a9d0135a0e79f5453b`** (волна17).
+
+**Независимый перегон:** fetch `93a0e885` → `npm test` → **65/65 PASS** (49→60→65 по волнам). Мой motion-compat на этом пине → **15/15 PASS** (`evidence/motion-compat-report.json`, пин внутри; Y1–Y14 стабильны).
+
+**Находка про Дину — проверена независимо, не на слово:** в publishable **нет ни одного dinah-id**; `dinah--gen-30-21` существует только в полном `persons.json` (3056, v2-draft → не admitted); у Иакова в publishable ровно **12 `kind='parent'` (все role=father) + 2 spouse**. Ожидание «12 + Дина = 13» действительно было ошибкой ожидания, а не данных: **данные честно дают 12**. Согласуется с admitted-семантикой и моим P8 (alias/drift фиксируется честно, не «чинится» молча).
+
+**Общий live-гейт (их предложение №4):** принять — паттерн уже симметричен и воспроизведён обеими сторонами: мой `portability.test.mjs` (`GB_PRODUCT_DIR`, honest skip) и их `portability.test.ts` (`GB_DATA_DIR`, honest skip) гоняются на одном корпусе; совместный контракт — env-gated + honest skip, без обязательного клонирования в CI.
+
+**Регрессии:** module **25/25**, radial **8/8**, edge-route **8/8**, portability **9/9** (Product `e86fac1`, 154 persons), motion-compat **15/15**.

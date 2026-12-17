@@ -1,7 +1,7 @@
 {
   "module": "g09-h-er-edge-route",
   "defect_fixed": "wave-2 fixture marriage bar 136,52→268,52 crossed Рахиль box (154..250)",
-  "generated": "2026-12-17T18:22:25.926Z",
+  "generated": "2026-12-17T18:50:33.323Z",
   "checks": {
     "E1_child_drops_land_on_children": true,
     "E2_drop_channels_distinct": true,

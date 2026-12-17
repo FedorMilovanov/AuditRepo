@@ -1,11 +1,11 @@
 {
   "module": "g09-motion-compat",
   "purpose": "motion compatibility tests → ЯКОРЬ PR #739 (мандат MAX ATLAS)",
-  "yakor_pinned_sha": "8c99ab6cadb4c1986df66e68c3f0f86eb95504cf",
+  "yakor_pinned_sha": "93a0e885a684470fd9fa72a9d0135a0e79f5453b",
   "yakor_source_dir": "/tmp/peer/yakor/ts",
   "yakor_skipped": null,
   "runtime": "node v22.22.3 (--experimental-strip-types)",
-  "generated": "2026-12-17T18:22:08.894Z",
+  "generated": "2026-12-17T18:50:23.486Z",
   "checks": {
     "Y1_yakor_api_present": true,
     "Y2_true_reduced_single_frame": true,

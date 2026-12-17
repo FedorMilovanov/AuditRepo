@@ -4,7 +4,7 @@
  "product_dir": "/tmp/gb-product",
  "product_head": "ref: refs/heads/main",
  "runtime": "node v22.22.3 (--experimental-strip-types)",
- "generated": "2026-12-17T18:22:40.419Z",
+ "generated": "2026-12-17T18:50:33.462Z",
  "module_source_delta": "none (адаптер: names.ru→string, role только у parent, publishable id как есть)",
  "checks": {
   "P1_data_loaded_current_scale": true,
