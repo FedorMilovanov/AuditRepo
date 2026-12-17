@@ -215,9 +215,9 @@ CSS states = 18 runs, plus a 961–1360 px delta sweep.
 
 | CSS state | `.font-step--sm/--lg` | handle | `::before` | track h | part-TOC handle | A+/A− tap | page errors |
 |---|---|---|---|---|---|---|---|
-| pristine `main` | **20.98×13 / 33.89×21** ❌ | 48×5 | none | 42 | 48×5 | 110 / 105 ✅ | 0 |
-| recorded `63d531b` | 44×44 / 44×44 ✅ | 48×28 | 40×4 block | 50 | 48×5 | 110 / 105 ✅ | 0 |
-| **B′** | **44×44 / 44×44** ✅ | **48×28** | **40×4 block** | 50 | **48×5** | 110 / 105 ✅ | 0 |
+| pristine `main` | **20.98×13 / 33.89×21** ❌ | 48×5 → **48×3.78** (clean harness, see below) | none | 42 → 40 | 48×5 | 110 / 105 ✅ | 0 |
+| recorded `63d531b` | 44×44 / 44×44 ✅ | 48×28 | 40×4 block | 50 → 48 | 48×5 | 110 / 105 ✅ | 0 |
+| **B′** | **44×44 / 44×44** ✅ | **48×28** | **40×4 block** | 50 → 48 | **48×5** | 110 / 105 ✅ | 0 |
 
 Identical for every width 320/390/430 and both themes; part-TOC handle and the tap-driven
 `A−/A+` behaviour are unchanged from the recorded repair. B′ therefore reproduces the verified
