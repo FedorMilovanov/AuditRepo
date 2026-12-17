@@ -1,109 +1,112 @@
 # Wave 16 — current Product-state recheck
 
-Updated 2026-12-17 after the Product moved again. This is an applicability and
-provenance refresh, not a Product change. The evidence deliberately distinguishes
-the deployed classic genealogy, the still-open G09 candidate, and the separately
-integrated ASTRO W13 Avraam map.
+This is a read-only provenance and applicability refresh after Product `main` and
+its Pages deployment advanced. Keep three Product states distinct: classic/default
+genealogy in `main`; the separate G09 candidate PR #2536; and the integrated ASTRO
+W13 Avraam map. CI, source hashes, and a deployment record are technical evidence,
+not visual or owner acceptance.
 
 Evidence: [`evidence/24-current-main-revalidation.txt`](evidence/24-current-main-revalidation.txt).
 
-## 1. WAVE15 still reproduces for classic/default genealogy only
+## 1. Classic/default genealogy is still the Product `main` experience
 
-Current Product `main` is `e86fac109c7d6888d60c0e4c47925e387daf42ca`. The newest
-successful GitHub Pages deployment observed is deployment `8627893792` at
-`b17c05666f3c4479781d4f6b7f8e73eab228b5f7` (`success`, 2026-12-17 09:42 UTC).
-The later `e86fac1` main commit came from release-pipeline PR #2577 at 12:24 UTC;
-there was no deployment at `e86fac1` in the deployment records checked. The
-`b17c056..e86fac1` diff is limited to four release/Reader contract files and does
-not touch genealogy or the W13 route. Do not label the latest deployed SHA and the
-latest source `main` SHA as the same state.
+Current Product `main` is `e86fac109c7d6888d60c0e4c47925e387daf42ca`. The latest
+successful GitHub Pages deployment record is #8632390485, also on that exact SHA
+(`github-pages`, `success`; environment URL `https://gospod-bog.ru/`). The previous
+successful record, #8627893792, was on `b17c05666f3c4479781d4f6b7f8e73eab228b5f7`.
+The earlier claim that `e86fac1` had not deployed is superseded. A deployment record
+is not a live-browser visit or visual acceptance.
 
-Against the original source anchor `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5`,
-the classic renderer, CSS, semantic projection, layout, theme, `/rodosloviye/`
-wrapper, and publishable relations retain the same blobs. Only
-`data/genealogy/v2/publishable/persons.json` and `meta.json` differ in that source
-area; the person-data change is the editorial significance string for
-`rhesa--luk-3-27`. The certified corpus remains **154 persons / 181 relations**.
+The complete `b17c056..e86fac1` source diff is limited to four release/Reader
+contract files and does not touch genealogy or W13 route/engine files. WAVE15's
+classic/default genealogy result therefore remains applicable to current `main`:
+154 persons / 181 relations; the zero-dependency `scene-layout.test.mjs` was rerun
+at current `main` and passed **30/30**. The prior executed badge-budget and
+projection replays at the same Product SHA match their evidence after the recorded
+output normalizations. These are source/data replays, not a fresh first-frame
+browser measurement. Do not relabel them as G09 or Avraam-map results.
 
-On Product `main@e86fac1`, the old witnesses reproduce:
-
-- `scene-layout.test.mjs`: **30/30 pass**;
-- `badge-budget.mjs`: matches `evidence/23-badge-budget.txt` after normalizing
-  only the checkout-root string;
-- `projection-replay.mjs` and its curve JSON: match `evidence/21` after
-  normalizing the checkout-root string and dropping the two generated-output
-  footer lines.
-
-These results preserve WAVE15's height thresholds, three-name discriminator and
-floor-of-three retraction for the **classic/default ReactFlow/Dagre genealogy**.
-They do not establish the browser's actual first-frame dimensions or visually
-accept any alternate renderer. The 154-node / 170-drawn-parent-edge replay and
-classic badge measurements must not be relabeled as G09 or Avraam-map results.
-
-## 2. G09 Spatial Atlas remains a separate Product candidate — PR #2536
+## 2. G09 Spatial Atlas remains a separate, changing candidate — PR #2536
 
 Product PR [#2536](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536)
-remains **open and behind current `main`** at head
-`8d09404dd0119806e7b0df6c3c035716f684048a`, based on
-`517289d1ab1d12e783ab130841e7040060617c50`. Its current description calls this a
-draft candidate pending browser screenshot verification and owner acceptance. It
-proposes the distinct 10-anchor / 13-cluster G09 scene behind `?atlas=svg` / the
-Atlas toggle; `SpatialAtlasView.tsx` is absent from current Product `main`.
+is still **open and draft**. Its current head is
+`3160388aa2968dfa5eb05b6f6d980019f69a17c6`, based on current Product `main`
+`e86fac109c7d6888d60c0e4c47925e387daf42ca` (21 commits ahead, 0 behind in the
+GitHub compare at read-back). GitHub reports the PR mergeable but `BLOCKED`; the
+candidate remains outside `main`, and `SpatialAtlasView.tsx` is absent from current
+Product `main`. It remains the distinct 10-anchor / 13-cluster G09 scene behind
+`?atlas=svg` / the Atlas toggle; classic/default remains the Product default.
 
-The candidate head has **23 successful and 3 skipped check-runs** at the queried
-head. That is useful technical evidence, not owner visual acceptance: the product
-issue still requires the real runtime/data boundary, refs 04/06/09, and the
-specified desktop/mobile/light/dark/landscape interaction journey. WAVE15's
-classic badge counts and P1/P2 experiments do not describe this candidate.
+The latest head's 24 check-runs were **13 successful, 8 in progress, and 3
+skipped** (no failed conclusion in that snapshot). The `Browser contract` and
+production-like build/audit were still running. This is a moving CI snapshot, not
+a completed acceptance run. The PR description still calls for browser screenshots
+against refs 04/06/09 and owner acceptance. No such visual/owner acceptance was
+performed in this audit; passing checks cannot substitute for it.
 
-AuditRepo `main@283b1e9677ed71ae7050fe2184edb198aa31d24b` now also contains a
-separate standalone [`prototype/spatial-atlas-lab/`](../../../prototype/spatial-atlas-lab/).
-Its Chromium 153 harness reports `ok: true` for its own genealogy/cartography lab
-and includes desktop/mobile captures. The lab README identifies its own Product
-anchor; it is **not** Product runtime, not PR #2536, and not production or owner
-acceptance evidence. Keep those prototype screenshots useful as comparison
-material, but do not substitute them for the G09 candidate's exact-head acceptance.
+The previous head `90c1e973…` had two failed checks (the reduced-motion release
+gate and `Require proven candidate outcome` in Candidate Merge Gate), but that
+check set is **superseded** by the current head and must not be reported as the
+current result. The old Actions log could not be retrieved (HTTP `EOF`); GitHub job
+metadata identified the failed steps. The new head includes later candidate work
+and a merge of current `main`; its final checks were still pending at read-back.
 
-## 3. ASTRO W13 Avraam is a different, integrated MAPS route
+AuditRepo's standalone [`prototype/spatial-atlas-lab/`](../../../prototype/spatial-atlas-lab/)
+remains a separate comparison artifact. Its own prior Chromium 153 report says
+`ok: true` for that lab and includes desktop/mobile captures; it was not rerun here.
+It is not Product runtime, not PR #2536, and not production or owner-acceptance evidence.
+
+## 3. ASTRO W13 Avraam is integrated and included in the successful deployment
 
 The selected ASTRO W13 edition is `/karty/avraam/`, not `/rodosloviye/` and not
 G09. Product PR [#2570](https://github.com/FedorMilovanov/gb-is-my-strength/pull/2570)
-was merged on 2026-12-15 (head `3af87ddb60026d361c4bca0a11a2fcca09e1b616`, merge
-`7de3dfafc06a7b47a8902dd52b565997db2fbcff`); its merged head has 51 successful
-and 4 skipped check-runs. The earlier source/release PR #2557 is closed unmerged.
-The current edition registry selects `W13`, and the current source route imports
-`AvraamMap.astro`, whose stage carries `data-atlas-edition="W13"`.
+was merged on 2026-12-15 as `7de3dfafc06a7b47a8902dd52b565997db2fbcff`; the
+merged-head check snapshot had 51 successful and 4 skipped checks (technical CI,
+not visual or rights acceptance). Earlier PR #2557 is closed unmerged and is not
+this release's provenance. Current `main` selects W13 and imports the versioned
+route; deployment #8632390485 is on that same `e86fac1` SHA. This verifies
+source/deployment provenance, not the live page's rendering.
 
-The successful Pages deployment at `b17c056` post-dates the #2570 merge and
-contains the versioned W13 route and map-engine assets. The deployment is a
-production deployment record; this pass did **not** open `/karty/avraam/` in a
-live browser. Product `main` has since advanced to `e86fac1`, but that SHA was not
-yet present in the Pages deployment records queried.
+At current `main`, **33/33** files listed in W13 `integrity.json` match their
+SHA-256 entries. The route has **38 photo records** (36 Commons URLs and 2 other
+external URLs); decoded `src`/`thumb` filenames agree for all 36 Commons pairs.
+The pinned Commons registry contains 94 entries but has **0 exact filename matches**
+for those 36 route filenames. This is a registry coverage gap, not proof of a
+missing image or an unlicensed image. Hash integrity proves byte identity only; it
+does not establish license or attribution rights.
 
-At current `main`, all **33/33** entries in W13 `integrity.json` verify. The route
-SHA-256 is
-`1d0708dfd4909c484d614896eaa6af0e335319ebafcc3edf3362190b6903c18e`; the map-engine
-SHA-256 is
-`66c6ad36a9d15d338217880b73a085e981f66bc50d88b9984a6b795b90eb7024`.
-The route has 38 photo records (36 Commons URLs and 2 other external URLs). The
-pinned Commons registry has 94 entries and 0 exact filename matches for those 36
-route filenames; paired decoded `src`/`thumb` filenames agree. This is a registry
-coverage gap, **not** proof an image is missing or unlicensed.
+Three current route-internal `alt`/`credit` contradictions remain:
 
-Three route-internal attribution contradictions remain: both Ein Qedeis expedition
-records at `places[16].photos[0..1]` describe Benno Rothenberg / NLI CC BY 4.0 in
-`alt`, while their `credit` fields say CC BY-SA and LOC/PD respectively; at
-`places[18].photos[1]`, `alt` describes Little Savage / public domain while
-`credit` says CC BY-SA / BiblePlaces. These are metadata inconsistencies, not a
-finding about the canonical license. Rights/credit remediation and edition-aware
-acceptance remain separate post-release work; do not edit generated assets or
-claim these discrepancies resolved from hash integrity alone.
+- `places[16]` (`kadesh`), photos `[0]` and `[1]`: `alt` identifies Benno Rothenberg
+  / Meitar Collection / National Library of Israel / Pritzker collection and CC BY
+  4.0; the corresponding `credit` fields say CC BY-SA and PD / LOC Matson heritage.
+- `places[18]` (`lahairoi`), photo `[1]`: `alt` describes Little Savage as public
+  domain; `credit` says CC BY-SA / BiblePlaces Negev heritage.
 
-## 4. Applicability and next step
+These are conflicts between fields in the selected route, not a determination of
+the canonical licenses. Do not treat integrity hashes as rights evidence, and do
+not edit generated W13 assets or claim these conflicts resolved without an approved
+owner/export.
 
-Keep every WAVE15 conclusion explicitly scoped to classic/default genealogy. If
-G09 is accepted, measure its own scene and camera against its own exact head and
-owner references; do not transplant the classic badge fix by analogy. Track W13
-as a separate MAPS route: the selected edition is integrated and present in the
-latest successful deployment, while its three route-metadata credit conflicts
-remain open and the direct live-browser check was not performed here.
+The existing Product photo-integrity contract passes, but **does not cover the
+selected W13 route**. `scripts/map-photo-integrity-contract-test.js` enumerates
+legacy `karty/*/route.json` routes, checks 116 photos / 232 pinned Commons endpoints
+across ten free maps, and explicitly locks the legacy `karty/avraam/route.json`.
+The W13 route lives separately under `public/karty/avraam/atlas-w13/`, outside that
+enumeration. The legacy test's “avraam locked” result is not W13 coverage.
+
+The current W13 map engine also retains two data-derived caption sinks:
+`innerHTML` at lines 3693 (photo swipe) and 3710 (photo open) of
+`66c6ad36a9d15d33-map-engine.js`. The current 38-photo W13 route has **zero raw
+`<` characters in `label`/`credit`**. Record this as a source-level sink and route-
+coverage gap, not as proof of an exploitable or live XSS. No browser exploit or live
+route check was performed.
+
+## 4. Scope and next evidence
+
+Keep WAVE15 conclusions scoped to classic/default genealogy; evaluate G09 only on
+its exact current PR head and required owner/browser journey; and track W13 as a
+separate MAPS route. No Product source, generated route, engine, or image was
+changed. Remaining evidence gaps are a final exact-head CI result and owner/browser
+acceptance for G09, a route-aware photo-integrity check and rights review for W13,
+and a direct live-browser inspection of `/karty/avraam/` if separately authorized.
