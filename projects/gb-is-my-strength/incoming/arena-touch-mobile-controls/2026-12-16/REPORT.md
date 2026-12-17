@@ -72,11 +72,11 @@
 
 ### Supplemental witness `LIBRARY-HANDLE-DIRECTION-AND-CLOSE-CONTROLS`
 
-- Purpose: extend the existing candidate's one-direction handle test and verify that the library still has working explicit/non-drag close paths; this does not change its candidate classification.
-- Method: on Gill I at touch viewport `390×844`, open the library with a real CDP touch tap on `#gb-hl-fab`; in separate sessions drag the center of `#gb-hl-handle` 190 px down and up, then separately test backdrop tap, Escape, and touch tap on `#gb-hl-close`. Record dialog/ARIA/inert state, panel/handle geometry, FAB expanded state, focus, and page errors.
-- Results: both handle drags leave the panel open and unchanged at `top≈135 px`, `390×709 px`, transform `none`; handle remains `34×4 px`. Backdrop tap, Escape, and close-button touch each close the panel, set `aria-hidden=true` and `inert`, set FAB `aria-expanded=false`, and restore focus to `#gb-hl-fab`. All five cases report `errors: []`.
-- Evidence: [probe21.json](evidence/probe21.json); [harness](harness/probe21.mjs).
-- Scope: one Chromium mobile emulation, not physical-device evidence; confirms no-op for both handle directions and functioning close paths, but does not establish whether drag is a promised product interaction.
+- Purpose: extend the handle's one-direction test, check whether vertical drag anywhere on the panel moves/dismisses it, and verify explicit/non-drag close paths; candidate classification remains owner-dependent.
+- Method: on Gill I at touch viewport `390×844`, open the library with a real CDP touch tap on `#gb-hl-fab`; in separate sessions drag the center of `#gb-hl-handle` 190 px down/up, swipe down 220 px from the title and list, then separately test backdrop tap, Escape, and touch tap on `#gb-hl-close`. Record dialog/ARIA/inert state, panel/handle geometry, FAB expanded state, focus, list scroll, and page errors.
+- Results: handle swipes in both directions and downward swipes from title and list leave the panel open and unchanged at `top≈135 px`, `390×709 px`, transform `none`; handle remains `34×4 px`. The list has no overflow at this empty-state (`scrollHeight=clientHeight=318`). Backdrop tap, Escape, and close-button touch each close the panel, set `aria-hidden=true` and `inert`, set FAB `aria-expanded=false`, and restore focus to `#gb-hl-fab`. All seven cases report `errors: []`.
+- Evidence: [probe21.json](evidence/probe21.json) (handle + explicit close paths), [probe28.json](evidence/probe28.json) (title/list origin); [probe21 harness](harness/probe21.mjs), [probe28 harness](harness/probe28.mjs).
+- Scope: one Chromium mobile emulation, not physical-device evidence; confirms tested drags do not move the panel and explicit close paths work, but does not establish whether panel dragging is a promised product interaction.
 
 ### Observation `TOUCH-LIBRARY-HANDLE-DRAG-NOOP`
 
@@ -308,7 +308,7 @@ These checks resolve the remaining exploratory items without adding new defect c
 - `REPORT.md` — findings and claim boundaries;
 - `commands.log` — reproduction and evidence-copy commands;
 - `evidence/` — JSON/browser output and selected screenshots;
-- `harness/` — touch harness, probes 1–27 and focused retest.
+- `harness/` — touch harness, probes 1–28 and focused retest.
 
 [swipe-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/js/floating-cluster-controller.js#L3262-L3273
 [library-source]: https://github.com/FedorMilovanov/gb-is-my-strength/blob/7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f/js/reader-library-presenter.js#L350-L362

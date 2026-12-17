@@ -208,3 +208,9 @@ LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bi
 cp /tmp/touch-evidence-probe27.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe27.json
 cp /tmp/arena-browser/probe27.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe27.mjs
 # PASS: left/right swipe on a menu chapter link leave menu open and URL unchanged; vertical drag also leaves it open/URL unchanged, with no scroll because scrollHeight=clientHeight=844; no peek or JS errors.
+
+# Test whether the reader library responds to downward drag from title/list as well as its visual handle; separate fresh open per gesture.
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe28.mjs > /tmp/touch-evidence-probe28.json
+cp /tmp/touch-evidence-probe28.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe28.json
+cp /tmp/arena-browser/probe28.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe28.mjs
+# PASS/OBSERVED: title/list-origin downward swipes leave panel open and at same geometry; list has no overflow in empty state. Confirms no tested panel drag, but gesture contract remains open; no JS errors.
