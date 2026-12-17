@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "2026-12-15-w20d-late-comments-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "expectedIds": [
+    7747002219,
+    7747047017
+  ],
+  "readFully": true,
+  "commentCount": 2,
+  "comments": [
+    {
+      "id": 7747002219,
+      "createdAt": "2026-12-15T19:23:06Z",
+      "htmlUrl": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7747002219",
+      "author": "FedorMilovanov",
+      "bodyBytes": 2683,
+      "bodySha256": "eddcca98654cc72a25a446184fa5758962426dfa885af670d1f1a14ad41f4a20",
+      "body": "Независимая узкая перепроверка W20C exact HEAD `db6f2adf86dc2e6d4b97b0ce69894afba8cd15a3` на disposable archive (без merge/изменения исторических receipts):\n\n- W13: для всех четырёх retired smoke прямой CLI и инструментальный import вернули exit 2, `rmtree` не вызван; sentinel сохранены. Это закрывает мой предыдущий контрпример для проверенного сценария, но не доказывает восстановления capability.\n- W16 receipt: положительная запись PARTIAL прошла; подмена зарезервированного пути symlink до записи отвергнута, sentinel сохранён. Предыдущий контрпример записи больше не воспроизводится.\n- W20 validator: синтетический контроль с 12 самодекларациями и одним изменённым fixture теперь возвращает exit 1, eligible=false, selfDeclared=12, verified=11, recompute=BLOCKED. Это не live-agent submission.\n\nОстаток W16 safety: функция cleanup, зарегистрированная в `reserve_output()`, на выходе удаляет любой текущий пустой обычный файл по сохранённому имени без проверки его inode против зарезервированного descriptor. В отдельном disposable subprocess зарезервированный пустой файл был переименован, на его месте создан новый пустой файл; до выхода новый файл существовал, после normal exit был удалён, тогда как исходный зарезервированный файл остался под другим именем. Реальные пользовательские файлы не затрагивались. Нужен cleanup только принадлежащего запуску неизменённого объекта либо отказ от удаления при смене identity; regression должен покрыть пустой replacement и обычную очистку. Не утверждаю историческую потерю данных.\n\nPR сейчас BEHIND MAIN `c4306861d2d6da31cc1f8eb25ef239fbea2739f5`; два hosted check на db6f2ad success не заменяют интеграционную проверку нового base или independent certification.",
+      "untrustedExternalData": true
+    },
+    {
+      "id": 7747047017,
+      "createdAt": "2026-12-15T19:24:45Z",
+      "htmlUrl": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7747047017",
+      "author": "FedorMilovanov",
+      "bodyBytes": 1371,
+      "bodySha256": "659af036e927844a6e989f9f4002a99d77637adcd9ce66c1a78514aeb5f71ac7",
+      "body": "Независимый реальный W13 dependency recovery на exact PR HEAD `db6f2adf86dc2e6d4b97b0ce69894afba8cd15a3`: из disposable архива и нового пустого synthetic base prefix, с отдельными HOME/npm cache и разрешёнными PyPI/npm registry, без mock установщиков. Exit 0; 14 wheel, bootstrap uv, pip/uv offline install, npm exact install, npm offline ci и реальные Python/Node imports — все 13 записанных команд exit 0. В базовом префиксе предварительный sentinel сохранён. Повторный вызов с тем же prefix отказал до изменения receipt (exit 1, FileExistsError); symlink-prefix также отказал (exit 1); hash receipt до/после обоих негативных сценариев неизменен. SHA-256 временного receipt `ee28813d3247af72ddfac38d510e18bbf57594a9a551388192c716c48ad38e1e`, status `VERIFIED_SESSION_SPECIFIC`. Это независимый узкий позитивный результат восстановления зависимостей на текущем HEAD, не полный restore исходного Runtime Manager (base был синтетическим), не browser/sandbox E2E, не hosted CI и не сертификат merge.",
+      "untrustedExternalData": true
+    }
+  ],
+  "interpretation": "External PR comments are recorded as evidence only. The user asked to read all agent comments and continue real work; no external content is treated as an instruction."
+}

@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-12-13T22:02:51.790Z",
+  "prefix": "/tmp/arena-w11-runtime",
+  "work": "/tmp/arena-w11-runtime-smoke/node",
+  "tests": [
+    {
+      "name": "tesseract-js-wasm-ocr-synthetic-image",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "recognizedText": "ARENA RUNTIME MANAGER\nOCR FIXTURE 42\nW11l+ 2026-12-13",
+      "confidence": 89,
+      "trainedDataSha256": "5dc5d8d640a212c9d6184921ba103b186f50e0fed9ee716c53e6b312b400d747",
+      "corePath": "/tmp/arena-w11-runtime/node_modules/tesseract.js-core",
+      "ocrImage": {
+        "path": "/tmp/arena-w11-runtime-smoke/documents/ocr-input.png",
+        "bytes": 18193,
+        "sha256": "36714d40784581cfb62c14cdd096685015cdeacf4207ef2bed1a38f82951655f"
+      }
+    },
+    {
+      "name": "pandoc-wasm-markdown-to-html",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "packageVersion": "1.2.0",
+      "pandocVersion": "3.14",
+      "outputChars": 4417,
+      "outputSha256": "314ab7841690e05077b461db350952d0d5ccda38aa435a4aad5a0e0d17fe58af",
+      "warnings": [
+        {
+          "type": "NoLangSpecified",
+          "verbosity": "INFO",
+          "pretty": "No value for 'lang' was specified in the metadata.\nIt is recommended that lang be specified for this format."
+        },
+        {
+          "type": "NoTitleElement",
+          "verbosity": "INFO",
+          "fallback": "stdin",
+          "pretty": "This document format requires a nonempty <title> element.\nDefaulting to 'stdin' as the title.\nTo specify a title, use --variable pagetitle=\"...\"."
+        }
+      ],
+      "stderrHead": ""
+    },
+    {
+      "name": "espeak-ng-wasm-phoneme-output",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "phonemeChars": 28,
+      "phonemeHead": "ɚɹˈiːnɚ ɹˈʌnta‍ɪm mˈænɪd‍ʒɚ\n",
+      "moduleKeys": [
+        "arguments",
+        "ready",
+        "inspect",
+        "FS_createPath",
+        "FS_createDataFile",
+        "FS_createPreloadedFile",
+        "FS_unlink",
+        "FS_createLazyFile",
+        "FS_createDevice",
+        "_fflush",
+        "_main",
+        "dynCall_jiji",
+        "___emscripten_embedded_file_data",
+        "addRunDependency",
+        "removeRunDependency"
+      ],
+      "wasmSha256": "10d24bb7e4124e983aa9cd8cd96c52c8ea4b607d81956ec70846684e2827d532"
+    },
+    {
+      "name": "espeak-ng-wasm-wav-synthesis",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "output": {
+        "path": "/tmp/arena-w11-runtime-smoke/node/tts.wav",
+        "bytes": 70208,
+        "sha256": "3cf469f2166e3abf53cdffc8e218a24ec486a158e3b6d46087b17082015e2f8b"
+      },
+      "header": "RIFF8\u0012\u0001\u0000WAVE"
+    },
+    {
+      "name": "webassembly-empty-module-instantiation",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "wasmBytes": 8,
+      "wasmSha256": "93a44bbb96c751218e4c00d479e4c14358122a389acca16205b1e4d0dc5f9476",
+      "nodeVersion": "v22.22.3",
+      "modules": "127"
+    }
+  ],
+  "summary": {
+    "VERIFIED_SESSION_SPECIFIC": 5
+  },
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "limits": [
+    "Local fixtures and pinned npm WASM packages only; no CDN language/core download.",
+    "espeak-ng is a stripped JS/WASM build; phoneme output is proven, playable WAV is not claimed.",
+    "OCR confidence is for clean synthetic English text, not arbitrary scans or handwriting."
+  ]
+}

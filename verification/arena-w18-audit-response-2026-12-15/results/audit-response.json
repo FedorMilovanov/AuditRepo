@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "2026-12-15-w18-audit-response-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "generatedAt": "2026-12-15T10:08:39Z",
+  "baseHead": "22f96199116da9c138717f4aa89cf0d6b31aaf22",
+  "controls": {
+    "integrityGateAbortsInstall": true,
+    "webkitUnresolvedArtifactsNotVerified": true,
+    "defaultOutputDoesNotOverwriteHistoricalReceipt": true,
+    "symlinkPrefixRejected": true,
+    "staleNonEmptyPrefixRejected": true,
+    "emptyDetectPrefixNotVerified": true,
+    "durableCheckCurlFailureNotVerified": true,
+    "headNeverInventsVerifiedHash": true,
+    "secondObservationRedirectBlocks": true,
+    "sameNamespaceNotReportedAsDiffering": true,
+    "differentNamespaceReportedAsDiffering": true,
+    "failedProbeNotReportedAsDiffering": true,
+    "fakeLanguagePackagesRejected": true,
+    "w15PrefixEnvHonored": true,
+    "reinstallRefusesUnsafeTargetBeforeDeletion": true,
+    "reinstallRejectsUntrustedPinsBeforeDeletion": true,
+    "adapterUsesEnvNotShellInterpolation": true,
+    "noDestructiveEvidenceCheckout": true,
+    "sandboxControlsRequireHostMarkerAndMountProof": true,
+    "w17ReceiptsDefaultOutsideTrackedTree": true,
+    "w17VerifierSeesUnstagedChanges": true,
+    "w17AggregateRejectsEmptyChecks": true,
+    "w17PatchVerifierComparesFullIndex": true,
+    "coldStartCheckersResolveLinks": true
+  },
+  "repositoryGates": {
+    "validatorPass": true,
+    "artifactAdmissionPass": true,
+    "structurePass": true,
+    "workflowSyntaxPass": true
+  },
+  "subScripts": {
+    "scripts/check_navigation.py": {
+      "returncode": 0,
+      "stdoutTail": "{\"status\": \"VERIFIED_SESSION_SPECIFIC\", \"checks\": {\"allLocalLinksResolve\": true, \"docMapToReadme\": true, \"readmeToGuide\": true, \"readmeToMatrix\": true, \"readmeToRuntime\": true, \"guideToMatrix\": true, \"guideToRuntime\": true, \"matrixToRuntimeOrModules\": true}, \"commit\": \"22f96199116da9c138717f4aa89cf0d6b31aaf22\", \"tree\": \"b4b9553b50537b1aff13d8bccd96601dc504e407\"}\n",
+      "stderrTail": ""
+    },
+    "scripts/check_cold_start_from_commit.py": {
+      "returncode": 0,
+      "stdoutTail": "{\"status\": \"VERIFIED_SESSION_SPECIFIC\", \"checks\": {\"sourceCommitPublished\": true, \"catalogShaMatches\": true, \"restoreVerified\": true, \"restoredModuleLoads\": true, \"noOldTempPrefix\": true}, \"commit\": \"22f96199116da9c138717f4aa89cf0d6b31aaf22\", \"tree\": \"b4b9553b50537b1aff13d8bccd96601dc504e407\"}\n",
+      "stderrTail": ""
+    },
+    "scripts/check_full_main_integration.py": {
+      "returncode": 0,
+      "stdoutTail": "{\"status\": \"PARTIAL\", \"changedPathCount\": 367, \"externalPrs\": 21, \"cleanMerges\": 2}\n",
+      "stderrTail": ""
+    },
+    "scripts/check_spanish_diacritic.py": {
+      "returncode": 0,
+      "stdoutTail": "{\"status\": \"PARTIAL\", \"evidence\": {\"cli\": {\"expected\": \"MADRID ESPANA ARENA\", \"observed\": \"MADRID ESPAÑA ARENA\", \"rawExactHit\": false, \"normalizedDiacriticStrippedHit\": true, \"compactHit\": true, \"falseSubstitution\": true}, \"tesseractjs\": {\"expected\": \"MADRID ESPANA ARENA\", \"observed\": \"MADRID ESPAÑA ARENA\", \"rawExactHit\": false, \"normalizedDiacriticStrippedHit\": true, \"compactHit\": true, \"falseSubstitution\": true}}}\n",
+      "stderrTail": ""
+    }
+  },
+  "limits": "Local negative controls and structural gates only; exact-head CI, independent integrator review and merge remain external gates. Historical receipts were not rewritten."
+}

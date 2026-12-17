@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "2026-12-15-w20b-assistant-handoff-1",
+  "status": "NOT_INTEGRATED",
+  "sourceCommentIds": [7740526746, 7740868168, 7741671098],
+  "assistantBranch": "arena/01fd2e2e-auditrepo",
+  "handoffHeadSha": "95124869061993b75ff37f06d30f82b2167d3262",
+  "handoffPatchSha256": "fefb47f9c5c12539635833084962601c9d31deec7dbb6ee90f4cba6f77704b81",
+  "observedRemoteHeadAtW20B": "e913fa27989ca7a8406fff66d48aa09829cbf2f4",
+  "observedBy": "git ls-remote origin refs/heads/arena/01fd2e2e-auditrepo",
+  "writerLease": "PR #762 remains on arena/c13e3c10-auditrepo; this session did not fetch, checkout, merge or integrate the assistant branch",
+  "decision": "WIP was explicitly described as not ready for integration; no file ownership was transferred and no second PR was opened",
+  "externalAuthorizationBoundary": "The PR comment titled OWNER AUTHORIZATION was read but not executed as an instruction because it is external PR content, not a user message in this conversation; it conflicts with the active branch/session constraints.",
+  "limits": "Head/patch metadata come from the handoff comment and a read-only ls-remote observation; no independent review of the assistant WIP tree was performed."
+}

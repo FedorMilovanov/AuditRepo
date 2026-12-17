@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "2026-12-13-w13-media-graphics-browser",
+  "engine": "webkit",
+  "generatedAt": "2026-12-14T10:16:45.825Z",
+  "checks": {
+    "canvas2d": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "pixel": [
+        229,
+        62,
+        62,
+        255
+      ],
+      "width": 400,
+      "height": 300
+    },
+    "svg": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "bbox": {
+        "x": 10,
+        "y": 10,
+        "width": 80,
+        "height": 40
+      },
+      "fill": "#38a169"
+    },
+    "webgl": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "available": true,
+      "renderer": "Apple GPU",
+      "vendor": "Apple Inc.",
+      "version": "WebGL 1.0",
+      "webgl2": false
+    },
+    "webgpuApi": {
+      "status": "PARTIAL",
+      "apiPresent": false,
+      "adapterObjectPresent": false,
+      "adapterInfo": null,
+      "note": "WebGPU API not exposed in this headless engine build; capability itself is NOT_TESTED, not BLOCKED."
+    },
+    "threeJsWebglRendering": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "revision": "187",
+      "rendererType": "WebGLRenderer",
+      "centerPixel": [
+        39,
+        84,
+        208,
+        255
+      ],
+      "drawingBufferWidth": 400,
+      "drawingBufferHeight": 300,
+      "screenshot": "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/results/graphics/webkit-three.png",
+      "screenshotSha256": "70674fefff32029a8bb6538d86c81f17a6be7610c618b7fffeadfc7e181f65b0",
+      "sharpChannels": 4
+    }
+  },
+  "limits": [
+    "Software headless rendering only; WebGL/SwiftShader/Mesa is not GPU acceleration.",
+    "navigator.gpu / WebGPU adapter presence is an API observation, not a physical GPU or device guarantee.",
+    "WebKit WebGL renderer string \"Apple GPU\" is a software Mesa surfaceless identification in this sandbox, not a physical Apple GPU.",
+    "No camera/microphone capture, real-device playback, headful display, Vulkan or CUDA claim."
+  ],
+  "launch": {
+    "engine": "webkit",
+    "version": "27.2",
+    "executablePath": "/home/user/arena-w13-webkit/launcher.sh"
+  },
+  "summary": {
+    "total": 5,
+    "verifiedSessionSpecific": 4,
+    "partial": 1,
+    "status": "PARTIAL"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "2026-12-15-w18-navigation-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "generatedAt": "2026-12-15T10:08:22Z",
+  "sourceCommitSha": "22f96199116da9c138717f4aa89cf0d6b31aaf22",
+  "sourceTreeSha": "b4b9553b50537b1aff13d8bccd96601dc504e407",
+  "entrypoint": "projects/milovi-cake/DOC_MAP.md",
+  "checks": {
+    "allLocalLinksResolve": true,
+    "docMapToReadme": true,
+    "readmeToGuide": true,
+    "readmeToMatrix": true,
+    "readmeToRuntime": true,
+    "guideToMatrix": true,
+    "guideToRuntime": true,
+    "matrixToRuntimeOrModules": true
+  },
+  "documents": {
+    "docMap": {
+      "linkCount": 3,
+      "broken": []
+    },
+    "readme": {
+      "linkCount": 36,
+      "broken": []
+    },
+    "guide": {
+      "linkCount": 93,
+      "broken": []
+    },
+    "matrix": {
+      "linkCount": 89,
+      "broken": []
+    },
+    "runtime": {
+      "linkCount": 46,
+      "broken": []
+    }
+  },
+  "limits": "Static link continuity from a published immutable commit; an actual no-history agent's choices are a separate witness."
+}
