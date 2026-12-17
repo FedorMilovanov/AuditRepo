@@ -130,6 +130,16 @@ Product gates run against the B′ build (all exit 0):
 | `sw:dist:audit` | ✅ passed |
 | `page-ownership:dist:production-like` | ✅ passed |
 
+### 2.3 Combined run with the G1/G2 gate patches
+
+`B-PRIME.patch` was applied together with `G1-gill-chrome-guard.patch` and
+`G2-dist-smoke-astro-test.patch` on `e86fac109`, rebuilt and re-checked — all green: guard 23/23,
+`css-layer` validator 523/524 + 10.2%, contract test, `cache-bust`, `gill:mobile-layout:audit`,
+`gill:mobile-play:smoke`, `overlay:browser:test`, `dist-smoke-audit` (plain **and**
+production-like), `page-ownership:dist:production-like`, `sw:dist:audit`, and the live page
+(handle 48×28, steps 44×44, 0 errors). The three packages are independent and compatible.
+Details: `../product-main-stale-gates/VERIFICATION.md` §4.
+
 ## 3. What was not re-verified here
 
 - The **full** `strangler:audit:production-like` / `strangler:deploy-readiness` chain was not run

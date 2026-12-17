@@ -42,6 +42,30 @@ clean on `e86fac109`; the patch was reverted afterwards and `git status` is clea
 The `PRODUCTION_LIKE` mode was already green before and after (the route is filtered out there by
 design). The patch is reverted afterwards; `git status` clean.
 
+## 4. Combined run — Gill B′ + G1 + G2 together
+
+All three patches applied to `e86fac109` at once and the full gate set re-run on the resulting
+production-like build (`floating-cluster.css?v=ef65a8d2`), all exit 0:
+
+| gate | result |
+|---|---|
+| `gill-canonical-chrome-guard.js` | ✅ 23/23 |
+| `css-layer-validator --single` | ✅ 523/524, layered 10.2% |
+| `css-layer-baselines-contract-test.js` | ✅ 15 groups |
+| `cache-bust.js` (read-only) | ✅ synchronized |
+| `gill:mobile-layout:audit` | ✅ passed |
+| `gill:mobile-play:smoke` | ✅ passed |
+| `overlay:browser:test` | ✅ 9/9 |
+| `dist-smoke-audit --no-build` (plain) | ✅ passed |
+| `dist-smoke-audit --no-build --production-like` | ✅ passed |
+| `page-ownership:dist:production-like` | ✅ passed |
+| `sw:dist:audit` | ✅ passed |
+| live page (`site.mjs`, 320/390/430 × light/dark) | ✅ handle 48×28, `::before` 40×4, steps 44×44, A+/A− 105/100, Escape/outside close, 0 errors |
+
+The packages are independent (different files) and mutually compatible. Product tree restored
+clean afterwards.
+
 ## Sandbox artifacts
 
-`/tmp/g1.patch`, `/tmp/g2.patch` (same content as the committed patches); `/tmp/dsa.bak`.
+`/tmp/g1.patch`, `/tmp/g1b.patch`, `/tmp/g2.patch`, `/tmp/bprime-full.patch` (same content as the
+committed patches); `/tmp/dsa.bak`; `/tmp/verify/{site-results.json,site-all.json,site-pristine.json}`.
