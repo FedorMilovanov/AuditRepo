@@ -13,6 +13,7 @@
 | `vendor/` | label-priority.mjs + test + фикстура (байт-в-байт из передачи Atlas-Ledger `1837bbe3c`, provenance в фикстуре; НЕ форк) |
 | `engine-v2-audit.mjs` | аудит текущей label-модели v2 против альтернатив (волна 17) |
 | `viewport-declutter-model.mjs` | viewport-aware модель declutter MapEngine против реальной матрицы 8 viewports (волна 22; камера meta.viewport_init, экран-анкерные подписи, точный проход GAP=3/EDGE=0.5, резервы контролов из CSS; `--calibrate` — калибровка на 2 вьюпортах, предсказание 6) |
+| `p8-viewport-compare.mjs` | решение «28 имён vs 23 выноски» на реальной геометрии (волна 23): engine-якоря vs P-8 solved-12 vs solved-all-25 на 8 вьюпортах; детерминированный кандидатный набор 8×5 + выноски ≥24px |
 | `research/p1-test-results.json` | результаты прогона |
 
 ## Результаты прогона (2026-12-12, детерминированно)

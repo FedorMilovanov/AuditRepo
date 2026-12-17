@@ -1,0 +1,262 @@
+{
+  "generated": "2026-12-18",
+  "charW": 0.64,
+  "reserveScale": 0.6,
+  "viewports": [
+    {
+      "id": "desktop-1920x1080",
+      "w": 1920,
+      "h": 1080,
+      "a": {
+        "variant": "A-engine",
+        "namesVisible": 12,
+        "namesTotal": 12,
+        "namesHidden": [],
+        "leaders": 0,
+        "geoKept": 9
+      },
+      "b": {
+        "variant": "B-solved12",
+        "namesVisible": 12,
+        "namesTotal": 12,
+        "namesHidden": [],
+        "leaders": 0,
+        "geoKept": 9
+      },
+      "c": {
+        "variant": "C-solved25",
+        "namesVisible": 25,
+        "namesTotal": 25,
+        "namesHidden": [],
+        "leaders": 0,
+        "geoKept": 9
+      }
+    },
+    {
+      "id": "desktop-1440x900",
+      "w": 1440,
+      "h": 900,
+      "a": {
+        "variant": "A-engine",
+        "namesVisible": 12,
+        "namesTotal": 12,
+        "namesHidden": [],
+        "leaders": 0,
+        "geoKept": 9
+      },
+      "b": {
+        "variant": "B-solved12",
+        "namesVisible": 12,
+        "namesTotal": 12,
+        "namesHidden": [],
+        "leaders": 1,
+        "geoKept": 9
+      },
+      "c": {
+        "variant": "C-solved25",
+        "namesVisible": 25,
+        "namesTotal": 25,
+        "namesHidden": [],
+        "leaders": 2,
+        "geoKept": 8
+      }
+    },
+    {
+      "id": "desktop-1366x768",
+      "w": 1366,
+      "h": 768,
+      "a": {
+        "variant": "A-engine",
+        "namesVisible": 11,
+        "namesTotal": 12,
+        "namesHidden": [
+          "gerar"
+        ],
+        "leaders": 0,
+        "geoKept": 9
+      },
+      "b": {
+        "variant": "B-solved12",
+        "namesVisible": 12,
+        "namesTotal": 12,
+        "namesHidden": [],
+        "leaders": 1,
+        "geoKept": 9
+      },
+      "c": {
+        "variant": "C-solved25",
+        "namesVisible": 25,
+        "namesTotal": 25,
+        "namesHidden": [],
+        "leaders": 2,
+        "geoKept": 8
+      }
+    },
+    {
+      "id": "tablet-1024x768",
+      "w": 1024,
+      "h": 768,
+      "a": {
+        "variant": "A-engine",
+        "namesVisible": 10,
+        "namesTotal": 12,
+        "namesHidden": [
+          "damascus",
+          "gerar"
+        ],
+        "leaders": 0,
+        "geoKept": 9
+      },
+      "b": {
+        "variant": "B-solved12",
+        "namesVisible": 12,
+        "namesTotal": 12,
+        "namesHidden": [],
+        "leaders": 1,
+        "geoKept": 9
+      },
+      "c": {
+        "variant": "C-solved25",
+        "namesVisible": 25,
+        "namesTotal": 25,
+        "namesHidden": [],
+        "leaders": 7,
+        "geoKept": 9
+      }
+    },
+    {
+      "id": "mobile-430x932",
+      "w": 430,
+      "h": 932,
+      "a": {
+        "variant": "A-engine",
+        "namesVisible": 10,
+        "namesTotal": 12,
+        "namesHidden": [
+          "hebron",
+          "wp:Урук"
+        ],
+        "leaders": 0,
+        "geoKept": 7
+      },
+      "b": {
+        "variant": "B-solved12",
+        "namesVisible": 12,
+        "namesTotal": 12,
+        "namesHidden": [],
+        "leaders": 3,
+        "geoKept": 6
+      },
+      "c": {
+        "variant": "C-solved25",
+        "namesVisible": 25,
+        "namesTotal": 25,
+        "namesHidden": [],
+        "leaders": 13,
+        "geoKept": 6
+      }
+    },
+    {
+      "id": "mobile-390x844",
+      "w": 390,
+      "h": 844,
+      "a": {
+        "variant": "A-engine",
+        "namesVisible": 10,
+        "namesTotal": 12,
+        "namesHidden": [
+          "gerar",
+          "wp:Урук"
+        ],
+        "leaders": 0,
+        "geoKept": 7
+      },
+      "b": {
+        "variant": "B-solved12",
+        "namesVisible": 12,
+        "namesTotal": 12,
+        "namesHidden": [],
+        "leaders": 5,
+        "geoKept": 6
+      },
+      "c": {
+        "variant": "C-solved25",
+        "namesVisible": 25,
+        "namesTotal": 25,
+        "namesHidden": [],
+        "leaders": 14,
+        "geoKept": 4
+      }
+    },
+    {
+      "id": "mobile-360x800",
+      "w": 360,
+      "h": 800,
+      "a": {
+        "variant": "A-engine",
+        "namesVisible": 9,
+        "namesTotal": 12,
+        "namesHidden": [
+          "ur",
+          "gerar",
+          "wp:Ниппур"
+        ],
+        "leaders": 0,
+        "geoKept": 6
+      },
+      "b": {
+        "variant": "B-solved12",
+        "namesVisible": 12,
+        "namesTotal": 12,
+        "namesHidden": [],
+        "leaders": 3,
+        "geoKept": 6
+      },
+      "c": {
+        "variant": "C-solved25",
+        "namesVisible": 24,
+        "namesTotal": 25,
+        "namesHidden": [
+          "zoar"
+        ],
+        "leaders": 13,
+        "geoKept": 5
+      }
+    },
+    {
+      "id": "mobile-360x740",
+      "w": 360,
+      "h": 740,
+      "a": {
+        "variant": "A-engine",
+        "namesVisible": 9,
+        "namesTotal": 12,
+        "namesHidden": [
+          "ur",
+          "gerar",
+          "wp:Ниппур"
+        ],
+        "leaders": 0,
+        "geoKept": 6
+      },
+      "b": {
+        "variant": "B-solved12",
+        "namesVisible": 12,
+        "namesTotal": 12,
+        "namesHidden": [],
+        "leaders": 3,
+        "geoKept": 6
+      },
+      "c": {
+        "variant": "C-solved25",
+        "namesVisible": 24,
+        "namesTotal": 25,
+        "namesHidden": [
+          "zoar"
+        ],
+        "leaders": 13,
+        "geoKept": 5
+      }
+    }
+  ]
+}

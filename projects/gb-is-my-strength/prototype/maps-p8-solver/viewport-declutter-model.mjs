@@ -213,7 +213,8 @@ function compose(m1, m2) {
 }
 
 // ── Caption-модель v2 (якоря/лидеры/legacy-сдвиг — map-engine.js ~2775) ──
-export function routeCaptionItems(route) {
+export function routeCaptionItems(route, opts = {}) {
+  const allPlaces = Boolean(opts.allPlaces);
   const places = (route.places || []).filter(p => Number.isFinite(p.x) && Number.isFinite(p.y));
   const renderable = places;
   // overviewLabelIds: первый на этап (type!=='cand') + vis[0] + vis[-1]
@@ -226,7 +227,7 @@ export function routeCaptionItems(route) {
 
   const items = [];
   for (const p of renderable) {
-    if (!oids.has(p.id)) continue;                    // detail-подписи CSS display:none
+    if (!allPlaces && !oids.has(p.id)) continue;      // detail-подписи CSS display:none
     const side = p.side || 'r';
     const anchor = p.labelAnchor || (side === 'l' ? 'w' : 'e');
     const ap = ENGINE.ANCHOR_POS[anchor] || ENGINE.ANCHOR_POS.e;
@@ -239,7 +240,7 @@ export function routeCaptionItems(route) {
     if (p.leader && Number.isFinite(p.leader.dx)) { lx += p.leader.dx; ly += p.leader.dy; }
     items.push({
       kind: 'place', id: p.id, text: p.name || '',
-      mx: p.x, my: p.y, lx, ly, ta: ap.ta,
+      mx: p.x, my: p.y, lx, ly, ta: ap.ta, anchorDir: anchor,
       font: ENGINE.PLACE_FONT_FOCUS,             // storyRole 'overview' → 10px
       bgH: ENGINE.BG_H, rank: 2, canMirror: ap.ta !== 'middle',
     });
@@ -247,7 +248,7 @@ export function routeCaptionItems(route) {
   for (const wp of (route.verified_waypoints || [])) {
     items.push({
       kind: 'wp', id: 'wp:' + wp.name, text: wp.name || '',
-      mx: wp.x, my: wp.y, lx: 11, ly: 4, ta: 'start',
+      mx: wp.x, my: wp.y, lx: 11, ly: 4, ta: 'start', anchorDir: 'e',
       font: ENGINE.WP_FONT, bgH: ENGINE.WP_BG_H, rank: 3, canMirror: true,
     });
   }
@@ -255,7 +256,7 @@ export function routeCaptionItems(route) {
 }
 
 // ── Box-модель (fitPlate: ширина = len·font·charW + 8) ──
-function itemBox(item, cam, W, H, charW, mirrored) {
+export function itemBox(item, cam, W, H, charW, mirrored) {
   const s = cam.s;
   const sx = (item.mx - cam.x) * s, sy = (item.my - cam.y) * s;
   const lx = mirrored && item.ta !== 'middle' ? -item.lx : item.lx;
@@ -271,7 +272,7 @@ function itemBox(item, cam, W, H, charW, mirrored) {
   };
 }
 
-function textBox(t, cam, W, H, charW) {
+export function textBox(t, cam, W, H, charW) {
   // аннотации base.svg: map-пространство (масштабируется с view)
   const s = cam.s;
   const [a, b, c, d, e, f] = t.matrix;
