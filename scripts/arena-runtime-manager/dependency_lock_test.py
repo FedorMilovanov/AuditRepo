@@ -141,6 +141,16 @@ class ClosurePlannerTests(unittest.TestCase):
         self.assertNotIn(optional_path, plan["packages"])
         self.assertTrue(any(x["path"] == optional_path and "exclude" in x["reason"] for x in plan["optionalPlatformSkips"]))
 
+    def test_missing_ordinary_optional_npm_node_fails_closed(self):
+        c = copy.deepcopy(CATALOG)
+        closure = c["dependencyClosureLock"]["npm"]
+        root_path = "node_modules/tesseract.js"
+        closure["packages"][root_path]["optionalDependencies"] = {"@esbuild/linux-x64": "0.25.0"}
+        # The edge names an ordinary optional dependency but the lock has no
+        # corresponding package record or platform metadata proving a skip.
+        with self.assertRaisesRegex(lock.DependencyLockError, "unlocked optional npm edge"):
+            lock.plan_npm(c, closure["profileArtifactRoots"]["ocr"])
+
     def test_platform_incompatible_package_is_not_skipped_when_required_edge_reaches_it(self):
         c = copy.deepcopy(CATALOG)
         closure = c["dependencyClosureLock"]["npm"]

@@ -29,7 +29,7 @@
     "mismatchedTransitiveNpmSha256PreflightNoInstaller": "negative-transitive-hash.json"
   },
   "regressionCommand": "python3 scripts/arena-runtime-manager/dependency_lock_test.py",
-  "regressionResult": "23/23 PASS",
+  "regressionResult": "24/24 PASS",
   "exactHeadCi": {
     "head": "5939f917aaa9238a6415efb8c019bbe23dcd17fe",
     "workflowPreflight": {
@@ -105,6 +105,8 @@
     "firefox-alt-closure.json": "b7b95c33e291d4a00e8c7d4f306cd4ddbc4d390edd196afd486d4f13db671589",
     "firefox-blocked.json": "ff0ba662c61741a1552d019c0db1b7dfc7d87b6605044d9ba033c4394ad1521d",
     "media-closure.json": "9914a3e84ab89aed8f1ad147bd6e8e26389b99d0a54af3f797896e1a08403287",
+    "missing-compatible-optional-control.json": "3a25eff8738fe1c166b789bc5d89ee83a6bd3c1e2e09e85104c7658e1cd59918",
+    "missing-compatible-optional-preflight.json": "608f7d7eac9be5f697e177b50843e7674862bf0cf6de3753031d1c5592b413aa",
     "missing-transitive-preflight.json": "d9cf77533f8be482741ee1c87957096feb2e7e53653112ac351f554d48899944",
     "negative-transitive-hash.json": "b24c81a836a575bf42f92a5df9dfaad750074eef4ef8d42fe3b989e640344c8c",
     "node-runtime-closure.json": "ca4dc74b8940d3a2a89116dcc81d970558e24c7d056d481df7a722c803737066",
@@ -178,5 +180,15 @@
     "result": "real manager/npm ci exit 0; Linux variant installed; Windows optional variant omitted; hidden lock and physical inventory match two expected packages",
     "sourceHead": "338cec666cd3945e159a669c3ce7199b20ed9fb8",
     "status": "WRITER_SESSION_EVIDENCE_NOT_INDEPENDENT_ACCEPTANCE"
+  },
+  "missingOrdinaryOptionalNodeControl": {
+    "receipt": "missing-compatible-optional-preflight.json",
+    "summary": "missing-compatible-optional-control.json",
+    "behavior": "ordinary optional dependency with no locked record now fails closure preflight before installer; explicit optional peer absence remains separate",
+    "result": "BLOCKED; installerInvoked=false; installCommands=[]"
+  },
+  "canonicalPlanEquivalenceAfterMissingOptionalFailClosed": {
+    "baselineSource": "338cec666cd3945e159a669c3ce7199b20ed9fb8",
+    "profiles": "all nine canonical profile entries compared as complete plan objects; identical"
   }
 }

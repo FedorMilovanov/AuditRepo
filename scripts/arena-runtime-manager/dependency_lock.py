@@ -195,10 +195,8 @@ def plan_npm(catalog: dict[str, Any], root_artifact_ids: list[str]) -> dict[str,
         visited.add((path, optional_edge))
         node = packages.get(path)
         if not isinstance(node, dict):
-            if optional_edge:
-                optional_skips.append({"path": path, "reason": "optional dependency absent from lock"})
-                continue
-            raise DependencyLockError(f"required npm package absent from lock: {path}")
+            edge_kind = "optional" if optional_edge else "required"
+            raise DependencyLockError(f"locked {edge_kind} npm package record missing or invalid: {path}")
         name = _node_name_from_lock_path(path)
         version = node.get("version")
         url = node.get("resolved")
@@ -232,10 +230,8 @@ def plan_npm(catalog: dict[str, Any], root_artifact_ids: list[str]) -> dict[str,
                 _reject_remote_spec(str(dep_spec), f"{path} -> {dep_name}")
                 resolved = _resolve_npm_package(path, dep_name, packages)
                 if resolved is None:
-                    if is_optional:
-                        optional_skips.append({"path": path + " -> " + dep_name, "reason": "optional dependency absent from lock"})
-                        continue
-                    raise DependencyLockError(f"unlocked required npm edge: {path} -> {dep_name} {dep_spec}")
+                    edge_kind = "optional" if is_optional else "required"
+                    raise DependencyLockError(f"unlocked {edge_kind} npm edge: {path} -> {dep_name} {dep_spec}")
                 target_node = packages[resolved]
                 if not _npm_satisfies(str(target_node.get("version", "")), str(dep_spec)):
                     raise DependencyLockError(f"locked npm version {target_node.get('version')} at {resolved} violates {dep_name}@{dep_spec} from {path}")
