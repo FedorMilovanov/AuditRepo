@@ -67,6 +67,24 @@ class ClosurePlannerTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "not a real npm directory"):
                 manager.discover_npm_package_paths(prefix)
 
+    def test_npm_scope_nested_modules_and_manifest_symlinks_rejected(self):
+        with tempfile.TemporaryDirectory(prefix="w21-tree-symlink-matrix-") as td:
+            prefix=pathlib.Path(td);root=prefix/"node_modules";root.mkdir()
+            target=prefix/"target";target.mkdir();(target/"package.json").write_text('{"name":"target","version":"1"}')
+            scope=root/"@scope";scope.symlink_to(target,target_is_directory=True)
+            with self.assertRaisesRegex(RuntimeError,"not a real npm directory"):
+                manager.discover_npm_package_paths(prefix)
+            scope.unlink()
+            pkg=root/"pkg";pkg.mkdir();(pkg/"package.json").write_text('{"name":"pkg","version":"1"}')
+            nested_target=prefix/"nested-target";nested_target.mkdir()
+            (pkg/"node_modules").symlink_to(nested_target,target_is_directory=True)
+            with self.assertRaisesRegex(RuntimeError,"not a real npm directory"):
+                manager.discover_npm_package_paths(prefix)
+            (pkg/"node_modules").unlink()
+            (pkg/"package.json").unlink();(pkg/"package.json").symlink_to(target/"package.json")
+            with self.assertRaisesRegex(RuntimeError,"manifest"):
+                manager.discover_npm_package_paths(prefix)
+
     def test_safe_installer_environment_drops_host_startup_and_requirements(self):
         with tempfile.TemporaryDirectory(prefix="w21-safe-env-") as td:
             prefix = pathlib.Path(td)

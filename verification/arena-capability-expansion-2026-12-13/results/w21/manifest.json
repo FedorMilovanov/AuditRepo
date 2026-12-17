@@ -27,7 +27,7 @@
     "mismatchedTransitiveNpmSha256PreflightNoInstaller": "negative-transitive-hash.json"
   },
   "regressionCommand": "python3 scripts/arena-runtime-manager/dependency_lock_test.py",
-  "regressionResult": "20/20 PASS",
+  "regressionResult": "21/21 PASS",
   "exactHeadCi": {
     "head": "5939f917aaa9238a6415efb8c019bbe23dcd17fe",
     "workflowPreflight": {
@@ -88,6 +88,7 @@
     "negative-transitive-hash.json": "b24c81a836a575bf42f92a5df9dfaad750074eef4ef8d42fe3b989e640344c8c",
     "ocr-closure.json": "40ca0eb0defa9257c27027731d2cfee8f067f34f6b95e80a47cc6339e8640505",
     "ocr-physical-inventory-replay.json": "f23af2d9cd4c653494a868afb34c528971327e657c453bf96a83ae1a5cb19f48",
+    "physical-extra-package-negative.json": "0865e0618af782ba50134bab34282bb746d4d726fe7b4327efc63abfbc49baf2",
     "poisoned-environment-controls.json": "50aa807e4905a82465cacad711a5173797d7c5c1d18742e00d31a6125b716de3",
     "poisoned-environment-documents.json": "a70cfe070ea7934740ad07749021aa6561e4f05afd8a1964c5f87c332b4d4045",
     "webkit-partial.json": "2bb670c57673ee48d08660c5bbce3e2da1321d849e9d532145706e97fd057179"
@@ -112,6 +113,7 @@
     "negative": "unapproved node_modules/auditextra rejected when expected npm set empty",
     "integrationStatus": "integrated in commit 824d30b289c5a3e03964bbea9600d72859b9a1b3",
     "managerSourceSha256": "44b4aacd1ac67cfd824455b92c50b16978b041e39ca5222657ff329d14e6b9cf",
-    "testSourceSha256": "3160612454f152f5513f8bb43bd9ddde0bbeea4a4c155ffcc8c258350b480919"
+    "testSourceSha256": "3160612454f152f5513f8bb43bd9ddde0bbeea4a4c155ffcc8c258350b480919",
+    "actualOcrInjectedExtra": "physical-extra-package-negative.json"
   }
 }
