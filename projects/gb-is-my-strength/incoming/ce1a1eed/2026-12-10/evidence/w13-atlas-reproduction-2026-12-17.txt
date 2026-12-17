@@ -1,0 +1,57 @@
+RECEIPT — W13 «Путь Авраама»: independent reproduction of peer runtime claims + W27 closure,
+2026-12-17. Target = Product main `e86fac109c7d6888d60c0e4c47925e387daf42ca` (12-17 12:24).
+
+== CONTEXT: two different «Путь Авраама» on main ==
+- LEGACY static page karty/avraam/index.html (182430 B, byte-identical to my 12-15 probe):
+  route profile marks it `legacyStatus: reference-only`; my 12-15 numbers (143 labels,
+  112 overlaps, 42/60 small targets) describe THIS reference page, not production.
+- PRODUCTION = Astro src/pages/karty/avraam/index.astro → AvraamMap.astro, integrated via
+  PR #2570 (MERGED 2026-12-15T14:06, «integrate owner-selected Avraam W13», head 3af87ddb),
+  assets under public/karty/avraam/atlas-w13/ (engine 66c6ad36… v0.61.0, css atlas-fea1400…,
+  route-1d0708dfd4909c48.json, base-b072eb98…svg, integrity.json 33 entries).
+
+== W27 release-blocker: CLOSED on main (verified at source) ==
+- public/.../route-1d0708dfd4909c48.json @e86fac1: meta.stats.photos = 38, Σ places[].photos
+  = 38 (22 places) — INVARIANT HOLDS (was 40 vs 38 at PR #2557 head 488b13ae).
+- AvraamMap.astro:11: `const w13PhotoCount = w13Route.places.reduce(...)` — fallback count is
+  DERIVED from the published route (line 48 renders {w13PhotoCount}); no manual literal.
+- Canonical karty/avraam/route.json still 40/40 self-consistent (kept distinct, as W27 required).
+
+== Independent runtime reproduction (my harness + my metrics, peer structure replicated) ==
+Method: AvraamMap.astro body (frontmatter stripped, MapRuntimeFallback element removed,
+{w13PhotoCount} → 38 computed by me from route) + MapRuntimeFallback style/script +
+#map-coordinate-space stub (values = engine's own defaults); served with gb/public assets;
+puppeteer-core 26 + @sparticuz/chromium 158, LD_LIBRARY_PATH=/tmp/al2023-libs/lib;
+1440×1010 and 390×844; wait #stage[data-map-state=ready] + 1.5s. Labels = leaf text nodes /
+SVG <text> rects; overlaps = pairwise intersection >1px (my standard method).
+
+| metric                | peer #763 claim | MY independent result |
+|-----------------------|-----------------|-----------------------|
+| state / edition       | ready / W13     | **ready / W13** ✓     |
+| labelOverlaps         | [] (0)          | **0 desktop + 0 mobile** ✓ (2 raw pairs pre-refine = «Красное море» two-line label split (visual stack is intentional) + «Мёртвое море»×«Мамре» 114px² mobile edge case) |
+| visible labels        | 25              | 20 desktop / 27 mobile (same order; criteria differ) |
+| marks (all svg desc.) | 771 (their counter) | 2135/2123 (my count = ALL svg descendants; definitions differ, not comparable 1:1) |
+| artwork styles        | A–H, default H  | **A–H, «H · Графит»** ✓ |
+| ruler desktop         | 200 км          | **200 км** ✓          |
+| photo fact            | 38              | **«38 фотографий»** ✓ |
+| overflowX mobile      | false           | **false** ✓           |
+| museum/cross/compare  | 19 cards etc.   | buttons present (Музей/Профиль/22 досье/Начать путь) — card count not re-opened |
+| console errors        | 0               | 3×404 = MY stripped local asset set (I fetched only 5 atlas files); no page/request errors, no engine errors |
+
+Frames: evidence/img/w13-atlas-1440.jpg (replica desktop), w13-atlas-390.jpg (mobile).
+EYEBALL: design = dark «Графит» cartography, left stage rail I–VIII, decluttered labels,
+museum icons, legend/scale — **no visible label collisions**; vs legacy page's 112 overlaps
+the W13 production page is a categorical improvement. Legacy numbers remain valid only for
+the reference-only static page.
+
+== Engineering observation (not a product defect claim) ==
+My first harness variant (same content, split style tags + link hoisting) failed mount with
+`MapEngine: invalid coordinate-space camera contract`: window.abrahamAtlasEdition computes
+zoom.maxW = Math.max(2600, 1430*stage.clientWidth/stage.clientHeight) AT ENGINE SCRIPT EXEC;
+if #stage height is 0 at that instant → Infinity/NaN → mount error. Peer-structure replica
+boots fine. Production build not exercised (full Astro build not run) — latent
+stage-size-at-exec contract worth a regression test in the edition pipeline.
+
+Limits: single run per viewport; local static harness (not production dist); marks-count
+definitions differ from peer; CDN-free page (no gsap on this build).
+Relay: #734 comment (this cycle).
