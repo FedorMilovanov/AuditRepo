@@ -1,6 +1,6 @@
 {
   "module": "g09-portable-ts",
-  "generated": "2026-12-17T12:32:29.743Z",
+  "generated": "2026-12-17T18:22:25.688Z",
   "runtime": "node v22.22.3 (--experimental-strip-types)",
   "checks": {
     "M1_S1_every_child_attaches_once": true,

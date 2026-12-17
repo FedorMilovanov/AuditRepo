@@ -1,11 +1,11 @@
 {
   "module": "g09-motion-compat",
   "purpose": "motion compatibility tests → ЯКОРЬ PR #739 (мандат MAX ATLAS)",
-  "yakor_pinned_sha": "411ed274155cfdb789c364d785d4c4e274baf17e",
+  "yakor_pinned_sha": "8c99ab6cadb4c1986df66e68c3f0f86eb95504cf",
   "yakor_source_dir": "/tmp/peer/yakor/ts",
   "yakor_skipped": null,
   "runtime": "node v22.22.3 (--experimental-strip-types)",
-  "generated": "2026-12-17T12:32:49.801Z",
+  "generated": "2026-12-17T18:22:08.894Z",
   "checks": {
     "Y1_yakor_api_present": true,
     "Y2_true_reduced_single_frame": true,
@@ -20,6 +20,7 @@
     "Y12_touch_invariants": true,
     "Y13a_vt_presentation_matrix": true,
     "Y13b_atrule_parser_agreement": true,
+    "Y14_barrier_contract": true,
     "Y8_atrule_still_required": true
   },
   "details": {
@@ -36,9 +37,21 @@
       "withRule": true,
       "yvt_p1b3": true,
       "mine_p1b3": true
+    },
+    "y14": {
+      "transition_offer": "applied",
+      "transition_applied": true,
+      "settle_epoch_filter_reachable_via_public_api": false
+    },
+    "y14_sub": {
+      "a_defer_fifo": true,
+      "b_invalidate_drops": true,
+      "c_stale_rejected": true,
+      "d_cancel_idempotent": true,
+      "e_stale_during_choreography_double_begin": true
     }
   },
   "all_pass": true,
-  "pass_count": 14,
-  "total_count": 14
+  "pass_count": 15,
+  "total_count": 15
 }

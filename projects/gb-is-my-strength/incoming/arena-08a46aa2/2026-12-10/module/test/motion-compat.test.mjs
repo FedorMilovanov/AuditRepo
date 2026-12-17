@@ -20,7 +20,7 @@ import { pathToFileURL } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PKG = join(HERE, "..");
 const EVID = join(PKG, "..", "evidence");
-const YAKOR_SHA = "411ed274155cfdb789c364d785d4c4e274baf17e"; // волна14 #739: atlas-compat 49/49, meet-mismatch fix formula; ранее 2b37ef7b (45/45), 5c24c8c5 (Y13b fix), 34bcbb55 (45/45), eb2b837f (32/32), 6064760 (25/25)
+const YAKOR_SHA = "8c99ab6cadb4c1986df66e68c3f0f86eb95504cf"; // волна16 #739: barrier.ts cross-modal, 60/60; ранее 411ed274 (49/49), 2b37ef7b (45/45), 5c24c8c5 (Y13b fix), 34bcbb55 (45/45), eb2b837f (32/32), 6064760 (25/25)
 
 function fileURLToPath(u) { return new URL(u).pathname; }
 
@@ -247,6 +247,98 @@ if (yakor) {
   } else {
     checks.Y13a_vt_presentation_matrix = false;
     checks.Y13b_atrule_parser_agreement = false;
+  }
+
+  // Y14: InteractionBarrier (волна16, пин 8c99ab6) — независимый контракт-чек
+  // их 5 правил docstring + контрпримеры ЗА ПРЕДЕЛАМИ их barrier.test:
+  //   - stale-отказ именно во время choreography (у них stale проверен только в idle);
+  //   - двойной begin без settle — один flush, без двойного применения;
+  //   - наблюдаемое поведение 'transition' фиксируем в details (их тест 6 =
+  //     immediate; PR-комментарий заявлял «переход камеры откладывается» —
+  //     расхождение формулировки сообщаем честно, design-решение не навязываем);
+  //   - фильтр `d.epoch === this.epoch` в settle недостижим через публичный API
+  //     (invalidateAll уже чистит deferred) — фиксируем как наблюдение.
+  const ybEntry = join(YAKOR_TS_DIR, "dist", "src", "barrier.js");
+  if (existsSync(ybEntry)) {
+    const { InteractionBarrier } = await import(pathToFileURL(ybEntry).href);
+    const sub = {};
+
+    // Y14a: хореография — 0 применений mid-phase, FIFO-flush на settle
+    {
+      const b = new InteractionBarrier(); const log = [];
+      const e = b.begin("choreography");
+      const rs = ["pan", "zoom", "pinch"].map((k) =>
+        b.offer(k, e, () => log.push(k)));
+      const midEmpty = log.length === 0 && b.snapshot().deferredCount === 3;
+      b.settle();
+      sub.a_defer_fifo = rs.every((r) => r === "deferred") && midEmpty &&
+        JSON.stringify(log) === JSON.stringify(["pan", "zoom", "pinch"]);
+    }
+    // Y14b: invalidateAll (Back) — deferred падает, epoch монотонен, settle пуст
+    {
+      const b = new InteractionBarrier(); const log = [];
+      const e = b.begin("choreography");
+      b.offer("pan", e, () => log.push("pan"));
+      const e2 = b.invalidateAll();
+      b.settle();
+      sub.b_invalidate_drops = e2 > e && log.length === 0 &&
+        b.snapshot().deferredCount === 0 && b.snapshot().mode === "idle";
+    }
+    // Y14c: ghost-палец — жест чужой эпохи отклоняется (stale), ничего не apply
+    {
+      const b = new InteractionBarrier(); const log = [];
+      const old = b.currentEpoch;
+      b.invalidateAll();
+      sub.c_stale_rejected =
+        b.offer("pinch", old, () => log.push("x")) === "stale" && log.length === 0;
+    }
+    // Y14d: cancel (ESC) не откладывается; двойной settle идемпотентен
+    {
+      const b = new InteractionBarrier(); const log = [];
+      const e = b.begin("choreography");
+      b.offer("pan", e, () => log.push("pan"));
+      b.cancel(); b.settle(); b.settle();
+      const b2 = new InteractionBarrier(); const log2 = [];
+      b2.offer("pan", b2.currentEpoch, () => log2.push("a"));
+      b2.settle(); b2.settle();
+      sub.d_cancel_idempotent = log.length === 0 && b.snapshot().mode === "idle" &&
+        JSON.stringify(log2) === '["a"]' && b2.snapshot().deferredCount === 0;
+    }
+    // Y14e (контрпример вне их тестов): stale-эпоха ЗАХВАЧЕНА ДО второй
+    // хореографии → отказ, а не defer/apply; двойной begin → один flush
+    {
+      const b = new InteractionBarrier(); const log = [];
+      const staleEpoch = b.currentEpoch;      // 0
+      b.begin("choreography");
+      b.invalidateAll();                      // 1, idle
+      b.begin("choreography");                // снова 1
+      const r1 = b.offer("pan", staleEpoch, () => log.push("stale"));
+      const e = b.currentEpoch;
+      b.begin("choreography");                // двойной begin без settle
+      b.offer("zoom", e, () => log.push("z"));
+      b.settle();
+      sub.e_stale_during_choreography_double_begin =
+        r1 === "stale" && JSON.stringify(log) === '["z"]' &&
+        b.snapshot().deferredCount === 0;
+    }
+    // details: наблюдаемое поведение transition-режима + достижимость фильтра
+    {
+      const b = new InteractionBarrier(); const log = [];
+      const e = b.begin("transition");
+      const r = b.offer("pan", e, () => log.push("pan"));
+      details.y14 = {
+        transition_offer: r,           // их тест6: 'applied' (immediate)
+        transition_applied: log.length === 1,
+        settle_epoch_filter_reachable_via_public_api: false, // invalidateAll чистит deferred до settle
+      };
+    }
+
+    checks.Y14_barrier_contract =
+      sub.a_defer_fifo && sub.b_invalidate_drops && sub.c_stale_rejected &&
+      sub.d_cancel_idempotent && sub.e_stale_during_choreography_double_begin;
+    details.y14_sub = sub;
+  } else {
+    checks.Y14_barrier_contract = false;
   }
 } else {
   for (const k of ["Y1_yakor_api_present", "Y2_true_reduced_single_frame", "Y3_epoch_ghost_free",
