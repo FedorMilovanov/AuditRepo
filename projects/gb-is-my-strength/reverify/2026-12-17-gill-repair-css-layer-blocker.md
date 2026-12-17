@@ -241,6 +241,14 @@ cosmetic difference on the pill element, not a target-size regression (both ≥2
 Raw runs: `/tmp/verify/measure.jsonl` (18) and `/tmp/verify/measure_mid.jsonl` (delta sweep) in
 the sandbox; harness `/tmp/verify/measure_one.mjs`.
 
+A second 18-run pass (`/tmp/verify/measure_real.jsonl`) repeats the matrix with the **full real
+markup** of `GillReaderSettingsSheet.astro` (head, all seven setting groups, `#gillFontScaleValue`,
+footer, `data-reader-settings-polish="1"`) plus the component's inline `<style is:global>` blocks.
+Fix values are unchanged; the pristine handle now measures **48×3.78** (48×3.69 at 320 px) — the
+recorded live defect value (48×3.77), which the minimal synthetic body had rounded to 48×5 because
+the full flex column is what shrinks the 5 px pill. B′'s `flex:0 0 28px` is exactly what stops
+that shrink.
+
 ### 6.2 Ready-to-apply patch
 
 `repairs/2026-12-17/gill-reader-settings-touch-targets/` carries the adoption package:

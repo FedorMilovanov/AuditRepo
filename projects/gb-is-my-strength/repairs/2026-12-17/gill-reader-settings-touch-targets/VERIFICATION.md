@@ -57,6 +57,27 @@ Same at 320 / 390 / 430 and light / dark (18/18 runs, 0 page errors). The pristi
 reproduces in the same harness, and B′ reproduces the recorded repair's verified geometry by the
 new cascade route.
 
+### 2.1 Re-run on the real component markup + its inline styles
+
+The first pass used a minimal synthetic body. A second pass (`/tmp/verify/measure_real.jsonl`,
+same 18-run matrix) uses the **full real markup** of `GillReaderSettingsSheet.astro` —
+`.toc-sheet__head`, all seven setting groups, `#gillFontScaleValue`, `.gill-settings-footer`,
+`data-reader-settings-polish="1"` — plus the component's own inline `<style is:global>` blocks
+(`/tmp/verify/sheet-inline.css`, extracted from the source). Results are unchanged for the fix and
+sharper for the defect:
+
+| CSS state | `.font-step--sm/--lg` | handle | `::before` | track h | part-TOC | tap |
+|---|---|---|---|---|---|---|
+| pristine | 20.98×13 / 33.89×21 | **48×3.78** (48×3.69 at 320) | none | 40 | 48×5 | 110/105 |
+| recorded repair | 44×44 / 44×44 | 48×28 | 40×4 | 48 | 48×5 | 110/105 |
+| **B′** | **44×44 / 44×44** | **48×28** | **40×4** | 48 | **48×5** | 110/105 |
+
+The pristine handle measures **48×3.78** here — exactly the recorded defect value (48×3.77) —
+because the real full sheet makes the flex column shrink the 5 px pill; the minimal synthetic body
+did not reproduce that and showed 48×5. This confirms the harness now matches the live geometry,
+and that B′'s `flex:0 0 28px` is what stops the shrink. The fix values are identical across both
+harnesses.
+
 Delta sweep (settings handle):
 
 | width | pristine | recorded repair | B′ |
