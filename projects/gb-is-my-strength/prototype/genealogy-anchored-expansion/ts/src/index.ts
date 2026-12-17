@@ -9,3 +9,4 @@ export * from './input.js';
 export * from './staged.js';
 export * from './vt.js';
 export * from './touch.js';
+export * from './barrier.js';

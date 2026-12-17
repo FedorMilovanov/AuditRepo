@@ -40,6 +40,7 @@ python3 -m http.server 8000   # затем http://localhost:8000/index.html
 | H7 полный граф (154→75 units, 5 ранов, MATCH с #736) | run-telescoping = pre-layout декомпозиция; раскрытие флагмана ×40 не двигает якорь | **PASS ×3 контекста** (0px везде) |
 | H2 staged + прерывание mid-flight (волна 9) | ESC во время раскрытия → точный restore pre-expand; фазы deletion→movement→addition в логе | **PASS ×3 контекста** (restore 0px) |
 | H8 pinch через реальный touch-пайплайн (волна 13) | CDP touch → pointer events → pinchStep: инвариант «мировая точка под серединой пальцев» | **PASS ×2 контекста** (drift 0px, k×1.8) |
+| H9 кросс-модальный барьер (волна 16) | A/B/C: пань ВНУТРИ хореографии откладывается (0px mid-phase), применяется ровно один раз в settle; ESC mid-drag → deferred dropped + stale rejected + restore 0px | **PASS** (все метрики 0) |
 
 Путь взаимодействия: L0 → «Раскрыть семью Иакова» (L1-радиал) → клик по Иуде →
 «Мессианская цепь →» (L2) → переключатель столбцов: **Мф · цепь Иуды** (7 граф-ранов) /

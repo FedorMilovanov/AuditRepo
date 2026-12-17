@@ -119,7 +119,16 @@ async function pinchCheck(page, OUT, frameName) {
   await page.screenshot({ path: OUT + '/12-staged-mid-flight.png' });
   await page.keyboard.press('Escape');           // interrupt mid-flight -> restore L0
   await page.waitForTimeout(400);
-  await page.screenshot({ path: OUT + '/13-staged-interrupted-restored-l0.png' });
+  // Restore proof: capture and compare with frame 01 (pristine L0). A byte-identical
+  // PNG is the strongest evidence (pixel-exact restore) but admission forbids artifact
+  // duplicates — record hash equality instead of storing a copy.
+  const shot13 = await page.screenshot();
+  const h13 = require('crypto').createHash('sha1').update(shot13).digest('hex');
+  const h01 = require('crypto').createHash('sha1').update(fs.readFileSync(OUT + '/01-l0-overview-desktop-1440x1000.png')).digest('hex');
+  fs.writeFileSync(OUT + '/13-staged-interrupted-restored-l0.json', JSON.stringify({
+    proof: 'interrupt-restore equals pristine L0 pixel-for-pixel (sha1 of frame 01)',
+    sha1_frame01: h01, sha1_after_interrupt: h13, identical: h01 === h13,
+  }, null, 2));
   await page.evaluate(() => { delete window.__STAGED_DT__; });
 
   // 4) measurements (instant path == prefers-reduced-motion path)
@@ -131,6 +140,57 @@ async function pinchCheck(page, OUT, frameName) {
 
   // 3f) H8 pinch via real CDP touch pipeline (desktop)
   results.checks.pinch = await pinchCheck(page, OUT, '14-pinch-zoom-progress.png');
+
+  // 3g) H9 barrier: cross-modal continuity — A/B measurement
+  //  A (control): expand with wide window, no drag -> settled L1 camera
+  //  B: same expand + 80px pan DURING the choreography -> camera unchanged mid-phase,
+  //     deferred pan applied EXACTLY once at settle (k identical to control)
+  //  C: expand + pan + ESC mid-drag -> deferred dropped, stale moves rejected, restore exact
+  const drift = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) * (a.k || 1);
+  await page.reload(); await page.waitForFunction(() => window.__LAB_READY__ === true);
+  await page.evaluate(() => { window.__STAGED_DT__ = 1500; });
+  await page.click('#btnExpand');
+  await page.waitForTimeout(1900);
+  const camA = await page.evaluate(() => window.__INPUT_PROBE__.getCam());
+  await page.reload(); await page.waitForFunction(() => window.__LAB_READY__ === true);
+  await page.evaluate(() => { window.__STAGED_DT__ = 1500; });
+  await page.click('#btnExpand');
+  await page.waitForTimeout(300);                       // mid-choreography
+  await page.mouse.move(850, 700); await page.mouse.down();
+  await page.mouse.move(930, 700, { steps: 5 });        // pan 80px right
+  const camMid = await page.evaluate(() => window.__INPUT_PROBE__.getCam());
+  await page.mouse.up();
+  await page.waitForTimeout(1700);                      // settle + flush
+  const camB = await page.evaluate(() => window.__INPUT_PROBE__.getCam());
+  const expectedPanWorld = -80 / camA.k;
+  results.checks.barrier = {
+    panNotAppliedMidPhasePx: +drift(camMid, camA).toFixed(2), // mid-phase cam == control cam (pan deferred)
+    panAppliedExactly: +((camB.x - camA.x) - expectedPanWorld).toFixed(3),
+    panYSideEffectPx: +(camB.y - camA.y).toFixed(3),
+    kUntouchedByPan: Math.abs(camB.k - camA.k) < 1e-9,
+  };
+  // C: cancel drops deferred + stale gestures die + restore exact
+  await page.reload(); await page.waitForFunction(() => window.__LAB_READY__ === true);
+  const cam0C = await page.evaluate(() => window.__INPUT_PROBE__.getCam());
+  await page.evaluate(() => { window.__STAGED_DT__ = 1500; });
+  await page.click('#btnExpand');
+  await page.waitForTimeout(300);
+  await page.mouse.move(850, 700); await page.mouse.down();
+  await page.mouse.move(930, 700, { steps: 5 });
+  await page.keyboard.press('Escape');                  // interrupt mid-drag
+  await page.mouse.move(1010, 700, { steps: 5 });       // ghost drag continues -> must be stale
+  await page.mouse.up();
+  await page.waitForTimeout(300);
+  const camC = await page.evaluate(() => window.__INPUT_PROBE__.getCam());
+  results.checks.barrier.cancelRestoreDriftPx = +drift(camC, cam0C).toFixed(2);
+  results.checks.barrier.PASS =
+    results.checks.barrier.panNotAppliedMidPhasePx <= 1 &&
+    Math.abs(results.checks.barrier.panAppliedExactly) <= 0.05 &&
+    Math.abs(results.checks.barrier.panYSideEffectPx) <= 0.05 &&
+    results.checks.barrier.kUntouchedByPan &&
+    results.checks.barrier.cancelRestoreDriftPx <= 1;
+  await page.evaluate(() => { delete window.__STAGED_DT__; });
+
   fs.writeFileSync(OUT + '/measurements-desktop.json', JSON.stringify(results, null, 2));
 
   // 5) reduced-motion context run

@@ -341,6 +341,7 @@ function expand(instant){
     if (g.getAttribute('data-key') !== JACOB_KEY) g.classList.add('lod-dim');
   for (const g of document.querySelectorAll('.cluster-group')) g.classList.add('lod-dim');
   // Phase 3 (addition): son cards + edges fade in
+  barrier.begin('choreography');
   const dt = instantAll ? 0 : (window.__STAGED_DT__ || 240);   // __STAGED_DT__ widens the demo window
   clearTimeout(expandTimer);
   expandTimer = setTimeout(() => {
@@ -357,10 +358,12 @@ function expand(instant){
     $('btnCollapse').disabled = false;
     $('status').textContent = 'L1 · 12 сыновей · Иаков закреплён (anchored) · esc/«Свернуть» — возврат';
     drawLabels();
+    barrier.settle();                      // flush deferred pan/pinch (epoch-checked)
   }, dt);
 }
 function collapse(instant){
   if (state.mode !== 'l1' && state.mode !== 'detail') return;
+  barrier.cancel();                        // navigation: in-flight gestures die, deferred dropped
   const instantAll = instant || reduceMotion();
   world.classList.toggle('instant', instantAll);
   closeChip();
@@ -386,6 +389,7 @@ function interruptExpand(){
   if (state.mode !== 'expanding') return false;
   expandEpoch++; clearTimeout(expandTimer);
   if (window.__STAGES__) window.__STAGES__.push('interrupted');
+  barrier.cancel();                        // cross-modal: deferred ops dropped, ghost gestures die
   state.mode = 'l1';                 // collapse() body restores L0 camera/LOD/fan
   collapse(true);
   return true;
@@ -947,10 +951,23 @@ window.addEventListener('keydown', ev => {
 });
 window.addEventListener('resize', () => { measureViewport(); applyCamera(); });
 
+/* ================= H9: cross-modal barrier (math = ts/src/barrier.ts) ================= */
+const barrier = {
+  mode: 'idle', epoch: 0, deferred: [],
+  begin(m){ this.mode = m; return this.epoch; },
+  settle(){ this.mode = 'idle'; const ops = this.deferred; this.deferred = []; for (const d of ops) if (d.epoch === this.epoch) d.apply(); },
+  cancel(){ this.epoch += 1; this.deferred = []; this.mode = 'idle'; },
+  offer(op, epoch, apply){
+    if (epoch !== this.epoch) return 'stale';
+    if (this.mode === 'choreography'){ this.deferred.push({ op, epoch, apply }); return 'deferred'; }
+    apply(); return 'applied';
+  },
+};
+
 /* ================= H8: pointer/touch input (math = ts/src/touch.ts) ================= */
 const pointers = new Map();
 let panLast = null, panMoved = false;
-let pinchEpoch = 0, pinchLast = null;
+let pinchEpoch = 0, pinchLast = null, ptrEpoch = 0;
 const sceneEl = $('scene');
 function localPt(ev){ const r = sceneEl.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; }
 function pinchStepTo(nA, nB){
@@ -971,6 +988,7 @@ function pinchStepTo(nA, nB){
 sceneEl.addEventListener('pointerdown', ev => {
   const p = localPt(ev);
   pointers.set(ev.pointerId, p);
+  ptrEpoch = barrier.epoch;                // gesture is valid for the current nav epoch only
   if (pointers.size === 2){
     const [a, b] = [...pointers.values()];
     pinchEpoch++; pinchLast = { a, b }; panLast = null;
@@ -984,14 +1002,13 @@ window.addEventListener('pointermove', ev => {
   pointers.set(ev.pointerId, np);
   if (pointers.size === 2 && pinchLast){
     const [a, b] = [...pointers.values()];
-    pinchStepTo(a, b);
+    barrier.offer('pinch', ptrEpoch, () => pinchStepTo(a, b));
   } else if (pointers.size === 1 && panLast){
     const dx = np.x - panLast.x, dy = np.y - panLast.y;
     if (panMoved || Math.abs(dx) > 2 || Math.abs(dy) > 2){   // threshold keeps clicks as clicks
       panMoved = true;
-      cam.x -= dx / cam.k; cam.y -= dy / cam.k;
+      barrier.offer('pan', ptrEpoch, () => { cam.x -= dx / cam.k; cam.y -= dy / cam.k; applyCamera(); });
       panLast = np;
-      applyCamera();
     }
   }
 });
@@ -1014,6 +1031,7 @@ sceneEl.addEventListener('wheel', ev => {
 }, { passive: false });
 window.__INPUT_PROBE__ = {
   getCam: () => ({ x: cam.x, y: cam.y, k: cam.k }),
+  barrier: () => ({ mode: barrier.mode, epoch: barrier.epoch, deferred: barrier.deferred.length }),
   toWorld: (cx, cy) => { const r = sceneEl.getBoundingClientRect(); return toWorld(cx - r.left, cy - r.top); },
   gestureEpoch: () => pinchEpoch,
 };
