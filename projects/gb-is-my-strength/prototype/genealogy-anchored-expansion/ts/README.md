@@ -103,6 +103,17 @@ scale), их pan ≡ `panByScreen`. **Контрпример:** пинч отс�
 (4) cancel (ESC) никогда не откладывается; (5) stale-эпохи отклоняются
 кросс-модально. Замер `checks.barrier` в лаборатории: A/B/C — все метрики 0.
 
+## Портативность на живой корпус G09 (`test/portability.test.ts`)
+
+Модуль потребляет ЖИВЫЕ publishable-данные Product main (154/181) без правок
+src/ (адаптер: id как есть, children из `kind='parent'` отношений). Проверено:
+LevelMachine на реальной навигации, planChoreography/ChoreographyRunner на
+реальном наборе детей Иакова (**12 сыновей; Дина отсутствует в publishable —
+unadmitted**), барьер на реальном счёте операций. Запуск:
+`GB_DATA_DIR=.../data/genealogy/v2/publishable npm test`; без данных — честный
+skip (5 тестов), `npm test` остаётся зелёным. Кросс-проверка: их
+portability.test.mjs (CONTOUR-08) воспроизведён независимо — 9/9.
+
 ## Сборка и тесты
 
 ```bash
