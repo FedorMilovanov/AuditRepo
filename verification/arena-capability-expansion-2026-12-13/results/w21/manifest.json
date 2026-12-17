@@ -59,6 +59,17 @@
         "runId": 49900560144,
         "conclusion": "success"
       }
+    },
+    "physicalInventoryCommit": {
+      "head": "824d30b289c5a3e03964bbea9600d72859b9a1b3",
+      "workflowPreflight": {
+        "runId": 50046141169,
+        "conclusion": "success"
+      },
+      "validate": {
+        "runId": 50046141178,
+        "conclusion": "success"
+      }
     }
   },
   "limits": [
@@ -99,6 +110,8 @@
   "physicalTreeControl": {
     "positiveReceipt": "ocr-physical-inventory-replay.json",
     "negative": "unapproved node_modules/auditextra rejected when expected npm set empty",
-    "integrationStatus": "writer working tree; exact commit pending"
+    "integrationStatus": "integrated in commit 824d30b289c5a3e03964bbea9600d72859b9a1b3",
+    "managerSourceSha256": "44b4aacd1ac67cfd824455b92c50b16978b041e39ca5222657ff329d14e6b9cf",
+    "testSourceSha256": "3160612454f152f5513f8bb43bd9ddde0bbeea4a4c155ffcc8c258350b480919"
   }
 }
