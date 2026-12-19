@@ -68,10 +68,12 @@ def build_fixture(root: Path) -> Path:
 
 def run_validator(
     root: Path, *, strict: bool = True, changed_paths: Path | None = None,
+    strict_matrix: bool = True,
 ) -> subprocess.CompletedProcess[str]:
     env = os.environ.copy()
     env['AUDITREPO_ROOT'] = str(root)
     env['AUDITREPO_STRICT_REPORT_CONTENT'] = '1' if strict else '0'
+    env['AUDITREPO_STRICT_MATRIX'] = '1' if strict_matrix else '0'
     # Fixtures must not inherit the enclosing CI run's actual changed paths.
     env.pop('AUDITREPO_CHANGED_PATHS_FILE', None)
     if changed_paths is not None:
@@ -386,6 +388,9 @@ def main() -> int:
         compact_count = run_validator(root)
         require(compact_count.returncode == 1, 'compact active-work count drift unexpectedly passed', compact_count)
         require('STATE-COUNT-MISMATCH' in compact_count.stdout, 'compact count failure was not specific', compact_count)
+        advisory_count = run_validator(root, strict_matrix=False)
+        require(advisory_count.returncode == 0, 'notebook count drift blocked ordinary validation', advisory_count)
+        require('AUDITREPO MATRIX ADVISORY' in advisory_count.stdout and 'STATE-COUNT-MISMATCH' in advisory_count.stdout, 'ordinary validation hid notebook debt', advisory_count)
 
         closed_in_master = compact_matrix() + (
             '\n## ✅ ЗАКРЫТО (1)\n\n'
@@ -397,11 +402,14 @@ def main() -> int:
         compact_closed = run_validator(root)
         require(compact_closed.returncode == 1, 'closed row inside compact MASTER unexpectedly passed', compact_closed)
         require('ACTIVE-MATRIX-CONTAINS-CLOSED' in compact_closed.stdout, 'closed-row failure was not specific', compact_closed)
+        advisory_closed = run_validator(root, strict_matrix=False)
+        require(advisory_closed.returncode == 0, 'stale closed row blocked ordinary validation', advisory_closed)
+        require('ACTIVE-MATRIX-CONTAINS-CLOSED' in advisory_closed.stdout, 'ordinary validation hid stale row', advisory_closed)
 
         # A project whose entire governed matrix is deleted is an incomplete
         # repository state, not a project whose matrix checks are skipped.
         matrix_path.unlink()
-        missing_matrix = run_validator(root)
+        missing_matrix = run_validator(root, strict_matrix=False)
         require(missing_matrix.returncode == 1, 'deleted MASTER_BUG_MATRIX.md unexpectedly passed', missing_matrix)
         require(
             'missing verified/MASTER_BUG_MATRIX.md' in missing_matrix.stdout,
