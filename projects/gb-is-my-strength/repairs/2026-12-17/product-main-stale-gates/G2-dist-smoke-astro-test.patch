@@ -1,0 +1,37 @@
+diff --git a/data/route-profiles/dev-astro-test.json b/data/route-profiles/dev-astro-test.json
+deleted file mode 100644
+index 5674aa918..000000000
+--- a/data/route-profiles/dev-astro-test.json
++++ /dev/null
+@@ -1,19 +0,0 @@
+-{
+-  "route": "/dev/astro-test/",
+-  "profiledAt": "2026-06-22",
+-  "migrationLane": "unknown",
+-  "routeType": "unknown",
+-  "section": "unknown",
+-  "slug": null,
+-  "currentStatus": "build-only",
+-  "source": "src/pages/dev/astro-test.astro",
+-  "risk": 1,
+-  "hasMDX": false,
+-  "mdxPath": null,
+-  "legacyPath": null,
+-  "visualParity": {
+-    "desktop": 0,
+-    "mobile": 0
+-  },
+-  "cssPilot": null
+-}
+diff --git a/scripts/dist-smoke-audit.js b/scripts/dist-smoke-audit.js
+index 9dab7f3a2..36ebf2d7a 100644
+--- a/scripts/dist-smoke-audit.js
++++ b/scripts/dist-smoke-audit.js
+@@ -36,7 +36,6 @@ const BASE_ROUTES = [
+   { path: '/map/', kind: 'legacy-map', canonical: 'https://gospod-bog.ru/map/' },
+   { path: '/rodosloviye/', kind: 'astro-interactive', canonical: 'https://gospod-bog.ru/rodosloviye/', h1: 'От Адама до Христа' },
+   { path: '/404.html', kind: 'system', canonical: 'https://gospod-bog.ru/404.html', allowNoindex: true },
+-  { path: '/dev/astro-test/', kind: 'astro-dev', canonical: 'https://gospod-bog.ru/dev/astro-test/', mustNoindex: true, h1: 'Astro test', buildOnly: true },
+ ];
+ const ROUTES = PRODUCTION_LIKE ? BASE_ROUTES.filter(route => !route.buildOnly) : BASE_ROUTES;
+ 

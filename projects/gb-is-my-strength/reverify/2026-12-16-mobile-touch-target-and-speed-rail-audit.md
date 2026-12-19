@@ -178,3 +178,151 @@ proof must cover 320/390/430 widths on at least two Gill parts and show:
 - Related: `2026-09-29-current-reader-mobile-speed-target.md` (the retired Hermenevtika badge
   row and its 24×24 boundary), `PremiumControls/spec/playember-speed-morph.md` (speed-panel
   contract).
+
+## Repair diff — verified on Product `7d98a58`, not yet published (2026-12-16)
+
+Repair-readiness for this finding. A bounded diff was prepared on Product branch
+`agent/gill-reader-settings-touch-targets` (one commit over
+`7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f`). **Current canonical head: `63d531bd2358c870877c498593b2cb0bd0dd1d30`,
+tree `7486eaec2391f0055cc822d6e470992984216999`** (see the equivalence proof below; the earlier
+`b3c6bb8` label refers to the same edit set committed in a sandbox instance that was later
+discarded). Verified against a production-like `dist` built from that head. Publication is
+**blocked by the sandbox GitHub credential**, not by the
+change: the Arena token is an App installation token whose installation covers
+`FedorMilovanov/AuditRepo` (write verified with a create/delete ref probe) but **not**
+`FedorMilovanov/gb-is-my-strength` — `git push` returns 403 `Permission to
+FedorMilovanov/gb-is-my-strength.git denied`, and `POST /repos/FedorMilovanov/gb-is-my-strength/git/refs`
+returns 403 `Resource not accessible by integration`. The diff is recorded here so the
+verified repair is not lost.
+
+```diff
+--- a/css/floating-cluster.css
++++ b/css/floating-cluster.css
+@@ base handle rule (line ~1543)
+ [data-gill-v16] .toc-sheet__handle{width:40px;height:4px;border-radius:99px;background:var(--gb-border-strong);margin:8px auto 4px;opacity:.5}
++/* Лист настроек — тот же flex-column sheet, что и у оглавления, поэтому
++   4-5px пилюля сжимается по высоте до ~3.8px (замер 2026-12-16). Держим
++   28px как у #partTocOverlay .toc-sheet__handle и рисуем видимую пилюлю
++   через ::before. !important нужен только для перекрытия !important из
++   @media screen and (max-width:960px) ниже (height/background/margin). */
++[data-gill-v16] .gill-settings-overlay .toc-sheet__handle{flex:0 0 28px;height:28px !important;margin:0 auto !important;background:transparent !important}
++[data-gill-v16] .gill-settings-overlay .toc-sheet__handle::before{content:'';display:block;width:40px;height:4px;margin:auto;border-radius:4px;background:var(--gill-mobile-bar-gold, #a78252)}
+@@ both the base block and the .gill-settings-overlay block
+-    gap: 8px; height: 40px; padding: 0 14px;
++    gap: 8px; height: 48px; padding: 0 14px;
+@@ .font-step in both blocks, after `line-height: 1;`
++    /* 44x44 минимальная область нажатия: замер 2026-12-16 дал 21x13 и 33.9x21. */
++    min-width: 44px; min-height: 44px;
++    display: inline-flex; align-items: center; justify-content: center;
+
+--- a/src/lib/asset-version.js
+-  'css/floating-cluster.css': 'c6b46f62',
++  'css/floating-cluster.css': '6fa3f9c4',
+
+--- a/sw.js  (canonical cache-bust flow: node scripts/cache-bust.js --write)
+-  '/css/floating-cluster.css?v=c6b46f62',
++  '/css/floating-cluster.css?v=6fa3f9c4',
+```
+
+**Reproduction check and `b3c6bb8` → `63d531b` equivalence (2026-12-16, second sandbox pass).**
+The diff above was re-applied from this record onto a fresh clone of `7d98a58` after the first
+sandbox instance was discarded. Resulting Git object ids on the current head:
+
+| path | blob at `63d531b` | blob at base `7d98a58` |
+|---|---|---|
+| `css/floating-cluster.css` | `f507f4998f9ac766edcc880d4d02c2eccccc93b3` | `12c3e40304ea9793f44dd99d1633f611638bacd5` |
+| `src/lib/asset-version.js` | `634506947d9f2ad1f0dbf69908cc52e6e42ffe3e` | `32502bb65fe52f48e49da4d36e51dc904193aeb7` |
+| `sw.js` | `8e674dabc66bbaba5d6fa116edb427519990df0c` | `b7ee6fb519c70be06b0ee7e28a81cbcf07eb71b7` |
+
+`git diff --numstat main..HEAD` is exactly `15/2`, `1/1`, `1/1` on those three paths and nothing
+else. `md5(css/floating-cluster.css)[:8]` again equals **`6fa3f9c4`** — the revision that the
+first sandbox recorded in `src/lib/asset-version.js` and `sw.js`. Because the cache-bust literal
+is a digest of the CSS bytes, equal literal ⇒ equal CSS blob; the other two files are the single
+recorded one-line substitutions. Hence `tree(b3c6bb8) == tree(63d531b) == 7486eaec…`, and the two
+commits differ only in metadata. `63d531b` is the SHA of record.
+
+`!important` on the handle is cascade-justified (invariant 11): it overlays the existing
+`!important` `height`/`background`/`margin` of the `@media screen and (max-width:960px)`
+block at higher specificity, and mirrors the sibling `#partTocOverlay` rule.
+
+**Resulting-head geometry** (`probe40`/`probe41`, Chromium `153.0.8010.0` + `playwright 1.64.1`,
+production-like `dist`, 320/390/430 × 844, `isMobile`/`hasTouch`, dsf 2, light+dark, Gill part 1
+and part 2 — 12 runs):
+
+| control | before | after |
+|---|---:|---:|
+| `.font-step--sm` | 21×13 | **44×44** |
+| `.font-step--lg` | 33.9×21 | **44×44** |
+| `.toc-sheet__handle` | 48×3.77 | **48×28** (`::before` pill 40×4) |
+| `.gb-icon` close | 40×40 | 40×40 |
+
+All three hit-test to themselves in every run; `.font-track` is 48px; A+ tap moves
+`#gillFontScaleValue` 100% → 105% and A− back to 100%; `Escape` closes the sheet and returns
+focus to `#mobSettingsBtn`; `#partTocOverlay .toc-sheet__handle` is unchanged at 48×28;
+`pageErrors` empty in all 12 runs; document horizontal overflow 0. The sheet body still
+scrolls (`clientHeight` 492 < `scrollHeight` 679) and `.gill-settings-done` stays reachable.
+
+**Checks on the repaired head — PASS:** `cache-bust` (read-only), `cache-bust.js --write`
+(synchronized), `guard:shared-files`, `tokens:check`, `gill:mobile-play:smoke`,
+`gill:mobile-layout:audit`, `overlay:runtime:test`, `overlay:browser:test`,
+`audit:premium-controls:dist` (225/225), `dist:css-parity` (115/115), `sw:dist:audit`,
+`page-ownership:dist:production-like`, `git diff --check`, `strangler:build:production-like`
+(exit 0).
+
+**Pre-existing failures, not caused by this diff** (both reproduce with the diff stashed):
+`gill:chrome:guard` (6 problems, all in `GillSeriesMobileBar.astro` /
+`SeriesReaderChrome.astro` — `.gb-theme-toggle`, `data-fc-action="theme"`, sun/moon SVG,
+gear icon; untouched here) and `strangler:smoke` in non-production-like mode
+(`/dev/astro-test/` 404 because `src/pages/dev/astro-test.astro` is absent while
+`data/route-profiles/dev-astro-test.json` still declares it).
+
+## Handoff to MAX GB (via PR #769)
+
+> **UPDATE 2026-12-17 — the repair is not integrable as recorded on current `main`.**
+> Product `main` advanced to `b17c05666` (`fix(css): enforce governed priority ceilings for every
+> layer root`, #2574). On that head, applying the diff below makes
+> `node scripts/css-layer-baselines-contract-test.js` **fail** (CI step
+> `source-authority-contract.yml`): `css/floating-cluster.css` carries **523 `!important` against
+> a hard ceiling of 524** (1 headroom), and the repair adds 5 literal occurrences (3 declarations
+> + 2 inside the explanatory comment, which the validator counts), while also dropping layered
+> coverage 10.1% → 10.0% below the ratchet floor. Options A/B/C, a **measured governance-clean
+> candidate B′** (net-zero `!important` 523 → 523, layered 10.1% → 10.2%, validator and contract
+> test both PASS) and the exact reproduction are in
+> [`2026-12-17-gill-repair-css-layer-blocker.md`](2026-12-17-gill-repair-css-layer-blocker.md) §6 (governance) and §6.1 (browser geometry).
+> The defect itself is unchanged and OPEN; only the repair's integrability is blocked.
+
+**Owner directive (2026-12-16):** this repair is handed to MAX GB through this existing PR.
+MAX GB holds Product write access and organises delivery through the appropriate writer after
+its own intersection check. This agent did not expand or bypass Product write access, and will
+not.
+
+**Exact reproduction** (any writer with Product write access; ~2 min, no build needed for the
+commit):
+
+```bash
+git clone --depth 50 https://github.com/FedorMilovanov/gb-is-my-strength.git && cd gb-is-my-strength
+git checkout -b agent/gill-reader-settings-touch-targets 7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f
+# 1) css/floating-cluster.css — three edits, byte-for-byte as in the diff block above
+#    (handle rule + ::before after the base .toc-sheet__handle rule; .font-track height 40->48
+#    and .font-step min-width/min-height/display in BOTH the base and .gill-settings-overlay blocks)
+# 2) src/lib/asset-version.js — 'css/floating-cluster.css': 'c6b46f62' -> '6fa3f9c4'
+# 3) sw.js — '/css/floating-cluster.css?v=c6b46f62' -> '?v=6fa3f9c4'
+node scripts/cache-bust.js --write          # must re-derive 6fa3f9c4 and modify no other file
+git diff --numstat                          # must be exactly 15/2, 1/1, 1/1 on the three paths
+git rev-parse HEAD:css/floating-cluster.css # must be f507f4998f9ac766edcc880d4d02c2eccccc93b3
+```
+
+Expected resulting head: commit `63d531bd2358c870877c498593b2cb0bd0dd1d30`, tree
+`7486eaec2391f0055cc822d6e470992984216999` (tree-equal to the earlier `b3c6bb8`).
+
+**Verification recipe for the receiving writer** (already executed once on this exact tree;
+re-run on the merged Product head): production-like build with Node `v22.23.4`
+(`npm run strangler:build:production-like`, exit 0), then Chromium `153.0.8010.0` +
+`playwright 1.64.1` at 320/390/430 × 844, `isMobile`/`hasTouch`, dsf 2, light+dark, Gill part 1
+and part 2 — expect `.font-step--sm` 44×44, `.font-step--lg` 44×44, `.toc-sheet__handle` 48×28,
+all hit-testing to themselves, A+/A− moving `#gillFontScaleValue` 100↔105%, `Escape` restoring
+focus to `#mobSettingsBtn`, `#partTocOverlay` handle unchanged at 48×28, 0 page errors.
+
+**Status boundary.** The AuditRepo row stays **OPEN** until the repair is integrated into
+Product *and* re-verified on the actual Product HEAD. This record is repair-readiness evidence,
+not closure.
