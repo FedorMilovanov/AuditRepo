@@ -1,0 +1,36 @@
+{
+ "wave": 3,
+ "reference": {
+  "file": "reference/ref06-original.webp",
+  "sha256": "837d8a8cb28558d890b9edc9dc6801d3ff2d553259a94db7df43338c699dde5d",
+  "blob": "d39cacb9a738d… (Product 850a1ca48…)"
+ },
+ "l1v2": {
+  "emblemsUsed": 4,
+  "emblemsAllowedSemantics": [
+   "lion=Иуда",
+   "menorah=Левий",
+   "crown=первенец Рувим",
+   "tree=Иосиф"
+  ],
+  "unrecordedMotherMarkers": 4,
+  "sidePanels": [
+   "Священническая линия + Левитские роды (текстовый слой)",
+   "Мессианская цепь Мф 1:3–16 (текстовый слой)"
+  ]
+ },
+ "l2": {
+  "person": "judah--gen-29-35",
+  "relationsShown": 3
+ },
+ "minimap": {
+  "kind": "L0 thumbnail + viewport rect (настоящий граф, не декорация)"
+ },
+ "budget": {
+  "l1v2": 134,
+  "l2": 18,
+  "flow": 161,
+  "comparison": 122,
+  "limit": 10000
+ }
+}

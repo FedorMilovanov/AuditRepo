@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Bounded, evidence-led SVG-friendly G09 family composition component specimen.">
+  <title>Семья Иакова · G09 composition component</title>
+  <link rel="stylesheet" href="./specimen.css">
+</head>
+<body>
+<div class="atlas-shell">
+    <header class="atlas-topbar">
+      <a class="wordmark" href="#content" aria-label="К началу композиции">
+        <span class="wordmark__emblem"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 4v32M20 11 11 7M20 18l9-5M20 27l-8 5M20 34l8 3"/><circle cx="20" cy="11" r="2"/><circle cx="20" cy="20" r="2"/><circle cx="20" cy="29" r="2"/></svg></span>
+        <span><strong>Библейский</strong><small>генеалогический атлас</small></span>
+      </a>
+      <nav class="breadcrumb" aria-label="Путь в атласе"><span>Бытие</span><span aria-hidden="true">/</span><span>Патриархи</span><span aria-hidden="true">/</span><strong>Семья Иакова</strong></nav>
+      <div class="topbar-actions"><span class="lab-label">Prototype Lab · не Product</span><button class="theme-toggle" type="button" aria-label="Переключить цветовую тему" aria-pressed="false">Тёмная тема</button></div>
+    </header>
+
+    <main id="content" class="page-content">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow hero-kicker">G09 · исследовательский компонент · REF06 × REF09</p>
+          <h1 id="page-title">Семья<br class="desktop-break"> Иакова</h1>
+          <p class="hero-lead">Композиция из 12 реальных person-records. Статус каждого родственного ребра остаётся видимым — членство в layout не подменяет evidence.</p>
+          <div class="hero-note"><span class="hero-note__line" aria-hidden="true"></span><p>Порядок карточек взят из закреплённого L1 layout; материнские группы построены только по ID-based <code>parent / mother</code> relations.</p></div>
+        </div>
+        <aside class="anchor-card" aria-labelledby="anchor-name">
+          <div class="anchor-card__top"><span class="eyebrow">Опорная персона · source record</span><span class="anchor-card__emblem"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 4v32M20 11 11 7M20 18l9-5M20 27l-8 5M20 34l8 3"/><circle cx="20" cy="11" r="2"/><circle cx="20" cy="20" r="2"/><circle cx="20" cy="29" r="2"/></svg></span></div>
+          <h2 id="anchor-name">Иаков <em>Израиль</em></h2>
+          <p class="anchor-id">israel--gen-25-26 <span>· v1 ID jacob</span></p>
+          <div class="anchor-ledger" role="group" aria-label="Состояние отцовских relations">
+            <span class="anchor-ledger__number">1<small> / 12</small></span>
+            <span><strong>отцовская связь reviewed</strong><small>11 relation-level review pending</small></span>
+          </div>
+          <details class="anchor-caveat"><summary>Пояснение статуса</summary><p>Мф. 1 прямо указывает эту ступень родословия формулой «родил». Это подтверждает родословную связь в тексте, но не доказывает непосредственного отцовства там, где в родословии пропущены промежуточные поколения.</p></details>
+        </aside>
+      </section>
+
+      <section class="metric-strip" aria-label="Сводка evidence">
+        <div class="metric"><span class="metric__label">Person records</span><strong>12</strong><small>в L1 fixture</small></div>
+        <div class="metric metric--mother"><span class="metric__label">Mother edges</span><strong>8<small> / 12</small></strong><small>4 без mother edge в снимке</small></div>
+        <div class="metric metric--father"><span class="metric__label">Father edges</span><strong>1<small> / 12</small></strong><small>11 ожидают проверки</small></div>
+        <div class="metric metric--spouse"><span class="metric__label">Spouse edges</span><strong>2</strong><small>reviewed</small></div>
+      </section>
+
+      <section class="spouse-section" aria-labelledby="spouse-heading">
+        <div class="section-heading section-heading--compact"><div><p class="eyebrow">Проверенные связи</p><h2 id="spouse-heading">Супружество</h2></div><p>Двойное кольцо — только для реального reviewed spouse edge.</p></div>
+        <div class="spouse-grid"><article class="spouse-card" data-relation-kind="spouse" data-relation-status="reviewed">
+    <span class="spouse-card__glyph"><svg aria-hidden="true" viewBox="0 0 28 20"><circle cx="10" cy="10" r="6"/><circle cx="18" cy="10" r="6"/></svg></span>
+    <div class="spouse-card__copy">
+      <p class="eyebrow">Супружество · reviewed</p>
+      <h3>Лия</h3>
+      <p>Быт 29:23–27 · Быт 29:31–32</p>
+      <details class="spouse-details"><summary>Source note</summary><small class="evidence-authority">curated-v1-reciprocal-spouse</small><small class="evidence-authority">direct-scripture-qualified</small><p class="evidence-note">Лаван отдаёт Иакову Лию вместо Рахили; в рассказе о рождении Рувима Лия называет Иакова своим мужем.</p></details>
+    </div>
+  </article><article class="spouse-card" data-relation-kind="spouse" data-relation-status="reviewed">
+    <span class="spouse-card__glyph"><svg aria-hidden="true" viewBox="0 0 28 20"><circle cx="10" cy="10" r="6"/><circle cx="18" cy="10" r="6"/></svg></span>
+    <div class="spouse-card__copy">
+      <p class="eyebrow">Супружество · reviewed</p>
+      <h3>Рахиль</h3>
+      <p>Быт 29:28–30</p>
+      <details class="spouse-details"><summary>Source note</summary><small class="evidence-authority">curated-v1-reciprocal-spouse</small><small class="evidence-authority">direct-scripture-qualified</small><p class="evidence-note">Лаван отдаёт Рахиль Иакову в жёны после окончания брачной недели Лии.</p></details>
+    </div>
+  </article></div>
+      </section>
+
+      <section class="children-section" aria-labelledby="children-heading">
+        <div class="section-heading"><div><p class="eyebrow">L1 · персональные записи</p><h2 id="children-heading">Дети в сцене</h2></div><p>Группировка следует материнским relation IDs; отцовская evidence оценивается отдельно на каждой карточке.</p></div>
+        <div class="family-layout"><section class="family-card family-card--leah" data-group-kind="reviewed-mother" data-mother-id="leah--gen-29-16" aria-labelledby="family-leah">
+    <header class="family-card__header">
+      <span class="family-card__mark" aria-hidden="true">Л</span>
+      <div class="family-card__heading">
+        <p class="eyebrow">Материнские связи · reviewed × 6</p>
+        <h3 id="family-leah">Лия</h3>
+        <p>leah--gen-29-16</p>
+      </div>
+      <span class="family-card__count" aria-label="6 проверенных материнских связей">06</span>
+    </header>
+    <p class="family-card__refs">Быт 29:31–32 · Быт 29:31–33 · Быт 29:31–34 · Быт 29:35 · Быт 30:17–18 · Быт 30:19–20</p>
+    <div class="person-grid"><article class="person-card" data-person-id="reuben--gen-29-32" data-mother-status="reviewed" data-father-status="pending" data-mother-person-id="leah--gen-29-16" >
+    <div class="person-card__top"><span class="order-index">01</span><span class="record-type">person record</span></div>
+    <h4>Рувим</h4>
+    <p class="person-ref">Быт 29:32 <span>· запись персоны</span></p>
+    <div class="relation-badges"><span class="relation-badge relation-badge--reviewed"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></svg><span>Мать · проверено</span></span><span class="relation-badge relation-badge--pending"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 6.5 6.5"/></svg><span>Отец · ожидает проверки</span></span></div>
+    <details class="evidence-details">
+      <summary>Связи и источники</summary>
+      <dl>
+        <div><dt>Мать</dt><dd><span class="evidence-state evidence-state--reviewed">editorially-reviewed</span>
+    <span class="evidence-refs">Быт 29:31–32</span><small class="evidence-authority">curated-v1-children-index</small><small class="evidence-authority">direct-scripture-qualified</small><small class="evidence-authority">parentV1Id=leah · field=children</small><p class="evidence-note">Лия зачала и родила Рувима.</p></dd></div>
+        <div><dt>Отец</dt><dd><span class="evidence-state evidence-state--pending">relation-level-review-pending</span>
+    <span class="evidence-refs">ссылки evidence отсутствуют</span><small class="evidence-authority">curated-v1-explicit-field</small><small class="evidence-authority">curated-source-derived</small><small class="evidence-authority">childV1Id=reuben · field=father</small></dd></div>
+      </dl>
+    </details>
+  </article><article class="person-card" data-person-id="simeon--gen-29-33" data-mother-status="reviewed" data-father-status="pending" data-mother-person-id="leah--gen-29-16" >
+    <div class="person-card__top"><span class="order-index">02</span><span class="record-type">person record</span></div>
+    <h4>Симеон</h4>
+    <p class="person-ref">Быт 29:33 <span>· запись персоны</span></p>
+    <div class="relation-badges"><span class="relation-badge relation-badge--reviewed"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></svg><span>Мать · проверено</span></span><span class="relation-badge relation-badge--pending"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 6.5 6.5"/></svg><span>Отец · ожидает проверки</span></span></div>
+    <details class="evidence-details">
+      <summary>Связи и источники</summary>
+      <dl>
+        <div><dt>Мать</dt><dd><span class="evidence-state evidence-state--reviewed">editorially-reviewed</span>
+    <span class="evidence-refs">Быт 29:31–33</span><small class="evidence-authority">curated-v1-children-index</small><small class="evidence-authority">direct-scripture-qualified</small><small class="evidence-authority">parentV1Id=leah · field=children</small><p class="evidence-note">Продолжение рассказа о Лии: она родила Симеона.</p></dd></div>
+        <div><dt>Отец</dt><dd><span class="evidence-state evidence-state--pending">relation-level-review-pending</span>
+    <span class="evidence-refs">ссылки evidence отсутствуют</span><small class="evidence-authority">curated-v1-explicit-field</small><small class="evidence-authority">curated-source-derived</small><small class="evidence-authority">childV1Id=simeon · field=father</small></dd></div>
+      </dl>
+    </details>
+  </article><article class="person-card" data-person-id="levi--gen-29-34" data-mother-status="reviewed" data-father-status="pending" data-mother-person-id="leah--gen-29-16" >
+    <div class="person-card__top"><span class="order-index">03</span><span class="record-type">person record</span></div>
+    <h4>Левий</h4>
+    <p class="person-ref">Быт 29:34 <span>· запись персоны</span></p>
+    <div class="relation-badges"><span class="relation-badge relation-badge--reviewed"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></svg><span>Мать · проверено</span></span><span class="relation-badge relation-badge--pending"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 6.5 6.5"/></svg><span>Отец · ожидает проверки</span></span></div>
+    <details class="evidence-details">
+      <summary>Связи и источники</summary>
+      <dl>
+        <div><dt>Мать</dt><dd><span class="evidence-state evidence-state--reviewed">editorially-reviewed</span>
+    <span class="evidence-refs">Быт 29:31–34</span><small class="evidence-authority">curated-v1-children-index</small><small class="evidence-authority">direct-scripture-qualified</small><small class="evidence-authority">parentV1Id=leah · field=children</small><p class="evidence-note">Лия родила третьего сына и назвала его Левием.</p></dd></div>
+        <div><dt>Отец</dt><dd><span class="evidence-state evidence-state--pending">relation-level-review-pending</span>
+    <span class="evidence-refs">ссылки evidence отсутствуют</span><small class="evidence-authority">curated-v1-explicit-field</small><small class="evidence-authority">curated-source-derived</small><small class="evidence-authority">childV1Id=levi · field=father</small></dd></div>
+      </dl>
+    </details>
+  </article><article class="person-card" data-person-id="judah--gen-29-35" data-mother-status="reviewed" data-father-status="reviewed" data-mother-person-id="leah--gen-29-16" >
+    <div class="person-card__top"><span class="order-index">04</span><span class="record-type">person record</span></div>
+    <h4>Иуда</h4>
+    <p class="person-ref">Быт 29:35 <span>· запись персоны</span></p>
+    <div class="relation-badges"><span class="relation-badge relation-badge--reviewed"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></svg><span>Мать · проверено</span></span><span class="relation-badge relation-badge--reviewed"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></svg><span>Отец · текстовая генеалогия</span></span></div>
+    <details class="evidence-details">
+      <summary>Связи и источники</summary>
+      <dl>
+        <div><dt>Мать</dt><dd><span class="evidence-state evidence-state--reviewed">editorially-reviewed</span>
+    <span class="evidence-refs">Быт 29:35</span><small class="evidence-authority">curated-v1-explicit-field</small><small class="evidence-authority">direct-scripture-qualified</small><small class="evidence-authority">childV1Id=judah · field=mother</small><p class="evidence-note">Быт. 29:35 сообщает, что Лия родила сына и назвала его Иудой.</p></dd></div>
+        <div><dt>Отец</dt><dd><span class="evidence-state evidence-state--reviewed">editorially-reviewed · textual genealogy</span>
+    <span class="evidence-refs">Мф 1:2</span><small class="evidence-authority">curated-v1-explicit-field</small><small class="evidence-authority">direct-scripture-qualified</small><small class="evidence-authority">childV1Id=judah · field=father</small><p class="evidence-note">Мф. 1 прямо указывает эту ступень родословия формулой «родил». Это подтверждает родословную связь в тексте, но не доказывает непосредственного отцовства там, где в родословии пропущены промежуточные поколения.</p></dd></div>
+      </dl>
+    </details>
+  </article><article class="person-card" data-person-id="issachar--gen-30-18" data-mother-status="reviewed" data-father-status="pending" data-mother-person-id="leah--gen-29-16" >
+    <div class="person-card__top"><span class="order-index">09</span><span class="record-type">person record</span></div>
+    <h4>Иссахар</h4>
+    <p class="person-ref">Быт 30:18 <span>· запись персоны</span></p>
+    <div class="relation-badges"><span class="relation-badge relation-badge--reviewed"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></svg><span>Мать · проверено</span></span><span class="relation-badge relation-badge--pending"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 6.5 6.5"/></svg><span>Отец · ожидает проверки</span></span></div>
+    <details class="evidence-details">
+      <summary>Связи и источники</summary>
+      <dl>
+        <div><dt>Мать</dt><dd><span class="evidence-state evidence-state--reviewed">editorially-reviewed</span>
+    <span class="evidence-refs">Быт 30:17–18</span><small class="evidence-authority">curated-v1-children-index</small><small class="evidence-authority">direct-scripture-qualified</small><small class="evidence-authority">parentV1Id=leah · field=children</small><p class="evidence-note">Лия родила Иакову пятого сына и назвала его Иссахаром.</p></dd></div>
+        <div><dt>Отец</dt><dd><span class="evidence-state evidence-state--pending">relation-level-review-pending</span>
+    <span class="evidence-refs">ссылки evidence отсутствуют</span><small class="evidence-authority">curated-v1-explicit-field</small><small class="evidence-authority">curated-source-derived</small><small class="evidence-authority">childV1Id=issachar · field=father</small></dd></div>
+      </dl>
+    </details>
+  </article><article class="person-card" data-person-id="zebulun--gen-30-20" data-mother-status="reviewed" data-father-status="pending" data-mother-person-id="leah--gen-29-16" >
+    <div class="person-card__top"><span class="order-index">10</span><span class="record-type">person record</span></div>
+    <h4>Завулон</h4>
+    <p class="person-ref">Быт 30:20 <span>· запись персоны</span></p>
+    <div class="relation-badges"><span class="relation-badge relation-badge--reviewed"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></svg><span>Мать · проверено</span></span><span class="relation-badge relation-badge--pending"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 6.5 6.5"/></svg><span>Отец · ожидает проверки</span></span></div>
+    <details class="evidence-details">
+      <summary>Связи и источники</summary>
+      <dl>
+        <div><dt>Мать</dt><dd><span class="evidence-state evidence-state--reviewed">editorially-reviewed</span>
+    <span class="evidence-refs">Быт 30:19–20</span><small class="evidence-authority">curated-v1-children-index</small><small class="evidence-authority">direct-scripture-qualified</small><small class="evidence-authority">parentV1Id=leah · field=children</small><p class="evidence-note">Лия родила Иакову шестого сына и назвала его Завулоном.</p></dd></div>
+        <div><dt>Отец</dt><dd><span class="evidence-state evidence-state--pending">relation-level-review-pending</span>
+    <span class="evidence-refs">ссылки evidence отсутствуют</span><small class="evidence-authority">curated-v1-explicit-field</small><small class="evidence-authority">curated-source-derived</small><small class="evidence-authority">childV1Id=zebulun · field=father</small></dd></div>
+      </dl>
+    </details>
+  </article></div>
+  </section><section class="family-card family-card--rachel" data-group-kind="reviewed-mother" data-mother-id="rachel--gen-29-6" aria-labelledby="family-rachel">
+    <header class="family-card__header">
+      <span class="family-card__mark" aria-hidden="true">Р</span>
+      <div class="family-card__heading">
+        <p class="eyebrow">Материнские связи · reviewed × 2</p>
+        <h3 id="family-rachel">Рахиль</h3>
+        <p>rachel--gen-29-6</p>
+      </div>
+      <span class="family-card__count" aria-label="2 проверенных материнских связей">02</span>
+    </header>
+    <p class="family-card__refs">Быт 30:22–24 · Быт 35:16–19</p>
+    <div class="person-grid"><article class="person-card" data-person-id="joseph--gen-30-24" data-mother-status="reviewed" data-father-status="pending" data-mother-person-id="rachel--gen-29-6" >
+    <div class="person-card__top"><span class="order-index">11</span><span class="record-type">person record</span></div>
+    <h4>Иосиф</h4>
+    <p class="person-ref">Быт 30:24 <span>· запись персоны</span></p>
+    <div class="relation-badges"><span class="relation-badge relation-badge--reviewed"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></svg><span>Мать · проверено</span></span><span class="relation-badge relation-badge--pending"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 6.5 6.5"/></svg><span>Отец · ожидает проверки</span></span></div>
+    <details class="evidence-details">
+      <summary>Связи и источники</summary>
+      <dl>
+        <div><dt>Мать</dt><dd><span class="evidence-state evidence-state--reviewed">editorially-reviewed</span>
+    <span class="evidence-refs">Быт 30:22–24</span><small class="evidence-authority">curated-v1-children-index</small><small class="evidence-authority">direct-scripture-qualified</small><small class="evidence-authority">parentV1Id=rachel · field=children</small><p class="evidence-note">Рахиль родила сына и назвала его Иосифом.</p></dd></div>
+        <div><dt>Отец</dt><dd><span class="evidence-state evidence-state--pending">relation-level-review-pending</span>
+    <span class="evidence-refs">ссылки evidence отсутствуют</span><small class="evidence-authority">curated-v1-explicit-field</small><small class="evidence-authority">curated-source-derived</small><small class="evidence-authority">childV1Id=joseph · field=father</small></dd></div>
+      </dl>
+    </details>
+  </article><article class="person-card" data-person-id="benjamin--gen-35-18" data-mother-status="reviewed" data-father-status="pending" data-mother-person-id="rachel--gen-29-6" >
+    <div class="person-card__top"><span class="order-index">12</span><span class="record-type">person record</span></div>
+    <h4>Вениамин</h4>
+    <p class="person-ref">Быт 35:18 <span>· запись персоны</span></p>
+    <div class="relation-badges"><span class="relation-badge relation-badge--reviewed"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></svg><span>Мать · проверено</span></span><span class="relation-badge relation-badge--pending"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 6.5 6.5"/></svg><span>Отец · ожидает проверки</span></span></div>
+    <details class="evidence-details">
+      <summary>Связи и источники</summary>
+      <dl>
+        <div><dt>Мать</dt><dd><span class="evidence-state evidence-state--reviewed">editorially-reviewed</span>
+    <span class="evidence-refs">Быт 35:16–19</span><small class="evidence-authority">curated-v1-children-index</small><small class="evidence-authority">direct-scripture-qualified</small><small class="evidence-authority">parentV1Id=rachel · field=children</small><p class="evidence-note">Рахиль родила сына, которого отец назвал Вениамином.</p></dd></div>
+        <div><dt>Отец</dt><dd><span class="evidence-state evidence-state--pending">relation-level-review-pending</span>
+    <span class="evidence-refs">ссылки evidence отсутствуют</span><small class="evidence-authority">curated-v1-explicit-field</small><small class="evidence-authority">curated-source-derived</small><small class="evidence-authority">childV1Id=benjamin · field=father</small></dd></div>
+      </dl>
+    </details>
+  </article></div>
+  </section><section class="status-card" data-group-kind="data-status" aria-labelledby="unassigned-heading">
+    <header class="status-card__header">
+      <span class="status-card__mark" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 4h8l4 4v8H4z"/><path d="M12 4v4h4"/></svg></span>
+      <div>
+        <p class="eyebrow">Статус корпуса · не семейная группа</p>
+        <h3 id="unassigned-heading">Материнская запись отсутствует</h3>
+        <p>4 записи без материнского relation edge</p>
+      </div>
+    </header>
+    <p class="status-card__note">Отсутствие ребра не означает «ожидает проверки» и не позволяет вывести мать из layout-подписей.</p>
+    <div class="person-grid person-grid--status"><article class="person-card" data-person-id="dan--gen-30-6" data-mother-status="absent" data-father-status="pending"  >
+    <div class="person-card__top"><span class="order-index">05</span><span class="record-type">person record</span></div>
+    <h4>Дан</h4>
+    <p class="person-ref">Быт 30:6 <span>· запись персоны</span></p>
+    <div class="relation-badges"><span class="relation-badge relation-badge--absent"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 4h8l4 4v8H4z"/><path d="M12 4v4h4"/></svg><span>Материнского ребра нет</span></span><span class="relation-badge relation-badge--pending"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 6.5 6.5"/></svg><span>Отец · ожидает проверки</span></span></div>
+    <details class="evidence-details">
+      <summary>Связи и источники</summary>
+      <dl>
+        <div><dt>Мать</dt><dd><span class="evidence-state evidence-state--absent">В relations.json материнское ребро отсутствует; это не pending-связь.</span></dd></div>
+        <div><dt>Отец</dt><dd><span class="evidence-state evidence-state--pending">relation-level-review-pending</span>
+    <span class="evidence-refs">ссылки evidence отсутствуют</span><small class="evidence-authority">curated-v1-explicit-field</small><small class="evidence-authority">curated-source-derived</small><small class="evidence-authority">childV1Id=dan · field=father</small></dd></div>
+      </dl>
+    </details>
+  </article><article class="person-card" data-person-id="naphtali--gen-30-8" data-mother-status="absent" data-father-status="pending"  >
+    <div class="person-card__top"><span class="order-index">06</span><span class="record-type">person record</span></div>
+    <h4>Неффалим</h4>
+    <p class="person-ref">Быт 30:8 <span>· запись персоны</span></p>
+    <div class="relation-badges"><span class="relation-badge relation-badge--absent"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 4h8l4 4v8H4z"/><path d="M12 4v4h4"/></svg><span>Материнского ребра нет</span></span><span class="relation-badge relation-badge--pending"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 6.5 6.5"/></svg><span>Отец · ожидает проверки</span></span></div>
+    <details class="evidence-details">
+      <summary>Связи и источники</summary>
+      <dl>
+        <div><dt>Мать</dt><dd><span class="evidence-state evidence-state--absent">В relations.json материнское ребро отсутствует; это не pending-связь.</span></dd></div>
+        <div><dt>Отец</dt><dd><span class="evidence-state evidence-state--pending">relation-level-review-pending</span>
+    <span class="evidence-refs">ссылки evidence отсутствуют</span><small class="evidence-authority">curated-v1-explicit-field</small><small class="evidence-authority">curated-source-derived</small><small class="evidence-authority">childV1Id=naphtali · field=father</small></dd></div>
+      </dl>
+    </details>
+  </article><article class="person-card" data-person-id="gad--gen-30-11" data-mother-status="absent" data-father-status="pending"  >
+    <div class="person-card__top"><span class="order-index">07</span><span class="record-type">person record</span></div>
+    <h4>Гад</h4>
+    <p class="person-ref">Быт 30:11 <span>· запись персоны</span></p>
+    <div class="relation-badges"><span class="relation-badge relation-badge--absent"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 4h8l4 4v8H4z"/><path d="M12 4v4h4"/></svg><span>Материнского ребра нет</span></span><span class="relation-badge relation-badge--pending"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 6.5 6.5"/></svg><span>Отец · ожидает проверки</span></span></div>
+    <details class="evidence-details">
+      <summary>Связи и источники</summary>
+      <dl>
+        <div><dt>Мать</dt><dd><span class="evidence-state evidence-state--absent">В relations.json материнское ребро отсутствует; это не pending-связь.</span></dd></div>
+        <div><dt>Отец</dt><dd><span class="evidence-state evidence-state--pending">relation-level-review-pending</span>
+    <span class="evidence-refs">ссылки evidence отсутствуют</span><small class="evidence-authority">curated-v1-explicit-field</small><small class="evidence-authority">curated-source-derived</small><small class="evidence-authority">childV1Id=gad · field=father</small></dd></div>
+      </dl>
+    </details>
+  </article><article class="person-card" data-person-id="asher--gen-30-13" data-mother-status="absent" data-father-status="pending"  >
+    <div class="person-card__top"><span class="order-index">08</span><span class="record-type">person record</span></div>
+    <h4>Асир</h4>
+    <p class="person-ref">Быт 30:13 <span>· запись персоны</span></p>
+    <div class="relation-badges"><span class="relation-badge relation-badge--absent"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 4h8l4 4v8H4z"/><path d="M12 4v4h4"/></svg><span>Материнского ребра нет</span></span><span class="relation-badge relation-badge--pending"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 6.5 6.5"/></svg><span>Отец · ожидает проверки</span></span></div>
+    <details class="evidence-details">
+      <summary>Связи и источники</summary>
+      <dl>
+        <div><dt>Мать</dt><dd><span class="evidence-state evidence-state--absent">В relations.json материнское ребро отсутствует; это не pending-связь.</span></dd></div>
+        <div><dt>Отец</dt><dd><span class="evidence-state evidence-state--pending">relation-level-review-pending</span>
+    <span class="evidence-refs">ссылки evidence отсутствуют</span><small class="evidence-authority">curated-v1-explicit-field</small><small class="evidence-authority">curated-source-derived</small><small class="evidence-authority">childV1Id=asher · field=father</small></dd></div>
+      </dl>
+    </details>
+  </article></div>
+  </section></div>
+      </section>
+
+      <footer class="design-notes">
+        <div class="legend" aria-label="Легенда статусов">
+          <span class="relation-badge relation-badge--reviewed"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></svg><span>Reviewed relation</span></span>
+          <span class="relation-badge relation-badge--pending"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 6.5 6.5"/></svg><span>Pending relation</span></span>
+          <span class="relation-badge relation-badge--absent"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 4h8l4 4v8H4z"/><path d="M12 4v4h4"/></svg><span>Relation отсутствует</span></span>
+        </div>
+        <div class="design-notes__copy"><h2>Отличия от референса</h2><p>REF09 shows four maternal groups, portraits, a travel map and Dinah. This component retains only the two groups supported by reviewed mother-edge IDs (Leah 6; Rachel 2), places four records without a mother edge in a visibly separate data-status area, and omits unsupported portraits, journeys and a Dinah person node. The layout-only labels «Валла» / «Зелфа» do not create people or relations. REF06 informs the editorial anchor-and-family hierarchy; neither image supplies relationship evidence.</p><p class="source-line">Источник снимка: FedorMilovanov/gb-is-my-strength@850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5 · current main recheck FedorMilovanov/gb-is-my-strength@43fc2d9af2229fcc2e4fcf87094b7977142d3179 (the 3 source blobs are identical) · originals/{persons,relations,layout-l1-tribes-12}.json · REF06/REF09 задают арт-направление, не факты о связях. Панорама, портреты и незаписанная Дина в компонент не добавлены.</p></div>
+      </footer>
+      <p class="lab-disclaimer">Ограниченный визуальный компонент для передачи и peer review. Не Product delivery, не визуальная приёмка и не подтверждение полного маршрута G09.</p>
+    </main>
+  </div>
+<script>
+  const themeButton = document.querySelector('.theme-toggle');
+  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  let dark = systemPrefersDark;
+  const applyTheme = () => {
+    document.body.dataset.theme = dark ? 'dark' : 'light';
+    themeButton.setAttribute('aria-pressed', String(dark));
+    themeButton.textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+  };
+  applyTheme();
+  themeButton.addEventListener('click', () => { dark = !dark; applyTheme(); });
+</script>
+</body>
+</html>
