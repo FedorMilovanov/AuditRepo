@@ -1,0 +1,15 @@
+{
+  "engine": "chromium",
+  "version": "153.0.8010.0",
+  "diag": {
+    "D8": {
+      "ready": false,
+      "dupGroups": 0,
+      "rootGroups": 0,
+      "allGroups": []
+    },
+    "consoleErrors": [
+      "Unexpected duplicate view-transition-name: vt-dup"
+    ]
+  }
+}

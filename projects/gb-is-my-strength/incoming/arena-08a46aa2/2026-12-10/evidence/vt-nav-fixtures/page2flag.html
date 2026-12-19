@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><title>P2 flag</title>
+<style>@view-transition { navigation: auto; }</style>
+<script>
+window.__snaps=[];
+function snap(tag){ window.__snaps.push({tag:tag, avt:(function(){try{return document.documentElement.matches(':active-view-transition');}catch(e){return 'err';}})(), anims: document.getAnimations().map(function(a){return (a.animationName||'')+'@'+((a.effect&&a.effect.pseudoElement)||'');}).filter(function(s){return s.indexOf('view-transition')>=0;})}); }
+snap('sync');
+requestAnimationFrame(function(){ snap('raf1'); setTimeout(function(){ snap('t100'); window.__vtDone=true; }, 100); });
+</script>
+<p>page2 flag</p>
