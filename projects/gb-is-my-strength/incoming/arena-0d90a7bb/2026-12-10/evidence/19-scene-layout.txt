@@ -1,0 +1,213 @@
+SCENE-LAYOUT — pure layout functions over the certified corpus
+source: /tmp/gb4
+persons 154 · relations 181 · clusters 14 · anchors 9
+
+──────────────────────────────────────────────────────────────────────────────
+1. buildScene — validated canonical scene
+──────────────────────────────────────────────────────────────────────────────
+persons              154
+relations admitted   181  (parent 170 · legal-parent 1 · spouse 10)
+generation rows      75   roots 6   max rank 74
+clusters             14   navigation-eligible 10
+cluster coverage     92.9 %  (11 of 154 outside every cluster)
+empty clusters       ishmaelites, return-from-exile, lords-relatives, disciples-apostles
+
+per-cluster resolution (declared -> certified):
+  antediluvian-patriarchs    25 ->  14
+  nations-of-noah            63 ->  25
+  abraham-descendants       764 -> 102
+  ishmaelites                19 ->   0   <- INELIGIBLE: no certified member
+  esau-edom                  17 ->   1
+  tribes-12                  12 ->  12
+  levites                   266 ->  10
+  priests                    61 ->   3
+  house-of-david            173 ->  70
+  return-from-exile         583 ->   0   <- INELIGIBLE: no certified member
+  matthew-1                  42 ->  42
+  luke-3                     76 ->  76
+  lords-relatives             4 ->   0   <- INELIGIBLE: no certified member
+  disciples-apostles         14 ->   0   <- INELIGIBLE: no certified member
+
+row-count check: expected 75 rows (75 parent edges deep, waves 1/7) — got 75 -> MATCH
+
+──────────────────────────────────────────────────────────────────────────────
+2. Level algebra — the wave-7 defect, corrected into arithmetic
+──────────────────────────────────────────────────────────────────────────────
+LEVEL_BANDS L0 < 0.3 <= L1 < 0.7 <= L2
+shipped OVERVIEW_MAX_ZOOM = 0.26  -> level 0 (inside the L0 band, below the L1 cut)
+
+zoom    level   note
+0.048   0   
+0.0531  0   
+0.26    0   shipped overview cap
+0.2999  0   
+0.3     1   L0/L1 cut
+0.6     1   
+0.7     2   L1/L2 cut
+1       2   
+3       2   
+
+world bbox  840 x 6512 u   aspect 0.129
+
+viewport 1600x1000, fitting each level in turn:
+  L0: zoom 0.143735 (fit) -> levelFor = 0 CONSISTENT
+  L1: zoom 0.300000 (band) -> levelFor = 1 CONSISTENT
+  L2: zoom 0.700000 (band) -> levelFor = 2 CONSISTENT
+
+same fit through the SHIPPED formula (min(OVERVIEW_MAX_ZOOM, fit)) for comparison:
+  zoom 0.143735 -> levelFor = 0  (the requested level was 0, and it is 0 only because the cap forbids anything else)
+
+──────────────────────────────────────────────────────────────────────────────
+3. rankColumns — one person per generation is a column
+──────────────────────────────────────────────────────────────────────────────
+rows            75
+widest row      16 persons (rank 11)
+narrowest row   1 persons
+bbox            840 x 6512 u  aspect 0.129
+monotone ranks  yes
+all finite      yes
+
+──────────────────────────────────────────────────────────────────────────────
+4. layoutLineage — the Matthew lineage
+──────────────────────────────────────────────────────────────────────────────
+members         42
+bbox            0 x 3608 u  aspect 0.000
+compacted from  75 rows of the world
+width == 0      YES — a lineage is a column; "fit the bbox" is undefined here
+fit at 390 px   zoom 0.7000 — width 0 forces the fit to be governed by height alone
+                => the column must be panned by cadence, not scaled (wave 9 §3)
+
+──────────────────────────────────────────────────────────────────────────────
+5. layoutOverview — disjoint claim, certified coverage
+──────────────────────────────────────────────────────────────────────────────
+elements        27
+by kind         anchor 9 · run 4 · cluster 5 · person 9
+persons covered 154 / 154  = 100.0 %
+largest element 68 persons
+ids drawn once  yes (no duplicate claim)
+total claimed   154 = persons? yes
+unwrapped       9 -> Вирсавия, Ева, Раав, Руфь, Фамарь, Лаван, Ревекка, Лия, Рахиль
+empty clusters in scene, excluded from L0: 4
+
+──────────────────────────────────────────────────────────────────────────────
+6. layoutGroup — L1 expansion keeps the spine as a path
+──────────────────────────────────────────────────────────────────────────────
+cluster         abraham-descendants: 102 certified members across many ranks
+spine path kept 55 persons, ranks strictly increasing: yes
+bbox            616 x 4752 u
+topology        1600 px -> wide · 390 px -> column
+
+──────────────────────────────────────────────────────────────────────────────
+7. cameraCurve — visibility is monotone by construction
+──────────────────────────────────────────────────────────────────────────────
+candidate set: 85 (anchors 9 + spine 76)
+ — an earlier run of this script passed no candidate set, so L0/L1 filtered to zero
+ and the curve was flat at 0 until L2. That was my bug, not the module's.
+zoom      visible   level
+0.02          0     0
+0.05          0     0
+0.1           0     0
+0.2           1     0
+0.3           8     1
+0.4           8     1
+0.5           8     1
+0.6           8     1
+0.7          15     2
+1            15     2
+1.5          15     2
+2            15     2
+3            15     2
+
+monotone as zoom increases: YES
+
+negative control — same corpus and same candidates, SHIPPED collision rule
+(box defined in screen px, converted to world units by dividing by zoom):
+zoom      visible
+0.01          2
+0.02          3
+0.05          5
+0.1           5
+0.14          5
+0.2           6
+0.26          6
+0.3          38
+0.5          75
+0.69         75
+0.7         154
+1           154
+2           154
+shipped rule monotone? yes
+
+RESULT: my own negative control FAILED to falsify. I expected the shipped
+collision box (`width = 144 * 1/zoom`) to make visibility non-monotone. It does
+not: the box grows as zoom falls, so fewer candidates survive a zoom-out —
+monotone in the same direction as the rule I wrote. The claim that the shipped
+projection is "non-monotone" is therefore WITHDRAWN. What the numbers above do
+show is a cliff at each band edge (0.26 -> 0.3: 6 -> 38; 0.69 -> 0.7: 75 -> 154)
+and, decisively, that at the fitted overview zoom the candidate set is the nine
+anchors and almost nothing survives the collision box. The defect is the FIT,
+not the ordering.
+
+Model caveat: these counts come from a source transcription, not from the
+running product. Wave 7 measured the real curve (0.05 -> 5, 0.26 -> 27,
+0.30 -> 72, 0.70 -> 154); the shape matches, the numbers do not, because this
+model has no dagre positions and no xyflow transform.
+
+──────────────────────────────────────────────────────────────────────────────
+8. Invariants — five broken inputs, five named errors
+──────────────────────────────────────────────────────────────────────────────
+duplicate person id            threw E_PERSON_DUPLICATE
+edge into the void             threw E_RELATION_TO
+parental cycle                 threw E_PARENT_CYCLE
+person without a Russian name  threw E_PERSON_NAME
+ambiguous v1 crosswalk         threw E_V1_AMBIGUOUS
+
+──────────────────────────────────────────────────────────────────────────────
+8b. layoutEdges — pairs, not half-edges
+──────────────────────────────────────────────────────────────────────────────
+rows in           181
+edges out         181  (legal-parent 1 · parent 170 · spouse 10)
+spouse rows merged 0   <-- at the pinned source all 10 published spouse
+                       relations are already single rows, so 0 is the correct answer here;
+                       wave 3's "10 spouse rows = 5 pairs" was wrong about this data
+evidence-only     12 mother edges (authority = children index, drawn dashed)
+edge length       min 56 · median 104 · max 2024 u
+degenerate edges  0   (self-relations are rejected in buildScene)
+
+relations crossing >= 1.5 display rows: 16 of 181
+  parent/mother 14 · legal-parent/legal-father 1 · spouse/- 1
+  these are NOT layout defects: a mother drawn on her husband's row whose son is
+  23 rows below must produce a long line. The line is the honest readout.
+    23 rows · parent/mother (evidence-only) · Фамарь -> Фарес
+    15 rows · legal-parent/legal-father · Иосиф (Обручник) -> Иисус Христос
+    14 rows · spouse · Иосиф (Обручник) -> Мария
+     2 rows · parent/mother (evidence-only) · Лия -> Завулон
+
+──────────────────────────────────────────────────────────────────────────────
+8c. mobileColumn — a phone pans the column, it does not scale it
+──────────────────────────────────────────────────────────────────────────────
+viewport          390 x 844
+furniture         rail 30 · pad 18 · header 104 · footer 54
+card              324 x 82, gap 14, stride 96
+tap target        82 px  (>= 44 px minimum: yes)
+generations       42 over 6 screens, 7 per screen
+gaps reported     14 absent generations inside the span (a column must not close distance silently)
+one generation = 96 px on screen; zoom is not used to fit 42 generations
+for comparison, fitting the whole 4190 px column: zoom 0.700 -> 67.2 px per generation
+  (wave 9 measured 8.7 px/row for a fit-whole column: unreadable, hence pan)
+
+──────────────────────────────────────────────────────────────────────────────
+9. Renders (SVG, standalone — no DOM, no font loading)
+──────────────────────────────────────────────────────────────────────────────
+renders/scene-layout-l0.svg            832 x 1080
+renders/scene-layout-lineage-column.svg 390 x 2258
+renders/scene-layout-edges-crop.svg     (generations 0-25, readable scale)
+renders/scene-layout-edges.svg          920 x 6592
+renders/scene-layout-mobile-column.svg  390 x 844
+topology at 390 px: column · at 1600 px: wide
+
+──────────────────────────────────────────────────────────────────────────────
+10. Determinism — same input, byte-identical output
+──────────────────────────────────────────────────────────────────────────────
+stable across builds: yes
+no Date/Math.random in module: confirmed

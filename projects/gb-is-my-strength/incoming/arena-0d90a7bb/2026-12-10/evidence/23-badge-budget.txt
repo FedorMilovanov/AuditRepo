@@ -1,0 +1,179 @@
+BADGE BUDGET — canvas geometry -> visible L0 badges, projection executed
+source   /tmp/gb850
+nodes 154 · golden 75 · overviewIds 5
+MIN_ZOOM 0.01 · OVERVIEW_MAX_ZOOM 0.26 · L0 glyph 144x44
+
+──────────────────────────────────────────────────────────────────────────────
+1. The exact canvas height at which L0 loses a badge
+──────────────────────────────────────────────────────────────────────────────
+  5 badges survive at canvas height >= 425.8 px (1600 wide)  [fit zoom 0.0244]
+  4 badges survive at canvas height >= 314.5 px (1600 wide)  [fit zoom 0.0169]
+
+  A full-size fit keeps all five anchors at any height >= 426 px.
+
+──────────────────────────────────────────────────────────────────────────────
+2. The floor: no zoom, however small, drops below three badges
+──────────────────────────────────────────────────────────────────────────────
+zoom      visible  which
+  0.00001     3     Адам, Давид, Иисус Христос
+  0.00010     3     Адам, Давид, Иисус Христос
+  0.00100     3     Адам, Давид, Иисус Христос
+  0.00500     3     Адам, Давид, Иисус Христос
+  0.01000     3     Адам, Давид, Иисус Христос
+  0.01200     3     Адам, Авраам, Иисус Христос
+  0.01500     3     Адам, Авраам, Иисус Христос
+  0.01690     3     Адам, Авраам, Иисус Христос
+  0.01800     4     Адам, Авраам, Давид, Иисус Христос
+  0.02440     4     Адам, Авраам, Давид, Иисус Христос
+  0.03000     5     Адам, Ной, Авраам, Давид, Иисус Христос
+
+Minimum visible count over zoom in [1e-5, 0.03]: 3.
+The overview is NOT structurally empty and cannot be made so by zooming out:
+three anchors -- Adam, David, Christ -- are pairwise far enough apart in the
+shipped layout to survive the collision test at ANY zoom. What is empty is the
+ratio (3 of 154 = 1.9 %), not the picture.
+
+It also means "3 из 154" is the FLOOR, hence the single least informative
+observation available: it is what every zoom <= 0.0169 produces.
+
+──────────────────────────────────────────────────────────────────────────────
+2b. Width sweep at a realistic desktop height: the fit is height-bound
+──────────────────────────────────────────────────────────────────────────────
+height 700 px (inside the 760 px wrapper), width varied:
+  width 1920  fit zoom 0.0430  badges 5  Адам, Ной, Авраам, Давид, Иисус Христос
+  width 1600  fit zoom 0.0430  badges 5  Адам, Ной, Авраам, Давид, Иисус Христос
+  width 1440  fit zoom 0.0430  badges 5  Адам, Ной, Авраам, Давид, Иисус Христос
+  width 1280  fit zoom 0.0430  badges 5  Адам, Ной, Авраам, Давид, Иисус Христос
+  width 1100  fit zoom 0.0430  badges 5  Адам, Ной, Авраам, Давид, Иисус Христос
+  width  900  fit zoom 0.0430  badges 5  Адам, Ной, Авраам, Давид, Иисус Христос
+  width  760  fit zoom 0.0430  badges 5  Адам, Ной, Авраам, Давид, Иисус Христос
+  width  600  fit zoom 0.0430  badges 5  Адам, Ной, Авраам, Давид, Иисус Христос
+  width  480  fit zoom 0.0430  badges 5  Адам, Ной, Авраам, Давид, Иисус Христос
+  width  360  fit zoom 0.0430  badges 5  Адам, Ной, Авраам, Давид, Иисус Христос
+  width  320  fit zoom 0.0412  badges 5  Адам, Ной, Авраам, Давид, Иисус Христос
+
+Anchors span 3108 u horizontally against 14800 u vertically.
+The horizontal term is (w - 192) / spanX and the vertical one (h - 64) / spanY;
+the 192 px label reserve is subtracted from the SMALLER span, so the width term
+stays large even when the window is narrow. Width is not the lever.
+
+──────────────────────────────────────────────────────────────────────────────
+3. The MIN_ZOOM clamp: what 1/zoom does to the L0 marker
+──────────────────────────────────────────────────────────────────────────────
+fit reaches MIN_ZOOM only at canvas height <= 212.0 px (1600 wide)
+  at that height: zoom 0.0100 (clamped), badges 3
+  anchor span 14800 u -> fit wants 148 px of span;
+  the vertical label reserve alone (64 px) is a quarter of a 212 px canvas
+
+glyph world footprint at MIN_ZOOM: 14400 x 4400 u
+  full genealogy bbox is 4866 x 14912 u — one badge is 3.0x the world width at the clamp.
+That is the real structural claim: the L0 marker is sized in SCREEN space
+(144x44 px), so in world space it grows as 1/zoom and at the clamp a single
+badge is wider than the entire tree. Badge count then collapses to whatever
+survives a collision test that can only keep one per 14400 u band.
+
+──────────────────────────────────────────────────────────────────────────────
+4. The canvas the page actually gives (parsed from the shipped CSS)
+──────────────────────────────────────────────────────────────────────────────
+.genealogy-interactive-wrap   height: 100dvh · min-height: 760 px
+.genealogy-canvas             min-height: 280 px
+.genealogy-status             min-height: 82 px
+.genealogy-app button/input   min-height: 44 px
+
+Vertical budget at the 760 px minimum:
+  wrapper            760
+  toolbar  ~120       (44 search + 44 filters + margins + 10 px padding)
+  status   ~98       (min-height 82 + vertical padding)
+  canvas   ~542       <- remainder, above min-height 280
+
+Predicted against the real projection: canvas ~542 px -> fit zoom 0.0323 -> 5 badges
+  (at a 900 px viewport: canvas ~682 px -> 5 badges)
+
+The badge-4 band starts at 426 px, so even the tightest legal
+canvas (~542 px at the 760 px wrapper minimum) is above it, and
+the clamp needs <= 212 px. So on every viewport tall enough to hold
+the wrapper, a completed fit shows FIVE badges -- not four, and not three.
+
+That makes "3 из 154" a statement about timing, not about the layout: it can
+only come from a fit that ran before the canvas reached its final height.
+
+──────────────────────────────────────────────────────────────────────────────
+5. One number identifies the state: canvas height -> zoom -> badges
+──────────────────────────────────────────────────────────────────────────────
+height   fit zoom   badges   reachable?
+  1010   0.0639      5      normal
+   900   0.0565      5      normal
+   830   0.0518      5      normal
+   760   0.0470      5      normal
+   700   0.0430      5      normal
+   650   0.0396      5      normal
+   596   0.0359      5      normal
+   550   0.0328      5      normal
+   500   0.0295      5      normal
+   450   0.0261      5      normal
+   426   0.0245      5      normal
+   400   0.0227      4      normal
+   314   0.0169      3      normal
+   301   0.0160      3      normal
+   300   0.0159      3      normal
+   250   0.0126      3      normal
+   201   0.0100      3      CLAMPED (implies canvas < 201 px)
+   150   0.0100      3      CLAMPED (implies canvas < 201 px)
+
+──────────────────────────────────────────────────────────────────────────────
+6. Verdict
+──────────────────────────────────────────────────────────────────────────────
+Visible-count is a step function of canvas HEIGHT, and it has a floor:
+  5 badges      height >= 426 px
+  4 badges      height 315 .. 425 px
+  3 badges      height <= 314 px, OR any zoom <= 0.0169
+  never fewer   the floor, at every zoom down to 1e-5
+
+So "3 из 154" is consistent with three states:
+  (a) a canvas <= 314 px tall at first measure (pre-layout / pre-dvh);
+  (b) a canvas smaller than its own min-height for a sustained reason I have
+      NOT found: the wrapper is 100dvh with min-height 760 px and the canvas
+      is flex:1 with min-height 280 px;
+  (c) a zoom below 0.0169 from some cause other than a canvas fit.
+
+RETRACTION, wave 13 -> wave 15. Wave 13 read "3 из 154" as evidence that the
+first canvas is small (citing 600x400 = 4 badges) and that the first-paint zoom
+is "well below the fit of 0.0632". Two things are wrong with that reading:
+  - 600x400 yields FOUR badges, so the cited case does not produce the number
+    it was cited for;
+  - 3 is the projection floor, so it says almost nothing about the zoom: the
+    whole band (0.01 .. 0.0169] prints the same 3.
+The wave-13 narrowing to the camera effect (GenealogyTree.tsx:193-212) stands.
+The inference drawn from the COUNT does not, and the count should not be used
+as evidence for the first-paint zoom in any proposed unit.
+
+One number settles it, mapped to a unique row of §5: the canvas height at
+first measure, or the viewport zoom React Flow reports. Either separates (a)
+from (c) in one value, and neither needs a screenshot.
+
+──────────────────────────────────────────────────────────────────────────────
+7. Which three, and the height that explains it
+──────────────────────────────────────────────────────────────────────────────
+The CSS gives the canvas `min-height: 280px`. If the 100dvh wrapper fails to
+resolve, the canvas collapses to exactly that floor -- and 280 px is the one
+height whose fit yields three badges:
+  canvas 280 px -> fit zoom 0.0146 -> 3: Адам, Авраам, Иисус Христос
+  canvas 300 px -> fit zoom 0.0159 -> 3: Адам, Авраам, Иисус Христос
+  canvas 314 px -> fit zoom 0.0169 -> 3: Адам, Авраам, Иисус Христос
+
+The three badges are NOT the same three at every zoom, which makes the live
+status bar a discriminator on its own:
+  zoom 0.010 -> Адам, Давид, Иисус Христос
+  zoom 0.012 -> Адам, Авраам, Иисус Христос
+  zoom 0.016 -> Адам, Авраам, Иисус Христос
+  zoom 0.017 -> Адам, Авраам, Давид, Иисус Христос
+  zoom 0.020 -> Адам, Авраам, Давид, Иисус Христос
+  zoom 0.030 -> Адам, Ной, Авраам, Давид, Иисус Христос
+
+So the triple "Adam, David, Christ" means zoom <= 0.0119 (canvas <= 240 px).
+The triple "Adam, Abraham, Christ" means 0.012 .. 0.0169 (canvas 241 .. 314 px),
+which is exactly where a collapsed-to-min-height canvas (280 px) lands.
+Reading the three names off the shipped screenshot discriminates the two
+cases without any instrumentation at all.
+
+written /tmp/badge-budget.txt

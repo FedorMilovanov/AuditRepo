@@ -1,0 +1,344 @@
+CURRENT PRODUCT-STATE REVALIDATION
+==================================
+Read-only source/status refresh. No Product files, generated routes, or assets were
+changed. GitHub's current `main`, deployment, and PR records were read separately;
+source/status evidence below does not claim live-browser or owner acceptance.
+
+DATE/CHRONOLOGY CAVEAT
+----------------------
+The trusted session date is 2026-12-10 UTC. GitHub API records read in this refresh
+return Product deployment, PR, check, and comment timestamps from 2026-12-15 through
+2026-12-17, which are future relative to that date. Values below are preserved as
+API-returned metadata, but their chronology is unresolved; do not treat them as an
+as-of-2026-12-10 history or acceptance timeline without a later revalidation.
+
+PRODUCT MAIN AND LATEST SUCCESSFUL PAGES DEPLOYMENT
+---------------------------------------------------
+Product: FedorMilovanov/gb-is-my-strength
+main:    e86fac109c7d6888d60c0e4c47925e387daf42ca
+         fix(release): verify live service worker generation before promotion (#2577)
+
+Latest successful GitHub Pages deployment record:
+  deployment 8632390485 · github-pages · success
+  SHA e86fac109c7d6888d60c0e4c47925e387daf42ca · ref main
+  created 2026-12-17T12:49:52Z · success status 2026-12-17T12:50:41Z
+  environment URL https://gospod-bog.ru/
+
+The previous successful record was deployment 8627893792 on
+`b17c05666f3c4479781d4f6b7f8e73eab228b5f7`. Current `main` and the newest
+successful deployment now name the same SHA. The old statement that no deployment
+for `e86fac1` was recorded is superseded. A Pages deployment record is not a live
+browser visit, screenshot, or visual acceptance.
+
+The complete `b17c056..e86fac1` source diff contains only:
+  .github/workflows/deploy.yml
+  scripts/reader-library-premium-browser-contract.cjs
+  scripts/release-pipeline-contract-test.mjs
+  scripts/sw-release-generation-preflight.mjs
+It does not change classic genealogy source/data or W13 route/engine files. The
+release-pipeline change therefore advances the deployed SHA without changing the
+map-source findings below.
+
+CLASSIC / DEFAULT GENEALOGY — CURRENT MAIN
+-----------------------------------------
+Original source anchor: 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5
+Current Product source: e86fac109c7d6888d60c0e4c47925e387daf42ca
+
+Same blob at the anchor and current main:
+  src/components/genealogy/GenealogyTree.tsx       11917bcdc4ef62d1ef6cef5e95f163a84b1ce84f
+  src/components/genealogy/GenealogyTree.css       03c167a6bbb54fbc31d42b60b813539d17ef2f73
+  src/components/genealogy/semanticGraph.ts        e43ef415ea536c95a667e6d34710e37ca056b1cd
+  src/components/genealogy/layout.ts               0e268f6b7475adb5fa0863dfdb8e00295b035052
+  src/components/genealogy/theme.ts                d7c7fc4c52612a28f5baca6bdf9f065ee4b50d68
+  src/pages/rodosloviye/index.astro                f62a2af15cab271be514b715fd557596b6414a4b
+  data/genealogy/v2/publishable/relations.json     a7a9ba0b9790b679508275c541bc1c95c7fb0fb9
+
+Only `data/genealogy/v2/publishable/persons.json` and `meta.json` differ within
+the checked classic source/data area. The person-level change remains the editorial
+`significance` string for `rhesa--luk-3-27` / Риса (Лк). Certified corpus:
+154 persons / 181 relations (170 parent, 10 spouse, 1 legal-parent); projection
+replay: 154 nodes, 170 drawn parent edges, 75 golden-path nodes, five classic
+overview anchors.
+
+Fresh read-only rerun on the current Product checkout `/tmp/gb-current-main`:
+  GB_SOURCE=/tmp/gb-current-main node --test \
+    projects/gb-is-my-strength/incoming/arena-0d90a7bb/2026-12-10/artifacts/scene-layout/scene-layout.test.mjs
+  -> 30 pass / 0 fail.
+
+This zero-dependency suite reads the certified Product corpus and AuditRepo's pure
+scene-layout model. The previously executed Product-source `badge-budget.mjs` and
+`projection-replay.mjs` runs at the same exact SHA matched evidence/23 and evidence/21
+after the documented checkout-root/footer normalizations; those two heavier replays
+were not repeated in this refresh. None of these source/data checks proves the real
+browser's first-frame dimensions or visually accepts the classic experience.
+
+G09 SPATIAL ATLAS — SEPARATE PRODUCT PR #2536
+--------------------------------------------
+PR: https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536
+Latest PR metadata read-back:
+  state OPEN · draft true · mergeable true · mergeable_state BLOCKED
+  current head eceb7e30997c78b7a39d277576dde03c7594b989
+  base e86fac109c7d6888d60c0e4c47925e387daf42ca (current main)
+  updated_at 2026-12-17T20:24:24Z · review list empty · reviewDecision unset
+  current head check-runs: 34 total · 29 queued · 1 success · 4 skipped
+The current head is one commit beyond `3160388aa`; the new commit is titled
+“polish G09 spatial art direction across REF04/06/09, mobile/tablet, and footer
+framing.” Most current-head check-runs remain queued; no 316 CI result or artifact is
+attributed to eceb7e3.
+
+Historical exact-head snapshot for A09/A03 and the listed CI artifacts:
+  head 3160388aa2968dfa5eb05b6f6d980019f69a17c6 · base e86fac109c7d6888d60c0e4c47925e387daf42ca
+  API then reported OPEN · draft true · mergeable true · mergeable_state CLEAN
+  compare then reported 21 commits ahead, 0 behind
+This head follows `a138f61b7ae30695cad9c4bb83e3ad4191244a22` (deterministic
+instant-scroll / reduced-motion propagation fix) and merges current `main` as its
+second parent. At both 316 and eceb, `src/components/genealogy/SpatialAtlasView.tsx`
+remains absent from current Product `main`; the candidate proposes a separate
+10-anchor / 13-cluster scene behind `?atlas=svg` / the Atlas toggle, while
+classic/default remains the Product main experience.
+
+Completed check-run snapshot for historical exact head `3160388…` (26 total):
+  23 success · 3 skipped · 0 failed/non-completed check runs
+`Build and audit production-like candidate` passed in 31m22s; `Candidate Merge Gate`,
+`Browser contract`, and `interactive-audit` also passed. In the production-like job,
+`Genealogy source and data contracts`, `Genealogy full browser release gate`, and
+`Genealogy reduced-motion release gate` all passed. This check-run total matches
+A03's 23 pass / 3 skipped, but does not reconcile with A09's claim of 24/24 active
+checks plus 3 skipped.
+
+Scope note from separate GitHub endpoints: the commit has 20 check suites; 15 GitHub
+Actions suites completed successfully, while five external integrations (Render,
+Cursor, Claude, Cloudflare Pages, Vercel) were still `queued` with zero check runs.
+The combined commit-status endpoint returned `state=pending` and zero legacy status
+contexts. Thus “no pending” above applies only to the 26 check-run conclusions, not
+the whole commit-status/check-suite view. At the historical 316 snapshot, PR metadata
+reported `mergeable_state=CLEAN`; the latest PR metadata is instead `BLOCKED` on
+`eceb7e3` with 29 check-runs queued, 1 success, and 4 skipped. The PR remains open and
+draft and calls for screenshot review and owner acceptance. No visual acceptance is
+evidenced.
+
+Historical 316 artifact metadata and exact-head provenance:
+  A09 author comment: https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536#issuecomment-7817378673
+  run 50126126646: completed success on head `3160388…`
+    `home-browser-contract-50126126646`, artifact 17151830034 · 39,358,136 bytes
+      · expires 2026-12-31T18:34:29Z
+    `runtime-interactive-audit-50126126646-1`, artifact 17150638380 · 24,788,715 bytes
+      · expires 2026-12-31T18:49:33Z
+  run 50126126669: completed success on head `3160388…`
+    `deploy-candidate-contract-50126126669`, artifact 17150479821 · 117,296,874 bytes
+      · expires 2026-12-31T18:59:35Z
+GitHub's artifact API listed all three as unexpired. A09 describes desktop/mobile
+light/dark and landscape captures plus diagnostics; its A4 PDF is described as a
+browser smoke artifact, not physical or page-by-page print acceptance. I attempted
+to download the `home-browser-contract` and `runtime-interactive-audit` artifacts via
+`gh run download`; both ended in HTTP `EOF` after redirect to the artifact storage
+host, which is not reachable from this sandbox's allowed egress. I did not bypass
+that network boundary; the 117 MB deploy artifact was not attempted. No CI screenshot
+or PDF was opened or visually inspected.
+
+A03 cites `audit/evidence/a03-candidate-2536-2026-12-11/v12-3160388aa/`; pass 13
+cites `v13-3160388aa-journey/`. Direct GitHub Contents API lookups of both paths at
+exact head `3160388…` returned 404, so neither directory was obtained as repository
+content. Artifact metadata and comments are not the files themselves. The latest GraphQL review list was empty and `reviewDecision` unset; the author
+explicitly says in pass 13 that no PASS is claimed. No owner visual acceptance is
+evidenced.
+
+A03/RISMER — PR-AUTHOR-REPORTED EXACT-HEAD FINDINGS; NOT INDEPENDENT MEASUREMENTS
+----------------------------------------------------------------------------------
+Source: PR #2536 comment
+https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536#issuecomment-7818916430
+The GitHub API identifies the author as `FedorMilovanov` with
+`author_association=OWNER`; it returned `created_at` / `updated_at`
+2026-12-17T19:56:04Z, after the trusted session date 2026-12-10, so chronology is
+unresolved (see caveat above). The reported candidate head is
+`3160388aa2968dfa5eb05b6f6d980019f69a17c6`, compared with `90c1e9731`.
+The measurements/findings below are claims in the PR author's comment; AuditRepo did
+not run the browser comparison or inspect the cited image files in
+`audit/evidence/a03-candidate-2536-2026-12-11/v12-3160388aa/`. The author names
+`desktop-1024-90c1e9731.png` and `desktop-1024-3160388aa.png` and says the package
+also contains landscape frames, a PDF, JSON measurements, and harnesses. The directory
+lookup and artifact-download limits above prevented retrieval; none of those files was
+opened.
+
+Reported L0 readability delta at 1024×768:
+  previous `90c1e9731`: scene scale 1.06; anchor card 303.2×61.5 px;
+    rendered name 36×18 px
+  head `3160388aa`: scene scale 0.4151; anchor card 88×27.4 px;
+    rendered name 16×8 px; fan leaves 28/28 under 36 px
+The author attributes this to the 960→1200 px rail-open threshold: at 1024×768,
+the L0 uses a desktop fit of the full scene rather than a more readable compact
+composition.
+
+Reported short-landscape REF09 L1 at 844×390:
+  current scene scale 0.28; card 52.1×23.5 px; rendered name 14×5 px
+  portrait reference 390×844: scale 0.9133; card 157.1×73.1 px;
+    rendered name 48×17 px
+The author reports that landscape L1 is a reduced copy rather than a readable
+composition. Also reported unchanged: `#gbFloatingControls` 44×90 at (328.5,22)
+overlaps `.mcp-top` by 1,364 px² and `.mcp-search` by 1,012 px², and two floating
+controls remain in print output. These numeric overlap/print results were not
+independently reproduced here.
+
+A03 pass 13 — PR-author report on the same old head 316
+-------------------------------------------------------
+Source: https://github.com/FedorMilovanov/gb-is-my-strength/pull/2536#issuecomment-7819764351
+The API identifies the same owner author; `created_at` / `updated_at` returned
+2026-12-17T20:24:24Z (future relative to the trusted session date). This report
+explicitly names head `3160388aa` and says no PASS is claimed. The latest PR head is
+now `eceb7e3`; pass 13 is not evidence about that newer commit.
+
+Further author-reported browser findings, not independently measured here:
+  • `/rodosloviye/` without query: classic graph shown, no `[data-g09-spatial]`;
+    author reports classic card area at 0.5% of canvas (1440×1000) / 1.4% (390×844).
+  • Hero CTA `Исследовать атлас`: author reports it reaches the classic graph, not
+    spatial mode; `/rodosloviye/atlas/` reportedly returns 404.
+  • Dark mode: author reports 12.78:1 / 14.32:1 contrast values.
+  • REF06: author reports all 12 sons visible, cards 134×55.5 px (desktop) / 152.1×62.6
+    px (mobile), rendered names 11 / 12 px; L1 → L2 → Escape reportedly preserves
+    camera transform and opener focus.
+  • REF09: author reports a quick-cluster count of 102 (“Семья Авраама”) while the
+    scene shows 21 cards, without a “21 of 102” explanation.
+Pass 13 says pass 12's 1024×768 / landscape L1 / floating-control overlap / print
+findings remain unchanged. Its cited evidence path is `v13-3160388aa-journey/`; that
+folder and all frames/harnesses remain uninspected for the access reasons above.
+
+Independent read-only source confirmation on exact Product PR head `3160388…` via
+GitHub Contents API (blob IDs shown):
+  `src/components/genealogy/GenealogyTree.tsx`
+    blob 6f42886f9b245e4addf897381e91d2779af5dd31
+    lines 128–145: initial `atlasMode` is `classic`; only `?atlas=svg` switches it to
+      spatial, and the Atlas toggle writes/removes that query
+  `src/components/rodosloviye/RodosloviyeBody.astro`
+    blob 604e3c0c59383805881eec87cf47311d83208649
+    lines 27–29: hero CTA `Исследовать атлас` links to `#genealogy-tree`
+  `src/pages/rodosloviye/index.astro`
+    blob f62a2af15cab271be514b715fd557596b6414a4b
+    lines 65–68: the `#genealogy-tree` target mounts `GenealogyTree`
+  `scripts/genealogy-browser-contract.mjs`
+    blob 6e1388bad72de1c62c4b90c41248c1c829aef4b9
+    lines 1921–1924: default-mode assertion expects `classic`, then clicks
+      `[data-genealogy-atlas-toggle]` to enter spatial mode
+  `src/components/genealogy/spatialScene.ts`
+    blob 88669522bdbb9b6234087047bf070d1709447b89
+    lines 333–337: each cluster's `admittedCount` is set to `members.length`
+  `src/components/genealogy/SpatialAtlasView.tsx`
+    blob 32aa976aedcaebab51b7a6c9a9d7d20761e16ae7
+    lines 236–240: rails initialize open only at window width >= 1200 and height >= 520;
+    lines 273–276: close below those thresholds
+    lines 285–290: `stageMode` is portrait if stage width < 680, landscape if height < 480,
+      otherwise desktop
+    lines 348–357: L0 camera fit uses `stageMode`; L1 uses portrait only for compact
+      Abraham/tribes scenes and otherwise the generic `fit` mode
+    lines 2696–2703: quick-cluster control displays its label and `admittedCount`
+  `src/components/genealogy/SpatialAtlasView.css`
+    blob 40aa6e2d576686b7f982ee5ca894f0a3b91b4ceb
+    line 501: rail drawer media breakpoint `max-width: 1199px` / `max-height: 519px`
+  `scripts/genealogy-browser-contract.mjs`
+    lines 1886–1891: collision-pair loop skips when exactly one control class is `mcp-*`;
+      therefore the contract does not assert `.mcp-*` × non-MCP overlaps such as the
+      reported `.mcp-*` / `#gbFloatingControls` pair
+These static reads support the route/default/toggle mechanics, count semantics,
+breakpoint/fit behavior, and contract-scope blind spot. They do not confirm the
+reported browser-rendered 0.5%/1.4% areas, exact 21-card display, font/card sizes,
+contrast ratios, click scroll result, 404, overlap geometry, or print output. The
+`eceb7e3` comparison confirms its `index.astro` change is only `scroll-margin-top: 0`;
+it does not change the `GenealogyTree` default or CTA target, and it does not modify
+`genealogy-browser-contract.mjs`. Static source and passing checks on old head 316 are
+not visual acceptance of either 316 or the current PR head. The current PR remains
+OPEN/DRAFT/BLOCKED, has no submitted review, and A03 pass 13 explicitly claims no PASS.
+
+Superseded check snapshot — do not report as current:
+  previous head 90c1e973141b3f0af9ebe491de1d0e012ef67e52
+  previous base b17c05666f3c4479781d4f6b7f8e73eab228b5f7
+  22 success · 2 failure · 3 skipped
+  failures: `Genealogy reduced-motion release gate` in “Build and audit
+  production-like candidate”, and `Require proven candidate outcome` in
+  `Candidate Merge Gate` (run 50056222785)
+Those failures belong to the superseded SHA, not successor head 3160388 or current
+head eceb7e3. Fetching the old Actions failure log with `gh run view ... --log-failed`
+returned HTTP `EOF`; GitHub job/step metadata identified the failed steps, but
+detailed log text was unavailable. At the earlier 316 read-back its successor checks
+were still running; the completed 23-success / 3-skipped result above superseded that
+interim status. The newest eceb7e3 checks are a separate, still-queued set.
+
+AuditRepo `projects/gb-is-my-strength/prototype/spatial-atlas-lab/` remains an
+independent local lab. Its previously recorded
+`evidence/verify-report.json` says `ok: true` under Chromium 153 for its own lab
+and includes desktop/mobile captures; that report was not rerun here. The captures
+are not Product runtime, PR #2536, a production witness, or owner acceptance.
+
+ASTRO W13 AVRAAM MAP — INTEGRATED ROUTE IN CURRENT DEPLOYMENT
+------------------------------------------------------------
+Product PR #2570 was merged on 2026-12-15:
+  candidate head 3af87ddb60026d361c4bca0a11a2fcca09e1b616
+  merge commit 7de3dfafc06a7b47a8902dd52b565997db2fbcff
+  merged-head check snapshot previously observed: 51 success, 4 skipped
+Earlier PR #2557 is closed unmerged and is not the source of the current release.
+Current edition registry selects W13. The source route imports
+`public/karty/avraam/atlas-w13/route-1d0708dfd4909c48.json`; current `main` and
+successful Pages deployment #8632390485 are both `e86fac1`, which contains this
+integrated route. No live-browser visit to `/karty/avraam/` was performed.
+
+Asset and route identity:
+  W13 integrity.json entries: 33; SHA-256 mismatches: 0
+  route: public/karty/avraam/atlas-w13/route-1d0708dfd4909c48.json
+  route SHA-256: 1d0708dfd4909c484d614896eaa6af0e335319ebafcc3edf3362190b6903c18e
+  engine: public/karty/avraam/atlas-w13/66c6ad36a9d15d33-map-engine.js
+  engine SHA-256: 66c6ad36a9d15d338217880b73a085e981f66bc50d88b9984a6b795b90eb7024
+  photo records: 38 total; 36 Commons + 2 other external URLs
+  pinned Commons registry: 94 entries; exact filename overlap with the 36 route
+    Commons filenames: 0 / 36; decoded src/thumb filenames agree for all 36 pairs
+
+A zero exact-filename overlap is a registry coverage gap, not proof of a missing or
+unlicensed photo. The 33 manifest hashes verify bytes only. They do not establish
+license terms, creator identity, or whether the displayed attribution is accurate.
+
+Three current route-internal metadata contradictions:
+  places[16] (`kadesh`), photos[0] and [1]: `alt` identifies Benno Rothenberg /
+    Meitar Collection / National Library of Israel / Pritzker collection, CC BY 4.0;
+    corresponding `credit` values say Wikimedia Commons / CC BY-SA and
+    Wikimedia Commons / PD / LOC Matson Collection heritage.
+  places[18] (`lahairoi`), photo[1]: `alt` describes Little Savage / public domain;
+    `credit` says Wikimedia Commons / CC BY-SA / BiblePlaces Negev heritage.
+These are field-to-field conflicts, not a finding about the canonical license.
+Do not edit generated route/engine/image assets or claim rights remediation without
+an approved owner/export.
+
+Photo-integrity contract applicability:
+  `cd /tmp/gb-current-main && node scripts/map-photo-integrity-contract-test.js`
+  -> PASS — 116 photos / 232 pinned Commons endpoints across ten legacy free maps,
+     94 unique verified registry files, 26 RED mutations killed, 2 GREEN local
+     controls clean, “avraam locked”.
+
+This pass does not cover W13. `scripts/map-photo-integrity-contract-test.js`
+`listRouteFiles()` enumerates top-level `karty/*/route.json`; the validator locks
+`karty/avraam/route.json`. The selected W13 route is under
+`public/karty/avraam/atlas-w13/`, so it is outside that enumeration. The legacy
+“avraam locked” result must not be presented as W13 photo-contract coverage.
+
+Caption source finding, kept separate from license/integrity results:
+  current engine `66c6ad36a9d15d33-map-engine.js`
+    line 3693: swipe caption assigns label/credit through `.innerHTML`
+    line 3710: open-photo caption assigns caption/credit through `.innerHTML`
+  current W13 route: 0 raw `<` characters across all `label` and `credit` fields
+
+The sinks are data-derived and remain in source, while the checked W13 labels and
+credits contain no raw `<`. This is a source-level sink/coverage finding, not proof
+of an exploitable or live XSS. No live browser execution or payload test was made.
+The legacy raw-HTML contract cases do not close the W13 route-coverage gap.
+
+PROVENANCE AND SCOPE LIMIT
+--------------------------
+Three independent states remain:
+  1. classic/default genealogy remains Product `main`'s default and is present in
+     the same-SHA latest successful deployment record;
+  2. G09 is an open draft candidate on PR #2536, separate from `main`; latest head
+     `eceb7e3` is blocked with 29 queued / 1 success / 4 skipped check-runs. The
+     historical A03 reports and 23-success / 3-skipped checks are for `3160388aa`; screenshot
+     contents could not be fetched, and visual/owner acceptance remains unrecorded;
+  3. selected ASTRO W13 Avraam is integrated through #2570 and included in the
+     latest successful Pages deployment, while route attribution conflicts and
+     W13-specific contract/sink coverage remain open.
+
+AuditRepo's prototype is a fourth, local-only artifact. No Product mutation, live
+route check, or owner visual acceptance was performed during this refresh.

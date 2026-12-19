@@ -1,0 +1,66 @@
+lineage field distribution: {
+  messianic: 45,
+  cainite: 2,
+  rejected: 1,
+  neutral: 39,
+  'messianic-matthew': 25,
+  'messianic-luke': 41,
+  'messianic-fulfillment': 1
+}
+role distribution: {
+  patriarch: 65,
+  matriarch: 11,
+  person: 48,
+  prophet: 3,
+  king: 16,
+  prince: 4,
+  governor: 2,
+  'foster-father': 1,
+  messiah: 1,
+  priest: 3
+}
+era distribution: {
+  creation: 2,
+  antediluvian: 11,
+  postdiluvian: 28,
+  patriarchs: 42,
+  kings: 36,
+  exile: 30,
+  incarnation: 5
+}
+
+persons with substantive significance text (>20 chars): 92/154
+ref book distribution: {
+  'Быт': 65,
+  'Лк': 40,
+  'Руфь': 8,
+  '3Цар': 5,
+  '2Цар': 2,
+  '4Цар': 10,
+  '1Пар': 1,
+  'Езд': 1,
+  'Мф': 12,
+  'Исх': 6,
+  'Числ': 3,
+  'Нав': 1
+}
+
+Gospel-column-only persons: 0/154
+  of those, without substantive significance: 0
+  of those, role='person': 0
+  sample: 
+
+RUN CLASSIFICATION
+  40 rows  gospel=0/40  withSig=6  -> FILLER-HEAVY
+     Маттафа, Менна, Мелеа, Елиаким, Ионан …
+  25 rows  gospel=0/25  withSig=14  -> NARRATIVE
+     Ровоам, Авия, Аса, Иосафат, Иорам …
+   8 rows  gospel=0/8  withSig=7  -> NARRATIVE
+     Сиф, Енос, Каинан, Малелеил, Иаред …
+   6 rows  gospel=0/6  withSig=4  -> NARRATIVE
+     Фарес, Есром, Арам, Аминадав, Наасон …
+   5 rows  gospel=0/5  withSig=2  -> NARRATIVE
+     Сала, Евер, Фалек, Рагав, Серуг
+
+TOTAL  narrative 44 | textual-sequence 0 | filler-heavy 40
+=> 48% of telescoped rows are name-list material that an atlas should NOT spend area on.

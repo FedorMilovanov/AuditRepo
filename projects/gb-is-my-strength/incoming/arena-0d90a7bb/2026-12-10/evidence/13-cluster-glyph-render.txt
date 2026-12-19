@@ -1,0 +1,96 @@
+# 13 — Cluster glyph rendered: ref09 idioms, the 11 cut mother edges, and the control
+# arena-0d90a7bb, 2026-12-10. Product anchor 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5.
+# Artifacts: artifacts/scene-v2.mjs (render), artifacts/struct.mjs (structure witness).
+# Renders:  artifacts/renders/scene-ref09-candidate.png
+#           artifacts/renders/scene-ref09-negative-control-shipped.png
+
+## 1. Reproduction
+
+  # webp -> png for inspection (Product docs are read-only; nothing copied)
+  convert /tmp/gb4/docs/design-references/selected/01_genealogy_references/\
+09_genealogiya-semi-avraama.webp r09.png      # 1500x844
+
+  cd <this dir> && npm i @resvg/resvg-js@2.6.2 dagre@3
+  node scene-v2.mjs /tmp/gb4 . candidate   # authorised: Валла/Зелфа admitted
+  node scene-v2.mjs /tmp/gb4 . shipped     # negative control: 154 as shipped
+  node struct.mjs scene-candidate.svg
+  node struct.mjs scene-shipped.svg
+
+Deterministic: no Math.random, no Date, no network. Two runs byte-identical.
+
+## 2. Reference 09, read at full resolution — five idioms
+
+  1. Sibling GROUPS as glyphs with name pills: «Сыны Лии» (6), «Сыны Рахили» (2),
+     «Сыны Валлы» (2), «Сыны Зелфы» (2). The 12 tribes are never individual cards.
+     Grouping key = MOTHER.
+  2. Name pills inside the group box, not on the tree.
+  3. ⚭ on the marriage CONNECTOR.
+  4. «Другие связи» = dotted, labelled, first-class relation class (Дина uses it).
+  5. Right-hand rail (Карта путешествий / Быстрые ссылки / Изучить дальше) plus a
+     bottom legend row (Мужчина · Женщина · Служанка · ⚭ Брак · — Родственная связь ·
+     ··· Другие связи).
+
+## 3. Raw mother edges exist; v1 fields were never filled
+
+  python3 (v2/edges.json, kind=parent & role=mother, restricted to the 12 tribes)
+
+  Асир     <- Зилпа  (zilpah--gen-29-24)    Иссахар  <- Лия   (leah--gen-29-16)
+  Вениамин <- Рахиль (rachel--gen-29-6)     Иуда     <- Лия
+  Дан      <- Вила   (bilhah--gen-29-29)    Левий    <- Лия
+  Гад      <- Зилпа                         Рувим    <- Лия
+  Иосиф    <- Рахиль                        Симеон   <- Лия
+  Неффалим <- Вила                          Завулон  <- Лия
+
+  In curated genealogy.json:
+    persons with `mother` non-null: 11 of 154
+    of the twelve tribes, only judah has mother="leah"; the other 11 are null
+    persons with `father`: 147 of 154
+
+  => The reference's grouping key (mother) exists in RAW for all twelve and is absent
+     from the CURATED skeleton for eleven of them. Those eleven are already certified
+     persons: filling their `mother` field adds ZERO new persons.
+
+## 4. Measured structure (artifacts/struct.mjs)
+
+  shipped (154)                          candidate (159)
+  bbox 1152x576, 4 content rows          bbox 1152x576, 4 content rows
+  orphaned group glyphs: 2               orphaned group glyphs: 0
+  ink 7.56 %                             ink 8.71 %
+  vertical fill 76.3 %                   vertical fill 78.4 %
+  dead bands: 200 px                     dead bands: 182 px
+
+  Dead bands in the candidate are HEADER (0-22), inter-row rhythm (567-586), the
+  deliberately empty lower-left field (673-793), and the legend gutter (826-843).
+  None of them hides content; the first iteration's 180 px dead band was removed by
+  laying out honestly, not by rescaling the canvas.
+
+## 5. Negative control, described precisely
+
+Same code, same layout, same idioms, only the data differs (shipped publishable, 154).
+Result: «Сыны Валлы» and «Сыны Зелфы» have no parent connector and are drawn dashed
+with the label «мать вне корпуса». Their pills (Дан, Неффалим, Гад, Асир) are correct,
+because those four tribes ARE certified.
+
+  The shipped state can name a group and cannot state its mother: the scene knows the
+  children and has lost the parent. Two orphan boxes, no fabrication, no fake data.
+
+## 6. Iterations and the defects that forced them (VISUAL_ORIGINAL discipline)
+
+  v1  groups at 220 pitch, 336-wide box -> right neighbour OVERDREW the box and hid
+      2 of 6 "Сыны Лии" pills. Found by looking at the render, not by a test.
+      Fix: one column grid; a mother card is centred over HER group.
+  v1  Дина far right -> dotted «другие связи» line crossed two group boxes.
+      Fix: Дина sits under her own group with a short dotted link.
+  v2  no ⚭, no rail, no intro paragraph, 121 px dead band -> added the reference's
+      own three structures (legend row, rail, intro); the band was then earned.
+  v2  rail link lists overflowed their cards -> row pitch 24 -> 32.
+
+## 7. Witness status (do not overstate)
+
+  KIND: concept fixture. Standalone SVG, hand-authored positions, rasterised with
+        @resvg/resvg-js + system fonts. NOT the shipped React/Astro runtime.
+  NOT PROVEN: hydration, real typography, transitions, light/dark, mobile, a11y.
+  KNOWN ARTEFACT: ⚭ and box-drawing glyphs depend on harness font availability;
+        the legend row spacing differs slightly from the reference's.
+  VERDICT: HOLD for visual acceptance per VISUAL_LOOP_PROTOCOL.md ("браузер обязателен").
+        Offered as hypothesis evidence + a concrete vocabulary for implementation.

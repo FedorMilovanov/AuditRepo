@@ -1,0 +1,8 @@
+anchor world bbox: 1348 x 14800
+fitGenealogyView(anchors) -> zoom 0.0531  (raw width-fit 0.822, height-fit 0.053, cap 0.26)
+clamped by cap: false
+=> detail level L0
+label box 2711x828 world = 144x44 px on screen
+visible at L0: 5/5 -> Адам, Ной, Авраам, Давид, Иисус Христос
+=> live page reported "Показано 3 из 154"; MISMATCH
+wrote /tmp/initial-view.png

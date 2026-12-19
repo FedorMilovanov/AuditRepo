@@ -1,0 +1,16 @@
+longest run: 40 generations (Маттафа → Менна → Мелеа → Елиаким … Мария)
+
+Glyph capacity at 390x844: 27 generation rows per full-height viewport (chrome 132px)
+Glyph capacity at 844x390: 9 rows
+Longest run 40 rows -> needs 1.46 phone viewports
+Total telescoped rows (paternal spine) = 84 across 5 runs
+
+name length: median 6, p90 11, max 16 chars
+at 15px a 16-char name needs 125px; a run row with a year/ref column needs ~195px
+=> single 390px column at 15px is FEASIBLE for the longest name
+wrote /tmp/mobile-390.png
+wrote /tmp/mobile-landscape.png
+
+CURRENT runtime at 390x700 canvas: zoom 0.0413 -> card 7.1px wide, 4.6px high
+  label at that scale: name text must fit in 7.1px -> 13.6 chars at 1px font; the runtime renders text at a fixed CSS px, so cards become unreadable, not merely small.
+CANDIDATE mobile: 27 full-size (15px) rows visible at once, remaining 13 behind a scroll inside ONE glyph.

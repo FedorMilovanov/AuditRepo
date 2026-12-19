@@ -1,0 +1,93 @@
+# 10 — Admission funnel, the three gates, and what "certified" actually means
+# arena-0d90a7bb, 2026-12-10. Product anchor 850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5
+# All numbers below are produced by the commands quoted above each block.
+# No Product file is modified; work happened in a scratch clone under /home/user/work/gen.
+
+## 1. Where "certified" comes from: three fail-closed gates, not a sample
+
+scripts/genealogy-build/lib/publishable-projection.mjs:130-155 (verbatim logic):
+
+  const mappedByV1 = new Map();
+  for (const person of persons) {
+    const v1Id = person.skeleton?.v1Id;
+    if (!v1Id) continue;                                   // <-- GATE 1
+    invariant(v1ById.has(v1Id), `v2 skeleton points outside curated v1: ${v1Id}`);
+    mappedByV1.set(v1Id, person);
+  }
+  invariant(mappedByV1.size === v1.persons.length,
+    `Curated identity mapping incomplete: ${mappedByV1.size}/${v1.persons.length}`);   // <-- GATE 2
+
+  const selected = v1.persons.map(source => {
+    const person = mappedByV1.get(source.id);
+    invariant(person, `Missing v2 identity for ${source.id}`);
+    invariant(person.ru?.name, `Missing Russian label for curated identity ${source.id}`);
+    invariant(person.ru.review === false,
+      `Curated identity still requires Russian review: ${source.id}`);   // <-- GATE 3
+    ...
+
+GATE 1  raw record must carry skeleton.v1Id (i.e. it is a merge of a curated v1 person).
+GATE 2  the mapping must be 1:1 and COMPLETE — v1.persons.length, exact.
+GATE 3  the published Russian name must already be editorially cleared.
+
+Consequence: the "certified tier" is not a filtered sample of the raw corpus, it is
+exactly the curated v1 list (154 persons). Admission of one person is therefore an
+all-or-nothing transaction against all three gates; there is no partial state.
+
+## 2. The tier funnel (v2/persons.json, 3056 records)
+
+  python3 - <<'PY'
+  import json; ps=json.load(open('data/genealogy/v2/persons.json'))
+  print(len(ps))
+  print(sum(1 for p in ps if (p.get('skeleton') or {}).get('v1Id')))
+  print(sum(1 for p in ps if p.get('names')))
+  print(sum(1 for p in ps if (p.get('ru') or {}).get('review') is False))
+  PY
+
+  raw records ................................ 3056
+  carry skeleton.v1Id (GATE 1) ...............  154
+  carry TIPNR names[] ........................ 3001
+  ru.review === false (GATE 3) ...............  242
+  published (publishable/persons.json) .......  154
+
+data/genealogy/v2/VALIDATION.md confirms the editorial side of the same picture:
+  | override (курировано) 43 | seed (v1-скелет) 147 | structural 52 | pattern 56 |
+  | candidate 2143 | translit 615 | review-очередь 2814 |
+  | Изолированных персон (без рёбер) 982 |
+
+So 2814 raw persons are queued for Russian review by the project's own generator.
+
+## 3. The ref09 family-scene gap is a PROJECTION exclusion, not missing data
+
+Asked by wave 1 (and by the verification brief): five persons visible in the owner's
+reference 09 but absent from /rodosloviye/. All five exist in raw v2:
+
+  person    raw id                 ru.name   source    conf   review  v1?  published?
+  Hagar     hagar--gen-16-1        Агарь     candidate 0.8    True    no   no
+  Ishmael   ishmael--gen-16-11     Измаил    candidate 0.667  True    no   no
+  Bilhah    bilhah--gen-29-29      Вила      translit  0.3    True    no   no
+  Zilpah    zilpah--gen-29-24      Зилпа     translit  0.3    True    no   no
+  Dinah     dinah--gen-30-21       Дина      override  1      False   no   no
+
+None of the five carries skeleton.v1Id: they are not in the curated v1 list, so GATE 1
+drops them before any name question arises.
+
+## 4. Correction to my own wave-1 claim
+
+Wave 1 wrote that these persons were "ABSENT from publishable". That was true but
+misleading: they are absent because the v1 curated skeleton never included them, not
+because the corpus lacks them. The difference matters for the work unit — the task is
+not "find missing data" (data is present and largely reviewed) but "decide what the
+certified tier is allowed to contain".
+
+## 5. Name-quality trap (measured)
+
+7 of the 10 raw records matching the five ref09 persons carry a Russian name that
+differs from the Synodal form the reference and the site use:
+
+  Ishmael  raw Исмаил/Ишмаел  vs Synodal Измаил   (source=candidate 0.667 / translit 0.3)
+  Bilhah   raw Вила           vs Synodal Валла    (source=translit 0.3, review=true)
+  Zilpah   raw Зилпа          vs Synodal Зелфа    (source=translit 0.3, review=true)
+
+`review=true` means *queued for review*, not *reviewed*. A projection broadened to raw
+records without gate 3 would publish machine transliterations as certified display
+names. This is the reason gate 3 exists; it is a feature, not an obstacle.

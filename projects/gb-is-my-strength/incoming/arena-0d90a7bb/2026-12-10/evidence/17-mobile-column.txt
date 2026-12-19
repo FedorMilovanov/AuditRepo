@@ -1,0 +1,81 @@
+# 17 — A lineage column on a 390 px phone: four models measured
+# arena-0d90a7bb, 2026-12-10. Product anchor 850a1ca (re-cloned after /tmp reset).
+# Artifact: artifacts/mobile-column.mjs · Render: renders/mobile-column-candidate.png
+
+## 0. The column
+
+  certified 154 persons, generation depth 0..74 (75 rows)
+  spine column: 76 persons over 75 distinct generations
+
+  Wave 8 established the column has zero width (aspect 0.000) for a pure lineage, so
+  "fit it in the viewport" is undefined. The mobile question is therefore CADENCE.
+
+## 1. Four models (node mobile-column.mjs)
+
+  A. FIT WHOLE COLUMN
+     75 rows in 656 px -> 8.7 px per row, card ~7.2 px, text ~1.2 px
+     => unreadable; matches the shipped measurement from wave 1
+        (390x700 viewport: zoom 0.0413, cards 7.1 x 4.6 px, «Показано 3 из 154»).
+
+  B. PAN ALONG AT LEGIBLE ZOOM   [recommended]
+     card 300 x 82 + 14 gap -> 6 whole generations per screen (+1 peeking = 7 visible)
+     whole corpus: 13 screens | spine column: 13 screens
+     body text 10.5-16 px, tap target 82 px (WCAG 44 px minimum satisfied)
+
+  C. TELESCOPED RUNS (wave 2 idiom applied to the column)
+     58 Luke name-list rows -> 3 glyph rows => 75 -> 20 rows; screens 13 -> 4
+
+  D. NARROW DRAWING (buckets of capacity c, arXiv:2607.06029)
+     c=4: 19 buckets, chord 18.8 px, row 164 px -> card 131 px
+     c=6: 13 buckets, chord 27.5 px, row 109 px -> card  87 px
+     c=8: 10 buckets, chord 35.8 px, row  82 px -> card  66 px
+     Coherent and space-efficient, but it needs an owner decision it does not have
+     (see §3) and it loses the "one generation per row" fidelity the product promises.
+
+## 2. Why B over D on a phone
+
+  B keeps every generation on its own row at a readable size and costs scroll.
+  D fits the whole shape on one screen but at c>=6 the chord is 27 px wide — narrower
+  than a tap target — so the buckets become decorative rather than interactive, and at
+  c=4 the card is 131 px but 19 chords of 18.8 px are unhittable.
+
+  Measured conclusion: on 390 px, the scroll is the affordable cost and the tap target
+  is the binding constraint. B is the only model that satisfies both.
+
+## 3. The reference gap — stated, not papered over
+
+  docs/design-references/reference_manifest.csv contains 10 genealogy references and
+  3 mobile references (01 carte-des-voyages-d-abraham, 02 bibleyskiy-atlas-na-planshete,
+  03 marshruty-ishoda-na-karte). ALL THREE mobile references are MAPS.
+
+  There is NO mobile genealogy reference from the owner. Therefore:
+    - every mobile genealogy composition is an EXTRAPOLATION from the desktop
+      genealogy references (01, 09) plus generic mobile conventions;
+    - it cannot be validated against the owner's intent the way the desktop
+      composition could (wave 5);
+    - it must be presented as a proposal requiring an owner decision, not as a
+      reconstruction of an existing intent.
+
+  This is the honest limit of the wave. §4 of the brief asks for VISUAL_ORIGINAL
+  judgement against the owner's original intent; for mobile genealogy that intent does
+  not exist in the repository, so the judgement is against desktop references only.
+
+## 4. Iterations (found by looking at the render)
+
+  i1  header claimed "8 из 75 поколений на экране" while the code could show 6
+      -> the count is now derived from the layout constant, not hand-typed.
+  i2  ruler numbers were clipped by the left canvas edge (text-anchor=end at x=20)
+      -> moved into the rail gutter with its own column.
+  i3  ~70 px dead band at the bottom after the last card, with a scroll cue floating
+      in it -> next card now peeks past the fold ("ещё 67 ↓"), which is the
+      affordance and removes the dead band in one move.
+  i4  generation index printed over the reference line inside the card
+      -> moved to the rail, one number per row, aligned to the row centre.
+
+## 5. Not proven
+
+  - Scroll physics, momentum, and whether 13 screens of continuous scrolling is
+    acceptable on a phone (needs a browser; still blocked).
+  - Whether the peeking card is discoverable enough without a visible scrollbar.
+  - Landscape 844x390 (wave 1 measured 9 rows there; not re-rendered here).
+  - Dark theme.

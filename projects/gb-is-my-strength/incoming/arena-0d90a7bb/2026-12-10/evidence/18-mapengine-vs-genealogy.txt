@@ -1,0 +1,108 @@
+# 18 — MapEngine vs GenealogyEngine: what transfers, what does not
+# arena-0d90a7bb, 2026-12-10. Product anchor 850a1ca.
+# Artifact: artifacts/measure-maps.mjs (replays src/runtime/atlas-runtime.js constants)
+
+## 0. What MapEngine actually is (this had to be established first)
+
+  NOT a geo engine with a projection. It is a hand-authored radial CLUSTER overview:
+    src/runtime/atlas-runtime.js (1160 lines, no dependencies, no imports)
+    DESKTOP_WORLD 1600x1000, min 350, max 2200, pad 320/230
+    COMPACT_WORLD  620x1180, min 220, max  850, pad 100/100
+  Layout: per group, one hub at the centre + leaves on rings of 9 (desktop) / 6
+  (compact). Edge bend is seeded from edge.id char codes (deterministic).
+  Data: data/relations.json — 27 relations, 7 kinds, 27 distinct nodes,
+  all editorialStatus "verified".
+
+  The geo half of the atlas is separate and already contract-governed:
+    data/atlas/coordinate-spaces.json — "Проекция семейства фиксируется до публикации
+    первой карты семейства и после этого НЕ меняется."
+      levant          active  0 0 1900 1430  kmPerUnit 0.92  projection legacy-artistic
+      mediterranean   active  0 0 1900 1430
+      urheimat        active  explicit grid "x = 40 + (lon−38)·130 ; y = 60 + (40−lat)·130"
+      ane-core/ane-wide/city-jerusalem/city-babylon  planned (projection candidates named)
+    data/atlas/places/ — 124 files, _index.json count 123, reviewed 109, needsReview 14,
+    attributed to OpenBible.info Bible Geocoding (CC BY 4.0, snapshot 2021-11).
+
+  So the brief's "single MapEngine" is real and mature. My genealogy findings had to be
+  tested against it rather than assumed.
+
+## 1. The genealogy pathology does NOT exist in MapEngine
+
+  a) "Overview" direction. atlas-runtime.js:656-659
+       var scale = profile.w / view.w;
+       level = scale < 1.35 ? 'overview' : scale < 2.45 ? 'cluster' : 'detail';
+     zoom-out limit is 1.375x the world width, so overview is reached by zooming OUT and
+     there are THREE reachable levels.
+     Genealogy: "обзор" is the fitted INITIAL view (zoom 0.0531), getDetailLevel(0.0531)=0,
+     and OVERVIEW_MAX_ZOOM 0.26 < level-1 threshold 0.30 — level 1 is unreachable. INVERTED.
+
+  b) Two worlds instead of one stretched world. A media query swaps the entire layout
+     TOPOLOGY (radial 1600x1000 -> 2-column grid 620x1180), not a rescale.
+     Genealogy has one 5074x14912 world (aspect 0.34) fitted into every viewport;
+     wave 1 measured 27 rows at 390x844.
+
+  c) Group centres always stay inside the world: desktop 8 groups, centres x 249..1285,
+     y 183..824, all 8 inside; 12 groups, all 12 inside; compact likewise.
+     The outer ring radius is a fixed 565*[0.88..1.0] px, so a group count far above 12
+     would eventually escape — but at the data's actual scale (7 groups) nothing does.
+     Genealogy: COSMIC_ANCHORS are discarded by a collision box scaled 1/zoom (wave 7).
+
+## 2. Negative control: what must NOT be transplanted
+
+  Radial rings cannot carry rank. 50 nodes -> 6 rings spanning 432x342 from the centre;
+  nine nodes sit on one ring at the SAME distance from the hub. A genealogy lineage has
+  one person per generation in a fixed order; a radial ring would put 9 generations at
+  equal radius and destroy the ordering that is the entire content.
+  => Do not donate the layout. "Single MapEngine" does not mean "single layout algorithm".
+
+  Group assignment is also exclusive (`data.groups.forEach` + `node.atlasGroup` filter).
+  Genealogy needs an overlapping cover (121 of 143 certified persons belong to >=2
+  clusters, 83 to 3 — wave 6). The map engine cannot express that primitive.
+
+## 3. What DOES transfer — mechanics, not layout
+
+  These are properties MapEngine has and GenealogyEngine demonstrably lacks:
+    - semantic levels reachable in BOTH directions, defined by a scale ratio rather than
+      an absolute zoom cut (genealogy: absolute cuts 0.30/0.70 under a 0.26 cap);
+    - a zoom limit expressed as a multiple of the world (1.375x), so the furthest
+      zoom-out is defined relative to content, not to a magic number;
+    - per-profile layout TOPOLOGY keyed to the breakpoint, not a shared fit;
+    - deterministic edge geometry seeded from ids (genealogy has this too, via dagre);
+    - explicit focus restoration after a layout change, with ResizeObserver + a bounded
+      RAF window (genealogy: focusPerson + lastFrame ref, wave 8 §1);
+    - a no-script fallback and a recovery surface (genealogy has AtlasRecovery? no —
+      genealogy has no equivalent).
+
+## 4. Cross-check: the mobile map reference answers wave 9's open question
+
+  docs/design-references/selected/03_maps_mobile_tablet/01_carte-des-voyages-d-abraham
+  (844x1500). What it shows:
+    - a FULL-BLEED MAP at the top, ~68% of the screen height;
+    - numbered route stops (1..6) drawn ON the map, with the active one highlighted;
+    - a bottom sheet with a horizontally scrolling step strip 1..6 (5 active, 6 peeking),
+      a detail card (image + title + verse + star), and prev/next navigation;
+    - floating controls: zoom-to-fit, layers, search, menu.
+
+  Wave 9 left open: should mobile genealogy follow the desktop genealogy idiom (my
+  proposal) or the mobile MAP idiom? This reference answers the FORM of the question:
+
+    the owner's own mobile idiom = ONE primary canvas + a bottom sheet of context +
+    a peeking horizontal stepper. That is a structural match for a pan-along column:
+    the column is the canvas, the card is the sheet, and "6 of 13 screens" is a stepper.
+
+  BUT the caveat from wave 9 still stands and is not weakened: this is a MAP reference.
+  It gives the shell and the interaction grammar, not the genealogy composition. Claiming
+  it as a genealogy reference would be exactly the "improving a previous crutch"
+  substitution the brief forbids. It narrows the extrapolation; it does not remove it.
+
+## 5. Honest limits of this wave
+
+  - I did not run atlas-browser-contract.mjs / atlas-state-browser-contract.mjs (they
+    need Playwright, still blocked by egress). MapEngine's behaviour is replayed from
+    source constants, not observed in a browser.
+  - I did not attempt a full compile/validation of the /karty/ data (scripts/atlas-
+    inventory.js --check exists and would be the right authority for content integrity).
+    That is a separate audit lane and I did not want to half-run it.
+  - relations.json has only 27 relations for 27 nodes (avg degree 2.0). The engine's
+    density behaviour is therefore untested by its own data — a real limitation for
+    anyone planning to reuse it at genealogy scale.
