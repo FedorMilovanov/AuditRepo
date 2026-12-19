@@ -1,0 +1,82 @@
+{
+  "test": "maps-p8-solver C-set",
+  "ts": "2026-12-17T21:23:55.322Z",
+  "cases": {
+    "jerusalem-cluster": {
+      "baseline": 28,
+      "p8": 0,
+      "leaders": 6,
+      "leaderLengths": [
+        18,
+        18,
+        44,
+        44,
+        60,
+        60
+      ],
+      "full": {
+        "overlaps": 0,
+        "rendered": 8,
+        "demoted": 0,
+        "leaders": 6
+      }
+    },
+    "benjamin-ridge": {
+      "baseline": 10,
+      "p8": 0,
+      "leaders": 3,
+      "leaderLengths": [
+        10,
+        10,
+        18
+      ],
+      "full": {
+        "overlaps": 0,
+        "rendered": 5,
+        "demoted": 0,
+        "leaders": 3
+      }
+    },
+    "triangle": {
+      "baseline": 1,
+      "p8": 0,
+      "leaders": 1,
+      "leaderLengths": [
+        18
+      ],
+      "full": {
+        "overlaps": 0,
+        "rendered": 3,
+        "demoted": 0,
+        "leaders": 1
+      }
+    },
+    "sardis-chain": {
+      "baseline": 0,
+      "p8": 0,
+      "leaders": 1,
+      "leaderLengths": [
+        8
+      ],
+      "full": {
+        "overlaps": 0,
+        "rendered": 2,
+        "demoted": 0,
+        "leaders": 0
+      }
+    },
+    "swarm-30": {
+      "demoted": 20,
+      "hidden": 20,
+      "attention": 0,
+      "rendered": 10,
+      "overlaps": 0
+    },
+    "cluster-badge": {
+      "badge": "⊕8",
+      "unpackOverlaps": 0,
+      "unpackLeaders": 6
+    }
+  },
+  "registry": null
+}

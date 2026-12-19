@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "_DRAFT_NOTICE": "ЧЕРНОВИК DRAFT (arena-084415e4, 2026-12-10). Заполненные UNVERIFIED_PLACEHOLDER/DRAFT-PLACEHOLDER поля обязаны быть присвоены владельцем/писателем Product до публикации; геометрию коридоров рисует автор (ORIGINAL_SCHEMATIC_GEOMETRY). Содержание вариантов и источники взяты из Product karty/ishod/route.json (anchor 850a1ca486) — ничего не выдумано.",
+  "authorityId": "DRAFT-PLACEHOLDER-OWNER-ASSIGNS",
+  "researchAuthorityId": "DRAFT-PLACEHOLDER-OWNER-ASSIGNS",
+  "researchSnapshot": "UNVERIFIED_PLACEHOLDER",
+  "researchRegistrySnapshot": "UNVERIFIED_PLACEHOLDER",
+  "historicalRouteBlobSha": "UNVERIFIED_PLACEHOLDER",
+  "historicalRoutePath": "UNVERIFIED_PLACEHOLDER",
+  "route": "/karty/ishod/",
+  "placeId": "sinai",
+  "status": "PUBLIC_UNCERTAINTY_CANDIDATES_NO_AUTHORITATIVE_POINT",
+  "exactCoordinateStatus": "UNRESOLVED",
+  "renderSinglePoint": false,
+  "readerLabel": "Точное место горы Синай не установлено; показаны исследовательские кандидаты, а не найденная точка.",
+  "palaeolandscapeDisclaimer": "Маршрут и ландшафт Синайского полуострова в позднем бронзовом веке восстанавливаются гипотетически; современная топонимика и инфраструктура не переносятся на эпоху Исхода.",
+  "corridors": [
+    {
+      "featureId": "SI-CAND-MUSA",
+      "label": "Джебель-Муса (традиционная локация)",
+      "shortLabel": "Джебель-Муса",
+      "status": "ALTERNATIVE",
+      "confidence": "LOW",
+      "evidenceClass": "A2_TRADITION_NO_ARCHAEOLOGY",
+      "sourceIds": ["SI-S01"],
+      "geometryType": "SCHEMATIC_UNCERTAINTY_CORRIDOR",
+      "d": "UNASSIGNED_AUTHOR_GEOMETRY_REQUIRED",
+      "centroid": "UNASSIGNED_AUTHOR_GEOMETRY_REQUIRED",
+      "labelPos": "UNASSIGNED_AUTHOR_GEOMETRY_REQUIRED",
+      "fill": "UNASSIGNED_AUTHOR_GEOMETRY_REQUIRED",
+      "stroke": "UNASSIGNED_AUTHOR_GEOMETRY_REQUIRED",
+      "rights": "ORIGINAL_SCHEMATIC_GEOMETRY"
+    },
+    {
+      "featureId": "SI-CAND-LAWZ",
+      "label": "Джебель эль-Лавз (Саудовская Аравия)",
+      "shortLabel": "Джебель эль-Лавз",
+      "status": "ALTERNATIVE",
+      "confidence": "LOW",
+      "evidenceClass": "A3_POPULAR_SCHOLARLY_DISPUTED",
+      "sourceIds": ["SI-S02"],
+      "geometryType": "SCHEMATIC_UNCERTAINTY_CORRIDOR",
+      "d": "UNASSIGNED_AUTHOR_GEOMETRY_REQUIRED",
+      "centroid": "UNASSIGNED_AUTHOR_GEOMETRY_REQUIRED",
+      "labelPos": "UNASSIGNED_AUTHOR_GEOMETRY_REQUIRED",
+      "fill": "UNASSIGNED_AUTHOR_GEOMETRY_REQUIRED",
+      "stroke": "UNASSIGNED_AUTHOR_GEOMETRY_REQUIRED",
+      "rights": "ORIGINAL_SCHEMATIC_GEOMETRY"
+    }
+  ],
+  "sourceContract": {
+    "textualConstraintIds": ["SI-T01", "SI-T02"],
+    "sourceIds": ["SI-S01", "SI-S02"],
+    "directQuotesApproved": false,
+    "authoritativePoints": 0
+  },
+  "sources": [
+    {
+      "id": "SI-S01",
+      "claim": "Монастырь Св. Екатерины (VI в.) у подножия; локация определена Еленой, матерью Константина, в IV в.; отсутствие археологических свидетельств Исхода.",
+      "status": "alternative",
+      "origin": "Product karty/ishod/route.json scientific_variants.sinai[0] (anchor 850a1ca486)",
+      "verification": "PRODUCT_DATA_BORNE_NOT_INDEPENDENTLY_VERIFIED"
+    },
+    {
+      "id": "SI-S02",
+      "claim": "Обследования Bob Cornuke, Larry Williams и др.: обожжённая вершина, 12-колонный жертвенник, петроглифы тельца, надписи о «пророке Мусе»; ссылка на Гал 4:25 «гора Синай в Аравии». Источники варианта в Product: BASE Institute; CBN News 2025.",
+      "status": "alternative",
+      "origin": "Product karty/ishod/route.json scientific_variants.sinai[1] (anchor 850a1ca486)",
+      "verification": "PRODUCT_DATA_BORNE_NOT_INDEPENDENTLY_VERIFIED"
+    }
+  ],
+  "textualConstraints": [
+    {
+      "id": "SI-T01",
+      "text": "Синайская гора приходит в контекст Завета: «Исх 19–Числ 10» (этап IV «Синайский завет», ~1 год у горы).",
+      "origin": "Product karty/ishod/route.json stages[3].r (anchor 850a1ca486)"
+    },
+    {
+      "id": "SI-T02",
+      "text": "«гора Синай в Аравии» — Гал 4:25 (используется сторонниками южной/аравийской локации).",
+      "origin": "Product karty/ishod/route.json scientific_variants.sinai[1].detail (anchor 850a1ca486)"
+    }
+  ],
+  "rightsContract": {
+    "geometry": "ORIGINAL_SCHEMATIC_GEOMETRY",
+    "externalScholarMapReproduced": false,
+    "externalImageRequired": false,
+    "baseMapPolicy": "EXISTING_PRODUCT_BASEMAP_ONLY",
+    "publicationState": "DRAFT_NOT_APPROVED_FOR_RENDERING"
+  },
+  "forbiddenRuntimeClaims": [
+    "Археологи нашли точную гору Синай.",
+    "Обожжённая вершина доказывает библейское событие.",
+    "Монастырь Св. Екатерины доказывает локацию.",
+    "Cornuke/Williams доказали местонахождение горы Синай.",
+    "Рон Уайатт",
+    "Ron Wyatt",
+    "Нувейба",
+    "Nuweiba",
+    "точка привязана к маршрутной гипотезе"
+  ],
+  "counts": {
+    "corridors": 2,
+    "textualConstraints": 2,
+    "sources": 2,
+    "authoritativePoints": 0,
+    "directQuotesApproved": 0
+  }
+}

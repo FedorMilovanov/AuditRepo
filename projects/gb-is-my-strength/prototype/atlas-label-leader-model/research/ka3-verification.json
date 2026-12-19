@@ -1,0 +1,150 @@
+{
+  "check": "ka3-labels-levant",
+  "status": "EXPERIMENT/REVERIFY (Prototype Lab)",
+  "source": "data/atlas/generated/labels-levant.json (KA-3 pipeline, anchor 850a1ca486)",
+  "metrics": {
+    "char_w": 0.62,
+    "pad": 2,
+    "h": "font+2 (generator)"
+  },
+  "claim": "ГЕНЕРИРУЕТСЯ scripts/atlas-labels.js (KA-3 label pipeline) — не править руками. Коллизии решены в юнитах viewBox 1900×1430; бакеты far/mid/close/detail.",
+  "report_claim": {
+    "cardsTotal": 123,
+    "placed": 49,
+    "perBucket": {
+      "far": 15,
+      "mid": 11,
+      "close": 23,
+      "detail": 0
+    },
+    "demoted": [
+      "jericho: far→mid"
+    ],
+    "leaders": 16,
+    "clustered": 14,
+    "hiddenAtStatic": [
+      "beit-shean",
+      "beth-zur",
+      "gezer",
+      "harod",
+      "jezreel",
+      "kishon",
+      "lachish",
+      "lydda",
+      "masada",
+      "mount-ebal",
+      "nain",
+      "nazareth",
+      "ophrah",
+      "plains-moab",
+      "timnah"
+    ],
+    "unresolved": [],
+    "excludedCount": 45,
+    "excluded": {
+      "noLevant": [
+        "akkad",
+        "ararat",
+        "athens-areopagus",
+        "calah",
+        "corinth",
+        "eden",
+        "ephesus",
+        "iconium",
+        "laodicea",
+        "nineveh",
+        "pergamon",
+        "philadelphia",
+        "philippi",
+        "resen",
+        "rome",
+        "salamis",
+        "sardis",
+        "smyrna",
+        "thessalonica",
+        "thyatira",
+        "uruk-city"
+      ],
+      "hasParent": [
+        "jerusalem-temple",
+        "jerusalem-upper-room",
+        "mamre",
+        "resurrection-tomb",
+        "solomons-porch",
+        "temple-beautiful-gate"
+      ],
+      "region": [
+        "asher",
+        "benjamin",
+        "bethany-beyond-jordan",
+        "egypt",
+        "ephraim",
+        "gad",
+        "hovah",
+        "issachar",
+        "judah",
+        "manasseh-e",
+        "manasseh-n",
+        "naphtali",
+        "paran",
+        "reuben",
+        "shur",
+        "simeon",
+        "syria-aram",
+        "zebulun"
+      ]
+    }
+  },
+  "overlap_by_visibility": {
+    "far_only": {
+      "labels": 15,
+      "overlapping_pairs": 0,
+      "pairs": []
+    },
+    "far_plus_mid": {
+      "labels": 26,
+      "overlapping_pairs": 0,
+      "pairs": []
+    },
+    "all_49": {
+      "labels": 49,
+      "overlapping_pairs": 0,
+      "pairs": []
+    }
+  },
+  "leaders": {
+    "count": 16,
+    "claimed": 16,
+    "lengths": [
+      36.5,
+      66.3,
+      116.0,
+      116.0,
+      131.9,
+      142.1,
+      160.7,
+      163.6,
+      185.2,
+      190.2,
+      228.5,
+      250.2,
+      263.2,
+      318.7,
+      321.2,
+      351.8
+    ]
+  },
+  "jerusalem_cluster": {
+    "extra": 14,
+    "members": 14,
+    "policy": "rank>=2 within CLUSTER_R=26 collapsed to badge on static sheet"
+  },
+  "visibility_notes": {
+    "hiddenAtStatic": 15,
+    "demoted": [
+      "jericho: far→mid"
+    ],
+    "placed_of_cards": "49/123"
+  },
+  "verdict": "VERIFIED"
+}

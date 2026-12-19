@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "_DRAFT_NOTICE": "ЧЕРНОВИК DRAFT (arena-084415e4, 2026-12-10). Перенос контракта неопределённости (Пи-Гахироф → генеалогия). UNVERIFIED_PLACEHOLDER/DRAFT-PLACEHOLDER поля присваиваются владельцем; содержание — из сверенных источников ниже, ничего не выдумано.",
+  "domain": "genealogy",
+  "authorityId": "DRAFT-PLACEHOLDER-OWNER-ASSIGNS",
+  "researchAuthorityId": "DRAFT-PLACEHOLDER-OWNER-ASSIGNS",
+  "researchSnapshot": "UNVERIFIED_PLACEHOLDER",
+  "researchRegistrySnapshot": "UNVERIFIED_PLACEHOLDER",
+  "productAnchor": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+  "subject": {
+    "claim": "Материнство Валлы (Билхи) над Даном и Неффалимом и Зелфы (Зилпы) над Гадом и Асиром",
+    "personIds": {
+      "bilhah": "bilhah--gen-29-29",
+      "zilpah": "zilpah--gen-29-24",
+      "sons": ["dan--gen-30-6", "naphtali--gen-30-8", "gad--gen-30-11", "asher--gen-30-13"]
+    }
+  },
+  "status": "PUBLIC_UNCERTAINTY_TEXT_QUALIFIED_LINK_NOT_CERTIFIED",
+  "certificationStatus": "PUBLISHABLE_LINK_ABSENT_TEXT_EXPLICIT",
+  "renderAsCertifiedGraphEdge": false,
+  "readerLabel": "Писание прямо называет Валлу и Зелфу матерями этих сыновей (Быт 30:3–13; 46:18; 46:25); в сертифицированном графе публикации эти материнские связи пока не утверждены — показан текстовый слой со стихами, а не граф-ребро.",
+  "tiers": {
+    "text": {
+      "class": "DIRECT_SCRIPTURE_EXPLICIT",
+      "refs": ["Быт 30:3–13", "Быт 46:18", "Быт 46:25"],
+      "translation": "Синодальный (Public Domain)",
+      "verifiedAgainst": "bible.by/syn/1/30/, bible.by/syn/1/46/ (прочитано 2026-12-10)",
+      "quotes": [
+        {"ref": "Быт 30:7", "text": "И ещё зачала и родила Валла, служанка Рахилина, другого сына Иакову."},
+        {"ref": "Быт 30:10", "text": "И Зелфа, служанка Лиина, родила Иакову сына."},
+        {"ref": "Быт 46:25", "text": "Это сыны Валлы, которую дал Лаван дочери своей Рахили; она родила их Иакову всего семь душ."},
+        {"ref": "Быт 46:18", "text": "Это сыны Зелфы, которую Лаван дал Лии, дочери своей; она родила их Иакову шестнадцать душ."}
+      ]
+    },
+    "researchGraph": {
+      "class": "MOTHER_EDGES_PRESENT",
+      "file": "data/genealogy/v2/edges.json (Product anchor 850a1ca486)",
+      "edges": [
+        {"from": "bilhah--gen-29-29", "to": "dan--gen-30-6", "kind": "parent", "role": "mother"},
+        {"from": "bilhah--gen-29-29", "to": "naphtali--gen-30-8", "kind": "parent", "role": "mother"},
+        {"from": "zilpah--gen-29-24", "to": "gad--gen-30-11", "kind": "parent", "role": "mother"},
+        {"from": "zilpah--gen-29-24", "to": "asher--gen-30-13", "kind": "parent", "role": "mother"}
+      ]
+    },
+    "publishable": {
+      "class": "MOTHER_EDGES_ABSENT",
+      "file": "data/genealogy/v2/publishable/relations.json (Product anchor 850a1ca486)",
+      "observation": "В слое 181 связь: 23 mother-рёбра опубликованы с direct-scripture-qualified (Вирсавия→Соломон, Ева→Каин/Авель/Сиф, Иохаведа→Аарон и др.); для четверых сыновей Валлы/Зелфы mother-рёбер НЕТ, father-рёбра опубликованы с более слабым provenance (curated-source-derived, refsStatus relation-level-review-pending, directScripture: null).",
+      "meaning": "Разрыв сертификации, а не разрыв текста."
+    },
+    "bookIntent": {
+      "class": "REFERENCE",
+      "note": "REF09 «Авраам и семья» (волна 1, REPORT.md F5): групп-боксы «Сыны Вилфы / Зелфы» наравне с «Сыны Лии / Рахили»."
+    }
+  },
+  "sourceContract": {
+    "textualConstraintIds": ["BZ-T01", "BZ-T02"],
+    "sourceIds": ["BZ-S01", "BZ-S02", "BZ-S03"],
+    "directQuotesApproved": true,
+    "certifiedPublishableLinks": 0
+  },
+  "sources": [
+    {"id": "BZ-S01", "claim": "Синодальный текст Быт 30:3–13, 46:18, 46:25 прямо называет матерей; написания «Валла»/«Зелфа».", "origin": "bible.by Synodal, Public Domain (прочитано 2026-12-10)", "verification": "PRIMARY_TEXT_READ"},
+    {"id": "BZ-S02", "claim": "4 mother- ребра присутствуют в research-слое графа.", "origin": "Product data/genealogy/v2/edges.json (anchor 850a1ca486)", "verification": "PRODUCT_DATA_READ"},
+    {"id": "BZ-S03", "claim": "В publishable-слое mother-рёбер для четверых нет; 23 других mother-ребра опубликованы как direct-scripture-qualified.", "origin": "Product data/genealogy/v2/publishable/relations.json (anchor 850a1ca486)", "verification": "PRODUCT_DATA_READ"}
+  ],
+  "textualConstraints": [
+    {"id": "BZ-T01", "text": "Быт 30:3–13: Валла рождает Иакову сына (Дан, ст. 5–6) и другого (Неффалим, ст. 7–8); Зелфа рождает сына (Гад, ст. 10–11) и другого (Асир, ст. 12–13).", "origin": "BZ-S01"},
+    {"id": "BZ-T02", "text": "Быт 46:18 «сыны Зелфы... шестнадцать душ»; 46:25 «сыны Валлы... семь душ» — списки пришествия в Египет подтверждают материнство.", "origin": "BZ-S01"}
+  ],
+  "rightsContract": {
+    "geometry": "NONE_DATA_CONTRACT_ONLY",
+    "externalScholarMapReproduced": false,
+    "externalImageRequired": false,
+    "baseMapPolicy": "EXISTING_PRODUCT_DATA_ONLY",
+    "publicationState": "DRAFT_NOT_APPROVED_FOR_RENDERING"
+  },
+  "forbiddenRuntimeClaims": [
+    "Материнство Валлы сертифицировано графом публикации.",
+    "Материнство Зелфы сертифицировано графом публикации.",
+    "Писание противоречиво в вопросе материнства.",
+    "Вилфа",
+    "Зилфа",
+    "Билха",
+    "Зилпа",
+    "связь подтверждена археологией"
+  ],
+  "counts": {
+    "candidates": 2,
+    "textualConstraints": 2,
+    "sources": 3,
+    "certifiedPublishableLinks": 0,
+    "researchGraphLinks": 4
+  }
+}

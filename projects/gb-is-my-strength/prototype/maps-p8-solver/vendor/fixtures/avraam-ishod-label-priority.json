@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "productSnapshot": "43fc2d9af2229fcc2e4fcf87094b7977142d3179",
+  "provenance": {
+    "enginePath": "karty/_engine/map-engine.js",
+    "engineGitBlob": "213fe2b7d521e0b8df3ed5d3f4c8933be69b3a19",
+    "avraamRoutePath": "karty/avraam/route.json",
+    "avraamRouteGitBlob": "87c94acfbb75a525dd1d5e9c805978df08dfb4c8",
+    "ishodRoutePath": "karty/ishod/route.json",
+    "ishodRouteGitBlob": "d0b54d28b5ccd36e6db2c3db3ba399ed17d70b03",
+    "ishodAuthorityPath": "karty/ishod/pihahiroth-authority.json",
+    "ishodAuthorityGitBlob": "23d659fb0769cbd0bf97da77af697536e36ad3ab"
+  },
+  "cases": [
+    {
+      "route": "avraam",
+      "story": "akeda",
+      "id": "salem",
+      "name": "Шалем · гора Мория",
+      "sourceType": "main",
+      "storyRole": "focus",
+      "kind": "place",
+      "active": false,
+      "labelAnchor": "w",
+      "leader": { "dx": 0, "dy": -4 },
+      "position": { "x": 623, "y": 800 }
+    },
+    {
+      "route": "avraam",
+      "story": "akeda",
+      "id": "beersheba",
+      "name": "Беэр-Шева",
+      "sourceType": "main",
+      "storyRole": "focus",
+      "kind": "place",
+      "active": false,
+      "labelAnchor": "s",
+      "position": { "x": 584, "y": 864 }
+    },
+    {
+      "route": "avraam",
+      "story": "akeda",
+      "id": "kadesh",
+      "name": "Кадеш (Кадеш-Барнеа)",
+      "sourceType": "main",
+      "storyRole": "context",
+      "kind": "place",
+      "active": false,
+      "position": { "x": 542, "y": 934 }
+    },
+    {
+      "route": "avraam",
+      "story": "akeda",
+      "id": "lahairoi",
+      "name": "Беэр-лахай-рои",
+      "sourceType": "cand",
+      "storyRole": "candidate",
+      "kind": "place",
+      "active": false,
+      "position": { "x": 524, "y": 924 }
+    },
+    {
+      "route": "avraam",
+      "story": "akeda",
+      "id": "beersheba",
+      "name": "Беэр-Шева",
+      "sourceType": "main",
+      "storyRole": "focus",
+      "kind": "place",
+      "active": true,
+      "labelAnchor": "s",
+      "position": { "x": 584, "y": 864 }
+    },
+    {
+      "route": "ishod",
+      "story": "main",
+      "id": "rephidim",
+      "name": "Рефидим",
+      "sourceType": "main",
+      "storyRole": "overview",
+      "kind": "place",
+      "active": false,
+      "labelAnchor": "sw",
+      "leader": { "dx": -8, "dy": 8 },
+      "position": { "x": 535, "y": 1165 }
+    },
+    {
+      "route": "ishod",
+      "story": "main",
+      "id": "pihahiroth",
+      "name": "Пи-Гахироф",
+      "sourceType": "main",
+      "storyRole": "overview",
+      "kind": "place",
+      "active": false,
+      "position": { "x": 360, "y": 970 },
+      "locationStatus": "UNRESOLVED",
+      "renderSinglePoint": false,
+      "authority": "PUBLIC_UNCERTAINTY_CORRIDORS_NO_AUTHORITATIVE_POINT"
+    },
+    {
+      "route": "ishod",
+      "story": "main",
+      "id": "PH-CAND-NORTH",
+      "name": "Северный",
+      "kind": "annotation",
+      "active": false,
+      "geometryType": "SCHEMATIC_UNCERTAINTY_CORRIDOR",
+      "centroid": [360, 890],
+      "labelPos": [352, 874]
+    },
+    {
+      "route": "ishod",
+      "story": "main",
+      "id": "PH-CAND-BALLAH",
+      "name": "Баллах",
+      "kind": "annotation",
+      "active": false,
+      "geometryType": "SCHEMATIC_UNCERTAINTY_CORRIDOR",
+      "centroid": [382, 940],
+      "labelPos": [380, 930]
+    },
+    {
+      "route": "ishod",
+      "story": "main",
+      "id": "PH-CAND-BITTER",
+      "name": "Тимсах / Горькие",
+      "kind": "annotation",
+      "active": false,
+      "geometryType": "SCHEMATIC_UNCERTAINTY_CORRIDOR",
+      "centroid": [410, 982],
+      "labelPos": [416, 986]
+    }
+  ]
+}
