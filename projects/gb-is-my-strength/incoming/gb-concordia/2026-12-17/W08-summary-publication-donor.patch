@@ -1,0 +1,190 @@
+diff --git a/src/runtime/reader-projection.js b/src/runtime/reader-projection.js
+--- a/src/runtime/reader-projection.js
++++ b/src/runtime/reader-projection.js
+@@ -75,6 +75,29 @@
+     return root?.closest('[data-reader-root],[data-gill-v16],main') || root;
+   }
+ 
++  // Only the canonical disclosure's own motion panel represents a screen fold,
++  // not a publication exclusion. Never admit nested/other hidden ancestors.
++  function canonicalSummaryPanel(element) {
++    const list = element.closest('.summary-card__body');
++    const panel = list?.parentElement;
++    const card = panel?.parentElement;
++    if (!panel?.matches('.gb-summary-motion') ||
++        !card?.matches('.summary-card[data-gb-summary-owner="1"][data-reader-summary="include"]')) return null;
++    const button = card.querySelector(':scope > .summary-card__head > .gb-summary-toggle');
++    return list.id && button?.getAttribute('aria-controls') === list.id ? panel : null;
++  }
++
++  function isFoldOnlyExclusion(ancestor, element, policy) {
++    if (policy !== 'print' && policy !== 'search') return false;
++    const panel = canonicalSummaryPanel(element);
++    if (ancestor !== panel || !panel ||
++        !panel.matches('[aria-hidden="true"][inert]') ||
++        panel.parentElement.dataset.gbSummaryOpen !== 'false') return false;
++    const button = panel.parentElement.querySelector(':scope > .summary-card__head > .gb-summary-toggle');
++    const otherExclusions = EXCLUDE_SELECTOR.split(',').filter(selector => selector !== '[aria-hidden="true"]').join(',');
++    return button?.getAttribute('aria-expanded') === 'false' && !panel.matches(otherExclusions);
++  }
++
+   function isExcluded(element, policy = 'reader') {
+     if (!(element instanceof Element)) return true;
+     if (policy === 'print') {
+@@ -83,18 +106,24 @@
+       // An authored nav/footer can be publication content (e.g. a reading
+       // folio). Like other soft exclusions, each such landmark needs its own
+       // explicit paper opt-in; its descendants cannot opt it in for themselves.
+-      if (element.closest('[data-print-policy="exclude"],[hidden],[aria-hidden="true"],aside,.quiz-wrapper')) return true;
++      if (element.closest('[data-print-policy="exclude"],[hidden],aside,.quiz-wrapper')) return true;
+       // Each excluded ancestor needs its own authored paper opt-in. The
+       // generated article-root default cannot re-admit arbitrary descendants.
+       const root = readerRoot(document);
+       for (let excluded = element.closest(EXCLUDE_SELECTOR); excluded;
+         excluded = excluded.parentElement?.closest(EXCLUDE_SELECTOR)) {
+-        if (excluded === root || excluded.getAttribute('data-print-policy') !== 'include') return true;
++        if (isFoldOnlyExclusion(excluded, element, policy)) continue;
++        if (excluded.matches('[aria-hidden="true"]') ||
++            excluded === root || excluded.getAttribute('data-print-policy') !== 'include') return true;
+       }
+       return false;
+     }
+-    if (element.closest(EXCLUDE_SELECTOR)) return true;
+-    if (policy === 'search' && element.closest('[data-search-policy="exclude"]')) return true;
++    for (let excluded = element.closest(EXCLUDE_SELECTOR); excluded;
++      excluded = excluded.parentElement?.closest(EXCLUDE_SELECTOR)) {
++      if (!isFoldOnlyExclusion(excluded, element, policy)) return true;
++    }
++    if (policy === 'search' && (element.closest('[data-search-policy="exclude"]') ||
++        (canonicalSummaryPanel(element) && element.closest('.quiz-wrapper')))) return true;
+     if (policy === 'speakable' && element.closest('[data-speakable-policy="exclude"]')) return true;
+     return false;
+   }
+@@ -103,15 +132,23 @@
+   // an opted-out imprint, citation or decorative mark is still read aloud.
+   // A removed node leaves a space behind: removing it outright glues the words
+   // on either side together («2013Евангелие и миссия»).
+-  function stripText(clone, policy) {
+-    clone.querySelectorAll(policy === 'reader'
++  function stripText(clone, policy, source) {
++    let selector = policy === 'reader'
+       ? `${INLINE_STRIP_SELECTOR},${TTS_EXCLUDE_SELECTOR}`
+-      : INLINE_STRIP_SELECTOR).forEach((node) => node.replaceWith(' '));
++      : INLINE_STRIP_SELECTOR;
++    // Keep nested inline publication exclusions inside the editorial list.
++    // Do not change text extraction on unrelated readers or for speech.
++    if ((policy === 'print' || policy === 'search') && canonicalSummaryPanel(source)) {
++      selector += ',[hidden],.quiz-wrapper';
++      selector += policy === 'print' ? ',[data-print-policy="exclude"],aside'
++        : ',[data-search-policy="exclude"],[data-pagefind-ignore]';
++    }
++    clone.querySelectorAll(selector).forEach((node) => node.replaceWith(' '));
+     return clone;
+   }
+ 
+   function readableText(element, policy = 'reader') {
+-    return normalizeText(flattenText(stripText(element.cloneNode(true), policy)));
++    return normalizeText(flattenText(stripText(element.cloneNode(true), policy, element)));
+   }
+ 
+   // The text an element contributes on its own: everything it holds except the
+@@ -119,7 +156,7 @@
+   // and a card whose own label sits outside its nested prose keeps that label
+   // exactly once — the nested blocks are separate blocks in their own right.
+   function ownReadableText(element, policy = 'reader') {
+-    const clone = stripText(element.cloneNode(true), policy);
++    const clone = stripText(element.cloneNode(true), policy, element);
+     clone.querySelectorAll(BLOCK_SELECTOR).forEach((node) => node.replaceWith(' '));
+     return normalizeText(flattenText(clone));
+   }
+diff --git a/scripts/reader-projection-source-contract.mjs b/scripts/reader-projection-source-contract.mjs
+--- a/scripts/reader-projection-source-contract.mjs
++++ b/scripts/reader-projection-source-contract.mjs
+@@ -104,6 +104,7 @@
+ check('RP-PRINT-02', 'print-search', 'Projection provides print order without geometry', has(text.projection, 'function getPrintNodes') && !has(text.projection, 'getBoundingClientRect'), 'semantic print API');
+ check('RP-PRINT-03', 'print-search', 'Projection search output is normalized', has(text.projection, "normalizeText(blockElements(root, 'search').map((element) => blockText(element, 'search')).join(' '))"), 'search normalization');
+ check('RP-PRINT-04', 'print-search', 'Pagefind ignore remains a policy exclusion', count(text.projection, /\[data-pagefind-ignore\]/g) >= 1, 'Pagefind exclusion');
++check('RP-SUMMARY-01', 'print-search', 'Only owned canonical disclosure fold may be ignored for publication projections', has(text.projection, 'function isFoldOnlyExclusion') && has(text.projection, 'data-gb-summary-owner="1"') && has(text.projection, 'policy !== \'print\' && policy !== \'search\'') && has(text.projection, 'aria-controls') && has(text.projection, 'otherExclusions'), 'typed fold boundary');
+ check('RP-LIFE-01', 'lifecycle', 'Projection initializes at DOMContentLoaded', has(text.projection, 'DOMContentLoaded'), 'DOMContentLoaded');
+ check('RP-LIFE-02', 'lifecycle', 'Projection initializes on Astro navigation', has(text.projection, 'astro:page-load'), 'Astro lifecycle');
+ check('RP-LIFE-03', 'lifecycle', 'Projection initializes on pageshow', has(text.projection, "window.addEventListener('pageshow'"), 'pageshow');
+diff --git a/scripts/reader-projection-browser-contract.mjs b/scripts/reader-projection-browser-contract.mjs
+--- a/scripts/reader-projection-browser-contract.mjs
++++ b/scripts/reader-projection-browser-contract.mjs
+@@ -444,6 +444,68 @@
+   }
+ }
+ 
++async function runSummaryPublicationCase(browser, origin, checks) {
++  for (const [id, route] of [
++    ['nagornaya', '/nagornaya/chast-1/'],
++    ['herm', '/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/'],
++  ]) {
++    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
++    try {
++      const page = await context.newPage();
++      await page.goto(origin + route, { waitUntil: 'domcontentloaded' });
++      await page.locator('.summary-card[data-gb-summary-owner="1"] .gb-summary-toggle').first.waitFor();
++      const snapshot = () => page.evaluate(() => {
++        const api = GBReaderProjection;
++        const card = document.querySelector('.summary-card[data-gb-summary-owner="1"]');
++        const list = card.querySelector('.summary-card__body');
++        const panel = list.parentElement;
++        const theses = [...list.querySelectorAll(':scope > li')].map(e => e.textContent.replace(/\s+/g,' ').trim());
++        return { open: card.dataset.gbSummaryOpen, hidden: panel.getAttribute('aria-hidden'), inert: panel.inert,
++          print: api.getPrintNodes().filter(e => list.contains(e)).map(e => e.textContent.replace(/\s+/g,' ').trim()),
++          search: api.getSearchText(), tts: api.getTtsSegments().filter(s => list.contains(s.element)).map(s => s.text),
++          theses, speakable: api.getEffectiveSpeakableSelectors() };
++      });
++      const closed = await snapshot();
++      const toggle = page.locator('.summary-card[data-gb-summary-owner="1"] .gb-summary-toggle').first;
++      await toggle.focus(); await page.keyboard.press('Enter');
++      const open = await snapshot();
++      record(checks, 'summary-publication-' + id, 'print-search', 'canonical summary paper/search independent of fold; speech and screen disclosure unchanged',
++        closed.open === 'false' && closed.hidden === 'true' && closed.inert && open.open === 'true' && open.hidden === 'false' && !open.inert &&
++        closed.theses.length === 5 && JSON.stringify(closed.theses) === JSON.stringify(open.theses) &&
++        JSON.stringify(closed.print) === JSON.stringify(open.print) && closed.print.length === 5 &&
++        closed.search === open.search && closed.theses.every(t => closed.search.includes(t)) &&
++        closed.tts.length === 0 && open.tts.length === 5 &&
++        JSON.stringify(closed.speakable) === JSON.stringify(open.speakable), { closed, open });
++      await page.keyboard.press('Space');
++      const negative = await page.evaluate(() => {
++        const api = GBReaderProjection;
++        const card = document.querySelector('.summary-card[data-gb-summary-owner="1"]');
++        const list = card.querySelector('.summary-card__body');
++        const root = api.getRoot();
++        const fixture = document.createElement('li');
++        fixture.innerHTML = '<p id="summary-projection-positive">SUMMARY_POSITIVE <span hidden>SUMMARY_INLINE_HIDDEN</span><span data-search-policy="exclude">SUMMARY_INLINE_SEARCH</span></p>' +
++          '<p id="summary-projection-hidden" hidden>SUMMARY_HIDDEN</p><p id="summary-projection-aria" aria-hidden="true">SUMMARY_ARIA</p>' +
++          '<p id="summary-projection-reader" data-reader-exclude>SUMMARY_READER</p><p id="summary-projection-search" data-search-policy="exclude">SUMMARY_SEARCH_ONLY_EXCLUDE</p>' +
++          '<p id="summary-projection-print" data-print-policy="exclude">SUMMARY_PRINT_ONLY_EXCLUDE</p><div class="quiz-wrapper"><p id="summary-projection-quiz">SUMMARY_QUIZ</p></div>';
++        list.append(fixture);
++        const fake = document.createElement('section');
++        fake.innerHTML = '<div class="gb-summary-motion" aria-hidden="true" inert><p id="summary-projection-fake">SUMMARY_FAKE</p></div>';
++        root.append(fake); api.refresh();
++        const print = api.getPrintNodes().filter(e => fixture.contains(e) || fake.contains(e)).map(e => e.id);
++        const search = api.getSearchText();
++        const tts = api.getTtsSegments().some(s => fixture.contains(s.element) || fake.contains(s.element));
++        const result = { print, searchPositive: search.includes('SUMMARY_POSITIVE'),
++          searchPrintOnly: search.includes('SUMMARY_PRINT_ONLY_EXCLUDE'),
++          searchLeak: /SUMMARY_(?:INLINE_HIDDEN|INLINE_SEARCH|HIDDEN|ARIA|READER|SEARCH_ONLY_EXCLUDE|QUIZ|FAKE)/.test(search), tts };
++        fixture.remove(); fake.remove(); api.refresh(); return result;
++      });
++      record(checks, 'summary-publication-negative-' + id, 'print-search', 'nested and unrelated hidden/excluded controls never admitted by fold exception',
++        JSON.stringify(negative.print) === JSON.stringify(['summary-projection-positive','summary-projection-search']) &&
++        negative.searchPositive && negative.searchPrintOnly && !negative.searchLeak && !negative.tts, negative);
++    } finally { await context.close(); }
++  }
++}
++
+ async function runSpeakableAuthorityCase(browser, origin, checks) {
+   // 1. No-runtime positive control: /articles/lot-i-sodom/ ships all 4 canonical
+   // selectors and every selector resolves to allowed in-scope nodes even without JS.
+@@ -677,6 +739,7 @@
+   }
+   await runBridgeCase(browser, origin, checks);
+   await runPrintPolicyCase(browser, origin, checks);
++  await runSummaryPublicationCase(browser, origin, checks);
+   await runSpeakableAuthorityCase(browser, origin, checks);
+ } finally {
+   await browser.close();
