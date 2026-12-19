@@ -1,0 +1,55 @@
+{
+  "harness": "genealogy-anchored-expansion/1",
+  "ts": "2026-12-10T13:10:17.159Z",
+  "viewport": {
+    "w": 1440,
+    "h": 956
+  },
+  "mobile": false,
+  "reducedMotion": false,
+  "checks": {
+    "anchorScreenDisplacementPx": 0,
+    "maxNonAnchorWorldDriftPx": 0,
+    "sonsShown": 12,
+    "labels": {
+      "placed": 12,
+      "hidden": 0,
+      "overlaps": 0
+    },
+    "restoreDisplacementPx": 0,
+    "PASS": true,
+    "chain": {
+      "compression": {
+        "persons": 39,
+        "glyphs": 7
+      },
+      "anchorScreenDisplacementPx": 0,
+      "glyphsShown": 7,
+      "runExpand": {
+        "glyphsAboveDriftPx": 0,
+        "selectedGlyphDriftPx": 0,
+        "innerRowsShown": 5
+      },
+      "restoreDisplacementPx": 0,
+      "PASS": true
+    },
+    "columns": {
+      "seqMf": {
+        "title": "Родословие по Матфею · структура Мф 1:17",
+        "persons": 42,
+        "glyphs": 3,
+        "anchorDriftPx": 0,
+        "glyphsShown": 3,
+        "PASS": true
+      },
+      "seqLk": {
+        "title": "Родословие по Луке · якоря хребта",
+        "persons": 76,
+        "glyphs": 9,
+        "anchorDriftPx": 0,
+        "glyphsShown": 9,
+        "PASS": true
+      }
+    }
+  }
+}
