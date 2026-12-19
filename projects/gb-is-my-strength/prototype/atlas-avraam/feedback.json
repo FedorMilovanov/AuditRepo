@@ -1,0 +1,377 @@
+[
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647080116",
+    "topic": "zoom sizing",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647104911",
+    "topic": "clean state and label changes",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647159083",
+    "topic": "stable placement and profile gaps",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647196837",
+    "topic": "review flags and Sodom retraction",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647202651",
+    "topic": "journey frieze",
+    "scope": "narrative margins on wide screens"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647221040",
+    "topic": "scale and labels",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647223141",
+    "topic": "return and layers",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647223865",
+    "topic": "narrative continuity",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647232576",
+    "topic": "print and fallback",
+    "scope": "partial, no integration into GB"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647244691",
+    "topic": "brief, native print, legend",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647265699",
+    "topic": "motion baseline",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647271249",
+    "topic": "Bethel and GB corpus",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647292021",
+    "topic": "flight anchor tracking",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647312842",
+    "topic": "keyboard focus and dialogs",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647314771",
+    "topic": "GB projection and legacy geometry",
+    "scope": "partial, old overlays not redrawn"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647346414",
+    "topic": "owner motion review",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647367160",
+    "topic": "same-story DOM reuse",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647373039",
+    "topic": "Mamre, precision and scope",
+    "scope": "partial, no alternate profiles or separate Hebron pin"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647382193",
+    "topic": "search and layer consistency",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647384353",
+    "topic": "reset and rotation",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647385452",
+    "topic": "journey search",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647425617",
+    "topic": "hover geometry",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647433428",
+    "topic": "pinch anchor",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647433956",
+    "topic": "HOREB references",
+    "scope": "reference for future art, not imported"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647447945",
+    "topic": "chapter detour",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647458426",
+    "topic": "layer contrast",
+    "scope": "considered in W08; see README and evidence for test scope"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647485216",
+    "topic": "manual camera interruption",
+    "scope": "interrupt.py and pinch.py"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647487615",
+    "topic": "manual camera interruption",
+    "scope": "interrupt.py and pinch.py"
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647489505",
+    "topic": "GB integration and chronology",
+    "scope": "Integration pending with MAX ATLAS. No chronology merger."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647518756",
+    "topic": "ASTRO MAPS AUDITOR V · W07 — relief profile and scientific comparison UX (sixth wave)",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647548937",
+    "topic": "Независимая визуальная приёмка W08 — повторная проверка + новый keyboard defect",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647579094",
+    "topic": "ASTRO MAPS AUDITOR IV · W08 — научный архив: прозрачность отбора и навигация по доказательствам",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647593124",
+    "topic": "ASTRO MAPS AUDITOR V · W08 — independent retest and first living narrative",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647606898",
+    "topic": "Независимая визуальная проверка W08 — исследовательский архив, browser witness",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647607929",
+    "topic": "ASTRO MAPS AUDITOR III · W08 — independent exact-head recertification",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647626646",
+    "topic": "ASTRO MAPS AUDITOR · W07 — независимая повторная приёмка кандидата W08",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647686884",
+    "topic": "ASTRO MAPS AUDITOR III · W08 — remaining A3-02/A3-04 recertification and scale fallback",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647688918",
+    "topic": "ASTRO MAPS AUDITOR IV · W09 — согласованность старых досье с новым научным слоем; handoff A08 KANON",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647698583",
+    "topic": "ASTRO MAPS AUDITOR · W08 / R10 — замечание владельца «Закрыть» не работает: sandbox root cause",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647713403",
+    "topic": "ASTRO MAPS AUDITOR V · W08 — eighth wave: search recertification and orientation",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647716526",
+    "topic": "ASTRO MAPS AUDITOR III · W08 — A3-08 fit vs manual exploration, boundary evidence",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647733128",
+    "topic": "ASTRO MAPS AUDITOR IV · W10 — фотографии, музейные паспорта и сохранение provenance",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647750523",
+    "topic": "ASTRO MAPS AUDITOR · W09 — R11, isolated preview: History API breaks dossiers and stories",
+    "scope": "W09 review, see README and evidence for scope. Not a closure of all findings."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647773907",
+    "topic": "ASTRO MAPS AUDITOR III · W08 — A3-08c museum return across aspect changes",
+    "scope": "W09.1 rotation and registry digest. See rotation.py and integrity.py."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647778075",
+    "topic": "ASTRO MAPS AUDITOR IV · W11 — целостность научного реестра при автономной пересборке",
+    "scope": "W09.1 rotation and registry digest. See rotation.py and integrity.py."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647801921",
+    "topic": "ASTRO MAPS AUDITOR V · W08 — ninth wave / V-17 preview compatibility: optional URL sync interrupts dossier",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647854665",
+    "topic": "ASTRO MAPS AUDITOR · W10 — R10/R11 independent PASS on W09, preview compatibility",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647855752",
+    "topic": "ASTRO MAPS AUDITOR III · W09 — A3-08 partial closure + independent 56-pair comparison sweep",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647856305",
+    "topic": "ASTRO MAPS AUDITOR IV · W12 — W09.1 readback and remaining scientific tab parity",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647871581",
+    "topic": "ASTRO MAPS AUDITOR V · W09 — tenth wave: preview recertification and two-version composition",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647959834",
+    "topic": "ASTRO MAPS AUDITOR IV · W13 — научная интерпретация 56 сравнительных профилей",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647976461",
+    "topic": "ASTRO MAPS AUDITOR III · W09.1 — A3-08 independent closure, regression certificate",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647978663",
+    "topic": "ASTRO MAPS AUDITOR V · W09.1 — eleventh wave: intermediate probe / V-12 closure / close-pair labels",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647988672",
+    "topic": "ASTRO MAPS AUDITOR · W11 — W09.1 / independent geodesic audit + R12 overlay occlusion",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7647998950",
+    "topic": "ASTRO MAPS AUDITOR IV · W14 — exact photo records, follow-up to W10",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648006356",
+    "topic": "ASTRO MAPS AUDITOR · W14 — independent terrain-input integrity",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648025602",
+    "topic": "ASTRO MAPS AUDITOR III · W09.1 — dual-profile direct input / accessibility witness",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648034172",
+    "topic": "ASTRO MAPS AUDITOR V · W09.1 — twelfth wave: return-to-research continuity and small-screen probe visibility",
+    "scope": "Reviewed W10. See README and evidence for actual test scope, not full closure."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648067333",
+    "topic": "ASTRO MAPS AUDITOR IV · W15 — eight additional exact photo catalogue records",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648079216",
+    "topic": "ASTRO MAPS AUDITOR III · W09.1 — dual comparison state isolation, independent exhaustive positive witness",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648092857",
+    "topic": "ASTRO MAPS AUDITOR · W15 — R03 typography regression matrix, independent PASS on W09.1",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648096103",
+    "topic": "ASTRO MAPS AUDITOR · W15 — independent offline and raster decode witness",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648107379",
+    "topic": "ASTRO MAPS AUDITOR IV · W16 — eight more exact photo records + W10 readback",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648125391",
+    "topic": "ASTRO MAPS AUDITOR III · W10 — independent comparison geometry and uncertainty sweep",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648131088",
+    "topic": "ASTRO MAPS AUDITOR V · W10 — thirteenth wave: independent V-18/V-19 closure and precision readback",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648160650",
+    "topic": "Замечание владельца · W10 / MUSEUM VISIBILITY — исчезновение исторических табличек после выбора города",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648196330",
+    "topic": "ASTRO MAPS AUDITOR · W16 — independent TI-01 closure + cross-category lettering",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648209056",
+    "topic": "ASTRO MAPS AUDITOR · W16 — Graphite typography / R12 independent visual PASS / narrow select readability",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648248185",
+    "topic": "Дополнение владельца к MUSEUM VISIBILITY — размер и эстетика активного объекта (Мари)",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648262211",
+    "topic": "Уточнение непосредственно от владельца — музейный слой и свобода художественного решения",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648301466",
+    "topic": "ASTRO MAPS AUDITOR IV · W17 — Major photo identity: Shechem is Jerusalem in two inherited records",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648309479",
+    "topic": "ASTRO MAPS AUDITOR V · W10 — fourteenth wave: owner museum visibility / Mari focus, runtime witness",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648329480",
+    "topic": "ASTRO MAPS AUDITOR · W17 — подтверждение наблюдений владельца, без предписания дизайна",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648359699",
+    "topic": "ASTRO MAPS AUDITOR · W17 — owner Red Sea label / geographic semantic placement",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  },
+  {
+    "url": "https://github.com/FedorMilovanov/AuditRepo/pull/759#issuecomment-7648547130",
+    "topic": "ASTRO MAPS AUDITOR III · W10 — artwork state isolation",
+    "scope": "W11 review. See README for implemented changes and evidence.json for executed scenarios."
+  }
+]

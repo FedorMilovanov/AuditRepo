@@ -1,0 +1,143 @@
+{
+  "candidate": "W10",
+  "baseline": "fe2c85f07e7060890cfc3f8c7512a23ca5bd2c0e",
+  "browser": "Chromium 141.0.7390.0",
+  "sha256": {
+    "Abraham.html": "fb928d66fca02ada40f3bc638c0402c0c3d7bf498bb21edac4e4f38fd00bfd81",
+    "Abraham.pdf": "9ccd18e665e760f5133fcfd83b4355a4a91df98cc7f18541a8cba808c7a24000",
+    "registry.json": "b48950dbf5c3d08e6d8b6a7c4f616dabbd69302a10d7439649be2ad29a4b2d97",
+    "terrain.lock.json": "ff2f35780806d6672a994058b2a443a9897a67e3b937b276d4cc2e555f6cae45",
+    "Nocturne.png": "deb16ea00d19a2bc338501d26adf8416953c79cbb8641ba20a0c2df91ee66340",
+    "amber1440.png": "69c50b31062d56a5aec2ad3e58be97ae0481a3a364bdb15031482b22a63c431a",
+    "amber320.png": "a6338413f0936e9f9108a832c8173539fdca8436374460a1e1bc0a15fb14de6f",
+    "amber390.png": "1fdaac44f8ef4d82ad3e3589bb324ab13e1dad6a39351c4488b95f6de8abd799",
+    "amber739.png": "caf15c3fa3009a3e3d790a4756dd3ed8d60c4187c3bf021ea30242f24fb73236",
+    "amber844.png": "25d918b1179eaa2f959cf0add31aae7aa149fe09c3fc4109ddbce2bee654eab8",
+    "duet1440.png": "cf1b423533056a371bc9aacc22846a7c09f1f946b16066ace0577a80f0d7cb43",
+    "duet320.png": "136b5c08a6301e52a0239410e81f323500021a28b15923d1748695ff80e95100",
+    "duet390.png": "0a30f33edcae8a133936ae3f9b53afc8b286a0e8900669e244b9a1322fd38908",
+    "duet568.png": "d4e7fb08120e684bc3b767179e9f9f7520490ce3fb5e6e390dcce32ab82e2592",
+    "duet844.png": "019e50d2a61a98930cf7d38564664fdeda2b45b26dcefb519c25a09a99fa688e",
+    "graphite1440.png": "71fa07d46b26cd7d1c94bc76e8f526e299eb053f265e635b8ef5396ccc18b6ad",
+    "graphite320.png": "c7ddb67c730e0c79018f5fb7cc2c67fe464bed240635e1bbaf420805eba93278",
+    "graphite390.png": "6506417f3c45c9b0513b1b9b537685364735e0b6d56fcb8902c271d76fe098d2",
+    "graphite739.png": "15d9c8808f10d604bdaccbc40d222055c1952c9ff64a24491ab249add5f69e5b",
+    "graphite844.png": "c7fc98bbfe630835b111c69f2dce539a9a7405cffcda2fbb0b98a5b04d93d224",
+    "sea1440.png": "35936a14fb4a7885d00e858adc785e736bd148eedbba9fe18f51305eabc33fc3",
+    "sea320.png": "8d8e60b1d7dfe199e824fa3b933c08825f9407d1fa4a1901dae507d98dfbbfd5",
+    "sea390.png": "50ddc4c36ddd8b602520543b568ca570ce6bac5005417efbb01824b516c3cc43",
+    "sea568.png": "3795707e83530834453655b93cca934413d2713f799484682a4f9f8e5ee2c10f",
+    "sea844.png": "5638c4e9111cf720d3cbcae50aeec03be9382172f496d918e5b4013ac6ca9920",
+    "silver1440-0.png": "a88d4ec73aef1ed676f8be9d40f4d0b55751cdcc7f178c103afa8a3250fe6d15",
+    "silver1440-1.png": "030e46371e3a8faf3f109f6cf6ad3fd5217854ce3bdf44c1c9137604bcf51c1c",
+    "silver1440-2.png": "2fa773144e26bec48a1019dea701f339616018532dc90b11356863dc363b552f",
+    "silver320-0.png": "c52e941c8797b297a4e26ca8dc258f7cf6f492f980b96eda00ef237f73f2c291",
+    "silver320-1.png": "634a159a6894425b4cf27806ddc9a51f598e2b043146d5c93e82ae7cfeb21661",
+    "silver320-2.png": "427d23d9a76457656e606e0f1ca50edccd4cecf03cecb60d4b285e15f03c5120",
+    "silver390-0.png": "bb6933a19e0cced62d53df521c70d672e7ed1d59b070962118909c6435c57d66",
+    "silver390-1.png": "9bbe4e13a178a5e6bb5a559ede68e7c4629ae47997a663668d22e7d5d5bd1ac9",
+    "silver390-2.png": "43536e3bd6ca4a4d804645f65eedffb5c75538314fd45663fe7c6e863e37f21c",
+    "silver739-0.png": "1b51cea4a361dcf4e09883802a40d63567402924fd374696759d5d2caa4bf671",
+    "silver739-1.png": "bb6976b04cd370f607b52da7512c716f9456d84b77573b2383b85f1f2fab8f04",
+    "silver739-2.png": "83e7d69b154056768635f36acef8df66d98e9bec5ac0be92d64dff39418ba3fa",
+    "silver844-0.png": "c6c60cbe5dada1f2ea6bc867490a0baff49d08060f6df176053f9931166475a5",
+    "silver844-1.png": "e276f424cec4fed7e2048561223e5238eb604f0c776466e54db4dcc0d9f38097",
+    "silver844-2.png": "facc37044db53b6c72e5a51cc44b2f88fbcba23e30b1871aaf5c43436f12f9d4"
+  },
+  "description": "Targeted W10. PDF inherited from W09. duet checks 56 pairs, both badge orders and seven centre inclusions per viewport. See W09.1 history for earlier tests.",
+  "logs": {
+    "graphite": [
+      "739 []",
+      "1440 []",
+      "390 []",
+      "320 []",
+      "844 []"
+    ],
+    "nocturne": [
+      "[7, '0 0.15625 1900 1429.6875', 1216, 915, 7]"
+    ],
+    "terraincheck": [
+      "rejected all.png",
+      "rejected local-mask.png",
+      "rejected all7.webp",
+      "rejected local7.webp"
+    ],
+    "transitions": [
+      "1440 keyboard, GB projection, 8 styles OK",
+      "390 keyboard, GB projection, 8 styles OK",
+      "568 keyboard, GB projection, 8 styles OK",
+      "844 keyboard, GB projection, 8 styles OK"
+    ],
+    "duet": [
+      "1440 56 [] []",
+      "390 56 [] []",
+      "320 56 [] []",
+      "844 56 [] []",
+      "568 56 [] []"
+    ],
+    "switches": [
+      "390 light 7 switch OK",
+      "390 dark 7 switch OK",
+      "390 light 6 switch OK",
+      "390 dark 6 switch OK",
+      "390 light 5 switch OK",
+      "390 dark 5 switch OK",
+      "1440 light 7 switch OK",
+      "1440 dark 7 switch OK",
+      "1440 light 6 switch OK",
+      "1440 dark 6 switch OK",
+      "1440 light 5 switch OK",
+      "1440 dark 5 switch OK"
+    ],
+    "native": [
+      "native [[5, True], 7]",
+      "390 rotated OK [61.125, 61.1289, 709.5, 74.125, 715.5]",
+      "844 rotated OK [66.140625, 66.1446, 347.5, 85.140625, 353.5]",
+      "1280 rotated OK [100.3125, 100.314, 663.5, 119.3125, 669.5]",
+      "320 rotated OK [100.3125, 100.314, 433.5, 113.3125, 439.5]",
+      "1024 rotated OK [80.25, 80.2513, 711.5, 99.25, 717.5]",
+      "1440 rotated OK [90.28125, 90.2827, 952.453125, 114.28125, 959.453125]"
+    ],
+    "resilience": [
+      "141.0.7390.0",
+      "390 overview, fieldNote, archive, cursor, chart OK",
+      "1440 overview, fieldNote, archive, cursor, chart OK"
+    ],
+    "lookupcheck": [
+      "390 search + reset OK",
+      "1440 search + reset OK"
+    ],
+    "motion": [
+      "1440 Shechem [130, 121, 113, 105, 98]",
+      "1440 0 frames changes jump [72, 12, 0]",
+      "1440 1 frames changes jump [71, 11, 0]",
+      "390 Shechem [61, 56, 53, 49, 46]",
+      "390 0 frames changes jump [77, 17, 0]",
+      "390 1 frames changes jump [73, 15, 0]"
+    ],
+    "rotation": [
+      "390 -953.6593059936909 0 3807.3186119873817 1430",
+      "320 -815.7391304347825 0 3531.478260869565 1430",
+      "844 0 -951.1538461538462 1900 3332.3076923076924"
+    ],
+    "compare": [
+      "1440 31 localizations OK",
+      "390 31 localizations OK",
+      "320 31 localizations OK",
+      "844 31 localizations OK"
+    ],
+    "corpuscheck": [
+      "1440 archive + notes OK []",
+      "390 archive + notes OK []",
+      "320 archive + notes OK []",
+      "844 archive + notes OK []"
+    ],
+    "gallerycheck": [
+      "1440 ['ur', 'harran', 'mari', 'babylon', 'shechem', 'hebron', 'beersheba'] [1440, 1010]",
+      "390 ['shechem', 'kadesh'] [390, 844]",
+      "320 ['shechem', 'hebron', 'gerar'] [320, 568]",
+      "844 ['ur', 'harran', 'mari', 'babylon', 'kadesh', 'gerar'] [844, 390]",
+      "1024 ['ur', 'harran', 'mari', 'babylon', 'shechem', 'beersheba', 'kadesh'] [1024, 768]"
+    ]
+  }
+}

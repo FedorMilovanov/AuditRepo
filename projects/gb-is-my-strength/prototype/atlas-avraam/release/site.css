@@ -1,0 +1,22 @@
+.map-document{display:contents}
+#stage[data-map-state=error]{z-index:6000}
+#stage[data-map-state=error] .me-error{margin:12vh auto}
+#atlasNav button,#atlasNav select{font-family:pt-sans,Arial,sans-serif}
+body.has-app-search-map #atlasNav{padding-inline-end:110px}
+body.has-app-search-map .map-search-rail{position:fixed;inset:12px 9px auto auto;z-index:17;display:flex;gap:6px}
+body.has-app-search-map .map-search-rail :is(.gb-app-shortcut,.gb-app-search){position:static;color:#d9e3eb;background:#22313e}
+@media(max-width:1159px){
+ body.has-app-search-map #atlasNav{padding-inline-end:103px;gap:4px}
+ #atlasNav select{min-width:0}
+ body.has-app-search-map .map-search-rail{inset:5px 5px auto auto}
+}
+@media(max-width:700px) and (min-height:481px), (max-width:480px){
+ body.has-app-search-map #atlasNav{padding-inline-end:54px}
+ #atlasNav #begin{white-space:normal;line-height:1.04}
+ body.has-app-search-map .map-search-rail{flex-direction:column;gap:4px}
+}
+@media(max-width:365px){#atlasNav button,#atlasNav select{font-size:11px}}
+@media print{body.has-app-search-map .map-search-rail{display:none}}
+/* Keep secondary captions distinct while retaining the dark-map halo. */
+#stage [data-story-role="candidate"] .me-place-label,
+#stage [data-story-role="context"] .me-place-label{opacity:.86!important}
