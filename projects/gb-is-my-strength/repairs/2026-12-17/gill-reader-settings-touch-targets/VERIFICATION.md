@@ -158,7 +158,7 @@ the mobile `[data-gill-v16] .toc-sheet__handle{… width:48px !important; height
 (`SeriesReaderChrome.astro:41-53`) and has **no** sheet-scoped override, so it takes the global
 48×5 pill. `#partTocOverlay` needed exactly such a scoped override to reach 28px — which is why the
 omission is invisible to the settings-sheet measurements. The handle is an active close control:
-`floating-cluster-controller.js:1948` binds `click` on `.toc-sheet__handle` to `closeOverlay`.
+`floating-cluster-controller.js:1950` binds `click` on `.toc-sheet__handle` to `closeOverlay`.
 
 Addendum: `B-PRIME-ADDENDUM-series-toc-handle.patch` (1 file, +23 lines) adds the same scoped rule
 the part sheet already ships. **`<style is:global>` is required**: with a plain scoped `<style>`

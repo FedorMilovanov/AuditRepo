@@ -77,7 +77,7 @@ current scope; no competing writer, no reopening resolved issues, no automatic M
 требование «тап двигает значение». Ожидание «тянуть handle» — вопрос дизайн-контракта, а не
 саб-минимального тач-таргета. Контраст с handle'ами листов Gill, которые являются
 `<button aria-label="Закрыть">` с обработчиком `click → closeOverlay`
-(`floating-cluster-controller.js:1948`) и потому действительно тач-таргеты. Поэтому это
+(`floating-cluster-controller.js:1950`) и потому действительно тач-таргеты. Поэтому это
 **не** дубликат моего дефекта и не должен попасть в одну строку MASTER с ним.
 
 ### 3.4 `TOUCH-GILL-CHROME-PARTIAL-AUTOHIDE` — семья Gill, подтверждено источником
@@ -87,7 +87,7 @@ current scope; no competing writer, no reopening resolved issues, no automatic M
   где `world` = `.gbs2-world[data-gill-v16]`;
 - `css/floating-cluster.css:3268` — `[data-gill-v16].gbs2-tbhidden .mobile-top-bar {…}` — только
   верхний бар;
-- `canAutoHide()` (`:190-193`) возвращает `!hasOpenGillSheet() && !speedRailOpen() && !ttsActive && …`,
+- `canAutoHide()` (`:197-199`) возвращает `!hasOpenGillSheet() && !speedRailOpen() && !ttsActive && …`,
   а `apply()` трёт только класс `gbs2-tbhidden`;
 - tap-to-toggle по телу статьи в `initGillMobileTopBarAutoHide` отсутствует (только `scroll` и
   `MutationObserver` на `data-state` плеера).
