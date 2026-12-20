@@ -62,7 +62,27 @@ excluded rather than outranked, no `!important` is needed.
 Only one: handle **width in 961–1359 px is 48 px instead of 40 px**. The recorded repair never
 set `width` outside the `≤960px` pill, so there it inherited the 40 px base value; B′ declares
 48 px, keeping the value constant below 1360 px. Height (28), `::before` (40×4), opacity (.5),
-part-TOC handle (48×5) and A−/A+ taps are identical at every width. At ≤960 px both are 48 px.
+part-TOC handle (48×28) and A−/A+ taps are identical at every width. At ≤960 px both are 48 px.
+
+## Addendum — series-TOC sheet handle
+
+File: [`B-PRIME-ADDENDUM-series-toc-handle.patch`](B-PRIME-ADDENDUM-series-toc-handle.patch) —
+applies cleanly to Product `main` = `c0200e456` (verified with `git apply --check`). 1 file,
++23 lines, no asset revision change.
+
+B′ scopes its repair to `.gill-settings-overlay`. Checking the **whole** Gill sheet family on the
+real build found one sibling handle that B′ does not cover: `#seriesTocOverlay .toc-sheet__handle`
+(«Содержание серии», кнопка «Закрыть») measures **48×5** on pristine, because it takes the global
+mobile pill (`css/floating-cluster.css:3612`) and has no sheet-scoped override — unlike
+`#partTocOverlay`, which already ships one (`GillPartTocOverlay.astro`, `@media (max-width:84.999em)`
+→ `flex:0 0 28px; height:28px !important`). The addendum mirrors that rule in
+`GillSeriesOverlay.astro`. Measured live: 48×5 → **48×28** at 320/390/430 × light/dark, all gates
+green. Details: [`VERIFICATION.md`](VERIFICATION.md) §2.4.
+
+**`<style is:global>` is required.** With a plain scoped `<style>`, Astro rewrites the selector to
+`[data-astro-cid-…][data-gill-v16] #seriesTocOverlay…`; `.gbs2-world[data-gill-v16]` is owned by
+`SeriesReaderChrome` and never carries that cid, so the rule silently does not match (observed on
+the first attempt).
 
 ## Owner / delivery
 

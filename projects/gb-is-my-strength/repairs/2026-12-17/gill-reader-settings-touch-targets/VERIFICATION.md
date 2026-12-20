@@ -140,6 +140,55 @@ production-like), `page-ownership:dist:production-like`, `sw:dist:audit`, and th
 (handle 48×28, steps 44×44, 0 errors). The three packages are independent and compatible.
 Details: `../product-main-stale-gates/VERIFICATION.md` §4.
 
+### 2.4 Addendum — the series-TOC sheet handle (found while triaging the `bd092453` touch intake)
+
+B′ scopes its repair to `.gill-settings-overlay`. Re-checking the **whole** Gill sheet family on
+the real build found one sibling handle that B′ does not cover and that is **not** already fixed:
+
+| sheet | trigger | handle geometry (pristine, 320/390/430 × light/dark) | status |
+|---|---|---|---|
+| `#gillSettingsOverlay` | `#mobSettingsBtn` | **48×3.77** | repaired by B′ → 48×28 |
+| `#partTocOverlay` | `#mobPartTocBtn` | **48×28** | already fixed by `GillPartTocOverlay.astro` (`@media (max-width:84.999em)` → `flex:0 0 28px; height:28px !important`, 44px in short landscape) |
+| `#seriesTocOverlay` | Part-TOC «Назад к серии» (`#backToSeries`) | **48×5** | **not covered** → addendum |
+
+Source proof on Product `c0200e456` (`css/floating-cluster.css`): the only rules that size a Gill
+sheet handle are the base `[data-gill-v16] .toc-sheet__handle{width:40px;height:4px}` (`:1543`) and
+the mobile `[data-gill-v16] .toc-sheet__handle{… width:48px !important; height:5px !important}`
+(`:3612`). `#seriesTocOverlay` is a `.toc-overlay` descendant of `.gbs2-world[data-gill-v16]`
+(`SeriesReaderChrome.astro:41-53`) and has **no** sheet-scoped override, so it takes the global
+48×5 pill. `#partTocOverlay` needed exactly such a scoped override to reach 28px — which is why the
+omission is invisible to the settings-sheet measurements. The handle is an active close control:
+`floating-cluster-controller.js:1948` binds `click` on `.toc-sheet__handle` to `closeOverlay`.
+
+Addendum: `B-PRIME-ADDENDUM-series-toc-handle.patch` (1 file, +23 lines) adds the same scoped rule
+the part sheet already ships. **`<style is:global>` is required**: with a plain scoped `<style>`
+Astro rewrites the selector to `[data-astro-cid-…][data-gill-v16] #seriesTocOverlay…`, and the
+`[data-gill-v16]` element (`.gbs2-world`, owned by `SeriesReaderChrome`) never carries that cid, so
+the rule silently does not match. This was observed on the first attempt and corrected.
+
+Live-build measurement (real `dist`, real page `/articles/dzhon-gill-chast-1-chelovek/`, Playwright
+Chromium touch emulation, DPR 2, 320/390/430 × light/dark; harness
+`/tmp/verify/handles.mjs`, results `handles-pristine.json` / `handles-patched.json`):
+
+| handle | pristine | **B′ + addendum** |
+|---|---|---|
+| `#gillSettingsOverlay .toc-sheet__handle` | 48×3.77 ❌ | **48×28** ✅ |
+| `#partTocOverlay .toc-sheet__handle` | 48×28 | 48×28 |
+| `#seriesTocOverlay .toc-sheet__handle` | **48×5** ❌ | **48×28** ✅ |
+| `.font-step--sm/--lg` | 20.98×13 / 33.89×21 ❌ | 44×44 / 44×44 ✅ |
+
+Identical in all 6 cells. Interaction witnesses (`/tmp/verify/interact.mjs`): `#gillFontScaleValue`
+100% → A+ 105% → A− 100%; settings handle tap, Escape and outside tap each close the settings
+sheet; the series sheet opens from the part sheet and its handle tap closes it — all true at
+320/390/430, with only the hermetic-server `ERR_CONNECTION_CLOSED` console entry.
+
+Product gates on the B′+addendum build (all exit 0): `css-layer` validator (523/524, layered 10.2%),
+`cache-bust` (read-only, synchronized), `dist:css-parity` (115/115), `gill:mobile-layout:audit`
+(includes a “Series TOC reachable via part→back arrow” case), `gill:mobile-play:smoke`,
+`overlay:browser:test` (9/9), `sw:dist:audit`, `page-ownership:dist:production-like`,
+`audit:premium-controls:dist` (225/225). `gill:chrome:guard` still reports exactly the 6 pre-existing
+G1 items (unchanged, owned by `G1-gill-chrome-guard.patch`).
+
 ## 3. What was not re-verified here
 
 - The **full** `strangler:audit:production-like` / `strangler:deploy-readiness` chain was not run
