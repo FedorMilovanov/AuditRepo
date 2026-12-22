@@ -87,10 +87,53 @@ Production screenshots and JSON results were saved on the owner workstation unde
 
 `C:\Users\Fedor\Temp\portfolio-live-qa-20261222\`
 
-This is a post-deployment browser smoke/acceptance run. Presence of YouTube IDs and absence of browser/network errors do not establish that each third-party video is playable in every geography or account state. A separate mobile anchor interaction check was initiated but its remote execution result was not yet returned at the time this record was updated.
+This is a post-deployment browser smoke/acceptance run. Presence of YouTube IDs and absence of browser/network errors do not establish that each third-party video is playable in every geography or account state. Separate real mobile clicks were subsequently completed: Cinema, Reliability and Contact each navigated to the correct unique target in both RU and EN (6/6 PASS).
 
 ### GitHub profile
 
 - Profile README main blob SHA: `07efcaf3e1fb8d1cadb69e9665133a135e18060b`.
 - The merged Product Reliability case is present in the default-branch README.
 - PR #6 is confirmed closed and merged at `6f7979677fe0604a482fc7b1629648e576f27ae6`.
+
+
+## Final content and asset audit — 2026-12-22
+
+### The ten visual assets
+
+The portfolio's `portfolio/visual/` directory contains exactly ten pre-existing WebP assets. They are paired desktop/mobile previews for five visual studies, not ten new images introduced by the post-merge fixes:
+
+| Study | Desktop asset | Mobile asset |
+|---|---|---|
+| Gospod Bog theological library | `library-desktop.webp` — 1200×750 | `library-mobile.webp` — 390×844 |
+| The Legendary Poet | `poet-desktop.webp` — 1200×750 | `poet-mobile.webp` — 390×844 |
+| Milovi Cake | `cake-desktop.webp` — 1200×750 | `cake-mobile.webp` — 390×844 |
+| Milovi School / Pâtisserie Russe | `school-desktop.webp` — 1200×750 | `school-mobile.webp` — 390×844 |
+| Milovi Cake wedding landing page | `wedding-desktop.webp` — 1200×750 | `wedding-mobile.webp` — 390×844 |
+
+GitHub tree metadata totals 332,440 bytes (about 325 KiB) for all ten assets. Their image dimensions were confirmed in a real Chromium session. After scrolling the lazy-loaded visual section, all ten returned `complete=true` and nonzero natural dimensions. Both desktop and mobile previews are displayed together in each visual study. The wedding study explicitly labels its cake image as a concept/style visualization, not a photograph of a delivered order.
+
+### Content corrections merged after the initial release
+
+Portfolio PR #11 was merged into the site repository:
+- Merge commit: `2da9cb0b7cfa96f23bb8b13e9342b5be32b8b181`.
+- Corrected the Gospod Bog visual caption from the stale “site in work” wording to “live site · visual snapshot · 5 Nov 2026” (RU/EN localized).
+- Corrected the Video Channel Manager “Documentation” link: it previously duplicated the repository-root link; it now points to the actual `README.md`.
+- Only `portfolio/index.html` and `portfolio/en/index.html` changed. No design, CSS or image assets changed.
+- Both published language pages returned HTTP 200 after the merge; the new documentation link is present in both. The caption update is present in both live HTML versions.
+
+### External destination spot-check
+
+Sixteen of seventeen checked project/source/evidence destinations returned HTTP 200, including the five project websites, source repositories, Research documents, AuditRepo PR #762, the wedding landing page and the VCM README target. The YouTube channel URL request ended in a connection reset from the checking environment; this is inconclusive, not a confirmed broken link. The five individual selected video URLs were present in the portfolio HTML and in the browser acceptance checks.
+
+### Mobile navigation follow-up
+
+Actual click tests on the published mobile RU and EN pages:
+- `#cinema`: 2/2 PASS
+- `#reliability`: 2/2 PASS
+- `#contact`: 2/2 PASS
+
+Each click changed the URL fragment to the expected target, and exactly one target element was found and visible.
+
+### Remaining verification boundary
+
+The WebP assets were verified for existence, dimensions and successful browser loading. Their full pixel-level correspondence to current live project interfaces was not independently certified in this audit. They remain dated visual previews, not a claim that the exact current production screen is reproduced.
