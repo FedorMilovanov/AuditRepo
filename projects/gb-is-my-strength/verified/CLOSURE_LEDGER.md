@@ -35,6 +35,25 @@ Do not copy every workflow run, later blob SHA or unrelated current HEAD into th
 
 ---
 
+## 2026-12-22 — current-main reconciliation and MAX GB Reader (#2525/#2583) audit
+
+- Scope: read-only audit of Product `main@c0200e456a509fc445cf3243c86ef641698e2123`, `PR #2525` (`7fd57bba8`), `checkpoint/max-gb-reader-2525-2583-20261222` (`5695c98b5`), `PR #2583` (`1fc27564c`), `PR #2584` (`77d323d0c`), `PR #2575` (`f373e9013`), `PR #2561` (`6685a32e7`), and `PR #2536` (`19b752f5a`).
+- Inputs: active `MASTER_BUG_MATRIX.md` rows (`GBS-GILL-READER-SETTINGS-TOUCH-TARGETS-SUBMINIMUM`, `SYS-CSS-CASCADE-GOVERNANCE-NONENFORCING`, `SYS-READING-TIME-PROGRESS-AUTHORITY`, `SYS-COMPOSED-TREE-ACCEPTANCE`) and the `MAX GB SOLO` Reader lane context.
+- Result:
+  - closed-by-fix: none (active arithmetic remains `9 + 3 + 1 + 21 = 34`);
+  - absorbed-by-system-fix: none;
+  - stale/invalid: earlier `SYS-CSS-CASCADE-GOVERNANCE-NONENFORCING` unceilinged-Home claim and earlier `SYS-READING-TIME-PROGRESS-AUTHORITY` four source drifts (Heart 6 core wrappers, Gill guide `8→15`, Diotrophes `15→35`, Tma `26→34`) are superseded on `main@c0200e456`;
+  - parked/accepted-risk: none;
+  - remaining independent:
+    - `SYS-CSS-CASCADE-GOVERNANCE-NONENFORCING` narrowed to ≥80% `@layer` migration / `!important` debt reduction (`#2574` `b17c05666` landed per-root ceilings/ratchets and 15 negative-witness groups);
+    - `SYS-READING-TIME-PROGRESS-AUTHORITY` narrowed to wiring/running `hard-texts-visual-parity-audit.js --require-dist` across built HTML + live parity;
+    - `GBS-GILL-READER-SETTINGS-TOUCH-TARGETS-SUBMINIMUM` confirmed still open on `main@c0200e456` and `#2583@1fc27564c` (repair open on `#2575@f373e9013`);
+    - `PR #2583@1fc27564c` absorbed `5695c98b5` and restored `44px` mobile speed target, with `5` hosted browser checks still `in_progress`, one stale `24px` allowance at `scripts/reader-controls-a11y-browser-contract.mjs:883`, and open cross-lane `gill-canonical-chrome-guard.js` canon reconciliation.
+- Product evidence: no Product mutation; local Node source audits (`css-layer-validator.js`, `css-layer-baselines-contract-test.js`, `gill-canonical-chrome-guard.js`, `gill-reading-time-canonical-audit.js`, `hard-texts-visual-parity-audit.js`, `series-reader-facade-regression-test.js`, `check-data-consistency.js`) and GitHub PR/check-run API readback.
+- Regression witness: exact Product source contracts above; built-HTML `--require-dist` and `#2583@1fc27564c` full cross-browser CI completion remain pending.
+- Live evidence: not claimed.
+- Detailed evidence: `../reverify/2026-12-22-max-gb-reader-2525-2583-main-c0200e45.md`.
+
 ## 2026-10-25 — teen-series letter taxonomy and core-progress admission
 
 - Scope: source/history/contracts plus all seven «Подросток за кадром» routes at Product `main@015573af602dd7b8d49feb296638b3447364a529`.

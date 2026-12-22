@@ -90,7 +90,7 @@ const RAW_SCENE_INPUT = {
 };
 
 function compileRenderCoreBrowserBundle() {
-  const files = ['themeTokens.ts', 'sceneAdapter.ts', 'sceneBuilder.ts', 'svgRenderer.ts'];
+  const files = ['themeTokens.ts', 'sceneAdapter.ts', 'sceneBuilder.ts', 'svgRenderer.ts', 'genealogyCamera.ts', 'cartoCamera.ts'];
   const chunks = files.map((fname) => {
     const rawTs = fs.readFileSync(path.join(HERE, 'render-core', fname), 'utf8');
     let js = stripTypeScriptTypes(rawTs, { mode: 'strip' });
@@ -99,9 +99,10 @@ function compileRenderCoreBrowserBundle() {
       .replace(/\bexport\s+(?=(?:const|let|var|function|async\s+function)\b)/g, '');
     return `// ── ${fname} ──\n${js}`;
   });
-  return `const RenderCore = (() => {\n${chunks.join('\n')}\nreturn {\n  LIGHT_THEME_TOKENS, DARK_THEME_TOKENS, getSceneThemeTokens, renderCrestGlyph,\n  buildPublishableToV1Map, resolveBoundaryPersonId, normalizePublishableSceneData, getClusterFanSlice, getIndependentParentalEvidence,\n  buildL0OverviewScene, buildTribes12Scene, buildFamilySpecimenScene, buildGospelsSyncScene, buildDualTreeScene, buildGenealogyScene, buildMinimapContent,\n  renderSceneDefs, renderSceneEdge, renderSceneNode, renderSceneBodyMarkup, renderFullSvgDocument\n};\n})();`;
+  return `const RenderCore = (() => {\n${chunks.join('\n')}\nreturn {\n  LIGHT_THEME_TOKENS, DARK_THEME_TOKENS, getSceneThemeTokens, renderCrestGlyph,\n  buildPublishableToV1Map, resolveBoundaryPersonId, normalizePublishableSceneData, getClusterFanSlice, getIndependentParentalEvidence,\n  buildL0OverviewScene, buildTribes12Scene, buildFamilySpecimenScene, buildGospelsSyncScene, buildDualTreeScene, buildGenealogyScene, buildMinimapContent,\n  renderSceneDefs, renderSceneEdge, renderSceneNode, renderSceneBodyMarkup, renderFullSvgDocument,\n  computeGenealogyCameraTarget, rankSceneNodesByEvidence,\n  extractSvgPathBounds, clampCartoViewBox, resizePreservingCenter, evaluateStageFocusViewBox, computeStageFocusViewBox, formatPhysicalDistance\n};\n})();`;
 }
 const RENDER_CORE_BUNDLE = compileRenderCoreBrowserBundle();
+const { placeAtlasLabelsSA } = await import(pathToFileURL(path.join(HERE, 'render-core', 'cartoPflp.ts')).href);
 
 const GENEALOGY_COUNTS = {
   pubPersons: adaptedPersons.length,
@@ -124,6 +125,28 @@ const ishodRoute = readJson('karty/ishod/route.json');
 const shvatimRoute = readJson('karty/shvatim/route.json');
 const pihahirothAuth = readJson('karty/ishod/pihahiroth-authority.json');
 
+// Optional W13 / v0.61.0 / Coordinate-Space / Effective-Route metadata (GB#2557 + GB#2570)
+const hasRel = (rel) => fs.existsSync(path.join(PRODUCT_ROOT, rel));
+const avraamEdition = hasRel('docs/atlas/avraam-edition.json') ? readJson('docs/atlas/avraam-edition.json') : null;
+const w13Integrity = hasRel('public/karty/avraam/atlas-w13/integrity.json')
+  ? readJson('public/karty/avraam/atlas-w13/integrity.json')
+  : null;
+const w13Entries = w13Integrity ? Object.keys(w13Integrity) : [];
+const w13RouteFile = w13Entries.find((p) => /^route-[a-f0-9]+\.json$/i.test(p)) || null;
+const w13Route = w13RouteFile && hasRel(`public/karty/avraam/atlas-w13/${w13RouteFile}`)
+  ? readJson(`public/karty/avraam/atlas-w13/${w13RouteFile}`)
+  : null;
+const coordinateSpacesRaw = hasRel('data/atlas/coordinate-spaces.json')
+  ? readJson('data/atlas/coordinate-spaces.json')
+  : null;
+const mapEngineSrc = hasRel('karty/_engine/map-engine.js') ? readText('karty/_engine/map-engine.js') : '';
+const mapEngineVersion = mapEngineSrc.match(/version:\s*['"]([^'"]+)['"]/)?.[1] || 'v0.60';
+let resolvedIshod = { route: ishodRoute, uncertainty: null };
+if (hasRel('scripts/lib/atlas-effective-route.js')) {
+  const { resolveEffectiveRoute } = require(path.join(PRODUCT_ROOT, 'scripts/lib/atlas-effective-route.js'));
+  resolvedIshod = resolveEffectiveRoute('ishod', ishodRoute, pihahirothAuth);
+}
+
 // Compute BOTH Greedy baseline and Rank-Preserving SA PFLP on real data/atlas/places/*
 const atlasLabels = require(path.join(PRODUCT_ROOT, 'scripts/atlas-labels.js'));
 const loadDir = (dir) => fs.readdirSync(path.join(PRODUCT_ROOT, dir))
@@ -135,163 +158,11 @@ const placesAll = loadDir('data/atlas/places');
 const routesAll = loadDir('data/atlas/routes');
 const greedyPayload = atlasLabels.buildLabelsPayload(placesAll, routesAll).payload;
 
-function computeSaRankPreserving() {
-  const BUCKET_FONT = { far: 22, mid: 18.5, close: 18.5, detail: 18.5 };
-  const CHAR_W = 0.62;
-  const PAD = 2;
-  const ROUTE_BUFFER = 6;
-  const BUCKETS = ['far', 'mid', 'close', 'detail'];
-  const RANK_BUCKET = { 1: 'far', 2: 'mid', 3: 'close' };
-
-  const places = placesAll
-    .filter((p) => p.id !== 'pihahiroth' && !atlasLabels.classifyPlaceExclusion(p))
-    .sort((a, b) => a.id.localeCompare(b.id));
-  const byId = new Map(places.map((p) => [p.id, p]));
-  const jerusalem = byId.get('jerusalem');
-  const clusterSet = new Set();
-  if (jerusalem) {
-    const J = jerusalem.placements.levant;
-    for (const p of places) {
-      if (p.id !== 'jerusalem' && atlasLabels.effectiveRank(p) >= 2 &&
-          Math.hypot(p.placements.levant.x - J.x, p.placements.levant.y - J.y) < atlasLabels.CLUSTER_R) {
-        clusterSet.add(p.id);
-      }
-    }
-  }
-  const activePlaces = places.filter((p) => !clusterSet.has(p.id));
-  const markers = places.map((p) => ({ x: p.placements.levant.x, y: p.placements.levant.y, r: atlasLabels.markerR(p) + 2 }));
-  const routeLines = [...routesAll].sort((a, b) => a.id.localeCompare(b.id)).map((r) => {
-    const pts = r.waypoints.map((w) => {
-      if (w.placeId && byId.get(w.placeId)) { const c = byId.get(w.placeId).placements.levant; return [c.x, c.y]; }
-      if (w.xy) return [w.xy.x, w.xy.y];
-      return null;
-    }).filter(Boolean);
-    return { id: r.id, pts };
-  }).filter((r) => r.pts.length >= 2);
-
-  const segDist = (px, py, ax, ay, bx, by) => {
-    const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
-    const t = L2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L2)) : 0;
-    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
-  };
-  const anchorsFor = (x, y, w, h, r) => {
-    const g = r + 3;
-    const base = [
-      { a: 'e',  x: x + g,          y: y - h / 2, leader: false, pref: 0 },
-      { a: 'w',  x: x - g - w,      y: y - h / 2, leader: false, pref: 1 },
-      { a: 'ne', x: x + g * 0.8,    y: y - g * 0.8 - h, leader: false, pref: 2 },
-      { a: 'nw', x: x - g * 0.8 - w, y: y - g * 0.8 - h, leader: false, pref: 3 },
-      { a: 'se', x: x + g * 0.8,    y: y + g * 0.8, leader: false, pref: 4 },
-      { a: 'sw', x: x - g * 0.8 - w, y: y + g * 0.8, leader: false, pref: 5 },
-      { a: 'n',  x: x - w / 2,      y: y - g - h, leader: false, pref: 6 },
-      { a: 's',  x: x - w / 2,      y: y + g, leader: false, pref: 7 },
-    ];
-    const far = base.map((c, idx) => ({
-      a: c.a, leader: true, pref: 10 + idx,
-      x: x + (c.x - x) * 2.6 + (c.x < x ? -6 : c.x > x ? 6 : 0),
-      y: y + (c.y - y) * 2.6 + (c.y < y ? -6 : c.y > y ? 6 : 0),
-    }));
-    return base.concat(far);
-  };
-  const inFrame = (rc) => rc.x >= 4 && rc.y >= 4 && rc.x + rc.w <= 1896 && rc.y + rc.h <= 1426;
-  const rectMarkerHit = (rc, sx, sy) => markers.some((m) => {
-    if (m.x === sx && m.y === sy) return false;
-    const nx = Math.max(rc.x, Math.min(m.x, rc.x + rc.w));
-    const ny = Math.max(rc.y, Math.min(m.y, rc.y + rc.h));
-    return Math.hypot(m.x - nx, m.y - ny) < m.r;
-  });
-  const rectRouteHit = (rc, sx, sy) => {
-    const cx = rc.x + rc.w / 2, cy = rc.y + rc.h / 2, rad = Math.hypot(rc.w, rc.h) / 2;
-    for (const rl of routeLines) for (let i = 1; i < rl.pts.length; i++) {
-      const [ax, ay] = rl.pts[i - 1], [bx, by] = rl.pts[i];
-      if ((ax === sx && ay === sy) || (bx === sx && by === sy)) continue;
-      if (segDist(cx, cy, ax, ay, bx, by) < ROUTE_BUFFER + rad * 0.45) return true;
-    }
-    return false;
-  };
-  const overlap = (a, b) => a.x < b.x + b.w + PAD && a.x + a.w + PAD > b.x && a.y < b.y + b.h + PAD && a.y + a.h + PAD > b.y;
-
-  const candidatesPerPlace = activePlaces.map((p) => {
-    const rk = atlasLabels.effectiveRank(p);
-    const { x, y } = p.placements.levant;
-    const text = p.names.ru;
-    const startBi = BUCKETS.indexOf(RANK_BUCKET[rk] || 'close');
-    const mr = atlasLabels.markerR(p);
-    const cands = [];
-    for (let bi = startBi; bi < BUCKETS.length; bi++) {
-      const fs2 = BUCKET_FONT[BUCKETS[bi]];
-      const w = Math.max(text.length * fs2 * CHAR_W, 10), h = fs2 + 2;
-      for (const c of anchorsFor(x, y, w, h, mr)) {
-        const rc = { x: c.x, y: c.y, w, h };
-        if (!inFrame(rc) || rectMarkerHit(rc, x, y) || rectRouteHit(rc, x, y)) continue;
-        const demoteCost = (bi - startBi) * (rk <= 2 ? 1000 : 40);
-        // Soft preference to keep inland Levant labels east of open water when an east slot is free
-        const seaDriftPenalty = (x >= 560 && y >= 500 && y <= 900 && rc.x < 570) ? 30 : 0;
-        const cost = demoteCost + seaDriftPenalty + (c.leader ? 15 : 0) + c.pref * 0.2;
-        cands.push({
-          id: p.id, text, px: x, py: y, x: rc.x, y: rc.y + h - 2, rc,
-          anchor: c.a, zbucket: BUCKETS[bi], rank: rk, font: fs2, cost,
-          leader: c.leader ? { fromX: x, fromY: y, toX: c.x < x ? rc.x + rc.w : rc.x, toY: rc.y + h / 2 } : null,
-        });
-      }
-    }
-    if (rk >= 3) cands.push({ id: p.id, hidden: true, cost: 220 });
-    return { id: p.id, rank: rk, cands };
-  });
-
-  let seed = 20261210;
-  const rand = () => {
-    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-  const greedyMap = new Map(greedyPayload.labels.map((l) => [l.id, l]));
-  const state = candidatesPerPlace.map((item) => {
-    const gl = greedyMap.get(item.id);
-    if (!gl) return item.cands.length - 1;
-    const idx = item.cands.findIndex((c) => !c.hidden && c.zbucket === gl.zbucket && Math.abs(c.x - gl.x) < 1e-3 && !!c.leader === !!gl.leader);
-    return idx >= 0 ? idx : 0;
-  });
-  const totalCost = (st) => {
-    let c = 0, overlaps = 0;
-    for (let i = 0; i < st.length; i++) {
-      const ci = candidatesPerPlace[i].cands[st[i]];
-      c += ci.cost;
-      if (ci.hidden) continue;
-      for (let j = i + 1; j < st.length; j++) {
-        const cj = candidatesPerPlace[j].cands[st[j]];
-        if (!cj.hidden && overlap(ci.rc, cj.rc)) overlaps++;
-      }
-    }
-    return c + overlaps * 5000;
-  };
-  let curCost = totalCost(state), bestState = state.slice(), bestCost = curCost;
-  for (let iter = 0; iter < 12000; iter++) {
-    const temp = 60 * Math.pow(0.005, iter / 12000);
-    const i = Math.floor(rand() * state.length);
-    const nC = candidatesPerPlace[i].cands.length;
-    if (nC <= 1) continue;
-    const oldIdx = state[i], newIdx = Math.floor(rand() * nC);
-    if (newIdx === oldIdx) continue;
-    state[i] = newIdx;
-    const nextCost = totalCost(state), dE = nextCost - curCost;
-    if (dE <= 0 || rand() < Math.exp(-dE / Math.max(temp, 1e-6))) {
-      curCost = nextCost;
-      if (curCost < bestCost) { bestCost = curCost; bestState = state.slice(); }
-    } else state[i] = oldIdx;
-  }
-  const labels = [];
-  const hidden = [];
-  for (let i = 0; i < bestState.length; i++) {
-    const ci = candidatesPerPlace[i].cands[bestState[i]];
-    if (ci.hidden) hidden.push(ci.id);
-    else labels.push({ id: ci.id, text: ci.text, x: ci.x, y: ci.y, px: ci.px, py: ci.py, anchor: ci.anchor, zbucket: ci.zbucket, rank: ci.rank, font: ci.font, w: ci.rc.w, h: ci.rc.h, leader: ci.leader });
-  }
-  return { labels, hidden };
-}
-
-const saResult = computeSaRankPreserving();
+const saResult = placeAtlasLabelsSA(
+  placesAll.filter((p) => !atlasLabels.classifyPlaceExclusion(p)),
+  routesAll,
+  { excludeIds: ['pihahiroth'], greedySeed: greedyPayload.labels },
+);
 
 // Strip heavy HTML from place dossiers lightly for lab size while keeping real refs/story/arch
 const stripPlace = (p, keepCoords = true) => ({
@@ -321,7 +192,8 @@ const greedyLabelsClean = greedyPayload.labels
     };
   });
 
-const ishodById = Object.fromEntries((ishodRoute.places || []).map((p) => [p.id, p]));
+const ishodEffectivePlaces = resolvedIshod.route?.places || ishodRoute.places || [];
+const ishodById = Object.fromEntries(ishodEffectivePlaces.map((p) => [p.id, p]));
 const mkPtPath = (ids) => ids.map((id, i) => {
   const pl = ishodById[id];
   return pl && Number.isFinite(pl.x) && Number.isFinite(pl.y) ? `${i === 0 ? 'M' : 'L'}${pl.x},${pl.y}` : null;
@@ -333,9 +205,47 @@ const CARTO_PAYLOAD = {
   saLabels: saResult.labels,
   saHidden: saResult.hidden,
   clusters: greedyPayload.clusters,
+  meta: {
+    mapEngineVersion,
+    w13Edition: avraamEdition?.selected || null,
+    w13OwnerDecision: avraamEdition?.ownerDecision || null,
+    w13FilesCount: w13Entries.length,
+    ishodBreakAfter: resolvedIshod.uncertainty?.breakAfter || 'etham',
+    coordinateSpaces: coordinateSpacesRaw?.spaces
+      ? Object.entries(coordinateSpacesRaw.spaces)
+          .filter(([, s]) => s.status === 'active')
+          .map(([id, s]) => ({
+            id,
+            scaleKmPerUnit: s.kmPerUnit ?? null,
+            calibrationStatus: s.scaleStatus || s.status || 'unknown',
+            maps: s.maps || [],
+          }))
+      : [],
+  },
   routes: {
+    avraamW13: w13Route ? {
+      title: `${w13Route.meta?.title || 'Путь Авраама'} · W13`,
+      subtitle: w13Route.meta?.subtitle || 'Бытие 11–25 · ASTRO W13 (H · Графит)',
+      edition: 'W13',
+      stats: w13Route.meta?.stats || {},
+      places: (w13Route.places || []).map((p) => ({
+        ...stripPlace(p, true),
+        role: (p.type === 'ctx' || p.type === 'region') ? 'context' : 'route',
+        photosCount: Array.isArray(p.photos) ? p.photos.length : 0,
+      })),
+      stages: (w13Route.stages || []).map((s, idx) => ({
+        n: s.n || (idx + 1),
+        title: s.title || s.t,
+        age: s.r || s.age || null,
+        km: s.km || null,
+        geometryPending: Boolean(s.geometryPending),
+        paths: (s.paths || []).map((pp) => ({ d: pp.d, c: pp.c || 'gold' })),
+        desc: s.desc || s.d || null,
+      })),
+      stories: (w13Route.stories || []).map((st) => ({ id: st.id, title: st.t || st.title || st.id })),
+    } : null,
     avraam: {
-      title: avraamRoute.meta?.title || 'Путь Авраама',
+      title: `${avraamRoute.meta?.title || 'Путь Авраама'} · LEGACY`,
       subtitle: avraamRoute.meta?.subtitle || 'Ур Халдейский → Харран → Земля Обетованная',
       places: (avraamRoute.places || []).map((p) => stripPlace(p, true)),
       stages: (avraamRoute.stages || []).map((s, idx) => ({
@@ -350,7 +260,7 @@ const CARTO_PAYLOAD = {
     ishod: {
       title: ishodRoute.meta?.title || 'Исход из Египта',
       subtitle: 'Раамсес → Синай → равнины Моава (Пи-Гахироф как коридоры неопределённости)',
-      places: (ishodRoute.places || []).map((p) => {
+      places: ishodEffectivePlaces.map((p) => {
         if (p.id === 'pihahiroth') {
           return {
             id: 'pihahiroth',
@@ -446,15 +356,15 @@ const indexHtml = `<!doctype html>
 <body>
 <div class="wrap">
   <header>
-    <div class="kicker">AuditRepo Prototype Lab · arena-f2bcb980 · Product SHA 43fc2d9af / 850a1ca48</div>
-    <h1>Пространственный Атлас: SVG-first RenderCore + PFLP Convergence</h1>
-    <p class="sub">Лабораторные прототипы и переносимое TS/SVG-ядро (<code>render-core/</code>), собранные напрямую из канонических данных <code>gb-is-my-strength</code> (<code>publishableAdapter.mjs</code>, <code>v2/publishable/*</code>, <code>karty/*</code>) без внешних CDN-зависимостей.</p>
+    <div class="kicker">AuditRepo Prototype Lab · arena-f2bcb980 · GB main@03a4b61 + #2570 (${esc(mapEngineVersion)} / W13)</div>
+    <h1>Пространственный Атлас: SVG-first RenderCore + ASTRO W13 & SA PFLP</h1>
+    <p class="sub">Лабораторные прототипы и переносимое TS/SVG-ядро (<code>render-core/</code>), собранные напрямую из канонических данных <code>gb-is-my-strength</code> (<code>publishableAdapter.mjs</code>, <code>v2/publishable/*</code>, <code>karty/*</code>, <code>docs/atlas/avraam-edition.json</code>, <code>data/atlas/coordinate-spaces.json</code>) без внешних CDN-зависимостей.</p>
   </header>
 
   <main class="grid">
     <section class="card">
       <h2>1. Атлас родословий (SVG-First RenderCore)</h2>
-      <p>Единый <code>&lt;svg&gt;</code> сценограф на переносимом TS-ядре <code>render-core/</code>: <b>REF04</b> (золотой хребет + прогрессивные веера), <b>REF06</b> (радиальные 12 колен с раздельной доказательностью отца и матери), <b>REF09</b> (семья Авраама, все 12 сыновей кликабельны), TimeNet <b>Мф 1 / Лк 3</b> и <b>L2 Двойное дерево</b> без усечения.</p>
+      <p>Единый <code>&lt;svg&gt;</code> сценограф на переносимом TS-ядре <code>render-core/</code>: <b>REF04</b> (золотой хребет + честные раскрываемые веера без декоративных превью-точек), <b>REF06</b> (радиальные 12 колен с раздельной доказательностью отца и матери), <b>REF09</b> (семья Авраама, все 12 сыновей кликабельны), TimeNet <b>Мф 1 / Лк 3</b> и <b>L2 Двойное дерево</b> без усечения.</p>
       <div class="metrics">
         <div class="metric"><b>${GENEALOGY_COUNTS.pubPersons} / ${GENEALOGY_COUNTS.pubRelations}</b><span>персон / связей (publishable)</span></div>
         <div class="metric"><b>${GENEALOGY_COUNTS.mtOccurrences} / ${GENEALOGY_COUNTS.lkOccurrences}</b><span>шагов Мф 1 / Лк 3</span></div>
@@ -463,8 +373,8 @@ const indexHtml = `<!doctype html>
     </section>
 
     <section class="card">
-      <h2>2. Библейские карты (Parchment + SA PFLP)</h2>
-      <p>Музейный пергаментный рендер поверх <code>base-geo.svg</code> (1900×1430), живой переключатель <b>Greedy vs Simulated Annealing PFLP</b>, маршруты Авраама, Исхода и 12 колен (<code>Shvatim</code>), 3 коридора Пи-Гахирофа и режим векторной PDF-печати (<code>.paper-fx</code>).</p>
+      <h2>2. Библейские карты (ASTRO W13 + SA PFLP)</h2>
+      <p>Живое сравнение нового пакета <b>ASTRO W13</b> (<code>${w13Route ? `${w13Route.places?.length || 22} мест · ${w13Route.meta?.stats?.photos || 38} фото · geometryPending` : 'не найден'}</code>) и <code>LEGACY</code> поверх <code>base-geo.svg</code> (1900×1430), <b>Greedy vs SA PFLP</b>, <code>resolveEffectiveRoute</code> на Исходе (<code>breakAfter: ${esc(resolvedIshod.uncertainty?.breakAfter || 'etham')}</code>), 13 уделов колен (<code>Shvatim</code>) и режим векторного PDF (<code>.paper-fx</code>).</p>
       <div class="metrics">
         <div class="metric"><b>${corridorGreedyCount} → ${saResult.labels.length}</b><span>corridor-filtered в Lab (+${saResult.labels.length - corridorGreedyCount}; raw: ${greedyPayload.report.placed}→${saResult.labels.length + 1})</span></div>
         <div class="metric"><b>${greedyPayload.report.hiddenAtStatic.length} → ${saResult.hidden.length}</b><span>скрыто до зума (−40%)</span></div>
@@ -982,7 +892,8 @@ const cartoHtml = `<!doctype html>
       <h1 id="map-title">Путь Авраама</h1>
     </div>
     <div class="controls">
-      <button class="btn active" data-route="avraam" type="button">Авраам (22 места)</button>
+      <button class="btn active" data-route="avraam" type="button">Авраам LEGACY (SA PFLP)</button>
+      ${w13Route ? '<button class="btn" data-route="avraamW13" type="button">Авраам W13 (ASTRO · 22 места)</button>' : ''}
       <button class="btn" data-route="ishod" type="button">Исход (коридоры Пи-Гахирофа)</button>
       <button class="btn" data-route="shvatim" type="button">Уделы колен (13)</button>
       <button class="btn" id="pflp-btn" type="button" aria-pressed="true">PFLP: SA Rank-Preserving (${saResult.labels.length})</button>
@@ -1056,9 +967,11 @@ const cartoHtml = `<!doctype html>
 </div>
 
 <script>
+${RENDER_CORE_BUNDLE}
 const CARTO = ${JSON.stringify(CARTO_PAYLOAD)};
 (function(){
   const svg = document.getElementById('map-svg');
+  const DEFAULT_CARTO_SPACE = { id: 'levant', W0: 1900, H0: 1430, pad: { x: 0, y: 0 }, zoom: { minW: 72, maxW: 2600 }, kmPerUnit: 0.92, scaleStatus: 'approximate' };
   const regionsLayer = document.getElementById('regions-layer');
   const routeLayer = document.getElementById('route-layer');
   const corridorLayer = document.getElementById('corridor-layer');
@@ -1163,12 +1076,15 @@ const CARTO = ${JSON.stringify(CARTO_PAYLOAD)};
     }).join('');
 
     // 4. Route markers (STRICT finite-point guard: non-point Pihahiroth never gets a point!)
-    markersLayer.innerHTML = (activeRouteKey === 'shvatim' ? [] : route.places).filter(p => Number.isFinite(p.x) && Number.isFinite(p.y)).map(p => \`
-      <g class="place-marker" data-place-id="\${escHtml(p.id)}" transform="translate(\${p.x},\${p.y})" style="cursor:pointer" tabindex="0" role="button" aria-label="\${escHtml(p.name)}">
-        <circle r="7.5" fill="#fffaf0" stroke="#8b421f" stroke-width="2.4"/>
-        <circle r="2.8" fill="#8b421f"/>
-      </g>
-    \`).join('');
+    markersLayer.innerHTML = (activeRouteKey === 'shvatim' ? [] : route.places).filter(p => Number.isFinite(p.x) && Number.isFinite(p.y)).map(p => {
+      const isCtx = p.role === 'context';
+      const strokeCol = isCtx ? '#2a6f7f' : '#8b421f';
+      return \`
+      <g class="place-marker" data-place-id="\${escHtml(p.id)}" data-role="\${escHtml(p.role || 'route')}" transform="translate(\${p.x},\${p.y})" style="cursor:pointer" tabindex="0" role="button" aria-label="\${escHtml(p.name)}">
+        <circle r="\${isCtx ? 6.5 : 7.5}" fill="#fffaf0" stroke="\${strokeCol}" stroke-width="2.4"/>
+        <circle r="2.8" fill="\${strokeCol}"/>
+      </g>\`;
+    }).join('');
     markersLayer.querySelectorAll('.place-marker').forEach(el => {
       const act = () => openDossier(route.places.find(p => p.id === el.dataset.placeId));
       el.addEventListener('click', act);
@@ -1179,7 +1095,7 @@ const CARTO = ${JSON.stringify(CARTO_PAYLOAD)};
     ribbon.innerHTML = route.stages.map((s, idx) => \`
       <button class="stage-chip" type="button" data-stage-idx="\${idx}">
         <div><b>\${s.n}.</b> \${escHtml(s.title)}</div>
-        <small style="color:var(--soft)">\${escHtml([s.age, s.km].filter(Boolean).join(' · '))}</small>
+        <small style="color:var(--soft)">\${escHtml([s.age, s.km, s.geometryPending ? 'geometryPending' : ''].filter(Boolean).join(' · '))}</small>
       </button>
     \`).join('');
     ribbon.querySelectorAll('.stage-chip').forEach(btn => {
@@ -1194,20 +1110,23 @@ const CARTO = ${JSON.stringify(CARTO_PAYLOAD)};
           return;
         }
         const st = route.stages[stIdx];
-        const dStr = st?.paths?.[0]?.d;
-        const m = dStr?.match(/M\\s*([\\d.]+)[,\\s]+([\\d.]+)/);
-        if (m) {
-          const cx = Number(m[1]), cy = Number(m[2]);
-          vb = [cx - 450, cy - 340, 900, 680];
-          applyVb();
-        }
+        const rect = svg.getBoundingClientRect();
+        const aspect = rect.width > 0 && rect.height > 0 ? rect.width / rect.height : 1900 / 1430;
+        const fallbackVb = activeRouteKey === 'ishod' ? [120, 620, 960, 720] : [0, 0, 1900, 1430];
+        vb = RenderCore.computeStageFocusViewBox(st || {}, fallbackVb, DEFAULT_CARTO_SPACE, aspect);
+        applyVb();
       });
     });
 
+    const csSummary = (CARTO.meta?.coordinateSpaces || []).map(cs => \`\${cs.id}: \${cs.scaleKmPerUnit ?? 'null'} (\${cs.calibrationStatus})\`).join(' · ');
     hudStats.innerHTML = activeRouteKey === 'shvatim'
       ? \`<div><b>Уделы колен (REF06 ↔ Shvatim):</b> 13 территориальных полигонов (Манассия З/В) · Нажмите на удел для досье</div>\`
-      : \`<div><b>PFLP (\${useSa ? 'SA Rank-Preserving' : 'Greedy'}):</b> \${activeLabels.length} подписей на карте · <b>\${hiddenLabels.length}</b> скрыто (corridor: 48→54; raw PFLP: 49→55)</div>
-      \${activeRouteKey === 'ishod' ? '<div style="color:var(--gold);margin-top:3px">Пи-Гахироф: 3 коридора неопределённости (0 точечных пинов)</div>' : ''}\`;
+      : activeRouteKey === 'avraamW13'
+        ? \`<div><b>ASTRO W13 (\${escHtml(CARTO.meta?.w13Edition || 'W13')}):</b> \${route.places.length} мест (19 route + 3 context) · \${route.stats?.photos || 38} фото · 5 сюжетов · 8 стилей A–H · <code>geometryPending</code></div>
+           <div style="color:var(--soft);margin-top:3px">MapEngine \${escHtml(CARTO.meta?.mapEngineVersion || 'v0.61.0')} · <code>ane-core-study</code>: uncalibrated · Рельеф: Mapzen/USGS/NOAA WebP</div>\`
+        : \`<div><b>PFLP (\${useSa ? 'SA Rank-Preserving' : 'Greedy'}):</b> \${activeLabels.length} подписей на карте · <b>\${hiddenLabels.length}</b> скрыто (corridor: 48→54; raw PFLP: 49→55)</div>
+           <div style="color:var(--soft);margin-top:3px">MapEngine \${escHtml(CARTO.meta?.mapEngineVersion || 'v0.61.0')} · \${escHtml(csSummary || 'levant: 0.92')}</div>
+           \${activeRouteKey === 'ishod' ? \`<div style="color:var(--gold);margin-top:3px">Пи-Гахироф: 3 коридора неопределённости (0 точечных пинов · breakAfter: \${escHtml(CARTO.meta?.ishodBreakAfter || 'etham')})</div>\` : ''}\`;
   }
 
   document.querySelectorAll('[data-route]').forEach(btn => btn.addEventListener('click', () => {

@@ -27,3 +27,37 @@ export {
   renderSceneBodyMarkup,
   renderFullSvgDocument,
 } from './svgRenderer.ts';
+export {
+  placeAtlasLabelsSA,
+  verifyLabelNoOverlap,
+  filterLabelsForZoomWidth,
+} from './cartoPflp.ts';
+export type {
+  ZoomBucket,
+  CartoPlaceInput,
+  CartoRouteInput,
+  GreedyLabelSeed,
+  PlacedCartoLabel,
+  SaPflpOptions,
+  SaPflpResult,
+} from './cartoPflp.ts';
+export {
+  extractSvgPathBounds,
+  clampCartoViewBox,
+  resizePreservingCenter,
+  evaluateStageFocusViewBox,
+  computeStageFocusViewBox,
+  formatPhysicalDistance,
+} from './cartoCamera.ts';
+export type {
+  CoordinateSpaceSpec,
+  ViewBoxTuple,
+  BoundsTuple,
+  SvgPathBoundsResult,
+  StageFocusEvaluation,
+} from './cartoCamera.ts';
+export {
+  computeGenealogyCameraTarget,
+  rankSceneNodesByEvidence,
+} from './genealogyCamera.ts';
+export type { CameraTargetMode, CameraTargetResult, RankedSceneNode, SceneRankTier } from './genealogyCamera.ts';

@@ -1,0 +1,202 @@
+{
+  "auditedAt": "2026-12-17",
+  "verificationMode": "local-source-harness",
+  "harnessTransformations": [
+    "Stripped Astro frontmatter from AvraamMap.astro",
+    "Removed <MapRuntimeFallback/> component markup",
+    "Substituted {w13PhotoCount} placeholder with 38",
+    "Injected inline HTML/CSS shell and hardcoded ane-core-study coordinate-space script",
+    "Served public/ assets over loopback HTTP (127.0.0.1); not a production Astro build or live host probe"
+  ],
+  "checkedProductSha": "e86fac109c7d6888d60c0e4c47925e387daf42ca",
+  "gitWorktreeClean": true,
+  "browserVersion": "153.0.8010.0",
+  "avraamEdition": {
+    "selected": "W13",
+    "ownerDecision": "2026-12-12",
+    "legacyCommit": "d68ceb4afc6e2a8d88049b0953e0c0b4c895e049",
+    "w13RouteFile": "route-1d0708dfd4909c48.json",
+    "w13EngineFile": "66c6ad36a9d15d33-map-engine.js",
+    "integrityEntryCount": 33
+  },
+  "assetDigests": {
+    "w13IntegrityJsonSha256": "11e6ef3d11f73b762a741f97660c64a5d514530776bbdcbe41c505204b0eebd1",
+    "w13RouteJsonSha256": "1d0708dfd4909c484d614896eaa6af0e335319ebafcc3edf3362190b6903c18e",
+    "w13MapEngineJsSha256": "66c6ad36a9d15d338217880b73a085e981f66bc50d88b9984a6b795b90eb7024",
+    "w13BaseSvgSha256": "b072eb98a71062987a87408f8f9c89df438ef1772552d813ff4523050e974517",
+    "w13CssSha256": "fea1400ffb66182070a89bf19996a7c05f7418bc08ac5ca0dad5efa6f096e8d1",
+    "commonsPhotoRegistrySha256": "069245ffcd84581f5bb3fecb2c27d60ec54ee443d5b1a1ef701229ac1d4761fe"
+  },
+  "photoProvenanceBoundary": {
+    "w13TotalPhotos": 38,
+    "w13CommonsPhotos": 36,
+    "w13ExternalPhotos": 2,
+    "pinnedRegistrySize": 94,
+    "exactPinnedRegistryMatches": 0,
+    "note": "Coverage gap in legacy-enumerated data/atlas/commons-photo-registry.json; not an assertion of missing or unlicensed files."
+  },
+  "mapEngineVersion": "0.61.0",
+  "w13LocalHarnessRuntime": {
+    "desktop": {
+      "edition": "W13",
+      "mapState": "ready",
+      "marks": 771,
+      "visibleTextCount": 25,
+      "labelOverlaps": [],
+      "ruler": "200 км",
+      "artworkOptions": [
+        "A · Рельеф",
+        "B · Атлас",
+        "C · Гравюра",
+        "D · Лазурь",
+        "E · Медь",
+        "F · Кедр",
+        "G · Ночь",
+        "H · Графит"
+      ],
+      "selectedArt": "H · Графит",
+      "hasReliefImage": true
+    },
+    "compareVisible": true,
+    "collection": {
+      "open": true,
+      "cards": 19,
+      "title": "Музей на карте"
+    },
+    "crossOpen": true,
+    "mobile": {
+      "overflowX": false,
+      "ruler": "500 км",
+      "navHeight": 102,
+      "clippedChips": [
+        "Война царей",
+        "Акеда"
+      ]
+    },
+    "landscape": {
+      "overflowX": false,
+      "stageH": 317
+    },
+    "pdf": {
+      "bytes": 166126,
+      "pages": 5,
+      "images": 9
+    }
+  },
+  "sheetSummaryDenominator": {
+    "totalMaps": 11,
+    "nonAvraamTotalMaps": 10,
+    "nonAvraamZeroStagePathMaps": 10,
+    "zeroStagePathMapsOverall": 10
+  },
+  "sheetAndRouteSummary": [
+    {
+      "slug": "avraam",
+      "metaStatus": null,
+      "family": "levant",
+      "stagePathCount": 15,
+      "svgBytes": 45975,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "ishod",
+      "metaStatus": null,
+      "family": "levant",
+      "stagePathCount": 0,
+      "svgBytes": 30249,
+      "uncertaintyCorridors": 6,
+      "breakAfter": "etham"
+    },
+    {
+      "slug": "shvatim",
+      "metaStatus": null,
+      "family": "levant",
+      "stagePathCount": 0,
+      "svgBytes": 28052,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "nachalo",
+      "metaStatus": null,
+      "family": "urheimat",
+      "stagePathCount": 0,
+      "svgBytes": 28578,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "yeshua",
+      "metaStatus": null,
+      "family": "levant",
+      "stagePathCount": 0,
+      "svgBytes": 25177,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "pavel",
+      "metaStatus": null,
+      "family": "mediterranean",
+      "stagePathCount": 0,
+      "svgBytes": 27479,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "early-church",
+      "metaStatus": null,
+      "family": "levant",
+      "stagePathCount": 0,
+      "svgBytes": 25486,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "maccabim",
+      "metaStatus": null,
+      "family": "levant",
+      "stagePathCount": 0,
+      "svgBytes": 27868,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "melachim",
+      "metaStatus": null,
+      "family": "levant",
+      "stagePathCount": 0,
+      "svgBytes": 28296,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "revelation",
+      "metaStatus": null,
+      "family": "mediterranean",
+      "stagePathCount": 0,
+      "svgBytes": 20565,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    },
+    {
+      "slug": "shoftim",
+      "metaStatus": null,
+      "family": "levant",
+      "stagePathCount": 0,
+      "svgBytes": 27012,
+      "uncertaintyCorridors": 0,
+      "breakAfter": null
+    }
+  ],
+  "naphtaliDrift": {
+    "regionName": "Наффтали",
+    "placeName": "Неффалим"
+  },
+  "errors": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedReq": []
+  }
+}
