@@ -6,6 +6,14 @@ Before starting any lane, inspect current Product `main`, open PRs/branches and 
 
 ## Selected evidence-backed candidates
 
+## 2026-12-22 G09 REF04 polish candidates (optional; from ce1a1eed delta @ eceb7e3)
+
+- **L0 fit band:** navigator fit sits at **64%** (was 62% at `3160388a`); the ADDENDUM-5 art fix-list targeted **65–75%** with detail labels at zoom ≥0.8. Labels already render at 64%, so this is a one-notch fit-default polish, not a defect. Verify against owner screenshots before changing the default.
+- **Slim right rail on L0:** navigator panel narrowed 242 → **218 px** at `eceb7e3`; ADDENDUM-5 asked for a slim rail so the center gets ~70% field. Decide the target width with the owner; do not reintroduce the two-sidebar dominance.
+- **Fan-leaf medallions:** L0 fan-leaf cards (`[data-g09-fan-person]`) remain text-only (rect + 2 texts, e.g. Адам 148×66) while spine persons carry small circle glyphs. Icon medallion on leaves = visual polish only; REF04 gap item, not an interaction defect.
+- **Edge-knob layer hygiene:** tribes scene shows 4×73 px² corner grazes (17×17 «Основание связи» knob over the central Иаков card). Trivial hardening: knob z-priority or 2px inset — tracked inside `SYS-COMPOSED-TREE-ACCEPTANCE`, listed here only as the cheap-fix option.
+- Evidence: `incoming/ce1a1eed/2026-12-10/evidence/g09-delta-eceb7e3-2026-12-17.txt`, `matrix-intake-g09-w13-2026-12-22.md`.
+
 ## 2026-09-30 series/editorial presentation candidates (not current defects)
 
 - **Gill stable URLs versus visible part numbers:** `dzhon-gill-chast-3-nasledie` has a Part IV title, while `dzhon-gill-chast-4-ekzeget` has a Part III title. The source mismatch is real, but changing established permalinks without an owner decision could cause regressions. Verify canonical/redirect/navigation intent before any optional cleanup. **2026-10-22:** `GBS-GILL-PART-NUMBERING-SWAP` возвращён к этому optional пункту (`GILL-SLUG-NUMBERING-LEGACY`): текущий guard явно сохраняет legacy ids/slugs и порядок context, I, II, III (`part4`), IV (`part3`), справочник; exit 0. Перенумеровывать утверждённые заголовки по цифрам slug нельзя считать обязательным исправлением.
