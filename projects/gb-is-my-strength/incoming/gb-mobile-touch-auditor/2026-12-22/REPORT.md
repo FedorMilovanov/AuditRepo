@@ -1,5 +1,15 @@
 # GB — Mobile Touch & Real Device Auditor (2026-12-22)
 
+## Identity
+
+| Field | Value |
+|---|---|
+| project | gb-is-my-strength |
+| source_repo | FedorMilovanov/gb-is-my-strength |
+| agent | Arena Agent — GB Mobile Touch & Real Device Auditor |
+| date | 2026-12-22 |
+| audited_anchor | c0200e456a509fc445cf3243c86ef641698e2123 (Product main, 2026-12-19) |
+
 ## Verdict in one paragraph
 
 On a fresh production-like build of Product `main` `c0200e456a509fc445cf3243c86ef641698e2123` (2026-12-19), the only
