@@ -9,11 +9,11 @@ GB PR queue in light of the MAX GB Reader lane that hit its weekly limit.
 
 | ID | Action | Section |
 |---|---|---|
-| `GBS-GENEALOGY-CLASSIC-FAMILY-STALE-COMPOSITION` | **admitted (new, P3)** | CURRENT DEFECTS 8→10 |
+| `GBS-GENEALOGY-CLASSIC-FAMILY-STALE-COMPOSITION` | **admitted (new, P3)** | CURRENT DEFECTS (this intake +2; combined 9→11) |
 | `GBS-W13-ARTWORK-GLUE-UNBOUND-MAP` | **admitted (new, P3)**; alias `F-W13-1` registered in `MATRIX_ID_ALIASES.json` | CURRENT DEFECTS (above) |
 | `SYS-COMPOSED-TREE-ACCEPTANCE` | **narrowed/updated** with the awaited delta-only A03 recheck; stays open | SYSTEM VERIFICATION LANES |
 
-Arithmetic: direct **8→10**, active **33→35** (checker: `35 active ids, 0 closed rows, 35 open rows`).
+Arithmetic: this intake adds **+2 direct**. On merge with main (which meanwhile admitted `GBS-GILL-READER-SETTINGS-TOUCH-TARGETS-SUBMINIMUM` on 2026-12-16, direct 9 / active 34) the combined result is direct **9→11**, active **34→36** (checker: `36 active ids, 0 closed rows, 36 open rows`).
 
 Dedupe decisions:
 - tribes edge-knob/card corner grazes (4×73 px²) folded into `SYS-COMPOSED-TREE-ACCEPTANCE`

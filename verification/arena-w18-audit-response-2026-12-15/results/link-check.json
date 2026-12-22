@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "2026-12-15-w18-link-check-1",
+  "baseHead": "22f96199116da9c138717f4aa89cf0d6b31aaf22",
+  "changedFileCount": 60,
+  "markdownFileCount": 10,
+  "brokenLinks": [],
+  "protectedFilesModified": [],
+  "extraRestoreCommandMarkdown": [],
+  "canonicalRestoreCommandPresent": true,
+  "w18MasterNavigationPresent": true,
+  "readmeW18LinkPresent": true,
+  "readmeAdditiveOnly": true,
+  "agentNameInReport": true,
+  "findingsMapOk": true,
+  "historicalWaveJsonReceiptsUntouched": true,
+  "immutableManifestsAndPatchesUntouched": true,
+  "rootLayoutOk": true,
+  "ok": true
+}

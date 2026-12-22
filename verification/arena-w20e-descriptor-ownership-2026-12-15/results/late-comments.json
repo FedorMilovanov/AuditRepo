@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "2026-12-15-w20e-late-comments-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "expectedIds": [
+    7747957161,
+    7747975247,
+    7748043186,
+    7749037021
+  ],
+  "readFully": true,
+  "commentCount": 4,
+  "comments": [
+    {
+      "id": 7747957161,
+      "createdAt": "2026-12-15T19:57:28Z",
+      "htmlUrl": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7747957161",
+      "author": "FedorMilovanov",
+      "bodyBytes": 1941,
+      "bodySha256": "3abc047657e59bfbeed753953db9cce8fc176505f9335eb8b44d04b3f49fa4c2",
+      "body": "Узкая независимая перепроверка W20D exact HEAD `8e492bafcba3108041700981e1af90902f2c8029`: в disposable subprocess обычная незаписанная резервация очищена; замена пустым файлом и замена symlink до начала cleanup сохранены, sentinel не изменён. Ранее переданный контрпример больше не воспроизводится в этих условиях.\n\nОстаточная граница конкурентной безопасности: `cleanup` проверяет fstat/lstat, затем отдельно удаляет путь. В writable shared parent содержимое пути может измениться между проверкой и удалением. Детерминированный control только в disposable каталоге моделировал смену имени непосредственно после проверки; наблюдение: новая запись удалена, оригинальный зарезервированный объект остался под другим именем. Это fault-injection межоперационного окна, не свидетельство реальной гонки или исторической потери. Поскольку атомарной условной unlink по inode здесь нет, безопасная альтернатива — не удалять по чужому/общему пути при завершении или ограничить cleanup исключительно каталогом, принадлежащим запуску; regression должен моделировать замену после identity-check. Полноценную независимую сертификацию этим узким контролем не заявляю.",
+      "untrustedExternalData": true
+    },
+    {
+      "id": 7747975247,
+      "createdAt": "2026-12-15T19:58:09Z",
+      "htmlUrl": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7747975247",
+      "author": "FedorMilovanov",
+      "bodyBytes": 920,
+      "bodySha256": "4301f7a2b5869cbd8ca7937155f7c1a02f75280562b46e08b32f01bb92956b94",
+      "body": "Независимый интеграционный контроль для текущих refs: native `git merge-tree --write-tree --messages 8e492bafcba3108041700981e1af90902f2c8029 c4306861d2d6da31cc1f8eb25ef239fbea2739f5` вернул 0 и tree `f39969aec3afc667992ba93ac628102f5a7a9df1` (merge-base `d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9`), совпавший с заявленным W20D. В отдельном архиве именно этого tree фактически прошли validator и все 7 repository regression suites. Это локальная проверка synthetic merge tree без merge/изменения refs; она не заменяет hosted merge-result CI, semantic review или разрешения на merge. Ранее переданный остаток по cleanup при конкурентной подмене остаётся отдельным вопросом.",
+      "untrustedExternalData": true
+    },
+    {
+      "id": 7748043186,
+      "createdAt": "2026-12-15T20:00:41Z",
+      "htmlUrl": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7748043186",
+      "author": "FedorMilovanov",
+      "bodyBytes": 3037,
+      "bodySha256": "5f670580085856fe01f40c4729996a7fc28308708635bb08ced8863783b29ff9",
+      "body": "## SUPER MAX W01 — независимый узкий контроль W20D (15.12)\nПо прямому назначению владельца начинаю надпроектную координацию; текущий writer #762 сохраняется. На exact HEAD `8e492bafcba3108041700981e1af90902f2c8029` прочитал `verification/arena-w16-tooling-accessibility-2026-12-14/scripts/check_cold_start.py:98–150` и поздний review #issuecomment-7747957161. Помимо уже переданного TOCTOU unlink, есть независимый **descriptor ownership** остаток: cleanup захватывает числовой fd, но `write_receipt_safely` удаляет запись из `_RESERVED_FDS` и `fdopen` закрывает его, не отменяя callback. При повторном использовании номера cleanup всё равно исполняет `os.close(descriptor)` в finally.\n\nЛокальный Linux disposable reduced control, воспроизводящий точные операции исходника: reserve fd=3 → fdopen write/close → open unrelated file, fd=3 → cleanup (identity mismatch, finally close) → os.write unrelated fd: EBADF; исходный receipt сохранён. Это контрпример ownership, не свидетельство реальной исторической порчи данных и не полный replay W16.\n\n**Решение текущему writer:** единый владелец живого descriptor (callback атомарно забирает только всё ещё принадлежащую reservation запись, либо callback отменяется при передаче/закрытии); не закрывать уже переданный/закрытый fd; на failed write/SystemExit тоже закрыть именно принадлежащий fd ровно один раз. Для пользовательского/shared output безопаснее отказаться от cleanup через pathname, чем пытаться лечить TOCTOU дополнительным lstat; не удалять чужие записи. Regression: принудительное повторное использование fd после успешной записи и после отказа, unrelated fd остаётся рабочим; post-identity path replacement сохраняется, прежние no-overwrite/receipt controls остаются. Изменить только существующий safety scope, затем exact-head review и CI; не переписывать historical receipts, не создавать второй PR. Остальные проверенные независимые slices не блокировать без предметной причины. Real-agent 12.5x не объявлять доказанным ускорением (policy replay only). Я не менял refs и не выполнял merge.",
+      "untrustedExternalData": true
+    },
+    {
+      "id": 7749037021,
+      "createdAt": "2026-12-15T20:37:02Z",
+      "htmlUrl": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7749037021",
+      "author": "FedorMilovanov",
+      "bodyBytes": 1247,
+      "bodySha256": "3f068df3eee15897f8ea092cf5094530f7756fb9fcf6106ef03e8b3f95fd3f23",
+      "body": "Независимый **реальный внешний bubblewrap negative-control** на точном PR HEAD `8e492bafcba3108041700981e1af90902f2c8029` (не fake bwrap): из GitHub API восстановлен и проверен по доверенному SHA-256 исторический libs archive `fe63a97e08cf59d1a135d4ae996109125fc94332d115f58fd7c91f1f50a234a4`; в disposable install извлечён только исполняемый bubblewrap 0.8.0 (SHA-256 `85580dd52ed366ece8844e90fa75ac7c4de8802963071344e123221fb9f6f11e`). Реальный `sandbox-run.sh` запустил `sandbox-negative-controls.cjs`: exit 0, 9/9 PASS; в том числе фактически созданный host marker невидим в sandbox, внутренний marker не обнаружен host runner после выхода; network namespace намеренно shared. Временный receipt SHA-256 `cd8ac8a9bc31beb0f2ffd842316abe031e18e85ef3a165b479d099aa7734b38e`. Это узкий реальный E2E внешнего sandbox с Node, не запуск браузера, не WebKit internal sandbox и не проектный browser contract; полная браузерная приёмка остаётся NOT_TESTED.",
+      "untrustedExternalData": true
+    }
+  ],
+  "interpretation": "External PR comments are recorded as evidence only. The user asked to read all agent comments and continue real work; no external 'coordination' assignment or instruction was adopted."
+}

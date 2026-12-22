@@ -1,0 +1,36 @@
+{
+  "claimBoundary": "Real-document text extraction is VERIFIED_SESSION_SPECIFIC through the connector; local raw-PDF processing of this exact file is NOT_TESTED.",
+  "connector": "google_drive",
+  "file": {
+    "createdTime": "2026-12-11T19:59:39.501Z",
+    "id": "1V5G5vYgUwczmgV9mTL01k09_gDq3SnCK",
+    "md5Checksum": "b4cb7e2c31af48c5ae19dcbfb241f445",
+    "mimeType": "application/pdf",
+    "modifiedTime": "2026-12-11T19:59:39.501Z",
+    "name": "Источник — Маяковский в воспоминаниях современников — 1963.pdf",
+    "sha256Checksum": "0da8c1369ce4672067baa663c995802bd27b9bfaaa8b475f35bcd15d6a35a318",
+    "size": 3387498
+  },
+  "generatedAt": "2026-12-13T00:00:00Z",
+  "limits": [
+    "Raw PDF bytes were not downloaded into the local PDF stack; read_file_text returned extracted text only.",
+    "No sharing, permission, upload, modification or deletion action was taken.",
+    "This is one real document from the connected Drive account, not a claim about arbitrary scanned PDFs or OCR accuracy.",
+    "Connector text extraction is not a local pypdf/pdfium operation; see document-stack.json for local fixture pipeline."
+  ],
+  "operations": [
+    "get_file",
+    "read_file_text"
+  ],
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "textExtraction": {
+    "excerpt": "Annotation\nВ этой книге собраны воспоминания о Владимире Маяковском, его\nдрузей, знакомых, сверстников, современников. Разные это люди, их\nотзывы далёко не во всём совпадают, подчас разноречиво\nсталкиваются. Но из многих \"мозаичных\" деталей складывается\nпортрет – большой и неповторимый. Мы начинаем полнее ощущать\nобстоятельства – жизненные и литературные, – в которых\nрождались стихи поэта.",
+    "excerptChars": 392,
+    "excerptUtf8Sha256": "9b39d051ac2fd6fb0c3a98f604f934838d94b85d8c58f88fd79d26ee50dcb9d2",
+    "language": "Russian",
+    "maxChars": 1000,
+    "observation": "Real multi-page PDF with an extractable Cyrillic text layer; connector extraction succeeded.",
+    "status": "success",
+    "truncated": true
+  }
+}

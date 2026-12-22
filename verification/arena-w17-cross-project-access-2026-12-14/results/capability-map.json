@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "2026-12-14-w17-capability-map-1",
+  "statusVocabulary": [
+    "VERIFIED",
+    "VERIFIED_SESSION_SPECIFIC",
+    "PARTIAL",
+    "BLOCKED",
+    "NOT_TESTED",
+    "UNSAFE"
+  ],
+  "markers": {
+    "applicability": "NOT_REQUIRED",
+    "externalGate": "PENDING",
+    "failedAttempt": "NOT_REPRODUCIBLE"
+  },
+  "generalReadiness": "PARTIAL",
+  "projectAcceptanceScope": "NOT_REQUIRED",
+  "externalGate": "PENDING for independent WebKit point 08",
+  "preservedW13States": {
+    "generalReadiness": "PARTIAL",
+    "webkitPoint05": "PARTIAL",
+    "webkitPoint08": "PENDING",
+    "projectAcceptance": "NOT_REQUIRED"
+  },
+  "capabilityCount": 4,
+  "statusCounts": {
+    "VERIFIED": 0,
+    "VERIFIED_SESSION_SPECIFIC": 2,
+    "PARTIAL": 2,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0,
+    "UNSAFE": 0
+  },
+  "capabilities": [
+    {
+      "id": "project-doc-map-pointers",
+      "capability": "All project DOC_MAP files link back to one central Arena tooling route",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "evidence": "results/doc-map-links.json",
+      "limits": "One minimal pointer per project; no guide copy, no second registry, paused project included for orientation only"
+    },
+    {
+      "id": "cross-project-cold-start",
+      "capability": "A no-history agent starting from one active project DOC_MAP can restore one narrow profile",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "evidence": "results/cross-project-cold-start.json",
+      "limits": "One representative active project and one ocr profile; not all projects, all profiles or project acceptance"
+    },
+    {
+      "id": "remote-delivery-replay",
+      "capability": "W16 delivery PR remains the single canonical integration channel after a W17 commit",
+      "status": "PARTIAL",
+      "evidence": "results/main-integration.json, results/pr-intersections.json",
+      "limits": "Exact-head CI and independent integrator review must be repeated for the new HEAD; no merge performed"
+    },
+    {
+      "id": "general-readiness",
+      "capability": "Whole Arena environment readiness",
+      "status": "PARTIAL",
+      "evidence": "references/CAPABILITY_MATRIX.md",
+      "limits": "Dated session-specific receipts do not establish a platform guarantee"
+    }
+  ]
+}

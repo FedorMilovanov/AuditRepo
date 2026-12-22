@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "2026-12-15-w20-real-agent-submission-1",
+  "agentAlias": "opaque-agent-alias",
+  "arm": "control",
+  "taskVersion": "2026-12-15-w20-real-agent-task-1",
+  "sourceCommitSha": "c47bf95ee1aec8851d2fa76f3a7b10ba31664128",
+  "startedAt": "2026-12-15T00:00:00Z",
+  "finishedAt": "2026-12-15T00:00:00Z",
+  "wallSeconds": 0,
+  "commands": {
+    "value": null,
+    "source": "NOT_TESTED",
+    "status": "NOT_TESTED"
+  },
+  "credits": {
+    "value": null,
+    "unit": null,
+    "source": "NOT_TESTED",
+    "status": "NOT_TESTED"
+  },
+  "unitReceipts": [],
+  "stopReason": "other",
+  "stopReasonDetail": "replace with factual reason",
+  "ownerContinueDuringTurn": false,
+  "evidenceLocation": "PR #762 comment URL or own-lane receipt URL",
+  "notes": "Do not name, confirm or guess model family, version or provider."
+}

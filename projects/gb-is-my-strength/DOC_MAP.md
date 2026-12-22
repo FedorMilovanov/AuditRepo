@@ -94,3 +94,7 @@ Before Product work:
 2. identify the owner/shared files;
 3. do not create a competing SYSTEM lane;
 4. if an active owner already covers the root, attach/sequence the matrix work to that owner instead.
+
+## Arena tooling (W17, 2026-12-14)
+
+For reusable Arena environment instructions, start at [AuditRepo README](../../README.md), then [Environment & Capability Guide](../../references/ARENA_AGENT_MASTER_PROMPT.md) §5.2 and [Capability Matrix](../../references/CAPABILITY_MATRIX.md). Keep project-specific constraints in this file; dated wave reports are evidence and navigation, not a second set of instructions.

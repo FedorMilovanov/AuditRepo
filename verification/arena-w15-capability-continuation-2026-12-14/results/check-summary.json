@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "2026-12-14-w15-check-summary-1",
+  "baseHead": "c9354a4309f0e7368c7305a7f550e6e7b3793d24",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "ok": true,
+  "checks": {
+    "pr_hunk_ownership": true,
+    "patch_apply": true,
+    "clean_replay": true,
+    "package_provenance": true,
+    "drive_evidence": true,
+    "documentation_links": true,
+    "validator_expected_fail": true,
+    "staged_whitespace": true,
+    "no_drive_content_committed": true
+  },
+  "verifyReceipts": "deferred until manifest exists; run verify_receipts.py after build_manifest.py",
+  "validator": {
+    "returnCode": 1,
+    "outputTail": "AUDITREPO VALIDATION: FAIL\n- unexpected root directory: tools/ (внесите в ALLOWED_ROOT_DIRS осознанно или уберите в projects/<proj>/)\n"
+  },
+  "checkLinks": {
+    "returnCode": 0,
+    "outputTail": "sAmongChangedMarkdown\": [],\n  \"canonicalRestoreFile\": \"verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md\",\n  \"canonicalRestoreCommandPresent\": true,\n  \"statusReconciliationPresent\": true,\n  \"noNormativeWorkflowEnumInGuide\": true,\n  \"notReproducibleContextPresent\": true,\n  \"w15MasterNavigationPresent\": true,\n  \"w15ProjectValueRoutingPresent\": true,\n  \"hunkOwnershipOk\": true,\n  \"readmeLinksPreserved\": true,\n  \"agentNameInReport\": true,\n  \"envExportProblems\": [],\n  \"ok\": true\n}\n"
+  },
+  "driveOfflineChecker": {
+    "returnCode": 0,
+    "outputTail": "{\n  \"status\": \"PASS\",\n  \"checks\": {\n    \"connector_enabled\": true,\n    \"status_session_specific\": true,\n    \"three_pdfs\": true,\n    \"stored_markdown_bytes_and_hash\": true,\n    \"connector_extraction_truncated\": true,\n    \"native_pdf_and_docx_parsed\": true,\n    \"no_drive_content_committed\": true,\n    \"limits_recorded\": true\n  }\n}\n"
+  },
+  "gitDiffCheck": {
+    "returnCode": 0,
+    "outputTail": ""
+  },
+  "gitStatusLines": 46,
+  "limits": "Local static and replay checks only; connector calls, remote delivery and PR comments are recorded separately."
+}
