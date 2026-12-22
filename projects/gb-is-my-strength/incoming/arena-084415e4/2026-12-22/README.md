@@ -15,4 +15,4 @@
 
 ## Gates
 
-- `python3 scripts/validate_audit_repo.py` — PASS at delivery commit (see report §6).
+- `python3 scripts/validate_audit_repo.py` — PASS at delivery commit `a1c710d` (matrix integrity 43/43; `check_matrix_coverage.py` OK).
