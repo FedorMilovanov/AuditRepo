@@ -362,7 +362,12 @@ The prior 106-row classification included 59 Luke 3 textual-sequence edges and t
 2. **Niece / granddaughter of Terah:** Rashi identifies Sarah with Haran's daughter (via the Iscah tradition) and explains “daughter of my father” as granddaughter; grandchildren can be called children. Matthew Poole and other interpreters also allow this reading.
 3. **Rhetorical/defensive claim rather than literal kinship:** Ibn Ezra rejects the literal sister identification and argues that Genesis 11 would have identified Sarai as Terah's daughter if that were her actual relationship; he reads Abraham's words as an expedient excuse. Ramban debates the moral defence without independently proving the family edge.
 
-Genesis 11:27–31 names Terah's sons, identifies Milcah as Haran's daughter, and calls Sarai Terah's daughter-in-law; it does not explicitly say Sarai was Haran's daughter or Terah's daughter. The “Sarah = Iscah” identification is itself an interpretive/traditional identification, not an explicit statement in Genesis 11. Therefore the project must retain DISPUTED until its editorial policy explicitly chooses a reading; do not silently make Terah→Sarah a verified biological edge.
+Genesis 11:27–31 names Terah's sons, identifies Milcah as Haran's daughter, mentions Iscah, and calls Sarai Terah's daughter-in-law; it does not explicitly say Sarai was Haran's daughter or Terah's daughter. The “Sarah = Iscah” identification is an interpretive/traditional identification, not an explicit statement in Genesis 11. Jonathan A. Silk's 2008 study surveys the Jubilees, Philo, Didymus, Jerome, Rashi, Ibn Ezra and Ramban readings and documents that the dispute is longstanding, not merely a modern conjecture. Therefore the project must retain DISPUTED until its editorial policy explicitly chooses a reading; do not silently make Terah→Sarah a verified biological edge.
+
+Primary/early witnesses and modern synthesis:
+- [Genesis 20:12 (Hebrew/English)](https://mechon-mamre.org/p/pt/pt0120.htm)
+- [Jubilees 12:9 (Sefaria bilingual text)](https://www.sefaria.org/Book_of_Jubilees.12.1?lang=bi&with=Navigation)
+- [Jonathan A. Silk, “Incestuous Ancestries” (2008), pp. 268–273](https://openphilology.eu/publications-jonathan-silk/articles_2008b_ancestries.pdf#page=16) — surveys the literal reading, Jubilees, Philo, Jerome, Rashi, Ibn Ezra and Ramban.
 
 **Rahab ↔ Salmon — UNVERIFIED as spouse.** Matthew 1:5 states that Salmon fathered Boaz by Rahab. Ruth 4:20–21 gives the Salmon→Boaz line. Neither says that Rahab and Salmon were married. A parentage edge and a spouse edge are not interchangeable.
 
