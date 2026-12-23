@@ -1,0 +1,563 @@
+{
+  "schemaVersion": "2026-12-14-w17-pr-intersections-1",
+  "w17BaseHead": "aff29a17a814e21d60aedceb308f90e5b070cbc2",
+  "repository": "FedorMilovanov/AuditRepo",
+  "openPrCount": 21,
+  "externalOpenPrCount": 20,
+  "excludedPrNumbers": [
+    762
+  ],
+  "w17ChangedFileCount": 29,
+  "w17ChangedFiles": [
+    "PROJECT_REGISTRY.md",
+    "README.md",
+    "projects/auditrepo/DOC_MAP.md",
+    "projects/bible-bot/DOC_MAP.md",
+    "projects/code-audit/DOC_MAP.md",
+    "projects/deep-movie-review/DOC_MAP.md",
+    "projects/gb-is-my-strength/DOC_MAP.md",
+    "projects/milovi-cake/DOC_MAP.md",
+    "projects/milovi-school/DOC_MAP.md",
+    "projects/mp3telegrambot/DOC_MAP.md",
+    "projects/the-legendary-poet/DOC_MAP.md",
+    "projects/video-channel-manager/DOC_MAP.md",
+    "references/ARENA_AGENT_MASTER_PROMPT.md",
+    "verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md",
+    "verification/arena-w17-cross-project-access-2026-12-14/REPORT.md",
+    "verification/arena-w17-cross-project-access-2026-12-14/build_manifest.py",
+    "verification/arena-w17-cross-project-access-2026-12-14/check_links.py",
+    "verification/arena-w17-cross-project-access-2026-12-14/check_pr_intersections.py",
+    "verification/arena-w17-cross-project-access-2026-12-14/results/capability-map.json",
+    "verification/arena-w17-cross-project-access-2026-12-14/results/cross-project-cold-start.json",
+    "verification/arena-w17-cross-project-access-2026-12-14/results/doc-map-links.json",
+    "verification/arena-w17-cross-project-access-2026-12-14/results/link-check.json",
+    "verification/arena-w17-cross-project-access-2026-12-14/run_check_summary.py",
+    "verification/arena-w17-cross-project-access-2026-12-14/scripts/check_cross_project_cold_start.py",
+    "verification/arena-w17-cross-project-access-2026-12-14/scripts/check_doc_map_links.py",
+    "verification/arena-w17-cross-project-access-2026-12-14/scripts/check_main_integration.py",
+    "verification/arena-w17-cross-project-access-2026-12-14/verify_patch.py",
+    "verification/arena-w17-cross-project-access-2026-12-14/verify_receipts.py",
+    "verification/arena-w17-cross-project-access-2026-12-14/w17_common.py"
+  ],
+  "method": "Fetch all external open-PR heads; reconstruct each PR diff locally from exact base/head SHAs limited to W17 paths; parse hunk headers and compare numeric ranges. In a temporary W16-base worktree, apply each intersecting PR patch twice with git apply --3way: first without W17 changes to identify pre-existing conflict regions, then with the W17 patch staged. The same-branch delivery PR #762 is excluded from the comparison.",
+  "ok": true,
+  "pulls": [
+    {
+      "number": 761,
+      "title": "Arena: proportionate Preview guidance without extra infrastructure",
+      "baseSha": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+      "headSha": "e279d2166a0271e450dff65024ae8d2e79774d71",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 759,
+      "title": "GB Atlas · Авраам W15 — выпуск W13, досье и проверка совместимости с MAX ATLAS",
+      "baseSha": "497399850485cb87dfb753c8cec58dc2c4e30dcd",
+      "headSha": "32005e310b2079ff372100c889a41a1e9b750af2",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 758,
+      "title": "docs(arena): introduce PROTOTYPE LOOP ORIGINAL as universal product development mode",
+      "baseSha": "497399850485cb87dfb753c8cec58dc2c4e30dcd",
+      "headSha": "6cf886cde7703e372b35bceb195d17c084a1e48d",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 757,
+      "title": "ce1a1eed: G09 Visual Loop addendum 4 — W453 fix head 63c03fcd re-verification (continuation of merged #748)",
+      "baseSha": "dc496f472b6abaa078c5e81f746da8b65f01e35d",
+      "headSha": "de34b627eb3f77569da967220b169607b4acccfe",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 747,
+      "title": "policy(audit): make matrix reconciliation optional and non-blocking",
+      "baseSha": "67a266629750e47f91b460b22588abec05c5b845",
+      "headSha": "4c97b9c952a139ddf0e5431704f90dbf80114668",
+      "prPatchBytes": 1689,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [
+        "README.md"
+      ],
+      "intersections": [
+        {
+          "file": "README.md",
+          "prHunks": [
+            {
+              "header": "@@ -30,7 +30,7 @@ It may contain more than defects. Verified necessary work includes:",
+              "oldStart": 30,
+              "oldEnd": 36,
+              "newStart": 30,
+              "newEnd": 36
+            },
+            {
+              "header": "@@ -82,7 +82,7 @@ AuditRepo/",
+              "oldStart": 82,
+              "oldEnd": 88,
+              "newStart": 82,
+              "newEnd": 88
+            }
+          ],
+          "w17Hunks": [
+            {
+              "header": "@@ -118,0 +119 @@ Reusable instructions for Arena-based work and sandbox capability setup live in",
+              "start": 119,
+              "end": 119
+            },
+            {
+              "header": "@@ -121,0 +123,2 @@ Reusable instructions for Arena-based work and sandbox capability setup live in",
+              "start": 123,
+              "end": 124
+            }
+          ],
+          "numericRangeOverlap": false
+        }
+      ],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "Applied patch to 'README.md' cleanly.",
+      "baselineConflictRegions": {
+        "README.md": []
+      },
+      "conflictRegions": {
+        "README.md": []
+      },
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 746,
+      "title": "docs(gb): reverify GENEALOGY and MAPS source evidence",
+      "baseSha": "ea9e81591571990ec983c6172a77035d8cc9dde6",
+      "headSha": "d2b38136ac56876b9467ada85961ba45ec55910b",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 745,
+      "title": "research(g09): add reproducible Dagre vs d3-dag comparison",
+      "baseSha": "ea9e81591571990ec983c6172a77035d8cc9dde6",
+      "headSha": "df8279cebd787569ce8a2c8a3c9bc43906c81482",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 744,
+      "title": "docs(research): deliver biblical atlas architecture notes",
+      "baseSha": "67a266629750e47f91b460b22588abec05c5b845",
+      "headSha": "1837bbe3c0eca2883c501c7aafed1309af0bf55e",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 741,
+      "title": "G09 research package: coordinator-claim verification (15/15 MATCH), archive-blocker narrowing, gold candidates (VT API morph, mating-unit layout)",
+      "baseSha": "67a266629750e47f91b460b22588abec05c5b845",
+      "headSha": "6a8cb81400b67cfe3313b38e785e387a2694afcd",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 739,
+      "title": "incoming(arena-8533aa13): GB atlas waves 1–7 — archaeology, chronology reverify, G09 data map, gold, anchored-expansion lab (H1–H7)",
+      "baseSha": "2055b6bcf824547896bff55b2b16b699d9b92793",
+      "headSha": "2b37ef7bfe55cefdd4ccc372d9548e54caaf1347",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 738,
+      "title": "docs(gb): atlas wave 1 — REF04/06/09, July geometry archaeology, W45 landed proof, gold research",
+      "baseSha": "2055b6bcf824547896bff55b2b16b699d9b92793",
+      "headSha": "87036cfd096ab9b25082f074660b8b8e8af524c2",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 737,
+      "title": "docs(gb): REF06/09 data-bridge verification and July L0/L1 geometry classification",
+      "baseSha": "2055b6bcf824547896bff55b2b16b699d9b92793",
+      "headSha": "4044e0d7cee9fc1458ae1dcd8491aacf99eafcb2",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 736,
+      "title": "audit(gb): G09 genealogy atlas — layout model is the root, not the renderer",
+      "baseSha": "ea9e81591571990ec983c6172a77035d8cc9dde6",
+      "headSha": "c62a4f0ee1c37287e6b7d27fcd1e507689903198",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 734,
+      "title": "docs(gb): Spatial Atlas QUALITY FIRST — engine research and reuse plan",
+      "baseSha": "2055b6bcf824547896bff55b2b16b699d9b92793",
+      "headSha": "e1dcb5a049436613a570997362c42b69cef984be",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 613,
+      "title": "audit(gb-is-my-strength): wave 8 intake (slot 8)",
+      "baseSha": "bf26b8fe6a30f54a4badd6e8cf8cb2d8878c6b2d",
+      "headSha": "cc345a85e44f4c2aedfb48743333e5554ac506a9",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 608,
+      "title": "audit(gb-is-my-strength): Факел-8 — источники и поверхности (2026-12-01)",
+      "baseSha": "f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8",
+      "headSha": "b0e09962dada180a2416d974a1cc6cd0844949cd",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 545,
+      "title": "prototype(gb): Premium 3D Library V5 — source, cabinet, levels, real-browser evidence",
+      "baseSha": "ae3669bf7a9b87af06e999c0bb3ef5009c400d43",
+      "headSha": "bcd6d6277a2a4893e1a5e9b971b692d4ff3685e4",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 544,
+      "title": "docs(audit): distinguish development department from audit work queue",
+      "baseSha": "e6ca4eadfaf993fae54ab7c48c8297f2e7b4193a",
+      "headSha": "603dd7b7dcd5182a66a0f4cb3522aa2cc7be8e87",
+      "prPatchBytes": 4814,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [
+        "README.md",
+        "projects/gb-is-my-strength/DOC_MAP.md"
+      ],
+      "intersections": [
+        {
+          "file": "README.md",
+          "prHunks": [
+            {
+              "header": "@@ -94,6 +94,10 @@ AuditRepo also should not create a control-plane transaction larger than the pro",
+              "oldStart": 94,
+              "oldEnd": 99,
+              "newStart": 94,
+              "newEnd": 103
+            }
+          ],
+          "w17Hunks": [
+            {
+              "header": "@@ -118,0 +119 @@ Reusable instructions for Arena-based work and sandbox capability setup live in",
+              "start": 119,
+              "end": 119
+            },
+            {
+              "header": "@@ -121,0 +123,2 @@ Reusable instructions for Arena-based work and sandbox capability setup live in",
+              "start": 123,
+              "end": 124
+            }
+          ],
+          "numericRangeOverlap": false
+        },
+        {
+          "file": "projects/gb-is-my-strength/DOC_MAP.md",
+          "prHunks": [
+            {
+              "header": "@@ -31,10 +31,15 @@ collect evidence",
+              "oldStart": 31,
+              "oldEnd": 40,
+              "newStart": 31,
+              "newEnd": 45
+            }
+          ],
+          "w17Hunks": [
+            {
+              "header": "@@ -96,0 +97,4 @@ Before Product work:",
+              "start": 97,
+              "end": 100
+            }
+          ],
+          "numericRangeOverlap": false
+        }
+      ],
+      "baselineThreeWayApplyRc": 1,
+      "threeWayApplyRc": 1,
+      "threeWayApplyErrorTail": "Applied patch to 'README.md' with conflicts.\nApplied patch to 'projects/gb-is-my-strength/DOC_MAP.md' cleanly.\nU README.md",
+      "baselineConflictRegions": {
+        "README.md": [
+          {
+            "start": 97,
+            "end": 128
+          }
+        ],
+        "projects/gb-is-my-strength/DOC_MAP.md": []
+      },
+      "conflictRegions": {
+        "README.md": [
+          {
+            "start": 97,
+            "end": 131
+          }
+        ],
+        "projects/gb-is-my-strength/DOC_MAP.md": []
+      },
+      "preExistingConflictRegionOverlap": [
+        {
+          "file": "README.md",
+          "w17Hunk": {
+            "header": "@@ -118,0 +119 @@ Reusable instructions for Arena-based work and sandbox capability setup live in",
+            "start": 119,
+            "end": 119
+          },
+          "conflictRegion": {
+            "start": 97,
+            "end": 131
+          },
+          "baselineConflictRegion": {
+            "start": 97,
+            "end": 128
+          }
+        },
+        {
+          "file": "README.md",
+          "w17Hunk": {
+            "header": "@@ -121,0 +123,2 @@ Reusable instructions for Arena-based work and sandbox capability setup live in",
+            "start": 123,
+            "end": 124
+          },
+          "conflictRegion": {
+            "start": 97,
+            "end": 131
+          },
+          "baselineConflictRegion": {
+            "start": 97,
+            "end": 128
+          }
+        }
+      ],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 543,
+      "title": "prototype(horeb): Moses from Nile to Horeb + 42-dossier archive (Draft)",
+      "baseSha": "794015c2a353705f0b2abd36bc41b16416c0b419",
+      "headSha": "7f7f684334a1fe6e2a7f27e126105c74c2ea1291",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    },
+    {
+      "number": 538,
+      "title": "prototype(gb): preserve Arena Names of God A/B original workspaces",
+      "baseSha": "cb20f87c38e79ca1d21e33cfef50013a6d87500a",
+      "headSha": "78f3c256b30a293e20bb3f582a25a7931d057254",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictRegions": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w17SpecificConflictRegions": [],
+      "conflictWithinW17Hunks": false
+    }
+  ]
+}

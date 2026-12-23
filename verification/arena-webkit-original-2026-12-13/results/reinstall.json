@@ -1,0 +1,44 @@
+{
+  "startedAt": "2026-12-13T20:03:16Z",
+  "finishedAt": "2026-12-13T20:03:48Z",
+  "durationSeconds": 31.803,
+  "installBytes": 783322733,
+  "installMiB": 747.0,
+  "target": "/home/user/arena-webkit-clean3",
+  "material": "/home/user/arena-webkit-material-github",
+  "materialSource": "api.github.com raw Contents API; immutable blobs in branch history; no new Actions run",
+  "commands": [
+    "python3 fetch-material-from-github.py --out <material>",
+    "./reinstall.sh --material <material> --target <fresh separate install dir>"
+  ],
+  "versions": {
+    "playwright": "1.65.2",
+    "webkitRevision": 2388,
+    "browserVersion": "27.2",
+    "glibc": "2.36",
+    "os": "Debian 12 x86_64"
+  },
+  "checksums": {
+    "webkit-debian-12.zip": "b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba",
+    "webkit-debian12-libs.tar.gz": "fe63a97e08cf59d1a135d4ae996109125fc94332d115f58fd7c91f1f50a234a4"
+  },
+  "acceptanceOk": true,
+  "acceptanceParts": 10,
+  "interactionOk": true,
+  "interactionChecks": 13,
+  "dependencyAuditOk": true,
+  "declaredSonamesAfterPrune": 574,
+  "bundleElfFiles": 875,
+  "browserElfFiles": 25,
+  "limits": [
+    "Headless WPE/software-Mesa only; no GPU, headful, physical-device or mobile-Safari claim.",
+    "WebKit internal OS process sandbox NOT available in this build; external bwrap wrapper is separate.",
+    "Network namespace shared in external bwrap mode for localhost fixtures.",
+    "Runtime bundle is a captured Debian 12 dependency set, not an official Playwright artifact."
+  ],
+  "cleanInteractionFile": "interactions-clean.json",
+  "sandboxedInteractionOk": true,
+  "projectContractWebKitOk": true,
+  "chromiumCompatibilityOk": true,
+  "strictReauditOverall": "PARTIAL \u2014 8 PASS, 1 PARTIAL, 1 PENDING"
+}

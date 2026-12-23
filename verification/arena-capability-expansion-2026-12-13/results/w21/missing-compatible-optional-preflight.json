@@ -1,0 +1,32 @@
+{
+  "catalogSha256": "98364b1a2be6a32a7799b861088408d6188aba915e4d24b1f58517e19bbb328e",
+  "catalogVersion": "2026-12-16-w21-2",
+  "closureArtifacts": [],
+  "closurePreflight": "BLOCKED",
+  "closurePreflightError": "DependencyLockError: unlocked optional npm edge: node_modules/esbuild -> @esbuild/linux-x64 0.25.0",
+  "generatedAt": "2026-12-17T18:12:04Z",
+  "installCommands": [],
+  "installerInvoked": false,
+  "limits": "Preflight rejected the closure before invoking npm/pip or chmod.",
+  "prefix": "/tmp/w21-esbuild-missing-linux-prefix",
+  "profiles": [
+    "w21-esbuild-optional-live"
+  ],
+  "requestedArtifactIds": [
+    "w21-esbuild-optional-live"
+  ],
+  "status": "BLOCKED",
+  "verifiedArtifacts": [
+    {
+      "actualBytes": 30616,
+      "actualSha256": "b8f1eda6f66657b929c96660340bd4307b3d1718a8505d5e8e12ad8ea9ae8a10",
+      "expectedBytes": 30616,
+      "expectedSha256": "b8f1eda6f66657b929c96660340bd4307b3d1718a8505d5e8e12ad8ea9ae8a10",
+      "hashMatch": true,
+      "id": "w21-esbuild-optional-live",
+      "localVerifiedPath": "/tmp/w21-esbuild-missing-linux-prefix/verified-artifacts/w21-esbuild-optional-live.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/esbuild/-/esbuild-0.25.0.tgz"
+    }
+  ]
+}

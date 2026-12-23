@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "2026-12-14-w16-git-recovery-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "generatedAt": "2026-12-14T22:04:19Z",
+  "scope": "temporary local Git repository; no AuditRepo mutation, remote ref, force-push or global clean",
+  "gitVersion": "git version 2.39.5",
+  "baseCommit": "557eeb4f3010884b3245fe68e9e23f89ce665687",
+  "stagedBlobSha": "b603cada54a67b13637da027ecf1ed799276de0f",
+  "unstagedBlobShaProbe": "185bc6f625ff25f10f45788c0a1f80a1b3ea1926",
+  "recoveredContent": "w16-staged-recovered\n",
+  "checks": {
+    "stagedBlobListedByFsck": true,
+    "stagedBytesRecovered": true,
+    "unstagedBlobAbsentFromObjectStore": true,
+    "stagedFileRemovedFromWorktree": true,
+    "unstagedFileRemovedFromWorktree": true
+  },
+  "steps": [
+    {
+      "label": "init",
+      "args": [
+        "init",
+        "-q"
+      ],
+      "returncode": 0,
+      "stdoutTail": "",
+      "stderrTail": ""
+    },
+    {
+      "label": "config-name",
+      "args": [
+        "config",
+        "user.name",
+        "W16 Probe"
+      ],
+      "returncode": 0,
+      "stdoutTail": "",
+      "stderrTail": ""
+    },
+    {
+      "label": "config-email",
+      "args": [
+        "config",
+        "user.email",
+        "w16-probe@example.invalid"
+      ],
+      "returncode": 0,
+      "stdoutTail": "",
+      "stderrTail": ""
+    },
+    {
+      "label": "add-base",
+      "args": [
+        "add",
+        "base.txt"
+      ],
+      "returncode": 0,
+      "stdoutTail": "",
+      "stderrTail": ""
+    },
+    {
+      "label": "commit-base",
+      "args": [
+        "commit",
+        "-q",
+        "-m",
+        "base"
+      ],
+      "returncode": 0,
+      "stdoutTail": "",
+      "stderrTail": ""
+    },
+    {
+      "label": "rev-parse",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stdoutTail": "557eeb4f3010884b3245fe68e9e23f89ce665687\n",
+      "stderrTail": ""
+    },
+    {
+      "label": "add-staged",
+      "args": [
+        "add",
+        "staged-lost.txt"
+      ],
+      "returncode": 0,
+      "stdoutTail": "",
+      "stderrTail": ""
+    },
+    {
+      "label": "hash-object",
+      "args": [
+        "hash-object",
+        "staged-lost.txt"
+      ],
+      "returncode": 0,
+      "stdoutTail": "b603cada54a67b13637da027ecf1ed799276de0f\n",
+      "stderrTail": ""
+    },
+    {
+      "label": "hash-object",
+      "args": [
+        "hash-object",
+        "unstaged-lost.txt"
+      ],
+      "returncode": 0,
+      "stdoutTail": "185bc6f625ff25f10f45788c0a1f80a1b3ea1926\n",
+      "stderrTail": ""
+    },
+    {
+      "label": "reset-hard",
+      "args": [
+        "reset",
+        "--hard",
+        "557eeb4f3010884b3245fe68e9e23f89ce665687"
+      ],
+      "returncode": 0,
+      "stdoutTail": "HEAD is now at 557eeb4 base\n",
+      "stderrTail": ""
+    },
+    {
+      "label": "remove-untracked",
+      "args": [
+        "rm",
+        "unstaged-lost.txt"
+      ],
+      "returncode": 0,
+      "stdoutTail": "",
+      "stderrTail": ""
+    },
+    {
+      "label": "fsck",
+      "args": [
+        "fsck",
+        "--unreachable",
+        "--no-reflogs"
+      ],
+      "returncode": 0,
+      "stdoutTail": "unreachable blob b603cada54a67b13637da027ecf1ed799276de0f\n",
+      "stderrTail": ""
+    },
+    {
+      "label": "cat-file",
+      "args": [
+        "cat-file",
+        "-p",
+        "b603cada54a67b13637da027ecf1ed799276de0f"
+      ],
+      "returncode": 0,
+      "stdoutTail": "w16-staged-recovered\n",
+      "stderrTail": ""
+    },
+    {
+      "label": "cat-file-unstaged",
+      "args": [
+        "cat-file",
+        "-e",
+        "185bc6f625ff25f10f45788c0a1f80a1b3ea1926"
+      ],
+      "returncode": 1,
+      "stdoutTail": "",
+      "stderrTail": ""
+    },
+    {
+      "label": "version",
+      "args": [
+        "--version"
+      ],
+      "returncode": 0,
+      "stdoutTail": "git version 2.39.5\n",
+      "stderrTail": ""
+    }
+  ],
+  "limits": "Staged-but-uncommitted blobs can be recovered only while they remain in the local object store; garbage collection, a fresh clone or an unstaged untracked file remove that route. Prefer verified remote refs and exact patch transfer."
+}

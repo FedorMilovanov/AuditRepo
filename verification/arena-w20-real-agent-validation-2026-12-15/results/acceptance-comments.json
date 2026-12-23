@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "2026-12-15-w20-acceptance-comments-1",
+  "source": "PR #762 issue comments",
+  "readFully": true,
+  "commentCount": 10,
+  "comments": [
+    {"id": 7736992766, "createdAt": "2026-12-15T13:43:25Z", "summary": "W18 acceptance incomplete; findings 24-28, P1 data loss, symlink/results-dir provenance, CI/uv evidence, DOC_MAP HTML comments"},
+    {"id": 7737021301, "createdAt": "2026-12-15T13:44:26Z", "summary": "W16-AUDIT-01 narrow FIXED; W16-AUDIT-20 host marker not passed by active sandbox runner"},
+    {"id": 7737053460, "createdAt": "2026-12-15T13:45:34Z", "summary": "W18 full-main-integration receipt records W17 head; #544 README removal claim unproven; pre-existing conflict risk"},
+    {"id": 7737061357, "createdAt": "2026-12-15T13:45:51Z", "summary": "W16-AUDIT-22 checks len>=10 but not exact required identifiers/provenance"},
+    {"id": 7737074743, "createdAt": "2026-12-15T13:46:18Z", "summary": "W16-AUDIT-02/07/19 FIXED for verified scenarios; P1 26/27 remain"},
+    {"id": 7738864186, "createdAt": "2026-12-15T14:47:12Z", "summary": "W19 is not a W18 fix; W18 blockers persist; W19 causal attribution overclaimed; active guide #544 claim still wrong"},
+    {"id": 7738889387, "createdAt": "2026-12-15T14:48:02Z", "summary": "W16-AUDIT-09 FIXED; W16-AUDIT-04/IA-009 false BLOCKED on real decoded Git blob"},
+    {"id": 7738896098, "createdAt": "2026-12-15T14:48:15Z", "summary": "WebKit reinstall resolve-before-symlink-check regression on original target"},
+    {"id": 7738921878, "createdAt": "2026-12-15T14:49:14Z", "summary": "W16-AUDIT-23 patch integrity FIXED for extra-file and mode negative controls"},
+    {"id": 7738932685, "createdAt": "2026-12-15T14:49:31Z", "summary": "W16-AUDIT-18 initial HTTP URL checked after opener.open(); require pre-open HTTPS/allowlist"}
+  ],
+  "boundaries": "These are independent reviewer comments, not merge approval. W20 responds additively and preserves historical receipts."
+}

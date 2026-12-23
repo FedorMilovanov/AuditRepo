@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Shared constants for the W20B late-comments addendum."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import subprocess
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PKG = Path(__file__).resolve().parent
+PKG_REL = PKG.relative_to(ROOT).as_posix()
+RESULTS = PKG / "results"
+BASE = "608f0eb0bded5dfddf77a6a0001c0988d97c49b0"
+W20_HEAD = BASE
+W19_HEAD = "c47bf95ee1aec8851d2fa76f3a7b10ba31664128"
+MAIN_SHA = "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9"
+OWN_DELIVERY_PR = 762
+PATCH_REL = f"{PKG_REL}/W20B_CHANGES.patch"
+MANIFEST_REL = f"{PKG_REL}/manifest.json"
+CHECK_SUMMARY_REL = f"{PKG_REL}/results/check-summary.json"
+PATCH_VERIFY_REL = f"{PKG_REL}/results/patch-verify.json"
+SELF_EXCLUDED = {PATCH_REL, MANIFEST_REL, CHECK_SUMMARY_REL, PATCH_VERIFY_REL}
+LATE_COMMENT_IDS = [
+    7739914808, 7739934123, 7739953433, 7739969050, 7739983773,
+    7739993129, 7740526746, 7740868168, 7741671098,
+]
+ASSISTANT_BRANCH = "arena/01fd2e2e-auditrepo"
+ASSISTANT_HANDOFF_HEAD = "95124869061993b75ff37f06d30f82b2167d3262"
+ASSISTANT_OBSERVED_REMOTE_HEAD = "e913fa27989ca7a8406fff66d48aa09829cbf2f4"
+ASSISTANT_PATCH_SHA = "fefb47f9c5c12539635833084962601c9d31deec7dbb6ee90f4cba6f77704b81"
+HISTORICAL_W16_RECEIPT = "verification/arena-w16-tooling-accessibility-2026-12-14/results/cold-start-restore.json"
+HISTORICAL_W16_RECEIPT_SHA = "6b344e64d42dd84a58f805929d7071fa0847c93851dea542991adb35ad7f5d92"
+REGRESSIONS = [
+    "scripts/check_artifact_admission_regression_test.py",
+    "scripts/check_auditrepo_structure_regression_test.py",
+    "scripts/check_workflow_syntax_regression_test.py",
+    "scripts/matrix_coverage_regression_test.py",
+    "scripts/retire_reviewed_refs_regression_test.py",
+    "scripts/scaffold_regression_test.py",
+    "scripts/validate_audit_repo_regression_test.py",
+]
+PROTECTED = {
+    "references/ARENA_CORE_PROMPT.md",
+    "AUDITREPO_OPERATING_MODEL.md",
+    "scripts/validate_audit_repo.py",
+    "scripts/validate_audit_repo_regression_test.py",
+    ".github/workflows/auditrepo-deep-audit.yml",
+    ".github/workflows/auditrepo-validate.yml",
+}
+DOCS_EDITABLE = {
+    "verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md",
+    "verification/arena-w20-real-agent-validation-2026-12-15/REPORT.md",
+    "references/ARENA_AGENT_MASTER_PROMPT.md",
+}
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def sha256(path: Path) -> str | None:
+    return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+
+
+def git(*args: str, text: bool = True) -> str:
+    return subprocess.check_output(["git", "-C", str(ROOT), *args], text=text).strip()
+
+
+def run(args, cwd=ROOT, env=None, timeout: int = 600) -> dict:
+    p = subprocess.run(args, cwd=str(cwd), env=env, text=True, capture_output=True, timeout=timeout)
+    return {"args": [str(a) for a in args], "returncode": p.returncode, "stdoutTail": p.stdout[-1200:], "stderrTail": p.stderr[-1200:]}
+
+
+def changed_files() -> list[str]:
+    tracked = git("diff", "--cached", "--no-renames", "--name-only", BASE, "--").splitlines()
+    untracked = git("ls-files", "--others", "--exclude-standard").splitlines()
+    unstaged = git("diff", "--no-renames", "--name-only").splitlines()
+    return sorted(set(tracked) | set(untracked) | set(unstaged))
+
+
+def comparable_files() -> list[str]:
+    return [p for p in changed_files() if p not in SELF_EXCLUDED]
+
+
+def load(rel: str):
+    return json.loads((ROOT / rel).read_text(encoding="utf-8"))
+
+
+def write_receipt(name: str, data: dict) -> None:
+    """W20C: never overwrite a published receipt by default."""
+    base = os.environ.get("ARENA_W20B_RECEIPT_DIR")
+    out_dir = Path(base) if base else Path(tempfile.mkdtemp(prefix="arena-w20b-receipts-"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    resolved = out_dir.resolve()
+    if resolved.is_relative_to(ROOT.resolve()) and os.environ.get("ARENA_ALLOW_HISTORICAL_WRITE") != "1":
+        raise SystemExit(f"refusing to overwrite tracked historical evidence without explicit allowance: {resolved}")
+    (out_dir / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

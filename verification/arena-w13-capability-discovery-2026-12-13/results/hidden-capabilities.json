@@ -1,0 +1,435 @@
+{
+  "schemaVersion": "2026-12-13-w13-hidden-capabilities",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "note": "Discovery only; each practically used capability has its own smoke receipt elsewhere in this package.",
+  "scanRoots": [
+    "/usr/bin",
+    "/usr/local/bin",
+    "/opt",
+    "/home/user",
+    "/tmp/arena-w13-runtime",
+    "/home/user/arena-w13-webkit"
+  ],
+  "maxDepth": 4,
+  "excludedDirs": [
+    ".cache",
+    ".git",
+    "__pycache__",
+    "node_modules",
+    "projects",
+    "references",
+    "results",
+    "scripts",
+    "site-packages",
+    "site-packages-w13",
+    "tools",
+    "verification"
+  ],
+  "executables": [
+    {
+      "path": "/home/user/arena-w13-webkit/libs/usr/bin/bwrap",
+      "name": "bwrap",
+      "bytes": 72080,
+      "sha256": "85580dd52ed366ece8844e90fa75ac7c4de8802963071344e123221fb9f6f11e"
+    },
+    {
+      "path": "/home/user/arena-w13-webkit/libs/usr/sbin/rmt-tar",
+      "name": "rmt-tar",
+      "bytes": 60432,
+      "sha256": "060502950741a35000d8b4f95b31efca21406247dc2e3f8a7a49687e164f53a2"
+    },
+    {
+      "path": "/tmp/arena-w13-runtime/uv/bin/uv",
+      "name": "uv",
+      "bytes": 39869752,
+      "sha256": "47c768c92ed361f861eb2dad29f78737499b32cb5c4580cbac094fcba02d68b4"
+    },
+    {
+      "path": "/tmp/arena-w13-runtime/uv/bin/uvx",
+      "name": "uvx",
+      "bytes": 331472,
+      "sha256": "ce780d4a1173c5babff78162e18f5c5d03712eba21ab4956c6940cc4cfe0e9de"
+    },
+    {
+      "path": "/usr/bin/bunzip2",
+      "name": "bunzip2",
+      "bytes": 39224,
+      "sha256": "0295484aea2cd54ad0cc4f09fbea5a3285c3361d7db716809d1421a39adb8b91"
+    },
+    {
+      "path": "/usr/bin/c++",
+      "name": "c++",
+      "bytes": 1305592,
+      "sha256": "dd91977c184e327710578363ad93ebb175c3a457b6236b874fd3911b7c055c65"
+    },
+    {
+      "path": "/usr/bin/c++filt",
+      "name": "c++filt",
+      "bytes": 18952,
+      "sha256": "e65547e3739dc15486e8df7b0a35623fb3c9bf94c4922cc5c0b34cf257bc17fa"
+    },
+    {
+      "path": "/usr/bin/c89-gcc",
+      "name": "c89-gcc",
+      "bytes": 428,
+      "sha256": "999b40b67f690638f601d76b756d529dd40a4325f42dfd9fd2e629ad0a91947c"
+    },
+    {
+      "path": "/usr/bin/c99-gcc",
+      "name": "c99-gcc",
+      "bytes": 454,
+      "sha256": "5d3a3621b0f1272264a4d37e379300f2495aabef997eb12c2f8b48cf16d01366"
+    },
+    {
+      "path": "/usr/bin/cc",
+      "name": "cc",
+      "bytes": 1301496,
+      "sha256": "75e997ec62297a6484f491bae28ab0ccb489daba23e398fd10fe68e9e6f0def8"
+    },
+    {
+      "path": "/usr/bin/convert",
+      "name": "convert",
+      "bytes": 14544,
+      "sha256": "98cde8b245cd229a92e8a89505786098175e97d43f4b958874bbaaf05f3924af"
+    },
+    {
+      "path": "/usr/bin/convert-im6",
+      "name": "convert-im6",
+      "bytes": 14544,
+      "sha256": "98cde8b245cd229a92e8a89505786098175e97d43f4b958874bbaaf05f3924af"
+    },
+    {
+      "path": "/usr/bin/convert-im6.q16",
+      "name": "convert-im6.q16",
+      "bytes": 14544,
+      "sha256": "98cde8b245cd229a92e8a89505786098175e97d43f4b958874bbaaf05f3924af"
+    },
+    {
+      "path": "/usr/bin/curl",
+      "name": "curl",
+      "bytes": 280800,
+      "sha256": "58824afa640f512e07e895c0f2d1e1fe2c3fd1456acab689b6e4c1c75cef2593"
+    },
+    {
+      "path": "/usr/bin/funzip",
+      "name": "funzip",
+      "bytes": 23000,
+      "sha256": "7fe5c2dd35e9d94549f6c7f6ca8d07a437e429b15e6b9eae4960a1e1ce9e5ef4"
+    },
+    {
+      "path": "/usr/bin/g++",
+      "name": "g++",
+      "bytes": 1305592,
+      "sha256": "dd91977c184e327710578363ad93ebb175c3a457b6236b874fd3911b7c055c65"
+    },
+    {
+      "path": "/usr/bin/g++-12",
+      "name": "g++-12",
+      "bytes": 1305592,
+      "sha256": "dd91977c184e327710578363ad93ebb175c3a457b6236b874fd3911b7c055c65"
+    },
+    {
+      "path": "/usr/bin/gcc",
+      "name": "gcc",
+      "bytes": 1301496,
+      "sha256": "75e997ec62297a6484f491bae28ab0ccb489daba23e398fd10fe68e9e6f0def8"
+    },
+    {
+      "path": "/usr/bin/gcc-12",
+      "name": "gcc-12",
+      "bytes": 1301496,
+      "sha256": "75e997ec62297a6484f491bae28ab0ccb489daba23e398fd10fe68e9e6f0def8"
+    },
+    {
+      "path": "/usr/bin/gcc-ar",
+      "name": "gcc-ar",
+      "bytes": 35368,
+      "sha256": "f48aa812eae2d8f2453f62116e7ccbd7c0e2b0f7b9dbf21e955c8886791f2a84"
+    },
+    {
+      "path": "/usr/bin/gcc-ar-12",
+      "name": "gcc-ar-12",
+      "bytes": 35368,
+      "sha256": "f48aa812eae2d8f2453f62116e7ccbd7c0e2b0f7b9dbf21e955c8886791f2a84"
+    },
+    {
+      "path": "/usr/bin/gcc-nm",
+      "name": "gcc-nm",
+      "bytes": 35368,
+      "sha256": "460024400b14e4de325116deca4a202e7406dc442a38d57531c81791930be463"
+    },
+    {
+      "path": "/usr/bin/gcc-nm-12",
+      "name": "gcc-nm-12",
+      "bytes": 35368,
+      "sha256": "460024400b14e4de325116deca4a202e7406dc442a38d57531c81791930be463"
+    },
+    {
+      "path": "/usr/bin/gcc-ranlib",
+      "name": "gcc-ranlib",
+      "bytes": 35368,
+      "sha256": "936d3381ec46491b3dc24de93866de1fc7813702af7c5518ce20b8f67b979ba2"
+    },
+    {
+      "path": "/usr/bin/gcc-ranlib-12",
+      "name": "gcc-ranlib-12",
+      "bytes": 35368,
+      "sha256": "936d3381ec46491b3dc24de93866de1fc7813702af7c5518ce20b8f67b979ba2"
+    },
+    {
+      "path": "/usr/bin/gold",
+      "name": "gold",
+      "bytes": 3138240,
+      "sha256": "7eb4c269b2b58f8acc4e1ec302e1217926a48e3c8aa39ac9e91c90a1d23741c3"
+    },
+    {
+      "path": "/usr/bin/gunzip",
+      "name": "gunzip",
+      "bytes": 2346,
+      "sha256": "55c2f67ca4c3cca0ebac659f0075461dd671ec4937ecd6c71123bb49ed322ebd"
+    },
+    {
+      "path": "/usr/bin/jq",
+      "name": "jq",
+      "bytes": 30800,
+      "sha256": "69f059a1758c49bdb0c40aca6ba639451c5932b729be43821a18b0a438d7306b"
+    },
+    {
+      "path": "/usr/bin/ld.gold",
+      "name": "ld.gold",
+      "bytes": 3138240,
+      "sha256": "7eb4c269b2b58f8acc4e1ec302e1217926a48e3c8aa39ac9e91c90a1d23741c3"
+    },
+    {
+      "path": "/usr/bin/make-first-existing-target",
+      "name": "make-first-existing-target",
+      "bytes": 4905,
+      "sha256": "1ed1eb3449f3db643b7532550a04b9f0f3acd79a13243c4b474e1546f662e596"
+    },
+    {
+      "path": "/usr/bin/openssl",
+      "name": "openssl",
+      "bytes": 976136,
+      "sha256": "b2eca5aab93387bfd865ba65df16b904458229093a380bf03f391b1e10658304"
+    },
+    {
+      "path": "/usr/bin/ptar",
+      "name": "ptar",
+      "bytes": 3566,
+      "sha256": "126fc379885309b476100e1150430256ab892c5b5650741af17478984a389758"
+    },
+    {
+      "path": "/usr/bin/ptardiff",
+      "name": "ptardiff",
+      "bytes": 2645,
+      "sha256": "1d7d45bd4f48409a479886e6cfb6e3e8093fea89b10ce906d399484d92a86cc0"
+    },
+    {
+      "path": "/usr/bin/ptargrep",
+      "name": "ptargrep",
+      "bytes": 4395,
+      "sha256": "0bca747354107929ecefbab2a8128923763bfa622124e20a1194c7f8a914a20f"
+    },
+    {
+      "path": "/usr/bin/python",
+      "name": "python",
+      "bytes": 6834424,
+      "sha256": "c6e1f1ef67ab331cbb83bfbd5bbb9b766fbb2228ce848b038141cb7d2cad3158"
+    },
+    {
+      "path": "/usr/bin/python3",
+      "name": "python3",
+      "bytes": 6834424,
+      "sha256": "c6e1f1ef67ab331cbb83bfbd5bbb9b766fbb2228ce848b038141cb7d2cad3158"
+    },
+    {
+      "path": "/usr/bin/python3.11",
+      "name": "python3.11",
+      "bytes": 6834424,
+      "sha256": "c6e1f1ef67ab331cbb83bfbd5bbb9b766fbb2228ce848b038141cb7d2cad3158"
+    },
+    {
+      "path": "/usr/bin/setarch",
+      "name": "setarch",
+      "bytes": 27216,
+      "sha256": "310781cb5287725c168866adcc8f324fde09834147589b682de6fd3d6fc6215d"
+    },
+    {
+      "path": "/usr/bin/tar",
+      "name": "tar",
+      "bytes": 531984,
+      "sha256": "4e11647a9c86fb8857768bd622c43ed0662d7019f60f5bdd12fb15ac5f087070"
+    },
+    {
+      "path": "/usr/bin/unshare",
+      "name": "unshare",
+      "bytes": 84520,
+      "sha256": "9fb85770a4a0b5cb2bff8e64c2934dd1b0674eaaae18fd550dea2520c69a45d9"
+    },
+    {
+      "path": "/usr/bin/unzip",
+      "name": "unzip",
+      "bytes": 179248,
+      "sha256": "e2f7d58ad17fb5ad25d4e3cfb72870089dec4a54805d83650b8fd1b648a0c29b"
+    },
+    {
+      "path": "/usr/bin/unzipsfx",
+      "name": "unzipsfx",
+      "bytes": 84848,
+      "sha256": "47365a9d99db4bf129e84c564405753838c23dd13c7e6072f002446c8d0d7c5e"
+    },
+    {
+      "path": "/usr/bin/wget",
+      "name": "wget",
+      "bytes": 470384,
+      "sha256": "460f3fd3732130336237466fd9d3bc7f0c1c49eb6cd09d76dc472e3082d416cc"
+    },
+    {
+      "path": "/usr/bin/x86_64-linux-gnu-c++filt",
+      "name": "x86_64-linux-gnu-c++filt",
+      "bytes": 18952,
+      "sha256": "e65547e3739dc15486e8df7b0a35623fb3c9bf94c4922cc5c0b34cf257bc17fa"
+    },
+    {
+      "path": "/usr/bin/x86_64-linux-gnu-g++",
+      "name": "x86_64-linux-gnu-g++",
+      "bytes": 1305592,
+      "sha256": "dd91977c184e327710578363ad93ebb175c3a457b6236b874fd3911b7c055c65"
+    },
+    {
+      "path": "/usr/bin/x86_64-linux-gnu-g++-12",
+      "name": "x86_64-linux-gnu-g++-12",
+      "bytes": 1305592,
+      "sha256": "dd91977c184e327710578363ad93ebb175c3a457b6236b874fd3911b7c055c65"
+    },
+    {
+      "path": "/usr/bin/x86_64-linux-gnu-gcc",
+      "name": "x86_64-linux-gnu-gcc",
+      "bytes": 1301496,
+      "sha256": "75e997ec62297a6484f491bae28ab0ccb489daba23e398fd10fe68e9e6f0def8"
+    },
+    {
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-12",
+      "name": "x86_64-linux-gnu-gcc-12",
+      "bytes": 1301496,
+      "sha256": "75e997ec62297a6484f491bae28ab0ccb489daba23e398fd10fe68e9e6f0def8"
+    },
+    {
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-ar",
+      "name": "x86_64-linux-gnu-gcc-ar",
+      "bytes": 35368,
+      "sha256": "f48aa812eae2d8f2453f62116e7ccbd7c0e2b0f7b9dbf21e955c8886791f2a84"
+    },
+    {
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-ar-12",
+      "name": "x86_64-linux-gnu-gcc-ar-12",
+      "bytes": 35368,
+      "sha256": "f48aa812eae2d8f2453f62116e7ccbd7c0e2b0f7b9dbf21e955c8886791f2a84"
+    },
+    {
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-nm",
+      "name": "x86_64-linux-gnu-gcc-nm",
+      "bytes": 35368,
+      "sha256": "460024400b14e4de325116deca4a202e7406dc442a38d57531c81791930be463"
+    },
+    {
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-nm-12",
+      "name": "x86_64-linux-gnu-gcc-nm-12",
+      "bytes": 35368,
+      "sha256": "460024400b14e4de325116deca4a202e7406dc442a38d57531c81791930be463"
+    },
+    {
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-ranlib",
+      "name": "x86_64-linux-gnu-gcc-ranlib",
+      "bytes": 35368,
+      "sha256": "936d3381ec46491b3dc24de93866de1fc7813702af7c5518ce20b8f67b979ba2"
+    },
+    {
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-ranlib-12",
+      "name": "x86_64-linux-gnu-gcc-ranlib-12",
+      "bytes": 35368,
+      "sha256": "936d3381ec46491b3dc24de93866de1fc7813702af7c5518ce20b8f67b979ba2"
+    },
+    {
+      "path": "/usr/bin/x86_64-linux-gnu-gold",
+      "name": "x86_64-linux-gnu-gold",
+      "bytes": 3138240,
+      "sha256": "7eb4c269b2b58f8acc4e1ec302e1217926a48e3c8aa39ac9e91c90a1d23741c3"
+    },
+    {
+      "path": "/usr/bin/x86_64-linux-gnu-ld.gold",
+      "name": "x86_64-linux-gnu-ld.gold",
+      "bytes": 3138240,
+      "sha256": "7eb4c269b2b58f8acc4e1ec302e1217926a48e3c8aa39ac9e91c90a1d23741c3"
+    },
+    {
+      "path": "/usr/local/bin/node",
+      "name": "node",
+      "bytes": 124819136,
+      "sha256": "e6ec2c188d83d813f81f2de8aea084d74dce603ac1abedd0a30ad941b10087b2"
+    },
+    {
+      "path": "/usr/local/bin/nodejs",
+      "name": "nodejs",
+      "bytes": 124819136,
+      "sha256": "e6ec2c188d83d813f81f2de8aea084d74dce603ac1abedd0a30ad941b10087b2"
+    }
+  ],
+  "pythonModuleNamesMatchingPattern": [
+    "_sqlite3",
+    "fetch_webkit_material",
+    "sqlite3",
+    "tarfile"
+  ],
+  "nodeGlobalModules": [
+    "corepack",
+    "npm"
+  ],
+  "caches": {
+    "/home/user/.npm": {
+      "bytes": 355448683,
+      "fileCount": 408
+    },
+    "/home/user/.cache/pip": {
+      "bytes": 0,
+      "fileCount": 0,
+      "exists": false
+    },
+    "/home/user/.cache/ms-playwright": {
+      "bytes": 68174760,
+      "fileCount": 1
+    },
+    "/tmp/arena-w13-runtime/verified-artifacts": {
+      "bytes": 267299155,
+      "fileCount": 23
+    },
+    "/tmp/arena-w13-wheelhouse": {
+      "bytes": 332941024,
+      "fileCount": 15
+    },
+    "/home/user/arena-w13-webkit": {
+      "bytes": 2118751154,
+      "fileCount": 2949
+    }
+  },
+  "localShims": {
+    "playwrightFfmpeg": {
+      "path": "/home/user/.cache/ms-playwright/ffmpeg-1013/ffmpeg-linux",
+      "exists": true,
+      "sha256": "6d0c625dbd3f604ed2618981ba6fee7e29678855ab741d654cfc9effb0226624",
+      "bytes": 68174760
+    }
+  },
+  "classifications": {
+    "officialPlaywrightFirefox": "BLOCKED — official r1572/159.0 ZIP remains on blocked CDN; no Juggler substitute.",
+    "officialPlaywrightFfmpegDownload": "BLOCKED — npx playwright install ffmpeg would use blocked CDN.",
+    "localFfmpegCompatibilityShim": "VERIFIED_SESSION_SPECIFIC — restored @ffmpeg-installer/linux-x64@4.1.0 copied to ~/.cache/ms-playwright/ffmpeg-1013/ffmpeg-linux for Playwright video/HAR; not a system install.",
+    "systemAptInstall": "UNSAFE — outside agreed isolated-prefix policy; not attempted."
+  },
+  "summary": {
+    "matchingExecutables": 58,
+    "matchingPythonModules": 4,
+    "nodeGlobalModules": 2,
+    "caches": 6
+  }
+}

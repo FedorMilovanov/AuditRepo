@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "2026-12-13-w14-provenance-limits-1",
+  "agent": "Линза-13",
+  "agentNameRepoGrep": {
+    "returnCode": 1,
+    "matches": [],
+    "note": "No separate identity registry; Drive fullText probe is recorded in drive-export-probe.json."
+  },
+  "metadataHosts": [
+    "pypi.org",
+    "registry.npmjs.org"
+  ],
+  "npmMetadata": {
+    "geckodriver": {
+      "latest": "8.0.0",
+      "license": "MIT"
+    },
+    "playwright-firefox": {
+      "latest": "1.66.0",
+      "license": "Apache-2.0"
+    },
+    "@sparticuz/chromium": {
+      "latest": "158.0.1",
+      "license": "MIT"
+    },
+    "tesseract.js": {
+      "latest": "7.0.0",
+      "license": "Apache-2.0"
+    },
+    "tesseract.js-core": {
+      "latest": "6.1.2",
+      "license": "Apache-2.0"
+    },
+    "@tesseract.js-data/eng": {
+      "latest": "1.0.0",
+      "license": "MIT"
+    },
+    "djvu-rs": {
+      "latest": "0.46.0",
+      "license": "MIT"
+    },
+    "webgpu": {
+      "latest": "0.6.2",
+      "license": "MIT"
+    }
+  },
+  "pypiMetadata": {
+    "firefox-downloader": {
+      "version": "0.1.4",
+      "summary": "Utility for local install of firefox from the Mozilla binary",
+      "files": [
+        "firefox_downloader-0.1.4-py3-none-any.whl",
+        "firefox_downloader-0.1.4.tar.gz"
+      ]
+    },
+    "geckodriver": {
+      "version": "0.0.1",
+      "summary": "geckodriver",
+      "files": [
+        "geckodriver-0.0.1.tar.gz"
+      ]
+    },
+    "world-engine-swiftshader": {
+      "version": "0.1.0",
+      "summary": "SwiftShader (CPU Vulkan) and the Khronos Vulkan loader, for world-engine-client on Linux machines without a GPU.",
+      "files": [
+        "world_engine_swiftshader-0.1.0-py3-none-manylinux_2_28_aarch64.whl",
+        "world_engine_swiftshader-0.1.0-py3-none-manylinux_2_28_x86_64.whl"
+      ]
+    },
+    "dotnetcore2": {
+      "version": "3.1.23",
+      "summary": ".Net Core 3.1 runtime",
+      "files": [
+        "dotnetcore2-3.1.23-py3-none-macosx_10_9_x86_64.whl",
+        "dotnetcore2-3.1.23-py3-none-manylinux1_x86_64.whl",
+        "dotnetcore2-3.1.23-py3-none-win32.whl",
+        "dotnetcore2-3.1.23-py3-none-win_amd64.whl"
+      ]
+    },
+    "wasmtime-bin": {
+      "version": "49.0.4",
+      "summary": "DEPRECATED: Use 'ghr install bytecodealliance/wasmtime' instead (https://cataggar.github.io/ghr/)",
+      "files": [
+        "wasmtime_bin-49.0.4-py3-none-macosx_10_9_x86_64.whl",
+        "wasmtime_bin-49.0.4-py3-none-macosx_11_0_arm64.whl",
+        "wasmtime_bin-49.0.4-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+        "wasmtime_bin-49.0.4-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "wasmtime_bin-49.0.4-py3-none-musllinux_1_1_aarch64.whl",
+        "wasmtime_bin-49.0.4-py3-none-musllinux_1_1_x86_64.whl"
+      ]
+    },
+    "wasmer-sdk": {
+      "version": "0.5.0",
+      "summary": "Python bindings for the Wasmer sandbox SDK",
+      "files": [
+        "wasmer_sdk-0.5.0-py3-none-macosx_10_13_x86_64.whl",
+        "wasmer_sdk-0.5.0-py3-none-macosx_11_0_arm64.whl",
+        "wasmer_sdk-0.5.0-py3-none-manylinux_2_34_aarch64.whl",
+        "wasmer_sdk-0.5.0-py3-none-manylinux_2_35_x86_64.whl"
+      ]
+    }
+  },
+  "githubContentsApiLargeBlobQuirk": {
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "path": "references/djvujs/library/assets/czech.djvu",
+    "size": 1979263,
+    "blobSha": "f0a10df1ffe68844df93241e3f02b985006d438b",
+    "contentsEncoding": "none",
+    "contentsInlineBase64Chars": 0,
+    "blobApiDecodedBytes": 1979263,
+    "localFileSha256": "0fa73335ef3651ae3bed23cdebdba766c0716ffc09db23f38fe2a0757c813f00",
+    "localFileBytes": 1979263,
+    "rule": "For GitHub blobs above the contents API inline limit, do not treat empty .content as an empty file; resolve the tree SHA and use git/blobs/<sha>."
+  },
+  "packageResolutionQuirk": {
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "tesseractJs": "tesseract.js@7.0.0",
+    "topLevelCore": "tesseract.js-core@6.1.2",
+    "coreActuallyResolvedFromTesseractJs": "tesseract.js-core@7.0.0",
+    "resolvedCorePath": "/tmp/arena-w14-replay/npm7/node_modules/tesseract.js/node_modules/tesseract.js-core/package.json",
+    "relaxedSimd": true,
+    "rule": "Resolve tesseract.js-core from the tesseract.js package context; a mismatched top-level core can be shadowed by a nested compatible core. On relaxed-SIMD runtimes, v7 needs core 7 relaxed-SIMD files absent from 6.1.2."
+  },
+  "browserGpuLimits": {
+    "officialPlaywrightFirefox": {
+      "status": "BLOCKED",
+      "reason": "W13 observed playwright@1.64.1 install webkit/firefox CDN ECONNRESET; Playwright browser CDN is outside approved hosts. W14 did not retry a blocked route."
+    },
+    "geckodriverNpm": {
+      "status": "BLOCKED",
+      "version": "8.0.0",
+      "tarballSha256": "799b0dda2362f5f84d5bdb8f62cc736300ccb0a86efd6dfc78363faab4c2a60b",
+      "containsBinary": false,
+      "postinstall": "node ./dist/install.js",
+      "externalHosts": [
+        "https://github.com/mozilla/geckodriver/releases/download",
+        "https://github.com/mozilla/geckodriver/releases/download/v0.33.0/geckodriver-v0.33.0-macos-aarch64.tar.gz",
+        "https://raw.githubusercontent.com/mozilla/geckodriver/release/Cargo.toml"
+      ],
+      "reason": "Tarball is JS only; postinstall fetches a release Cargo.toml from raw.githubusercontent.com and a binary from GitHub release assets. Those hosts are not approved for binary acquisition."
+    },
+    "playwrightFirefoxNpm": {
+      "status": "BLOCKED",
+      "version": "1.66.0",
+      "tarballSha256": "6be7efd45e249544ef6ad41a7871858d0fa7f46df179a8f50053557ee83dc140",
+      "containsFirefoxBinary": false,
+      "installScriptCalls": "playwright-core registry.installBrowsersForNpmInstall(['firefox'])",
+      "installScriptSource": "isLikelyNpxGlobal())\n    install = require('playwright-core/lib/coreBundle').registry.installBrowsersForNpmInstall;\n} catch (e) {\n  // Dev build, don't install browsers by default.\n}\n\nif (install)\n  install(['firefox']);",
+      "reason": "Package is a Playwright launcher stub; browser download would use the blocked Playwright CDN."
+    },
+    "firefoxDownloaderPypi": {
+      "status": "BLOCKED",
+      "version": "0.1.4",
+      "wheelSha256": "8f445f7f334ce07a90c41677a55da3e48331b98bea8924c21f485858567896a6",
+      "externalHosts": [
+        "https://download.mozilla.org/?product=",
+        "https://ftp.mozilla.org/pub/firefox/releases",
+        "https://ftp.mozilla.org/pub/firefox/releases/{version}/SHA512SUMS"
+      ],
+      "reason": "Wheel source references ftp.mozilla.org / download.mozilla.org, outside approved hosts; no Firefox binary bundled."
+    },
+    "portableChromiumNpm": {
+      "status": "PARTIAL",
+      "version": "158.0.1",
+      "tarballSha256": "7501f4d7659320a25c86568246c2ca87f5517860fb4af0e165d67c2e940fb84e",
+      "binFiles": [
+        "package/bin/al2023.tar.br",
+        "package/bin/chromium.br",
+        "package/bin/fonts.tar.br",
+        "package/bin/swiftshader.tar.br"
+      ],
+      "verifiedUse": "SwiftShader Vulkan libraries were extracted with Node zlib.brotliDecompressSync and used by the WebGPU smoke.",
+      "limits": "Chromium binary was not launched in W14; this is not Firefox or WebKit and not a general browser-readiness claim."
+    },
+    "webkit": {
+      "status": "PARTIAL",
+      "w14Retest": "NOT_TESTED",
+      "reason": "W13 WebKit restoration and interactions remain session-specific; internal-sandbox point 05 is PARTIAL and point 08 PENDING. No new WebKit runtime acquisition was attempted in W14."
+    },
+    "hardwareGpu": {
+      "status": "BLOCKED",
+      "devDriPresent": false,
+      "systemVulkanIcdDirPresent": false,
+      "softwareVulkanSources": [
+        {
+          "source": "npm @sparticuz/chromium 158.0.1",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "computeResult": 5,
+          "textureReadback": [
+            64,
+            128,
+            191,
+            255
+          ]
+        },
+        {
+          "source": "PyPI world-engine-swiftshader 0.1.0",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "computeResult": 5,
+          "textureReadback": [
+            64,
+            128,
+            191,
+            255
+          ],
+          "buildInfoBackend": "Subzero"
+        }
+      ],
+      "reason": "Only software SwiftShader Vulkan is available; no hardware GPU, browser navigator.gpu or WebKit/Firefox GPU stack was demonstrated."
+    }
+  },
+  "externalGates": "No apt/sudo, blocked CDN/OCI/Mozilla/GitHub release-asset host, TLS bypass, unsafe browser flag, new Actions workflow, raw CI log/artifact retrieval or system-path modification was used."
+}

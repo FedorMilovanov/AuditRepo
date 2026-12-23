@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "2026-12-13-w13-cont-toolchain-metadata-1",
+  "allowedHost": "pypi.org",
+  "method": "read-only PyPI JSON metadata; no install",
+  "packages": {
+    "go-bin": {
+      "exists": true,
+      "version": "1.27.5",
+      "summary": "Prebuilt golang binary",
+      "releaseFiles": 10,
+      "linuxX64Wheels": [
+        "go_bin-1.27.5-py3-none-manylinux_2_17_x86_64.whl"
+      ]
+    },
+    "gobinary": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "go-toolchain": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "golang-bin": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "golang": {
+      "exists": true,
+      "version": "0.0.3",
+      "summary": "golang",
+      "releaseFiles": 2,
+      "linuxX64Wheels": []
+    },
+    "goenv": {
+      "exists": true,
+      "version": "0.0.14",
+      "summary": "Golang environment manager",
+      "releaseFiles": 1,
+      "linuxX64Wheels": []
+    },
+    "go-compiler": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "tinygo": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "ziglang": {
+      "exists": true,
+      "version": "0.17.1",
+      "summary": "Zig is a general-purpose programming language and toolchain for maintaining robust, optimal, and reusable software.",
+      "releaseFiles": 12,
+      "linuxX64Wheels": [
+        "ziglang-0.17.1-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64.whl"
+      ]
+    },
+    "dotnet": {
+      "exists": true,
+      "version": "1.5.1",
+      "summary": "Python Interoperability with the Microsoft .NET Framework",
+      "releaseFiles": 2,
+      "linuxX64Wheels": []
+    },
+    "dotnet-runtime": {
+      "exists": false,
+      "httpStatus": 404
+    },
+    "pythonnet": {
+      "exists": true,
+      "version": "3.2.1",
+      "summary": ".NET and Mono integration for Python",
+      "releaseFiles": 2,
+      "linuxX64Wheels": []
+    },
+    "clr-loader": {
+      "exists": true,
+      "version": "0.3.1",
+      "summary": "Generic pure Python loader for .NET runtimes",
+      "releaseFiles": 2,
+      "linuxX64Wheels": []
+    }
+  }
+}

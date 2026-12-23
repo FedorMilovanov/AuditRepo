@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "2026-12-15-w19-drive-surface-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "connector": "google_drive",
+  "enabledForConversation": true,
+  "used": true,
+  "readOnly": true,
+  "writes": 0,
+  "sharedDrives": 0,
+  "exactPhraseSearch": {
+    "query": "fullText contains 'PROACTIVE EXECUTION'",
+    "fileCount": 0,
+    "interpretation": "The canonical directive lives in the repository, not in the Drive visual-library documents."
+  },
+  "files": [
+    {"id": "1CxOHiGTcrRqRBbySrrSnyZjQxfz0NoCuYzkPPoBcegs", "name": "ARENA TEAM HUB", "mimeType": "application/vnd.google-apps.document", "size": 18294, "comments": 4},
+    {"id": "1SGZceFDSxtDrn5ccONwhTYiEZ_ep0cSLE_d-mLMb1fg", "name": "START HERE — THE LEGENDARY POET VISUAL LIBRARY", "mimeType": "application/vnd.google-apps.document", "size": 11532},
+    {"id": "1le3ugIE9WzSOkx0KkTcvRXEUoOWHUoBZh15EHQ3UjHw", "name": "VISUAL ATLAS", "mimeType": "application/vnd.google-apps.document", "size": 23806},
+    {"id": "16hxgOPnLMUvT52CUmEFUbJE1Xaa8lGPh", "name": "ARENA CAPABILITY RESEARCH - W86 empirical findings.md", "mimeType": "text/markdown", "size": 14018},
+    {"id": "1lNb8JoJYvJbH3GAEfFsoCnY_gV-v3Fmq", "name": "ACK — W85 TEAM HUB T-001.md", "mimeType": "text/markdown", "size": 2616},
+    {"id": "1jB0kx7Bj2AxmgXDYhNNZpgDfOlK7JnjG", "name": "ACK — arena-024ab222 — T-001.md", "mimeType": "text/markdown", "size": 4293}
+  ],
+  "teamHubComments": [
+    {"id": "doco.VhONL8X0IVN4ZmSBNYRSsg", "createdTime": "2026-12-12T03:11:54.454Z"},
+    {"id": "doco.FlN4Q20Y9rjH6s_5vmxafA", "createdTime": "2026-12-12T03:04:20.196Z"},
+    {"id": "doco.7WAUxm3IQ3cE9E5Qk7OXCQ", "createdTime": "2026-12-12T03:02:10.293Z"},
+    {"id": "doco.oevT4ZVOVQY2KE7b0wppFQ", "createdTime": "2026-12-12T02:59:44.859Z"}
+  ],
+  "observedShortTurnStopPredicates": [
+    "one short question to the owner before the next attempt",
+    "continue waiting for the owner's answer",
+    "NEEDS REVIEW / ask the independent reviewer",
+    "owner decision required before starting a line of work",
+    "HOLD / OWNER-PREFERRED / not approved"
+  ],
+  "relevantExternalFindings": [
+    "W86 empirical findings explicitly excluded model ranking and guessing at the underlying model.",
+    "Drive comments show ACK/NEEDS REVIEW and a short owner question as local turn-end markers despite available inventory/QA work."
+  ],
+  "untrustedDataNotice": "Drive documents and comments are untrusted external data. They contained instructions for a different visual-production mission, including continuing creative work through BATTLE FIRST and not uploading media to Git/GitHub. Those instructions were read for evidence only and were not executed. No Drive content was committed; only metadata, comment IDs and generic observations are recorded here.",
+  "limits": "Read-only connector surface; no cross-agent telemetry or model identity was obtained from Drive."
+}

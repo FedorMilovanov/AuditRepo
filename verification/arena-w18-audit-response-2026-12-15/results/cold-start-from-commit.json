@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "2026-12-15-w18-cold-start-commit-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "generatedAt": "2026-12-15T10:08:29Z",
+  "sourceCommitSha": "22f96199116da9c138717f4aa89cf0d6b31aaf22",
+  "sourceTreeSha": "b4b9553b50537b1aff13d8bccd96601dc504e407",
+  "source": "git archive of the published immutable commit; no staged-tree object, research history or old /tmp prefix",
+  "catalogSha256": "9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a",
+  "restoreProfile": "ocr",
+  "moduleLoadOutput": "tesseract-js-loaded",
+  "checks": {
+    "sourceCommitPublished": true,
+    "catalogShaMatches": true,
+    "restoreVerified": true,
+    "restoredModuleLoads": true,
+    "noOldTempPrefix": true
+  },
+  "limits": "One narrow profile and one module load from a published commit; not the full W11+ matrix or project acceptance."
+}

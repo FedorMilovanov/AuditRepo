@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "2026-12-15-w20d-state-1",
+  "repository": "FedorMilovanov/AuditRepo",
+  "branch": "arena/c13e3c10-auditrepo",
+  "branchStatus": "active",
+  "upstream": "origin/arena/c13e3c10-auditrepo",
+  "head": "db6f2adf86dc2e6d4b97b0ce69894afba8cd15a3",
+  "w20cBaseHead": "db6f2adf86dc2e6d4b97b0ce69894afba8cd15a3",
+  "remoteDeliveryHeadBeforeNewCommit": "db6f2adf86dc2e6d4b97b0ce69894afba8cd15a3",
+  "mainHead": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
+  "expectedMainHead": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
+  "mergeBase": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+  "leftRightCountMainHead": "1\t92",
+  "pullRequest": {
+    "headRefOid": "db6f2adf86dc2e6d4b97b0ce69894afba8cd15a3",
+    "mergeStateStatus": "BEHIND",
+    "mergeable": "MERGEABLE",
+    "reviewDecision": "",
+    "state": "OPEN",
+    "title": "Arena W16–W20C: deliver accessible accumulated tooling to MAIN"
+  },
+  "deliveryPullRequest": 762,
+  "statusPorcelain": [
+    " M README.md",
+    " M references/ARENA_AGENT_MASTER_PROMPT.md",
+    " M verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md",
+    " M verification/arena-w16-tooling-accessibility-2026-12-14/scripts/check_cold_start.py",
+    " M verification/arena-w20c-serialized-integration-2026-12-15/REPORT.md",
+    "?? verification/arena-w20d-cleanup-identity-2026-12-15/"
+  ],
+  "reattachment": "Local HEAD was reset to d2f77cb at the start of this continuation; 5121/5121 remote W20C blobs matched local worktree bytes before git reset --mixed origin/arena/c13e3c10-auditrepo and upstream reattachment. No global clean/force-push.",
+  "historyDepthFix": "A shallow origin/main graft prevented merge-base resolution; git fetch --unshallow origin restored the parent d2f77cb locally. No branch/ref mutation or MAIN write was performed.",
+  "writerLease": "One writer lane: current branch, PR #762. Other open PRs were fetched read-only for hunk ownership checks only."
+}

@@ -1,0 +1,84 @@
+{
+  "browserVersion": "27.2",
+  "checks": [
+    {
+      "surface": "genealogy-desktop",
+      "l0Marks": 392,
+      "minimapPopulated": 102,
+      "l0FanMarks": 472,
+      "fanMembersBeforeMore": 31,
+      "fanMoreCount": 2,
+      "fanMembersAfterMore": 51,
+      "spineMaxShiftPx": 0,
+      "tribesMarks": 110,
+      "tribesFatherReviewedSpokes": 1,
+      "tribesFatherPendingSpokes": 11,
+      "familyMarks": 144,
+      "familySonChips": 12,
+      "gospelsMarks": 88,
+      "dualMarks": 130,
+      "jacobDualChildNodes": 12,
+      "jacobDossierRefsVisible": true,
+      "outsideFilterCount": 11,
+      "allUnder1500Cap": true,
+      "srTableRows": 80,
+      "genealogyToCartoLinkPresent": true,
+      "vtSvgProbeAtTribes": {
+        "supported": true,
+        "calls": 1,
+        "readyOk": 1,
+        "skippedOrErr": 0,
+        "svgComputedNames": [
+          {
+            "pid": "judah",
+            "computed": "vt-anchor-judah"
+          },
+          {
+            "pid": "jacob",
+            "computed": "vt-anchor-jacob"
+          }
+        ]
+      },
+      "vtReducedMotionBypassed": true,
+      "vtProbeFinal": {
+        "supported": true,
+        "calls": 3,
+        "readyOk": 3,
+        "skippedOrErr": 0,
+        "svgComputedNames": []
+      },
+      "mobileNoHorizontalOverflow": true
+    },
+    {
+      "surface": "cartography-desktop",
+      "saCount": 54,
+      "greedyCount": 48,
+      "renderedScreenLabelOverlapsAtSa": 0,
+      "pihahirothPointCount": 0,
+      "corridorCount": 3,
+      "shvatimRegionCount": 13,
+      "shvatimCrossLinkPresent": true,
+      "dossierOpenedOnCorridorClick": true,
+      "paperFxToggleHidesFilter": true
+    },
+    {
+      "surface": "mobile-and-deeplink",
+      "genealogyMobileNoOverflow": true,
+      "cartoMobileNoOverflow": true,
+      "cartoMobileRouteSwitched": true,
+      "deepLinkRoundTrip": {
+        "title": "12 \u041a\u043e\u043b\u0435\u043d \u0418\u0437\u0440\u0430\u0438\u043b\u044f",
+        "dossierOpen": true,
+        "dossierH2": "\u0418\u0443\u0434\u0430"
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "ok": true,
+  "projectHead": "c2aee70995ffd48c8fa1a5a9f088a990810156f5",
+  "projectVerifierSha256": "38f6744b069fd12122a59df6d491ee84f88fa51eec15c95c0c36d4c5bc082bce",
+  "engine": "webkit",
+  "adapter": "module-resolution shim; verify_lab.mjs source unchanged"
+}

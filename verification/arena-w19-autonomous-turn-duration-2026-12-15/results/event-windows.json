@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "2026-12-15-w19-event-windows-1",
+  "status": "PARTIAL",
+  "generatedAt": "2026-12-15T14:39:54Z",
+  "source": "GitHub commits, PR #762 issue comments and Actions runs",
+  "measurement": "commit → final wave comment is only a lower bound; GitHub does not expose exact user-turn start, model/tool call log or command count",
+  "ownerObservation": "W16–W18 turns reported as 41–70 minutes and 36–74 commands; MAX GB turns as 40–100 seconds. Independently NOT_TESTED here.",
+  "waves": [
+    {
+      "wave": "W16",
+      "headSha": "aff29a17a814e21d60aedceb308f90e5b070cbc2",
+      "commitTime": "2026-12-14T22:08:04Z",
+      "finalCommentId": 7715604611,
+      "finalCommentTime": "2026-12-14T22:11:42Z",
+      "commitToFinalCommentSeconds": 218,
+      "finalCommentExcerpt": "**Финальная фиксация точного HEAD и remote readback**  - PR #762 открыт из `arena/c13e3c10-auditrepo` в `main`; HEAD `aff29a17a814e21d60aedceb308f90e5b070cbc2`,"
+    },
+    {
+      "wave": "W17",
+      "headSha": "22f96199116da9c138717f4aa89cf0d6b31aaf22",
+      "commitTime": "2026-12-15T05:10:08Z",
+      "finalCommentId": 7724451772,
+      "finalCommentTime": "2026-12-15T05:17:45Z",
+      "commitToFinalCommentSeconds": 457,
+      "finalCommentExcerpt": "**W17: точный новый HEAD, remote readback и exact-head CI**  - Тот же PR #762 обновлён commit'ом W17: `aff29a17..22f96199`; точный HEAD `22f96199116da9c138717f4"
+    },
+    {
+      "wave": "W18",
+      "headSha": "6cd0f33959c788c71beff19f9fd05d4ad2510ce0",
+      "commitTime": "2026-12-15T10:13:40Z",
+      "finalCommentId": 7731565635,
+      "finalCommentTime": "2026-12-15T10:22:57Z",
+      "commitToFinalCommentSeconds": 557,
+      "finalCommentExcerpt": "**W18 exact-head CI и финальная фиксация**  - PR #762 точный HEAD `6cd0f33959c788c71beff19f9fd05d4ad2510ce0`: `preflight` **pass** (1m24s), `validate` **pass** "
+    }
+  ],
+  "actions": {
+    "W16 preflight": {
+      "runId": 49405408759,
+      "conclusion": "success",
+      "createdAt": "2026-12-14T22:10:01Z",
+      "updatedAt": "2026-12-14T22:11:21Z"
+    },
+    "W16 validate": {
+      "runId": 49405408789,
+      "conclusion": "success",
+      "createdAt": "2026-12-14T22:10:01Z",
+      "updatedAt": "2026-12-14T22:11:22Z"
+    },
+    "W17 preflight": {
+      "runId": 49468802732,
+      "conclusion": "success",
+      "createdAt": "2026-12-15T05:10:14Z",
+      "updatedAt": "2026-12-15T05:12:55Z"
+    },
+    "W17 validate": {
+      "runId": 49468802748,
+      "conclusion": "success",
+      "createdAt": "2026-12-15T05:10:14Z",
+      "updatedAt": "2026-12-15T05:15:26Z"
+    },
+    "W18 preflight": {
+      "runId": 49516215694,
+      "conclusion": "success",
+      "createdAt": "2026-12-15T10:13:48Z",
+      "updatedAt": "2026-12-15T10:20:03Z"
+    },
+    "W18 validate": {
+      "runId": 49516215528,
+      "conclusion": "success",
+      "createdAt": "2026-12-15T10:13:48Z",
+      "updatedAt": "2026-12-15T10:17:06Z"
+    }
+  },
+  "limits": "Do not treat these post-commit windows as full turn durations or as proof of a platform timeout."
+}

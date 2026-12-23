@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "2026-12-13-w14-clean-replay-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "agent": "Линза-13",
+  "work": "/tmp/arena-w14-replay",
+  "checks": [
+    {
+      "name": "allExpectedReceiptsExist",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "cleanRebuildStatus",
+      "ok": true,
+      "detail": "VERIFIED_SESSION_SPECIFIC"
+    },
+    {
+      "name": "freshWheelAndTarballCounts",
+      "ok": true,
+      "detail": {
+        "wheels": 34,
+        "tarballs": 10
+      }
+    },
+    {
+      "name": "noOldTempPrefixFlag",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "imageOnlyPdfHasNoTextLayer",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "tesseractJs5OfflineOcr",
+      "ok": true,
+      "detail": {
+        "node": "v22.22.3",
+        "package": "tesseract.js@5.1.1",
+        "topLevelCore": "tesseract.js-core@5.1.1",
+        "resolvedCore": "tesseract.js-core@5.1.1",
+        "language": "@tesseract.js-data/eng@1.0.0",
+        "simd": true,
+        "relaxedSimd": true
+      }
+    },
+    {
+      "name": "tesseractJs7ResolvesOwnCore",
+      "ok": true,
+      "detail": {
+        "node": "v22.22.3",
+        "package": "tesseract.js@7.0.0",
+        "topLevelCore": "tesseract.js-core@6.1.2",
+        "resolvedCore": "tesseract.js-core@7.0.0",
+        "language": "@tesseract.js-data/eng@1.0.0",
+        "simd": true,
+        "relaxedSimd": true
+      }
+    },
+    {
+      "name": "tesseractJsOnDjVuRender",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "imageOnlyPdfOcrPipeline",
+      "ok": true,
+      "detail": {
+        "pytesseract": 4,
+        "tesserocr": 4,
+        "rapidocr": 1,
+        "searchablePdf": 4
+      }
+    },
+    {
+      "name": "rapidOcrSpacingGapPreserved",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "searchablePdfReconstruction",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "generalDjVuOcrRemainsPartial",
+      "ok": true,
+      "detail": [
+        "VERIFIED_SESSION_SPECIFIC",
+        "PARTIAL"
+      ]
+    },
+    {
+      "name": "cleanDjVuReferencePageOcr",
+      "ok": true,
+      "detail": 0.977
+    },
+    {
+      "name": "handwrittenMapOcrNotPromoted",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "wasmtimeZigCoreClrSmokes",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "generalDotNetRemainsPartial",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "twoSoftwareVulkanRoutes",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "parallelOcrOutputs",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "compressionRoundTrips",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "githubLargeBlobQuirk",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "blockedRoutesPreserved",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "partialRoutesPreserved",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "noArtificialAllVerified",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "noOldSessionTempPathsInReceipts",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "passed": 24,
+  "total": 24,
+  "generalCapabilityReadiness": "PARTIAL",
+  "note": "Clean replay verifies the W14 package's reproducible core smokes. It does not promote general scanned-DjVu OCR, portable Firefox/WebKit, hardware GPU or .NET SDK readiness to VERIFIED."
+}
