@@ -87,3 +87,16 @@ Append compact verification/repair wave outcomes here.
 - Live evidence: not required / not claimed. No YouTube API calls, uploads, media reads, publication, production recovery or provider-side changes.
 - Detailed evidence: [Phase 5 report](../verification/2026-12-23-autonomous-deep-diagnostic.md#14-phase-5--windows-lock-creation-crash-window-and-cleanup-isolation).
 - Cleanup: temporary Phase 5 worktree was used for local tests; canonical checkout remained unchanged.
+
+
+## 2026-12-24 — Telegram dispatch-claim and retry-policy re-verification
+
+- Scope: `VCM-INTENT` and `VCM-RETRY` current-source applicability; no new writer or retry activation.
+- Signal class: Product source/test verification on MAIN `acf85313674413addc714d0d9d3b5bfeedfd529d`.
+- Exact anchor: `telegram_dispatch_claim.py` blob `3a29fd40d0d94d26347727790266359844dfdc7e`; generic CLI blob `deba1e4d9ebf6d18032c175e88ce6e6413639e69`; outcome blob `e1042f5b001a4f9ac4bf2cf0f18b02105cd3af16`; retry policy blob `03d0fda44809feb8d4011eff31d127bfa02ade8b`; protected state `state/lordchrist-telegram@0f560437e11b62f0c95be7c85eb044080eac9ff3`.
+- Result: remaining — the one-shot claim path is structurally verified by existing regressions; no defect was confirmed in the inspected path. Automatic retry remains intentionally disabled pending the owner decision in [#1308](https://github.com/FedorMilovanov/video-channel-manager/issues/1308).
+- Source-repo evidence: generic non-audio dispatch verifies exact committed intent and ledger, consumes a claim/lease in a two-file protected-state commit, pushes non-forced and verifies the remote head before provider access. V6 uses the same protected claim barrier. `may_exist` remains blocking; no blind replay.
+- Regression witness: `tests/test_telegram_dispatch_claim.py` covers two-clone race, stale clone, lost-push witness, claim-vs-skip race, outcome without claim, lease integrity and path/head tampering. `tests/test_telegram_multichannel_outcome.py` distinguishes verified, proven no-effect and ambiguous outcomes. `tests/test_telegram_retry_policy.py` checks no-effect-only, integer Retry-After, bounded attempts, half-open expiry and distinct timing/provenance.
+- Retry disposition: a retryable no-effect outcome may persist bound `RetryAttempt` evidence, but the row returns to non-pristine `pending` and `pending_blocker()` blocks strict-next. `plan_recorded_retry()` is pure decision logic; even `REVIEW_DUE` does not authorize a send. No automatic retry writer was found in the inspected current path.
+- Live evidence: not required / not claimed. No Telegram API calls, sends, replays, protected-state writes or retry activation were performed.
+- Detailed evidence: [Phase 5 Telegram claim/retry audit](../verification/2026-12-23-autonomous-deep-diagnostic.md#15-phase-5--telegram-dispatch-claims-no-replay-and-retry-policy-audit).
