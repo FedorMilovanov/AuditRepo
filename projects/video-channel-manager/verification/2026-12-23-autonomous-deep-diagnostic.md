@@ -447,3 +447,10 @@ No Telegram API calls, sends, replays, protected-state writes or retry activatio
 - Product PR #1405 remains Draft at exact head `1fc5baa30ad5f7e47bb105cbf11a831471657287`. Completed exact-head checks: Python 3.13, PowerShell Linux 7, PowerShell Windows 5.1 and Windows 7, Early lint/scope, gitleaks and permanent-feed-contract — all PASS. Python 3.11/3.12 and milovi-gap-read remain queued; full certification is still pending.
 - Product PR #1406 remains Draft at head `880f37a0200c87d36719db9f60dea8d0e143c832`. Early lint/scope, gitleaks, milovi-gap-read and permanent-feed-contract passed; the Python matrix and PowerShell jobs remain queued. The retryable-no-effect regression is not yet independently CI-certified.
 - No Product MAIN or protected state change occurred. Do not mark either PR complete until all required exact-head checks pass and review is resolved.
+
+
+### 15.9 Stable-lock precheck release race — 24 Dec
+
+- A further liveness edge was found in the PR #1405 legacy-lock precheck: a compliant owner can release the lock after `Path.exists()` returns true but before `read_json()` opens it. The old code treated that disappearing file as malformed/legacy and refused, despite no remaining lock.
+- Fixed on the same PR #1405 branch in commit `b641bc4ce1377933a53c8ff5f6c3ee90f8ff8d72`: after metadata-read failure, the wrapper rechecks the lock path. If it still exists, legacy/incomplete metadata remains a manual-review blocker; if it vanished, the wrapper proceeds to the OS-guarded acquisition, which still arbitrates any newly arriving writer. Added `test_stable_key_lock_tolerates_lock_release_during_metadata_precheck`.
+- Latest PR #1405 head is `b641bc4ce1377933a53c8ff5f6c3ee90f8ff8d72`; exact-head CI is pending. No test PASS claim is made for this latest addition yet.
