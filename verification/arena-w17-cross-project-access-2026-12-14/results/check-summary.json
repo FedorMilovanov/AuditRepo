@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "2026-12-14-w17-check-summary-1",
+  "baseHead": "aff29a17a814e21d60aedceb308f90e5b070cbc2",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "ok": true,
+  "checks": {
+    "project_doc_map_links": true,
+    "cross_project_cold_start": true,
+    "pr_hunk_ownership": true,
+    "patch_apply": true,
+    "main_integration": true,
+    "documentation_links": true,
+    "capability_map": true,
+    "validator_pass": true,
+    "staged_whitespace": true,
+    "one_delivery_pr": true,
+    "no_drive_content_committed": true
+  },
+  "verifyReceipts": "deferred until manifest exists; run verify_receipts.py after build_manifest.py",
+  "validator": {
+    "returnCode": 0,
+    "outputTail": "AUDITREPO VALIDATION: PASS\n"
+  },
+  "linkCheck": {
+    "returnCode": 0,
+    "brokenLinks": 0
+  },
+  "gitDiffCheck": {
+    "returnCode": 0,
+    "outputTail": ""
+  },
+  "gitStatusLines": 35,
+  "limits": "Local static, replay and repository-gate checks only; exact-head CI, independent integrator review and remote readback after the W17 commit are recorded separately."
+}

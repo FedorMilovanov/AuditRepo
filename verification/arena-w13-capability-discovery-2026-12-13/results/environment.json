@@ -1,0 +1,320 @@
+{
+  "schemaVersion": "2026-12-13-w13-environment",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "generatedAt": "2026-12-14T10:31:45Z",
+  "note": "Dated session observation; recheck after reset/compaction. No secret values are published.",
+  "platform": {
+    "system": "Linux",
+    "release": "6.1.158+",
+    "version": "#1 SMP PREEMPT_DYNAMIC Mon May 11 18:48:24 UTC 2026",
+    "machine": "x86_64",
+    "processor": "",
+    "python": "3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0]",
+    "uname": "Linux e2b.local 6.1.158+ #1 SMP PREEMPT_DYNAMIC Mon May 11 18:48:24 UTC 2026 x86_64 GNU/Linux"
+  },
+  "user": {
+    "uid": 1001,
+    "gid": 1001,
+    "groups": [
+      27,
+      100,
+      1001,
+      1001
+    ],
+    "id": "uid=1001(user) gid=1001(user) groups=1001(user),27(sudo),100(users)",
+    "shell": "/bin/bash",
+    "home": "/home/user",
+    "cwd": "/home/user/AuditRepo"
+  },
+  "process": {
+    "pid": 18006,
+    "cpuCount": 2,
+    "affinityCpus": 2,
+    "ulimitSn": "1024",
+    "umask": "0022"
+  },
+  "memory": {
+    "totalBytes": 4131278848,
+    "availableBytes": 3725991936,
+    "swapBytes": 0,
+    "cgroupMemoryMax": "3997061120",
+    "cgroupMemoryCurrent": "3466186752"
+  },
+  "cpu": {
+    "cpuMax": "max 100000",
+    "stat": "cpu  20671 6 7538 557606 1905 0 1379 76 0 0"
+  },
+  "disk": {
+    "root": "sdiskusage(total=21834924032, used=8100343808, free=13449367552, percent=37.6)",
+    "tmp": "sdiskusage(total=21834924032, used=8100343808, free=13449367552, percent=37.6)",
+    "workspace": "sdiskusage(total=21834924032, used=8100343808, free=13449367552, percent=37.6)",
+    "dfHuman": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root        21G  7.6G   13G  38% /\n/dev/root        21G  7.6G   13G  38% /\n/dev/root        21G  7.6G   13G  38% /"
+  },
+  "network": {
+    "hostname": "e2b.local",
+    "fqdn": "e2b.local",
+    "allowedHostResolutions": {
+      "api.github.com": [
+        "20.29.134.17"
+      ],
+      "pypi.org": [
+        "151.101.64.223",
+        "151.101.128.223",
+        "151.101.192.223"
+      ],
+      "registry.npmjs.org": [
+        "104.16.1.34",
+        "104.16.9.34",
+        "104.16.0.34"
+      ]
+    },
+    "proxyVariableNames": [],
+    "proxyValuesPublished": false,
+    "environmentVariableNames": [
+      "E2B_EVENTS_ADDRESS",
+      "E2B_SANDBOX",
+      "E2B_SANDBOX_ID",
+      "E2B_TEMPLATE_ID",
+      "GH_TOKEN",
+      "GITHUB_TOKEN",
+      "GIT_TERMINAL_PROMPT",
+      "HOME",
+      "LC_CTYPE",
+      "LOGNAME",
+      "OLDPWD",
+      "PATH",
+      "PS1",
+      "PWD",
+      "SHELL",
+      "SHLVL",
+      "USER",
+      "_"
+    ],
+    "environmentValuesPublished": false,
+    "path": "/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games"
+  },
+  "toolVersions": {
+    "python3": {
+      "path": "/usr/bin/python3",
+      "version": "Python 3.11.2"
+    },
+    "pip3": {
+      "path": "/usr/bin/pip3",
+      "version": "pip 23.0.1 from /usr/lib/python3/dist-packages/pip (python 3.11)"
+    },
+    "node": {
+      "path": "/usr/local/bin/node",
+      "version": "v22.22.3"
+    },
+    "npm": {
+      "path": "/usr/local/bin/npm",
+      "version": "10.9.8"
+    },
+    "npx": {
+      "path": "/usr/local/bin/npx",
+      "version": "10.9.8"
+    },
+    "git": {
+      "path": "/usr/bin/git",
+      "version": "git version 2.39.5"
+    },
+    "gh": {
+      "path": "/usr/bin/gh",
+      "version": "gh version 2.23.0 (2023-02-27 Debian 2.23.0+dfsg1-1)"
+    },
+    "gcc": {
+      "path": "/usr/bin/gcc",
+      "version": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0"
+    },
+    "g++": {
+      "path": "/usr/bin/g++",
+      "version": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0"
+    },
+    "clang": {
+      "path": null,
+      "version": null
+    },
+    "make": {
+      "path": "/usr/bin/make",
+      "version": "GNU Make 4.3"
+    },
+    "cmake": {
+      "path": null,
+      "version": null
+    },
+    "ninja": {
+      "path": null,
+      "version": null
+    },
+    "meson": {
+      "path": null,
+      "version": null
+    },
+    "pkg-config": {
+      "path": null,
+      "version": null
+    },
+    "rustc": {
+      "path": null,
+      "version": null
+    },
+    "cargo": {
+      "path": null,
+      "version": null
+    },
+    "go": {
+      "path": null,
+      "version": null
+    },
+    "zig": {
+      "path": null,
+      "version": null
+    },
+    "java": {
+      "path": null,
+      "version": null
+    },
+    "javac": {
+      "path": null,
+      "version": null
+    },
+    "dotnet": {
+      "path": null,
+      "version": null
+    },
+    "wasmtime": {
+      "path": null,
+      "version": null
+    },
+    "wasmer": {
+      "path": null,
+      "version": null
+    },
+    "gdb": {
+      "path": null,
+      "version": null
+    },
+    "lldb": {
+      "path": null,
+      "version": null
+    },
+    "valgrind": {
+      "path": null,
+      "version": null
+    },
+    "perf": {
+      "path": null,
+      "version": null
+    },
+    "strace": {
+      "path": null,
+      "version": null
+    },
+    "sqlite3": {
+      "path": null,
+      "version": null
+    },
+    "ffmpeg": {
+      "path": null,
+      "version": null
+    },
+    "ffprobe": {
+      "path": null,
+      "version": null
+    },
+    "convert": {
+      "path": "/usr/bin/convert",
+      "version": "Version: ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+    },
+    "magick": {
+      "path": null,
+      "version": null
+    },
+    "jq": {
+      "path": "/usr/bin/jq",
+      "version": "jq-1.6"
+    },
+    "openssl": {
+      "path": "/usr/bin/openssl",
+      "version": "ERROR: Command '['openssl', '--version']' returned non-zero exit status 1."
+    },
+    "curl": {
+      "path": "/usr/bin/curl",
+      "version": "curl 7.88.1 (x86_64-pc-linux-gnu) libcurl/7.88.1 OpenSSL/3.0.20 zlib/1.2.13 brotli/1.0.9 zstd/1.5.4 libidn2/2.3.3 libpsl/0.21.2 (+libidn2/2.3.3) libssh2/1.10.0 nghttp2/1.52.0 librtmp/2.3 OpenLDAP/2.5.13"
+    },
+    "wget": {
+      "path": "/usr/bin/wget",
+      "version": "GNU Wget 1.21.3 built on linux-gnu."
+    },
+    "tar": {
+      "path": "/usr/bin/tar",
+      "version": "tar (GNU tar) 1.34"
+    },
+    "unzip": {
+      "path": "/usr/bin/unzip",
+      "version": "ERROR: Command '['unzip', '--version']' returned non-zero exit status 10."
+    },
+    "7z": {
+      "path": null,
+      "version": null
+    },
+    "bwrap": {
+      "path": null,
+      "version": null
+    },
+    "unshare": {
+      "path": "/usr/bin/unshare",
+      "version": "unshare from util-linux 2.38.1"
+    },
+    "xdg-dbus-proxy": {
+      "path": null,
+      "version": null
+    },
+    "Xvfb": {
+      "path": null,
+      "version": null
+    },
+    "uv": {
+      "path": null,
+      "version": null
+    }
+  },
+  "pythonModules": {
+    "psutil": "7.2.2",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "zstandard": "0.26.0",
+    "lxml": "6.2.1",
+    "defusedxml": "0.7.1",
+    "cv2": "5.1.0",
+    "wasmtime": "import-ok",
+    "ziglang": "import-ok",
+    "PIL": "11.3.0",
+    "pypdf": "6.1.3",
+    "reportlab": "4.4.4",
+    "docx": "1.2.0",
+    "openpyxl": "3.1.5",
+    "pptx": "1.0.2"
+  },
+  "caches": {
+    "/home/user/.npm": {
+      "bytes": 355466142
+    },
+    "/home/user/.cache/pip": {
+      "bytes": 0,
+      "exists": false
+    },
+    "/home/user/.cache/ms-playwright": {
+      "bytes": 68174760
+    },
+    "/tmp/arena-w13-runtime": {
+      "bytes": 3211941137
+    },
+    "/tmp/arena-w13-wheelhouse": {
+      "bytes": 332941024
+    },
+    "/home/user/arena-w13-webkit": {
+      "bytes": 2118751154
+    }
+  }
+}

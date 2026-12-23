@@ -1,0 +1,57 @@
+{
+  "wave": "r14",
+  "checkedAt": "2026-12-17T12:40:00Z",
+  "subject": "G09 honesty-gate false-green second witness (BASALISK @12-17T12:17) + #2536-vs-main status delta",
+  "refs": {
+    "productMain": "b17c05666f3c (12-17T09:16, fix(css) priority ceilings #2574)",
+    "productPR2536": {"state": "OPEN", "head": "8d09404dd0119806e7b0df6c3c035716f684048a", "base": "main", "updated": "2026-12-17T12:17:19Z"},
+    "compare_8d09404_to_main": {"ahead_by": 22, "behind_by": 17, "status": "diverged"},
+    "w13Merge": {"pr": 2570, "mergeCommit": "7de3dfafc06a", "mergedAt": "2026-12-15T14:06:19Z"},
+    "honestyGateFix": {"pr": 2549, "mergeCommit": "d68ceb4afc6e", "mergedAt": "2026-12-12T09:24:21Z", "note": "same SHA as evidence.json field legacyGB in r13 package"}
+  },
+  "falseGreenMechanism": {
+    "claimSource": "BASALISK #2536 comment 2026-12-17T12:17:19Z",
+    "oldScriptAtPRHead": {
+      "path": "scripts/genealogy-g09-spatial-model-contract.mjs",
+      "size": 6028,
+      "pins": {"line32": "SEMANTIC = src/components/genealogy/semanticGraph.ts only", "line71": "if (declared.length === 0) {", "line78": "console.log('G09 spatial model: ABSENT (documented state)')", "line83": "process.exit(0)"},
+      "mechanism": "cluster markers searched ONLY in semanticGraph.ts; at 8d09404 the model lives in spatialScene.ts/SpatialAtlasView.tsx → declared empty → ABSENT documented mode → exit 0 → CI green without certifying the candidate",
+      "verdict": "CONFIRMED at source (second witness)"
+    },
+    "newScriptAtMain": {
+      "size": 11411,
+      "pins": {"line47": "comment: 'a false green on the single question the guard exists to answer' (cites PR #2536)", "line48": "COMPONENT_DIR = src/components/genealogy", "line49": "readdirSync + *.ts/*.tsx corpus", "line174": "assert: view renders spatial scene but is mounted nowhere", "line181": "fallback to classic projectGenealogy contract when wiring empty", "line199": "G09 spatial model: PRESENT"},
+      "logic": "corpus scan → exported Cluster/Fan/+N symbols must be consumed outside own declaration (imports stripped) → consumer must reference symbol or *Scene → if wiring>0 every *View.tsx must be JSX-mounted from another file → else classic projectGenealogy fallback",
+      "verdict": "CONFIRMED at source"
+    },
+    "basaliskEmpiricalTable": {
+      "mainContractInjectedIntoIsolatedCopyOfPRHead": [
+        {"check": "spatial model of candidate", "result": "PRESENT, exit 0"},
+        {"check": "cluster table no longer consumed", "result": "exit 1"},
+        {"check": "<SpatialAtlasView> unmounted", "result": "exit 1"},
+        {"check": "restored head", "result": "PRESENT, exit 0"}
+      ],
+      "crossCheck": "static analysis of new script explains all four rows (wiring assert :~150, mount assert :174); consistent — no contradiction found",
+      "scopeNote": "BASALISK ran actual gate in isolated copy (no PR writes); this wave is source-level second witness, scripts not executed here"
+    }
+  },
+  "scopeOfRegression": {
+    "spatialSceneTsAtMain": "HTTP 404 — file does not exist on main",
+    "SpatialAtlasViewTsxAtMain": "HTTP 404 — file does not exist on main",
+    "genealogyDirAtMain": ["DetailPanel.tsx", "GenealogyTree.css", "GenealogyTree.tsx", "PersonNode.tsx", "RelationshipInspector.tsx", "SplitView.css", "SplitView.tsx", "focusGraph.ts", "gospelSequences.ts", "layout.ts", "publishableAdapter.d.ts", "publishableAdapter.mjs", "search.ts", "semanticGraph.ts", "theme.ts", "types.ts"],
+    "conclusion": "G09 atlas candidate (incl. L0→L2 regression) exists ONLY inside PR #2536; main is not affected; adoption = TACTILE writer lane on the PR ref"
+  },
+  "l0ToL2AdoptionState": {
+    "patch": "audit/patches/g09-preserve-detail-canvas.patch (handoff 7730165786)",
+    "onRemoteRef": false,
+    "validationsAccumulated": ["1440×900 keyboard (10→0→10 vs 10→10→10)", "390×844 touch", "844×390 touch + [data-g09-back]", "A4 PDF browser smoke (explicitly NOT physical print acceptance)", "L1 control: Jacob/tribes→Reuben→Back retains 12 nodes + identical camera", "Adam focus restoration on desktop keyboard"],
+    "orderChain": "MAX GB 12-15T11:52 (TACTILE = G09 writer; RISMER exact-head acceptance) → closure protocol 15:51 (adopt patch, regression test, 3 viewports, exact-head CI, no lane closure before MAIN acceptance)",
+    "pending": ["TACTILE: patch adoption + refresh of 22 main commits onto branch", "RISMER: exact-head acceptance after publication", "owner: art pass / final visual decision"]
+  },
+  "w18Composition": {
+    "observed": "MAX GB W18 KEEP/ACTIVE addressed to TACTILE/42638379 (#2536 12-17T11:56): sole appointed G09 UI writer, quality-first iterative development, real frames to owner",
+    "myMandate": "no W18 directive addressed to arena-737f99e6 found on #734 or #2536; standing verification mandate continues unchanged (r13 delivered, this wave = r14)",
+    "colleagueNote": "ШТУРМАН MAPS adaptation @12-15T10:10 (#734): route audit reproduced on main 03a4b617 — 12 maps/43 defects identical to base 850a1ca4, NEW ridge map «Дорога патриархов» 0 defects — taken as their verified result, not re-run here"
+  },
+  "openItems": ["#2536 refresh: 22 commits behind main, 17 own commits, diverged", "old honesty-gate remains on PR head until branch refresh", "L0→L2 patch off-ref", "owner art pass pending"]
+}

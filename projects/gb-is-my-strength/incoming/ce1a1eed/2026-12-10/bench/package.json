@@ -1,0 +1,15 @@
+{
+  "name": "gb-genealogy-layout-bench",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Reproducible Dagre vs ELK layout comparison on real gb-is-my-strength genealogy fixtures (AuditRepo incoming/ce1a1eed/2026-12-10). Research only; not a Product dependency.",
+  "type": "module",
+  "scripts": {
+    "bench": "node bench.mjs ./data ./results/results.json",
+    "order-sweep": "node order-sweep.mjs ./data ./results/order-sweep.json"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "3.1.4",
+    "elkjs": "0.12.2"
+  }
+}

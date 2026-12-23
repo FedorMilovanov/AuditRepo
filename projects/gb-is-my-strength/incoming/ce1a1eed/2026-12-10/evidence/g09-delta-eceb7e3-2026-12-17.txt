@@ -1,0 +1,81 @@
+G09 DELTA PASS @ #2536 head eceb7e3 (2026-12-17, cycle 8)
+=============================================================
+Auditor: ШТУРМАН (AuditRepo). Trigger: TACTILE pushed eceb7e30
+«feat(genealogy): polish G09 spatial art direction across REF04/06/09,
+mobile/tablet, and footer framing» (20:22) after my 3160388a re-verify.
+Method: fresh production-like dist build of eceb7e30 (Node 22.24.0), the
+same puppeteer-core26 + chromium158 rig, 1440x1010, live DOM box-matrix,
+1 run/state, banner-annotated screenshots. Page errors: 0 across all probes.
+
+0. BUILD
+  strangler:build:production-like PASS (120 HTML scanned, CSP/sitemap/
+  hygiene gates green). dist/karty/avraam/index.html = 109 357 B,
+  «38 фотографий» present -> W13 page still ships (collision fix holds).
+
+1. L0 -> L2 REGRESSION: STILL FIXED (cycle-6 claims hold on eceb7e3)
+  atlas toggle -> spatial fullscreen (scrollY ~1802) -> click [data-spatial-hit]
+  «Ной» -> data-g09-level l2; **49/49 hits visible, 110 SVG texts**
+  (orig blank witness: 2 children/0 hits); drawer «Персона L2» (chip count 9);
+  errs []. data-g09-scene-level separation unchanged.
+
+2. REF04 (L0 overview) — incremental polish
+  - fit: **62% -> 64%** (navigator readout; fix-list target 65-75% still
+    1pp away) ; right rail: **242 -> 218 px** (slimmer, not yet "slim").
+  - **CROWN ORNAMENT now above the centered title** (frame D1: «От Адама до
+    Иисуса Христа» 26px Lora + crown + ◆ dots) -> REF04 gap (1) ornament
+    ADDRESSED (was present without ornament at 3160388a).
+  - detail labels 35 at fit 64% (unchanged, good).
+  - fan-leaf cards still text-only (rect+2 texts, measured) — medallion gap
+    on leaves REMAINS; spine persons carry small circle glyphs (eyeball).
+
+3. REF06 (tribes «12 Колен Израиля — РАСШИРЕННЫЙ ВИД») — SUBSTANTIALLY
+   ADDRESSED by eceb7e3 (frame D3):
+  [x] Editorial centered title 24px Lora + subtitle «Потомки Иакова…».
+  [x] TOP note banner: «Двенадцать сыновей от Лии, Рахиль, Валлы и Зелфы ·
+      Бытие 35:22–26» — present (my first text-scan said false only because
+      it looked for «Быт 35:22» while the copy spells «Бытие»; frame wins).
+  [x] BOTTOM note banner: «Иосиф получил двойную долю через сыновей Ефрема и
+      Манассию · Бытие 48:5–6» — present.
+  [x] Jacob PORTRAIT medallion as focal (center medallion with portrait
+      drawing, יַעֲקֹב, «12 сыновей · Быт 35 AM 2168–2315»).
+  [x] Numbered color medallions 1–12 on every tribe card (visual ~28px
+      circles; my 4x11 measurement caught the digit text node, not the ring).
+  [x] Tribe round icon chips top-right of each card.
+  [x] Callout cards with icon blocks: «Священническая линия» (Чис 3:5–10,
+      bullet list, роды footer) + «Мессианская линия» (Быт 49:10, chain
+      Иуда→Фарес→…→Наасон, L2 hint).
+  [~] Scale: content-bbox = 35% of stage area (my metric, hits-only bbox);
+      eyeball: composition now dominates (radial center-left + callouts fill
+      right) vs old ~55% "visually undersized" — improved, not verifiable
+      against MAX's original eyeball metric.
+
+4. REF09 (family) — further polish (frame D4)
+  [x] NEW «Род обетования» callout card (Быт 15:5) fills former empty space;
+      editorial title «Авраам и его семья» + ◆ ornament;
+      group headers «Сыны Лии (6)» / «Сыны Рахиль (2)» / «Валла (v2-draft) →
+      2 сына» / «Зелфа (v2-draft) → 2 сына»; **sons 12/12**; honest v2-draft
+      footnotes; icons on cards.
+  - edge knobs: 11 (7 «Основание связи» + 4 ⚭), **0 overlaps** (family).
+
+5. EDGE-BAND RESIDUAL STATUS (from cycle-7): stays NOT REPRODUCIBLE.
+  Family: 32 hits, 0 pairwise overlaps @eceb7e3. Tribes: 37 hits,
+  **4 overlaps = 73 px² each** — all four are tiny corner grazes
+  (17×17 edge knob «Основание связи: Иаков → X» over the central Иаков
+  card corner: Симеон/Неффалим/Асир/Вениамин), NOT the old wide-band class
+  (26 095 px²). Cheap hardening suggestion: knob layer z-priority or 2px
+  inset. No wide bands anywhere; Jacob-line family labels absent (as in
+  cycle-7).
+
+6. NOT RE-CHECKED THIS HEAD (limits): classic-graph mode (cycle-7
+  observation stands for 3160388a only), mobile/tablet cells, footer
+  framing (mentioned in eceb7e3 commit message — untested), REF06 radial
+  under MAX's original metric, 1 run/state.
+
+EVIDENCE (frames carry red WITNESS banners with measured state):
+  img/g09-delta-l0-eceb7e3.jpg   md5 d7ca6f91… (L0: crown title, fit 64%)
+  img/g09-delta-l2-eceb7e3.jpg   md5 4af882a9… (L2 drawer, 49 hits)
+  img/g09-delta-tribes-eceb7e3.jpg md5 f2a1bd4d… (title+notes+medallions)
+  img/g09-delta-family-eceb7e3.jpg md5 d8df1bb3… (Род обетования+headers)
+All numbers live DOM; probe returns kept primitive-only after puppeteer-core26
+evaluate serialization returned undefined for some object graphs (worked
+around; not a product issue).

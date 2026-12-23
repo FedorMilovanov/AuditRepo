@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "2026-12-15-w20-capability-map-1",
+  "generalReadiness": "PARTIAL",
+  "projectAcceptance": "NOT_REQUIRED",
+  "externalGate": "PENDING",
+  "capabilityCount": 6,
+  "statusCounts": {
+    "VERIFIED": 0,
+    "VERIFIED_SESSION_SPECIFIC": 2,
+    "PARTIAL": 2,
+    "BLOCKED": 0,
+    "NOT_TESTED": 2,
+    "UNSAFE": 0
+  },
+  "capabilities": [
+    {"id": "w18-independent-comments-ingested", "status": "VERIFIED_SESSION_SPECIFIC", "evidence": "results/acceptance-comments.json", "limit": "10 full comments read; not merge approval"},
+    {"id": "narrow-code-safety-corrections", "status": "PARTIAL", "evidence": "results/code-controls.json", "limit": "P1 replay retired or fixed for tested scenarios; real bwrap/browser E2E NOT_TESTED"},
+    {"id": "w19-causal-attribution-correction", "status": "VERIFIED_SESSION_SPECIFIC", "evidence": "results/w19-causality-correction.json", "limit": "additive correction only; historical W19 receipts preserved"},
+    {"id": "policy-replay-boundary", "status": "PARTIAL", "evidence": "results/real-agent-status.json", "limit": "12.5x is deterministic policy replay, not empirical efficiency"},
+    {"id": "real-agent-empirical-validation", "status": "NOT_TESTED", "evidence": "results/real-agent-status.json", "limit": "no valid live-agent submissions yet; completed work/time/commands/credits PENDING"},
+    {"id": "independent-integrator-review-and-merge", "status": "NOT_TESTED", "evidence": "PR #762", "limit": "external gate; no merge or self-appointed acceptance"}
+  ],
+  "preservedW13States": {
+    "generalReadiness": "PARTIAL",
+    "webkitPoint05": "PARTIAL",
+    "webkitPoint08": "PENDING",
+    "projectAcceptance": "NOT_REQUIRED"
+  }
+}

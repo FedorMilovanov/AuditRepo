@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "2026-12-13-w14-swiftshader-webgpu-1",
+  "source": "world-engine-swiftshader",
+  "libDir": "/tmp/arena-w14-replay/py/world_engine_swiftshader/lib",
+  "icd": "/tmp/arena-w14-replay/py/world_engine_swiftshader/lib/vk_swiftshader_icd.json",
+  "node": "v22.22.3",
+  "package": "webgpu@0.6.2",
+  "backend": "vulkan",
+  "adapter": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "device": "swiftshader-device-subzero-",
+    "description": "SwiftShader driver 5.0.0"
+  },
+  "computeResult": 5,
+  "textureReadback": [
+    64,
+    128,
+    191,
+    255
+  ],
+  "expectedCompute": 5,
+  "expectedTexture": [
+    64,
+    128,
+    191,
+    255
+  ],
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "limits": "Software SwiftShader Vulkan through Node Dawn bindings; not a hardware GPU, not browser navigator.gpu, not a WebKit/Firefox engine; session-specific LD_LIBRARY_PATH / VK_ICD_FILENAMES."
+}

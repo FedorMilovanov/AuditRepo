@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "2026-12-15-w20-w19-causality-correction-1",
+  "sourceCommentIds": [7738864186],
+  "historicalReceiptsPreserved": true,
+  "originalClaim": {
+    "receipt": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/factor-analysis.json",
+    "reportSection": "verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md §2",
+    "guideSection": "references/ARENA_AGENT_MASTER_PROMPT.md §18",
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "claim": "Local turn-end predicate plus planning strategy are the established primary root cause of real-agent duration/density differences."
+  },
+  "correction": {
+    "status": "NOT_TESTED",
+    "causalAttribution": "HYPOTHESIS",
+    "policyReplayStatus": "VERIFIED_SESSION_SPECIFIC",
+    "policyReplayDensityMultiplier": 12.5,
+    "multiplierClassification": "POLICY_REPLAY_ONLY",
+    "statement": "turn_policy_replay.py programmatically fixes baseline arms to stop after one step and lets the third branch consume the queue; no live agent interprets the three texts. The replay illustrates deterministic branch behavior only. Real-agent efficiency and cross-agent causal attribution remain NOT_TESTED until the W20 protocol receives valid submissions.",
+    "activeCorrections": [
+      "verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md §8",
+      "references/ARENA_AGENT_MASTER_PROMPT.md §19"
+    ],
+    "empiricalValidation": "verification/arena-w20-real-agent-validation-2026-12-15/PROTOCOL.md"
+  },
+  "boundaries": "No historical W19 JSON, patch or manifest was rewritten. Model/provider/session-config/orchestrator causality remain NOT_TESTED; Arena.ai Agent Mode uses different models."
+}

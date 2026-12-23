@@ -1,0 +1,216 @@
+{
+  "measuredAt": "2026-12-10T13:06:15.703Z",
+  "repoPath": "/tmp/gb-product",
+  "trackC": {
+    "schemaVersion": 1,
+    "engineVersion": "1.2.0",
+    "relationTypesSupported": [
+      "series-next",
+      "part-of",
+      "historical-context",
+      "methodological-context",
+      "explains",
+      "expands",
+      "contrasts",
+      "cites",
+      "biography-of",
+      "map-of",
+      "same-topic",
+      "recommended-next",
+      "related"
+    ],
+    "compileMs": 12.69,
+    "nodeCount": 61,
+    "edgeCount": 85,
+    "nodeSources": {
+      "graph": 21,
+      "series-registry": 40
+    },
+    "atlasKinds": {
+      "series": 46,
+      "cluster": 9,
+      "structure": 10,
+      "bridge": 20
+    },
+    "semanticKinds": {
+      "series-next": 46,
+      "historical-context": 1,
+      "methodological-context": 9,
+      "expands": 3,
+      "recommended-next": 5,
+      "same-topic": 3,
+      "part-of": 10,
+      "contrasts": 2,
+      "related": 6
+    },
+    "origins": {
+      "series-registry": 46,
+      "catalog": 27,
+      "legacy-import": 12
+    },
+    "groupCount": 8,
+    "articlePanelCount": 24,
+    "orphanCount": 0,
+    "errorCount": 0,
+    "kartyNodes": [
+      {
+        "id": "karty",
+        "url": "/karty/",
+        "group": "landing"
+      },
+      {
+        "id": "karty-avraam",
+        "url": "/karty/avraam/",
+        "group": "karty"
+      }
+    ],
+    "mapOfEdges": 0,
+    "totalKartyRoutesInRepo": 11,
+    "kartyRouteSlugsInRepo": [
+      "avraam",
+      "early-church",
+      "ishod",
+      "maccabim",
+      "melachim",
+      "nachalo",
+      "pavel",
+      "revelation",
+      "shoftim",
+      "shvatim",
+      "yeshua"
+    ],
+    "unwiredKartySlugsCount": 10
+  },
+  "shvatimRouteAudit": {
+    "byteSize": 66843,
+    "publicationStatus": "temporary-placeholder",
+    "regionCount": 13,
+    "placeCount": 18,
+    "stageCount": 3,
+    "manassehSplitIds": [
+      "manasseh_w",
+      "manasseh_e"
+    ],
+    "naphtaliRegionLabel": "Наффтали",
+    "naphtaliPlaceName": "Неффалим",
+    "regionBadges": [
+      {
+        "id": "asher",
+        "badge": 9,
+        "name": "Асир",
+        "labelPos": [
+          607,
+          676
+        ]
+      },
+      {
+        "id": "naphtali",
+        "badge": 10,
+        "name": "Наффтали",
+        "labelPos": [
+          640,
+          682
+        ]
+      },
+      {
+        "id": "zebulun",
+        "badge": 11,
+        "name": "Завулон",
+        "labelPos": [
+          610,
+          724
+        ]
+      },
+      {
+        "id": "issachar",
+        "badge": 12,
+        "name": "Иссахар",
+        "labelPos": [
+          645,
+          728
+        ]
+      },
+      {
+        "id": "manasseh_w",
+        "badge": 4,
+        "name": "Манассия",
+        "labelPos": [
+          612,
+          760
+        ]
+      },
+      {
+        "id": "ephraim",
+        "badge": 3,
+        "name": "Ефрем",
+        "labelPos": [
+          606,
+          787
+        ]
+      },
+      {
+        "id": "dan",
+        "badge": 5,
+        "name": "Дан",
+        "labelPos": [
+          580,
+          813
+        ]
+      },
+      {
+        "id": "benjamin",
+        "badge": 2,
+        "name": "Вениамин",
+        "labelPos": [
+          620,
+          810
+        ]
+      },
+      {
+        "id": "judah",
+        "badge": 1,
+        "name": "Иуда",
+        "labelPos": [
+          596,
+          848
+        ]
+      },
+      {
+        "id": "simeon",
+        "badge": 6,
+        "name": "Симеон",
+        "labelPos": [
+          548,
+          874
+        ]
+      },
+      {
+        "id": "manasseh_e",
+        "badge": 4,
+        "name": "Манассия",
+        "labelPos": [
+          688,
+          690
+        ]
+      },
+      {
+        "id": "gad",
+        "badge": 7,
+        "name": "Гад",
+        "labelPos": [
+          684,
+          762
+        ]
+      },
+      {
+        "id": "reuben",
+        "badge": 8,
+        "name": "Рувим",
+        "labelPos": [
+          683,
+          836
+        ]
+      }
+    ]
+  }
+}

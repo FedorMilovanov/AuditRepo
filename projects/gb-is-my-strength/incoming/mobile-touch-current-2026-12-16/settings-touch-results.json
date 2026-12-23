@@ -1,0 +1,230 @@
+[
+  {
+    "viewport": {
+      "w": 320,
+      "h": 640
+    },
+    "theme": "light",
+    "snapshots": [
+      {
+        "top": 199,
+        "max": 276
+      },
+      {
+        "top": 276,
+        "max": 276
+      },
+      {
+        "top": 276,
+        "max": 276
+      },
+      {
+        "top": 276,
+        "max": 276
+      }
+    ],
+    "doneBox": {
+      "x": 165,
+      "y": 589.765625,
+      "width": 155,
+      "height": 44
+    },
+    "hit": {
+      "tag": "BUTTON",
+      "text": "Готово",
+      "same": true
+    },
+    "tapResult": "closed",
+    "themeAfter": "light"
+  },
+  {
+    "viewport": {
+      "w": 320,
+      "h": 640
+    },
+    "theme": "sepia",
+    "snapshots": [
+      {
+        "top": 197,
+        "max": 276
+      },
+      {
+        "top": 276,
+        "max": 276
+      },
+      {
+        "top": 276,
+        "max": 276
+      },
+      {
+        "top": 276,
+        "max": 276
+      }
+    ],
+    "doneBox": {
+      "x": 165,
+      "y": 589.765625,
+      "width": 155,
+      "height": 44
+    },
+    "hit": {
+      "tag": "BUTTON",
+      "text": "Готово",
+      "same": true
+    },
+    "tapResult": "closed",
+    "themeAfter": "sepia"
+  },
+  {
+    "viewport": {
+      "w": 320,
+      "h": 640
+    },
+    "theme": "dark",
+    "snapshots": [
+      {
+        "top": 204,
+        "max": 276
+      },
+      {
+        "top": 276,
+        "max": 276
+      },
+      {
+        "top": 276,
+        "max": 276
+      },
+      {
+        "top": 276,
+        "max": 276
+      }
+    ],
+    "doneBox": {
+      "x": 165,
+      "y": 589.765625,
+      "width": 155,
+      "height": 44
+    },
+    "hit": {
+      "tag": "BUTTON",
+      "text": "Готово",
+      "same": true
+    },
+    "tapResult": "closed",
+    "themeAfter": "dark"
+  },
+  {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "theme": "light",
+    "snapshots": [
+      {
+        "top": 165,
+        "max": 165
+      },
+      {
+        "top": 165,
+        "max": 165
+      },
+      {
+        "top": 165,
+        "max": 165
+      },
+      {
+        "top": 165,
+        "max": 165
+      }
+    ],
+    "doneBox": {
+      "x": 200,
+      "y": 793.59375,
+      "width": 190,
+      "height": 44
+    },
+    "hit": {
+      "tag": "BUTTON",
+      "text": "Готово",
+      "same": true
+    },
+    "tapResult": "closed",
+    "themeAfter": "light"
+  },
+  {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "theme": "sepia",
+    "snapshots": [
+      {
+        "top": 165,
+        "max": 165
+      },
+      {
+        "top": 165,
+        "max": 165
+      },
+      {
+        "top": 165,
+        "max": 165
+      },
+      {
+        "top": 165,
+        "max": 165
+      }
+    ],
+    "doneBox": {
+      "x": 200,
+      "y": 793.59375,
+      "width": 190,
+      "height": 44
+    },
+    "hit": {
+      "tag": "BUTTON",
+      "text": "Готово",
+      "same": true
+    },
+    "tapResult": "closed",
+    "themeAfter": "sepia"
+  },
+  {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "theme": "dark",
+    "snapshots": [
+      {
+        "top": 165,
+        "max": 165
+      },
+      {
+        "top": 165,
+        "max": 165
+      },
+      {
+        "top": 165,
+        "max": 165
+      },
+      {
+        "top": 165,
+        "max": 165
+      }
+    ],
+    "doneBox": {
+      "x": 200,
+      "y": 793.59375,
+      "width": 190,
+      "height": 44
+    },
+    "hit": {
+      "tag": "BUTTON",
+      "text": "Готово",
+      "same": true
+    },
+    "tapResult": "closed",
+    "themeAfter": "dark"
+  }
+]
