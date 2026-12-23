@@ -1,0 +1,39 @@
+{
+  "libsRoot": "/home/user/arena-webkit-clean3/libs",
+  "prunedOptionalElfs": 18,
+  "browserDir": "/home/user/arena-webkit-clean3/browsers/webkit-2388",
+  "declaredSonames": 574,
+  "expectedSonames": 0,
+  "sonameCountMatches": true,
+  "sonamesResolvingOutsideBundle": [],
+  "absoluteSymlinks": [],
+  "escapingSymlinks": [],
+  "bundleElfFiles": 875,
+  "originalBrowserElfFiles": 25,
+  "missingLddLibraries": [],
+  "maxGlibcByElf": {
+    "2.14": 230,
+    "2.15": 3,
+    "2.16": 2,
+    "2.17": 13,
+    "2.2.5": 14,
+    "2.27": 6,
+    "2.28": 15,
+    "2.29": 101,
+    "2.3.4": 2,
+    "2.32": 10,
+    "2.33": 62,
+    "2.34": 143,
+    "2.35": 19,
+    "2.36": 6,
+    "2.4": 224,
+    "2.7": 23
+  },
+  "elfsRequiringNewerGlibc": [],
+  "absoluteRunpaths": [],
+  "absoluteHostPathsInConfigs": {
+    "etc/fonts/fonts.conf": [],
+    "usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders.cache": []
+  },
+  "ok": true
+}

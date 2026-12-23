@@ -1,0 +1,339 @@
+{
+  "schemaVersion": "2026-12-14-w15-npm-provenance-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "source": "https://registry.npmjs.org",
+  "rows": [
+    {
+      "package": "@tesseract.js-data/eng",
+      "requestedVersion": "1.0.0",
+      "registryStatus": 200,
+      "resolvedVersion": "1.0.0",
+      "license": "MIT",
+      "distShasum": "285a3f1fb419e8e67bdee93ce288b02bb9097f0a",
+      "distIntegrity": "sha512-mbTumm6KQPUHyzTPQaF3ObXYnx0SqqfV2nabqFVQBwD6Kl7PhGSLSzOlfFTWy0P3BjghaSKA2W9GB19Jk+ZcTg==",
+      "distTarball": "https://registry.npmjs.org/@tesseract.js-data/eng/-/eng-1.0.0.tgz",
+      "dependencies": {},
+      "localTarball": "tesseract.js-data-eng-1.0.0.tgz",
+      "localTarballBytes": 13839644,
+      "localTarballSha256": "c9bddf2e2f0a214ac7918f3f4a3caf45e09ce8674fe26662ae7787ac8927f7bb",
+      "binMembers": [],
+      "hasInstallJs": false,
+      "traineddataMembers": [
+        "package/4.0.0/eng.traineddata.gz",
+        "package/4.0.0_best_int/eng.traineddata.gz"
+      ],
+      "memberCount": 5
+    },
+    {
+      "package": "@tesseract.js-data/rus",
+      "requestedVersion": "1.0.0",
+      "registryStatus": 200,
+      "resolvedVersion": "1.0.0",
+      "license": "MIT",
+      "distShasum": "80f9f16b3ebbabeabfde00b4969784436eea3c67",
+      "distIntegrity": "sha512-GVOaLultru90gsuVGjXyPCKsg4SMeExnqSnzb8Gb+9zZ0F4wbA6bgWu/metQlcmU7OwTnYVd4UdSH9D4yBMZEA==",
+      "distTarball": "https://registry.npmjs.org/@tesseract.js-data/rus/-/rus-1.0.0.tgz",
+      "dependencies": {},
+      "localTarball": "tesseract.js-data-rus-1.0.0.tgz",
+      "localTarballBytes": 11283394,
+      "localTarballSha256": "57b66bc5becf6ecfeb337c4eecf3d9770e17e3ea9f2c9c28e308c5cd04ce1be2",
+      "binMembers": [],
+      "hasInstallJs": false,
+      "traineddataMembers": [
+        "package/4.0.0/rus.traineddata.gz",
+        "package/4.0.0_best_int/rus.traineddata.gz"
+      ],
+      "memberCount": 5
+    },
+    {
+      "package": "@tesseract.js-data/deu",
+      "requestedVersion": "1.0.0",
+      "registryStatus": 200,
+      "resolvedVersion": "1.0.0",
+      "license": "MIT",
+      "distShasum": "a40d8e00ce3a54781d6ec2c31d833d8b692b1a8f",
+      "distIntegrity": "sha512-3ter1p2gFAiCd5CMC+PodZ9YY2UDomkKj+ytlKeeZqOUmhLx1SDnYPf5zog0g5MBbxYveW+8omI3PUflqHfZ4Q==",
+      "distTarball": "https://registry.npmjs.org/@tesseract.js-data/deu/-/deu-1.0.0.tgz",
+      "dependencies": {},
+      "localTarball": "tesseract.js-data-deu-1.0.0.tgz",
+      "localTarballBytes": 8411089,
+      "localTarballSha256": "929782d1d505ae09a568c41f2ea73182e84bb323205340abd72654584cd27b2c",
+      "binMembers": [],
+      "hasInstallJs": false,
+      "traineddataMembers": [
+        "package/4.0.0/deu.traineddata.gz",
+        "package/4.0.0_best_int/deu.traineddata.gz"
+      ],
+      "memberCount": 5
+    },
+    {
+      "package": "@tesseract.js-data/fra",
+      "requestedVersion": "1.0.0",
+      "registryStatus": 200,
+      "resolvedVersion": "1.0.0",
+      "license": "MIT",
+      "distShasum": "fbcfa9be69141b4c4fced96ea968ce497d28d882",
+      "distIntegrity": "sha512-pp58gMaoyidoBBLd5y5rnf0WW0Y1994QrGqZrYatITqIU/AReUJMykD+YY3JDgvnmgz7uAx1UmhjjuyEmV8JEA==",
+      "distTarball": "https://registry.npmjs.org/@tesseract.js-data/fra/-/fra-1.0.0.tgz",
+      "dependencies": {},
+      "localTarball": "tesseract.js-data-fra-1.0.0.tgz",
+      "localTarballBytes": 6959264,
+      "localTarballSha256": "ffcef66c64e763499d56ea3f8d7470215390b7c3ab8f33df19a2ab0f2d88c0e5",
+      "binMembers": [],
+      "hasInstallJs": false,
+      "traineddataMembers": [
+        "package/4.0.0/fra.traineddata.gz",
+        "package/4.0.0_best_int/fra.traineddata.gz"
+      ],
+      "memberCount": 5
+    },
+    {
+      "package": "@tesseract.js-data/dan",
+      "requestedVersion": "1.0.0",
+      "registryStatus": 200,
+      "resolvedVersion": "1.0.0",
+      "license": "MIT",
+      "distShasum": "718a8ee618476d013d7396c565869bb3968fab70",
+      "distIntegrity": "sha512-nlR/VS/YKJs8u0SSa3C+wUTIopPIKwVG016T4/Lk2BsUOME3EkXgHWyGbzfobd5+6dwA+FYaUB17GVgIo7Zphg==",
+      "distTarball": "https://registry.npmjs.org/@tesseract.js-data/dan/-/dan-1.0.0.tgz",
+      "dependencies": {},
+      "localTarball": "tesseract.js-data-dan-1.0.0.tgz",
+      "localTarballBytes": 6580275,
+      "localTarballSha256": "2b29e1c31afa7607940ea7cc933092fe6299ae4697d05b9446b95507c6bee4c5",
+      "binMembers": [],
+      "hasInstallJs": false,
+      "traineddataMembers": [
+        "package/4.0.0/dan.traineddata.gz",
+        "package/4.0.0_best_int/dan.traineddata.gz"
+      ],
+      "memberCount": 5
+    },
+    {
+      "package": "@tesseract.js-data/spa",
+      "requestedVersion": "1.0.0",
+      "registryStatus": 200,
+      "resolvedVersion": "1.0.0",
+      "license": "MIT",
+      "distShasum": "8cd3c04f10519916a6b85101001c4628a1a0a257",
+      "distIntegrity": "sha512-9Ln+QKq/TNu4Hy4aOp5b4nXo9U0C6IqJMzNDpAJZe/fNtz6jXG9G/hQgR/Irxj+RGf0M7Xy1MNx1yl4wQUIfeg==",
+      "distTarball": "https://registry.npmjs.org/@tesseract.js-data/spa/-/spa-1.0.0.tgz",
+      "dependencies": {},
+      "localTarball": "tesseract.js-data-spa-1.0.0.tgz",
+      "localTarballBytes": 10436372,
+      "localTarballSha256": "b6814aa0f4f672c6772b9a5323b85c19887d030ffcf571e5c41a8b066fbb9d16",
+      "binMembers": [],
+      "hasInstallJs": false,
+      "traineddataMembers": [
+        "package/4.0.0/spa.traineddata.gz",
+        "package/4.0.0_best_int/spa.traineddata.gz"
+      ],
+      "memberCount": 5
+    },
+    {
+      "package": "tesseract.js",
+      "requestedVersion": "5.1.1",
+      "registryStatus": 200,
+      "resolvedVersion": "5.1.1",
+      "license": "Apache-2.0",
+      "distShasum": "7bfaca1c103ba0ce3ddf5e101f0692802a01f880",
+      "distIntegrity": "sha512-lzVl/Ar3P3zhpUT31NjqeCo1f+D5+YfpZ5J62eo2S14QNVOmHBTtbchHm/YAbOOOzCegFnKf4B3Qih9LuldcYQ==",
+      "distTarball": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-5.1.1.tgz",
+      "dependencies": {
+        "bmp-js": "^0.1.0",
+        "is-url": "^1.2.4",
+        "zlibjs": "^0.3.1",
+        "idb-keyval": "^6.2.0",
+        "node-fetch": "^2.6.9",
+        "is-electron": "^2.2.2",
+        "tesseract.js-core": "^5.1.1",
+        "regenerator-runtime": "^0.13.3",
+        "wasm-feature-detect": "^1.2.11",
+        "opencollective-postinstall": "^2.0.3"
+      },
+      "localTarball": "tesseract.js-5.1.1.tgz",
+      "localTarballBytes": 629862,
+      "localTarballSha256": "0d08b3722256aacfc652d03b68183a9ed3c997b54778842e7db73ff08a6ae81a",
+      "binMembers": [],
+      "hasInstallJs": false,
+      "traineddataMembers": [],
+      "memberCount": 80
+    },
+    {
+      "package": "tesseract.js-core",
+      "requestedVersion": "5.1.1",
+      "registryStatus": 200,
+      "resolvedVersion": "5.1.1",
+      "license": "Apache-2.0",
+      "distShasum": "2b6f3ef28dd109bf4efdbc8fff70bd11adac8b85",
+      "distIntegrity": "sha512-KX3bYSU5iGcO1XJa+QGPbi+Zjo2qq6eBhNjSGR5E5q0JtzkoipJKOUQD7ph8kFyteCEfEQ0maWLu8MCXtvX5uQ==",
+      "distTarball": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-5.1.1.tgz",
+      "dependencies": {},
+      "localTarball": "tesseract.js-core-5.1.1.tgz",
+      "localTarballBytes": 11318242,
+      "localTarballSha256": "8c1c83c01ecbfcaeb62a5a2d1023ea98162cad082aa47b9c2c39c129847dba8a",
+      "binMembers": [],
+      "hasInstallJs": false,
+      "traineddataMembers": [],
+      "memberCount": 16
+    },
+    {
+      "package": "@sparticuz/chromium",
+      "requestedVersion": "158.0.1",
+      "registryStatus": 200,
+      "resolvedVersion": "158.0.1",
+      "license": "MIT",
+      "distShasum": "8b870947c4407699d60b884236adcbe1ae1006d7",
+      "distIntegrity": "sha512-Dke+49EVhHZTFiaNV65V7+U0WCQMvQp1cDSs14zy5lSPu5hQgkv0Z13L9JOCfTKMGImHEhN9R/BlOugLE+G5Vw==",
+      "distTarball": "https://registry.npmjs.org/@sparticuz/chromium/-/chromium-158.0.1.tgz",
+      "dependencies": {
+        "modern-tar": "^0.8.7"
+      },
+      "localTarball": "sparticuz-chromium-158.0.1.tgz",
+      "localTarballBytes": 76429276,
+      "localTarballSha256": "7501f4d7659320a25c86568246c2ca87f5517860fb4af0e165d67c2e940fb84e",
+      "binMembers": [
+        "package/bin/al2023.tar.br",
+        "package/bin/chromium.br",
+        "package/bin/fonts.tar.br",
+        "package/bin/swiftshader.tar.br"
+      ],
+      "hasInstallJs": false,
+      "traineddataMembers": [],
+      "memberCount": 15
+    },
+    {
+      "package": "@sparticuz/chromium-min",
+      "requestedVersion": "158.0.1",
+      "registryStatus": 200,
+      "resolvedVersion": "158.0.1",
+      "license": "MIT",
+      "distShasum": "d75e5239675566f87e1ad7f5de26624c826c9619",
+      "distIntegrity": "sha512-7W1rl6vtWG/evafxNQm5ZZdxi34gVssirahT0gZvtd6paygrrKGEyHNn9I7NL6/CF9wAtc4YpfCzXEzdkpviTA==",
+      "distTarball": "https://registry.npmjs.org/@sparticuz/chromium-min/-/chromium-min-158.0.1.tgz",
+      "dependencies": {
+        "modern-tar": "^0.8.7"
+      },
+      "localTarball": "sparticuz-chromium-min-158.0.1.tgz",
+      "localTarballBytes": 15566,
+      "localTarballSha256": "4b1d251dce5d8800d28277a45160971fed7a465af8f010607a92b27027277c86",
+      "binMembers": [],
+      "hasInstallJs": false,
+      "traineddataMembers": [],
+      "memberCount": 11
+    },
+    {
+      "package": "@playwright/browser-firefox",
+      "requestedVersion": "1.66.0",
+      "registryStatus": 200,
+      "resolvedVersion": "1.66.0",
+      "license": "Apache-2.0",
+      "distShasum": "628b4ca5489d0d1a77da56505dda87ae83a4f699",
+      "distIntegrity": "sha512-aajFHyUXYD6GXcO8ExsZaeyOu621zctU35OHS2HD/TUxInShXIJDCBvMZ7KS0zrDNcghWie6HC1EwLWMgR1nuQ==",
+      "distTarball": "https://registry.npmjs.org/@playwright/browser-firefox/-/browser-firefox-1.66.0.tgz",
+      "dependencies": {
+        "playwright-core": "1.66.0"
+      },
+      "localTarball": "playwright-browser-firefox-1.66.0.tgz",
+      "localTarballBytes": 4950,
+      "localTarballSha256": "354ab6c028c1f122c243805fb411e2d931bc9e9c12aff34ec1e45d84395e2d1b",
+      "binMembers": [],
+      "hasInstallJs": true,
+      "traineddataMembers": [],
+      "memberCount": 8
+    },
+    {
+      "package": "playwright-firefox",
+      "requestedVersion": "1.66.0",
+      "registryStatus": 200,
+      "resolvedVersion": "1.66.0",
+      "license": "Apache-2.0",
+      "distShasum": "62add3f3ea954dd52842bd5cc0a59b20c08d3d7f",
+      "distIntegrity": "sha512-kYNt28SxEbBHNgj/S5y8Ug3r9QLN2+jGqFHFiWN42hp1cs+KO9DsRTipd5B9NaYPK4WLwdBs4zw/Bdzws8FfpQ==",
+      "distTarball": "https://registry.npmjs.org/playwright-firefox/-/playwright-firefox-1.66.0.tgz",
+      "dependencies": {
+        "playwright-core": "1.66.0"
+      },
+      "localTarball": "playwright-firefox-1.66.0.tgz",
+      "localTarballBytes": 5133,
+      "localTarballSha256": "6be7efd45e249544ef6ad41a7871858d0fa7f46df179a8f50053557ee83dc140",
+      "binMembers": [],
+      "hasInstallJs": true,
+      "traineddataMembers": [],
+      "memberCount": 9
+    },
+    {
+      "package": "geckodriver",
+      "requestedVersion": "8.0.0",
+      "registryStatus": 200,
+      "resolvedVersion": "8.0.0",
+      "license": "MIT",
+      "distShasum": "2691f270c43a8dbfbb6f42aad7a916371f3ac2ec",
+      "distIntegrity": "sha512-2jGCA6deI5MAjODxmHljPqvaUccGbeeqMUHXlW4k3FNDp4YDpxSI+P5QG+w5KIsnCeuGEfTTNi2euKqHI1eD6Q==",
+      "distTarball": "https://registry.npmjs.org/geckodriver/-/geckodriver-8.0.0.tgz",
+      "dependencies": {
+        "undici": "^8.11.2",
+        "decamelize": "^6.0.1",
+        "modern-tar": "^0.8.5",
+        "@zip.js/zip.js": "^2.23.0"
+      }
+    },
+    {
+      "package": "playwright-core",
+      "requestedVersion": "1.66.0",
+      "registryStatus": 200,
+      "resolvedVersion": "1.66.0",
+      "license": "Apache-2.0",
+      "distShasum": "ecaf760ace3fb26b085d7c8210b0e875eb1bd3b4",
+      "distIntegrity": "sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==",
+      "distTarball": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.0.tgz",
+      "dependencies": {},
+      "localTarball": "playwright-core-1.66.0.tgz",
+      "localTarballBytes": 3274058,
+      "localTarballSha256": "48c71e982a7bfa578df2dd534f26aab915d19e85ea7aa931ea550da25ef30890",
+      "binMembers": [
+        "package/bin/install_media_pack.ps1",
+        "package/bin/install_webkit_wsl.ps1",
+        "package/bin/reinstall_chrome_beta_linux.sh",
+        "package/bin/reinstall_chrome_beta_mac.sh",
+        "package/bin/reinstall_chrome_beta_win.ps1",
+        "package/bin/reinstall_chrome_stable_linux.sh",
+        "package/bin/reinstall_chrome_stable_mac.sh",
+        "package/bin/reinstall_chrome_stable_win.ps1",
+        "package/bin/reinstall_msedge_beta_linux.sh",
+        "package/bin/reinstall_msedge_beta_mac.sh",
+        "package/bin/reinstall_msedge_beta_win.ps1",
+        "package/bin/reinstall_msedge_dev_linux.sh",
+        "package/bin/reinstall_msedge_dev_mac.sh",
+        "package/bin/reinstall_msedge_dev_win.ps1",
+        "package/bin/reinstall_msedge_stable_linux.sh",
+        "package/bin/reinstall_msedge_stable_mac.sh",
+        "package/bin/reinstall_msedge_stable_win.ps1"
+      ],
+      "hasInstallJs": false,
+      "traineddataMembers": [],
+      "memberCount": 125
+    },
+    {
+      "package": "@sparticuz/firefox",
+      "requestedVersion": null,
+      "registryStatus": 404
+    },
+    {
+      "package": "firefox-bin",
+      "requestedVersion": null,
+      "registryStatus": 404
+    }
+  ],
+  "findings": {
+    "fullChromiumHasBinMembers": true,
+    "minChromiumHasBinMembers": false,
+    "firefoxStubsHaveInstallJs": true,
+    "firefoxStubsHaveNoBinMembers": true,
+    "sixLanguageDataPackages": 6,
+    "absentFirefoxPackages": [
+      "@sparticuz/firefox",
+      "firefox-bin"
+    ]
+  },
+  "limits": "Registry metadata and local tarball inspection only; no official Firefox CDN, GitHub release asset, Mozilla host, browser download or system install was attempted. A 404 is not proof that no third-party route exists."
+}

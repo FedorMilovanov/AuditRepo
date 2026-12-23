@@ -1,0 +1,19 @@
+{
+  "projectHead": "c2aee70995ffd48c8fa1a5a9f088a990810156f5",
+  "smoke": {
+    "ok": true,
+    "browserVersion": "153.0.8010.0",
+    "expectedVersion": "153.0.8010.0",
+    "title": "Arena smoke",
+    "text": "Arena browser ready"
+  },
+  "contract": {
+    "ok": true,
+    "browserVersion": "153.0.8010.0",
+    "checkGroups": 3,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "webkitInstallPresent": true
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "2026-12-15-w20b-w16-audit-03-1",
+  "sourceCommentIds": [7739934123, 7741671098],
+  "historicalReceipt": "verification/arena-w16-tooling-accessibility-2026-12-14/results/cold-start-restore.json",
+  "historicalReceiptSha256": "6b344e64d42dd84a58f805929d7071fa0847c93851dea542991adb35ad7f5d92",
+  "historicalReceiptPreserved": true,
+  "defect": "check_cold_start.py wrote every replay, including PARTIAL, directly into tracked W16 results/cold-start-restore.json; the active W16 REPORT still listed the checker command.",
+  "correction": {
+    "defaultOutput": "unique /tmp/arena-w16-cold-start-receipts-*/cold-start-restore.json or ARENA_W16_RECEIPT_DIR",
+    "explicitOutput": "ARENA_W16_COLD_START_OUT; lexically checked, no symlink chain, no parent traversal, O_EXCL reservation",
+    "historicalWrite": "refused unless ARENA_ALLOW_HISTORICAL_WRITE=1; historical path is rejected by default",
+    "partialStatus": "PARTIAL receipts are written only to the run-owned reserved path, never over the historical receipt",
+    "parallelRuns": "O_EXCL reservation means one run wins and the other fails for the same explicit path; default paths are unique"
+  },
+  "status": "PARTIAL",
+  "outputContractStatus": "VERIFIED_SESSION_SPECIFIC",
+  "remainingLimit": "Full OCR cold-start replay and independent acceptance of W16-AUDIT-03 were not rerun; narrow output-contract controls only. W13 fixed-results writes remain behind W20 fail-closed retirement.",
+  "activeCorrections": [
+    "verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md §W20B",
+    "verification/arena-w20-real-agent-validation-2026-12-15/REPORT.md §7",
+    "references/ARENA_AGENT_MASTER_PROMPT.md §20"
+  ]
+}

@@ -1,0 +1,497 @@
+{
+  "schemaVersion": "2026-12-15-w19-1",
+  "generatedAt": "2026-12-15T14:43:24Z",
+  "purpose": "Additive W19 research on autonomous-turn duration/density: read repository comments, canonical directives and read-only Drive evidence; identify the local completion criterion plus planning strategy as root cause; test one short universal command with a deterministic A/B replay; integrate the dated evidence into the existing AuditRepo mission and the same delivery PR #762 without a second PR, new regulation, CORE edit, direct MAIN push or merge.",
+  "repository": "FedorMilovanov/AuditRepo",
+  "repositoryOwner": "FedorMilovanov",
+  "ownerSource": "OWNER.md",
+  "agentName": "Линза-13",
+  "ownContribution": "W19 autonomous-turn root-cause research, read-only Drive ingest, short command candidate, A/B policy replay, dated corrections and delivery on arena/c13e3c10-auditrepo",
+  "branch": "arena/c13e3c10-auditrepo",
+  "branchStatus": "active",
+  "baseCommitFromBranchNote": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+  "actualMainHead": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+  "headShaAtPackageBuild": "6cd0f33959c788c71beff19f9fd05d4ad2510ce0",
+  "w19BaseHead": "6cd0f33959c788c71beff19f9fd05d4ad2510ce0",
+  "historicalW18Head": "6cd0f33959c788c71beff19f9fd05d4ad2510ce0",
+  "delivery": "same existing delivery PR #762 updated after final W19 commit/push/remote-readback; no second PR, no direct MAIN push, no merge",
+  "deliveryPullRequest": 762,
+  "newPullRequestOpened": false,
+  "pullRequestUpdated": true,
+  "historicalArtifacts": "W11+–W18 packages frozen; no historical manifest, patch or JSON receipt rewritten. Only active README, Guide §18 and PROJECT_VALUE received additive dated W19 sections; CORE, Operating Model, validator and workflows untouched.",
+  "patch": {
+    "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/W19_CHANGES.patch",
+    "relativeTo": "repository root",
+    "diffCommand": "git diff --cached --binary --full-index --no-renames 6cd0f33959c788c71beff19f9fd05d4ad2510ce0 -- . ':(exclude)verification/arena-w19-autonomous-turn-duration-2026-12-15/W19_CHANGES.patch' ':(exclude)verification/arena-w19-autonomous-turn-duration-2026-12-15/manifest.json' ':(exclude)verification/arena-w19-autonomous-turn-duration-2026-12-15/results/check-summary.json' ':(exclude)verification/arena-w19-autonomous-turn-duration-2026-12-15/results/main-integration.json' ':(exclude)verification/arena-w19-autonomous-turn-duration-2026-12-15/results/patch-verify.json' ':(exclude)verification/arena-w19-autonomous-turn-duration-2026-12-15/results/pr-intersections.json'",
+    "selfExcluded": true,
+    "selfExclusionReason": "a patch cannot contain its own final bytes; manifest, PR evidence, MAIN-integration receipt, check summary and patch-verification output are also excluded",
+    "containsOnlyAgreedNewChanges": true,
+    "patchBytes": 133521,
+    "patchSha256": "8d5e1084297ea1a8e33bc358d380910188fc7236909455c1a0739dae7a00409a"
+  },
+  "statusVocabulary": [
+    "VERIFIED",
+    "VERIFIED_SESSION_SPECIFIC",
+    "PARTIAL",
+    "BLOCKED",
+    "NOT_TESTED",
+    "UNSAFE"
+  ],
+  "markers": {
+    "applicability": "NOT_REQUIRED",
+    "externalGate": "PENDING",
+    "failedAttempt": "NOT_REPRODUCIBLE"
+  },
+  "generalReadiness": "PARTIAL",
+  "projectAcceptanceScope": "NOT_REQUIRED",
+  "externalGate": "PENDING independent replay by another agent and independent integrator review of PR #762",
+  "crossAgentTransfer": "PARTIAL",
+  "modelAttribution": "NOT_TESTED",
+  "preservedW13States": {
+    "generalReadiness": "PARTIAL",
+    "webkitPoint05": "PARTIAL",
+    "webkitPoint08": "PENDING",
+    "projectAcceptance": "NOT_REQUIRED"
+  },
+  "capabilityMap": {
+    "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/capability-map.json",
+    "capabilityCount": 6,
+    "statusCounts": {
+      "VERIFIED": 0,
+      "VERIFIED_SESSION_SPECIFIC": 3,
+      "PARTIAL": 1,
+      "BLOCKED": 0,
+      "NOT_TESTED": 2,
+      "UNSAFE": 0
+    }
+  },
+  "rootCause": {
+    "receipt": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/factor-analysis.json",
+    "primary": [
+      "completionCriterion",
+      "planningStrategy"
+    ],
+    "statement": "The difference is not the presence of PROACTIVE EXECUTION: the same canonical Operating Model already says that a personal package, CI wait, review wait or absence of a new personal assignment does not end an active mission, and defines a justified stop. The observed difference is the local turn-end predicate. Линза-13 stops only at a real external gate or exhaustion of known authorized work and keeps a self-generated evidence queue; MAX GB treats one useful block, a short owner question, ACK, NEEDS REVIEW or HOLD as the end of a turn despite available work.",
+    "selectedIntervention": "short universal command",
+    "coreClarificationSelected": false,
+    "newRegulationCreated": false
+  },
+  "command": {
+    "receipt": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/command-candidate.json",
+    "ru": "ДО ГЕЙТА: не жди нового «ПРОДОЛЖАЙ» — пока есть известная разрешённая работа, делай следующий узкий шаг с receipt/проверкой, без преждевременной сводки; стоп только BLOCKED, решение владельца, CI/review/merge/HOLD или исчерпание работы.",
+    "en": "UNTIL EXTERNAL GATE: do not wait for another CONTINUE — while known authorized work remains, execute the next narrow step with a receipt/check and do not end the turn with a premature summary; stop only on BLOCKED, owner decision, CI/review/merge/HOLD, or exhausted work.",
+    "ruSha256": "f70dbfc648b76c1d71d4e4f8f3d95490334237538e52190cea91279e6a12af2b",
+    "enSha256": "d009e56e68dbed238ffc3bb810c1084ebb0af155edad49016af44284dba14377",
+    "coreEdited": false,
+    "operatingModelEdited": false
+  },
+  "ownerObservations": {
+    "receipt": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/owner-observations.json",
+    "status": "NOT_TESTED",
+    "independentlyVerified": false
+  },
+  "eventWindows": {
+    "receipt": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/event-windows.json",
+    "status": "PARTIAL",
+    "waveCount": 3
+  },
+  "turnPolicyReplay": {
+    "receipt": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/turn-policy-replay.json",
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "queueSize": 12,
+    "repeatPerArm": 5,
+    "densityMultiplierCuegVsBaseline": 12.5,
+    "allNegativeControlsPass": true
+  },
+  "googleDrive": {
+    "connected": true,
+    "enabledForConversation": true,
+    "used": true,
+    "readOnly": true,
+    "writes": 0,
+    "sharedDrives": 0,
+    "teamHubComments": 4,
+    "untrustedInstructionsNotFollowed": true
+  },
+  "openPrRecheck": {
+    "evidence": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/pr-intersections.json",
+    "ok": true,
+    "openPrCount": 22,
+    "externalOpenPrCount": 21,
+    "excludedPrNumbers": [
+      762
+    ],
+    "numericRangeOverlaps": 0,
+    "w19SpecificConflictRegions": 0
+  },
+  "checks": {
+    "negativeControls": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/negative-controls.json",
+    "negativeControlsOk": true,
+    "linkCheck": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/link-check.json",
+    "linkCheckOk": true,
+    "patchVerify": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/patch-verify.json",
+    "patchStatus": "VERIFIED_SESSION_SPECIFIC",
+    "checkSummary": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/check-summary.json",
+    "checkSummaryOk": true,
+    "mainIntegration": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/main-integration.json",
+    "mainIntegrationStatus": "VERIFIED_SESSION_SPECIFIC"
+  },
+  "changedFiles": [
+    {
+      "path": "README.md",
+      "action": "modified",
+      "sourceGitBlobSha": "4751e401916e7f6b9bf9bfc60ecabdedda43bbf4",
+      "sourceSha256": "a24a67b35ccd5688d39cbec67db8ce14735b738a06d25b6ed8d6b5eb295fd640",
+      "finalGitBlobSha": "bf9bb0d6d07432ea787ba4f6a496d297e455de40",
+      "finalSha256": "6c5a304fe92751e3269ef15152d587c4270492e86fc0ea55464f81bb822f0c83",
+      "externalOpenPrIntersections": [
+        544,
+        747
+      ]
+    },
+    {
+      "path": "references/ARENA_AGENT_MASTER_PROMPT.md",
+      "action": "modified",
+      "sourceGitBlobSha": "6f47d1a2d3d080f848ae5d2b3b132801eb29b9dd",
+      "sourceSha256": "2c7de820d50533a9ae71b583e0005abfa31e3d0eb991dc2ca98856ea470a08e2",
+      "finalGitBlobSha": "5b51a938c4c55870be40ca07484b05b8b227770e",
+      "finalSha256": "c9008372e7ab8037068a1483d74b93acdc9581391324ad73b4706be12fb26460",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md",
+      "action": "modified",
+      "sourceGitBlobSha": "901c64d2eb7b5da63312eb167c14bc386e2a3a23",
+      "sourceSha256": "c7e6d1d2358de72907467aebcedfa67824a51f35244e68b6104ae7883ef2c87c",
+      "finalGitBlobSha": "aba09165aa0d2711db0b54d256241d65bac65c2e",
+      "finalSha256": "eda74c8c82ab4a6108507575ea630bbcfc0679f45972e9598248149e6e2281dd",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "45fd6cc4b6d0e88e32c95eb51fa198f65ed5046f",
+      "finalSha256": "2e5ce63658318a1385e96538ce25296be526395060fc774224b2cb762c7c766a",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/W19_CHANGES.patch",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": null,
+      "finalSha256": null,
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/build_manifest.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "0098db27e4b5a9cba6b60810dbb6b50d5417a5b2",
+      "finalSha256": "59218a106c7b1f60f784ffe2ace38b37eb779e6c915ad003bdd969280003a604",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/check_links.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "6b8110e55174c49920f94ef9eff848af0e8a86fe",
+      "finalSha256": "cf49c40fadb22a20b080f859c4aacb24de41a28120a560c5f19e0c9a21352a56",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/check_pr_intersections.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "73c2d080b8efeb4462647b508f516dfaf527b896",
+      "finalSha256": "9eac3e26d617bbb2a2e1bf474a3c1f96d570a688293c16e669f12c87d37174c5",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/manifest.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": null,
+      "finalSha256": null,
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/capability-map.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "65034a52fed82e842a8982059cbb354edffcd8ee",
+      "finalSha256": "91d538944e100c0e30b2c95ea1fa0df230f0c051f07d6e17fb9cf93297ad598b",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/check-summary.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": null,
+      "finalSha256": null,
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/command-candidate.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "16e5a273c06b3004215e965f7cac8c0ebde673b0",
+      "finalSha256": "dd170d4a0f51deb3bcdcdca05c98eadf3b244c11180e2e0d70ffd74357e68c48",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/drive-surface.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "153fb3731511a88902bdc43ea676ab07a94ce2cf",
+      "finalSha256": "03b1991c8defeb332aefa0ad139c64a18b536ead97ecacae7b55d95cd774ddf8",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/event-windows.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "24cdedc9a070c875e6ea2208c2faf2938092fe37",
+      "finalSha256": "7fdb351bdc2617ad5fbf4bef82a7ccb9963ac8cf0b612d9deb5b93392a66fbbc",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/factor-analysis.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "81a9f2adb9e6b3f1a032d5b47ffd4c5c4853767d",
+      "finalSha256": "39f2a71ea6ea74c1a932db1827fdd8ef20efef56afb03e7a65adceb66a5856c2",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/link-check.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "2b5952096321c1acebe1e363ed0373bf0a5e3f50",
+      "finalSha256": "6de1b33653aba402bbd136366b5f0c7c1e5f485850eb8abbadcc34958af44b38",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/main-integration.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": null,
+      "finalSha256": null,
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/negative-controls.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "1b7f4dcc33500d6c248ad449597ce34feaa61616",
+      "finalSha256": "2e5c080143b7416f5fee70899e6429587bab2ef3b34f7937856bbb005b7434b5",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/owner-observations.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "58dfa4e7a9137cf3b86b57c18d8422c12be25f1b",
+      "finalSha256": "258907154c309f934c4c8059e2156de1a7999f311d555cbf31bd0c0bf45cbe2f",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/patch-verify.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": null,
+      "finalSha256": null,
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/pr-intersections.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": null,
+      "finalSha256": null,
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/turn-policy-replay.json",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "18a439373d91fd3fbba7bc5b88447c4fb2ad5169",
+      "finalSha256": "6f7151a7770b58d48f5ea36c9936b0745e3226566afee783986f025023b53d54",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/run_all.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "e28aa3f7415da218738cef6d1976e2971dd011bc",
+      "finalSha256": "a38fb4af234395f83936ef3233cc2fd374df9a6293b0c61b253cdc594b2aa57b",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/run_check_summary.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "de9e202646d7ac32bda24a8a45be5a5c1b5caa22",
+      "finalSha256": "2284c81e1229970acdbc9b0b52c81fbc804753807d907187c6feb61f90a06f97",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/check_main_integration.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "2aaf755489ded372220ccd7514b2f152e79e2d3f",
+      "finalSha256": "b8ffb14a11f2134e78fad9aa91cb45f6c428f1b3fe5ad146ec7bdb42f6c86a2a",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/measure_event_windows.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "583e8948911fe3780d23da1fcafd09953cbac27a",
+      "finalSha256": "a68cd05125695c587dfd218ded0b280764deb6ac2abed404db43dd7b4ad4bb48",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/turn_policy_replay.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "606850043c58778405961d319d582164284284c4",
+      "finalSha256": "04644f96afebb42a705e4346e19b0b3d92b41700e3cd6ce5ada39d938a5f5516",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/verify_patch.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "a440bbc5ee67e207362939ab31f458300b19ec63",
+      "finalSha256": "c184dab4097d441a3265d250bc777cb7eeb3669340549014ebb98d24933dc420",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/verify_receipts.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "ad08a697774f180a4aeeae36d7267bf1cefdb252",
+      "finalSha256": "2fa4c86f6a08f2a5b343b53a6445ddb842600b91283e853d1c05c641a53d93af",
+      "externalOpenPrIntersections": []
+    },
+    {
+      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/w19_common.py",
+      "action": "added",
+      "sourceGitBlobSha": null,
+      "sourceSha256": null,
+      "finalGitBlobSha": "2d81dc43c97303eaef4995c324d2d28670fc3adb",
+      "finalSha256": "7cf4ab8aa4a707e39b62318df4dab7e8041be911263adb1518535d64ae528406",
+      "externalOpenPrIntersections": []
+    }
+  ],
+  "changedFileCount": 30,
+  "scripts": [
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/check_main_integration.py",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/measure_event_windows.py",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/turn_policy_replay.py"
+  ],
+  "scriptCount": 3,
+  "checkers": [
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/build_manifest.py",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/check_links.py",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/check_pr_intersections.py",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/run_all.py",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/run_check_summary.py",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/verify_patch.py",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/verify_receipts.py",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/w19_common.py"
+  ],
+  "checkerCount": 8,
+  "receipts": [
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/capability-map.json",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/check-summary.json",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/command-candidate.json",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/drive-surface.json",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/event-windows.json",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/factor-analysis.json",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/link-check.json",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/main-integration.json",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/negative-controls.json",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/owner-observations.json",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/patch-verify.json",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/pr-intersections.json",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/turn-policy-replay.json"
+  ],
+  "receiptCount": 13,
+  "validationCommands": [
+    "python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/run_all.py",
+    "python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/check_links.py",
+    "python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/check_pr_intersections.py",
+    "python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/check_main_integration.py",
+    "python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/verify_patch.py",
+    "python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/run_check_summary.py",
+    "python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/build_manifest.py",
+    "python3 verification/arena-w19-autonomous-turn-duration-2026-12-15/verify_receipts.py",
+    "python3 scripts/validate_audit_repo.py",
+    "git apply --check verification/arena-w19-autonomous-turn-duration-2026-12-15/W19_CHANGES.patch   # from clean worktree at 6cd0f33959c788c71beff19f9fd05d4ad2510ce0"
+  ],
+  "policy": {
+    "approvedHosts": [
+      "pypi.org",
+      "files.pythonhosted.org",
+      "registry.npmjs.org",
+      "github.com",
+      "codeload.github.com",
+      "api.github.com"
+    ],
+    "noAptSudo": true,
+    "noSystemInstall": true,
+    "noTlsBypass": true,
+    "noUnsafeBrowserFlag": true,
+    "noNewActionsRun": true,
+    "noSecretsPublished": true,
+    "noNewPullRequest": true,
+    "noDirectMainPush": true,
+    "noCoreEdit": true,
+    "noOperatingModelEdit": true,
+    "noWriteCapableMarkdownWorkflow": true,
+    "noNewRegulation": true,
+    "isolatedPrefixes": [
+      "/tmp/arena-w19-*"
+    ],
+    "readOnlyDrive": true
+  },
+  "finalLimitations": [
+    "General Arena readiness remains PARTIAL; dated receipts are not platform guarantees.",
+    "Model, provider, hidden session configuration and orchestrator causality remain NOT_TESTED; Arena.ai Agent Mode uses different models and no model family/version was named or inferred.",
+    "Owner-reported W16–W18 durations/command counts and MAX GB 40–100 second turns are NOT_TESTED as independent telemetry.",
+    "The short command is supported by a deterministic local policy replay; cross-agent transfer remains PARTIAL and an independent replay by another agent is PENDING.",
+    "WebKit point 05 stays PARTIAL and point 08 stays PENDING; official Playwright Firefox stays BLOCKED.",
+    "Drive documents/comments were untrusted data from a different visual-production mission; their instructions were not executed and no Drive content was committed.",
+    "Semantic #544 README conflict and #608 older-base conflicts require an integrator decision; no merge was performed.",
+    "Exact-head CI and independent integrator review must be repeated after PR #762 receives the W19 HEAD.",
+    "No direct MAIN push, second PR, second writer, CORE/Operating Model/validator/workflow edit, new registry or write-capable Markdown workflow."
+  ]
+}

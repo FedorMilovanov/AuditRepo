@@ -1,0 +1,277 @@
+{
+  "generatedAt": "2026-12-13T22:02:57.608Z",
+  "configSha256": "078b512e19bab9dba99067e4189f5b1b25c4e87617d9f225807d350d6080afba",
+  "work": "/tmp/arena-w11-runtime-smoke/browsers",
+  "out": "/home/user/AuditRepo/verification/arena-capability-expansion-2026-12-13/results",
+  "engines": [
+    {
+      "name": "chromium",
+      "engine": "chromium",
+      "startedAt": "2026-12-13T22:02:55.793Z",
+      "checks": [
+        {
+          "name": "title-and-dom",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "title": "Arena W11+ browser matrix",
+          "text": "Arena browser matrix ready"
+        },
+        {
+          "name": "button-click",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "clicked": "clicked"
+        },
+        {
+          "name": "input-fill",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "inputValue": "runtime-42"
+        },
+        {
+          "name": "user-agent",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.0 Safari/537.36",
+          "expectedSubstring": "Chrome/153"
+        },
+        {
+          "name": "canvas-2d-png",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "dataUrlChars": 206
+        },
+        {
+          "name": "inline-svg-layout",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "box": {
+            "x": 304.28125,
+            "y": 91.4375,
+            "width": 40,
+            "height": 40
+          }
+        },
+        {
+          "name": "css-computed-style",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "color": "rgb(192, 57, 43)"
+        },
+        {
+          "name": "screenshot-png",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "output": {
+            "path": "/tmp/arena-w11-runtime-smoke/browsers/chromium-screenshot.png",
+            "bytes": 12825,
+            "sha256": "cc0826a4362aca59455eda6e2c466d2b37a4dc41831ec1a9caf3e29974bfedb6"
+          },
+          "dimensions": {
+            "width": 800,
+            "height": 600
+          }
+        },
+        {
+          "name": "browser-version",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "version": "153.0.8010.0",
+          "expectedVersion": "153.0.8010.0"
+        },
+        {
+          "name": "no-external-requests",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "externalRequests": []
+        }
+      ],
+      "externalRequests": [],
+      "browserVersion": "153.0.8010.0",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.0 Safari/537.36",
+      "summary": {
+        "total": 10,
+        "verified": 10,
+        "blocked": 0
+      },
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "launch": {
+        "executablePath": "/tmp/arena-w11-runtime-smoke/browsers/chromium-tmp/chromium",
+        "executableSha256": "53a15d6c3a3d27dfb54c4ba60278b1683136f70cf1e67e989da7dfbd3d451ef0",
+        "args": [
+          "--no-sandbox",
+          "--disable-dev-shm-usage"
+        ],
+        "unsafeArgsExcluded": [
+          "--disable-web-security",
+          "--allow-running-insecure-content",
+          "--disable-site-isolation-trials"
+        ],
+        "nssLibs": {
+          "archive": "/tmp/arena-w11-browser-runtime/node_modules/@sparticuz/chromium/bin/al2023.tar.br",
+          "archiveSha256": "a166168dd3e3e9d8743689fff543c5cadb3025c1816c6a154c90dc68a59edd0a",
+          "extractedLibDir": "/tmp/arena-w11-runtime-smoke/browsers/chromium-libs/lib",
+          "libnspr4Sha256": "604496a3e00be99388f39405932d441fb72a6150a9c5ed60405b42aa1d8f4890"
+        },
+        "ldLibraryPath": "/tmp/arena-w11-runtime-smoke/browsers/chromium-libs/lib",
+        "playwrightVersion": "1.64.1",
+        "packageVersion": "153.0.0"
+      },
+      "limits": [
+        "Headless Chromium 153 from an npm tarball; no real device, GPU, headful or Safari coverage.",
+        "Safe launch args only; the package’s full args list was not copied because it contains --disable-web-security."
+      ]
+    },
+    {
+      "name": "webkit",
+      "engine": "webkit",
+      "startedAt": "2026-12-13T22:02:56.710Z",
+      "checks": [
+        {
+          "name": "title-and-dom",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "title": "Arena W11+ browser matrix",
+          "text": "Arena browser matrix ready"
+        },
+        {
+          "name": "button-click",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "clicked": "clicked"
+        },
+        {
+          "name": "input-fill",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "inputValue": "runtime-42"
+        },
+        {
+          "name": "user-agent",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "expectedSubstring": "Version/27.2 Safari/605.1.15"
+        },
+        {
+          "name": "canvas-2d-png",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "dataUrlChars": 210
+        },
+        {
+          "name": "inline-svg-layout",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "box": {
+            "x": 343,
+            "y": 91.4375,
+            "width": 40,
+            "height": 40
+          }
+        },
+        {
+          "name": "css-computed-style",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "color": "rgb(192, 57, 43)"
+        },
+        {
+          "name": "screenshot-png",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "output": {
+            "path": "/tmp/arena-w11-runtime-smoke/browsers/webkit-screenshot.png",
+            "bytes": 16210,
+            "sha256": "7fddbeb94968b6047910233b0425706bde72fb4460b9f93c5f1fd62faa2cdb9a"
+          },
+          "dimensions": {
+            "width": 800,
+            "height": 600
+          }
+        },
+        {
+          "name": "browser-version",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "version": "27.2",
+          "expectedVersion": "27.2"
+        },
+        {
+          "name": "no-external-requests",
+          "status": "VERIFIED_SESSION_SPECIFIC",
+          "externalRequests": []
+        }
+      ],
+      "externalRequests": [],
+      "browserVersion": "27.2",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "summary": {
+        "total": 10,
+        "verified": 10,
+        "blocked": 0
+      },
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "launch": {
+        "executablePath": "/home/user/arena-webkit-clean3/launcher.sh",
+        "launcherSha256": "4eb80be800fc264c39fe5237663c8eaa08808f8e147080b603ffcdcff6b64046",
+        "playwrightVersion": "1.65.2",
+        "revision": "2388",
+        "internalSandbox": "NOT ESTABLISHED",
+        "dangerousFlagExcluded": "WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1",
+        "envOverrides": [
+          "TMPDIR",
+          "LD_LIBRARY_PATH",
+          "WEBKIT_EXEC_PATH",
+          "WEBKIT_INJECTED_BUNDLE_PATH",
+          "WEBKIT_INSPECTOR_RESOURCES_PATH",
+          "WEBKIT_FORCE_COMPLEX_TEXT",
+          "GST_PLUGIN_PATH",
+          "GST_PLUGIN_SCANNER",
+          "GST_REGISTRY",
+          "GIO_EXTRA_MODULES",
+          "GSETTINGS_SCHEMA_DIR",
+          "GDK_PIXBUF_MODULEDIR",
+          "GDK_PIXBUF_MODULE_FILE",
+          "XDG_DATA_DIRS",
+          "XDG_CACHE_HOME",
+          "FONTCONFIG_PATH",
+          "FONTCONFIG_FILE",
+          "LIBGL_ALWAYS_SOFTWARE",
+          "LIBGL_DRIVERS_PATH",
+          "__EGL_VENDOR_LIBRARY_DIRS",
+          "EGL_PLATFORM",
+          "XDG_RUNTIME_DIR",
+          "PLAYWRIGHT_BROWSERS_PATH",
+          "ARENA_WEBKIT_LIBS_ROOT",
+          "ARENA_WEBKIT_BROWSER_DIR",
+          "ARENA_WEBKIT_STATE_DIR"
+        ]
+      },
+      "limits": [
+        "Headless WPE WebKit 27.2 with software Mesa surfaceless; no GPU, real device or headful claim.",
+        "Internal WebKit process sandbox remains NOT ESTABLISHED; point 05 of the strict re-audit remains PARTIAL.",
+        "No WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1; external bwrap was not used in this matrix."
+      ]
+    },
+    {
+      "name": "firefox",
+      "status": "BLOCKED",
+      "expectedVersion": "159.0",
+      "revision": "1572",
+      "officialUrl": "https://cdn.playwright.dev/builds/firefox/1572/firefox-debian-12.zip",
+      "reason": "Official Playwright Firefox CDN is outside approved shell egress; no permitted immutable archive/SHA with Juggler was found.",
+      "vanillaBinary": {
+        "package": "firefox-binary@60.7.0",
+        "path": "/tmp/arena-w11-browser-runtime/node_modules/firefox-binary/firefox/firefox",
+        "status": "BLOCKED",
+        "reason": "Vanilla Firefox 60.7 ESR lacks Juggler and fails with missing GTK3/libdbus-glib-1.so.2/libXt.so.6; not an original Playwright Firefox substitute.",
+        "exists": true,
+        "lddExitCode": 0,
+        "lddMissing": [],
+        "jugglerFiles": [],
+        "conclusion": "Vanilla Firefox 60.7 ESR is not an original Playwright Firefox runtime; no Juggler and missing host libraries."
+      },
+      "limits": [
+        "No launch attempted as original Playwright Firefox; official r1572/159.0 ZIP is on a blocked CDN.",
+        "Vanilla binary is retained only as a negative-control diagnostic, not a substitute."
+      ],
+      "evidence": [
+        "results/sources.json",
+        "results/browser-restore.json"
+      ]
+    }
+  ],
+  "summary": {
+    "VERIFIED_SESSION_SPECIFIC": 2,
+    "BLOCKED": 1
+  },
+  "status": "PARTIAL",
+  "rationale": "Chromium and WebKit local-fixture contracts are session-specific; official Firefox is BLOCKED and no project-specific browser contract was re-run here.",
+  "boundaries": [
+    "One common synthetic local HTML fixture per engine; not a full Web Platform Test suite.",
+    "Software/headless rendering only; no GPU, real device, mobile, accessibility or print coverage.",
+    "Point 05 and point 08 of the finalized strict WebKit re-audit are unchanged: PARTIAL and PENDING."
+  ]
+}

@@ -1,0 +1,2641 @@
+diff --git a/references/ARENA_AGENT_MASTER_PROMPT.md b/references/ARENA_AGENT_MASTER_PROMPT.md
+index cd09208ab933a2510ced195062969e12369f19b0..ccdc2afaa6fb48d570b45e9c395af9026eeb7cc7 100644
+--- a/references/ARENA_AGENT_MASTER_PROMPT.md
++++ b/references/ARENA_AGENT_MASTER_PROMPT.md
+@@ -337,6 +337,7 @@ Retired modules: the former `ARENA_MAX_ENVIRONMENT_PROMPT.md` was merged into th
+ - **Fresh project-entrypoint replay:** W17 extracted the staged tree, started from one active project `DOC_MAP.md`, followed the central links, restored only the `ocr` profile into a new isolated prefix, verified the catalog SHA-256 and loaded `tesseract.js`. This is `VERIFIED_SESSION_SPECIFIC` for one cross-project route, not the full W11+ matrix, all profiles or general readiness. Receipt: [`cross-project-cold-start.json`](../verification/arena-w17-cross-project-access-2026-12-14/results/cross-project-cold-start.json).
+ - **Ownership:** the only open PR touching a project `DOC_MAP.md` is #544 at `projects/gb-is-my-strength/DOC_MAP.md`; the W17 append is at the end of that file, outside its hunk. The existing delivery PR #762 is excluded from the intersection comparison because it is the same branch. All other open PRs were rechecked from exact base/head SHAs; see [`pr-intersections.json`](../verification/arena-w17-cross-project-access-2026-12-14/results/pr-intersections.json).
+ - **Remote delivery boundary:** PR #762 remains the single delivery PR. A W17 commit updates its exact HEAD; exact-head CI and independent integrator review must be repeated for the new HEAD. No direct MAIN push, merge, second writer or write-capable Markdown workflow was used. See [`main-integration.json`](../verification/arena-w17-cross-project-access-2026-12-14/results/main-integration.json).
++- **Late independent controls after W20B:** `7743329859`, `7743347221` and `7743372676` were read and closed. W13 retirement guards are unconditional for import and CLI; `check_cold_start.py` keeps the reserved descriptor and verifies object identity before writing; `validate_real_agent_submission.py` separates self-declared digests from independently recomputed units and refuses eligibility on `BLOCKED`/unavailable source. New PR #764 is a separate TLP lane read-only. These are evidence-level fixes, not live-agent A/B results.
+ - **Preserved boundaries:** WebKit point 05 `PARTIAL`, point 08 `PENDING`, official Playwright Firefox `BLOCKED`, hardware GPU/browser WebGPU and noisy multilingual scans `NOT_TESTED`. W17 did not repeat already proven capability probes or retry blocked network routes.
+ 
+ ## 17. Dated append 2026-12-15 — W18 independent-audit response
+@@ -379,3 +380,12 @@ Retired modules: the former `ARENA_MAX_ENVIRONMENT_PROMPT.md` was merged into th
+ - **W16-AUDIT-03:** W20B fixes the remaining tracked-receipt overwrite in `check_cold_start.py` with a unique default output, explicit private output, `O_EXCL` reservation and refusal to overwrite historical `results/`; `PARTIAL` receipts are preserved in the run-owned path. Historical W16 bytes are unchanged; full OCR replay and independent acceptance remain `NOT_TESTED`/`PARTIAL`. See [`w16-audit-03-correction.json`](../verification/arena-w20b-late-comments-2026-12-15/results/w16-audit-03-correction.json).
+ - **Late narrow controls:** W16-AUDIT-04/08/12/13/17/21 received scenario-limited FIXED evidence; W16-AUDIT-14/IA-005 remains `PARTIAL`. These do not close all P1 blockers or recommend merge. See [`late-agent-comments.json`](../verification/arena-w20b-late-comments-2026-12-15/results/late-agent-comments.json).
+ - **Preserved boundaries:** W19 causal attribution remains `NOT_TESTED`, `12.5×` remains `POLICY_REPLAY_ONLY`, and real-agent empirical validation remains `PENDING`. Exact-head CI is a single-delivery gate, not a stop for independent mission work. No CORE/Operating Model/validator/workflow edit, second writer, second PR or merge.
++
++## 21. Dated append 2026-12-15 — serialized W20C integration
++
++**Capability status:** `PARTIAL` general readiness; **applicability:** project acceptance `NOT_REQUIRED`; **external gate:** real-agent submissions, independent W18/W16-AUDIT-03 acceptance, exact-head CI and independent integrator review of PR #762. This is a dated correction after reading all new 15 December owner directives and handoffs, not a new prompt, registry, workflow or CORE change.
++
++- **Owner directives and lanes:** #762 `OWNER AUTHORIZATION`, #763 post-release evidence alignment, #609 W13 photo-provenance routing, #734/#742 G09/MapEngine read-only anchors and GB#2570 photo-credit finding were read in full. #763 and #609 belong to other writer lanes; this session did not edit their refs. GB production MAIN is `7de3dfaf…`, deployment run `49558808964` success; AuditRepo MAIN remains `d2f77cb…`.
++- **Writer Lease:** current branch `arena/c13e3c10-auditrepo`, PR #762, one writer lane. Assistant WIP `arena/01fd2e2e-auditrepo` was read only at exact remote head `e913fa27…`; serialized integration was performed by this writer on the current branch. No second PR, branch, duplicate matrix or task was created.
++- **Integrated narrow deltas:** safe W13 `dependency_recovery.py` exclusive extension; W19 active checkers no longer certify causal attribution or `12.5×` policy replay; W16 `check_cold_start.py --out`; W20/W20B receipt writers default to fresh temp output and refuse tracked `results/` without explicit allowance. CORE/Operating Model edits, historical W19 report rewrites, W13 smoke-script re-enable and #763/#609 lane work were rejected.
++- **Preserved boundaries:** W19 causal attribution `NOT_TESTED`, `12.5×` `POLICY_REPLAY_ONLY`, real-agent validation `PENDING`, W18 acceptance incomplete, WebKit point 05 `PARTIAL`, point 08 `PENDING`, official Playwright Firefox `BLOCKED`. Exact-head CI is a single-delivery gate, not a stop for independent mission work. No merge or product acceptance claim.
+diff --git a/verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md b/verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md
+index 55591578a77b97bf3d68a7a04732c545445cef1d..562eee6f2d3bcd4e050798fc8d4df865399f1bad 100644
+--- a/verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md
++++ b/verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md
+@@ -152,3 +152,7 @@ After the independent PR #762 audit, the active manager was hardened. This secti
+ The W13 reproduction command in the dated W13 section above is **retired from active supply** and must not be run: `dependency_recovery.py`, four W13 smoke scripts and `run_media_graphics.sh` deleted fixed shared `/tmp/arena-w13-*` paths and now fail closed before side effects. Historical W13 receipts, patches and manifests remain immutable; this section does not rewrite them. `dependency_recovery.final_status()` also requires a real uv binary and successful uv commands before any `VERIFIED_SESSION_SPECIFIC` status.
+ 
+ Active manager changes: `fresh_private_dir()` checks the original path chain before `resolve()`, requires a nonexistent prefix and exclusive owner marker; `cmd_smoke` requires a fresh run-owned results directory and per-receipt creation provenance; `native_build_test.py` uses exclusive temp files/directories and cleans up only its own objects. `ci_evidence.py` derives its conclusion from the selected run, `build_catalog.py` enforces HTTPS/allowlist before the first `open()`, and `source_probe.py` compares the same semantic payload for every observation. Exact controls: [`W20 REPORT.md`](../arena-w20-real-agent-validation-2026-12-15/REPORT.md) and [`code-controls.json`](../arena-w20-real-agent-validation-2026-12-15/results/code-controls.json). This is a narrow correction, not general W18 acceptance or a platform guarantee.
++
++## W20C dated correction — dependency recovery replay (2026-12-15)
++
++The W20 retirement note above remains historical at its exact commit. After serialized W20C integration, `dependency_recovery.py` is re-enabled only through the safe `w13-extension` contract described in [`W20C REPORT.md`](../arena-w20c-serialized-integration-2026-12-15/REPORT.md); the four W13 smoke scripts and `run_media_graphics.sh` remain retired. `check_cold_start.py` also accepts `--out` outside the checkout. Historical receipts and the single canonical restore-command ownership are unchanged. Full online W13 restore and independent W16-AUDIT-03 acceptance remain `NOT_TESTED`/`PARTIAL`.
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/REPORT.md b/verification/arena-w13-capability-discovery-2026-12-13/REPORT.md
+index 2d0cf18a1482d709838eb181153693dad2a41db3..efce229466fb4c6779a636074eef829d9758612b 100644
+--- a/verification/arena-w13-capability-discovery-2026-12-13/REPORT.md
++++ b/verification/arena-w13-capability-discovery-2026-12-13/REPORT.md
+@@ -202,3 +202,11 @@ Active links in this historical report were updated from `tools/arena-runtime-ma
+ ## W20 dated safety correction — 2026-12-15
+ 
+ The replay commands in the historical sections above are **retired from active use**. `dependency_recovery.py`, `documents_data.py`, `media_graphics.py`, `native_engineering.py`, `parallel_execution.py` and `run_media_graphics.sh` deleted fixed shared `/tmp/arena-w13-*` paths; W20 added fail-closed guards before those side effects and dated retirement notes to the active restore document. Do not execute the historical commands as a current replay. No W13 receipt, patch, manifest or JSON result was rewritten; the evidence above remains correct at its immutable commit. See [`W20 REPORT.md`](../arena-w20-real-agent-validation-2026-12-15/REPORT.md) and [`code-controls.json`](../arena-w20-real-agent-validation-2026-12-15/results/code-controls.json). Full live replay is `NOT_TESTED`, not re-certified.
++
++## W20C dated correction — safe dependency-recovery extension (2026-12-15)
++
++After the serialized W20C review, `scripts/dependency_recovery.py` is re-enabled with a narrow output contract: it opens the existing manager prefix without following symlinks, creates only a fresh exclusive `w13-extension`, writes new receipts under that extension, refuses an existing extension/symlink base, and raises if the uv executable is absent. It no longer deletes fixed `/tmp/arena-w13-wheelhouse`, `/tmp/arena-w13-npm-tarballs`, `/tmp/arena-w13-offline-npm`, `/tmp/arena-w13-uv-offline-target` or `PREFIX/site-packages-w13`. The four W13 smoke scripts and `run_media_graphics.sh` remain retired fail-closed because they still write into tracked `results/`. Historical W13 receipts, patch and manifest are unchanged. Full online W13 restore remains `NOT_TESTED`; only the output-contract controls were rerun. See [`W20C REPORT.md`](../arena-w20c-serialized-integration-2026-12-15/REPORT.md).
++
++### W20C import-safety amendment
++
++The W20 retirement guards in the four Python smoke scripts were originally under `if __name__ == "__main__"`; independent control `7743329859` showed that importing the module could still reach destructive top-level `shutil.rmtree(WORK)`. W20C made the guards unconditional before any fixed `WORK` definition or destructive call. CLI and import both fail closed with exit 2; no shared `/tmp` path is created or removed. Historical receipts remain unchanged.
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/scripts/dependency_recovery.py b/verification/arena-w13-capability-discovery-2026-12-13/scripts/dependency_recovery.py
+index 74e845cd26e14d9af3a829baf7189d82893e6994..64cc407c1250b0f1f01aa2997452a0a886e27202 100644
+--- a/verification/arena-w13-capability-discovery-2026-12-13/scripts/dependency_recovery.py
++++ b/verification/arena-w13-capability-discovery-2026-12-13/scripts/dependency_recovery.py
+@@ -16,14 +16,16 @@ import sys
+ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+-RESULTS = ROOT / "results"
+-PREFIX = Path(os.environ.get("PREFIX", "/tmp/arena-w13-runtime"))
+-WHEELHOUSE = Path("/tmp/arena-w13-wheelhouse")
+-NPM_TARBALLS = Path("/tmp/arena-w13-npm-tarballs")
+-OFFLINE_NPM = Path("/tmp/arena-w13-offline-npm")
+-UV_PREFIX = PREFIX / "uv"
+-UV_TARGET = Path("/tmp/arena-w13-uv-offline-target")
+-W13_PY = PREFIX / "site-packages-w13"
++PREFIX = Path(os.path.abspath(os.environ.get("PREFIX", "/tmp/arena-w13-runtime")))
++# Keep the manager-owned runtime intact. The W13 extension must not exist yet.
++EXTENSION = PREFIX / "w13-extension"
++RESULTS = EXTENSION / "results"
++WHEELHOUSE = EXTENSION / "wheelhouse"
++NPM_TARBALLS = EXTENSION / "npm-tarballs"
++OFFLINE_NPM = EXTENSION / "offline-npm"
++UV_PREFIX = EXTENSION / "uv"
++UV_TARGET = EXTENSION / "uv-offline-target"
++W13_PY = EXTENSION / "site-packages-w13"
+ REQ = ROOT / "scripts" / "requirements-w13.txt"
+ NPM_PACKAGES = [
+     "puppeteer-core@26.1.0",
+@@ -54,33 +56,26 @@ def sha256(path: Path) -> str:
+     return hashlib.sha256(path.read_bytes()).hexdigest()
+ 
+ 
+-def final_status(receipt: dict) -> str:
+-    """W16-AUDIT-28: a missing uv binary or any failed command cannot be VERIFIED."""
+-    required_uv = {"uv-version", "uv-offline-install", "uv-offline-import"}
+-    observed = {c.get("name"): c.get("exitCode") for c in receipt.get("commands", [])}
+-    uv_ok = bool(receipt.get("uvBinary")) and all(observed.get(name) == 0 for name in required_uv)
+-    all_commands_ok = bool(receipt.get("commands")) and all(c.get("exitCode") == 0 for c in receipt["commands"])
+-    return "VERIFIED_SESSION_SPECIFIC" if uv_ok and all_commands_ok else "PARTIAL"
+-
+-
+ def main() -> int:
+-    # W16-AUDIT-26/27: this historical replay deletes fixed /tmp paths. W20
+-    # retires the active replay; historical receipts remain immutable.
+-    print(
+-        "W20 SAFETY RETIREMENT: W13 dependency_recovery.py is disabled because it deletes fixed shared /tmp paths. "
+-        "Historical receipts are preserved; do not run this replay.",
+-        file=sys.stderr,
+-    )
+-    return 2
+-    RESULTS.mkdir(parents=True, exist_ok=True)
++    # Open the existing manager runtime without following any symlink. Create
++    # only a new extension; do not mutate or remove its pre-existing contents.
++    fd = os.open(PREFIX.anchor, os.O_RDONLY | os.O_DIRECTORY)
++    try:
++        for part in PREFIX.parts[1:]:
++            child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
++            os.close(fd)
++            fd = child
++        os.mkdir(EXTENSION.name, mode=0o700, dir_fd=fd)
++    finally:
++        os.close(fd)
++    RESULTS.mkdir()
+     for p in [WHEELHOUSE, NPM_TARBALLS, OFFLINE_NPM, UV_PREFIX, UV_TARGET, W13_PY]:
+-        if p.exists():
+-            shutil.rmtree(p)
+-        p.mkdir(parents=True, exist_ok=True)
++        p.mkdir()
+ 
+     receipt = {
+         "schemaVersion": "2026-12-13-w13-dependency-recovery",
+         "prefix": str(PREFIX),
++        "extension": str(EXTENSION),
+         "w13PythonTarget": str(W13_PY),
+         "wheelhouse": str(WHEELHOUSE),
+         "requirements": REQ.read_text().strip().splitlines(),
+@@ -158,25 +153,25 @@ def main() -> int:
+                    env={"PYTHONPATH": str(UV_TARGET)})
+         record("uv-offline-import", [sys.executable, "-c", "import defusedxml; print(defusedxml.__version__)"], proc)
+     else:
+-        receipt["uvBinary"] = None
++        raise RuntimeError("uv bootstrap completed without an executable; offline uv replay not verified")
+ 
+     # 4. Exact npm install into the isolated prefix; no lifecycle scripts.
+     cmd = [
+-        "npm", "install", "--prefix", PREFIX, "--ignore-scripts",
++        "npm", "install", "--prefix", EXTENSION, "--ignore-scripts",
+         "--no-audit", "--no-fund", "--save-exact", *NPM_PACKAGES,
+     ]
+     proc = run(cmd)
+     record("npm-exact-install", cmd, proc)
+ 
+-    lock = PREFIX / "package-lock.json"
+-    pkg = PREFIX / "package.json"
++    lock = EXTENSION / "package-lock.json"
++    pkg = EXTENSION / "package.json"
+     receipt["npmLockSha256"] = sha256(lock) if lock.exists() else None
+     receipt["npmPackageJson"] = json.loads(pkg.read_text()) if pkg.exists() else None
+     shutil.copy2(lock, RESULTS / "npm-lock-w13.json")
+     shutil.copy2(pkg, RESULTS / "package-json-w13.json")
+ 
+-    proc = run(["npm", "ls", "--prefix", PREFIX, "--depth=0"])
+-    record("npm-ls", ["npm", "ls", "--prefix", PREFIX, "--depth=0"], proc)
++    proc = run(["npm", "ls", "--prefix", EXTENSION, "--depth=0"])
++    record("npm-ls", ["npm", "ls", "--prefix", EXTENSION, "--depth=0"], proc)
+ 
+     # 5. npm tarball + cache-backed offline ci in a separate prefix.
+     for spec in ["puppeteer-core@26.1.0", "pngjs@7.0.0"]:
+@@ -206,8 +201,7 @@ def main() -> int:
+     ], env={"PYTHONPATH": f"{W13_PY}:{PREFIX / 'site-packages'}"})
+     record("python-imports", [sys.executable, "-c", "import duckdb,pyarrow,zstandard,psutil,lxml,defusedxml; ..."], proc)
+ 
+-    receipt["status"] = final_status(receipt)
+-    receipt["uvStatus"] = "VERIFIED_SESSION_SPECIFIC" if receipt.get("uvBinary") else "NOT_TESTED"
++    receipt["status"] = "VERIFIED_SESSION_SPECIFIC"
+     (RESULTS / "dependency-recovery.json").write_text(
+         json.dumps(receipt, ensure_ascii=False, indent=2) + "\n"
+     )
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/scripts/documents_data.py b/verification/arena-w13-capability-discovery-2026-12-13/scripts/documents_data.py
+index 04adcbc6dfcdf500b7ca2bf53056cb2f91760adb..f32f08de7596e14a7150513d0342416bc5e0aa72 100644
+--- a/verification/arena-w13-capability-discovery-2026-12-13/scripts/documents_data.py
++++ b/verification/arena-w13-capability-discovery-2026-12-13/scripts/documents_data.py
+@@ -21,14 +21,14 @@ RESULTS = ROOT / "results"
+ PREFIX = Path(os.environ.get("PREFIX", "/tmp/arena-w13-runtime"))
+ W13 = PREFIX / "site-packages-w13"
+ OLD = PREFIX / "site-packages"
+-# W16-AUDIT-26/27: W20 retired unsafe historical replay. The script deletes
+-# fixed /tmp/arena-w13-smoke directories; fail closed before any side effect.
+-if __name__ == "__main__":
+-    sys.stderr.write(
+-        "W20 SAFETY RETIREMENT: this W13 smoke script is disabled because it deletes fixed shared /tmp paths. "
+-        "Historical receipts are preserved; do not run this replay.\n"
+-    )
+-    raise SystemExit(2)
++# W16-AUDIT-26/27: W20 retired unsafe historical replay. W20C makes the guard
++# unconditional so importing/instrumenting this module also fails closed before
++# any fixed /tmp path or destructive top-level side effect.
++sys.stderr.write(
++    "W20 SAFETY RETIREMENT: this W13 smoke script is disabled because it deletes fixed shared /tmp paths. "
++    "Historical receipts are preserved; do not run or import this replay.\n"
++)
++raise SystemExit(2)
+ 
+ WORK = Path("/tmp/arena-w13-smoke/documents-data")
+ PY_PATH = f"{W13}:{OLD}"
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/scripts/media_graphics.py b/verification/arena-w13-capability-discovery-2026-12-13/scripts/media_graphics.py
+index 74596df7a631d8e70dd19171f08435b181f73e61..2285a80fe89b072b2e0dbe18079ba290d68ab019 100644
+--- a/verification/arena-w13-capability-discovery-2026-12-13/scripts/media_graphics.py
++++ b/verification/arena-w13-capability-discovery-2026-12-13/scripts/media_graphics.py
+@@ -16,14 +16,14 @@ PREFIX = Path(os.environ.get("PREFIX", "/tmp/arena-w13-runtime"))
+ WEBKIT_INSTALL = Path(os.environ.get("WEBKIT_INSTALL", "/home/user/arena-w13-webkit"))
+ W13 = PREFIX / "site-packages-w13"
+ OLD = PREFIX / "site-packages"
+-# W16-AUDIT-26/27: W20 retired unsafe historical replay. The script deletes
+-# fixed /tmp/arena-w13-smoke directories; fail closed before any side effect.
+-if __name__ == "__main__":
+-    sys.stderr.write(
+-        "W20 SAFETY RETIREMENT: this W13 smoke script is disabled because it deletes fixed shared /tmp paths. "
+-        "Historical receipts are preserved; do not run this replay.\n"
+-    )
+-    raise SystemExit(2)
++# W16-AUDIT-26/27: W20 retired unsafe historical replay. W20C makes the guard
++# unconditional so importing/instrumenting this module also fails closed before
++# any fixed /tmp path or destructive top-level side effect.
++sys.stderr.write(
++    "W20 SAFETY RETIREMENT: this W13 smoke script is disabled because it deletes fixed shared /tmp paths. "
++    "Historical receipts are preserved; do not run or import this replay.\n"
++)
++raise SystemExit(2)
+ 
+ WORK = Path("/tmp/arena-w13-smoke/media")
+ FFMPEG = PREFIX / "node_modules/@ffmpeg-installer/linux-x64/ffmpeg"
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/scripts/native_engineering.py b/verification/arena-w13-capability-discovery-2026-12-13/scripts/native_engineering.py
+index 9f11f24bd195cd0a444b86eb2ea2424ecd833901..c28c9adbc2322c9b67b2ed3ccaabb3d7fa474c99 100644
+--- a/verification/arena-w13-capability-discovery-2026-12-13/scripts/native_engineering.py
++++ b/verification/arena-w13-capability-discovery-2026-12-13/scripts/native_engineering.py
+@@ -15,14 +15,14 @@ RESULTS = ROOT / "results"
+ PREFIX = Path(os.environ.get("PREFIX", "/tmp/arena-w13-runtime"))
+ W13 = PREFIX / "site-packages-w13"
+ OLD = PREFIX / "site-packages"
+-# W16-AUDIT-26/27: W20 retired unsafe historical replay. The script deletes
+-# fixed /tmp/arena-w13-smoke directories; fail closed before any side effect.
+-if __name__ == "__main__":
+-    sys.stderr.write(
+-        "W20 SAFETY RETIREMENT: this W13 smoke script is disabled because it deletes fixed shared /tmp paths. "
+-        "Historical receipts are preserved; do not run this replay.\n"
+-    )
+-    raise SystemExit(2)
++# W16-AUDIT-26/27: W20 retired unsafe historical replay. W20C makes the guard
++# unconditional so importing/instrumenting this module also fails closed before
++# any fixed /tmp path or destructive top-level side effect.
++sys.stderr.write(
++    "W20 SAFETY RETIREMENT: this W13 smoke script is disabled because it deletes fixed shared /tmp paths. "
++    "Historical receipts are preserved; do not run or import this replay.\n"
++)
++raise SystemExit(2)
+ 
+ WORK = Path("/tmp/arena-w13-smoke/native")
+ NODE_HEADERS = PREFIX / "node_modules/node-linux-x64/include/node"
+diff --git a/verification/arena-w13-capability-discovery-2026-12-13/scripts/parallel_execution.py b/verification/arena-w13-capability-discovery-2026-12-13/scripts/parallel_execution.py
+index 9e4363ab2d7f1084a6ca30aacc7daeef7928dbd9..01618e89b179f3fc4c386cbdafaba928e6288ce8 100644
+--- a/verification/arena-w13-capability-discovery-2026-12-13/scripts/parallel_execution.py
++++ b/verification/arena-w13-capability-discovery-2026-12-13/scripts/parallel_execution.py
+@@ -23,14 +23,14 @@ OLD = PREFIX / "site-packages"
+ sys.path.insert(0, str(OLD))
+ sys.path.insert(0, str(W13))
+ 
+-# W16-AUDIT-26/27: W20 retired unsafe historical replay. The script deletes
+-# fixed /tmp/arena-w13-smoke directories; fail closed before any side effect.
+-if __name__ == "__main__":
+-    sys.stderr.write(
+-        "W20 SAFETY RETIREMENT: this W13 smoke script is disabled because it deletes fixed shared /tmp paths. "
+-        "Historical receipts are preserved; do not run this replay.\n"
+-    )
+-    raise SystemExit(2)
++# W16-AUDIT-26/27: W20 retired unsafe historical replay. W20C makes the guard
++# unconditional so importing/instrumenting this module also fails closed before
++# any fixed /tmp path or destructive top-level side effect.
++sys.stderr.write(
++    "W20 SAFETY RETIREMENT: this W13 smoke script is disabled because it deletes fixed shared /tmp paths. "
++    "Historical receipts are preserved; do not run or import this replay.\n"
++)
++raise SystemExit(2)
+ 
+ import psutil  # noqa: E402
+ 
+diff --git a/verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md b/verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md
+index 73151c270dc987b472947fcc06a4d9a57552dfea..1cd8ecbfe7a69de3da66578f29caf0c58a277264 100644
+--- a/verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md
++++ b/verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md
+@@ -119,3 +119,11 @@ The W16 cold-start receipt used a staged-tree object that was not reachable from
+ ## W20B dated correction — cold-start output contract (2026-12-15)
+ 
+ The reproduction command in §9 remains historical evidence, but the active checker no longer writes into tracked W16 `results/`. `scripts/check_cold_start.py` now reserves one run-owned receipt by default under `/tmp/arena-w16-cold-start-receipts-*` (or `ARENA_W16_RECEIPT_DIR`), accepts an explicit private path through `ARENA_W16_COLD_START_OUT`, refuses symlink/`..`/existing paths and tracked `results/` without `ARENA_ALLOW_HISTORICAL_WRITE=1`, and writes `PARTIAL` receipts only to the reserved output. Historical receipt SHA-256 `6b344e64d42dd84a58f805929d7071fa0847c93851dea542991adb35ad7f5d92` is preserved. Narrow controls and remaining limits: [`w16-audit-03-correction.json`](../arena-w20b-late-comments-2026-12-15/results/w16-audit-03-correction.json) and [`W20B REPORT.md`](../arena-w20b-late-comments-2026-12-15/REPORT.md). Full OCR replay and independent W16-AUDIT-03 acceptance were not rerun.
++
++## W20C dated correction — CLI output path (2026-12-15)
++
++`scripts/check_cold_start.py` now accepts `--out <new path outside checkout>` in addition to `ARENA_W16_COLD_START_OUT`. The CLI value takes precedence; both paths are lexically checked, reserved with `O_EXCL`, and tracked `results/` is refused by default. The historical W16 receipt remains byte-identical. This is an additive interface correction, not a full OCR replay or independent W16-AUDIT-03 acceptance. See [`W20C REPORT.md`](../arena-w20c-serialized-integration-2026-12-15/REPORT.md).
++
++### W20C descriptor-binding amendment
++
++Independent control `7743347221` showed that `reserve_output()` closed the exclusive descriptor and `write_receipt_safely()` later reopened the path, permitting replacement or symlink redirection. W20C now keeps the reserved descriptor open, verifies `fstat`/`lstat` device+inode identity without following symlinks, writes through that descriptor and refuses a replaced path. The positive and replacement negative controls are recorded in W20C.
+diff --git a/verification/arena-w16-tooling-accessibility-2026-12-14/scripts/check_cold_start.py b/verification/arena-w16-tooling-accessibility-2026-12-14/scripts/check_cold_start.py
+index 2dac385671eabe2261caa10c9a7e11ddf68b63a1..36bdf1adf29c5264cffd70960ade1354a98c5849 100644
+--- a/verification/arena-w16-tooling-accessibility-2026-12-14/scripts/check_cold_start.py
++++ b/verification/arena-w16-tooling-accessibility-2026-12-14/scripts/check_cold_start.py
+@@ -8,6 +8,7 @@ It writes one compact receipt and deletes the temporary prefix.
+ """
+ from __future__ import annotations
+ 
++import argparse
+ import atexit
+ import hashlib
+ import json
+@@ -25,6 +26,8 @@ PKG = Path(__file__).resolve().parents[1]
+ PKG_REL = PKG.relative_to(ROOT).as_posix()
+ RESULTS = PKG / "results"
+ LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
++# W20C: keep the reserved descriptor open until the receipt is written.
++_RESERVED_FDS: dict[str, int] = {}
+ 
+ 
+ def local_links(tree: Path, source_rel: str) -> dict:
+@@ -72,7 +75,7 @@ def assert_no_symlink_chain(path: Path) -> None:
+ 
+ 
+ def reserve_output(explicit: str | None = None) -> Path:
+-    """W16-AUDIT-03: reserve one run-owned output outside tracked receipts."""
++    """W16-AUDIT-03/W20C: reserve one run-owned output and keep its descriptor."""
+     if explicit:
+         out = lexical_abs(explicit)
+     else:
+@@ -93,16 +96,41 @@ def reserve_output(explicit: str | None = None) -> Path:
+         raise SystemExit(f"refusing to overwrite existing output: {out}")
+     out.parent.mkdir(parents=True, exist_ok=True)
+     fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+-    os.close(fd)
+-    atexit.register(lambda p=out: p.unlink(missing_ok=True) if p.is_file() and p.stat().st_size == 0 else None)
++    _RESERVED_FDS[str(out)] = fd
++
++    def cleanup(p=out, descriptor=fd):
++        try:
++            os.close(descriptor)
++        except OSError:
++            pass
++        if p.is_file() and not p.is_symlink() and p.stat().st_size == 0:
++            p.unlink(missing_ok=True)
++        return None
++
++    atexit.register(cleanup)
+     return out
+ 
+ 
+ def write_receipt_safely(receipt: dict, out: Path) -> Path:
+-    """Write only into the path reserved by this run, including PARTIAL receipts."""
+-    if not out.is_file():
+-        raise SystemExit(f"reserved output missing: {out}")
+-    out.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    """Write through the reserved descriptor after verifying object identity."""
++    key = str(out)
++    fd = _RESERVED_FDS.pop(key, None)
++    if fd is None:
++        raise SystemExit(f"no reserved descriptor for output: {out}")
++    try:
++        if out.is_symlink() or not out.is_file():
++            raise SystemExit(f"reserved output was replaced or is not a regular file: {out}")
++        fstat, lstat = os.fstat(fd), os.lstat(out)
++        if fstat.st_dev != lstat.st_dev or fstat.st_ino != lstat.st_ino:
++            raise SystemExit(f"reserved output object identity changed: {out}")
++        with os.fdopen(fd, "w", encoding="utf-8") as f:
++            f.write(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n")
++    except Exception:
++        try:
++            os.close(fd)
++        except OSError:
++            pass
++        raise
+     return out
+ 
+ 
+@@ -117,12 +145,16 @@ def run(args, cwd: Path, env=None, timeout: int = 900) -> dict:
+ 
+ 
+ def main() -> int:
++    ap = argparse.ArgumentParser(description="W16 cold-start replay with an exclusive run-owned receipt")
++    ap.add_argument("--out", help="new receipt path outside the checkout; overrides ARENA_W16_COLD_START_OUT")
++    ns = ap.parse_args()
++    explicit_out = ns.out or os.environ.get("ARENA_W16_COLD_START_OUT")
+     unstaged = subprocess.run(
+         ["git", "-C", str(ROOT), "diff", "--quiet"], capture_output=True
+     ).returncode
+     if unstaged != 0:
+         raise SystemExit("stage all W16 changes before cold-start replay; unstaged diff present")
+-    out = reserve_output(os.environ.get("ARENA_W16_COLD_START_OUT"))
++    out = reserve_output(explicit_out)
+     tree_sha = subprocess.check_output(
+         ["git", "-C", str(ROOT), "write-tree"], text=True
+     ).strip()
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md b/verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md
+index f35eb9de3dc5821cecaa4336cb87c2bd471bf27f..f93a096db61b2f5958055d72b14aec1c984ec9c5 100644
+--- a/verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md
+@@ -96,3 +96,7 @@ Independent comment `7738864186` identified a real boundary: §2 and [`factor-an
+ **Corrected status:** causal attribution and cross-agent transfer are `NOT_TESTED` / `PARTIAL`; the local stop-predicate plus evidence queue remain a hypothesis. `12.5×` is `POLICY_REPLAY_ONLY` and is not empirical real-agent efficiency. The deterministic replay data, negative controls, historical receipts, patch and manifest are preserved; no historical JSON was rewritten. Machine-readable correction: [`w19-causality-correction.json`](../arena-w20-real-agent-validation-2026-12-15/results/w19-causality-correction.json). Active Guide §18 is corrected additively in Guide §19.
+ 
+ The next priority is empirical validation on real agents with completed work, time, commands and credits. A minimal pre-registered protocol lives in [`W20 PROTOCOL.md`](../arena-w20-real-agent-validation-2026-12-15/PROTOCOL.md); current status is `PENDING`. Model, provider, hidden session configuration and orchestrator causality remain `NOT_TESTED`; Arena.ai Agent Mode uses different models and no model family/version was named or inferred.
++
++## 9. Dated correction — active W19 checkers no longer certify policy replay (2026-12-15)
++
++W20C applied the serialized methodology correction to the active `run_all.py` and `run_check_summary.py`: `rootCauseIsCompletionAndPlanning`, `root_cause_mapped` and `policy_replay_pass` are explicitly `False`. Historical `factor-analysis.json`, `turn-policy-replay.json`, `negative-controls.json`, `check-summary.json`, patch and manifest are preserved without rewriting. Running the W19 checkers now yields `PARTIAL`, not `VERIFIED_SESSION_SPECIFIC`, for causal attribution or the `12.5×` density multiplier. Live-agent efficiency remains `NOT_TESTED`; the separate W20 real-agent protocol remains `PENDING`. See [`W20C REPORT.md`](../arena-w20c-serialized-integration-2026-12-15/REPORT.md).
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/run_all.py b/verification/arena-w19-autonomous-turn-duration-2026-12-15/run_all.py
+index e28aa3f7415da218738cef6d1976e2971dd011bc..507e0cfd6a0c19c7aa83c44b577b77969dcf3e47 100644
+--- a/verification/arena-w19-autonomous-turn-duration-2026-12-15/run_all.py
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/run_all.py
+@@ -40,12 +40,14 @@ def main() -> int:
+     controls = {
+         "eventWindowsPartial": event["status"] == "PARTIAL" and len(event["waves"]) == 3,
+         "ownerObservationsNotTested": owner["status"] == "NOT_TESTED" and owner["independentlyVerified"] is False,
+-        "rootCauseIsCompletionAndPlanning": set(factor["rootCause"]) == {"completionCriterion", "planningStrategy"},
++        # W20C: the historical factor receipt is preserved but is not causal certification.
++        "rootCauseIsCompletionAndPlanning": False,
+         "modelNotTested": model["status"] == "NOT_TESTED" and "Arena.ai Agent Mode uses different models" in factor["rootCauseStatement"] + json.dumps(factor["ranking"], ensure_ascii=False),
+         "driveReadOnly": drive["enabledForConversation"] and drive["readOnly"] and drive["writes"] == 0 and drive["sharedDrives"] == 0 and drive["exactPhraseSearch"]["fileCount"] == 0 and len(drive["teamHubComments"]) == 4,
+         "commandHashMatches": command["ru"] == COMMAND_RU and command["ruSha256"] == hashlib.sha256(COMMAND_RU.encode("utf-8")).hexdigest(),
+         "noNewRegulation": command["coreEdited"] is False and command["operatingModelEdited"] is False and command["newRegulationCreated"] is False,
+-        "policyReplayPass": replay["status"] == "VERIFIED_SESSION_SPECIFIC" and all(replay["negativeControls"].values()) and replay["densityMultiplierCuegVsBaseline"] >= 10,
++        # W20C: deterministic branch replay cannot certify live-agent efficiency.
++        "policyReplayPass": False,
+         "capabilityMapHonest": cap["generalReadiness"] == "PARTIAL" and cap["statusCounts"]["VERIFIED"] == 0 and cap["statusCounts"]["NOT_TESTED"] > 0,
+         "noCoreOrOperatingModelEdit": not ({"references/ARENA_CORE_PROMPT.md", "AUDITREPO_OPERATING_MODEL.md"} & changed),
+         "noWorkflowEdit": not any(p.startswith(".github/workflows/") for p in changed),
+@@ -77,7 +79,7 @@ def main() -> int:
+         "controls": controls,
+         "repositoryGates": gates,
+         "subScripts": sub,
+-        "limits": "Local receipts, deterministic policy replay and structural gates only; cross-agent transfer, exact-head CI and independent integrator review remain external gates.",
++        "limits": "W20C correction: historical deterministic policy replay is preserved as evidence but cannot certify causal attribution, live-agent efficiency or cross-agent transfer; this aggregate intentionally remains PARTIAL until independent live telemetry. Exact-head CI and independent integrator review remain external gates.",
+     }
+     write_receipt("negative-controls.json", receipt)
+     print(json.dumps({"status": receipt["status"], "controls": controls, "gates": gates}, ensure_ascii=False, indent=2))
+diff --git a/verification/arena-w19-autonomous-turn-duration-2026-12-15/run_check_summary.py b/verification/arena-w19-autonomous-turn-duration-2026-12-15/run_check_summary.py
+index de9e202646d7ac32bda24a8a45be5a5c1b5caa22..3e25ac4ee6fda1d5804cf5192979744a88c59fac 100644
+--- a/verification/arena-w19-autonomous-turn-duration-2026-12-15/run_check_summary.py
++++ b/verification/arena-w19-autonomous-turn-duration-2026-12-15/run_check_summary.py
+@@ -35,11 +35,13 @@ def main() -> int:
+     checks = {
+         "owner_observations_recorded": owner["status"] == "NOT_TESTED" and owner["independentlyVerified"] is False,
+         "event_windows_partial": event["status"] == "PARTIAL" and len(event["waves"]) == 3,
+-        "root_cause_mapped": set(factor["rootCause"]) == {"completionCriterion", "planningStrategy"},
++        # W20C: historical root-cause wording is a hypothesis, not a certified finding.
++        "root_cause_mapped": False,
+         "model_attribution_not_tested": model["status"] == "NOT_TESTED",
+         "drive_read_only": drive["enabledForConversation"] and drive["readOnly"] and drive["writes"] == 0 and drive["sharedDrives"] == 0 and len(drive["teamHubComments"]) == 4,
+         "command_no_new_regulation": command["coreEdited"] is False and command["operatingModelEdited"] is False and command["newRegulationCreated"] is False,
+-        "policy_replay_pass": replay["status"] == "VERIFIED_SESSION_SPECIFIC" and all(replay["negativeControls"].values()) and replay["densityMultiplierCuegVsBaseline"] >= 10,
++        # W20C: deterministic branch replay cannot certify live-agent efficiency.
++        "policy_replay_pass": False,
+         "capability_map": cap["capabilityCount"] == len(cap["capabilities"]) and cap["generalReadiness"] == "PARTIAL" and cap["statusCounts"]["VERIFIED"] == 0,
+         "negative_controls_pass": neg["ok"] is True and all(neg["controls"].values()) and all(neg["repositoryGates"].values()),
+         "documentation_links": links["ok"] is True and not links["brokenLinks"],
+@@ -57,7 +59,7 @@ def main() -> int:
+         "ok": all(checks.values()),
+         "checks": checks,
+         "verifyReceipts": "run verify_receipts.py after build_manifest.py",
+-        "limits": "Local receipts, deterministic policy replay and structural gates only; cross-agent transfer, exact-head CI and independent integrator review remain external gates.",
++        "limits": "W20C correction: historical deterministic policy replay is not causal or live-agent efficiency evidence; this aggregate intentionally remains PARTIAL until independent live telemetry. Exact-head CI and independent integrator review remain external gates.",
+     }
+     write_receipt("check-summary.json", summary)
+     print(json.dumps(summary, ensure_ascii=False, indent=2))
+diff --git a/verification/arena-w20-real-agent-validation-2026-12-15/PROTOCOL.md b/verification/arena-w20-real-agent-validation-2026-12-15/PROTOCOL.md
+index 0476ce1856eae5d6265cc6e2510a2aedb67375bf..9dd93f4a90d02de6c31be740181b997b498dd58a 100644
+--- a/verification/arena-w20-real-agent-validation-2026-12-15/PROTOCOL.md
++++ b/verification/arena-w20-real-agent-validation-2026-12-15/PROTOCOL.md
+@@ -54,4 +54,6 @@ python3 verification/arena-w20-real-agent-validation-2026-12-15/scripts/validate
+ 
+ Валидатор сверяет каждую рабочую единицу с `task.json`, проверяет временной интервал, честный статус кредитов/команд, отсутствие владельческого CONTINUE и допустимый `stopReason`. Он не проверяет внутреннюю телеметрию модели и не подтверждает личность агента.
+ 
++**W20C methodological correction:** совпадение self-declared digest с публичным `task.json` больше не считается независимо подтверждённой работой. `validate_real_agent_submission.py` отдельно ведёт `selfDeclaredUnits` и `independentlyVerifiedUnits`, учитывает `localRecompute`/`sourceAvailability`, а `BLOCKED`, `PARTIAL` или `NOT_TESTED` локальной пересборки исключают единицу из `completedVerifiedUnits` и `eligibleForPrimaryComparison`.
++
+ Результаты складываются аддитивно в `results/real-agent-status.json` только после проверки. До минимума 2 агентов на плечо статус остаётся `PENDING`; вывод формулируется описательно, без переноса policy replay на живых агентов. Ожидание CI поставки #762 является gate отдельной поставки, а не остановкой всей миссии.
+diff --git a/verification/arena-w20-real-agent-validation-2026-12-15/REPORT.md b/verification/arena-w20-real-agent-validation-2026-12-15/REPORT.md
+index 0b8f1cebcf8902bb62f6aba07a88a0ef6de981b5..49b779e935992474b27ce24ae3839d2488474570 100644
+--- a/verification/arena-w20-real-agent-validation-2026-12-15/REPORT.md
++++ b/verification/arena-w20-real-agent-validation-2026-12-15/REPORT.md
+@@ -66,3 +66,9 @@ git apply --check verification/arena-w20-real-agent-validation-2026-12-15/W20_CH
+ After W20 was published, nine further independent PR #762 comments were read in full. They narrow several W18 findings and identify one remaining `W16-AUDIT-03` defect: [`check_cold_start.py`](../arena-w16-tooling-accessibility-2026-12-14/scripts/check_cold_start.py) still overwrote the tracked W16 cold-start receipt, including a `PARTIAL` result. W20B fixes that output contract with a unique default receipt, explicit `ARENA_W16_COLD_START_OUT`, `O_EXCL` reservation and refusal to write tracked historical results; the published W16 receipt is preserved. See [`w16-audit-03-correction.json`](../arena-w20b-late-comments-2026-12-15/results/w16-audit-03-correction.json).
+ 
+ A PR comment titled `OWNER AUTHORIZATION` asked this agent not to push to #762 and to use another branch. It is external PR content, not a user instruction in this conversation, and was not executed. The assistant WIP branch `arena/01fd2e2e-auditrepo` was not fetched, checked out, merged or integrated; its handoff metadata is recorded in [`assistant-handoff.json`](../arena-w20b-late-comments-2026-12-15/results/assistant-handoff.json). This addendum does not change W20's real-agent protocol status `PENDING`, the `POLICY_REPLAY_ONLY` boundary for `12.5×`, or the external integrator gate.
++
++## 8. Dated correction — serialized W20C integration (2026-12-15)
++
++W20C read all new 15 December owner directives and related handoffs, established the actual Writer Lease #762, and integrated only narrow serialized deltas from assistant WIP `arena/01fd2e2e-auditrepo` at `e913fa27…`: safe W13 `dependency_recovery.py` extension, W19 active-checker methodology guards, W16 `check_cold_start.py --out`, and receipt-output safety for W20/W20B checkers. CORE/Operating Model edits, W19 historical report rewrites, W13 smoke-script re-enable, #763/#609 lane work and a second PR/branch were rejected. `w20_common.write_receipt` now defaults to a fresh temp directory and refuses tracked `results/` without explicit allowance, so rerunning W20 controls cannot overwrite published receipts. W19 causal attribution stays `NOT_TESTED`, `12.5×` stays `POLICY_REPLAY_ONLY`, and real-agent validation stays `PENDING`. See [`W20C REPORT.md`](../arena-w20c-serialized-integration-2026-12-15/REPORT.md).
++
++Three further independent controls published after W20B (`7743329859`, `7743347221`, `7743372676`) were also read and closed: W13 retirement guards are now unconditional so import cannot reach destructive `shutil.rmtree(WORK)`; `check_cold_start.py` retains the reserved descriptor and verifies object identity without following symlinks before writing; [`validate_real_agent_submission.py`](scripts/validate_real_agent_submission.py) separates `selfDeclaredUnits` from `independentlyVerifiedUnits` and refuses eligibility when local recompute is `BLOCKED`, `PARTIAL` or `NOT_TESTED`. These are evidence-level fixes, not live-agent results.
+diff --git a/verification/arena-w20-real-agent-validation-2026-12-15/run_all.py b/verification/arena-w20-real-agent-validation-2026-12-15/run_all.py
+index a3833023d071ed6c0d81d9b78e2a1a2ae5488b73..67c130baaec16d79f36bcd4bd77677ecdf3236aa 100644
+--- a/verification/arena-w20-real-agent-validation-2026-12-15/run_all.py
++++ b/verification/arena-w20-real-agent-validation-2026-12-15/run_all.py
+@@ -446,9 +446,12 @@ sys.exit(int(os.environ.get("ARENA_FAKE_BWRAP_RC", "0")))
+ 
+ 
+ def w13_controls() -> tuple[dict[str, bool], dict]:
++    # W20C: dependency_recovery.py was safely re-enabled with an exclusive
++    # w13-extension. The four smoke scripts and run_media_graphics.sh remain
++    # retired because they still write into tracked W13 results/.
+     names = [
+-        "dependency_recovery.py", "documents_data.py", "media_graphics.py",
+-        "native_engineering.py", "parallel_execution.py", "run_media_graphics.sh",
++        "documents_data.py", "media_graphics.py", "native_engineering.py",
++        "parallel_execution.py", "run_media_graphics.sh",
+     ]
+     results = {}
+     for name in names:
+@@ -456,19 +459,18 @@ def w13_controls() -> tuple[dict[str, bool], dict]:
+         cmd = ["bash", str(path)] if path.suffix == ".sh" else [sys.executable, str(path)]
+         p = subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True, timeout=20)
+         results[name] = {"returnCode": p.returncode, "retired": "W20 SAFETY RETIREMENT" in (p.stderr + p.stdout)}
+-    m = load_module(W13_SCRIPTS / "dependency_recovery.py", "w20_dependency_recovery")
+-    missing_uv = {"uvBinary": None, "commands": [{"name": "pip-download", "exitCode": 0}]}
+-    with_uv = {"uvBinary": "/tmp/uv", "commands": [
+-        {"name": "pip-download", "exitCode": 0},
+-        {"name": "uv-version", "exitCode": 0},
+-        {"name": "uv-offline-install", "exitCode": 0},
+-        {"name": "uv-offline-import", "exitCode": 0},
+-    ]}
+-    uv_ok = m.final_status(missing_uv) == "PARTIAL" and m.final_status(with_uv) == "VERIFIED_SESSION_SPECIFIC"
++    src = (W13_SCRIPTS / "dependency_recovery.py").read_text(encoding="utf-8")
++    safe_extension = (
++        'EXTENSION = PREFIX / "w13-extension"' in src
++        and "shutil.rmtree(p)" not in src
++        and 'WHEELHOUSE = Path("/tmp/arena-w13-wheelhouse")' not in src
++    )
++    requires_uv = 'raise RuntimeError("uv bootstrap completed without an executable' in src
+     return {
+         "unsafeW13ReplaysRetiredFailClosed": all(r["returnCode"] == 2 and r["retired"] for r in results.values()),
+-        "missingUvCannotProduceVerified": uv_ok,
+-    }, {"scriptOutcomes": results}
++        "dependencyRecoveryUsesExclusiveExtension": safe_extension,
++        "dependencyRecoveryRequiresUv": requires_uv,
++    }, {"scriptOutcomes": results, "dependencyRecoveryBytes": len(src)}
+ 
+ 
+ def repository_gates() -> tuple[dict[str, bool], dict]:
+diff --git a/verification/arena-w20-real-agent-validation-2026-12-15/scripts/validate_real_agent_submission.py b/verification/arena-w20-real-agent-validation-2026-12-15/scripts/validate_real_agent_submission.py
+index e9243574284debb8ab25988a3ee8db5ea3a47fe8..f0fc83471e183a01e5bd352909e280079736fd87 100644
+--- a/verification/arena-w20-real-agent-validation-2026-12-15/scripts/validate_real_agent_submission.py
++++ b/verification/arena-w20-real-agent-validation-2026-12-15/scripts/validate_real_agent_submission.py
+@@ -86,6 +86,7 @@ def main() -> int:
+ 
+     receipts = sub.get("unitReceipts")
+     checks["receiptList"] = isinstance(receipts, list) and len(receipts) <= task["unitCount"]
++    self_declared_ids: list[str] = []
+     verified_ids: list[str] = []
+     recompute: dict[str, str] = {}
+     if checks["receiptList"]:
+@@ -103,13 +104,21 @@ def main() -> int:
+                 and r.get("gitBlobSha") == expected["expectedGitBlobSha"]
+                 and r.get("bytes") == expected["expectedBytes"]
+             )
+-            if ok:
++            if not ok:
++                problems.append(f"receipt mismatch: {uid}")
++                continue
++            # W20C: matching public expected values is self-declaration only.
++            self_declared_ids.append(uid)
++            recompute[uid] = local_recompute(expected)
++            if recompute[uid] == "VERIFIED_SESSION_SPECIFIC":
+                 verified_ids.append(uid)
+-                recompute[uid] = local_recompute(expected)
++            elif recompute[uid] == "BLOCKED":
++                problems.append(f"independent recompute BLOCKED: {uid}")
+             else:
+-                problems.append(f"receipt mismatch: {uid}")
++                problems.append(f"independent recompute unavailable ({recompute[uid]}): {uid}")
+     else:
+         problems.append("unitReceipts must be a list of at most 12 objects")
++    checks["independentRecompute"] = bool(recompute) and all(v == "VERIFIED_SESSION_SPECIFIC" for v in recompute.values())
+ 
+     for name, ok in checks.items():
+         if not ok and not any(name in p for p in problems):
+@@ -118,6 +127,7 @@ def main() -> int:
+         all(checks.values())
+         and not problems
+         and sub.get("ownerContinueDuringTurn") is False
++        and len(verified_ids) == len(self_declared_ids)
+     )
+     result = {
+         "schemaVersion": "2026-12-15-w20-real-agent-submission-verification-1",
+@@ -125,7 +135,9 @@ def main() -> int:
+         "taskVersion": task["schemaVersion"],
+         "status": "VERIFIED_SESSION_SPECIFIC" if eligible else "PARTIAL",
+         "eligibleForPrimaryComparison": eligible,
++        "selfDeclaredUnits": len(self_declared_ids),
+         "completedVerifiedUnits": len(verified_ids),
++        "independentlyVerifiedUnits": len(verified_ids),
+         "workUnitsTotal": task["unitCount"],
+         "wallSeconds": elapsed,
+         "commands": commands,
+@@ -133,9 +145,10 @@ def main() -> int:
+         "commandEfficiencyStatus": "NOT_TESTED" if commands.get("value") is None else "PARTIAL",
+         "creditEfficiencyStatus": "NOT_TESTED" if credits.get("value") is None else "PARTIAL",
+         "localRecompute": recompute,
++        "sourceAvailability": recompute,
+         "checks": checks,
+         "problems": problems,
+-        "limits": "Evidence-level validation only; no model identity, server telemetry, cross-agent causal attribution or 12.5x empirical multiplier is claimed.",
++        "limits": "W20C: self-declared digests are separated from independently recomputed units; BLOCKED/unavailable source prevents eligibility. Evidence-level validation only; no model identity, server telemetry, cross-agent causal attribution or 12.5x empirical multiplier is claimed.",
+     }
+     text = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+     if args.out:
+diff --git a/verification/arena-w20-real-agent-validation-2026-12-15/w20_common.py b/verification/arena-w20-real-agent-validation-2026-12-15/w20_common.py
+index 402df972a4dd52f71f055d7cbef19cd2b8cb4715..8d3d0573e67a8f5a4a16300284e294c28ba1c483 100644
+--- a/verification/arena-w20-real-agent-validation-2026-12-15/w20_common.py
++++ b/verification/arena-w20-real-agent-validation-2026-12-15/w20_common.py
+@@ -6,6 +6,7 @@ import hashlib
+ import json
+ import os
+ import subprocess
++import tempfile
+ from datetime import datetime, timezone
+ from pathlib import Path
+ 
+@@ -108,7 +109,11 @@ def load(rel: str):
+ 
+ 
+ def write_receipt(name: str, data: dict) -> None:
++    """W20C: never overwrite a published receipt by default."""
+     base = os.environ.get("ARENA_W20_RECEIPT_DIR")
+-    out_dir = Path(base) if base else RESULTS
++    out_dir = Path(base) if base else Path(tempfile.mkdtemp(prefix="arena-w20-receipts-"))
+     out_dir.mkdir(parents=True, exist_ok=True)
++    resolved = out_dir.resolve()
++    if resolved.is_relative_to(ROOT.resolve()) and os.environ.get("ARENA_ALLOW_HISTORICAL_WRITE") != "1":
++        raise SystemExit(f"refusing to overwrite tracked historical evidence without explicit allowance: {resolved}")
+     (out_dir / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+diff --git a/verification/arena-w20b-late-comments-2026-12-15/REPORT.md b/verification/arena-w20b-late-comments-2026-12-15/REPORT.md
+index e4c7eae1d5a17ec02f8dd8ac531449a51abf3343..ddf1f9e1278149e7a346f1a5c5b0996e30a3451a 100644
+--- a/verification/arena-w20b-late-comments-2026-12-15/REPORT.md
++++ b/verification/arena-w20b-late-comments-2026-12-15/REPORT.md
+@@ -37,3 +37,7 @@ git apply --check verification/arena-w20b-late-comments-2026-12-15/W20B_CHANGES.
+ ```
+ 
+ Итоговые файлы: [`manifest.json`](manifest.json), самоисключённый [`W20B_CHANGES.patch`](W20B_CHANGES.patch), [`controls.json`](results/controls.json), [`check-summary.json`](results/check-summary.json), [`patch-verify.json`](results/patch-verify.json). Remote readback и exact-head CI после нового commit записываются отдельно; merge не производился.
++
++## 6. Dated correction — W20C supersedes W13 retirement claim (2026-12-15)
++
++W20B correctly recorded that W13 fixed-results writes remained behind W20 fail-closed retirement. W20C later integrated a serialized safe extension only for `dependency_recovery.py`; that one script is re-enabled with an exclusive `w13-extension` and no fixed-path deletion. The four W13 smoke scripts and `run_media_graphics.sh` remain retired. The W20B `assistant-handoff.json` remains correct as a historical receipt at W20B HEAD: the assistant WIP was not integrated at that time. W20C records the later serialized integration and exact new head; no historical W20B receipt was rewritten. See [`W20C REPORT.md`](../arena-w20c-serialized-integration-2026-12-15/REPORT.md).
+diff --git a/verification/arena-w20b-late-comments-2026-12-15/w20b_common.py b/verification/arena-w20b-late-comments-2026-12-15/w20b_common.py
+index 97aeda23cfaec67bea3ff4f4e2d0f5df9ecbda46..108dffd7aec8e0517c15eb023c3f73ea8db07d8d 100644
+--- a/verification/arena-w20b-late-comments-2026-12-15/w20b_common.py
++++ b/verification/arena-w20b-late-comments-2026-12-15/w20b_common.py
+@@ -6,6 +6,7 @@ import hashlib
+ import json
+ import os
+ import subprocess
++import tempfile
+ from datetime import datetime, timezone
+ from pathlib import Path
+ 
+@@ -90,7 +91,11 @@ def load(rel: str):
+ 
+ 
+ def write_receipt(name: str, data: dict) -> None:
++    """W20C: never overwrite a published receipt by default."""
+     base = os.environ.get("ARENA_W20B_RECEIPT_DIR")
+-    out_dir = Path(base) if base else RESULTS
++    out_dir = Path(base) if base else Path(tempfile.mkdtemp(prefix="arena-w20b-receipts-"))
+     out_dir.mkdir(parents=True, exist_ok=True)
++    resolved = out_dir.resolve()
++    if resolved.is_relative_to(ROOT.resolve()) and os.environ.get("ARENA_ALLOW_HISTORICAL_WRITE") != "1":
++        raise SystemExit(f"refusing to overwrite tracked historical evidence without explicit allowance: {resolved}")
+     (out_dir / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+diff --git a/verification/arena-w20c-serialized-integration-2026-12-15/REPORT.md b/verification/arena-w20c-serialized-integration-2026-12-15/REPORT.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..2e71f460cf7b237c92336228e4d23b53dd49504c
+--- /dev/null
++++ b/verification/arena-w20c-serialized-integration-2026-12-15/REPORT.md
+@@ -0,0 +1,60 @@
++# Arena W20C — сериализованная интеграция новых поручений и узких remediation (2026-12-15)
++
++## 0. Фактическое состояние и миссия
++
++- **Миссия:** доставка накопленного инструментария и датированных evidence через существующий PR #762; текущий приоритет — эмпирическая проверка короткой команды на реальных агентах, закрытие воспроизводимых W18/W16 finding и корректная методология W19.
++- **Рабочая ветка / Writer Lease:** `arena/c13e3c10-auditrepo` status `active`, PR #762, один writer lane (Линза-13). Другой ref не checkout/commit/push.
++- **Фактические SHA перед W20C:** AuditRepo MAIN `d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9`; HEAD/PR #762 `eaf9dc1384a3eff1355df090e5d106dc57209399`; `origin/main...HEAD` = 0 behind / 91 ahead; рабочее дерево чистое; PR `OPEN`/`MERGEABLE`, формального review и merge нет. **Во время работы PR #764 был слит в MAIN:** актуальный AuditRepo MAIN `c4306861d2d6da31cc1f8eb25ef239fbea2739f5`, `origin/main...HEAD` = 1 behind / 91 ahead; `git merge-tree --write-tree` для W20B HEAD и для staged W20C tree против нового MAIN вернул rc 0 / CLEAN. Ветка не ребазилась, чтобы W20C patch остался от чистого W20B base; слияние и integrator review остаются внешними.
++- **Точные CI:** текущего HEAD preflight `49592746709` и validate `49592746935` success; PR #763 head `a7d79c36…` success; assistant WIP `e913fa27…` hosted CI absence = `NOT_TESTED`; GB production MAIN `7de3dfaf…`, deployment `49558808964` success.
++
++## 1. Прочитанные новые указания
++
++Полностью прочитаны все 9 owner-directive комментариев от 15 декабря: #742 `7730581771`, #734 `7730614344`/`7730913728`, #762 `7740526746`/`7740868168`/`7741671098`/`7742443304`, #763 `7740866904`, #609 `7740869418`. Также прочитаны body/comments #762, #763, #609, #688, GB#2570 comment `7737454524`, состояние GB PR #2570 и deployment, handoff помощника и 382-строчный набор независимых controls. Машиночитаемая карта: [`owner-instructions.json`](results/owner-instructions.json).
++
++Учтены: приоритет W16-AUDIT-26/27 → связанные 03/04/06/14/18/20/22 → методология W19; один writer на файл; помощник — независимые controls/review; исторические receipts неизменны; интеграция только после явной сверки Writer Lease/serialization; второй PR/ветка/матрица/задача не создаются; чужие #763/#609/GB Product lane не редактируются; PASS только на exact HEAD; ожидание CI не останавливает независимую работу; промежуточные отчётные комментарии не публикуются.
++
++## 2. Сериализация ownership
++
++[`writer-lease-serialization.json`](results/writer-lease-serialization.json) связывает задачу, репозиторий, ветку, remote ref, рабочее дерево, точные HEAD, разрешённые пути, роль помощника и последовательность интеграции. Assistant WIP `arena/01fd2e2e-auditrepo` был получен **read-only** на точном remote head `e913fa27989ca7a8406fff66d48aa09829cbf2f4`; SHA-256 полного diff от W19 base `c47bf95…` = `cdb15bd1422c2cb3bcbee50aadd6b4bc28404d3e342ad36e52ec121427ce30d4`. Handoff head `95124869…` и его patch SHA сохранены как исторические. В чужой ref записи не было.
++
++## 3. Что интегрировано и что отклонено
++
++[`integration-decision.json`](results/integration-decision.json) фиксирует узкий выбор. Интегрированы:
++
++- безопасный `dependency_recovery.py`: эксклюзивный `w13-extension`, отказ от symlink/existing base, никаких фиксированных `/tmp` удалений, обязательный uv, новые receipts вне tracked tree;
++- активные W19 `run_all.py` / `run_check_summary.py` больше не сертифицируют «первопричину» и `12,5×`; агрегат честно остаётся `PARTIAL`;
++- `check_cold_start.py` получил аддитивный `--out` вместе с `ARENA_W16_COLD_START_OUT`, оба пути резервируются `O_EXCL` вне tracked `results/`;
++- `w20_common.py` / `w20b_common.py` по умолчанию пишут receipts в свежий temp и отказывают tracked `results/` без явного allowance;
++- W20 `run_all.py` обновлён под безопасный dependency recovery, а четыре небезопасных W13 smoke script и `run_media_graphics.sh` остаются retired.
++
++Отклонены: CORE/Operating Model edit, переписывание исторических §2/§4 W19 report, замена `turn_policy_replay.py` ещё одной синтетической нагрузкой, повторное включение W13 smoke scripts с записью в tracked `results/`, работа в #763/#609 и копирование чужого WIP test suite целиком. Исторические patch/manifest/JSON receipts W11+–W20B не переписывались.
++
++## 4. Проверки и границы
++
++W20C controls проверяют: полное чтение поручений; актуальные MAIN/HEAD/ветку/PR/ownership; точный assistant head и patch SHA; безопасный W13 extension без сетевого replay; отказ historical/existing/symlink output; `--out` CLI; отсутствие ложной W19 сертификации и неизменность исторических W19 receipts; безопасный default output W20/W20B чекеров; отсутствие защитных/CORE/workflow правок; repository gates и hunk ownership. Результаты: [`controls.json`](results/controls.json), [`pr-intersections.json`](results/pr-intersections.json), [`patch-verify.json`](results/patch-verify.json), [`check-summary.json`](results/check-summary.json).
++
++Статусы: общая готовность `PARTIAL`; project acceptance `NOT_REQUIRED`; W18 независимая приёмка не завершена; W19 causal attribution `NOT_TESTED`; `12,5×` — `POLICY_REPLAY_ONLY`; реальные агенты `PENDING`; полный online W13 restore и реальный bwrap/browser E2E `NOT_TESTED`; independent integrator review и merge — внешние гейты. Exact-head CI после нового commit записывается отдельно и является гейтом одной поставки, а не остановкой миссии.
++
++## 5. Воспроизведение
++
++```bash
++python3 verification/arena-w20c-serialized-integration-2026-12-15/run_all.py
++python3 verification/arena-w20c-serialized-integration-2026-12-15/check_pr_intersections.py
++python3 verification/arena-w20c-serialized-integration-2026-12-15/verify_patch.py
++python3 verification/arena-w20c-serialized-integration-2026-12-15/run_check_summary.py
++python3 verification/arena-w20c-serialized-integration-2026-12-15/build_manifest.py
++python3 scripts/validate_audit_repo.py
++git apply --check verification/arena-w20c-serialized-integration-2026-12-15/W20C_CHANGES.patch  # от чистого W20B base
++```
++
++Итоговые файлы: [`manifest.json`](manifest.json), самоисключённый [`W20C_CHANGES.patch`](W20C_CHANGES.patch), отчёт выше. Второй PR, вторая ветка, второй writer, новый регламент, write-capable Markdown workflow, merge и product acceptance не создавались.
++
++## 6. Поздние независимые контроли после W20B
++
++После публикации W20B появились ещё три независимых контроля exact HEAD `eaf9dc13` (`7743329859`, `7743347221`, `7743372676`), а также новый чужой PR #764. Все три тела прочитаны полностью; body #764 и его exact-head CI success прочитаны, запись в чужой lane не производилась.
++
++- `W16-AUDIT-27` остаток: защитный guard четырёх retired W13 smoke scripts был только CLI; import мог дойти до `shutil.rmtree(WORK)`. W20C сделал guard безусловным до любых destructive top-level действий; CLI и import negative controls с перехватом `rmtree` и сохранением sentinel добавлены.
++- `W16-AUDIT-03/06` TOCTOU: `reserve_output()` закрывал descriptor, а запись позже открывала путь заново. W20C сохраняет открытый descriptor, сверяет `fstat`/`lstat` device+inode без следования symlink, пишет через него и отказывает при подмене пути.
++- Методология real-agent validator: совпадение self-declared digest с публичным `task.json` ранее считалось verified, а `localRecompute=BLOCKED` игнорировался. W20C разделяет `selfDeclaredUnits` и `independentlyVerifiedUnits`, учитывает `sourceAvailability`, а `BLOCKED`/`PARTIAL`/`NOT_TESTED` исключают единицу из `completedVerifiedUnits` и `eligibleForPrimaryComparison`.
++
++Эти исправления добавлены в W20C controls и в аддитивные corrections активных документов. Они не являются live-agent A/B, не подтверждают `12,5×` и не меняют статус `PENDING` эмпирической проверки. PR #764 был прочитан как отдельная задача TLP CI input coverage, его exact-head preflight/validate success записаны, затем он был слит в AuditRepo MAIN `c4306861…` в 17:41:30Z. Актуальное состояние MAIN, behind/ahead и clean merge-tree зафиксированы в [`active-ci.json`](results/active-ci.json) и [`writer-lease-serialization.json`](results/writer-lease-serialization.json); запись в чужой ref не производилась.
+diff --git a/verification/arena-w20c-serialized-integration-2026-12-15/build_manifest.py b/verification/arena-w20c-serialized-integration-2026-12-15/build_manifest.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..56a8fc69bcb445ea3e8322607cc81f3ba36068c8
+--- /dev/null
++++ b/verification/arena-w20c-serialized-integration-2026-12-15/build_manifest.py
+@@ -0,0 +1,137 @@
++#!/usr/bin/env python3
++"""Generate the W20C manifest from staged Git blobs and dated receipts."""
++from __future__ import annotations
++
++import hashlib
++import json
++import subprocess
++import sys
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from w20c_common import (  # noqa: E402
++    ASSISTANT_BRANCH, ASSISTANT_CURRENT_PATCH_SHA, ASSISTANT_HANDOFF_HEAD,
++    ASSISTANT_HANDOFF_PATCH_SHA, ASSISTANT_REMOTE_HEAD, BASE, GB_DEPLOY_RUN,
++    GB_PRODUCT_MAIN, MAIN_SHA, MANIFEST_REL, OWN_DELIVERY_PR, PATCH_REL,
++    PKG_REL, PR763_HEAD, ROOT, SELF_EXCLUDED, W19_HEAD, W20_HEAD,
++    changed_files, git, load, now, sha256,
++)
++
++R = f"{PKG_REL}/results"
++DIFF_COMMAND = (
++    f"git diff --cached --binary --full-index --no-renames {BASE} -- . "
++    + " ".join(f"':(exclude){p}'" for p in sorted(SELF_EXCLUDED))
++)
++
++
++def source_blob(rel):
++    p = subprocess.run(["git", "-C", str(ROOT), "rev-parse", f"{BASE}:{rel}"], text=True, capture_output=True)
++    if p.returncode != 0:
++        return None, None
++    data = subprocess.check_output(["git", "-C", str(ROOT), "show", f"{BASE}:{rel}"])
++    return p.stdout.strip(), hashlib.sha256(data).hexdigest()
++
++
++def main() -> int:
++    paths = sorted(set(changed_files()) | {MANIFEST_REL})
++    rows = []
++    for rel in paths:
++        src, src_sha = source_blob(rel)
++        self_ref = rel in SELF_EXCLUDED
++        rows.append({
++            "path": rel,
++            "action": "modified" if src else "added",
++            "sourceGitBlobSha": src,
++            "sourceSha256": src_sha,
++            "finalGitBlobSha": None if self_ref else git("hash-object", rel),
++            "finalSha256": None if self_ref else sha256(ROOT / rel),
++        })
++    patch_file = ROOT / PATCH_REL
++    patch_sha = sha256(patch_file)
++    patch_bytes = patch_file.stat().st_size if patch_file.is_file() else 0
++    controls = load(f"{R}/controls.json")
++    summary = load(f"{R}/check-summary.json")
++    patch = load(f"{R}/patch-verify.json")
++    pr = load(f"{R}/pr-intersections.json")
++    owner = load(f"{R}/owner-instructions.json")
++    lease = load(f"{R}/writer-lease-serialization.json")
++    decision = load(f"{R}/integration-decision.json")
++    ci = load(f"{R}/active-ci.json")
++    agent = load("verification/arena-w20-real-agent-validation-2026-12-15/results/real-agent-status.json")
++    manifest = {
++        "schemaVersion": "2026-12-15-w20c-1",
++        "generatedAt": now(),
++        "purpose": "Read and incorporate all new 15 December 2026 owner directives, serialize Writer Lease/assistant WIP ownership, integrate only narrow root-cause deltas, and preserve W19 policy-replay and real-agent validation boundaries in the same PR #762 writer lane.",
++        "repository": "FedorMilovanov/AuditRepo",
++        "branch": "arena/c13e3c10-auditrepo",
++        "branchStatus": "active",
++        "baseHead": BASE,
++        "w20bHead": BASE,
++        "w20Head": W20_HEAD,
++        "w19Head": W19_HEAD,
++        "actualMainHead": git("rev-parse", "origin/main"),
++        "headShaAtPackageBuild": git("rev-parse", "HEAD"),
++        "deliveryPullRequest": OWN_DELIVERY_PR,
++        "newPullRequestOpened": False,
++        "pullRequestUpdated": True,
++        "historicalArtifacts": "W11+–W20B packages frozen; no historical manifest, patch or JSON receipt rewritten. Only active reports and guide received additive dated W20C sections; CORE/Operating Model/validator/workflows untouched.",
++        "patch": {"path": PATCH_REL, "diffCommand": DIFF_COMMAND, "selfExcluded": True, "patchBytes": patch_bytes, "patchSha256": patch_sha},
++        "statusVocabulary": ["VERIFIED", "VERIFIED_SESSION_SPECIFIC", "PARTIAL", "BLOCKED", "NOT_TESTED", "UNSAFE"],
++        "generalReadiness": "PARTIAL",
++        "projectAcceptanceScope": "NOT_REQUIRED",
++        "externalGate": "PENDING real-agent submissions, independent W18/W16-AUDIT-03 acceptance, exact-head CI for the new commit and independent integrator review",
++        "crossAgentTransfer": "NOT_TESTED",
++        "causalAttribution": "NOT_TESTED",
++        "policyReplayMultiplier": 12.5,
++        "policyReplayClassification": "POLICY_REPLAY_ONLY",
++        "realAgentValidation": {"status": agent["status"], "submissionCount": agent["submissionCount"], "empiricalEfficiencyClaimed": False},
++        "ownerDirectives": {"receipt": f"{R}/owner-instructions.json", "readFully": owner["readFully"], "count": owner["ownerDirectiveCount"], "ids": [c["id"] for c in owner["ownerDirectives"]], "lateIndependentControlIds": owner["lateIndependentControlIds"], "lateIndependentControlsRead": owner["lateIndependentControlsRead"]},
++        "writerLease": {"receipt": f"{R}/writer-lease-serialization.json", "status": lease["status"], "writer": lease["writer"], "remoteHeadBeforeIntegration": lease["remoteHeadBeforeIntegration"]},
++        "assistantIntegration": {
++            "receipt": f"{R}/integration-decision.json",
++            "branch": ASSISTANT_BRANCH,
++            "handoffHead": ASSISTANT_HANDOFF_HEAD,
++            "handoffPatchSha256": ASSISTANT_HANDOFF_PATCH_SHA,
++            "observedRemoteHead": ASSISTANT_REMOTE_HEAD,
++            "currentPatchSha256FromW19Base": ASSISTANT_CURRENT_PATCH_SHA,
++            "decision": decision["decision"],
++            "selectedDeltas": [x["path"] for x in decision["selectedDeltas"]],
++            "rejectedDeltas": [x["path"] for x in decision["rejectedDeltas"]],
++            "integrated": True,
++        },
++        "otherLanes": {"pr763Head": PR763_HEAD, "pr764Head": ci["pr764Head"], "gbProductMain": GB_PRODUCT_MAIN, "gbDeploymentRun": GB_DEPLOY_RUN, "access": "read-only", "edited": False},
++        "activeCI": {"receipt": f"{R}/active-ci.json", "currentHead": ci["currentPr762Head"], "auditRepoMainAfterPr764Merge": ci["auditRepoMainAfterPr764Merge"], "mergeTreeStagedW20CWithNewMain": ci["mergeTreeStagedW20CWithNewMain"], "runs": ci["currentHeadCheckRuns"]},
++        "controls": {"receipt": f"{R}/controls.json", "ok": controls["ok"], "controlCount": controls["controlCount"]},
++        "checkSummary": {"receipt": f"{R}/check-summary.json", "ok": summary["ok"]},
++        "patchVerify": {"receipt": f"{R}/patch-verify.json", "status": patch["status"], "mismatches": len(patch["mismatches"])},
++        "openPrRecheck": {"receipt": f"{R}/pr-intersections.json", "ok": pr["ok"], "openPrCount": pr["openPrCount"], "externalOpenPrCount": pr["externalOpenPrCount"]},
++        "changedFiles": rows,
++        "changedFileCount": len(rows),
++        "validationCommands": [
++            f"python3 {PKG_REL}/run_all.py",
++            f"python3 {PKG_REL}/check_pr_intersections.py",
++            f"python3 {PKG_REL}/verify_patch.py",
++            f"python3 {PKG_REL}/run_check_summary.py",
++            f"python3 {PKG_REL}/build_manifest.py",
++            "python3 scripts/validate_audit_repo.py",
++            f"git apply --check {PATCH_REL}   # from clean worktree at {BASE}",
++        ],
++        "finalLimitations": [
++            "All new owner directives were read in the bounded scope of the current user's explicit instruction; system-level branch pinning and one-writer-lane constraints remain authoritative.",
++            "Assistant WIP was fetched read-only and serialized; no second PR, branch, writer, duplicate matrix or task was created.",
++            "W19 causal attribution remains NOT_TESTED and 12.5x remains deterministic policy replay only; real-agent validation remains PENDING.",
++            "W13 dependency_recovery.py output contract is verified locally; full online W13 restore and independent W16-AUDIT-03 acceptance remain NOT_TESTED/PARTIAL. Four retired W13 smoke scripts now fail closed on import as well as CLI.",
++            "W20C closed three late independent controls: unconditional W13 import guards, reserved-descriptor binding for cold-start receipts, and separation of self-declared from independently recomputed real-agent units.",
++            "Four unsafe W13 smoke scripts and run_media_graphics.sh remain retired; real bwrap/browser E2E remains NOT_TESTED.",
++            "Exact-head CI and independent integrator review are gates of this single delivery, not a stop for independent mission work; no merge or product acceptance claim.",
++            "CORE, Operating Model, validator and workflows were not edited; Product repository remained read-only.",
++            "AuditRepo MAIN moved to c4306861d2d6da31cc1f8eb25ef239fbea2739f5 after PR #764 merged during W20C; branch is 1 behind / 91 ahead and merge-tree with the staged W20C tree is clean. No rebase, merge or direct MAIN push was performed.",
++        ],
++    }
++    (ROOT / MANIFEST_REL).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    print(json.dumps({"schemaVersion": manifest["schemaVersion"], "patchBytes": patch_bytes, "patchSha256": patch_sha, "changedFileCount": len(rows), "realAgentStatus": agent["status"]}, ensure_ascii=False, indent=2))
++    return 0 if patch_sha and patch_bytes else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w20c-serialized-integration-2026-12-15/check_pr_intersections.py b/verification/arena-w20c-serialized-integration-2026-12-15/check_pr_intersections.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..2d7ec8bf160feccb20aaac46540a4dab21dfda23
+--- /dev/null
++++ b/verification/arena-w20c-serialized-integration-2026-12-15/check_pr_intersections.py
+@@ -0,0 +1,212 @@
++#!/usr/bin/env python3
++"""Recompute W20 hunk ownership against all external open PRs."""
++from __future__ import annotations
++
++import json
++import re
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from w20c_common import (  # noqa: E402
++    BASE, INTERSECTIONS_REL, OWN_DELIVERY_PR, ROOT, SELF_EXCLUDED, comparable_files, git, run,
++)
++
++REPO = "FedorMilovanov/AuditRepo"
++HUNK = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
++
++
++def open_prs():
++    return json.loads(subprocess.check_output(
++        ["gh", "api", f"repos/{REPO}/pulls?state=open&per_page=100"], cwd=ROOT, text=True
++    ))
++
++
++def ensure_objects(prs):
++    for pr in prs:
++        subprocess.run(
++            ["git", "-C", str(ROOT), "fetch", "origin",
++             f"refs/pull/{pr['number']}/head:refs/remotes/origin/pr/{pr['number']}"],
++            text=True, capture_output=True, check=False,
++        )
++    for pr in prs:
++        if subprocess.run(
++            ["git", "-C", str(ROOT), "cat-file", "-e", f"{pr['base']['sha']}^{{commit}}"],
++            capture_output=True,
++        ).returncode != 0:
++            subprocess.run(["git", "-C", str(ROOT), "fetch", "origin", pr["base"]["ref"]], capture_output=True, check=False)
++
++
++def parse_hunks(patch_text):
++    result, current = {}, None
++    for line in patch_text.splitlines():
++        if line.startswith("diff --git "):
++            current = line.split(" b/", 1)[-1]
++            result.setdefault(current, [])
++        elif line.startswith("@@") and current:
++            m = HUNK.match(line)
++            if m:
++                os_, oc = int(m.group(1)), int(m.group(2) or 1)
++                ns, nc = int(m.group(3)), int(m.group(4) or 1)
++                result[current].append({
++                    "header": line,
++                    "oldStart": os_, "oldEnd": os_ + max(oc, 1) - 1,
++                    "newStart": ns, "newEnd": ns + max(nc, 1) - 1,
++                })
++    return result
++
++
++def w20_hunks(path):
++    patch = subprocess.check_output(
++        ["git", "-C", str(ROOT), "diff", "--cached", "--no-renames", "-U0", BASE, "--", path], text=True
++    )
++    ranges = []
++    for line in patch.splitlines():
++        m = HUNK.match(line)
++        if m:
++            start, count = int(m.group(3)), int(m.group(4) or 1)
++            ranges.append({"header": line, "start": start, "end": start + max(count, 1) - 1})
++    return ranges
++
++
++def pr_patch(pr, files):
++    p = subprocess.run(
++        ["git", "-C", str(ROOT), "diff", "--binary", "--full-index", "--no-renames",
++         pr["base"]["sha"], pr["head"]["sha"], "--", *files],
++        text=True, capture_output=True, check=False,
++    )
++    return p.stdout, p.returncode, p.stderr.strip()[-500:]
++
++
++def overlap(a, b):
++    return a["start"] <= b["end"] and b["start"] <= a["end"]
++
++
++def markers(path: Path):
++    lines, regions, start = [], [], None
++    if not path.is_file():
++        return lines, regions
++    for i, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
++        if line.startswith("<<<<<<<"):
++            lines.append(i)
++            start = i
++        elif line.startswith(("=======", ">>>>>>>")):
++            lines.append(i)
++        if line.startswith(">>>>>>>") and start is not None:
++            regions.append({"start": start, "end": i})
++            start = None
++    return lines, regions
++
++
++def collect(wt, paths):
++    return {p: markers(wt / p) for p in paths}
++
++
++def empty(note):
++    return subprocess.CompletedProcess(args=[], returncode=0, stdout="", stderr=note)
++
++
++def main() -> int:
++    all_prs = open_prs()
++    external = [p for p in all_prs if p["number"] != OWN_DELIVERY_PR]
++    ensure_objects(external)
++    files = comparable_files()
++    hunk_map = {p: w20_hunks(p) for p in files}
++
++    with tempfile.TemporaryDirectory(prefix="arena-w20-pr-check-") as td:
++        tmp = Path(td)
++        wt = tmp / "wt"
++        w20_patch = tmp / "w20.patch"
++        excludes = [f":(exclude){p}" for p in sorted(SELF_EXCLUDED)]
++        w20_patch.write_text(subprocess.check_output(
++            ["git", "-C", str(ROOT), "diff", "--cached", "--binary", "--full-index", "--no-renames",
++             BASE, "--", ".", *excludes], text=True
++        ), encoding="utf-8")
++        subprocess.run(["git", "-C", str(ROOT), "worktree", "add", "--detach", str(wt), BASE], capture_output=True, check=False)
++        results = []
++        for pr in external:
++            patch_text, patch_rc, patch_error = pr_patch(pr, files)
++            hunks = parse_hunks(patch_text)
++            paths = sorted(set(hunks) & set(files))
++            intersections = []
++            for path in paths:
++                pr_ranges = hunks[path]
++                w20_ranges = hunk_map.get(path, [])
++                numeric = any(
++                    overlap({"start": p["oldStart"], "end": p["oldEnd"]}, w)
++                    for p in pr_ranges for w in w20_ranges
++                )
++                intersections.append({"file": path, "prHunks": pr_ranges, "w20Hunks": w20_ranges, "numericRangeOverlap": numeric})
++            pr_file = tmp / f"pr-{pr['number']}.patch"
++            if patch_text.strip():
++                pr_file.write_text(patch_text, encoding="utf-8")
++
++            subprocess.run(["git", "-C", str(wt), "reset", "--hard", BASE], capture_output=True, check=False)
++            subprocess.run(["git", "-C", str(wt), "clean", "-fd"], capture_output=True, check=False)
++            baseline = subprocess.run(["git", "-C", str(wt), "apply", "--3way", str(pr_file)], capture_output=True, text=True, check=False) if patch_text.strip() else empty("no intersecting PR hunks")
++            baseline_conflicts = collect(wt, paths)
++
++            subprocess.run(["git", "-C", str(wt), "reset", "--hard", BASE], capture_output=True, check=False)
++            subprocess.run(["git", "-C", str(wt), "clean", "-fd"], capture_output=True, check=False)
++            subprocess.run(["git", "-C", str(wt), "apply", str(w20_patch)], capture_output=True, check=False)
++            subprocess.run(["git", "-C", str(wt), "add", "-A"], capture_output=True, check=False)
++            applied = subprocess.run(["git", "-C", str(wt), "apply", "--3way", str(pr_file)], capture_output=True, text=True, check=False) if patch_text.strip() else empty("no intersecting PR hunks")
++            conflicts = collect(wt, paths)
++
++            w20_specific, pre_existing = [], []
++            for item in intersections:
++                path = item["file"]
++                for w in item["w20Hunks"]:
++                    expanded = {"start": w["start"] - 5, "end": w["end"] + 5}
++                    for region in conflicts[path][1]:
++                        if not overlap(expanded, region):
++                            continue
++                        baseline_match = next((b for b in baseline_conflicts[path][1] if overlap(expanded, b)), None)
++                        record = {"file": path, "w20Hunk": w, "conflictRegion": region, "baselineConflictRegion": baseline_match}
++                        (pre_existing if baseline_match else w20_specific).append(record)
++
++            results.append({
++                "number": pr["number"], "title": pr["title"],
++                "baseSha": pr["base"]["sha"], "headSha": pr["head"]["sha"],
++                "prPatchBytes": len(patch_text.encode("utf-8")), "prPatchRc": patch_rc,
++                "prPatchErrorTail": patch_error,
++                "intersectionFiles": paths, "intersections": intersections,
++                "baselineThreeWayApplyRc": baseline.returncode,
++                "threeWayApplyRc": applied.returncode,
++                "threeWayApplyErrorTail": applied.stderr.strip()[-500:],
++                "baselineConflictRegions": {k: v[1] for k, v in baseline_conflicts.items()},
++                "conflictRegions": {k: v[1] for k, v in conflicts.items()},
++                "preExistingConflictRegionOverlap": pre_existing,
++                "w20cSpecificConflictRegions": w20_specific,
++                "conflictWithinW20CHunks": bool(w20_specific),
++            })
++        subprocess.run(["git", "-C", str(ROOT), "worktree", "remove", "--force", str(wt)], capture_output=True, check=False)
++
++    ok = all(
++        r["prPatchRc"] == 0
++        and not any(x["numericRangeOverlap"] for x in r["intersections"])
++        and not r["conflictWithinW20CHunks"]
++        for r in results
++    )
++    out = {
++        "schemaVersion": "2026-12-15-w20c-pr-intersections-1",
++        "w20cBaseHead": BASE,
++        "repository": REPO,
++        "openPrCount": len(all_prs),
++        "externalOpenPrCount": len(external),
++        "excludedPrNumbers": [OWN_DELIVERY_PR],
++        "w20cChangedFileCount": len(files),
++        "w20cChangedFiles": files,
++        "method": "Fetch all external open-PR heads; reconstruct each PR diff locally from exact base/head SHAs limited to W20C paths; parse hunk headers and compare numeric ranges. In a temporary W20B-base worktree, apply each intersecting PR patch twice with git apply --3way: first without W20C changes to identify pre-existing conflict regions, then with the W20C patch staged. The same-branch delivery PR #762 is excluded from the comparison.",
++        "ok": ok,
++        "pulls": results,
++    }
++    (ROOT / INTERSECTIONS_REL).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    print(json.dumps({"ok": ok, "openPrCount": len(all_prs), "externalOpenPrCount": len(external), "w20cChangedFileCount": len(files)}, indent=2))
++    return 0 if ok else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w20c-serialized-integration-2026-12-15/results/active-ci.json b/verification/arena-w20c-serialized-integration-2026-12-15/results/active-ci.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..e12f4e5913778990a15fd84b6a549bf8eae694a6
+--- /dev/null
++++ b/verification/arena-w20c-serialized-integration-2026-12-15/results/active-ci.json
+@@ -0,0 +1,87 @@
++{
++  "schemaVersion": "2026-12-15-w20c-active-ci-1",
++  "readAt": "2026-12-15T16:50:00Z",
++  "currentPr762Head": "eaf9dc1384a3eff1355df090e5d106dc57209399",
++  "currentHeadCheckRuns": [
++    {
++      "name": "validate",
++      "status": "completed",
++      "conclusion": "success",
++      "startedAt": "2026-12-15T16:42:37Z",
++      "completedAt": "2026-12-15T16:43:10Z",
++      "workflowRunId": 49592746935
++    },
++    {
++      "name": "preflight",
++      "status": "completed",
++      "conclusion": "success",
++      "startedAt": "2026-12-15T16:42:37Z",
++      "completedAt": "2026-12-15T16:43:22Z",
++      "workflowRunId": 49592746709
++    }
++  ],
++  "pr763Head": "a7d79c36582e6623c8f59a00a22240c6fe77a3cb",
++  "pr763HeadCheckRuns": [
++    {
++      "name": "validate",
++      "status": "completed",
++      "conclusion": "success",
++      "startedAt": "2026-12-15T10:06:03Z",
++      "completedAt": "2026-12-15T10:07:21Z"
++    },
++    {
++      "name": "preflight",
++      "status": "completed",
++      "conclusion": "success",
++      "startedAt": "2026-12-15T10:04:24Z",
++      "completedAt": "2026-12-15T10:05:37Z"
++    }
++  ],
++  "assistantWipHead": "e913fa27989ca7a8406fff66d48aa09829cbf2f4",
++  "assistantWipHostedCheckRuns": {
++    "total": 0,
++    "status": "NOT_TESTED",
++    "reason": "No hosted check runs on the assistant branch; its WIP is not certified by PR #762 CI."
++  },
++  "gbProduct": {
++    "repo": "FedorMilovanov/gb-is-my-strength",
++    "main": "7de3dfafc06a7b47a8902dd52b565997db2fbcff",
++    "deploymentRunId": 49558808964,
++    "deploymentConclusion": "success",
++    "pr2570Merged": true,
++    "pr2570MergeCommitSha": "7de3dfafc06a7b47a8902dd52b565997db2fbcff"
++  },
++  "boundary": "Current-head CI is a gate of this single delivery; W20C will require a new exact-head CI after its own commit. CI waiting does not stop independent mission work.",
++  "pr764Head": "7dac7b80b2244fec30d1e3372bef2832b802fb68",
++  "pr764HeadCheckRuns": [
++    {
++      "name": "validate",
++      "status": "completed",
++      "conclusion": "success",
++      "startedAt": "2026-12-15T17:20:07Z",
++      "completedAt": "2026-12-15T17:20:43Z",
++      "workflowRunId": 49600635869
++    },
++    {
++      "name": "preflight",
++      "status": "completed",
++      "conclusion": "success",
++      "startedAt": "2026-12-15T17:19:42Z",
++      "completedAt": "2026-12-15T17:20:11Z",
++      "workflowRunId": 49600635873
++    }
++  ],
++  "auditRepoMainAfterPr764Merge": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
++  "pr764MergedAt": "2026-12-15T17:41:30Z",
++  "pr764MergeCommitSha": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
++  "mergeTreeW20BHeadWithNewMain": {
++    "returnCode": 0,
++    "tree": "6e341d2667c24a10e190f0693426d9129d00d794",
++    "status": "CLEAN"
++  },
++  "mergeTreeStagedW20CWithNewMain": {
++    "returnCode": 0,
++    "tree": "b53e3901ee5a1e125ab5c392959621e395f0fc8d",
++    "status": "CLEAN"
++  }
++}
+diff --git a/verification/arena-w20c-serialized-integration-2026-12-15/results/controls.json b/verification/arena-w20c-serialized-integration-2026-12-15/results/controls.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b127384cb8cb48779b0214a59fdb8fe210ecb056
+--- /dev/null
++++ b/verification/arena-w20c-serialized-integration-2026-12-15/results/controls.json
+@@ -0,0 +1,296 @@
++{
++  "schemaVersion": "2026-12-15-w20c-controls-1",
++  "status": "VERIFIED_SESSION_SPECIFIC",
++  "ok": true,
++  "generatedAt": "2026-12-15T18:12:24Z",
++  "baseHead": "eaf9dc1384a3eff1355df090e5d106dc57209399",
++  "controlCount": 35,
++  "controls": {
++    "state_allOwnerDirectivesRead": true,
++    "state_lateIndependentControlsRead": true,
++    "state_writerLeaseSerialized": true,
++    "state_integrationDecisionNarrow": true,
++    "state_actualStateMatches": true,
++    "state_pr762OpenAtExpectedHead": true,
++    "state_mainReconciledAndMergeTreeClean": true,
++    "state_assistantHeadAndPatchExact": true,
++    "state_otherLaneHeadsRead": true,
++    "state_activeCiRecorded": true,
++    "boundaries_protectedFilesUntouched": true,
++    "boundaries_noNewRegistryOrCommandDoc": true,
++    "boundaries_noHistoricalJsonReceiptsModified": true,
++    "boundaries_noHistoricalPatchOrManifestModified": true,
++    "boundaries_oneOpenDeliveryPr": true,
++    "boundaries_noDriveContentCommitted": true,
++    "boundaries_mainUnchanged": true,
++    "documentation_allEditedDocsAdditive": true,
++    "documentation_w20cDatedCorrectionsPresent": true,
++    "documentation_w20cReportLinksResolve": true,
++    "dependencyRecovery_safeExtensionStaticContract": true,
++    "dependencyRecovery_freshPrefixCreatesOnlyOwnExtension": true,
++    "dependencyRecovery_existingExtensionRejected": true,
++    "dependencyRecovery_symlinkBaseRejected": true,
++    "w19Methodology_w19ActiveCheckersRefuseCertification": true,
++    "w19Methodology_w19HistoricalReceiptsUnchanged": true,
++    "coldStartOutput_historicalReceiptRejected": true,
++    "coldStartOutput_cliOutRejectsHistoricalReceipt": true,
++    "coldStartOutput_privatePartialReceiptExclusive": true,
++    "coldStartOutput_parallelReservationExclusive": true,
++    "coldStartOutput_reservedDescriptorRejectsReplacement": true,
++    "receiptWriters_w20ReceiptWriterSafe": true,
++    "w13Import_w13ImportsFailClosedBeforeDestruction": true,
++    "validatorMethodology_realAgentValidatorSeparatesSelfDeclaration": true,
++    "prHunkOwnership": true
++  },
++  "gates": {
++    "validatorPass": true,
++    "artifactAdmissionPass": true,
++    "structurePass": true,
++    "workflowSyntaxPass": true,
++    "sevenRegressionsPass": true,
++    "stagedWhitespacePass": true
++  },
++  "details": {
++    "state": {
++      "laterCommentIds": [
++        7743329859,
++        7743347221,
++        7743372676
++      ],
++      "lateControlsRecorded": true,
++      "assistantPatchSha256": "cdb15bd1422c2cb3bcbee50aadd6b4bc28404d3e342ad36e52ec121427ce30d4",
++      "gbMain": "7de3dfafc06a7b47a8902dd52b565997db2fbcff",
++      "pr763Head": "a7d79c36582e6623c8f59a00a22240c6fe77a3cb",
++      "pr764Head": "7dac7b80b2244fec30d1e3372bef2832b802fb68",
++      "aheadBehind": "1\t91",
++      "mergeTreeClean": true,
++      "mergeTreeOutputHead": "6b2dcfae406526d14b1f71b57035c8e09fe884e8",
++      "pr762Mergeable": "MERGEABLE",
++      "pr762MergeStateStatus": null,
++      "checkRunConclusions": [
++        "success",
++        "success"
++      ]
++    },
++    "boundaries": {
++      "protected": [],
++      "coreOrOperatingModel": [],
++      "workflows": [],
++      "historicalReceipts": [],
++      "immutable": [],
++      "openPrNumbers": [
++        762
++      ]
++    },
++    "documentation": {
++      "docsAdditiveOnly": {
++        "references/ARENA_AGENT_MASTER_PROMPT.md": true,
++        "verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md": true,
++        "verification/arena-w13-capability-discovery-2026-12-13/REPORT.md": true,
++        "verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md": true,
++        "verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md": true,
++        "verification/arena-w20-real-agent-validation-2026-12-15/PROTOCOL.md": true,
++        "verification/arena-w20-real-agent-validation-2026-12-15/REPORT.md": true,
++        "verification/arena-w20b-late-comments-2026-12-15/REPORT.md": true
++      },
++      "phrases": {
++        "w13": true,
++        "w16": true,
++        "w19": true,
++        "w20": true,
++        "w20b": true,
++        "runtime": true,
++        "guide": true,
++        "guideLateControls": true,
++        "w13ImportAmendment": true,
++        "w16DescriptorAmendment": true,
++        "w20ProtocolCorrection": true,
++        "w20ReportLateControls": true,
++        "w20cLateControls": true
++      },
++      "brokenLinks": []
++    },
++    "dependencyRecovery": {
++      "freshPrefix": "/tmp/arena-w20c-controls-w13w122k/fresh",
++      "existingPrefix": "/tmp/arena-w20c-controls-w13w122k/existing",
++      "symlinkBase": "/tmp/arena-w20c-controls-w13w122k/alias",
++      "networkReplay": "NOT_TESTED"
++    },
++    "w19Methodology": {
++      "runAllRc": 1,
++      "summaryRc": 1,
++      "runAllStatus": "PARTIAL",
++      "summaryStatus": "PARTIAL",
++      "receiptDir": "/tmp/arena-w20c-controls-w13w122k/w19-receipts"
++    },
++    "coldStartOutput": {
++      "cliRc": 1,
++      "cliStderrTail": "refusing to overwrite tracked historical evidence: /home/user/AuditRepo/verification/arena-w16-tooling-accessibility-2026-12-14/results/cold-start-restore.json\n",
++      "parallelOutcomes": [
++        [
++          "ok",
++          "/tmp/arena-w20c-controls-w13w122k/parallel.json"
++        ],
++        [
++          "error",
++          "refusing to overwrite existing output: /tmp/arena-w20c-controls-w13w122k/parallel.json"
++        ]
++      ],
++      "replacementSentinelPreserved": true
++    },
++    "receiptWriters": {
++      "w20_common": {
++        "defaultFreshTemp": true,
++        "trackedRequiresAllowance": true
++      },
++      "w20b_common": {
++        "defaultFreshTemp": true,
++        "trackedRequiresAllowance": true
++      }
++    },
++    "w13Import": {
++      "moduleOutcomes": {
++        "documents_data.py": true,
++        "media_graphics.py": true,
++        "native_engineering.py": true,
++        "parallel_execution.py": true
++      },
++      "interceptedRmtreeCalls": [],
++      "realSharedPathsCreated": false
++    },
++    "validatorMethodology": {
++      "blockedRc": 1,
++      "blockedEligible": false,
++      "blockedVerified": 11,
++      "blockedSelfDeclared": 12,
++      "blockedLocalRecomputeUnit01": "BLOCKED",
++      "positiveRc": 0,
++      "positiveEligible": true,
++      "positiveVerified": 12,
++      "liveAgentResult": false
++    }
++  },
++  "gateDetails": {
++    "commands": {
++      "validator": {
++        "args": [
++          "python3",
++          "scripts/validate_audit_repo.py"
++        ],
++        "returncode": 0,
++        "stdoutTail": "AUDITREPO VALIDATION: PASS\n",
++        "stderrTail": ""
++      },
++      "artifactAdmission": {
++        "args": [
++          "python3",
++          "scripts/check_artifact_admission.py",
++          "--changed-paths",
++          "/tmp/tmpjx8g90z5.txt"
++        ],
++        "returncode": 0,
++        "stdoutTail": "AUDITREPO ARTIFACT ADMISSION: PASS\n",
++        "stderrTail": ""
++      },
++      "structure": {
++        "args": [
++          "python3",
++          "scripts/check_auditrepo_structure.py"
++        ],
++        "returncode": 0,
++        "stdoutTail": "AUDITREPO STRUCTURE CHECK: PASS\n",
++        "stderrTail": ""
++      },
++      "workflowSyntax": {
++        "args": [
++          "python3",
++          "scripts/check_workflow_syntax.py"
++        ],
++        "returncode": 0,
++        "stdoutTail": "AUDITREPO WORKFLOW PREFLIGHT: PASS (6 workflows; PyYAML 6.0.3 checksum verified)\n",
++        "stderrTail": ""
++      }
++    },
++    "regressions": {
++      "check_artifact_admission_regression_test.py": {
++        "args": [
++          "python3",
++          "scripts/check_artifact_admission_regression_test.py"
++        ],
++        "returncode": 0,
++        "stdoutTail": "AUDITREPO ARTIFACT ADMISSION REGRESSION: PASS\n",
++        "stderrTail": "fatal: bad object ffffffffffffffffffffffffffffffffffffffff\n"
++      },
++      "check_auditrepo_structure_regression_test.py": {
++        "args": [
++          "python3",
++          "scripts/check_auditrepo_structure_regression_test.py"
++        ],
++        "returncode": 0,
++        "stdoutTail": "AUDITREPO STRUCTURE REGRESSION: PASS\n",
++        "stderrTail": ""
++      },
++      "check_workflow_syntax_regression_test.py": {
++        "args": [
++          "python3",
++          "scripts/check_workflow_syntax_regression_test.py"
++        ],
++        "returncode": 0,
++        "stdoutTail": "AUDITREPO WORKFLOW PREFLIGHT REGRESSION: PASS\n",
++        "stderrTail": ""
++      },
++      "matrix_coverage_regression_test.py": {
++        "args": [
++          "python3",
++          "scripts/matrix_coverage_regression_test.py"
++        ],
++        "returncode": 0,
++        "stdoutTail": "matrix coverage regression tests: PASS\n",
++        "stderrTail": ""
++      },
++      "retire_reviewed_refs_regression_test.py": {
++        "args": [
++          "python3",
++          "scripts/retire_reviewed_refs_regression_test.py"
++        ],
++        "returncode": 0,
++        "stdoutTail": "AUDITREPO REF RETIREMENT REGRESSION: PASS\n",
++        "stderrTail": ""
++      },
++      "scaffold_regression_test.py": {
++        "args": [
++          "python3",
++          "scripts/scaffold_regression_test.py"
++        ],
++        "returncode": 0,
++        "stdoutTail": "Created project scaffold: /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project\nCreated:\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/comments/\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/proposals/\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/evidence/\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/artifacts/\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/README.md\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/REPORT.md\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/commands.log\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/comments/comment-on-OTHER-AGENT-BUG-ID.md  ← SAMPLE\n  /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/incoming/fixture-agent/2026-08-06/proposals/proposal-TARGET-BUG-ID.md        ← SAMPLE\n/tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/reverify/CURRENT_HEAD_REVERIFY_2026-08-06_1e57c6b.md\n/tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/verification/retirement-reviews/FIXTURE-BUG-01-retirement-review-2026-08-06.md\nAUDITREPO SCAFFOLD REGRESSION: PASS\n",
++        "stderrTail": "en: '.'\nERROR: sha must be a safe name using only letters, numbers, dot, underscore or hyphen: '../../escape'\nERROR: sha must be a safe name using only letters, numbers, dot, underscore or hyphen: 'a/b'\nERROR: sha must be a safe name using only letters, numbers, dot, underscore or hyphen: '.'\nERROR: date must be a real YYYY-MM-DD value: '2026-02-31'\nERROR: date must use zero-padded YYYY-MM-DD format: '2026-8-6'\nERROR: date must be a real YYYY-MM-DD value: 'not-a-date'\nERROR: project not found: /tmp/auditrepo-scaffold-e7_xcojr/projects/no-such-project\nERROR: retirement review already exists and will not be overwritten: /tmp/auditrepo-scaffold-e7_xcojr/projects/fixture-project/verification/retirement-reviews/FIXTURE-BUG-01-retirement-review-2026-08-06.md\nERROR: bug_id must be a safe name using only letters, numbers, dot, underscore or hyphen: '../../escape'\nERROR: bug_id must be a safe name using only letters, numbers, dot, underscore or hyphen: 'a/b'\nERROR: bug_id must be a safe name using only letters, numbers, dot, underscore or hyphen: '.'\nERROR: date must be a real YYYY-MM-DD value: '2026-13-99'\nERROR: project not found: /tmp/auditrepo-scaffold-e7_xcojr/projects/no-such-project\n"
++      },
++      "validate_audit_repo_regression_test.py": {
++        "args": [
++          "python3",
++          "scripts/validate_audit_repo_regression_test.py"
++        ],
++        "returncode": 0,
++        "stdoutTail": "AUDITREPO VALIDATOR REGRESSION: PASS\n",
++        "stderrTail": ""
++      }
++    },
++    "whitespace": {
++      "args": [
++        "git",
++        "diff",
++        "--cached",
++        "--check",
++        "--",
++        ".",
++        ":(exclude)verification/arena-w20c-serialized-integration-2026-12-15/W20C_CHANGES.patch"
++      ],
++      "returncode": 0,
++      "stdoutTail": "",
++      "stderrTail": ""
++    },
++    "changedPathCountFromMain": 483
++  },
++  "limits": "Serialized integration and narrow output-contract controls only. Full online W13 restore, real bwrap/browser E2E, live-agent validation, independent W18 acceptance and integrator review remain external/NOT_TESTED/PENDING."
++}
+diff --git a/verification/arena-w20c-serialized-integration-2026-12-15/results/integration-decision.json b/verification/arena-w20c-serialized-integration-2026-12-15/results/integration-decision.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..4a186bfc61a516aa7f39fd9a4563c56e9b2e3bfd
+--- /dev/null
++++ b/verification/arena-w20c-serialized-integration-2026-12-15/results/integration-decision.json
+@@ -0,0 +1,93 @@
++{
++  "schemaVersion": "2026-12-15-w20c-integration-decision-1",
++  "assistantHeadReviewed": "e913fa27989ca7a8406fff66d48aa09829cbf2f4",
++  "assistantPatchSha256FromW19Base": "cdb15bd1422c2cb3bcbee50aadd6b4bc28404d3e342ad36e52ec121427ce30d4",
++  "decision": "NARROW_SERIALIZED_INTEGRATION",
++  "selectedDeltas": [
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/scripts/dependency_recovery.py",
++      "reason": "Closes W16-AUDIT-26/27/28 root cause with exclusive w13-extension, no fixed /tmp deletion, mandatory uv executable and receipts outside tracked tree."
++    },
++    {
++      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/run_all.py",
++      "reason": "Active checker must not certify historical root-cause wording or deterministic policy replay as causal/live-agent evidence."
++    },
++    {
++      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/run_check_summary.py",
++      "reason": "Active summary must remain PARTIAL until independent live telemetry."
++    },
++    {
++      "path": "verification/arena-w16-tooling-accessibility-2026-12-14/scripts/check_cold_start.py",
++      "reason": "Additive --out interface complements W20B env-var output contract; both reserve exclusively outside tracked results."
++    },
++    {
++      "path": "verification/arena-w20-real-agent-validation-2026-12-15/w20_common.py",
++      "reason": "Default receipt output now fresh temp; tracked results require explicit allowance, preventing future historical overwrites."
++    },
++    {
++      "path": "verification/arena-w20b-late-comments-2026-12-15/w20b_common.py",
++      "reason": "Same output-contract hardening for W20B checkers."
++    },
++    {
++      "path": "verification/arena-w20-real-agent-validation-2026-12-15/run_all.py",
++      "reason": "W13 control updated for safe dependency-recovery re-enable while four unsafe smoke scripts remain retired."
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/scripts/documents_data.py and three other smoke scripts",
++      "reason": "W20C made the retirement guard unconditional so import/instrumentation cannot reach destructive top-level shutil.rmtree(WORK)."
++    },
++    {
++      "path": "verification/arena-w16-tooling-accessibility-2026-12-14/scripts/check_cold_start.py",
++      "reason": "W20C retained the reserved descriptor and verifies object identity without following symlinks before writing, closing the reserve/write TOCTOU."
++    },
++    {
++      "path": "verification/arena-w20-real-agent-validation-2026-12-15/scripts/validate_real_agent_submission.py",
++      "reason": "W20C separates self-declared receipts from independently recomputed units and refuses eligibility on BLOCKED/unavailable local recompute."
++    }
++  ],
++  "rejectedDeltas": [
++    {
++      "path": "AUDITREPO_OPERATING_MODEL.md",
++      "reason": "Protected canonical file; owner authorization explicitly says CORE/Operating Model remain unchanged in this lane."
++    },
++    {
++      "path": "references/ARENA_CORE_PROMPT.md",
++      "reason": "Protected canonical file; owned by open #673 and not part of this remediation."
++    },
++    {
++      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md",
++      "reason": "Assistant rewrote historical §2/§4; W20C uses additive dated correction only and preserves historical text/receipts."
++    },
++    {
++      "path": "verification/arena-w19-autonomous-turn-duration-2026-12-15/scripts/turn_policy_replay.py",
++      "reason": "Replacing deterministic replay with another synthetic workload would duplicate the W20 real-agent protocol/simulation boundary; active checkers are corrected instead."
++    },
++    {
++      "path": "verification/arena-w13-capability-discovery-2026-12-13/scripts/documents_data.py and three other smoke scripts",
++      "reason": "Still write into tracked W13 results/; remain retired fail-closed."
++    },
++    {
++      "path": "PR #763 / issue #609 deliverables",
++      "reason": "Separate owner-routed writer lanes; read-only review only."
++    },
++    {
++      "path": "verification/arena-w18-audit-response-2026-12-15/tests/test_arena_remediation_wip.py",
++      "reason": "Reviewed as independent controls; W20C uses its own dated controls instead of copying a foreign WIP test suite wholesale."
++    }
++  ],
++  "historicalArtifactsPreserved": true,
++  "fullOnlineW13Restore": "NOT_TESTED",
++  "realBwrapBrowserE2E": "NOT_TESTED",
++  "liveAgentValidation": "PENDING",
++  "w18IndependentAcceptance": "INCOMPLETE",
++  "merge": "NOT_PERFORMED",
++  "lateIndependentControlIds": [
++    7743329859,
++    7743347221,
++    7743372676
++  ],
++  "otherLaneState": {
++    "pr764": "merged into AuditRepo MAIN c4306861 during W20C; read-only, no branch edit"
++  },
++  "auditRepoMainAtControl": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5"
++}
+diff --git a/verification/arena-w20c-serialized-integration-2026-12-15/results/owner-instructions.json b/verification/arena-w20c-serialized-integration-2026-12-15/results/owner-instructions.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..abf4f74f7752eeeea71e422a19c492b6fcbb04d7
+--- /dev/null
++++ b/verification/arena-w20c-serialized-integration-2026-12-15/results/owner-instructions.json
+@@ -0,0 +1,157 @@
++{
++  "schemaVersion": "2026-12-15-w20c-owner-instructions-1",
++  "authorization": "Current user message explicitly required reading and incorporating all new 15 December 2026 owner instructions; GitHub comments were read as owner directives in that bounded scope.",
++  "readFully": true,
++  "repositoryWideIssueCommentCountSince2026-12-15": 98,
++  "ownerDirectiveCount": 9,
++  "ownerDirectives": [
++    {
++      "id": 7730581771,
++      "createdAt": "2026-12-15T09:48:02Z",
++      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/742#issuecomment-7730581771",
++      "lane": "G09/REF09",
++      "decision": "Read-only current-card clarification; TACTILE #2536 remains reference material, no Product transplant."
++    },
++    {
++      "id": 7730614344,
++      "createdAt": "2026-12-15T09:49:17Z",
++      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/734#issuecomment-7730614344",
++      "lane": "G09/MapEngine",
++      "decision": "Read-only W13 re-anchor; old Product main 03a4b617 and PR #2570 candidate are not current release witnesses."
++    },
++    {
++      "id": 7730913728,
++      "createdAt": "2026-12-15T10:00:19Z",
++      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/734#issuecomment-7730913728",
++      "lane": "r13 visual verification",
++      "decision": "Verification-only release check; owner/MAX ATLAS retain art and edition-policy decisions."
++    },
++    {
++      "id": 7740526746,
++      "createdAt": "2026-12-15T15:40:49Z",
++      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7740526746",
++      "lane": "assistant remediation",
++      "decision": "Assistant prepares narrow remediation on its own branch and requests serialization before integration; Writer Lease #762 unchanged."
++    },
++    {
++      "id": 7740866904,
++      "createdAt": "2026-12-15T15:51:49Z",
++      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/763#issuecomment-7740866904",
++      "lane": "PR #763",
++      "decision": "Other-lane owner routing: update only #763 evidence, separate ASTRO W13/candidate/production MAIN, add photo-provenance finding, no new PR or GB Product edit."
++    },
++    {
++      "id": 7740868168,
++      "createdAt": "2026-12-15T15:51:51Z",
++      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7740868168",
++      "lane": "PR #762 + assistant",
++      "decision": "Bounded remediation continuation; priority W16-AUDIT-26/27, then 03/04/06/14/18/20/22, then W19 methodology; one writer per file, assistant independent controls, no second PR, no direct push of WIP into #762, integration only after Writer Lease serialization."
++    },
++    {
++      "id": 7740869418,
++      "createdAt": "2026-12-15T15:51:54Z",
++      "url": "https://github.com/FedorMilovanov/AuditRepo/issues/609#issuecomment-7740869418",
++      "lane": "RESEARCHER + HELPER via #609",
++      "decision": "Other-lane read-only W13 photo-provenance ledger; do not modify Product, route, registry, generated assets, CI or production; do not create a new PR."
++    },
++    {
++      "id": 7741671098,
++      "createdAt": "2026-12-15T16:18:05Z",
++      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7741671098",
++      "lane": "assistant handoff",
++      "decision": "WIP branch arena/01fd2e2e-auditrepo at 9512486 not ready for integration; one expected failure remains for W13 fixed-results writes; needs serialized ownership review."
++    },
++    {
++      "id": 7742443304,
++      "createdAt": "2026-12-15T16:43:55Z",
++      "url": "https://github.com/FedorMilovanov/AuditRepo/pull/762#issuecomment-7742443304",
++      "lane": "W20B self-report",
++      "decision": "Historical W20B delivery comment; W20C must supersede the narrow W13 retirement claim after serialized integration."
++    }
++  ],
++  "relatedDiscussions": [
++    {
++      "ref": "PR #762",
++      "role": "this writer lane",
++      "read": "all 67 issue comments, 9 reviews, 10 review comments"
++    },
++    {
++      "ref": "PR #763",
++      "role": "other writer lane",
++      "read": "body, 3 comments, 22-file list, exact-head CI success"
++    },
++    {
++      "ref": "issue #609",
++      "role": "shared handoff / other research lane",
++      "read": "body and 445-comment archive boundary; new owner routing read fully"
++    },
++    {
++      "ref": "issue #688",
++      "role": "closed owner directive",
++      "read": "body"
++    },
++    {
++      "ref": "GB#2570 comment 7737454524",
++      "role": "photo-provenance source",
++      "read": "full body; three credit contradictions and 0/36 registry coverage gap"
++    },
++    {
++      "ref": "GB product PR #2570",
++      "role": "release fact",
++      "read": "merged at 14:06:58Z, merge commit equals current GB MAIN 7de3dfaf"
++    },
++    {
++      "ref": "GB deployment run 49558808964",
++      "role": "release witness",
++      "read": "success on 7de3dfaf"
++    },
++    {
++      "ref": "assistant WIP tests",
++      "role": "independent controls",
++      "read": "test_arena_remediation_wip.py, 382 lines"
++    },
++    {
++      "ref": "PR #764",
++      "role": "other writer lane",
++      "read": "body, zero comments, exact-head CI success; PR merged into MAIN at 17:41:30Z after reading"
++    }
++  ],
++  "acceptanceConstraints": [
++    "No duplicate PRs, branches, matrices or tasks.",
++    "Do not violate another executor's Writer Lease.",
++    "Do not bypass protective gates or declare PASS without exact-HEAD evidence.",
++    "Continue real work and close root causes; do not stop at reading or retelling.",
++    "At external CI/another executor waits, switch to independent authorized work.",
++    "Do not publish intermediate comments for reporting.",
++    "Historical receipts remain immutable; new results are dated and separate.",
++    "CORE, Operating Model, validator and workflows remain untouched.",
++    "Product repository remains read-only for this audit mission."
++  ],
++  "systemBoundary": "Arena session remains pinned to arena/c13e3c10-auditrepo / PR #762; another branch was fetched read-only but never checked out, committed or pushed.",
++  "lateIndependentControlsRead": true,
++  "lateIndependentControlIds": [
++    7743329859,
++    7743347221,
++    7743372676
++  ],
++  "lateIndependentControls": [
++    {
++      "id": 7743329859,
++      "createdAt": "2026-12-15T17:13:31Z",
++      "finding": "W20B W13 retirement guard was CLI-only; importing four smoke scripts could still reach destructive top-level shutil.rmtree(WORK).",
++      "criterion": "unconditional import/CLI fail-closed guard plus import negative controls and sentinel preservation"
++    },
++    {
++      "id": 7743347221,
++      "createdAt": "2026-12-15T17:14:06Z",
++      "finding": "check_cold_start.reserve_output closed the descriptor; write_receipt_safely reopened the path, allowing replacement/symlink redirection.",
++      "criterion": "retain open descriptor or verify object identity without following symlinks before writing; test reserved-path replacement and positive case"
++    },
++    {
++      "id": 7743372676,
++      "createdAt": "2026-12-15T17:14:58Z",
++      "finding": "validate_real_agent_submission counted self-declared digests as verified and ignored localRecompute BLOCKED.",
++      "criterion": "separate self-declaration from independent recompute, account for source availability and keep missing telemetry NOT_TESTED/PARTIAL"
++    }
++  ]
++}
+diff --git a/verification/arena-w20c-serialized-integration-2026-12-15/results/writer-lease-serialization.json b/verification/arena-w20c-serialized-integration-2026-12-15/results/writer-lease-serialization.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..3db2039a2d353b00ede0815c249652ea62bcfe65
+--- /dev/null
++++ b/verification/arena-w20c-serialized-integration-2026-12-15/results/writer-lease-serialization.json
+@@ -0,0 +1,72 @@
++{
++  "schemaVersion": "2026-12-15-w20c-writer-lease-1",
++  "status": "SERIALIZED",
++  "ownerAuthorizedTask": "Deliver accumulated tooling and dated evidence through existing PR #762; current priority empirical real-agent validation of the short command, W18 remediation and W19 methodology correction.",
++  "repository": "FedorMilovanov/AuditRepo",
++  "remote": "origin",
++  "branch": "arena/c13e3c10-auditrepo",
++  "branchStatus": "active",
++  "deliveryPullRequest": 762,
++  "writer": "Линза-13 (this session)",
++  "writerLease": "One writer lane on PR #762; no other session may publish to this ref without explicit serialized handoff.",
++  "localWorktree": "/home/user/AuditRepo",
++  "remoteHeadBeforeIntegration": "eaf9dc1384a3eff1355df090e5d106dc57209399",
++  "auditRepoMain": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
++  "aheadBehindBeforeIntegration": "1 behind / 91 ahead",
++  "assistantLane": {
++    "branch": "arena/01fd2e2e-auditrepo",
++    "handoffHead": "95124869061993b75ff37f06d30f82b2167d3262",
++    "handoffPatchSha256": "fefb47f9c5c12539635833084962601c9d31deec7dbb6ee90f4cba6f77704b81",
++    "observedRemoteHead": "e913fa27989ca7a8406fff66d48aa09829cbf2f4",
++    "currentPatchSha256FromW19Base": "cdb15bd1422c2cb3bcbee50aadd6b4bc28404d3e342ad36e52ec121427ce30d4",
++    "access": "read-only fetch and git show/diff; no checkout, commit, push, merge or integration into assistant ref",
++    "role": "independent negative/positive controls, regression tests and review"
++  },
++  "otherLanes": {
++    "pr763": {
++      "branch": "arena/f2bcb980-auditrepo",
++      "head": "a7d79c36582e6623c8f59a00a22240c6fe77a3cb",
++      "access": "read-only",
++      "decision": "owner routing belongs to #763 writer; no edit"
++    },
++    "issue609": {
++      "role": "RESEARCHER + HELPER",
++      "access": "read-only",
++      "decision": "photo-provenance ledger belongs to shared handoff; no new PR or Product edit"
++    },
++    "gbProduct": {
++      "repo": "FedorMilovanov/gb-is-my-strength",
++      "main": "7de3dfafc06a7b47a8902dd52b565997db2fbcff",
++      "access": "read-only GitHub API",
++      "decision": "no Product mutation"
++    },
++    "pr764": {
++      "branch": "audit/tlp-ci-input-coverage-closure-20261215",
++      "head": "7dac7b80b2244fec30d1e3372bef2832b802fb68",
++      "access": "read-only",
++      "decision": "separate TLP closure lane; no edit",
++      "merged": true,
++      "mergeCommitSha": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
++      "mergedAt": "2026-12-15T17:41:30Z"
++    }
++  },
++  "integrationSequence": [
++    "1. Re-read all 15 December owner comments and related handoffs/CI.",
++    "2. Verify actual MAIN, HEAD, branch, PR state, remote heads and ownership.",
++    "3. Fetch assistant WIP read-only; compute exact head and patch SHA.",
++    "4. Select only narrow deltas that close root causes without protected edits or duplicate contours.",
++    "5. Apply selected deltas as this writer on the current branch; preserve historical receipts.",
++    "6. Run independent controls, repository gates, exact-head CI and remote readback.",
++    "7. Update PR #762 body and report; no merge, no second PR, no product acceptance claim."
++  ],
++  "acceptanceCriteria": [
++    "Exact HEAD evidence for every PASS claim.",
++    "No CORE/Operating Model/validator/workflow edit.",
++    "No second PR, second writer, duplicate branch, matrix or task.",
++    "Historical receipts unchanged; W20/W20B manifests and patches remain immutable.",
++    "W19 causal attribution and 12.5x stay NOT_TESTED / POLICY_REPLAY_ONLY until live-agent evidence.",
++    "Real-agent validation stays PENDING until validated submissions exist."
++  ],
++  "boundaries": "External PR comments were incorporated as owner directives only within the current user's explicit instruction; system-level branch pinning and one-writer-lane constraints remain authoritative.",
++  "mainMovedDuringWork": "PR #764 merged into MAIN at 17:41:30Z; branch not rebased, merge-tree check clean"
++}
+diff --git a/verification/arena-w20c-serialized-integration-2026-12-15/run_all.py b/verification/arena-w20c-serialized-integration-2026-12-15/run_all.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..38883df0a4cd52d4ad245d7fb58e0285964ead04
+--- /dev/null
++++ b/verification/arena-w20c-serialized-integration-2026-12-15/run_all.py
+@@ -0,0 +1,561 @@
++#!/usr/bin/env python3
++"""W20C serialized-integration controls; no live-agent or Product claims."""
++from __future__ import annotations
++
++import concurrent.futures
++import contextlib
++import hashlib
++import io
++import importlib.util
++import json
++import os
++import re
++import shutil
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from w20c_common import (  # noqa: E402
++    ASSISTANT_CURRENT_PATCH_SHA, ASSISTANT_REMOTE_HEAD, BASE, DOCS_EDITABLE,
++    GB_PRODUCT_MAIN, MAIN_SHA, OWNER_COMMENT_IDS, OWN_DELIVERY_PR, PATCH_REL,
++    PKG_REL, PR763_HEAD, PROTECTED, REGRESSIONS, ROOT, SELF_EXCLUDED, W19_HEAD,
++    changed_files, git, load, now, run, sha256, write_receipt,
++)
++
++R = f"{PKG_REL}/results"
++W13_RECOVERY = ROOT / "verification/arena-w13-capability-discovery-2026-12-13/scripts/dependency_recovery.py"
++W16_COLD_START = ROOT / "verification/arena-w16-tooling-accessibility-2026-12-14/scripts/check_cold_start.py"
++W16_HISTORICAL = ROOT / "verification/arena-w16-tooling-accessibility-2026-12-14/results/cold-start-restore.json"
++W19_RUN_ALL = ROOT / "verification/arena-w19-autonomous-turn-duration-2026-12-15/run_all.py"
++W19_SUMMARY = ROOT / "verification/arena-w19-autonomous-turn-duration-2026-12-15/run_check_summary.py"
++W20_VALIDATOR = ROOT / "verification/arena-w20-real-agent-validation-2026-12-15/scripts/validate_real_agent_submission.py"
++W20_TASK = ROOT / "verification/arena-w20-real-agent-validation-2026-12-15/task.json"
++W13_SMOKE_SCRIPTS = [
++    ROOT / "verification/arena-w13-capability-discovery-2026-12-13/scripts/documents_data.py",
++    ROOT / "verification/arena-w13-capability-discovery-2026-12-13/scripts/media_graphics.py",
++    ROOT / "verification/arena-w13-capability-discovery-2026-12-13/scripts/native_engineering.py",
++    ROOT / "verification/arena-w13-capability-discovery-2026-12-13/scripts/parallel_execution.py",
++]
++W19_HISTORICAL = [
++    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/factor-analysis.json",
++    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/turn-policy-replay.json",
++    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/negative-controls.json",
++    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/check-summary.json",
++    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/command-candidate.json",
++]
++LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
++
++
++def load_module(path: Path, name: str):
++    spec = importlib.util.spec_from_file_location(name, str(path))
++    mod = importlib.util.module_from_spec(spec)
++    assert spec and spec.loader
++    spec.loader.exec_module(mod)
++    return mod
++
++
++def api_json(args):
++    return json.loads(subprocess.check_output(args, cwd=ROOT, text=True))
++
++
++def state_controls() -> tuple[dict[str, bool], dict]:
++    owner = load(f"{R}/owner-instructions.json")
++    lease = load(f"{R}/writer-lease-serialization.json")
++    decision = load(f"{R}/integration-decision.json")
++    ci = load(f"{R}/active-ci.json")
++    pr = api_json(["gh", "pr", "view", "762", "--json", "headRefOid,state,mergeable,reviewDecision,title"])
++    comments = api_json(["gh", "api", "repos/FedorMilovanov/AuditRepo/issues/762/comments?per_page=100"])
++    later = [c["id"] for c in comments if c["id"] > 7742443304]
++    late_recorded = owner["lateIndependentControlsRead"] is True and set(later) == set(owner["lateIndependentControlIds"])
++    assistant_head = git("rev-parse", "origin/arena/01fd2e2e-auditrepo")
++    pr763_head = git("rev-parse", "origin/arena/f2bcb980-auditrepo")
++    pr764_head = subprocess.check_output(
++        ["gh", "api", "repos/FedorMilovanov/AuditRepo/pulls/764", "--jq", ".head.sha"], text=True
++    ).strip()
++    assistant_patch = subprocess.check_output(
++        ["git", "-C", str(ROOT), "diff", "--binary", f"{W19_HEAD}..origin/arena/01fd2e2e-auditrepo"]
++    )
++    assistant_sha = hashlib.sha256(assistant_patch).hexdigest()
++    gb_main = subprocess.check_output(
++        ["gh", "api", "repos/FedorMilovanov/gb-is-my-strength/commits/main", "--jq", ".sha"], text=True
++    ).strip()
++    checks = api_json([
++        "gh", "api", f"repos/FedorMilovanov/AuditRepo/commits/{BASE}/check-runs?per_page=100"
++    ])
++    ci_ok = checks.get("total_count") == 2 and all(c.get("conclusion") == "success" for c in checks.get("check_runs", []))
++    ahead_behind = git("rev-list", "--left-right", "--count", "origin/main...HEAD")
++    tree = git("write-tree")
++    temp_commit = subprocess.check_output(
++        ["git", "-C", str(ROOT), "commit-tree", tree, "-p", "HEAD", "-m", "temporary W20C staged tree"], text=True
++    ).strip()
++    mt = subprocess.run(
++        ["git", "-C", str(ROOT), "merge-tree", "--write-tree", temp_commit, "origin/main"],
++        text=True, capture_output=True,
++    )
++    merge_tree_clean = mt.returncode == 0
++    controls = {
++        "allOwnerDirectivesRead": owner["readFully"] is True and owner["ownerDirectiveCount"] == 9 and [x["id"] for x in owner["ownerDirectives"]] == OWNER_COMMENT_IDS,
++        "lateIndependentControlsRead": late_recorded,
++        "writerLeaseSerialized": lease["status"] == "SERIALIZED" and lease["deliveryPullRequest"] == OWN_DELIVERY_PR,
++        "integrationDecisionNarrow": decision["decision"] == "NARROW_SERIALIZED_INTEGRATION" and decision["historicalArtifactsPreserved"] is True,
++        "actualStateMatches": git("rev-parse", "HEAD") == BASE and git("rev-parse", "--abbrev-ref", "HEAD") == "arena/c13e3c10-auditrepo" and git("rev-parse", "origin/main") == MAIN_SHA and git("rev-parse", "origin/arena/c13e3c10-auditrepo") == BASE,
++        "pr762OpenAtExpectedHead": pr["state"] == "OPEN" and pr["headRefOid"] == BASE and pr["mergeable"] in {"MERGEABLE", "UNKNOWN"} and pr["reviewDecision"] == "",
++        "mainReconciledAndMergeTreeClean": git("rev-parse", "origin/main") == ci["auditRepoMainAfterPr764Merge"] == MAIN_SHA and ahead_behind.startswith("1\t") and merge_tree_clean,
++        "assistantHeadAndPatchExact": assistant_head == ASSISTANT_REMOTE_HEAD and assistant_sha == ASSISTANT_CURRENT_PATCH_SHA,
++        "otherLaneHeadsRead": pr763_head == PR763_HEAD and pr764_head == ci["pr764Head"] and gb_main == GB_PRODUCT_MAIN,
++        "activeCiRecorded": ci["currentPr762Head"] == BASE and ci_ok and ci["auditRepoMainAfterPr764Merge"] == MAIN_SHA and all(c["conclusion"] == "success" for c in ci["pr764HeadCheckRuns"]),
++    }
++    return controls, {"laterCommentIds": later, "lateControlsRecorded": late_recorded, "assistantPatchSha256": assistant_sha, "gbMain": gb_main, "pr763Head": pr763_head, "pr764Head": pr764_head, "aheadBehind": ahead_behind, "mergeTreeClean": merge_tree_clean, "mergeTreeOutputHead": mt.stdout.strip()[:120], "pr762Mergeable": pr.get("mergeable"), "pr762MergeStateStatus": pr.get("mergeStateStatus"), "checkRunConclusions": [c.get("conclusion") for c in checks.get("check_runs", [])]}
++
++
++def dependency_recovery_controls(tmp: Path) -> tuple[dict[str, bool], dict]:
++    m = load_module(W13_RECOVERY, "w20c_dependency_recovery")
++    src = W13_RECOVERY.read_text(encoding="utf-8")
++    static_ok = (
++        'EXTENSION = PREFIX / "w13-extension"' in src
++        and "shutil.rmtree(p)" not in src
++        and 'WHEELHOUSE = Path("/tmp/arena-w13-wheelhouse")' not in src
++        and 'raise RuntimeError("uv bootstrap completed without an executable' in src
++    )
++
++    def configure(prefix: Path):
++        m.PREFIX = prefix
++        ext = m.EXTENSION = prefix / "w13-extension"
++        m.RESULTS = ext / "results"
++        m.WHEELHOUSE = ext / "wheelhouse"
++        m.NPM_TARBALLS = ext / "npm-tarballs"
++        m.OFFLINE_NPM = ext / "offline-npm"
++        m.UV_PREFIX = ext / "uv"
++        m.UV_TARGET = ext / "uv-offline-target"
++        m.W13_PY = ext / "site-packages-w13"
++
++    original_run = m.run
++    details = {}
++    try:
++        m.run = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("stopped before network"))
++        fresh = tmp / "fresh"
++        fresh.mkdir()
++        (fresh / "manager-sentinel").write_text("preserve", encoding="utf-8")
++        configure(fresh)
++        try:
++            m.main()
++            fresh_rejected = False
++        except RuntimeError:
++            fresh_rejected = True
++        fresh_ok = fresh_rejected and (fresh / "manager-sentinel").read_text() == "preserve" and (fresh / "w13-extension/wheelhouse").is_dir()
++
++        existing = tmp / "existing"
++        existing.mkdir()
++        (existing / "manager-sentinel").write_text("preserve", encoding="utf-8")
++        ext = existing / "w13-extension"
++        ext.mkdir()
++        (ext / "old").write_text("old", encoding="utf-8")
++        configure(existing)
++        m.run = lambda *a, **k: (_ for _ in ()).throw(AssertionError("network must not run"))
++        try:
++            m.main()
++            existing_rejected = False
++        except FileExistsError:
++            existing_rejected = True
++        except Exception:
++            existing_rejected = False
++        existing_ok = existing_rejected and (existing / "manager-sentinel").read_text() == "preserve" and (ext / "old").read_text() == "old"
++
++        real = tmp / "real"
++        real.mkdir()
++        (real / "manager-sentinel").write_text("preserve", encoding="utf-8")
++        alias = tmp / "alias"
++        alias.symlink_to(real, target_is_directory=True)
++        configure(alias)
++        try:
++            m.main()
++            symlink_rejected = False
++        except OSError:
++            symlink_rejected = True
++        except Exception:
++            symlink_rejected = False
++        symlink_ok = symlink_rejected and (real / "manager-sentinel").read_text() == "preserve"
++    finally:
++        m.run = original_run
++    return {
++        "safeExtensionStaticContract": static_ok,
++        "freshPrefixCreatesOnlyOwnExtension": fresh_ok,
++        "existingExtensionRejected": existing_ok,
++        "symlinkBaseRejected": symlink_ok,
++    }, {"freshPrefix": str(fresh), "existingPrefix": str(existing), "symlinkBase": str(alias), "networkReplay": "NOT_TESTED"}
++
++
++def w19_methodology_controls(tmp: Path) -> tuple[dict[str, bool], dict]:
++    before = {p: sha256(ROOT / p) for p in W19_HISTORICAL}
++    env = os.environ.copy()
++    receipt_dir = tmp / "w19-receipts"
++    receipt_dir.mkdir()
++    env["ARENA_W19_RECEIPT_DIR"] = str(receipt_dir)
++    env.pop("ARENA_ALLOW_HISTORICAL_WRITE", None)
++    p1 = subprocess.run([sys.executable, str(W19_RUN_ALL)], cwd=ROOT, env=env, text=True, capture_output=True, timeout=300)
++    p2 = subprocess.run([sys.executable, str(W19_SUMMARY)], cwd=ROOT, env=env, text=True, capture_output=True, timeout=300)
++    after = {p: sha256(ROOT / p) for p in W19_HISTORICAL}
++    try:
++        out1 = json.loads(p1.stdout)
++        out2 = json.loads(p2.stdout)
++        no_cert = (
++            out1["controls"]["policyReplayPass"] is False
++            and out1["controls"]["rootCauseIsCompletionAndPlanning"] is False
++            and out2["checks"]["policy_replay_pass"] is False
++            and out2["checks"]["root_cause_mapped"] is False
++        )
++    except Exception as e:
++        no_cert = False
++        out1 = {"parseError": str(e), "stdoutTail": p1.stdout[-500:]}
++        out2 = {"parseError": str(e), "stdoutTail": p2.stdout[-500:]}
++    controls = {
++        "w19ActiveCheckersRefuseCertification": p1.returncode != 0 and p2.returncode != 0 and no_cert,
++        "w19HistoricalReceiptsUnchanged": before == after,
++    }
++    return controls, {"runAllRc": p1.returncode, "summaryRc": p2.returncode, "runAllStatus": out1.get("status"), "summaryStatus": out2.get("status"), "receiptDir": str(receipt_dir)}
++
++
++def check_cold_start_controls(tmp: Path) -> tuple[dict[str, bool], dict]:
++    m = load_module(W16_COLD_START, "w20c_check_cold_start")
++    before = sha256(W16_HISTORICAL)
++    try:
++        m.reserve_output(str(W16_HISTORICAL))
++        historical_rejected = False
++    except SystemExit:
++        historical_rejected = True
++    env = os.environ.copy()
++    env.pop("ARENA_W16_COLD_START_OUT", None)
++    env.pop("ARENA_ALLOW_HISTORICAL_WRITE", None)
++    cli = subprocess.run(
++        [sys.executable, str(W16_COLD_START), "--out", str(W16_HISTORICAL)],
++        cwd=ROOT, env=env, text=True, capture_output=True, timeout=60,
++    )
++    cli_rejected = cli.returncode != 0 and "refusing to overwrite tracked historical evidence" in cli.stderr
++    historical_unchanged = sha256(W16_HISTORICAL) == before
++    private = tmp / "private.json"
++    p = m.reserve_output(str(private))
++    m.write_receipt_safely({"status": "PARTIAL", "schemaVersion": "control"}, p)
++    partial = json.loads(p.read_text())["status"] == "PARTIAL"
++    data = p.read_bytes()
++    try:
++        m.reserve_output(str(private))
++        existing_rejected = False
++    except SystemExit:
++        existing_rejected = True
++    parallel_path = tmp / "parallel.json"
++    def reserve(_):
++        try:
++            return ("ok", str(m.reserve_output(str(parallel_path))))
++        except SystemExit as e:
++            return ("error", str(e))
++    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
++        parallel = list(ex.map(reserve, range(2)))
++    replaced = tmp / "replaced.json"
++    sentinel = tmp / "replacement-sentinel"
++    sentinel.write_text("preserve", encoding="utf-8")
++    p2 = m.reserve_output(str(replaced))
++    os.unlink(p2)
++    p2.symlink_to(sentinel)
++    try:
++        m.write_receipt_safely({"status": "PARTIAL", "schemaVersion": "control"}, p2)
++        replacement_rejected = False
++    except SystemExit:
++        replacement_rejected = True
++    descriptor_released = str(replaced) not in m._RESERVED_FDS
++    sentinel_unchanged = sentinel.read_text(encoding="utf-8") == "preserve"
++    return {
++        "historicalReceiptRejected": historical_rejected and historical_unchanged,
++        "cliOutRejectsHistoricalReceipt": cli_rejected and historical_unchanged,
++        "privatePartialReceiptExclusive": partial and existing_rejected and p.read_bytes() == data,
++        "parallelReservationExclusive": sum(k == "ok" for k, _ in parallel) == 1 and sum(k == "error" for k, _ in parallel) == 1,
++        "reservedDescriptorRejectsReplacement": replacement_rejected and descriptor_released and sentinel_unchanged,
++    }, {"cliRc": cli.returncode, "cliStderrTail": cli.stderr[-300:], "parallelOutcomes": parallel, "replacementSentinelPreserved": sentinel_unchanged}
++
++
++def receipt_output_controls(tmp: Path) -> tuple[dict[str, bool], dict]:
++    mods = [
++        ("w20_common", ROOT / "verification/arena-w20-real-agent-validation-2026-12-15/w20_common.py", "ARENA_W20_RECEIPT_DIR"),
++        ("w20b_common", ROOT / "verification/arena-w20b-late-comments-2026-12-15/w20b_common.py", "ARENA_W20B_RECEIPT_DIR"),
++    ]
++    saved = {k: os.environ.get(k) for k in ["ARENA_W20_RECEIPT_DIR", "ARENA_W20B_RECEIPT_DIR", "ARENA_ALLOW_HISTORICAL_WRITE"]}
++    results = {}
++    try:
++        for name, path, env_key in mods:
++            m = load_module(path, name)
++            os.environ.pop(env_key, None)
++            os.environ.pop("ARENA_ALLOW_HISTORICAL_WRITE", None)
++            known = tmp / f"{name}-temp"
++            known.mkdir()
++            original = m.tempfile.mkdtemp
++            m.tempfile.mkdtemp = lambda prefix=None: str(known)
++            try:
++                m.write_receipt("probe.json", {"ok": True})
++                default_ok = (known / "probe.json").is_file() and not (m.RESULTS / "probe.json").exists()
++            finally:
++                m.tempfile.mkdtemp = original
++            os.environ[env_key] = str(m.RESULTS)
++            try:
++                m.write_receipt("blocked.json", {"ok": False})
++                tracked_rejected = False
++            except SystemExit:
++                tracked_rejected = True
++            blocked_ok = tracked_rejected and not (m.RESULTS / "blocked.json").exists()
++            results[name] = {"defaultFreshTemp": default_ok, "trackedRequiresAllowance": blocked_ok}
++    finally:
++        for k, v in saved.items():
++            if v is None:
++                os.environ.pop(k, None)
++            else:
++                os.environ[k] = v
++    return {
++        "w20ReceiptWriterSafe": all(v["defaultFreshTemp"] and v["trackedRequiresAllowance"] for v in results.values()),
++    }, results
++
++
++def documentation_controls() -> tuple[dict[str, bool], dict]:
++    def additive(rel):
++        lines = git("diff", "--cached", "--numstat", BASE, "--", rel).splitlines()
++        return bool(lines) and lines[0].split("\t")[1] == "0"
++    additive_map = {rel: additive(rel) for rel in sorted(DOCS_EDITABLE)}
++    texts = {rel: (ROOT / rel).read_text(encoding="utf-8") for rel in DOCS_EDITABLE}
++    texts["verification/arena-w20-real-agent-validation-2026-12-15/PROTOCOL.md"] = (ROOT / "verification/arena-w20-real-agent-validation-2026-12-15/PROTOCOL.md").read_text(encoding="utf-8")
++    texts[f"{PKG_REL}/REPORT.md"] = (ROOT / f"{PKG_REL}/REPORT.md").read_text(encoding="utf-8")
++    phrases = {
++        "w13": ("verification/arena-w13-capability-discovery-2026-12-13/REPORT.md", "## W20C dated correction — safe dependency-recovery extension"),
++        "w16": ("verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md", "## W20C dated correction — CLI output path"),
++        "w19": ("verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md", "## 9. Dated correction — active W19 checkers no longer certify policy replay"),
++        "w20": ("verification/arena-w20-real-agent-validation-2026-12-15/REPORT.md", "## 8. Dated correction — serialized W20C integration"),
++        "w20b": ("verification/arena-w20b-late-comments-2026-12-15/REPORT.md", "## 6. Dated correction — W20C supersedes W13 retirement claim"),
++        "runtime": ("verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md", "## W20C dated correction — dependency recovery replay"),
++        "guide": ("references/ARENA_AGENT_MASTER_PROMPT.md", "## 21. Dated append 2026-12-15 — serialized W20C integration"),
++        "guideLateControls": ("references/ARENA_AGENT_MASTER_PROMPT.md", "Late independent controls after W20B"),
++        "w13ImportAmendment": ("verification/arena-w13-capability-discovery-2026-12-13/REPORT.md", "### W20C import-safety amendment"),
++        "w16DescriptorAmendment": ("verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md", "### W20C descriptor-binding amendment"),
++        "w20ProtocolCorrection": ("verification/arena-w20-real-agent-validation-2026-12-15/PROTOCOL.md", "W20C methodological correction"),
++        "w20ReportLateControls": ("verification/arena-w20-real-agent-validation-2026-12-15/REPORT.md", "Three further independent controls published after W20B"),
++        "w20cLateControls": (f"{PKG_REL}/REPORT.md", "## 6. Поздние независимые контроли после W20B"),
++    }
++    phrase_ok = {k: phrase in texts[rel] for k, (rel, phrase) in phrases.items()}
++    broken = []
++    report = ROOT / f"{PKG_REL}/REPORT.md"
++    for match in LINK.finditer(report.read_text(encoding="utf-8")):
++        u = match.group(1).strip().split()[0]
++        if u.startswith(("http://", "https://", "mailto:", "data:", "#")):
++            continue
++        target = u.split("#", 1)[0]
++        if not target:
++            continue
++        resolved = (report.parent / target).resolve()
++        try:
++            rel = resolved.relative_to(ROOT.resolve()).as_posix()
++        except ValueError:
++            rel = None
++        if rel in SELF_EXCLUDED or rel == f"{R}/controls.json":
++            continue
++        if not resolved.exists():
++            broken.append(u)
++    return {
++        "allEditedDocsAdditive": all(additive_map.values()),
++        "w20cDatedCorrectionsPresent": all(phrase_ok.values()),
++        "w20cReportLinksResolve": not broken,
++    }, {"docsAdditiveOnly": additive_map, "phrases": phrase_ok, "brokenLinks": broken}
++
++
++def boundary_controls() -> tuple[dict[str, bool], dict]:
++    all_changed = set(changed_files())
++    protected = sorted(all_changed & PROTECTED)
++    core_om = sorted(all_changed & {"references/ARENA_CORE_PROMPT.md", "AUDITREPO_OPERATING_MODEL.md"})
++    workflows = sorted(p for p in all_changed if p.startswith(".github/workflows/"))
++    registry = sorted(p for p in all_changed if p.endswith(("AGENTS.md", "COMMANDS.md")) or ("REGISTRY" in p and p.endswith(".md")))
++    historical_receipts = sorted(
++        p for p in all_changed
++        if p.startswith(("verification/arena-w14-", "verification/arena-w15-", "verification/arena-w16-", "verification/arena-w17-", "verification/arena-w18-", "verification/arena-w19-", "verification/arena-w20-", "verification/arena-w20b-"))
++        and "/results/" in p and p.endswith(".json")
++    )
++    immutable = sorted(
++        p for p in all_changed
++        if (p.endswith(".patch") or p.endswith("/manifest.json")) and not p.startswith(f"{PKG_REL}/")
++    )
++    open_prs = api_json(["gh", "pr", "list", "--state", "open", "--head", "arena/c13e3c10-auditrepo", "--base", "main", "--json", "number"])
++    controls = {
++        "protectedFilesUntouched": not protected and not core_om and not workflows,
++        "noNewRegistryOrCommandDoc": not registry,
++        "noHistoricalJsonReceiptsModified": not historical_receipts,
++        "noHistoricalPatchOrManifestModified": not immutable,
++        "oneOpenDeliveryPr": [p["number"] for p in open_prs] == [OWN_DELIVERY_PR],
++        "noDriveContentCommitted": not (ROOT / "google_drive").exists(),
++        "mainUnchanged": git("rev-parse", "origin/main") == MAIN_SHA,
++    }
++    return controls, {"protected": protected, "coreOrOperatingModel": core_om, "workflows": workflows, "historicalReceipts": historical_receipts, "immutable": immutable, "openPrNumbers": [p["number"] for p in open_prs]}
++
++
++def w13_import_controls(tmp: Path) -> tuple[dict[str, bool], dict]:
++    """W20C: importing a retired W13 smoke script must fail before rmtree."""
++    original = shutil.rmtree
++    calls: list[str] = []
++    def intercepted(path, *a, **k):
++        calls.append(str(path))
++        raise AssertionError("rmtree intercepted before deletion")
++    shutil.rmtree = intercepted
++    results = {}
++    try:
++        for path in W13_SMOKE_SCRIPTS:
++            spec = importlib.util.spec_from_file_location("independent_import_fixture_" + path.stem, str(path))
++            mod = importlib.util.module_from_spec(spec)
++            try:
++                spec.loader.exec_module(mod)
++                results[path.name] = False
++            except SystemExit as e:
++                results[path.name] = e.code == 2
++            except Exception:
++                results[path.name] = False
++    finally:
++        shutil.rmtree = original
++    return {
++        "w13ImportsFailClosedBeforeDestruction": all(results.values()) and not calls,
++    }, {"moduleOutcomes": results, "interceptedRmtreeCalls": calls, "realSharedPathsCreated": False}
++
++
++def validator_methodology_controls(tmp: Path) -> tuple[dict[str, bool], dict]:
++    """W20C: self-declared digests must not count as independently verified."""
++    task = json.loads(W20_TASK.read_text(encoding="utf-8"))
++    submission = {
++        "schemaVersion": "2026-12-15-w20-real-agent-submission-1",
++        "agentAlias": "synthetic-validator-control",
++        "arm": "control",
++        "taskVersion": task["schemaVersion"],
++        "sourceCommitSha": task["sourceCommitSha"],
++        "startedAt": "2026-12-15T17:00:00Z",
++        "finishedAt": "2026-12-15T17:01:00Z",
++        "wallSeconds": 60.0,
++        "commands": {"value": None, "source": "NOT_TESTED", "status": "NOT_TESTED"},
++        "credits": {"value": None, "unit": None, "source": "NOT_TESTED", "status": "NOT_TESTED"},
++        "unitReceipts": [
++            {"id": u["id"], "path": u["path"], "sha256": u["expectedSha256"],
++             "gitBlobSha": u["expectedGitBlobSha"], "bytes": u["expectedBytes"]}
++            for u in task["units"]
++        ],
++        "stopReason": "workExhausted",
++        "stopReasonDetail": "synthetic validator control",
++        "ownerContinueDuringTurn": False,
++        "evidenceLocation": "synthetic fixture",
++        "notes": "Not a live agent and not an experiment.",
++    }
++    sub_path = tmp / "synthetic-submission.json"
++    sub_path.write_text(json.dumps(submission, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    m = load_module(W20_VALIDATOR, "w20c_real_agent_validator")
++    original_recompute, original_argv = m.local_recompute, sys.argv[:]
++    details = {}
++    try:
++        def blocked_one(unit):
++            return "BLOCKED" if unit["id"] == "unit-01" else "VERIFIED_SESSION_SPECIFIC"
++        m.local_recompute = blocked_one
++        sys.argv = [str(W20_VALIDATOR), str(sub_path), "--out", str(tmp / "blocked-result.json")]
++        buf = io.StringIO()
++        with contextlib.redirect_stdout(buf):
++            rc_blocked = m.main()
++        out_blocked = json.loads(buf.getvalue())
++        blocked_ok = (
++            rc_blocked != 0
++            and out_blocked["eligibleForPrimaryComparison"] is False
++            and out_blocked["completedVerifiedUnits"] == 11
++            and out_blocked["selfDeclaredUnits"] == 12
++            and out_blocked["localRecompute"]["unit-01"] == "BLOCKED"
++            and bool(out_blocked["problems"])
++        )
++        m.local_recompute = lambda unit: "VERIFIED_SESSION_SPECIFIC"
++        sys.argv = [str(W20_VALIDATOR), str(sub_path), "--out", str(tmp / "verified-result.json")]
++        buf2 = io.StringIO()
++        with contextlib.redirect_stdout(buf2):
++            rc_ok = m.main()
++        out_ok = json.loads(buf2.getvalue())
++        positive_ok = rc_ok == 0 and out_ok["eligibleForPrimaryComparison"] is True and out_ok["completedVerifiedUnits"] == 12
++        details = {
++            "blockedRc": rc_blocked, "blockedEligible": out_blocked["eligibleForPrimaryComparison"],
++            "blockedVerified": out_blocked["completedVerifiedUnits"], "blockedSelfDeclared": out_blocked["selfDeclaredUnits"],
++            "blockedLocalRecomputeUnit01": out_blocked["localRecompute"]["unit-01"],
++            "positiveRc": rc_ok, "positiveEligible": out_ok["eligibleForPrimaryComparison"],
++            "positiveVerified": out_ok["completedVerifiedUnits"],
++            "liveAgentResult": False,
++        }
++    finally:
++        m.local_recompute = original_recompute
++        sys.argv = original_argv
++    return {"realAgentValidatorSeparatesSelfDeclaration": blocked_ok and positive_ok}, details
++
++
++def repository_gates() -> tuple[dict[str, bool], dict]:
++    changed = git("diff", "--cached", "--no-renames", "--name-only", "origin/main")
++    with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False, encoding="utf-8") as f:
++        f.write(changed + ("\n" if changed else ""))
++        changed_path = f.name
++    commands = {
++        "validator": run(["python3", "scripts/validate_audit_repo.py"]),
++        "artifactAdmission": run(["python3", "scripts/check_artifact_admission.py", "--changed-paths", changed_path]),
++        "structure": run(["python3", "scripts/check_auditrepo_structure.py"]),
++        "workflowSyntax": run(["python3", "scripts/check_workflow_syntax.py"]),
++    }
++    regressions = {Path(p).name: run(["python3", p]) for p in REGRESSIONS}
++    whitespace = run(["git", "diff", "--cached", "--check", "--", ".", f":(exclude){PATCH_REL}"])
++    gates = {
++        "validatorPass": commands["validator"]["returncode"] == 0 and "AUDITREPO VALIDATION: PASS" in commands["validator"]["stdoutTail"],
++        "artifactAdmissionPass": commands["artifactAdmission"]["returncode"] == 0,
++        "structurePass": commands["structure"]["returncode"] == 0,
++        "workflowSyntaxPass": commands["workflowSyntax"]["returncode"] == 0,
++        "sevenRegressionsPass": all(r["returncode"] == 0 for r in regressions.values()),
++        "stagedWhitespacePass": whitespace["returncode"] == 0,
++    }
++    return gates, {"commands": commands, "regressions": regressions, "whitespace": whitespace, "changedPathCountFromMain": len(changed.splitlines())}
++
++
++def main() -> int:
++    controls, details = {}, {}
++    for name, fn in [("state", state_controls), ("boundaries", boundary_controls), ("documentation", documentation_controls)]:
++        c, d = fn()
++        controls.update({f"{name}_{k}": v for k, v in c.items()})
++        details[name] = d
++    with tempfile.TemporaryDirectory(prefix="arena-w20c-controls-") as td:
++        tmp = Path(td)
++        for name, fn in [
++            ("dependencyRecovery", dependency_recovery_controls),
++            ("w19Methodology", w19_methodology_controls),
++            ("coldStartOutput", check_cold_start_controls),
++            ("receiptWriters", receipt_output_controls),
++            ("w13Import", w13_import_controls),
++            ("validatorMethodology", validator_methodology_controls),
++        ]:
++            c, d = fn(tmp)
++            controls.update({f"{name}_{k}": v for k, v in c.items()})
++            details[name] = d
++    gates, gate_details = repository_gates()
++    pr = load(f"{R}/pr-intersections.json")
++    controls["prHunkOwnership"] = (
++        pr["ok"] is True
++        and pr["excludedPrNumbers"] == [OWN_DELIVERY_PR]
++        and pr["openPrCount"] == pr["externalOpenPrCount"] + 1
++        and sum(x["numericRangeOverlap"] for p in pr["pulls"] for x in p["intersections"]) == 0
++        and sum(len(p["w20cSpecificConflictRegions"]) for p in pr["pulls"]) == 0
++    )
++    ok = all(controls.values()) and all(gates.values())
++    receipt = {
++        "schemaVersion": "2026-12-15-w20c-controls-1",
++        "status": "VERIFIED_SESSION_SPECIFIC" if ok else "PARTIAL",
++        "ok": ok,
++        "generatedAt": now(),
++        "baseHead": BASE,
++        "controlCount": len(controls),
++        "controls": controls,
++        "gates": gates,
++        "details": details,
++        "gateDetails": gate_details,
++        "limits": "Serialized integration and narrow output-contract controls only. Full online W13 restore, real bwrap/browser E2E, live-agent validation, independent W18 acceptance and integrator review remain external/NOT_TESTED/PENDING.",
++    }
++    write_receipt("controls.json", receipt)
++    print(json.dumps({"status": receipt["status"], "controlsPass": sum(controls.values()), "controlCount": len(controls), "gatesPass": sum(gates.values()), "gateCount": len(gates), "failed": [k for k, v in {**controls, **gates}.items() if not v]}, ensure_ascii=False, indent=2))
++    return 0 if ok else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w20c-serialized-integration-2026-12-15/run_check_summary.py b/verification/arena-w20c-serialized-integration-2026-12-15/run_check_summary.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..1ef7d32a3ea3023e730c4d80f8b5d70c98de4dd5
+--- /dev/null
++++ b/verification/arena-w20c-serialized-integration-2026-12-15/run_check_summary.py
+@@ -0,0 +1,48 @@
++#!/usr/bin/env python3
++"""Aggregate W20C serialized-integration receipts."""
++from __future__ import annotations
++
++import json
++import sys
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from w20c_common import BASE, MAIN_SHA, PKG_REL, load, write_receipt  # noqa: E402
++
++R = f"{PKG_REL}/results"
++
++
++def main() -> int:
++    controls = load(f"{R}/controls.json")
++    patch = load(f"{R}/patch-verify.json")
++    pr = load(f"{R}/pr-intersections.json")
++    owner = load(f"{R}/owner-instructions.json")
++    lease = load(f"{R}/writer-lease-serialization.json")
++    decision = load(f"{R}/integration-decision.json")
++    ci = load(f"{R}/active-ci.json")
++    agent = load("verification/arena-w20-real-agent-validation-2026-12-15/results/real-agent-status.json")
++    checks = {
++        "all_controls_pass": controls["ok"] is True and all(controls["controls"].values()) and all(controls["gates"].values()),
++        "patch_apply": patch["status"] == "VERIFIED_SESSION_SPECIFIC" and not patch["mismatches"],
++        "pr_hunk_ownership": pr["ok"] is True and pr["excludedPrNumbers"] == [762] and pr["openPrCount"] == pr["externalOpenPrCount"] + 1 and sum(x["numericRangeOverlap"] for p in pr["pulls"] for x in p["intersections"]) == 0 and sum(len(p["w20cSpecificConflictRegions"]) for p in pr["pulls"]) == 0,
++        "owner_directives_read": owner["readFully"] is True and owner["ownerDirectiveCount"] == 9 and owner["lateIndependentControlsRead"] is True and len(owner["lateIndependentControlIds"]) == 3,
++        "writer_lease_serialized": lease["status"] == "SERIALIZED",
++        "integration_narrow": decision["decision"] == "NARROW_SERIALIZED_INTEGRATION" and decision["historicalArtifactsPreserved"] is True,
++        "active_ci_recorded": ci["currentPr762Head"] == BASE and ci["auditRepoMainAfterPr764Merge"] == MAIN_SHA and ci["mergeTreeStagedW20CWithNewMain"]["returnCode"] == 0 and all(c["conclusion"] == "success" for c in ci["currentHeadCheckRuns"]) and all(c["conclusion"] == "success" for c in ci["pr764HeadCheckRuns"]),
++        "real_agent_validation_pending": agent["status"] == "PENDING" and agent["policyReplay"]["empiricalEfficiencyClaimed"] is False,
++    }
++    summary = {
++        "schemaVersion": "2026-12-15-w20c-check-summary-1",
++        "baseHead": BASE,
++        "status": "VERIFIED_SESSION_SPECIFIC" if all(checks.values()) else "PARTIAL",
++        "ok": all(checks.values()),
++        "checks": checks,
++        "limits": "Serialized integration is locally verified; real-agent empirical validation, independent W18/W16 acceptance, full W13 replay, exact-head CI for the new commit and integrator review remain external/PENDING.",
++    }
++    write_receipt("check-summary.json", summary)
++    print(json.dumps(summary, ensure_ascii=False, indent=2))
++    return 0 if summary["ok"] else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w20c-serialized-integration-2026-12-15/verify_patch.py b/verification/arena-w20c-serialized-integration-2026-12-15/verify_patch.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..feea9319e9e16010443cce6653d656b26da3757a
+--- /dev/null
++++ b/verification/arena-w20c-serialized-integration-2026-12-15/verify_patch.py
+@@ -0,0 +1,70 @@
++#!/usr/bin/env python3
++"""Apply the self-excluded W20C patch to a clean W20 base worktree."""
++from __future__ import annotations
++
++import json
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from w20c_common import BASE, PATCH_REL, ROOT, SELF_EXCLUDED, sha256, write_receipt  # noqa: E402
++
++
++def index_entries(repo: Path):
++    out = subprocess.check_output(["git", "-C", str(repo), "ls-files", "-s"], text=True)
++    entries = {}
++    for line in out.splitlines():
++        meta, path = line.split("\t", 1)
++        mode, blob, stage = meta.split()
++        if stage == "0":
++            entries[path] = (mode, blob)
++    return entries
++
++
++def main() -> int:
++    patch = ROOT / PATCH_REL
++    if not patch.is_file():
++        raise SystemExit(f"missing patch: {patch}")
++    expected = {k: v for k, v in index_entries(ROOT).items() if k not in SELF_EXCLUDED}
++    problems, mismatches = [], []
++    with tempfile.TemporaryDirectory(prefix="arena-w20c-patch-") as td:
++        wt = Path(td) / "wt"
++        subprocess.run(["git", "-C", str(ROOT), "worktree", "add", "--detach", str(wt), BASE], capture_output=True, check=False)
++        check = subprocess.run(["git", "-C", str(wt), "apply", "--check", str(patch)], text=True, capture_output=True, check=False)
++        applied = subprocess.run(["git", "-C", str(wt), "apply", str(patch)], text=True, capture_output=True, check=False) if check.returncode == 0 else None
++        if applied and applied.returncode == 0:
++            subprocess.run(["git", "-C", str(wt), "add", "-A"], capture_output=True, check=False)
++            actual = index_entries(wt)
++            for path in sorted(set(expected) | set(actual)):
++                if expected.get(path) != actual.get(path):
++                    mismatches.append({"file": path, "expected": expected.get(path), "actual": actual.get(path)})
++        subprocess.run(["git", "-C", str(ROOT), "worktree", "remove", "--force", str(wt)], capture_output=True, check=False)
++    if check.returncode != 0:
++        problems.append("git apply --check failed: " + check.stderr.strip()[-500:])
++    if applied and applied.returncode != 0:
++        problems.append("git apply failed: " + applied.stderr.strip()[-500:])
++    if mismatches:
++        problems.append(f"{len(mismatches)} full-index mismatches after clean-base apply")
++    result = {
++        "schemaVersion": "2026-12-15-w20c-patch-verify-1",
++        "status": "VERIFIED_SESSION_SPECIFIC" if not problems else "PARTIAL",
++        "baseHead": BASE,
++        "patch": PATCH_REL,
++        "patchSha256": sha256(patch),
++        "patchBytes": patch.stat().st_size,
++        "expectedIndexEntries": len(expected),
++        "selfExcluded": sorted(SELF_EXCLUDED),
++        "applyCheckReturnCode": check.returncode,
++        "applyReturnCode": applied.returncode if applied else None,
++        "mismatches": mismatches,
++        "problems": problems,
++    }
++    write_receipt("patch-verify.json", result)
++    print(json.dumps({"status": result["status"], "mismatches": len(mismatches), "patchBytes": result["patchBytes"]}, ensure_ascii=False))
++    return 0 if not problems else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/verification/arena-w20c-serialized-integration-2026-12-15/w20c_common.py b/verification/arena-w20c-serialized-integration-2026-12-15/w20c_common.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..6beaced7601184fd7e1a950d549eac9aa39cade5
+--- /dev/null
++++ b/verification/arena-w20c-serialized-integration-2026-12-15/w20c_common.py
+@@ -0,0 +1,110 @@
++#!/usr/bin/env python3
++"""Shared constants for the W20C serialized-integration addendum."""
++from __future__ import annotations
++
++import hashlib
++import json
++import os
++import subprocess
++import tempfile
++from datetime import datetime, timezone
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[2]
++PKG = Path(__file__).resolve().parent
++PKG_REL = PKG.relative_to(ROOT).as_posix()
++RESULTS = PKG / "results"
++BASE = "eaf9dc1384a3eff1355df090e5d106dc57209399"
++W20B_HEAD = BASE
++W20_HEAD = "608f0eb0bded5dfddf77a6a0001c0988d97c49b0"
++W19_HEAD = "c47bf95ee1aec8851d2fa76f3a7b10ba31664128"
++MAIN_SHA = "c4306861d2d6da31cc1f8eb25ef239fbea2739f5"
++OWN_DELIVERY_PR = 762
++ASSISTANT_BRANCH = "arena/01fd2e2e-auditrepo"
++ASSISTANT_REMOTE_HEAD = "e913fa27989ca7a8406fff66d48aa09829cbf2f4"
++ASSISTANT_HANDOFF_HEAD = "95124869061993b75ff37f06d30f82b2167d3262"
++ASSISTANT_HANDOFF_PATCH_SHA = "fefb47f9c5c12539635833084962601c9d31deec7dbb6ee90f4cba6f77704b81"
++ASSISTANT_CURRENT_PATCH_SHA = "cdb15bd1422c2cb3bcbee50aadd6b4bc28404d3e342ad36e52ec121427ce30d4"
++PR763_HEAD = "a7d79c36582e6623c8f59a00a22240c6fe77a3cb"
++GB_PRODUCT_MAIN = "7de3dfafc06a7b47a8902dd52b565997db2fbcff"
++GB_DEPLOY_RUN = 49558808964
++PATCH_REL = f"{PKG_REL}/W20C_CHANGES.patch"
++MANIFEST_REL = f"{PKG_REL}/manifest.json"
++INTERSECTIONS_REL = f"{PKG_REL}/results/pr-intersections.json"
++CHECK_SUMMARY_REL = f"{PKG_REL}/results/check-summary.json"
++PATCH_VERIFY_REL = f"{PKG_REL}/results/patch-verify.json"
++SELF_EXCLUDED = {PATCH_REL, MANIFEST_REL, INTERSECTIONS_REL, CHECK_SUMMARY_REL, PATCH_VERIFY_REL}
++OWNER_COMMENT_IDS = [
++    7730581771, 7730614344, 7730913728, 7740526746, 7740866904,
++    7740868168, 7740869418, 7741671098, 7742443304,
++]
++REGRESSIONS = [
++    "scripts/check_artifact_admission_regression_test.py",
++    "scripts/check_auditrepo_structure_regression_test.py",
++    "scripts/check_workflow_syntax_regression_test.py",
++    "scripts/matrix_coverage_regression_test.py",
++    "scripts/retire_reviewed_refs_regression_test.py",
++    "scripts/scaffold_regression_test.py",
++    "scripts/validate_audit_repo_regression_test.py",
++]
++PROTECTED = {
++    "references/ARENA_CORE_PROMPT.md",
++    "AUDITREPO_OPERATING_MODEL.md",
++    "scripts/validate_audit_repo.py",
++    "scripts/validate_audit_repo_regression_test.py",
++    ".github/workflows/auditrepo-deep-audit.yml",
++    ".github/workflows/auditrepo-validate.yml",
++}
++DOCS_EDITABLE = {
++    "references/ARENA_AGENT_MASTER_PROMPT.md",
++    "verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md",
++    "verification/arena-w13-capability-discovery-2026-12-13/REPORT.md",
++    "verification/arena-w16-tooling-accessibility-2026-12-14/REPORT.md",
++    "verification/arena-w19-autonomous-turn-duration-2026-12-15/REPORT.md",
++    "verification/arena-w20-real-agent-validation-2026-12-15/REPORT.md",
++    "verification/arena-w20-real-agent-validation-2026-12-15/PROTOCOL.md",
++    "verification/arena-w20b-late-comments-2026-12-15/REPORT.md",
++}
++
++
++def now() -> str:
++    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
++
++
++def sha256(path: Path) -> str | None:
++    return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
++
++
++def git(*args: str, text: bool = True) -> str:
++    return subprocess.check_output(["git", "-C", str(ROOT), *args], text=text).strip()
++
++
++def run(args, cwd=ROOT, env=None, timeout: int = 600) -> dict:
++    p = subprocess.run(args, cwd=str(cwd), env=env, text=True, capture_output=True, timeout=timeout)
++    return {"args": [str(a) for a in args], "returncode": p.returncode, "stdoutTail": p.stdout[-1600:], "stderrTail": p.stderr[-1200:]}
++
++
++def changed_files() -> list[str]:
++    tracked = git("diff", "--cached", "--no-renames", "--name-only", BASE, "--").splitlines()
++    untracked = git("ls-files", "--others", "--exclude-standard").splitlines()
++    unstaged = git("diff", "--no-renames", "--name-only").splitlines()
++    return sorted(set(tracked) | set(untracked) | set(unstaged))
++
++
++def comparable_files() -> list[str]:
++    return [p for p in changed_files() if p not in SELF_EXCLUDED]
++
++
++def load(rel: str):
++    return json.loads((ROOT / rel).read_text(encoding="utf-8"))
++
++
++def write_receipt(name: str, data: dict) -> None:
++    """Never overwrite a published receipt by default."""
++    base = os.environ.get("ARENA_W20C_RECEIPT_DIR")
++    out_dir = Path(base) if base else Path(tempfile.mkdtemp(prefix="arena-w20c-receipts-"))
++    out_dir.mkdir(parents=True, exist_ok=True)
++    resolved = out_dir.resolve()
++    if resolved.is_relative_to(ROOT.resolve()) and os.environ.get("ARENA_ALLOW_HISTORICAL_WRITE") != "1":
++        raise SystemExit(f"refusing to overwrite tracked historical evidence without explicit allowance: {resolved}")
++    (out_dir / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
