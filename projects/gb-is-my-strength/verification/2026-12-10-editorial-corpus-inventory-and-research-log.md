@@ -33,7 +33,7 @@
 | 21 | `/articles/krajne-li-isporcheno-serdce/` | Богословие / Экзегетика / Пастораль (Astro) | `src/components/article-pilots/krajne/KrajneBody.astro` | 156360 | Да | Завершено (E8, 2026-12-10); также MASTER квиз/контраст/печать/button |
 | 22 | `/articles/lot-i-sodom/` | Экзегетика / Археология (Astro) | `src/components/article-pilots/lot/` | 79755 | Да | Завершено (E8, 2026-12-10) |
 | 23 | `/articles/myslennaya-zhizn-serdca/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/myslennaya/MyslennayaBody.astro` | 36670 | Да | Ожидает глубокого редакционного аудита |
-| 24 | `/articles/nebo-sarsekim-jeremiah-39/` | Археология/экзегетика (MDX) | `src/content/articles/nebo-sarsekim-jeremiah-39.mdx` | 31701 | Да | Ожидает глубокого редакционного аудита |
+| 24 | `/articles/nebo-sarsekim-jeremiah-39/` | Археология/экзегетика (MDX) | `src/content/articles/nebo-sarsekim-jeremiah-39.mdx` + `components/article-pilots/nebo-sarsekim/` | 31701 | Да | Завершено (E8, 2026-12-10) |
 | 25 | `/articles/nesovershennyy-chelovek-v-nesovershennoy-cerkvi/` | Пасторская серия (MDX) | `src/content/articles/nesovershennyy-chelovek-v-nesovershennoy-cerkvi.mdx` | 35111 | Да | Ожидает глубокого редакционного аудита |
 | 26 | `/articles/novoe-serdce/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/novoe-serdce/NovoeSerdceBody.astro` | 43809 | Да | Ожидает глубокого редакционного аудита |
 | 27 | `/articles/osvobozhdennoe-serdce/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/osvobozhdennoe/OsvobozhdennoeBody.astro` | 28219 | Да | Ожидает глубокого редакционного аудита |
@@ -138,7 +138,8 @@
 4. **`/articles/dzhon-gill-chast-4-ekzeget/`** (`GillPart4ArticleBody.astro`) — **ЗАВЕРШЕНО ниже (2026-12-10)** (`GILL4-01..GILL4-07`; сверх `AQ-10`).
 5. **`/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/`** (`HermenevtikaBody.astro`) — **ЗАВЕРШЕНО ниже (2026-12-10)** (`HRM-01..HRM-09`; полная поабзацная сверка с оригиналом Abner Chou *TMSJ* 27/2, pp. 113–139 для `GBS-HERMENEUTIKA-TRANSLATION-AND-COPY-QUALITY`).
 6. **`/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/`** (`Rimlyanam7Body.astro`) — **ЗАВЕРШЕНО ниже (2026-12-10)** (`RIM7-01..RIM7-06`).
-7. **`/articles/nebo-sarsekim-jeremiah-39/`** (`nebo-sarsekim-jeremiah-39.mdx`), **`/articles/diotrefy-nashego-vremeni/`**, **`/articles/20-antisovetov-pastoru/`**, серия **`/nagornaya/*`**, серия **`/articles/*serdce*`**.
+7. **`/articles/nebo-sarsekim-jeremiah-39/`** (`nebo-sarsekim-jeremiah-39.mdx`, `NeboSarsekimArticlePage.astro`, `NeboTextWitness.astro`) — **ЗАВЕРШЕНО ниже (2026-12-10)** (`NSK-01..NSK-04`).
+8. **`/articles/diotrefy-nashego-vremeni/`**, **`/articles/20-antisovetov-pastoru/`**, серия **`/nagornaya/*`**, серия **`/articles/*serdce*`**.
 
 ---
 
@@ -573,6 +574,42 @@
 
 1. Планируется ли дооснастить `Rimlyanam7Body.astro` (и остальные части ядра серии «Сердце» — `novoe`, `serdce-duh`) интерактивными `.bref`-кнопками, `.fn-marker` сносками и тестом `#sec-quiz` до паритета с Частью I (`KrajneBody.astro`)?
 2. Следует ли пересмотреть `minutes: 45` для `rimlyanam` в `heartSeriesData.ts` (фактический объём `4 238` слов соответствует ~`22–25` мин), чтобы не искажать суммарный прогресс всей книжной серии?
+
+---
+
+## 9. Исследование №7 · Загадка трёх вавилонских сановников: Нево-Сарсехим и табличка BM 114789 (`/articles/nebo-sarsekim-jeremiah-39/`)
+
+**Проверяемый слой:** `src/pages/articles/nebo-sarsekim-jeremiah-39/index.astro` → `src/content/articles/nebo-sarsekim-jeremiah-39.mdx` (`2 238` слов) + `src/components/article-pilots/nebo-sarsekim/{NeboSarsekimArticlePage.astro,NeboSarsekimPageChrome.astro,NeboTextWitness.astro,neboSarsekimToc.ts}` + `public/images/archaeology/{bm-114789-zunkir.jpg,ATTRIBUTION.md}` (на якоре `5427d47bc345c7d4cdccd7a6f28f16ceceed89ef`).
+
+### 9.1. Краткая оценка качества
+
+Материал **образцового качества** как по научной аккуратности, так и по богословско-исторической методологии. Чётко разграничены первичный документ (BM 114789 — обычная хозяйственная расписка о передаче `1,5` мины золота в Эсагилу, найденная в архиве Эбаббара в Сиппаре, `54 × 35` мм, инв. `1920,1213.81`), текстология библейского перечня Иер. 39:3 / 39:13 (WLC с маккефом, LXX Иер. 46:3, Вульгата), вторая клинописная параллель (восьмигранная призма Навуходоносора II `EŞ 7834` / `RINBE 1/1 Nbk. 11`, кол. VI 21′: `Нергал-шарру-уцур` и `simmagir`), реальные научные оговорки (Стадхаудерс, Бекинг *BN* 140, Митчелл *CAH* 1991 → *Buried History* 45 2009 по поводу Невушазбана в Иер. 39:13) и границы исторического вывода (табличка подтверждает имя, титул и эпоху, но не описывает осаду Иерусалима). Локальный файл `public/images/archaeology/bm-114789-zunkir.jpg` (`406 707` байт, `1338×955`, Zunkir, `CC BY-SA 4.0`) на месте и корректно атрибутирован в `ATTRIBUTION.md`, подписи и `<dialog>`.
+
+Критичных фактических, богословских или переводческих ошибок **не обнаружено**. Зафиксированы лишь 4 точечных редакционно-метаданных улучшения (`NSK-01..NSK-04`).
+
+### 9.2. Проверка первоисточников и филологии
+
+| Элемент в статье | Результат независимой проверки |
+|---|---|
+| `BM 114789` (`1920,1213.81`, `54 × 35` мм, `1,5` мины / `~756` г золота от *Nabû-šarrūssu-ukīn*, *rab ša-rēši*, через Арад-Баниту в Эсагилу; свидетели Бел-усати сын Аплаи и Надину сын Мардук-зеру-ибни; дата `18.XI.год 10` Навуходоносора II) | **Подтверждено** (`M. Jursa`, *NABU* 2008/1, no. 5, pp. 9–10; `T. C. Mitchell`, *Buried History* 45, 2009, pp. 7–10; различие календарных переводов Юрсы `594 г.` [1 марта 594] и Митчелла `595 г.` передано точно). |
+| `EŞ 7834` / `RINBE 1/1 (2024)` `Nbk. 11` (`Fig. 21`, с. 112; `col. VI 21′`, с. 115) | **Подтверждено** по изданию J. Novotny & F. Weiershäuser (*RINBE 1/1*, Eisenbrauns, 2024): «Hofkalender», восьмигранная глин. призма о перестройке Южного дворца в Вавилоне, перечень сановников включая *Nergal-šarru-uṣur* `simmagir`. |
+| `K. Koenen` (*WiBiLex*, «Samgar-Nebu», январь 2020, §§1–2) | **Подтверждено**: обзор MT (`סַמְגַּר־נְבוּ`), LXX Иер. 46:3 (5 имён, перенос *Nebu* к следующему имени), Вульгаты (9 имён) и реконструкции трёх пар «имя + титул». |
+| `NeboTextWitness.astro`: `סַֽמְגַּר־נְב֞וּ שַׂר־סְכִ֣ים רַב־סָרִ֗יס` | **Подтверждено** по WLC Иер. 39:3 (точные знаки кантилляции и маккеф) и корректно отделено от предлагаемой границы слов `סַמְגַּר · נְבוּ־שַׂר־סְכִים · רַב־סָרִיס`. |
+| `T. C. Mitchell` (*CAH* III.2, 1991, ch. 30, p. 407ff → *Buried History* 45, 2009, pp. 9–10), `H. Stadhouders`, `B. Becking` (*BN* 140, 2009, pp. 35–46), Синодальный текст `Иер. 39:3, 13` | **Подтверждено** (в т.ч. явная ревизия Митчеллом в 2009 г. собственной неопределённости 1991 г. относительно *rab ša-rēši* и оговорка по Невушазбану `Иер. 39:13`; Синодальный текст проверен по `public-domain-russyn.json`). |
+
+### 9.3. Точечные улучшения (`NSK-01..NSK-04`)
+
+| № | Локация (`5427d47b`) | Класс проблемы | Суть и доказательство |
+|---|---|---|---|
+| **NSK-01** | `nebo-sarsekim-jeremiah-39.mdx:18–19` vs `NeboSarsekimArticlePage.astro:42–43` | Рассинхрон `ogImage` и `JSON-LD` | В `frontmatter` оставлена общая заглушка сайта `ogImage: "https://gospod-bog.ru/images/og-preview-1200x630.webp"` с шаблонным `ogImageAlt: "Редакционная иллюстрация: древний свиток на фоне библейского ландшафта"`, хотя `JSON-LD` (`primaryImageOfPage` и `Article.image`) корректно привязан к музейному фото `/images/archaeology/bm-114789-zunkir.jpg`. Для карточек предпросмотра в соцсетях/мессенджерах лучше согласовать `ogImage` с экспонатом. |
+| **NSK-02** | `neboSarsekimToc.ts:1–13` vs `nebo-sarsekim-jeremiah-39.mdx:31–145` | Пропущенные и усечённые пункты оглавления | `NEBO_SARSEKIM_TOC` пропускает секцию «Коротко» и финальный раздел «Источники и документы» (нет `id="istochniki"` / явной ссылки в оглавлении), а также заметно переименовывает ряд `<h2>` (`1. Маленький документ с большой историей` → `Маленький документ`, `5. Почему важен не только звук, но и титул` → `Имя и титул`, `9. Что остаётся спорным` → `Научные возражения`, `10. Что табличка доказывает — и чего не доказывает` → `Границы доказательства`). |
+| **NSK-03** | `nebo-sarsekim-jeremiah-39.mdx:88, 106, 161` | Терминологическая последовательность и верстка списка | В таблице (`L88`) должности даны в русской транскрипции (`симмагир`, `рабсарис`, `рабмаг`) без предварительного пояснения `рабмаг` в тексте (до `L88` встречаются только латинские `rab ša-rēši` и `rab-sārîs`, а `simmagir` появляется позже в `L96`; при этом в `NeboTextWitness.astro:24` `Рабсарис` уже дан с прописной). В списке источников между пп. `10.` и `11.` (`L161`) оставлена лишняя пустая строка. Также `readingTime: 14` для `2 238` слов соответствует неспешному научному темпу (~`160` сл/мин; для единого стандарта корпуса ближе `11–12` мин). |
+| **NSK-04** | `nebo-sarsekim-jeremiah-39.mdx:149, 151, 158` | Библиографическая полнота | В источнике `#2` (`Mitchell`, *Buried History* 45, 2009) можно добавить отметку о первоначальной публикации в *Faith and Thought* 46 (April 2009) и онлайн-выпуске 2010 г.; в `#3` (`BM 21946`) и `#8` (`Stadhouders`) — уточнить год/выходные данные каталожной и авторской публикации. |
+
+### 9.4. Открытый вопрос
+
+1. Стоит ли перенести `ogImage` у `nebo-sarsekim-jeremiah-39.mdx` (при соблюдении атрибуции CC BY-SA 4.0) на специализированное OG-превью таблички BM 114789 вместо общей заставки со свитком?
+
 
 
 
