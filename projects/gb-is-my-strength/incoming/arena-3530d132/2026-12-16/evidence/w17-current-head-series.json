@@ -1,0 +1,1178 @@
+[
+  {
+    "name": "baptist",
+    "w": 568,
+    "h": 320,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "h": 16,
+      "scroll": 702,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 22,
+      "scroll": 342
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 161.78125,
+      "scroll": 387,
+      "links": [
+        {
+          "label": "I Рождение братства Оглавление главы · 3 статьи · 55 мин",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Пробуждение, союзы и свобода совести 2 статьи · 45 мин",
+          "href": "/baptisty-rossii/peterburgskaya-liniya/",
+          "current": null
+        },
+        {
+          "label": "III Советская ночь и единый центр 2 статьи · 54 мин",
+          "href": "/baptisty-rossii/sovetskaya-noch/",
+          "current": null
+        },
+        {
+          "label": "IV Разлом совести и подпольная память 2 статьи · 48 мин",
+          "href": "/baptisty-rossii/iniciativnaya-gruppa/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник 27 мин",
+          "href": "/baptisty-rossii/spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/baptisty-rossii/noch-na-kure/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  },
+  {
+    "name": "baptist",
+    "w": 568,
+    "h": 320,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "h": 16,
+      "scroll": 702,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 22,
+      "scroll": 342
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 161.78125,
+      "scroll": 387,
+      "links": [
+        {
+          "label": "I Рождение братства Оглавление главы · 3 статьи · 55 мин",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Пробуждение, союзы и свобода совести 2 статьи · 45 мин",
+          "href": "/baptisty-rossii/peterburgskaya-liniya/",
+          "current": null
+        },
+        {
+          "label": "III Советская ночь и единый центр 2 статьи · 54 мин",
+          "href": "/baptisty-rossii/sovetskaya-noch/",
+          "current": null
+        },
+        {
+          "label": "IV Разлом совести и подпольная память 2 статьи · 48 мин",
+          "href": "/baptisty-rossii/iniciativnaya-gruppa/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник 27 мин",
+          "href": "/baptisty-rossii/spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/baptisty-rossii/noch-na-kure/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  },
+  {
+    "name": "baptist",
+    "w": 667,
+    "h": 375,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "h": 35.078125,
+      "scroll": 702,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 35.078125,
+      "scroll": 342
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 230.109375,
+      "scroll": 387,
+      "links": [
+        {
+          "label": "I Рождение братства Оглавление главы · 3 статьи · 55 мин",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Пробуждение, союзы и свобода совести 2 статьи · 45 мин",
+          "href": "/baptisty-rossii/peterburgskaya-liniya/",
+          "current": null
+        },
+        {
+          "label": "III Советская ночь и единый центр 2 статьи · 54 мин",
+          "href": "/baptisty-rossii/sovetskaya-noch/",
+          "current": null
+        },
+        {
+          "label": "IV Разлом совести и подпольная память 2 статьи · 48 мин",
+          "href": "/baptisty-rossii/iniciativnaya-gruppa/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник 27 мин",
+          "href": "/baptisty-rossii/spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/baptisty-rossii/noch-na-kure/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  },
+  {
+    "name": "baptist",
+    "w": 667,
+    "h": 375,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "h": 35.078125,
+      "scroll": 702,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 35.078125,
+      "scroll": 342
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 230.109375,
+      "scroll": 387,
+      "links": [
+        {
+          "label": "I Рождение братства Оглавление главы · 3 статьи · 55 мин",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Пробуждение, союзы и свобода совести 2 статьи · 45 мин",
+          "href": "/baptisty-rossii/peterburgskaya-liniya/",
+          "current": null
+        },
+        {
+          "label": "III Советская ночь и единый центр 2 статьи · 54 мин",
+          "href": "/baptisty-rossii/sovetskaya-noch/",
+          "current": null
+        },
+        {
+          "label": "IV Разлом совести и подпольная память 2 статьи · 48 мин",
+          "href": "/baptisty-rossii/iniciativnaya-gruppa/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник 27 мин",
+          "href": "/baptisty-rossii/spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/baptisty-rossii/noch-na-kure/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  },
+  {
+    "name": "baptist",
+    "w": 390,
+    "h": 844,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "h": 433.71875,
+      "scroll": 760,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 366.53125,
+      "scroll": 367
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 421.75,
+      "scroll": 422,
+      "links": [
+        {
+          "label": "I Рождение братства Оглавление главы · 3 статьи · 55 мин",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Пробуждение, союзы и свобода совести 2 статьи · 45 мин",
+          "href": "/baptisty-rossii/peterburgskaya-liniya/",
+          "current": null
+        },
+        {
+          "label": "III Советская ночь и единый центр 2 статьи · 54 мин",
+          "href": "/baptisty-rossii/sovetskaya-noch/",
+          "current": null
+        },
+        {
+          "label": "IV Разлом совести и подпольная память 2 статьи · 48 мин",
+          "href": "/baptisty-rossii/iniciativnaya-gruppa/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник 27 мин",
+          "href": "/baptisty-rossii/spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/baptisty-rossii/noch-na-kure/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  },
+  {
+    "name": "baptist",
+    "w": 390,
+    "h": 844,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "h": 433.71875,
+      "scroll": 760,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 366.53125,
+      "scroll": 367
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 421.75,
+      "scroll": 422,
+      "links": [
+        {
+          "label": "I Рождение братства Оглавление главы · 3 статьи · 55 мин",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Пробуждение, союзы и свобода совести 2 статьи · 45 мин",
+          "href": "/baptisty-rossii/peterburgskaya-liniya/",
+          "current": null
+        },
+        {
+          "label": "III Советская ночь и единый центр 2 статьи · 54 мин",
+          "href": "/baptisty-rossii/sovetskaya-noch/",
+          "current": null
+        },
+        {
+          "label": "IV Разлом совести и подпольная память 2 статьи · 48 мин",
+          "href": "/baptisty-rossii/iniciativnaya-gruppa/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник 27 мин",
+          "href": "/baptisty-rossii/spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/baptisty-rossii/noch-na-kure/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  },
+  {
+    "name": "heart",
+    "w": 568,
+    "h": 320,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "h": 16,
+      "scroll": 1178,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 22,
+      "scroll": 395
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 184.359375,
+      "scroll": 461,
+      "links": [
+        {
+          "label": "ПРОЛОГ Библейская кардиология 39 мин",
+          "href": "/articles/chto-bibliya-nazyvaet-serdcem/",
+          "current": null
+        },
+        {
+          "label": "I Глава I. Диагноз сердца Оглавление главы · 6 статей",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Глава II. Сердце на войне 6 статей",
+          "href": "/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/",
+          "current": null
+        },
+        {
+          "label": "III Глава III. Перелом и перемена 6 статей",
+          "href": "/articles/novoe-serdce/",
+          "current": null
+        },
+        {
+          "label": "IV Глава IV. Жизнь Духом 4 статьи",
+          "href": "/articles/serdce-i-duh/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник 23 мин",
+          "href": "/articles/serdce-spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/articles/krajne-li-isporcheno-serdce/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  },
+  {
+    "name": "heart",
+    "w": 568,
+    "h": 320,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "h": 16,
+      "scroll": 1178,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 22,
+      "scroll": 395
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 184.359375,
+      "scroll": 461,
+      "links": [
+        {
+          "label": "ПРОЛОГ Библейская кардиология 39 мин",
+          "href": "/articles/chto-bibliya-nazyvaet-serdcem/",
+          "current": null
+        },
+        {
+          "label": "I Глава I. Диагноз сердца Оглавление главы · 6 статей",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Глава II. Сердце на войне 6 статей",
+          "href": "/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/",
+          "current": null
+        },
+        {
+          "label": "III Глава III. Перелом и перемена 6 статей",
+          "href": "/articles/novoe-serdce/",
+          "current": null
+        },
+        {
+          "label": "IV Глава IV. Жизнь Духом 4 статьи",
+          "href": "/articles/serdce-i-duh/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник 23 мин",
+          "href": "/articles/serdce-spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/articles/krajne-li-isporcheno-serdce/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  },
+  {
+    "name": "heart",
+    "w": 667,
+    "h": 375,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "h": 35.078125,
+      "scroll": 1178,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 35.078125,
+      "scroll": 395
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 230.59375,
+      "scroll": 461,
+      "links": [
+        {
+          "label": "ПРОЛОГ Библейская кардиология 39 мин",
+          "href": "/articles/chto-bibliya-nazyvaet-serdcem/",
+          "current": null
+        },
+        {
+          "label": "I Глава I. Диагноз сердца Оглавление главы · 6 статей",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Глава II. Сердце на войне 6 статей",
+          "href": "/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/",
+          "current": null
+        },
+        {
+          "label": "III Глава III. Перелом и перемена 6 статей",
+          "href": "/articles/novoe-serdce/",
+          "current": null
+        },
+        {
+          "label": "IV Глава IV. Жизнь Духом 4 статьи",
+          "href": "/articles/serdce-i-duh/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник 23 мин",
+          "href": "/articles/serdce-spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/articles/krajne-li-isporcheno-serdce/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  },
+  {
+    "name": "heart",
+    "w": 667,
+    "h": 375,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "h": 35.078125,
+      "scroll": 1178,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 35.078125,
+      "scroll": 395
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 230.59375,
+      "scroll": 461,
+      "links": [
+        {
+          "label": "ПРОЛОГ Библейская кардиология 39 мин",
+          "href": "/articles/chto-bibliya-nazyvaet-serdcem/",
+          "current": null
+        },
+        {
+          "label": "I Глава I. Диагноз сердца Оглавление главы · 6 статей",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Глава II. Сердце на войне 6 статей",
+          "href": "/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/",
+          "current": null
+        },
+        {
+          "label": "III Глава III. Перелом и перемена 6 статей",
+          "href": "/articles/novoe-serdce/",
+          "current": null
+        },
+        {
+          "label": "IV Глава IV. Жизнь Духом 4 статьи",
+          "href": "/articles/serdce-i-duh/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник 23 мин",
+          "href": "/articles/serdce-spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/articles/krajne-li-isporcheno-serdce/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  },
+  {
+    "name": "heart",
+    "w": 390,
+    "h": 844,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "h": 414.46875,
+      "scroll": 1255,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 394.765625,
+      "scroll": 395
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 454.8125,
+      "scroll": 455,
+      "links": [
+        {
+          "label": "ПРОЛОГ Библейская кардиология 39 мин",
+          "href": "/articles/chto-bibliya-nazyvaet-serdcem/",
+          "current": null
+        },
+        {
+          "label": "I Глава I. Диагноз сердца Оглавление главы · 6 статей",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Глава II. Сердце на войне 6 статей",
+          "href": "/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/",
+          "current": null
+        },
+        {
+          "label": "III Глава III. Перелом и перемена 6 статей",
+          "href": "/articles/novoe-serdce/",
+          "current": null
+        },
+        {
+          "label": "IV Глава IV. Жизнь Духом 4 статьи",
+          "href": "/articles/serdce-i-duh/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник 23 мин",
+          "href": "/articles/serdce-spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/articles/krajne-li-isporcheno-serdce/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  },
+  {
+    "name": "heart",
+    "w": 390,
+    "h": 844,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "h": 414.46875,
+      "scroll": 1255,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 394.765625,
+      "scroll": 395
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 454.8125,
+      "scroll": 455,
+      "links": [
+        {
+          "label": "ПРОЛОГ Библейская кардиология 39 мин",
+          "href": "/articles/chto-bibliya-nazyvaet-serdcem/",
+          "current": null
+        },
+        {
+          "label": "I Глава I. Диагноз сердца Оглавление главы · 6 статей",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Глава II. Сердце на войне 6 статей",
+          "href": "/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/",
+          "current": null
+        },
+        {
+          "label": "III Глава III. Перелом и перемена 6 статей",
+          "href": "/articles/novoe-serdce/",
+          "current": null
+        },
+        {
+          "label": "IV Глава IV. Жизнь Духом 4 статьи",
+          "href": "/articles/serdce-i-duh/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник 23 мин",
+          "href": "/articles/serdce-spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/articles/krajne-li-isporcheno-serdce/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  },
+  {
+    "name": "gill",
+    "w": 568,
+    "h": 320,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "h": 117,
+      "scroll": 990,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 117,
+      "scroll": 395
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 184.359375,
+      "scroll": 461,
+      "links": [
+        {
+          "label": "ВВЕДЕНИЕ Исторический контекст 28 мин",
+          "href": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+          "current": null
+        },
+        {
+          "label": "I Часть I. Человек Оглавление части · 32 мин",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Часть II. Учёный 39 мин",
+          "href": "/articles/dzhon-gill-chast-2-uchenyi/",
+          "current": null
+        },
+        {
+          "label": "III Часть III. Экзегет 71 мин",
+          "href": "/articles/dzhon-gill-chast-4-ekzeget/",
+          "current": null
+        },
+        {
+          "label": "IV Часть IV. Наследие 54 мин",
+          "href": "/articles/dzhon-gill-chast-3-nasledie/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник по Гиллу 15 мин",
+          "href": "/articles/dzhon-gill-spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  },
+  {
+    "name": "gill",
+    "w": 568,
+    "h": 320,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "h": 117,
+      "scroll": 990,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 117,
+      "scroll": 395
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 184.359375,
+      "scroll": 461,
+      "links": [
+        {
+          "label": "ВВЕДЕНИЕ Исторический контекст 28 мин",
+          "href": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+          "current": null
+        },
+        {
+          "label": "I Часть I. Человек Оглавление части · 32 мин",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Часть II. Учёный 39 мин",
+          "href": "/articles/dzhon-gill-chast-2-uchenyi/",
+          "current": null
+        },
+        {
+          "label": "III Часть III. Экзегет 71 мин",
+          "href": "/articles/dzhon-gill-chast-4-ekzeget/",
+          "current": null
+        },
+        {
+          "label": "IV Часть IV. Наследие 54 мин",
+          "href": "/articles/dzhon-gill-chast-3-nasledie/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник по Гиллу 15 мин",
+          "href": "/articles/dzhon-gill-spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  },
+  {
+    "name": "gill",
+    "w": 667,
+    "h": 375,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "h": 169.25,
+      "scroll": 990,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 169.25,
+      "scroll": 395
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 230.59375,
+      "scroll": 461,
+      "links": [
+        {
+          "label": "ВВЕДЕНИЕ Исторический контекст 28 мин",
+          "href": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+          "current": null
+        },
+        {
+          "label": "I Часть I. Человек Оглавление части · 32 мин",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Часть II. Учёный 39 мин",
+          "href": "/articles/dzhon-gill-chast-2-uchenyi/",
+          "current": null
+        },
+        {
+          "label": "III Часть III. Экзегет 71 мин",
+          "href": "/articles/dzhon-gill-chast-4-ekzeget/",
+          "current": null
+        },
+        {
+          "label": "IV Часть IV. Наследие 54 мин",
+          "href": "/articles/dzhon-gill-chast-3-nasledie/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник по Гиллу 15 мин",
+          "href": "/articles/dzhon-gill-spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  },
+  {
+    "name": "gill",
+    "w": 667,
+    "h": 375,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "h": 169.25,
+      "scroll": 990,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 169.25,
+      "scroll": 395
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 230.59375,
+      "scroll": 461,
+      "links": [
+        {
+          "label": "ВВЕДЕНИЕ Исторический контекст 28 мин",
+          "href": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+          "current": null
+        },
+        {
+          "label": "I Часть I. Человек Оглавление части · 32 мин",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Часть II. Учёный 39 мин",
+          "href": "/articles/dzhon-gill-chast-2-uchenyi/",
+          "current": null
+        },
+        {
+          "label": "III Часть III. Экзегет 71 мин",
+          "href": "/articles/dzhon-gill-chast-4-ekzeget/",
+          "current": null
+        },
+        {
+          "label": "IV Часть IV. Наследие 54 мин",
+          "href": "/articles/dzhon-gill-chast-3-nasledie/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник по Гиллу 15 мин",
+          "href": "/articles/dzhon-gill-spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  },
+  {
+    "name": "gill",
+    "w": 390,
+    "h": 844,
+    "theme": "light",
+    "status": 200,
+    "part": {
+      "h": 433.71875,
+      "scroll": 1119,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 433.71875,
+      "scroll": 434
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 436.625,
+      "scroll": 437,
+      "links": [
+        {
+          "label": "ВВЕДЕНИЕ Исторический контекст 28 мин",
+          "href": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+          "current": null
+        },
+        {
+          "label": "I Часть I. Человек Оглавление части · 32 мин",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Часть II. Учёный 39 мин",
+          "href": "/articles/dzhon-gill-chast-2-uchenyi/",
+          "current": null
+        },
+        {
+          "label": "III Часть III. Экзегет 71 мин",
+          "href": "/articles/dzhon-gill-chast-4-ekzeget/",
+          "current": null
+        },
+        {
+          "label": "IV Часть IV. Наследие 54 мин",
+          "href": "/articles/dzhon-gill-chast-3-nasledie/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник по Гиллу 15 мин",
+          "href": "/articles/dzhon-gill-spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  },
+  {
+    "name": "gill",
+    "w": 390,
+    "h": 844,
+    "theme": "dark",
+    "status": 200,
+    "part": {
+      "h": 433.71875,
+      "scroll": 1119,
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "analytics": {
+      "h": 433.71875,
+      "scroll": 434
+    },
+    "series": {
+      "open": true,
+      "aria": "false",
+      "height": 436.625,
+      "scroll": 437,
+      "links": [
+        {
+          "label": "ВВЕДЕНИЕ Исторический контекст 28 мин",
+          "href": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+          "current": null
+        },
+        {
+          "label": "I Часть I. Человек Оглавление части · 32 мин",
+          "href": "#partTocOverlay",
+          "current": "page"
+        },
+        {
+          "label": "II Часть II. Учёный 39 мин",
+          "href": "/articles/dzhon-gill-chast-2-uchenyi/",
+          "current": null
+        },
+        {
+          "label": "III Часть III. Экзегет 71 мин",
+          "href": "/articles/dzhon-gill-chast-4-ekzeget/",
+          "current": null
+        },
+        {
+          "label": "IV Часть IV. Наследие 54 мин",
+          "href": "/articles/dzhon-gill-chast-3-nasledie/",
+          "current": null
+        },
+        {
+          "label": "СПРАВ. Справочник по Гиллу 15 мин",
+          "href": "/articles/dzhon-gill-spravochnik/",
+          "current": null
+        }
+      ],
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>"
+    },
+    "returnPart": {
+      "part": "toc-overlay is-open",
+      "series": "toc-overlay",
+      "focus": "<button class=\"toc-sheet__handle\" type=\"button\" aria-label=\"Закрыть\"></button>",
+      "url": "http://127.0.0.1:4173/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "closed": {
+      "part": "toc-overlay",
+      "focus": "mobPartTocBtn",
+      "lock": null
+    },
+    "err": []
+  }
+]

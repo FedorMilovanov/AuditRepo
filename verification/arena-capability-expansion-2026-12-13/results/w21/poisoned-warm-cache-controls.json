@@ -1,0 +1,23 @@
+{
+  "status": "WRITER_SESSION_REAL_MANAGER_WARM_CACHE_CONTROL",
+  "sourceHead": "c9d445c874444cda02fe7b81dfeb39c3aed7d023",
+  "profile": "ocr",
+  "warmCacheSetup": "Created a synthetic bmp-js@0.1.0 tarball with same package identity/version but extra POISONED-WARM-CACHE.txt payload, then npm cache add into a separate shared cache. The inherited npm_config_cache pointed to that populated cache.",
+  "cacheKeys": [
+    "pacote:tarball:file:/tmp/w21-warm-poison.IXclIK/poisoned-bmp-js.tgz"
+  ],
+  "managerReceipt": "poisoned-warm-cache-ocr.json",
+  "restoreStatus": "VERIFIED_SESSION_SPECIFIC",
+  "npmCommandExitCodes": [
+    0
+  ],
+  "closureMatch": true,
+  "poisonedPayloadInstalled": false,
+  "nodeOptionsPreloadMarkerCreated": false,
+  "effectivePrivateCache": "/tmp/w21-warm-poison.IXclIK/prefix/npm-cache",
+  "result": "The inherited populated cache and NODE_OPTIONS were not used; restore installed the locked closure and matched it.",
+  "limits": [
+    "Writer-run control, not independent auditor acceptance.",
+    "Synthetic same-name/version cache artifact; it does not establish broad cache-format poisoning resistance or hostile concurrent filesystem safety."
+  ]
+}

@@ -1,0 +1,452 @@
+{
+  "schemaVersion": "2026-12-13-w14-capability-map-1",
+  "agent": "Линза-13",
+  "branch": "arena/c13e3c10-auditrepo",
+  "branchStatus": "active",
+  "continuationBaseHead": "c89414221980ccf0f0073c9fa64bf59b1d740856",
+  "statusVocabulary": [
+    "VERIFIED",
+    "VERIFIED_SESSION_SPECIFIC",
+    "PARTIAL",
+    "BLOCKED",
+    "NOT_TESTED",
+    "UNSAFE"
+  ],
+  "markers": {
+    "NOT_REQUIRED": "applicability only",
+    "PENDING": "external owner/second-agent/integrator gate",
+    "NOT_REPRODUCIBLE": "failed or contradicted attempt, never automatically BLOCKED"
+  },
+  "generalReadiness": "PARTIAL",
+  "projectAcceptanceScope": "NOT_REQUIRED",
+  "externalGate": "PENDING for independent WebKit point 08",
+  "preservedW13States": {
+    "generalReadiness": "PARTIAL",
+    "webkitPoint05": "PARTIAL",
+    "webkitPoint08": "PENDING",
+    "projectAcceptance": "NOT_REQUIRED"
+  },
+  "capabilityCount": 34,
+  "statusCounts": {
+    "VERIFIED": 0,
+    "VERIFIED_SESSION_SPECIFIC": 23,
+    "PARTIAL": 4,
+    "BLOCKED": 5,
+    "NOT_TESTED": 2,
+    "UNSAFE": 0
+  },
+  "capabilities": [
+    {
+      "id": "clean-prefix-rebuild",
+      "area": "Reproducibility",
+      "capability": "Fresh clean prefix from approved hosts",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "scripts/rebuild_clean_prefix.sh /tmp/arena-w14-replay",
+      "result": "34 pinned wheels, 10 npm tarballs, 4 DjVu fixtures; no old /tmp prefix read",
+      "limits": "same session/sandbox; not independent-agent VERIFIED",
+      "evidence": [
+        "results/clean-rebuild.json"
+      ]
+    },
+    {
+      "id": "clean-replay",
+      "area": "Reproducibility",
+      "capability": "End-to-end W14 replay after reset",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "scripts/run_all.sh /tmp/arena-w14-replay",
+      "result": "24/24 checks passed; run_all rc=0",
+      "limits": "session-specific approved-host versions; general readiness PARTIAL",
+      "evidence": [
+        "results/clean-replay.json"
+      ]
+    },
+    {
+      "id": "image-only-pdf-fixture",
+      "area": "Documents",
+      "capability": "Deterministic synthetic image-only PDF",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "python3 -S scripts/make_scan_fixtures.py",
+      "result": "4 pages; pypdf extracted 0 chars; expected phrases absent from text layer",
+      "limits": "clean synthetic English, not a noisy real scan",
+      "evidence": [
+        "results/scan-fixtures.json"
+      ]
+    },
+    {
+      "id": "tesseract-bin-cli",
+      "area": "Documents",
+      "capability": "Portable Tesseract CLI from PyPI wheel",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "tesseract --version; tesseract page.png stdout -l eng --psm 6",
+      "result": "5.5.2, eng/deu traineddata, 4/4 phrases recognized",
+      "limits": "only eng/deu data; isolated prefix",
+      "evidence": [
+        "results/ocr-pipeline.json"
+      ]
+    },
+    {
+      "id": "pytesseract-route",
+      "area": "Documents",
+      "capability": "pytesseract wrapper on PDFium-rendered pages",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "pytesseract.image_to_string(rendered, config='--psm 6')",
+      "result": "4/4 exact phrase hits",
+      "limits": "wrapper depends on wheel Tesseract binary",
+      "evidence": [
+        "results/ocr-pipeline.json"
+      ]
+    },
+    {
+      "id": "tesserocr-route",
+      "area": "Documents",
+      "capability": "tesserocr bundled libtesseract",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "PyTessBaseAPI(path=tessdata, lang='eng')",
+      "result": "4/4 exact phrase hits",
+      "limits": "bundled native library; no system install",
+      "evidence": [
+        "results/ocr-pipeline.json"
+      ]
+    },
+    {
+      "id": "searchable-pdf",
+      "area": "Documents",
+      "capability": "OCR-generated searchable PDF reconstruction",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "tesseract page.png base pdf; PdfWriter.append(...)",
+      "result": "4-page PDF, 139,980 bytes; all expected phrases extractable with pypdf",
+      "limits": "overlay is not redaction; no layout/table fidelity claim",
+      "evidence": [
+        "results/ocr-pipeline.json"
+      ]
+    },
+    {
+      "id": "rapidocr-onnx",
+      "area": "Documents",
+      "capability": "RapidOCR ONNXRuntime bundled PP-OCRv4",
+      "status": "PARTIAL",
+      "command": "RapidOCR()(png)",
+      "result": "4/4 compact alphanumeric phrase hits; 1/4 exact-spacing hits",
+      "limits": "omitted inter-word spaces in 3/4 first lines; bundled Chinese/English model",
+      "evidence": [
+        "results/ocr-pipeline.json"
+      ]
+    },
+    {
+      "id": "tesseractjs-v5",
+      "area": "WASM",
+      "capability": "Offline tesseract.js 5.1.1 Node/WASM OCR",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "createWorker('eng', OEM.LSTM_ONLY, {langPath, cacheMethod:'none'})",
+      "result": "expected phrase found in 0.774 s on synthetic page",
+      "limits": "Node worker_threads; no CDN/browser worker/layout export",
+      "evidence": [
+        "results/tesseractjs-ocr.json"
+      ]
+    },
+    {
+      "id": "tesseractjs-v7-nested-core",
+      "area": "WASM",
+      "capability": "tesseract.js 7 core resolution on relaxed-SIMD Node",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "npm7 prefix; resolve core from tesseract.js package context",
+      "result": "v7 used nested core 7.0.0 despite top-level 6.1.2; OCR passed",
+      "limits": "core 6.1.2 lacks relaxed-SIMD files; pin matching core",
+      "evidence": [
+        "results/tesseractjs-v7-core6.json",
+        "results/provenance-and-limits.json"
+      ]
+    },
+    {
+      "id": "tesseractjs-djvu",
+      "area": "WASM",
+      "capability": "tesseract.js OCR on WASM-rendered DjVu page",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "recognize(DjVu3Spec_bundled-p0-300dpi.png)",
+      "result": "Lizardtech DjVu Reference found; full first-page text recovered in 7.278 s",
+      "limits": "one clean reference page",
+      "evidence": [
+        "results/tesseractjs-djvu-ocr.json"
+      ]
+    },
+    {
+      "id": "djvu-wasm-render",
+      "area": "Documents",
+      "capability": "djvu-rs SIMD128 WASM render to PNG",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "scripts/djvu_render.mjs",
+      "result": "2539x3295 300-dpi spec page and 2669x3602 100-dpi map rendered; 71-page document text layer read",
+      "limits": "renderer/embedded text only; no OCR/encoding/editing inside djvu-rs",
+      "evidence": [
+        "results/djvu-render.json",
+        "results/djvu-render-big.json"
+      ]
+    },
+    {
+      "id": "djvu-clean-page-ocr",
+      "area": "Documents",
+      "capability": "DjVu render -> independent local OCR",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "Python Tesseract on rendered PNG; embedded text as ground truth only",
+      "result": "0.977 token recall (215/220), title found, searchable PDF title found",
+      "limits": "clean English reference page",
+      "evidence": [
+        "results/djvu-ocr-pipeline.json"
+      ]
+    },
+    {
+      "id": "djvu-handwritten-map-ocr",
+      "area": "Documents",
+      "capability": "Historical handwritten/tinted DjVu map OCR",
+      "status": "PARTIAL",
+      "command": "Tesseract --psm 11 on 100-dpi render",
+      "result": "1,981 OCR chars but visibly poor quality; no ground truth or Danish model",
+      "limits": "not an accuracy claim; general DjVu OCR remains PARTIAL",
+      "evidence": [
+        "results/djvu-ocr-pipeline.json"
+      ]
+    },
+    {
+      "id": "djvu-encoding",
+      "area": "Documents",
+      "capability": "DjVu encoding/export/editing",
+      "status": "NOT_TESTED",
+      "command": "not attempted",
+      "result": "no approved-source encoder selected or smoke-tested",
+      "limits": "djvu-rs is a renderer; do not infer encoding from rendering",
+      "evidence": [
+        "results/djvu-ocr-pipeline.json"
+      ]
+    },
+    {
+      "id": "wasmtime-51",
+      "area": "Native/WASM",
+      "capability": "Wasmtime Python embedding",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "wat2wasm; Module; Instance; exported add(2,3)",
+      "result": "41-byte WASM module, addResult=5",
+      "limits": "no WASI component-model/browser WASM claim",
+      "evidence": [
+        "results/runtime-smokes.json"
+      ]
+    },
+    {
+      "id": "zig-cc-0171",
+      "area": "Native/WASM",
+      "capability": "Zig C compiler from PyPI wheel",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "zig cc -target x86_64-linux-gnu -O2",
+      "result": "native ELF64 executable printed zig-cc-add=5",
+      "limits": "C smoke only; no package manager/cross-target matrix",
+      "evidence": [
+        "results/runtime-smokes.json"
+      ]
+    },
+    {
+      "id": "dotnet-coreclr-basic",
+      "area": "Native/WASM",
+      "capability": "Basic .NET CoreCLR hosting in isolated prefix",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "DOTNET_ROOT=... PYTHONNET_RUNTIME=coreclr; invariant runtimeconfig; pythonnet.load()",
+      "result": "System.Environment.Version 3.1.23; System.String('w14-dotnet-ok')",
+      "limits": "invariant globalization required due missing ICU; no SDK/NuGet/culture behavior",
+      "evidence": [
+        "results/runtime-smokes.json"
+      ]
+    },
+    {
+      "id": "dotnet-general-toolchain",
+      "area": "Native/WASM",
+      "capability": "General .NET SDK/toolchain readiness",
+      "status": "PARTIAL",
+      "command": "dotnet --info; source inspection",
+      "result": "runtime 3.1.23 host works; no SDK/compiler/NuGet restore; ensure_dependencies fallback host blocked",
+      "limits": "general .NET capability remains PARTIAL",
+      "evidence": [
+        "results/runtime-smokes.json",
+        "results/provenance-and-limits.json"
+      ]
+    },
+    {
+      "id": "swiftshader-npm",
+      "area": "Graphics",
+      "capability": "Software Vulkan ICD from npm Chromium tarball",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "Node brotliDecompressSync; VK_ICD_FILENAMES; webgpu backend=vulkan",
+      "result": "compute 5; texture [64,128,191,255]; google/swiftshader adapter",
+      "limits": "software Node Dawn; not hardware GPU/browser WebGPU",
+      "evidence": [
+        "results/swiftshader-sparticuz-chromium.json"
+      ]
+    },
+    {
+      "id": "swiftshader-pypi",
+      "area": "Graphics",
+      "capability": "Software Vulkan ICD from PyPI wheel",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "world-engine-swiftshader lib ICD; webgpu backend=vulkan",
+      "result": "compute 5; texture [64,128,191,255]; Subzero build info",
+      "limits": "software Node Dawn; not hardware GPU/browser WebGPU",
+      "evidence": [
+        "results/swiftshader-world-engine-swiftshader.json"
+      ]
+    },
+    {
+      "id": "hardware-gpu-browser-webgpu",
+      "area": "Graphics",
+      "capability": "Hardware GPU and browser navigator.gpu",
+      "status": "BLOCKED",
+      "command": "/dev/dri and system Vulkan ICD probe; W13 browser baseline",
+      "result": "no /dev/dri, no /usr/share/vulkan/icd.d, no browser WebGPU API observed",
+      "limits": "hard blocker in this sandbox; software SwiftShader is not a substitute",
+      "evidence": [
+        "results/provenance-and-limits.json"
+      ]
+    },
+    {
+      "id": "playwright-firefox-official",
+      "area": "Browser",
+      "capability": "Official Playwright Firefox install",
+      "status": "BLOCKED",
+      "command": "not retried; W13 observed CDN ECONNRESET",
+      "result": "blocked Playwright browser CDN outside approved hosts",
+      "limits": "no W14 retry of blocked route",
+      "evidence": [
+        "results/provenance-and-limits.json"
+      ]
+    },
+    {
+      "id": "geckodriver-npm",
+      "area": "Browser",
+      "capability": "Portable Geckodriver from npm",
+      "status": "BLOCKED",
+      "command": "npm pack --ignore-scripts; inspect install.js",
+      "result": "JS-only tarball; postinstall uses raw.githubusercontent.com and GitHub release assets",
+      "limits": "external binary hosts not approved",
+      "evidence": [
+        "results/provenance-and-limits.json"
+      ]
+    },
+    {
+      "id": "playwright-firefox-npm",
+      "area": "Browser",
+      "capability": "playwright-firefox npm package as portable browser source",
+      "status": "BLOCKED",
+      "command": "npm pack --ignore-scripts; inspect install.js",
+      "result": "launcher stub; install calls playwright-core installBrowsersForNpmInstall(['firefox'])",
+      "limits": "would use blocked Playwright CDN; no binary bundled",
+      "evidence": [
+        "results/provenance-and-limits.json"
+      ]
+    },
+    {
+      "id": "firefox-downloader-pypi",
+      "area": "Browser",
+      "capability": "firefox-downloader PyPI wheel as portable Firefox source",
+      "status": "BLOCKED",
+      "command": "wheel source inspection",
+      "result": "references ftp.mozilla.org and download.mozilla.org; no bundled binary",
+      "limits": "Mozilla hosts outside approved egress",
+      "evidence": [
+        "results/provenance-and-limits.json"
+      ]
+    },
+    {
+      "id": "portable-chromium-npm",
+      "area": "Browser",
+      "capability": "@sparticuz/chromium binary launch",
+      "status": "PARTIAL",
+      "command": "tarball inspection; SwiftShader extraction only",
+      "result": "chromium.br present; SwiftShader libs verified; browser not launched",
+      "limits": "not Firefox/WebKit; no general browser-readiness claim",
+      "evidence": [
+        "results/provenance-and-limits.json"
+      ]
+    },
+    {
+      "id": "webkit-w14-retest",
+      "area": "Browser",
+      "capability": "New W14 WebKit runtime acquisition/interaction",
+      "status": "NOT_TESTED",
+      "command": "not attempted",
+      "result": "W13 session-specific restoration retained; point 05 PARTIAL, point 08 PENDING",
+      "limits": "external independent-agent gate remains",
+      "evidence": [
+        "results/provenance-and-limits.json"
+      ]
+    },
+    {
+      "id": "resource-parallel",
+      "area": "Resources",
+      "capability": "Bounded OCR parallelism and RSS measurement",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "OMP_THREAD_LIMIT=1; 12 tasks; 1/2/4 workers; psutil sampler",
+      "result": "1.00/1.75/1.75 speedup; peak child RSS 38.4/75.3/150.2 MiB",
+      "limits": "2 logical CPUs; OS page cache uncontrolled; no sustained load test",
+      "evidence": [
+        "results/resource-parallel.json"
+      ]
+    },
+    {
+      "id": "compression-cache",
+      "area": "Resources",
+      "capability": "zstd/brotli deterministic text compression",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "zstandard level 3; brotli quality 5; round-trip assertion",
+      "result": "846,000 bytes -> 300,835 / 317,017 bytes; both round trips OK",
+      "limits": "one deterministic payload; no cache cold/warm claim",
+      "evidence": [
+        "results/resource-parallel.json"
+      ]
+    },
+    {
+      "id": "github-large-blob-quirk",
+      "area": "Host tools",
+      "capability": "GitHub contents API large-blob recovery",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "gh api git/trees; gh api git/blobs/<sha> -q .content | base64 -d",
+      "result": "1,979,263-byte czech.djvu recovered when contents API returned encoding none / empty content",
+      "limits": "GitHub API host only; no raw release-asset route",
+      "evidence": [
+        "results/provenance-and-limits.json"
+      ]
+    },
+    {
+      "id": "drive-html-export",
+      "area": "Host tools",
+      "capability": "Google Drive export_file for large native Doc",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "export_file(text/html); parse workspace file locally; delete temp copy",
+      "result": "97,213-byte HTML export, 18,299 visible text chars; connector read_file_text transport result truncated",
+      "limits": "one Doc/format; no images in this Doc; external content untrusted",
+      "evidence": [
+        "results/drive-export-probe.json"
+      ]
+    },
+    {
+      "id": "agent-name-uniqueness",
+      "area": "Identity",
+      "capability": "Permanent agent name uniqueness probe",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "repo grep; Drive fullText contains variants",
+      "result": "0 matches for Линза-13 / Lens-13 / Линза 13 in probed repo and Drive corpus",
+      "limits": "not a global uniqueness guarantee; no separate identity registry",
+      "evidence": [
+        "results/drive-export-probe.json",
+        "results/provenance-and-limits.json"
+      ]
+    },
+    {
+      "id": "open-pr-ownership",
+      "area": "Collaboration",
+      "capability": "Hunk-level open-PR ownership recheck",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "command": "python3 check_pr_intersections.py",
+      "result": "20 open PRs; 4 intersecting file records; 0 numeric overlaps; 0 W14-specific conflicts",
+      "limits": "PR #608 baseline rc=1 is pre-existing W12 conflict, not W14-specific",
+      "evidence": [
+        "results/pr-intersections.json"
+      ]
+    }
+  ]
+}

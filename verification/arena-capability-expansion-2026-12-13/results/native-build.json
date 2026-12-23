@@ -1,0 +1,192 @@
+{
+  "compute": {
+    "cpuCount": 2,
+    "parallelResult": [
+      600000,
+      2400000
+    ],
+    "parallelSeconds": 0.033,
+    "serialResult": [
+      600000,
+      2400000
+    ],
+    "serialSeconds": 0.036,
+    "twoProcessesRan": true
+  },
+  "diskProbes": [
+    {
+      "bytes": 17137664,
+      "fstype": "not asserted",
+      "location": "tmp",
+      "path": "/tmp/arena-w11-disk-tmp.bin",
+      "readBackMatches": true,
+      "sha256": "17ce8c9fde55106a27a7d61d67cbfdaeb67316f7a2c3519d18c50ee31a0e4273"
+    },
+    {
+      "bytes": 17137664,
+      "fstype": "not asserted",
+      "location": "workspace",
+      "path": "/tmp/arena-w11-runtime-smoke/arena-w11-disk-workspace.bin",
+      "readBackMatches": true,
+      "sha256": "17ce8c9fde55106a27a7d61d67cbfdaeb67316f7a2c3519d18c50ee31a0e4273"
+    }
+  ],
+  "generatedAt": "2026-12-13T22:02:54Z",
+  "limits": [
+    "System Python development headers (Python.h) are absent; Python C-extension build is BLOCKED, not a toolchain failure.",
+    "C/C++, Node-API and WASM builds used owned temp directories; no system prefix was modified.",
+    "Rust and Go toolchains were not probed or installed.",
+    "Disk read-back is a bounded local I/O smoke, not a durability or crash-consistency test."
+  ],
+  "nodeInclude": "/tmp/arena-w11-runtime/node_modules/node-linux-x64/include/node",
+  "pythonInclude": "/usr/include/python3.11",
+  "status": "PARTIAL",
+  "tests": [
+    {
+      "command": [
+        "gcc",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "hello.c",
+        "-o",
+        "hello_c"
+      ],
+      "exitCode": 0,
+      "expected": null,
+      "name": "gcc-c-build",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "./hello_c"
+      ],
+      "exitCode": 0,
+      "expected": "arena-c-ok",
+      "name": "c-run",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "stderr": "",
+      "stdout": "arena-c-ok"
+    },
+    {
+      "command": [
+        "g++",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-std=c++17",
+        "hello.cpp",
+        "-o",
+        "hello_cpp"
+      ],
+      "exitCode": 0,
+      "expected": null,
+      "name": "g++-cpp-build",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "./hello_cpp"
+      ],
+      "exitCode": 0,
+      "expected": "arena-cpp-ok",
+      "name": "cpp-run",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "stderr": "",
+      "stdout": "arena-cpp-ok"
+    },
+    {
+      "command": [
+        "gcc",
+        "-O2",
+        "-fPIC",
+        "-shared",
+        "-I/usr/include/python3.11",
+        "arena_ext.c",
+        "-o",
+        "arena_ext.so"
+      ],
+      "exitCode": 1,
+      "expected": null,
+      "name": "python-c-extension-build",
+      "status": "BLOCKED",
+      "stderr": "arena_ext.c:2:10: fatal error: Python.h: No such file or directory\n    2 | #include <Python.h>\n      |          ^~~~~~~~~~\ncompilation terminated.",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import arena_ext; print(arena_ext.answer())"
+      ],
+      "exitCode": 1,
+      "expected": "42",
+      "name": "python-c-extension-run",
+      "status": "BLOCKED",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'arena_ext'",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "g++",
+        "-O2",
+        "-fPIC",
+        "-shared",
+        "-std=c++17",
+        "-I/tmp/arena-w11-runtime/node_modules/node-linux-x64/include/node",
+        "-DNAPI_VERSION=8",
+        "arena_addon.cc",
+        "-o",
+        "arena_addon.node"
+      ],
+      "exitCode": 0,
+      "expected": null,
+      "name": "node-api-addon-build",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "node",
+        "-e",
+        "const a=require('./arena_addon.node'); console.log(a.answer())"
+      ],
+      "exitCode": 0,
+      "expected": "42",
+      "name": "node-api-addon-run",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "stderr": "",
+      "stdout": "42"
+    },
+    {
+      "command": [
+        "node",
+        "-e",
+        "const b=Buffer.from(process.argv[1],'base64'); const m=new WebAssembly.Module(b); new WebAssembly.Instance(m); console.log('arena-wasm-ok')",
+        "AGFzbQEAAAA="
+      ],
+      "exitCode": 0,
+      "expected": "arena-wasm-ok",
+      "name": "node-webassembly-empty-module",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "stderr": "",
+      "stdout": "arena-wasm-ok"
+    }
+  ],
+  "toolchainStatus": {
+    "C": "VERIFIED_SESSION_SPECIFIC",
+    "C++": "VERIFIED_SESSION_SPECIFIC",
+    "Go": "NOT_TESTED",
+    "Node-API-addon": "VERIFIED_SESSION_SPECIFIC",
+    "Python-C-extension": "BLOCKED",
+    "Rust": "NOT_TESTED",
+    "WASM": "VERIFIED_SESSION_SPECIFIC"
+  },
+  "wasmBytes": 8,
+  "work": "/tmp/arena-w11-runtime-smoke/native"
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "2026-12-15-w19-command-candidate-1",
+  "status": "PARTIAL",
+  "generatedAt": "2026-12-15T14:39:54Z",
+  "ru": "ДО ГЕЙТА: не жди нового «ПРОДОЛЖАЙ» — пока есть известная разрешённая работа, делай следующий узкий шаг с receipt/проверкой, без преждевременной сводки; стоп только BLOCKED, решение владельца, CI/review/merge/HOLD или исчерпание работы.",
+  "en": "UNTIL EXTERNAL GATE: do not wait for another CONTINUE — while known authorized work remains, execute the next narrow step with a receipt/check and do not end the turn with a premature summary; stop only on BLOCKED, owner decision, CI/review/merge/HOLD, or exhausted work.",
+  "ruSha256": "f70dbfc648b76c1d71d4e4f8f3d95490334237538e52190cea91279e6a12af2b",
+  "enSha256": "d009e56e68dbed238ffc3bb810c1084ebb0af155edad49016af44284dba14377",
+  "stopConditions": [
+    "BLOCKED",
+    "owner decision",
+    "CI/review/merge/HOLD",
+    "exhausted authorized work"
+  ],
+  "coreEdited": false,
+  "operatingModelEdited": false,
+  "newRegulationCreated": false,
+  "replayReceipt": "results/turn-policy-replay.json",
+  "transferStatus": "PARTIAL",
+  "externalGate": "PENDING independent replay by another agent in its own writer lane",
+  "limits": "Short universal command, not a new CORE rule. It changes the local turn-end predicate; it does not grant rights, extend scope, bypass HOLD, or claim a platform guarantee."
+}

@@ -1,0 +1,50 @@
+{
+  "shelf": {
+    "values": [
+      {
+        "left": 253,
+        "url": "http://127.0.0.1:8765/articles/dzhon-gill-chast-1-chelovek/"
+      },
+      {
+        "left": 507,
+        "url": "http://127.0.0.1:8765/articles/dzhon-gill-chast-1-chelovek/"
+      },
+      {
+        "left": 723,
+        "url": "http://127.0.0.1:8765/articles/dzhon-gill-chast-1-chelovek/"
+      },
+      {
+        "left": 723,
+        "url": "http://127.0.0.1:8765/articles/dzhon-gill-chast-1-chelovek/"
+      },
+      {
+        "left": 723,
+        "url": "http://127.0.0.1:8765/articles/dzhon-gill-chast-1-chelovek/"
+      }
+    ],
+    "max": 723
+  },
+  "articleSwipe": {
+    "url": "http://127.0.0.1:8765/articles/dzhon-gill-chast-2-uchenyi/",
+    "title": "Джон Гилл (1697–1771). Часть II: Учёный"
+  },
+  "theme": {
+    "entries": [
+      {
+        "selected": "dark",
+        "attr": "dark"
+      },
+      {
+        "selected": "sepia",
+        "attr": "sepia"
+      },
+      {
+        "selected": "light",
+        "attr": "light"
+      }
+    ],
+    "reload": "sepia",
+    "otherReader": "sepia",
+    "url": "http://127.0.0.1:8765/articles/krajne-li-isporcheno-serdce/"
+  }
+}

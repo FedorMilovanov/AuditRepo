@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "2026-12-14-w16-check-summary-1",
+  "baseHead": "95b5c1275c838ea066e8277760f9db75f11e1bd3",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "ok": true,
+  "checks": {
+    "pr_hunk_ownership": true,
+    "patch_apply": true,
+    "cold_start_restore": true,
+    "git_recovery": true,
+    "connector_surfaces": true,
+    "main_integration": true,
+    "documentation_links": true,
+    "capability_map": true,
+    "validator_pass": true,
+    "staged_whitespace": true,
+    "no_drive_content_committed": true
+  },
+  "verifyReceipts": "deferred until manifest exists; run verify_receipts.py after build_manifest.py",
+  "validator": {
+    "returnCode": 0,
+    "outputTail": "AUDITREPO VALIDATION: PASS\n"
+  },
+  "linkCheck": {
+    "returnCode": 0,
+    "brokenLinks": 0
+  },
+  "gitDiffCheck": {
+    "returnCode": 0,
+    "outputTail": ""
+  },
+  "gitStatusLines": 57,
+  "limits": "Local static, replay and repository-gate checks only; connector calls, remote delivery, PR creation and integrator review are recorded separately."
+}

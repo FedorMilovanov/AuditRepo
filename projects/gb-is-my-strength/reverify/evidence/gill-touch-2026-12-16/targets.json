@@ -1,0 +1,177 @@
+[
+  {
+    "width": 320,
+    "height": 640,
+    "open": true,
+    "data": [
+      {
+        "selector": "#gillSettingsOverlay .toc-sheet__handle",
+        "rect": {
+          "x": 136,
+          "y": 203,
+          "width": 48,
+          "height": 2.9375
+        },
+        "visible": "visible",
+        "display": "block",
+        "fontSize": "13.3333px",
+        "hit": "<button type=\"button\" class=\"toc-sheet__handle\" data-overlay-close=\"\" aria-label=\"Закрыть настройки\""
+      },
+      {
+        "selector": "#gillSettingsOverlay .font-step--sm",
+        "rect": {
+          "x": 31,
+          "y": 485.078125,
+          "width": 20.984375,
+          "height": 13
+        },
+        "visible": "visible",
+        "display": "block",
+        "fontSize": "13px",
+        "hit": "<button type=\"button\" class=\"font-step font-step--sm\" data-fc-action=\"font-down\" aria-label=\"A− Умен"
+      },
+      {
+        "selector": "#gillSettingsOverlay .font-step--lg",
+        "rect": {
+          "x": 255.109375,
+          "y": 481.078125,
+          "width": 33.890625,
+          "height": 21
+        },
+        "visible": "visible",
+        "display": "block",
+        "fontSize": "21px",
+        "hit": "<button type=\"button\" class=\"font-step font-step--lg\" data-fc-action=\"font-up\" aria-label=\"A+ Увелич"
+      },
+      {
+        "selector": "#gillSettingsOverlay .toc-sheet__head .gb-icon",
+        "rect": {
+          "x": 268,
+          "y": 215.9375,
+          "width": 40,
+          "height": 40
+        },
+        "visible": "visible",
+        "display": "grid",
+        "fontSize": "13.3333px",
+        "hit": "<path d=\"M6 6l12 12M18 6L6 18\" data-astro-cid-evvjbkcb=\"\"></path>"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "open": true,
+    "data": [
+      {
+        "selector": "#gillSettingsOverlay .toc-sheet__handle",
+        "rect": {
+          "x": 171,
+          "y": 295,
+          "width": 48,
+          "height": 3.765625
+        },
+        "visible": "visible",
+        "display": "block",
+        "fontSize": "13.3333px",
+        "hit": "<button type=\"button\" class=\"toc-sheet__handle\" data-overlay-close=\"\" aria-label=\"Закрыть настройки\""
+      },
+      {
+        "selector": "#gillSettingsOverlay .font-step--sm",
+        "rect": {
+          "x": 31,
+          "y": 577.90625,
+          "width": 20.984375,
+          "height": 13
+        },
+        "visible": "visible",
+        "display": "block",
+        "fontSize": "13px",
+        "hit": "<button type=\"button\" class=\"font-step font-step--sm\" data-fc-action=\"font-down\" aria-label=\"A− Умен"
+      },
+      {
+        "selector": "#gillSettingsOverlay .font-step--lg",
+        "rect": {
+          "x": 325.109375,
+          "y": 573.90625,
+          "width": 33.890625,
+          "height": 21
+        },
+        "visible": "visible",
+        "display": "block",
+        "fontSize": "21px",
+        "hit": "<button type=\"button\" class=\"font-step font-step--lg\" data-fc-action=\"font-up\" aria-label=\"A+ Увелич"
+      },
+      {
+        "selector": "#gillSettingsOverlay .toc-sheet__head .gb-icon",
+        "rect": {
+          "x": 338,
+          "y": 308.765625,
+          "width": 40,
+          "height": 40
+        },
+        "visible": "visible",
+        "display": "grid",
+        "fontSize": "13.3333px",
+        "hit": "<path d=\"M6 6l12 12M18 6L6 18\" data-astro-cid-evvjbkcb=\"\"></path>"
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "open": true,
+    "data": [
+      {
+        "selector": "#gillSettingsOverlay .toc-sheet__handle",
+        "rect": {
+          "x": 398,
+          "y": 128,
+          "width": 48,
+          "height": 1.65625
+        },
+        "visible": "visible",
+        "display": "block",
+        "fontSize": "13.3333px",
+        "hit": "<div class=\"toc-sheet__head\" data-astro-cid-evvjbkcb=\"\"><div class=\"head-copy\" data-astro-cid-evvjbk"
+      },
+      {
+        "selector": "#gillSettingsOverlay .font-step--sm",
+        "rect": {
+          "x": 31,
+          "y": 408.796875,
+          "width": 20.984375,
+          "height": 13
+        },
+        "visible": "visible",
+        "display": "block",
+        "fontSize": "13px"
+      },
+      {
+        "selector": "#gillSettingsOverlay .font-step--lg",
+        "rect": {
+          "x": 779.109375,
+          "y": 404.796875,
+          "width": 33.890625,
+          "height": 21
+        },
+        "visible": "visible",
+        "display": "block",
+        "fontSize": "21px"
+      },
+      {
+        "selector": "#gillSettingsOverlay .toc-sheet__head .gb-icon",
+        "rect": {
+          "x": 792,
+          "y": 139.65625,
+          "width": 40,
+          "height": 40
+        },
+        "visible": "visible",
+        "display": "grid",
+        "fontSize": "13.3333px",
+        "hit": "<path d=\"M6 6l12 12M18 6L6 18\" data-astro-cid-evvjbkcb=\"\"></path>"
+      }
+    ]
+  }
+]

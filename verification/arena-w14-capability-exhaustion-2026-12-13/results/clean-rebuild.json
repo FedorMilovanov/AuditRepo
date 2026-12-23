@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "2026-12-13-w14-clean-rebuild-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "work": "/tmp/arena-w14-replay",
+  "createdAt": "2026-12-14T18:28:35Z",
+  "python": "3.11.2",
+  "node": "v22.22.3",
+  "npm": "10.9.8",
+  "wheelCount": 34,
+  "tarballCount": 10,
+  "wheelBytes": 305498434,
+  "tarballBytes": 165954441,
+  "wheelNames": [
+    "brotli-1.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+    "clr_loader-0.3.1-py3-none-any.whl",
+    "distro-1.9.0-py3-none-any.whl",
+    "dotnetcore2-3.1.23-py3-none-manylinux1_x86_64.whl",
+    "firefox_downloader-0.1.4-py3-none-any.whl",
+    "flatbuffers-26.12.11-py3-none-any.whl",
+    "numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "onnxruntime-1.32.0-cp311-cp311-manylinux_2_28_x86_64.whl",
+    "opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl",
+    "packaging-26.4-py3-none-any.whl",
+    "pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl",
+    "psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+    "pyclipper-1.4.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "pycparser-3.12-py3-none-any.whl",
+    "pypdf-7.4.0-py3-none-any.whl",
+    "pypdfium2-5.15.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "pytesseract-0.3.13-py3-none-any.whl",
+    "pythonnet-3.2.1-cp311.cp312.cp313.cp314.cp315-none-any.whl",
+    "pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "rapidocr_onnxruntime-1.4.4-py3-none-any.whl",
+    "reportlab-5.1.3-py3-none-any.whl",
+    "shapely-2.2.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+    "six-1.17.0-py2.py3-none-any.whl",
+    "tesseract_bin-1.1.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "tesserocr-2.13.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "tqdm-4.70.1-py3-none-any.whl",
+    "typing_extensions-4.16.0-py3-none-any.whl",
+    "wasmtime-51.0.0-py3-none-manylinux1_x86_64.whl",
+    "world_engine_swiftshader-0.1.0-py3-none-manylinux_2_28_x86_64.whl",
+    "ziglang-0.17.1-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64.whl",
+    "zstandard-0.26.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+  ],
+  "tarballNames": [
+    "djvu-rs-0.46.0.tgz",
+    "geckodriver-8.0.0.tgz",
+    "playwright-firefox-1.66.0.tgz",
+    "sparticuz-chromium-158.0.1.tgz",
+    "tesseract.js-5.1.1.tgz",
+    "tesseract.js-7.0.0.tgz",
+    "tesseract.js-core-5.1.1.tgz",
+    "tesseract.js-core-6.1.2.tgz",
+    "tesseract.js-data-eng-1.0.0.tgz",
+    "webgpu-0.6.2.tgz"
+  ],
+  "djvuFixtures": {
+    "DjVu3Spec_bundled.djvu": {
+      "bytes": 489402,
+      "sha256": "2f5e8995c86902daf2038fa8833b6e0dec63cf5aac69202f6b5cd349f1bc6bbc"
+    },
+    "big-scanned-page.djvu": {
+      "bytes": 584365,
+      "sha256": "200f9bcaf891f12014fe39bd9e119f1f4560566abd8bea9b67a21eb198567594"
+    },
+    "czech.djvu": {
+      "bytes": 1979263,
+      "sha256": "0fa73335ef3651ae3bed23cdebdba766c0716ffc09db23f38fe2a0757c813f00"
+    }
+  },
+  "swiftshaderExtraction": {
+    "status": "VERIFIED_SESSION_SPECIFIC",
+    "tarball": "/tmp/arena-w14-replay/tarballs/sparticuz-chromium-158.0.1.tgz",
+    "brBytes": 1399293,
+    "tarBytes": 5140480,
+    "files": [
+      {
+        "name": "libEGL.so",
+        "bytes": 206296
+      },
+      {
+        "name": "libGLESv2.so",
+        "bytes": 206312
+      },
+      {
+        "name": "libvk_swiftshader.so",
+        "bytes": 4077048
+      },
+      {
+        "name": "libvulkan.so.1",
+        "bytes": 641512
+      },
+      {
+        "name": "vk_swiftshader_icd.json",
+        "bytes": 107
+      }
+    ]
+  },
+  "sources": [
+    "pypi.org",
+    "files.pythonhosted.org",
+    "registry.npmjs.org",
+    "api.github.com via gh"
+  ],
+  "noOldTempPrefix": true,
+  "note": "Fresh work directory; no previous W13/W14 session runtime prefix was read."
+}

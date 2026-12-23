@@ -1,0 +1,338 @@
+{
+  "annotations": {
+    "151195521895": [
+      {
+        "annotation_level": "warning",
+        "blob_href": "https://github.com/FedorMilovanov/AuditRepo/blob/d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9/.github",
+        "end_column": null,
+        "end_line": 2,
+        "message": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/",
+        "path": ".github",
+        "raw_details": "",
+        "start_column": null,
+        "start_line": 2,
+        "title": ""
+      },
+      {
+        "annotation_level": "failure",
+        "blob_href": "https://github.com/FedorMilovanov/AuditRepo/blob/d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9/.github",
+        "end_column": null,
+        "end_line": 13,
+        "message": "Process completed with exit code 1.",
+        "path": ".github",
+        "raw_details": "",
+        "start_column": null,
+        "start_line": 13,
+        "title": ""
+      }
+    ]
+  },
+  "apiCalls": {
+    "artifacts": {
+      "endpoint": "repos/FedorMilovanov/AuditRepo/actions/runs/49150321359/artifacts?per_page=100",
+      "exitCode": 0,
+      "stderrHead": "",
+      "stdoutSha256": "6b0178c95b2ead1accbff37dce007874a1d67497c3eeb53ac375075cc3ebdb2f"
+    },
+    "checkRuns": {
+      "endpoint": "repos/FedorMilovanov/AuditRepo/commits/d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9/check-runs?per_page=100",
+      "exitCode": 0,
+      "stderrHead": "",
+      "stdoutSha256": "5534313c4cfef8c09b38c46be3efd59ccfd4e09907b9e49326aa067c89034c9e"
+    },
+    "deployments": {
+      "endpoint": "repos/FedorMilovanov/AuditRepo/deployments?per_page=3",
+      "exitCode": 0,
+      "stderrHead": "",
+      "stdoutSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "jobs": {
+      "endpoint": "repos/FedorMilovanov/AuditRepo/actions/runs/49150321359/jobs?per_page=100",
+      "exitCode": 0,
+      "stderrHead": "",
+      "stdoutSha256": "fa63783376992274219c847519b49137b6607820164807ae3ac6c91093cc2f45"
+    },
+    "latestRun": {
+      "endpoint": "repos/FedorMilovanov/AuditRepo/actions/runs/49150321359",
+      "exitCode": 0,
+      "stderrHead": "",
+      "stdoutSha256": "3a2972a4eaf7261dcc0ba615a487eaa2b200d7d5f1cdbea3c8cb1bb8c84471b7"
+    },
+    "runs": {
+      "endpoint": "repos/FedorMilovanov/AuditRepo/actions/runs?per_page=8",
+      "exitCode": 0,
+      "stderrHead": "",
+      "stdoutSha256": "1c170e38a8eca2b6818813e461a07d235fca60f8d3b599e3459e4e6dd21655eb"
+    },
+    "workflowMetadata": {
+      "endpoint": "repos/FedorMilovanov/AuditRepo/contents/.github/workflows/infra.yml?ref=d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+      "exitCode": 1,
+      "stderrHead": "gh: Not Found (HTTP 404)",
+      "stdoutSha256": "e45906ce02e79f16fb87a838d86bb4e497e37a9591f97608fa013bbcd8b9cbc2"
+    }
+  },
+  "artifacts": [
+    {
+      "created_at": "2026-12-13T19:02:43Z",
+      "expired": false,
+      "id": 16691582363,
+      "name": "auditrepo-history-forensic-49150321359",
+      "size_in_bytes": 47346,
+      "updated_at": "2026-12-13T19:02:43Z"
+    },
+    {
+      "created_at": "2026-12-13T19:00:24Z",
+      "expired": false,
+      "id": 16691527246,
+      "name": "deep-matrix-coverage-49150321359",
+      "size_in_bytes": 3597769,
+      "updated_at": "2026-12-13T19:00:24Z"
+    }
+  ],
+  "baseMainSha": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+  "checkRuns": [
+    {
+      "completed_at": "2026-12-13T19:02:45Z",
+      "conclusion": "failure",
+      "html_url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49150321359/job/151195521895",
+      "id": 151195521895,
+      "name": "repository-history-forensic",
+      "output": {
+        "annotations_count": 2,
+        "annotations_url": "https://api.github.com/repos/FedorMilovanov/AuditRepo/check-runs/151195521895/annotations",
+        "summary": null,
+        "text": null,
+        "title": null
+      },
+      "started_at": "2026-12-13T19:00:04Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-13T19:00:26Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49150321359/job/151195521649",
+      "id": 151195521649,
+      "name": "matrix-evidence-coverage",
+      "output": {
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/FedorMilovanov/AuditRepo/check-runs/151195521649/annotations",
+        "summary": null,
+        "text": null,
+        "title": null
+      },
+      "started_at": "2026-12-13T19:00:03Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-12T08:03:38Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/48949987042/job/150554624832",
+      "id": 150554624832,
+      "name": "preflight",
+      "output": {
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/FedorMilovanov/AuditRepo/check-runs/150554624832/annotations",
+        "summary": null,
+        "text": null,
+        "title": null
+      },
+      "started_at": "2026-12-12T08:03:22Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-12T08:02:45Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/48949987003/job/150554624678",
+      "id": 150554624678,
+      "name": "validate",
+      "output": {
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/FedorMilovanov/AuditRepo/check-runs/150554624678/annotations",
+        "summary": null,
+        "text": null,
+        "title": null
+      },
+      "started_at": "2026-12-12T08:02:25Z",
+      "status": "completed"
+    }
+  ],
+  "deploymentsReturnedCount": 0,
+  "failingCheckRunIds": [
+    151195521895
+  ],
+  "generatedAt": "2026-12-13T22:02:48Z",
+  "jobs": [
+    {
+      "completed_at": "2026-12-13T19:00:26Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49150321359/job/151195521649",
+      "id": 151195521649,
+      "name": "matrix-evidence-coverage",
+      "started_at": "2026-12-13T19:00:03Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-13T19:02:45Z",
+      "conclusion": "failure",
+      "html_url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49150321359/job/151195521895",
+      "id": 151195521895,
+      "name": "repository-history-forensic",
+      "started_at": "2026-12-13T19:00:04Z",
+      "status": "completed"
+    }
+  ],
+  "latestRun": {
+    "conclusion": "failure",
+    "created_at": "2026-12-13T19:00:01Z",
+    "display_title": "AuditRepo Deep Audit",
+    "event": "schedule",
+    "head_branch": "main",
+    "head_sha": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+    "html_url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49150321359",
+    "id": 49150321359,
+    "name": "AuditRepo Deep Audit",
+    "run_started_at": "2026-12-13T19:00:01Z",
+    "status": "completed",
+    "updated_at": "2026-12-13T19:02:46Z",
+    "workflow_id": 328278952
+  },
+  "limits": [
+    "No new GitHub Actions workflow or run was created for W11+.",
+    "No artifact ZIP route, no blocked host, no credential was used.",
+    "Log/artifact byte recovery remains BLOCKED; metadata recovery does not prove a green CI.",
+    "Node.js 20 deprecation annotation is recorded, not fixed."
+  ],
+  "recentRuns": [
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-13T19:00:01Z",
+      "display_title": "AuditRepo Deep Audit",
+      "event": "schedule",
+      "head_branch": "main",
+      "head_sha": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+      "html_url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49150321359",
+      "id": 49150321359,
+      "name": "AuditRepo Deep Audit",
+      "run_started_at": "2026-12-13T19:00:01Z",
+      "status": "completed",
+      "updated_at": "2026-12-13T19:02:46Z",
+      "workflow_id": 328278952
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-13T18:22:16Z",
+      "display_title": "WEBKIT-MIRROR DT_NEEDED closure, fonts, Mesa DRI",
+      "event": "push",
+      "head_branch": "arena/c13e3c10-auditrepo",
+      "head_sha": "caa1c60d41e3c14580305a3e6797f1d1979780d8",
+      "html_url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49146367240",
+      "id": 49146367240,
+      "name": "TMP WebKit mirror fetch",
+      "run_started_at": "2026-12-13T18:22:16Z",
+      "status": "completed",
+      "updated_at": "2026-12-13T18:24:30Z",
+      "workflow_id": 452513721
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-13T18:11:25Z",
+      "display_title": "WEBKIT-MIRROR complete ldd closure and fonts",
+      "event": "push",
+      "head_branch": "arena/c13e3c10-auditrepo",
+      "head_sha": "02ecfd78781ba946893ba275b4873177e9757ef3",
+      "html_url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49145203694",
+      "id": 49145203694,
+      "name": "TMP WebKit mirror fetch",
+      "run_started_at": "2026-12-13T18:11:25Z",
+      "status": "completed",
+      "updated_at": "2026-12-13T18:12:39Z",
+      "workflow_id": 452513721
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-13T18:05:09Z",
+      "display_title": "WEBKIT-MIRROR add transitive libs and x264 soname",
+      "event": "push",
+      "head_branch": "arena/c13e3c10-auditrepo",
+      "head_sha": "5a44b03c1326ba1023ade2298765d52624197cdf",
+      "html_url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49144528473",
+      "id": 49144528473,
+      "name": "TMP WebKit mirror fetch",
+      "run_started_at": "2026-12-13T18:05:09Z",
+      "status": "completed",
+      "updated_at": "2026-12-13T18:06:15Z",
+      "workflow_id": 452513721
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-13T17:58:04Z",
+      "display_title": "WEBKIT-MIRROR create /tmp/pw before bundle",
+      "event": "push",
+      "head_branch": "arena/c13e3c10-auditrepo",
+      "head_sha": "05d28ed31ed65da4021e45b4a280c2cece37c539",
+      "html_url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49143760577",
+      "id": 49143760577,
+      "name": "TMP WebKit mirror fetch",
+      "run_started_at": "2026-12-13T17:58:04Z",
+      "status": "completed",
+      "updated_at": "2026-12-13T17:59:24Z",
+      "workflow_id": 452513721
+    },
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-13T17:56:00Z",
+      "display_title": "WEBKIT-MIRROR build minimal runtime libs",
+      "event": "push",
+      "head_branch": "arena/c13e3c10-auditrepo",
+      "head_sha": "0fcefc0f630e0a344aae7bf2e3ac71931bcc353e",
+      "html_url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49143555128",
+      "id": 49143555128,
+      "name": "TMP WebKit mirror fetch",
+      "run_started_at": "2026-12-13T17:56:00Z",
+      "status": "completed",
+      "updated_at": "2026-12-13T17:56:58Z",
+      "workflow_id": 452513721
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-13T17:47:39Z",
+      "display_title": "WEBKIT-MIRROR publish via Contents API",
+      "event": "push",
+      "head_branch": "arena/c13e3c10-auditrepo",
+      "head_sha": "c05f579ef82784cb450f9b6cbb8b47cf4f7b3e7b",
+      "html_url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49142675506",
+      "id": 49142675506,
+      "name": "TMP WebKit mirror fetch",
+      "run_started_at": "2026-12-13T17:47:39Z",
+      "status": "completed",
+      "updated_at": "2026-12-13T17:48:36Z",
+      "workflow_id": 452513721
+    },
+    {
+      "conclusion": "failure",
+      "created_at": "2026-12-13T17:43:15Z",
+      "display_title": "WEBKIT-MIRROR simplified archive fetch",
+      "event": "push",
+      "head_branch": "arena/c13e3c10-auditrepo",
+      "head_sha": "605dbfdd6bd8f796d3e53ef4031537c90df2bbb0",
+      "html_url": "https://github.com/FedorMilovanov/AuditRepo/actions/runs/49142212001",
+      "id": 49142212001,
+      "name": "TMP WebKit mirror fetch",
+      "run_started_at": "2026-12-13T17:43:15Z",
+      "status": "completed",
+      "updated_at": "2026-12-13T17:43:49Z",
+      "workflow_id": 452513721
+    }
+  ],
+  "recoveryConclusion": "Official API metadata, check-run output, annotations and artifact sizes were recovered read-only. The latest main CI run failed; raw job log and artifact bytes were not downloaded because their routes redirect outside the approved shell egress set. This is not W11+ validation.",
+  "repo": "FedorMilovanov/AuditRepo",
+  "status": "PARTIAL",
+  "workflowFile": {
+    "name": null,
+    "path": null,
+    "sha": null,
+    "size": null,
+    "type": null,
+    "url": null
+  }
+}

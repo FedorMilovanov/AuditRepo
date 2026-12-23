@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "2026-12-15-w19-owner-observations-1",
+  "status": "NOT_TESTED",
+  "source": "User message 2026-12-15 in the active Arena session",
+  "independentlyVerified": false,
+  "observations": {
+    "w16toW18Turns": {
+      "durationMinutes": [41, 70],
+      "commands": [36, 74],
+      "trigger": "ordinary ПРОДОЛЖАЙ after previous wave",
+      "exactHeads": [
+        "aff29a17a814e21d60aedceb308f90e5b070cbc2",
+        "22f96199116da9c138717f4aa89cf0d6b31aaf22",
+        "6cd0f33959c788c71beff19f9fd05d4ad2510ce0"
+      ]
+    },
+    "maxGbTurns": {
+      "durationSeconds": [40, 100],
+      "condition": "substantial permitted work remains",
+      "directivesPresent": ["PROACTIVE EXECUTION", "special owner directives"]
+    }
+  },
+  "measurementLimit": "GitHub exposes commit/comment/Actions timestamps, not exact user-turn start, model/tool-call log or command count. These numbers are owner observations, not an independent telemetry receipt.",
+  "googleDrive": {
+    "w16toW18": "connected but off",
+    "w19": "turned on and used read-only"
+  }
+}
