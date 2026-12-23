@@ -29,6 +29,18 @@ Fresh protected-state read:
 
 The former AuditRepo row `VCM-SLOT-DEADMAN` is therefore closed for its stated S04/strict-next scope: the S04 ledger is terminal and the successor v2 stale-slot path is implemented and exercised. This closure does not certify every future scheduler lane.
 
+## 2. Quote V8 scheduled publisher: verified live send and no-repeat behavior
+
+The workflow file is named `lordchrist-quote-v6-publisher.yml`, but the successful batch run below is explicitly the V8 track (`quote-batch-v8`), not a V6 ledger write. This distinction matters when reading the historical workflow name.
+
+- [Scheduled run 51389609979](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51389609979) sent `lordchrist-christmas-a56` exactly once at **2026-12-23 17:05:49 UTC / 20:05:49 MSK**, within the evening half-open window [20:00, 21:00) MSK.
+- Provider result: `published/verified`, Telegram message ID **1669**, URL [t.me/lordchrist/1669](https://t.me/lordchrist/1669).
+- Protected state contains matching `claim.json`, `dispatch.json`, `outcome.json`, and the V8 publication ledger entry with the same run ID, intent ID, queue digest, payload digest and message ID. The ledger has **5 published/verified, 1 pending, 0 ambiguous**; the remaining pending item `lordchrist-christmas-a23` is the next planned slot on **2026-12-24 10:00–11:00 MSK**.
+- The accepted trigger provenance was `0 10 * * *`; the run landed about seven hours later in the intended evening window. The V8 scheduler explicitly accepts this delayed canonical trigger only when the current Moscow slot is open. The actual send was therefore in-window, not catch-up.
+- Later admission runs [51407298999](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51407298999) and [51415723667](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51415723667) found “no quote planned for this date and slot”; the writer job was skipped. No second send of #1669 occurred.
+- The V8 candidate file deliberately remains `provider_inert_candidate` with false write flags; the separate exact review register and activation file provide the explicit owner authorization. The current loader enforces that the candidate stays inert and binds its bytes, queue and calendar to the approved review and activation.
+- A separate public GET readback was attempted but t.me was not accessible through the browser source; this audit claims the Telegram API receipt and protected-state verification, not an independent browser readback.
+
 ## 2. Charnock V4: confirmed external configuration blocker
 
 [Run 51028829480](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51028829480), first attempt, reached the scheduled-reissue selector at **2026-12-22 10:01:30 UTC / 13:01:30 MSK**, inside the V4 live window **12:05–13:59 MSK**. The selector failed before any provider send. The send and archive steps were skipped.
