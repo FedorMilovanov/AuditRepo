@@ -1,16 +1,16 @@
 # MASTER BUG MATRIX — video-channel-manager
 
-[Evidence and implementation order](../verification/2026-12-12-astro-delivery.md) · [History](CLOSURE_LEDGER.md) · [Themes](SYSTEM_THEMES.md)
+[23 Dec current re-verification](../verification/2026-12-23-autonomous-deep-diagnostic.md) · [Evidence and implementation order](../verification/2026-12-12-astro-delivery.md) · [History](CLOSURE_LEDGER.md) · [Themes](SYSTEM_THEMES.md)
 
-Product snapshot f07fbff892c23508ba86b79da90f58cb4e7f0b85. MAX integrates Product. ASTRO verifies evidence. A row never grants publication rights.
+Product snapshot 66f2d286bb7972cbc3ab9edae3abcb266d0df096. 23 Dec partial current re-verification; remaining rows are not presumed closed. MAX integrates Product. ASTRO verifies evidence. A row never grants publication rights.
 
 ## Current state
 
 | Field | Value |
 |---|---|
-| Active work units | **9** |
+| Active work units | **8** |
 | Direct current defects | **5** |
-| Verified necessary improvements | **3** |
+| Verified necessary improvements | **2** |
 | Narrowed residuals | **0** |
 | System verification lanes | **1** |
 | Owner decisions | **0** |
@@ -32,10 +32,9 @@ Product snapshot f07fbff892c23508ba86b79da90f58cb4e7f0b85. MAX integrates Produc
 |---|---|---|---|
 | VCM-EXECUTOR-CI | P1 | Устранить влияние постороннего CI на сертифицированный исполнитель при сохранении немедленного отзыва и совместимости. | [§4](../verification/2026-12-12-astro-delivery.md) |
 | VCM-ACCEPTANCE | P1 | Перенести исследование прав, источников, обложки и исторического согласования в подготовку. Изолировать смену даты и адресный HOLD, сохранить актуальное разрешение. | [W03](../verification/2026-12-12-astro-delivery.md) |
-| VCM-SLOT-DEADMAN | P1 | После интеграции #1238 исправить undated 2/2 pending Quiz S04. Сопоставлять runtime и ledger, показать ID и причины обоих skipped, проверять окно до секунды. Разделить переносимый материал и истёкшее разрешение. | [§5 и W10](../verification/2026-12-12-astro-delivery.md) |
 
 ## SYSTEM VERIFICATION LANES — 1
 
 | ID | Priority | Action | Evidence |
 |---|---|---|---|
-| VCM-SCHEDULE-DELIVERY | P1 | Проверить отказоустойчивость и видимый результат на реальных разрешённых слотах. Отделить календарь, runner, writer, API и публичное отображение. VK 31 отложенная запись с недоступным чтением. Проверить выход и расходы. | [W04 / W08 / §6](../verification/2026-12-12-astro-delivery.md) |
+| VCM-SCHEDULE-DELIVERY | P1 | QUIZ S05 v2 dispatch and stale-slot recovery are integrated and slot 2 is terminally skipped (#1401/#1402). Charnock V4 slot #11 was missed because the ENABLED and V4 calendar approval variables were empty; verify exact owner variables before slot #12 on 25 Dec. Keep runner-lag and public-readback checks separate; VK 31 deferred record still needs fresh read evidence. | [23 Dec re-verification](../verification/2026-12-23-autonomous-deep-diagnostic.md) · [W04 / W08 / §6](../verification/2026-12-12-astro-delivery.md) |
