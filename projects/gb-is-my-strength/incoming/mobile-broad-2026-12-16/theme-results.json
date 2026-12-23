@@ -1,0 +1,194 @@
+[
+  {
+    "theme": "light",
+    "name": "gill",
+    "status": 200,
+    "attr": "light",
+    "dark": false,
+    "bodyBg": "rgb(253, 252, 249)"
+  },
+  {
+    "theme": "light",
+    "name": "heart",
+    "status": 200,
+    "attr": "light",
+    "dark": false,
+    "bodyBg": "rgb(253, 252, 249)"
+  },
+  {
+    "theme": "light",
+    "name": "herm",
+    "status": 200,
+    "attr": "light",
+    "dark": false,
+    "bodyBg": "rgb(253, 252, 249)"
+  },
+  {
+    "theme": "light",
+    "name": "nag",
+    "status": 200,
+    "attr": "light",
+    "dark": false,
+    "bodyBg": "rgb(250, 248, 244)"
+  },
+  {
+    "theme": "light",
+    "name": "baptist",
+    "status": 200,
+    "attr": "light",
+    "dark": false,
+    "bodyBg": "rgb(239, 231, 215)"
+  },
+  {
+    "theme": "light",
+    "name": "home",
+    "status": 200,
+    "attr": "light",
+    "dark": false,
+    "bodyBg": "rgb(243, 239, 230)"
+  },
+  {
+    "theme": "light",
+    "name": "catalog",
+    "status": 200,
+    "attr": "light",
+    "dark": false,
+    "bodyBg": "rgb(253, 252, 249)"
+  },
+  {
+    "theme": "light",
+    "name": "map",
+    "status": 200,
+    "attr": "light",
+    "dark": false,
+    "bodyBg": "rgb(248, 245, 240)"
+  },
+  {
+    "theme": "sepia",
+    "name": "gill",
+    "status": 200,
+    "attr": "sepia",
+    "dark": false,
+    "bodyBg": "rgb(238, 227, 200)"
+  },
+  {
+    "theme": "sepia",
+    "name": "heart",
+    "status": 200,
+    "attr": "sepia",
+    "dark": false,
+    "bodyBg": "rgb(238, 227, 200)"
+  },
+  {
+    "theme": "sepia",
+    "name": "herm",
+    "status": 200,
+    "attr": "sepia",
+    "dark": false,
+    "bodyBg": "rgb(238, 227, 200)"
+  },
+  {
+    "theme": "sepia",
+    "name": "nag",
+    "status": 200,
+    "attr": "sepia",
+    "dark": false,
+    "bodyBg": "rgb(250, 248, 244)"
+  },
+  {
+    "theme": "sepia",
+    "name": "baptist",
+    "status": 200,
+    "attr": "sepia",
+    "dark": false,
+    "bodyBg": "rgb(239, 231, 215)"
+  },
+  {
+    "theme": "sepia",
+    "name": "home",
+    "status": 200,
+    "attr": "sepia",
+    "dark": false,
+    "bodyBg": "rgb(238, 227, 200)"
+  },
+  {
+    "theme": "sepia",
+    "name": "catalog",
+    "status": 200,
+    "attr": "sepia",
+    "dark": false,
+    "bodyBg": "rgb(238, 227, 200)"
+  },
+  {
+    "theme": "sepia",
+    "name": "map",
+    "status": 200,
+    "attr": "sepia",
+    "dark": false,
+    "bodyBg": "rgb(238, 227, 200)"
+  },
+  {
+    "theme": "dark",
+    "name": "gill",
+    "status": 200,
+    "attr": "dark",
+    "dark": true,
+    "bodyBg": "rgb(20, 19, 18)"
+  },
+  {
+    "theme": "dark",
+    "name": "heart",
+    "status": 200,
+    "attr": "dark",
+    "dark": true,
+    "bodyBg": "rgb(14, 17, 22)"
+  },
+  {
+    "theme": "dark",
+    "name": "herm",
+    "status": 200,
+    "attr": "dark",
+    "dark": true,
+    "bodyBg": "rgb(14, 17, 22)"
+  },
+  {
+    "theme": "dark",
+    "name": "nag",
+    "status": 200,
+    "attr": "dark",
+    "dark": true,
+    "bodyBg": "rgb(14, 17, 22)"
+  },
+  {
+    "theme": "dark",
+    "name": "baptist",
+    "status": 200,
+    "attr": "dark",
+    "dark": true,
+    "bodyBg": "rgb(14, 17, 22)"
+  },
+  {
+    "theme": "dark",
+    "name": "home",
+    "status": 200,
+    "attr": "dark",
+    "dark": true,
+    "bodyBg": "rgb(5, 11, 13)"
+  },
+  {
+    "theme": "dark",
+    "name": "catalog",
+    "status": 200,
+    "attr": "dark",
+    "dark": true,
+    "bodyBg": "rgb(14, 17, 22)"
+  },
+  {
+    "theme": "dark",
+    "name": "map",
+    "status": 200,
+    "attr": "dark",
+    "dark": true,
+    "bodyBg": "rgb(14, 17, 22)"
+  }
+]

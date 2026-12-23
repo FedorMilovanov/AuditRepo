@@ -1,0 +1,97 @@
+[
+  {
+    "name": "back",
+    "dx": 155,
+    "dy": 0,
+    "target": "h1",
+    "point": {
+      "x": 194.9921875,
+      "y": 339.78125
+    },
+    "before": {
+      "url": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "y": 0
+    },
+    "after": {
+      "url": "/articles/dzhon-gill-chast-1-chelovek/",
+      "y": 0,
+      "overlay": false
+    }
+  },
+  {
+    "name": "short",
+    "dx": -50,
+    "dy": 0,
+    "target": "h1",
+    "point": {
+      "x": 194.9921875,
+      "y": 339.78125
+    },
+    "before": {
+      "url": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "y": 0
+    },
+    "after": {
+      "url": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "y": 0,
+      "overlay": false
+    }
+  },
+  {
+    "name": "vertical",
+    "dx": 0,
+    "dy": -180,
+    "target": "h1",
+    "point": {
+      "x": 194.9921875,
+      "y": 339.78125
+    },
+    "before": {
+      "url": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "y": 0
+    },
+    "after": {
+      "url": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "y": 201,
+      "overlay": false
+    }
+  },
+  {
+    "name": "diagonal",
+    "dx": -110,
+    "dy": -155,
+    "target": "h1",
+    "point": {
+      "x": 194.9921875,
+      "y": 339.78125
+    },
+    "before": {
+      "url": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "y": 0
+    },
+    "after": {
+      "url": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "y": 173,
+      "overlay": false
+    }
+  },
+  {
+    "name": "overlay",
+    "dx": -150,
+    "dy": 0,
+    "target": "#partTocOverlay .toc-sheet__head",
+    "point": {
+      "x": 195,
+      "y": 195.3515625
+    },
+    "before": {
+      "url": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "y": 0
+    },
+    "after": {
+      "url": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "y": 0,
+      "overlay": true
+    }
+  }
+]

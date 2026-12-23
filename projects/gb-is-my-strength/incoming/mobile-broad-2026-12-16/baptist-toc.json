@@ -1,0 +1,10 @@
+{
+  "html": "<nav class=\"gbs2-sheet-pane gbs2-on\" data-gbs2-pane=\"toc\" aria-label=\"Оглавление книги\"><a class=\"gbs2-sheet-toclink gbs2-active\" href=\"#book-structure\" aria-current=\"true\"><span>01</span>Как устроена опубликованная книга</a><a class=\"gbs2-sheet-toclink\" href=\"#chapter-i\"><span>02</span>Глава I. Рождение братства</a><a class=\"gbs2-sheet-toclink\" href=\"#chapter-ii\"><span>03</span>Глава II. Пробуждение, союзы и свобода совести</a><a class=\"gbs2-sheet-toclink\" href=\"#chapter-iii\"><span>04</span>Глава III. Советская ночь и единый центр</a><a class=\"gbs2-sheet-toclink\" href=\"#chapter-iv\"><span>05</span>Глава IV. Разлом совести и подпольная память</a><a class=\"gbs2-sheet-toclink\" href=\"#reference\"><span>06</span>Научный аппарат</a><a class=\"gbs2-sheet-toclink\" href=\"#editorial-roadmap\"><span>07</span>Расширяемая архитектура книги</a><a class=\"gbs2-sheet-toclink\" href=\"#research-base\"><span>08</span>Источники и архив</a></nav>",
+  "text": "КНИГА\nБаптисты России\n×\nГлавы\nНа странице\n01\nКак устроена опубликованная книга\n02\nГлава I. Рождение братства\n03\nГлава II. Пробуждение, союзы и свобода совести\n04\nГлава III. Советская ночь и единый центр\n05\nГлава IV. Разлом совести и подпольная память\n06\nНаучный аппарат\n07\nРасширяемая архитектура книги\n08\nИсточники и архив",
+  "after": {
+    "hash": "#chapter-ii",
+    "scrollY": 2535,
+    "open": true,
+    "top": 87.78125
+  }
+}
