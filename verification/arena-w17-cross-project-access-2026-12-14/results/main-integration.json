@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "2026-12-14-w17-main-integration-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "generatedAt": "2026-12-15T05:04:53Z",
+  "mainSha": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+  "headShaAtCheck": "aff29a17a814e21d60aedceb308f90e5b070cbc2",
+  "aheadBehind": {
+    "behindMain": 0,
+    "aheadOfMain": 86
+  },
+  "openDeliveryPrNumbersAtCheck": [
+    762
+  ],
+  "changedPathCountFromMain": 367,
+  "checks": {
+    "mainStillAtBranchBase": true,
+    "noMainCommitsAhead": true,
+    "branchHasWaveHistory": true,
+    "exactlyOneOpenDeliveryPr": true,
+    "rootToolsAbsent": true,
+    "managerAtCanonicalPath": true,
+    "threeZipSidecarsPresent": true,
+    "duplicatePngRemoved": true,
+    "validatorPass": true,
+    "artifactAdmissionPass": true,
+    "structurePass": true,
+    "workflowSyntaxPass": true,
+    "allSevenRegressionsPass": true
+  },
+  "commands": {
+    "validate_audit_repo": {
+      "args": [
+        "python3",
+        "scripts/validate_audit_repo.py"
+      ],
+      "returncode": 0,
+      "stdoutTail": "AUDITREPO VALIDATION: PASS\n",
+      "stderrTail": ""
+    },
+    "check_artifact_admission": {
+      "args": [
+        "python3",
+        "scripts/check_artifact_admission.py",
+        "--changed-paths",
+        "/tmp/tmpzenahnp6.txt"
+      ],
+      "returncode": 0,
+      "stdoutTail": "AUDITREPO ARTIFACT ADMISSION: PASS\n",
+      "stderrTail": ""
+    },
+    "check_auditrepo_structure": {
+      "args": [
+        "python3",
+        "scripts/check_auditrepo_structure.py"
+      ],
+      "returncode": 0,
+      "stdoutTail": "AUDITREPO STRUCTURE CHECK: PASS\n",
+      "stderrTail": ""
+    },
+    "check_workflow_syntax": {
+      "args": [
+        "python3",
+        "scripts/check_workflow_syntax.py"
+      ],
+      "returncode": 0,
+      "stdoutTail": "AUDITREPO WORKFLOW PREFLIGHT: PASS (6 workflows; PyYAML 6.0.3 checksum verified)\n",
+      "stderrTail": ""
+    }
+  },
+  "regressions": {
+    "check_artifact_admission_regression_test.py": {
+      "args": [
+        "python3",
+        "scripts/check_artifact_admission_regression_test.py"
+      ],
+      "returncode": 0,
+      "stdoutTail": "AUDITREPO ARTIFACT ADMISSION REGRESSION: PASS\n",
+      "stderrTail": "fatal: bad object ffffffffffffffffffffffffffffffffffffffff\n"
+    },
+    "check_auditrepo_structure_regression_test.py": {
+      "args": [
+        "python3",
+        "scripts/check_auditrepo_structure_regression_test.py"
+      ],
+      "returncode": 0,
+      "stdoutTail": "AUDITREPO STRUCTURE REGRESSION: PASS\n",
+      "stderrTail": ""
+    },
+    "check_workflow_syntax_regression_test.py": {
+      "args": [
+        "python3",
+        "scripts/check_workflow_syntax_regression_test.py"
+      ],
+      "returncode": 0,
+      "stdoutTail": "AUDITREPO WORKFLOW PREFLIGHT REGRESSION: PASS\n",
+      "stderrTail": ""
+    },
+    "matrix_coverage_regression_test.py": {
+      "args": [
+        "python3",
+        "scripts/matrix_coverage_regression_test.py"
+      ],
+      "returncode": 0,
+      "stdoutTail": "matrix coverage regression tests: PASS\n",
+      "stderrTail": ""
+    },
+    "retire_reviewed_refs_regression_test.py": {
+      "args": [
+        "python3",
+        "scripts/retire_reviewed_refs_regression_test.py"
+      ],
+      "returncode": 0,
+      "stdoutTail": "AUDITREPO REF RETIREMENT REGRESSION: PASS\n",
+      "stderrTail": ""
+    },
+    "scaffold_regression_test.py": {
+      "args": [
+        "python3",
+        "scripts/scaffold_regression_test.py"
+      ],
+      "returncode": 0,
+      "stdoutTail": "p/auditrepo-scaffold-f5epcndz/projects/fixture-project/incoming/fixture-agent/2026-08-06/proposals/\n  /tmp/auditrepo-scaffold-f5epcndz/projects/fixture-project/incoming/fixture-agent/2026-08-06/evidence/\n  /tmp/auditrepo-scaffold-f5epcndz/projects/fixture-project/incoming/fixture-agent/2026-08-06/artifacts/\n  /tmp/auditrepo-scaffold-f5epcndz/projects/fixture-project/incoming/fixture-agent/2026-08-06/README.md\n  /tmp/auditrepo-scaffold-f5epcndz/projects/fixture-project/incoming/fixture-agent/2026-08-06/REPORT.md\n  /tmp/auditrepo-scaffold-f5epcndz/projects/fixture-project/incoming/fixture-agent/2026-08-06/commands.log\n  /tmp/auditrepo-scaffold-f5epcndz/projects/fixture-project/incoming/fixture-agent/2026-08-06/comments/comment-on-OTHER-AGENT-BUG-ID.md  ← SAMPLE\n  /tmp/auditrepo-scaffold-f5epcndz/projects/fixture-project/incoming/fixture-agent/2026-08-06/proposals/proposal-TARGET-BUG-ID.md        ← SAMPLE\n/tmp/auditrepo-scaffold-f5epcndz/projects/fixture-project/reverify/CURRENT_HEAD_REVERIFY_2026-08-06_1e57c6b.md\n/tmp/auditrepo-scaffold-f5epcndz/projects/fixture-project/verification/retirement-reviews/FIXTURE-BUG-01-retirement-review-2026-08-06.md\nAUDITREPO SCAFFOLD REGRESSION: PASS\n",
+      "stderrTail": "en: '.'\nERROR: sha must be a safe name using only letters, numbers, dot, underscore or hyphen: '../../escape'\nERROR: sha must be a safe name using only letters, numbers, dot, underscore or hyphen: 'a/b'\nERROR: sha must be a safe name using only letters, numbers, dot, underscore or hyphen: '.'\nERROR: date must be a real YYYY-MM-DD value: '2026-02-31'\nERROR: date must use zero-padded YYYY-MM-DD format: '2026-8-6'\nERROR: date must be a real YYYY-MM-DD value: 'not-a-date'\nERROR: project not found: /tmp/auditrepo-scaffold-f5epcndz/projects/no-such-project\nERROR: retirement review already exists and will not be overwritten: /tmp/auditrepo-scaffold-f5epcndz/projects/fixture-project/verification/retirement-reviews/FIXTURE-BUG-01-retirement-review-2026-08-06.md\nERROR: bug_id must be a safe name using only letters, numbers, dot, underscore or hyphen: '../../escape'\nERROR: bug_id must be a safe name using only letters, numbers, dot, underscore or hyphen: 'a/b'\nERROR: bug_id must be a safe name using only letters, numbers, dot, underscore or hyphen: '.'\nERROR: date must be a real YYYY-MM-DD value: '2026-13-99'\nERROR: project not found: /tmp/auditrepo-scaffold-f5epcndz/projects/no-such-project\n"
+    },
+    "validate_audit_repo_regression_test.py": {
+      "args": [
+        "python3",
+        "scripts/validate_audit_repo_regression_test.py"
+      ],
+      "returncode": 0,
+      "stdoutTail": "AUDITREPO VALIDATOR REGRESSION: PASS\n",
+      "stderrTail": ""
+    }
+  },
+  "limits": "Local staged-tree checks only; exact-head CI and independent integrator review must be repeated after the W17 commit updates PR #762. No merge or direct MAIN push was performed."
+}

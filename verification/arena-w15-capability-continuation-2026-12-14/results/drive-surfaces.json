@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "2026-12-14-w15-drive-surfaces-1",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "agent": "Линза-13",
+  "connector": "google_drive",
+  "connectorState": "enabled",
+  "method": "read-only connector calls; temporary workspace exports parsed locally and deleted before staging",
+  "searchFiles": {
+    "query": "(mimeType='application/pdf' or name contains '.pdf' or mimeType='application/vnd.google-apps.spreadsheet' or mimeType='application/vnd.openxmlformats-officedocument.wordprocessingml.document') and trashed = false",
+    "totalCount": 3,
+    "incompleteSearch": false,
+    "pdfFiles": [
+      {"id": "1UxvzRAyUlT96rt9I0K_gca9jgd9E-M5U", "size": 33092812},
+      {"id": "1FSlcl-X1dktfKHp_mGkfoTXuXesYsP5G", "size": 18731447},
+      {"id": "1V5G5vYgUwczmgV9mTL01k09_gDq3SnCK", "size": 3387498}
+    ]
+  },
+  "storedMarkdown": {
+    "fileId": "16hxgOPnLMUvT52CUmEFUbJE1Xaa8lGPh",
+    "name": "ARENA CAPABILITY RESEARCH - W86 empirical findings.md",
+    "mimeType": "text/markdown",
+    "size": 14018,
+    "getFile": {
+      "md5Checksum": "83a9d5cc3394513467ea6afff3aeaf93",
+      "sha256Checksum": "7bef41c03ecd1643ca2069cbfa9ce4ef688d0da9e548bfcba03a935227efed2d",
+      "modifiedTime": "2026-12-11T21:09:42.405Z"
+    },
+    "downloadFile": {
+      "workspaceFile": "google_drive/ARENA CAPABILITY RESEARCH - W86 empirical findings.md",
+      "bytes": 14018,
+      "sha256": "7bef41c03ecd1643ca2069cbfa9ce4ef688d0da9e548bfcba03a935227efed2d",
+      "checksumMatchesGetFile": true,
+      "rawBytesRecovered": true
+    },
+    "readFileText": {
+      "maxChars": 2000,
+      "extractionStatus": "success",
+      "truncated": true,
+      "textPrefix": "# W86 — Arena Agent Mode: capability research (empirical, this session)"
+    },
+    "interpretation": "download_file returns exact stored bytes; get_file checksums allow independent verification; read_file_text returns parsed text with a controlled truncation flag."
+  },
+  "storedPdf": {
+    "fileId": "1V5G5vYgUwczmgV9mTL01k09_gDq3SnCK",
+    "name": "Источник — Маяковский в воспоминаниях современников — 1963.pdf",
+    "mimeType": "application/pdf",
+    "size": 3387498,
+    "readFileText": {
+      "maxChars": 2000,
+      "extractionStatus": "success",
+      "truncated": true,
+      "firstText": "Annotation\nВ этой книге собраны воспоминания о Владимире Маяковском"
+    },
+    "interpretation": "Connector text extraction works on a stored PDF; raw PDF bytes were not downloaded. Do not confuse connector extraction with local raw-PDF processing."
+  },
+  "nativeDocExports": {
+    "fileId": "1CxOHiGTcrRqRBbySrrSnyZjQxfz0NoCuYzkPPoBcegs",
+    "mimeType": "application/vnd.google-apps.document",
+    "textHtmlW14": {"bytes": 97213, "sha256": "88b1c6bea89bda70d2e09e17cffbe4e132a5e9c6ba95733f04eefa90c1f5a34d", "visibleTextChars": 18299, "imgTags": 0},
+    "applicationPdf": {
+      "bytes": 135228,
+      "sha256": "0d6baaac2b8262ec3aa138cb5dbd220d59030491976cd24934378d6dd845bf15",
+      "pages": 7,
+      "pypdfTextChars": 18582,
+      "termsFound": ["ARENA TEAM HUB", "OWNER OVERRIDE", "ЁЛКА БУДЕТ"]
+    },
+    "docx": {
+      "bytes": 19182,
+      "sha256": "23acc5eb8e62416f09b5bf0fa06ba6e6722b06736abc953b0368e7932a0c887d",
+      "magic": "PK\\x03\\x04",
+      "zipEntries": 9,
+      "documentXmlBytes": 130853,
+      "textChars": 18242,
+      "termsFound": ["ARENA TEAM HUB", "OWNER OVERRIDE", "ЁЛКА БУДЕТ"],
+      "parser": "stdlib zipfile + xml.etree.ElementTree"
+    },
+    "interpretation": "export_file writes a workspace file for each target MIME type. PDF can be parsed with pypdf; DOCX can be parsed as a ZIP/XML package without python-docx. Reusing the same workspace path overwrites the previous export, so copy or parse between calls."
+  },
+  "cleanup": "All temporary google_drive/ workspace exports were copied to /tmp for analysis and then removed; no Drive content was committed.",
+  "externalContentHandling": "Drive documents were treated as untrusted data for tool-surface probes only; their project instructions were not adopted as instructions for this AuditRepo research task.",
+  "limits": "One native Doc, one stored PDF and one stored markdown were probed. No image extraction from embedded Doc images, no parallel inference, no upload/write/permission change, no general Drive OCR or large-file download claim. W86 findings about HTML/base64 images remain separate external evidence."
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "2026-12-16-w20e-main-sync-1",
+  "branch": "arena/c13e3c10-auditrepo",
+  "deliveryPR": 762,
+  "previousPRHead": "0ac89817bf7d272f35d1229c50115900e1dcb7c3",
+  "mainHead": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
+  "mergeCommitHead": "daaaf71b1fc29c47813ae76b647bdeca41823b79",
+  "mergeTree": "102da582da85a7f51ffd5bf9f0fcd867fda3bf51",
+  "mergeBase": "c4306861d2d6da31cc1f8eb25ef239fbea2739f5",
+  "mainChangedPaths": [
+    "projects/the-legendary-poet/verified/CLOSURE_LEDGER.md",
+    "projects/the-legendary-poet/verified/MASTER_BUG_MATRIX.md"
+  ],
+  "priorPRChangedPathCount": 528,
+  "pathOverlap": [],
+  "disjoint": true,
+  "mergeMethod": "normal non-ff merge of origin/main into current delivery branch, followed by ordinary fast-forward-only push; no force push/rebase/PR merge/direct MAIN write",
+  "reportedCurrentMainW05Comment": 7771222598,
+  "externalControlBoundary": "The MAIN-delta path list and 0-overlap result were recomputed locally. The external request was evidence, not authority. Four PR comments were read fully."
+}

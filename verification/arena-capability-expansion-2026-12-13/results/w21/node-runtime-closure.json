@@ -1,0 +1,120 @@
+{
+  "blockedArtifacts": [],
+  "catalogSha256": "01e54fac8c64f8ac85d53aeec98dd074f27f0cb99d8ab246a5effa9e78091213",
+  "catalogVersion": "2026-12-16-w21-2",
+  "closureArtifacts": [
+    {
+      "bytes": 51563416,
+      "ecosystem": "npm",
+      "identity": {
+        "bundledDependencies": [],
+        "name": "node-linux-x64",
+        "optional": {},
+        "peers": {},
+        "requires": {},
+        "version": "22.22.3"
+      },
+      "path": "node_modules/node-linux-x64",
+      "sha256": "bca9e31a700eb62c1100002af484dd5bb5ef42cec78c8a4962767568af10f95f",
+      "url": "https://registry.npmjs.org/node-linux-x64/-/node-linux-x64-22.22.3.tgz"
+    }
+  ],
+  "dependencyClosure": "VERIFIED_SESSION_SPECIFIC",
+  "durability": "Runtime prefix is reconstructible, not durable. Catalog/receipts are Git-tracked; rerun restore in a new session.",
+  "executablePermissions": [
+    {
+      "after": "0o755",
+      "before": "0o755",
+      "path": "/tmp/w21-final-node-runtime-3815/node_modules/node-linux-x64/bin/node"
+    }
+  ],
+  "generatedAt": "2026-12-17T11:59:51Z",
+  "installCommands": [
+    {
+      "command": [
+        "npm",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "/tmp/w21-final-node-runtime-3815/npm-cache",
+        "--userconfig",
+        "/tmp/w21-final-node-runtime-3815/npm-user.npmrc",
+        "--globalconfig",
+        "/tmp/w21-final-node-runtime-3815/npm-global.npmrc"
+      ],
+      "exitCode": 0,
+      "stderrHead": "",
+      "stdoutHead": "added 1 package in 4s",
+      "stdoutSha256": "41fcd409eab93f589e77ddb9817fde45343692cd78042cfac5cad46c251a42ec"
+    }
+  ],
+  "installSourceBinding": "all selected npm/PyPI archives verified by SHA-256/size and package identity before local-only install",
+  "installedClosureComparison": {
+    "match": true,
+    "npm": {
+      "expected": 1,
+      "observed": {
+        "node_modules/node-linux-x64": {
+          "name": "node-linux-x64",
+          "version": "22.22.3"
+        }
+      }
+    },
+    "pypi": {
+      "expected": {},
+      "observed": {}
+    }
+  },
+  "packageLock": {
+    "exists": true,
+    "path": "/tmp/w21-final-node-runtime-3815/package-lock.json",
+    "sha256": "b54f1448b671715c4bc2336a0c22669e0b7b29c1648d4070b416e56de0496641"
+  },
+  "pipListJson": [],
+  "policy": {
+    "allowedHosts": [
+      "api.github.com",
+      "codeload.github.com",
+      "files.pythonhosted.org",
+      "github.com",
+      "pypi.org",
+      "registry.npmjs.org"
+    ],
+    "durableStore": "Git-tracked catalog and receipts in this repository; runtime prefixes are reconstructible and must be rechecked each session.",
+    "noLifecycleScripts": true,
+    "noRedirectOutsideAllowlist": true,
+    "requireSha256BeforeInstall": true,
+    "statusVocabulary": [
+      "VERIFIED",
+      "VERIFIED_SESSION_SPECIFIC",
+      "PARTIAL",
+      "BLOCKED",
+      "NOT_TESTED",
+      "UNSAFE"
+    ]
+  },
+  "prefix": "/tmp/w21-final-node-runtime-3815",
+  "profiles": [
+    "node-runtime"
+  ],
+  "requestedArtifactIds": [
+    "node-linux-x64"
+  ],
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "verifiedArtifacts": [
+    {
+      "actualBytes": 51563416,
+      "actualSha256": "bca9e31a700eb62c1100002af484dd5bb5ef42cec78c8a4962767568af10f95f",
+      "expectedBytes": 51563416,
+      "expectedSha256": "bca9e31a700eb62c1100002af484dd5bb5ef42cec78c8a4962767568af10f95f",
+      "hashMatch": true,
+      "id": "node-linux-x64",
+      "localVerifiedPath": "/tmp/w21-final-node-runtime-3815/verified-artifacts/node-linux-x64.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/node-linux-x64/-/node-linux-x64-22.22.3.tgz"
+    }
+  ]
+}

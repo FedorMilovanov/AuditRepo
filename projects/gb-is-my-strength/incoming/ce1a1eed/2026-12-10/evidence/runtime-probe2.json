@@ -1,0 +1,126 @@
+{
+  "maps": [
+    {
+      "route": "avraam",
+      "beforeDismiss": {
+        "declutterCount": "0",
+        "declutterTotal": "25",
+        "hiddenAttr": 0,
+        "mirrored": 0,
+        "placeGroups": 22,
+        "placeLabels": 25,
+        "theme": "dark",
+        "zoomBucket": "overview",
+        "introVisible": true
+      },
+      "dismissed": true,
+      "afterDismiss": {
+        "declutterCount": "0",
+        "declutterTotal": "78",
+        "hiddenAttr": 0,
+        "mirrored": 0,
+        "placeGroups": 22,
+        "placeLabels": 25,
+        "theme": "dark",
+        "zoomBucket": "overview",
+        "introVisible": false
+      },
+      "shot": "map-avraam-live.jpg"
+    },
+    {
+      "route": "ishod",
+      "beforeDismiss": {
+        "declutterCount": "0",
+        "declutterTotal": "19",
+        "hiddenAttr": 0,
+        "mirrored": 3,
+        "placeGroups": 11,
+        "placeLabels": 16,
+        "theme": "dark",
+        "zoomBucket": "region",
+        "introVisible": true
+      },
+      "dismissed": true,
+      "afterDismiss": {
+        "declutterCount": "34",
+        "declutterTotal": "83",
+        "hiddenAttr": 34,
+        "mirrored": 3,
+        "placeGroups": 11,
+        "placeLabels": 16,
+        "theme": "dark",
+        "zoomBucket": "region",
+        "introVisible": false
+      },
+      "shot": "map-ishod-live.jpg"
+    },
+    {
+      "route": "melachim",
+      "error": "TimeoutError: Waiting for selector `.me-map` failed"
+    },
+    {
+      "route": "shoftim",
+      "error": "TimeoutError: Waiting for selector `.me-map` failed"
+    },
+    {
+      "route": "early-church",
+      "error": "TimeoutError: Waiting for selector `.me-map` failed"
+    },
+    {
+      "route": "maccabim",
+      "error": "TimeoutError: Waiting for selector `.me-map` failed"
+    },
+    {
+      "route": "shvatim",
+      "error": "TimeoutError: Waiting for selector `.me-map` failed"
+    }
+  ],
+  "pages": [
+    {
+      "path": "/rodosloviye/",
+      "info": {
+        "title": "Родословие от Адама до Христа | Господь Бог — Сила Моя",
+        "h1": [
+          "От Адама до Христа"
+        ],
+        "reactFlowNodes": 154,
+        "reactFlowNodeTexts": [
+          "АдамОткрыть ветвь",
+          "ЕваОткрыть ветвь",
+          "КаинОткрыть ветвь",
+          "АвельОткрыть ветвь",
+          "СифОткрыть ветвь",
+          "ЕносОткрыть ветвь"
+        ],
+        "meMap": false,
+        "bodyHead": "Перейти к содержанию Главная Родословие БИБЛЕЙСКИЙ АТЛАС РОДОСЛОВИЙ От Адама до Христа Исследуйте людей, поколения и мессианскую линию Библии как единую карту: от общего обзора — к конкретному человеку, семье и основанию каждой связи. Исследовать атлас Как читать связи Открыть приложение МАСШТАБ Обзор → ключевые узлы → все детали СРАВНЕНИЕ Матфей и Лука — отдельные текстовые последовательности ДОК"
+      }
+    },
+    {
+      "path": "/karty/yeshua/",
+      "info": {
+        "title": "Жизнь Иисуса Христа — временно на визуальном аудите | Господь Бог — Сила Моя",
+        "h1": [
+          "Жизнь Иисуса Христа"
+        ],
+        "reactFlowNodes": 0,
+        "reactFlowNodeTexts": [],
+        "meMap": false,
+        "bodyHead": "ВИЗУАЛЬНЫЙ АУДИТ КАРТ Жизнь Иисуса Христа Эта карта временно не показывается на витрине. Мы не выдаём недоведённые интерактивные материалы за готовые: перед возвратом нужны ручная доводка масштаба, наложения подписей, мобильного вида и общего визуального качества. Статус витрины управляется метаданными самой карты. Маршрут возвращается в раздел только после технических проверок и обязательного own"
+      }
+    },
+    {
+      "path": "/map/",
+      "info": {
+        "title": "Атлас исследований | Господь Бог — Сила Моя",
+        "h1": [
+          "Атлас исследований"
+        ],
+        "reactFlowNodes": 0,
+        "reactFlowNodeTexts": [],
+        "meMap": false,
+        "bodyHead": "Перейти к атласу ✦ ГОСПОДЬ БОГ — СИЛА МОЯ Атлас исследований Найти материал в Атласе Карта Список Сбросить НАВИГАЦИЯ Темы и связи ТЕМЫ Все материалы 61 Джон Гилл 6 Нагорная проповедь 5 Биографии служителей 1 Баптисты России 10 Трудные тексты 7 Библейские карты 2 Практическое служение 10 Отдельные исследования 20 ТИПЫ СВЯЗЕЙ Порядок серии 46 Внутри темы 9 Раздел и материал 10 Мост между темами 20 ◎"
+      }
+    }
+  ]
+}

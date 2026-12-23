@@ -1,0 +1,23 @@
+[
+  {
+    "name": "button",
+    "dx": -150,
+    "dy": 0,
+    "delay": 20,
+    "point": {
+      "x": 362,
+      "y": 29
+    },
+    "target": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M4 7h10M18 7h2M4 17h2M10 17h10\"></path><circle cx=\"",
+    "preview": {
+      "peek": null
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "y": 0,
+      "overlay": false,
+      "peek": false
+    },
+    "errors": []
+  }
+]

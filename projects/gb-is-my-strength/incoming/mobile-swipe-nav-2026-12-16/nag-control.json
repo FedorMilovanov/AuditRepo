@@ -1,0 +1,15 @@
+{
+  "before": {
+    "text": "Часть III: Кому это сказано?\n→",
+    "href": "http://127.0.0.1:8765/nagornaya/chast-3/",
+    "rel": null
+  },
+  "after": {
+    "path": "/nagornaya/chast-3/",
+    "h1": "Кому это сказано?"
+  },
+  "docs": [
+    "http://127.0.0.1:8765/nagornaya/chast-2/",
+    "http://127.0.0.1:8765/nagornaya/chast-3/"
+  ]
+}

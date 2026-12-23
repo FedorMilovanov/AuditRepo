@@ -1,0 +1,110 @@
+{
+  "calls": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/user/AuditRepo/tools/arena-runtime-manager/document_stack_test.py",
+        "--prefix",
+        "/tmp/arena-w11-runtime",
+        "--work",
+        "/tmp/arena-w11-runtime-smoke/documents",
+        "--out",
+        "verification/arena-capability-expansion-2026-12-13/results/document-stack.json"
+      ],
+      "exitCode": 0,
+      "name": "documents",
+      "stderrHead": "",
+      "stdoutHead": "{\n  \"ok\": true,\n  \"out\": \"verification/arena-capability-expansion-2026-12-13/results/document-stack.json\",\n  \"status\": \"VERIFIED_SESSION_SPECIFIC\",\n  \"summary\": {\n    \"VERIFIED_SESSION_SPECIFIC\": 7\n  },\n  \"sha256\": \"53eacb7ea3607f41fd99211704cc385b2fcc7defbed5edd429df0e65db402364\"\n}",
+      "stdoutSha256": "d8d4c901435c5354ffbcfd8020d4c4d661e9c2bccd43d7d84e80fd4b2d28ed18"
+    },
+    {
+      "command": [
+        "node",
+        "/home/user/AuditRepo/tools/arena-runtime-manager/node_stack_test.cjs",
+        "--prefix",
+        "/tmp/arena-w11-runtime",
+        "--work",
+        "/tmp/arena-w11-runtime-smoke/node",
+        "--ocr-image",
+        "/tmp/arena-w11-runtime-smoke/documents/ocr-input.png",
+        "--out",
+        "verification/arena-capability-expansion-2026-12-13/results/node-stack.json"
+      ],
+      "exitCode": 0,
+      "name": "node",
+      "stderrHead": "",
+      "stdoutHead": "{\n  \"ok\": true,\n  \"out\": \"/home/user/AuditRepo/verification/arena-capability-expansion-2026-12-13/results/node-stack.json\",\n  \"status\": \"VERIFIED_SESSION_SPECIFIC\",\n  \"summary\": {\n    \"VERIFIED_SESSION_SPECIFIC\": 5\n  },\n  \"sha256\": \"f645dcd8109ff49de3ab4c82ebe2794499cc7bec5fe8ed7fad37332f2ef99e1a\"\n}",
+      "stdoutSha256": "34093e78af6e6628dd5b9c62a44903292e5466c2637f70ad60c60a2ed291020b"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/user/AuditRepo/tools/arena-runtime-manager/media_stack_test.py",
+        "--prefix",
+        "/tmp/arena-w11-runtime",
+        "--work",
+        "/tmp/arena-w11-runtime-smoke/media",
+        "--tts-wav",
+        "/tmp/arena-w11-runtime-smoke/node/tts.wav",
+        "--out",
+        "verification/arena-capability-expansion-2026-12-13/results/media-stack.json"
+      ],
+      "exitCode": 0,
+      "name": "media",
+      "stderrHead": "",
+      "stdoutHead": "{\n  \"ok\": true,\n  \"out\": \"verification/arena-capability-expansion-2026-12-13/results/media-stack.json\",\n  \"status\": \"VERIFIED_SESSION_SPECIFIC\",\n  \"summary\": {\n    \"VERIFIED_SESSION_SPECIFIC\": 40\n  },\n  \"sha256\": \"d1c3cc3e449fab844bab5a04a30b533b5a38f539e085c1e79b9457475a950242\"\n}",
+      "stdoutSha256": "521a2ca58b9b53134b65d3a1f2046a0a989bbbf14aabfc18531e7ebb9e2a3e7f"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/user/AuditRepo/tools/arena-runtime-manager/native_build_test.py",
+        "--prefix",
+        "/tmp/arena-w11-runtime",
+        "--work",
+        "/tmp/arena-w11-runtime-smoke/native",
+        "--out",
+        "verification/arena-capability-expansion-2026-12-13/results/native-build.json"
+      ],
+      "exitCode": 0,
+      "name": "native",
+      "stderrHead": "",
+      "stdoutHead": "{\n  \"ok\": true,\n  \"out\": \"verification/arena-capability-expansion-2026-12-13/results/native-build.json\",\n  \"status\": {\n    \"C\": \"VERIFIED_SESSION_SPECIFIC\",\n    \"C++\": \"VERIFIED_SESSION_SPECIFIC\",\n    \"Python-C-extension\": \"BLOCKED\",\n    \"Node-API-addon\": \"VERIFIED_SESSION_SPECIFIC\",\n    \"WASM\": \"VERIFIED_SESSION_SPECIFIC\",\n    \"Rust\": \"NOT_TESTED\",\n    \"Go\": \"NOT_TESTED\"\n  },\n  \"sha256\": \"8d9b850304106fed326047460b381228857aeb7127ce8f2ac6cc936129a8c12d\"\n}",
+      "stdoutSha256": "1850267eb08153582e07e58f05c1172c0edf296bf1575097c9bc36f50a50bfd6"
+    },
+    {
+      "command": [
+        "node",
+        "/home/user/AuditRepo/tools/arena-runtime-manager/browser_capability_test.cjs",
+        "--config",
+        "/home/user/AuditRepo/verification/arena-capability-expansion-2026-12-13/browser-config.json",
+        "--work",
+        "/tmp/arena-w11-runtime-smoke/browsers",
+        "--out",
+        "verification/arena-capability-expansion-2026-12-13/results/browser-capability.json",
+        "--results",
+        "verification/arena-capability-expansion-2026-12-13/results"
+      ],
+      "exitCode": 0,
+      "name": "browsers",
+      "stderrHead": "",
+      "stdoutHead": "{\n  \"ok\": true,\n  \"out\": \"/home/user/AuditRepo/verification/arena-capability-expansion-2026-12-13/results/browser-capability.json\",\n  \"status\": \"PARTIAL\",\n  \"summary\": {\n    \"VERIFIED_SESSION_SPECIFIC\": 2,\n    \"BLOCKED\": 1\n  },\n  \"engines\": [\n    {\n      \"name\": \"chromium\",\n      \"status\": \"VERIFIED_SESSION_SPECIFIC\",\n      \"browserVersion\": \"153.0.8010.0\"\n    },\n    {\n      \"name\": \"webkit\",\n      \"status\": \"VERIFIED_SESSION_SPECIFIC\",\n      \"browserVersion\": \"27.2\"\n    },\n    {\n      \"name\": \"firefox\",\n      \"status\": \"BLOCKED\"\n    }\n  ]\n}",
+      "stdoutSha256": "678e1be8fcfc83d3a384ea5d37cf739a768cb70c95c57af921bd4b067512c321"
+    }
+  ],
+  "generatedAt": "2026-12-13T22:02:57Z",
+  "limits": "Aggregate status reflects the strictest per-operation receipt; a zero exit code alone is not a generic PASS.",
+  "prefix": "/tmp/arena-w11-runtime",
+  "receiptStatuses": {
+    "browser-capability.json": "PARTIAL",
+    "browser-chromium.json": "VERIFIED_SESSION_SPECIFIC",
+    "browser-firefox.json": "BLOCKED",
+    "browser-webkit.json": "VERIFIED_SESSION_SPECIFIC",
+    "document-stack.json": "VERIFIED_SESSION_SPECIFIC",
+    "media-stack.json": "VERIFIED_SESSION_SPECIFIC",
+    "native-build.json": "PARTIAL",
+    "node-stack.json": "VERIFIED_SESSION_SPECIFIC"
+  },
+  "status": "PARTIAL",
+  "work": "/tmp/arena-w11-runtime-smoke"
+}

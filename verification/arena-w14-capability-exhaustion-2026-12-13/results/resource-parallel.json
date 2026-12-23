@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "2026-12-13-w14-resource-parallel-1",
+  "agent": "Линза-13",
+  "host": {
+    "logicalCpus": 2,
+    "physicalCpus": 1,
+    "totalMemoryMiB": 3939.9,
+    "availableMemoryMiB": 3529.7,
+    "workspaceDiskTotalGiB": 20.3,
+    "workspaceDiskFreeGiB": 14.4
+  },
+  "tesseractParallel": [
+    {
+      "workers": 1,
+      "tasks": 12,
+      "wallSeconds": 1.997,
+      "cpuUserSeconds": 1.727,
+      "cpuSystemSeconds": 0.261,
+      "maxChildRssMiB": 38.4,
+      "outputHits": 12,
+      "expectedHits": 12,
+      "speedupVsSequential": 1.0,
+      "cpuSecondsPerWallSecond": 0.995
+    },
+    {
+      "workers": 2,
+      "tasks": 12,
+      "wallSeconds": 1.122,
+      "cpuUserSeconds": 1.792,
+      "cpuSystemSeconds": 0.281,
+      "maxChildRssMiB": 76.1,
+      "outputHits": 12,
+      "expectedHits": 12,
+      "speedupVsSequential": 1.78,
+      "cpuSecondsPerWallSecond": 1.848
+    },
+    {
+      "workers": 4,
+      "tasks": 12,
+      "wallSeconds": 1.064,
+      "cpuUserSeconds": 1.764,
+      "cpuSystemSeconds": 0.251,
+      "maxChildRssMiB": 151.4,
+      "outputHits": 12,
+      "expectedHits": 12,
+      "speedupVsSequential": 1.877,
+      "cpuSecondsPerWallSecond": 1.894
+    }
+  ],
+  "compression": {
+    "originalBytes": 846000,
+    "zstandard": {
+      "level": 3,
+      "bytes": 300835,
+      "ratio": 0.3556,
+      "compressSeconds": 0.005,
+      "decompressSeconds": 0.001,
+      "roundTripOk": true
+    },
+    "brotli": {
+      "quality": 5,
+      "bytes": 317017,
+      "ratio": 0.3747,
+      "compressSeconds": 0.027,
+      "decompressSeconds": 0.003,
+      "roundTripOk": true
+    }
+  },
+  "cleanPrefixSizes": {
+    "wheels": {
+      "bytes": 305498434,
+      "mib": 291.3
+    },
+    "tarballs": {
+      "bytes": 165954441,
+      "mib": 158.3
+    },
+    "py": {
+      "bytes": 990966644,
+      "mib": 945.1
+    },
+    "npm": {
+      "bytes": 190561052,
+      "mib": 181.7
+    },
+    "npm7": {
+      "bytes": 96162994,
+      "mib": 91.7
+    },
+    "fixtures": {
+      "bytes": 386096,
+      "mib": 0.4
+    },
+    "djvu-render": {
+      "bytes": 4243971,
+      "mib": 4.0
+    },
+    "results": {
+      "bytes": 58164,
+      "mib": 0.1
+    }
+  },
+  "limits": "Bounded synthetic pages and deterministic text payload; OS page-cache warm/cold not controlled, no drop_caches or privileged tuning, no sustained load test, /tmp artifacts are non-durable. Installing every wheel costs more than a task-specific prefix."
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "2026-12-15-w19-patch-verify-2",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "baseHead": "6cd0f33959c788c71beff19f9fd05d4ad2510ce0",
+  "patch": "verification/arena-w19-autonomous-turn-duration-2026-12-15/W19_CHANGES.patch",
+  "patchSha256": "8d5e1084297ea1a8e33bc358d380910188fc7236909455c1a0739dae7a00409a",
+  "patchBytes": 133521,
+  "changedFileCount": 30,
+  "comparableFileCount": 24,
+  "expectedIndexEntries": 5053,
+  "selfExcluded": [
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/W19_CHANGES.patch",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/manifest.json",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/check-summary.json",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/main-integration.json",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/patch-verify.json",
+    "verification/arena-w19-autonomous-turn-duration-2026-12-15/results/pr-intersections.json"
+  ],
+  "applyCheckReturnCode": 0,
+  "applyReturnCode": 0,
+  "mismatches": [],
+  "problems": []
+}

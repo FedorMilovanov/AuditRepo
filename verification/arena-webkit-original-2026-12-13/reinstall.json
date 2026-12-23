@@ -1,0 +1,49 @@
+{
+  "startedAtEpoch": 1797187123.784,
+  "finishedAtEpoch": 1797187138.478,
+  "installTimeSeconds": 14.694,
+  "cleanDir": "/home/user/arena-webkit-proof/clean",
+  "diskBytes": 784560929,
+  "diskHuman": "752M",
+  "uid": 1001,
+  "archives": {
+    "webkit-debian-12.zip": {
+      "bytes": 106290873,
+      "sha256": "b4bd04ad50de9b41b755e4c25112ac34e7d13a8a7d2fdb5e63fa913aa52c90ba"
+    },
+    "webkit-debian12-libs.tar.gz": {
+      "bytes": 198511693,
+      "sha256": "fe63a97e08cf59d1a135d4ae996109125fc94332d115f58fd7c91f1f50a234a4"
+    }
+  },
+  "versions": {
+    "playwright": "1.65.2",
+    "playwrightCore": "1.65.2",
+    "webkitRevision": 2388,
+    "browserVersion": "27.2",
+    "node": "v22.22.3",
+    "npm": "10.9.8"
+  },
+  "commands": [
+    "sha256sum --check",
+    "unzip -tqq",
+    "unzip -q -d clean/browsers/webkit-2388",
+    "touch INSTALLATION_COMPLETE",
+    "tar -xzf -C clean/libs",
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix clean/node --no-audit --no-fund playwright@1.65.2",
+    "NODE_PATH=clean/node/node_modules node acceptance.cjs"
+  ],
+  "sources": {
+    "browserZip": "official https://cdn.playwright.dev/builds/webkit/2388/webkit-debian-12.zip (materialized via temporary GH Actions + Contents API; archive retained outside Git)",
+    "runtimeBundle": "Debian 12 bookworm x86_64 libraries built by npx playwright@1.65.2 install-deps webkit + DT_NEEDED closure; retained outside Git",
+    "playwright": "registry.npmjs.org playwright@1.65.2"
+  },
+  "limits": [
+    "Headless WPE only; headed GTK/X11/Wayland display not established",
+    "Software Mesa llvmpipe via EGL_PLATFORM=surfaceless; no hardware GPU",
+    "libs and browser archives are session-local outside Git; /tmp may be cleared",
+    "Custom executablePath launcher bypasses Playwright host-requirement validation; ldd closure is verified independently in part 4",
+    "Official CDN and apt are blocked in Arena; reinstall uses retained pinned archives",
+    "No Chromium substitution, no fake symlinks, no ABI-incompatible libraries"
+  ]
+}

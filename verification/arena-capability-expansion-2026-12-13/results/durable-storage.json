@@ -1,0 +1,32 @@
+{
+  "claim": "Git-tracked catalog is recoverable from the GitHub API at an immutable commit; runtime binaries remain reconstructible from pinned sources.",
+  "commitSha": "b5c49dfecfdd86decc688e1e7ab44ac405c39626",
+  "curl": {
+    "command": [
+      "curl",
+      "-sS",
+      "-D",
+      "/tmp/arena-w11-durable-check/headers.txt",
+      "-o",
+      "/tmp/arena-w11-durable-check/remote-catalog.json",
+      "-H",
+      "Accept: application/vnd.github.raw",
+      "-w",
+      "http_code=%{http_code}\nssl_verify_result=%{ssl_verify_result}\nhttp_version=%{http_version}\n",
+      "https://api.github.com/repos/FedorMilovanov/AuditRepo/contents/tools/arena-runtime-manager/runtime-catalog.json?ref=b5c49dfecfdd86decc688e1e7ab44ac405c39626"
+    ],
+    "exitCode": 0,
+    "stderrHead": "",
+    "stdoutHead": "http_code=200\nssl_verify_result=0\nhttp_version=2",
+    "stdoutSha256": "0203f6e9abd56f792e1ba3e10e4b63ce97a993bc9f10933e9da321ef2d0f98b6"
+  },
+  "generatedAt": "2026-12-13T22:13:04Z",
+  "localCatalogSha256": "9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a",
+  "match": true,
+  "path": "tools/arena-runtime-manager/runtime-catalog.json",
+  "ref": "b5c49dfecfdd86decc688e1e7ab44ac405c39626",
+  "remoteCatalogSha256": "9d2bcf4144b5ba6f8f3cd07e713c02bc19ad9982c82d9b7e6f969c5342cde72a",
+  "remoteGitBlobSha": "7c081b09bdaacb37723c9daa91f2689f3e1df43b",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "url": "https://api.github.com/repos/FedorMilovanov/AuditRepo/contents/tools/arena-runtime-manager/runtime-catalog.json?ref=b5c49dfecfdd86decc688e1e7ab44ac405c39626"
+}

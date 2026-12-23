@@ -1,0 +1,108 @@
+{
+  "name": "chromium",
+  "engine": "chromium",
+  "startedAt": "2026-12-13T22:02:55.793Z",
+  "checks": [
+    {
+      "name": "title-and-dom",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "title": "Arena W11+ browser matrix",
+      "text": "Arena browser matrix ready"
+    },
+    {
+      "name": "button-click",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "clicked": "clicked"
+    },
+    {
+      "name": "input-fill",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "inputValue": "runtime-42"
+    },
+    {
+      "name": "user-agent",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.0 Safari/537.36",
+      "expectedSubstring": "Chrome/153"
+    },
+    {
+      "name": "canvas-2d-png",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "dataUrlChars": 206
+    },
+    {
+      "name": "inline-svg-layout",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "box": {
+        "x": 304.28125,
+        "y": 91.4375,
+        "width": 40,
+        "height": 40
+      }
+    },
+    {
+      "name": "css-computed-style",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "color": "rgb(192, 57, 43)"
+    },
+    {
+      "name": "screenshot-png",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "output": {
+        "path": "/tmp/arena-w11-runtime-smoke/browsers/chromium-screenshot.png",
+        "bytes": 12825,
+        "sha256": "cc0826a4362aca59455eda6e2c466d2b37a4dc41831ec1a9caf3e29974bfedb6"
+      },
+      "dimensions": {
+        "width": 800,
+        "height": 600
+      }
+    },
+    {
+      "name": "browser-version",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "version": "153.0.8010.0",
+      "expectedVersion": "153.0.8010.0"
+    },
+    {
+      "name": "no-external-requests",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "externalRequests": []
+    }
+  ],
+  "externalRequests": [],
+  "browserVersion": "153.0.8010.0",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.0 Safari/537.36",
+  "summary": {
+    "total": 10,
+    "verified": 10,
+    "blocked": 0
+  },
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "launch": {
+    "executablePath": "/tmp/arena-w11-runtime-smoke/browsers/chromium-tmp/chromium",
+    "executableSha256": "53a15d6c3a3d27dfb54c4ba60278b1683136f70cf1e67e989da7dfbd3d451ef0",
+    "args": [
+      "--no-sandbox",
+      "--disable-dev-shm-usage"
+    ],
+    "unsafeArgsExcluded": [
+      "--disable-web-security",
+      "--allow-running-insecure-content",
+      "--disable-site-isolation-trials"
+    ],
+    "nssLibs": {
+      "archive": "/tmp/arena-w11-browser-runtime/node_modules/@sparticuz/chromium/bin/al2023.tar.br",
+      "archiveSha256": "a166168dd3e3e9d8743689fff543c5cadb3025c1816c6a154c90dc68a59edd0a",
+      "extractedLibDir": "/tmp/arena-w11-runtime-smoke/browsers/chromium-libs/lib",
+      "libnspr4Sha256": "604496a3e00be99388f39405932d441fb72a6150a9c5ed60405b42aa1d8f4890"
+    },
+    "ldLibraryPath": "/tmp/arena-w11-runtime-smoke/browsers/chromium-libs/lib",
+    "playwrightVersion": "1.64.1",
+    "packageVersion": "153.0.0"
+  },
+  "limits": [
+    "Headless Chromium 153 from an npm tarball; no real device, GPU, headful or Safari coverage.",
+    "Safe launch args only; the package’s full args list was not copied because it contains --disable-web-security."
+  ]
+}

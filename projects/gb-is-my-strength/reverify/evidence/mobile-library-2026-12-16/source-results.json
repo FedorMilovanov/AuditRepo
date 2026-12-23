@@ -1,0 +1,54 @@
+[
+  {
+    "name": "same-390",
+    "href": "/articles/dzhon-gill-chast-1-chelovek/#main-content:~:text=%D0%94%D0%B6%D0%BE%D0%BD%20%D0%93%D0%B8%D0%BB%D0%BB",
+    "before": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "hash": "",
+      "overlay": true,
+      "y": 0
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "hash": "#main-content",
+      "overlay": true,
+      "aria": "false",
+      "scrollLock": "1",
+      "y": 0
+    }
+  },
+  {
+    "name": "same-320",
+    "href": "/articles/dzhon-gill-chast-1-chelovek/#main-content:~:text=%D0%94%D0%B6%D0%BE%D0%BD%20%D0%93%D0%B8%D0%BB%D0%BB",
+    "before": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "hash": "",
+      "overlay": true,
+      "y": 0
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "hash": "#main-content",
+      "overlay": true,
+      "aria": "false",
+      "scrollLock": "1",
+      "y": 0
+    }
+  },
+  {
+    "name": "other-390",
+    "href": "/articles/dzhon-gill-chast-1-chelovek/#main-content:~:text=%D0%94%D0%B6%D0%BE%D0%BD%20%D0%93%D0%B8%D0%BB%D0%BB",
+    "before": {
+      "path": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "hash": "",
+      "overlay": true,
+      "y": 0
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-1-chelovek/",
+      "hash": "#main-content",
+      "scrollLock": null,
+      "y": 0
+    }
+  }
+]
