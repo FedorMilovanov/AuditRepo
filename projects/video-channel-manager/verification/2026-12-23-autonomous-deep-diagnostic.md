@@ -98,7 +98,7 @@ Current MAIN contains three cron-driven Telegram publisher lanes: QUIZ S05 (lega
 
 The examined VK, Instagram, Shorts, Milovi Telegram and Svodka publisher workflows are `workflow_dispatch`-only, not cron-driven. Their manual/one-off status may be intentional, but automatic schedule coverage for those platforms is not established by this audit. Publisher concurrency groups use `cancel-in-progress: false` and `queue: max`; the read-only backlog monitor may cancel older runs safely.
 
-## 9. Remaining scope / next checks
+## 10. Remaining scope / next checks
 
 This checkpoint does **not** certify YouTube, VK, Instagram, every quote lane, public presentation/readback, or all provider adapters. Continue with the existing MASTER rows for outcome reconciliation, V6/V9 quote admission, executor/CI coupling and editorial acceptance. Keep `VCM-SCHEDULE-DELIVERY` active until Charnock V4 configuration is verified and the next due slot has a valid outcome. Reconcile this evidence against current MAIN again before any Product change.
 
