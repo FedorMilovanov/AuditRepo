@@ -1,0 +1,73 @@
+{
+  "tool": "ce-verify",
+  "dist": "/tmp/gb-cand/dist",
+  "startedAt": "2026-12-23T15:44:46.699Z",
+  "floors": {
+    "minTextPx": 12,
+    "minCardPx": 36
+  },
+  "checks": {
+    "CE-R1": {
+      "zoomAttr": "0.625",
+      "mode": "desktop",
+      "minLeafH": 38.75,
+      "leafCount": 19,
+      "minClusterH": 2.083251953125,
+      "minTextH": 8.0078125,
+      "textCount": 110,
+      "zoomBtns": []
+    },
+    "CE-R2": {
+      "entry": {
+        "mode": "landscape",
+        "zoom": "1.080"
+      },
+      "clicked": null,
+      "zoom": "1.080",
+      "mode": "landscape",
+      "cardCount": 0,
+      "minCardH": null,
+      "scopeText": null
+    },
+    "CE-R4": {
+      "clicked": "12 колен Израиля12",
+      "sonCount": 12,
+      "cardW": 146,
+      "cardH": 64.3,
+      "minNameFontPx": 10,
+      "minNameRenderH": 11.015625
+    },
+    "CE-A1": {
+      "before": {
+        "role": "combobox",
+        "autocomplete": "list",
+        "expanded": "false",
+        "controls": null,
+        "activedescendant": null
+      },
+      "open": {
+        "expanded": "true",
+        "controls": "g09-spatial-search-results",
+        "listboxId": "g09-spatial-search-results",
+        "listboxRole": "listbox",
+        "optionCount": 1,
+        "optionRoles": [
+          "option"
+        ],
+        "optionIds": [
+          "g09-search-opt-abram"
+        ],
+        "activedescendant": null,
+        "selected": 0
+      },
+      "afterArrows": {
+        "activedescendant": "g09-search-opt-abram",
+        "selected": [
+          "g09-search-opt-abram"
+        ]
+      }
+    }
+  },
+  "browserVersion": "27.2",
+  "finishedAt": "2026-12-23T15:45:00.128Z"
+}
