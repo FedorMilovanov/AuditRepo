@@ -1,0 +1,616 @@
+{
+ "generatedAt": "2026-12-23T17:54:49.842Z",
+ "purpose": "W28 owner quotes + F5c focus-glow truth + small screens",
+ "engines": [
+  {
+   "engine": "chromium",
+   "f5cFocusTruth": [
+    {
+     "theme": "light",
+     "seen": {
+      "gterm": {
+       "which": "gterm",
+       "text": "D.D.",
+       "outline": "none 3px rgb(95, 35, 35)",
+       "boxShadow": "none",
+       "backgroundColor": "color(srgb 0.478431 0.180392 0.180392 / 0.09)",
+       "color": "rgb(95, 35, 35)",
+       "opacity": "1",
+       "borderBottomColor": "rgb(95, 35, 35)",
+       "visibility": "visible",
+       "rect": {
+        "x": 639.2,
+        "y": 1271.1,
+        "w": 74.8,
+        "h": 54
+       }
+      },
+      "anchor": {
+       "which": "anchor",
+       "text": "Скопировать ссылку на раздел",
+       "outline": "none 3px rgb(95, 35, 35)",
+       "boxShadow": "color(srgb 0.478431 0.180392 0.180392 / 0.2) 0px 0px 0px 3px",
+       "backgroundColor": "color(srgb 0.478431 0.180392 0.180392 / 0.06)",
+       "color": "rgb(95, 35, 35)",
+       "opacity": "0",
+       "borderBottomColor": "rgb(95, 35, 35)",
+       "visibility": "visible",
+       "rect": {
+        "x": 729.6,
+        "y": 1197.3,
+        "w": 28,
+        "h": 28
+       }
+      }
+     }
+    },
+    {
+     "theme": "dark",
+     "seen": {
+      "gterm": {
+       "which": "gterm",
+       "text": "D.D.",
+       "outline": "none 3px rgb(232, 184, 120)",
+       "boxShadow": "none",
+       "backgroundColor": "color(srgb 0.909804 0.721569 0.470588 / 0.12)",
+       "color": "rgb(232, 184, 120)",
+       "opacity": "1",
+       "borderBottomColor": "rgb(232, 184, 120)",
+       "visibility": "visible",
+       "rect": {
+        "x": 639.2,
+        "y": 1267.1,
+        "w": 74.8,
+        "h": 54
+       }
+      },
+      "anchor": {
+       "which": "anchor",
+       "text": "Скопировать ссылку на раздел",
+       "outline": "none 3px rgb(232, 184, 120)",
+       "boxShadow": "color(srgb 0.831373 0.647059 0.454902 / 0.2) 0px 0px 0px 3px",
+       "backgroundColor": "color(srgb 0.909804 0.721569 0.470588 / 0.1)",
+       "color": "rgb(232, 184, 120)",
+       "opacity": "0",
+       "borderBottomColor": "rgb(232, 184, 120)",
+       "visibility": "visible",
+       "rect": {
+        "x": 729.6,
+        "y": 1197.3,
+        "w": 28,
+        "h": 28
+       }
+      }
+     }
+    }
+   ],
+   "inlineQuizGeometry": [
+    {
+     "vp": "d1366x768",
+     "position": {
+      "phDocY": 23564,
+      "articleDocTop": 972,
+      "articleDocBottom": 30474,
+      "docHeight": 31550,
+      "distanceFromArticleEnd": 6850,
+      "phIsLastBlockInArticle": true,
+      "launchText": "Начать проверку"
+     },
+     "afterOpen": {
+      "launchHidden": true,
+      "panelCls": "gb-quiz-host",
+      "panelRect": {
+       "y": 298.8,
+       "bottom": 696.4,
+       "h": 397.6
+      },
+      "phRect": {
+       "y": 298.8,
+       "bottom": 696.4
+      },
+      "viewportH": 768,
+      "opensDownward": true,
+      "opensUpward": false,
+      "fullyInView": true,
+      "belowFold": false,
+      "firstQuestion": "Начать проверкуВопрос 1 из 10Кто первым засвидетельствовал воскресение Иисуса по"
+     },
+     "clicked": true
+    },
+    {
+     "vp": "d1366x500",
+     "position": {
+      "phDocY": 23564,
+      "articleDocTop": 972,
+      "articleDocBottom": 30474,
+      "docHeight": 31550,
+      "distanceFromArticleEnd": 6850,
+      "phIsLastBlockInArticle": true,
+      "launchText": "Начать проверку"
+     },
+     "afterOpen": {
+      "launchHidden": true,
+      "panelCls": "gb-quiz-host",
+      "panelRect": {
+       "y": 71.8,
+       "bottom": 469.4,
+       "h": 397.6
+      },
+      "phRect": {
+       "y": 71.8,
+       "bottom": 469.4
+      },
+      "viewportH": 500,
+      "opensDownward": true,
+      "opensUpward": false,
+      "fullyInView": true,
+      "belowFold": false,
+      "firstQuestion": "Начать проверкуВопрос 1 из 10Кто первым засвидетельствовал воскресение Иисуса по"
+     },
+     "clicked": true
+    },
+    {
+     "vp": "m390x600",
+     "position": {
+      "phDocY": 31283,
+      "articleDocTop": 919,
+      "articleDocBottom": 39032,
+      "docHeight": 40135,
+      "distanceFromArticleEnd": 7689,
+      "phIsLastBlockInArticle": true,
+      "launchText": "Начать проверку"
+     },
+     "afterOpen": {
+      "launchHidden": false,
+      "panelCls": "gb-quiz-host",
+      "panelRect": {
+       "y": 305.8,
+       "bottom": 365.8,
+       "h": 60
+      },
+      "phRect": {
+       "y": 305.8,
+       "bottom": 365.8
+      },
+      "viewportH": 600,
+      "opensDownward": true,
+      "opensUpward": false,
+      "fullyInView": true,
+      "belowFold": false,
+      "firstQuestion": "Начать проверку"
+     },
+     "clicked": false
+    },
+    {
+     "vp": "m320x568",
+     "position": {
+      "phDocY": 37673,
+      "articleDocTop": 943,
+      "articleDocBottom": 47215,
+      "docHeight": 48400,
+      "distanceFromArticleEnd": 9482,
+      "phIsLastBlockInArticle": true,
+      "launchText": "Начать проверку"
+     },
+     "afterOpen": {
+      "launchHidden": false,
+      "panelCls": "gb-quiz-host",
+      "panelRect": {
+       "y": 289.9,
+       "bottom": 349.9,
+       "h": 60
+      },
+      "phRect": {
+       "y": 289.9,
+       "bottom": 349.9
+      },
+      "viewportH": 568,
+      "opensDownward": true,
+      "opensUpward": false,
+      "fullyInView": true,
+      "belowFold": false,
+      "firstQuestion": "Начать проверку"
+     },
+     "clicked": false
+    }
+   ],
+   "smallScreens": [
+    {
+     "vp": "m320x568",
+     "f1rail": {
+      "scrollWidth": 274,
+      "clientWidth": 88,
+      "overflowX": "auto",
+      "mask": "linear-gradient(90deg, rgb(0, 0, 0) 0%, rgb(0, 0, 0) calc(10",
+      "visibleRates": [
+       "1"
+      ],
+      "hiddenRates": [
+       "0.75",
+       "1.25",
+       "1.5",
+       "1.75",
+       "2"
+      ]
+     },
+     "f2": {
+      "summaryRect": {
+       "y": 43677.6,
+       "bottom": 43721.6
+      },
+      "barRect": {
+       "y": 506,
+       "h": 62
+      },
+      "hitAtSummaryCenter": null,
+      "hitIsBtoc": false
+     },
+     "f2bar": {
+      "barW": 320,
+      "viewportW": 320,
+      "overflowRight": 0,
+      "btocText": "Сейчас читаетеЧасть I. Человек— открыть ",
+      "docOverflowX": 0
+     },
+     "f5": true,
+     "f5end": {
+      "activeVal": "2",
+      "centerInRailBox": false,
+      "focusX": 300,
+      "railRight": 182
+     }
+    },
+    {
+     "vp": "m360x640",
+     "f1rail": {
+      "scrollWidth": 274,
+      "clientWidth": 118,
+      "overflowX": "auto",
+      "mask": "linear-gradient(90deg, rgb(0, 0, 0) 0%, rgb(0, 0, 0) calc(10",
+      "visibleRates": [
+       "0.75",
+       "1",
+       "1.25"
+      ],
+      "hiddenRates": [
+       "1.5",
+       "1.75",
+       "2"
+      ]
+     },
+     "f2": {
+      "summaryRect": {
+       "y": 38522.6,
+       "bottom": 38566.6
+      },
+      "barRect": {
+       "y": 578,
+       "h": 62
+      },
+      "hitAtSummaryCenter": null,
+      "hitIsBtoc": false
+     },
+     "f2bar": {
+      "barW": 360,
+      "viewportW": 360,
+      "overflowRight": 0,
+      "btocText": "Сейчас читаетеЧасть I. Человек— открыть ",
+      "docOverflowX": 0
+     },
+     "f5": true,
+     "f5end": {
+      "activeVal": "2",
+      "centerInRailBox": false,
+      "focusX": 319,
+      "railRight": 216
+     }
+    }
+   ]
+  },
+  {
+   "engine": "webkit",
+   "f5cFocusTruth": [
+    {
+     "theme": "light",
+     "seen": {
+      "gterm": {
+       "which": "gterm",
+       "text": "D.D.",
+       "outline": "none 3px rgb(95, 35, 35)",
+       "boxShadow": "none",
+       "backgroundColor": "color(srgb 0.478431 0.180392 0.180392 / 0.09)",
+       "color": "rgb(95, 35, 35)",
+       "opacity": "1",
+       "borderBottomColor": "rgb(95, 35, 35)",
+       "visibility": "visible",
+       "rect": {
+        "x": 637,
+        "y": 1271.4,
+        "w": 76,
+        "h": 54
+       }
+      },
+      "anchor": {
+       "which": "anchor",
+       "text": "Скопировать ссылку на раздел",
+       "outline": "none 3px rgb(95, 35, 35)",
+       "boxShadow": "color(srgb 0.478431 0.180392 0.180392 / 0.2) 0px 0px 0px 3px",
+       "backgroundColor": "color(srgb 0.478431 0.180392 0.180392 / 0.06)",
+       "color": "rgb(95, 35, 35)",
+       "opacity": "0",
+       "borderBottomColor": "rgb(95, 35, 35)",
+       "visibility": "visible",
+       "rect": {
+        "x": 725.8,
+        "y": 1198.6,
+        "w": 28,
+        "h": 28
+       }
+      }
+     }
+    },
+    {
+     "theme": "dark",
+     "seen": {
+      "gterm": {
+       "which": "gterm",
+       "text": "D.D.",
+       "outline": "none 3px rgb(232, 184, 120)",
+       "boxShadow": "none",
+       "backgroundColor": "color(srgb 0.909804 0.721569 0.470588 / 0.12)",
+       "color": "rgb(232, 184, 120)",
+       "opacity": "1",
+       "borderBottomColor": "rgb(232, 184, 120)",
+       "visibility": "visible",
+       "rect": {
+        "x": 637,
+        "y": 1261.4,
+        "w": 76,
+        "h": 54
+       }
+      },
+      "anchor": {
+       "which": "anchor",
+       "text": "Скопировать ссылку на раздел",
+       "outline": "none 3px rgb(232, 184, 120)",
+       "boxShadow": "color(srgb 0.831373 0.647059 0.454902 / 0.2) 0px 0px 0px 3px",
+       "backgroundColor": "color(srgb 0.909804 0.721569 0.470588 / 0.1)",
+       "color": "rgb(232, 184, 120)",
+       "opacity": "0",
+       "borderBottomColor": "rgb(232, 184, 120)",
+       "visibility": "visible",
+       "rect": {
+        "x": 725.8,
+        "y": 1198.6,
+        "w": 28,
+        "h": 28
+       }
+      }
+     }
+    }
+   ],
+   "inlineQuizGeometry": [
+    {
+     "vp": "d1366x768",
+     "position": {
+      "phDocY": 23503,
+      "articleDocTop": 972,
+      "articleDocBottom": 30384,
+      "docHeight": 31461,
+      "distanceFromArticleEnd": 6821,
+      "phIsLastBlockInArticle": true,
+      "launchText": "Начать проверку"
+     },
+     "afterOpen": {
+      "launchHidden": true,
+      "panelCls": "gb-quiz-host",
+      "panelRect": {
+       "y": 297.9,
+       "bottom": 695.5,
+       "h": 397.6
+      },
+      "phRect": {
+       "y": 297.9,
+       "bottom": 695.5
+      },
+      "viewportH": 768,
+      "opensDownward": true,
+      "opensUpward": false,
+      "fullyInView": true,
+      "belowFold": false,
+      "firstQuestion": "Начать проверкуВопрос 1 из 10Кто первым засвидетельствовал воскресение Иисуса по"
+     },
+     "clicked": true
+    },
+    {
+     "vp": "d1366x500",
+     "position": {
+      "phDocY": 23503,
+      "articleDocTop": 972,
+      "articleDocBottom": 30384,
+      "docHeight": 31461,
+      "distanceFromArticleEnd": 6821,
+      "phIsLastBlockInArticle": true,
+      "launchText": "Начать проверку"
+     },
+     "afterOpen": {
+      "launchHidden": true,
+      "panelCls": "gb-quiz-host",
+      "panelRect": {
+       "y": 71.9,
+       "bottom": 469.5,
+       "h": 397.6
+      },
+      "phRect": {
+       "y": 71.9,
+       "bottom": 469.5
+      },
+      "viewportH": 500,
+      "opensDownward": true,
+      "opensUpward": false,
+      "fullyInView": true,
+      "belowFold": false,
+      "firstQuestion": "Начать проверкуВопрос 1 из 10Кто первым засвидетельствовал воскресение Иисуса по"
+     },
+     "clicked": true
+    },
+    {
+     "vp": "m390x600",
+     "position": {
+      "phDocY": 31257,
+      "articleDocTop": 919,
+      "articleDocBottom": 38990,
+      "docHeight": 40093,
+      "distanceFromArticleEnd": 7672,
+      "phIsLastBlockInArticle": true,
+      "launchText": "Начать проверку"
+     },
+     "afterOpen": {
+      "launchHidden": true,
+      "panelCls": "gb-quiz-host",
+      "panelRect": {
+       "y": 148.3,
+       "bottom": 527.9,
+       "h": 379.6
+      },
+      "phRect": {
+       "y": 148.3,
+       "bottom": 527.9
+      },
+      "viewportH": 600,
+      "opensDownward": true,
+      "opensUpward": false,
+      "fullyInView": true,
+      "belowFold": false,
+      "firstQuestion": "Начать проверкуВопрос 1 из 10Кто первым засвидетельствовал воскресение Иисуса по"
+     },
+     "clicked": true
+    },
+    {
+     "vp": "m320x568",
+     "position": {
+      "phDocY": 38370,
+      "articleDocTop": 976,
+      "articleDocBottom": 47937,
+      "docHeight": 49123,
+      "distanceFromArticleEnd": 9508,
+      "phIsLastBlockInArticle": true,
+      "launchText": "Начать проверку"
+     },
+     "afterOpen": {
+      "launchHidden": true,
+      "panelCls": "gb-quiz-host",
+      "panelRect": {
+       "y": 71.8,
+       "bottom": 499.8,
+       "h": 427.9
+      },
+      "phRect": {
+       "y": 71.8,
+       "bottom": 499.8
+      },
+      "viewportH": 568,
+      "opensDownward": true,
+      "opensUpward": false,
+      "fullyInView": true,
+      "belowFold": false,
+      "firstQuestion": "Начать проверкуВопрос 1 из 10Кто первым засвидетельствовал воскресение Иисуса по"
+     },
+     "clicked": true
+    }
+   ],
+   "smallScreens": [
+    {
+     "vp": "m320x568",
+     "f1rail": {
+      "scrollWidth": 274,
+      "clientWidth": 88,
+      "overflowX": "auto",
+      "mask": "linear-gradient(90deg, rgb(0, 0, 0) 0%, rgb(0, 0, 0) calc(10",
+      "visibleRates": [
+       "1"
+      ],
+      "hiddenRates": [
+       "0.75",
+       "1.25",
+       "1.5",
+       "1.75",
+       "2"
+      ]
+     },
+     "f2": {
+      "summaryRect": {
+       "y": 43996.4,
+       "bottom": 44040.4
+      },
+      "barRect": {
+       "y": 506,
+       "h": 62
+      },
+      "hitAtSummaryCenter": null,
+      "hitIsBtoc": false
+     },
+     "f2bar": {
+      "barW": 320,
+      "viewportW": 320,
+      "overflowRight": 0,
+      "btocText": "Сейчас читаетеЧасть I. Человек— открыть ",
+      "docOverflowX": 0
+     },
+     "f5": true,
+     "f5end": {
+      "activeVal": "2",
+      "centerInRailBox": false,
+      "focusX": 300,
+      "railRight": 182
+     }
+    },
+    {
+     "vp": "m360x640",
+     "f1rail": {
+      "scrollWidth": 274,
+      "clientWidth": 118,
+      "overflowX": "auto",
+      "mask": "linear-gradient(90deg, rgb(0, 0, 0) 0%, rgb(0, 0, 0) calc(10",
+      "visibleRates": [
+       "0.75",
+       "1",
+       "1.25"
+      ],
+      "hiddenRates": [
+       "1.5",
+       "1.75",
+       "2"
+      ]
+     },
+     "f2": {
+      "summaryRect": {
+       "y": 38683,
+       "bottom": 38727
+      },
+      "barRect": {
+       "y": 578,
+       "h": 62
+      },
+      "hitAtSummaryCenter": null,
+      "hitIsBtoc": false
+     },
+     "f2bar": {
+      "barW": 360,
+      "viewportW": 360,
+      "overflowRight": 0,
+      "btocText": "Сейчас читаетеЧасть I. Человек— открыть ",
+      "docOverflowX": 0
+     },
+     "f5": true,
+     "f5end": {
+      "activeVal": "2",
+      "centerInRailBox": false,
+      "focusX": 319,
+      "railRight": 216
+     }
+    }
+   ]
+  }
+ ]
+}
