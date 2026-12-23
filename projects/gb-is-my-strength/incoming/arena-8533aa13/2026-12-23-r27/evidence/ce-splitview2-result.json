@@ -1,0 +1,172 @@
+{
+ "tool": "ce-splitview2.cjs",
+ "dist": "/tmp/gb-head/dist",
+ "runs": [
+  {
+   "label": "webkit272 390x844 isMobile",
+   "steps": [
+    [
+     "goto",
+     "OK",
+     {
+      "_type": "Response",
+      "_guid": "response@7826ea284f17c33a711a8a5e91a01dac"
+     }
+    ],
+    [
+     "opener.tap() → dialog visible (their touch path)",
+     "OK",
+     true
+    ],
+    [
+     "light --split-bg",
+     "OK",
+     "#f8f2e7"
+    ],
+    [
+     "От Давида click",
+     "OK",
+     true
+    ],
+    [
+     "Полностью click",
+     "OK",
+     true
+    ],
+    [
+     "mobileSwitch visible?",
+     "OK",
+     "visible=true"
+    ],
+    [
+     "mobileSwitch Лука→Матфей→Обе",
+     "OK",
+     true
+    ],
+    [
+     "6xTab inside dialog",
+     "OK",
+     true
+    ],
+    [
+     "Escape → detached",
+     "OK",
+     true
+    ],
+    [
+     "focus opener",
+     "OK",
+     true
+    ],
+    [
+     "themeToggle → dark",
+     "OK",
+     true
+    ],
+    [
+     "reopen Enter [their :589]",
+     "OK",
+     true
+    ],
+    [
+     "dark --split-bg",
+     "OK",
+     "#191711"
+    ],
+    [
+     "Закрыть сравнение → detached",
+     "OK",
+     true
+    ],
+    [
+     "focus opener after close",
+     "OK",
+     true
+    ]
+   ]
+  },
+  {
+   "label": "chromium153 390x844 isMobile",
+   "steps": [
+    [
+     "goto",
+     "OK",
+     {
+      "_type": "Response",
+      "_guid": "response@d8fff34254b1b83ccb80d8aaaf5fbc4e"
+     }
+    ],
+    [
+     "opener.tap() → dialog visible (their touch path)",
+     "OK",
+     true
+    ],
+    [
+     "light --split-bg",
+     "OK",
+     "#f8f2e7"
+    ],
+    [
+     "От Давида click",
+     "OK",
+     true
+    ],
+    [
+     "Полностью click",
+     "OK",
+     true
+    ],
+    [
+     "mobileSwitch visible?",
+     "OK",
+     "visible=true"
+    ],
+    [
+     "mobileSwitch Лука→Матфей→Обе",
+     "OK",
+     true
+    ],
+    [
+     "6xTab inside dialog",
+     "OK",
+     true
+    ],
+    [
+     "Escape → detached",
+     "OK",
+     true
+    ],
+    [
+     "focus opener",
+     "OK",
+     true
+    ],
+    [
+     "themeToggle → dark",
+     "OK",
+     true
+    ],
+    [
+     "reopen Enter [their :589]",
+     "OK",
+     true
+    ],
+    [
+     "dark --split-bg",
+     "OK",
+     "#191711"
+    ],
+    [
+     "Закрыть сравнение → detached",
+     "OK",
+     true
+    ],
+    [
+     "focus opener after close",
+     "OK",
+     true
+    ]
+   ]
+  }
+ ]
+}

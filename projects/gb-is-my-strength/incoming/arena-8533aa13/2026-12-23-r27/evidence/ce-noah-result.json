@@ -1,0 +1,418 @@
+{
+ "tool": "ce-noah.cjs",
+ "dist": "/tmp/gb-head/dist",
+ "browserVersion": "27.2",
+ "renderers": {
+  "reactflow-default": {
+   "url": "/rodosloviye/",
+   "totalNodes": 154,
+   "noahTexts": [
+    {
+     "text": "Ной",
+     "x": 711,
+     "y": 2073,
+     "fs": "14px"
+    }
+   ],
+   "adamTexts": [
+    {
+     "text": "Адам",
+     "x": 722,
+     "y": 1996,
+     "fs": "14px"
+    }
+   ],
+   "transformSample": "translate(564.467027px, 25.348919px) scale(0.042635)",
+   "personNodesSample": [
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "АдамОткрыть ветвь",
+     "x": 737,
+     "y": 2010,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "ЕваОткрыть ветвь",
+     "x": 725,
+     "y": 2010,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "КаинОткрыть ветвь",
+     "x": 741,
+     "y": 2018,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "АвельОткрыть ветвь",
+     "x": 731,
+     "y": 2018,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "СифОткрыть ветвь",
+     "x": 721,
+     "y": 2018,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "ЕносОткрыть ветвь",
+     "x": 721,
+     "y": 2027,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "КаинанОткрыть ветвь",
+     "x": 721,
+     "y": 2035,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "МалелеилОткрыть ветвь",
+     "x": 721,
+     "y": 2044,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "ИаредОткрыть ветвь",
+     "x": 721,
+     "y": 2052,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "ЕнохОткрыть ветвь",
+     "x": 721,
+     "y": 2061,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "МафусалОткрыть ветвь",
+     "x": 721,
+     "y": 2069,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "ЛамехОткрыть ветвь",
+     "x": 721,
+     "y": 2078,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "НойОткрыть ветвь",
+     "x": 721,
+     "y": 2086,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "СимОткрыть ветвь",
+     "x": 651,
+     "y": 2095,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "ХамОткрыть ветвь",
+     "x": 695,
+     "y": 2095,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "ИафетОткрыть ветвь",
+     "x": 753,
+     "y": 2095,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "АрфаксадОткрыть ветвь",
+     "x": 631,
+     "y": 2103,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "Каинан (Лк 3:36)Открыть ветвь",
+     "x": 651,
+     "y": 2112,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "СалаОткрыть ветвь",
+     "x": 626,
+     "y": 2112,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "ЕверОткрыть ветвь",
+     "x": 626,
+     "y": 2120,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "ФалекОткрыть ветвь",
+     "x": 626,
+     "y": 2129,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "РагавОткрыть ветвь",
+     "x": 626,
+     "y": 2137,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "СеругОткрыть ветвь",
+     "x": 626,
+     "y": 2146,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "НахорОткрыть ветвь",
+     "x": 626,
+     "y": 2154,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "ФарраОткрыть ветвь",
+     "x": 656,
+     "y": 2163,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "АвраамОткрыть ветвь",
+     "x": 661,
+     "y": 2172,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "СарраОткрыть ветвь",
+     "x": 641,
+     "y": 2172,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "ИсаакОткрыть ветвь",
+     "x": 656,
+     "y": 2180,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "ИаковОткрыть ветвь",
+     "x": 625,
+     "y": 2189,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "ИудаОткрыть ветвь",
+     "x": 568,
+     "y": 2197,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "ФаресОткрыть ветвь",
+     "x": 646,
+     "y": 2206,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "ДавидОткрыть ветвь",
+     "x": 762,
+     "y": 2282,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "СоломонОткрыть ветвь",
+     "x": 762,
+     "y": 2291,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "НафанОткрыть ветвь",
+     "x": 772,
+     "y": 2291,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "ИехонияОткрыть ветвь",
+     "x": 762,
+     "y": 2410,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "СалафиилОткрыть ветвь",
+     "x": 762,
+     "y": 2419,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "ЗоровавельОткрыть ветвь",
+     "x": 762,
+     "y": 2427,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "МарияОткрыть ветвь",
+     "x": 772,
+     "y": 2632,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "Иосиф (Обручник)Открыть ветвь",
+     "x": 762,
+     "y": 2513,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    },
+    {
+     "cls": "react-flow__node react-flow__node-default",
+     "text": "Иисус ХристосОткрыть ветвь",
+     "x": 772,
+     "y": 2641,
+     "w": 7,
+     "h": 5,
+     "vis": true
+    }
+   ]
+  },
+  "svg-atlas": {
+   "url": "/rodosloviye/?atlas=svg",
+   "totalNodes": 0,
+   "noahTexts": [
+    {
+     "text": "Ной",
+     "x": 675,
+     "y": 2046,
+     "fs": "15px"
+    }
+   ],
+   "adamTexts": [
+    {
+     "text": "Адам",
+     "x": 1021,
+     "y": 2678,
+     "fs": "11.6px"
+    },
+    {
+     "text": "Адам",
+     "x": 675,
+     "y": 1971,
+     "fs": "15px"
+    }
+   ],
+   "transformSample": null,
+   "personNodesSample": []
+  }
+ }
+}
