@@ -1,0 +1,282 @@
+# GB — Genealogy relation evidence closure audit
+
+**Audit date:** 2026-12-23  
+**Project:** `FedorMilovanov/gb-is-my-strength`  
+**Branch:** `main`  
+**Exact source commit:** `782b37342e8d74b29e00889e046c4c0148c2371d`  
+**Audit mode:** read-only; no product data, code, MAIN, or production changes.
+
+## Executive result
+
+The 106 relation records previously marked `relation-level-review-pending` have now each been assessed against the cited biblical text or the precise inference available from it.
+
+| Result | Count |
+|---|---:|
+| VERIFIED | 102 |
+| PARTIALLY_VERIFIED | 2 |
+| DISPUTED | 1 |
+| UNVERIFIED | 1 |
+| SOURCE_UNAVAILABLE | 0 |
+| **Total assessed** | **106** |
+
+The 106 consist of 59 pending parent links in Luke 3:23–38, 46 other parent links carried from explicit curated fields, and 1 spouse link. This audit classifies the claims; it does **not** rewrite the published JSON or promote its `refsStatus` fields.
+
+## Dataset and method
+
+- `persons.json`: 154 persons.
+- `relations.json`: 181 relations.
+- Already editorially reviewed relation records: 75.
+- Pending relation records assessed here: 106.
+- `textual-assertions.json`: 116 assertions; sequence counts: Matthew 41, Luke 75.
+- Textual assertion crosswalks: 53 already reviewed; 59 matched to pending relations; 4 unmatched or without a matching relation key.
+
+### Evidence standard
+
+1. **VERIFIED** means the cited biblical text explicitly gives the parent-child or genealogical adjacency asserted by the graph. For Luke, it means the relation is explicit in the repeated genitive genealogy of Luke 3:23–38 (SBLGNT), not that biological descent can be independently proven.
+2. **PARTIALLY_VERIFIED** means the biblical text establishes adjacent family facts, but not the exact edge in the graph.
+3. **DISPUTED** means the cited text supports more than one materially different kinship interpretation.
+4. **UNVERIFIED** means the cited text does not establish the relation type represented by the graph.
+5. **SOURCE_UNAVAILABLE** was not needed for these 106 records.
+
+Primary text locators:
+- Greek New Testament: [SBLGNT, Luke 3:23–38](https://www.biblegateway.com/passage/?search=Luke%203%3A23-38&version=SBLGNT).
+- Hebrew Bible: [Mechon-Mamre Tanakh](https://mechon-mamre.org/p/pt/pt0101.htm); chapter locators are given per row below.
+- New Testament spouse finding: [Matthew 1:5, SBLGNT](https://www.biblegateway.com/passage/?search=Matthew%201%3A5&version=SBLGNT).
+- Sarah kinship alternative: [Rashi on Genesis 20:12](https://www.sefaria.org/Rashi_on_Genesis.20.12.1?lang=bi).
+
+## Relation-by-relation evidence matrix
+
+| # | Parent | Child | Relationship | Primary source locator | Status | Finding |
+|---:|---|---|---|---|---|---|
+| 1 | Matthat | Heli | Luke | Luke 3:23 / Luke 3:24 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 2 | Levi | Matthat | Luke | Luke 3:24 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 3 | Melchi | Levi | Luke | Luke 3:24 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 4 | Jannai | Melchi | Luke | Luke 3:24 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 5 | Joseph | Jannai | Luke | Luke 3:24 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 6 | Mattathias | Joseph | Luke | Luke 3:24 / Luke 3:25 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 7 | Amos | Mattathias | Luke | Luke 3:25 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 8 | Nahum | Amos | Luke | Luke 3:25 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 9 | Esli | Nahum | Luke | Luke 3:25 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 10 | Naggai | Esli | Luke | Luke 3:25 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 11 | Maath | Naggai | Luke | Luke 3:25 / Luke 3:26 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 12 | Mattathias | Maath | Luke | Luke 3:26 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 13 | Semein | Mattathias | Luke | Luke 3:26 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 14 | Josech | Semein | Luke | Luke 3:26 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 15 | Joda | Josech | Luke | Luke 3:26 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 16 | Joanan | Joda | Luke | Luke 3:26 / Luke 3:27 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 17 | Rhesa | Joanan | Luke | Luke 3:27 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 18 | Zerubbabel | Rhesa | Luke | Luke 3:27 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 19 | Shealtiel | Zerubbabel | Luke | Luke 3:27 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 20 | Neri | Shealtiel | Luke | Luke 3:27 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 21 | Melchi | Neri | Luke | Luke 3:27 / Luke 3:28 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 22 | Addi | Melchi | Luke | Luke 3:28 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 23 | Cosam | Addi | Luke | Luke 3:28 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 24 | Elmadam | Cosam | Luke | Luke 3:28 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 25 | Er | Elmadam | Luke | Luke 3:28 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 26 | Joshua | Er | Luke | Luke 3:28 / Luke 3:29 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 27 | Eliezer | Joshua | Luke | Luke 3:29 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 28 | Jorim | Eliezer | Luke | Luke 3:29 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 29 | Matthat | Jorim | Luke | Luke 3:29 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 30 | Levi | Matthat | Luke | Luke 3:29 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 31 | Simeon | Levi | Luke | Luke 3:29 / Luke 3:30 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 32 | Judah | Simeon | Luke | Luke 3:30 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 33 | Joseph | Judah | Luke | Luke 3:30 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 34 | Jonam | Joseph | Luke | Luke 3:30 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 35 | Eliakim | Jonam | Luke | Luke 3:30 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 36 | Melea | Eliakim | Luke | Luke 3:30 / Luke 3:31 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 37 | Menna | Melea | Luke | Luke 3:31 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 38 | Mattatha | Menna | Luke | Luke 3:31 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 39 | Nathan | Mattatha | Luke | Luke 3:31 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 40 | David | Nathan | Luke | Luke 3:31 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 41 | Terah | Abraham | Luke | Luke 3:34 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 42 | Nahor | Terah | Luke | Luke 3:34 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 43 | Serug | Nahor | Luke | Luke 3:34 / Luke 3:35 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 44 | Reu | Serug | Luke | Luke 3:35 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 45 | Peleg | Reu | Luke | Luke 3:35 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 46 | Eber | Peleg | Luke | Luke 3:35 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 47 | Shelah | Eber | Luke | Luke 3:35 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 48 | Arpachshad | Cainan | Luke | Luke 3:36 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 49 | Shem | Arpachshad | Luke | Luke 3:36 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 50 | Noah | Shem | Luke | Luke 3:36 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 51 | Lamech | Noah | Luke | Luke 3:36 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 52 | Methuselah | Lamech | Luke | Luke 3:36 / Luke 3:37 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 53 | Enoch | Methuselah | Luke | Luke 3:37 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 54 | Jared | Enoch | Luke | Luke 3:37 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 55 | Mahalalel | Jared | Luke | Luke 3:37 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 56 | Kenan | Mahalalel | Luke | Luke 3:37 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 57 | Enosh | Kenan | Luke | Luke 3:37 / Luke 3:38 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 58 | Seth | Enosh | Luke | Luke 3:38 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 59 | Adam | Seth | Luke | Luke 3:38 | VERIFIED | Direct adjacency in the Lukan genealogy (SBLGNT Greek text); this verifies the textual genealogy, not modern biological proof. |
+| 60 | Aaron | Eleazar | parent | Exodus 6:23; 1 Chronicles 6:3 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 61 | Adam | Abel | parent | Genesis 4:2 | PARTIALLY_VERIFIED | Genesis 4:2 calls Abel Cain's brother; Adam's paternity is implied by the narrative context, not stated in that verse. |
+| 62 | Adam | Cain | parent | Genesis 4:1 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 63 | Amram | Aaron | parent | Exodus 6:20 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 64 | Amram | Miriam | parent | Numbers 26:59 | VERIFIED | Numbers 26:59 names Miriam with Aaron and Moses as children born to Amram and Jochebed. |
+| 65 | Amram | Moses | parent | Exodus 6:20 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 66 | Arpachshad | Shelah | parent | Genesis 10:24; 11:12 (Masoretic Text; LXX variant) | VERIFIED | Direct in the Masoretic genealogical line (Gen 10:24; 11:12). The Septuagint/Luke line inserts Cainan; retain the textual-tradition distinction. |
+| 67 | Bethuel | Laban | parent | Genesis 24:24, 29 (indirect inference) | PARTIALLY_VERIFIED | Genesis 24:24 identifies Rebekah as Bethuel's daughter; 24:29 identifies Laban as her brother. Bethuel's paternity of Laban is inferred, not directly stated. |
+| 68 | Bethuel | Rebekah | parent | Genesis 22:23; 24:15, 24 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 69 | Cush | Nimrod | parent | Genesis 10:8 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 70 | Eleazar | Phinehas | parent | Exodus 6:25; Numbers 25:7; 1 Chronicles 6:4 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 71 | Ham | Canaan | parent | Genesis 9:18; 10:6 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 72 | Ham | Cush | parent | Genesis 10:6 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 73 | Ham | Egypt | parent | Genesis 10:6 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 74 | Ham | Put | parent | Genesis 10:6 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 75 | Isaac | Esau | parent | Genesis 25:25; 1 Chronicles 1:34 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 76 | Israel | Asher | parent | Genesis 35:26; 1 Chronicles 2:1-2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 77 | Israel | Benjamin | parent | Genesis 35:18, 23-26; 1 Chronicles 2:1-2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 78 | Israel | Dan | parent | Genesis 35:25; 1 Chronicles 2:1-2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 79 | Israel | Gad | parent | Genesis 35:26; 1 Chronicles 2:1-2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 80 | Israel | Issachar | parent | Genesis 35:23-26; 1 Chronicles 2:1-2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 81 | Israel | Joseph | parent | Genesis 35:24; 1 Chronicles 2:1-2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 82 | Israel | Levi | parent | Genesis 35:23; 1 Chronicles 2:1-2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 83 | Israel | Naphtali | parent | Genesis 35:25; 1 Chronicles 2:1-2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 84 | Israel | Reuben | parent | Genesis 35:23; 1 Chronicles 2:1-2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 85 | Israel | Simeon | parent | Genesis 35:23; 1 Chronicles 2:1-2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 86 | Israel | Zebulun | parent | Genesis 35:23-26; 1 Chronicles 2:1-2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 87 | Japheth | Gomer | parent | Genesis 10:2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 88 | Japheth | Javan | parent | Genesis 10:2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 89 | Japheth | Madai | parent | Genesis 10:2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 90 | Japheth | Magog | parent | Genesis 10:2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 91 | Japheth | Meshech | parent | Genesis 10:2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 92 | Japheth | Tiras | parent | Genesis 10:2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 93 | Japheth | Tubal | parent | Genesis 10:2 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 94 | Kohath | Amram | parent | Exodus 6:18; Numbers 3:19 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 95 | Laban | Leah | parent | Genesis 29:16, 23 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 96 | Laban | Rachel | parent | Genesis 29:6, 16 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 97 | Levi | Kohath | parent | Genesis 46:11; Exodus 6:16 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 98 | Nahor | Bethuel | parent | Genesis 22:20-23 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 99 | Noah | Ham | parent | Genesis 5:32; 10:1 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 100 | Noah | Japheth | parent | Genesis 5:32; 10:1 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 101 | Rahab | Salmon | spouse | Matthew 1:5 | UNVERIFIED | Matthew 1:5 says Salmon fathered Boaz by Rahab; it does not explicitly establish a marriage between Rahab and Salmon. |
+| 102 | Shem | Aram | parent | Genesis 10:22 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 103 | Shem | Asshur | parent | Genesis 10:22 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 104 | Shem | Elam | parent | Genesis 10:22 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 105 | Shem | Lud | parent | Genesis 10:22 | VERIFIED | The cited biblical genealogy explicitly identifies this parent-child relation. |
+| 106 | Terah | Sarah | parent | Genesis 20:12 (kinship interpretation disputed) | DISPUTED | Genesis 20:12 says Sarah is Abraham's father's daughter but not his mother's daughter. This can be read as a half-sister; Rashi reads the kinship as niece/granddaughter through Haran. Keep disputed. |
+
+## Special textual and genealogical findings
+
+### 1. Luke 3:23–38
+
+All 59 pending Luke links are direct textual adjacencies in the Greek genealogy. Their individual verse locators appear in the matrix. The sequence uses the repeated genitive construction; it is not a generic proof reused for unrelated links.
+
+Four adjacent edges inherit two name/identity variant nodes in the current project representation (Luke 3:26 and 3:29). This affects the identity label of the named ancestor, not the existence of the adjacent sequence in the chosen Greek text. Preserve the manuscript/edition note separately from the parentage claim.
+
+### 2. Arphaxad, Cainan, and Shelah
+
+- The Masoretic genealogy gives Arphaxad → Shelah (Genesis 10:24; 11:12).
+- Luke 3:36 follows the Greek/LXX line and includes Cainan between Arphaxad and Shelah.
+- The current graph has Arphaxad → Shelah and Arphaxad → Cainan, but the textual assertion Cainan → Shelah is unmatched.
+- Do not collapse the MT and LXX genealogies into one unqualified chain. The missing Cainan → Shelah crosswalk is a separate open data-model question, not one of the 106 pending relations.
+
+### 3. Terah and Sarah — DISPUTED
+
+Genesis 20:12 says Sarah was Abraham's father's daughter but not his mother's daughter. A half-sister reading is possible. Rashi interprets the relationship as niece/granddaughter through Haran. The current Terah → Sarah edge therefore cannot be certified as an unambiguous father-daughter relation. Keep it disputed until the project chooses and documents its interpretive policy.
+
+### 4. Adam and Abel — PARTIALLY_VERIFIED
+
+Genesis 4:2 identifies Abel as Cain's brother, while the surrounding narrative strongly implies Adam and Eve as his parents. The verse does not explicitly name Adam as Abel's father. This is an inference from narrative context, not a direct parentage statement.
+
+### 5. Bethuel and Laban — PARTIALLY_VERIFIED
+
+Genesis 24:24 identifies Rebekah as Bethuel's daughter; Genesis 24:29 identifies Laban as Rebekah's brother. This strongly implies the sibling relationship and common parent, but the cited passage does not directly state “Bethuel fathered Laban.” The exact graph edge remains partial.
+
+### 6. Rahab and Salmon — UNVERIFIED as spouse
+
+Matthew 1:5 says Salmon fathered Boaz by Rahab. It does not explicitly state that Rahab and Salmon were married. The current `spouse` relation is therefore unverified as a marriage claim. Do not silently convert the parentage statement into a marriage certificate.
+
+## Unmatched textual assertions outside the 106
+
+The source crosswalk has four assertions that do not map to a current relation record. They are not included in the 106 pending relation count.
+
+| Sequence assertion | Source | Current relation state | Assessment |
+|---|---|---|---|
+| Matthew: Joseph → Jesus | Matt 1:16 | No matching `legal-parent` relation | Legal/social parentage should be represented separately from biological parentage or explicitly documented as excluded. |
+| Luke: Jesus → Joseph | Luke 3:23 | No matching `legal-parent` relation | Same legal/assumed parent relationship; not a biological assertion. |
+| Luke: Joseph → Heli | Luke 3:23–24 | No matching relation key | Genealogical interpretation unresolved in the current graph; do not silently infer biological fatherhood or son-in-law status. |
+| Luke: Cainan → Shelah | Luke 3:35–36 (LXX line) | No matching relation key | The LXX/Luke sequence requires Cainan between Arpachshad and Shelah; current graph retains Arpachshad→Shelah (MT) and Arpachshad→Cainan but lacks Cainan→Shelah. |
+
+These should be handled as explicit data-model decisions:
+- legal/assumed parentage should be represented separately from biological parentage;
+- Joseph → Heli requires a documented interpretation;
+- Cainan → Shelah requires an explicit LXX/MT variant policy.
+
+## Chronology and alternatives
+
+No independent chronological impossibility was found in the 102 VERIFIED edges during this pass. This does not establish historical biological descent; it establishes what the cited biblical genealogy states. The Terah/Sarah dispute is interpretive, and the Arphaxad/Shelah/Cainan difference is textual-tradition dependent.
+
+## Related GB audit lanes — current state
+
+### Atlas PR #2536
+
+- Current PR HEAD: `e11baea047b0fcfd0e56475b92cef908131574eb`.
+- Draft; 40 commits ahead and 4 behind GB MAIN at `782b37342e8d74b29e00889e046c4c0148c2371d`.
+- Current checks: 16 success, 4 skipped, 7 in progress, 3 failures (Candidate Merge Gate, Build and audit production-like candidate, capture). Failure logs/annotations were not retrievable in this audit, so the failures are unresolved.
+- Source code has `pushState` for cluster navigation, but not for `activePersonId`. In-app `handleBack` uses the internal spatial history and restores prior person/camera state. The browser Back/Forward contract tests cluster L0/L1 state; it does not exercise browser Back from L2/person selection.
+- The owner acceptance path requires returning from L2 with context. The in-app implementation exists, but an actual L2 browser Back experiment was not completed. This is **NOT CONFIRMED**, not an asserted product defect.
+- The test matrix includes desktop, portrait mobile, and short landscape viewports. Local browser re-execution was blocked by the remaining Remote Desktop Commander monthly budget; no new CI was run.
+
+### Analytics/TLS #2517 and PR #2561
+
+- Issue #2517 remains open.
+- PR #2561 is Draft and behind its base; it gates Metrika behind consent and has static build/audit evidence.
+- Its own description states local Playwright could not run because Chromium was absent and the browser download failed with ECONNRESET.
+- No current live WebKit/TLS evidence confirms that the `mdd.yandex.net` failure is resolved. No production claim is made.
+
+### Reader
+
+- #2525 remains Draft/HOLD; current check-runs: 27 success, 3 skipped.
+- #2583 remains Draft/HOLD; current check-runs: 21 success, 2 skipped.
+- #2575 remains a separate Draft lane; no check-run evidence was available at its current HEAD.
+- The owner's HOLD remains in force. No merge or release is recommended or performed.
+
+## Research / SUNO / PHOS
+
+### Research PR #680
+
+- Research MAIN: `67841a2d36a379228c0dcad073d19ab496d8802d`.
+- PR #680 HEAD: `20f86af5de031962f42da912bb29a269f34ee162`.
+- PR #680 is 97 commits ahead and 196 behind MAIN; it is not the canonical merged state.
+- Research MAIN registries: 146 sources and 192 claims.
+- PR #680 branch registries: 210 sources, 238 claims, 6 authors, 8 works, 9 songbooks. IDs are unique and the tested cross-registry references resolve.
+- Do not report W43 counts as MAIN counts.
+
+### PHOS-001
+
+- PR #680 branch records video `OIe6sNb79Vc`, publication verified in the W39 evidence dated 17 December 2026.
+- W39 recorded an incorrect live-description claim about P.Lond. 2037B; W40 prepared a corrected candidate.
+- The current live description was not independently re-read in this audit. The W40 correction is **NOT CONFIRMED** live. Do not re-upload or edit YouTube without owner approval.
+- The PR branch's `ANCIENT_HYMNS_CATALOG.md` still conflicts with its `STATUS_LEDGER.md` and `track-catalog-v1.json`; Research MAIN is older still. This is a documentation/integration hold.
+
+### PHOS-008 — Veni redemptor gentium
+
+- Earliest surviving complete witness located: Vatican Reg. lat. 11, second half of the 8th century, eight-stanza text including `Intende, qui regis Israel`.
+- Düsseldorf B-3 (c. 810–829) witnesses the seven-stanza recension beginning `Veni, redemptor gentium`.
+- The seven-stanza recension is not the earliest surviving complete form; it is a received shorter recension. Fontaine 1992 reportedly defends the first stanza, but the critical edition itself was not consulted.
+- The doxology `Sit, Christe, rex piissime` is a later appendage in some liturgical witnesses, not the eighth stanza of the earliest eight-stanza text. Its specific manuscript/date locator remains to be added.
+- The Psalm allusion in `Procedat e thalamo suo` is Vulgate Psalm 18:6 / MT Psalm 19:5 (not 18:5–6 / 19:4–5). The `Intende` prelude draws on Vulgate Psalm 79:2–3 / MT Psalm 80:1–2.
+- The Celestine quotation is transmitted through Arnobius the Younger, not a surviving verbatim transcript of the 430 Council of Rome. The pseudo-Augustinian Sermon 372 is in the `Sermones dubii` corpus; its attribution/date must not be overstated.
+- A new syllabic melody is a modern composition choice, not a recovered Ambrosian melody. Surviving medieval melodic witnesses are later and include melismatic notation.
+- Recommendation: use the eight-stanza witness as the provisional text-critical base if earliest attestation is the priority; use seven stanzas only if the owner chooses the received shorter recension. Do not call seven “maximally authentic.” The strict “not built on biblical models” criterion remains unresolved because the seven-stanza form retains the Psalm 19 allusion.
+
+## Audit limitations and controls
+
+- The 106 relation classifications are an independent evidence review only. No `persons.json`, `relations.json`, `textual-assertions.json`, GB MAIN, Research MAIN, Reader, Atlas, YouTube, or production state was changed.
+- No CI was triggered.
+- No SUNO credits were used.
+- No video was re-uploaded and no YouTube description was edited.
+- The current live YouTube description and live Atlas browser behavior remain unconfirmed.
+- Remote Desktop Commander was not used for further local runs after its monthly usage indicator reached 98%; no further local or browser calls were attempted.
+
+## Canonical next steps
+
+1. Owner decides whether the four unmatched assertions should become explicit legal-parent / variant-specific relations or remain intentionally excluded.
+2. Keep the two PARTIALLY_VERIFIED, one DISPUTED, and one UNVERIFIED relation visibly qualified; do not promote them to VERIFIED.
+3. Decide whether to retain both MT and LXX genealogy branches, including Cainan → Shelah.
+4. Re-run the exact L2 in-app Back and system-browser Back/Forward experiment in a supported browser matrix when local browser capacity is available.
+5. Retrieve the three failed Atlas check logs and finish WebKit/remaining checks before any acceptance decision.
+6. Verify the current PHOS-001 live description without re-uploading.
+7. Consult Fontaine 1992 and inspect the cited manuscript folios before final PHOS-008 text selection.
+
+**Audit conclusion:** all 106 pending relation records have been individually classified. The evidence review is complete for this batch; product-level genealogy certification remains open for the qualified records and the four unmatched textual assertions.
