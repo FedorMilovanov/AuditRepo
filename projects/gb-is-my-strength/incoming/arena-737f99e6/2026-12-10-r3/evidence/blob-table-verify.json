@@ -1,0 +1,198 @@
+[
+ {
+  "path": "src/pages/rodosloviye/index.astro",
+  "claimed": "f62a2af15cab271be514b715fd557596b6414a4b",
+  "at87d00bc": "f62a2af15cab271be514b715fd557596b6414a4b",
+  "at850a1ca": "f62a2af15cab271be514b715fd557596b6414a4b",
+  "match": true
+ },
+ {
+  "path": "src/components/genealogy/GenealogyTree.tsx",
+  "claimed": "11917bcdc4ef62d1ef6cef5e95f163a84b1ce84f",
+  "at87d00bc": "11917bcdc4ef62d1ef6cef5e95f163a84b1ce84f",
+  "at850a1ca": "11917bcdc4ef62d1ef6cef5e95f163a84b1ce84f",
+  "match": true
+ },
+ {
+  "path": "src/components/genealogy/GenealogyTree.css",
+  "claimed": "03c167a6bbb54fbc31d42b60b813539d17ef2f73",
+  "at87d00bc": "03c167a6bbb54fbc31d42b60b813539d17ef2f73",
+  "at850a1ca": "03c167a6bbb54fbc31d42b60b813539d17ef2f73",
+  "match": true
+ },
+ {
+  "path": "src/components/genealogy/layout.ts",
+  "claimed": "0e268f6b7475adb5fa0863dfdb8e00295b035052",
+  "at87d00bc": "0e268f6b7475adb5fa0863dfdb8e00295b035052",
+  "at850a1ca": "0e268f6b7475adb5fa0863dfdb8e00295b035052",
+  "match": true
+ },
+ {
+  "path": "src/components/genealogy/semanticGraph.ts",
+  "claimed": "e43ef415ea536c95a667e6d34710e37ca056b1cd",
+  "at87d00bc": "e43ef415ea536c95a667e6d34710e37ca056b1cd",
+  "at850a1ca": "e43ef415ea536c95a667e6d34710e37ca056b1cd",
+  "match": true
+ },
+ {
+  "path": "src/components/genealogy/publishableAdapter.mjs",
+  "claimed": "8c526e86892d7b946b3480aecca01f2d4b75ca9c",
+  "at87d00bc": "8c526e86892d7b946b3480aecca01f2d4b75ca9c",
+  "at850a1ca": "8c526e86892d7b946b3480aecca01f2d4b75ca9c",
+  "match": true
+ },
+ {
+  "path": "data/genealogy/v2/publishable/persons.json",
+  "claimed": "18a746e0cec96f8f0d0f5468fc6fd23532900a65",
+  "at87d00bc": "18a746e0cec96f8f0d0f5468fc6fd23532900a65",
+  "at850a1ca": "18a746e0cec96f8f0d0f5468fc6fd23532900a65",
+  "match": true
+ },
+ {
+  "path": "data/genealogy/v2/publishable/relations.json",
+  "claimed": "a7a9ba0b9790b679508275c541bc1c95c7fb0fb9",
+  "at87d00bc": "a7a9ba0b9790b679508275c541bc1c95c7fb0fb9",
+  "at850a1ca": "a7a9ba0b9790b679508275c541bc1c95c7fb0fb9",
+  "match": true
+ },
+ {
+  "path": "data/genealogy/v2/publishable/meta.json",
+  "claimed": "21e354f8a7d34254640f543a665c706edd1f285e",
+  "at87d00bc": "21e354f8a7d34254640f543a665c706edd1f285e",
+  "at850a1ca": "21e354f8a7d34254640f543a665c706edd1f285e",
+  "match": true
+ },
+ {
+  "path": "data/genealogy/v2/publishable/textual-assertions.json",
+  "claimed": "42e44a9eb82e6f1fbf26b98a49390ee69351abc2",
+  "at87d00bc": "42e44a9eb82e6f1fbf26b98a49390ee69351abc2",
+  "at850a1ca": "42e44a9eb82e6f1fbf26b98a49390ee69351abc2",
+  "match": true
+ },
+ {
+  "path": "data/genealogy/v2/groups.json",
+  "claimed": "4c03c44e2ed98632874ef01190cfb542c91bbd93",
+  "at87d00bc": "4c03c44e2ed98632874ef01190cfb542c91bbd93",
+  "at850a1ca": "4c03c44e2ed98632874ef01190cfb542c91bbd93",
+  "match": true
+ },
+ {
+  "path": "data/genealogy/v2/build/layout-l0.json",
+  "claimed": "ab042205784cc9f732c243e65fc50501e948798e",
+  "at87d00bc": "ab042205784cc9f732c243e65fc50501e948798e",
+  "at850a1ca": "ab042205784cc9f732c243e65fc50501e948798e",
+  "match": true
+ },
+ {
+  "path": "data/genealogy/v2/build/layout-l1-tribes-12.json",
+  "claimed": "8207513b9b24cfd62ec1be8a5e82a93758f632b8",
+  "at87d00bc": "8207513b9b24cfd62ec1be8a5e82a93758f632b8",
+  "at850a1ca": "8207513b9b24cfd62ec1be8a5e82a93758f632b8",
+  "match": true
+ },
+ {
+  "path": "karty/pavel/index.html",
+  "claimed": "87fad21375f91e7081d64e65ec5706fbfba86a6f",
+  "at87d00bc": "87fad21375f91e7081d64e65ec5706fbfba86a6f",
+  "at850a1ca": "87fad21375f91e7081d64e65ec5706fbfba86a6f",
+  "match": true
+ },
+ {
+  "path": "karty/pavel/route.json",
+  "claimed": "468497c8462019fbcf63acaa4a77f8e8f474a5de",
+  "at87d00bc": "468497c8462019fbcf63acaa4a77f8e8f474a5de",
+  "at850a1ca": "468497c8462019fbcf63acaa4a77f8e8f474a5de",
+  "match": true
+ },
+ {
+  "path": "karty/revelation/index.html",
+  "claimed": "cdd5846c0eab5af33be78147c8de8ece8f4be47d",
+  "at87d00bc": "cdd5846c0eab5af33be78147c8de8ece8f4be47d",
+  "at850a1ca": "cdd5846c0eab5af33be78147c8de8ece8f4be47d",
+  "match": true
+ },
+ {
+  "path": "karty/revelation/route.json",
+  "claimed": "6e271aa5b6389fa1e2e27f4942a0f7a2ffc8261a",
+  "at87d00bc": "6e271aa5b6389fa1e2e27f4942a0f7a2ffc8261a",
+  "at850a1ca": "6e271aa5b6389fa1e2e27f4942a0f7a2ffc8261a",
+  "match": true
+ },
+ {
+  "path": "karty/_engine/map-engine.js",
+  "claimed": "213fe2b7d521e0b8df3ed5d3f4c8933be69b3a19",
+  "at87d00bc": "213fe2b7d521e0b8df3ed5d3f4c8933be69b3a19",
+  "at850a1ca": "213fe2b7d521e0b8df3ed5d3f4c8933be69b3a19",
+  "match": true
+ },
+ {
+  "path": "src/components/karty/avraam/AvraamMap.astro",
+  "claimed": "6292ccead33f944e7c7b75789afda1cdb06500cd",
+  "at87d00bc": "6292ccead33f944e7c7b75789afda1cdb06500cd",
+  "at850a1ca": "6292ccead33f944e7c7b75789afda1cdb06500cd",
+  "match": true
+ },
+ {
+  "path": "src/components/karty/ishod/IshodMap.astro",
+  "claimed": "f3a831615735a4f8d040eed2eb51ab91a16c9a31",
+  "at87d00bc": "f3a831615735a4f8d040eed2eb51ab91a16c9a31",
+  "at850a1ca": "f3a831615735a4f8d040eed2eb51ab91a16c9a31",
+  "match": true
+ },
+ {
+  "path": "data/atlas/coordinate-spaces.json",
+  "claimed": "3c6e2e2c851eeb3a966979121e369861c601c0e3",
+  "at87d00bc": "3c6e2e2c851eeb3a966979121e369861c601c0e3",
+  "at850a1ca": "3c6e2e2c851eeb3a966979121e369861c601c0e3",
+  "match": true
+ },
+ {
+  "path": "scripts/lib/sheet-engine.js",
+  "claimed": "854af38e9b3f378a2b4b98b56d6885a49496e881",
+  "at87d00bc": "854af38e9b3f378a2b4b98b56d6885a49496e881",
+  "at850a1ca": "854af38e9b3f378a2b4b98b56d6885a49496e881",
+  "match": true
+ },
+ {
+  "path": "scripts/atlas-build-sheet.js",
+  "claimed": "c90787f10eddbda56cafdd26db63100d3219fbc1",
+  "at87d00bc": "c90787f10eddbda56cafdd26db63100d3219fbc1",
+  "at850a1ca": "c90787f10eddbda56cafdd26db63100d3219fbc1",
+  "match": true
+ },
+ {
+  "path": "scripts/atlas-export-sheet.js",
+  "claimed": "69aa2c45413c7d83f140e19d7f8e8647f0a05379",
+  "at87d00bc": "69aa2c45413c7d83f140e19d7f8e8647f0a05379",
+  "at850a1ca": "69aa2c45413c7d83f140e19d7f8e8647f0a05379",
+  "match": true
+ },
+ {
+  "path": "docs/ATLAS-CONTRACT-2026-07-10.md",
+  "claimed": "55eee089626fce8f37c6329467f44af00964366e",
+  "at87d00bc": "55eee089626fce8f37c6329467f44af00964366e",
+  "at850a1ca": "55eee089626fce8f37c6329467f44af00964366e",
+  "match": true
+ },
+ {
+  "path": "docs/ATLAS-VISUAL-QA-MARATHON-PROTOCOL-2026-08-02.md",
+  "claimed": "eed1b6d80dee29e798361951a8dc6eafb5e47127",
+  "at87d00bc": "eed1b6d80dee29e798361951a8dc6eafb5e47127",
+  "at850a1ca": "eed1b6d80dee29e798361951a8dc6eafb5e47127",
+  "match": true
+ },
+ {
+  "path": "docs/GENEALOGY-DEVELOPMENT.md",
+  "claimed": "cbaba70923821ebfac88085df44688d5a9f89736",
+  "at87d00bc": "cbaba70923821ebfac88085df44688d5a9f89736",
+  "at850a1ca": "cbaba70923821ebfac88085df44688d5a9f89736",
+  "match": true
+ },
+ {
+  "path": "docs/GENEALOGY-ENGINE-CONTRACT-2026-07-11.md",
+  "claimed": "0a9bc4b273c064b162abd68ba89e11f866575875",
+  "at87d00bc": "0a9bc4b273c064b162abd68ba89e11f866575875",
+  "at850a1ca": "0a9bc4b273c064b162abd68ba89e11f866575875",
+  "match": true
+ }
+]

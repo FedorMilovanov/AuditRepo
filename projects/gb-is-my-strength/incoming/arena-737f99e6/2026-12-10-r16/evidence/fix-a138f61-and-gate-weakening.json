@@ -1,0 +1,43 @@
+{
+  "wave": "r16",
+  "checkedAt": "2026-12-17T19:10:00Z",
+  "subject": "Second witness: a138f61 CI-blocker fix vs r15 localization + RISMER gate-weakening claim + print/floating spot-checks",
+  "refs": {
+    "productPR2536": {"state": "OPEN", "head": "3160388aa296", "updated": "2026-12-17T18:26:56Z", "mergeable": "MERGEABLE", "ci": "25 total / 0 failures (all green)"},
+    "fixCommit": "a138f61b7ae3 fix(genealogy): deterministic instant scroll & reduced-motion propagation in spatial browser contract",
+    "headsChain": "90c1e973141b (art commit, red CI) → a138f61b7ae3 (fix) → merge 3160388aa296 (+ main e86fac109c7d #2577)",
+    "priorHead": "8d09404dd0119806e7b0df6c3c035716f684048a"
+  },
+  "blockerFixVerification": {
+    "verdict": "CONFIRMED — fix matches r15 localization (badge vs fold = scroll state)",
+    "changes": [
+      {"file": "scripts/genealogy-browser-contract.mjs", "pins": [":1907 reducedMotionMode from env", ":1910 desktop ctx now passes reducedMotion (was absent)", ":1925-1928 explicit scrollIntoView({block:'start', behavior:'instant'}) + double-rAF settle (replaces scrollIntoViewIfNeeded)", ":2063-2067 before legal-spine hit: instant scroll of spatial + legalSpine.scrollIntoViewIfNeeded + double-rAF", ":2076-2077 diagnostics added: innerHeight + spatialTop in assert payload", ":2273 mobile ctx reducedMotion", ":2448 landscape ctx reducedMotion"], "assertIntegrity": "ownsHit assertion NOT weakened — unchanged check, deterministic preconditions + diagnostics added (honors BASALISK's do-not-weaken condition)"},
+      {"file": "src/components/genealogy/SpatialAtlasView.css", "pins": ["rails-overlay media query moved from (max-width:959px) to (max-width:1199px),(max-height:519px) — rails now overlay at 960-1199px widths"], "note": "responsive behavior change bundled with fix — eyes-on item at tablet widths, not blocker-related"},
+      {"file": "src/components/genealogy/SpatialAtlasView.tsx", "pins": [":237/:241 leftOpen/rightOpen initial threshold 960→1200", ":273 resize close threshold 960→1200"], "note": "consistent with CSS query change"}
+    ],
+    "preFixRootCauseNote": "RISMER проход 11 re-ran exact reduce env (chromium, 390x844+1440x1000) on their dist at 90c1e973 → PASS; failure only in webkit+reduce job → timing/env nondeterminism, consistent with r15 off-viewport reading of annotation (cy1600>1000 fold) and with fix's determinism approach; exact pre-fix line unconfirmed by anyone (job logs EOF) — runtime confirmation now via green CI 25/0"
+  },
+  "gateWeakeningClaim": {
+    "claimSource": "RISMER проход 11 §3 (comment @2026-12-17T18:26:41Z)",
+    "verdict": "CONFIRMED at source",
+    "evidence": [
+      "present at head 3160388a: genealogy-browser-contract.mjs :1886 isMcpControl = c => c.cls.includes('mcp-'); :1890 if (isMcpControl(a) !== isMcpControl(b)) continue; inside globalControls pair-collision loop",
+      "ABSENT at prior head 8d09404 (grep count 0) → introduced between 8d09404 and 90c1e973 (art commit) — RISMER's 'в этом же коммите' confirmed",
+      "comment at :1889 'Shared chrome (.mcp-top vs #gbFloatingControls) owns its own clearance outside G09' — clearance claim contradicted by RISMER's DOM measurement: overlap 1364 px² vs .mcp-top, 1012 px² vs .mcp-search (moon theme toggle at search-line right edge)",
+      "atlasChrome loop intact at :1894-1896 (global controls vs ATLAS chrome still asserted) — exemption covers ONLY global-vs-global mixed pairs",
+      "scope note: pair is shared-vs-shared (site chrome), arguably outside G09 contract scope; but previously detected automatically, now exempted while real overlap remains and SYSTEM handoff is open → RISMER's demand (explicit narrow contract with numbers instead of silent continue) is supported by source"
+    ]
+  },
+  "printSpotCheck": {
+    "verdict": "CONFIRMED (source-level)",
+    "evidence": "css/floating-cluster.css @3160388a has exactly 4 @media print blocks: gb-roman numerals, flip-cards, faq-accordion, body::before watermark — NONE hide #gbFloatingControls/.gb-floating-controls; base rule :45-49 position:fixed top:max(20px) right:max(20px) display:flex; site.css spot: @media print hides .gtip tooltips not controls (RISMER brace-parse stands: 32 print blocks, no .gb-floating-controls)",
+    "theirMeasurement": "print-v11.pdf 4 pages 417130 B, 2 control buttons still display:flex in print media — handoff SYSTEM"
+  },
+  "rismerPass11OpenItems": [
+    "REF09 short landscape 844x390: 21 cards, minH 13.4px, 21/21 <36px — unreadable; handoff TACTILE (scroll canvas or min card height, not fit)",
+    "floating overlap 1364/1012 px² — defect not closed",
+    "print: 2 buttons still print — handoff SYSTEM",
+    "delta 8d09404→90c1e973 (their measurements): fan leaves 0/28<36 at both 1440 and 768; REF09 mobile 21 cards (9+12) 14.5px names; stage 99.9%; landscape stageMode added; legal-final click→Escape works on 1440/768"
+  ],
+  "status": {"myR15Localization": "confirmed by fix content (scroll-before-hit + instant + rAF)", "rismerAcceptanceOfNewHead": "pass 11 was on 90c1e973 (pre-fix) — re-acceptance of 3160388a pending", "ownerArtPass": "pending", "myMandate": "unchanged"}
+}

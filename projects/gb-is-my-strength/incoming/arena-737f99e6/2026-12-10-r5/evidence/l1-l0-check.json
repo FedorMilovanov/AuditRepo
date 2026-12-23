@@ -1,0 +1,26 @@
+{
+ "checks": [
+  "l1-ids",
+  "l1-coords",
+  "l1-sizes-order-ref",
+  "l1-status-recomputed",
+  "l1-motherlabels-layers",
+  "l0-card-counts",
+  "l0-anchors-match-spine",
+  "l0-clusters-match-mega-and-groups",
+  "l0-fancurve-pairs",
+  "l0-fancurve-endpoints",
+  "l0-proposed-women"
+ ],
+ "failures": [],
+ "mutate": "none",
+ "l1MaxCoordDelta": 0.0,
+ "l1Status": {
+  "fatherReviewed": 1,
+  "fatherPending": 11,
+  "motherReviewed": 8,
+  "motherNone": 4
+ },
+ "l0MaxEndpointResidual": 0.04974118566394736,
+ "verdict": "PASS"
+}
