@@ -9,7 +9,7 @@
 
 ## Уникальный пакет и дедупликация
 
-- [Матрица](../verified/MASTER_BUG_MATRIX.md): три объединённые записи Baptist cards, Baptist TOC и library same-page handoff; существующая Gill settings touch row сохранена, отдельный повторный ID не создавался.
+- [Матрица](../verified/MASTER_BUG_MATRIX.md): Baptist cards и Baptist TOC объединены с двумя существующими записями #780; добавлена одна отдельная запись library same-page handoff. Существующая Gill settings touch row сохранена; 52 активные единицы после интеграции.
 - [Сверка](2026-12-16-mobile-audit-reconciliation.md), [широкий мобильный аудит](../incoming/mobile-broad-2026-12-16/README.md), [визуальная разведка](../incoming/mobile-visual-2026-12-16/README.md), [жесты панелей](../incoming/mobile-sheet-swipe-2026-12-16/README.md), [переходы свайпом](../incoming/mobile-swipe-nav-2026-12-16/README.md), [управление и выделение](../incoming/mobile-touch-current-2026-12-16/README.md). Скриншоты и сырые результаты сохранены рядом.
 - Исследование Gill touch независимо пересекается с уже включённым в AuditRepo [аудитом другого агента](../incoming/gb-mobile-touch-auditor/2026-12-22/REPORT.md) и его [заключением для `b9f10dd8`](../incoming/gb-mobile-touch-auditor/2026-12-22/CLOSING-NOTES.md); собственные точечные наблюдения оставлены как независимый witness, не как второй дефект. AuditRepo #771 также содержит независимое исследование ownership и расширение существующей записи; его работа не копируется и не считается merged автоматически.
 - Headless Chromium/touch emulation не является физическим устройством, WebKit/Firefox или подтверждением визуальной приёмки. Исторические preview-порты и временные окружения не являются артефактами. Никаких повторных полномасштабных прогонов при финализации не выполнялось.
