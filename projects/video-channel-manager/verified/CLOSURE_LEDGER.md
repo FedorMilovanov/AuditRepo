@@ -117,7 +117,7 @@ Append compact verification/repair wave outcomes here.
 - Exact anchor: Product MAIN acf85313674413addc714d0d9d3b5bfeedfd529d; PR #1405 HEAD 1fc5baa30ad5f7e47bb105cbf11a831471657287; PR #1404 HEAD af205871d0dea3b953430401d1e72d1e4d32aa00.
 - Result: remaining — candidate implementation passes the focused Windows suite, but PR #1405 exact-head CI is not fully complete and neither PR is merged.
 - Source-repo evidence: #1405 latest commit changes only platforms/youtube/write_lock.py after bb07e688: write the full encoded lock payload in a positive-progress loop, fsync, close, then atomically hard-link; close descriptor safely on error. PR #1404 separately makes write_new_json atomic no-overwrite via same-directory fsynced temp + hard link.
-- Regression witness: Windows 11 / Python 3.11.9 exact #1405 worktree: 251 passed in 12.81s across eight focused YouTube files; Ruff lint, Ruff format and compileall all PASS. Hosted Python 3.13 test step: 8,239 passed, 5 skipped, 27 subtests passed; PowerShell Linux 7, early lint/scope, gitleaks and permanent-feed contract PASS. Windows 5.1 was in progress; Python 3.11/3.12, Windows 7 and gap-read were queued at this checkpoint.
+- Regression witness: Windows 11 / Python 3.11.9 exact #1405 worktree: 251 passed in 12.81s across eight focused YouTube files; Ruff lint, Ruff format and compileall all PASS. Hosted Python 3.13 test step: 8,239 passed, 5 skipped, 27 subtests passed; PowerShell Linux 7, early lint/scope, gitleaks and permanent-feed contract PASS. PowerShell Windows 5.1 and Windows 7 subsequently completed SUCCESS; Python 3.11/3.12 and Milovi gap-read remain queued. Python 3.13 and PowerShell Linux 7 completed SUCCESS.
 - Compatibility: #1404 and #1405 both touch youtube_stable_state.py but in separate functions (write_new_json vs stable-state lock/journal operations). Combined local merge/test remains pending; independent green checks do not prove combined compatibility.
 - Live evidence: not required / not claimed. No YouTube API, upload, publish, protected state, schedule, production or provider changes.
 - Detailed evidence: Phase 5 checkpoint https://github.com/FedorMilovanov/AuditRepo/pull/797#issuecomment-8013709792.
@@ -137,7 +137,17 @@ Append compact verification/repair wave outcomes here.
 - Scope: bounded spot checks of Instagram resumable transport, VK upload lifecycle, Wave Engine apply/reconciliation and scheduler guard contracts; not full platform closure.
 - Signal class: Windows 11 / Python 3.11.9 local runtime with fake providers, temp files and fault hooks.
 - Exact anchor: Product MAIN acf85313674413addc714d0d9d3b5bfeedfd529d, run from isolated PR #1405 worktree 1fc5baa30ad5f7e47bb105cbf11a831471657287.
-- Result: partial — 83 passed, 1 skipped in 3.86s, exit 0 across test_instagram_resumable_upload_598.py, test_vk_upload_lifecycle.py, test_vk_upload_journal_migration.py, test_wave_engine_faults.py, test_wave_engine_evidence_faults.py, test_lordchrist_charnock_single_scheduled_writer.py and test_lordchrist_scheduled_transport_slot_guard.py.
+- Result: partial — 189 passed, 1 skipped across two Windows runs (first: 83 passed / 1 skipped in 3.86s; second: 106 passed in 15.45s), exit 0 across Instagram resumable transport/local-resumable CLI, VK upload lifecycle/journal migration/publishing/media authority/public boundary, Wave Engine fault/evidence/CLI/contract and scheduler/Windows single-writer/slot-guard suites.
 - Regression witness: fake writer/adapter crash boundaries, ambiguous reservation/upload no-retransmit, exact remote-ID reconciliation, wall-baseline checks, Wave Engine apply/reconciliation crash stages and durable replay barriers, plus scheduler single-writer/no-slot-bypass contracts.
 - Live evidence: not required / not claimed. No Instagram, VK, YouTube or Telegram provider requests, media upload, post, scheduler mutation or publication.
-- Remaining: run broader Instagram local-resumable and CLI suites, VK public-boundary/publishing tests, Wave Engine contract/CLI tests and scheduler/Windows manual-operation recovery tests. Do not extrapolate this bounded subset to all platform guarantees.
+- Remaining: expand to end-to-end multi-step restart scenarios and inspect the manual VK/Instagram operators against the same fake-provider contract. These bounded suites do not certify every production lane or provider adapter.
+
+## 2026-12-24 — PR #1404 + #1405 combined compatibility
+- Scope: prove the two Draft YouTube changes can coexist without touching Product branches.
+- Signal class: Windows 11 / Python 3.11.9 isolated temporary worktree; local merge and regression.
+- Exact anchor: combined temporary merge of PR #1405 HEAD 1fc5baa30ad5f7e47bb105cbf11a831471657287 and PR #1404 HEAD af205871d0dea3b953430401d1e72d1e4d32aa00, both based on Product MAIN acf85313674413addc714d0d9d3b5bfeedfd529d.
+- Result: compatibility PASS for the tested surface; neither PR merged or changed.
+- Source-repo evidence: Git auto-merged youtube_stable_state.py without conflict; PR #1404's create-only immutable write_new_json change coexists with PR #1405's stable-key lock and mutable journal writer.
+- Regression witness: 89 passed in 7.65s across test_youtube_stable_state.py, test_youtube_stable_state_integrity.py, test_youtube_write_lock.py and test_youtube_release_execution.py. Ruff lint PASS, Ruff format PASS (7 files already formatted), compileall PASS.
+- Live evidence: not required / not claimed. Temporary worktree only; no Product branch push, merge, MAIN change or provider action.
+- Detailed evidence: [Phase 5 checkpoint](https://github.com/FedorMilovanov/AuditRepo/pull/797#issuecomment-8013709792).
