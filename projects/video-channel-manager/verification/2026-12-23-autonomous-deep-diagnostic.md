@@ -72,7 +72,7 @@ Fresh Windows GitHub CLI readback (authenticated as the repository owner; no tok
 
 ## 6. Open PR snapshot
 
-- [#1403](https://github.com/FedorMilovanov/video-channel-manager/pull/1403) is documentation-only. An earlier CI attempt failed the live-index limit at 182 lines against 180. The current head `a7d4b5f3` is 180 actual lines; replacement CI run [51426666632](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51426666632) was still in progress at this snapshot. Do not call it green until that run completes.
+- [#1403](https://github.com/FedorMilovanov/video-channel-manager/pull/1403) is documentation-only. The first CI attempt failed the live-index limit at 182 lines against 180. The follow-up head `a7d4b5f3` is 180 actual lines; replacement CI run [51426666632](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51426666632) subsequently completed **7/7 SUCCESS** (Python 3.11/3.12/3.13 and all PowerShell jobs). PR #1403 remains open and unmerged; the documentation cap issue is fixed on its current head.
 - #1397, #1396, #1394, #1391 and #1311 remain open. Their checks are green on their own historical heads, but their PR base SHAs predate current MAIN `66f2d286`; they require reconciliation with current MAIN and fresh exact-head checks before merge. #1394 and #1311 are currently non-mergeable.
 - S06/S07 editorial HOLD remains in force. No PR state or HOLD was changed by this audit.
 
