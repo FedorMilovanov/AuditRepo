@@ -16,6 +16,16 @@ Append compact verification/repair wave outcomes here.
 - Detailed evidence: optional
 ```
 
+## 2026-12-23 — QUIZ stale-slot/deadman closure and current scheduler re-verification
+- Scope: `VCM-SLOT-DEADMAN` only. Charnock `VCM-SCHEDULE-DELIVERY` remains active and blocked on exact V4 approval variables.
+- Signal class: Product; verified-source / verified-state / hosted CI.
+- Exact anchor: Product MAIN `66f2d286bb7972cbc3ab9edae3abcb266d0df096`; protected state `0f560437e11b62f0c95be7c85eb044080eac9ff3`; S04 ledger blob `9e4a70bb0b5b142cd679790d2b2479d01441abee`; S05 ledger blob `af288494f021e103d01de23259d98ea4607a3a64`.
+- Result: closed — S04 is terminal (5 published/verified, 3 skipped/impossible, 0 pending, 0 ambiguous); S05 v2 slot 2 is skipped/impossible after its freshness deadline and is not replayed. The successor slot 3 remains pending for 24 Dec 15:00 MSK. This is a bounded deadman closure, not full VCM scheduler closure.
+- Source-repo evidence: [PR #1401](https://github.com/FedorMilovanov/video-channel-manager/pull/1401), [PR #1402](https://github.com/FedorMilovanov/video-channel-manager/pull/1402), exact-main [CI 51419415975](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51419415975), first live state transition [run 51420914920](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51420914920).
+- Regression witness: current-main `telegram_publication_freshness.py`, `telegram_multichannel_state.py`, and the corresponding freshness/dispatch-claim tests; CI 7/7. Tests cover strict-next, stale expiry, concurrent claim winner, stale clone rejection and no replay after lost push witness.
+- Live evidence: protected state readback obtained; no provider send or replay by this audit. Published receipt #1666 unchanged. No terminal full-product or public-delivery claim.
+- Detailed evidence: [23 Dec autonomous deep diagnostic](../verification/2026-12-23-autonomous-deep-diagnostic.md).
+
 ## 2026-12-09 — Charnock recovery and public-readback repository closure
 - Scope: `VCM-SENT-RECOVERY`, `VCM-PUBLIC-READBACK` only; remaining BACKLOG and CATALOG unchanged.
 - Signal class: Product; verified-source / verified-runtime (isolated regression and hosted CI).
