@@ -290,3 +290,13 @@ Result: **102 VERIFIED, 2 PARTIALLY_VERIFIED, 1 DISPUTED, 1 UNVERIFIED, 0 SOURCE
 
 Four additional textual assertions remain unmatched outside the 106: Joseph/Jesus legal-parent assertions in Matthew and Luke, Heli→Joseph in Luke 3:23, and Cainan→Shelah in the LXX/Luke sequence. The MT Arphaxad→Shelah edge and the LXX Cainan insertion must remain separately represented. Product-level genealogy certification therefore remains OPEN.
 
+## 2026-12-24 continuation — evidence updates
+
+- Independently reviewed the remaining 47 non-Luke relation records against the primary biblical text: **43 VERIFIED, 2 PARTIALLY_VERIFIED, 1 DISPUTED, 1 UNVERIFIED**. The detailed 47-row matrix is in the existing dated re-verification report under the continuation section.
+- Terah→Sarah remains DISPUTED after comparing the literal half-sister reading, Rashi's niece/granddaughter interpretation, and Ibn Ezra's rhetorical-excuse interpretation. Rahab–Salmon remains UNVERIFIED as a spouse edge: Matthew 1:5 establishes parentage of Boaz, not marriage.
+- Four Luke 3 name-sensitive edges were separately resolved as textual-sequence edges; manuscript spellings and competing readings must remain metadata. The transcription site is a secondary collation, not direct folio autopsy.
+- Fontaine's 1992 collective critical edition is bibliographically identified (Cerf, 695 pp., ISBN 2-204-04330-3); page pointers are 266, 267–268 and 273–275. Full text and critical apparatus were not obtained/read.
+- Vatican Reg. lat. 11 IIIF manifest is accessible and identifies fol. 233r as canvas p0475, date string 'sec. VIII med.'. Düsseldorf B-3 catalogue records and digital page are located; direct folio images were not read. No final seven/eight-stanza choice is made.
+- PHOS-001 public video exists at OIe6sNb79Vc; live description still contains the stale full-text P.Lond. 2037B claim. MAIN's ledger is stale on publication status; PR #680 correctly records YouTube publication but remains unmerged. W40 correction is not live.
+- Atlas PR #2536 exact HEAD efd98e64d36c6214913de711099218a7c4844002 is checked out by GitHub Actions run 51440526285; Chromium/WebKit installed and production-like build passed. Interactive runtime audit was still running at the last poll. No release or merge.
+
