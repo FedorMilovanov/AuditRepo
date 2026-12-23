@@ -246,8 +246,8 @@ No explicit chronological contradiction appears in the cited passages for the 10
 ### PHOS-001
 
 - PR #680 branch records video `OIe6sNb79Vc`, publication verified in the W39 evidence dated 17 December 2026.
-- W39 recorded an incorrect live-description claim about P.Lond. 2037B; W40 prepared a corrected candidate.
-- The current live description was not independently re-read in this audit. The W40 correction is **NOT CONFIRMED** live. Do not re-upload or edit YouTube without owner approval.
+- W39 recorded a stale/incorrect live-description claim about P.Lond. 2037B; W40 prepared a 3,805-character candidate description. The candidate states that P.Lond. 2037B (P.Lond.Lit. 244) preserves parts of two lines, not the complete six-line hymn; it distinguishes the modern British Library catalogue dating (late 7th–early 8th c.) from older VI–VII c. literature, and explicitly says manuscript date is not composition date. It also avoids attributing the hymn to Athinogenes or Sophronius. The linked British Library catalogue could not be opened independently during this audit, so these catalogue particulars remain **candidate-source claims**, not fresh external verification.
+- The current live description was not independently re-read in this audit. The W40 correction is **NOT CONFIRMED** live. The two pinned-comment drafts also exist, but actual comments/pinning were not read back. Do not re-upload, edit the description, or post duplicate comments without owner approval.
 - The PR branch's `ANCIENT_HYMNS_CATALOG.md` still conflicts with its `STATUS_LEDGER.md` and `track-catalog-v1.json`; Research MAIN is older still. This is a documentation/integration hold.
 
 ### PHOS-008 — Veni redemptor gentium
