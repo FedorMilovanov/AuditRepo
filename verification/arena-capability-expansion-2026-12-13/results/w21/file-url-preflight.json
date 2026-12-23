@@ -1,0 +1,44 @@
+{
+  "catalogSha256": "f710ed2d9d79d0233438a2bcf1b970f7694eaa4fc31216fa5657a15455ce9632",
+  "catalogVersion": "2026-12-16-w21-2",
+  "closureArtifacts": [],
+  "closurePreflight": "BLOCKED",
+  "closurePreflightError": "DependencyLockError: unapproved URL/git/file dependency edge in node_modules/tesseract.js -> bmp-js: file:/tmp/evil.tgz",
+  "generatedAt": "2026-12-17T11:58:13Z",
+  "installCommands": [],
+  "installerInvoked": false,
+  "limits": "Preflight rejected the closure before invoking npm/pip or chmod.",
+  "prefix": "/tmp/w21-preflight-negatives.y1V6HB/file-edge-prefix",
+  "profiles": [
+    "ocr"
+  ],
+  "requestedArtifactIds": [
+    "tesseract-js",
+    "tesseract-data-eng"
+  ],
+  "status": "BLOCKED",
+  "verifiedArtifacts": [
+    {
+      "actualBytes": 629862,
+      "actualSha256": "0d08b3722256aacfc652d03b68183a9ed3c997b54778842e7db73ff08a6ae81a",
+      "expectedBytes": 629862,
+      "expectedSha256": "0d08b3722256aacfc652d03b68183a9ed3c997b54778842e7db73ff08a6ae81a",
+      "hashMatch": true,
+      "id": "tesseract-js",
+      "localVerifiedPath": "/tmp/w21-preflight-negatives.y1V6HB/file-edge-prefix/verified-artifacts/tesseract-js.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-5.1.1.tgz"
+    },
+    {
+      "actualBytes": 13839644,
+      "actualSha256": "c9bddf2e2f0a214ac7918f3f4a3caf45e09ce8674fe26662ae7787ac8927f7bb",
+      "expectedBytes": 13839644,
+      "expectedSha256": "c9bddf2e2f0a214ac7918f3f4a3caf45e09ce8674fe26662ae7787ac8927f7bb",
+      "hashMatch": true,
+      "id": "tesseract-data-eng",
+      "localVerifiedPath": "/tmp/w21-preflight-negatives.y1V6HB/file-edge-prefix/verified-artifacts/tesseract-data-eng.tgz",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "url": "https://registry.npmjs.org/@tesseract.js-data/eng/-/eng-1.0.0.tgz"
+    }
+  ]
+}

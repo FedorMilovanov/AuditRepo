@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "2026-12-16-w20e-main-sync-2",
+  "previousSyncHead": "1ac167bd30197f33df64783f06fbc15aa9e40e7d",
+  "newMainHead": "974102afe1357d0485cee00803be7e7544d9bad2",
+  "deliveryBranchHeadAfterMerge": "815ce2d5438d91f28a64ee4deaf95581d9e9c243",
+  "deliveryTree": "1e31b017d67a6b8f73b05b1c0872c2d48e356841",
+  "mergeBase": "974102afe1357d0485cee00803be7e7544d9bad2",
+  "postMergeTreeAgainstCurrentMain": "1e31b017d67a6b8f73b05b1c0872c2d48e356841",
+  "cleanAgainstMain": true,
+  "mainAdvance": "PR #761 was merged as 974102afe1357d0485cee00803be7e7544d9bad2; actual delta from prior common base is ARENA_BROWSER_READINESS.md, ARENA_CORE_PROMPT.md, VISUAL_LOOP_PROTOCOL.md.",
+  "mergeCommitParents": [
+    "1ac167bd30197f33df64783f06fbc15aa9e40e7d",
+    "974102afe1357d0485cee00803be7e7544d9bad2"
+  ],
+  "mergeMethod": "Normal non-ff merge of current origin/main into current delivery branch; no force push/rebase/PR merge performed by this writer.",
+  "previewCompositionComment": 7771344135,
+  "previewFileBlobAfterMerge": "5975eb54a9c29ac2420737a3785bfe91d8ed7cd9",
+  "previewFileBlobOnMain": "421b571b744a940516038481481c2c451eccdcd9",
+  "contentChecks": {
+    "updatedPR761Section9Present": true,
+    "w20eSandboxBoundaryRetained": true,
+    "previewParagraphPresent": true
+  },
+  "scope": "Only merged current MAIN into delivery branch. PR #761 changes are now current MAIN; no separate edit to its CORE prompt or Visual Loop protocol."
+}

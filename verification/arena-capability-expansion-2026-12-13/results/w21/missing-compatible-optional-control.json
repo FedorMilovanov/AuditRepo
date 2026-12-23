@@ -1,0 +1,22 @@
+{
+  "status": "WRITER_SESSION_EVIDENCE_NOT_INDEPENDENT_ACCEPTANCE",
+  "sourceCommitBeforeFix": "2f15fc85b0f54ec2a6962f102ff7c57ec3ce0d49",
+  "sourceBlobAfterFix": "9217b347c0ca3ebcd483d74b07a3348103423d8e",
+  "catalogFixture": "esbuild-optional-platform-catalog.json",
+  "mutation": "Removed node_modules/@esbuild/linux-x64 from the disposable npm lock while the actual esbuild@0.25.0 tarball still declares that ordinary optional dependency.",
+  "managerReceipt": "missing-compatible-optional-preflight.json",
+  "result": {
+    "status": "BLOCKED",
+    "closurePreflight": "BLOCKED",
+    "installerInvoked": false,
+    "installCommands": [],
+    "error": "unlocked optional npm edge: node_modules/esbuild -> @esbuild/linux-x64 0.25.0"
+  },
+  "canonicalPlanEquivalence": "All nine canonical catalog plans exactly equal between source 338cec6 and patched dependency_lock.py, comparing full plan objects.",
+  "regressionSuite": "24/24 PASS",
+  "limits": [
+    "This fail-closed behavior does not assert npm itself must install every optional package after an archive/network failure; this lock lacks the record/hash/source evidence required to make an auditable candidate closure.",
+    "Optional peer absence remains separately allowed only when peerDependenciesMeta explicitly declares optional.",
+    "Writer-side evidence; independent reviewer must verify this exact case against current HEAD and determine IA-001 disposition."
+  ]
+}

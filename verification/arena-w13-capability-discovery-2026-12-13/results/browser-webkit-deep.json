@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "2026-12-13-w13-browser-deep",
+  "engine": "webkit",
+  "generatedAt": "2026-12-14T10:04:19.153Z",
+  "origin": "http://arena-w13.local",
+  "checks": {
+    "navigation": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "title": "Arena W13 webkit deep",
+      "url": "http://arena-w13.local/"
+    },
+    "clickKeyboardFocus": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "buttonText": "clicked",
+      "inputValue": "runtime-42",
+      "activeElementId": "btn"
+    },
+    "ariaSnapshot": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "snapshotLength": 139,
+      "containsButton": true
+    },
+    "geometryHitTestingVisibilityComputedStyles": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "rect": {
+        "x": 40,
+        "y": 50,
+        "width": 120,
+        "height": 80
+      },
+      "hitId": "box",
+      "checkVisibilitySupported": true,
+      "checkVisibility": true,
+      "computedBackgroundColor": "rgb(43, 108, 176)",
+      "devicePixelRatio": 1
+    },
+    "consoleAndPageErrors": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "consoleMessages": [
+        "log:w13 console ready",
+        "info:Web Inspector blocked http://arena-w13.local/blocked.json from loading",
+        "log:w13 console ready"
+      ],
+      "pageErrors": [],
+      "requestCount": 1
+    },
+    "networkInterception": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "intercepted": {
+        "intercepted": true
+      },
+      "aborted": true
+    },
+    "cookiesStorageReloadPersistence": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "cookieNames": [
+        "w13"
+      ],
+      "local": "local-ok",
+      "session": "session-ok",
+      "storageStatePath": "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/results/browser/webkit-storage-state.json",
+      "storageStateSha256": "a70dd8443bec223498f72362ce6b4fd740435ca604775cd09c68012d9949263e"
+    },
+    "iframe": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "text": "inside"
+    },
+    "popup": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "title": "",
+      "url": ""
+    },
+    "multipleTabsAndInterTabEvents": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "secondTitle": "second tab",
+      "storageEventsInFirstTab": []
+    },
+    "dragAndDrop": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "dropText": "dropped w13"
+    },
+    "responsiveViewport": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "matches": true,
+      "backgroundColor": "rgb(128, 90, 213)",
+      "innerWidth": 390
+    },
+    "mobileEmulation": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "innerWidth": 980,
+      "devicePixelRatio": 0.795918345451355,
+      "hasTouch": true,
+      "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1"
+    },
+    "screenshotAndPixelComparison": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "beforeSha256": "9e488ed46429b7f792a4695585ee2468303437d39c688a06b1aa434b82c8cb3f",
+      "afterSha256": "def6d87f5111c891ed927f559aded7c87e4961a4d0aae0309c5f8b540a628c98",
+      "diffSha256": "a140c73381a5bdd92ebb1423b2e8bf63ec3f2fe8efd91b2eab8b3f92b23fef4b",
+      "width": 800,
+      "height": 600,
+      "changedPixels": 455586
+    },
+    "diagnosticsPerformanceLayoutShift": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "navigationTiming": {
+        "duration": 22,
+        "type": "reload"
+      },
+      "paintEntries": [
+        {
+          "name": "first-contentful-paint",
+          "startTime": 11
+        }
+      ],
+      "layoutShiftSupported": false,
+      "performanceMemory": false
+    },
+    "tracing": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "path": "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/results/browser/webkit-trace.zip",
+      "bytes": 10481,
+      "sha256": "357a439ac869c53aa69f7ff643eac3223fa05fef97338c82a77166d9a1569a2e"
+    },
+    "harAndVideoArtifacts": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "harExists": true,
+      "harBytes": 10880,
+      "harSha256": "5bceab3523dc5d8d455c3093734ad4f077b8e5c442401ffb1ce2f3be781c050e",
+      "videoFiles": [
+        "page@2b22c4fb677fc8f8793f5ef750b95634.webm",
+        "page@4cc11e42f6913ef77b55a46c19ff0f9a.webm",
+        "page@5164f76ff201580c1137a6d8aa0d142c.webm",
+        "page@b2e0c140fefbe953daaa2256c12f98ab.webm",
+        "page@b5cee8c14b27029ff5e5b32d49c9617b.webm",
+        "page@d78419085c7b1931d662b3275bf79421.webm"
+      ],
+      "videoBytes": 104145
+    }
+  },
+  "limits": [
+    "Session-specific headless software rendering; no GPU, physical device, headful or screen-reader claim.",
+    "External OS isolation is not the browser internal sandbox; WebKit point 05 remains PARTIAL, point 08 external gate PENDING.",
+    "Synthetic local origin served through Playwright route interception; no external network egress tested here."
+  ],
+  "launch": {
+    "executablePath": "/home/user/arena-w13-webkit/launcher.sh",
+    "launcherSha256": "4eb80be800fc264c39fe5237663c8eaa08808f8e147080b603ffcdcff6b64046",
+    "playwrightVersion": "1.65.2",
+    "revision": "2388 / 27.2",
+    "internalSandbox": "NOT ESTABLISHED",
+    "dangerousFlagExcluded": true
+  },
+  "browserVersion": "27.2",
+  "browserTypeName": "webkit",
+  "contextOptions": "recordVideo+recordHar accepted",
+  "summary": {
+    "totalChecks": 17,
+    "verifiedSessionSpecific": 17,
+    "partial": 0,
+    "status": "VERIFIED_SESSION_SPECIFIC"
+  }
+}

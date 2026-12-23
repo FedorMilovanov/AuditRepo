@@ -1,0 +1,822 @@
+{
+  "schemaVersion": "2026-12-13-w13-1",
+  "w13BaseHead": "8808ca9aaf2cb49670c22f130fb8c5702351a917",
+  "repository": "FedorMilovanov/AuditRepo",
+  "openPrCount": 20,
+  "w13ChangedFileCount": 81,
+  "w13ChangedFiles": [
+    "README.md",
+    "references/ARENA_AGENT_MASTER_PROMPT.md",
+    "references/ARENA_BROWSER_READINESS.md",
+    "references/ARENA_DATA_SEARCH.md",
+    "references/ARENA_DOCUMENTS_PDF_OCR.md",
+    "references/ARENA_ENVIRONMENT_PASSPORT.md",
+    "references/ARENA_HOST_TOOLS_NETWORK.md",
+    "references/ARENA_MEDIA_AV.md",
+    "references/ARENA_TOOLING_PROFILING.md",
+    "references/CAPABILITY_MATRIX.md",
+    "verification/arena-capability-expansion-2026-12-13/PROJECT_VALUE.md",
+    "verification/arena-capability-expansion-2026-12-13/RUNTIME_MANAGER.md",
+    "verification/arena-w13-capability-discovery-2026-12-13/REPORT.md",
+    "verification/arena-w13-capability-discovery-2026-12-13/check_links.py",
+    "verification/arena-w13-capability-discovery-2026-12-13/check_pr_intersections.py",
+    "verification/arena-w13-capability-discovery-2026-12-13/manifest.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser-chromium-deep.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser-deep.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser-webkit-deep.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium-after.png",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium-before.png",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium-diff.png",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium-storage-state.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium-trace.zip",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium-video/page@02c33205780e0cc123e9f21882b2bec5.webm",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium-video/page@33637fb62df17a170aabbdb6f79d3114.webm",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium-video/page@4727c71ab48bc103d104ad2f84020a4a.webm",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium-video/page@70f384bdc5a20689666052249dbf906c.webm",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium-video/page@b0e64d8d3c9f27f5a46cd9a84e7334bb.webm",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium-video/page@b2ed26f28d046bb4456fb139be452c1c.webm",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium.har",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/webkit-after.png",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/webkit-before.png",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/webkit-diff.png",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/webkit-storage-state.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/webkit-trace.zip",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/webkit-video/page@2b22c4fb677fc8f8793f5ef750b95634.webm",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/webkit-video/page@4cc11e42f6913ef77b55a46c19ff0f9a.webm",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/webkit-video/page@5164f76ff201580c1137a6d8aa0d142c.webm",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/webkit-video/page@b2e0c140fefbe953daaa2256c12f98ab.webm",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/webkit-video/page@b5cee8c14b27029ff5e5b32d49c9617b.webm",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/webkit-video/page@d78419085c7b1931d662b3275bf79421.webm",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/browser/webkit.har",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/capability-map.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/ci.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/dependency-recovery.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/documents-data.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/environment.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/graphics/chromium-three.png",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/graphics/webkit-three.png",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/hidden-capabilities.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/media-graphics-chromium.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/media-graphics-webkit.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/media-graphics.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/native.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/network.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/npm-lock-w13.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/open-pr-file-map.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/package-json-w13.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/parallel.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/runtime-restore.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/tool-catalog.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/results/webkit-reinstall.json",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/browser_deep.cjs",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/build_manifest.py",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/ci_metadata.py",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/compile_deliverables.py",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/dependency_recovery.py",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/documents_data.py",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/environment_probe.py",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/fetch_webkit_material.py",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/hidden_capabilities.py",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/media_graphics.cjs",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/media_graphics.py",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/native_engineering.py",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/network_api.py",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/open_pr_file_map.py",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/parallel_execution.py",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/requirements-w13.txt",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/run_browser_deep.sh",
+    "verification/arena-w13-capability-discovery-2026-12-13/scripts/run_media_graphics.sh"
+  ],
+  "method": "Fetch all open-PR heads; reconstruct each PR diff locally from exact base/head SHAs limited to W13 paths; parse hunk headers and compare numeric ranges. In a temporary W13-base worktree, apply each intersecting PR patch twice with git apply --3way: first without W13 changes to identify pre-existing W11+/W12 conflict regions, then with the W13 patch staged. A conflict region overlapping a W13 hunk is W13-specific only when the baseline has no corresponding region. Local Git objects avoid GitHub's 300-file/20,000-line PR diff API limit.",
+  "ok": true,
+  "pulls": [
+    {
+      "number": 761,
+      "title": "Arena: proportionate Preview guidance without extra infrastructure",
+      "headRef": "docs/arena-preview-guidance",
+      "baseRef": "main",
+      "baseSha": "d2f77cbcff483f6c1e547b9bdcccdf037a5f56b9",
+      "headSha": "e279d2166a0271e450dff65024ae8d2e79774d71",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 4010,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [
+        "references/ARENA_BROWSER_READINESS.md"
+      ],
+      "intersections": [
+        {
+          "file": "references/ARENA_BROWSER_READINESS.md",
+          "prHunks": [
+            {
+              "header": "@@ -243,19 +243,11 @@ Do not write `BROWSER_SETUP: PASS` based only on package installation. Do not re",
+              "oldStart": 243,
+              "oldEnd": 261,
+              "newStart": 243,
+              "newEnd": 253
+            }
+          ],
+          "w13Hunks": [
+            {
+              "header": "@@ -367,0 +368,15 @@ For accessibility-tree work, add `await page.locator(\"body\").ariaSnapshot()` to",
+              "start": 368,
+              "end": 382
+            }
+          ],
+          "numericRangeOverlap": false
+        }
+      ],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "Applied patch to 'references/ARENA_BROWSER_READINESS.md' cleanly.",
+      "baselineConflictMarkerLines": {
+        "references/ARENA_BROWSER_READINESS.md": []
+      },
+      "baselineConflictRegions": {
+        "references/ARENA_BROWSER_READINESS.md": []
+      },
+      "conflictMarkerLines": {
+        "references/ARENA_BROWSER_READINESS.md": []
+      },
+      "conflictRegions": {
+        "references/ARENA_BROWSER_READINESS.md": []
+      },
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 759,
+      "title": "GB Atlas · Авраам W15 — выпуск W13, досье и проверка совместимости с MAX ATLAS",
+      "headRef": "astro/gb-atlas-avraam-w04",
+      "baseRef": "main",
+      "baseSha": "497399850485cb87dfb753c8cec58dc2c4e30dcd",
+      "headSha": "32005e310b2079ff372100c889a41a1e9b750af2",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictMarkerLines": {},
+      "baselineConflictRegions": {},
+      "conflictMarkerLines": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 758,
+      "title": "docs(arena): introduce PROTOTYPE LOOP ORIGINAL as universal product development mode",
+      "headRef": "lane/prototype-loop-original-20261212",
+      "baseRef": "main",
+      "baseSha": "497399850485cb87dfb753c8cec58dc2c4e30dcd",
+      "headSha": "6cf886cde7703e372b35bceb195d17c084a1e48d",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictMarkerLines": {},
+      "baselineConflictRegions": {},
+      "conflictMarkerLines": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 757,
+      "title": "ce1a1eed: G09 Visual Loop addendum 4 — W453 fix head 63c03fcd re-verification (continuation of merged #748)",
+      "headRef": "arena/ce1a1eed-auditrepo",
+      "baseRef": "main",
+      "baseSha": "dc496f472b6abaa078c5e81f746da8b65f01e35d",
+      "headSha": "de34b627eb3f77569da967220b169607b4acccfe",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictMarkerLines": {},
+      "baselineConflictRegions": {},
+      "conflictMarkerLines": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 747,
+      "title": "policy(audit): make matrix reconciliation optional and non-blocking",
+      "headRef": "lane/audit-notebook-advisory-20261210",
+      "baseRef": "main",
+      "baseSha": "67a266629750e47f91b460b22588abec05c5b845",
+      "headSha": "4c97b9c952a139ddf0e5431704f90dbf80114668",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 1689,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [
+        "README.md"
+      ],
+      "intersections": [
+        {
+          "file": "README.md",
+          "prHunks": [
+            {
+              "header": "@@ -30,7 +30,7 @@ It may contain more than defects. Verified necessary work includes:",
+              "oldStart": 30,
+              "oldEnd": 36,
+              "newStart": 30,
+              "newEnd": 36
+            },
+            {
+              "header": "@@ -82,7 +82,7 @@ AuditRepo/",
+              "oldStart": 82,
+              "oldEnd": 88,
+              "newStart": 82,
+              "newEnd": 88
+            }
+          ],
+          "w13Hunks": [
+            {
+              "header": "@@ -114,0 +115 @@ Reusable instructions for Arena-based work and sandbox capability setup live in",
+              "start": 115,
+              "end": 115
+            }
+          ],
+          "numericRangeOverlap": false
+        }
+      ],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "Applied patch to 'README.md' cleanly.",
+      "baselineConflictMarkerLines": {
+        "README.md": []
+      },
+      "baselineConflictRegions": {
+        "README.md": []
+      },
+      "conflictMarkerLines": {
+        "README.md": []
+      },
+      "conflictRegions": {
+        "README.md": []
+      },
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 746,
+      "title": "docs(gb): reverify GENEALOGY and MAPS source evidence",
+      "headRef": "arena/0f6c1b22-auditrepo",
+      "baseRef": "main",
+      "baseSha": "ea9e81591571990ec983c6172a77035d8cc9dde6",
+      "headSha": "d2b38136ac56876b9467ada85961ba45ec55910b",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictMarkerLines": {},
+      "baselineConflictRegions": {},
+      "conflictMarkerLines": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 745,
+      "title": "research(g09): add reproducible Dagre vs d3-dag comparison",
+      "headRef": "arena/b9a71559-auditrepo",
+      "baseRef": "main",
+      "baseSha": "ea9e81591571990ec983c6172a77035d8cc9dde6",
+      "headSha": "df8279cebd787569ce8a2c8a3c9bc43906c81482",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictMarkerLines": {},
+      "baselineConflictRegions": {},
+      "conflictMarkerLines": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 744,
+      "title": "docs(research): deliver biblical atlas architecture notes",
+      "headRef": "arena/25e30f8e-auditrepo",
+      "baseRef": "main",
+      "baseSha": "67a266629750e47f91b460b22588abec05c5b845",
+      "headSha": "1837bbe3c0eca2883c501c7aafed1309af0bf55e",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictMarkerLines": {},
+      "baselineConflictRegions": {},
+      "conflictMarkerLines": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 741,
+      "title": "G09 research package: coordinator-claim verification (15/15 MATCH), archive-blocker narrowing, gold candidates (VT API morph, mating-unit layout)",
+      "headRef": "arena/08a46aa2-auditrepo",
+      "baseRef": "main",
+      "baseSha": "67a266629750e47f91b460b22588abec05c5b845",
+      "headSha": "6a8cb81400b67cfe3313b38e785e387a2694afcd",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictMarkerLines": {},
+      "baselineConflictRegions": {},
+      "conflictMarkerLines": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 739,
+      "title": "incoming(arena-8533aa13): GB atlas waves 1–7 — archaeology, chronology reverify, G09 data map, gold, anchored-expansion lab (H1–H7)",
+      "headRef": "arena/8533aa13-auditrepo",
+      "baseRef": "main",
+      "baseSha": "2055b6bcf824547896bff55b2b16b699d9b92793",
+      "headSha": "2b37ef7bfe55cefdd4ccc372d9548e54caaf1347",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictMarkerLines": {},
+      "baselineConflictRegions": {},
+      "conflictMarkerLines": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 738,
+      "title": "docs(gb): atlas wave 1 — REF04/06/09, July geometry archaeology, W45 landed proof, gold research",
+      "headRef": "arena/bf3d809e-auditrepo",
+      "baseRef": "main",
+      "baseSha": "2055b6bcf824547896bff55b2b16b699d9b92793",
+      "headSha": "87036cfd096ab9b25082f074660b8b8e8af524c2",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictMarkerLines": {},
+      "baselineConflictRegions": {},
+      "conflictMarkerLines": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 737,
+      "title": "docs(gb): REF06/09 data-bridge verification and July L0/L1 geometry classification",
+      "headRef": "arena/084415e4-auditrepo",
+      "baseRef": "main",
+      "baseSha": "2055b6bcf824547896bff55b2b16b699d9b92793",
+      "headSha": "4044e0d7cee9fc1458ae1dcd8491aacf99eafcb2",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictMarkerLines": {},
+      "baselineConflictRegions": {},
+      "conflictMarkerLines": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 736,
+      "title": "audit(gb): G09 genealogy atlas — layout model is the root, not the renderer",
+      "headRef": "arena/0d90a7bb-auditrepo",
+      "baseRef": "main",
+      "baseSha": "ea9e81591571990ec983c6172a77035d8cc9dde6",
+      "headSha": "c62a4f0ee1c37287e6b7d27fcd1e507689903198",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictMarkerLines": {},
+      "baselineConflictRegions": {},
+      "conflictMarkerLines": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 734,
+      "title": "docs(gb): Spatial Atlas QUALITY FIRST — engine research and reuse plan",
+      "headRef": "docs/gb-spatial-atlas-quality-first-20261210",
+      "baseRef": "main",
+      "baseSha": "2055b6bcf824547896bff55b2b16b699d9b92793",
+      "headSha": "e1dcb5a049436613a570997362c42b69cef984be",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictMarkerLines": {},
+      "baselineConflictRegions": {},
+      "conflictMarkerLines": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 613,
+      "title": "audit(gb-is-my-strength): wave 8 intake (slot 8)",
+      "headRef": "arena/d27f8683-auditrepo",
+      "baseRef": "main",
+      "baseSha": "bf26b8fe6a30f54a4badd6e8cf8cb2d8878c6b2d",
+      "headSha": "cc345a85e44f4c2aedfb48743333e5554ac506a9",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictMarkerLines": {},
+      "baselineConflictRegions": {},
+      "conflictMarkerLines": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 608,
+      "title": "audit(gb-is-my-strength): Факел-8 — источники и поверхности (2026-12-01)",
+      "headRef": "arena/731624f9-auditrepo",
+      "baseRef": "main",
+      "baseSha": "f7d8b98cf8d289c349c2b9cb9dde8565ed6db9e8",
+      "headSha": "b0e09962dada180a2416d974a1cc6cd0844949cd",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 7795,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [
+        "references/ARENA_DOCUMENTS_PDF_OCR.md",
+        "references/ARENA_HOST_TOOLS_NETWORK.md",
+        "references/CAPABILITY_MATRIX.md"
+      ],
+      "intersections": [
+        {
+          "file": "references/ARENA_DOCUMENTS_PDF_OCR.md",
+          "prHunks": [
+            {
+              "header": "@@ -2,7 +2,7 @@",
+              "oldStart": 2,
+              "oldEnd": 8,
+              "newStart": 2,
+              "newEnd": 8
+            },
+            {
+              "header": "@@ -50,6 +50,7 @@ A black rectangle drawn over PDF text is **not** redaction: the text layer still",
+              "oldStart": 50,
+              "oldEnd": 55,
+              "newStart": 50,
+              "newEnd": 56
+            }
+          ],
+          "w13Hunks": [
+            {
+              "header": "@@ -112,0 +113,11 @@ Limits: OCR fixture in W11+ is clean synthetic English; XLSX formula is stored,",
+              "start": 113,
+              "end": 123
+            }
+          ],
+          "numericRangeOverlap": false
+        },
+        {
+          "file": "references/ARENA_HOST_TOOLS_NETWORK.md",
+          "prHunks": [
+            {
+              "header": "@@ -7,7 +7,7 @@",
+              "oldStart": 7,
+              "oldEnd": 13,
+              "newStart": 7,
+              "newEnd": 13
+            }
+          ],
+          "w13Hunks": [
+            {
+              "header": "@@ -90,0 +91,9 @@ This is a separate CI event at actual MAIN. It is **not** W11+ capability valida",
+              "start": 91,
+              "end": 99
+            }
+          ],
+          "numericRangeOverlap": false
+        },
+        {
+          "file": "references/CAPABILITY_MATRIX.md",
+          "prHunks": [
+            {
+              "header": "@@ -37,6 +37,7 @@",
+              "oldStart": 37,
+              "oldEnd": 42,
+              "newStart": 37,
+              "newEnd": 43
+            },
+            {
+              "header": "@@ -94,7 +95,7 @@",
+              "oldStart": 94,
+              "oldEnd": 100,
+              "newStart": 95,
+              "newEnd": 101
+            }
+          ],
+          "w13Hunks": [
+            {
+              "header": "@@ -188,0 +189,18 @@ Canonical interpretation: [`ARENA_AGENT_MASTER_PROMPT.md`](ARENA_AGENT_MASTER_PR",
+              "start": 189,
+              "end": 206
+            }
+          ],
+          "numericRangeOverlap": false
+        }
+      ],
+      "baselineThreeWayApplyRc": 1,
+      "threeWayApplyRc": 1,
+      "threeWayApplyErrorTail": "Applied patch to 'references/ARENA_DOCUMENTS_PDF_OCR.md' cleanly.\nApplied patch to 'references/ARENA_HOST_TOOLS_NETWORK.md' with conflicts.\nApplied patch to 'references/CAPABILITY_MATRIX.md' cleanly.\nU references/ARENA_HOST_TOOLS_NETWORK.md",
+      "baselineConflictMarkerLines": {
+        "references/ARENA_DOCUMENTS_PDF_OCR.md": [],
+        "references/ARENA_HOST_TOOLS_NETWORK.md": [
+          10,
+          12,
+          14
+        ],
+        "references/CAPABILITY_MATRIX.md": []
+      },
+      "baselineConflictRegions": {
+        "references/ARENA_DOCUMENTS_PDF_OCR.md": [],
+        "references/ARENA_HOST_TOOLS_NETWORK.md": [
+          {
+            "start": 10,
+            "end": 14
+          }
+        ],
+        "references/CAPABILITY_MATRIX.md": []
+      },
+      "conflictMarkerLines": {
+        "references/ARENA_DOCUMENTS_PDF_OCR.md": [],
+        "references/ARENA_HOST_TOOLS_NETWORK.md": [
+          10,
+          12,
+          14
+        ],
+        "references/CAPABILITY_MATRIX.md": []
+      },
+      "conflictRegions": {
+        "references/ARENA_DOCUMENTS_PDF_OCR.md": [],
+        "references/ARENA_HOST_TOOLS_NETWORK.md": [
+          {
+            "start": 10,
+            "end": 14
+          }
+        ],
+        "references/CAPABILITY_MATRIX.md": []
+      },
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 545,
+      "title": "prototype(gb): Premium 3D Library V5 — source, cabinet, levels, real-browser evidence",
+      "headRef": "lane/gb-premium-3d-library-lab-20261108",
+      "baseRef": "main",
+      "baseSha": "ae3669bf7a9b87af06e999c0bb3ef5009c400d43",
+      "headSha": "bcd6d6277a2a4893e1a5e9b971b692d4ff3685e4",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictMarkerLines": {},
+      "baselineConflictRegions": {},
+      "conflictMarkerLines": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 544,
+      "title": "docs(audit): distinguish development department from audit work queue",
+      "headRef": "lane/development-department-index-20261108",
+      "baseRef": "main",
+      "baseSha": "e6ca4eadfaf993fae54ab7c48c8297f2e7b4193a",
+      "headSha": "603dd7b7dcd5182a66a0f4cb3522aa2cc7be8e87",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 2340,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [
+        "README.md"
+      ],
+      "intersections": [
+        {
+          "file": "README.md",
+          "prHunks": [
+            {
+              "header": "@@ -94,6 +94,10 @@ AuditRepo also should not create a control-plane transaction larger than the pro",
+              "oldStart": 94,
+              "oldEnd": 99,
+              "newStart": 94,
+              "newEnd": 103
+            }
+          ],
+          "w13Hunks": [
+            {
+              "header": "@@ -114,0 +115 @@ Reusable instructions for Arena-based work and sandbox capability setup live in",
+              "start": 115,
+              "end": 115
+            }
+          ],
+          "numericRangeOverlap": false
+        }
+      ],
+      "baselineThreeWayApplyRc": 1,
+      "threeWayApplyRc": 1,
+      "threeWayApplyErrorTail": "Applied patch to 'README.md' with conflicts.\nU README.md",
+      "baselineConflictMarkerLines": {
+        "README.md": [
+          97,
+          120,
+          122
+        ]
+      },
+      "baselineConflictRegions": {
+        "README.md": [
+          {
+            "start": 97,
+            "end": 122
+          }
+        ]
+      },
+      "conflictMarkerLines": {
+        "README.md": [
+          97,
+          121,
+          123
+        ]
+      },
+      "conflictRegions": {
+        "README.md": [
+          {
+            "start": 97,
+            "end": 123
+          }
+        ]
+      },
+      "preExistingConflictRegionOverlap": [
+        {
+          "file": "README.md",
+          "w13Hunk": {
+            "header": "@@ -114,0 +115 @@ Reusable instructions for Arena-based work and sandbox capability setup live in",
+            "start": 115,
+            "end": 115
+          },
+          "conflictRegion": {
+            "start": 97,
+            "end": 123
+          },
+          "baselineConflictRegion": {
+            "start": 97,
+            "end": 122
+          }
+        }
+      ],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 543,
+      "title": "prototype(horeb): Moses from Nile to Horeb + 42-dossier archive (Draft)",
+      "headRef": "lane/horeb-3d-lab-20261108",
+      "baseRef": "main",
+      "baseSha": "794015c2a353705f0b2abd36bc41b16416c0b419",
+      "headSha": "7f7f684334a1fe6e2a7f27e126105c74c2ea1291",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictMarkerLines": {},
+      "baselineConflictRegions": {},
+      "conflictMarkerLines": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    },
+    {
+      "number": 538,
+      "title": "prototype(gb): preserve Arena Names of God A/B original workspaces",
+      "headRef": "lane/imena-boga-arena-reference-20261107",
+      "baseRef": "main",
+      "baseSha": "cb20f87c38e79ca1d21e33cfef50013a6d87500a",
+      "headSha": "78f3c256b30a293e20bb3f582a25a7931d057254",
+      "prPatchSource": "local git diff baseSha..headSha limited to W13 paths; GitHub PR diff API size limit avoided",
+      "prPatchBytes": 0,
+      "prPatchRc": 0,
+      "prPatchErrorTail": "",
+      "intersectionFiles": [],
+      "intersections": [],
+      "baselineThreeWayApplyRc": 0,
+      "threeWayApplyRc": 0,
+      "threeWayApplyErrorTail": "no intersecting PR hunks",
+      "baselineConflictMarkerLines": {},
+      "baselineConflictRegions": {},
+      "conflictMarkerLines": {},
+      "conflictRegions": {},
+      "preExistingConflictRegionOverlap": [],
+      "w13SpecificConflictRegions": [],
+      "conflictWithinW13Hunks": false
+    }
+  ]
+}
