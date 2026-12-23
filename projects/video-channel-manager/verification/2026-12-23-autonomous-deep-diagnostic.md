@@ -277,7 +277,7 @@ A broader `test_youtube_release_operations.py` run was started but the remote pr
 
 ## 13. Phase 4 — YouTube State integrity, concurrency and crash recovery
 
-Checkpoint anchored to Product PR #1405 HEAD `7c8816cee035558197d496dc96bfcb81ea8a5a36` (GitHub 2026-12-23 22:02:47Z / 24 Dec 01:02:47 MSK).
+Checkpoint anchored to Product PR #1405 HEAD `ec2a9ba770df3db68c65f3d21121cea7f4977e80` (GitHub 2026-12-23 22:02:47Z / 24 Dec 01:02:47 MSK).
 
 ### 13.1 Restored baseline and PR separation
 
@@ -330,7 +330,7 @@ The pre-fix second-process exclusion test passed. The findings above are reprodu
 ### 13.6 Test evidence and remaining certification
 
 - Windows 11 / Python 3.11.9: the initial 12-test state-integrity suite passed, and the six-file targeted YouTube suite exited 0 before the final strict-metadata validation, plan/approval duplicate-key test and process-crash integration test were added.
-- The exact latest HEAD therefore still requires hosted CI. Python 3.12/3.13, Windows PowerShell 7 and Linux PowerShell 7 local runs were not completed: the Remote Desktop bridge was occupied by pre-existing local processes. Windows PowerShell 7.6.11 availability was independently confirmed. No pre-existing process was terminated.
+- The exact latest HEAD therefore still requires hosted CI. Python 3.12/3.13, Windows PowerShell 7 and Linux PowerShell 7 local runs were not completed: the Remote Desktop bridge was occupied by pre-existing local processes. Windows PowerShell 7.6.11 availability was independently confirmed. No pre-existing process was terminated. Two early-lint failures were corrected on the same branch; the latest head's early lint is awaiting its queued rerun.
 - PR #1405 exact-head CI is queued; do not call it certified until all required checks complete successfully.
 - PR #1404's exact-head CI is independently complete: 10/10 success. It remains a separate Draft candidate.
 
