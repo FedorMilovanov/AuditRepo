@@ -44,6 +44,16 @@
   Реализации сохранились на текущем head `fc4b72ca`. RISMER проход 15 + серия MAX GB SOLO
   разобраны (закрыто/подтверждено/открыто). Пакет r22 интегрируется в MAIN малым PR.
 
+## Волна 25 (2026-12-23) — listbox/focus-return контракты + ce-verify на `16929cb`
+- Ветка восстановлена на remote (`f963f004`) после авто-delete при мерже #788; MAIN ушёл
+  вперёд — влит PR #789 (CONTOUR-08).
+- Новые контракты: `listbox.ts` (checkListboxAria; CE-L1 нашёл реальный пробел их
+  combobox — нет Home/End) + `focus-return.ts` (checkFocusReturn; CE-F1 по замерам
+  RISMER прохода 13). **84/84**.
+- ce-verify на новой голове #2536 `16929cb` (своя сборка, WebKit 27.2): CE-R2/R4/A1
+  стабильны PASS; остаток CE-R1 стабилен (имена 10.01px, zoomBtns=[] на 1024).
+- Исправлен фильтр цитат в ce-verify.cjs (Числ/Руф/1Цар проходили как «имена»).
+
 ## Следующий конкретный шаг
-- P3: listbox/focus-return контракты в ts/ (по образцу a11y.ts) + WebKit-прогон
-  `ce-verify` на каждой новой голове #2536 (инструмент готов, r22).
+- CE-F-сценарий для нового pushState/popstate history sync (`16929cb`) + полный прогон
+  их genealogy-browser-contract в WebKit; следить за остатками CE-R1 и ответом TACTILE.
