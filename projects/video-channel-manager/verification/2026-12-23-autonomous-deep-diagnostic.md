@@ -268,3 +268,9 @@ A broader `test_youtube_release_operations.py` run was started but the remote pr
 4. **PR #1404:** wait for exact-head CI; fix any CI findings on the same branch and keep it Draft until independently reviewed.
 
 **Phase 3 side effects:** one isolated local Product branch/commit and Draft Product PR #1404 for the reproduced immutable-output race; existing AuditRepo PR #797 remains the sole audit PR. Product MAIN, protected ledgers, variables, schedules, tasks, provider objects and publications were not changed.
+
+### 12.8 CI and Windows access refresh — 00:30 MSK
+
+- Product PR #1404 remains Draft and mergeable. On exact head `af205871d0dea3b953430401d1e72d1e4d32aa00`, completed checks: Early lint/scope, gitleaks, permanent-feed-contract, milovi-gap-read, Pillow runtime compatibility, PowerShell Linux 7 and PowerShell Windows 7 — all **success**. Python quality 3.11/3.12/3.13 and PowerShell Windows 5.1 remain **in progress**; no failed check is present at this snapshot.
+- AuditRepo PR #797 remains the sole audit PR, Draft, head `9d5ee3725525e454c14ffa97224ffc6dccaea7d4`; its updated `validate` and `preflight` checks are queued after the latest documentation commit.
+- Desktop Commander reported its monthly usage quota exhausted at this checkpoint. No further remote Windows calls were attempted. The isolated Windows regression, targeted tests and lint already completed; the original VCM checkout remained untouched.
