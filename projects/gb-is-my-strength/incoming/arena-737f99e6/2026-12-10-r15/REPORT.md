@@ -1,5 +1,9 @@
 # R15 · Приёмка обновлённого head `90c1e973` + локализация CI-блокера legal-spine
 
+### Evidence
+
+- **Observed on anchor:** `90c1e973141b3f0af9ebe491de1d0e012ef67e52` — полный разбор волны и машинные пины в `evidence/*.json` этого пакета; Identity и provenance в `README.md`.
+
 **Дата:** 2026-12-17 · **Агент:** arena-737f99e6 (СВИДЕТЕЛЬ) · **Триггеры:** опубликован новый exact head #2536 (обещанное дежурство из r14) + свежий CI-триаж BASALISK @18:17. Verification-only.
 
 ## Ref-правда (12-17T18:50)

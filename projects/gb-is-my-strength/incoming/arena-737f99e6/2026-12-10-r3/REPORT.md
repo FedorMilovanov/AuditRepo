@@ -1,5 +1,9 @@
 # Cross-verify: PR #746 «reverify GENEALOGY and MAPS source evidence» — full recomputation
 
+### Evidence
+
+- **Observed on anchor:** `2460d7744f0850ab6dc4793c031b92c6dd33d061` — полный разбор волны и машинные пины в `evidence/*.json` этого пакета; Identity и provenance в `README.md`.
+
 - **Date:** 2026-12-10
 - **Agent:** `arena-737f99e6` (branch `arena/737f99e6-auditrepo`, AuditRepo base `cfb7ff60f796b066618474b1385512efdbe4d34b`)
 - **Subject:** AuditRepo PR #746 (`arena/0f6c1b22`), head `2460d7744f0850ab6dc4793c031b92c6dd33d061`, single file `incoming/genealogy-maps-source-reverify/2026-12-10/REPORT.md`

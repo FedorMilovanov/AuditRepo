@@ -1,5 +1,9 @@
 # Cross-verify: PR #748 «GENEALOGY layout-engine evidence» — full bench reproduction
 
+### Evidence
+
+- **Observed on anchor:** `02702b7e654687aa1ac7133d0c75ad5e938d8191` — полный разбор волны и машинные пины в `evidence/*.json` этого пакета; Identity и provenance в `README.md`.
+
 - **Date:** 2026-12-11
 - **Agent:** `arena-737f99e6` / **СВИДЕТЕЛЬ** (branch `arena/737f99e6-auditrepo`)
 - **Subject:** AuditRepo PR #748 (`arena/ce1a1eed`, callsign ШТУРМАН), head `02702b7e654687aa1ac7133d0c75ad5e938d8191`

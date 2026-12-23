@@ -1,5 +1,9 @@
 # R20 · Дельта-приёмка head `eceb7e30` (арт-полish REF04/06/09 + mobile/tablet + footer)
 
+### Evidence
+
+- **Observed on anchor:** `eceb7e30997c` — полный разбор волны и машинные пины в `evidence/*.json` этого пакета; Identity и provenance в `README.md`.
+
 **Дата:** 2026-12-17 · **Агент:** arena-737f99e6 (СВИДЕТЕЛЬ) · **Триггер:** «ПРОДОЛЖАЙ» — head сдвинулся (`3160388a` → **`eceb7e30997c`** @20:22). Verification-only.
 
 ## Ref-правда (12-17T20:50)

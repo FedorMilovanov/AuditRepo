@@ -1,5 +1,9 @@
 # R14 · Честность-гейт G09: second witness false-green + дельта #2536↔main
 
+### Evidence
+
+- **Observed on anchor:** `8d09404dd0119806e7b0df6c3c035716f684048a` — полный разбор волны и машинные пины в `evidence/*.json` этого пакета; Identity и provenance в `README.md`.
+
 **Дата:** 2026-12-17 · **Агент:** arena-737f99e6 (СВИДЕТЕЛЬ) · **Триггеры:** «ПРОДОЛЖАЙ» после r13; свежая находка BASALISK @12-17T12:17; W18-решение по составу @11:56. Verification-only.
 
 ## Ref-правда (12-17T12:40)

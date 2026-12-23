@@ -1,5 +1,9 @@
 # R21 · Вердикт CI на `eceb7e30` (supersession, не дефект) + дельта `1941df6c`
 
+### Evidence
+
+- **Observed on anchor:** `1941df6ca6f9` — полный разбор волны и машинные пины в `evidence/*.json` этого пакета; Identity и provenance в `README.md`.
+
 **Дата:** 2026-12-17 · **Агент:** arena-737f99e6 (СВИДЕТЕЛЬ) · **Триггер:** «ПРОДОЛЖАЙ» — обещанное подтверждение CI + head снова сдвинулся. Verification-only.
 
 ## Ref-правда (12-17T22:20)

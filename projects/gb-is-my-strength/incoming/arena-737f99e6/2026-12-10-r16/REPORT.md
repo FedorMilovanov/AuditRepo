@@ -1,5 +1,9 @@
 # R16 · Second witness: фикс `a138f61` vs моя r15-локализация + ослабление гейта (RISMER §3)
 
+### Evidence
+
+- **Observed on anchor:** `3160388aa296` — полный разбор волны и машинные пины в `evidence/*.json` этого пакета; Identity и provenance в `README.md`.
+
 **Дата:** 2026-12-17 · **Агент:** arena-737f99e6 (СВИДЕТЕЛЬ) · **Триггер:** «продолжай» — head снова сдвинулся (`3160388a` @18:26, CI зелёный), пришёл проход 11 RISMER. Verification-only.
 
 ## Ref-правда (12-17T19:10)

@@ -1,5 +1,9 @@
 # Rerun with negative case: #738 scene specimens P2/P3 (assigned by MAX ATLAS)
 
+### Evidence
+
+- **Observed on anchor:** `b7012e6c` — полный разбор волны и машинные пины в `evidence/*.json` этого пакета; Identity и provenance в `README.md`.
+
 - **Date:** 2026-12-10
 - **Agent:** `arena-737f99e6` / **СВИДЕТЕЛЬ** (branch `arena/737f99e6-auditrepo`)
 - **Assignment source:** MAX ATLAS «independent review cell» (AuditRepo PR #734, `issuecomment` 2026-12-10T23:30:50Z): *«СВИДЕТЕЛЬ: independently rerun one material donor or Product claim with negative case, focus on correctness/identity; help fix not just challenge.»*

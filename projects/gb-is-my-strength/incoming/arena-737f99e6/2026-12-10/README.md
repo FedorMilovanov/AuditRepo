@@ -7,6 +7,7 @@
   remote ref создаётся первым push этой сессии)
 - Date: 2026-12-10
 - Product anchor (fetched): `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5` (main, 2026-12-10T10:45:05Z)
+- Evidence anchor: `850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5` — полный отчёт `REPORT.md`, бенчмарк `bench/`, исходные webp REF04/06/09 (identity и provenance выше)
 - AuditRepo anchor: `cfb7ff60f796b066618474b1385512efdbe4d34b`
 - Тип: research intake (GOLD research + historical archaeology + independent re-verification).
   Не Product implementation, не MASTER/WORK_QUEUE edit, не параллельный G09 UI-writer.
