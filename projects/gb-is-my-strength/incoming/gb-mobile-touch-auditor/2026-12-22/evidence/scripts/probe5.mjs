@@ -1,0 +1,22 @@
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+import chromium from '@sparticuz/chromium'; import { chromium as pw } from 'playwright-core';
+const DIST='/tmp/gb-product/dist'; const MIME={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.xml':'application/xml','.txt':'text/plain','.ico':'image/x-icon'};
+const s=http.createServer((req,res)=>{let p=decodeURIComponent(new URL(req.url,'http://x').pathname); if(p.endsWith('/'))p+='index.html'; const f=path.join(DIST,p); if(!fs.existsSync(f)){res.writeHead(404);return res.end();} res.writeHead(200,{'Content-Type':MIME[path.extname(f)]||'application/octet-stream'}); fs.createReadStream(f).pipe(res);});
+await new Promise(r=>s.listen(0,'127.0.0.1',r)); const base='http://127.0.0.1:'+s.address().port;
+const b=await pw.launch({executablePath:await chromium.executablePath(),args:[...chromium.args.filter(a=>a!=='--single-process'),'--no-sandbox']});
+const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2,serviceWorkers:'block'});
+const p=await ctx.newPage(); await p.route('**/*',r=>{const u=new URL(r.request().url()); u.hostname==='127.0.0.1'?r.continue():r.abort();});
+await p.goto(base+'/articles/dzhon-gill-chast-1-chelovek/',{waitUntil:'load'}); await p.waitForTimeout(1100);
+await p.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';});
+const para=await p.evaluate(()=>{const el=[...document.querySelectorAll('article p, main p')].find(e=>e.innerText.trim().length>150&&e.getBoundingClientRect().height>40); if(!el)return null; el.scrollIntoView({block:'center',behavior:'instant'}); return {text:el.innerText.slice(0,60)};});
+await p.waitForTimeout(400);
+const box=await p.evaluate(()=>{const el=[...document.querySelectorAll('article p, main p')].find(e=>e.innerText.trim().length>150&&e.getBoundingClientRect().height>40); const r=el.getBoundingClientRect(); return{x:r.x+10,y:r.y+16,w:r.width,h:r.height,ih:innerHeight};});
+console.log('para',JSON.stringify(para),'box',JSON.stringify(box));
+const cdp=await ctx.newCDPSession(p);
+async function drag(x1,y1,x2,y2,steps=12,hold=0){ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x1,y:y1,id:1}]}); if(hold)await p.waitForTimeout(hold); for(let i=1;i<=steps;i++) await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x1+(x2-x1)*i/steps,y:y1+(y2-y1)*i/steps,id:1}]}); await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]}); await p.waitForTimeout(500); }
+await drag(box.x, box.y, box.x+180, box.y+6);
+console.log('text-drag-selection', JSON.stringify(await p.evaluate(()=>({sel:window.getSelection()?.toString().slice(0,90)||'',len:window.getSelection()?.toString().length||0,scrollY}))));
+await p.evaluate(()=>window.getSelection()?.removeAllRanges());
+await drag(box.x, box.y, box.x, box.y, 1, 1000);
+console.log('long-press-1s', JSON.stringify(await p.evaluate(()=>({sel:window.getSelection()?.toString().slice(0,90)||'',len:window.getSelection()?.toString().length||0}))));
+await b.close(); s.close(); console.log('DONE5');

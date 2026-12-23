@@ -1,0 +1,214 @@
+[
+  {
+    "w": 320,
+    "h": 800,
+    "status": 200,
+    "initial": {
+      "scroll": 320,
+      "inner": 320,
+      "analytics": {
+        "text": "Аналитика",
+        "display": "none",
+        "visibility": "visible",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "parent": "reader-mobile-menu-trigger",
+        "aria": null
+      },
+      "search": {
+        "text": "",
+        "display": "grid",
+        "visibility": "visible",
+        "rect": {
+          "x": 226,
+          "y": 7,
+          "w": 44,
+          "h": 44
+        },
+        "parent": "mobile-top-bar",
+        "aria": "Поиск по сайту"
+      },
+      "save": {
+        "text": "",
+        "display": "grid",
+        "visibility": "visible",
+        "rect": {
+          "x": 136,
+          "y": 748,
+          "w": 44,
+          "h": 44
+        },
+        "parent": "reader-mobile-action-cluster",
+        "aria": "Добавить в Избранное"
+      },
+      "w57": "<html lang=\"ru\" data-reader-theme=\"light\" data-reader-text-mode=\"rich\" data-reader-motion=\"system\" data-reader-measure=\"normal\" data-reader-font-family=\"lora\" style=\"--gb-reader-font-scale: 1; --gb-reader-line-height: 1.6; --gb-reader-theme-ready: 1; --gb-read-pct: 0; --gb-read-active: 0; --visual-viewport-h: 800px; --keyboard-height: 0px;\" data-gb-reader-projection-ready=\"1\" data-gb-reader-tts-ready=\"2\" data-gb-print-geometry-owner=\"3\" data-gb-r"
+    },
+    "search": {
+      "open": "cp-backdrop is-open",
+      "visible": true,
+      "input": "Поиск по статьям и ссылкам…"
+    },
+    "errors": []
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "status": 200,
+    "initial": {
+      "scroll": 390,
+      "inner": 390,
+      "analytics": {
+        "text": "Аналитика",
+        "display": "none",
+        "visibility": "visible",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "parent": "reader-mobile-menu-trigger",
+        "aria": null
+      },
+      "search": {
+        "text": "",
+        "display": "grid",
+        "visibility": "visible",
+        "rect": {
+          "x": 252,
+          "y": 7,
+          "w": 44,
+          "h": 44
+        },
+        "parent": "mobile-top-bar",
+        "aria": "Поиск по сайту"
+      },
+      "save": {
+        "text": "",
+        "display": "grid",
+        "visibility": "visible",
+        "rect": {
+          "x": 340,
+          "y": 7,
+          "w": 44,
+          "h": 44
+        },
+        "parent": "mobile-top-bar",
+        "aria": "Добавить в Избранное"
+      },
+      "w57": "<html lang=\"ru\" data-reader-theme=\"light\" data-reader-text-mode=\"rich\" data-reader-motion=\"system\" data-reader-measure=\"normal\" data-reader-font-family=\"lora\" style=\"--gb-reader-font-scale: 1; --gb-reader-line-height: 1.6; --gb-reader-theme-ready: 1; --gb-read-pct: 0; --gb-read-active: 0; --visual-viewport-h: 844px; --keyboard-height: 0px;\" data-gb-reader-projection-ready=\"1\" data-gb-reader-tts-ready=\"2\" data-gb-print-geometry-owner=\"3\" data-gb-r"
+    },
+    "search": {
+      "open": "cp-backdrop is-open",
+      "visible": true,
+      "input": "Поиск по статьям и ссылкам…"
+    },
+    "errors": []
+  },
+  {
+    "w": 1188,
+    "h": 800,
+    "status": 200,
+    "initial": {
+      "scroll": 1188,
+      "inner": 1188,
+      "analytics": {
+        "text": "Аналитика",
+        "display": "block",
+        "visibility": "visible",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "parent": "reader-mobile-menu-trigger",
+        "aria": null
+      },
+      "search": {
+        "text": "",
+        "display": "grid",
+        "visibility": "visible",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "parent": "mobile-top-bar",
+        "aria": "Поиск по сайту"
+      },
+      "save": {
+        "text": "",
+        "display": "grid",
+        "visibility": "visible",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "parent": "mobile-top-bar",
+        "aria": "Добавить в Избранное"
+      },
+      "w57": "<html lang=\"ru\" data-reader-theme=\"light\" data-reader-text-mode=\"rich\" data-reader-motion=\"system\" data-reader-measure=\"normal\" data-reader-font-family=\"lora\" style=\"--gb-reader-font-scale: 1; --gb-reader-line-height: 1.6; --gb-reader-theme-ready: 1; --gb-read-pct: 0; --gb-read-active: 0; --visual-viewport-h: 800px; --keyboard-height: 0px;\" data-gb-reader-projection-ready=\"1\" data-gb-reader-tts-ready=\"2\" data-gb-print-geometry-owner=\"3\" data-gb-r"
+    },
+    "search": null,
+    "errors": []
+  },
+  {
+    "w": 1440,
+    "h": 900,
+    "status": 200,
+    "initial": {
+      "scroll": 1440,
+      "inner": 1440,
+      "analytics": {
+        "text": "Аналитика",
+        "display": "block",
+        "visibility": "visible",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "parent": "reader-mobile-menu-trigger",
+        "aria": null
+      },
+      "search": {
+        "text": "",
+        "display": "grid",
+        "visibility": "visible",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "parent": "mobile-top-bar",
+        "aria": "Поиск по сайту"
+      },
+      "save": {
+        "text": "",
+        "display": "grid",
+        "visibility": "visible",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "parent": "mobile-top-bar",
+        "aria": "Добавить в Избранное"
+      },
+      "w57": "<html lang=\"ru\" data-reader-theme=\"light\" data-reader-text-mode=\"rich\" data-reader-motion=\"system\" data-reader-measure=\"normal\" data-reader-font-family=\"lora\" style=\"--gb-reader-font-scale: 1; --gb-reader-line-height: 1.6; --gb-reader-theme-ready: 1; --gb-read-pct: 0; --gb-read-active: 0; --visual-viewport-h: 900px; --keyboard-height: 0px;\" data-gb-reader-projection-ready=\"1\" data-gb-reader-tts-ready=\"2\" data-gb-print-geometry-owner=\"3\" data-gb-r"
+    },
+    "search": null,
+    "errors": []
+  }
+]

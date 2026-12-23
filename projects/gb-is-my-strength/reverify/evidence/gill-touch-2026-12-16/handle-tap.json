@@ -1,0 +1,40 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "box": {
+      "x": 171,
+      "y": 295,
+      "width": 48,
+      "height": 3.765625
+    },
+    "top": "Закрыть настройки",
+    "afterTap": {
+      "open": false,
+      "aria": "true"
+    },
+    "afterClose": {
+      "open": false,
+      "focus": "mobSettingsBtn"
+    }
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "box": {
+      "x": 398,
+      "y": 128,
+      "width": 48,
+      "height": 1.65625
+    },
+    "top": "toc-sheet__head",
+    "afterTap": {
+      "open": true,
+      "aria": "false"
+    },
+    "afterClose": {
+      "open": false,
+      "focus": "mobSettingsBtn"
+    }
+  }
+]
