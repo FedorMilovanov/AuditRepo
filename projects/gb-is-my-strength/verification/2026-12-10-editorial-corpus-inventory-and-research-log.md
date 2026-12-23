@@ -16,7 +16,7 @@
 | 4 | `/articles/anatomiya-padeniya-pyat-stadiy/` | Пасторская серия (MDX) | `src/content/articles/anatomiya-padeniya-pyat-stadiy.mdx` | 31325 | Да | Ожидает глубокого редакционного аудита |
 | 5 | `/articles/cerkovnaya-disciplina-vlast-granicy-zashchita/` | Пасторская серия (MDX) | `src/content/articles/cerkovnaya-disciplina-vlast-granicy-zashchita.mdx` | 40868 | Да | Ожидает глубокого редакционного аудита |
 | 6 | `/articles/chto-bibliya-nazyvaet-serdcem/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro` | 49311 | Да | Ожидает глубокого редакционного аудита |
-| 7 | `/articles/diotrefy-nashego-vremeni/` | Церковное устройство (Astro) | `src/components/article-pilots/diotrophes/` | 96874 | Да | Ожидает глубокого редакционного аудита |
+| 7 | `/articles/diotrefy-nashego-vremeni/` | Церковное устройство (Astro) | `src/components/article-pilots/diotrophes/` + `data/diotrophes-wave11-*.json` | 96874 | Да | Завершено (E8, 2026-12-10); также MASTER `numeral agreement`/Speakable/print |
 | 8 | `/articles/dzhon-gill-chast-1-chelovek/` | Серия «Джон Гилл» (Astro) | `src/components/article-pilots/gill-part1/` | 86227 | Да | Ожидает глубокого редакционного аудита |
 | 9 | `/articles/dzhon-gill-chast-2-uchenyi/` | Серия «Джон Гилл» (Astro) | `src/components/article-pilots/gill-part2/` | 118010 | Да | Ожидает глубокого редакционного аудита |
 | 10 | `/articles/dzhon-gill-chast-3-nasledie/` | Серия «Джон Гилл» (Astro) | `src/components/article-pilots/gill-part3/` | 159571 | Да | Wave 6/AQ-10 (`WORK_QUEUE`: slug↔номер части) |
@@ -139,7 +139,8 @@
 5. **`/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/`** (`HermenevtikaBody.astro`) — **ЗАВЕРШЕНО ниже (2026-12-10)** (`HRM-01..HRM-09`; полная поабзацная сверка с оригиналом Abner Chou *TMSJ* 27/2, pp. 113–139 для `GBS-HERMENEUTIKA-TRANSLATION-AND-COPY-QUALITY`).
 6. **`/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/`** (`Rimlyanam7Body.astro`) — **ЗАВЕРШЕНО ниже (2026-12-10)** (`RIM7-01..RIM7-06`).
 7. **`/articles/nebo-sarsekim-jeremiah-39/`** (`nebo-sarsekim-jeremiah-39.mdx`, `NeboSarsekimArticlePage.astro`, `NeboTextWitness.astro`) — **ЗАВЕРШЕНО ниже (2026-12-10)** (`NSK-01..NSK-04`).
-8. **`/articles/diotrefy-nashego-vremeni/`**, **`/articles/20-antisovetov-pastoru/`**, серия **`/nagornaya/*`**, серия **`/articles/*serdce*`**.
+8. **`/articles/diotrefy-nashego-vremeni/`** (`DiotrophesPublishedPage.astro`, `DiotrophesDraft.astro`, `FaithfulWitnessSupplement.astro`) — **ЗАВЕРШЕНО ниже (2026-12-10)** (`DIO-01..DIO-07`).
+9. **`/articles/20-antisovetov-pastoru/`**, серия **`/nagornaya/*`**, серия **`/articles/*serdce*`**.
 
 ---
 
@@ -609,6 +610,38 @@
 ### 9.4. Открытый вопрос
 
 1. Стоит ли перенести `ogImage` у `nebo-sarsekim-jeremiah-39.mdx` (при соблюдении атрибуции CC BY-SA 4.0) на специализированное OG-превью таблички BM 114789 вместо общей заставки со свитком?
+
+---
+
+## 10. Исследование №8 · Диотрефы нашего времени (`/articles/diotrefy-nashego-vremeni/`)
+
+**Проверяемый слой:** `src/pages/articles/diotrefy-nashego-vremeni/index.astro` → `DiotrophesPageHead.astro`, `DiotrophesPublishedPage.astro`, `DiotrophesWave11Draft.astro`, `DiotrophesDraft.astro` + `FaithfulWitnessSupplement.astro` + `data/diotrophes-wave11-faithful-witness-{manifest,cases,responses,sources}.json` + `pastorSeriesConfig.ts` + `public/images/pastor-series/{mirror.webp,og-diotrefy-nashego-vremeni.webp}` (на якоре `5427d47bc345c7d4cdccd7a6f28f16ceceed89ef`).
+
+**Что уже учтено и не дублируется:** в `MASTER_BUG_MATRIX.md` уже зафиксированы `GBS-DIOTROPHES-NUMERAL-AGREEMENT` (историческая строка `Все двадцать один материала`), `SYS-READER-PROJECTION-SPEAKABLE-AUTHORITY-OVERWRITE` (перезапись `#pastoral-conclusion`), `SYS-READER-PRINT-EXCLUSION-POLICY-PARITY` (52 скрытых узла квиза) и `SYS-READING-TIME-PROGRESS-AUTHORITY` (35 мин).
+
+### 10.1. Краткая оценка качества
+
+Концептуально, пастырски и юридико-методологически материал **очень сильный**: дисциплинированно разделены уголовный приговор, гражданский иск/мировое соглашение, независимое расследование, проверка защиты уязвимых и церковное решение; библейское разграничение «сильного лидерства» и «диотрефства» (3 Ин. 5–12) взвешенное и консервативное; корректны хронологические уточнения в `readerStepCorrections` (письмо старейшин The Journey от апреля 2016 г. vs поздняя история 2017–2018 гг.; заявление совета Sovereign Grace 25.05.2013; заявление SWBTS 30.05/01.06.2018) и 20 перекрёстных ссылок на `#point-1..#point-20` в `/articles/20-antisovetov-pastoru/` (все якоря существуют).
+
+Вместе с тем полная вычитка `DiotrophesDraft.astro`, `FaithfulWitnessSupplement.astro`, `DiotrophesPageHead.astro` и визуальная проверка `mirror.webp` выявили **грубо неверный `alt`-текст главной иллюстрации**, **отсутствие прямых ссылок у 10 из 21 кейс-карточек (и 0 записей в `#sources` для 5 крупных кейсов)**, **противоречие «четыре действия» vs пять действий в 3 Ин. 9–10**, **остатки внутреннего языка конвейера (`RESEARCH_HOLD`) в карточках**, **латинизацию российских имён и непереведённую библиографию `#sources`**, **дрейф почти всех 19 заголовков в `pastorSeriesConfig.ts`** и **незавершённую правку `Все двадцать один материал различаются`**.
+
+### 10.2. Существенные и редакционные проблемы (`DIO-01..DIO-07`)
+
+| № | Локация (`5427d47b`) | Класс проблемы | Суть и доказательство |
+|---|---|---|---|
+| **DIO-01** | `DiotrophesDraft.astro:234` vs `DiotrophesPageHead.astro:40, 52` и `images/pastor-series/mirror.webp` | Ложный `alt`-текст главной иллюстрации | В `<img src="/images/pastor-series/mirror.webp">` (`L234`) указано *«Одинокая кафедра как образ пастырской власти, оставшейся без подотчётности»*. Визуальная проверка `mirror.webp` показывает, что **никакой кафедры на картинке нет**: там изображён служитель с пастушеским посохом, который смотрит в зеркало над раскрытой Библией и видит себя в золотой короне (именно это точно описано в `og:image:alt` и `twitter:image:alt` в `DiotrophesPageHead.astro:40, 52`). |
+| **DIO-02** | `DiotrophesDraft.astro:35–160, 165–206, 268–340` | Разрыв связей в `#sources` (10/21 карточек без прямой ссылки; 5 кейсов отсутствуют в `#sources`) | Функция `readerLinksForCard(card)` ищет совпадения только по 3-му элементу кортежей `sourceLinks` (`recordId`). Поскольку у `CREC Anselm Presbytery archive`, `Willow Creek institutional history`, `Royal Commission Case Study 18`, `Royal Commission findings release...`, `SWBTS statement regarding Paige Patterson`, `Thirtyone:eight completion statement` и др. не проставлен `recordId`, **10 из 21 карточек** (`mark-driscoll`, `bill-gothard`, `james-macdonald`, `cj-mahaney`, `doug-wilson`, `bill-hybels`, `brian-houston`, `rzim`, `nikolay-kuznetsov`, `evgeny-shin`) выводят лишь общую заглушку `<a href="#sources">Документы, источники и границы проверки</a>`. Причём **5 крупных кейсов** (*Mark Driscoll / Mars Hill*, *Bill Gothard / IBLP*, *James MacDonald / Harvest Bible Chapel*, *C. J. Mahaney / Sovereign Grace*, *Ravi Zacharias / RZIM*) вообще не имеют ни одной записи в основном 40-пунктном списке `#sources`, хотя ссылки на них уже есть в дополнении `diotrophes-wave11-faithful-witness-sources.json`. |
+| **DIO-03** | `DiotrophesDraft.astro:264–265` vs `L211, L248` | Внутреннее противоречие счёта (4 vs 5 действий в 3 Ин. 9–10) | Заголовок `L264` гласит `Диотреф в 3 Ин. 9–10: четыре действия, один корень`, но в следующем же предложении (`L265`), в `#short-summary` (`L248`) и в разборе квиза #1 (`L211`) перечислены **пять** действий: (1) «не принимает нас» (ст. 9), (2) поносит злыми словами (ст. 10), (3) сам не принимает братьев (ст. 10), (4) препятствует желающим (ст. 10), (5) изгоняет из церкви (ст. 10). Если имелись в виду четыре глагола ст. 10, это должно быть оговорено явно, иначе заголовок противоречит тексту. |
+| **DIO-04** | `DiotrophesDraft.astro:133, 141–142` | Утечка внутреннего рабочего языка (`RESEARCH_HOLD`) | В публичных карточках `Nikolay Kuznetsov` и `Evgeny Shin` читатель видит технический жаргон исследовательского конвейера: *«Исследовательский реестр содержит записи судебного решения и апелляции, но их точные публичные локаторы пока не восстановлены... Прямые цитаты запрещены до восстановления точного официального указателя»* и *«остаются на источниковой проверке»* (аналог класса `GBS-PUBLICATION-RESEARCH-SCAFFOLD-READER-LEAK`). Оговорку об отсутствии в открытом доступе полных текстов судебных актов следует перевести на естественный читательский язык. |
+| **DIO-05** | `DiotrophesDraft.astro:35–205, 290, 310`, `FaithfulWitnessSupplement.astro:142` | Латиница в российских именах и непереведённая библиография | В `caseCards` даже российские служители даны латиницей (`Stanislav Moskvitin / «Новое Творение»`, `Nikolay Kuznetsov / «Возрождение XXI век»`, `Evgeny Shin / «Христианская миссия»`); внутри русского текста английские имена оставлены без кириллизации и падежных окончаний (`на Mahaney`, `против Brian Houston`, `ответ самого MacDonald`, `к Morris`, `на Wilson`, `смерть Darrin Patrick`); все `40` записей `#sources` в `DiotrophesDraft.astro:165–205` не переведены на русский, в отличие от переведённого дополнения `readerSources` (`33` записи). |
+| **DIO-06** | `pastorSeriesConfig.ts:345–363` vs `DiotrophesDraft.astro` / `FaithfulWitnessSupplement.astro` | Дрейф почти всех 19 заголовков `partToc` | Якоря `19/19` валидны, но формулировки оглавления систематически расходятся с реальными `<h2>` (`Границы толкования` vs *Почему одного тревожного признака недостаточно*; `Захват власти` vs *Когда служение становится продолжением личности лидера*; `15 реальных путей` vs *Пятнадцать реальных путей*; `Дополнительные документы` vs *Документы и свидетельства: дополнительная подборка*; `За верность Христу` vs *Не только против зла — за верность Христу* и т.д.). |
+| **DIO-07** | `DiotrophesDraft.astro:344, 275` vs `FaithfulWitnessSupplement.astro:142, 165–168` | Незавершённая правка `L344` и разнобой ссылок по The Journey | К открытой строке `GBS-DIOTROPHES-NUMERAL-AGREEMENT`: на `5427d47b` окончание `материала` уже заменено на `материал`, но вся фраза **`Все двадцать один материал различаются`** по-прежнему не согласована (мн. ч. `Все ... различаются` с ед. ч. `двадцать один материал`; естественно: *«Двадцать один рассмотренный материал неоднороден»* / *«Каждый из двадцати одного материала имеет свой статус»*). Кроме того, в карточке `Darrin Patrick` (`DiotrophesDraft.astro:275`) стоит ссылка только на оригинальный `gallery.mailchimp.com/.../RemovalfromOfficeLetter.pdf`, а в дополнении (`FaithfulWitnessSupplement.astro:142`) для той же карточки — копия на `wthrockmorton.com` (вместе оба сведены лишь в `#positive-board-comparator`). |
+
+### 10.3. Открытые вопросы
+
+1. Планируется ли проставить недостающие `recordId` в `sourceLinks` (`WIL-01`, `HYB-01`, `HOU-01`, `HOU-03`, `BIC-05`, `TIM-03`, `PAT-04`, `FLE-05`, `PIL-06`) и пополнить основной `#sources` записями по 5 выпавшим кейсам (*Driscoll*, *Gothard*, *MacDonald*, *Mahaney*, *RZIM*)?
+2. Следует ли унифицировать стиль имён и заголовков списка источников (перевод `#sources` на русский язык по стандарту дополнения и кириллизация имён в прозе/российских кейсах)?
+
 
 
 
