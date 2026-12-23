@@ -230,7 +230,7 @@ The Chromium run `51447308458` built the exact production-like dist and executed
 - Browser Back/Forward on the L0/L1 cluster URL and reload preservation were exercised by the contract and passed.
 - Desktop print export: 4-page A4 PDF, 1440×775 print SVG, 110 text primitives and 199 paths.
 
-The nested spatial worker report says `conclusion: success` for exact product source SHA efd98e6. The top-level script later failed in `runNegativeWitnesses` with `legal-relation mutation was not rejected` (actual 0, expected 1), which is outside the spatial Atlas sub-contract. This must not be reported as a spatial Atlas failure or as a fully green overall browser-contract run.
+The nested spatial worker report says `conclusion: success` for exact product source SHA efd98e6. The top-level script later failed in `runNegativeWitnesses` with `legal-relation mutation was not rejected` (actual 0, expected 1). Inspection shows this is a stale test-harness fixture, not a legal-parent data validation failure: `installMutationFixture` injects CSS into `.genealogy-app .genealogy-person-relation`, but that selector has no match in the current HEAD (GitHub code search returned no matches; current PersonNode uses `genealogy-node` / `genealogy-compact-card`). The 20px mutation therefore changes no target, so the 44px touch-target guard never fires. This is outside the spatial Atlas sub-contract and should be fixed in the test harness by targeting the current relation control. Do not report it as a product legal-relation validation defect or as a spatial Atlas failure.
 
 Artifact: [Chromium spatial audit screenshots and result JSON](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51447308458/artifacts/17711011554).
 
