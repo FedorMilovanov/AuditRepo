@@ -286,6 +286,109 @@ The following assessment follows the eight-stanza text represented by the earlie
 
 **PHOS-008 decision:** retain research status. If the project proceeds, use the eight-stanza earliest attested text as the provisional text-critical base, with the opening `Intende` explicitly identified as the manuscript-attested psalmic prelude; offer the seven-stanza recension only as a received shorter form. The strict “not built on biblical models” criterion is not unconditionally passed by either form.
 
+## Continuation 2026-12-24 — separate primary-source review of the remaining 47
+
+The prior 106-row classification included 59 Luke 3 textual-sequence edges and the 47 non-Luke edges below. This continuation re-opened and individually checked the 47 non-Luke records against the primary biblical text. It does not treat a shared citation on person cards as evidence: each row below identifies the verse(s) that actually state the relation or the exact inference being made.
+
+| Result | Count |
+|---|---:|
+| VERIFIED | 43 |
+| PARTIALLY_VERIFIED | 2 |
+| DISPUTED | 1 |
+| UNVERIFIED | 1 |
+| **Total** | **47** |
+
+### Relation-by-relation matrix
+
+| # | Parent | Child | Relation | Primary text locator | Result | Individual finding |
+|---:|---|---|---|---|---|---|
+| 1 | Aaron | Eleazar | parent | [Exodus 6:23](https://mechon-mamre.org/p/pt/pt0206.htm); [Numbers 26:60](https://mechon-mamre.org/p/pt/pt0426.htm) | VERIFIED | Both passages explicitly list Eleazar among Aaron's sons. |
+| 2 | Adam | Abel | parent | [Genesis 4:1–2](https://mechon-mamre.org/p/pt/pt0104.htm) | PARTIALLY_VERIFIED | The narrative names Adam and Eve as Cain's parents, then says Eve bore Abel as Cain's brother; Adam's paternity of Abel is strongly implied by the same parental context, but v.2 does not name him. |
+| 3 | Adam | Cain | parent | [Genesis 4:1](https://mechon-mamre.org/p/pt/pt0104.htm) | VERIFIED | The verse explicitly says Adam knew Eve, she conceived and bore Cain. |
+| 4 | Amram | Aaron | parent | [Exodus 6:20](https://mechon-mamre.org/p/pt/pt0206.htm); [Numbers 26:59](https://mechon-mamre.org/p/pt/pt0426.htm) | VERIFIED | Both passages name Aaron as a child born to Amram and Jochebed. |
+| 5 | Amram | Miriam | parent | [Numbers 26:59](https://mechon-mamre.org/p/pt/pt0426.htm) | VERIFIED | The verse names Miriam as sister of Aaron and Moses, all born to Amram. |
+| 6 | Amram | Moses | parent | [Exodus 6:20](https://mechon-mamre.org/p/pt/pt0206.htm); [Numbers 26:59](https://mechon-mamre.org/p/pt/pt0426.htm) | VERIFIED | Both passages name Moses as a child born to Amram and Jochebed. |
+| 7 | Arpachshad | Shelah | parent | [Genesis 10:24](https://mechon-mamre.org/p/pt/pt0110.htm); 11:12 (Masoretic Text) | VERIFIED | Explicit in the MT genealogy. The Greek/Lukan tradition inserts Cainan between Arpachshad and Shelah; this edge must be tagged as MT-specific rather than treated as universal across textual traditions. |
+| 8 | Bethuel | Laban | parent | [Genesis 24:24, 29](https://mechon-mamre.org/p/pt/pt0124.htm); 29:5 | PARTIALLY_VERIFIED | Genesis 24 makes Laban Rebekah's brother and Rebekah Bethuel's daughter; Genesis 29:5 calls Laban son of Nahor (his grandfather). Bethuel→Laban is a strong family inference, not an explicit father-child sentence. |
+| 9 | Bethuel | Rebekah | parent | [Genesis 22:23](https://mechon-mamre.org/p/pt/pt0122.htm); 24:15, 24 | VERIFIED | Genesis 22:23 explicitly says Bethuel begot Rebekah; Genesis 24 independently identifies her as Bethuel's daughter. |
+| 10 | Cush | Nimrod | parent | [Genesis 10:8](https://mechon-mamre.org/p/pt/pt0110.htm) | VERIFIED | The Hebrew text explicitly says Cush begot Nimrod. |
+| 11 | Eleazar | Phinehas | parent | [Exodus 6:25](https://mechon-mamre.org/p/pt/pt0206.htm); [Numbers 25:7](https://mechon-mamre.org/p/pt/pt0425.htm); [1 Chronicles 6:4](https://mechon-mamre.org/p/pt/pt1306.htm) | VERIFIED | Exodus 6:25 explicitly names Phinehas as Eleazar's son; the other passages corroborate the identification. |
+| 12 | Ham | Canaan | parent | [Genesis 9:18](https://mechon-mamre.org/p/pt/pt0109.htm); 10:6 | VERIFIED | Genesis 9:18 calls Canaan Ham's son; Genesis 10:6 repeats the son-list. |
+| 13 | Ham | Cush | parent | [Genesis 10:6](https://mechon-mamre.org/p/pt/pt0110.htm) | VERIFIED | Explicit in the sons-of-Ham list. |
+| 14 | Ham | Egypt (Mizraim) | parent | [Genesis 10:6](https://mechon-mamre.org/p/pt/pt0110.htm) | VERIFIED | Explicit in the sons-of-Ham list; the Hebrew personal name is Mizraim, conventionally rendered Egypt. |
+| 15 | Ham | Put | parent | [Genesis 10:6](https://mechon-mamre.org/p/pt/pt0110.htm) | VERIFIED | Explicit in the sons-of-Ham list. |
+| 16 | Isaac | Esau | parent | [Genesis 25:19–26](https://mechon-mamre.org/p/pt/pt0125.htm) | VERIFIED | The narrative identifies Rebekah as Isaac's wife, says she conceived, names Esau and Jacob as twins, and states Isaac was sixty when she bore them. |
+| 17 | Israel | Asher | parent | [Genesis 35:10, 23–26](https://mechon-mamre.org/p/pt/pt0135.htm) | VERIFIED | Genesis 35:10 identifies Jacob as Israel; vv.23–26 list Asher among Jacob's sons. |
+| 18 | Israel | Benjamin | parent | [Genesis 35:10, 18, 23–26](https://mechon-mamre.org/p/pt/pt0135.htm) | VERIFIED | Genesis 35:18 names Benjamin's father in the birth narrative; vv.24,26 include Benjamin among Jacob's sons; v.10 establishes Jacob=Israel. |
+| 19 | Israel | Dan | parent | [Genesis 35:10, 25–26](https://mechon-mamre.org/p/pt/pt0135.htm) | VERIFIED | Dan is listed among the sons of Jacob; v.10 identifies Jacob as Israel. |
+| 20 | Israel | Gad | parent | [Genesis 35:10, 26](https://mechon-mamre.org/p/pt/pt0135.htm) | VERIFIED | Gad is listed among the sons of Jacob; v.10 identifies Jacob as Israel. |
+| 21 | Israel | Issachar | parent | [Genesis 35:10, 23, 26](https://mechon-mamre.org/p/pt/pt0135.htm) | VERIFIED | Issachar is listed among Jacob's sons; v.10 identifies Jacob as Israel. |
+| 22 | Israel | Joseph | parent | [Genesis 35:10, 24, 26](https://mechon-mamre.org/p/pt/pt0135.htm) | VERIFIED | Joseph is listed among Jacob's sons; v.10 identifies Jacob as Israel. |
+| 23 | Israel | Levi | parent | [Genesis 35:10, 23, 26](https://mechon-mamre.org/p/pt/pt0135.htm) | VERIFIED | Levi is listed among Jacob's sons; v.10 identifies Jacob as Israel. |
+| 24 | Israel | Naphtali | parent | [Genesis 35:10, 25–26](https://mechon-mamre.org/p/pt/pt0135.htm) | VERIFIED | Naphtali is listed among Jacob's sons; v.10 identifies Jacob as Israel. |
+| 25 | Israel | Reuben | parent | [Genesis 35:10, 23, 26](https://mechon-mamre.org/p/pt/pt0135.htm) | VERIFIED | Reuben is listed as Jacob's first-born; v.10 identifies Jacob as Israel. |
+| 26 | Israel | Simeon | parent | [Genesis 35:10, 23, 26](https://mechon-mamre.org/p/pt/pt0135.htm) | VERIFIED | Simeon is listed among Jacob's sons; v.10 identifies Jacob as Israel. |
+| 27 | Israel | Zebulun | parent | [Genesis 35:10, 23, 26](https://mechon-mamre.org/p/pt/pt0135.htm) | VERIFIED | Zebulun is listed among Jacob's sons; v.10 identifies Jacob as Israel. |
+| 28 | Japheth | Gomer | parent | [Genesis 10:2](https://mechon-mamre.org/p/pt/pt0110.htm) | VERIFIED | Explicit in the sons-of-Japheth list. |
+| 29 | Japheth | Javan | parent | [Genesis 10:2](https://mechon-mamre.org/p/pt/pt0110.htm) | VERIFIED | Explicit in the sons-of-Japheth list. |
+| 30 | Japheth | Madai | parent | [Genesis 10:2](https://mechon-mamre.org/p/pt/pt0110.htm) | VERIFIED | Explicit in the sons-of-Japheth list. |
+| 31 | Japheth | Magog | parent | [Genesis 10:2](https://mechon-mamre.org/p/pt/pt0110.htm) | VERIFIED | Explicit in the sons-of-Japheth list. |
+| 32 | Japheth | Meshech | parent | [Genesis 10:2](https://mechon-mamre.org/p/pt/pt0110.htm) | VERIFIED | Explicit in the sons-of-Japheth list. |
+| 33 | Japheth | Tiras | parent | [Genesis 10:2](https://mechon-mamre.org/p/pt/pt0110.htm) | VERIFIED | Explicit in the sons-of-Japheth list. |
+| 34 | Japheth | Tubal | parent | [Genesis 10:2](https://mechon-mamre.org/p/pt/pt0110.htm) | VERIFIED | Explicit in the sons-of-Japheth list. |
+| 35 | Kohath | Amram | parent | [Exodus 6:18](https://mechon-mamre.org/p/pt/pt0206.htm); [Numbers 26:58](https://mechon-mamre.org/p/pt/pt0426.htm) | VERIFIED | Exodus 6:18 lists Amram among Kohath's sons; Numbers 26:58 explicitly says Kohath begot Amram. |
+| 36 | Laban | Leah | parent | [Genesis 29:16, 23](https://mechon-mamre.org/p/pt/pt0129.htm) | VERIFIED | Genesis 29:16 explicitly says Laban had two daughters, Leah and Rachel; v.23 narrates Leah being given to Jacob. |
+| 37 | Laban | Rachel | parent | [Genesis 29:6, 16](https://mechon-mamre.org/p/pt/pt0129.htm) | VERIFIED | Genesis 29:6 identifies Rachel as Laban's daughter; v.16 names Rachel among Laban's two daughters. |
+| 38 | Levi | Kohath | parent | [Genesis 46:11](https://mechon-mamre.org/p/pt/pt0104.htm); [Exodus 6:16](https://mechon-mamre.org/p/pt/pt0206.htm) | VERIFIED | Both genealogical lists explicitly name Kohath among Levi's sons. |
+| 39 | Nahor | Bethuel | parent | [Genesis 22:20–23](https://mechon-mamre.org/p/pt/pt0122.htm) | VERIFIED | The passage says Milcah bore children to Nahor and lists Bethuel among them. |
+| 40 | Noah | Ham | parent | Genesis 5:32; 9:18; 10:1 | VERIFIED | Noah's sons are named in the genealogical notices; Genesis 9:18 explicitly calls Ham a son of Noah. |
+| 41 | Noah | Japheth | parent | Genesis 5:32; 10:1 | VERIFIED | The genealogical notices explicitly list Japheth among Noah's sons. |
+| 42 | Shem | Aram | parent | [Genesis 10:22](https://mechon-mamre.org/p/pt/pt0110.htm) | VERIFIED | Explicit in the sons-of-Shem list. |
+| 43 | Shem | Asshur | parent | [Genesis 10:22](https://mechon-mamre.org/p/pt/pt0110.htm) | VERIFIED | Explicit in the sons-of-Shem list. |
+| 44 | Shem | Elam | parent | [Genesis 10:22](https://mechon-mamre.org/p/pt/pt0110.htm) | VERIFIED | Explicit in the sons-of-Shem list. |
+| 45 | Shem | Lud | parent | [Genesis 10:22](https://mechon-mamre.org/p/pt/pt0110.htm) | VERIFIED | Explicit in the sons-of-Shem list. |
+| 46 | Terah | Sarah | parent | [Genesis 20:12](https://mechon-mamre.org/p/pt/pt0120.htm); 11:27–31; Rashi/Ibn Ezra on Genesis 20:12 | DISPUTED | Genesis 20:12 can be read as a literal paternal half-sister claim. Rashi identifies Sarah with Haran's daughter/Abraham's niece and treats grandchildren as children; Ibn Ezra rejects a literal sister genealogy and reads Abraham's words as an excuse. Genesis 11 does not explicitly identify Sarai as Haran's daughter. Keep disputed. |
+| 47 | Rahab | Salmon | spouse | [Matthew 1:5](https://www.biblegateway.com/passage/?search=Matthew%201%3A5); [Ruth 4:20–21](https://www.biblegateway.com/passage/?search=Ruth%204%3A20-21) | UNVERIFIED | Matthew 1:5 says Salmon fathered Boaz by Rahab; Ruth gives the Salmon→Boaz genealogy. Neither passage explicitly says Rahab and Salmon married. This evidence supports parentage, not a spouse edge. |
+
+### Specific interpretive findings
+
+**Adam → Abel.** Genesis 4:1 explicitly says Adam knew Eve and she bore Cain. Verse 2 says Eve again bore Abel, Cain's brother, but does not repeat Adam's name. The narrative context makes Adam's paternity strongly inferable; the edge is therefore PARTIALLY_VERIFIED under the strict “explicit parent stated” standard, not rejected.
+
+**Bethuel → Laban.** Genesis 24:24 identifies Rebekah as Bethuel's daughter; 24:29 identifies Laban as her brother. Genesis 29:5 calls Laban “son of Nahor,” which is genealogically broader than an explicit immediate father statement in this context. No verse directly says Bethuel fathered Laban. PARTIALLY_VERIFIED remains appropriate.
+
+**Terah → Sarah — DISPUTED (do not promote).** Three distinct readings must remain visible:
+1. **Literal paternal half-sister:** Genesis 20:12, read straightforwardly, says Sarah is Abraham's sister, daughter of his father but not his mother. This is defended by several traditional Christian commentators, including Keil/Delitzsch-type literal readings, Gill, and Haydock.
+2. **Niece / granddaughter of Terah:** Rashi identifies Sarah with Haran's daughter (via the Iscah tradition) and explains “daughter of my father” as granddaughter; grandchildren can be called children. Matthew Poole and other interpreters also allow this reading.
+3. **Rhetorical/defensive claim rather than literal kinship:** Ibn Ezra rejects the literal sister identification and argues that Genesis 11 would have identified Sarai as Terah's daughter if that were her actual relationship; he reads Abraham's words as an expedient excuse. Ramban debates the moral defence without independently proving the family edge.
+
+Genesis 11:27–31 names Terah's sons, identifies Milcah as Haran's daughter, and calls Sarai Terah's daughter-in-law; it does not explicitly say Sarai was Haran's daughter or Terah's daughter. The “Sarah = Iscah” identification is itself an interpretive/traditional identification, not an explicit statement in Genesis 11. Therefore the project must retain DISPUTED until its editorial policy explicitly chooses a reading; do not silently make Terah→Sarah a verified biological edge.
+
+**Rahab ↔ Salmon — UNVERIFIED as spouse.** Matthew 1:5 states that Salmon fathered Boaz by Rahab. Ruth 4:20–21 gives the Salmon→Boaz line. Neither says that Rahab and Salmon were married. A parentage edge and a spouse edge are not interchangeable.
+
+### Primary-source access notes
+
+The Hebrew–English Mechon-Mamre chapters linked in the matrix were opened and the relevant verse lines read. For the difficult Terah/Sarah question, the primary text was compared with Rashi, Ibn Ezra, Ramban, Matthew Poole, John Gill and Haydock; these are competing interpretations, not a consensus. The classification deliberately preserves the disagreement.
+
+## Luke 3 — resolution of the four name-sensitive relation edges
+
+The four graph edges under review are:
+1. Semein → Josech (Luke 3:26);
+2. Josech → Joda (Luke 3:26);
+3. Er → Joshua / Iesou (Luke 3:29);
+4. Joshua / Iesou → Eliezer (Luke 3:29).
+
+The following are manuscript-transcription and apparatus readings, not personal inspection of the original codex folios. The apparatus page reports:
+- **Luke 3:26:** Codex Sinaiticus (א) and Vaticanus (B) read Σεμεειν, Ιωσηχ, Ιωδα; Alexandrinus (A) reads Σεμεει, Ιωσηφ, Ιουδα. The latter two names correspond to the common variants “Joseph” and “Judah.” Codex Bezae (D) has a substantially different sequence at this point; Codex Washingtonianus (W) omits the verse.
+- **Luke 3:29:** Sinaiticus reads Ιησου, Ελιαζερ, Ιωριμ, Μαθθααθ, Λευει; Vaticanus reads Ιησου, Ελιεζερ, Ιωρειμ, Μαθθατ, Λευει; Alexandrinus reads Ιωση, Ελιεζερ, Ιωρειμ, Ματταθ, Λευει. Thus the disputed personal-name form is Ιησου (often rendered Joshua/Iesou) versus Ιωση (Jose); the other differences in Eliezer, Jorim and Matthat are spelling/transcription variants, not evidence for additional persons. Bezae again preserves a different list; W omits the verse.
+
+**Conclusion for the graph:** preserve the four adjacent edges as textual sequence edges in the chosen critical-text line; do not merge “Josech” with an unrelated Joseph or “Joda” with a separately identified Judah merely because the spellings resemble familiar biblical names. Store the manuscript alternatives as name-variant metadata. The two Luke 3:29 edges remain valid under the adopted Ιησου reading, but the English label “Joshua” must be documented as a transliteration/interpretation of the Greek name, not a proven identification with the Old Testament Joshua. The adjacent Jorim spelling and the Eliezer/Matthat spellings should also be preserved as variants, even though they are not the four edge identities in this review.
+
+Text/transcription and apparatus:
+- [Luke 3:26 manuscript transcriptions and apparatus](https://greeknewtestament.net/lk3-26)
+- [Luke 3:29 manuscript transcriptions and apparatus](https://greeknewtestament.net/lk3-29)
+
+The apparatus website is a secondary collation of manuscript readings. It is not a replacement for direct facsimile inspection or the NA28/UBS5 critical apparatus. The current graph's four relations are not to be promoted beyond “textual-sequence verified” until the project records its adopted critical edition and transliteration policy.
+
 ## Audit limitations and controls
 
 - The 106 relation classifications are an independent evidence review only. No `persons.json`, `relations.json`, `textual-assertions.json`, GB MAIN, Research MAIN, Reader, Atlas, YouTube, or production state was changed.
