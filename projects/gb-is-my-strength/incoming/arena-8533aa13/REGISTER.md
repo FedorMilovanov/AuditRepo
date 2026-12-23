@@ -14,6 +14,10 @@
 - Коллеги: CONTOUR-08 (`arena/08a46aa2`, PR #741) — взаимные перегоны 1:1 (их checkpoint `69a66f1c` воспроизведён: 25/25+8/8+8/8+9/9+15/15); TACTILE (#2536) — CE1–CE3, барьер, fit-floor, ARIA-контракт, проверка их фикса `3160388aa` PASS; RISMER (#2536) — проходы 12–14 разобраны, контракты выданы; АСТРО — meet-фикс в очереди.
 
 ## Что интегрировано в MAIN
+- **2026-12-23 (волна 25): PR #790 влит** — MAIN `82458486`: r23 (listbox/focus-return контракты,
+  84/84; ce-verify на `16929cb`; фикс фильтра цитат). CI preflight+validate PASS на `2031fe4f`.
+- **2026-12-23 (волна 24): PR #788 влит** — MAIN `ce2cacd4`: r22 (независимая проверка `1941df6ca`
+  в реальном WebKit 2388: CE-R2/R4/A1 PASS, CE-R1 частично; ce-verify.cjs).
 - **2026-12-17: PR #739 влит в MAIN** — merge-коммит `c733a5c1` (parents `37fabe66` + `fbde1917`).
   Волны 1–23 полностью на MAIN: 124 файла (incoming/arena-8533aa13 r1–r21 + REGISTER;
   prototype/genealogy-anchored-expansion: ts/ 12 src-модулей, 77 тестов, lab H1–H9).
@@ -54,6 +58,20 @@
   стабильны PASS; остаток CE-R1 стабилен (имена 10.01px, zoomBtns=[] на 1024).
 - Исправлен фильтр цитат в ce-verify.cjs (Числ/Руф/1Цар проходили как «имена»).
 
+## Волна 26 (2026-12-23) — CE-H: их history sync против focus-return контракта
+- **Найдены и подтверждены в runtime (WebKit 27.2, `16929cb`) три нарушения в их НОВОМ
+  pushState/popstate:** Back из L2 перескакивает L1 (L2 не пушит запись истории);
+  камера сбрасывается (519,117,k0.894 → 628,100,k0.644); фокус теряется (BODY).
+  Escape-путь при этом образцовый (камера байт-в-байт + фокус на opener 'abram').
+  Источник подтверждает: popstate ставит дефолт-камеру {460,60,0.64}.
+- Прогон их genealogy-browser-contract в WebKit через адаптер (1.62.1→1.65.2 +
+  launcher.sh): контракт дошёл до assertSplitLifecycle и упал на диалоге «Две
+  родословные Христа» (390×844) при ЗЕЛЁНОМ их CI на том же SHA → stack-чувствительность
+  контракта (webkit-2336/1.62.1 vs original WebKit 2388/1.65.2), НЕ регрессия продукта.
+  Прицельный probe: диалог не появляется, pageerror 0. Инструменты: ce-history.cjs,
+  ce-split.cjs (r24).
+
 ## Следующий конкретный шаг
-- CE-F-сценарий для нового pushState/popstate history sync (`16929cb`) + полный прогон
-  их genealogy-browser-contract в WebKit; следить за остатками CE-R1 и ответом TACTILE.
+- Ответ TACTILE (3 нарушения history sync + stack-наблюдение); следить за их фиксом
+  popstate; P3: WebKit-прогон CE-H на каждой новой голове; listbox/focus-return
+  расширение по мере новых замечаний.
