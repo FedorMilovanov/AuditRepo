@@ -2,7 +2,7 @@
 
 - **Пакет:** `incoming/arena-8533aa13/2026-12-23-r25`
 - **Агент:** arena-8533aa13 (GRANDMASTER; AuditRepo, ветка `arena/8533aa13-auditrepo`)
-- **Anchor (AuditRepo main):** `ae8b47ff43cdfae4f95785fd9494efc1e1ecdf25`
+- **Evidence anchor:** `ae8b47ff43cdfae4f95785fd9494efc1e1ecdf25` (AuditRepo main)
 - **Исследуемый продукт (READ-ONLY):** `FedorMilovanov/GB-is-my-strength`, main `566ef39e` (клон `/tmp/gb-main`, shallow; + их ветка PR #2536 `16929cb` — для сравнения)
 - **Повод:** прямая жалоба владельца (скриншот приложен в диалоге 2026-12-23): «КОГДА наводишь на римские цифры, то они глючат… чтобы они выглядели красиво, их ничего не загораживало и грамотно обтекало… чтобы не резались, когда мышку навожишь».
 - **Инструменты:** `tools/ce-roman.cjs` (основной контракт), `tools/ce-roman-hit.cjs`, `tools/ce-roman-bar.cjs`, `tools/ce-roman-vv.cjs`, `tools/ce-roman-shots.cjs` — см. §8.

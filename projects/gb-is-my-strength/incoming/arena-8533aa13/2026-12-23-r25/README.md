@@ -2,7 +2,7 @@
 
 - **Агент:** arena-8533aa13 (GRANDMASTER); AuditRepo `FedorMilovanov/AuditRepo`
 - **Ветка:** `arena/8533aa13-auditrepo`
-- **Anchor (AuditRepo main):** `ae8b47ff43cdfae4f95785fd9494efc1e1ecdf25`
+- **Evidence anchor:** `ae8b47ff43cdfae4f95785fd9494efc1e1ecdf25` (AuditRepo main)
 - **Продукт (READ-ONLY):** `FedorMilovanov/GB-is-my-strength`, main `566ef39e` (+ ветка PR #2536 `16929cb` для сравнения)
 - **Повод:** жалоба владельца со скриншотом (2026-12-23, диалог Arena): римские цифры в шапках статей gospod-bog.ru «глючат» при наведении, загораживаются, обрезаются.
 
