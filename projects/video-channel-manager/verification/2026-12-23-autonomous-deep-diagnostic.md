@@ -382,3 +382,44 @@ The lock remains filesystem-local, not a distributed lock service. Separate per-
 - Final local rerun on Windows 11 / Python 3.11.9: focused three-file suite **39 PASS**; broader eight-file YouTube regression suite exit code **0**; Ruff check and format, compileall and `git diff --check` PASS.
 - Product PR #1405 latest tested head remains `bb07e688bae84c6ad2db35e8f8532771e8d4bf63`. Hosted checks at this read: early lint, gitleaks, milovi-gap-read, permanent-feed-contract, PowerShell Linux 7, Windows PowerShell 5.1 and Windows PowerShell 7 all PASS; Python quality 3.11/3.12/3.13 still in progress. Do not claim exact-head CI complete until all three finish.
 - The PR description was updated with the additional crash-window, PID-reuse and cleanup-isolation evidence. It remains Draft and unmerged.
+
+
+## 15. Phase 5 — Telegram dispatch claims, no-replay and retry-policy audit
+
+**Status:** source/test re-verification of the existing Telegram writer; no Product mutation or provider call.
+
+### 15.1 Exact anchors
+
+- Product MAIN: `acf85313674413addc714d0d9d3b5bfeedfd529d`; post-merge MAIN CI after docs-only PR #1403: `51428851256` successful.
+- Durable Telegram state read in the prior checkpoint: `state/lordchrist-telegram@0f560437e11b62f0c95be7c85eb044080eac9ff3`.
+- Reviewed source: `telegram_dispatch_claim.py` blob `3a29fd40d0d94d26347727790266359844dfdc7e`; `telegram_multichannel_state.py` blob `811ef9360e9cbb6be31a972573e62978f1a05c46`; `telegram_multichannel_outcome.py` blob `e1042f5b001a4f9ac4bf2cf0f18b02105cd3af16`; `telegram_retry_policy.py` blob `03d0fda44809feb8d4011eff31d127bfa02ade8b`; generic CLI blob `deba1e4d9ebf6d18032c175e88ce6e6413639e69`.
+- Existing regressions: `tests/test_telegram_dispatch_claim.py` blob `6753758dab5b430d6136c933beec4fcaf189c00d`; `tests/test_telegram_multichannel_outcome.py` blob `67b9e3fcf70fffdec59adc5c77380c42c94d1b24`; `tests/test_telegram_retry_policy.py` blob `a0db95f0497ad8dfe887c936bb9aff1b99d173e8`.
+
+### 15.2 Claim-before-provider transaction
+
+The generic non-audio send path verifies the exact committed ledger and dispatch envelope on the canonical protected state ref, then calls `consume_dispatch_claim()` before entering `_send_exact_payload()`. Claim consumption requires:
+- exact clean checkout HEAD equal to the expected base and current remote branch tip;
+- no prior outcome, claim or lease for this attempt;
+- an immutable claim envelope plus lease metadata bound to the exact envelope SHA-256;
+- a commit whose only changed paths are that claim and lease, with exact parent, contents and recorded lease;
+- non-forced push followed by exact remote HEAD readback.
+
+A lost push response or failed witness is a reconciliation stop, not permission to re-enter. `verify_committed_dispatch_claim()` is a read-only witness check; `describe_claim()` always reports `resend_permitted=false`, including a proven-dead local claimant. The V6 quote path also consumes its protected claim before its one provider request.
+
+### 15.3 Regression coverage and conclusion
+
+Existing tests exercise two clean clones racing for one claim (one winner), stale-clone rejection, lost-push witness, dirty checkout, changed base, claim-vs-skip race, outcome without claim, live/dead claimant diagnosis, exact claim/lease witness, tampered envelope/lease, orphan lease, missing remote ref and path redirection. Generic outcome tests distinguish verified receipt, proven no-effect and `may_exist`; old outcomes cannot resolve a different intent.
+
+**No new defect was confirmed in the inspected claim transaction.** This is source/test evidence, not a new live provider canary or a claim that every external filesystem behaves like GitHub's protected ref.
+
+### 15.4 Retry policy is deliberately non-executing
+
+- `GenericProviderOutcome` can carry retryability, an exact integer `Retry-After` and an observation timestamp only for a bound no-effect outcome. `may_exist` is never retryable.
+- Applying a retryable proven-no-effect outcome stores a `RetryAttempt` bound to intent, run/attempt, release digest, payload digest, dispatch mode and timestamps. The ledger row returns to `pending`, but `pending_blocker()` rejects any non-pristine pending row; strict-next and expiry cannot silently select it again.
+- `plan_recorded_retry()` is a pure evaluator returning `WAIT`, `RECONCILE_REQUIRED` or `REVIEW_DUE`. Its docstring and contract explicitly state that even `REVIEW_DUE` is not send authority. The V6 `review_failed_retry()` path is diagnostic; it does not dispatch. No automatic retry writer was found in the inspected workflow/source path.
+- Issue [#1308](https://github.com/FedorMilovanov/video-channel-manager/issues/1308) remains OPEN and explicitly reserves the decision to the owner. Its required future design is a **fresh intent**, not replay: exact release/payload/target binding, proven no effect, distinct run provenance, valid delay, bounded attempts/window, daily budget and a new consumed claim. Do not infer activation from stored retry evidence or a `REVIEW_DUE` result.
+- PR [#1397](https://github.com/FedorMilovanov/video-channel-manager/pull/1397) remains OPEN on stale base `5800fa0c`. It adds only a low-level V9 single-attempt primitive with synthetic Git/fake-provider tests; selector, initializer, scheduler routing and V9 activation are absent. It is not a live retry executor and must be reconciled to current MAIN before any future merge.
+
+### 15.5 Safety disposition
+
+No Telegram API calls, sends, replays, protected-state writes or retry activation were performed in this audit. Preserve the existing single-writer group, claims, leases, receipts and no-replay behavior. Keep the retry work as an owner decision under #1308; continue independent source/test work without opening a competing Telegram writer.
