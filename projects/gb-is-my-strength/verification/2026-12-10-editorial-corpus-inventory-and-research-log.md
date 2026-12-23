@@ -41,9 +41,9 @@
 | 29 | `/articles/otstuplenie-chto-govorit-bibliya/` | Серия «Отступление» (MDX) | `src/content/articles/otstuplenie-chto-govorit-bibliya.mdx` | 48755 | Да | Завершено (E8, 2026-12-10; `APO-01..APO-07`) |
 | 30 | `/articles/otstupniki-biblii-iuda-saul-ierovoam-dimas/` | Серия «Отступление» (MDX) | `src/content/articles/otstupniki-biblii-iuda-saul-ierovoam-dimas.mdx` | 37943 | Да | Завершено (E8, 2026-12-10; `APO-01..APO-07`) |
 | 31 | `/articles/petr-i-iuda-padenie-ili-otstuplenie/` | Серия «Отступление» (MDX) | `src/content/articles/petr-i-iuda-padenie-ili-otstuplenie.mdx` | 41692 | Да | Завершено (E8, 2026-12-10; `APO-01..APO-07`) |
-| 32 | `/articles/podrostok-za-kadrom-chto-delat-tserkvi/` | Подростковая/семейная серия (MDX) | `src/content/articles/podrostok-za-kadrom-chto-delat-tserkvi.mdx` | 80278 | Да | Ожидает глубокого редакционного аудита |
-| 33 | `/articles/podrostok-za-kadrom-dvoynaya-zhizn/` | Подростковая/семейная серия (MDX) | `src/content/articles/podrostok-za-kadrom-dvoynaya-zhizn.mdx` | 92846 | Да | Ожидает глубокого редакционного аудита |
-| 34 | `/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/` | Подростковая/семейная серия (MDX) | `src/content/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya.mdx` | 114587 | Да | Ожидает глубокого редакционного аудита |
+| 32 | `/articles/podrostok-za-kadrom-chto-delat-tserkvi/` | Подростковая/семейная серия (MDX) | `src/content/articles/podrostok-za-kadrom-chto-delat-tserkvi.mdx` | 80278 | Да | Завершено (E8, 2026-12-10; `TEEN-01..TEEN-06`) |
+| 33 | `/articles/podrostok-za-kadrom-dvoynaya-zhizn/` | Подростковая/семейная серия (MDX) | `src/content/articles/podrostok-za-kadrom-dvoynaya-zhizn.mdx` | 92846 | Да | Завершено (E8, 2026-12-10; `TEEN-01..TEEN-06`) |
+| 34 | `/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/` | Подростковая/семейная серия (MDX) | `src/content/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya.mdx` | 114587 | Да | Завершено (E8, 2026-12-10; `TEEN-01..TEEN-06`) |
 | 35 | `/articles/priznaki-zdorovoy-cerkvi/` | Пасторская серия (MDX) | `src/content/articles/priznaki-zdorovoy-cerkvi.mdx` | 35337 | Да | Завершено (E8, 2026-12-10; `PAS-01..PAS-07`) |
 | 36 | `/articles/religioznoe-serdce/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/religioznoe/ReligioznoeBody.astro` | 28890 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 37 | `/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/` | Богословие / Экзегетика / Пастораль (Astro) | `src/components/article-pilots/rimlyanam7/Rimlyanam7Body.astro` | 60033 | Да | Завершено (E8, 2026-12-10; `RIM7-01..RIM7-06`, сверх Wave 6 `W6-07`) |
@@ -58,7 +58,7 @@
 | 46 | `/articles/serdce-pod-skorbyu/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/serdce-skorb/SerdceSkorbBody.astro` | 32290 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 47 | `/articles/serdce-spravochnik/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/serdce-spravochnik/SerdceSpravochnikBody.astro` | 34245 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 48 | `/articles/skrytye-idoly-serdca/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/skrytye-idoly/SkrytyeIdolyBody.astro` | 35478 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
-| 49 | `/articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya/` | Подростковая/семейная серия (MDX) | `src/content/articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya.mdx` | 87085 | Да | Ожидает глубокого редакционного аудита |
+| 49 | `/articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya/` | Подростковая/семейная серия (MDX) | `src/content/articles/sovershennoletie-roditelskaya-vlast-chto-menyaetsya.mdx` | 87085 | Да | Завершено (E8, 2026-12-10; `TEEN-01..TEEN-06`) |
 | 50 | `/articles/sovest-vnutrenniy-sud/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/sovest/SovestBody.astro` | 42738 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 51 | `/articles/starye-dorozhki-serdca/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/starye-dorozhki/StaryeDorozhkiBody.astro` | 40459 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 52 | `/articles/steven-lawson-samoobman-i-publichnyy-golos/` | Серия «Сердце» / Публикация (Astro) | `src/pages/articles/steven-lawson-samoobman-i-publichnyy-golos/index.astro` | 1409 | Нет | Wave 6 (W6-01..03: LAW-41, TMU overlap) |
@@ -68,8 +68,8 @@
 | 56 | `/articles/tma-na-serdce/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/tma-na-serdce/TmaNaSerdceBody.astro` | 59579 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 57 | `/articles/vernye-i-neizvestnye-zdorovoe-pastyrstvo/` | Пасторская серия (MDX) | `src/content/articles/vernye-i-neizvestnye-zdorovoe-pastyrstvo.mdx` | 44308 | Да | Завершено (E8, 2026-12-10; `PAS-01..PAS-07`) |
 | 58 | `/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti/` | Подростковая/семейная серия (MDX) | `src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx` | 98774 | Да | Wave 6/E5 (Гилл V.I–II подтверждён) |
-| 59 | `/articles/vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya/` | Подростковая/семейная серия (MDX) | `src/content/articles/vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya.mdx` | 80735 | Да | Ожидает глубокого редакционного аудита |
-| 60 | `/articles/vzroslyy-rebenok-ushel-kontakt-pokayanie-vozvrashchenie/` | Подростковая/семейная серия (MDX) | `src/content/articles/vzroslyy-rebenok-ushel-kontakt-pokayanie-vozvrashchenie.mdx` | 78305 | Да | Ожидает глубокого редакционного аудита |
+| 59 | `/articles/vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya/` | Подростковая/семейная серия (MDX) | `src/content/articles/vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya.mdx` | 80735 | Да | Завершено (E8, 2026-12-10; `TEEN-01..TEEN-06`) |
+| 60 | `/articles/vzroslyy-rebenok-ushel-kontakt-pokayanie-vozvrashchenie/` | Подростковая/семейная серия (MDX) | `src/content/articles/vzroslyy-rebenok-ushel-kontakt-pokayanie-vozvrashchenie.mdx` | 78305 | Да | Завершено (E8, 2026-12-10; `TEEN-01..TEEN-06`) |
 | 61 | `/baptisty-rossii/dva-sezda-1884/` | Книга «Баптисты России» (Astro) | `src/components/baptisty-rossii/BaptistyRossiiDvaSezda1884Body.astro` | 44437 | Да | Wave 2/3/5 (`BCH-1884-01/02`, PR #2309 леакс) |
 | 62 | `/baptisty-rossii/goneniya-i-sovest/` | Книга «Баптисты России» (Astro) | `src/components/baptisty-rossii/BaptistyRossiiGoneniyaISovestBody.astro` | 51837 | Да | Wave 2 (`1919`) |
 | 63 | `/baptisty-rossii/` | Хаб «Баптисты России» | `src/components/baptisty-rossii/BaptistyRossiiBookLanding.astro` | 23839 | Да | Хаб/навигация/карта |
@@ -869,6 +869,43 @@
 
 1. Когда будет перебалансирован банк `APOSTASY_LEARNING_QUIZ` (`28/30` с `correctIndex: 0`), исправлено склонение `Кранмер` (`→ Кранмера`) в квизе и `apostasySeriesConfig.ts` и убрана внутренняя заметка про `TGC` / `doctrinal authority` из `#sources`?
 2. Будут ли унифицированы ссылки на Пс. 77/78 и 105/106, уточнена подпись Зах. 7:11–12 в Части I и добавлен `#sources` в `partToc`?
+
+---
+
+## 17. Исследование №15: Подростковая и семейная серия «Подросток за кадром» (6 ранее не проверенных MDX-маршрутов + общий слой, 2026-12-10)
+
+### 17.1. Проверенные файлы и метрики (commit `5427d47bc345c7d4cdccd7a6f28f16ceceed89ef`)
+
+- **Конфигурация, макет, медиа, хаб:** `teenSeriesConfig.ts`, `teenSeriesMedia.ts`, `TeenSeriesArticlePage.astro`, `TeenSeriesCorrectionBoundary.astro`, `src/pages/podrostok-za-kadrom/index.astro` + `6` `.astro`-обёрток. Совместно с ранее проверенной Частью D (`vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx`, Wave 6/E5) закрыта вся 7-шаговая серия.
+- **Сводка по 6 MDX-файлам:**
+  - `podrostok-za-kadrom-dvoynaya-zhizn.mdx` (Шаг 1): `7 183` слова, заявлено `32` мин, `2` внутр. / `15` внеш. ссылок, `9/17` `<h2>` в `partToc`.
+  - `podrostok-za-kadrom-roditelyam-posle-razoblacheniya.mdx` (Шаг 2): `8 564` слова, заявлено `43` мин, `2` внутр. / `24` внеш. ссылок, `6/15` `<h2>` напрямую в `partToc` (`+4` через `<span id>`).
+  - `podrostok-za-kadrom-chto-delat-tserkvi.mdx` (Шаг 3): `5 967` слов, заявлено `39` мин, `0` внутр. / `13` внеш. ссылок, `10/22` `<h2>` в `partToc`.
+  - `vzroslyy-rebenok-ushel-kontakt-pokayanie-vozvrashchenie.mdx` (Шаг 4 / Companion A): `5 899` слов, заявлено `37` мин, `0` внутр. / `11` внеш. ссылок, `10/22` `<h2>` в `partToc`.
+  - `vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya.mdx` (Шаг 5 / Companion B): `5 800` слов, заявлено `36` мин, `0` внутр. / `7` внеш. ссылок, `11/26` `<h2>` в `partToc`.
+  - `sovershennoletie-roditelskaya-vlast-chto-menyaetsya.mdx` (Шаг 6 / Companion C): `6 280` слов, заявлено `35` мин, `3` внутр. / `9` внеш. ссылок, `11/31` `<h2>` в `partToc`.
+
+### 17.2. Положительная оценка и верификация источников
+
+- **Содержимое, Синодальный текст и границы утечек:** все проверенные библейские цитаты (`Пс. 50:14, 19`, `2 Кор. 7:10–11`, `Притч. 28:13`, `2 Тим. 2:22`, `Мф. 5:27–30`, `1 Кор. 6:12–20`, `1 Фес. 4:3–8`, `Притч. 5:15–20`, `Втор. 21:18–21`) согласуются с `public-domain-russyn.json`. В отличие от ряда других серий, рабочие директивы `Research PR #187 / HOLDs / AUDIT / Companion A–D` в строках `29–37` всех 6 MDX корректно убраны в `{/* ... */}`-комментарии и не выводятся в публичный HTML.
+- **Эмпирические, исторические и медиа-источники:** по веб-поиску подтверждены отчёт Pew Research Center (*Teens, Social Media and AI Chatbots*, 09.12.2025: `97%` ежедневный интернет, `40%` почти постоянно онлайн), доклад UNICEF Innocenti (*Through Children’s Eyes*, 2026: `21` страна, проект *Disrupting Harm*), метаанализ Anne J. Maheux et al. (*Journal of Adolescence* 78, 2020: 62–66, `DOI: 10.1016/j.adolescence.2019.12.002`, выборка `626` подростков), обращение Чарльза Сперджена *Do Not Sin Against the Child* (`MTP #3237`, произнесено в 1877 г., опубликовано 16.02.1911), том IV гл. 2 *Body of Practical Divinity* Джона Гилла (`ccel.org/ccel/gill/practical.v.ii.html`) и статья Дипака Реджу *Churches Cooperating in Pastoring* (`9marks.org`). Все `.webp`-пути из `teenSeriesMedia.ts` физически присутствуют в `public/images/teen-series/`, а сумма `readingProgressDoneMin` сходится с `TOTAL_MIN = 264`.
+
+### 17.3. Существенные и редакционные проблемы (`TEEN-01..TEEN-06`)
+
+| № | Локация (`5427d47b`) | Класс проблемы | Суть и доказательство |
+|---|---|---|---|
+| **TEEN-01** | `teenSeriesConfig.ts:30–40` + все 6 `partToc` массивов vs `<h2>` в MDX | Неполное покрытие `partToc` (`<50%`) и 4 устаревших `<span id>` в Части II | Во всех 6 статьях `partToc` пропускает `#istochniki` и больше половины реальных `<h2>` (`9/17`, `10/22`, `10/22`, `11/26`, `11/31`), расходясь с текстом заголовков. В Части II (`teenParentsToc`) 4 якоря (`#urovni-trebovaniy`, `#kak-vyglyadit-pokayanie`, `#ispravit-vred`, `#bog-daet-serdce`) больше не совпадают ни с одним `<h2>`, а висят на скрытых `<span id="...">`-заглушках после переписывания разделов (`#granitsy-tela-v-seme`, `#pravda-po-chastyam`, `#vlast-bez-tiranii`, `#gnev-nepokornost-beschinstvo`, `#rebenok-kotoryy-est` вовсе не попали в оглавление). |
+| **TEEN-02** | `vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya.mdx:46`; `podrostok-za-kadrom-dvoynaya-zhizn.mdx`; `roditelyam.mdx`; `chto-delat-tserkvi.mdx`; `teenSeriesConfig.ts` | Грамматический сбой и англицизмы в публичном интерфейсе/источниках | В `vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya.mdx:46` допущена грубая опечатка управления: `требовать духовных слов, которых ты на самом деле не веришь` (пропущен предлог **`в`** + падеж → должно быть **`в которые`**). Также в видимом тексте, конфиге (`#sovet-ne-veto`) и `#sources` встречаются непереведённые английские термины/названия (`veto`, `Ofsted`, `RAINN`, `grooming`, `Second London Baptist Confession`). |
+| **TEEN-03** | `podrostok-za-kadrom-chto-delat-tserkvi.mdx`, `vzroslyy-rebenok-ushel-kontakt-pokayanie-vozvrashchenie.mdx`, `vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya.mdx` | `0` внутренних ссылок в теле шагов 3–5 | В отличие от Частей I, II и C (`2–3` ссылки в теле), шаги `3, 4, 5 из 7` не содержат ни одной внутренней ссылки на соседние статьи серии. |
+| **TEEN-04** | Все 6 MDX-файлов (`bref` и `readingTime`) | Неактивные `<button class="bref">` и перекос `readingTime` | В каждом файле оставлены `2–3` пустые кнопки-заглушки `<button class="bref">` (итого `16` узлов; см. `GBS-SCRIPTURE-AFFORDANCE-PLACEHOLDER-ONLY`). При этом `7 183` слова Части I оценены в `32` мин (`~224` сл/мин), а `5 967` слов Части III — в `39` мин (`~153` сл/мин). |
+| **TEEN-05** | `#sources` всех 6 MDX-файлов | Разнобой доменов для Баптистского исповедания 1689 г. и Сперджена | Ссылки на 1689 LBCF разнесены по **3 разным хостам** и форматам (`baptistconfession.org/harmony/17` в I, `the1689.org/chapters/...` в II/III/C, `the1689confession.com/1689/chapter-...` в B), а *Do Not Sin Against the Child* Сперджена в Части II ведёт на `answersingenesis.org`, а в Части III — на `spurgeon.org`. |
+| **TEEN-06** | `chto-delat-tserkvi.mdx:696–731`; `ushel.mdx:815–856`; `sovershennoletie.mdx:1083–1119` | Публичные 22–36-пунктные блоки `### Контроль формулировок` в `#sources` | В конец `#Источники и сверка` в III, A и C вынесены громоздкие списки негативных оговорок (`«Эта статья сознательно не утверждает, что…»`), выглядящие как внутренний аудит-чек-лист в читательской зоне и отсутствующие в Частях I, II и B. |
+
+### 17.4. Открытые вопросы
+
+1. Когда в `vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya.mdx:46` будет исправлено `которых → в которые`, синхронизирован `partToc` (включая 4 устаревших якоря Части II и `#istochniki`) и унифицированы ссылки 1689 LBCF / Сперджена?
+2. Стоит ли сократить или вынести из читательского подвала `#sources` в Частях III, A и C многопунктные списки `Контроль формулировок` и пересчитать `readingTime` по единой скорости чтения?
+
 
 
 
