@@ -1,0 +1,322 @@
+[
+ {
+  "vp": {
+   "w": 1440,
+   "h": 900
+  },
+  "pg": "/articles/dzhon-gill-chast-1-chelovek/",
+  "rect": {
+   "x": 1084.2578125,
+   "y": 695.7109375,
+   "w": 34.984375,
+   "h": 120.953125
+  },
+  "hit": "SPAN.gb-roman.gb-series-mark.gbs2-kinetic",
+  "stack": [
+   "SPAN.gb-roman.gb-series-mark.gbs2-kinetic",
+   "P.reveal.article-desc.revealed",
+   "HEADER.article-header.gbs2-head",
+   "MAIN.",
+   "DIV.page-wrap",
+   "DIV.gbs2-world"
+  ],
+  "numPE": "auto",
+  "vis": "visible",
+  "disp": "block",
+  "hitIsNum": true,
+  "inViewport": true,
+  "hoverAfter": {
+   "hov": true,
+   "tf": "matrix(1.045, 0, 0, 1.045, 0, -60.476563)",
+   "bg": "linear-gradient(165deg, rgb(236, 213, 165) 8%, rgb"
+  }
+ },
+ {
+  "vp": {
+   "w": 1440,
+   "h": 900
+  },
+  "pg": "/articles/dzhon-gill-chast-4-ekzeget/",
+  "rect": {
+   "x": 1049.96875,
+   "y": 695.7109375,
+   "w": 103.5625,
+   "h": 120.953125
+  },
+  "hit": "SPAN.gb-roman.gb-series-mark.gbs2-kinetic",
+  "stack": [
+   "SPAN.gb-roman.gb-series-mark.gbs2-kinetic",
+   "P.reveal.article-desc.revealed",
+   "HEADER.article-header.gbs2-head",
+   "MAIN.",
+   "DIV.page-wrap",
+   "DIV.gbs2-world"
+  ],
+  "numPE": "auto",
+  "vis": "visible",
+  "disp": "block",
+  "hitIsNum": true,
+  "inViewport": true,
+  "hoverAfter": {
+   "hov": true,
+   "tf": "matrix(1.045, 0, 0, 1.045, 0, -60.476563)",
+   "bg": "linear-gradient(165deg, rgb(236, 213, 165) 8%, rgb"
+  }
+ },
+ {
+  "vp": {
+   "w": 1366,
+   "h": 768
+  },
+  "pg": "/articles/dzhon-gill-chast-1-chelovek/",
+  "rect": {
+   "x": 1081.15625,
+   "y": 691.2109375,
+   "w": 33.1875,
+   "h": 114.734375
+  },
+  "hit": "SPAN.gb-roman.gb-series-mark.gbs2-kinetic",
+  "stack": [
+   "SPAN.gb-roman.gb-series-mark.gbs2-kinetic",
+   "P.reveal.article-desc.revealed",
+   "HEADER.article-header.gbs2-head",
+   "MAIN.",
+   "DIV.page-wrap",
+   "DIV.gbs2-world"
+  ],
+  "numPE": "auto",
+  "vis": "visible",
+  "disp": "block",
+  "hitIsNum": true,
+  "inViewport": true,
+  "hoverAfter": {
+   "hov": true,
+   "tf": "matrix(1.045, 0, 0, 1.045, 0, -57.367188)",
+   "bg": "linear-gradient(165deg, rgb(236, 213, 165) 8%, rgb"
+  }
+ },
+ {
+  "vp": {
+   "w": 1366,
+   "h": 768
+  },
+  "pg": "/articles/dzhon-gill-chast-4-ekzeget/",
+  "rect": {
+   "x": 1048.6328125,
+   "y": 691.2109375,
+   "w": 98.234375,
+   "h": 114.734375
+  },
+  "hit": "SPAN.gb-roman.gb-series-mark.gbs2-kinetic",
+  "stack": [
+   "SPAN.gb-roman.gb-series-mark.gbs2-kinetic",
+   "P.reveal.article-desc.revealed",
+   "HEADER.article-header.gbs2-head",
+   "MAIN.",
+   "DIV.page-wrap",
+   "DIV.gbs2-world"
+  ],
+  "numPE": "auto",
+  "vis": "visible",
+  "disp": "block",
+  "hitIsNum": true,
+  "inViewport": true,
+  "hoverAfter": {
+   "hov": true,
+   "tf": "matrix(1.045, 0, 0, 1.045, 0, -57.367188)",
+   "bg": "linear-gradient(165deg, rgb(236, 213, 165) 8%, rgb"
+  }
+ },
+ {
+  "vp": {
+   "w": 1280,
+   "h": 800
+  },
+  "pg": "/articles/dzhon-gill-chast-1-chelovek/",
+  "rect": {
+   "x": 952.453125,
+   "y": 713.0390625,
+   "w": 31.09375,
+   "h": 107.515625
+  },
+  "hit": "DIV.mobile-bottom-bar",
+  "stack": [
+   "DIV.mobile-bottom-bar",
+   "SPAN.gb-roman.gb-series-mark.gbs2-kinetic",
+   "P.reveal.article-desc.revealed",
+   "HEADER.article-header.gbs2-head",
+   "MAIN.",
+   "DIV.page-wrap"
+  ],
+  "numPE": "auto",
+  "vis": "visible",
+  "disp": "block",
+  "hitIsNum": false,
+  "inViewport": true,
+  "hoverAfter": {
+   "hov": false,
+   "tf": "matrix(1, 0, 0, 1, 0, -53.757813)",
+   "bg": "none"
+  }
+ },
+ {
+  "vp": {
+   "w": 1280,
+   "h": 800
+  },
+  "pg": "/articles/dzhon-gill-chast-4-ekzeget/",
+  "rect": {
+   "x": 921.96875,
+   "y": 713.0390625,
+   "w": 92.0625,
+   "h": 107.515625
+  },
+  "hit": "DIV.mobile-bottom-bar",
+  "stack": [
+   "DIV.mobile-bottom-bar",
+   "SPAN.gb-roman.gb-series-mark.gbs2-kinetic",
+   "P.reveal.article-desc.revealed",
+   "HEADER.article-header.gbs2-head",
+   "MAIN.",
+   "DIV.page-wrap"
+  ],
+  "numPE": "auto",
+  "vis": "visible",
+  "disp": "block",
+  "hitIsNum": false,
+  "inViewport": true,
+  "hoverAfter": {
+   "hov": false,
+   "tf": "matrix(1, 0, 0, 1, 0, -53.757813)",
+   "bg": "none"
+  }
+ },
+ {
+  "vp": {
+   "w": 1024,
+   "h": 768
+  },
+  "pg": "/articles/dzhon-gill-chast-1-chelovek/",
+  "rect": {
+   "x": 830.84375,
+   "y": 695.1953125,
+   "w": 24.875,
+   "h": 86.015625
+  },
+  "hit": "DIV.mobile-bottom-bar",
+  "stack": [
+   "DIV.mobile-bottom-bar",
+   "SPAN.gb-roman.gb-series-mark.gbs2-kinetic",
+   "P.reveal.article-desc.revealed",
+   "HEADER.article-header.gbs2-head",
+   "MAIN.",
+   "DIV.page-wrap"
+  ],
+  "numPE": "auto",
+  "vis": "visible",
+  "disp": "block",
+  "hitIsNum": false,
+  "inViewport": true,
+  "hoverAfter": {
+   "hov": false,
+   "tf": "matrix(1, 0, 0, 1, 0, -43.007813)",
+   "bg": "none"
+  }
+ },
+ {
+  "vp": {
+   "w": 1024,
+   "h": 768
+  },
+  "pg": "/articles/dzhon-gill-chast-4-ekzeget/",
+  "rect": {
+   "x": 806.453125,
+   "y": 695.1953125,
+   "w": 73.65625,
+   "h": 86.015625
+  },
+  "hit": "DIV.mobile-bottom-bar",
+  "stack": [
+   "DIV.mobile-bottom-bar",
+   "SPAN.gb-roman.gb-series-mark.gbs2-kinetic",
+   "P.reveal.article-desc.revealed",
+   "HEADER.article-header.gbs2-head",
+   "MAIN.",
+   "DIV.page-wrap"
+  ],
+  "numPE": "auto",
+  "vis": "visible",
+  "disp": "block",
+  "hitIsNum": false,
+  "inViewport": true,
+  "hoverAfter": {
+   "hov": false,
+   "tf": "matrix(1, 0, 0, 1, 0, -43.007813)",
+   "bg": "none"
+  }
+ },
+ {
+  "vp": {
+   "w": 900,
+   "h": 700
+  },
+  "pg": "/articles/dzhon-gill-chast-1-chelovek/",
+  "rect": {
+   "x": 792.0703125,
+   "y": 671.203125,
+   "w": 21.859375,
+   "h": 75.59375
+  },
+  "hit": "DIV.mobile-bottom-bar",
+  "stack": [
+   "DIV.mobile-bottom-bar",
+   "P.reveal.article-desc",
+   "SPAN.gb-roman.gb-series-mark.gbs2-kinetic",
+   "HEADER.article-header.gbs2-head",
+   "MAIN.",
+   "DIV.page-wrap"
+  ],
+  "numPE": "auto",
+  "vis": "visible",
+  "disp": "block",
+  "hitIsNum": false,
+  "inViewport": false,
+  "hoverAfter": {
+   "hov": false,
+   "tf": "matrix(1, 0, 0, 1, 0, -37.796875)",
+   "bg": "none"
+  }
+ },
+ {
+  "vp": {
+   "w": 900,
+   "h": 700
+  },
+  "pg": "/articles/dzhon-gill-chast-4-ekzeget/",
+  "rect": {
+   "x": 770.640625,
+   "y": 684.390625,
+   "w": 64.71875,
+   "h": 75.59375
+  },
+  "hit": "DIV.mobile-bottom-bar",
+  "stack": [
+   "DIV.mobile-bottom-bar",
+   "P.reveal.article-desc",
+   "SPAN.gb-roman.gb-series-mark.gbs2-kinetic",
+   "HEADER.article-header.gbs2-head",
+   "MAIN.",
+   "DIV.page-wrap"
+  ],
+  "numPE": "auto",
+  "vis": "visible",
+  "disp": "block",
+  "hitIsNum": false,
+  "inViewport": false,
+  "hoverAfter": {
+   "hov": false,
+   "tf": "matrix(1, 0, 0, 1, 0, -37.796875)",
+   "bg": "none"
+  }
+ }
+]
