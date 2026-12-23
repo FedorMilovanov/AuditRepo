@@ -1,0 +1,32 @@
+{
+  "wave": "r20",
+  "checkedAt": "2026-12-17T20:50:00Z",
+  "subject": "Delta acceptance of #2536 head eceb7e30997c (art polish REF04/06/09 + mobile/tablet + footer framing)",
+  "refs": {
+    "productPR2536": {"state": "OPEN", "head": "eceb7e30997c", "prevHead": "3160388aa296", "commit": "eceb7e30997c [20:22] feat(genealogy): polish G09 spatial art direction across REF04/06/09, mobile/tablet, and footer framing", "mergeable": "MERGEABLE", "ciAtCheckTime": "34 total / 0 fail / 29 pending / 1 pass (production-like job ~25min — green confirmation deferred to next scan)"}
+  },
+  "contractChange": {
+    "file": "scripts/genealogy-spatial-contract.mjs +2/-4",
+    "verdict": "SSOT refactor, NOT a weakening — but with one honest observation",
+    "before": "contract hardcoded its own fan literals leafW=148 leafH=66 pitch=71 gap=18",
+    "after": "imports L0_FAN_METRICS from spatialScene.ts (component's own constants)",
+    "fanMetricsChanged": {"old": "148x66 pitch 71 gap 18", "new": "136x62 pitch 67 gap 12 (spatialScene.ts:34-39)", "note": "design change accompanying art polish — smaller fan leaves"},
+    "guardsRetained": ["fan boxes within l0.bounds X/Y (contract :224-225)", "pairwise boxesOverlap=false across anchors+clusters+fan (:231-239)", "browser contract floor: leaf.height >= 34 (genealogy-browser-contract.mjs:1976) — 62 >= 34 passes; theme control >=36 (:1884)"],
+    "observation": "static contract can no longer catch a component-side fan-metric change by itself (imports the same source); backstop = browser height>=34 floor + bounds/overlap asserts. Acceptable, recorded — not a blocker"
+  },
+  "invariantsIntact": [
+    {"check": "sceneLevel formula", "pin": "SpatialAtlasView.tsx:235 const sceneLevel: 'l0'|'l1' = nav.clusterId ? 'l1' : 'l0'", "verdict": "INTACT"},
+    {"check": "focus restoration family", "pin": "17 matches for data-g09-legal-spine|fan-person|anchor|nav-toggle; pendingFocusRef :371/:386-401; popSpatialBack import :53", "verdict": "INTACT"},
+    {"check": "overlap asserts in spatial contract", "pin": ":113 l0Boxes pairwise, :142/:148 jacob/son boxes", "verdict": "INTACT"},
+    {"check": "art markers from r15", "pin": "8 combined matches: v2-draft, «Авраам — Сара», SPATIAL_L0_ERA_BANDS, EditorialOrnament", "verdict": "PRESERVED"}
+  ],
+  "artDelta": [
+    {"what": "new spatialIcons.tsx (+98)", "detail": "inline SVG emblems (person/ark/tent/ladder/lion/crown/cross/menorah/camel/ram/tribes...), provenance header: adapted from scripts/genealogy-build/lib/icons.mjs + palette.mjs + christ-halo.mjs, pure TSX no external assets — aligns with owner directive (emblem system where portraits not approved)"},
+    {"what": "rails narrowed", "detail": "left 204→184px, right 242→218px — more stage area (CSS delta)"},
+    {"what": "legend → stage-footer", "detail": ".g09-legend absolute overlay replaced by .g09-stage-footer flex; html:has([data-g09-spatial]) scroll-padding-top:0; rodosloviye scroll-margin-top:0 — footer framing fix"},
+    {"what": "touch handling", "detail": ".g09-svg-wrap position:relative flex:1 min-height:0 touch-action:none — mobile gesture fix"},
+    {"what": "TSX +238/-126, spatialScene +118/-90", "detail": "art polish across REF04/06/09 + mobile/tablet per commit message; medallion/ring constants re-derived (r=104/rx=325 literals no longer greppable — geometry now computed, not pinned)"}
+  ],
+  "crossLanes": {"shturmanDeltaPass": "offered by ШТУРМАН in their 20:09 comment (their lane)", "rismerReacceptance": "still pending on previous head; will need to re-run against eceb7e30", "ownerArtPass": "pending — this commit IS art-polish material for that pass"},
+  "openItems": ["CI 29 pending at check time — confirm green on next scan", "RISMER re-acceptance of eceb7e30", "owner art pass (frames)", "r18 residuals unchanged (floating print → SYSTEM, photo-provenance → MAX/ASTRO)"]
+}

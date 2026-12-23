@@ -1,0 +1,14 @@
+{
+ "l1-coord": {
+  "exit": 1,
+  "output": "FAIL l1-coord[negative-case]: injected +0.5 drift detected"
+ },
+ "fanpair": {
+  "exit": 1,
+  "output": "FAIL l0-fancurve[negative-case]: injected dropped pair detected"
+ },
+ "cluster": {
+  "exit": 1,
+  "output": "FAIL l0-cluster[negative-case]: injected member-set change detected"
+ }
+}

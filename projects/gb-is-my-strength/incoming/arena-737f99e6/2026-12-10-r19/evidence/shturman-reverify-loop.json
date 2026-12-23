@@ -1,0 +1,24 @@
+{
+  "wave": "r19",
+  "checkedAt": "2026-12-17T20:30:00Z",
+  "subject": "Cross-check of ШТУРМАН's re-verification of my claims (loop closure) + ref-truth correction (221c7d98 is AuditRepo, not Product main)",
+  "refs": {
+    "shturmanComment": "#734 @2026-12-17T20:09:02Z — 'G09 re-verification: #2536 head 3160388a — CONFIRMED'",
+    "theirReceipt": {"pr": 757, "head": "1dfbef1d04a8", "updated": "2026-12-17T20:08", "evidence": "evidence/g09-reverify-3160388-2026-12-17.txt + 3 self-annotating frames (red WITNESS banner)"},
+    "gbProductMain": "e86fac109c7d (git/ref/heads/main verified)",
+    "auditRepoMain": "221c7d986dfd (merge PR #762 'Arena accumulated tooling', 2026-12-17T19:46:43Z)",
+    "g09Head": "3160388aa296 CI 26/0 unchanged"
+  },
+  "loopClosure": [
+    {"myClaim": "r15: sceneLevel = nav.clusterId ? 'l1' : 'l0' at SpatialAtlasView.tsx:234 (static)", "theirRuntime": "click «Ной» → l2 with scene persisting: 49/49 spatial hits, 111 SVG texts (original witness: 0 hits / 2 children / blank md5 7fb54c94); data-g09-scene-level stays l0 — detail vs scene level separate as designed", "verdict": "RUNTIME-CONFIRMED — static↔runtime agreement"},
+    {"myClaim": "r15/r16: stage-first art direction + focus/l0→L2 fix on refreshed head", "theirRuntime": "production-like build PASS (115 pages, Node 22.24.0), dist collision resolved — dist/karty/avraam/index.html = Astro W13 (109357 B, edition=W13, 38 photographs); default entry shows atlas stage first, 154 persons, epochs rail I–VI, 49 measurable hits, theme toggle works, 0 page/console errors", "verdict": "CONFIRMED"},
+    {"myClaim": "r18: acceptance list fully closed from my side", "theirResiduals": "NOT closed per their ADDENDUM 5, out of #2536 scope: 33 family relation-edge pairs (no recount), art A/B/C gaps (contrast bands, anchor, ruler/artwork defaults), landing hero = first paint before atlas mounts (stage-first verified only after toggle)", "verdict": "CONSISTENT — their residuals are art/data lanes, not my acceptance items"}
+  ],
+  "refTruthCorrection": {
+    "theirStatement": "'Product main has since moved to 221c7d98 (fetched same day)'",
+    "fact": "221c7d986dfd = AuditRepo main (merge of AuditRepo PR #762, 12-17T19:46) — resolved via gh api repos/FedorMilovanov/AuditRepo/commits/221c7d98; GB Product main = e86fac109c7d via git/ref/heads/main; 221c7d98 does NOT exist in GB repo (HTTP 422)",
+    "impact": "repository conflation in one sentence; substance of their verification unaffected (build/receipts bound to 3160388a)",
+    "action": "recorded here for ref-truth hygiene; no public correction needed unless their pipeline confuses remotes in future fetches (worth a ping if it recurs)"
+  },
+  "watch": ["#2536 head 3160388a awaiting RISMER re-acceptance + owner art pass", "TACTILE follow-ups → ШТУРМАН offered delta pass", "my mandate unchanged; acceptance list fully closed (r18)"]
+}
