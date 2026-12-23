@@ -401,9 +401,12 @@ The page references used by the Hymnology Archive are:
 - pp. 267–268 — structure and composition;
 - pp. 273–275 — Latin hymn text.
 
-The Archive explicitly attributes these page references to Fontaine. The full 1992 book itself was not obtained or read in this session; these are verified bibliographic/page pointers, not an independent collation of Fontaine's text or apparatus. No final reading of the critical apparatus is claimed.
+The Archive explicitly attributes these page references to Fontaine. The full 1992 book itself was not obtained or read in this session; these are verified bibliographic/page pointers, not an independent collation of Fontaine's text or apparatus. The publisher's official catalogue lists the book at 704 pages and marks it out of stock; the 1993 Persée review and a Namur seminary library catalogue record 695 pages, so the pagination total differs between records. The Namur catalogue lists a physical reading-room copy as available. Thus the critical edition is bibliographically and physically locatable, but not freely accessible online in the sources opened here. No final reading of the critical apparatus is claimed.
 
 Bibliographic and page-reference records:
+- [Official Éditions du Cerf catalogue — 704 pp., ISBN 9782204043304, out of stock](https://www.editionsducerf.fr/librairie/hymnes/)
+- [Namur seminary library catalogue — physical copy marked available in reading room](https://biblio.seminairedenamur.be/opac_css/index.php?id=16291&lvl=notice_display)
+- [Persée 1993 review — bibliographic record and 695-page count](https://www.persee.fr/doc/bec_0373-6237_1993_num_151_1_450689_t1_0198_0000_003)
 - [BnF/CCFr catalogue record](https://ccfr.bnf.fr/portailccfr/ark:/16871/001793028)
 - [Hymnology Archive, footnotes 1, 4, 6, 8](https://www.hymnologyarchive.com/veni-redemptor-gentium)
 - [BnF catalogue search record](https://catalogue.bnf.fr/affiner.do?afficheRegroup=false&critereRecherche=&index=TOUS3&listeAffinages=FacDis_130&motRecherche=&nbResultParPage=100&numNotice=11888642&triResultParPage=4&trouveDansFiltre=NoticePUB&typeNotice=p)
