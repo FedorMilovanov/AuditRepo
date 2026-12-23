@@ -1,0 +1,218 @@
+[
+  {
+    "name": "gill",
+    "mode": "top-short",
+    "scroll": {
+      "top": 0,
+      "max": 685
+    },
+    "point": {
+      "x": 195,
+      "y": 174
+    },
+    "dy": 50,
+    "after": {
+      "visible": true,
+      "class": "toc-overlay is-open",
+      "aria": "false",
+      "lock": "1",
+      "focus": "",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "mode": "top-long",
+    "scroll": {
+      "top": 0,
+      "max": 685
+    },
+    "point": {
+      "x": 195,
+      "y": 174
+    },
+    "dy": 150,
+    "after": {
+      "visible": false,
+      "class": "toc-overlay",
+      "aria": "true",
+      "lock": null,
+      "focus": "mobPartTocBtn",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "errors": []
+  },
+  {
+    "name": "gill",
+    "mode": "scrolled-long",
+    "scroll": {
+      "top": 300,
+      "max": 685
+    },
+    "point": {
+      "x": 195,
+      "y": 174
+    },
+    "dy": 150,
+    "after": {
+      "visible": true,
+      "class": "toc-overlay is-open",
+      "aria": "false",
+      "lock": "1",
+      "focus": "",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "mode": "top-short",
+    "scroll": {
+      "top": 0,
+      "max": 841
+    },
+    "point": {
+      "x": 195,
+      "y": 174
+    },
+    "dy": 50,
+    "after": {
+      "visible": true,
+      "class": "toc-overlay is-open",
+      "aria": "false",
+      "lock": "1",
+      "focus": "",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "mode": "top-long",
+    "scroll": {
+      "top": 0,
+      "max": 841
+    },
+    "point": {
+      "x": 195,
+      "y": 174
+    },
+    "dy": 150,
+    "after": {
+      "visible": false,
+      "class": "toc-overlay",
+      "aria": "true",
+      "lock": null,
+      "focus": "mobPartTocBtn",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "errors": []
+  },
+  {
+    "name": "heart",
+    "mode": "scrolled-long",
+    "scroll": {
+      "top": 300,
+      "max": 841
+    },
+    "point": {
+      "x": 195,
+      "y": 174
+    },
+    "dy": 150,
+    "after": {
+      "visible": true,
+      "class": "toc-overlay is-open",
+      "aria": "false",
+      "lock": "1",
+      "focus": "",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "errors": []
+  },
+  {
+    "name": "herm",
+    "mode": "top-short",
+    "scroll": {
+      "top": 0,
+      "max": 173
+    },
+    "point": {
+      "x": 195,
+      "y": 206
+    },
+    "dy": 50,
+    "after": {
+      "visible": true,
+      "class": "hmsheet is-open",
+      "aria": "false",
+      "lock": "1",
+      "focus": "hmSheetClose",
+      "path": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/"
+    },
+    "errors": []
+  },
+  {
+    "name": "herm",
+    "mode": "top-long",
+    "scroll": {
+      "top": 0,
+      "max": 173
+    },
+    "point": {
+      "x": 195,
+      "y": 206
+    },
+    "dy": 150,
+    "after": {
+      "visible": false,
+      "class": "hmsheet",
+      "aria": "true",
+      "lock": null,
+      "focus": "hmSectionBtn",
+      "path": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/"
+    },
+    "errors": []
+  },
+  {
+    "name": "herm",
+    "mode": "scrolled-long",
+    "scroll": {
+      "top": 173,
+      "max": 173
+    },
+    "point": {
+      "x": 195,
+      "y": 206
+    },
+    "dy": 150,
+    "after": {
+      "visible": true,
+      "class": "hmsheet is-open",
+      "aria": "false",
+      "lock": "1",
+      "focus": "hmSheetClose",
+      "path": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/"
+    },
+    "errors": []
+  },
+  {
+    "name": "nag",
+    "mode": "top-short",
+    "error": "TimeoutError: locator.boundingBox: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#btocOverlay').locator('.btoc-head').first()\n",
+    "errors": []
+  },
+  {
+    "name": "nag",
+    "mode": "top-long",
+    "error": "TimeoutError: locator.boundingBox: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#btocOverlay').locator('.btoc-head').first()\n",
+    "errors": []
+  },
+  {
+    "name": "nag",
+    "mode": "scrolled-long",
+    "error": "TimeoutError: locator.boundingBox: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#btocOverlay').locator('.btoc-head').first()\n",
+    "errors": []
+  }
+]
