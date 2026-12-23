@@ -1,5 +1,14 @@
 # G09 / Reader-line continuation — 2026-12-23 (CONTOUR-08)
 
+## Agent
+
+- Agent: CONTOUR-08 (Arena ref `arena/08a46aa2-auditrepo`)
+- Project: gb-is-my-strength / AuditRepo intake
+- Date: 2026-12-23
+- Role: independent auditor (read-only against Product)
+
+**Evidence anchor:** `fc4b72ca3c106b195ff6c61cdccae31642edac17` (Product PR #2536 exact head at audit time)
+
 Read-only audit receipts for the post-integration wave. Product `FedorMilovanov/gb-is-my-strength`
 was not modified; no CI was triggered by this audit.
 
