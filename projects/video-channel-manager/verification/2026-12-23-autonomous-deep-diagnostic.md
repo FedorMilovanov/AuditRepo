@@ -274,3 +274,68 @@ A broader `test_youtube_release_operations.py` run was started but the remote pr
 - Product PR #1404 remains Draft and mergeable. On exact head `af205871d0dea3b953430401d1e72d1e4d32aa00`, completed checks: Early lint/scope, gitleaks, permanent-feed-contract, milovi-gap-read, Pillow runtime compatibility, PowerShell Linux 7 and PowerShell Windows 7 — all **success**. Python quality 3.11/3.12/3.13 and PowerShell Windows 5.1 remain **in progress**; no failed check is present at this snapshot.
 - AuditRepo PR #797 remains the sole audit PR, Draft, head `9d5ee3725525e454c14ffa97224ffc6dccaea7d4`; its updated `validate` and `preflight` checks are queued after the latest documentation commit.
 - Desktop Commander reported its monthly usage quota exhausted at this checkpoint. No further remote Windows calls were attempted. The isolated Windows regression, targeted tests and lint already completed; the original VCM checkout remained untouched.
+
+## 13. Phase 4 — YouTube State integrity, concurrency and crash recovery
+
+Checkpoint anchored to Product PR #1405 HEAD `7c8816cee035558197d496dc96bfcb81ea8a5a36` (GitHub 2026-12-23 22:02:47Z / 24 Dec 01:02:47 MSK).
+
+### 13.1 Restored baseline and PR separation
+
+- Product MAIN remains `acf85313674413addc714d0d9d3b5bfeedfd529d`.
+- PR [#1404](https://github.com/FedorMilovanov/video-channel-manager/pull/1404) remains OPEN / DRAFT at `af205871d0dea3b953430401d1e72d1e4d32aa00`; exact-head CI is now **10/10 success** (Python 3.11/3.12/3.13, Windows PowerShell 5.1/7, Linux PowerShell 7, early lint/scope, gitleaks, permanent-feed-contract, milovi-gap-read). It was not changed or merged.
+- New Product [PR #1405](https://github.com/FedorMilovanov/video-channel-manager/pull/1405) is OPEN / DRAFT, base MAIN `acf85313`, head `7c8816cee035558197d496dc96bfcb81ea8a5a36`, five files changed. Exact-head Actions runs: CI `51448656931`, Secret scanning `51448656892`, Pillow compatibility `51448657642`, Milovi feed quality `51448656995`; all were queued at the checkpoint. No exact-head CI result is claimed yet.
+- Existing AuditRepo PR #797 remains the sole audit PR, OPEN / DRAFT. No new audit PR or competing registry was created.
+
+### 13.2 Full call-site and contract inspection
+
+Inspected `youtube_stable_state.py`, `youtube_release_operations.py`, `youtube_release_execution.py`, `youtube_release_plan.py`, `platforms/youtube/write_lock.py`, and the related tests.
+
+- `read_json()` is used for stable journals, intents, and evidence. It now rejects duplicate object keys and invalid UTF-8.
+- `load_json_object()` is used for release plans and execution approvals. It now rejects duplicate object keys and invalid UTF-8 too; this closes the same parser ambiguity at the approval boundary.
+- Mutable journal writes through `write_json_atomic()` occur in adoption, initialization, manual evidence, and execution/reconciliation paths. The execution entrypoints `execute_next()` and `reconcile()` hold the stable-key lock around the sequence of journal reads, provider actions and `persist_release()` calls. Read-only status reads rely on atomic replace and do not mutate the journal.
+- Immutable plan/result artifacts use `write_new_json()`; its separate check-then-create race remains isolated in PR #1404 and was not duplicated in #1405.
+- Adoption and initialization write the durable journal before their immutable result receipt; both operations can be retried idempotently if the process dies before the receipt is created.
+
+### 13.3 Confirmed pre-fix defects and reproductions
+
+On the isolated Windows worktree, Python 3.11.9 reproduced four failing scenarios against the pre-change implementation:
+
+1. **Lock ownership:** the old `finally: lock_path.unlink()` removed a replacement lock because it did not verify owner identity.
+2. **Crash recovery:** a child process acquired the stable-key lock and exited with `os._exit(37)`. Its sentinel remained and a subsequent process could not acquire the key, even though the owner was dead.
+3. **Ambiguous JSON:** `read_json()` silently accepted duplicate keys such as `{"state":"planned","state":"verified"}`, keeping only the last value. The same issue existed in release plan/approval loading.
+4. **Interrupted replacement cleanup:** when `Path.replace()` failed, the old journal stayed intact but the fixed `.tmp` file was left behind. The fixed temporary name also made recovery and cleanup ambiguous.
+
+The pre-fix second-process exclusion test passed. The findings above are reproduced defects; the absence of a distributed lock service is documented as a guarantee limit, not mislabelled as a defect.
+
+### 13.4 Product changes in Draft PR #1405
+
+- Stable-key mutations now delegate to the existing YouTube OS-guarded lock helper, reusing its companion advisory guard, owner nonce, guarded stale-lock inspection and ownership-aware release.
+- A valid same-host lock is reclaimed only after the guard is acquired and the existing helper proves its recorded PID is no longer running.
+- Legacy text-only or incomplete lock files fail closed and remain untouched: older releases do not hold the companion guard, so age alone cannot prove their owner has stopped.
+- A lock from another hostname is never auto-reclaimed. PID reuse may conservatively leave a dead lock blocked; it must not evict a live owner.
+- After exclusive lock acquisition, only abandoned temporary files matching that journal's unique temporary-name prefix are removed.
+- `write_json_atomic()` now writes a unique same-directory temp, flushes and fsyncs the file, atomically replaces the journal, fsyncs the parent directory on POSIX, and removes the temp on ordinary error paths.
+- Both journal/evidence and plan/approval JSON readers reject duplicate keys and invalid UTF-8.
+- The lock wrapper preserves the existing `UploadPlanError` contention contract and does not convert an exception raised by the protected operation itself.
+- Added 13 state-integrity tests for lock ownership, process/thread exclusion, crash recovery, legacy/remote lock preservation, strict parsing, atomic write failure and recovery. Added a process-level execution test that crashes after a fake upload-session response but before the result journal write; the durable `may_exist` state blocks a second dispatch.
+- Two existing write-lock tests were made platform-aware: Windows cannot unlink the open lock file while its OS guard is held; POSIX replacement remains explicitly tested.
+
+### 13.5 Concurrency and distribution guarantees
+
+- Same journal path on the same filesystem: process and thread exclusion are exercised by the regression suite.
+- Separate `data_dir` values: separate lock paths; they do **not** coordinate.
+- Different computers sharing storage: coordination depends on the filesystem's cross-host advisory-lock and atomic-create semantics. This is not a distributed lock service, and arbitrary NFS/SMB mounts are not certified by this change.
+- A remote-host stale lock remains blocking for manual review. A legacy lock remains blocking for manual review. No automatic stale removal is permitted without positive proof.
+
+### 13.6 Test evidence and remaining certification
+
+- Windows 11 / Python 3.11.9: the initial 12-test state-integrity suite passed, and the six-file targeted YouTube suite exited 0 before the final strict-metadata validation, plan/approval duplicate-key test and process-crash integration test were added.
+- The exact latest HEAD therefore still requires hosted CI. Python 3.12/3.13, Windows PowerShell 7 and Linux PowerShell 7 local runs were not completed: the Remote Desktop bridge was occupied by pre-existing local processes. Windows PowerShell 7.6.11 availability was independently confirmed. No pre-existing process was terminated.
+- PR #1405 exact-head CI is queued; do not call it certified until all required checks complete successfully.
+- PR #1404's exact-head CI is independently complete: 10/10 success. It remains a separate Draft candidate.
+
+### 13.7 Safety and next checkpoint
+
+- No YouTube API/provider calls, uploads, media reads, publication, production recovery, secret/variable changes, schedule changes, or MAIN changes were performed.
+- Canonical checkout `C:\Users\Fedor\Projects\video-channel-manager` was not modified; local tests used a temporary worktree at `C:\Users\Fedor\AppData\Local\Temp\vcm-youtube-state-phase4-20261224`.
+- Next: wait for exact-head PR #1405 CI, fetch failing job logs if any, correct only this branch, rerun exact-head checks, and keep the PR Draft pending independent review. Remove the temporary worktree only after verifying its state is clean and its test evidence is preserved.
