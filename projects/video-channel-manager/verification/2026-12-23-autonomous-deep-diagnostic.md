@@ -35,13 +35,13 @@ The workflow file is named `lordchrist-quote-v6-publisher.yml`, but the successf
 
 - [Scheduled run 51389609979](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51389609979) sent `lordchrist-christmas-a56` exactly once at **2026-12-23 17:05:49 UTC / 20:05:49 MSK**, within the evening half-open window [20:00, 21:00) MSK.
 - Provider result: `published/verified`, Telegram message ID **1669**, URL [t.me/lordchrist/1669](https://t.me/lordchrist/1669).
-- Protected state contains matching `claim.json`, `dispatch.json`, `outcome.json`, and the V8 publication ledger entry with the same run ID, intent ID, queue digest, payload digest and message ID. The ledger has **5 published/verified, 1 pending, 0 ambiguous**; the remaining pending item `lordchrist-christmas-a23` is the next planned slot on **2026-12-24 10:00–11:00 MSK**.
+- Protected state contains matching `claim.json`, `dispatch.json`, `outcome.json`, and the V8 publication ledger entry with the same run ID, intent ID, queue digest, payload digest and message ID. V8 ledger blob: `f3baf1be717fe6421b04447a7a7d21f42131192c`; outcome blob: `29da2c0da96c0ab192c127ac09703f098ec26fa1`. The ledger has **5 published/verified, 1 pending, 0 ambiguous**; the remaining pending item `lordchrist-christmas-a23` is the next planned slot on **2026-12-24 10:00–11:00 MSK**.
 - The accepted trigger provenance was `0 10 * * *`; the run landed about seven hours later in the intended evening window. The V8 scheduler explicitly accepts this delayed canonical trigger only when the current Moscow slot is open. The actual send was therefore in-window, not catch-up.
 - Later admission runs [51407298999](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51407298999) and [51415723667](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51415723667) found “no quote planned for this date and slot”; the writer job was skipped. No second send of #1669 occurred.
 - The V8 candidate file deliberately remains `provider_inert_candidate` with false write flags; the separate exact review register and activation file provide the explicit owner authorization. The current loader enforces that the candidate stays inert and binds its bytes, queue and calendar to the approved review and activation.
 - A separate public GET readback was attempted but t.me was not accessible through the browser source; this audit claims the Telegram API receipt and protected-state verification, not an independent browser readback.
 
-## 2. Charnock V4: confirmed external configuration blocker
+## 3. Charnock V4: confirmed external configuration blocker
 
 [Run 51028829480](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51028829480), first attempt, reached the scheduled-reissue selector at **2026-12-22 10:01:30 UTC / 13:01:30 MSK**, inside the V4 live window **12:05–13:59 MSK**. The selector failed before any provider send. The send and archive steps were skipped.
 
@@ -57,7 +57,7 @@ This is a confirmed control-plane configuration failure, not a Telegram API fail
 
 Windows Task Scheduler readback found historical Charnock 10/11/12 tasks disabled and no next run; the old V3 Windows dispatcher is date-expired and must not be re-enabled or re-pinned. The active V4 scheduler is GitHub Actions. Historical S04 tasks remain Ready with no next run and last result 1; they are not current publication authority.
 
-## 3. Dispatch, idempotency and retry
+## 4. Dispatch, idempotency and retry
 
 Current MAIN contains the durable Telegram dispatch-claim implementation. Its regression suite includes:
 - two clean clones racing for one claim have one winner;
@@ -70,11 +70,11 @@ The send path consumes a durable claim before provider mutation, persists the ca
 
 `telegram_retry_policy.py` is pure admission logic: it does not call a provider or mutate a ledger. `REVIEW_DUE` means a retry may be considered under fresh authority; it is not send authorization and does not replay the previous intent. Issue [#1308](https://github.com/FedorMilovanov/video-channel-manager/issues/1308) remains an owner decision for any fresh-intent 429 executor. No automatic retry activation is recommended from this audit.
 
-## 4. Time and publication windows
+## 5. Time and publication windows
 
 The generic Telegram state/freshness path uses `ZoneInfo`, requires timezone-aware timestamps, converts scheduling decisions to UTC, and uses bounded half-open publication windows. Regression tests cover before-slot, in-window, exact expiry, strict-next selection, stale predecessor handling and final-item expiry. This supports the tested Moscow scheduling behavior; it is not a full DST certification for every possible configured timezone.
 
-## 5. GitHub production controls
+## 6. GitHub production controls
 
 Fresh Windows GitHub CLI readback (authenticated as the repository owner; no token value exposed):
 - MAIN has nine required status contexts: Python quality 3.11/3.12/3.13; PowerShell Windows 5.1, Windows 7 and Linux 7; `milovi-gap-read`; `permanent-feed-contract`; `gitleaks`.
@@ -82,17 +82,17 @@ Fresh Windows GitHub CLI readback (authenticated as the repository owner; no tok
 - **Approval gap:** required approving review count is 0 and Code Owner review is not required. This is a governance risk to consider separately; it was not changed.
 - `state/lordchrist-telegram` has admin enforcement, force-push disabled and deletion disabled; no PR-review or status-check requirement is configured on that state ref.
 
-## 6. Open PR snapshot
+## 7. Open PR snapshot
 
 - [#1403](https://github.com/FedorMilovanov/video-channel-manager/pull/1403) is documentation-only. The first CI attempt failed the live-index limit at 182 lines against 180. The follow-up head `a7d4b5f3` is 180 actual lines; replacement CI run [51426666632](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51426666632) subsequently completed **7/7 SUCCESS** (Python 3.11/3.12/3.13 and all PowerShell jobs). PR #1403 remains open and unmerged; the documentation cap issue is fixed on its current head.
 - #1397, #1396, #1394, #1391 and #1311 remain open. Their checks are green on their own historical heads, but their PR base SHAs predate current MAIN `66f2d286`; they require reconciliation with current MAIN and fresh exact-head checks before merge. #1394 and #1311 are currently non-mergeable.
 - S06/S07 editorial HOLD remains in force. No PR state or HOLD was changed by this audit.
 
-## 7. Windows execution boundary
+## 8. Windows execution boundary
 
 The authorized machine is `DESKTOP-O3FDOA4`. PowerShell 7.6.11 and GitHub CLI 2.91.0 are installed; GitHub CLI is authenticated to the owner account. The canonical checkout `C:\Users\Fedor\Projects\video-channel-manager` exists but is on `agent/youtube-synthetic-response-evidence`, two commits behind its remote, with many untracked artifacts. It was not fetched, switched, cleaned, reset or used for local tests. No VCM-named process/service was found; the visible Actions Runner service belongs to the separate MP3 Telegram Bot project. No local VCM publisher was started.
 
-## 8. Remaining scope / next checks
+## 9. Remaining scope / next checks
 
 This checkpoint does **not** certify YouTube, VK, Instagram, every quote lane, public presentation/readback, or all provider adapters. Continue with the existing MASTER rows for outcome reconciliation, V6/V9 quote admission, executor/CI coupling and editorial acceptance. Keep `VCM-SCHEDULE-DELIVERY` active until Charnock V4 configuration is verified and the next due slot has a valid outcome. Reconcile this evidence against current MAIN again before any Product change.
 
