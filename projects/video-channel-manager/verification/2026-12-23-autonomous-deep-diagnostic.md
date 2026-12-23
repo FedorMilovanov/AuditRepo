@@ -432,3 +432,11 @@ No Telegram API calls, sends, replays, protected-state writes or retry activatio
 - Added separate test-only Product PR [#1406](https://github.com/FedorMilovanov/video-channel-manager/pull/1406), head `880f37a0200c87d36719db9f60dea8d0e143c832`: a retryable `confirmed_absent` generic Telegram outcome must persist its bound `RetryAttempt` evidence but remain a non-pristine pending blocker. The test asserts strict-next does not select it and freshness expiry does not silently skip it. PR #1406 is Draft with exact-head checks queued; no retry executor or authorization was added.
 - The current `#1308` owner decision remains the boundary: no automatic retry; any future retry requires a fresh intent and explicit separate authorization. Claim/lease transaction itself remains source/test-verified; no defect was confirmed in that path.
 - No Telegram provider calls, messages, state writes, retries or protected-ledger mutations were performed by this follow-up.
+
+
+### 15.7 Latest exact-head CI refresh — 24 Dec 02:40 MSK
+
+- Product PR #1405 is Draft at head `1fc5baa30ad5f7e47bb105cbf11a831471657287`. The no-progress `os.write` compatibility correction is present. Exact-head completed checks at this read: Python 3.13 PASS, PowerShell Linux 7 PASS, PowerShell Windows 5.1 PASS, PowerShell Windows 7 PASS, Early lint/scope PASS, gitleaks PASS and permanent-feed-contract PASS. Python 3.11/3.12 and milovi-gap-read remain queued/in progress; full certification is still pending.
+- Windows local exact-head focused suite is recorded as **251/251 PASS** in the existing MASTER evidence row; Ruff lint/format and compileall PASS. No provider calls or publication were part of those tests.
+- Product PR #1406 is a separate Draft test-only PR for the generic Telegram retryable-no-effect pending barrier. Its exact-head CI is queued; do not claim it passed yet.
+- AuditRepo PR #797 remains the sole Draft audit PR. Phase 5 evidence is recorded in this report and the existing MASTER/CLOSURE_LEDGER; no duplicate registry or second audit PR was created.
