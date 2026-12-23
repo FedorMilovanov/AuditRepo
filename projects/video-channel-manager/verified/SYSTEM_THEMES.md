@@ -9,7 +9,7 @@ VCM-QUOTE-ADMISSION, VCM-EXECUTOR-CI, VCM-SCHEDULE-DELIVERY. The S04 stale-slot/
 
 ## Outcome and recovery — active-work
 
-VCM-OUTCOME, VCM-INTENT, VCM-RETRY. Exceptions alone do not prove provider absence. Preserve intent, record verified results and reconcile uncertain ones. Scope stops to actual dependencies. Recheck on transport, state or recovery changes. [W02 experiments](../verification/2026-12-12-astro-delivery.md).
+VCM-OUTCOME, VCM-INTENT, VCM-RETRY, VCM-YOUTUBE-STATE-INTEGRITY. Exceptions alone do not prove provider absence. Preserve intent, record verified results and reconcile uncertain ones. Stable YouTube lock/journal recovery must preserve a single local writer, strict immutable JSON and no replay after an ambiguous child. Scope stops to actual dependencies; cross-host coordination is not claimed. Recheck on transport, state or recovery changes. [W02 experiments](../verification/2026-12-12-astro-delivery.md) · [24 Dec Phase 5](../verification/2026-12-23-autonomous-deep-diagnostic.md#14-phase-5--windows-lock-creation-crash-window-and-cleanup-isolation).
 
 ## Content acceptance and visible delivery — active-work
 
