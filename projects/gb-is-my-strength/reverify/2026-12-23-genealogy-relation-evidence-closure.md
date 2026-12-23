@@ -502,8 +502,8 @@ The critical edition's cited pages and the secondary manuscript discussion suppo
 5. Fix the legacy ReactFlow L0 semantic projection so Adam's collision box cannot suppress designated anchor Noah; reposition or preserve cosmic anchors rather than silently dropping one.
 6. Repair the touch-target negative-witness fixture to target the current relation control instead of the absent `.genealogy-app .genealogy-person-relation` selector.
 7. Resolve Avraam baseline offscreen controls and label overlaps; rerun the WebKit L2 browser-history probe after the fix.
-6. Verify the current PHOS-001 live description without re-uploading.
-7. Consult Fontaine 1992 and inspect the cited manuscript folios before final PHOS-008 text selection.
+8. Obtain owner approval before publishing the W40 PHOS-001 description correction; do not re-upload the video.
+9. Consult Fontaine 1992 directly and inspect the cited Vatican and Düsseldorf folios before final PHOS-008 text selection.
 
 **Audit conclusion:** the 59 Luke 3 sequence edges were previously reviewed through the textual crosswalk; the remaining 47 non-Luke edges have now been individually checked against primary biblical passages. All 106 pending records are classified (102 VERIFIED, 2 PARTIALLY_VERIFIED, 1 DISPUTED, 1 UNVERIFIED). Product-level genealogy certification remains OPEN for the qualified records and four unmatched textual assertions.
 
