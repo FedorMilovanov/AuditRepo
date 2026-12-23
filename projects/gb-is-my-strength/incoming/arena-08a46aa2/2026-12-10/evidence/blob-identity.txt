@@ -1,0 +1,18 @@
+head 7165601: files found 9/9
+merge 87d00bc9: files found 9/9
+main: files found 9/9
+
+file                                                               head     merge    main     verdict
+scripts/genealogy-build/config.mjs                                 2659c494 2659c494 2659c494 IDENTICAL
+scripts/genealogy-build/lib/layout-l1-lineages.mjs                 96ea4efc 96ea4efc 96ea4efc IDENTICAL
+scripts/genealogy-build/lib/publishable-projection.mjs             4b9c71b0 4b9c71b0 4b9c71b0 IDENTICAL
+scripts/genealogy-build/lib/views.mjs                              688c5c4c 688c5c4c 688c5c4c IDENTICAL
+scripts/genealogy-browser-contract.mjs                             bffbca61 bffbca61 bffbca61 IDENTICAL
+scripts/genealogy-canonical-kinship-regression-contract.mjs        682ef90f 682ef90f 682ef90f IDENTICAL
+scripts/genealogy-focus-contract.mjs                               a63f0016 a63f0016 a63f0016 IDENTICAL
+scripts/genealogy-geometry-contract.mjs                            f5127226 f5127226 f5127226 IDENTICAL
+src/pages/rodosloviye/index.astro                                  f62a2af1 f62a2af1 f62a2af1 IDENTICAL
+
+RESULT: all 9 PR files byte-identical across head==merge==main
+
+post-merge main advance: ahead_by=1 files=['js/floating-cluster-controller.js', 'js/vosk-tts-engine.js', 'scripts/tts-download-consent-contract-test.js', 'scripts/tts-download-notice-browser-test.js', 'scripts/tts-engine-status-contract-test.js', 'scripts/tts-status-route-browser-test.js', 'src/lib/asset-version.js', 'src/runtime/reader-tts.js', 'sw.js']
