@@ -1,0 +1,70 @@
+{
+ "purpose": "inline quiz on standalone article kod-da-vinchi — clean scroll+hit verification",
+ "legs": [
+  {
+   "vp": "d1366x768",
+   "clickProbe": {
+    "x": 456.640625,
+    "y": 623.796875,
+    "inView": true,
+    "hitIsLaunch": true,
+    "hitCls": "quiz-launch",
+    "launchRect": {
+     "y": 600.8,
+     "h": 46
+    }
+   },
+   "clicked": true,
+   "afterOpen": {
+    "launchHidden": false,
+    "panelCls": "gb-quiz-host",
+    "panelRect": {
+     "y": 389.8,
+     "bottom": 449.8,
+     "h": 60
+    },
+    "phRect": {
+     "y": 389.8,
+     "bottom": 449.8
+    },
+    "viewportH": 768,
+    "opensDownward": false,
+    "fullyInView": true,
+    "belowFold": false,
+    "firstQuestionText": "Начать проверку"
+   }
+  },
+  {
+   "vp": "m390x600",
+   "clickProbe": {
+    "x": 134.84375,
+    "y": 890.8125,
+    "inView": false,
+    "hitIsLaunch": false,
+    "hitCls": null,
+    "launchRect": {
+     "y": 866.8,
+     "h": 48
+    }
+   },
+   "afterOpen": {
+    "launchHidden": false,
+    "panelCls": "gb-quiz-host",
+    "panelRect": {
+     "y": 305.8,
+     "bottom": 365.8,
+     "h": 60
+    },
+    "phRect": {
+     "y": 305.8,
+     "bottom": 365.8
+    },
+    "viewportH": 600,
+    "opensDownward": false,
+    "fullyInView": true,
+    "belowFold": false,
+    "firstQuestionText": "Начать проверку"
+   }
+  }
+ ]
+}
