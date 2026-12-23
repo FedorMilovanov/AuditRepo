@@ -217,6 +217,26 @@ No explicit chronological contradiction appears in the cited passages for the 10
 - The owner acceptance path requires returning from L2 with context. The in-app implementation exists; the current automated browser contract does not prove the L2 Back path. A real L2 browser Back/Forward experiment was not completed. This is **NOT CONFIRMED**, not an asserted product defect.
 - The browser-contract source includes the owner-required 1440×1000, 390×844, and 844×390 viewports. The separate `Avraam Reference Baseline` artifact [17705397732](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51434261775/artifacts/17705397732) captured 8/8 viewports but failed four geometry checks: at 1440×900 the `Сравнить локализации` control was below the viewport (y=917–961, not scroll-reachable); at 1366×768 both the `VIII Гора Мория` chapter control (y=762–838) and `Сравнить локализации` (y=861–905) were below the viewport. The same artifact records label overlaps: Nippur/Babylon and Canaan/Bethel at 1024×768; Uruk/Nippur, Jordan/Shechem, Gerar/Beersheba, Sodom/Zoar, and Mamre/Gerar at 360×800/740. These are geometry warnings in the Avraam baseline, not a direct measurement of the Atlas SVG. Local browser re-execution was blocked by the remaining Remote Desktop Commander monthly budget; no CI was manually dispatched.
 
+### Isolated SVG spatial Atlas browser run — Chromium
+
+A test-only branch was created from exact PR #2536 source HEAD `efd98e64d36c6214913de711099218a7c4844002`; the only changed files are the browser test harness and its isolated audit workflow. No product file or data was changed.
+
+The Chromium run `51447308458` built the exact production-like dist and executed `assertSpatialAtlasBrowserContract`. Its spatial sub-contract completed **PASS** before a separate, unrelated negative-witness assertion failed:
+- Desktop L0: 48 spatial items; Noah visible in the screenshot.
+- Mobile 390×844: 20 L0 items, minimum card height 59 px, topbar 8 controls; light/dark screenshots captured.
+- Landscape 844×390: stage 277 px high, 5/20 initial items visible, pan delta −160 px; screenshot captured.
+- L1 Tribes 12: 12-son radial scene captured; all 12 nodes present.
+- L1 Abraham family: 21 people; geometry checks in the contract require no person-box overlap.
+- L2 Judah detail panel captured; in-app Back returned to L1 and then L0 with focus restoration.
+- Browser Back/Forward on the L0/L1 cluster URL and reload preservation were exercised by the contract and passed.
+- Desktop print export: 4-page A4 PDF, 1440×775 print SVG, 110 text primitives and 199 paths.
+
+The nested spatial worker report says `conclusion: success` for exact product source SHA efd98e6. The top-level script later failed in `runNegativeWitnesses` with `legal-relation mutation was not rejected` (actual 0, expected 1), which is outside the spatial Atlas sub-contract. This must not be reported as a spatial Atlas failure or as a fully green overall browser-contract run.
+
+Artifact: [Chromium spatial audit screenshots and result JSON](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51447308458/artifacts/17711011554).
+
+A second test-only commit skips that unrelated negative-witness phase in the isolated branch and is queued for a clean spatial-only rerun. No system-browser Back from L2/person selection was exercised; the contract covers app Back from L2, browser Back/Forward for L0/L1 cluster navigation, and reload restoration. That remaining distinction stays OPEN.
+
 ### Analytics/TLS #2517 and PR #2561
 
 - Issue #2517 remains open.
