@@ -61,6 +61,31 @@
   стабильны PASS; остаток CE-R1 стабилен (имена 10.01px, zoomBtns=[] на 1024).
 - Исправлен фильтр цитат в ce-verify.cjs (Числ/Руф/1Цар проходили как «имена»).
 
+## Волна 27 (2026-12-23) — CE-ROMAN: аудит римских цифр по прямой жалобе владельца
+
+**Пакет:** `2026-12-23-r25`. **Повод:** владелец прислал скриншот — римские цифры в шапках
+статей «глючат» при наведении, загораживаются, обрезаются. Воспроизведено 1:1 (WebKit 27.2,
+legacy-двойник live из main `566ef39e`; live CSS сверен через fetch_page — идентичен).
+
+**6 первопричин (runtime-числа в REPORT §3):** RC-1 `[data-gill-v16] .gbs2-head{padding-right:0}`
+снял gutter, а цифра осталась в legacy HTML (overlap 444–3161px², «Введение» 19148px²);
+RC-2 hover крадёт fixed `.mobile-bottom-bar` (90% площади цифры при 1280×800/scrollY=0 → «глючит»,
+зависит от скролла); RC-3 hover scale(1.045) заливает золотом и усиливает наезд («режет» текст,
+скриншоты); RC-4 `transform:none` в prefers-reduced-motion убивает позиционирующий translateY(-50%)
+(+60.5px сползание); RC-5 тройной каскад классов gb-roman+gb-series-mark+gbs2-kinetic; RC-6 невидимый
+глиф-мина «Введение» 480×97px зажигается золотом поверх лида при hover. Образец решения уже в их
+репо: SERIES-NUMERAL-ISOLATION (russian-baptism) — overlap 0px² везде.
+
+**Исследование:** initial-letter (Safari/9+, Chrome133+; Firefox нет → @supports+float-фоллбэк),
+float+shape-outside, grid-изоляция, WCAG 2.3.3 («large hero scales on hover» = типовой FAIL; их
+hover-scale нарушает дважды). **Рекомендации 3 уровней** (REPORT §6): горячий фикс legacy /
+grid-изоляция / initial-letter-буквица.
+
+**Инструменты:** контракт CE-ROMAN (5 файлов в tools/, JSON evidence, 6 скриншотов). **Продукту:**
+адресовано TACTILE в #739 (Product READ-ONLY, ничего не менял). **Следующий шаг:** прогнать CE-ROMAN
+после их фикса (регрессионный контракт готов); проверить те же цифры в Astro-версиях страниц после
+включения strangler-переключения.
+
 ## Волна 26 (2026-12-23) — CE-H: их history sync против focus-return контракта
 - **Найдены и подтверждены в runtime (WebKit 27.2, `16929cb`) три нарушения в их НОВОМ
   pushState/popstate:** Back из L2 перескакивает L1 (L2 не пушит запись истории);
