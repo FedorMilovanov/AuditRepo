@@ -440,3 +440,10 @@ No Telegram API calls, sends, replays, protected-state writes or retry activatio
 - Windows local exact-head focused suite is recorded as **251/251 PASS** in the existing MASTER evidence row; Ruff lint/format and compileall PASS. No provider calls or publication were part of those tests.
 - Product PR #1406 is a separate Draft test-only PR for the generic Telegram retryable-no-effect pending barrier. Its exact-head CI is queued; do not claim it passed yet.
 - AuditRepo PR #797 remains the sole Draft audit PR. Phase 5 evidence is recorded in this report and the existing MASTER/CLOSURE_LEDGER; no duplicate registry or second audit PR was created.
+
+
+### 15.8 Latest CI status after the no-progress compatibility fix — 24 Dec
+
+- Product PR #1405 remains Draft at exact head `1fc5baa30ad5f7e47bb105cbf11a831471657287`. Completed exact-head checks: Python 3.13, PowerShell Linux 7, PowerShell Windows 5.1 and Windows 7, Early lint/scope, gitleaks and permanent-feed-contract — all PASS. Python 3.11/3.12 and milovi-gap-read remain queued; full certification is still pending.
+- Product PR #1406 remains Draft at head `880f37a0200c87d36719db9f60dea8d0e143c832`. Early lint/scope, gitleaks, milovi-gap-read and permanent-feed-contract passed; the Python matrix and PowerShell jobs remain queued. The retryable-no-effect regression is not yet independently CI-certified.
+- No Product MAIN or protected state change occurred. Do not mark either PR complete until all required exact-head checks pass and review is resolved.
