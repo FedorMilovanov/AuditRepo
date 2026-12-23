@@ -224,8 +224,9 @@ Absence of cron is recorded as a scheduling fact, not automatically a defect. Th
 ### 12.4 Charnock V4 — still blocked
 
 - A fresh owner-authenticated Windows GitHub CLI read-only check from Phase 2 found the V4 enable and calendar SHA Repository Variables absent (404); the common manifest SHA variable was present and matched the pinned digest. No later owner comment or new Charnock V4 run was found at this checkpoint.
+- Protected Charnock ledger blob `6939e93f5cd905feee70f7f38014180056e5158f` on `state/lordchrist-telegram@0f560437e11b62f0c95be7c85eb044080eac9ff3` confirms the **original** #11 and #12 articles are already `published/verified` with Telegram message IDs 1601 and 1602. Neither record contains a `scheduled_reissue` receipt. The V4 slots concern separate reissues; they are not first-time publications. No new reissue receipt exists.
 - Expected V4 calendar SHA remains `812b0510b1ef67fbe914a9062bde00374923aa5cc5c3a3a101d87fe67cf79189`. No variables, secrets, workflow, schedule or Windows task were changed. No recovery/publication was launched.
-- The next #12 slot remains 25 Dec; owner approval/configuration is still required.
+- The next #12 reissue slot remains 25 Dec; owner approval/configuration is still required.
 
 ### 12.5 Newly reproduced Product defect: immutable YouTube evidence writer
 
