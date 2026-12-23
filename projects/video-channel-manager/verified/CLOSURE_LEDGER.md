@@ -100,3 +100,13 @@ Append compact verification/repair wave outcomes here.
 - Retry disposition: a retryable no-effect outcome may persist bound `RetryAttempt` evidence, but the row returns to non-pristine `pending` and `pending_blocker()` blocks strict-next. `plan_recorded_retry()` is pure decision logic; even `REVIEW_DUE` does not authorize a send. No automatic retry writer was found in the inspected current path.
 - Live evidence: not required / not claimed. No Telegram API calls, sends, replays, protected-state writes or retry activation were performed.
 - Detailed evidence: [Phase 5 Telegram claim/retry audit](../verification/2026-12-23-autonomous-deep-diagnostic.md#15-phase-5--telegram-dispatch-claims-no-replay-and-retry-policy-audit).
+
+
+## 2026-12-24 — Retryable no-effect pending row remains non-executable
+- Scope: `VCM-RETRY` generic Telegram strict-next / expiry guard; test-only regression, not a retry executor.
+- Signal class: Product source contract and synthetic regression.
+- Exact anchor: MAIN `acf85313674413addc714d0d9d3b5bfeedfd529d`; test PR [#1406](https://github.com/FedorMilovanov/video-channel-manager/pull/1406), head `880f37a0200c87d36719db9f60dea8d0e143c832`.
+- Result: remaining — the existing implementation already stores exact retry evidence and blocks non-pristine pending entries; the new test makes the no-reselection/no-expiry-skip invariant explicit. Owner authorization for a fresh-intent retry executor remains open in #1308.
+- Regression witness: PR #1406 creates a synthetic retryable `confirmed_absent` outcome with exact intent/release/payload/run binding and Retry-After; asserts `strict_next_item()` does not select the row and `skip_expired_pending_by_freshness()` does not silently skip it. Exact-head CI is queued; no PASS claim yet.
+- Live evidence: not required / not claimed. No Telegram API call, provider send, state write or retry activation.
+- Detailed evidence: [Phase 5 Telegram claim/retry audit](../verification/2026-12-23-autonomous-deep-diagnostic.md#15-phase-5--telegram-dispatch-claims-no-replay-and-retry-policy-audit).
