@@ -339,3 +339,39 @@ The pre-fix second-process exclusion test passed. The findings above are reprodu
 - No YouTube API/provider calls, uploads, media reads, publication, production recovery, secret/variable changes, schedule changes, or MAIN changes were performed.
 - Canonical checkout `C:\Users\Fedor\Projects\video-channel-manager` was not modified; local tests used a temporary worktree at `C:\Users\Fedor\AppData\Local\Temp\vcm-youtube-state-phase4-20261224`. After preserving test evidence in GitHub and AuditRepo, the temporary worktree and the prior assistant-created clean Phase 3 shallow clone were removed. The canonical checkout's existing branch, HEAD, and untracked files remained unchanged.
 - Next: wait for exact-head PR #1405 CI, fetch failing job logs if any, correct only this branch, rerun exact-head checks, and keep the PR Draft pending independent review.
+
+
+## 14. Phase 5 — Windows lock-creation crash window and cleanup isolation
+
+**Status:** local engineering verification complete for the targeted Windows scope; Product implementation remains in Draft PR #1405 pending exact-head hosted CI and review.
+
+### 14.1 Exact anchors and execution environment
+
+- Product MAIN: `acf85313674413addc714d0d9d3b5bfeedfd529d`.
+- Product PR #1405: `agent/youtube-state-integrity-phase4`, exact tested head `bb07e688bae84c6ad2db35e8f8532771e8d4bf63`, base MAIN `acf85313`; PR remains OPEN / DRAFT.
+- Product PR #1404: exact head `af205871d0dea3b953430401d1e72d1e4d32aa00`; 10/10 required checks PASS; remains separate OPEN / DRAFT.
+- Current Windows transport was independently rechecked through Desktop Commander account **Milovi — Влад**. `VCM_PROBE_OK`, `hostname=DESKTOP-O3FDOA4`; the short probe succeeded. The canonical checkout remains on its pre-existing `agent/youtube-synthetic-response-evidence` branch with 313 untracked entries and no tracked modifications. It was not switched, reset, cleaned or used for the tests.
+- Tests ran in the isolated temporary worktree `C:\\Users\\Fedor\\AppData\\Local\\Temp\\vcm-youtube-state-phase5-20261224`, at the exact PR branch head. No provider credentials or browser sessions were used.
+
+### 14.2 Additional failure modes found and fixed in the PR branch
+
+- **Incomplete lock sentinel:** the original lock creator opened the final `.lock` path before writing its PID/nonce JSON. A hard process exit during that interval could leave a malformed final file. The stable-key wrapper correctly refused to auto-delete malformed/legacy locks, so the new lock protocol could deadlock that stable key indefinitely. The PR now writes complete metadata to a same-directory temporary file, flushes/fsyncs it, and publishes the final lock name via atomic no-overwrite hard link. A crash before publication leaves only an orphan temp, not a blocking sentinel.
+- **Crash after link but before temp cleanup:** the final lock is complete and PID-bound; the next same-host writer can prove the old PID is dead, reclaim the lock under the OS guard, and clean the orphan temporary link.
+- **Cleanup namespace overlap:** lock and journal temp filenames now use path-hash namespaces. Cleaning one lock/journal cannot match a different path merely because one filename is a prefix of another.
+- **PID reuse:** a PID reported live remains blocking. The implementation does not infer a dead owner from age alone; remote-host, legacy and incomplete lock metadata remain manual-review blockers.
+- **Compatibility contract:** the existing CLI test expected the established `already locked` diagnostic for a legacy text lock. The message was corrected to retain that phrase while also identifying legacy/incomplete metadata; no safety guard was weakened.
+
+### 14.3 Local Windows verification
+
+- Focused suite: `test_youtube_write_lock.py`, `test_youtube_stable_state_integrity.py`, `test_youtube_upload_plan_cli.py` — **39 tests passed** on Windows 11 / Python 3.11.9.
+- Broader eight-file YouTube regression suite: write-lock, stable-state-integrity, upload-plan CLI, release execution, release operations, release provider, release plan, and release-state v2 — process exit code **0**.
+- Ruff check, Ruff format check, compileall and `git diff --check` passed for the touched code/tests.
+- A local full-source mypy run reported seven diagnostics in unchanged `local_media/artifact.py`; no full-source mypy pass is claimed from that local environment. Exact-head hosted CI remains authoritative.
+
+### 14.4 Exact-head hosted CI and limits
+
+At the last read of PR #1405 head `bb07e688`: Early lint/scope, gitleaks, milovi-gap-read, permanent-feed-contract and PowerShell Linux 7 were PASS; PowerShell Windows 5.1/7 were in progress; Python 3.11/3.12/3.13 were queued. Do not mark the PR certified until every required exact-head check is complete and successful.
+
+The lock remains filesystem-local, not a distributed lock service. Separate per-host data directories do not coordinate; shared-storage behavior depends on the filesystem's cross-host advisory-lock and atomic-create semantics. The implementation deliberately refuses automatic reclamation of remote-host and legacy locks.
+
+**Side effects:** only the existing Product Draft PR #1405 branch was updated. No MAIN changes, YouTube API/provider calls, uploads, media reads, publication, production recovery, secret/variable changes, schedules or protected state mutations occurred. PR #1404 was not modified or merged.
