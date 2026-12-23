@@ -1,0 +1,28 @@
+{
+  "wave": "r23",
+  "checkedAt": "2026-12-23T15:45:00Z",
+  "subject": "R22 integration to AuditRepo main via PR #782 (merged), CI changed-intake admission forensics + fix, Reader checkpoint integration tracking",
+  "auditrepo": {
+    "resets": "17th platform reset recovered (cfb7ff60 -> ae1952e); clone was shallow at main tip, unshallowed (3344 commits)",
+    "mainHistoryAfterD925768": "matrix commits 6233fe71/5ee7c46a + merges #769/#779/#780/#781/#775; arithmetic 34 -> 52 (arena-3530d132 chain), then PR #757 -> 54/29",
+    "syncs": ["0eede425 (first merge of origin/main, conflict=matrix only)", "ab480e26 (second merge after 9356776->2c2e8235, conflict=matrix only)"],
+    "seamIncident": "first matrix reapplication glued GBS-LIBRARY-DAILY-QUOTE row start into my row (anchor consumed); restored byte-identical via python seam fix; verified by git diff origin/main showing exactly 4 own hunks",
+    "pr": {"number": 782, "state": "MERGED", "mergeCommit": "37fabe66a297fc5868afb2edf10e730836169409", "headBeforeMerge": "ab480e263d2cbd48c077d5c9382db3f8a495f038", "mainCi": "2/2 success"},
+    "matrixOnMain": {"row": "GBS-READER-OWNER-VISUAL-BATCH x2", "active": 55, "direct": 30, "intakeFolders": 23},
+    "ciFailureForensics": {
+      "failingStep": "Validate repository rules (validate_audit_repo.py)",
+      "rootCause": "first PR of this branch activates strict changed-intake gate: capture = git diff HEAD^1 HEAD of synthetic merge commit = ALL own intake folders changed; 9 REPORTs (r3,r5,r6,r14,r15,r16,r17,r20,r21) lacked any recognized evidence marker -> hard FAIL; local runs without AUDITREPO_CHANGED_PATHS_FILE only emit legacy warning (false PASS)",
+      "fix": "honest '### Evidence' + '- **Observed on anchor:** <wave SHA>' lines in 9 REPORTs + '- Evidence anchor:' in wave-1 README; anchors taken from each package's own evidence/*.json; no report content rewritten",
+      "reproduction": "AUDITREPO_CHANGED_PATHS_FILE=<git diff origin/main HEAD> python3 scripts/validate_audit_repo.py -> PASS; admission PASS; coverage PASS",
+      "commit": "6e164049100db0c582ac4a353be334a3ec5f206d"
+    }
+  },
+  "readerTracking": {
+    "checkpointIntegrated": {"pr": 2583, "oldHead": "78a85d0dcd3", "newHead": "8c68656e4ef", "checkpoint": "5695c98b55e9135238b72a8b04366b366a58f5ff", "compare": "ahead 3 / behind 0", "extraCommits": ["1fc27564 fix(reader): retain full mobile speed tap target", "b9f10dd8 fix(reader): keep speed target usable and Analytics centered", "8c68656e test(reader): align rail action stability floor"], "extraFiles": "reader-controls-a11y, reader-play-size-consistency, GillSeriesMobileBar, reader-share-outcome only"},
+    "ciOnIntegratedHead": {"total": 23, "fail": 1, "failName": "Chromium + WebKit full-site menu contract", "pass": 20, "pending": 0, "differential": "same check success at 78a85d0d and at 7fd57bba -> fresh regression/flake at integrated head; +3 diff touches no menu files -> cause in checkpoint-27 set, interaction or flake", "logs": "job log download = blob.core.windows.net EOF (network), annotations = bare exit 1 -> local reproduction is the open witness"},
+    "otherPRs": {"2525": "7fd57bba unchanged, menu check success", "2561": "6685a32e unchanged (fail=2: guard, G3/JOURNAL firefox as of 12-22)", "2536": {"head": "adf0efa1be6", "ci": "35 total / fail=2 [metadata-ssot-closure, production-like-contract] / 8 pending"}},
+    "ownerAcceptance": "NOT recorded on the integrated PR build -> row stays OPEN; code presence + partial green CI explicitly insufficient",
+    "rowUpdate": "delivery-state Update 2026-12-23T15:36Z appended inside GBS-READER-OWNER-VISUAL-BATCH state cell; arithmetic unchanged (55/30)"
+  },
+  "openItems": ["local menu-contract reproduction at 8c68656e (build + Chromium, node >=22.23.4)", "owner visual acceptance watch on #2583", "#2536 CI completion watch", "#2561 two-fail watch", "row closure only after five fixes re-verified on resulting head + menu green + owner verdict"]
+}
