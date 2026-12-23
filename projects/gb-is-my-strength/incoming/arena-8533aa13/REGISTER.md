@@ -14,6 +14,9 @@
 - Коллеги: CONTOUR-08 (`arena/08a46aa2`, PR #741) — взаимные перегоны 1:1 (их checkpoint `69a66f1c` воспроизведён: 25/25+8/8+8/8+9/9+15/15); TACTILE (#2536) — CE1–CE3, барьер, fit-floor, ARIA-контракт, проверка их фикса `3160388aa` PASS; RISMER (#2536) — проходы 12–14 разобраны, контракты выданы; АСТРО — meet-фикс в очереди.
 
 ## Что интегрировано в MAIN
+- **2026-12-23 (волна 26): PR #794 влит** — CE-H (3 нарушения history sync в runtime WebKit +
+  Escape-путь образцовый; stack-чувствительность их browser contract), инструменты
+  ce-history.cjs/ce-split.cjs.
 - **2026-12-23 (волна 25): PR #790 влит** — MAIN `82458486`: r23 (listbox/focus-return контракты,
   84/84; ce-verify на `16929cb`; фикс фильтра цитат). CI preflight+validate PASS на `2031fe4f`.
 - **2026-12-23 (волна 24): PR #788 влит** — MAIN `ce2cacd4`: r22 (независимая проверка `1941df6ca`
