@@ -212,9 +212,9 @@ No independent chronological impossibility was found in the 102 VERIFIED edges d
 
 - Current PR HEAD: `e11baea047b0fcfd0e56475b92cef908131574eb`.
 - Draft; 40 commits ahead and 4 behind GB MAIN at `782b37342e8d74b29e00889e046c4c0148c2371d`.
-- Current checks: 16 success, 4 skipped, 7 in progress, 3 failures (Candidate Merge Gate, Build and audit production-like candidate, capture). Failure logs/annotations were not retrievable in this audit, so the failures are unresolved.
-- Source code has `pushState` for cluster navigation, but not for `activePersonId`. In-app `handleBack` uses the internal spatial history and restores prior person/camera state. The browser Back/Forward contract tests cluster L0/L1 state; it does not exercise browser Back from L2/person selection.
-- The owner acceptance path requires returning from L2 with context. The in-app implementation exists, but an actual L2 browser Back experiment was not completed. This is **NOT CONFIRMED**, not an asserted product defect.
+- Current checks at HEAD e11baea: 16 success, 4 skipped, 7 in progress, 3 failures (Candidate Merge Gate, Build and audit production-like candidate, capture). The build job log identifies the failed assertion: `Initial L0 must show every story anchor`; actual visible ReactFlow node IDs were `abram, adam, david, jesus`, missing `noah`. Noah is present in the 154-person runtime source (`v1Id=noah`) and in `layout-l0.json` (`noah--gen-5-29`, x=-84, y=128), so this is not a missing source record; the precise visibility/filter/camera cause is not yet isolated. Candidate Merge Gate fails downstream of the build result. The failed run is [51434261616](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51434261616).
+- Source code has `pushState` for cluster navigation, but not for `activePersonId`. In-app `handleBack` uses `popSpatialBack` and restores prior person/camera state. The browser Back/Forward contract tests cluster L0/L1 state; it does not exercise browser Back from L2/person selection.
+- The owner acceptance path requires returning from L2 with context. The in-app implementation exists; the current automated browser contract does not prove the L2 Back path. A real L2 browser Back/Forward experiment was not completed. This is **NOT CONFIRMED**, not an asserted product defect.
 - The test matrix includes desktop, portrait mobile, and short landscape viewports. Local browser re-execution was blocked by the remaining Remote Desktop Commander monthly budget; no new CI was run.
 
 ### Analytics/TLS #2517 and PR #2561
@@ -266,7 +266,7 @@ No independent chronological impossibility was found in the 102 VERIFIED edges d
 - No CI was manually dispatched or ad hoc test run was launched. GitHub automatically started the normal PR `validate` and `preflight` checks after PR creation; both were in progress at the first status check.
 - No SUNO credits were used.
 - No video was re-uploaded and no YouTube description was edited.
-- The current live YouTube description and live Atlas browser behavior remain unconfirmed.
+- The current live YouTube description and live Atlas browser Back-from-L2 behavior remain unconfirmed. Existing CI did, however, provide the specific L0 visibility failure and Avraam geometry artifact described above.
 - Remote Desktop Commander was not used for further local runs after its monthly usage indicator reached 98%; no further local or browser calls were attempted.
 
 ## Canonical next steps
