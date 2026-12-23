@@ -64,3 +64,14 @@ Append compact verification/repair wave outcomes here.
 ## 2026-12-12 — ASTRO W10
 
 - [Независимая проверка](../verification/2026-12-12-astro-delivery.md#w10) по [запросу MAX](https://github.com/FedorMilovanov/video-channel-manager/issues/997#issuecomment-7647018042). MAIN f07fbff8 содержит #1239. Девять активных строк сохранены. Ожидается push CI, исправления #1240 и #1242, синхронизация #1241 и #1238. Проверки кандидатов не подтверждают публичную доставку.
+
+## 2026-12-24 — YouTube State integrity Phase 4
+
+- Scope: stable-key lock ownership and crash recovery; mutable durable journal writes; strict parsing of journal, evidence, plan and approval JSON; process-crash recovery around an ambiguous upload-session result.
+- Signal class: Product source/runtime reproduction, Windows local tests, hosted CI pending.
+- Exact anchor: Product MAIN `acf85313674413addc714d0d9d3b5bfeedfd529d`; Draft PR #1405 head `7c8816cee035558197d496dc96bfcb81ea8a5a36`; separate Draft PR #1404 head `af205871d0dea3b953430401d1e72d1e4d32aa00`.
+- Result: remaining — fixes are proposed but not integrated. PR #1404 exact-head CI is 10/10 PASS; PR #1405 exact-head CI is queued and not yet certified.
+- Source-repo evidence: [PR #1405](https://github.com/FedorMilovanov/video-channel-manager/pull/1405) delegates stable-key locking to the existing OS-guarded nonce lock, safely reclaims only proven-dead same-host owners, leaves legacy/remote-host locks untouched, adds durable unique-temp journal replacement and strict duplicate-key parsing. [PR #1404](https://github.com/FedorMilovanov/video-channel-manager/pull/1404) remains separate and addresses immutable create-only JSON.
+- Regression witness: pre-fix Windows/Python 3.11 reproduction failed for replacement-lock ownership, crash-left stale lock, duplicate JSON keys and temporary-file cleanup after replace failure. The initial post-fix 12-test state-integrity suite passed locally; the six-file targeted suite exited 0 before final strict-metadata, plan/approval and process-crash additions. Latest PR #1405 adds 13 state tests and a subprocess test that exits after a fake upload-session response but before the result write; the durable `may_exist` state must prevent a second dispatch. Await exact-head CI for these latest additions.
+- Live evidence: not required / not claimed. No YouTube API calls, uploads, media reads, publication, production recovery, or provider-side changes.
+- Detailed evidence: [Phase 4 report](../verification/2026-12-23-autonomous-deep-diagnostic.md#13-phase-4--youtube-state-integrity-concurrency-and-crash-recovery).
