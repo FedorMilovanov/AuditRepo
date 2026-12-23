@@ -1,0 +1,142 @@
+{
+  "productGit": "/tmp/gb-reader-audit",
+  "refs": {
+    "main": "refs/remotes/origin/main",
+    "checkpoint": "refs/remotes/origin/checkpoint-reader",
+    "candidate": "refs/remotes/origin/pr2583"
+  },
+  "files": {
+    "mobileBar": "src/components/article-pilots/gill-series/GillSeriesMobileBar.astro",
+    "mobileCss": "src/styles/reader-mobile-canonical.css",
+    "analytics": "src/components/article-pilots/gill-series/GillAnalyticsStudy.astro",
+    "w57Css": "research/reader-w57-pilot/assets/reader_argon_first.css",
+    "a11y": "scripts/reader-controls-a11y-browser-contract.mjs",
+    "play": "scripts/reader-play-size-consistency-browser-contract.cjs",
+    "w57qa": "scripts/reader-w57-browser-visual-qa.mjs",
+    "quiz": "scripts/series-quiz-source-handoff-browser-contract.mjs"
+  },
+  "rateValues": [
+    {
+      "width": 375,
+      "clampRateWidth": 24
+    },
+    {
+      "width": 390,
+      "clampRateWidth": 24
+    },
+    {
+      "width": 414,
+      "clampRateWidth": 24
+    },
+    {
+      "width": 430,
+      "clampRateWidth": 31
+    },
+    {
+      "width": 456,
+      "clampRateWidth": 44
+    }
+  ],
+  "surfaces": {
+    "main": {
+      "mobileBar": {
+        "fixedRateWidth": false,
+        "baseRateTarget44": true,
+        "clampRateWidth": false,
+        "rateWidthDeclarations": [],
+        "saveBreakpoint": "439",
+        "analyticsGapDeclarations": [],
+        "fullLabelHiddenBelow374": true
+      },
+      "analytics": {
+        "boundedDrawer": false,
+        "finalCardSource": false,
+        "currentHasStudyLimit": false
+      },
+      "desktopW57": {
+        "min1121": false,
+        "min1360": true,
+        "seriesChromeGeometry": false
+      },
+      "contracts": {
+        "a11yRateMin44": false,
+        "playRateFixed44": false,
+        "w57Checks1121": false,
+        "w57FinalCard": false
+      }
+    },
+    "checkpoint": {
+      "mobileBar": {
+        "fixedRateWidth": true,
+        "baseRateTarget44": false,
+        "clampRateWidth": true,
+        "rateWidthDeclarations": [
+          "--rate-width:44px;",
+          "--rate-width:clamp(24px,50vw - 184px,44px);"
+        ],
+        "saveBreakpoint": "363",
+        "analyticsGapDeclarations": [
+          ".reader-mobile-menu-trigger {gap:2px!important}",
+          ".reader-mobile-menu-trigger {gap:5px!important}"
+        ],
+        "fullLabelHiddenBelow374": true
+      },
+      "analytics": {
+        "boundedDrawer": true,
+        "finalCardSource": true,
+        "currentHasStudyLimit": true
+      },
+      "desktopW57": {
+        "min1121": true,
+        "min1360": false,
+        "seriesChromeGeometry": false
+      },
+      "contracts": {
+        "a11yRateMin44": false,
+        "playRateFixed44": false,
+        "w57Checks1121": true,
+        "w57FinalCard": true
+      }
+    },
+    "candidate": {
+      "mobileBar": {
+        "fixedRateWidth": true,
+        "baseRateTarget44": false,
+        "clampRateWidth": false,
+        "rateWidthDeclarations": [
+          "--rate-width:44px;"
+        ],
+        "saveBreakpoint": "363",
+        "analyticsGapDeclarations": [
+          ".reader-mobile-menu-trigger {gap:1px!important}",
+          ".reader-mobile-menu-trigger {gap:4px!important}",
+          ".reader-mobile-menu-trigger {gap:5px!important}"
+        ],
+        "fullLabelHiddenBelow374": true
+      },
+      "analytics": {
+        "boundedDrawer": true,
+        "finalCardSource": true,
+        "currentHasStudyLimit": true
+      },
+      "desktopW57": {
+        "min1121": true,
+        "min1360": false,
+        "seriesChromeGeometry": false
+      },
+      "contracts": {
+        "a11yRateMin44": true,
+        "playRateFixed44": true,
+        "w57Checks1121": true,
+        "w57FinalCard": true
+      }
+    }
+  },
+  "sourceOnlyConclusion": {
+    "currentMainDeclaresBase44RateTarget": true,
+    "checkpointIntroducesTemporaryClamp": true,
+    "candidateKeepsFull44RateTarget": true,
+    "candidateAddsBoundedQuizDrawer": true,
+    "candidateAdds1121W57Coverage": true
+  }
+}
