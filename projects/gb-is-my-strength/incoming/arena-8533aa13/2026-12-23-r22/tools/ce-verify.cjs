@@ -41,7 +41,8 @@ const out = { tool: 'ce-verify', dist: DIST, startedAt: new Date().toISOString()
     { const {ctx,p}=await newPage(1024,768);
       out.checks['CE-R1'] = await p.evaluate(() => {
         const dump=(sel)=>[...document.querySelectorAll(sel)].flatMap(n=>[...n.querySelectorAll('text')].map(t=>({txt:(t.textContent||'').slice(0,22),fs:parseFloat(t.getAttribute('font-size')||'0'),h:Math.round(t.getBoundingClientRect().height*100)/100})));
-        const nameLike=(rows)=>rows.filter(t=>/^[А-ЯЁ][а-яё]+/.test(t.txt.trim())&&!/^(Быт|Исх|Мф|Лк|3Цар)/.test(t.txt));
+        // citations carry \d+:\d and are excluded; wave-25 fix: Числ/Руф/1Цар etc. passed the old prefix list
+        const nameLike=(rows)=>rows.filter(t=>/^[А-ЯЁ][а-яё]+/.test(t.txt.trim())&&!/\d+:\d/.test(t.txt)&&!/^(Быт|Исх|Лев|Числ|Втор|Нав|Суд|Руф|[1-4]?Цар|[1-2]?Пар|Езд|Нее|Есф|Иов|Пс|Прит|Екк|Ис|Иер|Иез|Дан|Ос|Ам|Мих|Авв|Соф|Агг|Зах|Мал|Мф|Мк|Лк|Ин|Деян|Рим|[1-2]Кор|Гал|Еф|Фил|Кол|[1-2]Фес|[1-2]Тим|Тит|Евр|Иак|[1-2]Пет|[1-3]Ин|Иуд|Откр)/.test(t.txt));
         const fan=nameLike(dump('[data-g09-fan-person]')), anchors=nameLike(dump('[data-g09-anchor]')), clusters=nameLike(dump('[data-g09-cluster-node]'));
         const allNames=[...fan,...anchors,...clusters];
         return { zoom: document.querySelector('[data-g09-camera-zoom]')?.getAttribute('data-g09-camera-zoom'),
