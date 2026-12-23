@@ -1,0 +1,18 @@
+import { chromium as playwright } from 'playwright';
+import Chromium from '@sparticuz/chromium';
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+const ROOT='/tmp/gb-audit/dist';
+const census=path.resolve(process.cwd(),'projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/card-census.json');
+const source=JSON.parse(fs.readFileSync(census,'utf8'));
+const routes=source.single.map(r=>r.route);
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.woff2':'font/woff2','.woff':'font/woff','.ico':'image/x-icon'};
+const server=http.createServer((req,res)=>{try{let pathname=decodeURIComponent(new URL(req.url,'http://local').pathname);let target=path.resolve(ROOT,'.'+pathname);if(target!==ROOT&&!target.startsWith(ROOT+path.sep)){res.writeHead(403);return res.end('forbidden')}if(fs.existsSync(target)&&fs.statSync(target).isDirectory())target=path.join(target,'index.html');if(!fs.existsSync(target)||!fs.statSync(target).isFile()){res.writeHead(404);return res.end('not found')}res.writeHead(200,{'content-type':mime[path.extname(target)]||'application/octet-stream','cache-control':'no-store'});fs.createReadStream(target).pipe(res)}catch{res.writeHead(400);res.end('bad request')}});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const ORIGIN=`http://127.0.0.1:${server.address().port}`;
+const browser=await playwright.launch({executablePath:await Chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:2,userAgent:'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Mobile Safari/537.36',serviceWorkers:'block',reducedMotion:'reduce'});
+async function swipe(p,dir){const x0=dir==='prev'?80:320,x1=dir==='prev'?360:60,y=440,c=await p.context().newCDPSession(p);await c.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x0,y,id:1}]});for(let i=1;i<=8;i++){await c.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x0+(x1-x0)*i/8,y,id:1}]});await p.waitForTimeout(12)}await c.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await c.detach().catch(()=>{})}
+const results=[];
+for(const route of routes){for(const dir of ['prev','next']){const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e).slice(0,180)));await p.goto(ORIGIN+route,{waitUntil:'load'});await p.waitForTimeout(350);await p.evaluate(()=>window.scrollTo(0,500));await p.waitForTimeout(100);const before=await p.evaluate(()=>({url:location.pathname,scrollY,controller:[...document.scripts].some(s=>/floating-cluster-controller/.test(s.src)),cards:[...document.querySelectorAll('.gbs2-next-card[href]')].map(a=>({href:a.getAttribute('href'),eyebrow:a.querySelector('.gbs2-next-eyebrow')?.innerText.trim()||a.innerText.trim().slice(0,110),title:a.querySelector('.gbs2-next-title')?.innerText.trim()}))}));await swipe(p,dir);await p.waitForTimeout(700);results.push({route,dir,before,after:p.url().replace(ORIGIN,''),errors});await p.close()}}
+console.log(JSON.stringify({productAnchor:'7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f',viewport:{width:390,height:844},routes:routes.length,gestures:results.length,results},null,2));await browser.close();await new Promise(resolve=>server.close(resolve));

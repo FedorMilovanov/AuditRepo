@@ -1,0 +1,95 @@
+{
+ "mapDeep": {
+  "panelCls": "me-panel me-panel--open",
+  "tabs": [
+   "Сюжет",
+   "Писание",
+   "Археология",
+   "Иврит",
+   "Дискуссия",
+   "Наука",
+   "Фото",
+   "Библ.контекст"
+  ],
+  "intro": false,
+  "introVisible": null,
+  "dialogsOpen": [
+   "me-panel me-panel--open"
+  ]
+ },
+ "introBtn": null,
+ "afterIntro": {
+  "panel": {
+   "cls": "me-panel me-panel--open",
+   "top": 110,
+   "h": 676
+  },
+  "tabs": [
+   "Сюжет",
+   "Писание",
+   "Археология",
+   "Иврит",
+   "Дискуссия",
+   "Наука",
+   "Фото",
+   "Библ.контекст"
+  ],
+  "introExpanded": null
+ },
+ "photoTab": {
+  "x": 570.9609375,
+  "y": 282,
+  "text": "Фото",
+  "visible": true
+ },
+ "afterTab": {
+  "photos": 0
+ },
+ "errs": [],
+ "table": {
+  "x": 194.9921875,
+  "y": 418.1015625,
+  "sw": 356,
+  "cw": 309,
+  "rect": {
+   "w": 311,
+   "h": 486
+  }
+ },
+ "tableBefore": {
+  "sl": 0,
+  "url": "/articles/dzhon-gill-chast-1-chelovek/"
+ },
+ "tableAfter": {
+  "sl": 47,
+  "url": "/articles/dzhon-gill-chast-1-chelovek/"
+ },
+ "shelf": {
+  "x": 194.9921875,
+  "y": 417.796875,
+  "sw": 1004,
+  "cw": 281
+ },
+ "shelfBefore": 0,
+ "shelfAfter": {
+  "sl": 253,
+  "url": "/articles/dzhon-gill-chast-1-chelovek/"
+ },
+ "bottomBarScroll": {
+  "worldCls": "gbs2-world gbs2-tbhidden",
+  "topCls": "mobile-top-bar is-scrolled",
+  "botCls": "mobile-bottom-bar",
+  "topRect": {
+   "top": -83,
+   "h": 59
+  },
+  "botRect": {
+   "top": 772,
+   "h": 72,
+   "bottom": 844
+  },
+  "botTransform": "none",
+  "botOpacity": "1",
+  "botVisibility": "visible"
+ }
+}

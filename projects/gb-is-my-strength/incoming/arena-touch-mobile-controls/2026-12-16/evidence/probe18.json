@@ -1,0 +1,45 @@
+{
+  "articleOpener": {
+    "x": 194.9921875,
+    "y": 418,
+    "w": 308.796875,
+    "h": 162.28125
+  },
+  "articleOpen": {
+    "open": true,
+    "closeRect": {
+      "x": 352,
+      "y": 315.3125,
+      "w": 44,
+      "h": 44
+    }
+  },
+  "articleClosedByButton": {
+    "open": false,
+    "activeClass": "IMG"
+  },
+  "articleClosedByEscape": {
+    "open": false,
+    "activeTag": "IMG",
+    "activeClass": ""
+  },
+  "articleErrors": [],
+  "mapOpen": {
+    "open": true,
+    "closeRect": {
+      "x": 352,
+      "y": 38,
+      "w": 44,
+      "h": 44
+    }
+  },
+  "mapClosedByButton": {
+    "open": false,
+    "panelOpen": true
+  },
+  "mapClosedByEscape": {
+    "open": false,
+    "panelOpen": true
+  },
+  "mapErrors": []
+}

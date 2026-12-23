@@ -1,0 +1,216 @@
+# Touch/mobile evidence intake — 2026-12-16 UTC
+# AuditRepo branch: arena/bd092453-auditrepo; base/head before intake: 974102afe1357d0485cee00803be7e7544d9bad2.
+# Product clone: /tmp/gb-audit @ 7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f (production-like dist already built in prior session segment).
+# No Product files changed. Local static server PID 3128: python3 -m http.server 8090 --bind 0.0.0.0.
+# No service workers; screenshots and raw browser JSON are from Chromium/Playwright touch contexts.
+
+# Environment
+node --version                                    # v22.22.3
+node -e "console.log(require('/tmp/arena-browser/node_modules/playwright/package.json').version)"  # 1.64.1
+ps -p 3128 -o pid,args=                            # python3 -m http.server 8090 --bind 0.0.0.0
+
+a) Twelve-case touch harness (exit 0; no pageerrors recorded in cases):
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/touch-harness.mjs
+# Output: /tmp/touch-evidence/touch-results.json; screenshots in /tmp/touch-evidence/.
+
+b) Browser probes 1–8 were run against http://127.0.0.1:8090 on the pinned dist. Probe results persisted for 1/2 as JSONL and 5–8 as JSON; probes 3/4 outputs were stdout-only and are summarized with that limitation in REPORT.md.
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe1.mjs
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe2.mjs
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe3.mjs
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe4.mjs
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe5.mjs > /tmp/touch-evidence/probe5.json
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe6.mjs > /tmp/touch-evidence/probe6.json
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe7.mjs > /tmp/touch-evidence/probe7.json
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe8.mjs > /tmp/touch-evidence/probe8.json
+
+c) Focused retest closed the apparent landscape-panel discrepancy and tested vertical/pinch gestures from a visible atlas photo image. Map Wikimedia requests were fulfilled locally with a synthetic 640×480 PNG only in this isolated browser context.
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/focus-retest.mjs > /tmp/touch-evidence/focus-retest.json
+
+# Selected evidence + reproduction harnesses copied explicitly into this intake; /tmp is transient.
+D=projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16
+mkdir -p "$D/evidence" "$D/harness"
+cp /tmp/touch-evidence/touch-results.json /tmp/touch-evidence/probe1.jsonl /tmp/touch-evidence/probe2.jsonl /tmp/touch-evidence/probe5.json /tmp/touch-evidence/probe6.json /tmp/touch-evidence/probe7.json /tmp/touch-evidence/probe8.json /tmp/touch-evidence/focus-retest.json "$D/evidence/"
+cp /tmp/touch-evidence/{gill-swipe-tip.png,nagornaya-btoc-after-swipe.png,library-panel.png,gill-chrome-after-tap.png,gill-chrome-scrollup.png,img-viewer.png,quiz-inline-herm.png,map-deeplink.png,map-photo-modal-open-fullsize.png,map-photo-modal-img-swipe.png,map-landscape-open.png,gill-speedrail.png,touch-run.log} "$D/evidence/"
+cp /tmp/arena-browser/touch-harness.mjs /tmp/arena-browser/probe{1,2,3,4,5,6,7,8}.mjs /tmp/arena-browser/focus-retest.mjs "$D/harness/"
+
+# Browser outcome: 12 harness test cases exited 0. Successful controls: Gill swipe both directions/peek/tip; hub edge-swipe; four sheet dismisses; speedrail open+drag; map/atlas canvas pinch+pan; real quiz tap; horizontal table/shelf scroll. Reproduced candidate issues: wrong prev target on noch-na-kure; dead Nagornaya II swipe navigation; library handle drag no-op; Gill top-only chrome hide/no tap-to-toggle; article image viewer no pinch/swipe-dismiss; atlas photo modal no pinch/swipe-down-dismiss. No landscape panel defect after focused retest.
+# Photo tab on-demand consent gate is intentional; map photo test route-stubs remote images. Firefox/WebKit and physical devices NOT TESTED.
+
+# Supplementary probe 9: study/quiz coexistence, desktop Nagornaya theme visibility, map panel swipe/control rejection, hard-text body identity.
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe9.mjs > /tmp/touch-evidence/probe9.json
+# Results: 20-antisovetov has one 10-question study launch, no duplicate article-quiz runtime; Nagornaya #themeToggle is visible at 1440x900; map panel prose swipe ur→urfa succeeds while swipe from close control does not navigate; hard-text article data series: angely=genesis-6, sovest=hard-texts.
+# Evidence: probe9.json, 20-antisovetov-study-quiz.png, map-panel-swipe-controls.png; harness/probe9.mjs.
+cp /tmp/touch-evidence/probe9.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/touch-evidence/20-antisovetov-study-quiz.png /tmp/touch-evidence/map-panel-swipe-controls.png projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe9.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
+# Focused visual capture for the wrong-direction prev swipe; screenshot is taken while the real peek is visible, before touchend/commit.
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe10.mjs > /tmp/touch-evidence/probe10.json
+# Verified peek: class gbs2-peek-prev; visible label «НАЗАД» + «1884: два съезда»; release navigates to /baptisty-rossii/dva-sezda-1884/; errors=[]
+cp /tmp/touch-evidence/probe10.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/touch-evidence/noch-na-kure-wrong-prev-peek.png projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe10.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
+# Touch swipe-target rejection: 200px horizontal drag beginning on a real visible quiz-option button; no peek, navigation, or answer selection.
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe11.mjs > /tmp/touch-evidence/probe11.json
+cp /tmp/touch-evidence/probe11.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/touch-evidence/swipe-started-on-quiz-button.png projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe11.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
+# Baptisty swipe matrix: both gesture directions across all nine articles plus the series reference page (20 independent touch navigations).
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe12.mjs > /tmp/touch-evidence/probe12.json
+# 19/20 outcomes match authored prev/next cards and series endpoints; sole mismatch is noch-na-kure right/prev -> dva-sezda-1884. All 20 cases pageerrors=[]
+cp /tmp/touch-evidence/probe12.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe12.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
+# Avraam place-panel swipe-down close at .me-content.scrollTop=0; expect panel close + query removal.
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe13.mjs > /tmp/touch-evidence/probe13.json
+# PASS: open=true at ?place=ur -> open=false at /karty/avraam/ after downward gesture; errors=[]
+cp /tmp/touch-evidence/probe13.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/touch-evidence/map-panel-swipe-down.png projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe13.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
+# Gill series swipe matrix: six routes (historical context + I–IV + handbook), both directions (12 touch navigations).
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe14.mjs > /tmp/touch-evidence/probe14.json
+# 11 available neighbor directions resolve to their authored card; one no-previous boundary correctly stays put; errors=[] for all 12.
+cp /tmp/touch-evidence/probe14.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe14.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
+# Nagornaya series swipe matrix: all five parts × both directions.
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe15.mjs > /tmp/touch-evidence/probe15.json
+# All 8 in-range swipe directions fail to navigate / show peek; two true series boundaries remain stationary; 10/10 pageerrors=[]; body has no resolver targets while head rels exist where applicable.
+cp /tmp/touch-evidence/probe15.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe15.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
+# Heart-series swipe matrix: both directions on two multi-card pages (4 gestures).
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe16.mjs > /tmp/touch-evidence/probe16.json
+# 4/4 resolve to the authored «Назад»/«Дальше» card; errors=[]
+cp /tmp/touch-evidence/probe16.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe16.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
+# Census rendered card counts across every dist route; confirms 46 routes with cards: 15 multi, 31 single.
+python3 projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/card-census.py /tmp/gb-audit/dist > projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/card-census.json
+# Every multi-card route is represented in probe12/14/16; single-card routes are not exhaustively gesture-tested.
+
+# Single-card scope boundary: /hard-texts/ has a «Начать книгу» card but is not owned by floating-cluster-controller; both gestures no-op.
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe17.mjs > /tmp/touch-evidence/probe17.json
+cp /tmp/touch-evidence/probe17.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe17.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
+# Explicit modal control checks: real touch-close button + Escape for article image viewer and atlas photo modal; verify opener focus / parent panel.
+TMPDIR=$(cat /tmp/arena-jobdir.txt) LD_LIBRARY_PATH=/tmp/arena-browser/libs/lib node /tmp/arena-browser/probe18.mjs > /tmp/touch-evidence/probe18.json
+# PASS: both viewers close by 44x44 button and Escape; article opener regains focus; atlas place panel remains open; errors=[]
+cp /tmp/touch-evidence/probe18.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/
+cp /tmp/arena-browser/probe18.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/
+
+# AuditRepo gate and git workflow are run after REPORT/evidence completion; outcomes are appended below before staging/commit.
+
+# AuditRepo gate (run unpiped, after report/evidence creation):
+python3 scripts/validate_audit_repo.py
+# AUDITREPO VALIDATION: PASS
+
+# Final hygiene:
+git diff --check
+# No MASTER or Product paths changed; only the dated touch intake is intended to be staged.
+
+# Final gate after supplementary report/evidence additions:
+python3 scripts/validate_audit_repo.py
+# AUDITREPO VALIDATION: PASS
+# Local REPORT.md links resolve; git diff --check clean. No Product/Master paths changed.
+
+# Final gate after button-origin swipe evidence:
+python3 scripts/validate_audit_repo.py
+# AUDITREPO VALIDATION: PASS
+
+# Final gate after full 20-gesture Baptisty matrix and map-panel swipe-down probe:
+python3 scripts/validate_audit_repo.py
+# AUDITREPO VALIDATION: PASS
+
+# Final gate after Gill + Nagornaya full series matrices:
+python3 scripts/validate_audit_repo.py
+# AUDITREPO VALIDATION: PASS
+
+# Final gate after multi-card census, heart-series matrix, and controller-boundary probe:
+python3 scripts/validate_audit_repo.py
+# AUDITREPO VALIDATION: PASS
+
+# Final gate after explicit image-viewer close controls check:
+python3 scripts/validate_audit_repo.py
+# AUDITREPO VALIDATION: PASS
+
+# Supplemental keyboard arrow check: production-like dist from pinned Product anchor; static server hosted in-process by probe19 on an ephemeral localhost port.
+# Browser runtime used the Chromium package's bundled Amazon Linux shared libraries extracted to /tmp/al2023; set LD_LIBRARY_PATH accordingly on this Debian runner.
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe19.mjs > /tmp/touch-evidence-probe19.json
+cp /tmp/touch-evidence-probe19.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe19.json
+cp /tmp/arena-browser/probe19.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe19.mjs
+# PASS: Baptisty ArrowLeft selects same wrong previous target; Nagornaya ArrowRight no-op; Gill ArrowRight reaches part II; errors=[] on all three. See REPORT.md supplemental witness; candidate only.
+
+# Final gate after supplemental keyboard witness:
+python3 scripts/validate_audit_repo.py
+# AUDITREPO VALIDATION: PASS
+
+# Rehydrate the pinned Product source/build and test all census single-card routes in both swipe directions (31 routes, 62 gestures).
+git clone --filter=blob:none --no-checkout https://github.com/FedorMilovanov/gb-is-my-strength.git /tmp/gb-audit
+git -C /tmp/gb-audit fetch --depth=1 origin 7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f
+git -C /tmp/gb-audit checkout --detach FETCH_HEAD
+npm install --prefix /tmp/node224 --no-audit --no-fund node-linux-x64@22.23.4
+PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH npm ci --prefix /tmp/gb-audit --no-audit --no-fund
+PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH npm run strangler:build:production-like # cwd=/tmp/gb-audit; PASS
+npm install --prefix /tmp/arena-browser --no-save --no-audit --no-fund playwright@1.64.1 @sparticuz/chromium@153.0.0
+PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node --input-type=module -e "import {inflate} from '/tmp/arena-browser/node_modules/@sparticuz/chromium/build/index.js'; await inflate('/tmp/arena-browser/node_modules/@sparticuz/chromium/bin/al2023.tar.br')"
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe20.mjs > /tmp/touch-evidence-probe20.json
+cp /tmp/touch-evidence-probe20.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe20.json
+cp /tmp/arena-browser/probe20.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe20.mjs
+# PASS: all 31 single-card routes tested in both directions; explicit labels' target gestures land on their cards and opposite directions stay put; the one body-identity/hub route without controller is stationary; ambiguous related-card routes recorded without adjudication; errors=[] throughout.
+
+# Extend the reader-library handle check: up/down drags plus backdrop, Escape, and close-button controls; each case gets a fresh page.
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe21.mjs > /tmp/touch-evidence-probe21.json
+cp /tmp/touch-evidence-probe21.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe21.json
+cp /tmp/arena-browser/probe21.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe21.mjs
+# PASS: handle drag up/down both leave panel unchanged; backdrop tap, Escape, and close button all close it, update ARIA/inert/FAB, and restore focus to opener; errors=[] for all cases. Candidate contract unchanged.
+
+# Repeat Gill mobile-chrome scroll/tap/scroll-up check across historical context, Parts I–IV, and guide (six route surfaces).
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe22.mjs > /tmp/touch-evidence-probe22.json
+cp /tmp/touch-evidence-probe22.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe22.json
+cp /tmp/arena-browser/probe22.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe22.mjs
+# PASS: all six routes hide only the top bar, leave bottom at y=772, paragraph touch does not restore top bar, scroll-up returns it; valid paragraph hit points; errors=[] throughout. See REPORT.md; candidate classification unchanged.
+
+# Verify an open article image viewer contains horizontal gestures instead of triggering the underlying Gill-series swipe navigation.
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe23.mjs > /tmp/touch-evidence-probe23.json
+cp /tmp/touch-evidence-probe23.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe23.json
+cp /tmp/arena-browser/probe23.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe23.mjs
+# PASS: after open viewer image loads; left and right image swipes both leave viewer open, preserve Gill I URL and available neighbor targets; errors=[] in both runs.
+
+# Check Atlas modal gesture-origin handling: close-button-start swipe versus image-center swipe. A local synthetic 640x480 PNG stands in only for Wikimedia responses.
+node -e "const sharp=require('/tmp/gb-audit/node_modules/sharp'); sharp({create:{width:640,height:480,channels:3,background:{r:35,g:90,b:130}}}).png().toFile('/tmp/photo-fixture.png')"
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe24.mjs > /tmp/touch-evidence-probe24.json
+cp /tmp/touch-evidence-probe24.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe24.json
+cp /tmp/arena-browser/probe24.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe24.mjs
+# OBSERVED (not defect-admitted): both left swipes, including one begun on the modal close button, advance to the next photo and keep modal open; errors=[].
+# Source-only corroboration at pinned Product SHA: map-engine.js:3679-3692 registers photo-modal root touchstart/touchend without a target filter; touchend uses horizontal delta + photo index. Matches runtime; design intent for button-origin remains unadjudicated.
+git clone --filter=blob:none --no-checkout https://github.com/FedorMilovanov/gb-is-my-strength.git /tmp/gb-source-audit
+git -C /tmp/gb-source-audit fetch --depth=1 origin 7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f
+git -C /tmp/gb-source-audit show 7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f:karty/_engine/map-engine.js | sed -n '3679,3692p'
+# Historical-contract check (non-binding strategy snapshot, not current product spec):
+sed -n '43,51p' projects/gb-is-my-strength/incoming/arena-agent-karty-strategy/2026-07-07/ENGINE-CONTRACT-RETHINK.md
+
+# Verify alternative Nagornaya navigation: census/touch-test end-of-article neighboring links on all five routes (probe25), then tap all adjacent destinations from the mobile menu on each route (probe26).
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe25.mjs > /tmp/touch-evidence-probe25.json
+cp /tmp/touch-evidence-probe25.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe25.json
+cp /tmp/arena-browser/probe25.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe25.mjs
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe26.mjs > /tmp/touch-evidence-probe26.json
+cp /tmp/touch-evidence-probe26.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe26.json
+cp /tmp/arena-browser/probe26.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe26.mjs
+# PASS: six end-of-article mobile links (Part I next, II/III both ways, V previous) navigate; none detected on Part IV. Opening #menuBtn exposes adjacent destinations on all five parts; all eight in-range menu taps arrive at the expected route; errors=[] throughout. This mitigates impact; does not repair/validate swipe behavior.
+
+# Check gesture containment while the Nagornaya mobile chapter menu is open on Part II.
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe27.mjs > /tmp/touch-evidence-probe27.json
+cp /tmp/touch-evidence-probe27.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe27.json
+cp /tmp/arena-browser/probe27.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe27.mjs
+# PASS: left/right swipe on a menu chapter link leave menu open and URL unchanged; vertical drag also leaves it open/URL unchanged, with no scroll because scrollHeight=clientHeight=844; no peek or JS errors.
+
+# Test whether the reader library responds to downward drag from title/list as well as its visual handle; separate fresh open per gesture.
+LD_LIBRARY_PATH=/tmp/al2023/lib PATH=/tmp/node224/node_modules/node-linux-x64/bin:$PATH node /tmp/arena-browser/probe28.mjs > /tmp/touch-evidence-probe28.json
+cp /tmp/touch-evidence-probe28.json projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/evidence/probe28.json
+cp /tmp/arena-browser/probe28.mjs projects/gb-is-my-strength/incoming/arena-touch-mobile-controls/2026-12-16/harness/probe28.mjs
+# PASS/OBSERVED: title/list-origin downward swipes leave panel open and at same geometry; list has no overflow in empty state. Confirms no tested panel drag, but gesture contract remains open; no JS errors.

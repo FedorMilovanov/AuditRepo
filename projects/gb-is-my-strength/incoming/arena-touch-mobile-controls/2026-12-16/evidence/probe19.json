@@ -1,0 +1,63 @@
+{
+  "productAnchor": "7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f",
+  "origin": "http://127.0.0.1:34471",
+  "results": [
+    {
+      "label": "Noch na Kure prev arrow",
+      "key": "ArrowLeft",
+      "before": {
+        "url": "/baptisty-rossii/noch-na-kure/",
+        "active": "BODY",
+        "inputs": false,
+        "cards": [
+          {
+            "href": "../yuzhnaya-shtunda/",
+            "text": "ДАЛЬШЕ · 2 ИЗ 9 Южная штунда Унгер, Цимбал, Рябошапка, Ратушный и путь от библейских часов"
+          },
+          {
+            "href": "../dva-sezda-1884/",
+            "text": "ЧЕРЕЗ ДВЕ ГЛАВЫ 1884: два съезда Петербургская попытка широкого союза и Ново-Васильевское "
+          }
+        ],
+        "bodyRel": []
+      },
+      "after": "/baptisty-rossii/dva-sezda-1884/",
+      "errors": []
+    },
+    {
+      "label": "Nagornaya next arrow",
+      "key": "ArrowRight",
+      "before": {
+        "url": "/nagornaya/chast-2/",
+        "active": "BODY",
+        "inputs": false,
+        "cards": [],
+        "bodyRel": []
+      },
+      "after": "/nagornaya/chast-2/",
+      "errors": []
+    },
+    {
+      "label": "Gill next arrow",
+      "key": "ArrowRight",
+      "before": {
+        "url": "/articles/dzhon-gill-chast-1-chelovek/",
+        "active": "BODY",
+        "inputs": false,
+        "cards": [
+          {
+            "href": "../dzhon-gill-istoricheskiy-kontekst/",
+            "text": "НАЗАД ПО СЕРИИ · 1 ИЗ 6 · ~28 МИН Исторический контекст Диссентеры, Саутварк, книги и фон,"
+          },
+          {
+            "href": "../dzhon-gill-chast-2-uchenyi/",
+            "text": "ДАЛЬШЕ ПО СЕРИИ · 3 ИЗ 6 · ~39 МИН Часть II. Учёный Экзегеза, Троица, иврит и богословская"
+          }
+        ],
+        "bodyRel": []
+      },
+      "after": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "errors": []
+    }
+  ]
+}

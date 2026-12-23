@@ -1,0 +1,529 @@
+{
+  "productAnchor": "7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "results": [
+    {
+      "route": "/nagornaya/chast-1/",
+      "target": 2,
+      "kind": "next",
+      "menuButton": {
+        "x": 338,
+        "y": 15,
+        "width": 36,
+        "height": 30
+      },
+      "link": {
+        "found": true,
+        "text": "Часть II Методология",
+        "href": "/nagornaya/chast-2/",
+        "point": {
+          "x": 195,
+          "y": 258
+        },
+        "rect": {
+          "x": 16,
+          "y": 224,
+          "w": 358,
+          "h": 68
+        },
+        "menus": [
+          {
+            "tag": "BUTTON",
+            "id": "menuBtn",
+            "cls": "p-2 rounded-lg bg-stone-800 hover:bg-stone-700 transition-colors",
+            "aria": "true",
+            "text": ""
+          },
+          {
+            "tag": "DIV",
+            "id": "mobileMenu",
+            "cls": "lg:hidden fixed inset-0 z-40 bg-stone-900 pt-16 overflow-y-auto",
+            "aria": null,
+            "text": "Архив Обзор серии Часть I Содержание Часть II Методология Ча"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "nag-sidebar-controls nag-bar-controls",
+            "aria": null,
+            "text": "0.75× 1× 1.25× 1.5× 1.75× 2× ■ 1×"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "gb-ember nag-sidebar-ember",
+            "aria": "false",
+            "text": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "gb-save nag-sidebar-save",
+            "aria": null,
+            "text": ""
+          }
+        ]
+      },
+      "after": "/nagornaya/chast-2/",
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-2/",
+      "target": 1,
+      "kind": "previous",
+      "menuButton": {
+        "x": 338,
+        "y": 15,
+        "width": 36,
+        "height": 30
+      },
+      "link": {
+        "found": true,
+        "text": "Часть I Содержание",
+        "href": "/nagornaya/chast-1/",
+        "point": {
+          "x": 195,
+          "y": 186
+        },
+        "rect": {
+          "x": 16,
+          "y": 152,
+          "w": 358,
+          "h": 68
+        },
+        "menus": [
+          {
+            "tag": "BUTTON",
+            "id": "menuBtn",
+            "cls": "p-2 rounded-lg bg-stone-800 hover:bg-stone-700 transition-colors",
+            "aria": "true",
+            "text": ""
+          },
+          {
+            "tag": "DIV",
+            "id": "mobileMenu",
+            "cls": "lg:hidden fixed inset-0 z-40 bg-stone-900 pt-16 overflow-y-auto",
+            "aria": null,
+            "text": "Архив Обзор серии Часть I Содержание Часть II Методология Ча"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "nag-sidebar-controls nag-bar-controls",
+            "aria": null,
+            "text": "0.75× 1× 1.25× 1.5× 1.75× 2× ■ 1×"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "gb-ember nag-sidebar-ember",
+            "aria": "false",
+            "text": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "gb-save nag-sidebar-save",
+            "aria": null,
+            "text": ""
+          }
+        ]
+      },
+      "after": "/nagornaya/chast-1/",
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-2/",
+      "target": 3,
+      "kind": "next",
+      "menuButton": {
+        "x": 338,
+        "y": 15,
+        "width": 36,
+        "height": 30
+      },
+      "link": {
+        "found": true,
+        "text": "Часть III Адресат",
+        "href": "/nagornaya/chast-3/",
+        "point": {
+          "x": 195,
+          "y": 330
+        },
+        "rect": {
+          "x": 16,
+          "y": 296,
+          "w": 358,
+          "h": 68
+        },
+        "menus": [
+          {
+            "tag": "BUTTON",
+            "id": "menuBtn",
+            "cls": "p-2 rounded-lg bg-stone-800 hover:bg-stone-700 transition-colors",
+            "aria": "true",
+            "text": ""
+          },
+          {
+            "tag": "DIV",
+            "id": "mobileMenu",
+            "cls": "lg:hidden fixed inset-0 z-40 bg-stone-900 pt-16 overflow-y-auto",
+            "aria": null,
+            "text": "Архив Обзор серии Часть I Содержание Часть II Методология Ча"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "nag-sidebar-controls nag-bar-controls",
+            "aria": null,
+            "text": "0.75× 1× 1.25× 1.5× 1.75× 2× ■ 1×"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "gb-ember nag-sidebar-ember",
+            "aria": "false",
+            "text": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "gb-save nag-sidebar-save",
+            "aria": null,
+            "text": ""
+          }
+        ]
+      },
+      "after": "/nagornaya/chast-3/",
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-3/",
+      "target": 2,
+      "kind": "previous",
+      "menuButton": {
+        "x": 338,
+        "y": 15,
+        "width": 36,
+        "height": 30
+      },
+      "link": {
+        "found": true,
+        "text": "Часть II Методология",
+        "href": "/nagornaya/chast-2/",
+        "point": {
+          "x": 195,
+          "y": 258
+        },
+        "rect": {
+          "x": 16,
+          "y": 224,
+          "w": 358,
+          "h": 68
+        },
+        "menus": [
+          {
+            "tag": "BUTTON",
+            "id": "menuBtn",
+            "cls": "p-2 rounded-lg bg-stone-800 hover:bg-stone-700 transition-colors",
+            "aria": "true",
+            "text": ""
+          },
+          {
+            "tag": "DIV",
+            "id": "mobileMenu",
+            "cls": "lg:hidden fixed inset-0 z-40 bg-stone-900 pt-16 overflow-y-auto",
+            "aria": null,
+            "text": "Архив Обзор серии Часть I Содержание Часть II Методология Ча"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "nag-sidebar-controls nag-bar-controls",
+            "aria": null,
+            "text": "0.75× 1× 1.25× 1.5× 1.75× 2× ■ 1×"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "gb-ember nag-sidebar-ember",
+            "aria": "false",
+            "text": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "gb-save nag-sidebar-save",
+            "aria": null,
+            "text": ""
+          }
+        ]
+      },
+      "after": "/nagornaya/chast-2/",
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-3/",
+      "target": 4,
+      "kind": "next",
+      "menuButton": {
+        "x": 338,
+        "y": 15,
+        "width": 36,
+        "height": 30
+      },
+      "link": {
+        "found": true,
+        "text": "Часть IV Богодухновенность",
+        "href": "/nagornaya/chast-4/",
+        "point": {
+          "x": 195,
+          "y": 402
+        },
+        "rect": {
+          "x": 16,
+          "y": 368,
+          "w": 358,
+          "h": 68
+        },
+        "menus": [
+          {
+            "tag": "BUTTON",
+            "id": "menuBtn",
+            "cls": "p-2 rounded-lg bg-stone-800 hover:bg-stone-700 transition-colors",
+            "aria": "true",
+            "text": ""
+          },
+          {
+            "tag": "DIV",
+            "id": "mobileMenu",
+            "cls": "lg:hidden fixed inset-0 z-40 bg-stone-900 pt-16 overflow-y-auto",
+            "aria": null,
+            "text": "Архив Обзор серии Часть I Содержание Часть II Методология Ча"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "nag-sidebar-controls nag-bar-controls",
+            "aria": null,
+            "text": "0.75× 1× 1.25× 1.5× 1.75× 2× ■ 1×"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "gb-ember nag-sidebar-ember",
+            "aria": "false",
+            "text": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "gb-save nag-sidebar-save",
+            "aria": null,
+            "text": ""
+          }
+        ]
+      },
+      "after": "/nagornaya/chast-4/",
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-4/",
+      "target": 3,
+      "kind": "previous",
+      "menuButton": {
+        "x": 338,
+        "y": 15,
+        "width": 36,
+        "height": 30
+      },
+      "link": {
+        "found": true,
+        "text": "Часть III Адресат",
+        "href": "/nagornaya/chast-3/",
+        "point": {
+          "x": 195,
+          "y": 330
+        },
+        "rect": {
+          "x": 16,
+          "y": 296,
+          "w": 358,
+          "h": 68
+        },
+        "menus": [
+          {
+            "tag": "BUTTON",
+            "id": "menuBtn",
+            "cls": "p-2 rounded-lg bg-stone-800 hover:bg-stone-700 transition-colors",
+            "aria": "true",
+            "text": ""
+          },
+          {
+            "tag": "DIV",
+            "id": "mobileMenu",
+            "cls": "lg:hidden fixed inset-0 z-40 bg-stone-900 pt-16 overflow-y-auto",
+            "aria": null,
+            "text": "Архив Обзор серии Часть I Содержание Часть II Методология Ча"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "nag-sidebar-controls nag-bar-controls",
+            "aria": null,
+            "text": "0.75× 1× 1.25× 1.5× 1.75× 2× ■ 1×"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "gb-ember nag-sidebar-ember",
+            "aria": "false",
+            "text": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "gb-save nag-sidebar-save",
+            "aria": null,
+            "text": ""
+          }
+        ]
+      },
+      "after": "/nagornaya/chast-3/",
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-4/",
+      "target": 5,
+      "kind": "next",
+      "menuButton": {
+        "x": 338,
+        "y": 15,
+        "width": 36,
+        "height": 30
+      },
+      "link": {
+        "found": true,
+        "text": "Часть V Закон и Евангелие",
+        "href": "/nagornaya/chast-5/",
+        "point": {
+          "x": 195,
+          "y": 474
+        },
+        "rect": {
+          "x": 16,
+          "y": 440,
+          "w": 358,
+          "h": 68
+        },
+        "menus": [
+          {
+            "tag": "BUTTON",
+            "id": "menuBtn",
+            "cls": "p-2 rounded-lg bg-stone-800 hover:bg-stone-700 transition-colors",
+            "aria": "true",
+            "text": ""
+          },
+          {
+            "tag": "DIV",
+            "id": "mobileMenu",
+            "cls": "lg:hidden fixed inset-0 z-40 bg-stone-900 pt-16 overflow-y-auto",
+            "aria": null,
+            "text": "Архив Обзор серии Часть I Содержание Часть II Методология Ча"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "nag-sidebar-controls nag-bar-controls",
+            "aria": null,
+            "text": "0.75× 1× 1.25× 1.5× 1.75× 2× ■ 1×"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "gb-ember nag-sidebar-ember",
+            "aria": "false",
+            "text": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "gb-save nag-sidebar-save",
+            "aria": null,
+            "text": ""
+          }
+        ]
+      },
+      "after": "/nagornaya/chast-5/",
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-5/",
+      "target": 4,
+      "kind": "previous",
+      "menuButton": {
+        "x": 338,
+        "y": 15,
+        "width": 36,
+        "height": 30
+      },
+      "link": {
+        "found": true,
+        "text": "Часть IV Богодухновенность",
+        "href": "/nagornaya/chast-4/",
+        "point": {
+          "x": 195,
+          "y": 402
+        },
+        "rect": {
+          "x": 16,
+          "y": 368,
+          "w": 358,
+          "h": 68
+        },
+        "menus": [
+          {
+            "tag": "BUTTON",
+            "id": "menuBtn",
+            "cls": "p-2 rounded-lg bg-stone-800 hover:bg-stone-700 transition-colors",
+            "aria": "true",
+            "text": ""
+          },
+          {
+            "tag": "DIV",
+            "id": "mobileMenu",
+            "cls": "lg:hidden fixed inset-0 z-40 bg-stone-900 pt-16 overflow-y-auto",
+            "aria": null,
+            "text": "Архив Обзор серии Часть I Содержание Часть II Методология Ча"
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "cls": "nag-sidebar-controls nag-bar-controls",
+            "aria": null,
+            "text": "0.75× 1× 1.25× 1.5× 1.75× 2× ■ 1×"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "gb-ember nag-sidebar-ember",
+            "aria": "false",
+            "text": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "cls": "gb-save nag-sidebar-save",
+            "aria": null,
+            "text": ""
+          }
+        ]
+      },
+      "after": "/nagornaya/chast-4/",
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+ "chrome0": {
+  "scrollY": 0,
+  "topCls": "mobile-top-bar",
+  "botCls": "mobile-bottom-bar",
+  "worldCls": "gbs2-world",
+  "topRect": {
+   "top": 0,
+   "h": 59
+  },
+  "topPosition": "fixed",
+  "topVisible": true
+ },
+ "chrome600": {
+  "scrollY": 600,
+  "topCls": "mobile-top-bar is-scrolled",
+  "botCls": "mobile-bottom-bar",
+  "worldCls": "gbs2-world gbs2-tbhidden",
+  "topRect": {
+   "top": -83,
+   "h": 59
+  },
+  "topPosition": "fixed",
+  "topVisible": false
+ },
+ "chrome1200": {
+  "scrollY": 1200,
+  "topCls": "mobile-top-bar is-scrolled",
+  "botCls": "mobile-bottom-bar",
+  "worldCls": "gbs2-world gbs2-tbhidden",
+  "topRect": {
+   "top": -83,
+   "h": 59
+  },
+  "topPosition": "fixed",
+  "topVisible": false
+ },
+ "chrome1700": {
+  "scrollY": 1700,
+  "topCls": "mobile-top-bar is-scrolled",
+  "botCls": "mobile-bottom-bar",
+  "worldCls": "gbs2-world gbs2-tbhidden",
+  "topRect": {
+   "top": -83,
+   "h": 59
+  },
+  "topPosition": "fixed",
+  "topVisible": false
+ },
+ "chromeAfterTap": {
+  "scrollY": 1700,
+  "topCls": "mobile-top-bar is-scrolled",
+  "botCls": "mobile-bottom-bar",
+  "worldCls": "gbs2-world gbs2-tbhidden",
+  "topRect": {
+   "top": -83,
+   "h": 59
+  },
+  "topPosition": "fixed",
+  "topVisible": false
+ },
+ "chromeAfterScrollUp": {
+  "scrollY": 1580,
+  "topCls": "mobile-top-bar is-scrolled",
+  "botCls": "mobile-bottom-bar",
+  "worldCls": "gbs2-world",
+  "topRect": {
+   "top": 0,
+   "h": 59
+  },
+  "topPosition": "fixed",
+  "topVisible": true
+ },
+ "marker": {
+  "id": "ur",
+  "x": 996.9367980957031,
+  "y": 443.5001220703125,
+  "w": 133.82928466796875,
+  "h": 44.00128173828125
+ },
+ "panelOpen": {
+  "cls": "me-panel",
+  "rect": {
+   "top": 722,
+   "h": 160
+  },
+  "tabs": []
+ },
+ "photoTab": null,
+ "photoImg": null,
+ "modalOpen": {
+  "open": false,
+  "imgSrc": null,
+  "has320": null,
+  "caption": ""
+ },
+ "landMarker": {
+  "x": 613.3037109375,
+  "y": 277.5441436767578
+ },
+ "landPanel": {
+  "cls": "me-panel me-panel--open",
+  "top": 66,
+  "bottom": 359,
+  "left": 12,
+  "right": 432,
+  "w": 420,
+  "h": 293,
+  "transform": "matrix(1, 0, 0, 1, 0, 0)",
+  "vh": 390,
+  "vw": 844,
+  "mediaMatch": true
+ },
+ "landClose": {
+  "top": 75,
+  "bottom": 119,
+  "visible": true
+ },
+ "speedBadge": {
+  "badge": {
+   "x": 230,
+   "y": 29,
+   "aria": "Выбрать скорость, сейчас 1×"
+  },
+  "buttons": [
+   {
+    "cls": "gb-icon",
+    "aria": "Назад",
+    "id": "mobBackBtn"
+   },
+   {
+    "cls": "reader-mobile-menu-trigger",
+    "aria": "Открыть раздел «Аналитика»: определения и контекст статьи",
+    "id": ""
+   },
+   {
+    "cls": "mobile-speed reader-mobile-speed-rate",
+    "aria": null,
+    "id": ""
+   },
+   {
+    "cls": "mobile-speed reader-mobile-speed-rate",
+    "aria": null,
+    "id": ""
+   },
+   {
+    "cls": "mobile-speed reader-mobile-speed-rate",
+    "aria": null,
+    "id": ""
+   },
+   {
+    "cls": "mobile-speed reader-mobile-speed-rate",
+    "aria": null,
+    "id": ""
+   },
+   {
+    "cls": "mobile-speed reader-mobile-speed-rate",
+    "aria": null,
+    "id": ""
+   },
+   {
+    "cls": "mobile-speed reader-mobile-speed-rate",
+    "aria": null,
+    "id": ""
+   },
+   {
+    "cls": "reader-mobile-speed-badge mobile-spdbadge",
+    "aria": "Выбрать скорость, сейчас 1×",
+    "id": "mobSpdBadge"
+   },
+   {
+    "cls": "gb-ember mobile-top-ember reader-mobile-play",
+    "aria": "Озвучка",
+    "id": ""
+   },
+   {
+    "cls": "gb-icon reader-mobile-top-search",
+    "aria": "Поиск по сайту",
+    "id": ""
+   },
+   {
+    "cls": "reader-mobile-action gb-icon reader-mobile-action--top-setti",
+    "aria": "Настройки чтения: тема, шрифт и вид текста",
+    "id": "mobSettingsBtn"
+   }
+  ]
+ },
+ "speedRail": {
+  "barCls": "mobile-top-bar speed-open",
+  "railCls": "mobile-speedrail reader-mobile-speedrail",
+  "ariaHidden": "false",
+  "inert": false,
+  "scrollLeft": 0,
+  "scrollWidth": 274,
+  "clientWidth": 158,
+  "opacity": "1",
+  "rect": {
+   "x": 94,
+   "y": 7,
+   "w": 158,
+   "h": 44
+  },
+  "chips": [
+   "0.75",
+   "1",
+   "1.25",
+   "1.5",
+   "1.75",
+   "2"
+  ]
+ },
+ "dragMid": {
+  "scrollLeft": 116,
+  "dragging": false
+ },
+ "dragEnd": {
+  "scrollLeft": 116,
+  "dragging": false
+ }
+}

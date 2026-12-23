@@ -1,0 +1,218 @@
+{
+  "productAnchor": "7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f",
+  "route": "/nagornaya/chast-2/",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "results": [
+    {
+      "case": "horizontal-left-on-menu-chapter-link",
+      "point": {
+        "x": 195,
+        "y": 330,
+        "text": "Часть III Адресат"
+      },
+      "before": {
+        "url": "/nagornaya/chast-2/",
+        "menuOpen": "true",
+        "menuClass": "lg:hidden fixed inset-0 z-40 bg-stone-900 pt-16 overflow-y-auto",
+        "menuBox": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844
+        },
+        "menuScroll": {
+          "scrollTop": 0,
+          "scrollHeight": 844,
+          "clientHeight": 844,
+          "overflowY": "auto"
+        },
+        "pageScrollY": 0,
+        "peek": false,
+        "links": [
+          "Часть I Содержание",
+          "Часть II Методология",
+          "Часть III Адресат",
+          "Часть IV Богодухновенность",
+          "Часть V Закон и Евангелие"
+        ]
+      },
+      "after": {
+        "url": "/nagornaya/chast-2/",
+        "menuOpen": "true",
+        "menuClass": "lg:hidden fixed inset-0 z-40 bg-stone-900 pt-16 overflow-y-auto",
+        "menuBox": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844
+        },
+        "menuScroll": {
+          "scrollTop": 0,
+          "scrollHeight": 844,
+          "clientHeight": 844,
+          "overflowY": "auto"
+        },
+        "pageScrollY": 0,
+        "peek": false,
+        "links": [
+          "Часть I Содержание",
+          "Часть II Методология",
+          "Часть III Адресат",
+          "Часть IV Богодухновенность",
+          "Часть V Закон и Евангелие"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "case": "horizontal-right-on-menu-chapter-link",
+      "point": {
+        "x": 195,
+        "y": 330,
+        "text": "Часть III Адресат"
+      },
+      "before": {
+        "url": "/nagornaya/chast-2/",
+        "menuOpen": "true",
+        "menuClass": "lg:hidden fixed inset-0 z-40 bg-stone-900 pt-16 overflow-y-auto",
+        "menuBox": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844
+        },
+        "menuScroll": {
+          "scrollTop": 0,
+          "scrollHeight": 844,
+          "clientHeight": 844,
+          "overflowY": "auto"
+        },
+        "pageScrollY": 0,
+        "peek": false,
+        "links": [
+          "Часть I Содержание",
+          "Часть II Методология",
+          "Часть III Адресат",
+          "Часть IV Богодухновенность",
+          "Часть V Закон и Евангелие"
+        ]
+      },
+      "after": {
+        "url": "/nagornaya/chast-2/",
+        "menuOpen": "true",
+        "menuClass": "lg:hidden fixed inset-0 z-40 bg-stone-900 pt-16 overflow-y-auto",
+        "menuBox": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844
+        },
+        "menuScroll": {
+          "scrollTop": 0,
+          "scrollHeight": 844,
+          "clientHeight": 844,
+          "overflowY": "auto"
+        },
+        "pageScrollY": 0,
+        "peek": false,
+        "links": [
+          "Часть I Содержание",
+          "Часть II Методология",
+          "Часть III Адресат",
+          "Часть IV Богодухновенность",
+          "Часть V Закон и Евангелие"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "case": "vertical-scroll-menu-up-then-down",
+      "start": {
+        "x": 195,
+        "y": 690
+      },
+      "before": {
+        "url": "/nagornaya/chast-2/",
+        "menuOpen": "true",
+        "menuClass": "lg:hidden fixed inset-0 z-40 bg-stone-900 pt-16 overflow-y-auto",
+        "menuBox": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844
+        },
+        "menuScroll": {
+          "scrollTop": 0,
+          "scrollHeight": 844,
+          "clientHeight": 844,
+          "overflowY": "auto"
+        },
+        "pageScrollY": 0,
+        "peek": false,
+        "links": [
+          "Часть I Содержание",
+          "Часть II Методология",
+          "Часть III Адресат",
+          "Часть IV Богодухновенность",
+          "Часть V Закон и Евангелие"
+        ]
+      },
+      "afterUp": {
+        "url": "/nagornaya/chast-2/",
+        "menuOpen": "true",
+        "menuClass": "lg:hidden fixed inset-0 z-40 bg-stone-900 pt-16 overflow-y-auto",
+        "menuBox": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844
+        },
+        "menuScroll": {
+          "scrollTop": 0,
+          "scrollHeight": 844,
+          "clientHeight": 844,
+          "overflowY": "auto"
+        },
+        "pageScrollY": 0,
+        "peek": false,
+        "links": [
+          "Часть I Содержание",
+          "Часть II Методология",
+          "Часть III Адресат",
+          "Часть IV Богодухновенность",
+          "Часть V Закон и Евангелие"
+        ]
+      },
+      "afterDown": {
+        "url": "/nagornaya/chast-2/",
+        "menuOpen": "true",
+        "menuClass": "lg:hidden fixed inset-0 z-40 bg-stone-900 pt-16 overflow-y-auto",
+        "menuBox": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844
+        },
+        "menuScroll": {
+          "scrollTop": 0,
+          "scrollHeight": 844,
+          "clientHeight": 844,
+          "overflowY": "auto"
+        },
+        "pageScrollY": 0,
+        "peek": false,
+        "links": [
+          "Часть I Содержание",
+          "Часть II Методология",
+          "Часть III Адресат",
+          "Часть IV Богодухновенность",
+          "Часть V Закон и Евангелие"
+        ]
+      },
+      "errors": []
+    }
+  ]
+}

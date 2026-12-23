@@ -1,0 +1,1147 @@
+{
+  "productAnchor": "7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "routes": [
+    {
+      "route": "/nagornaya/chast-1/",
+      "head": {
+        "prev": null,
+        "next": "https://gospod-bog.ru/nagornaya/chast-2/"
+      },
+      "adjacentLinks": [
+        {
+          "target": 2,
+          "text": "Часть IIМетодология",
+          "href": "/nagornaya/chast-2/",
+          "visibleByStyle": false,
+          "inViewport": false,
+          "inNav": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "target": 2,
+          "text": "Часть IIМетодология",
+          "href": "/nagornaya/chast-2/",
+          "visibleByStyle": false,
+          "inViewport": false,
+          "inNav": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "target": 2,
+          "text": "Часть II: Как это записывалось →",
+          "href": "/nagornaya/chast-2/",
+          "visibleByStyle": true,
+          "inViewport": false,
+          "inNav": false,
+          "rect": {
+            "x": 141,
+            "y": 23453,
+            "w": 233,
+            "h": 28
+          }
+        }
+      ],
+      "viewportControls": [
+        {
+          "id": "menuBtn",
+          "cls": "p-2 rounded-lg bg-stone-800 hover:bg-stone-700 transition-colors",
+          "text": "",
+          "aria": "Открыть меню",
+          "rect": {
+            "x": 338,
+            "y": 15,
+            "w": 36,
+            "h": 30
+          }
+        },
+        {
+          "id": "",
+          "cls": "gb-summary-toggle",
+          "text": "Коротко 5 тезисов ›",
+          "aria": null,
+          "rect": {
+            "x": 35,
+            "y": 217,
+            "w": 320,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "cls": "w-full block nagornaya-hero-img",
+          "text": "",
+          "aria": "Нагорная проповедь, часть I — Два текста, один Иисус — открыть просмотр",
+          "rect": {
+            "x": 16,
+            "y": 474,
+            "w": 358,
+            "h": 320
+          }
+        },
+        {
+          "id": "barSectionBtn",
+          "cls": "bar-section-btn",
+          "text": "Открыть оглавление СЕЙЧАС ЧИТАЕТЕ Коротко5 тезисов›",
+          "aria": null,
+          "rect": {
+            "x": 26,
+            "y": 786,
+            "w": 84,
+            "h": 44
+          }
+        },
+        {
+          "id": "barUpBtn",
+          "cls": "bar-icon-btn",
+          "text": "",
+          "aria": "Наверх",
+          "rect": {
+            "x": 127,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "barThemeBtn",
+          "cls": "bar-icon-btn",
+          "text": "",
+          "aria": "Тема",
+          "rect": {
+            "x": 179,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "cls": "gb-ember nag-sidebar-ember",
+          "text": "",
+          "aria": "Озвучка",
+          "rect": {
+            "x": 283,
+            "y": 794,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "id": "",
+          "cls": "gb-save nag-sidebar-save",
+          "text": "",
+          "aria": "Добавить в Избранное",
+          "rect": {
+            "x": 317,
+            "y": 794,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "id": "gb-hl-fab",
+          "cls": "visible gb-hl-fab--docked bar-icon-btn",
+          "text": "",
+          "aria": "Моя библиотека — сохранено 0",
+          "rect": {
+            "x": 353,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "barShareBtn",
+          "cls": "bar-icon-btn",
+          "text": "",
+          "aria": "Поделиться",
+          "rect": {
+            "x": 405,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-2/",
+      "head": {
+        "prev": "https://gospod-bog.ru/nagornaya/chast-1/",
+        "next": "https://gospod-bog.ru/nagornaya/chast-3/"
+      },
+      "adjacentLinks": [
+        {
+          "target": 1,
+          "text": "Часть IСодержание",
+          "href": "/nagornaya/chast-1/",
+          "visibleByStyle": false,
+          "inViewport": false,
+          "inNav": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "target": 3,
+          "text": "Часть IIIАдресат",
+          "href": "/nagornaya/chast-3/",
+          "visibleByStyle": false,
+          "inViewport": false,
+          "inNav": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "target": 1,
+          "text": "Часть IСодержание",
+          "href": "/nagornaya/chast-1/",
+          "visibleByStyle": false,
+          "inViewport": false,
+          "inNav": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "target": 3,
+          "text": "Часть IIIАдресат",
+          "href": "/nagornaya/chast-3/",
+          "visibleByStyle": false,
+          "inViewport": false,
+          "inNav": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "target": 1,
+          "text": "← Часть I: Два текста, один Иисус",
+          "href": "/nagornaya/chast-1/",
+          "visibleByStyle": true,
+          "inViewport": false,
+          "inNav": false,
+          "rect": {
+            "x": 0,
+            "y": 20356,
+            "w": 204,
+            "h": 48
+          }
+        },
+        {
+          "target": 3,
+          "text": "Часть III: Кому это сказано? →",
+          "href": "/nagornaya/chast-3/",
+          "visibleByStyle": true,
+          "inViewport": false,
+          "inNav": false,
+          "rect": {
+            "x": 204,
+            "y": 20356,
+            "w": 186,
+            "h": 48
+          }
+        }
+      ],
+      "viewportControls": [
+        {
+          "id": "menuBtn",
+          "cls": "p-2 rounded-lg bg-stone-800 hover:bg-stone-700 transition-colors",
+          "text": "",
+          "aria": "Открыть меню",
+          "rect": {
+            "x": 338,
+            "y": 15,
+            "w": 36,
+            "h": 30
+          }
+        },
+        {
+          "id": "",
+          "cls": "gb-summary-toggle",
+          "text": "Коротко 5 тезисов ›",
+          "aria": null,
+          "rect": {
+            "x": 35,
+            "y": 217,
+            "w": 320,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "cls": "w-full block nagornaya-hero-img",
+          "text": "",
+          "aria": "Нагорная проповедь, часть II — Как это записывалось — открыть просмотр",
+          "rect": {
+            "x": 16,
+            "y": 506,
+            "w": 358,
+            "h": 320
+          }
+        },
+        {
+          "id": "barSectionBtn",
+          "cls": "bar-section-btn",
+          "text": "Открыть оглавление СЕЙЧАС ЧИТАЕТЕ Коротко5 тезисов›",
+          "aria": null,
+          "rect": {
+            "x": 26,
+            "y": 786,
+            "w": 84,
+            "h": 44
+          }
+        },
+        {
+          "id": "barUpBtn",
+          "cls": "bar-icon-btn",
+          "text": "",
+          "aria": "Наверх",
+          "rect": {
+            "x": 127,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "barThemeBtn",
+          "cls": "bar-icon-btn",
+          "text": "",
+          "aria": "Тема",
+          "rect": {
+            "x": 179,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "cls": "gb-ember nag-sidebar-ember",
+          "text": "",
+          "aria": "Озвучка",
+          "rect": {
+            "x": 283,
+            "y": 794,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "id": "",
+          "cls": "gb-save nag-sidebar-save",
+          "text": "",
+          "aria": "Добавить в Избранное",
+          "rect": {
+            "x": 317,
+            "y": 794,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "id": "gb-hl-fab",
+          "cls": "visible gb-hl-fab--docked bar-icon-btn",
+          "text": "",
+          "aria": "Моя библиотека — сохранено 0",
+          "rect": {
+            "x": 353,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "barShareBtn",
+          "cls": "bar-icon-btn",
+          "text": "",
+          "aria": "Поделиться",
+          "rect": {
+            "x": 405,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-3/",
+      "head": {
+        "prev": "https://gospod-bog.ru/nagornaya/chast-2/",
+        "next": "https://gospod-bog.ru/nagornaya/chast-4/"
+      },
+      "adjacentLinks": [
+        {
+          "target": 2,
+          "text": "Часть IIМетодология",
+          "href": "/nagornaya/chast-2/",
+          "visibleByStyle": false,
+          "inViewport": false,
+          "inNav": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "target": 4,
+          "text": "Часть IVБогодухновенность",
+          "href": "/nagornaya/chast-4/",
+          "visibleByStyle": false,
+          "inViewport": false,
+          "inNav": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "target": 2,
+          "text": "Часть IIМетодология",
+          "href": "/nagornaya/chast-2/",
+          "visibleByStyle": false,
+          "inViewport": false,
+          "inNav": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "target": 4,
+          "text": "Часть IVБогодухновенность",
+          "href": "/nagornaya/chast-4/",
+          "visibleByStyle": false,
+          "inViewport": false,
+          "inNav": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "target": 2,
+          "text": "← Часть II: Как это записывалось",
+          "href": "/nagornaya/chast-2/",
+          "visibleByStyle": true,
+          "inViewport": false,
+          "inNav": false,
+          "rect": {
+            "x": 0,
+            "y": 21159,
+            "w": 198,
+            "h": 48
+          }
+        },
+        {
+          "target": 4,
+          "text": "Часть IV: Богодухновенность →",
+          "href": "/nagornaya/chast-4/",
+          "visibleByStyle": true,
+          "inViewport": false,
+          "inNav": false,
+          "rect": {
+            "x": 198,
+            "y": 21159,
+            "w": 192,
+            "h": 48
+          }
+        }
+      ],
+      "viewportControls": [
+        {
+          "id": "menuBtn",
+          "cls": "p-2 rounded-lg bg-stone-800 hover:bg-stone-700 transition-colors",
+          "text": "",
+          "aria": "Открыть меню",
+          "rect": {
+            "x": 338,
+            "y": 15,
+            "w": 36,
+            "h": 30
+          }
+        },
+        {
+          "id": "",
+          "cls": "gb-summary-toggle",
+          "text": "Коротко 5 тезисов ›",
+          "aria": null,
+          "rect": {
+            "x": 35,
+            "y": 217,
+            "w": 320,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "cls": "w-full block nagornaya-hero-img",
+          "text": "",
+          "aria": "Нагорная проповедь, часть III — Кому это сказано? — открыть просмотр",
+          "rect": {
+            "x": 16,
+            "y": 506,
+            "w": 358,
+            "h": 320
+          }
+        },
+        {
+          "id": "barSectionBtn",
+          "cls": "bar-section-btn",
+          "text": "Открыть оглавление СЕЙЧАС ЧИТАЕТЕ Коротко5 тезисов›",
+          "aria": null,
+          "rect": {
+            "x": 26,
+            "y": 786,
+            "w": 84,
+            "h": 44
+          }
+        },
+        {
+          "id": "barUpBtn",
+          "cls": "bar-icon-btn",
+          "text": "",
+          "aria": "Наверх",
+          "rect": {
+            "x": 127,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "barThemeBtn",
+          "cls": "bar-icon-btn",
+          "text": "",
+          "aria": "Тема",
+          "rect": {
+            "x": 179,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "cls": "gb-ember nag-sidebar-ember",
+          "text": "",
+          "aria": "Озвучка",
+          "rect": {
+            "x": 283,
+            "y": 794,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "id": "",
+          "cls": "gb-save nag-sidebar-save",
+          "text": "",
+          "aria": "Добавить в Избранное",
+          "rect": {
+            "x": 317,
+            "y": 794,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "id": "gb-hl-fab",
+          "cls": "visible gb-hl-fab--docked bar-icon-btn",
+          "text": "",
+          "aria": "Моя библиотека — сохранено 0",
+          "rect": {
+            "x": 353,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "barShareBtn",
+          "cls": "bar-icon-btn",
+          "text": "",
+          "aria": "Поделиться",
+          "rect": {
+            "x": 405,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-4/",
+      "head": {
+        "prev": "https://gospod-bog.ru/nagornaya/chast-3/",
+        "next": "https://gospod-bog.ru/nagornaya/chast-5/"
+      },
+      "adjacentLinks": [
+        {
+          "target": 3,
+          "text": "Часть IIIАдресат",
+          "href": "/nagornaya/chast-3/",
+          "visibleByStyle": false,
+          "inViewport": false,
+          "inNav": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "target": 5,
+          "text": "Часть VЗакон и Евангелие",
+          "href": "/nagornaya/chast-5/",
+          "visibleByStyle": false,
+          "inViewport": false,
+          "inNav": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "target": 3,
+          "text": "Часть IIIАдресат",
+          "href": "/nagornaya/chast-3/",
+          "visibleByStyle": false,
+          "inViewport": false,
+          "inNav": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "target": 5,
+          "text": "Часть VЗакон и Евангелие",
+          "href": "/nagornaya/chast-5/",
+          "visibleByStyle": false,
+          "inViewport": false,
+          "inNav": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      ],
+      "viewportControls": [
+        {
+          "id": "menuBtn",
+          "cls": "p-2 rounded-lg bg-stone-800 hover:bg-stone-700 transition-colors",
+          "text": "",
+          "aria": "Открыть меню",
+          "rect": {
+            "x": 338,
+            "y": 15,
+            "w": 36,
+            "h": 30
+          }
+        },
+        {
+          "id": "",
+          "cls": "gb-summary-toggle",
+          "text": "Коротко 5 тезисов ›",
+          "aria": null,
+          "rect": {
+            "x": 35,
+            "y": 248,
+            "w": 320,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "cls": "w-full block nagornaya-hero-img",
+          "text": "",
+          "aria": "Нагорная проповедь, часть IV — Богодухновенность — открыть просмотр",
+          "rect": {
+            "x": 16,
+            "y": 538,
+            "w": 358,
+            "h": 320
+          }
+        },
+        {
+          "id": "barSectionBtn",
+          "cls": "bar-section-btn",
+          "text": "Открыть оглавление СЕЙЧАС ЧИТАЕТЕ Коротко5 тезисов›",
+          "aria": null,
+          "rect": {
+            "x": 26,
+            "y": 786,
+            "w": 84,
+            "h": 44
+          }
+        },
+        {
+          "id": "barUpBtn",
+          "cls": "bar-icon-btn",
+          "text": "",
+          "aria": "Наверх",
+          "rect": {
+            "x": 127,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "barThemeBtn",
+          "cls": "bar-icon-btn",
+          "text": "",
+          "aria": "Тема",
+          "rect": {
+            "x": 179,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "cls": "gb-ember nag-sidebar-ember",
+          "text": "",
+          "aria": "Озвучка",
+          "rect": {
+            "x": 283,
+            "y": 794,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "id": "",
+          "cls": "gb-save nag-sidebar-save",
+          "text": "",
+          "aria": "Добавить в Избранное",
+          "rect": {
+            "x": 317,
+            "y": 794,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "id": "gb-hl-fab",
+          "cls": "visible gb-hl-fab--docked bar-icon-btn",
+          "text": "",
+          "aria": "Моя библиотека — сохранено 0",
+          "rect": {
+            "x": 353,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "barShareBtn",
+          "cls": "bar-icon-btn",
+          "text": "",
+          "aria": "Поделиться",
+          "rect": {
+            "x": 405,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-5/",
+      "head": {
+        "prev": "https://gospod-bog.ru/nagornaya/chast-4/",
+        "next": null
+      },
+      "adjacentLinks": [
+        {
+          "target": 4,
+          "text": "Часть IVБогодухновенность",
+          "href": "/nagornaya/chast-4/",
+          "visibleByStyle": false,
+          "inViewport": false,
+          "inNav": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "target": 4,
+          "text": "Часть IVБогодухновенность",
+          "href": "/nagornaya/chast-4/",
+          "visibleByStyle": false,
+          "inViewport": false,
+          "inNav": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "target": 4,
+          "text": "← Часть IV: Богодухновенность",
+          "href": "/nagornaya/chast-4/",
+          "visibleByStyle": true,
+          "inViewport": false,
+          "inNav": false,
+          "rect": {
+            "x": 0,
+            "y": 34109,
+            "w": 219,
+            "h": 28
+          }
+        }
+      ],
+      "viewportControls": [
+        {
+          "id": "menuBtn",
+          "cls": "p-2 rounded-lg bg-stone-800 hover:bg-stone-700 transition-colors",
+          "text": "",
+          "aria": "Открыть меню",
+          "rect": {
+            "x": 338,
+            "y": 15,
+            "w": 36,
+            "h": 30
+          }
+        },
+        {
+          "id": "",
+          "cls": "gb-summary-toggle",
+          "text": "Коротко 5 тезисов ›",
+          "aria": null,
+          "rect": {
+            "x": 35,
+            "y": 248,
+            "w": 320,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "cls": "w-full block nagornaya-hero-img",
+          "text": "",
+          "aria": "Нагорная проповедь, часть V — Закон, Евангелие, Нагорная проповедь — открыть просмотр",
+          "rect": {
+            "x": 16,
+            "y": 538,
+            "w": 358,
+            "h": 320
+          }
+        },
+        {
+          "id": "barSectionBtn",
+          "cls": "bar-section-btn",
+          "text": "Открыть оглавление СЕЙЧАС ЧИТАЕТЕ Коротко5 тезисов›",
+          "aria": null,
+          "rect": {
+            "x": 26,
+            "y": 786,
+            "w": 84,
+            "h": 44
+          }
+        },
+        {
+          "id": "barUpBtn",
+          "cls": "bar-icon-btn",
+          "text": "",
+          "aria": "Наверх",
+          "rect": {
+            "x": 127,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "barThemeBtn",
+          "cls": "bar-icon-btn",
+          "text": "",
+          "aria": "Тема",
+          "rect": {
+            "x": 179,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "",
+          "cls": "gb-ember nag-sidebar-ember",
+          "text": "",
+          "aria": "Озвучка",
+          "rect": {
+            "x": 283,
+            "y": 794,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "id": "",
+          "cls": "gb-save nag-sidebar-save",
+          "text": "",
+          "aria": "Добавить в Избранное",
+          "rect": {
+            "x": 317,
+            "y": 794,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "id": "gb-hl-fab",
+          "cls": "visible gb-hl-fab--docked bar-icon-btn",
+          "text": "",
+          "aria": "Моя библиотека — сохранено 0",
+          "rect": {
+            "x": 353,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "id": "barShareBtn",
+          "cls": "bar-icon-btn",
+          "text": "",
+          "aria": "Поделиться",
+          "rect": {
+            "x": 405,
+            "y": 786,
+            "w": 44,
+            "h": 44
+          }
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "taps": [
+    {
+      "route": "/nagornaya/chast-1/",
+      "target": 2,
+      "kind": "next",
+      "scrollY": 0,
+      "candidate": {
+        "found": true,
+        "text": "Часть II: Как это записывалось →",
+        "href": "/nagornaya/chast-2/",
+        "rect": {
+          "x": 141.265625,
+          "y": 408.4375,
+          "w": 232.734375,
+          "h": 28
+        },
+        "point": {
+          "x": 257.6328125,
+          "y": 422.4375
+        },
+        "hit": "A"
+      },
+      "after": "/nagornaya/chast-2/",
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-2/",
+      "target": 1,
+      "kind": "previous",
+      "scrollY": 0,
+      "candidate": {
+        "found": true,
+        "text": "← Часть I: Два текста, один Иисус",
+        "href": "/nagornaya/chast-1/",
+        "rect": {
+          "x": 0,
+          "y": 397.859375,
+          "w": 204.171875,
+          "h": 48
+        },
+        "point": {
+          "x": 102.0859375,
+          "y": 421.859375
+        },
+        "hit": "A"
+      },
+      "after": "/nagornaya/chast-1/",
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-2/",
+      "target": 3,
+      "kind": "next",
+      "scrollY": 0,
+      "candidate": {
+        "found": true,
+        "text": "Часть III: Кому это сказано? →",
+        "href": "/nagornaya/chast-3/",
+        "rect": {
+          "x": 204.171875,
+          "y": 397.859375,
+          "w": 185.828125,
+          "h": 48
+        },
+        "point": {
+          "x": 297.0859375,
+          "y": 421.859375
+        },
+        "hit": "A"
+      },
+      "after": "/nagornaya/chast-3/",
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-3/",
+      "target": 2,
+      "kind": "previous",
+      "scrollY": 0,
+      "candidate": {
+        "found": true,
+        "text": "← Часть II: Как это записывалось",
+        "href": "/nagornaya/chast-2/",
+        "rect": {
+          "x": 0,
+          "y": 398.1875,
+          "w": 197.59375,
+          "h": 48
+        },
+        "point": {
+          "x": 98.796875,
+          "y": 422.1875
+        },
+        "hit": "A"
+      },
+      "after": "/nagornaya/chast-2/",
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-3/",
+      "target": 4,
+      "kind": "next",
+      "scrollY": 0,
+      "candidate": {
+        "found": true,
+        "text": "Часть IV: Богодухновенность →",
+        "href": "/nagornaya/chast-4/",
+        "rect": {
+          "x": 197.59375,
+          "y": 398.1875,
+          "w": 192.40625,
+          "h": 48
+        },
+        "point": {
+          "x": 293.796875,
+          "y": 422.1875
+        },
+        "hit": "A"
+      },
+      "after": "/nagornaya/chast-4/",
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-4/",
+      "target": 3,
+      "kind": "previous",
+      "scrollY": 0,
+      "candidate": {
+        "found": false,
+        "candidates": []
+      },
+      "after": null,
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-4/",
+      "target": 5,
+      "kind": "next",
+      "scrollY": 0,
+      "candidate": {
+        "found": false,
+        "candidates": []
+      },
+      "after": null,
+      "errors": []
+    },
+    {
+      "route": "/nagornaya/chast-5/",
+      "target": 4,
+      "kind": "previous",
+      "scrollY": 0,
+      "candidate": {
+        "found": true,
+        "text": "← Часть IV: Богодухновенность",
+        "href": "/nagornaya/chast-4/",
+        "rect": {
+          "x": 0,
+          "y": 407.609375,
+          "w": 218.734375,
+          "h": 28
+        },
+        "point": {
+          "x": 109.3671875,
+          "y": 421.609375
+        },
+        "hit": "A"
+      },
+      "after": "/nagornaya/chast-4/",
+      "errors": []
+    }
+  ]
+}
