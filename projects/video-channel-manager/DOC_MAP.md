@@ -1,5 +1,7 @@
 # DOC MAP — video-channel-manager
 
+**Start here** · [Current MASTER](verified/MASTER_BUG_MATRIX.md) · [ASTRO W01–W10 findings, evidence and acceptance](verification/2026-12-12-astro-delivery.md) · [Earlier delivery evidence](verification/2026-12-10-publication-delivery-wave2.md) · [Outcomes](verified/CLOSURE_LEDGER.md)
+
 | Fact | Owner |
 |---|---|
 | Current code, branches, CI, deploy | source repository `FedorMilovanov/video-channel-manager` |
@@ -15,3 +17,7 @@
 | Historical material | `archive/` |
 
 A source HEAD movement alone does not require an AuditRepo update.
+
+## Arena tooling (W17, 2026-12-14)
+
+For reusable Arena environment instructions, start at [AuditRepo README](../../README.md), then [Environment & Capability Guide](../../references/ARENA_AGENT_MASTER_PROMPT.md) §5.2 and [Capability Matrix](../../references/CAPABILITY_MATRIX.md). Keep project-specific constraints in this file; dated wave reports are evidence and navigation, not a second set of instructions.

@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "2026-12-13-w13-browser-deep",
+  "engine": "chromium",
+  "generatedAt": "2026-12-14T10:04:16.700Z",
+  "origin": "http://arena-w13.local",
+  "checks": {
+    "navigation": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "title": "Arena W13 chromium deep",
+      "url": "http://arena-w13.local/"
+    },
+    "clickKeyboardFocus": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "buttonText": "clicked",
+      "inputValue": "runtime-42",
+      "activeElementId": "btn"
+    },
+    "ariaSnapshot": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "snapshotLength": 139,
+      "containsButton": true
+    },
+    "geometryHitTestingVisibilityComputedStyles": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "rect": {
+        "x": 40,
+        "y": 50,
+        "width": 120,
+        "height": 80
+      },
+      "hitId": "box",
+      "checkVisibilitySupported": true,
+      "checkVisibility": true,
+      "computedBackgroundColor": "rgb(43, 108, 176)",
+      "devicePixelRatio": 1
+    },
+    "consoleAndPageErrors": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "consoleMessages": [
+        "log:w13 console ready",
+        "error:Failed to load resource: net::ERR_FAILED",
+        "log:w13 console ready"
+      ],
+      "pageErrors": [],
+      "requestCount": 1
+    },
+    "networkInterception": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "intercepted": {
+        "intercepted": true
+      },
+      "aborted": true
+    },
+    "cookiesStorageReloadPersistence": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "cookieNames": [
+        "w13"
+      ],
+      "local": "local-ok",
+      "session": "session-ok",
+      "storageStatePath": "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium-storage-state.json",
+      "storageStateSha256": "a70dd8443bec223498f72362ce6b4fd740435ca604775cd09c68012d9949263e"
+    },
+    "iframe": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "text": "inside"
+    },
+    "popup": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "title": "",
+      "url": "chrome-error://chromewebdata/"
+    },
+    "multipleTabsAndInterTabEvents": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "secondTitle": "second tab",
+      "storageEventsInFirstTab": []
+    },
+    "dragAndDrop": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "dropText": "dropped w13"
+    },
+    "responsiveViewport": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "matches": true,
+      "backgroundColor": "rgb(128, 90, 213)",
+      "innerWidth": 390
+    },
+    "mobileEmulation": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "innerWidth": 980,
+      "devicePixelRatio": 2,
+      "hasTouch": true,
+      "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1"
+    },
+    "screenshotAndPixelComparison": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "beforeSha256": "3d4ef5d0fc182710392735c788d3b73f2dc98f046fc27c711d87733edd3d7d6b",
+      "afterSha256": "26811f8973969b866bc804598bc4b92df74562b8b7fe178e74c90dc0ca073e2b",
+      "diffSha256": "00568873dffdbef8009cd5befdca5b6994764f366e7a64ce51d497553c24e2dc",
+      "width": 800,
+      "height": 600,
+      "changedPixels": 457624
+    },
+    "diagnosticsPerformanceLayoutShift": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "navigationTiming": {
+        "duration": 24.5,
+        "type": "reload"
+      },
+      "paintEntries": [
+        {
+          "name": "first-paint",
+          "startTime": 32
+        },
+        {
+          "name": "first-contentful-paint",
+          "startTime": 32
+        }
+      ],
+      "layoutShiftSupported": true,
+      "performanceMemory": true
+    },
+    "tracing": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "path": "/home/user/AuditRepo/verification/arena-w13-capability-discovery-2026-12-13/results/browser/chromium-trace.zip",
+      "bytes": 10336,
+      "sha256": "faacd4742dc67399b204401947779752b03ae6cbafdb4b86357945d7ec98dc45"
+    },
+    "puppeteerCoreAlternative": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "title": "puppeteer w13",
+      "version": "HeadlessChrome/153.0.8010.0",
+      "puppeteerVersion": "26.1.0"
+    },
+    "harAndVideoArtifacts": {
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "harExists": true,
+      "harBytes": 10847,
+      "harSha256": "fc0b26efc1f97f50ffbd5061e1e00b30975e37494ebd59eb3b6c07fcd5ae911a",
+      "videoFiles": [
+        "page@02c33205780e0cc123e9f21882b2bec5.webm",
+        "page@33637fb62df17a170aabbdb6f79d3114.webm",
+        "page@4727c71ab48bc103d104ad2f84020a4a.webm",
+        "page@70f384bdc5a20689666052249dbf906c.webm",
+        "page@b0e64d8d3c9f27f5a46cd9a84e7334bb.webm",
+        "page@b2ed26f28d046bb4456fb139be452c1c.webm"
+      ],
+      "videoBytes": 106252
+    }
+  },
+  "limits": [
+    "Session-specific headless software rendering; no GPU, physical device, headful or screen-reader claim.",
+    "External OS isolation is not the browser internal sandbox; WebKit point 05 remains PARTIAL, point 08 external gate PENDING.",
+    "Synthetic local origin served through Playwright route interception; no external network egress tested here."
+  ],
+  "launch": {
+    "executablePath": "/tmp/arena-w13-smoke/browser/tmp/chromium",
+    "executableSha256": "53a15d6c3a3d27dfb54c4ba60278b1683136f70cf1e67e989da7dfbd3d451ef0",
+    "playwrightVersion": "1.64.1",
+    "packageVersion": "153.0.0",
+    "safeArgs": [
+      "--no-sandbox",
+      "--disable-dev-shm-usage"
+    ]
+  },
+  "browserVersion": "153.0.8010.0",
+  "browserTypeName": "chromium",
+  "contextOptions": "recordVideo+recordHar accepted",
+  "summary": {
+    "totalChecks": 18,
+    "verifiedSessionSpecific": 18,
+    "partial": 0,
+    "status": "VERIFIED_SESSION_SPECIFIC"
+  }
+}

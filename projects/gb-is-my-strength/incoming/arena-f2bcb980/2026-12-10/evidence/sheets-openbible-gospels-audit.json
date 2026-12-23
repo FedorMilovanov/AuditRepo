@@ -1,0 +1,288 @@
+{
+  "measuredAt": "2026-12-10T17:27:37.666Z",
+  "repoPath": "/tmp/gb-product",
+  "sheetsAudit": {
+    "sheetCount": 11,
+    "totalHtmlBytes": 1598016,
+    "totalSvgBytes": 752658,
+    "sheetsWithFilters": 11,
+    "sheets": [
+      {
+        "file": "sheet-avraam.html",
+        "htmlBytes": 259957,
+        "svgBytes": 98277,
+        "filters": 4,
+        "feTurbulence": 1,
+        "feGaussianBlur": 2,
+        "filterAttrUses": 12,
+        "paths": 254,
+        "texts": 146,
+        "uses": 103,
+        "symbols": 6
+      },
+      {
+        "file": "sheet-early-church.html",
+        "htmlBytes": 142061,
+        "svgBytes": 77541,
+        "filters": 4,
+        "feTurbulence": 1,
+        "feGaussianBlur": 2,
+        "filterAttrUses": 12,
+        "paths": 150,
+        "texts": 109,
+        "uses": 103,
+        "symbols": 6
+      },
+      {
+        "file": "sheet-ishod.html",
+        "htmlBytes": 147455,
+        "svgBytes": 79726,
+        "filters": 4,
+        "feTurbulence": 1,
+        "feGaussianBlur": 2,
+        "filterAttrUses": 12,
+        "paths": 152,
+        "texts": 115,
+        "uses": 103,
+        "symbols": 6
+      },
+      {
+        "file": "sheet-maccabim.html",
+        "htmlBytes": 153064,
+        "svgBytes": 79901,
+        "filters": 4,
+        "feTurbulence": 1,
+        "feGaussianBlur": 2,
+        "filterAttrUses": 12,
+        "paths": 153,
+        "texts": 117,
+        "uses": 103,
+        "symbols": 6
+      },
+      {
+        "file": "sheet-melachim.html",
+        "htmlBytes": 160299,
+        "svgBytes": 80413,
+        "filters": 4,
+        "feTurbulence": 1,
+        "feGaussianBlur": 2,
+        "filterAttrUses": 12,
+        "paths": 155,
+        "texts": 118,
+        "uses": 103,
+        "symbols": 6
+      },
+      {
+        "file": "sheet-nachalo.html",
+        "htmlBytes": 89464,
+        "svgBytes": 34517,
+        "filters": 4,
+        "feTurbulence": 1,
+        "feGaussianBlur": 2,
+        "filterAttrUses": 1,
+        "paths": 80,
+        "texts": 64,
+        "uses": 4,
+        "symbols": 6
+      },
+      {
+        "file": "sheet-pavel.html",
+        "htmlBytes": 97833,
+        "svgBytes": 36898,
+        "filters": 4,
+        "feTurbulence": 1,
+        "feGaussianBlur": 2,
+        "filterAttrUses": 1,
+        "paths": 76,
+        "texts": 67,
+        "uses": 4,
+        "symbols": 6
+      },
+      {
+        "file": "sheet-revelation.html",
+        "htmlBytes": 83667,
+        "svgBytes": 29893,
+        "filters": 4,
+        "feTurbulence": 1,
+        "feGaussianBlur": 2,
+        "filterAttrUses": 1,
+        "paths": 68,
+        "texts": 44,
+        "uses": 4,
+        "symbols": 6
+      },
+      {
+        "file": "sheet-shoftim.html",
+        "htmlBytes": 147573,
+        "svgBytes": 78225,
+        "filters": 4,
+        "feTurbulence": 1,
+        "feGaussianBlur": 2,
+        "filterAttrUses": 12,
+        "paths": 148,
+        "texts": 112,
+        "uses": 103,
+        "symbols": 6
+      },
+      {
+        "file": "sheet-shvatim.html",
+        "htmlBytes": 162991,
+        "svgBytes": 80039,
+        "filters": 4,
+        "feTurbulence": 1,
+        "feGaussianBlur": 2,
+        "filterAttrUses": 12,
+        "paths": 172,
+        "texts": 120,
+        "uses": 103,
+        "symbols": 6
+      },
+      {
+        "file": "sheet-yeshua.html",
+        "htmlBytes": 153652,
+        "svgBytes": 77228,
+        "filters": 4,
+        "feTurbulence": 1,
+        "feGaussianBlur": 2,
+        "filterAttrUses": 12,
+        "paths": 150,
+        "texts": 106,
+        "uses": 103,
+        "symbols": 6
+      }
+    ]
+  },
+  "atlasSupportingData": {
+    "openbibleOverridesCount": 49,
+    "openbibleNoMatchCount": 18,
+    "placesDraftStats": {
+      "occurrences": 133,
+      "canonical": 115,
+      "crossMap": 13,
+      "enrichment": {
+        "matchedAuto": 48,
+        "matchedCurated": 49,
+        "noMatchDocumented": 18,
+        "unmapped": 0,
+        "withGeo": 97,
+        "withWikidata": 92
+      }
+    },
+    "placesDraftCount": 115,
+    "reviewDecisionsCounts": {
+      "confirmedMerges": 13,
+      "mergeInto": 2,
+      "splits": 1,
+      "typeOverrides": 33,
+      "parentOverrides": 5,
+      "autoConfirmRule": 1,
+      "idRenames": 11,
+      "curatedConfirm": 4,
+      "manualGeo": 6,
+      "dossierConfirmed": 2
+    },
+    "pihahirothAuthorityKeys": [
+      "schemaVersion",
+      "authorityId",
+      "researchAuthorityId",
+      "researchSnapshot",
+      "researchRegistrySnapshot",
+      "historicalRouteBlobSha",
+      "historicalRoutePath",
+      "route",
+      "placeId",
+      "status",
+      "exactCoordinateStatus",
+      "renderSinglePoint",
+      "readerLabel",
+      "palaeowaterDisclaimer",
+      "panel",
+      "corridors",
+      "sourceContract",
+      "rightsContract",
+      "forbiddenRuntimeClaims",
+      "counts"
+    ],
+    "pihahirothCandidateIds": [
+      "PH-CAND-NORTH",
+      "PH-CAND-BALLAH",
+      "PH-CAND-BITTER"
+    ]
+  },
+  "gospelsAndAssertions": {
+    "matthewCount": 42,
+    "lukeCount": 76,
+    "sharedPersonIdsCount": 16,
+    "sharedPersonIds": [
+      "abraham--gen-11-26",
+      "isaac--gen-17-19",
+      "israel--gen-25-26",
+      "judah--gen-29-35",
+      "perez--gen-38-29",
+      "hezron--gen-46-12",
+      "ram--rut-4-19",
+      "amminadab--exo-6-23",
+      "nahshon--exo-6-23",
+      "salmon--rut-4-20",
+      "boaz--rut-2-1",
+      "obed--rut-4-17",
+      "jesse--rut-4-17",
+      "david--rut-4-17",
+      "joseph--mat-1-16",
+      "jesus--isa-7-14"
+    ],
+    "assertionsTotal": 116,
+    "assertionsSampleCrosswalk": {
+      "status": "matched-publishable-relation",
+      "relationKey": "parent:abraham--gen-11-26->isaac--gen-17-19:father",
+      "kind": "parent",
+      "from": "abraham--gen-11-26",
+      "to": "isaac--gen-17-19",
+      "role": "father",
+      "authority": "curated-v1-explicit-field",
+      "evidenceStatus": "editorially-reviewed",
+      "directScripture": true
+    },
+    "unmatchedAssertionsCount": 2,
+    "unmatchedAssertions": [
+      {
+        "id": "luke:luke-3-23-2->luke-3-23-3",
+        "sequenceId": "luke",
+        "position": 2,
+        "assertion": "textual-genealogy-adjacency",
+        "fromPersonId": "joseph--mat-1-16",
+        "toPersonId": "heli--luk-3-23",
+        "relationCrosswalk": {
+          "status": "no-publishable-relation",
+          "relationKey": null,
+          "kind": null,
+          "from": null,
+          "to": null,
+          "role": null,
+          "authority": null,
+          "evidenceStatus": null,
+          "directScripture": null
+        }
+      },
+      {
+        "id": "luke:luke-3-35-5->luke-3-36-1",
+        "sequenceId": "luke",
+        "position": 63,
+        "assertion": "textual-genealogy-adjacency",
+        "fromPersonId": "shelah--gen-10-24",
+        "toPersonId": "cainan--luk-3-36",
+        "relationCrosswalk": {
+          "status": "no-publishable-relation",
+          "relationKey": null,
+          "kind": null,
+          "from": null,
+          "to": null,
+          "role": null,
+          "authority": null,
+          "evidenceStatus": null,
+          "directScripture": null
+        }
+      }
+    ]
+  }
+}
