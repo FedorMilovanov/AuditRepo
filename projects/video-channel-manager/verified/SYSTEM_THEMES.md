@@ -5,7 +5,7 @@ Use `active-work` only while an exact canonical row exists in `MASTER_BUG_MATRIX
 
 ## Delivery and execution capacity — active-work
 
-VCM-QUOTE-ADMISSION, VCM-EXECUTOR-CI, VCM-SLOT-DEADMAN, VCM-SCHEDULE-DELIVERY. A delayed trigger, unavailable runner, blocked writer and a verified skip require distinct remedies. Recheck after changes to concurrency, CI or deadlines. Measure accepted slots and actual messages. [W04 and field evidence](../verification/2026-12-12-astro-delivery.md).
+VCM-QUOTE-ADMISSION, VCM-EXECUTOR-CI, VCM-SCHEDULE-DELIVERY. The S04 stale-slot/deadman residual is closed by terminal ledger reconciliation and the S05 v2 skip-stale path; Charnock V4 still has an owner-controlled approval-variable blocker. A delayed trigger, unavailable runner, blocked writer and a verified skip require distinct remedies. Recheck after changes to concurrency, CI or deadlines. Measure accepted slots and actual messages. [23 Dec re-verification](../verification/2026-12-23-autonomous-deep-diagnostic.md).
 
 ## Outcome and recovery — active-work
 
