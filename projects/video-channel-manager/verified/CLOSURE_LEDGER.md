@@ -110,3 +110,34 @@ Append compact verification/repair wave outcomes here.
 - Regression witness: PR #1406 creates a synthetic retryable `confirmed_absent` outcome with exact intent/release/payload/run binding and Retry-After; asserts `strict_next_item()` does not select the row and `skip_expired_pending_by_freshness()` does not silently skip it. Exact-head CI is queued; no PASS claim yet.
 - Live evidence: not required / not claimed. No Telegram API call, provider send, state write or retry activation.
 - Detailed evidence: [Phase 5 Telegram claim/retry audit](../verification/2026-12-23-autonomous-deep-diagnostic.md#15-phase-5--telegram-dispatch-claims-no-replay-and-retry-policy-audit).
+
+## 2026-12-24 — YouTube Phase 5 exact-head Windows and Python 3.13 revalidation
+- Scope: VCM-YOUTUBE-STATE-INTEGRITY; PR #1405 only, no Product MAIN integration.
+- Signal class: Product source/runtime; Windows local process-crash suite; hosted CI partial.
+- Exact anchor: Product MAIN acf85313674413addc714d0d9d3b5bfeedfd529d; PR #1405 HEAD 1fc5baa30ad5f7e47bb105cbf11a831471657287; PR #1404 HEAD af205871d0dea3b953430401d1e72d1e4d32aa00.
+- Result: remaining — candidate implementation passes the focused Windows suite, but PR #1405 exact-head CI is not fully complete and neither PR is merged.
+- Source-repo evidence: #1405 latest commit changes only platforms/youtube/write_lock.py after bb07e688: write the full encoded lock payload in a positive-progress loop, fsync, close, then atomically hard-link; close descriptor safely on error. PR #1404 separately makes write_new_json atomic no-overwrite via same-directory fsynced temp + hard link.
+- Regression witness: Windows 11 / Python 3.11.9 exact #1405 worktree: 251 passed in 12.81s across eight focused YouTube files; Ruff lint, Ruff format and compileall all PASS. Hosted Python 3.13 test step: 8,239 passed, 5 skipped, 27 subtests passed; PowerShell Linux 7, early lint/scope, gitleaks and permanent-feed contract PASS. Windows 5.1 was in progress; Python 3.11/3.12, Windows 7 and gap-read were queued at this checkpoint.
+- Compatibility: #1404 and #1405 both touch youtube_stable_state.py but in separate functions (write_new_json vs stable-state lock/journal operations). Combined local merge/test remains pending; independent green checks do not prove combined compatibility.
+- Live evidence: not required / not claimed. No YouTube API, upload, publish, protected state, schedule, production or provider changes.
+- Detailed evidence: Phase 5 checkpoint https://github.com/FedorMilovanov/AuditRepo/pull/797#issuecomment-8013709792.
+
+## 2026-12-24 — Telegram dispatch lease diagnostic repair proposed
+- Scope: VCM-INTENT diagnosis only; retain one-shot claim and no-replay semantics.
+- Signal class: Product source/runtime reproduction; Windows regression tests; hosted CI queued.
+- Exact anchor: Product MAIN acf85313674413addc714d0d9d3b5bfeedfd529d; original claim module blob 3a29fd40d0d94d26347727790266359844dfdc7e; proposed PR #1407 HEAD 4992d9737d611abb34ef2fcde17d6ffc1f2bf3ba.
+- Result: remaining — fix is proposed in Draft PR #1407, not integrated.
+- Root cause: describe_claim() extracted PID from any JSON lease dictionary and resolved it before gating on lease_matches_envelope and claim_matches_envelope. The v1 lease omitted hostname. A deliberately mismatched digest with an absent PID was reported as stale_claim_proven_dead_holder; remote-host PIDs could be tested against the wrong machine.
+- Source-repo evidence: #1407 adds schema v2 hostname, validates exact key set/schema/digest and claim content before PID resolution, resolves only when the host matches the local host, and leaves remote-host or legacy v1 leases unresolved. It returns explicit lease_untrusted, claim_mismatch, holder_remote_host and holder_host_unresolved verdicts. resend_permitted remains false. Committed-witness verification accepts strict v1 legacy and current v2 schema; new writes use v2.
+- Regression witness: Windows 11 exact #1407 HEAD: 131 passed, 1 deselected in 36.14s, exit 0 across claim, retry policy, retry history and retry evidence. Ruff lint/format PASS. The deselected symlink fixture requires Windows symlink privilege (WinError 1314), unavailable to this account. Hosted CI pending.
+- Authorization: issue #1308 remains owner-decision-gated; no automatic 429 retry, Telegram POST, protected state write, schedule change or retry activation.
+- Detailed evidence: Phase 5 checkpoint https://github.com/FedorMilovanov/AuditRepo/pull/797#issuecomment-8013709792.
+
+## 2026-12-24 — cross-platform fake-provider fault-suite spot checks
+- Scope: bounded spot checks of Instagram resumable transport, VK upload lifecycle, Wave Engine apply/reconciliation and scheduler guard contracts; not full platform closure.
+- Signal class: Windows 11 / Python 3.11.9 local runtime with fake providers, temp files and fault hooks.
+- Exact anchor: Product MAIN acf85313674413addc714d0d9d3b5bfeedfd529d, run from isolated PR #1405 worktree 1fc5baa30ad5f7e47bb105cbf11a831471657287.
+- Result: partial — 83 passed, 1 skipped in 3.86s, exit 0 across test_instagram_resumable_upload_598.py, test_vk_upload_lifecycle.py, test_vk_upload_journal_migration.py, test_wave_engine_faults.py, test_wave_engine_evidence_faults.py, test_lordchrist_charnock_single_scheduled_writer.py and test_lordchrist_scheduled_transport_slot_guard.py.
+- Regression witness: fake writer/adapter crash boundaries, ambiguous reservation/upload no-retransmit, exact remote-ID reconciliation, wall-baseline checks, Wave Engine apply/reconciliation crash stages and durable replay barriers, plus scheduler single-writer/no-slot-bypass contracts.
+- Live evidence: not required / not claimed. No Instagram, VK, YouTube or Telegram provider requests, media upload, post, scheduler mutation or publication.
+- Remaining: run broader Instagram local-resumable and CLI suites, VK public-boundary/publishing tests, Wave Engine contract/CLI tests and scheduler/Windows manual-operation recovery tests. Do not extrapolate this bounded subset to all platform guarantees.
