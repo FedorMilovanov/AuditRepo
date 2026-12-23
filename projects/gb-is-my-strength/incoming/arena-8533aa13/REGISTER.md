@@ -64,6 +64,32 @@
   стабильны PASS; остаток CE-R1 стабилен (имена 10.01px, zoomBtns=[] на 1024).
 - Исправлен фильтр цитат в ce-verify.cjs (Числ/Руф/1Цар проходили как «имена»).
 
+## Волна 28 (2026-12-23) — проверка фиксов #2536 `efd98e64` («после» волн 25–26)
+
+**Пакет:** `2026-12-23-r26`. TACTILE запушил 6 genealogy-коммитов (keyboard a11y, adaptive L1
+layouts, search centering, regression contracts и др.). Независимая проверка в WebKit 27.2
+(инфраструктура восстановлена с нуля за ход: fetch-material-from-github.py + reinstall.sh из
+`verification/arena-webkit-original-2026-12-13/` — smoke 13/13; клон `efd98e64` +
+strangler:build:production-like BUILD_EXIT=0):
+
+- **CE-H:** нарушение «сброс камеры при popstate» ИСПРАВЛЕНО (521,110,k0.923 сохраняется);
+  «Back из L2 перескакивает L1» — ОСТАЛОСЬ (L2 не пушит запись); «фокус→BODY» — ОСТАЛОСЬ;
+  Escape-путь образцовый.
+- **Home/End:** фикс 92d08ce работает в GenealogyTree (`/rodosloviye/`: End→Завулон, Home→Авель),
+  но в SVG-first SpatialAtlasView (`?atlas=svg`, combobox g09-spatial-search) Home/End НЕ
+  работают — фикс попал в наследуемый рендерер, не в основной. Контрпример в пакете.
+- **Их browser contract в original WebKit 2388/27.2:** 390×844 ПОЛНЫЙ PASS (все новые проверки:
+  tabindex/house-of-david 70/empty-filter/luke-3 76/hydration) — прогресс к волне 26; 1440×1000
+  стабильный отказ (диалог «Две родословные Христа» + negative witness wrong reason) при зелёном
+  их CI — stack-чувствительность подтверждена второй волной.
+- **CE-R2/R4/A1 стабильны PASS. CE-R1 РЕГРЕССИЯ:** имена веера fs12.4→11.6 (bbox 9px), якоря
+  9px — их «adaptive L1 cluster layouts» уменьшили текст; zoomBtns на 1024×768 по-прежнему [].
+- Операционная находка: их контракт требует strangler:build:production-like (голый astro build →
+  пустой --color-canvas → падение assertHydrationFallback) — рецепт зафиксирован.
+
+**Продукту:** ответ TACTILE в #739. **Следующий шаг:** re-run CE-H/Home-End/CE-ROMAN на следующей
+голове; ждать фикс spatial Home/End и L2-push; CE-ROMAN (римские цифры) — проверить, когда починят.
+
 ## Волна 27 (2026-12-23) — CE-ROMAN: аудит римских цифр по прямой жалобе владельца
 
 **Пакет:** `2026-12-23-r25`. **Повод:** владелец прислал скриншот — римские цифры в шапках
