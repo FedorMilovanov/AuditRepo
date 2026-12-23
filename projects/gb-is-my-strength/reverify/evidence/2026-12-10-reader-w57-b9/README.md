@@ -16,7 +16,7 @@ The controlling record date is 2026-12-10, while GitHub API timestamps in the re
 - `reader-controls-a11y-browser-contract.json/.md`: 82 cases / 597 checks / 597 PASS.
 - `series-layout-browser-summary.json`: 98/98 Chromium checks across seven shared series families and two book landings, including 1121, 1359, and 1360 px.
 - `targeted-breakpoint-quiz-audit.json`: 47 checks / 0 failures / 34 screenshots. Includes visible Analytics text and real rightmost-letter touch activation at widths 375/390/414/430, desktop W57 rail and ReaderState anchor/scroll checks, non-series route, and quiz-open article-tail checks.
-- `w57-chromium-visual-qa-report.json`: 20 scenes / 22 named screenshots / 0 findings / 0 failures; temporary Chromium-only W57 visual/interaction run.
+- `w57-chromium-visual-qa-report.json`: 20 scenes / 22 original capture labels / 21 unique packaged JPEGs / 0 findings / 0 failures. One byte-identical 1440 px duplicate was canonicalized; see `screenshot-canonicalization.md`.
 - `series-quiz-handoff-chromium.json`: 42/42 Chromium checks, including final Analytics card reachability above the open quiz dock at 900 px and 500 px desktop heights.
 - `play-size-consistency-chromium.log`: 28/28 Chromium Play/rate geometry checks. The b9 runtime speed target is 28×44 CSS px at 375–460; the 28 px width remains an unresolved design/owner decision against the archived 44 px reference.
 - The b9 final article tail probe passed 4/4 with quiz open at 1440×900 Light, 1366×768 Dark, 1440×500 Light, and 1440×400 Dark. The mobile modal was checked after Escape, which restores scroll; no claim is made that content obscured by an open modal is simultaneously reachable.

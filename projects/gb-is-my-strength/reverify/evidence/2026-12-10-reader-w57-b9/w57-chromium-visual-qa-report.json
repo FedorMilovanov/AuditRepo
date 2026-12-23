@@ -969,11 +969,6 @@
   "failures": [],
   "screenshots": [
     {
-      "file": "desktop-folded.jpg",
-      "bytes": 70326,
-      "sha256": "dedc7c81fef44375f07507e1e9810846b3600db1fcd8d64efbb7064cbd32f9c4"
-    },
-    {
       "file": "desktop-annotations.jpg",
       "bytes": 85819,
       "sha256": "3e0232d3579dd876729c21423b8686e2f77bb8f413f223c5ea89dc7360b7df5b"
@@ -1079,6 +1074,17 @@
       "sha256": "1ec9b9d6420a5fa8b40dc22870e9892315d7c5e1a6d083cfdb62a2d451454d6a"
     }
   ],
+  "captureNormalization": {
+    "originalCaptureLabels": 22,
+    "retainedUniqueImageFiles": 21,
+    "omittedDuplicate": {
+      "file": "desktop-folded.jpg",
+      "canonicalFile": "desktop-1440.jpg",
+      "bytes": 70326,
+      "sha256": "dedc7c81fef44375f07507e1e9810846b3600db1fcd8d64efbb7064cbd32f9c4"
+    },
+    "note": "screenshot-canonicalization.md"
+  },
   "routeEligibility": {
     "eligible": 74,
     "hard": 7,

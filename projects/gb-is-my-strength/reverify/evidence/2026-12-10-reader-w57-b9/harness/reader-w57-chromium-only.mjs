@@ -26,7 +26,6 @@ const EXPECTED_CAPTURE_NAMES=[
  'desktop-1920-settings.jpg',
  'desktop-annotations.jpg',
  'desktop-dark.jpg',
- 'desktop-folded.jpg',
  'desktop-glossary-visible.jpg',
  'desktop-lime-highlight.jpg',
  'desktop-sage-highlight.jpg',
@@ -605,7 +604,8 @@ try{
   }finally{if(engine!==chrome)await engine.close()}
  }
  const d=await scene(chrome,'gill-desktop','/articles/dzhon-gill-chast-2-uchenyi/?reader-pilot=1&paper=space',1440,900);
- await snap(d.page,'desktop-folded');
+ // The responsive sweep below captures the same 1440x900 folded state as desktop-1440.jpg.
+ // Keep the page for interaction checks, but do not emit a byte-identical second JPEG.
  const readingGeometry=selector=>({
   viewport:innerWidth,
   leftRail:[...document.querySelectorAll('.gbs2-world > .gbs-rail,#npUOutline')].filter(el=>{const r=el.getBoundingClientRect(),style=getComputedStyle(el);return r.width>0&&r.right>0&&style.display!=='none'&&style.visibility!=='hidden';}).map(el=>el.getBoundingClientRect().toJSON()),
