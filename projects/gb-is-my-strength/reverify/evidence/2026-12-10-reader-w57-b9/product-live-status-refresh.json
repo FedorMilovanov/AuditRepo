@@ -1,0 +1,895 @@
+{
+  "audit_repo_record_date": "2026-12-10",
+  "product_repository": "FedorMilovanov/gb-is-my-strength",
+  "clock_and_provenance_note": "GitHub returned Product commit/check timestamps dated 2026-12-23, later than the controlling task date 2026-12-10. Exact refs and returned results are captured; timestamps are not a reconciled chronological as-of date.",
+  "product_main": {
+    "ref": "main",
+    "sha": "5427d47bc345c7d4cdccd7a6f28f16ceceed89ef"
+  },
+  "pull_requests": {
+    "2525": {
+      "number": 2525,
+      "title": "feat(reader): unify W57 annotations and selection safety across Reader routes",
+      "state": "open",
+      "draft": true,
+      "updated_at": "2026-12-22T13:10:21Z",
+      "head": {
+        "ref": "lane/system-reader-selection-safety-20261210",
+        "sha": "7fd57bba81f1bdf2329fd9a54ba673fdead7a05b"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "c0200e456a509fc445cf3243c86ef641698e2123"
+      },
+      "mergeable": true,
+      "mergeable_state": "behind",
+      "check_runs": {
+        "total_count": 68,
+        "returned": 68,
+        "counts": {
+          "skipped": 3,
+          "success": 65
+        },
+        "non_green": []
+      },
+      "combined_status": {
+        "state": "pending",
+        "total_count": 0
+      }
+    },
+    "2583": {
+      "number": 2583,
+      "title": "fix(reader): align Gill controls with W57 desktop and mobile baseline",
+      "state": "open",
+      "draft": true,
+      "updated_at": "2026-12-23T15:01:45Z",
+      "head": {
+        "ref": "arena/f4bdf44c-gb-is-my-strength",
+        "sha": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d"
+      },
+      "base": {
+        "ref": "lane/system-reader-selection-safety-20261210",
+        "sha": "7fd57bba81f1bdf2329fd9a54ba673fdead7a05b"
+      },
+      "mergeable": true,
+      "mergeable_state": "unstable",
+      "check_runs": {
+        "total_count": 23,
+        "returned": 23,
+        "counts": {
+          "failure": 1,
+          "skipped": 2,
+          "success": 20
+        },
+        "non_green": [
+          {
+            "id": 158505454784,
+            "name": "Chromium + WebKit full-site menu contract",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2026-12-23T10:38:29Z",
+            "details_url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51309712469/job/158505454784"
+          }
+        ],
+        "selected_checks": [
+          {
+            "id": 158512062689,
+            "name": "interactive-audit",
+            "status": "completed",
+            "conclusion": "success",
+            "completed_at": "2026-12-23T10:54:08Z",
+            "details_url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51309712495/job/158512062689"
+          },
+          {
+            "id": 158505454784,
+            "name": "Chromium + WebKit full-site menu contract",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2026-12-23T10:38:29Z",
+            "details_url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51309712469/job/158505454784"
+          },
+          {
+            "id": 158505453824,
+            "name": "Chromium + Firefox + WebKit Reader controls and real-asset contracts",
+            "status": "completed",
+            "conclusion": "success",
+            "completed_at": "2026-12-23T11:23:35Z",
+            "details_url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51309712560/job/158505453824"
+          }
+        ]
+      },
+      "combined_status": {
+        "state": "pending",
+        "total_count": 0
+      }
+    },
+    "2561": {
+      "number": 2561,
+      "title": "feat(analytics): gate Metrika behind site-wide consent",
+      "state": "open",
+      "draft": true,
+      "updated_at": "2026-12-21T05:36:23Z",
+      "head": {
+        "ref": "arena/8f78c075-gb-is-my-strength",
+        "sha": "6685a32e7e28520841e226874f9f621111e835ea"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "c0200e456a509fc445cf3243c86ef641698e2123"
+      },
+      "mergeable": true,
+      "mergeable_state": "behind",
+      "check_runs": {
+        "total_count": 64,
+        "returned": 64,
+        "counts": {
+          "failure": 2,
+          "skipped": 3,
+          "success": 59
+        },
+        "non_green": [
+          {
+            "id": 156561800684,
+            "name": "guard",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2026-12-21T05:46:16Z",
+            "details_url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/50736490413/job/156561800684"
+          },
+          {
+            "id": 156561799865,
+            "name": "G3/JOURNAL mobile keyboard and sources (firefox)",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2026-12-21T05:45:40Z",
+            "details_url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/50736490102/job/156561799865"
+          }
+        ]
+      },
+      "combined_status": {
+        "state": "pending",
+        "total_count": 0
+      }
+    },
+    "2536": {
+      "number": 2536,
+      "title": "feat(genealogy): G09 SVG-first spatial atlas candidate (REF04/06/09 vertical slice)",
+      "state": "open",
+      "draft": true,
+      "updated_at": "2026-12-23T15:18:02Z",
+      "head": {
+        "ref": "arena/42638379-gb-is-my-strength",
+        "sha": "adf0efa1be6972510343edf87560d6f3d1d089a9"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "c0200e456a509fc445cf3243c86ef641698e2123"
+      },
+      "mergeable": true,
+      "mergeable_state": "behind",
+      "check_runs": {
+        "total_count": 36,
+        "returned": 36,
+        "counts": {
+          "failure": 2,
+          "in_progress": 5,
+          "skipped": 4,
+          "success": 25
+        },
+        "non_green": [
+          {
+            "id": 158708691159,
+            "name": "interactive-audit",
+            "status": "in_progress",
+            "conclusion": null,
+            "completed_at": null,
+            "details_url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51366779643/job/158708691159"
+          },
+          {
+            "id": 158701159658,
+            "name": "Build and audit production-like candidate",
+            "status": "in_progress",
+            "conclusion": null,
+            "completed_at": null,
+            "details_url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51366779755/job/158701159658"
+          },
+          {
+            "id": 158700921403,
+            "name": "production-like-contract",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2026-12-23T15:18:53Z",
+            "details_url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51366779805/job/158700921403"
+          },
+          {
+            "id": 158700921032,
+            "name": "metadata-ssot-closure",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2026-12-23T15:19:02Z",
+            "details_url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51366779928/job/158700921032"
+          },
+          {
+            "id": 158700920529,
+            "name": "Public surfaces — webkit touch/scroll",
+            "status": "in_progress",
+            "conclusion": null,
+            "completed_at": null,
+            "details_url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51366779647/job/158700920529"
+          },
+          {
+            "id": 158700919721,
+            "name": "a4-paper",
+            "status": "in_progress",
+            "conclusion": null,
+            "completed_at": null,
+            "details_url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51366779716/job/158700919721"
+          },
+          {
+            "id": 158700919423,
+            "name": "Chromium + WebKit full-site menu contract",
+            "status": "in_progress",
+            "conclusion": null,
+            "completed_at": null,
+            "details_url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51366779722/job/158700919423"
+          }
+        ]
+      },
+      "combined_status": {
+        "state": "pending",
+        "total_count": 0
+      }
+    },
+    "2575": {
+      "number": 2575,
+      "title": "fix(gill): restore accessible reader settings touch targets",
+      "state": "open",
+      "draft": true,
+      "updated_at": "2026-12-17T19:52:35Z",
+      "head": {
+        "ref": "lane/gill-settings-touch-targets-20261216",
+        "sha": "f373e901367140b4d95d82fa122b11940d660190"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "d892738bc5a727612502dfc8fc5a1684da46c1bc"
+      },
+      "mergeable": true,
+      "mergeable_state": "behind",
+      "check_runs": {
+        "total_count": 43,
+        "returned": 43,
+        "counts": {
+          "failure": 1,
+          "skipped": 2,
+          "success": 40
+        },
+        "non_green": [
+          {
+            "id": 154065951739,
+            "name": "guard",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2026-12-17T05:16:34Z",
+            "details_url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/49982284149/job/154065951739"
+          }
+        ]
+      },
+      "combined_status": {
+        "state": "pending",
+        "total_count": 0
+      }
+    }
+  },
+  "writer_lease_v1": {
+    "version": 1,
+    "laneId": "system-reader-selection-safety-20261210",
+    "pr": 2525,
+    "branch": "lane/system-reader-selection-safety-20261210",
+    "ownerToken": "max-gb-solo-reader-20261219",
+    "generation": 4,
+    "acquisitionSha": "b218be0d21d21390235f1ec84753d545900072fc",
+    "status": "active",
+    "handoff": {
+      "fromOwnerToken": "chatgpt-max-gb-reader-20261217-w29",
+      "fromGeneration": 3,
+      "toOwnerToken": "max-gb-solo-reader-20261219",
+      "toGeneration": 4,
+      "atHead": "b218be0d21d21390235f1ec84753d545900072fc"
+    },
+    "retirement": null
+  },
+  "comparisons": {
+    "main_at_2525_base_to_current_main": {
+      "status": "ahead",
+      "ahead_by": 3,
+      "behind_by": 0,
+      "merge_base": "c0200e456a509fc445cf3243c86ef641698e2123",
+      "commits": [
+        "77d323d0c1e0c964eb6a6f27a6a12bd320e006f7",
+        "8160c0916e5829d92f251953e7bd9fd5ae5e5ece",
+        "5427d47bc345c7d4cdccd7a6f28f16ceceed89ef"
+      ],
+      "files": [
+        {
+          "filename": "audit/READER-MAX-CHECKPOINT-5695C98-REVIEW-2026-12-05.md",
+          "status": "added",
+          "additions": 51,
+          "deletions": 0
+        }
+      ]
+    },
+    "current_main_to_current_2583_head": {
+      "status": "diverged",
+      "ahead_by": 48,
+      "behind_by": 3,
+      "merge_base": "c0200e456a509fc445cf3243c86ef641698e2123",
+      "commits": [
+        "41b5f29b95d19f0e591fd0981874e1dd1904538b",
+        "89855c3592179ad40418791d381506235674e957",
+        "5fd0c71bb71ff7868831e67969fed285ba535c83",
+        "b511d49cc413bf1549a6cb7a91634b402df8a692",
+        "aad6a1131790dd466ee6b30f84783a57eaedba0c",
+        "419111bc00933c5dc0ee8454a7ce58368385f94a",
+        "7f773463312c0bf0b6f2d28b3a56c24ba7a00c63",
+        "e6523534cce096f09c66d1db73cb894c42cf1fc1",
+        "5851ee93ebee0d34197b632e12e31ed0dbe289f0",
+        "f9421881adf91b7601aee2957fbe6ee13debe39c",
+        "de0b7b020860247b769c451cb9c5d381373b9e13",
+        "b607d5350622a4213d6e2e8367e866134d2b86fc",
+        "6031c4a8e1810366db03a1505bd721e07e0e507d",
+        "b218be0d21d21390235f1ec84753d545900072fc",
+        "dab9df251439308b070d4546a053c2064d7fd7a6",
+        "175b8467befe85ecd0eeb6d0645f6a7326147f50",
+        "5de6b44401d2240e104f1e44139f91c62eac2478",
+        "1dc1e82297137d2af2310bf60e91548af5a793b5",
+        "3f1cb14e0e9dbec4bfe8c66cb354c905d755581b",
+        "f82358b58461f1c1331847d780a85c2d64622cd5",
+        "50938623dc6033f1f48ee1e39cdfb5580cbbb223",
+        "47139fc56d27efedafbf9e7f69d9f73e5780baa3",
+        "785edecc9097ba1b675b2b991dd78da979d6866f",
+        "7fd57bba81f1bdf2329fd9a54ba673fdead7a05b",
+        "48f515c7516b4c2605a0671f534f334741183cd3",
+        "1aa6fc71c687910c8d34e4c8b4c7cb5ce2c9b36e",
+        "ca45f0d3caf0a240e7d3aefb3b67641762d2aa18",
+        "17eb7991681a8454339c4ffd417b512b9081e292",
+        "d2ec5e0685983f0a8923c96312c839c9a45689b5",
+        "65e0cec1d3b1809ac0c50995884e7f896e054935",
+        "4a997a9afe30ce5103cd0808bae7534719760c64",
+        "c33ce1a409028098bac8a51597ecf7499c52f1ea",
+        "8270a1341bcd32a6f3aa553786cd782c0fd64781",
+        "30af34f0e69a7ba0134f51fdcecdc8e9b1730adc",
+        "04666683c898c6cc752f0b444616e3984a548415",
+        "1afaf4591eb2d8e298299fa621b9577918b38047",
+        "0ee6162a2c45bfbbbcbc52c99acc6dc0218f09c8",
+        "96dffd0b280b4ea89c4e7c8363296d3d2e4379a9",
+        "d41bbabb4b56cc29c46f880591a1bda32ac94167",
+        "930b6839681a25db4eab0695453ef67650cc7d28",
+        "78a85d0dcd3736ba21739001ca435b2a57a72d69",
+        "57e52bd63d21fad20947272e2ae968b3d03d55b4",
+        "68af819506b57519a0b3af6b11bc2eb5a711cd54",
+        "4afe564ee5316bdd4fc39d3b338bd8e8160fca70",
+        "5695c98b55e9135238b72a8b04366b366a58f5ff",
+        "1fc27564c42e279314e523a20453742cf6a61d4d",
+        "b9f10dd8ce787dfea1adcc1eb8e48e0a6ac7b6c0",
+        "8c68656e4efcbb16e6cd952d4260f930e7a84f3d"
+      ],
+      "files": [
+        {
+          "filename": ".github/workflows/reader-controls-a11y.yml",
+          "status": "modified",
+          "additions": 55,
+          "deletions": 18
+        },
+        {
+          "filename": ".github/workflows/reader-w57-browser-visual-qa.yml",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 3
+        },
+        {
+          "filename": "404.html",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 5
+        },
+        {
+          "filename": "css/command-palette.css",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 6
+        },
+        {
+          "filename": "css/floating-cluster.css",
+          "status": "modified",
+          "additions": 41,
+          "deletions": 35
+        },
+        {
+          "filename": "css/highlights-runtime.css",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1
+        },
+        {
+          "filename": "css/mobile-hotfix.css",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 6
+        },
+        {
+          "filename": "css/site.css",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 6
+        },
+        {
+          "filename": "data/offline-route-matrix.json",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "filename": "docs/BRANCH_LIFECYCLE_V4.md",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 0
+        },
+        {
+          "filename": "js/floating-cluster-controller.js",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 4
+        },
+        {
+          "filename": "js/highlights.js",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 7
+        },
+        {
+          "filename": "js/nagornaya-mobile-toc.js",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 1
+        },
+        {
+          "filename": "js/reader-library-ranges.js",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 6
+        },
+        {
+          "filename": "js/reader-library-research-core.js",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "filename": "js/reader-library-selection.js",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0
+        },
+        {
+          "filename": "js/reader-library-v3.js",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 9
+        },
+        {
+          "filename": "js/search.js",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "filename": "js/site-utils.js",
+          "status": "modified",
+          "additions": 65,
+          "deletions": 2
+        },
+        {
+          "filename": "migration/sw-cache-version-baseline.json",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "filename": "research/reader-w57-pilot/MANIFEST.json",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 10
+        },
+        {
+          "filename": "research/reader-w57-pilot/assets/reader_argon_first.css",
+          "status": "modified",
+          "additions": 127,
+          "deletions": 84
+        },
+        {
+          "filename": "research/reader-w57-pilot/assets/reader_editorial_w51.css",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 20
+        },
+        {
+          "filename": "research/reader-w57-pilot/assets/reader_universal_preview.js",
+          "status": "modified",
+          "additions": 71,
+          "deletions": 83
+        },
+        {
+          "filename": "research/reader-w57-pilot/assets/reader_w57.css",
+          "status": "modified",
+          "additions": 62,
+          "deletions": 2
+        },
+        {
+          "filename": "research/reader-w57-pilot/assets/reader_w57_annotations.js",
+          "status": "modified",
+          "additions": 97,
+          "deletions": 106
+        },
+        {
+          "filename": "research/reader-w57-pilot/verify.mjs",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 5
+        },
+        {
+          "filename": "scripts/gill-canonical-chrome-guard.js",
+          "status": "modified",
+          "additions": 60,
+          "deletions": 35
+        },
+        {
+          "filename": "scripts/gill-v16-mobile-play-smoke.js",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 3
+        },
+        {
+          "filename": "scripts/highlights-runtime-regression-test.js",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 0
+        },
+        {
+          "filename": "scripts/overlay-runtime-browser-test.js",
+          "status": "modified",
+          "additions": 34,
+          "deletions": 0
+        },
+        {
+          "filename": "scripts/print-pagination-contract.mjs",
+          "status": "modified",
+          "additions": 94,
+          "deletions": 4
+        },
+        {
+          "filename": "scripts/reader-controls-a11y-browser-contract.mjs",
+          "status": "modified",
+          "additions": 109,
+          "deletions": 102
+        },
+        {
+          "filename": "scripts/reader-controls-residual-browser-contract.mjs",
+          "status": "modified",
+          "additions": 129,
+          "deletions": 0
+        },
+        {
+          "filename": "scripts/reader-library-browser-test.cjs",
+          "status": "modified",
+          "additions": 76,
+          "deletions": 2
+        },
+        {
+          "filename": "scripts/reader-library-v3-browser-test.cjs",
+          "status": "modified",
+          "additions": 84,
+          "deletions": 4
+        },
+        {
+          "filename": "scripts/reader-library-v3-progress-test.cjs",
+          "status": "modified",
+          "additions": 29,
+          "deletions": 4
+        },
+        {
+          "filename": "scripts/reader-play-size-consistency-browser-contract.cjs",
+          "status": "modified",
+          "additions": 27,
+          "deletions": 11
+        },
+        {
+          "filename": "scripts/reader-share-browser-outcome-contract.cjs",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 2
+        },
+        {
+          "filename": "scripts/reader-w126-mobile-icon-spacing-browser-contract.mjs",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 13
+        },
+        {
+          "filename": "scripts/reader-w127-quiz-accordion-browser-contract.mjs",
+          "status": "modified",
+          "additions": 19,
+          "deletions": 9
+        },
+        {
+          "filename": "scripts/reader-w57-annotations-regression-test.mjs",
+          "status": "modified",
+          "additions": 31,
+          "deletions": 15
+        },
+        {
+          "filename": "scripts/reader-w57-browser-visual-qa.mjs",
+          "status": "modified",
+          "additions": 262,
+          "deletions": 27
+        },
+        {
+          "filename": "scripts/reader-w57-two-tab-browser-contract.mjs",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 5
+        },
+        {
+          "filename": "scripts/series-layout-browser-contract.mjs",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 4
+        },
+        {
+          "filename": "scripts/series-quiz-source-handoff-browser-contract.mjs",
+          "status": "modified",
+          "additions": 86,
+          "deletions": 1
+        },
+        {
+          "filename": "scripts/series-reader-facade-regression-test.js",
+          "status": "modified",
+          "additions": 19,
+          "deletions": 11
+        },
+        {
+          "filename": "scripts/w121-nav-acceptance.mjs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "filename": "scripts/w121-search-contract.mjs",
+          "status": "modified",
+          "additions": 18,
+          "deletions": 18
+        },
+        {
+          "filename": "src/components/article-pilots/_shared/ReaderIntegratedRailToggle.astro",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 2
+        },
+        {
+          "filename": "src/components/article-pilots/_shared/ReaderRailMoreActions.astro",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0
+        },
+        {
+          "filename": "src/components/article-pilots/_shared/SiteSectionsMenuRuntime.astro",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0
+        },
+        {
+          "filename": "src/components/article-pilots/gill-series/GillAnalyticsStudy.astro",
+          "status": "modified",
+          "additions": 81,
+          "deletions": 7
+        },
+        {
+          "filename": "src/components/article-pilots/gill-series/GillMobileMarginalia.astro",
+          "status": "modified",
+          "additions": 44,
+          "deletions": 2
+        },
+        {
+          "filename": "src/components/article-pilots/gill-series/GillSeriesMobileBar.astro",
+          "status": "modified",
+          "additions": 112,
+          "deletions": 69
+        },
+        {
+          "filename": "src/components/article-pilots/hermenevtika/HermenevtikaMobileBar.astro",
+          "status": "modified",
+          "additions": 35,
+          "deletions": 0
+        },
+        {
+          "filename": "src/lib/asset-version.js",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 14
+        },
+        {
+          "filename": "src/runtime/reader-actions.js",
+          "status": "modified",
+          "additions": 29,
+          "deletions": 6
+        },
+        {
+          "filename": "src/runtime/reader-analytics-study.js",
+          "status": "modified",
+          "additions": 15,
+          "deletions": 3
+        },
+        {
+          "filename": "src/styles/reader-integrated-rail.css",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "filename": "src/styles/reader-paper-and-rail.css",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "filename": "src/styles/reader-rail-more-actions.css",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2
+        },
+        {
+          "filename": "sw.js",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 14
+        }
+      ]
+    },
+    "saved_checkpoint_to_current_2583_head": {
+      "status": "ahead",
+      "ahead_by": 3,
+      "behind_by": 0,
+      "merge_base": "5695c98b55e9135238b72a8b04366b366a58f5ff",
+      "commits": [
+        "1fc27564c42e279314e523a20453742cf6a61d4d",
+        "b9f10dd8ce787dfea1adcc1eb8e48e0a6ac7b6c0",
+        "8c68656e4efcbb16e6cd952d4260f930e7a84f3d"
+      ],
+      "files": [
+        {
+          "filename": "scripts/reader-controls-a11y-browser-contract.mjs",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 3
+        },
+        {
+          "filename": "scripts/reader-play-size-consistency-browser-contract.cjs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "filename": "scripts/reader-share-browser-outcome-contract.cjs",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 2
+        },
+        {
+          "filename": "src/components/article-pilots/gill-series/GillSeriesMobileBar.astro",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 3
+        }
+      ]
+    },
+    "local_b9_audit_anchor_to_current_2583_head": {
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "merge_base": "b9f10dd8ce787dfea1adcc1eb8e48e0a6ac7b6c0",
+      "commits": [
+        "8c68656e4efcbb16e6cd952d4260f930e7a84f3d"
+      ],
+      "files": [
+        {
+          "filename": "scripts/reader-share-browser-outcome-contract.cjs",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 2
+        }
+      ]
+    }
+  },
+  "reader_w57_pilot_visual_workflow": {
+    "workflow": "reader-w57-browser-visual-qa.yml",
+    "pull_request_base_branches": [
+      "main"
+    ],
+    "runs_returned": 106,
+    "current_2583_head": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+    "matching_current_head_runs": [],
+    "latest_non_dependabot_runs": [
+      {
+        "conclusion": "success",
+        "createdAt": "2026-12-20T17:59:16Z",
+        "databaseId": 50660067724,
+        "event": "pull_request",
+        "headBranch": "lane/system-reader-selection-safety-20261210",
+        "headSha": "7fd57bba81f1bdf2329fd9a54ba673fdead7a05b",
+        "status": "completed",
+        "url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/50660067724"
+      },
+      {
+        "conclusion": "success",
+        "createdAt": "2026-12-20T12:59:57Z",
+        "databaseId": 50628329426,
+        "event": "pull_request",
+        "headBranch": "lane/system-reader-selection-safety-20261210",
+        "headSha": "785edecc9097ba1b675b2b991dd78da979d6866f",
+        "status": "completed",
+        "url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/50628329426"
+      },
+      {
+        "conclusion": "success",
+        "createdAt": "2026-12-20T05:42:46Z",
+        "databaseId": 50587315197,
+        "event": "pull_request",
+        "headBranch": "lane/system-reader-selection-safety-20261210",
+        "headSha": "47139fc56d27efedafbf9e7f69d9f73e5780baa3",
+        "status": "completed",
+        "url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/50587315197"
+      },
+      {
+        "conclusion": "success",
+        "createdAt": "2026-12-20T05:22:40Z",
+        "databaseId": 50585597543,
+        "event": "pull_request",
+        "headBranch": "lane/system-reader-selection-safety-20261210",
+        "headSha": "50938623dc6033f1f48ee1e39cdfb5580cbbb223",
+        "status": "completed",
+        "url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/50585597543"
+      },
+      {
+        "conclusion": "success",
+        "createdAt": "2026-12-19T23:01:22Z",
+        "databaseId": 50551158462,
+        "event": "pull_request",
+        "headBranch": "lane/system-reader-selection-safety-20261210",
+        "headSha": "f82358b58461f1c1331847d780a85c2d64622cd5",
+        "status": "completed",
+        "url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/50551158462"
+      }
+    ]
+  },
+  "current_2583_failure_annotations": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/FedorMilovanov/gb-is-my-strength/blob/8c68656e4efcbb16e6cd952d4260f930e7a84f3d/.github",
+      "start_line": 28,
+      "start_column": null,
+      "end_line": 28,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "Process completed with exit code 1.",
+      "raw_details": ""
+    }
+  ],
+  "current_2583_failure_log_fetch": "gh run view --log-failed returned EOF; full log unavailable",
+  "saved_checkpoint_5695": {
+    "check_run_total_count": 0,
+    "combined_status_state": "pending",
+    "combined_status_total_count": 0,
+    "interpretation": "no check-run/status evidence; not a pass"
+  }
+}

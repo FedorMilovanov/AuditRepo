@@ -1,0 +1,440 @@
+{
+  "product_sha": "b9f10dd8ce787dfea1adcc1eb8e48e0a6ac7b6c0",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5428,
+      "sha256": "03a5e9b7210bbfebb800b6c101b3e2ed644d7f4f41b0edfab77707aee0677c7f"
+    },
+    {
+      "path": "build-summary.md",
+      "bytes": 904,
+      "sha256": "e13f11445cd6ba559c934194c5c6c17706f5f21b1ad0985fbb86d47e1d2c114d"
+    },
+    {
+      "path": "harness/HARNESS-MODIFICATIONS.md",
+      "bytes": 1640,
+      "sha256": "c29619cb519e843fe0588c1b986c29e73972272f774ffffcf20019f0384b9ecd"
+    },
+    {
+      "path": "harness/play-size-chromium-only.cjs",
+      "bytes": 4661,
+      "sha256": "438b02f168c60f33ea406d3c64cdabad744886ee2722dd97333b16d34da3b9a6"
+    },
+    {
+      "path": "harness/reader-play-size-chromium-only.cjs",
+      "bytes": 4661,
+      "sha256": "438b02f168c60f33ea406d3c64cdabad744886ee2722dd97333b16d34da3b9a6"
+    },
+    {
+      "path": "harness/reader-share-chromium-only.cjs",
+      "bytes": 16907,
+      "sha256": "b5414c3a4d2d9b6177b9e48fb10a51e794fcf7ad75c2e11572018b52a3731d8a"
+    },
+    {
+      "path": "harness/reader-w57-chromium-only.mjs",
+      "bytes": 73484,
+      "sha256": "4d2441ef4dff8428a464e9cfeb30e6bc8be29bc6cd980f052d570e0b53a16dc1"
+    },
+    {
+      "path": "harness/run-play-size-contract.mjs",
+      "bytes": 491,
+      "sha256": "f97db64a7c7cd30d180626923b369ee1cb339c3a81ab610571f4c263a968c340"
+    },
+    {
+      "path": "harness/run-share-contract.mjs",
+      "bytes": 514,
+      "sha256": "7470e7e208154a7966753c07c2d3bb76f7f0ab206981a3093f9cebb284c3d492"
+    },
+    {
+      "path": "harness/series-quiz-handoff-chromium-only.mjs",
+      "bytes": 21730,
+      "sha256": "b5d5b178dc2d0b1bd7825b52fd7890711f222a2acc3523f8a1d0aad3246162a5"
+    },
+    {
+      "path": "harness/targeted-breakpoint-quiz-audit.mjs",
+      "bytes": 21731,
+      "sha256": "32d6f520b4dc87bb4f18df22beae5e0dcd71f31a8a256b3869b93908a452cc03"
+    },
+    {
+      "path": "product-checkpoint-5695-check-runs.json",
+      "bytes": 33,
+      "sha256": "e83cfac35507982a40cfeb776ce85aa0367e7646f81fe857df4a6c841ea8a170"
+    },
+    {
+      "path": "product-checkpoint-5695-status.json",
+      "bytes": 5204,
+      "sha256": "a9edb368082a015898e1a4b385f60b14a957a52d4d175c382694fa4d2111fcc4"
+    },
+    {
+      "path": "product-interactive-audit-annotations.json",
+      "bytes": 2231,
+      "sha256": "85ea838fafe46b4385d0d4b8a3c8dd5e61924fc2d399c1a95f3eff9898022a1f"
+    },
+    {
+      "path": "product-interactive-audit-artifacts.json",
+      "bytes": 2307,
+      "sha256": "2e364b1b6839c33509a0c67378c5c4bb424eb454e8787b5e5c525d662933c453"
+    },
+    {
+      "path": "product-interactive-audit-check-run.json",
+      "bytes": 3681,
+      "sha256": "43e020c761c3e4314042ee8c30d72f7240326d93711967ef37f23b47e1164fb5"
+    },
+    {
+      "path": "product-live-status-refresh.json",
+      "bytes": 29128,
+      "sha256": "82f0cb29dfe79fd966119eb374a656d1e7a5325da0b238f878c59f14a3d63464"
+    },
+    {
+      "path": "product-main-to-b9-compare-summary.json",
+      "bytes": 335,
+      "sha256": "fb402b8543720ec280fa3bf5248b0e4d287a21ebe0f235e82b7dbccc39827c89"
+    },
+    {
+      "path": "product-pr-2525-rollup.json",
+      "bytes": 23120,
+      "sha256": "0d86e61e3aba3ff74de473efe8440c744bc70436081b0689d466e9c7ac01b7e1"
+    },
+    {
+      "path": "product-pr-2536-rollup.json",
+      "bytes": 12612,
+      "sha256": "8b2d2f134828440a4affedafc50022c16902d7c6d8cb5e3e746c01d15050fd74"
+    },
+    {
+      "path": "product-pr-2561-rollup.json",
+      "bytes": 21869,
+      "sha256": "a80020702ac0f4ac2429a82a1a7ffc45b38fb2f86d353916dc17b57d7ff295ea"
+    },
+    {
+      "path": "product-pr-2575-rollup.json",
+      "bytes": 14887,
+      "sha256": "e0d749236583c003360662136233f3f774f75a38d031dbcc35796c3ddd911531"
+    },
+    {
+      "path": "product-pr-2583-rollup.json",
+      "bytes": 8160,
+      "sha256": "f9d935844f123ac19bea975cb165fbdbb4392283061de8c1d568f26eb61cc2a8"
+    },
+    {
+      "path": "product-reader-w57-workflow-runs.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "product-remote-refs.txt",
+      "bytes": 391,
+      "sha256": "06d1852b93205e77c78bb4554ced7ad8b417af898858e56d7b4ffc2986680411"
+    },
+    {
+      "path": "reader-controls-a11y-browser-contract.json",
+      "bytes": 1621318,
+      "sha256": "07870eb9a785e0edd098cd178f09fc660666581780c2df039c587563d20e4fe3"
+    },
+    {
+      "path": "reader-controls-a11y-browser-contract.md",
+      "bytes": 3793,
+      "sha256": "240a52c830cf58e3feb1c73c89a2834dd1872d80c02309f84c0539d38baf8dfd"
+    },
+    {
+      "path": "screenshots/targeted-chromium/desktop-1121x800-light-closed.jpg",
+      "bytes": 64042,
+      "sha256": "606d2885c62ce4a35edf2c58f9f82e031ab384293e30464dbd8ab8f94298dc2b"
+    },
+    {
+      "path": "screenshots/targeted-chromium/desktop-1121x800-light-open.jpg",
+      "bytes": 80585,
+      "sha256": "29b128994996a02ccae733eb5e0d740f1da7d04ad2e61e4a167483349fc620d9"
+    },
+    {
+      "path": "screenshots/targeted-chromium/desktop-1280x800-dark-closed.jpg",
+      "bytes": 67784,
+      "sha256": "bd0408c97e750c2be86a71ee75d9d7d6aa1845b497a5826d75e9e84ba24fa8e0"
+    },
+    {
+      "path": "screenshots/targeted-chromium/desktop-1280x800-dark-open.jpg",
+      "bytes": 84002,
+      "sha256": "8f1d8cd7719233c9d951b7f2edb3386a08288623b0ea10570d9bede56ecdf6e7"
+    },
+    {
+      "path": "screenshots/targeted-chromium/desktop-1280x800-light-closed.jpg",
+      "bytes": 69773,
+      "sha256": "80c93dc6e060e7cd4157d1917a3ce45f65f6f9bfab3328787c50380f2aa6ff31"
+    },
+    {
+      "path": "screenshots/targeted-chromium/desktop-1280x800-light-open.jpg",
+      "bytes": 86965,
+      "sha256": "7a9129546eda821ab98fa44ecbc32f313ad8723c6f80200f8846ce642db2ee82"
+    },
+    {
+      "path": "screenshots/targeted-chromium/desktop-1359x800-light-closed.jpg",
+      "bytes": 75765,
+      "sha256": "9e7dfad66180b0d158403f82c1831ab504af0756115f6dc34e149ffe6ee30005"
+    },
+    {
+      "path": "screenshots/targeted-chromium/desktop-1359x800-light-open.jpg",
+      "bytes": 92710,
+      "sha256": "05e9f94bac9706a6c2cd352300e71bb57e535a91bb67205b57fceeb601db3f08"
+    },
+    {
+      "path": "screenshots/targeted-chromium/desktop-1360x800-light-closed.jpg",
+      "bytes": 72511,
+      "sha256": "1180f5fdddb38496f0d327eaa87cf5e2e6f6a67fa256dd101ff4e260c5e50ca5"
+    },
+    {
+      "path": "screenshots/targeted-chromium/desktop-1360x800-light-open.jpg",
+      "bytes": 90046,
+      "sha256": "d0645ff6990a1f4c8bb61c6ef4d3c4aa78a1db4550c430239a7a8186e084432d"
+    },
+    {
+      "path": "screenshots/targeted-chromium/desktop-1366x768-dark-closed.jpg",
+      "bytes": 68578,
+      "sha256": "f92426e4a5de0509b51ed3cc672c2159c5ddc8717510c9c67754679567b4f4d7"
+    },
+    {
+      "path": "screenshots/targeted-chromium/desktop-1366x768-dark-open.jpg",
+      "bytes": 84507,
+      "sha256": "9bdfbf9e39411b67845c432dbfdca88759feea7b631c2a507beea5fd40cf7f55"
+    },
+    {
+      "path": "screenshots/targeted-chromium/desktop-1366x768-light-closed.jpg",
+      "bytes": 71926,
+      "sha256": "59c27e1ff438e3af1d42d3fa54e021fe1ea3edc5da7e281e6910d39bed8503a3"
+    },
+    {
+      "path": "screenshots/targeted-chromium/desktop-1366x768-light-open.jpg",
+      "bytes": 89061,
+      "sha256": "c8dbcf7112e68bc98487801c32d50025c55456f1d47a81f31c215fb556954695"
+    },
+    {
+      "path": "screenshots/targeted-chromium/mobile-375-light-analytics-open.jpg",
+      "bytes": 22868,
+      "sha256": "a845b813d893b11aea4929534a38a12e309e9f905e75d70351bbec74890b851f"
+    },
+    {
+      "path": "screenshots/targeted-chromium/mobile-375-light-closed.jpg",
+      "bytes": 32947,
+      "sha256": "fb9109ee617df3820c3b123636a6f7f17424fe90486e736ba06f9d435a3fca2a"
+    },
+    {
+      "path": "screenshots/targeted-chromium/mobile-390-dark-analytics-open.jpg",
+      "bytes": 20966,
+      "sha256": "88a202e9fd9e985cfab4fc2fa7b4272192e0882b36e0d5dc8b2c2cc7f8d2b4fd"
+    },
+    {
+      "path": "screenshots/targeted-chromium/mobile-390-dark-article-tail.jpg",
+      "bytes": 23602,
+      "sha256": "7ba0015a6e96e2f5777e7927c8fccb6237150241dbfacec703412445d360919e"
+    },
+    {
+      "path": "screenshots/targeted-chromium/mobile-390-dark-closed.jpg",
+      "bytes": 32194,
+      "sha256": "90f3e6db1e7789abf4f41d05e81dd8e70447737e45255cc20cbf5cb457b3bf47"
+    },
+    {
+      "path": "screenshots/targeted-chromium/mobile-390-light-analytics-open.jpg",
+      "bytes": 23388,
+      "sha256": "996746768953c89961bb502d92136bcf85d50e125645fbbcdf7d448e5ddfbbca"
+    },
+    {
+      "path": "screenshots/targeted-chromium/mobile-390-light-closed.jpg",
+      "bytes": 34026,
+      "sha256": "87a8773a3497225cf07be6874860d49896eb5e2cdadaec2b867fb3243a310a78"
+    },
+    {
+      "path": "screenshots/targeted-chromium/mobile-390x500-dark-final-article-after-quiz-close.jpg",
+      "bytes": 13884,
+      "sha256": "0d8882e1f3f7283a9b057f91feffff7973683f7d73af8097e9972bba6a825df7"
+    },
+    {
+      "path": "screenshots/targeted-chromium/mobile-414-light-analytics-open.jpg",
+      "bytes": 23831,
+      "sha256": "5ae73dff9615b895f78ee2ad4d6e4bdb9f52663b65f5a113a981489568ac0c69"
+    },
+    {
+      "path": "screenshots/targeted-chromium/mobile-414-light-closed.jpg",
+      "bytes": 38681,
+      "sha256": "6342142b15a83d5deebbb5729fe3062dd70bf7e13fcc5236906b5ae00f9220ca"
+    },
+    {
+      "path": "screenshots/targeted-chromium/mobile-430-light-analytics-open.jpg",
+      "bytes": 24257,
+      "sha256": "dfbdf5a84c42f19ac507f2848df2d24448191b5f587ec40e058fc663ad9756df"
+    },
+    {
+      "path": "screenshots/targeted-chromium/mobile-430-light-closed.jpg",
+      "bytes": 39340,
+      "sha256": "55490c8156ec2160e399ccace1c6cf7796380038e4f805e1c6b135099ab02226"
+    },
+    {
+      "path": "screenshots/targeted-chromium/nonseries-1280x800-light-closed.jpg",
+      "bytes": 83064,
+      "sha256": "d5eaed87805a9a0c11976a2692048bfc1edcb5b767a84661a23b8dcb0388eae1"
+    },
+    {
+      "path": "screenshots/targeted-chromium/nonseries-1280x800-light-open.jpg",
+      "bytes": 104158,
+      "sha256": "74830b6ad2910375ac944859fce0adc5982f3f8710f32b85e2dd5c6c11943a12"
+    },
+    {
+      "path": "screenshots/targeted-chromium/nonseries-1366x768-dark-closed.jpg",
+      "bytes": 83890,
+      "sha256": "c8d90266b7c8e22a2564820c8ee3dd96c570e2c79d7fe6a58fd96bd901fa3db1"
+    },
+    {
+      "path": "screenshots/targeted-chromium/nonseries-1366x768-dark-open.jpg",
+      "bytes": 103317,
+      "sha256": "eaed3a3344d0da367f8914c406f58b22b543246320423c28d4d212434f132c50"
+    },
+    {
+      "path": "screenshots/targeted-chromium/quiz-open-final-article-1366x768-dark.jpg",
+      "bytes": 64398,
+      "sha256": "7c4c1908f37e2f9cdd3ab2bd347b09d3ec1a6e30745a4c8fc1610227b8a252ef"
+    },
+    {
+      "path": "screenshots/targeted-chromium/quiz-open-final-article-1440x400-dark.jpg",
+      "bytes": 31442,
+      "sha256": "4f12b64a79eabbac49f70182ee94c5774034518b9100b08cc65858fc1fe49714"
+    },
+    {
+      "path": "screenshots/targeted-chromium/quiz-open-final-article-1440x500-light.jpg",
+      "bytes": 42907,
+      "sha256": "8360cc7d6239ed07aefd2e0e1fa811ef17d749674f5a3fb7377c55f1f5a04b5e"
+    },
+    {
+      "path": "screenshots/targeted-chromium/quiz-open-final-article-1440x900-light.jpg",
+      "bytes": 80499,
+      "sha256": "96b757971c26b0e89805bae03ee879dea15d3d0fc3c583fa768a670607a3beed"
+    },
+    {
+      "path": "screenshots/w57-chromium/desktop-1280-settings.jpg",
+      "bytes": 62293,
+      "sha256": "43614e8c3c5d5984b5afc0b68d13745e88964491002e9f59c56be2ff12bd59a4"
+    },
+    {
+      "path": "screenshots/w57-chromium/desktop-1280.jpg",
+      "bytes": 58780,
+      "sha256": "7395a87512c1e3b58a05cacf06c0d88109e173a2fb66451f0cdae17ac01d827c"
+    },
+    {
+      "path": "screenshots/w57-chromium/desktop-1366-settings.jpg",
+      "bytes": 65526,
+      "sha256": "8e677883a4b28d3e675f955aabadfc39642cac34297dee51b75c88e8c854998c"
+    },
+    {
+      "path": "screenshots/w57-chromium/desktop-1366.jpg",
+      "bytes": 61185,
+      "sha256": "2f97f1952146409dff9aa8498b646949ef0f4a0ad034df3da8830b5074a1bdbe"
+    },
+    {
+      "path": "screenshots/w57-chromium/desktop-1440-settings.jpg",
+      "bytes": 73967,
+      "sha256": "0544e64019bbbbdbe75a2078e17a1e9b0ac2f8717fc51e1467a0ef54a98739a7"
+    },
+    {
+      "path": "screenshots/w57-chromium/desktop-1440.jpg",
+      "bytes": 70326,
+      "sha256": "dedc7c81fef44375f07507e1e9810846b3600db1fcd8d64efbb7064cbd32f9c4"
+    },
+    {
+      "path": "screenshots/w57-chromium/desktop-1920-settings.jpg",
+      "bytes": 98756,
+      "sha256": "eb1dfea9aa5b2efa5ad9e94f1778378a0e5b7dc3726a28f8204b6d2597502147"
+    },
+    {
+      "path": "screenshots/w57-chromium/desktop-1920.jpg",
+      "bytes": 94171,
+      "sha256": "92f6565e0897ae22871eff3d729855ca6727363ea00cd808311cdfea3c1d24bd"
+    },
+    {
+      "path": "screenshots/w57-chromium/desktop-annotations.jpg",
+      "bytes": 85819,
+      "sha256": "3e0232d3579dd876729c21423b8686e2f77bb8f413f223c5ea89dc7360b7df5b"
+    },
+    {
+      "path": "screenshots/w57-chromium/desktop-dark.jpg",
+      "bytes": 128920,
+      "sha256": "6adc104228d68a2be526a6ee60eb0444e54159ca2cd7f1e3d0d7d27caf53d7ff"
+    },
+    {
+      "path": "screenshots/w57-chromium/desktop-folded.jpg",
+      "bytes": 70326,
+      "sha256": "dedc7c81fef44375f07507e1e9810846b3600db1fcd8d64efbb7064cbd32f9c4"
+    },
+    {
+      "path": "screenshots/w57-chromium/desktop-glossary-visible.jpg",
+      "bytes": 131894,
+      "sha256": "cf2f8fd05f47acb105b59f5ad8d3f218f5766890706c57f3a9a063c721d2b591"
+    },
+    {
+      "path": "screenshots/w57-chromium/desktop-lime-highlight.jpg",
+      "bytes": 99694,
+      "sha256": "aaad6671f787fcd41eb4ac3ce3fe5f79bdd6fd4a64d7a40994d4eb1aa258e944"
+    },
+    {
+      "path": "screenshots/w57-chromium/desktop-sage-highlight.jpg",
+      "bytes": 88803,
+      "sha256": "bb4410b3b6af0fe78115fd5baac8874bfae2a69677c83f910f95d3f5c7318dda"
+    },
+    {
+      "path": "screenshots/w57-chromium/desktop-saved-note.jpg",
+      "bytes": 99342,
+      "sha256": "e666ad6b8c1cfc5384c6e0ee33c1641516378099e25d178ea142bf398938a675"
+    },
+    {
+      "path": "screenshots/w57-chromium/desktop-selection.jpg",
+      "bytes": 88558,
+      "sha256": "e95c4a4f73cdeb5cc32b7c6119d0857dc777b06e1de35566ed7b8541901c1a2f"
+    },
+    {
+      "path": "screenshots/w57-chromium/mobile-320.jpg",
+      "bytes": 22343,
+      "sha256": "f712f22de747b562341b1e1a2f2013a1e6353a5e4c93c517ace37a3e8fe29a35"
+    },
+    {
+      "path": "screenshots/w57-chromium/mobile-native-controls.jpg",
+      "bytes": 29070,
+      "sha256": "71406e37ce5ee4258f6e9faf59f29d752e5afcd579bad19534a0a4a748148f69"
+    },
+    {
+      "path": "screenshots/w57-chromium/native-1120.jpg",
+      "bytes": 50827,
+      "sha256": "8e17baac3a77285ac8f96ef71688e7e134556151ff482533c71c64fad1168cd0"
+    },
+    {
+      "path": "screenshots/w57-chromium/other-article.jpg",
+      "bytes": 92956,
+      "sha256": "1ec9b9d6420a5fa8b40dc22870e9892315d7c5e1a6d083cfdb62a2d451454d6a"
+    },
+    {
+      "path": "screenshots/w57-chromium/pilot-1121.jpg",
+      "bytes": 54900,
+      "sha256": "e8a9d5dcf69b57f45ba89139173824f90e052cc7c232f6e236e3fcd23fdd2ddd"
+    },
+    {
+      "path": "screenshots/w57-chromium/tablet-768.jpg",
+      "bytes": 47943,
+      "sha256": "3c646e502b1231266da4e19373716ba47538e8cb605ef38e17ce5d7be59a3f97"
+    },
+    {
+      "path": "series-layout-browser-summary.json",
+      "bytes": 808,
+      "sha256": "38f3fbb94b78174ae0608ebe442f251102a05668f5a51519229bf456f819ee1d"
+    },
+    {
+      "path": "series-quiz-handoff-chromium.json",
+      "bytes": 7133,
+      "sha256": "ac98aa9c602ceb83c5093f2cdbbf49897f2dacd0d7feef1eb961cd0617961d54"
+    },
+    {
+      "path": "targeted-breakpoint-quiz-audit.json",
+      "bytes": 84252,
+      "sha256": "cfbdfcd069c2fa9fa85be33e28db7c0c049322eb936aa701eaadffcb42f8c4d4"
+    },
+    {
+      "path": "w57-chromium-visual-qa-report.json",
+      "bytes": 38259,
+      "sha256": "15d031e5fd7bd1bdcc663c4365caea09f9dbdf1f05f075dc1c2056d748aedb13"
+    }
+  ]
+}

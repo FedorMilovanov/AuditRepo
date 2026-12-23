@@ -1,0 +1,5 @@
+https://github.com/FedorMilovanov/gb-is-my-strength.git
+b9f10dd8ce787dfea1adcc1eb8e48e0a6ac7b6c0	refs/heads/arena/f4bdf44c-gb-is-my-strength
+5695c98b55e9135238b72a8b04366b366a58f5ff	refs/heads/checkpoint/max-gb-reader-2525-2583-20261222
+7fd57bba81f1bdf2329fd9a54ba673fdead7a05b	refs/heads/lane/system-reader-selection-safety-20261210
+c0200e456a509fc445cf3243c86ef641698e2123	refs/heads/main
