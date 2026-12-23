@@ -28,7 +28,7 @@
 | 16 | `/articles/kak-hranit-serdce/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/kak-hranit/KakHranitBody.astro` | 30898 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 17 | `/articles/kak-menyaetsya-serdce/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro` | 33332 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 18 | `/articles/kod-da-vinchi/` | Апологетика / История (Astro) | `src/components/article-pilots/kod-da-vinchi/` | 136113 | Да | Завершено (E8, 2026-12-10); также MASTER контраст/квиз/a11y/печать |
-| 19 | `/articles/kogda-chelovek-uhodit-ot-very/` | Серия «Отступление» (MDX) | `src/content/articles/kogda-chelovek-uhodit-ot-very.mdx` | 49861 | Да | Ожидает глубокого редакционного аудита |
+| 19 | `/articles/kogda-chelovek-uhodit-ot-very/` | Серия «Отступление» (MDX) | `src/content/articles/kogda-chelovek-uhodit-ot-very.mdx` | 49861 | Да | Завершено (E8, 2026-12-10; `APO-01..APO-07`) |
 | 20 | `/articles/kogda-uhodit-kogda-ostavatsya/` | Пасторская серия (MDX) | `src/content/articles/kogda-uhodit-kogda-ostavatsya.mdx` | 34452 | Да | Завершено (E8, 2026-12-10; `PAS-01..PAS-07`) |
 | 21 | `/articles/krajne-li-isporcheno-serdce/` | Богословие / Экзегетика / Пастораль (Astro) | `src/components/article-pilots/krajne/KrajneBody.astro` | 156360 | Да | Завершено (E8, 2026-12-10); также MASTER квиз/контраст/печать/button |
 | 22 | `/articles/lot-i-sodom/` | Экзегетика / Археология (Astro) | `src/components/article-pilots/lot/` | 79755 | Да | Завершено (E8, 2026-12-10) |
@@ -37,10 +37,10 @@
 | 25 | `/articles/nesovershennyy-chelovek-v-nesovershennoy-cerkvi/` | Пасторская серия (MDX) | `src/content/articles/nesovershennyy-chelovek-v-nesovershennoy-cerkvi.mdx` | 35111 | Да | Завершено (E8, 2026-12-10; `PAS-01..PAS-07`) |
 | 26 | `/articles/novoe-serdce/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/novoe-serdce/NovoeSerdceBody.astro` | 43809 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 27 | `/articles/osvobozhdennoe-serdce/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/osvobozhdennoe/OsvobozhdennoeBody.astro` | 28219 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
-| 28 | `/articles/otreklis-ot-hrista-istoriya-cerkvi/` | Серия «Отступление» (MDX) | `src/content/articles/otreklis-ot-hrista-istoriya-cerkvi.mdx` | 36230 | Да | Ожидает глубокого редакционного аудита |
-| 29 | `/articles/otstuplenie-chto-govorit-bibliya/` | Серия «Отступление» (MDX) | `src/content/articles/otstuplenie-chto-govorit-bibliya.mdx` | 48755 | Да | Ожидает глубокого редакционного аудита |
-| 30 | `/articles/otstupniki-biblii-iuda-saul-ierovoam-dimas/` | Серия «Отступление» (MDX) | `src/content/articles/otstupniki-biblii-iuda-saul-ierovoam-dimas.mdx` | 37943 | Да | Ожидает глубокого редакционного аудита |
-| 31 | `/articles/petr-i-iuda-padenie-ili-otstuplenie/` | Серия «Отступление» (MDX) | `src/content/articles/petr-i-iuda-padenie-ili-otstuplenie.mdx` | 41692 | Да | Ожидает глубокого редакционного аудита |
+| 28 | `/articles/otreklis-ot-hrista-istoriya-cerkvi/` | Серия «Отступление» (MDX) | `src/content/articles/otreklis-ot-hrista-istoriya-cerkvi.mdx` | 36230 | Да | Завершено (E8, 2026-12-10; `APO-01..APO-07`) |
+| 29 | `/articles/otstuplenie-chto-govorit-bibliya/` | Серия «Отступление» (MDX) | `src/content/articles/otstuplenie-chto-govorit-bibliya.mdx` | 48755 | Да | Завершено (E8, 2026-12-10; `APO-01..APO-07`) |
+| 30 | `/articles/otstupniki-biblii-iuda-saul-ierovoam-dimas/` | Серия «Отступление» (MDX) | `src/content/articles/otstupniki-biblii-iuda-saul-ierovoam-dimas.mdx` | 37943 | Да | Завершено (E8, 2026-12-10; `APO-01..APO-07`) |
+| 31 | `/articles/petr-i-iuda-padenie-ili-otstuplenie/` | Серия «Отступление» (MDX) | `src/content/articles/petr-i-iuda-padenie-ili-otstuplenie.mdx` | 41692 | Да | Завершено (E8, 2026-12-10; `APO-01..APO-07`) |
 | 32 | `/articles/podrostok-za-kadrom-chto-delat-tserkvi/` | Подростковая/семейная серия (MDX) | `src/content/articles/podrostok-za-kadrom-chto-delat-tserkvi.mdx` | 80278 | Да | Ожидает глубокого редакционного аудита |
 | 33 | `/articles/podrostok-za-kadrom-dvoynaya-zhizn/` | Подростковая/семейная серия (MDX) | `src/content/articles/podrostok-za-kadrom-dvoynaya-zhizn.mdx` | 92846 | Да | Ожидает глубокого редакционного аудита |
 | 34 | `/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/` | Подростковая/семейная серия (MDX) | `src/content/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya.mdx` | 114587 | Да | Ожидает глубокого редакционного аудита |
@@ -830,6 +830,45 @@
 1. Когда будут устранены опечатки `PAS-02` (`сужающего` в конфиге и квизе, `о Елисея`, `версию статьи`, `библейской задаче`, `157 минута` на `/pastor-series/`) и старый подзаголовок `Серия «Здоровье церкви»` в `sem-tipov-razlichenie-uchiteley.mdx:31`?
 2. Стоит ли объединить секцию «Опубликованные материалы» на `/pastor-series/` с полным ядром `I–IX` и переключить миниатюру карточки `Досье A` на `og-diotrefy-nashego-vremeni.webp`?
 3. Планируется ли линковка перекрёстных упоминаний частей в MDX-телах (`II, V–IX`) и выравнивание библиографии вторичных трудов в Частях V–IX?
+
+---
+
+## 16. Исследование №14 · Серия «Отступники» — 5 MDX-маршрутов + общий слой (2026-12-10)
+
+**Проверяемый слой (`5427d47bc345c7d4cdccd7a6f28f16ceceed89ef`):** все 5 MDX-статей серии в `src/content/articles/` + обвязка `ApostasySeriesArticlePage.astro`, `ApostasySeriesCorrectionBoundary.astro`, `apostasySeriesConfig.ts`, `apostasySeriesMedia.ts`, `apostasyLearningData.ts` и хаб `src/pages/otstupniki/index.astro`. Отдельный разбор `/hard-texts/otstuplenie-ot-very-iuda-evreyam-6/` уже учтён ранее в Волнах 4–5/E5 (`2026-11-11`).
+
+### 16.1. Инвентарь 5 MDX-частей
+
+| Часть | Маршрут (`/articles/.../`) | Файл `src/content/articles/` | Слов | `readingTime` (`done→total`) | Ссылки (внутр. / внеш.) | Иллюстрации (`public/images/articles/`) | Квиз (`APOSTASY_LEARNING_QUIZ`) |
+|---|---|---|---:|---:|---:|---|---|
+| I | `otstuplenie-chto-govorit-bibliya` | `otstuplenie-chto-govorit-bibliya.mdx` | 3574 | `18` мин (`0→79`) | `1` / `3` | hero + `achan` + `ozhestochenie` | `6` вопр. (`correctIndex: 0,0,1,0,2,0`) |
+| II | `otstupniki-biblii-iuda-saul-ierovoam-dimas` | `otstupniki-biblii-iuda-saul-ierovoam-dimas.mdx` | 2720 | `15` мин (`18→79`) | `0` / `0` | hero + `600w` | `6` вопр. (`correctIndex: 0,0,0,0,0,0`) |
+| III | `petr-i-iuda-padenie-ili-otstuplenie` | `petr-i-iuda-padenie-ili-otstuplenie.mdx` | 3063 | `17` мин (`33→79`) | `0` / `0` | hero + `600w` | `6` вопр. (`correctIndex: 0,0,0,0,0,0`) |
+| IV | `otreklis-ot-hrista-istoriya-cerkvi` | `otreklis-ot-hrista-istoriya-cerkvi.mdx` | 2450 | `13` мин (`50→79`) | `0` / `11` | hero + `kranmer` | `6` вопр. (`correctIndex: 0,0,0,0,0,0`) |
+| V | `kogda-chelovek-uhodit-ot-very` | `kogda-chelovek-uhodit-ot-very.mdx` | 3574 | `16` мин (`63→79`) | `0` / `1` | hero + `600w` | `6` вопр. (`correctIndex: 0,0,0,0,0,0`) |
+
+### 16.2. Положительная оценка и верификация источников
+
+Богословская и историческая проработка серии **сильная и взвешенная**:
+- **Библейские цитаты (`public-domain-russyn.json`):** проверенные прямые цитаты и отсылки (Лк. 8:13, 4:13, 22:31–32; Иак. 5:19–20; 1 Пет. 2:25; Гал. 4:9; Деян. 21:21; 2 Фес. 2:3; 1 Тим. 4:1, 3:1–7; Евр. 3:12, 6:4–9; Нав. 7:21; 1 Ин. 2:19; Откр. 22:14, 19; Ин. 6:64, 70–71; 2 Тим. 2:12, 24–26; Тит. 1:5–9) точны, равно как и текстологические заметки (`Иуд. 22–23`, `Откр. 22:14, 19`, отказ от искусственного разведения синонимов покаяния по одной лексеме `μεταμεληθείς` в Мф. 27:3).
+- **Патристические и исторические источники (Часть IV):** перепроверены письмо Плиния Младшего Траяну (*Ep.* 10.96, ок. 112 г. — *ante triennium / plures annos / ante viginti*, т.е. ~20 лет — точно); *Мученичество Поликарпа* гл. 4 (фригиец Квинт); послание Киприана ANF *Epistle 52* (Нин, Клементиан и Флор, исповедавшие, сломавшиеся под пытками и непрерывно каявшиеся 3 года — **CONFIRMED**); Аммиан Марцеллин 22.5 и *Против галилеян* Юлиана; марианские публикации отречений Томаса Кранмера 1556 г. и ранний рассказ Маттео Грибальди о Франческо Спире (`1548`). Все ссылки на изображения в `public/images/articles/` и все `readingProgressDoneMin` (`0→18→33→50→63`, сумма `79` мин) валидны.
+
+### 16.3. Существенные и редакционные проблемы (`APO-01..APO-07`)
+
+| № | Локация (`5427d47b`) | Класс проблемы | Суть и доказательство |
+|---|---|---|---|
+| **APO-01** | `apostasyLearningData.ts` (`30` вопр.); `apostasyLearningData.ts:207, 219`; `apostasySeriesConfig.ts:103` | Предсказуемость ответов квиза (`28/30 = 0`) и ошибка склонения `Кранмер` | **(а)** В `APOSTASY_LEARNING_QUIZ` **`28` из `30` вопросов (`93%`)** имеют `correctIndex: 0`, а в Частях **II, III, IV и V все `24/24` (`100%`)** правильных ответов стоят под индексом `0` (та же проблема, что `GILL-09` в `gillLearningData.ts`). **(б)** Несклонённая мужская фамилия `Кранмер` в родительном/винительном падежах: `история отречений Кранмер?` (`apostasyLearningData.ts:207`), `историю Кранмер` (`L219`) и `Линия Петра, lapsi и Кранмер:` (`apostasySeriesConfig.ts:103`, вместо `Кранмера`). |
+| **APO-02** | `otstuplenie-chto-govorit-bibliya.mdx:360`; `otstupniki-biblii-iuda-saul-ierovoam-dimas.mdx:353`; `petr-i-iuda-padenie-ili-otstuplenie.mdx:344`; `kogda-chelovek-uhodit-ot-very.mdx:391`; `L102, 345, 384`; `otreklis-ot-hrista:289` | Утечка внутренней редакторской директивы про `TGC` в `#sources` и непереведённые англицизмы | **(а)** В 4 из 5 частей в читательском разделе `#sources` напечатана внутренняя заметка пайплайна: `Разбор сознательно не принимает TGC как самостоятельный doctrinal authority...` / `TGC не используется как самостоятельный doctrinal authority...`, хотя ни одной ссылки на `TGC` (The Gospel Coalition) в текстах нет, а сама аббревиатура читателю не расшифрована. **(б)** В русской прозе не переведены английские термины `doctrinal authority`, `source-critical` (`otreklis:289`), `assurance` (`kogda-chelovek:102, 384`), `perseverance` (`kogda-chelovek:345`). |
+| **APO-03** | `otstuplenie-chto-govorit-bibliya.mdx:143, 184, 345`; `kogda-chelovek-uhodit-ot-very.mdx:246` | Разнобой нумерации Псалмов и контаминация Зах. 7:11–12 в подписи | **(а)** В `otstuplenie-chto-govorit-bibliya.mdx:143` указана английская/масоретская нумерация `Пс. 78 и 106`, тогда как в Синодальном переводе это **Пс. 77 и 105**, в `#sources` (`L345`) дано лишь `Пс. 77/78` (без `105/106`), а в `kogda-chelovek-uhodit-ot-very.mdx:246` — двойная `Пс. 77/78, 105/106`. **(б)** В подписи к рисунку `otstuplenie-chto-govorit-bibliya.mdx:184` цитата `«Отвратили ухо своё, чтобы не слушать закона» (Зах. 7:11)` склеена из Зах. 7:11 (`уши свои отяготили, чтобы не слышать`) и Зах. 7:12 (`чтобы не слышать закона и слов`). |
+| **APO-04** | `apostasySeriesConfig.ts` (`part1Toc..part5Toc`) vs `<h2>` в 5 MDX | Пропущен `#sources` и расходятся формулировки `partToc` с `<h2>` | Во всех 5 частях в `partToc` отсутствует раздел `Источники и сверка` (`#sources`), а каждый пункт `partToc` отбрасывает номер (`1. ...`) и заметно сокращает/перефразирует реальные `<h2>` на странице (43 переформулировки по 5 частям). |
+| **APO-05** | `otstupniki-biblii`, `petr-i-iuda`, `otreklis-ot-hrista`, `kogda-chelovek-uhodit` | Отсутствие внутренних ссылок в телах 4 из 5 статей | В `4` из `5` частей в тексте `0` внутренних гиперссылок (даже на упомянутые соседние части и `/hard-texts/otstuplenie-ot-very-iuda-evreyam-6/`); внутренняя ссылка есть только в Части I. |
+| **APO-06** | `otstuplenie-chto-govorit`, `otstupniki-biblii`, `petr-i-iuda`, `otreklis-ot-hrista`, `kogda-chelovek-uhodit` (`#sources`) | Неполные библиографические данные вторичных работ | Вторичные труды (Schreiner *Commentary on Hebrews*, Cockerill, Owen, Watson, Brooks, Sibbes, Flavel, M. A. Overell, Michael MacDonald) приведены без года, издательства и URL; в Частях II и III вообще `0` внешних ссылок в источниках. |
+| **APO-07** | `apostasySeriesMedia.ts`, `otstupniki-biblii`, `petr-i-iuda`, `kogda-chelovek-uhodit` | Асимметрия внутренних иллюстраций | В Частях I и IV добавлены содержательные внутритекстовые `<figure>` (Ахан, Зах. 7, отречения Кранмера), тогда как Части II, III и V используют только верхнее hero-изображение без иллюстраций внутри текста. |
+
+### 16.4. Открытые вопросы
+
+1. Когда будет перебалансирован банк `APOSTASY_LEARNING_QUIZ` (`28/30` с `correctIndex: 0`), исправлено склонение `Кранмер` (`→ Кранмера`) в квизе и `apostasySeriesConfig.ts` и убрана внутренняя заметка про `TGC` / `doctrinal authority` из `#sources`?
+2. Будут ли унифицированы ссылки на Пс. 77/78 и 105/106, уточнена подпись Зах. 7:11–12 в Части I и добавлен `#sources` в `partToc`?
 
 
 
