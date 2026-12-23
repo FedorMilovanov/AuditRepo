@@ -234,7 +234,7 @@ The nested spatial worker report says `conclusion: success` for exact product so
 
 Artifact: [Chromium spatial audit screenshots and result JSON](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51447308458/artifacts/17711011554).
 
-A second test-only commit skips that unrelated negative-witness phase in the isolated branch and is queued for a clean spatial-only rerun. No system-browser Back from L2/person selection was exercised; the contract covers app Back from L2, browser Back/Forward for L0/L1 cluster navigation, and reload restoration. That remaining distinction stays OPEN.
+The second test-only commit skips that unrelated negative-witness phase in the isolated branch. Clean rerun `51448263071` completed **SUCCESS** on Chromium; the uploaded result JSON confirms `conclusion: success`, `sha: efd98e64d36c6214913de711099218a7c4844002`, route `/rodosloviye/`, 154 expected persons and empty negative-witness list. Artifact [17711412379](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51448263071/artifacts/17711412379) contains desktop/mobile light/dark L0, L1 Abraham/tribes and L2 Judah screenshots plus print PDFs. This is a green spatial-only Chromium contract, not a green full PR #2536 certification. No system-browser Back from L2/person selection was exercised; the contract covers app Back from L2, browser Back/Forward for L0/L1 cluster navigation, and reload restoration. That remaining distinction stays OPEN.
 
 ### Analytics/TLS #2517 and PR #2561
 
