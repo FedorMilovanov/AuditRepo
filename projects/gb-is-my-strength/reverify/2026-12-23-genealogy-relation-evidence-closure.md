@@ -491,7 +491,7 @@ The critical edition's cited pages and the secondary manuscript discussion suppo
 - No CI was manually dispatched or ad hoc test run was launched. GitHub automatically started the normal PR `validate` and `preflight` checks after PR creation; both were in progress at the first status check.
 - No SUNO credits were used.
 - No video was re-uploaded and no YouTube description was edited.
-- The current live YouTube description was re-read and is stale as described in PHOS-001. Atlas's current exact-HEAD Chromium/WebKit runtime audit is still in progress; browser Back-from-L2 and full L0/L1/L2 restoration are not yet confirmed.
+- The current live YouTube description was re-read and is stale as described in PHOS-001. Atlas's exact-HEAD general runtime audit passed; specialized acceptance remains failed/open.
 - Remote Desktop Commander was not used for further local runs after its monthly usage indicator reached 98%; no further local or browser calls were attempted.
 
 ## Canonical next steps
@@ -505,3 +505,7 @@ The critical edition's cited pages and the secondary manuscript discussion suppo
 7. Consult Fontaine 1992 and inspect the cited manuscript folios before final PHOS-008 text selection.
 
 **Audit conclusion:** all 106 pending relation records have been individually classified. The evidence review is complete for this batch; product-level genealogy certification remains open for the qualified records and the four unmatched textual assertions.
+
+### Atlas artifact readback — subsequent checkpoint
+
+Atlas exact HEAD `efd98e64d36c6214913de711099218a7c4844002`: runtime run 51440526285 completed PASS (artifact 17709212824, interactive-audit/result.json). Specialized spatial artifact result.json is FAIL at runNegativeWitnesses, line 211: chromium legal-relation mutation was not rejected (exit 0 instead of 1). Negative worker result.json reports success with empty results and negativeWitnesses arrays; this is not evidence of mutation rejection. Source lines 176–220 define the 20px fixture and expected 44px guard. Separate candidate run 51440526304 fails initial L0 anchor visibility (Noah missing); Avraam run 51440526412 captured 8/8 viewports with four verification failures. Overall Atlas acceptance remains OPEN; no independent local browser run performed. Next: investigate empty worker execution and rerun full L0/L1/L2 and Back/Forward on exact HEAD.
