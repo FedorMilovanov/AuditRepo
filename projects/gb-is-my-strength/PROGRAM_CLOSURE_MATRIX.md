@@ -281,3 +281,12 @@ The project is only “under zero” in the broad owner sense when all of the fo
 *current Product main has terminal required CI* — the release workflow fails on `main`; and *live
 `releaseSha` equals the intended release main SHA* — live is `d0e04a9c...` while `main` is
 `d586aa63...`. The release path is blocked by `SYS-STRICT-NATIVE-PUBLICATION-COMPLETION`.
+
+## 2026-12-23 addendum — independent relation-evidence closure
+
+Source GB MAIN: `782b37342e8d74b29e00889e046c4c0148c2371d`. The 106 relation records previously marked `relation-level-review-pending` were individually assessed in [the dated re-verification report](reverify/2026-12-23-genealogy-relation-evidence-closure.md).
+
+Result: **102 VERIFIED, 2 PARTIALLY_VERIFIED, 1 DISPUTED, 1 UNVERIFIED, 0 SOURCE_UNAVAILABLE**. The batch comprises 59 Luke 3 textual-genealogy edges, 46 other parent edges, and one spouse edge. All 106 were assessed; this does not change product JSON or automatically promote `refsStatus`.
+
+Four additional textual assertions remain unmatched outside the 106: Joseph/Jesus legal-parent assertions in Matthew and Luke, Joseph→Heli in Luke 3:23, and Cainan→Shelah in the LXX/Luke sequence. The MT Arphaxad→Shelah edge and the LXX Cainan insertion must remain separately represented. Product-level genealogy certification therefore remains OPEN.
+
