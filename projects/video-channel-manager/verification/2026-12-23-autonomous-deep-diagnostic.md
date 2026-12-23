@@ -53,7 +53,7 @@ The first-attempt job log shows:
   - `LORDCHRIST_CHARNOCK_RECOVERY_V4_ENABLED == "true"`;
   - `LORDCHRIST_CHARNOCK_RECOVERY_V4_SHA256 == SHA-256(exact V4 calendar)`.
 
-This is a confirmed control-plane configuration failure, not a Telegram API failure and not a late-run failure for this attempt. Protected state still contains the original Charnock #11 publication (message ID 1601) and no `scheduled_reissue` receipt for #11 or #12. Slot #11 is missed and must not be caught up or replayed. The next owner-selected V4 slot is #12 on **2026-12-25**. The owner/operator must verify the two missing repository variables against the exact approved values before that window; this audit did not read or change repository variables.
+This is a confirmed control-plane configuration failure, not a Telegram API failure and not a late-run failure for this attempt. Protected state still contains the original Charnock #11 publication (message ID 1601) and no `scheduled_reissue` receipt for #11 or #12. Slot #11 is missed and must not be caught up or replayed. The next owner-selected V4 slot is #12 on **2026-12-25**. The owner/operator must verify the two missing repository variables against the exact approved values before that window; this audit did not read or change repository variables. A later scheduled run [51373329233](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51373329233) on 23 Dec completed successfully as a **no-op**: no Charnock replacement was due that day, the readback branch reported no acknowledged send, and the send/archive steps were skipped. The same two variables were still empty in that run's environment. This success does not clear the #11 blocker or prove a V4 send.
 
 Windows Task Scheduler readback found historical Charnock 10/11/12 tasks disabled and no next run; the old V3 Windows dispatcher is date-expired and must not be re-enabled or re-pinned. The active V4 scheduler is GitHub Actions. Historical S04 tasks remain Ready with no next run and last result 1; they are not current publication authority.
 
@@ -91,6 +91,12 @@ Fresh Windows GitHub CLI readback (authenticated as the repository owner; no tok
 ## 8. Windows execution boundary
 
 The authorized machine is `DESKTOP-O3FDOA4`. PowerShell 7.6.11 and GitHub CLI 2.91.0 are installed; GitHub CLI is authenticated to the owner account. The canonical checkout `C:\Users\Fedor\Projects\video-channel-manager` exists but is on `agent/youtube-synthetic-response-evidence`, two commits behind its remote, with many untracked artifacts. It was not fetched, switched, cleaned, reset or used for local tests. No VCM-named process/service was found; the visible Actions Runner service belongs to the separate MP3 Telegram Bot project. No local VCM publisher was started.
+
+## 9. Workflow inventory and monitoring
+
+Current MAIN contains three cron-driven Telegram publisher lanes: QUIZ S05 (legacy workflow filename `lordchrist-quiz-series-04-poster.yml`), Quote V8 (through the legacy-named `lordchrist-quote-v6-publisher.yml` wrapper), and Charnock V4. The daily `lordchrist-release-backlog.yml` cron is a read-only monitor, not a publisher: [run 51348236800](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51348236800) completed the report job and only sampled slot health, durable ledgers, quiz starts and pinned historical VK archives. It did not acquire a writer or call a provider.
+
+The examined VK, Instagram, Shorts, Milovi Telegram and Svodka publisher workflows are `workflow_dispatch`-only, not cron-driven. Their manual/one-off status may be intentional, but automatic schedule coverage for those platforms is not established by this audit. Publisher concurrency groups use `cancel-in-progress: false` and `queue: max`; the read-only backlog monitor may cancel older runs safely.
 
 ## 9. Remaining scope / next checks
 
