@@ -1,0 +1,100 @@
+{
+  "productAnchor": "c0200e456a509fc445cf3243c86ef641698e2123",
+  "route": "/articles/dzhon-gill-chast-1-chelovek/",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "results": [
+    {
+      "case": "swipe-left-on-viewer-image",
+      "opener": {
+        "x": 194.9921875,
+        "y": 418,
+        "width": 308.796875,
+        "height": 162.28125,
+        "src": "http://127.0.0.1:36029/images/gill-kettering-1697-900w.webp"
+      },
+      "before": {
+        "url": "/articles/dzhon-gill-chast-1-chelovek/",
+        "viewerOpen": true,
+        "viewerAriaHidden": "false",
+        "image": {
+          "x": 12.015625,
+          "y": 289.3125,
+          "width": 365.96875,
+          "height": 192.34375,
+          "srcLoaded": true
+        },
+        "bodyScrollLocked": false,
+        "candidateCards": [
+          "../dzhon-gill-istoricheskiy-kontekst/",
+          "../dzhon-gill-chast-2-uchenyi/"
+        ]
+      },
+      "after": {
+        "url": "/articles/dzhon-gill-chast-1-chelovek/",
+        "viewerOpen": true,
+        "viewerAriaHidden": "false",
+        "image": {
+          "x": 12.015625,
+          "y": 289.3125,
+          "width": 365.96875,
+          "height": 192.34375,
+          "srcLoaded": true
+        },
+        "bodyScrollLocked": false,
+        "candidateCards": [
+          "../dzhon-gill-istoricheskiy-kontekst/",
+          "../dzhon-gill-chast-2-uchenyi/"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "case": "swipe-right-on-viewer-image",
+      "opener": {
+        "x": 194.9921875,
+        "y": 418,
+        "width": 308.796875,
+        "height": 162.28125,
+        "src": "http://127.0.0.1:36029/images/gill-kettering-1697-900w.webp"
+      },
+      "before": {
+        "url": "/articles/dzhon-gill-chast-1-chelovek/",
+        "viewerOpen": true,
+        "viewerAriaHidden": "false",
+        "image": {
+          "x": 12.015625,
+          "y": 289.3125,
+          "width": 365.96875,
+          "height": 192.34375,
+          "srcLoaded": true
+        },
+        "bodyScrollLocked": false,
+        "candidateCards": [
+          "../dzhon-gill-istoricheskiy-kontekst/",
+          "../dzhon-gill-chast-2-uchenyi/"
+        ]
+      },
+      "after": {
+        "url": "/articles/dzhon-gill-chast-1-chelovek/",
+        "viewerOpen": true,
+        "viewerAriaHidden": "false",
+        "image": {
+          "x": 12.015625,
+          "y": 289.3125,
+          "width": 365.96875,
+          "height": 192.34375,
+          "srcLoaded": true
+        },
+        "bodyScrollLocked": false,
+        "candidateCards": [
+          "../dzhon-gill-istoricheskiy-kontekst/",
+          "../dzhon-gill-chast-2-uchenyi/"
+        ]
+      },
+      "errors": []
+    }
+  ]
+}

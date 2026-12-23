@@ -1,0 +1,202 @@
+{
+  "routeCount": 6,
+  "gestureCount": 12,
+  "results": [
+    {
+      "route": "dzhon-gill-istoricheskiy-kontekst",
+      "dir": "prev",
+      "cards": [
+        {
+          "href": "../dzhon-gill-chast-1-chelovek/",
+          "eyebrow": "ДАЛЬШЕ ПО СЕРИИ · 2 ИЗ 6 · ~32 МИН",
+          "title": "Часть I. Человек"
+        }
+      ],
+      "after": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+      "errors": []
+    },
+    {
+      "route": "dzhon-gill-istoricheskiy-kontekst",
+      "dir": "next",
+      "cards": [
+        {
+          "href": "../dzhon-gill-chast-1-chelovek/",
+          "eyebrow": "ДАЛЬШЕ ПО СЕРИИ · 2 ИЗ 6 · ~32 МИН",
+          "title": "Часть I. Человек"
+        }
+      ],
+      "after": "/articles/dzhon-gill-chast-1-chelovek/",
+      "errors": []
+    },
+    {
+      "route": "dzhon-gill-chast-1-chelovek",
+      "dir": "prev",
+      "cards": [
+        {
+          "href": "../dzhon-gill-istoricheskiy-kontekst/",
+          "eyebrow": "НАЗАД ПО СЕРИИ · 1 ИЗ 6 · ~28 МИН",
+          "title": "Исторический контекст"
+        },
+        {
+          "href": "../dzhon-gill-chast-2-uchenyi/",
+          "eyebrow": "ДАЛЬШЕ ПО СЕРИИ · 3 ИЗ 6 · ~39 МИН",
+          "title": "Часть II. Учёный"
+        }
+      ],
+      "after": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+      "errors": []
+    },
+    {
+      "route": "dzhon-gill-chast-1-chelovek",
+      "dir": "next",
+      "cards": [
+        {
+          "href": "../dzhon-gill-istoricheskiy-kontekst/",
+          "eyebrow": "НАЗАД ПО СЕРИИ · 1 ИЗ 6 · ~28 МИН",
+          "title": "Исторический контекст"
+        },
+        {
+          "href": "../dzhon-gill-chast-2-uchenyi/",
+          "eyebrow": "ДАЛЬШЕ ПО СЕРИИ · 3 ИЗ 6 · ~39 МИН",
+          "title": "Часть II. Учёный"
+        }
+      ],
+      "after": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "errors": []
+    },
+    {
+      "route": "dzhon-gill-chast-2-uchenyi",
+      "dir": "prev",
+      "cards": [
+        {
+          "href": "../dzhon-gill-chast-1-chelovek/",
+          "eyebrow": "НАЗАД ПО СЕРИИ · 2 ИЗ 6 · ~32 МИН",
+          "title": "Часть I. Человек"
+        },
+        {
+          "href": "../dzhon-gill-chast-4-ekzeget/",
+          "eyebrow": "ДАЛЬШЕ ПО СЕРИИ · 4 ИЗ 6 · ~71 МИН",
+          "title": "Часть III. Экзегет"
+        }
+      ],
+      "after": "/articles/dzhon-gill-chast-1-chelovek/",
+      "errors": []
+    },
+    {
+      "route": "dzhon-gill-chast-2-uchenyi",
+      "dir": "next",
+      "cards": [
+        {
+          "href": "../dzhon-gill-chast-1-chelovek/",
+          "eyebrow": "НАЗАД ПО СЕРИИ · 2 ИЗ 6 · ~32 МИН",
+          "title": "Часть I. Человек"
+        },
+        {
+          "href": "../dzhon-gill-chast-4-ekzeget/",
+          "eyebrow": "ДАЛЬШЕ ПО СЕРИИ · 4 ИЗ 6 · ~71 МИН",
+          "title": "Часть III. Экзегет"
+        }
+      ],
+      "after": "/articles/dzhon-gill-chast-4-ekzeget/",
+      "errors": []
+    },
+    {
+      "route": "dzhon-gill-chast-4-ekzeget",
+      "dir": "prev",
+      "cards": [
+        {
+          "href": "../dzhon-gill-chast-2-uchenyi/",
+          "eyebrow": "НАЗАД ПО СЕРИИ · 3 ИЗ 6 · ~39 МИН",
+          "title": "Часть II. Учёный"
+        },
+        {
+          "href": "../dzhon-gill-chast-3-nasledie/",
+          "eyebrow": "ДАЛЬШЕ ПО СЕРИИ · 5 ИЗ 6 · ~54 МИН",
+          "title": "Часть IV. Наследие"
+        }
+      ],
+      "after": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "errors": []
+    },
+    {
+      "route": "dzhon-gill-chast-4-ekzeget",
+      "dir": "next",
+      "cards": [
+        {
+          "href": "../dzhon-gill-chast-2-uchenyi/",
+          "eyebrow": "НАЗАД ПО СЕРИИ · 3 ИЗ 6 · ~39 МИН",
+          "title": "Часть II. Учёный"
+        },
+        {
+          "href": "../dzhon-gill-chast-3-nasledie/",
+          "eyebrow": "ДАЛЬШЕ ПО СЕРИИ · 5 ИЗ 6 · ~54 МИН",
+          "title": "Часть IV. Наследие"
+        }
+      ],
+      "after": "/articles/dzhon-gill-chast-3-nasledie/",
+      "errors": []
+    },
+    {
+      "route": "dzhon-gill-chast-3-nasledie",
+      "dir": "prev",
+      "cards": [
+        {
+          "href": "../dzhon-gill-chast-4-ekzeget/",
+          "eyebrow": "НАЗАД ПО СЕРИИ · 4 ИЗ 6 · ~71 МИН",
+          "title": "Часть III. Экзегет"
+        },
+        {
+          "href": "../dzhon-gill-spravochnik/",
+          "eyebrow": "ДАЛЬШЕ ПО СЕРИИ · 6 ИЗ 6 · ~15 МИН",
+          "title": "Справочник по Гиллу"
+        }
+      ],
+      "after": "/articles/dzhon-gill-chast-4-ekzeget/",
+      "errors": []
+    },
+    {
+      "route": "dzhon-gill-chast-3-nasledie",
+      "dir": "next",
+      "cards": [
+        {
+          "href": "../dzhon-gill-chast-4-ekzeget/",
+          "eyebrow": "НАЗАД ПО СЕРИИ · 4 ИЗ 6 · ~71 МИН",
+          "title": "Часть III. Экзегет"
+        },
+        {
+          "href": "../dzhon-gill-spravochnik/",
+          "eyebrow": "ДАЛЬШЕ ПО СЕРИИ · 6 ИЗ 6 · ~15 МИН",
+          "title": "Справочник по Гиллу"
+        }
+      ],
+      "after": "/articles/dzhon-gill-spravochnik/",
+      "errors": []
+    },
+    {
+      "route": "dzhon-gill-spravochnik",
+      "dir": "prev",
+      "cards": [
+        {
+          "href": "../dzhon-gill-chast-3-nasledie/",
+          "eyebrow": "НАЗАД ПО СЕРИИ · 5 ИЗ 6 · ~54 МИН",
+          "title": "Часть IV. Наследие"
+        }
+      ],
+      "after": "/articles/dzhon-gill-chast-3-nasledie/",
+      "errors": []
+    },
+    {
+      "route": "dzhon-gill-spravochnik",
+      "dir": "next",
+      "cards": [
+        {
+          "href": "../dzhon-gill-chast-3-nasledie/",
+          "eyebrow": "НАЗАД ПО СЕРИИ · 5 ИЗ 6 · ~54 МИН",
+          "title": "Часть IV. Наследие"
+        }
+      ],
+      "after": "/articles/dzhon-gill-spravochnik/",
+      "errors": []
+    }
+  ]
+}

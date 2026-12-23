@@ -1,0 +1,122 @@
+{
+  "productAnchor": "c0200e456a509fc445cf3243c86ef641698e2123",
+  "route": "/articles/dzhon-gill-chast-1-chelovek/",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "results": [
+    {
+      "case": "panel-content-swipe-down-from-title",
+      "point": {
+        "x": 169.5,
+        "y": 197.6640625,
+        "box": {
+          "x": 14,
+          "y": 182.546875,
+          "w": 311,
+          "h": 30.234375
+        },
+        "tag": "H2",
+        "id": "gb-hl-title",
+        "text": "Моя библиотека",
+        "hit": "H2"
+      },
+      "before": {
+        "url": "/articles/dzhon-gill-chast-1-chelovek/",
+        "open": true,
+        "ariaHidden": "false",
+        "inert": false,
+        "fabExpanded": "true",
+        "panel": {
+          "top": 135.046875,
+          "height": 708.953125,
+          "transform": "none",
+          "inlineTransform": ""
+        },
+        "list": {
+          "scrollTop": 0,
+          "scrollHeight": 318,
+          "clientHeight": 318
+        },
+        "focus": "gb-hl-close"
+      },
+      "after": {
+        "url": "/articles/dzhon-gill-chast-1-chelovek/",
+        "open": true,
+        "ariaHidden": "false",
+        "inert": false,
+        "fabExpanded": "true",
+        "panel": {
+          "top": 135.046875,
+          "height": 708.953125,
+          "transform": "none",
+          "inlineTransform": ""
+        },
+        "list": {
+          "scrollTop": 0,
+          "scrollHeight": 318,
+          "clientHeight": 318
+        },
+        "focus": "gb-hl-close"
+      },
+      "errors": []
+    },
+    {
+      "case": "panel-content-swipe-down-from-list",
+      "point": {
+        "x": 195,
+        "y": 546.78125,
+        "box": {
+          "x": 1,
+          "y": 456.78125,
+          "w": 388,
+          "h": 318.21875
+        },
+        "tag": "DIV",
+        "id": "gb-hl-list",
+        "text": "Читаете эту статью? Сохраните место для продолжения. Чи",
+        "hit": "DIV"
+      },
+      "before": {
+        "url": "/articles/dzhon-gill-chast-1-chelovek/",
+        "open": true,
+        "ariaHidden": "false",
+        "inert": false,
+        "fabExpanded": "true",
+        "panel": {
+          "top": 135.046875,
+          "height": 708.953125,
+          "transform": "none",
+          "inlineTransform": ""
+        },
+        "list": {
+          "scrollTop": 0,
+          "scrollHeight": 318,
+          "clientHeight": 318
+        },
+        "focus": "gb-hl-close"
+      },
+      "after": {
+        "url": "/articles/dzhon-gill-chast-1-chelovek/",
+        "open": true,
+        "ariaHidden": "false",
+        "inert": false,
+        "fabExpanded": "true",
+        "panel": {
+          "top": 135.046875,
+          "height": 708.953125,
+          "transform": "none",
+          "inlineTransform": ""
+        },
+        "list": {
+          "scrollTop": 0,
+          "scrollHeight": 318,
+          "clientHeight": 318
+        },
+        "focus": "gb-hl-close"
+      },
+      "errors": []
+    }
+  ]
+}

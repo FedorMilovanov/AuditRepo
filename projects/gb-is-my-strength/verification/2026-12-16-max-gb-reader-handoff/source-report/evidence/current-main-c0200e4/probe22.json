@@ -1,0 +1,694 @@
+{
+  "productAnchor": "c0200e456a509fc445cf3243c86ef641698e2123",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "routes": 6,
+  "results": [
+    {
+      "route": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+      "initial": {
+        "url": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+        "scrollY": 0,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world",
+        "top": {
+          "top": 0,
+          "bottom": 59,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": false,
+        "bottomHidden": false
+      },
+      "scrolled": {
+        "url": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+        "scrollY": 1700,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world gbs2-tbhidden",
+        "top": {
+          "top": -83,
+          "bottom": -24,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0",
+          "transform": "matrix(1, 0, 0, 1, 0, -83)"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": true,
+        "bottomHidden": false
+      },
+      "tapPoint": {
+        "x": 196.09375,
+        "y": 160,
+        "text": "Кризис Солтерс-Холла 1719 года был не простым голосованием «за ил",
+        "hit": "P reveal"
+      },
+      "afterTap": {
+        "url": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+        "scrollY": 1700,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world gbs2-tbhidden",
+        "top": {
+          "top": -83,
+          "bottom": -24,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0",
+          "transform": "matrix(1, 0, 0, 1, 0, -83)"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": true,
+        "bottomHidden": false
+      },
+      "afterScrollUp": {
+        "url": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+        "scrollY": 1580,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world",
+        "top": {
+          "top": 0,
+          "bottom": 59,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": false,
+        "bottomHidden": false
+      },
+      "errors": []
+    },
+    {
+      "route": "/articles/dzhon-gill-chast-1-chelovek/",
+      "initial": {
+        "url": "/articles/dzhon-gill-chast-1-chelovek/",
+        "scrollY": 0,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world",
+        "top": {
+          "top": 0,
+          "bottom": 59,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": false,
+        "bottomHidden": false
+      },
+      "scrolled": {
+        "url": "/articles/dzhon-gill-chast-1-chelovek/",
+        "scrollY": 1700,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world gbs2-tbhidden",
+        "top": {
+          "top": -83,
+          "bottom": -24,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0",
+          "transform": "matrix(1, 0, 0, 1, 0, -83)"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": true,
+        "bottomHidden": false
+      },
+      "tapPoint": {
+        "x": 194.9921875,
+        "y": 740,
+        "text": "Джон Гилл родился 23 ноября 1697 года по старому стилю  в Кеттери",
+        "hit": "P reveal"
+      },
+      "afterTap": {
+        "url": "/articles/dzhon-gill-chast-1-chelovek/",
+        "scrollY": 1700,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world gbs2-tbhidden",
+        "top": {
+          "top": -83,
+          "bottom": -24,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0",
+          "transform": "matrix(1, 0, 0, 1, 0, -83)"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": true,
+        "bottomHidden": false
+      },
+      "afterScrollUp": {
+        "url": "/articles/dzhon-gill-chast-1-chelovek/",
+        "scrollY": 1580,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world",
+        "top": {
+          "top": 0,
+          "bottom": 59,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": false,
+        "bottomHidden": false
+      },
+      "errors": []
+    },
+    {
+      "route": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "initial": {
+        "url": "/articles/dzhon-gill-chast-2-uchenyi/",
+        "scrollY": 0,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world",
+        "top": {
+          "top": 0,
+          "bottom": 59,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": false,
+        "bottomHidden": false
+      },
+      "scrolled": {
+        "url": "/articles/dzhon-gill-chast-2-uchenyi/",
+        "scrollY": 1700,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world gbs2-tbhidden",
+        "top": {
+          "top": -83,
+          "bottom": -24,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0",
+          "transform": "matrix(1, 0, 0, 1, 0, -83)"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": true,
+        "bottomHidden": false
+      },
+      "tapPoint": {
+        "x": 194.9921875,
+        "y": 160,
+        "text": "Гилл стал пастором в 1720 году — на следующий год после спора в С",
+        "hit": "P reveal"
+      },
+      "afterTap": {
+        "url": "/articles/dzhon-gill-chast-2-uchenyi/",
+        "scrollY": 1700,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world gbs2-tbhidden",
+        "top": {
+          "top": -83,
+          "bottom": -24,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0",
+          "transform": "matrix(1, 0, 0, 1, 0, -83)"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": true,
+        "bottomHidden": false
+      },
+      "afterScrollUp": {
+        "url": "/articles/dzhon-gill-chast-2-uchenyi/",
+        "scrollY": 1580,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world",
+        "top": {
+          "top": 0,
+          "bottom": 59,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": false,
+        "bottomHidden": false
+      },
+      "errors": []
+    },
+    {
+      "route": "/articles/dzhon-gill-chast-3-nasledie/",
+      "initial": {
+        "url": "/articles/dzhon-gill-chast-3-nasledie/",
+        "scrollY": 0,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world",
+        "top": {
+          "top": 0,
+          "bottom": 59,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": false,
+        "bottomHidden": false
+      },
+      "scrolled": {
+        "url": "/articles/dzhon-gill-chast-3-nasledie/",
+        "scrollY": 1700,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world gbs2-tbhidden",
+        "top": {
+          "top": -83,
+          "bottom": -24,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0",
+          "transform": "matrix(1, 0, 0, 1, 0, -83)"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": true,
+        "bottomHidden": false
+      },
+      "tapPoint": {
+        "x": 194.9921875,
+        "y": 225.359375,
+        "text": "Академическая дискуссия о «гиперкальвинизме» Гилла подытожена в т",
+        "hit": "P reveal"
+      },
+      "afterTap": {
+        "url": "/articles/dzhon-gill-chast-3-nasledie/",
+        "scrollY": 1700,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world gbs2-tbhidden",
+        "top": {
+          "top": -83,
+          "bottom": -24,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0",
+          "transform": "matrix(1, 0, 0, 1, 0, -83)"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": true,
+        "bottomHidden": false
+      },
+      "afterScrollUp": {
+        "url": "/articles/dzhon-gill-chast-3-nasledie/",
+        "scrollY": 1580,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world",
+        "top": {
+          "top": 0,
+          "bottom": 59,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": false,
+        "bottomHidden": false
+      },
+      "errors": []
+    },
+    {
+      "route": "/articles/dzhon-gill-chast-4-ekzeget/",
+      "initial": {
+        "url": "/articles/dzhon-gill-chast-4-ekzeget/",
+        "scrollY": 0,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world",
+        "top": {
+          "top": 0,
+          "bottom": 59,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": false,
+        "bottomHidden": false
+      },
+      "scrolled": {
+        "url": "/articles/dzhon-gill-chast-4-ekzeget/",
+        "scrollY": 1700,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world gbs2-tbhidden",
+        "top": {
+          "top": -83,
+          "bottom": -24,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0",
+          "transform": "matrix(1, 0, 0, 1, 0, -83)"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": true,
+        "bottomHidden": false
+      },
+      "tapPoint": {
+        "x": 194.9921875,
+        "y": 259.96875,
+        "text": "Эта статья о другом: не о том, во что верил Гилл, а о том, как он",
+        "hit": "P reveal"
+      },
+      "afterTap": {
+        "url": "/articles/dzhon-gill-chast-4-ekzeget/",
+        "scrollY": 1700,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world gbs2-tbhidden",
+        "top": {
+          "top": -83,
+          "bottom": -24,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0",
+          "transform": "matrix(1, 0, 0, 1, 0, -83)"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": true,
+        "bottomHidden": false
+      },
+      "afterScrollUp": {
+        "url": "/articles/dzhon-gill-chast-4-ekzeget/",
+        "scrollY": 1580,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world",
+        "top": {
+          "top": 0,
+          "bottom": 59,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": false,
+        "bottomHidden": false
+      },
+      "errors": []
+    },
+    {
+      "route": "/articles/dzhon-gill-spravochnik/",
+      "initial": {
+        "url": "/articles/dzhon-gill-spravochnik/",
+        "scrollY": 0,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world",
+        "top": {
+          "top": 0,
+          "bottom": 59,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": false,
+        "bottomHidden": false
+      },
+      "scrolled": {
+        "url": "/articles/dzhon-gill-spravochnik/",
+        "scrollY": 1700,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world gbs2-tbhidden",
+        "top": {
+          "top": -83,
+          "bottom": -24,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0",
+          "transform": "matrix(1, 0, 0, 1, 0, -83)"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": true,
+        "bottomHidden": false
+      },
+      "tapPoint": {
+        "x": 194.9921875,
+        "y": 320.515625,
+        "text": "Эти цифры объясняют прозвище «Доктор Многотомный». Гилл был не ав",
+        "hit": "P reveal"
+      },
+      "afterTap": {
+        "url": "/articles/dzhon-gill-spravochnik/",
+        "scrollY": 1700,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world gbs2-tbhidden",
+        "top": {
+          "top": -83,
+          "bottom": -24,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0",
+          "transform": "matrix(1, 0, 0, 1, 0, -83)"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": true,
+        "bottomHidden": false
+      },
+      "afterScrollUp": {
+        "url": "/articles/dzhon-gill-spravochnik/",
+        "scrollY": 1580,
+        "bodyClass": "gbs-world gb-cluster-series-active gb-cluster-single-active",
+        "worldClass": "gbs2-world",
+        "top": {
+          "top": 0,
+          "bottom": 59,
+          "height": 59,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "bottom": {
+          "top": 772,
+          "bottom": 844,
+          "height": 72,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "transform": "none"
+        },
+        "topHidden": false,
+        "bottomHidden": false
+      },
+      "errors": []
+    }
+  ]
+}

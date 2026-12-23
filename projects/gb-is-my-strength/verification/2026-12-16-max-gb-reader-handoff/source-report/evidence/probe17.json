@@ -1,0 +1,38 @@
+[
+  {
+    "dir": "prev",
+    "before": {
+      "url": "/hard-texts/",
+      "body": "",
+      "controller": false,
+      "cards": [
+        {
+          "href": "/articles/chto-bibliya-nazyvaet-serdcem/",
+          "eyebrow": "НАЧАТЬ КНИГУ · ПРОЛОГ · ~39 МИН",
+          "text": "НАЧАТЬ КНИГУ · ПРОЛОГ · ~39 МИН Библейская кардиология: что Библия называет сердцем Начните с первого опубликованного материала книги и продолжайте по каноническому порядку серии."
+        }
+      ]
+    },
+    "peek": null,
+    "after": "/hard-texts/",
+    "errors": []
+  },
+  {
+    "dir": "next",
+    "before": {
+      "url": "/hard-texts/",
+      "body": "",
+      "controller": false,
+      "cards": [
+        {
+          "href": "/articles/chto-bibliya-nazyvaet-serdcem/",
+          "eyebrow": "НАЧАТЬ КНИГУ · ПРОЛОГ · ~39 МИН",
+          "text": "НАЧАТЬ КНИГУ · ПРОЛОГ · ~39 МИН Библейская кардиология: что Библия называет сердцем Начните с первого опубликованного материала книги и продолжайте по каноническому порядку серии."
+        }
+      ]
+    },
+    "peek": null,
+    "after": "/hard-texts/",
+    "errors": []
+  }
+]

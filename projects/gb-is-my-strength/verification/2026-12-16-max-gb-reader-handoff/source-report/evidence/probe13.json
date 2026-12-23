@@ -1,0 +1,26 @@
+{
+  "before": {
+    "url": "http://127.0.0.1:8090/karty/avraam/?place=ur",
+    "open": true,
+    "panelClass": "me-panel me-panel--open",
+    "contentRect": {
+      "x": 0,
+      "y": 305,
+      "w": 390,
+      "h": 416
+    },
+    "scrollTop": 0,
+    "text": "МУЗЕЙ　/　Ур\nЛестницы зиккурата\n›\nРассмотреть\n\nВеликий шумерский город у тогдашнего устья Евфрата — ро"
+  },
+  "during": {
+    "url": "http://127.0.0.1:8090/karty/avraam/",
+    "open": false,
+    "panelClass": "me-panel"
+  },
+  "after": {
+    "url": "http://127.0.0.1:8090/karty/avraam/",
+    "open": false,
+    "panelClass": "me-panel"
+  },
+  "errors": []
+}

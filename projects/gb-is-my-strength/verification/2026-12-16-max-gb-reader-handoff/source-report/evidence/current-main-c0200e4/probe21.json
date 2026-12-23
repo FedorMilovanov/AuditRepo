@@ -1,0 +1,250 @@
+{
+  "productAnchor": "c0200e456a509fc445cf3243c86ef641698e2123",
+  "route": "/articles/dzhon-gill-chast-1-chelovek/",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "results": [
+    {
+      "case": "handle-drag-down",
+      "before": {
+        "open": true,
+        "ariaHidden": "false",
+        "inert": false,
+        "panel": {
+          "x": 0,
+          "y": 135.046875,
+          "width": 390,
+          "height": 708.953125,
+          "transform": "none",
+          "inlineTransform": ""
+        },
+        "handle": {
+          "x": 178,
+          "y": 145.046875,
+          "width": 34,
+          "height": 4,
+          "display": "block"
+        },
+        "fabExpanded": "true",
+        "focus": "gb-hl-close"
+      },
+      "after": {
+        "open": true,
+        "ariaHidden": "false",
+        "inert": false,
+        "panel": {
+          "x": 0,
+          "y": 135.046875,
+          "width": 390,
+          "height": 708.953125,
+          "transform": "none",
+          "inlineTransform": ""
+        },
+        "handle": {
+          "x": 178,
+          "y": 145.046875,
+          "width": 34,
+          "height": 4,
+          "display": "block"
+        },
+        "fabExpanded": "true",
+        "focus": "gb-hl-close"
+      },
+      "errors": []
+    },
+    {
+      "case": "handle-drag-up",
+      "before": {
+        "open": true,
+        "ariaHidden": "false",
+        "inert": false,
+        "panel": {
+          "x": 0,
+          "y": 135.046875,
+          "width": 390,
+          "height": 708.953125,
+          "transform": "none",
+          "inlineTransform": ""
+        },
+        "handle": {
+          "x": 178,
+          "y": 145.046875,
+          "width": 34,
+          "height": 4,
+          "display": "block"
+        },
+        "fabExpanded": "true",
+        "focus": "gb-hl-close"
+      },
+      "after": {
+        "open": true,
+        "ariaHidden": "false",
+        "inert": false,
+        "panel": {
+          "x": 0,
+          "y": 135.046875,
+          "width": 390,
+          "height": 708.953125,
+          "transform": "none",
+          "inlineTransform": ""
+        },
+        "handle": {
+          "x": 178,
+          "y": 145.046875,
+          "width": 34,
+          "height": 4,
+          "display": "block"
+        },
+        "fabExpanded": "true",
+        "focus": "gb-hl-close"
+      },
+      "errors": []
+    },
+    {
+      "case": "backdrop-tap",
+      "before": {
+        "open": true,
+        "ariaHidden": "false",
+        "inert": false,
+        "panel": {
+          "x": 0,
+          "y": 135.046875,
+          "width": 390,
+          "height": 708.953125,
+          "transform": "none",
+          "inlineTransform": ""
+        },
+        "handle": {
+          "x": 178,
+          "y": 145.046875,
+          "width": 34,
+          "height": 4,
+          "display": "block"
+        },
+        "fabExpanded": "true",
+        "focus": "gb-hl-close"
+      },
+      "after": {
+        "open": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "panel": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "transform": "none",
+          "inlineTransform": ""
+        },
+        "handle": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "display": "block"
+        },
+        "fabExpanded": "false",
+        "focus": "gb-hl-fab"
+      },
+      "errors": []
+    },
+    {
+      "case": "escape",
+      "before": {
+        "open": true,
+        "ariaHidden": "false",
+        "inert": false,
+        "panel": {
+          "x": 0,
+          "y": 135.046875,
+          "width": 390,
+          "height": 708.953125,
+          "transform": "none",
+          "inlineTransform": ""
+        },
+        "handle": {
+          "x": 178,
+          "y": 145.046875,
+          "width": 34,
+          "height": 4,
+          "display": "block"
+        },
+        "fabExpanded": "true",
+        "focus": "gb-hl-close"
+      },
+      "after": {
+        "open": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "panel": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "transform": "none",
+          "inlineTransform": ""
+        },
+        "handle": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "display": "block"
+        },
+        "fabExpanded": "false",
+        "focus": "gb-hl-fab"
+      },
+      "errors": []
+    },
+    {
+      "case": "close-button",
+      "before": {
+        "open": true,
+        "ariaHidden": "false",
+        "inert": false,
+        "panel": {
+          "x": 0,
+          "y": 135.046875,
+          "width": 390,
+          "height": 708.953125,
+          "transform": "none",
+          "inlineTransform": ""
+        },
+        "handle": {
+          "x": 178,
+          "y": 145.046875,
+          "width": 34,
+          "height": 4,
+          "display": "block"
+        },
+        "fabExpanded": "true",
+        "focus": "gb-hl-close"
+      },
+      "after": {
+        "open": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "panel": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "transform": "none",
+          "inlineTransform": ""
+        },
+        "handle": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "display": "block"
+        },
+        "fabExpanded": "false",
+        "focus": "gb-hl-fab"
+      },
+      "errors": []
+    }
+  ]
+}

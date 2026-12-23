@@ -1,0 +1,49 @@
+{
+  "modalBefore": {
+    "open": true,
+    "imgRect": {
+      "x": 19.5,
+      "y": 290.375,
+      "w": 351,
+      "h": 263.25
+    },
+    "imgSrc": "ncient%20ziggurat%20at%20Ali%20Air%20Base%20Iraq%202005.jpg?width=1280",
+    "imgTransform": "none"
+  },
+  "modalAfterPinch": {
+    "width": 351,
+    "transform": "none"
+  },
+  "modalAfterImgSwipe": {
+    "open": true,
+    "className": "me-photo-modal me-photo-modal--open"
+  },
+  "landBefore": {
+    "cls": "me-panel",
+    "top": 204,
+    "left": -440,
+    "width": 420,
+    "height": 155,
+    "transform": "matrix(1, 0, 0, 1, -452, 0)"
+  },
+  "landMarker": {
+    "x": 613.3037109375,
+    "y": 277.5441436767578
+  },
+  "landAfterTap": {
+    "cls": "me-panel me-panel--open",
+    "top": 66,
+    "left": 12,
+    "width": 420,
+    "height": 293,
+    "transform": "matrix(1, 0, 0, 1, 0, 0)"
+  },
+  "landDeepLink": {
+    "cls": "me-panel me-panel--open",
+    "top": 66,
+    "left": 12,
+    "width": 420,
+    "height": 293,
+    "transform": "matrix(1, 0, 0, 1, 0, 0)"
+  }
+}

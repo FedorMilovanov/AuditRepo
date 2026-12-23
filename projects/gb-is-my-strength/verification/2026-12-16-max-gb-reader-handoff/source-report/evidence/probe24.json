@@ -1,0 +1,143 @@
+{
+  "productAnchor": "7d98a58c11479c8e4a1f8c440b31a2ebb5bcc47f",
+  "route": "/karty/avraam/?place=ur",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "fixture": "synthetic 640x480 PNG fulfilled for Wikimedia image URLs",
+  "results": [
+    {
+      "case": "left-swipe-start-close-button",
+      "gate": [
+        {
+          "text": "Загрузить фото",
+          "disabled": false
+        },
+        {
+          "text": "Загрузить фото",
+          "disabled": false
+        }
+      ],
+      "thumb": {
+        "x": 195,
+        "y": 512.75,
+        "w": 358,
+        "h": 268.5
+      },
+      "start": {
+        "x": 352,
+        "y": 38
+      },
+      "end": {
+        "x": 132,
+        "y": 38
+      },
+      "before": {
+        "open": true,
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ancient%20ziggurat%20at%20Ali%20Air%20Base%20Iraq%202005.jpg?width=1280",
+        "caption": "СЕЙЧАС · Hardnfast · CC BY 3.0",
+        "image": {
+          "x": 19.5,
+          "y": 290.375,
+          "w": 351,
+          "h": 263.25,
+          "loaded": true
+        },
+        "close": {
+          "x": 330,
+          "y": 16,
+          "w": 44,
+          "h": 44
+        },
+        "placeUrl": "?place=ur"
+      },
+      "after": {
+        "open": true,
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20golden%20bull%27s%20head%20from%20the%20lyre%2C%20Ur%20excavations%20%281900%29.jpg?width=1280",
+        "caption": "УР · ЛИРА · Woolley, Ur Excavations Vol. II (1934), Public Domain",
+        "image": {
+          "x": 19.5,
+          "y": 290.375,
+          "w": 351,
+          "h": 263.25,
+          "loaded": true
+        },
+        "close": {
+          "x": 330,
+          "y": 16,
+          "w": 44,
+          "h": 44
+        },
+        "placeUrl": "?place=ur"
+      },
+      "errors": []
+    },
+    {
+      "case": "left-swipe-start-image-center",
+      "gate": [
+        {
+          "text": "Загрузить фото",
+          "disabled": false
+        },
+        {
+          "text": "Загрузить фото",
+          "disabled": false
+        }
+      ],
+      "thumb": {
+        "x": 195,
+        "y": 512.75,
+        "w": 358,
+        "h": 268.5
+      },
+      "start": {
+        "x": 195,
+        "y": 422
+      },
+      "end": {
+        "x": 8,
+        "y": 422
+      },
+      "before": {
+        "open": true,
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Ancient%20ziggurat%20at%20Ali%20Air%20Base%20Iraq%202005.jpg?width=1280",
+        "caption": "СЕЙЧАС · Hardnfast · CC BY 3.0",
+        "image": {
+          "x": 19.5,
+          "y": 290.375,
+          "w": 351,
+          "h": 263.25,
+          "loaded": true
+        },
+        "close": {
+          "x": 330,
+          "y": 16,
+          "w": 44,
+          "h": 44
+        },
+        "placeUrl": "?place=ur"
+      },
+      "after": {
+        "open": true,
+        "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20golden%20bull%27s%20head%20from%20the%20lyre%2C%20Ur%20excavations%20%281900%29.jpg?width=1280",
+        "caption": "УР · ЛИРА · Woolley, Ur Excavations Vol. II (1934), Public Domain",
+        "image": {
+          "x": 19.5,
+          "y": 290.375,
+          "w": 351,
+          "h": 263.25,
+          "loaded": true
+        },
+        "close": {
+          "x": 330,
+          "y": 16,
+          "w": 44,
+          "h": 44
+        },
+        "placeUrl": "?place=ur"
+      },
+      "errors": []
+    }
+  ]
+}

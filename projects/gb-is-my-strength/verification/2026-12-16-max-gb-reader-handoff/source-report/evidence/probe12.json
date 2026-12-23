@@ -1,0 +1,396 @@
+{
+  "routes": 10,
+  "gestures": 20,
+  "results": [
+    {
+      "route": "noch-na-kure",
+      "dir": "prev",
+      "before": {
+        "cards": [
+          {
+            "href": "../yuzhnaya-shtunda/",
+            "eyebrow": "ДАЛЬШЕ · 2 ИЗ 9",
+            "title": "Южная штунда"
+          },
+          {
+            "href": "../dva-sezda-1884/",
+            "eyebrow": "ЧЕРЕЗ ДВЕ ГЛАВЫ",
+            "title": "1884: два съезда"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/dva-sezda-1884/",
+      "errors": []
+    },
+    {
+      "route": "noch-na-kure",
+      "dir": "next",
+      "before": {
+        "cards": [
+          {
+            "href": "../yuzhnaya-shtunda/",
+            "eyebrow": "ДАЛЬШЕ · 2 ИЗ 9",
+            "title": "Южная штунда"
+          },
+          {
+            "href": "../dva-sezda-1884/",
+            "eyebrow": "ЧЕРЕЗ ДВЕ ГЛАВЫ",
+            "title": "1884: два съезда"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/yuzhnaya-shtunda/",
+      "errors": []
+    },
+    {
+      "route": "yuzhnaya-shtunda",
+      "dir": "prev",
+      "before": {
+        "cards": [
+          {
+            "href": "../noch-na-kure/",
+            "eyebrow": "НАЗАД · 1 ИЗ 9",
+            "title": "Ночь на Куре"
+          },
+          {
+            "href": "../dva-sezda-1884/",
+            "eyebrow": "ДАЛЬШЕ · 3 ИЗ 9",
+            "title": "1884: два съезда"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/noch-na-kure/",
+      "errors": []
+    },
+    {
+      "route": "yuzhnaya-shtunda",
+      "dir": "next",
+      "before": {
+        "cards": [
+          {
+            "href": "../noch-na-kure/",
+            "eyebrow": "НАЗАД · 1 ИЗ 9",
+            "title": "Ночь на Куре"
+          },
+          {
+            "href": "../dva-sezda-1884/",
+            "eyebrow": "ДАЛЬШЕ · 3 ИЗ 9",
+            "title": "1884: два съезда"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/dva-sezda-1884/",
+      "errors": []
+    },
+    {
+      "route": "dva-sezda-1884",
+      "dir": "prev",
+      "before": {
+        "cards": [
+          {
+            "href": "../yuzhnaya-shtunda/",
+            "eyebrow": "НАЗАД · 2 ИЗ 9",
+            "title": "Южная штунда"
+          },
+          {
+            "href": "../peterburgskaya-liniya/",
+            "eyebrow": "ДАЛЬШЕ · 4 ИЗ 9",
+            "title": "Петербургская линия"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/yuzhnaya-shtunda/",
+      "errors": []
+    },
+    {
+      "route": "dva-sezda-1884",
+      "dir": "next",
+      "before": {
+        "cards": [
+          {
+            "href": "../yuzhnaya-shtunda/",
+            "eyebrow": "НАЗАД · 2 ИЗ 9",
+            "title": "Южная штунда"
+          },
+          {
+            "href": "../peterburgskaya-liniya/",
+            "eyebrow": "ДАЛЬШЕ · 4 ИЗ 9",
+            "title": "Петербургская линия"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/peterburgskaya-liniya/",
+      "errors": []
+    },
+    {
+      "route": "peterburgskaya-liniya",
+      "dir": "prev",
+      "before": {
+        "cards": [
+          {
+            "href": "../dva-sezda-1884/",
+            "eyebrow": "НАЗАД · 3 ИЗ 9",
+            "title": "1884: два съезда"
+          },
+          {
+            "href": "../goneniya-i-sovest/",
+            "eyebrow": "ДАЛЬШЕ · 5 ИЗ 9",
+            "title": "Гонения и совесть"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/dva-sezda-1884/",
+      "errors": []
+    },
+    {
+      "route": "peterburgskaya-liniya",
+      "dir": "next",
+      "before": {
+        "cards": [
+          {
+            "href": "../dva-sezda-1884/",
+            "eyebrow": "НАЗАД · 3 ИЗ 9",
+            "title": "1884: два съезда"
+          },
+          {
+            "href": "../goneniya-i-sovest/",
+            "eyebrow": "ДАЛЬШЕ · 5 ИЗ 9",
+            "title": "Гонения и совесть"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/goneniya-i-sovest/",
+      "errors": []
+    },
+    {
+      "route": "goneniya-i-sovest",
+      "dir": "prev",
+      "before": {
+        "cards": [
+          {
+            "href": "../peterburgskaya-liniya/",
+            "eyebrow": "НАЗАД · 4 ИЗ 9",
+            "title": "Петербургская линия"
+          },
+          {
+            "href": "../sovetskaya-noch/",
+            "eyebrow": "ДАЛЬШЕ · 6 ИЗ 9",
+            "title": "Советская ночь"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/peterburgskaya-liniya/",
+      "errors": []
+    },
+    {
+      "route": "goneniya-i-sovest",
+      "dir": "next",
+      "before": {
+        "cards": [
+          {
+            "href": "../peterburgskaya-liniya/",
+            "eyebrow": "НАЗАД · 4 ИЗ 9",
+            "title": "Петербургская линия"
+          },
+          {
+            "href": "../sovetskaya-noch/",
+            "eyebrow": "ДАЛЬШЕ · 6 ИЗ 9",
+            "title": "Советская ночь"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/sovetskaya-noch/",
+      "errors": []
+    },
+    {
+      "route": "sovetskaya-noch",
+      "dir": "prev",
+      "before": {
+        "cards": [
+          {
+            "href": "../goneniya-i-sovest/",
+            "eyebrow": "НАЗАД · 5 ИЗ 9",
+            "title": "Гонения и совесть"
+          },
+          {
+            "href": "../vsehib-1944/",
+            "eyebrow": "ДАЛЬШЕ · 7 ИЗ 9",
+            "title": "1944: один союз"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/goneniya-i-sovest/",
+      "errors": []
+    },
+    {
+      "route": "sovetskaya-noch",
+      "dir": "next",
+      "before": {
+        "cards": [
+          {
+            "href": "../goneniya-i-sovest/",
+            "eyebrow": "НАЗАД · 5 ИЗ 9",
+            "title": "Гонения и совесть"
+          },
+          {
+            "href": "../vsehib-1944/",
+            "eyebrow": "ДАЛЬШЕ · 7 ИЗ 9",
+            "title": "1944: один союз"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/vsehib-1944/",
+      "errors": []
+    },
+    {
+      "route": "vsehib-1944",
+      "dir": "prev",
+      "before": {
+        "cards": [
+          {
+            "href": "../sovetskaya-noch/",
+            "eyebrow": "НАЗАД · 6 ИЗ 9",
+            "title": "Советская ночь"
+          },
+          {
+            "href": "../iniciativnaya-gruppa/",
+            "eyebrow": "ДАЛЬШЕ · 8 ИЗ 9",
+            "title": "Инициативная группа"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/sovetskaya-noch/",
+      "errors": []
+    },
+    {
+      "route": "vsehib-1944",
+      "dir": "next",
+      "before": {
+        "cards": [
+          {
+            "href": "../sovetskaya-noch/",
+            "eyebrow": "НАЗАД · 6 ИЗ 9",
+            "title": "Советская ночь"
+          },
+          {
+            "href": "../iniciativnaya-gruppa/",
+            "eyebrow": "ДАЛЬШЕ · 8 ИЗ 9",
+            "title": "Инициативная группа"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/iniciativnaya-gruppa/",
+      "errors": []
+    },
+    {
+      "route": "iniciativnaya-gruppa",
+      "dir": "prev",
+      "before": {
+        "cards": [
+          {
+            "href": "../vsehib-1944/",
+            "eyebrow": "НАЗАД · 7 ИЗ 9",
+            "title": "1944: один союз"
+          },
+          {
+            "href": "../podpolnaya-pechat/",
+            "eyebrow": "ДАЛЬШЕ · 9 ИЗ 9",
+            "title": "Подпольная печать"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/vsehib-1944/",
+      "errors": []
+    },
+    {
+      "route": "iniciativnaya-gruppa",
+      "dir": "next",
+      "before": {
+        "cards": [
+          {
+            "href": "../vsehib-1944/",
+            "eyebrow": "НАЗАД · 7 ИЗ 9",
+            "title": "1944: один союз"
+          },
+          {
+            "href": "../podpolnaya-pechat/",
+            "eyebrow": "ДАЛЬШЕ · 9 ИЗ 9",
+            "title": "Подпольная печать"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/podpolnaya-pechat/",
+      "errors": []
+    },
+    {
+      "route": "podpolnaya-pechat",
+      "dir": "prev",
+      "before": {
+        "cards": [
+          {
+            "href": "../iniciativnaya-gruppa/",
+            "eyebrow": "НАЗАД · 8 ИЗ 9",
+            "title": "Инициативная группа"
+          },
+          {
+            "href": "../spravochnik/",
+            "eyebrow": "ДАЛЬШЕ · СПРАВОЧНИК СЕРИИ",
+            "title": "Справочник"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/iniciativnaya-gruppa/",
+      "errors": []
+    },
+    {
+      "route": "podpolnaya-pechat",
+      "dir": "next",
+      "before": {
+        "cards": [
+          {
+            "href": "../iniciativnaya-gruppa/",
+            "eyebrow": "НАЗАД · 8 ИЗ 9",
+            "title": "Инициативная группа"
+          },
+          {
+            "href": "../spravochnik/",
+            "eyebrow": "ДАЛЬШЕ · СПРАВОЧНИК СЕРИИ",
+            "title": "Справочник"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/spravochnik/",
+      "errors": []
+    },
+    {
+      "route": "spravochnik",
+      "dir": "prev",
+      "before": {
+        "cards": [
+          {
+            "href": "../podpolnaya-pechat/",
+            "eyebrow": "НАЗАД · 9 ИЗ 9",
+            "title": "Подпольная печать"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/podpolnaya-pechat/",
+      "errors": []
+    },
+    {
+      "route": "spravochnik",
+      "dir": "next",
+      "before": {
+        "cards": [
+          {
+            "href": "../podpolnaya-pechat/",
+            "eyebrow": "НАЗАД · 9 ИЗ 9",
+            "title": "Подпольная печать"
+          }
+        ]
+      },
+      "after": "/baptisty-rossii/spravochnik/",
+      "errors": []
+    }
+  ]
+}

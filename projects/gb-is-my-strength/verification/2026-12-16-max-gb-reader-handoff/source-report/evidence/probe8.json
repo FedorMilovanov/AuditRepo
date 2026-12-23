@@ -1,0 +1,40 @@
+{
+ "gate": {
+  "buttons": [
+   "Загрузить фото",
+   "Загрузить фото"
+  ],
+  "cards": 2
+ },
+ "loadBtn": {
+  "x": 87,
+  "y": 450.5
+ },
+ "afterLoad": [
+  {
+   "src": "ziggurat%20at%20Ali%20Air%20Base%20Iraq%202005.jpg?width=320",
+   "dataSrc": "ncient%20ziggurat%20at%20Ali%20Air%20Base%20Iraq%202005.jpg?width=1280",
+   "w": 358,
+   "h": 358,
+   "loaded": true
+  }
+ ],
+ "imgPt": {
+  "x": 195,
+  "y": 512.5
+ },
+ "modal": {
+  "open": true,
+  "src": "FilePath/Ancient%20ziggurat%20at%20Ali%20Air%20Base%20Iraq%202005.jpg?width=1280",
+  "width320": false,
+  "width1280": true,
+  "caption": "СЕЙЧАС · Hardnfast · CC BY 3.0"
+ },
+ "afterSwipeLeft": {
+  "open": true,
+  "src": "27s%20head%20from%20the%20lyre%2C%20Ur%20excavations%20%281900%29.jpg?width=1280",
+  "caption": "УР · ЛИРА · Woolley, Ur Excavations Vol. II (1934), Public Domain"
+ },
+ "afterSwipeDown": true,
+ "errs": []
+}
