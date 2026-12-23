@@ -97,8 +97,11 @@ They cannot both stand. Owner decision required before either is integrated; unt
 1. Canon decision §3 (F1-patch vs #2583-guard).
 2. Series-TOC handle 48×5 (F3, companion doc) — extend #2575 or carry the addendum.
 3. `asset-version.js`/`sw.js` canonical regeneration discipline across four PRs (§2).
-4. F6: Gill settings sheet not registered with `OverlayRuntime` while open (companion doc) —
-   focus-trap/scroll-lock blind spot.
+4. ~~F6: Gill settings sheet not registered with `OverlayRuntime`~~ — **retracted
+   2026-12-22** after source-level re-verification (companion doc, corrected §5): the
+   sheet registers implicitly via `runtime.open` → `overlayRecord()` auto-create, and the
+   observed Escape-close with `hasRuntime:true` is only possible through the runtime
+   path. No action.
 5. The four unverified W57 mechanism claims (§4) — assign or re-derive from #2525's head.
 
 ## 7. Reproduction

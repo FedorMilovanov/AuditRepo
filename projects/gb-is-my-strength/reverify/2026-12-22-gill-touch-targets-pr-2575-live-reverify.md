@@ -44,8 +44,10 @@ Additional part-1 × 320/390/430 interaction sweep (`measure.mjs`, light+dark, 6
 - sheet opens through the **real gear click** (`opened="clicked-gear"`), not a forced class;
 - **Escape closes** (`esc=true`), **handle tap closes** (`handleTap=true`),
   **backdrop/outside tap closes** (`outside=true`); reopen confirmed before each of the three;
-- `window.OverlayRuntime.topLayer()` = `null` while the sheet was measured open —
-  the sheet is **not** on the runtime top layer (see §5, F6);
+- `window.OverlayRuntime` is present (`hasRuntime: true`). The `topLayer(): null` reading
+  in the evidence JSON was taken **after** the final backdrop close (probe measurement
+  order) and says nothing about the open state — the Escape-close observed with the runtime
+  present can only originate from the runtime path (see §5, F6, corrected 2026-12-22);
 - `::before` pill rendered: `content:""`, `40px × 4px`, `rgb(125,90,47)` light /
   `rgb(238,208,147)` dark; **0 page errors** in every context.
 
@@ -129,17 +131,30 @@ assertions of the canon; exactly one may stand.** Also note #2583's guard *remov
 a deliberate canon change, not a bug fix. This is a Product decision to be taken by the
 integration owner, with the AuditRepo reverify doc as the reference.
 
-**F6 — the settings sheet is not registered with `OverlayRuntime` while open.**
-`js/floating-cluster-controller.js:1991` calls `openOverlay(overlay, …)`, which consults
-`window.OverlayRuntime`; `openGillSheet` passes only `{ focusTarget, onRequestClose }` —
-**no `register()`/`open()` hand-off**. Measured: `OverlayRuntime.topLayer()` is `null` while
-the sheet is open, yet `closeGillSheet` still calls `runtime.close(owner, …)` and the global
-capture-phase Escape listener (`site-utils.js`, `topOverlayRecord()` → null) returns early.
-Escape/backdrop/handle close therefore rely on the legacy fallbacks — they work (§2), but the
-sheet is invisible to the runtime's top-layer focus trap and its `pagehide`/`beforeunload`
-recovery. Latent defect: a future focus-trap/scroll-lock change in `OverlayRuntime` will
-silently not cover the Gill settings sheet. Recommend `runtime.register`/`open` hand-off in
-the controller (Product-side, owner decision).
+**F6 — RETRACTED (corrected 2026-12-22): the settings sheet IS integrated with
+`OverlayRuntime`.** The original claim ("no registration while open") was wrong on two
+counts, both now disproved from source at `c0200e456`:
+
+1. *Misreading:* there is no separate `register()` step to miss. The controller's
+   `openOverlay()` (`js/floating-cluster-controller.js:1806-1824`) calls
+   `runtime.open(owner, { element, opener, focusTarget, onRequestClose, closeOnEscape,
+   trapFocus, lockScroll })`, and `openOverlayOwner()` (`js/site-utils.js:539`) builds the
+   record on demand via `overlayRecord()` (`site-utils.js:361-387`), which auto-creates the
+   record and copies `element`/`opener`/`focusTarget`/`onRequestClose` and the
+   close/trap/lock flags from options. Registration is implicit in `open()` by API design.
+2. *Measurement-order artifact:* the `topLayer(): null` reading in the evidence JSON was
+   taken by the probe **after** the backdrop close, i.e. with the sheet already closed —
+   it proves nothing about the open state.
+
+Positive proof instead: with `hasRuntime: true` measured in the same run, the controller's
+Escape fallbacks are hard-disabled (`if (getOverlayRuntime() || e.key !== 'Escape') return;`
+at `:1956` and `:2060`), and the only `Escape` handlers in `site.js` close unrelated
+widgets (`owHide`, one-shot `dismiss`, image viewer) — none touch `#gillSettingsOverlay`.
+Therefore the observed Escape-close (6/6 contexts, §2) could only have come from
+`site-utils.js`'s capture listener: `topOverlayRecord()` non-null → `requestOverlayClose`
+→ the sheet's `onRequestClose` → `closeGillSheet`. The sheet was on the runtime top layer
+while open; focus trap, scroll lock and `pagehide` recovery all cover it. No defect, no
+recommendation — finding closed.
 
 **F7 — the three Gill handle implementations have drifted.**
 
@@ -188,6 +203,7 @@ probe in the same directory. Evidence JSONs copied to
 - **Series-TOC handle (F3): open** — same defect class; addendum prepared in
   `repairs/2026-12-17/gill-reader-settings-touch-targets/B-PRIME-ADDENDUM-series-toc-handle.patch`.
 - **Guard canon (F5): owner decision** — F1-patch vs #2583-guard; both prepared, neither applied.
-- **Runtime registration (F6) and handle single-sourcing (F7): Product-side recommendations.**
+- **Handle single-sourcing (F7): Product-side recommendation.** F6 retracted
+  (corrected §5) — no action; the settings sheet is covered by `OverlayRuntime`.
 - **Defect `GBS-GILL-READER-SETTINGS-TOUCH-TARGETS-SUBMINIMUM` stays OPEN** until integration
   into `main` and re-verification on the resulting head (owner directive 2026-12-16).
