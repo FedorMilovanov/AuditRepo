@@ -1,0 +1,56 @@
+[
+  {
+    "name": "baptist",
+    "w": 390,
+    "h": 844,
+    "href": "/baptisty-rossii/peterburgskaya-liniya/",
+    "landed": true,
+    "url": "http://127.0.0.1:4173/baptisty-rossii/peterburgskaya-liniya/",
+    "title": "Петербургское пробуждение: Редсток, Пашков и Проханов"
+  },
+  {
+    "name": "baptist",
+    "w": 667,
+    "h": 375,
+    "href": "/baptisty-rossii/peterburgskaya-liniya/",
+    "landed": true,
+    "url": "http://127.0.0.1:4173/baptisty-rossii/peterburgskaya-liniya/",
+    "title": "Петербургское пробуждение: Редсток, Пашков и Проханов"
+  },
+  {
+    "name": "heart",
+    "w": 390,
+    "h": 844,
+    "href": "/articles/chto-bibliya-nazyvaet-serdcem/",
+    "landed": true,
+    "url": "http://127.0.0.1:4173/articles/chto-bibliya-nazyvaet-serdcem/",
+    "title": "Библейская кардиология: что Библия называет сердцем"
+  },
+  {
+    "name": "heart",
+    "w": 667,
+    "h": 375,
+    "href": "/articles/chto-bibliya-nazyvaet-serdcem/",
+    "landed": true,
+    "url": "http://127.0.0.1:4173/articles/chto-bibliya-nazyvaet-serdcem/",
+    "title": "Библейская кардиология: что Библия называет сердцем"
+  },
+  {
+    "name": "gill",
+    "w": 390,
+    "h": 844,
+    "href": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+    "landed": true,
+    "url": "http://127.0.0.1:4173/articles/dzhon-gill-istoricheskiy-kontekst/",
+    "title": "Джон Гилл: исторический контекст"
+  },
+  {
+    "name": "gill",
+    "w": 667,
+    "h": 375,
+    "href": "/articles/dzhon-gill-istoricheskiy-kontekst/",
+    "landed": true,
+    "url": "http://127.0.0.1:4173/articles/dzhon-gill-istoricheskiy-kontekst/",
+    "title": "Джон Гилл: исторический контекст"
+  }
+]
