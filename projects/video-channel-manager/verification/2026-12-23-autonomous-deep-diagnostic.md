@@ -337,5 +337,5 @@ The pre-fix second-process exclusion test passed. The findings above are reprodu
 ### 13.7 Safety and next checkpoint
 
 - No YouTube API/provider calls, uploads, media reads, publication, production recovery, secret/variable changes, schedule changes, or MAIN changes were performed.
-- Canonical checkout `C:\Users\Fedor\Projects\video-channel-manager` was not modified; local tests used a temporary worktree at `C:\Users\Fedor\AppData\Local\Temp\vcm-youtube-state-phase4-20261224`.
-- Next: wait for exact-head PR #1405 CI, fetch failing job logs if any, correct only this branch, rerun exact-head checks, and keep the PR Draft pending independent review. Remove the temporary worktree only after verifying its state is clean and its test evidence is preserved.
+- Canonical checkout `C:\Users\Fedor\Projects\video-channel-manager` was not modified; local tests used a temporary worktree at `C:\Users\Fedor\AppData\Local\Temp\vcm-youtube-state-phase4-20261224`. After preserving test evidence in GitHub and AuditRepo, the temporary worktree and the prior assistant-created clean Phase 3 shallow clone were removed. The canonical checkout's existing branch, HEAD, and untracked files remained unchanged.
+- Next: wait for exact-head PR #1405 CI, fetch failing job logs if any, correct only this branch, rerun exact-head checks, and keep the PR Draft pending independent review.
