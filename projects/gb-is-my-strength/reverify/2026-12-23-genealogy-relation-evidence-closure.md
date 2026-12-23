@@ -204,7 +204,7 @@ These should be handled as explicit data-model decisions:
 
 ## Chronology and alternatives
 
-No independent chronological impossibility was found in the 102 VERIFIED edges during this pass. This does not establish historical biological descent; it establishes what the cited biblical genealogy states. The Terah/Sarah dispute is interpretive, and the Arphaxad/Shelah/Cainan difference is textual-tradition dependent.
+No explicit chronological contradiction appears in the cited passages for the 102 VERIFIED edges. Most of these passages provide relative parentage rather than absolute birth/death dates, so a full independent age-based chronology check is not possible from these references alone. This does not establish historical biological descent; it establishes what the cited biblical genealogy states. The Terah/Sarah dispute is interpretive, and the Arphaxad/Shelah/Cainan difference is textual-tradition dependent.
 
 ## Related GB audit lanes — current state
 
@@ -251,7 +251,7 @@ No independent chronological impossibility was found in the 102 VERIFIED edges d
 
 ### PHOS-008 — Veni redemptor gentium
 
-- Earliest surviving complete witness located: Vatican Reg. lat. 11, second half of the 8th century, eight-stanza text including `Intende, qui regis Israel`.
+- The hymn is strongly attributed to Ambrose in the received patristic and hymnological tradition, but the surviving evidence is transmitted rather than autograph. The Celestine quotation is mediated through Arnobius the Younger; the pseudo-Augustinian sermon is not a secure Augustine witness. Earliest surviving complete witness located: Vatican Reg. lat. 11, second half of the 8th century, eight-stanza text including `Intende, qui regis Israel`.
 - Düsseldorf B-3 (c. 810–829) witnesses the seven-stanza recension beginning `Veni, redemptor gentium`.
 - The seven-stanza recension is not the earliest surviving complete form; it is a received shorter recension. Fontaine 1992 reportedly defends the first stanza, but the critical edition itself was not consulted.
 - The doxology `Sit, Christe, rex piissime` is treated in the dossier as a later appendage, not the eighth stanza of the earliest eight-stanza text. The specific manuscript/date locator for this particular doxology remains unverified.
