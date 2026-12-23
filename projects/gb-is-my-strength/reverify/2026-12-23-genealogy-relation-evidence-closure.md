@@ -439,6 +439,24 @@ Catalogue and manuscript access:
 - [Manuscript study giving c. 820–830 and fol. 269r context](https://www.mirabileweb.it/api/galluzzo/spoglio/6185/00006185_13032024013838.pdf/view)
 - [Hymnology Archive manuscript discussion](https://www.hymnologyarchive.com/veni-redemptor-gentium)
 
+### Stanza-counting trap — the manuscript seven-stanza text is not the modern breviary seven-stanza text
+
+Three distinct forms must not be collapsed:
+
+1. **Eight-stanza Vatican witness:** the Hymnology Archive describes Reg. lat. 11, fol. 233r as containing the opening Psalm prelude `Intende, qui regis Israel` followed by all seven stanzas of `Veni, redemptor gentium`. This is the earliest complete witness located in the current research.
+2. **Seven-stanza Düsseldorf B-3 recension:** the secondary catalogue description identifies fol. 269r as beginning `Veni, redemptor gentium` and containing seven stanzas — the seven hymn stanzas without the `Intende` prelude. It is not the same text as the current Roman Breviary.
+3. **Modern Liturgia Horarum form:** the online 24 December Office text has six body stanzas (Veni; Non ex; Alvus; Procedat; Aequalis; Praesepe) and a seventh doxology `Sit, Christe, rex piissime`. It omits the `Intende` prelude and also omits the `Egressus eius a Patre` stanza. Therefore “seven stanzas” in the modern Breviary is not evidence that the Düsseldorf manuscript's seven-stanza recension has the same contents.
+
+A pre-1992 *Dictionary of Hymnology* entry states that `Intende` is not found in manuscripts earlier than the fourteenth century. That statement is superseded by the later identification of Vatican Reg. lat. 11, fol. 233r, if the manuscript description and dating are correct. It should be cited as an older state of scholarship, not repeated as current fact.
+
+A Lutheran hymnological summary of Fontaine distinguishes eight transmitted stanzas from the seven Ambrosian hymn stanzas and says LSB uses stanzas 2–8. This supports treating `Intende` as a prefatory Psalm quotation rather than automatically as one of Ambrose's seven hymn stanzas; however, Fontaine p. 266 must be read before attributing that position to Fontaine himself.
+
+Primary/secondary comparison links:
+- [Analecta Hymnica transcription showing all eight stanzas](https://catholiclibrary.org/library/view?chunk.id=00000013&docId=%2FMedieval-OR%2FAureliusAmbrosiusEpiscopusMediolanensisLHymnographiLatiniSeriesAlteraAnalectaHymnica.00000152.la.html)
+- [Older 1892 Dictionary of Hymnology statement about Intende](https://wesleyscholar.com/wp-content/uploads/2020/12/Julian-Dictionary-of-Hymnology-Pt-4-1892.pdf#page=234)
+- [Modern Liturgia Horarum text for 24 December](https://www.brewiarz.pl/latin/2412/officium_lectionis.php3)
+- [Lutheran Service Book hymnological summary citing Fontaine pp. 263–301 and distinguishing 7 authorial stanzas / 8 transmitted stanzas](https://s3.amazonaws.com/cph-org-assets/media/pdf/031183.pdf#page=9)
+
 ### Seven vs eight stanzas — current evidence boundary
 
 The current evidence supports two transmitted recensions:
