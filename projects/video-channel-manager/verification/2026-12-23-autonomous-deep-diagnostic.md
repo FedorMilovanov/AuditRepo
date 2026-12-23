@@ -277,7 +277,7 @@ A broader `test_youtube_release_operations.py` run was started but the remote pr
 
 ## 13. Phase 4 — YouTube State integrity, concurrency and crash recovery
 
-Checkpoint anchored to Product PR #1405 HEAD `ec2a9ba770df3db68c65f3d21121cea7f4977e80` (GitHub 2026-12-23 22:02:47Z / 24 Dec 01:02:47 MSK).
+Checkpoint anchored to Product PR #1405 HEAD `0ef246e2eac8adcf6bba9ba04a88e40fc5943e64` (GitHub 2026-12-23 22:02:47Z / 24 Dec 01:02:47 MSK).
 
 ### 13.1 Restored baseline and PR separation
 
@@ -317,7 +317,7 @@ The pre-fix second-process exclusion test passed. The findings above are reprodu
 - `write_json_atomic()` now writes a unique same-directory temp, flushes and fsyncs the file, atomically replaces the journal, fsyncs the parent directory on POSIX, and removes the temp on ordinary error paths.
 - Both journal/evidence and plan/approval JSON readers reject duplicate keys and invalid UTF-8.
 - The lock wrapper preserves the existing `UploadPlanError` contention contract and does not convert an exception raised by the protected operation itself.
-- Added 13 state-integrity tests for lock ownership, process/thread exclusion, crash recovery, legacy/remote lock preservation, strict parsing, atomic write failure and recovery. Added a process-level execution test that crashes after a fake upload-session response but before the result journal write; the durable `may_exist` state blocks a second dispatch.
+- Added 15 state-integrity tests for lock ownership, process/thread exclusion, crash recovery, legacy/remote lock preservation, strict parsing, atomic write failure and recovery. Added a process-level execution test that crashes after a fake upload-session response but before the result journal write; the durable `may_exist` state blocks a second dispatch.
 - Two existing write-lock tests were made platform-aware: Windows cannot unlink the open lock file while its OS guard is held; POSIX replacement remains explicitly tested.
 
 ### 13.5 Concurrency and distribution guarantees
