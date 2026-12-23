@@ -12,3 +12,5 @@ export * from './touch.js';
 export * from './barrier.js';
 export * from './fit-policy.js';
 export * from './a11y.js';
+export * from './listbox.js';
+export * from './focus-return.js';
