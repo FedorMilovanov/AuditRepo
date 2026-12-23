@@ -263,7 +263,7 @@ No independent chronological impossibility was found in the 102 VERIFIED edges d
 ## Audit limitations and controls
 
 - The 106 relation classifications are an independent evidence review only. No `persons.json`, `relations.json`, `textual-assertions.json`, GB MAIN, Research MAIN, Reader, Atlas, YouTube, or production state was changed.
-- No CI was triggered.
+- No CI was manually dispatched or ad hoc test run was launched. GitHub automatically started the normal PR `validate` and `preflight` checks after PR creation; both were in progress at the first status check.
 - No SUNO credits were used.
 - No video was re-uploaded and no YouTube description was edited.
 - The current live YouTube description and live Atlas browser behavior remain unconfirmed.
