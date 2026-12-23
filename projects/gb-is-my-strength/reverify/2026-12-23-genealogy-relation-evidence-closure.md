@@ -220,8 +220,9 @@ No explicit chronological contradiction appears in the cited passages for the 10
 ### Analytics/TLS #2517 and PR #2561
 
 - Issue #2517 remains open.
-- PR #2561 is Draft and behind its base; it gates Metrika behind consent and has static build/audit evidence.
-- Its own description states local Playwright could not run because Chromium was absent and the browser download failed with ECONNRESET.
+- PR #2561 is Draft and behind current MAIN; it gates Metrika behind consent and has static build/audit evidence.
+- Its own description states local Playwright could not run because Chromium was absent and the browser download failed with ECONNRESET; it explicitly makes no browser PASS, provider receipt, deployment, or production claim.
+- The PR's exact-head Shared Files Guard fails while Reader #2525 is open because both touch `sw.js` and `src/lib/asset-version.js`; the branches must not be merged independently without resolving that overlap.
 - No current live WebKit/TLS evidence confirms that the `mdd.yandex.net` failure is resolved. No production claim is made.
 
 ### Reader
