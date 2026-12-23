@@ -76,3 +76,14 @@ Append compact verification/repair wave outcomes here.
 - Live evidence: not required / not claimed. No YouTube API calls, uploads, media reads, publication, production recovery, or provider-side changes.
 - Detailed evidence: [Phase 4 report](../verification/2026-12-23-autonomous-deep-diagnostic.md#13-phase-4--youtube-state-integrity-concurrency-and-crash-recovery).
 - Cleanup: the temporary Phase 4 worktree and the prior assistant-created clean Phase 3 shallow clone were removed after preserving evidence. The canonical checkout's branch, HEAD and untracked files were left unchanged.
+
+## 2026-12-24 — YouTube State integrity Phase 5: atomic lock publication and cleanup isolation
+- Scope: stable-key lock creation crash window, PID-reuse fail-closed behavior, lock/journal temporary-file cleanup isolation, and the existing Telegram dispatch/retry contracts reviewed as follow-on context.
+- Signal class: Product source/runtime reproduction and Windows local regression; hosted CI pending.
+- Exact anchor: Product MAIN `acf85313674413addc714d0d9d3b5bfeedfd529d`; Draft PR #1405 head `bb07e688bae84c6ad2db35e8f8532771e8d4bf63`; separate Draft PR #1404 head `af205871d0dea3b953430401d1e72d1e4d32aa00`.
+- Result: remaining — fixes are proposed but not integrated. PR #1404 exact-head CI is 10/10 PASS; PR #1405 exact-head CI is still in progress.
+- Source-repo evidence: PR #1405 now atomically publishes complete lock metadata from a same-directory temp file, cleans only path-hashed lock/journal temps under the guard, refuses PID-reused/remote/legacy lock reclamation, fsyncs mutable journal replacement and rejects duplicate JSON keys in state/plan/approval readers. Existing Telegram protected claims and pure retry-admission code remain no-replay; no retry writer is activated.
+- Regression witness: local Windows 11 / Python 3.11.9: 39 focused lock/state/plan-CLI tests PASS; broader eight-file YouTube regression suite exits 0; Ruff check/format, compileall and diff check PASS. Full-source local mypy reported seven diagnostics in unchanged `local_media/artifact.py`; exact-head CI remains authoritative.
+- Live evidence: not required / not claimed. No YouTube API calls, uploads, media reads, publication, production recovery or provider-side changes.
+- Detailed evidence: [Phase 5 report](../verification/2026-12-23-autonomous-deep-diagnostic.md#14-phase-5--windows-lock-creation-crash-window-and-cleanup-isolation).
+- Cleanup: temporary Phase 5 worktree was used for local tests; canonical checkout remained unchanged.
