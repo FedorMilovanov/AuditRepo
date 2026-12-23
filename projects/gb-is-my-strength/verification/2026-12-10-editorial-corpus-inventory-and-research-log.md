@@ -74,13 +74,13 @@
 | 62 | `/baptisty-rossii/goneniya-i-sovest/` | Книга «Баптисты России» (Astro) | `src/components/baptisty-rossii/BaptistyRossiiGoneniyaISovestBody.astro` | 51837 | Да | Wave 2 (`1919`) |
 | 63 | `/baptisty-rossii/` | Хаб «Баптисты России» | `src/components/baptisty-rossii/BaptistyRossiiBookLanding.astro` | 23839 | Да | Хаб/навигация/карта |
 | 64 | `/baptisty-rossii/iniciativnaya-gruppa/` | Книга «Баптисты России» (Astro) | `src/components/baptisty-rossii/BaptistyRossiiIniciativnayaGruppaBody.astro` | 45477 | Да | Wave 2 (`BCH-1961-01`, `BCH-1965-01`) |
-| 65 | `/baptisty-rossii/noch-na-kure/` | Книга «Баптисты России» (Astro) | `src/components/baptisty-rossii/BaptistyRossiiNochNaKureBody.astro` | 45143 | Да | Ожидает глубокого редакционного аудита |
-| 66 | `/baptisty-rossii/peterburgskaya-liniya/` | Книга «Баптисты России» (Astro) | `src/components/baptisty-rossii/BaptistyRossiiPeterburgskayaLiniyaBody.astro` | 64225 | Да | Ожидает глубокого редакционного аудита |
+| 65 | `/baptisty-rossii/noch-na-kure/` | Книга «Баптисты России» (Astro) | `src/components/baptisty-rossii/BaptistyRossiiNochNaKureBody.astro` | 45143 | Да | Завершено (E8, 2026-12-10; `BCH-REM-01..BCH-REM-06`, lane PR #2292) |
+| 66 | `/baptisty-rossii/peterburgskaya-liniya/` | Книга «Баптисты России» (Astro) | `src/components/baptisty-rossii/BaptistyRossiiPeterburgskayaLiniyaBody.astro` | 64225 | Да | Завершено (E8, 2026-12-10; `BCH-REM-01..BCH-REM-06`, lane PR #2292) |
 | 67 | `/baptisty-rossii/podpolnaya-pechat/` | Книга «Баптисты России» (Astro) | `src/components/baptisty-rossii/BaptistyRossiiPodpolnayaPechatBody.astro` | 46943 | Да | Wave 3 (`1974` Христианин) |
 | 68 | `/baptisty-rossii/sovetskaya-noch/` | Книга «Баптисты России» (Astro) | `src/components/baptisty-rossii/BaptistyRossiiSovetskayaNochBody.astro` | 50049 | Да | Wave 3 (`1923–1937`) |
 | 69 | `/baptisty-rossii/spravochnik/` | Книга «Баптисты России» (Astro) | `src/components/baptisty-rossii/BaptistyRossiiSpravochnikBody.astro` | 54023 | Да | Wave 2/5/E5/E7 (1971 репродукция, PR #2292) |
 | 70 | `/baptisty-rossii/vsehib-1944/` | Книга «Баптисты России» (Astro) | `src/components/baptisty-rossii/BaptistyRossiiVsehib1944Body.astro` | 37549 | Да | Wave 2/3 (`BCH-1944-01`, `BCH-1945-01`) |
-| 71 | `/baptisty-rossii/yuzhnaya-shtunda/` | Книга «Баптисты России» (Astro) | `src/components/baptisty-rossii/BaptistyRossiiYuzhnayaShtundaBody.astro` | 49901 | Да | Ожидает глубокого редакционного аудита |
+| 71 | `/baptisty-rossii/yuzhnaya-shtunda/` | Книга «Баптисты России» (Astro) | `src/components/baptisty-rossii/BaptistyRossiiYuzhnayaShtundaBody.astro` | 49901 | Да | Завершено (E8, 2026-12-10; `BCH-REM-01..BCH-REM-06`, lane PR #2292) |
 | 72 | `/bible-history-archaeology/` | Сервисный / Раздел | `src/pages/bible-history-archaeology/index.astro` | 132 | Нет | Хаб/навигация/карта |
 | 73 | `/biografii/` | Сервисный / Раздел | `src/pages/biografii/index.astro` | 7386 | Нет | Хаб/навигация/карта |
 | 74 | `/hard-texts/angely-pod-mrakom-iuda-6-7-2-petra-2/` | Серия «Трудные тексты» (MDX) | `src/content/articles/angely-pod-mrakom-iuda-6-7-2-petra-2.mdx` | 30713 | Нет | Wave 4/5/E5 (12-article calibration, Коротко) |
@@ -94,9 +94,9 @@
 | 82 | `/hard-texts/otstuplenie-ot-very-iuda-evreyam-6/` | Серия «Трудные тексты» (MDX) | `src/content/articles/otstuplenie-ot-very-iuda-evreyam-6.mdx` | 79733 | Да | E5 (калибровка) |
 | 83 | `/` | Сервисный / Раздел | `src/pages/index.astro` | 4953 | Нет | Хаб/навигация/карта |
 | 84 | `/izbrannoe/` | Сервисный / Раздел | `src/pages/izbrannoe/index.astro` | 16364 | Нет | Хаб/навигация/карта |
-| 85 | `/journal/dossiers/g3/history/` | Журнал / Досье | `src/components/journal/G3HistoryArticle.astro` | 11058 | Да | Ожидает глубокого редакционного аудита |
+| 85 | `/journal/dossiers/g3/history/` | Журнал / Досье | `src/components/journal/G3HistoryArticle.astro` | 11058 | Да | Завершено (E8, 2026-12-10; `JRN-01..JRN-04`) |
 | 86 | `/journal/dossiers/g3/` | Журнал / Досье | `src/components/journal/G3Dossier.astro` | 49165 | Да | BIBLE_CORPUS_AND_G3_CLAIM_RECHECK + MASTER |
-| 87 | `/journal/` | Журнал / Досье | `src/components/journal/JournalLanding.astro` | 6557 | Да | Ожидает глубокого редакционного аудита |
+| 87 | `/journal/` | Журнал / Досье | `src/components/journal/JournalLanding.astro` | 6557 | Да | Завершено (E8, 2026-12-10; `JRN-01..JRN-04`) |
 | 88 | `/karty/avraam/` | Карты / Атлас | `src/pages/karty/avraam/index.astro` | 575 | Нет | Хаб/навигация/карта |
 | 89 | `/karty/early-church/` | Карты / Атлас | `src/pages/karty/early-church/index.astro` | 123 | Нет | Хаб/навигация/карта |
 | 90 | `/karty/` | Карты / Атлас | `src/pages/karty/index.astro` | 960 | Нет | Хаб/навигация/карта |
@@ -108,8 +108,8 @@
 | 96 | `/karty/shoftim/` | Карты / Атлас | `src/pages/karty/shoftim/index.astro` | 118 | Нет | Хаб/навигация/карта |
 | 97 | `/karty/shvatim/` | Карты / Атлас | `src/pages/karty/shvatim/index.astro` | 118 | Нет | Хаб/навигация/карта |
 | 98 | `/karty/yeshua/` | Карты / Атлас | `src/pages/karty/yeshua/index.astro` | 117 | Нет | Хаб/навигация/карта |
-| 99 | `/konfessii/` | Конфессии / Интерактив | `src/components/konfessii/KonfessiiMain.astro` | 1275 | Нет | Ожидает глубокого редакционного аудита |
-| 100 | `/konfessii/russkij-baptizm/` | Конфессии / Интерактив | `src/components/konfessii/russkij-baptizm/Baptizm3DBody.astro` | 6818 | Нет | Ожидает глубокого редакционного аудита |
+| 99 | `/konfessii/` | Конфессии / Интерактив | `src/components/konfessii/KonfessiiMain.astro` | 1275 | Нет | Завершено (E8, 2026-12-10; `KON-01..KON-04`) |
+| 100 | `/konfessii/russkij-baptizm/` | Конфессии / Интерактив | `src/components/konfessii/russkij-baptizm/Baptizm3DBody.astro` | 6818 | Нет | Завершено (E8, 2026-12-10; `KON-01..KON-04`) |
 | 101 | `/map/` | Карты / Атлас | `src/pages/map/index.astro` | 1591 | Нет | Хаб/навигация/карта |
 | 102 | `/nagornaya/chast-1/` | Серия «Нагорная проповедь» (Astro) | `src/components/nagornaya/chast-1/` | 89109 | Да | Завершено (E8, 2026-12-10; `NAG-01..NAG-09`) |
 | 103 | `/nagornaya/chast-2/` | Серия «Нагорная проповедь» (Astro) | `src/components/nagornaya/chast-2/` | 61630 | Нет | Завершено (E8, 2026-12-10; `NAG-01..NAG-09`) |
@@ -905,6 +905,72 @@
 
 1. Когда в `vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya.mdx:46` будет исправлено `которых → в которые`, синхронизирован `partToc` (включая 4 устаревших якоря Части II и `#istochniki`) и унифицированы ссылки 1689 LBCF / Сперджена?
 2. Стоит ли сократить или вынести из читательского подвала `#sources` в Частях III, A и C многопунктные списки `Контроль формулировок` и пересчитать `readingTime` по единой скорости чтения?
+
+---
+
+## 18. Исследование №16: Оставшиеся главы книги «Баптисты России» (`noch-na-kure`, `yuzhnaya-shtunda`, `peterburgskaya-liniya`, 2026-12-10)
+
+> **Граница владения (lane boundary):** активный открытый Product **PR #2292** уже затрагивает `BaptistyRossii*Body.astro` на историческом якоре E7; все находки ниже зафиксированы строго READ-ONLY для передачи каноническому владельцу.
+
+### 18.1. Проверенные файлы и метрики (commit `5427d47bc345c7d4cdccd7a6f28f16ceceed89ef`)
+
+- **Маршруты и файлы:** `/baptisty-rossii/noch-na-kure/` (`BaptistyRossiiNochNaKureBody.astro`, `2 681` слово, `18` мин, `0` внутр. / `0` внеш. ссылок), `/baptisty-rossii/yuzhnaya-shtunda/` (`BaptistyRossiiYuzhnayaShtundaBody.astro`, `3 030` слов, `20` мин, `0` внутр. / `7` внеш. ссылок), `/baptisty-rossii/peterburgskaya-liniya/` (`BaptistyRossiiPeterburgskayaLiniyaBody.astro`, `3 654` слова, `21` мин, `0` внутр. / `3` внеш. ссылок), их `*PageHead.astro` и `baptistFlatSeriesConfig.ts` / `baptistSeriesConfig.ts`. Совместно с ранее проверенными 6 главами и хабом закрыт весь 10-маршрутный корпус «Баптистов России».
+- **Верификация источников и активов:** подтверждены архивная запись Бирмингемского фонда `Pashkov Papers` (`GB 150 VP` / `XVP`, `3 017` единиц, `1877–1909`, переписка `1874–1901`), письмо В. А. Пашкова И. Янышеву от `9 апреля 1880 г.` (*Церковный вестник* № 19 от 10.05.1880), публикация Дж. Х. Рашбрука *Vasili Pavlov: A Russian Baptist Pioneer* (*Baptist Quarterly* 6/8, окт. 1933, с. 361–367), все `.webp` и `.svg` в `public/images/baptisty-rossii/` (`0` отсутствующих файлов), а также корректное различение уровней свидетельств (письмо Воронина 1889 г. и письмо Кальвейта 1869 г., полемика Дородницына и Рождественского, два этапа союзов Проханова 1908–1911).
+
+### 18.2. Существенные и редакционные проблемы (`BCH-REM-01..BCH-REM-06`)
+
+| № | Локация (`5427d47b`) | Класс проблемы | Суть и доказательство |
+|---|---|---|---|
+| **BCH-REM-01** | `BaptistyRossiiPeterburgskayaLiniyaBody.astro:34`; `BaptistyRossiiNochNaKureBody.astro:135` | Ложные имена основоположников (Николай Воронин, А. М. Деляков) | **(а)** В `PeterburgskayaLiniyaBody.astro:34` основоположник назван **`Николая Воронина`** вместо **Никиты Исаевича Воронина**. **(б)** В `NochNaKureBody.astro:135` (`#sources`) фигурирует **`А. М. Деляков`** (контаминация с адресатом `А. М. Мазаеву` в `L133`), тогда как в тексте главы (`L15, L48, L50`) и истории — **Яков Делякович Деляков** (`Я. Д. Деляков`). |
+| **BCH-REM-02** | `NochNaKureBody.astro:50, 135, 138`; `YuzhnayaShtundaBody.astro:65`; `PeterburgskayaLiniyaBody.astro:137, 162, 173, 181, 189, 268, 275, 279, 280` | Утечка внутреннего исследовательского бэклога в прозу и `#sources` | В читательском тексте напечатаны служебные самопометки пайплайна: *«Пока не установлена точная страница первоисточника…»*, *«для прямого цитирования необходимо установить точную страницу издания»* (при том что PDF Рашбрука 1933 открыто лежит на `biblicalstudies.org.uk`), *«Сами архивные рапорты пока сверяются через вторичную публикацию…»*, *«Для будущих волн книги это один из главных исследовательских резервов»*, *«Исследовательский корпус проекта рассматривает…»*, *«при наличии более сильного первичного маршрута»*. |
+| **BCH-REM-03** | `baptistFlatSeriesConfig.ts` (`partToc`) и `gbs2-timeline` во всех 3 телах | Неполный `partToc` и несогласованность `ВСЕХиБ`/`ВСЕХБ` | `partToc` охватывает лишь `6/12` `<h2>` в `noch-na-kure`, `5/9` `<h2>` в `yuzhnaya-shtunda` и `10/14` `<h2>` в `peterburgskaya-liniya` (пропуская `#Источники` и переформулируя до `8` заголовков). В нижнем таймлайне `gbs2-timeline` всех 3 глав стоит `ВСЕХиБ`, тогда как в прозе `yuzhnaya-shtunda:57, 65, 112` и `peterburgskaya-liniya:153` — `ВСЕХБ` (без оговорки о смене названия 1944–1946 гг.). |
+| **BCH-REM-04** | `BaptistyRossiiNochNaKureBody.astro:140, 112` | Орфография и буква `ё` | В `author-card` (`L140`) пропущена беглая `о` в предлоге: `Не превращать одну ночь в всю историю` (должно быть **`во всю историю`**); в `L112` `учебе` напечатано без `ё` при последовательном `ё` по всей главе. |
+| **BCH-REM-05** | `NochNaKureBody.astro` (`#sources`); все 3 главы (тело) | Отсутствие ссылок в `#sources` Части I и `0` внутренних ссылок в теле | В `#sources` `NochNaKureBody.astro` **`0` внешних ссылок** (не приведены ни *The Missionary Magazine* янв. 1870 на `archive.org`, который дан в `YuzhnayaShtunda`, ни открытый PDF Рашбрука). Во всех 3 главах **`0` внутренних ссылок** в теле, даже при явных отсылках к соседним частям (`PeterburgskayaLiniya:168`). |
+| **BCH-REM-06** | `NochNaKurePageHead`, `YuzhnayaShtundaPageHead`, `PeterburgskayaLiniyaPageHead` | Копипаст `SITE_CONFIG.page` и отсутствие `wordCount` | Во всех 3 `PageHead.astro` указана общая заглушка серии `{ id: 'russian-baptism', title: 'Баптисты России' }` вместо данных конкретной главы и отсутствует `wordCount` в `Article` JSON-LD. |
+
+---
+
+## 19. Исследование №17: Журнал и история G3 Ministries (`/journal/`, `/journal/dossiers/g3/history/`, 2026-12-10)
+
+### 19.1. Проверенные файлы и метрики (commit `5427d47bc345c7d4cdccd7a6f28f16ceceed89ef`)
+
+- **Файлы:** `JournalLanding.astro`, `JournalDocumentHead.astro`, `journalProductMetadata.ts`, `G3HistoryArticle.astro`, `G3HistoryFeature.astro`, `G3SpeakerMatrix.astro`, `G3HistoricalPanorama.astro`, `g3HistoryMetadata.ts`, `g3HistorySources.ts`, `adopted-visual-inputs.ts`.
+- **Положительная оценка:** строгая доказательная дисциплина (`33` нумерованных источника в `G3_HISTORY_SOURCES`, `0` битых якорей `cite()`/`returnHref`/`contents`, подтверждённые ссылки на `gnli.com`, `equip.sbts.edu`, `founders.org`, `challies.com`, `desiringgod.org`, `sharperiron.org`, `316publishing.com`, `aomin.org`, `socialjusticestatement.com`), честное различение каталогов/анонсов от стенограмм и чёткое отделение истории 2011–2024 гг. от досье кризиса 2025–2026 гг.
+
+### 19.2. Выявленные дефекты (`JRN-01..JRN-04`)
+
+| № | Локация (`5427d47b`) | Класс проблемы | Суть и доказательство |
+|---|---|---|---|
+| **JRN-01** | `G3HistoryArticle.astro:38`; `JournalLanding.astro:30` | Ошибка согласования числительного в живом UI (`33 источников`) | В боковой панели `G3HistoryArticle.astro:38` шаблон `{sources.length} источников` при `sources.length === 33` выводит грамматическую ошибку **`33 источников`** (должно быть **`33 источника`**). На `/journal/` (`JournalLanding.astro:30`) строка `${G3_SOURCE_BIBLIOGRAPHY.length} источник внутри` случайно совпадает с `21`, но не имеет функции склонения. |
+| **JRN-02** | `G3HistoryFeature.astro:209` | Нестандартное написание имени пророка | В рассказе Джеффа Кроттса использована форма `обращался к Исайе 52–53` вместо принятого на сайте синодального написания **`Исаие`** / **`Исаии`**. |
+| **JRN-03** | `JournalDocumentHead.astro:59` | Избыточный префикс в `<meta name="readingTime">` | Мета-тег выводит `content="readingTime: 16"`, дублируя имя свойства внутри значения (править с оглядкой на `dist-*` контракты). |
+| **JRN-04** | `JournalDocumentHead.astro`; `G3HistoryArticle.astro` | Отсутствие `wordCount` в `Article` JSON-LD | Для `kind === 'Article'` в JSON-LD отсутствует `wordCount` (`~2 126` слов в `G3HistoryArticle` + `G3HistoryFeature`), а `16` мин соответствуют ~`133` сл/мин с учётом матрицы и 33 библиографических карточек. |
+
+---
+
+## 20. Исследование №18: Раздел «Конфессии и Деноминации» и 3D-карта (`/konfessii/`, `/konfessii/russkij-baptizm/`, 2026-12-10)
+
+### 20.1. Проверенные файлы и метрики (commit `5427d47bc345c7d4cdccd7a6f28f16ceceed89ef`)
+
+- **Файлы:** `KonfessiiMain.astro`, `KonfessiiPageHead.astro`, `KonfessiiPageChrome.astro`, `KonfessiiRusskijBaptizmCard.astro`, `KonfessiiPentecostalCard.astro`, `KonfessiiOverviewCard.astro`, `Baptizm3DBody.astro`, `Baptizm3DPageHead.astro`, `Baptizm3DStaticProjection.astro`, корневые `images/og-konfessii*.webp`, `konfessii/russkij-baptizm/_app/index.html` и исходник 3D-приложения `_build-tools/konfessii-baptizm/reconciled-app/src/`.
+- **Положительная оценка:** корректный единый источник текста `Baptizm3DStaticProjection.astro` для `noscript`, `.baptizm-print-projection` и `#nowebgl-fallback`, наличие всех OG-обложек и собранного 3D-приложения, а также сбалансированные ключи в `quizData.ts` (`25` вопросов: `0:6`, `1:14`, `2:5`).
+
+### 20.2. Выявленные дефекты (`KON-01..KON-04`)
+
+| № | Локация (`5427d47b`) | Класс проблемы | Суть и доказательство |
+|---|---|---|---|
+| **KON-01** | `reconciled-app/src/data/history/unresolved.ts:4` vs `BaptistyRossiiPeterburgskayaLiniyaBody.astro:161`; `Baptizm3DStaticProjection.astro:31` | Межраздельное противоречие объёма `Pashkov Papers` и англицизм `research-досье` | В `unresolved.ts:4` (рендерится в `UnresolvedQuestions.tsx`) указана завышенная оценка архива Пашкова **`7–10 тыс. документов`**, тогда как проверенный по каталогу Cadbury Research Library выпуск `PeterburgskayaLiniyaBody.astro:161` фиксирует **`3017 единиц`**. В `Baptizm3DStaticProjection.astro:31` присутствует англицизм **`78 research-досье`**. |
+| **KON-02** | `reconciled-app/src/data/organizations.ts:20–24`; `unresolved.ts:1–7`; `origins.ts:28` | Служебные заметки и опечатка `Питтская` внутри 3D-приложения | В публичных карточках `organizations.ts` и `unresolved.ts` присутствуют рабочие заметки сверки (`требует датированной статистики`, `требует актуальной сверки`, `нужна постраничная сверка`, `требует постраничной проверки`), а в `origins.ts:28` — искажённое **`Питтская/Пашковская`** (вероятно, машинная калька с *Pietist* / *Пиетистская*). |
+| **KON-03** | `Baptizm3DStaticProjection.astro:22, 28` | Упрощённые формулировки вопреки оговоркам серии «Баптисты России» | Утверждения `Первое крещение русского баптиста по вере` (`L22`) и `1909 — Всероссийский союз евангельских христиан (ВСЕХ)` (`L28`) сглаживают осторожные уточнения из `NochNaKureBody.astro:74–82` и `PeterburgskayaLiniyaBody.astro:198–206` (устав Русского евангельского союза `1908` vs ВСЕХ `1909–1911`). |
+| **KON-04** | `Baptizm3DStaticProjection.astro:31`; `KonfessiiMain.astro:25–27`; `KonfessiiPentecostalCard.astro`; `KonfessiiOverviewCard.astro` | Сырой слаг в ссылке проекции и 2 карточки-заглушки «В разработке» | В `Baptizm3DStaticProjection.astro:31` текст ссылки показывает сырой слаг `baptisty-rossii`; на `/konfessii/` `2` из `3` карточек остаются заглушками «В РАЗРАБОТКЕ», а нижняя ссылка `<nav aria-label="Библейские инструменты"><a href="/app/">Приложение</a></nav>` не связана тематически с конфессиями. |
+
+---
+
+## 21. Итоговая сводка покрытия корпуса (`2026-12-10`)
+
+- **Проверено 115 / 115 статических `.astro` маршрутов (`100%` инвентаризации):** `0` маршрутов в статусе «Ожидает глубокого редакционного аудита».
+- Все находки зафиксированы строго READ-ONLY с привязкой к якорю `5427d47bc345c7d4cdccd7a6f28f16ceceed89ef` и соблюдением действующих lane boundaries (`PR #2292` для `BaptistyRossii*Body.astro`).
+
 
 
 
