@@ -68,6 +68,49 @@
   стабильны PASS; остаток CE-R1 стабилен (имена 10.01px, zoomBtns=[] на 1024).
 - Исправлен фильтр цитат в ce-verify.cjs (Числ/Руф/1Цар проходили как «имена»).
 
+## Волна 29 (2026-12-23) — независимая проверка утверждений #798 на голове #2536 `ce89328e`
+
+**Пакет:** `2026-12-23-r27`. issue #798 «audit(gb): close evidence review of 106 genealogy relations»
+(ОТКРЫТ, чужая read-only работа) содержит Atlas-утверждения в моей полосе — проверены все
+независимо (WebKit 2388/27.2 + Chromium 153 через @sparticuz/chromium@153 + debian12-libs,
+strangler:production-like dist; головы `ce89328e5` и MAIN-снапшот `782b3734`):
+
+1. **«Noah is missing» (initial L0 story anchor) — НЕ ВОСПРОИЗВОДИТСЯ НИГДЕ.** Матрица 2 SHA ×
+   2 движка × 4 вьюпорта (1920/1280/1440/390): ВСЕ 5 story anchors (вкл. Ноя) видимы в initial
+   L0, visibleCount=154 везде; их СОБСТВЕННЫЙ контракт в Chromium 153 — полный PASS на обоих SHA
+   (initial=5, «Initial L0 must show every story anchor» проходит); точное воспроизведение их
+   клик-сценария (click `[data-id="noah"]`→level=2→visibleIds) — noahVisible=true на 1440×1000 и
+   390×844 в обоих движках на обоих SHA. Их «static calculation» (zoom 0.26, боксы 169.23px,
+   центры 122px) не соответствует измерениям (scale 0.029–0.048, боксы 5–8×3–5px, Δцентров 77px);
+   `boxesOverlap` — логика D3-проекции `semanticGraph.ts:59`, НЕ ReactFlow-рендерера.
+2. **«L2 browser-history probe not run in WebKit» — ПРОБЕЛ ЗАКРЫТ:** ce-history.cjs на `ce89328e5`
+   (WebKit 27.2): person-open L2 не меняет historyLength (3) и URL; Back из L2 → L0 (L1
+   перескочен); Back → about:blank; Forward → L0 (камера 529,89,k0.656 исходная); Esc → l1 с
+   фокусом на g[abram]. Их Chromium-вывод подтверждён в WebKit с точными числами.
+3. **«WebKit passed the L0/L1/L2 and app-Back spatial contract» — ПОДТВЕРЖДЕНО** (их контракт в
+   WebKit: `spatial-atlas vertical slice: PASS` на обоих SHA). Их genealogy-spatial-contract.mjs —
+   Node-контракт без браузера; браузерный — фаза в browser-contract.
+4. **«negative witness: selector absent from current HEAD, mutation no-op» — НЕ ПОДТВЕРЖДАЕТСЯ:**
+   селектор `.genealogy-app .genealogy-person-relation` ПРИСУТСТВУЕТ в HEAD (DetailPanel.tsx:304,
+   GenealogyTree.css:308); в Chromium их negative witness РАБОТАЕТ («mutation rejected») на обоих
+   SHA; в WebKit он падает «for the wrong reason» из-за ПРЕДШЕСТВУЮЩЕГО падения (см. п.5).
+5. **НОВАЯ НАХОДКА (P1): `ce89328e` вносит WebKit-специфичную гонку (race):** их контракт в
+   WebKit 390×844 на `ce89328e5` падает 4/4 — Split View «Две родословные Христа» не открывается
+   после Escape→themeToggle→dark→Enter (assertSplitLifecycle:589); на `efd98e64d` — PASS 2/2;
+   в Chromium 153 — PASS 2/2 без задержки. Доказательство гонки: добавление `waitForTimeout(200)`
+   перед Enter даёт 2/2 ПОЛНЫЙ PASS (включая mutation rejected). Механизм: их «wave-1 UI &
+   responsive polish» добавил ResizeObserver workspaceHeight → перерендер при смене темы в WebKit
+   съедает немедленный Enter. Пользовательский эффект: быстрое Enter после смены темы может не
+   открыть Split View в WebKit.
+6. **Их CI на `ce89328e5` КРАСНЫЙ** (production-like-contract FAILURE = «reports/source-authority
+   not found / source-authority-publication.log / exit code 2» + witness/capture/metadata-ssot-
+   closure FAILURE) — НЕ из-за Noah; их «wave-1 UI polish» сломал их собственный CI.
+
+**Инструменты:** ce-noah.cjs, ce-noah-l2.cjs, ce-noah-l2-chromium.cjs, ce-noah-zoom.cjs,
+ce-splitview2.cjs (+ их контракт-логи) в r27. **Продукту:** ответ в #798 (открытый) + копия в
+#739 (закрыт владельцем 15:29Z, но читаем). **Следующий шаг:** дождаться их реакции в #798;
+повторить их контракт после их фикса гонки; CE-ROMAN и CE-H прогнать на следующей голове.
+
 ## Волна 28 (2026-12-23) — проверка фиксов #2536 `efd98e64` («после» волн 25–26)
 
 **Пакет:** `2026-12-23-r26`. TACTILE запушил 6 genealogy-коммитов (keyboard a11y, adaptive L1
@@ -133,6 +176,6 @@ grid-изоляция / initial-letter-буквица.
   ce-split.cjs (r24).
 
 ## Следующий конкретный шаг
-- Ответ TACTILE (3 нарушения history sync + stack-наблюдение); следить за их фиксом
-  popstate; P3: WebKit-прогон CE-H на каждой новой голове; listbox/focus-return
-  расширение по мере новых замечаний.
+- Волна 29: ответ в #798 (опровержение Noah-missing и stale-fixture + новая гонка WebKit в
+  `ce89328e`) и копия в #739; после их фикса — повторить их контракт в WebKit; CE-ROMAN/CE-H на
+  следующей голове #2536.
