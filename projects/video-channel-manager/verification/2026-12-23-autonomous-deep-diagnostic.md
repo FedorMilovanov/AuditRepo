@@ -103,3 +103,97 @@ The examined VK, Instagram, Shorts, Milovi Telegram and Svodka publisher workflo
 This checkpoint does **not** certify YouTube, VK, Instagram, every quote lane, public presentation/readback, or all provider adapters. Continue with the existing MASTER rows for outcome reconciliation, V6/V9 quote admission, executor/CI coupling and editorial acceptance. Keep `VCM-SCHEDULE-DELIVERY` active until Charnock V4 configuration is verified and the next due slot has a valid outcome. Reconcile this evidence against current MAIN again before any Product change.
 
 **Audit side effects:** GitHub/API reads and PowerShell read-only inspection only. No Product CI was started by this audit; no provider calls, sends, replays, settings changes, Task Scheduler changes or Product writes were performed.
+
+## 11. Phase 2 — revalidation at 2026-12-23 23:34 MSK
+
+This section supersedes earlier snapshots where newer source evidence exists. All Product reads remained read-only.
+
+### 11.1 Current Product MAIN and PR/Issue status
+
+- Product MAIN is now `acf85313674413addc714d0d9d3b5bfeedfd529d`, merged from PR #1403 at 20:17:46 UTC. The merge is documentation-only; the previous code-bearing MAIN remains the parent.
+- PR [#1403](https://github.com/FedorMilovanov/video-channel-manager/pull/1403) is **MERGED**. Its final head was `a7d4b5f3f259fabd0f8901e1b37b6aa13c00bf40`; exact-head CI completed **7/7 SUCCESS** (Python 3.11/3.12/3.13, PowerShell Windows 5.1/7, PowerShell Linux 7, early lint/scope). Current `docs/operations/current-state.md` is exactly **180 logical lines** under `splitlines()`; the trailing newline is not an extra content line. The contract test is therefore satisfied on current MAIN.
+- PR [#1401](https://github.com/FedorMilovanov/video-channel-manager/pull/1401) is merged as `73492c6c4d2ec0d08d99696723218191fd533613`; PR [#1402](https://github.com/FedorMilovanov/video-channel-manager/pull/1402) is merged as `66f2d286bb7972cbc3ab9edae3abcb266d0df096`. Both are ancestors of current MAIN.
+- Issue [#997](https://github.com/FedorMilovanov/video-channel-manager/issues/997) remains open; latest owner evidence is 22 Dec. Issue [#1308](https://github.com/FedorMilovanov/video-channel-manager/issues/1308) remains open; no fresh-intent 429 executor has been approved.
+- AuditRepo PR [#797](https://github.com/FedorMilovanov/AuditRepo/pull/797) remains **open Draft**, mergeable, five changed files, no comments and no submitted reviews. Its `validate` and `preflight` checks passed on head `d20fd00870134343c91cd0b62f570e3e8338d8f8`. It has not been merged.
+- Related Product PRs remain open and are based on old commits: #1397 (`7fa44bae`, base `5800fa0c`), #1396 (`be71e316`, base `c042d41a`), #1394 (`a548f104`, base `c042d41a`), and #1391 (`96a19d57`, base `c042d41a`). Reconcile/rebase and rerun exact-head checks against current MAIN before treating any as merge-ready. #1397 is only the V9 single-attempt primitive; V9 selector, initializer and activation are still absent.
+
+### 11.2 Charnock V4 — exact configuration root cause
+
+The three-gate contract is unchanged. Current source workflow maps:
+- `ENABLED` from repository variable `LORDCHRIST_CHARNOCK_RECOVERY_V4_ENABLED`;
+- `APPROVED_MANIFEST_SHA256` from `LORDCHRIST_CHARNOCK_RECOVERY_MANIFEST_SHA256`;
+- `APPROVED_CALENDAR_V4_SHA256` from `LORDCHRIST_CHARNOCK_RECOVERY_V4_SHA256`.
+
+A read-only owner-authenticated Windows GitHub CLI inventory of repository Actions variables returned 12 names. It showed:
+- legacy `LORDCHRIST_CHARNOCK_RECOVERY_ENABLED` exists (old V3 name; it is **not** the V4 gate);
+- `LORDCHRIST_CHARNOCK_RECOVERY_MANIFEST_SHA256` exists;
+- direct GET for `LORDCHRIST_CHARNOCK_RECOVERY_V4_ENABLED` returned **404 Not Found**;
+- direct GET for `LORDCHRIST_CHARNOCK_RECOVERY_V4_SHA256` returned **404 Not Found**.
+
+The 22 Dec owner handoff and source tests bind the expected exact digests:
+- legacy manifest: `13f3716d5dffc32291ac3c9ee12f82591389bcb5154e7ecf0a534741c6b960fd`;
+- six-slot V4 calendar: `812b0510b1ef67fbe914a9062bde00374923aa5cc5c3a3a101d87fe67cf79189`.
+
+The scheduled run [51373329233](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51373329233) logged the manifest approval value as the exact expected digest, while `ENABLED` and `APPROVED_CALENDAR_V4_SHA256` were blank. Its job was a successful **readback/no-due no-op**; it did not enter the send branch. The earlier in-window attempt [51028829480](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51028829480) failed at the V4 selector before the send/archive steps. Thus the current root cause is now narrowed to the two missing V4-specific repository variables; the common manifest digest variable is present. The old V3 enable flag does not satisfy the V4 name.
+
+**Why the workflow fails closed:** `load_recovery_calendar_v4(..., require_approved=True)` requires all three gates to match. The owner-only manual fallback passes through the same gate; it is not a bypass. Workflow code does not consume a Secret with the same name: it reads the GitHub `vars` context. If approval is granted, the owner/operator must add the two V4-specific **Repository Variables** (not Secrets) with the exact values above. This audit did not set, edit or remove variables.
+
+Protected Charnock ledger blob `6939e93f5cd905feee70f7f38014180056e5158f` still has the original #11 receipt (message 1601) and original #12 receipt (message 1602), but neither entry has a `scheduled_reissue` receipt. #11 was not reissued; #12 remains the next owner-selected V4 slot on **25 Dec**. The successful 23 Dec no-op is not evidence of a reissue.
+
+Windows adds a separate stale-helper finding: `Lordchrist-Charnock-Reissue-09` is still Enabled/Ready but has no NextRun; its one-shot trigger started 20 Nov, last ran 20 Nov 13:35 MSK, and its repeat duration ended after 1h35m. Its script pins old workflow blob `3cd700040228cd6b6ba2227ad22cd87e7d7e9c32`, while current workflow blob is `abeab044c8d6e95eede1c4df852a8e3672e779ed`; its date map ends at 1 Dec and does not include 25 Dec. Tasks 10/11/12 are Disabled, with no NextRun. The old helper is not a valid V4 fallback and must not be re-enabled or used. No task was changed.
+
+### 11.3 Subsequent scheduled checkpoints
+
+Current local time at the end of this read-only check was **23 Dec 23:34 MSK**. The next two checkpoints are future-dated; no manual dispatch was made.
+
+| Lane | Current protected state | Latest scheduled evidence | Next due slot |
+|---|---|---|---|
+| Quote V8 | 5/6 `published/verified`, 1 `pending/impossible`; next item A23 | Run [51415723667](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51415723667): admission success, writer skipped; no send | A23 / `lordchrist-christmas-a23`, **24 Dec 10:00–11:00 MSK** |
+| QUIZ S05 v2 | 1 `published/verified` (#1666), 1 `skipped/impossible`, 8 pending; state branch `0f560437e11b62f0c95be7c85eb044080eac9ff3`, ledger blob `af288494f021e103d01de23259d98ea4607a3a64` | Run [51428346968](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51428346968): `publication_not_due`, `requires_writer=false`, shared writer lock not acquired | `lordchrist-quiz-s05-hosea11-exodus-typology`, **24 Dec 15:00–21:00 MSK** |
+| Charnock V4 | Original #11/#12 receipts only; no `scheduled_reissue` receipts | Run [51373329233](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51373329233): no replacement due that day; no provider effect | #12, **25 Dec**, blocked until the two V4 Repository Variables exist with exact values |
+
+V8 A23 comes from the current planning inventory `a01-a65-schedule-plan-20261221.json`; its `provider_writes_authorized=false` is planning-only, while the separate V8 activation/review and protected ledger govern the existing active release. The prior #1669 send remains exactly once with its matching protected claim/dispatch/outcome. No A23 attempt or QUIZ #3 send is recorded yet.
+
+### 11.4 Publisher-adapter inventory
+
+| Platform/lane | Writer and trigger | State / outcome evidence | Current reliability boundary |
+|---|---|---|---|
+| LordChrist Telegram — QUIZ S05, Quote V8, Charnock V4 | Three cron-driven GitHub Actions workflows; owner-only manual fallback exists for Charnock | Shared `state/lordchrist-telegram`, per-release ledgers, claim/dispatch/outcome receipts; shared concurrency group | The three scheduled lanes are active, but Charnock is blocked by V4 variables. Generic poster, Telegraph poster and outcome reconciliation workflows are manual-only. |
+| LordChrist Shorts → Telegram | Separate eight-item, two-wave publisher is `workflow_dispatch` only; no cron | Protected V1/V2 ledgers each contain four pending entries (8 total); state is shared with LordChrist | This is not YouTube upload automation. Separate new 282-item Shorts discovery still has 0 proven / 282 candidate-unconfirmed and `release_authorized=false` (Issue #810). |
+| Milovi Cake Telegram | Existing publisher is `workflow_dispatch` only; no cron | `state/milovi-cake-telegram@8a5bea9f44b69a44feae05f4b037fb381a2a941a`; feed index blob `92418dd28d97ad4870802da28862a4f8a1147c52`: 23 entries, 3 verified (#27/#28/#30), 20 pending | The 15-item 23 Dec–6 Jan calendar is provider-inert: release/execution/provider mutation flags false and historical duplicates not reconciled. The first slot is not send-authorized. |
+| Svodka Telegram | Canary, legacy recovery, and outcome reconciliation are `workflow_dispatch` only; no cron | `state/svodka-telegram@b7c060099036c2faf061209178c03d5b46c2edcf`; legacy ledger 14/14 skipped; rich production ledger has 2 `may_exist` outcomes and 12 pending; separate successor V2/V4 ledgers have verified outcomes | Ambiguous legacy rich sends must not be replayed. V4 verified message #29 is a distinct release; manual archived-outcome reconciliation is available. |
+| VK (Lord God / Milovi / Legendary Poet) | Prepare/apply and exact canary workflows are manual-only; no cron | Two-phase VK wave handoff artifact; apply journal, per-operation receipts and provider flood-state are uploaded as run artifacts. Separate Issue #323 promotion journal is exact source/field-bound. | Issue #662 remains open: VK API code 9 persists. No fresh provider probe or write is authorized; unknown operations require Wave reconcile, never replay. |
+| Instagram (Lord God / Legendary Poet / Milovi Cake) | Generic CLI and local operator wrappers exist; examined cloud workflows are manual dispatch/preflight or date-scoped, no current cron. Windows tasks for current daily writers are disabled or stale. | SQLite `instagram_publications` compare-and-set ledger; separate resumable-upload child ledger; explicit `container_unknown`, `publish_unknown`, `published_unresolved` states; exact Meta media readback | Milovi app 989716813600695's system user was not assigned the intended account 17841407843933779 in the last confirmed diagnostic (Issue #790). Legendary Poet DB binding was repaired in the installed wrapper (Issue #789), but no fresh end-to-end release is verified. |
+| YouTube | Generic YouTube release CLI/provider exists; no GitHub Actions YouTube upload publisher or cron was found | Local stable-key JSON journal and mutation lock; exact plan/approval per child; pessimistic `may_exist` before mutation; provider GET reconciliation | No live YouTube release execution was run in this audit. #795 remains an owner-controlled read-only inventory/metadata task; do not treat Shorts-to-Telegram as YouTube publishing. |
+| RUTUBE | No RUTUBE module or publisher workflow found in this repository; manual Studio recovery only | No VCM-owned automated state/receipt path found | Issue #1305 requires exact manual target reconciliation and owner decision before any replacement upload. |
+| Legendary Poet Telegram | Illustrated quiz workflow is manual-only; no protected state branch commit exists | Existing target binding/profile and source proof exist; `state/legendary-poet-telegram` is registered but unresolved/uninitialized | Issue #1036 still requires human audition, rights/editorial proof, duplicate check and exact release authority. No send. |
+
+Absence of cron is recorded as a scheduling fact, not automatically a defect. The owner must decide which manual lanes should remain manual and which require an explicitly approved automatic cadence.
+
+### 11.5 Dispatch/idempotency and uncovered operational risks
+
+- Telegram claim regression suite currently covers clean-clone races, stale-clone rejection, lost-push witness, dirty checkout/base drift, exact claim/lease witness, orphan/mismatched leases, dead-holder diagnosis and no re-entry. Freshness tests cover strict-next, half-open expiry and missed-slot behavior. Retry-policy tests cover no-effect evidence, Retry-After, expiry and bounded attempts. These are local/synthetic tests; they do not simulate the live Telegram service or GitHub scheduler latency.
+- `REVIEW_DUE` in `telegram_retry_policy.py` is admission evidence only, never a send command. There is no automatic fresh-intent 429 executor; Issue #1308 remains owner decision. PR #1397 does not activate V9.
+- VK apply journal is per-run artifact-backed rather than the Telegram protected ledger. Artifact retention and explicit Wave reconcile are part of recovery; an unknown operation is a permanent replay barrier.
+- Instagram CAS protects the local DB state, but it does not prove that the configured Meta system user has the intended asset assignment. DB identity, Meta principal/asset identity and current publish quota must be reconciled as separate facts.
+- YouTube stable-key locking is local to the configured data directory; it is not a distributed lock across independent machines. The current repository has no cloud-scheduled YouTube writer, so do not imply cross-runner coordination.
+- Svodka's older rich outcomes contain HTTP 200 responses with incomplete exact RichMessage structure and `provider_effect=may_exist`; these remain ambiguous even though a later V4 successor was verified. Do not reconcile one release's receipt into another release's ledger.
+- MAIN branch still has nine required status contexts but zero mandatory approving reviews/Code Owner review. The protected Telegram state branch prevents force-push/deletion, but has no required status checks or PR-review gate. This is a governance risk, not evidence of a current duplicate send.
+
+### 11.6 Windows Phase 2 read-only verification
+
+- PowerShell 7.6.11 and GitHub CLI 2.91.0 are installed; `gh auth status` confirms the owner account is active with `repo` and `workflow` scopes. No token value was retained.
+- Pester installed locally is **3.4.0**; the VCM CI matrix is the authoritative current test evidence. No local pytest/Pester suite was run because the only checkout is a different working branch.
+- Canonical checkout `C:\Users\Fedor\Projects\video-channel-manager` remains on `agent/youtube-synthetic-response-evidence`, two commits behind its upstream, with **313 untracked files** and no tracked modifications. It was not fetched, checked out, cleaned, reset or otherwise changed.
+- No VCM service/process was found. The only running Windows Actions Runner service is `actions.runner.FedorMilovanov-mp3telegrambot.Fedor-TTS-01`, a different project.
+- Instagram daily queue/live/prepare tasks are Disabled (some retain future NextRun metadata but cannot execute while disabled). Older LordGod daily/readback tasks are Ready/Enabled but have no NextRun and are historical. Quiz S04 tasks are Ready/Enabled but have no NextRun and last result 1.
+- Charnock Windows task 09 is an expired one-shot helper (Enabled/Ready, no NextRun, old workflow blob pin); tasks 10–12 are Disabled. No Windows task is a valid current V4 scheduler.
+
+### 11.7 Exact owner actions and next checkpoint
+
+1. If V4 publication is still approved, add only the two missing Repository Variables `LORDCHRIST_CHARNOCK_RECOVERY_V4_ENABLED=true` and `LORDCHRIST_CHARNOCK_RECOVERY_V4_SHA256=812b0510b1ef67fbe914a9062bde00374923aa5cc5c3a3a101d87fe67cf79189`. Leave the already-correct manifest SHA variable and old V3 flag unchanged. Then verify the next scheduled run's three gate values before relying on it; do not rerun #11 or use the stale Windows helper.
+2. Observe V8 A23 on 24 Dec 10:00–11:00 MSK and QUIZ S05 slot #3 on 24 Dec 15:00–21:00 MSK. Only after each due window, inspect run/job logs and the protected ledger/claim/outcome. No manual dispatch while not due.
+3. Reconcile/rebase open #1397/#1396/#1394/#1391 against current MAIN before treating their CI as current. V9 remains inactive.
+4. For Milovi Telegram, complete the exact rights/duplicate checks and obtain release/execution authority before any new slot; the current calendar is inert. For Instagram, owner-side Meta Business Settings must restore the exact system-user asset assignment before a new live preflight. For VK, keep provider probes blocked by code 9 until a separate owner decision. For Svodka, reconcile old `may_exist` records without replay. For RUTUBE/YouTube, use their existing owner-controlled manual evidence paths; no new writer or schedule was created.
+
+**Phase 2 side effects:** GitHub/API reads, owner-authenticated read-only repository-variable inspection, and PowerShell read-only inspection only. No Product code, secret/variable, schedule, task, ledger, provider object, publication or production database was changed. No provider API call, publication, replay, Product CI dispatch or local test run was performed.
