@@ -375,3 +375,10 @@ At the last read of PR #1405 head `bb07e688`: Early lint/scope, gitleaks, milovi
 The lock remains filesystem-local, not a distributed lock service. Separate per-host data directories do not coordinate; shared-storage behavior depends on the filesystem's cross-host advisory-lock and atomic-create semantics. The implementation deliberately refuses automatic reclamation of remote-host and legacy locks.
 
 **Side effects:** only the existing Product Draft PR #1405 branch was updated. No MAIN changes, YouTube API/provider calls, uploads, media reads, publication, production recovery, secret/variable changes, schedules or protected state mutations occurred. PR #1404 was not modified or merged.
+
+### 14.5 Follow-up after crash-window and cleanup-isolation regressions — 24 Dec 01:45 MSK
+
+- Added two real subprocess crash tests around atomic lock publication (crash before final link; crash after final link but before temporary-name removal), a PID-reuse test that confirms a reused live PID keeps the lock blocking, and lock/journal temp-prefix overlap tests using path-hashed namespaces.
+- Final local rerun on Windows 11 / Python 3.11.9: focused three-file suite **39 PASS**; broader eight-file YouTube regression suite exit code **0**; Ruff check and format, compileall and `git diff --check` PASS.
+- Product PR #1405 latest tested head remains `bb07e688bae84c6ad2db35e8f8532771e8d4bf63`. Hosted checks at this read: early lint, gitleaks, milovi-gap-read, permanent-feed-contract, PowerShell Linux 7, Windows PowerShell 5.1 and Windows PowerShell 7 all PASS; Python quality 3.11/3.12/3.13 still in progress. Do not claim exact-head CI complete until all three finish.
+- The PR description was updated with the additional crash-window, PID-reuse and cleanup-isolation evidence. It remains Draft and unmerged.
