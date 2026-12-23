@@ -1,0 +1,296 @@
+{
+  "tool": "ce-verify",
+  "dist": "/tmp/gb-cand2/dist",
+  "startedAt": "2026-12-23T16:21:11.341Z",
+  "floors": {
+    "minTextPx": 12,
+    "minCardPx": 36
+  },
+  "checks": {
+    "CE-R1": {
+      "zoom": "0.625",
+      "stageMode": "desktop",
+      "minNameH": 8.01,
+      "fanMinNameH": 8.01,
+      "anchorMinNameH": 8.01,
+      "clusterMinNameH": 10.01,
+      "minFanLeafH": 38.75,
+      "zoomBtns": [],
+      "fan": [
+        {
+          "txt": "Авель",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Каин",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Нимрод",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Евер",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Исаак",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Иаков",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Исав",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Рувим",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Симеон",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Моисей",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Аарон",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Елеазар",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Финеес",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Числ 25:7-13; Пс…",
+          "fs": 9.8,
+          "h": 8.01
+        },
+        {
+          "txt": "Соломон",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Езекия",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Иосиф (Обручни…",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Иаков (Мф)",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Илий",
+          "fs": 12.4,
+          "h": 10.01
+        },
+        {
+          "txt": "Адам",
+          "fs": 12.4,
+          "h": 10.01
+        }
+      ],
+      "anchors": [
+        {
+          "txt": "Адам",
+          "fs": 15,
+          "h": 12.01
+        },
+        {
+          "txt": "Ной",
+          "fs": 15,
+          "h": 12.01
+        },
+        {
+          "txt": "Сим",
+          "fs": 15,
+          "h": 12.01
+        },
+        {
+          "txt": "Авраам",
+          "fs": 15,
+          "h": 12.01
+        },
+        {
+          "txt": "Исаак",
+          "fs": 15,
+          "h": 12.01
+        },
+        {
+          "txt": "Иаков",
+          "fs": 15,
+          "h": 12.01
+        },
+        {
+          "txt": "Израиль",
+          "fs": 11.2,
+          "h": 9
+        },
+        {
+          "txt": "Иуда",
+          "fs": 15,
+          "h": 12.01
+        },
+        {
+          "txt": "Лев от Иуды",
+          "fs": 11.2,
+          "h": 9
+        },
+        {
+          "txt": "Давид",
+          "fs": 15,
+          "h": 12.01
+        },
+        {
+          "txt": "Царь",
+          "fs": 11.2,
+          "h": 9
+        },
+        {
+          "txt": "Руф 4:17",
+          "fs": 10.2,
+          "h": 8.01
+        }
+      ],
+      "clusters": [
+        {
+          "txt": "Допотопные патриархи",
+          "fs": 13,
+          "h": 10.01
+        },
+        {
+          "txt": "Народы от Ноя",
+          "fs": 13,
+          "h": 10.01
+        },
+        {
+          "txt": "Семья Авраама",
+          "fs": 13,
+          "h": 10.01
+        },
+        {
+          "txt": "Исав / Едом",
+          "fs": 13,
+          "h": 10.01
+        },
+        {
+          "txt": "Левиты",
+          "fs": 13,
+          "h": 10.01
+        },
+        {
+          "txt": "Священники",
+          "fs": 13,
+          "h": 10.01
+        },
+        {
+          "txt": "Дом Давида",
+          "fs": 13,
+          "h": 10.01
+        },
+        {
+          "txt": "Матфей 1",
+          "fs": 13,
+          "h": 10.01
+        },
+        {
+          "txt": "Лука 3",
+          "fs": 13,
+          "h": 10.01
+        }
+      ]
+    },
+    "CE-R2": {
+      "zoom": "0.911",
+      "stageMode": "landscape",
+      "level": "l1",
+      "cardsCount": 21,
+      "minCardH": 62,
+      "scope": "21 из 102 (Авраам → 12 сыновей)",
+      "minNameH": 17.01,
+      "zoomBtns": [
+        "Отдалить",
+        "Приблизить",
+        "Вместить"
+      ]
+    },
+    "CE-R4": {
+      "zoom": "0.869",
+      "level": "l1",
+      "sonCount": 12,
+      "nameFs": 15.2,
+      "nameBboxH": 17.02,
+      "minNameBboxH": 17.01,
+      "first": {
+        "id": "reuben",
+        "name": {
+          "txt": "Рувим",
+          "fs": 15.2,
+          "h": 17.02
+        },
+        "cardW": 146,
+        "cardH": 64.3
+      }
+    },
+    "CE-A1": {
+      "before": {
+        "role": "combobox",
+        "autocomplete": "list",
+        "expanded": "false",
+        "controls": null,
+        "activedescendant": null
+      },
+      "open": {
+        "expanded": "true",
+        "controls": "g09-spatial-search-results",
+        "listboxId": "g09-spatial-search-results",
+        "listboxRole": "listbox",
+        "optionCount": 1,
+        "optionRoles": [
+          "option"
+        ],
+        "optionIds": [
+          "g09-search-opt-abram"
+        ],
+        "activedescendant": null,
+        "selected": 0
+      },
+      "afterArrows": {
+        "activedescendant": "g09-search-opt-abram",
+        "selected": [
+          "g09-search-opt-abram"
+        ]
+      }
+    }
+  },
+  "browserVersion": "27.2",
+  "finishedAt": "2026-12-23T16:21:26.297Z"
+}
