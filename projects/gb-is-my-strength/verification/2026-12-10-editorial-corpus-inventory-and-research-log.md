@@ -13,8 +13,8 @@
 | 1 | `/about/` | Сервисный / Раздел | `src/pages/about/index.astro` | 209 | Нет | Хаб/навигация/карта |
 | 2 | `/app/` | Сервисный / Раздел | `src/pages/app/index.astro` | 38676 | Да | Хаб/навигация/карта |
 | 3 | `/articles/20-antisovetov-pastoru/` | Богословие / Экзегетика / Пастораль (Astro) | `src/components/article-pilots/antisovetov/AntisovetovBody.astro` | 291553 | Да | Завершено (E8, 2026-12-10); также MASTER Speakable/print/focus/font/image-viewer |
-| 4 | `/articles/anatomiya-padeniya-pyat-stadiy/` | Пасторская серия (MDX) | `src/content/articles/anatomiya-padeniya-pyat-stadiy.mdx` | 31325 | Да | Ожидает глубокого редакционного аудита |
-| 5 | `/articles/cerkovnaya-disciplina-vlast-granicy-zashchita/` | Пасторская серия (MDX) | `src/content/articles/cerkovnaya-disciplina-vlast-granicy-zashchita.mdx` | 40868 | Да | Ожидает глубокого редакционного аудита |
+| 4 | `/articles/anatomiya-padeniya-pyat-stadiy/` | Пасторская серия (MDX) | `src/content/articles/anatomiya-padeniya-pyat-stadiy.mdx` | 31325 | Да | Завершено (E8, 2026-12-10; `PAS-01..PAS-07`) |
+| 5 | `/articles/cerkovnaya-disciplina-vlast-granicy-zashchita/` | Пасторская серия (MDX) | `src/content/articles/cerkovnaya-disciplina-vlast-granicy-zashchita.mdx` | 40868 | Да | Завершено (E8, 2026-12-10; `PAS-01..PAS-07`) |
 | 6 | `/articles/chto-bibliya-nazyvaet-serdcem/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/chto-bibliya-nazyvaet-serdcem/ChtoBibliyaBody.astro` | 49311 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 7 | `/articles/diotrefy-nashego-vremeni/` | Церковное устройство (Astro) | `src/components/article-pilots/diotrophes/` + `data/diotrophes-wave11-*.json` | 96874 | Да | Завершено (E8, 2026-12-10); также MASTER `numeral agreement`/Speakable/print |
 | 8 | `/articles/dzhon-gill-chast-1-chelovek/` | Серия «Джон Гилл» (Astro) | `src/components/article-pilots/gill-part1/` | 86227 | Да | Завершено (E8, 2026-12-10; `GILL-01..GILL-10`) |
@@ -29,12 +29,12 @@
 | 17 | `/articles/kak-menyaetsya-serdce/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/kak-menyaetsya/KakMenyaetsyaBody.astro` | 33332 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 18 | `/articles/kod-da-vinchi/` | Апологетика / История (Astro) | `src/components/article-pilots/kod-da-vinchi/` | 136113 | Да | Завершено (E8, 2026-12-10); также MASTER контраст/квиз/a11y/печать |
 | 19 | `/articles/kogda-chelovek-uhodit-ot-very/` | Серия «Отступление» (MDX) | `src/content/articles/kogda-chelovek-uhodit-ot-very.mdx` | 49861 | Да | Ожидает глубокого редакционного аудита |
-| 20 | `/articles/kogda-uhodit-kogda-ostavatsya/` | Пасторская серия (MDX) | `src/content/articles/kogda-uhodit-kogda-ostavatsya.mdx` | 34452 | Да | Ожидает глубокого редакционного аудита |
+| 20 | `/articles/kogda-uhodit-kogda-ostavatsya/` | Пасторская серия (MDX) | `src/content/articles/kogda-uhodit-kogda-ostavatsya.mdx` | 34452 | Да | Завершено (E8, 2026-12-10; `PAS-01..PAS-07`) |
 | 21 | `/articles/krajne-li-isporcheno-serdce/` | Богословие / Экзегетика / Пастораль (Astro) | `src/components/article-pilots/krajne/KrajneBody.astro` | 156360 | Да | Завершено (E8, 2026-12-10); также MASTER квиз/контраст/печать/button |
 | 22 | `/articles/lot-i-sodom/` | Экзегетика / Археология (Astro) | `src/components/article-pilots/lot/` | 79755 | Да | Завершено (E8, 2026-12-10) |
 | 23 | `/articles/myslennaya-zhizn-serdca/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/myslennaya/MyslennayaBody.astro` | 36670 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 24 | `/articles/nebo-sarsekim-jeremiah-39/` | Археология/экзегетика (MDX) | `src/content/articles/nebo-sarsekim-jeremiah-39.mdx` + `components/article-pilots/nebo-sarsekim/` | 31701 | Да | Завершено (E8, 2026-12-10) |
-| 25 | `/articles/nesovershennyy-chelovek-v-nesovershennoy-cerkvi/` | Пасторская серия (MDX) | `src/content/articles/nesovershennyy-chelovek-v-nesovershennoy-cerkvi.mdx` | 35111 | Да | Ожидает глубокого редакционного аудита |
+| 25 | `/articles/nesovershennyy-chelovek-v-nesovershennoy-cerkvi/` | Пасторская серия (MDX) | `src/content/articles/nesovershennyy-chelovek-v-nesovershennoy-cerkvi.mdx` | 35111 | Да | Завершено (E8, 2026-12-10; `PAS-01..PAS-07`) |
 | 26 | `/articles/novoe-serdce/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/novoe-serdce/NovoeSerdceBody.astro` | 43809 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 27 | `/articles/osvobozhdennoe-serdce/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/osvobozhdennoe/OsvobozhdennoeBody.astro` | 28219 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 28 | `/articles/otreklis-ot-hrista-istoriya-cerkvi/` | Серия «Отступление» (MDX) | `src/content/articles/otreklis-ot-hrista-istoriya-cerkvi.mdx` | 36230 | Да | Ожидает глубокого редакционного аудита |
@@ -44,10 +44,10 @@
 | 32 | `/articles/podrostok-za-kadrom-chto-delat-tserkvi/` | Подростковая/семейная серия (MDX) | `src/content/articles/podrostok-za-kadrom-chto-delat-tserkvi.mdx` | 80278 | Да | Ожидает глубокого редакционного аудита |
 | 33 | `/articles/podrostok-za-kadrom-dvoynaya-zhizn/` | Подростковая/семейная серия (MDX) | `src/content/articles/podrostok-za-kadrom-dvoynaya-zhizn.mdx` | 92846 | Да | Ожидает глубокого редакционного аудита |
 | 34 | `/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya/` | Подростковая/семейная серия (MDX) | `src/content/articles/podrostok-za-kadrom-roditelyam-posle-razoblacheniya.mdx` | 114587 | Да | Ожидает глубокого редакционного аудита |
-| 35 | `/articles/priznaki-zdorovoy-cerkvi/` | Пасторская серия (MDX) | `src/content/articles/priznaki-zdorovoy-cerkvi.mdx` | 35337 | Да | Ожидает глубокого редакционного аудита |
+| 35 | `/articles/priznaki-zdorovoy-cerkvi/` | Пасторская серия (MDX) | `src/content/articles/priznaki-zdorovoy-cerkvi.mdx` | 35337 | Да | Завершено (E8, 2026-12-10; `PAS-01..PAS-07`) |
 | 36 | `/articles/religioznoe-serdce/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/religioznoe/ReligioznoeBody.astro` | 28890 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 37 | `/articles/rimlyanam-7-veruyushchiy-ili-neveruyushchiy/` | Богословие / Экзегетика / Пастораль (Astro) | `src/components/article-pilots/rimlyanam7/Rimlyanam7Body.astro` | 60033 | Да | Завершено (E8, 2026-12-10; `RIM7-01..RIM7-06`, сверх Wave 6 `W6-07`) |
-| 38 | `/articles/sem-tipov-razlichenie-uchiteley/` | Пасторская серия (MDX) | `src/content/articles/sem-tipov-razlichenie-uchiteley.mdx` | 28557 | Да | Ожидает глубокого редакционного аудита |
+| 38 | `/articles/sem-tipov-razlichenie-uchiteley/` | Пасторская серия (MDX) | `src/content/articles/sem-tipov-razlichenie-uchiteley.mdx` | 28557 | Да | Завершено (E8, 2026-12-10; `PAS-01..PAS-07`) |
 | 39 | `/articles/serdce-hrista-k-nemoshchnym/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/serdce-hrista/SerdceHristaBody.astro` | 77224 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 40 | `/articles/serdce-i-duh/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/serdce-iduh/SerdceIDuhBody.astro` | 56807 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 41 | `/articles/serdce-i-iskushenie/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/serdce-iskushenie/SerdceIskushenieBody.astro` | 34363 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
@@ -64,9 +64,9 @@
 | 52 | `/articles/steven-lawson-samoobman-i-publichnyy-golos/` | Серия «Сердце» / Публикация (Astro) | `src/pages/articles/steven-lawson-samoobman-i-publichnyy-golos/index.astro` | 1409 | Нет | Wave 6 (W6-01..03: LAW-41, TMU overlap) |
 | 53 | `/articles/strah-bozhij-rabskij-ili-synovnij/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/strah-bozhij/StrahBozhijBody.astro` | 26490 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
 | 54 | `/articles/svoboda-vo-hriste/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/svoboda-vo-hriste/SvobodaVoHristeBody.astro` | 28274 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
-| 55 | `/articles/teksty-pisaniya-kotorymi-manipuliruyut/` | Пасторская серия (MDX) | `src/content/articles/teksty-pisaniya-kotorymi-manipuliruyut.mdx` | 41855 | Да | Ожидает глубокого редакционного аудита |
+| 55 | `/articles/teksty-pisaniya-kotorymi-manipuliruyut/` | Пасторская серия (MDX) | `src/content/articles/teksty-pisaniya-kotorymi-manipuliruyut.mdx` | 41855 | Да | Завершено (E8, 2026-12-10; `PAS-01..PAS-07`) |
 | 56 | `/articles/tma-na-serdce/` | Серия «Сердце» / Публикация (Astro) | `src/components/article-pilots/tma-na-serdce/TmaNaSerdceBody.astro` | 59579 | Да | Завершено (E8, 2026-12-10; `HRT-01..HRT-08`) |
-| 57 | `/articles/vernye-i-neizvestnye-zdorovoe-pastyrstvo/` | Пасторская серия (MDX) | `src/content/articles/vernye-i-neizvestnye-zdorovoe-pastyrstvo.mdx` | 44308 | Да | Ожидает глубокого редакционного аудита |
+| 57 | `/articles/vernye-i-neizvestnye-zdorovoe-pastyrstvo/` | Пасторская серия (MDX) | `src/content/articles/vernye-i-neizvestnye-zdorovoe-pastyrstvo.mdx` | 44308 | Да | Завершено (E8, 2026-12-10; `PAS-01..PAS-07`) |
 | 58 | `/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti/` | Подростковая/семейная серия (MDX) | `src/content/articles/vzroslaya-doch-otets-brak-soglasie-granitsy-vlasti.mdx` | 98774 | Да | Wave 6/E5 (Гилл V.I–II подтверждён) |
 | 59 | `/articles/vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya/` | Подростковая/семейная серия (MDX) | `src/content/articles/vzroslyy-rebenok-doma-dengi-pomoshch-posledstviya.mdx` | 80735 | Да | Ожидает глубокого редакционного аудита |
 | 60 | `/articles/vzroslyy-rebenok-ushel-kontakt-pokayanie-vozvrashchenie/` | Подростковая/семейная серия (MDX) | `src/content/articles/vzroslyy-rebenok-ushel-kontakt-pokayanie-vozvrashchenie.mdx` | 78305 | Да | Ожидает глубокого редакционного аудита |
@@ -784,6 +784,52 @@
 
 1. Какой вариант признаётся каноническим для серии: версия *GillContext* (медаль Риппона как образ vs реальная помета на корректуре `1770` г.), версия о письме к Уэсли (`Part2:202` vs `Part2:571`) и структура *Practical Divinity* (`4 книги + Приложение` vs `5 книг`)?
 2. Когда будут синхронизированы `SITE_CONFIG.page`, `wordCount`, `partToc` в `gillSeriesData.ts`, исправлена подсветка `GillSeriesShelf.astro` (`kicker--current` на двух карточках), перебалансированы ключи `gillLearningData.ts` (`33/33` с `correctIndex: 0`) и убрана «трилогия» в `gill-spravochnik`?
+
+---
+
+## 15. Исследование №13 · Пасторская серия «Тёмная сторона кафедры» — Части II–IX (8 MDX-маршрутов + общий слой, 2026-12-10)
+
+**Проверяемый слой (`5427d47bc345c7d4cdccd7a6f28f16ceceed89ef`):** 8 оставшихся MDX-файлов канонического ядра (`II–IX`) в `src/content/articles/` и их обвязка: `PastorSeriesArticlePage.astro`, `pastorSeriesConfig.ts`, `pastor-series-quizzes.ts`, а также хаб `/pastor-series/` (`PastorSeriesMain.astro`, `PastorSeriesCardsSection.astro`, `PastorSeriesStatsSection.astro`). Совместно с Частью I (`20-antisovetov-pastoru`, `ANT-01..ANT-07`) и Досье A (`diotrefy-nashego-vremeni`, `DIO-01..DIO-07`) **полностью закрыт весь 10-статейный корпус пасторской серии**.
+
+**Что уже учтено и не дублируется:** корневые задачи из `MASTER_BUG_MATRIX.md` — `GBS-SEM-TIPOV-LITERAL-MARKDOWN-PREFIX`, `GBS-GLOSSARY-1689-CONFESSION-LINEAGE-MISSTATEMENT`, `SYS-READING-TIME-PROGRESS-AUTHORITY`.
+
+### 15.1. Инвентарь 8 MDX-частей (`II–IX`)
+
+| Часть | Маршрут (`/articles/.../`) | Файл `src/content/articles/` | Слов | `readingTime` (done→total) | Ссылки (внутр. / внеш.) | Иллюстрации (`ogImage` + body) | Квиз (`PASTOR_SERIES_QUIZZES`) |
+|---|---|---|---:|---:|---:|---|---|
+| II | `anatomiya-padeniya-pyat-stadiy` | `anatomiya-padeniya-pyat-stadiy.mdx` | 2299 | `9` мин (`67→157`) | `0` / `5` | `anatomiya-600w.webp`, `og-*.webp` (оба на месте) | `8` вопр. (`correct: 2,0,3,1,0,2,3,1`) |
+| III | `teksty-pisaniya-kotorymi-manipuliruyut` | `teksty-pisaniya-kotorymi-manipuliruyut.mdx` | 3131 | `14` мин (`76→157`) | `1` / `13` | `teksty-600w.webp`, `og-*.webp` (оба на месте) | `8` вопр. (`correct: 1,3,0,2,3,1,2,0`) |
+| IV | `sem-tipov-razlichenie-uchiteley` | `sem-tipov-razlichenie-uchiteley.mdx` | 2140 | `9` мин (`90→157`) | `2` / `2` | `sem-tipov-600w.webp`, `og-*.webp` (оба на месте) | `8` вопр. (`correct: 0,2,1,3,2,0,1,3`) |
+| V | `cerkovnaya-disciplina-vlast-granicy-zashchita` | `cerkovnaya-disciplina-vlast-granicy-zashchita.mdx` | 3022 | `11` мин (`99→157`) | `0` / `5` | `disciplina-600w.webp`, `og-*.webp` (оба на месте) | `8` вопр. (`correct: 3,1,0,2,1,3,2,0`) |
+| VI | `kogda-uhodit-kogda-ostavatsya` | `kogda-uhodit-kogda-ostavatsya.mdx` | 2534 | `11` мин (`110→157`) | `0` / `0` | `kogda-uhodit-600w.webp`, `og-*.webp` (оба на месте) | `8` вопр. (`correct: 1,0,3,2,0,1,2,3`) |
+| VII | `vernye-i-neizvestnye-zdorovoe-pastyrstvo` | `vernye-i-neizvestnye-zdorovoe-pastyrstvo.mdx` | 3375 | `14` мин (`121→157`) | `0` / `2` | `vernye-600w.webp`, `og-*.webp` (оба на месте) | `8` вопр. (`correct: 2,3,0,1,3,2,0,1`) |
+| VIII | `priznaki-zdorovoy-cerkvi` | `priznaki-zdorovoy-cerkvi.mdx` | 2565 | `11` мин (`135→157`) | `0` / `0` | `priznaki-600w.webp`, `og-*.webp` (оба на месте) | `8` вопр. (`correct: 0,3,2,1,3,0,2,1`) |
+| IX | `nesovershennyy-chelovek-v-nesovershennoy-cerkvi` | `nesovershennyy-chelovek-v-nesovershennoy-cerkvi.mdx` | 2647 | `11` мин (`146→157`) | `0` / `2` | `nesovershennyy-600w.webp`, `og-*.webp` (оба на месте) | `8` вопр. (`correct: 3,2,0,1,0,3,1,2`) |
+
+### 15.2. Положительная оценка и верификация источников
+
+В сравнении со старыми Astro-пилотами (`AntisovetovBody`, `GillPart2/3`) **8 MDX-частей написаны значительно чище**:
+- **Библейские цитаты (`public-domain-russyn.json`):** проверенные прямые цитаты (1 Пет. 5:1–4, Ин. 3:30, 2 Кор. 3:17, 7:10, Иер. 6:14, 1 Пар. 16:22, Пс. 104:15, Евр. 13:17, Рим. 13:1–7, 1 Пет. 2:18, 4:8, Мф. 7:1, 18:15–17, 20:25–28, 2 Кор. 13:1, Притч. 18:17, Гал. 1:6–9, 6:1, 4 Цар. 2:23–24, 1 Тим. 5:17, 19–20, 1 Фес. 5:12–13, Тит 1:10–11, 3:9–11, Деян. 18:24–28, 20:28–31, Быт. 4:4–8, 1 Ин. 3:12, 2 Кор. 11:13–15, 1 Цар. 2:23–25) точно воспроизводят Синодальный текст; текстологические и лексические уточнения (`εἰς σέ` в Мф. 18:15, `πείθεσθε`/`ὑπείκετε` в Евр. 13:17, `καταρτίζετε` в Гал. 6:1, отказ от «медицинского термина» в Гал. 6:1, `μετασχηματίζονται` в 2 Кор. 11:13–15, число `23` в Части III) корректны.
+- **Исповедные и патристические сверки:** ссылки на Второе Лондонское баптистское исповедание `1689` г. (`Ch. 21 §2` — свобода совести; `Ch. 26 §§4, 7–10, 12, 15` — авторитет поместной церкви, служители, дисциплина и совещательный статус межцерковного совета без юрисдикции над церквами) **CONFIRMED** по оригиналу `1689`; свидетельство Иринея Лионского (*Против ересей* I.13, Маркус) передано точно как историко-полемическое свидетельство без смешения с лексикой 2 Кор. 11.
+- **Оглавление, якоря и квизы:** все `<h2>` в 8 MDX совпадают с `partToc` в `pastorSeriesConfig.ts` по `href` и точным заголовкам; все `64` вопроса в `pastor-series-quizzes.ts` (`8×8`) имеют валидные `sourceRef` и сбалансированные ключи ответов `0..3`; все 16 `.webp`-файлов, кумулятивные значения `readingProgressDoneMin` (`0→67→76→90→99→110→121→135→146`, сумма ядра `157` мин) и сноски/ссылки (`0` битых ссылок) валидны.
+
+### 15.3. Существенные и редакционные проблемы (`PAS-01..PAS-07`)
+
+| № | Локация (`5427d47b`) | Класс проблемы | Суть и доказательство |
+|---|---|---|---|
+| **PAS-01** | `src/content/articles/sem-tipov-razlichenie-uchiteley.mdx:28–31` | Противоречивый устаревший подзаголовок серии (связано с `ANT-04`) | Сразу под заголовком `## Тёмная сторона кафедры` (`L28`) стоит строка `*Серия «Здоровье церкви» · Семь типов учителей и лидеров*` (`L31`). Старое название серии `«Здоровье церкви»` противоречит принятому названию `«Тёмная сторона кафедры»` на этой же странице и во всех остальных 7 частях. |
+| **PAS-02** | `pastorSeriesConfig.ts:191`; `pastor-series-quizzes.ts:298, 309, 501`; `kogda-uhodit-kogda-ostavatsya.mdx:104`; `PastorSeriesStatsSection.astro:12` | Опечатки и грамматические ошибки в теле, квизах, конфиге и хабе | **(а)** `pastorSeriesConfig.ts:191` (`summary`) и `pastor-series-quizzes.ts:501` (`explanation.short` к IV `q8`): **`безошибочности сужающего`** вместо **`судящего`**. **(б)** `pastor-series-quizzes.ts:298` (III `q5`): `повествование о Елисея и медведицах` вместо **`об Елисее`**. **(в)** `pastor-series-quizzes.ts:309` (III `q6`): `какую небиблейскую версию статьи опровергает?` вместо **`версию статья`**. **(г)** `kogda-uhodit-kogda-ostavatsya.mdx:104`: `не решает никакой библейской задаче` вместо **`задачи`**. **(д)** `PastorSeriesStatsSection.astro:12` (хаб `/pastor-series/`): **`157 минута`** канонического ядра вместо **`минут`**. |
+| **PAS-03** | `src/components/pastor-series/PastorSeriesCardsSection.astro:14, 34, 62` | Логическое деление карточек и устаревшая картинка на хабе `/pastor-series/` | **(а)** Первый блок хаба называется `«Опубликованные материалы»` (`L14`), но содержит только `Часть I` и `Досье A`, тогда как все 8 частей `II–IX` в следующем блоке `«Каноническое ядро»` (`L62`) уже также имеют плашку `Опубликована`. **(б)** Карточка `Досье A` (`Диотрефы нашего времени`, `L34`) подставляет `og-20-antisovetov-pastoru.webp` вместо реально существующего в репозитории файла `images/pastor-series/og-diotrefy-nashego-vremeni.webp`. |
+| **PAS-04** | `pastorSeriesConfig.ts:21` vs `PastorSeriesArticlePage.astro:14, 152, 222` | Расщепление источника истины для квиза (`quiz: []` vs runtime-инъекция `#sec-quiz`) | В `pastorSeriesConfig.ts:21` задано `quiz: []`, тогда как все 8 элементов `partToc` содержат `{ href: '#sec-quiz', label: 'Проверь себя', level: 2 }`. Фактически `#sec-quiz` и `window.SITE_CONFIG.quiz` инжектируются обёрткой `PastorSeriesArticlePage.astro` из `src/data/pastor-series-quizzes.ts`. Из-за этого статические проверки `partToc` против MDX видят «висячий» якорь `#sec-quiz`, а `pastorSeriesConfig.ts` выглядит неполным. |
+| **PAS-05** | `anatomiya-padeniya-pyat-stadiy.mdx:256`; `cerkovnaya-disciplina-vlast-granicy-zashchita.mdx:77`; 6/8 MDX-файлов | Несвязанные внутренние перекрёстные отсылки и асимметричная навигация в конце статей | В 6 из 8 MDX-файлов (`II, V, VI, VII, VIII, IX`) в теле статьи `0` внутренних гиперссылок, хотя прямо упоминаются соседние выпуски: `документальное Досье A` (`anatomiya:256`), `Часть VII развивает эту шкалу подробно` (`disciplina:77`). Блок `Читайте также` / `Связанные материалы серии` добавлен только в Частях III и IV. |
+| **PAS-06** | `nesovershennyy-chelovek-v-nesovershennoy-cerkvi.mdx:158, 160, 229` | Неадаптированные англицизмы в инлайн-коде внутри русской прозы | Термины `` `gaslighting` `` (`L158, 160`) и `` `safeguarding` `` (`L229`) набраны латиницей в разметке кода внутри обычного богословско-пастырского текста без русского термина/пояснения (тогда как на с. `kogda-uhodit` и др. сохраняется нормальный русский стиль). |
+| **PAS-07** | `cerkovnaya-disciplina`, `kogda-uhodit`, `vernye`, `priznaki`, `nesovershennyy` (`#istochniki`) | Неравномерность вторичной библиографии | Части II, III и IV приводят полные ссылки и издания для всех источников, тогда как в Частях V–IX в «Дополнительной/вторичной литературе» часто указаны только автор и заглавие без года, издательства и URL (например, *Dever*, *Leeman*, *Ryle*, *Baxter*, *Owen*, *Piper*, *Tripp*, *Welch*). |
+
+### 15.4. Открытые вопросы
+
+1. Когда будут устранены опечатки `PAS-02` (`сужающего` в конфиге и квизе, `о Елисея`, `версию статьи`, `библейской задаче`, `157 минута` на `/pastor-series/`) и старый подзаголовок `Серия «Здоровье церкви»` в `sem-tipov-razlichenie-uchiteley.mdx:31`?
+2. Стоит ли объединить секцию «Опубликованные материалы» на `/pastor-series/` с полным ядром `I–IX` и переключить миниатюру карточки `Досье A` на `og-diotrefy-nashego-vremeni.webp`?
+3. Планируется ли линковка перекрёстных упоминаний частей в MDX-телах (`II, V–IX`) и выравнивание библиографии вторичных трудов в Частях V–IX?
 
 
 
