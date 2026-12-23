@@ -1,0 +1,614 @@
+{
+ "generatedAt": "2026-12-23T15:51:21.681Z",
+ "engine": "WebKit 27.2 / playwright 1.65.2 rev 2388",
+ "head": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+ "browserVersion": "27.2",
+ "mobile": [
+  {
+   "theme": "light",
+   "errors": [],
+   "header": {
+    "barPos": "fixed",
+    "barRect": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 59
+    },
+    "analytics": {
+     "x": 88,
+     "y": 7,
+     "w": 98,
+     "h": 44
+    },
+    "labelVisible": true,
+    "labelText": "Аналитика",
+    "speedBadge": {
+     "x": 186,
+     "y": 7,
+     "w": 28,
+     "h": 44
+    },
+    "play": {
+     "x": 214,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "search": {
+     "x": 258,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settings": {
+     "x": 302,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "bookmark": {
+     "x": 346,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "chipText": "1×"
+   },
+   "labelContrast": {
+    "fg": "rgb(36, 27, 21)",
+    "bg": "rgb(253, 252, 249)",
+    "value": 16.47
+   },
+   "labelTaps": {
+    "right": {
+     "tag": "BUTTON",
+     "cls": "reader-mobile-menu-trigger",
+     "inTrigger": true
+    },
+    "center": {
+     "tag": "BUTTON",
+     "cls": "reader-mobile-menu-trigger",
+     "inTrigger": true
+    }
+   },
+   "rateOptionsHit": [
+    {
+     "value": "0.75",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.25",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.5",
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "self": false
+    },
+    {
+     "value": "1.75",
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "self": false
+    },
+    {
+     "value": "2",
+     "hitTag": "BUTTON",
+     "hitCls": "reader-mobile-action gb-icon reader-mobile-action--top-",
+     "self": false
+    }
+   ],
+   "tap2x": {
+    "chipText": "1×",
+    "badgeAria": "Выбрать скорость, сейчас 1×",
+    "openPanels": [
+     "toc-overlay gill-settings-overlay is-open"
+    ]
+   },
+   "quizBottomEdge": {
+    "summaryRect": {
+     "y": 798.8,
+     "bottom": 842.8
+    },
+    "hitCls": "mobile-btoc-section",
+    "btocRect": {
+     "x": 48,
+     "y": 782,
+     "w": 190,
+     "h": 54
+    },
+    "afterTap": {
+     "open": false,
+     "scrollY": 0
+    }
+   }
+  },
+  {
+   "theme": "dark",
+   "errors": [],
+   "header": {
+    "barPos": "fixed",
+    "barRect": {
+     "x": 0,
+     "y": 0,
+     "w": 390,
+     "h": 59
+    },
+    "analytics": {
+     "x": 88,
+     "y": 7,
+     "w": 98,
+     "h": 44
+    },
+    "labelVisible": true,
+    "labelText": "Аналитика",
+    "speedBadge": {
+     "x": 186,
+     "y": 7,
+     "w": 28,
+     "h": 44
+    },
+    "play": {
+     "x": 214,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "search": {
+     "x": 258,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settings": {
+     "x": 302,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "bookmark": {
+     "x": 346,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "chipText": "1×"
+   },
+   "labelContrast": {
+    "fg": "rgb(230, 225, 215)",
+    "bg": "rgb(20, 19, 18)",
+    "value": 14.24
+   },
+   "labelTaps": {
+    "right": {
+     "tag": "BUTTON",
+     "cls": "reader-mobile-menu-trigger",
+     "inTrigger": true
+    },
+    "center": {
+     "tag": "BUTTON",
+     "cls": "reader-mobile-menu-trigger",
+     "inTrigger": true
+    }
+   },
+   "rateOptionsHit": [
+    {
+     "value": "0.75",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.25",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.5",
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "self": false
+    },
+    {
+     "value": "1.75",
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "self": false
+    },
+    {
+     "value": "2",
+     "hitTag": "BUTTON",
+     "hitCls": "reader-mobile-action gb-icon reader-mobile-action--top-",
+     "self": false
+    }
+   ],
+   "tap2x": {
+    "chipText": "1×",
+    "badgeAria": "Выбрать скорость, сейчас 1×",
+    "openPanels": [
+     "toc-overlay gill-settings-overlay is-open"
+    ]
+   },
+   "quizBottomEdge": {
+    "summaryRect": {
+     "y": 798.8,
+     "bottom": 842.8
+    },
+    "hitCls": "mobile-btoc-section",
+    "btocRect": {
+     "x": 48,
+     "y": 782,
+     "w": 190,
+     "h": 54
+    },
+    "afterTap": {
+     "open": false,
+     "scrollY": 0
+    }
+   }
+  }
+ ],
+ "desktop": [
+  {
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "theme": "light",
+   "badge": {
+    "text": "1×",
+    "fontSize": "8px",
+    "weight": "800",
+    "variant": "normal",
+    "feature": "normal",
+    "rect": {
+     "x": 1284.8,
+     "y": 166.2,
+     "w": 18.3,
+     "h": 14
+    },
+    "centerX": 1293.96
+   },
+   "afterHover": [
+    {
+     "label": "0.75×",
+     "op": "1",
+     "active": false,
+     "x": 1219.9,
+     "y": 143,
+     "w": 49.7
+    },
+    {
+     "label": "1×",
+     "op": "1",
+     "active": true,
+     "x": 1219.9,
+     "y": 169,
+     "w": 49.7
+    },
+    {
+     "label": "1.25×",
+     "op": "1",
+     "active": false,
+     "x": 1219.9,
+     "y": 195,
+     "w": 49.7
+    },
+    {
+     "label": "1.5×",
+     "op": "1",
+     "active": false,
+     "x": 1219.9,
+     "y": 221,
+     "w": 49.7
+    },
+    {
+     "label": "1.75×",
+     "op": "1",
+     "active": false,
+     "x": 1219.9,
+     "y": 247,
+     "w": 49.7
+    },
+    {
+     "label": "2×",
+     "op": "1",
+     "active": false,
+     "x": 1219.9,
+     "y": 273,
+     "w": 49.7
+    }
+   ],
+   "afterRate125": {
+    "badgeText": "1.25×",
+    "centerX": 1300.83,
+    "w": 37.8
+   },
+   "rightColumn": {
+    "hideRight": false,
+    "quizAncestors": [
+     "DETAILS#gbAnalyticsStudy",
+     "ASIDE#npUResearch",
+     "DIV#npUniversalDemo",
+     "BODY"
+    ],
+    "quizFlexDir": "column-reverse",
+    "summaryRect": {
+     "y": 702,
+     "bottom": 750
+    }
+   },
+   "quizUpward": {
+    "open": true,
+    "summaryY": 702,
+    "innerRect": {
+     "y": 410.2,
+     "h": 291.8,
+     "bottom": 702
+    },
+    "innerAboveSummary": true,
+    "innerInView": true
+   }
+  },
+  {
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "theme": "dark",
+   "badge": {
+    "text": "1×",
+    "fontSize": "9px",
+    "weight": "700",
+    "variant": "lining-nums tabular-nums",
+    "feature": "\"lnum\", \"onum\" 0, \"tnum\"",
+    "rect": {
+     "x": 1289.9,
+     "y": 214,
+     "w": 21.8,
+     "h": 15
+    },
+    "centerX": 1300.8
+   },
+   "afterHover": [
+    {
+     "label": "0.75×",
+     "op": "1",
+     "active": false,
+     "x": 1219.9,
+     "y": 143,
+     "w": 49.7
+    },
+    {
+     "label": "1×",
+     "op": "1",
+     "active": true,
+     "x": 1219.9,
+     "y": 169,
+     "w": 49.7
+    },
+    {
+     "label": "1.25×",
+     "op": "1",
+     "active": false,
+     "x": 1219.9,
+     "y": 195,
+     "w": 49.7
+    },
+    {
+     "label": "1.5×",
+     "op": "1",
+     "active": false,
+     "x": 1219.9,
+     "y": 221,
+     "w": 49.7
+    },
+    {
+     "label": "1.75×",
+     "op": "1",
+     "active": false,
+     "x": 1219.9,
+     "y": 247,
+     "w": 49.7
+    },
+    {
+     "label": "2×",
+     "op": "1",
+     "active": false,
+     "x": 1219.9,
+     "y": 273,
+     "w": 49.7
+    }
+   ],
+   "afterRate125": {
+    "badgeText": "1.25×",
+    "centerX": 1300.83,
+    "w": 37.8
+   },
+   "rightColumn": {
+    "hideRight": false,
+    "quizAncestors": [
+     "DETAILS#gbAnalyticsStudy",
+     "ASIDE#npUResearch",
+     "DIV#npUniversalDemo",
+     "BODY"
+    ],
+    "quizFlexDir": "column-reverse",
+    "summaryRect": {
+     "y": 702,
+     "bottom": 750
+    }
+   },
+   "quizUpward": {
+    "open": true,
+    "summaryY": 702,
+    "innerRect": {
+     "y": 410.2,
+     "h": 291.8,
+     "bottom": 702
+    },
+    "innerAboveSummary": true,
+    "innerInView": true
+   }
+  },
+  {
+   "route": "/articles/kod-da-vinchi/?reader-pilot=1",
+   "theme": "light",
+   "badge": {
+    "text": "1×",
+    "fontSize": "8px",
+    "weight": "800",
+    "variant": "normal",
+    "feature": "normal",
+    "rect": {
+     "x": 1284.8,
+     "y": 218.2,
+     "w": 18.3,
+     "h": 14
+    },
+    "centerX": 1293.96
+   },
+   "afterHover": [
+    {
+     "label": "0.75×",
+     "op": "1",
+     "active": false,
+     "x": 1223.9,
+     "y": 143,
+     "w": 49.7
+    },
+    {
+     "label": "1×",
+     "op": "1",
+     "active": true,
+     "x": 1223.9,
+     "y": 169,
+     "w": 49.7
+    },
+    {
+     "label": "1.25×",
+     "op": "1",
+     "active": false,
+     "x": 1223.9,
+     "y": 195,
+     "w": 49.7
+    },
+    {
+     "label": "1.5×",
+     "op": "1",
+     "active": false,
+     "x": 1223.9,
+     "y": 221,
+     "w": 49.7
+    },
+    {
+     "label": "1.75×",
+     "op": "1",
+     "active": false,
+     "x": 1223.9,
+     "y": 247,
+     "w": 49.7
+    },
+    {
+     "label": "2×",
+     "op": "1",
+     "active": false,
+     "x": 1223.9,
+     "y": 273,
+     "w": 49.7
+    }
+   ],
+   "afterRate125": {
+    "badgeText": "1.25×",
+    "centerX": 1291.08,
+    "w": 32.5
+   }
+  },
+  {
+   "route": "/articles/kod-da-vinchi/?reader-pilot=1",
+   "theme": "dark",
+   "badge": {
+    "text": "1×",
+    "fontSize": "8px",
+    "weight": "800",
+    "variant": "normal",
+    "feature": "normal",
+    "rect": {
+     "x": 1284.8,
+     "y": 218.2,
+     "w": 18.3,
+     "h": 14
+    },
+    "centerX": 1293.96
+   },
+   "afterHover": [
+    {
+     "label": "0.75×",
+     "op": "1",
+     "active": false,
+     "x": 1223.9,
+     "y": 143,
+     "w": 49.7
+    },
+    {
+     "label": "1×",
+     "op": "1",
+     "active": true,
+     "x": 1223.9,
+     "y": 169,
+     "w": 49.7
+    },
+    {
+     "label": "1.25×",
+     "op": "1",
+     "active": false,
+     "x": 1223.9,
+     "y": 195,
+     "w": 49.7
+    },
+    {
+     "label": "1.5×",
+     "op": "1",
+     "active": false,
+     "x": 1223.9,
+     "y": 221,
+     "w": 49.7
+    },
+    {
+     "label": "1.75×",
+     "op": "1",
+     "active": false,
+     "x": 1223.9,
+     "y": 247,
+     "w": 49.7
+    },
+    {
+     "label": "2×",
+     "op": "1",
+     "active": false,
+     "x": 1223.9,
+     "y": 273,
+     "w": 49.7
+    }
+   ],
+   "afterRate125": {
+    "badgeText": "1.25×",
+    "centerX": 1291.08,
+    "w": 32.5
+   }
+  }
+ ]
+}

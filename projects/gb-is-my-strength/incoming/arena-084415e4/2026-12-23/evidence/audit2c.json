@@ -1,0 +1,1754 @@
+{
+ "generatedAt": "2026-12-23T15:41:31.960Z",
+ "head": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+ "quizOrder": [
+  {
+   "name": "d1366",
+   "quizDocY": 25265.3,
+   "quizAncestors": [
+    "DETAILS.gb-analytics-study.gbr-marginalia-group#gbAnalyticsStudy",
+    "DIV#quizPlaceholder",
+    "ARTICLE.article-body",
+    "MAIN.np-u-reader-main#main-content",
+    "DIV.page-wrap#content",
+    "DIV.gbs2-world",
+    "BODY.gbs-world.gb-cluster-series-active.gb-cluster-single-active"
+   ],
+   "parentFlex": "row",
+   "quizDisplay": "block",
+   "quizFlexDir": "row",
+   "innerFlexDir": "row",
+   "innerPos": "static",
+   "siblingsBefore": [],
+   "siblingsAfterCount": 1,
+   "siblingsAfter": [
+    {
+     "tag": "BUTTON",
+     "cls": "gb-study-inline-launch",
+     "text": "Проверить себя · 4 вопроса по статье",
+     "docY": 0
+    }
+   ],
+   "lastP": {
+    "tag": "P",
+    "cls": "",
+    "text": "Порядок чтения, а не хронология событий.",
+    "docY": 27352.6
+   },
+   "lastPAncestors": [
+    "P",
+    "FOOTER.atlas-foot",
+    "SECTION.gill-atlas",
+    "ARTICLE.article-body",
+    "MAIN.np-u-reader-main#main-content",
+    "DIV.page-wrap#content",
+    "DIV.gbs2-world",
+    "BODY.gbs-world.gb-cluster-series-active.gb-cluster-single-active"
+   ],
+   "articleEndDocY": 27401.7,
+   "docHeight": 27679,
+   "nextCard": {
+    "tag": "A",
+    "cls": "gbs2-next-card",
+    "text": "Назад по серии · 1 из 6 · ~28 минИсторический контекстДиссентеры, Саут",
+    "docY": 26326.9
+   },
+   "nextCardDocY": 26326.9
+  },
+  {
+   "name": "m390",
+   "quizDocY": 35470.8,
+   "quizAncestors": [
+    "DETAILS.gb-analytics-study.gbr-marginalia-group#gbAnalyticsStudy",
+    "DIV#quizPlaceholder",
+    "ARTICLE.article-body",
+    "MAIN#main-content",
+    "DIV.page-wrap#content",
+    "DIV.gbs2-world",
+    "BODY.gbs-world.gb-cluster-series-active.gb-cluster-single-active"
+   ],
+   "parentFlex": "row",
+   "quizDisplay": "block",
+   "quizFlexDir": "row",
+   "innerFlexDir": "row",
+   "innerPos": "static",
+   "siblingsBefore": [],
+   "siblingsAfterCount": 1,
+   "siblingsAfter": [
+    {
+     "tag": "BUTTON",
+     "cls": "gb-study-inline-launch",
+     "text": "Проверить себя · 4 вопроса по статье",
+     "docY": 0
+    }
+   ],
+   "lastP": {
+    "tag": "P",
+    "cls": "",
+    "text": "Порядок чтения, а не хронология событий.",
+    "docY": 37723.5
+   },
+   "lastPAncestors": [
+    "P",
+    "FOOTER.atlas-foot",
+    "SECTION.gill-atlas",
+    "ARTICLE.article-body",
+    "MAIN#main-content",
+    "DIV.page-wrap#content",
+    "DIV.gbs2-world",
+    "BODY.gbs-world.gb-cluster-series-active.gb-cluster-single-active"
+   ],
+   "articleEndDocY": 37755.5,
+   "docHeight": 38034,
+   "nextCard": {
+    "tag": "A",
+    "cls": "gbs2-next-card",
+    "text": "Назад по серии · 1 из 6 · ~28 минИсторический контекстДиссентеры, Саут",
+    "docY": 36543.8
+   },
+   "nextCardDocY": 36543.8
+  }
+ ],
+ "emberDefault": [
+  {
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "beforeClick": {
+    "btns": [
+     {
+      "label": "0.75×",
+      "aria": "Скорость 0.75×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1210.8,
+      "y": 131.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "1×",
+      "aria": "Скорость 1×",
+      "active": true,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1210.8,
+      "y": 157.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "1.25×",
+      "aria": "Скорость 1.25×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1210.8,
+      "y": 183.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "1.5×",
+      "aria": "Скорость 1.5×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1210.8,
+      "y": 209.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "1.75×",
+      "aria": "Скорость 1.75×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1210.8,
+      "y": 235.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "2×",
+      "aria": "Скорость 2×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1210.8,
+      "y": 262,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "■",
+      "aria": "Остановить озвучку",
+      "active": false,
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0,
+      "vis": "visible",
+      "op": "0",
+      "disp": "none"
+     }
+    ],
+    "wrapCls": "gb-ember-wrap",
+    "wrapRect": {
+     "x": 1257.7,
+     "y": 192,
+     "w": 40,
+     "h": 32
+    },
+    "wrapVis": "visible/1/auto",
+    "badgeText": "1×"
+   },
+   "ember": {
+    "x": 0,
+    "y": 0,
+    "aria": "Озвучка",
+    "cls": "gb-ember mobile-top-ember reader-mobile-play"
+   },
+   "afterEmberClick": {
+    "btns": [
+     {
+      "label": "0.75×",
+      "aria": "Скорость 0.75×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1210.8,
+      "y": 131.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "1×",
+      "aria": "Скорость 1×",
+      "active": true,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1210.8,
+      "y": 157.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "1.25×",
+      "aria": "Скорость 1.25×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1210.8,
+      "y": 183.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "1.5×",
+      "aria": "Скорость 1.5×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1210.8,
+      "y": 209.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "1.75×",
+      "aria": "Скорость 1.75×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1210.8,
+      "y": 235.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "2×",
+      "aria": "Скорость 2×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1210.8,
+      "y": 262,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "■",
+      "aria": "Остановить озвучку",
+      "active": false,
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0,
+      "vis": "visible",
+      "op": "0",
+      "disp": "none"
+     }
+    ],
+    "wrapCls": "gb-ember-wrap",
+    "wrapRect": {
+     "x": 1257.7,
+     "y": 192,
+     "w": 40,
+     "h": 32
+    },
+    "wrapVis": "visible/1/auto",
+    "badgeText": "1×"
+   }
+  },
+  {
+   "route": "/articles/kod-da-vinchi/?reader-pilot=1",
+   "beforeClick": {
+    "btns": [
+     {
+      "label": "0.75×",
+      "aria": "Скорость 0.75×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1214.8,
+      "y": 131.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "1×",
+      "aria": "Скорость 1×",
+      "active": true,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1214.8,
+      "y": 157.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "1.25×",
+      "aria": "Скорость 1.25×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1214.8,
+      "y": 183.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "1.5×",
+      "aria": "Скорость 1.5×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1214.8,
+      "y": 209.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "1.75×",
+      "aria": "Скорость 1.75×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1214.8,
+      "y": 235.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "2×",
+      "aria": "Скорость 2×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1214.8,
+      "y": 262,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "■",
+      "aria": "Остановить озвучку",
+      "active": false,
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0,
+      "vis": "visible",
+      "op": "0",
+      "disp": "none"
+     }
+    ],
+    "wrapCls": "gb-ember-wrap",
+    "wrapRect": {
+     "x": 1261.7,
+     "y": 192,
+     "w": 32,
+     "h": 32
+    },
+    "wrapVis": "visible/1/auto",
+    "badgeText": "1×"
+   },
+   "ember": {
+    "x": 0,
+    "y": 0,
+    "aria": "Озвучка",
+    "cls": "gb-ember hm-ember reader-mobile-play"
+   },
+   "afterEmberClick": {
+    "btns": [
+     {
+      "label": "0.75×",
+      "aria": "Скорость 0.75×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1214.8,
+      "y": 131.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "1×",
+      "aria": "Скорость 1×",
+      "active": true,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1214.8,
+      "y": 157.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "1.25×",
+      "aria": "Скорость 1.25×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1214.8,
+      "y": 183.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "1.5×",
+      "aria": "Скорость 1.5×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1214.8,
+      "y": 209.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "1.75×",
+      "aria": "Скорость 1.75×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1214.8,
+      "y": 235.9,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "2×",
+      "aria": "Скорость 2×",
+      "active": false,
+      "w": 42.2,
+      "h": 22.1,
+      "x": 1214.8,
+      "y": 262,
+      "vis": "visible",
+      "op": "0",
+      "disp": "grid"
+     },
+     {
+      "label": "■",
+      "aria": "Остановить озвучку",
+      "active": false,
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0,
+      "vis": "visible",
+      "op": "0",
+      "disp": "none"
+     }
+    ],
+    "wrapCls": "gb-ember-wrap",
+    "wrapRect": {
+     "x": 1261.7,
+     "y": 192,
+     "w": 32,
+     "h": 32
+    },
+    "wrapVis": "visible/1/auto",
+    "badgeText": "1×"
+   }
+  }
+ ],
+ "desktopRates": [
+  {
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "theme": "light",
+   "steps": [
+    {
+     "label": "1.25×",
+     "error": "button not visible",
+     "visibleNow": []
+    },
+    {
+     "label": "2×",
+     "error": "button not visible",
+     "visibleNow": []
+    },
+    {
+     "label": "0.75×",
+     "error": "button not visible",
+     "visibleNow": []
+    },
+    {
+     "label": "1×",
+     "error": "button not visible",
+     "visibleNow": []
+    }
+   ],
+   "initial": {
+    "badgeText": "1×",
+    "badgeRect": {
+     "x": 1289.8,
+     "y": 214,
+     "w": 21.8,
+     "h": 15
+    },
+    "playRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "btns": [
+     {
+      "label": "0.75×",
+      "active": false,
+      "x": 1231.9,
+      "y": 143,
+      "visible": false
+     },
+     {
+      "label": "1×",
+      "active": true,
+      "x": 1231.9,
+      "y": 169,
+      "visible": false
+     },
+     {
+      "label": "1.25×",
+      "active": false,
+      "x": 1231.9,
+      "y": 195,
+      "visible": false
+     },
+     {
+      "label": "1.5×",
+      "active": false,
+      "x": 1231.9,
+      "y": 221,
+      "visible": false
+     },
+     {
+      "label": "1.75×",
+      "active": false,
+      "x": 1231.9,
+      "y": 247,
+      "visible": false
+     },
+     {
+      "label": "2×",
+      "active": false,
+      "x": 1231.9,
+      "y": 273,
+      "visible": false
+     }
+    ]
+   }
+  },
+  {
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "theme": "dark",
+   "steps": [
+    {
+     "label": "1.25×",
+     "error": "button not visible",
+     "visibleNow": []
+    },
+    {
+     "label": "2×",
+     "error": "button not visible",
+     "visibleNow": []
+    },
+    {
+     "label": "0.75×",
+     "error": "button not visible",
+     "visibleNow": []
+    },
+    {
+     "label": "1×",
+     "error": "button not visible",
+     "visibleNow": []
+    }
+   ],
+   "initial": {
+    "badgeText": "1×",
+    "badgeRect": {
+     "x": 1289.8,
+     "y": 214,
+     "w": 21.8,
+     "h": 15
+    },
+    "playRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "btns": [
+     {
+      "label": "0.75×",
+      "active": false,
+      "x": 1231.9,
+      "y": 143,
+      "visible": false
+     },
+     {
+      "label": "1×",
+      "active": true,
+      "x": 1231.9,
+      "y": 169,
+      "visible": false
+     },
+     {
+      "label": "1.25×",
+      "active": false,
+      "x": 1231.9,
+      "y": 195,
+      "visible": false
+     },
+     {
+      "label": "1.5×",
+      "active": false,
+      "x": 1231.9,
+      "y": 221,
+      "visible": false
+     },
+     {
+      "label": "1.75×",
+      "active": false,
+      "x": 1231.9,
+      "y": 247,
+      "visible": false
+     },
+     {
+      "label": "2×",
+      "active": false,
+      "x": 1231.9,
+      "y": 273,
+      "visible": false
+     }
+    ]
+   }
+  },
+  {
+   "route": "/articles/kod-da-vinchi/?reader-pilot=1",
+   "theme": "light",
+   "steps": [
+    {
+     "label": "1.25×",
+     "error": "button not visible",
+     "visibleNow": []
+    },
+    {
+     "label": "2×",
+     "error": "button not visible",
+     "visibleNow": []
+    },
+    {
+     "label": "0.75×",
+     "error": "button not visible",
+     "visibleNow": []
+    },
+    {
+     "label": "1×",
+     "error": "button not visible",
+     "visibleNow": []
+    }
+   ],
+   "initial": {
+    "badgeText": "1×",
+    "badgeRect": {
+     "x": 1284.9,
+     "y": 218.2,
+     "w": 18.3,
+     "h": 14
+    },
+    "playRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "btns": [
+     {
+      "label": "0.75×",
+      "active": false,
+      "x": 1235.9,
+      "y": 143,
+      "visible": false
+     },
+     {
+      "label": "1×",
+      "active": true,
+      "x": 1235.9,
+      "y": 169,
+      "visible": false
+     },
+     {
+      "label": "1.25×",
+      "active": false,
+      "x": 1235.9,
+      "y": 195,
+      "visible": false
+     },
+     {
+      "label": "1.5×",
+      "active": false,
+      "x": 1235.9,
+      "y": 221,
+      "visible": false
+     },
+     {
+      "label": "1.75×",
+      "active": false,
+      "x": 1235.9,
+      "y": 247,
+      "visible": false
+     },
+     {
+      "label": "2×",
+      "active": false,
+      "x": 1235.9,
+      "y": 273,
+      "visible": false
+     }
+    ]
+   }
+  },
+  {
+   "route": "/articles/kod-da-vinchi/?reader-pilot=1",
+   "theme": "dark",
+   "steps": [
+    {
+     "label": "1.25×",
+     "error": "button not visible",
+     "visibleNow": []
+    },
+    {
+     "label": "2×",
+     "error": "button not visible",
+     "visibleNow": []
+    },
+    {
+     "label": "0.75×",
+     "error": "button not visible",
+     "visibleNow": []
+    },
+    {
+     "label": "1×",
+     "error": "button not visible",
+     "visibleNow": []
+    }
+   ],
+   "initial": {
+    "badgeText": "1×",
+    "badgeRect": {
+     "x": 1284.9,
+     "y": 218.2,
+     "w": 18.3,
+     "h": 14
+    },
+    "playRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "btns": [
+     {
+      "label": "0.75×",
+      "active": false,
+      "x": 1235.9,
+      "y": 143,
+      "visible": false
+     },
+     {
+      "label": "1×",
+      "active": true,
+      "x": 1235.9,
+      "y": 169,
+      "visible": false
+     },
+     {
+      "label": "1.25×",
+      "active": false,
+      "x": 1235.9,
+      "y": 195,
+      "visible": false
+     },
+     {
+      "label": "1.5×",
+      "active": false,
+      "x": 1235.9,
+      "y": 221,
+      "visible": false
+     },
+     {
+      "label": "1.75×",
+      "active": false,
+      "x": 1235.9,
+      "y": 247,
+      "visible": false
+     },
+     {
+      "label": "2×",
+      "active": false,
+      "x": 1235.9,
+      "y": 273,
+      "visible": false
+     }
+    ]
+   }
+  }
+ ],
+ "mobilePerRate": [
+  {
+   "width": 375,
+   "rate": "1.25",
+   "optionsHit": [
+    {
+     "value": "0.75",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.25",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.5",
+     "hitTag": "BUTTON",
+     "hitCls": "gb-ember mobile-top-ember reader-mobile-play",
+     "self": false
+    },
+    {
+     "value": "1.75",
+     "hitTag": "BUTTON",
+     "hitCls": "gb-icon reader-mobile-top-search",
+     "self": false
+    },
+    {
+     "value": "2",
+     "hitTag": "BUTTON",
+     "hitCls": "reader-mobile-action gb-icon reader-mobile-action--top-setti",
+     "self": false
+    }
+   ],
+   "after": {
+    "chipText": "1.25×",
+    "chip": {
+     "x": 209.5,
+     "y": 36,
+     "w": 35,
+     "h": 15
+    },
+    "badge": {
+     "x": 171,
+     "y": 7,
+     "w": 28,
+     "h": 44
+    },
+    "badgeAria": "Выбрать скорость, сейчас 1.25×",
+    "analytics": {
+     "x": 88,
+     "y": 7,
+     "w": 83,
+     "h": 44
+    },
+    "play": {
+     "x": 199,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "search": {
+     "x": 243,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settings": {
+     "x": 287,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "bookmark": {
+     "x": 331,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settingsSheetOpen": false
+   }
+  },
+  {
+   "width": 375,
+   "rate": "2",
+   "optionsHit": [
+    {
+     "value": "0.75",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.25",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.5",
+     "hitTag": "BUTTON",
+     "hitCls": "gb-ember mobile-top-ember reader-mobile-play",
+     "self": false
+    },
+    {
+     "value": "1.75",
+     "hitTag": "BUTTON",
+     "hitCls": "gb-icon reader-mobile-top-search",
+     "self": false
+    },
+    {
+     "value": "2",
+     "hitTag": "BUTTON",
+     "hitCls": "reader-mobile-action gb-icon reader-mobile-action--top-setti",
+     "self": false
+    }
+   ],
+   "after": {
+    "chipText": "1×",
+    "chip": {
+     "x": 216.5,
+     "y": 36,
+     "w": 21,
+     "h": 15
+    },
+    "badge": {
+     "x": 171,
+     "y": 7,
+     "w": 28,
+     "h": 44
+    },
+    "badgeAria": "Выбрать скорость, сейчас 1×",
+    "analytics": {
+     "x": 88,
+     "y": 7,
+     "w": 83,
+     "h": 44
+    },
+    "play": {
+     "x": 199,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "search": {
+     "x": 243,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settings": {
+     "x": 287,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "bookmark": {
+     "x": 331,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settingsSheetOpen": false
+   }
+  },
+  {
+   "width": 375,
+   "rate": "1.5",
+   "optionsHit": [
+    {
+     "value": "0.75",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.25",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.5",
+     "hitTag": "BUTTON",
+     "hitCls": "gb-ember mobile-top-ember reader-mobile-play",
+     "self": false
+    },
+    {
+     "value": "1.75",
+     "hitTag": "BUTTON",
+     "hitCls": "gb-icon reader-mobile-top-search",
+     "self": false
+    },
+    {
+     "value": "2",
+     "hitTag": "BUTTON",
+     "hitCls": "reader-mobile-action gb-icon reader-mobile-action--top-setti",
+     "self": false
+    }
+   ],
+   "after": {
+    "chipText": "1×",
+    "chip": {
+     "x": 216.5,
+     "y": 36,
+     "w": 21,
+     "h": 15
+    },
+    "badge": {
+     "x": 171,
+     "y": 7,
+     "w": 28,
+     "h": 44
+    },
+    "badgeAria": "Выбрать скорость, сейчас 1×",
+    "analytics": {
+     "x": 88,
+     "y": 7,
+     "w": 83,
+     "h": 44
+    },
+    "play": {
+     "x": 199,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "search": {
+     "x": 243,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settings": {
+     "x": 287,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "bookmark": {
+     "x": 331,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settingsSheetOpen": false
+   }
+  },
+  {
+   "width": 375,
+   "rate": "1.75",
+   "optionsHit": [
+    {
+     "value": "0.75",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.25",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.5",
+     "hitTag": "BUTTON",
+     "hitCls": "gb-ember mobile-top-ember reader-mobile-play",
+     "self": false
+    },
+    {
+     "value": "1.75",
+     "hitTag": "BUTTON",
+     "hitCls": "gb-icon reader-mobile-top-search",
+     "self": false
+    },
+    {
+     "value": "2",
+     "hitTag": "BUTTON",
+     "hitCls": "reader-mobile-action gb-icon reader-mobile-action--top-setti",
+     "self": false
+    }
+   ],
+   "after": {
+    "chipText": "1×",
+    "chip": {
+     "x": 216.5,
+     "y": 36,
+     "w": 21,
+     "h": 15
+    },
+    "badge": {
+     "x": 171,
+     "y": 7,
+     "w": 28,
+     "h": 44
+    },
+    "badgeAria": "Выбрать скорость, сейчас 1×",
+    "analytics": {
+     "x": 88,
+     "y": 7,
+     "w": 83,
+     "h": 44
+    },
+    "play": {
+     "x": 199,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "search": {
+     "x": 243,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settings": {
+     "x": 287,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "bookmark": {
+     "x": 331,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settingsSheetOpen": false
+   }
+  },
+  {
+   "width": 375,
+   "rate": "0.75",
+   "optionsHit": [
+    {
+     "value": "0.75",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.25",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.5",
+     "hitTag": "BUTTON",
+     "hitCls": "gb-ember mobile-top-ember reader-mobile-play",
+     "self": false
+    },
+    {
+     "value": "1.75",
+     "hitTag": "BUTTON",
+     "hitCls": "gb-icon reader-mobile-top-search",
+     "self": false
+    },
+    {
+     "value": "2",
+     "hitTag": "BUTTON",
+     "hitCls": "reader-mobile-action gb-icon reader-mobile-action--top-setti",
+     "self": false
+    }
+   ],
+   "after": {
+    "chipText": "0.75×",
+    "chip": {
+     "x": 209.5,
+     "y": 36,
+     "w": 35,
+     "h": 15
+    },
+    "badge": {
+     "x": 171,
+     "y": 7,
+     "w": 28,
+     "h": 44
+    },
+    "badgeAria": "Выбрать скорость, сейчас 0.75×",
+    "analytics": {
+     "x": 88,
+     "y": 7,
+     "w": 83,
+     "h": 44
+    },
+    "play": {
+     "x": 199,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "search": {
+     "x": 243,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settings": {
+     "x": 287,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "bookmark": {
+     "x": 331,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settingsSheetOpen": false
+   }
+  },
+  {
+   "width": 390,
+   "rate": "1.25",
+   "optionsHit": [
+    {
+     "value": "0.75",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.25",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.5",
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "self": false
+    },
+    {
+     "value": "1.75",
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "self": false
+    },
+    {
+     "value": "2",
+     "hitTag": "BUTTON",
+     "hitCls": "reader-mobile-action gb-icon reader-mobile-action--top-setti",
+     "self": false
+    }
+   ],
+   "after": {
+    "chipText": "1.25×",
+    "chip": {
+     "x": 224.5,
+     "y": 36,
+     "w": 35,
+     "h": 15
+    },
+    "badge": {
+     "x": 186,
+     "y": 7,
+     "w": 28,
+     "h": 44
+    },
+    "badgeAria": "Выбрать скорость, сейчас 1.25×",
+    "analytics": {
+     "x": 88,
+     "y": 7,
+     "w": 98,
+     "h": 44
+    },
+    "play": {
+     "x": 214,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "search": {
+     "x": 258,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settings": {
+     "x": 302,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "bookmark": {
+     "x": 346,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settingsSheetOpen": false
+   }
+  },
+  {
+   "width": 390,
+   "rate": "2",
+   "optionsHit": [
+    {
+     "value": "0.75",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.25",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.5",
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "self": false
+    },
+    {
+     "value": "1.75",
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "self": false
+    },
+    {
+     "value": "2",
+     "hitTag": "BUTTON",
+     "hitCls": "reader-mobile-action gb-icon reader-mobile-action--top-setti",
+     "self": false
+    }
+   ],
+   "after": {
+    "chipText": "1×",
+    "chip": {
+     "x": 231.5,
+     "y": 36,
+     "w": 21,
+     "h": 15
+    },
+    "badge": {
+     "x": 186,
+     "y": 7,
+     "w": 28,
+     "h": 44
+    },
+    "badgeAria": "Выбрать скорость, сейчас 1×",
+    "analytics": {
+     "x": 88,
+     "y": 7,
+     "w": 98,
+     "h": 44
+    },
+    "play": {
+     "x": 214,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "search": {
+     "x": 258,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settings": {
+     "x": 302,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "bookmark": {
+     "x": 346,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settingsSheetOpen": false
+   }
+  },
+  {
+   "width": 390,
+   "rate": "1.5",
+   "optionsHit": [
+    {
+     "value": "0.75",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.25",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.5",
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "self": false
+    },
+    {
+     "value": "1.75",
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "self": false
+    },
+    {
+     "value": "2",
+     "hitTag": "BUTTON",
+     "hitCls": "reader-mobile-action gb-icon reader-mobile-action--top-setti",
+     "self": false
+    }
+   ],
+   "after": {
+    "chipText": "1×",
+    "chip": {
+     "x": 231.5,
+     "y": 36,
+     "w": 21,
+     "h": 15
+    },
+    "badge": {
+     "x": 186,
+     "y": 7,
+     "w": 28,
+     "h": 44
+    },
+    "badgeAria": "Выбрать скорость, сейчас 1×",
+    "analytics": {
+     "x": 88,
+     "y": 7,
+     "w": 98,
+     "h": 44
+    },
+    "play": {
+     "x": 214,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "search": {
+     "x": 258,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settings": {
+     "x": 302,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "bookmark": {
+     "x": 346,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settingsSheetOpen": false
+   }
+  },
+  {
+   "width": 390,
+   "rate": "1.75",
+   "optionsHit": [
+    {
+     "value": "0.75",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.25",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.5",
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "self": false
+    },
+    {
+     "value": "1.75",
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "self": false
+    },
+    {
+     "value": "2",
+     "hitTag": "BUTTON",
+     "hitCls": "reader-mobile-action gb-icon reader-mobile-action--top-setti",
+     "self": false
+    }
+   ],
+   "after": {
+    "chipText": "1×",
+    "chip": {
+     "x": 231.5,
+     "y": 36,
+     "w": 21,
+     "h": 15
+    },
+    "badge": {
+     "x": 186,
+     "y": 7,
+     "w": 28,
+     "h": 44
+    },
+    "badgeAria": "Выбрать скорость, сейчас 1×",
+    "analytics": {
+     "x": 88,
+     "y": 7,
+     "w": 98,
+     "h": 44
+    },
+    "play": {
+     "x": 214,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "search": {
+     "x": 258,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settings": {
+     "x": 302,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "bookmark": {
+     "x": 346,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settingsSheetOpen": false
+   }
+  },
+  {
+   "width": 390,
+   "rate": "0.75",
+   "optionsHit": [
+    {
+     "value": "0.75",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.25",
+     "hitTag": "BUTTON",
+     "hitCls": "mobile-speed reader-mobile-speed-rate",
+     "self": true
+    },
+    {
+     "value": "1.5",
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "self": false
+    },
+    {
+     "value": "1.75",
+     "hitTag": "svg",
+     "hitCls": "[object SVGAnimatedString]",
+     "self": false
+    },
+    {
+     "value": "2",
+     "hitTag": "BUTTON",
+     "hitCls": "reader-mobile-action gb-icon reader-mobile-action--top-setti",
+     "self": false
+    }
+   ],
+   "after": {
+    "chipText": "0.75×",
+    "chip": {
+     "x": 224.5,
+     "y": 36,
+     "w": 35,
+     "h": 15
+    },
+    "badge": {
+     "x": 186,
+     "y": 7,
+     "w": 28,
+     "h": 44
+    },
+    "badgeAria": "Выбрать скорость, сейчас 0.75×",
+    "analytics": {
+     "x": 88,
+     "y": 7,
+     "w": 98,
+     "h": 44
+    },
+    "play": {
+     "x": 214,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "search": {
+     "x": 258,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settings": {
+     "x": 302,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "bookmark": {
+     "x": 346,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settingsSheetOpen": false
+   }
+  }
+ ]
+}

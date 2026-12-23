@@ -1,0 +1,278 @@
+{
+ "generatedAt": "2026-12-23T15:47:50.320Z",
+ "head": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+ "rightColumn": [
+  {
+   "theme": "light",
+   "before": {
+    "hideRight": true,
+    "bodyCls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chrome-docked np-u-native-product-actions np-u-native-series-rail np-u-hi",
+    "researchRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "researchDisplay": "none",
+    "quizAncestors": [
+     "DETAILS#gbAnalyticsStudy",
+     "DIV#quizPlaceholder",
+     "ARTICLE",
+     "MAIN#main-content",
+     "DIV#content",
+     "DIV",
+     "BODY"
+    ],
+    "quizFlexDir": "row"
+   },
+   "afterToggle": {
+    "hideRight": false,
+    "bodyCls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chrome-docked np-u-native-product-actions np-u-native-series-rail np-u-w5",
+    "researchRect": {
+     "x": 1065.5,
+     "y": 0,
+     "w": 300.5,
+     "h": 768
+    },
+    "researchDisplay": "flex",
+    "quizAncestors": [
+     "DETAILS#gbAnalyticsStudy",
+     "ASIDE#npUResearch",
+     "DIV#npUniversalDemo",
+     "BODY"
+    ],
+    "quizFlexDir": "column-reverse"
+   },
+   "quizAfterToggle": {
+    "visible": true,
+    "x": 1077.484375,
+    "y": 702,
+    "w": 276.515625,
+    "h": 48,
+    "inResearch": true
+   },
+   "afterOpen": {
+    "open": true,
+    "summaryRect": {
+     "y": 702,
+     "bottom": 750
+    },
+    "innerRect": {
+     "y": 410.2,
+     "h": 291.8,
+     "bottom": 702
+    },
+    "innerAboveSummary": true,
+    "innerInView": true,
+    "quizFlexDir": "column-reverse",
+    "innerPos": "static"
+   }
+  },
+  {
+   "theme": "dark",
+   "before": {
+    "hideRight": true,
+    "bodyCls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chrome-docked np-u-native-product-actions np-u-native-series-rail np-u-hi",
+    "researchRect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    },
+    "researchDisplay": "none",
+    "quizAncestors": [
+     "DETAILS#gbAnalyticsStudy",
+     "DIV#quizPlaceholder",
+     "ARTICLE",
+     "MAIN#main-content",
+     "DIV#content",
+     "DIV",
+     "BODY"
+    ],
+    "quizFlexDir": "row"
+   },
+   "afterToggle": {
+    "hideRight": false,
+    "bodyCls": "gbs-world gb-cluster-series-active gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chrome-docked np-u-native-product-actions np-u-native-series-rail np-u-w5",
+    "researchRect": {
+     "x": 1065.5,
+     "y": 0,
+     "w": 300.5,
+     "h": 768
+    },
+    "researchDisplay": "flex",
+    "quizAncestors": [
+     "DETAILS#gbAnalyticsStudy",
+     "ASIDE#npUResearch",
+     "DIV#npUniversalDemo",
+     "BODY"
+    ],
+    "quizFlexDir": "column-reverse"
+   },
+   "quizAfterToggle": {
+    "visible": true,
+    "x": 1077.484375,
+    "y": 702,
+    "w": 276.515625,
+    "h": 48,
+    "inResearch": true
+   },
+   "afterOpen": {
+    "open": true,
+    "summaryRect": {
+     "y": 702,
+     "bottom": 750
+    },
+    "innerRect": {
+     "y": 410.2,
+     "h": 291.8,
+     "bottom": 702
+    },
+    "innerAboveSummary": true,
+    "innerInView": true,
+    "quizFlexDir": "column-reverse",
+    "innerPos": "static"
+   }
+  }
+ ],
+ "realTab": [
+  {
+   "stops": [
+    {
+     "tag": "A",
+     "cls": "skip-link",
+     "aria": null,
+     "outlineStyle": "solid",
+     "outlineWidth": "2px",
+     "outlineColor": "rgb(122, 46, 46)",
+     "boxShadow": "none"
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "",
+     "aria": "Следующая карточка",
+     "outlineStyle": "solid",
+     "outlineWidth": "2px",
+     "outlineColor": "rgb(122, 46, 46)",
+     "boxShadow": "none"
+    },
+    {
+     "tag": "DIV",
+     "cls": "shelf-track grid md:grid-cols-3 gap-4",
+     "aria": "Части серии",
+     "outlineStyle": "solid",
+     "outlineWidth": "2px",
+     "outlineColor": "rgb(139, 94, 60)",
+     "boxShadow": "none"
+    },
+    {
+     "tag": "A",
+     "cls": "gill-card__cta",
+     "aria": null,
+     "outlineStyle": "solid",
+     "outlineWidth": "2px",
+     "outlineColor": "rgb(122, 46, 46)",
+     "boxShadow": "none"
+    },
+    {
+     "tag": "A",
+     "cls": "gill-card__cta",
+     "aria": null,
+     "outlineStyle": "solid",
+     "outlineWidth": "2px",
+     "outlineColor": "rgb(122, 46, 46)",
+     "boxShadow": "none"
+    },
+    {
+     "tag": "A",
+     "cls": "gill-card__cta",
+     "aria": null,
+     "outlineStyle": "solid",
+     "outlineWidth": "2px",
+     "outlineColor": "rgb(122, 46, 46)",
+     "boxShadow": "none"
+    },
+    {
+     "tag": "SPAN",
+     "cls": "gterm",
+     "aria": null,
+     "outlineStyle": "none",
+     "outlineWidth": "3px",
+     "outlineColor": "rgb(95, 35, 35)",
+     "boxShadow": "none"
+    },
+    {
+     "tag": "A",
+     "cls": "",
+     "aria": null,
+     "outlineStyle": "solid",
+     "outlineWidth": "2px",
+     "outlineColor": "rgb(122, 46, 46)",
+     "boxShadow": "none"
+    },
+    {
+     "tag": "A",
+     "cls": "",
+     "aria": null,
+     "outlineStyle": "solid",
+     "outlineWidth": "2px",
+     "outlineColor": "rgb(122, 46, 46)",
+     "boxShadow": "none"
+    },
+    {
+     "tag": "A",
+     "cls": "",
+     "aria": null,
+     "outlineStyle": "solid",
+     "outlineWidth": "2px",
+     "outlineColor": "rgb(122, 46, 46)",
+     "boxShadow": "none"
+    },
+    {
+     "tag": "A",
+     "cls": "",
+     "aria": null,
+     "outlineStyle": "solid",
+     "outlineWidth": "2px",
+     "outlineColor": "rgb(122, 46, 46)",
+     "boxShadow": "none"
+    },
+    {
+     "tag": "A",
+     "cls": "",
+     "aria": null,
+     "outlineStyle": "solid",
+     "outlineWidth": "2px",
+     "outlineColor": "rgb(122, 46, 46)",
+     "boxShadow": "none"
+    }
+   ]
+  }
+ ],
+ "btoc844": [
+  {
+   "stateBefore": {
+    "scrollY": 34674,
+    "summaryRect": {
+     "y": 797.8,
+     "bottom": 841.8
+    },
+    "hit": {
+     "tag": "BUTTON",
+     "cls": "mobile-btoc-section"
+    },
+    "btocRect": {
+     "x": 48,
+     "y": 782,
+     "w": 190,
+     "h": 54
+    },
+    "btocPos": "relative"
+   },
+   "after": {
+    "scrollY": 0,
+    "open": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,1145 @@
+{
+ "generatedAt": "2026-12-23T15:43:59.813Z",
+ "head": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+ "desktopReveal": [
+  {
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "initial": {
+    "badgeText": "1×",
+    "badgeRect": {
+     "x": 1289.8,
+     "y": 214,
+     "w": 21.8,
+     "h": 15
+    },
+    "wrapCls": "gb-ember-wrap",
+    "playCls": "gb-ember gbs-rail-ember",
+    "playAria": "Озвучка",
+    "playRect": {
+     "x": 1261.7,
+     "y": 192,
+     "w": 32,
+     "h": 32
+    },
+    "playPressed": null,
+    "btns": [
+     {
+      "label": "0.75×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1231.9,
+      "y": 143,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "1×",
+      "active": true,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1231.9,
+      "y": 169,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "1.25×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1231.9,
+      "y": 195,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "1.5×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1231.9,
+      "y": 221,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "1.75×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1231.9,
+      "y": 247,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "2×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1231.9,
+      "y": 273,
+      "w": 42.2,
+      "h": 22.1
+     }
+    ]
+   },
+   "afterHoverWrap": {
+    "badgeText": "1×",
+    "badgeRect": {
+     "x": 1289.8,
+     "y": 214,
+     "w": 21.8,
+     "h": 15
+    },
+    "wrapCls": "gb-ember-wrap",
+    "playCls": "gb-ember gbs-rail-ember",
+    "playAria": "Озвучка",
+    "playRect": {
+     "x": 1261.7,
+     "y": 192,
+     "w": 32,
+     "h": 32
+    },
+    "playPressed": null,
+    "btns": [
+     {
+      "label": "0.75×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1219.9,
+      "y": 143,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "1×",
+      "active": true,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1219.9,
+      "y": 169,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "1.25×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1219.9,
+      "y": 195,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "1.5×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1219.9,
+      "y": 221,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "1.75×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1219.9,
+      "y": 247,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "2×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1219.9,
+      "y": 273,
+      "w": 49.7,
+      "h": 26
+     }
+    ]
+   },
+   "afterHoverBadge": {
+    "badgeText": "1×",
+    "badgeRect": {
+     "x": 1289.8,
+     "y": 214,
+     "w": 21.8,
+     "h": 15
+    },
+    "wrapCls": "gb-ember-wrap",
+    "playCls": "gb-ember gbs-rail-ember",
+    "playAria": "Озвучка",
+    "playRect": {
+     "x": 1261.7,
+     "y": 192,
+     "w": 32,
+     "h": 32
+    },
+    "playPressed": null,
+    "btns": [
+     {
+      "label": "0.75×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1231.9,
+      "y": 143,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "1×",
+      "active": true,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1231.9,
+      "y": 169,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "1.25×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1231.9,
+      "y": 195,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "1.5×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1231.9,
+      "y": 221,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "1.75×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1231.9,
+      "y": 247,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "2×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1231.9,
+      "y": 273,
+      "w": 42.2,
+      "h": 22.1
+     }
+    ]
+   },
+   "playHitTest": {
+    "tag": "path",
+    "cls": "[object SVGAnimatedString]"
+   },
+   "afterPlayClick": {
+    "badgeText": "1×",
+    "badgeRect": {
+     "x": 1289.8,
+     "y": 214,
+     "w": 21.8,
+     "h": 15
+    },
+    "wrapCls": "gb-ember-wrap",
+    "playCls": "gb-ember gbs-rail-ember",
+    "playAria": "Повторить озвучку",
+    "playRect": {
+     "x": 1261.7,
+     "y": 192,
+     "w": 32,
+     "h": 32
+    },
+    "playPressed": "false",
+    "btns": [
+     {
+      "label": "0.75×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1219.9,
+      "y": 143,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "1×",
+      "active": true,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1219.9,
+      "y": 169,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "1.25×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1219.9,
+      "y": 195,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "1.5×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1219.9,
+      "y": 221,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "1.75×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1219.9,
+      "y": 247,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "2×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1219.9,
+      "y": 273,
+      "w": 49.7,
+      "h": 26
+     }
+    ]
+   },
+   "iteration": [
+    {
+     "label": "1.25×",
+     "badgeText": "1.25×",
+     "badgeRect": {
+      "x": 1281.8,
+      "y": 214,
+      "w": 37.8,
+      "h": 15
+     },
+     "activeNow": [
+      "1.25×"
+     ],
+     "btnOps": [
+      "0.75×:0",
+      "1×:0",
+      "1.25×:0",
+      "1.5×:0",
+      "1.75×:0",
+      "2×:0"
+     ]
+    },
+    {
+     "label": "2×",
+     "badgeText": "2×",
+     "badgeRect": {
+      "x": 1289.8,
+      "y": 214,
+      "w": 21.8,
+      "h": 15
+     },
+     "activeNow": [
+      "2×"
+     ],
+     "btnOps": [
+      "0.75×:0",
+      "1×:0",
+      "1.25×:0",
+      "1.5×:0",
+      "1.75×:0",
+      "2×:0"
+     ]
+    },
+    {
+     "label": "0.75×",
+     "badgeText": "0.75×",
+     "badgeRect": {
+      "x": 1281.8,
+      "y": 214,
+      "w": 37.8,
+      "h": 15
+     },
+     "activeNow": [
+      "0.75×"
+     ],
+     "btnOps": [
+      "0.75×:0",
+      "1×:0",
+      "1.25×:0",
+      "1.5×:0",
+      "1.75×:0",
+      "2×:0"
+     ]
+    },
+    {
+     "label": "1×",
+     "badgeText": "1×",
+     "badgeRect": {
+      "x": 1289.8,
+      "y": 214,
+      "w": 21.8,
+      "h": 15
+     },
+     "activeNow": [
+      "1×"
+     ],
+     "btnOps": [
+      "0.75×:0",
+      "1×:0",
+      "1.25×:0",
+      "1.5×:0",
+      "1.75×:0",
+      "2×:0"
+     ]
+    }
+   ]
+  },
+  {
+   "route": "/articles/kod-da-vinchi/?reader-pilot=1",
+   "initial": {
+    "badgeText": "1×",
+    "badgeRect": {
+     "x": 1284.9,
+     "y": 218.2,
+     "w": 18.3,
+     "h": 14
+    },
+    "wrapCls": "gb-ember-wrap",
+    "playCls": "gb-ember",
+    "playAria": "Озвучка",
+    "playRect": {
+     "x": 1261.7,
+     "y": 192,
+     "w": 32,
+     "h": 32
+    },
+    "playPressed": null,
+    "btns": [
+     {
+      "label": "0.75×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1235.9,
+      "y": 143,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "1×",
+      "active": true,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1235.9,
+      "y": 169,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "1.25×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1235.9,
+      "y": 195,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "1.5×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1235.9,
+      "y": 221,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "1.75×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1235.9,
+      "y": 247,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "2×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1235.9,
+      "y": 273,
+      "w": 42.2,
+      "h": 22.1
+     }
+    ]
+   },
+   "afterHoverWrap": {
+    "badgeText": "1×",
+    "badgeRect": {
+     "x": 1284.9,
+     "y": 218.2,
+     "w": 18.3,
+     "h": 14
+    },
+    "wrapCls": "gb-ember-wrap",
+    "playCls": "gb-ember",
+    "playAria": "Озвучка",
+    "playRect": {
+     "x": 1261.7,
+     "y": 192,
+     "w": 32,
+     "h": 32
+    },
+    "playPressed": null,
+    "btns": [
+     {
+      "label": "0.75×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1223.9,
+      "y": 143,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "1×",
+      "active": true,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1223.9,
+      "y": 169,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "1.25×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1223.9,
+      "y": 195,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "1.5×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1223.9,
+      "y": 221,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "1.75×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1223.9,
+      "y": 247,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "2×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1223.9,
+      "y": 273,
+      "w": 49.7,
+      "h": 26
+     }
+    ]
+   },
+   "afterHoverBadge": {
+    "badgeText": "1×",
+    "badgeRect": {
+     "x": 1284.9,
+     "y": 218.2,
+     "w": 18.3,
+     "h": 14
+    },
+    "wrapCls": "gb-ember-wrap",
+    "playCls": "gb-ember",
+    "playAria": "Озвучка",
+    "playRect": {
+     "x": 1261.7,
+     "y": 192,
+     "w": 32,
+     "h": 32
+    },
+    "playPressed": null,
+    "btns": [
+     {
+      "label": "0.75×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1235.9,
+      "y": 143,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "1×",
+      "active": true,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1235.9,
+      "y": 169,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "1.25×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1235.9,
+      "y": 195,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "1.5×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1235.9,
+      "y": 221,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "1.75×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1235.9,
+      "y": 247,
+      "w": 42.2,
+      "h": 22.1
+     },
+     {
+      "label": "2×",
+      "active": false,
+      "op": "0",
+      "vis": "visible",
+      "pe": "none",
+      "cursor": "pointer",
+      "x": 1235.9,
+      "y": 273,
+      "w": 42.2,
+      "h": 22.1
+     }
+    ]
+   },
+   "playHitTest": {
+    "tag": "path",
+    "cls": "[object SVGAnimatedString]"
+   },
+   "afterPlayClick": {
+    "badgeText": "1×",
+    "badgeRect": {
+     "x": 1284.9,
+     "y": 218.2,
+     "w": 18.3,
+     "h": 14
+    },
+    "wrapCls": "gb-ember-wrap",
+    "playCls": "gb-ember",
+    "playAria": "Повторить озвучку",
+    "playRect": {
+     "x": 1261.7,
+     "y": 192,
+     "w": 32,
+     "h": 32
+    },
+    "playPressed": "false",
+    "btns": [
+     {
+      "label": "0.75×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1223.9,
+      "y": 143,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "1×",
+      "active": true,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1223.9,
+      "y": 169,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "1.25×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1223.9,
+      "y": 195,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "1.5×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1223.9,
+      "y": 221,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "1.75×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1223.9,
+      "y": 247,
+      "w": 49.7,
+      "h": 26
+     },
+     {
+      "label": "2×",
+      "active": false,
+      "op": "1",
+      "vis": "visible",
+      "pe": "auto",
+      "cursor": "pointer",
+      "x": 1223.9,
+      "y": 273,
+      "w": 49.7,
+      "h": 26
+     }
+    ]
+   },
+   "iteration": [
+    {
+     "label": "1.25×",
+     "badgeText": "1.25×",
+     "badgeRect": {
+      "x": 1275,
+      "y": 218.2,
+      "w": 32.5,
+      "h": 14
+     },
+     "activeNow": [
+      "1.25×"
+     ],
+     "btnOps": [
+      "0.75×:0",
+      "1×:0",
+      "1.25×:0",
+      "1.5×:0",
+      "1.75×:0",
+      "2×:0"
+     ]
+    },
+    {
+     "label": "2×",
+     "badgeText": "2×",
+     "badgeRect": {
+      "x": 1284.9,
+      "y": 218.2,
+      "w": 18.3,
+      "h": 14
+     },
+     "activeNow": [
+      "2×"
+     ],
+     "btnOps": [
+      "0.75×:0",
+      "1×:0",
+      "1.25×:0",
+      "1.5×:0",
+      "1.75×:0",
+      "2×:0"
+     ]
+    },
+    {
+     "label": "0.75×",
+     "badgeText": "0.75×",
+     "badgeRect": {
+      "x": 1275,
+      "y": 218.2,
+      "w": 32.5,
+      "h": 14
+     },
+     "activeNow": [
+      "0.75×"
+     ],
+     "btnOps": [
+      "0.75×:0",
+      "1×:0",
+      "1.25×:0",
+      "1.5×:0",
+      "1.75×:0",
+      "2×:0"
+     ]
+    },
+    {
+     "label": "1×",
+     "badgeText": "1×",
+     "badgeRect": {
+      "x": 1284.9,
+      "y": 218.2,
+      "w": 18.3,
+      "h": 14
+     },
+     "activeNow": [
+      "1×"
+     ],
+     "btnOps": [
+      "0.75×:0",
+      "1×:0",
+      "1.25×:0",
+      "1.5×:0",
+      "1.75×:0",
+      "2×:0"
+     ]
+    }
+   ]
+  }
+ ],
+ "mobileIntercept": [
+  {
+   "rate": "1.5",
+   "before": {
+    "play": {
+     "cls": "gb-ember mobile-top-ember reader-mobile-play",
+     "pressed": null,
+     "expanded": null
+    },
+    "search": {
+     "cls": "gb-icon reader-mobile-top-search",
+     "pressed": null,
+     "expanded": null
+    },
+    "settings": null,
+    "anySheet": false
+   },
+   "after": {
+    "play": {
+     "cls": "gb-ember mobile-top-ember reader-mobile-play",
+     "pressed": "false",
+     "expanded": null
+    },
+    "search": {
+     "cls": "gb-icon reader-mobile-top-search",
+     "pressed": null,
+     "expanded": null
+    },
+    "settings": null,
+    "chipText": "1×",
+    "settingsCls": null,
+    "settingsVisible": null,
+    "anyOpenPanels": []
+   }
+  },
+  {
+   "rate": "1.75",
+   "before": {
+    "play": {
+     "cls": "gb-ember mobile-top-ember reader-mobile-play",
+     "pressed": null,
+     "expanded": null
+    },
+    "search": {
+     "cls": "gb-icon reader-mobile-top-search",
+     "pressed": null,
+     "expanded": null
+    },
+    "settings": null,
+    "anySheet": false
+   },
+   "after": {
+    "play": {
+     "cls": "gb-ember mobile-top-ember reader-mobile-play",
+     "pressed": null,
+     "expanded": null
+    },
+    "search": {
+     "cls": "gb-icon reader-mobile-top-search",
+     "pressed": null,
+     "expanded": null
+    },
+    "settings": null,
+    "chipText": "1×",
+    "settingsCls": null,
+    "settingsVisible": null,
+    "anyOpenPanels": [
+     "cp-backdrop is-open"
+    ]
+   }
+  },
+  {
+   "rate": "2",
+   "before": {
+    "play": {
+     "cls": "gb-ember mobile-top-ember reader-mobile-play",
+     "pressed": null,
+     "expanded": null
+    },
+    "search": {
+     "cls": "gb-icon reader-mobile-top-search",
+     "pressed": null,
+     "expanded": null
+    },
+    "settings": null,
+    "anySheet": false
+   },
+   "after": {
+    "play": {
+     "cls": "gb-ember mobile-top-ember reader-mobile-play",
+     "pressed": null,
+     "expanded": null
+    },
+    "search": {
+     "cls": "gb-icon reader-mobile-top-search",
+     "pressed": null,
+     "expanded": null
+    },
+    "settings": null,
+    "chipText": "1×",
+    "settingsCls": null,
+    "settingsVisible": null,
+    "anyOpenPanels": [
+     "toc-overlay gill-settings-overlay is-open"
+    ]
+   }
+  }
+ ],
+ "quizUpward": [
+  {
+   "name": "d1366x768",
+   "before": {
+    "open": false,
+    "summaryRect": {
+     "y": 722.3,
+     "bottom": 766.3
+    },
+    "innerRect": {
+     "y": 766.3,
+     "h": 370.8
+    },
+    "viewportH": 768
+   },
+   "after": {
+    "open": true,
+    "summaryRect": {
+     "y": 722.3,
+     "bottom": 766.3
+    },
+    "innerRect": {
+     "y": 766.3,
+     "h": 370.8,
+     "bottom": 1137.1
+    },
+    "viewportH": 768,
+    "innerAboveSummary": false,
+    "innerInView": false,
+    "quizFlexDir": "row",
+    "innerPos": "static",
+    "scrollY": 24544
+   }
+  },
+  {
+   "name": "d1366x500",
+   "before": {
+    "open": false,
+    "summaryRect": {
+     "y": 454,
+     "bottom": 498
+    },
+    "innerRect": {
+     "y": 498,
+     "h": 370.8
+    },
+    "viewportH": 500
+   },
+   "after": {
+    "open": true,
+    "summaryRect": {
+     "y": 454,
+     "bottom": 498
+    },
+    "innerRect": {
+     "y": 498,
+     "h": 370.8,
+     "bottom": 868.8
+    },
+    "viewportH": 500,
+    "innerAboveSummary": false,
+    "innerInView": false,
+    "quizFlexDir": "row",
+    "innerPos": "static",
+    "scrollY": 24598
+   }
+  },
+  {
+   "name": "m390x600",
+   "before": {
+    "open": false,
+    "summaryRect": {
+     "y": 553.8,
+     "bottom": 597.8
+    },
+    "innerRect": {
+     "y": 597.8,
+     "h": 590.1
+    },
+    "viewportH": 600
+   },
+   "after": {
+    "open": false,
+    "summaryRect": {
+     "y": 553.8,
+     "bottom": 597.8
+    },
+    "innerRect": {
+     "y": 597.8,
+     "h": 590.1,
+     "bottom": 1187.8
+    },
+    "viewportH": 600,
+    "innerAboveSummary": false,
+    "innerInView": false,
+    "quizFlexDir": "row",
+    "innerPos": "static",
+    "scrollY": 0
+   }
+  }
+ ]
+}

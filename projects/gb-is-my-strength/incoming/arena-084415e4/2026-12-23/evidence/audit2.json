@@ -1,0 +1,832 @@
+{
+ "generatedAt": "2026-12-23T15:33:47.306Z",
+ "head": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+ "analyticsContrast": [
+  {
+   "name": "m375",
+   "theme": "light",
+   "labelColor": "rgb(36, 27, 21)",
+   "labelBg": "rgb(253, 252, 249)",
+   "labelFontSize": "10.5px",
+   "labelWeight": "600",
+   "chipSelfFont": {
+    "size": "9px",
+    "weight": "700",
+    "variant": "normal",
+    "feature": "normal"
+   },
+   "chipSpanFont": {
+    "size": "9px",
+    "variant": "normal",
+    "feature": "normal"
+   },
+   "rateEcho": {
+    "text": "0.75×",
+    "size": "10.5px",
+    "variant": "lining-nums tabular-nums",
+    "feature": "\"lnum\", \"onum\" 0, \"tnum\"",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "contrast": 16.47
+  },
+  {
+   "name": "m375",
+   "theme": "dark",
+   "labelColor": "rgb(230, 225, 215)",
+   "labelBg": "rgb(20, 19, 18)",
+   "labelFontSize": "10.5px",
+   "labelWeight": "600",
+   "chipSelfFont": {
+    "size": "9px",
+    "weight": "700",
+    "variant": "normal",
+    "feature": "normal"
+   },
+   "chipSpanFont": {
+    "size": "9px",
+    "variant": "normal",
+    "feature": "normal"
+   },
+   "rateEcho": {
+    "text": "0.75×",
+    "size": "10.5px",
+    "variant": "lining-nums tabular-nums",
+    "feature": "\"lnum\", \"onum\" 0, \"tnum\"",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "contrast": 14.24
+  },
+  {
+   "name": "m390",
+   "theme": "light",
+   "labelColor": "rgb(36, 27, 21)",
+   "labelBg": "rgb(253, 252, 249)",
+   "labelFontSize": "12px",
+   "labelWeight": "600",
+   "chipSelfFont": {
+    "size": "9px",
+    "weight": "700",
+    "variant": "normal",
+    "feature": "normal"
+   },
+   "chipSpanFont": {
+    "size": "9px",
+    "variant": "normal",
+    "feature": "normal"
+   },
+   "rateEcho": {
+    "text": "0.75×",
+    "size": "10.5px",
+    "variant": "lining-nums tabular-nums",
+    "feature": "\"lnum\", \"onum\" 0, \"tnum\"",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "contrast": 16.47
+  },
+  {
+   "name": "m390",
+   "theme": "dark",
+   "labelColor": "rgb(230, 225, 215)",
+   "labelBg": "rgb(20, 19, 18)",
+   "labelFontSize": "12px",
+   "labelWeight": "600",
+   "chipSelfFont": {
+    "size": "9px",
+    "weight": "700",
+    "variant": "normal",
+    "feature": "normal"
+   },
+   "chipSpanFont": {
+    "size": "9px",
+    "variant": "normal",
+    "feature": "normal"
+   },
+   "rateEcho": {
+    "text": "0.75×",
+    "size": "10.5px",
+    "variant": "lining-nums tabular-nums",
+    "feature": "\"lnum\", \"onum\" 0, \"tnum\"",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "contrast": 14.24
+  },
+  {
+   "name": "m401",
+   "theme": "light",
+   "labelColor": "rgb(36, 27, 21)",
+   "labelBg": "rgb(253, 252, 249)",
+   "labelFontSize": "12px",
+   "labelWeight": "600",
+   "chipSelfFont": {
+    "size": "9px",
+    "weight": "700",
+    "variant": "normal",
+    "feature": "normal"
+   },
+   "chipSpanFont": {
+    "size": "9px",
+    "variant": "normal",
+    "feature": "normal"
+   },
+   "rateEcho": {
+    "text": "0.75×",
+    "size": "10.5px",
+    "variant": "lining-nums tabular-nums",
+    "feature": "\"lnum\", \"onum\" 0, \"tnum\"",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "contrast": 16.47
+  },
+  {
+   "name": "m401",
+   "theme": "dark",
+   "labelColor": "rgb(230, 225, 215)",
+   "labelBg": "rgb(20, 19, 18)",
+   "labelFontSize": "12px",
+   "labelWeight": "600",
+   "chipSelfFont": {
+    "size": "9px",
+    "weight": "700",
+    "variant": "normal",
+    "feature": "normal"
+   },
+   "chipSpanFont": {
+    "size": "9px",
+    "variant": "normal",
+    "feature": "normal"
+   },
+   "rateEcho": {
+    "text": "0.75×",
+    "size": "10.5px",
+    "variant": "lining-nums tabular-nums",
+    "feature": "\"lnum\", \"onum\" 0, \"tnum\"",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "contrast": 14.24
+  },
+  {
+   "name": "m430",
+   "theme": "light",
+   "labelColor": "rgb(36, 27, 21)",
+   "labelBg": "rgb(253, 252, 249)",
+   "labelFontSize": "12px",
+   "labelWeight": "600",
+   "chipSelfFont": {
+    "size": "9px",
+    "weight": "700",
+    "variant": "normal",
+    "feature": "normal"
+   },
+   "chipSpanFont": {
+    "size": "9px",
+    "variant": "normal",
+    "feature": "normal"
+   },
+   "rateEcho": {
+    "text": "0.75×",
+    "size": "10.5px",
+    "variant": "lining-nums tabular-nums",
+    "feature": "\"lnum\", \"onum\" 0, \"tnum\"",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "contrast": 16.47
+  },
+  {
+   "name": "m430",
+   "theme": "dark",
+   "labelColor": "rgb(230, 225, 215)",
+   "labelBg": "rgb(20, 19, 18)",
+   "labelFontSize": "12px",
+   "labelWeight": "600",
+   "chipSelfFont": {
+    "size": "9px",
+    "weight": "700",
+    "variant": "normal",
+    "feature": "normal"
+   },
+   "chipSpanFont": {
+    "size": "9px",
+    "variant": "normal",
+    "feature": "normal"
+   },
+   "rateEcho": {
+    "text": "0.75×",
+    "size": "10.5px",
+    "variant": "lining-nums tabular-nums",
+    "feature": "\"lnum\", \"onum\" 0, \"tnum\"",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "contrast": 14.24
+  }
+ ],
+ "mobileRates": [
+  {
+   "theme": "light",
+   "before": {
+    "chipText": "1×",
+    "chip": {
+     "x": 231.5,
+     "y": 36,
+     "w": 21,
+     "h": 15
+    },
+    "badge": {
+     "x": 186,
+     "y": 7,
+     "w": 28,
+     "h": 44
+    },
+    "analytics": {
+     "x": 88,
+     "y": 7,
+     "w": 98,
+     "h": 44
+    },
+    "play": {
+     "x": 214,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "search": {
+     "x": 258,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settings": {
+     "x": 302,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "bookmark": {
+     "x": 346,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "ariaChecked": [
+     "1",
+     "1"
+    ]
+   },
+   "steps": [
+    {
+     "selected": "1",
+     "error": "locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1\"]').first()\n    - locator reso"
+    },
+    {
+     "selected": "1.25",
+     "error": "locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.25\"]').first()\n    - locator r"
+    },
+    {
+     "selected": "2",
+     "error": "locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"2\"]').first()\n    - locator reso"
+    },
+    {
+     "selected": "1.75",
+     "error": "locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.75\"]').first()\n    - locator r"
+    },
+    {
+     "selected": "0.75",
+     "error": "locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"0.75\"]').first()\n    - locator r"
+    }
+   ],
+   "panelOptions": [
+    {
+     "value": "0.75",
+     "text": "0.75×"
+    },
+    {
+     "value": "1",
+     "text": "1×"
+    },
+    {
+     "value": "1.25",
+     "text": "1.25×"
+    },
+    {
+     "value": "1.5",
+     "text": "1.5×"
+    },
+    {
+     "value": "1.75",
+     "text": "1.75×"
+    },
+    {
+     "value": "2",
+     "text": "2×"
+    }
+   ],
+   "failedRequests": [
+    "https://mc.yandex.ru/metrika/tag.js?id=108353327"
+   ]
+  },
+  {
+   "theme": "dark",
+   "before": {
+    "chipText": "1×",
+    "chip": {
+     "x": 231.5,
+     "y": 36,
+     "w": 21,
+     "h": 15
+    },
+    "badge": {
+     "x": 186,
+     "y": 7,
+     "w": 28,
+     "h": 44
+    },
+    "analytics": {
+     "x": 88,
+     "y": 7,
+     "w": 98,
+     "h": 44
+    },
+    "play": {
+     "x": 214,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "search": {
+     "x": 258,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "settings": {
+     "x": 302,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "bookmark": {
+     "x": 346,
+     "y": 7,
+     "w": 44,
+     "h": 44
+    },
+    "ariaChecked": [
+     "1",
+     "1"
+    ]
+   },
+   "steps": [
+    {
+     "selected": "1",
+     "error": "locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1\"]').first()\n    - locator reso"
+    },
+    {
+     "selected": "1.25",
+     "error": "locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.25\"]').first()\n    - locator r"
+    },
+    {
+     "selected": "2",
+     "error": "locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"2\"]').first()\n    - locator reso"
+    },
+    {
+     "selected": "1.75",
+     "error": "locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.75\"]').first()\n    - locator r"
+    },
+    {
+     "selected": "0.75",
+     "error": "locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"0.75\"]').first()\n    - locator r"
+    }
+   ],
+   "panelOptions": [
+    {
+     "value": "0.75",
+     "text": "0.75×"
+    },
+    {
+     "value": "1",
+     "text": "1×"
+    },
+    {
+     "value": "1.25",
+     "text": "1.25×"
+    },
+    {
+     "value": "1.5",
+     "text": "1.5×"
+    },
+    {
+     "value": "1.75",
+     "text": "1.75×"
+    },
+    {
+     "value": "2",
+     "text": "2×"
+    }
+   ],
+   "failedRequests": [
+    "https://mc.yandex.ru/metrika/tag.js?id=108353327"
+   ]
+  }
+ ],
+ "desktopRates": [
+  {
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "theme": "light",
+   "badgeBefore": {
+    "text": "1×",
+    "rect": {
+     "x": 1289.8,
+     "y": 214,
+     "w": 21.8,
+     "h": 15
+    },
+    "font": {
+     "size": "9px",
+     "variant": "lining-nums tabular-nums",
+     "feature": "\"lnum\", \"onum\" 0, \"tnum\""
+    }
+   },
+   "clickError": "locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator('.gbs-rail-spdbadge').first()\n    - locator resolved to <span aria"
+  },
+  {
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "theme": "dark",
+   "badgeBefore": {
+    "text": "1×",
+    "rect": {
+     "x": 1289.8,
+     "y": 214,
+     "w": 21.8,
+     "h": 15
+    },
+    "font": {
+     "size": "9px",
+     "variant": "lining-nums tabular-nums",
+     "feature": "\"lnum\", \"onum\" 0, \"tnum\""
+    }
+   },
+   "clickError": "locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator('.gbs-rail-spdbadge').first()\n    - locator resolved to <span aria"
+  },
+  {
+   "route": "/articles/kod-da-vinchi/?reader-pilot=1",
+   "theme": "light",
+   "badgeBefore": {
+    "text": "1×",
+    "rect": {
+     "x": 1284.9,
+     "y": 218.2,
+     "w": 18.3,
+     "h": 14
+    },
+    "font": {
+     "size": "8px",
+     "variant": "normal",
+     "feature": "normal"
+    }
+   },
+   "clickError": "locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator('.gbs-rail-spdbadge').first()\n    - locator resolved to <span aria"
+  },
+  {
+   "route": "/articles/kod-da-vinchi/?reader-pilot=1",
+   "theme": "dark",
+   "badgeBefore": {
+    "text": "1×",
+    "rect": {
+     "x": 1284.9,
+     "y": 218.2,
+     "w": 18.3,
+     "h": 14
+    },
+    "font": {
+     "size": "8px",
+     "variant": "normal",
+     "feature": "normal"
+    }
+   },
+   "clickError": "locator.click: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator('.gbs-rail-spdbadge').first()\n    - locator resolved to <span aria"
+  }
+ ],
+ "quiz": [
+  {
+   "name": "d1366x768",
+   "theme": "light",
+   "open": true,
+   "innerPos": "static",
+   "innerRect": {
+    "x": 362.4,
+    "y": 406.2,
+    "w": 641.2,
+    "h": 370.8
+   },
+   "quizRect": {
+    "x": 361.4,
+    "y": 361.2,
+    "w": 643.2,
+    "h": 416.8
+   },
+   "contentCount": 113,
+   "overlaps": [],
+   "lastContent": {
+    "cls": "P",
+    "text": "Порядок чтения, а не хронология событий.",
+    "rect": {
+     "x": 381.7,
+     "y": 2805.3,
+     "w": 602.6,
+     "h": 28.8,
+     "bottom": 2834
+    }
+   },
+   "quizBelowLastContent": true,
+   "scrollBottomGap": 2363,
+   "escapeClosedQuiz": false
+  },
+  {
+   "name": "d1366x768",
+   "theme": "dark",
+   "open": true,
+   "innerPos": "static",
+   "innerRect": {
+    "x": 362.4,
+    "y": 406,
+    "w": 641.2,
+    "h": 370.8
+   },
+   "quizRect": {
+    "x": 361.4,
+    "y": 361,
+    "w": 643.2,
+    "h": 416.8
+   },
+   "contentCount": 113,
+   "overlaps": [],
+   "lastContent": {
+    "cls": "P",
+    "text": "Порядок чтения, а не хронология событий.",
+    "rect": {
+     "x": 381.7,
+     "y": 2805.1,
+     "w": 602.6,
+     "h": 28.8,
+     "bottom": 2833.9
+    }
+   },
+   "quizBelowLastContent": true,
+   "scrollBottomGap": 2363,
+   "escapeClosedQuiz": false
+  },
+  {
+   "name": "d1366x500",
+   "theme": "light",
+   "open": true,
+   "innerPos": "static",
+   "innerRect": {
+    "x": 362.4,
+    "y": 271.8,
+    "w": 641.2,
+    "h": 370.8
+   },
+   "quizRect": {
+    "x": 361.4,
+    "y": 226.8,
+    "w": 643.2,
+    "h": 416.8
+   },
+   "contentCount": 113,
+   "overlaps": [],
+   "lastContent": {
+    "cls": "P",
+    "text": "Порядок чтения, а не хронология событий.",
+    "rect": {
+     "x": 381.7,
+     "y": 2670.9,
+     "w": 602.6,
+     "h": 28.8,
+     "bottom": 2699.7
+    }
+   },
+   "quizBelowLastContent": true,
+   "scrollBottomGap": 2497,
+   "escapeClosedQuiz": false
+  },
+  {
+   "name": "d1366x500",
+   "theme": "dark",
+   "open": true,
+   "innerPos": "static",
+   "innerRect": {
+    "x": 362.4,
+    "y": 271.6,
+    "w": 641.2,
+    "h": 370.8
+   },
+   "quizRect": {
+    "x": 361.4,
+    "y": 226.6,
+    "w": 643.2,
+    "h": 416.8
+   },
+   "contentCount": 113,
+   "overlaps": [],
+   "lastContent": {
+    "cls": "P",
+    "text": "Порядок чтения, а не хронология событий.",
+    "rect": {
+     "x": 381.7,
+     "y": 2670.7,
+     "w": 602.6,
+     "h": 28.8,
+     "bottom": 2699.5
+    }
+   },
+   "quizBelowLastContent": true,
+   "scrollBottomGap": 2497,
+   "escapeClosedQuiz": false
+  },
+  {
+   "name": "m390x600",
+   "theme": "light",
+   "open": true,
+   "innerPos": "static",
+   "innerRect": {
+    "x": 50.6,
+    "y": 318.1,
+    "w": 288.8,
+    "h": 590.1
+   },
+   "quizRect": {
+    "x": 49.6,
+    "y": 273.1,
+    "w": 290.8,
+    "h": 636.1
+   },
+   "contentCount": 113,
+   "overlaps": [],
+   "lastContent": {
+    "cls": "P",
+    "text": "Порядок чтения, а не хронология событий.",
+    "rect": {
+     "x": 54.2,
+     "y": 3101.9,
+     "w": 281.6,
+     "h": 17.4,
+     "bottom": 3119.3
+    }
+   },
+   "quizBelowLastContent": true,
+   "scrollBottomGap": 2812,
+   "escapeClosedQuiz": false
+  },
+  {
+   "name": "m390x600",
+   "theme": "dark",
+   "open": true,
+   "innerPos": "static",
+   "innerRect": {
+    "x": 50.6,
+    "y": 318.1,
+    "w": 288.8,
+    "h": 590.1
+   },
+   "quizRect": {
+    "x": 49.6,
+    "y": 273.1,
+    "w": 290.8,
+    "h": 636.1
+   },
+   "contentCount": 113,
+   "overlaps": [],
+   "lastContent": {
+    "cls": "P",
+    "text": "Порядок чтения, а не хронология событий.",
+    "rect": {
+     "x": 54.2,
+     "y": 3101.9,
+     "w": 281.6,
+     "h": 17.4,
+     "bottom": 3119.3
+    }
+   },
+   "quizBelowLastContent": true,
+   "scrollBottomGap": 2812,
+   "escapeClosedQuiz": false
+  }
+ ],
+ "paperChrome": [
+  {
+   "name": "m390",
+   "theme": "light",
+   "bodyCls": "gbs-paper gb-cluster-single-active",
+   "demo": false,
+   "mobileBar": false,
+   "mobileTopBars": [],
+   "badge": {
+    "text": "1×",
+    "font": "8px/800",
+    "variant": "normal",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    }
+   }
+  },
+  {
+   "name": "m390",
+   "theme": "dark",
+   "bodyCls": "gbs-paper gb-cluster-single-active",
+   "demo": false,
+   "mobileBar": false,
+   "mobileTopBars": [],
+   "badge": {
+    "text": "1×",
+    "font": "8px/800",
+    "variant": "normal",
+    "rect": {
+     "x": 0,
+     "y": 0,
+     "w": 0,
+     "h": 0
+    }
+   }
+  },
+  {
+   "name": "d1366",
+   "theme": "light",
+   "bodyCls": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chrome-docked np-u-native-pr",
+   "demo": true,
+   "mobileBar": false,
+   "mobileTopBars": [],
+   "badge": {
+    "text": "1×",
+    "font": "8px/800",
+    "variant": "normal",
+    "rect": {
+     "x": 1284.9,
+     "y": 218.2,
+     "w": 18.3,
+     "h": 14
+    }
+   }
+  },
+  {
+   "name": "d1366",
+   "theme": "dark",
+   "bodyCls": "gbs-paper gb-cluster-single-active np-u-w40-space np-u-argon-shell np-u-preview np-u-legacy-chrome-docked np-u-native-pr",
+   "demo": true,
+   "mobileBar": false,
+   "mobileTopBars": [],
+   "badge": {
+    "text": "1×",
+    "font": "8px/800",
+    "variant": "normal",
+    "rect": {
+     "x": 1284.9,
+     "y": 218.2,
+     "w": 18.3,
+     "h": 14
+    }
+   }
+  }
+ ]
+}

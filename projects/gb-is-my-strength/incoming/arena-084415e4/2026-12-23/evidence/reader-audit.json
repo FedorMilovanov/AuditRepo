@@ -1,0 +1,7803 @@
+{
+ "generatedAt": "2026-12-23T15:26:12.027Z",
+ "head": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+ "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+ "viewports": [
+  {
+   "viewport": "m375",
+   "theme": "light",
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {
+    "header": [
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon",
+      "aria": "Назад",
+      "rect": {
+       "x": 0,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "reader-mobile-home gb-icon",
+      "aria": "На главную",
+      "rect": {
+       "x": 44,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "aria": "Открыть раздел «Аналитика»: определения и контекст статьи",
+      "rect": {
+       "x": 88,
+       "y": 7,
+       "w": 83,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-speed-badge mobile-spdbadge",
+      "aria": "Выбрать скорость, сейчас 1×",
+      "rect": {
+       "x": 171,
+       "y": 7,
+       "w": 28,
+       "h": 44
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember mobile-top-ember reader-mobile-play",
+      "aria": "Озвучка",
+      "rect": {
+       "x": 199,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon reader-mobile-top-search",
+      "aria": "Поиск по сайту",
+      "rect": {
+       "x": 243,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-action gb-icon reader-mobile-action--top-settings",
+      "aria": "Настройки чтения: тема, шрифт и вид текста",
+      "rect": {
+       "x": 287,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-save mobile-top-save",
+      "aria": "Добавить в Избранное",
+      "rect": {
+       "x": 331,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     }
+    ],
+    "analytics": {
+     "present": true,
+     "text": "Аналитика",
+     "triggerRect": {
+      "x": 88,
+      "y": 7,
+      "w": 83,
+      "h": 44
+     },
+     "labelRect": {
+      "x": 121,
+      "y": 22.7,
+      "w": 50,
+      "h": 12.6
+     },
+     "labelVisible": true,
+     "labelFont": {
+      "size": "10.5px",
+      "weight": "600",
+      "color": "rgb(36, 27, 21)"
+     },
+     "triggerBg": "rgba(0, 0, 0, 0)",
+     "labelInsideButton": true,
+     "tapAtLabelRightEnd": {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "inTrigger": true,
+      "inSpeed": false
+     },
+     "tapAtLabelCenter": {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "inTrigger": true,
+      "inSpeed": false
+     },
+     "speedBadgeRect": {
+      "x": 171,
+      "y": 7,
+      "w": 28,
+      "h": 44
+     },
+     "analyticsSpeedOverlap": false,
+     "chipRect": {
+      "x": 216.5,
+      "y": 36,
+      "w": 21,
+      "h": 15
+     },
+     "chipText": "1×",
+     "chipFontVariant": "normal",
+     "chipFontFeature": "normal",
+     "labelContrast": 1.24
+    },
+    "rateCentering": {
+     "mobileChip": {
+      "pillRect": {
+       "x": 216.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "textRect": {
+       "x": 216.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "9px"
+     },
+     "desktopSpdBadge": {
+      "pillRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "textRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "8px"
+     }
+    },
+    "speedPanel": {
+     "opened": true,
+     "options": [
+      {
+       "value": "0.75",
+       "text": "0.75×",
+       "rect": {
+        "x": 75,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1",
+       "text": "1×",
+       "rect": {
+        "x": 121,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "true"
+      },
+      {
+       "value": "1.25",
+       "text": "1.25×",
+       "rect": {
+        "x": 167,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1.5",
+       "text": "1.5×",
+       "rect": {
+        "x": 213,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1.75",
+       "text": "1.75×",
+       "rect": {
+        "x": 259,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "2",
+       "text": "2×",
+       "rect": {
+        "x": 305,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      }
+     ]
+    },
+    "speedRates": {
+     "before": {
+      "analytics": {
+       "x": 88,
+       "y": 7,
+       "w": 83,
+       "h": 44
+      },
+      "play": {
+       "x": 199,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "search": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "chip": {
+       "x": 216.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      }
+     },
+     "rates": [
+      {
+       "selected": "0.75",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"0.75\"]').fir"
+      },
+      {
+       "selected": "1",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1\"]').first("
+      },
+      {
+       "selected": "1.25",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.25\"]').fir"
+      },
+      {
+       "selected": "1.5",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.5\"]').firs"
+      },
+      {
+       "selected": "1.75",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.75\"]').fir"
+      },
+      {
+       "selected": "2",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"2\"]').first("
+      }
+     ]
+    },
+    "escapeClosesSpeedPanel": {
+     "visibleOptionsAfterEscape": 0
+    },
+    "quizPre": {
+     "present": true,
+     "rect": {
+      "x": 49,
+      "y": 36887.5,
+      "w": 277,
+      "h": 46
+     },
+     "summaryText": "Проверь себя· 4 вопроса",
+     "summaryRect": {
+      "x": 50,
+      "y": 36888.5,
+      "w": 275,
+      "h": 44
+     },
+     "open": false
+    },
+    "quizOpen": {
+     "open": true,
+     "quizRect": {
+      "x": 49,
+      "y": 372.8,
+      "w": 277,
+      "h": 636.1
+     },
+     "innerRect": {
+      "x": 50,
+      "y": 417.8,
+      "w": 275,
+      "h": 590.1
+     },
+     "innerPosition": "static",
+     "innerBoxShadow": "none",
+     "cardCount": 0,
+     "overlaps": [],
+     "viewportBottom": 800,
+     "pageScrollBottom": 2857
+    },
+    "keyboard": [
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предсказал, что мальчик станет",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Сказал, что ребёнок «Учёным ст",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Пророчествовал, что Гилл переж",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предрёк ему мученическую смерт",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__item gb-relations-panel__item-",
+      "aria": "Входит в разделБиографии служи",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__atlas",
+      "aria": "✦Открыть окружение в АтласеПри",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Об авторе →",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Назад по серии · 1 из 6 · ~28 ",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Дальше по серии · 3 из 6 · ~39",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "atlas-node",
+      "aria": "ВведениеИсторический контекст2",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "m375",
+   "theme": "dark",
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {
+    "header": [
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon",
+      "aria": "Назад",
+      "rect": {
+       "x": 0,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "reader-mobile-home gb-icon",
+      "aria": "На главную",
+      "rect": {
+       "x": 44,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "aria": "Открыть раздел «Аналитика»: определения и контекст статьи",
+      "rect": {
+       "x": 88,
+       "y": 7,
+       "w": 83,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-speed-badge mobile-spdbadge",
+      "aria": "Выбрать скорость, сейчас 1×",
+      "rect": {
+       "x": 171,
+       "y": 7,
+       "w": 28,
+       "h": 44
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember mobile-top-ember reader-mobile-play",
+      "aria": "Озвучка",
+      "rect": {
+       "x": 199,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon reader-mobile-top-search",
+      "aria": "Поиск по сайту",
+      "rect": {
+       "x": 243,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-action gb-icon reader-mobile-action--top-settings",
+      "aria": "Настройки чтения: тема, шрифт и вид текста",
+      "rect": {
+       "x": 287,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-save mobile-top-save",
+      "aria": "Добавить в Избранное",
+      "rect": {
+       "x": 331,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     }
+    ],
+    "analytics": {
+     "present": true,
+     "text": "Аналитика",
+     "triggerRect": {
+      "x": 88,
+      "y": 7,
+      "w": 83,
+      "h": 44
+     },
+     "labelRect": {
+      "x": 121,
+      "y": 22.7,
+      "w": 50,
+      "h": 12.6
+     },
+     "labelVisible": true,
+     "labelFont": {
+      "size": "10.5px",
+      "weight": "600",
+      "color": "rgb(230, 225, 215)"
+     },
+     "triggerBg": "rgba(0, 0, 0, 0)",
+     "labelInsideButton": true,
+     "tapAtLabelRightEnd": {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "inTrigger": true,
+      "inSpeed": false
+     },
+     "tapAtLabelCenter": {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "inTrigger": true,
+      "inSpeed": false
+     },
+     "speedBadgeRect": {
+      "x": 171,
+      "y": 7,
+      "w": 28,
+      "h": 44
+     },
+     "analyticsSpeedOverlap": false,
+     "chipRect": {
+      "x": 216.5,
+      "y": 36,
+      "w": 21,
+      "h": 15
+     },
+     "chipText": "1×",
+     "chipFontVariant": "normal",
+     "chipFontFeature": "normal",
+     "labelContrast": 16.12
+    },
+    "rateCentering": {
+     "mobileChip": {
+      "pillRect": {
+       "x": 216.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "textRect": {
+       "x": 216.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "9px"
+     },
+     "desktopSpdBadge": {
+      "pillRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "textRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "8px"
+     }
+    },
+    "speedPanel": {
+     "opened": true,
+     "options": [
+      {
+       "value": "0.75",
+       "text": "0.75×",
+       "rect": {
+        "x": 75,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1",
+       "text": "1×",
+       "rect": {
+        "x": 121,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "true"
+      },
+      {
+       "value": "1.25",
+       "text": "1.25×",
+       "rect": {
+        "x": 167,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1.5",
+       "text": "1.5×",
+       "rect": {
+        "x": 213,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1.75",
+       "text": "1.75×",
+       "rect": {
+        "x": 259,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "2",
+       "text": "2×",
+       "rect": {
+        "x": 305,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      }
+     ]
+    },
+    "speedRates": {
+     "before": {
+      "analytics": {
+       "x": 88,
+       "y": 7,
+       "w": 83,
+       "h": 44
+      },
+      "play": {
+       "x": 199,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "search": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "chip": {
+       "x": 216.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      }
+     },
+     "rates": [
+      {
+       "selected": "0.75",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"0.75\"]').fir"
+      },
+      {
+       "selected": "1",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1\"]').first("
+      },
+      {
+       "selected": "1.25",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.25\"]').fir"
+      },
+      {
+       "selected": "1.5",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.5\"]').firs"
+      },
+      {
+       "selected": "1.75",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.75\"]').fir"
+      },
+      {
+       "selected": "2",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"2\"]').first("
+      }
+     ]
+    },
+    "escapeClosesSpeedPanel": {
+     "visibleOptionsAfterEscape": 0
+    },
+    "quizPre": {
+     "present": true,
+     "rect": {
+      "x": 49,
+      "y": 36887.5,
+      "w": 277,
+      "h": 46
+     },
+     "summaryText": "Проверь себя· 4 вопроса",
+     "summaryRect": {
+      "x": 50,
+      "y": 36888.5,
+      "w": 275,
+      "h": 44
+     },
+     "open": false
+    },
+    "quizOpen": {
+     "open": true,
+     "quizRect": {
+      "x": 49,
+      "y": 372.8,
+      "w": 277,
+      "h": 636.1
+     },
+     "innerRect": {
+      "x": 50,
+      "y": 417.8,
+      "w": 275,
+      "h": 590.1
+     },
+     "innerPosition": "static",
+     "innerBoxShadow": "none",
+     "cardCount": 0,
+     "overlaps": [],
+     "viewportBottom": 800,
+     "pageScrollBottom": 2857
+    },
+    "keyboard": [
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предсказал, что мальчик станет",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Сказал, что ребёнок «Учёным ст",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Пророчествовал, что Гилл переж",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предрёк ему мученическую смерт",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__item gb-relations-panel__item-",
+      "aria": "Входит в разделБиографии служи",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__atlas",
+      "aria": "✦Открыть окружение в АтласеПри",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Об авторе →",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Назад по серии · 1 из 6 · ~28 ",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Дальше по серии · 3 из 6 · ~39",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "atlas-node",
+      "aria": "ВведениеИсторический контекст2",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "m390",
+   "theme": "light",
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {
+    "header": [
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon",
+      "aria": "Назад",
+      "rect": {
+       "x": 0,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "reader-mobile-home gb-icon",
+      "aria": "На главную",
+      "rect": {
+       "x": 44,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "aria": "Открыть раздел «Аналитика»: определения и контекст статьи",
+      "rect": {
+       "x": 88,
+       "y": 7,
+       "w": 98,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-speed-badge mobile-spdbadge",
+      "aria": "Выбрать скорость, сейчас 1×",
+      "rect": {
+       "x": 186,
+       "y": 7,
+       "w": 28,
+       "h": 44
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember mobile-top-ember reader-mobile-play",
+      "aria": "Озвучка",
+      "rect": {
+       "x": 214,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon reader-mobile-top-search",
+      "aria": "Поиск по сайту",
+      "rect": {
+       "x": 258,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-action gb-icon reader-mobile-action--top-settings",
+      "aria": "Настройки чтения: тема, шрифт и вид текста",
+      "rect": {
+       "x": 302,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-save mobile-top-save",
+      "aria": "Добавить в Избранное",
+      "rect": {
+       "x": 346,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     }
+    ],
+    "analytics": {
+     "present": true,
+     "text": "Аналитика",
+     "triggerRect": {
+      "x": 88,
+      "y": 7,
+      "w": 98,
+      "h": 44
+     },
+     "labelRect": {
+      "x": 127,
+      "y": 21.8,
+      "w": 59,
+      "h": 14.4
+     },
+     "labelVisible": true,
+     "labelFont": {
+      "size": "12px",
+      "weight": "600",
+      "color": "rgb(36, 27, 21)"
+     },
+     "triggerBg": "rgba(0, 0, 0, 0)",
+     "labelInsideButton": true,
+     "tapAtLabelRightEnd": {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "inTrigger": true,
+      "inSpeed": false
+     },
+     "tapAtLabelCenter": {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "inTrigger": true,
+      "inSpeed": false
+     },
+     "speedBadgeRect": {
+      "x": 186,
+      "y": 7,
+      "w": 28,
+      "h": 44
+     },
+     "analyticsSpeedOverlap": false,
+     "chipRect": {
+      "x": 231.5,
+      "y": 36,
+      "w": 21,
+      "h": 15
+     },
+     "chipText": "1×",
+     "chipFontVariant": "normal",
+     "chipFontFeature": "normal",
+     "labelContrast": 1.24
+    },
+    "rateCentering": {
+     "mobileChip": {
+      "pillRect": {
+       "x": 231.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "textRect": {
+       "x": 231.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "9px"
+     },
+     "desktopSpdBadge": {
+      "pillRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "textRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "8px"
+     }
+    },
+    "speedPanel": {
+     "opened": true,
+     "options": [
+      {
+       "value": "0.75",
+       "text": "0.75×",
+       "rect": {
+        "x": 83,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1",
+       "text": "1×",
+       "rect": {
+        "x": 129,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "true"
+      },
+      {
+       "value": "1.25",
+       "text": "1.25×",
+       "rect": {
+        "x": 175,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1.5",
+       "text": "1.5×",
+       "rect": {
+        "x": 221,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1.75",
+       "text": "1.75×",
+       "rect": {
+        "x": 267,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "2",
+       "text": "2×",
+       "rect": {
+        "x": 313,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      }
+     ]
+    },
+    "speedRates": {
+     "before": {
+      "analytics": {
+       "x": 88,
+       "y": 7,
+       "w": 98,
+       "h": 44
+      },
+      "play": {
+       "x": 214,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "search": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "chip": {
+       "x": 231.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      }
+     },
+     "rates": [
+      {
+       "selected": "0.75",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"0.75\"]').fir"
+      },
+      {
+       "selected": "1",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1\"]').first("
+      },
+      {
+       "selected": "1.25",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.25\"]').fir"
+      },
+      {
+       "selected": "1.5",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.5\"]').firs"
+      },
+      {
+       "selected": "1.75",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.75\"]').fir"
+      },
+      {
+       "selected": "2",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"2\"]').first("
+      }
+     ]
+    },
+    "escapeClosesSpeedPanel": {
+     "visibleOptionsAfterEscape": 0
+    },
+    "quizPre": {
+     "present": true,
+     "rect": {
+      "x": 49.6,
+      "y": 35470.8,
+      "w": 290.8,
+      "h": 46
+     },
+     "summaryText": "Проверь себя· 4 вопроса",
+     "summaryRect": {
+      "x": 50.6,
+      "y": 35471.8,
+      "w": 288.8,
+      "h": 44
+     },
+     "open": false
+    },
+    "quizOpen": {
+     "open": true,
+     "quizRect": {
+      "x": 49.6,
+      "y": 395.1,
+      "w": 290.8,
+      "h": 636.1
+     },
+     "innerRect": {
+      "x": 50.6,
+      "y": 440.1,
+      "w": 288.8,
+      "h": 590.1
+     },
+     "innerPosition": "static",
+     "innerBoxShadow": "none",
+     "cardCount": 0,
+     "overlaps": [],
+     "viewportBottom": 844,
+     "pageScrollBottom": 2690
+    },
+    "keyboard": [
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предсказал, что мальчик станет",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Сказал, что ребёнок «Учёным ст",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Пророчествовал, что Гилл переж",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предрёк ему мученическую смерт",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__item gb-relations-panel__item-",
+      "aria": "Входит в разделБиографии служи",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__atlas",
+      "aria": "✦Открыть окружение в АтласеПри",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Об авторе →",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Назад по серии · 1 из 6 · ~28 ",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Дальше по серии · 3 из 6 · ~39",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "atlas-node",
+      "aria": "ВведениеИсторический контекст2",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "m390",
+   "theme": "dark",
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {
+    "header": [
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon",
+      "aria": "Назад",
+      "rect": {
+       "x": 0,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "reader-mobile-home gb-icon",
+      "aria": "На главную",
+      "rect": {
+       "x": 44,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "aria": "Открыть раздел «Аналитика»: определения и контекст статьи",
+      "rect": {
+       "x": 88,
+       "y": 7,
+       "w": 98,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-speed-badge mobile-spdbadge",
+      "aria": "Выбрать скорость, сейчас 1×",
+      "rect": {
+       "x": 186,
+       "y": 7,
+       "w": 28,
+       "h": 44
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember mobile-top-ember reader-mobile-play",
+      "aria": "Озвучка",
+      "rect": {
+       "x": 214,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon reader-mobile-top-search",
+      "aria": "Поиск по сайту",
+      "rect": {
+       "x": 258,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-action gb-icon reader-mobile-action--top-settings",
+      "aria": "Настройки чтения: тема, шрифт и вид текста",
+      "rect": {
+       "x": 302,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-save mobile-top-save",
+      "aria": "Добавить в Избранное",
+      "rect": {
+       "x": 346,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     }
+    ],
+    "analytics": {
+     "present": true,
+     "text": "Аналитика",
+     "triggerRect": {
+      "x": 88,
+      "y": 7,
+      "w": 98,
+      "h": 44
+     },
+     "labelRect": {
+      "x": 127,
+      "y": 21.8,
+      "w": 59,
+      "h": 14.4
+     },
+     "labelVisible": true,
+     "labelFont": {
+      "size": "12px",
+      "weight": "600",
+      "color": "rgb(230, 225, 215)"
+     },
+     "triggerBg": "rgba(0, 0, 0, 0)",
+     "labelInsideButton": true,
+     "tapAtLabelRightEnd": {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "inTrigger": true,
+      "inSpeed": false
+     },
+     "tapAtLabelCenter": {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "inTrigger": true,
+      "inSpeed": false
+     },
+     "speedBadgeRect": {
+      "x": 186,
+      "y": 7,
+      "w": 28,
+      "h": 44
+     },
+     "analyticsSpeedOverlap": false,
+     "chipRect": {
+      "x": 231.5,
+      "y": 36,
+      "w": 21,
+      "h": 15
+     },
+     "chipText": "1×",
+     "chipFontVariant": "normal",
+     "chipFontFeature": "normal",
+     "labelContrast": 16.12
+    },
+    "rateCentering": {
+     "mobileChip": {
+      "pillRect": {
+       "x": 231.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "textRect": {
+       "x": 231.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "9px"
+     },
+     "desktopSpdBadge": {
+      "pillRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "textRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "8px"
+     }
+    },
+    "speedPanel": {
+     "opened": true,
+     "options": [
+      {
+       "value": "0.75",
+       "text": "0.75×",
+       "rect": {
+        "x": 83,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1",
+       "text": "1×",
+       "rect": {
+        "x": 129,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "true"
+      },
+      {
+       "value": "1.25",
+       "text": "1.25×",
+       "rect": {
+        "x": 175,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1.5",
+       "text": "1.5×",
+       "rect": {
+        "x": 221,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1.75",
+       "text": "1.75×",
+       "rect": {
+        "x": 267,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "2",
+       "text": "2×",
+       "rect": {
+        "x": 313,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      }
+     ]
+    },
+    "speedRates": {
+     "before": {
+      "analytics": {
+       "x": 88,
+       "y": 7,
+       "w": 98,
+       "h": 44
+      },
+      "play": {
+       "x": 214,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "search": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "chip": {
+       "x": 231.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      }
+     },
+     "rates": [
+      {
+       "selected": "0.75",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"0.75\"]').fir"
+      },
+      {
+       "selected": "1",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1\"]').first("
+      },
+      {
+       "selected": "1.25",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.25\"]').fir"
+      },
+      {
+       "selected": "1.5",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.5\"]').firs"
+      },
+      {
+       "selected": "1.75",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.75\"]').fir"
+      },
+      {
+       "selected": "2",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"2\"]').first("
+      }
+     ]
+    },
+    "escapeClosesSpeedPanel": {
+     "visibleOptionsAfterEscape": 0
+    },
+    "quizPre": {
+     "present": true,
+     "rect": {
+      "x": 49.6,
+      "y": 35470.8,
+      "w": 290.8,
+      "h": 46
+     },
+     "summaryText": "Проверь себя· 4 вопроса",
+     "summaryRect": {
+      "x": 50.6,
+      "y": 35471.8,
+      "w": 288.8,
+      "h": 44
+     },
+     "open": false
+    },
+    "quizOpen": {
+     "open": true,
+     "quizRect": {
+      "x": 49.6,
+      "y": 395.1,
+      "w": 290.8,
+      "h": 636.1
+     },
+     "innerRect": {
+      "x": 50.6,
+      "y": 440.1,
+      "w": 288.8,
+      "h": 590.1
+     },
+     "innerPosition": "static",
+     "innerBoxShadow": "none",
+     "cardCount": 0,
+     "overlaps": [],
+     "viewportBottom": 844,
+     "pageScrollBottom": 2690
+    },
+    "keyboard": [
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предсказал, что мальчик станет",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Сказал, что ребёнок «Учёным ст",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Пророчествовал, что Гилл переж",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предрёк ему мученическую смерт",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__item gb-relations-panel__item-",
+      "aria": "Входит в разделБиографии служи",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__atlas",
+      "aria": "✦Открыть окружение в АтласеПри",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Об авторе →",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Назад по серии · 1 из 6 · ~28 ",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Дальше по серии · 3 из 6 · ~39",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "atlas-node",
+      "aria": "ВведениеИсторический контекст2",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "m401",
+   "theme": "light",
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {
+    "header": [
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon",
+      "aria": "Назад",
+      "rect": {
+       "x": 0,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "reader-mobile-home gb-icon",
+      "aria": "На главную",
+      "rect": {
+       "x": 45.8,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "aria": "Открыть раздел «Аналитика»: определения и контекст статьи",
+      "rect": {
+       "x": 91.5,
+       "y": 7,
+       "w": 98.5,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-speed-badge mobile-spdbadge",
+      "aria": "Выбрать скорость, сейчас 1×",
+      "rect": {
+       "x": 191.8,
+       "y": 7,
+       "w": 28,
+       "h": 44
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember mobile-top-ember reader-mobile-play",
+      "aria": "Озвучка",
+      "rect": {
+       "x": 219.8,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon reader-mobile-top-search",
+      "aria": "Поиск по сайту",
+      "rect": {
+       "x": 265.5,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-action gb-icon reader-mobile-action--top-settings",
+      "aria": "Настройки чтения: тема, шрифт и вид текста",
+      "rect": {
+       "x": 311.3,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-save mobile-top-save",
+      "aria": "Добавить в Избранное",
+      "rect": {
+       "x": 357,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     }
+    ],
+    "analytics": {
+     "present": true,
+     "text": "Аналитика",
+     "triggerRect": {
+      "x": 91.5,
+      "y": 7,
+      "w": 98.5,
+      "h": 44
+     },
+     "labelRect": {
+      "x": 131,
+      "y": 21.8,
+      "w": 59,
+      "h": 14.4
+     },
+     "labelVisible": true,
+     "labelFont": {
+      "size": "12px",
+      "weight": "600",
+      "color": "rgb(36, 27, 21)"
+     },
+     "triggerBg": "rgba(0, 0, 0, 0)",
+     "labelInsideButton": true,
+     "tapAtLabelRightEnd": {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "inTrigger": true,
+      "inSpeed": false
+     },
+     "tapAtLabelCenter": {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "inTrigger": true,
+      "inSpeed": false
+     },
+     "speedBadgeRect": {
+      "x": 191.8,
+      "y": 7,
+      "w": 28,
+      "h": 44
+     },
+     "analyticsSpeedOverlap": false,
+     "chipRect": {
+      "x": 237.3,
+      "y": 36,
+      "w": 21,
+      "h": 15
+     },
+     "chipText": "1×",
+     "chipFontVariant": "normal",
+     "chipFontFeature": "normal",
+     "labelContrast": 1.24
+    },
+    "rateCentering": {
+     "mobileChip": {
+      "pillRect": {
+       "x": 237.3,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "textRect": {
+       "x": 237.3,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "9px"
+     },
+     "desktopSpdBadge": {
+      "pillRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "textRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "8px"
+     }
+    },
+    "speedPanel": {
+     "opened": true,
+     "options": [
+      {
+       "value": "0.75",
+       "text": "0.75×",
+       "rect": {
+        "x": 86.5,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1",
+       "text": "1×",
+       "rect": {
+        "x": 132.5,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "true"
+      },
+      {
+       "value": "1.25",
+       "text": "1.25×",
+       "rect": {
+        "x": 178.5,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1.5",
+       "text": "1.5×",
+       "rect": {
+        "x": 224.5,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1.75",
+       "text": "1.75×",
+       "rect": {
+        "x": 270.5,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "2",
+       "text": "2×",
+       "rect": {
+        "x": 316.5,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      }
+     ]
+    },
+    "speedRates": {
+     "before": {
+      "analytics": {
+       "x": 91.5,
+       "y": 7,
+       "w": 98.5,
+       "h": 44
+      },
+      "play": {
+       "x": 219.8,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "search": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "chip": {
+       "x": 237.3,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      }
+     },
+     "rates": [
+      {
+       "selected": "0.75",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"0.75\"]').fir"
+      },
+      {
+       "selected": "1",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1\"]').first("
+      },
+      {
+       "selected": "1.25",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.25\"]').fir"
+      },
+      {
+       "selected": "1.5",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.5\"]').firs"
+      },
+      {
+       "selected": "1.75",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.75\"]').fir"
+      },
+      {
+       "selected": "2",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"2\"]').first("
+      }
+     ]
+    },
+    "escapeClosesSpeedPanel": {
+     "visibleOptionsAfterEscape": 0
+    },
+    "quizPre": {
+     "present": true,
+     "rect": {
+      "x": 50,
+      "y": 34336.8,
+      "w": 300.9,
+      "h": 46
+     },
+     "summaryText": "Проверь себя· 4 вопроса",
+     "summaryRect": {
+      "x": 51,
+      "y": 34337.8,
+      "w": 298.9,
+      "h": 44
+     },
+     "open": false
+    },
+    "quizOpen": {
+     "open": true,
+     "quizRect": {
+      "x": 50,
+      "y": 395.2,
+      "w": 300.9,
+      "h": 636.1
+     },
+     "innerRect": {
+      "x": 51,
+      "y": 440.2,
+      "w": 298.9,
+      "h": 590.1
+     },
+     "innerPosition": "static",
+     "innerBoxShadow": "none",
+     "cardCount": 0,
+     "overlaps": [],
+     "viewportBottom": 844,
+     "pageScrollBottom": 2646
+    },
+    "keyboard": [
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предсказал, что мальчик станет",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Сказал, что ребёнок «Учёным ст",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Пророчествовал, что Гилл переж",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предрёк ему мученическую смерт",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__item gb-relations-panel__item-",
+      "aria": "Входит в разделБиографии служи",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__atlas",
+      "aria": "✦Открыть окружение в АтласеПри",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Об авторе →",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Назад по серии · 1 из 6 · ~28 ",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Дальше по серии · 3 из 6 · ~39",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "atlas-node",
+      "aria": "ВведениеИсторический контекст2",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "m401",
+   "theme": "dark",
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {
+    "header": [
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon",
+      "aria": "Назад",
+      "rect": {
+       "x": 0,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "reader-mobile-home gb-icon",
+      "aria": "На главную",
+      "rect": {
+       "x": 45.8,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "aria": "Открыть раздел «Аналитика»: определения и контекст статьи",
+      "rect": {
+       "x": 91.5,
+       "y": 7,
+       "w": 98.5,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-speed-badge mobile-spdbadge",
+      "aria": "Выбрать скорость, сейчас 1×",
+      "rect": {
+       "x": 191.8,
+       "y": 7,
+       "w": 28,
+       "h": 44
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember mobile-top-ember reader-mobile-play",
+      "aria": "Озвучка",
+      "rect": {
+       "x": 219.8,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon reader-mobile-top-search",
+      "aria": "Поиск по сайту",
+      "rect": {
+       "x": 265.5,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-action gb-icon reader-mobile-action--top-settings",
+      "aria": "Настройки чтения: тема, шрифт и вид текста",
+      "rect": {
+       "x": 311.3,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-save mobile-top-save",
+      "aria": "Добавить в Избранное",
+      "rect": {
+       "x": 357,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     }
+    ],
+    "analytics": {
+     "present": true,
+     "text": "Аналитика",
+     "triggerRect": {
+      "x": 91.5,
+      "y": 7,
+      "w": 98.5,
+      "h": 44
+     },
+     "labelRect": {
+      "x": 131,
+      "y": 21.8,
+      "w": 59,
+      "h": 14.4
+     },
+     "labelVisible": true,
+     "labelFont": {
+      "size": "12px",
+      "weight": "600",
+      "color": "rgb(230, 225, 215)"
+     },
+     "triggerBg": "rgba(0, 0, 0, 0)",
+     "labelInsideButton": true,
+     "tapAtLabelRightEnd": {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "inTrigger": true,
+      "inSpeed": false
+     },
+     "tapAtLabelCenter": {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "inTrigger": true,
+      "inSpeed": false
+     },
+     "speedBadgeRect": {
+      "x": 191.8,
+      "y": 7,
+      "w": 28,
+      "h": 44
+     },
+     "analyticsSpeedOverlap": false,
+     "chipRect": {
+      "x": 237.3,
+      "y": 36,
+      "w": 21,
+      "h": 15
+     },
+     "chipText": "1×",
+     "chipFontVariant": "normal",
+     "chipFontFeature": "normal",
+     "labelContrast": 16.12
+    },
+    "rateCentering": {
+     "mobileChip": {
+      "pillRect": {
+       "x": 237.3,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "textRect": {
+       "x": 237.3,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "9px"
+     },
+     "desktopSpdBadge": {
+      "pillRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "textRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "8px"
+     }
+    },
+    "speedPanel": {
+     "opened": true,
+     "options": [
+      {
+       "value": "0.75",
+       "text": "0.75×",
+       "rect": {
+        "x": 86.5,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1",
+       "text": "1×",
+       "rect": {
+        "x": 132.5,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "true"
+      },
+      {
+       "value": "1.25",
+       "text": "1.25×",
+       "rect": {
+        "x": 178.5,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1.5",
+       "text": "1.5×",
+       "rect": {
+        "x": 224.5,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1.75",
+       "text": "1.75×",
+       "rect": {
+        "x": 270.5,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "2",
+       "text": "2×",
+       "rect": {
+        "x": 316.5,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      }
+     ]
+    },
+    "speedRates": {
+     "before": {
+      "analytics": {
+       "x": 91.5,
+       "y": 7,
+       "w": 98.5,
+       "h": 44
+      },
+      "play": {
+       "x": 219.8,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "search": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "chip": {
+       "x": 237.3,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      }
+     },
+     "rates": [
+      {
+       "selected": "0.75",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"0.75\"]').fir"
+      },
+      {
+       "selected": "1",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1\"]').first("
+      },
+      {
+       "selected": "1.25",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.25\"]').fir"
+      },
+      {
+       "selected": "1.5",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.5\"]').firs"
+      },
+      {
+       "selected": "1.75",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.75\"]').fir"
+      },
+      {
+       "selected": "2",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"2\"]').first("
+      }
+     ]
+    },
+    "escapeClosesSpeedPanel": {
+     "visibleOptionsAfterEscape": 0
+    },
+    "quizPre": {
+     "present": true,
+     "rect": {
+      "x": 50,
+      "y": 34336.8,
+      "w": 300.9,
+      "h": 46
+     },
+     "summaryText": "Проверь себя· 4 вопроса",
+     "summaryRect": {
+      "x": 51,
+      "y": 34337.8,
+      "w": 298.9,
+      "h": 44
+     },
+     "open": false
+    },
+    "quizOpen": {
+     "open": true,
+     "quizRect": {
+      "x": 50,
+      "y": 395.2,
+      "w": 300.9,
+      "h": 636.1
+     },
+     "innerRect": {
+      "x": 51,
+      "y": 440.2,
+      "w": 298.9,
+      "h": 590.1
+     },
+     "innerPosition": "static",
+     "innerBoxShadow": "none",
+     "cardCount": 0,
+     "overlaps": [],
+     "viewportBottom": 844,
+     "pageScrollBottom": 2646
+    },
+    "keyboard": [
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предсказал, что мальчик станет",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Сказал, что ребёнок «Учёным ст",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Пророчествовал, что Гилл переж",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предрёк ему мученическую смерт",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__item gb-relations-panel__item-",
+      "aria": "Входит в разделБиографии служи",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__atlas",
+      "aria": "✦Открыть окружение в АтласеПри",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Об авторе →",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Назад по серии · 1 из 6 · ~28 ",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Дальше по серии · 3 из 6 · ~39",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "atlas-node",
+      "aria": "ВведениеИсторический контекст2",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "m430",
+   "theme": "light",
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {
+    "header": [
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon",
+      "aria": "Назад",
+      "rect": {
+       "x": 0,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "reader-mobile-home gb-icon",
+      "aria": "На главную",
+      "rect": {
+       "x": 48,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "aria": "Открыть раздел «Аналитика»: определения и контекст статьи",
+      "rect": {
+       "x": 96,
+       "y": 7,
+       "w": 114,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-speed-badge mobile-spdbadge",
+      "aria": "Выбрать скорость, сейчас 1×",
+      "rect": {
+       "x": 214,
+       "y": 7,
+       "w": 28,
+       "h": 44
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember mobile-top-ember reader-mobile-play",
+      "aria": "Озвучка",
+      "rect": {
+       "x": 242,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon reader-mobile-top-search",
+      "aria": "Поиск по сайту",
+      "rect": {
+       "x": 290,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-action gb-icon reader-mobile-action--top-settings",
+      "aria": "Настройки чтения: тема, шрифт и вид текста",
+      "rect": {
+       "x": 338,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-save mobile-top-save",
+      "aria": "Добавить в Избранное",
+      "rect": {
+       "x": 386,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     }
+    ],
+    "analytics": {
+     "present": true,
+     "text": "Аналитика",
+     "triggerRect": {
+      "x": 96,
+      "y": 7,
+      "w": 114,
+      "h": 44
+     },
+     "labelRect": {
+      "x": 147.3,
+      "y": 21.8,
+      "w": 59,
+      "h": 14.4
+     },
+     "labelVisible": true,
+     "labelFont": {
+      "size": "12px",
+      "weight": "600",
+      "color": "rgb(36, 27, 21)"
+     },
+     "triggerBg": "rgba(0, 0, 0, 0)",
+     "labelInsideButton": true,
+     "tapAtLabelRightEnd": {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "inTrigger": true,
+      "inSpeed": false
+     },
+     "tapAtLabelCenter": {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "inTrigger": true,
+      "inSpeed": false
+     },
+     "speedBadgeRect": {
+      "x": 214,
+      "y": 7,
+      "w": 28,
+      "h": 44
+     },
+     "analyticsSpeedOverlap": false,
+     "chipRect": {
+      "x": 259.5,
+      "y": 36,
+      "w": 21,
+      "h": 15
+     },
+     "chipText": "1×",
+     "chipFontVariant": "normal",
+     "chipFontFeature": "normal",
+     "labelContrast": 1.24
+    },
+    "rateCentering": {
+     "mobileChip": {
+      "pillRect": {
+       "x": 259.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "textRect": {
+       "x": 259.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "9px"
+     },
+     "desktopSpdBadge": {
+      "pillRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "textRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "8px"
+     }
+    },
+    "speedPanel": {
+     "opened": true,
+     "options": [
+      {
+       "value": "0.75",
+       "text": "0.75×",
+       "rect": {
+        "x": 96,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1",
+       "text": "1×",
+       "rect": {
+        "x": 142,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "true"
+      },
+      {
+       "value": "1.25",
+       "text": "1.25×",
+       "rect": {
+        "x": 188,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1.5",
+       "text": "1.5×",
+       "rect": {
+        "x": 234,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1.75",
+       "text": "1.75×",
+       "rect": {
+        "x": 280,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "2",
+       "text": "2×",
+       "rect": {
+        "x": 326,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      }
+     ]
+    },
+    "speedRates": {
+     "before": {
+      "analytics": {
+       "x": 96,
+       "y": 7,
+       "w": 114,
+       "h": 44
+      },
+      "play": {
+       "x": 242,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "search": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "chip": {
+       "x": 259.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      }
+     },
+     "rates": [
+      {
+       "selected": "0.75",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"0.75\"]').fir"
+      },
+      {
+       "selected": "1",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1\"]').first("
+      },
+      {
+       "selected": "1.25",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.25\"]').fir"
+      },
+      {
+       "selected": "1.5",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.5\"]').firs"
+      },
+      {
+       "selected": "1.75",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.75\"]').fir"
+      },
+      {
+       "selected": "2",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"2\"]').first("
+      }
+     ]
+    },
+    "escapeClosesSpeedPanel": {
+     "visibleOptionsAfterEscape": 0
+    },
+    "quizPre": {
+     "present": true,
+     "rect": {
+      "x": 51.2,
+      "y": 32643.6,
+      "w": 327.6,
+      "h": 46
+     },
+     "summaryText": "Проверь себя· 4 вопроса",
+     "summaryRect": {
+      "x": 52.2,
+      "y": 32644.6,
+      "w": 325.6,
+      "h": 44
+     },
+     "open": false
+    },
+    "quizOpen": {
+     "open": true,
+     "quizRect": {
+      "x": 51.2,
+      "y": 438.9,
+      "w": 327.6,
+      "h": 615.8
+     },
+     "innerRect": {
+      "x": 52.2,
+      "y": 483.9,
+      "w": 325.6,
+      "h": 569.8
+     },
+     "innerPosition": "static",
+     "innerBoxShadow": "none",
+     "cardCount": 0,
+     "overlaps": [],
+     "viewportBottom": 932,
+     "pageScrollBottom": 2488
+    },
+    "keyboard": [
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предсказал, что мальчик станет",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Сказал, что ребёнок «Учёным ст",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Пророчествовал, что Гилл переж",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предрёк ему мученическую смерт",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__item gb-relations-panel__item-",
+      "aria": "Входит в разделБиографии служи",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__atlas",
+      "aria": "✦Открыть окружение в АтласеПри",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Об авторе →",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Назад по серии · 1 из 6 · ~28 ",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Дальше по серии · 3 из 6 · ~39",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "atlas-node",
+      "aria": "ВведениеИсторический контекст2",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "m430",
+   "theme": "dark",
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {
+    "header": [
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon",
+      "aria": "Назад",
+      "rect": {
+       "x": 0,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "reader-mobile-home gb-icon",
+      "aria": "На главную",
+      "rect": {
+       "x": 48,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "aria": "Открыть раздел «Аналитика»: определения и контекст статьи",
+      "rect": {
+       "x": 96,
+       "y": 7,
+       "w": 114,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-speed-badge mobile-spdbadge",
+      "aria": "Выбрать скорость, сейчас 1×",
+      "rect": {
+       "x": 214,
+       "y": 7,
+       "w": 28,
+       "h": 44
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-ember mobile-top-ember reader-mobile-play",
+      "aria": "Озвучка",
+      "rect": {
+       "x": 242,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-icon reader-mobile-top-search",
+      "aria": "Поиск по сайту",
+      "rect": {
+       "x": 290,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-action gb-icon reader-mobile-action--top-settings",
+      "aria": "Настройки чтения: тема, шрифт и вид текста",
+      "rect": {
+       "x": 338,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gb-save mobile-top-save",
+      "aria": "Добавить в Избранное",
+      "rect": {
+       "x": 386,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "ok44": true
+     }
+    ],
+    "analytics": {
+     "present": true,
+     "text": "Аналитика",
+     "triggerRect": {
+      "x": 96,
+      "y": 7,
+      "w": 114,
+      "h": 44
+     },
+     "labelRect": {
+      "x": 147.3,
+      "y": 21.8,
+      "w": 59,
+      "h": 14.4
+     },
+     "labelVisible": true,
+     "labelFont": {
+      "size": "12px",
+      "weight": "600",
+      "color": "rgb(230, 225, 215)"
+     },
+     "triggerBg": "rgba(0, 0, 0, 0)",
+     "labelInsideButton": true,
+     "tapAtLabelRightEnd": {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "inTrigger": true,
+      "inSpeed": false
+     },
+     "tapAtLabelCenter": {
+      "tag": "BUTTON",
+      "cls": "reader-mobile-menu-trigger",
+      "inTrigger": true,
+      "inSpeed": false
+     },
+     "speedBadgeRect": {
+      "x": 214,
+      "y": 7,
+      "w": 28,
+      "h": 44
+     },
+     "analyticsSpeedOverlap": false,
+     "chipRect": {
+      "x": 259.5,
+      "y": 36,
+      "w": 21,
+      "h": 15
+     },
+     "chipText": "1×",
+     "chipFontVariant": "normal",
+     "chipFontFeature": "normal",
+     "labelContrast": 16.12
+    },
+    "rateCentering": {
+     "mobileChip": {
+      "pillRect": {
+       "x": 259.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "textRect": {
+       "x": 259.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "9px"
+     },
+     "desktopSpdBadge": {
+      "pillRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "textRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "8px"
+     }
+    },
+    "speedPanel": {
+     "opened": true,
+     "options": [
+      {
+       "value": "0.75",
+       "text": "0.75×",
+       "rect": {
+        "x": 96,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1",
+       "text": "1×",
+       "rect": {
+        "x": 142,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "true"
+      },
+      {
+       "value": "1.25",
+       "text": "1.25×",
+       "rect": {
+        "x": 188,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1.5",
+       "text": "1.5×",
+       "rect": {
+        "x": 234,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "1.75",
+       "text": "1.75×",
+       "rect": {
+        "x": 280,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      },
+      {
+       "value": "2",
+       "text": "2×",
+       "rect": {
+        "x": 326,
+        "y": 7,
+        "w": 44,
+        "h": 44
+       },
+       "checked": "false"
+      }
+     ]
+    },
+    "speedRates": {
+     "before": {
+      "analytics": {
+       "x": 96,
+       "y": 7,
+       "w": 114,
+       "h": 44
+      },
+      "play": {
+       "x": 242,
+       "y": 7,
+       "w": 44,
+       "h": 44
+      },
+      "search": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "chip": {
+       "x": 259.5,
+       "y": 36,
+       "w": 21,
+       "h": 15
+      }
+     },
+     "rates": [
+      {
+       "selected": "0.75",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"0.75\"]').fir"
+      },
+      {
+       "selected": "1",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1\"]').first("
+      },
+      {
+       "selected": "1.25",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.25\"]').fir"
+      },
+      {
+       "selected": "1.5",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.5\"]').firs"
+      },
+      {
+       "selected": "1.75",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"1.75\"]').fir"
+      },
+      {
+       "selected": "2",
+       "error": "locator.click: Timeout 2000ms exceeded.\nCall log:\n  - waiting for locator('[data-speed=\"2\"]').first("
+      }
+     ]
+    },
+    "escapeClosesSpeedPanel": {
+     "visibleOptionsAfterEscape": 0
+    },
+    "quizPre": {
+     "present": true,
+     "rect": {
+      "x": 51.2,
+      "y": 32643.6,
+      "w": 327.6,
+      "h": 46
+     },
+     "summaryText": "Проверь себя· 4 вопроса",
+     "summaryRect": {
+      "x": 52.2,
+      "y": 32644.6,
+      "w": 325.6,
+      "h": 44
+     },
+     "open": false
+    },
+    "quizOpen": {
+     "open": true,
+     "quizRect": {
+      "x": 51.2,
+      "y": 438.9,
+      "w": 327.6,
+      "h": 615.8
+     },
+     "innerRect": {
+      "x": 52.2,
+      "y": 483.9,
+      "w": 325.6,
+      "h": 569.8
+     },
+     "innerPosition": "static",
+     "innerBoxShadow": "none",
+     "cardCount": 0,
+     "overlaps": [],
+     "viewportBottom": 932,
+     "pageScrollBottom": 2488
+    },
+    "keyboard": [
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предсказал, что мальчик станет",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Сказал, что ребёнок «Учёным ст",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Пророчествовал, что Гилл переж",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предрёк ему мученическую смерт",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__item gb-relations-panel__item-",
+      "aria": "Входит в разделБиографии служи",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__atlas",
+      "aria": "✦Открыть окружение в АтласеПри",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Об авторе →",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Назад по серии · 1 из 6 · ~28 ",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Дальше по серии · 3 из 6 · ~39",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "atlas-node",
+      "aria": "ВведениеИсторический контекст2",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "d1121",
+   "theme": "light",
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {
+    "header": [
+     {
+      "tag": "A",
+      "cls": "skip-link",
+      "aria": "Перейти к содержимому",
+      "rect": {
+       "x": 461.5,
+       "y": -36.8,
+       "w": 198,
+       "h": 33.5
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-back",
+      "aria": "Назад",
+      "rect": {
+       "x": 12,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-home",
+      "aria": "На главную",
+      "rect": {
+       "x": 54,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-rail-fold-toggle",
+      "aria": "Свернуть оглавление",
+      "rect": {
+       "x": 243,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "Введение28 минИсторическ",
+      "rect": {
+       "x": 10,
+       "y": 150,
+       "w": 271,
+       "h": 110
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs2-toch-toggle",
+      "aria": "Свернуть оглавление части",
+      "rect": {
+       "x": 247,
+       "y": 374.6,
+       "w": 28,
+       "h": 28
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-active",
+      "aria": "I. Становление и призван",
+      "rect": {
+       "x": 40,
+       "y": 411.6,
+       "w": 223,
+       "h": 29
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Самообразование вне унив",
+      "rect": {
+       "x": 40,
+       "y": 440.6,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Риппоновское предание об",
+      "rect": {
+       "x": 40,
+       "y": 481.6,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Грамматическая школа, кн",
+      "rect": {
+       "x": 40,
+       "y": 522.6,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Бытие 3:9 — вопрос, изме",
+      "rect": {
+       "x": 40,
+       "y": 563.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "II. Пасторское служение ",
+      "rect": {
+       "x": 40,
+       "y": 604.5,
+       "w": 223,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Хорслидаун: пятьдесят од",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Евангельская активность:",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 54.5
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Декларация Козьего Двора",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Проповедь отца на похоро",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Семья: дети, зять-издате",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Рукоположение 22 марта 1",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Личные высказывания: тол",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Кеттеринг, Саутварк и пр",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Проверь себя",
+      "rect": {
+       "x": 40,
+       "y": 648.5,
+       "w": 223,
+       "h": 29
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "II39 минЧасть II. Учёный",
+      "rect": {
+       "x": 10,
+       "y": 700.5,
+       "w": 271,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "III71 минЧасть III. Экзе",
+      "rect": {
+       "x": 10,
+       "y": 758.6,
+       "w": 271,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "IV54 минЧасть IV. Наслед",
+      "rect": {
+       "x": 10,
+       "y": 816.7,
+       "w": 271,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "Справочник15 минСправочн",
+      "rect": {
+       "x": 10,
+       "y": 874.8,
+       "w": 271,
+       "h": 110
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn gbs-rail-menu-btn",
+      "aria": "Открыть меню",
+      "rect": {
+       "x": 8,
+       "y": 754,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Настройки чтения",
+      "rect": {
+       "x": 94.3,
+       "y": 754,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Скачать или распечатать",
+      "rect": {
+       "x": 172.7,
+       "y": 754,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Поделиться",
+      "rect": {
+       "x": 251,
+       "y": 754,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "breadcrumb__link",
+      "aria": "⌂ Главная",
+      "rect": {
+       "x": 346.3,
+       "y": 85.5,
+       "w": 60.9,
+       "h": 23.8
+      },
+      "ok44": false
+     }
+    ],
+    "rateCentering": {
+     "mobileChip": {
+      "pillRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "textRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "9px"
+     },
+     "desktopSpdBadge": {
+      "pillRect": {
+       "x": 1057,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "textRect": {
+       "x": 1057,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "lining-nums tabular-nums",
+      "fontFeatureSettings": "\"lnum\", \"onum\" 0, \"tnum\"",
+      "fontSize": "9px"
+     }
+    },
+    "speedError": "locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('.gbs-rail-spdbadge').first()\n    - locator resolved to <span aria-hidden=\"true\" id=\"g",
+    "quizPre": {
+     "present": true,
+     "rect": {
+      "x": 346.3,
+      "y": 33173.9,
+      "w": 428.5,
+      "h": 46
+     },
+     "summaryText": "Проверь себя· 4 вопроса",
+     "summaryRect": {
+      "x": 347.3,
+      "y": 33174.9,
+      "w": 426.5,
+      "h": 44
+     },
+     "open": false
+    },
+    "railToggles": [
+     {
+      "cls": "gb-study-inline-launch",
+      "aria": null
+     }
+    ],
+    "quizOpen": {
+     "open": true,
+     "quizRect": {
+      "x": 346.3,
+      "y": 377.5,
+      "w": 428.5,
+      "h": 515.2
+     },
+     "innerRect": {
+      "x": 347.3,
+      "y": 422.5,
+      "w": 426.5,
+      "h": 469.2
+     },
+     "innerPosition": "static",
+     "innerBoxShadow": "none",
+     "cardCount": 0,
+     "overlaps": [],
+     "viewportBottom": 800,
+     "pageScrollBottom": 2833
+    },
+    "keyboard": [
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предсказал, что мальчик станет",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Сказал, что ребёнок «Учёным ст",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Пророчествовал, что Гилл переж",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предрёк ему мученическую смерт",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__item gb-relations-panel__item-",
+      "aria": "Входит в разделБиографии служи",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__atlas",
+      "aria": "✦Открыть окружение в АтласеПри",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Об авторе →",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Назад по серии · 1 из 6 · ~28 ",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Дальше по серии · 3 из 6 · ~39",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "atlas-node",
+      "aria": "ВведениеИсторический контекст2",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "d1121",
+   "theme": "dark",
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {
+    "header": [
+     {
+      "tag": "A",
+      "cls": "skip-link",
+      "aria": "Перейти к содержимому",
+      "rect": {
+       "x": 461.5,
+       "y": -36.8,
+       "w": 198,
+       "h": 33.5
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-back",
+      "aria": "Назад",
+      "rect": {
+       "x": 12,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-home",
+      "aria": "На главную",
+      "rect": {
+       "x": 54,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-rail-fold-toggle",
+      "aria": "Свернуть оглавление",
+      "rect": {
+       "x": 243,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "Введение28 минИсторическ",
+      "rect": {
+       "x": 10,
+       "y": 150,
+       "w": 271,
+       "h": 110
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs2-toch-toggle",
+      "aria": "Свернуть оглавление части",
+      "rect": {
+       "x": 247,
+       "y": 374.6,
+       "w": 28,
+       "h": 28
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-active",
+      "aria": "I. Становление и призван",
+      "rect": {
+       "x": 40,
+       "y": 411.6,
+       "w": 223,
+       "h": 29
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Самообразование вне унив",
+      "rect": {
+       "x": 40,
+       "y": 440.6,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Риппоновское предание об",
+      "rect": {
+       "x": 40,
+       "y": 481.6,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Грамматическая школа, кн",
+      "rect": {
+       "x": 40,
+       "y": 522.6,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Бытие 3:9 — вопрос, изме",
+      "rect": {
+       "x": 40,
+       "y": 563.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "II. Пасторское служение ",
+      "rect": {
+       "x": 40,
+       "y": 604.5,
+       "w": 223,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Хорслидаун: пятьдесят од",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Евангельская активность:",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 54.5
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Декларация Козьего Двора",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Проповедь отца на похоро",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Семья: дети, зять-издате",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Рукоположение 22 марта 1",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Личные высказывания: тол",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Кеттеринг, Саутварк и пр",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Проверь себя",
+      "rect": {
+       "x": 40,
+       "y": 648.5,
+       "w": 223,
+       "h": 29
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "II39 минЧасть II. Учёный",
+      "rect": {
+       "x": 10,
+       "y": 700.5,
+       "w": 271,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "III71 минЧасть III. Экзе",
+      "rect": {
+       "x": 10,
+       "y": 758.6,
+       "w": 271,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "IV54 минЧасть IV. Наслед",
+      "rect": {
+       "x": 10,
+       "y": 816.7,
+       "w": 271,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "Справочник15 минСправочн",
+      "rect": {
+       "x": 10,
+       "y": 874.8,
+       "w": 271,
+       "h": 110
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn gbs-rail-menu-btn",
+      "aria": "Открыть меню",
+      "rect": {
+       "x": 8,
+       "y": 754,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Настройки чтения",
+      "rect": {
+       "x": 94.3,
+       "y": 754,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Скачать или распечатать",
+      "rect": {
+       "x": 172.7,
+       "y": 754,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Поделиться",
+      "rect": {
+       "x": 251,
+       "y": 754,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "breadcrumb__link",
+      "aria": "⌂ Главная",
+      "rect": {
+       "x": 346.3,
+       "y": 85.5,
+       "w": 60.9,
+       "h": 23.8
+      },
+      "ok44": false
+     }
+    ],
+    "rateCentering": {
+     "mobileChip": {
+      "pillRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "textRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "9px"
+     },
+     "desktopSpdBadge": {
+      "pillRect": {
+       "x": 1057,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "textRect": {
+       "x": 1057,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "lining-nums tabular-nums",
+      "fontFeatureSettings": "\"lnum\", \"onum\" 0, \"tnum\"",
+      "fontSize": "9px"
+     }
+    },
+    "speedError": "locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('.gbs-rail-spdbadge').first()\n    - locator resolved to <span aria-hidden=\"true\" id=\"g",
+    "quizPre": {
+     "present": true,
+     "rect": {
+      "x": 346.3,
+      "y": 33173.9,
+      "w": 428.5,
+      "h": 46
+     },
+     "summaryText": "Проверь себя· 4 вопроса",
+     "summaryRect": {
+      "x": 347.3,
+      "y": 33174.9,
+      "w": 426.5,
+      "h": 44
+     },
+     "open": false
+    },
+    "railToggles": [
+     {
+      "cls": "gb-study-inline-launch",
+      "aria": null
+     }
+    ],
+    "quizOpen": {
+     "open": true,
+     "quizRect": {
+      "x": 346.3,
+      "y": 377.1,
+      "w": 428.5,
+      "h": 515.2
+     },
+     "innerRect": {
+      "x": 347.3,
+      "y": 422.1,
+      "w": 426.5,
+      "h": 469.2
+     },
+     "innerPosition": "static",
+     "innerBoxShadow": "none",
+     "cardCount": 0,
+     "overlaps": [],
+     "viewportBottom": 800,
+     "pageScrollBottom": 2833
+    },
+    "keyboard": [
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предсказал, что мальчик станет",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Сказал, что ребёнок «Учёным ст",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Пророчествовал, что Гилл переж",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предрёк ему мученическую смерт",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__item gb-relations-panel__item-",
+      "aria": "Входит в разделБиографии служи",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__atlas",
+      "aria": "✦Открыть окружение в АтласеПри",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Об авторе →",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Назад по серии · 1 из 6 · ~28 ",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Дальше по серии · 3 из 6 · ~39",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "atlas-node",
+      "aria": "ВведениеИсторический контекст2",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "d1188",
+   "theme": "light",
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {
+    "header": [
+     {
+      "tag": "A",
+      "cls": "skip-link",
+      "aria": "Перейти к содержимому",
+      "rect": {
+       "x": 495,
+       "y": -36.8,
+       "w": 198,
+       "h": 33.5
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-back",
+      "aria": "Назад",
+      "rect": {
+       "x": 12,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-home",
+      "aria": "На главную",
+      "rect": {
+       "x": 54,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-rail-fold-toggle",
+      "aria": "Свернуть оглавление",
+      "rect": {
+       "x": 243,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "Введение28 минИсторическ",
+      "rect": {
+       "x": 10,
+       "y": 150,
+       "w": 271,
+       "h": 110
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs2-toch-toggle",
+      "aria": "Свернуть оглавление части",
+      "rect": {
+       "x": 247,
+       "y": 374.6,
+       "w": 28,
+       "h": 28
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-active",
+      "aria": "I. Становление и призван",
+      "rect": {
+       "x": 40,
+       "y": 411.6,
+       "w": 223,
+       "h": 29
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Самообразование вне унив",
+      "rect": {
+       "x": 40,
+       "y": 440.6,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Риппоновское предание об",
+      "rect": {
+       "x": 40,
+       "y": 481.6,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Грамматическая школа, кн",
+      "rect": {
+       "x": 40,
+       "y": 522.6,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Бытие 3:9 — вопрос, изме",
+      "rect": {
+       "x": 40,
+       "y": 563.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "II. Пасторское служение ",
+      "rect": {
+       "x": 40,
+       "y": 604.5,
+       "w": 223,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Хорслидаун: пятьдесят од",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Евангельская активность:",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 54.5
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Декларация Козьего Двора",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Проповедь отца на похоро",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Семья: дети, зять-издате",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Рукоположение 22 марта 1",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Личные высказывания: тол",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Кеттеринг, Саутварк и пр",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Проверь себя",
+      "rect": {
+       "x": 40,
+       "y": 648.5,
+       "w": 223,
+       "h": 29
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "II39 минЧасть II. Учёный",
+      "rect": {
+       "x": 10,
+       "y": 700.5,
+       "w": 271,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "III71 минЧасть III. Экзе",
+      "rect": {
+       "x": 10,
+       "y": 758.6,
+       "w": 271,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "IV54 минЧасть IV. Наслед",
+      "rect": {
+       "x": 10,
+       "y": 816.7,
+       "w": 271,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "Справочник15 минСправочн",
+      "rect": {
+       "x": 10,
+       "y": 874.8,
+       "w": 271,
+       "h": 110
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn gbs-rail-menu-btn",
+      "aria": "Открыть меню",
+      "rect": {
+       "x": 8,
+       "y": 754,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Настройки чтения",
+      "rect": {
+       "x": 94.3,
+       "y": 754,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Скачать или распечатать",
+      "rect": {
+       "x": 172.7,
+       "y": 754,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Поделиться",
+      "rect": {
+       "x": 251,
+       "y": 754,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "breadcrumb__link",
+      "aria": "⌂ Главная",
+      "rect": {
+       "x": 348.1,
+       "y": 90.2,
+       "w": 60.9,
+       "h": 23.8
+      },
+      "ok44": false
+     }
+    ],
+    "rateCentering": {
+     "mobileChip": {
+      "pillRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "textRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "9px"
+     },
+     "desktopSpdBadge": {
+      "pillRect": {
+       "x": 1120.7,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "textRect": {
+       "x": 1120.7,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "lining-nums tabular-nums",
+      "fontFeatureSettings": "\"lnum\", \"onum\" 0, \"tnum\"",
+      "fontSize": "9px"
+     }
+    },
+    "speedError": "locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('.gbs-rail-spdbadge').first()\n    - locator resolved to <span aria-hidden=\"true\" id=\"g",
+    "quizPre": {
+     "present": true,
+     "rect": {
+      "x": 348.1,
+      "y": 29893.8,
+      "w": 491.9,
+      "h": 46
+     },
+     "summaryText": "Проверь себя· 4 вопроса",
+     "summaryRect": {
+      "x": 349.1,
+      "y": 29894.8,
+      "w": 489.9,
+      "h": 44
+     },
+     "open": false
+    },
+    "railToggles": [
+     {
+      "cls": "gb-study-inline-launch",
+      "aria": null
+     }
+    ],
+    "quizOpen": {
+     "open": true,
+     "quizRect": {
+      "x": 348.1,
+      "y": 377.4,
+      "w": 491.9,
+      "h": 496.6
+     },
+     "innerRect": {
+      "x": 349.1,
+      "y": 422.4,
+      "w": 489.9,
+      "h": 450.6
+     },
+     "innerPosition": "static",
+     "innerBoxShadow": "none",
+     "cardCount": 0,
+     "overlaps": [],
+     "viewportBottom": 800,
+     "pageScrollBottom": 2580
+    },
+    "keyboard": [
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предсказал, что мальчик станет",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Сказал, что ребёнок «Учёным ст",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Пророчествовал, что Гилл переж",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предрёк ему мученическую смерт",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__item gb-relations-panel__item-",
+      "aria": "Входит в разделБиографии служи",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__atlas",
+      "aria": "✦Открыть окружение в АтласеПри",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Об авторе →",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Назад по серии · 1 из 6 · ~28 ",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Дальше по серии · 3 из 6 · ~39",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "atlas-node",
+      "aria": "ВведениеИсторический контекст2",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "d1188",
+   "theme": "dark",
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {
+    "header": [
+     {
+      "tag": "A",
+      "cls": "skip-link",
+      "aria": "Перейти к содержимому",
+      "rect": {
+       "x": 495,
+       "y": -36.8,
+       "w": 198,
+       "h": 33.5
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-back",
+      "aria": "Назад",
+      "rect": {
+       "x": 12,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-home",
+      "aria": "На главную",
+      "rect": {
+       "x": 54,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-rail-fold-toggle",
+      "aria": "Свернуть оглавление",
+      "rect": {
+       "x": 243,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "Введение28 минИсторическ",
+      "rect": {
+       "x": 10,
+       "y": 150,
+       "w": 271,
+       "h": 110
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs2-toch-toggle",
+      "aria": "Свернуть оглавление части",
+      "rect": {
+       "x": 247,
+       "y": 374.6,
+       "w": 28,
+       "h": 28
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-active",
+      "aria": "I. Становление и призван",
+      "rect": {
+       "x": 40,
+       "y": 411.6,
+       "w": 223,
+       "h": 29
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Самообразование вне унив",
+      "rect": {
+       "x": 40,
+       "y": 440.6,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Риппоновское предание об",
+      "rect": {
+       "x": 40,
+       "y": 481.6,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Грамматическая школа, кн",
+      "rect": {
+       "x": 40,
+       "y": 522.6,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Бытие 3:9 — вопрос, изме",
+      "rect": {
+       "x": 40,
+       "y": 563.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "II. Пасторское служение ",
+      "rect": {
+       "x": 40,
+       "y": 604.5,
+       "w": 223,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Хорслидаун: пятьдесят од",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Евангельская активность:",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 54.5
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Декларация Козьего Двора",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Проповедь отца на похоро",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Семья: дети, зять-издате",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Рукоположение 22 марта 1",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Личные высказывания: тол",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Кеттеринг, Саутварк и пр",
+      "rect": {
+       "x": 40,
+       "y": 642.5,
+       "w": 223,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Проверь себя",
+      "rect": {
+       "x": 40,
+       "y": 648.5,
+       "w": 223,
+       "h": 29
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "II39 минЧасть II. Учёный",
+      "rect": {
+       "x": 10,
+       "y": 700.5,
+       "w": 271,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "III71 минЧасть III. Экзе",
+      "rect": {
+       "x": 10,
+       "y": 758.6,
+       "w": 271,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "IV54 минЧасть IV. Наслед",
+      "rect": {
+       "x": 10,
+       "y": 816.7,
+       "w": 271,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "Справочник15 минСправочн",
+      "rect": {
+       "x": 10,
+       "y": 874.8,
+       "w": 271,
+       "h": 110
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn gbs-rail-menu-btn",
+      "aria": "Открыть меню",
+      "rect": {
+       "x": 8,
+       "y": 754,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Настройки чтения",
+      "rect": {
+       "x": 94.3,
+       "y": 754,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Скачать или распечатать",
+      "rect": {
+       "x": 172.7,
+       "y": 754,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Поделиться",
+      "rect": {
+       "x": 251,
+       "y": 754,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "breadcrumb__link",
+      "aria": "⌂ Главная",
+      "rect": {
+       "x": 348.1,
+       "y": 90.2,
+       "w": 60.9,
+       "h": 23.8
+      },
+      "ok44": false
+     }
+    ],
+    "rateCentering": {
+     "mobileChip": {
+      "pillRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "textRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "9px"
+     },
+     "desktopSpdBadge": {
+      "pillRect": {
+       "x": 1120.7,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "textRect": {
+       "x": 1120.7,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "lining-nums tabular-nums",
+      "fontFeatureSettings": "\"lnum\", \"onum\" 0, \"tnum\"",
+      "fontSize": "9px"
+     }
+    },
+    "speedError": "locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('.gbs-rail-spdbadge').first()\n    - locator resolved to <span aria-hidden=\"true\" id=\"g",
+    "quizPre": {
+     "present": true,
+     "rect": {
+      "x": 348.1,
+      "y": 29893.8,
+      "w": 491.9,
+      "h": 46
+     },
+     "summaryText": "Проверь себя· 4 вопроса",
+     "summaryRect": {
+      "x": 349.1,
+      "y": 29894.8,
+      "w": 489.9,
+      "h": 44
+     },
+     "open": false
+    },
+    "railToggles": [
+     {
+      "cls": "gb-study-inline-launch",
+      "aria": null
+     }
+    ],
+    "quizOpen": {
+     "open": true,
+     "quizRect": {
+      "x": 348.1,
+      "y": 377.4,
+      "w": 491.9,
+      "h": 496.6
+     },
+     "innerRect": {
+      "x": 349.1,
+      "y": 422.4,
+      "w": 489.9,
+      "h": 450.6
+     },
+     "innerPosition": "static",
+     "innerBoxShadow": "none",
+     "cardCount": 0,
+     "overlaps": [],
+     "viewportBottom": 800,
+     "pageScrollBottom": 2580
+    },
+    "keyboard": [
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предсказал, что мальчик станет",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Сказал, что ребёнок «Учёным ст",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Пророчествовал, что Гилл переж",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предрёк ему мученическую смерт",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__item gb-relations-panel__item-",
+      "aria": "Входит в разделБиографии служи",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__atlas",
+      "aria": "✦Открыть окружение в АтласеПри",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Об авторе →",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Назад по серии · 1 из 6 · ~28 ",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Дальше по серии · 3 из 6 · ~39",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "atlas-node",
+      "aria": "ВведениеИсторический контекст2",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "d1366",
+   "theme": "light",
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {
+    "header": [
+     {
+      "tag": "A",
+      "cls": "skip-link",
+      "aria": "Перейти к содержимому",
+      "rect": {
+       "x": 584,
+       "y": -36.8,
+       "w": 198,
+       "h": 33.5
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-back",
+      "aria": "Назад",
+      "rect": {
+       "x": 12,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-home",
+      "aria": "На главную",
+      "rect": {
+       "x": 54,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-rail-fold-toggle",
+      "aria": "Свернуть оглавление",
+      "rect": {
+       "x": 251.5,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "Введение28 минИсторическ",
+      "rect": {
+       "x": 10,
+       "y": 94,
+       "w": 279.5,
+       "h": 110
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs2-toch-toggle",
+      "aria": "Свернуть оглавление части",
+      "rect": {
+       "x": 255.5,
+       "y": 318.6,
+       "w": 28,
+       "h": 28
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-active",
+      "aria": "I. Становление и призван",
+      "rect": {
+       "x": 40,
+       "y": 355.6,
+       "w": 231.5,
+       "h": 29
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Самообразование вне унив",
+      "rect": {
+       "x": 40,
+       "y": 384.6,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Риппоновское предание об",
+      "rect": {
+       "x": 40,
+       "y": 425.6,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Грамматическая школа, кн",
+      "rect": {
+       "x": 40,
+       "y": 466.6,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Бытие 3:9 — вопрос, изме",
+      "rect": {
+       "x": 40,
+       "y": 507.5,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "II. Пасторское служение ",
+      "rect": {
+       "x": 40,
+       "y": 548.5,
+       "w": 231.5,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Хорслидаун: пятьдесят од",
+      "rect": {
+       "x": 40,
+       "y": 586.5,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Евангельская активность:",
+      "rect": {
+       "x": 40,
+       "y": 586.5,
+       "w": 231.5,
+       "h": 54.5
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Декларация Козьего Двора",
+      "rect": {
+       "x": 40,
+       "y": 586.5,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Проповедь отца на похоро",
+      "rect": {
+       "x": 40,
+       "y": 586.5,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Семья: дети, зять-издате",
+      "rect": {
+       "x": 40,
+       "y": 586.5,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Рукоположение 22 марта 1",
+      "rect": {
+       "x": 40,
+       "y": 586.5,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Личные высказывания: тол",
+      "rect": {
+       "x": 40,
+       "y": 586.5,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Кеттеринг, Саутварк и пр",
+      "rect": {
+       "x": 40,
+       "y": 586.5,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Проверь себя",
+      "rect": {
+       "x": 40,
+       "y": 592.5,
+       "w": 231.5,
+       "h": 29
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "II39 минЧасть II. Учёный",
+      "rect": {
+       "x": 10,
+       "y": 644.5,
+       "w": 279.5,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "III71 минЧасть III. Экзе",
+      "rect": {
+       "x": 10,
+       "y": 702.6,
+       "w": 279.5,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "IV54 минЧасть IV. Наслед",
+      "rect": {
+       "x": 10,
+       "y": 760.7,
+       "w": 279.5,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "Справочник15 минСправочн",
+      "rect": {
+       "x": 10,
+       "y": 818.8,
+       "w": 279.5,
+       "h": 110
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn gbs-rail-menu-btn",
+      "aria": "Открыть меню",
+      "rect": {
+       "x": 8,
+       "y": 722,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Настройки чтения",
+      "rect": {
+       "x": 97.2,
+       "y": 722,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Скачать или распечатать",
+      "rect": {
+       "x": 178.3,
+       "y": 722,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Поделиться",
+      "rect": {
+       "x": 259.5,
+       "y": 722,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "breadcrumb__link",
+      "aria": "⌂ Главная",
+      "rect": {
+       "x": 361.4,
+       "y": 102.6,
+       "w": 60.9,
+       "h": 23.8
+      },
+      "ok44": false
+     }
+    ],
+    "rateCentering": {
+     "mobileChip": {
+      "pillRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "textRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "11px"
+     },
+     "desktopSpdBadge": {
+      "pillRect": {
+       "x": 1289.8,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "textRect": {
+       "x": 1289.8,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "lining-nums tabular-nums",
+      "fontFeatureSettings": "\"lnum\", \"onum\" 0, \"tnum\"",
+      "fontSize": "9px"
+     }
+    },
+    "speedError": "locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('.gbs-rail-spdbadge').first()\n    - locator resolved to <span aria-hidden=\"true\" id=\"g",
+    "quizPre": {
+     "present": true,
+     "rect": {
+      "x": 361.4,
+      "y": 25265.3,
+      "w": 643.2,
+      "h": 46
+     },
+     "summaryText": "Проверь себя· 4 вопроса",
+     "summaryRect": {
+      "x": 362.4,
+      "y": 25266.3,
+      "w": 641.2,
+      "h": 44
+     },
+     "open": false
+    },
+    "railToggles": [
+     {
+      "cls": "gb-study-inline-launch",
+      "aria": null
+     }
+    ],
+    "quizOpen": {
+     "open": true,
+     "quizRect": {
+      "x": 361.4,
+      "y": 361.2,
+      "w": 643.2,
+      "h": 416.8
+     },
+     "innerRect": {
+      "x": 362.4,
+      "y": 406.2,
+      "w": 641.2,
+      "h": 370.8
+     },
+     "innerPosition": "static",
+     "innerBoxShadow": "none",
+     "cardCount": 0,
+     "overlaps": [],
+     "viewportBottom": 768,
+     "pageScrollBottom": 2363
+    },
+    "keyboard": [
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предсказал, что мальчик станет",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Сказал, что ребёнок «Учёным ст",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Пророчествовал, что Гилл переж",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предрёк ему мученическую смерт",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "heading-anchor",
+      "aria": "Скопировать ссылку на раздел",
+      "outlineStyle": "none",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__item gb-relations-panel__item-",
+      "aria": "Входит в разделБиографии служи",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__atlas",
+      "aria": "✦Открыть окружение в АтласеПри",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Об авторе →",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Назад по серии · 1 из 6 · ~28 ",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Дальше по серии · 3 из 6 · ~39",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "d1366",
+   "theme": "dark",
+   "route": "/articles/dzhon-gill-chast-1-chelovek/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {
+    "header": [
+     {
+      "tag": "A",
+      "cls": "skip-link",
+      "aria": "Перейти к содержимому",
+      "rect": {
+       "x": 584,
+       "y": -36.8,
+       "w": 198,
+       "h": 33.5
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-back",
+      "aria": "Назад",
+      "rect": {
+       "x": 12,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-home",
+      "aria": "На главную",
+      "rect": {
+       "x": 54,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "reader-rail-fold-toggle",
+      "aria": "Свернуть оглавление",
+      "rect": {
+       "x": 251.5,
+       "y": 8.5,
+       "w": 36,
+       "h": 36
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "Введение28 минИсторическ",
+      "rect": {
+       "x": 10,
+       "y": 94,
+       "w": 279.5,
+       "h": 110
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs2-toch-toggle",
+      "aria": "Свернуть оглавление части",
+      "rect": {
+       "x": 255.5,
+       "y": 318.6,
+       "w": 28,
+       "h": 28
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-active",
+      "aria": "I. Становление и призван",
+      "rect": {
+       "x": 40,
+       "y": 355.6,
+       "w": 231.5,
+       "h": 29
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Самообразование вне унив",
+      "rect": {
+       "x": 40,
+       "y": 384.6,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Риппоновское предание об",
+      "rect": {
+       "x": 40,
+       "y": 425.6,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Грамматическая школа, кн",
+      "rect": {
+       "x": 40,
+       "y": 466.6,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Бытие 3:9 — вопрос, изме",
+      "rect": {
+       "x": 40,
+       "y": 507.5,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "II. Пасторское служение ",
+      "rect": {
+       "x": 40,
+       "y": 548.5,
+       "w": 231.5,
+       "h": 44
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Хорслидаун: пятьдесят од",
+      "rect": {
+       "x": 40,
+       "y": 586.5,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Евангельская активность:",
+      "rect": {
+       "x": 40,
+       "y": 586.5,
+       "w": 231.5,
+       "h": 54.5
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Декларация Козьего Двора",
+      "rect": {
+       "x": 40,
+       "y": 586.5,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Проповедь отца на похоро",
+      "rect": {
+       "x": 40,
+       "y": 586.5,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Семья: дети, зять-издате",
+      "rect": {
+       "x": 40,
+       "y": 586.5,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Рукоположение 22 марта 1",
+      "rect": {
+       "x": 40,
+       "y": 586.5,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Личные высказывания: тол",
+      "rect": {
+       "x": 40,
+       "y": 586.5,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Кеттеринг, Саутварк и пр",
+      "rect": {
+       "x": 40,
+       "y": 586.5,
+       "w": 231.5,
+       "h": 41
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Проверь себя",
+      "rect": {
+       "x": 40,
+       "y": 592.5,
+       "w": 231.5,
+       "h": 29
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "II39 минЧасть II. Учёный",
+      "rect": {
+       "x": 10,
+       "y": 644.5,
+       "w": 279.5,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "III71 минЧасть III. Экзе",
+      "rect": {
+       "x": 10,
+       "y": 702.6,
+       "w": 279.5,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "IV54 минЧасть IV. Наслед",
+      "rect": {
+       "x": 10,
+       "y": 760.7,
+       "w": 279.5,
+       "h": 52.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs-rail-card",
+      "aria": "Справочник15 минСправочн",
+      "rect": {
+       "x": 10,
+       "y": 818.8,
+       "w": 279.5,
+       "h": 110
+      },
+      "ok44": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn gbs-rail-menu-btn",
+      "aria": "Открыть меню",
+      "rect": {
+       "x": 8,
+       "y": 722,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Настройки чтения",
+      "rect": {
+       "x": 97.2,
+       "y": 722,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Скачать или распечатать",
+      "rect": {
+       "x": 178.3,
+       "y": 722,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "gbs-rail-foot__btn",
+      "aria": "Поделиться",
+      "rect": {
+       "x": 259.5,
+       "y": 722,
+       "w": 32,
+       "h": 32
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "breadcrumb__link",
+      "aria": "⌂ Главная",
+      "rect": {
+       "x": 361.4,
+       "y": 102.6,
+       "w": 60.9,
+       "h": 23.8
+      },
+      "ok44": false
+     }
+    ],
+    "rateCentering": {
+     "mobileChip": {
+      "pillRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "textRect": {
+       "x": 0,
+       "y": 0,
+       "w": 0,
+       "h": 0
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "11px"
+     },
+     "desktopSpdBadge": {
+      "pillRect": {
+       "x": 1289.8,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "textRect": {
+       "x": 1289.8,
+       "y": 214,
+       "w": 21.8,
+       "h": 15
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "lining-nums tabular-nums",
+      "fontFeatureSettings": "\"lnum\", \"onum\" 0, \"tnum\"",
+      "fontSize": "9px"
+     }
+    },
+    "speedError": "locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('.gbs-rail-spdbadge').first()\n    - locator resolved to <span aria-hidden=\"true\" id=\"g",
+    "quizPre": {
+     "present": true,
+     "rect": {
+      "x": 361.4,
+      "y": 25265.3,
+      "w": 643.2,
+      "h": 46
+     },
+     "summaryText": "Проверь себя· 4 вопроса",
+     "summaryRect": {
+      "x": 362.4,
+      "y": 25266.3,
+      "w": 641.2,
+      "h": 44
+     },
+     "open": false
+    },
+    "railToggles": [
+     {
+      "cls": "gb-study-inline-launch",
+      "aria": null
+     }
+    ],
+    "quizOpen": {
+     "open": true,
+     "quizRect": {
+      "x": 361.4,
+      "y": 361,
+      "w": 643.2,
+      "h": 416.8
+     },
+     "innerRect": {
+      "x": 362.4,
+      "y": 406,
+      "w": 641.2,
+      "h": 370.8
+     },
+     "innerPosition": "static",
+     "innerBoxShadow": "none",
+     "cardCount": 0,
+     "overlaps": [],
+     "viewportBottom": 768,
+     "pageScrollBottom": 2363
+    },
+    "keyboard": [
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предсказал, что мальчик станет",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Сказал, что ребёнок «Учёным ст",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Пророчествовал, что Гилл переж",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "",
+      "aria": "Предрёк ему мученическую смерт",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "heading-anchor",
+      "aria": "Скопировать ссылку на раздел",
+      "outlineStyle": "none",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__item gb-relations-panel__item-",
+      "aria": "Входит в разделБиографии служи",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gb-relations-panel__atlas",
+      "aria": "✦Открыть окружение в АтласеПри",
+      "outlineStyle": "solid",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Об авторе →",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Назад по серии · 1 из 6 · ~28 ",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "gbs2-next-card",
+      "aria": "Дальше по серии · 3 из 6 · ~39",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "m390",
+   "theme": "light",
+   "route": "/articles/kod-da-vinchi/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {},
+   "fatal": "page.evaluate: TypeError: Cannot read properties of null (reading 'querySelectorAll')\n    at eval (eval at evaluate (:370:30), <anonymous>:5:34)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    "
+  },
+  {
+   "viewport": "m390",
+   "theme": "dark",
+   "route": "/articles/kod-da-vinchi/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {},
+   "fatal": "page.evaluate: TypeError: Cannot read properties of null (reading 'querySelectorAll')\n    at eval (eval at evaluate (:370:30), <anonymous>:5:34)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    "
+  },
+  {
+   "viewport": "d1366",
+   "theme": "light",
+   "route": "/articles/kod-da-vinchi/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {
+    "header": [
+     {
+      "tag": "A",
+      "cls": "skip-link",
+      "aria": "Перейти к содержанию",
+      "rect": {
+       "x": 588,
+       "y": -36.8,
+       "w": 190,
+       "h": 33.5
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "breadcrumb__link",
+      "aria": "Главная",
+      "rect": {
+       "x": 324.5,
+       "y": 98.6,
+       "w": 47,
+       "h": 30.8
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "breadcrumb__link",
+      "aria": "Разбор заблуждений",
+      "rect": {
+       "x": 387.5,
+       "y": 98.6,
+       "w": 119,
+       "h": 30.8
+      },
+      "ok44": false
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 1",
+      "rect": {
+       "x": 416.8,
+       "y": 1498.3,
+       "w": 11.8,
+       "h": 12.6
+      },
+      "ok44": false
+     },
+     {
+      "tag": "ABBR",
+      "cls": "gterm",
+      "aria": "Приорат СионаСовременная",
+      "rect": {
+       "x": 828.3,
+       "y": 2338.5,
+       "w": 138.4,
+       "h": 25
+      },
+      "ok44": false
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 2",
+      "rect": {
+       "x": 463.8,
+       "y": 2368.3,
+       "w": 11.8,
+       "h": 12.6
+      },
+      "ok44": false
+     },
+     {
+      "tag": "DIV",
+      "cls": "error-flip-card",
+      "aria": "В романеСвитки Мёртвого ",
+      "rect": {
+       "x": 361.4,
+       "y": 3639.7,
+       "w": 643.2,
+       "h": 105
+      },
+      "ok44": true
+     },
+     {
+      "tag": "DIV",
+      "cls": "error-flip-card",
+      "aria": "В романеНикейский собор ",
+      "rect": {
+       "x": 361.4,
+       "y": 3756.7,
+       "w": 643.1,
+       "h": 105.1
+      },
+      "ok44": true
+     },
+     {
+      "tag": "DIV",
+      "cls": "error-flip-card",
+      "aria": "В романеИисуса сделали Б",
+      "rect": {
+       "x": 361.4,
+       "y": 3873.7,
+       "w": 643.2,
+       "h": 105
+      },
+      "ok44": true
+     },
+     {
+      "tag": "DIV",
+      "cls": "error-flip-card",
+      "aria": "В романеМария Магдалина ",
+      "rect": {
+       "x": 361.4,
+       "y": 3990.7,
+       "w": 643.2,
+       "h": 105
+      },
+      "ok44": true
+     },
+     {
+      "tag": "DIV",
+      "cls": "error-flip-card",
+      "aria": "В романеПриорат Сиона — ",
+      "rect": {
+       "x": 361.4,
+       "y": 4107.7,
+       "w": 643.2,
+       "h": 105
+      },
+      "ok44": true
+     },
+     {
+      "tag": "IMG",
+      "cls": "",
+      "aria": "Великий свиток Исаии из Кумрана (1QIsaa) — иудейский текст Ветхого Завета, не содержащий упоминаний Иисуса — открыть просмотр",
+      "rect": {
+       "x": 361.4,
+       "y": 4244.7,
+       "w": 643.2,
+       "h": 245.7
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Wikimedia Commons",
+      "rect": {
+       "x": 428.4,
+       "y": 4555.2,
+       "w": 108,
+       "h": 17
+      },
+      "ok44": false
+     },
+     {
+      "tag": "ABBR",
+      "cls": "gterm",
+      "aria": "Нового ЗаветаВторая част",
+      "rect": {
+       "x": 797.8,
+       "y": 4653.8,
+       "w": 128.4,
+       "h": 25
+      },
+      "ok44": false
+     },
+     {
+      "tag": "DIV",
+      "cls": "flip-card",
+      "aria": "Миф романаИисус был жена",
+      "rect": {
+       "x": 361.4,
+       "y": 5461.9,
+       "w": 314.6,
+       "h": 147
+      },
+      "ok44": true
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 3",
+      "rect": {
+       "x": 500.8,
+       "y": 5755.1,
+       "w": 11.8,
+       "h": 12.6
+      },
+      "ok44": false
+     },
+     {
+      "tag": "IMG",
+      "cls": "",
+      "aria": "Страница Евангелия от Филиппа из Кодекса II Наг-Хаммади, IV в. н.э. — открыть просмотр",
+      "rect": {
+       "x": 361.4,
+       "y": 5812.9,
+       "w": 643.2,
+       "h": 835.6
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Wikimedia Commons",
+      "rect": {
+       "x": 578.4,
+       "y": 6694.6,
+       "w": 108,
+       "h": 17
+      },
+      "ok44": false
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 4",
+      "rect": {
+       "x": 443.9,
+       "y": 7054.2,
+       "w": 9.8,
+       "h": 10.5
+      },
+      "ok44": false
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 5",
+      "rect": {
+       "x": 684.9,
+       "y": 7893.2,
+       "w": 9.8,
+       "h": 10.5
+      },
+      "ok44": false
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 6",
+      "rect": {
+       "x": 691.2,
+       "y": 8455.7,
+       "w": 11.8,
+       "h": 12.6
+      },
+      "ok44": false
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 7",
+      "rect": {
+       "x": 450.9,
+       "y": 9766.5,
+       "w": 9.8,
+       "h": 10.5
+      },
+      "ok44": false
+     },
+     {
+      "tag": "DIV",
+      "cls": "flip-card",
+      "aria": "Миф романаНикея придумал",
+      "rect": {
+       "x": 361.4,
+       "y": 10148.1,
+       "w": 314.6,
+       "h": 147
+      },
+      "ok44": true
+     },
+     {
+      "tag": "ABBR",
+      "cls": "gterm",
+      "aria": "Никейский соборПервый вс",
+      "rect": {
+       "x": 434.8,
+       "y": 10325.1,
+       "w": 158.4,
+       "h": 25
+      },
+      "ok44": false
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 8",
+      "rect": {
+       "x": 426.8,
+       "y": 10412.5,
+       "w": 11.8,
+       "h": 12.6
+      },
+      "ok44": false
+     },
+     {
+      "tag": "ABBR",
+      "cls": "gterm",
+      "aria": "гностическиеРелигиозные ",
+      "rect": {
+       "x": 565.8,
+       "y": 10977.8,
+       "w": 123,
+       "h": 25
+      },
+      "ok44": false
+     },
+     {
+      "tag": "ABBR",
+      "cls": "gterm",
+      "aria": "АрианствоЕресь, согласно",
+      "rect": {
+       "x": 361.4,
+       "y": 11347.4,
+       "w": 94,
+       "h": 25
+      },
+      "ok44": false
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 9",
+      "rect": {
+       "x": 690.9,
+       "y": 11972.7,
+       "w": 11.8,
+       "h": 12.6
+      },
+      "ok44": false
+     },
+     {
+      "tag": "IMG",
+      "cls": "",
+      "aria": "Икона Первого Никейского собора — епископы держат Символ Веры, а не список книг Библии — открыть просмотр",
+      "rect": {
+       "x": 361.4,
+       "y": 12030.5,
+       "w": 643.2,
+       "h": 482.9
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Wikimedia Commons",
+      "rect": {
+       "x": 510.4,
+       "y": 12559.6,
+       "w": 108,
+       "h": 17
+      },
+      "ok44": false
+     }
+    ],
+    "rateCentering": {
+     "mobileChip": null,
+     "desktopSpdBadge": {
+      "pillRect": {
+       "x": 1284.9,
+       "y": 218.2,
+       "w": 18.3,
+       "h": 14
+      },
+      "textRect": {
+       "x": 1284.9,
+       "y": 218.2,
+       "w": 18.3,
+       "h": 14
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "8px"
+     }
+    },
+    "speedError": "locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('.gbs-rail-spdbadge').first()\n    - locator resolved to <span aria-hidden=\"true\" class",
+    "quizPre": {
+     "present": false
+    },
+    "keyboard": [
+     {
+      "tag": "BUTTON",
+      "cls": "gb-save",
+      "aria": "Добавить в Избранное",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "visible",
+      "aria": "Моя библиотека — сохранено 0",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "none": true
+     },
+     {
+      "tag": "A",
+      "cls": "skip-link",
+      "aria": "Перейти к содержанию",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "breadcrumb__link",
+      "aria": "Главная",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "breadcrumb__link",
+      "aria": "Разбор заблуждений",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "heading-anchor",
+      "aria": "Скопировать ссылку на раздел",
+      "outlineStyle": "none",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker is-open",
+      "aria": "Показать сноску 1",
+      "outlineStyle": "solid",
+      "outlineWidth": "1px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "heading-anchor",
+      "aria": "Скопировать ссылку на раздел",
+      "outlineStyle": "none",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "ABBR",
+      "cls": "gterm is-open",
+      "aria": "Приорат Сиона",
+      "outlineStyle": "none",
+      "outlineWidth": "3px",
+      "visible": true
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "d1366",
+   "theme": "dark",
+   "route": "/articles/kod-da-vinchi/?reader-pilot=1",
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_CLOSED"
+   ],
+   "checks": {
+    "header": [
+     {
+      "tag": "A",
+      "cls": "skip-link",
+      "aria": "Перейти к содержанию",
+      "rect": {
+       "x": 588,
+       "y": -36.8,
+       "w": 190,
+       "h": 33.5
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "breadcrumb__link",
+      "aria": "Главная",
+      "rect": {
+       "x": 324.5,
+       "y": 98.6,
+       "w": 47,
+       "h": 30.8
+      },
+      "ok44": false
+     },
+     {
+      "tag": "A",
+      "cls": "breadcrumb__link",
+      "aria": "Разбор заблуждений",
+      "rect": {
+       "x": 387.5,
+       "y": 98.6,
+       "w": 119,
+       "h": 30.8
+      },
+      "ok44": false
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 1",
+      "rect": {
+       "x": 416.8,
+       "y": 1498.3,
+       "w": 11.8,
+       "h": 12.6
+      },
+      "ok44": false
+     },
+     {
+      "tag": "ABBR",
+      "cls": "gterm",
+      "aria": "Приорат СионаСовременная",
+      "rect": {
+       "x": 828.3,
+       "y": 2338.5,
+       "w": 138.4,
+       "h": 25
+      },
+      "ok44": false
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 2",
+      "rect": {
+       "x": 463.8,
+       "y": 2368.3,
+       "w": 11.8,
+       "h": 12.6
+      },
+      "ok44": false
+     },
+     {
+      "tag": "DIV",
+      "cls": "error-flip-card",
+      "aria": "В романеСвитки Мёртвого ",
+      "rect": {
+       "x": 361.4,
+       "y": 3639.7,
+       "w": 643.2,
+       "h": 105
+      },
+      "ok44": true
+     },
+     {
+      "tag": "DIV",
+      "cls": "error-flip-card",
+      "aria": "В романеНикейский собор ",
+      "rect": {
+       "x": 360.1,
+       "y": 3754.4,
+       "w": 645.7,
+       "h": 109.6
+      },
+      "ok44": true
+     },
+     {
+      "tag": "DIV",
+      "cls": "error-flip-card",
+      "aria": "В романеИисуса сделали Б",
+      "rect": {
+       "x": 361.4,
+       "y": 3873.7,
+       "w": 643.2,
+       "h": 105
+      },
+      "ok44": true
+     },
+     {
+      "tag": "DIV",
+      "cls": "error-flip-card",
+      "aria": "В романеМария Магдалина ",
+      "rect": {
+       "x": 361.4,
+       "y": 3990.7,
+       "w": 643.2,
+       "h": 105
+      },
+      "ok44": true
+     },
+     {
+      "tag": "DIV",
+      "cls": "error-flip-card",
+      "aria": "В романеПриорат Сиона — ",
+      "rect": {
+       "x": 361.4,
+       "y": 4107.7,
+       "w": 643.2,
+       "h": 105
+      },
+      "ok44": true
+     },
+     {
+      "tag": "IMG",
+      "cls": "",
+      "aria": "Великий свиток Исаии из Кумрана (1QIsaa) — иудейский текст Ветхого Завета, не содержащий упоминаний Иисуса — открыть просмотр",
+      "rect": {
+       "x": 361.4,
+       "y": 4244.7,
+       "w": 643.2,
+       "h": 245.7
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Wikimedia Commons",
+      "rect": {
+       "x": 428.4,
+       "y": 4555.2,
+       "w": 108,
+       "h": 17
+      },
+      "ok44": false
+     },
+     {
+      "tag": "ABBR",
+      "cls": "gterm",
+      "aria": "Нового ЗаветаВторая част",
+      "rect": {
+       "x": 797.8,
+       "y": 4653.8,
+       "w": 128.4,
+       "h": 25
+      },
+      "ok44": false
+     },
+     {
+      "tag": "DIV",
+      "cls": "flip-card",
+      "aria": "Миф романаИисус был жена",
+      "rect": {
+       "x": 361.4,
+       "y": 5461.9,
+       "w": 314.6,
+       "h": 147
+      },
+      "ok44": true
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 3",
+      "rect": {
+       "x": 500.8,
+       "y": 5755.1,
+       "w": 11.8,
+       "h": 12.6
+      },
+      "ok44": false
+     },
+     {
+      "tag": "IMG",
+      "cls": "",
+      "aria": "Страница Евангелия от Филиппа из Кодекса II Наг-Хаммади, IV в. н.э. — открыть просмотр",
+      "rect": {
+       "x": 361.4,
+       "y": 5812.9,
+       "w": 643.2,
+       "h": 835.6
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Wikimedia Commons",
+      "rect": {
+       "x": 578.4,
+       "y": 6694.6,
+       "w": 108,
+       "h": 17
+      },
+      "ok44": false
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 4",
+      "rect": {
+       "x": 443.9,
+       "y": 7054.2,
+       "w": 9.8,
+       "h": 10.5
+      },
+      "ok44": false
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 5",
+      "rect": {
+       "x": 684.9,
+       "y": 7893.2,
+       "w": 9.8,
+       "h": 10.5
+      },
+      "ok44": false
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 6",
+      "rect": {
+       "x": 691.2,
+       "y": 8455.7,
+       "w": 11.8,
+       "h": 12.6
+      },
+      "ok44": false
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 7",
+      "rect": {
+       "x": 450.9,
+       "y": 9766.5,
+       "w": 9.8,
+       "h": 10.5
+      },
+      "ok44": false
+     },
+     {
+      "tag": "DIV",
+      "cls": "flip-card",
+      "aria": "Миф романаНикея придумал",
+      "rect": {
+       "x": 361.4,
+       "y": 10148.1,
+       "w": 314.6,
+       "h": 147
+      },
+      "ok44": true
+     },
+     {
+      "tag": "ABBR",
+      "cls": "gterm",
+      "aria": "Никейский соборПервый вс",
+      "rect": {
+       "x": 434.8,
+       "y": 10325.1,
+       "w": 158.4,
+       "h": 25
+      },
+      "ok44": false
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 8",
+      "rect": {
+       "x": 426.8,
+       "y": 10412.5,
+       "w": 11.8,
+       "h": 12.6
+      },
+      "ok44": false
+     },
+     {
+      "tag": "ABBR",
+      "cls": "gterm",
+      "aria": "гностическиеРелигиозные ",
+      "rect": {
+       "x": 565.8,
+       "y": 10977.8,
+       "w": 123,
+       "h": 25
+      },
+      "ok44": false
+     },
+     {
+      "tag": "ABBR",
+      "cls": "gterm",
+      "aria": "АрианствоЕресь, согласно",
+      "rect": {
+       "x": 361.4,
+       "y": 11347.4,
+       "w": 94,
+       "h": 25
+      },
+      "ok44": false
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker",
+      "aria": "Показать сноску 9",
+      "rect": {
+       "x": 690.9,
+       "y": 11972.7,
+       "w": 11.8,
+       "h": 12.6
+      },
+      "ok44": false
+     },
+     {
+      "tag": "IMG",
+      "cls": "",
+      "aria": "Икона Первого Никейского собора — епископы держат Символ Веры, а не список книг Библии — открыть просмотр",
+      "rect": {
+       "x": 361.4,
+       "y": 12030.5,
+       "w": 643.2,
+       "h": 482.9
+      },
+      "ok44": true
+     },
+     {
+      "tag": "A",
+      "cls": "",
+      "aria": "Wikimedia Commons",
+      "rect": {
+       "x": 510.4,
+       "y": 12559.6,
+       "w": 108,
+       "h": 17
+      },
+      "ok44": false
+     }
+    ],
+    "rateCentering": {
+     "mobileChip": null,
+     "desktopSpdBadge": {
+      "pillRect": {
+       "x": 1284.9,
+       "y": 218.2,
+       "w": 18.3,
+       "h": 14
+      },
+      "textRect": {
+       "x": 1284.9,
+       "y": 218.2,
+       "w": 18.3,
+       "h": 14
+      },
+      "dx": 0,
+      "dy": 0,
+      "fontVariantNumeric": "normal",
+      "fontFeatureSettings": "normal",
+      "fontSize": "8px"
+     }
+    },
+    "speedError": "locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('.gbs-rail-spdbadge').first()\n    - locator resolved to <span aria-hidden=\"true\" class",
+    "quizPre": {
+     "present": false
+    },
+    "keyboard": [
+     {
+      "tag": "BUTTON",
+      "cls": "gb-save",
+      "aria": "Добавить в Избранное",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "BUTTON",
+      "cls": "visible",
+      "aria": "Моя библиотека — сохранено 0",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "none": true
+     },
+     {
+      "tag": "A",
+      "cls": "skip-link",
+      "aria": "Перейти к содержанию",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "breadcrumb__link",
+      "aria": "Главная",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "breadcrumb__link",
+      "aria": "Разбор заблуждений",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "heading-anchor",
+      "aria": "Скопировать ссылку на раздел",
+      "outlineStyle": "none",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "SPAN",
+      "cls": "fn-marker is-open",
+      "aria": "Показать сноску 1",
+      "outlineStyle": "solid",
+      "outlineWidth": "1px",
+      "visible": true
+     },
+     {
+      "tag": "A",
+      "cls": "heading-anchor",
+      "aria": "Скопировать ссылку на раздел",
+      "outlineStyle": "none",
+      "outlineWidth": "3px",
+      "visible": true
+     },
+     {
+      "tag": "ABBR",
+      "cls": "gterm is-open",
+      "aria": "Приорат Сиона",
+      "outlineStyle": "none",
+      "outlineWidth": "3px",
+      "visible": true
+     }
+    ]
+   }
+  }
+ ]
+}
