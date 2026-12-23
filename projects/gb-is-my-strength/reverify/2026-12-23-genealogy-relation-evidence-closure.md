@@ -210,7 +210,7 @@ No explicit chronological contradiction appears in the cited passages for the 10
 
 ### Atlas PR #2536
 
-- Current PR HEAD: `e11baea047b0fcfd0e56475b92cef908131574eb`.
+- Earlier inspected PR HEAD: `e11baea047b0fcfd0e56475b92cef908131574eb`. Current PR HEAD at continuation: `efd98e64d36c6214913de711099218a7c4844002`.
 - Draft; 40 commits ahead and 4 behind GB MAIN at `782b37342e8d74b29e00889e046c4c0148c2371d`.
 - Final observed checks at HEAD e11baea: 22 success, 4 skipped, 1 cancelled, 3 failures (Candidate Merge Gate, Build and audit production-like candidate, capture). The Direct projection lifecycle (WebKit) check was cancelled; the remaining failures are not cleared. The build job log identifies the failed assertion: `Initial L0 must show every story anchor`; actual visible ReactFlow node IDs were `abram, adam, david, jesus`, missing `noah`. Noah is present in the 154-person source projection (`v1Id=noah`) and in the spatial L0 spine definition/layout (`noah--gen-5-29`, x=-84, y=128). However, the failing helper `measurePersonViewport` measures `.react-flow__node` elements; it does not directly assert the SVG Atlas anchor (`data-g09-anchor`). This is a confirmed ReactFlow semantic-overview visibility failure, not proof that the Atlas SVG lacks Noah. Source-level localization: `theme.ts` includes `noah` in `COSMIC_ANCHORS`; `semanticGraph.ts` selects those anchors in `overviewIds`, then `projectGenealogy` suppresses overlapping node boxes via `boxesOverlap` before adding them to `visibleIds`. The failed runtime list is consistent with Noah being dropped by this L0 collision suppression. The exact colliding pair needs runtime coordinates and was not retrieved. This is a real candidate defect in the L0 semantic projection: a designated cosmic anchor is silently removed instead of being repositioned or preserved. Candidate Merge Gate fails downstream of the build result. The failed run is [51434261616](https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51434261616).
 - Source code has `pushState` for cluster navigation, but not for `activePersonId`. In-app `handleBack` uses `popSpatialBack` and restores prior person/camera state. The browser Back/Forward contract tests cluster L0/L1 state; it does not exercise browser Back from L2/person selection.
@@ -241,13 +241,14 @@ No explicit chronological contradiction appears in the cited passages for the 10
 - PR #680 is 97 commits ahead and 196 behind MAIN; it is not the canonical merged state.
 - Research MAIN registries: 146 sources and 192 claims.
 - PR #680 branch registries: 210 sources, 238 claims, 6 authors, 8 works, 9 songbooks. IDs are unique and the tested cross-registry references resolve.
+- PHOS-001's YouTube document, STATUS_LEDGER.md and ANCIENT_HYMNS_CATALOG.md differ between MAIN and PR #680. MAIN still says publication unknown in the ledger/catalog and its YouTube file retains the older description; PR #680 records the public video as PUBLISHED_VERIFIED and carries the W40 correction candidate. The live public page independently confirms the video exists, but its description still has the stale P.Lond. 2037B claim. PR #680 is therefore more accurate about publication state but not yet integrated; its W40 copy is not live.
 - Do not report W43 counts as MAIN counts.
 
 ### PHOS-001
 
 - PR #680 branch records video `OIe6sNb79Vc`, publication verified in the W39 evidence dated 17 December 2026.
 - W39 recorded a stale/incorrect live-description claim about P.Lond. 2037B; W40 prepared a 3,805-character candidate description. The candidate states that P.Lond. 2037B (P.Lond.Lit. 244) preserves parts of two lines, not the complete six-line hymn; it distinguishes the modern British Library catalogue dating (late 7th–early 8th c.) from older VI–VII c. literature, and explicitly says manuscript date is not composition date. It also avoids attributing the hymn to Athinogenes or Sophronius. The linked British Library catalogue could not be opened independently during this audit, so these catalogue particulars remain **candidate-source claims**, not fresh external verification.
-- The current live description was not independently re-read in this audit. The W40 correction is **NOT CONFIRMED** live. The two pinned-comment drafts also exist, but actual comments/pinning were not read back. Do not re-upload, edit the description, or post duplicate comments without owner approval.
+- A read-only public YouTube page readback confirms the video ID and title. The live description still contains the stale claim that the full hymn text is attested by P.Lond. 2037B (VI–VII c.); the W40 correction is **NOT live**. Research MAIN's STATUS_LEDGER.md still says UNKNOWN_NOT_VERIFIED, while PR #680's ledger says PUBLISHED_VERIFIED; the public page resolves publication itself as confirmed. The MAIN YouTube document is older than PR #680's W40 correction candidate. The live page's current description remains incorrect and should be corrected only with owner approval. The two pinned-comment drafts exist; their actual public text and pin state were not verified. Do not re-upload, edit the description, or post duplicate comments.
 - The PR branch's `ANCIENT_HYMNS_CATALOG.md` still conflicts with its `STATUS_LEDGER.md` and `track-catalog-v1.json`; Research MAIN is older still. This is a documentation/integration hold.
 
 ### PHOS-008 — Veni redemptor gentium
@@ -389,13 +390,62 @@ Text/transcription and apparatus:
 
 The apparatus website is a secondary collation of manuscript readings. It is not a replacement for direct facsimile inspection or the NA28/UBS5 critical apparatus. The current graph's four relations are not to be promoted beyond “textual-sequence verified” until the project records its adopted critical edition and transliteration policy.
 
+## PHOS-008 continuation — Fontaine bibliography and manuscript access
+
+### Critical edition located
+
+**Ambroise de Milan, Hymnes.** Texte établi, traduit et annoté sous la direction de Jacques Fontaine; introduction by Jacques Fontaine and Marie-Hélène Jullien; contributors include J.-L. Charlet, S. Déléani, Y.-M. Duval and others. Paris: Les Éditions du Cerf, 1992. 695 pp. ISBN 2-204-04330-3 (also 978-2-204-04330-4). The BnF catalogue record confirms the bibliographic identity and editorial roles. This is a collective critical edition directed by Fontaine, not a single-author book by Fontaine alone.
+
+The page references used by the Hymnology Archive are:
+- p. 266 — opening stanza and its authenticity;
+- pp. 267–268 — structure and composition;
+- pp. 273–275 — Latin hymn text.
+
+The Archive explicitly attributes these page references to Fontaine. The full 1992 book itself was not obtained or read in this session; these are verified bibliographic/page pointers, not an independent collation of Fontaine's text or apparatus. No final reading of the critical apparatus is claimed.
+
+Bibliographic and page-reference records:
+- [BnF/CCFr catalogue record](https://ccfr.bnf.fr/portailccfr/ark:/16871/001793028)
+- [Hymnology Archive, footnotes 1, 4, 6, 8](https://www.hymnologyarchive.com/veni-redemptor-gentium)
+- [BnF catalogue search record](https://catalogue.bnf.fr/affiner.do?afficheRegroup=false&critereRecherche=&index=TOUS3&listeAffinages=FacDis_130&motRecherche=&nbResultParPage=100&numNotice=11888642&triResultParPage=4&trouveDansFiltre=NoticePUB&typeNotice=p)
+
+### Manuscript catalogue vs direct folio reading
+
+**Vatican, Biblioteca Apostolica Vaticana, Reg. lat. 11**
+- The official IIIF manifest is accessible: https://digi.vatlib.it/iiif/MSS_Reg.lat.11/manifest.json
+- The manifest gives the shelfmark and date field 'sec. VIII med.' (mid-eighth century), and resolves folio 233r to canvas 'p0475' and 233v to 'p0476'.
+- The official viewer route for 233r is https://digi.vatlib.it/view/MSS_Reg.lat.11/0475.
+- The Hymnology Archive identifies fol. 233r as containing the eight-stanza form beginning 'Intende, qui regis Israel', and calls it the earliest surviving complete witness.
+- **Discrepancy:** the Archive describes the manuscript as second half of the eighth century, while the official IIIF manifest's date string is 'sec. VIII med.' (mid-eighth century). Retain the catalogue's literal date and note the discrepancy; do not silently harmonize the dating.
+- The manifest and viewer route were inspected, but the actual folio image could not be retrieved/read in this session. Thus the eight-stanza content remains a secondary description of the catalogued folio, not a direct transcription by this audit.
+
+**Düsseldorf, Universitäts- und Landesbibliothek, MS B-3**
+- The official ULB says its medieval manuscript collection is fully digitized apart from five conservation exceptions and identifies B3 as a manuscript containing hymns; it dates the codex palaeographically to shortly after 800.
+- The BStK catalogue entry for Ms. B 3 describes a parchment codex of 306 leaves, 23.5 × 17.5 cm, 18–19 lines, early ninth-century script.
+- A separate manuscript study dates Düsseldorf B.3 to c. 820–830, Northern Francia, 306 folios.
+- The Hymnology Archive identifies fol. 269r as the seven-stanza recension beginning 'Veni redemptor gentium'.
+- The official pageview route https://digital.ub.uni-duesseldorf.de/ms/content/pageview/4506601 timed out during this pass. The folio 269r content was not directly read. Keep the seven-stanza identification attributed to the secondary description until the facsimile is actually inspected.
+
+Catalogue and manuscript access:
+- [Official ULB Düsseldorf manuscript collection](https://www.ulb.hhu.de/sammlungen/historische-sammlungen-und-bibliotheken/handschriften)
+- [BStK catalogue, Düsseldorf Ms. B 3](https://glossen.germ-ling.uni-bamberg.de/manuscripts/13377.html)
+- [Manuscript study giving c. 820–830 and fol. 269r context](https://www.mirabileweb.it/api/galluzzo/spoglio/6185/00006185_13032024013838.pdf/view)
+- [Hymnology Archive manuscript discussion](https://www.hymnologyarchive.com/veni-redemptor-gentium)
+
+### Seven vs eight stanzas — current evidence boundary
+
+The current evidence supports two transmitted recensions:
+- the earlier catalogue-described Vatican witness has the opening 'Intende' and eight stanzas;
+- the Düsseldorf B-3 witness is described as a shorter seven-stanza form beginning 'Veni'.
+
+The critical edition's cited pages and the secondary manuscript discussion support retaining both forms in the dossier. But because neither original folio was directly transcribed here and Fontaine's apparatus was not read, do not declare the eight-stanza form definitively authorial or the seven-stanza form definitively secondary. The final choice remains OPEN. The exact date and origin of the appended 'Sit, Christe, rex piissime' doxology also remain unverified until a specific witness and folio are cited.
+
 ## Audit limitations and controls
 
 - The 106 relation classifications are an independent evidence review only. No `persons.json`, `relations.json`, `textual-assertions.json`, GB MAIN, Research MAIN, Reader, Atlas, YouTube, or production state was changed.
 - No CI was manually dispatched or ad hoc test run was launched. GitHub automatically started the normal PR `validate` and `preflight` checks after PR creation; both were in progress at the first status check.
 - No SUNO credits were used.
 - No video was re-uploaded and no YouTube description was edited.
-- The current live YouTube description and live Atlas browser Back-from-L2 behavior remain unconfirmed. Existing CI did, however, provide the specific L0 visibility failure and Avraam geometry artifact described above.
+- The current live YouTube description was re-read and is stale as described in PHOS-001. Atlas's current exact-HEAD Chromium/WebKit runtime audit is still in progress; browser Back-from-L2 and full L0/L1/L2 restoration are not yet confirmed.
 - Remote Desktop Commander was not used for further local runs after its monthly usage indicator reached 98%; no further local or browser calls were attempted.
 
 ## Canonical next steps
