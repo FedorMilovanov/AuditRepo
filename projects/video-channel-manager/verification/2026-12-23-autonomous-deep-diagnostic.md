@@ -197,3 +197,73 @@ Absence of cron is recorded as a scheduling fact, not automatically a defect. Th
 4. For Milovi Telegram, complete the exact rights/duplicate checks and obtain release/execution authority before any new slot; the current calendar is inert. For Instagram, owner-side Meta Business Settings must restore the exact system-user asset assignment before a new live preflight. For VK, keep provider probes blocked by code 9 until a separate owner decision. For Svodka, reconcile old `may_exist` records without replay. For RUTUBE/YouTube, use their existing owner-controlled manual evidence paths; no new writer or schedule was created.
 
 **Phase 2 side effects:** GitHub/API reads, owner-authenticated read-only repository-variable inspection, and PowerShell read-only inspection only. No Product code, secret/variable, schedule, task, ledger, provider object, publication or production database was changed. No provider API call, publication, replay, Product CI dispatch or local test run was performed.
+
+## 12. Phase 3 — operational checkpoint and first Product fix (2026-12-24 00:27 MSK)
+
+### 12.1 State restoration
+
+- Product MAIN remains `acf85313674413addc714d0d9d3b5bfeedfd529d`.
+- Product PR #1401, #1402 and #1403 remain merged. PR #1403's documentation-only merge is the current MAIN tip; no Product MAIN change was made in Phase 3.
+- AuditRepo PR [#797](https://github.com/FedorMilovanov/AuditRepo/pull/797) remains open Draft at `ca42df5acde33934f8885950e62fa1fe1b50b431`, five files, mergeable, no comments/reviews; both `validate` and `preflight` are success. No second AuditRepo PR was created.
+
+### 12.2 Quote V8 / A23 — not yet due
+
+- At 00:27 MSK on 24 Dec, the A23 window (10:00–11:00 MSK) is still future. No 24 Dec A23 scheduled run exists in the current Actions run inventory.
+- The latest prior admission run [51415723667](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51415723667) was a scheduled run at 19:11:56Z on 23 Dec, head `73492c6c4d2ec0d08d99696723218191fd533613`. Its admission log reported the batch lane `closed` / `no quote planned for this date and slot`; `requires_writer=false`. The quote writer job was skipped.
+- There is no claim, dispatch or outcome artifact under run `51415723667`; no Telegram write was attempted by that run.
+- Active V8 ledger still has five `published/verified` entries and A23 pending. Prior A56 remains exactly once: run `51389609979`, claim and immutable intent match, outcome `published/verified`, Telegram message #1669. This receipt is not evidence that A23 has been sent.
+- Next evidence gate: after 10:00–11:00 MSK, inspect the scheduled A23 run's exact head, strict-next/admission, claim, intent, outcome and public receipt; do not dispatch manually or infer publication from a green workflow.
+
+### 12.3 QUIZ S05 / slot #3 — not yet due
+
+- Protected S05 v2 ledger is still 1 `published/verified` (#1666), slot #2 `skipped/impossible`, and slot #3 pending. The exact slot-3 publication ID is `lordchrist-quiz-s05-hosea11-exodus-typology`, scheduled 24 Dec 15:00–21:00 MSK.
+- Latest scheduled run [51428346968](https://github.com/FedorMilovanov/video-channel-manager/actions/runs/51428346968), 23 Dec 20:15:15Z, used head `66f2d286bb7972cbc3ab9edae3abcb266d0df096`. Its admission job succeeded but returned `publication_not_due`, `requires_writer=false`; the serialized writer job was skipped. No claim/dispatch/outcome was created for slot #3 by this run.
+- Owner's latest Issue #1009 comment documents a manual `workflow_dispatch` recovery plan with `recover_stale_predecessors=true`. The workflow source explicitly rejects that flag outside an exact manual `publish-exact-slot` event (lines 276–277); the schedule cannot acquire this opt-in. Subsequent owner `skip-stale` runs have already made slot #2 terminal `skipped/impossible` in the protected ledger. This audit did not execute the manual writer or any recovery dispatch.
+- Observe the штатный schedule during the slot-3 window. If it does not select slot #3, preserve the no-send result and ask the owner to decide whether to use the documented manual recovery path; do not substitute a manual publish.
+
+### 12.4 Charnock V4 — still blocked
+
+- A fresh owner-authenticated Windows GitHub CLI read-only check from Phase 2 found the V4 enable and calendar SHA Repository Variables absent (404); the common manifest SHA variable was present and matched the pinned digest. No later owner comment or new Charnock V4 run was found at this checkpoint.
+- Expected V4 calendar SHA remains `812b0510b1ef67fbe914a9062bde00374923aa5cc5c3a3a101d87fe67cf79189`. No variables, secrets, workflow, schedule or Windows task were changed. No recovery/publication was launched.
+- The next #12 slot remains 25 Dec; owner approval/configuration is still required.
+
+### 12.5 Newly reproduced Product defect: immutable YouTube evidence writer
+
+**Root cause:** `src/video_channel_manager/youtube_stable_state.py:22-26` used `Path.exists()` followed by `Path.write_text()`. The existence check and write are not atomic. Two concurrent writers can both observe an absent path and both report success, with the later writer silently overwriting the first immutable evidence file. This helper is used for YouTube plan and operation result artifacts.
+
+**Reproduction:** a deterministic two-thread Windows regression test synchronized both writers after the existence check. Before the fix, the test failed with both writers returning `written` instead of exactly one `written` and one rejected. This is a reproduced defect, not an inferred risk.
+
+**Fix in draft Product PR [#1404](https://github.com/FedorMilovanov/video-channel-manager/pull/1404):**
+- write serialized JSON to a unique same-directory temporary file;
+- flush and `fsync` it;
+- atomically publish with `os.link(temp, destination)`, which fails if the immutable destination already exists (no `os.replace` overwrite);
+- map existing destination to the existing `UploadPlanError` contract and fail closed if atomic hard-link publication is unsupported;
+- remove the temporary file in `finally`;
+- add concurrent-writer and pre-existing-file preservation regression tests.
+
+Branch `agent/vcm-atomic-immutable-json`, Product head `af205871d0dea3b953430401d1e72d1e4d32aa00`, based directly on current MAIN. PR #1404 is **Draft**, two files changed. At this snapshot CI checks were queued; it is not merged and not yet certified.
+
+**Local Windows evidence:** isolated sparse checkout `C:\Users\Fedor\VCM-Phase3-shallow-20261224`, branch `agent/vcm-atomic-immutable-json`; the existing canonical checkout `C:\Users\Fedor\Projects\video-channel-manager` was not touched. On Windows 11 / Python 3.11.9:
+- pre-fix deterministic regression: **FAIL**, both writers overwrote successfully;
+- post-fix new tests: **2 PASS**;
+- targeted adoption / plan preparation / release initialization tests plus new regression: **10 PASS**;
+- Ruff: **PASS** (existing config warning about RUF036 preview selection);
+- Python compileall: **PASS**;
+- `git diff --check`: **PASS**.
+A broader `test_youtube_release_operations.py` run was started but the remote process interface did not return a conclusive result; it is deliberately not reported as passing. PR CI is the next independent check.
+
+### 12.6 Other residual engineering risks
+
+- YouTube's stable-key mutation lock is still a local `.lock` file derived from `data_dir`. Two independent computers using different data directories do not share that lock/journal; this remains a cross-computer coordination limitation and was not changed by PR #1404.
+- The same lock is a create-exclusive sentinel removed in `finally`; abrupt process termination can leave a stale sentinel requiring human inspection. No automatic stale-lock deletion should be added without an owner/process identity proof.
+- Instagram Meta principal-to-asset assignment, VK persistent code 9, Svodka legacy `may_exist` outcomes, and the inactive RUTUBE path remain unresolved; no provider probes or writes were performed.
+- No local Playwright browser launch, provider API call, upload, publication, replay, production state mutation, secret/variable change, schedule change or MAIN change occurred.
+
+### 12.7 Next checkpoints
+
+1. **24 Dec 10:00–11:00 MSK:** Quote V8 A23 scheduled run and all evidence layers.
+2. **24 Dec 15:00–21:00 MSK:** QUIZ S05 slot #3 scheduled admission/dispatch result; no manual writer from this audit.
+3. **25 Dec:** Charnock V4 #12 only if the owner has provided and independently verified all three approval gates.
+4. **PR #1404:** wait for exact-head CI; fix any CI findings on the same branch and keep it Draft until independently reviewed.
+
+**Phase 3 side effects:** one isolated local Product branch/commit and Draft Product PR #1404 for the reproduced immutable-output race; existing AuditRepo PR #797 remains the sole audit PR. Product MAIN, protected ledgers, variables, schedules, tasks, provider objects and publications were not changed.
