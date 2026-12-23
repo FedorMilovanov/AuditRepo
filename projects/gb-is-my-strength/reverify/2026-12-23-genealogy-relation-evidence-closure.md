@@ -193,8 +193,8 @@ The source crosswalk has four assertions that do not map to a current relation r
 | Sequence assertion | Source | Current relation state | Assessment |
 |---|---|---|---|
 | Matthew: Joseph → Jesus | Matt 1:16 | No matching `legal-parent` relation | Legal/social parentage should be represented separately from biological parentage or explicitly documented as excluded. |
-| Luke: Jesus → Joseph | Luke 3:23 | No matching `legal-parent` relation | Same legal/assumed parent relationship; not a biological assertion. |
-| Luke: Joseph → Heli | Luke 3:23–24 | No matching relation key | Genealogical interpretation unresolved in the current graph; do not silently infer biological fatherhood or son-in-law status. |
+| Luke: Jesus is listed as son of Joseph (graph direction Joseph → Jesus) | Luke 3:23 | No matching `legal-parent` relation | Same legal/assumed parent relationship as Matthew 1:16; not a biological assertion. |
+| Luke: Joseph is listed as “of Heli” (graph direction Heli → Joseph) | Luke 3:23–24 | No matching relation key | Genealogical interpretation unresolved in the current graph; do not silently infer biological fatherhood or son-in-law status. |
 | Luke: Cainan → Shelah | Luke 3:35–36 (LXX line) | No matching relation key | The LXX/Luke sequence requires Cainan between Arpachshad and Shelah; current graph retains Arpachshad→Shelah (MT) and Arpachshad→Cainan but lacks Cainan→Shelah. |
 
 These should be handled as explicit data-model decisions:
@@ -254,7 +254,7 @@ No independent chronological impossibility was found in the 102 VERIFIED edges d
 - Earliest surviving complete witness located: Vatican Reg. lat. 11, second half of the 8th century, eight-stanza text including `Intende, qui regis Israel`.
 - Düsseldorf B-3 (c. 810–829) witnesses the seven-stanza recension beginning `Veni, redemptor gentium`.
 - The seven-stanza recension is not the earliest surviving complete form; it is a received shorter recension. Fontaine 1992 reportedly defends the first stanza, but the critical edition itself was not consulted.
-- The doxology `Sit, Christe, rex piissime` is a later appendage in some liturgical witnesses, not the eighth stanza of the earliest eight-stanza text. Its specific manuscript/date locator remains to be added.
+- The doxology `Sit, Christe, rex piissime` is treated in the dossier as a later appendage, not the eighth stanza of the earliest eight-stanza text. The specific manuscript/date locator for this particular doxology remains unverified.
 - The Psalm allusion in `Procedat e thalamo suo` is Vulgate Psalm 18:6 / MT Psalm 19:5 (not 18:5–6 / 19:4–5). The `Intende` prelude draws on Vulgate Psalm 79:2–3 / MT Psalm 80:1–2.
 - The Celestine quotation is transmitted through Arnobius the Younger, not a surviving verbatim transcript of the 430 Council of Rome. The pseudo-Augustinian Sermon 372 is in the `Sermones dubii` corpus; its attribution/date must not be overstated.
 - A new syllabic melody is a modern composition choice, not a recovered Ambrosian melody. Surviving medieval melodic witnesses are later and include melismatic notation.
