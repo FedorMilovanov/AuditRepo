@@ -423,3 +423,12 @@ Existing tests exercise two clean clones racing for one claim (one winner), stal
 ### 15.5 Safety disposition
 
 No Telegram API calls, sends, replays, protected-state writes or retry activation were performed in this audit. Preserve the existing single-writer group, claims, leases, receipts and no-replay behavior. Keep the retry work as an owner decision under #1308; continue independent source/test work without opening a competing Telegram writer.
+
+
+### 15.6 Follow-up regression proof and current PR state — 24 Dec
+
+- Product PR #1405 exposed one additional compatibility failure on its earlier head: the existing `test_youtube_write_lock_windows_pid_stale_quarantine_and_write_error` monkeypatches `os.write` to return zero and expects the lock creator to raise `OSError`. The new atomic lock publisher initially used `fdopen().write()` and did not exercise/check this no-progress contract.
+- Corrected on the same PR #1405 branch in commit `1fc5baa30ad5f7e47bb105cbf11a831471657287`: lock metadata is now written through an explicit low-level `os.write` loop, every write must make positive progress, and the temp file is fsynced/closed before the atomic hard-link publication. PR description records the compatibility correction. Exact-head CI for `1fc5baa` is pending; no passing result is claimed yet.
+- Added separate test-only Product PR [#1406](https://github.com/FedorMilovanov/video-channel-manager/pull/1406), head `880f37a0200c87d36719db9f60dea8d0e143c832`: a retryable `confirmed_absent` generic Telegram outcome must persist its bound `RetryAttempt` evidence but remain a non-pristine pending blocker. The test asserts strict-next does not select it and freshness expiry does not silently skip it. PR #1406 is Draft with exact-head checks queued; no retry executor or authorization was added.
+- The current `#1308` owner decision remains the boundary: no automatic retry; any future retry requires a fresh intent and explicit separate authorization. Claim/lease transaction itself remains source/test-verified; no defect was confirmed in that path.
+- No Telegram provider calls, messages, state writes, retries or protected-ledger mutations were performed by this follow-up.
