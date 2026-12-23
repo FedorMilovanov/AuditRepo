@@ -283,7 +283,7 @@ Checkpoint anchored to Product PR #1405 HEAD `0ef246e2eac8adcf6bba9ba04a88e40fc5
 
 - Product MAIN remains `acf85313674413addc714d0d9d3b5bfeedfd529d`.
 - PR [#1404](https://github.com/FedorMilovanov/video-channel-manager/pull/1404) remains OPEN / DRAFT at `af205871d0dea3b953430401d1e72d1e4d32aa00`; exact-head CI is now **10/10 success** (Python 3.11/3.12/3.13, Windows PowerShell 5.1/7, Linux PowerShell 7, early lint/scope, gitleaks, permanent-feed-contract, milovi-gap-read). It was not changed or merged.
-- New Product [PR #1405](https://github.com/FedorMilovanov/video-channel-manager/pull/1405) is OPEN / DRAFT, base MAIN `acf85313`, head `7c8816cee035558197d496dc96bfcb81ea8a5a36`, five files changed. Exact-head Actions runs: CI `51448656931`, Secret scanning `51448656892`, Pillow compatibility `51448657642`, Milovi feed quality `51448656995`; all were queued at the checkpoint. No exact-head CI result is claimed yet.
+- New Product [PR #1405](https://github.com/FedorMilovanov/video-channel-manager/pull/1405) is OPEN / DRAFT, base MAIN `acf85313`, latest head `0ef246e2eac8adcf6bba9ba04a88e40fc5943e64`, five files changed. Exact-head Actions runs: CI `51450032237` queued; Secret scanning `51450032216` completed success; Pillow compatibility `51450032218` queued; Milovi feed quality `51450032171` pending. Gitleaks also completed success; Early lint and scope remains queued. No full exact-head CI result is claimed yet.
 - Existing AuditRepo PR #797 remains the sole audit PR, OPEN / DRAFT. No new audit PR or competing registry was created.
 
 ### 13.2 Full call-site and contract inspection
