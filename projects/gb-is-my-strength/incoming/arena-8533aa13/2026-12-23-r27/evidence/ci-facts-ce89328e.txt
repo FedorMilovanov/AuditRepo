@@ -1,0 +1,97 @@
+# CI facts for GB-is-my-strength PR #2536 head ce89328e53d2552bac290bc383e298a52255f7cf (collected 2026-12-23, wave 29)
+
+## check-runs on ce89328e (gh api commits/.../check-runs)
+Candidate Merge Gate: completed failure
+interactive-audit: completed cancelled
+Build and audit production-like candidate: completed failure
+Search manifest, RSS and sitemap autofix: completed skipped
+native-source-contract: completed success
+Placement and asset autofix: completed skipped
+Canonical headline autofix: completed skipped
+Scripture occurrence index autofix: completed skipped
+Pagefind scripture, noindex and RSS/sitemap contract: completed success
+actionlint offline / linux-x64: completed success
+actionlint offline / win32-x64: completed success
+Hermenevtika Chromium WebKit chrome contract: completed success
+production-like-contract: completed failure
+publication-admission: completed success
+actionlint offline / darwin-x64: completed success
+Manifest and RSS/sitemap normalizer contract: completed success
+exact-pins: completed success
+Source contract: completed success
+Home Chromium WebKit contract: completed success
+contract: completed success
+Direct projection lifecycle (webkit): completed success
+witness: completed success
+guard: completed success
+contract: completed success
+Classify candidate applicability: completed success
+Direct projection lifecycle (chromium): completed success
+Browser contract: completed success
+witness: completed failure
+gitleaks: completed success
+Build and audit curated projection: completed success
+
+## annotations of red production-like-contract job 158995600144 (run 51452024872)
+No files were found with the provided path: reports/source-authority
+reports/source-authority-publication.log. No artifacts will be uploaded.
+Process completed with exit code 2.
+
+## statusCheckRollup on PR #2536
+65667499d14f579cecffa78ad6b551feebd3a1ff
+witness: COMPLETED FAILURE
+capture: COMPLETED FAILURE
+metadata-ssot-closure: COMPLETED FAILURE
+production-like-contract: COMPLETED FAILURE
+a4-paper: IN_PROGRESS 
+Chromium + WebKit full-site menu contract: IN_PROGRESS 
+Placement and asset autofix: COMPLETED SKIPPED
+Canonical headline autofix: COMPLETED SKIPPED
+Chromium WebKit Atlas focus lifecycle: COMPLETED SUCCESS
+witness: COMPLETED SUCCESS
+publication-admission: COMPLETED SUCCESS
+Classify candidate applicability: COMPLETED SUCCESS
+contract: COMPLETED SUCCESS
+Build and audit curated projection: COMPLETED SUCCESS
+head-asset-authority: COMPLETED SUCCESS
+Chromium WebKit reduced-motion contract: COMPLETED SUCCESS
+contract: COMPLETED SUCCESS
+source-contract: COMPLETED SUCCESS
+native-source-contract: COMPLETED SUCCESS
+exact-pins: COMPLETED SUCCESS
+validate: COMPLETED SUCCESS
+registry-contracts: COMPLETED SUCCESS
+Home Chromium WebKit contract: COMPLETED SUCCESS
+Deterministic source index and dist witness: COMPLETED SUCCESS
+Manifest and RSS/sitemap normalizer contract: COMPLETED SUCCESS
+Search combobox, modal and touch contract: COMPLETED SUCCESS
+gitleaks: COMPLETED SUCCESS
+guard: COMPLETED SUCCESS
+pixel-diff: COMPLETED SUCCESS
+Build and audit production-like candidate: QUEUED 
+public-surface-browser-matrix: QUEUED 
+chromium-contract: IN_PROGRESS 
+Scripture occurrence index autofix: COMPLETED SKIPPED
+Source contract: COMPLETED SUCCESS
+Direct projection lifecycle (chromium): COMPLETED SUCCESS
+Validate source metadata without building dist: COMPLETED SUCCESS
+actionlint offline / linux-x64: COMPLETED SUCCESS
+Hermenevtika Chromium WebKit chrome contract: COMPLETED SUCCESS
+Pagefind scripture, noindex and RSS/sitemap contract: COMPLETED SUCCESS
+Direct projection lifecycle (webkit): COMPLETED SUCCESS
+actionlint offline / win32-x64: COMPLETED SUCCESS
+Direct projection lifecycle (firefox): IN_PROGRESS 
+actionlint offline / darwin-x64: COMPLETED SUCCESS
+interactive-audit: IN_PROGRESS 
+Search manifest, RSS and sitemap autofix: COMPLETED SKIPPED
+Browser contract: COMPLETED SUCCESS
+Panel viewport contract (chromium): COMPLETED SUCCESS
+Public surfaces — chromium touch/scroll: COMPLETED SUCCESS
+Public surfaces — webkit touch/scroll: IN_PROGRESS 
+Panel viewport contract (webkit): COMPLETED SUCCESS
+Authored route geometry (chromium): QUEUED 
+Authored route geometry (webkit): COMPLETED SUCCESS
+Authored route geometry (firefox): IN_PROGRESS 
+
+## baseline: check-runs on previous head efd98e64d (all success, verified wave 28)
+see incoming/arena-8533aa13/2026-12-23-r26/REPORT.md section 4

@@ -1,0 +1,41 @@
+{
+ "tool": "ce-homeend.cjs",
+ "dist": "/tmp/gb-head/dist",
+ "checks": {
+  "typed": {
+   "expanded": "true",
+   "activedescendant": null,
+   "optText": null,
+   "optSelected": null,
+   "options": 8
+  },
+  "afterArrowDown": {
+   "expanded": "true",
+   "activedescendant": "genealogy-search-option-abel",
+   "optText": "Авель Быт 4:2–8; Мф 23:35; Евр 11:4",
+   "optSelected": "true",
+   "options": 8
+  },
+  "afterEnd": {
+   "expanded": "true",
+   "activedescendant": "genealogy-search-option-zebulun",
+   "optText": "Завулон Быт 29-30, 49",
+   "optSelected": "true",
+   "options": 8
+  },
+  "afterHome": {
+   "expanded": "true",
+   "activedescendant": "genealogy-search-option-abel",
+   "optText": "Авель Быт 4:2–8; Мф 23:35; Евр 11:4",
+   "optSelected": "true",
+   "options": 8
+  },
+  "afterEnd2": {
+   "expanded": "true",
+   "activedescendant": "genealogy-search-option-zebulun",
+   "optText": "Завулон Быт 29-30, 49",
+   "optSelected": "true",
+   "options": 8
+  }
+ }
+}

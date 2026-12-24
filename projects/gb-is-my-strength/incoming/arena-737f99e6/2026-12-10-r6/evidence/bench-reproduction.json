@@ -1,0 +1,97 @@
+{
+ "subject": "PR #748 (arena/ce1a1eed) head 02702b7e654687aa1ac7133d0c75ad5e938d8191",
+ "productAnchor": "850a1ca486f5fb12f1ddf6df4a1575fc11af5ad5",
+ "method": "fixtures fetched via API raw with blob-SHA verification (5/5 match README expectations); npm install pins dagre 3.1.4 + elkjs 0.12.2; npm run bench + npm run order-sweep in fresh scratch",
+ "fixtureBlobsVerified": {
+  "persons_pub": "18a746e0",
+  "relations_pub": "a7a9ba0b",
+  "persons_raw": "36625f01",
+  "edges_raw": "0bec7ae7",
+  "adapter": "8c526e86"
+ },
+ "instrumentSelfTest": "PASS",
+ "resultsJsonComparison": {
+  "nonTimingDiffs": 1,
+  "onlyDiff": "meta.generated_at (mine 2026-12-11 vs theirs 2026-12-10)",
+  "verdict": "field-for-field identical"
+ },
+ "orderSweepComparison": {
+  "nonTimingDiffs": 1,
+  "onlyDiff": "meta.generated_at",
+  "verdict": "field-for-field identical"
+ },
+ "keyMediansMine": {
+  "F1": {
+   "dagre_routed_x": "25 [21-34]",
+   "elk_routed_x": "30 [30-37]",
+   "timeMs": [
+    52.05,
+    131.11
+   ]
+  },
+  "F2": {
+   "dagre": 0,
+   "elk": 0
+  },
+  "F3": {
+   "dagre_routed_x": "3314 [2192-3987]",
+   "elk_routed_x": "1837 [1549-2101]",
+   "timeMs": [
+    2070.81,
+    1117.94
+   ]
+  },
+  "orderSweep": {
+   "input-order": [
+    25,
+    75663488,
+    37,
+    55099738
+   ],
+   "alpha-id": [
+    47,
+    62212864,
+    37,
+    55739310
+   ],
+   "bfs-roots": [
+    22,
+    77512576,
+    37,
+    55099738
+   ],
+   "generation-then-input": [
+    32,
+    89710592,
+    37,
+    55099738
+   ]
+  }
+ },
+ "bundleRecheck": {
+  "dagre_min_raw": 49377,
+  "dagre_min_gzip9": 17251,
+  "elk_bundled_raw": 1649276,
+  "elk_bundled_gzip9": 478786,
+  "elk_worker_gzip9": 473797,
+  "allSixExact": true,
+  "ratioActual": 27.754,
+  "theirStatedRatio": 27.6,
+  "note": "numbers exact; stated ratio is an arithmetic slip (27.754 ≈ 27.8, not 27.6)"
+ },
+ "crossWaveConvergence": {
+  "rows75_single31_le2_65": "my wave-1 = #736 = #745 = #748",
+  "dagreF1RoutedX25": "#745 harness (r2 reproduced) = #748 input-order",
+  "elkF1x30": "#748 median = my wave-1 elk-mirrored centre-x 30 (different metric, same value)",
+  "mapEngineLines4041": "#748 P6 = my r4 (4041 lines)",
+  "w45ObjectsResolve": "#748 P5 = my wave-1"
+ },
+ "methodologicalNote": {
+  "myWave1Edges": 171,
+  "theirF1Edges": 170,
+  "cause": "my wave-1 DIRECTED_KINDS includes legal-parent (parent|legal-parent|ancestor); Product/#745/#748 use adapter parent-only (legal-parent excluded — verified in my r3)",
+  "metricDifference": "my wave-1 scores straight centre->center crossings (documented boundary: dagre ships no routing); #745/#748 score routed polylines -> 49 vs 25/33 NOT directly comparable",
+  "actionable": "engine contract must pin BOTH edge-set (parent-only) AND crossing geometry (centre vs routed) — proposal wording in REPORT §4"
+ },
+ "verdict": "MATCH — bench and order-sweep reproduce field-for-field (timestamp only); bundle numbers exact with one ratio arithmetic slip; N1/H1 claims consistent with my own wave-1 order-sensitivity findings"
+}

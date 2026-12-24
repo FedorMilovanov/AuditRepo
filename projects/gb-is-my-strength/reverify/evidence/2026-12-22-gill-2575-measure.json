@@ -1,0 +1,266 @@
+[
+  {
+    "w": 320,
+    "theme": "light",
+    "opened": "clicked-gear",
+    "overlayOpen": true,
+    "overlayClass": "toc-overlay gill-settings-overlay is-open",
+    "handle": {
+      "w": 48,
+      "h": 28
+    },
+    "sm": {
+      "w": 44,
+      "h": 44
+    },
+    "lg": {
+      "w": 44,
+      "h": 44
+    },
+    "sheet": {
+      "w": 320,
+      "h": 560
+    },
+    "fontValue": "100%",
+    "handleBg": "rgba(0, 0, 0, 0)",
+    "handleBefore": {
+      "content": "\"\"",
+      "w": "40px",
+      "h": "4px",
+      "bg": "rgb(125, 90, 47)"
+    },
+    "afterPlus": "105%",
+    "afterMinus": "100%",
+    "escClosed": true,
+    "handleClosed": true,
+    "outsideClosed": true,
+    "escReopen": true,
+    "outReopen": true,
+    "hit": "gillSettingsOverlay",
+    "runtime": {
+      "hasRuntime": true,
+      "top": null
+    },
+    "errors": 0
+  },
+  {
+    "w": 320,
+    "theme": "dark",
+    "opened": "clicked-gear",
+    "overlayOpen": true,
+    "overlayClass": "toc-overlay gill-settings-overlay is-open",
+    "handle": {
+      "w": 48,
+      "h": 28
+    },
+    "sm": {
+      "w": 44,
+      "h": 44
+    },
+    "lg": {
+      "w": 44,
+      "h": 44
+    },
+    "sheet": {
+      "w": 320,
+      "h": 560
+    },
+    "fontValue": "100%",
+    "handleBg": "rgba(0, 0, 0, 0)",
+    "handleBefore": {
+      "content": "\"\"",
+      "w": "40px",
+      "h": "4px",
+      "bg": "rgb(238, 208, 147)"
+    },
+    "afterPlus": "105%",
+    "afterMinus": "100%",
+    "escClosed": true,
+    "handleClosed": true,
+    "outsideClosed": true,
+    "escReopen": true,
+    "outReopen": true,
+    "hit": "gillSettingsOverlay",
+    "runtime": {
+      "hasRuntime": true,
+      "top": null
+    },
+    "errors": 0
+  },
+  {
+    "w": 390,
+    "theme": "light",
+    "opened": "clicked-gear",
+    "overlayOpen": true,
+    "overlayClass": "toc-overlay gill-settings-overlay is-open",
+    "handle": {
+      "w": 48,
+      "h": 28
+    },
+    "sm": {
+      "w": 44,
+      "h": 44
+    },
+    "lg": {
+      "w": 44,
+      "h": 44
+    },
+    "sheet": {
+      "w": 390,
+      "h": 560
+    },
+    "fontValue": "100%",
+    "handleBg": "rgba(0, 0, 0, 0)",
+    "handleBefore": {
+      "content": "\"\"",
+      "w": "40px",
+      "h": "4px",
+      "bg": "rgb(125, 90, 47)"
+    },
+    "afterPlus": "105%",
+    "afterMinus": "100%",
+    "escClosed": true,
+    "handleClosed": true,
+    "outsideClosed": true,
+    "escReopen": true,
+    "outReopen": true,
+    "hit": "gillSettingsOverlay",
+    "runtime": {
+      "hasRuntime": true,
+      "top": null
+    },
+    "errors": 0
+  },
+  {
+    "w": 390,
+    "theme": "dark",
+    "opened": "clicked-gear",
+    "overlayOpen": true,
+    "overlayClass": "toc-overlay gill-settings-overlay is-open",
+    "handle": {
+      "w": 48,
+      "h": 28
+    },
+    "sm": {
+      "w": 44,
+      "h": 44
+    },
+    "lg": {
+      "w": 44,
+      "h": 44
+    },
+    "sheet": {
+      "w": 390,
+      "h": 560
+    },
+    "fontValue": "100%",
+    "handleBg": "rgba(0, 0, 0, 0)",
+    "handleBefore": {
+      "content": "\"\"",
+      "w": "40px",
+      "h": "4px",
+      "bg": "rgb(238, 208, 147)"
+    },
+    "afterPlus": "105%",
+    "afterMinus": "100%",
+    "escClosed": true,
+    "handleClosed": true,
+    "outsideClosed": true,
+    "escReopen": true,
+    "outReopen": true,
+    "hit": "gillSettingsOverlay",
+    "runtime": {
+      "hasRuntime": true,
+      "top": null
+    },
+    "errors": 0
+  },
+  {
+    "w": 430,
+    "theme": "light",
+    "opened": "clicked-gear",
+    "overlayOpen": true,
+    "overlayClass": "toc-overlay gill-settings-overlay is-open",
+    "handle": {
+      "w": 48,
+      "h": 28
+    },
+    "sm": {
+      "w": 44,
+      "h": 44
+    },
+    "lg": {
+      "w": 44,
+      "h": 44
+    },
+    "sheet": {
+      "w": 430,
+      "h": 560
+    },
+    "fontValue": "100%",
+    "handleBg": "rgba(0, 0, 0, 0)",
+    "handleBefore": {
+      "content": "\"\"",
+      "w": "40px",
+      "h": "4px",
+      "bg": "rgb(125, 90, 47)"
+    },
+    "afterPlus": "105%",
+    "afterMinus": "100%",
+    "escClosed": true,
+    "handleClosed": true,
+    "outsideClosed": true,
+    "escReopen": true,
+    "outReopen": true,
+    "hit": "gillSettingsOverlay",
+    "runtime": {
+      "hasRuntime": true,
+      "top": null
+    },
+    "errors": 0
+  },
+  {
+    "w": 430,
+    "theme": "dark",
+    "opened": "clicked-gear",
+    "overlayOpen": true,
+    "overlayClass": "toc-overlay gill-settings-overlay is-open",
+    "handle": {
+      "w": 48,
+      "h": 28
+    },
+    "sm": {
+      "w": 44,
+      "h": 44
+    },
+    "lg": {
+      "w": 44,
+      "h": 44
+    },
+    "sheet": {
+      "w": 430,
+      "h": 560
+    },
+    "fontValue": "100%",
+    "handleBg": "rgba(0, 0, 0, 0)",
+    "handleBefore": {
+      "content": "\"\"",
+      "w": "40px",
+      "h": "4px",
+      "bg": "rgb(238, 208, 147)"
+    },
+    "afterPlus": "105%",
+    "afterMinus": "100%",
+    "escClosed": true,
+    "handleClosed": true,
+    "outsideClosed": true,
+    "escReopen": true,
+    "outReopen": true,
+    "hit": "gillSettingsOverlay",
+    "runtime": {
+      "hasRuntime": true,
+      "top": null
+    },
+    "errors": 0
+  }
+]

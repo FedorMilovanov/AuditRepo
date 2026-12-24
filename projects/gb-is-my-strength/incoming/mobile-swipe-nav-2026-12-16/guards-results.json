@@ -1,0 +1,170 @@
+[
+  {
+    "name": "short",
+    "dx": -50,
+    "dy": 0,
+    "delay": 20,
+    "point": {
+      "x": 194.9921875,
+      "y": 339.78125
+    },
+    "target": "<h1 data-speakable-policy=\"include\">Джон Гилл <span class=\"gill-life-years\">(1697–1771)</span>. Часть II: Учёный</h1>",
+    "preview": {
+      "peek": "ДАЛЬШЕ\nЧасть III. Экзегет\nПроведите дальше"
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "y": 0,
+      "overlay": false,
+      "peek": false
+    },
+    "errors": []
+  },
+  {
+    "name": "threshold90",
+    "dx": -90,
+    "dy": 0,
+    "delay": 20,
+    "point": {
+      "x": 194.9921875,
+      "y": 339.78125
+    },
+    "target": "<h1 data-speakable-policy=\"include\">Джон Гилл <span class=\"gill-life-years\">(1697–1771)</span>. Часть II: Учёный</h1>",
+    "preview": {
+      "peek": "ДАЛЬШЕ\nЧасть III. Экзегет\nПроведите дальше"
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "y": 0,
+      "overlay": false,
+      "peek": false
+    },
+    "errors": []
+  },
+  {
+    "name": "beyond",
+    "dx": -100,
+    "dy": 0,
+    "delay": 20,
+    "point": {
+      "x": 194.9921875,
+      "y": 339.78125
+    },
+    "target": "<h1 data-speakable-policy=\"include\">Джон Гилл <span class=\"gill-life-years\">(1697–1771)</span>. Часть II: Учёный</h1>",
+    "preview": {
+      "peek": "ДАЛЬШЕ\nЧасть III. Экзегет\nОтпустите для перехода"
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-4-ekzeget/",
+      "y": 0,
+      "overlay": false,
+      "peek": false
+    },
+    "errors": []
+  },
+  {
+    "name": "slow",
+    "dx": -150,
+    "dy": 0,
+    "delay": 120,
+    "point": {
+      "x": 194.9921875,
+      "y": 339.78125
+    },
+    "target": "<h1 data-speakable-policy=\"include\">Джон Гилл <span class=\"gill-life-years\">(1697–1771)</span>. Часть II: Учёный</h1>",
+    "preview": {
+      "peek": null
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "y": 0,
+      "overlay": false,
+      "peek": false
+    },
+    "errors": []
+  },
+  {
+    "name": "diagonal",
+    "dx": -150,
+    "dy": -155,
+    "delay": 20,
+    "point": {
+      "x": 194.9921875,
+      "y": 339.78125
+    },
+    "target": "<h1 data-speakable-policy=\"include\">Джон Гилл <span class=\"gill-life-years\">(1697–1771)</span>. Часть II: Учёный</h1>",
+    "preview": {
+      "peek": null
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "y": 173,
+      "overlay": false,
+      "peek": false
+    },
+    "errors": []
+  },
+  {
+    "name": "vertical",
+    "dx": 0,
+    "dy": -180,
+    "delay": 20,
+    "point": {
+      "x": 194.9921875,
+      "y": 339.78125
+    },
+    "target": "<h1 data-speakable-policy=\"include\">Джон Гилл <span class=\"gill-life-years\">(1697–1771)</span>. Часть II: Учёный</h1>",
+    "preview": {
+      "peek": null
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "y": 205,
+      "overlay": false,
+      "peek": false
+    },
+    "errors": []
+  },
+  {
+    "name": "overlay",
+    "dx": -150,
+    "dy": 0,
+    "delay": 20,
+    "point": {
+      "x": 195,
+      "y": 195.3515625
+    },
+    "target": "<h3>Оглавление части</h3>",
+    "preview": {
+      "peek": null
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-2-uchenyi/",
+      "y": 0,
+      "overlay": true,
+      "peek": false
+    },
+    "errors": []
+  },
+  {
+    "name": "button",
+    "dx": -150,
+    "dy": 0,
+    "delay": 20,
+    "point": {
+      "x": 240,
+      "y": 160
+    },
+    "target": "<figure class=\"gbs2-hero\" id=\"gbs2Hero\" data-reader-cover-fit=\"cover\"><picture><source srcset=\"../../images/og-dzhon-gill-chast-2-uchenyi-600w.webp 600w, ../../images/og-dzhon-gill",
+    "preview": {
+      "peek": "ДАЛЬШЕ\nЧасть III. Экзегет\nОтпустите для перехода"
+    },
+    "after": {
+      "path": "/articles/dzhon-gill-chast-4-ekzeget/",
+      "y": 0,
+      "overlay": false,
+      "peek": false
+    },
+    "errors": []
+  }
+]

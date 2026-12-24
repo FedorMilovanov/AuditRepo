@@ -1,0 +1,41 @@
+{
+ "tool": "ce-homeend.cjs",
+ "dist": "/tmp/gb-head/dist",
+ "checks": {
+  "typed": {
+   "expanded": "true",
+   "activedescendant": null,
+   "optText": null,
+   "optSelected": null,
+   "options": 6
+  },
+  "afterArrowDown": {
+   "expanded": "true",
+   "activedescendant": "g09-search-opt-abel",
+   "optText": "АвельБыт 4:2–8; Мф 23:35; Евр 11:4",
+   "optSelected": "true",
+   "options": 6
+  },
+  "afterEnd": {
+   "expanded": "true",
+   "activedescendant": "g09-search-opt-abel",
+   "optText": "АвельБыт 4:2–8; Мф 23:35; Евр 11:4",
+   "optSelected": "true",
+   "options": 6
+  },
+  "afterHome": {
+   "expanded": "true",
+   "activedescendant": "g09-search-opt-abel",
+   "optText": "АвельБыт 4:2–8; Мф 23:35; Евр 11:4",
+   "optSelected": "true",
+   "options": 6
+  },
+  "afterEnd2": {
+   "expanded": "true",
+   "activedescendant": "g09-search-opt-abel",
+   "optText": "АвельБыт 4:2–8; Мф 23:35; Евр 11:4",
+   "optSelected": "true",
+   "options": 6
+  }
+ }
+}

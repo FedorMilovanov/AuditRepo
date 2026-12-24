@@ -1,0 +1,60 @@
+# Agent Audit Report — Product Reader checkpoint 5695c98 exact-head QA
+
+## Meta
+
+- Project: `gb-is-my-strength`
+- Source repo: `FedorMilovanov/gb-is-my-strength`
+- Agent: `arena/2906d1a0-auditrepo`
+- Date recorded: `2026-12-01` (UTC)
+- Audited branch/ref: `checkpoint/max-gb-reader-2525-2583-20261222`
+- Audited anchor: Product commit [`5695c98b55e9135238b72a8b04366b366a58f5ff`](https://github.com/FedorMilovanov/gb-is-my-strength/commit/5695c98b55e9135238b72a8b04366b366a58f5ff), tree `ee1f36d5c4ba3c295a3b195dda6579cfffae61f2`
+- Environment: isolated Product checkout; Node `22.23.4`; npm lockfile dependency install (`npm ci --ignore-scripts`, 378 packages); Playwright `1.62.1`; Chromium `153.0.8010.0` for browser checks.
+- Build mode: canonical project build, `npm run strangler:build`; local browser checks against the checkpoint build.
+- Scope: exact-checkpoint build and Reader/W57 regression checks, reader controls, series layout, quiz accordion, series-quiz handoff, play-size contract, and W57 visual QA.
+- Explicit exclusions: no Product changes; no live/production claim; no WebKit, Firefox, physical-device, screen-reader, or owner visual-acceptance claim.
+- Signal class: historical Product verification evidence.
+- Proof state: PASS for the named local checks only; exact-checkpoint GitHub CI and cross-engine/owner acceptance remain unproven.
+- Claim boundary: outcomes below apply only to Product `5695c98…`, not to current Product `main` or the current #2583 head.
+- Preservation boundary: this report preserves the exact results and source anchors; temporary run logs and screenshots were not available in the resumed workspace and are not represented as committed raw evidence.
+- Semantic owner: Reader/W57 Product owners.
+- Overlapping active owner/PR/branch check: Product #2525, #2583, and #2584 were read. No Product writes or PR operations were made.
+
+## Summary
+
+The exact checkpoint has unique local QA results not recorded in AuditRepo `main` at the time of this reconciliation. The local canonical build and the listed source/browser checks passed. This is not an exact-head CI pass, not a cross-browser result, and not owner acceptance. No new defect or active matrix row is proposed.
+
+## 1. Checkpoint identity and current-ref boundary
+
+- The exact Product commit is `5695c98b55e9135238b72a8b04366b366a58f5ff` (tree `ee1f36d5c4ba3c295a3b195dda6579cfffae61f2`). GitHub currently reports the Product branch `checkpoint/max-gb-reader-2525-2583-20261222` at that SHA.
+- The exact commit has **0 GitHub check runs** and a pending combined status with **0 statuses**. The local PASS results below must not be described as CI.
+- Readback during this reconciliation: Product `main` is `c0200e456a509fc445cf3243c86ef641698e2123`, which GitHub's compare API reports as **45 commits behind** this checkpoint; current #2583 is open/draft at `8c68656e4efcbb16e6cd952d4260f930e7a84f3d`, **three commits ahead** of it. #2525 is open/draft at `7fd57bba81f1bdf2329fd9a54ba673fdead7a05b`; #2584 is an open docs-only review at `77d323d0c1e0c964eb6a6f27a6a12bd320e006f7`. None of those other refs is certified by this report.
+- AuditRepo already contains adjacent mobile and Reader evidence on other anchors, including [`FOLLOWUP-MAX-CHANGES.md`](../../gb-mobile-touch-auditor/2026-12-22/FOLLOWUP-MAX-CHANGES.md) and [`CLOSING-NOTES.md`](../../gb-mobile-touch-auditor/2026-12-22/CLOSING-NOTES.md). Those records concern other Product heads; this report is limited to the exact `5695c98…` run and does not duplicate their later-head claims.
+
+## 2. Exact-checkpoint local checks
+
+| Check | Exact checkpoint source / command | Result |
+|---|---|---|
+| Canonical build | `npm run strangler:build` | **PASS** — 115 Astro pages built; 1,087 legacy files copied; seven non-blocking warnings in unrelated files. |
+| W57 pilot verifier | [`research/reader-w57-pilot/verify.mjs`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/5695c98b55e9135238b72a8b04366b366a58f5ff/research/reader-w57-pilot/verify.mjs) | **PASS**. |
+| Desktop delivery regression | [`scripts/reader-desktop-delivery-regression-test.js`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/5695c98b55e9135238b72a8b04366b366a58f5ff/scripts/reader-desktop-delivery-regression-test.js) | **PASS**. |
+| W57 annotations regression | [`scripts/reader-w57-annotations-regression-test.mjs`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/5695c98b55e9135238b72a8b04366b366a58f5ff/scripts/reader-w57-annotations-regression-test.mjs) | **PASS**. |
+| Reader controls accessibility contract | [`scripts/reader-controls-a11y-browser-contract.mjs`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/5695c98b55e9135238b72a8b04366b366a58f5ff/scripts/reader-controls-a11y-browser-contract.mjs) | **PASS — 82 cases / 597 checks**. |
+| Series layout contract | [`scripts/series-layout-browser-contract.mjs`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/5695c98b55e9135238b72a8b04366b366a58f5ff/scripts/series-layout-browser-contract.mjs) | **PASS — 98/98**, Chromium. |
+| W127 quiz accordion contract | [`scripts/reader-w127-quiz-accordion-browser-contract.mjs`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/5695c98b55e9135238b72a8b04366b366a58f5ff/scripts/reader-w127-quiz-accordion-browser-contract.mjs) | **PASS — 114/114**, Chromium-only temporary harness. |
+| Series-quiz source handoff contract | [`scripts/series-quiz-source-handoff-browser-contract.mjs`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/5695c98b55e9135238b72a8b04366b366a58f5ff/scripts/series-quiz-source-handoff-browser-contract.mjs) | **PASS — 42/42**, Chromium-only temporary harness. |
+| Play-size consistency | [`scripts/reader-play-size-consistency-browser-contract.cjs`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/5695c98b55e9135238b72a8b04366b366a58f5ff/scripts/reader-play-size-consistency-browser-contract.cjs) | **PASS — 28 checks, 0 failures**, Chromium-only temporary harness. |
+| W57 visual QA | [`scripts/reader-w57-browser-visual-qa.mjs`](https://github.com/FedorMilovanov/gb-is-my-strength/blob/5695c98b55e9135238b72a8b04366b366a58f5ff/scripts/reader-w57-browser-visual-qa.mjs) | Temporary Chromium-only run reported **27 scenes, 22 captures, 0 findings, 0 failures**; its report identified the checkpoint SHA. This is not owner visual acceptance. |
+
+The isolated Product checkout remained free of tracked changes. Some browser runs used temporary harness copies that restricted execution to Chromium; their counts establish no Firefox/WebKit coverage.
+
+## 3. Interpretation and limits
+
+- The compact Reader speed target measured **24×44 px** and passed the local hit-test contract. This is evidence for the tested hit area, not a finding that 24 px width is acceptable or unacceptable; that remains an owner/product decision.
+- No new Product defect was established by these checks. No MASTER row or work-queue item is proposed from the results.
+- Browser evidence used Chromium `153.0.8010.0` with Playwright `1.62.1`; it is not a physical-device, Safari/WebKit, Firefox, or assistive-technology result.
+- The checkpoint's lack of GitHub checks is independently confirmed by the GitHub API readback, but the named PASS results are local execution only.
+- The original logs were previously under `/tmp/gb-audit-context/`; the visual report and 22 captures were under `/tmp/arena-browser/w57-visual-qa-checkpoint-chromium/`. Those paths were absent when this resumed workspace was checked. Consequently, raw stdout, JSON result files, and images are not attached here; this limitation is explicit rather than hidden.
+
+## 4. Recommended use
+
+Retain this as historical, exact-anchor QA. Before using it as acceptance for any later candidate or live release, rerun the relevant checks against that exact new SHA and obtain the required browser-engine and owner visual witnesses. Do not infer that current #2583 `8c68656…` or Product `main` passed this run.

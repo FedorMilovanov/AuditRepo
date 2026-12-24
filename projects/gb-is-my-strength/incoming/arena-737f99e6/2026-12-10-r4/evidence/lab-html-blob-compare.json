@@ -1,0 +1,24 @@
+{
+ "subject": "PR #742 head cb9a88012d70a5d3e17e73ded8734f3fb5be900b",
+ "method": "node build_lab.mjs --repo /tmp/gb (Product 850a1ca4) in scratch clone",
+ "results": [
+  {
+   "file": "index.html",
+   "regenerated": "6589e2b03ae4a7cacbbedace51c240cf3898ab6f",
+   "committed": "6589e2b03ae4a7cacbbedace51c240cf3898ab6f",
+   "identical": true
+  },
+  {
+   "file": "genealogy-atlas.html",
+   "regenerated": "9cec2e3064275540761145640cfe888aa5fefd1d",
+   "committed": "9cec2e3064275540761145640cfe888aa5fefd1d",
+   "identical": true
+  },
+  {
+   "file": "cartography-atlas.html",
+   "regenerated": "c25761618844e6dcda6ff9a374186fe0c3e23243",
+   "committed": "c25761618844e6dcda6ff9a374186fe0c3e23243",
+   "identical": true
+  }
+ ]
+}

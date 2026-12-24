@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "2026-12-15-w18-check-summary-1",
+  "baseHead": "22f96199116da9c138717f4aa89cf0d6b31aaf22",
+  "status": "VERIFIED_SESSION_SPECIFIC",
+  "ok": true,
+  "checks": {
+    "all_agent_comments_mapped": true,
+    "negative_controls_pass": true,
+    "navigation_from_published_commit": true,
+    "cold_start_from_published_commit": true,
+    "full_main_integration_recorded": true,
+    "spanish_false_substitution_recorded": true,
+    "capability_map": true,
+    "documentation_links": true,
+    "patch_apply": true,
+    "main_integration": true,
+    "pr_hunk_ownership": true,
+    "validator_pass": true,
+    "staged_whitespace": true,
+    "no_drive_content_committed": true
+  },
+  "verifyReceipts": "run verify_receipts.py after build_manifest.py",
+  "limits": "Local negative controls and structural gates only; exact-head CI, independent integrator review and merge remain external gates."
+}

@@ -67,3 +67,12 @@ Lossless 64-bit integers do not survive JSON round-trips through JS numbers; SQL
 ## Claim boundary
 
 All recipes ran on synthetic fixtures in throwaway temp directories. None of them certify behavior on user data, at scale, under concurrency or after an OS crash. Where this file says "verify", it means: run the smallest relevant fixture yourself; do not promote any row past `INSTALLED_SMOKE_TEST_PASS` without named task evidence.
+
+
+## 7. W13 data engineering — dated append 2026-12-13
+
+**Ownership:** no open PR owns this file. This extends §§1–6; historical rows and the `INSTALLED_SMOKE_TEST_PASS` claim boundary are preserved.
+
+Exact pinned wheels: `duckdb==2.0.1`, `pyarrow==26.0.1`, `zstandard==0.26.0`, `lxml==6.2.1`, `defusedxml==0.7.1`, `psutil==7.2.2`. Real session smoke: in-memory DuckDB table → `COPY ... TO ... (FORMAT PARQUET)` → `read_parquet()` aggregate; PyArrow table → Parquet → Python list; SQLite FTS5 `MATCH 'W13'`; CSV/JSON/XML parsing with `lxml` and `defusedxml`; zip/tar.gz/zstd archive round trips. A 150-page reportlab PDF was parsed with `pypdf` and rendered with `pypdfium2`.
+
+These are `VERIFIED_SESSION_SPECIFIC` observations on owned synthetic fixtures, not scale/concurrency/crash guarantees. DjVu, arbitrary PDF table extraction and connector raw-PDF processing remain `NOT_TESTED`. Receipts: [`documents-data.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/documents-data.json), [`dependency-recovery.json`](../verification/arena-w13-capability-discovery-2026-12-13/results/dependency-recovery.json).

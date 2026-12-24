@@ -1,0 +1,219 @@
+{
+ "provenance": {
+  "source": "Product main publishable corpus via gh api (recounted H-MU-SCALE 6/6); Product repo inaccessible at packaging time (404), pairs extracted from committed evidence reports",
+  "evidence": [
+   "evidence/mating_unit_scale_report.json",
+   "evidence/mating_unit_fixture_report.json"
+  ],
+  "generated": "2026-12-10"
+ },
+ "corpus_stats": {
+  "persons": 154,
+  "children_with_biological_parents": 148,
+  "units_total": 110,
+  "units_with_wives": 9,
+  "pseudo_units_father_only": 101,
+  "mother_only_units": 0,
+  "legal_edges": 1,
+  "motherless_children_father_only": 125,
+  "children_attached_via_mother": 1,
+  "groups_total": 112,
+  "max_children_in_unit": 12,
+  "attachment_distribution": {}
+ },
+ "real_units_with_wives": {
+  "abraham--gen-11-26": {
+   "husband": "Авраам",
+   "wives": [
+    "Сарра"
+   ],
+   "children": 1
+  },
+  "adam--gen-2-19": {
+   "husband": "Адам",
+   "wives": [
+    "Ева"
+   ],
+   "children": 3
+  },
+  "amram--exo-6-18": {
+   "husband": "Амрам",
+   "wives": [
+    "Иохаведа"
+   ],
+   "children": 3
+  },
+  "boaz--rut-2-1": {
+   "husband": "Вооз",
+   "wives": [
+    "Руфь"
+   ],
+   "children": 1
+  },
+  "david--rut-4-17": {
+   "husband": "Давид",
+   "wives": [
+    "Вирсавия"
+   ],
+   "children": 2
+  },
+  "isaac--gen-17-19": {
+   "husband": "Исаак",
+   "wives": [
+    "Ревекка"
+   ],
+   "children": 2
+  },
+  "israel--gen-25-26": {
+   "husband": "Иаков",
+   "wives": [
+    "Лия",
+    "Рахиль"
+   ],
+   "children": 12
+  },
+  "joseph--mat-1-16": {
+   "husband": "Иосиф (Обручник)",
+   "wives": [
+    "Мария"
+   ],
+   "children": 1
+  },
+  "salmon--rut-4-20": {
+   "husband": "Салмон",
+   "wives": [
+    "Раав"
+   ],
+   "children": 1
+  }
+ },
+ "multi_child_units": {
+  "israel--gen-25-26": {
+   "husband": "Иаков",
+   "wives": [
+    "Лия",
+    "Рахиль"
+   ],
+   "children": 12
+  },
+  "japheth--gen-5-32": {
+   "husband": "Иафет",
+   "wives": [],
+   "children": 7
+  },
+  "shem--gen-5-32": {
+   "husband": "Сим",
+   "wives": [],
+   "children": 5
+  },
+  "ham--gen-5-32": {
+   "husband": "Хам",
+   "wives": [],
+   "children": 4
+  },
+  "adam--gen-2-19": {
+   "husband": "Адам",
+   "wives": [
+    "Ева"
+   ],
+   "children": 3
+  },
+  "amram--exo-6-18": {
+   "husband": "Амрам",
+   "wives": [
+    "Иохаведа"
+   ],
+   "children": 3
+  },
+  "noah--gen-5-29": {
+   "husband": "Ной",
+   "wives": [],
+   "children": 3
+  },
+  "arpachshad--gen-10-22": {
+   "husband": "Арфаксад",
+   "wives": [],
+   "children": 2
+  }
+ },
+ "jacob_family": {
+  "fixture": "jacob-family",
+  "persons": {
+   "husband": "Иаков",
+   "wives": [
+    "Лия",
+    "Рахиль"
+   ],
+   "children": 12
+  },
+  "groups": [
+   {
+    "mother": "Лия",
+    "label": "Лия",
+    "children": [
+     "Рувим",
+     "Симеон",
+     "Левий",
+     "Иуда",
+     "Иссахар",
+     "Завулон"
+    ]
+   },
+   {
+    "mother": "Рахиль",
+    "label": "Рахиль",
+    "children": [
+     "Иосиф",
+     "Вениамин"
+    ]
+   },
+   {
+    "mother": null,
+    "label": "мать не записана",
+    "children": [
+     "Дан",
+     "Неффалим",
+     "Гад",
+     "Асир"
+    ]
+   }
+  ],
+  "checks": {
+   "a_one_unit_per_child": true,
+   "b_no_child_box_overlap": true,
+   "b_vertical_ordering": true,
+   "d_membership_matches_relations": true,
+   "e_unrecorded_group_explicit": true,
+   "e_no_invented_mother_edges": true,
+   "legal_edges_excluded_from_biological": true,
+   "c_deterministic": true
+  },
+  "all_pass": true,
+  "legal_parent_edges": [
+   [
+    "Иосиф (Обручник)",
+    "Иисус Христос"
+   ]
+  ]
+ },
+ "checks_reference": {
+  "scale": {
+   "S1_all_children_attached_once": true,
+   "S2_deterministic": true,
+   "S3_legal_not_biological": true,
+   "S4_groups_disjoint": true,
+   "S5_group_mother_matches_edges": true,
+   "S6_no_invented_wives": true
+  },
+  "fixture": {
+   "a_one_unit_per_child": true,
+   "b_no_child_box_overlap": true,
+   "b_vertical_ordering": true,
+   "d_membership_matches_relations": true,
+   "e_unrecorded_group_explicit": true,
+   "e_no_invented_mother_edges": true,
+   "legal_edges_excluded_from_biological": true,
+   "c_deterministic": true
+  }
+ }
+}

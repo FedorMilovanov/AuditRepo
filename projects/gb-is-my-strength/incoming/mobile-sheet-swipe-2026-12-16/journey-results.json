@@ -1,0 +1,242 @@
+[
+  {
+    "name": "gill",
+    "before": {
+      "scroll": 0,
+      "lock": "1",
+      "aria": "false",
+      "focus": "",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "up": {
+      "x": 195,
+      "y": 548,
+      "dy": -180
+    },
+    "afterUp": {
+      "scroll": 209,
+      "lock": "1",
+      "aria": "false",
+      "focus": "",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "down": {
+      "x": 195,
+      "y": 548,
+      "dy": 180
+    },
+    "afterDown": {
+      "scroll": 8,
+      "lock": "1",
+      "aria": "false",
+      "focus": "",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "drag": {
+      "x": 195,
+      "y": 195,
+      "dy": 150
+    },
+    "afterClose": {
+      "scroll": 0,
+      "lock": null,
+      "aria": "true",
+      "focus": "mobPartTocBtn",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "afterReopen": {
+      "scroll": 0,
+      "lock": "1",
+      "aria": "false",
+      "focus": "",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    },
+    "final": {
+      "scroll": 0,
+      "lock": null,
+      "aria": "true",
+      "focus": "mobPartTocBtn",
+      "path": "/articles/dzhon-gill-chast-1-chelovek/"
+    }
+  },
+  {
+    "name": "heart",
+    "before": {
+      "scroll": 0,
+      "lock": "1",
+      "aria": "false",
+      "focus": "",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "up": {
+      "x": 195,
+      "y": 558,
+      "dy": -180
+    },
+    "afterUp": {
+      "scroll": 185,
+      "lock": "1",
+      "aria": "false",
+      "focus": "",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "down": {
+      "x": 195,
+      "y": 558,
+      "dy": 180
+    },
+    "afterDown": {
+      "scroll": 0,
+      "lock": "1",
+      "aria": "false",
+      "focus": "",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "drag": {
+      "x": 195,
+      "y": 205,
+      "dy": 150
+    },
+    "afterClose": {
+      "scroll": 0,
+      "lock": null,
+      "aria": "true",
+      "focus": "mobPartTocBtn",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "afterReopen": {
+      "scroll": 0,
+      "lock": "1",
+      "aria": "false",
+      "focus": "",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    },
+    "final": {
+      "scroll": 0,
+      "lock": null,
+      "aria": "true",
+      "focus": "mobPartTocBtn",
+      "path": "/articles/krajne-li-isporcheno-serdce/"
+    }
+  },
+  {
+    "name": "herm",
+    "before": {
+      "scroll": 0,
+      "lock": "1",
+      "aria": "false",
+      "focus": "hmSheetClose",
+      "path": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/"
+    },
+    "up": {
+      "x": 195,
+      "y": 552,
+      "dy": -180
+    },
+    "afterUp": {
+      "scroll": 173,
+      "lock": "1",
+      "aria": "false",
+      "focus": "hmSheetClose",
+      "path": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/"
+    },
+    "down": {
+      "x": 195,
+      "y": 552,
+      "dy": 180
+    },
+    "afterDown": {
+      "scroll": 0,
+      "lock": "1",
+      "aria": "false",
+      "focus": "hmSheetClose",
+      "path": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/"
+    },
+    "drag": {
+      "x": 195,
+      "y": 216,
+      "dy": 150
+    },
+    "afterClose": {
+      "scroll": 0,
+      "lock": null,
+      "aria": "true",
+      "focus": "hmSectionBtn",
+      "path": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/"
+    },
+    "afterReopen": {
+      "scroll": 0,
+      "lock": "1",
+      "aria": "false",
+      "focus": "hmSheetClose",
+      "path": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/"
+    },
+    "final": {
+      "scroll": 0,
+      "lock": null,
+      "aria": "true",
+      "focus": "hmSectionBtn",
+      "path": "/articles/hermenevticheskaya-otsenka-hristotsentrichnoy-germenevtiki/"
+    }
+  },
+  {
+    "name": "nag",
+    "before": {
+      "scroll": 0,
+      "lock": "1",
+      "aria": "false",
+      "focus": "btocPanel",
+      "path": "/nagornaya/chast-2/"
+    },
+    "up": {
+      "x": 195,
+      "y": 606,
+      "dy": -180
+    },
+    "afterUp": {
+      "scroll": 203,
+      "lock": "1",
+      "aria": "false",
+      "focus": "btocPanel",
+      "path": "/nagornaya/chast-2/"
+    },
+    "down": {
+      "x": 195,
+      "y": 606,
+      "dy": 180
+    },
+    "afterDown": {
+      "scroll": 0,
+      "lock": "1",
+      "aria": "false",
+      "focus": "btocPanel",
+      "path": "/nagornaya/chast-2/"
+    },
+    "drag": {
+      "x": 195,
+      "y": 343,
+      "dy": 150
+    },
+    "afterClose": {
+      "scroll": 0,
+      "lock": null,
+      "aria": "true",
+      "focus": "barSectionBtn",
+      "path": "/nagornaya/chast-2/"
+    },
+    "afterReopen": {
+      "scroll": 0,
+      "lock": "1",
+      "aria": "false",
+      "focus": "btocPanel",
+      "path": "/nagornaya/chast-2/"
+    },
+    "final": {
+      "scroll": 0,
+      "lock": null,
+      "aria": "true",
+      "focus": "barSectionBtn",
+      "path": "/nagornaya/chast-2/"
+    }
+  }
+]

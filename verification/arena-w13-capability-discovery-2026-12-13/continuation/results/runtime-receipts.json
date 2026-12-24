@@ -1,0 +1,264 @@
+{
+  "schemaVersion": "2026-12-13-w13-cont-runtime-receipts-1",
+  "generatedAt": "2026-12-14T12:27:26Z",
+  "purpose": "Dated raw outputs for the W13 continuation probes; not platform guarantees.",
+  "environment": {
+    "python": "3.11.2 [GCC 12.2.0]",
+    "soabi": "cpython-311-x86_64-linux-gnu",
+    "extSuffix": ".cpython-311-x86_64-linux-gnu.so",
+    "node": "v22.22.3",
+    "npm": "10.9.8",
+    "gcc": "12.2.0-14+deb12u1",
+    "zig": "0.17.1",
+    "java": "25.0.5.1",
+    "go": "1.27.5",
+    "rustc": "1.100.1",
+    "approvedHostsOnly": true,
+    "isolatedPrefix": "/tmp/arena-w13-cont",
+    "noSystemInstall": true,
+    "ignoreScriptsForNpm": true
+  },
+  "cases": [
+    {
+      "id": "cpython-c-extension",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "output": {
+        "module": "w13_cext.cpython-311-x86_64-linux-gnu.so",
+        "add(2,3)": 5,
+        "python": "3.11.2",
+        "sourceSha256": "5ce2b6e8363d3a170e6fc2c5b7ef26f2c2565d4c4183ff092d3d36b7727499e8"
+      }
+    },
+    {
+      "id": "cffi-abi",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "output": {
+        "cffi": "2.1.1",
+        "abs(-42)": 42
+      }
+    },
+    {
+      "id": "zig-cc",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "output": {
+        "zig": "0.17.1",
+        "stdout": "zig-cc-ok"
+      }
+    },
+    {
+      "id": "djvu-render",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "output": {
+        "variant": "simd128",
+        "selected": "simd128",
+        "pageCount": 1,
+        "width": 192,
+        "height": 256,
+        "pixelBytes": 196608,
+        "nonWhitePixels": 22926,
+        "totalPixels": 49152,
+        "pngSha256": "a568b0e71c0e109fc8b64726fe00474ececc80c979e43e542d605a5014d333f7"
+      }
+    },
+    {
+      "id": "djvu-text-layer",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "output": {
+        "boy": {
+          "pages": 1,
+          "text": null
+        },
+        "czech": {
+          "pages": 85,
+          "text": null
+        },
+        "history": {
+          "pages": 3,
+          "text": null
+        },
+        "DjVu3Spec_bundled": {
+          "pages": 71,
+          "textLength": 3015,
+          "zonesJsonBytes": 21920,
+          "preview": "Release Copy Pag e 1 of 71 Lizardtech DjVu Reference DjVu v3 Document Date: Nove"
+        }
+      }
+    },
+    {
+      "id": "webgpu-default-no-env",
+      "status": "BLOCKED",
+      "output": {
+        "backend": "default",
+        "adapter": null,
+        "stderr": "Couldn't load Vulkan: libvulkan.so.1: cannot open shared object file"
+      }
+    },
+    {
+      "id": "webgpu-default-with-env",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "output": {
+        "backend": "default",
+        "computeResult": 5,
+        "expected": 5
+      }
+    },
+    {
+      "id": "webgpu-null-backend",
+      "status": "PARTIAL",
+      "observedStatus": "NOT_REPRODUCIBLE",
+      "output": {
+        "backend": "null",
+        "computeResult": 585498525,
+        "expected": 5
+      }
+    },
+    {
+      "id": "webgpu-vulkan-compute",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "output": {
+        "backend": "vulkan",
+        "computeResult": 5,
+        "expected": 5,
+        "adapter": {
+          "vendor": "google",
+          "architecture": "swiftshader",
+          "device": "swiftshader-device-subzero-",
+          "description": "SwiftShader driver 5.0.0",
+          "subgroupMinSize": 4,
+          "subgroupMaxSize": 4
+        }
+      }
+    },
+    {
+      "id": "webgpu-texture-readback",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "output": {
+        "backend": "vulkan",
+        "bytes": [
+          64,
+          128,
+          191,
+          255
+        ],
+        "expected": [
+          64,
+          128,
+          191,
+          255
+        ]
+      }
+    },
+    {
+      "id": "pdf-table-extraction",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "output": {
+        "tables": [
+          [
+            [
+              "Item",
+              "Qty",
+              "Total"
+            ],
+            [
+              "Widget",
+              "2",
+              "10"
+            ],
+            [
+              "Gadget",
+              "3",
+              "15"
+            ]
+          ]
+        ],
+        "pdfiumPages": 1,
+        "pngBytes": 12379
+      }
+    },
+    {
+      "id": "pandoc",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "output": {
+        "pandoc": "3.9",
+        "htmlToMarkdown": "# W13 Pandoc\n\n**portable** binary `smoke`",
+        "docxBytes": 10463,
+        "docxHasText": true,
+        "pdfEngine": "BLOCKED: pdflatex not found"
+      }
+    },
+    {
+      "id": "jdk4py-runtime",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "output": {
+        "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+        "classBytes": 402,
+        "classSha256": "2d7f2302f0b1137418e4015e15d0cd4c5a517a846799c99885d3373893f6f4fc",
+        "stdout": "w13-java-ok",
+        "compilerModuleAbsent": true
+      }
+    },
+    {
+      "id": "go-bin",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "output": {
+        "go": "go1.27.5 linux/amd64",
+        "stdout": "w13-go-ok",
+        "wasmBytes": 2505841,
+        "wasmSha256": "71b182de2d71351c9c428ab89624ba1abd1ceebb940b2a0bd9bc33ec3c70be9a"
+      }
+    },
+    {
+      "id": "rustc-bin",
+      "status": "VERIFIED_SESSION_SPECIFIC",
+      "output": {
+        "rustc": "1.100.1",
+        "cargo": "1.100.1",
+        "stdout": "w13-rust-ok",
+        "linker": "gcc -C link-self-contained=no",
+        "binarySha256": "d9688cff87caeb0f301de23e1419879607e4f94d393ca05932d8c81fa0444212"
+      }
+    },
+    {
+      "id": "rustup-manager",
+      "status": "PARTIAL",
+      "output": {
+        "rustup": "1.29.3",
+        "toolchains": "no installed toolchains",
+        "defaultToolchain": null,
+        "downloadHost": "static.rust-lang.org (not approved)"
+      }
+    },
+    {
+      "id": "dotnet-bindings",
+      "status": "PARTIAL",
+      "output": {
+        "pythonnet": "3.2.1",
+        "clrLoader": "0.3.1",
+        "error": "RuntimeError: Failed to create a .NET runtime (coreclr) using the parameters {}"
+      }
+    },
+    {
+      "id": "document-cli-probe",
+      "status": "BLOCKED",
+      "output": {
+        "absent": [
+          "pdflatex",
+          "libreoffice",
+          "soffice",
+          "pdftoppm",
+          "pdftotext",
+          "tesseract"
+        ]
+      }
+    }
+  ],
+  "policy": {
+    "noAptSudo": true,
+    "noSystemInstall": true,
+    "noTlsBypass": true,
+    "noUnsafeBrowserFlag": true,
+    "noNewActionsRun": true,
+    "noSecretsPublished": true,
+    "noNewPullRequest": true
+  }
+}
