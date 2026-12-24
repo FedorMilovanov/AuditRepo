@@ -325,3 +325,8 @@ Windows Playwright run on the isolated recovery worktree (candidate application 
 - A second local WebKit-only run for 390×844 and 1440×1000 is running against the isolated candidate source copy with the scoped locator. Exact-head worktree at commit `552860971...` is being rebuilt and certified separately; no full WebKit PASS is claimed yet.
 
 No application-code changes were made to address the selector ambiguity. Keep PR #2597 Draft until the corrected WebKit matrix and exact-head CI complete.
+
+
+### W14 correction — WebKit rerun launch did not start
+
+Correction to the previous status sentence: the attempted second local WebKit-only rerun (390×844 and 1440×1000) did **not** produce a process or log. Remote Desktop Commander returned a device timeout before process creation; a subsequent file check confirmed `w14-webkit-local-final.log` does not exist. Therefore no post-fix WebKit result is available for those two viewports. The only local WebKit evidence remains 320×760 PASS before the methodology-locator correction. Exact-head Actions for commit `552860971618d5a86ef03480483941e6c57ebde3` are still queued/pending. Keep the release blocker open.
