@@ -184,3 +184,14 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - `geo-refresh-status.json` confirms the original process completed `CACHE_PASS`, expected report end `2026-12-20`, latest common GSC/GA4 end `2026-12-20`, `due=false`, no invalid reports, `requested=[]` (no Google/Yandex API calls).
 - A separate read-only `geo_refresh.py --check` completed successfully (PID 37288): `HEALTH_PASS`, `last_status=CACHE_PASS`, no missing reports. This confirms the newly deployed runtime path writes an accepted cache receipt and the health checker accepts it.
 - No provider requests were made; no second `--run` was launched.
+
+
+## New Google Search Console API finding — platform properties
+
+Google's 2026-12-09 announcement confirms that existing Sites API and Search Analytics API methods now support verified platform properties for YouTube, Instagram, TikTok and X. The Sites API `sites.list` response includes each property's exact `siteUrl` (`sc-creator-profile:` prefix), permission level and optional platform/handle metadata. The `webmasters.readonly` OAuth scope is explicitly accepted by the endpoint and is already present in the existing Sites Analytics token metadata; there is no justification to request a broader scope.
+
+The exact siteUrl returned by Sites API is used unchanged in Search Analytics queries. Platform-property performance covers Search, Discover and News; platform properties cannot be added or removed through the API. Generative AI reporting uses the new `scope=generativeAi` option. Historical availability is limited to the platform-property verification date; Google's help page says new properties can take a few days to populate. Do not treat these metrics as views inside YouTube/Instagram/TikTok/X; they measure Google discovery only.
+
+Official references: https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms ; https://developers.google.com/webmaster-tools/v1/sites/list ; https://developers.google.com/webmaster-tools/v1/sites ; https://developers.google.com/webmaster-tools/v1/searchanalytics/query ; https://support.google.com/webmasters/answer/17148418 .
+
+Workstation verification remains pending; no platform-property inventory was returned. The existing desktop call `b9503f43-76ac-4147-94ce-5d351623226f` is still pending and must be recovered before any retry.
