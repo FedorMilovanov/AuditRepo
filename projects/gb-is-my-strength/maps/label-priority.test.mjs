@@ -130,10 +130,11 @@ test('current Ishod browser witness preserves unresolved corridor-only semantics
   assert.deepEqual(witness.visuallyObservedCorridorCaptions, ['Баллах', 'Тимсах / Горькие']);
 });
 
-test('latest source readback is separated from historical browser captures', () => {
-  const refresh = fixture.latestMainSourceRefresh;
+test('API-reported source snapshot is separated from historical browser captures', () => {
+  const refresh = fixture.apiReportedMainSnapshot;
   assert.equal(refresh.productMain, '1a9b1ecc492639e521ecacff04434e5443861110');
-  assert.equal(refresh.readAtUtc, '2026-12-23T23:52:50Z');
+  assert.equal(refresh.reportedCommitDate, '2026-12-23T23:52:50Z');
+  assert.match(refresh.chronologyNote, /postdates the Arena session date 2026-12-10/);
   assert.deepEqual(refresh.sourceBlobs, {
     'karty/_engine/map-engine.js': '328ff380d622e9617250365fa817911069a5b6cc',
     'karty/avraam/route.json': '5f1abddb90f5781188eb0bfd6d30ac260f50fc23',

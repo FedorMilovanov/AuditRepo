@@ -17,9 +17,10 @@
     "ishodBrowserHarnessPath": "scripts/ishod-basemap-browser-test.mjs",
     "ishodBrowserHarnessGitBlob": "1ed892996df7612b9d4ba2752f8427843e3893bf"
   },
-  "latestMainSourceRefresh": {
+  "apiReportedMainSnapshot": {
     "productMain": "1a9b1ecc492639e521ecacff04434e5443861110",
-    "readAtUtc": "2026-12-23T23:52:50Z",
+    "reportedCommitDate": "2026-12-23T23:52:50Z",
+    "chronologyNote": "API commit metadata postdates the Arena session date 2026-12-10; do not treat as a dated current-session observation",
     "method": "GitHub contents API blob readback; source identity only",
     "sourceBlobs": {
       "karty/_engine/map-engine.js": "328ff380d622e9617250365fa817911069a5b6cc",
