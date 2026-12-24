@@ -1,6 +1,6 @@
 # Local Sites Analytics code-path confirmation — 2026-12-24
 
-**Execution context:** Desktop Commander account Milovi / Влад; DESKTOP-O3FDOA4 reported Online (agent 0.3.9). Local inspection was limited to a directory listing, the operational README, and one existing source file. No collection was run, no browser/Playwright was started, no scheduled task was touched, and no token/credential file was opened.
+**Execution context:** Desktop Commander account Milovi / Влад; DESKTOP-O3FDOA4 reported Online (agent 0.3.9). Local inspection was limited to a directory listing, the operational README, and two existing reader source files plus the first 55 lines of the Google OAuth helper. No collection was run, no browser/Playwright was started, no scheduled task was touched, and no token/credential file was opened.
 
 ## 1. Canonical local store
 
@@ -66,7 +66,7 @@ The script loads a shared `api` function from the existing `authorize_and_probe.
 
 ## 3. Yandex API reader source confirmed
 
-Source read: `%LOCALAPPDATA%\\SitesAnalytics\\collect_yandex_report.py` (64 lines). This reader uses the same bounded `api_retry.read_json` helper as the Google path.
+Source read: `%LOCALAPPDATA%\SitesAnalytics\collect_yandex_report.py` (64 lines). This reader uses the same bounded `api_retry.read_json` helper as the Google path.
 
 ### Yandex Webmaster API
 - Base: `https://api.webmaster.yandex.net/v4/user`.
@@ -98,7 +98,7 @@ The Google reader imports the `api` function from `authorize_and_probe.py`. The 
 
 The source read confirmed declared scopes and token-refresh handling, but no API request was executed and no current token was loaded. The local token filename and backup presence were visible in the directory listing, but no token or OAuth client JSON content was read, copied, printed or uploaded.
 
-## 4. Safe operating policy retained
+## 5. Safe operating policy retained
 
 - Do not invoke `daily_run.py`, `collect_google_report.py`, `collect_yandex_report.py`, `geo_refresh.py --run`, or Task Scheduler merely to prove source code works.
 - Existing report freshness and `last-run.json` are the intended health receipts; use `read_project_report.py {cake,school,poet,gb,youtube} --check` only when a current readback is purposeful and the workstation owner approves the load.
@@ -106,7 +106,7 @@ The source read confirmed declared scopes and token-refresh handling, but no API
 - Do not read token values or copy local credentials into AuditRepo.
 - Keep Product source and Analytics collector ownership separate; no Product changes were made.
 
-## 5. Updated evidence classification
+## 6. Updated evidence classification
 
 | Provider surface | Direct source evidence | Historical live evidence | Current live authentication |
 |---|---|---|---|
@@ -118,7 +118,7 @@ The source read confirmed declared scopes and token-refresh handling, but no API
 | Yandex Webmaster | Direct REST reader confirmed; uses Yandex_APP_METRIC from MP3Bot .env; scopes/current auth not revalidated | Direct official API historically verified in earlier handoff | Not revalidated; owner to confirm shared credential ownership/scopes |
 | Yandex Metrica | Direct Reports API reader confirmed; six site/counter aliases; same shared token setting | Maps counter 92195831 HTTP 200, unsampled | Not revalidated; do not assume all counters accessible |
 
-## 6. Next narrow verification
+## 7. Next narrow verification
 
 1. Inspect `api_retry.py` and `auth_health.py` source for bounded retry behavior, response redaction and refresh health; do not open token contents.
 2. Confirm with the owner whether Sites Analytics is intentionally dependent on the Yandex token stored in MP3Bot's local `.env`, and confirm the registered OAuth app's scopes.
