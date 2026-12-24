@@ -3,8 +3,13 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 5503,
-      "sha256": "95ce7a8bbabd90ef608f110f3597d992f4ec1a012a90183b8b274e0858ff5cd1"
+      "bytes": 7957,
+      "sha256": "7120ebde9fb4021dc9a4bce797a5757e0c84ca4bb3e9048b8fd4aba9bb28a8cf"
+    },
+    {
+      "path": "auditrepo-pr786-live-verification.json",
+      "bytes": 84236,
+      "sha256": "53f119edc0b696d675d80adf579a0e3b34259ebe853bec3296d87e263276f7c0"
     },
     {
       "path": "build-summary.md",
@@ -13,8 +18,8 @@
     },
     {
       "path": "harness/HARNESS-MODIFICATIONS.md",
-      "bytes": 1907,
-      "sha256": "6e4632171a67d73b5bbc3426410f90fee8da3b122005cf361cc6055c0448c9b0"
+      "bytes": 2919,
+      "sha256": "33ee50373dd6b972d29a32fbb01856fe7b480c548ea1cf7bf6b534a7e89fc13b"
     },
     {
       "path": "harness/play-size-chromium-only.cjs",
@@ -22,14 +27,9 @@
       "sha256": "438b02f168c60f33ea406d3c64cdabad744886ee2722dd97333b16d34da3b9a6"
     },
     {
-      "path": "harness/reader-play-size-chromium-only.cjs",
-      "bytes": 4661,
-      "sha256": "438b02f168c60f33ea406d3c64cdabad744886ee2722dd97333b16d34da3b9a6"
-    },
-    {
       "path": "harness/reader-share-chromium-only.cjs",
-      "bytes": 16907,
-      "sha256": "b5414c3a4d2d9b6177b9e48fb10a51e794fcf7ad75c2e11572018b52a3731d8a"
+      "bytes": 17076,
+      "sha256": "4cd1351e939d42f94e5549fd7dcf77744173191fa15a778a4ecb7ba4cea06237"
     },
     {
       "path": "harness/reader-w57-chromium-only.mjs",
@@ -83,8 +83,8 @@
     },
     {
       "path": "product-live-status-refresh.json",
-      "bytes": 29128,
-      "sha256": "82f0cb29dfe79fd966119eb374a656d1e7a5325da0b238f878c59f14a3d63464"
+      "bytes": 47573,
+      "sha256": "55e73cd388d051a30b04de4fb2aeed7a71e5ba241e7e3edf3e28070811d3cc13"
     },
     {
       "path": "product-main-to-b9-compare-summary.json",

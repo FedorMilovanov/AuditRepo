@@ -1,7 +1,7 @@
 {
   "audit_repo_record_date": "2026-12-10",
   "product_repository": "FedorMilovanov/gb-is-my-strength",
-  "clock_and_provenance_note": "GitHub returned Product commit/check timestamps dated 2026-12-23, later than the controlling task date 2026-12-10. Exact refs and returned results are captured; timestamps are not a reconciled chronological as-of date.",
+  "clock_and_provenance_note": "GitHub returned Product and AuditRepo commit/check/comment timestamps dated 2026-12-23 and 2026-12-24, later than the controlling task date 2026-12-10. Exact refs and returned results are captured; these timestamps are not a reconciled chronological as-of date.",
   "product_main": {
     "ref": "main",
     "sha": "5427d47bc345c7d4cdccd7a6f28f16ceceed89ef"
@@ -891,5 +891,366 @@
     "combined_status_state": "pending",
     "combined_status_total_count": 0,
     "interpretation": "no check-run/status evidence; not a pass"
+  },
+  "latest_w57_readback": {
+    "source": "Continuation refresh from live GitHub REST API: exact Product PR refs, per-head check-runs (per_page=100), comparisons, PR/inline reviews, issue-comment pages, Writer Lease body, and dedicated W57 workflow runs; Product refs/files/PRs were not modified.",
+    "product_main": {
+      "ref": "main",
+      "sha": "1a9b1ecc492639e521ecacff04434e5443861110"
+    },
+    "pull_requests": {
+      "2525": {
+        "state": "open",
+        "draft": true,
+        "head": {
+          "ref": "lane/system-reader-selection-safety-20261210",
+          "sha": "7fd57bba81f1bdf2329fd9a54ba673fdead7a05b"
+        },
+        "base": {
+          "ref": "main",
+          "sha": "c0200e456a509fc445cf3243c86ef641698e2123"
+        },
+        "mergeable": true,
+        "mergeable_state": "behind",
+        "compare_to_current_main": {
+          "merge_base": "c0200e456a509fc445cf3243c86ef641698e2123",
+          "ahead_by": 24,
+          "behind_by": 22
+        },
+        "check_runs": {
+          "total": 68,
+          "success": 65,
+          "skipped": 3,
+          "failure": 0,
+          "all_completed": true
+        },
+        "combined_status": {
+          "state": "pending",
+          "total_count": 0,
+          "interpretation": "No legacy combined-status contexts; the completed check-runs are the authoritative CI result."
+        },
+        "issue_discussion": {
+          "issue_comments": 189,
+          "latest_owner_comment": {
+            "created_at": "2026-12-22T13:10:21Z",
+            "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-7952143548"
+          },
+          "formal_reviews": 0,
+          "explicit_visual_acceptance_found": false
+        }
+      },
+      "2583": {
+        "state": "open",
+        "draft": true,
+        "head": {
+          "ref": "arena/f4bdf44c-gb-is-my-strength",
+          "sha": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d"
+        },
+        "base": {
+          "ref": "lane/system-reader-selection-safety-20261210",
+          "sha": "7fd57bba81f1bdf2329fd9a54ba673fdead7a05b"
+        },
+        "mergeable": true,
+        "mergeable_state": "clean",
+        "compare_to_current_main": {
+          "merge_base": "c0200e456a509fc445cf3243c86ef641698e2123",
+          "ahead_by": 48,
+          "behind_by": 22
+        },
+        "compare_to_2525": {
+          "merge_base": "7fd57bba81f1bdf2329fd9a54ba673fdead7a05b",
+          "ahead_by": 24,
+          "behind_by": 0
+        },
+        "check_runs": {
+          "total": 23,
+          "success": 21,
+          "skipped": 2,
+          "failure": 0,
+          "all_completed": true
+        },
+        "combined_status": {
+          "state": "pending",
+          "total_count": 0,
+          "interpretation": "No legacy combined-status contexts; the completed check-runs are the authoritative CI result."
+        },
+        "merged_into_product_main": false,
+        "issue_discussion": {
+          "issue_comments": 9,
+          "latest_owner_comment": {
+            "created_at": "2026-12-23T16:33:51Z",
+            "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2583#issuecomment-8000429134"
+          },
+          "formal_reviews": 0,
+          "inline_review_comments": 0,
+          "explicit_visual_acceptance_found": false
+        }
+      }
+    },
+    "writer_lease_v1": {
+      "pr": 2525,
+      "laneId": "system-reader-selection-safety-20261210",
+      "branch": "lane/system-reader-selection-safety-20261210",
+      "generation": 4,
+      "acquisitionSha": "b218be0d21d21390235f1ec84753d545900072fc",
+      "status": "active",
+      "retirement": null,
+      "source": "Live #2525 PR-body lease marker; validated against the Writer Lease v1 contract."
+    },
+    "full_site_menu_retry": {
+      "workflow_run_id": 51309712469,
+      "workflow_url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51309712469",
+      "head_sha": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+      "job_id": 158737359399,
+      "latest_run_attempt": 2,
+      "attempt_1": {
+        "conclusion": "failure",
+        "step_10": {
+          "name": "Run full-site menu behavior contract",
+          "conclusion": "failure",
+          "started_at": "2026-12-23T10:33:16Z",
+          "completed_at": "2026-12-23T10:38:26Z",
+          "elapsed_seconds": 310
+        },
+        "step_11": "skipped",
+        "step_12": "skipped",
+        "root_cause": "unknown; the first-attempt log was not retrievable from this environment."
+      },
+      "attempt_2": {
+        "conclusion": "success",
+        "step_10": {
+          "name": "Run full-site menu behavior contract",
+          "conclusion": "success",
+          "started_at": "2026-12-23T16:11:08Z",
+          "completed_at": "2026-12-23T16:23:41Z",
+          "elapsed_seconds": 753
+        },
+        "step_11": {
+          "name": "Run full-site menu visual geometry contract",
+          "conclusion": "success",
+          "started_at": "2026-12-23T16:23:41Z",
+          "completed_at": "2026-12-23T16:31:20Z",
+          "elapsed_seconds": 459
+        },
+        "step_12": {
+          "name": "Verify desktop filter against built real routes",
+          "conclusion": "success",
+          "started_at": "2026-12-23T16:31:20Z",
+          "completed_at": "2026-12-23T16:32:07Z",
+          "elapsed_seconds": 47
+        }
+      },
+      "owner_comment": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2583#issuecomment-8000429134",
+      "interpretation": "The same-head attempt-1 failure and attempt-2 pass establish observed run-level non-determinism. Product owner comment says this is not a cause diagnosis or statistical flakiness rate; attempt-1 cause remains unknown.",
+      "independent_r24_interpretation": {
+        "source": "AuditRepo main R24 report and evidence JSON",
+        "interpretation": "R24 calls the retry a flake and its local exact-8c Chromium legs passed; this refresh preserves the directly observed same-head failure then pass without assigning attempt-1 cause."
+      },
+      "independent_r28_interpretation": {
+        "source": "AuditRepo main R28 self-audit report/evidence merged via PR #809 at c00ac180",
+        "result": "Rechecked Product compare: b9-to-8c has one changed file, scripts/reader-share-browser-outcome-contract.cjs (+6/-2); confirms the same-head attempt record and treats the outcome as non-deterministic.",
+        "boundary": "R28/owner comment do not identify attempt-1 root cause or provide a statistical flakiness rate; cause remains unknown."
+      }
+    },
+    "selected_8c_checks": [
+      {
+        "name": "Chromium + WebKit full-site menu contract",
+        "run_id": 51309712469,
+        "job_id": 158737359399,
+        "attempt": 2,
+        "conclusion": "success",
+        "url": "https://github.com/FedorMilovanov/gb-is-my-strength/actions/runs/51309712469/job/158737359399"
+      },
+      {
+        "name": "interactive-audit",
+        "run_id": 51309712495,
+        "job_id": 158512062689,
+        "conclusion": "success"
+      },
+      {
+        "name": "Chromium + Firefox + WebKit Reader controls and real-asset contracts",
+        "run_id": 51309712560,
+        "job_id": 158505453824,
+        "conclusion": "success"
+      },
+      {
+        "name": "Machine writer lease and workflow CAS contract",
+        "run_id": 51309712563,
+        "job_id": 158505454915,
+        "conclusion": "success"
+      }
+    ],
+    "reader_w57_visual_workflow": {
+      "workflow_file": ".github/workflows/reader-w57-browser-visual-qa.yml",
+      "workflow_id": 425202152,
+      "head_sha": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+      "matching_runs": [],
+      "interpretation": "No hosted dedicated W57 visual-QA run exists for exact #2583 head 8c; its pull_request base filter is main, while #2583 targets the #2525 lane. This is distinct from the full-site menu visual-geometry job."
+    },
+    "latest_owner_comments_and_acceptance": {
+      "pr2525_latest_owner_comment": {
+        "created_at": "2026-12-22T13:10:21Z",
+        "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2525#issuecomment-7952143548"
+      },
+      "pr2583_latest_owner_comment": {
+        "created_at": "2026-12-23T16:33:51Z",
+        "url": "https://github.com/FedorMilovanov/gb-is-my-strength/pull/2583#issuecomment-8000429134"
+      },
+      "pr2525_reviews": 0,
+      "pr2583_reviews": 0,
+      "pr2583_inline_review_comments": 0,
+      "explicit_owner_visual_acceptance_found": false,
+      "production_acceptance": false
+    },
+    "mobile_rate_contract_observation": {
+      "source_head": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+      "runtime_rate_width_css_px": 28,
+      "runtime_rate_height_css_px": 44,
+      "runtime_viewport_range_px": [
+        375,
+        460
+      ],
+      "exact_contract": "scripts/reader-play-size-consistency-browser-contract.cjs:61 requires 28px for 375–460px.",
+      "broader_contract_thresholds": [
+        "scripts/reader-controls-a11y-browser-contract.mjs:883 allows 24px for 375px <= viewport < 456px.",
+        "scripts/series-layout-browser-contract.mjs:208 allows 24px for 375px <= viewport < 456px."
+      ],
+      "interpretation": "Coverage-threshold drift, not an observed current UI failure; the dedicated exact-size contract is stricter. The 28x44 choice remains owner-sensitive against the archived 44px target."
+    },
+    "local_verification_boundary": {
+      "this_package_local_evidence_remains_pinned_to": "b9f10dd8ce787dfea1adcc1eb8e48e0a6ac7b6c0",
+      "exact_8c_local_build_or_browser_rerun_by_this_continuation": false,
+      "reason": "No Product checkout or Chromium/Firefox/WebKit executable in this sandbox.",
+      "independent_exact_8c_auditrepo_r24_r25_receipts_exist": true,
+      "independent_local_webkit": false,
+      "hosted_webkit_attempt2": true,
+      "product_source_delta_b9_to_8c": [
+        "scripts/reader-share-browser-outcome-contract.cjs (+6/-2)"
+      ],
+      "hosted_visual_artifact": {
+        "artifact_id": 17683766274,
+        "name": "site-sections-menu-51309712469",
+        "size_bytes": 2288348,
+        "expired": false,
+        "download_attempt": "gh run download ended EOF while following the GitHub Actions result redirect to blob.core.windows.net (outside this environment allowlist); artifact contents/screenshots were not visually inspected in this continuation."
+      }
+    },
+    "independent_auditrepo_reader_followups": {
+      "R24_menu_contract_reproduction": {
+        "report": "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r24/REPORT.md",
+        "evidence": "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r24/evidence/menu-contract-reproduction-8c68656e.json",
+        "product_sha": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+        "method": "fresh blobless exact-SHA clone; Node 22.23.4/npm ci; @sparticuz/chromium 158 harness; contract scripts byte-identical to Product head",
+        "production_build": "PASS, 120 pages, postbuild drift 0, guards G-1..G-8",
+        "bible_app_entrypoints": "PASS 19/19",
+        "chromium_menu_contracts": "PASS for behavior, visual geometry, and desktop filter",
+        "local_webkit": "not run; browser binary unavailable in that sandbox",
+        "same_head_hosted_attempt2": "PASS including WebKit behavior/geometry/filter steps",
+        "interpretation_boundary": "Independent AuditRepo evidence; not a run by this continuation and not visual owner acceptance."
+      },
+      "R25_five_fix_and_W57_reverify": {
+        "report": "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r25/REPORT.md",
+        "evidence": "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r25/evidence/five-fix-reverify-8c68656e.json",
+        "product_sha": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+        "method": "exact-SHA git grep/source marker checks and hosted current-head CI; not a visual screenshot review",
+        "result": "five fixes plus W57 unified-rail markers verified; exact-head check-runs 21 success / 2 skipped / 0 failures at the cited read",
+        "remaining_matrix_boundary": "owner visual acceptance only"
+      },
+      "R26_four_claim_source_reverify": {
+        "report": "projects/gb-is-my-strength/reverify/2026-12-24-w57-unverified-claims-reverify-arena-737f99e6.md",
+        "report_sha": "dfce79e134f7cd1bbd8a770e27d39cffe4d42bef",
+        "evidence": "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r26/evidence/w57-claims-reverify-8c68656e.json",
+        "evidence_sha": "ffb11c0a71b4828e77427435eb347ea2ce0e64cb",
+        "method": "exact-SHA git show/git grep, source-level only",
+        "claims": {
+          "A": "1360px left-panel/native rail switch and 1121-1359px narrow band verified from source; runtime not browser-measured in R26.",
+          "B": "two speed-badge positioning systems coexist; 1x-DPR visual impact remains a hypothesis and was not measured.",
+          "C": "dark Play glow block absent at integrated 8c compared with pre-checkpoint 78a85d0d.",
+          "D": "section highlight derives from ReaderState snapshot/subscription chain at source."
+        },
+        "matrix_rows_added": 0,
+        "visual_acceptance_effect": "none; owner visual row remains open"
+      },
+      "R27_other_lane": {
+        "report": "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r27/REPORT.md",
+        "evidence": "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r27/evidence/w37-donor-crosscheck.json",
+        "scope": "separate #2536/#2576 W37 keyboard-close donor finding; not W57 acceptance and no matrix row added",
+        "no_mutation": "Product read-only"
+      },
+      "R28_self_audit": {
+        "report": "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r28/REPORT.md",
+        "evidence": "projects/gb-is-my-strength/incoming/arena-737f99e6/2026-12-10-r28/evidence/self-audit-r13-r27.json",
+        "main_merge": "c00ac180b7fbf6655d0c588ecef68ca42d8bbe22 (PR #809)",
+        "scope": "Self-audit of its own r13-r27 genealogy/evidence packages; fixes invalid R13 JSON and four missing README callsigns; primary-source recheck of R24-R27 claims, current Reader matrix, and exact 8c pins.",
+        "w57_relevance": "R28 verifies the b9-to-8c compare is the single share-outcome helper file; confirms same-head failure/retry as observed run-level non-determinism. It does not diagnose the first attempt, estimate failure rate, or grant owner visual acceptance.",
+        "product_mutation": false,
+        "matrix_row_state": "GBS-READER-OWNER-VISUAL-BATCH remains OPEN."
+      }
+    },
+    "remaining_acceptance_boundary": {
+      "matrix_id": "GBS-READER-OWNER-VISUAL-BATCH",
+      "state": "OPEN",
+      "basis": "Current AuditRepo main MASTER_BUG_MATRIX plus R24/R25/R26 exact-head receipts; integration, exact-tree CI, and five-fix/W57 reverify are recorded complete. No explicit owner visual acceptance was found.",
+      "next_step": "The active Writer Lease owner must inspect the exact PR build against the requested visual references and explicitly accept or request a bounded change; do not treat CI, local browser results, or source markers as owner sign-off.",
+      "other_relevant_open_matrix_row": {
+        "matrix_id": "SYS-READER-MAX-PR2583-EXACT-HEAD-ACCEPTANCE",
+        "state": "OPEN",
+        "matrix_recorded_anchor": "1fc27564…",
+        "fresh_evidence": "R24/R25 and live API read refer to #2583@8c68656e4efcbb16e6cd952d4260f930e7a84f3d; 21 success / 2 skipped / 0 failure; R24 local exact-8c Chromium build/menu contracts pass, local WebKit unavailable.",
+        "interpretation": "The matrix row still carries an older 1fc snapshot and has not been rewritten by this continuation. Do not mark it closed from CI or this read; its row owner should reconcile the newer receipts and remaining visual/acceptance requirements."
+      },
+      "matrix_wording_caveat": "R28 independently rechecked the single b9-to-8c source delta and same-head retry record. Product owner comment says the pass/fail difference is evidence of non-determinism, but not an attempt-1 cause diagnosis or statistical rate; attempt-1 cause remains unknown. The Reader visual-acceptance row remains OPEN."
+    },
+    "separate_product_lane_readback": {
+      "pr2536": {
+        "state": "open",
+        "draft": false,
+        "head_sha": "cb2250b48b44047faad818e9637837ace4b1ba0b",
+        "base_sha": "566ef39e2259dae02f8828757e98efcb6d6365ff",
+        "mergeable_state": "behind",
+        "check_runs": {
+          "success": 17,
+          "skipped": 4,
+          "in_progress": 3,
+          "queued": 28,
+          "total": 52
+        },
+        "scope_note": "Separate G09 lane; direct current Product API head cb2250b4 (updated 2026-12-24T01:16:25Z) has 17 success / 4 skipped / 3 in progress / 28 queued. R28’s earlier #2536@056f3d5 pin is historical. R27 W37 donor receipt is pinned to #2536@65667499. Do not infer W57 disposition.",
+        "updated_at": "2026-12-24T01:16:25Z"
+      },
+      "pr2561": {
+        "head_sha": "6685a32e7e28520841e226874f9f621111e835ea",
+        "check_runs": {
+          "success": 59,
+          "skipped": 3,
+          "failure": 2
+        },
+        "scope_note": "Separate consent/telemetry lane."
+      },
+      "pr2575": {
+        "head_sha": "f373e901367140b4d95d82fa122b11940d660190",
+        "check_runs": {
+          "success": 40,
+          "skipped": 2,
+          "failure": 1
+        },
+        "scope_note": "Separate settings/touch-target lane."
+      }
+    },
+    "refresh_method": {
+      "product_main_sha": "1a9b1ecc492639e521ecacff04434e5443861110",
+      "exact_heads": {
+        "2525": "7fd57bba81f1bdf2329fd9a54ba673fdead7a05b",
+        "2583": "8c68656e4efcbb16e6cd952d4260f930e7a84f3d",
+        "2536": "cb2250b48b44047faad818e9637837ace4b1ba0b",
+        "2561": "6685a32e7e28520841e226874f9f621111e835ea",
+        "2575": "f373e901367140b4d95d82fa122b11940d660190"
+      },
+      "check_run_pages": "per_page=100; exact commit SHA endpoints",
+      "reviews_and_inline_comments": "zero on #2525/#2583 at refreshed read",
+      "dedicated_w57_visual_workflow_runs_for_8c": 0,
+      "product_mutation": false,
+      "auditrepo_reader_followups": "R24/R25/R26/R27 and current-main R28 were read as separate evidence classes; R28 does not replace owner visual acceptance."
+    }
   }
 }

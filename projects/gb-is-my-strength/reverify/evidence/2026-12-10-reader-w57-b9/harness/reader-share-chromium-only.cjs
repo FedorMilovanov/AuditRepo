@@ -7,7 +7,18 @@
 const assert = require('node:assert/strict');
 const { chromium, webkit } = require('playwright');
 
-const BASE = String(process.env.AUDIT_BASE || 'https://gospod-bog.ru').replace(/\/$/, '');
+const requestedBase = String(process.env.AUDIT_BASE || 'http://127.0.0.1:8790').replace(/\/$/, '');
+const parsedBase = new URL(requestedBase);
+if (parsedBase.protocol !== 'http:' || !['127.0.0.1', 'localhost', '[::1]'].includes(parsedBase.hostname) || parsedBase.pathname !== '/' || parsedBase.search || parsedBase.hash) {
+  throw new Error('Local evidence harness requires a loopback-only AUDIT_BASE; refusing non-local origin.');
+}
+const BASE = parsedBase.origin;
+async function routeLocalOnly(page) {
+  await page.route('**/*', route => {
+    const u = new URL(route.request().url());
+    return u.origin === BASE || u.protocol === 'data:' || u.protocol === 'blob:' ? route.continue() : route.abort();
+  });
+}
 const ARTICLE = '/articles/dzhon-gill-chast-1-chelovek/';
 const BROWSERS = String(process.env.GB_SHARE_BROWSERS || 'chromium,webkit').split(',').map(x => x.trim()).filter(Boolean);
 const VIEWPORTS = [
@@ -164,7 +175,7 @@ async function getAction(page, action, identifier) {
 async function probeOwner(browser, browserName, width) {
   const identifier=browserName+'/owner/'+width;
   const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,serviceWorkers:'block'});
-  await page.route('**/*', route => { const u=route.request().url(); return u.startsWith(BASE)||u.startsWith('data:')||u.startsWith('blob:') ? route.continue() : route.abort(); });
+  await routeLocalOnly(page);
   try {
     await openArticle(page,identifier);
     const snapshot=await ownerSnapshot(page);
@@ -178,7 +189,7 @@ async function probeOwner(browser, browserName, width) {
 async function checkPrint(browser,browserName,width) {
   const identifier=browserName+'/print/'+width;
   const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,serviceWorkers:'block'});
-  await page.route('**/*', route => { const u=route.request().url(); return u.startsWith(BASE)||u.startsWith('data:')||u.startsWith('blob:') ? route.continue() : route.abort(); });
+  await routeLocalOnly(page);
   try {
     await openArticle(page,identifier);
     const button=await getAction(page,'print',identifier);
@@ -225,7 +236,7 @@ async function checkPrint(browser,browserName,width) {
 
 async function checkOne(browser, browserName, viewport, test) {
   const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 1 });
-  await page.route('**/*', route => { const u=route.request().url(); return u.startsWith(BASE)||u.startsWith('data:')||u.startsWith('blob:') ? route.continue() : route.abort(); });
+  await routeLocalOnly(page);
   const identifier = [browserName, viewport.label, test.api, test.outcome].join('/');
   try {
     await openArticle(page, identifier);
