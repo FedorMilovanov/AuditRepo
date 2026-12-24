@@ -563,3 +563,11 @@ A subsequent serialized local run on exact `f0c48d5e` produced:
 I applied the precise formatting-only correction and published latest #1405 commit `32400a36529e391a57cb3e922e9289fcb65f8e88`. This is a one-file test formatting change only. The 257/91 tests and lint/compile results above are evidence for `f0c48d5e`, not for `32400a36`. Exact-head Ruff format, local post-format test confirmation and hosted CI are still open. At the last read no workflows were attached to `32400a36`; the previous four exact-head workflows remained queued/pending on `f0c48d5e`.
 
 No changes were made to dirty historical combined worktrees. No provider, production, schedule, MAIN, merge, or secret mutation occurred.
+
+
+### 15.17 Latest CI queue refresh — 24 Dec 00:46 UTC
+
+- #1405 latest exact PR HEAD is now `32400a36529e391a57cb3e922e9289fcb65f8e88`, after the formatting-only correction to `tests/test_youtube_write_lock.py:118`. New exact-head checks were created: CI `51475958439`, gitleaks `51475958604`, feed contract `51475958521`, Pillow `51475958559`; all were still queued at the last poll. Earlier local test results remain tied to `f0c48d5e`, not the new formatting-only head.
+- #1406 latest exact PR HEAD remains `2736d36eab41945ec26f1d78da46cb4ed3a2eeb9`. CI `51474833496`, Pillow `51474833437`, gitleaks `51474833508`, feed contract `51474833462`, and Svodka/harvest review workflows were still queued at the last poll. Two auxiliary workflows have now completed successfully: Slot alert acceptance `51474833419` and provider-inert quality `51474833421`. The latter's exact-head steps all completed successfully, including focused regressions and provider-inert policy assertions.
+- Desktop Commander still has concurrent pending/executing calls from other sessions, including process starts and reads. No new Windows command was issued; do not retry outstanding calls.
+- The AuditRepo PR #797 documents were updated again to reflect the new #1405 HEAD, the Windows dual-Python/combined compatibility results on its previous code-equivalent head, and the #1406 provider-inert workflow PASS. Phase 5 remains open.
