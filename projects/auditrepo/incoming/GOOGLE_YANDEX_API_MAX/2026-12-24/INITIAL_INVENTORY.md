@@ -1,0 +1,141 @@
+# Global Google + Yandex API MAX — initial ecosystem inventory
+
+**Date:** 2026-12-24  
+**Status:** Initial evidence checkpoint; inventory is deliberately incomplete.  
+**Scope:** All 19 repositories visible to the authenticated GitHub connection. This is a read-only source audit; no Product repository was modified.
+
+## 1. Repository inventory
+
+All 19 accessible repositories were enumerated from GitHub. All report `main` as the default branch; `baptist---2` is archived.
+
+| Repository | Initial API-related evidence |
+|---|---|
+| `bible-bot` | No Google/Yandex API path surfaced in the first filename scan; source audit pending. |
+| `gb-is-my-strength` | Yandex Webmaster SEO contract; Metrica test fixtures; Google and Yandex site-verification files; IndexNow workflow. |
+| `Milovi_Cake` | Consent-gated Google Analytics + Yandex.Metrica runtime; IndexNow workflow; Search Console work/evidence. |
+| `sermon_MP3_bot` | No API-specific filename surfaced; source audit pending. |
+| `FedorMilovanov.github.io` | Yandex verification file; no API client evidence surfaced. |
+| `mp3telegrambot` | Yandex LiveDub through external `vot-cli-live` CLI; YouTube transcript/Po-token tooling. |
+| `baptist` | Gemini service candidate; Google Fonts is not an API integration. |
+| `baptist---2` (archived) | Archived; initial filename scan surfaced no API client. |
+| `baptist2` | Initial filename scan surfaced no API client. |
+| `Milovi_School` | Consent-gated analytics loader, Google/Yandex verification files, IndexNow. |
+| `TheLegendaryPoet` | Analytics consent/runtime, IndexNow workflow and delta submitter. |
+| `AuditRepo` | Existing Sites Analytics evidence and project-scoped API/SEO verification records; no global Google/Yandex API registry existed in the inspected tree. |
+| `Research` | Google Drive upload-link audit tooling/workflow; further Drive API and connector audit pending. |
+| `gb-vosk-tts` | Initial filename scan surfaced no Google/Yandex API client. |
+| `video-channel-manager` | Official YouTube Data API OAuth reader, local account aliases, quota guard and shared-project quota runbook. |
+| `DeepMovieReview` | Initial filename scan surfaced no Google/Yandex API client. |
+| `FedorMilovanov` | Minimal repository; no API path surfaced. |
+| `PromptRepo` | Minimal repository; no API path surfaced. |
+| `arena-local-bridge` | No Google/Yandex API path surfaced; bridge-specific local integrations require workstation audit. |
+
+A filename/path scan is a discovery aid, not proof that a repository contains no integration. Full source, workflow, history, PR and issue review remains open.
+
+## 2. Confirmed source-level integration candidates
+
+### 2.1 Video Channel Manager — YouTube Data API
+
+- `docs/youtube-oauth.md` documents OAuth 2.0 with PKCE, state validation, offline access and local refresh-token storage.
+- The documented initial reader scope is `https://www.googleapis.com/auth/youtube.readonly`.
+- The documented reader paginates uploads playlists, batches `videos.list`, reads user playlists/memberships and produces versioned AuditPackages.
+- Local secret locations are documented as ignored paths; their contents were not accessed or copied.
+- Three YouTube OAuth aliases are documented: `fedor-milovanov`, `legendary-poet`, `milovi-cake`.
+- The quota runbook records an approved shared quota of 110,000 units/day for Cloud project 1067074369047 as of 2026-11-25, and explicitly requires a fresh bounded probe/current Console evidence before assuming remaining quota.
+- A separate November 13 incident record contains a historical `quotaExceeded` response. This is not current proof of quota exhaustion.
+
+**Disposition:** reuse the VCM-owned official client; do not build a competing YouTube Data API client. Live auth and quota health are unverified in this checkpoint.
+
+Evidence:
+- `video-channel-manager/docs/youtube-oauth.md`
+- `video-channel-manager/docs/operations/youtube-api-quota-and-viewer-language-2026-11-13.md`
+- `video-channel-manager/docs/operations/youtube-shared-project-quota.md`
+- `video-channel-manager/docs/operations/local-credential-sources.md`
+
+### 2.2 Milovi Cake — browser analytics and IndexNow
+
+- `js/consent-analytics.js` contains Google Analytics and Yandex.Metrica loaders.
+- The runtime is guarded by explicit visitor consent and the canonical production origin.
+- This is browser event collection, not evidence of Google Analytics Data API or Search Console API credentials.
+- `.github/workflows/indexnow.yml` runs after successful production deployment and invokes `scripts/submit_indexnow.py`.
+- The submitter targets IndexNow endpoints, including Yandex. IndexNow is a URL notification protocol, not Yandex Webmaster API.
+
+**Disposition:** existing implementation exists; live event delivery and provider dashboards still require independent confirmation.
+
+### 2.3 The Legendary Poet and Milovi School
+
+- TheLegendaryPoet contains `src/components/AnalyticsConsent.tsx`, `src/utils/analytics.ts`, a consent validator and IndexNow workflow/scripts.
+- Milovi School contains `public/analytics-consent.js`, an AnalyticsConsent component, verification files and an IndexNow submitter.
+- These appear to be separate site-level analytics/consent implementations, not a shared OAuth API client.
+
+**Disposition:** inspect exact configured IDs, runtime privacy guards, production behavior and duplicated code only after checking each repository's ownership rules. Do not merge implementations merely because they use the same vendors.
+
+### 2.4 GB — Yandex Webmaster and Metrica
+
+- `docs/refactor-2026/YANDEX_WEBMASTER_SEO_CONTRACT_2026.md` documents verification, sitemap, canonical, redirects, robots and Webmaster monitoring.
+- `scripts/lib/metrika-fixture-core.mjs` and related tests are present.
+- The inspected paths do not yet prove a live Yandex Webmaster OAuth client or a live Metrica API client. Verification HTML files, JS tag IDs and test fixtures are not OAuth API credentials.
+
+**Disposition:** investigate whether these are runtime tags, test fixtures, manual-console workflows or direct API clients before classifying them as API integrations.
+
+### 2.5 Research and Drive
+
+- Research contains a Google Drive upload-link audit workflow and helper script.
+- This proves a Drive-related workflow exists, but does not yet prove direct Drive API OAuth, scopes or a live credential.
+- Google Drive connector usage must be distinguished from repository-owned Google Drive API clients.
+
+### 2.6 mp3telegrambot
+
+- `services/yandex_live_dub.py` invokes the third-party `vot-cli-live` CLI, which in turn communicates with Yandex LiveDub services.
+- This is a third-party CLI integration, not yet proven to be a documented public Yandex REST API client.
+- YouTube transcript and Po-token tooling is not equivalent to YouTube Data API access.
+
+### 2.7 Baptist
+
+- `src/services/gemini.ts` surfaced as a Google API candidate.
+- This needs a direct source review to establish endpoint, authentication, key handling, quotas and whether it is an official Gemini API integration.
+- Google Fonts references are not Google API integrations.
+
+## 3. Central coordination and ownership
+
+AuditRepo is the existing central audit/evidence repository. Its operating model requires separate branches, narrow diffs, file/fact ownership, and no direct writes to `main`.
+
+The existing Sites Analytics reports and Milovi Cake work queue already record Search Console/Yandex export history and provider-access blockers. They remain project-specific evidence and must not be overwritten or treated as a global registry.
+
+This checkpoint is stored under the AuditRepo project evidence intake. It does not create a new generic API platform or modify Product repositories.
+
+## 4. Live validation status and blockers
+
+- The connected Desktop Commander account lists `DESKTOP-O3FDOA4` as Offline (last seen 1104 hours ago). Local PowerShell, ignored OAuth stores, local scripts, GitHub Actions secrets and installed clients therefore remain unverified.
+- GSC Wizard returned `payment_required / subscription_required`; its Search Console and Yandex Webmaster read tools are unavailable until the account subscription is restored.
+- No secret values, OAuth tokens, private keys or customer records were read into this report.
+- No provider writes or credential changes were attempted.
+- Repository source evidence must not be confused with a successful live API request.
+
+## 5. Official documentation checkpoints
+
+- YouTube Data API quota and methods: https://developers.google.com/youtube/data/determine_quota_cost
+- YouTube Data API OAuth/API-key distinction: https://developers.google.com/youtube/data/guides/authentication
+- Google Analytics Data API quotas: https://developers.google.com/analytics/devguides/reporting/data/v1/quotas
+- Google Analytics Admin API: https://developers.google.com/analytics/devguides/config/admin/v1
+- Google Business Profile access prerequisites: https://developers.google.com/my-business/content/prereqs
+- Google Drive API quotas: https://developers.google.com/workspace/drive/api/guides/quotas
+- Google Sheets API quotas: https://developers.google.com/workspace/sheets/api/limits
+- Google Docs API quotas: https://developers.google.com/docs/api/limits
+- Google Slides API quotas: https://developers.google.com/slides/api/limits
+- Google Maps Platform pricing: https://developers.google.com/maps/billing-and-pricing/pricing
+- Yandex Webmaster API: https://yandex.com/dev/webmaster/doc/en/
+- Yandex Webmaster OAuth: https://yandex.com/dev/webmaster/doc/en/tasks/how-to-get-oauth
+- Yandex Metrica API and OAuth: https://yandex.com/dev/metrika/en/ and https://yandex.com/dev/metrika/en/intro/authorization
+- Yandex Metrica quotas: https://yandex.com/dev/metrika/en/intro/quotas
+- Yandex Direct OAuth and quota points: https://yandex.ru/dev/direct/doc/en/concepts/auth-token and https://yandex.ru/dev/direct/doc/en/concepts/units
+
+## 6. Next execution order
+
+1. Reconnect the authorized Windows workstation; inventory local repositories, OAuth stores by metadata only, environment variable names (never values), scheduled tasks, PowerShell/Python/Node scripts, installed CLIs and browser profiles without exposing secrets.
+2. Complete current main/HEAD, all PRs, Issues, workflows and commit-history review for all 19 repositories.
+3. Inspect the complete source of each discovered candidate, including the Baptist Gemini client and GB Metrica/Webmaster fixtures.
+4. Reconcile the existing Sites Analytics local collector, Search Console evidence, Yandex export and connected providers; do not duplicate or replace working readers.
+5. Perform bounded read-only provider probes only where current credentials, authorization and quota are explicitly available.
+6. Extend this register with per-API status, exact owning repository, code path, auth model/scopes, last successful probe, limits, and next owner action.
+7. Only then propose the smallest necessary restoration PRs to the owning repositories. Never create competing API clients or bypass a quota refusal by switching Cloud projects/accounts.
