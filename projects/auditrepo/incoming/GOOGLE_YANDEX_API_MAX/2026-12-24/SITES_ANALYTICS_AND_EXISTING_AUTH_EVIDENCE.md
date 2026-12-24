@@ -54,9 +54,9 @@ Interpretation: a real Metrica API response is historically evidenced for counte
 
 Milovi Cake's free Yandex Webmaster export completed without resubmission. It was sparse; the report explicitly says returned query/region rows are incomplete and absent dates must not be treated as zero. Original gzip, manifest and SHA-256 were retained locally, not uploaded.
 
-The current GSC Wizard Yandex tools are subscription-blocked along with its Google tools. No evidence in this checkpoint establishes a live repository-owned Yandex Webmaster OAuth REST client.
+The current GSC Wizard Yandex tools are subscription-blocked along with its Google tools. An earlier W01–W16 Sites Analytics handoff (preserved in AuditRepo at projects/auditrepo/verification/SITES_ANALYTICS_2026-12-09.md) explicitly states that direct, read-only official APIs had been verified for Yandex Webmaster as well as Google Search Console, Google Analytics Admin/Data, YouTube Data/Analytics and Yandex Metrica. The later W21–W26 report records a supplementary free Yandex Webmaster export as sparse and complete, but does not state that the earlier direct API route was revoked or broken. Therefore the evidence is not contradictory: an earlier direct API read was reported, while the later supplementary export is a separate artifact. The exact Yandex Webmaster transport, OAuth scopes, token age/refresh path and last successful API response are not revalidated in this cloud-only wave.
 
-Interpretation: classify as "historical export evidence; direct OAuth REST client unknown", not as a confirmed live API client.
+Interpretation: classify as "direct official API historically verified; later sparse supplementary export also completed; current live auth unverified". Do not downgrade it to unknown, and do not claim it is currently live.
 
 ## 6. YouTube Analytics
 
@@ -83,7 +83,7 @@ Because multiple agents are active and the owner reports Windows is sluggish:
 | GA4 Data API | Direct API read historically passed for Milovi Cake + TLP only | Sites Analytics local collector | Inspect scopes and confirm School/GB account ownership |
 | GA4 Admin API | accountSummaries inventory historically succeeded | Sites Analytics local collector | Reuse existing inventory; don't create properties |
 | Yandex Metrica | HTTP 200 unsampled report historically passed for counter 92195831 | Sites Analytics local collector | Revalidate later; keep separate GB counter 108353327 policy |
-| Yandex Webmaster | Sparse free export; direct REST OAuth client not proven | Sites Analytics export / connector | Inspect existing export code; don't claim full API connection |
+| Yandex Webmaster | Direct official API historically verified in W01–W16; later supplementary export sparse but completed | Sites Analytics local collector / export | Revalidate exact OAuth scopes and current API read when workstation is idle |
 | YouTube Analytics | Data present; local reader passed | Sites Analytics local collector | Identify transport/scopes later |
 | YouTube Data API | VCM-owned official OAuth reader and quota guard | video-channel-manager | Preserve single canonical client; no duplicate |
 | Google Drive API | Historical direct API not proven; Drive connector was disabled/unavailable | Research / ChatGPT Drive connector | Keep separate from connector workflows; no bulk transfer |
