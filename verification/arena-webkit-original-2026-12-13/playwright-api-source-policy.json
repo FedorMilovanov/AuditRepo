@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "status": "BLOCKED",
+  "requiredSourceHost": "api.github.com",
+  "repository": "microsoft/playwright",
+  "immutableCommit": null,
+  "redirectsFollowed": false,
+  "packages": {
+    "playwright": {
+      "version": "1.65.2",
+      "treeSha256": null
+    },
+    "playwright-core": {
+      "version": "1.65.2",
+      "treeSha256": null
+    }
+  },
+  "webkitRevision": 2388,
+  "browserVersion": "27.2",
+  "blocker": "No independently reviewed immutable GitHub Contents API source tree and per-package tree hashes are pinned for the Playwright npm packages. The previous reinstall procedure used registry.npmjs.org and is out of scope for the current WebKit-only API policy."
+}

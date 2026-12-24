@@ -17,10 +17,17 @@ const ROOT = process.env.ARENA_WEBKIT_INSTALL || __dirname;
 const DIAG = process.env.ARENA_WEBKIT_DIAG_LIBS || path.join(ROOT, '.cache/diagnostic-libs');
 const STATE = process.env.ARENA_WEBKIT_STATE_DIR || path.join(ROOT, '.cache');
 const RESULTS = path.join(ROOT, 'results');
-const OUT_FILE = process.env.ARENA_SANDBOX_AUDIT_OUT || 'internal-sandbox-audit.json';
+const OUT_FILE = process.env.ARENA_SANDBOX_AUDIT_OUT || 'internal-sandbox-audit-baseline.json';
 const LAUNCHER = path.join(ROOT, 'launcher.sh');
 const BROWSER_DIR = path.join(ROOT, 'browsers/webkit-2388');
-fs.mkdirSync(RESULTS, { recursive: true });
+if (!['internal-sandbox-audit-baseline.json', 'internal-sandbox-audit-forced-portal.json'].includes(OUT_FILE)) {
+  throw new Error(`refusing unexpected sandbox audit output name: ${OUT_FILE}`);
+}
+const resultsStat = fs.lstatSync(RESULTS);
+if (!resultsStat.isDirectory() || resultsStat.isSymbolicLink()) throw new Error(`results path must be a real directory: ${RESULTS}`);
+const receiptPath = path.join(RESULTS, OUT_FILE);
+try { fs.lstatSync(receiptPath); throw new Error(`refusing to overwrite existing sandbox audit receipt: ${receiptPath}`); }
+catch (e) { if (e.code !== 'ENOENT') throw e; }
 
 const shimLog = path.join(STATE, 'shim-calls.log');
 try { fs.unlinkSync(shimLog); } catch {}
@@ -47,6 +54,8 @@ const out = {
   portalProbeMode: process.env.ARENA_PORTAL_PROBE || 'baseline',
   environment: {
     flatpakInfoPresent: fs.existsSync('/.flatpak-info'),
+    bwrapOnPath: (() => { try { return execFileSync('sh', ['-c', 'command -v bwrap || true'], { encoding: 'utf8' }).trim(); } catch { return ''; } })(),
+    xdgDbusProxyOnPath: (() => { try { return execFileSync('sh', ['-c', 'command -v xdg-dbus-proxy || true'], { encoding: 'utf8' }).trim(); } catch { return ''; } })(),
     flatpakSpawnOnPath: (() => { try { return execFileSync('sh', ['-c', 'command -v flatpak-spawn || true'], { encoding: 'utf8' }).trim(); } catch { return ''; } })(),
     webkitDisableSandboxInEnv: Boolean(process.env.WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS),
   },
@@ -116,14 +125,19 @@ function statusOf(pid) {
     return { version: out.browserVersion };
   });
 
-  check('Flatpak portal prerequisites recorded', () => {
-    // In the forced diagnostic a fake /.flatpak-info is intentionally bound in.
-    // In the baseline Arena both the marker and flatpak-spawn are absent.
-    if (out.portalProbeMode === 'baseline') {
-      assert.strictEqual(out.environment.flatpakInfoPresent, false);
-      assert.strictEqual(out.environment.flatpakSpawnOnPath, '');
-    }
-    return out.environment;
+  check('diagnostic helper shims are on PATH and portal-marker state is explicit', () => {
+    const expected = {
+      bwrap: path.join(DIAG, 'usr/bin/bwrap'),
+      xdgDbusProxy: path.join(DIAG, 'usr/bin/xdg-dbus-proxy'),
+      flatpakSpawn: path.join(DIAG, 'usr/bin/flatpak-spawn'),
+    };
+    assert.strictEqual(path.resolve(out.environment.bwrapOnPath), expected.bwrap);
+    assert.strictEqual(path.resolve(out.environment.xdgDbusProxyOnPath), expected.xdgDbusProxy);
+    assert.strictEqual(path.resolve(out.environment.flatpakSpawnOnPath), expected.flatpakSpawn);
+    if (out.portalProbeMode === 'baseline') assert.strictEqual(out.environment.flatpakInfoPresent, false);
+    else if (out.portalProbeMode === 'forced-flatpak-info') assert.strictEqual(out.environment.flatpakInfoPresent, true);
+    else throw new Error(`unknown portal probe mode: ${out.portalProbeMode}`);
+    return { ...out.environment, expectedHelperPaths: expected };
   });
 
   check('WEBKIT_USE_PORTAL=1 does not spawn bwrap / xdg-dbus-proxy', () => {
@@ -132,13 +146,14 @@ function statusOf(pid) {
     return { helperCalls: shimCalls.length, bwrapOrDbusProxyCalls: bad.length };
   });
 
-  check('flatpak-spawn shim invocation checked', () => {
+  check('flatpak-spawn behavior matches the selected probe mode', () => {
     const calls = shimCalls.filter(l => / flatpak-spawn /.test(l));
+    const sandboxCalls = calls.filter(l => / flatpak-spawn --sandbox(?:\s|$)/.test(l));
     out.flatpakSpawnShimInvoked = calls.length > 0;
-    // Informational: baseline has no portal, forced fake-Flatpak probe attempts
-    // flatpak-spawn --sandbox but the helper is unavailable and WebKit warns
-    // "Sandboxed processes will be spawned without a sandbox."
-    return { flatpakSpawnCalls: calls.length, calls: calls.slice(0, 5) };
+    if (out.portalProbeMode === 'baseline') assert.strictEqual(calls.length, 0, 'baseline unexpectedly requested the Flatpak helper');
+    else if (out.portalProbeMode === 'forced-flatpak-info') assert.ok(sandboxCalls.length > 0, 'forced portal probe did not request flatpak-spawn --sandbox');
+    else throw new Error(`unknown portal probe mode: ${out.portalProbeMode}`);
+    return { flatpakSpawnCalls: calls.length, sandboxCalls: sandboxCalls.length, calls: calls.slice(0, 5) };
   });
 
   check('all WebKit children share the launcher namespaces', () => {
@@ -154,11 +169,20 @@ function statusOf(pid) {
     return { childCount: webkitChildren.length, namespacesIdentical: true };
   });
 
-  check('no seccomp filter / no capability drop on WebKit children', () => {
-    const modes = childInfo.filter(c => !c.error).map(c => c.status.seccomp);
-    out.seccompModes = modes;
+  check('seccomp and capability observations are present for every WebKit child', () => {
+    const webkitChildren = childInfo.filter(c => !c.error && interesting.some(l =>
+      l.trim().startsWith(String(c.pid) + ' ') && /MiniBrowser|WPEWebProcess|WPENetworkProcess/.test(l)));
+    assert.ok(webkitChildren.length >= 2, 'no WebKit children available for security-state observation');
+    for (const child of webkitChildren) {
+      assert.ok(Number.isInteger(child.status.seccomp), `Seccomp state missing for PID ${child.pid}`);
+      assert.ok(Number.isInteger(child.status.noNewPrivs), `NoNewPrivs state missing for PID ${child.pid}`);
+      assert.match(child.status.capEff || '', /^[0-9a-f]+$/i, `CapEff state missing for PID ${child.pid}`);
+    }
+    const modes = webkitChildren.map(c => c.status.seccomp);
+    out.childSeccompModes = modes;
+    out.childCapabilityEffective = webkitChildren.map(c => ({ pid: c.pid, capEff: c.status.capEff, noNewPrivs: c.status.noNewPrivs }));
     return { seccompModes: modes, nodeSeccomp: nodeStatus.seccomp,
-             note: 'Seccomp 0 means no seccomp filter was applied.' };
+             note: 'This records process state only; it does not certify WebKit sandbox containment.' };
   });
 
   await browser.close();
@@ -170,6 +194,6 @@ function statusOf(pid) {
   out.error = String(e && e.stack || e);
   process.exitCode = 1;
 }).finally(async () => {
-  fs.writeFileSync(path.join(RESULTS, OUT_FILE), JSON.stringify(out, null, 2) + '\n');
+  fs.writeFileSync(path.join(RESULTS, OUT_FILE), JSON.stringify(out, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
   console.log('internal sandbox audit ok=' + out.ok + ' conclusion=' + (out.conclusion || out.error));
 });

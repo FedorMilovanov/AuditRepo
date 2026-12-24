@@ -160,3 +160,22 @@ The W20 retirement note above remains historical at its exact commit. After seri
 ## W21 dependency closure implementation (current branch work; acceptance open)
 
 The current catalog `2026-12-16-w21-2` carries a platform-scoped npm/PyPI lock under `dependencyClosureLock`. Current `restore` builds and verifies the selected transitive closure before package-manager invocation, installs npm only through a generated local-file lock with `npm ci --offline --ignore-scripts`, installs explicit wheels using `pip --isolated --no-index --no-deps`, and gives installers/inventory probes a rebuilt minimal environment rather than inherited startup/configuration variables. It then compares installed paths/versions/lock metadata to the expected closure. Target support is Linux x86_64 / CPython 3.11.2 marker environment only. Profiles with missing special components remain `PARTIAL` and are never silently certified. Full per-profile coverage, environment-poisoning controls, independent negative controls, and status boundaries are documented in the additive [W21 closure report](W21_DEPENDENCY_CLOSURE.md); this writer-side implementation is not independent acceptance and does not close W16-IA-001.
+
+### Existing-browser smoke gate (inventory is not readiness)
+
+`detect` remains inventory-only and reports `browserLaunchStatus: NOT_TESTED`. To test an already restored Chromium runtime without installing or downloading anything, pass an explicit engine and existing prefix:
+
+```bash
+python3 scripts/arena-runtime-manager/arena_runtime_manager.py \
+  browser-smoke --engines chromium --prefix /tmp/arena-w21-runtime \
+  --work /tmp/arena-w21-browser-work --results-dir /tmp/arena-w21-browser-results \
+  --out /tmp/arena-w21-browser-results/browser-capability.json
+```
+
+`--work` and `--results-dir` must be fresh, private, nonexistent paths. The command never restores packages or browser binaries. A Runtime Manager-owned prefix must carry the matching successful restore attestation and exact closure result; an unattested partial prefix is not reused. Every explicitly selected engine must pass the package/revision, ELF dependency, real launch, local DOM/JS/interactions/screenshot/diagnostics, and repeat-launch checks for an aggregate `VERIFIED_SESSION_SPECIFIC`. Failure to launch is `BLOCKED`; a failed assertion after launch is `PARTIAL`. Firefox remains `BLOCKED` without an approved immutable browser route. WebKit's internal process sandbox remains `NOT_ESTABLISHED`; headless software rendering is not GPU/device coverage. Passing this local gate is not independent W21 acceptance and does not close W16-IA-001 or the project-specific browser contract.
+
+### WebKit package-source gate (2026-12-01 session addendum)
+
+`verification/arena-webkit-original-2026-12-13/playwright-api-source-policy.json` is intentionally `BLOCKED`: no independently reviewed immutable GitHub Contents API commit and per-package tree SHA-256 pins are available for `playwright@1.65.2` and `playwright-core@1.65.2`. `install-from-github.sh` and `reinstall.sh` enforce this gate before fetching material or creating/extracting a target. Do not substitute the npm registry route. The existing staged WebKit tree can still be exercised by `browser-smoke` as writer-session runtime evidence, but neither the old ready receipt nor a smoke pass establishes reproducible package provenance or fresh-install readiness. See the dated [W21 source-policy recheck](W21_DEPENDENCY_CLOSURE.md#2026-12-01-source-policy-recheck-and-final-session-replay).
+
+`browser-smoke` also uses fixed `/usr/local/bin:/usr/bin:/bin` executable search and `C.UTF-8` locale rather than inheriting caller `PATH`/locale. It does not pass through `NODE_OPTIONS` or `LD_PRELOAD`; regression tests exercise hostile caller values. This hardens the runner boundary but does not claim defense against hostile concurrent filesystem mutation.

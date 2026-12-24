@@ -17,6 +17,7 @@ import json
 import os
 import pathlib
 import shutil
+import signal
 import stat
 import subprocess
 import sys
@@ -30,6 +31,7 @@ HISTORICAL_RESULTS = ROOT / "verification" / "arena-capability-expansion-2026-12
 TOOLS = pathlib.Path(__file__).resolve().parent
 DEFAULT_CATALOG = TOOLS / "runtime-catalog.json"
 RECEIPT_ENV = "ARENA_RUNTIME_RECEIPT_DIR"
+SYSTEM_PATH = "/usr/local/bin:/usr/bin:/bin"
 
 
 def now() -> str:
@@ -44,14 +46,103 @@ def sha256_file(path: pathlib.Path) -> str:
     return h.hexdigest()
 
 
+def _captured_text(value: str | bytes | None) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, bytes):
+        return value.decode("utf-8", "replace")
+    return value
+
+
+def _signal_process_tree(process: subprocess.Popen[str], sig: int) -> None:
+    """Signal the process group created by run(); fall back to the direct child."""
+    try:
+        if os.name == "posix":
+            os.killpg(process.pid, sig)
+        elif sig == signal.SIGTERM:
+            process.terminate()
+        else:
+            process.kill()
+    except ProcessLookupError:
+        pass
+    except OSError:
+        try:
+            if sig == signal.SIGTERM:
+                process.terminate()
+            else:
+                process.kill()
+        except OSError:
+            pass
+
+
 def run(cmd: list[str], cwd: pathlib.Path | None = None, env: dict[str, str] | None = None, timeout: int = 900, max_chars: int = 4000) -> dict[str, Any]:
-    p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=timeout, errors="replace")
+    """Run a child in its own process group and reap it on timeout.
+
+    ``subprocess.run(timeout=...)`` kills only the immediate child. Browser,
+    npm and shell commands can leave descendants holding pipes or running after
+    the manager returns. On POSIX, terminate the whole new session, escalate to
+    SIGKILL, and bound the final pipe-drain wait as well.
+    """
+    started = time.monotonic()
+    try:
+        process = subprocess.Popen(
+            cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            text=True, errors="replace", start_new_session=(os.name == "posix"),
+        )
+    except OSError as e:
+        stdout, stderr, exit_code = "", str(e), 127
+        timed_out = False
+        error = f"{type(e).__name__}: {e}"
+    else:
+        try:
+            stdout, stderr = process.communicate(timeout=timeout)
+            exit_code = process.returncode
+            timed_out = False
+            error = None
+        except subprocess.TimeoutExpired as first_timeout:
+            stdout = _captured_text(first_timeout.output)
+            stderr = _captured_text(first_timeout.stderr)
+            _signal_process_tree(process, signal.SIGTERM)
+            try:
+                stdout, stderr = process.communicate(timeout=1.0)
+            except subprocess.TimeoutExpired as term_timeout:
+                stdout = _captured_text(term_timeout.output) or stdout
+                stderr = _captured_text(term_timeout.stderr) or stderr
+                _signal_process_tree(process, signal.SIGKILL)
+                try:
+                    stdout, stderr = process.communicate(timeout=1.0)
+                except subprocess.TimeoutExpired as kill_timeout:
+                    # A detached descendant may retain a pipe even after the
+                    # manager-owned process group was killed. Preserve bounded
+                    # output and do not wait indefinitely for that pipe.
+                    stdout = _captured_text(kill_timeout.output) or stdout
+                    stderr = _captured_text(kill_timeout.stderr) or stderr
+                    for stream in (process.stdout, process.stderr):
+                        if stream is not None:
+                            try:
+                                stream.close()
+                            except OSError:
+                                pass
+                    try:
+                        process.wait(timeout=1.0)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                        try:
+                            process.wait(timeout=1.0)
+                        except subprocess.TimeoutExpired:
+                            pass
+            exit_code = 124
+            timed_out = True
+            error = f"command exceeded {timeout}s timeout; termination sent to its process group"
     return {
         "command": cmd,
-        "exitCode": p.returncode,
-        "stdoutHead": p.stdout.strip()[:max_chars],
-        "stderrHead": p.stderr.strip()[:max_chars],
-        "stdoutSha256": hashlib.sha256(p.stdout.encode("utf-8", "replace")).hexdigest(),
+        "exitCode": exit_code,
+        "timedOut": timed_out,
+        "elapsedSeconds": round(time.monotonic() - started, 3),
+        "error": error,
+        "stdoutHead": stdout.strip()[:max_chars],
+        "stderrHead": stderr.strip()[:max_chars],
+        "stdoutSha256": hashlib.sha256(stdout.encode("utf-8", "replace")).hexdigest(),
     }
 
 
@@ -86,12 +177,55 @@ def write_json(path: pathlib.Path, data: Any) -> None:
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def write_json_exclusive(path: pathlib.Path, data: Any) -> None:
+    """Create a private JSON receipt without following or replacing a path."""
+    path = assert_no_symlink_components(pathlib.Path(path))
+    assert_not_tracked(path)
+    payload = json.dumps(data, indent=2, sort_keys=True) + "\n"
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    fd = os.open(path, flags, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as stream:
+        stream.write(payload)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def read_private_json(path: pathlib.Path) -> Any:
+    """Read a single-link private regular receipt without following symlinks."""
+    path = assert_no_symlink_components(pathlib.Path(path))
+    flags = os.O_RDONLY
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    fd = os.open(path, flags)
+    with os.fdopen(fd, "r", encoding="utf-8") as stream:
+        st = os.fstat(stream.fileno())
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1 or (st.st_mode & 0o077) != 0:
+            raise RuntimeError(f"browser receipt is not a private single-link regular file: {path}")
+        if hasattr(os, "getuid") and st.st_uid != os.getuid():
+            raise RuntimeError(f"browser receipt is not owned by this user: {path}")
+        if st.st_size > 16 * 1024 * 1024:
+            raise RuntimeError(f"browser receipt exceeds the 16 MiB limit: {path}")
+        return json.load(stream)
+
+
 def lexical_absolute(path: pathlib.Path) -> pathlib.Path:
     """Normalize a path without following symlinks; reject parent traversal."""
     raw = pathlib.Path(path)
     if ".." in raw.parts:
         raise RuntimeError(f"unsafe parent traversal in path: {raw}")
     return pathlib.Path(os.path.abspath(os.fspath(raw)))
+
+
+def path_is_inside(parent: pathlib.Path, child: pathlib.Path) -> bool:
+    parent_abs = pathlib.Path(os.path.abspath(os.fspath(parent)))
+    child_abs = pathlib.Path(os.path.abspath(os.fspath(child)))
+    try:
+        child_abs.relative_to(parent_abs)
+        return True
+    except ValueError:
+        return False
 
 
 def assert_no_symlink_components(path: pathlib.Path) -> pathlib.Path:
@@ -133,8 +267,10 @@ def exclusive_run_dir(path: pathlib.Path | str | None, prefix: str, label: str) 
 
 
 def fresh_private_dir(path: pathlib.Path) -> pathlib.Path:
-    """Create a new prefix that did not exist, with exclusive run ownership."""
+    """Create a new private runtime prefix outside the tracked checkout."""
     p = assert_no_symlink_components(pathlib.Path(path))
+    if ROOT.resolve() == p or ROOT.resolve() in p.parents:
+        raise RuntimeError(f"runtime prefix must be outside the repository: {p}")
     if os.path.lexists(p):
         raise RuntimeError(f"prefix must be a fresh nonexistent private directory: {p}")
     p.mkdir(parents=True, exist_ok=False, mode=0o700)
@@ -146,26 +282,83 @@ def fresh_private_dir(path: pathlib.Path) -> pathlib.Path:
     return p
 
 
+def selected_webkit_install(explicit: str | None) -> str:
+    """Use an explicit empty override to clear stale environment/config paths."""
+    return explicit if explicit is not None else os.environ.get("ARENA_WEBKIT_INSTALL", "")
+
+
+def parse_curl_metrics(result: dict[str, Any]) -> dict[str, str]:
+    metrics: dict[str, str] = {}
+    for line in str(result.get("stdoutHead", "")).splitlines():
+        key, sep, value = line.partition("=")
+        if sep:
+            metrics[key] = value
+    return metrics
+
+
+def classify_download_failure(result: dict[str, Any], metrics: dict[str, str]) -> str:
+    """Keep policy, TLS, transport, redirect, and HTTP failures distinct."""
+    stderr = str(result.get("stderrHead", ""))
+    lower = stderr.lower()
+    code = metrics.get("http_code", "000")
+    ssl_result = metrics.get("ssl_verify_result")
+    if result.get("timedOut"):
+        return "NETWORK_TIMEOUT"
+    if (ssl_result not in {None, "", "0"} or
+            any(term in lower for term in ("ssl certificate", "certificate verify", "tls handshake", "schannel"))):
+        return "TLS_OR_CA_ERROR"
+    try:
+        http_code = int(code)
+    except ValueError:
+        http_code = 0
+    if 300 <= http_code < 400:
+        return "REDIRECT_NOT_FOLLOWED"
+    if http_code >= 400:
+        return "HTTP_STATUS_ERROR"
+    if http_code == 0:
+        if any(term in lower for term in ("could not resolve", "name or service not known", "failed to connect", "network is unreachable", "no route to host", "connection timed out", "operation timed out")):
+            return "EGRESS_OR_CONNECTIVITY_ERROR"
+        return "EGRESS_OR_TLS_UNRESOLVED"
+    return "CURL_TRANSFER_ERROR"
+
+
 def safe_download(url: str, dest: pathlib.Path, allowed_hosts: set[str]) -> dict[str, Any]:
-    host = urllib.parse.urlsplit(url).hostname or ""
+    parts = urllib.parse.urlsplit(url)
+    host = parts.hostname or ""
+    if parts.scheme != "https":
+        return {"status": "BLOCKED", "failureClass": "URL_POLICY_BLOCKED", "reason": "source URL must use HTTPS", "url": url}
     if host not in allowed_hosts:
-        return {"status": "BLOCKED", "reason": f"host {host} outside approved egress"}
+        return {"status": "BLOCKED", "failureClass": "HOST_NOT_APPROVED", "reason": f"host {host} outside approved egress", "host": host, "url": url}
     dest = pathlib.Path(dest)
     assert_no_symlink_components(dest)
-    if dest.exists() and (dest.is_symlink() or not dest.is_file()):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if os.path.lexists(dest) and (dest.is_symlink() or not dest.is_file()):
         raise RuntimeError(f"unsafe artifact destination: {dest}")
     fd, tmp_name = tempfile.mkstemp(prefix=".download-", dir=str(dest.parent))
     os.close(fd)
     tmp = pathlib.Path(tmp_name)
     r = run([
-        "curl", "-fsSL", "--proto", "=https", "--max-redirs", "0",
-        "--connect-timeout", "10", "--max-time", "300", "-o", str(tmp), url,
+        "curl", "-fsS", "--proto", "=https", "--max-redirs", "0",
+        "--connect-timeout", "10", "--max-time", "300", "-o", str(tmp),
+        "-w", "http_code=%{http_code}\\nssl_verify_result=%{ssl_verify_result}\\nnum_redirects=%{num_redirects}\\nscheme=%{scheme}\\n",
+        url,
     ], timeout=330, max_chars=1000)
-    if r["exitCode"] != 0:
+    metrics = parse_curl_metrics(r)
+    if r["exitCode"] != 0 or metrics.get("http_code") != "200":
         tmp.unlink(missing_ok=True)
-        return {"status": "BLOCKED", "url": url, "curl": r}
+        return {
+            "status": "BLOCKED",
+            "failureClass": classify_download_failure(r, metrics),
+            "url": url,
+            "host": host,
+            "transport": metrics,
+            "curl": r,
+        }
+    if metrics.get("ssl_verify_result") != "0" or metrics.get("scheme", "").upper() != "HTTPS" or metrics.get("num_redirects") != "0":
+        tmp.unlink(missing_ok=True)
+        return {"status": "BLOCKED", "failureClass": "TRANSPORT_POLICY_MISMATCH", "url": url, "host": host, "transport": metrics, "curl": r}
     os.replace(tmp, dest)
-    return {"status": "DOWNLOADED", "url": url, "curl": r}
+    return {"status": "DOWNLOADED", "url": url, "host": host, "transport": metrics, "curl": r}
 
 
 def verify_artifact(a: dict[str, Any], dest: pathlib.Path, allowed_hosts: set[str]) -> dict[str, Any]:
@@ -177,7 +370,7 @@ def verify_artifact(a: dict[str, Any], dest: pathlib.Path, allowed_hosts: set[st
     if not (path.is_file() and not path.is_symlink() and sha256_file(path) == a["expectedSha256"] and path.stat().st_size == a["expectedSize"]):
         d = safe_download(url, path, allowed_hosts)
         if d["status"] == "BLOCKED":
-            return {"id": a["id"], "status": "BLOCKED", "url": url, "curl": d.get("curl"), "reason": d.get("reason")}
+            return {"id": a["id"], **d, "url": url}
     actual = sha256_file(path)
     size = path.stat().st_size
     ok = actual == a["expectedSha256"] and size == a["expectedSize"]
@@ -230,7 +423,7 @@ def safe_installer_environment(prefix: pathlib.Path) -> dict[str, str]:
     home = prefix / "installer-home"
     home.mkdir(mode=0o700, exist_ok=True)
     return {
-        "PATH": "/usr/local/bin:/usr/bin:/bin",
+        "PATH": SYSTEM_PATH,
         "HOME": str(home),
         "TMPDIR": str(prefix / "tmp"),
         "LANG": "C.UTF-8",
@@ -572,8 +765,14 @@ def cmd_restore(args: argparse.Namespace) -> int:
         "durability": "Runtime prefix is reconstructible, not durable. Catalog/receipts are Git-tracked; rerun restore in a new session.",
         "status": "VERIFIED_SESSION_SPECIFIC",
     }
+    owner_marker = prefix / ".arena-runtime-prefix-owner"
+    receipt["prefixOwnerRunId"] = owner_marker.read_text(encoding="utf-8").strip()
     out = pathlib.Path(args.out or default_receipt("runtime-restore.json"))
     write_json(out, receipt)
+    # The private runtime carries its own successful restore attestation so a
+    # later browser-smoke can distinguish a verified install from a partial
+    # prefix left behind by a failed run. Failed paths never write this file.
+    write_json(prefix / ".arena-runtime-restore.json", receipt)
     print(json.dumps({"ok": all_ok, "out": str(out), "status": receipt["status"], "verified": len(verified), "blocked": 0, "commands": [c["exitCode"] for c in commands]}, indent=2))
     return 0 if all_ok else 1
 
@@ -626,7 +825,7 @@ def cmd_detect(args: argparse.Namespace) -> int:
     except Exception:
         python_modules = {"parseError": pr["stdoutHead"]}
     node_modules = {}
-    for name in ["tesseract.js", "tesseract.js-core", "@tesseract.js-data/eng", "espeak-ng", "pandoc-wasm", "playwright", "@sparticuz/chromium"]:
+    for name in ["tesseract.js", "tesseract.js-core", "@tesseract.js-data/eng", "espeak-ng", "pandoc-wasm", "playwright", "playwright-core", "@sparticuz/chromium"]:
         p = prefix / "node_modules" / name / "package.json"
         assert_no_symlink_components(p)
         if p.is_file():
@@ -634,24 +833,28 @@ def cmd_detect(args: argparse.Namespace) -> int:
             node_modules[name] = {"version": d.get("version"), "path": str(p), "sha256": sha256_file(p)}
         else:
             node_modules[name] = {"present": False, "path": str(p)}
-    webkit_root = pathlib.Path("/home/user/arena-webkit-clean3")
+    webkit_raw = selected_webkit_install(args.webkit_install) or None
+    webkit_root = pathlib.Path(webkit_raw).expanduser().absolute() if webkit_raw else None
+    webkit_launcher = webkit_root / "launcher.sh" if webkit_root else None
     webkit = {
-        "installRoot": str(webkit_root),
-        "exists": webkit_root.exists(),
-        "launcher": str(webkit_root / "launcher.sh"),
-        "launcherSha256": sha256_file(webkit_root / "launcher.sh") if (webkit_root / "launcher.sh").is_file() else None,
-        "browserVersion": "27.2 (from existing strict re-audit, not relaunched here)",
-        "internalSandbox": "NOT ESTABLISHED",
+        "installRoot": str(webkit_root) if webkit_root else None,
+        "exists": bool(webkit_root and webkit_root.is_dir()),
+        "launcher": str(webkit_launcher) if webkit_launcher else None,
+        "launcherSha256": sha256_file(webkit_launcher) if webkit_launcher and webkit_launcher.is_file() else None,
+        "browserVersion": None,
+        "status": "NOT_TESTED",
+        "note": "Detection does not launch or certify a browser; use browser-smoke against this exact path.",
     }
     missing_dependencies = sorted({m for b in binary_results.values() for m in b.get("lddMissing", [])})
-    runtime_ready = (
+    inventory_ok = (
         r1["exitCode"] == 0 and r2["exitCode"] == 0
         and not missing_dependencies
         and all(v.get("status") == "VERIFIED_SESSION_SPECIFIC" for v in binary_results.values())
         and all(v.get("ok") for v in python_modules.values() if isinstance(v, dict))
         and all(v.get("version") for v in node_modules.values())
-        and webkit["exists"]
+        and (not webkit_raw or webkit["exists"])
     )
+    inventory_status = "VERIFIED_SESSION_SPECIFIC" if inventory_ok else "PARTIAL"
     receipt = {
         "generatedAt": now(),
         "catalogVersion": catalog["catalogVersion"],
@@ -661,15 +864,17 @@ def cmd_detect(args: argparse.Namespace) -> int:
         "binaries": binary_results,
         "pythonModules": python_modules,
         "nodeModules": node_modules,
-        "webkitExistingRuntime": webkit,
+        "webkitRuntimeInventory": webkit,
         "missingDependencies": missing_dependencies,
-        "status": "VERIFIED_SESSION_SPECIFIC" if runtime_ready else "PARTIAL",
-        "limits": "Host-probe completion is not runtime readiness; empty/failing prefixes cannot be VERIFIED_SESSION_SPECIFIC.",
+        "inventoryStatus": inventory_status,
+        "browserLaunchStatus": "NOT_TESTED",
+        "status": "NOT_TESTED" if inventory_ok else "PARTIAL",
+        "limits": "This command inventories host tools and packages only. It does not establish browser launch, page behavior, screenshot, TLS, or runtime readiness; use browser-smoke for an exact engine check.",
     }
     out = pathlib.Path(args.out or default_receipt("runtime-detection.json"))
     write_json(out, receipt)
-    print(json.dumps({"ok": runtime_ready, "out": str(out), "status": receipt["status"], "binaries": {k: v["status"] for k, v in binary_results.items()}}, indent=2))
-    return 0 if runtime_ready else 1
+    print(json.dumps({"ok": inventory_ok, "out": str(out), "status": receipt["status"], "inventoryStatus": inventory_status, "browserLaunchStatus": "NOT_TESTED", "binaries": {k: v["status"] for k, v in binary_results.items()}}, indent=2))
+    return 0 if inventory_ok else 1
 
 
 EXPECTED_SMOKE_RECEIPTS = {
@@ -691,7 +896,7 @@ def cmd_smoke(args: argparse.Namespace) -> int:
         ("node", ["node", str(TOOLS / "node_stack_test.cjs"), "--prefix", str(prefix), "--work", str(work / "node"), "--ocr-image", str(work / "documents" / "ocr-input.png"), "--out", str(results / "node-stack.json")]),
         ("media", [sys.executable, str(TOOLS / "media_stack_test.py"), "--prefix", str(prefix), "--work", str(work / "media"), "--tts-wav", str(work / "node" / "tts.wav"), "--out", str(results / "media-stack.json")]),
         ("native", [sys.executable, str(TOOLS / "native_build_test.py"), "--prefix", str(prefix), "--work", str(work / "native"), "--out", str(results / "native-build.json")]),
-        ("browsers", ["node", str(TOOLS / "browser_capability_test.cjs"), "--config", str(ROOT / "verification/arena-capability-expansion-2026-12-13/browser-config.json"), "--work", str(work / "browsers"), "--out", str(results / "browser-capability.json"), "--results", str(results)]),
+        ("browsers", ["node", str(TOOLS / "browser_capability_test.cjs"), "--config", str(ROOT / "verification/arena-capability-expansion-2026-12-13/browser-config.json"), "--work", str(work / "browsers"), "--out", str(results / "browser-capability.json"), "--results", str(results), "--chromium-prefix", str(prefix), "--webkit-install", selected_webkit_install(args.webkit_install)]),
     ]
     env = os.environ.copy()
     env["PYTHONPATH"] = str(prefix / "site-packages")
@@ -747,6 +952,102 @@ def cmd_smoke(args: argparse.Namespace) -> int:
     write_json(out, receipt)
     print(json.dumps({"ok": not degraded, "out": str(out), "status": receipt["status"], "missing": missing, "calls": [{"name": c["name"], "exitCode": c["exitCode"]} for c in calls]}, indent=2))
     return 0 if not degraded else 1
+
+
+def cmd_browser_smoke(args: argparse.Namespace) -> int:
+    """Verify existing browser runtimes without installing or mutating them."""
+    if args.timeout <= 0:
+        raise SystemExit("browser-smoke timeout must be a positive integer")
+    # Reject unsafe caller-owned output paths before creating even an empty run
+    # directory. Durable receipts must be copied/curated into Git deliberately.
+    for raw, label in ((args.work, "work"), (args.results_dir, "results")):
+        if raw is not None:
+            candidate = assert_no_symlink_components(pathlib.Path(raw))
+            if path_is_inside(ROOT, candidate):
+                raise SystemExit(f"browser-smoke {label} directory must be outside the repository: {candidate}")
+    if args.out is not None:
+        candidate = assert_no_symlink_components(pathlib.Path(args.out))
+        if path_is_inside(ROOT, candidate):
+            raise SystemExit(f"browser-smoke receipt must be outside the repository: {candidate}")
+        assert_not_tracked(candidate)
+        if args.results_dir is None:
+            raise SystemExit("when --out is explicit, also provide --results-dir so the receipt stays in its private run directory")
+        results_candidate = assert_no_symlink_components(pathlib.Path(args.results_dir))
+        if candidate.parent != results_candidate:
+            raise SystemExit("--out must be a direct child of --results-dir")
+    if args.work is not None and args.results_dir is not None:
+        work_candidate = assert_no_symlink_components(pathlib.Path(args.work))
+        results_candidate = assert_no_symlink_components(pathlib.Path(args.results_dir))
+        if path_is_inside(work_candidate, results_candidate) or path_is_inside(results_candidate, work_candidate):
+            raise SystemExit("browser-smoke requires distinct, non-nested work and results directories")
+    engines = args.engines or ["chromium"]
+    unknown = sorted(set(engines) - {"chromium", "webkit", "firefox"})
+    if unknown:
+        raise SystemExit(f"unknown browser engine(s): {', '.join(unknown)}")
+    if len(set(engines)) != len(engines):
+        raise SystemExit("browser engines must be unique")
+    try:
+        results, results_run_id = exclusive_run_dir(args.results_dir, "arena-browser-smoke-results-", "browser-results")
+        work, work_run_id = exclusive_run_dir(args.work, "arena-browser-smoke-work-", "browser-work")
+    except RuntimeError as e:
+        raise SystemExit(f"browser-smoke requires fresh private output/work directories: {e}")
+    if path_is_inside(results, work) or path_is_inside(work, results):
+        raise SystemExit("browser-smoke requires distinct, non-nested work and results directories")
+
+    out_raw = pathlib.Path(args.out) if args.out else results / "browser-capability.json"
+    out = assert_no_symlink_components(out_raw)
+    if out.parent != results or path_is_inside(ROOT, out):
+        raise SystemExit("browser-smoke receipt must be a direct child of the private results directory, outside the repository")
+    assert_not_tracked(out)
+    if out.name in {"browser-chromium.json", "browser-webkit.json", "browser-firefox.json"}:
+        raise SystemExit("browser-smoke receipt path conflicts with a per-engine receipt")
+    if os.path.lexists(out):
+        raise SystemExit(f"refusing to overwrite an existing browser-smoke receipt: {out}")
+    work_tmp = work / "tmp"
+    work_home = work / "home"
+    work_tmp.mkdir(mode=0o700)
+    work_home.mkdir(mode=0o700)
+    env = {
+        "PATH": SYSTEM_PATH,
+        "HOME": str(work_home),
+        "TMPDIR": str(work_tmp),
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TZ": "UTC",
+    }
+    webkit_install = selected_webkit_install(args.webkit_install)
+    command = [
+        "node", str(TOOLS / "browser_capability_test.cjs"),
+        "--config", str(args.config),
+        "--catalog", str(args.catalog),
+        "--work", str(work),
+        "--results", str(results),
+        "--out", str(out),
+        "--engines", ",".join(engines),
+        "--chromium-prefix", str(args.prefix or ""),
+        "--webkit-install", str(webkit_install),
+    ]
+    result = run(command, cwd=ROOT, env=env, timeout=args.timeout, max_chars=4000)
+    if not os.path.lexists(out):
+        write_json_exclusive(out, {
+            "generatedAt": now(), "selectedEngines": engines,
+            "status": "BLOCKED", "ok": False,
+            "failureClass": "BROWSER_SMOKE_DID_NOT_WRITE_RECEIPT",
+            "runner": result, "resultsDir": str(results), "workDir": str(work),
+            "resultsRunId": results_run_id, "workRunId": work_run_id,
+        })
+    try:
+        receipt = read_private_json(out)
+    except Exception as e:
+        receipt = {"status": "BLOCKED", "ok": False, "receiptReadError": f"{type(e).__name__}: {e}"}
+    ok = result["exitCode"] == 0 and receipt.get("ok") is True and receipt.get("status") == "VERIFIED_SESSION_SPECIFIC"
+    print(json.dumps({
+        "ok": ok, "out": str(out), "status": receipt.get("status", "BLOCKED"),
+        "runnerExitCode": result["exitCode"], "selectedEngines": engines,
+        "engineStatuses": {e.get("name"): e.get("status") for e in receipt.get("engines", []) if isinstance(e, dict)},
+        "resultsDir": str(results), "workDir": str(work),
+    }, indent=2))
+    return 0 if ok else 1
 
 
 def cmd_ci_evidence(args: argparse.Namespace) -> int:
@@ -857,12 +1158,22 @@ def main() -> int:
     p.set_defaults(func=cmd_restore)
     p = sub.add_parser("detect")
     p.add_argument("--prefix", required=True)
+    p.add_argument("--webkit-install")
     p.add_argument("--out"); p.add_argument("--environment-out"); p.add_argument("--container-out")
     p.set_defaults(func=cmd_detect)
     p = sub.add_parser("smoke")
     p.add_argument("--prefix", required=True)
+    p.add_argument("--webkit-install")
     p.add_argument("--results-dir"); p.add_argument("--work")
     p.set_defaults(func=cmd_smoke)
+    p = sub.add_parser("browser-smoke")
+    p.add_argument("--engines", nargs="+", choices=["chromium", "webkit", "firefox"], default=["chromium"])
+    p.add_argument("--prefix", help="existing Chromium runtime prefix; never installed or modified by browser-smoke")
+    p.add_argument("--webkit-install", help="existing original Playwright WebKit install directory")
+    p.add_argument("--config", type=pathlib.Path, default=ROOT / "verification/arena-capability-expansion-2026-12-13/browser-config.json")
+    p.add_argument("--work"); p.add_argument("--results-dir"); p.add_argument("--out")
+    p.add_argument("--timeout", type=int, default=900)
+    p.set_defaults(func=cmd_browser_smoke)
     p = sub.add_parser("ci-evidence")
     p.add_argument("--out")
     p.set_defaults(func=cmd_ci_evidence)
