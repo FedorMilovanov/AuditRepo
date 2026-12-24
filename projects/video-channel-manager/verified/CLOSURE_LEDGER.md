@@ -339,3 +339,7 @@ A further scope review found the first test-only correction (`cli._state_git`) w
 ### Current #1406 CI queue — exact HEAD 30593fe9
 
 Fresh checks are now registered for the corrected current head: CI `51480020543`, gitleaks `51480020574`, feed contract `51480020563`, Pillow `51480020645`, emoji harvest `51480020619`, provider-inert `51480020572`, slot alert `51480020623`, Svodka rollout `51480020555`. All remained queued/pending at the latest poll. No result from the superseded heads is carried forward.
+
+
+### Wave 4 — 24 Dec 07:29 UTC
+#1405 exact HEAD 32400a36: all seven core CI jobs and three auxiliary jobs PASS; combined #1404 integration remains uncertified. #1406 exact HEAD 30593fe9: seven auxiliary workflows PASS, core CI fails F821 undefined cli at line 1251 (run 51480020543). Prior replacement targeted the earlier matching clone call, not the subprocess regression. Scoped replacement to the named crash test, published c97b9cb55598bed897e6273a81e04a4838424747 and read back exact commit: local import and unqualified helper call at lines 1251/1253. New CI not yet certified. No production changes or merges.
