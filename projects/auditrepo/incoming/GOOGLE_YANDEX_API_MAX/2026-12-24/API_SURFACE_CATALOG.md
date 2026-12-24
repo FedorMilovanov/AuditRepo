@@ -102,3 +102,11 @@ This section records connector account metadata only. Connectors are intermediar
 
 - Only connector metadata and authentication-status labels were read. No accounts were connected, disconnected, reauthorized or modified; no login/authorization URLs were opened; no campaigns, posts, products, locations or other external data were changed.
 - Do not infer a provider API permission from a connected connector. For example, the Windsor YouTube connector's read-only restriction is separate from VCM's direct YouTube OAuth scope and project quota.
+
+
+### Google GenAI SDK — current documentation cross-check
+
+- Official Google Gen AI Python SDK docs confirm `google-genai`, `from google import genai`, and `genai.Client(api_key=...)` / `GEMINI_API_KEY` as supported Developer API usage. The SDK README describes `client.models.generate_content()` as the legacy interface that remains supported for existing code; Interactions API is now the standard interface for new code. Do not treat this as an immediate breaking migration requirement.
+- Official Gemini Files API documentation states uploaded files are stored for 48 hours, with up to 20 GB per project and a 2 GB maximum per file. Thus the sermon bot's missing delete-on-error path can leave temporary files consuming storage/exposure window until automatic expiry, but does not imply indefinite retention.
+- The sermon bot hardcodes `gemini-3.1-flash`. This exact model ID does not appear in the current published Google AI Studio model catalog (updated 2026-12-24); the published stable sibling is `gemini-3.1-flash-lite`, and the preview text model is `gemini-3-flash-preview`. Treat the configured ID as unverified/likely stale; do not silently substitute another model. A bounded authenticated model/API probe or owner confirmation is needed to establish whether this endpoint is available to the bot's project.
+- Official references: https://googleapis.github.io/python-genai/ ; https://ai.google.dev/gemini-api/docs/models ; https://ai.google.dev/gemini-api/docs/files .
