@@ -275,3 +275,11 @@ Official docs: https://yandex.com/dev/id/doc/en/register-client ; https://yandex
 - AuditRepo Workflow Preflight `51592601758`: SUCCESS, including Git-history secret scan, workflow syntax/action pin checks and clean tracked tree.
 - AuditRepo Validate `51592601610`: SUCCESS. Compile, structure, artifact admission, workflow pins, repository rules, validator/scaffold/ref-retirement regression checks, matrix/evidence owners, diagnostics upload and clean tracked tree passed; retirement-history diagnostics were skipped because not applicable.
 - PR #807 remains Draft/open/mergeable/unmerged. Eight research-only files; no product repo or credential changes.
+
+
+## Google OAuth refreshed-token persistence finding — official library confirmation
+The local Sites Analytics evidence shows `google-token.json` expiry metadata was 2026-12-09, while successful 2026-12-24 API runs prove the existing refresh path worked in memory. `auth_health.ensure_ready()` does not persist refreshed credentials. Thus new processes can repeat an unnecessary refresh while the on-disk expiry stays stale. This is a reliability/efficiency improvement, not a current auth outage.
+
+Google's `google-auth` `Credentials.to_json()` serializes the current credential state; the library updates the in-memory credential after refresh, but the application must explicitly persist that serialization. Official reference: https://google-auth.readthedocs.io/en/latest/reference/google.oauth2.credentials.html ; implementation: https://github.com/googleapis/google-auth-library-python/blob/main/google/oauth2/credentials.py .
+
+Future narrow patch only after inspecting the full live helper and adding tests: serialize only after a successful refresh; atomic same-directory temp write + replace; preserve restrictive ACL/permissions; protect against concurrent writers; ensure failure leaves the prior credential file intact; never print or upload serialized JSON. No credential file was read/changed by this cloud research and no code fix was applied.
