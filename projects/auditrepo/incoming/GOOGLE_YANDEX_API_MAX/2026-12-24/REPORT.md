@@ -11,3 +11,9 @@ Google Ads v22 sunset October 7 2026; v26 recommended for new clients. Developer
 CI on 639a37b0: preflight passed, validate failed because intake lacked README.md or REPORT.md; matrix coverage regression passed. Both required documents added in this checkpoint; new CI must confirm repair.
 
 Next: verify CI, reconcile main without touching unrelated work, inspect existing daily health receipt without exposing private data, then resolve OAuth ownership and remaining integration candidates. No Gemini work in MP3Bot.
+
+### Scheduled collector execution receipt
+Evidence: Desktop Commander Milovi read-only Get-ScheduledTaskInfo returned LastRunTime 2026-12-24 10:22:08, LastTaskResult 0, NextRunTime 2026-12-25 09:00:00. This establishes task exit success, not individual API success. No collector rerun.
+
+### Intake validation repair
+Root cause: job 159274114101 rejected missing labelled evidence anchor and report evidence structure. Added actual source commit and observed receipt using the existing validator contract; no validator edits.
