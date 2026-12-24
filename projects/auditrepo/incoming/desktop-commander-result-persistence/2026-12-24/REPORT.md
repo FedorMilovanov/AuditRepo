@@ -42,7 +42,7 @@ On preceding source head `0fb3e2c`, the Windows coverage test stage completed 27
 - `test-release-alpha-promotion.js`: its Node regular expression does not match the CRLF checkout of `.github/workflows/release.yml`; the same pattern matches LF content.
 - `test-runner-arguments.js`: the nested threadpool repro inherits `UV_THREADPOOL_SIZE=16`, which that repro explicitly requires to be unset.
 
-These are outside the persistence patch and are not changed here. The overall local coverage command was still in its separate repro phase at the time of this note; no final command exit code is claimed. Full-suite acceptance remains open until latest-head coverage is green or maintainers explicitly disposition the unrelated failures.
+These are outside the persistence patch and are not changed here. The integration stage passed 5/5 tests; the package/MCPB telemetry-load repro also passed its npm tarball install/import and MCPB bundle import checks. The overall local coverage command was still in its separate repro phase at the time of this note; no final command exit code is claimed. Full-suite acceptance remains open until latest-head coverage is green or maintainers explicitly disposition the unrelated failures.
 
 ### GitHub full coverage
 
