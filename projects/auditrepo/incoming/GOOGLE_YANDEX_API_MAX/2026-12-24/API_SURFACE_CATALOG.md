@@ -296,3 +296,19 @@ The four persisted scopes are all read-only and cover only Search Console, GA4 A
 ### Practical implications for existing Sites Analytics reader
 - Keep Metrica reporting calls within the 200-per-5-minute per-user ceiling and 5,000/day ceiling unless the account's Pro status and current quota endpoint prove a higher allowance. Limit parallel requests to 3 per Yandex login and treat 429 as a bounded backoff condition.
 - Before changing the shared token's location, scopes or owner, verify which registered Yandex OAuth client issued it and which local projects consume it. Never print or store the token itself in diagnostics.
+
+
+### Yandex.Disk REST API
+- Official REST API is OAuth-based and uses `Authorization: OAuth <token>`; supports disk metadata, resource listing, file upload/download, public resources and access management. WebDAV is a separate compatible surface, not the same REST client.
+- Published API terms (2026-02-27) state that usage above 40 requests/second may be restricted or discontinued. This is a service-wide terms threshold, not a promise of per-user sustained throughput. Apply lower concurrency, pagination and backoff; use only the minimal Disk scopes required by the specific operation.
+- Sources: https://yandex.ru/dev/disk/rest/ ; https://yandex.ru/legal/disk_api/en/ .
+
+### Yandex Maps Platform
+- Not a single uniformly free API: JavaScript Maps, Geocoder, Tiles, Static Maps, Organization Search, Geosuggest, Distance Matrix, Routes, MapKit and Locator are separately metered/licensed products. The official pricing page lists a Free JS API tier up to 2.5M requests/year; commercial plans and overages vary by product, region, license and data-storage rights. Never assume that a website's visible Yandex map implies an API key or a paid license owned by this project.
+- The current service terms specify up to 30 requests/second for HTTP Tiles and 1,000 Geocoder requests/day on the stated free terms. Geocoder output is restricted to use within Yandex Maps/approved panorama display; do not cache or republish coordinates into third-party map products unless the applicable license permits it.
+- Sources: https://yandex.com/maps-api/tariffs ; https://yandex.ru/legal/maps_api/en/ ; https://yandex.com/dev/commercial/doc/en/concepts/faq .
+
+### Yandex Cloud IAM and service APIs
+- Cloud resource APIs use IAM authentication; send an IAM token as `Authorization: Bearer <IAM_token>`. Yandex Cloud supports Yandex ID, federated, local and service accounts. Prefer a least-privilege service account for unattended workloads; avoid embedding service-account keys in source, config files or environment variables where workload identity/metadata-based credentials are available.
+- IAM quotas are cloud/organization-specific and can be inspected/managed through Quota Manager; published limits include per-cloud service-account and API-key counts. Do not treat these IAM resource quotas as request-rate limits for every Yandex Cloud service.
+- Sources: https://yandex.cloud/en/docs/iam/concepts/authorization/index ; https://yandex.cloud/en/docs/iam/concepts/limits ; https://yandex.cloud/en/docs/security/standard/authentication .
