@@ -38,3 +38,5 @@ Date: 2026-12-24. Windows DESKTOP-O3FDOA4. Staging only.
 ## Remaining
 
 Run a complete synthetic Daily → Combined → child process fixture with an expired mock credential and a fake refresh transport; assert that the new credential is atomically persisted exactly once, the API requests use the refreshed credential, and no lock deadlock occurs. Then audit every `collect_stages()` caller, execute the entire regression suite, and obtain CI. Production remains HOLD.
+
+> **Superseded on 2026-12-24:** The `SITES_ANALYTICS_LOCKS_HELD` parent-lock-marker design described above was rejected after auditing GEO Research and other `runpy` callers that already hold `collector.lock`. Do not implement or rely on that design. The corrected candidate is documented in [OAUTH_DEDICATED_LOCK_CORRECTION.md](OAUTH_DEDICATED_LOCK_CORRECTION.md): a dedicated `auth.lock` covering token read → refresh → atomic persist. Production remains unchanged.
