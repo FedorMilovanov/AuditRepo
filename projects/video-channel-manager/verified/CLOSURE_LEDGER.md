@@ -329,3 +329,8 @@ All were queued at last read. The prior auxiliary workflow successes on `2736d36
 - New exact PR HEAD: `11799a0df663db77da412d6ad45140ec137ef02f`; test-only correction, no production code changes.
 - New hosted runs: CI `51479870032`, gitleaks `51479870019`, feed contract `51479869984`, Pillow `51479869995`, custom emoji harvest `51479870024`, provider-inert `51479870022`, slot alert `51479869992`, Svodka rollout `51479870054`. Pending/queued at last poll.
 - The failed run cancelled downstream jobs. No local or hosted PASS is claimed for the crash-recovery test on the new head. Closure remains open.
+
+
+### Correction to the first Telegram crash-test fix — 24 Dec 01:11 UTC
+
+A further scope review found the first test-only correction (`cli._state_git`) was not valid in the parent pytest process: the `cli` alias existed only inside the child script string. Replaced that with a local import of `_state_git` in the test function before the fresh-clone call. Latest exact #1406 HEAD: `30593fe9d1208755c59d283a8570a5312ea609d0`. Both earlier heads `72ac0d8f` and `11799a0d` are superseded; no CI result is attributed to the current head. Test-only change; production code unchanged.
