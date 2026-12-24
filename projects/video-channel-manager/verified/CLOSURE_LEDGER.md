@@ -318,3 +318,14 @@ For the new exact head `72ac0d8f58da4c6f18f284b26941b3c19d82e96b`, fresh workflo
 - Svodka rollout candidate `51476422496`
 
 All were queued at last read. The prior auxiliary workflow successes on `2736d36e` do not certify this new commit.
+
+
+### 2026-12-24 — Telegram CI blocker found and corrected; new head awaits re-run
+
+- Scope: #1406 provider-boundary crash-recovery regression only.
+- Signal class: hosted CI source-level test defect.
+- Exact failing anchor: #1406 HEAD `72ac0d8f58da4c6f18f284b26941b3c19d82e96b`, run `51476422462`, job `159078106709`.
+- Result: failure root cause identified. Ruff reported `F821 Undefined name _state_git` at `tests/test_telegram_multichannel_cli.py:1249`. The test had imported the CLI module as `cli` but called the private helper unbound. Corrected to `cli._state_git(...)`.
+- New exact PR HEAD: `11799a0df663db77da412d6ad45140ec137ef02f`; test-only correction, no production code changes.
+- New hosted runs: CI `51479870032`, gitleaks `51479870019`, feed contract `51479869984`, Pillow `51479869995`, custom emoji harvest `51479870024`, provider-inert `51479870022`, slot alert `51479869992`, Svodka rollout `51479870054`. Pending/queued at last poll.
+- The failed run cancelled downstream jobs. No local or hosted PASS is claimed for the crash-recovery test on the new head. Closure remains open.
