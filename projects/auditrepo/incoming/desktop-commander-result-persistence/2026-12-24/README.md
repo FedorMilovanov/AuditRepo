@@ -12,6 +12,8 @@ This intake records the investigation, implementation proposal, and validation s
 
 Candidate source commit: `e93f852341686781decf87857b48b506cec12b6d`.
 
+Audited anchor: upstream PR #1176 head `e93f852341686781decf87857b48b506cec12b6d`.
+
 Upstream PR: https://github.com/wonderwhy-er/DesktopCommanderMCP/pull/1176
 
 Owner fork: https://github.com/FedorMilovanov/DesktopCommanderMCP/tree/fix/ambiguous-result-persistence-20261224
