@@ -334,3 +334,8 @@ All were queued at last read. The prior auxiliary workflow successes on `2736d36
 ### Correction to the first Telegram crash-test fix — 24 Dec 01:11 UTC
 
 A further scope review found the first test-only correction (`cli._state_git`) was not valid in the parent pytest process: the `cli` alias existed only inside the child script string. Replaced that with a local import of `_state_git` in the test function before the fresh-clone call. Latest exact #1406 HEAD: `30593fe9d1208755c59d283a8570a5312ea609d0`. Both earlier heads `72ac0d8f` and `11799a0d` are superseded; no CI result is attributed to the current head. Test-only change; production code unchanged.
+
+
+### Current #1406 CI queue — exact HEAD 30593fe9
+
+Fresh checks are now registered for the corrected current head: CI `51480020543`, gitleaks `51480020574`, feed contract `51480020563`, Pillow `51480020645`, emoji harvest `51480020619`, provider-inert `51480020572`, slot alert `51480020623`, Svodka rollout `51480020555`. All remained queued/pending at the latest poll. No result from the superseded heads is carried forward.
