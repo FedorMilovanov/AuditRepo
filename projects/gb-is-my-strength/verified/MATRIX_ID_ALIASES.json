@@ -410,6 +410,10 @@
       "status": "alias",
       "canonical": "GBS-W13-ARTWORK-GLUE-UNBOUND-MAP",
       "reason": "2026-12-22: W13 interaction-audit finding token for the unbound `map` ReferenceError in production engine glue; same root as the canonical direct row admitted from ce1a1eed evidence (w13-interaction-audit-2026-12-17.txt + severity addendum)."
+    },
+    "SYS-COMPOSED-TREE-ACCEPTANCE": {
+      "status": "retired",
+      "reason": "2026-12-23: closed by cycle-10 delta-only A03 recheck at Product #2536 head 19b752f5ab0d20bc431c6d5c8462ad8c285a5a2f (mobile-first-view 390x844 measured clean, tribes 4x73px2 grazes gone, family 0 overlaps, L0->L2 re-confirmed, 0 errors). See verified/CLOSURE_LEDGER.md entry 2026-12-23 and incoming/ce1a1eed/2026-12-10/evidence/g09-delta-19b752f5-2026-12-23.txt. Residual REF04 polish lives in WORK_QUEUE.md; re-open requires fresh admission."
     }
   },
   "ignoredTokens": []
