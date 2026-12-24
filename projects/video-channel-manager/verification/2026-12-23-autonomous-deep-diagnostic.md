@@ -676,3 +676,25 @@ Latest #1406 PR head confirmed: `30593fe9d1208755c59d283a8570a5312ea609d0`. Curr
 All remained queued/pending at the latest poll. The fix is test-only and correctly imports `_state_git` in the parent test function. No current-head CI or local test result is claimed.
 
 For #1405 HEAD `32400a36`, early lint, PowerShell Windows 5.1/7, PowerShell Linux 7, Python 3.12 (8,241 passed, 5 skipped, 27 subtests; 91% coverage), gitleaks, feed contract and Pillow all pass. Python 3.11 and 3.13 quality jobs remain queued.
+
+
+### 15.24 Wave 6 — Telegram mutation-429 regression and fixture correction — 24 Dec
+
+Exact #1406 HEAD `ff537e48` had Early lint and PowerShell PASS but Python 3.11/3.12/3.13 each reported two test failures:
+1. `test_resolver_rejects_transient_or_unclassified_response[429-extras0]`: a bare provider-confirmed HTTP 429 with no `parameters` object was marked non-retryable because code required `throttle` (which requires a valid body Retry-After). This contradicted the existing policy test and prevented policy-level backoff.
+2. `test_conflicting_http_header_requires_reconciliation`: the fixture expected a retry timestamp even though conflicting HTTP/body delay evidence correctly disables retry evidence.
+
+Published `b571a5d3` changing retryability to the already-computed `unambiguous` predicate: a bare 429 with no competing delay metadata may be retried under policy backoff with no provider delay asserted; malformed/extra parameters or conflicting HTTP Retry-After remain non-retryable. Published `1179530d` to expect no timestamp for conflicting delay evidence. Windows Python 3.12 focused run on `1179530d` exposed one additional fixture mismatch: the V6 publisher also withholds `payload_sha256` when non-retryable. Updated the fixture to assert exact `{"code": null, "retryable": false, "retry_after_seconds": null}` for conflict; normal bare 429 still asserts timestamp and payload digest. Latest exact #1406 head: `3189f6b2c7f1b38befd8597699eb125ab88ca806`.
+
+At latest poll, exact-head core CI `51540555221`:
+- Early lint/scope PASS.
+- Python 3.12: 8,226 passed, 5 skipped, 27 subtests; 91% coverage — PASS.
+- PowerShell Windows 5.1, Windows 7, Linux 7 — PASS.
+- Python 3.11 and 3.13 still running.
+Auxiliary gitleaks, feed contract, emoji harvest, provider-inert, Svodka rollout, slot alert and gap-read completed successfully. Full core CI remains open until both Python versions finish. No real Telegram API call or publication.
+
+### 15.25 Wave 6 — #1404/#1405 exact-head integration and #1407 review — 24 Dec
+
+For YouTube, a new independent clone was created at `C:\Users\Fedor\AppData\Local\Temp\vcm-pr1404-pr1405-wave6-exact-20261224`; existing dirty historical combined worktrees were not modified. Checked out exact #1405 `32400a36` and merged #1404 `af205871` with `--no-commit --no-ff`. Git automatic merge succeeded with zero conflicts/unmerged paths. The combined 91-test suite passed exit 0 on Windows 11/Python 3.11.9 and 3.12.16. Combined-tree Ruff check and format across all eight changed files PASS; compileall PASS. Four supplementary Wave 11 cross-platform coverage tests all displayed PASS on both runtimes, but their isolated pytest invocations returned nonzero after reporting all four passed, so they are not counted as clean command-level passes. No merge commit or push was created.
+
+PR #1407 exact head `ac4d89175aa1b7b1271daabf49bc13d6b515bb4d` was independently re-read. Its two-file scope adds host-bound lease schema v2 and gates PID resolution on exact claim content, complete lease schema/digest, and same-host identity. Legacy v1 and remote-host leases remain unresolved; all verdicts preserve `resend_permitted=false`. Regression coverage includes mismatched digest, remote host, legacy lease, tampered claim, live/dead same-host holder, committed witness and path redirection. Exact-head hosted CI: core 7/7 PASS (Python 3.11/3.12/3.13 each 8,222 passed, 5 skipped, 27 subtests, 91% coverage; PowerShell Windows 5.1/7 and Linux 7); seven auxiliary workflows PASS, total 8/8. PR remains Draft/open; no replay or provider action.
