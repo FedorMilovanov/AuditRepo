@@ -1,7 +1,7 @@
 # Global Google + Yandex API MAX — initial ecosystem inventory
 
 **Date:** 2026-12-24  
-**Status:** Initial evidence checkpoint; inventory is deliberately incomplete.  
+**Status:** Initial evidence checkpoint, updated 2026-12-24 after the Milovi / Влад Desktop Commander connection was confirmed online; inventory remains deliberately incomplete.  
 **Scope:** All 19 repositories visible to the authenticated GitHub connection. This is a read-only source audit; no Product repository was modified.
 
 ## 1. Repository inventory
@@ -73,10 +73,10 @@ Evidence:
 ### 2.4 GB — Yandex Webmaster and Metrica
 
 - `docs/refactor-2026/YANDEX_WEBMASTER_SEO_CONTRACT_2026.md` documents verification, sitemap, canonical, redirects, robots and Webmaster monitoring.
-- `scripts/lib/metrika-fixture-core.mjs` and related tests are present.
-- The inspected paths do not yet prove a live Yandex Webmaster OAuth client or a live Metrica API client. Verification HTML files, JS tag IDs and test fixtures are not OAuth API credentials.
+- `scripts/lib/metrika-fixture-core.mjs` and related tests are present; these remain test evidence, not proof of API OAuth in the GB Product itself.
+- A separate, existing local Sites Analytics collector now confirms direct Yandex Webmaster and Metrica REST readers for GB and other properties. Do not attribute that collector to the GB Product repository.
 
-**Disposition:** investigate whether these are runtime tags, test fixtures, manual-console workflows or direct API clients before classifying them as API integrations.
+**Disposition:** reuse the canonical Sites Analytics readers for provider data; preserve GB Product's separate ownership of site runtime and analytics tags.
 
 ### 2.5 Research and Drive
 
@@ -86,14 +86,16 @@ Evidence:
 
 ### 2.6 mp3telegrambot
 
-- `services/yandex_live_dub.py` invokes the third-party `vot-cli-live` CLI, which in turn communicates with Yandex LiveDub services.
-- This is a third-party CLI integration, not yet proven to be a documented public Yandex REST API client.
+- `services/yandex_live_dub.py` invokes the third-party `vot-cli-live` CLI, which in turn communicates with Yandex LiveDub services. This remains a third-party CLI integration, not a confirmed public Yandex REST client.
+- The local Sites Analytics Yandex reader reads a setting named `Yandex_APP_METRIC` from the MP3Bot working directory's `.env` and reuses it for Webmaster and Metrica requests. No `.env` contents or token values were accessed. This is a cross-project credential-location dependency; owner intent, OAuth app identity and combined scopes need confirmation before any change.
+- Gemini integration work in MP3Bot is explicitly out of scope for this mission; no MP3Bot Gemini code or credentials are being developed, migrated or modified.
 - YouTube transcript and Po-token tooling is not equivalent to YouTube Data API access.
 
 ### 2.7 Baptist
 
-- `src/services/gemini.ts` surfaced as a Google API candidate.
-- This needs a direct source review to establish endpoint, authentication, key handling, quotas and whether it is an official Gemini API integration.
+- Direct source review confirms `src/services/gemini.ts` calls Gemini from browser-side code using `import.meta.env.VITE_GEMINI_API_KEY`, legacy `@google/generative-ai` and `gemini-1.5-flash`.
+- Vite exposes `VITE_*` variables to the client bundle. This is a conditional credential-exposure design if a key is supplied at build time; actual production key presence and abuse are not established.
+- Owner handoff created as [Baptist issue #14](https://github.com/FedorMilovanov/baptist/issues/14); no Product files changed.
 - Google Fonts references are not Google API integrations.
 
 ## 3. Central coordination and ownership
@@ -106,7 +108,10 @@ This checkpoint is stored under the AuditRepo project evidence intake. It does n
 
 ## 4. Live validation status and blockers
 
-- The connected Desktop Commander account lists `DESKTOP-O3FDOA4` as Offline (last seen 1104 hours ago). Local PowerShell, ignored OAuth stores, local scripts, GitHub Actions secrets and installed clients therefore remain unverified.
+- Desktop Commander account Milovi / Влад now reports `DESKTOP-O3FDOA4` Online (agent 0.3.9). `list_sessions` returned no active terminal sessions. A lightweight metadata check located `%LOCALAPPDATA%\\SitesAnalytics\\` and confirmed the local store and token filenames exist.
+- Read-only source inspection confirmed `collect_google_report.py`, `collect_yandex_report.py`, the first 55 lines of `authorize_and_probe.py`, `api_retry.py`, `auth_health.py` and `OPERATIONS.md`. No collection, scheduled task, browser, Playwright, bulk scan or live provider request was run.
+- Google OAuth scopes declared in source: `webmasters.readonly`, `analytics.readonly`, `youtube.readonly`, `yt-analytics.readonly`; current token validity was not checked. Yandex token setting is sourced from MP3Bot `.env`; its contents were not accessed and effective scopes remain unverified.
+- GitHub Actions secrets, other local clients, other repositories' local worktrees and the full process inventory remain unverified.
 - GSC Wizard returned `payment_required / subscription_required`; its Search Console and Yandex Webmaster read tools are unavailable until the account subscription is restored.
 - No secret values, OAuth tokens, private keys or customer records were read into this report.
 - No provider writes or credential changes were attempted.
@@ -132,9 +137,9 @@ This checkpoint is stored under the AuditRepo project evidence intake. It does n
 
 ## 6. Next execution order
 
-1. Reconnect the authorized Windows workstation; inventory local repositories, OAuth stores by metadata only, environment variable names (never values), scheduled tasks, PowerShell/Python/Node scripts, installed CLIs and browser profiles without exposing secrets.
+1. When the workstation is sufficiently idle, continue narrow source inspection of the existing local collector and metadata-only OAuth/config inventory; do not run the collector or broad process/filesystem scans merely to prove availability.
 2. Complete current main/HEAD, all PRs, Issues, workflows and commit-history review for all 19 repositories.
-3. Inspect the complete source of each discovered candidate, including the Baptist Gemini client and GB Metrica/Webmaster fixtures.
+3. Inspect remaining candidate source in owner-controlled repositories, including GB Metrica/Webmaster fixtures and Research Drive workflow; preserve the Baptist issue #14 handoff.
 4. Reconcile the existing Sites Analytics local collector, Search Console evidence, Yandex export and connected providers; do not duplicate or replace working readers.
 5. Perform bounded read-only provider probes only where current credentials, authorization and quota are explicitly available.
 6. Extend this register with per-API status, exact owning repository, code path, auth model/scopes, last successful probe, limits, and next owner action.
