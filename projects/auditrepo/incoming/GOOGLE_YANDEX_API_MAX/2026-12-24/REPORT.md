@@ -123,3 +123,5 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - Public workflow source search across the connected GitHub installation found no indexed references to `GOOGLE_APPLICATION_CREDENTIALS`, `GOOGLE_TOKEN`, or `GSC_API`; the `GEMINI_API_KEY` reference found belongs to the separate Baptist browser-side client. `YANDEX_` matches were site analytics/verification source, not workflow secret bindings.
 - GitHub connector explicitly does not support repository/organization Actions secrets endpoints, so actual secret names/values cannot be inventoried through this connection. No secret values were accessed.
 - Authenticated Vercel project listing returned zero projects; no Vercel project environment-variable inventory was available through that account.
+
+- Current Search Console API release (2026-12-09) now exposes generative-AI performance via `scope=generativeAi` and platform properties for YouTube/Instagram/TikTok/X. The existing GEO reader already uses the new AI scope; platform-property discovery remains an untested optional extension.
