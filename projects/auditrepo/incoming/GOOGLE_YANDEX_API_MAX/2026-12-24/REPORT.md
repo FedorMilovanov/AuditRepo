@@ -79,3 +79,11 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - Ran the existing read-only project report checks against the current accepted report: `cake PASS current data present`, `school PASS current data present`, `poet PASS current data present`, `gb PASS current data present`, `youtube PASS current data present`.
 - Ran `daily_run.py --check`: output reported `scheduled_ok=true`, fresh schema-2 report, expected end `2026-12-20`.
 - Ran `geo_refresh.py --check`: `LAST_RUN_NOT_ACCEPTED`, last status `DAILY_NOT_HEALTHY`; this reflects the failed GEO receipt, not a provider API error.
+
+
+## Connected intermediary inventory — metadata only
+
+- Windsor.ai: connected GA4 for Cake and Poet (2); Search Console for 5 properties (Cake, Poet, GB and two legacy GB article URL properties); one YouTube account with connector metadata explicitly marked read-only and unable to manage comments, uploads, videos or playlists.
+- Windsor catalog also exposes Google Ads, Google Merchant, Google Business Profile and Yandex Metrica connectors but none have connected accounts. No Yandex Webmaster or Yandex Direct account appeared in the returned Windsor catalog.
+- Supermetrics authenticated sources: Google Analytics (GAWA) and PageSpeed Insights (PSI). Not authenticated: Google Ads (AW), Merchant Center (GMC), Google Business Profile (GMB), Search Console (GW), YouTube sources (YT2/YTPD), Yandex.Direct (YAD) and Yandex.Metrica (YAM).
+- These are connector authorization states, separate from the direct local Google/Yandex tokens and repository clients. No authorization links were opened and no account, campaign, listing, product, post or external data was modified.
