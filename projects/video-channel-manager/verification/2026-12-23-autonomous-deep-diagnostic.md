@@ -547,3 +547,19 @@ Desktop Commander currently reports pending/executing calls, including the origi
 3. Rebuild #1404/#1405 combined detached worktree and run current compatibility tests.
 4. Poll exact-head CI, inspect failing logs and steps, and repair only demonstrated defects.
 5. Update the existing AuditRepo MASTER/CLOSURE documents with final evidence. Phase 5 remains open; no merge or production/provider mutation occurred.
+
+
+### 15.16 Exact-head Windows certification and formatting-only correction — 24 Dec
+
+A fresh independent Windows review of #1405 fetched exact HEAD `f0c48d5eb755bbd37c35356bd1f2d478a5b478c4` into the isolated worktree and confirmed its SHA matched the remote branch. It found a single Ruff-format defect at `tests/test_youtube_write_lock.py:118`; lint was clean, and pytest was not run by that reviewer after the format check failed.
+
+A subsequent serialized local run on exact `f0c48d5e` produced:
+- Windows 11 / Python 3.11.9 focused YouTube suite: **257 passed in 13.19s, exit 0**.
+- Windows 11 / Python 3.12.16 focused YouTube suite: **257 passed in 10.86s, exit 0**.
+- Combined #1404 + #1405 targeted suite, fresh detached worktree, zero merge conflicts: **91 passed in 8.09s, exit 0** on Python 3.11.9; **91 passed in 6.84s, exit 0** on Python 3.12.16.
+- Combined compileall: PASS; Ruff lint on seven affected files: PASS.
+- Ruff format remained FAIL only for the duplicate-key test expression.
+
+I applied the precise formatting-only correction and published latest #1405 commit `32400a36529e391a57cb3e922e9289fcb65f8e88`. This is a one-file test formatting change only. The 257/91 tests and lint/compile results above are evidence for `f0c48d5e`, not for `32400a36`. Exact-head Ruff format, local post-format test confirmation and hosted CI are still open. At the last read no workflows were attached to `32400a36`; the previous four exact-head workflows remained queued/pending on `f0c48d5e`.
+
+No changes were made to dirty historical combined worktrees. No provider, production, schedule, MAIN, merge, or secret mutation occurred.
