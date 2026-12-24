@@ -4,7 +4,7 @@
 
 ### Technical detail
 
-Evidence: upstream `remote-channel.ts` and `device.ts` show the result PATCH is awaited after tool execution; PostgREST fetch failures can carry status 0, and the previous code could issue a second terminal write. The relevant current source candidate is anchored at commit `e93f852341686781decf87857b48b506cec12b6d`.
+Evidence: upstream `remote-channel.ts` and `device.ts` show the result PATCH is awaited after tool execution; PostgREST fetch failures can carry status 0, and the previous code could issue a second terminal write. The relevant current source candidate is anchored at commit `178002243c56c276ee33453742f9055dc001a13c`.
 
 The original client code treated PostgREST errors as deterministic failures. With Supabase JS 2.90.0, a rejected fetch can be normalized into a resolved PostgREST response with `status: 0`; a response may be lost after the server has committed. The previous fallback could then issue a second terminal `failed` PATCH. A separate caller catch could also report a persistence error as a tool-execution failure after the tool had already returned successfully.
 
@@ -14,12 +14,12 @@ A fresh reproduction occurred during this investigation on Windows 11 / Desktop 
 
 Actual four-file source proposal in upstream PR #1176:
 
-1. `src/remote-device/remote-channel.ts` — typed persistence outcomes; status 0, rejected fetch, 5xx and other ambiguous outcomes never trigger a second terminal PATCH; preserve only the known deterministic HTTP 400 / SQLSTATE 22P05 text-only fallback.
+1. `src/remote-device/remote-channel.ts` — typed persistence outcomes; status 0, rejected fetch, 5xx and other ambiguous outcomes never trigger a second terminal PATCH; preserve small text-only fallbacks only for known deterministic HTTP 400 / SQLSTATE 22P05 and HTTP 413 rejections; both fallback payloads omit the rejected result.
 2. `src/remote-device/device.ts` — distinguish successful execution followed by uncertain persistence from genuine tool-execution failure; do not write `failed` or rerun the tool.
 3. `test/test-transport-telemetry.js` — cover status 0 before/after commit, HTTP 502, rejected fetch, count 0/null, and lost fallback response.
 4. `test/test-remote-transport.js` — cover thrown and returned unknown persistence outcomes after successful execution.
 
-Telemetry capture errors are awaited and swallowed so they cannot create unhandled rejections or alter the persistence outcome.
+Telemetry capture errors are awaited and swallowed so they cannot create unhandled rejections or alter the persistence outcome. Arbitrary backend/exception messages are excluded from telemetry and console logs; telemetry uses a fixed outcome, HTTP status, and a validated short code.
 
 ## Validation
 
@@ -30,9 +30,14 @@ Windows 11 / Node 22.23.1, clean fork checkout:
 
 A later test-only mock cleanup rerun could not be verified because the Remote Desktop Commander result retrieval itself failed with `TypeError: fetch failed`. That failure is recorded as UNKNOWN, not PASS.
 
-Fork-only full coverage workflows:
-- #51624916477 — prior head `d37e85fcf98bcf77852c0273bfe565eb0560b242`, Ubuntu and Windows running.
-- #51625416669 — latest head `e93f852341686781decf87857b48b506cec12b6d`, Ubuntu and Windows running.
+Targeted CI:
+- #51627268646 — head `ae2d309`; targeted tests PASS on Ubuntu and Windows.
+- #51628287624 — head `bbb05f4`; targeted tests PASS on Ubuntu and Windows.
+- Latest head `178002243c56c276ee33453742f9055dc001a13c`: targeted run #51633504877 queued/running on Ubuntu and Windows.
+
+Full coverage:
+- Superseded runs #51624916477, #51625416669, #51627273354, #51628292111, #51633243846 and #51633374037 were cancelled after candidate changes.
+- Latest head `178002243c56c276ee33453742f9055dc001a13c`: run #51633522664 queued/running on Ubuntu and Windows.
 
 ## Safety boundary and open gates
 
