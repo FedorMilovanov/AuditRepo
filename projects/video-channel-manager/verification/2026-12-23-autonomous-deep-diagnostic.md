@@ -659,3 +659,20 @@ Python 3.11 and 3.13 quality jobs remain queued at last poll. #1405 is not fully
 ### 15.22 Scope correction to Telegram crash-test fix — 24 Dec 01:11 UTC
 
 A further parent/child scope review caught that the first correction (`cli._state_git`) was still invalid: the `cli` alias was imported only inside the subprocess script, not in the parent pytest function. Replaced the call with a local import of `_state_git` from `video_channel_manager.telegram_multichannel_cli` in the test function, then used the imported helper for the fresh clone. Latest #1406 HEAD: `30593fe9d1208755c59d283a8570a5312ea609d0`. The `11799a0d` head is superseded and no result is transferred to `30593fe9`. Test-only change; production code unchanged. Exact-head workflows and execution remain unconfirmed.
+
+
+### 15.23 Current exact-head queue after scope-correct test import — 24 Dec 01:12 UTC
+
+Latest #1406 PR head confirmed: `30593fe9d1208755c59d283a8570a5312ea609d0`. Current exact-head workflows:
+- CI `51480020543`
+- Secret scanning `51480020574`
+- Feed contract `51480020563`
+- Pillow `51480020645`
+- Custom emoji harvest `51480020619`
+- Provider-inert quality `51480020572`
+- Slot alert acceptance `51480020623`
+- Svodka rollout candidate `51480020555`
+
+All remained queued/pending at the latest poll. The fix is test-only and correctly imports `_state_git` in the parent test function. No current-head CI or local test result is claimed.
+
+For #1405 HEAD `32400a36`, early lint, PowerShell Windows 5.1/7, PowerShell Linux 7, Python 3.12 (8,241 passed, 5 skipped, 27 subtests; 91% coverage), gitleaks, feed contract and Pillow all pass. Python 3.11 and 3.13 quality jobs remain queued.
