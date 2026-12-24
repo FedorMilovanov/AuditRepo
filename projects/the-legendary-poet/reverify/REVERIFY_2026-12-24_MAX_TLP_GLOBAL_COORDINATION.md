@@ -87,8 +87,11 @@ A vidIQ channel audit was run against the connected **The Legendary Poet** chann
 
 - The Arena Local Bridge repository's issue #67 is validation-only; its referenced PR #92 is no longer open. The open Bridge PRs are #67, #9 and #5. No live Arena agent heartbeat/queue was confirmed from this source.
 - The Windows computer was confirmed Online through the currently available Milovi Desktop Commander connection. No account was treated as a permanent default.
-- Some Remote Desktop Commander read/list calls completed remotely but their results failed to store with `TypeError: fetch failed`. This matches the already-recorded Desktop Commander result-persistence investigation in AuditRepo main (commit `02f7913a`) and upstream PR #1176. Do not repeat timed-out commands blindly; inspect remote call history/result state first.
-- The `SUNO/WAV` listing was still executing at checkpoint. No process was stopped, no duplicate heavy job was started, and no local changes were made.
+- Some Remote Desktop Commander read/list calls completed remotely but their results failed to store with `TypeError: fetch failed`. This is consistent with the already-recorded result-persistence investigation in AuditRepo main (commit `02f7913a`).
+- Upstream [DesktopCommanderMCP PR #1176](https://github.com/wonderwhy-er/DesktopCommanderMCP/pull/1176) is still open at head `d8d76b7b16df5489cbc082a3db8891543f5c6809` (24 commits, five files; not merged). Current CodeRabbit review flags two unresolved issues: the full-suite rollout fixture still expects a second terminal write after an ambiguous completed-result write, and a console-capture assertion should use `util.format(...args)`.
+- The owner's validation-only [fork PR #2](https://github.com/FedorMilovanov/DesktopCommanderMCP/pull/2) is active at head `5e39aed02464e92b47e307a2ed2f7b96aceb3a2c`; Codespell and targeted regression jobs are queued, while full validation is in progress. Its body explicitly says **do not merge**; it is a test runner only.
+- Therefore the result-persistence fix is in progress, not deployed. Do not treat the current Online device as proof that result retrieval is reliable. Inspect remote call history before any retry; no further workstation reads were started after the persistence failures.
+- The `SUNO/WAV` listing remained executing at checkpoint. No process was stopped, no duplicate heavy job was started, and no local files were modified.
 
 ## 8. Acceptance and next actions
 
