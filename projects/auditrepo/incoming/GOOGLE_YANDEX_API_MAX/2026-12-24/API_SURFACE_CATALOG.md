@@ -205,3 +205,23 @@ This section records connector account metadata only. Connectors are intermediar
 - Yandex Maps offers separate commercial APIs: JavaScript maps, geocoder, organization search, static maps, tiles, distance matrix/routes and SDKs. Commercial usage is license/prepayment based, and products are quota/billing-separated. Organization Search has per-day request tiers and prohibits storing/modifying returned data under the basic license. Free Maps API use is restricted to publicly accessible projects; storage/reuse of API data is prohibited without the appropriate paid license, and required Yandex attribution/"Open in Maps" UI must remain visible.
 - GB's project-owned SVG atlas is not a Maps API client. Cake's Yandex Maps business listing link is not API usage. No Yandex Maps key/SDK/client or Business API client was confirmed.
 - Sources: https://yandex.com/dev/direct/doc/en/businesses/get ; https://yandex.com/dev/commercial/doc/en/concepts/geosearch ; https://yandex.com/maps-api/tariffs ; https://yandex.com/dev/commercial/doc/en/ .
+
+
+## Google Search Console, GA4 and YouTube quota controls
+
+### Search Console API
+
+- Search Analytics QPS/QPM quotas: 1,200 QPM per site and per user; 40,000 QPM and 30,000,000 QPD per Cloud project. Other resources have separate per-user/project limits. Search Analytics also has short-term 10-minute and long-term daily load quotas; page/query grouping and long date ranges are more expensive. A query returns at most 25,000 rows per page and 50,000 rows/day per search type. The current Sites Analytics collector uses bounded windows and limited dimensions; avoid repeated identical expensive queries.
+- Source: https://developers.google.com/webmaster-tools/limits ; https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data .
+
+### GA4 Data API
+
+- Standard property Core quotas: 200,000 tokens/property/day, 40,000/property/hour, 14,000/project/property/hour, 10 concurrent requests/property, 10 server errors/project/property/hour, and 120 potentially-thresholded requests/property/hour. Analytics 360 has higher limits. Token cost varies with rows, columns, filters and date range. Daily quotas reset midnight Pacific Time. Requests can set `returnPropertyQuota=true` to return current quota state.
+- The current collector rejects sampling/thresholding/data-loss and validates source/detail reconciliation. It does not currently request `returnPropertyQuota` in the reviewed source; adding it is optional telemetry, not a prerequisite for correct reads.
+- Source: https://developers.google.com/analytics/devguides/reporting/data/v1/quotas .
+
+### YouTube Data and Analytics APIs
+
+- YouTube Data API default project quota is 10,000 units/day for most endpoints, plus separate 100 calls/day buckets for `search.list` and `videos.insert`. Method costs vary (e.g. `channels.list` 1 unit, captions download 200, video insert 100). All requests including invalid ones cost at least one unit. The VCM project has a separate owner-recorded 110,000 units/day grant through 2027-05-23; do not confuse that with the default quota or remaining balance.
+- YouTube Analytics API: each request counts as one unit; report data may be limited for small cohorts/demographic/geographic/traffic-source values. No additional quota grant is assumed for the Sites Analytics token.
+- Sources: https://developers.google.com/youtube/data/determine_quota_cost ; https://developers.google.com/youtube/analytics/data_model .
