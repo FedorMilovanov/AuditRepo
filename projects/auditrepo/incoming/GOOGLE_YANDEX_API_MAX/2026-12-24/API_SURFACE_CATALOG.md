@@ -118,3 +118,10 @@ This section records connector account metadata only. Connectors are intermediar
 - Read-only report-consumer checks returned PASS/current data present for Cake, School, Poet, GB and YouTube.
 - The collector's acceptance contract validates the required Google and Yandex source sections before publishing the new combined report; an accepted run therefore confirms the configured GSC, GA4, YouTube and Yandex Webmaster/Metrica collection path completed for that report window. This does not certify unrelated accounts/properties or provider write permissions.
 - The separate GEO AI refresh is not included in this PASS: its scheduled attempt raced the daily run and recorded `DAILY_NOT_HEALTHY`; recovery attempt status remains under investigation.
+
+
+### Additional read-only GEO refresh
+
+- Google Search Console: the existing GEO AI refresh calls `webmasters/v3/sites/{site}/searchAnalytics/query` with `scope=generativeAi`, final data, for Cake, School, Poet and GB. It validates 20 response combinations (previous totals; current total/page/country/device) and reconciliation.
+- GA4 Data API: the existing GEO AI referral reader calls `analyticsdata.googleapis.com/v1beta/properties/{property}:runReport` for Cake and Poet, current/previous windows, with sessionSource/sessionMedium/landingPage detail reconciled to totals and sampling/thresholding/data-loss rejected.
+- 2026-12-24 manual recovery after the scheduled race completed `REFRESH_PASS`; requested exactly `gsc` and `ga4`; the follow-up check returned `HEALTH_PASS`. This is a fresh direct live read confirmation for these two API paths. No provider writes were made.
