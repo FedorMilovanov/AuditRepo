@@ -45,21 +45,21 @@ Additional checks:
 
 ## End-to-end fixture status
 
-The first dedicated-lock Daily fixture attempt failed because the synthetic fake credential refreshed its backing JSON but did not update its own in-memory `refresh_token` attribute; the test's post-refresh assertion then failed. This was a fixture defect, not an OAuth lock failure.
+The first review-panel rerun failed before the collector started. Its temporary fixture had accidentally been modified by a diagnostic PowerShell replacement that inserted a literal `\`-escaped newline marker (`\`n) into `collector_stages.py`, producing a Python `SyntaxError`. This was a test-harness instrumentation defect, not an OAuth lock or token-refresh failure. The failed run did not refresh the synthetic token.
 
-After correcting the fake credential, reran from a fresh expired synthetic token through the real staged Daily → Combined → collector orchestration:
+After restoring the unmodified, successfully compiled staging `collector_stages.py`, reran the flow twice:
 
-- Daily process exit code: 0.
-- Synthetic credential version: 0 → 1; refresh persisted.
-- Exactly one backup file created.
-- Google, YouTube, and Yandex collector stages all completed.
-- Combined schema-2 report published with issue_count 0.
-- Anomaly report created and referenced by Daily state.
-- Parent Daily/Collector locks and dedicated auth lock coexisted without deadlock.
+1. Repaired original temporary fixture: Daily exit 0; token valid/version 1; Combined and Anomaly reports present. Its backup count was 2 because the directory already contained a backup from earlier fixture attempts, so this run is not used as the clean backup-count proof.
+2. **Fresh independent temporary directory**, freshly initialized with an expired synthetic token and no prior backups:
+   - Daily exit code 0; status `ok`.
+   - Synthetic token version 0 → 1; valid after refresh.
+   - Exactly one backup created.
+   - Google, YouTube, and Yandex collector stages all completed.
+   - Combined schema-2 report published with issue_count 0.
+   - Anomaly report created and referenced by Daily state.
+   - Read-only `daily_run.py --check` returned exit code 0 and `scheduled_ok=true`.
 
-The follow-up read-only `daily_run.py --check` returned `scheduled_ok=true` with the expected report present and fresh.
-
-This is a clean synthetic expired-token → Daily completion test for the corrected design. It does not call real Google/Yandex endpoints or validate a real OAuth refresh token.
+This is a clean synthetic expired-token → Daily completion and health-check proof for the corrected dedicated `auth.lock` design. The collectors use synthetic fixture data; no real Google/Yandex endpoint or real OAuth credential was used.
 
 ## Safety
 
