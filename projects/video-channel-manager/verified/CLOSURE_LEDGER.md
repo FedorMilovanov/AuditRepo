@@ -551,7 +551,7 @@ Re-read the full 19-file PR #1394 branch at `a548f104`; the previous matrix shor
 
 ### Correction — S05 V2 runtime/ledger digest comparison and scheduled-write exposure — 24 Dec
 
-The preceding “digest mismatch” finding was a false positive caused by comparing the V1 runtime file `lordchrist-quiz-series-05-runtime.json` against the V2 state ledger. The proposed workflow calls `select-future-runtime` and chooses the V2 runtime because the protected ledger's `release_id` is `lordchrist-quiz-series-05-v2`. Correct comparison:
+The preceding “digest mismatch” finding was a false positive caused by comparing the V1 runtime file `lordchrist-quiz-series-05-runtime.json` against the V2 state ledger. The proposed workflow calls `select-future-runtime` and chooses the V2 runtime because the protected ledger's `release_id` is `lordchrist-quiz-series-05-v2`. Current MAIN `active-series.json` already selects S05 with `automatic_execution=true`; the new PR workflow would read that active series after merge (the PR branch's inherited active-series file is stale because the PR is 10 commits behind). Correct comparison:
 - Active-series release digest: `sha256:c0b22bfb2bd1fd12fb980874a30acc2fa20ddd0b4f64a01ce585b20a3a640638`.
 - Protected V2 ledger release digest: same `sha256:c0b22bfb2bd1fd12fb980874a30acc2fa20ddd0b4f64a01ce585b20a3a640638`.
 - Selected V2 runtime: `content/telegram/lordchrist/quiz/lordchrist-quiz-series-05-v2-runtime.json`, reviewed candidate `sha256:49747bf63e52d709703e23a8254693fb2a05eb0f6a018a7d41596dd7c057b60e`.
