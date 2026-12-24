@@ -42,7 +42,7 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - No collector, API probe, credential refresh, browser or bulk process scan was run in this wave.
 
 ### Next
-1. Recover the bounded read-only Search Console `sites.list` platform-property discovery currently pending; do not duplicate its call.
+1. The bounded read-only Search Console `sites.list` platform-property discovery timed out at the Desktop Commander transport; no result was recovered. Do not retry until the workstation responds normally.
 2. Confirm the shared Yandex OAuth application's owner and actual scopes (`webmaster:hostinfo` / possible `webmaster:verify`, `metrika:read`) before changing token location or permissions.
 3. Resolve the stuck Desktop Commander `edit_block` operation before considering a tested GEO wait/recheck fix; current source and scheduler remain unchanged and today's missed refresh is already recovered.
 4. Recheck latest AuditRepo PR #807 CI and current main divergence; keep the PR Draft until both checks pass and branch safety is reconfirmed.
@@ -125,3 +125,7 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - Authenticated Vercel project listing returned zero projects; no Vercel project environment-variable inventory was available through that account.
 
 - Current Search Console API release (2026-12-09) now exposes generative-AI performance via `scope=generativeAi` and platform properties for YouTube/Instagram/TikTok/X. The existing GEO reader already uses the new AI scope; platform-property discovery remains an untested optional extension.
+
+
+## Search Console platform-property discovery attempt
+- A single read-only `sites.list` call was attempted through the existing `webmasters.readonly` OAuth client, filtering output to `sc-creator-profile:` entries only. Desktop Commander returned `Timeout - no response from device`; the accompanying process-list call also failed to store its result. No site list or platform-property data was returned, no provider write was attempted, and the same call was not retried. Revisit only when the workstation transport is responsive.
