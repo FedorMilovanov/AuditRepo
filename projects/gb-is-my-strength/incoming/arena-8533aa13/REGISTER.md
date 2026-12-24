@@ -14,6 +14,16 @@
 - Коллеги: CONTOUR-08 (`arena/08a46aa2`, PR #741) — взаимные перегоны 1:1 (их checkpoint `69a66f1c` воспроизведён: 25/25+8/8+8/8+9/9+15/15); TACTILE (#2536) — CE1–CE3, барьер, fit-floor, ARIA-контракт, проверка их фикса `3160388aa` PASS; RISMER (#2536) — проходы 12–14 разобраны, контракты выданы; АСТРО — meet-фикс в очереди.
 
 ## Что интегрировано в MAIN
+- **2026-12-24 (волна 31): PR #810 влит → MAIN `19a8d2ea`** — r29: независимая проверка фикса Ноя
+  контролируемым экспериментом (recovery #2597 `552860971` PASS в обоих движках, владелец
+  `056f3d5feb` FAIL noah missing; reflow-числа, semantic-контракт exit 0, гонка :591 жива и на
+  их ветке — 200ms лечит, регрессий нет). Ответ: #798 (issuecomment-8015917032) + копия в #739.
+- **2026-12-24 (волна 30): PR #806 влит → MAIN `b0dd558f`** — r28: ОТЗЫВ вердикта волны 29
+  («Noah is missing» РЕАЛЕН: воспроизведён мной на 320×760 в обоих движках на головах
+  65667499d1 и 24b01f3896; механизм пойман CE-DIAG: theme-lifecycle+scroll → refit →
+  collision suppression в projectGenealogy); обновление гонки Split View (390×844 вылечена,
+  1440×1000 жива); инструменты ce-noah-320/ce-noah-theme-cycle/ce-dark-check. Ответ: issue #798
+  (issuecomment-8014641911) + копия в #739 (8014642332).
 - **2026-12-23 (волна 29): PR #801 влит → MAIN `38737bad`** — r27: независимая проверка утверждений
   #798 на голове #2536 `ce89328e5` («Noah is missing» не воспроизводится нигде; WebKit L2-history
   пробел закрыт; spatial WebKit подтверждён; negative-witness «selector absent» опровергнут;
@@ -72,6 +82,36 @@
 - ce-verify на новой голове #2536 `16929cb` (своя сборка, WebKit 27.2): CE-R2/R4/A1
   стабильны PASS; остаток CE-R1 стабилен (имена 10.01px, zoomBtns=[] на 1024).
 - Исправлен фильтр цитат в ce-verify.cjs (Числ/Руф/1Цар проходили как «имена»).
+
+## Волна 31 (2026-12-24) — независимая проверка ФИКСА Ноя (recovery PR #2597 `552860971`) vs голова владельца `056f3d5feb`
+
+**Пакет:** `2026-12-24-r29`. Коллега W14 разработал фикс (reflow mandatory L0 anchors + итеративный
+fitOverview) в recovery PR #2597 (head `552860971`), владелец #2536 (голова `056f3d5feb`) фикс ещё
+не принял. Моя независимая проверка (контролируемый эксперимент, оба движка):
+
+1. **КОНТРОЛИРУЕМЫЙ ЭКСПЕРИМЕНТ:** `056f3d5feb` (БЕЗ фикса) — их контракт 320×760 в Chromium 153
+   **FAIL noah missing** (actual [abram,adam,david,jesus]); `552860971` (С фиксом) — **PASS**
+   (initial=5, «Genealogy browser contract: PASS»). Фикс причинно достаточен в обоих движках
+   (WebKit 320×760: initial-L0 PASS, все 5 якорей с идентичными DOM-rects).
+2. **МЕХАНИЗМ ЧИСЛАМИ (их новая диагностика в контракте):** коллизия Adam/Noah измерена
+   (overlapScreenY=3.986px), reflow Ноя y:1956→2495.21 (только Ной сдвинут, порядок чтения сохранён),
+   5 DOM-прямоугольников с ≈8px зазорами в экране 320×760. Их новый
+   `genealogy-semantic-projection-contract.mjs` — EXIT=0 PASS (утверждение W14 «8px semantic
+   regression PASS» воспроизведено).
+3. **Дефолтные вьюпорты на их ветке в WebKit:** 390×844 PASS (initial=5), 1440×1000 PASS
+   (initial=5, search=5!), spatial vertical slice PASS; ЕДИНСТВЕННОЕ падение — старая гонка
+   Split View reopen (:591) в negative-witness worker (actual=dialog timeout); с
+   waitForTimeout(200) — полный PASS включая mutation rejected. Гонка жива и на их ветке —
+   это НЕ дефект Ноя.
+4. **Регрессионный контроль на их ветке:** CE-H без изменений (L2 не в истории, Back→L0,
+   Esc образцовый); мой ce-noah-theme-cycle 320×760 оба движка 4/4 снапшота «Показано 5 из 154»;
+   ce-splitview2 tap-open OK. Регрессий нет.
+
+**Инструменты:** их контракт-логи (обе головы), их semantic-контракт, ce-noah-theme-cycle,
+ce-history, ce-splitview2 в r29. **Продукту:** ответ в #798 — независимое подтверждение фикса
+с контролируемым экспериментом; указание что владелец 056f3d5feb ещё без фикса + гонка :591 жива.
+**Следующий шаг:** следить за принятием фикса владельцем #2536 (их PR #2597 → #2536); после
+принятия — финальный прогон их контракта на новой голове владельца; гонка :591 — их зона.
 
 ## Волна 30 (2026-12-24) — ОТЗЫВ вердикта волны 29: «Noah is missing» РЕАЛЕН и воспроизведён мной на 320×760
 
@@ -217,3 +257,26 @@ grid-изоляция / initial-letter-буквица.
 - Волна 29: ответ в #798 (опровержение Noah-missing и stale-fixture + новая гонка WebKit в
   `ce89328e`) и копия в #739; после их фикса — повторить их контракт в WebKit; CE-ROMAN/CE-H на
   следующей голове #2536.
+
+## 2026-12-24 — волна 32 (САМОАУДИТ, r30 в работе) — ERRATA моих отчётов r27–r29; регрессия камеры при browser Back; app-Back проверен впервые; owner head cb2250b48b
+
+- **Самоаудит по запросу пользователя (перепроверь всё, исправь неточности).** Ревизия собственных утверждений r27–r29 по первичным артефактам нашла и доказал числами: (1) **«camera on app-Back preserved» — неверно дважды**: мой ce-history.cjs мерял только browser Back (app-Back не тестировался вообще), и на головах ce89328e/24b01f3896/552860971/cb2250b48b камера при browser Back СНОВА СБРАСЫВАЕТСЯ (H4=529,109,k0.915 → H5=631,90,k0.670), тогда как на efd98e64 (r26) была сохранена байт-в-байт — регрессия вернулась после efd98e64, я её пропустил; (2) «app Back from L2 works» — цитата их утверждения без проверки (теперь проверено — ВЕРНО); (3) «W09 isolated spatial contract» — неточная атрибуция (термин про их audit-only PR #2593, в browser-contract отсутствует); (4) в r27 §1b координата @721,2086 приписана WebKit (в WebKit было @721,2074, 2086 — из Chromium).
+- **Улучшен мой инструмент ce-history.cjs:** добавлена фаза APP-Back (L1 кластер → L2 персона → клики [data-g09-back]) и блок явных вердиктов YES/NO. Первый в истории программы прогон app-Back: **их «app Back from L2 works» подтверждено независимо** (L2→L1, камера PRESERVED байт-в-байт, фокус g[abram]); их «system Back/Forward from L2 does not restore expected level» подтверждено (L2→L0, L1 перескочен, камера RESET, фокус BODY). Асимметрия app-Back (образцово) vs browser Back (сломано) жива на текущей голове.
+- **Свежие факты на owner head cb2250b48b** (новая голова владельца, только 2 Avraam-файла): фикса Ноя НЕТ — их контракт chromium 320×760 падает «noah missing» (actual ['abram','adam','david','jesus']); гонка Split View 1440×1000 ЖИВА (dialog «Две родословные Христа» timeout); селектор negative witness присутствует (DetailPanel.tsx:304 + GenealogyTree.css:308) — моё опровержение в силе; их genealogy-semantic-projection-contract.mjs на owner head ОТСУТСТВУЕТ (существует только в recovery-ветке #2597) — уточняет область подтверждения r29 §4.
+- **Найдена ещё одна моя ошибка (№6):** `.gitignore:5` = `*.log` с base-коммита — мои их-логи (their-contract-*.log, wk-*.log) из r26–r29 НИКОГДА не коммитились в git, хотя README/REPORT на них ссылались (битые ссылки; в r29 в MAIN фактически 3 .json, а не «9 evidence» как я писал в REGISTER). Исправлено: в r30 их-логи сохранены как .txt и реально попадают в git; создан `evidence/LOGBACKFILL.md` с точными дословными фрагментами утраченных логов из REPORT. Впредь их-логи — только .txt/.json.
+- **Evidence:** `2026-12-24-r30/` (REPORT §1–6, ERRATA-таблица камеры по 5 головам, LOGBACKFILL, tools/ce-history.cjs v2, 6 evidence включая 2 .txt-лога). **ИНТЕГРИРОВАНО В MAIN:** PR #815 → `b8605d2b` (MERGED, все 9 файлов подтверждены ls-tree origin/main).
+- **Ответ-уточнение отправлен:** #798 issuecomment-8025575120 (честное исправление своего неверного «camera on app-Back preserved» с таблицей 5 голов; подтверждение их «app Back from L2 works» числами; сообщение о регрессии камеры при browser Back как живой P1; свежие факты cb2250b48b) + копия #739.
+- **Открытые блокеры (без изменений):** владелец #2536 не принял фикс Ноя (cb2250b48b = 2 Avraam-файла, W14 «synchronization still pending»); камера при browser Back регрессировала после efd98e64 (P1, продуктовый READ-ONLY — сообщить им); гонка Split View 1440×1000 жива и на owner head.
+- **Следующий шаг:** интеграция r30 в MAIN; ответ-уточнение в #798 (исправить своё неверное «camera preserved», подтвердить их app-Back, сообщить о регрессии камеры при browser Back и о состоянии cb2250b48b).
+
+## 2026-12-24 — волна 33 (r31 в работе) — ОБНОВЛЕНИЕ УСТАРЕВШИХ ДАННЫХ: фикс Ноя ПОДТВЕРЖДЁН (миссия РЕШЕНА), их PR #2601 подтверждён
+
+- **Агенты ушли вперёд (запрос пользователя «данные нужно обновлять и пересматривать»).** Разведка: MAIN AuditRepo `71caf4cc` (#821 MAX TLP coordination — другой проект, не затрагивает GB); агент 737f99e6 сделал self-audit round 2 своего r29 (menu-contract, чужая область); W14 в #798 опубликовал серию L2-комментариев.
+- **ФИКС НОЯ ПОДТВЕРЖДЁН НЕЗАВИСИМО — контролирующий эксперимент волны 33:** PR #2536 голова `002a37df` (17:02Z) и owner branch `d29679a76` («fix(ci): compact 320px genealogy scrolled toolbar») — их контракт chromium И webkit 320×760: **PASS (expected=154, initial=5, fit=5, search=3)**; КОНТРОЛЬ `cb2250b48b`: **FAIL noah missing** (actual ['abram','adam','david','jesus']). Механизм — CSS-митигейшн компактного тулбара (d29679a76, GenealogyTree.css +11/−3), устраняющий сжатие канваса при скролле на 320px (моя диагностика r28 CE-DIAG). W14 был прав: «owner CSS mitigation passed the exact failing 320x760 browser gate»; recovery PR #2597 закрыт ими корректно (no-competing-implementation).
+- **МОИ ДАННЫЕ r30 УСТАРЕЛИ И ИСПРАВЛЕНЫ:** «фикса Ноя нет на owner head cb2250b48b» → owner branch теперь `d29679a76`, PR #2536 голова `002a37df` — обе проходят гейт; «owner head cb2250b48b» → `d29679a76ec1a757dbc94ba100a5efc44ba57763`.
+- **ИХ Draft PR #2601 (`248fad658c`) РЕШАЕТ ВСЕ МОИ P1 ПО BROWSER BACK — подтверждено независимо:** их контракт WebKit 390×844 и 1440×1000 оба PASS + L2 reload preserved байт-в-байт (href ?atlas=svg&person=abram, historyLength=3, level=l2, activePersonId=abram, camera {x:529, y:88.764, zoom:0.656367}); мой ce-history.cjs v3 с новой фазой R1 L2 reload: на `248fad658c` **browserBackSkipsL1=NO, cameraOnBrowserBack=PRESERVED byte-exact, focusAfterBrowserBack=g, R1 level=l2 camera PRESERVED hrefBefore=hrefAfter** против `002a37df` (RESET/L1 skipped/BODY). НО PR #2601 остаётся Draft «pending final owner integration decision» — на `002a37df` регрессии живы. Это главный открытый вопрос владельцу.
+- **Гонка Split View жива везде:** `002a37df` WebKit 390×844 negative witness «failed for the wrong reason» (page.waitForFunction/locator.waitFor 30s timeout на диалоге «Две родословные Христа»); та же гонка на PR #2601 `248fad658c`; WebKit 1440×1000 одиночно на `002a37df` стабильно PASS (дважды).
+- **002a37df содержит также** focus-management фиксы (split opener ref, tour returnFocus, Escape fallbacks) и tour-кнопки 44px touch targets; их контракт WebKit 1440×1000 PASS целиком (desktop/mobile/landscape metrics).
+- **Evidence:** `2026-12-24-r31/` (REPORT §1–6, контролирующий эксперимент, таблица вердиктов 002a37df vs 248fad658c, tools/ce-history.cjs v3, 8 evidence); ждёт интеграции PR.
+- **Открытые вопросы владельцу:** (1) интеграция PR #2601 (закрывает все P1 browser Back); (2) гонка Split View 390×844 WebKit жива на обеих головах; (3) общий projectGenealogy() overlap suppression — латентный риск (их формулировка, разделяю).
+- **Следующий шаг:** интеграция r31 в MAIN; ответ в #798 — подтверждение их CSS-митигейшна и PR #2601 независимыми числами + напоминание про невлитый PR #2601 и живую гонку.
