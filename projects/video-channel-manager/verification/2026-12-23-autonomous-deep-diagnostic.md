@@ -491,3 +491,59 @@ No Telegram API calls, sends, replays, protected-state writes or retry activatio
 - Extended Draft Product PR #1406 with a subprocess-level test for the generic Telegram writer. The child process uses the exact repository `src` via `PYTHONPATH`, crosses the fake provider boundary, and exits abruptly. A fresh clone of the local bare protected-state remote must see the exact claim and lease; a second attempt must be rejected before the sender is called.
 - The first local test attempt exposed a fixture issue (`_child_env` was not defined), not a product failure. The test now builds its child environment directly from the test checkout's `src` path. Latest PR #1406 head is `8cc976381612c6e7c842d03242522ee4655e6278`; local rerun did not return a final result from the Remote Desktop bridge, and exact-head GitHub checks remain queued. Do not claim this new process-crash test passed yet.
 - PR #1406 remains test-only: no retry executor, no provider mutation, no ledger or schedule changes. The owner decision in #1308 remains unchanged.
+
+
+### 15.15 Wave 2 — refreshed exact PR heads, lock fail-closed review and Telegram 429 correction — 24 Dec
+
+#### Current repository and PR metadata
+
+- Product MAIN was re-read from GitHub: `acf85313674413addc714d0d9d3b5bfeedfd529d`.
+- PR #1404: open/Draft, branch `agent/vcm-atomic-immutable-json`, exact head `af205871d0dea3b953430401d1e72d1e4d32aa00`, base MAIN, 2 files. Its four workflows remain successful.
+- PR #1405: open/Draft, branch `agent/youtube-state-integrity-phase4`, exact head `f0c48d5eb755bbd37c35356bd1f2d478a5b478c4`, base MAIN, 7 files.
+- PR #1406: open/Draft, branch `agent/telegram-no-replay-retry-evidence-test`, exact head `2736d36eab41945ec26f1d78da46cb4ed3a2eeb9`, base MAIN, 4 files.
+- AuditRepo PR #797: open/Draft, branch `audit/vcm-deep-diagnostic-2026-12-23`; this wave updated its existing MASTER and CLOSURE ledger documents, rather than creating a parallel registry.
+
+#### YouTube Stable Lock — newly found fail-closed gaps
+
+Reviewing #1405 exact previous head `8e05065a46908403bf739612b8fd6684fce07e46` identified:
+1. Old empty/incomplete locks could be considered stale by age.
+2. Missing/malformed PID metadata could also fall back to age-based reclamation.
+3. Unexpected POSIX `OSError` from the process probe was treated as process absence.
+4. Duplicate JSON keys were accepted by the lock metadata parser.
+
+Published corrections in #1405:
+- `c2ffaf644f63cf5dff9792f13baabd2712481c42` — only complete same-host positive PID identity is eligible for stale recovery; unknown process-probe errors fail closed.
+- `cffa3358ee02461c7350a8c1a197642f04610364` — regressions for incomplete locks, malformed PID, unknown OS errors, and a module-local OS proxy.
+- `f73894d732708ec5d85ad3160e40e04e6c475f25` — reject duplicate JSON keys.
+- `ec52a20afd047b2eeeb0c600cd15ae26c9d20cdf` — duplicate-key lock preservation regression.
+- `80e083b030853449d2cb93b1c8729491dcca3481`, `f0c48d5eb755bbd37c35356bd1f2d478a5b478c4` — import/test cleanup.
+
+Safety semantics: a complete same-host positive PID that is demonstrably dead may be reclaimed under the OS guard. Incomplete, malformed, duplicate-key, remote-host, or unqueryable owner identity remains blocked for manual inspection. This is intentionally conservative and does not claim distributed-lock semantics.
+
+Latest exact-head CI remains pending/queued: CI `51474133882`, Pillow `51474133934`, gitleaks `51474133803`, feed contract `51474133819`. No local test result for exact head `f0c48d5e` is confirmed. Older local Windows and hosted Python results are not transferred to this SHA.
+
+#### Telegram — provider-boundary crash test and 429 evidence
+
+The #1406 subprocess crash regression now replaces only the fake `send_photo_once` provider adapter while retaining the real dispatch/claim path. The adapter writes an invocation marker then exits with `os._exit(47)`; a fresh clone must find the remote claim/lease and `dispatching/may_exist`, and the next attempt must be blocked before a second adapter call. Exact head `2736d36e`; no local PASS is claimed.
+
+A separate transport review found that mutation HTTP 429 handling computed `unambiguous` but did not use it to gate retryability or persisted `retry_after`. The branch now requires exactly one valid body `retry_after` and no conflicting HTTP `Retry-After` header; extra provider parameters and conflicting headers fail closed. Added two fake-response regressions. Commits `ad6e7ac21cce6b6807d78167927c90034e31646a` and `2736d36eab41945ec26f1d78da46cb4ed3a2eeb9`.
+
+Existing protected-claim tests cover two clean clones racing (one winner), lost push response (no re-entry), stale clones, lease/digest/path validation, and recovery-vs-claim races. This establishes at-most-once claim consumption, not exactly-once provider delivery. No generic retry executor was added; issue #1308 remains the owner decision.
+
+Latest exact-head workflows: CI `51474833496` queued; Pillow `51474833437` queued; gitleaks `51474833508` queued; feed contract `51474833462` queued. Slot alert acceptance `51474833419` succeeded. Remaining provider-inert/review workflows are queued/pending. No local exact-head test result is confirmed. No real Telegram calls or publications were made.
+
+#### #1404/#1405 compatibility and Windows
+
+GitHub compare reports #1404 and #1405 as diverged: #1405 is 44 commits ahead and 2 behind #1404, with current MAIN as merge base. The prior 89-test combined result was on historical #1405 `1fc5baa3`; it is not certification of the latest `f0c48d5e` head. A new detached combined worktree and exact-head compatibility run remain required.
+
+The Windows canonical checkout remains dirty on `agent/youtube-synthetic-response-evidence`, HEAD `f376b99d6c83b1a1746448bf610718d66370fae3`; it was not touched. Isolated #1405 worktree was confirmed clean at historical `cffa3358`, but the later fetch/checkout to `f0c48d5e` did not return a final result. Historical combined worktrees with staged changes remain preserved.
+
+Desktop Commander currently reports pending/executing calls, including the original history call `f7a47c08-ce47-4e03-948f-7a215fee0679`, start-process `557e30a2-da1c-4011-8973-502f5e05ded4`, read-process-output `17625613-e4ca-4690-8691-adbf8922d516`, and write-file `bf1e1a7e-a405-4a03-8535-5620343aee35`. Do not retry these or issue further Windows commands until their state is established. Bridge failures include timeout and `TypeError: fetch failed`.
+
+#### Remaining actions
+
+1. Resolve exact outstanding Desktop Commander call IDs without replay; verify worktree state.
+2. Run local tests on exact #1405/#1406 heads with explicit isolated `PYTHONPATH`.
+3. Rebuild #1404/#1405 combined detached worktree and run current compatibility tests.
+4. Poll exact-head CI, inspect failing logs and steps, and repair only demonstrated defects.
+5. Update the existing AuditRepo MASTER/CLOSURE documents with final evidence. Phase 5 remains open; no merge or production/provider mutation occurred.
