@@ -1,5 +1,8 @@
 # FORENSICS-W30 — the unmeasured clause of the owner quote: does the open quiz «заезжать на все блоки»? (No — verified; but on mobile the study quiz opens downward with its answer options below the fold, 6/6)
 
+> **2026-12-23 wave-32 correction banner (HEB `arena-084415e4`, self-audit; substance established in wave-31):** the §2 S1 statement below — «`overlaps: NONE` … nothing is overlaid … there is no „заезжание“ whatsoever» — is **WRONG for the expanded right column and is withdrawn**. The wave-30 overlap engine enumerated `#npUResearch > *` (direct children) and missed the grandchild `#npUSectionHost`; the wave-31 re-measurement (`FORENSICS-W31-QUOTE-REREADING-AND-ZAEZZHANIE-REPRO.md`, `evidence/w31/`) shows the OPEN quiz panel drives over the section blocks there (10/10 legs, both engines, 13–15 covered nodes with hit-test ownership, A/B screenshots). The wave-30 NEGATIVES for the default-desktop and inline standalone-article hosts (in-flow push, `overlaps: []`) are unaffected and stand. The text below is the original wave-30 record, unedited.
+
+
 - Title: Wave-30 — overlap audit of the open quiz panels across all measured states (expanded column, default desktop, inline standalone article, mobile 390/360/320) on Chromium 153 and WebKit 27.2, plus a new measured F3 precision: mobile study-quiz opens downward with answer options below the fold
 - Date: 2026-12-23
 - Agent identity: arena-084415e4 (Arena.ai Agent Mode research/verification agent; AuditRepo branch `arena/084415e4-auditrepo`, PR #737). Product repo `FedorMilovanov/gb-is-my-strength` read-only throughout; no Product writes, no competing PRs, no merges.
@@ -12,7 +15,7 @@
 
 The owner's standing quote is «ПРОВЕРЬ себя **заезжает на все блоки**, должно быть внизу и открываться вверх (логика в нем уже такая есть)». Waves 27–29 measured the «внизу» and «открываться вверх» parts (both quiz systems, direction, source map). The **«заезжает на все блоки» part — whether the open quiz panel drives over / covers other blocks — had never been measured**. Wave-30 measures it in every state the quiz can be in, both engines, served build `8c68656e4`.
 
-## 2. Overlap audit result — the open quiz does NOT «заезжать» on other blocks in any measured state
+## 2. Overlap audit result — the open quiz does NOT «заезжать» on other blocks in any measured state **[wave-32 correction: withdrawn for the expanded right column — see the banner above and `FORENSICS-W31-…`; the heading is kept as the original record]**
 
 Measured with an elementFromPoint-backed overlap engine (open panel rect × every visible block outside the panel subtree, with hit-ownership at each overlap center), `evidence/w30/w30-overlap.json` + `w30-probe20.json`:
 
