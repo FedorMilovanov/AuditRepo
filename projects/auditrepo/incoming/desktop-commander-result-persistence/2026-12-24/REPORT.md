@@ -35,9 +35,19 @@ Targeted CI:
 - #51628287624 — head `bbb05f4`; targeted tests PASS on Ubuntu and Windows.
 - Latest head `178002243c56c276ee33453742f9055dc001a13c`: targeted run #51633504877 queued/running on Ubuntu and Windows.
 
-Full coverage:
-- Superseded runs #51624916477, #51625416669, #51627273354, #51628292111, #51633243846 and #51633374037 were cancelled after candidate changes.
-- Latest head `178002243c56c276ee33453742f9055dc001a13c`: run #51633522664 queued/running on Ubuntu and Windows.
+### Local Windows full-suite test stage
+
+On preceding source head `0fb3e2c`, the Windows coverage test stage completed 272 modules: 269 passed, 3 failed. A path-limited `git diff origin/main...HEAD` confirmed that the failing tests and related source/workflow files are unchanged by this PR:
+- `test-powershell-profile.js`: four Windows PowerShell 5.1 checks allow a `net` command despite a profile alias to `net.exe`; PowerShell 7 passes those cases. This may be a separate command-guard/security issue.
+- `test-release-alpha-promotion.js`: its Node regular expression does not match the CRLF checkout of `.github/workflows/release.yml`; the same pattern matches LF content.
+- `test-runner-arguments.js`: the nested threadpool repro inherits `UV_THREADPOOL_SIZE=16`, which that repro explicitly requires to be unset.
+
+These are outside the persistence patch and are not changed here. The overall local coverage command was still in its separate repro phase at the time of this note; no final command exit code is claimed. Full-suite acceptance remains open until latest-head coverage is green or maintainers explicitly disposition the unrelated failures.
+
+### GitHub full coverage
+
+- Superseded runs #51624916477, #51625416669, #51627273354, #51628292111, #51633243846, #51633374037 and #51633522664 were cancelled after candidate changes or to prioritize targeted validation.
+- Latest-head full coverage has not yet been re-dispatched; targeted run #51633504877 is prioritized first.
 
 A separate upstream report, issue #1054, describes calls completing on the device while results never reach one client, including repeated `still running` responses and recovery after restarting the bridge. That is a result-delivery/bridge symptom, not evidence that the database write failed. This PR #1176 is intentionally narrower: it prevents unsafe terminal overwrites after uncertain persistence and does not claim to repair delivery or recover lost results.
 
