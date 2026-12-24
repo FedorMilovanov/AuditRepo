@@ -270,7 +270,9 @@
         352
       ],
       "fragment_poem_id_lines": [],
-      "open_pr_overlap": []
+      "open_pr_overlap": [
+        "PR #628"
+      ]
     },
     {
       "file": "src/data/library/valeryBryusov.ts",
@@ -372,7 +374,8 @@
       "sha256": "7cee79b9a3015e8b989c185b40854e7978425c88ef5635a83049541e5e4db96b",
       "lines": 584,
       "open_pr_overlap": [
-        "PR #676"
+        "PR #676",
+        "PR #678"
       ]
     },
     {

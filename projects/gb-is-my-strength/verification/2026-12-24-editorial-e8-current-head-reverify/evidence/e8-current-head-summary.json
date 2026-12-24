@@ -2,6 +2,7 @@
   "product_repo": "FedorMilovanov/gb-is-my-strength",
   "base_e8_anchor": "5427d47bc345c7d4cdccd7a6f28f16ceceed89ef",
   "current_main_head": "1a9b1ecc492639e521ecacff04434e5443861110",
+  "content_diff_method": "gh_api_compare",
   "content_diff_files_between_5427d47b_and_head": [],
   "static_pages_count": 115,
   "mdx_files_count": 71,

@@ -30,9 +30,11 @@ OPEN_PR_OVERLAPS: dict[str, list[str]] = {
     "src/data/essays/yeseninPartTwoPublic.ts": ["PR #672"],
     "src/data/library/alexanderBlok.ts": ["PR #727"],
     "src/data/library/valeryBryusov.ts": ["PR #727"],
-    "src/data/runtime/supplementaryPoets.generated.ts": ["PR #727"],
+    "src/data/library/sergeiYesenin.ts": ["PR #628"],
+    "src/data/library/musicTracks.ts": ["PR #628"],
+    "src/data/runtime/supplementaryPoets.generated.ts": ["PR #727", "PR #628"],
     "src/data/essays/simonovSonArtilleristaDraft.ts": ["PR #669"],
-    "src/data/essays/index.ts": ["PR #676"],
+    "src/data/essays/index.ts": ["PR #676", "PR #678"],
 }
 
 
@@ -188,11 +190,11 @@ def main() -> int:
             "TLP-W1-01A",
             "Wave1-Item1",
             "src/data/essays/fetSiyalaNochEssay.ts",
-            [27, 51, 68],
+            [27, 51, 68, 71],
             "internal_production_metadata_leak",
             "S2",
             "Admit (editorial)",
-            "Published Fet essay exposes raw Suno v6 generation specs (date 30 Nov 2026, BPM/key/time-stamps, generation ID cff21722-..., 'машинный анализ, а не человеческое прослушивание') and owner-note coverCredit ('явно выбранная владельцем') in reader-facing copy.",
+            "Published Fet essay exposes raw Suno v6 generation specs (date 30 Nov 2026, BPM/key/time-stamps, generation ID cff21722-..., 'машинный анализ, а не человеческое прослушивание') and owner-note coverCredit ('явно выбранная владельцем') in reader-facing copy; source tlp-suno-generation (L68) has no url, and bible-1corinthians-15 (L71) declares 1 Кор. 15:20–22 while linking to 1co/15%3A20-23.",
             r"Suno v6|явно выбранная владельцем|cff21722",
         ),
         make_candidate(
@@ -231,7 +233,7 @@ def main() -> int:
             "poem_attribution_and_bible_source_mismatch",
             "S2",
             "Hold for PR #672",
-            "Poem 'Я обманывать себя не стану...' (written 1922) is mis-titled 'Москва кабацкая' with year 1924 (title of the collection); 6/8 quoted poems use '<...>' omissions; generic Wikisource Bible entry lists 8 verses (5 absent from text) while omitting prose-cited Рим. 1:25 (L497) and 2 Кор. 7:10 (L618).",
+            "Poem 'Я обманывать себя не стану...' (written 1922) is mis-titled 'Москва кабацкая' with year 1924 (title of the collection); of 13 embedded poem blocks, 9 use '<...>' omissions, 3 are unmarked short excerpts ('Москва кабацкая' 1 stanza, 'Русь советская' 2 lines, 'Чёрный человек' 7 lines), and only 1 ('До свиданья, друг мой, до свиданья') is complete; generic Wikisource Bible entry lists 8 verses (5 absent from text) while omitting prose-cited Рим. 1:25 (L497) and 2 Кор. 7:10 (L618).",
             r"title:\s*'Москва кабацкая'|Синодальный_перевод",
         ),
         make_candidate(
@@ -299,7 +301,7 @@ def main() -> int:
             "internal_verification_hold_in_public_textualNote",
             "S2",
             "Admit (editorial)",
-            "Rendered PoemCard textualNote across Pushkin, Tyutchev, and Yesenin exposes internal editorial/QA workflow tokens ('VERIFIED', 'publication HOLD', 'PR #592 всё ещё HOLD', 'SHA-256 ...').",
+            "Rendered PoemCard textualNote across Pushkin (7), Tyutchev (7), Yesenin (4, overlaps PR #628), and Bryusov (1 'Google Drive', overlaps PR #727) exposes internal editorial/QA workflow tokens ('VERIFIED', 'publication HOLD', 'PR #592 всё ещё HOLD', 'SHA-256 ...', 'Google Drive').",
             r"PR #592|publication HOLD|VERIFIED",
             extra_evidence=[
                 {
@@ -312,7 +314,13 @@ def main() -> int:
                     "file": "src/data/library/sergeiYesenin.ts",
                     "sha256": sha256_file(REPO_ROOT / "src/data/library/sergeiYesenin.ts"),
                     "lines": find_line_matches(read_lines("src/data/library/sergeiYesenin.ts")[1], r"HOLD"),
-                    "note": "Yesenin textualNote workflow leaks.",
+                    "note": "Yesenin textualNote workflow leaks (file also touched by PR #628).",
+                },
+                {
+                    "file": "src/data/library/valeryBryusov.ts",
+                    "sha256": sha256_file(REPO_ROOT / "src/data/library/valeryBryusov.ts"),
+                    "lines": find_line_matches(read_lines("src/data/library/valeryBryusov.ts")[1], r"Google Drive"),
+                    "note": "Bryusov textualNote Google Drive leak (file also touched by PR #727).",
                 },
             ],
         ),
@@ -352,8 +360,14 @@ def main() -> int:
             "unofficial_djvu_mirror_citations",
             "S3",
             "Admit (editorial)",
-            "5 poet profiles cite unofficial djvu.online / ru.djvu.online URLs in sourceUrl/textualSourceUrl (Fet:1, Tsvetaeva:1, Lermontov:9, Blok:12 [PR #727], Yesenin:12).",
+            "5 poet profiles cite 39 unofficial djvu.online / ru.djvu.online URLs in sourceUrl/textualSourceUrl (Fet:1, Tsvetaeva:1, Lermontov:9, Blok:14 [PR #727], Yesenin:14 [PR #628]); additionally fetNewYearEssay.ts:19 cites royallib.com for Ranchin instead of the RUDN academic PDF used in fetSiyalaNochEssay.ts.",
             r"djvu\.online",
+            extra_evidence=[{
+                "file": "src/data/essays/fetNewYearEssay.ts",
+                "sha256": sha256_file(REPO_ROOT / "src/data/essays/fetNewYearEssay.ts"),
+                "lines": find_line_matches(read_lines("src/data/essays/fetNewYearEssay.ts")[1], r"royallib\.com"),
+                "note": "Unofficial royallib mirror for Ranchin guide in fetNewYearEssay.ts.",
+            }],
         ),
         make_candidate(
             "TLP-BROAD-05",

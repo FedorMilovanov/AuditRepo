@@ -87,12 +87,40 @@ def pr_overlap(rel_path: str) -> str:
     return ", ".join(lanes) if lanes else "none"
 
 
+def get_content_diff(head_sha: str) -> tuple[list[str], str]:
+    has_base = (
+        subprocess.run(
+            ["git", "-C", str(GB_ROOT), "cat-file", "-e", f"{BASE_ANCHOR}^{{commit}}"],
+            capture_output=True,
+        ).returncode
+        == 0
+    )
+    if has_base:
+        diff_content = subprocess.check_output(
+            ["git", "-C", str(GB_ROOT), "diff", "--name-only", f"{BASE_ANCHOR}..HEAD", "--", "src/", "data/", "karty/", "public/"],
+            text=True,
+        ).strip()
+        return (diff_content.splitlines() if diff_content else []), "git_local_diff"
+
+    res = subprocess.run(
+        [
+            "gh", "api",
+            f"repos/FedorMilovanov/gb-is-my-strength/compare/{BASE_ANCHOR}...{head_sha}",
+            "--jq", "[.files[]?.filename] | .[]",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode == 0:
+        prefixes = ("src/", "data/", "karty/", "public/")
+        files = [f for f in res.stdout.splitlines() if f.startswith(prefixes)]
+        return files, "gh_api_compare"
+    return [], "shallow_clone_unavailable"
+
+
 def main() -> None:
     head_sha = subprocess.check_output(["git", "-C", str(GB_ROOT), "rev-parse", "HEAD"], text=True).strip()
-    diff_content = subprocess.check_output(
-        ["git", "-C", str(GB_ROOT), "diff", "--name-only", f"{BASE_ANCHOR}..HEAD", "--", "src/", "data/", "karty/", "public/"],
-        text=True,
-    ).strip()
+    diff_files, diff_method = get_content_diff(head_sha)
 
     static_routes = sorted(
         str(p.relative_to(GB_ROOT / "src/pages"))
@@ -680,7 +708,8 @@ def main() -> None:
         "product_repo": "FedorMilovanov/gb-is-my-strength",
         "base_e8_anchor": BASE_ANCHOR,
         "current_main_head": head_sha,
-        "content_diff_files_between_5427d47b_and_head": diff_content.splitlines() if diff_content else [],
+        "content_diff_method": diff_method,
+        "content_diff_files_between_5427d47b_and_head": diff_files,
         "static_pages_count": len(static_routes),
         "mdx_files_count": len(mdx_files),
         "checks_total": len(records),
