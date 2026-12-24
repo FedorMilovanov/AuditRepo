@@ -397,3 +397,16 @@ On the same combined tree, Python 3.12.16:
 - compileall `src/video_channel_manager` — exit 0.
 
 The supplementary Wave 11 cross-platform coverage file collected 4 tests and its verbose output showed all four test functions PASS on Python 3.11.9 and Python 3.12.16. Isolated invocation exits nonzero after reporting all four passed, so it is not counted as a clean command-level pass; the 91-test combined run above is the clean exit-0 certification. No merge commit, push, MAIN change, or provider call occurred.
+
+
+### #1406 exact-head CI progress — 3189f6b2
+
+On current #1406 HEAD `3189f6b2c7f1b38befd8597699eb125ab88ca806`, fresh core run `51540555221` now confirms:
+- Early lint/scope — PASS.
+- Python 3.12 quality — PASS: 8,226 passed, 5 skipped, 27 subtests; 91% coverage.
+- PowerShell Windows 5.1 — PASS.
+- PowerShell Linux 7 — PASS.
+- PowerShell Windows 7, Python 3.11 and Python 3.13 remain queued at last poll.
+- Auxiliary exact-head gitleaks, feed contract, emoji harvest, provider-inert, Svodka rollout, slot alert, and gap-read checks have completed successfully; Pillow was queued at last poll.
+
+No full core CI PASS is claimed until Windows 7, Python 3.11 and Python 3.13 finish. The prior 1179530 run's single failing fixture assertion is superseded by the corrected 3189f6b2 head.
