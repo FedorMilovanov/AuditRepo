@@ -484,3 +484,10 @@ No Telegram API calls, sends, replays, protected-state writes or retry activatio
 - Two focused regressions passed on Windows 11 / Python 3.11.9: the pre-existing POSIX PID-probe test now explicitly uses a proxy OS object and restores the native OS module before filesystem operations; the stable-lock precheck-release race test also passed (**2 passed**).
 - Seven-file targeted YouTube suite exited **0**; Ruff check, Ruff format check and `git diff --check` exited **0**. No exact test count was captured for the seven-file suite.
 - Exact-head GitHub Actions for `8e05065` had only started/queued the four top-level PR checks at the last read. Full Python matrix and platform CI are still pending; no merge or certification claim.
+
+
+### 15.14 Process-crash no-replay regression — 24 Dec
+
+- Extended Draft Product PR #1406 with a subprocess-level test for the generic Telegram writer. The child process uses the exact repository `src` via `PYTHONPATH`, crosses the fake provider boundary, and exits abruptly. A fresh clone of the local bare protected-state remote must see the exact claim and lease; a second attempt must be rejected before the sender is called.
+- The first local test attempt exposed a fixture issue (`_child_env` was not defined), not a product failure. The test now builds its child environment directly from the test checkout's `src` path. Latest PR #1406 head is `8cc976381612c6e7c842d03242522ee4655e6278`; local rerun did not return a final result from the Remote Desktop bridge, and exact-head GitHub checks remain queued. Do not claim this new process-crash test passed yet.
+- PR #1406 remains test-only: no retry executor, no provider mutation, no ledger or schedule changes. The owner decision in #1308 remains unchanged.
