@@ -80,8 +80,8 @@ No token values were printed or copied. This is a mocked synthetic E2E; it does 
 
 ## Safety
 
-All tests use synthetic credentials and temporary directories. No live token, OAuth refresh endpoint, Google/Yandex provider API, scheduled task, report, or production source was modified. The staging tree is not a production deployment. No PR merge is authorized by these results.
+All tests use synthetic credentials and temporary directories. No live token, OAuth refresh endpoint, Google/Yandex provider API, scheduled task, report, or production source was modified during this research validation. The staging tree is not a production deployment. On 2026-12-25 the owner separately approved merging PR #807 and a controlled production rollout; this approval does not convert synthetic tests into proof of live provider connectivity and does not authorize credential rotation, scope changes, or an unbounded production collection.
 
 ## Decision
 
-Reject the earlier parent-lock-marker design. Retain the dedicated `auth.lock` design as the candidate architecture, subject to the clean expired-token Daily E2E rerun, final code review, CI, and explicit owner approval before any production change.
+Reject the earlier parent-lock-marker design. Retain the dedicated `auth.lock` design as the accepted candidate architecture. The clean expired-token Daily E2E rerun, final code review, and regression suite are complete. PR #807 has separate owner approval for documentation merge. Production rollout remains a distinct controlled operation: create a verified backup, confirm no active collector or scheduler process, apply only reviewed auth/token-store changes, run local tests, and preserve a tested rollback path. Live provider connectivity and production OAuth behavior remain unverified until a bounded read-only production check succeeds.
