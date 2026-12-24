@@ -7,3 +7,10 @@ Start with [REPORT.md](REPORT.md), then [API catalog](API_SURFACE_CATALOG.md) an
 ## Identity
 - Agent: GLOBAL GOOGLE + YANDEX API MAX
 - Source commit: 639a37b07a1d1deeb00bb26d788c8bc4d7793936 (prior evidence checkpoint)
+
+
+## Latest checkpoint — 2026-12-24
+- Current validated PR #807 head at checkpoint: `34727cf4f155cb22c2d3a7f2d58f1a6431e714fc`.
+- Workflow Preflight and Validate both SUCCESS.
+- PR remains Draft/open/mergeable/unmerged; no Product changes.
+- See REPORT.md for superseding Yandex reader correction, local Sites Analytics evidence, and unresolved Desktop Commander call IDs.
