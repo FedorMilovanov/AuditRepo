@@ -225,3 +225,10 @@ Workstation verification remains pending; no platform-property inventory was ret
 - Validate: compilation, structure, artifact admission, immutable workflow pins, repository rules, validator/scaffold/ref-retirement regression checks, matrix/evidence owners, clean tracked tree all passed; non-applicable retirement diagnostics skipped.
 - Preflight: Git history secret scan, workflow syntax/shape/action pins and clean tracked tree passed.
 - PR #807 remains Draft/open/mergeable and unmerged. No source or credential changes outside AuditRepo research documents.
+
+
+## Focused source classification — 2026-12-24 16:10 MSK
+- Cake and Poet use consent-gated browser-side GA4 + Metrika tags; School injects public measurement IDs into its consent loader. These are not provider reporting API clients.
+- GB's Yandex Webmaster SEO file is an operational checklist; the Metrika fixture helper intercepts browser tag/pixel requests for tests and explicitly avoids contacting a real provider. Neither proves a direct Yandex Webmaster REST or Metrica Reporting API client.
+- VCM's Google OAuth implementation is a desktop PKCE flow for YouTube (`youtube.readonly` by default), with refresh/revoke and local storage. It is not a Search Console/GA4 credential. VCM docs warn External Testing OAuth apps may issue refresh tokens with limited lifetime.
+- Therefore the known existing direct GSC + GA4 read/refresh route is the separately documented SitesAnalytics-Daily/GEO workstation pipeline, not the public-site tag loaders or VCM's YouTube OAuth. This distinction is recorded in the catalog and inventory.
