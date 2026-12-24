@@ -31,3 +31,8 @@ The controlling record date is 2026-12-10, while GitHub API timestamps in the re
 ## Limits
 
 No Firefox/WebKit local run, physical-device capture, public/live capture, or exact-8c local rebuild is included. The higher-priority `#2583` / `1afaf459` mobile screenshot and requested `#19071`/`#19062` captures were unavailable for paired comparison. Local screenshots are not substitutes for those owner references. No combined acceptance, visual approval, merge, or release is claimed.
+
+
+## 2026-12-24 follow-up
+
+The earlier note above that the full-site menu check remained failed is a historical snapshot. On the same Product #2583 head `8c68656e4efcbb16e6cd952d4260f930e7a84f3d`, the previously failed job was rerun and passed (attempt 2); the refreshed exact-head rollup is 21 success / 2 skipped / 0 failure. The first-attempt cause remains unknown. Product #2583 is still open/Draft and stacked on #2525; no explicit owner visual acceptance was found. The 28×44 px speed target remains an owner/design decision, and the local build/browser evidence in this package remains pinned to b9. See the dated follow-up at the end of `../../2026-12-10-reader-w57-candidate-audit.md` for exact refs and boundaries.
