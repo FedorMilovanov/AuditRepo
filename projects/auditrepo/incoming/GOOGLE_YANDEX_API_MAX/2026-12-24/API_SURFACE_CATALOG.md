@@ -138,3 +138,47 @@ This section records connector account metadata only. Connectors are intermediar
 
 - Supermetrics GAWA account discovery returned exactly two properties: Milovi Cake and The Legendary Poet. These names match the two connected GA4 properties returned by Windsor.ai. No additional GA4 property was surfaced by these two connector accounts.
 - Account identifiers and login emails were not written to the public registry. This corroborates connector-level property coverage only; it does not replace the direct Sites Analytics OAuth reader or certify every metric/query permission.
+
+
+## Provider access, quota and practical-use checkpoints — 2026-12-24
+
+### Google Ads API
+
+- Current access is assigned to the Google Cloud project; Google Ads developer tokens were sunset 2026-09-09. New projects start with Test access (test accounts only, 15,000 operations/day), may apply for Explorer (production access, 2,880 production operations/day; 15,000 test), Basic (15,000/day test and production), and Standard (unlimited daily operations, still subject to hourly/service system limits).
+- Standard access also requires a permissible-use classification (e.g. reporting-only vs ad management vs keyword research). Do not assume a generic OAuth scope alone grants campaign mutation capability.
+- Current org evidence: no repository-owned Ads API client found; Windsor Google Ads connector has no connected accounts; Supermetrics AW is NOT_AUTHENTICATED. No Ads access level or OAuth grant was tested.
+- Source: https://developers.google.com/google-ads/api/docs/api-policy/access-levels .
+
+### Google Merchant API
+
+- Quotas are method/quota-group based with daily and rolling per-minute limits, surfaced through `quotas.list`; limits vary by method group and account. A list call counts once regardless of returned rows; each HTTP batch member counts separately. Default product and sub-account updates are limited to twice per day. Daily quotas reset at 12:00 UTC.
+- Content API for Shopping is sunset 2026-08-18; use Merchant API for new integrations. No repository-owned Merchant API client found; Windsor connector has zero connected accounts and Supermetrics GMC is NOT_AUTHENTICATED.
+- Source: https://developers.google.com/merchant/api/guides/quotas-limits/quotas ; https://developers.google.com/merchant/api/overview .
+
+### Google Business Profile APIs
+
+- Access requires an organization account, a verified and active Business Profile managed for at least 60 days, a website representing that business on the profile, and approval through Google's API access form. In Cloud Console, 0 QPM means not approved; 300 QPM means approved. Business Information API default is 300 QPM, with method-specific daily limits (e.g. create/search 300 QPD; update location 10,000 QPD).
+- OAuth scope: `https://www.googleapis.com/auth/business.manage`; this scope can modify location data, posts and reviews, so do not request it unless a concrete write-capable product feature is authorized.
+- No repository-owned GBP client found; Windsor Google My Business connector has no connected accounts and Supermetrics GMB is NOT_AUTHENTICATED.
+- Sources: https://developers.google.com/my-business/content/prereqs ; https://developers.google.com/my-business/content/limits ; https://developers.google.com/my-business/content/implement-oauth .
+
+### Yandex Direct API
+
+- Requires Yandex OAuth app registration, the `direct:api` access grant, a separately submitted and approved Direct API access request, user consent, and a per-user OAuth token. `passport:business` is additionally needed for organization usernames. Tokens authorize management of real advertising data, so treat them as high-impact credentials.
+- Maximum five simultaneous requests per advertiser. Daily API units are dynamic per advertiser/agency and campaign activity; each response exposes `Units` (spent/remaining/daily limit). Do not assume a fixed universal daily request quota.
+- No direct repository client confirmed; Supermetrics YAD is NOT_AUTHENTICATED and no Windsor Yandex Direct connection surfaced. Do not connect or write without owner approval and explicit use case.
+- Sources: https://yandex.com/dev/direct/doc/en/concepts/access ; https://yandex.com/dev/direct/doc/en/concepts/auth-token ; https://yandex.com/dev/direct/doc/en/concepts/units .
+
+### Yandex Webmaster API
+
+- OAuth guide lists `webmaster:hostinfo` and `webmaster:verify` for the sample application. The local collector only uses GET endpoints; confirm whether both scopes are provider-required for the specific read methods before assuming verification access is needed.
+- The API returns `429` for both daily quota exhaustion and too-many-requests conditions. A per-site reindex quota is available via `/recrawl/quota`; no single universal per-user request quota was found in the reviewed docs. The current user's site-list cap is documented as 1,703 hosts.
+- The existing local collector's 2026-12-24 accepted run and GEO refresh provide live read evidence; no reindex/write endpoint was called.
+- Sources: https://yandex.com/dev/webmaster/doc/en/tasks/how-to-get-oauth ; https://yandex.com/dev/webmaster/doc/en/reference/errors ; https://yandex.com/dev/webmaster/doc/en/reference/host-recrawl-quota-get .
+
+### Yandex Metrica API
+
+- Read-only scope: `metrika:read`; write scope `metrika:write` enables counter changes and data uploads and is not needed by the current reader.
+- Quotas documented: 30 requests/sec per source IP, 3 parallel requests per user, 5,000 requests/user/day, 200 Reports API requests per user per rolling 5 minutes, and separate Logs API limits (10 requests/sec). Daily quota resets at 00:00 GMT. Avoid bursty reports; existing client retry is bounded but does not implement a dedicated user-level rate scheduler.
+- Existing local reader's accepted daily run confirms the configured Reports API path; Supermetrics YAM is NOT_AUTHENTICATED and Windsor Yandex Metrica has zero connected accounts.
+- Sources: https://yandex.com/dev/metrika/en/intro/authorization ; https://yandex.com/dev/metrika/en/intro/quotas .
