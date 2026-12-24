@@ -252,3 +252,11 @@ The correct status is **both direct Yandex API clients confirmed; historical liv
 
 ## Yandex Webmaster permission/approval nuance
 The existing reader uses GET-only user/host/search-query endpoints. The generic Yandex guide lists `webmaster:hostinfo` and `webmaster:verify`, but do not assume both are required for this read-only reader; inspect the current authorized app's scopes and confirm exact endpoint permission before any consent change. The Yandex Webmaster portal requires terms acceptance, app registration and request confirmation/unique ID. Its dedicated guide's six-month token statement is not a universal Yandex OAuth lifetime: the general OAuth docs say token lifetime depends on requested permissions. No new app or scope requested.
+
+
+## Latest PR validation checkpoint — 2026-12-24
+- Exact current branch/PR HEAD at this checkpoint: `34727cf4f155cb22c2d3a7f2d58f1a6431e714fc`.
+- AuditRepo Workflow Preflight run `51591486078`: SUCCESS.
+- AuditRepo Validate run `51591486232`: SUCCESS.
+- PR #807 remains Draft/open/mergeable/unmerged. Eight research-only files; no Product repository changes or credential modifications.
+- The unresolved old Desktop Commander `write_file` call `e20d7aa4-4480-49ab-a57f-220f4c380b9d` still reports `executing` despite no active local sessions. Do not retry or create another write operation until its actual effect is established. Earlier platform-property inventory call `b9503f43-76ac-4147-94ce-5d351623226f` returned NOT_FOUND/result-retention expiry; it did not provide a result and is not safe to repeat automatically. The workstation's active-session list was empty at the latest check.
