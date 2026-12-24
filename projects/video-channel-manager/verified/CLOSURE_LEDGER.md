@@ -481,3 +481,6 @@ Re-read MAIN `acf85313` implementation in `telegram_multichannel_state.py` and `
 - `plan_recorded_retry()` returns `WAIT`, `RECONCILE_REQUIRED` or `REVIEW_DUE` as a pure decision. The decision object is not consumed by a writer and never authorizes reuse of an old intent.
 - `plan_retry()` still refuses `confirmed_absent` without valid Retry-After evidence; bare 429 classification as retryable does not itself authorize a retry. The minimum delay is used for `not_dispatched` connection failures only.
 This boundary is fail-closed and should remain until an explicitly authorized, separately reviewed retry writer/schema migration exists. No code change made.
+
+
+Public readback follow-up: a read-only Windows GET to `https://t.me/s/lordchrist/1670` returned HTTP 200 and the page contained exact `data-post="lordchrist/1670"`, a canonical link to `https://t.me/lordchrist/1670`, and timestamp `2026-12-24T07:22:28+00:00`, matching the provider receipt and durable outcome. The response's Russian body rendered as question marks in the PowerShell console encoding, so exact body-text equality against the dispatch payload is not claimed. Public identity/time readback is confirmed; presentation-text comparison remains open.
