@@ -610,3 +610,47 @@ For exact head `72ac0d8f58da4c6f18f284b26941b3c19d82e96b`, fresh workflows were 
 - Svodka rollout candidate `51476422496`
 
 All eight were queued at last read. Prior #1406 auxiliary workflow successes on `2736d36e` do not certify the new commit. No exact-head local or hosted result is claimed yet.
+
+
+### 15.21 Wave 3 — exact CI blocker identified and corrected in Telegram crash test — 24 Dec 01:10 UTC
+
+#### #1406 failure evidence
+
+The exact #1406 head 72ac0d8f58da4c6f18f284b26941b3c19d82e96b core CI run 51476422462, job 159078106709, failed at **Early lint and scope**. The precise Ruff diagnostic was:
+
+```
+tests/test_telegram_multichannel_cli.py:1249:5: F821 Undefined name _state_git
+Found 1 error.
+```
+
+The subprocess crash test locally imports _send_persisted_once and imports the CLI module as cli, but the fresh-clone recovery line called _state_git(...) as an unbound name. This is a test-only name-resolution defect, not a production dispatch defect. The failed early gate cancelled downstream Python and PowerShell matrix jobs.
+
+#### Correction and current state
+
+Changed only that call to cli._state_git(tmp_path, "clone", ...), using the module alias already imported by the test. Published new exact #1406 HEAD 11799a0df663db77da412d6ad45140ec137ef02f. No production code was changed.
+
+Fresh exact-head workflows:
+- CI 51479870032 — pending.
+- Secret scanning 51479870019 — pending.
+- Feed contract 51479869984 — pending.
+- Pillow 51479869995 — queued.
+- Custom emoji harvest 51479870024 — queued.
+- Provider-inert quality 51479870022 — queued.
+- Slot alert acceptance 51479869992 — queued.
+- Svodka rollout candidate 51479870054 — queued.
+
+No exact-head test or CI PASS is claimed yet. Prior #1406 auxiliary workflow successes apply to 2736d36e and 72ac0d8f only, not the corrected 11799a0d.
+
+#### #1405 current certification
+
+On exact #1405 HEAD 32400a36529e391a57cb3e922e9289fcb65f8e88, hosted checks now confirmed:
+- Early lint/scope PASS.
+- PowerShell Windows 5.1 PASS.
+- PowerShell Windows 7 PASS.
+- PowerShell Linux 7 PASS.
+- Python 3.12 quality PASS: **8,241 passed, 5 skipped, 27 subtests passed**, coverage total 91%.
+- Gitleaks PASS.
+- Permanent feed contract PASS.
+- Pillow runtime compatibility PASS.
+
+Python 3.11 and 3.13 quality jobs remain queued at last poll. #1405 is not fully certified until those finish. No merge or MAIN change occurred.
