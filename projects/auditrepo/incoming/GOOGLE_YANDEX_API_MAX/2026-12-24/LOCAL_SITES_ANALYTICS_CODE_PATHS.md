@@ -64,15 +64,39 @@ The script loads a shared `api` function from the existing `authorize_and_probe.
 
 **Classification:** direct official YouTube Data and YouTube Analytics clients confirmed from source. Historical reader PASS is recorded in AuditRepo; current scopes and live auth were not checked.
 
-## 3. Shared OAuth helper and credentials boundary
+## 3. Yandex API reader source confirmed
 
-The Google reader imports the `api` function from `authorize_and_probe.py`. That helper is the next source file to inspect for:
-- exact scopes and token refresh behavior;
-- HTTP timeout/retry/error handling;
-- whether API errors are redacted before console output;
-- whether tokens are read from the canonical local token store.
+Source read: `%LOCALAPPDATA%\\SitesAnalytics\\collect_yandex_report.py` (64 lines). This reader uses the same bounded `api_retry.read_json` helper as the Google path.
 
-The helper read was not completed in this pass because the remote read operation remained pending/failed to store its result. Do not infer scopes from the endpoints alone. The local token filename and backup presence were visible in the directory listing, but no token or OAuth client JSON content was read, copied, printed or uploaded.
+### Yandex Webmaster API
+- Base: `https://api.webmaster.yandex.net/v4/user`.
+- It first GETs the current user resource, then `/hosts`, and resolves four configured site aliases (Cake, School, Poet, GB) by host URL.
+- It calls `/hosts/{host_id}/search-queries/all/history` for current and previous 30-day windows, requesting `TOTAL_SHOWS` and `TOTAL_CLICKS` indicators.
+
+**Classification:** direct official REST client confirmed from source. Earlier Sites Analytics handoff records historical successful direct reads. Current live OAuth authorization was not tested.
+
+### Yandex Metrica Reports API
+- Endpoint: `https://api-metrika.yandex.net/stat/v1/data`.
+- It requests visits, users and pageviews with `accuracy=full` for six aliases: Cake, School, Poet, GB, GB legacy and Maps.
+- Current and previous 30-day windows are bounded; successful results retain totals and sampled flag.
+
+**Classification:** direct official Reports API client confirmed from source. AuditRepo records historical HTTP 200 and unsampled results for the Maps counter; do not infer every configured counter is currently accessible.
+
+### Cross-repository credential coupling — MP3Bot `.env`
+The source reads only the environment setting named `Yandex_APP_METRIC` from the MP3Bot project's local `.env` file and reuses that token for both Webmaster and Metrica requests. No `.env` content or token value was opened. This is a real configuration dependency between Sites Analytics and the MP3Bot working directory, not evidence that Gemini is part of this API mission.
+
+**Risk / owner decision:** do not move, duplicate or rotate this token as part of this research. Confirm with the owner whether the shared location is intentional, which OAuth application/scopes it represents, and which service owns rotation. The current reader's single token must be valid for both API families; source alone does not prove its effective scopes. If the owner later chooses to decouple it, do so through a reviewed change with an explicit migration and rollback plan.
+
+## 4. Shared Google OAuth helper and credentials boundary
+
+The Google reader imports the `api` function from `authorize_and_probe.py`. The first 55 lines were inspected and establish the declared Google scopes and token-refresh path:
+- Scopes: `webmasters.readonly`, `analytics.readonly`, `youtube.readonly`, `yt-analytics.readonly`.
+- Reads the existing `google-token.json` through Google Auth `Credentials.from_authorized_user_file` and calls the existing `auth_health.ensure_ready` helper for refresh/health handling.
+- Uses `AuthorizedSession` and delegates HTTP behavior to `api_retry.read_json`.
+- If token is missing and invoked as a script, it searches Downloads for a desktop OAuth client whose project ID is `sites-analytics-517200`, then starts an installed-app PKCE flow and requires a refresh token.
+- The client ID, token values and credential file contents were not accessed or copied. The project ID and scope names are source metadata, not proof of current token validity.
+
+The source read confirmed declared scopes and token-refresh handling, but no API request was executed and no current token was loaded. The local token filename and backup presence were visible in the directory listing, but no token or OAuth client JSON content was read, copied, printed or uploaded.
 
 ## 4. Safe operating policy retained
 
@@ -91,11 +115,12 @@ The helper read was not completed in this pass because the remote read operation
 | GA4 Admin API | Confirmed for dataStreams | accountSummaries inventory documented | Not revalidated |
 | YouTube Data API | Confirmed | Reader PASS documented | Not revalidated |
 | YouTube Analytics API | Confirmed | Reader PASS documented | Not revalidated |
-| Yandex Webmaster / Metrica | Local files present; reader source not yet inspected in this pass | Direct official APIs historically verified in earlier handoff; Metrica counter 92195831 HTTP 200 in later report | Not revalidated |
+| Yandex Webmaster | Direct REST reader confirmed; uses Yandex_APP_METRIC from MP3Bot .env; scopes/current auth not revalidated | Direct official API historically verified in earlier handoff | Not revalidated; owner to confirm shared credential ownership/scopes |
+| Yandex Metrica | Direct Reports API reader confirmed; six site/counter aliases; same shared token setting | Maps counter 92195831 HTTP 200, unsampled | Not revalidated; do not assume all counters accessible |
 
 ## 6. Next narrow verification
 
-1. Read only the first 100 lines of `authorize_and_probe.py` and the complete `collect_yandex_report.py`; no command execution.
-2. Inspect `auth_health.py` source without opening token contents.
+1. Inspect `api_retry.py` and `auth_health.py` source for bounded retry behavior, response redaction and refresh health; do not open token contents.
+2. Confirm with the owner whether Sites Analytics is intentionally dependent on the Yandex token stored in MP3Bot's local `.env`, and confirm the registered OAuth app's scopes.
 3. Compare code's declared scopes and error handling with the provider's current official documentation.
 4. Only after owner approval and a low-load window, use the existing report health checks or one bounded read-only request. Do not create a replacement collector.
