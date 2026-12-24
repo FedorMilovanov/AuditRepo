@@ -562,7 +562,7 @@ A subsequent serialized local run on exact `f0c48d5e` produced:
 - Combined compileall: PASS; Ruff lint on seven affected files: PASS.
 - Ruff format remained FAIL only for the duplicate-key test expression.
 
-I applied the precise formatting-only correction and published latest #1405 commit `32400a36529e391a57cb3e922e9289fcb65f8e88`. This is a one-file test formatting change only. The 257/91 tests and lint/compile results above are evidence for `f0c48d5e`, not for `32400a36`. Exact-head Ruff format, local post-format test confirmation and hosted CI are still open. At the last read no workflows were attached to `32400a36`; the previous four exact-head workflows remained queued/pending on `f0c48d5e`.
+I applied the precise formatting-only correction and published latest #1405 commit `32400a36529e391a57cb3e922e9289fcb65f8e88`. This is a one-file test formatting change only. The 257/91 tests and lint/compile results above are evidence for `f0c48d5e`, not for `32400a36`. Exact-head Ruff format, local post-format test confirmation and hosted CI are still open. Fresh exact-head workflows for `32400a36` were subsequently created: CI `51475958439`, gitleaks `51475958604`, feed contract `51475958521`, Pillow `51475958559`; all remained queued at last read. Earlier runs on `f0c48d5e` are superseded and do not certify `32400a36`.
 
 No changes were made to dirty historical combined worktrees. No provider, production, schedule, MAIN, merge, or secret mutation occurred.
 
