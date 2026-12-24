@@ -42,10 +42,10 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - No collector, API probe, credential refresh, browser or bulk process scan was run in this wave.
 
 ### Next
-1. Recover the pending read-only health-check results without duplicating their calls.
-2. If the workstation remains overloaded, rely on the already successful scheduled run and wait for an idle window; do not start a second collector.
-3. Inspect the remaining repository candidates for direct Yandex Direct/Business/Maps and Google Ads/Merchant/Business Profile clients; distinguish browser tags and connector actions from direct REST clients.
-4. Confirm the shared Yandex token's app ownership/scopes with the owner before changing its location or permissions.
+1. Recover the bounded read-only Search Console `sites.list` platform-property discovery currently pending; do not duplicate its call.
+2. Confirm the shared Yandex OAuth application's owner and actual scopes (`webmaster:hostinfo` / possible `webmaster:verify`, `metrika:read`) before changing token location or permissions.
+3. Resolve the stuck Desktop Commander `edit_block` operation before considering a tested GEO wait/recheck fix; current source and scheduler remain unchanged and today's missed refresh is already recovered.
+4. Recheck latest AuditRepo PR #807 CI and current main divergence; keep the PR Draft until both checks pass and branch safety is reconfirmed.
 
 
 ## Scheduled GEO race — confirmed Windows evidence
@@ -107,7 +107,7 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 
 ## AuditRepo branch synchronization checkpoint
 - Current main: `7b6cf6accf781efd8790ed825a12139ab4c0c396`.
-- Research branch: `216dc429aa757d088f3ac0597b959d5138b21693` at the time of the latest scope-boundary update; compare previously reported 44 commits ahead / 27 behind because other agents continued advancing main. Recheck before any branch synchronization.
+- Research branch has advanced beyond the last recorded comparison due to additional evidence updates. The previous comparison reported 44 commits ahead / 27 behind; re-fetch current branch/main HEAD and re-run path-overlap comparison before any branch synchronization.
 - The 27 commits on main since original base `b0dd558f028959e3bb4bef0f5760000b1b1f2b05` touch only GB R27/R29/R30 intake evidence and GB verified ledgers; none overlap the eight GLOBAL API MAX intake files.
 - No automatic merge/update was performed while other agents are active. Recheck current HEAD and CI before any branch synchronization. The PR remains Draft.
 
