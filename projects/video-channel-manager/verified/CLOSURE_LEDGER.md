@@ -293,3 +293,13 @@ The same review produced new positive evidence on exact `f0c48d5e`:
 - Ruff format: failed only at the duplicate-key test expression.
 
 I applied the formatting-only correction and published #1405 commit `32400a36529e391a57cb3e922e9289fcb65f8e88`. This is the latest exact PR HEAD. The 257/91 test results and lint/compile results belong to the previous `f0c48d5e` SHA, not the formatting-only `32400a36` SHA. Exact-head Ruff format/CI and post-format test rerun remain required. No workflow runs were attached to `32400a36` at last read; the prior four workflows remain queued/pending on `f0c48d5e` and do not certify the new head.
+
+
+### Follow-up — mutation transport timeout classification test
+
+PR #1406 advanced to exact HEAD `72ac0d8f58da4c6f18f284b26941b3c19d82e96b` with an additional offline fake-transport regression:
+- `ConnectTimeout` and `PoolTimeout` must classify as `not_dispatched` with retryable evidence.
+- `WriteTimeout` and `RemoteProtocolError` must classify as `may_exist`, non-retryable.
+- Each simulated failure must result in exactly one request attempt; ambiguous effects retain no retry delay.
+
+This supplements existing read-timeout and HTTP 503/5xx coverage, plus the two mutation-429 ambiguous-delay regressions. It is test-only; no actual Telegram call was made. No exact-head local or hosted result is available yet for `72ac0d8f`. Earlier auxiliary workflow PASS results apply to the prior #1406 head `2736d36e`; core CI and gitleaks were still queued there.
