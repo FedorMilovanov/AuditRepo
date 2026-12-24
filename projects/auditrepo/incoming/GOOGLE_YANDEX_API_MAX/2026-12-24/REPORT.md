@@ -143,3 +143,11 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - `geo_refresh.py` and its pre-edit backup have identical SHA-256 `625CAEABEF70155695626C946EE640A44C4AF344A0C7BDA8308118B7EE7CF227`.
 - `test_geo_refresh.py` and its pre-edit backup have identical SHA-256 `E5F3C12E1E453B6C09CCFA1AA1EAF5F4451335D1B0E996F60D358A2FE229B3B4`.
 - This confirms byte-for-byte equality at the time of the check, stronger than prior timestamp/size evidence. The earlier remote call record is no longer retrievable; no original edit was retried. No scheduler or source changes were made in this check.
+
+
+## GEO race staged fix — 2026-12-24
+- Previous full-source read failed to store its result; alternative bounded PowerShell reads succeeded (PIDs 35572 and 27028).
+- Staged isolated copies in `%TEMP%/geo-fix-f20ea6d8e62c4f398223e72e24628863`. Added injectable sleep and 13 health checks with at most 12 five-second waits; cache-first behavior and fail-closed provider access retained.
+- Existing failure test uses mocked sleep; two new tests cover delayed readiness and bounded failure without provider calls. Windows unittest: 19/19 PASS in 0.045s (PID 25880).
+- Staged source SHA256 `68F92569D129508CAEC1576EA99266D4631D71AACB4961D0BFFCCCDA99BDFFC3`; staged test SHA256 `99B1A5E672928D1932F0D61C8DE6975C2BC890D7E724A051A0D45CC46B8B5E5F`.
+- Production source and scheduler not changed by staging. Before deployment verify original hashes, task inactivity and staged hashes; retain backups and run local regression and read-only health checks. No provider requests made by tests.
