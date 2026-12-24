@@ -1,0 +1,390 @@
+LEXICON HEADER: {"vp":{"width":1366,"height":768},"lex":{"x":1215.7421875,"y":283,"expanded":true,"tag":"SUMMARY","text":"02Лексикон3"}}
+BASELINE visible nodes: [
+ {
+  "tag": "SECTION",
+  "cls": "np-u-research-module",
+  "text": "01Писание—В этом разделе нет раз",
+  "y": 199,
+  "bottom": 249
+ },
+ {
+  "tag": "DETAILS",
+  "cls": "np-u-window np-u-window--",
+  "text": "01Писание—В этом разделе нет раз",
+  "y": 200,
+  "bottom": 248
+ },
+ {
+  "tag": "SUMMARY",
+  "cls": "",
+  "text": "01Писание—",
+  "y": 200,
+  "bottom": 248
+ },
+ {
+  "tag": "STRONG",
+  "cls": "",
+  "text": "Писание",
+  "y": 215.6,
+  "bottom": 232.4
+ },
+ {
+  "tag": "SPAN",
+  "cls": "np-u-window-chevron",
+  "text": "",
+  "y": 210,
+  "bottom": 238
+ },
+ {
+  "tag": "BUTTON",
+  "cls": "np-u-module-pin",
+  "text": "",
+  "y": 202,
+  "bottom": 246
+ },
+ {
+  "tag": "BUTTON",
+  "cls": "np-u-module-focus",
+  "text": "",
+  "y": 202,
+  "bottom": 246
+ },
+ {
+  "tag": "SECTION",
+  "cls": "np-u-research-module",
+  "text": "02Лексикон3Понятия текущего разд",
+  "y": 258,
+  "bottom": 784.5
+ },
+ {
+  "tag": "DETAILS",
+  "cls": "np-u-window np-u-window--",
+  "text": "02Лексикон3Понятия текущего разд",
+  "y": 259,
+  "bottom": 783.5
+ },
+ {
+  "tag": "SUMMARY",
+  "cls": "",
+  "text": "02Лексикон3",
+  "y": 259,
+  "bottom": 307
+ },
+ {
+  "tag": "STRONG",
+  "cls": "",
+  "text": "Лексикон",
+  "y": 274.1,
+  "bottom": 290.9
+ },
+ {
+  "tag": "SPAN",
+  "cls": "np-u-window-chevron",
+  "text": "",
+  "y": 269,
+  "bottom": 297
+ },
+ {
+  "tag": "DIV",
+  "cls": "np-u-window-body",
+  "text": "Понятия текущего разделаБогослов",
+  "y": 307,
+  "bottom": 783.5
+ },
+ {
+  "tag": "P",
+  "cls": "np-u-research-data-captio",
+  "text": "Понятия текущего раздела",
+  "y": 321,
+  "bottom": 335
+ }
+]
+AFTER OPEN covered: {
+ "open": true,
+ "studyRect": {
+  "y": 410.2,
+  "bottom": 750
+ },
+ "coveredCount": 15,
+ "covered": [
+  {
+   "tag": "SECTION",
+   "text": "02Лексикон3Понятия текущего разделаБ",
+   "y": 258,
+   "bottom": 784.5,
+   "hitCls": "H4"
+  },
+  {
+   "tag": "DETAILS",
+   "text": "02Лексикон3Понятия текущего разделаБ",
+   "y": 259,
+   "bottom": 783.5,
+   "hitCls": "H4"
+  },
+  {
+   "tag": "DIV",
+   "text": "Понятия текущего разделаБогословское",
+   "y": 307,
+   "bottom": 783.5,
+   "hitCls": "H4"
+  },
+  {
+   "tag": "DIV",
+   "text": "Партикулярные баптистыБаптистГебраис",
+   "y": 364.4,
+   "bottom": 456.4,
+   "hitCls": "gb-analytics-study__inner"
+  },
+  {
+   "tag": "SPAN",
+   "text": "1 / 3",
+   "y": 428.9,
+   "bottom": 439.9,
+   "hitCls": "gb-study-status"
+  },
+  {
+   "tag": "BUTTON",
+   "text": "‹",
+   "y": 412.4,
+   "bottom": 456.4,
+   "hitCls": "gb-study-status"
+  },
+  {
+   "tag": "BUTTON",
+   "text": "›",
+   "y": 412.4,
+   "bottom": 456.4,
+   "hitCls": "gb-study-status"
+  },
+  {
+   "tag": "DIV",
+   "text": "Баптистская традицияПартикулярные ба",
+   "y": 468.4,
+   "bottom": 767.5,
+   "hitCls": "DIV"
+  },
+  {
+   "tag": "DIV",
+   "text": "Баптистская традицияПартикулярные ба",
+   "y": 468.4,
+   "bottom": 764.5,
+   "hitCls": "H4"
+  },
+  {
+   "tag": "DIV",
+   "text": "Баптистская традиция",
+   "y": 468.4,
+   "bottom": 480.9,
+   "hitCls": "H4"
+  },
+  {
+   "tag": "H4",
+   "text": "Партикулярные баптисты",
+   "y": 486.9,
+   "bottom": 539.8,
+   "hitCls": "H4"
+  },
+  {
+   "tag": "P",
+   "text": "Историческая кальвинистская ветвь ан",
+   "y": 545.8,
+   "bottom": 668.6,
+   "hitCls": "H4"
+  }
+ ]
+}
+LEXICON HEADER: {"vp":{"width":1366,"height":600},"lex":{"x":1215.7421875,"y":283,"expanded":true,"tag":"SUMMARY","text":"02Лексикон3"}}
+BASELINE visible nodes: [
+ {
+  "tag": "SECTION",
+  "cls": "np-u-research-module",
+  "text": "01Писание—В этом разделе нет раз",
+  "y": 199,
+  "bottom": 249
+ },
+ {
+  "tag": "DETAILS",
+  "cls": "np-u-window np-u-window--",
+  "text": "01Писание—В этом разделе нет раз",
+  "y": 200,
+  "bottom": 248
+ },
+ {
+  "tag": "SUMMARY",
+  "cls": "",
+  "text": "01Писание—",
+  "y": 200,
+  "bottom": 248
+ },
+ {
+  "tag": "STRONG",
+  "cls": "",
+  "text": "Писание",
+  "y": 215.6,
+  "bottom": 232.4
+ },
+ {
+  "tag": "SPAN",
+  "cls": "np-u-window-chevron",
+  "text": "",
+  "y": 210,
+  "bottom": 238
+ },
+ {
+  "tag": "BUTTON",
+  "cls": "np-u-module-pin",
+  "text": "",
+  "y": 202,
+  "bottom": 246
+ },
+ {
+  "tag": "BUTTON",
+  "cls": "np-u-module-focus",
+  "text": "",
+  "y": 202,
+  "bottom": 246
+ },
+ {
+  "tag": "SECTION",
+  "cls": "np-u-research-module",
+  "text": "02Лексикон3Понятия текущего разд",
+  "y": 258,
+  "bottom": 784.5
+ },
+ {
+  "tag": "DETAILS",
+  "cls": "np-u-window np-u-window--",
+  "text": "02Лексикон3Понятия текущего разд",
+  "y": 259,
+  "bottom": 783.5
+ },
+ {
+  "tag": "SUMMARY",
+  "cls": "",
+  "text": "02Лексикон3",
+  "y": 259,
+  "bottom": 307
+ },
+ {
+  "tag": "STRONG",
+  "cls": "",
+  "text": "Лексикон",
+  "y": 274.1,
+  "bottom": 290.9
+ },
+ {
+  "tag": "SPAN",
+  "cls": "np-u-window-chevron",
+  "text": "",
+  "y": 269,
+  "bottom": 297
+ },
+ {
+  "tag": "DIV",
+  "cls": "np-u-window-body",
+  "text": "Понятия текущего разделаБогослов",
+  "y": 307,
+  "bottom": 783.5
+ },
+ {
+  "tag": "P",
+  "cls": "np-u-research-data-captio",
+  "text": "Понятия текущего раздела",
+  "y": 321,
+  "bottom": 335
+ }
+]
+AFTER OPEN covered: {
+ "open": true,
+ "studyRect": {
+  "y": 306,
+  "bottom": 582
+ },
+ "coveredCount": 13,
+ "covered": [
+  {
+   "tag": "SECTION",
+   "text": "02Лексикон3Понятия текущего разделаБ",
+   "y": 258,
+   "bottom": 784.5,
+   "hitCls": "DIV"
+  },
+  {
+   "tag": "DETAILS",
+   "text": "02Лексикон3Понятия текущего разделаБ",
+   "y": 259,
+   "bottom": 783.5,
+   "hitCls": "DIV"
+  },
+  {
+   "tag": "DIV",
+   "text": "Понятия текущего разделаБогословское",
+   "y": 307,
+   "bottom": 783.5,
+   "hitCls": "gb-analytics-study__title gbr-"
+  },
+  {
+   "tag": "P",
+   "text": "Понятия текущего раздела",
+   "y": 321,
+   "bottom": 335,
+   "hitCls": "gb-study-status"
+  },
+  {
+   "tag": "DIV",
+   "text": "Богословское понятиеПартикулярные ба",
+   "y": 343,
+   "bottom": 456.4,
+   "hitCls": "H4"
+  },
+  {
+   "tag": "LABEL",
+   "text": "Богословское понятие",
+   "y": 343,
+   "bottom": 358.4,
+   "hitCls": "H4"
+  },
+  {
+   "tag": "DIV",
+   "text": "Партикулярные баптистыБаптистГебраис",
+   "y": 364.4,
+   "bottom": 456.4,
+   "hitCls": "H4"
+  },
+  {
+   "tag": "SELECT",
+   "text": "Партикулярные баптистыБаптистГебраис",
+   "y": 364.4,
+   "bottom": 408.4,
+   "hitCls": "H4"
+  },
+  {
+   "tag": "SPAN",
+   "text": "1 / 3",
+   "y": 428.9,
+   "bottom": 439.9,
+   "hitCls": "H4"
+  },
+  {
+   "tag": "BUTTON",
+   "text": "‹",
+   "y": 412.4,
+   "bottom": 456.4,
+   "hitCls": "H4"
+  },
+  {
+   "tag": "BUTTON",
+   "text": "›",
+   "y": 412.4,
+   "bottom": 456.4,
+   "hitCls": "H4"
+  },
+  {
+   "tag": "DIV",
+   "text": "Баптистская традиция",
+   "y": 468.4,
+   "bottom": 480.9,
+   "hitCls": "H4"
+  }
+ ]
+}

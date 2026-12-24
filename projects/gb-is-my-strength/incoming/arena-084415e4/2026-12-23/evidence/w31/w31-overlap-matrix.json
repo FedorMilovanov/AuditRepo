@@ -1,0 +1,1346 @@
+{
+ "generatedAt": "2026-12-24T00:52:44.758Z",
+ "anchor": "Product head 8c68656e4 (PR #2583), served strangler build",
+ "legs": [
+  {
+   "engine": "chromium",
+   "viewport": {
+    "width": 1366,
+    "height": 768
+   },
+   "scenario": "expanded right column at short desktop height",
+   "closedState": {
+    "studyRect": {
+     "x": 1077.5,
+     "y": 702,
+     "right": 1354,
+     "bottom": 750,
+     "h": 48
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 768,
+     "h": 768,
+     "w": 300.5
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 702,
+     "bottom": 1276.1,
+     "clientH": 573,
+     "scrollH": 573,
+     "overflowY": "visible"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": false,
+    "viewport": {
+     "w": 1366,
+     "h": 768
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 276.5,
+       "y": 48
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 1020.5
+      },
+      "studyWinsHit": true,
+      "hitCls": "STRONG"
+     }
+    ]
+   },
+   "openState": {
+    "studyRect": {
+     "x": 1077.5,
+     "y": 410.2,
+     "right": 1354,
+     "bottom": 750,
+     "h": 339.8
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 768,
+     "h": 768,
+     "w": 300.5
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 410.2,
+     "bottom": 702,
+     "clientH": 291,
+     "scrollH": 576,
+     "overflowY": "auto"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": true,
+    "viewport": {
+     "w": 1366,
+     "h": 768
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 276.5,
+       "y": 339.8
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 1020.5
+      },
+      "studyWinsHit": true,
+      "hitCls": "H4"
+     }
+    ]
+   },
+   "controls": {
+    "open": true,
+    "total": 4,
+    "inView": 2,
+    "reachable": 1,
+    "list": [
+     {
+      "text": "Предсказал, что мальчик с",
+      "y": 629,
+      "inView": true,
+      "hitSelf": true,
+      "hitCls": "BUTTON"
+     },
+     {
+      "text": "Сказал, что ребёнок «Учён",
+      "y": 718.9,
+      "inView": true,
+      "hitSelf": false,
+      "hitCls": "np-u-right"
+     },
+     {
+      "text": "Пророчествовал, что Гилл ",
+      "y": 808.8,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Предрёк ему мученическую ",
+      "y": 898.6,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     }
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "viewport": {
+    "width": 1366,
+    "height": 600
+   },
+   "scenario": "expanded right column at short desktop height",
+   "closedState": {
+    "studyRect": {
+     "x": 1077.5,
+     "y": 534,
+     "right": 1354,
+     "bottom": 582,
+     "h": 48
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 600,
+     "h": 600,
+     "w": 300.5
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 534,
+     "bottom": 1108.1,
+     "clientH": 573,
+     "scrollH": 573,
+     "overflowY": "visible"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": false,
+    "viewport": {
+     "w": 1366,
+     "h": 600
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 276.5,
+       "y": 48
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 1020.5
+      },
+      "studyWinsHit": true,
+      "hitCls": "STRONG"
+     }
+    ]
+   },
+   "openState": {
+    "studyRect": {
+     "x": 1077.5,
+     "y": 306,
+     "right": 1354,
+     "bottom": 582,
+     "h": 276
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 600,
+     "h": 600,
+     "w": 300.5
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 306,
+     "bottom": 534,
+     "clientH": 227,
+     "scrollH": 576,
+     "overflowY": "auto"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": true,
+    "viewport": {
+     "w": 1366,
+     "h": 600
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 276.5,
+       "y": 276
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 1020.5
+      },
+      "studyWinsHit": true,
+      "hitCls": "H4"
+     }
+    ]
+   },
+   "controls": {
+    "open": true,
+    "total": 4,
+    "inView": 1,
+    "reachable": 0,
+    "list": [
+     {
+      "text": "Предсказал, что мальчик с",
+      "y": 524.8,
+      "inView": true,
+      "hitSelf": false,
+      "hitCls": "STRONG"
+     },
+     {
+      "text": "Сказал, что ребёнок «Учён",
+      "y": 614.7,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Пророчествовал, что Гилл ",
+      "y": 704.6,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Предрёк ему мученическую ",
+      "y": 794.5,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     }
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "viewport": {
+    "width": 1366,
+    "height": 500
+   },
+   "scenario": "expanded right column at short desktop height",
+   "closedState": {
+    "studyRect": {
+     "x": 1077.5,
+     "y": 434,
+     "right": 1354,
+     "bottom": 482,
+     "h": 48
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 500,
+     "h": 500,
+     "w": 300.5
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 434,
+     "bottom": 1008.1,
+     "clientH": 573,
+     "scrollH": 573,
+     "overflowY": "visible"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": false,
+    "viewport": {
+     "w": 1366,
+     "h": 500
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 276.5,
+       "y": 48
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 1020.5
+      },
+      "studyWinsHit": true,
+      "hitCls": "STRONG"
+     }
+    ]
+   },
+   "openState": {
+    "studyRect": {
+     "x": 1077.5,
+     "y": 244,
+     "right": 1354,
+     "bottom": 482,
+     "h": 238
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 500,
+     "h": 500,
+     "w": 300.5
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 244,
+     "bottom": 434,
+     "clientH": 189,
+     "scrollH": 576,
+     "overflowY": "auto"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": true,
+    "viewport": {
+     "w": 1366,
+     "h": 500
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 276.5,
+       "y": 238
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 1020.5
+      },
+      "studyWinsHit": true,
+      "hitCls": "H4"
+     }
+    ]
+   },
+   "controls": {
+    "open": true,
+    "total": 4,
+    "inView": 0,
+    "reachable": 0,
+    "list": [
+     {
+      "text": "Предсказал, что мальчик с",
+      "y": 462.8,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Сказал, что ребёнок «Учён",
+      "y": 552.7,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Пророчествовал, что Гилл ",
+      "y": 642.6,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Предрёк ему мученическую ",
+      "y": 732.5,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     }
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "viewport": {
+    "width": 1280,
+    "height": 600
+   },
+   "scenario": "expanded right column at short desktop height",
+   "closedState": {
+    "studyRect": {
+     "x": 1010.4,
+     "y": 534,
+     "right": 1268,
+     "bottom": 582,
+     "h": 48
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 600,
+     "h": 600,
+     "w": 281.6
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 534,
+     "bottom": 1128.4,
+     "clientH": 593,
+     "scrollH": 593,
+     "overflowY": "visible"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": false,
+    "viewport": {
+     "w": 1280,
+     "h": 600
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 257.6,
+       "y": 48
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 1020.5
+      },
+      "studyWinsHit": true,
+      "hitCls": "STRONG"
+     }
+    ]
+   },
+   "openState": {
+    "studyRect": {
+     "x": 1010.4,
+     "y": 306,
+     "right": 1268,
+     "bottom": 582,
+     "h": 276
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 600,
+     "h": 600,
+     "w": 281.6
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 306,
+     "bottom": 534,
+     "clientH": 227,
+     "scrollH": 620,
+     "overflowY": "auto"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": true,
+    "viewport": {
+     "w": 1280,
+     "h": 600
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 257.6,
+       "y": 276
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 1020.5
+      },
+      "studyWinsHit": true,
+      "hitCls": "H4"
+     }
+    ]
+   },
+   "controls": {
+    "open": true,
+    "total": 4,
+    "inView": 1,
+    "reachable": 0,
+    "list": [
+     {
+      "text": "Предсказал, что мальчик с",
+      "y": 548.8,
+      "inView": true,
+      "hitSelf": false,
+      "hitCls": "np-u-right"
+     },
+     {
+      "text": "Сказал, что ребёнок «Учён",
+      "y": 638.7,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Пророчествовал, что Гилл ",
+      "y": 728.6,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Предрёк ему мученическую ",
+      "y": 818.5,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     }
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "viewport": {
+    "width": 1121,
+    "height": 700
+   },
+   "scenario": "expanded right column at short desktop height",
+   "closedState": {
+    "studyRect": {
+     "x": 863,
+     "y": 623.6,
+     "right": 1109,
+     "bottom": 682,
+     "h": 58.4
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 700,
+     "h": 700,
+     "w": 270
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 623.6,
+     "bottom": 1262.3,
+     "clientH": 638,
+     "scrollH": 638,
+     "overflowY": "visible"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": false,
+    "viewport": {
+     "w": 1121,
+     "h": 700
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 246,
+       "y": 58.4
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 1020.5
+      },
+      "studyWinsHit": true,
+      "hitCls": "STRONG"
+     }
+    ]
+   },
+   "openState": {
+    "studyRect": {
+     "x": 863,
+     "y": 357.6,
+     "right": 1109,
+     "bottom": 682,
+     "h": 324.4
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 700,
+     "h": 700,
+     "w": 270
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 357.6,
+     "bottom": 623.6,
+     "clientH": 265,
+     "scrollH": 641,
+     "overflowY": "auto"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": true,
+    "viewport": {
+     "w": 1121,
+     "h": 700
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 246,
+       "y": 324.4
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 1020.5
+      },
+      "studyWinsHit": true,
+      "hitCls": "H4"
+     }
+    ]
+   },
+   "controls": {
+    "open": true,
+    "total": 4,
+    "inView": 1,
+    "reachable": 0,
+    "list": [
+     {
+      "text": "Предсказал, что мальчик с",
+      "y": 600.4,
+      "inView": true,
+      "hitSelf": false,
+      "hitCls": "STRONG"
+     },
+     {
+      "text": "Сказал, что ребёнок «Учён",
+      "y": 690.3,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Пророчествовал, что Гилл ",
+      "y": 780.2,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Предрёк ему мученическую ",
+      "y": 890.4,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     }
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "viewport": {
+    "width": 1366,
+    "height": 768
+   },
+   "scenario": "expanded right column at short desktop height",
+   "closedState": {
+    "studyRect": {
+     "x": 1077.5,
+     "y": 702,
+     "right": 1354,
+     "bottom": 750,
+     "h": 48
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 768,
+     "h": 768,
+     "w": 300.5
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 702,
+     "bottom": 1276.1,
+     "clientH": 573,
+     "scrollH": 573,
+     "overflowY": "visible"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": false,
+    "viewport": {
+     "w": 1366,
+     "h": 768
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 276.5,
+       "y": 48
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 994
+      },
+      "studyWinsHit": true,
+      "hitCls": "STRONG"
+     }
+    ]
+   },
+   "openState": {
+    "studyRect": {
+     "x": 1077.5,
+     "y": 410.2,
+     "right": 1354,
+     "bottom": 750,
+     "h": 339.8
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 768,
+     "h": 768,
+     "w": 300.5
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 410.2,
+     "bottom": 702,
+     "clientH": 291,
+     "scrollH": 576,
+     "overflowY": "auto"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": true,
+    "viewport": {
+     "w": 1366,
+     "h": 768
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 276.5,
+       "y": 339.8
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 994
+      },
+      "studyWinsHit": true,
+      "hitCls": "H4"
+     }
+    ]
+   },
+   "controls": {
+    "open": true,
+    "total": 4,
+    "inView": 2,
+    "reachable": 1,
+    "list": [
+     {
+      "text": "Предсказал, что мальчик с",
+      "y": 629,
+      "inView": true,
+      "hitSelf": true,
+      "hitCls": "BUTTON"
+     },
+     {
+      "text": "Сказал, что ребёнок «Учён",
+      "y": 718.9,
+      "inView": true,
+      "hitSelf": false,
+      "hitCls": "np-u-right"
+     },
+     {
+      "text": "Пророчествовал, что Гилл ",
+      "y": 808.8,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Предрёк ему мученическую ",
+      "y": 898.6,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     }
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "viewport": {
+    "width": 1366,
+    "height": 600
+   },
+   "scenario": "expanded right column at short desktop height",
+   "closedState": {
+    "studyRect": {
+     "x": 1077.5,
+     "y": 534,
+     "right": 1354,
+     "bottom": 582,
+     "h": 48
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 600,
+     "h": 600,
+     "w": 300.5
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 534,
+     "bottom": 1108.1,
+     "clientH": 573,
+     "scrollH": 573,
+     "overflowY": "visible"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": false,
+    "viewport": {
+     "w": 1366,
+     "h": 600
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 276.5,
+       "y": 48
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 994
+      },
+      "studyWinsHit": true,
+      "hitCls": "STRONG"
+     }
+    ]
+   },
+   "openState": {
+    "studyRect": {
+     "x": 1077.5,
+     "y": 306,
+     "right": 1354,
+     "bottom": 582,
+     "h": 276
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 600,
+     "h": 600,
+     "w": 300.5
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 306,
+     "bottom": 534,
+     "clientH": 227,
+     "scrollH": 576,
+     "overflowY": "auto"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": true,
+    "viewport": {
+     "w": 1366,
+     "h": 600
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 276.5,
+       "y": 276
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 994
+      },
+      "studyWinsHit": true,
+      "hitCls": "H4"
+     }
+    ]
+   },
+   "controls": {
+    "open": true,
+    "total": 4,
+    "inView": 1,
+    "reachable": 0,
+    "list": [
+     {
+      "text": "Предсказал, что мальчик с",
+      "y": 524.8,
+      "inView": true,
+      "hitSelf": false,
+      "hitCls": "STRONG"
+     },
+     {
+      "text": "Сказал, что ребёнок «Учён",
+      "y": 614.7,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Пророчествовал, что Гилл ",
+      "y": 704.6,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Предрёк ему мученическую ",
+      "y": 794.5,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     }
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "viewport": {
+    "width": 1366,
+    "height": 500
+   },
+   "scenario": "expanded right column at short desktop height",
+   "closedState": {
+    "studyRect": {
+     "x": 1077.5,
+     "y": 434,
+     "right": 1354,
+     "bottom": 482,
+     "h": 48
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 500,
+     "h": 500,
+     "w": 300.5
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 434,
+     "bottom": 1008.1,
+     "clientH": 573,
+     "scrollH": 573,
+     "overflowY": "visible"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": false,
+    "viewport": {
+     "w": 1366,
+     "h": 500
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 276.5,
+       "y": 48
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 994
+      },
+      "studyWinsHit": true,
+      "hitCls": "STRONG"
+     }
+    ]
+   },
+   "openState": {
+    "studyRect": {
+     "x": 1077.5,
+     "y": 244,
+     "right": 1354,
+     "bottom": 482,
+     "h": 238
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 500,
+     "h": 500,
+     "w": 300.5
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 244,
+     "bottom": 434,
+     "clientH": 189,
+     "scrollH": 576,
+     "overflowY": "auto"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": true,
+    "viewport": {
+     "w": 1366,
+     "h": 500
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 276.5,
+       "y": 238
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 994
+      },
+      "studyWinsHit": true,
+      "hitCls": "H4"
+     }
+    ]
+   },
+   "controls": {
+    "open": true,
+    "total": 4,
+    "inView": 0,
+    "reachable": 0,
+    "list": [
+     {
+      "text": "Предсказал, что мальчик с",
+      "y": 462.8,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Сказал, что ребёнок «Учён",
+      "y": 552.7,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Пророчествовал, что Гилл ",
+      "y": 642.6,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Предрёк ему мученическую ",
+      "y": 732.5,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     }
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "viewport": {
+    "width": 1280,
+    "height": 600
+   },
+   "scenario": "expanded right column at short desktop height",
+   "closedState": {
+    "studyRect": {
+     "x": 1010.4,
+     "y": 534,
+     "right": 1268,
+     "bottom": 582,
+     "h": 48
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 600,
+     "h": 600,
+     "w": 281.6
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 534,
+     "bottom": 1128.4,
+     "clientH": 593,
+     "scrollH": 593,
+     "overflowY": "visible"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": false,
+    "viewport": {
+     "w": 1280,
+     "h": 600
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 257.6,
+       "y": 48
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 1020.5
+      },
+      "studyWinsHit": true,
+      "hitCls": "STRONG"
+     }
+    ]
+   },
+   "openState": {
+    "studyRect": {
+     "x": 1010.4,
+     "y": 306,
+     "right": 1268,
+     "bottom": 582,
+     "h": 276
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 600,
+     "h": 600,
+     "w": 281.6
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 306,
+     "bottom": 534,
+     "clientH": 227,
+     "scrollH": 620,
+     "overflowY": "auto"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": true,
+    "viewport": {
+     "w": 1280,
+     "h": 600
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 257.6,
+       "y": 276
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 1020.5
+      },
+      "studyWinsHit": true,
+      "hitCls": "H4"
+     }
+    ]
+   },
+   "controls": {
+    "open": true,
+    "total": 4,
+    "inView": 1,
+    "reachable": 0,
+    "list": [
+     {
+      "text": "Предсказал, что мальчик с",
+      "y": 548.8,
+      "inView": true,
+      "hitSelf": false,
+      "hitCls": "np-u-right"
+     },
+     {
+      "text": "Сказал, что ребёнок «Учён",
+      "y": 638.7,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Пророчествовал, что Гилл ",
+      "y": 728.6,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Предрёк ему мученическую ",
+      "y": 818.5,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     }
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "viewport": {
+    "width": 1121,
+    "height": 700
+   },
+   "scenario": "expanded right column at short desktop height",
+   "closedState": {
+    "studyRect": {
+     "x": 863,
+     "y": 623.6,
+     "right": 1109,
+     "bottom": 682,
+     "h": 58.4
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 700,
+     "h": 700,
+     "w": 270
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 623.6,
+     "bottom": 1262.3,
+     "clientH": 638,
+     "scrollH": 638,
+     "overflowY": "visible"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": false,
+    "viewport": {
+     "w": 1121,
+     "h": 700
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 246,
+       "y": 58.4
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 1020.5
+      },
+      "studyWinsHit": true,
+      "hitCls": "STRONG"
+     }
+    ]
+   },
+   "openState": {
+    "studyRect": {
+     "x": 863,
+     "y": 357.6,
+     "right": 1109,
+     "bottom": 682,
+     "h": 324.4
+    },
+    "columnRect": {
+     "y": 0,
+     "bottom": 700,
+     "h": 700,
+     "w": 270
+    },
+    "hostInsideColumn": true,
+    "panel": {
+     "y": 357.6,
+     "bottom": 623.6,
+     "clientH": 265,
+     "scrollH": 641,
+     "overflowY": "auto"
+    },
+    "studyLimit": "min(38dvh,320px,calc(100dvh - 205px))",
+    "flexDirection": "column-reverse",
+    "open": true,
+    "viewport": {
+     "w": 1121,
+     "h": 700
+    },
+    "overlaps": [
+     {
+      "sel": "DIV#npUSectionHost.",
+      "overlapPx": {
+       "x": 246,
+       "y": 324.4
+      },
+      "blockRect": {
+       "y": 199,
+       "bottom": 1020.5
+      },
+      "studyWinsHit": true,
+      "hitCls": "H4"
+     }
+    ]
+   },
+   "controls": {
+    "open": true,
+    "total": 4,
+    "inView": 1,
+    "reachable": 0,
+    "list": [
+     {
+      "text": "Предсказал, что мальчик с",
+      "y": 600.4,
+      "inView": true,
+      "hitSelf": false,
+      "hitCls": "STRONG"
+     },
+     {
+      "text": "Сказал, что ребёнок «Учён",
+      "y": 690.3,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Пророчествовал, что Гилл ",
+      "y": 780.2,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     },
+     {
+      "text": "Предрёк ему мученическую ",
+      "y": 890.4,
+      "inView": false,
+      "hitSelf": false,
+      "hitCls": null
+     }
+    ]
+   }
+  }
+ ]
+}
