@@ -312,3 +312,16 @@ Independent Wave-30 correction is now incorporated from AuditRepo PR #806: `proj
 Recovery PR #2597 (`recovery/noah-anchor-preservation-w14-v2`) is an isolated Draft candidate. Product code changes reflow mandatory L0 anchors only and make `fitOverview()` fit the same projected positions; L1/L2 retain original Dagre positions. Exact candidate head: `47518655b92bcf3849e55cfca657a6754f514425`. Local Windows semantic regression on Node 22.23.4: PASS; real 154-person graph; five anchors preserved; negative co-located Noah/Adam fixture PASS; L1=101 and L2=154; source Dagre coordinates unchanged. Production-like build and Pagefind local build: PASS. A first exact-head CI run passed build, Pagefind and homepage contract but stopped in the newly added genealogy diagnostic due to a test-harness ReferenceError (`browserName` out of scope); corrected to use `screenshotPrefix` in the candidate head above.
 
 **Certification remains OPEN.** Exact-head Actions reruns 51474581366 (Runtime Interactive Audit), 51474581368 (Genealogy Publishable Projection), 51474581452 (Glossary), and 51474581453 (Metadata) were still queued at the latest readback; repository Actions queue is congested by unrelated Arena branch workflows. A local Chromium/WebKit contract attempt is underway on Windows using the isolated candidate worktree; no browser PASS is claimed yet. Required final evidence: 320×760 plus 390×844 and 1440×1000; full light→dark→light screenshot/scroll/refit lifecycle; all five L0 anchors visible after each state; L0→Noah L2→Overview L0→zoom L1; Atlas Back/Forward. Keep PR #2597 Draft until Chromium and WebKit pass. Product MAIN, production and owner PR #2536 remain untouched; no merge or release.
+
+
+### W14 browser round 2 — Chromium PASS; WebKit harness selector corrected
+
+Windows Playwright run on the isolated recovery worktree (candidate application changes present; Node 22.23.4):
+
+- Chromium ReactFlow genealogy contract: 320×760, 390×844, 1440×1000 all report expected=154, initial=5, fit=5; PASS.
+- Chromium spatial Atlas desktop/mobile/landscape vertical slice: PASS; PDF print witness 4 pages / 436,504 bytes.
+- WebKit ReactFlow genealogy contract: 320×760 PASS (expected=154, initial=5, fit=5). At 390×844 the test stopped in `assertDepartmentShell` before genealogy assertions: global `getByRole('link', {name:'Как читать связи'})` matched both the department hero CTA and the loading-atlas fallback CTA in WebKit. This is a test locator ambiguity, not evidence of Noah regression.
+- Corrected the methodology locator to scope it to the department hero region `getByLabel('От Адама до Христа')` in candidate commit `552860971618d5a86ef03480483941e6c57ebde3`. Exact-head CI set triggered: Runtime Interactive Audit `51477076276`, Genealogy Publishable Projection `51477076271`, Metadata `51477076266`, Glossary `51477076258`; at latest readback jobs remained queued/pending amid 44 queued repository jobs.
+- A second local WebKit-only run for 390×844 and 1440×1000 is running against the isolated candidate source copy with the scoped locator. Exact-head worktree at commit `552860971...` is being rebuilt and certified separately; no full WebKit PASS is claimed yet.
+
+No application-code changes were made to address the selector ambiguity. Keep PR #2597 Draft until the corrected WebKit matrix and exact-head CI complete.
