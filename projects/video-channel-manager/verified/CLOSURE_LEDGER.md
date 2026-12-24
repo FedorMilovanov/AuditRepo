@@ -489,3 +489,8 @@ Public readback follow-up: a read-only Windows GET to `https://t.me/s/lordchrist
 ### AuditRepo #797 coverage regression closed — 24 Dec
 
 The first validation at head `4ed8341a` correctly failed because the active matrix rows `VCM-RETRY` and `VCM-YOUTUBE-STATE-INTEGRITY` had no direct current witness; merely linking to the general ledger was insufficient under the coverage engine. Added explicit exact-head `verified-ci` witnesses to both rows (`3189f6b2...` and `32400a36...`). The latest validated matrix at #797 head `c3658b42` now reports 10 active IDs, 5 direct witnesses including both rows, 0 diagnostics, and `OK: compact active matrix coverage checks passed`. AuditRepo Validate run `51543897615` PASS; Workflow Preflight run `51543897613` PASS. The evidence changes are retained in the existing #797 branch; no new registry or parallel ledger created.
+
+
+### Final AuditRepo #797 checkpoint — 24 Dec
+
+After the public Telegram readback note and direct CI witness corrections, the current #797 head `1b09f4d4469642497ff64da7d68bdcc1fd11645e` passed both checks: AuditRepo Validate `51544075874` PASS and Workflow Preflight `51544075919` PASS. Matrix coverage remains 10 active IDs, 5 direct witnesses, 0 diagnostics; `VCM-RETRY` and `VCM-YOUTUBE-STATE-INTEGRITY` are explicitly witnessed by their exact certified PR heads. No new central registry was created.
