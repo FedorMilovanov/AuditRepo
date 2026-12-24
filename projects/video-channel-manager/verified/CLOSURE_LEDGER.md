@@ -529,3 +529,8 @@ Found branch `agent/lordchrist-golden-quote-research`, head `7f911d2f2995e8742aa
 ### #1406 exact-head Windows local certification — 24 Dec 08:29 UTC
 
 On isolated Windows worktree `C:\Users\Fedor\AppData\Local\Temp\vcm-youtube-state-phase5-20261224`, fetched and detached at exact #1406 HEAD `3189f6b2c7f1b38befd8597699eb125ab88ca806`. Local Python 3.12.16 Ruff check PASS, Ruff format --check PASS, and focused pytest across retry evidence, V6 publisher, multichannel CLI and transport tests completed **186 passed in 56.48s, exit 0**. Final read-only `git status --short --branch` confirms detached HEAD at the exact SHA and a clean worktree. This supplements the 8/8 hosted exact-head CI matrix; no local changes were made.
+
+
+### AuditRepo final validation after local Telegram certification — 24 Dec
+
+At #797 head `ecaaf254b345d8ef6791dee7781f01f025f29e15`, AuditRepo Validate run `51546298116` PASS and Workflow Preflight run `51546298064` PASS. This head includes the exact-head Windows #1406 local result (186/186 tests, Ruff lint/format PASS, clean worktree), the current stale-branch triage, and the Telegram state-branch reconciliation. Matrix coverage remains 10 active IDs, 5 direct witnesses, 0 diagnostics. No product MAIN change or merge.
