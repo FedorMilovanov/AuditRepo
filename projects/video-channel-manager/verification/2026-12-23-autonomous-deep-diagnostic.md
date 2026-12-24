@@ -468,3 +468,11 @@ No Telegram API calls, sends, replays, protected-state writes or retry activatio
 - Product PR #1405 head `1fc5baa30ad5f7e47bb105cbf11a831471657287`: exact-head Python 3.13 completed **8,239 passed / 5 skipped / 27 subtests**, with pip-audit, mypy and tests successful. PowerShell Linux 7, Windows 5.1 and Windows 7 also passed. Python 3.12 was cancelled and Python 3.11 remained queued at the last read. This validates the low-level no-progress `os.write` correction on Python 3.13, not the later precheck-race change.
 - Product PR #1405 then advanced to head `b641bc4ce1377933a53c8ff5f6c3ee90f8ff8d72` with the precheck-race regression. Its CI attempt 2 (`51468559272`) was cancelled before full validation; no exact-head pass is claimed for that new change.
 - Product PR #1406: Windows PowerShell 5.1/7, early lint, gitleaks, permanent-feed-contract and milovi-gap-read passed; Python 3.11/3.12/3.13 and Linux PowerShell 7 were still queued. No full exact-head certification is claimed.
+
+
+### 15.12 Windows test portability follow-up — 24 Dec
+
+- A focused Windows run on PR #1405 head `b641bc4c` exposed an existing test portability issue in `test_youtube_write_lock_windows_pid_stale_quarantine_and_write_error`: its final `os.kill` permission/lookup assertions exercised the POSIX branch only when the test itself ran on Linux. On Windows, `_pid_is_running()` correctly takes the Win32 branch, so the POSIX monkeypatch was not used and the test failed.
+- Fixed in the same PR #1405 branch by explicitly selecting the POSIX branch for that test subsection (`yt_lock.os.name = "posix"` via pytest monkeypatch), while retaining the separate Win32 kernel32 tests. Production behavior is unchanged by this test-only correction.
+- Latest PR #1405 head is `15098b980047e96f78f036329b942661bf6e192f`; exact-head CI runs `51469622703` (CI), `51469622469` (Pillow), `51469622434` (Milovi quality) and `51469622520` (secret scan) are queued/pending. No exact-head pass is claimed yet.
+- A separate local Windows run of the earlier targeted state-integrity suite passed, but the latest combined command's result was not returned by Desktop Commander; no PASS claim is made for the latest head's two new regression cases.
