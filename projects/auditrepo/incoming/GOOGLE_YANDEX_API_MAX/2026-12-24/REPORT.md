@@ -61,3 +61,15 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 ## Current private-workstation verification
 - `daily_run.py --check` / `geo_refresh.py --check` combined shell call timed out at the remote-device layer; do not infer a PASS from that call. The local `last-run.json` evidence independently confirms the Daily status fields above.
 - `geo-refresh-status.json` independently confirms GEO did not run provider children on the race day.
+
+
+## Additional Google GenAI source discovery — separate projects
+
+- Recursive tree and manifest review found a separate `sermon_MP3_bot` Google GenAI integration. `requirements.txt` declares `google-genai>=1.5.0`; `bot.py` imports `google.genai`, reads `GEMINI_API_KEY` from the process environment, initializes `genai.Client`, uses model `gemini-3.1-flash`, uploads audio over 20 MB through Files API, polls file state, calls `models.generate_content`, and deletes the uploaded file on the success path.
+- Reliability observations from source: early FAILED state returns before deletion; exceptions during generation also bypass deletion because cleanup is not in `finally`. The async function polls with synchronous `time.sleep(3)`, which blocks the event loop. These are source-review findings only; no credential or provider call was made and no Product code changed.
+- `baptist2` has `@google/generative-ai` in package manifests but its 15-file repository tree contains no application source module; `index.html` only uses Google Fonts. Classify as dormant dependency, not confirmed runtime integration.
+- `mp3telegrambot` also declares `google-genai`, but owner explicitly excluded Gemini integration work in MP3Bot. Its implementation is not being inspected, migrated, or modified.
+- Baptist remains a separate browser-side Gemini candidate with owner handoff issue #14.
+
+## Read-only GEO recovery attempt
+- After confirming `daily_run.py --check` returned `scheduled_ok=true`, one manual `geo_refresh.py --run` was started to recover the missed due refresh. The remote Desktop Commander call has not yet returned a process result; do not retry it or claim refresh success. Its status receipt and process outcome must be recovered before another run.
