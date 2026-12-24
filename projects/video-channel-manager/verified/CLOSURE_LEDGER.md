@@ -431,3 +431,19 @@ Exact-head hosted CI:
 - Secret scanning, Pillow, feed contract, provider-inert, slot alert, emoji harvest and Svodka rollout workflows — 7/7 PASS.
 - Total exact-head workflows: 8/8 PASS.
 - PR remains Draft/open. No merge, provider send, replay permission or production change.
+
+
+### Scheduled quote-batch delivery observed on MAIN — 24 Dec 07:22 UTC
+
+Read-only review of scheduled workflow run `51535057511` (workflow `Quote schedule / 7 1 * * *`) found one real scheduled publication. This was an automatic existing MAIN schedule, not triggered by this audit or by any manual action here. The scheduled-admission job was advisory/read-only; the quote-v6 job re-proved exact MAIN CI `51428851256` successful, then executed `scheduled-batch` with `BATCH_TRIGGER_SCHEDULE=7 1 * * *`.
+
+Verified provider outcome:
+- Publication `lordchrist-christmas-a23`
+- Telegram message ID `1670`, URL `https://t.me/lordchrist/1670`
+- Provider effect `verified`, state `published`
+- Intent `protected-git-v1-c748c47a5e06f1050a88f7d50060dc0b`
+- Workflow run `51535057511`, attempt `1`
+- State branch commit `d7e8c1e5a9ce21b43be74cecc9e16ded681aba51`, message `Record batch outcome 51535057511/1`
+- Durable outcome file `content/telegram/lordchrist/dispatches/quote-batch-v8/51535057511-1/outcome.json`; durable ledger `content/telegram/lordchrist/quote-batch-v8-publication-ledger.json` records `published/verified`, timestamp and message identity.
+
+Only one `sent=true` result appears in the job log. The separate public GET readback was not independently verified in this audit (the public t.me URL was inaccessible through the available browser fetch); do not conflate provider receipt verification with public readback. No schedule or production setting was changed; no publication was initiated by this session.
