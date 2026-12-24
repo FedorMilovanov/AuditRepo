@@ -534,3 +534,6 @@ On isolated Windows worktree `C:\Users\Fedor\AppData\Local\Temp\vcm-youtube-stat
 ### AuditRepo final validation after local Telegram certification — 24 Dec
 
 At #797 head `ecaaf254b345d8ef6791dee7781f01f025f29e15`, AuditRepo Validate run `51546298116` PASS and Workflow Preflight run `51546298064` PASS. This head includes the exact-head Windows #1406 local result (186/186 tests, Ruff lint/format PASS, clean worktree), the current stale-branch triage, and the Telegram state-branch reconciliation. Matrix coverage remains 10 active IDs, 5 direct witnesses, 0 diagnostics. No product MAIN change or merge.
+
+
+PR #1396 read-only cloud-dispatch preflight scope review: `.github/workflows/lordchrist-cloud-dispatch-dry-run.yml` uses only `pull_request` and `workflow_dispatch` (no schedule), job permissions `actions: read` and `contents: read`, checkout with `persist-credentials: false`, and invokes the dispatcher without `--dispatch`. It asserts all three lanes report `dispatched=false` and no HTTP status. This is a safe observation/preflight design, but remains on stale head `be71e316` (9 behind MAIN) and is not integrated or revalidated against current MAIN. No workflow was manually dispatched.
