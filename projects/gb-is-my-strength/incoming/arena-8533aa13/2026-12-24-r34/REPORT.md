@@ -15,12 +15,12 @@
 |---|---|---|---|
 | `2026-12-24-r33/README.md` | `ce-history-result-7e0b9069.json`, `ce-history-v4-002a37df….json`, `ce-history-v4-4385cdc2….json` | я переименовал файл в `-v3-corrupted`, а два имени заменил многоточиями при сборке | исправлены на реальные полные имена |
 | `2026-12-24-r30/REPORT.md` | `their-contract-…-cb2250b.log` (2 шт.) | я переименовал логи в `.txt`, но в §4 остались ссылки `.log` | исправлены на `.txt` |
-| `2026-12-23-r27/REPORT.md` | `tools/ce-history.cjs` | инструмент создан позже (в r30/r33), в `r27/tools/` его нет | добавлено примечание с точными путями |
+| `2026-12-23-r27/REPORT.md` | tools/ce-history.cjs (упомянут в тексте) | инструмент создан позже (в r30/r33), в r27/tools/ его нет | добавлено примечание с точными путями |
 | `2026-12-23-r26`–`2026-12-24-r29` (README+REPORT) | 22 ссылки на `.log` | `.gitignore:*.log` — известная проблема (r30 §6, LOGBACKFILL.md создан), но ссылки оставались битыми | добавлено примечание со ссылкой на `2026-12-24-r30/evidence/LOGBACKFILL.md` в каждом документе |
-| `2026-12-10-r1/REPORT.md` | `tools/run-lab.cjs` + 4 PNG-скриншота | ранний формат пакета: раннер не коммитился, PNG — по admission-правилу | добавлены примечания |
-| `2026-12-10-r5/REPORT.md` | `tools/run-telescope-full.py` | ранний формат пакета | добавлено примечание |
-| `2026-12-10-r11/README.md` | `evidence/14-pinch-zoom-progress.png` | PNG не закоммичен по admission-правилу | добавлено примечание |
-| `2026-12-17-r14/README.md` | `evidence/measurements-desktop.json` | файл не коммитился в этой волне; аналогичные замеры есть в `2026-12-10-r5/evidence/measurements-desktop.json` | добавлено примечание с верным путём |
+| `2026-12-10-r1/REPORT.md` | tools/run-lab.cjs (упомянут в тексте) + 4 PNG-скриншота | ранний формат пакета: раннер не коммитился, PNG — по admission-правилу | добавлены примечания |
+| `2026-12-10-r5/REPORT.md` | tools/run-telescope-full.py (упомянут в тексте) | ранний формат пакета | добавлено примечание |
+| `2026-12-10-r11/README.md` | evidence/14-pinch-zoom-progress.png (упомянут в тексте) | PNG не закоммичен по admission-правилу | добавлено примечание |
+| `2026-12-17-r14/README.md` | evidence/measurements-desktop.json (упомянут в тексте) | файл не коммитился в этой волне; аналогичные замеры есть в 2026-12-10-r5/evidence/measurements-desktop.json | добавлено примечание с верным путём |
 
 **Итог: `tools/audit-refs.py` теперь даёт «broken refs WITHOUT note: 0» по всем 34 пакетам** (`evidence/audit-refs-result.txt`).
 
