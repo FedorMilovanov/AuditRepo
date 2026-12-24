@@ -166,5 +166,5 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - Recovered original Desktop Commander call `940c2f6f-eab9-4cf1-9207-54dfac09553e`; it completed successfully, no duplicate execution.
 - `daily_run.py --check`: `scheduled_ok=true`, fresh schema-2 report through 2026-12-20, generated 2026-12-24 07:22:41Z.
 - `geo_refresh.py --check`: `HEALTH_PASS`, `last_status=REFRESH_PASS`, latest common end 2026-12-20, `age_days=0` relative to the collector's report-end window, `due=false`, `missing_current=[]`.
-- Final production SHA-256 remained source `68F92569D129508CAEC1576EA99266D4631D71AACB4961D0BFFCCCDA99BDFFC3` and tests `99B1A5E672928D1932F0D61C8DE6975C2BC890D7E724A051A0D358A2FE229B3B4`.
+- Final production SHA-256 remained source `68F92569D129508CAEC1576EA99266D4631D71AACB4961D0BFFCCCDA99BDFFC3` and tests `99B1A5E672928D1932F0D61C8DE6975C2BC890D7E724A051A0D45CC46B8B5E5F`.
 - No Google/Yandex provider call was made by the post-checks; both are read-only health/status checks. Daily/GEO task definitions unchanged.
