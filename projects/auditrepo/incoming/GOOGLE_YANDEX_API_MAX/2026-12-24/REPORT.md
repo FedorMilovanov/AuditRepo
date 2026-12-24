@@ -110,3 +110,8 @@ Root cause: job 159274114101 rejected missing labelled evidence anchor and repor
 - Research branch: `d246d78b6758281f7029a50a11ae84cf775582e2` at the time of comparison; compare reports 44 commits ahead / 27 behind because other agents continued advancing main.
 - The 27 commits on main since original base `b0dd558f028959e3bb4bef0f5760000b1b1f2b05` touch only GB R27/R29/R30 intake evidence and GB verified ledgers; none overlap the eight GLOBAL API MAX intake files.
 - No automatic merge/update was performed while other agents are active. Recheck current HEAD and CI before any branch synchronization. The PR remains Draft.
+
+
+## Effective Google OAuth metadata
+- Read only the non-secret `scopes` and `expiry` metadata from `google-token.json`. Scopes are `webmasters.readonly`, `analytics.readonly`, `youtube.readonly`, `yt-analytics.readonly`; persisted access-token expiry is 2026-12-09T14:49:30.211185Z.
+- `auth_health.ensure_ready()` refreshes expired credentials in memory, requires a refresh token, and does not persist the refreshed token file. The accepted 2026-12-24 Daily and GEO reads prove the current refresh path succeeded after the stored expiry; exact credential values were not read. A new process likely refreshes again because on-disk expiry remains stale. No token file was modified.
